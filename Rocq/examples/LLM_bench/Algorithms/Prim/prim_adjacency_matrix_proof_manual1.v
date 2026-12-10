@@ -8,7 +8,7 @@ Require Import SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_lib.
 Require Import ListLib.Base.Positional.
 Local Open Scope sac.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_59_running_split_goal_1 : prim_adjacency_matrix_safety_wit_59_running_split_goal_1.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_77_running_split_goal_1 : prim_adjacency_matrix_safety_wit_77_running_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   prop_apply_p (IntArray.full_Zlength lowcost n l_lowcost).
@@ -18,7 +18,7 @@ Proof.
   exact (proj2 (proj2 PreH15 i ltac:(lia))).
 Qed.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_59_running_split_goal_2 : prim_adjacency_matrix_safety_wit_59_running_split_goal_2.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_77_running_split_goal_2 : prim_adjacency_matrix_safety_wit_77_running_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   prop_apply_p (IntArray.full_Zlength lowcost n l_lowcost).
@@ -28,11 +28,11 @@ Proof.
   exact (proj1 (proj2 PreH15 i ltac:(lia))).
 Qed.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_59_running : prim_adjacency_matrix_safety_wit_59_running.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_77_running : prim_adjacency_matrix_safety_wit_77_running.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_prim_adjacency_matrix_safety_wit_59_running_split_goal_1.
-  - Goal_apply proof_of_prim_adjacency_matrix_safety_wit_59_running_split_goal_2.
+  - Goal_apply proof_of_prim_adjacency_matrix_safety_wit_77_running_split_goal_1.
+  - Goal_apply proof_of_prim_adjacency_matrix_safety_wit_77_running_split_goal_2.
 Qed.
 
 Lemma proof_of_prim_adjacency_matrix_entail_wit_1_split_goal_1 : prim_adjacency_matrix_entail_wit_1_split_goal_1.

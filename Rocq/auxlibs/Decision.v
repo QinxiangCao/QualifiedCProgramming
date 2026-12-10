@@ -2,7 +2,7 @@
 Class Decision (P : Prop) := decide : {P} + {~ P}.
 Global Arguments decide _ {_} : simpl never, assert.
 
-From Coq.Unicode Require Import Utf8.
+From Stdlib Require Import Utf8.
 
 (** The following combinators are useful to create Decision proofs in
 combination with the [refine] tactic. *)
@@ -45,7 +45,7 @@ End prop_dec.
 Global Instance iff_dec {P Q} `(P_dec : Decision P) `(Q_dec : Decision Q) :
   Decision (P ↔ Q) := and_dec _ _.
 
-From Coq Require Import List.
+From Stdlib Require Import List.
 Global Instance Forall_dec {A} (P: A -> Prop) `{forall x, Decision (P x)} :
   forall l, Decision (Forall P l).
 Proof.

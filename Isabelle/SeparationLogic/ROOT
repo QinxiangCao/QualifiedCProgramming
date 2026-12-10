@@ -1,0 +1,96 @@
+session SimpleC_SL = AUXLib +
+  options [quick_and_dirty = false, threads = 1, parallel_proofs = 0, timeout = 1800]
+  sessions Unifysl SimpleC_IEEE_Support CompCert_Lib Proper_Support SimpleC_Common MonadLib
+  directories "Support" "../CoreLang"
+  theories
+    CoreCTypes
+    Mem
+    IntLib
+    CArch
+    FloatLib
+    CNotation
+    CommonAssertion
+    Assertion
+    FunAssertion
+    ConAssertion
+    StoreAux
+    ArrayLibCore
+    ArrayLib
+    Array2LibCore
+    Array2Lib
+    Array3LibCore
+    Array3Lib
+    PtrArray2LibCore
+    PtrArray2Lib
+    GraphLibCore
+    SL_GraphLib
+    MapLib
+    StringLib
+    CriticalSTS
+    NestedCriticalSTS
+    SimpleCSeparationLogic
+
+session SimpleC_SL_Tests in Tests = SimpleC_SL +
+  options [quick_and_dirty = false, threads = 1, parallel_proofs = 0, timeout = 1800]
+  directories "Generated/Foundation" "Generated/Common" "Generated/Assertion" "Generated/ConAssertion" "Generated/StoreAux" "Generated/ArrayCore" "Generated/Array" "Generated/Array2Core" "Generated/Array2" "Generated/Array3Core" "Generated/Array3" "Generated/PtrCore" "Generated/Ptr" "Generated/Map" "Generated/String" "Generated/Critical" "Generated/Nested" "Generated/Arity" "Generated/Rules" 
+  theories
+    CoreCTypes_Test
+    FunAssertion_Test
+    FunAssertion_Oracle_Test
+    Graph_Storage_Test
+    Remigration_Foundation_Test
+    FloatLib_Test
+    CNotation_Source_Consistency_Test
+    CNotation_Test
+    CNotation_Constructor_Test
+    CNotation_Syntax_Test
+    CNotation_Expression_Syntax_Test
+    CNotation_Anonymous_Goals_Test
+    CNotation_Contract_Test
+    Foundation_Interface_Test
+    Foundation_Parameter_Test
+    IntLib_Behavior_Test
+    IntLib_Source_Statements_Test
+    Mem_Behavior_Test
+    Mem_Source_Statements_Test
+    CNotation_Behavior_Test
+    Float_Interface_Test
+    Float_Round_Entrypoint_Test
+    Float_Public_Statements_Test
+    CArch_Source_Contract_Test
+    CArch_Source_Bodies_Test
+    CArch_Vector_Recursion_Test
+    CArch_Source_Statements_Test
+    CArch_Operations_Test
+    Element_Store_Contract_Test
+    Storage_Public_Interface_Test
+    Generic_Public_Interface_Test
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    

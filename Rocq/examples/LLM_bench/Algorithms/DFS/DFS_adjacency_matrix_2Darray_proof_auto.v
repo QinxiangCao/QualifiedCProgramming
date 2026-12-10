@@ -22,6 +22,9 @@ Proof. Admitted.
 Lemma proof_of_dfs_adjacency_matrix_2Darray_safety_wit_5 : dfs_adjacency_matrix_2Darray_safety_wit_5.
 Proof. Admitted.
 
+Lemma proof_of_dfs_adjacency_matrix_2Darray_safety_wit_6 : dfs_adjacency_matrix_2Darray_safety_wit_6.
+Proof. Admitted.
+
 Lemma proof_of_dfs_adjacency_matrix_2Darray_partial_solve_wit_1 : dfs_adjacency_matrix_2Darray_partial_solve_wit_1.
 Proof. Admitted.
 

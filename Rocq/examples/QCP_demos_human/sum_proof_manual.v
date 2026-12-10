@@ -99,7 +99,7 @@ Proof.
   - dump_pre_spatial. exact PreH4.
 Qed.
 
-Lemma proof_of_arr_sum_do_while_safety_wit_6_split_goal_1 : arr_sum_do_while_safety_wit_6_split_goal_1.
+Lemma proof_of_arr_sum_do_while_safety_wit_8_split_goal_1 : arr_sum_do_while_safety_wit_8_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   prop_apply_p (IntArray.full_Zlength a n l).
@@ -119,7 +119,7 @@ Proof.
   int_auto.
 Qed.
 
-Lemma proof_of_arr_sum_do_while_safety_wit_6_split_goal_2 : arr_sum_do_while_safety_wit_6_split_goal_2.
+Lemma proof_of_arr_sum_do_while_safety_wit_8_split_goal_2 : arr_sum_do_while_safety_wit_8_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   prop_apply_p (IntArray.full_Zlength a n l).
@@ -139,11 +139,11 @@ Proof.
   int_auto.
 Qed.
 
-Lemma proof_of_arr_sum_do_while_safety_wit_6 : arr_sum_do_while_safety_wit_6.
+Lemma proof_of_arr_sum_do_while_safety_wit_8 : arr_sum_do_while_safety_wit_8.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_arr_sum_do_while_safety_wit_6_split_goal_1.
-  - Goal_apply proof_of_arr_sum_do_while_safety_wit_6_split_goal_2.
+  - Goal_apply proof_of_arr_sum_do_while_safety_wit_8_split_goal_1.
+  - Goal_apply proof_of_arr_sum_do_while_safety_wit_8_split_goal_2.
 Qed.
 
 Lemma proof_of_arr_sum_do_while_entail_wit_1_split_goal_1 : arr_sum_do_while_entail_wit_1_split_goal_1.

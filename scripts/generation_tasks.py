@@ -4,6 +4,7 @@ from collections import OrderedDict
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
+import re
 from typing import TypeAlias
 
 from binaries import find_binary
@@ -61,6 +62,131 @@ EXCLUDED = {
 # Per-example options
 EXTRA_ARGS = {
     "LLM_bench/Algorithms/convex_hull_float/convex_hull_float.c": ["--float-finite-vc"],
+    "LLM_bench/NOIP/y2001/P1026/P1026.c": [
+        "-slp", "QCP_examples/verification/builtin/", "SimpleC.Verification.BuiltIn",
+    ],
+    # Keep the libc models' established architecture and byte order; see
+    # QCP_examples/stdlib/tools/verify.py. These are not host defaults.
+    "stdlib/musl/strstr_RL.c": ["--arch", "64", "--endian", "big"],
+    "stdlib/musl/strstr_rel_cleanup.strategies": ["--arch", "64", "--endian", "big"],
+    "stdlib/glibc/two-way_RL.c": ["--arch", "32", "--endian", "big"],
+    "stdlib/glibc/horspool_memmem_RL.c": ["--arch", "32", "--endian", "big"],
+    "stdlib/glibc/available.c": ["--arch", "32", "--endian", "big"],
+    "stdlib/glibc/two-way_dynamic_RL.c": ["--arch", "32", "--endian", "big"],
+    "stdlib/glibc/horspool_dynamic_RL.c": ["--arch", "32", "--endian", "big"],
+    "stdlib/glibc/strstr_tw_bridge.c": ["--arch", "32", "--endian", "big"],
+    "stdlib/glibc/strstr_RL.c": ["--arch", "32", "--endian", "big"],
+    "stdlib/glibc/strlen_word.c": ["--arch", "64", "--endian", "little", "--CRules", "naive_C_Rules"],
+    "stdlib/glibc/memmove_bytes.c": ["--arch", "64", "--endian", "little"],
+    "stdlib/glibc/memmove_loops.c": ["--arch", "64", "--endian", "little"],
+    "stdlib/glibc/memmove.c": ["--arch", "64", "--endian", "little"],
+}
+
+# Keep existing proof module names when they differ from the C filename.
+OUTPUT_STEMS = {
+    "LLM_bench/NOIP/y2001/P1025/P1025.c": "p1025",
+    "LLM_bench/NOIP/y2001/P1026/P1026.c": "p1026",
+    "LLM_bench/NOIP/y2002/P1031/P1031.c": "p1031",
+    "stdlib/musl/strstr_RL.c": "strstr_rel",
+    "stdlib/glibc/two-way_RL.c": "two_way_rel",
+    "stdlib/glibc/horspool_memmem_RL.c": "horspool_memmem_rel",
+    "stdlib/glibc/two-way_dynamic_RL.c": "two_way_dynamic",
+    "stdlib/glibc/horspool_dynamic_RL.c": "horspool_dynamic",
+    "stdlib/glibc/strstr_RL.c": "strstr",
+}
+
+# These libc cases prove every VC in manual, including solver-classified
+# automatic obligations. Preserve their admission-free assembly on refresh.
+MANUAL_ONLY_CASES = frozenset({
+    "stdlib/glibc/available.c",
+    "stdlib/glibc/memmove_bytes.c",
+    "stdlib/glibc/memmove_loops.c",
+    "stdlib/glibc/memmove.c",
+    "stdlib/glibc/strstr_tw_bridge.c",
+})
+
+# Explicitly retain existing, kernel-checked manual proofs when regeneration
+# moves the same VC into the automatic classification.
+PREFER_MANUAL_FIELDS = {
+    "stdlib/musl/strstr_RL.c": {
+        "proof_of_twoway_strstr_partial_solve_wit_36":
+            "proof_of_twoway_strstr_partial_solve_wit_36",
+        "proof_of_twoway_strstr_partial_solve_wit_37":
+            "proof_of_twoway_strstr_partial_solve_wit_37",
+    },
+    "stdlib/glibc/horspool_memmem_RL.c": {
+        "proof_of_horspool_memmem_refinement_entail_wit_10_2":
+            "proof_of_horspool_memmem_refinement_entail_wit_10_2",
+    },
+    "stdlib/glibc/horspool_dynamic_RL.c": {
+        "proof_of_horspool_memmem_refinement_entail_wit_11_2":
+            "proof_of_horspool_memmem_refinement_entail_wit_11_2",
+    },
+    "stdlib/glibc/two-way_RL.c": {
+        "proof_of_two_way_long_needle_entail_wit_16":
+            "proof_of_two_way_long_needle_entail_wit_16",
+    },
+    "stdlib/glibc/two-way_dynamic_RL.c": {
+        "proof_of_two_way_long_needle_entail_wit_18":
+            "proof_of_two_way_long_needle_entail_wit_18",
+    },
+    "test_code_verify/mpz_gcd_divides_check.c": {
+        "proof_of_mpz_gcd_divides_check_partial_solve_wit_12":
+            "verified_mpz_gcd_divides_check_partial_solve_wit_12",
+    },
+    "LLM_bench/NOIP/y2001/P1026/P1026.c": {
+        "proof_of_max_words_entail_wit_4": "verified_max_words_entail_wit_4",
+    },
+    "LLM_bench/Engineering/string/memchr.c": {
+        "proof_of_memchr_entail_wit_2": "verified_memchr_entail_wit_2",
+    },
+    "LLM_bench/Engineering/string/search.c": {
+        "proof_of_memchr_entail_wit_2": "verified_memchr_entail_wit_2",
+    },
+    "LLM_bench/Codeforces/examples_shard00/P010_48A_rock_paper_scissors.c": {
+        "proof_of_solver_entail_wit_2_1": "verified_solver_entail_wit_2_1",
+        "proof_of_solver_entail_wit_2_2": "verified_solver_entail_wit_2_2",
+    },
+    "LLM_bench/Codeforces/examples_shard00/P063_1977C_nikita_and_lcm.c": {
+        "proof_of_solver_entail_wit_1": "verified_solver_entail_wit_1",
+    },
+    "LLM_bench/Codeforces/examples_shard00/P047_1523C_compression_and_expansion.c": {
+        "proof_of_solver_entail_wit_7": "proof_of_solver_entail_wit_7",
+    },
+    "LLM_bench/Codeforces/examples_shard09/P002_1382A_common_subsequence.c": {
+        "proof_of_solver_entail_wit_5": "verified_solver_entail_wit_5",
+    },
+    "LLM_bench/Codeforces/examples_shard09/P004_2008B_square_or_not.c": {
+        "proof_of_solver_entail_wit_7_5": "verified_solver_entail_wit_7_5",
+    },
+    "LLM_bench/Codeforces/examples_shard09/P005_707A_brains_photos.c": {
+        "proof_of_solver_entail_wit_2": "verified_solver_entail_wit_2",
+    },
+    "LLM_bench/Codeforces/examples_shard09/P018_1382B_sequential_nim.c": {
+        "proof_of_solver_entail_wit_2": "verified_solver_entail_wit_2",
+    },
+    "LLM_bench/Codeforces/examples_shard09/P053_1594D_the_number_of_imposters.c": {
+        "proof_of_solver_entail_wit_14_3": "verified_solver_entail_wit_14_3",
+    },
+    "LLM_bench/Codeforces/examples_shard09/P083_938E_max_history.c": {
+        "proof_of_solver_entail_wit_6": "verified_solver_entail_wit_6",
+    },
+    "Applications_human/CDCL/CDCL_qcp_solver.c": {
+        "proof_of_decide_entail_wit_5": "verified_decide_entail_wit_5",
+    },
+    "Applications_human/CDCL/CDCL_qcp.c": {
+        "proof_of_decide_entail_wit_5": "verified_decide_entail_wit_5",
+    },
+}
+
+# The excluded, manually maintained aggregate exports these three modules.
+# This layout only supports checker refresh; it does not add a generation task.
+AUTO_PROOF_FIELD_SOURCES = {
+    "Applications_human/CDCL/CDCL_qcp.c": (
+        "CDCL_qcp_solver_proof_auto.v",
+        "CDCL_qcp_bcp_proof_auto.v",
+        "CDCL_qcp_backtrack_proof_auto.v",
+    ),
 }
 
 # Public source roots, their Rocq output directories and logical namespaces.
@@ -109,6 +235,51 @@ class GeneratedFile:
     optional: bool = False
 
 
+def output_stem(source: Path) -> str:
+    return OUTPUT_STEMS.get(source.relative_to(SOURCES).as_posix(), source.stem)
+
+
+def apply_proof_assembly_policy(task: GenerationTask, output: Path) -> None:
+    """Retain per-case proof ownership without changing any generated VC."""
+    if not isinstance(task, ProgramVC):
+        return
+    case = task.source.relative_to(SOURCES).as_posix()
+    if case not in MANUAL_ONLY_CASES and case not in PREFER_MANUAL_FIELDS:
+        return
+    stem = output_stem(task.source)
+    path = output / f"{stem}_goal_check.v"
+    text = path.read_text(encoding="utf-8")
+    header = f"Require Import {stem}_goal {stem}_proof_auto {stem}_proof_manual."
+    include = f"  Include {stem}_proof_auto.\n"
+    if text.count(header) != 1 or text.count(include) != 1 or "Module VC_Correctness : VC_Correct." not in text:
+        raise ValueError(f"Unexpected generated goal-check structure: {path}")
+    if case in MANUAL_ONLY_CASES:
+        text = text.replace(header, f"Require Import {stem}_goal {stem}_proof_manual.").replace(include, "")
+        comment = ("(* Generated with the manual-only policy in scripts/generation_tasks.py.\n"
+                   "   Every VC, including automatic obligations, is checked from manual. *)\n")
+    else:
+        preferred = PREFER_MANUAL_FIELDS[case]
+        fields = []
+        for filename in AUTO_PROOF_FIELD_SOURCES.get(case, (f"{stem}_proof_auto.v",)):
+            auto = (output / filename).read_text(encoding="utf-8")
+            fields.extend(re.findall(r"^Lemma (proof_of_\w+)\s*:", auto, re.MULTILINE))
+        if (len(fields) != len(set(fields)) or not preferred.keys() <= set(fields)
+                or any(not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", helper)
+                       for helper in preferred.values())):
+            raise ValueError(f"Unexpected automatic proof fields for manual preference: {path}")
+        aliases = "".join(f"  Definition {name} := {stem}_proof_auto.{name}.\n"
+                          for name in fields if name not in preferred)
+        aliases += "".join(f"  Definition {name} := {stem}_proof_manual.{helper}.\n"
+                           for name, helper in preferred.items() if name != helper)
+        text = text.replace(include, aliases)
+        comment = ("(* Generated with explicit manual field ownership in scripts/generation_tasks.py.\n"
+                   "   Automatic aliases exclude the configured, proved manual fields. *)\n")
+    path.write_text(
+        comment + text,
+        encoding="utf-8",
+    )
+
+
 def outputs(task: GenerationTask, builtin_names=()) -> list[GeneratedFile]:
     match task:
         case BuiltinExport():
@@ -130,9 +301,10 @@ def outputs(task: GenerationTask, builtin_names=()) -> list[GeneratedFile]:
             manual_suffix = "strategy_proof"
         case _:
             raise TypeError(f"Unknown generation task: {task!r}")
+    stem = output_stem(source)
     return [GeneratedFile(
-        output_directory(source.parent) / f"{source.stem}_{suffix}.v",
-        Path(f"{source.stem}_{suffix}.v" + (".in" if suffix == manual_suffix else "")),
+        output_directory(source.parent) / f"{stem}_{suffix}.v",
+        Path(f"{stem}_{suffix}.v" + (".in" if suffix == manual_suffix else "")),
         manual=suffix == manual_suffix, optional=suffix == "def",
     ) for suffix in suffixes]
 
@@ -157,6 +329,9 @@ def task_name(task: GenerationTask) -> str:
 
 def logic_path(directory: Path) -> str:
     relative = directory.relative_to(SOURCES)
+    # libc case proofs and models predate the shared StdLib extraction.
+    if relative.parts[:2] in (("stdlib", "glibc"), ("stdlib", "musl")):
+        return ".".join(("SimpleC", "EE", *relative.parts))
     if relative.parts[:2] == ("verification", "builtin"):
         return ".".join(("SimpleC.Verification.BuiltIn", *relative.parts[2:]))
     if relative.parts and relative.parts[0] in LIBRARIES:
@@ -182,13 +357,15 @@ def search_args(source: Path) -> list[str]:
             logic_path(directory),
         ]
     # -slp is not recursive: also map sibling strategy libraries (e.g. GMP).
-    for directory in sorted(strategy_directories() - set(directories)):
+    for directory in sorted(strategy_directories() - set(directories), key=lambda path: path.parts):
         args += ["-slp", directory.as_posix() + "/", logic_path(directory)]
     return args
 
 
 def output_directory(directory: Path) -> Path:
     relative = directory.relative_to(SOURCES)
+    if relative.parts[:2] in (("stdlib", "glibc"), ("stdlib", "musl")):
+        return Path("Rocq/examples") / relative
     if relative.parts[:2] == ("verification", "builtin"):
         return Path("Rocq/Verification/BuiltIn").joinpath(*relative.parts[2:])
     if relative.parts and relative.parts[0] in LIBRARIES:
@@ -231,6 +408,8 @@ def command(task: GenerationTask, *, output: Path | None = None,
     ]
     args += search_args(source)
     args += EXTRA_ARGS.get(relative.as_posix(), [])
+    if output_stem(source) != source.stem:
+        args.append("--input-file-name=" + output_stem(source) + source.suffix)
     return args + template_args, output
 
 
@@ -245,7 +424,7 @@ def discover_programs(root: Path = ROOT, directory: Path | None = None) -> list[
              else (root / SOURCES / directory).glob("*.c"))
     return [
         ProgramVC(path.relative_to(root))
-        for path in sorted(paths)
+        for path in sorted(paths, key=lambda path: path.parts)
         if path.relative_to(root / SOURCES).as_posix() not in EXCLUDED
     ]
 
@@ -256,7 +435,7 @@ def discover_strategies(root: Path = ROOT, directory: Path | None = None) -> lis
              else (root / SOURCES / directory).glob("*.strategies"))
     return [
         StrategyVC(path.relative_to(root))
-        for path in sorted(paths)
+        for path in sorted(paths, key=lambda path: path.parts)
         if path.relative_to(root / SOURCES).as_posix() not in EXCLUDED
         and not is_builtin_snapshot(path)
     ]

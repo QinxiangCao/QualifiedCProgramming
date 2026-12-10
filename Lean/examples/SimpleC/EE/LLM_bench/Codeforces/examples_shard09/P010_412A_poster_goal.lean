@@ -816,6 +816,23 @@ forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftA
   ** ((( &( "s" ) )) # Ptr |-> (s))
   ** ((( &( "out" ) )) # Ptr |-> (out))
   ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "t" ) )) # Int |-> (t))
+  ** (charArray.full s n text)
+  ** (charArray2.missing_i out t (0 : Int) (3 * n) 8 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_9 : Prop :=
+  forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
+forall (__default : (List Int)),
+forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftAction (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) <= (n - k))) (PreH11 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH12 : (1 < p)) (PreH13 : (p <= k)) (PreH14 : ((0 : Int) <= t)) (PreH15 : (t < (3 * n))) (PreH16 : ((0 : Int) <= (t + 1))) (PreH17 : ((t + 1) < (3 * n))) (PreH18 : (((t + (p - 1)) + ((2 * n) - 1)) < (3 * n))) (PreH19 : (t = ((@Zlength (Int × Int)) ((LeftWalkPlan (k) (p)))))) (PreH20 : (SolverOutputBridge (3 * n) (LeftWalkPlan (k) (p)) t out_before rows)) (PreH21 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH22 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
+  (charArray.full ((out + (t * (sizeof(CHAR) * 8))) + ((0 : Int) * sizeof(CHAR))) 8 after)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (p))
   ** ((( &( "t" ) )) # Int |-> ((t + 1)))
   ** (charArray.full s n text)
   ** (charArray2.missing_i out t (0 : Int) (3 * n) 8 rows)
@@ -823,7 +840,24 @@ forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftA
   “ ((p - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p - 1)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
+  forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
+forall (__default : (List Int)),
+forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftAction (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) <= (n - k))) (PreH11 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH12 : (1 < p)) (PreH13 : (p <= k)) (PreH14 : ((0 : Int) <= t)) (PreH15 : (t < (3 * n))) (PreH16 : ((0 : Int) <= (t + 1))) (PreH17 : ((t + 1) < (3 * n))) (PreH18 : (((t + (p - 1)) + ((2 * n) - 1)) < (3 * n))) (PreH19 : (t = ((@Zlength (Int × Int)) ((LeftWalkPlan (k) (p)))))) (PreH20 : (SolverOutputBridge (3 * n) (LeftWalkPlan (k) (p)) t out_before rows)) (PreH21 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH22 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
+  (charArray.full ((out + (t * (sizeof(CHAR) * 8))) + ((0 : Int) * sizeof(CHAR))) 8 after)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "t" ) )) # Int |-> ((t + 1)))
+  ** (charArray.full s n text)
+  ** (charArray2.missing_i out t (0 : Int) (3 * n) 8 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (p <= 1)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : (k = cursor)) (PreH9 : ((k - 1) <= (n - k))) (PreH10 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH11 : (1 <= p)) (PreH12 : (p <= k)) (PreH13 : ((0 : Int) <= t)) (PreH14 : (t < (3 * n))) (PreH15 : (((t + (p - 1)) + ((2 * n) - 1)) < (3 * n))) (PreH16 : (t = ((@Zlength (Int × Int)) ((LeftWalkPlan (k) (p)))))) (PreH17 : (SolverOutputBridge (3 * n) (LeftWalkPlan (k) (p)) t out_before rows)) (PreH18 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) ,
@@ -839,7 +873,7 @@ forall (PreH1 : (p <= 1)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (1 <= n
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1) <= (n - k))) (PreH9 : (1 <= p)) (PreH10 : (p <= n)) (PreH11 : ((0 : Int) <= t)) (PreH12 : (t < (3 * n))) (PreH13 : ((0 : Int) <= (t + 1))) (PreH14 : ((t + 1) < (3 * n))) (PreH15 : ((p < n) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH16 : ((t + ((2 * (n - p)) + 1)) < (3 * n))) (PreH17 : (t = ((@Zlength (Int × Int)) (((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))))))) (PreH18 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH19 : (SolverOutputBridge (3 * n) ((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) t out_before rows)) (PreH20 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH21 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -856,7 +890,7 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1
   “ ((p - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p - 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1) <= (n - k))) (PreH9 : (1 <= p)) (PreH10 : (p <= n)) (PreH11 : ((0 : Int) <= t)) (PreH12 : (t < (3 * n))) (PreH13 : ((0 : Int) <= (t + 1))) (PreH14 : ((t + 1) < (3 * n))) (PreH15 : ((p < n) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH16 : ((t + ((2 * (n - p)) + 1)) < (3 * n))) (PreH17 : (t = ((@Zlength (Int × Int)) (((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))))))) (PreH18 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH19 : (SolverOutputBridge (3 * n) ((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) t out_before rows)) (PreH20 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH21 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -873,7 +907,7 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1) <= (n - k))) (PreH9 : (1 <= p)) (PreH10 : (p <= n)) (PreH11 : ((0 : Int) <= t)) (PreH12 : (t < (3 * n))) (PreH13 : ((0 : Int) <= (t + 1))) (PreH14 : ((t + 1) < (3 * n))) (PreH15 : ((p < n) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH16 : ((t + ((2 * (n - p)) + 1)) < (3 * n))) (PreH17 : (t = ((@Zlength (Int × Int)) (((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))))))) (PreH18 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH19 : (SolverOutputBridge (3 * n) ((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) t out_before rows)) (PreH20 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH21 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -890,7 +924,7 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge (PrintAction ((Znth (p - 1) text (0 : Int)))) (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) <= (n - k))) (PreH11 : (1 <= p)) (PreH12 : (p <= n)) (PreH13 : ((0 : Int) <= t)) (PreH14 : (t < (3 * n))) (PreH15 : ((0 : Int) <= (t + 1))) (PreH16 : ((t + 1) < (3 * n))) (PreH17 : ((p < n) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH18 : ((t + ((2 * (n - p)) + 1)) < (3 * n))) (PreH19 : (t = ((@Zlength (Int × Int)) (((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))))))) (PreH20 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH21 : (SolverOutputBridge (3 * n) ((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) t out_before rows)) (PreH22 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH23 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -907,7 +941,24 @@ forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge (Prin
   “ ((t + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (t + 1)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
+forall (__default : (List Int)),
+forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge (PrintAction ((Znth (p - 1) text (0 : Int)))) (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) <= (n - k))) (PreH11 : (1 <= p)) (PreH12 : (p <= n)) (PreH13 : ((0 : Int) <= t)) (PreH14 : (t < (3 * n))) (PreH15 : ((0 : Int) <= (t + 1))) (PreH16 : ((t + 1) < (3 * n))) (PreH17 : ((p < n) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH18 : ((t + ((2 * (n - p)) + 1)) < (3 * n))) (PreH19 : (t = ((@Zlength (Int × Int)) (((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))))))) (PreH20 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH21 : (SolverOutputBridge (3 * n) ((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) t out_before rows)) (PreH22 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH23 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
+  (charArray.full ((out + (t * (sizeof(CHAR) * 8))) + ((0 : Int) * sizeof(CHAR))) 8 after)
+  ** (charArray.full s n text)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "t" ) )) # Int |-> (t))
+  ** (charArray2.missing_i out t (0 : Int) (3 * n) 8 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1) <= (n - k))) (PreH9 : (1 <= p)) (PreH10 : (p < n)) (PreH11 : ((0 : Int) <= t)) (PreH12 : (t < (3 * n))) (PreH13 : ((0 : Int) <= (t + 1))) (PreH14 : ((t + 1) < (3 * n))) (PreH15 : ((t + (2 * (n - p))) < (3 * n))) (PreH16 : (t = ((@Zlength (Int × Int)) ((((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))))))) (PreH17 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH18 : (SolverOutputBridge (3 * n) (((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))) t out_before rows)) (PreH19 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH20 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -924,7 +975,7 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) <= (n - k))) (PreH11 : (1 <= p)) (PreH12 : (p < n)) (PreH13 : ((0 : Int) <= t)) (PreH14 : (t < (3 * n))) (PreH15 : ((0 : Int) <= (t + 1))) (PreH16 : ((t + 1) < (3 * n))) (PreH17 : ((t + (2 * (n - p))) < (3 * n))) (PreH18 : (t = ((@Zlength (Int × Int)) ((((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))))))) (PreH19 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH20 : (SolverOutputBridge (3 * n) (((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))) t out_before rows)) (PreH21 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH22 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -941,7 +992,24 @@ forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge Right
   “ ((t + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (t + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
+forall (__default : (List Int)),
+forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) <= (n - k))) (PreH11 : (1 <= p)) (PreH12 : (p < n)) (PreH13 : ((0 : Int) <= t)) (PreH14 : (t < (3 * n))) (PreH15 : ((0 : Int) <= (t + 1))) (PreH16 : ((t + 1) < (3 * n))) (PreH17 : ((t + (2 * (n - p))) < (3 * n))) (PreH18 : (t = ((@Zlength (Int × Int)) ((((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))))))) (PreH19 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH20 : (SolverOutputBridge (3 * n) (((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))) t out_before rows)) (PreH21 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH22 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
+  (charArray.full ((out + (t * (sizeof(CHAR) * 8))) + ((0 : Int) * sizeof(CHAR))) 8 after)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "t" ) )) # Int |-> (t))
+  ** (charArray.full s n text)
+  ** (charArray2.missing_i out t (0 : Int) (3 * n) 8 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) <= (n - k))) (PreH11 : (1 <= p)) (PreH12 : (p < n)) (PreH13 : ((0 : Int) <= t)) (PreH14 : (t < (3 * n))) (PreH15 : ((0 : Int) <= (t + 1))) (PreH16 : ((t + 1) < (3 * n))) (PreH17 : ((t + (2 * (n - p))) < (3 * n))) (PreH18 : (t = ((@Zlength (Int × Int)) ((((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))))))) (PreH19 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH20 : (SolverOutputBridge (3 * n) (((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))) t out_before rows)) (PreH21 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH22 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -958,7 +1026,24 @@ forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge Right
   “ ((p + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p + 1)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
+forall (__default : (List Int)),
+forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) <= (n - k))) (PreH11 : (1 <= p)) (PreH12 : (p < n)) (PreH13 : ((0 : Int) <= t)) (PreH14 : (t < (3 * n))) (PreH15 : ((0 : Int) <= (t + 1))) (PreH16 : ((t + 1) < (3 * n))) (PreH17 : ((t + (2 * (n - p))) < (3 * n))) (PreH18 : (t = ((@Zlength (Int × Int)) ((((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))))))) (PreH19 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH20 : (SolverOutputBridge (3 * n) (((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))) t out_before rows)) (PreH21 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH22 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
+  (charArray.full ((out + (t * (sizeof(CHAR) * 8))) + ((0 : Int) * sizeof(CHAR))) 8 after)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "t" ) )) # Int |-> ((t + 1)))
+  ** (charArray.full s n text)
+  ** (charArray2.missing_i out t (0 : Int) (3 * n) 8 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
 forall (__default : (List Int)),
 forall (PreH1 : (p >= n)) (PreH2 : (((@Zlength Int) (after)) = 8)) (PreH3 : (ActionSlotBridge (PrintAction ((Znth (p - 1) text (0 : Int)))) (Znth t rows __default) after)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : (k = cursor)) (PreH11 : ((k - 1) <= (n - k))) (PreH12 : (1 <= p)) (PreH13 : (p <= n)) (PreH14 : ((0 : Int) <= t)) (PreH15 : (t < (3 * n))) (PreH16 : ((0 : Int) <= (t + 1))) (PreH17 : ((t + 1) < (3 * n))) (PreH18 : ((p < n) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH19 : ((t + ((2 * (n - p)) + 1)) < (3 * n))) (PreH20 : (t = ((@Zlength (Int × Int)) (((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))))))) (PreH21 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH22 : (SolverOutputBridge (3 * n) ((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) t out_before rows)) (PreH23 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH24 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -975,7 +1060,24 @@ forall (PreH1 : (p >= n)) (PreH2 : (((@Zlength Int) (after)) = 8)) (PreH3 : (Act
   “ ((p + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p + 1)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
+  forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
+forall (__default : (List Int)),
+forall (PreH1 : (p >= n)) (PreH2 : (((@Zlength Int) (after)) = 8)) (PreH3 : (ActionSlotBridge (PrintAction ((Znth (p - 1) text (0 : Int)))) (Znth t rows __default) after)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : (k = cursor)) (PreH11 : ((k - 1) <= (n - k))) (PreH12 : (1 <= p)) (PreH13 : (p <= n)) (PreH14 : ((0 : Int) <= t)) (PreH15 : (t < (3 * n))) (PreH16 : ((0 : Int) <= (t + 1))) (PreH17 : ((t + 1) < (3 * n))) (PreH18 : ((p < n) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH19 : ((t + ((2 * (n - p)) + 1)) < (3 * n))) (PreH20 : (t = ((@Zlength (Int × Int)) (((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))))))) (PreH21 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (LeftFirstPlan (k) (text)))) (PreH22 : (SolverOutputBridge (3 * n) ((LeftWalkPlan (k) (1)) ++ (ForwardSweepPlan (text) (p))) t out_before rows)) (PreH23 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH24 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
+  (charArray.full ((out + (t * (sizeof(CHAR) * 8))) + ((0 : Int) * sizeof(CHAR))) 8 after)
+  ** (charArray.full s n text)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "t" ) )) # Int |-> ((t + 1)))
+  ** (charArray2.missing_i out t (0 : Int) (3 * n) 8 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1) > (n - k))) (PreH9 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH10 : (k <= p)) (PreH11 : (p < n)) (PreH12 : ((0 : Int) <= t)) (PreH13 : (t < (3 * n))) (PreH14 : ((0 : Int) <= (t + 1))) (PreH15 : ((t + 1) < (3 * n))) (PreH16 : (((t + (n - p)) + ((2 * n) - 1)) < (3 * n))) (PreH17 : (t = ((@Zlength (Int × Int)) ((RightWalkPlan (k) (p)))))) (PreH18 : (SolverOutputBridge (3 * n) (RightWalkPlan (k) (p)) t out_before rows)) (PreH19 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH20 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -992,7 +1094,7 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) > (n - k))) (PreH11 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH12 : (k <= p)) (PreH13 : (p < n)) (PreH14 : ((0 : Int) <= t)) (PreH15 : (t < (3 * n))) (PreH16 : ((0 : Int) <= (t + 1))) (PreH17 : ((t + 1) < (3 * n))) (PreH18 : (((t + (n - p)) + ((2 * n) - 1)) < (3 * n))) (PreH19 : (t = ((@Zlength (Int × Int)) ((RightWalkPlan (k) (p)))))) (PreH20 : (SolverOutputBridge (3 * n) (RightWalkPlan (k) (p)) t out_before rows)) (PreH21 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH22 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -1009,7 +1111,24 @@ forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge Right
   “ ((t + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (t + 1)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
+  forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
+forall (__default : (List Int)),
+forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) > (n - k))) (PreH11 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH12 : (k <= p)) (PreH13 : (p < n)) (PreH14 : ((0 : Int) <= t)) (PreH15 : (t < (3 * n))) (PreH16 : ((0 : Int) <= (t + 1))) (PreH17 : ((t + 1) < (3 * n))) (PreH18 : (((t + (n - p)) + ((2 * n) - 1)) < (3 * n))) (PreH19 : (t = ((@Zlength (Int × Int)) ((RightWalkPlan (k) (p)))))) (PreH20 : (SolverOutputBridge (3 * n) (RightWalkPlan (k) (p)) t out_before rows)) (PreH21 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH22 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
+  (charArray.full ((out + (t * (sizeof(CHAR) * 8))) + ((0 : Int) * sizeof(CHAR))) 8 after)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "t" ) )) # Int |-> (t))
+  ** (charArray.full s n text)
+  ** (charArray2.missing_i out t (0 : Int) (3 * n) 8 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) > (n - k))) (PreH11 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH12 : (k <= p)) (PreH13 : (p < n)) (PreH14 : ((0 : Int) <= t)) (PreH15 : (t < (3 * n))) (PreH16 : ((0 : Int) <= (t + 1))) (PreH17 : ((t + 1) < (3 * n))) (PreH18 : (((t + (n - p)) + ((2 * n) - 1)) < (3 * n))) (PreH19 : (t = ((@Zlength (Int × Int)) ((RightWalkPlan (k) (p)))))) (PreH20 : (SolverOutputBridge (3 * n) (RightWalkPlan (k) (p)) t out_before rows)) (PreH21 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH22 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -1026,7 +1145,24 @@ forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge Right
   “ ((p + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p + 1)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
+  forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
+forall (__default : (List Int)),
+forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) > (n - k))) (PreH11 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH12 : (k <= p)) (PreH13 : (p < n)) (PreH14 : ((0 : Int) <= t)) (PreH15 : (t < (3 * n))) (PreH16 : ((0 : Int) <= (t + 1))) (PreH17 : ((t + 1) < (3 * n))) (PreH18 : (((t + (n - p)) + ((2 * n) - 1)) < (3 * n))) (PreH19 : (t = ((@Zlength (Int × Int)) ((RightWalkPlan (k) (p)))))) (PreH20 : (SolverOutputBridge (3 * n) (RightWalkPlan (k) (p)) t out_before rows)) (PreH21 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH22 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
+  (charArray.full ((out + (t * (sizeof(CHAR) * 8))) + ((0 : Int) * sizeof(CHAR))) 8 after)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "t" ) )) # Int |-> ((t + 1)))
+  ** (charArray.full s n text)
+  ** (charArray2.missing_i out t (0 : Int) (3 * n) 8 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_29 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1) > (n - k))) (PreH9 : ((0 : Int) <= p)) (PreH10 : (p <= n)) (PreH11 : ((0 : Int) <= t)) (PreH12 : (t < (3 * n))) (PreH13 : ((p > (0 : Int)) -> ((t + ((2 * p) - 1)) < (3 * n)))) (PreH14 : (t = ((@Zlength (Int × Int)) (((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))))))) (PreH15 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH16 : (SolverOutputBridge (3 * n) ((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) t out_before rows)) (PreH17 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) ,
@@ -1042,7 +1178,7 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_30 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1) > (n - k))) (PreH9 : (1 <= p)) (PreH10 : (p <= n)) (PreH11 : ((0 : Int) <= t)) (PreH12 : (t < (3 * n))) (PreH13 : ((0 : Int) <= (t + 1))) (PreH14 : ((t + 1) < (3 * n))) (PreH15 : ((p > 1) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH16 : ((t + ((2 * p) - 1)) < (3 * n))) (PreH17 : (t = ((@Zlength (Int × Int)) (((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))))))) (PreH18 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH19 : (SolverOutputBridge (3 * n) ((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) t out_before rows)) (PreH20 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH21 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -1059,7 +1195,7 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1
   “ ((p - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p - 1)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1) > (n - k))) (PreH9 : (1 <= p)) (PreH10 : (p <= n)) (PreH11 : ((0 : Int) <= t)) (PreH12 : (t < (3 * n))) (PreH13 : ((0 : Int) <= (t + 1))) (PreH14 : ((t + 1) < (3 * n))) (PreH15 : ((p > 1) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH16 : ((t + ((2 * p) - 1)) < (3 * n))) (PreH17 : (t = ((@Zlength (Int × Int)) (((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))))))) (PreH18 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH19 : (SolverOutputBridge (3 * n) ((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) t out_before rows)) (PreH20 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH21 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -1076,7 +1212,7 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1) > (n - k))) (PreH9 : (1 <= p)) (PreH10 : (p <= n)) (PreH11 : ((0 : Int) <= t)) (PreH12 : (t < (3 * n))) (PreH13 : ((0 : Int) <= (t + 1))) (PreH14 : ((t + 1) < (3 * n))) (PreH15 : ((p > 1) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH16 : ((t + ((2 * p) - 1)) < (3 * n))) (PreH17 : (t = ((@Zlength (Int × Int)) (((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))))))) (PreH18 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH19 : (SolverOutputBridge (3 * n) ((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) t out_before rows)) (PreH20 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH21 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -1093,7 +1229,7 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_33 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge (PrintAction ((Znth (p - 1) text (0 : Int)))) (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) > (n - k))) (PreH11 : (1 <= p)) (PreH12 : (p <= n)) (PreH13 : ((0 : Int) <= t)) (PreH14 : (t < (3 * n))) (PreH15 : ((0 : Int) <= (t + 1))) (PreH16 : ((t + 1) < (3 * n))) (PreH17 : ((p > 1) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH18 : ((t + ((2 * p) - 1)) < (3 * n))) (PreH19 : (t = ((@Zlength (Int × Int)) (((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))))))) (PreH20 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH21 : (SolverOutputBridge (3 * n) ((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) t out_before rows)) (PreH22 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH23 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -1110,7 +1246,24 @@ forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge (Prin
   “ ((t + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (t + 1)) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_34 : Prop :=
+  forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
+forall (__default : (List Int)),
+forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge (PrintAction ((Znth (p - 1) text (0 : Int)))) (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) > (n - k))) (PreH11 : (1 <= p)) (PreH12 : (p <= n)) (PreH13 : ((0 : Int) <= t)) (PreH14 : (t < (3 * n))) (PreH15 : ((0 : Int) <= (t + 1))) (PreH16 : ((t + 1) < (3 * n))) (PreH17 : ((p > 1) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH18 : ((t + ((2 * p) - 1)) < (3 * n))) (PreH19 : (t = ((@Zlength (Int × Int)) (((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))))))) (PreH20 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH21 : (SolverOutputBridge (3 * n) ((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) t out_before rows)) (PreH22 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH23 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
+  (charArray.full ((out + (t * (sizeof(CHAR) * 8))) + ((0 : Int) * sizeof(CHAR))) 8 after)
+  ** (charArray.full s n text)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "t" ) )) # Int |-> (t))
+  ** (charArray2.missing_i out t (0 : Int) (3 * n) 8 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_35 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge (PrintAction ((Znth (p - 1) text (0 : Int)))) (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) > (n - k))) (PreH11 : (1 <= p)) (PreH12 : (p <= n)) (PreH13 : ((0 : Int) <= t)) (PreH14 : (t < (3 * n))) (PreH15 : ((0 : Int) <= (t + 1))) (PreH16 : ((t + 1) < (3 * n))) (PreH17 : ((p > 1) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH18 : ((t + ((2 * p) - 1)) < (3 * n))) (PreH19 : (t = ((@Zlength (Int × Int)) (((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))))))) (PreH20 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH21 : (SolverOutputBridge (3 * n) ((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) t out_before rows)) (PreH22 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH23 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -1127,7 +1280,7 @@ forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge (Prin
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_36 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1) > (n - k))) (PreH9 : (1 < p)) (PreH10 : (p <= n)) (PreH11 : ((0 : Int) <= t)) (PreH12 : (t < (3 * n))) (PreH13 : ((0 : Int) <= (t + 1))) (PreH14 : ((t + 1) < (3 * n))) (PreH15 : ((t + (2 * (p - 1))) < (3 * n))) (PreH16 : (t = ((@Zlength (Int × Int)) ((((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))))))) (PreH17 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH18 : (SolverOutputBridge (3 * n) (((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))) t out_before rows)) (PreH19 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH20 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -1144,7 +1297,7 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_37 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftAction (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) > (n - k))) (PreH11 : (1 < p)) (PreH12 : (p <= n)) (PreH13 : ((0 : Int) <= t)) (PreH14 : (t < (3 * n))) (PreH15 : ((0 : Int) <= (t + 1))) (PreH16 : ((t + 1) < (3 * n))) (PreH17 : ((t + (2 * (p - 1))) < (3 * n))) (PreH18 : (t = ((@Zlength (Int × Int)) ((((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))))))) (PreH19 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH20 : (SolverOutputBridge (3 * n) (((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))) t out_before rows)) (PreH21 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH22 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -1161,7 +1314,24 @@ forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftA
   “ ((t + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (t + 1)) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_38 : Prop :=
+  forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
+forall (__default : (List Int)),
+forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftAction (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) > (n - k))) (PreH11 : (1 < p)) (PreH12 : (p <= n)) (PreH13 : ((0 : Int) <= t)) (PreH14 : (t < (3 * n))) (PreH15 : ((0 : Int) <= (t + 1))) (PreH16 : ((t + 1) < (3 * n))) (PreH17 : ((t + (2 * (p - 1))) < (3 * n))) (PreH18 : (t = ((@Zlength (Int × Int)) ((((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))))))) (PreH19 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH20 : (SolverOutputBridge (3 * n) (((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))) t out_before rows)) (PreH21 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH22 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
+  (charArray.full ((out + (t * (sizeof(CHAR) * 8))) + ((0 : Int) * sizeof(CHAR))) 8 after)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "t" ) )) # Int |-> (t))
+  ** (charArray.full s n text)
+  ** (charArray2.missing_i out t (0 : Int) (3 * n) 8 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftAction (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) > (n - k))) (PreH11 : (1 < p)) (PreH12 : (p <= n)) (PreH13 : ((0 : Int) <= t)) (PreH14 : (t < (3 * n))) (PreH15 : ((0 : Int) <= (t + 1))) (PreH16 : ((t + 1) < (3 * n))) (PreH17 : ((t + (2 * (p - 1))) < (3 * n))) (PreH18 : (t = ((@Zlength (Int × Int)) ((((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))))))) (PreH19 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH20 : (SolverOutputBridge (3 * n) (((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))) t out_before rows)) (PreH21 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH22 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -1178,7 +1348,24 @@ forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftA
   “ ((p - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p - 1)) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_40 : Prop :=
+  forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
+forall (__default : (List Int)),
+forall (PreH1 : (((@Zlength Int) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftAction (Znth t rows __default) after)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1) > (n - k))) (PreH11 : (1 < p)) (PreH12 : (p <= n)) (PreH13 : ((0 : Int) <= t)) (PreH14 : (t < (3 * n))) (PreH15 : ((0 : Int) <= (t + 1))) (PreH16 : ((t + 1) < (3 * n))) (PreH17 : ((t + (2 * (p - 1))) < (3 * n))) (PreH18 : (t = ((@Zlength (Int × Int)) ((((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))))))) (PreH19 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH20 : (SolverOutputBridge (3 * n) (((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) ++ ((PrintAction ((Znth (p - 1) text (0 : Int)))) :: (@List.nil (Int × Int)))) t out_before rows)) (PreH21 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH22 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
+  (charArray.full ((out + (t * (sizeof(CHAR) * 8))) + ((0 : Int) * sizeof(CHAR))) 8 after)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "t" ) )) # Int |-> ((t + 1)))
+  ** (charArray.full s n text)
+  ** (charArray2.missing_i out t (0 : Int) (3 * n) 8 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_41 : Prop :=
   forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
 forall (__default : (List Int)),
 forall (PreH1 : (p <= 1)) (PreH2 : (((@Zlength Int) (after)) = 8)) (PreH3 : (ActionSlotBridge (PrintAction ((Znth (p - 1) text (0 : Int)))) (Znth t rows __default) after)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : (k = cursor)) (PreH11 : ((k - 1) > (n - k))) (PreH12 : (1 <= p)) (PreH13 : (p <= n)) (PreH14 : ((0 : Int) <= t)) (PreH15 : (t < (3 * n))) (PreH16 : ((0 : Int) <= (t + 1))) (PreH17 : ((t + 1) < (3 * n))) (PreH18 : ((p > 1) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH19 : ((t + ((2 * p) - 1)) < (3 * n))) (PreH20 : (t = ((@Zlength (Int × Int)) (((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))))))) (PreH21 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH22 : (SolverOutputBridge (3 * n) ((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) t out_before rows)) (PreH23 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH24 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
@@ -1194,6 +1381,23 @@ forall (PreH1 : (p <= 1)) (PreH2 : (((@Zlength Int) (after)) = 8)) (PreH3 : (Act
 |--
   “ ((p - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p - 1)) ”
+
+noncomputable def solver_safety_wit_42 : Prop :=
+  forall (cursor : Int) (text : (List Int)) (out_before : (List (List Int))) (s : Int) (n : Int) (k : Int) (out : Int) (rows : (List (List Int))) (p : Int) (t : Int) (after : (List Int)) ,
+forall (__default : (List Int)),
+forall (PreH1 : (p <= 1)) (PreH2 : (((@Zlength Int) (after)) = 8)) (PreH3 : (ActionSlotBridge (PrintAction ((Znth (p - 1) text (0 : Int)))) (Znth t rows __default) after)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((((((65 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 90)) ∨ ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57))) ∨ ((Znth j text (0 : Int)) = 46)) ∨ ((Znth j text (0 : Int)) = 33)) ∨ ((Znth j text (0 : Int)) = 44)) ∨ ((Znth j text (0 : Int)) = 63)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : (k = cursor)) (PreH11 : ((k - 1) > (n - k))) (PreH12 : (1 <= p)) (PreH13 : (p <= n)) (PreH14 : ((0 : Int) <= t)) (PreH15 : (t < (3 * n))) (PreH16 : ((0 : Int) <= (t + 1))) (PreH17 : ((t + 1) < (3 * n))) (PreH18 : ((p > 1) -> (((0 : Int) <= (t + 2)) ∧ ((t + 2) < (3 * n))))) (PreH19 : ((t + ((2 * p) - 1)) < (3 * n))) (PreH20 : (t = ((@Zlength (Int × Int)) (((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))))))) (PreH21 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.Spec  k text (RightFirstPlan (k) (text)))) (PreH22 : (SolverOutputBridge (3 * n) ((RightWalkPlan (k) (n)) ++ (BackwardSweepPlan (text) (p))) t out_before rows)) (PreH23 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < (3 * n))) -> (((@Zlength Int) ((Znth i rows __default))) = 8))) (PreH24 : (((@Zlength Int) ((Znth t rows __default))) = 8)) ,
+  (charArray.full ((out + (t * (sizeof(CHAR) * 8))) + ((0 : Int) * sizeof(CHAR))) 8 after)
+  ** (charArray.full s n text)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "t" ) )) # Int |-> ((t + 1)))
+  ** (charArray2.missing_i out t (0 : Int) (3 * n) 8 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -2565,6 +2769,18 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_28 : solver_safety_wit_28
   proof_of_solver_safety_wit_29 : solver_safety_wit_29
   proof_of_solver_safety_wit_30 : solver_safety_wit_30
+  proof_of_solver_safety_wit_31 : solver_safety_wit_31
+  proof_of_solver_safety_wit_32 : solver_safety_wit_32
+  proof_of_solver_safety_wit_33 : solver_safety_wit_33
+  proof_of_solver_safety_wit_34 : solver_safety_wit_34
+  proof_of_solver_safety_wit_35 : solver_safety_wit_35
+  proof_of_solver_safety_wit_36 : solver_safety_wit_36
+  proof_of_solver_safety_wit_37 : solver_safety_wit_37
+  proof_of_solver_safety_wit_38 : solver_safety_wit_38
+  proof_of_solver_safety_wit_39 : solver_safety_wit_39
+  proof_of_solver_safety_wit_40 : solver_safety_wit_40
+  proof_of_solver_safety_wit_41 : solver_safety_wit_41
+  proof_of_solver_safety_wit_42 : solver_safety_wit_42
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

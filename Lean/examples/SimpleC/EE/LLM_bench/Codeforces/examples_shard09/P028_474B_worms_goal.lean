@@ -613,6 +613,25 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solver_safety_wit_8 : Prop :=
+  forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) (prefix_next : (List Int)) (i : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH7 : (Pre pile_sizes worm_queries)) (PreH8 : (n = ((@Zlength Int) (pile_sizes)))) (PreH9 : (m = ((@Zlength Int) (worm_queries)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (((@Zlength Int) (prefix_next)) = (i + 2))) (PreH13 : (PrefixSumsPrefix pile_sizes prefix_next)) ,
+  ((( &( "piles" ) )) # Ptr |-> (piles))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "queries" ) )) # Ptr |-> (queries))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full piles n pile_sizes)
+  ** (int64Array.full queries m worm_queries)
+  ** (intArray.full_shape out m)
+  ** (int64Array.seg pre (0 : Int) (i + 2) prefix_next)
+  ** (int64Array.seg_shape pre (i + 2) (n + 1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) («prefix» : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH7 : (Pre pile_sizes worm_queries)) (PreH8 : (n = ((@Zlength Int) (pile_sizes)))) (PreH9 : (m = ((@Zlength Int) (worm_queries)))) (PreH10 : (PrefixSums pile_sizes «prefix»)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -630,7 +649,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) («prefix» : (List Int)) (result_next : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH7 : (Pre pile_sizes worm_queries)) (PreH8 : (n = ((@Zlength Int) (pile_sizes)))) (PreH9 : (m = ((@Zlength Int) (worm_queries)))) (PreH10 : (PrefixSums pile_sizes «prefix»)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < m)) (PreH13 : (((@Zlength Int) (result_next)) = (i + 1))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (i + 1))) -> (PileIndex pile_sizes (Znth j worm_queries (0 : Int)) (Znth j result_next (0 : Int))))) ,
   ((( &( "piles" ) )) # Ptr |-> (piles))
@@ -648,6 +667,25 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) («prefix» : (List Int)) (result_next : (List Int)) (i : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH7 : (Pre pile_sizes worm_queries)) (PreH8 : (n = ((@Zlength Int) (pile_sizes)))) (PreH9 : (m = ((@Zlength Int) (worm_queries)))) (PreH10 : (PrefixSums pile_sizes «prefix»)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < m)) (PreH13 : (((@Zlength Int) (result_next)) = (i + 1))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (i + 1))) -> (PileIndex pile_sizes (Znth j worm_queries (0 : Int)) (Znth j result_next (0 : Int))))) ,
+  ((( &( "piles" ) )) # Ptr |-> (piles))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "queries" ) )) # Ptr |-> (queries))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full piles n pile_sizes)
+  ** (int64Array.full queries m worm_queries)
+  ** (intArray.seg out (0 : Int) (i + 1) result_next)
+  ** (intArray.seg_shape out (i + 1) m)
+  ** (int64Array.full pre (n + 1) «prefix»)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) ,
@@ -1505,6 +1543,8 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_11 : solver_entail_wit_11
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1

@@ -7,7 +7,7 @@ Local Open Scope sac.
 
 (* Part 5: one expensive safety subproof. *)
 
-Lemma proof_of_solver_safety_wit_31_split_goal_1 : solver_safety_wit_31_split_goal_1.
+Lemma proof_of_solver_safety_wit_32_split_goal_1 : solver_safety_wit_32_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold P082ColumnProgress in PreH29.

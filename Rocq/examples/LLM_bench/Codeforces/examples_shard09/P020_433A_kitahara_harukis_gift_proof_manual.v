@@ -6,7 +6,7 @@ Require Import SimpleC.StdLib.string_lib.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_lib.
 Local Open Scope sac.
 
-Lemma proof_of_solver_safety_wit_4_split_goal_1 : solver_safety_wit_4_split_goal_1.
+Lemma proof_of_solver_safety_wit_5_split_goal_1 : solver_safety_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (weight_values_of_explicit_require weights n PreH3 PreH2) as Hweights.
@@ -25,7 +25,7 @@ Proof.
     dump_pre_spatial. change INT_MAX with 2147483647. lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_4_split_goal_2 : solver_safety_wit_4_split_goal_2.
+Lemma proof_of_solver_safety_wit_5_split_goal_2 : solver_safety_wit_5_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (weight_values_of_explicit_require weights n PreH3 PreH2) as Hweights.
@@ -40,11 +40,11 @@ Proof.
   - dump_pre_spatial. change INT_MIN with (-2147483648). lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_4 : solver_safety_wit_4.
+Lemma proof_of_solver_safety_wit_5 : solver_safety_wit_5.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_4_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_4_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_5_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_5_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.

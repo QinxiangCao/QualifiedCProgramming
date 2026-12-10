@@ -14,6 +14,9 @@ from proving import load_proving_context, merge_groups, prepare_groups
 
 
 def _context(state: dict, task: dict):
+    if state.get("backend") == "isabelle":
+        from isabelle_backend.proving import load_context
+        return load_context(state, task)
     source_id = task.get("source_vc_checking")
     plan = (attempt_paths(state, state["attempts"][source_id])["group_plan"] if source_id
             else Path(state["report_root"]) / "group_plan.json")
@@ -37,6 +40,9 @@ def _respond(state: dict, result: dict) -> int:
 def _drift(state: dict, task: dict) -> list[str]:
     errors = _current_files_errors(state)
     if errors:
+        if state.get("task_kind") == "strategy":
+            state["current_blockers"] = [{"failure_class": "strategy-input", "message": errors[0]}]
+            return errors
         state["pending_retry"] = {"phase": "annotation", "reason": "current-file-drift", "previous_attempt": task["attempt_id"]}
         state["current_blockers"] = [{"failure_class": "current-file-drift", "message": errors[0]}]
     return errors
@@ -109,16 +115,21 @@ def vc_proving_verify(args) -> int:
     context = _context(state, task)
     result = merge_groups(context)
     if result["status"] == "passed":
-        overlays = {Path(state["target_files"][role]): Path(result["candidate"][field])
+        if state.get("backend") == "isabelle":
+            from isabelle_backend.tooling import check_package
+            checked = check_package(state, Path(result["directory"]), mode="strict" if state.get("task_kind") == "strategy" else "project",
+                                    report=context.report_directory / "parent-check.json")
+        else:
+            overlays = {Path(state["target_files"][role]): Path(result["candidate"][field])
                     for role, field in (("proof_manual_file", "proof_manual"), ("formal_case_lib", "formal_case_lib"))
                     if result["candidate"][field] is not None}
-        checked = run_coqc_check(
-            workspace_root=Path(state["main_root"]),
-            build_workspace=Path(state["run_root"]) / "_coq_builds" / task["attempt_id"] / "parent" / "src",
-            target_file=Path(state["target_files"]["goal_check_file"]), target_kind="parent",
-            current_case_anchor=Path(state["target_files"]["proof_auto_file"]), overlays=overlays,
-        )
-        result["coq_check"] = checked
+            checked = run_coqc_check(
+                workspace_root=Path(state["main_root"]),
+                build_workspace=Path(state["run_root"]) / "_coq_builds" / task["attempt_id"] / "parent" / "src",
+                target_file=Path(state["target_files"]["goal_check_file"]), target_kind="parent",
+                current_case_anchor=Path(state["target_files"]["proof_auto_file"]), overlays=overlays,
+            )
+        result["proof_check" if state.get("backend") == "isabelle" else "coq_check"] = checked
         result["status"] = checked["status"]
     fresh = _load_state(Path(state["run_root"]))
     if fresh["generation"] != state["generation"] or fresh["run_control"]["status"] == "paused":

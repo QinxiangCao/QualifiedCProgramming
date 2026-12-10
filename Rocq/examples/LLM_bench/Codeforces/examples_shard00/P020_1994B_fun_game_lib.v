@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Relations.Relation_Operators.
+From Stdlib Require Import ZArith List Relation_Operators.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -29,8 +27,7 @@ Definition Spec (s t : list Z) (out : Z) : Prop :=
   (out = 0 \/ out = 1) /\
   (out = 1 <-> clos_refl_trans OneGameAction s t).
 
-Require Import Coq.Bool.Bool.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Bool Lia.
 Lemma zlength_replace_znth__game_semantics :
   forall {A : Type} (l : list A) n (v : A),
     Zlength (replace_Znth n v l) = Zlength l.

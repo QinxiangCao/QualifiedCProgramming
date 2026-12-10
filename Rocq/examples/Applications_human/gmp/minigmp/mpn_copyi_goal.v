@@ -7,6 +7,48 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpn_copyi.
+Definition non_alias : naive_C_Rules.Spec ([ * u32;  * u32; i32], void)%ctype :=
+  fun F =>
+ALL (val: Z),
+HoareFun ([ * u32;  * u32; i32], void)%ctype
+  (fun '((_ as d), ((_ as s), (_ as n))) =>
+  ((mpd_store_Z UINT_MOD s val n )
+  **  (UIntArray.undef_full d n )))
+  (fun '((_ as d), ((_ as s), (_ as n))) (_ : unit) =>
+  ((mpd_store_Z UINT_MOD s val n )
+  **  (mpd_store_Z UINT_MOD d val n )))
+  F.
+Definition shifted : naive_C_Rules.Spec ([ * u32;  * u32; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (off: Z),
+HoareFun ([ * u32;  * u32; i32], void)%ctype
+  (fun '((_ as d), ((_ as s), (_ as n))) =>
+  (“ (n >= 0) ”
+  &&  “ ((n + off ) <= INT_MAX) ”
+  &&  “ (off >= 0) ”
+  &&  “ (s = (d + (off * sizeof(UINT)))) ”
+  &&  “ (((@Zlength Z) (l)) = (n + off )) ”
+  &&  “ (list_within_bound UINT_MOD l ) ”
+  &&  (UIntArray.full d (n + off ) l )))
+  (fun '((_ as d), ((_ as s), (_ as n))) (_ : unit) =>
+  ((UIntArray.seg d 0 n ((@sublist Z) (off) ((off + n )) (l)) )
+  **  (UIntArray.seg d n (n + off ) ((@sublist Z) (n) ((n + off )) (l)) )))
+  F.
+End mpn_copyi.
+End Specs.
+
+Module FnPtrSpec.
+Module mpn_copyi.
+Definition non_alias : Assertion :=
+  func_ptr_spec ( &( "mpn_copyi" ) ) Specs.mpn_copyi.non_alias.
+Definition shifted : Assertion :=
+  func_ptr_spec ( &( "mpn_copyi" ) ) Specs.mpn_copyi.shifted.
+End mpn_copyi.
+End FnPtrSpec.
+
 (*----- Function mpn_copyi -----*)
 
 Definition mpn_copyi_safety_wit_1_shifted :=
@@ -73,7 +115,21 @@ forall (l: (@list Z)) (off: Z) (d: Z) (s: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (P
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition mpn_copyi_safety_wit_6_off_pos :=
+Definition mpn_copyi_safety_wit_6_off_zero :=
+forall (l: (@list Z)) (off: Z) (d: Z) (s: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (off = 0)) (PreH3 : (n >= 0)) (PreH4 : (s = d)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Z) (l)) = n)) (PreH8 : (list_within_bound UINT_MOD l )) (PreH9 : (off = 0)) (PreH10 : (n >= 0)) (PreH11 : ((n + off ) <= INT_MAX)) (PreH12 : (s = (d + (off * sizeof(UINT))))) (PreH13 : (((@Zlength Z) (l)) = (n + off ))) (PreH14 : (list_within_bound UINT_MOD l )),
+  (UIntArray.seg d i (i + 1 ) ((@sublist Z) (i) ((i + 1 )) (l)) )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+  **  ((( &( "s" ) )) # Ptr  |-> d)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (UIntArray.seg d (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (l)) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (UIntArray.seg d 0 i ((@sublist Z) (0) (i) (l)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_copyi_safety_wit_7_off_pos :=
 forall (l: (@list Z)) (off: Z) (d: Z) (s: Z) (n: Z) (i: Z)  (PreH1 : (s = (d + (off * sizeof(UINT))))) (PreH2 : (i < n)) (PreH3 : (off > 0)) (PreH4 : (n >= 0)) (PreH5 : ((n + off ) <= INT_MAX)) (PreH6 : (s = (d + (off * sizeof(UINT))))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Z) (l)) = (n + off ))) (PreH10 : (list_within_bound UINT_MOD l )) (PreH11 : (off > 0)) (PreH12 : (n >= 0)) (PreH13 : ((n + off ) <= INT_MAX)) (PreH14 : (s = (d + (off * sizeof(UINT))))) (PreH15 : (((@Zlength Z) (l)) = (n + off ))) (PreH16 : (list_within_bound UINT_MOD l )),
   (UIntArray.seg d i (i + 1 ) ((@replace_Znth Z) ((i - i )) ((Znth (i - i ) ((@sublist Z) ((off + i )) (((off + i ) + 1 )) (l)) 0)) (((@sublist Z) (i) ((i + 1 )) (l)))) )
   **  (UIntArray.seg s i (i + 1 ) ((@sublist Z) ((off + i )) (((off + i ) + 1 )) (l)) )
@@ -89,7 +145,23 @@ forall (l: (@list Z)) (off: Z) (d: Z) (s: Z) (n: Z) (i: Z)  (PreH1 : (s = (d + (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition mpn_copyi_safety_wit_7_non_alias :=
+Definition mpn_copyi_safety_wit_8_off_pos :=
+forall (l: (@list Z)) (off: Z) (d: Z) (s: Z) (n: Z) (i: Z)  (PreH1 : (s = (d + (off * sizeof(UINT))))) (PreH2 : (i < n)) (PreH3 : (off > 0)) (PreH4 : (n >= 0)) (PreH5 : ((n + off ) <= INT_MAX)) (PreH6 : (s = (d + (off * sizeof(UINT))))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Z) (l)) = (n + off ))) (PreH10 : (list_within_bound UINT_MOD l )) (PreH11 : (off > 0)) (PreH12 : (n >= 0)) (PreH13 : ((n + off ) <= INT_MAX)) (PreH14 : (s = (d + (off * sizeof(UINT))))) (PreH15 : (((@Zlength Z) (l)) = (n + off ))) (PreH16 : (list_within_bound UINT_MOD l )),
+  (UIntArray.seg d i (i + 1 ) ((@replace_Znth Z) ((i - i )) ((Znth (i - i ) ((@sublist Z) ((off + i )) (((off + i ) + 1 )) (l)) 0)) (((@sublist Z) (i) ((i + 1 )) (l)))) )
+  **  (UIntArray.seg s i (i + 1 ) ((@sublist Z) ((off + i )) (((off + i ) + 1 )) (l)) )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (UIntArray.seg d (i + 1 ) (off + i ) ((@sublist Z) ((i + 1 )) ((off + i )) (l)) )
+  **  (UIntArray.seg d ((off + i ) + 1 ) (n + off ) ((@sublist Z) (((off + i ) + 1 )) ((n + off )) (l)) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (UIntArray.seg d 0 i ((@sublist Z) (off) ((off + i )) (l)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_copyi_safety_wit_9_non_alias :=
 forall (val: Z) (d: Z) (s: Z) (n: Z) (l: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (((@Zlength Z) (l)) = n)) (PreH5 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH6 : (list_within_bound UINT_MOD l )),
   (UIntArray.full d (i + 1 ) ((@app Z) (((@sublist Z) (0) (i) (l))) (((@cons Z) ((Znth i l 0)) ((@nil Z))))) )
   **  (UIntArray.undef_seg d (i + 1 ) n )
@@ -101,6 +173,20 @@ forall (val: Z) (d: Z) (s: Z) (n: Z) (l: (@list Z)) (i: Z)  (PreH1 : (i < n)) (P
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition mpn_copyi_safety_wit_10_non_alias :=
+forall (val: Z) (d: Z) (s: Z) (n: Z) (l: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (((@Zlength Z) (l)) = n)) (PreH5 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH6 : (list_within_bound UINT_MOD l )),
+  (UIntArray.full d (i + 1 ) ((@app Z) (((@sublist Z) (0) (i) (l))) (((@cons Z) ((Znth i l 0)) ((@nil Z))))) )
+  **  (UIntArray.undef_seg d (i + 1 ) n )
+  **  (UIntArray.full s n l )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_copyi_entail_wit_1_off_zero :=
@@ -779,8 +865,11 @@ Axiom proof_of_mpn_copyi_safety_wit_2_off_zero : mpn_copyi_safety_wit_2_off_zero
 Axiom proof_of_mpn_copyi_safety_wit_3_off_pos : mpn_copyi_safety_wit_3_off_pos.
 Axiom proof_of_mpn_copyi_safety_wit_4_non_alias : mpn_copyi_safety_wit_4_non_alias.
 Axiom proof_of_mpn_copyi_safety_wit_5_off_zero : mpn_copyi_safety_wit_5_off_zero.
-Axiom proof_of_mpn_copyi_safety_wit_6_off_pos : mpn_copyi_safety_wit_6_off_pos.
-Axiom proof_of_mpn_copyi_safety_wit_7_non_alias : mpn_copyi_safety_wit_7_non_alias.
+Axiom proof_of_mpn_copyi_safety_wit_6_off_zero : mpn_copyi_safety_wit_6_off_zero.
+Axiom proof_of_mpn_copyi_safety_wit_7_off_pos : mpn_copyi_safety_wit_7_off_pos.
+Axiom proof_of_mpn_copyi_safety_wit_8_off_pos : mpn_copyi_safety_wit_8_off_pos.
+Axiom proof_of_mpn_copyi_safety_wit_9_non_alias : mpn_copyi_safety_wit_9_non_alias.
+Axiom proof_of_mpn_copyi_safety_wit_10_non_alias : mpn_copyi_safety_wit_10_non_alias.
 Axiom proof_of_mpn_copyi_entail_wit_1_off_zero : mpn_copyi_entail_wit_1_off_zero.
 Axiom proof_of_mpn_copyi_entail_wit_2_off_pos : mpn_copyi_entail_wit_2_off_pos.
 Axiom proof_of_mpn_copyi_entail_wit_3_off_zero : mpn_copyi_entail_wit_3_off_zero.

@@ -116,8 +116,8 @@ theorem proof_of_arr_sum_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sum_g
   have heq := sum_at_end l n ret i (by omega) (by omega) (by assumption) (by assumption)
   entailer!
 
-theorem proof_of_arr_sum_do_while_safety_wit_6 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_do_while_safety_wit_6 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_do_while_safety_wit_6
+theorem proof_of_arr_sum_do_while_safety_wit_8 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_do_while_safety_wit_8 := by
+  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_do_while_safety_wit_8
   simp only [array_context_eq]
   left
   pre_process

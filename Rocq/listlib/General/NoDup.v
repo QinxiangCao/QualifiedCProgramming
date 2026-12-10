@@ -1,6 +1,4 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Logic.Classical.
-Require Import Permutation.
+From Stdlib Require Import List Classical Permutation.
 
 Lemma Nodup_exists_repetition: forall {A: Type} (l: list A),
   ~ NoDup l -> 

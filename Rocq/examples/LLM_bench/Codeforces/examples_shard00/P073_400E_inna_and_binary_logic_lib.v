@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -155,8 +154,7 @@ Proof.
   intros i Hi. apply Hanswers. now rewrite <- Hout.
 Qed.
 
-Require Import Coq.micromega.Psatz.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Psatz Lia.
 Lemma P073Mid_sublist__build_recursive : forall l r,
   0 <= l -> r-l > 1 ->
   l < (l+r)/2 < r /\ Z.quot (l+r) 2 = (l+r)/2.

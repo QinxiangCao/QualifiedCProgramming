@@ -107,6 +107,30 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_37 : solver_safety_wit_37.
 Proof. Admitted.
 
+Lemma proof_of_solver_safety_wit_38 : solver_safety_wit_38.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_39 : solver_safety_wit_39.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_40 : solver_safety_wit_40.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_41 : solver_safety_wit_41.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_42 : solver_safety_wit_42.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_43 : solver_safety_wit_43.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_44 : solver_safety_wit_44.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_45 : solver_safety_wit_45.
+Proof. Admitted.
+
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Proof. Admitted.
 

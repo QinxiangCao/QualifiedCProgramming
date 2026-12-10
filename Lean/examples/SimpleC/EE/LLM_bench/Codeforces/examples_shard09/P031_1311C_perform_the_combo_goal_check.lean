@@ -8,6 +8,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_com
 
 def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_goal.VC_Correct where
   proof_of_memset_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_proof_auto.proof_of_memset_safety_wit_1
+  proof_of_memset_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_proof_auto.proof_of_memset_safety_wit_2
   proof_of_memset_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_proof_auto.proof_of_memset_partial_solve_wit_1
   proof_of_solver_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_proof_auto.proof_of_solver_safety_wit_1
   proof_of_solver_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_proof_auto.proof_of_solver_safety_wit_2
@@ -33,6 +34,8 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C
   proof_of_solver_safety_wit_23 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_proof_auto.proof_of_solver_safety_wit_23
   proof_of_solver_safety_wit_24 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_proof_auto.proof_of_solver_safety_wit_24
   proof_of_solver_safety_wit_25 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_proof_auto.proof_of_solver_safety_wit_25
+  proof_of_solver_safety_wit_26 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_proof_auto.proof_of_solver_safety_wit_26
+  proof_of_solver_safety_wit_27 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_proof_auto.proof_of_solver_safety_wit_27
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_proof_auto.proof_of_solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_proof_auto.proof_of_solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_proof_auto.proof_of_solver_partial_solve_wit_3

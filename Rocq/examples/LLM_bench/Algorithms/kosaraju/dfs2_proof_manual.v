@@ -419,17 +419,6 @@ Qed.
 
 Lemma proof_of_dfs2_entail_wit_3_2_split_goal_1 : dfs2_entail_wit_3_2_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  destruct (Z_lt_ge_dec j i) as [Hlt | Hge].
-  - apply PreH19; lia.
-  - assert (j = i) by lia.
-    subst j.
-    rewrite <- PreH26.
-    exact PreH1.
-Qed.
-
-Lemma proof_of_dfs2_entail_wit_3_2_split_goal_2 : dfs2_entail_wit_3_2_split_goal_2.
-Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   eapply dfs2_skip_close; eauto.
   - rewrite <- PreH7; exact PreH10.
@@ -449,7 +438,6 @@ Lemma proof_of_dfs2_entail_wit_3_2 : dfs2_entail_wit_3_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_dfs2_entail_wit_3_2_split_goal_1.
-  - Goal_apply proof_of_dfs2_entail_wit_3_2_split_goal_2.
 Qed. 
 
 Lemma proof_of_dfs2_return_wit_1_split_goal_1 : dfs2_return_wit_1_split_goal_1.

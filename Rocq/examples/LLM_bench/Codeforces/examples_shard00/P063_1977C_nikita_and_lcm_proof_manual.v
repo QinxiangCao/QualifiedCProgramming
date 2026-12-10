@@ -231,17 +231,17 @@ Proof.
   Goal_apply proof_of_cmp_int_return_wit_3_split_goal_1.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
+
+Lemma verified_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  apply PreH3.
-  lia.
-Qed.
-
-Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
-Proof.
-  aggressive_pre_process.
-  Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
+  assert (Hrange : forall k : Z, 0 <= k < n ->
+    1 <= Znth k input_values 0 <= 1000000000).
+  { intros k Hk. apply PreH3. lia. }
+  Exists input_values.
+  split_pure_spatial.
+  - cancel.
+  - split_pures; dump_pre_spatial; try assumption; try reflexivity; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
@@ -468,9 +468,16 @@ Qed.
 
 
 
+(* Preserve the registered comparator specification while reusing the
+   existing split-goal proofs below. *)
+Local Ltac aggressive_pre_process_cmp_int :=
+  aggressive_pre_process;
+  apply derivable1_andp_mono;
+  [ aggressive_pre_process | derivable1_refl_tac ].
+
 Lemma proof_of_solver_entail_wit_7 : solver_entail_wit_7.
 Proof.
-  aggressive_pre_process.
+  aggressive_pre_process_cmp_int.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_7_split_goal_2.
 Qed.
@@ -488,7 +495,7 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_8 : solver_entail_wit_8.
 Proof.
-  aggressive_pre_process.
+  aggressive_pre_process_cmp_int.
   - Goal_apply proof_of_solver_entail_wit_8_split_goal_1.
 Qed.
 
@@ -569,7 +576,7 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_10 : solver_entail_wit_10.
 Proof.
-  aggressive_pre_process.
+  aggressive_pre_process_cmp_int.
   - Goal_apply proof_of_solver_entail_wit_10_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_10_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_10_split_goal_3.
@@ -595,7 +602,7 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_11_1 : solver_entail_wit_11_1.
 Proof.
-  aggressive_pre_process.
+  aggressive_pre_process_cmp_int.
   Goal_apply proof_of_solver_entail_wit_11_1_split_goal_1.
 Qed.
 
@@ -618,7 +625,7 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_11_2 : solver_entail_wit_11_2.
 Proof.
-  aggressive_pre_process.
+  aggressive_pre_process_cmp_int.
   Goal_apply proof_of_solver_entail_wit_11_2_split_goal_1.
 Qed.
 
@@ -634,7 +641,7 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_11_3 : solver_entail_wit_11_3.
 Proof.
-  aggressive_pre_process.
+  aggressive_pre_process_cmp_int.
   Goal_apply proof_of_solver_entail_wit_11_3_split_goal_1.
 Qed.
 
@@ -659,7 +666,7 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_11_4 : solver_entail_wit_11_4.
 Proof.
-  aggressive_pre_process.
+  aggressive_pre_process_cmp_int.
   Goal_apply proof_of_solver_entail_wit_11_4_split_goal_1.
 Qed.
 
@@ -699,7 +706,7 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_12_1 : solver_entail_wit_12_1.
 Proof.
-  aggressive_pre_process.
+  aggressive_pre_process_cmp_int.
   Goal_apply proof_of_solver_entail_wit_12_1_split_goal_1.
 Qed.
 
@@ -739,7 +746,7 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_12_2 : solver_entail_wit_12_2.
 Proof.
-  aggressive_pre_process.
+  aggressive_pre_process_cmp_int.
   Goal_apply proof_of_solver_entail_wit_12_2_split_goal_1.
 Qed.
 
@@ -778,7 +785,7 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_12_3 : solver_entail_wit_12_3.
 Proof.
-  aggressive_pre_process.
+  aggressive_pre_process_cmp_int.
   Goal_apply proof_of_solver_entail_wit_12_3_split_goal_1.
 Qed.
 
@@ -820,7 +827,7 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_12_4 : solver_entail_wit_12_4.
 Proof.
-  aggressive_pre_process.
+  aggressive_pre_process_cmp_int.
   Goal_apply proof_of_solver_entail_wit_12_4_split_goal_1.
 Qed.
 
@@ -853,7 +860,7 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_13 : solver_entail_wit_13.
 Proof.
-  aggressive_pre_process.
+  aggressive_pre_process_cmp_int.
   Goal_apply proof_of_solver_entail_wit_13_split_goal_1.
 Qed.
 
@@ -877,7 +884,7 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_14_1 : solver_entail_wit_14_1.
 Proof.
-  aggressive_pre_process.
+  aggressive_pre_process_cmp_int.
   - Goal_apply proof_of_solver_entail_wit_14_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_14_1_split_goal_2.
 Qed.
@@ -900,7 +907,7 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_14_2 : solver_entail_wit_14_2.
 Proof.
-  aggressive_pre_process.
+  aggressive_pre_process_cmp_int.
   - Goal_apply proof_of_solver_entail_wit_14_2_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_14_2_split_goal_2.
 Qed.
@@ -951,6 +958,7 @@ Qed.
 
 Lemma proof_of_solver_partial_solve_wit_18_pure : solver_partial_solve_wit_18_pure.
 Proof.
-  aggressive_pre_process.
-  Goal_apply proof_of_solver_partial_solve_wit_18_pure_split_goal_1.
+  unfold solver_partial_solve_wit_18_pure.
+  right.
+  exact proof_of_solver_partial_solve_wit_18_pure_split_goal_1.
 Qed.

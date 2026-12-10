@@ -1,0 +1,7 @@
+session Proper_Support = HOL +
+  options [quick_and_dirty = false, threads = 1, parallel_proofs = 0]
+  theories Proper_Relations
+
+session Proper_Support_Tests in "Tests" = Proper_Support +
+  options [quick_and_dirty = false, threads = 1, parallel_proofs = 0]
+  theories Proper_Relations_Test

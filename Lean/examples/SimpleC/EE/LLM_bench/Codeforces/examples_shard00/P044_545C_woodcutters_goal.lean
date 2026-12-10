@@ -256,6 +256,22 @@ forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) > o
 noncomputable def solver_safety_wit_9 : Prop :=
   forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
 forall (__default : (Int × Int)),
+forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) > occupied)) (PreH2 : ((i + 1) < n)) (PreH3 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (positions)) = n)) (PreH7 : (((@Zlength Int) (heights)) = n)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH9 : (Pre trees)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1))) (PreH15 : (PrefixFellingState trees i occupied answer)) ,
+  (int64Array.full h n heights)
+  ** (int64Array.full x n positions)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "h" ) )) # Ptr |-> (h))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** ((( &( "occupied" ) )) # Int64 |-> (occupied))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_10 : Prop :=
+  forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
+forall (__default : (Int × Int)),
 forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= occupied)) (PreH2 : ((i + 1) < n)) (PreH3 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (positions)) = n)) (PreH7 : (((@Zlength Int) (heights)) = n)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH9 : (Pre trees)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1))) (PreH15 : (PrefixFellingState trees i occupied answer)) ,
   (int64Array.full h n heights)
   ** (int64Array.full x n positions)
@@ -269,7 +285,7 @@ forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   (
 forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
 forall (__default : (Int × Int)),
@@ -303,7 +319,7 @@ forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= 
   “ ((-9223372036854775808) <= ((Znth i positions (0 : Int)) + (Znth i heights (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_10_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_11_split_goal_1 : Prop :=
   forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= occupied)) (PreH2 : ((i + 1) < n)) (PreH3 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (positions)) = n)) (PreH7 : (((@Zlength Int) (heights)) = n)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH9 : (Pre trees)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1))) (PreH15 : (PrefixFellingState trees i occupied answer)) ,
@@ -318,7 +334,7 @@ forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= 
 |--
   “ (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_10_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_11_split_goal_2 : Prop :=
   forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= occupied)) (PreH2 : ((i + 1) < n)) (PreH3 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (positions)) = n)) (PreH7 : (((@Zlength Int) (heights)) = n)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH9 : (Pre trees)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1))) (PreH15 : (PrefixFellingState trees i occupied answer)) ,
@@ -333,7 +349,7 @@ forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= 
 |--
   “ ((-9223372036854775808) <= ((Znth i positions (0 : Int)) + (Znth i heights (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= occupied)) (PreH2 : ((i + 1) < n)) (PreH3 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (positions)) = n)) (PreH7 : (((@Zlength Int) (heights)) = n)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH9 : (Pre trees)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1))) (PreH15 : (PrefixFellingState trees i occupied answer)) ,
@@ -349,7 +365,7 @@ forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) < (Znth (i + 1) positions (0 : Int)))) (PreH2 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= occupied)) (PreH3 : ((i + 1) < n)) (PreH4 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (positions)) = n)) (PreH8 : (((@Zlength Int) (heights)) = n)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH10 : (Pre trees)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1))) (PreH16 : (PrefixFellingState trees i occupied answer)) ,
@@ -365,7 +381,23 @@ forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) < (
   “ ((answer + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (answer + 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) < (Znth (i + 1) positions (0 : Int)))) (PreH2 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= occupied)) (PreH3 : ((i + 1) < n)) (PreH4 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (positions)) = n)) (PreH8 : (((@Zlength Int) (heights)) = n)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH10 : (Pre trees)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1))) (PreH16 : (PrefixFellingState trees i occupied answer)) ,
+  (int64Array.full x n positions)
+  ** (int64Array.full h n heights)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "h" ) )) # Ptr |-> (h))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** ((( &( "occupied" ) )) # Int64 |-> (occupied))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
   (
 forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
 forall (__default : (Int × Int)),
@@ -399,7 +431,7 @@ forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) < (
   “ ((-9223372036854775808) <= ((Znth i positions (0 : Int)) + (Znth i heights (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_13_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_15_split_goal_1 : Prop :=
   forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) < (Znth (i + 1) positions (0 : Int)))) (PreH2 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= occupied)) (PreH3 : ((i + 1) < n)) (PreH4 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (positions)) = n)) (PreH8 : (((@Zlength Int) (heights)) = n)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH10 : (Pre trees)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1))) (PreH16 : (PrefixFellingState trees i occupied answer)) ,
@@ -414,7 +446,7 @@ forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) < (
 |--
   “ (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_13_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_15_split_goal_2 : Prop :=
   forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) < (Znth (i + 1) positions (0 : Int)))) (PreH2 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= occupied)) (PreH3 : ((i + 1) < n)) (PreH4 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (positions)) = n)) (PreH8 : (((@Zlength Int) (heights)) = n)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH10 : (Pre trees)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1))) (PreH16 : (PrefixFellingState trees i occupied answer)) ,
@@ -429,7 +461,7 @@ forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) < (
 |--
   “ ((-9223372036854775808) <= ((Znth i positions (0 : Int)) + (Znth i heights (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) > occupied)) (PreH2 : ((i + 1) < n)) (PreH3 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (positions)) = n)) (PreH7 : (((@Zlength Int) (heights)) = n)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH9 : (Pre trees)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1))) (PreH15 : (PrefixFellingState trees i occupied answer)) ,
@@ -445,7 +477,23 @@ forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) > o
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
+  forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) > occupied)) (PreH2 : ((i + 1) < n)) (PreH3 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (positions)) = n)) (PreH7 : (((@Zlength Int) (heights)) = n)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH9 : (Pre trees)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1))) (PreH15 : (PrefixFellingState trees i occupied answer)) ,
+  (int64Array.full x n positions)
+  ** (int64Array.full h n heights)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "h" ) )) # Ptr |-> (h))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "answer" ) )) # Int |-> ((answer + 1)))
+  ** ((( &( "occupied" ) )) # Int64 |-> ((Znth i positions (0 : Int))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) < (Znth (i + 1) positions (0 : Int)))) (PreH2 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= occupied)) (PreH3 : ((i + 1) < n)) (PreH4 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (positions)) = n)) (PreH8 : (((@Zlength Int) (heights)) = n)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH10 : (Pre trees)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1))) (PreH16 : (PrefixFellingState trees i occupied answer)) ,
@@ -461,7 +509,23 @@ forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) < (
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) < (Znth (i + 1) positions (0 : Int)))) (PreH2 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= occupied)) (PreH3 : ((i + 1) < n)) (PreH4 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (positions)) = n)) (PreH8 : (((@Zlength Int) (heights)) = n)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH10 : (Pre trees)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1))) (PreH16 : (PrefixFellingState trees i occupied answer)) ,
+  (int64Array.full h n heights)
+  ** (int64Array.full x n positions)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "h" ) )) # Ptr |-> (h))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "answer" ) )) # Int |-> ((answer + 1)))
+  ** ((( &( "occupied" ) )) # Int64 |-> (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) >= (Znth (i + 1) positions (0 : Int)))) (PreH2 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= occupied)) (PreH3 : ((i + 1) < n)) (PreH4 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (positions)) = n)) (PreH8 : (((@Zlength Int) (heights)) = n)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH10 : (Pre trees)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1))) (PreH16 : (PrefixFellingState trees i occupied answer)) ,
@@ -476,6 +540,22 @@ forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) >= 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) >= (Znth (i + 1) positions (0 : Int)))) (PreH2 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= occupied)) (PreH3 : ((i + 1) < n)) (PreH4 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (positions)) = n)) (PreH8 : (((@Zlength Int) (heights)) = n)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))) (PreH10 : (Pre trees)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((@Prod.fst Int Int) ((Znth j trees __default))) = (Znth j positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) = (Znth j heights (0 : Int)))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1))) (PreH16 : (PrefixFellingState trees i occupied answer)) ,
+  (int64Array.full x n positions)
+  ** (int64Array.full h n heights)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "h" ) )) # Ptr |-> (h))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** ((( &( "occupied" ) )) # Int64 |-> ((Znth i positions (0 : Int))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -507,8 +587,7 @@ forall (__default : (Int × Int)),
 forall (PreH1 : (n > 2)) (PreH2 : (1 <= ((@Zlength (Int × Int)) (trees)))) (PreH3 : (((@Zlength (Int × Int)) (trees)) <= 100000)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (trees)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth i trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth i trees __default))) <= 1000000000))))) (PreH5 : (Pre trees)) (PreH6 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH7 : (((@Zlength Int) (positions)) = n)) (PreH8 : (((@Zlength Int) (heights)) = n)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((((@Prod.fst Int Int) ((Znth i trees __default))) = (Znth i positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth i trees __default))) = (Znth i heights (0 : Int)))))) ,
   TT && emp 
 |--
-  “ (PrefixFellingState trees 1 (Znth (0 : Int) positions (0 : Int)) 2) ” &&
-  “ forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000)))) ”
+  “ (PrefixFellingState trees 1 (Znth (0 : Int) positions (0 : Int)) 2) ”
   &&  emp
 )
 
@@ -517,12 +596,6 @@ noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
 forall (__default : (Int × Int)),
 forall (PreH1 : (n > 2)) (PreH2 : (1 <= ((@Zlength (Int × Int)) (trees)))) (PreH3 : (((@Zlength (Int × Int)) (trees)) <= 100000)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (trees)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth i trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth i trees __default))) <= 1000000000))))) (PreH5 : (Pre trees)) (PreH6 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH7 : (((@Zlength Int) (positions)) = n)) (PreH8 : (((@Zlength Int) (heights)) = n)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((((@Prod.fst Int Int) ((Znth i trees __default))) = (Znth i positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth i trees __default))) = (Znth i heights (0 : Int)))))) ,
   (PrefixFellingState trees 1 (Znth (0 : Int) positions (0 : Int)) 2)
-
-noncomputable def solver_entail_wit_1_split_goal_2 : Prop :=
-  forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (n : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (n > 2)) (PreH2 : (1 <= ((@Zlength (Int × Int)) (trees)))) (PreH3 : (((@Zlength (Int × Int)) (trees)) <= 100000)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (trees)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth i trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth i trees __default))) <= 1000000000))))) (PreH5 : (Pre trees)) (PreH6 : (n = ((@Zlength (Int × Int)) (trees)))) (PreH7 : (((@Zlength Int) (positions)) = n)) (PreH8 : (((@Zlength Int) (heights)) = n)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((((@Prod.fst Int Int) ((Znth i trees __default))) = (Znth i positions (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth i trees __default))) = (Znth i heights (0 : Int)))))) ,
-  forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth j trees __default)))) ∧ (((@Prod.fst Int Int) ((Znth j trees __default))) <= 1000000000)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth j trees __default)))) ∧ (((@Prod.snd Int Int) ((Znth j trees __default))) <= 1000000000))))
 
 noncomputable def solver_entail_wit_2_1 : Prop :=
   (
@@ -965,11 +1038,16 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_6 : solver_safety_wit_6
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
-  proof_of_solver_safety_wit_11 : solver_safety_wit_11
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_safety_wit_12 : solver_safety_wit_12
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13
   proof_of_solver_safety_wit_14 : solver_safety_wit_14
-  proof_of_solver_safety_wit_15 : solver_safety_wit_15
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -981,8 +1059,8 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_9 : solver_partial_solve_wit_9
   proof_of_solver_partial_solve_wit_10 : solver_partial_solve_wit_10
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
-  proof_of_solver_safety_wit_10 : solver_safety_wit_10
-  proof_of_solver_safety_wit_13 : solver_safety_wit_13
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11
+  proof_of_solver_safety_wit_15 : solver_safety_wit_15
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1
   proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2

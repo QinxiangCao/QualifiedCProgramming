@@ -1,4 +1,4 @@
-From Coq Require Import Bool List.
+From Stdlib Require Import Bool List.
 Import ListNotations.
 From AUXLib Require Import EqDec Decision.
 
@@ -258,7 +258,7 @@ Proof. unfold disjoint, not. intros H x Hi H2. eapply H; eauto. Qed.
 Definition disjointb {A: Type} {eqd: EqDec A eq} (l1 l2: list A) : bool :=
   forallb (fun x => negb (inb x l2)) l1.
 
-Require Import Coq.Classes.Morphisms_Prop.
+From Corelib Require Import Morphisms_Prop.
 
 Lemma disjointb_true_iff {A: Type} {eqd: EqDec A eq} (l1 l2: list A) :
   disjointb l1 l2 = true <-> disjoint l1 l2.

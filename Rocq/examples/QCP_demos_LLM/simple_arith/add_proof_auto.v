@@ -45,6 +45,9 @@ Proof. Admitted.
 Lemma proof_of_add1_2_safety_wit_1 : add1_2_safety_wit_1.
 Proof. Admitted.
 
+Lemma proof_of_add1_2_safety_wit_2 : add1_2_safety_wit_2.
+Proof. Admitted.
+
 Lemma proof_of_add1_2_return_wit_1 : add1_2_return_wit_1.
 Proof. Admitted.
 

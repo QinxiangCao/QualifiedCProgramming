@@ -4,9 +4,7 @@ From SimpleC.Common Require Import CTypes.
 From SimpleC.CoreLang Require Import CTypes.
 From MonadLib.MonadErr Require Import MonadErrBasic.
 
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Logic.ClassicalDescription.
-Require Import Coq.Logic.ClassicalChoice.
+From Stdlib Require Import Classical_Prop ClassicalDescription ClassicalChoice.
 
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -17,6 +15,18 @@ Import List.
 Import ListLib.Base.Positional.
 Import naive_C_Rules.
 Local Open Scope sac.
+
+(* Reduce a function-pointer entailment to refinement of the contract. *)
+Ltac derive_func_ptr_spec :=
+  match goal with
+  | |- ?P |-- func_ptr_spec ?f _ =>
+      match P with
+      | context [func_ptr_spec f ?S] =>
+          transitivity (func_ptr_spec f S);
+          [try andp_lift (func_ptr_spec f S); solve [entailer!]
+          | apply func_ptr_spec_mono; clear; simpl; intros]
+      end
+  end.
 
 Definition entails_emp (A : Assertion) : Prop := A |-- emp.
 
@@ -31,10 +41,6 @@ Definition empty_mapping {K V : Type} : mapping K V :=
 
 Definition map_empty {K V : Type} (m : mapping K V) : Prop :=
   forall k, m k = None.
-
-Definition map_get {K V : Type}
-           (k : K) (m : mapping K V) (result : option V) : Prop :=
-  m k = result.
 
 Definition map_insert {K V : Type}
            (key_eq : K -> K -> Prop) (k : K) (v : V)
@@ -327,8 +333,9 @@ Definition ht_store_node_ref_hole
       hit_slot next
       (Znth idx buckets nil).
 
-Definition ht_store_map (key_eq : K -> K -> Prop) (key_hash : K -> Z)
+Definition ht_store_map (key_eq : K -> K -> Prop)
     (h : Z) (m : mapping K V) : Assertion :=
+  EX key_hash : K -> Z,
   “ key_eq_equiv key_eq /\ key_eq_hash_compatible key_eq key_hash ” &&
   EX hash equal key_free value_free cap bucks : Z,
   EX buckets : list (list (K * V)),
@@ -337,8 +344,9 @@ Definition ht_store_map (key_eq : K -> K -> Prop) (key_hash : K -> Z)
     ht_specs key_hash key_eq hash equal key_free value_free &&
     ht_store h hash equal key_free value_free cap bucks buckets.
 
-Definition ht_store_map_value_hole (key_eq : K -> K -> Prop) (key_hash : K -> Z)
+Definition ht_store_map_value_hole (key_eq : K -> K -> Prop)
     (h : Z) (m : mapping K V) (k : K) (value : Z) : Assertion :=
+  EX key_hash : K -> Z,
   “ key_eq_equiv key_eq /\ key_eq_hash_compatible key_eq key_hash ” &&
   EX hash equal key_free value_free cap bucks : Z,
   EX buckets : list (list (K * V)),
@@ -350,9 +358,10 @@ Definition ht_store_map_value_hole (key_eq : K -> K -> Prop) (key_hash : K -> Z)
       (key_hash k mod cap) value h hash equal key_free value_free cap bucks buckets.
 
 Definition ht_store_map_node_ref_hole
-    (key_eq : K -> K -> Prop) (key_hash : K -> Z)
+    (key_eq : K -> K -> Prop)
     (h : Z) (m : mapping K V) (k : K)
     (hit_slot next : Z) : Assertion :=
+  EX key_hash : K -> Z,
   “ key_eq_equiv key_eq /\ key_eq_hash_compatible key_eq key_hash ” &&
   EX hash equal key_free value_free cap bucks : Z,
   EX buckets : list (list (K * V)),
@@ -445,13 +454,12 @@ Lemma map_get_some_bucket_abs
     (key_eq : K -> K -> Prop) (key_hash : K -> Z)
     (cap : Z) (buckets : list (list (K * V))) (m : mapping K V)
     (k : K) (v : V) :
-  map_get k m (Some v) ->
+  m k = Some v ->
   buckets_abs key_eq buckets m ->
   exists k', key_eq k k' /\
   In (k', v) (List.concat buckets).
 Proof.
   intros Hget Habs.
-  unfold map_get in Hget.
   unfold buckets_abs in Habs.
   generalize dependent (List.concat buckets). clear buckets. intros l.
   revert m Hget.
@@ -522,7 +530,7 @@ Lemma map_get_some_bucket_abs_hash
     (k : K) (v : V) :
   key_eq_hash_compatible key_eq key_hash ->
   Zlength buckets = cap ->
-  map_get k m (Some v) ->
+  m k = Some v ->
   buckets_abs key_eq buckets m ->
   buckets_hash key_hash cap buckets ->
   exists k', key_eq k k' /\
@@ -555,12 +563,12 @@ Lemma kvs_abs_get_first_some
   (forall pk pv, In (pk, pv) pre -> ~ key_eq query_k pk) ->
   key_eq query_k hit_k ->
   kvs_abs key_eq (pre ++ (hit_k, hit_v) :: post) m ->
-  map_get query_k m (Some hit_v).
+  m query_k = Some hit_v.
 Proof.
   revert m.
   induction pre as [| [pk pv] pre IH]; simpl; intros m Hpre Hhit Habs.
   - destruct Habs as [rest_map [_ Hinsert]].
-    unfold map_get, map_insert in *.
+    unfold map_insert in *.
     specialize (Hinsert query_k) as [Hinsert _].
     apply Hinsert; exact Hhit.
   - destruct Habs as [rest_map [Hrest_abs Hinsert]].
@@ -568,7 +576,6 @@ Proof.
     { apply (Hpre pk pv). left. reflexivity. }
     unfold map_insert in Hinsert.
     specialize (Hinsert query_k) as [_ Hinsert].
-    unfold map_get in *.
     rewrite Hinsert by exact Hneq.
     apply (IH rest_map
               (fun pk' pv' Hin => Hpre pk' pv' (or_intror Hin))
@@ -589,7 +596,7 @@ Lemma buckets_abs_get_some_at
   Znth index buckets nil = pre ++ (hit_k, hit_v) :: post ->
   (forall pk pv, In (pk, pv) pre -> ~ key_eq query_k pk) ->
   key_eq query_k hit_k ->
-  map_get query_k m (Some hit_v).
+  m query_k = Some hit_v.
 Proof.
   intros Hcompat Hcap Hidx Hindex Hlen Habs Hhash Hbucket Hpre Hhit.
   assert (Hidx_nat : (Z.to_nat index < List.length buckets)%nat).
@@ -636,17 +643,16 @@ Lemma kvs_abs_get_none
     (key_eq : K -> K -> Prop) items m query_k :
   (forall pk pv, In (pk, pv) items -> ~ key_eq query_k pk) ->
   kvs_abs key_eq items m ->
-  map_get query_k m None.
+  m query_k = None.
 Proof.
   revert m.
   induction items as [| [pk pv] rest IH]; simpl; intros m Hnone Habs.
-  - unfold map_get, map_empty in *. apply Habs.
+  - unfold map_empty in *. apply Habs.
   - destruct Habs as [rest_map [Hrest_abs Hinsert]].
     assert (Hneq : ~ key_eq query_k pk).
     { apply (Hnone pk pv). left. reflexivity. }
     unfold map_insert in Hinsert.
     specialize (Hinsert query_k) as [_ Hinsert].
-    unfold map_get in *.
     rewrite Hinsert by exact Hneq.
     apply (IH rest_map
               (fun pk' pv' Hin => Hnone pk' pv' (or_intror Hin))
@@ -665,7 +671,7 @@ Lemma buckets_abs_get_none_at
   buckets_hash key_hash cap buckets ->
   Znth index buckets nil = pre ->
   (forall pk pv, In (pk, pv) pre -> ~ key_eq query_k pk) ->
-  map_get query_k m None.
+  m query_k = None.
 Proof.
   intros Hcompat Hcap Hidx Hindex Hlen Habs Hhash Hbucket Hpre.
   unfold buckets_abs in Habs.

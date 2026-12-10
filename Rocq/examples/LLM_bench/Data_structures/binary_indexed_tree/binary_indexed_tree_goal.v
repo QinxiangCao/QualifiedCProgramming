@@ -3,6 +3,78 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Data_structures.binary_indexed_tree.binary_indexed_tree_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module query.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (a: (@list Z)),
+ALL (bit_l: (@list Z)),
+ALL (n: Z),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as bit), (_ as pos)) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (0 <= pos) ”
+  &&  “ (pos <= n) ”
+  &&  “ (FenwickRep a bit_l n ) ”
+  &&  “ forall (lo : Z), forall (hi : Z), ((((1 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Z) (lo) ((hi + 1 )) (a))))) /\ ((ListLib.sum (((@sublist Z) (lo) ((hi + 1 )) (a)))) <= INT_MAX))) ”
+  &&  (IntArray.full bit (n + 1 ) bit_l )))
+  (fun '((_ as bit), (_ as pos)) retval =>
+  (“ (retval = (FenwickPrefixSum (a) (pos))) ”
+  &&  (IntArray.full bit (n + 1 ) bit_l )))
+  F.
+End query.
+Module add.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (a: (@list Z)),
+ALL (bit_l: (@list Z)),
+HoareFun ([ * i32; i32; i32; i32], void)%ctype
+  (fun '((_ as bit), ((_ as n), ((_ as pos), (_ as delta)))) =>
+  (“ (1 <= n) ”
+  &&  “ ((2 * n ) <= INT_MAX) ”
+  &&  “ (1 <= pos) ”
+  &&  “ (pos <= n) ”
+  &&  “ (FenwickRep a bit_l n ) ”
+  &&  “ forall (lo : Z), forall (hi : Z), ((((1 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Z) (lo) ((hi + 1 )) (a))))) /\ ((ListLib.sum (((@sublist Z) (lo) ((hi + 1 )) (a)))) <= INT_MAX))) ”
+  &&  “ forall (lo : Z), forall (hi : Z), ((((1 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((INT_MIN <= (ListLib.sum (((@sublist Z) (lo) ((hi + 1 )) ((FenwickAddArray (a) (pos) (delta))))))) /\ ((ListLib.sum (((@sublist Z) (lo) ((hi + 1 )) ((FenwickAddArray (a) (pos) (delta)))))) <= INT_MAX))) ”
+  &&  (IntArray.full bit (n + 1 ) bit_l )))
+  (fun '((_ as bit), ((_ as n), ((_ as pos), (_ as delta)))) (_ : unit) =>
+  (EX (bit_l1: (@list Z)) ,
+  “ (FenwickRep (FenwickAddArray (a) (pos) (delta)) bit_l1 n ) ”
+  &&  (IntArray.full bit (n + 1 ) bit_l1 )))
+  F.
+End add.
+Module lowbit.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun x =>
+  (“ (1 <= x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (retval = (FenwickLowbit (x))) ”
+  &&  emp))
+  F.
+End lowbit.
+End Specs.
+
+Module FnPtrSpec.
+Module query.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "query" ) ) Specs.query.default.
+End query.
+Module add.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "add" ) ) Specs.add.default.
+End add.
+Module lowbit.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "lowbit" ) ) Specs.lowbit.default.
+End lowbit.
+End FnPtrSpec.
+
 (*----- Function lowbit -----*)
 
 Definition lowbit_safety_wit_1 :=

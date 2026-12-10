@@ -1,3 +1,6 @@
+/*@ Import Isabelle imports maximum_subarray_lib */
+/*@ Printing Isabelle Name Forall := List.list_all */
+
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Algorithms.maximum_subarray.maximum_subarray_lib
 open SimpleC.EE.LLM_bench.Algorithms.maximum_subarray.maximum_subarray_lib

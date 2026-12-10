@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -59,8 +58,7 @@ Definition Pre (s : list Z) : Prop :=
 Definition Spec (s : list Z) (out : Z) : Prop :=
   (out = 0 \/ out = 1) /\ (out = 1 <-> FirstPlayerWinsDeletionGame s).
 
-Require Import Coq.micromega.Psatz.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Psatz Lia.
 Lemma one_equal_pair_deletion_decompose__stack_transitions :
   forall before after,
     OneEqualPairDeletion before after ->

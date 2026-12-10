@@ -38,35 +38,6 @@ Ltac nlogn_cancel :=
 
 Require Import SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_proof_manual1.
 
-Lemma proof_of_maxAreaNLogN_safety_wit_12_split_goal_1 : maxAreaNLogN_safety_wit_12_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  rewrite ProcessedIndexEndpointsNLogN_unfold in PreH13.
-  destruct PreH13 as [Hminimum [Hmaximum Hall]].
-  pose proof (sorted_index_bounds__max_init
-    l sorted_h sorted_i k PreH12 ltac:(lia)) as [Hindex0 Hindexlt].
-  dump_pre_spatial.
-  lia.
-Qed.
-
-Lemma proof_of_maxAreaNLogN_safety_wit_12_split_goal_2 : maxAreaNLogN_safety_wit_12_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  rewrite ProcessedIndexEndpointsNLogN_unfold in PreH13.
-  destruct PreH13 as [Hminimum [Hmaximum Hall]].
-  pose proof (sorted_index_bounds__max_init
-    l sorted_h sorted_i k PreH12 ltac:(lia)) as [Hindex0 Hindexlt].
-  dump_pre_spatial.
-  lia.
-Qed.
-
-Lemma proof_of_maxAreaNLogN_safety_wit_12 : maxAreaNLogN_safety_wit_12.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_maxAreaNLogN_safety_wit_12_split_goal_1.
-  - Goal_apply proof_of_maxAreaNLogN_safety_wit_12_split_goal_2.
-Qed.
-
 Lemma proof_of_maxAreaNLogN_safety_wit_13_split_goal_1 : maxAreaNLogN_safety_wit_13_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -94,6 +65,35 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_maxAreaNLogN_safety_wit_13_split_goal_1.
   - Goal_apply proof_of_maxAreaNLogN_safety_wit_13_split_goal_2.
+Qed.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_14_split_goal_1 : maxAreaNLogN_safety_wit_14_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite ProcessedIndexEndpointsNLogN_unfold in PreH13.
+  destruct PreH13 as [Hminimum [Hmaximum Hall]].
+  pose proof (sorted_index_bounds__max_init
+    l sorted_h sorted_i k PreH12 ltac:(lia)) as [Hindex0 Hindexlt].
+  dump_pre_spatial.
+  lia.
+Qed.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_14_split_goal_2 : maxAreaNLogN_safety_wit_14_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite ProcessedIndexEndpointsNLogN_unfold in PreH13.
+  destruct PreH13 as [Hminimum [Hmaximum Hall]].
+  pose proof (sorted_index_bounds__max_init
+    l sorted_h sorted_i k PreH12 ltac:(lia)) as [Hindex0 Hindexlt].
+  dump_pre_spatial.
+  lia.
+Qed.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_14 : maxAreaNLogN_safety_wit_14.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_maxAreaNLogN_safety_wit_14_split_goal_1.
+  - Goal_apply proof_of_maxAreaNLogN_safety_wit_14_split_goal_2.
 Qed.
 
 Lemma proof_of_maxAreaNLogN_entail_wit_1 : maxAreaNLogN_entail_wit_1.

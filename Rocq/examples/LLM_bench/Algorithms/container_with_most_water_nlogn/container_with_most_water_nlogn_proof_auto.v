@@ -31,6 +31,30 @@ Proof. Admitted.
 Lemma proof_of_mergeHeightIndexRunsNLogN_safety_wit_9 : mergeHeightIndexRunsNLogN_safety_wit_9.
 Proof. Admitted.
 
+Lemma proof_of_mergeHeightIndexRunsNLogN_safety_wit_10 : mergeHeightIndexRunsNLogN_safety_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_mergeHeightIndexRunsNLogN_safety_wit_11 : mergeHeightIndexRunsNLogN_safety_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_mergeHeightIndexRunsNLogN_safety_wit_12 : mergeHeightIndexRunsNLogN_safety_wit_12.
+Proof. Admitted.
+
+Lemma proof_of_mergeHeightIndexRunsNLogN_safety_wit_13 : mergeHeightIndexRunsNLogN_safety_wit_13.
+Proof. Admitted.
+
+Lemma proof_of_mergeHeightIndexRunsNLogN_safety_wit_14 : mergeHeightIndexRunsNLogN_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_mergeHeightIndexRunsNLogN_safety_wit_15 : mergeHeightIndexRunsNLogN_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_mergeHeightIndexRunsNLogN_safety_wit_16 : mergeHeightIndexRunsNLogN_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_mergeHeightIndexRunsNLogN_safety_wit_17 : mergeHeightIndexRunsNLogN_safety_wit_17.
+Proof. Admitted.
+
 Lemma proof_of_mergeHeightIndexRunsNLogN_entail_wit_3_1 : mergeHeightIndexRunsNLogN_entail_wit_3_1.
 Proof. Admitted.
 
@@ -115,6 +139,9 @@ Proof. Admitted.
 Lemma proof_of_sortHeightIndexRangeNLogN_safety_wit_7 : sortHeightIndexRangeNLogN_safety_wit_7.
 Proof. Admitted.
 
+Lemma proof_of_sortHeightIndexRangeNLogN_safety_wit_8 : sortHeightIndexRangeNLogN_safety_wit_8.
+Proof. Admitted.
+
 Lemma proof_of_sortHeightIndexRangeNLogN_partial_solve_wit_1 : sortHeightIndexRangeNLogN_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -169,7 +196,7 @@ Proof. Admitted.
 Lemma proof_of_maxAreaNLogN_safety_wit_11 : maxAreaNLogN_safety_wit_11.
 Proof. Admitted.
 
-Lemma proof_of_maxAreaNLogN_safety_wit_14 : maxAreaNLogN_safety_wit_14.
+Lemma proof_of_maxAreaNLogN_safety_wit_12 : maxAreaNLogN_safety_wit_12.
 Proof. Admitted.
 
 Lemma proof_of_maxAreaNLogN_safety_wit_15 : maxAreaNLogN_safety_wit_15.
@@ -368,6 +395,81 @@ Lemma proof_of_maxAreaNLogN_safety_wit_79 : maxAreaNLogN_safety_wit_79.
 Proof. Admitted.
 
 Lemma proof_of_maxAreaNLogN_safety_wit_80 : maxAreaNLogN_safety_wit_80.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_81 : maxAreaNLogN_safety_wit_81.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_82 : maxAreaNLogN_safety_wit_82.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_83 : maxAreaNLogN_safety_wit_83.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_84 : maxAreaNLogN_safety_wit_84.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_85 : maxAreaNLogN_safety_wit_85.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_86 : maxAreaNLogN_safety_wit_86.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_87 : maxAreaNLogN_safety_wit_87.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_88 : maxAreaNLogN_safety_wit_88.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_89 : maxAreaNLogN_safety_wit_89.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_90 : maxAreaNLogN_safety_wit_90.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_91 : maxAreaNLogN_safety_wit_91.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_92 : maxAreaNLogN_safety_wit_92.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_93 : maxAreaNLogN_safety_wit_93.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_94 : maxAreaNLogN_safety_wit_94.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_95 : maxAreaNLogN_safety_wit_95.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_96 : maxAreaNLogN_safety_wit_96.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_97 : maxAreaNLogN_safety_wit_97.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_98 : maxAreaNLogN_safety_wit_98.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_99 : maxAreaNLogN_safety_wit_99.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_100 : maxAreaNLogN_safety_wit_100.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_101 : maxAreaNLogN_safety_wit_101.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_102 : maxAreaNLogN_safety_wit_102.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_103 : maxAreaNLogN_safety_wit_103.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_104 : maxAreaNLogN_safety_wit_104.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaNLogN_safety_wit_105 : maxAreaNLogN_safety_wit_105.
 Proof. Admitted.
 
 Lemma proof_of_maxAreaNLogN_return_wit_1 : maxAreaNLogN_return_wit_1.

@@ -1,4 +1,4 @@
-Require Import Coq.Classes.Morphisms.
+From Corelib Require Import Morphisms.
 Require Import Logic.lib.Ensembles_ext.
 Require Import Logic.GeneralLogic.Base.
 

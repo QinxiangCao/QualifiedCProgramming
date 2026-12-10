@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -43,7 +41,7 @@ Definition GreedyMaskPrefixOptimal
     AndCandidate a b v ->
     Z.shiftr v (bit + 1) <= Z.shiftr ans (bit + 1).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma masked_buffers_prefix_snoc__feasible_buffers :
   forall (a b : list Z) mask ka kb i,
     0 <= i < Zlength a ->

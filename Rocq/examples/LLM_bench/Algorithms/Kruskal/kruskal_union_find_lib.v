@@ -1,8 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Classical_Prop Lia Permutation.
 Require Import SetsClass.SetsClass.
 From SimpleC.SL Require Import Mem SeparationLogic.
 Require Import GraphLib.graph_basic.
@@ -1559,7 +1555,7 @@ Definition kruskal_scan_state
   kruskal_greedy_invariant g s /\
   scanned_prefix_not_selectable g edge_order i s.
 
-Require Import Coq.Logic.FunctionalExtensionality.
+From Stdlib Require Import FunctionalExtensionality.
 Lemma Zlength_replace_Znth__partition_loop :
   forall {A : Type} (l : list A) n (v : A),
     Zlength (replace_Znth n v l) = Zlength l.
@@ -3350,7 +3346,7 @@ Lemma sorted_edge_endpoints_range__kruskal_scan_control :
 Proof.
   intros n m orig_u orig_v orig_w edge_u edge_v edge_w edge_order g i
     Hgraph Henv Hsorted Hi.
-  destruct Henv as [Hg _ _].
+  destruct Henv as [Hg _].
   destruct Hsorted as [Hordered _].
   unfold edge_arrays_ordered_by in Hordered.
   destruct Hordered as

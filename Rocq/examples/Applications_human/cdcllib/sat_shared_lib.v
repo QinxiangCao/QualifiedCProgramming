@@ -1,9 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Arith.PeanoNat.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith Bool List Psatz PeanoNat Permutation.
 From ListLib.Base Require Import Positional Inductive.
 From ListLib.General Require Import Length Forall NoDup Presuffix IndexedElements.
 Import ListNotations.

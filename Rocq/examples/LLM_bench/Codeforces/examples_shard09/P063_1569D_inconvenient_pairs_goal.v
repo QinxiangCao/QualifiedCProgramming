@@ -4,6 +4,209 @@ Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_incon
 Require Import AUXLib.MonotonicList.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i32; i32;  * i32;  * i32; i32;  * i32;  * i32;  * i32;  * i32], i64)%ctype :=
+  fun F =>
+ALL (_ : Inhabited (Z * Z)),
+ALL (x_lines: (@list Z)),
+ALL (y_lines: (@list Z)),
+ALL (people: (@list (Z * Z))),
+ALL (person_x: (@list Z)),
+ALL (person_y: (@list Z)),
+HoareFun ([ * i32; i32;  * i32; i32;  * i32;  * i32; i32;  * i32;  * i32;  * i32;  * i32], i64)%ctype
+  (fun '((_ as xs), ((_ as n), ((_ as ys), ((_ as m), ((_ as px), ((_ as py), ((_ as k), ((_ as va_grp), ((_ as va_key), ((_ as ha_grp), (_ as ha_key))))))))))) =>
+  (“ (2 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (2 <= m) ”
+  &&  “ (m <= 200000) ”
+  &&  “ (2 <= k) ”
+  &&  “ (k <= 300000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i x_lines 0)) /\ ((Znth i x_lines 0) <= 1000000))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < m)) -> ((0 <= (Znth i y_lines 0)) /\ ((Znth i y_lines 0) <= 1000000))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < k)) -> ((((0 <= ((@fst Z Z) ((Znth i people inhabitant)))) /\ (((@fst Z Z) ((Znth i people inhabitant))) <= 1000000)) /\ (0 <= ((@snd Z Z) ((Znth i people inhabitant))))) /\ (((@snd Z Z) ((Znth i people inhabitant))) <= 1000000))) ”
+  &&  “ (Pre x_lines y_lines people ) ”
+  &&  “ (n = ((@Zlength Z) (x_lines))) ”
+  &&  “ (m = ((@Zlength Z) (y_lines))) ”
+  &&  “ (k = ((@Zlength (Z * Z)) (people))) ”
+  &&  “ (((@Zlength Z) (person_x)) = k) ”
+  &&  “ (((@Zlength Z) (person_y)) = k) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < k)) -> (((Znth i person_x 0) = ((@fst Z Z) ((Znth i people inhabitant)))) /\ ((Znth i person_y 0) = ((@snd Z Z) ((Znth i people inhabitant)))))) ”
+  &&  (IntArray.full xs n x_lines )
+  **  (IntArray.full ys m y_lines )
+  **  (IntArray.full px k person_x )
+  **  (IntArray.full py k person_y )
+  **  (IntArray.full_shape va_grp k )
+  **  (IntArray.full_shape va_key k )
+  **  (IntArray.full_shape ha_grp k )
+  **  (IntArray.full_shape ha_key k )))
+  (fun '((_ as xs), ((_ as n), ((_ as ys), ((_ as m), ((_ as px), ((_ as py), ((_ as k), ((_ as va_grp), ((_ as va_key), ((_ as ha_grp), (_ as ha_key))))))))))) retval =>
+  (“ (Spec x_lines y_lines people retval ) ”
+  &&  (IntArray.full xs n x_lines )
+  **  (IntArray.full ys m y_lines )
+  **  (IntArray.full px k person_x )
+  **  (IntArray.full py k person_y )
+  **  (IntArray.full_shape va_grp k )
+  **  (IntArray.full_shape va_key k )
+  **  (IntArray.full_shape ha_grp k )
+  **  (IntArray.full_shape ha_key k )))
+  F.
+End solver.
+Module count_pairs.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32], i64)%ctype :=
+  fun F =>
+ALL (groups: (@list Z)),
+ALL (keys: (@list Z)),
+ALL (cap: Z),
+HoareFun ([ * i32;  * i32; i32], i64)%ctype
+  (fun '((_ as grp), ((_ as key), (_ as cnt))) =>
+  (“ (0 <= cnt) ”
+  &&  “ (cnt <= cap) ”
+  &&  “ (cap <= 300000) ”
+  &&  “ (((@Zlength Z) (groups)) = cnt) ”
+  &&  “ (((@Zlength Z) (keys)) = cnt) ”
+  &&  (IntArray.full grp cnt groups )
+  **  (IntArray.full key cnt keys )))
+  (fun '((_ as grp), ((_ as key), (_ as cnt))) retval =>
+  (EX (groups_after: (@list Z))  (keys_after: (@list Z)) ,
+  “ (((@Zlength Z) (groups_after)) = cnt) ”
+  &&  “ (((@Zlength Z) (keys_after)) = cnt) ”
+  &&  “ (ParallelPermutation groups keys groups_after keys_after ) ”
+  &&  “ (PairCountPrefix groups keys cnt retval ) ”
+  &&  (IntArray.full grp cnt groups_after )
+  **  (IntArray.full key cnt keys_after )))
+  F.
+End count_pairs.
+Module sort_items.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32], void)%ctype :=
+  fun F =>
+ALL (groups: (@list Z)),
+ALL (keys: (@list Z)),
+ALL (cap: Z),
+HoareFun ([ * i32;  * i32; i32], void)%ctype
+  (fun '((_ as grp), ((_ as key), (_ as cnt))) =>
+  (“ (0 <= cnt) ”
+  &&  “ (cnt <= cap) ”
+  &&  “ (cap <= 300000) ”
+  &&  “ (((@Zlength Z) (groups)) = cnt) ”
+  &&  “ (((@Zlength Z) (keys)) = cnt) ”
+  &&  (IntArray.full grp cnt groups )
+  **  (IntArray.full key cnt keys )))
+  (fun '((_ as grp), ((_ as key), (_ as cnt))) (_ : unit) =>
+  (EX (groups_after: (@list Z))  (keys_after: (@list Z)) ,
+  “ (((@Zlength Z) (groups_after)) = cnt) ”
+  &&  “ (((@Zlength Z) (keys_after)) = cnt) ”
+  &&  “ (ParallelPermutation groups keys groups_after keys_after ) ”
+  &&  “ (ItemsIncreasing groups_after keys_after ) ”
+  &&  (IntArray.full grp cnt groups_after )
+  **  (IntArray.full key cnt keys_after )))
+  F.
+End sort_items.
+Module sift_items.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (groups: (@list Z)),
+ALL (keys: (@list Z)),
+ALL (n: Z),
+ALL (cap: Z),
+HoareFun ([ * i32;  * i32; i32; i32], void)%ctype
+  (fun '((_ as grp), ((_ as key), ((_ as root), (_ as upper)))) =>
+  (“ (0 <= upper) ”
+  &&  “ (upper < n) ”
+  &&  “ (n <= cap) ”
+  &&  “ (cap <= 300000) ”
+  &&  “ (((@Zlength Z) (groups)) = n) ”
+  &&  “ (((@Zlength Z) (keys)) = n) ”
+  &&  “ (0 <= root) ”
+  &&  “ (root <= upper) ”
+  &&  “ (HeapOrderedExceptAtFromItems groups keys root upper root ) ”
+  &&  “ (ExtractionFrameItems groups keys (upper + 1 ) ) ”
+  &&  (IntArray.full grp n groups )
+  **  (IntArray.full key n keys )))
+  (fun '((_ as grp), ((_ as key), ((_ as root), (_ as upper)))) (_ : unit) =>
+  (EX (groups_after: (@list Z))  (keys_after: (@list Z)) ,
+  “ (((@Zlength Z) (groups_after)) = n) ”
+  &&  “ (((@Zlength Z) (keys_after)) = n) ”
+  &&  “ (ParallelPermutation groups keys groups_after keys_after ) ”
+  &&  “ (HeapParentsFromItems groups_after keys_after root upper ) ”
+  &&  “ (ExtractionFrameItems groups_after keys_after (upper + 1 ) ) ”
+  &&  “ (((@sublist Z) ((upper + 1 )) (n) (groups_after)) = ((@sublist Z) ((upper + 1 )) (n) (groups))) ”
+  &&  “ (((@sublist Z) ((upper + 1 )) (n) (keys_after)) = ((@sublist Z) ((upper + 1 )) (n) (keys))) ”
+  &&  (IntArray.full grp n groups_after )
+  **  (IntArray.full key n keys_after )))
+  F.
+End sift_items.
+Module item_less.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32; i32], i32)%ctype
+  (fun '((_ as grp1), ((_ as key1), ((_ as grp2), (_ as key2)))) =>
+  (TT && emp ))
+  (fun '((_ as grp1), ((_ as key1), ((_ as grp2), (_ as key2)))) retval =>
+(orp
+  (“ (retval = 0) ”
+  &&  “ (ItemLe4 grp2 key2 grp1 key1 ) ”
+  &&  emp)
+(orp
+  (“ (retval <> 0) ”
+  &&  “ (ItemLe4 grp1 key1 grp2 key2 ) ”
+  &&  “ (grp1 <> grp2) ”
+  &&  emp)
+  (“ (retval <> 0) ”
+  &&  “ (ItemLe4 grp1 key1 grp2 key2 ) ”
+  &&  “ (key1 <> key2) ”
+  &&  emp))))
+  F.
+End item_less.
+Module strip.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (streets: (@list Z)),
+HoareFun ([ * i32; i32; i32], i32)%ctype
+  (fun '((_ as s), ((_ as n), (_ as v))) =>
+  (“ (2 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (((@Zlength Z) (streets)) = n) ”
+  &&  “ (mono_inc streets ) ”
+  &&  “ ((Znth 0 streets 0) = 0) ”
+  &&  “ ((Znth (n - 1 ) streets 0) = 1000000) ”
+  &&  “ (0 <= v) ”
+  &&  “ (v <= 1000000) ”
+  &&  (IntArray.full s n streets )))
+  (fun '((_ as s), ((_ as n), (_ as v))) retval =>
+  (“ (StripIndex streets v retval ) ”
+  &&  (IntArray.full s n streets )))
+  F.
+End strip.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module count_pairs.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "count_pairs" ) ) Specs.count_pairs.default.
+End count_pairs.
+Module sort_items.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sort_items" ) ) Specs.sort_items.default.
+End sort_items.
+Module sift_items.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sift_items" ) ) Specs.sift_items.default.
+End sift_items.
+Module item_less.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "item_less" ) ) Specs.item_less.default.
+End item_less.
+Module strip.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strip" ) ) Specs.strip.default.
+End strip.
+End FnPtrSpec.
+
 (*----- Function strip -----*)
 
 Definition strip_safety_wit_1 :=
@@ -1803,6 +2006,20 @@ forall (groups: (@list Z)) (keys: (@list Z)) (n: Z) (cap: Z) (grp: Z) (key: Z) (
 .
 
 Definition sift_items_safety_wit_19 :=
+forall (groups: (@list Z)) (keys: (@list Z)) (n: Z) (cap: Z) (grp: Z) (key: Z) (root: Z) (upper: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (root_2: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (ItemLe4 (Znth ((2 * root_2 ) + 1 ) groups_now 0) (Znth ((2 * root_2 ) + 1 ) keys_now 0) (Znth (((2 * root_2 ) + 1 ) + 1 ) groups_now 0) (Znth (((2 * root_2 ) + 1 ) + 1 ) keys_now 0) )) (PreH4 : ((Znth ((2 * root_2 ) + 1 ) keys_now 0) <> (Znth (((2 * root_2 ) + 1 ) + 1 ) keys_now 0))) (PreH5 : ((((2 * root_2 ) + 1 ) + 1 ) <= upper)) (PreH6 : (((2 * root_2 ) + 1 ) <= upper)) (PreH7 : (0 <= upper)) (PreH8 : (upper < n)) (PreH9 : (n <= cap)) (PreH10 : (cap <= 300000)) (PreH11 : (((@Zlength Z) (groups_now)) = n)) (PreH12 : (((@Zlength Z) (keys_now)) = n)) (PreH13 : (0 <= root)) (PreH14 : (root <= root_2)) (PreH15 : (root_2 <= upper)) (PreH16 : (0 <= ((2 * root_2 ) + 1 ))) (PreH17 : (((2 * root_2 ) + 1 ) <= INT_MAX)) (PreH18 : (ParallelPermutation groups keys groups_now keys_now )) (PreH19 : (HeapOrderedExceptAtFromItems groups_now keys_now root upper root_2 )) (PreH20 : (SiftChildrenBelowParentItems groups_now keys_now root upper root_2 )) (PreH21 : (ExtractionFrameItems groups_now keys_now (upper + 1 ) )) (PreH22 : (((@sublist Z) ((upper + 1 )) (n) (groups_now)) = ((@sublist Z) ((upper + 1 )) (n) (groups)))) (PreH23 : (((@sublist Z) ((upper + 1 )) (n) (keys_now)) = ((@sublist Z) ((upper + 1 )) (n) (keys)))),
+  (IntArray.full key n keys_now )
+  **  (IntArray.full grp n groups_now )
+  **  ((( &( "child" ) )) # Int  |-> ((2 * root_2 ) + 1 ))
+  **  ((( &( "grp" ) )) # Ptr  |-> grp)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "upper" ) )) # Int  |-> upper)
+  **  ((( &( "root" ) )) # Int  |-> root_2)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sift_items_safety_wit_20 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (n: Z) (cap: Z) (grp: Z) (key: Z) (root: Z) (upper: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (root_2: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (ItemLe4 (Znth ((2 * root_2 ) + 1 ) groups_now 0) (Znth ((2 * root_2 ) + 1 ) keys_now 0) (Znth (((2 * root_2 ) + 1 ) + 1 ) groups_now 0) (Znth (((2 * root_2 ) + 1 ) + 1 ) keys_now 0) )) (PreH4 : ((Znth ((2 * root_2 ) + 1 ) groups_now 0) <> (Znth (((2 * root_2 ) + 1 ) + 1 ) groups_now 0))) (PreH5 : ((((2 * root_2 ) + 1 ) + 1 ) <= upper)) (PreH6 : (((2 * root_2 ) + 1 ) <= upper)) (PreH7 : (0 <= upper)) (PreH8 : (upper < n)) (PreH9 : (n <= cap)) (PreH10 : (cap <= 300000)) (PreH11 : (((@Zlength Z) (groups_now)) = n)) (PreH12 : (((@Zlength Z) (keys_now)) = n)) (PreH13 : (0 <= root)) (PreH14 : (root <= root_2)) (PreH15 : (root_2 <= upper)) (PreH16 : (0 <= ((2 * root_2 ) + 1 ))) (PreH17 : (((2 * root_2 ) + 1 ) <= INT_MAX)) (PreH18 : (ParallelPermutation groups keys groups_now keys_now )) (PreH19 : (HeapOrderedExceptAtFromItems groups_now keys_now root upper root_2 )) (PreH20 : (SiftChildrenBelowParentItems groups_now keys_now root upper root_2 )) (PreH21 : (ExtractionFrameItems groups_now keys_now (upper + 1 ) )) (PreH22 : (((@sublist Z) ((upper + 1 )) (n) (groups_now)) = ((@sublist Z) ((upper + 1 )) (n) (groups)))) (PreH23 : (((@sublist Z) ((upper + 1 )) (n) (keys_now)) = ((@sublist Z) ((upper + 1 )) (n) (keys)))),
   (IntArray.full key n keys_now )
   **  (IntArray.full grp n groups_now )
@@ -1816,7 +2033,21 @@ forall (groups: (@list Z)) (keys: (@list Z)) (n: Z) (cap: Z) (grp: Z) (key: Z) (
   &&  “ ((INT_MIN) <= (((2 * root_2 ) + 1 ) + 1 )) ”
 .
 
-Definition sift_items_safety_wit_20 :=
+Definition sift_items_safety_wit_21 :=
+forall (groups: (@list Z)) (keys: (@list Z)) (n: Z) (cap: Z) (grp: Z) (key: Z) (root: Z) (upper: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (root_2: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (ItemLe4 (Znth ((2 * root_2 ) + 1 ) groups_now 0) (Znth ((2 * root_2 ) + 1 ) keys_now 0) (Znth (((2 * root_2 ) + 1 ) + 1 ) groups_now 0) (Znth (((2 * root_2 ) + 1 ) + 1 ) keys_now 0) )) (PreH4 : ((Znth ((2 * root_2 ) + 1 ) groups_now 0) <> (Znth (((2 * root_2 ) + 1 ) + 1 ) groups_now 0))) (PreH5 : ((((2 * root_2 ) + 1 ) + 1 ) <= upper)) (PreH6 : (((2 * root_2 ) + 1 ) <= upper)) (PreH7 : (0 <= upper)) (PreH8 : (upper < n)) (PreH9 : (n <= cap)) (PreH10 : (cap <= 300000)) (PreH11 : (((@Zlength Z) (groups_now)) = n)) (PreH12 : (((@Zlength Z) (keys_now)) = n)) (PreH13 : (0 <= root)) (PreH14 : (root <= root_2)) (PreH15 : (root_2 <= upper)) (PreH16 : (0 <= ((2 * root_2 ) + 1 ))) (PreH17 : (((2 * root_2 ) + 1 ) <= INT_MAX)) (PreH18 : (ParallelPermutation groups keys groups_now keys_now )) (PreH19 : (HeapOrderedExceptAtFromItems groups_now keys_now root upper root_2 )) (PreH20 : (SiftChildrenBelowParentItems groups_now keys_now root upper root_2 )) (PreH21 : (ExtractionFrameItems groups_now keys_now (upper + 1 ) )) (PreH22 : (((@sublist Z) ((upper + 1 )) (n) (groups_now)) = ((@sublist Z) ((upper + 1 )) (n) (groups)))) (PreH23 : (((@sublist Z) ((upper + 1 )) (n) (keys_now)) = ((@sublist Z) ((upper + 1 )) (n) (keys)))),
+  (IntArray.full key n keys_now )
+  **  (IntArray.full grp n groups_now )
+  **  ((( &( "child" ) )) # Int  |-> ((2 * root_2 ) + 1 ))
+  **  ((( &( "grp" ) )) # Ptr  |-> grp)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "upper" ) )) # Int  |-> upper)
+  **  ((( &( "root" ) )) # Int  |-> root_2)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sift_items_safety_wit_22 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (n: Z) (cap: Z) (grp: Z) (key: Z) (root: Z) (upper: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (root_2: Z) (child: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval = 0)) (PreH3 : (ItemLe4 (Znth child groups_now 0) (Znth child keys_now 0) (Znth root_2 groups_now 0) (Znth root_2 keys_now 0) )) (PreH4 : (0 <= upper)) (PreH5 : (upper < n)) (PreH6 : (n <= cap)) (PreH7 : (cap <= 300000)) (PreH8 : (((@Zlength Z) (groups_now)) = n)) (PreH9 : (((@Zlength Z) (keys_now)) = n)) (PreH10 : (0 <= root)) (PreH11 : (root <= root_2)) (PreH12 : (root_2 <= upper)) (PreH13 : (0 <= child)) (PreH14 : (child <= upper)) (PreH15 : (SelectedLargerChildItems groups_now keys_now root_2 upper child )) (PreH16 : (ParallelPermutation groups keys groups_now keys_now )) (PreH17 : (HeapOrderedExceptAtFromItems groups_now keys_now root upper root_2 )) (PreH18 : (SiftChildrenBelowParentItems groups_now keys_now root upper root_2 )) (PreH19 : (ExtractionFrameItems groups_now keys_now (upper + 1 ) )) (PreH20 : (((@sublist Z) ((upper + 1 )) (n) (groups_now)) = ((@sublist Z) ((upper + 1 )) (n) (groups)))) (PreH21 : (((@sublist Z) ((upper + 1 )) (n) (keys_now)) = ((@sublist Z) ((upper + 1 )) (n) (keys)))),
   (IntArray.full key n keys_now )
   **  (IntArray.full grp n groups_now )
@@ -1829,7 +2060,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (n: Z) (cap: Z) (grp: Z) (key: Z) (
   “ False ”
 .
 
-Definition sift_items_safety_wit_21 :=
+Definition sift_items_safety_wit_23 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (n: Z) (cap: Z) (grp: Z) (key: Z) (root: Z) (upper: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (root_2: Z) (child: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval <> 0)) (PreH3 : (ItemLe4 (Znth root_2 groups_now 0) (Znth root_2 keys_now 0) (Znth child groups_now 0) (Znth child keys_now 0) )) (PreH4 : ((Znth root_2 groups_now 0) <> (Znth child groups_now 0))) (PreH5 : (0 <= upper)) (PreH6 : (upper < n)) (PreH7 : (n <= cap)) (PreH8 : (cap <= 300000)) (PreH9 : (((@Zlength Z) (groups_now)) = n)) (PreH10 : (((@Zlength Z) (keys_now)) = n)) (PreH11 : (0 <= root)) (PreH12 : (root <= root_2)) (PreH13 : (root_2 <= upper)) (PreH14 : (0 <= child)) (PreH15 : (child <= upper)) (PreH16 : (SelectedLargerChildItems groups_now keys_now root_2 upper child )) (PreH17 : (ParallelPermutation groups keys groups_now keys_now )) (PreH18 : (HeapOrderedExceptAtFromItems groups_now keys_now root upper root_2 )) (PreH19 : (SiftChildrenBelowParentItems groups_now keys_now root upper root_2 )) (PreH20 : (ExtractionFrameItems groups_now keys_now (upper + 1 ) )) (PreH21 : (((@sublist Z) ((upper + 1 )) (n) (groups_now)) = ((@sublist Z) ((upper + 1 )) (n) (groups)))) (PreH22 : (((@sublist Z) ((upper + 1 )) (n) (keys_now)) = ((@sublist Z) ((upper + 1 )) (n) (keys)))),
   (IntArray.full key n keys_now )
   **  (IntArray.full grp n groups_now )
@@ -1842,7 +2073,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (n: Z) (cap: Z) (grp: Z) (key: Z) (
   “ False ”
 .
 
-Definition sift_items_safety_wit_22 :=
+Definition sift_items_safety_wit_24 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (n: Z) (cap: Z) (grp: Z) (key: Z) (root: Z) (upper: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (root_2: Z) (child: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval <> 0)) (PreH3 : (ItemLe4 (Znth root_2 groups_now 0) (Znth root_2 keys_now 0) (Znth child groups_now 0) (Znth child keys_now 0) )) (PreH4 : ((Znth root_2 keys_now 0) <> (Znth child keys_now 0))) (PreH5 : (0 <= upper)) (PreH6 : (upper < n)) (PreH7 : (n <= cap)) (PreH8 : (cap <= 300000)) (PreH9 : (((@Zlength Z) (groups_now)) = n)) (PreH10 : (((@Zlength Z) (keys_now)) = n)) (PreH11 : (0 <= root)) (PreH12 : (root <= root_2)) (PreH13 : (root_2 <= upper)) (PreH14 : (0 <= child)) (PreH15 : (child <= upper)) (PreH16 : (SelectedLargerChildItems groups_now keys_now root_2 upper child )) (PreH17 : (ParallelPermutation groups keys groups_now keys_now )) (PreH18 : (HeapOrderedExceptAtFromItems groups_now keys_now root upper root_2 )) (PreH19 : (SiftChildrenBelowParentItems groups_now keys_now root upper root_2 )) (PreH20 : (ExtractionFrameItems groups_now keys_now (upper + 1 ) )) (PreH21 : (((@sublist Z) ((upper + 1 )) (n) (groups_now)) = ((@sublist Z) ((upper + 1 )) (n) (groups)))) (PreH22 : (((@sublist Z) ((upper + 1 )) (n) (keys_now)) = ((@sublist Z) ((upper + 1 )) (n) (keys)))),
   (IntArray.full key n keys_now )
   **  (IntArray.full grp n groups_now )
@@ -3582,16 +3813,16 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
 .
 
 Definition sort_items_safety_wit_7 :=
-forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (root: Z)  (PreH1 : (root >= 0)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups)) = cnt)) (PreH6 : (((@Zlength Z) (keys)) = cnt)) (PreH7 : (((@Zlength Z) (groups_now)) = cnt)) (PreH8 : (((@Zlength Z) (keys_now)) = cnt)) (PreH9 : ((-1) <= root)) (PreH10 : (root <= ((cnt ÷ 2 ) - 1 ))) (PreH11 : (ParallelPermutation groups keys groups_now keys_now )) (PreH12 : (HeapParentsFromItems groups_now keys_now (root + 1 ) (cnt - 1 ) )),
-  ((( &( "grp" ) )) # Ptr  |-> grp)
+forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (root: Z) (groups_after: (@list Z)) (keys_after: (@list Z))  (PreH1 : (((@Zlength Z) (groups_after)) = cnt)) (PreH2 : (((@Zlength Z) (keys_after)) = cnt)) (PreH3 : (ParallelPermutation groups_now keys_now groups_after keys_after )) (PreH4 : (HeapParentsFromItems groups_after keys_after root (cnt - 1 ) )) (PreH5 : (ExtractionFrameItems groups_after keys_after ((cnt - 1 ) + 1 ) )) (PreH6 : (((@sublist Z) (((cnt - 1 ) + 1 )) (cnt) (groups_after)) = ((@sublist Z) (((cnt - 1 ) + 1 )) (cnt) (groups_now)))) (PreH7 : (((@sublist Z) (((cnt - 1 ) + 1 )) (cnt) (keys_after)) = ((@sublist Z) (((cnt - 1 ) + 1 )) (cnt) (keys_now)))) (PreH8 : (root >= 0)) (PreH9 : (0 <= cnt)) (PreH10 : (cnt <= cap)) (PreH11 : (cap <= 300000)) (PreH12 : (((@Zlength Z) (groups)) = cnt)) (PreH13 : (((@Zlength Z) (keys)) = cnt)) (PreH14 : (((@Zlength Z) (groups_now)) = cnt)) (PreH15 : (((@Zlength Z) (keys_now)) = cnt)) (PreH16 : ((-1) <= root)) (PreH17 : (root <= ((cnt ÷ 2 ) - 1 ))) (PreH18 : (ParallelPermutation groups keys groups_now keys_now )) (PreH19 : (HeapParentsFromItems groups_now keys_now (root + 1 ) (cnt - 1 ) )),
+  (IntArray.full grp cnt groups_after )
+  **  (IntArray.full key cnt keys_after )
+  **  ((( &( "grp" ) )) # Ptr  |-> grp)
   **  ((( &( "key" ) )) # Ptr  |-> key)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "root" ) )) # Int  |-> root)
-  **  (IntArray.full grp cnt groups_now )
-  **  (IntArray.full key cnt keys_now )
 |--
-  “ ((cnt - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (cnt - 1 )) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition sort_items_safety_wit_8 :=
@@ -3603,11 +3834,24 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   **  (IntArray.full grp cnt groups_now )
   **  (IntArray.full key cnt keys_now )
 |--
+  “ ((cnt - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (cnt - 1 )) ”
+.
+
+Definition sort_items_safety_wit_9 :=
+forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (root: Z)  (PreH1 : (root >= 0)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups)) = cnt)) (PreH6 : (((@Zlength Z) (keys)) = cnt)) (PreH7 : (((@Zlength Z) (groups_now)) = cnt)) (PreH8 : (((@Zlength Z) (keys_now)) = cnt)) (PreH9 : ((-1) <= root)) (PreH10 : (root <= ((cnt ÷ 2 ) - 1 ))) (PreH11 : (ParallelPermutation groups keys groups_now keys_now )) (PreH12 : (HeapParentsFromItems groups_now keys_now (root + 1 ) (cnt - 1 ) )),
+  ((( &( "grp" ) )) # Ptr  |-> grp)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "root" ) )) # Int  |-> root)
+  **  (IntArray.full grp cnt groups_now )
+  **  (IntArray.full key cnt keys_now )
+|--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_items_safety_wit_9 :=
+Definition sort_items_safety_wit_10 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (root: Z)  (PreH1 : (root < 0)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups)) = cnt)) (PreH6 : (((@Zlength Z) (keys)) = cnt)) (PreH7 : (((@Zlength Z) (groups_now)) = cnt)) (PreH8 : (((@Zlength Z) (keys_now)) = cnt)) (PreH9 : ((-1) <= root)) (PreH10 : (root <= ((cnt ÷ 2 ) - 1 ))) (PreH11 : (ParallelPermutation groups keys groups_now keys_now )) (PreH12 : (HeapParentsFromItems groups_now keys_now (root + 1 ) (cnt - 1 ) )),
   ((( &( "upper" ) )) # Int  |->_)
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -3620,7 +3864,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= (cnt - 1 )) ”
 .
 
-Definition sort_items_safety_wit_10 :=
+Definition sort_items_safety_wit_11 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (root: Z)  (PreH1 : (root < 0)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups)) = cnt)) (PreH6 : (((@Zlength Z) (keys)) = cnt)) (PreH7 : (((@Zlength Z) (groups_now)) = cnt)) (PreH8 : (((@Zlength Z) (keys_now)) = cnt)) (PreH9 : ((-1) <= root)) (PreH10 : (root <= ((cnt ÷ 2 ) - 1 ))) (PreH11 : (ParallelPermutation groups keys groups_now keys_now )) (PreH12 : (HeapParentsFromItems groups_now keys_now (root + 1 ) (cnt - 1 ) )),
   ((( &( "upper" ) )) # Int  |->_)
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -3633,7 +3877,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_items_safety_wit_11 :=
+Definition sort_items_safety_wit_12 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (upper: Z)  (PreH1 : (0 <= cnt)) (PreH2 : (cnt <= cap)) (PreH3 : (cap <= 300000)) (PreH4 : (((@Zlength Z) (groups)) = cnt)) (PreH5 : (((@Zlength Z) (keys)) = cnt)) (PreH6 : (((@Zlength Z) (groups_now)) = cnt)) (PreH7 : (((@Zlength Z) (keys_now)) = cnt)) (PreH8 : ((-1) <= upper)) (PreH9 : (upper < cnt)) (PreH10 : (HeapSortItemsState groups keys groups_now keys_now upper )),
   ((( &( "grp" ) )) # Ptr  |-> grp)
   **  ((( &( "key" ) )) # Ptr  |-> key)
@@ -3646,7 +3890,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_items_safety_wit_12 :=
+Definition sort_items_safety_wit_13 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (upper: Z)  (PreH1 : (upper > 0)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups)) = cnt)) (PreH6 : (((@Zlength Z) (keys)) = cnt)) (PreH7 : (((@Zlength Z) (groups_now)) = cnt)) (PreH8 : (((@Zlength Z) (keys_now)) = cnt)) (PreH9 : ((-1) <= upper)) (PreH10 : (upper < cnt)) (PreH11 : (HeapSortItemsState groups keys groups_now keys_now upper )),
   ((( &( "t" ) )) # Int  |->_)
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -3660,7 +3904,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_items_safety_wit_13 :=
+Definition sort_items_safety_wit_14 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (upper: Z)  (PreH1 : (upper > 0)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups)) = cnt)) (PreH6 : (((@Zlength Z) (keys)) = cnt)) (PreH7 : (((@Zlength Z) (groups_now)) = cnt)) (PreH8 : (((@Zlength Z) (keys_now)) = cnt)) (PreH9 : ((-1) <= upper)) (PreH10 : (upper < cnt)) (PreH11 : (HeapSortItemsState groups keys groups_now keys_now upper )),
   (IntArray.full grp cnt groups_now )
   **  ((( &( "t" ) )) # Int  |-> (Znth 0 groups_now 0))
@@ -3674,7 +3918,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_items_safety_wit_14 :=
+Definition sort_items_safety_wit_15 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (upper: Z)  (PreH1 : (upper > 0)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups)) = cnt)) (PreH6 : (((@Zlength Z) (keys)) = cnt)) (PreH7 : (((@Zlength Z) (groups_now)) = cnt)) (PreH8 : (((@Zlength Z) (keys_now)) = cnt)) (PreH9 : ((-1) <= upper)) (PreH10 : (upper < cnt)) (PreH11 : (HeapSortItemsState groups keys groups_now keys_now upper )),
   (IntArray.full grp cnt ((@replace_Znth Z) (upper) ((Znth 0 groups_now 0)) (((@replace_Znth Z) (0) ((Znth upper groups_now 0)) (groups_now)))) )
   **  ((( &( "t" ) )) # Int  |-> (Znth 0 groups_now 0))
@@ -3688,7 +3932,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_items_safety_wit_15 :=
+Definition sort_items_safety_wit_16 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (upper: Z)  (PreH1 : (upper > 0)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups)) = cnt)) (PreH6 : (((@Zlength Z) (keys)) = cnt)) (PreH7 : (((@Zlength Z) (groups_now)) = cnt)) (PreH8 : (((@Zlength Z) (keys_now)) = cnt)) (PreH9 : ((-1) <= upper)) (PreH10 : (upper < cnt)) (PreH11 : (HeapSortItemsState groups keys groups_now keys_now upper )),
   (IntArray.full key cnt keys_now )
   **  (IntArray.full grp cnt ((@replace_Znth Z) (upper) ((Znth 0 groups_now 0)) (((@replace_Znth Z) (0) ((Znth upper groups_now 0)) (groups_now)))) )
@@ -3702,7 +3946,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_items_safety_wit_16 :=
+Definition sort_items_safety_wit_17 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (upper: Z)  (PreH1 : (0 <= cnt)) (PreH2 : (cnt <= cap)) (PreH3 : (cap <= 300000)) (PreH4 : (((@Zlength Z) (groups)) = cnt)) (PreH5 : (((@Zlength Z) (keys)) = cnt)) (PreH6 : (((@Zlength Z) (groups_now)) = cnt)) (PreH7 : (((@Zlength Z) (keys_now)) = cnt)) (PreH8 : (1 <= upper)) (PreH9 : (upper <= (cnt - 1 ))) (PreH10 : (ParallelPermutation groups keys groups_now keys_now )) (PreH11 : (HeapOrderedExceptAtFromItems groups_now keys_now 0 (upper - 1 ) 0 )) (PreH12 : (ExtractionFrameItems groups_now keys_now upper )),
   ((( &( "grp" ) )) # Ptr  |-> grp)
   **  ((( &( "key" ) )) # Ptr  |-> key)
@@ -3716,7 +3960,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= (upper - 1 )) ”
 .
 
-Definition sort_items_safety_wit_17 :=
+Definition sort_items_safety_wit_18 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (upper: Z)  (PreH1 : (0 <= cnt)) (PreH2 : (cnt <= cap)) (PreH3 : (cap <= 300000)) (PreH4 : (((@Zlength Z) (groups)) = cnt)) (PreH5 : (((@Zlength Z) (keys)) = cnt)) (PreH6 : (((@Zlength Z) (groups_now)) = cnt)) (PreH7 : (((@Zlength Z) (keys_now)) = cnt)) (PreH8 : (1 <= upper)) (PreH9 : (upper <= (cnt - 1 ))) (PreH10 : (ParallelPermutation groups keys groups_now keys_now )) (PreH11 : (HeapOrderedExceptAtFromItems groups_now keys_now 0 (upper - 1 ) 0 )) (PreH12 : (ExtractionFrameItems groups_now keys_now upper )),
   ((( &( "grp" ) )) # Ptr  |-> grp)
   **  ((( &( "key" ) )) # Ptr  |-> key)
@@ -3730,7 +3974,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_items_safety_wit_18 :=
+Definition sort_items_safety_wit_19 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (upper: Z)  (PreH1 : (0 <= cnt)) (PreH2 : (cnt <= cap)) (PreH3 : (cap <= 300000)) (PreH4 : (((@Zlength Z) (groups)) = cnt)) (PreH5 : (((@Zlength Z) (keys)) = cnt)) (PreH6 : (((@Zlength Z) (groups_now)) = cnt)) (PreH7 : (((@Zlength Z) (keys_now)) = cnt)) (PreH8 : (1 <= upper)) (PreH9 : (upper <= (cnt - 1 ))) (PreH10 : (ParallelPermutation groups keys groups_now keys_now )) (PreH11 : (HeapOrderedExceptAtFromItems groups_now keys_now 0 (upper - 1 ) 0 )) (PreH12 : (ExtractionFrameItems groups_now keys_now upper )),
   ((( &( "grp" ) )) # Ptr  |-> grp)
   **  ((( &( "key" ) )) # Ptr  |-> key)
@@ -3744,7 +3988,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_items_safety_wit_19 :=
+Definition sort_items_safety_wit_20 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (upper: Z) (groups_after: (@list Z)) (keys_after: (@list Z))  (PreH1 : (((@Zlength Z) (groups_after)) = cnt)) (PreH2 : (((@Zlength Z) (keys_after)) = cnt)) (PreH3 : (ParallelPermutation groups_now keys_now groups_after keys_after )) (PreH4 : (HeapParentsFromItems groups_after keys_after 0 (upper - 1 ) )) (PreH5 : (ExtractionFrameItems groups_after keys_after ((upper - 1 ) + 1 ) )) (PreH6 : (((@sublist Z) (((upper - 1 ) + 1 )) (cnt) (groups_after)) = ((@sublist Z) (((upper - 1 ) + 1 )) (cnt) (groups_now)))) (PreH7 : (((@sublist Z) (((upper - 1 ) + 1 )) (cnt) (keys_after)) = ((@sublist Z) (((upper - 1 ) + 1 )) (cnt) (keys_now)))) (PreH8 : (0 <= cnt)) (PreH9 : (cnt <= cap)) (PreH10 : (cap <= 300000)) (PreH11 : (((@Zlength Z) (groups)) = cnt)) (PreH12 : (((@Zlength Z) (keys)) = cnt)) (PreH13 : (((@Zlength Z) (groups_now)) = cnt)) (PreH14 : (((@Zlength Z) (keys_now)) = cnt)) (PreH15 : (1 <= upper)) (PreH16 : (upper <= (cnt - 1 ))) (PreH17 : (ParallelPermutation groups keys groups_now keys_now )) (PreH18 : (HeapOrderedExceptAtFromItems groups_now keys_now 0 (upper - 1 ) 0 )) (PreH19 : (ExtractionFrameItems groups_now keys_now upper )),
   (IntArray.full grp cnt groups_after )
   **  (IntArray.full key cnt keys_after )
@@ -3755,6 +3999,19 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
 |--
   “ ((upper - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (upper - 1 )) ”
+.
+
+Definition sort_items_safety_wit_21 :=
+forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_now: (@list Z)) (keys_now: (@list Z)) (upper: Z) (groups_after: (@list Z)) (keys_after: (@list Z))  (PreH1 : (((@Zlength Z) (groups_after)) = cnt)) (PreH2 : (((@Zlength Z) (keys_after)) = cnt)) (PreH3 : (ParallelPermutation groups_now keys_now groups_after keys_after )) (PreH4 : (HeapParentsFromItems groups_after keys_after 0 (upper - 1 ) )) (PreH5 : (ExtractionFrameItems groups_after keys_after ((upper - 1 ) + 1 ) )) (PreH6 : (((@sublist Z) (((upper - 1 ) + 1 )) (cnt) (groups_after)) = ((@sublist Z) (((upper - 1 ) + 1 )) (cnt) (groups_now)))) (PreH7 : (((@sublist Z) (((upper - 1 ) + 1 )) (cnt) (keys_after)) = ((@sublist Z) (((upper - 1 ) + 1 )) (cnt) (keys_now)))) (PreH8 : (0 <= cnt)) (PreH9 : (cnt <= cap)) (PreH10 : (cap <= 300000)) (PreH11 : (((@Zlength Z) (groups)) = cnt)) (PreH12 : (((@Zlength Z) (keys)) = cnt)) (PreH13 : (((@Zlength Z) (groups_now)) = cnt)) (PreH14 : (((@Zlength Z) (keys_now)) = cnt)) (PreH15 : (1 <= upper)) (PreH16 : (upper <= (cnt - 1 ))) (PreH17 : (ParallelPermutation groups keys groups_now keys_now )) (PreH18 : (HeapOrderedExceptAtFromItems groups_now keys_now 0 (upper - 1 ) 0 )) (PreH19 : (ExtractionFrameItems groups_now keys_now upper )),
+  (IntArray.full grp cnt groups_after )
+  **  (IntArray.full key cnt keys_after )
+  **  ((( &( "grp" ) )) # Ptr  |-> grp)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "upper" ) )) # Int  |-> upper)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition sort_items_entail_wit_1 :=
@@ -4399,6 +4656,21 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
 .
 
 Definition count_pairs_safety_wit_4 :=
+forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : ((Znth j groups_sorted 0) = (Znth i groups_sorted 0))) (PreH2 : (j < cnt)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < cnt)) (PreH10 : (i <= j)) (PreH11 : (j <= cnt)) (PreH12 : (0 <= total)) (PreH13 : (total <= 45000000000)) (PreH14 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH15 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH16 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH17 : (ValueRunBoundary groups_sorted i )) (PreH18 : (SameValueRange groups_sorted i j )),
+  (IntArray.full grp cnt groups_sorted )
+  **  ((( &( "grp" ) )) # Ptr  |-> grp)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  (IntArray.full key cnt keys_sorted )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition count_pairs_safety_wit_5 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : (j >= cnt)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < cnt)) (PreH9 : (i <= j)) (PreH10 : (j <= cnt)) (PreH11 : (0 <= total)) (PreH12 : (total <= 45000000000)) (PreH13 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH14 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH15 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH16 : (ValueRunBoundary groups_sorted i )) (PreH17 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |->_)
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4414,7 +4686,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= (j - i )) ”
 .
 
-Definition count_pairs_safety_wit_5 :=
+Definition count_pairs_safety_wit_6 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : ((Znth j groups_sorted 0) <> (Znth i groups_sorted 0))) (PreH2 : (j < cnt)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < cnt)) (PreH10 : (i <= j)) (PreH11 : (j <= cnt)) (PreH12 : (0 <= total)) (PreH13 : (total <= 45000000000)) (PreH14 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH15 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH16 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH17 : (ValueRunBoundary groups_sorted i )) (PreH18 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |->_)
   **  (IntArray.full grp cnt groups_sorted )
@@ -4430,7 +4702,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= (j - i )) ”
 .
 
-Definition count_pairs_safety_wit_6 :=
+Definition count_pairs_safety_wit_7 :=
 (
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : (j >= cnt)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < cnt)) (PreH9 : (i <= j)) (PreH10 : (j <= cnt)) (PreH11 : (0 <= total)) (PreH12 : (total <= 45000000000)) (PreH13 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH14 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH15 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH16 : (ValueRunBoundary groups_sorted i )) (PreH17 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |-> (j - i ))
@@ -4462,7 +4734,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT64_MIN) <= (total + (((j - i ) * ((j - i ) - 1 ) ) ÷ 2 ) )) ”
 ).
 
-Definition count_pairs_safety_wit_6_split_goal_1 :=
+Definition count_pairs_safety_wit_7_split_goal_1 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : (j >= cnt)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < cnt)) (PreH9 : (i <= j)) (PreH10 : (j <= cnt)) (PreH11 : (0 <= total)) (PreH12 : (total <= 45000000000)) (PreH13 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH14 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH15 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH16 : (ValueRunBoundary groups_sorted i )) (PreH17 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |-> (j - i ))
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4477,7 +4749,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   “ ((total + (((j - i ) * ((j - i ) - 1 ) ) ÷ 2 ) ) <= INT64_MAX) ”
 .
 
-Definition count_pairs_safety_wit_6_split_goal_2 :=
+Definition count_pairs_safety_wit_7_split_goal_2 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : (j >= cnt)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < cnt)) (PreH9 : (i <= j)) (PreH10 : (j <= cnt)) (PreH11 : (0 <= total)) (PreH12 : (total <= 45000000000)) (PreH13 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH14 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH15 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH16 : (ValueRunBoundary groups_sorted i )) (PreH17 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |-> (j - i ))
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4490,22 +4762,6 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   **  (IntArray.full key cnt keys_sorted )
 |--
   “ ((INT64_MIN) <= (total + (((j - i ) * ((j - i ) - 1 ) ) ÷ 2 ) )) ”
-.
-
-Definition count_pairs_safety_wit_7 :=
-forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : (j >= cnt)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < cnt)) (PreH9 : (i <= j)) (PreH10 : (j <= cnt)) (PreH11 : (0 <= total)) (PreH12 : (total <= 45000000000)) (PreH13 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH14 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH15 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH16 : (ValueRunBoundary groups_sorted i )) (PreH17 : (SameValueRange groups_sorted i j )),
-  ((( &( "g" ) )) # Int64  |-> (j - i ))
-  **  ((( &( "grp" ) )) # Ptr  |-> grp)
-  **  ((( &( "key" ) )) # Ptr  |-> key)
-  **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "total" ) )) # Int64  |-> total)
-  **  (IntArray.full grp cnt groups_sorted )
-  **  (IntArray.full key cnt keys_sorted )
-|--
-  “ ((((j - i ) * ((j - i ) - 1 ) ) <> (INT64_MIN)) \/ (2 <> (-1))) ”
-  &&  “ (2 <> 0) ”
 .
 
 Definition count_pairs_safety_wit_8 :=
@@ -4520,11 +4776,27 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   **  (IntArray.full grp cnt groups_sorted )
   **  (IntArray.full key cnt keys_sorted )
 |--
+  “ ((((j - i ) * ((j - i ) - 1 ) ) <> (INT64_MIN)) \/ (2 <> (-1))) ”
+  &&  “ (2 <> 0) ”
+.
+
+Definition count_pairs_safety_wit_9 :=
+forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : (j >= cnt)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < cnt)) (PreH9 : (i <= j)) (PreH10 : (j <= cnt)) (PreH11 : (0 <= total)) (PreH12 : (total <= 45000000000)) (PreH13 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH14 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH15 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH16 : (ValueRunBoundary groups_sorted i )) (PreH17 : (SameValueRange groups_sorted i j )),
+  ((( &( "g" ) )) # Int64  |-> (j - i ))
+  **  ((( &( "grp" ) )) # Ptr  |-> grp)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  (IntArray.full grp cnt groups_sorted )
+  **  (IntArray.full key cnt keys_sorted )
+|--
   “ (((j - i ) * ((j - i ) - 1 ) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= ((j - i ) * ((j - i ) - 1 ) )) ”
 .
 
-Definition count_pairs_safety_wit_9 :=
+Definition count_pairs_safety_wit_10 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : (j >= cnt)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < cnt)) (PreH9 : (i <= j)) (PreH10 : (j <= cnt)) (PreH11 : (0 <= total)) (PreH12 : (total <= 45000000000)) (PreH13 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH14 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH15 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH16 : (ValueRunBoundary groups_sorted i )) (PreH17 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |-> (j - i ))
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4540,7 +4812,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT64_MIN) <= ((j - i ) - 1 )) ”
 .
 
-Definition count_pairs_safety_wit_10 :=
+Definition count_pairs_safety_wit_11 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : (j >= cnt)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < cnt)) (PreH9 : (i <= j)) (PreH10 : (j <= cnt)) (PreH11 : (0 <= total)) (PreH12 : (total <= 45000000000)) (PreH13 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH14 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH15 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH16 : (ValueRunBoundary groups_sorted i )) (PreH17 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |-> (j - i ))
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4556,7 +4828,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition count_pairs_safety_wit_11 :=
+Definition count_pairs_safety_wit_12 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : (j >= cnt)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < cnt)) (PreH9 : (i <= j)) (PreH10 : (j <= cnt)) (PreH11 : (0 <= total)) (PreH12 : (total <= 45000000000)) (PreH13 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH14 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH15 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH16 : (ValueRunBoundary groups_sorted i )) (PreH17 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |-> (j - i ))
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4572,7 +4844,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition count_pairs_safety_wit_12 :=
+Definition count_pairs_safety_wit_13 :=
 (
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : ((Znth j groups_sorted 0) <> (Znth i groups_sorted 0))) (PreH2 : (j < cnt)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < cnt)) (PreH10 : (i <= j)) (PreH11 : (j <= cnt)) (PreH12 : (0 <= total)) (PreH13 : (total <= 45000000000)) (PreH14 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH15 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH16 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH17 : (ValueRunBoundary groups_sorted i )) (PreH18 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |-> (j - i ))
@@ -4604,7 +4876,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT64_MIN) <= (total + (((j - i ) * ((j - i ) - 1 ) ) ÷ 2 ) )) ”
 ).
 
-Definition count_pairs_safety_wit_12_split_goal_1 :=
+Definition count_pairs_safety_wit_13_split_goal_1 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : ((Znth j groups_sorted 0) <> (Znth i groups_sorted 0))) (PreH2 : (j < cnt)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < cnt)) (PreH10 : (i <= j)) (PreH11 : (j <= cnt)) (PreH12 : (0 <= total)) (PreH13 : (total <= 45000000000)) (PreH14 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH15 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH16 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH17 : (ValueRunBoundary groups_sorted i )) (PreH18 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |-> (j - i ))
   **  (IntArray.full grp cnt groups_sorted )
@@ -4619,7 +4891,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   “ ((total + (((j - i ) * ((j - i ) - 1 ) ) ÷ 2 ) ) <= INT64_MAX) ”
 .
 
-Definition count_pairs_safety_wit_12_split_goal_2 :=
+Definition count_pairs_safety_wit_13_split_goal_2 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : ((Znth j groups_sorted 0) <> (Znth i groups_sorted 0))) (PreH2 : (j < cnt)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < cnt)) (PreH10 : (i <= j)) (PreH11 : (j <= cnt)) (PreH12 : (0 <= total)) (PreH13 : (total <= 45000000000)) (PreH14 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH15 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH16 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH17 : (ValueRunBoundary groups_sorted i )) (PreH18 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |-> (j - i ))
   **  (IntArray.full grp cnt groups_sorted )
@@ -4634,7 +4906,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   “ ((INT64_MIN) <= (total + (((j - i ) * ((j - i ) - 1 ) ) ÷ 2 ) )) ”
 .
 
-Definition count_pairs_safety_wit_13 :=
+Definition count_pairs_safety_wit_14 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : ((Znth j groups_sorted 0) <> (Znth i groups_sorted 0))) (PreH2 : (j < cnt)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < cnt)) (PreH10 : (i <= j)) (PreH11 : (j <= cnt)) (PreH12 : (0 <= total)) (PreH13 : (total <= 45000000000)) (PreH14 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH15 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH16 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH17 : (ValueRunBoundary groups_sorted i )) (PreH18 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |-> (j - i ))
   **  (IntArray.full grp cnt groups_sorted )
@@ -4650,7 +4922,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ (2 <> 0) ”
 .
 
-Definition count_pairs_safety_wit_14 :=
+Definition count_pairs_safety_wit_15 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : ((Znth j groups_sorted 0) <> (Znth i groups_sorted 0))) (PreH2 : (j < cnt)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < cnt)) (PreH10 : (i <= j)) (PreH11 : (j <= cnt)) (PreH12 : (0 <= total)) (PreH13 : (total <= 45000000000)) (PreH14 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH15 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH16 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH17 : (ValueRunBoundary groups_sorted i )) (PreH18 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |-> (j - i ))
   **  (IntArray.full grp cnt groups_sorted )
@@ -4666,7 +4938,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT64_MIN) <= ((j - i ) * ((j - i ) - 1 ) )) ”
 .
 
-Definition count_pairs_safety_wit_15 :=
+Definition count_pairs_safety_wit_16 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : ((Znth j groups_sorted 0) <> (Znth i groups_sorted 0))) (PreH2 : (j < cnt)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < cnt)) (PreH10 : (i <= j)) (PreH11 : (j <= cnt)) (PreH12 : (0 <= total)) (PreH13 : (total <= 45000000000)) (PreH14 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH15 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH16 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH17 : (ValueRunBoundary groups_sorted i )) (PreH18 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |-> (j - i ))
   **  (IntArray.full grp cnt groups_sorted )
@@ -4682,7 +4954,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT64_MIN) <= ((j - i ) - 1 )) ”
 .
 
-Definition count_pairs_safety_wit_16 :=
+Definition count_pairs_safety_wit_17 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : ((Znth j groups_sorted 0) <> (Znth i groups_sorted 0))) (PreH2 : (j < cnt)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < cnt)) (PreH10 : (i <= j)) (PreH11 : (j <= cnt)) (PreH12 : (0 <= total)) (PreH13 : (total <= 45000000000)) (PreH14 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH15 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH16 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH17 : (ValueRunBoundary groups_sorted i )) (PreH18 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |-> (j - i ))
   **  (IntArray.full grp cnt groups_sorted )
@@ -4698,7 +4970,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition count_pairs_safety_wit_17 :=
+Definition count_pairs_safety_wit_18 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (total: Z)  (PreH1 : ((Znth j groups_sorted 0) <> (Znth i groups_sorted 0))) (PreH2 : (j < cnt)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < cnt)) (PreH10 : (i <= j)) (PreH11 : (j <= cnt)) (PreH12 : (0 <= total)) (PreH13 : (total <= 45000000000)) (PreH14 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH15 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH16 : (PairCountPrefix groups_sorted keys_sorted i total )) (PreH17 : (ValueRunBoundary groups_sorted i )) (PreH18 : (SameValueRange groups_sorted i j )),
   ((( &( "g" ) )) # Int64  |-> (j - i ))
   **  (IntArray.full grp cnt groups_sorted )
@@ -4714,7 +4986,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition count_pairs_safety_wit_18 :=
+Definition count_pairs_safety_wit_19 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : (q < j)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < j)) (PreH9 : (j <= cnt)) (PreH10 : (i <= p)) (PreH11 : (p < j)) (PreH12 : (p <= q)) (PreH13 : (q <= j)) (PreH14 : (0 <= p)) (PreH15 : (p < cnt)) (PreH16 : (0 <= q)) (PreH17 : (q <= cnt)) (PreH18 : (q = j)) (PreH19 : (g = (j - i ))) (PreH20 : (0 <= total)) (PreH21 : (total <= 45000000000)) (PreH22 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH23 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH24 : (ValueRunBoundary groups_sorted i )) (PreH25 : (ValueRunBoundary groups_sorted j )) (PreH26 : (SameValueRange groups_sorted i j )) (PreH27 : (SameValueRange keys_sorted p q )) (PreH28 : (RangeRunBoundary keys_sorted i j p )) (PreH29 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "grp" ) )) # Ptr  |-> grp)
   **  ((( &( "key" ) )) # Ptr  |-> key)
@@ -4731,7 +5003,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   “ False ”
 .
 
-Definition count_pairs_safety_wit_19 :=
+Definition count_pairs_safety_wit_20 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : (q >= j)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < j)) (PreH9 : (j <= cnt)) (PreH10 : (i <= p)) (PreH11 : (p < j)) (PreH12 : (p <= q)) (PreH13 : (q <= j)) (PreH14 : (0 <= p)) (PreH15 : (p < cnt)) (PreH16 : (0 <= q)) (PreH17 : (q <= cnt)) (PreH18 : (q < j)) (PreH19 : (q < cnt)) (PreH20 : (g = (j - i ))) (PreH21 : (0 <= total)) (PreH22 : (total <= 45000000000)) (PreH23 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH24 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH25 : (ValueRunBoundary groups_sorted i )) (PreH26 : (ValueRunBoundary groups_sorted j )) (PreH27 : (SameValueRange groups_sorted i j )) (PreH28 : (SameValueRange keys_sorted p q )) (PreH29 : (RangeRunBoundary keys_sorted i j p )) (PreH30 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "grp" ) )) # Ptr  |-> grp)
   **  ((( &( "key" ) )) # Ptr  |-> key)
@@ -4748,7 +5020,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   “ False ”
 .
 
-Definition count_pairs_safety_wit_20 :=
+Definition count_pairs_safety_wit_21 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : ((Znth q keys_sorted 0) = (Znth p keys_sorted 0))) (PreH2 : (q < j)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < j)) (PreH10 : (j <= cnt)) (PreH11 : (i <= p)) (PreH12 : (p < j)) (PreH13 : (p <= q)) (PreH14 : (q <= j)) (PreH15 : (0 <= p)) (PreH16 : (p < cnt)) (PreH17 : (0 <= q)) (PreH18 : (q <= cnt)) (PreH19 : (q < j)) (PreH20 : (q < cnt)) (PreH21 : (g = (j - i ))) (PreH22 : (0 <= total)) (PreH23 : (total <= 45000000000)) (PreH24 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH25 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH26 : (ValueRunBoundary groups_sorted i )) (PreH27 : (ValueRunBoundary groups_sorted j )) (PreH28 : (SameValueRange groups_sorted i j )) (PreH29 : (SameValueRange keys_sorted p q )) (PreH30 : (RangeRunBoundary keys_sorted i j p )) (PreH31 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   (IntArray.full key cnt keys_sorted )
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4766,7 +5038,25 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= (q + 1 )) ”
 .
 
-Definition count_pairs_safety_wit_21 :=
+Definition count_pairs_safety_wit_22 :=
+forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : ((Znth q keys_sorted 0) = (Znth p keys_sorted 0))) (PreH2 : (q < j)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < j)) (PreH10 : (j <= cnt)) (PreH11 : (i <= p)) (PreH12 : (p < j)) (PreH13 : (p <= q)) (PreH14 : (q <= j)) (PreH15 : (0 <= p)) (PreH16 : (p < cnt)) (PreH17 : (0 <= q)) (PreH18 : (q <= cnt)) (PreH19 : (q < j)) (PreH20 : (q < cnt)) (PreH21 : (g = (j - i ))) (PreH22 : (0 <= total)) (PreH23 : (total <= 45000000000)) (PreH24 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH25 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH26 : (ValueRunBoundary groups_sorted i )) (PreH27 : (ValueRunBoundary groups_sorted j )) (PreH28 : (SameValueRange groups_sorted i j )) (PreH29 : (SameValueRange keys_sorted p q )) (PreH30 : (RangeRunBoundary keys_sorted i j p )) (PreH31 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
+  (IntArray.full key cnt keys_sorted )
+  **  ((( &( "grp" ) )) # Ptr  |-> grp)
+  **  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "g" ) )) # Int64  |-> g)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  (IntArray.full grp cnt groups_sorted )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition count_pairs_safety_wit_23 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : (q >= j)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < j)) (PreH9 : (j <= cnt)) (PreH10 : (i <= p)) (PreH11 : (p < j)) (PreH12 : (p <= q)) (PreH13 : (q <= j)) (PreH14 : (0 <= p)) (PreH15 : (p < cnt)) (PreH16 : (0 <= q)) (PreH17 : (q <= cnt)) (PreH18 : (q = j)) (PreH19 : (g = (j - i ))) (PreH20 : (0 <= total)) (PreH21 : (total <= 45000000000)) (PreH22 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH23 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH24 : (ValueRunBoundary groups_sorted i )) (PreH25 : (ValueRunBoundary groups_sorted j )) (PreH26 : (SameValueRange groups_sorted i j )) (PreH27 : (SameValueRange keys_sorted p q )) (PreH28 : (RangeRunBoundary keys_sorted i j p )) (PreH29 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |->_)
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4785,7 +5075,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= (q - p )) ”
 .
 
-Definition count_pairs_safety_wit_22 :=
+Definition count_pairs_safety_wit_24 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : ((Znth q keys_sorted 0) <> (Znth p keys_sorted 0))) (PreH2 : (q < j)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < j)) (PreH10 : (j <= cnt)) (PreH11 : (i <= p)) (PreH12 : (p < j)) (PreH13 : (p <= q)) (PreH14 : (q <= j)) (PreH15 : (0 <= p)) (PreH16 : (p < cnt)) (PreH17 : (0 <= q)) (PreH18 : (q <= cnt)) (PreH19 : (q < j)) (PreH20 : (q < cnt)) (PreH21 : (g = (j - i ))) (PreH22 : (0 <= total)) (PreH23 : (total <= 45000000000)) (PreH24 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH25 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH26 : (ValueRunBoundary groups_sorted i )) (PreH27 : (ValueRunBoundary groups_sorted j )) (PreH28 : (SameValueRange groups_sorted i j )) (PreH29 : (SameValueRange keys_sorted p q )) (PreH30 : (RangeRunBoundary keys_sorted i j p )) (PreH31 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |->_)
   **  (IntArray.full key cnt keys_sorted )
@@ -4804,7 +5094,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= (q - p )) ”
 .
 
-Definition count_pairs_safety_wit_23 :=
+Definition count_pairs_safety_wit_25 :=
 (
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : (q >= j)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < j)) (PreH9 : (j <= cnt)) (PreH10 : (i <= p)) (PreH11 : (p < j)) (PreH12 : (p <= q)) (PreH13 : (q <= j)) (PreH14 : (0 <= p)) (PreH15 : (p < cnt)) (PreH16 : (0 <= q)) (PreH17 : (q <= cnt)) (PreH18 : (q = j)) (PreH19 : (g = (j - i ))) (PreH20 : (0 <= total)) (PreH21 : (total <= 45000000000)) (PreH22 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH23 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH24 : (ValueRunBoundary groups_sorted i )) (PreH25 : (ValueRunBoundary groups_sorted j )) (PreH26 : (SameValueRange groups_sorted i j )) (PreH27 : (SameValueRange keys_sorted p q )) (PreH28 : (RangeRunBoundary keys_sorted i j p )) (PreH29 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
@@ -4842,7 +5132,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT64_MIN) <= (total - (((q - p ) * ((q - p ) - 1 ) ) ÷ 2 ) )) ”
 ).
 
-Definition count_pairs_safety_wit_23_split_goal_1 :=
+Definition count_pairs_safety_wit_25_split_goal_1 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : (q >= j)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < j)) (PreH9 : (j <= cnt)) (PreH10 : (i <= p)) (PreH11 : (p < j)) (PreH12 : (p <= q)) (PreH13 : (q <= j)) (PreH14 : (0 <= p)) (PreH15 : (p < cnt)) (PreH16 : (0 <= q)) (PreH17 : (q <= cnt)) (PreH18 : (q = j)) (PreH19 : (g = (j - i ))) (PreH20 : (0 <= total)) (PreH21 : (total <= 45000000000)) (PreH22 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH23 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH24 : (ValueRunBoundary groups_sorted i )) (PreH25 : (ValueRunBoundary groups_sorted j )) (PreH26 : (SameValueRange groups_sorted i j )) (PreH27 : (SameValueRange keys_sorted p q )) (PreH28 : (RangeRunBoundary keys_sorted i j p )) (PreH29 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4860,7 +5150,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   “ ((total - (((q - p ) * ((q - p ) - 1 ) ) ÷ 2 ) ) <= INT64_MAX) ”
 .
 
-Definition count_pairs_safety_wit_23_split_goal_2 :=
+Definition count_pairs_safety_wit_25_split_goal_2 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : (q >= j)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < j)) (PreH9 : (j <= cnt)) (PreH10 : (i <= p)) (PreH11 : (p < j)) (PreH12 : (p <= q)) (PreH13 : (q <= j)) (PreH14 : (0 <= p)) (PreH15 : (p < cnt)) (PreH16 : (0 <= q)) (PreH17 : (q <= cnt)) (PreH18 : (q = j)) (PreH19 : (g = (j - i ))) (PreH20 : (0 <= total)) (PreH21 : (total <= 45000000000)) (PreH22 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH23 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH24 : (ValueRunBoundary groups_sorted i )) (PreH25 : (ValueRunBoundary groups_sorted j )) (PreH26 : (SameValueRange groups_sorted i j )) (PreH27 : (SameValueRange keys_sorted p q )) (PreH28 : (RangeRunBoundary keys_sorted i j p )) (PreH29 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4878,7 +5168,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   “ ((INT64_MIN) <= (total - (((q - p ) * ((q - p ) - 1 ) ) ÷ 2 ) )) ”
 .
 
-Definition count_pairs_safety_wit_24 :=
+Definition count_pairs_safety_wit_26 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : (q >= j)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < j)) (PreH9 : (j <= cnt)) (PreH10 : (i <= p)) (PreH11 : (p < j)) (PreH12 : (p <= q)) (PreH13 : (q <= j)) (PreH14 : (0 <= p)) (PreH15 : (p < cnt)) (PreH16 : (0 <= q)) (PreH17 : (q <= cnt)) (PreH18 : (q = j)) (PreH19 : (g = (j - i ))) (PreH20 : (0 <= total)) (PreH21 : (total <= 45000000000)) (PreH22 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH23 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH24 : (ValueRunBoundary groups_sorted i )) (PreH25 : (ValueRunBoundary groups_sorted j )) (PreH26 : (SameValueRange groups_sorted i j )) (PreH27 : (SameValueRange keys_sorted p q )) (PreH28 : (RangeRunBoundary keys_sorted i j p )) (PreH29 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4897,7 +5187,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ (2 <> 0) ”
 .
 
-Definition count_pairs_safety_wit_25 :=
+Definition count_pairs_safety_wit_27 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : (q >= j)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < j)) (PreH9 : (j <= cnt)) (PreH10 : (i <= p)) (PreH11 : (p < j)) (PreH12 : (p <= q)) (PreH13 : (q <= j)) (PreH14 : (0 <= p)) (PreH15 : (p < cnt)) (PreH16 : (0 <= q)) (PreH17 : (q <= cnt)) (PreH18 : (q = j)) (PreH19 : (g = (j - i ))) (PreH20 : (0 <= total)) (PreH21 : (total <= 45000000000)) (PreH22 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH23 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH24 : (ValueRunBoundary groups_sorted i )) (PreH25 : (ValueRunBoundary groups_sorted j )) (PreH26 : (SameValueRange groups_sorted i j )) (PreH27 : (SameValueRange keys_sorted p q )) (PreH28 : (RangeRunBoundary keys_sorted i j p )) (PreH29 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4916,7 +5206,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT64_MIN) <= ((q - p ) * ((q - p ) - 1 ) )) ”
 .
 
-Definition count_pairs_safety_wit_26 :=
+Definition count_pairs_safety_wit_28 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : (q >= j)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < j)) (PreH9 : (j <= cnt)) (PreH10 : (i <= p)) (PreH11 : (p < j)) (PreH12 : (p <= q)) (PreH13 : (q <= j)) (PreH14 : (0 <= p)) (PreH15 : (p < cnt)) (PreH16 : (0 <= q)) (PreH17 : (q <= cnt)) (PreH18 : (q = j)) (PreH19 : (g = (j - i ))) (PreH20 : (0 <= total)) (PreH21 : (total <= 45000000000)) (PreH22 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH23 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH24 : (ValueRunBoundary groups_sorted i )) (PreH25 : (ValueRunBoundary groups_sorted j )) (PreH26 : (SameValueRange groups_sorted i j )) (PreH27 : (SameValueRange keys_sorted p q )) (PreH28 : (RangeRunBoundary keys_sorted i j p )) (PreH29 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4935,7 +5225,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT64_MIN) <= ((q - p ) - 1 )) ”
 .
 
-Definition count_pairs_safety_wit_27 :=
+Definition count_pairs_safety_wit_29 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : (q >= j)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < j)) (PreH9 : (j <= cnt)) (PreH10 : (i <= p)) (PreH11 : (p < j)) (PreH12 : (p <= q)) (PreH13 : (q <= j)) (PreH14 : (0 <= p)) (PreH15 : (p < cnt)) (PreH16 : (0 <= q)) (PreH17 : (q <= cnt)) (PreH18 : (q = j)) (PreH19 : (g = (j - i ))) (PreH20 : (0 <= total)) (PreH21 : (total <= 45000000000)) (PreH22 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH23 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH24 : (ValueRunBoundary groups_sorted i )) (PreH25 : (ValueRunBoundary groups_sorted j )) (PreH26 : (SameValueRange groups_sorted i j )) (PreH27 : (SameValueRange keys_sorted p q )) (PreH28 : (RangeRunBoundary keys_sorted i j p )) (PreH29 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4954,7 +5244,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition count_pairs_safety_wit_28 :=
+Definition count_pairs_safety_wit_30 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : (q >= j)) (PreH2 : (0 <= cnt)) (PreH3 : (cnt <= cap)) (PreH4 : (cap <= 300000)) (PreH5 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH6 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH7 : (0 <= i)) (PreH8 : (i < j)) (PreH9 : (j <= cnt)) (PreH10 : (i <= p)) (PreH11 : (p < j)) (PreH12 : (p <= q)) (PreH13 : (q <= j)) (PreH14 : (0 <= p)) (PreH15 : (p < cnt)) (PreH16 : (0 <= q)) (PreH17 : (q <= cnt)) (PreH18 : (q = j)) (PreH19 : (g = (j - i ))) (PreH20 : (0 <= total)) (PreH21 : (total <= 45000000000)) (PreH22 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH23 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH24 : (ValueRunBoundary groups_sorted i )) (PreH25 : (ValueRunBoundary groups_sorted j )) (PreH26 : (SameValueRange groups_sorted i j )) (PreH27 : (SameValueRange keys_sorted p q )) (PreH28 : (RangeRunBoundary keys_sorted i j p )) (PreH29 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
   **  ((( &( "grp" ) )) # Ptr  |-> grp)
@@ -4973,7 +5263,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition count_pairs_safety_wit_29 :=
+Definition count_pairs_safety_wit_31 :=
 (
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : ((Znth q keys_sorted 0) <> (Znth p keys_sorted 0))) (PreH2 : (q < j)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < j)) (PreH10 : (j <= cnt)) (PreH11 : (i <= p)) (PreH12 : (p < j)) (PreH13 : (p <= q)) (PreH14 : (q <= j)) (PreH15 : (0 <= p)) (PreH16 : (p < cnt)) (PreH17 : (0 <= q)) (PreH18 : (q <= cnt)) (PreH19 : (q < j)) (PreH20 : (q < cnt)) (PreH21 : (g = (j - i ))) (PreH22 : (0 <= total)) (PreH23 : (total <= 45000000000)) (PreH24 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH25 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH26 : (ValueRunBoundary groups_sorted i )) (PreH27 : (ValueRunBoundary groups_sorted j )) (PreH28 : (SameValueRange groups_sorted i j )) (PreH29 : (SameValueRange keys_sorted p q )) (PreH30 : (RangeRunBoundary keys_sorted i j p )) (PreH31 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
@@ -5011,7 +5301,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT64_MIN) <= (total - (((q - p ) * ((q - p ) - 1 ) ) ÷ 2 ) )) ”
 ).
 
-Definition count_pairs_safety_wit_29_split_goal_1 :=
+Definition count_pairs_safety_wit_31_split_goal_1 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : ((Znth q keys_sorted 0) <> (Znth p keys_sorted 0))) (PreH2 : (q < j)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < j)) (PreH10 : (j <= cnt)) (PreH11 : (i <= p)) (PreH12 : (p < j)) (PreH13 : (p <= q)) (PreH14 : (q <= j)) (PreH15 : (0 <= p)) (PreH16 : (p < cnt)) (PreH17 : (0 <= q)) (PreH18 : (q <= cnt)) (PreH19 : (q < j)) (PreH20 : (q < cnt)) (PreH21 : (g = (j - i ))) (PreH22 : (0 <= total)) (PreH23 : (total <= 45000000000)) (PreH24 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH25 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH26 : (ValueRunBoundary groups_sorted i )) (PreH27 : (ValueRunBoundary groups_sorted j )) (PreH28 : (SameValueRange groups_sorted i j )) (PreH29 : (SameValueRange keys_sorted p q )) (PreH30 : (RangeRunBoundary keys_sorted i j p )) (PreH31 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
   **  (IntArray.full key cnt keys_sorted )
@@ -5029,7 +5319,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   “ ((total - (((q - p ) * ((q - p ) - 1 ) ) ÷ 2 ) ) <= INT64_MAX) ”
 .
 
-Definition count_pairs_safety_wit_29_split_goal_2 :=
+Definition count_pairs_safety_wit_31_split_goal_2 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : ((Znth q keys_sorted 0) <> (Znth p keys_sorted 0))) (PreH2 : (q < j)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < j)) (PreH10 : (j <= cnt)) (PreH11 : (i <= p)) (PreH12 : (p < j)) (PreH13 : (p <= q)) (PreH14 : (q <= j)) (PreH15 : (0 <= p)) (PreH16 : (p < cnt)) (PreH17 : (0 <= q)) (PreH18 : (q <= cnt)) (PreH19 : (q < j)) (PreH20 : (q < cnt)) (PreH21 : (g = (j - i ))) (PreH22 : (0 <= total)) (PreH23 : (total <= 45000000000)) (PreH24 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH25 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH26 : (ValueRunBoundary groups_sorted i )) (PreH27 : (ValueRunBoundary groups_sorted j )) (PreH28 : (SameValueRange groups_sorted i j )) (PreH29 : (SameValueRange keys_sorted p q )) (PreH30 : (RangeRunBoundary keys_sorted i j p )) (PreH31 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
   **  (IntArray.full key cnt keys_sorted )
@@ -5047,7 +5337,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   “ ((INT64_MIN) <= (total - (((q - p ) * ((q - p ) - 1 ) ) ÷ 2 ) )) ”
 .
 
-Definition count_pairs_safety_wit_30 :=
+Definition count_pairs_safety_wit_32 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : ((Znth q keys_sorted 0) <> (Znth p keys_sorted 0))) (PreH2 : (q < j)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < j)) (PreH10 : (j <= cnt)) (PreH11 : (i <= p)) (PreH12 : (p < j)) (PreH13 : (p <= q)) (PreH14 : (q <= j)) (PreH15 : (0 <= p)) (PreH16 : (p < cnt)) (PreH17 : (0 <= q)) (PreH18 : (q <= cnt)) (PreH19 : (q < j)) (PreH20 : (q < cnt)) (PreH21 : (g = (j - i ))) (PreH22 : (0 <= total)) (PreH23 : (total <= 45000000000)) (PreH24 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH25 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH26 : (ValueRunBoundary groups_sorted i )) (PreH27 : (ValueRunBoundary groups_sorted j )) (PreH28 : (SameValueRange groups_sorted i j )) (PreH29 : (SameValueRange keys_sorted p q )) (PreH30 : (RangeRunBoundary keys_sorted i j p )) (PreH31 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
   **  (IntArray.full key cnt keys_sorted )
@@ -5066,7 +5356,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ (2 <> 0) ”
 .
 
-Definition count_pairs_safety_wit_31 :=
+Definition count_pairs_safety_wit_33 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : ((Znth q keys_sorted 0) <> (Znth p keys_sorted 0))) (PreH2 : (q < j)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < j)) (PreH10 : (j <= cnt)) (PreH11 : (i <= p)) (PreH12 : (p < j)) (PreH13 : (p <= q)) (PreH14 : (q <= j)) (PreH15 : (0 <= p)) (PreH16 : (p < cnt)) (PreH17 : (0 <= q)) (PreH18 : (q <= cnt)) (PreH19 : (q < j)) (PreH20 : (q < cnt)) (PreH21 : (g = (j - i ))) (PreH22 : (0 <= total)) (PreH23 : (total <= 45000000000)) (PreH24 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH25 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH26 : (ValueRunBoundary groups_sorted i )) (PreH27 : (ValueRunBoundary groups_sorted j )) (PreH28 : (SameValueRange groups_sorted i j )) (PreH29 : (SameValueRange keys_sorted p q )) (PreH30 : (RangeRunBoundary keys_sorted i j p )) (PreH31 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
   **  (IntArray.full key cnt keys_sorted )
@@ -5085,7 +5375,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT64_MIN) <= ((q - p ) * ((q - p ) - 1 ) )) ”
 .
 
-Definition count_pairs_safety_wit_32 :=
+Definition count_pairs_safety_wit_34 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : ((Znth q keys_sorted 0) <> (Znth p keys_sorted 0))) (PreH2 : (q < j)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < j)) (PreH10 : (j <= cnt)) (PreH11 : (i <= p)) (PreH12 : (p < j)) (PreH13 : (p <= q)) (PreH14 : (q <= j)) (PreH15 : (0 <= p)) (PreH16 : (p < cnt)) (PreH17 : (0 <= q)) (PreH18 : (q <= cnt)) (PreH19 : (q < j)) (PreH20 : (q < cnt)) (PreH21 : (g = (j - i ))) (PreH22 : (0 <= total)) (PreH23 : (total <= 45000000000)) (PreH24 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH25 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH26 : (ValueRunBoundary groups_sorted i )) (PreH27 : (ValueRunBoundary groups_sorted j )) (PreH28 : (SameValueRange groups_sorted i j )) (PreH29 : (SameValueRange keys_sorted p q )) (PreH30 : (RangeRunBoundary keys_sorted i j p )) (PreH31 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
   **  (IntArray.full key cnt keys_sorted )
@@ -5104,7 +5394,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT64_MIN) <= ((q - p ) - 1 )) ”
 .
 
-Definition count_pairs_safety_wit_33 :=
+Definition count_pairs_safety_wit_35 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : ((Znth q keys_sorted 0) <> (Znth p keys_sorted 0))) (PreH2 : (q < j)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < j)) (PreH10 : (j <= cnt)) (PreH11 : (i <= p)) (PreH12 : (p < j)) (PreH13 : (p <= q)) (PreH14 : (q <= j)) (PreH15 : (0 <= p)) (PreH16 : (p < cnt)) (PreH17 : (0 <= q)) (PreH18 : (q <= cnt)) (PreH19 : (q < j)) (PreH20 : (q < cnt)) (PreH21 : (g = (j - i ))) (PreH22 : (0 <= total)) (PreH23 : (total <= 45000000000)) (PreH24 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH25 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH26 : (ValueRunBoundary groups_sorted i )) (PreH27 : (ValueRunBoundary groups_sorted j )) (PreH28 : (SameValueRange groups_sorted i j )) (PreH29 : (SameValueRange keys_sorted p q )) (PreH30 : (RangeRunBoundary keys_sorted i j p )) (PreH31 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
   **  (IntArray.full key cnt keys_sorted )
@@ -5123,7 +5413,7 @@ forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition count_pairs_safety_wit_34 :=
+Definition count_pairs_safety_wit_36 :=
 forall (groups: (@list Z)) (keys: (@list Z)) (cap: Z) (grp: Z) (key: Z) (cnt: Z) (groups_sorted: (@list Z)) (keys_sorted: (@list Z)) (i: Z) (j: Z) (p: Z) (q: Z) (g: Z) (total: Z)  (PreH1 : ((Znth q keys_sorted 0) <> (Znth p keys_sorted 0))) (PreH2 : (q < j)) (PreH3 : (0 <= cnt)) (PreH4 : (cnt <= cap)) (PreH5 : (cap <= 300000)) (PreH6 : (((@Zlength Z) (groups_sorted)) = cnt)) (PreH7 : (((@Zlength Z) (keys_sorted)) = cnt)) (PreH8 : (0 <= i)) (PreH9 : (i < j)) (PreH10 : (j <= cnt)) (PreH11 : (i <= p)) (PreH12 : (p < j)) (PreH13 : (p <= q)) (PreH14 : (q <= j)) (PreH15 : (0 <= p)) (PreH16 : (p < cnt)) (PreH17 : (0 <= q)) (PreH18 : (q <= cnt)) (PreH19 : (q < j)) (PreH20 : (q < cnt)) (PreH21 : (g = (j - i ))) (PreH22 : (0 <= total)) (PreH23 : (total <= 45000000000)) (PreH24 : (ParallelPermutation groups keys groups_sorted keys_sorted )) (PreH25 : (ItemsIncreasing groups_sorted keys_sorted )) (PreH26 : (ValueRunBoundary groups_sorted i )) (PreH27 : (ValueRunBoundary groups_sorted j )) (PreH28 : (SameValueRange groups_sorted i j )) (PreH29 : (SameValueRange keys_sorted p q )) (PreH30 : (RangeRunBoundary keys_sorted i j p )) (PreH31 : (CountGroupPhase groups_sorted keys_sorted i j p total )),
   ((( &( "same" ) )) # Int64  |-> (q - p ))
   **  (IntArray.full key cnt keys_sorted )
@@ -6093,6 +6383,41 @@ forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (pers
 .
 
 Definition solver_safety_wit_6 :=
+forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (person_x: (@list Z)) (person_y: (@list Z)) (xs: Z) (n: Z) (ys: Z) (m: Z) (px: Z) (py: Z) (k: Z) (va_grp: Z) (va_key: Z) (ha_grp: Z) (ha_key: Z) (vg: (@list Z)) (vk: (@list Z)) (hg: (@list Z)) (hk: (@list Z)) (vg_tail: (@list Z)) (vk_tail: (@list Z)) (hg_tail: (@list Z)) (hk_tail: (@list Z)) (p: Z) (nv: Z) (nh: Z) (retval: Z) (retval_2: Z)  `(Inhabited (Z * Z)) (PreH1 : (retval >= 0)) (PreH2 : (StripIndex x_lines (Znth p person_x 0) retval_2 )) (PreH3 : (StripIndex y_lines (Znth p person_y 0) retval )) (PreH4 : (p < k)) (PreH5 : (2 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (2 <= m)) (PreH8 : (m <= 200000)) (PreH9 : (2 <= k)) (PreH10 : (k <= 300000)) (PreH11 : (n = ((@Zlength Z) (x_lines)))) (PreH12 : (m = ((@Zlength Z) (y_lines)))) (PreH13 : (k = ((@Zlength (Z * Z)) (people)))) (PreH14 : (((@Zlength Z) (person_x)) = k)) (PreH15 : (((@Zlength Z) (person_y)) = k)) (PreH16 : (Pre x_lines y_lines people )) (PreH17 : (StreetCoordinateBounds x_lines )) (PreH18 : (StreetCoordinateBounds y_lines )) (PreH19 : (PeopleCoordinateBounds people )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((Znth q person_x 0) = ((@fst Z Z) ((Znth q people inhabitant)))) /\ ((Znth q person_y 0) = ((@snd Z Z) ((Znth q people inhabitant))))))) (PreH21 : (0 <= p)) (PreH22 : (p <= k)) (PreH23 : (0 <= nv)) (PreH24 : (nv <= p)) (PreH25 : (0 <= nh)) (PreH26 : (nh <= p)) (PreH27 : (((@Zlength Z) (vg)) = nv)) (PreH28 : (((@Zlength Z) (vk)) = nv)) (PreH29 : (((@Zlength Z) (hg)) = nh)) (PreH30 : (((@Zlength Z) (hk)) = nh)) (PreH31 : (((@Zlength Z) (vg_tail)) = (k - nv ))) (PreH32 : (((@Zlength Z) (vk_tail)) = (k - nv ))) (PreH33 : (((@Zlength Z) (hg_tail)) = (k - nh ))) (PreH34 : (((@Zlength Z) (hk_tail)) = (k - nh ))) (PreH35 : (ClassifiedPrefix x_lines y_lines people p vg vk hg hk )) (PreH36 : (ClassifiedCountsCorrect x_lines y_lines people p vg vk hg hk )),
+  (IntArray.seg va_key nv k ((@replace_Znth Z) ((nv - nv )) ((Znth p person_x 0)) (vk_tail)) )
+  **  (IntArray.full px k person_x )
+  **  (IntArray.seg va_grp nv k ((@replace_Znth Z) ((nv - nv )) (retval) (vg_tail)) )
+  **  (IntArray.full xs n x_lines )
+  **  ((( &( "sx" ) )) # Int  |-> retval_2)
+  **  (IntArray.full ys m y_lines )
+  **  (IntArray.full py k person_y )
+  **  ((( &( "sy" ) )) # Int  |-> retval)
+  **  ((( &( "xs" ) )) # Ptr  |-> xs)
+  **  ((( &( "ys" ) )) # Ptr  |-> ys)
+  **  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "py" ) )) # Ptr  |-> py)
+  **  ((( &( "va_grp" ) )) # Ptr  |-> va_grp)
+  **  ((( &( "va_key" ) )) # Ptr  |-> va_key)
+  **  ((( &( "ha_grp" ) )) # Ptr  |-> ha_grp)
+  **  ((( &( "ha_key" ) )) # Ptr  |-> ha_key)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "nv" ) )) # Int  |-> nv)
+  **  ((( &( "nh" ) )) # Int  |-> nh)
+  **  (IntArray.full va_grp nv vg )
+  **  (IntArray.full va_key nv vk )
+  **  (IntArray.full ha_grp nh hg )
+  **  (IntArray.seg ha_grp nh k hg_tail )
+  **  (IntArray.full ha_key nh hk )
+  **  (IntArray.seg ha_key nh k hk_tail )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_7 :=
 forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (person_x: (@list Z)) (person_y: (@list Z)) (xs: Z) (n: Z) (ys: Z) (m: Z) (px: Z) (py: Z) (k: Z) (va_grp: Z) (va_key: Z) (ha_grp: Z) (ha_key: Z) (vg: (@list Z)) (vk: (@list Z)) (hg: (@list Z)) (hk: (@list Z)) (vg_tail: (@list Z)) (vk_tail: (@list Z)) (hg_tail: (@list Z)) (hk_tail: (@list Z)) (p: Z) (nv: Z) (nh: Z) (retval: Z) (retval_2: Z)  `(Inhabited (Z * Z)) (PreH1 : (retval < 0)) (PreH2 : (StripIndex x_lines (Znth p person_x 0) retval_2 )) (PreH3 : (StripIndex y_lines (Znth p person_y 0) retval )) (PreH4 : (p < k)) (PreH5 : (2 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (2 <= m)) (PreH8 : (m <= 200000)) (PreH9 : (2 <= k)) (PreH10 : (k <= 300000)) (PreH11 : (n = ((@Zlength Z) (x_lines)))) (PreH12 : (m = ((@Zlength Z) (y_lines)))) (PreH13 : (k = ((@Zlength (Z * Z)) (people)))) (PreH14 : (((@Zlength Z) (person_x)) = k)) (PreH15 : (((@Zlength Z) (person_y)) = k)) (PreH16 : (Pre x_lines y_lines people )) (PreH17 : (StreetCoordinateBounds x_lines )) (PreH18 : (StreetCoordinateBounds y_lines )) (PreH19 : (PeopleCoordinateBounds people )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((Znth q person_x 0) = ((@fst Z Z) ((Znth q people inhabitant)))) /\ ((Znth q person_y 0) = ((@snd Z Z) ((Znth q people inhabitant))))))) (PreH21 : (0 <= p)) (PreH22 : (p <= k)) (PreH23 : (0 <= nv)) (PreH24 : (nv <= p)) (PreH25 : (0 <= nh)) (PreH26 : (nh <= p)) (PreH27 : (((@Zlength Z) (vg)) = nv)) (PreH28 : (((@Zlength Z) (vk)) = nv)) (PreH29 : (((@Zlength Z) (hg)) = nh)) (PreH30 : (((@Zlength Z) (hk)) = nh)) (PreH31 : (((@Zlength Z) (vg_tail)) = (k - nv ))) (PreH32 : (((@Zlength Z) (vk_tail)) = (k - nv ))) (PreH33 : (((@Zlength Z) (hg_tail)) = (k - nh ))) (PreH34 : (((@Zlength Z) (hk_tail)) = (k - nh ))) (PreH35 : (ClassifiedPrefix x_lines y_lines people p vg vk hg hk )) (PreH36 : (ClassifiedCountsCorrect x_lines y_lines people p vg vk hg hk )),
   (IntArray.full xs n x_lines )
   **  (IntArray.full px k person_x )
@@ -6127,7 +6452,7 @@ forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (pers
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_8 :=
 forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (person_x: (@list Z)) (person_y: (@list Z)) (xs: Z) (n: Z) (ys: Z) (m: Z) (px: Z) (py: Z) (k: Z) (va_grp: Z) (va_key: Z) (ha_grp: Z) (ha_key: Z) (vg: (@list Z)) (vk: (@list Z)) (hg: (@list Z)) (hk: (@list Z)) (vg_tail: (@list Z)) (vk_tail: (@list Z)) (hg_tail: (@list Z)) (hk_tail: (@list Z)) (p: Z) (nv: Z) (nh: Z) (retval: Z) (retval_2: Z)  `(Inhabited (Z * Z)) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval < 0)) (PreH3 : (StripIndex x_lines (Znth p person_x 0) retval_2 )) (PreH4 : (StripIndex y_lines (Znth p person_y 0) retval )) (PreH5 : (p < k)) (PreH6 : (2 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (2 <= m)) (PreH9 : (m <= 200000)) (PreH10 : (2 <= k)) (PreH11 : (k <= 300000)) (PreH12 : (n = ((@Zlength Z) (x_lines)))) (PreH13 : (m = ((@Zlength Z) (y_lines)))) (PreH14 : (k = ((@Zlength (Z * Z)) (people)))) (PreH15 : (((@Zlength Z) (person_x)) = k)) (PreH16 : (((@Zlength Z) (person_y)) = k)) (PreH17 : (Pre x_lines y_lines people )) (PreH18 : (StreetCoordinateBounds x_lines )) (PreH19 : (StreetCoordinateBounds y_lines )) (PreH20 : (PeopleCoordinateBounds people )) (PreH21 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((Znth q person_x 0) = ((@fst Z Z) ((Znth q people inhabitant)))) /\ ((Znth q person_y 0) = ((@snd Z Z) ((Znth q people inhabitant))))))) (PreH22 : (0 <= p)) (PreH23 : (p <= k)) (PreH24 : (0 <= nv)) (PreH25 : (nv <= p)) (PreH26 : (0 <= nh)) (PreH27 : (nh <= p)) (PreH28 : (((@Zlength Z) (vg)) = nv)) (PreH29 : (((@Zlength Z) (vk)) = nv)) (PreH30 : (((@Zlength Z) (hg)) = nh)) (PreH31 : (((@Zlength Z) (hk)) = nh)) (PreH32 : (((@Zlength Z) (vg_tail)) = (k - nv ))) (PreH33 : (((@Zlength Z) (vk_tail)) = (k - nv ))) (PreH34 : (((@Zlength Z) (hg_tail)) = (k - nh ))) (PreH35 : (((@Zlength Z) (hk_tail)) = (k - nh ))) (PreH36 : (ClassifiedPrefix x_lines y_lines people p vg vk hg hk )) (PreH37 : (ClassifiedCountsCorrect x_lines y_lines people p vg vk hg hk )),
   (IntArray.seg ha_key nh k ((@replace_Znth Z) ((nh - nh )) ((Znth p person_y 0)) (hk_tail)) )
   **  (IntArray.full py k person_y )
@@ -6162,7 +6487,42 @@ forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (pers
   &&  “ ((INT_MIN) <= (nh + 1 )) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
+forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (person_x: (@list Z)) (person_y: (@list Z)) (xs: Z) (n: Z) (ys: Z) (m: Z) (px: Z) (py: Z) (k: Z) (va_grp: Z) (va_key: Z) (ha_grp: Z) (ha_key: Z) (vg: (@list Z)) (vk: (@list Z)) (hg: (@list Z)) (hk: (@list Z)) (vg_tail: (@list Z)) (vk_tail: (@list Z)) (hg_tail: (@list Z)) (hk_tail: (@list Z)) (p: Z) (nv: Z) (nh: Z) (retval: Z) (retval_2: Z)  `(Inhabited (Z * Z)) (PreH1 : (retval_2 >= 0)) (PreH2 : (retval < 0)) (PreH3 : (StripIndex x_lines (Znth p person_x 0) retval_2 )) (PreH4 : (StripIndex y_lines (Znth p person_y 0) retval )) (PreH5 : (p < k)) (PreH6 : (2 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (2 <= m)) (PreH9 : (m <= 200000)) (PreH10 : (2 <= k)) (PreH11 : (k <= 300000)) (PreH12 : (n = ((@Zlength Z) (x_lines)))) (PreH13 : (m = ((@Zlength Z) (y_lines)))) (PreH14 : (k = ((@Zlength (Z * Z)) (people)))) (PreH15 : (((@Zlength Z) (person_x)) = k)) (PreH16 : (((@Zlength Z) (person_y)) = k)) (PreH17 : (Pre x_lines y_lines people )) (PreH18 : (StreetCoordinateBounds x_lines )) (PreH19 : (StreetCoordinateBounds y_lines )) (PreH20 : (PeopleCoordinateBounds people )) (PreH21 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((Znth q person_x 0) = ((@fst Z Z) ((Znth q people inhabitant)))) /\ ((Znth q person_y 0) = ((@snd Z Z) ((Znth q people inhabitant))))))) (PreH22 : (0 <= p)) (PreH23 : (p <= k)) (PreH24 : (0 <= nv)) (PreH25 : (nv <= p)) (PreH26 : (0 <= nh)) (PreH27 : (nh <= p)) (PreH28 : (((@Zlength Z) (vg)) = nv)) (PreH29 : (((@Zlength Z) (vk)) = nv)) (PreH30 : (((@Zlength Z) (hg)) = nh)) (PreH31 : (((@Zlength Z) (hk)) = nh)) (PreH32 : (((@Zlength Z) (vg_tail)) = (k - nv ))) (PreH33 : (((@Zlength Z) (vk_tail)) = (k - nv ))) (PreH34 : (((@Zlength Z) (hg_tail)) = (k - nh ))) (PreH35 : (((@Zlength Z) (hk_tail)) = (k - nh ))) (PreH36 : (ClassifiedPrefix x_lines y_lines people p vg vk hg hk )) (PreH37 : (ClassifiedCountsCorrect x_lines y_lines people p vg vk hg hk )),
+  (IntArray.seg ha_key nh k ((@replace_Znth Z) ((nh - nh )) ((Znth p person_y 0)) (hk_tail)) )
+  **  (IntArray.full py k person_y )
+  **  (IntArray.seg ha_grp nh k ((@replace_Znth Z) ((nh - nh )) (retval_2) (hg_tail)) )
+  **  (IntArray.full xs n x_lines )
+  **  (IntArray.full px k person_x )
+  **  ((( &( "sx" ) )) # Int  |-> retval_2)
+  **  (IntArray.full ys m y_lines )
+  **  ((( &( "sy" ) )) # Int  |-> retval)
+  **  ((( &( "xs" ) )) # Ptr  |-> xs)
+  **  ((( &( "ys" ) )) # Ptr  |-> ys)
+  **  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "py" ) )) # Ptr  |-> py)
+  **  ((( &( "va_grp" ) )) # Ptr  |-> va_grp)
+  **  ((( &( "va_key" ) )) # Ptr  |-> va_key)
+  **  ((( &( "ha_grp" ) )) # Ptr  |-> ha_grp)
+  **  ((( &( "ha_key" ) )) # Ptr  |-> ha_key)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "nv" ) )) # Int  |-> nv)
+  **  ((( &( "nh" ) )) # Int  |-> nh)
+  **  (IntArray.full va_grp nv vg )
+  **  (IntArray.seg va_grp nv k vg_tail )
+  **  (IntArray.full va_key nv vk )
+  **  (IntArray.seg va_key nv k vk_tail )
+  **  (IntArray.full ha_grp nh hg )
+  **  (IntArray.full ha_key nh hk )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
 forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (person_x: (@list Z)) (person_y: (@list Z)) (xs: Z) (n: Z) (ys: Z) (m: Z) (px: Z) (py: Z) (k: Z) (va_grp: Z) (va_key: Z) (ha_grp: Z) (ha_key: Z) (vg: (@list Z)) (vk: (@list Z)) (hg: (@list Z)) (hk: (@list Z)) (vg_next: (@list Z)) (vk_next: (@list Z)) (hg_next: (@list Z)) (hk_next: (@list Z)) (vg_tail: (@list Z)) (vk_tail: (@list Z)) (hg_tail: (@list Z)) (hk_tail: (@list Z)) (p: Z) (nv: Z) (nh: Z) (sy: Z) (sx: Z)  `(Inhabited (Z * Z)) (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (2 <= m)) (PreH4 : (m <= 200000)) (PreH5 : (2 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Z) (x_lines)))) (PreH8 : (m = ((@Zlength Z) (y_lines)))) (PreH9 : (k = ((@Zlength (Z * Z)) (people)))) (PreH10 : (((@Zlength Z) (person_x)) = k)) (PreH11 : (((@Zlength Z) (person_y)) = k)) (PreH12 : (Pre x_lines y_lines people )) (PreH13 : (StreetCoordinateBounds x_lines )) (PreH14 : (StreetCoordinateBounds y_lines )) (PreH15 : (PeopleCoordinateBounds people )) (PreH16 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((Znth q person_x 0) = ((@fst Z Z) ((Znth q people inhabitant)))) /\ ((Znth q person_y 0) = ((@snd Z Z) ((Znth q people inhabitant))))))) (PreH17 : (0 <= p)) (PreH18 : (p < k)) (PreH19 : (0 <= nv)) (PreH20 : (nv <= (p + 1 ))) (PreH21 : (0 <= nh)) (PreH22 : (nh <= (p + 1 ))) (PreH23 : (((@Zlength Z) (vg_next)) = nv)) (PreH24 : (((@Zlength Z) (vk_next)) = nv)) (PreH25 : (((@Zlength Z) (hg_next)) = nh)) (PreH26 : (((@Zlength Z) (hk_next)) = nh)) (PreH27 : (((@Zlength Z) (vg_tail)) = (k - nv ))) (PreH28 : (((@Zlength Z) (vk_tail)) = (k - nv ))) (PreH29 : (((@Zlength Z) (hg_tail)) = (k - nh ))) (PreH30 : (((@Zlength Z) (hk_tail)) = (k - nh ))) (PreH31 : (StripIndex y_lines (Znth p person_y 0) sy )) (PreH32 : (StripIndex x_lines (Znth p person_x 0) sx )) (PreH33 : (ClassifiedPrefix x_lines y_lines people p vg vk hg hk )) (PreH34 : (ClassifiedCountsCorrect x_lines y_lines people p vg vk hg hk )) (PreH35 : (0 <= sy)) (PreH36 : (vg_next = ((@app Z) (vg) (((@cons Z) (sy) ((@nil Z))))))) (PreH37 : (vk_next = ((@app Z) (vk) (((@cons Z) ((Znth p person_x 0)) ((@nil Z))))))) (PreH38 : (hg_next = hg)) (PreH39 : (hk_next = hk)) (PreH40 : (ClassifiedPrefix x_lines y_lines people (p + 1 ) vg_next vk_next hg_next hk_next )) (PreH41 : (ClassifiedCountsCorrect x_lines y_lines people (p + 1 ) vg_next vk_next hg_next hk_next )),
   ((( &( "xs" ) )) # Ptr  |-> xs)
   **  ((( &( "ys" ) )) # Ptr  |-> ys)
@@ -6195,7 +6555,40 @@ forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (pers
   &&  “ ((INT_MIN) <= (p + 1 )) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_11 :=
+forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (person_x: (@list Z)) (person_y: (@list Z)) (xs: Z) (n: Z) (ys: Z) (m: Z) (px: Z) (py: Z) (k: Z) (va_grp: Z) (va_key: Z) (ha_grp: Z) (ha_key: Z) (vg: (@list Z)) (vk: (@list Z)) (hg: (@list Z)) (hk: (@list Z)) (vg_next: (@list Z)) (vk_next: (@list Z)) (hg_next: (@list Z)) (hk_next: (@list Z)) (vg_tail: (@list Z)) (vk_tail: (@list Z)) (hg_tail: (@list Z)) (hk_tail: (@list Z)) (p: Z) (nv: Z) (nh: Z) (sy: Z) (sx: Z)  `(Inhabited (Z * Z)) (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (2 <= m)) (PreH4 : (m <= 200000)) (PreH5 : (2 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Z) (x_lines)))) (PreH8 : (m = ((@Zlength Z) (y_lines)))) (PreH9 : (k = ((@Zlength (Z * Z)) (people)))) (PreH10 : (((@Zlength Z) (person_x)) = k)) (PreH11 : (((@Zlength Z) (person_y)) = k)) (PreH12 : (Pre x_lines y_lines people )) (PreH13 : (StreetCoordinateBounds x_lines )) (PreH14 : (StreetCoordinateBounds y_lines )) (PreH15 : (PeopleCoordinateBounds people )) (PreH16 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((Znth q person_x 0) = ((@fst Z Z) ((Znth q people inhabitant)))) /\ ((Znth q person_y 0) = ((@snd Z Z) ((Znth q people inhabitant))))))) (PreH17 : (0 <= p)) (PreH18 : (p < k)) (PreH19 : (0 <= nv)) (PreH20 : (nv <= (p + 1 ))) (PreH21 : (0 <= nh)) (PreH22 : (nh <= (p + 1 ))) (PreH23 : (((@Zlength Z) (vg_next)) = nv)) (PreH24 : (((@Zlength Z) (vk_next)) = nv)) (PreH25 : (((@Zlength Z) (hg_next)) = nh)) (PreH26 : (((@Zlength Z) (hk_next)) = nh)) (PreH27 : (((@Zlength Z) (vg_tail)) = (k - nv ))) (PreH28 : (((@Zlength Z) (vk_tail)) = (k - nv ))) (PreH29 : (((@Zlength Z) (hg_tail)) = (k - nh ))) (PreH30 : (((@Zlength Z) (hk_tail)) = (k - nh ))) (PreH31 : (StripIndex y_lines (Znth p person_y 0) sy )) (PreH32 : (StripIndex x_lines (Znth p person_x 0) sx )) (PreH33 : (ClassifiedPrefix x_lines y_lines people p vg vk hg hk )) (PreH34 : (ClassifiedCountsCorrect x_lines y_lines people p vg vk hg hk )) (PreH35 : (0 <= sy)) (PreH36 : (vg_next = ((@app Z) (vg) (((@cons Z) (sy) ((@nil Z))))))) (PreH37 : (vk_next = ((@app Z) (vk) (((@cons Z) ((Znth p person_x 0)) ((@nil Z))))))) (PreH38 : (hg_next = hg)) (PreH39 : (hk_next = hk)) (PreH40 : (ClassifiedPrefix x_lines y_lines people (p + 1 ) vg_next vk_next hg_next hk_next )) (PreH41 : (ClassifiedCountsCorrect x_lines y_lines people (p + 1 ) vg_next vk_next hg_next hk_next )),
+  ((( &( "xs" ) )) # Ptr  |-> xs)
+  **  ((( &( "ys" ) )) # Ptr  |-> ys)
+  **  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "py" ) )) # Ptr  |-> py)
+  **  ((( &( "va_grp" ) )) # Ptr  |-> va_grp)
+  **  ((( &( "va_key" ) )) # Ptr  |-> va_key)
+  **  ((( &( "ha_grp" ) )) # Ptr  |-> ha_grp)
+  **  ((( &( "ha_key" ) )) # Ptr  |-> ha_key)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "nv" ) )) # Int  |-> nv)
+  **  ((( &( "nh" ) )) # Int  |-> nh)
+  **  (IntArray.full xs n x_lines )
+  **  (IntArray.full ys m y_lines )
+  **  (IntArray.full px k person_x )
+  **  (IntArray.full py k person_y )
+  **  (IntArray.full va_grp nv vg_next )
+  **  (IntArray.seg va_grp nv k vg_tail )
+  **  (IntArray.full va_key nv vk_next )
+  **  (IntArray.seg va_key nv k vk_tail )
+  **  (IntArray.full ha_grp nh hg_next )
+  **  (IntArray.seg ha_grp nh k hg_tail )
+  **  (IntArray.full ha_key nh hk_next )
+  **  (IntArray.seg ha_key nh k hk_tail )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_12 :=
 forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (person_x: (@list Z)) (person_y: (@list Z)) (xs: Z) (n: Z) (ys: Z) (m: Z) (px: Z) (py: Z) (k: Z) (va_grp: Z) (va_key: Z) (ha_grp: Z) (ha_key: Z) (vg: (@list Z)) (vk: (@list Z)) (hg: (@list Z)) (hk: (@list Z)) (vg_next: (@list Z)) (vk_next: (@list Z)) (hg_next: (@list Z)) (hk_next: (@list Z)) (vg_tail: (@list Z)) (vk_tail: (@list Z)) (hg_tail: (@list Z)) (hk_tail: (@list Z)) (p: Z) (nv: Z) (nh: Z) (sy: Z) (sx: Z)  `(Inhabited (Z * Z)) (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (2 <= m)) (PreH4 : (m <= 200000)) (PreH5 : (2 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Z) (x_lines)))) (PreH8 : (m = ((@Zlength Z) (y_lines)))) (PreH9 : (k = ((@Zlength (Z * Z)) (people)))) (PreH10 : (((@Zlength Z) (person_x)) = k)) (PreH11 : (((@Zlength Z) (person_y)) = k)) (PreH12 : (Pre x_lines y_lines people )) (PreH13 : (StreetCoordinateBounds x_lines )) (PreH14 : (StreetCoordinateBounds y_lines )) (PreH15 : (PeopleCoordinateBounds people )) (PreH16 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((Znth q person_x 0) = ((@fst Z Z) ((Znth q people inhabitant)))) /\ ((Znth q person_y 0) = ((@snd Z Z) ((Znth q people inhabitant))))))) (PreH17 : (0 <= p)) (PreH18 : (p < k)) (PreH19 : (0 <= nv)) (PreH20 : (nv <= (p + 1 ))) (PreH21 : (0 <= nh)) (PreH22 : (nh <= (p + 1 ))) (PreH23 : (((@Zlength Z) (vg_next)) = nv)) (PreH24 : (((@Zlength Z) (vk_next)) = nv)) (PreH25 : (((@Zlength Z) (hg_next)) = nh)) (PreH26 : (((@Zlength Z) (hk_next)) = nh)) (PreH27 : (((@Zlength Z) (vg_tail)) = (k - nv ))) (PreH28 : (((@Zlength Z) (vk_tail)) = (k - nv ))) (PreH29 : (((@Zlength Z) (hg_tail)) = (k - nh ))) (PreH30 : (((@Zlength Z) (hk_tail)) = (k - nh ))) (PreH31 : (StripIndex y_lines (Znth p person_y 0) sy )) (PreH32 : (StripIndex x_lines (Znth p person_x 0) sx )) (PreH33 : (ClassifiedPrefix x_lines y_lines people p vg vk hg hk )) (PreH34 : (ClassifiedCountsCorrect x_lines y_lines people p vg vk hg hk )) (PreH35 : (sy < 0)) (PreH36 : (0 <= sx)) (PreH37 : (vg_next = vg)) (PreH38 : (vk_next = vk)) (PreH39 : (hg_next = ((@app Z) (hg) (((@cons Z) (sx) ((@nil Z))))))) (PreH40 : (hk_next = ((@app Z) (hk) (((@cons Z) ((Znth p person_y 0)) ((@nil Z))))))) (PreH41 : (ClassifiedPrefix x_lines y_lines people (p + 1 ) vg_next vk_next hg_next hk_next )) (PreH42 : (ClassifiedCountsCorrect x_lines y_lines people (p + 1 ) vg_next vk_next hg_next hk_next )),
   ((( &( "xs" ) )) # Ptr  |-> xs)
   **  ((( &( "ys" ) )) # Ptr  |-> ys)
@@ -6228,7 +6621,40 @@ forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (pers
   &&  “ ((INT_MIN) <= (p + 1 )) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_13 :=
+forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (person_x: (@list Z)) (person_y: (@list Z)) (xs: Z) (n: Z) (ys: Z) (m: Z) (px: Z) (py: Z) (k: Z) (va_grp: Z) (va_key: Z) (ha_grp: Z) (ha_key: Z) (vg: (@list Z)) (vk: (@list Z)) (hg: (@list Z)) (hk: (@list Z)) (vg_next: (@list Z)) (vk_next: (@list Z)) (hg_next: (@list Z)) (hk_next: (@list Z)) (vg_tail: (@list Z)) (vk_tail: (@list Z)) (hg_tail: (@list Z)) (hk_tail: (@list Z)) (p: Z) (nv: Z) (nh: Z) (sy: Z) (sx: Z)  `(Inhabited (Z * Z)) (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (2 <= m)) (PreH4 : (m <= 200000)) (PreH5 : (2 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Z) (x_lines)))) (PreH8 : (m = ((@Zlength Z) (y_lines)))) (PreH9 : (k = ((@Zlength (Z * Z)) (people)))) (PreH10 : (((@Zlength Z) (person_x)) = k)) (PreH11 : (((@Zlength Z) (person_y)) = k)) (PreH12 : (Pre x_lines y_lines people )) (PreH13 : (StreetCoordinateBounds x_lines )) (PreH14 : (StreetCoordinateBounds y_lines )) (PreH15 : (PeopleCoordinateBounds people )) (PreH16 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((Znth q person_x 0) = ((@fst Z Z) ((Znth q people inhabitant)))) /\ ((Znth q person_y 0) = ((@snd Z Z) ((Znth q people inhabitant))))))) (PreH17 : (0 <= p)) (PreH18 : (p < k)) (PreH19 : (0 <= nv)) (PreH20 : (nv <= (p + 1 ))) (PreH21 : (0 <= nh)) (PreH22 : (nh <= (p + 1 ))) (PreH23 : (((@Zlength Z) (vg_next)) = nv)) (PreH24 : (((@Zlength Z) (vk_next)) = nv)) (PreH25 : (((@Zlength Z) (hg_next)) = nh)) (PreH26 : (((@Zlength Z) (hk_next)) = nh)) (PreH27 : (((@Zlength Z) (vg_tail)) = (k - nv ))) (PreH28 : (((@Zlength Z) (vk_tail)) = (k - nv ))) (PreH29 : (((@Zlength Z) (hg_tail)) = (k - nh ))) (PreH30 : (((@Zlength Z) (hk_tail)) = (k - nh ))) (PreH31 : (StripIndex y_lines (Znth p person_y 0) sy )) (PreH32 : (StripIndex x_lines (Znth p person_x 0) sx )) (PreH33 : (ClassifiedPrefix x_lines y_lines people p vg vk hg hk )) (PreH34 : (ClassifiedCountsCorrect x_lines y_lines people p vg vk hg hk )) (PreH35 : (sy < 0)) (PreH36 : (0 <= sx)) (PreH37 : (vg_next = vg)) (PreH38 : (vk_next = vk)) (PreH39 : (hg_next = ((@app Z) (hg) (((@cons Z) (sx) ((@nil Z))))))) (PreH40 : (hk_next = ((@app Z) (hk) (((@cons Z) ((Znth p person_y 0)) ((@nil Z))))))) (PreH41 : (ClassifiedPrefix x_lines y_lines people (p + 1 ) vg_next vk_next hg_next hk_next )) (PreH42 : (ClassifiedCountsCorrect x_lines y_lines people (p + 1 ) vg_next vk_next hg_next hk_next )),
+  ((( &( "xs" ) )) # Ptr  |-> xs)
+  **  ((( &( "ys" ) )) # Ptr  |-> ys)
+  **  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "py" ) )) # Ptr  |-> py)
+  **  ((( &( "va_grp" ) )) # Ptr  |-> va_grp)
+  **  ((( &( "va_key" ) )) # Ptr  |-> va_key)
+  **  ((( &( "ha_grp" ) )) # Ptr  |-> ha_grp)
+  **  ((( &( "ha_key" ) )) # Ptr  |-> ha_key)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "nv" ) )) # Int  |-> nv)
+  **  ((( &( "nh" ) )) # Int  |-> nh)
+  **  (IntArray.full xs n x_lines )
+  **  (IntArray.full ys m y_lines )
+  **  (IntArray.full px k person_x )
+  **  (IntArray.full py k person_y )
+  **  (IntArray.full va_grp nv vg_next )
+  **  (IntArray.seg va_grp nv k vg_tail )
+  **  (IntArray.full va_key nv vk_next )
+  **  (IntArray.seg va_key nv k vk_tail )
+  **  (IntArray.full ha_grp nh hg_next )
+  **  (IntArray.seg ha_grp nh k hg_tail )
+  **  (IntArray.full ha_key nh hk_next )
+  **  (IntArray.seg ha_key nh k hk_tail )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_14 :=
 forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (person_x: (@list Z)) (person_y: (@list Z)) (xs: Z) (n: Z) (ys: Z) (m: Z) (px: Z) (py: Z) (k: Z) (va_grp: Z) (va_key: Z) (ha_grp: Z) (ha_key: Z) (vg: (@list Z)) (vk: (@list Z)) (hg: (@list Z)) (hk: (@list Z)) (vg_next: (@list Z)) (vk_next: (@list Z)) (hg_next: (@list Z)) (hk_next: (@list Z)) (vg_tail: (@list Z)) (vk_tail: (@list Z)) (hg_tail: (@list Z)) (hk_tail: (@list Z)) (p: Z) (nv: Z) (nh: Z) (sy: Z) (sx: Z)  `(Inhabited (Z * Z)) (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (2 <= m)) (PreH4 : (m <= 200000)) (PreH5 : (2 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Z) (x_lines)))) (PreH8 : (m = ((@Zlength Z) (y_lines)))) (PreH9 : (k = ((@Zlength (Z * Z)) (people)))) (PreH10 : (((@Zlength Z) (person_x)) = k)) (PreH11 : (((@Zlength Z) (person_y)) = k)) (PreH12 : (Pre x_lines y_lines people )) (PreH13 : (StreetCoordinateBounds x_lines )) (PreH14 : (StreetCoordinateBounds y_lines )) (PreH15 : (PeopleCoordinateBounds people )) (PreH16 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((Znth q person_x 0) = ((@fst Z Z) ((Znth q people inhabitant)))) /\ ((Znth q person_y 0) = ((@snd Z Z) ((Znth q people inhabitant))))))) (PreH17 : (0 <= p)) (PreH18 : (p < k)) (PreH19 : (0 <= nv)) (PreH20 : (nv <= (p + 1 ))) (PreH21 : (0 <= nh)) (PreH22 : (nh <= (p + 1 ))) (PreH23 : (((@Zlength Z) (vg_next)) = nv)) (PreH24 : (((@Zlength Z) (vk_next)) = nv)) (PreH25 : (((@Zlength Z) (hg_next)) = nh)) (PreH26 : (((@Zlength Z) (hk_next)) = nh)) (PreH27 : (((@Zlength Z) (vg_tail)) = (k - nv ))) (PreH28 : (((@Zlength Z) (vk_tail)) = (k - nv ))) (PreH29 : (((@Zlength Z) (hg_tail)) = (k - nh ))) (PreH30 : (((@Zlength Z) (hk_tail)) = (k - nh ))) (PreH31 : (StripIndex y_lines (Znth p person_y 0) sy )) (PreH32 : (StripIndex x_lines (Znth p person_x 0) sx )) (PreH33 : (ClassifiedPrefix x_lines y_lines people p vg vk hg hk )) (PreH34 : (ClassifiedCountsCorrect x_lines y_lines people p vg vk hg hk )) (PreH35 : (sy < 0)) (PreH36 : (sx < 0)) (PreH37 : (vg_next = vg)) (PreH38 : (vk_next = vk)) (PreH39 : (hg_next = hg)) (PreH40 : (hk_next = hk)) (PreH41 : (ClassifiedPrefix x_lines y_lines people (p + 1 ) vg_next vk_next hg_next hk_next )) (PreH42 : (ClassifiedCountsCorrect x_lines y_lines people (p + 1 ) vg_next vk_next hg_next hk_next )),
   ((( &( "xs" ) )) # Ptr  |-> xs)
   **  ((( &( "ys" ) )) # Ptr  |-> ys)
@@ -6261,7 +6687,40 @@ forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (pers
   &&  “ ((INT_MIN) <= (p + 1 )) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_15 :=
+forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (person_x: (@list Z)) (person_y: (@list Z)) (xs: Z) (n: Z) (ys: Z) (m: Z) (px: Z) (py: Z) (k: Z) (va_grp: Z) (va_key: Z) (ha_grp: Z) (ha_key: Z) (vg: (@list Z)) (vk: (@list Z)) (hg: (@list Z)) (hk: (@list Z)) (vg_next: (@list Z)) (vk_next: (@list Z)) (hg_next: (@list Z)) (hk_next: (@list Z)) (vg_tail: (@list Z)) (vk_tail: (@list Z)) (hg_tail: (@list Z)) (hk_tail: (@list Z)) (p: Z) (nv: Z) (nh: Z) (sy: Z) (sx: Z)  `(Inhabited (Z * Z)) (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (2 <= m)) (PreH4 : (m <= 200000)) (PreH5 : (2 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Z) (x_lines)))) (PreH8 : (m = ((@Zlength Z) (y_lines)))) (PreH9 : (k = ((@Zlength (Z * Z)) (people)))) (PreH10 : (((@Zlength Z) (person_x)) = k)) (PreH11 : (((@Zlength Z) (person_y)) = k)) (PreH12 : (Pre x_lines y_lines people )) (PreH13 : (StreetCoordinateBounds x_lines )) (PreH14 : (StreetCoordinateBounds y_lines )) (PreH15 : (PeopleCoordinateBounds people )) (PreH16 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((Znth q person_x 0) = ((@fst Z Z) ((Znth q people inhabitant)))) /\ ((Znth q person_y 0) = ((@snd Z Z) ((Znth q people inhabitant))))))) (PreH17 : (0 <= p)) (PreH18 : (p < k)) (PreH19 : (0 <= nv)) (PreH20 : (nv <= (p + 1 ))) (PreH21 : (0 <= nh)) (PreH22 : (nh <= (p + 1 ))) (PreH23 : (((@Zlength Z) (vg_next)) = nv)) (PreH24 : (((@Zlength Z) (vk_next)) = nv)) (PreH25 : (((@Zlength Z) (hg_next)) = nh)) (PreH26 : (((@Zlength Z) (hk_next)) = nh)) (PreH27 : (((@Zlength Z) (vg_tail)) = (k - nv ))) (PreH28 : (((@Zlength Z) (vk_tail)) = (k - nv ))) (PreH29 : (((@Zlength Z) (hg_tail)) = (k - nh ))) (PreH30 : (((@Zlength Z) (hk_tail)) = (k - nh ))) (PreH31 : (StripIndex y_lines (Znth p person_y 0) sy )) (PreH32 : (StripIndex x_lines (Znth p person_x 0) sx )) (PreH33 : (ClassifiedPrefix x_lines y_lines people p vg vk hg hk )) (PreH34 : (ClassifiedCountsCorrect x_lines y_lines people p vg vk hg hk )) (PreH35 : (sy < 0)) (PreH36 : (sx < 0)) (PreH37 : (vg_next = vg)) (PreH38 : (vk_next = vk)) (PreH39 : (hg_next = hg)) (PreH40 : (hk_next = hk)) (PreH41 : (ClassifiedPrefix x_lines y_lines people (p + 1 ) vg_next vk_next hg_next hk_next )) (PreH42 : (ClassifiedCountsCorrect x_lines y_lines people (p + 1 ) vg_next vk_next hg_next hk_next )),
+  ((( &( "xs" ) )) # Ptr  |-> xs)
+  **  ((( &( "ys" ) )) # Ptr  |-> ys)
+  **  ((( &( "px" ) )) # Ptr  |-> px)
+  **  ((( &( "py" ) )) # Ptr  |-> py)
+  **  ((( &( "va_grp" ) )) # Ptr  |-> va_grp)
+  **  ((( &( "va_key" ) )) # Ptr  |-> va_key)
+  **  ((( &( "ha_grp" ) )) # Ptr  |-> ha_grp)
+  **  ((( &( "ha_key" ) )) # Ptr  |-> ha_key)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "nv" ) )) # Int  |-> nv)
+  **  ((( &( "nh" ) )) # Int  |-> nh)
+  **  (IntArray.full xs n x_lines )
+  **  (IntArray.full ys m y_lines )
+  **  (IntArray.full px k person_x )
+  **  (IntArray.full py k person_y )
+  **  (IntArray.full va_grp nv vg_next )
+  **  (IntArray.seg va_grp nv k vg_tail )
+  **  (IntArray.full va_key nv vk_next )
+  **  (IntArray.seg va_key nv k vk_tail )
+  **  (IntArray.full ha_grp nh hg_next )
+  **  (IntArray.seg ha_grp nh k hg_tail )
+  **  (IntArray.full ha_key nh hk_next )
+  **  (IntArray.seg ha_key nh k hk_tail )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_16 :=
 (
 forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (person_x: (@list Z)) (person_y: (@list Z)) (xs: Z) (n: Z) (ys: Z) (m: Z) (px: Z) (py: Z) (k: Z) (va_grp: Z) (va_key: Z) (ha_grp: Z) (ha_key: Z) (vg: (@list Z)) (vk: (@list Z)) (hg: (@list Z)) (hk: (@list Z)) (vg_tail: (@list Z)) (vk_tail: (@list Z)) (hg_tail: (@list Z)) (hk_tail: (@list Z)) (nv: Z) (nh: Z) (retval: Z) (groups_after: (@list Z)) (keys_after: (@list Z)) (retval_2: Z) (groups_after_2: (@list Z)) (keys_after_2: (@list Z))  `(Inhabited (Z * Z)) (PreH1 : (((@Zlength Z) (groups_after_2)) = nh)) (PreH2 : (((@Zlength Z) (keys_after_2)) = nh)) (PreH3 : (ParallelPermutation hg hk groups_after_2 keys_after_2 )) (PreH4 : (PairCountPrefix hg hk nh retval_2 )) (PreH5 : (((@Zlength Z) (groups_after)) = nv)) (PreH6 : (((@Zlength Z) (keys_after)) = nv)) (PreH7 : (ParallelPermutation vg vk groups_after keys_after )) (PreH8 : (PairCountPrefix vg vk nv retval )) (PreH9 : (2 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (2 <= m)) (PreH12 : (m <= 200000)) (PreH13 : (2 <= k)) (PreH14 : (k <= 300000)) (PreH15 : (n = ((@Zlength Z) (x_lines)))) (PreH16 : (m = ((@Zlength Z) (y_lines)))) (PreH17 : (k = ((@Zlength (Z * Z)) (people)))) (PreH18 : (((@Zlength Z) (person_x)) = k)) (PreH19 : (((@Zlength Z) (person_y)) = k)) (PreH20 : (Pre x_lines y_lines people )) (PreH21 : (StreetCoordinateBounds x_lines )) (PreH22 : (StreetCoordinateBounds y_lines )) (PreH23 : (PeopleCoordinateBounds people )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((Znth q person_x 0) = ((@fst Z Z) ((Znth q people inhabitant)))) /\ ((Znth q person_y 0) = ((@snd Z Z) ((Znth q people inhabitant))))))) (PreH25 : (((@Zlength Z) (vg)) = nv)) (PreH26 : (((@Zlength Z) (vk)) = nv)) (PreH27 : (((@Zlength Z) (hg)) = nh)) (PreH28 : (((@Zlength Z) (hk)) = nh)) (PreH29 : (((@Zlength Z) (vg_tail)) = (k - nv ))) (PreH30 : (((@Zlength Z) (vk_tail)) = (k - nv ))) (PreH31 : (((@Zlength Z) (hg_tail)) = (k - nh ))) (PreH32 : (((@Zlength Z) (hk_tail)) = (k - nh ))) (PreH33 : (ClassifiedPrefix x_lines y_lines people k vg vk hg hk )) (PreH34 : (ClassifiedCountsCorrect x_lines y_lines people k vg vk hg hk )),
   (IntArray.full ha_grp nh groups_after_2 )
@@ -6325,7 +6784,7 @@ forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (pers
   &&  “ ((INT64_MIN) <= (retval + retval_2 )) ”
 ).
 
-Definition solver_safety_wit_11_split_goal_1 :=
+Definition solver_safety_wit_16_split_goal_1 :=
 forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (person_x: (@list Z)) (person_y: (@list Z)) (xs: Z) (n: Z) (ys: Z) (m: Z) (px: Z) (py: Z) (k: Z) (va_grp: Z) (va_key: Z) (ha_grp: Z) (ha_key: Z) (vg: (@list Z)) (vk: (@list Z)) (hg: (@list Z)) (hk: (@list Z)) (vg_tail: (@list Z)) (vk_tail: (@list Z)) (hg_tail: (@list Z)) (hk_tail: (@list Z)) (nv: Z) (nh: Z) (retval: Z) (groups_after: (@list Z)) (keys_after: (@list Z)) (retval_2: Z) (groups_after_2: (@list Z)) (keys_after_2: (@list Z))  `(Inhabited (Z * Z)) (PreH1 : (((@Zlength Z) (groups_after_2)) = nh)) (PreH2 : (((@Zlength Z) (keys_after_2)) = nh)) (PreH3 : (ParallelPermutation hg hk groups_after_2 keys_after_2 )) (PreH4 : (PairCountPrefix hg hk nh retval_2 )) (PreH5 : (((@Zlength Z) (groups_after)) = nv)) (PreH6 : (((@Zlength Z) (keys_after)) = nv)) (PreH7 : (ParallelPermutation vg vk groups_after keys_after )) (PreH8 : (PairCountPrefix vg vk nv retval )) (PreH9 : (2 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (2 <= m)) (PreH12 : (m <= 200000)) (PreH13 : (2 <= k)) (PreH14 : (k <= 300000)) (PreH15 : (n = ((@Zlength Z) (x_lines)))) (PreH16 : (m = ((@Zlength Z) (y_lines)))) (PreH17 : (k = ((@Zlength (Z * Z)) (people)))) (PreH18 : (((@Zlength Z) (person_x)) = k)) (PreH19 : (((@Zlength Z) (person_y)) = k)) (PreH20 : (Pre x_lines y_lines people )) (PreH21 : (StreetCoordinateBounds x_lines )) (PreH22 : (StreetCoordinateBounds y_lines )) (PreH23 : (PeopleCoordinateBounds people )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((Znth q person_x 0) = ((@fst Z Z) ((Znth q people inhabitant)))) /\ ((Znth q person_y 0) = ((@snd Z Z) ((Znth q people inhabitant))))))) (PreH25 : (((@Zlength Z) (vg)) = nv)) (PreH26 : (((@Zlength Z) (vk)) = nv)) (PreH27 : (((@Zlength Z) (hg)) = nh)) (PreH28 : (((@Zlength Z) (hk)) = nh)) (PreH29 : (((@Zlength Z) (vg_tail)) = (k - nv ))) (PreH30 : (((@Zlength Z) (vk_tail)) = (k - nv ))) (PreH31 : (((@Zlength Z) (hg_tail)) = (k - nh ))) (PreH32 : (((@Zlength Z) (hk_tail)) = (k - nh ))) (PreH33 : (ClassifiedPrefix x_lines y_lines people k vg vk hg hk )) (PreH34 : (ClassifiedCountsCorrect x_lines y_lines people k vg vk hg hk )),
   (IntArray.full ha_grp nh groups_after_2 )
   **  (IntArray.full ha_key nh keys_after_2 )
@@ -6356,7 +6815,7 @@ forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (pers
   “ ((retval + retval_2 ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_11_split_goal_2 :=
+Definition solver_safety_wit_16_split_goal_2 :=
 forall (x_lines: (@list Z)) (y_lines: (@list Z)) (people: (@list (Z * Z))) (person_x: (@list Z)) (person_y: (@list Z)) (xs: Z) (n: Z) (ys: Z) (m: Z) (px: Z) (py: Z) (k: Z) (va_grp: Z) (va_key: Z) (ha_grp: Z) (ha_key: Z) (vg: (@list Z)) (vk: (@list Z)) (hg: (@list Z)) (hk: (@list Z)) (vg_tail: (@list Z)) (vk_tail: (@list Z)) (hg_tail: (@list Z)) (hk_tail: (@list Z)) (nv: Z) (nh: Z) (retval: Z) (groups_after: (@list Z)) (keys_after: (@list Z)) (retval_2: Z) (groups_after_2: (@list Z)) (keys_after_2: (@list Z))  `(Inhabited (Z * Z)) (PreH1 : (((@Zlength Z) (groups_after_2)) = nh)) (PreH2 : (((@Zlength Z) (keys_after_2)) = nh)) (PreH3 : (ParallelPermutation hg hk groups_after_2 keys_after_2 )) (PreH4 : (PairCountPrefix hg hk nh retval_2 )) (PreH5 : (((@Zlength Z) (groups_after)) = nv)) (PreH6 : (((@Zlength Z) (keys_after)) = nv)) (PreH7 : (ParallelPermutation vg vk groups_after keys_after )) (PreH8 : (PairCountPrefix vg vk nv retval )) (PreH9 : (2 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (2 <= m)) (PreH12 : (m <= 200000)) (PreH13 : (2 <= k)) (PreH14 : (k <= 300000)) (PreH15 : (n = ((@Zlength Z) (x_lines)))) (PreH16 : (m = ((@Zlength Z) (y_lines)))) (PreH17 : (k = ((@Zlength (Z * Z)) (people)))) (PreH18 : (((@Zlength Z) (person_x)) = k)) (PreH19 : (((@Zlength Z) (person_y)) = k)) (PreH20 : (Pre x_lines y_lines people )) (PreH21 : (StreetCoordinateBounds x_lines )) (PreH22 : (StreetCoordinateBounds y_lines )) (PreH23 : (PeopleCoordinateBounds people )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((Znth q person_x 0) = ((@fst Z Z) ((Znth q people inhabitant)))) /\ ((Znth q person_y 0) = ((@snd Z Z) ((Znth q people inhabitant))))))) (PreH25 : (((@Zlength Z) (vg)) = nv)) (PreH26 : (((@Zlength Z) (vk)) = nv)) (PreH27 : (((@Zlength Z) (hg)) = nh)) (PreH28 : (((@Zlength Z) (hk)) = nh)) (PreH29 : (((@Zlength Z) (vg_tail)) = (k - nv ))) (PreH30 : (((@Zlength Z) (vk_tail)) = (k - nv ))) (PreH31 : (((@Zlength Z) (hg_tail)) = (k - nh ))) (PreH32 : (((@Zlength Z) (hk_tail)) = (k - nh ))) (PreH33 : (ClassifiedPrefix x_lines y_lines people k vg vk hg hk )) (PreH34 : (ClassifiedCountsCorrect x_lines y_lines people k vg vk hg hk )),
   (IntArray.full ha_grp nh groups_after_2 )
   **  (IntArray.full ha_key nh keys_after_2 )
@@ -8784,6 +9243,8 @@ Axiom proof_of_sift_items_safety_wit_19 : sift_items_safety_wit_19.
 Axiom proof_of_sift_items_safety_wit_20 : sift_items_safety_wit_20.
 Axiom proof_of_sift_items_safety_wit_21 : sift_items_safety_wit_21.
 Axiom proof_of_sift_items_safety_wit_22 : sift_items_safety_wit_22.
+Axiom proof_of_sift_items_safety_wit_23 : sift_items_safety_wit_23.
+Axiom proof_of_sift_items_safety_wit_24 : sift_items_safety_wit_24.
 Axiom proof_of_sift_items_entail_wit_1 : sift_items_entail_wit_1.
 Axiom proof_of_sift_items_entail_wit_2_1 : sift_items_entail_wit_2_1.
 Axiom proof_of_sift_items_entail_wit_2_2 : sift_items_entail_wit_2_2.
@@ -8846,6 +9307,8 @@ Axiom proof_of_sort_items_safety_wit_16 : sort_items_safety_wit_16.
 Axiom proof_of_sort_items_safety_wit_17 : sort_items_safety_wit_17.
 Axiom proof_of_sort_items_safety_wit_18 : sort_items_safety_wit_18.
 Axiom proof_of_sort_items_safety_wit_19 : sort_items_safety_wit_19.
+Axiom proof_of_sort_items_safety_wit_20 : sort_items_safety_wit_20.
+Axiom proof_of_sort_items_safety_wit_21 : sort_items_safety_wit_21.
 Axiom proof_of_sort_items_entail_wit_1 : sort_items_entail_wit_1.
 Axiom proof_of_sort_items_entail_wit_2 : sort_items_entail_wit_2.
 Axiom proof_of_sort_items_entail_wit_3 : sort_items_entail_wit_3.
@@ -8898,6 +9361,8 @@ Axiom proof_of_count_pairs_safety_wit_31 : count_pairs_safety_wit_31.
 Axiom proof_of_count_pairs_safety_wit_32 : count_pairs_safety_wit_32.
 Axiom proof_of_count_pairs_safety_wit_33 : count_pairs_safety_wit_33.
 Axiom proof_of_count_pairs_safety_wit_34 : count_pairs_safety_wit_34.
+Axiom proof_of_count_pairs_safety_wit_35 : count_pairs_safety_wit_35.
+Axiom proof_of_count_pairs_safety_wit_36 : count_pairs_safety_wit_36.
 Axiom proof_of_count_pairs_entail_wit_1 : count_pairs_entail_wit_1.
 Axiom proof_of_count_pairs_entail_wit_2 : count_pairs_entail_wit_2.
 Axiom proof_of_count_pairs_entail_wit_3 : count_pairs_entail_wit_3.
@@ -8925,6 +9390,11 @@ Axiom proof_of_solver_safety_wit_8 : solver_safety_wit_8.
 Axiom proof_of_solver_safety_wit_9 : solver_safety_wit_9.
 Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
 Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
+Axiom proof_of_solver_safety_wit_12 : solver_safety_wit_12.
+Axiom proof_of_solver_safety_wit_13 : solver_safety_wit_13.
+Axiom proof_of_solver_safety_wit_14 : solver_safety_wit_14.
+Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
+Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

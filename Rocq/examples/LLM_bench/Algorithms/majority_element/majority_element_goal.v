@@ -3,6 +3,33 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.majority_element.majority_element_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module majorityElement.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as nums), (_ as numsSize)) =>
+  (EX (x: Z) ,
+  “ (IsMajorityElement x l ) ”
+  &&  “ (1 <= numsSize) ”
+  &&  “ (numsSize <= 50000) ”
+  &&  “ (((@Zlength Z) (l)) = numsSize) ”
+  &&  (IntArray.full nums numsSize l )))
+  (fun '((_ as nums), (_ as numsSize)) retval =>
+  (“ (IsMajorityElement retval l ) ”
+  &&  (IntArray.full nums numsSize l )))
+  F.
+End majorityElement.
+End Specs.
+
+Module FnPtrSpec.
+Module majorityElement.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "majorityElement" ) ) Specs.majorityElement.default.
+End majorityElement.
+End FnPtrSpec.
+
 (*----- Function majorityElement -----*)
 
 Definition majorityElement_safety_wit_1 :=
@@ -158,6 +185,19 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (x: Z) (l1: (@list Z)) (l2: (@list
 .
 
 Definition majorityElement_safety_wit_13 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (x: Z) (l1: (@list Z)) (l2: (@list Z)) (i: Z) (vote: Z) (candidate: Z)  (PreH1 : (vote = 0)) (PreH2 : (i < numsSize)) (PreH3 : (l = ((@app Z) (l1) (l2)))) (PreH4 : (i = ((@Zlength Z) (l1)))) (PreH5 : (0 <= i)) (PreH6 : (i <= numsSize)) (PreH7 : (1 <= numsSize)) (PreH8 : (numsSize <= 50000)) (PreH9 : (0 <= vote)) (PreH10 : (vote <= i)) (PreH11 : (IsMajorityElement x l )) (PreH12 : (MajorityOnReduced x candidate vote l2 )),
+  (IntArray.full nums numsSize l )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "vote" ) )) # Int  |-> (vote + 1 ))
+  **  ((( &( "candidate" ) )) # Int  |-> (Znth i l 0))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition majorityElement_safety_wit_14 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (x: Z) (l1: (@list Z)) (l2: (@list Z)) (i: Z) (vote: Z) (candidate: Z)  (PreH1 : ((Znth i l 0) = candidate)) (PreH2 : (vote <> 0)) (PreH3 : (i < numsSize)) (PreH4 : (l = ((@app Z) (l1) (l2)))) (PreH5 : (i = ((@Zlength Z) (l1)))) (PreH6 : (0 <= i)) (PreH7 : (i <= numsSize)) (PreH8 : (1 <= numsSize)) (PreH9 : (numsSize <= 50000)) (PreH10 : (0 <= vote)) (PreH11 : (vote <= i)) (PreH12 : (IsMajorityElement x l )) (PreH13 : (MajorityOnReduced x candidate vote l2 )),
   (IntArray.full nums numsSize l )
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -170,7 +210,20 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (x: Z) (l1: (@list Z)) (l2: (@list
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition majorityElement_safety_wit_14 :=
+Definition majorityElement_safety_wit_15 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (x: Z) (l1: (@list Z)) (l2: (@list Z)) (i: Z) (vote: Z) (candidate: Z)  (PreH1 : ((Znth i l 0) = candidate)) (PreH2 : (vote <> 0)) (PreH3 : (i < numsSize)) (PreH4 : (l = ((@app Z) (l1) (l2)))) (PreH5 : (i = ((@Zlength Z) (l1)))) (PreH6 : (0 <= i)) (PreH7 : (i <= numsSize)) (PreH8 : (1 <= numsSize)) (PreH9 : (numsSize <= 50000)) (PreH10 : (0 <= vote)) (PreH11 : (vote <= i)) (PreH12 : (IsMajorityElement x l )) (PreH13 : (MajorityOnReduced x candidate vote l2 )),
+  (IntArray.full nums numsSize l )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "vote" ) )) # Int  |-> (vote + 1 ))
+  **  ((( &( "candidate" ) )) # Int  |-> candidate)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition majorityElement_safety_wit_16 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (x: Z) (l1: (@list Z)) (l2: (@list Z)) (i: Z) (vote: Z) (candidate: Z)  (PreH1 : ((Znth i l 0) <> candidate)) (PreH2 : (vote <> 0)) (PreH3 : (i < numsSize)) (PreH4 : (l = ((@app Z) (l1) (l2)))) (PreH5 : (i = ((@Zlength Z) (l1)))) (PreH6 : (0 <= i)) (PreH7 : (i <= numsSize)) (PreH8 : (1 <= numsSize)) (PreH9 : (numsSize <= 50000)) (PreH10 : (0 <= vote)) (PreH11 : (vote <= i)) (PreH12 : (IsMajorityElement x l )) (PreH13 : (MajorityOnReduced x candidate vote l2 )),
   (IntArray.full nums numsSize l )
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -181,6 +234,19 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (x: Z) (l1: (@list Z)) (l2: (@list
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition majorityElement_safety_wit_17 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (x: Z) (l1: (@list Z)) (l2: (@list Z)) (i: Z) (vote: Z) (candidate: Z)  (PreH1 : ((Znth i l 0) <> candidate)) (PreH2 : (vote <> 0)) (PreH3 : (i < numsSize)) (PreH4 : (l = ((@app Z) (l1) (l2)))) (PreH5 : (i = ((@Zlength Z) (l1)))) (PreH6 : (0 <= i)) (PreH7 : (i <= numsSize)) (PreH8 : (1 <= numsSize)) (PreH9 : (numsSize <= 50000)) (PreH10 : (0 <= vote)) (PreH11 : (vote <= i)) (PreH12 : (IsMajorityElement x l )) (PreH13 : (MajorityOnReduced x candidate vote l2 )),
+  (IntArray.full nums numsSize l )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "vote" ) )) # Int  |-> (vote + (-1) ))
+  **  ((( &( "candidate" ) )) # Int  |-> candidate)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition majorityElement_entail_wit_1 :=
@@ -414,6 +480,9 @@ Axiom proof_of_majorityElement_safety_wit_11 : majorityElement_safety_wit_11.
 Axiom proof_of_majorityElement_safety_wit_12 : majorityElement_safety_wit_12.
 Axiom proof_of_majorityElement_safety_wit_13 : majorityElement_safety_wit_13.
 Axiom proof_of_majorityElement_safety_wit_14 : majorityElement_safety_wit_14.
+Axiom proof_of_majorityElement_safety_wit_15 : majorityElement_safety_wit_15.
+Axiom proof_of_majorityElement_safety_wit_16 : majorityElement_safety_wit_16.
+Axiom proof_of_majorityElement_safety_wit_17 : majorityElement_safety_wit_17.
 Axiom proof_of_majorityElement_entail_wit_1 : majorityElement_entail_wit_1.
 Axiom proof_of_majorityElement_entail_wit_2_1 : majorityElement_entail_wit_2_1.
 Axiom proof_of_majorityElement_entail_wit_2_2 : majorityElement_entail_wit_2_2.

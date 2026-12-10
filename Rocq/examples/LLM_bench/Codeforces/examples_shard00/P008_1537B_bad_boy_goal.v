@@ -3,6 +3,39 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P008_1537B_bad_boy_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i64; i64; i64; i64;  * i64], void)%ctype :=
+  fun F =>
+ALL (start: (Z * Z)),
+HoareFun ([i64; i64; i64; i64;  * i64], void)%ctype
+  (fun '((_ as n), ((_ as m), ((_ as i), ((_ as j), (_ as out))))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000000) ”
+  &&  “ (i = (zpair_fst (start))) ”
+  &&  “ (j = (zpair_snd (start))) ”
+  &&  “ (1 <= i) ”
+  &&  “ (i <= n) ”
+  &&  “ (1 <= j) ”
+  &&  “ (j <= m) ”
+  &&  (Int64Array.undef_full out 4 )))
+  (fun '((_ as n), ((_ as m), ((_ as i), ((_ as j), (_ as out))))) (_ : unit) =>
+  (EX (p: (Z * Z))  (q: (Z * Z)) ,
+  “ (Spec n m start p q ) ”
+  &&  (Int64Array.full out 4 ((@cons Z) ((zpair_fst (p))) (((@cons Z) ((zpair_snd (p))) (((@cons Z) ((zpair_fst (q))) (((@cons Z) ((zpair_snd (q))) ((@nil Z))))))))) )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=

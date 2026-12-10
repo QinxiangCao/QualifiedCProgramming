@@ -5,6 +5,37 @@ Local Open Scope sac.
 From SimpleC.Verification Require Import int_ptr_array2_strategy_goal.
 From SimpleC.Verification Require Import int_ptr_array2_strategy_proof.
 
+Module Specs.
+Module paint_house_ii.
+Definition default : naive_C_Rules.Spec ([ *  * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (costs_l: (@list (@list Z))),
+HoareFun ([ *  * i32; i32; i32], i32)%ctype
+  (fun '((_ as costs), ((_ as n), (_ as k))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 10000) ”
+  &&  “ (2 <= k) ”
+  &&  “ (k <= 1000) ”
+  &&  “ ((n * k ) <= 1000000) ”
+  &&  “ (((@Zlength (@list Z)) (costs_l)) = n) ”
+  &&  “ ((@Forall Z) ((@eq Z) (k)) ((@map (@list Z) Z) ((@Zlength Z)) (costs_l)) ) ”
+  &&  “ ((@Forall (@list Z)) ((@Forall Z) ((Z.le (0)))) costs_l ) ”
+  &&  “ ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (10000)))) costs_l ) ”
+  &&  (IntPtrArray2.full costs n costs_l )))
+  (fun '((_ as costs), ((_ as n), (_ as k))) retval =>
+  (“ (PaintHouseIIOptimalCost costs_l n k retval ) ”
+  &&  (IntPtrArray2.full costs n costs_l )))
+  F.
+End paint_house_ii.
+End Specs.
+
+Module FnPtrSpec.
+Module paint_house_ii.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "paint_house_ii" ) ) Specs.paint_house_ii.default.
+End paint_house_ii.
+End FnPtrSpec.
+
 (*----- Function paint_house_ii -----*)
 
 Definition paint_house_ii_safety_wit_1 :=
@@ -206,6 +237,27 @@ forall (costs_l: (@list (@list Z))) (costs: Z) (n: Z) (k: Z) (row_ptr: Z) (i: Z)
 .
 
 Definition paint_house_ii_safety_wit_13 :=
+forall (costs_l: (@list (@list Z))) (costs: Z) (n: Z) (k: Z) (row_ptr: Z) (i: Z) (c: Z) (prev: Z) (total: Z) (min1_color: Z) (min2: Z) (min1: Z) (new_min1_color: Z) (new_min1: Z) (new_min2: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 10000)) (PreH3 : (2 <= k)) (PreH4 : (k <= 1000)) (PreH5 : ((n * k ) <= 1000000)) (PreH6 : (((@Zlength (@list Z)) (costs_l)) = n)) (PreH7 : ((@Forall Z) ((@eq Z) (k)) ((@map (@list Z) Z) ((@Zlength Z)) (costs_l)) )) (PreH8 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le (0)))) costs_l )) (PreH9 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (10000)))) costs_l )) (PreH10 : (((@Zlength Z) ((Znth i costs_l inhabitant))) = k)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= c)) (PreH14 : (c < k)) (PreH15 : (0 <= prev)) (PreH16 : (prev <= 1000000000)) (PreH17 : (0 <= total)) (PreH18 : (total <= 1000000000)) (PreH19 : (total = (prev + (Znth c (Znth i costs_l inhabitant) 0) ))) (PreH20 : (PaintHouseIIPrevSelection min1 min2 min1_color c prev )) (PreH21 : ((-1) <= new_min1_color)) (PreH22 : (new_min1_color < k)) (PreH23 : (0 <= new_min1)) (PreH24 : (new_min1 <= 1000000000)) (PreH25 : (0 <= new_min2)) (PreH26 : (new_min2 <= 1000000000)) (PreH27 : (0 <= i)) (PreH28 : (i <= n)) (PreH29 : (PaintHouseIIRowMinima costs_l n k i min1 min2 min1_color )) (PreH30 : (0 <= i)) (PreH31 : (i < n)) (PreH32 : (0 <= (c + 1 ))) (PreH33 : ((c + 1 ) <= k)) (PreH34 : (PaintHouseIIColorMinima costs_l n k i (c + 1 ) min1 min2 min1_color new_min1 new_min2 new_min1_color )),
+  ((( &( "costs" ) )) # Ptr  |-> costs)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "min1_color" ) )) # Int  |-> min1_color)
+  **  ((( &( "min2" ) )) # Int  |-> min2)
+  **  ((( &( "min1" ) )) # Int  |-> min1)
+  **  ((( &( "new_min1_color" ) )) # Int  |-> new_min1_color)
+  **  ((( &( "new_min1" ) )) # Int  |-> new_min1)
+  **  ((( &( "new_min2" ) )) # Int  |-> new_min2)
+  **  (IntPtrArray2.missing_i costs n i row_ptr costs_l )
+  **  (((costs + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.full row_ptr ((@Zlength Z) ((Znth i costs_l inhabitant))) (Znth i costs_l inhabitant) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition paint_house_ii_safety_wit_14 :=
 forall (costs_l: (@list (@list Z))) (costs: Z) (n: Z) (k: Z) (row_ptr: Z) (i: Z) (c: Z) (min1_color: Z) (min1: Z) (min2: Z) (new_min1_color: Z) (new_min1: Z) (new_min2: Z)  `(Inhabited (@list Z)) (PreH1 : (c >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000)) (PreH4 : (2 <= k)) (PreH5 : (k <= 1000)) (PreH6 : ((n * k ) <= 1000000)) (PreH7 : (((@Zlength (@list Z)) (costs_l)) = n)) (PreH8 : ((@Forall Z) ((@eq Z) (k)) ((@map (@list Z) Z) ((@Zlength Z)) (costs_l)) )) (PreH9 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le (0)))) costs_l )) (PreH10 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (10000)))) costs_l )) (PreH11 : (((@Zlength Z) ((Znth i costs_l inhabitant))) = k)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= c)) (PreH15 : (c <= k)) (PreH16 : ((-1) <= min1_color)) (PreH17 : (min1_color < k)) (PreH18 : (0 <= min1)) (PreH19 : (min1 <= 1000000000)) (PreH20 : (0 <= min2)) (PreH21 : (min2 <= 1000000000)) (PreH22 : ((-1) <= new_min1_color)) (PreH23 : (new_min1_color < k)) (PreH24 : (0 <= new_min1)) (PreH25 : (new_min1 <= 1000000000)) (PreH26 : (0 <= new_min2)) (PreH27 : (new_min2 <= 1000000000)) (PreH28 : (0 <= i)) (PreH29 : (i <= n)) (PreH30 : (PaintHouseIIRowMinima costs_l n k i min1 min2 min1_color )) (PreH31 : (0 <= i)) (PreH32 : (i < n)) (PreH33 : (0 <= c)) (PreH34 : (c <= k)) (PreH35 : (PaintHouseIIColorMinima costs_l n k i c min1 min2 min1_color new_min1 new_min2 new_min1_color )),
   ((( &( "costs" ) )) # Ptr  |-> costs)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -220,6 +272,23 @@ forall (costs_l: (@list (@list Z))) (costs: Z) (n: Z) (k: Z) (row_ptr: Z) (i: Z)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition paint_house_ii_safety_wit_15 :=
+forall (costs_l: (@list (@list Z))) (costs: Z) (n: Z) (k: Z) (row_ptr: Z) (i: Z) (c: Z) (min1_color: Z) (min1: Z) (min2: Z) (new_min1_color: Z) (new_min1: Z) (new_min2: Z)  `(Inhabited (@list Z)) (PreH1 : (c >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000)) (PreH4 : (2 <= k)) (PreH5 : (k <= 1000)) (PreH6 : ((n * k ) <= 1000000)) (PreH7 : (((@Zlength (@list Z)) (costs_l)) = n)) (PreH8 : ((@Forall Z) ((@eq Z) (k)) ((@map (@list Z) Z) ((@Zlength Z)) (costs_l)) )) (PreH9 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le (0)))) costs_l )) (PreH10 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (10000)))) costs_l )) (PreH11 : (((@Zlength Z) ((Znth i costs_l inhabitant))) = k)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= c)) (PreH15 : (c <= k)) (PreH16 : ((-1) <= min1_color)) (PreH17 : (min1_color < k)) (PreH18 : (0 <= min1)) (PreH19 : (min1 <= 1000000000)) (PreH20 : (0 <= min2)) (PreH21 : (min2 <= 1000000000)) (PreH22 : ((-1) <= new_min1_color)) (PreH23 : (new_min1_color < k)) (PreH24 : (0 <= new_min1)) (PreH25 : (new_min1 <= 1000000000)) (PreH26 : (0 <= new_min2)) (PreH27 : (new_min2 <= 1000000000)) (PreH28 : (0 <= i)) (PreH29 : (i <= n)) (PreH30 : (PaintHouseIIRowMinima costs_l n k i min1 min2 min1_color )) (PreH31 : (0 <= i)) (PreH32 : (i < n)) (PreH33 : (0 <= c)) (PreH34 : (c <= k)) (PreH35 : (PaintHouseIIColorMinima costs_l n k i c min1 min2 min1_color new_min1 new_min2 new_min1_color )),
+  ((( &( "costs" ) )) # Ptr  |-> costs)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "min1_color" ) )) # Int  |-> new_min1_color)
+  **  ((( &( "min1" ) )) # Int  |-> new_min1)
+  **  ((( &( "min2" ) )) # Int  |-> new_min2)
+  **  (IntPtrArray2.missing_i costs n i row_ptr costs_l )
+  **  (((costs + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.full row_ptr ((@Zlength Z) ((Znth i costs_l inhabitant))) (Znth i costs_l inhabitant) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition paint_house_ii_entail_wit_1 :=
@@ -916,6 +985,8 @@ Axiom proof_of_paint_house_ii_safety_wit_10 : paint_house_ii_safety_wit_10.
 Axiom proof_of_paint_house_ii_safety_wit_11 : paint_house_ii_safety_wit_11.
 Axiom proof_of_paint_house_ii_safety_wit_12 : paint_house_ii_safety_wit_12.
 Axiom proof_of_paint_house_ii_safety_wit_13 : paint_house_ii_safety_wit_13.
+Axiom proof_of_paint_house_ii_safety_wit_14 : paint_house_ii_safety_wit_14.
+Axiom proof_of_paint_house_ii_safety_wit_15 : paint_house_ii_safety_wit_15.
 Axiom proof_of_paint_house_ii_entail_wit_1 : paint_house_ii_entail_wit_1.
 Axiom proof_of_paint_house_ii_entail_wit_2 : paint_house_ii_entail_wit_2.
 Axiom proof_of_paint_house_ii_entail_wit_3_1 : paint_house_ii_entail_wit_3_1.

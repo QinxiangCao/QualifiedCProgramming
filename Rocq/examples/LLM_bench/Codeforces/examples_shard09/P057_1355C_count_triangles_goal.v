@@ -3,6 +3,32 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i64; i64; i64; i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64; i64; i64; i64], i64)%ctype
+  (fun '((_ as A), ((_ as B), ((_ as C), (_ as D)))) =>
+  (“ (1 <= A) ”
+  &&  “ (A <= B) ”
+  &&  “ (B <= C) ”
+  &&  “ (C <= D) ”
+  &&  “ (D <= 500000) ”
+  &&  emp))
+  (fun '((_ as A), ((_ as B), ((_ as C), (_ as D)))) retval =>
+  (“ (Spec A B C D retval ) ”
+  &&  emp))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -550,6 +576,19 @@ forall (A: Z) (B: Z) (C: Z) (D: Z) (s: Z) (total: Z) (xlo: Z) (xhi: Z) (pairs: Z
 .
 
 Definition solver_safety_wit_24 :=
+forall (A: Z) (B: Z) (C: Z) (D: Z) (s: Z) (total: Z) (xlo: Z) (xhi: Z) (pairs: Z) (zhi: Z)  (PreH1 : (zhi >= C)) (PreH2 : (1 <= A)) (PreH3 : (A <= B)) (PreH4 : (B <= C)) (PreH5 : (C <= D)) (PreH6 : (D <= 500000)) (PreH7 : ((A + B ) <= s)) (PreH8 : (s <= (B + C ))) (PreH9 : (0 <= total)) (PreH10 : (total <= ((s - (A + B ) ) * 250000000000 ))) (PreH11 : (xlo = (Z.max (A) ((s - C ))))) (PreH12 : (xhi = (Z.min (B) ((s - B ))))) (PreH13 : (xlo <= xhi)) (PreH14 : (pairs = ((xhi - xlo ) + 1 ))) (PreH15 : (1 <= pairs)) (PreH16 : (pairs <= 500000)) (PreH17 : (zhi = (Z.min (D) ((s - 1 ))))) (PreH18 : (TrianglePrefix A B C D s total )),
+  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "C" ) )) # Int64  |-> C)
+  **  ((( &( "D" ) )) # Int64  |-> D)
+  **  ((( &( "s" ) )) # Int64  |-> s)
+  **  ((( &( "total" ) )) # Int64  |-> (total + (pairs * ((zhi - C ) + 1 ) ) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_25 :=
 forall (A: Z) (B: Z) (C: Z) (D: Z) (s: Z) (total: Z) (xlo: Z) (xhi: Z) (pairs: Z) (zhi: Z)  (PreH1 : (zhi < C)) (PreH2 : (1 <= A)) (PreH3 : (A <= B)) (PreH4 : (B <= C)) (PreH5 : (C <= D)) (PreH6 : (D <= 500000)) (PreH7 : ((A + B ) <= s)) (PreH8 : (s <= (B + C ))) (PreH9 : (0 <= total)) (PreH10 : (total <= ((s - (A + B ) ) * 250000000000 ))) (PreH11 : (xlo = (Z.max (A) ((s - C ))))) (PreH12 : (xhi = (Z.min (B) ((s - B ))))) (PreH13 : (xlo <= xhi)) (PreH14 : (pairs = ((xhi - xlo ) + 1 ))) (PreH15 : (1 <= pairs)) (PreH16 : (pairs <= 500000)) (PreH17 : (zhi = (Z.min (D) ((s - 1 ))))) (PreH18 : (TrianglePrefix A B C D s total )),
   ((( &( "A" ) )) # Int64  |-> A)
   **  ((( &( "B" ) )) # Int64  |-> B)
@@ -560,6 +599,19 @@ forall (A: Z) (B: Z) (C: Z) (D: Z) (s: Z) (total: Z) (xlo: Z) (xhi: Z) (pairs: Z
 |--
   “ ((s + 1 ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (s + 1 )) ”
+.
+
+Definition solver_safety_wit_26 :=
+forall (A: Z) (B: Z) (C: Z) (D: Z) (s: Z) (total: Z) (xlo: Z) (xhi: Z) (pairs: Z) (zhi: Z)  (PreH1 : (zhi < C)) (PreH2 : (1 <= A)) (PreH3 : (A <= B)) (PreH4 : (B <= C)) (PreH5 : (C <= D)) (PreH6 : (D <= 500000)) (PreH7 : ((A + B ) <= s)) (PreH8 : (s <= (B + C ))) (PreH9 : (0 <= total)) (PreH10 : (total <= ((s - (A + B ) ) * 250000000000 ))) (PreH11 : (xlo = (Z.max (A) ((s - C ))))) (PreH12 : (xhi = (Z.min (B) ((s - B ))))) (PreH13 : (xlo <= xhi)) (PreH14 : (pairs = ((xhi - xlo ) + 1 ))) (PreH15 : (1 <= pairs)) (PreH16 : (pairs <= 500000)) (PreH17 : (zhi = (Z.min (D) ((s - 1 ))))) (PreH18 : (TrianglePrefix A B C D s total )),
+  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "C" ) )) # Int64  |-> C)
+  **  ((( &( "D" ) )) # Int64  |-> D)
+  **  ((( &( "s" ) )) # Int64  |-> s)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -954,6 +1006,8 @@ Axiom proof_of_solver_safety_wit_21 : solver_safety_wit_21.
 Axiom proof_of_solver_safety_wit_22 : solver_safety_wit_22.
 Axiom proof_of_solver_safety_wit_23 : solver_safety_wit_23.
 Axiom proof_of_solver_safety_wit_24 : solver_safety_wit_24.
+Axiom proof_of_solver_safety_wit_25 : solver_safety_wit_25.
+Axiom proof_of_solver_safety_wit_26 : solver_safety_wit_26.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

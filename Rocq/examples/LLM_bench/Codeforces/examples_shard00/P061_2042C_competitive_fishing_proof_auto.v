@@ -124,6 +124,15 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_33 : solver_safety_wit_33.
 Proof. Admitted.
 
+Lemma proof_of_solver_safety_wit_34 : solver_safety_wit_34.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_35 : solver_safety_wit_35.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_36 : solver_safety_wit_36.
+Proof. Admitted.
+
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.
 Proof. Admitted.
 

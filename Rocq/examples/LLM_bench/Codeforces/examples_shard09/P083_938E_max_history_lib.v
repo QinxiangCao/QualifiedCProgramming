@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -133,12 +131,7 @@ Definition scan_run (a p : list Z) : list Z * list Z :=
 Definition scan_leaders (a p : list Z) : list Z := fst (scan_run a p).
 Definition scan_add (a p : list Z) : list Z := snd (scan_run a p).
 
-Require Import Coq.micromega.Psatz.
-Require Import Coq.ZArith.Zquot.
-Require Import Coq.ZArith.Zpow_facts.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Bool.Bool.
-Require Import Coq.ZArith.Znumtheory.
+From Stdlib Require Import Psatz Zquot Zpow_facts Lia Bool Znumtheory.
 Lemma rem_eq_mod_nonneg__power_modexp : forall a m : Z,
   0 <= a -> 0 < m -> Z.rem a m = a mod m /\ 0 <= Z.rem a m < m.
 Proof.

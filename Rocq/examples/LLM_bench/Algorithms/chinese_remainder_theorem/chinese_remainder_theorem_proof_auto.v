@@ -19,7 +19,7 @@ Proof. Admitted.
 Lemma proof_of_chinese_remainder_theorem_safety_wit_6 : chinese_remainder_theorem_safety_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_chinese_remainder_theorem_safety_wit_8 : chinese_remainder_theorem_safety_wit_8.
+Lemma proof_of_chinese_remainder_theorem_safety_wit_7 : chinese_remainder_theorem_safety_wit_7.
 Proof. Admitted.
 
 Lemma proof_of_chinese_remainder_theorem_safety_wit_9 : chinese_remainder_theorem_safety_wit_9.
@@ -28,7 +28,7 @@ Proof. Admitted.
 Lemma proof_of_chinese_remainder_theorem_safety_wit_10 : chinese_remainder_theorem_safety_wit_10.
 Proof. Admitted.
 
-Lemma proof_of_chinese_remainder_theorem_safety_wit_12 : chinese_remainder_theorem_safety_wit_12.
+Lemma proof_of_chinese_remainder_theorem_safety_wit_11 : chinese_remainder_theorem_safety_wit_11.
 Proof. Admitted.
 
 Lemma proof_of_chinese_remainder_theorem_safety_wit_13 : chinese_remainder_theorem_safety_wit_13.
@@ -43,10 +43,19 @@ Proof. Admitted.
 Lemma proof_of_chinese_remainder_theorem_safety_wit_16 : chinese_remainder_theorem_safety_wit_16.
 Proof. Admitted.
 
-Lemma proof_of_chinese_remainder_theorem_safety_wit_18 : chinese_remainder_theorem_safety_wit_18.
+Lemma proof_of_chinese_remainder_theorem_safety_wit_17 : chinese_remainder_theorem_safety_wit_17.
 Proof. Admitted.
 
 Lemma proof_of_chinese_remainder_theorem_safety_wit_19 : chinese_remainder_theorem_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_chinese_remainder_theorem_safety_wit_20 : chinese_remainder_theorem_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_chinese_remainder_theorem_safety_wit_21 : chinese_remainder_theorem_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_chinese_remainder_theorem_safety_wit_22 : chinese_remainder_theorem_safety_wit_22.
 Proof. Admitted.
 
 Lemma proof_of_chinese_remainder_theorem_partial_solve_wit_1 : chinese_remainder_theorem_partial_solve_wit_1.

@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -52,13 +50,8 @@ Definition DyadicRemainderPrefix
     total = fold_right Z.add 0
               (Zmap_range (fun i => DyadicResidue start modulus i) k).
 
-Require Import Coq.ZArith.Znumtheory.
-Require Import Coq.micromega.Lia.
-Require Import Coq.ZArith.Zquot.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.ZArith.Zpow_facts.
-Require Import Coq.Relations.Relation_Operators.
-Require Import Coq.Relations.Operators_Properties.
+From Stdlib Require Import Znumtheory Lia Zquot Psatz Zpow_facts Relation_Operators
+  Operators_Properties.
 Lemma positive_gcd_quotient_bounds__solver_setup :
   forall n m : Z, 0 < n -> 0 < m ->
     0 < Z.gcd n m /\ 1 <= m ÷ Z.gcd n m <= m.

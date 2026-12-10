@@ -128,6 +128,21 @@ Proof. Admitted.
 Lemma proof_of_build_hull_from_sorted_tail_safety_wit_17 : build_hull_from_sorted_tail_safety_wit_17.
 Proof. Admitted.
 
+Lemma proof_of_build_hull_from_sorted_tail_safety_wit_18 : build_hull_from_sorted_tail_safety_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_build_hull_from_sorted_tail_safety_wit_19 : build_hull_from_sorted_tail_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_build_hull_from_sorted_tail_safety_wit_20 : build_hull_from_sorted_tail_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_build_hull_from_sorted_tail_safety_wit_21 : build_hull_from_sorted_tail_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_build_hull_from_sorted_tail_safety_wit_22 : build_hull_from_sorted_tail_safety_wit_22.
+Proof. Admitted.
+
 Lemma proof_of_build_hull_from_sorted_tail_partial_solve_wit_1 : build_hull_from_sorted_tail_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -240,6 +255,18 @@ Lemma proof_of_partition_polar_points_safety_wit_14 : partition_polar_points_saf
 Proof. Admitted.
 
 Lemma proof_of_partition_polar_points_safety_wit_15 : partition_polar_points_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_partition_polar_points_safety_wit_16 : partition_polar_points_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_partition_polar_points_safety_wit_17 : partition_polar_points_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_partition_polar_points_safety_wit_18 : partition_polar_points_safety_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_partition_polar_points_safety_wit_19 : partition_polar_points_safety_wit_19.
 Proof. Admitted.
 
 Lemma proof_of_partition_polar_points_partial_solve_wit_1 : partition_polar_points_partial_solve_wit_1.
@@ -357,6 +384,12 @@ Lemma proof_of_graham_scan_safety_wit_20 : graham_scan_safety_wit_20.
 Proof. Admitted.
 
 Lemma proof_of_graham_scan_safety_wit_21 : graham_scan_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_graham_scan_safety_wit_22 : graham_scan_safety_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_graham_scan_safety_wit_23 : graham_scan_safety_wit_23.
 Proof. Admitted.
 
 Lemma proof_of_graham_scan_partial_solve_wit_1 : graham_scan_partial_solve_wit_1.

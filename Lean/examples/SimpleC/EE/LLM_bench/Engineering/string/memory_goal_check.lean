@@ -9,6 +9,7 @@ open SimpleC.EE.LLM_bench.Engineering.string.memory_proof_manual
 def VC_Correctness : SimpleC.EE.LLM_bench.Engineering.string.memory_goal.VC_Correct where
   proof_of_memcpy_safety_wit_1 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memcpy_safety_wit_1
   proof_of_memcpy_safety_wit_2 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memcpy_safety_wit_2
+  proof_of_memcpy_safety_wit_3 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memcpy_safety_wit_3
   proof_of_memcpy_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memcpy_partial_solve_wit_1
   proof_of_memcpy_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memcpy_partial_solve_wit_2
   proof_of_memmove_safety_wit_1 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memmove_safety_wit_1
@@ -19,6 +20,10 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Engineering.string.memory_goal.VC_Corr
   proof_of_memmove_safety_wit_6 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memmove_safety_wit_6
   proof_of_memmove_safety_wit_7 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memmove_safety_wit_7
   proof_of_memmove_safety_wit_8 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memmove_safety_wit_8
+  proof_of_memmove_safety_wit_9 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memmove_safety_wit_9
+  proof_of_memmove_safety_wit_10 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memmove_safety_wit_10
+  proof_of_memmove_safety_wit_11 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memmove_safety_wit_11
+  proof_of_memmove_safety_wit_12 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memmove_safety_wit_12
   proof_of_memmove_entail_wit_2_2 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memmove_entail_wit_2_2
   proof_of_memmove_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memmove_partial_solve_wit_1
   proof_of_memmove_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memmove_partial_solve_wit_2
@@ -30,6 +35,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Engineering.string.memory_goal.VC_Corr
   proof_of_memmove_partial_solve_wit_8 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memmove_partial_solve_wit_8
   proof_of_memset_safety_wit_1 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memset_safety_wit_1
   proof_of_memset_safety_wit_2 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memset_safety_wit_2
+  proof_of_memset_safety_wit_3 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memset_safety_wit_3
   proof_of_memset_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_auto.proof_of_memset_partial_solve_wit_1
   proof_of_memcpy_entail_wit_1 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_manual.proof_of_memcpy_entail_wit_1
   proof_of_memcpy_entail_wit_2 := SimpleC.EE.LLM_bench.Engineering.string.memory_proof_manual.proof_of_memcpy_entail_wit_2

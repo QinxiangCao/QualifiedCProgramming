@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -52,8 +51,7 @@ Definition SearchMinimum
   min_value_of_subset Z.le
     (EnumeratedCost a total least i x) (fun cost => cost) answer.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Psatz.
 Lemma total_power_nonnegative__arithmetic_safety :
   forall a,
     (forall k, 0 <= k < Zlength a -> 0 <= Znth k a 0) ->

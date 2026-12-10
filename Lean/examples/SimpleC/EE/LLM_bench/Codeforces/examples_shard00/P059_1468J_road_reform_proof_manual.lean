@@ -385,8 +385,8 @@ theorem proof_of_solver_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj; first | exact hb j hj | exact hparents j hj | omega) | (simp only[H11] <;> assumption) | (convert hc using 1 <;> omega)
   exact ⟨hp0,hp1⟩
 
-theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_safety_wit_19 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_safety_wit_19
+theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_safety_wit_25 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_safety_wit_25
   right
   intro roads n m k input sorted_roads sorted_raw order parents chosen i used sum closest e p retval parents_2 retval_2 parents_after __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39
   intro heap hh

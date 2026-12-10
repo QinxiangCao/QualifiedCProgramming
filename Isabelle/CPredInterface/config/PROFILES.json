@@ -1,0 +1,37 @@
+{
+  "interface_version": 3,
+  "profiles": {
+    "QCP32BE": {
+      "bits": 32,
+      "endian": "big",
+      "operations": "QCP32BE_Operations",
+      "laws": "QCP32BE_Rules",
+      "model": "FunAssertion.SL.model",
+      "literal_pool_module": "SimpleCSeparationLogic.naive_C_Rules32"
+    },
+    "QCP32LE": {
+      "bits": 32,
+      "endian": "little",
+      "operations": "QCP32LE_Operations",
+      "laws": "QCP32LE_Rules",
+      "model": "FunAssertion.SL.model",
+      "literal_pool_module": "SimpleCSeparationLogic.naive_C_Rules32"
+    },
+    "QCP64BE": {
+      "bits": 64,
+      "endian": "big",
+      "operations": "QCP64BE_Operations",
+      "laws": "QCP64BE_Rules",
+      "model": "FunAssertion.SL.model",
+      "literal_pool_module": "SimpleCSeparationLogic.naive_C_Rules64"
+    },
+    "QCP64LE": {
+      "bits": 64,
+      "endian": "little",
+      "operations": "QCP64LE_Operations",
+      "laws": "QCP64LE_Rules",
+      "model": "FunAssertion.SL.model",
+      "literal_pool_module": "SimpleCSeparationLogic.naive_C_Rules64"
+    }
+  }
+}

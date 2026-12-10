@@ -21,8 +21,8 @@ local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
 
 
-theorem proof_of_solver_safety_wit_33 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_33 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_33
+theorem proof_of_solver_safety_wit_36 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_36 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_36
   left
   intro n m lA lBrow lP lQ lpow2 i A Brow P Q pow2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   change (naive_C_Rules.Int64Array.full pow2 i lpow2)
@@ -47,8 +47,8 @@ theorem proof_of_solver_safety_wit_33 : SimpleC.EE.LLM_bench.Codeforces.examples
     exact pow2_bounds _ m (by omega)
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_48 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_48 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_48
+theorem proof_of_solver_safety_wit_51 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_51 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_51
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   change ((( &( "Lmax" ) )) # Int |->_)
@@ -77,8 +77,8 @@ theorem proof_of_solver_safety_wit_48 : SimpleC.EE.LLM_bench.Codeforces.examples
   rw [quot_nonnegative _ _ (by omega) (by omega)]
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_51 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_51 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_51
+theorem proof_of_solver_safety_wit_54 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_54 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_54
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   change (naive_C_Rules.Int64Array.full pow2 (n + 1) lpow2)
@@ -110,8 +110,8 @@ theorem proof_of_solver_safety_wit_51 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hr0 := rem_signed_bounds (1) m (by omega)
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_52 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_52 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_52
+theorem proof_of_solver_safety_wit_55 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_55 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_55
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   change (naive_C_Rules.Int64Array.full pow2 (n + 1) lpow2)
@@ -143,8 +143,8 @@ theorem proof_of_solver_safety_wit_52 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hr0 := rem_signed_bounds (1) m (by omega)
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_54 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_54 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_54
+theorem proof_of_solver_safety_wit_57 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_57 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_57
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   change (naive_C_Rules.Int64Array.full pow2 (n + 1) lpow2)
@@ -176,8 +176,8 @@ theorem proof_of_solver_safety_wit_54 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hr0 := rem_signed_bounds (1) m (by omega)
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_65 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_65 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_65
+theorem proof_of_solver_safety_wit_68 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_68 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_68
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47
   change (naive_C_Rules.Int64Array.full Q ((2 * n) + 4) lQ)
@@ -214,8 +214,8 @@ theorem proof_of_solver_safety_wit_65 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hr1 := rem_signed_bounds (1) m (by omega)
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_67 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_67 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_67
+theorem proof_of_solver_safety_wit_70 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_70 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_70
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
   change (naive_C_Rules.Int64Array.full Q ((2 * n) + 4) lQ)
@@ -248,8 +248,8 @@ theorem proof_of_solver_safety_wit_67 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hr0 := rem_signed_bounds (1) m (by omega)
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_69 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_69 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_69
+theorem proof_of_solver_safety_wit_72 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_72 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_72
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47
   change (naive_C_Rules.Int64Array.full A (n + 2) lA)
@@ -291,8 +291,8 @@ theorem proof_of_solver_safety_wit_69 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hsprod := safe_product (Znth j lA 0) (Z.rem ((Z.rem ((((Z.rem 1 m) + (Znth ((i - j) - (Z.quot (((i - j) + j) + 2) 2)) lpow2 (0 : Int))) - (Z.rem 1 m)) + m) m) + (Znth (((i - j) - j) - 1) lQ (0 : Int))) m) m hn0 hr0 ⟨by omega,by omega⟩
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_71 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_71 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_71
+theorem proof_of_solver_safety_wit_74 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_74 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_74
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
   change (naive_C_Rules.Int64Array.full A (n + 2) lA)
@@ -330,8 +330,8 @@ theorem proof_of_solver_safety_wit_71 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hsprod := safe_product (Znth j lA 0) (Z.rem ((Z.rem 1 m) + (Znth (((i - j) - j) - 1) lQ (0 : Int))) m) m hn0 hr0 ⟨by omega,by omega⟩
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_73 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_73 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_73
+theorem proof_of_solver_safety_wit_76 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_76 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_76
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   change (naive_C_Rules.Int64Array.full A (n + 2) lA)
@@ -369,8 +369,8 @@ theorem proof_of_solver_safety_wit_73 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hsprod := safe_product (Znth j lA 0) (Z.rem ((((Z.rem 1 m) + (Znth ((i - j) - (Z.quot (((i - j) + j) + 2) 2)) lpow2 (0 : Int))) - (Z.rem 1 m)) + m) m) m hn0 hr0 ⟨by omega,by omega⟩
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_75 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_75 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_75
+theorem proof_of_solver_safety_wit_78 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_78 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_78
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   change (naive_C_Rules.Int64Array.full A (n + 2) lA)
@@ -404,8 +404,8 @@ theorem proof_of_solver_safety_wit_75 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hsprod := safe_product (Znth j lA 0) (Z.rem 1 m) m hn0 hr0 ⟨by omega,by omega⟩
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_77 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_77 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_77
+theorem proof_of_solver_safety_wit_80 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_80 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_80
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47
   change (naive_C_Rules.Int64Array.full Brow (n + 2) ((@replace_Znth Int) (j) ((Z.rem ((Znth j lA (0 : Int)) * (Z.rem ((Z.rem ((((Z.rem 1 m) + (Znth ((i - j) - (Z.quot (((i - j) + j) + 2) 2)) lpow2 (0 : Int))) - (Z.rem 1 m)) + m) m) + (Znth (((i - j) - j) - 1) lQ (0 : Int))) m)) m)) (lBrow)))
@@ -448,8 +448,8 @@ theorem proof_of_solver_safety_wit_77 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hr3 := rem_signed_bounds (1) m (by omega)
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_79 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_79 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_79
+theorem proof_of_solver_safety_wit_82 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_82 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_82
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
   change (naive_C_Rules.Int64Array.full Brow (n + 2) ((@replace_Znth Int) (j) ((Z.rem ((Znth j lA (0 : Int)) * (Z.rem ((Z.rem 1 m) + (Znth (((i - j) - j) - 1) lQ (0 : Int))) m)) m)) (lBrow)))
@@ -488,8 +488,8 @@ theorem proof_of_solver_safety_wit_79 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hr2 := rem_signed_bounds (1) m (by omega)
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_81 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_81 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_81
+theorem proof_of_solver_safety_wit_84 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_84 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_84
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   change (naive_C_Rules.Int64Array.full Brow (n + 2) ((@replace_Znth Int) (j) ((Z.rem ((Znth j lA (0 : Int)) * (Z.rem ((((Z.rem 1 m) + (Znth ((i - j) - (Z.quot (((i - j) + j) + 2) 2)) lpow2 (0 : Int))) - (Z.rem 1 m)) + m) m)) m)) (lBrow)))
@@ -528,8 +528,8 @@ theorem proof_of_solver_safety_wit_81 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hr2 := rem_signed_bounds (1) m (by omega)
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_83 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_83 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_83
+theorem proof_of_solver_safety_wit_86 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_86 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_86
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   change (naive_C_Rules.Int64Array.full Brow (n + 2) ((@replace_Znth Int) (j) ((Z.rem ((Znth j lA (0 : Int)) * (Z.rem 1 m)) m)) (lBrow)))
@@ -564,8 +564,8 @@ theorem proof_of_solver_safety_wit_83 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hr1 := rem_signed_bounds (1) m (by omega)
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_89 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_89 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_89
+theorem proof_of_solver_safety_wit_96 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_96 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_96
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   change (naive_C_Rules.Int64Array.full pow2 (n + 1) lpow2)
@@ -592,8 +592,8 @@ theorem proof_of_solver_safety_wit_89 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hr0 := rem_signed_bounds (((Znth (i - 1) lpow2 (0 : Int)) - blocked)) m (by omega)
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_91 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_91 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_91
+theorem proof_of_solver_safety_wit_98 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_98 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_98
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   change (naive_C_Rules.Int64Array.full pow2 (n + 1) lpow2)
@@ -619,8 +619,8 @@ theorem proof_of_solver_safety_wit_91 : SimpleC.EE.LLM_bench.Codeforces.examples
     exact pow2_bounds _ m (by omega)
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_101 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_101 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_101
+theorem proof_of_solver_safety_wit_108 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_108 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_108
   left
   intro n m lA lpow2 lQ lBrow lP i q blocked run A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   change (naive_C_Rules.Int64Array.full Brow (n + 2) lBrow)
@@ -649,8 +649,8 @@ theorem proof_of_solver_safety_wit_101 : SimpleC.EE.LLM_bench.Codeforces.example
     exact brow_bounds _ _ _ _ _ (by omega)
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_103 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_103 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_103
+theorem proof_of_solver_safety_wit_110 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_110 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_110
   left
   intro n m lA lpow2 lQ lBrow lP i q blocked run A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   change (naive_C_Rules.Int64Array.full A (n + 2) lA)
@@ -679,8 +679,8 @@ theorem proof_of_solver_safety_wit_103 : SimpleC.EE.LLM_bench.Codeforces.example
     exact dpa_nth_bounds m n i (i) (by omega) (by omega)
   entailer! <;> simp only [INT_MIN,INT_MAX] <;> omega
 
-theorem proof_of_solver_safety_wit_114 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_114 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_114
+theorem proof_of_solver_safety_wit_124 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_124 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_124
   left
   intro n m lA lpow2 lQ lBrow lP i t blocked run A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
   change (naive_C_Rules.Int64Array.full P (n + 2) lP)

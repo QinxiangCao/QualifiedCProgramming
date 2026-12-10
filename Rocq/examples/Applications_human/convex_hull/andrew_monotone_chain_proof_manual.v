@@ -5,7 +5,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.convex_hull.convex_hull_lib.
 Require Import SimpleC.EE.QCP_demos_LLM.sll_merge_rel_lib.
 Local Open Scope monad.
-From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap relations.
+From AUXLib Require Import Idents relations.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
 Local Open Scope sac.
 

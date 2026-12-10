@@ -684,25 +684,25 @@ forall (PreH1 : ((j + (Znth d lights_dj (0 : Int))) < 3)) (PreH2 : ((j + (Znth d
 noncomputable def solver_safety_wit_28 : Prop :=
   forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
-forall (PreH1 : ((j + (Znth d lights_dj (0 : Int))) < (0 : Int))) (PreH2 : ((i + (Znth d lights_di (0 : Int))) < 3)) (PreH3 : ((i + (Znth d lights_di (0 : Int))) >= (0 : Int))) (PreH4 : (d < 5)) (PreH5 : (((@Zlength (List Int)) (g)) = 3)) (PreH6 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH7 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < 3)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < 3)) (PreH12 : ((0 : Int) <= d)) (PreH13 : (d <= 5)) (PreH14 : ((0 : Int) <= tog)) (PreH15 : (tog <= 500)) (PreH16 : (TogglePrefix g i j d tog)) ,
-  (intArray.full ( &( "dj" ) ) 5 lights_dj)
+forall (PreH1 : ((j + (Znth d lights_dj (0 : Int))) < 3)) (PreH2 : ((j + (Znth d lights_dj (0 : Int))) >= (0 : Int))) (PreH3 : ((i + (Znth d lights_di (0 : Int))) < 3)) (PreH4 : ((i + (Znth d lights_di (0 : Int))) >= (0 : Int))) (PreH5 : (d < 5)) (PreH6 : (((@Zlength (List Int)) (g)) = 3)) (PreH7 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH8 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < 3)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < 3)) (PreH13 : ((0 : Int) <= d)) (PreH14 : (d <= 5)) (PreH15 : ((0 : Int) <= tog)) (PreH16 : (tog <= 500)) (PreH17 : (TogglePrefix g i j d tog)) ,
+  (intArray2.full press 3 3 g)
+  ** (intArray.full ( &( "dj" ) ) 5 lights_dj)
   ** (intArray.full ( &( "di" ) ) 5 lights_di)
   ** ((( &( "press" ) )) # Ptr |-> (press))
   ** ((( &( "out" ) )) # Ptr |-> (out))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "j" ) )) # Int |-> (j))
   ** ((( &( "d" ) )) # Int |-> (d))
-  ** ((( &( "tog" ) )) # Int |-> (tog))
-  ** (intArray2.full press 3 3 g)
+  ** ((( &( "tog" ) )) # Int |-> ((tog + ((@Znth Int) ((j + (Znth d lights_dj (0 : Int)))) ((Znth (i + (Znth d lights_di (0 : Int))) g __default)) ((0 : Int))))))
   ** (intArray2.mixed_full out 3 3 (staged_output (g) (((3 * i) + j))))
 |--
-  “ ((d + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (d + 1)) ”
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_29 : Prop :=
   forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
-forall (PreH1 : ((i + (Znth d lights_di (0 : Int))) < (0 : Int))) (PreH2 : (d < 5)) (PreH3 : (((@Zlength (List Int)) (g)) = 3)) (PreH4 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH5 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < 3)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < 3)) (PreH10 : ((0 : Int) <= d)) (PreH11 : (d <= 5)) (PreH12 : ((0 : Int) <= tog)) (PreH13 : (tog <= 500)) (PreH14 : (TogglePrefix g i j d tog)) ,
+forall (PreH1 : ((j + (Znth d lights_dj (0 : Int))) < (0 : Int))) (PreH2 : ((i + (Znth d lights_di (0 : Int))) < 3)) (PreH3 : ((i + (Znth d lights_di (0 : Int))) >= (0 : Int))) (PreH4 : (d < 5)) (PreH5 : (((@Zlength (List Int)) (g)) = 3)) (PreH6 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH7 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < 3)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < 3)) (PreH12 : ((0 : Int) <= d)) (PreH13 : (d <= 5)) (PreH14 : ((0 : Int) <= tog)) (PreH15 : (tog <= 500)) (PreH16 : (TogglePrefix g i j d tog)) ,
   (intArray.full ( &( "dj" ) ) 5 lights_dj)
   ** (intArray.full ( &( "di" ) ) 5 lights_di)
   ** ((( &( "press" ) )) # Ptr |-> (press))
@@ -720,7 +720,7 @@ forall (PreH1 : ((i + (Znth d lights_di (0 : Int))) < (0 : Int))) (PreH2 : (d < 
 noncomputable def solver_safety_wit_30 : Prop :=
   forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
-forall (PreH1 : ((i + (Znth d lights_di (0 : Int))) >= 3)) (PreH2 : ((i + (Znth d lights_di (0 : Int))) >= (0 : Int))) (PreH3 : (d < 5)) (PreH4 : (((@Zlength (List Int)) (g)) = 3)) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH6 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < 3)) (PreH11 : ((0 : Int) <= d)) (PreH12 : (d <= 5)) (PreH13 : ((0 : Int) <= tog)) (PreH14 : (tog <= 500)) (PreH15 : (TogglePrefix g i j d tog)) ,
+forall (PreH1 : ((j + (Znth d lights_dj (0 : Int))) < (0 : Int))) (PreH2 : ((i + (Znth d lights_di (0 : Int))) < 3)) (PreH3 : ((i + (Znth d lights_di (0 : Int))) >= (0 : Int))) (PreH4 : (d < 5)) (PreH5 : (((@Zlength (List Int)) (g)) = 3)) (PreH6 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH7 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < 3)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < 3)) (PreH12 : ((0 : Int) <= d)) (PreH13 : (d <= 5)) (PreH14 : ((0 : Int) <= tog)) (PreH15 : (tog <= 500)) (PreH16 : (TogglePrefix g i j d tog)) ,
   (intArray.full ( &( "dj" ) ) 5 lights_dj)
   ** (intArray.full ( &( "di" ) ) 5 lights_di)
   ** ((( &( "press" ) )) # Ptr |-> (press))
@@ -732,13 +732,13 @@ forall (PreH1 : ((i + (Znth d lights_di (0 : Int))) >= 3)) (PreH2 : ((i + (Znth 
   ** (intArray2.full press 3 3 g)
   ** (intArray2.mixed_full out 3 3 (staged_output (g) (((3 * i) + j))))
 |--
-  “ ((d + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (d + 1)) ”
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_31 : Prop :=
   forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
-forall (PreH1 : ((j + (Znth d lights_dj (0 : Int))) >= 3)) (PreH2 : ((j + (Znth d lights_dj (0 : Int))) >= (0 : Int))) (PreH3 : ((i + (Znth d lights_di (0 : Int))) < 3)) (PreH4 : ((i + (Znth d lights_di (0 : Int))) >= (0 : Int))) (PreH5 : (d < 5)) (PreH6 : (((@Zlength (List Int)) (g)) = 3)) (PreH7 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH8 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < 3)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < 3)) (PreH13 : ((0 : Int) <= d)) (PreH14 : (d <= 5)) (PreH15 : ((0 : Int) <= tog)) (PreH16 : (tog <= 500)) (PreH17 : (TogglePrefix g i j d tog)) ,
+forall (PreH1 : ((i + (Znth d lights_di (0 : Int))) < (0 : Int))) (PreH2 : (d < 5)) (PreH3 : (((@Zlength (List Int)) (g)) = 3)) (PreH4 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH5 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < 3)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < 3)) (PreH10 : ((0 : Int) <= d)) (PreH11 : (d <= 5)) (PreH12 : ((0 : Int) <= tog)) (PreH13 : (tog <= 500)) (PreH14 : (TogglePrefix g i j d tog)) ,
   (intArray.full ( &( "dj" ) ) 5 lights_dj)
   ** (intArray.full ( &( "di" ) ) 5 lights_di)
   ** ((( &( "press" ) )) # Ptr |-> (press))
@@ -756,6 +756,96 @@ forall (PreH1 : ((j + (Znth d lights_dj (0 : Int))) >= 3)) (PreH2 : ((j + (Znth 
 noncomputable def solver_safety_wit_32 : Prop :=
   forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
+forall (PreH1 : ((i + (Znth d lights_di (0 : Int))) < (0 : Int))) (PreH2 : (d < 5)) (PreH3 : (((@Zlength (List Int)) (g)) = 3)) (PreH4 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH5 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < 3)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < 3)) (PreH10 : ((0 : Int) <= d)) (PreH11 : (d <= 5)) (PreH12 : ((0 : Int) <= tog)) (PreH13 : (tog <= 500)) (PreH14 : (TogglePrefix g i j d tog)) ,
+  (intArray.full ( &( "dj" ) ) 5 lights_dj)
+  ** (intArray.full ( &( "di" ) ) 5 lights_di)
+  ** ((( &( "press" ) )) # Ptr |-> (press))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "tog" ) )) # Int |-> (tog))
+  ** (intArray2.full press 3 3 g)
+  ** (intArray2.mixed_full out 3 3 (staged_output (g) (((3 * i) + j))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_33 : Prop :=
+  forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : ((i + (Znth d lights_di (0 : Int))) >= 3)) (PreH2 : ((i + (Znth d lights_di (0 : Int))) >= (0 : Int))) (PreH3 : (d < 5)) (PreH4 : (((@Zlength (List Int)) (g)) = 3)) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH6 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < 3)) (PreH11 : ((0 : Int) <= d)) (PreH12 : (d <= 5)) (PreH13 : ((0 : Int) <= tog)) (PreH14 : (tog <= 500)) (PreH15 : (TogglePrefix g i j d tog)) ,
+  (intArray.full ( &( "dj" ) ) 5 lights_dj)
+  ** (intArray.full ( &( "di" ) ) 5 lights_di)
+  ** ((( &( "press" ) )) # Ptr |-> (press))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "tog" ) )) # Int |-> (tog))
+  ** (intArray2.full press 3 3 g)
+  ** (intArray2.mixed_full out 3 3 (staged_output (g) (((3 * i) + j))))
+|--
+  “ ((d + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (d + 1)) ”
+
+noncomputable def solver_safety_wit_34 : Prop :=
+  forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : ((i + (Znth d lights_di (0 : Int))) >= 3)) (PreH2 : ((i + (Znth d lights_di (0 : Int))) >= (0 : Int))) (PreH3 : (d < 5)) (PreH4 : (((@Zlength (List Int)) (g)) = 3)) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH6 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < 3)) (PreH11 : ((0 : Int) <= d)) (PreH12 : (d <= 5)) (PreH13 : ((0 : Int) <= tog)) (PreH14 : (tog <= 500)) (PreH15 : (TogglePrefix g i j d tog)) ,
+  (intArray.full ( &( "dj" ) ) 5 lights_dj)
+  ** (intArray.full ( &( "di" ) ) 5 lights_di)
+  ** ((( &( "press" ) )) # Ptr |-> (press))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "tog" ) )) # Int |-> (tog))
+  ** (intArray2.full press 3 3 g)
+  ** (intArray2.mixed_full out 3 3 (staged_output (g) (((3 * i) + j))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_35 : Prop :=
+  forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : ((j + (Znth d lights_dj (0 : Int))) >= 3)) (PreH2 : ((j + (Znth d lights_dj (0 : Int))) >= (0 : Int))) (PreH3 : ((i + (Znth d lights_di (0 : Int))) < 3)) (PreH4 : ((i + (Znth d lights_di (0 : Int))) >= (0 : Int))) (PreH5 : (d < 5)) (PreH6 : (((@Zlength (List Int)) (g)) = 3)) (PreH7 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH8 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < 3)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < 3)) (PreH13 : ((0 : Int) <= d)) (PreH14 : (d <= 5)) (PreH15 : ((0 : Int) <= tog)) (PreH16 : (tog <= 500)) (PreH17 : (TogglePrefix g i j d tog)) ,
+  (intArray.full ( &( "dj" ) ) 5 lights_dj)
+  ** (intArray.full ( &( "di" ) ) 5 lights_di)
+  ** ((( &( "press" ) )) # Ptr |-> (press))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "tog" ) )) # Int |-> (tog))
+  ** (intArray2.full press 3 3 g)
+  ** (intArray2.mixed_full out 3 3 (staged_output (g) (((3 * i) + j))))
+|--
+  “ ((d + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (d + 1)) ”
+
+noncomputable def solver_safety_wit_36 : Prop :=
+  forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : ((j + (Znth d lights_dj (0 : Int))) >= 3)) (PreH2 : ((j + (Znth d lights_dj (0 : Int))) >= (0 : Int))) (PreH3 : ((i + (Znth d lights_di (0 : Int))) < 3)) (PreH4 : ((i + (Znth d lights_di (0 : Int))) >= (0 : Int))) (PreH5 : (d < 5)) (PreH6 : (((@Zlength (List Int)) (g)) = 3)) (PreH7 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH8 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < 3)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < 3)) (PreH13 : ((0 : Int) <= d)) (PreH14 : (d <= 5)) (PreH15 : ((0 : Int) <= tog)) (PreH16 : (tog <= 500)) (PreH17 : (TogglePrefix g i j d tog)) ,
+  (intArray.full ( &( "dj" ) ) 5 lights_dj)
+  ** (intArray.full ( &( "di" ) ) 5 lights_di)
+  ** ((( &( "press" ) )) # Ptr |-> (press))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "tog" ) )) # Int |-> (tog))
+  ** (intArray2.full press 3 3 g)
+  ** (intArray2.mixed_full out 3 3 (staged_output (g) (((3 * i) + j))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_37 : Prop :=
+  forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
+forall (__default : (List Int)),
 forall (PreH1 : (d >= 5)) (PreH2 : (((@Zlength (List Int)) (g)) = 3)) (PreH3 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH4 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < 3)) (PreH9 : ((0 : Int) <= d)) (PreH10 : (d <= 5)) (PreH11 : ((0 : Int) <= tog)) (PreH12 : (tog <= 500)) (PreH13 : (TogglePrefix g i j d tog)) ,
   ((( &( "press" ) )) # Ptr |-> (press))
   ** ((( &( "out" ) )) # Ptr |-> (out))
@@ -770,7 +860,7 @@ forall (PreH1 : (d >= 5)) (PreH2 : (((@Zlength (List Int)) (g)) = 3)) (PreH3 : f
   “ ((tog ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_33 : Prop :=
+noncomputable def solver_safety_wit_38 : Prop :=
   forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (d >= 5)) (PreH2 : (((@Zlength (List Int)) (g)) = 3)) (PreH3 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH4 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < 3)) (PreH9 : ((0 : Int) <= d)) (PreH10 : (d <= 5)) (PreH11 : ((0 : Int) <= tog)) (PreH12 : (tog <= 500)) (PreH13 : (TogglePrefix g i j d tog)) ,
@@ -787,7 +877,7 @@ forall (PreH1 : (d >= 5)) (PreH2 : (((@Zlength (List Int)) (g)) = 3)) (PreH3 : f
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_34 : Prop :=
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (d >= 5)) (PreH2 : (((@Zlength (List Int)) (g)) = 3)) (PreH3 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH4 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < 3)) (PreH9 : ((0 : Int) <= d)) (PreH10 : (d <= 5)) (PreH11 : ((0 : Int) <= tog)) (PreH12 : (tog <= 500)) (PreH13 : (TogglePrefix g i j d tog)) ,
@@ -804,7 +894,7 @@ forall (PreH1 : (d >= 5)) (PreH2 : (((@Zlength (List Int)) (g)) = 3)) (PreH3 : f
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_35 : Prop :=
+noncomputable def solver_safety_wit_40 : Prop :=
   forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (j >= 3)) (PreH2 : (((@Zlength (List Int)) (g)) = 3)) (PreH3 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH4 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= 3)) ,
@@ -819,7 +909,22 @@ forall (PreH1 : (j >= 3)) (PreH2 : (((@Zlength (List Int)) (g)) = 3)) (PreH3 : f
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_36 : Prop :=
+noncomputable def solver_safety_wit_41 : Prop :=
+  forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (j >= 3)) (PreH2 : (((@Zlength (List Int)) (g)) = 3)) (PreH3 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH4 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= 3)) ,
+  ((( &( "press" ) )) # Ptr |-> (press))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full ( &( "di" ) ) 5 lights_di)
+  ** (intArray.full ( &( "dj" ) ) 5 lights_dj)
+  ** (intArray2.full press 3 3 g)
+  ** (intArray2.mixed_full out 3 3 (staged_output (g) (((3 * i) + j))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_42 : Prop :=
   forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (List (Option Int))),
@@ -836,7 +941,24 @@ forall (PreH1 : ((Z.rem tog 2) ≠ (0 : Int))) (PreH2 : (d >= 5)) (PreH3 : (((@Z
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_43 : Prop :=
+  forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
+forall (__default : (List Int)),
+forall (__default_2 : (List (Option Int))),
+forall (PreH1 : ((Z.rem tog 2) ≠ (0 : Int))) (PreH2 : (d >= 5)) (PreH3 : (((@Zlength (List Int)) (g)) = 3)) (PreH4 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH5 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < 3)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < 3)) (PreH10 : ((0 : Int) <= d)) (PreH11 : (d <= 5)) (PreH12 : ((0 : Int) <= tog)) (PreH13 : (tog <= 500)) (PreH14 : (TogglePrefix g i j d tog)) ,
+  (intArray2.mixed_full out 3 3 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (j) (((@Option.some Int) ((0 : Int)))) ((Znth i (staged_output (g) (((3 * i) + j))) __default_2)))) ((staged_output (g) (((3 * i) + j))))))
+  ** ((( &( "press" ) )) # Ptr |-> (press))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full ( &( "di" ) ) 5 lights_di)
+  ** (intArray.full ( &( "dj" ) ) 5 lights_dj)
+  ** (intArray2.full press 3 3 g)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_44 : Prop :=
   forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (List (Option Int))),
@@ -852,6 +974,23 @@ forall (PreH1 : ((Z.rem tog 2) = (0 : Int))) (PreH2 : (d >= 5)) (PreH3 : (((@Zle
 |--
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
+
+noncomputable def solver_safety_wit_45 : Prop :=
+  forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
+forall (__default : (List Int)),
+forall (__default_2 : (List (Option Int))),
+forall (PreH1 : ((Z.rem tog 2) = (0 : Int))) (PreH2 : (d >= 5)) (PreH3 : (((@Zlength (List Int)) (g)) = 3)) (PreH4 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < 3)) -> (((@Zlength Int) ((Znth r g __default))) = 3))) (PreH5 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < 3)) ∧ ((0 : Int) <= c)) ∧ (c < 3)) -> (((0 : Int) <= (Znth c (Znth r g __default) (0 : Int))) ∧ ((Znth c (Znth r g __default) (0 : Int)) <= 100)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < 3)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < 3)) (PreH10 : ((0 : Int) <= d)) (PreH11 : (d <= 5)) (PreH12 : ((0 : Int) <= tog)) (PreH13 : (tog <= 500)) (PreH14 : (TogglePrefix g i j d tog)) ,
+  (intArray2.mixed_full out 3 3 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (j) (((@Option.some Int) (1))) ((Znth i (staged_output (g) (((3 * i) + j))) __default_2)))) ((staged_output (g) (((3 * i) + j))))))
+  ** ((( &( "press" ) )) # Ptr |-> (press))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full ( &( "di" ) ) 5 lights_di)
+  ** (intArray.full ( &( "dj" ) ) 5 lights_dj)
+  ** (intArray2.full press 3 3 g)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -1598,6 +1737,14 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_35 : solver_safety_wit_35
   proof_of_solver_safety_wit_36 : solver_safety_wit_36
   proof_of_solver_safety_wit_37 : solver_safety_wit_37
+  proof_of_solver_safety_wit_38 : solver_safety_wit_38
+  proof_of_solver_safety_wit_39 : solver_safety_wit_39
+  proof_of_solver_safety_wit_40 : solver_safety_wit_40
+  proof_of_solver_safety_wit_41 : solver_safety_wit_41
+  proof_of_solver_safety_wit_42 : solver_safety_wit_42
+  proof_of_solver_safety_wit_43 : solver_safety_wit_43
+  proof_of_solver_safety_wit_44 : solver_safety_wit_44
+  proof_of_solver_safety_wit_45 : solver_safety_wit_45
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

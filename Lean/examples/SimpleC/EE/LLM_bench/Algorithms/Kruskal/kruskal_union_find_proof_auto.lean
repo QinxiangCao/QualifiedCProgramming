@@ -34,6 +34,15 @@ theorem proof_of_partitionByWeight_safety_wit_2 : SimpleC.EE.LLM_bench.Algorithm
 theorem proof_of_partitionByWeight_safety_wit_3 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.partitionByWeight_safety_wit_3 := by
   sorry
 
+theorem proof_of_partitionByWeight_safety_wit_4 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.partitionByWeight_safety_wit_4 := by
+  sorry
+
+theorem proof_of_partitionByWeight_safety_wit_5 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.partitionByWeight_safety_wit_5 := by
+  sorry
+
+theorem proof_of_partitionByWeight_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.partitionByWeight_safety_wit_6 := by
+  sorry
+
 theorem proof_of_partitionByWeight_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.partitionByWeight_partial_solve_wit_1 := by
   sorry
 
@@ -116,6 +125,12 @@ theorem proof_of_kruskal_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.Kruskal
   sorry
 
 theorem proof_of_kruskal_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_safety_wit_12 := by
+  sorry
+
+theorem proof_of_kruskal_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_safety_wit_13 := by
+  sorry
+
+theorem proof_of_kruskal_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_safety_wit_14 := by
   sorry
 
 theorem proof_of_kruskal_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_partial_solve_wit_1 := by

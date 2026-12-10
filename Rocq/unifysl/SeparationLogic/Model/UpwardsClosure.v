@@ -1,4 +1,4 @@
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import Classical_Prop.
 Require Import Logic.lib.Coqlib.
 Require Import Logic.GeneralLogic.KripkeModel.
 Require Import Logic.SeparationLogic.Model.SeparationAlgebra.

@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -32,10 +30,7 @@ Definition BasketballGreedyPrefix
   used = fold_right Z.add 0
     (map (TeamNeed D) (sublist 0 done sorted)).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Logic.ClassicalChoice.
-Require Import Coq.Sorting.Mergesort.
-Require Import Coq.Structures.Orders.
+From Stdlib Require Import Lia ClassicalChoice Mergesort Orders.
 Lemma permutation_preserves_zindexed_bounds__greedy_initialization :
   forall (xs ys : list Z) (lo hi : Z),
     Permutation xs ys ->

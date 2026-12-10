@@ -27,6 +27,89 @@ SCOPES = {
     "test-code-verify": "QCP_examples/test_code_verify/",
 }
 
+# Explicitly reviewed public fields whose complete proofs remain in manual.
+# This is separate from Rocq's helper names: Lean modules have independent owners.
+PREFER_MANUAL_FIELDS: dict[str, dict[str, str]] = {
+    "QCP_examples/LLM_bench/Engineering/string/memchr.c": {
+        "proof_of_memchr_entail_wit_2": "proof_of_memchr_entail_wit_2",
+    },
+    "QCP_examples/LLM_bench/Engineering/string/search.c": {
+        "proof_of_memchr_entail_wit_2": "proof_of_memchr_entail_wit_2",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard00/P010_48A_rock_paper_scissors.c": {
+        "proof_of_solver_entail_wit_2_1": "proof_of_solver_entail_wit_2_1",
+        "proof_of_solver_entail_wit_2_2": "proof_of_solver_entail_wit_2_2",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard09/P005_707A_brains_photos.c": {
+        "proof_of_solver_entail_wit_2": "proof_of_solver_entail_wit_2",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard09/P002_1382A_common_subsequence.c": {
+        "proof_of_solver_entail_wit_5": "proof_of_solver_entail_wit_5",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard09/P004_2008B_square_or_not.c": {
+        "proof_of_solver_entail_wit_1": "proof_of_solver_entail_wit_1",
+        "proof_of_solver_entail_wit_7_5": "proof_of_solver_entail_wit_7_5",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard09/P018_1382B_sequential_nim.c": {
+        "proof_of_solver_entail_wit_2": "proof_of_solver_entail_wit_2",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard00/P063_1977C_nikita_and_lcm.c": {
+        "proof_of_solver_entail_wit_1": "proof_of_solver_entail_wit_1",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard09/P053_1594D_the_number_of_imposters.c": {
+        "proof_of_solver_entail_wit_14_3": "proof_of_solver_entail_wit_14_3",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard00/P025_1207B_square_filling.c": {
+        "proof_of_solver_entail_wit_2": "proof_of_solver_entail_wit_2",
+        "proof_of_solver_entail_wit_8": "proof_of_solver_entail_wit_8",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard09/P066_1288D_minimax_problem.c": {
+        "proof_of_feasible_entail_wit_8": "proof_of_feasible_entail_wit_8",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard09/P083_938E_max_history.c": {
+        "proof_of_solver_entail_wit_6": "proof_of_solver_entail_wit_6",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard09/P020_433A_kitahara_harukis_gift.c": {
+        "proof_of_solver_entail_wit_7": "proof_of_solver_entail_wit_7",
+        "proof_of_solver_entail_wit_11": "proof_of_solver_entail_wit_11",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard00/P047_1523C_compression_and_expansion.c": {
+        "proof_of_solver_entail_wit_7": "proof_of_solver_entail_wit_7",
+    },
+    "QCP_examples/LLM_bench/Algorithms/choosing_inns/choosing_inns.c": {
+        "proof_of_initCounts_return_wit_1": "proof_of_initCounts_return_wit_1",
+    },
+    "QCP_examples/LLM_bench/Algorithms/concatenating_numbers/concatenating_numbers.c": {
+        "proof_of_quicksort_numbers_entail_wit_10": "proof_of_quicksort_numbers_entail_wit_10",
+    },
+    "QCP_examples/LLM_bench/Algorithms/energy_necklace/energy_necklace.c": {
+        "proof_of_energyNecklace_entail_wit_13": "proof_of_energyNecklace_entail_wit_13",
+        "proof_of_energyNecklace_entail_wit_21": "proof_of_energyNecklace_entail_wit_21",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard00/P030_1113B_sasha_and_magnetic_machines.c": {
+        "proof_of_solver_entail_wit_4": "proof_of_solver_entail_wit_4",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard09/P037_1266C_diverse_matrix.c": {
+        "proof_of_solver_entail_wit_2": "proof_of_solver_entail_wit_2",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard09/P044_837C_two_seals.c": {
+        "proof_of_solver_entail_wit_2": "proof_of_solver_entail_wit_2",
+        "proof_of_solver_entail_wit_3": "proof_of_solver_entail_wit_3",
+        "proof_of_solver_entail_wit_4": "proof_of_solver_entail_wit_4",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard09/P047_1582D_vupsen_pupsen_and_0.c": {
+        "proof_of_solver_entail_wit_4_1": "proof_of_solver_entail_wit_4_1",
+        "proof_of_solver_entail_wit_4_2": "proof_of_solver_entail_wit_4_2",
+    },
+    "QCP_examples/LLM_bench/Codeforces/examples_shard09/P096_1436F_sum_over_subsets.c": {
+        "proof_of_solver_entail_wit_5": "proof_of_solver_entail_wit_5",
+    },
+    "QCP_examples/QCP_demos_tutorial/given_mark.c": {
+        "proof_of_given_of_marked_call_entail_wit_2": "proof_of_given_of_marked_call_entail_wit_2",
+        "proof_of_given_of_marked_call_return_wit_1": "proof_of_given_of_marked_call_return_wit_1",
+    },
+}
+
 
 @dataclass(frozen=True)
 class Input:
@@ -38,6 +121,18 @@ class Input:
     @property
     def generated_stem(self):
         return self.stem + ("_strategy" if self.tool == "StrategyCheck" else "")
+
+
+# These existing compatibility goals are deliberately excluded from C generation.
+# Their checker may be refreshed without adding them to the generation manifest.
+MANUAL_CHECKER_INPUTS = {
+    "QCP_examples/LLM_bench/Codeforces/examples_shard00/P025_1207B_square_filling.c": Input(
+        "symexec",
+        "QCP_examples/LLM_bench/Codeforces/examples_shard00/P025_1207B_square_filling.c",
+        "SimpleC/EE/LLM_bench/Codeforces/examples_shard00",
+        "P025_1207B_square_filling",
+    ),
+}
 
 
 def read_manifest(path=MANIFEST):
@@ -157,10 +252,85 @@ def publish_file(source, target):
             pending.unlink(missing_ok=True)
 
 
+def manual_proof_sources(item, manual):
+    """Read the root manual and its imported, case-local proof parts only."""
+    directory = manual.parent
+    prefix = item.output.replace("/", ".") + "."
+    stem = item.generated_stem
+    pending, visited, contents = [manual], set(), []
+    while pending:
+        path = pending.pop()
+        if path in visited:
+            continue
+        visited.add(path)
+        text = path.read_text(encoding="utf-8")
+        contents.append(text)
+        for line in text.splitlines():
+            if not line.startswith("import "):
+                continue
+            for module in line[7:].split("--", 1)[0].split():
+                if not module.startswith(prefix):
+                    continue
+                name = module[len(prefix):]
+                if (name == stem + "_proof_manual" or
+                    name.startswith(stem + "_proof_manual_") or
+                    name.startswith(stem + "_manual_")) and "." not in name:
+                    pending.append(directory / (name + ".lean"))
+    return "\n".join(contents)
+
+
+def apply_manual_field_policy(item, candidate):
+    """Keep checked manual proofs attached to the full generated public interface."""
+    selected = PREFER_MANUAL_FIELDS.get(item.source, {})
+    if not selected:
+        return
+    stem = item.generated_stem
+    namespace = item.output.replace("/", ".")
+    checker = candidate / (stem + "_goal_check.lean")
+    goal = candidate / (stem + "_goal.lean")
+    manual = ROOT / "Lean/examples" / item.output / (stem + "_proof_manual.lean")
+    if not manual.is_file():
+        raise RuntimeError(f"Missing reviewed manual module: {manual}")
+    manual_text = manual_proof_sources(item, manual)
+    required = set(re.findall(r"^\s+(proof_of_\w+)\s*:", goal.read_text(encoding="utf-8"), re.M))
+    text = checker.read_text(encoding="utf-8")
+    auto_module = namespace + "." + stem + "_proof_auto"
+    manual_module = namespace + "." + stem + "_proof_manual"
+    for field, helper in selected.items():
+        if field not in required:
+            raise RuntimeError(f"Manual preference is not a required field: {field}")
+        if not re.search(r"^(?:theorem|lemma)\s+" + re.escape(helper) + r"\s*:", manual_text, re.M):
+            raise RuntimeError(f"Missing public manual proof: {manual_module}.{helper}")
+        pattern = re.compile(r"^(\s+" + re.escape(field) + r"\s*:=\s*)(?:" +
+                             re.escape(auto_module + "." + field) + "|" +
+                             re.escape(manual_module + "." + helper) + "|" +
+                             re.escape(field) + r")[ \t]*$", re.M)
+        text, count = pattern.subn(lambda m: m[1] + manual_module + "." + helper, text)
+        if count != 1:
+            raise RuntimeError(f"Expected one generated assignment for manual field {field}, got {count}")
+    checker.write_text(text, encoding="utf-8")
+
+
+def refresh_manual_checker(source):
+    """Refresh only an explicitly listed, excluded compatibility checker."""
+    item = MANUAL_CHECKER_INPUTS[source]
+    directory = ROOT / "Lean/examples" / item.output
+    with tempfile.TemporaryDirectory(prefix="lean-checker-") as temporary:
+        candidate = Path(temporary)
+        for suffix in ("_goal.lean", "_goal_check.lean"):
+            name = item.generated_stem + suffix
+            (candidate / name).write_bytes((directory / name).read_bytes())
+        apply_manual_field_policy(item, candidate)
+        name = item.generated_stem + "_goal_check.lean"
+        publish_file(candidate / name, directory / name)
+    return directory / name
+
+
 def publish(item, candidate):
     for suffix in ("_goal.lean", "_goal_check.lean"):
         if not (candidate / (item.generated_stem + suffix)).is_file():
             raise RuntimeError(f"Missing generated output: {item.generated_stem}{suffix}")
+    apply_manual_field_policy(item, candidate)
     destination = ROOT / "Lean/examples" / item.output
     destination.mkdir(parents=True, exist_ok=True)
     published, preserved = [], []

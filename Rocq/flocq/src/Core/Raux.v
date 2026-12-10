@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Missing definitions/lemmas *)
 
-From Coq Require Import Psatz Reals ZArith.
+From Stdlib Require Import Psatz Reals ZArith.
 
 Require Import Zaux.
 

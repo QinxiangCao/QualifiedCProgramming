@@ -3,6 +3,34 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P021_2030C_a_true_battle_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i8; i32], i32)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+HoareFun ([ * i8; i32], i32)%ctype
+  (fun '((_ as s), (_ as n)) =>
+  (“ (n = ((@Zlength Z) (values))) ”
+  &&  “ (2 <= ((@Zlength Z) (values))) ”
+  &&  “ (((@Zlength Z) (values)) <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> (((Znth i values 0) = 48) \/ ((Znth i values 0) = 49))) ”
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (values) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg s (n + 1 ) 200005 )))
+  (fun '((_ as s), (_ as n)) retval =>
+  (“ (Spec values retval ) ”
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (values) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg s (n + 1 ) 200005 )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -202,6 +230,18 @@ forall (values: (@list Z)) (s: Z) (n: Z) (i: Z)  (PreH1 : ((Znth i ((@app Z) (va
 .
 
 Definition solver_safety_wit_18 :=
+forall (values: (@list Z)) (s: Z) (n: Z) (i: Z)  (PreH1 : ((Znth i ((@app Z) (values) (((@cons Z) (0) ((@nil Z))))) 0) <> 49)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> (((Znth k values 0) = 48) \/ ((Znth k values 0) = 49)))) (PreH7 : ((Znth 0 values 0) <> 49)) (PreH8 : ((Znth (((@Zlength Z) (values)) - 1 ) values 0) <> 49)) (PreH9 : (0 <= i)) (PreH10 : (i <= (n - 1 ))) (PreH11 : (NoAdjacentOnesBefore values i )),
+  (CharArray.full s (n + 1 ) ((@app Z) (values) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (CharArray.undef_seg s (n + 1 ) 200005 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_19 :=
 forall (values: (@list Z)) (s: Z) (n: Z) (i: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (values) (((@cons Z) (0) ((@nil Z))))) 0) <> 49)) (PreH2 : ((Znth i ((@app Z) (values) (((@cons Z) (0) ((@nil Z))))) 0) = 49)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> (((Znth k values 0) = 48) \/ ((Znth k values 0) = 49)))) (PreH8 : ((Znth 0 values 0) <> 49)) (PreH9 : ((Znth (((@Zlength Z) (values)) - 1 ) values 0) <> 49)) (PreH10 : (0 <= i)) (PreH11 : (i <= (n - 1 ))) (PreH12 : (NoAdjacentOnesBefore values i )),
   (CharArray.full s (n + 1 ) ((@app Z) (values) (((@cons Z) (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -211,6 +251,18 @@ forall (values: (@list Z)) (s: Z) (n: Z) (i: Z)  (PreH1 : ((Znth (i + 1 ) ((@app
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_20 :=
+forall (values: (@list Z)) (s: Z) (n: Z) (i: Z)  (PreH1 : ((Znth (i + 1 ) ((@app Z) (values) (((@cons Z) (0) ((@nil Z))))) 0) <> 49)) (PreH2 : ((Znth i ((@app Z) (values) (((@cons Z) (0) ((@nil Z))))) 0) = 49)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> (((Znth k values 0) = 48) \/ ((Znth k values 0) = 49)))) (PreH8 : ((Znth 0 values 0) <> 49)) (PreH9 : ((Znth (((@Zlength Z) (values)) - 1 ) values 0) <> 49)) (PreH10 : (0 <= i)) (PreH11 : (i <= (n - 1 ))) (PreH12 : (NoAdjacentOnesBefore values i )),
+  (CharArray.full s (n + 1 ) ((@app Z) (values) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (CharArray.undef_seg s (n + 1 ) 200005 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -501,6 +553,8 @@ Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
 Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
 Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
 Axiom proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Axiom proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

@@ -154,6 +154,21 @@ Proof. Admitted.
 Lemma proof_of_quicksort_numbers_safety_wit_52 : quicksort_numbers_safety_wit_52.
 Proof. Admitted.
 
+Lemma proof_of_quicksort_numbers_safety_wit_53 : quicksort_numbers_safety_wit_53.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_numbers_safety_wit_54 : quicksort_numbers_safety_wit_54.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_numbers_safety_wit_55 : quicksort_numbers_safety_wit_55.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_numbers_safety_wit_56 : quicksort_numbers_safety_wit_56.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_numbers_safety_wit_57 : quicksort_numbers_safety_wit_57.
+Proof. Admitted.
+
 Lemma proof_of_quicksort_numbers_entail_wit_10 : quicksort_numbers_entail_wit_10.
 Proof. Admitted.
 
@@ -266,6 +281,15 @@ Lemma proof_of_concatenating_numbers_safety_wit_12 : concatenating_numbers_safet
 Proof. Admitted.
 
 Lemma proof_of_concatenating_numbers_safety_wit_13 : concatenating_numbers_safety_wit_13.
+Proof. Admitted.
+
+Lemma proof_of_concatenating_numbers_safety_wit_14 : concatenating_numbers_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_concatenating_numbers_safety_wit_15 : concatenating_numbers_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_concatenating_numbers_safety_wit_16 : concatenating_numbers_safety_wit_16.
 Proof. Admitted.
 
 Lemma proof_of_concatenating_numbers_partial_solve_wit_1 : concatenating_numbers_partial_solve_wit_1.

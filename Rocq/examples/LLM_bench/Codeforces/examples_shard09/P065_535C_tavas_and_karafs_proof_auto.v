@@ -103,6 +103,9 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_2 : solver_safety_wit_2.
 Proof. Admitted.
 
+Lemma proof_of_solver_safety_wit_3 : solver_safety_wit_3.
+Proof. Admitted.
+
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Proof. Admitted.
 

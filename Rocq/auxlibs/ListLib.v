@@ -1,11 +1,6 @@
-Require Import Coq.Init.Datatypes.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith Bool List.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import Psatz Permutation.
 Require Export ListLib.Base.Inductive.
 Require Export ListLib.Base.Positional.
 Require Export ListLib.General.Length.

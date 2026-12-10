@@ -3,6 +3,35 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P034_303A_lucky_permutation_triple_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32;  * i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32;  * i32], i32)%ctype
+  (fun '((_ as n), (_ as out)) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  (IntArray.undef_full out (3 * n ) )))
+  (fun '((_ as n), (_ as out)) retval =>
+(orp
+  (“ (retval = 0) ”
+  &&  “ (Spec n (@None (((@list Z) * (@list Z)) * (@list Z))) ) ”
+  &&  (IntArray.undef_full out (3 * n ) ))
+  (EX (a: (@list Z))  (b: (@list Z))  (c: (@list Z)) ,
+  “ (retval = 1) ”
+  &&  “ (Spec n ((@Some (((@list Z) * (@list Z)) * (@list Z))) (((@pair ((@list Z) * (@list Z)) (@list Z)) (((@pair (@list Z) (@list Z)) (a) (b))) (c)))) ) ”
+  &&  (IntArray.full out (3 * n ) ((@app Z) (a) (((@app Z) (b) (c)))) ))))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -59,6 +88,18 @@ forall (n: Z) (out: Z) (a: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n
 .
 
 Definition solver_safety_wit_6 :=
+forall (n: Z) (out: Z) (a: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange i a )),
+  (IntArray.seg out 0 (i + 1 ) ((@app Z) (a) (((@cons Z) (i) ((@nil Z))))) )
+  **  (IntArray.undef_seg out (i + 1 ) (3 * n ) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_7 :=
 forall (n: Z) (out: Z) (a: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange i a )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -70,7 +111,7 @@ forall (n: Z) (out: Z) (a: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_8 :=
 forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange i b )),
   (IntArray.seg out n ((n + i ) + 1 ) ((@app Z) (b) (((@cons Z) (i) ((@nil Z))))) )
   **  (IntArray.undef_seg out ((n + i ) + 1 ) (3 * n ) )
@@ -83,7 +124,20 @@ forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (i: Z)  (PreH1 : (i < n)) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
+forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange i b )),
+  (IntArray.seg out n ((n + i ) + 1 ) ((@app Z) (b) (((@cons Z) (i) ((@nil Z))))) )
+  **  (IntArray.undef_seg out ((n + i ) + 1 ) (3 * n ) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.seg out 0 n a )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
 forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange i b )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -96,7 +150,7 @@ forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (i: Z)  (PreH1 : (i < n)) (
   &&  “ ((INT_MIN) <= (n + i )) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_11 :=
 forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange i b )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -109,7 +163,7 @@ forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (i: Z)  (PreH1 : (i >= n)) 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_12 :=
 forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange n b )) (PreH9 : (TwiceModRange n i c )),
   (IntArray.seg out (2 * n ) (((2 * n ) + i ) + 1 ) ((@app Z) (c) (((@cons Z) (((2 * i ) % ( n ) )) ((@nil Z))))) )
   **  (IntArray.undef_seg out (((2 * n ) + i ) + 1 ) (3 * n ) )
@@ -123,7 +177,21 @@ forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (Pre
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_13 :=
+forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange n b )) (PreH9 : (TwiceModRange n i c )),
+  (IntArray.seg out (2 * n ) (((2 * n ) + i ) + 1 ) ((@app Z) (c) (((@cons Z) (((2 * i ) % ( n ) )) ((@nil Z))))) )
+  **  (IntArray.undef_seg out (((2 * n ) + i ) + 1 ) (3 * n ) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.seg out 0 n a )
+  **  (IntArray.seg out n (2 * n ) b )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_14 :=
 forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange n b )) (PreH9 : (TwiceModRange n i c )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -137,7 +205,7 @@ forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (Pre
   &&  “ ((INT_MIN) <= ((2 * n ) + i )) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_15 :=
 forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange n b )) (PreH9 : (TwiceModRange n i c )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -149,48 +217,6 @@ forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (Pre
 |--
   “ ((2 * n ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (2 * n )) ”
-.
-
-Definition solver_safety_wit_13 :=
-forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange n b )) (PreH9 : (TwiceModRange n i c )),
-  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.seg out 0 n a )
-  **  (IntArray.seg out n (2 * n ) b )
-  **  (IntArray.seg out (2 * n ) ((2 * n ) + i ) c )
-  **  (IntArray.undef_seg out ((2 * n ) + i ) (3 * n ) )
-|--
-  “ (2 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 2) ”
-.
-
-Definition solver_safety_wit_14 :=
-forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange n b )) (PreH9 : (TwiceModRange n i c )),
-  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.seg out 0 n a )
-  **  (IntArray.seg out n (2 * n ) b )
-  **  (IntArray.seg out (2 * n ) ((2 * n ) + i ) c )
-  **  (IntArray.undef_seg out ((2 * n ) + i ) (3 * n ) )
-|--
-  “ (((2 * i ) <> (INT_MIN)) \/ (n <> (-1))) ”
-  &&  “ (n <> 0) ”
-.
-
-Definition solver_safety_wit_15 :=
-forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange n b )) (PreH9 : (TwiceModRange n i c )),
-  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.seg out 0 n a )
-  **  (IntArray.seg out n (2 * n ) b )
-  **  (IntArray.seg out (2 * n ) ((2 * n ) + i ) c )
-  **  (IntArray.undef_seg out ((2 * n ) + i ) (3 * n ) )
-|--
-  “ ((2 * i ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (2 * i )) ”
 .
 
 Definition solver_safety_wit_16 :=
@@ -208,6 +234,48 @@ forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (Pre
 .
 
 Definition solver_safety_wit_17 :=
+forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange n b )) (PreH9 : (TwiceModRange n i c )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.seg out 0 n a )
+  **  (IntArray.seg out n (2 * n ) b )
+  **  (IntArray.seg out (2 * n ) ((2 * n ) + i ) c )
+  **  (IntArray.undef_seg out ((2 * n ) + i ) (3 * n ) )
+|--
+  “ (((2 * i ) <> (INT_MIN)) \/ (n <> (-1))) ”
+  &&  “ (n <> 0) ”
+.
+
+Definition solver_safety_wit_18 :=
+forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange n b )) (PreH9 : (TwiceModRange n i c )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.seg out 0 n a )
+  **  (IntArray.seg out n (2 * n ) b )
+  **  (IntArray.seg out (2 * n ) ((2 * n ) + i ) c )
+  **  (IntArray.undef_seg out ((2 * n ) + i ) (3 * n ) )
+|--
+  “ ((2 * i ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (2 * i )) ”
+.
+
+Definition solver_safety_wit_19 :=
+forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange n b )) (PreH9 : (TwiceModRange n i c )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.seg out 0 n a )
+  **  (IntArray.seg out n (2 * n ) b )
+  **  (IntArray.seg out (2 * n ) ((2 * n ) + i ) c )
+  **  (IntArray.undef_seg out ((2 * n ) + i ) (3 * n ) )
+|--
+  “ (2 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition solver_safety_wit_20 :=
 forall (n: Z) (out: Z) (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((n % ( 2 ) ) = 1)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (IdentityRange n a )) (PreH8 : (IdentityRange n b )) (PreH9 : (TwiceModRange n i c )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -553,6 +621,9 @@ Axiom proof_of_solver_safety_wit_14 : solver_safety_wit_14.
 Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
 Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
 Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
+Axiom proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Axiom proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

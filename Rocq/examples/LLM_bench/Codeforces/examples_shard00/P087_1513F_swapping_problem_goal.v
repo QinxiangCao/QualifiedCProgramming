@@ -4,6 +4,160 @@ Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapp
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32;  * i32;  * i32], i64)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+ALL (b_data: (@list Z)),
+HoareFun ([i32;  * i32;  * i32], i64)%ctype
+  (fun '((_ as n), ((_ as a), (_ as b))) =>
+  (“ (1 <= ((@Zlength Z) (values))) ”
+  &&  “ (((@Zlength Z) (values)) <= 200000) ”
+  &&  “ (((@Zlength Z) (b_data)) = ((@Zlength Z) (values))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth i b_data 0)) /\ ((Znth i b_data 0) <= 1000000000))) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  (IntArray.full a n values )
+  **  (IntArray.full b n b_data )))
+  (fun '((_ as n), ((_ as a), (_ as b))) retval =>
+  (“ (Spec values b_data retval ) ”
+  &&  (IntArray.full a n values )
+  **  (IntArray.full b n b_data )))
+  F.
+End solver.
+Module overlap.
+Definition default : naive_C_Rules.Spec ([ * (CT_struct (CTN_unnamed 0) 0); i32;  * (CT_struct (CTN_unnamed 0) 0); i32], i32)%ctype :=
+  fun F =>
+ALL (left: (@list (Z * Z))),
+ALL (right: (@list (Z * Z))),
+HoareFun ([ * (CT_struct (CTN_unnamed 0) 0); i32;  * (CT_struct (CTN_unnamed 0) 0); i32], i32)%ctype
+  (fun '((_ as a), ((_ as na), ((_ as b), (_ as nb)))) =>
+  (“ (na = ((@Zlength (Z * Z)) (left))) ”
+  &&  “ (nb = ((@Zlength (Z * Z)) (right))) ”
+  &&  “ (0 <= na) ”
+  &&  “ (na <= 200000) ”
+  &&  “ (0 <= nb) ”
+  &&  “ (nb <= 200000) ”
+  &&  “ (SegmentsBounded left ) ”
+  &&  “ (SegmentsBounded right ) ”
+  &&  (SegArray.full a na left )
+  **  (SegArray.full b nb right )))
+  (fun '((_ as a), ((_ as na), ((_ as b), (_ as nb)))) retval =>
+  (EX (right_after: (@list (Z * Z))) ,
+  “ (((@Zlength (Z * Z)) (right_after)) = nb) ”
+  &&  “ (Permutation right right_after ) ”
+  &&  “ (SegmentsBounded right_after ) ”
+  &&  “ (DirectedOverlapMaximum left right retval ) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval <= 1000000000) ”
+  &&  (SegArray.full a na left )
+  **  (SegArray.full b nb right_after )))
+  F.
+End overlap.
+Module qsort.
+Definition qsort_seg : naive_C_Rules.Spec ([ * (CT_struct (CTN_unnamed 0) 0); u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype :=
+  fun F =>
+ALL (contents: (@list (Z * Z))),
+HoareFun ([ * (CT_struct (CTN_unnamed 0) 0); u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype
+  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) =>
+  (“ (nmemb = ((@Zlength (Z * Z)) (contents))) ”
+  &&  “ (SegmentAllocationSize size 1 ) ”
+  &&  “ (SegmentsBounded contents ) ”
+  &&  (SegArray.full base nmemb contents )))
+  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) (_ : unit) =>
+  (EX (sorted: (@list (Z * Z))) ,
+  “ (((@Zlength (Z * Z)) (sorted)) = nmemb) ”
+  &&  “ (Permutation contents sorted ) ”
+  &&  “ (SegmentsBounded sorted ) ”
+  &&  “ (SegmentsSortedByLeft sorted ) ”
+  &&  (SegArray.full base nmemb sorted )))
+  F.
+End qsort.
+Module free.
+Definition free_int : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (capacity: Z),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (EX (values: (@list Z)) ,
+  “ (((@Zlength Z) (values)) = capacity) ”
+  &&  (IntArray.full ptr capacity values )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+Definition free_seg_mixed : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (capacity: Z),
+ALL (count: Z),
+ALL (values: (@list (Z * Z))),
+ALL (tail: Z),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (“ (0 <= count) ”
+  &&  “ (count <= capacity) ”
+  &&  “ (((@Zlength (Z * Z)) (values)) = count) ”
+  &&  (SegArray.full ptr count values )
+  **  (SegArray.undef_full tail (capacity - count ) )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+End free.
+Module malloc.
+Definition malloc_seg : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (capacity: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 <= capacity) ”
+  &&  “ (SegmentAllocationSize size capacity ) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (SegArray.undef_full retval capacity )))
+  F.
+Definition malloc_int : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (capacity: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 <= capacity) ”
+  &&  “ (size = (capacity * sizeof(INT) )) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.undef_full retval capacity )))
+  F.
+End malloc.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module overlap.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "overlap" ) ) Specs.overlap.default.
+End overlap.
+Module qsort.
+Definition qsort_seg : Assertion :=
+  func_ptr_spec ( &( "qsort" ) ) Specs.qsort.qsort_seg.
+End qsort.
+Module free.
+Definition free_int : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_int.
+Definition free_seg_mixed : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_seg_mixed.
+End free.
+Module malloc.
+Definition malloc_seg : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_seg.
+Definition malloc_int : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_int.
+End malloc.
+End FnPtrSpec.
+
 (*----- Function cmp -----*)
 
 (*----- Function overlap -----*)
@@ -72,6 +226,27 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
 .
 
 Definition overlap_safety_wit_5 :=
+forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth (i - 1 ) prefix 0) > ((@snd Z Z) ((Znth i sorted inhabitant))))) (PreH2 : (i <> 0)) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < nb)) (PreH11 : (((@Zlength Z) (prefix)) = i)) (PreH12 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH13 : (SegmentsBounded left )) (PreH14 : (Permutation right sorted )) (PreH15 : (SegmentsBounded sorted )) (PreH16 : (SegmentsSortedByLeft sorted )) (PreH17 : (PrefixRightMaxima sorted prefix i )),
+  (IntArray.full pref i prefix )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "na" ) )) # Int  |-> na)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "nb" ) )) # Int  |-> nb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (SegArray.full a na left )
+  **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
+  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((( &( "pref" ) )) # Ptr  |-> pref)
+  **  (((pref + (i * sizeof(INT)))) # Int  |-> (Znth (i - 1 ) prefix 0))
+  **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition overlap_safety_wit_6 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (i = 0)) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < nb)) (PreH10 : (((@Zlength Z) (prefix)) = i)) (PreH11 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH12 : (SegmentsBounded left )) (PreH13 : (Permutation right sorted )) (PreH14 : (SegmentsBounded sorted )) (PreH15 : (SegmentsSortedByLeft sorted )) (PreH16 : (PrefixRightMaxima sorted prefix i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "na" ) )) # Int  |-> na)
@@ -92,7 +267,28 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition overlap_safety_wit_6 :=
+Definition overlap_safety_wit_7 :=
+forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (i = 0)) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < nb)) (PreH10 : (((@Zlength Z) (prefix)) = i)) (PreH11 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH12 : (SegmentsBounded left )) (PreH13 : (Permutation right sorted )) (PreH14 : (SegmentsBounded sorted )) (PreH15 : (SegmentsSortedByLeft sorted )) (PreH16 : (PrefixRightMaxima sorted prefix i )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "na" ) )) # Int  |-> na)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "nb" ) )) # Int  |-> nb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (SegArray.full a na left )
+  **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
+  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((( &( "pref" ) )) # Ptr  |-> pref)
+  **  (IntArray.full pref i prefix )
+  **  (((pref + (i * sizeof(INT)))) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition overlap_safety_wit_8 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth (i - 1 ) prefix 0) <= ((@snd Z Z) ((Znth i sorted inhabitant))))) (PreH2 : (i <> 0)) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < nb)) (PreH11 : (((@Zlength Z) (prefix)) = i)) (PreH12 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH13 : (SegmentsBounded left )) (PreH14 : (Permutation right sorted )) (PreH15 : (SegmentsBounded sorted )) (PreH16 : (SegmentsSortedByLeft sorted )) (PreH17 : (PrefixRightMaxima sorted prefix i )),
   (IntArray.full pref i prefix )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -113,8 +309,8 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition overlap_safety_wit_7 :=
-forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth (i - 1 ) prefix 0) > ((@snd Z Z) ((Znth i sorted inhabitant))))) (PreH2 : (i <> 0)) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < nb)) (PreH11 : (((@Zlength Z) (prefix)) = i)) (PreH12 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH13 : (SegmentsBounded left )) (PreH14 : (Permutation right sorted )) (PreH15 : (SegmentsBounded sorted )) (PreH16 : (SegmentsSortedByLeft sorted )) (PreH17 : (PrefixRightMaxima sorted prefix i )),
+Definition overlap_safety_wit_9 :=
+forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth (i - 1 ) prefix 0) <= ((@snd Z Z) ((Znth i sorted inhabitant))))) (PreH2 : (i <> 0)) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < nb)) (PreH11 : (((@Zlength Z) (prefix)) = i)) (PreH12 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH13 : (SegmentsBounded left )) (PreH14 : (Permutation right sorted )) (PreH15 : (SegmentsBounded sorted )) (PreH16 : (SegmentsSortedByLeft sorted )) (PreH17 : (PrefixRightMaxima sorted prefix i )),
   (IntArray.full pref i prefix )
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "na" ) )) # Int  |-> na)
@@ -127,49 +323,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
   **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
-  **  (((pref + (i * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
-|--
-  “ ((i - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i - 1 )) ”
-.
-
-Definition overlap_safety_wit_8 :=
-forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (i <> 0)) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < nb)) (PreH10 : (((@Zlength Z) (prefix)) = i)) (PreH11 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH12 : (SegmentsBounded left )) (PreH13 : (Permutation right sorted )) (PreH14 : (SegmentsBounded sorted )) (PreH15 : (SegmentsSortedByLeft sorted )) (PreH16 : (PrefixRightMaxima sorted prefix i )),
-  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "na" ) )) # Int  |-> na)
-  **  ((( &( "b" ) )) # Ptr  |-> b)
-  **  ((( &( "nb" ) )) # Int  |-> nb)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (SegArray.full a na left )
-  **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
-  **  ((( &( "pref" ) )) # Ptr  |-> pref)
-  **  (IntArray.full pref i prefix )
-  **  (((pref + (i * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
-|--
-  “ ((i - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i - 1 )) ”
-.
-
-Definition overlap_safety_wit_9 :=
-forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (i <> 0)) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < nb)) (PreH10 : (((@Zlength Z) (prefix)) = i)) (PreH11 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH12 : (SegmentsBounded left )) (PreH13 : (Permutation right sorted )) (PreH14 : (SegmentsBounded sorted )) (PreH15 : (SegmentsSortedByLeft sorted )) (PreH16 : (PrefixRightMaxima sorted prefix i )),
-  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "na" ) )) # Int  |-> na)
-  **  ((( &( "b" ) )) # Ptr  |-> b)
-  **  ((( &( "nb" ) )) # Int  |-> nb)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (SegArray.full a na left )
-  **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
-  **  ((( &( "pref" ) )) # Ptr  |-> pref)
-  **  (IntArray.full pref i prefix )
-  **  (((pref + (i * sizeof(INT)))) # Int  |->_)
+  **  (((pref + (i * sizeof(INT)))) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
 |--
   “ (1 <= INT_MAX) ”
@@ -193,11 +347,74 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  (((pref + (i * sizeof(INT)))) # Int  |->_)
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
 |--
+  “ ((i - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i - 1 )) ”
+.
+
+Definition overlap_safety_wit_11 :=
+forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (i <> 0)) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < nb)) (PreH10 : (((@Zlength Z) (prefix)) = i)) (PreH11 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH12 : (SegmentsBounded left )) (PreH13 : (Permutation right sorted )) (PreH14 : (SegmentsBounded sorted )) (PreH15 : (SegmentsSortedByLeft sorted )) (PreH16 : (PrefixRightMaxima sorted prefix i )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "na" ) )) # Int  |-> na)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "nb" ) )) # Int  |-> nb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (SegArray.full a na left )
+  **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
+  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((( &( "pref" ) )) # Ptr  |-> pref)
+  **  (IntArray.full pref i prefix )
+  **  (((pref + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
+|--
+  “ ((i - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i - 1 )) ”
+.
+
+Definition overlap_safety_wit_12 :=
+forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (i <> 0)) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < nb)) (PreH10 : (((@Zlength Z) (prefix)) = i)) (PreH11 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH12 : (SegmentsBounded left )) (PreH13 : (Permutation right sorted )) (PreH14 : (SegmentsBounded sorted )) (PreH15 : (SegmentsSortedByLeft sorted )) (PreH16 : (PrefixRightMaxima sorted prefix i )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "na" ) )) # Int  |-> na)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "nb" ) )) # Int  |-> nb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (SegArray.full a na left )
+  **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
+  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((( &( "pref" ) )) # Ptr  |-> pref)
+  **  (IntArray.full pref i prefix )
+  **  (((pref + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
+|--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition overlap_safety_wit_11 :=
+Definition overlap_safety_wit_13 :=
+forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth (i - 1 ) prefix 0) > ((@snd Z Z) ((Znth i sorted inhabitant))))) (PreH2 : (i <> 0)) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < nb)) (PreH11 : (((@Zlength Z) (prefix)) = i)) (PreH12 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH13 : (SegmentsBounded left )) (PreH14 : (Permutation right sorted )) (PreH15 : (SegmentsBounded sorted )) (PreH16 : (SegmentsSortedByLeft sorted )) (PreH17 : (PrefixRightMaxima sorted prefix i )),
+  (IntArray.full pref i prefix )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "na" ) )) # Int  |-> na)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "nb" ) )) # Int  |-> nb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (SegArray.full a na left )
+  **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
+  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((( &( "pref" ) )) # Ptr  |-> pref)
+  **  (((pref + (i * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition overlap_safety_wit_14 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  (PreH1 : (i >= nb)) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= nb)) (PreH10 : (((@Zlength Z) (prefix)) = i)) (PreH11 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH12 : (SegmentsBounded left )) (PreH13 : (Permutation right sorted )) (PreH14 : (SegmentsBounded sorted )) (PreH15 : (SegmentsSortedByLeft sorted )) (PreH16 : (PrefixRightMaxima sorted prefix i )),
   ((( &( "best" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -214,7 +431,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition overlap_safety_wit_12 :=
+Definition overlap_safety_wit_15 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  (PreH1 : (i >= nb)) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= nb)) (PreH10 : (((@Zlength Z) (prefix)) = i)) (PreH11 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH12 : (SegmentsBounded left )) (PreH13 : (Permutation right sorted )) (PreH14 : (SegmentsBounded sorted )) (PreH15 : (SegmentsSortedByLeft sorted )) (PreH16 : (PrefixRightMaxima sorted prefix i )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "best" ) )) # Int  |-> 0)
@@ -232,7 +449,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition overlap_safety_wit_13 :=
+Definition overlap_safety_wit_16 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (best: Z) (pref: Z)  (PreH1 : (i < na)) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= na)) (PreH10 : (0 <= best)) (PreH11 : (best <= 1000000000)) (PreH12 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH13 : (((@Zlength Z) (prefix)) = nb)) (PreH14 : (SegmentsBounded left )) (PreH15 : (Permutation right sorted )) (PreH16 : (SegmentsBounded sorted )) (PreH17 : (SegmentsSortedByLeft sorted )) (PreH18 : (PrefixRightMaxima sorted prefix nb )) (PreH19 : (DirectedOverlapMaximumPrefix left right i best )),
   ((( &( "lo" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -250,7 +467,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition overlap_safety_wit_14 :=
+Definition overlap_safety_wit_17 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (lo < hi)) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo <= hi)) (PreH12 : (hi <= nb)) (PreH13 : (0 <= best)) (PreH14 : (best <= 1000000000)) (PreH15 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH16 : (((@Zlength Z) (prefix)) = nb)) (PreH17 : (SegmentsBounded left )) (PreH18 : (Permutation right sorted )) (PreH19 : (SegmentsBounded sorted )) (PreH20 : (SegmentsSortedByLeft sorted )) (PreH21 : (PrefixRightMaxima sorted prefix nb )) (PreH22 : (DirectedOverlapMaximumPrefix left right i best )) (PreH23 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )),
   ((( &( "md" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -270,7 +487,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ (2 <> 0) ”
 .
 
-Definition overlap_safety_wit_15 :=
+Definition overlap_safety_wit_18 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (lo < hi)) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo <= hi)) (PreH12 : (hi <= nb)) (PreH13 : (0 <= best)) (PreH14 : (best <= 1000000000)) (PreH15 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH16 : (((@Zlength Z) (prefix)) = nb)) (PreH17 : (SegmentsBounded left )) (PreH18 : (Permutation right sorted )) (PreH19 : (SegmentsBounded sorted )) (PreH20 : (SegmentsSortedByLeft sorted )) (PreH21 : (PrefixRightMaxima sorted prefix nb )) (PreH22 : (DirectedOverlapMaximumPrefix left right i best )) (PreH23 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )),
   ((( &( "md" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -290,7 +507,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ ((INT_MIN) <= (lo + hi )) ”
 .
 
-Definition overlap_safety_wit_16 :=
+Definition overlap_safety_wit_19 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (lo < hi)) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo <= hi)) (PreH12 : (hi <= nb)) (PreH13 : (0 <= best)) (PreH14 : (best <= 1000000000)) (PreH15 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH16 : (((@Zlength Z) (prefix)) = nb)) (PreH17 : (SegmentsBounded left )) (PreH18 : (Permutation right sorted )) (PreH19 : (SegmentsBounded sorted )) (PreH20 : (SegmentsSortedByLeft sorted )) (PreH21 : (PrefixRightMaxima sorted prefix nb )) (PreH22 : (DirectedOverlapMaximumPrefix left right i best )) (PreH23 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )),
   ((( &( "md" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -310,7 +527,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition overlap_safety_wit_17 :=
+Definition overlap_safety_wit_20 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (md: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (((@fst Z Z) ((Znth md sorted inhabitant))) <= ((@fst Z Z) ((Znth i left inhabitant))))) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo <= md)) (PreH12 : (md < hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "na" ) )) # Int  |-> na)
@@ -336,7 +553,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ ((INT_MIN) <= (md + 1 )) ”
 .
 
-Definition overlap_safety_wit_18 :=
+Definition overlap_safety_wit_21 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (md: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (((@fst Z Z) ((Znth md sorted inhabitant))) <= ((@fst Z Z) ((Znth i left inhabitant))))) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo <= md)) (PreH12 : (md < hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "na" ) )) # Int  |-> na)
@@ -355,75 +572,6 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((&(((b + (md * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth md sorted inhabitant))))
   **  ((&(((b + (md * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth md sorted inhabitant))))
   **  (SegArray.full (b + ((md + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - md ) - 1 ) ((@sublist (Z * Z)) ((md + 1 )) (nb) (sorted)) )
-  **  ((( &( "pref" ) )) # Ptr  |-> pref)
-  **  (IntArray.full pref nb prefix )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition overlap_safety_wit_19 :=
-forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant))))) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo = hi)) (PreH12 : (hi <= nb)) (PreH13 : (0 <= best)) (PreH14 : (best <= 1000000000)) (PreH15 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH16 : (((@Zlength Z) (prefix)) = nb)) (PreH17 : (SegmentsBounded left )) (PreH18 : (Permutation right sorted )) (PreH19 : (SegmentsBounded sorted )) (PreH20 : (SegmentsSortedByLeft sorted )) (PreH21 : (PrefixRightMaxima sorted prefix nb )) (PreH22 : (DirectedOverlapMaximumPrefix left right i best )) (PreH23 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH24 : (lo <> 0)),
-  (IntArray.full pref nb prefix )
-  **  ((( &( "x" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "na" ) )) # Int  |-> na)
-  **  ((( &( "b" ) )) # Ptr  |-> b)
-  **  ((( &( "nb" ) )) # Int  |-> nb)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lo" ) )) # Int  |-> lo)
-  **  ((( &( "hi" ) )) # Int  |-> hi)
-  **  ((( &( "best" ) )) # Int  |-> best)
-  **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
-  **  (SegArray.full b nb sorted )
-  **  ((( &( "pref" ) )) # Ptr  |-> pref)
-|--
-  “ ((lo - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (lo - 1 )) ”
-.
-
-Definition overlap_safety_wit_20 :=
-forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (na = ((@Zlength (Z * Z)) (left)))) (PreH2 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH3 : (0 < na)) (PreH4 : (na <= 200000)) (PreH5 : (0 < nb)) (PreH6 : (nb <= 200000)) (PreH7 : (0 <= i)) (PreH8 : (i < na)) (PreH9 : (0 <= lo)) (PreH10 : (lo = hi)) (PreH11 : (hi <= nb)) (PreH12 : (0 <= best)) (PreH13 : (best <= 1000000000)) (PreH14 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH15 : (((@Zlength Z) (prefix)) = nb)) (PreH16 : (SegmentsBounded left )) (PreH17 : (Permutation right sorted )) (PreH18 : (SegmentsBounded sorted )) (PreH19 : (SegmentsSortedByLeft sorted )) (PreH20 : (PrefixRightMaxima sorted prefix nb )) (PreH21 : (DirectedOverlapMaximumPrefix left right i best )) (PreH22 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH23 : (lo <> 0)),
-  ((( &( "x" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "na" ) )) # Int  |-> na)
-  **  ((( &( "b" ) )) # Ptr  |-> b)
-  **  ((( &( "nb" ) )) # Int  |-> nb)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lo" ) )) # Int  |-> lo)
-  **  ((( &( "hi" ) )) # Int  |-> hi)
-  **  ((( &( "best" ) )) # Int  |-> best)
-  **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
-  **  (SegArray.full b nb sorted )
-  **  ((( &( "pref" ) )) # Ptr  |-> pref)
-  **  (IntArray.full pref nb prefix )
-|--
-  “ ((lo - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (lo - 1 )) ”
-.
-
-Definition overlap_safety_wit_21 :=
-forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (na = ((@Zlength (Z * Z)) (left)))) (PreH2 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH3 : (0 < na)) (PreH4 : (na <= 200000)) (PreH5 : (0 < nb)) (PreH6 : (nb <= 200000)) (PreH7 : (0 <= i)) (PreH8 : (i < na)) (PreH9 : (0 <= lo)) (PreH10 : (lo = hi)) (PreH11 : (hi <= nb)) (PreH12 : (0 <= best)) (PreH13 : (best <= 1000000000)) (PreH14 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH15 : (((@Zlength Z) (prefix)) = nb)) (PreH16 : (SegmentsBounded left )) (PreH17 : (Permutation right sorted )) (PreH18 : (SegmentsBounded sorted )) (PreH19 : (SegmentsSortedByLeft sorted )) (PreH20 : (PrefixRightMaxima sorted prefix nb )) (PreH21 : (DirectedOverlapMaximumPrefix left right i best )) (PreH22 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH23 : (lo <> 0)),
-  ((( &( "x" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "na" ) )) # Int  |-> na)
-  **  ((( &( "b" ) )) # Ptr  |-> b)
-  **  ((( &( "nb" ) )) # Int  |-> nb)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lo" ) )) # Int  |-> lo)
-  **  ((( &( "hi" ) )) # Int  |-> hi)
-  **  ((( &( "best" ) )) # Int  |-> best)
-  **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
-  **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (IntArray.full pref nb prefix )
 |--
@@ -450,11 +598,80 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
+  “ ((lo - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (lo - 1 )) ”
+.
+
+Definition overlap_safety_wit_23 :=
+forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (na = ((@Zlength (Z * Z)) (left)))) (PreH2 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH3 : (0 < na)) (PreH4 : (na <= 200000)) (PreH5 : (0 < nb)) (PreH6 : (nb <= 200000)) (PreH7 : (0 <= i)) (PreH8 : (i < na)) (PreH9 : (0 <= lo)) (PreH10 : (lo = hi)) (PreH11 : (hi <= nb)) (PreH12 : (0 <= best)) (PreH13 : (best <= 1000000000)) (PreH14 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH15 : (((@Zlength Z) (prefix)) = nb)) (PreH16 : (SegmentsBounded left )) (PreH17 : (Permutation right sorted )) (PreH18 : (SegmentsBounded sorted )) (PreH19 : (SegmentsSortedByLeft sorted )) (PreH20 : (PrefixRightMaxima sorted prefix nb )) (PreH21 : (DirectedOverlapMaximumPrefix left right i best )) (PreH22 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH23 : (lo <> 0)),
+  ((( &( "x" ) )) # Int  |->_)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "na" ) )) # Int  |-> na)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "nb" ) )) # Int  |-> nb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lo" ) )) # Int  |-> lo)
+  **  ((( &( "hi" ) )) # Int  |-> hi)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  (SegArray.full b nb sorted )
+  **  ((( &( "pref" ) )) # Ptr  |-> pref)
+  **  (IntArray.full pref nb prefix )
+|--
+  “ ((lo - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (lo - 1 )) ”
+.
+
+Definition overlap_safety_wit_24 :=
+forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (na = ((@Zlength (Z * Z)) (left)))) (PreH2 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH3 : (0 < na)) (PreH4 : (na <= 200000)) (PreH5 : (0 < nb)) (PreH6 : (nb <= 200000)) (PreH7 : (0 <= i)) (PreH8 : (i < na)) (PreH9 : (0 <= lo)) (PreH10 : (lo = hi)) (PreH11 : (hi <= nb)) (PreH12 : (0 <= best)) (PreH13 : (best <= 1000000000)) (PreH14 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH15 : (((@Zlength Z) (prefix)) = nb)) (PreH16 : (SegmentsBounded left )) (PreH17 : (Permutation right sorted )) (PreH18 : (SegmentsBounded sorted )) (PreH19 : (SegmentsSortedByLeft sorted )) (PreH20 : (PrefixRightMaxima sorted prefix nb )) (PreH21 : (DirectedOverlapMaximumPrefix left right i best )) (PreH22 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH23 : (lo <> 0)),
+  ((( &( "x" ) )) # Int  |->_)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "na" ) )) # Int  |-> na)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "nb" ) )) # Int  |-> nb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lo" ) )) # Int  |-> lo)
+  **  ((( &( "hi" ) )) # Int  |-> hi)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  (SegArray.full b nb sorted )
+  **  ((( &( "pref" ) )) # Ptr  |-> pref)
+  **  (IntArray.full pref nb prefix )
+|--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition overlap_safety_wit_23 :=
+Definition overlap_safety_wit_25 :=
+forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant))))) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo = hi)) (PreH12 : (hi <= nb)) (PreH13 : (0 <= best)) (PreH14 : (best <= 1000000000)) (PreH15 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH16 : (((@Zlength Z) (prefix)) = nb)) (PreH17 : (SegmentsBounded left )) (PreH18 : (Permutation right sorted )) (PreH19 : (SegmentsBounded sorted )) (PreH20 : (SegmentsSortedByLeft sorted )) (PreH21 : (PrefixRightMaxima sorted prefix nb )) (PreH22 : (DirectedOverlapMaximumPrefix left right i best )) (PreH23 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH24 : (lo <> 0)),
+  (IntArray.full pref nb prefix )
+  **  ((( &( "x" ) )) # Int  |->_)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "na" ) )) # Int  |-> na)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "nb" ) )) # Int  |-> nb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lo" ) )) # Int  |-> lo)
+  **  ((( &( "hi" ) )) # Int  |-> hi)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  (SegArray.full b nb sorted )
+  **  ((( &( "pref" ) )) # Ptr  |-> pref)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition overlap_safety_wit_26 :=
 (
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant))))) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo = hi)) (PreH12 : (hi <= nb)) (PreH13 : (0 <= best)) (PreH14 : (best <= 1000000000)) (PreH15 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH16 : (((@Zlength Z) (prefix)) = nb)) (PreH17 : (SegmentsBounded left )) (PreH18 : (Permutation right sorted )) (PreH19 : (SegmentsBounded sorted )) (PreH20 : (SegmentsSortedByLeft sorted )) (PreH21 : (PrefixRightMaxima sorted prefix nb )) (PreH22 : (DirectedOverlapMaximumPrefix left right i best )) (PreH23 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH24 : (lo <> 0)),
   (IntArray.full pref nb prefix )
@@ -500,7 +717,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ ((INT_MIN) <= ((Znth (lo - 1 ) prefix 0) - ((@fst Z Z) ((Znth i left inhabitant))) )) ”
 ).
 
-Definition overlap_safety_wit_23_split_goal_1 :=
+Definition overlap_safety_wit_26_split_goal_1 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant))))) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo = hi)) (PreH12 : (hi <= nb)) (PreH13 : (0 <= best)) (PreH14 : (best <= 1000000000)) (PreH15 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH16 : (((@Zlength Z) (prefix)) = nb)) (PreH17 : (SegmentsBounded left )) (PreH18 : (Permutation right sorted )) (PreH19 : (SegmentsBounded sorted )) (PreH20 : (SegmentsSortedByLeft sorted )) (PreH21 : (PrefixRightMaxima sorted prefix nb )) (PreH22 : (DirectedOverlapMaximumPrefix left right i best )) (PreH23 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH24 : (lo <> 0)),
   (IntArray.full pref nb prefix )
   **  ((( &( "x" ) )) # Int  |-> (Znth (lo - 1 ) prefix 0))
@@ -522,7 +739,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   “ (((Znth (lo - 1 ) prefix 0) - ((@fst Z Z) ((Znth i left inhabitant))) ) <= INT_MAX) ”
 .
 
-Definition overlap_safety_wit_23_split_goal_2 :=
+Definition overlap_safety_wit_26_split_goal_2 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant))))) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo = hi)) (PreH12 : (hi <= nb)) (PreH13 : (0 <= best)) (PreH14 : (best <= 1000000000)) (PreH15 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH16 : (((@Zlength Z) (prefix)) = nb)) (PreH17 : (SegmentsBounded left )) (PreH18 : (Permutation right sorted )) (PreH19 : (SegmentsBounded sorted )) (PreH20 : (SegmentsSortedByLeft sorted )) (PreH21 : (PrefixRightMaxima sorted prefix nb )) (PreH22 : (DirectedOverlapMaximumPrefix left right i best )) (PreH23 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH24 : (lo <> 0)),
   (IntArray.full pref nb prefix )
   **  ((( &( "x" ) )) # Int  |-> (Znth (lo - 1 ) prefix 0))
@@ -544,7 +761,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   “ ((INT_MIN) <= ((Znth (lo - 1 ) prefix 0) - ((@fst Z Z) ((Znth i left inhabitant))) )) ”
 .
 
-Definition overlap_safety_wit_24 :=
+Definition overlap_safety_wit_27 :=
 (
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth (lo - 1 ) prefix 0) >= ((@snd Z Z) ((Znth i left inhabitant))))) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo = hi)) (PreH12 : (hi <= nb)) (PreH13 : (0 <= best)) (PreH14 : (best <= 1000000000)) (PreH15 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH16 : (((@Zlength Z) (prefix)) = nb)) (PreH17 : (SegmentsBounded left )) (PreH18 : (Permutation right sorted )) (PreH19 : (SegmentsBounded sorted )) (PreH20 : (SegmentsSortedByLeft sorted )) (PreH21 : (PrefixRightMaxima sorted prefix nb )) (PreH22 : (DirectedOverlapMaximumPrefix left right i best )) (PreH23 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH24 : (lo <> 0)),
   (IntArray.full pref nb prefix )
@@ -590,7 +807,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ ((INT_MIN) <= (((@snd Z Z) ((Znth i left inhabitant))) - ((@fst Z Z) ((Znth i left inhabitant))) )) ”
 ).
 
-Definition overlap_safety_wit_24_split_goal_1 :=
+Definition overlap_safety_wit_27_split_goal_1 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth (lo - 1 ) prefix 0) >= ((@snd Z Z) ((Znth i left inhabitant))))) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo = hi)) (PreH12 : (hi <= nb)) (PreH13 : (0 <= best)) (PreH14 : (best <= 1000000000)) (PreH15 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH16 : (((@Zlength Z) (prefix)) = nb)) (PreH17 : (SegmentsBounded left )) (PreH18 : (Permutation right sorted )) (PreH19 : (SegmentsBounded sorted )) (PreH20 : (SegmentsSortedByLeft sorted )) (PreH21 : (PrefixRightMaxima sorted prefix nb )) (PreH22 : (DirectedOverlapMaximumPrefix left right i best )) (PreH23 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH24 : (lo <> 0)),
   (IntArray.full pref nb prefix )
   **  ((( &( "x" ) )) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
@@ -612,7 +829,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   “ ((((@snd Z Z) ((Znth i left inhabitant))) - ((@fst Z Z) ((Znth i left inhabitant))) ) <= INT_MAX) ”
 .
 
-Definition overlap_safety_wit_24_split_goal_2 :=
+Definition overlap_safety_wit_27_split_goal_2 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth (lo - 1 ) prefix 0) >= ((@snd Z Z) ((Znth i left inhabitant))))) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo = hi)) (PreH12 : (hi <= nb)) (PreH13 : (0 <= best)) (PreH14 : (best <= 1000000000)) (PreH15 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH16 : (((@Zlength Z) (prefix)) = nb)) (PreH17 : (SegmentsBounded left )) (PreH18 : (Permutation right sorted )) (PreH19 : (SegmentsBounded sorted )) (PreH20 : (SegmentsSortedByLeft sorted )) (PreH21 : (PrefixRightMaxima sorted prefix nb )) (PreH22 : (DirectedOverlapMaximumPrefix left right i best )) (PreH23 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH24 : (lo <> 0)),
   (IntArray.full pref nb prefix )
   **  ((( &( "x" ) )) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
@@ -634,7 +851,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   “ ((INT_MIN) <= (((@snd Z Z) ((Znth i left inhabitant))) - ((@fst Z Z) ((Znth i left inhabitant))) )) ”
 .
 
-Definition overlap_safety_wit_25 :=
+Definition overlap_safety_wit_28 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth (lo - 1 ) prefix 0) - ((@fst Z Z) ((Znth i left inhabitant))) ) > best)) (PreH2 : ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant))))) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < na)) (PreH11 : (0 <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH25 : (lo <> 0)),
   (IntArray.full pref nb prefix )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -654,7 +871,27 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition overlap_safety_wit_26 :=
+Definition overlap_safety_wit_29 :=
+forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth (lo - 1 ) prefix 0) - ((@fst Z Z) ((Znth i left inhabitant))) ) > best)) (PreH2 : ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant))))) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < na)) (PreH11 : (0 <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH25 : (lo <> 0)),
+  (IntArray.full pref nb prefix )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "na" ) )) # Int  |-> na)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "nb" ) )) # Int  |-> nb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "best" ) )) # Int  |-> ((Znth (lo - 1 ) prefix 0) - ((@fst Z Z) ((Znth i left inhabitant))) ))
+  **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  (SegArray.full b nb sorted )
+  **  ((( &( "pref" ) )) # Ptr  |-> pref)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition overlap_safety_wit_30 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((((@snd Z Z) ((Znth i left inhabitant))) - ((@fst Z Z) ((Znth i left inhabitant))) ) > best)) (PreH2 : ((Znth (lo - 1 ) prefix 0) >= ((@snd Z Z) ((Znth i left inhabitant))))) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < na)) (PreH11 : (0 <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH25 : (lo <> 0)),
   (IntArray.full pref nb prefix )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -674,7 +911,27 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition overlap_safety_wit_27 :=
+Definition overlap_safety_wit_31 :=
+forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((((@snd Z Z) ((Znth i left inhabitant))) - ((@fst Z Z) ((Znth i left inhabitant))) ) > best)) (PreH2 : ((Znth (lo - 1 ) prefix 0) >= ((@snd Z Z) ((Znth i left inhabitant))))) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < na)) (PreH11 : (0 <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH25 : (lo <> 0)),
+  (IntArray.full pref nb prefix )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "na" ) )) # Int  |-> na)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "nb" ) )) # Int  |-> nb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "best" ) )) # Int  |-> (((@snd Z Z) ((Znth i left inhabitant))) - ((@fst Z Z) ((Znth i left inhabitant))) ))
+  **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  (SegArray.full b nb sorted )
+  **  ((( &( "pref" ) )) # Ptr  |-> pref)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition overlap_safety_wit_32 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth (lo - 1 ) prefix 0) - ((@fst Z Z) ((Znth i left inhabitant))) ) <= best)) (PreH2 : ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant))))) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < na)) (PreH11 : (0 <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH25 : (lo <> 0)),
   (IntArray.full pref nb prefix )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -694,7 +951,27 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition overlap_safety_wit_28 :=
+Definition overlap_safety_wit_33 :=
+forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth (lo - 1 ) prefix 0) - ((@fst Z Z) ((Znth i left inhabitant))) ) <= best)) (PreH2 : ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant))))) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < na)) (PreH11 : (0 <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH25 : (lo <> 0)),
+  (IntArray.full pref nb prefix )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "na" ) )) # Int  |-> na)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "nb" ) )) # Int  |-> nb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  (SegArray.full b nb sorted )
+  **  ((( &( "pref" ) )) # Ptr  |-> pref)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition overlap_safety_wit_34 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((((@snd Z Z) ((Znth i left inhabitant))) - ((@fst Z Z) ((Znth i left inhabitant))) ) <= best)) (PreH2 : ((Znth (lo - 1 ) prefix 0) >= ((@snd Z Z) ((Znth i left inhabitant))))) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < na)) (PreH11 : (0 <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH25 : (lo <> 0)),
   (IntArray.full pref nb prefix )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -714,7 +991,27 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition overlap_safety_wit_29 :=
+Definition overlap_safety_wit_35 :=
+forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((((@snd Z Z) ((Znth i left inhabitant))) - ((@fst Z Z) ((Znth i left inhabitant))) ) <= best)) (PreH2 : ((Znth (lo - 1 ) prefix 0) >= ((@snd Z Z) ((Znth i left inhabitant))))) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < na)) (PreH11 : (0 <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH25 : (lo <> 0)),
+  (IntArray.full pref nb prefix )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "na" ) )) # Int  |-> na)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "nb" ) )) # Int  |-> nb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  (SegArray.full b nb sorted )
+  **  ((( &( "pref" ) )) # Ptr  |-> pref)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition overlap_safety_wit_36 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (na = ((@Zlength (Z * Z)) (left)))) (PreH2 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH3 : (0 < na)) (PreH4 : (na <= 200000)) (PreH5 : (0 < nb)) (PreH6 : (nb <= 200000)) (PreH7 : (0 <= i)) (PreH8 : (i < na)) (PreH9 : (0 <= lo)) (PreH10 : (lo = hi)) (PreH11 : (hi <= nb)) (PreH12 : (0 <= best)) (PreH13 : (best <= 1000000000)) (PreH14 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH15 : (((@Zlength Z) (prefix)) = nb)) (PreH16 : (SegmentsBounded left )) (PreH17 : (Permutation right sorted )) (PreH18 : (SegmentsBounded sorted )) (PreH19 : (SegmentsSortedByLeft sorted )) (PreH20 : (PrefixRightMaxima sorted prefix nb )) (PreH21 : (DirectedOverlapMaximumPrefix left right i best )) (PreH22 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH23 : (lo = 0)),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "na" ) )) # Int  |-> na)
@@ -732,6 +1029,26 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition overlap_safety_wit_37 :=
+forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (na = ((@Zlength (Z * Z)) (left)))) (PreH2 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH3 : (0 < na)) (PreH4 : (na <= 200000)) (PreH5 : (0 < nb)) (PreH6 : (nb <= 200000)) (PreH7 : (0 <= i)) (PreH8 : (i < na)) (PreH9 : (0 <= lo)) (PreH10 : (lo = hi)) (PreH11 : (hi <= nb)) (PreH12 : (0 <= best)) (PreH13 : (best <= 1000000000)) (PreH14 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH15 : (((@Zlength Z) (prefix)) = nb)) (PreH16 : (SegmentsBounded left )) (PreH17 : (Permutation right sorted )) (PreH18 : (SegmentsBounded sorted )) (PreH19 : (SegmentsSortedByLeft sorted )) (PreH20 : (PrefixRightMaxima sorted prefix nb )) (PreH21 : (DirectedOverlapMaximumPrefix left right i best )) (PreH22 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH23 : (lo = 0)),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "na" ) )) # Int  |-> na)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "nb" ) )) # Int  |-> nb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  (SegArray.full b nb sorted )
+  **  ((( &( "pref" ) )) # Ptr  |-> pref)
+  **  (IntArray.full pref nb prefix )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition overlap_entail_wit_1 :=
@@ -2336,6 +2653,31 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
 .
 
 Definition solver_safety_wit_9 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (d: Z) (x: Z) (y: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= nx)) (PreH10 : (nx <= i)) (PreH11 : (0 <= ny)) (PreH12 : (ny <= i)) (PreH13 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH14 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH15 : (0 <= base)) (PreH16 : (base <= (999999999 * i ))) (PreH17 : (d = ((Znth i values 0) - (Znth i b_data 0) ))) (PreH18 : (d < 0)) (PreH19 : (SolverScanState values b_data i base increasing decreasing )) (PreH20 : (SegmentsBounded increasing )) (PreH21 : (SegmentsBounded decreasing )),
+  (IntArray.full b n b_data )
+  **  (IntArray.full a n values )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "nx" ) )) # Int  |-> nx)
+  **  ((( &( "ny" ) )) # Int  |-> ny)
+  **  ((( &( "base" ) )) # Int64  |-> (base - d ))
+  **  ((( &( "d" ) )) # Int  |-> d)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  (SegArray.full x nx increasing )
+  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i values 0))
+  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i b_data 0))
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  ((( &( "y" ) )) # Ptr  |-> y)
+  **  (SegArray.full y ny decreasing )
+  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (x: Z) (y: Z)  (PreH1 : (((Znth i values 0) - (Znth i b_data 0) ) >= 0)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (0 <= nx)) (PreH12 : (nx <= i)) (PreH13 : (0 <= ny)) (PreH14 : (ny <= i)) (PreH15 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH16 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH17 : (0 <= base)) (PreH18 : (base <= (999999999 * i ))) (PreH19 : (SolverScanState values b_data i base increasing decreasing )) (PreH20 : (SegmentsBounded increasing )) (PreH21 : (SegmentsBounded decreasing )),
   (IntArray.full b n b_data )
   **  (IntArray.full a n values )
@@ -2358,7 +2700,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (d: Z) (x: Z) (y: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= nx)) (PreH10 : (nx <= i)) (PreH11 : (0 <= ny)) (PreH12 : (ny <= i)) (PreH13 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH14 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH15 : (0 <= base)) (PreH16 : (base <= (999999999 * i ))) (PreH17 : (d = ((Znth i values 0) - (Znth i b_data 0) ))) (PreH18 : (d > 0)) (PreH19 : (SolverScanState values b_data i base increasing decreasing )) (PreH20 : (SegmentsBounded increasing )) (PreH21 : (SegmentsBounded decreasing )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -2383,7 +2725,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   &&  “ ((INT64_MIN) <= (base + d )) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_12 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (d: Z) (x: Z) (y: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= nx)) (PreH10 : (nx <= i)) (PreH11 : (0 <= ny)) (PreH12 : (ny <= i)) (PreH13 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH14 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH15 : (0 <= base)) (PreH16 : (base <= (999999999 * i ))) (PreH17 : (d = ((Znth i values 0) - (Znth i b_data 0) ))) (PreH18 : (d > 0)) (PreH19 : (SolverScanState values b_data i base increasing decreasing )) (PreH20 : (SegmentsBounded increasing )) (PreH21 : (SegmentsBounded decreasing )),
   (IntArray.full a n values )
   **  (IntArray.full b n b_data )
@@ -2408,7 +2750,32 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   &&  “ ((INT_MIN) <= (ny + 1 )) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (d: Z) (x: Z) (y: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= nx)) (PreH10 : (nx <= i)) (PreH11 : (0 <= ny)) (PreH12 : (ny <= i)) (PreH13 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH14 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH15 : (0 <= base)) (PreH16 : (base <= (999999999 * i ))) (PreH17 : (d = ((Znth i values 0) - (Znth i b_data 0) ))) (PreH18 : (d > 0)) (PreH19 : (SolverScanState values b_data i base increasing decreasing )) (PreH20 : (SegmentsBounded increasing )) (PreH21 : (SegmentsBounded decreasing )),
+  (IntArray.full a n values )
+  **  (IntArray.full b n b_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "nx" ) )) # Int  |-> nx)
+  **  ((( &( "ny" ) )) # Int  |-> ny)
+  **  ((( &( "base" ) )) # Int64  |-> (base + d ))
+  **  ((( &( "d" ) )) # Int  |-> d)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  (SegArray.full x nx increasing )
+  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  ((( &( "y" ) )) # Ptr  |-> y)
+  **  (SegArray.full y ny decreasing )
+  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i b_data 0))
+  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i values 0))
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_14 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (d: Z) (x: Z) (y: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= nx)) (PreH10 : (nx <= i)) (PreH11 : (0 <= ny)) (PreH12 : (ny <= i)) (PreH13 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH14 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH15 : (0 <= base)) (PreH16 : (base <= (999999999 * i ))) (PreH17 : (d = ((Znth i values 0) - (Znth i b_data 0) ))) (PreH18 : (d < 0)) (PreH19 : (SolverScanState values b_data i base increasing decreasing )) (PreH20 : (SegmentsBounded increasing )) (PreH21 : (SegmentsBounded decreasing )),
   (IntArray.full b n b_data )
   **  (IntArray.full a n values )
@@ -2432,7 +2799,31 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_15 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (d: Z) (x: Z) (y: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= nx)) (PreH10 : (nx <= i)) (PreH11 : (0 <= ny)) (PreH12 : (ny <= i)) (PreH13 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH14 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH15 : (0 <= base)) (PreH16 : (base <= (999999999 * i ))) (PreH17 : (d = ((Znth i values 0) - (Znth i b_data 0) ))) (PreH18 : (d < 0)) (PreH19 : (SolverScanState values b_data i base increasing decreasing )) (PreH20 : (SegmentsBounded increasing )) (PreH21 : (SegmentsBounded decreasing )),
+  (IntArray.full b n b_data )
+  **  (IntArray.full a n values )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "nx" ) )) # Int  |-> (nx + 1 ))
+  **  ((( &( "ny" ) )) # Int  |-> ny)
+  **  ((( &( "base" ) )) # Int64  |-> (base - d ))
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  (SegArray.full x nx increasing )
+  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i values 0))
+  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i b_data 0))
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  ((( &( "y" ) )) # Ptr  |-> y)
+  **  (SegArray.full y ny decreasing )
+  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_16 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (d: Z) (x: Z) (y: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= nx)) (PreH10 : (nx <= i)) (PreH11 : (0 <= ny)) (PreH12 : (ny <= i)) (PreH13 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH14 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH15 : (0 <= base)) (PreH16 : (base <= (999999999 * i ))) (PreH17 : (d = ((Znth i values 0) - (Znth i b_data 0) ))) (PreH18 : (d > 0)) (PreH19 : (SolverScanState values b_data i base increasing decreasing )) (PreH20 : (SegmentsBounded increasing )) (PreH21 : (SegmentsBounded decreasing )),
   (IntArray.full a n values )
   **  (IntArray.full b n b_data )
@@ -2456,7 +2847,31 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_17 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (d: Z) (x: Z) (y: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= nx)) (PreH10 : (nx <= i)) (PreH11 : (0 <= ny)) (PreH12 : (ny <= i)) (PreH13 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH14 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH15 : (0 <= base)) (PreH16 : (base <= (999999999 * i ))) (PreH17 : (d = ((Znth i values 0) - (Znth i b_data 0) ))) (PreH18 : (d > 0)) (PreH19 : (SolverScanState values b_data i base increasing decreasing )) (PreH20 : (SegmentsBounded increasing )) (PreH21 : (SegmentsBounded decreasing )),
+  (IntArray.full a n values )
+  **  (IntArray.full b n b_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "nx" ) )) # Int  |-> nx)
+  **  ((( &( "ny" ) )) # Int  |-> (ny + 1 ))
+  **  ((( &( "base" ) )) # Int64  |-> (base + d ))
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  (SegArray.full x nx increasing )
+  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  ((( &( "y" ) )) # Ptr  |-> y)
+  **  (SegArray.full y ny decreasing )
+  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i b_data 0))
+  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i values 0))
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_18 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (x: Z) (y: Z)  (PreH1 : (((Znth i values 0) - (Znth i b_data 0) ) <= 0)) (PreH2 : (((Znth i values 0) - (Znth i b_data 0) ) >= 0)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (0 <= nx)) (PreH13 : (nx <= i)) (PreH14 : (0 <= ny)) (PreH15 : (ny <= i)) (PreH16 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH17 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH18 : (0 <= base)) (PreH19 : (base <= (999999999 * i ))) (PreH20 : (SolverScanState values b_data i base increasing decreasing )) (PreH21 : (SegmentsBounded increasing )) (PreH22 : (SegmentsBounded decreasing )),
   (IntArray.full b n b_data )
   **  (IntArray.full a n values )
@@ -2478,7 +2893,29 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_19 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (x: Z) (y: Z)  (PreH1 : (((Znth i values 0) - (Znth i b_data 0) ) <= 0)) (PreH2 : (((Znth i values 0) - (Znth i b_data 0) ) >= 0)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (0 <= nx)) (PreH13 : (nx <= i)) (PreH14 : (0 <= ny)) (PreH15 : (ny <= i)) (PreH16 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH17 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH18 : (0 <= base)) (PreH19 : (base <= (999999999 * i ))) (PreH20 : (SolverScanState values b_data i base increasing decreasing )) (PreH21 : (SegmentsBounded increasing )) (PreH22 : (SegmentsBounded decreasing )),
+  (IntArray.full b n b_data )
+  **  (IntArray.full a n values )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "nx" ) )) # Int  |-> nx)
+  **  ((( &( "ny" ) )) # Int  |-> ny)
+  **  ((( &( "base" ) )) # Int64  |-> base)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  (SegArray.full x nx increasing )
+  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  ((( &( "y" ) )) # Ptr  |-> y)
+  **  (SegArray.full y ny decreasing )
+  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_20 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_after: (@list (Z * Z))) (decreasing_after: (@list (Z * Z))) (base: Z) (best: Z) (nx: Z) (ny: Z) (p_p_v: Z) (q_p_v: Z) (x: Z) (y: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (base = (PairDistanceSum (values) (b_data)))) (PreH6 : (0 <= base)) (PreH7 : (base <= (999999999 * n ))) (PreH8 : (0 <= best)) (PreH9 : (best <= 1000000000)) (PreH10 : (SwappingOverlapMaximum values b_data best )) (PreH11 : (Spec values b_data (base - (2 * best ) ) )) (PreH12 : (((@Zlength (Z * Z)) (increasing_after)) = nx)) (PreH13 : (((@Zlength (Z * Z)) (decreasing_after)) = ny)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -2498,7 +2935,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_
   &&  “ ((INT64_MIN) <= (base - (2 * best ) )) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_21 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_after: (@list (Z * Z))) (decreasing_after: (@list (Z * Z))) (base: Z) (best: Z) (nx: Z) (ny: Z) (p_p_v: Z) (q_p_v: Z) (x: Z) (y: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (base = (PairDistanceSum (values) (b_data)))) (PreH6 : (0 <= base)) (PreH7 : (base <= (999999999 * n ))) (PreH8 : (0 <= best)) (PreH9 : (best <= 1000000000)) (PreH10 : (SwappingOverlapMaximum values b_data best )) (PreH11 : (Spec values b_data (base - (2 * best ) ) )) (PreH12 : (((@Zlength (Z * Z)) (increasing_after)) = nx)) (PreH13 : (((@Zlength (Z * Z)) (decreasing_after)) = ny)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -2518,7 +2955,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_
   &&  “ ((INT64_MIN) <= (2 * best )) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_22 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_after: (@list (Z * Z))) (decreasing_after: (@list (Z * Z))) (base: Z) (best: Z) (nx: Z) (ny: Z) (p_p_v: Z) (q_p_v: Z) (x: Z) (y: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (base = (PairDistanceSum (values) (b_data)))) (PreH6 : (0 <= base)) (PreH7 : (base <= (999999999 * n ))) (PreH8 : (0 <= best)) (PreH9 : (best <= 1000000000)) (PreH10 : (SwappingOverlapMaximum values b_data best )) (PreH11 : (Spec values b_data (base - (2 * best ) ) )) (PreH12 : (((@Zlength (Z * Z)) (increasing_after)) = nx)) (PreH13 : (((@Zlength (Z * Z)) (decreasing_after)) = ny)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -3916,6 +4353,14 @@ Axiom proof_of_overlap_safety_wit_26 : overlap_safety_wit_26.
 Axiom proof_of_overlap_safety_wit_27 : overlap_safety_wit_27.
 Axiom proof_of_overlap_safety_wit_28 : overlap_safety_wit_28.
 Axiom proof_of_overlap_safety_wit_29 : overlap_safety_wit_29.
+Axiom proof_of_overlap_safety_wit_30 : overlap_safety_wit_30.
+Axiom proof_of_overlap_safety_wit_31 : overlap_safety_wit_31.
+Axiom proof_of_overlap_safety_wit_32 : overlap_safety_wit_32.
+Axiom proof_of_overlap_safety_wit_33 : overlap_safety_wit_33.
+Axiom proof_of_overlap_safety_wit_34 : overlap_safety_wit_34.
+Axiom proof_of_overlap_safety_wit_35 : overlap_safety_wit_35.
+Axiom proof_of_overlap_safety_wit_36 : overlap_safety_wit_36.
+Axiom proof_of_overlap_safety_wit_37 : overlap_safety_wit_37.
 Axiom proof_of_overlap_entail_wit_1 : overlap_entail_wit_1.
 Axiom proof_of_overlap_entail_wit_2 : overlap_entail_wit_2.
 Axiom proof_of_overlap_entail_wit_3_1 : overlap_entail_wit_3_1.
@@ -3960,6 +4405,11 @@ Axiom proof_of_solver_safety_wit_14 : solver_safety_wit_14.
 Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
 Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
 Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
+Axiom proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Axiom proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
+Axiom proof_of_solver_safety_wit_21 : solver_safety_wit_21.
+Axiom proof_of_solver_safety_wit_22 : solver_safety_wit_22.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

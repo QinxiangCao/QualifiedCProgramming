@@ -205,6 +205,20 @@ forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠
 
 noncomputable def solver_safety_wit_10 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
+forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH2 : ((Z.land cur 1) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (1 <= ((@Zlength Int) (text)))) (PreH5 : (((@Zlength Int) (text)) <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((-i) <= mn)) (PreH11 : (mn <= cur)) (PreH12 : (cur <= mx)) (PreH13 : (mx <= i)) (PreH14 : ((Z.land cur 1) = (Z.land i 1))) (PreH15 : (FoldPrefixAlternatingState text i cur mn mx)) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mn" ) )) # Int |-> (mn))
+  ** ((( &( "cur" ) )) # Int |-> (cur))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH2 : ((Z.land cur 1) = (0 : Int))) (PreH3 : (i < n)) (PreH4 : (1 <= ((@Zlength Int) (text)))) (PreH5 : (((@Zlength Int) (text)) <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((-i) <= mn)) (PreH11 : (mn <= cur)) (PreH12 : (cur <= mx)) (PreH13 : (mx <= i)) (PreH14 : ((Z.land cur 1) = (Z.land i 1))) (PreH15 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -217,7 +231,21 @@ forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 4
   “ ((cur + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (cur + 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
+  forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
+forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH2 : ((Z.land cur 1) = (0 : Int))) (PreH3 : (i < n)) (PreH4 : (1 <= ((@Zlength Int) (text)))) (PreH5 : (((@Zlength Int) (text)) <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((-i) <= mn)) (PreH11 : (mn <= cur)) (PreH12 : (cur <= mx)) (PreH13 : (mx <= i)) (PreH14 : ((Z.land cur 1) = (Z.land i 1))) (PreH15 : (FoldPrefixAlternatingState text i cur mn mx)) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mn" ) )) # Int |-> (mn))
+  ** ((( &( "cur" ) )) # Int |-> (cur))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH2 : ((Z.land cur 1) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (1 <= ((@Zlength Int) (text)))) (PreH5 : (((@Zlength Int) (text)) <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((-i) <= mn)) (PreH11 : (mn <= cur)) (PreH12 : (cur <= mx)) (PreH13 : (mx <= i)) (PreH14 : ((Z.land cur 1) = (Z.land i 1))) (PreH15 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -231,7 +259,21 @@ forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 4
   “ ((cur - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (cur - 1)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
+forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH2 : ((Z.land cur 1) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (1 <= ((@Zlength Int) (text)))) (PreH5 : (((@Zlength Int) (text)) <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((-i) <= mn)) (PreH11 : (mn <= cur)) (PreH12 : (cur <= mx)) (PreH13 : (mx <= i)) (PreH14 : ((Z.land cur 1) = (Z.land i 1))) (PreH15 : (FoldPrefixAlternatingState text i cur mn mx)) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mn" ) )) # Int |-> (mn))
+  ** ((( &( "cur" ) )) # Int |-> (cur))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH2 : ((Z.land cur 1) = (0 : Int))) (PreH3 : (i < n)) (PreH4 : (1 <= ((@Zlength Int) (text)))) (PreH5 : (((@Zlength Int) (text)) <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((-i) <= mn)) (PreH11 : (mn <= cur)) (PreH12 : (cur <= mx)) (PreH13 : (mx <= i)) (PreH14 : ((Z.land cur 1) = (Z.land i 1))) (PreH15 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -245,7 +287,21 @@ forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠
   “ ((cur - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (cur - 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
+forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH2 : ((Z.land cur 1) = (0 : Int))) (PreH3 : (i < n)) (PreH4 : (1 <= ((@Zlength Int) (text)))) (PreH5 : (((@Zlength Int) (text)) <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((-i) <= mn)) (PreH11 : (mn <= cur)) (PreH12 : (cur <= mx)) (PreH13 : (mx <= i)) (PreH14 : ((Z.land cur 1) = (Z.land i 1))) (PreH15 : (FoldPrefixAlternatingState text i cur mn mx)) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mn" ) )) # Int |-> (mn))
+  ** ((( &( "cur" ) )) # Int |-> (cur))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur + 1) < mn)) (PreH2 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH3 : ((Z.land cur 1) ≠ (0 : Int))) (PreH4 : (i < n)) (PreH5 : (1 <= ((@Zlength Int) (text)))) (PreH6 : (((@Zlength Int) (text)) <= 200000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : ((-i) <= mn)) (PreH12 : (mn <= cur)) (PreH13 : (cur <= mx)) (PreH14 : (mx <= i)) (PreH15 : ((Z.land cur 1) = (Z.land i 1))) (PreH16 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -258,7 +314,7 @@ forall (PreH1 : ((cur + 1) < mn)) (PreH2 : ((Znth i (text ++ ((0 : Int) :: (@Lis
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur + 1) < mn)) (PreH2 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH3 : ((Z.land cur 1) = (0 : Int))) (PreH4 : (i < n)) (PreH5 : (1 <= ((@Zlength Int) (text)))) (PreH6 : (((@Zlength Int) (text)) <= 200000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : ((-i) <= mn)) (PreH12 : (mn <= cur)) (PreH13 : (cur <= mx)) (PreH14 : (mx <= i)) (PreH15 : ((Z.land cur 1) = (Z.land i 1))) (PreH16 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -271,7 +327,7 @@ forall (PreH1 : ((cur + 1) < mn)) (PreH2 : ((Znth i (text ++ ((0 : Int) :: (@Lis
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur - 1) > mx)) (PreH2 : ((cur - 1) < mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH4 : ((Z.land cur 1) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -284,7 +340,7 @@ forall (PreH1 : ((cur - 1) > mx)) (PreH2 : ((cur - 1) < mn)) (PreH3 : ((Znth i (
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur - 1) > mx)) (PreH2 : ((cur - 1) < mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : ((Z.land cur 1) = (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -297,7 +353,7 @@ forall (PreH1 : ((cur - 1) > mx)) (PreH2 : ((cur - 1) < mn)) (PreH3 : ((Znth i (
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur - 1) > mx)) (PreH2 : ((cur - 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH4 : ((Z.land cur 1) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -310,7 +366,7 @@ forall (PreH1 : ((cur - 1) > mx)) (PreH2 : ((cur - 1) >= mn)) (PreH3 : ((Znth i 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur - 1) > mx)) (PreH2 : ((cur - 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : ((Z.land cur 1) = (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -323,7 +379,7 @@ forall (PreH1 : ((cur - 1) > mx)) (PreH2 : ((cur - 1) >= mn)) (PreH3 : ((Znth i 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur + 1) > mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : ((Z.land cur 1) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -337,7 +393,21 @@ forall (PreH1 : ((cur + 1) > mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
+  forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
+forall (PreH1 : ((cur + 1) > mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : ((Z.land cur 1) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mn" ) )) # Int |-> (mn))
+  ** ((( &( "cur" ) )) # Int |-> ((cur + 1)))
+  ** ((( &( "mx" ) )) # Int |-> ((cur + 1)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur + 1) > mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH4 : ((Z.land cur 1) = (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -351,7 +421,21 @@ forall (PreH1 : ((cur + 1) > mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
+  forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
+forall (PreH1 : ((cur + 1) > mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH4 : ((Z.land cur 1) = (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mn" ) )) # Int |-> (mn))
+  ** ((( &( "cur" ) )) # Int |-> ((cur + 1)))
+  ** ((( &( "mx" ) )) # Int |-> ((cur + 1)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) < mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH4 : ((Z.land cur 1) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -365,7 +449,21 @@ forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) < mn)) (PreH3 : ((Znth i 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
+  forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
+forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) < mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH4 : ((Z.land cur 1) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mn" ) )) # Int |-> ((cur - 1)))
+  ** ((( &( "cur" ) )) # Int |-> ((cur - 1)))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_29 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) < mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : ((Z.land cur 1) = (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -379,7 +477,21 @@ forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) < mn)) (PreH3 : ((Znth i 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_30 : Prop :=
+  forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
+forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) < mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : ((Z.land cur 1) = (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mn" ) )) # Int |-> ((cur - 1)))
+  ** ((( &( "cur" ) )) # Int |-> ((cur - 1)))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur + 1) <= mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : ((Z.land cur 1) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -393,7 +505,21 @@ forall (PreH1 : ((cur + 1) <= mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
+  forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
+forall (PreH1 : ((cur + 1) <= mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : ((Z.land cur 1) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mn" ) )) # Int |-> (mn))
+  ** ((( &( "cur" ) )) # Int |-> ((cur + 1)))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_33 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur + 1) <= mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH4 : ((Z.land cur 1) = (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -407,7 +533,21 @@ forall (PreH1 : ((cur + 1) <= mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_34 : Prop :=
+  forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
+forall (PreH1 : ((cur + 1) <= mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH4 : ((Z.land cur 1) = (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mn" ) )) # Int |-> (mn))
+  ** ((( &( "cur" ) )) # Int |-> ((cur + 1)))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_35 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH4 : ((Z.land cur 1) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -421,7 +561,21 @@ forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) >= mn)) (PreH3 : ((Znth i
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_36 : Prop :=
+  forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
+forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH4 : ((Z.land cur 1) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mn" ) )) # Int |-> (mn))
+  ** ((( &( "cur" ) )) # Int |-> ((cur - 1)))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_37 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : ((Z.land cur 1) = (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -435,7 +589,21 @@ forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) >= mn)) (PreH3 : ((Znth i
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_38 : Prop :=
+  forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
+forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : ((Z.land cur 1) = (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mn" ) )) # Int |-> (mn))
+  ** ((( &( "cur" ) )) # Int |-> ((cur - 1)))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= ((@Zlength Int) (text)))) (PreH3 : (((@Zlength Int) (text)) <= 200000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH5 : (n = ((@Zlength Int) (text)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((-i) <= mn)) (PreH9 : (mn <= cur)) (PreH10 : (cur <= mx)) (PreH11 : (mx <= i)) (PreH12 : ((Z.land cur 1) = (Z.land i 1))) (PreH13 : (FoldPrefixAlternatingState text i cur mn mx)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -898,6 +1066,18 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_25 : solver_safety_wit_25
   proof_of_solver_safety_wit_26 : solver_safety_wit_26
   proof_of_solver_safety_wit_27 : solver_safety_wit_27
+  proof_of_solver_safety_wit_28 : solver_safety_wit_28
+  proof_of_solver_safety_wit_29 : solver_safety_wit_29
+  proof_of_solver_safety_wit_30 : solver_safety_wit_30
+  proof_of_solver_safety_wit_31 : solver_safety_wit_31
+  proof_of_solver_safety_wit_32 : solver_safety_wit_32
+  proof_of_solver_safety_wit_33 : solver_safety_wit_33
+  proof_of_solver_safety_wit_34 : solver_safety_wit_34
+  proof_of_solver_safety_wit_35 : solver_safety_wit_35
+  proof_of_solver_safety_wit_36 : solver_safety_wit_36
+  proof_of_solver_safety_wit_37 : solver_safety_wit_37
+  proof_of_solver_safety_wit_38 : solver_safety_wit_38
+  proof_of_solver_safety_wit_39 : solver_safety_wit_39
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_entail_wit_1 : solver_entail_wit_1

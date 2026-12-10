@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Require Import SimpleC.EE.LLM_bench.Codeforces.GraphInstances.
 Require Import GraphLib.reachable.vpath.
@@ -44,7 +42,7 @@ Definition Spec (n : Z) (out : option (list (Z * Z)%type) * option (list (Z * Z)
   ((fst out = None /\ ~exists e, WrongTree n e) \/ exists e, fst out = Some e /\ WrongTree n e) /\
   ((snd out = None /\ ~exists e, CorrectTree n e) \/ exists e, snd out = Some e /\ CorrectTree n e).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 (** For the constructed double-star, the two root-distance parity classes
     have sizes [3] and [n - 3].  This arithmetic endpoint records the correct

@@ -5,6 +5,420 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_strategy_goal.
 From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_strategy_proof.
 
+Module Specs.
+Module hashtbl_clear.
+Definition default : naive_C_Rules.Spec ([ * struct "hashtbl"], void)%ctype :=
+  fun F =>
+ALL (m1: ((@list Z) -> (@option Z))),
+ALL (m2: (Z -> (@option Z))),
+HoareFun ([ * struct "hashtbl"], void)%ctype
+  (fun h =>
+  (“ (map_composable m1 m2 ) ”
+  &&  (store_hash_skeleton h m1 )
+  **  ((@store_map Z Z) store_uint m2 )))
+  (fun h (_ : unit) =>
+  (EX (m1_node: ((@list Z) -> (@option Z)))  (l: (@list Z))  (m_rem: ((@list Z) -> (@option Z)))  (list_head: Z) ,
+  “ (node_value_map m1_node m1 ) ”
+  &&  “ (remaining_after_bucket_index m1_node m_rem 211 ) ”
+  &&  ((&((h)  # "hashtbl" ->ₛ "bucks")) # Ptr  |-> 0)
+  **  ((&((h)  # "hashtbl" ->ₛ "top")) # Ptr  |-> 0)
+  **  (dll list_head 0 l )
+  **  ((@store_map (@list Z) Z) store_name m_rem )
+  **  ((@store_map Z Z) store_uint m2 )))
+  F.
+End hashtbl_clear.
+Module hashtbl_free_blist.
+Definition default : naive_C_Rules.Spec ([ * struct "blist"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (m1: ((@list Z) -> (@option Z))),
+ALL (m2: (Z -> (@option Z))),
+ALL (ks: (@list (@list Z))),
+HoareFun ([ * struct "blist"], void)%ctype
+  (fun bl =>
+  (“ (key_list_for_addrs m1 l ks ) ”
+  &&  (sll bl l )
+  **  ((@store_map (@list Z) Z) store_name m1 )
+  **  ((@store_map Z Z) store_uint m2 )))
+  (fun bl (_ : unit) =>
+  (((@store_map (@list Z) Z) store_name (KP.remove_keys (m1) (ks)) )
+  **  ((@store_map Z Z) store_uint m2 )))
+  F.
+End hashtbl_free_blist.
+Module init_hashtbl.
+Definition default : naive_C_Rules.Spec ([ * struct "hashtbl"], void)%ctype :=
+  fun F =>
+ALL (bucks_ph: Z),
+ALL (top_ph: Z),
+HoareFun ([ * struct "hashtbl"], void)%ctype
+  (fun h =>
+  (((&((h)  # "hashtbl" ->ₛ "bucks")) # Ptr  |-> bucks_ph)
+  **  ((&((h)  # "hashtbl" ->ₛ "top")) # Ptr  |-> top_ph)))
+  (fun h (_ : unit) =>
+  ((store_hash_skeleton h (@empty_map (@list Z) Z) )))
+  F.
+End init_hashtbl.
+Module create_bucks.
+Definition default : naive_C_Rules.Spec ([ * struct "hashtbl"], void)%ctype :=
+  fun F =>
+ALL (bucks_random: Z),
+HoareFun ([ * struct "hashtbl"], void)%ctype
+  (fun h =>
+  (((&((h)  # "hashtbl" ->ₛ "bucks")) # Ptr  |-> bucks_random)))
+  (fun h (_ : unit) =>
+  (EX (bucks_base: Z) ,
+  “ (bucket_cells_nonnull bucks_base ) ”
+  &&  ((&((h)  # "hashtbl" ->ₛ "bucks")) # Ptr  |-> bucks_base)
+  **  (PtrArray.full bucks_base 211 (zeros (211)) )))
+  F.
+End create_bucks.
+Module free_string.
+Definition default : naive_C_Rules.Spec ([ * i8], void)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (m1: ((@list Z) -> (@option Z))),
+ALL (m2: (Z -> (@option Z))),
+ALL (k: (@list Z)),
+HoareFun ([ * i8], void)%ctype
+  (fun key =>
+  (((@store_map (@list Z) Z) store_name m1 )
+  **  ((@store_map Z Z) store_uint m2 )
+  **  (store_string key k )
+  **  ((&((p)  # "blist" ->ₛ "key")) # Ptr  |-> key)))
+  (fun key (_ : unit) =>
+  (((@store_map (@list Z) Z) store_name m1 )
+  **  ((@store_map Z Z) store_uint m2 )))
+  F.
+End free_string.
+Module string_equal.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8], i32)%ctype :=
+  fun F =>
+ALL (k1_list: (@list Z)),
+ALL (k2_list: (@list Z)),
+HoareFun ([ * i8;  * i8], i32)%ctype
+  (fun '((_ as k1), (_ as k2)) =>
+  ((store_string k1 k1_list )
+  **  (store_string k2 k2_list )))
+  (fun '((_ as k1), (_ as k2)) retval =>
+(orp
+  (“ (retval = 0) ”
+  &&  “ (k1_list <> k2_list) ”
+  &&  (store_string k1 k1_list )
+  **  (store_string k2 k2_list ))
+  (“ (retval = 1) ”
+  &&  “ (k1_list = k2_list) ”
+  &&  (store_string k1 k1_list )
+  **  (store_string k2 k2_list ))))
+  F.
+End string_equal.
+Module hash_string.
+Definition default : naive_C_Rules.Spec ([ * i8], u32)%ctype :=
+  fun F =>
+ALL (k: (@list Z)),
+HoareFun ([ * i8], u32)%ctype
+  (fun key =>
+  ((store_string key k )))
+  (fun key retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval <= UINT_MAX) ”
+  &&  “ (retval = (hash_string_k (k))) ”
+  &&  (store_string key k )))
+  F.
+End hash_string.
+Module free_hashtbl_struct.
+Definition default : naive_C_Rules.Spec ([ * struct "hashtbl"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (m1: ((@list Z) -> (@option Z))),
+ALL (m2: (Z -> (@option Z))),
+ALL (list_head: Z),
+HoareFun ([ * struct "hashtbl"], void)%ctype
+  (fun h =>
+  (((&((h)  # "hashtbl" ->ₛ "top")) # Ptr  |-> 0)
+  **  ((&((h)  # "hashtbl" ->ₛ "bucks")) # Ptr  |-> 0)
+  **  (dll list_head 0 l )
+  **  ((@store_map (@list Z) Z) store_name m1 )
+  **  ((@store_map Z Z) store_uint m2 )))
+  (fun h (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_hashtbl_struct.
+Module free_blist.
+Definition default : naive_C_Rules.Spec ([ * struct "blist"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "blist"], void)%ctype
+  (fun b =>
+  (((&((b)  # "blist" ->ₛ "next")) # Ptr  |->_)))
+  (fun b (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_blist.
+Module free_blist_array.
+Definition default : naive_C_Rules.Spec ([ *  * struct "blist"], void)%ctype :=
+  fun F =>
+ALL (lh: (@list Z)),
+HoareFun ([ *  * struct "blist"], void)%ctype
+  (fun i =>
+  ((PtrArray.full i 211 lh )))
+  (fun i (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_blist_array.
+Module malloc_blist.
+Definition default : naive_C_Rules.Spec ([],  * struct "blist")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "blist")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  “ (&((retval)  # "blist" ->ₛ "next") <> 0) ”
+  &&  ((&((retval)  # "blist" ->ₛ "key")) # Ptr  |-> 0)
+  **  ((&((retval)  # "blist" ->ₛ "val")) # UInt  |-> 0)
+  **  ((&((retval)  # "blist" ->ₛ "next")) # Ptr  |-> 0)
+  **  ((&((retval)  # "blist" ->ₛ "down")) # Ptr  |-> 0)
+  **  ((&((retval)  # "blist" ->ₛ "up")) # Ptr  |-> 0)))
+  F.
+End malloc_blist.
+Module malloc_hashtbl.
+Definition default : naive_C_Rules.Spec ([],  * struct "hashtbl")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "hashtbl")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (EX (bucks_ph: Z)  (top_ph: Z) ,
+  “ (retval <> 0) ”
+  &&  ((&((retval)  # "hashtbl" ->ₛ "bucks")) # Ptr  |-> bucks_ph)
+  **  ((&((retval)  # "hashtbl" ->ₛ "top")) # Ptr  |-> top_ph)))
+  F.
+End malloc_hashtbl.
+Module malloc_blist_array.
+Definition default : naive_C_Rules.Spec ([],  *  * struct "blist")%ctype :=
+  fun F =>
+HoareFun ([],  *  * struct "blist")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (EX (content: (@list Z)) ,
+  “ (retval <> 0) ”
+  &&  “ (bucket_cells_nonnull retval ) ”
+  &&  (PtrArray.full retval 211 content )))
+  F.
+End malloc_blist_array.
+Module free_hashtbl.
+Definition default : naive_C_Rules.Spec ([ * struct "hashtbl"], void)%ctype :=
+  fun F =>
+ALL (m1: ((@list Z) -> (@option Z))),
+ALL (m2: (Z -> (@option Z))),
+HoareFun ([ * struct "hashtbl"], void)%ctype
+  (fun h =>
+  (“ (map_composable m1 m2 ) ”
+  &&  (store_hash_skeleton h m1 )
+  **  ((@store_map Z Z) store_uint m2 )))
+  (fun h (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_hashtbl.
+Module hashtbl_remove.
+Definition default : naive_C_Rules.Spec ([ * struct "hashtbl";  * i8;  * i32], u32)%ctype :=
+  fun F =>
+ALL (m1: ((@list Z) -> (@option Z))),
+ALL (m2: (Z -> (@option Z))),
+ALL (k: (@list Z)),
+HoareFun ([ * struct "hashtbl";  * i8;  * i32], u32)%ctype
+  (fun '((_ as h), ((_ as key), (_ as removed))) =>
+  (“ (map_composable m1 m2 ) ”
+  &&  (store_hash_skeleton h m1 )
+  **  ((@store_map Z Z) store_uint m2 )
+  **  (store_string key k )
+  **  ((removed) # Int  |->_)))
+  (fun '((_ as h), ((_ as key), (_ as removed))) retval =>
+(orp
+  (“ ((m1 (k)) = (@None Z)) ”
+  &&  “ (retval = 0) ”
+  &&  (store_hash_skeleton h (KP.remove_map (m1) (k)) )
+  **  (store_string key k )
+  **  ((removed) # Int  |-> 0)
+  **  ((@store_map Z Z) store_uint m2 ))
+  (EX (p: Z)  (v: Z)  (key0: Z)  (p_up: Z)  (p_down: Z) ,
+  “ ((m1 (k)) = ((@Some Z) (&((p)  # "blist" ->ₛ "val")))) ”
+  &&  “ ((m2 (&((p)  # "blist" ->ₛ "val"))) = ((@Some Z) (v))) ”
+  &&  “ (retval = v) ”
+  &&  (store_hash_skeleton h (KP.remove_map (m1) (k)) )
+  **  (store_string key k )
+  **  ((removed) # Int  |-> 1)
+  **  ((@store_map Z Z) store_uint (PV.remove_map (m2) (&((p)  # "blist" ->ₛ "val"))) )
+  **  ((&((p)  # "blist" ->ₛ "key")) # Ptr  |-> key0)
+  **  (store_string key0 k )
+  **  ((&((p)  # "blist" ->ₛ "up")) # Ptr  |-> p_up)
+  **  ((&((p)  # "blist" ->ₛ "down")) # Ptr  |-> p_down)
+  **  ((&((p)  # "blist" ->ₛ "val")) # UInt  |-> v))))
+  F.
+End hashtbl_remove.
+Module hashtbl_findref.
+Definition default : naive_C_Rules.Spec ([ * struct "hashtbl";  * i8],  * u32)%ctype :=
+  fun F =>
+ALL (m: ((@list Z) -> (@option Z))),
+ALL (k: (@list Z)),
+HoareFun ([ * struct "hashtbl";  * i8],  * u32)%ctype
+  (fun '((_ as h), (_ as key)) =>
+  ((store_hash_skeleton h m )
+  **  (store_string key k )))
+  (fun '((_ as h), (_ as key)) retval =>
+(orp
+  (“ ((m (k)) = (@None Z)) ”
+  &&  “ (retval = 0) ”
+  &&  (store_hash_skeleton h m )
+  **  (store_string key k ))
+  (EX (p: Z) ,
+  “ ((m (k)) = ((@Some Z) (&((p)  # "blist" ->ₛ "val")))) ”
+  &&  “ (retval = &((p)  # "blist" ->ₛ "val")) ”
+  &&  (store_hash_skeleton h m )
+  **  (store_string key k ))))
+  F.
+End hashtbl_findref.
+Module hashtbl_find.
+Definition default : naive_C_Rules.Spec ([ * struct "hashtbl";  * i8;  * i32], u32)%ctype :=
+  fun F =>
+ALL (m1: ((@list Z) -> (@option Z))),
+ALL (m2: (Z -> (@option Z))),
+ALL (k: (@list Z)),
+HoareFun ([ * struct "hashtbl";  * i8;  * i32], u32)%ctype
+  (fun '((_ as h), ((_ as key), (_ as valid))) =>
+  (“ (map_composable m1 m2 ) ”
+  &&  (store_hash_skeleton h m1 )
+  **  ((@store_map Z Z) store_uint m2 )
+  **  (store_string key k )
+  **  ((valid) # Int  |->_)))
+  (fun '((_ as h), ((_ as key), (_ as valid))) retval =>
+(orp
+  (“ ((m1 (k)) = (@None Z)) ”
+  &&  “ (retval = 0) ”
+  &&  (store_hash_skeleton h m1 )
+  **  ((@store_map Z Z) store_uint m2 )
+  **  (store_string key k )
+  **  ((valid) # Int  |-> 0))
+  (EX (p: Z)  (v: Z) ,
+  “ ((m1 (k)) = ((@Some Z) (p))) ”
+  &&  “ ((m2 (p)) = ((@Some Z) (v))) ”
+  &&  “ (retval = v) ”
+  &&  (store_hash_skeleton h m1 )
+  **  ((@store_map Z Z) store_uint m2 )
+  **  (store_string key k )
+  **  ((valid) # Int  |-> 1))))
+  F.
+End hashtbl_find.
+Module hashtbl_add.
+Definition default : naive_C_Rules.Spec ([ * struct "hashtbl";  * i8; u32], void)%ctype :=
+  fun F =>
+ALL (m1: ((@list Z) -> (@option Z))),
+ALL (m2: (Z -> (@option Z))),
+ALL (k: (@list Z)),
+HoareFun ([ * struct "hashtbl";  * i8; u32], void)%ctype
+  (fun '((_ as h), ((_ as key), (_ as val))) =>
+  (“ ((m1 (k)) = (@None Z)) ”
+  &&  (store_hash_skeleton h m1 )
+  **  ((@store_map Z Z) store_uint m2 )
+  **  (store_string key k )))
+  (fun '((_ as h), ((_ as key), (_ as val))) (_ : unit) =>
+  (EX (p: Z) ,
+  (store_hash_skeleton h (KP.insert_map (m1) (k) (&((p)  # "blist" ->ₛ "val"))) )
+  **  ((@store_map Z Z) store_uint (PV.insert_map (m2) (&((p)  # "blist" ->ₛ "val")) (val)) )))
+  F.
+End hashtbl_add.
+Module create_hashtbl.
+Definition default : naive_C_Rules.Spec ([],  * struct "hashtbl")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "hashtbl")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  ((store_hash_skeleton retval (@empty_map (@list Z) Z) )
+  **  ((@store_map Z Z) store_uint (@empty_map Z Z) )))
+  F.
+End create_hashtbl.
+End Specs.
+
+Module FnPtrSpec.
+Module hashtbl_clear.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "hashtbl_clear" ) ) Specs.hashtbl_clear.default.
+End hashtbl_clear.
+Module hashtbl_free_blist.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "hashtbl_free_blist" ) ) Specs.hashtbl_free_blist.default.
+End hashtbl_free_blist.
+Module init_hashtbl.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "init_hashtbl" ) ) Specs.init_hashtbl.default.
+End init_hashtbl.
+Module create_bucks.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "create_bucks" ) ) Specs.create_bucks.default.
+End create_bucks.
+Module free_string.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_string" ) ) Specs.free_string.default.
+End free_string.
+Module string_equal.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "string_equal" ) ) Specs.string_equal.default.
+End string_equal.
+Module hash_string.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "hash_string" ) ) Specs.hash_string.default.
+End hash_string.
+Module free_hashtbl_struct.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_hashtbl_struct" ) ) Specs.free_hashtbl_struct.default.
+End free_hashtbl_struct.
+Module free_blist.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_blist" ) ) Specs.free_blist.default.
+End free_blist.
+Module free_blist_array.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_blist_array" ) ) Specs.free_blist_array.default.
+End free_blist_array.
+Module malloc_blist.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_blist" ) ) Specs.malloc_blist.default.
+End malloc_blist.
+Module malloc_hashtbl.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_hashtbl" ) ) Specs.malloc_hashtbl.default.
+End malloc_hashtbl.
+Module malloc_blist_array.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_blist_array" ) ) Specs.malloc_blist_array.default.
+End malloc_blist_array.
+Module free_hashtbl.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_hashtbl" ) ) Specs.free_hashtbl.default.
+End free_hashtbl.
+Module hashtbl_remove.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "hashtbl_remove" ) ) Specs.hashtbl_remove.default.
+End hashtbl_remove.
+Module hashtbl_findref.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "hashtbl_findref" ) ) Specs.hashtbl_findref.default.
+End hashtbl_findref.
+Module hashtbl_find.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "hashtbl_find" ) ) Specs.hashtbl_find.default.
+End hashtbl_find.
+Module hashtbl_add.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "hashtbl_add" ) ) Specs.hashtbl_add.default.
+End hashtbl_add.
+Module create_hashtbl.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "create_hashtbl" ) ) Specs.create_hashtbl.default.
+End create_hashtbl.
+End FnPtrSpec.
+
 (*----- Function create_bucks -----*)
 
 Definition create_bucks_safety_wit_1 :=
@@ -49,6 +463,17 @@ forall (h: Z) (retval: Z) (content: (@list Z)) (bucks_base: Z) (i: Z)  (PreH1 : 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition create_bucks_safety_wit_5 :=
+forall (h: Z) (retval: Z) (content: (@list Z)) (bucks_base: Z) (i: Z)  (PreH1 : (i < 211)) (PreH2 : (0 <= i)) (PreH3 : (i <= 211)) (PreH4 : (bucket_cells_nonnull bucks_base )) (PreH5 : (((@sublist Z) (0) (i) (content)) = (zeros (i)))) (PreH6 : (retval <> 0)) (PreH7 : (bucket_cells_nonnull retval )),
+  (PtrArray.full bucks_base 211 ((@replace_Znth Z) (i) (0) (content)) )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((&((h)  # "hashtbl" ->ₛ "bucks")) # Ptr  |-> bucks_base)
+  **  ((( &( "h" ) )) # Ptr  |-> h)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition create_bucks_entail_wit_1 :=
@@ -6942,6 +7367,22 @@ forall (m1: ((@list Z) -> (@option Z))) (m2: (Z -> (@option Z))) (h: Z) (m1_node
 .
 
 Definition hashtbl_clear_safety_wit_11 :=
+forall (m1: ((@list Z) -> (@option Z))) (m2: (Z -> (@option Z))) (h: Z) (m1_node: ((@list Z) -> (@option Z))) (m_rem: ((@list Z) -> (@option Z))) (li: (@list Z)) (buck_i: Z) (lh: (@list Z)) (b: (Z -> (@option (Z * (@list Z))))) (l: (@list Z)) (ks_i: (@list (@list Z))) (top: Z) (i: Z) (h_bucks: Z)  (PreH1 : (i >= 0)) (PreH2 : (i < 211)) (PreH3 : (map_composable m1 m2 )) (PreH4 : (node_value_map m1_node m1 )) (PreH5 : (contain_all_correct_addrs m1_node b )) (PreH6 : (repr_all_heads lh b )) (PreH7 : (remaining_after_bucket_index m1_node m_rem i )) (PreH8 : (i >= 0)) (PreH9 : (i < 211)) (PreH10 : (key_list_for_addrs m_rem li ks_i )) (PreH11 : (current_bucket_key_list m_rem b i li ks_i )),
+  (PtrArray.full h_bucks 211 ((@replace_Znth Z) (i) (0) (((@replace_Znth Z) (i) (buck_i) (lh)))) )
+  **  ((@store_map (@list Z) Z) store_name (KP.remove_keys (m_rem) (ks_i)) )
+  **  ((@store_map Z Z) store_uint m2 )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((&((h)  # "hashtbl" ->ₛ "top")) # Ptr  |-> top)
+  **  ((( &( "h" ) )) # Ptr  |-> h)
+  **  (dll top 0 l )
+  **  ((&((h)  # "hashtbl" ->ₛ "bucks")) # Ptr  |-> h_bucks)
+  **  ((@store_map_missing_first_i_Z (Z * (@list Z))) store_sll b i )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition hashtbl_clear_safety_wit_12 :=
 forall (m1: ((@list Z) -> (@option Z))) (m2: (Z -> (@option Z))) (h: Z) (m1_node: ((@list Z) -> (@option Z))) (m_rem: ((@list Z) -> (@option Z))) (lh: (@list Z)) (b: (Z -> (@option (Z * (@list Z))))) (l: (@list Z)) (top: Z) (i: Z) (h_bucks: Z)  (PreH1 : (i >= 211)) (PreH2 : (map_composable m1 m2 )) (PreH3 : (node_value_map m1_node m1 )) (PreH4 : (contain_all_correct_addrs m1_node b )) (PreH5 : (repr_all_heads lh b )) (PreH6 : (remaining_after_bucket_index m1_node m_rem i )) (PreH7 : (i >= 211)),
   ((( &( "i" ) )) # Int  |-> i)
   **  ((&((h)  # "hashtbl" ->ₛ "top")) # Ptr  |-> top)
@@ -6955,7 +7396,7 @@ forall (m1: ((@list Z) -> (@option Z))) (m2: (Z -> (@option Z))) (h: Z) (m1_node
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition hashtbl_clear_safety_wit_12 :=
+Definition hashtbl_clear_safety_wit_13 :=
 forall (m1: ((@list Z) -> (@option Z))) (m2: (Z -> (@option Z))) (h: Z) (m1_node: ((@list Z) -> (@option Z))) (m_rem: ((@list Z) -> (@option Z))) (lh: (@list Z)) (b: (Z -> (@option (Z * (@list Z))))) (l: (@list Z)) (top: Z) (i: Z)  (PreH1 : (i >= 211)) (PreH2 : (map_composable m1 m2 )) (PreH3 : (node_value_map m1_node m1 )) (PreH4 : (contain_all_correct_addrs m1_node b )) (PreH5 : (repr_all_heads lh b )) (PreH6 : (remaining_after_bucket_index m1_node m_rem i )) (PreH7 : (i >= 211)),
   ((( &( "i" ) )) # Int  |-> i)
   **  ((&((h)  # "hashtbl" ->ₛ "top")) # Ptr  |-> top)
@@ -7281,6 +7722,7 @@ Axiom proof_of_create_bucks_safety_wit_1 : create_bucks_safety_wit_1.
 Axiom proof_of_create_bucks_safety_wit_2 : create_bucks_safety_wit_2.
 Axiom proof_of_create_bucks_safety_wit_3 : create_bucks_safety_wit_3.
 Axiom proof_of_create_bucks_safety_wit_4 : create_bucks_safety_wit_4.
+Axiom proof_of_create_bucks_safety_wit_5 : create_bucks_safety_wit_5.
 Axiom proof_of_create_bucks_entail_wit_1 : create_bucks_entail_wit_1.
 Axiom proof_of_create_bucks_entail_wit_2 : create_bucks_entail_wit_2.
 Axiom proof_of_create_bucks_return_wit_1 : create_bucks_return_wit_1.
@@ -7448,6 +7890,7 @@ Axiom proof_of_hashtbl_clear_safety_wit_9 : hashtbl_clear_safety_wit_9.
 Axiom proof_of_hashtbl_clear_safety_wit_10 : hashtbl_clear_safety_wit_10.
 Axiom proof_of_hashtbl_clear_safety_wit_11 : hashtbl_clear_safety_wit_11.
 Axiom proof_of_hashtbl_clear_safety_wit_12 : hashtbl_clear_safety_wit_12.
+Axiom proof_of_hashtbl_clear_safety_wit_13 : hashtbl_clear_safety_wit_13.
 Axiom proof_of_hashtbl_clear_entail_wit_1 : hashtbl_clear_entail_wit_1.
 Axiom proof_of_hashtbl_clear_entail_wit_2 : hashtbl_clear_entail_wit_2.
 Axiom proof_of_hashtbl_clear_return_wit_1 : hashtbl_clear_return_wit_1.

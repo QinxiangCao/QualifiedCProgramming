@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Sterbenz conditions for exact subtraction *)
 
-From Coq Require Import ZArith Reals.
+From Stdlib Require Import ZArith Reals.
 
 Require Import Zaux Raux Defs Generic_fmt Operations.
 

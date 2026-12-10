@@ -40,6 +40,12 @@ Proof. Admitted.
 Lemma proof_of_check_safety_wit_12 : check_safety_wit_12.
 Proof. Admitted.
 
+Lemma proof_of_check_safety_wit_13 : check_safety_wit_13.
+Proof. Admitted.
+
+Lemma proof_of_check_safety_wit_14 : check_safety_wit_14.
+Proof. Admitted.
+
 Lemma proof_of_check_partial_solve_wit_1 : check_partial_solve_wit_1.
 Proof. Admitted.
 

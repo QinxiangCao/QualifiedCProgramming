@@ -6,6 +6,346 @@ Local Open Scope sac.
 From SimpleC.StdLib Require Import string_strategy_goal.
 From SimpleC.StdLib Require Import string_strategy_proof.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32;  * i8;  * i8], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32;  * i8;  * i8], i32)%ctype
+  (fun '((_ as a), ((_ as b), ((_ as k), ((_ as x), (_ as y))))) =>
+  (“ (0 <= a) ”
+  &&  “ (1 <= b) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= (a + b )) ”
+  &&  “ ((a + b ) <= 200000) ”
+  &&  (CharArray.undef_full x ((a + b ) + 1 ) )
+  **  (CharArray.undef_full y ((a + b ) + 1 ) )))
+  (fun '((_ as a), ((_ as b), ((_ as k), ((_ as x), (_ as y))))) retval =>
+(orp
+  (EX (out: (@option ((@list Z) * (@list Z))))  (xs: (@list Z))  (ys: (@list Z))  (xbytes: (@list Z))  (ybytes: (@list Z)) ,
+  “ (Spec a b k out ) ”
+  &&  “ (out = ((@Some ((@list Z) * (@list Z))) (((@pair (@list Z) (@list Z)) (xs) (ys))))) ”
+  &&  “ (retval = 1) ”
+  &&  “ (((@Zlength Z) (xs)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (ys)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (xbytes)) = (a + b )) ”
+  &&  “ (((@Zlength Z) (ybytes)) = (a + b )) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < (a + b ))) -> (((Znth i xbytes 0) = ((Znth i xs 0) + 48 )) /\ ((Znth i ybytes 0) = ((Znth i ys 0) + 48 )))) ”
+  &&  (CharArray.full x ((a + b ) + 1 ) ((@app Z) (xbytes) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.full y ((a + b ) + 1 ) ((@app Z) (ybytes) (((@cons Z) (0) ((@nil Z))))) ))
+  (EX (out_2: (@option ((@list Z) * (@list Z)))) ,
+  “ (Spec a b k out_2 ) ”
+  &&  “ (out_2 = (@None ((@list Z) * (@list Z)))) ”
+  &&  “ (retval = 0) ”
+  &&  (CharArray.full_shape x ((a + b ) + 1 ) )
+  **  (CharArray.full_shape y ((a + b ) + 1 ) ))))
+  F.
+End solver.
+Module strncat.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (dst_str: (@list Z)),
+ALL (src_str: (@list Z)),
+HoareFun ([ * i8;  * i8; i32],  * i8)%ctype
+  (fun '((_ as dest), ((_ as src), (_ as n))) =>
+  (“ (valid_string dst_str ) ”
+  &&  “ (valid_string src_str ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ ((((string_length (dst_str)) + n ) + 1 ) < INT_MAX) ”
+  &&  (store_string dest dst_str )
+  **  (CharArray.undef_seg dest ((string_length (dst_str)) + 1 ) (((string_length (dst_str)) + n ) + 1 ) )
+  **  (store_string src src_str )))
+  (fun '((_ as dest), ((_ as src), (_ as n))) retval =>
+  (EX (out: (@list Z)) ,
+  “ (strncat_result dst_str src_str n out ) ”
+  &&  “ (retval = dest) ”
+  &&  (store_string dest out )
+  **  (CharArray.undef_seg dest ((string_length (out)) + 1 ) (((string_length (dst_str)) + n ) + 1 ) )
+  **  (store_string src src_str )))
+  F.
+End strncat.
+Module strcat.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8],  * i8)%ctype :=
+  fun F =>
+ALL (dst_str: (@list Z)),
+ALL (src_str: (@list Z)),
+HoareFun ([ * i8;  * i8],  * i8)%ctype
+  (fun '((_ as dest), (_ as src)) =>
+  (“ (valid_string dst_str ) ”
+  &&  “ (valid_string src_str ) ”
+  &&  “ ((((string_length (dst_str)) + (string_length (src_str)) ) + 1 ) < INT_MAX) ”
+  &&  (store_string dest dst_str )
+  **  (CharArray.undef_seg dest ((string_length (dst_str)) + 1 ) (((string_length (dst_str)) + (string_length (src_str)) ) + 1 ) )
+  **  (store_string src src_str )))
+  (fun '((_ as dest), (_ as src)) retval =>
+  (“ (retval = dest) ”
+  &&  (store_string dest ((@app Z) (dst_str) (src_str)) )
+  **  (store_string src src_str )))
+  F.
+End strcat.
+Module strncpy.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (src_str: (@list Z)),
+HoareFun ([ * i8;  * i8; i32],  * i8)%ctype
+  (fun '((_ as dest), ((_ as src), (_ as n))) =>
+  (“ (valid_string src_str ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (CharArray.undef_full dest n )
+  **  (store_string src src_str )))
+  (fun '((_ as dest), ((_ as src), (_ as n))) retval =>
+  (EX (out: (@list Z)) ,
+  “ (strncpy_content src_str n out ) ”
+  &&  “ (retval = dest) ”
+  &&  (CharArray.full dest n out )
+  **  (store_string src src_str )))
+  F.
+End strncpy.
+Module strcpy.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8],  * i8)%ctype :=
+  fun F =>
+ALL (src_str: (@list Z)),
+HoareFun ([ * i8;  * i8],  * i8)%ctype
+  (fun '((_ as dest), (_ as src)) =>
+  (“ (valid_string src_str ) ”
+  &&  “ ((string_length (src_str)) < INT_MAX) ”
+  &&  (CharArray.undef_full dest ((string_length (src_str)) + 1 ) )
+  **  (store_string src src_str )))
+  (fun '((_ as dest), (_ as src)) retval =>
+  (“ (retval = dest) ”
+  &&  (store_string dest src_str )
+  **  (store_string src src_str )))
+  F.
+End strcpy.
+Module strncmp.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32], i32)%ctype :=
+  fun F =>
+ALL (str1: (@list Z)),
+ALL (str2: (@list Z)),
+HoareFun ([ * i8;  * i8; i32], i32)%ctype
+  (fun '((_ as s1), ((_ as s2), (_ as n))) =>
+  (“ (valid_string str1 ) ”
+  &&  “ (valid_string str2 ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ ((string_length (str1)) < INT_MAX) ”
+  &&  “ ((string_length (str2)) < INT_MAX) ”
+  &&  (store_string s1 str1 )
+  **  (store_string s2 str2 )))
+  (fun '((_ as s1), ((_ as s2), (_ as n))) retval =>
+  (“ (strncmp_result str1 str2 n retval ) ”
+  &&  (store_string s1 str1 )
+  **  (store_string s2 str2 )))
+  F.
+End strncmp.
+Module strcmp.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8], i32)%ctype :=
+  fun F =>
+ALL (str1: (@list Z)),
+ALL (str2: (@list Z)),
+HoareFun ([ * i8;  * i8], i32)%ctype
+  (fun '((_ as s1), (_ as s2)) =>
+  (“ (valid_string str1 ) ”
+  &&  “ (valid_string str2 ) ”
+  &&  “ ((string_length (str1)) < INT_MAX) ”
+  &&  “ ((string_length (str2)) < INT_MAX) ”
+  &&  (store_string s1 str1 )
+  **  (store_string s2 str2 )))
+  (fun '((_ as s1), (_ as s2)) retval =>
+  (“ (strcmp_result str1 str2 retval ) ”
+  &&  (store_string s1 str1 )
+  **  (store_string s2 str2 )))
+  F.
+End strcmp.
+Module strchr.
+Definition default : naive_C_Rules.Spec ([ * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (str: (@list Z)),
+HoareFun ([ * i8; i32],  * i8)%ctype
+  (fun '((_ as s), (_ as c)) =>
+  (“ (valid_string str ) ”
+  &&  “ (0 <= c) ”
+  &&  “ (c <= 127) ”
+  &&  “ ((string_length (str)) < INT_MAX) ”
+  &&  (store_string s str )))
+  (fun '((_ as s), (_ as c)) retval =>
+  (“ (strchr_result str c retval s ) ”
+  &&  (store_string s str )))
+  F.
+End strchr.
+Module memchr.
+Definition default : naive_C_Rules.Spec ([ * i8; i32; i32],  * i8)%ctype :=
+  fun F =>
+ALL (bytes: (@list Z)),
+HoareFun ([ * i8; i32; i32],  * i8)%ctype
+  (fun '((_ as s), ((_ as c), (_ as n))) =>
+  (“ (all_ascii bytes ) ”
+  &&  “ (((@Zlength Z) (bytes)) = n) ”
+  &&  “ (0 <= c) ”
+  &&  “ (c <= 127) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (CharArray.full s n bytes )))
+  (fun '((_ as s), ((_ as c), (_ as n))) retval =>
+  (“ (memchr_result bytes c n retval s ) ”
+  &&  (CharArray.full s n bytes )))
+  F.
+End memchr.
+Module memset.
+Definition default : naive_C_Rules.Spec ([ * i8; i32; i32],  * i8)%ctype :=
+  fun F =>
+HoareFun ([ * i8; i32; i32],  * i8)%ctype
+  (fun '((_ as s), ((_ as c), (_ as n))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (0 <= c) ”
+  &&  “ (c <= 127) ”
+  &&  (CharArray.undef_full s n )))
+  (fun '((_ as s), ((_ as c), (_ as n))) retval =>
+  (“ (retval = s) ”
+  &&  (CharArray.full s n ((@repeat_Z Z) (c) (n)) )))
+  F.
+End memset.
+Module memmove.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (bytes: (@list Z)),
+ALL (memory: (@list Z)),
+ALL (base: Z),
+ALL (source: Z),
+ALL (destination: Z),
+ALL (mode: Z),
+ALL (dest0: Z),
+ALL (src0: Z),
+ALL (n0: Z),
+HoareFun ([ * i8;  * i8; i32],  * i8)%ctype
+  (fun '((_ as dest), ((_ as src), (_ as n))) =>
+(orp
+  (“ (dest = dest0) ”
+  &&  “ (src = src0) ”
+  &&  “ (n = n0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (mode = 1) ”
+  &&  “ (all_ascii memory ) ”
+  &&  “ (0 <= source) ”
+  &&  “ (0 <= destination) ”
+  &&  “ ((source + n ) <= ((@Zlength Z) (memory))) ”
+  &&  “ ((destination + n ) <= ((@Zlength Z) (memory))) ”
+  &&  “ (src = (base + source )) ”
+  &&  “ (dest = (base + destination )) ”
+  &&  (CharArray.full base ((@Zlength Z) (memory)) memory ))
+  (“ (dest = dest0) ”
+  &&  “ (src = src0) ”
+  &&  “ (n = n0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (mode = 0) ”
+  &&  “ (all_ascii bytes ) ”
+  &&  “ (((@Zlength Z) (bytes)) = n) ”
+  &&  (CharArray.undef_full dest n )
+  **  (CharArray.full src n bytes ))))
+  (fun '((_ as dest), ((_ as src), (_ as n))) retval =>
+(orp
+  (“ (retval = dest0) ”
+  &&  “ (mode = 1) ”
+  &&  (CharArray.full base ((@Zlength Z) (memory)) (memmove_content (memory) (source) (destination) (n0)) ))
+  (“ (retval = dest0) ”
+  &&  “ (mode = 0) ”
+  &&  (CharArray.full dest0 n0 bytes )
+  **  (CharArray.full src0 n0 bytes ))))
+  F.
+End memmove.
+Module memcpy.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (bytes: (@list Z)),
+HoareFun ([ * i8;  * i8; i32],  * i8)%ctype
+  (fun '((_ as dest), ((_ as src), (_ as n))) =>
+  (“ (all_ascii bytes ) ”
+  &&  “ (((@Zlength Z) (bytes)) = n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (CharArray.undef_full dest n )
+  **  (CharArray.full src n bytes )))
+  (fun '((_ as dest), ((_ as src), (_ as n))) retval =>
+  (“ (retval = dest) ”
+  &&  (CharArray.full dest n bytes )
+  **  (CharArray.full src n bytes )))
+  F.
+End memcpy.
+Module strlen.
+Definition default : naive_C_Rules.Spec ([ * i8], i32)%ctype :=
+  fun F =>
+ALL (str: (@list Z)),
+HoareFun ([ * i8], i32)%ctype
+  (fun s =>
+  (“ (valid_string str ) ”
+  &&  “ ((string_length (str)) < INT_MAX) ”
+  &&  (store_string s str )))
+  (fun s retval =>
+  (“ (retval = (string_length (str))) ”
+  &&  (store_string s str )))
+  F.
+End strlen.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module strncat.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strncat" ) ) Specs.strncat.default.
+End strncat.
+Module strcat.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strcat" ) ) Specs.strcat.default.
+End strcat.
+Module strncpy.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strncpy" ) ) Specs.strncpy.default.
+End strncpy.
+Module strcpy.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strcpy" ) ) Specs.strcpy.default.
+End strcpy.
+Module strncmp.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strncmp" ) ) Specs.strncmp.default.
+End strncmp.
+Module strcmp.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strcmp" ) ) Specs.strcmp.default.
+End strcmp.
+Module strchr.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strchr" ) ) Specs.strchr.default.
+End strchr.
+Module memchr.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memchr" ) ) Specs.memchr.default.
+End memchr.
+Module memset.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memset" ) ) Specs.memset.default.
+End memset.
+Module memmove.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memmove" ) ) Specs.memmove.default.
+End memmove.
+Module memcpy.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memcpy" ) ) Specs.memcpy.default.
+End memcpy.
+Module strlen.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strlen" ) ) Specs.strlen.default.
+End strlen.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -58,6 +398,23 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < b)) (PreH
 
 Definition solver_safety_wit_4 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < b)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b)),
+  (CharArray.full x (i + 1 ) ((@app Z) (((@repeat_Z Z) (49) (i))) (((@cons Z) (49) ((@nil Z))))) )
+  **  (CharArray.undef_seg x (i + 1 ) (n + 1 ) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (CharArray.undef_full y (n + 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_5 :=
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < b)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i <= b)),
   ((( &( "a" ) )) # Int  |-> a)
   **  ((( &( "b" ) )) # Int  |-> b)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -73,7 +430,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < b)) (PreH
   &&  “ ((INT_MIN) <= 49) ”
 .
 
-Definition solver_safety_wit_5 :=
+Definition solver_safety_wit_6 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
   (CharArray.full x (i + 1 ) ((@app Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b )))))) (((@cons Z) (48) ((@nil Z))))) )
   **  (CharArray.undef_seg x (i + 1 ) (n + 1 ) )
@@ -90,7 +447,24 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_6 :=
+Definition solver_safety_wit_7 :=
+forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
+  (CharArray.full x (i + 1 ) ((@app Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@repeat_Z Z) (48) ((i - b )))))) (((@cons Z) (48) ((@nil Z))))) )
+  **  (CharArray.undef_seg x (i + 1 ) (n + 1 ) )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "y" ) )) # Ptr  |-> y)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (CharArray.undef_full y (n + 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_8 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
   ((( &( "a" ) )) # Int  |-> a)
   **  ((( &( "b" ) )) # Int  |-> b)
@@ -107,7 +481,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH
   &&  “ ((INT_MIN) <= 48) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_9 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)),
   ((( &( "a" ) )) # Int  |-> a)
   **  ((( &( "b" ) )) # Int  |-> b)
@@ -123,7 +497,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z)  (PreH1 : (i >= n)) (Pre
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_10 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 <= n)) (PreH8 : ((n + 1 ) < INT_MAX)) (PreH9 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH10 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "a" ) )) # Int  |-> a)
   **  ((( &( "b" ) )) # Int  |-> b)
@@ -138,7 +512,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH
   &&  “ ((INT_MIN) <= (n + 1 )) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_11 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 <= n)) (PreH8 : ((n + 1 ) < INT_MAX)) (PreH9 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH10 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "a" ) )) # Int  |-> a)
   **  ((( &( "b" ) )) # Int  |-> b)
@@ -153,7 +527,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_12 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 <= n)) (PreH8 : ((n + 1 ) < INT_MAX)) (PreH9 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH10 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
   **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
@@ -168,7 +542,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_13 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (k = 0)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (CanonicalGambit a b k )),
   ((( &( "a" ) )) # Int  |-> a)
   **  ((( &( "b" ) )) # Int  |-> b)
@@ -183,7 +557,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_14 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k <> 0)) (PreH2 : (n = (a + b ))) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (0 <= n)) (PreH9 : ((n + 1 ) < INT_MAX)) (PreH10 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH11 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
   **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
@@ -198,7 +572,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k <> 0)) (PreH2 : (n
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_15 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (a <> 0)) (PreH2 : (k <> 0)) (PreH3 : (n = (a + b ))) (PreH4 : (0 <= a)) (PreH5 : (1 <= b)) (PreH6 : (0 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 200000)) (PreH9 : (0 <= n)) (PreH10 : ((n + 1 ) < INT_MAX)) (PreH11 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH12 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
   **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
@@ -213,7 +587,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (a <> 0)) (PreH2 : (k
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_16 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (b >= 2)) (PreH2 : (a <> 0)) (PreH3 : (k <> 0)) (PreH4 : (n = (a + b ))) (PreH5 : (0 <= a)) (PreH6 : (1 <= b)) (PreH7 : (0 <= k)) (PreH8 : (k <= n)) (PreH9 : (n <= 200000)) (PreH10 : (0 <= n)) (PreH11 : ((n + 1 ) < INT_MAX)) (PreH12 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH13 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
   **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
@@ -228,7 +602,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (b >= 2)) (PreH2 : (a
   &&  “ ((INT_MIN) <= (n - 2 )) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_17 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (b >= 2)) (PreH2 : (a <> 0)) (PreH3 : (k <> 0)) (PreH4 : (n = (a + b ))) (PreH5 : (0 <= a)) (PreH6 : (1 <= b)) (PreH7 : (0 <= k)) (PreH8 : (k <= n)) (PreH9 : (n <= 200000)) (PreH10 : (0 <= n)) (PreH11 : ((n + 1 ) < INT_MAX)) (PreH12 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH13 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   (CharArray.full y (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
   **  (CharArray.full x (n + 1 ) ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )
@@ -243,7 +617,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (b >= 2)) (PreH2 : (a
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_18 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (k > (n - 2 ))) (PreH9 : (GambitImpossible a b k )),
   ((( &( "a" ) )) # Int  |-> a)
   **  ((( &( "b" ) )) # Int  |-> b)
@@ -258,7 +632,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_19 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b < 2)) (PreH9 : (GambitImpossible a b k )),
   ((( &( "a" ) )) # Int  |-> a)
   **  ((( &( "b" ) )) # Int  |-> b)
@@ -273,7 +647,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_20 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 < k)) (PreH3 : (0 <= a)) (PreH4 : (1 <= b)) (PreH5 : (0 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (a = 0)) (PreH9 : (GambitImpossible a b k )),
   ((( &( "a" ) )) # Int  |-> a)
   **  ((( &( "b" ) )) # Int  |-> b)
@@ -288,7 +662,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (n = (a + b ))) (PreH
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_21 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k <= a)) (PreH2 : (k <= (n - 2 ))) (PreH3 : (b >= 2)) (PreH4 : (a <> 0)) (PreH5 : (k <> 0)) (PreH6 : (n = (a + b ))) (PreH7 : (0 <= a)) (PreH8 : (1 <= b)) (PreH9 : (0 <= k)) (PreH10 : (k <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH15 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
@@ -305,7 +679,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k <= a)) (PreH2 : (k
   &&  “ ((INT_MIN) <= (b - 1 )) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_22 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k <= a)) (PreH2 : (k <= (n - 2 ))) (PreH3 : (b >= 2)) (PreH4 : (a <> 0)) (PreH5 : (k <> 0)) (PreH6 : (n = (a + b ))) (PreH7 : (0 <= a)) (PreH8 : (1 <= b)) (PreH9 : (0 <= k)) (PreH10 : (k <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH15 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
@@ -322,7 +696,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k <= a)) (PreH2 : (k
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_23 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k <= a)) (PreH2 : (k <= (n - 2 ))) (PreH3 : (b >= 2)) (PreH4 : (a <> 0)) (PreH5 : (k <> 0)) (PreH6 : (n = (a + b ))) (PreH7 : (0 <= a)) (PreH8 : (1 <= b)) (PreH9 : (0 <= k)) (PreH10 : (k <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH15 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |-> (b - 1 ))
@@ -339,7 +713,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k <= a)) (PreH2 : (k
   &&  “ ((INT_MIN) <= ((b - 1 ) + k )) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_24 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k > a)) (PreH2 : (k <= (n - 2 ))) (PreH3 : (b >= 2)) (PreH4 : (a <> 0)) (PreH5 : (k <> 0)) (PreH6 : (n = (a + b ))) (PreH7 : (0 <= a)) (PreH8 : (1 <= b)) (PreH9 : (0 <= k)) (PreH10 : (k <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH15 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
@@ -356,7 +730,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k > a)) (PreH2 : (k 
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_25 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k > a)) (PreH2 : (k <= (n - 2 ))) (PreH3 : (b >= 2)) (PreH4 : (a <> 0)) (PreH5 : (k <> 0)) (PreH6 : (n = (a + b ))) (PreH7 : (0 <= a)) (PreH8 : (1 <= b)) (PreH9 : (0 <= k)) (PreH10 : (k <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH15 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
@@ -373,7 +747,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k > a)) (PreH2 : (k 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_26 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k > a)) (PreH2 : (k <= (n - 2 ))) (PreH3 : (b >= 2)) (PreH4 : (a <> 0)) (PreH5 : (k <> 0)) (PreH6 : (n = (a + b ))) (PreH7 : (0 <= a)) (PreH8 : (1 <= b)) (PreH9 : (0 <= k)) (PreH10 : (k <= n)) (PreH11 : (n <= 200000)) (PreH12 : (0 <= n)) (PreH13 : ((n + 1 ) < INT_MAX)) (PreH14 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH15 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "j" ) )) # Int  |-> (n - 1 ))
   **  ((( &( "i" ) )) # Int  |->_)
@@ -390,7 +764,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (k > a)) (PreH2 : (k 
   &&  “ ((INT_MIN) <= ((n - 1 ) - k )) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_27 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= (b - 1 ))) (PreH2 : ((b - 1 ) < ((b - 1 ) + k ))) (PreH3 : (((b - 1 ) + k ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k <= a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "i" ) )) # Int  |-> (b - 1 ))
   **  ((( &( "j" ) )) # Int  |-> ((b - 1 ) + k ))
@@ -407,7 +781,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= (b - 1 ))) (Pre
   &&  “ ((INT_MIN) <= 48) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_28 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= ((n - 1 ) - k ))) (PreH2 : (((n - 1 ) - k ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k > a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   ((( &( "i" ) )) # Int  |-> ((n - 1 ) - k ))
   **  ((( &( "j" ) )) # Int  |-> (n - 1 ))
@@ -424,7 +798,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= ((n - 1 ) - k )
   &&  “ ((INT_MIN) <= 48) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_29 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= (b - 1 ))) (PreH2 : ((b - 1 ) < ((b - 1 ) + k ))) (PreH3 : (((b - 1 ) + k ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k <= a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   (CharArray.full y (n + 1 ) ((@replace_Znth Z) ((b - 1 )) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) )
   **  ((( &( "i" ) )) # Int  |-> (b - 1 ))
@@ -441,7 +815,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= (b - 1 ))) (Pre
   &&  “ ((INT_MIN) <= 49) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_30 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= ((n - 1 ) - k ))) (PreH2 : (((n - 1 ) - k ) < (n - 1 ))) (PreH3 : ((n - 1 ) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k > a)) (PreH11 : (k <= (n - 2 ))) (PreH12 : (b >= 2)) (PreH13 : (a <> 0)) (PreH14 : (k <> 0)) (PreH15 : (n = (a + b ))) (PreH16 : (0 <= a)) (PreH17 : (1 <= b)) (PreH18 : (0 <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : (0 <= n)) (PreH22 : ((n + 1 ) < INT_MAX)) (PreH23 : (all_ascii ((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))) )) (PreH24 : (((@Zlength Z) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) = (n + 1 ))),
   (CharArray.full y (n + 1 ) ((@replace_Znth Z) (((n - 1 ) - k )) (48) (((@app Z) (((@repeat_Z Z) (49) (b))) (((@app Z) (((@repeat_Z Z) (48) (a))) (((@cons Z) (0) ((@nil Z))))))))) )
   **  ((( &( "i" ) )) # Int  |-> ((n - 1 ) - k ))
@@ -458,7 +832,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z)  (PreH1 : (1 <= ((n - 1 ) - k )
   &&  “ ((INT_MIN) <= 49) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_31 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z) (j: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 < k)) (PreH8 : (0 < a)) (PreH9 : (2 <= b)) (PreH10 : (k <= (n - 2 ))) (PreH11 : (1 <= i)) (PreH12 : (i < j)) (PreH13 : (j < n)) (PreH14 : ((j - i ) = k)) (PreH15 : (k > a)) (PreH16 : (j = (n - 1 ))) (PreH17 : (i = (j - k ))) (PreH18 : (CanonicalGambit a b k )),
   ((( &( "a" ) )) # Int  |-> a)
   **  ((( &( "b" ) )) # Int  |-> b)
@@ -475,7 +849,7 @@ forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z) (j: Z)  (PreH1 : (n = (a
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_32 :=
 forall (a: Z) (b: Z) (k: Z) (x: Z) (y: Z) (n: Z) (i: Z) (j: Z)  (PreH1 : (n = (a + b ))) (PreH2 : (0 <= a)) (PreH3 : (1 <= b)) (PreH4 : (0 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : (0 < k)) (PreH8 : (0 < a)) (PreH9 : (2 <= b)) (PreH10 : (k <= (n - 2 ))) (PreH11 : (1 <= i)) (PreH12 : (i < j)) (PreH13 : (j < n)) (PreH14 : ((j - i ) = k)) (PreH15 : (k <= a)) (PreH16 : (i = (b - 1 ))) (PreH17 : (j = (i + k ))) (PreH18 : (CanonicalGambit a b k )),
   ((( &( "a" ) )) # Int  |-> a)
   **  ((( &( "b" ) )) # Int  |-> b)
@@ -1459,6 +1833,8 @@ Axiom proof_of_solver_safety_wit_27 : solver_safety_wit_27.
 Axiom proof_of_solver_safety_wit_28 : solver_safety_wit_28.
 Axiom proof_of_solver_safety_wit_29 : solver_safety_wit_29.
 Axiom proof_of_solver_safety_wit_30 : solver_safety_wit_30.
+Axiom proof_of_solver_safety_wit_31 : solver_safety_wit_31.
+Axiom proof_of_solver_safety_wit_32 : solver_safety_wit_32.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

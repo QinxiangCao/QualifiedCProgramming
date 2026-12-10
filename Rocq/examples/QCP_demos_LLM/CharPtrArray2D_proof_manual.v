@@ -24,7 +24,7 @@ Proof.
   - Goal_apply proof_of_check_dict_case_safety_wit_39_split_goal_2.
 Qed.
 
-Lemma proof_of_check_dict_case_safety_wit_40_split_goal_1 : check_dict_case_safety_wit_40_split_goal_1.
+Lemma proof_of_check_dict_case_safety_wit_41_split_goal_1 : check_dict_case_safety_wit_41_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (PreH16 k (conj PreH11 PreH12)) as [[Hpos Hbound] Hzero].
@@ -32,16 +32,16 @@ Proof.
   lia || int_auto.
 Qed.
 
-Lemma proof_of_check_dict_case_safety_wit_40_split_goal_2 : check_dict_case_safety_wit_40_split_goal_2.
+Lemma proof_of_check_dict_case_safety_wit_41_split_goal_2 : check_dict_case_safety_wit_41_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_check_dict_case_safety_wit_40 : check_dict_case_safety_wit_40.
+Lemma proof_of_check_dict_case_safety_wit_41 : check_dict_case_safety_wit_41.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_check_dict_case_safety_wit_40_split_goal_1.
-  - Goal_apply proof_of_check_dict_case_safety_wit_40_split_goal_2.
+  - Goal_apply proof_of_check_dict_case_safety_wit_41_split_goal_1.
+  - Goal_apply proof_of_check_dict_case_safety_wit_41_split_goal_2.
 Qed.
 
 Lemma proof_of_check_dict_case_entail_wit_2_split_goal_spatial : check_dict_case_entail_wit_2_split_goal_spatial.

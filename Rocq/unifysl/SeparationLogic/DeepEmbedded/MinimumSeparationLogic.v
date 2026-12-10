@@ -1,10 +1,8 @@
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Relations.Relation_Definitions.
+From Stdlib Require Import Classical_Prop.
+From Corelib Require Import RelationClasses Relation_Definitions.
 Require Import Logic.lib.Coqlib.
 Require Import Logic.lib.Ensembles_ext.
-Require Import Coq.Logic.ProofIrrelevance.
-Require Import Coq.omega.Omega.
+From Stdlib Require Import ProofIrrelevance.
 Require Import Logic.lib.Bijection.
 Require Import Logic.lib.Countable.
 Require Import Logic.GeneralLogic.Base.

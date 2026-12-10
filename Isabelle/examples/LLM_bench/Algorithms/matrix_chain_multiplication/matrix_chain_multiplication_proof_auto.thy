@@ -1,0 +1,220 @@
+theory matrix_chain_multiplication_proof_auto
+  imports matrix_chain_multiplication_goal
+begin
+
+context
+begin
+interpretation rules?: QCP32BE_Rules by unfold_locales
+interpretation vc: matrix_chain_multiplication_goal.matrix_chain_multiplication_goal_Operations by unfold_locales
+unbundle qcp_sac
+
+unbundle qcp_integer_notation
+unbundle qcp_c_notation
+unbundle qcp_typed_store
+
+local_setup \<open>Printer_External_Syntax.bind [("Forall", "List.list_all")]\<close>
+
+lemma proof_of_matrixChainMinCost_safety_wit_1 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_1"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_2 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_2"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_3 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_3"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_4 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_4"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_5 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_5"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_6 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_6"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_7 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_7"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_8 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_8"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_9 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_9"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_10 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_10"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_11 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_11"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_12 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_12"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_13 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_13"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_14 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_14"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_15 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_15"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_16 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_16"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_17 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_17"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_18 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_18"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_19 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_19"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_20 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_20"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_21 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_21"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_22 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_22"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_23 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_23"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_24 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_24"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_25 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_25"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_26 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_26"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_27 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_27"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_28 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_28"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_29 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_29"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_30 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_30"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_31 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_31"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_32 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_32"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_33 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_33"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_34 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_34"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_35 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_35"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_36 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_36"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_37 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_37"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_38 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_38"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_39 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_39"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_40 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_40"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_41 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_41"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_42 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_42"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_43 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_43"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_44 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_44"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_45 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_45"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_46 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_46"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_47 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_47"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_48 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_48"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_49 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_49"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_50 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_50"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_51 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_51"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_52 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_52"
+  sorry
+
+lemma proof_of_matrixChainMinCost_safety_wit_53 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_safety_wit_53"
+  sorry
+
+lemma proof_of_matrixChainMinCost_return_wit_1 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_return_wit_1"
+  sorry
+
+lemma proof_of_matrixChainMinCost_partial_solve_wit_1 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_partial_solve_wit_1"
+  sorry
+
+lemma proof_of_matrixChainMinCost_partial_solve_wit_2 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_partial_solve_wit_2"
+  sorry
+
+lemma proof_of_matrixChainMinCost_partial_solve_wit_3 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_partial_solve_wit_3"
+  sorry
+
+lemma proof_of_matrixChainMinCost_partial_solve_wit_4 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_partial_solve_wit_4"
+  sorry
+
+lemma proof_of_matrixChainMinCost_partial_solve_wit_5 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_partial_solve_wit_5"
+  sorry
+
+lemma proof_of_matrixChainMinCost_partial_solve_wit_6 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_partial_solve_wit_6"
+  sorry
+
+lemma proof_of_matrixChainMinCost_partial_solve_wit_7 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_partial_solve_wit_7"
+  sorry
+
+lemma proof_of_matrixChainMinCost_partial_solve_wit_8 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_partial_solve_wit_8"
+  sorry
+
+lemma proof_of_matrixChainMinCost_partial_solve_wit_9 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_partial_solve_wit_9"
+  sorry
+
+lemma proof_of_matrixChainMinCost_partial_solve_wit_10 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_partial_solve_wit_10"
+  sorry
+
+lemma proof_of_matrixChainMinCost_partial_solve_wit_11 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_partial_solve_wit_11"
+  sorry
+
+lemma proof_of_matrixChainMinCost_partial_solve_wit_12 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_partial_solve_wit_12"
+  sorry
+
+lemma proof_of_matrixChainMinCost_partial_solve_wit_13 [matrix_chain_multiplication_goal_vc_proofs]: "vc.matrixChainMinCost_partial_solve_wit_13"
+  sorry
+
+end
+
+end

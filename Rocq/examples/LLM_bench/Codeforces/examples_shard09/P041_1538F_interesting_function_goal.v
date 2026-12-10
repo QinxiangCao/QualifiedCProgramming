@@ -3,6 +3,49 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P041_1538F_interesting_function_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i64; i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64; i64], i64)%ctype
+  (fun '((_ as l), (_ as r)) =>
+  (“ (1 <= l) ”
+  &&  “ (l < r) ”
+  &&  “ (r <= 1000000000) ”
+  &&  emp))
+  (fun '((_ as l), (_ as r)) retval =>
+  (“ (Spec l r retval ) ”
+  &&  emp))
+  F.
+End solver.
+Module changed_upto.
+Definition default : naive_C_Rules.Spec ([i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64], i64)%ctype
+  (fun x =>
+  (“ (1 <= x) ”
+  &&  “ (x <= 1000000000) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval <= 1111111111) ”
+  &&  “ (DecimalPrefixTotal x retval ) ”
+  &&  emp))
+  F.
+End changed_upto.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module changed_upto.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "changed_upto" ) ) Specs.changed_upto.default.
+End changed_upto.
+End FnPtrSpec.
+
 (*----- Function changed_upto -----*)
 
 Definition changed_upto_safety_wit_1 :=

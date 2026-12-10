@@ -15,9 +15,9 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B
   proof_of_solver_safety_wit_6 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_6
   proof_of_solver_safety_wit_7 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_7
   proof_of_solver_safety_wit_8 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_8
+  proof_of_solver_safety_wit_9 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_9
   proof_of_solver_safety_wit_10 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_10
   proof_of_solver_safety_wit_11 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_11
-  proof_of_solver_safety_wit_12 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_12
   proof_of_solver_safety_wit_13 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_13
   proof_of_solver_safety_wit_14 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_14
   proof_of_solver_safety_wit_15 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_15
@@ -26,6 +26,11 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B
   proof_of_solver_safety_wit_18 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_18
   proof_of_solver_safety_wit_19 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_19
   proof_of_solver_safety_wit_20 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_20
+  proof_of_solver_safety_wit_21 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_21
+  proof_of_solver_safety_wit_22 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_22
+  proof_of_solver_safety_wit_23 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_23
+  proof_of_solver_safety_wit_24 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_24
+  proof_of_solver_safety_wit_25 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_safety_wit_25
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_partial_solve_wit_3
@@ -39,7 +44,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B
   proof_of_solver_partial_solve_wit_11 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_partial_solve_wit_11
   proof_of_solver_partial_solve_wit_12 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_partial_solve_wit_12
   proof_of_solver_partial_solve_wit_13 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_auto.proof_of_solver_partial_solve_wit_13
-  proof_of_solver_safety_wit_9 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_manual.proof_of_solver_safety_wit_9
+  proof_of_solver_safety_wit_12 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_manual.proof_of_solver_safety_wit_12
   proof_of_solver_entail_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_manual.proof_of_solver_entail_wit_1
   proof_of_solver_entail_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_manual.proof_of_solver_entail_wit_2
   proof_of_solver_entail_wit_3_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_proof_manual.proof_of_solver_entail_wit_3_1

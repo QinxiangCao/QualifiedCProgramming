@@ -1,6 +1,67 @@
+(* Generated with explicit manual field ownership in scripts/generation_tasks.py.
+   Automatic aliases exclude the configured, proved manual fields. *)
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P004_2008B_square_or_not_goal P004_2008B_square_or_not_proof_auto P004_2008B_square_or_not_proof_manual.
 
 Module VC_Correctness : VC_Correct.
-  Include P004_2008B_square_or_not_proof_auto.
+  Definition proof_of_solver_safety_wit_1 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_1.
+  Definition proof_of_solver_safety_wit_2 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_2.
+  Definition proof_of_solver_safety_wit_3 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_3.
+  Definition proof_of_solver_safety_wit_4 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_4.
+  Definition proof_of_solver_safety_wit_5 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_5.
+  Definition proof_of_solver_safety_wit_6 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_6.
+  Definition proof_of_solver_safety_wit_7 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_7.
+  Definition proof_of_solver_safety_wit_8 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_8.
+  Definition proof_of_solver_safety_wit_9 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_9.
+  Definition proof_of_solver_safety_wit_10 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_10.
+  Definition proof_of_solver_safety_wit_11 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_11.
+  Definition proof_of_solver_safety_wit_12 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_12.
+  Definition proof_of_solver_safety_wit_13 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_13.
+  Definition proof_of_solver_safety_wit_14 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_14.
+  Definition proof_of_solver_safety_wit_15 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_15.
+  Definition proof_of_solver_safety_wit_16 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_16.
+  Definition proof_of_solver_safety_wit_17 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_17.
+  Definition proof_of_solver_safety_wit_18 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_18.
+  Definition proof_of_solver_safety_wit_19 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_19.
+  Definition proof_of_solver_safety_wit_20 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_20.
+  Definition proof_of_solver_safety_wit_21 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_21.
+  Definition proof_of_solver_safety_wit_22 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_22.
+  Definition proof_of_solver_safety_wit_23 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_23.
+  Definition proof_of_solver_safety_wit_24 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_24.
+  Definition proof_of_solver_safety_wit_25 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_25.
+  Definition proof_of_solver_safety_wit_26 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_26.
+  Definition proof_of_solver_safety_wit_27 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_27.
+  Definition proof_of_solver_safety_wit_28 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_28.
+  Definition proof_of_solver_safety_wit_29 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_29.
+  Definition proof_of_solver_safety_wit_30 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_30.
+  Definition proof_of_solver_safety_wit_31 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_31.
+  Definition proof_of_solver_safety_wit_32 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_32.
+  Definition proof_of_solver_safety_wit_33 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_33.
+  Definition proof_of_solver_safety_wit_34 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_34.
+  Definition proof_of_solver_safety_wit_35 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_35.
+  Definition proof_of_solver_safety_wit_36 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_36.
+  Definition proof_of_solver_safety_wit_37 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_37.
+  Definition proof_of_solver_safety_wit_38 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_38.
+  Definition proof_of_solver_safety_wit_39 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_39.
+  Definition proof_of_solver_safety_wit_40 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_40.
+  Definition proof_of_solver_safety_wit_41 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_41.
+  Definition proof_of_solver_safety_wit_42 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_42.
+  Definition proof_of_solver_safety_wit_43 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_43.
+  Definition proof_of_solver_safety_wit_44 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_44.
+  Definition proof_of_solver_safety_wit_45 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_45.
+  Definition proof_of_solver_safety_wit_46 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_46.
+  Definition proof_of_solver_safety_wit_47 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_47.
+  Definition proof_of_solver_safety_wit_48 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_48.
+  Definition proof_of_solver_safety_wit_49 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_49.
+  Definition proof_of_solver_safety_wit_50 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_50.
+  Definition proof_of_solver_safety_wit_51 := P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_51.
+  Definition proof_of_solver_entail_wit_1 := P004_2008B_square_or_not_proof_auto.proof_of_solver_entail_wit_1.
+  Definition proof_of_solver_entail_wit_2 := P004_2008B_square_or_not_proof_auto.proof_of_solver_entail_wit_2.
+  Definition proof_of_solver_entail_wit_5_2 := P004_2008B_square_or_not_proof_auto.proof_of_solver_entail_wit_5_2.
+  Definition proof_of_solver_partial_solve_wit_1 := P004_2008B_square_or_not_proof_auto.proof_of_solver_partial_solve_wit_1.
+  Definition proof_of_solver_partial_solve_wit_2 := P004_2008B_square_or_not_proof_auto.proof_of_solver_partial_solve_wit_2.
+  Definition proof_of_solver_partial_solve_wit_3 := P004_2008B_square_or_not_proof_auto.proof_of_solver_partial_solve_wit_3.
+  Definition proof_of_solver_partial_solve_wit_4 := P004_2008B_square_or_not_proof_auto.proof_of_solver_partial_solve_wit_4.
+  Definition proof_of_solver_partial_solve_wit_5 := P004_2008B_square_or_not_proof_auto.proof_of_solver_partial_solve_wit_5.
+  Definition proof_of_solver_entail_wit_7_5 := P004_2008B_square_or_not_proof_manual.verified_solver_entail_wit_7_5.
   Include P004_2008B_square_or_not_proof_manual.
 End VC_Correctness.

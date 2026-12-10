@@ -2,7 +2,7 @@
 
 ## 一份任务事实
 
-`reports/<run>/controller_state.json` 使用 **schema 4**。固定输入包括 roots、`target_files`、库策略、
+`reports/<run>/controller_state.json` 使用 **schema 5**。固定输入包括后端、任务种类、roots、`target_files`、库策略、
 问题与 spec 约束；`attempts` 保存任务事实。`current` 只有 `annotation`、`vc-checking`、`vc-proving`
 三个当前任务指针，group owner 的任务记录位于相应 proving attempt 的 `groups` 中。
 
@@ -21,8 +21,17 @@ Controller 每次根据事实派生 `next_actions` 和 `waiting_for`。它们只
 没有第二份 `rounds`、`accepted_rounds` 或 session 状态。`pending_retry` 只记录已确定的重试
 目的、原因与来源；group annotation-gap 的批次处理直接从当前 group 终态计算。
 
-Main 顺序提交业务状态；group 工具检查不为计时改业务状态。不得手改 state 伪造接纳。Schema 3
+Main 顺序提交业务状态；group 工具检查不为计时改业务状态。不得手改 state 伪造接纳。Schema 4
 及更早 run 不迁移：用创建它的代码恢复，或从当前 formal 文件初始化新 run。
+
+`backend` 区分 Rocq／Isabelle；`task_kind` 区分程序和独立策略任务。Isabelle 策略任务跳过
+annotation，仍使用同一 VC checking、group owner、parent、发布及终检机制。
+`strategy_dependencies` 只记录版本和被引用的 run，不复制子任务的接纳状态；使用时读取其当前事实。
+
+新策略任务的 `backend_options.strategy_layout` 为 `source-tree-v1`，正式包按源目录归属保存，
+路径不包含输入版本。`STRATEGY_TASK.json` 绑定正式文件的当前 run／版本及实际 profile；
+工作副本、候选和验收记录仍位于各自 run。没有该布局字段的历史策略任务按原版本化路径读取，
+不自动迁移状态。目录被另一版本接管后，旧任务不能凭同名文件继续作为当前策略证明复用。
 
 ## 路径与文件
 
@@ -60,6 +69,10 @@ reports/<run>/
 镜像。`final_candidate` 只保存 round，消费时重新读取候选文件。
 
 Annotation before/after history 保存原 bytes，作为 failed-VC 解释和模型复用的只读参考。
+Isabelle 历史还保存生成清单、ROOT、文件摘要、生成器记录与符号配置，完整性记录
+`ISABELLE_HISTORY.json` 绑定 run／attempt／stage 和各文件摘要。历史失败 VC 及原 group assignment
+从对应快照解析，不借用当前案例的同名目标。旧快照缺少清单时，只允许凭原成功检查收据和
+匹配的历史输入恢复，并保存恢复依据；无法验证则保留阻塞，不重生成或改写历史目标。
 `failed_vcs` 项包含 `source_attempt`、`name`、`parent`、`annotation_location`、`manual`、`message`。
 Group id 使用 ASCII 字母、数字与下划线；新增 helper 使用 exact `__<group_id>` suffix。
 

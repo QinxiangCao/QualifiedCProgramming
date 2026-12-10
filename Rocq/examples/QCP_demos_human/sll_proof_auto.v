@@ -7,6 +7,9 @@ Local Open Scope sac.
 Lemma proof_of_length_safety_wit_1 : length_safety_wit_1.
 Proof. Admitted.
 
+Lemma proof_of_length_safety_wit_3 : length_safety_wit_3.
+Proof. Admitted.
+
 Lemma proof_of_length_partial_solve_wit_1 : length_partial_solve_wit_1.
 Proof. Admitted.
 

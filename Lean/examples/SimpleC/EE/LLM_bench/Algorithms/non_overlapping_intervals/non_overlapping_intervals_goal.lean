@@ -278,6 +278,23 @@ forall (PreH1 : ((Znth j ed1 (0 : Int)) <= pivot_end)) (PreH2 : (j < high)) (Pre
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def partition_intervals_safety_wit_4 : Prop :=
+  forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
+forall (PreH1 : ((Znth j ed1 (0 : Int)) <= pivot_end)) (PreH2 : (j < high)) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < intervalsSize)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH10 : (PairIntervals st1 ed1 ps1)) (PreH11 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
+  (intArray.full ed intervalsSize ed1)
+  ** ((( &( "st" ) )) # Ptr |-> (st))
+  ** ((( &( "ed" ) )) # Ptr |-> (ed))
+  ** ((( &( "intervalsSize" ) )) # Int |-> (intervalsSize))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "pivot_end" ) )) # Int |-> (pivot_end))
+  ** (intArray.full st intervalsSize st1)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def partition_intervals_safety_wit_5 : Prop :=
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) (st1_2 : (List Int)) (ed1_2 : (List Int)) (ps1_2 : (List interval)) ,
 forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt ps1 ps1_2 (i + 1) j)) (PreH3 : ((Znth j ed1 (0 : Int)) <= pivot_end)) (PreH4 : (j < high)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < intervalsSize)) (PreH8 : ((low - 1) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH12 : (PairIntervals st1 ed1 ps1)) (PreH13 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full st intervalsSize st1_2)
@@ -294,7 +311,24 @@ forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt p
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def partition_intervals_safety_wit_5 : Prop :=
+noncomputable def partition_intervals_safety_wit_6 : Prop :=
+  forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) (st1_2 : (List Int)) (ed1_2 : (List Int)) (ps1_2 : (List interval)) ,
+forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt ps1 ps1_2 (i + 1) j)) (PreH3 : ((Znth j ed1 (0 : Int)) <= pivot_end)) (PreH4 : (j < high)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < intervalsSize)) (PreH8 : ((low - 1) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH12 : (PairIntervals st1 ed1 ps1)) (PreH13 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
+  (intArray.full st intervalsSize st1_2)
+  ** (intArray.full ed intervalsSize ed1_2)
+  ** ((( &( "st" ) )) # Ptr |-> (st))
+  ** ((( &( "ed" ) )) # Ptr |-> (ed))
+  ** ((( &( "intervalsSize" ) )) # Int |-> (intervalsSize))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
+  ** ((( &( "i" ) )) # Int |-> ((i + 1)))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "pivot_end" ) )) # Int |-> (pivot_end))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def partition_intervals_safety_wit_7 : Prop :=
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
 forall (PreH1 : ((Znth j ed1 (0 : Int)) > pivot_end)) (PreH2 : (j < high)) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < intervalsSize)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH10 : (PairIntervals st1 ed1 ps1)) (PreH11 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full ed intervalsSize ed1)
@@ -311,7 +345,24 @@ forall (PreH1 : ((Znth j ed1 (0 : Int)) > pivot_end)) (PreH2 : (j < high)) (PreH
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def partition_intervals_safety_wit_6 : Prop :=
+noncomputable def partition_intervals_safety_wit_8 : Prop :=
+  forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
+forall (PreH1 : ((Znth j ed1 (0 : Int)) > pivot_end)) (PreH2 : (j < high)) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < intervalsSize)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH10 : (PairIntervals st1 ed1 ps1)) (PreH11 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
+  (intArray.full ed intervalsSize ed1)
+  ** ((( &( "st" ) )) # Ptr |-> (st))
+  ** ((( &( "ed" ) )) # Ptr |-> (ed))
+  ** ((( &( "intervalsSize" ) )) # Int |-> (intervalsSize))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "pivot_end" ) )) # Int |-> (pivot_end))
+  ** (intArray.full st intervalsSize st1)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def partition_intervals_safety_wit_9 : Prop :=
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
 forall (PreH1 : (j >= high)) (PreH2 : ((0 : Int) <= low)) (PreH3 : (low <= high)) (PreH4 : (high < intervalsSize)) (PreH5 : ((low - 1) <= i)) (PreH6 : (i < j)) (PreH7 : (j <= high)) (PreH8 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH9 : (PairIntervals st1 ed1 ps1)) (PreH10 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   ((( &( "st" ) )) # Ptr |-> (st))
@@ -327,7 +378,7 @@ forall (PreH1 : (j >= high)) (PreH2 : ((0 : Int) <= low)) (PreH3 : (low <= high)
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def partition_intervals_safety_wit_7 : Prop :=
+noncomputable def partition_intervals_safety_wit_10 : Prop :=
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
 forall (PreH1 : (j >= high)) (PreH2 : ((0 : Int) <= low)) (PreH3 : (low <= high)) (PreH4 : (high < intervalsSize)) (PreH5 : ((low - 1) <= i)) (PreH6 : (i < j)) (PreH7 : (j <= high)) (PreH8 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH9 : (PairIntervals st1 ed1 ps1)) (PreH10 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   ((( &( "st" ) )) # Ptr |-> (st))
@@ -343,7 +394,7 @@ forall (PreH1 : (j >= high)) (PreH2 : ((0 : Int) <= low)) (PreH3 : (low <= high)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def partition_intervals_safety_wit_8 : Prop :=
+noncomputable def partition_intervals_safety_wit_11 : Prop :=
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) (st1_2 : (List Int)) (ed1_2 : (List Int)) (ps1_2 : (List interval)) ,
 forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt ps1 ps1_2 (i + 1) high)) (PreH3 : (j >= high)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < intervalsSize)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH11 : (PairIntervals st1 ed1 ps1)) (PreH12 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full st intervalsSize st1_2)
@@ -359,7 +410,7 @@ forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt p
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def partition_intervals_safety_wit_9 : Prop :=
+noncomputable def partition_intervals_safety_wit_12 : Prop :=
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) (st1_2 : (List Int)) (ed1_2 : (List Int)) (ps1_2 : (List interval)) ,
 forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt ps1 ps1_2 (i + 1) high)) (PreH3 : (j >= high)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < intervalsSize)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH11 : (PairIntervals st1 ed1 ps1)) (PreH12 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full st intervalsSize st1_2)
@@ -1085,6 +1136,21 @@ forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < interv
 noncomputable def eraseOverlapIntervals_safety_wit_7 : Prop :=
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH11 : (IntervalPermutation ps sorted_ps)) (PreH12 : (IntervalsEndSorted sorted_ps)) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end)) ,
+  (intArray.full st intervalsSize sorted_st)
+  ** ((( &( "st" ) )) # Ptr |-> (st))
+  ** ((( &( "ed" ) )) # Ptr |-> (ed))
+  ** ((( &( "intervalsSize" ) )) # Int |-> (intervalsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "kept" ) )) # Int |-> (kept))
+  ** ((( &( "last_end" ) )) # Int |-> (last_end))
+  ** (intArray.full ed intervalsSize sorted_ed)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def eraseOverlapIntervals_safety_wit_8 : Prop :=
+  forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
+forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH11 : (IntervalPermutation ps sorted_ps)) (PreH12 : (IntervalsEndSorted sorted_ps)) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end)) ,
   (intArray.full ed intervalsSize sorted_ed)
   ** (intArray.full st intervalsSize sorted_st)
   ** ((( &( "st" ) )) # Ptr |-> (st))
@@ -1097,7 +1163,22 @@ forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < interv
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def eraseOverlapIntervals_safety_wit_8 : Prop :=
+noncomputable def eraseOverlapIntervals_safety_wit_9 : Prop :=
+  forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
+forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH11 : (IntervalPermutation ps sorted_ps)) (PreH12 : (IntervalsEndSorted sorted_ps)) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end)) ,
+  (intArray.full ed intervalsSize sorted_ed)
+  ** (intArray.full st intervalsSize sorted_st)
+  ** ((( &( "st" ) )) # Ptr |-> (st))
+  ** ((( &( "ed" ) )) # Ptr |-> (ed))
+  ** ((( &( "intervalsSize" ) )) # Int |-> (intervalsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "kept" ) )) # Int |-> ((kept + 1)))
+  ** ((( &( "last_end" ) )) # Int |-> ((Znth i sorted_ed (0 : Int))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def eraseOverlapIntervals_safety_wit_10 : Prop :=
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : ((Znth i sorted_st (0 : Int)) < last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH11 : (IntervalPermutation ps sorted_ps)) (PreH12 : (IntervalsEndSorted sorted_ps)) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end)) ,
   (intArray.full st intervalsSize sorted_st)
@@ -1112,7 +1193,22 @@ forall (PreH1 : ((Znth i sorted_st (0 : Int)) < last_end)) (PreH2 : (i < interva
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def eraseOverlapIntervals_safety_wit_9 : Prop :=
+noncomputable def eraseOverlapIntervals_safety_wit_11 : Prop :=
+  forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
+forall (PreH1 : ((Znth i sorted_st (0 : Int)) < last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH11 : (IntervalPermutation ps sorted_ps)) (PreH12 : (IntervalsEndSorted sorted_ps)) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end)) ,
+  (intArray.full st intervalsSize sorted_st)
+  ** ((( &( "st" ) )) # Ptr |-> (st))
+  ** ((( &( "ed" ) )) # Ptr |-> (ed))
+  ** ((( &( "intervalsSize" ) )) # Int |-> (intervalsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "kept" ) )) # Int |-> (kept))
+  ** ((( &( "last_end" ) )) # Int |-> (last_end))
+  ** (intArray.full ed intervalsSize sorted_ed)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def eraseOverlapIntervals_safety_wit_12 : Prop :=
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : (i >= intervalsSize)) (PreH2 : (1 <= i)) (PreH3 : (i <= intervalsSize)) (PreH4 : (1 <= kept)) (PreH5 : (kept <= i)) (PreH6 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH8 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH10 : (IntervalPermutation ps sorted_ps)) (PreH11 : (IntervalsEndSorted sorted_ps)) (PreH12 : (GreedyPrefixState sorted_ps i kept last_end)) ,
   ((( &( "st" ) )) # Ptr |-> (st))
@@ -1398,6 +1494,9 @@ structure VC_Correct : Type where
   proof_of_partition_intervals_safety_wit_7 : partition_intervals_safety_wit_7
   proof_of_partition_intervals_safety_wit_8 : partition_intervals_safety_wit_8
   proof_of_partition_intervals_safety_wit_9 : partition_intervals_safety_wit_9
+  proof_of_partition_intervals_safety_wit_10 : partition_intervals_safety_wit_10
+  proof_of_partition_intervals_safety_wit_11 : partition_intervals_safety_wit_11
+  proof_of_partition_intervals_safety_wit_12 : partition_intervals_safety_wit_12
   proof_of_partition_intervals_partial_solve_wit_1 : partition_intervals_partial_solve_wit_1
   proof_of_partition_intervals_partial_solve_wit_2 : partition_intervals_partial_solve_wit_2
   proof_of_partition_intervals_partial_solve_wit_3 : partition_intervals_partial_solve_wit_3
@@ -1422,6 +1521,9 @@ structure VC_Correct : Type where
   proof_of_eraseOverlapIntervals_safety_wit_7 : eraseOverlapIntervals_safety_wit_7
   proof_of_eraseOverlapIntervals_safety_wit_8 : eraseOverlapIntervals_safety_wit_8
   proof_of_eraseOverlapIntervals_safety_wit_9 : eraseOverlapIntervals_safety_wit_9
+  proof_of_eraseOverlapIntervals_safety_wit_10 : eraseOverlapIntervals_safety_wit_10
+  proof_of_eraseOverlapIntervals_safety_wit_11 : eraseOverlapIntervals_safety_wit_11
+  proof_of_eraseOverlapIntervals_safety_wit_12 : eraseOverlapIntervals_safety_wit_12
   proof_of_eraseOverlapIntervals_partial_solve_wit_1 : eraseOverlapIntervals_partial_solve_wit_1
   proof_of_eraseOverlapIntervals_partial_solve_wit_2 : eraseOverlapIntervals_partial_solve_wit_2
   proof_of_eraseOverlapIntervals_partial_solve_wit_3 : eraseOverlapIntervals_partial_solve_wit_3

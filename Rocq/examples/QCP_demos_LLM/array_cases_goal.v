@@ -5,6 +5,226 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_proof.
 
+Module Specs.
+Module array_to_list.
+Definition default : naive_C_Rules.Spec ([ * i32; i32],  * struct "list")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32],  * struct "list")%ctype
+  (fun '((_ as a), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.full a n l )))
+  (fun '((_ as a), (_ as n)) retval =>
+  ((sll retval l )
+  **  (IntArray.full a n l )))
+  F.
+End array_to_list.
+Module malloc_list.
+Definition default : naive_C_Rules.Spec ([i32],  * struct "list")%ctype :=
+  fun F =>
+ALL (data0: Z),
+HoareFun ([i32],  * struct "list")%ctype
+  (fun data =>
+  (“ (data = data0) ”
+  &&  emp))
+  (fun data retval =>
+  (EX (retval_next: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (retval_next = 0) ”
+  &&  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> data0)
+  **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)))
+  F.
+End malloc_list.
+Module memset.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], void)%ctype :=
+  fun F =>
+HoareFun ([ * i32; i32; i32], void)%ctype
+  (fun '((_ as a), ((_ as n), (_ as value))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.undef_full a n )))
+  (fun '((_ as a), ((_ as n), (_ as value))) (_ : unit) =>
+  (EX (l: (@list Z)) ,
+  “ (((@Zlength Z) (l)) = n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((Znth i l 0) = value)) ”
+  &&  (IntArray.full a n l )))
+  F.
+End memset.
+Module array_max.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as a), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (0 <= (Znth i l 0))) ”
+  &&  (IntArray.full a n l )))
+  (fun '((_ as a), (_ as n)) retval =>
+  (“ ((n = 0) -> (retval = (-1))) ”
+  &&  “ ((0 < n) -> (exists (i : Z), (((0 <= i) /\ (i < n)) /\ (retval = (Znth i l 0))) /\ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((Znth i l 0) <= retval)))) ”
+  &&  (IntArray.full a n l )))
+  F.
+End array_max.
+Module pointwise_mul.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32;  * u32; i32], void)%ctype :=
+  fun F =>
+ALL (l1: (@list Z)),
+ALL (l2: (@list Z)),
+HoareFun ([ * u32;  * u32;  * u32; i32], void)%ctype
+  (fun '((_ as a), ((_ as b), ((_ as c), (_ as n)))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l1 0)) /\ ((Znth i l1 0) < 100))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l2 0)) /\ ((Znth i l2 0) < 100))) ”
+  &&  (UIntArray.full a n l1 )
+  **  (UIntArray.full b n l2 )
+  **  (UIntArray.undef_full c n )))
+  (fun '((_ as a), ((_ as b), ((_ as c), (_ as n)))) (_ : unit) =>
+  (EX (l3: (@list Z)) ,
+  “ (((@Zlength Z) (l3)) = n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((Znth i l3 0) = ((Znth i l1 0) * (Znth i l2 0) ))) ”
+  &&  (UIntArray.full a n l1 )
+  **  (UIntArray.full b n l2 )
+  **  (UIntArray.full c n l3 )))
+  F.
+End pointwise_mul.
+Module array_vector_sum.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32;  * u32; i32], void)%ctype :=
+  fun F =>
+ALL (l1: (@list Z)),
+ALL (l2: (@list Z)),
+HoareFun ([ * u32;  * u32;  * u32; i32], void)%ctype
+  (fun '((_ as ret), ((_ as a), ((_ as b), (_ as n)))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l1 0)) /\ ((Znth i l1 0) < 100))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l2 0)) /\ ((Znth i l2 0) < 100))) ”
+  &&  (UIntArray.full a n l1 )
+  **  (UIntArray.full b n l2 )
+  **  (UIntArray.undef_full ret n )))
+  (fun '((_ as ret), ((_ as a), ((_ as b), (_ as n)))) (_ : unit) =>
+  (EX (l3: (@list Z)) ,
+  “ (((@Zlength Z) (l3)) = n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((Znth i l3 0) = ((Znth i l1 0) + (Znth i l2 0) ))) ”
+  &&  (UIntArray.full a n l1 )
+  **  (UIntArray.full b n l2 )
+  **  (UIntArray.full ret n l3 )))
+  F.
+End array_vector_sum.
+Module array_swap.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32], void)%ctype :=
+  fun F =>
+ALL (l1: (@list Z)),
+ALL (l2: (@list Z)),
+HoareFun ([ * i32;  * i32; i32], void)%ctype
+  (fun '((_ as a), ((_ as b), (_ as n))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (((@Zlength Z) (l1)) = n) ”
+  &&  “ (((@Zlength Z) (l2)) = n) ”
+  &&  (IntArray.full a n l1 )
+  **  (IntArray.full b n l2 )))
+  (fun '((_ as a), ((_ as b), (_ as n))) (_ : unit) =>
+  ((IntArray.full a n l2 )
+  **  (IntArray.full b n l1 )))
+  F.
+End array_swap.
+Module array_concat.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32;  * i32; i32], void)%ctype :=
+  fun F =>
+ALL (l1: (@list Z)),
+ALL (l2: (@list Z)),
+HoareFun ([ * i32;  * i32; i32;  * i32; i32], void)%ctype
+  (fun '((_ as ret), ((_ as a), ((_ as n), ((_ as b), (_ as m))))) =>
+  (“ (0 <= n) ”
+  &&  “ (0 <= m) ”
+  &&  “ ((n + m ) < INT_MAX) ”
+  &&  (IntArray.full a n l1 )
+  **  (IntArray.full b m l2 )
+  **  (IntArray.undef_full ret (n + m ) )))
+  (fun '((_ as ret), ((_ as a), ((_ as n), ((_ as b), (_ as m))))) (_ : unit) =>
+  ((IntArray.full a n l1 )
+  **  (IntArray.full b m l2 )
+  **  (IntArray.full ret (n + m ) ((@app Z) (l1) (l2)) )))
+  F.
+End array_concat.
+Module array_copy1.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32;  * i32; i32], void)%ctype
+  (fun '((_ as dest), ((_ as src), (_ as n))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.undef_full dest n )
+  **  (IntArray.full src n l )))
+  (fun '((_ as dest), ((_ as src), (_ as n))) (_ : unit) =>
+  ((IntArray.full dest n l )
+  **  (IntArray.full src n l )))
+  F.
+End array_copy1.
+Module arr_sum.
+Definition default : naive_C_Rules.Spec ([i32;  * u32], u32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([i32;  * u32], u32)%ctype
+  (fun '((_ as n), (_ as a)) =>
+  (“ (0 <= n) ”
+  &&  “ (n < 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  &&  (UIntArray.full a n l )))
+  (fun '((_ as n), (_ as a)) retval =>
+  (“ (retval = (sum (l))) ”
+  &&  (UIntArray.full a n l )))
+  F.
+End arr_sum.
+End Specs.
+
+Module FnPtrSpec.
+Module array_to_list.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "array_to_list" ) ) Specs.array_to_list.default.
+End array_to_list.
+Module malloc_list.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_list" ) ) Specs.malloc_list.default.
+End malloc_list.
+Module memset.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memset" ) ) Specs.memset.default.
+End memset.
+Module array_max.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "array_max" ) ) Specs.array_max.default.
+End array_max.
+Module pointwise_mul.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pointwise_mul" ) ) Specs.pointwise_mul.default.
+End pointwise_mul.
+Module array_vector_sum.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "array_vector_sum" ) ) Specs.array_vector_sum.default.
+End array_vector_sum.
+Module array_swap.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "array_swap" ) ) Specs.array_swap.default.
+End array_swap.
+Module array_concat.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "array_concat" ) ) Specs.array_concat.default.
+End array_concat.
+Module array_copy1.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "array_copy1" ) ) Specs.array_copy1.default.
+End array_copy1.
+Module arr_sum.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "arr_sum" ) ) Specs.arr_sum.default.
+End arr_sum.
+End FnPtrSpec.
+
 (*----- Function arr_sum -----*)
 
 Definition arr_sum_safety_wit_1 :=
@@ -41,6 +261,18 @@ forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition arr_sum_safety_wit_4 :=
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (UIntArray.full a n l )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "ret" ) )) # UInt  |-> (unsigned_last_nbits ((ret + (Znth i l 0) )) (32)))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition arr_sum_entail_wit_1 :=
@@ -158,6 +390,20 @@ forall (l: (@list Z)) (dest: Z) (src: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition array_copy1_safety_wit_3 :=
+forall (l: (@list Z)) (dest: Z) (src: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (IntArray.seg dest 0 (i + 1 ) ((@app Z) (((@sublist Z) (0) (i) (l))) (((@cons Z) ((Znth i l 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg dest (i + 1 ) n )
+  **  (IntArray.full src n l )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "dest" ) )) # Ptr  |-> dest)
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition array_copy1_entail_wit_1 :=
@@ -308,6 +554,23 @@ forall (l1: (@list Z)) (l2: (@list Z)) (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: 
 .
 
 Definition array_concat_safety_wit_3 :=
+forall (l1: (@list Z)) (l2: (@list Z)) (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (0 <= m)) (PreH6 : ((n + m ) < INT_MAX)),
+  (IntArray.seg ret 0 (i + 1 ) ((@app Z) (((@sublist Z) (0) (i) (l1))) (((@cons Z) ((Znth i l1 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg ret (i + 1 ) (n + m ) )
+  **  (IntArray.full a n l1 )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (IntArray.full b m l2 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition array_concat_safety_wit_4 :=
 forall (l1: (@list Z)) (l2: (@list Z)) (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (0 <= m)) (PreH6 : ((n + m ) < INT_MAX)),
   ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Ptr  |-> ret)
@@ -324,7 +587,7 @@ forall (l1: (@list Z)) (l2: (@list Z)) (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition array_concat_safety_wit_4 :=
+Definition array_concat_safety_wit_5 :=
 forall (l1: (@list Z)) (l2: (@list Z)) (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z)  (PreH1 : (i < m)) (PreH2 : (0 <= i)) (PreH3 : (i <= m)) (PreH4 : (0 <= n)) (PreH5 : (0 <= m)) (PreH6 : ((n + m ) < INT_MAX)),
   ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ret" ) )) # Ptr  |-> ret)
@@ -341,7 +604,7 @@ forall (l1: (@list Z)) (l2: (@list Z)) (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: 
   &&  “ ((INT_MIN) <= (n + i )) ”
 .
 
-Definition array_concat_safety_wit_5 :=
+Definition array_concat_safety_wit_6 :=
 forall (l1: (@list Z)) (l2: (@list Z)) (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z)  (PreH1 : (i < m)) (PreH2 : (0 <= i)) (PreH3 : (i <= m)) (PreH4 : (0 <= n)) (PreH5 : (0 <= m)) (PreH6 : ((n + m ) < INT_MAX)),
   (IntArray.seg ret 0 ((n + i ) + 1 ) ((@app Z) (((@app Z) (l1) (((@sublist Z) (0) (i) (l2))))) (((@cons Z) ((Znth i l2 0)) ((@nil Z))))) )
   **  (IntArray.undef_seg ret ((n + i ) + 1 ) (n + m ) )
@@ -356,6 +619,23 @@ forall (l1: (@list Z)) (l2: (@list Z)) (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition array_concat_safety_wit_7 :=
+forall (l1: (@list Z)) (l2: (@list Z)) (ret: Z) (a: Z) (n: Z) (b: Z) (m: Z) (i: Z)  (PreH1 : (i < m)) (PreH2 : (0 <= i)) (PreH3 : (i <= m)) (PreH4 : (0 <= n)) (PreH5 : (0 <= m)) (PreH6 : ((n + m ) < INT_MAX)),
+  (IntArray.seg ret 0 ((n + i ) + 1 ) ((@app Z) (((@app Z) (l1) (((@sublist Z) (0) (i) (l2))))) (((@cons Z) ((Znth i l2 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg ret ((n + i ) + 1 ) (n + m ) )
+  **  (IntArray.full b m l2 )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (IntArray.full a n l1 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition array_concat_entail_wit_1 :=
@@ -616,6 +896,19 @@ forall (l1: (@list Z)) (l2: (@list Z)) (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
+Definition array_swap_safety_wit_3 :=
+forall (l1: (@list Z)) (l2: (@list Z)) (a: Z) (b: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (((@Zlength Z) (l1)) = n)) (PreH7 : (((@Zlength Z) (l2)) = n)),
+  (IntArray.full b n ((@replace_Znth Z) (i) ((Znth i ((@app Z) (((@sublist Z) (0) (i) (l2))) (((@sublist Z) (i) (n) (l1)))) 0)) (((@app Z) (((@sublist Z) (0) (i) (l1))) (((@sublist Z) (i) (n) (l2)))))) )
+  **  (IntArray.full a n ((@replace_Znth Z) (i) ((Znth i ((@app Z) (((@sublist Z) (0) (i) (l1))) (((@sublist Z) (i) (n) (l2)))) 0)) (((@app Z) (((@sublist Z) (0) (i) (l2))) (((@sublist Z) (i) (n) (l1)))))) )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition array_swap_entail_wit_1 :=
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (a: Z) (b: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (((@Zlength Z) (l1)) = n)) (PreH4 : (((@Zlength Z) (l2)) = n)),
@@ -811,6 +1104,22 @@ forall (l1: (@list Z)) (l2: (@list Z)) (ret: Z) (a: Z) (b: Z) (n: Z) (l3: (@list
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition array_vector_sum_safety_wit_3 :=
+forall (l1: (@list Z)) (l2: (@list Z)) (ret: Z) (a: Z) (b: Z) (n: Z) (l3: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < 100)) (PreH6 : (((@Zlength Z) (l3)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k l1 0)) /\ ((Znth k l1 0) < 100)))) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k l2 0)) /\ ((Znth k l2 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l3 0) = ((Znth k l1 0) + (Znth k l2 0) )))),
+  (UIntArray.seg ret 0 (i + 1 ) ((@app Z) (l3) (((@cons Z) (((Znth i l1 0) + (Znth i l2 0) )) ((@nil Z))))) )
+  **  (UIntArray.undef_seg ret (i + 1 ) n )
+  **  (UIntArray.full b n l2 )
+  **  (UIntArray.full a n l1 )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition array_vector_sum_entail_wit_1 :=
@@ -1022,6 +1331,22 @@ forall (l1: (@list Z)) (l2: (@list Z)) (a: Z) (b: Z) (c: Z) (n: Z) (l3: (@list Z
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition pointwise_mul_safety_wit_3 :=
+forall (l1: (@list Z)) (l2: (@list Z)) (a: Z) (b: Z) (c: Z) (n: Z) (l3: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < 100)) (PreH6 : (((@Zlength Z) (l3)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k l1 0)) /\ ((Znth k l1 0) < 100)))) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k l2 0)) /\ ((Znth k l2 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l3 0) = ((Znth k l1 0) * (Znth k l2 0) )))),
+  (UIntArray.seg c 0 (i + 1 ) ((@app Z) (l3) (((@cons Z) (((Znth i l1 0) * (Znth i l2 0) )) ((@nil Z))))) )
+  **  (UIntArray.undef_seg c (i + 1 ) n )
+  **  (UIntArray.full b n l2 )
+  **  (UIntArray.full a n l1 )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "n" ) )) # Int  |-> n)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition pointwise_mul_entail_wit_1 :=
@@ -1252,6 +1577,18 @@ forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z)  (PreH1 : ((Znth i l 0) > v)) 
 .
 
 Definition array_max_safety_wit_5 :=
+forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z)  (PreH1 : ((Znth i l 0) > v)) (PreH2 : (i < n)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (0 <= (Znth k l 0)))) (PreH8 : ((i = 0) -> (v = (-1)))) (PreH9 : ((0 < i) -> (exists (k : Z), (((0 <= k) /\ (k < i)) /\ (v = (Znth k l 0))) /\ forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l 0) <= v))))),
+  (IntArray.full a n l )
+  **  ((( &( "max" ) )) # Int  |-> (Znth i l 0))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition array_max_safety_wit_6 :=
 forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z)  (PreH1 : ((Znth i l 0) <= v)) (PreH2 : (i < n)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (0 <= (Znth k l 0)))) (PreH8 : ((i = 0) -> (v = (-1)))) (PreH9 : ((0 < i) -> (exists (k : Z), (((0 <= k) /\ (k < i)) /\ (v = (Znth k l 0))) /\ forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l 0) <= v))))),
   (IntArray.full a n l )
   **  ((( &( "max" ) )) # Int  |-> v)
@@ -1261,6 +1598,18 @@ forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z)  (PreH1 : ((Znth i l 0) <= v))
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition array_max_safety_wit_7 :=
+forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z)  (PreH1 : ((Znth i l 0) <= v)) (PreH2 : (i < n)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (0 <= (Znth k l 0)))) (PreH8 : ((i = 0) -> (v = (-1)))) (PreH9 : ((0 < i) -> (exists (k : Z), (((0 <= k) /\ (k < i)) /\ (v = (Znth k l 0))) /\ forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l 0) <= v))))),
+  (IntArray.full a n l )
+  **  ((( &( "max" ) )) # Int  |-> v)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition array_max_entail_wit_1 :=
@@ -1411,6 +1760,19 @@ forall (a: Z) (n: Z) (value: Z) (l: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition memset_safety_wit_3 :=
+forall (a: Z) (n: Z) (value: Z) (l: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (((@Zlength Z) (l)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l 0) = value))),
+  (IntArray.seg a 0 (i + 1 ) ((@app Z) (l) (((@cons Z) (value) ((@nil Z))))) )
+  **  (IntArray.undef_seg a (i + 1 ) n )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "value" ) )) # Int  |-> value)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition memset_entail_wit_1 :=
@@ -1595,6 +1957,24 @@ forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition array_to_list_safety_wit_6 :=
+forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z) (retval_next: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (i < n)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (head <> 0)) (PreH7 : (tail <> 0)) (PreH8 : (0 < n)) (PreH9 : (n < INT_MAX)) (PreH10 : (v = ((@Znth Z) ((i - 1 )) (l) (0)))),
+  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> (Znth i l 0))
+  **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
+  **  (IntArray.full a n l )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "head" ) )) # Ptr  |-> head)
+  **  ((( &( "tail" ) )) # Ptr  |-> retval)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
+  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> retval)
+  **  (sllseg head tail ((@sublist Z) (0) ((i - 1 )) (l)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition array_to_list_entail_wit_1 :=
@@ -1810,12 +2190,14 @@ Include sll_Strategy_Correct.
 Axiom proof_of_arr_sum_safety_wit_1 : arr_sum_safety_wit_1.
 Axiom proof_of_arr_sum_safety_wit_2 : arr_sum_safety_wit_2.
 Axiom proof_of_arr_sum_safety_wit_3 : arr_sum_safety_wit_3.
+Axiom proof_of_arr_sum_safety_wit_4 : arr_sum_safety_wit_4.
 Axiom proof_of_arr_sum_entail_wit_1 : arr_sum_entail_wit_1.
 Axiom proof_of_arr_sum_entail_wit_2 : arr_sum_entail_wit_2.
 Axiom proof_of_arr_sum_return_wit_1 : arr_sum_return_wit_1.
 Axiom proof_of_arr_sum_partial_solve_wit_1 : arr_sum_partial_solve_wit_1.
 Axiom proof_of_array_copy1_safety_wit_1 : array_copy1_safety_wit_1.
 Axiom proof_of_array_copy1_safety_wit_2 : array_copy1_safety_wit_2.
+Axiom proof_of_array_copy1_safety_wit_3 : array_copy1_safety_wit_3.
 Axiom proof_of_array_copy1_entail_wit_1 : array_copy1_entail_wit_1.
 Axiom proof_of_array_copy1_entail_wit_2 : array_copy1_entail_wit_2.
 Axiom proof_of_array_copy1_return_wit_1 : array_copy1_return_wit_1.
@@ -1826,6 +2208,8 @@ Axiom proof_of_array_concat_safety_wit_2 : array_concat_safety_wit_2.
 Axiom proof_of_array_concat_safety_wit_3 : array_concat_safety_wit_3.
 Axiom proof_of_array_concat_safety_wit_4 : array_concat_safety_wit_4.
 Axiom proof_of_array_concat_safety_wit_5 : array_concat_safety_wit_5.
+Axiom proof_of_array_concat_safety_wit_6 : array_concat_safety_wit_6.
+Axiom proof_of_array_concat_safety_wit_7 : array_concat_safety_wit_7.
 Axiom proof_of_array_concat_entail_wit_1 : array_concat_entail_wit_1.
 Axiom proof_of_array_concat_entail_wit_2 : array_concat_entail_wit_2.
 Axiom proof_of_array_concat_entail_wit_3 : array_concat_entail_wit_3.
@@ -1837,6 +2221,7 @@ Axiom proof_of_array_concat_partial_solve_wit_3 : array_concat_partial_solve_wit
 Axiom proof_of_array_concat_partial_solve_wit_4 : array_concat_partial_solve_wit_4.
 Axiom proof_of_array_swap_safety_wit_1 : array_swap_safety_wit_1.
 Axiom proof_of_array_swap_safety_wit_2 : array_swap_safety_wit_2.
+Axiom proof_of_array_swap_safety_wit_3 : array_swap_safety_wit_3.
 Axiom proof_of_array_swap_entail_wit_1 : array_swap_entail_wit_1.
 Axiom proof_of_array_swap_entail_wit_2 : array_swap_entail_wit_2.
 Axiom proof_of_array_swap_return_wit_1 : array_swap_return_wit_1.
@@ -1846,6 +2231,7 @@ Axiom proof_of_array_swap_partial_solve_wit_3 : array_swap_partial_solve_wit_3.
 Axiom proof_of_array_swap_partial_solve_wit_4 : array_swap_partial_solve_wit_4.
 Axiom proof_of_array_vector_sum_safety_wit_1 : array_vector_sum_safety_wit_1.
 Axiom proof_of_array_vector_sum_safety_wit_2 : array_vector_sum_safety_wit_2.
+Axiom proof_of_array_vector_sum_safety_wit_3 : array_vector_sum_safety_wit_3.
 Axiom proof_of_array_vector_sum_entail_wit_1 : array_vector_sum_entail_wit_1.
 Axiom proof_of_array_vector_sum_entail_wit_2 : array_vector_sum_entail_wit_2.
 Axiom proof_of_array_vector_sum_return_wit_1 : array_vector_sum_return_wit_1.
@@ -1854,6 +2240,7 @@ Axiom proof_of_array_vector_sum_partial_solve_wit_2 : array_vector_sum_partial_s
 Axiom proof_of_array_vector_sum_partial_solve_wit_3 : array_vector_sum_partial_solve_wit_3.
 Axiom proof_of_pointwise_mul_safety_wit_1 : pointwise_mul_safety_wit_1.
 Axiom proof_of_pointwise_mul_safety_wit_2 : pointwise_mul_safety_wit_2.
+Axiom proof_of_pointwise_mul_safety_wit_3 : pointwise_mul_safety_wit_3.
 Axiom proof_of_pointwise_mul_entail_wit_1 : pointwise_mul_entail_wit_1.
 Axiom proof_of_pointwise_mul_entail_wit_2 : pointwise_mul_entail_wit_2.
 Axiom proof_of_pointwise_mul_return_wit_1 : pointwise_mul_return_wit_1.
@@ -1865,6 +2252,8 @@ Axiom proof_of_array_max_safety_wit_2 : array_max_safety_wit_2.
 Axiom proof_of_array_max_safety_wit_3 : array_max_safety_wit_3.
 Axiom proof_of_array_max_safety_wit_4 : array_max_safety_wit_4.
 Axiom proof_of_array_max_safety_wit_5 : array_max_safety_wit_5.
+Axiom proof_of_array_max_safety_wit_6 : array_max_safety_wit_6.
+Axiom proof_of_array_max_safety_wit_7 : array_max_safety_wit_7.
 Axiom proof_of_array_max_entail_wit_1 : array_max_entail_wit_1.
 Axiom proof_of_array_max_entail_wit_2_1 : array_max_entail_wit_2_1.
 Axiom proof_of_array_max_entail_wit_2_2 : array_max_entail_wit_2_2.
@@ -1873,6 +2262,7 @@ Axiom proof_of_array_max_partial_solve_wit_1 : array_max_partial_solve_wit_1.
 Axiom proof_of_array_max_partial_solve_wit_2 : array_max_partial_solve_wit_2.
 Axiom proof_of_memset_safety_wit_1 : memset_safety_wit_1.
 Axiom proof_of_memset_safety_wit_2 : memset_safety_wit_2.
+Axiom proof_of_memset_safety_wit_3 : memset_safety_wit_3.
 Axiom proof_of_memset_entail_wit_1 : memset_entail_wit_1.
 Axiom proof_of_memset_entail_wit_2 : memset_entail_wit_2.
 Axiom proof_of_memset_return_wit_1 : memset_return_wit_1.
@@ -1882,6 +2272,7 @@ Axiom proof_of_array_to_list_safety_wit_2 : array_to_list_safety_wit_2.
 Axiom proof_of_array_to_list_safety_wit_3 : array_to_list_safety_wit_3.
 Axiom proof_of_array_to_list_safety_wit_4 : array_to_list_safety_wit_4.
 Axiom proof_of_array_to_list_safety_wit_5 : array_to_list_safety_wit_5.
+Axiom proof_of_array_to_list_safety_wit_6 : array_to_list_safety_wit_6.
 Axiom proof_of_array_to_list_entail_wit_1 : array_to_list_entail_wit_1.
 Axiom proof_of_array_to_list_entail_wit_2 : array_to_list_entail_wit_2.
 Axiom proof_of_array_to_list_return_wit_1 : array_to_list_return_wit_1.

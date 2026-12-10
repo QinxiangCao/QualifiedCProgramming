@@ -154,6 +154,21 @@ forall (PreH1 : (j <= amount)) (PreH2 : ((0 : Int) <= coinsSize)) (PreH3 : (coin
 
 noncomputable def coinChange_safety_wit_6 : Prop :=
   forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (j : Int) ,
+forall (PreH1 : (j <= amount)) (PreH2 : ((0 : Int) <= coinsSize)) (PreH3 : (coinsSize <= 100000)) (PreH4 : (amount <= 100000)) (PreH5 : (1 <= j)) (PreH6 : (j <= (amount + 1))) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins_l)) (PreH8 : (DpPrefixZeroed dp_l j)) ,
+  (intArray.seg ( &( "dp" ) ) (0 : Int) (j + 1) (dp_l ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "dp" ) ) (j + 1) (amount + 1))
+  ** ((( &( "coins" ) )) # Ptr |-> (coins))
+  ** ((( &( "coinsSize" ) )) # Int |-> (coinsSize))
+  ** ((( &( "amount" ) )) # Int |-> (amount))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full coins coinsSize coins_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (amount + 1) 100001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def coinChange_safety_wit_7 : Prop :=
+  forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j > amount)) (PreH2 : ((0 : Int) <= coinsSize)) (PreH3 : (coinsSize <= 100000)) (PreH4 : (amount <= 100000)) (PreH5 : (1 <= j)) (PreH6 : (j <= (amount + 1))) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins_l)) (PreH8 : (DpPrefixZeroed dp_l j)) ,
   ((( &( "i" ) )) # Int |->_)
   ** ((( &( "coins" ) )) # Ptr |-> (coins))
@@ -167,7 +182,7 @@ forall (PreH1 : (j > amount)) (PreH2 : ((0 : Int) <= coinsSize)) (PreH3 : (coins
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def coinChange_safety_wit_7 : Prop :=
+noncomputable def coinChange_safety_wit_8 : Prop :=
   forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (i : Int) (coin : Int) (j : Int) ,
 forall (PreH1 : (j <= amount)) (PreH2 : (coinsSize <= 100000)) (PreH3 : (amount <= 100000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < coinsSize)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins_l)) (PreH7 : (coin = (Znth i coins_l (0 : Int)))) (PreH8 : (1 <= coin)) (PreH9 : (coin <= amount)) (PreH10 : (coin <= j)) (PreH11 : (j <= (amount + 1))) (PreH12 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins_l)) coin dp_l j amount)) ,
   ((( &( "coins" ) )) # Ptr |-> (coins))
@@ -183,7 +198,7 @@ forall (PreH1 : (j <= amount)) (PreH2 : (coinsSize <= 100000)) (PreH3 : (amount 
   “ ((j - coin) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - coin)) ”
 
-noncomputable def coinChange_safety_wit_8 : Prop :=
+noncomputable def coinChange_safety_wit_9 : Prop :=
   forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (i : Int) (coin : Int) (j : Int) ,
 forall (PreH1 : (j <= amount)) (PreH2 : (coinsSize <= 100000)) (PreH3 : (amount <= 100000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < coinsSize)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins_l)) (PreH7 : (coin = (Znth i coins_l (0 : Int)))) (PreH8 : (1 <= coin)) (PreH9 : (coin <= amount)) (PreH10 : (coin <= j)) (PreH11 : (j <= (amount + 1))) (PreH12 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins_l)) coin dp_l j amount)) ,
   (intArray.full ( &( "dp" ) ) (amount + 1) dp_l)
@@ -199,7 +214,7 @@ forall (PreH1 : (j <= amount)) (PreH2 : (coinsSize <= 100000)) (PreH3 : (amount 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def coinChange_safety_wit_9 : Prop :=
+noncomputable def coinChange_safety_wit_10 : Prop :=
   forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (i : Int) (coin : Int) (j : Int) ,
 forall (PreH1 : ((Znth (j - coin) dp_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (j <= amount)) (PreH3 : (coinsSize <= 100000)) (PreH4 : (amount <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < coinsSize)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins_l)) (PreH8 : (coin = (Znth i coins_l (0 : Int)))) (PreH9 : (1 <= coin)) (PreH10 : (coin <= amount)) (PreH11 : (coin <= j)) (PreH12 : (j <= (amount + 1))) (PreH13 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins_l)) coin dp_l j amount)) ,
   (intArray.full ( &( "dp" ) ) (amount + 1) dp_l)
@@ -215,7 +230,7 @@ forall (PreH1 : ((Znth (j - coin) dp_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (j <=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def coinChange_safety_wit_10 : Prop :=
+noncomputable def coinChange_safety_wit_11 : Prop :=
   forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (i : Int) (coin : Int) (j : Int) ,
 forall (PreH1 : ((Znth (j - coin) dp_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (j <= amount)) (PreH3 : (coinsSize <= 100000)) (PreH4 : (amount <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < coinsSize)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins_l)) (PreH8 : (coin = (Znth i coins_l (0 : Int)))) (PreH9 : (1 <= coin)) (PreH10 : (coin <= amount)) (PreH11 : (coin <= j)) (PreH12 : (j <= (amount + 1))) (PreH13 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins_l)) coin dp_l j amount)) ,
   (intArray.full ( &( "dp" ) ) (amount + 1) ((@replace_Znth Int) (j) (1) (dp_l)))
@@ -231,7 +246,23 @@ forall (PreH1 : ((Znth (j - coin) dp_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (j <=
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def coinChange_safety_wit_11 : Prop :=
+noncomputable def coinChange_safety_wit_12 : Prop :=
+  forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (i : Int) (coin : Int) (j : Int) ,
+forall (PreH1 : ((Znth (j - coin) dp_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (j <= amount)) (PreH3 : (coinsSize <= 100000)) (PreH4 : (amount <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < coinsSize)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins_l)) (PreH8 : (coin = (Znth i coins_l (0 : Int)))) (PreH9 : (1 <= coin)) (PreH10 : (coin <= amount)) (PreH11 : (coin <= j)) (PreH12 : (j <= (amount + 1))) (PreH13 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins_l)) coin dp_l j amount)) ,
+  (intArray.full ( &( "dp" ) ) (amount + 1) ((@replace_Znth Int) (j) (1) (dp_l)))
+  ** ((( &( "coins" ) )) # Ptr |-> (coins))
+  ** ((( &( "coinsSize" ) )) # Int |-> (coinsSize))
+  ** ((( &( "amount" ) )) # Int |-> (amount))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "coin" ) )) # Int |-> (coin))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full coins coinsSize coins_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (amount + 1) 100001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def coinChange_safety_wit_13 : Prop :=
   forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (i : Int) (coin : Int) (j : Int) ,
 forall (PreH1 : ((Znth (j - coin) dp_l (0 : Int)) = (0 : Int))) (PreH2 : (j <= amount)) (PreH3 : (coinsSize <= 100000)) (PreH4 : (amount <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < coinsSize)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins_l)) (PreH8 : (coin = (Znth i coins_l (0 : Int)))) (PreH9 : (1 <= coin)) (PreH10 : (coin <= amount)) (PreH11 : (coin <= j)) (PreH12 : (j <= (amount + 1))) (PreH13 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins_l)) coin dp_l j amount)) ,
   (intArray.full ( &( "dp" ) ) (amount + 1) dp_l)
@@ -247,7 +278,23 @@ forall (PreH1 : ((Znth (j - coin) dp_l (0 : Int)) = (0 : Int))) (PreH2 : (j <= a
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def coinChange_safety_wit_12 : Prop :=
+noncomputable def coinChange_safety_wit_14 : Prop :=
+  forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (i : Int) (coin : Int) (j : Int) ,
+forall (PreH1 : ((Znth (j - coin) dp_l (0 : Int)) = (0 : Int))) (PreH2 : (j <= amount)) (PreH3 : (coinsSize <= 100000)) (PreH4 : (amount <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < coinsSize)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins_l)) (PreH8 : (coin = (Znth i coins_l (0 : Int)))) (PreH9 : (1 <= coin)) (PreH10 : (coin <= amount)) (PreH11 : (coin <= j)) (PreH12 : (j <= (amount + 1))) (PreH13 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins_l)) coin dp_l j amount)) ,
+  (intArray.full ( &( "dp" ) ) (amount + 1) dp_l)
+  ** ((( &( "coins" ) )) # Ptr |-> (coins))
+  ** ((( &( "coinsSize" ) )) # Int |-> (coinsSize))
+  ** ((( &( "amount" ) )) # Int |-> (amount))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "coin" ) )) # Int |-> (coin))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full coins coinsSize coins_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (amount + 1) 100001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def coinChange_safety_wit_15 : Prop :=
   forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (i : Int) (coin : Int) (j : Int) ,
 forall (PreH1 : (j > amount)) (PreH2 : (coinsSize <= 100000)) (PreH3 : (amount <= 100000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < coinsSize)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins_l)) (PreH7 : (coin = (Znth i coins_l (0 : Int)))) (PreH8 : (1 <= coin)) (PreH9 : (coin <= amount)) (PreH10 : (coin <= j)) (PreH11 : (j <= (amount + 1))) (PreH12 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins_l)) coin dp_l j amount)) ,
   ((( &( "coins" ) )) # Ptr |-> (coins))
@@ -261,7 +308,21 @@ forall (PreH1 : (j > amount)) (PreH2 : (coinsSize <= 100000)) (PreH3 : (amount <
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def coinChange_safety_wit_13 : Prop :=
+noncomputable def coinChange_safety_wit_16 : Prop :=
+  forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (i : Int) (coin : Int) (j : Int) ,
+forall (PreH1 : (j > amount)) (PreH2 : (coinsSize <= 100000)) (PreH3 : (amount <= 100000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < coinsSize)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins_l)) (PreH7 : (coin = (Znth i coins_l (0 : Int)))) (PreH8 : (1 <= coin)) (PreH9 : (coin <= amount)) (PreH10 : (coin <= j)) (PreH11 : (j <= (amount + 1))) (PreH12 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins_l)) coin dp_l j amount)) ,
+  ((( &( "coins" ) )) # Ptr |-> (coins))
+  ** ((( &( "coinsSize" ) )) # Int |-> (coinsSize))
+  ** ((( &( "amount" ) )) # Int |-> (amount))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full coins coinsSize coins_l)
+  ** (intArray.full ( &( "dp" ) ) (amount + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (amount + 1) 100001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def coinChange_safety_wit_17 : Prop :=
   forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth i coins_l (0 : Int)) > amount)) (PreH2 : (i < coinsSize)) (PreH3 : (coinsSize <= 100000)) (PreH4 : ((0 : Int) <= amount)) (PreH5 : (amount <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= coinsSize)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins_l)) (PreH9 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins_l)) dp_l (amount + 1))) ,
   (intArray.full coins coinsSize coins_l)
@@ -275,7 +336,21 @@ forall (PreH1 : ((Znth i coins_l (0 : Int)) > amount)) (PreH2 : (i < coinsSize))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def coinChange_safety_wit_14 : Prop :=
+noncomputable def coinChange_safety_wit_18 : Prop :=
+  forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (i : Int) ,
+forall (PreH1 : ((Znth i coins_l (0 : Int)) > amount)) (PreH2 : (i < coinsSize)) (PreH3 : (coinsSize <= 100000)) (PreH4 : ((0 : Int) <= amount)) (PreH5 : (amount <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= coinsSize)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins_l)) (PreH9 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins_l)) dp_l (amount + 1))) ,
+  (intArray.full coins coinsSize coins_l)
+  ** ((( &( "coins" ) )) # Ptr |-> (coins))
+  ** ((( &( "coinsSize" ) )) # Int |-> (coinsSize))
+  ** ((( &( "amount" ) )) # Int |-> (amount))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full ( &( "dp" ) ) (amount + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (amount + 1) 100001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def coinChange_safety_wit_19 : Prop :=
   forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (res : Int) ,
 forall (PreH1 : ((0 : Int) <= res)) (PreH2 : (res <= amount)) (PreH3 : (DpReachableTable coins_l dp_l (amount + 1))) (PreH4 : (NoReachableAbove coins_l amount res)) ,
   ((( &( "coins" ) )) # Ptr |-> (coins))
@@ -289,7 +364,7 @@ forall (PreH1 : ((0 : Int) <= res)) (PreH2 : (res <= amount)) (PreH3 : (DpReacha
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def coinChange_safety_wit_15 : Prop :=
+noncomputable def coinChange_safety_wit_20 : Prop :=
   forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (res : Int) ,
 forall (PreH1 : (res > (0 : Int))) (PreH2 : ((0 : Int) <= res)) (PreH3 : (res <= amount)) (PreH4 : (DpReachableTable coins_l dp_l (amount + 1))) (PreH5 : (NoReachableAbove coins_l amount res)) ,
   (intArray.full ( &( "dp" ) ) (amount + 1) dp_l)
@@ -303,7 +378,7 @@ forall (PreH1 : (res > (0 : Int))) (PreH2 : ((0 : Int) <= res)) (PreH3 : (res <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def coinChange_safety_wit_16 : Prop :=
+noncomputable def coinChange_safety_wit_21 : Prop :=
   forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (res : Int) ,
 forall (PreH1 : ((Znth res dp_l (0 : Int)) = (0 : Int))) (PreH2 : (res > (0 : Int))) (PreH3 : ((0 : Int) <= res)) (PreH4 : (res <= amount)) (PreH5 : (DpReachableTable coins_l dp_l (amount + 1))) (PreH6 : (NoReachableAbove coins_l amount res)) ,
   (intArray.full ( &( "dp" ) ) (amount + 1) dp_l)
@@ -316,6 +391,20 @@ forall (PreH1 : ((Znth res dp_l (0 : Int)) = (0 : Int))) (PreH2 : (res > (0 : In
 |--
   “ ((res - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (res - 1)) ”
+
+noncomputable def coinChange_safety_wit_22 : Prop :=
+  forall (coins_l : (List Int)) (coins : Int) (coinsSize : Int) (amount : Int) (dp_l : (List Int)) (res : Int) ,
+forall (PreH1 : ((Znth res dp_l (0 : Int)) = (0 : Int))) (PreH2 : (res > (0 : Int))) (PreH3 : ((0 : Int) <= res)) (PreH4 : (res <= amount)) (PreH5 : (DpReachableTable coins_l dp_l (amount + 1))) (PreH6 : (NoReachableAbove coins_l amount res)) ,
+  (intArray.full ( &( "dp" ) ) (amount + 1) dp_l)
+  ** ((( &( "coins" ) )) # Ptr |-> (coins))
+  ** ((( &( "coinsSize" ) )) # Int |-> (coinsSize))
+  ** ((( &( "amount" ) )) # Int |-> (amount))
+  ** ((( &( "res" ) )) # Int |-> (res))
+  ** (intArray.full coins coinsSize coins_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (amount + 1) 100001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def coinChange_entail_wit_1 : Prop :=
   (
@@ -907,6 +996,12 @@ structure VC_Correct : Type where
   proof_of_coinChange_safety_wit_14 : coinChange_safety_wit_14
   proof_of_coinChange_safety_wit_15 : coinChange_safety_wit_15
   proof_of_coinChange_safety_wit_16 : coinChange_safety_wit_16
+  proof_of_coinChange_safety_wit_17 : coinChange_safety_wit_17
+  proof_of_coinChange_safety_wit_18 : coinChange_safety_wit_18
+  proof_of_coinChange_safety_wit_19 : coinChange_safety_wit_19
+  proof_of_coinChange_safety_wit_20 : coinChange_safety_wit_20
+  proof_of_coinChange_safety_wit_21 : coinChange_safety_wit_21
+  proof_of_coinChange_safety_wit_22 : coinChange_safety_wit_22
   proof_of_coinChange_return_wit_1 : coinChange_return_wit_1
   proof_of_coinChange_partial_solve_wit_1 : coinChange_partial_solve_wit_1
   proof_of_coinChange_partial_solve_wit_2 : coinChange_partial_solve_wit_2

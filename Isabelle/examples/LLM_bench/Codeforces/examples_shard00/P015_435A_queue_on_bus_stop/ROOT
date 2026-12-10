@@ -1,0 +1,4 @@
+session QCP_P015_435A_queue_on_bus_stop = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "SumLib" "MaxMinLib" "AUXLib" "HOL"
+  theories P015_435A_queue_on_bus_stop_goal P015_435A_queue_on_bus_stop_proof_auto P015_435A_queue_on_bus_stop_proof_manual P015_435A_queue_on_bus_stop_goal_check

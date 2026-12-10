@@ -242,85 +242,6 @@ theorem proof_of_solver_safety_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
     try simp only [Int.sub_zero]
     omega
 
-private noncomputable def canonical_solver_safety_wit_11 : Prop :=
-  (
-forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) (i : Int) (k : Int) ,
-forall (__default : (Int × Int)),
-forall (__default_2 : (List Int)),
-forall (PreH1 : (k > (Znth (i - (0 : Int)) before_data (0 : Int)))) (PreH2 : (i >= (0 : Int))) (PreH3 : (1 <= ((@Zlength Int) (text)))) (PreH4 : (((@Zlength Int) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Int × Int)) (ops)))) (PreH6 : (((@Zlength (Int × Int)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Int) (queries_data)))) (PreH8 : (((@Zlength Int) (queries_data)) <= 10000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> ((97 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 122)))) (PreH10 : (Pre text ops queries_data)) (PreH11 : (CopyPasteStates text ops states)) (PreH12 : (c = ((@Zlength (Int × Int)) (ops)))) (PreH13 : (q = ((@Zlength Int) (queries_data)))) (PreH14 : (((@Zlength Int) (lefts)) = c)) (PreH15 : (((@Zlength Int) (rights)) = c)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < c)) -> ((((@Prod.fst Int Int) ((Znth j ops __default))) = (Znth j lefts (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j ops __default))) = (Znth j rights (0 : Int)))))) (PreH17 : (StateLengthsPrefix states c before_data)) (PreH18 : (length = ((@Zlength Int) ((Znth c states __default_2))))) (PreH19 : ((0 : Int) <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out)) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data (0 : Int)) i k)) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40))))) ,
-  (naive_C_Rules.Int64Array.seg ( &( "before" ) ) (0 : Int) c before_data)
-  ** (naive_C_Rules.Int64Array.full l c lefts)
-  ** (naive_C_Rules.CharArray.full s (( SimpleC.stdlib.string_lib.string_length  (text)) + 1) ( SimpleC.stdlib.string_lib.c_string  (text)))
-  ** ((( &( "s" ) )) # Ptr |-> (s))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "l" ) )) # Ptr |-> (l))
-  ** ((( &( "r" ) )) # Ptr |-> (r))
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "queries" ) )) # Ptr |-> (queries))
-  ** ((( &( "answers" ) )) # Ptr |-> (answers))
-  ** ((( &( "length" ) )) # Int64 |-> (length))
-  ** ((( &( "z" ) )) # Int |-> (z))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "k" ) )) # Int64 |-> (k))
-  ** (naive_C_Rules.Int64Array.full r c rights)
-  ** (naive_C_Rules.Int64Array.full queries q queries_data)
-  ** (naive_C_Rules.CharArray.seg answers (0 : Int) z out)
-  ** (naive_C_Rules.CharArray.undef_seg answers z q)
-  ** (naive_C_Rules.Int64Array.undef_seg ( &( "before" ) ) c 40)
-|--
-  “ (((((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int))) - 1) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int))) - 1)) ”
-) ∨
-(
-forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) (i : Int) (k : Int) ,
-forall (__default : (Int × Int)),
-forall (__default_2 : (List Int)),
-forall (PreH1 : (k > (Znth (i - (0 : Int)) before_data (0 : Int)))) (PreH2 : (i >= (0 : Int))) (PreH3 : (1 <= ((@Zlength Int) (text)))) (PreH4 : (((@Zlength Int) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Int × Int)) (ops)))) (PreH6 : (((@Zlength (Int × Int)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Int) (queries_data)))) (PreH8 : (((@Zlength Int) (queries_data)) <= 10000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> ((97 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 122)))) (PreH10 : (Pre text ops queries_data)) (PreH11 : (CopyPasteStates text ops states)) (PreH12 : (c = ((@Zlength (Int × Int)) (ops)))) (PreH13 : (q = ((@Zlength Int) (queries_data)))) (PreH14 : (((@Zlength Int) (lefts)) = c)) (PreH15 : (((@Zlength Int) (rights)) = c)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < c)) -> ((((@Prod.fst Int Int) ((Znth j ops __default))) = (Znth j lefts (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j ops __default))) = (Znth j rights (0 : Int)))))) (PreH17 : (StateLengthsPrefix states c before_data)) (PreH18 : (length = ((@Zlength Int) ((Znth c states __default_2))))) (PreH19 : ((0 : Int) <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out)) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data (0 : Int)) i k)) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40))))) ,
-  (naive_C_Rules.Int64Array.seg ( &( "before" ) ) (0 : Int) c before_data)
-  ** (naive_C_Rules.Int64Array.full l c lefts)
-  ** (naive_C_Rules.CharArray.full s (( SimpleC.stdlib.string_lib.string_length  (text)) + 1) ( SimpleC.stdlib.string_lib.c_string  (text)))
-  ** ((( &( "s" ) )) # Ptr |-> (s))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "l" ) )) # Ptr |-> (l))
-  ** ((( &( "r" ) )) # Ptr |-> (r))
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "queries" ) )) # Ptr |-> (queries))
-  ** ((( &( "answers" ) )) # Ptr |-> (answers))
-  ** ((( &( "length" ) )) # Int64 |-> (length))
-  ** ((( &( "z" ) )) # Int |-> (z))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "k" ) )) # Int64 |-> (k))
-  ** (naive_C_Rules.Int64Array.full r c rights)
-  ** (naive_C_Rules.Int64Array.full queries q queries_data)
-  ** (naive_C_Rules.CharArray.seg answers (0 : Int) z out)
-  ** (naive_C_Rules.CharArray.undef_seg answers z q)
-  ** (naive_C_Rules.Int64Array.undef_seg ( &( "before" ) ) c 40)
-|--
-  “ (((((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int))) - 1) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int))) - 1)) ”
-)
-
-theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_goal.solver_safety_wit_11 := by
-  change canonical_solver_safety_wit_11
-  unfold canonical_solver_safety_wit_11
-  right
-  intro text ops queries_data lefts rights s c l r q queries answers states before_data out length z i k __default __default_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 state hh
-  have hi : 0≤i ∧ i<Zlength ops := by omega
-  obtain ⟨hl,hr,hn⟩ := PreH11.2.2 i hi
-  have hop := PreH16 i (by omega)
-  rw [Znth_indep ops i __default (0,0) hi] at hop
-  have hbefore := PreH17.2 i (by omega)
-  have hbound := states_bound text ops states i PreH11 PreH4 PreH6 (by omega)
-  have hnlen := Zlength_nonneg (Znth i states [])
-  change k≤219902325555200000 at PreH26
-  constructor
-  · change (((((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int))) - 1) <= 9223372036854775807)
-    try simp only [Int.sub_zero]
-    omega
-  · change ((-9223372036854775808) <= ((((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int))) - 1))
-    try simp only [Int.sub_zero]
-    omega
-
 private noncomputable def canonical_solver_safety_wit_12 : Prop :=
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) (i : Int) (k : Int) ,
@@ -347,6 +268,85 @@ forall (PreH1 : (k > (Znth (i - (0 : Int)) before_data (0 : Int)))) (PreH2 : (i 
   ** (naive_C_Rules.CharArray.undef_seg answers z q)
   ** (naive_C_Rules.Int64Array.undef_seg ( &( "before" ) ) c 40)
 |--
+  “ (((((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int))) - 1) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int))) - 1)) ”
+) ∨
+(
+forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) (i : Int) (k : Int) ,
+forall (__default : (Int × Int)),
+forall (__default_2 : (List Int)),
+forall (PreH1 : (k > (Znth (i - (0 : Int)) before_data (0 : Int)))) (PreH2 : (i >= (0 : Int))) (PreH3 : (1 <= ((@Zlength Int) (text)))) (PreH4 : (((@Zlength Int) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Int × Int)) (ops)))) (PreH6 : (((@Zlength (Int × Int)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Int) (queries_data)))) (PreH8 : (((@Zlength Int) (queries_data)) <= 10000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> ((97 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 122)))) (PreH10 : (Pre text ops queries_data)) (PreH11 : (CopyPasteStates text ops states)) (PreH12 : (c = ((@Zlength (Int × Int)) (ops)))) (PreH13 : (q = ((@Zlength Int) (queries_data)))) (PreH14 : (((@Zlength Int) (lefts)) = c)) (PreH15 : (((@Zlength Int) (rights)) = c)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < c)) -> ((((@Prod.fst Int Int) ((Znth j ops __default))) = (Znth j lefts (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j ops __default))) = (Znth j rights (0 : Int)))))) (PreH17 : (StateLengthsPrefix states c before_data)) (PreH18 : (length = ((@Zlength Int) ((Znth c states __default_2))))) (PreH19 : ((0 : Int) <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out)) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data (0 : Int)) i k)) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40))))) ,
+  (naive_C_Rules.Int64Array.seg ( &( "before" ) ) (0 : Int) c before_data)
+  ** (naive_C_Rules.Int64Array.full l c lefts)
+  ** (naive_C_Rules.CharArray.full s (( SimpleC.stdlib.string_lib.string_length  (text)) + 1) ( SimpleC.stdlib.string_lib.c_string  (text)))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "l" ) )) # Ptr |-> (l))
+  ** ((( &( "r" ) )) # Ptr |-> (r))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "queries" ) )) # Ptr |-> (queries))
+  ** ((( &( "answers" ) )) # Ptr |-> (answers))
+  ** ((( &( "length" ) )) # Int64 |-> (length))
+  ** ((( &( "z" ) )) # Int |-> (z))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** (naive_C_Rules.Int64Array.full r c rights)
+  ** (naive_C_Rules.Int64Array.full queries q queries_data)
+  ** (naive_C_Rules.CharArray.seg answers (0 : Int) z out)
+  ** (naive_C_Rules.CharArray.undef_seg answers z q)
+  ** (naive_C_Rules.Int64Array.undef_seg ( &( "before" ) ) c 40)
+|--
+  “ (((((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int))) - 1) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int))) - 1)) ”
+)
+
+theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_goal.solver_safety_wit_12 := by
+  change canonical_solver_safety_wit_12
+  unfold canonical_solver_safety_wit_12
+  right
+  intro text ops queries_data lefts rights s c l r q queries answers states before_data out length z i k __default __default_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 state hh
+  have hi : 0≤i ∧ i<Zlength ops := by omega
+  obtain ⟨hl,hr,hn⟩ := PreH11.2.2 i hi
+  have hop := PreH16 i (by omega)
+  rw [Znth_indep ops i __default (0,0) hi] at hop
+  have hbefore := PreH17.2 i (by omega)
+  have hbound := states_bound text ops states i PreH11 PreH4 PreH6 (by omega)
+  have hnlen := Zlength_nonneg (Znth i states [])
+  change k≤219902325555200000 at PreH26
+  constructor
+  · change (((((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int))) - 1) <= 9223372036854775807)
+    try simp only [Int.sub_zero]
+    omega
+  · change ((-9223372036854775808) <= ((((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int))) - 1))
+    try simp only [Int.sub_zero]
+    omega
+
+private noncomputable def canonical_solver_safety_wit_13 : Prop :=
+  (
+forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) (i : Int) (k : Int) ,
+forall (__default : (Int × Int)),
+forall (__default_2 : (List Int)),
+forall (PreH1 : (k > (Znth (i - (0 : Int)) before_data (0 : Int)))) (PreH2 : (i >= (0 : Int))) (PreH3 : (1 <= ((@Zlength Int) (text)))) (PreH4 : (((@Zlength Int) (text)) <= 200000)) (PreH5 : (1 <= ((@Zlength (Int × Int)) (ops)))) (PreH6 : (((@Zlength (Int × Int)) (ops)) <= 40)) (PreH7 : (1 <= ((@Zlength Int) (queries_data)))) (PreH8 : (((@Zlength Int) (queries_data)) <= 10000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> ((97 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 122)))) (PreH10 : (Pre text ops queries_data)) (PreH11 : (CopyPasteStates text ops states)) (PreH12 : (c = ((@Zlength (Int × Int)) (ops)))) (PreH13 : (q = ((@Zlength Int) (queries_data)))) (PreH14 : (((@Zlength Int) (lefts)) = c)) (PreH15 : (((@Zlength Int) (rights)) = c)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < c)) -> ((((@Prod.fst Int Int) ((Znth j ops __default))) = (Znth j lefts (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth j ops __default))) = (Znth j rights (0 : Int)))))) (PreH17 : (StateLengthsPrefix states c before_data)) (PreH18 : (length = ((@Zlength Int) ((Znth c states __default_2))))) (PreH19 : ((0 : Int) <= z)) (PreH20 : (z < q)) (PreH21 : (AnswerPrefix text ops queries_data z out)) (PreH22 : ((-1) <= i)) (PreH23 : (i < c)) (PreH24 : (BacktrackedPosition states (Znth z queries_data (0 : Int)) i k)) (PreH25 : (1 <= k)) (PreH26 : (k <= (200000 * (Z.pow (2) (40))))) ,
+  (naive_C_Rules.Int64Array.seg ( &( "before" ) ) (0 : Int) c before_data)
+  ** (naive_C_Rules.Int64Array.full l c lefts)
+  ** (naive_C_Rules.CharArray.full s (( SimpleC.stdlib.string_lib.string_length  (text)) + 1) ( SimpleC.stdlib.string_lib.c_string  (text)))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "l" ) )) # Ptr |-> (l))
+  ** ((( &( "r" ) )) # Ptr |-> (r))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "queries" ) )) # Ptr |-> (queries))
+  ** ((( &( "answers" ) )) # Ptr |-> (answers))
+  ** ((( &( "length" ) )) # Int64 |-> (length))
+  ** ((( &( "z" ) )) # Int |-> (z))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** (naive_C_Rules.Int64Array.full r c rights)
+  ** (naive_C_Rules.Int64Array.full queries q queries_data)
+  ** (naive_C_Rules.CharArray.seg answers (0 : Int) z out)
+  ** (naive_C_Rules.CharArray.undef_seg answers z q)
+  ** (naive_C_Rules.Int64Array.undef_seg ( &( "before" ) ) c 40)
+|--
   “ ((((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int))) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int)))) ”
 ) ∨
@@ -379,9 +379,9 @@ forall (PreH1 : (k > (Znth (i - (0 : Int)) before_data (0 : Int)))) (PreH2 : (i 
   “ ((-9223372036854775808) <= (((Znth i lefts (0 : Int)) + k) - (Znth (i - (0 : Int)) before_data (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_goal.solver_safety_wit_12 := by
-  change canonical_solver_safety_wit_12
-  unfold canonical_solver_safety_wit_12
+theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_goal.solver_safety_wit_13 := by
+  change canonical_solver_safety_wit_13
+  unfold canonical_solver_safety_wit_13
   right
   intro text ops queries_data lefts rights s c l r q queries answers states before_data out length z i k __default __default_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 state hh
   have hi : 0≤i ∧ i<Zlength ops := by omega
@@ -400,7 +400,7 @@ theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples
     try simp only [Int.sub_zero]
     omega
 
-private noncomputable def canonical_solver_safety_wit_13 : Prop :=
+private noncomputable def canonical_solver_safety_wit_14 : Prop :=
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) (i : Int) (k : Int) ,
 forall (__default : (Int × Int)),
@@ -458,9 +458,9 @@ forall (PreH1 : (k > (Znth (i - (0 : Int)) before_data (0 : Int)))) (PreH2 : (i 
   “ ((-9223372036854775808) <= ((Znth i lefts (0 : Int)) + k)) ”
 )
 
-theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_goal.solver_safety_wit_13 := by
-  change canonical_solver_safety_wit_13
-  unfold canonical_solver_safety_wit_13
+theorem proof_of_solver_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_goal.solver_safety_wit_14 := by
+  change canonical_solver_safety_wit_14
+  unfold canonical_solver_safety_wit_14
   right
   intro text ops queries_data lefts rights s c l r q queries answers states before_data out length z i k __default __default_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 state hh
   have hi : 0≤i ∧ i<Zlength ops := by omega

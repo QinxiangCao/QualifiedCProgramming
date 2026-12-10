@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List String Lia.
+From Stdlib Require Import ZArith List String Lia.
 From AUXLib Require Import ListLib.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
 From SimpleC.SL Require Import Mem SeparationLogic.
@@ -15,7 +15,7 @@ Local Open Scope list_scope.
 Local Open Scope sac.
 
 From SimpleC.SL Require Export RCMap.
-From Coq Require Import Logic.FunctionalExtensionality Sorting.Permutation.
+From Stdlib Require Import FunctionalExtensionality Permutation.
 
 (* A key denotes a physical slot, not a union member name.  In particular,
    VAR.name, ATOM.name, ARROW.from and APP.tfn share Payload0; the active

@@ -1,0 +1,3 @@
+session QCP_gcd = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  theories gcd_goal gcd_proof_auto gcd_proof_manual gcd_goal_check

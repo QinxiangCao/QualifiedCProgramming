@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Require Import SimpleC.EE.LLM_bench.Codeforces.GraphInstances.
 Require Import GraphLib.reachable.reachable_basic.
@@ -59,7 +57,7 @@ Definition Spec (k s : Z) (e : list (Z * Z)%type) (goods out : list Z) : Prop :=
 (* ================================================================= *)
 
 From AUXLib Require Import ListLib.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 (* ---- multi-source distance ------------------------------------- *)
 

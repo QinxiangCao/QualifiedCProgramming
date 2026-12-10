@@ -1,9 +1,6 @@
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Logic.Classical_Pred_Type.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import List ZArith.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import Classical_Prop Classical_Pred_Type Psatz.
 Require Import SetsClass.SetsClass.
 From RecordUpdate Require Import RecordUpdate.
 From MonadLib.StateRelMonad Require Import StateRelBasic StateRelHoare FixpointLib.

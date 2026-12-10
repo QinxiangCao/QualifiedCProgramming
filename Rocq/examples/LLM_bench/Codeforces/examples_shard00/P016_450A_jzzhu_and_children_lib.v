@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -46,7 +45,7 @@ Definition LastMaxPrefix
     (forall j, answer <= j < processed ->
        CandyTurns m (Znth j wants 0) < best))).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma last_max_prefix_update_ge__prefix_updates :
   forall m wants i best answer current,
     0 <= i < Zlength wants ->

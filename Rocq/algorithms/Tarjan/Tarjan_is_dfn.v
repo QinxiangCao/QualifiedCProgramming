@@ -1,7 +1,5 @@
 
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Lists.List.
-Require Import Lia.
+From Stdlib Require Import Classical_Prop List Lia.
 Require Import SetsClass.SetsClass.
 From RecordUpdate Require Import RecordUpdate.
 From MonadLib.StateRelMonad Require Import StateRelBasic StateRelHoare FixpointLib.

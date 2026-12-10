@@ -1,4 +1,4 @@
-Require Import Coq.Relations.Relation_Operators.
+From Stdlib Require Import Relation_Operators.
 Require Import Logic.GeneralLogic.KripkeModel.
 Require Import Logic.SeparationLogic.Model.SeparationAlgebra.
 

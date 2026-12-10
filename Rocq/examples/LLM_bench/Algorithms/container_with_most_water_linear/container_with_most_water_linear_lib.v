@@ -1,6 +1,4 @@
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import List ZArith Lia.
 Require Import AUXLib.ListLib.
 Require Import AUXLib.MonotonicList.
 Require Import MaxMinLib.MaxMin.

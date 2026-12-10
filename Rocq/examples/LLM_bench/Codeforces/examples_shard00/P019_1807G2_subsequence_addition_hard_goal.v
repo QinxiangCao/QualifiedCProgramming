@@ -3,6 +3,54 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P019_1807G2_subsequence_addition_hard_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (input: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as a), (_ as n)) =>
+  (“ (n = ((@Zlength Z) (input))) ”
+  &&  “ (1 <= ((@Zlength Z) (input))) ”
+  &&  “ (((@Zlength Z) (input)) <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= 200000))) ”
+  &&  (IntArray.full a n input )))
+  (fun '((_ as a), (_ as n)) retval =>
+  (EX (post: (@list Z)) ,
+  “ (Spec input retval ) ”
+  &&  (IntArray.full a n post )))
+  F.
+End solver.
+Module qsort.
+Definition default : naive_C_Rules.Spec ([ * i32; u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype :=
+  fun F =>
+ALL (contents: (@list Z)),
+HoareFun ([ * i32; u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype
+  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) =>
+  (“ (nmemb = ((@Zlength Z) (contents))) ”
+  &&  (IntArray.full base nmemb contents )))
+  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) (_ : unit) =>
+  (EX (sorted: (@list Z)) ,
+  “ (Permutation contents sorted ) ”
+  &&  “ (increasing sorted ) ”
+  &&  “ (((@Zlength Z) (sorted)) = nmemb) ”
+  &&  “ (FullDecisionSpecBridge contents sorted ) ”
+  &&  (IntArray.full base nmemb sorted )))
+  F.
+End qsort.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module qsort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "qsort" ) ) Specs.qsort.default.
+End qsort.
+End FnPtrSpec.
+
 (*----- Function cmp_int -----*)
 
 (*----- Function solver -----*)
@@ -97,6 +145,18 @@ forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (Pr
 .
 
 Definition solver_safety_wit_9 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : ((Znth i sorted 0) <= sum)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Z) (sorted)) = n)) (PreH7 : (Permutation input sorted )) (PreH8 : (increasing sorted )) (PreH9 : (FullDecisionSpecBridge input sorted )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i ))) (PreH15 : (PrefixAdditionState sorted i sum )),
+  (IntArray.full a n sorted )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int64  |-> (sum + (Znth i sorted 0) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (i: Z) (sum: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Z) (sorted)) = n)) (PreH6 : (Permutation input sorted )) (PreH7 : (increasing sorted )) (PreH8 : (FullDecisionSpecBridge input sorted )) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 200000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (1 <= sum)) (PreH13 : (sum <= (200000 * i ))) (PreH14 : (PrefixAdditionState sorted i sum )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -332,6 +392,7 @@ Axiom proof_of_solver_safety_wit_6 : solver_safety_wit_6.
 Axiom proof_of_solver_safety_wit_7 : solver_safety_wit_7.
 Axiom proof_of_solver_safety_wit_8 : solver_safety_wit_8.
 Axiom proof_of_solver_safety_wit_9 : solver_safety_wit_9.
+Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_return_wit_1 : solver_return_wit_1.

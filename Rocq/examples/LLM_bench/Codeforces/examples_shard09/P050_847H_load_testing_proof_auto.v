@@ -244,6 +244,42 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_80 : solver_safety_wit_80.
 Proof. Admitted.
 
+Lemma proof_of_solver_safety_wit_81 : solver_safety_wit_81.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_82 : solver_safety_wit_82.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_83 : solver_safety_wit_83.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_84 : solver_safety_wit_84.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_85 : solver_safety_wit_85.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_86 : solver_safety_wit_86.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_87 : solver_safety_wit_87.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_88 : solver_safety_wit_88.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_89 : solver_safety_wit_89.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_90 : solver_safety_wit_90.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_91 : solver_safety_wit_91.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_92 : solver_safety_wit_92.
+Proof. Admitted.
+
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Proof. Admitted.
 

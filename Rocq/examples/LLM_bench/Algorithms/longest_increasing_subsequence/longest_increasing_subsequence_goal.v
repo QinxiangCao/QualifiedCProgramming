@@ -3,6 +3,33 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module lengthOfLIS.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as nums), (_ as numsSize)) =>
+  (“ (1 <= numsSize) ”
+  &&  “ (numsSize <= 100000) ”
+  &&  “ (((@Zlength Z) (l)) = numsSize) ”
+  &&  “ ((@Forall Z) (Z.le ((-10000))) l ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) l ) ”
+  &&  (IntArray.full nums numsSize l )))
+  (fun '((_ as nums), (_ as numsSize)) retval =>
+  (“ (LISLength l retval ) ”
+  &&  (IntArray.full nums numsSize l )))
+  F.
+End lengthOfLIS.
+End Specs.
+
+Module FnPtrSpec.
+Module lengthOfLIS.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "lengthOfLIS" ) ) Specs.lengthOfLIS.default.
+End lengthOfLIS.
+End FnPtrSpec.
+
 (*----- Function lengthOfLIS -----*)
 
 Definition lengthOfLIS_safety_wit_1 :=
@@ -107,6 +134,21 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans:
 .
 
 Definition lengthOfLIS_safety_wit_8 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans: Z)  (PreH1 : (((Znth (j - 0 ) d 0) + 1 ) > (Znth (i - 0 ) d 0))) (PreH2 : ((Znth j l 0) < (Znth i l 0))) (PreH3 : (j < i)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100000)) (PreH6 : (((@Zlength Z) (l)) = numsSize)) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (0 <= j)) (PreH10 : (j <= i)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= numsSize)) (PreH13 : (LISBestSoFar l i ans )) (PreH14 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= (k + 1 ))))) (PreH16 : (LISInnerProgress l d i j )),
+  (IntArray.full ( &( "dp" ) ) (i + 1 ) ((@replace_Znth Z) (i) (((Znth (j - 0 ) d 0) + 1 )) (d)) )
+  **  (IntArray.full nums numsSize l )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.undef_seg ( &( "dp" ) ) (i + 1 ) 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition lengthOfLIS_safety_wit_9 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans: Z)  (PreH1 : (((Znth (j - 0 ) d 0) + 1 ) <= (Znth (i - 0 ) d 0))) (PreH2 : ((Znth j l 0) < (Znth i l 0))) (PreH3 : (j < i)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100000)) (PreH6 : (((@Zlength Z) (l)) = numsSize)) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (0 <= j)) (PreH10 : (j <= i)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= numsSize)) (PreH13 : (LISBestSoFar l i ans )) (PreH14 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= (k + 1 ))))) (PreH16 : (LISInnerProgress l d i j )),
   (IntArray.seg ( &( "dp" ) ) 0 (i + 1 ) d )
   **  (IntArray.full nums numsSize l )
@@ -121,7 +163,22 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition lengthOfLIS_safety_wit_9 :=
+Definition lengthOfLIS_safety_wit_10 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans: Z)  (PreH1 : (((Znth (j - 0 ) d 0) + 1 ) <= (Znth (i - 0 ) d 0))) (PreH2 : ((Znth j l 0) < (Znth i l 0))) (PreH3 : (j < i)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100000)) (PreH6 : (((@Zlength Z) (l)) = numsSize)) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (0 <= j)) (PreH10 : (j <= i)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= numsSize)) (PreH13 : (LISBestSoFar l i ans )) (PreH14 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= (k + 1 ))))) (PreH16 : (LISInnerProgress l d i j )),
+  (IntArray.seg ( &( "dp" ) ) 0 (i + 1 ) d )
+  **  (IntArray.full nums numsSize l )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.undef_seg ( &( "dp" ) ) (i + 1 ) 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition lengthOfLIS_safety_wit_11 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans: Z)  (PreH1 : ((Znth j l 0) >= (Znth i l 0))) (PreH2 : (j < i)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100000)) (PreH5 : (((@Zlength Z) (l)) = numsSize)) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (0 <= j)) (PreH9 : (j <= i)) (PreH10 : (1 <= ans)) (PreH11 : (ans <= numsSize)) (PreH12 : (LISBestSoFar l i ans )) (PreH13 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= (k + 1 ))))) (PreH15 : (LISInnerProgress l d i j )),
   (IntArray.full nums numsSize l )
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -136,7 +193,22 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition lengthOfLIS_safety_wit_10 :=
+Definition lengthOfLIS_safety_wit_12 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans: Z)  (PreH1 : ((Znth j l 0) >= (Znth i l 0))) (PreH2 : (j < i)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100000)) (PreH5 : (((@Zlength Z) (l)) = numsSize)) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (0 <= j)) (PreH9 : (j <= i)) (PreH10 : (1 <= ans)) (PreH11 : (ans <= numsSize)) (PreH12 : (LISBestSoFar l i ans )) (PreH13 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= (k + 1 ))))) (PreH15 : (LISInnerProgress l d i j )),
+  (IntArray.full nums numsSize l )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.seg ( &( "dp" ) ) 0 (i + 1 ) d )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (i + 1 ) 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition lengthOfLIS_safety_wit_13 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (ans: Z)  (PreH1 : ((Znth (i - 0 ) d 0) > ans)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (0 <= i)) (PreH6 : (i < numsSize)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= numsSize)) (PreH9 : (LISBestSoFar l i ans )) (PreH10 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= (k + 1 ))))) (PreH12 : (LISDPTablePrefix l d (i + 1 ) )),
   (IntArray.seg ( &( "dp" ) ) 0 (i + 1 ) d )
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -150,7 +222,21 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (ans: Z)  (P
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition lengthOfLIS_safety_wit_11 :=
+Definition lengthOfLIS_safety_wit_14 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (ans: Z)  (PreH1 : ((Znth (i - 0 ) d 0) > ans)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (0 <= i)) (PreH6 : (i < numsSize)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= numsSize)) (PreH9 : (LISBestSoFar l i ans )) (PreH10 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= (k + 1 ))))) (PreH12 : (LISDPTablePrefix l d (i + 1 ) )),
+  (IntArray.seg ( &( "dp" ) ) 0 (i + 1 ) d )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> (Znth (i - 0 ) d 0))
+  **  (IntArray.full nums numsSize l )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (i + 1 ) 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition lengthOfLIS_safety_wit_15 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (ans: Z)  (PreH1 : ((Znth (i - 0 ) d 0) <= ans)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (0 <= i)) (PreH6 : (i < numsSize)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= numsSize)) (PreH9 : (LISBestSoFar l i ans )) (PreH10 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= (k + 1 ))))) (PreH12 : (LISDPTablePrefix l d (i + 1 ) )),
   (IntArray.seg ( &( "dp" ) ) 0 (i + 1 ) d )
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -162,6 +248,20 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (ans: Z)  (P
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition lengthOfLIS_safety_wit_16 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (ans: Z)  (PreH1 : ((Znth (i - 0 ) d 0) <= ans)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (0 <= i)) (PreH6 : (i < numsSize)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= numsSize)) (PreH9 : (LISBestSoFar l i ans )) (PreH10 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= (k + 1 ))))) (PreH12 : (LISDPTablePrefix l d (i + 1 ) )),
+  (IntArray.seg ( &( "dp" ) ) 0 (i + 1 ) d )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full nums numsSize l )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (i + 1 ) 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition lengthOfLIS_entail_wit_1 :=
@@ -760,6 +860,11 @@ Axiom proof_of_lengthOfLIS_safety_wit_8 : lengthOfLIS_safety_wit_8.
 Axiom proof_of_lengthOfLIS_safety_wit_9 : lengthOfLIS_safety_wit_9.
 Axiom proof_of_lengthOfLIS_safety_wit_10 : lengthOfLIS_safety_wit_10.
 Axiom proof_of_lengthOfLIS_safety_wit_11 : lengthOfLIS_safety_wit_11.
+Axiom proof_of_lengthOfLIS_safety_wit_12 : lengthOfLIS_safety_wit_12.
+Axiom proof_of_lengthOfLIS_safety_wit_13 : lengthOfLIS_safety_wit_13.
+Axiom proof_of_lengthOfLIS_safety_wit_14 : lengthOfLIS_safety_wit_14.
+Axiom proof_of_lengthOfLIS_safety_wit_15 : lengthOfLIS_safety_wit_15.
+Axiom proof_of_lengthOfLIS_safety_wit_16 : lengthOfLIS_safety_wit_16.
 Axiom proof_of_lengthOfLIS_entail_wit_1 : lengthOfLIS_entail_wit_1.
 Axiom proof_of_lengthOfLIS_entail_wit_2 : lengthOfLIS_entail_wit_2.
 Axiom proof_of_lengthOfLIS_entail_wit_3_1 : lengthOfLIS_entail_wit_3_1.

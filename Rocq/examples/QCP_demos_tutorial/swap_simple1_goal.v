@@ -3,6 +3,28 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_tutorial.swap_simple1_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module swap_int_pair.
+Definition default : naive_C_Rules.Spec ([ * struct "int_pair"], void)%ctype :=
+  fun F =>
+ALL (x: Z),
+ALL (y: Z),
+HoareFun ([ * struct "int_pair"], void)%ctype
+  (fun p =>
+  ((store_int_pair p x y )))
+  (fun p (_ : unit) =>
+  ((store_int_pair p y x )))
+  F.
+End swap_int_pair.
+End Specs.
+
+Module FnPtrSpec.
+Module swap_int_pair.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "swap_int_pair" ) ) Specs.swap_int_pair.default.
+End swap_int_pair.
+End FnPtrSpec.
+
 (*----- Function swap_int_pair -----*)
 
 Definition swap_int_pair_entail_wit_1 :=

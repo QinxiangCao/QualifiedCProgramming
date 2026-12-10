@@ -960,7 +960,7 @@ private theorem product_bounds (x p : Int) (hx : 0 ≤ x ∧ x ≤ 990)
     (hp : 0 ≤ p ∧ p ≤ 1000) : 0 ≤ x*p ∧ x*p ≤ 990000 :=
   ⟨Int.mul_nonneg hx.1 hp.1, Int.mul_le_mul hx.2 hp.2 hp.1 (by omega)⟩
 
-theorem proof_of_maximum_profit_safety_wit_70 : maximum_profit_safety_wit_70 := by
+theorem proof_of_maximum_profit_safety_wit_78 : maximum_profit_safety_wit_78 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre ap_pre bp_pre buy_limit_pre sell_limit_pre queue_l dp_l neg_inf width i source_day j sell_cap head tail bid_price PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47
   split_pures
@@ -973,7 +973,7 @@ theorem proof_of_maximum_profit_safety_wit_70 : maximum_profit_safety_wit_70 := 
       simp only [INT_MAX, INT_MIN]
       omega
 
-theorem proof_of_maximum_profit_safety_wit_80 : maximum_profit_safety_wit_80 := by
+theorem proof_of_maximum_profit_safety_wit_89 : maximum_profit_safety_wit_89 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre ap_pre bp_pre buy_limit_pre sell_limit_pre queue_l dp_l neg_inf width i source_day bid_price sell_cap j head tail __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49
   have old_PreH28 := annotation_inputs ap_l bp_l buy_l sell_l days_pre max_stock_pre PreH28 PreH29 PreH30 PreH31 (by omega) (by omega) PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
@@ -989,7 +989,7 @@ theorem proof_of_maximum_profit_safety_wit_80 : maximum_profit_safety_wit_80 := 
     simp only [INT_MAX, INT_MIN]
     omega
 
-theorem proof_of_maximum_profit_safety_wit_88 : maximum_profit_safety_wit_88 := by
+theorem proof_of_maximum_profit_safety_wit_97 : maximum_profit_safety_wit_97 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre ap_pre bp_pre buy_limit_pre sell_limit_pre queue_l dp_l neg_inf width i source_day bid_price sell_cap j head tail __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49
   have old_PreH28 := annotation_inputs ap_l bp_l buy_l sell_l days_pre max_stock_pre PreH28 PreH29 PreH30 PreH31 (by omega) (by omega) PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
@@ -1005,7 +1005,7 @@ theorem proof_of_maximum_profit_safety_wit_88 : maximum_profit_safety_wit_88 := 
     simp only [INT_MAX, INT_MIN]
     omega
 
-theorem proof_of_maximum_profit_safety_wit_96 : maximum_profit_safety_wit_96 := by
+theorem proof_of_maximum_profit_safety_wit_105 : maximum_profit_safety_wit_105 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre ap_pre bp_pre buy_limit_pre sell_limit_pre queue_l dp_l neg_inf width i j source_day bid_price sell_cap head tail last_index incoming_score __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
   have old_PreH27 := annotation_inputs ap_l bp_l buy_l sell_l days_pre max_stock_pre PreH27 PreH28 PreH29 PreH30 (by omega) (by omega) PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37
@@ -1021,7 +1021,7 @@ theorem proof_of_maximum_profit_safety_wit_96 : maximum_profit_safety_wit_96 := 
     simp only [INT_MAX, INT_MIN]
     omega
 
-theorem proof_of_maximum_profit_safety_wit_109 : maximum_profit_safety_wit_109 := by
+theorem proof_of_maximum_profit_safety_wit_121 : maximum_profit_safety_wit_121 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre ap_pre bp_pre buy_limit_pre sell_limit_pre queue_l dp_l neg_inf width i source_day bid_price sell_cap j best_index head tail __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49
   have old_PreH26 := annotation_inputs ap_l bp_l buy_l sell_l days_pre max_stock_pre PreH26 PreH27 PreH28 PreH29 (by omega) (by omega) PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
@@ -1037,7 +1037,7 @@ theorem proof_of_maximum_profit_safety_wit_109 : maximum_profit_safety_wit_109 :
     simp only [INT_MAX, INT_MIN]
     omega
 
-theorem proof_of_maximum_profit_safety_wit_111 : maximum_profit_safety_wit_111 := by
+theorem proof_of_maximum_profit_safety_wit_123 : maximum_profit_safety_wit_123 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre ap_pre bp_pre buy_limit_pre sell_limit_pre queue_l dp_l neg_inf width i source_day bid_price sell_cap j best_index head tail __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49
   have old_PreH26 := annotation_inputs ap_l bp_l buy_l sell_l days_pre max_stock_pre PreH26 PreH27 PreH28 PreH29 (by omega) (by omega) PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
@@ -1053,7 +1053,7 @@ theorem proof_of_maximum_profit_safety_wit_111 : maximum_profit_safety_wit_111 :
     simp only [INT_MAX, INT_MIN]
     omega
 
-theorem proof_of_maximum_profit_safety_wit_129 : maximum_profit_safety_wit_129 := by
+theorem proof_of_maximum_profit_safety_wit_144 : maximum_profit_safety_wit_144 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre ap_pre bp_pre buy_limit_pre sell_limit_pre queue_l dp_l neg_inf width i source_day j bid_price sell_cap ask_price buy_cap head tail PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49
   split_pures
@@ -1066,39 +1066,39 @@ theorem proof_of_maximum_profit_safety_wit_129 : maximum_profit_safety_wit_129 :
       simp only [INT_MAX, INT_MIN]
       omega
 
-theorem proof_of_maximum_profit_safety_wit_139 : maximum_profit_safety_wit_139 := by
-  right
-  intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre ap_pre bp_pre buy_limit_pre sell_limit_pre queue_l dp_l neg_inf width i source_day bid_price sell_cap ask_price buy_cap j head tail __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50
-  have old_PreH28 := annotation_inputs ap_l bp_l buy_l sell_l days_pre max_stock_pre PreH28 PreH29 PreH30 PreH31 (by omega) (by omega) PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
-  have old_PreH31 : StockTableShape dp_l days_pre max_stock_pre := ⟨PreH49,fun row hr => annotation_row_length dp_l (days_pre+1) (max_stock_pre+1) row [] PreH49 PreH50 hr⟩
-  split_pures
-  all_goals
-    have Hdone := PreH39.1
-    have Hcell := StockDaysDone_cell_bounded__safety_buy ap_l bp_l buy_l sell_l dp_l days_pre max_stock_pre wait_days_pre i source_day (j - 1) __default__List_Z old_PreH28 Hdone old_PreH31 (by omega) (by omega)
-    unfold STOCK_NEG_INF STOCK_MAX_PROFIT at Hcell
-    have hprod := product_bounds (j - 1) ask_price (by omega) (by omega)
-    have hjprod := product_bounds j ask_price (by omega) (by omega)
-    dump_pre_spatial
-    simp only [INT_MAX, INT_MIN]
-    omega
-
-theorem proof_of_maximum_profit_safety_wit_147 : maximum_profit_safety_wit_147 := by
-  right
-  intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre ap_pre bp_pre buy_limit_pre sell_limit_pre queue_l dp_l neg_inf width i source_day bid_price sell_cap ask_price buy_cap j head tail __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50
-  have old_PreH28 := annotation_inputs ap_l bp_l buy_l sell_l days_pre max_stock_pre PreH28 PreH29 PreH30 PreH31 (by omega) (by omega) PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
-  have old_PreH31 : StockTableShape dp_l days_pre max_stock_pre := ⟨PreH49,fun row hr => annotation_row_length dp_l (days_pre+1) (max_stock_pre+1) row [] PreH49 PreH50 hr⟩
-  split_pures
-  all_goals
-    have Hdone := PreH39.1
-    have Hcell := StockDaysDone_cell_bounded__safety_buy ap_l bp_l buy_l sell_l dp_l days_pre max_stock_pre wait_days_pre i source_day (j - 1) __default__List_Z old_PreH28 Hdone old_PreH31 (by omega) (by omega)
-    unfold STOCK_NEG_INF STOCK_MAX_PROFIT at Hcell
-    have hprod := product_bounds (j - 1) ask_price (by omega) (by omega)
-    have hjprod := product_bounds j ask_price (by omega) (by omega)
-    dump_pre_spatial
-    simp only [INT_MAX, INT_MIN]
-    omega
-
 theorem proof_of_maximum_profit_safety_wit_155 : maximum_profit_safety_wit_155 := by
+  right
+  intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre ap_pre bp_pre buy_limit_pre sell_limit_pre queue_l dp_l neg_inf width i source_day bid_price sell_cap ask_price buy_cap j head tail __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50
+  have old_PreH28 := annotation_inputs ap_l bp_l buy_l sell_l days_pre max_stock_pre PreH28 PreH29 PreH30 PreH31 (by omega) (by omega) PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
+  have old_PreH31 : StockTableShape dp_l days_pre max_stock_pre := ⟨PreH49,fun row hr => annotation_row_length dp_l (days_pre+1) (max_stock_pre+1) row [] PreH49 PreH50 hr⟩
+  split_pures
+  all_goals
+    have Hdone := PreH39.1
+    have Hcell := StockDaysDone_cell_bounded__safety_buy ap_l bp_l buy_l sell_l dp_l days_pre max_stock_pre wait_days_pre i source_day (j - 1) __default__List_Z old_PreH28 Hdone old_PreH31 (by omega) (by omega)
+    unfold STOCK_NEG_INF STOCK_MAX_PROFIT at Hcell
+    have hprod := product_bounds (j - 1) ask_price (by omega) (by omega)
+    have hjprod := product_bounds j ask_price (by omega) (by omega)
+    dump_pre_spatial
+    simp only [INT_MAX, INT_MIN]
+    omega
+
+theorem proof_of_maximum_profit_safety_wit_163 : maximum_profit_safety_wit_163 := by
+  right
+  intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre ap_pre bp_pre buy_limit_pre sell_limit_pre queue_l dp_l neg_inf width i source_day bid_price sell_cap ask_price buy_cap j head tail __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50
+  have old_PreH28 := annotation_inputs ap_l bp_l buy_l sell_l days_pre max_stock_pre PreH28 PreH29 PreH30 PreH31 (by omega) (by omega) PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
+  have old_PreH31 : StockTableShape dp_l days_pre max_stock_pre := ⟨PreH49,fun row hr => annotation_row_length dp_l (days_pre+1) (max_stock_pre+1) row [] PreH49 PreH50 hr⟩
+  split_pures
+  all_goals
+    have Hdone := PreH39.1
+    have Hcell := StockDaysDone_cell_bounded__safety_buy ap_l bp_l buy_l sell_l dp_l days_pre max_stock_pre wait_days_pre i source_day (j - 1) __default__List_Z old_PreH28 Hdone old_PreH31 (by omega) (by omega)
+    unfold STOCK_NEG_INF STOCK_MAX_PROFIT at Hcell
+    have hprod := product_bounds (j - 1) ask_price (by omega) (by omega)
+    have hjprod := product_bounds j ask_price (by omega) (by omega)
+    dump_pre_spatial
+    simp only [INT_MAX, INT_MIN]
+    omega
+
+theorem proof_of_maximum_profit_safety_wit_171 : maximum_profit_safety_wit_171 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre ap_pre bp_pre buy_limit_pre sell_limit_pre queue_l dp_l neg_inf width i j source_day bid_price sell_cap ask_price buy_cap head tail last_index incoming_score __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
   have old_PreH29 := annotation_inputs ap_l bp_l buy_l sell_l days_pre max_stock_pre PreH29 PreH30 PreH31 PreH32 (by omega) (by omega) PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
@@ -1114,7 +1114,7 @@ theorem proof_of_maximum_profit_safety_wit_155 : maximum_profit_safety_wit_155 :
     simp only [INT_MAX, INT_MIN]
     omega
 
-theorem proof_of_maximum_profit_safety_wit_168 : maximum_profit_safety_wit_168 := by
+theorem proof_of_maximum_profit_safety_wit_187 : maximum_profit_safety_wit_187 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre ap_pre bp_pre buy_limit_pre sell_limit_pre queue_l dp_l neg_inf width i source_day bid_price sell_cap ask_price buy_cap j best_index head tail __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50
   have old_PreH27 := annotation_inputs ap_l bp_l buy_l sell_l days_pre max_stock_pre PreH27 PreH28 PreH29 PreH30 (by omega) (by omega) PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37
@@ -1130,7 +1130,7 @@ theorem proof_of_maximum_profit_safety_wit_168 : maximum_profit_safety_wit_168 :
     simp only [INT_MAX, INT_MIN]
     omega
 
-theorem proof_of_maximum_profit_safety_wit_170 : maximum_profit_safety_wit_170 := by
+theorem proof_of_maximum_profit_safety_wit_189 : maximum_profit_safety_wit_189 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre ap_pre bp_pre buy_limit_pre sell_limit_pre queue_l dp_l neg_inf width i source_day bid_price sell_cap ask_price buy_cap j best_index head tail __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50
   have old_PreH27 := annotation_inputs ap_l bp_l buy_l sell_l days_pre max_stock_pre PreH27 PreH28 PreH29 PreH30 (by omega) (by omega) PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37

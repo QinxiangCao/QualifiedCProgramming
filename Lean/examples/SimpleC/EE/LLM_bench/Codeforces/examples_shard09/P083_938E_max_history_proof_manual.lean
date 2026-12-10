@@ -170,8 +170,8 @@ theorem proof_of_power_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_s
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   exact ⟨hp0,hp1,hp2,hsp heap hh⟩
 
-theorem proof_of_solver_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_14 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_14
+theorem proof_of_solver_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_16 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_16
   left
   intro values a n l1 i j fact total retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
   intro heap hh
@@ -191,8 +191,8 @@ theorem proof_of_solver_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   exact ⟨hp0,hp1⟩
 
-theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_25 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_25
+theorem proof_of_solver_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_27 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_27
   left
   intro values a n l1 i j fact total retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
   intro heap hh
@@ -212,8 +212,8 @@ theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   exact ⟨hp0,hp1⟩
 
-theorem proof_of_solver_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_26 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_26
+theorem proof_of_solver_safety_wit_28 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_28 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_28
   left
   intro values a n l1 i j fact total retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
   intro heap hh
@@ -233,8 +233,8 @@ theorem proof_of_solver_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   exact ⟨hp0,hp1⟩
 
-theorem proof_of_solver_safety_wit_28 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_28 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_28
+theorem proof_of_solver_safety_wit_30 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_30 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_safety_wit_30
   left
   intro values a n l1 i j fact total retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
   intro heap hh
@@ -459,7 +459,6 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
 
 theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_entail_wit_6 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_goal.solver_entail_wit_6
-  left
   intro values a n l1 i j fact total H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
   intro heap hh
   have hnew:∀q,i ≤ q ∧ q < j+1 → Znth q l1 0=Znth i l1 0:=by

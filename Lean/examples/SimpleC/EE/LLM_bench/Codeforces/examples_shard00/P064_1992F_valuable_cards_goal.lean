@@ -911,6 +911,30 @@ forall (PreH1 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) 
 
 noncomputable def solver_safety_wit_28 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH2 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH3 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH4 : (reaches <= INT_MAX)) (PreH5 : (j <= INT_MAX)) (PreH6 : (count <= INT_MAX)) (PreH7 : (old <= INT_MAX)) (PreH8 : (segments <= INT_MAX)) (PreH9 : (v <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (reaches >= INT_MIN)) (PreH13 : (j >= INT_MIN)) (PreH14 : (count >= INT_MIN)) (PreH15 : (old >= INT_MIN)) (PreH16 : (segments >= INT_MIN)) (PreH17 : (v >= INT_MIN)) (PreH18 : (i >= INT_MIN)) (PreH19 : (n >= INT_MIN)) (PreH20 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH21 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH22 : (j < old)) (PreH23 : (n = ((@Zlength Int) (values)))) (PreH24 : (2 <= x)) (PreH25 : (x <= 100000)) (PreH26 : (1 <= ((@Zlength Int) (values)))) (PreH27 : (((@Zlength Int) (values)) <= 100000)) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH29 : (Pre x values)) (PreH30 : ((0 : Int) <= i)) (PreH31 : (i < n)) (PreH32 : (v = (Znth i values (0 : Int)))) (PreH33 : (1 <= v)) (PreH34 : (v <= x)) (PreH35 : ((Z.rem x v) = (0 : Int))) (PreH36 : (1 <= segments)) (PreH37 : (segments <= (i + 1))) (PreH38 : (old = ((@Zlength Int) (base_products)))) (PreH39 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH40 : (1 <= old)) (PreH41 : (old <= count)) (PreH42 : (count <= x)) (PreH43 : ((0 : Int) <= j)) (PreH44 : (j <= old)) (PreH45 : (count = ((@Zlength Int) (products_before_append)))) (PreH46 : (reaches = 1)) (PreH47 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH48 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH49 : (ValuableOuterState x values i segments base_products)) (PreH50 : (ValuableForcedHistory x values i segments base_products)) (PreH51 : (ValuableAlignedHistory x values i segments base_products)) (PreH52 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH53 : (ValuableBitmap x products_before_append bitmap)) ,
+  ((( &( "p" ) )) # Int |-> (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.seg products_buf (0 : Int) (count + 1) (products_before_append ++ (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) :: (@List.nil Int))))
+  ** (intArray.undef_seg products_buf (count + 1) (x + 1))
+  ** (ucharArray.full used (x + 1) ((@replace_Znth Int) (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) (1) (bitmap)))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (reaches))
+  ** (intArray.full a n values)
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_29 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH2 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH3 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH4 : (reaches <= INT_MAX)) (PreH5 : (j <= INT_MAX)) (PreH6 : (count <= INT_MAX)) (PreH7 : (old <= INT_MAX)) (PreH8 : (segments <= INT_MAX)) (PreH9 : (v <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (reaches >= INT_MIN)) (PreH13 : (j >= INT_MIN)) (PreH14 : (count >= INT_MIN)) (PreH15 : (old >= INT_MIN)) (PreH16 : (segments >= INT_MIN)) (PreH17 : (v >= INT_MIN)) (PreH18 : (i >= INT_MIN)) (PreH19 : (n >= INT_MIN)) (PreH20 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH21 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH22 : (j < old)) (PreH23 : (n = ((@Zlength Int) (values)))) (PreH24 : (2 <= x)) (PreH25 : (x <= 100000)) (PreH26 : (1 <= ((@Zlength Int) (values)))) (PreH27 : (((@Zlength Int) (values)) <= 100000)) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH29 : (Pre x values)) (PreH30 : ((0 : Int) <= i)) (PreH31 : (i < n)) (PreH32 : (v = (Znth i values (0 : Int)))) (PreH33 : (1 <= v)) (PreH34 : (v <= x)) (PreH35 : ((Z.rem x v) = (0 : Int))) (PreH36 : (1 <= segments)) (PreH37 : (segments <= (i + 1))) (PreH38 : (old = ((@Zlength Int) (base_products)))) (PreH39 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH40 : (1 <= old)) (PreH41 : (old <= count)) (PreH42 : (count <= x)) (PreH43 : ((0 : Int) <= j)) (PreH44 : (j <= old)) (PreH45 : (count = ((@Zlength Int) (products_before_append)))) (PreH46 : (reaches = (0 : Int))) (PreH47 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH48 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH49 : (ValuableOuterState x values i segments base_products)) (PreH50 : (ValuableForcedHistory x values i segments base_products)) (PreH51 : (ValuableAlignedHistory x values i segments base_products)) (PreH52 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH53 : (ValuableBitmap x products_before_append bitmap)) ,
   ((( &( "p" ) )) # Int |-> (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)))
   ** ((( &( "count" ) )) # Int |-> (count))
@@ -933,35 +957,11 @@ forall (PreH1 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) 
   “ ((count + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (count + 1)) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
-forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) = x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = 1)) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
-  ((( &( "p" ) )) # Int |-> (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)))
-  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
-  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
-  ** (intArray.seg products_buf (0 : Int) (count + 1) (products_before_append ++ (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) :: (@List.nil Int))))
-  ** (intArray.undef_seg products_buf (count + 1) (x + 1))
-  ** (ucharArray.full used (x + 1) ((@replace_Znth Int) (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) (1) (bitmap)))
-  ** ((( &( "x" ) )) # Int |-> (x))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "segments" ) )) # Int |-> (segments))
-  ** ((( &( "old" ) )) # Int |-> (old))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "reaches" ) )) # Int |-> (reaches))
-  ** (intArray.full a n values)
-  ** ((( &( "used" ) )) # Ptr |-> (used))
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
-
 noncomputable def solver_safety_wit_30 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
-forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) = x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = (0 : Int))) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
+forall (PreH1 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH2 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH3 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH4 : (reaches <= INT_MAX)) (PreH5 : (j <= INT_MAX)) (PreH6 : (count <= INT_MAX)) (PreH7 : (old <= INT_MAX)) (PreH8 : (segments <= INT_MAX)) (PreH9 : (v <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (reaches >= INT_MIN)) (PreH13 : (j >= INT_MIN)) (PreH14 : (count >= INT_MIN)) (PreH15 : (old >= INT_MIN)) (PreH16 : (segments >= INT_MIN)) (PreH17 : (v >= INT_MIN)) (PreH18 : (i >= INT_MIN)) (PreH19 : (n >= INT_MIN)) (PreH20 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH21 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH22 : (j < old)) (PreH23 : (n = ((@Zlength Int) (values)))) (PreH24 : (2 <= x)) (PreH25 : (x <= 100000)) (PreH26 : (1 <= ((@Zlength Int) (values)))) (PreH27 : (((@Zlength Int) (values)) <= 100000)) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH29 : (Pre x values)) (PreH30 : ((0 : Int) <= i)) (PreH31 : (i < n)) (PreH32 : (v = (Znth i values (0 : Int)))) (PreH33 : (1 <= v)) (PreH34 : (v <= x)) (PreH35 : ((Z.rem x v) = (0 : Int))) (PreH36 : (1 <= segments)) (PreH37 : (segments <= (i + 1))) (PreH38 : (old = ((@Zlength Int) (base_products)))) (PreH39 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH40 : (1 <= old)) (PreH41 : (old <= count)) (PreH42 : (count <= x)) (PreH43 : ((0 : Int) <= j)) (PreH44 : (j <= old)) (PreH45 : (count = ((@Zlength Int) (products_before_append)))) (PreH46 : (reaches = (0 : Int))) (PreH47 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH48 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH49 : (ValuableOuterState x values i segments base_products)) (PreH50 : (ValuableForcedHistory x values i segments base_products)) (PreH51 : (ValuableAlignedHistory x values i segments base_products)) (PreH52 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH53 : (ValuableBitmap x products_before_append bitmap)) ,
   ((( &( "p" ) )) # Int |-> (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)))
-  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "count" ) )) # Int |-> (count))
   ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
   ** (intArray.seg products_buf (0 : Int) (count + 1) (products_before_append ++ (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) :: (@List.nil Int))))
   ** (intArray.undef_seg products_buf (count + 1) (x + 1))
@@ -983,6 +983,54 @@ forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) =
 
 noncomputable def solver_safety_wit_31 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) = x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = 1)) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
+  ((( &( "p" ) )) # Int |-> (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)))
+  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.seg products_buf (0 : Int) (count + 1) (products_before_append ++ (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) :: (@List.nil Int))))
+  ** (intArray.undef_seg products_buf (count + 1) (x + 1))
+  ** (ucharArray.full used (x + 1) ((@replace_Znth Int) (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) (1) (bitmap)))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (reaches))
+  ** (intArray.full a n values)
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_32 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) = x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = (0 : Int))) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
+  ((( &( "p" ) )) # Int |-> (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)))
+  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.seg products_buf (0 : Int) (count + 1) (products_before_append ++ (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) :: (@List.nil Int))))
+  ** (intArray.undef_seg products_buf (count + 1) (x + 1))
+  ** (ucharArray.full used (x + 1) ((@replace_Znth Int) (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) (1) (bitmap)))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (reaches))
+  ** (intArray.full a n values)
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_33 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) = x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) ≠ (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = 1)) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
   (ucharArray.full used (x + 1) bitmap)
   ** ((( &( "p" ) )) # Int |-> (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)))
@@ -1005,7 +1053,7 @@ forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) =
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_32 : Prop :=
+noncomputable def solver_safety_wit_34 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) = x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) ≠ (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = (0 : Int))) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
   (ucharArray.full used (x + 1) bitmap)
@@ -1029,7 +1077,7 @@ forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) =
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_33 : Prop :=
+noncomputable def solver_safety_wit_35 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) = x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = 1)) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
   ((( &( "count" ) )) # Int |-> ((count + 1)))
@@ -1052,7 +1100,30 @@ forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) =
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_34 : Prop :=
+noncomputable def solver_safety_wit_36 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) = x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = 1)) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
+  ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.seg products_buf (0 : Int) (count + 1) (products_before_append ++ (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) :: (@List.nil Int))))
+  ** (intArray.undef_seg products_buf (count + 1) (x + 1))
+  ** (ucharArray.full used (x + 1) ((@replace_Znth Int) (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) (1) (bitmap)))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (1))
+  ** (intArray.full a n values)
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_37 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) = x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = (0 : Int))) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
   ((( &( "count" ) )) # Int |-> ((count + 1)))
@@ -1075,7 +1146,30 @@ forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) =
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_35 : Prop :=
+noncomputable def solver_safety_wit_38 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) = x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = (0 : Int))) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
+  ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.seg products_buf (0 : Int) (count + 1) (products_before_append ++ (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) :: (@List.nil Int))))
+  ** (intArray.undef_seg products_buf (count + 1) (x + 1))
+  ** (ucharArray.full used (x + 1) ((@replace_Znth Int) (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) (1) (bitmap)))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (1))
+  ** (intArray.full a n values)
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) = x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) ≠ (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = 1)) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
   (ucharArray.full used (x + 1) bitmap)
@@ -1098,7 +1192,30 @@ forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) =
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_36 : Prop :=
+noncomputable def solver_safety_wit_40 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) = x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) ≠ (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = 1)) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
+  (ucharArray.full used (x + 1) bitmap)
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.seg products_buf (0 : Int) count products_before_append)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (1))
+  ** (intArray.full a n values)
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.undef_seg products_buf count (x + 1))
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_41 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) = x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) ≠ (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = (0 : Int))) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
   (ucharArray.full used (x + 1) bitmap)
@@ -1121,7 +1238,30 @@ forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) =
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_42 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) = x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) ≠ (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = (0 : Int))) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
+  (ucharArray.full used (x + 1) bitmap)
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.seg products_buf (0 : Int) count products_before_append)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (1))
+  ** (intArray.full a n values)
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.undef_seg products_buf count (x + 1))
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_43 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) ≠ x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = 1)) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
   ((( &( "count" ) )) # Int |-> ((count + 1)))
@@ -1144,7 +1284,30 @@ forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) �
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_38 : Prop :=
+noncomputable def solver_safety_wit_44 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) ≠ x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = 1)) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
+  ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.seg products_buf (0 : Int) (count + 1) (products_before_append ++ (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) :: (@List.nil Int))))
+  ** (intArray.undef_seg products_buf (count + 1) (x + 1))
+  ** (ucharArray.full used (x + 1) ((@replace_Znth Int) (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) (1) (bitmap)))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (reaches))
+  ** (intArray.full a n values)
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_45 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) ≠ x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = (0 : Int))) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
   ((( &( "count" ) )) # Int |-> ((count + 1)))
@@ -1167,7 +1330,30 @@ forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) �
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_39 : Prop :=
+noncomputable def solver_safety_wit_46 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) ≠ x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) = (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = (0 : Int))) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
+  ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.seg products_buf (0 : Int) (count + 1) (products_before_append ++ (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) :: (@List.nil Int))))
+  ** (intArray.undef_seg products_buf (count + 1) (x + 1))
+  ** (ucharArray.full used (x + 1) ((@replace_Znth Int) (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) (1) (bitmap)))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (reaches))
+  ** (intArray.full a n values)
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_47 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) ≠ x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) ≠ (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = 1)) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
   (ucharArray.full used (x + 1) bitmap)
@@ -1190,7 +1376,30 @@ forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) �
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_40 : Prop :=
+noncomputable def solver_safety_wit_48 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) ≠ x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) ≠ (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = 1)) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
+  (ucharArray.full used (x + 1) bitmap)
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.seg products_buf (0 : Int) count products_before_append)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (reaches))
+  ** (intArray.full a n values)
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.undef_seg products_buf count (x + 1))
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_49 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) ≠ x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) ≠ (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = (0 : Int))) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
   (ucharArray.full used (x + 1) bitmap)
@@ -1213,7 +1422,30 @@ forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) �
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_41 : Prop :=
+noncomputable def solver_safety_wit_50 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) ≠ x)) (PreH2 : ((Znth ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) bitmap (0 : Int)) ≠ (0 : Int))) (PreH3 : (1 <= ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v))) (PreH4 : (((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v) <= x)) (PreH5 : (reaches <= INT_MAX)) (PreH6 : (j <= INT_MAX)) (PreH7 : (count <= INT_MAX)) (PreH8 : (old <= INT_MAX)) (PreH9 : (segments <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (reaches >= INT_MIN)) (PreH14 : (j >= INT_MIN)) (PreH15 : (count >= INT_MIN)) (PreH16 : (old >= INT_MIN)) (PreH17 : (segments >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (n >= INT_MIN)) (PreH21 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) = (0 : Int))) (PreH22 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH23 : (j < old)) (PreH24 : (n = ((@Zlength Int) (values)))) (PreH25 : (2 <= x)) (PreH26 : (x <= 100000)) (PreH27 : (1 <= ((@Zlength Int) (values)))) (PreH28 : (((@Zlength Int) (values)) <= 100000)) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH30 : (Pre x values)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : (v = (Znth i values (0 : Int)))) (PreH34 : (1 <= v)) (PreH35 : (v <= x)) (PreH36 : ((Z.rem x v) = (0 : Int))) (PreH37 : (1 <= segments)) (PreH38 : (segments <= (i + 1))) (PreH39 : (old = ((@Zlength Int) (base_products)))) (PreH40 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH41 : (1 <= old)) (PreH42 : (old <= count)) (PreH43 : (count <= x)) (PreH44 : ((0 : Int) <= j)) (PreH45 : (j <= old)) (PreH46 : (count = ((@Zlength Int) (products_before_append)))) (PreH47 : (reaches = (0 : Int))) (PreH48 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH50 : (ValuableOuterState x values i segments base_products)) (PreH51 : (ValuableForcedHistory x values i segments base_products)) (PreH52 : (ValuableAlignedHistory x values i segments base_products)) (PreH53 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH54 : (ValuableBitmap x products_before_append bitmap)) ,
+  (ucharArray.full used (x + 1) bitmap)
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.seg products_buf (0 : Int) count products_before_append)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (reaches))
+  ** (intArray.full a n values)
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.undef_seg products_buf count (x + 1))
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_51 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) > (Z.quot x v))) (PreH2 : (j < old)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (2 <= x)) (PreH5 : (x <= 100000)) (PreH6 : (1 <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH9 : (Pre x values)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (v = (Znth i values (0 : Int)))) (PreH13 : (1 <= v)) (PreH14 : (v <= x)) (PreH15 : ((Z.rem x v) = (0 : Int))) (PreH16 : (1 <= segments)) (PreH17 : (segments <= (i + 1))) (PreH18 : (old = ((@Zlength Int) (base_products)))) (PreH19 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH20 : (1 <= old)) (PreH21 : (old <= count)) (PreH22 : (count <= x)) (PreH23 : ((0 : Int) <= j)) (PreH24 : (j <= old)) (PreH25 : (count = ((@Zlength Int) (products_before_append)))) (PreH26 : (reaches = (0 : Int))) (PreH27 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH29 : (ValuableOuterState x values i segments base_products)) (PreH30 : (ValuableForcedHistory x values i segments base_products)) (PreH31 : (ValuableAlignedHistory x values i segments base_products)) (PreH32 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH33 : (ValuableBitmap x products_before_append bitmap)) ,
   (intArray.seg products_buf (0 : Int) count products_before_append)
@@ -1236,7 +1468,30 @@ forall (PreH1 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) > (Z.qu
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_42 : Prop :=
+noncomputable def solver_safety_wit_52 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) > (Z.quot x v))) (PreH2 : (j < old)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (2 <= x)) (PreH5 : (x <= 100000)) (PreH6 : (1 <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH9 : (Pre x values)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (v = (Znth i values (0 : Int)))) (PreH13 : (1 <= v)) (PreH14 : (v <= x)) (PreH15 : ((Z.rem x v) = (0 : Int))) (PreH16 : (1 <= segments)) (PreH17 : (segments <= (i + 1))) (PreH18 : (old = ((@Zlength Int) (base_products)))) (PreH19 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH20 : (1 <= old)) (PreH21 : (old <= count)) (PreH22 : (count <= x)) (PreH23 : ((0 : Int) <= j)) (PreH24 : (j <= old)) (PreH25 : (count = ((@Zlength Int) (products_before_append)))) (PreH26 : (reaches = (0 : Int))) (PreH27 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH29 : (ValuableOuterState x values i segments base_products)) (PreH30 : (ValuableForcedHistory x values i segments base_products)) (PreH31 : (ValuableAlignedHistory x values i segments base_products)) (PreH32 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH33 : (ValuableBitmap x products_before_append bitmap)) ,
+  (intArray.seg products_buf (0 : Int) count products_before_append)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (reaches))
+  ** (intArray.full a n values)
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.undef_seg products_buf count (x + 1))
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+  ** (ucharArray.full used (x + 1) bitmap)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_53 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) > (Z.quot x v))) (PreH2 : (j < old)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (2 <= x)) (PreH5 : (x <= 100000)) (PreH6 : (1 <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH9 : (Pre x values)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (v = (Znth i values (0 : Int)))) (PreH13 : (1 <= v)) (PreH14 : (v <= x)) (PreH15 : ((Z.rem x v) = (0 : Int))) (PreH16 : (1 <= segments)) (PreH17 : (segments <= (i + 1))) (PreH18 : (old = ((@Zlength Int) (base_products)))) (PreH19 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH20 : (1 <= old)) (PreH21 : (old <= count)) (PreH22 : (count <= x)) (PreH23 : ((0 : Int) <= j)) (PreH24 : (j <= old)) (PreH25 : (count = ((@Zlength Int) (products_before_append)))) (PreH26 : (reaches = 1)) (PreH27 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH29 : (ValuableOuterState x values i segments base_products)) (PreH30 : (ValuableForcedHistory x values i segments base_products)) (PreH31 : (ValuableAlignedHistory x values i segments base_products)) (PreH32 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH33 : (ValuableBitmap x products_before_append bitmap)) ,
   (intArray.seg products_buf (0 : Int) count products_before_append)
@@ -1259,7 +1514,30 @@ forall (PreH1 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) > (Z.qu
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_43 : Prop :=
+noncomputable def solver_safety_wit_54 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) > (Z.quot x v))) (PreH2 : (j < old)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (2 <= x)) (PreH5 : (x <= 100000)) (PreH6 : (1 <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH9 : (Pre x values)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (v = (Znth i values (0 : Int)))) (PreH13 : (1 <= v)) (PreH14 : (v <= x)) (PreH15 : ((Z.rem x v) = (0 : Int))) (PreH16 : (1 <= segments)) (PreH17 : (segments <= (i + 1))) (PreH18 : (old = ((@Zlength Int) (base_products)))) (PreH19 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH20 : (1 <= old)) (PreH21 : (old <= count)) (PreH22 : (count <= x)) (PreH23 : ((0 : Int) <= j)) (PreH24 : (j <= old)) (PreH25 : (count = ((@Zlength Int) (products_before_append)))) (PreH26 : (reaches = 1)) (PreH27 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH29 : (ValuableOuterState x values i segments base_products)) (PreH30 : (ValuableForcedHistory x values i segments base_products)) (PreH31 : (ValuableAlignedHistory x values i segments base_products)) (PreH32 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH33 : (ValuableBitmap x products_before_append bitmap)) ,
+  (intArray.seg products_buf (0 : Int) count products_before_append)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (reaches))
+  ** (intArray.full a n values)
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.undef_seg products_buf count (x + 1))
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+  ** (ucharArray.full used (x + 1) bitmap)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_55 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) ≠ (0 : Int))) (PreH2 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH3 : (j < old)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (2 <= x)) (PreH6 : (x <= 100000)) (PreH7 : (1 <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 100000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH10 : (Pre x values)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (v = (Znth i values (0 : Int)))) (PreH14 : (1 <= v)) (PreH15 : (v <= x)) (PreH16 : ((Z.rem x v) = (0 : Int))) (PreH17 : (1 <= segments)) (PreH18 : (segments <= (i + 1))) (PreH19 : (old = ((@Zlength Int) (base_products)))) (PreH20 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH21 : (1 <= old)) (PreH22 : (old <= count)) (PreH23 : (count <= x)) (PreH24 : ((0 : Int) <= j)) (PreH25 : (j <= old)) (PreH26 : (count = ((@Zlength Int) (products_before_append)))) (PreH27 : (reaches = 1)) (PreH28 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH30 : (ValuableOuterState x values i segments base_products)) (PreH31 : (ValuableForcedHistory x values i segments base_products)) (PreH32 : (ValuableAlignedHistory x values i segments base_products)) (PreH33 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH34 : (ValuableBitmap x products_before_append bitmap)) ,
   (intArray.seg products_buf (0 : Int) count products_before_append)
@@ -1282,7 +1560,30 @@ forall (PreH1 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_44 : Prop :=
+noncomputable def solver_safety_wit_56 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) ≠ (0 : Int))) (PreH2 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH3 : (j < old)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (2 <= x)) (PreH6 : (x <= 100000)) (PreH7 : (1 <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 100000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH10 : (Pre x values)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (v = (Znth i values (0 : Int)))) (PreH14 : (1 <= v)) (PreH15 : (v <= x)) (PreH16 : ((Z.rem x v) = (0 : Int))) (PreH17 : (1 <= segments)) (PreH18 : (segments <= (i + 1))) (PreH19 : (old = ((@Zlength Int) (base_products)))) (PreH20 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH21 : (1 <= old)) (PreH22 : (old <= count)) (PreH23 : (count <= x)) (PreH24 : ((0 : Int) <= j)) (PreH25 : (j <= old)) (PreH26 : (count = ((@Zlength Int) (products_before_append)))) (PreH27 : (reaches = 1)) (PreH28 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH30 : (ValuableOuterState x values i segments base_products)) (PreH31 : (ValuableForcedHistory x values i segments base_products)) (PreH32 : (ValuableAlignedHistory x values i segments base_products)) (PreH33 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH34 : (ValuableBitmap x products_before_append bitmap)) ,
+  (intArray.seg products_buf (0 : Int) count products_before_append)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (reaches))
+  ** (intArray.full a n values)
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.undef_seg products_buf count (x + 1))
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+  ** (ucharArray.full used (x + 1) bitmap)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_57 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) ≠ (0 : Int))) (PreH2 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH3 : (j < old)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (2 <= x)) (PreH6 : (x <= 100000)) (PreH7 : (1 <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 100000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH10 : (Pre x values)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (v = (Znth i values (0 : Int)))) (PreH14 : (1 <= v)) (PreH15 : (v <= x)) (PreH16 : ((Z.rem x v) = (0 : Int))) (PreH17 : (1 <= segments)) (PreH18 : (segments <= (i + 1))) (PreH19 : (old = ((@Zlength Int) (base_products)))) (PreH20 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH21 : (1 <= old)) (PreH22 : (old <= count)) (PreH23 : (count <= x)) (PreH24 : ((0 : Int) <= j)) (PreH25 : (j <= old)) (PreH26 : (count = ((@Zlength Int) (products_before_append)))) (PreH27 : (reaches = (0 : Int))) (PreH28 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH30 : (ValuableOuterState x values i segments base_products)) (PreH31 : (ValuableForcedHistory x values i segments base_products)) (PreH32 : (ValuableAlignedHistory x values i segments base_products)) (PreH33 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH34 : (ValuableBitmap x products_before_append bitmap)) ,
   (intArray.seg products_buf (0 : Int) count products_before_append)
@@ -1305,7 +1606,30 @@ forall (PreH1 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_45 : Prop :=
+noncomputable def solver_safety_wit_58 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products_before_append : (List Int)) (segment : (List Int)) (base_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : ((Z.rem x ((Znth (j - (0 : Int)) products_before_append (0 : Int)) * v)) ≠ (0 : Int))) (PreH2 : ((Znth (j - (0 : Int)) products_before_append (0 : Int)) <= (Z.quot x v))) (PreH3 : (j < old)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (2 <= x)) (PreH6 : (x <= 100000)) (PreH7 : (1 <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 100000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH10 : (Pre x values)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (v = (Znth i values (0 : Int)))) (PreH14 : (1 <= v)) (PreH15 : (v <= x)) (PreH16 : ((Z.rem x v) = (0 : Int))) (PreH17 : (1 <= segments)) (PreH18 : (segments <= (i + 1))) (PreH19 : (old = ((@Zlength Int) (base_products)))) (PreH20 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products_before_append)))) (PreH21 : (1 <= old)) (PreH22 : (old <= count)) (PreH23 : (count <= x)) (PreH24 : ((0 : Int) <= j)) (PreH25 : (j <= old)) (PreH26 : (count = ((@Zlength Int) (products_before_append)))) (PreH27 : (reaches = (0 : Int))) (PreH28 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH29 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products_before_append (0 : Int))) ∧ ((Znth k products_before_append (0 : Int)) <= x)))) (PreH30 : (ValuableOuterState x values i segments base_products)) (PreH31 : (ValuableForcedHistory x values i segments base_products)) (PreH32 : (ValuableAlignedHistory x values i segments base_products)) (PreH33 : (ValuableClosureState x segment v base_products j products_before_append reaches)) (PreH34 : (ValuableBitmap x products_before_append bitmap)) ,
+  (intArray.seg products_buf (0 : Int) count products_before_append)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (reaches))
+  ** (intArray.full a n values)
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.undef_seg products_buf count (x + 1))
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+  ** (ucharArray.full used (x + 1) bitmap)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_59 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (2 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH7 : (Pre x values)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (v = (Znth i values (0 : Int)))) (PreH11 : (1 <= v)) (PreH12 : (v <= x)) (PreH13 : ((Z.rem x v) = (0 : Int))) (PreH14 : (1 <= segments)) (PreH15 : (segments <= (i + 1))) (PreH16 : (old = ((@Zlength Int) (base_products)))) (PreH17 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH18 : (1 <= old)) (PreH19 : (old <= count)) (PreH20 : (count <= x)) (PreH21 : (count = ((@Zlength Int) (products)))) (PreH22 : (reaches = 1)) (PreH23 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH25 : (ValuableOuterState x values i segments base_products)) (PreH26 : (ValuableForcedHistory x values i segments base_products)) (PreH27 : (ValuableAlignedHistory x values i segments base_products)) (PreH28 : (ValuableClosureState x segment v base_products old products reaches)) (PreH29 : (ValuableBitmap x products bitmap)) (PreH30 : (reaches = (0 : Int))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -1326,7 +1650,7 @@ forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (2 <= x)) (PreH3 : (x 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_46 : Prop :=
+noncomputable def solver_safety_wit_60 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (2 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH7 : (Pre x values)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (v = (Znth i values (0 : Int)))) (PreH11 : (1 <= v)) (PreH12 : (v <= x)) (PreH13 : ((Z.rem x v) = (0 : Int))) (PreH14 : (1 <= segments)) (PreH15 : (segments <= (i + 1))) (PreH16 : (old = ((@Zlength Int) (base_products)))) (PreH17 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH18 : (1 <= old)) (PreH19 : (old <= count)) (PreH20 : (count <= x)) (PreH21 : (count = ((@Zlength Int) (products)))) (PreH22 : (reaches = (0 : Int))) (PreH23 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH25 : (ValuableOuterState x values i segments base_products)) (PreH26 : (ValuableForcedHistory x values i segments base_products)) (PreH27 : (ValuableAlignedHistory x values i segments base_products)) (PreH28 : (ValuableClosureState x segment v base_products old products reaches)) (PreH29 : (ValuableBitmap x products bitmap)) (PreH30 : (reaches ≠ (0 : Int))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -1347,7 +1671,7 @@ forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (2 <= x)) (PreH3 : (x 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_47 : Prop :=
+noncomputable def solver_safety_wit_61 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (2 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH7 : (Pre x values)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (v = (Znth i values (0 : Int)))) (PreH11 : (1 <= v)) (PreH12 : (v <= x)) (PreH13 : ((Z.rem x v) = (0 : Int))) (PreH14 : (1 <= segments)) (PreH15 : (segments <= (i + 1))) (PreH16 : (old = ((@Zlength Int) (base_products)))) (PreH17 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH18 : (1 <= old)) (PreH19 : (old <= count)) (PreH20 : (count <= x)) (PreH21 : (count = ((@Zlength Int) (products)))) (PreH22 : (reaches = 1)) (PreH23 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH25 : (ValuableOuterState x values i segments base_products)) (PreH26 : (ValuableForcedHistory x values i segments base_products)) (PreH27 : (ValuableAlignedHistory x values i segments base_products)) (PreH28 : (ValuableClosureState x segment v base_products old products reaches)) (PreH29 : (ValuableBitmap x products bitmap)) (PreH30 : (reaches ≠ (0 : Int))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -1369,7 +1693,29 @@ forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (2 <= x)) (PreH3 : (x 
   “ ((segments + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (segments + 1)) ”
 
-noncomputable def solver_safety_wit_48 : Prop :=
+noncomputable def solver_safety_wit_62 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (2 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH7 : (Pre x values)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (v = (Znth i values (0 : Int)))) (PreH11 : (1 <= v)) (PreH12 : (v <= x)) (PreH13 : ((Z.rem x v) = (0 : Int))) (PreH14 : (1 <= segments)) (PreH15 : (segments <= (i + 1))) (PreH16 : (old = ((@Zlength Int) (base_products)))) (PreH17 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH18 : (1 <= old)) (PreH19 : (old <= count)) (PreH20 : (count <= x)) (PreH21 : (count = ((@Zlength Int) (products)))) (PreH22 : (reaches = 1)) (PreH23 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH25 : (ValuableOuterState x values i segments base_products)) (PreH26 : (ValuableForcedHistory x values i segments base_products)) (PreH27 : (ValuableAlignedHistory x values i segments base_products)) (PreH28 : (ValuableClosureState x segment v base_products old products reaches)) (PreH29 : (ValuableBitmap x products bitmap)) (PreH30 : (reaches ≠ (0 : Int))) ,
+  ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "reaches" ) )) # Int |-> (reaches))
+  ** (intArray.full a n values)
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.seg products_buf (0 : Int) count products)
+  ** (intArray.undef_seg products_buf count (x + 1))
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+  ** (ucharArray.full used (x + 1) bitmap)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_63 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (2 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH7 : (Pre x values)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (v = (Znth i values (0 : Int)))) (PreH11 : (1 <= v)) (PreH12 : (v <= x)) (PreH13 : ((Z.rem x v) = (0 : Int))) (PreH14 : (1 <= segments)) (PreH15 : (segments <= (i + 1))) (PreH16 : (old = ((@Zlength Int) (base_products)))) (PreH17 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH18 : (1 <= old)) (PreH19 : (old <= count)) (PreH20 : (count <= x)) (PreH21 : (count = ((@Zlength Int) (products)))) (PreH22 : (reaches = 1)) (PreH23 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH25 : (ValuableOuterState x values i segments base_products)) (PreH26 : (ValuableForcedHistory x values i segments base_products)) (PreH27 : (ValuableAlignedHistory x values i segments base_products)) (PreH28 : (ValuableClosureState x segment v base_products old products reaches)) (PreH29 : (ValuableBitmap x products bitmap)) (PreH30 : (reaches ≠ (0 : Int))) ,
   ((( &( "j" ) )) # Int |->_)
@@ -1392,7 +1738,7 @@ forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (2 <= x)) (PreH3 : (x 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_49 : Prop :=
+noncomputable def solver_safety_wit_64 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (j < count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (2 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH8 : (Pre x values)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (v = (Znth i values (0 : Int)))) (PreH12 : (1 <= v)) (PreH13 : (v <= x)) (PreH14 : ((Z.rem x v) = (0 : Int))) (PreH15 : (2 <= segments)) (PreH16 : (segments <= (i + 2))) (PreH17 : (old = ((@Zlength Int) (base_products)))) (PreH18 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH19 : (count = ((@Zlength Int) (products)))) (PreH20 : (1 <= count)) (PreH21 : (count <= x)) (PreH22 : ((0 : Int) <= j)) (PreH23 : (j <= count)) (PreH24 : (reaches = 1)) (PreH25 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH27 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH28 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH29 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH30 : (ValuableClosureState x segment v base_products old products 1)) (PreH31 : (ValuableClearingState x products j bitmap)) ,
   (ucharArray.full used (x + 1) ((@replace_Znth Int) ((Znth (j - (0 : Int)) products (0 : Int))) ((0 : Int)) (bitmap)))
@@ -1415,7 +1761,30 @@ forall (PreH1 : (j < count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_50 : Prop :=
+noncomputable def solver_safety_wit_65 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : (j < count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (2 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH8 : (Pre x values)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (v = (Znth i values (0 : Int)))) (PreH12 : (1 <= v)) (PreH13 : (v <= x)) (PreH14 : ((Z.rem x v) = (0 : Int))) (PreH15 : (2 <= segments)) (PreH16 : (segments <= (i + 2))) (PreH17 : (old = ((@Zlength Int) (base_products)))) (PreH18 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH19 : (count = ((@Zlength Int) (products)))) (PreH20 : (1 <= count)) (PreH21 : (count <= x)) (PreH22 : ((0 : Int) <= j)) (PreH23 : (j <= count)) (PreH24 : (reaches = 1)) (PreH25 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH27 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH28 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH29 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH30 : (ValuableClosureState x segment v base_products old products 1)) (PreH31 : (ValuableClearingState x products j bitmap)) ,
+  (ucharArray.full used (x + 1) ((@replace_Znth Int) ((Znth (j - (0 : Int)) products (0 : Int))) ((0 : Int)) (bitmap)))
+  ** (intArray.seg products_buf (0 : Int) count products)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "reaches" ) )) # Int |-> (reaches))
+  ** (intArray.full a n values)
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.undef_seg products_buf count (x + 1))
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_66 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (j < count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (2 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH8 : (Pre x values)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (v = (Znth i values (0 : Int)))) (PreH12 : (1 <= v)) (PreH13 : (v <= x)) (PreH14 : ((Z.rem x v) = (0 : Int))) (PreH15 : (2 <= segments)) (PreH16 : (segments <= (i + 2))) (PreH17 : (old = ((@Zlength Int) (base_products)))) (PreH18 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH19 : (count = ((@Zlength Int) (products)))) (PreH20 : (1 <= count)) (PreH21 : (count <= x)) (PreH22 : ((0 : Int) <= j)) (PreH23 : (j <= count)) (PreH24 : (reaches = 1)) (PreH25 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH27 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH28 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH29 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH30 : (ValuableClosureState x segment v base_products old products 1)) (PreH31 : (ValuableClearingState x products j bitmap)) ,
   (intArray.seg products_buf (0 : Int) count products)
@@ -1438,7 +1807,7 @@ forall (PreH1 : (j < count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_51 : Prop :=
+noncomputable def solver_safety_wit_67 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (j >= count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (2 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH8 : (Pre x values)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (v = (Znth i values (0 : Int)))) (PreH12 : (1 <= v)) (PreH13 : (v <= x)) (PreH14 : ((Z.rem x v) = (0 : Int))) (PreH15 : (2 <= segments)) (PreH16 : (segments <= (i + 2))) (PreH17 : (old = ((@Zlength Int) (base_products)))) (PreH18 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH19 : (count = ((@Zlength Int) (products)))) (PreH20 : (1 <= count)) (PreH21 : (count <= x)) (PreH22 : ((0 : Int) <= j)) (PreH23 : (j <= count)) (PreH24 : (reaches = 1)) (PreH25 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH27 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH28 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH29 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH30 : (ValuableClosureState x segment v base_products old products 1)) (PreH31 : (ValuableClearingState x products j bitmap)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -1460,7 +1829,7 @@ forall (PreH1 : (j >= count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_52 : Prop :=
+noncomputable def solver_safety_wit_68 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (j >= count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (2 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH8 : (Pre x values)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (v = (Znth i values (0 : Int)))) (PreH12 : (1 <= v)) (PreH13 : (v <= x)) (PreH14 : ((Z.rem x v) = (0 : Int))) (PreH15 : (2 <= segments)) (PreH16 : (segments <= (i + 2))) (PreH17 : (old = ((@Zlength Int) (base_products)))) (PreH18 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH19 : (count = ((@Zlength Int) (products)))) (PreH20 : (1 <= count)) (PreH21 : (count <= x)) (PreH22 : ((0 : Int) <= j)) (PreH23 : (j <= count)) (PreH24 : (reaches = 1)) (PreH25 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH27 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH28 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH29 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH30 : (ValuableClosureState x segment v base_products old products 1)) (PreH31 : (ValuableClearingState x products j bitmap)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -1482,7 +1851,7 @@ forall (PreH1 : (j >= count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_53 : Prop :=
+noncomputable def solver_safety_wit_69 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (j >= count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (2 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH8 : (Pre x values)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (v = (Znth i values (0 : Int)))) (PreH12 : (1 <= v)) (PreH13 : (v <= x)) (PreH14 : ((Z.rem x v) = (0 : Int))) (PreH15 : (2 <= segments)) (PreH16 : (segments <= (i + 2))) (PreH17 : (old = ((@Zlength Int) (base_products)))) (PreH18 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH19 : (count = ((@Zlength Int) (products)))) (PreH20 : (1 <= count)) (PreH21 : (count <= x)) (PreH22 : ((0 : Int) <= j)) (PreH23 : (j <= count)) (PreH24 : (reaches = 1)) (PreH25 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH27 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH28 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH29 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH30 : (ValuableClosureState x segment v base_products old products 1)) (PreH31 : (ValuableClearingState x products j bitmap)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -1504,7 +1873,7 @@ forall (PreH1 : (j >= count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_54 : Prop :=
+noncomputable def solver_safety_wit_70 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (j >= count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (2 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH8 : (Pre x values)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (v = (Znth i values (0 : Int)))) (PreH12 : (1 <= v)) (PreH13 : (v <= x)) (PreH14 : ((Z.rem x v) = (0 : Int))) (PreH15 : (2 <= segments)) (PreH16 : (segments <= (i + 2))) (PreH17 : (old = ((@Zlength Int) (base_products)))) (PreH18 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH19 : (count = ((@Zlength Int) (products)))) (PreH20 : (1 <= count)) (PreH21 : (count <= x)) (PreH22 : ((0 : Int) <= j)) (PreH23 : (j <= count)) (PreH24 : (reaches = 1)) (PreH25 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH27 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH28 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH29 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH30 : (ValuableClosureState x segment v base_products old products 1)) (PreH31 : (ValuableClearingState x products j bitmap)) ,
   (intArray.full products_buf count ((@replace_Znth Int) ((0 : Int)) (1) (products)))
@@ -1526,7 +1895,7 @@ forall (PreH1 : (j >= count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_55 : Prop :=
+noncomputable def solver_safety_wit_71 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (j : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (j >= count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (2 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH8 : (Pre x values)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (v = (Znth i values (0 : Int)))) (PreH12 : (1 <= v)) (PreH13 : (v <= x)) (PreH14 : ((Z.rem x v) = (0 : Int))) (PreH15 : (2 <= segments)) (PreH16 : (segments <= (i + 2))) (PreH17 : (old = ((@Zlength Int) (base_products)))) (PreH18 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH19 : (count = ((@Zlength Int) (products)))) (PreH20 : (1 <= count)) (PreH21 : (count <= x)) (PreH22 : ((0 : Int) <= j)) (PreH23 : (j <= count)) (PreH24 : (reaches = 1)) (PreH25 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH27 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH28 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH29 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH30 : (ValuableClosureState x segment v base_products old products 1)) (PreH31 : (ValuableClearingState x products j bitmap)) ,
   (intArray.full products_buf count ((@replace_Znth Int) ((0 : Int)) (1) (products)))
@@ -1548,7 +1917,7 @@ forall (PreH1 : (j >= count)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_56 : Prop :=
+noncomputable def solver_safety_wit_72 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (old_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : ((Znth v bitmap (0 : Int)) = (0 : Int))) (PreH2 : ((0 : Int) <= v)) (PreH3 : (v < (x + 1))) (PreH4 : (reaches <= INT_MAX)) (PreH5 : (count <= INT_MAX)) (PreH6 : (old <= INT_MAX)) (PreH7 : (segments <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (reaches >= INT_MIN)) (PreH11 : (count >= INT_MIN)) (PreH12 : (old >= INT_MIN)) (PreH13 : (segments >= INT_MIN)) (PreH14 : (i >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (2 <= x)) (PreH18 : (x <= 100000)) (PreH19 : (1 <= ((@Zlength Int) (values)))) (PreH20 : (((@Zlength Int) (values)) <= 100000)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH22 : (Pre x values)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : (v = (Znth i values (0 : Int)))) (PreH26 : (1 <= v)) (PreH27 : (v <= x)) (PreH28 : ((Z.rem x v) = (0 : Int))) (PreH29 : (2 <= segments)) (PreH30 : (segments <= (i + 2))) (PreH31 : (old = ((@Zlength Int) (base_products)))) (PreH32 : (base_products = ((@sublist Int) ((0 : Int)) (old) (old_products)))) (PreH33 : (count = 1)) (PreH34 : (1 <= count)) (PreH35 : (count <= x)) (PreH36 : (reaches = 1)) (PreH37 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH38 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH39 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH40 : (ValuableClosureState x segment v base_products old old_products 1)) (PreH41 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH42 : (ValuableBitmap x (1 :: (@List.nil Int)) bitmap)) ,
   (ucharArray.full used (x + 1) bitmap)
@@ -1570,7 +1939,7 @@ forall (PreH1 : ((Znth v bitmap (0 : Int)) = (0 : Int))) (PreH2 : ((0 : Int) <= 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_57 : Prop :=
+noncomputable def solver_safety_wit_73 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (old_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : ((Znth v bitmap (0 : Int)) = (0 : Int))) (PreH2 : ((0 : Int) <= v)) (PreH3 : (v < (x + 1))) (PreH4 : (reaches <= INT_MAX)) (PreH5 : (count <= INT_MAX)) (PreH6 : (old <= INT_MAX)) (PreH7 : (segments <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (reaches >= INT_MIN)) (PreH11 : (count >= INT_MIN)) (PreH12 : (old >= INT_MIN)) (PreH13 : (segments >= INT_MIN)) (PreH14 : (i >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (2 <= x)) (PreH18 : (x <= 100000)) (PreH19 : (1 <= ((@Zlength Int) (values)))) (PreH20 : (((@Zlength Int) (values)) <= 100000)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH22 : (Pre x values)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : (v = (Znth i values (0 : Int)))) (PreH26 : (1 <= v)) (PreH27 : (v <= x)) (PreH28 : ((Z.rem x v) = (0 : Int))) (PreH29 : (2 <= segments)) (PreH30 : (segments <= (i + 2))) (PreH31 : (old = ((@Zlength Int) (base_products)))) (PreH32 : (base_products = ((@sublist Int) ((0 : Int)) (old) (old_products)))) (PreH33 : (count = 1)) (PreH34 : (1 <= count)) (PreH35 : (count <= x)) (PreH36 : (reaches = 1)) (PreH37 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH38 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH39 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH40 : (ValuableClosureState x segment v base_products old old_products 1)) (PreH41 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH42 : (ValuableBitmap x (1 :: (@List.nil Int)) bitmap)) ,
   ((( &( "v" ) )) # Int |-> (v))
@@ -1592,7 +1961,29 @@ forall (PreH1 : ((Znth v bitmap (0 : Int)) = (0 : Int))) (PreH2 : ((0 : Int) <= 
   “ ((count + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (count + 1)) ”
 
-noncomputable def solver_safety_wit_58 : Prop :=
+noncomputable def solver_safety_wit_74 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (old_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : ((Znth v bitmap (0 : Int)) = (0 : Int))) (PreH2 : ((0 : Int) <= v)) (PreH3 : (v < (x + 1))) (PreH4 : (reaches <= INT_MAX)) (PreH5 : (count <= INT_MAX)) (PreH6 : (old <= INT_MAX)) (PreH7 : (segments <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (reaches >= INT_MIN)) (PreH11 : (count >= INT_MIN)) (PreH12 : (old >= INT_MIN)) (PreH13 : (segments >= INT_MIN)) (PreH14 : (i >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (2 <= x)) (PreH18 : (x <= 100000)) (PreH19 : (1 <= ((@Zlength Int) (values)))) (PreH20 : (((@Zlength Int) (values)) <= 100000)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH22 : (Pre x values)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : (v = (Znth i values (0 : Int)))) (PreH26 : (1 <= v)) (PreH27 : (v <= x)) (PreH28 : ((Z.rem x v) = (0 : Int))) (PreH29 : (2 <= segments)) (PreH30 : (segments <= (i + 2))) (PreH31 : (old = ((@Zlength Int) (base_products)))) (PreH32 : (base_products = ((@sublist Int) ((0 : Int)) (old) (old_products)))) (PreH33 : (count = 1)) (PreH34 : (1 <= count)) (PreH35 : (count <= x)) (PreH36 : (reaches = 1)) (PreH37 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH38 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH39 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH40 : (ValuableClosureState x segment v base_products old old_products 1)) (PreH41 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH42 : (ValuableBitmap x (1 :: (@List.nil Int)) bitmap)) ,
+  ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.seg products_buf (0 : Int) (count + 1) (1 :: (v :: (@List.nil Int))))
+  ** (intArray.undef_seg products_buf (count + 1) (x + 1))
+  ** (ucharArray.full used (x + 1) ((@replace_Znth Int) (v) (1) (bitmap)))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "reaches" ) )) # Int |-> (reaches))
+  ** (intArray.full a n values)
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_75 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (old_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : ((Znth v bitmap (0 : Int)) = (0 : Int))) (PreH2 : ((0 : Int) <= v)) (PreH3 : (v < (x + 1))) (PreH4 : (reaches <= INT_MAX)) (PreH5 : (count <= INT_MAX)) (PreH6 : (old <= INT_MAX)) (PreH7 : (segments <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (reaches >= INT_MIN)) (PreH11 : (count >= INT_MIN)) (PreH12 : (old >= INT_MIN)) (PreH13 : (segments >= INT_MIN)) (PreH14 : (i >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (2 <= x)) (PreH18 : (x <= 100000)) (PreH19 : (1 <= ((@Zlength Int) (values)))) (PreH20 : (((@Zlength Int) (values)) <= 100000)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH22 : (Pre x values)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : (v = (Znth i values (0 : Int)))) (PreH26 : (1 <= v)) (PreH27 : (v <= x)) (PreH28 : ((Z.rem x v) = (0 : Int))) (PreH29 : (2 <= segments)) (PreH30 : (segments <= (i + 2))) (PreH31 : (old = ((@Zlength Int) (base_products)))) (PreH32 : (base_products = ((@sublist Int) ((0 : Int)) (old) (old_products)))) (PreH33 : (count = 1)) (PreH34 : (1 <= count)) (PreH35 : (count <= x)) (PreH36 : (reaches = 1)) (PreH37 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH38 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH39 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH40 : (ValuableClosureState x segment v base_products old old_products 1)) (PreH41 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH42 : (ValuableBitmap x (1 :: (@List.nil Int)) bitmap)) ,
   ((( &( "count" ) )) # Int |-> ((count + 1)))
@@ -1611,7 +2002,26 @@ forall (PreH1 : ((Znth v bitmap (0 : Int)) = (0 : Int))) (PreH2 : ((0 : Int) <= 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_59 : Prop :=
+noncomputable def solver_safety_wit_76 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (old_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : ((Znth v bitmap (0 : Int)) = (0 : Int))) (PreH2 : ((0 : Int) <= v)) (PreH3 : (v < (x + 1))) (PreH4 : (reaches <= INT_MAX)) (PreH5 : (count <= INT_MAX)) (PreH6 : (old <= INT_MAX)) (PreH7 : (segments <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (reaches >= INT_MIN)) (PreH11 : (count >= INT_MIN)) (PreH12 : (old >= INT_MIN)) (PreH13 : (segments >= INT_MIN)) (PreH14 : (i >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (2 <= x)) (PreH18 : (x <= 100000)) (PreH19 : (1 <= ((@Zlength Int) (values)))) (PreH20 : (((@Zlength Int) (values)) <= 100000)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH22 : (Pre x values)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : (v = (Znth i values (0 : Int)))) (PreH26 : (1 <= v)) (PreH27 : (v <= x)) (PreH28 : ((Z.rem x v) = (0 : Int))) (PreH29 : (2 <= segments)) (PreH30 : (segments <= (i + 2))) (PreH31 : (old = ((@Zlength Int) (base_products)))) (PreH32 : (base_products = ((@sublist Int) ((0 : Int)) (old) (old_products)))) (PreH33 : (count = 1)) (PreH34 : (1 <= count)) (PreH35 : (count <= x)) (PreH36 : (reaches = 1)) (PreH37 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH38 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH39 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH40 : (ValuableClosureState x segment v base_products old old_products 1)) (PreH41 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH42 : (ValuableBitmap x (1 :: (@List.nil Int)) bitmap)) ,
+  ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.seg products_buf (0 : Int) (count + 1) (1 :: (v :: (@List.nil Int))))
+  ** (intArray.undef_seg products_buf (count + 1) (x + 1))
+  ** (ucharArray.full used (x + 1) ((@replace_Znth Int) (v) (1) (bitmap)))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** (intArray.full a n values)
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_77 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (old_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : ((Znth v bitmap (0 : Int)) ≠ (0 : Int))) (PreH2 : ((0 : Int) <= v)) (PreH3 : (v < (x + 1))) (PreH4 : (reaches <= INT_MAX)) (PreH5 : (count <= INT_MAX)) (PreH6 : (old <= INT_MAX)) (PreH7 : (segments <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (reaches >= INT_MIN)) (PreH11 : (count >= INT_MIN)) (PreH12 : (old >= INT_MIN)) (PreH13 : (segments >= INT_MIN)) (PreH14 : (i >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (2 <= x)) (PreH18 : (x <= 100000)) (PreH19 : (1 <= ((@Zlength Int) (values)))) (PreH20 : (((@Zlength Int) (values)) <= 100000)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH22 : (Pre x values)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : (v = (Znth i values (0 : Int)))) (PreH26 : (1 <= v)) (PreH27 : (v <= x)) (PreH28 : ((Z.rem x v) = (0 : Int))) (PreH29 : (2 <= segments)) (PreH30 : (segments <= (i + 2))) (PreH31 : (old = ((@Zlength Int) (base_products)))) (PreH32 : (base_products = ((@sublist Int) ((0 : Int)) (old) (old_products)))) (PreH33 : (count = 1)) (PreH34 : (1 <= count)) (PreH35 : (count <= x)) (PreH36 : (reaches = 1)) (PreH37 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH38 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH39 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH40 : (ValuableClosureState x segment v base_products old old_products 1)) (PreH41 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH42 : (ValuableBitmap x (1 :: (@List.nil Int)) bitmap)) ,
   (ucharArray.full used (x + 1) bitmap)
@@ -1630,7 +2040,26 @@ forall (PreH1 : ((Znth v bitmap (0 : Int)) ≠ (0 : Int))) (PreH2 : ((0 : Int) <
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_60 : Prop :=
+noncomputable def solver_safety_wit_78 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (old_products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : ((Znth v bitmap (0 : Int)) ≠ (0 : Int))) (PreH2 : ((0 : Int) <= v)) (PreH3 : (v < (x + 1))) (PreH4 : (reaches <= INT_MAX)) (PreH5 : (count <= INT_MAX)) (PreH6 : (old <= INT_MAX)) (PreH7 : (segments <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (reaches >= INT_MIN)) (PreH11 : (count >= INT_MIN)) (PreH12 : (old >= INT_MIN)) (PreH13 : (segments >= INT_MIN)) (PreH14 : (i >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (2 <= x)) (PreH18 : (x <= 100000)) (PreH19 : (1 <= ((@Zlength Int) (values)))) (PreH20 : (((@Zlength Int) (values)) <= 100000)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH22 : (Pre x values)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : (v = (Znth i values (0 : Int)))) (PreH26 : (1 <= v)) (PreH27 : (v <= x)) (PreH28 : ((Z.rem x v) = (0 : Int))) (PreH29 : (2 <= segments)) (PreH30 : (segments <= (i + 2))) (PreH31 : (old = ((@Zlength Int) (base_products)))) (PreH32 : (base_products = ((@sublist Int) ((0 : Int)) (old) (old_products)))) (PreH33 : (count = 1)) (PreH34 : (1 <= count)) (PreH35 : (count <= x)) (PreH36 : (reaches = 1)) (PreH37 : (ValuableOuterState x values i (segments - 1) base_products)) (PreH38 : (ValuableForcedHistory x values i (segments - 1) base_products)) (PreH39 : (ValuableAlignedHistory x values i (segments - 1) base_products)) (PreH40 : (ValuableClosureState x segment v base_products old old_products 1)) (PreH41 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH42 : (ValuableBitmap x (1 :: (@List.nil Int)) bitmap)) ,
+  (ucharArray.full used (x + 1) bitmap)
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** (intArray.full a n values)
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.seg products_buf (0 : Int) count (1 :: (@List.nil Int)))
+  ** (intArray.undef_seg products_buf count (x + 1))
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_79 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (2 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH7 : (Pre x values)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (v = (Znth i values (0 : Int)))) (PreH11 : (1 <= v)) (PreH12 : (v <= x)) (PreH13 : ((Z.rem x v) = (0 : Int))) (PreH14 : (1 <= segments)) (PreH15 : (segments <= (i + 1))) (PreH16 : (old = ((@Zlength Int) (base_products)))) (PreH17 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH18 : (1 <= old)) (PreH19 : (old <= count)) (PreH20 : (count <= x)) (PreH21 : (count = ((@Zlength Int) (products)))) (PreH22 : (reaches = (0 : Int))) (PreH23 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH25 : (ValuableOuterState x values i segments base_products)) (PreH26 : (ValuableForcedHistory x values i segments base_products)) (PreH27 : (ValuableAlignedHistory x values i segments base_products)) (PreH28 : (ValuableClosureState x segment v base_products old products reaches)) (PreH29 : (ValuableBitmap x products bitmap)) (PreH30 : (reaches = (0 : Int))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -1649,7 +2078,26 @@ forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (2 <= x)) (PreH3 : (x 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_61 : Prop :=
+noncomputable def solver_safety_wit_80 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (segment : (List Int)) (base_products : (List Int)) (products : (List Int)) (bitmap : (List Int)) (i : Int) (v : Int) (segments : Int) (old : Int) (count : Int) (reaches : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (2 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH7 : (Pre x values)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (v = (Znth i values (0 : Int)))) (PreH11 : (1 <= v)) (PreH12 : (v <= x)) (PreH13 : ((Z.rem x v) = (0 : Int))) (PreH14 : (1 <= segments)) (PreH15 : (segments <= (i + 1))) (PreH16 : (old = ((@Zlength Int) (base_products)))) (PreH17 : (base_products = ((@sublist Int) ((0 : Int)) (old) (products)))) (PreH18 : (1 <= old)) (PreH19 : (old <= count)) (PreH20 : (count <= x)) (PreH21 : (count = ((@Zlength Int) (products)))) (PreH22 : (reaches = (0 : Int))) (PreH23 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH25 : (ValuableOuterState x values i segments base_products)) (PreH26 : (ValuableForcedHistory x values i segments base_products)) (PreH27 : (ValuableAlignedHistory x values i segments base_products)) (PreH28 : (ValuableClosureState x segment v base_products old products reaches)) (PreH29 : (ValuableBitmap x products bitmap)) (PreH30 : (reaches = (0 : Int))) ,
+  ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** (intArray.full a n values)
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.seg products_buf (0 : Int) count products)
+  ** (intArray.undef_seg products_buf count (x + 1))
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+  ** (ucharArray.full used (x + 1) bitmap)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_81 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products : (List Int)) (bitmap : (List Int)) (i : Int) (segments : Int) (count : Int) (products_buf : Int) (used : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (2 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH8 : (Pre x values)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= segments)) (PreH12 : (segments <= (i + 1))) (PreH13 : (count = ((@Zlength Int) (products)))) (PreH14 : (1 <= count)) (PreH15 : (count <= x)) (PreH16 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH18 : (ValuableOuterState x values i segments products)) (PreH19 : (ValuableForcedHistory x values i segments products)) (PreH20 : (ValuableAlignedHistory x values i segments products)) (PreH21 : (ValuableBitmap x products bitmap)) (PreH22 : ((Z.rem x (Znth i values (0 : Int))) ≠ (0 : Int))) ,
   (intArray.full a n values)
@@ -1667,6 +2115,25 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (2 <
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_82 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (products : (List Int)) (bitmap : (List Int)) (i : Int) (segments : Int) (count : Int) (products_buf : Int) (used : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (2 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH8 : (Pre x values)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= segments)) (PreH12 : (segments <= (i + 1))) (PreH13 : (count = ((@Zlength Int) (products)))) (PreH14 : (1 <= count)) (PreH15 : (count <= x)) (PreH16 : (((@Zlength Int) (bitmap)) = (x + 1))) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> ((1 <= (Znth k products (0 : Int))) ∧ ((Znth k products (0 : Int)) <= x)))) (PreH18 : (ValuableOuterState x values i segments products)) (PreH19 : (ValuableForcedHistory x values i segments products)) (PreH20 : (ValuableAlignedHistory x values i segments products)) (PreH21 : (ValuableBitmap x products bitmap)) (PreH22 : ((Z.rem x (Znth i values (0 : Int))) ≠ (0 : Int))) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "products_buf" ) )) # Ptr |-> (products_buf))
+  ** (intArray.seg products_buf (0 : Int) count products)
+  ** (intArray.undef_seg products_buf count (x + 1))
+  ** ((( &( "used" ) )) # Ptr |-> (used))
+  ** (ucharArray.full used (x + 1) bitmap)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -5242,6 +5709,27 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_59 : solver_safety_wit_59
   proof_of_solver_safety_wit_60 : solver_safety_wit_60
   proof_of_solver_safety_wit_61 : solver_safety_wit_61
+  proof_of_solver_safety_wit_62 : solver_safety_wit_62
+  proof_of_solver_safety_wit_63 : solver_safety_wit_63
+  proof_of_solver_safety_wit_64 : solver_safety_wit_64
+  proof_of_solver_safety_wit_65 : solver_safety_wit_65
+  proof_of_solver_safety_wit_66 : solver_safety_wit_66
+  proof_of_solver_safety_wit_67 : solver_safety_wit_67
+  proof_of_solver_safety_wit_68 : solver_safety_wit_68
+  proof_of_solver_safety_wit_69 : solver_safety_wit_69
+  proof_of_solver_safety_wit_70 : solver_safety_wit_70
+  proof_of_solver_safety_wit_71 : solver_safety_wit_71
+  proof_of_solver_safety_wit_72 : solver_safety_wit_72
+  proof_of_solver_safety_wit_73 : solver_safety_wit_73
+  proof_of_solver_safety_wit_74 : solver_safety_wit_74
+  proof_of_solver_safety_wit_75 : solver_safety_wit_75
+  proof_of_solver_safety_wit_76 : solver_safety_wit_76
+  proof_of_solver_safety_wit_77 : solver_safety_wit_77
+  proof_of_solver_safety_wit_78 : solver_safety_wit_78
+  proof_of_solver_safety_wit_79 : solver_safety_wit_79
+  proof_of_solver_safety_wit_80 : solver_safety_wit_80
+  proof_of_solver_safety_wit_81 : solver_safety_wit_81
+  proof_of_solver_safety_wit_82 : solver_safety_wit_82
   proof_of_solver_entail_wit_4_1 : solver_entail_wit_4_1
   proof_of_solver_entail_wit_4_2 : solver_entail_wit_4_2
   proof_of_solver_entail_wit_7_1 : solver_entail_wit_7_1

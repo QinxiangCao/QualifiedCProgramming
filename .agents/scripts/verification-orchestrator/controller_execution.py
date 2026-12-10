@@ -75,7 +75,7 @@ def _record_command_timing(
     exit_code: int,
 ) -> None:
     if args.command not in {
-        "symexec", "coq-check", "coq-debug", "vc-proving-preparing",
+        "symexec", "coq-check", "coq-debug", "check-proof", "debug-proof", "prepare-dependencies", "vc-proving-preparing",
         "vc-proving-verify", "dune-build", "finalize-delivery", "final-apply", "final-check",
     }:
         return
@@ -116,6 +116,7 @@ def execute_command(args: argparse.Namespace) -> int:
     try:
         if args.command not in {
             "init-run",
+            "init-strategy-run",
             "step",
             "pause-run",
             "cancel-action",

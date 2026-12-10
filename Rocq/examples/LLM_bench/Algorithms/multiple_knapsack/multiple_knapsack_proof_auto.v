@@ -46,10 +46,10 @@ Proof. Admitted.
 Lemma proof_of_multipleKnapsack_safety_wit_14 : multipleKnapsack_safety_wit_14.
 Proof. Admitted.
 
-Lemma proof_of_multipleKnapsack_safety_wit_16 : multipleKnapsack_safety_wit_16.
+Lemma proof_of_multipleKnapsack_safety_wit_15 : multipleKnapsack_safety_wit_15.
 Proof. Admitted.
 
-Lemma proof_of_multipleKnapsack_safety_wit_17 : multipleKnapsack_safety_wit_17.
+Lemma proof_of_multipleKnapsack_safety_wit_16 : multipleKnapsack_safety_wit_16.
 Proof. Admitted.
 
 Lemma proof_of_multipleKnapsack_safety_wit_18 : multipleKnapsack_safety_wit_18.
@@ -70,7 +70,13 @@ Proof. Admitted.
 Lemma proof_of_multipleKnapsack_safety_wit_23 : multipleKnapsack_safety_wit_23.
 Proof. Admitted.
 
+Lemma proof_of_multipleKnapsack_safety_wit_24 : multipleKnapsack_safety_wit_24.
+Proof. Admitted.
+
 Lemma proof_of_multipleKnapsack_safety_wit_25 : multipleKnapsack_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_multipleKnapsack_safety_wit_26 : multipleKnapsack_safety_wit_26.
 Proof. Admitted.
 
 Lemma proof_of_multipleKnapsack_safety_wit_27 : multipleKnapsack_safety_wit_27.
@@ -82,16 +88,40 @@ Proof. Admitted.
 Lemma proof_of_multipleKnapsack_safety_wit_29 : multipleKnapsack_safety_wit_29.
 Proof. Admitted.
 
-Lemma proof_of_multipleKnapsack_safety_wit_30 : multipleKnapsack_safety_wit_30.
-Proof. Admitted.
-
 Lemma proof_of_multipleKnapsack_safety_wit_31 : multipleKnapsack_safety_wit_31.
 Proof. Admitted.
 
-Lemma proof_of_multipleKnapsack_safety_wit_32 : multipleKnapsack_safety_wit_32.
+Lemma proof_of_multipleKnapsack_safety_wit_33 : multipleKnapsack_safety_wit_33.
 Proof. Admitted.
 
-Lemma proof_of_multipleKnapsack_safety_wit_33 : multipleKnapsack_safety_wit_33.
+Lemma proof_of_multipleKnapsack_safety_wit_34 : multipleKnapsack_safety_wit_34.
+Proof. Admitted.
+
+Lemma proof_of_multipleKnapsack_safety_wit_35 : multipleKnapsack_safety_wit_35.
+Proof. Admitted.
+
+Lemma proof_of_multipleKnapsack_safety_wit_36 : multipleKnapsack_safety_wit_36.
+Proof. Admitted.
+
+Lemma proof_of_multipleKnapsack_safety_wit_37 : multipleKnapsack_safety_wit_37.
+Proof. Admitted.
+
+Lemma proof_of_multipleKnapsack_safety_wit_38 : multipleKnapsack_safety_wit_38.
+Proof. Admitted.
+
+Lemma proof_of_multipleKnapsack_safety_wit_39 : multipleKnapsack_safety_wit_39.
+Proof. Admitted.
+
+Lemma proof_of_multipleKnapsack_safety_wit_40 : multipleKnapsack_safety_wit_40.
+Proof. Admitted.
+
+Lemma proof_of_multipleKnapsack_safety_wit_41 : multipleKnapsack_safety_wit_41.
+Proof. Admitted.
+
+Lemma proof_of_multipleKnapsack_safety_wit_42 : multipleKnapsack_safety_wit_42.
+Proof. Admitted.
+
+Lemma proof_of_multipleKnapsack_safety_wit_43 : multipleKnapsack_safety_wit_43.
 Proof. Admitted.
 
 Lemma proof_of_multipleKnapsack_return_wit_1 : multipleKnapsack_return_wit_1.

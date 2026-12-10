@@ -1,10 +1,5 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Logic.Classical_Pred_Type.
-Require Import Coq.Logic.FunctionalExtensionality.
-Require Import Coq.Logic.PropExtensionality.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import ZArith List Classical_Prop Classical_Pred_Type FunctionalExtensionality
+  PropExtensionality Lia.
 Require Import SetsClass.SetsClass.
 From RecordUpdate Require Import RecordUpdate.
 From AUXLib Require Import ListLib.

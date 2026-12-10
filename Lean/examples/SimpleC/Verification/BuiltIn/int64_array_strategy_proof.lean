@@ -200,6 +200,6 @@ theorem int64_array_strategy104_correctness : SimpleC.Verification.BuiltIn.int64
   unfold SimpleC.Verification.BuiltIn.int64_array_strategy_goal.int64_array_strategy104
   pre_process_default
   sep_apply (proofRules.Int64Array.full_to_undef_full p n l)
-  entailer!
+  cancel
 
 end SimpleC.Verification.BuiltIn.int64_array_strategy_proof

@@ -209,16 +209,16 @@ Proof.
     + dump_pre_spatial. reflexivity.
 Qed.
 
-Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.
+
+Lemma verified_solver_entail_wit_5 : solver_entail_wit_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (Z.eq_dec k j) as [Heq|Hneq].
-  - subst k. exact PreH17.
-  - apply PreH16; lia.
-Qed.
-
-Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
-Proof.
-  aggressive_pre_process.
-  Goal_apply proof_of_solver_entail_wit_5_split_goal_1.
+  Exists seen_l.
+  split_pure_spatial.
+  - cancel.
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    intros k Hk.
+    destruct (Z.eq_dec k j) as [Heq | Hneq].
+    + subst k. exact PreH17.
+    + apply PreH16. lia.
 Qed.

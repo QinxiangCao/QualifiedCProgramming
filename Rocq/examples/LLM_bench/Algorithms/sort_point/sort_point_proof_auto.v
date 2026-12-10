@@ -607,6 +607,15 @@ Proof. Admitted.
 Lemma proof_of_partition_points_safety_wit_22 : partition_points_safety_wit_22.
 Proof. Admitted.
 
+Lemma proof_of_partition_points_safety_wit_23 : partition_points_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_partition_points_safety_wit_24 : partition_points_safety_wit_24.
+Proof. Admitted.
+
+Lemma proof_of_partition_points_safety_wit_25 : partition_points_safety_wit_25.
+Proof. Admitted.
+
 Lemma proof_of_partition_points_partial_solve_wit_1 : partition_points_partial_solve_wit_1.
 Proof. Admitted.
 

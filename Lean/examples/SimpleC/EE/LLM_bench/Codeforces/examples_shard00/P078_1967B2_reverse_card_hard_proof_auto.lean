@@ -64,6 +64,18 @@ theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_goal.solver_safety_wit_20 := by
   sorry
 
+theorem proof_of_solver_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_goal.solver_safety_wit_21 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_goal.solver_safety_wit_22 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_goal.solver_safety_wit_23 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_goal.solver_safety_wit_24 := by
+  sorry
+
 theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_goal.solver_entail_wit_2 := by
   sorry
 

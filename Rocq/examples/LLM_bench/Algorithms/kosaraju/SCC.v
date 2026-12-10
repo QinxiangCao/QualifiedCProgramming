@@ -3,12 +3,7 @@ Require Import GraphLib.reachable.reachable_basic.
 Require Import GraphLib.reachable.reachable_restricted.
 Require Import GraphLib.Syntax.
 Require Import SetsClass.SetsClass.
-Require Import Coq.Lists.List.
-Require Import Coq.Logic.Classical.
-Require Import Coq.Logic.ClassicalChoice.
-Require Import Coq.Logic.ClassicalEpsilon.
-Require Import Arith.
-Require Import Lia.
+From Stdlib Require Import List Classical ClassicalChoice ClassicalEpsilon Arith Lia.
 
 Local Open Scope sets.
 

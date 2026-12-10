@@ -1,4 +1,4 @@
-Require Import Coq.ZArith.ZArith.
+From Stdlib Require Import ZArith.
 From compcert.lib Require Import Coqlib Integers.
 Local Open Scope Z.
 
@@ -11,6 +11,9 @@ Notation "'UINT64_MAX'" := (18446744073709551615).
 Notation "'Zabs'" := (Z.abs).
 Notation "'Zgcd'" := (Z.gcd).
 Notation "x % y" := (Z.rem x y) (at level 40).
+
+(* C logical negation, with an integer result rather than a bitwise complement. *)
+Definition ZNotBool (x : Z) : Z := Z.b2z (Z.eqb x 0).
 
 Definition unsigned_last_nbits (x : Z) (n : Z) : Z := 
    x mod (2 ^ n).

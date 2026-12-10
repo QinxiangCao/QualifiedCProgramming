@@ -21,6 +21,12 @@ Proof. Admitted.
 Lemma proof_of_touch_plane_safety_wit_6 : touch_plane_safety_wit_6.
 Proof. Admitted.
 
+Lemma proof_of_touch_plane_safety_wit_7 : touch_plane_safety_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_touch_plane_safety_wit_8 : touch_plane_safety_wit_8.
+Proof. Admitted.
+
 Lemma proof_of_touch_plane_entail_wit_1 : touch_plane_entail_wit_1.
 Proof. Admitted.
 
@@ -64,6 +70,15 @@ Lemma proof_of_touch_graph_direct_safety_wit_8 : touch_graph_direct_safety_wit_8
 Proof. Admitted.
 
 Lemma proof_of_touch_graph_direct_safety_wit_9 : touch_graph_direct_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_touch_graph_direct_safety_wit_10 : touch_graph_direct_safety_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_touch_graph_direct_safety_wit_11 : touch_graph_direct_safety_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_touch_graph_direct_safety_wit_12 : touch_graph_direct_safety_wit_12.
 Proof. Admitted.
 
 Lemma proof_of_touch_graph_direct_entail_wit_1 : touch_graph_direct_entail_wit_1.

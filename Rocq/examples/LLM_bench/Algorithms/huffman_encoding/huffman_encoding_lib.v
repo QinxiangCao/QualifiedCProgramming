@@ -1,7 +1,4 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import List Permutation ZArith Lia.
 Require Import AUXLib.ListLib.
 Require Import AUXLib.MonotonicList.
 From MaxMinLib Require Import MaxMin Interface.

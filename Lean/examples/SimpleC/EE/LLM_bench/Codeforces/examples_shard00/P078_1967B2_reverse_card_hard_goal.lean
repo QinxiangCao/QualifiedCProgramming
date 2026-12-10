@@ -455,6 +455,17 @@ forall (PreH1 : ((q * q) >= m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 2000000)) (Pre
   “ ((INT_MIN) <= (p + 1)) ”
 
 noncomputable def solver_safety_wit_18 : Prop :=
+  forall (n : Int) (m : Int) (p : Int) (q : Int) (ans : Int) ,
+forall (PreH1 : ((q * q) >= m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 2000000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 2000000)) (PreH6 : (1 <= p)) (PreH7 : (p <= 1415)) (PreH8 : ((p * p) < n)) (PreH9 : (1 <= q)) (PreH10 : (q <= 1415)) (PreH11 : ((0 : Int) <= ans)) (PreH12 : (ans <= (2000000 * (((p - 1) * 1415) + (q - 1))))) (PreH13 : (RCProgress n m p q ans)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (n : Int) (m : Int) (p : Int) (q : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((Z.quot n p) < (Z.quot m q))) (PreH2 : (retval = 1)) (PreH3 : (retval = (RCgcd (p) (q)))) (PreH4 : ((q * q) < m)) (PreH5 : (1 <= n)) (PreH6 : (n <= 2000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 2000000)) (PreH9 : (1 <= p)) (PreH10 : (p <= 1415)) (PreH11 : ((p * p) < n)) (PreH12 : (1 <= q)) (PreH13 : (q <= 1415)) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= (2000000 * (((p - 1) * 1415) + (q - 1))))) (PreH16 : (RCProgress n m p q ans)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -466,7 +477,19 @@ forall (PreH1 : ((Z.quot n p) < (Z.quot m q))) (PreH2 : (retval = 1)) (PreH3 : (
   “ ((q + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (q + 1)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
+  forall (n : Int) (m : Int) (p : Int) (q : Int) (ans : Int) (retval : Int) ,
+forall (PreH1 : ((Z.quot n p) < (Z.quot m q))) (PreH2 : (retval = 1)) (PreH3 : (retval = (RCgcd (p) (q)))) (PreH4 : ((q * q) < m)) (PreH5 : (1 <= n)) (PreH6 : (n <= 2000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 2000000)) (PreH9 : (1 <= p)) (PreH10 : (p <= 1415)) (PreH11 : ((p * p) < n)) (PreH12 : (1 <= q)) (PreH13 : (q <= 1415)) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= (2000000 * (((p - 1) * 1415) + (q - 1))))) (PreH16 : (RCProgress n m p q ans)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "ans" ) )) # Int64 |-> ((ans + (Z.quot (Z.quot n p) (p + q)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (n : Int) (m : Int) (p : Int) (q : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((Z.quot n p) >= (Z.quot m q))) (PreH2 : (retval = 1)) (PreH3 : (retval = (RCgcd (p) (q)))) (PreH4 : ((q * q) < m)) (PreH5 : (1 <= n)) (PreH6 : (n <= 2000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 2000000)) (PreH9 : (1 <= p)) (PreH10 : (p <= 1415)) (PreH11 : ((p * p) < n)) (PreH12 : (1 <= q)) (PreH13 : (q <= 1415)) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= (2000000 * (((p - 1) * 1415) + (q - 1))))) (PreH16 : (RCProgress n m p q ans)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -478,7 +501,19 @@ forall (PreH1 : ((Z.quot n p) >= (Z.quot m q))) (PreH2 : (retval = 1)) (PreH3 : 
   “ ((q + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (q + 1)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
+  forall (n : Int) (m : Int) (p : Int) (q : Int) (ans : Int) (retval : Int) ,
+forall (PreH1 : ((Z.quot n p) >= (Z.quot m q))) (PreH2 : (retval = 1)) (PreH3 : (retval = (RCgcd (p) (q)))) (PreH4 : ((q * q) < m)) (PreH5 : (1 <= n)) (PreH6 : (n <= 2000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 2000000)) (PreH9 : (1 <= p)) (PreH10 : (p <= 1415)) (PreH11 : ((p * p) < n)) (PreH12 : (1 <= q)) (PreH13 : (q <= 1415)) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= (2000000 * (((p - 1) * 1415) + (q - 1))))) (PreH16 : (RCProgress n m p q ans)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "ans" ) )) # Int64 |-> ((ans + (Z.quot (Z.quot m q) (p + q)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (n : Int) (m : Int) (p : Int) (q : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ 1)) (PreH2 : (retval = (RCgcd (p) (q)))) (PreH3 : ((q * q) < m)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 2000000)) (PreH8 : (1 <= p)) (PreH9 : (p <= 1415)) (PreH10 : ((p * p) < n)) (PreH11 : (1 <= q)) (PreH12 : (q <= 1415)) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= (2000000 * (((p - 1) * 1415) + (q - 1))))) (PreH15 : (RCProgress n m p q ans)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -489,6 +524,18 @@ forall (PreH1 : (retval ≠ 1)) (PreH2 : (retval = (RCgcd (p) (q)))) (PreH3 : ((
 |--
   “ ((q + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (q + 1)) ”
+
+noncomputable def solver_safety_wit_24 : Prop :=
+  forall (n : Int) (m : Int) (p : Int) (q : Int) (ans : Int) (retval : Int) ,
+forall (PreH1 : (retval ≠ 1)) (PreH2 : (retval = (RCgcd (p) (q)))) (PreH3 : ((q * q) < m)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 2000000)) (PreH8 : (1 <= p)) (PreH9 : (p <= 1415)) (PreH10 : ((p * p) < n)) (PreH11 : (1 <= q)) (PreH12 : (q <= 1415)) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= (2000000 * (((p - 1) * 1415) + (q - 1))))) (PreH15 : (RCProgress n m p q ans)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -766,6 +813,10 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_18 : solver_safety_wit_18
   proof_of_solver_safety_wit_19 : solver_safety_wit_19
   proof_of_solver_safety_wit_20 : solver_safety_wit_20
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
+  proof_of_solver_safety_wit_23 : solver_safety_wit_23
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_gcd_int_entail_wit_2 : gcd_int_entail_wit_2

@@ -73,6 +73,21 @@ theorem proof_of_partition_xy_points_safety_wit_7 : SimpleC.EE.LLM_bench.Algorit
 theorem proof_of_partition_xy_points_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.partition_xy_points_safety_wit_8 := by
   sorry
 
+theorem proof_of_partition_xy_points_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.partition_xy_points_safety_wit_9 := by
+  sorry
+
+theorem proof_of_partition_xy_points_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.partition_xy_points_safety_wit_10 := by
+  sorry
+
+theorem proof_of_partition_xy_points_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.partition_xy_points_safety_wit_11 := by
+  sorry
+
+theorem proof_of_partition_xy_points_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.partition_xy_points_safety_wit_12 := by
+  sorry
+
+theorem proof_of_partition_xy_points_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.partition_xy_points_safety_wit_13 := by
+  sorry
+
 theorem proof_of_partition_xy_points_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.partition_xy_points_partial_solve_wit_1 := by
   sorry
 
@@ -196,31 +211,31 @@ theorem proof_of_andrew_build_from_sorted_safety_wit_30 : SimpleC.EE.LLM_bench.A
 theorem proof_of_andrew_build_from_sorted_safety_wit_31 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_31 := by
   sorry
 
+theorem proof_of_andrew_build_from_sorted_safety_wit_32 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_32 := by
+  sorry
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_33 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_33 := by
+  sorry
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_34 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_34 := by
+  sorry
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_35 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_35 := by
+  sorry
+
 theorem proof_of_andrew_build_from_sorted_safety_wit_36 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_36 := by
   sorry
 
-theorem proof_of_andrew_build_from_sorted_safety_wit_38 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_38 := by
+theorem proof_of_andrew_build_from_sorted_safety_wit_41 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_41 := by
   sorry
 
-theorem proof_of_andrew_build_from_sorted_safety_wit_39 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_39 := by
-  sorry
-
-theorem proof_of_andrew_build_from_sorted_safety_wit_42 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_42 := by
+theorem proof_of_andrew_build_from_sorted_safety_wit_43 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_43 := by
   sorry
 
 theorem proof_of_andrew_build_from_sorted_safety_wit_44 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_44 := by
   sorry
 
-theorem proof_of_andrew_build_from_sorted_safety_wit_45 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_45 := by
-  sorry
-
-theorem proof_of_andrew_build_from_sorted_safety_wit_46 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_46 := by
-  sorry
-
 theorem proof_of_andrew_build_from_sorted_safety_wit_47 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_47 := by
-  sorry
-
-theorem proof_of_andrew_build_from_sorted_safety_wit_48 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_48 := by
   sorry
 
 theorem proof_of_andrew_build_from_sorted_safety_wit_49 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_49 := by
@@ -248,6 +263,39 @@ theorem proof_of_andrew_build_from_sorted_safety_wit_56 : SimpleC.EE.LLM_bench.A
   sorry
 
 theorem proof_of_andrew_build_from_sorted_safety_wit_57 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_57 := by
+  sorry
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_58 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_58 := by
+  sorry
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_59 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_59 := by
+  sorry
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_60 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_60 := by
+  sorry
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_61 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_61 := by
+  sorry
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_62 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_62 := by
+  sorry
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_63 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_63 := by
+  sorry
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_64 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_64 := by
+  sorry
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_65 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_65 := by
+  sorry
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_66 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_66 := by
+  sorry
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_67 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_67 := by
+  sorry
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_68 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_68 := by
   sorry
 
 theorem proof_of_andrew_build_from_sorted_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_partial_solve_wit_1 := by

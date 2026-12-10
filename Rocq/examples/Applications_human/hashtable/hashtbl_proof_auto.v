@@ -16,6 +16,9 @@ Proof. Admitted.
 Lemma proof_of_create_bucks_safety_wit_4 : create_bucks_safety_wit_4.
 Proof. Admitted.
 
+Lemma proof_of_create_bucks_safety_wit_5 : create_bucks_safety_wit_5.
+Proof. Admitted.
+
 Lemma proof_of_create_bucks_partial_solve_wit_1 : create_bucks_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -377,6 +380,9 @@ Lemma proof_of_hashtbl_clear_safety_wit_11 : hashtbl_clear_safety_wit_11.
 Proof. Admitted.
 
 Lemma proof_of_hashtbl_clear_safety_wit_12 : hashtbl_clear_safety_wit_12.
+Proof. Admitted.
+
+Lemma proof_of_hashtbl_clear_safety_wit_13 : hashtbl_clear_safety_wit_13.
 Proof. Admitted.
 
 Lemma proof_of_hashtbl_clear_partial_solve_wit_1 : hashtbl_clear_partial_solve_wit_1.

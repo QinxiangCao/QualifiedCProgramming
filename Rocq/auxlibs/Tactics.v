@@ -7,7 +7,7 @@ Ltac prep_from H :=
       [ idtac | specialize (H Htmp); clear Htmp ]
   end.
 
-Require Import Coq.Unicode.Utf8.
+From Stdlib Require Import Utf8.
 From Ltac2 Require Ltac2.
 
 (** * N-ary tactics

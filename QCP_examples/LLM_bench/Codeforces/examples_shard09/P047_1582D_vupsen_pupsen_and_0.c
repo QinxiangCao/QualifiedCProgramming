@@ -1,3 +1,5 @@
+/*@ Import Isabelle imports P047_1582D_vupsen_pupsen_and_0_lib */
+
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_lib
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_lib

@@ -18,70 +18,14 @@ private theorem quot_bounds (a b : Int) (ha : 0≤a) (hb : 0<b) : 0≤Z.quot a b
   rw [quot_div a b ha hb]
   exact ⟨Int.fdiv_nonneg ha (by omega),Int.fdiv_le_self b ha⟩
 
-theorem proof_of_solver_safety_wit_10_split_goal_1 : solver_safety_wit_10_split_goal_1 := by
-  unfold solver_safety_wit_10_split_goal_1
-  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
-  dump_pre_spatial
-  have hv := PreH4 i ⟨by omega,by omega⟩
-  have hd := quot_bounds (Znth i values 0) x (by omega) (by omega)
-  have hm := Int.mul_le_mul_of_nonneg_left (show x≤100 by omega) (show 0≤mn by omega)
-  have hn := Int.mul_nonneg (show 0≤mn by omega) (show 0≤x by omega)
-  norm_num only [INT_MIN,INT_MAX]
-  omega
-
-theorem proof_of_solver_safety_wit_10_split_goal_2 : solver_safety_wit_10_split_goal_2 := by
-  unfold solver_safety_wit_10_split_goal_2
-  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
-  dump_pre_spatial
-  have hv := PreH4 i ⟨by omega,by omega⟩
-  have hd := quot_bounds (Znth i values 0) x (by omega) (by omega)
-  have hm := Int.mul_le_mul_of_nonneg_left (show x≤100 by omega) (show 0≤mn by omega)
-  have hn := Int.mul_nonneg (show 0≤mn by omega) (show 0≤x by omega)
-  norm_num only [INT_MIN,INT_MAX]
-  omega
-
-theorem proof_of_solver_safety_wit_10 : solver_safety_wit_10 := by
-  unfold solver_safety_wit_10
-  right
-  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
-  split_pures
-  · exact proof_of_solver_safety_wit_10_split_goal_1 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
-  · exact proof_of_solver_safety_wit_10_split_goal_2 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
-
-theorem proof_of_solver_safety_wit_11_split_goal_1 : solver_safety_wit_11_split_goal_1 := by
-  unfold solver_safety_wit_11_split_goal_1
-  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
-  dump_pre_spatial
-  have hv := PreH4 i ⟨by omega,by omega⟩
-  have hm := Int.mul_le_mul_of_nonneg_left (show x≤100 by omega) (show 0≤mn by omega)
-  have hn := Int.mul_nonneg (show 0≤mn by omega) (show 0≤x by omega)
-  norm_num only [INT_MIN,INT_MAX]
-  omega
-
-theorem proof_of_solver_safety_wit_11_split_goal_2 : solver_safety_wit_11_split_goal_2 := by
-  unfold solver_safety_wit_11_split_goal_2
-  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
-  dump_pre_spatial
-  have hv := PreH4 i ⟨by omega,by omega⟩
-  have hm := Int.mul_le_mul_of_nonneg_left (show x≤100 by omega) (show 0≤mn by omega)
-  have hn := Int.mul_nonneg (show 0≤mn by omega) (show 0≤x by omega)
-  norm_num only [INT_MIN,INT_MAX]
-  omega
-
-theorem proof_of_solver_safety_wit_11 : solver_safety_wit_11 := by
-  unfold solver_safety_wit_11
-  right
-  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
-  split_pures
-  · exact proof_of_solver_safety_wit_11_split_goal_1 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
-  · exact proof_of_solver_safety_wit_11_split_goal_2 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
-
 theorem proof_of_solver_safety_wit_12_split_goal_1 : solver_safety_wit_12_split_goal_1 := by
   unfold solver_safety_wit_12_split_goal_1
   intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   dump_pre_spatial
   have hv := PreH4 i ⟨by omega,by omega⟩
   have hd := quot_bounds (Znth i values 0) x (by omega) (by omega)
+  have hm := Int.mul_le_mul_of_nonneg_left (show x≤100 by omega) (show 0≤mn by omega)
+  have hn := Int.mul_nonneg (show 0≤mn by omega) (show 0≤x by omega)
   norm_num only [INT_MIN,INT_MAX]
   omega
 
@@ -91,6 +35,8 @@ theorem proof_of_solver_safety_wit_12_split_goal_2 : solver_safety_wit_12_split_
   dump_pre_spatial
   have hv := PreH4 i ⟨by omega,by omega⟩
   have hd := quot_bounds (Znth i values 0) x (by omega) (by omega)
+  have hm := Int.mul_le_mul_of_nonneg_left (show x≤100 by omega) (show 0≤mn by omega)
+  have hn := Int.mul_nonneg (show 0≤mn by omega) (show 0≤x by omega)
   norm_num only [INT_MIN,INT_MAX]
   omega
 
@@ -102,77 +48,131 @@ theorem proof_of_solver_safety_wit_12 : solver_safety_wit_12 := by
   · exact proof_of_solver_safety_wit_12_split_goal_1 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   · exact proof_of_solver_safety_wit_12_split_goal_2 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
 
-theorem proof_of_solver_safety_wit_16_split_goal_1 : solver_safety_wit_16_split_goal_1 := by
-  unfold solver_safety_wit_16_split_goal_1
-  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-  dump_pre_spatial
-  have hv := PreH5 i ⟨by omega,by omega⟩
-  norm_num only [INT_MIN,INT_MAX]
-  omega
-
-theorem proof_of_solver_safety_wit_16_split_goal_2 : solver_safety_wit_16_split_goal_2 := by
-  unfold solver_safety_wit_16_split_goal_2
-  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-  dump_pre_spatial
-  have hv := PreH5 i ⟨by omega,by omega⟩
-  norm_num only [INT_MIN,INT_MAX]
-  omega
-
-theorem proof_of_solver_safety_wit_16 : solver_safety_wit_16 := by
-  unfold solver_safety_wit_16
-  right
-  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-  split_pures
-  · exact proof_of_solver_safety_wit_16_split_goal_1 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-  · exact proof_of_solver_safety_wit_16_split_goal_2 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-
-theorem proof_of_solver_safety_wit_17_split_goal_1 : solver_safety_wit_17_split_goal_1 := by
-  unfold solver_safety_wit_17_split_goal_1
-  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-  dump_pre_spatial
-  have hv := PreH5 i ⟨by omega,by omega⟩
-  norm_num only [INT_MIN,INT_MAX]
-  omega
-
-theorem proof_of_solver_safety_wit_17_split_goal_2 : solver_safety_wit_17_split_goal_2 := by
-  unfold solver_safety_wit_17_split_goal_2
-  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-  dump_pre_spatial
-  have hv := PreH5 i ⟨by omega,by omega⟩
-  norm_num only [INT_MIN,INT_MAX]
-  omega
-
-theorem proof_of_solver_safety_wit_17 : solver_safety_wit_17 := by
-  unfold solver_safety_wit_17
-  right
-  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-  split_pures
-  · exact proof_of_solver_safety_wit_17_split_goal_1 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-  · exact proof_of_solver_safety_wit_17_split_goal_2 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-
-theorem proof_of_solver_safety_wit_18_split_goal_1 : solver_safety_wit_18_split_goal_1 := by
-  unfold solver_safety_wit_18_split_goal_1
+theorem proof_of_solver_safety_wit_13_split_goal_1 : solver_safety_wit_13_split_goal_1 := by
+  unfold solver_safety_wit_13_split_goal_1
   intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   dump_pre_spatial
   have hv := PreH4 i ⟨by omega,by omega⟩
+  have hm := Int.mul_le_mul_of_nonneg_left (show x≤100 by omega) (show 0≤mn by omega)
+  have hn := Int.mul_nonneg (show 0≤mn by omega) (show 0≤x by omega)
+  norm_num only [INT_MIN,INT_MAX]
+  omega
+
+theorem proof_of_solver_safety_wit_13_split_goal_2 : solver_safety_wit_13_split_goal_2 := by
+  unfold solver_safety_wit_13_split_goal_2
+  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  dump_pre_spatial
+  have hv := PreH4 i ⟨by omega,by omega⟩
+  have hm := Int.mul_le_mul_of_nonneg_left (show x≤100 by omega) (show 0≤mn by omega)
+  have hn := Int.mul_nonneg (show 0≤mn by omega) (show 0≤x by omega)
+  norm_num only [INT_MIN,INT_MAX]
+  omega
+
+theorem proof_of_solver_safety_wit_13 : solver_safety_wit_13 := by
+  unfold solver_safety_wit_13
+  right
+  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  split_pures
+  · exact proof_of_solver_safety_wit_13_split_goal_1 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  · exact proof_of_solver_safety_wit_13_split_goal_2 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+
+theorem proof_of_solver_safety_wit_14_split_goal_1 : solver_safety_wit_14_split_goal_1 := by
+  unfold solver_safety_wit_14_split_goal_1
+  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  dump_pre_spatial
+  have hv := PreH4 i ⟨by omega,by omega⟩
+  have hd := quot_bounds (Znth i values 0) x (by omega) (by omega)
+  norm_num only [INT_MIN,INT_MAX]
+  omega
+
+theorem proof_of_solver_safety_wit_14_split_goal_2 : solver_safety_wit_14_split_goal_2 := by
+  unfold solver_safety_wit_14_split_goal_2
+  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  dump_pre_spatial
+  have hv := PreH4 i ⟨by omega,by omega⟩
+  have hd := quot_bounds (Znth i values 0) x (by omega) (by omega)
+  norm_num only [INT_MIN,INT_MAX]
+  omega
+
+theorem proof_of_solver_safety_wit_14 : solver_safety_wit_14 := by
+  unfold solver_safety_wit_14
+  right
+  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  split_pures
+  · exact proof_of_solver_safety_wit_14_split_goal_1 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  · exact proof_of_solver_safety_wit_14_split_goal_2 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+
+theorem proof_of_solver_safety_wit_18_split_goal_1 : solver_safety_wit_18_split_goal_1 := by
+  unfold solver_safety_wit_18_split_goal_1
+  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  dump_pre_spatial
+  have hv := PreH5 i ⟨by omega,by omega⟩
   norm_num only [INT_MIN,INT_MAX]
   omega
 
 theorem proof_of_solver_safety_wit_18_split_goal_2 : solver_safety_wit_18_split_goal_2 := by
   unfold solver_safety_wit_18_split_goal_2
-  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   dump_pre_spatial
-  have hv := PreH4 i ⟨by omega,by omega⟩
+  have hv := PreH5 i ⟨by omega,by omega⟩
   norm_num only [INT_MIN,INT_MAX]
   omega
 
 theorem proof_of_solver_safety_wit_18 : solver_safety_wit_18 := by
   unfold solver_safety_wit_18
   right
+  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  split_pures
+  · exact proof_of_solver_safety_wit_18_split_goal_1 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  · exact proof_of_solver_safety_wit_18_split_goal_2 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+
+theorem proof_of_solver_safety_wit_20_split_goal_1 : solver_safety_wit_20_split_goal_1 := by
+  unfold solver_safety_wit_20_split_goal_1
+  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  dump_pre_spatial
+  have hv := PreH5 i ⟨by omega,by omega⟩
+  norm_num only [INT_MIN,INT_MAX]
+  omega
+
+theorem proof_of_solver_safety_wit_20_split_goal_2 : solver_safety_wit_20_split_goal_2 := by
+  unfold solver_safety_wit_20_split_goal_2
+  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  dump_pre_spatial
+  have hv := PreH5 i ⟨by omega,by omega⟩
+  norm_num only [INT_MIN,INT_MAX]
+  omega
+
+theorem proof_of_solver_safety_wit_20 : solver_safety_wit_20 := by
+  unfold solver_safety_wit_20
+  right
+  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  split_pures
+  · exact proof_of_solver_safety_wit_20_split_goal_1 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  · exact proof_of_solver_safety_wit_20_split_goal_2 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+
+theorem proof_of_solver_safety_wit_22_split_goal_1 : solver_safety_wit_22_split_goal_1 := by
+  unfold solver_safety_wit_22_split_goal_1
+  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  dump_pre_spatial
+  have hv := PreH4 i ⟨by omega,by omega⟩
+  norm_num only [INT_MIN,INT_MAX]
+  omega
+
+theorem proof_of_solver_safety_wit_22_split_goal_2 : solver_safety_wit_22_split_goal_2 := by
+  unfold solver_safety_wit_22_split_goal_2
+  intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  dump_pre_spatial
+  have hv := PreH4 i ⟨by omega,by omega⟩
+  norm_num only [INT_MIN,INT_MAX]
+  omega
+
+theorem proof_of_solver_safety_wit_22 : solver_safety_wit_22 := by
+  unfold solver_safety_wit_22
+  right
   intro values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   split_pures
-  · exact proof_of_solver_safety_wit_18_split_goal_1 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
-  · exact proof_of_solver_safety_wit_18_split_goal_2 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  · exact proof_of_solver_safety_wit_22_split_goal_1 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  · exact proof_of_solver_safety_wit_22_split_goal_2 values a_pre n_pre mn sum i x answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
 
 theorem proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1 := by
   unfold solver_entail_wit_1_split_goal_1

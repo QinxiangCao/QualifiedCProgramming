@@ -41,6 +41,9 @@ Proof. Admitted.
 Lemma proof_of_matrix_equal_gmp_safety_wit_12 : matrix_equal_gmp_safety_wit_12.
 Proof. Admitted.
 
+Lemma proof_of_matrix_equal_gmp_safety_wit_13 : matrix_equal_gmp_safety_wit_13.
+Proof. Admitted.
+
 Lemma proof_of_matrix_equal_gmp_partial_solve_wit_1 : matrix_equal_gmp_partial_solve_wit_1.
 Proof. Admitted.
 

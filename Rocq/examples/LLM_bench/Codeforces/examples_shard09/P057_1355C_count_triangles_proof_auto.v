@@ -64,3 +64,9 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_24 : solver_safety_wit_24.
 Proof. Admitted.
 
+Lemma proof_of_solver_safety_wit_25 : solver_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_26 : solver_safety_wit_26.
+Proof. Admitted.
+

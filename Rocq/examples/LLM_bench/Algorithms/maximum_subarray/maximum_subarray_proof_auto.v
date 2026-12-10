@@ -22,6 +22,9 @@ Proof. Admitted.
 Lemma proof_of_max_sub_array_safety_wit_7 : max_sub_array_safety_wit_7.
 Proof. Admitted.
 
+Lemma proof_of_max_sub_array_safety_wit_8 : max_sub_array_safety_wit_8.
+Proof. Admitted.
+
 Lemma proof_of_max_sub_array_partial_solve_wit_1 : max_sub_array_partial_solve_wit_1.
 Proof. Admitted.
 

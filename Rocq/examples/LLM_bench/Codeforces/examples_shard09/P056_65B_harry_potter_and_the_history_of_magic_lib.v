@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -80,9 +78,7 @@ Definition GreedyPrefix (years out : list Z) : Prop :=
       (if Z.eq_dec i 0 then 1000 else Znth (i - 1) out 1000)
       (Znth i out 0).
 
-Require Import Coq.micromega.Psatz.
-Require Import Coq.micromega.Lia.
-Require Import Coq.ZArith.Zwf.
+From Stdlib Require Import Psatz Lia Zwf.
 Lemma Zlength_replace_Znth__candidate_scan :
   forall {A : Type} (l : list A) i (x : A),
     Zlength (replace_Znth i x l) = Zlength l.

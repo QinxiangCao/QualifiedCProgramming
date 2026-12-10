@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -37,7 +35,7 @@ Definition ValidPairCount (a : list Z) (third c : Z) : Z :=
               then FirstCutCount a third (j - 1)
               else 0).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma sum_empty__prefix_sum_core :
   forall (A : Type) (P : A -> Prop) (H : Finite P) (f : A -> Z),
   (forall x, ~ P x) -> sum P f = 0.

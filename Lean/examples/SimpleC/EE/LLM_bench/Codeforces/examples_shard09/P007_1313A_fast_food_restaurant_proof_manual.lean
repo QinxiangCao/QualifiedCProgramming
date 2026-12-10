@@ -54,16 +54,19 @@ forall (PreH1 : (s <= 7)) (PreH2 : ((0 : Int) <= a)) (PreH3 : (a <= 10)) (PreH4 
 )
 
 theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_safety_wit_10 := by
-  change canonical_solver_safety_wit_10
-  unfold canonical_solver_safety_wit_10
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_safety_wit_10
   right
   intro a b c need_a need_b need_c fam best s cnt H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 state hh
-  have hb:=signed_power_bounds (s-1) ⟨by omega,by omega⟩
+  have hb:=small_power (s-1) ⟨by omega,by omega⟩
   have hu:(s-1)≤31 := by omega
   have hl:0≤(s-1) := by omega
-  exact ⟨hb.1,hb.2,hu,hl⟩
+  refine ⟨?_, ?_, (show (0 : Int) ≤ 1 from by decide), hu, hl⟩
+  · change Z.shiftl 1 _ ≤ 2147483647
+    omega
+  · change -2147483648 ≤ Z.shiftl 1 _
+    omega
 
-private noncomputable def canonical_solver_safety_wit_17 : Prop :=
+private noncomputable def canonical_solver_safety_wit_18 : Prop :=
 (
 forall (a : Int) (b : Int) (c : Int) (need_a : Int) (need_b : Int) (need_c : Int) (fam : Int) (best : Int) (s : Int) (cnt : Int) (d : Int) ,
 forall (PreH1 : (d < 3)) (PreH2 : ((0 : Int) <= a)) (PreH3 : (a <= 10)) (PreH4 : ((0 : Int) <= b)) (PreH5 : (b <= 10)) (PreH6 : ((0 : Int) <= c)) (PreH7 : (c <= 10)) (PreH8 : ((0 : Int) <= fam)) (PreH9 : (fam < 128)) (PreH10 : ((0 : Int) <= best)) (PreH11 : (best <= 7)) (PreH12 : (BestBeforeMaskByBits a b c fam best)) (PreH13 : (1 <= s)) (PreH14 : (s <= 7)) (PreH15 : (1 <= cnt)) (PreH16 : (cnt <= 7)) (PreH17 : ((0 : Int) <= d)) (PreH18 : (d <= 3)) (PreH19 : ((0 : Int) <= need_a)) (PreH20 : (need_a <= 4)) (PreH21 : ((0 : Int) <= need_b)) (PreH22 : (need_b <= 4)) (PreH23 : ((0 : Int) <= need_c)) (PreH24 : (need_c <= 4)) (PreH25 : (SelectedDishPrefixByBits fam s d cnt need_a need_b need_c)) ,
@@ -101,17 +104,20 @@ forall (PreH1 : (d < 3)) (PreH2 : ((0 : Int) <= a)) (PreH3 : (a <= 10)) (PreH4 :
   “ ((0 : Int) <= d) ”
 )
 
-theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_safety_wit_17 := by
-  change canonical_solver_safety_wit_17
-  unfold canonical_solver_safety_wit_17
+theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_safety_wit_18 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_safety_wit_18
   right
   intro a b c need_a need_b need_c fam best s cnt d H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 state hh
-  have hb:=signed_power_bounds d ⟨by omega,by omega⟩
+  have hb:=small_power d ⟨by omega,by omega⟩
   have hu:d≤31 := by omega
   have hl:0≤d := by omega
-  exact ⟨hb.1,hb.2,hu,hl⟩
+  refine ⟨?_, ?_, (show (0 : Int) ≤ 1 from by decide), hu, hl⟩
+  · change Z.shiftl 1 _ ≤ 2147483647
+    omega
+  · change -2147483648 ≤ Z.shiftl 1 _
+    omega
 
-private noncomputable def canonical_solver_safety_wit_19 : Prop :=
+private noncomputable def canonical_solver_safety_wit_20 : Prop :=
 (
 forall (a : Int) (b : Int) (c : Int) (need_a : Int) (need_b : Int) (need_c : Int) (fam : Int) (best : Int) (s : Int) (cnt : Int) (d : Int) ,
 forall (PreH1 : (d < 3)) (PreH2 : ((0 : Int) <= a)) (PreH3 : (a <= 10)) (PreH4 : ((0 : Int) <= b)) (PreH5 : (b <= 10)) (PreH6 : ((0 : Int) <= c)) (PreH7 : (c <= 10)) (PreH8 : ((0 : Int) <= fam)) (PreH9 : (fam < 128)) (PreH10 : ((0 : Int) <= best)) (PreH11 : (best <= 7)) (PreH12 : (BestBeforeMaskByBits a b c fam best)) (PreH13 : (1 <= s)) (PreH14 : (s <= 7)) (PreH15 : (1 <= cnt)) (PreH16 : (cnt <= 7)) (PreH17 : ((0 : Int) <= d)) (PreH18 : (d <= 3)) (PreH19 : ((0 : Int) <= need_a)) (PreH20 : (need_a <= 4)) (PreH21 : ((0 : Int) <= need_b)) (PreH22 : (need_b <= 4)) (PreH23 : ((0 : Int) <= need_c)) (PreH24 : (need_c <= 4)) (PreH25 : (SelectedDishPrefixByBits fam s d cnt need_a need_b need_c)) (PreH26 : ((Z.land s (signed_last_nbits ((Z.shiftl 1 d)) (32))) ≠ (0 : Int))) ,
@@ -145,9 +151,8 @@ forall (PreH1 : (d < 3)) (PreH2 : ((0 : Int) <= a)) (PreH3 : (a <= 10)) (PreH4 :
   “ ((INT_MIN) <= ((Znth d (need_a :: (need_b :: (need_c :: (@List.nil Int)))) (0 : Int)) + 1)) ”
 )
 
-theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_safety_wit_19 := by
-  change canonical_solver_safety_wit_19
-  unfold canonical_solver_safety_wit_19
+theorem proof_of_solver_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_safety_wit_20 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_safety_wit_20
   right
   intro a b c need_a need_b need_c fam best s cnt d H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 state hh
   have hv:0≤Znth d [need_a,need_b,need_c] 0 ∧ Znth d [need_a,need_b,need_c] 0≤4 := by
@@ -189,8 +194,7 @@ forall (PreH1 : ((0 : Int) <= a)) (PreH2 : (a <= 10)) (PreH3 : ((0 : Int) <= b))
 )
 
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_1 := by
-  change canonical_solver_entail_wit_1
-  unfold canonical_solver_entail_wit_1
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_1
   right
   intro a b c H1 H2 H3 H4 H5 H6 state hh
   exact ⟨best_initial a b c,hh.2⟩
@@ -248,8 +252,7 @@ forall (PreH1 : (fam < 128)) (PreH2 : ((0 : Int) <= a)) (PreH3 : (a <= 10)) (Pre
 )
 
 theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_2 := by
-  change canonical_solver_entail_wit_2
-  unfold canonical_solver_entail_wit_2
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_2
   right
   intro a b c fam best H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
   have hp:=family_initial fam
@@ -300,11 +303,10 @@ forall (PreH1 : (s <= 7)) (PreH2 : ((0 : Int) <= a)) (PreH3 : (a <= 10)) (PreH4 
 )
 
 theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_3 := by
-  change canonical_solver_entail_wit_3
-  unfold canonical_solver_entail_wit_3
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_3
   right
   intro a b c need_a need_b need_c fam best s cnt H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
-  have hs:SelectedByMask fam s := (machine_bit fam (s-1) ⟨by omega,by omega⟩).mp H24
+  have hs:SelectedByMask fam s := (land_bit fam (s-1) (by omega)).mp H24
   have hp:=family_enter fam s cnt need_a need_b need_c H13 hs H23
   have hb:=dish_bounds fam s 0 (cnt+1) need_a need_b need_c ⟨H13,H1⟩ hp
   have hcnt:cnt+1≤7 := hb.1.2
@@ -363,11 +365,10 @@ forall (PreH1 : (d < 3)) (PreH2 : ((0 : Int) <= a)) (PreH3 : (a <= 10)) (PreH4 :
 )
 
 theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_4_1 := by
-  change canonical_solver_entail_wit_4_1
-  unfold canonical_solver_entail_wit_4_1
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_4_1
   right
   intro a b c need_a need_b need_c fam best s cnt d H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
-  have hbit:Z.testbit s d=true := (machine_bit s d ⟨by omega,by omega⟩).mp H26
+  have hbit:Z.testbit s d=true := (land_bit s d (by omega)).mp H26
   have hp:=dish_step fam s d cnt need_a need_b need_c H13 H25
   have he:d=0 ∨ d=1 ∨ d=2 := by omega
   rcases he with rfl|rfl|rfl
@@ -430,11 +431,10 @@ forall (PreH1 : (d < 3)) (PreH2 : ((0 : Int) <= a)) (PreH3 : (a <= 10)) (PreH4 :
 )
 
 theorem proof_of_solver_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_4_2 := by
-  change canonical_solver_entail_wit_4_2
-  unfold canonical_solver_entail_wit_4_2
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_4_2
   right
   intro a b c need_a need_b need_c fam best s cnt d H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
-  have hbit:¬Z.testbit s d=true := by intro h;exact ((machine_bit s d ⟨by omega,by omega⟩).mpr h) H26
+  have hbit:¬Z.testbit s d=true := by intro h;exact ((land_bit s d (by omega)).mpr h) H26
   have hp:=dish_step fam s d cnt need_a need_b need_c H13 H25
   have he:d=0 ∨ d=1 ∨ d=2 := by omega
   rcases he with rfl|rfl|rfl
@@ -495,8 +495,7 @@ forall (PreH1 : (d >= 3)) (PreH2 : ((0 : Int) <= a)) (PreH3 : (a <= 10)) (PreH4 
 )
 
 theorem proof_of_solver_entail_wit_5_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_5_1 := by
-  change canonical_solver_entail_wit_5_1
-  unfold canonical_solver_entail_wit_5_1
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_5_1
   right
   intro a b c need_a need_b need_c fam best s cnt d H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
   have he:d=3 := by omega
@@ -544,11 +543,10 @@ forall (PreH1 : (s <= 7)) (PreH2 : ((0 : Int) <= a)) (PreH3 : (a <= 10)) (PreH4 
 )
 
 theorem proof_of_solver_entail_wit_5_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_5_2 := by
-  change canonical_solver_entail_wit_5_2
-  unfold canonical_solver_entail_wit_5_2
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_5_2
   right
   intro a b c need_a need_b need_c fam best s cnt H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
-  have hs:¬SelectedByMask fam s := by intro h;exact ((machine_bit fam (s-1) ⟨by omega,by omega⟩).mpr h) H24
+  have hs:¬SelectedByMask fam s := by intro h;exact ((land_bit fam (s-1) (by omega)).mpr h) H24
   have hp:=family_skip fam s cnt need_a need_b need_c H13 hs H23
   entailer!
 
@@ -581,8 +579,7 @@ forall (PreH1 : (cnt > best)) (PreH2 : (need_c <= c)) (PreH3 : (need_b <= b)) (P
 )
 
 theorem proof_of_solver_entail_wit_6_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_6_1 := by
-  change canonical_solver_entail_wit_6_1
-  unfold canonical_solver_entail_wit_6_1
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_6_1
   right
   intro a b c v v_2 v_3 fam best s cnt H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 state hh
   have he:s=8 := by omega
@@ -619,8 +616,7 @@ forall (PreH1 : (need_c > c)) (PreH2 : (need_b <= b)) (PreH3 : (need_a <= a)) (P
 )
 
 theorem proof_of_solver_entail_wit_6_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_6_2 := by
-  change canonical_solver_entail_wit_6_2
-  unfold canonical_solver_entail_wit_6_2
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_6_2
   right
   intro a b c v v_2 v_3 fam best s cnt H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 state hh
   have he:s=8 := by omega
@@ -657,8 +653,7 @@ forall (PreH1 : (need_a > a)) (PreH2 : (s > 7)) (PreH3 : ((0 : Int) <= a)) (PreH
 )
 
 theorem proof_of_solver_entail_wit_6_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_6_3 := by
-  change canonical_solver_entail_wit_6_3
-  unfold canonical_solver_entail_wit_6_3
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_6_3
   right
   intro a b c v need_b need_c fam best s cnt H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 state hh
   have he:s=8 := by omega
@@ -695,8 +690,7 @@ forall (PreH1 : (need_b > b)) (PreH2 : (need_a <= a)) (PreH3 : (s > 7)) (PreH4 :
 )
 
 theorem proof_of_solver_entail_wit_6_4 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_6_4 := by
-  change canonical_solver_entail_wit_6_4
-  unfold canonical_solver_entail_wit_6_4
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_6_4
   right
   intro a b c v v_2 need_c fam best s cnt H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 state hh
   have he:s=8 := by omega
@@ -733,8 +727,7 @@ forall (PreH1 : (cnt <= best)) (PreH2 : (need_c <= c)) (PreH3 : (need_b <= b)) (
 )
 
 theorem proof_of_solver_entail_wit_6_5 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_6_5 := by
-  change canonical_solver_entail_wit_6_5
-  unfold canonical_solver_entail_wit_6_5
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_entail_wit_6_5
   right
   intro a b c v v_2 v_3 fam best s cnt H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 state hh
   have he:s=8 := by omega
@@ -761,8 +754,7 @@ forall (PreH1 : (fam >= 128)) (PreH2 : ((0 : Int) <= a)) (PreH3 : (a <= 10)) (Pr
 )
 
 theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_return_wit_1 := by
-  change canonical_solver_return_wit_1
-  unfold canonical_solver_return_wit_1
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_goal.solver_return_wit_1
   right
   intro a b c fam best H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 state hh
   have he:fam=128 := by omega

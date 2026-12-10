@@ -1,0 +1,4 @@
+session QCP_rod_cutting = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "AUXLib" "MaxMinLib"
+  theories rod_cutting_goal rod_cutting_proof_auto rod_cutting_proof_manual rod_cutting_goal_check

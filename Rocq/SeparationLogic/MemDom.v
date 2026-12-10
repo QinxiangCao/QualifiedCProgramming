@@ -1,9 +1,8 @@
 From SimpleC.SL Require Import Mem.
 From AUXLib Require Import Decision.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Logic.FunctionalExtensionality.
+From Stdlib Require Import ZArith Lia.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import FunctionalExtensionality.
 Require Import SetsClass.SetsClass.
 Import SetsNotation.
 

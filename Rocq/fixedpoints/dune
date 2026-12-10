@@ -1,7 +1,7 @@
 ; Converted from:
 ; - _CoqProject: -R Rocq/fixedpoints FP
-(coq.theory
+(rocq.theory
  (name FP)
- (theories SetsClass))
+ (theories Stdlib SetsClass))
 
 (include_subdirs qualified)

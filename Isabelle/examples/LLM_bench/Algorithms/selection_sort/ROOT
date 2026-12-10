@@ -1,0 +1,4 @@
+session QCP_selection_sort = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "AUXLib" "MaxMinLib"
+  theories selection_sort_goal selection_sort_proof_auto selection_sort_proof_manual selection_sort_goal_check

@@ -16,6 +16,8 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index2
   proof_of_partition_safety_wit_2 := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index2.quicksort_proof_auto.proof_of_partition_safety_wit_2
   proof_of_partition_safety_wit_3 := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index2.quicksort_proof_auto.proof_of_partition_safety_wit_3
   proof_of_partition_safety_wit_4 := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index2.quicksort_proof_auto.proof_of_partition_safety_wit_4
+  proof_of_partition_safety_wit_5 := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index2.quicksort_proof_auto.proof_of_partition_safety_wit_5
+  proof_of_partition_safety_wit_6 := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index2.quicksort_proof_auto.proof_of_partition_safety_wit_6
   proof_of_partition_entail_wit_2 := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index2.quicksort_proof_auto.proof_of_partition_entail_wit_2
   proof_of_partition_entail_wit_4_1 := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index2.quicksort_proof_auto.proof_of_partition_entail_wit_4_1
   proof_of_partition_entail_wit_4_2 := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index2.quicksort_proof_auto.proof_of_partition_entail_wit_4_2

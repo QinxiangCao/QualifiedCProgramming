@@ -1,7 +1,7 @@
 ; Converted from:
 ; - _CoqProject: -R Rocq/stdlib SimpleC.StdLib
-(coq.theory
+(rocq.theory
  (name SimpleC.StdLib)
- (theories AUXLib Logic SetsClass SimpleC.SL SimpleC.Verification))
+ (theories Stdlib AUXLib Logic SetsClass SimpleC.SL SimpleC.Verification))
 
 (include_subdirs qualified)

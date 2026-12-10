@@ -426,6 +426,20 @@ forall (PreH1 : ((Znth ((2 * root) + 1) requirements_now (0 : Int)) < (Znth (((2
   “ ((INT_MIN) <= (((2 * root) + 1) + 1)) ”
 
 noncomputable def sift_caves_safety_wit_26 : Prop :=
+  forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) ,
+forall (PreH1 : ((Znth ((2 * root) + 1) requirements_now (0 : Int)) < (Znth (((2 * root) + 1) + 1) requirements_now (0 : Int)))) (PreH2 : ((((2 * root) + 1) + 1) <= hi)) (PreH3 : (((2 * root) + 1) <= hi)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((0 : Int) <= root)) (PreH9 : (root <= root)) (PreH10 : (root <= hi)) (PreH11 : (hi < n)) (PreH12 : ((0 : Int) <= ((2 * root) + 1))) (PreH13 : (((2 * root) + 1) <= INT_MAX)) (PreH14 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH15 : (HeapOrderedExceptAtFrom requirements_now root hi root)) (PreH16 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH17 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
+  (int64Array.full req n requirements_now)
+  ** ((( &( "child" ) )) # Int |-> (((2 * root) + 1)))
+  ** ((( &( "req" ) )) # Ptr |-> (req))
+  ** ((( &( "gain" ) )) # Ptr |-> (gain))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+  ** ((( &( "root" ) )) # Int |-> (root))
+  ** (int64Array.full gain n gains_now)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def sift_caves_safety_wit_27 : Prop :=
   forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (root_2 : Int) ,
 forall (PreH1 : ((Znth ((2 * root_2) + 1) requirements_now (0 : Int)) < (Znth (((2 * root_2) + 1) + 1) requirements_now (0 : Int)))) (PreH2 : ((((2 * root_2) + 1) + 1) <= hi)) (PreH3 : (((2 * root_2) + 1) <= hi)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((0 : Int) <= root)) (PreH9 : (root <= root_2)) (PreH10 : (root_2 <= hi)) (PreH11 : (hi < n)) (PreH12 : ((0 : Int) <= ((2 * root_2) + 1))) (PreH13 : (((2 * root_2) + 1) <= INT_MAX)) (PreH14 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH15 : (HeapOrderedExceptAtFrom requirements_now root hi root_2)) (PreH16 : ((((2 * root_2) + 1) <= hi) -> ((Znth ((2 * root_2) + 1) requirements_now (0 : Int)) <= (Znth (Z.quot (root_2 - 1) 2) requirements_now (0 : Int))))) (PreH17 : ((((2 * root_2) + 2) <= hi) -> ((Znth ((2 * root_2) + 2) requirements_now (0 : Int)) <= (Znth (Z.quot (root_2 - 1) 2) requirements_now (0 : Int))))) (PreH18 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH19 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
   (int64Array.full req n requirements_now)
@@ -438,6 +452,20 @@ forall (PreH1 : ((Znth ((2 * root_2) + 1) requirements_now (0 : Int)) < (Znth ((
 |--
   “ ((((2 * root_2) + 1) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((2 * root_2) + 1) + 1)) ”
+
+noncomputable def sift_caves_safety_wit_28 : Prop :=
+  forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (root_2 : Int) ,
+forall (PreH1 : ((Znth ((2 * root_2) + 1) requirements_now (0 : Int)) < (Znth (((2 * root_2) + 1) + 1) requirements_now (0 : Int)))) (PreH2 : ((((2 * root_2) + 1) + 1) <= hi)) (PreH3 : (((2 * root_2) + 1) <= hi)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((0 : Int) <= root)) (PreH9 : (root <= root_2)) (PreH10 : (root_2 <= hi)) (PreH11 : (hi < n)) (PreH12 : ((0 : Int) <= ((2 * root_2) + 1))) (PreH13 : (((2 * root_2) + 1) <= INT_MAX)) (PreH14 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH15 : (HeapOrderedExceptAtFrom requirements_now root hi root_2)) (PreH16 : ((((2 * root_2) + 1) <= hi) -> ((Znth ((2 * root_2) + 1) requirements_now (0 : Int)) <= (Znth (Z.quot (root_2 - 1) 2) requirements_now (0 : Int))))) (PreH17 : ((((2 * root_2) + 2) <= hi) -> ((Znth ((2 * root_2) + 2) requirements_now (0 : Int)) <= (Znth (Z.quot (root_2 - 1) 2) requirements_now (0 : Int))))) (PreH18 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH19 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
+  (int64Array.full req n requirements_now)
+  ** ((( &( "child" ) )) # Int |-> (((2 * root_2) + 1)))
+  ** ((( &( "req" ) )) # Ptr |-> (req))
+  ** ((( &( "gain" ) )) # Ptr |-> (gain))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+  ** ((( &( "root" ) )) # Int |-> (root_2))
+  ** (int64Array.full gain n gains_now)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def sift_caves_entail_wit_1 : Prop :=
   forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) ,
@@ -1939,6 +1967,19 @@ forall (PreH1 : (((@Zlength Int) (requirements_after)) = n)) (PreH2 : (((@Zlengt
   “ ((INT_MIN) <= (root - 1)) ”
 
 noncomputable def sort_caves_safety_wit_9 : Prop :=
+  forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (root : Int) (requirements_after : (List Int)) (gains_after : (List Int)) ,
+forall (PreH1 : (((@Zlength Int) (requirements_after)) = n)) (PreH2 : (((@Zlength Int) (gains_after)) = n)) (PreH3 : (ParallelPermutation requirements_now gains_now requirements_after gains_after)) (PreH4 : (HeapParentsFrom requirements_after root (n - 1))) (PreH5 : (((@sublist Int) (((n - 1) + 1)) (n) (requirements_after)) = ((@sublist Int) (((n - 1) + 1)) (n) (requirements_now)))) (PreH6 : (((@sublist Int) (((n - 1) + 1)) (n) (gains_after)) = ((@sublist Int) (((n - 1) + 1)) (n) (gains_now)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 100000)) (PreH9 : (((@Zlength Int) (requirements)) = n)) (PreH10 : (((@Zlength Int) (gains)) = n)) (PreH11 : (((@Zlength Int) (requirements_now)) = n)) (PreH12 : (((@Zlength Int) (gains_now)) = n)) (PreH13 : ((0 : Int) <= root)) (PreH14 : (root <= ((Z.quot n 2) - 1))) (PreH15 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH16 : (HeapOrderedExceptAtFrom requirements_now root (n - 1) root)) ,
+  (int64Array.full req n requirements_after)
+  ** (int64Array.full gain n gains_after)
+  ** ((( &( "req" ) )) # Ptr |-> (req))
+  ** ((( &( "gain" ) )) # Ptr |-> (gain))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "root" ) )) # Int |-> (root))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def sort_caves_safety_wit_10 : Prop :=
   forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (root : Int) ,
 forall (PreH1 : (root < (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements)) = n)) (PreH5 : (((@Zlength Int) (gains)) = n)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((-1) <= root)) (PreH9 : (root <= ((Z.quot n 2) - 1))) (PreH10 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH11 : (HeapParentsFrom requirements_now (root + 1) (n - 1))) ,
   ((( &( "hi" ) )) # Int |->_)
@@ -1951,7 +1992,7 @@ forall (PreH1 : (root < (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def sort_caves_safety_wit_10 : Prop :=
+noncomputable def sort_caves_safety_wit_11 : Prop :=
   forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (root : Int) ,
 forall (PreH1 : (root < (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements)) = n)) (PreH5 : (((@Zlength Int) (gains)) = n)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((-1) <= root)) (PreH9 : (root <= ((Z.quot n 2) - 1))) (PreH10 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH11 : (HeapParentsFrom requirements_now (root + 1) (n - 1))) ,
   ((( &( "hi" ) )) # Int |->_)
@@ -1964,7 +2005,7 @@ forall (PreH1 : (root < (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def sort_caves_safety_wit_11 : Prop :=
+noncomputable def sort_caves_safety_wit_12 : Prop :=
   forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (hi : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (requirements)) = n)) (PreH4 : (((@Zlength Int) (gains)) = n)) (PreH5 : (((@Zlength Int) (requirements_now)) = n)) (PreH6 : (((@Zlength Int) (gains_now)) = n)) (PreH7 : ((0 : Int) <= hi)) (PreH8 : (hi <= (n - 1))) (PreH9 : (HeapSortState requirements gains requirements_now gains_now hi)) ,
   ((( &( "req" ) )) # Ptr |-> (req))
@@ -1977,7 +2018,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (req
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def sort_caves_safety_wit_12 : Prop :=
+noncomputable def sort_caves_safety_wit_13 : Prop :=
   forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (hi : Int) ,
 forall (PreH1 : (hi > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements)) = n)) (PreH5 : (((@Zlength Int) (gains)) = n)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((0 : Int) <= hi)) (PreH9 : (hi <= (n - 1))) (PreH10 : (HeapSortState requirements gains requirements_now gains_now hi)) ,
   ((( &( "t" ) )) # Int64 |->_)
@@ -1991,7 +2032,7 @@ forall (PreH1 : (hi > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def sort_caves_safety_wit_13 : Prop :=
+noncomputable def sort_caves_safety_wit_14 : Prop :=
   forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (hi : Int) ,
 forall (PreH1 : (hi > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements)) = n)) (PreH5 : (((@Zlength Int) (gains)) = n)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((0 : Int) <= hi)) (PreH9 : (hi <= (n - 1))) (PreH10 : (HeapSortState requirements gains requirements_now gains_now hi)) ,
   (int64Array.full req n requirements_now)
@@ -2005,7 +2046,7 @@ forall (PreH1 : (hi > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def sort_caves_safety_wit_14 : Prop :=
+noncomputable def sort_caves_safety_wit_15 : Prop :=
   forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (hi : Int) ,
 forall (PreH1 : (hi > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements)) = n)) (PreH5 : (((@Zlength Int) (gains)) = n)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((0 : Int) <= hi)) (PreH9 : (hi <= (n - 1))) (PreH10 : (HeapSortState requirements gains requirements_now gains_now hi)) ,
   (int64Array.full req n ((@replace_Znth Int) (hi) ((Znth (0 : Int) requirements_now (0 : Int))) (((@replace_Znth Int) ((0 : Int)) ((Znth hi requirements_now (0 : Int))) (requirements_now)))))
@@ -2019,7 +2060,7 @@ forall (PreH1 : (hi > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def sort_caves_safety_wit_15 : Prop :=
+noncomputable def sort_caves_safety_wit_16 : Prop :=
   forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (hi : Int) ,
 forall (PreH1 : (hi > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements)) = n)) (PreH5 : (((@Zlength Int) (gains)) = n)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((0 : Int) <= hi)) (PreH9 : (hi <= (n - 1))) (PreH10 : (HeapSortState requirements gains requirements_now gains_now hi)) ,
   (int64Array.full gain n gains_now)
@@ -2033,7 +2074,7 @@ forall (PreH1 : (hi > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def sort_caves_safety_wit_16 : Prop :=
+noncomputable def sort_caves_safety_wit_17 : Prop :=
   forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (hi : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (requirements)) = n)) (PreH4 : (((@Zlength Int) (gains)) = n)) (PreH5 : (((@Zlength Int) (requirements_now)) = n)) (PreH6 : (((@Zlength Int) (gains_now)) = n)) (PreH7 : (1 <= hi)) (PreH8 : (hi <= (n - 1))) (PreH9 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH10 : (HeapOrderedExceptAtFrom requirements_now (0 : Int) (hi - 1) (0 : Int))) (PreH11 : (increasing ((@sublist Int) (hi) (n) (requirements_now)))) (PreH12 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < hi)) ∧ (hi <= q)) ∧ (q < n)) -> ((Znth p requirements_now (0 : Int)) <= (Znth q requirements_now (0 : Int))))) ,
   ((( &( "req" ) )) # Ptr |-> (req))
@@ -2047,7 +2088,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (req
   “ ((hi - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (hi - 1)) ”
 
-noncomputable def sort_caves_safety_wit_17 : Prop :=
+noncomputable def sort_caves_safety_wit_18 : Prop :=
   forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (hi : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (requirements)) = n)) (PreH4 : (((@Zlength Int) (gains)) = n)) (PreH5 : (((@Zlength Int) (requirements_now)) = n)) (PreH6 : (((@Zlength Int) (gains_now)) = n)) (PreH7 : (1 <= hi)) (PreH8 : (hi <= (n - 1))) (PreH9 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH10 : (HeapOrderedExceptAtFrom requirements_now (0 : Int) (hi - 1) (0 : Int))) (PreH11 : (increasing ((@sublist Int) (hi) (n) (requirements_now)))) (PreH12 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < hi)) ∧ (hi <= q)) ∧ (q < n)) -> ((Znth p requirements_now (0 : Int)) <= (Znth q requirements_now (0 : Int))))) ,
   ((( &( "req" ) )) # Ptr |-> (req))
@@ -2061,7 +2102,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (req
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def sort_caves_safety_wit_18 : Prop :=
+noncomputable def sort_caves_safety_wit_19 : Prop :=
   forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (hi : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (requirements)) = n)) (PreH4 : (((@Zlength Int) (gains)) = n)) (PreH5 : (((@Zlength Int) (requirements_now)) = n)) (PreH6 : (((@Zlength Int) (gains_now)) = n)) (PreH7 : (1 <= hi)) (PreH8 : (hi <= (n - 1))) (PreH9 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH10 : (HeapOrderedExceptAtFrom requirements_now (0 : Int) (hi - 1) (0 : Int))) (PreH11 : (increasing ((@sublist Int) (hi) (n) (requirements_now)))) (PreH12 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < hi)) ∧ (hi <= q)) ∧ (q < n)) -> ((Znth p requirements_now (0 : Int)) <= (Znth q requirements_now (0 : Int))))) ,
   ((( &( "req" ) )) # Ptr |-> (req))
@@ -2075,7 +2116,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (req
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def sort_caves_safety_wit_19 : Prop :=
+noncomputable def sort_caves_safety_wit_20 : Prop :=
   forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (hi : Int) (requirements_after : (List Int)) (gains_after : (List Int)) ,
 forall (PreH1 : (((@Zlength Int) (requirements_after)) = n)) (PreH2 : (((@Zlength Int) (gains_after)) = n)) (PreH3 : (ParallelPermutation requirements_now gains_now requirements_after gains_after)) (PreH4 : (HeapParentsFrom requirements_after (0 : Int) (hi - 1))) (PreH5 : (((@sublist Int) (((hi - 1) + 1)) (n) (requirements_after)) = ((@sublist Int) (((hi - 1) + 1)) (n) (requirements_now)))) (PreH6 : (((@sublist Int) (((hi - 1) + 1)) (n) (gains_after)) = ((@sublist Int) (((hi - 1) + 1)) (n) (gains_now)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 100000)) (PreH9 : (((@Zlength Int) (requirements)) = n)) (PreH10 : (((@Zlength Int) (gains)) = n)) (PreH11 : (((@Zlength Int) (requirements_now)) = n)) (PreH12 : (((@Zlength Int) (gains_now)) = n)) (PreH13 : (1 <= hi)) (PreH14 : (hi <= (n - 1))) (PreH15 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH16 : (HeapOrderedExceptAtFrom requirements_now (0 : Int) (hi - 1) (0 : Int))) (PreH17 : (increasing ((@sublist Int) (hi) (n) (requirements_now)))) (PreH18 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < hi)) ∧ (hi <= q)) ∧ (q < n)) -> ((Znth p requirements_now (0 : Int)) <= (Znth q requirements_now (0 : Int))))) ,
   (int64Array.full req n requirements_after)
@@ -2087,6 +2128,19 @@ forall (PreH1 : (((@Zlength Int) (requirements_after)) = n)) (PreH2 : (((@Zlengt
 |--
   “ ((hi - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (hi - 1)) ”
+
+noncomputable def sort_caves_safety_wit_21 : Prop :=
+  forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (hi : Int) (requirements_after : (List Int)) (gains_after : (List Int)) ,
+forall (PreH1 : (((@Zlength Int) (requirements_after)) = n)) (PreH2 : (((@Zlength Int) (gains_after)) = n)) (PreH3 : (ParallelPermutation requirements_now gains_now requirements_after gains_after)) (PreH4 : (HeapParentsFrom requirements_after (0 : Int) (hi - 1))) (PreH5 : (((@sublist Int) (((hi - 1) + 1)) (n) (requirements_after)) = ((@sublist Int) (((hi - 1) + 1)) (n) (requirements_now)))) (PreH6 : (((@sublist Int) (((hi - 1) + 1)) (n) (gains_after)) = ((@sublist Int) (((hi - 1) + 1)) (n) (gains_now)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 100000)) (PreH9 : (((@Zlength Int) (requirements)) = n)) (PreH10 : (((@Zlength Int) (gains)) = n)) (PreH11 : (((@Zlength Int) (requirements_now)) = n)) (PreH12 : (((@Zlength Int) (gains_now)) = n)) (PreH13 : (1 <= hi)) (PreH14 : (hi <= (n - 1))) (PreH15 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH16 : (HeapOrderedExceptAtFrom requirements_now (0 : Int) (hi - 1) (0 : Int))) (PreH17 : (increasing ((@sublist Int) (hi) (n) (requirements_now)))) (PreH18 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < hi)) ∧ (hi <= q)) ∧ (q < n)) -> ((Znth p requirements_now (0 : Int)) <= (Znth q requirements_now (0 : Int))))) ,
+  (int64Array.full req n requirements_after)
+  ** (int64Array.full gain n gains_after)
+  ** ((( &( "req" ) )) # Ptr |-> (req))
+  ** ((( &( "gain" ) )) # Ptr |-> (gain))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def sort_caves_entail_wit_1 : Prop :=
   (
@@ -2893,6 +2947,21 @@ forall (PreH1 : (((Znth i requirements_sorted (0 : Int)) - gained) > need)) (Pre
 
 noncomputable def solver_safety_wit_8 : Prop :=
   forall (caves : (List (List Int))) (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_sorted : (List Int)) (gains_sorted : (List Int)) (i : Int) (gained : Int) (need : Int) ,
+forall (PreH1 : (((Znth i requirements_sorted (0 : Int)) - gained) > need)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength (List Int)) (caves)))) (PreH6 : (((@Zlength Int) (requirements_sorted)) = n)) (PreH7 : (((@Zlength Int) (gains_sorted)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= gained)) (PreH11 : (gained <= 100000)) (PreH12 : ((0 : Int) <= need)) (PreH13 : (need <= 1000000001)) (PreH14 : (gained = (sum (((@sublist Int) ((0 : Int)) (i) (gains_sorted)))))) (PreH15 : (CaveInputBounds caves)) (PreH16 : (SortedCaveSummaries caves requirements gains requirements_sorted gains_sorted)) (PreH17 : (CaveSummaryBounds requirements_sorted gains_sorted)) (PreH18 : (GreedyNeed requirements_sorted gains_sorted i need)) ,
+  (int64Array.full gain n gains_sorted)
+  ** (int64Array.full req n requirements_sorted)
+  ** ((( &( "req" ) )) # Ptr |-> (req))
+  ** ((( &( "gain" ) )) # Ptr |-> (gain))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "gained" ) )) # Int64 |-> ((gained + (Znth i gains_sorted (0 : Int)))))
+  ** ((( &( "need" ) )) # Int64 |-> (((Znth i requirements_sorted (0 : Int)) - gained)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_9 : Prop :=
+  forall (caves : (List (List Int))) (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_sorted : (List Int)) (gains_sorted : (List Int)) (i : Int) (gained : Int) (need : Int) ,
 forall (PreH1 : (((Znth i requirements_sorted (0 : Int)) - gained) <= need)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength (List Int)) (caves)))) (PreH6 : (((@Zlength Int) (requirements_sorted)) = n)) (PreH7 : (((@Zlength Int) (gains_sorted)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= gained)) (PreH11 : (gained <= 100000)) (PreH12 : ((0 : Int) <= need)) (PreH13 : (need <= 1000000001)) (PreH14 : (gained = (sum (((@sublist Int) ((0 : Int)) (i) (gains_sorted)))))) (PreH15 : (CaveInputBounds caves)) (PreH16 : (SortedCaveSummaries caves requirements gains requirements_sorted gains_sorted)) (PreH17 : (CaveSummaryBounds requirements_sorted gains_sorted)) (PreH18 : (GreedyNeed requirements_sorted gains_sorted i need)) ,
   (int64Array.full gain n gains_sorted)
   ** (int64Array.full req n requirements_sorted)
@@ -2905,6 +2974,21 @@ forall (PreH1 : (((Znth i requirements_sorted (0 : Int)) - gained) <= need)) (Pr
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_10 : Prop :=
+  forall (caves : (List (List Int))) (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_sorted : (List Int)) (gains_sorted : (List Int)) (i : Int) (gained : Int) (need : Int) ,
+forall (PreH1 : (((Znth i requirements_sorted (0 : Int)) - gained) <= need)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength (List Int)) (caves)))) (PreH6 : (((@Zlength Int) (requirements_sorted)) = n)) (PreH7 : (((@Zlength Int) (gains_sorted)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= gained)) (PreH11 : (gained <= 100000)) (PreH12 : ((0 : Int) <= need)) (PreH13 : (need <= 1000000001)) (PreH14 : (gained = (sum (((@sublist Int) ((0 : Int)) (i) (gains_sorted)))))) (PreH15 : (CaveInputBounds caves)) (PreH16 : (SortedCaveSummaries caves requirements gains requirements_sorted gains_sorted)) (PreH17 : (CaveSummaryBounds requirements_sorted gains_sorted)) (PreH18 : (GreedyNeed requirements_sorted gains_sorted i need)) ,
+  (int64Array.full gain n gains_sorted)
+  ** (int64Array.full req n requirements_sorted)
+  ** ((( &( "req" ) )) # Ptr |-> (req))
+  ** ((( &( "gain" ) )) # Ptr |-> (gain))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "gained" ) )) # Int64 |-> ((gained + (Znth i gains_sorted (0 : Int)))))
+  ** ((( &( "need" ) )) # Int64 |-> (need))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -3279,6 +3363,8 @@ structure VC_Correct : Type where
   proof_of_sift_caves_safety_wit_24 : sift_caves_safety_wit_24
   proof_of_sift_caves_safety_wit_25 : sift_caves_safety_wit_25
   proof_of_sift_caves_safety_wit_26 : sift_caves_safety_wit_26
+  proof_of_sift_caves_safety_wit_27 : sift_caves_safety_wit_27
+  proof_of_sift_caves_safety_wit_28 : sift_caves_safety_wit_28
   proof_of_sift_caves_entail_wit_4_1 : sift_caves_entail_wit_4_1
   proof_of_sift_caves_entail_wit_4_2 : sift_caves_entail_wit_4_2
   proof_of_sift_caves_partial_solve_wit_1 : sift_caves_partial_solve_wit_1
@@ -3323,6 +3409,8 @@ structure VC_Correct : Type where
   proof_of_sort_caves_safety_wit_17 : sort_caves_safety_wit_17
   proof_of_sort_caves_safety_wit_18 : sort_caves_safety_wit_18
   proof_of_sort_caves_safety_wit_19 : sort_caves_safety_wit_19
+  proof_of_sort_caves_safety_wit_20 : sort_caves_safety_wit_20
+  proof_of_sort_caves_safety_wit_21 : sort_caves_safety_wit_21
   proof_of_sort_caves_partial_solve_wit_1 : sort_caves_partial_solve_wit_1
   proof_of_sort_caves_partial_solve_wit_2 : sort_caves_partial_solve_wit_2
   proof_of_sort_caves_partial_solve_wit_3 : sort_caves_partial_solve_wit_3
@@ -3338,6 +3426,8 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_3 : solver_safety_wit_3
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
+  proof_of_solver_safety_wit_9 : solver_safety_wit_9
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_return_wit_1 : solver_return_wit_1
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2

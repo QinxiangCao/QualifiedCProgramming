@@ -13,6 +13,9 @@ Proof. Admitted.
 Lemma proof_of_arr_sum_safety_wit_3 : arr_sum_safety_wit_3.
 Proof. Admitted.
 
+Lemma proof_of_arr_sum_safety_wit_4 : arr_sum_safety_wit_4.
+Proof. Admitted.
+
 Lemma proof_of_arr_sum_partial_solve_wit_1 : arr_sum_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -20,6 +23,9 @@ Lemma proof_of_array_copy1_safety_wit_1 : array_copy1_safety_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_array_copy1_safety_wit_2 : array_copy1_safety_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_array_copy1_safety_wit_3 : array_copy1_safety_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_array_copy1_partial_solve_wit_1 : array_copy1_partial_solve_wit_1.
@@ -43,6 +49,12 @@ Proof. Admitted.
 Lemma proof_of_array_concat_safety_wit_5 : array_concat_safety_wit_5.
 Proof. Admitted.
 
+Lemma proof_of_array_concat_safety_wit_6 : array_concat_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_array_concat_safety_wit_7 : array_concat_safety_wit_7.
+Proof. Admitted.
+
 Lemma proof_of_array_concat_partial_solve_wit_1 : array_concat_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -59,6 +71,9 @@ Lemma proof_of_array_swap_safety_wit_1 : array_swap_safety_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_array_swap_safety_wit_2 : array_swap_safety_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_array_swap_safety_wit_3 : array_swap_safety_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_array_swap_partial_solve_wit_1 : array_swap_partial_solve_wit_1.
@@ -79,6 +94,9 @@ Proof. Admitted.
 Lemma proof_of_array_vector_sum_safety_wit_2 : array_vector_sum_safety_wit_2.
 Proof. Admitted.
 
+Lemma proof_of_array_vector_sum_safety_wit_3 : array_vector_sum_safety_wit_3.
+Proof. Admitted.
+
 Lemma proof_of_array_vector_sum_partial_solve_wit_1 : array_vector_sum_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -92,6 +110,9 @@ Lemma proof_of_pointwise_mul_safety_wit_1 : pointwise_mul_safety_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_pointwise_mul_safety_wit_2 : pointwise_mul_safety_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_pointwise_mul_safety_wit_3 : pointwise_mul_safety_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_pointwise_mul_partial_solve_wit_1 : pointwise_mul_partial_solve_wit_1.
@@ -118,6 +139,12 @@ Proof. Admitted.
 Lemma proof_of_array_max_safety_wit_5 : array_max_safety_wit_5.
 Proof. Admitted.
 
+Lemma proof_of_array_max_safety_wit_6 : array_max_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_array_max_safety_wit_7 : array_max_safety_wit_7.
+Proof. Admitted.
+
 Lemma proof_of_array_max_entail_wit_1 : array_max_entail_wit_1.
 Proof. Admitted.
 
@@ -131,6 +158,9 @@ Lemma proof_of_memset_safety_wit_1 : memset_safety_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_memset_safety_wit_2 : memset_safety_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_memset_safety_wit_3 : memset_safety_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_memset_partial_solve_wit_1 : memset_partial_solve_wit_1.
@@ -149,6 +179,9 @@ Lemma proof_of_array_to_list_safety_wit_4 : array_to_list_safety_wit_4.
 Proof. Admitted.
 
 Lemma proof_of_array_to_list_safety_wit_5 : array_to_list_safety_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_array_to_list_safety_wit_6 : array_to_list_safety_wit_6.
 Proof. Admitted.
 
 Lemma proof_of_array_to_list_partial_solve_wit_1 : array_to_list_partial_solve_wit_1.

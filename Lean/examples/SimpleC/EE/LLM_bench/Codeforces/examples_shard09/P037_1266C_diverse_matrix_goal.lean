@@ -189,6 +189,19 @@ noncomputable def solver_safety_wit_10 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (j <= c)) (PreH2 : (r = 1)) (PreH3 : (2 <= c)) (PreH4 : (c <= 500)) (PreH5 : (1 <= j)) (PreH6 : (j <= (c + 1))) (PreH7 : ((0 : Int) <= (j - 1))) (PreH8 : ((j - 1) <= c)) (PreH9 : (ConstructionPrefix r c rows (j - 1))) ,
+  (intArray.mixed_full m c ((@replace_Znth (Option Int)) ((j - 1)) (((@Option.some Int) ((j + 1)))) ((Znth (0 : Int) rows __default))))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "m" ) )) # Ptr |-> (m))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (j : Int) ,
+forall (__default : (List (Option Int))),
+forall (PreH1 : (j <= c)) (PreH2 : (r = 1)) (PreH3 : (2 <= c)) (PreH4 : (c <= 500)) (PreH5 : (1 <= j)) (PreH6 : (j <= (c + 1))) (PreH7 : ((0 : Int) <= (j - 1))) (PreH8 : ((j - 1) <= c)) (PreH9 : (ConstructionPrefix r c rows (j - 1))) ,
   ((( &( "r" ) )) # Int |-> (r))
   ** ((( &( "c" ) )) # Int |-> (c))
   ** ((( &( "m" ) )) # Ptr |-> (m))
@@ -198,7 +211,7 @@ forall (PreH1 : (j <= c)) (PreH2 : (r = 1)) (PreH3 : (2 <= c)) (PreH4 : (c <= 50
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (j <= c)) (PreH2 : (r = 1)) (PreH3 : (2 <= c)) (PreH4 : (c <= 500)) (PreH5 : (1 <= j)) (PreH6 : (j <= (c + 1))) (PreH7 : ((0 : Int) <= (j - 1))) (PreH8 : ((j - 1) <= c)) (PreH9 : (ConstructionPrefix r c rows (j - 1))) ,
@@ -211,7 +224,7 @@ forall (PreH1 : (j <= c)) (PreH2 : (r = 1)) (PreH3 : (2 <= c)) (PreH4 : (c <= 50
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (j <= c)) (PreH2 : (r = 1)) (PreH3 : (2 <= c)) (PreH4 : (c <= 500)) (PreH5 : (1 <= j)) (PreH6 : (j <= (c + 1))) (PreH7 : ((0 : Int) <= (j - 1))) (PreH8 : ((j - 1) <= c)) (PreH9 : (ConstructionPrefix r c rows (j - 1))) ,
@@ -224,7 +237,7 @@ forall (PreH1 : (j <= c)) (PreH2 : (r = 1)) (PreH3 : (2 <= c)) (PreH4 : (c <= 50
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (j <= c)) (PreH2 : (r = 1)) (PreH3 : (2 <= c)) (PreH4 : (c <= 500)) (PreH5 : (1 <= j)) (PreH6 : (j <= (c + 1))) (PreH7 : ((0 : Int) <= (j - 1))) (PreH8 : ((j - 1) <= c)) (PreH9 : (ConstructionPrefix r c rows (j - 1))) ,
@@ -237,7 +250,7 @@ forall (PreH1 : (j <= c)) (PreH2 : (r = 1)) (PreH3 : (2 <= c)) (PreH4 : (c <= 50
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (j > c)) (PreH2 : (r = 1)) (PreH3 : (2 <= c)) (PreH4 : (c <= 500)) (PreH5 : (1 <= j)) (PreH6 : (j <= (c + 1))) (PreH7 : ((0 : Int) <= (j - 1))) (PreH8 : ((j - 1) <= c)) (PreH9 : (ConstructionPrefix r c rows (j - 1))) ,
@@ -249,7 +262,7 @@ forall (PreH1 : (j > c)) (PreH2 : (r = 1)) (PreH3 : (2 <= c)) (PreH4 : (c <= 500
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) ,
 forall (PreH1 : (r ≠ 1)) (PreH2 : (ConstructionPrefix r c rows (0 : Int))) (PreH3 : (r ≠ 1)) (PreH4 : (1 <= r)) (PreH5 : (r <= 500)) (PreH6 : (1 <= c)) (PreH7 : (c <= 500)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -261,7 +274,7 @@ forall (PreH1 : (r ≠ 1)) (PreH2 : (ConstructionPrefix r c rows (0 : Int))) (Pr
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) ,
 forall (PreH1 : (i <= r)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= (r + 1))) (PreH8 : ((0 : Int) <= ((i - 1) * c))) (PreH9 : (((i - 1) * c) <= (r * c))) (PreH10 : ((r * c) <= 250000)) (PreH11 : (ConstructionPrefix r c rows ((i - 1) * c))) ,
   ((( &( "j" ) )) # Int |->_)
@@ -274,7 +287,7 @@ forall (PreH1 : (i <= r)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (PreH1 : (j > c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= r)) (PreH8 : (1 <= j)) (PreH9 : (j <= (c + 1))) (PreH10 : ((0 : Int) <= (((i - 1) * c) + (j - 1)))) (PreH11 : ((((i - 1) * c) + (j - 1)) <= (r * c))) (PreH12 : ((r * c) <= 250000)) (PreH13 : (1 <= ((c + i) * j))) (PreH14 : ((j <= c) -> (((c + i) * j) <= 500000))) (PreH15 : (ConstructionPrefix r c rows (((i - 1) * c) + (j - 1)))) ,
   ((( &( "r" ) )) # Int |-> (r))
@@ -286,7 +299,19 @@ forall (PreH1 : (j > c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
+forall (PreH1 : (j > c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= r)) (PreH8 : (1 <= j)) (PreH9 : (j <= (c + 1))) (PreH10 : ((0 : Int) <= (((i - 1) * c) + (j - 1)))) (PreH11 : ((((i - 1) * c) + (j - 1)) <= (r * c))) (PreH12 : ((r * c) <= 250000)) (PreH13 : (1 <= ((c + i) * j))) (PreH14 : ((j <= c) -> (((c + i) * j) <= 500000))) (PreH15 : (ConstructionPrefix r c rows (((i - 1) * c) + (j - 1)))) ,
+  ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "m" ) )) # Ptr |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray2.mixed_full m r c rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= r)) (PreH8 : (1 <= j)) (PreH9 : (j <= (c + 1))) (PreH10 : ((0 : Int) <= (((i - 1) * c) + (j - 1)))) (PreH11 : ((((i - 1) * c) + (j - 1)) <= (r * c))) (PreH12 : ((r * c) <= 250000)) (PreH13 : (1 <= ((c + i) * j))) (PreH14 : ((j <= c) -> (((c + i) * j) <= 500000))) (PreH15 : (ConstructionPrefix r c rows (((i - 1) * c) + (j - 1)))) ,
@@ -302,7 +327,23 @@ forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <=
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
+forall (__default : (List (Option Int))),
+forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= r)) (PreH8 : (1 <= j)) (PreH9 : (j <= (c + 1))) (PreH10 : ((0 : Int) <= (((i - 1) * c) + (j - 1)))) (PreH11 : ((((i - 1) * c) + (j - 1)) <= (r * c))) (PreH12 : ((r * c) <= 250000)) (PreH13 : (1 <= ((c + i) * j))) (PreH14 : ((j <= c) -> (((c + i) * j) <= 500000))) (PreH15 : (ConstructionPrefix r c rows (((i - 1) * c) + (j - 1)))) ,
+  (((m + ((((i - 1) * c) + (j - 1)) * sizeof(INT)))) # Int |-> (((c + i) * j)))
+  ** (intArray.mixed_missing_i (m + (((i - 1) * c) * sizeof(INT))) (j - 1) (0 : Int) c (Znth (i - 1) rows __default))
+  ** (intArray2.mixed_missing_i m (i - 1) (0 : Int) r c rows)
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "m" ) )) # Ptr |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= r)) (PreH8 : (1 <= j)) (PreH9 : (j <= (c + 1))) (PreH10 : ((0 : Int) <= (((i - 1) * c) + (j - 1)))) (PreH11 : ((((i - 1) * c) + (j - 1)) <= (r * c))) (PreH12 : ((r * c) <= 250000)) (PreH13 : (1 <= ((c + i) * j))) (PreH14 : ((j <= c) -> (((c + i) * j) <= 500000))) (PreH15 : (ConstructionPrefix r c rows (((i - 1) * c) + (j - 1)))) ,
   ((( &( "r" ) )) # Int |-> (r))
@@ -315,7 +356,7 @@ forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <=
   “ ((((i - 1) * c) + (j - 1)) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((i - 1) * c) + (j - 1))) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= r)) (PreH8 : (1 <= j)) (PreH9 : (j <= (c + 1))) (PreH10 : ((0 : Int) <= (((i - 1) * c) + (j - 1)))) (PreH11 : ((((i - 1) * c) + (j - 1)) <= (r * c))) (PreH12 : ((r * c) <= 250000)) (PreH13 : (1 <= ((c + i) * j))) (PreH14 : ((j <= c) -> (((c + i) * j) <= 500000))) (PreH15 : (ConstructionPrefix r c rows (((i - 1) * c) + (j - 1)))) ,
   ((( &( "r" ) )) # Int |-> (r))
@@ -328,7 +369,7 @@ forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <=
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= r)) (PreH8 : (1 <= j)) (PreH9 : (j <= (c + 1))) (PreH10 : ((0 : Int) <= (((i - 1) * c) + (j - 1)))) (PreH11 : ((((i - 1) * c) + (j - 1)) <= (r * c))) (PreH12 : ((r * c) <= 250000)) (PreH13 : (1 <= ((c + i) * j))) (PreH14 : ((j <= c) -> (((c + i) * j) <= 500000))) (PreH15 : (ConstructionPrefix r c rows (((i - 1) * c) + (j - 1)))) ,
   ((( &( "r" ) )) # Int |-> (r))
@@ -341,7 +382,7 @@ forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <=
   “ (((i - 1) * c) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i - 1) * c)) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= r)) (PreH8 : (1 <= j)) (PreH9 : (j <= (c + 1))) (PreH10 : ((0 : Int) <= (((i - 1) * c) + (j - 1)))) (PreH11 : ((((i - 1) * c) + (j - 1)) <= (r * c))) (PreH12 : ((r * c) <= 250000)) (PreH13 : (1 <= ((c + i) * j))) (PreH14 : ((j <= c) -> (((c + i) * j) <= 500000))) (PreH15 : (ConstructionPrefix r c rows (((i - 1) * c) + (j - 1)))) ,
   ((( &( "r" ) )) # Int |-> (r))
@@ -354,7 +395,7 @@ forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <=
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= r)) (PreH8 : (1 <= j)) (PreH9 : (j <= (c + 1))) (PreH10 : ((0 : Int) <= (((i - 1) * c) + (j - 1)))) (PreH11 : ((((i - 1) * c) + (j - 1)) <= (r * c))) (PreH12 : ((r * c) <= 250000)) (PreH13 : (1 <= ((c + i) * j))) (PreH14 : ((j <= c) -> (((c + i) * j) <= 500000))) (PreH15 : (ConstructionPrefix r c rows (((i - 1) * c) + (j - 1)))) ,
   ((( &( "r" ) )) # Int |-> (r))
@@ -367,7 +408,7 @@ forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= r)) (PreH8 : (1 <= j)) (PreH9 : (j <= (c + 1))) (PreH10 : ((0 : Int) <= (((i - 1) * c) + (j - 1)))) (PreH11 : ((((i - 1) * c) + (j - 1)) <= (r * c))) (PreH12 : ((r * c) <= 250000)) (PreH13 : (1 <= ((c + i) * j))) (PreH14 : ((j <= c) -> (((c + i) * j) <= 500000))) (PreH15 : (ConstructionPrefix r c rows (((i - 1) * c) + (j - 1)))) ,
   ((( &( "r" ) )) # Int |-> (r))
@@ -380,7 +421,7 @@ forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= r)) (PreH8 : (1 <= j)) (PreH9 : (j <= (c + 1))) (PreH10 : ((0 : Int) <= (((i - 1) * c) + (j - 1)))) (PreH11 : ((((i - 1) * c) + (j - 1)) <= (r * c))) (PreH12 : ((r * c) <= 250000)) (PreH13 : (1 <= ((c + i) * j))) (PreH14 : ((j <= c) -> (((c + i) * j) <= 500000))) (PreH15 : (ConstructionPrefix r c rows (((i - 1) * c) + (j - 1)))) ,
   ((( &( "r" ) )) # Int |-> (r))
@@ -393,7 +434,7 @@ forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <=
   “ (((c + i) * j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((c + i) * j)) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_29 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= r)) (PreH8 : (1 <= j)) (PreH9 : (j <= (c + 1))) (PreH10 : ((0 : Int) <= (((i - 1) * c) + (j - 1)))) (PreH11 : ((((i - 1) * c) + (j - 1)) <= (r * c))) (PreH12 : ((r * c) <= 250000)) (PreH13 : (1 <= ((c + i) * j))) (PreH14 : ((j <= c) -> (((c + i) * j) <= 500000))) (PreH15 : (ConstructionPrefix r c rows (((i - 1) * c) + (j - 1)))) ,
   ((( &( "r" ) )) # Int |-> (r))
@@ -406,7 +447,7 @@ forall (PreH1 : (j <= c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <=
   “ ((c + i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c + i)) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_30 : Prop :=
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) ,
 forall (PreH1 : (i > r)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= (r + 1))) (PreH8 : ((0 : Int) <= ((i - 1) * c))) (PreH9 : (((i - 1) * c) <= (r * c))) (PreH10 : ((r * c) <= 250000)) (PreH11 : (ConstructionPrefix r c rows ((i - 1) * c))) ,
   ((( &( "r" ) )) # Int |-> (r))
@@ -845,6 +886,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_25 : solver_safety_wit_25
   proof_of_solver_safety_wit_26 : solver_safety_wit_26
   proof_of_solver_safety_wit_27 : solver_safety_wit_27
+  proof_of_solver_safety_wit_28 : solver_safety_wit_28
+  proof_of_solver_safety_wit_29 : solver_safety_wit_29
+  proof_of_solver_safety_wit_30 : solver_safety_wit_30
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2

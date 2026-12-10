@@ -1,0 +1,204 @@
+theory Interface_Smoke
+  imports Unifysl.Interface
+begin
+
+text \<open>
+  Source-order name audit for every field of Rocq LogicTheoremSig.  This test
+  imports the formal Interface directly and does not rely on Facade aliases.
+\<close>
+
+context LogicTheoremSig
+begin
+
+lemma interface_notation_gate:
+  "x \<star>\<^sub>p emp --||-- x"
+  by (rule logic_equiv_sepcon_emp)
+
+lemma interface_tree_pos_constructor_gate:
+  fixes x :: "'m Model_L"
+  shows "(TheoryOfCancel.sepcon_pos
+      (TheoryOfCancel.var_pos x None)
+      (TheoryOfCancel.var_pos x None) :: 'm tree_pos)
+    \<noteq> TheoryOfCancel.var_pos x None"
+  by simp
+
+thm derivable1s_coq_prop_r
+thm derivable1s_coq_prop_l
+thm derivable1_iter_sepcon_l
+thm derivable1_iter_sepcon_r
+thm derivable1s_allp_r
+thm derivable1s_allp_l
+thm derivable1s_exp_r
+thm derivable1s_exp_l
+thm "__derivable1_provable"
+thm logic_equiv_sepcon_emp
+thm logic_equiv_andp_truep
+thm logic_equiv_truep_andp
+thm logic_equiv_sepcon_comm
+thm logic_equiv_sepcon_assoc
+thm logic_equiv_orp_congr
+thm logic_equiv_orp_comm
+thm logic_equiv_orp_assoc
+thm logic_equiv_andp_congr
+thm logic_equiv_andp_comm
+thm logic_equiv_andp_assoc
+thm logic_equiv_refl
+thm logic_equiv_symm
+thm logic_equiv_trans
+thm derivable1_orp_sepcon_l
+thm derivable1_sepcon_emp_l
+thm derivable1_sepcon_emp_r
+thm derivable1s_wand_sepcon_adjoint
+thm derivable1_sepcon_comm
+thm derivable1_sepcon_assoc1
+thm derivable1_sepcon_mono
+thm derivable1_iffp_intros
+thm derivable1_iffp_elim1
+thm derivable1_iffp_elim2
+thm derivable1_truep_intros
+thm derivable1_orp_intros1
+thm derivable1_orp_intros2
+thm derivable1_orp_elim
+thm derivable1s_truep_intros
+thm derivable1_andp_elim1
+thm derivable1_andp_elim2
+thm derivable1s_impp_andp_adjoint
+thm derivable1s_modus_ponens
+thm derivable1s_impp_intros
+thm derivable1_impp_refl
+thm derivable1_axiom1
+thm derivable1_axiom2
+thm derivable1_refl
+thm derivable1_trans
+thm provable_iter_sepcon_derives
+thm provable_derives_iter_sepcon
+thm provable_sepcon_comm_impp
+thm provable_sepcon_assoc1
+thm provable_sepcon_mono
+thm provables_coq_prop_intros
+thm provables_coq_prop_elim
+thm provable_iffp_intros
+thm provable_iffp_elim1
+thm provable_iffp_elim2
+thm provable_orp_intros1
+thm provable_orp_intros2
+thm provable_orp_elim
+thm provable_andp_intros
+thm provable_andp_elim1
+thm provable_andp_elim2
+thm provables_modus_ponens
+thm provable_axiom1
+thm provable_axiom2
+thm MinimumAxiomatization.provable_impp_refl
+thm MinimumAxiomatization.provable_impp_refl'
+thm MinimumAxiomatization.provable_impp_arg_switch
+thm MinimumAxiomatization.provable_impp_trans
+thm MinimumAxiomatization.provable_multi_imp_shrink
+thm MinimumAxiomatization.provable_multi_imp_arg_switch1
+thm MinimumAxiomatization.provable_multi_imp_arg_switch2
+thm MinimumAxiomatization.provable_add_multi_imp_left_head
+thm MinimumAxiomatization.provable_add_multi_imp_left_tail
+thm MinimumAxiomatization.provable_multi_imp_modus_ponens
+thm MinimumAxiomatization.provable_multi_imp_weaken
+thm provable_impp_refl_instance
+thm provable_proper_impp
+thm provables_impp_proper_impp
+thm provable_andp_comm
+thm provable_andp_assoc
+thm provable_orp_comm
+thm provable_orp_dup
+thm provable_impp_curry
+thm provable_impp_uncurry
+thm MinimumAxiomatization.provables_impp_trans
+thm provables_andp_proper_impp
+thm provables_orp_proper_impp
+thm provable_iffp_equiv
+thm provable_proper_iffp
+
+lemma provable_proper_iffp_contract:
+  "Proper (respectful (\<lambda>x y. provable (iffp x y)) (\<lambda>p q. p \<longleftrightarrow> q)) provable"
+  by (rule provable_proper_iffp)
+thm provables_impp_proper_iffp
+thm provables_andp_proper_iffp
+thm provables_orp_proper_iffp
+thm provables_iffp_proper_iffp
+thm provables_coq_prop_andp_derives
+thm provables_andp_coq_prop_derives
+thm provables_impp_coq_prop
+thm provable_coq_prop_or
+thm logic_equiv_sepcon_orp_distr
+thm logic_equiv_orp_sepcon_distr
+thm provables_sepcon_impp_unfold
+thm provables_sepcon_sepcon_unfold
+thm provables_sepcon_assoc
+thm provables_sepcon_proper_impp
+thm provables_sepcon_proper_iffp
+thm logic_equiv_sepcon_proper
+thm logic_equiv_refl_instance
+thm logic_equiv_symm_instance
+thm logic_equiv_trans_instance
+thm provable_sepcon_emp_logic_equiv
+thm derivable1_exp_andp_l
+thm derivable1_andp_exp_l
+thm derivable1_exp_sepcon_l
+thm derivable1_sepcon_exp_l
+thm derivable1_iter_sepcon_flatten
+thm derivable1_sepcon_coq_prop_andp_l
+thm derivable1_sepcon_coq_prop_andp_r
+thm derivable1_sepcon_andp_coq_prop_l
+thm derivable1_sepcon_andp_coq_prop_r
+thm derivable1_coq_prop_andp_sepcon_l
+thm derivable1_coq_prop_andp_sepcon_r
+thm derivable1_andp_coq_prop_sepcon_l
+thm derivable1_andp_coq_prop_sepcon_r
+thm derivable1_iter_sepcon_coq_prop_andp_l
+thm derivable1_proper_derivable1
+thm logic_equiv_proper_logic_equiv
+thm logic_equiv_proper_derivable1
+thm derivable1s_andp_proper
+thm derivable1s_orp_proper
+thm derivable1s_sepcon_proper
+thm logic_equiv_wand_proper
+thm derivable1s_wand_proper
+thm logic_equiv_coq_prop_or
+thm logic_equiv_coq_prop_and
+thm derivable1s_coq_prop_andp_l
+thm derivable1s_coq_prop_andp_r
+thm logic_equiv_coq_prop_andp2
+thm derivables_coq_prop_imply
+thm derivables_false_coq_prop
+thm derivable1_sepcon_orp_l
+thm derivable1_orp_sepcon_r
+thm derivable1_sepcon_orp_r
+thm logic_equiv_orp_sepcon
+thm logic_equiv_sepcon_orp
+thm logic_equiv_andp_swap
+thm derivable1s_andp_mono
+thm logic_equiv_sepcon_swap
+thm logic_equiv_coq_prop_andp1
+thm derivable1s_emp_l_unfold
+thm derivable1s_emp_sepcon_unfold
+thm logic_equiv_sepcon_coq_prop_andp
+thm logic_equiv_coq_prop_andp_sepcon
+thm logic_equiv_coq_prop_andp_sepcon_truep
+thm derivable1s_ex_l_unfold
+thm derivable1_exp_allp_swap
+thm derivable1_allp_allp_swap
+thm logic_equiv_exp_andp
+thm logic_equiv_exp_sepcon
+thm logic_equiv_wand
+thm derivable1_wand_elim1
+thm derivable1_wand_elim2
+thm logic_equiv_orp_proper
+thm logic_equiv_andp_proper
+thm provable_iffp_rewrite
+thm derivable1s_impp_proper
+thm Derivable_impp_rewrite
+thm derivable1_refl_instance
+thm derivable1_trans_instance
+thm derivable1_sepcon_iter_sepcon1
+thm derivable1_sepcon_iter_sepcon2
+
+end
+
+end

@@ -475,6 +475,9 @@ Proof. Admitted.
 Lemma proof_of_cell_colour_safety_wit_6 : cell_colour_safety_wit_6.
 Proof. Admitted.
 
+Lemma proof_of_cell_colour_safety_wit_7 : cell_colour_safety_wit_7.
+Proof. Admitted.
+
 Lemma proof_of_cell_colour_partial_solve_wit_1 : cell_colour_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -640,6 +643,36 @@ Proof. Admitted.
 Lemma proof_of_can_place_safety_wit_54 : can_place_safety_wit_54.
 Proof. Admitted.
 
+Lemma proof_of_can_place_safety_wit_55 : can_place_safety_wit_55.
+Proof. Admitted.
+
+Lemma proof_of_can_place_safety_wit_56 : can_place_safety_wit_56.
+Proof. Admitted.
+
+Lemma proof_of_can_place_safety_wit_57 : can_place_safety_wit_57.
+Proof. Admitted.
+
+Lemma proof_of_can_place_safety_wit_58 : can_place_safety_wit_58.
+Proof. Admitted.
+
+Lemma proof_of_can_place_safety_wit_59 : can_place_safety_wit_59.
+Proof. Admitted.
+
+Lemma proof_of_can_place_safety_wit_60 : can_place_safety_wit_60.
+Proof. Admitted.
+
+Lemma proof_of_can_place_safety_wit_61 : can_place_safety_wit_61.
+Proof. Admitted.
+
+Lemma proof_of_can_place_safety_wit_62 : can_place_safety_wit_62.
+Proof. Admitted.
+
+Lemma proof_of_can_place_safety_wit_63 : can_place_safety_wit_63.
+Proof. Admitted.
+
+Lemma proof_of_can_place_safety_wit_64 : can_place_safety_wit_64.
+Proof. Admitted.
+
 Lemma proof_of_can_place_partial_solve_wit_1 : can_place_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -712,16 +745,16 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_17 : solver_safety_wit_17.
 Proof. Admitted.
 
+Lemma proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Proof. Admitted.
+
 Lemma proof_of_solver_safety_wit_19 : solver_safety_wit_19.
 Proof. Admitted.
 
-Lemma proof_of_solver_safety_wit_20_colour_found : solver_safety_wit_20_colour_found.
+Lemma proof_of_solver_safety_wit_21 : solver_safety_wit_21.
 Proof. Admitted.
 
-Lemma proof_of_solver_safety_wit_21_colour_found : solver_safety_wit_21_colour_found.
-Proof. Admitted.
-
-Lemma proof_of_solver_safety_wit_22_colour_found : solver_safety_wit_22_colour_found.
+Lemma proof_of_solver_safety_wit_22 : solver_safety_wit_22.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_23_colour_found : solver_safety_wit_23_colour_found.
@@ -757,13 +790,40 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_33_colour_found : solver_safety_wit_33_colour_found.
 Proof. Admitted.
 
-Lemma proof_of_solver_safety_wit_34 : solver_safety_wit_34.
+Lemma proof_of_solver_safety_wit_34_colour_found : solver_safety_wit_34_colour_found.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_35_colour_found : solver_safety_wit_35_colour_found.
 Proof. Admitted.
 
-Lemma proof_of_solver_safety_wit_36 : solver_safety_wit_36.
+Lemma proof_of_solver_safety_wit_36_colour_found : solver_safety_wit_36_colour_found.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_37_colour_found : solver_safety_wit_37_colour_found.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_38_colour_found : solver_safety_wit_38_colour_found.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_39_colour_found : solver_safety_wit_39_colour_found.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_40 : solver_safety_wit_40.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_41 : solver_safety_wit_41.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_42_colour_found : solver_safety_wit_42_colour_found.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_43_colour_found : solver_safety_wit_43_colour_found.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_44 : solver_safety_wit_44.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_45 : solver_safety_wit_45.
 Proof. Admitted.
 
 Lemma proof_of_solver_entail_wit_9_1 : solver_entail_wit_9_1.

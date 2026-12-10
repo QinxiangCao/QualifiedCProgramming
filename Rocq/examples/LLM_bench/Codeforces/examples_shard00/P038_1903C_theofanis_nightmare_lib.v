@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -36,7 +35,7 @@ Definition SuffixContributionSum (a : list Z) (lo value : Z) : Prop :=
   value = fold_right Z.add 0
     (map (SuffixContribution a) (Zrange lo (Zlength a))).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma suffix_sum_at_length__suffix_initialization :
   forall a, SuffixSum a (Zlength a) = 0.
 Proof.

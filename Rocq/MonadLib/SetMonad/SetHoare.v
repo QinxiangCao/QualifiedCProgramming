@@ -1,7 +1,7 @@
 Require Import SetsClass.SetsClass.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Lists.List.
+From Stdlib Require Import Psatz.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import List.
 From FP Require Import SetsFixedpoints.
 Import SetsNotation.
 Local Open Scope sets.

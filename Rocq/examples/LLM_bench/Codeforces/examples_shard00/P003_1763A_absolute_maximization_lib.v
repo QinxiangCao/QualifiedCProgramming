@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Relations.Relation_Operators.
+From Stdlib Require Import ZArith List Relation_Operators.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -53,8 +51,7 @@ Definition BitwiseScanState
       forall j, 0 <= j < Z.max 1 i ->
         Z.testbit (Znth j a 0) b = true)).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import Lia Classical_Prop.
 Lemma bitwise_scan_state_zero__scan_core :
   forall a,
     1 <= Zlength a ->

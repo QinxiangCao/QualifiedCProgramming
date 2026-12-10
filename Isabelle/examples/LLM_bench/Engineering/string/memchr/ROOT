@@ -1,0 +1,4 @@
+session QCP_memchr = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "Strategy_string" "SimpleC_SL" "ListLib"
+  theories memchr_goal memchr_proof_auto memchr_proof_manual memchr_goal_check

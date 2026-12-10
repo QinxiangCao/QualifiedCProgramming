@@ -76,7 +76,7 @@ theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   all_goals rw[her]
   all_goals omega
 
-private noncomputable def canonical_solver_safety_wit_25 : Prop :=
+private noncomputable def canonical_solver_safety_wit_32 : Prop :=
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe)) (PreH18 : (LayerOptimalityCertificate n ps es maxe)) (PreH19 : (LayerSumPrefix n ps es maxe k total)) (PreH20 : (LayerProductPrefix n ps es k i prod_2)) ,
@@ -114,9 +114,9 @@ forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) >= k)) (PreH2 : (i < m)) (P
   “ ((-9223372036854775808) <= (prod_2 * (Znth (i - (0 : Int)) ps (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_goal.solver_safety_wit_25 := by
-  change canonical_solver_safety_wit_25
-  unfold canonical_solver_safety_wit_25
+theorem proof_of_solver_safety_wit_32 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_goal.solver_safety_wit_32 := by
+  change canonical_solver_safety_wit_32
+  unfold canonical_solver_safety_wit_32
   right
   intro n ps es n_2 m maxe k i total prod_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
@@ -131,7 +131,7 @@ theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples
   all_goals try simp only[Int.sub_zero]
   all_goals omega
 
-private noncomputable def canonical_solver_safety_wit_26 : Prop :=
+private noncomputable def canonical_solver_safety_wit_33 : Prop :=
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe)) (PreH17 : (LayerOptimalityCertificate n ps es maxe)) (PreH18 : (LayerSumPrefix n ps es maxe k total)) (PreH19 : (LayerProductPrefix n ps es k i prod_2)) ,
@@ -167,9 +167,9 @@ forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 
   “ ((-9223372036854775808) <= (total + prod_2)) ”
 )
 
-theorem proof_of_solver_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_goal.solver_safety_wit_26 := by
-  change canonical_solver_safety_wit_26
-  unfold canonical_solver_safety_wit_26
+theorem proof_of_solver_safety_wit_33 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_goal.solver_safety_wit_33 := by
+  change canonical_solver_safety_wit_33
+  unfold canonical_solver_safety_wit_33
   right
   intro n ps es n_2 m maxe k i total prod_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19

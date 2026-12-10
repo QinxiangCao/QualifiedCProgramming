@@ -14,6 +14,9 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P011_460A_
   proof_of_solver_safety_wit_5 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P011_460A_vasya_and_socks_proof_auto.proof_of_solver_safety_wit_5
   proof_of_solver_safety_wit_6 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P011_460A_vasya_and_socks_proof_auto.proof_of_solver_safety_wit_6
   proof_of_solver_safety_wit_7 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P011_460A_vasya_and_socks_proof_auto.proof_of_solver_safety_wit_7
+  proof_of_solver_safety_wit_8 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P011_460A_vasya_and_socks_proof_auto.proof_of_solver_safety_wit_8
+  proof_of_solver_safety_wit_9 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P011_460A_vasya_and_socks_proof_auto.proof_of_solver_safety_wit_9
+  proof_of_solver_safety_wit_10 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P011_460A_vasya_and_socks_proof_auto.proof_of_solver_safety_wit_10
   proof_of_solver_entail_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P011_460A_vasya_and_socks_proof_manual.proof_of_solver_entail_wit_1
   proof_of_solver_entail_wit_2_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P011_460A_vasya_and_socks_proof_manual.proof_of_solver_entail_wit_2_1
   proof_of_solver_entail_wit_2_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P011_460A_vasya_and_socks_proof_manual.proof_of_solver_entail_wit_2_2

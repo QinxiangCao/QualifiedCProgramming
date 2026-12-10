@@ -1,0 +1,436 @@
+{
+  "interface_version": 2,
+  "symbols": [
+    {
+      "source": "Z.quot",
+      "target": "Coqlib.zquot",
+      "kind": "constant",
+      "type": "int => int => int",
+      "roles": [
+        "dividend",
+        "divisor"
+      ],
+      "context": "global",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude",
+      "condition": "Rocq integer truncation toward zero, including divisor zero"
+    },
+    {
+      "source": "Z.rem",
+      "target": "Coqlib.zrem",
+      "kind": "constant",
+      "type": "int => int => int",
+      "roles": [
+        "dividend",
+        "divisor"
+      ],
+      "context": "global",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude",
+      "condition": "Rocq remainder"
+    },
+    {
+      "source": "Z.pow",
+      "target": "Coqlib.zpow",
+      "kind": "constant",
+      "type": "int => int => int",
+      "roles": [
+        "base",
+        "integer exponent"
+      ],
+      "context": "global",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude",
+      "condition": "integer exponent, not HOL natural exponent"
+    },
+    {
+      "source": "Z.shiftl",
+      "target": "Printer_Integer.qcp_shiftl",
+      "kind": "constant",
+      "type": "int => int => int",
+      "roles": [
+        "value",
+        "signed count"
+      ],
+      "context": "global",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude",
+      "condition": "negative count reverses direction"
+    },
+    {
+      "source": "Z.shiftr",
+      "target": "Printer_Integer.qcp_shiftr",
+      "kind": "constant",
+      "type": "int => int => int",
+      "roles": [
+        "value",
+        "signed count"
+      ],
+      "context": "global",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude",
+      "condition": "arithmetic right shift, negative count reverses direction"
+    },
+    {
+      "source": "Znth",
+      "target": "Positional.Znth",
+      "kind": "constant",
+      "type": "int => 'a list => 'a => 'a",
+      "roles": [
+        "index",
+        "list",
+        "explicit default"
+      ],
+      "context": "global",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude",
+      "condition": "preserve the source default"
+    },
+    {
+      "source": "Zlength",
+      "target": "Positional.Zlength",
+      "kind": "constant",
+      "type": "'a list => int",
+      "roles": [
+        "list"
+      ],
+      "context": "global",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude",
+      "condition": "integer-valued length"
+    },
+    {
+      "source": "Permutation",
+      "target": "lambda xs ys. mset xs = mset ys",
+      "kind": "relation expression",
+      "type": "'a list => 'a list => bool",
+      "roles": [
+        "left list",
+        "right list"
+      ],
+      "context": "global",
+      "import": "InsertionSort.insertion_sort_lib",
+      "condition": "existing AUXLib permutation representation"
+    },
+    {
+      "source": "IntArray.full",
+      "target": "ArrayLib_Operations_Internal.full",
+      "kind": "interpreted constant",
+      "type": "addr => int => int list => 'm Model_L",
+      "roles": [
+        "address",
+        "length",
+        "values"
+      ],
+      "context": "QCP_Operations.IntArray",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude",
+      "condition": "selected Arch/Endian/store tuple; array validity remains in its definition"
+    },
+    {
+      "source": "data_at INT",
+      "target": "DerivedPred_Operations.store_int",
+      "kind": "interpreted constant",
+      "type": "addr => int => 'm Model_L",
+      "roles": [
+        "address",
+        "value"
+      ],
+      "context": "QCP_Operations",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude",
+      "condition": "source byte and integer validity conditions"
+    },
+    {
+      "source": "address of variable",
+      "target": "eval_addr_expr (RE_addr_of (LE_var name))",
+      "kind": "operation application",
+      "type": "addr",
+      "roles": [
+        "variable name"
+      ],
+      "context": "QCP_Operations",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude",
+      "condition": "explicit caller-selected address evaluator; no default ABI"
+    },
+    {
+      "source": "StringLength",
+      "target": "StringLib.StringLibSig.StringLength",
+      "kind": "constant",
+      "type": "char list \\<Rightarrow> int",
+      "roles": [
+        "string"
+      ],
+      "context": "global",
+      "condition": "source mathematical operation",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "StringToList",
+      "target": "StringLib.StringLibSig.StringToList",
+      "kind": "constant",
+      "type": "char list \\<Rightarrow> int \\<Rightarrow> int list",
+      "roles": [
+        "string",
+        "integer length"
+      ],
+      "context": "global",
+      "condition": "source mathematical operation",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "ListToString",
+      "target": "StringLib.StringLibSig.ListToString",
+      "kind": "constant",
+      "type": "int list \\<Rightarrow> char list",
+      "roles": [
+        "integer bytes"
+      ],
+      "context": "global",
+      "condition": "source mathematical operation",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "store_string",
+      "target": "StringLib.StringLib_Operations_Internal.store_string",
+      "kind": "interpreted constant",
+      "type": "int \\<Rightarrow> int list \\<Rightarrow> 'm set",
+      "roles": [
+        "address",
+        "integer bytes"
+      ],
+      "context": "QCP_Operations",
+      "condition": "integer-byte validity retained; independent of GlobalStrings laws",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "store_stringLit",
+      "target": "StringLib.StringLib_Operations_Internal.store_stringLit",
+      "kind": "interpreted constant",
+      "type": "int \\<Rightarrow> char list \\<Rightarrow> 'm set",
+      "roles": [
+        "address",
+        "literal bytes"
+      ],
+      "context": "QCP_Operations",
+      "condition": "valid_stringLit retained; independent of GlobalStrings laws",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "fp32",
+      "target": "FloatLib.fp32_of_real",
+      "kind": "constant",
+      "type": "real \\<Rightarrow> (8, 23) IEEE.float",
+      "roles": [
+        "real value"
+      ],
+      "context": "global",
+      "condition": "source-normalized IEEE formula; no raw payload or negative-zero preservation claim",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "fp64",
+      "target": "FloatLib.fp64_of_real",
+      "kind": "constant",
+      "type": "real \\<Rightarrow> (11, 52) IEEE.float",
+      "roles": [
+        "real value"
+      ],
+      "context": "global",
+      "condition": "source-normalized IEEE formula; no raw payload or negative-zero preservation claim",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "fp128",
+      "target": "FloatLib.fp128_of_real",
+      "kind": "constant",
+      "type": "real \\<Rightarrow> (15, 112) IEEE.float",
+      "roles": [
+        "real value"
+      ],
+      "context": "global",
+      "condition": "source-normalized IEEE formula; no raw payload or negative-zero preservation claim",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "fp32_add",
+      "target": "FloatLib.fp32_add",
+      "kind": "constant",
+      "type": "(8, 23) IEEE.float \\<Rightarrow> (8, 23) IEEE.float \\<Rightarrow> (8, 23) IEEE.float",
+      "roles": [
+        "left float",
+        "right float"
+      ],
+      "context": "global",
+      "condition": "source-normalized IEEE formula; no raw payload or negative-zero preservation claim",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "fp64_add",
+      "target": "FloatLib.fp64_add",
+      "kind": "constant",
+      "type": "(11, 52) IEEE.float \\<Rightarrow> (11, 52) IEEE.float \\<Rightarrow> (11, 52) IEEE.float",
+      "roles": [
+        "left float",
+        "right float"
+      ],
+      "context": "global",
+      "condition": "source-normalized IEEE formula; no raw payload or negative-zero preservation claim",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "fp128_add",
+      "target": "FloatLib.fp128_add",
+      "kind": "constant",
+      "type": "(15, 112) IEEE.float \\<Rightarrow> (15, 112) IEEE.float \\<Rightarrow> (15, 112) IEEE.float",
+      "roles": [
+        "left float",
+        "right float"
+      ],
+      "context": "global",
+      "condition": "source-normalized IEEE formula; no raw payload or negative-zero preservation claim",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "data_at FLOAT",
+      "target": "CommonAssertion.DerivedPred_Operations.store_float",
+      "kind": "interpreted constant",
+      "type": "int \\<Rightarrow> (8, 23) IEEE.float \\<Rightarrow> 'm set",
+      "roles": [
+        "address",
+        "fp32 value"
+      ],
+      "context": "QCP_Operations",
+      "condition": "selected Arch/Endian/store tuple; correctly typed float values",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "data_at DOUBLE",
+      "target": "CommonAssertion.DerivedPred_Operations.store_double",
+      "kind": "interpreted constant",
+      "type": "int \\<Rightarrow> (11, 52) IEEE.float \\<Rightarrow> 'm set",
+      "roles": [
+        "address",
+        "fp64 value"
+      ],
+      "context": "QCP_Operations",
+      "condition": "selected Arch/Endian/store tuple; correctly typed float values",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "data_at LONG_DOUBLE",
+      "target": "CommonAssertion.DerivedPred_Operations.store_long_double",
+      "kind": "interpreted constant",
+      "type": "int \\<Rightarrow> (15, 112) IEEE.float \\<Rightarrow> 'm set",
+      "roles": [
+        "address",
+        "fp128 value"
+      ],
+      "context": "QCP_Operations",
+      "condition": "selected Arch/Endian/store tuple; correctly typed float values",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "FloatArray.full",
+      "target": "ArrayLibCore.ArrayLib_Operations_Internal.full",
+      "kind": "interpreted constant",
+      "type": "int \\<Rightarrow> int \\<Rightarrow> (8, 23) IEEE.float list \\<Rightarrow> 'm set",
+      "roles": [
+        "address",
+        "integer length",
+        "fp32 values"
+      ],
+      "context": "QCP_Operations",
+      "condition": "selected Arch/Endian/store tuple; correctly typed float values",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "DoubleArray.full",
+      "target": "ArrayLibCore.ArrayLib_Operations_Internal.full",
+      "kind": "interpreted constant",
+      "type": "int \\<Rightarrow> int \\<Rightarrow> (11, 52) IEEE.float list \\<Rightarrow> 'm set",
+      "roles": [
+        "address",
+        "integer length",
+        "fp64 values"
+      ],
+      "context": "QCP_Operations",
+      "condition": "selected Arch/Endian/store tuple; correctly typed float values",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "LongDoubleArray.full",
+      "target": "ArrayLibCore.ArrayLib_Operations_Internal.full",
+      "kind": "interpreted constant",
+      "type": "int \\<Rightarrow> int \\<Rightarrow> (15, 112) IEEE.float list \\<Rightarrow> 'm set",
+      "roles": [
+        "address",
+        "integer length",
+        "fp128 values"
+      ],
+      "context": "QCP_Operations",
+      "condition": "selected Arch/Endian/store tuple; correctly typed float values",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    },
+    {
+      "source": "sizeof",
+      "target": "CNotation.c_layout_operations.sizeof_front_end_type",
+      "kind": "interpreted constant",
+      "type": "front_end_type \\<Rightarrow> int",
+      "roles": [
+        "C type tag"
+      ],
+      "context": "QCP_Operations",
+      "condition": "explicit architecture/layout tuple; no concrete ABI selected",
+      "kernel_evidence": "acceptance/completion/kernel/SimpleC_Printer_Interface_Tests.Printer_Symbol_Inventory/printer_symbols.tsv",
+      "import": "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+    }
+  ],
+  "function_specifications": {
+    "model": "FunAssertion.SL.model",
+    "signature": "FunAssertion.SL.FuncSig",
+    "function": "FunAssertion.SL.FunSem",
+    "predicate": "FunAssertion.SL.func_ptr_spec",
+    "hoare": "FunAssertion.SL.HoareFun",
+    "parameters": "integer lists with exact signature arity",
+    "results": "FunAssertion.SL.RetType.VoidResult or FunAssertion.SL.RetType.IntResult",
+    "condition": "signature-indexed normalized functions; shared function environment; all-frame Hoare semantics"
+  },
+  "external_registration": {
+    "format": "symbol<TAB>source identity<TAB>target full name<TAB>normalized type<TAB>argument roles<TAB>representation condition",
+    "type_constructor_format": "type<TAB>source identity<TAB>target HOL type constructor",
+    "imports": "import<TAB>session-qualified theory name",
+    "session_dependencies": "session<TAB>session name",
+    "validation": "Native generation rejects unknown symbols. HOL target types are checked by goal compilation; semantic correspondence requires case-specific evidence.",
+    "source_dependencies": "dependency<TAB>path relative to configuration",
+    "optional_pool": "feature<TAB>GlobalStrings"
+  },
+  "representation_guards": [
+    {
+      "role": "typed value legality",
+      "target": "CommonAssertion.qcp_front_end_value_wf",
+      "type": "front_end_type \\<Rightarrow> front_end_type_value \\<Rightarrow> bool",
+      "classification": "representation predicate emitted at the source quantifier scope for C-indexed values"
+    },
+    {
+      "role": "vector legality",
+      "target": "EqDec.vector_wf",
+      "type": "nat \\<Rightarrow> 'a list \\<Rightarrow> bool",
+      "classification": "support predicate, not a source declaration or automatic printer coercion"
+    },
+    {
+      "role": "Fin legality",
+      "target": "EqDec.fin_wf",
+      "type": "nat \\<Rightarrow> nat \\<Rightarrow> bool",
+      "classification": "support predicate, not a source declaration or automatic printer coercion"
+    }
+  ]
+}

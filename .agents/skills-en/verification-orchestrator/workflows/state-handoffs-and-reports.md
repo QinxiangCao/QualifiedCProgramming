@@ -2,8 +2,8 @@
 
 ## One set of task facts
 
-`reports/<run>/controller_state.json` uses **schema 4**. Fixed inputs include roots, `target_files`,
-library policy, and problem/specification constraints; `attempts` holds task facts. `current` contains
+`reports/<run>/controller_state.json` uses **schema 5**. Fixed inputs include the backend, task kind,
+roots, `target_files`, library policy, and problem/specification constraints; `attempts` holds task facts. `current` contains
 only three current-task pointers: `annotation`, `vc-checking`, and `vc-proving`. Group-owner task
 records live in the corresponding proving attempt's `groups`.
 
@@ -25,8 +25,7 @@ responses and are not persisted. There is no second `rounds`, `accepted_rounds`,
 batch handling derives directly from current groups' terminal states.
 
 Main submits business state sequentially. Group tool checks do not change that state for timing.
-Never hand-edit state to fabricate acceptance. Schema 3 and older runs are not migrated: recover with
-the code that created them, or initialize a new run from current formal files.
+Never hand-edit state to fabricate acceptance. Initialize runs through the current CLI.
 
 ## Paths and files
 

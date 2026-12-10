@@ -116,6 +116,17 @@ forall (PreH1 : (s_2 < t)) (PreH2 : (2 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (1
   “ ((starts + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (starts + 1)) ”
 
+noncomputable def solver_safety_wit_4 : Prop :=
+  forall (t : Int) (s : Int) (q : Int) (s_2 : Int) (starts : Int) ,
+forall (PreH1 : (s_2 < t)) (PreH2 : (2 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (1 <= s)) (PreH5 : (s < t)) (PreH6 : (t <= 100000)) (PreH7 : (1 <= s_2)) (PreH8 : (s_2 <= ((t - 1) * q))) (PreH9 : ((0 : Int) <= starts)) (PreH10 : (starts < s_2)) (PreH11 : (MusicLoopInvariant t s q starts s_2)) ,
+  ((( &( "t" ) )) # Int64 |-> (t))
+  ** ((( &( "q" ) )) # Int64 |-> (q))
+  ** ((( &( "s" ) )) # Int64 |-> ((s_2 * q)))
+  ** ((( &( "starts" ) )) # Int |-> (starts))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def solver_entail_wit_1 : Prop :=
   (
 forall (t : Int) (s : Int) (q : Int) ,
@@ -214,6 +225,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_1 : solver_safety_wit_1
   proof_of_solver_safety_wit_2 : solver_safety_wit_2
   proof_of_solver_safety_wit_3 : solver_safety_wit_3
+  proof_of_solver_safety_wit_4 : solver_safety_wit_4
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_return_wit_1 : solver_return_wit_1

@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -51,9 +49,7 @@ Definition CanonicalGambit (a b k : Z) : Prop :=
 Definition GambitImpossible (a b k : Z) : Prop :=
   ~ exists q, GambitPair a b k q.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
-Require Import Coq.ZArith.Zpow_facts.
+From Stdlib Require Import Lia Ring Zpow_facts.
 Lemma repeat_Z_succ_app__initialization : forall (c z : Z),
   0 <= z -> repeat c (Z.to_nat (z + 1)) = repeat c (Z.to_nat z) ++ [c].
 Proof.

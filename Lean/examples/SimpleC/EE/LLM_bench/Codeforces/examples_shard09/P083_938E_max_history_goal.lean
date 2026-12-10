@@ -493,13 +493,25 @@ forall (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000)) (PreH4 : (
   ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "fact" ) )) # Int64 |-> ((Z.rem (fact * i) 1000000007)))
+  ** (intArray.full a n l1)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_5 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (fact : Int) ,
+forall (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (l1)) = n)) (PreH6 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH7 : (Permutation values l1)) (PreH8 : ( AUXLib.mono_nondec  l1)) (PreH9 : (2 <= i)) (PreH10 : (i <= (n + 1))) (PreH11 : ((0 : Int) <= fact)) (PreH12 : (fact < 1000000007)) (PreH13 : (FactorialModState i fact)) ,
+  ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "fact" ) )) # Int64 |-> (fact))
   ** (intArray.full a n l1)
 |--
   “ (((fact * i) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_6 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (fact : Int) ,
 forall (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (l1)) = n)) (PreH6 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH7 : (Permutation values l1)) (PreH8 : ( AUXLib.mono_nondec  l1)) (PreH9 : (2 <= i)) (PreH10 : (i <= (n + 1))) (PreH11 : ((0 : Int) <= fact)) (PreH12 : (fact < 1000000007)) (PreH13 : (FactorialModState i fact)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -511,7 +523,7 @@ forall (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000)) (PreH4 : (
   “ ((fact * i) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (fact * i)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (fact : Int) ,
 forall (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (l1)) = n)) (PreH6 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH7 : (Permutation values l1)) (PreH8 : ( AUXLib.mono_nondec  l1)) (PreH9 : (2 <= i)) (PreH10 : (i <= (n + 1))) (PreH11 : ((0 : Int) <= fact)) (PreH12 : (fact < 1000000007)) (PreH13 : (FactorialModState i fact)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -523,7 +535,7 @@ forall (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000)) (PreH4 : (
   “ (1000000007 <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= 1000000007) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (fact : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (l1)) = n)) (PreH6 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH7 : (Permutation values l1)) (PreH8 : ( AUXLib.mono_nondec  l1)) (PreH9 : (2 <= i)) (PreH10 : (i <= (n + 1))) (PreH11 : ((0 : Int) <= fact)) (PreH12 : (fact < 1000000007)) (PreH13 : (FactorialModState i fact)) ,
   ((( &( "total" ) )) # Int64 |->_)
@@ -535,7 +547,7 @@ forall (PreH1 : (i > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000)) (PreH4 : (n
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (fact : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (l1)) = n)) (PreH6 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH7 : (Permutation values l1)) (PreH8 : ( AUXLib.mono_nondec  l1)) (PreH9 : (2 <= i)) (PreH10 : (i <= (n + 1))) (PreH11 : ((0 : Int) <= fact)) (PreH12 : (fact < 1000000007)) (PreH13 : (FactorialModState i fact)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -548,7 +560,7 @@ forall (PreH1 : (i > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000)) (PreH4 : (n
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
 forall (PreH1 : ((Znth j l1 (0 : Int)) = (Znth i l1 (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (l1)) = n)) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH8 : (Permutation values l1)) (PreH9 : ( AUXLib.mono_nondec  l1)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (i <= j)) (PreH13 : (j <= n)) (PreH14 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH15 : ((0 : Int) <= fact)) (PreH16 : (fact < 1000000007)) (PreH17 : (FactorialModState (n + 1) fact)) (PreH18 : ((0 : Int) <= total)) (PreH19 : (total < 1000000007)) (PreH20 : (GroupBoundary l1 i)) (PreH21 : (ContribPrefixSum l1 i total)) ,
   (intArray.full a n l1)
@@ -562,7 +574,21 @@ forall (PreH1 : ((Znth j l1 (0 : Int)) = (Znth i l1 (0 : Int)))) (PreH2 : (j < n
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
+forall (PreH1 : ((Znth j l1 (0 : Int)) = (Znth i l1 (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (l1)) = n)) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH8 : (Permutation values l1)) (PreH9 : ( AUXLib.mono_nondec  l1)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (i <= j)) (PreH13 : (j <= n)) (PreH14 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH15 : ((0 : Int) <= fact)) (PreH16 : (fact < 1000000007)) (PreH17 : (FactorialModState (n + 1) fact)) (PreH18 : ((0 : Int) <= total)) (PreH19 : (total < 1000000007)) (PreH20 : (GroupBoundary l1 i)) (PreH21 : (ContribPrefixSum l1 i total)) ,
+  (intArray.full a n l1)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "fact" ) )) # Int64 |-> (fact))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : (j >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (l1)) = n)) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH8 : (Permutation values l1)) (PreH9 : ( AUXLib.mono_nondec  l1)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (i <= j)) (PreH13 : (j <= n)) (PreH14 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH15 : ((0 : Int) <= fact)) (PreH16 : (fact < 1000000007)) (PreH17 : (FactorialModState (n + 1) fact)) (PreH18 : ((0 : Int) <= total)) (PreH19 : (total < 1000000007)) (PreH20 : (GroupBoundary l1 i)) (PreH21 : (ContribPrefixSum l1 i total)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -575,7 +601,7 @@ forall (PreH1 : (j < n)) (PreH2 : (j >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 10
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (l1)) = n)) (PreH8 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation values l1)) (PreH10 : ( AUXLib.mono_nondec  l1)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (i <= j)) (PreH14 : (j <= n)) (PreH15 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH16 : ((0 : Int) <= fact)) (PreH17 : (fact < 1000000007)) (PreH18 : (FactorialModState (n + 1) fact)) (PreH19 : ((0 : Int) <= total)) (PreH20 : (total < 1000000007)) (PreH21 : (GroupBoundary l1 i)) (PreH22 : (ContribPrefixSum l1 i total)) ,
   (intArray.full a n l1)
@@ -588,7 +614,7 @@ forall (PreH1 : (j >= n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : In
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (l1)) = n)) (PreH8 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation values l1)) (PreH10 : ( AUXLib.mono_nondec  l1)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (i <= j)) (PreH14 : (j <= n)) (PreH15 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH16 : ((0 : Int) <= fact)) (PreH17 : (fact < 1000000007)) (PreH18 : (FactorialModState (n + 1) fact)) (PreH19 : ((0 : Int) <= total)) (PreH20 : (total < 1000000007)) (PreH21 : (GroupBoundary l1 i)) (PreH22 : (ContribPrefixSum l1 i total)) ,
   ((( &( "g" ) )) # Int64 |->_)
@@ -603,7 +629,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int
   “ ((n - i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - i)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   ((( &( "share" ) )) # Int64 |->_)
@@ -619,7 +645,7 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
   “ ((((Z.rem fact 1000000007) * retval) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   (
 forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
@@ -653,7 +679,7 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
   “ ((-9223372036854775808) <= ((Z.rem fact 1000000007) * retval)) ”
 )
 
-noncomputable def solver_safety_wit_14_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_16_split_goal_1 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   ((( &( "share" ) )) # Int64 |->_)
@@ -668,7 +694,7 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
 |--
   “ (((Z.rem fact 1000000007) * retval) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_14_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_16_split_goal_2 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   ((( &( "share" ) )) # Int64 |->_)
@@ -683,7 +709,7 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
 |--
   “ ((-9223372036854775808) <= ((Z.rem fact 1000000007) * retval)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (l1)) = n)) (PreH8 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation values l1)) (PreH10 : ( AUXLib.mono_nondec  l1)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (i <= j)) (PreH14 : (j <= n)) (PreH15 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH16 : ((0 : Int) <= fact)) (PreH17 : (fact < 1000000007)) (PreH18 : (FactorialModState (n + 1) fact)) (PreH19 : ((0 : Int) <= total)) (PreH20 : (total < 1000000007)) (PreH21 : (GroupBoundary l1 i)) (PreH22 : (ContribPrefixSum l1 i total)) ,
   ((( &( "share" ) )) # Int64 |->_)
@@ -699,7 +725,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int
   “ ((fact ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (l1)) = n)) (PreH8 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation values l1)) (PreH10 : ( AUXLib.mono_nondec  l1)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (i <= j)) (PreH14 : (j <= n)) (PreH15 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH16 : ((0 : Int) <= fact)) (PreH17 : (fact < 1000000007)) (PreH18 : (FactorialModState (n + 1) fact)) (PreH19 : ((0 : Int) <= total)) (PreH20 : (total < 1000000007)) (PreH21 : (GroupBoundary l1 i)) (PreH22 : (ContribPrefixSum l1 i total)) ,
   ((( &( "share" ) )) # Int64 |->_)
@@ -715,7 +741,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int
   “ (1000000007 <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= 1000000007) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (l1)) = n)) (PreH8 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation values l1)) (PreH10 : ( AUXLib.mono_nondec  l1)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (i <= j)) (PreH14 : (j <= n)) (PreH15 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH16 : ((0 : Int) <= fact)) (PreH17 : (fact < 1000000007)) (PreH18 : (FactorialModState (n + 1) fact)) (PreH19 : ((0 : Int) <= total)) (PreH20 : (total < 1000000007)) (PreH21 : (GroupBoundary l1 i)) (PreH22 : (ContribPrefixSum l1 i total)) ,
   ((( &( "share" ) )) # Int64 |->_)
@@ -731,7 +757,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int
   “ ((1000000007 - 2) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (1000000007 - 2)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (l1)) = n)) (PreH8 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation values l1)) (PreH10 : ( AUXLib.mono_nondec  l1)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (i <= j)) (PreH14 : (j <= n)) (PreH15 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH16 : ((0 : Int) <= fact)) (PreH17 : (fact < 1000000007)) (PreH18 : (FactorialModState (n + 1) fact)) (PreH19 : ((0 : Int) <= total)) (PreH20 : (total < 1000000007)) (PreH21 : (GroupBoundary l1 i)) (PreH22 : (ContribPrefixSum l1 i total)) ,
   ((( &( "share" ) )) # Int64 |->_)
@@ -747,39 +773,39 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int
   “ (((n - i) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
-forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (l1)) = n)) (PreH8 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation values l1)) (PreH10 : ( AUXLib.mono_nondec  l1)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (i <= j)) (PreH14 : (j <= n)) (PreH15 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH16 : ((0 : Int) <= fact)) (PreH17 : (fact < 1000000007)) (PreH18 : (FactorialModState (n + 1) fact)) (PreH19 : ((0 : Int) <= total)) (PreH20 : (total < 1000000007)) (PreH21 : (GroupBoundary l1 i)) (PreH22 : (ContribPrefixSum l1 i total)) ,
-  ((( &( "share" ) )) # Int64 |->_)
-  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
-  ** (intArray.full a n l1)
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "fact" ) )) # Int64 |-> (fact))
-  ** ((( &( "total" ) )) # Int64 |-> (total))
-|--
-  “ (1000000007 <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= 1000000007) ”
-
-noncomputable def solver_safety_wit_20 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
-forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (l1)) = n)) (PreH8 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation values l1)) (PreH10 : ( AUXLib.mono_nondec  l1)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (i <= j)) (PreH14 : (j <= n)) (PreH15 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH16 : ((0 : Int) <= fact)) (PreH17 : (fact < 1000000007)) (PreH18 : (FactorialModState (n + 1) fact)) (PreH19 : ((0 : Int) <= total)) (PreH20 : (total < 1000000007)) (PreH21 : (GroupBoundary l1 i)) (PreH22 : (ContribPrefixSum l1 i total)) ,
-  ((( &( "share" ) )) # Int64 |->_)
-  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
-  ** (intArray.full a n l1)
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "fact" ) )) # Int64 |-> (fact))
-  ** ((( &( "total" ) )) # Int64 |-> (total))
-|--
-  “ (1000000007 <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= 1000000007) ”
-
 noncomputable def solver_safety_wit_21 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
+forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (l1)) = n)) (PreH8 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation values l1)) (PreH10 : ( AUXLib.mono_nondec  l1)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (i <= j)) (PreH14 : (j <= n)) (PreH15 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH16 : ((0 : Int) <= fact)) (PreH17 : (fact < 1000000007)) (PreH18 : (FactorialModState (n + 1) fact)) (PreH19 : ((0 : Int) <= total)) (PreH20 : (total < 1000000007)) (PreH21 : (GroupBoundary l1 i)) (PreH22 : (ContribPrefixSum l1 i total)) ,
+  ((( &( "share" ) )) # Int64 |->_)
+  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
+  ** (intArray.full a n l1)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "fact" ) )) # Int64 |-> (fact))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+|--
+  “ (1000000007 <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= 1000000007) ”
+
+noncomputable def solver_safety_wit_22 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
+forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (l1)) = n)) (PreH8 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation values l1)) (PreH10 : ( AUXLib.mono_nondec  l1)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (i <= j)) (PreH14 : (j <= n)) (PreH15 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH16 : ((0 : Int) <= fact)) (PreH17 : (fact < 1000000007)) (PreH18 : (FactorialModState (n + 1) fact)) (PreH19 : ((0 : Int) <= total)) (PreH20 : (total < 1000000007)) (PreH21 : (GroupBoundary l1 i)) (PreH22 : (ContribPrefixSum l1 i total)) ,
+  ((( &( "share" ) )) # Int64 |->_)
+  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
+  ** (intArray.full a n l1)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "fact" ) )) # Int64 |-> (fact))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+|--
+  “ (1000000007 <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= 1000000007) ”
+
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (l1)) = n)) (PreH8 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation values l1)) (PreH10 : ( AUXLib.mono_nondec  l1)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (i <= j)) (PreH14 : (j <= n)) (PreH15 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH16 : ((0 : Int) <= fact)) (PreH17 : (fact < 1000000007)) (PreH18 : (FactorialModState (n + 1) fact)) (PreH19 : ((0 : Int) <= total)) (PreH20 : (total < 1000000007)) (PreH21 : (GroupBoundary l1 i)) (PreH22 : (ContribPrefixSum l1 i total)) ,
   ((( &( "share" ) )) # Int64 |->_)
@@ -795,7 +821,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   ((( &( "share" ) )) # Int64 |->_)
@@ -811,7 +837,7 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
   “ (1000000007 <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= 1000000007) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   ((( &( "cnt" ) )) # Int64 |->_)
@@ -828,7 +854,7 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
   “ ((j - i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - i)) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   (intArray.full a n l1)
@@ -845,7 +871,7 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
   “ (((total + ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007))) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_27 : Prop :=
   (
 forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
@@ -881,7 +907,7 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
   “ ((-9223372036854775808) <= (total + ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))) ”
 )
 
-noncomputable def solver_safety_wit_25_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_27_split_goal_1 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   (intArray.full a n l1)
@@ -897,7 +923,7 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
 |--
   “ ((total + ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_25_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_27_split_goal_2 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   (intArray.full a n l1)
@@ -912,91 +938,6 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
   ** ((( &( "total" ) )) # Int64 |-> (total))
 |--
   “ ((-9223372036854775808) <= (total + ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))) ”
-
-noncomputable def solver_safety_wit_26 : Prop :=
-  (
-forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
-forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
-  (intArray.full a n l1)
-  ** ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
-  ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
-  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "fact" ) )) # Int64 |-> (fact))
-  ** ((( &( "total" ) )) # Int64 |-> (total))
-|--
-  “ (((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007))) ”
-) ∨
-(
-forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
-forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
-  (intArray.full a n l1)
-  ** ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
-  ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
-  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "fact" ) )) # Int64 |-> (fact))
-  ** ((( &( "total" ) )) # Int64 |-> (total))
-|--
-  “ (((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007))) ”
-)
-
-noncomputable def solver_safety_wit_26_split_goal_1 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
-forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
-  (intArray.full a n l1)
-  ** ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
-  ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
-  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "fact" ) )) # Int64 |-> (fact))
-  ** ((( &( "total" ) )) # Int64 |-> (total))
-|--
-  “ (((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)) <= 9223372036854775807) ”
-
-noncomputable def solver_safety_wit_26_split_goal_2 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
-forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
-  (intArray.full a n l1)
-  ** ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
-  ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
-  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "fact" ) )) # Int64 |-> (fact))
-  ** ((( &( "total" ) )) # Int64 |-> (total))
-|--
-  “ ((-9223372036854775808) <= ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007))) ”
-
-noncomputable def solver_safety_wit_27 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
-forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
-  (intArray.full a n l1)
-  ** ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
-  ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
-  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "fact" ) )) # Int64 |-> (fact))
-  ** ((( &( "total" ) )) # Int64 |-> (total))
-|--
-  “ ((((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
-  “ (1000000007 ≠ (0 : Int)) ”
 
 noncomputable def solver_safety_wit_28 : Prop :=
   (
@@ -1013,6 +954,91 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
   ** ((( &( "fact" ) )) # Int64 |-> (fact))
   ** ((( &( "total" ) )) # Int64 |-> (total))
 |--
+  “ (((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007))) ”
+) ∨
+(
+forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
+forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
+  (intArray.full a n l1)
+  ** ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
+  ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
+  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "fact" ) )) # Int64 |-> (fact))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+|--
+  “ (((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007))) ”
+)
+
+noncomputable def solver_safety_wit_28_split_goal_1 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
+forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
+  (intArray.full a n l1)
+  ** ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
+  ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
+  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "fact" ) )) # Int64 |-> (fact))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+|--
+  “ (((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)) <= 9223372036854775807) ”
+
+noncomputable def solver_safety_wit_28_split_goal_2 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
+forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
+  (intArray.full a n l1)
+  ** ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
+  ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
+  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "fact" ) )) # Int64 |-> (fact))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+|--
+  “ ((-9223372036854775808) <= ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007))) ”
+
+noncomputable def solver_safety_wit_29 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
+forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
+  (intArray.full a n l1)
+  ** ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
+  ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
+  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "fact" ) )) # Int64 |-> (fact))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+|--
+  “ ((((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
+  “ (1000000007 ≠ (0 : Int)) ”
+
+noncomputable def solver_safety_wit_30 : Prop :=
+  (
+forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
+forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
+  (intArray.full a n l1)
+  ** ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
+  ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
+  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "fact" ) )) # Int64 |-> (fact))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+|--
   “ (((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007))) ”
 ) ∨
@@ -1034,7 +1060,7 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
   “ ((-9223372036854775808) <= ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007))) ”
 )
 
-noncomputable def solver_safety_wit_28_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_30_split_goal_1 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   (intArray.full a n l1)
@@ -1050,7 +1076,7 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
 |--
   “ (((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_28_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_30_split_goal_2 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   (intArray.full a n l1)
@@ -1066,7 +1092,7 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
 |--
   “ ((-9223372036854775808) <= ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007))) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   (intArray.full a n l1)
@@ -1083,7 +1109,7 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
   “ (((Znth i l1 (0 : Int)) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
@@ -1100,47 +1126,13 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
   “ (((j - i) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_33 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
   ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
   ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
   ** (intArray.full a n l1)
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "fact" ) )) # Int64 |-> (fact))
-  ** ((( &( "total" ) )) # Int64 |-> (total))
-|--
-  “ (1000000007 <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= 1000000007) ”
-
-noncomputable def solver_safety_wit_32 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
-forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
-  (intArray.full a n l1)
-  ** ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
-  ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
-  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "fact" ) )) # Int64 |-> (fact))
-  ** ((( &( "total" ) )) # Int64 |-> (total))
-|--
-  “ (1000000007 <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= 1000000007) ”
-
-noncomputable def solver_safety_wit_33 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
-forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
-  (intArray.full a n l1)
-  ** ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
-  ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
-  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -1172,20 +1164,54 @@ noncomputable def solver_safety_wit_35 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   (intArray.full a n l1)
+  ** ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
+  ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
+  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "j" ) )) # Int |-> (j))
   ** ((( &( "fact" ) )) # Int64 |-> (fact))
-  ** ((( &( "total" ) )) # Int64 |-> ((Z.rem (total + ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007))) 1000000007)))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
 |--
-  “ ((j - 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (j - 1)) ”
+  “ (1000000007 <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= 1000000007) ”
 
 noncomputable def solver_safety_wit_36 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
   (intArray.full a n l1)
+  ** ((( &( "cnt" ) )) # Int64 |-> ((j - i)))
+  ** ((( &( "share" ) )) # Int64 |-> ((Z.rem ((Z.rem fact 1000000007) * retval) 1000000007)))
+  ** ((( &( "g" ) )) # Int64 |-> ((n - i)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "fact" ) )) # Int64 |-> (fact))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+|--
+  “ (1000000007 <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= 1000000007) ”
+
+noncomputable def solver_safety_wit_37 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
+forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
+  (intArray.full a n l1)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "fact" ) )) # Int64 |-> (fact))
+  ** ((( &( "total" ) )) # Int64 |-> ((Z.rem (total + ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007))) 1000000007)))
+|--
+  “ ((j - 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (j - 1)) ”
+
+noncomputable def solver_safety_wit_38 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
+forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
+  (intArray.full a n l1)
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -1196,7 +1222,7 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (l1)) = n)) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH8 : (Permutation values l1)) (PreH9 : ( AUXLib.mono_nondec  l1)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (i <= j)) (PreH13 : (j <= n)) (PreH14 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH15 : ((0 : Int) <= fact)) (PreH16 : (fact < 1000000007)) (PreH17 : (FactorialModState (n + 1) fact)) (PreH18 : ((0 : Int) <= total)) (PreH19 : (total < 1000000007)) (PreH20 : (GroupBoundary l1 i)) (PreH21 : (ContribPrefixSum l1 i total)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -1209,39 +1235,52 @@ forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1
 |--
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
-
-noncomputable def solver_safety_wit_38 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
-forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (l1)) = n)) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH8 : (Permutation values l1)) (PreH9 : ( AUXLib.mono_nondec  l1)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (i <= j)) (PreH13 : (j <= n)) (PreH14 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH15 : ((0 : Int) <= fact)) (PreH16 : (fact < 1000000007)) (PreH17 : (FactorialModState (n + 1) fact)) (PreH18 : ((0 : Int) <= total)) (PreH19 : (total < 1000000007)) (PreH20 : (GroupBoundary l1 i)) (PreH21 : (ContribPrefixSum l1 i total)) ,
-  ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "fact" ) )) # Int64 |-> (fact))
-  ** ((( &( "total" ) )) # Int64 |-> (total))
-  ** (intArray.full a n l1)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
-
-noncomputable def solver_safety_wit_39 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
-forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
-  (intArray.full a n l1)
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> ((j - 1)))
-  ** ((( &( "fact" ) )) # Int64 |-> (fact))
-  ** ((( &( "total" ) )) # Int64 |-> ((Z.rem (total + ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007))) 1000000007)))
-|--
-  “ (((j - 1) + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((j - 1) + 1)) ”
 
 noncomputable def solver_safety_wit_40 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (l1)) = n)) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH8 : (Permutation values l1)) (PreH9 : ( AUXLib.mono_nondec  l1)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (i <= j)) (PreH13 : (j <= n)) (PreH14 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH15 : ((0 : Int) <= fact)) (PreH16 : (fact < 1000000007)) (PreH17 : (FactorialModState (n + 1) fact)) (PreH18 : ((0 : Int) <= total)) (PreH19 : (total < 1000000007)) (PreH20 : (GroupBoundary l1 i)) (PreH21 : (ContribPrefixSum l1 i total)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "fact" ) )) # Int64 |-> (fact))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** (intArray.full a n l1)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_41 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
+forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
+  (intArray.full a n l1)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> ((j - 1)))
+  ** ((( &( "fact" ) )) # Int64 |-> (fact))
+  ** ((( &( "total" ) )) # Int64 |-> ((Z.rem (total + ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007))) 1000000007)))
+|--
+  “ (((j - 1) + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((j - 1) + 1)) ”
+
+noncomputable def solver_safety_wit_42 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) (retval : Int) ,
+forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower (Z.rem (n - i) 1000000007) (1000000007 - 2) retval)) (PreH4 : (j < n)) (PreH5 : ((Znth j l1 (0 : Int)) ≠ (Znth i l1 (0 : Int)))) (PreH6 : (j < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 1000000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (l1)) = n)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values l1)) (PreH13 : ( AUXLib.mono_nondec  l1)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= n)) (PreH18 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH19 : ((0 : Int) <= fact)) (PreH20 : (fact < 1000000007)) (PreH21 : (FactorialModState (n + 1) fact)) (PreH22 : ((0 : Int) <= total)) (PreH23 : (total < 1000000007)) (PreH24 : (GroupBoundary l1 i)) (PreH25 : (ContribPrefixSum l1 i total)) ,
+  (intArray.full a n l1)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> ((j - 1)))
+  ** ((( &( "fact" ) )) # Int64 |-> (fact))
+  ** ((( &( "total" ) )) # Int64 |-> ((Z.rem (total + ((Z.rem ((Z.rem (j - i) 1000000007) * (Z.rem (Znth i l1 (0 : Int)) 1000000007)) 1000000007) * (Z.rem ((Z.rem fact 1000000007) * retval) 1000000007))) 1000000007)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_43 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
+forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (l1)) = n)) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH8 : (Permutation values l1)) (PreH9 : ( AUXLib.mono_nondec  l1)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (i <= j)) (PreH13 : (j <= n)) (PreH14 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH15 : ((0 : Int) <= fact)) (PreH16 : (fact < 1000000007)) (PreH17 : (FactorialModState (n + 1) fact)) (PreH18 : ((0 : Int) <= total)) (PreH19 : (total < 1000000007)) (PreH20 : (GroupBoundary l1 i)) (PreH21 : (ContribPrefixSum l1 i total)) ,
+  ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> ((j - 1)))
   ** ((( &( "fact" ) )) # Int64 |-> (fact))
   ** ((( &( "total" ) )) # Int64 |-> (total))
@@ -1249,6 +1288,19 @@ forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1
 |--
   “ (((j - 1) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((j - 1) + 1)) ”
+
+noncomputable def solver_safety_wit_44 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
+forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (l1)) = n)) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH8 : (Permutation values l1)) (PreH9 : ( AUXLib.mono_nondec  l1)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (i <= j)) (PreH13 : (j <= n)) (PreH14 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH15 : ((0 : Int) <= fact)) (PreH16 : (fact < 1000000007)) (PreH17 : (FactorialModState (n + 1) fact)) (PreH18 : ((0 : Int) <= total)) (PreH19 : (total < 1000000007)) (PreH20 : (GroupBoundary l1 i)) (PreH21 : (ContribPrefixSum l1 i total)) ,
+  ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> ((j - 1)))
+  ** ((( &( "fact" ) )) # Int64 |-> (fact))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** (intArray.full a n l1)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -1462,8 +1514,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000)) (PreH4 : (n
   forall (q : Int), (((i <= q) ∧ (q < i)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))
 
 noncomputable def solver_entail_wit_6 : Prop :=
-  (
-forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
+  forall (values : (List Int)) (a : Int) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
 forall (PreH1 : ((Znth j l1 (0 : Int)) = (Znth i l1 (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (l1)) = n)) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH8 : (Permutation values l1)) (PreH9 : ( AUXLib.mono_nondec  l1)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (i <= j)) (PreH13 : (j <= n)) (PreH14 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH15 : ((0 : Int) <= fact)) (PreH16 : (fact < 1000000007)) (PreH17 : (FactorialModState (n + 1) fact)) (PreH18 : ((0 : Int) <= total)) (PreH19 : (total < 1000000007)) (PreH20 : (GroupBoundary l1 i)) (PreH21 : (ContribPrefixSum l1 i total)) ,
   (intArray.full a n l1)
 |--
@@ -1488,20 +1539,6 @@ forall (PreH1 : ((Znth j l1 (0 : Int)) = (Znth i l1 (0 : Int)))) (PreH2 : (j < n
   “ (GroupBoundary l1_2 i) ” &&
   “ (ContribPrefixSum l1_2 i total) ”
   &&  (intArray.full a n l1_2)
-) ∨
-(
-forall (values : (List Int)) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
-forall (PreH1 : ((Znth j l1 (0 : Int)) = (Znth i l1 (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (l1)) = n)) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH8 : (Permutation values l1)) (PreH9 : ( AUXLib.mono_nondec  l1)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (i <= j)) (PreH13 : (j <= n)) (PreH14 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH15 : ((0 : Int) <= fact)) (PreH16 : (fact < 1000000007)) (PreH17 : (FactorialModState (n + 1) fact)) (PreH18 : ((0 : Int) <= total)) (PreH19 : (total < 1000000007)) (PreH20 : (GroupBoundary l1 i)) (PreH21 : (ContribPrefixSum l1 i total)) ,
-  TT && emp 
-|--
-  “ forall (q : Int), (((i <= q) ∧ (q < (j + 1))) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int)))) ”
-  &&  emp
-)
-
-noncomputable def solver_entail_wit_6_split_goal_1 : Prop :=
-  forall (values : (List Int)) (n : Int) (l1 : (List Int)) (i : Int) (j : Int) (fact : Int) (total : Int) ,
-forall (PreH1 : ((Znth j l1 (0 : Int)) = (Znth i l1 (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (l1)) = n)) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q l1 (0 : Int))) ∧ ((Znth q l1 (0 : Int)) <= 1000000000)))) (PreH8 : (Permutation values l1)) (PreH9 : ( AUXLib.mono_nondec  l1)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (i <= j)) (PreH13 : (j <= n)) (PreH14 : forall (q : Int), (((i <= q) ∧ (q < j)) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))) (PreH15 : ((0 : Int) <= fact)) (PreH16 : (fact < 1000000007)) (PreH17 : (FactorialModState (n + 1) fact)) (PreH18 : ((0 : Int) <= total)) (PreH19 : (total < 1000000007)) (PreH20 : (GroupBoundary l1 i)) (PreH21 : (ContribPrefixSum l1 i total)) ,
-  forall (q : Int), (((i <= q) ∧ (q < (j + 1))) -> ((Znth q l1 (0 : Int)) = (Znth i l1 (0 : Int))))
 
 noncomputable def solver_entail_wit_7_1 : Prop :=
   (
@@ -1863,8 +1900,8 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
   proof_of_solver_safety_wit_12 : solver_safety_wit_12
   proof_of_solver_safety_wit_13 : solver_safety_wit_13
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
-  proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_safety_wit_17 : solver_safety_wit_17
   proof_of_solver_safety_wit_18 : solver_safety_wit_18
   proof_of_solver_safety_wit_19 : solver_safety_wit_19
@@ -1873,9 +1910,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
   proof_of_solver_safety_wit_24 : solver_safety_wit_24
-  proof_of_solver_safety_wit_27 : solver_safety_wit_27
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25
+  proof_of_solver_safety_wit_26 : solver_safety_wit_26
   proof_of_solver_safety_wit_29 : solver_safety_wit_29
-  proof_of_solver_safety_wit_30 : solver_safety_wit_30
   proof_of_solver_safety_wit_31 : solver_safety_wit_31
   proof_of_solver_safety_wit_32 : solver_safety_wit_32
   proof_of_solver_safety_wit_33 : solver_safety_wit_33
@@ -1886,6 +1923,11 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_38 : solver_safety_wit_38
   proof_of_solver_safety_wit_39 : solver_safety_wit_39
   proof_of_solver_safety_wit_40 : solver_safety_wit_40
+  proof_of_solver_safety_wit_41 : solver_safety_wit_41
+  proof_of_solver_safety_wit_42 : solver_safety_wit_42
+  proof_of_solver_safety_wit_43 : solver_safety_wit_43
+  proof_of_solver_safety_wit_44 : solver_safety_wit_44
+  proof_of_solver_entail_wit_6 : solver_entail_wit_6
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -1895,16 +1937,15 @@ structure VC_Correct : Type where
   proof_of_power_entail_wit_2_1 : power_entail_wit_2_1
   proof_of_power_entail_wit_2_2 : power_entail_wit_2_2
   proof_of_power_return_wit_1 : power_return_wit_1
-  proof_of_solver_safety_wit_14 : solver_safety_wit_14
-  proof_of_solver_safety_wit_25 : solver_safety_wit_25
-  proof_of_solver_safety_wit_26 : solver_safety_wit_26
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16
+  proof_of_solver_safety_wit_27 : solver_safety_wit_27
   proof_of_solver_safety_wit_28 : solver_safety_wit_28
+  proof_of_solver_safety_wit_30 : solver_safety_wit_30
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3
   proof_of_solver_entail_wit_4 : solver_entail_wit_4
   proof_of_solver_entail_wit_5 : solver_entail_wit_5
-  proof_of_solver_entail_wit_6 : solver_entail_wit_6
   proof_of_solver_entail_wit_7_1 : solver_entail_wit_7_1
   proof_of_solver_entail_wit_7_2 : solver_entail_wit_7_2
   proof_of_solver_return_wit_1 : solver_return_wit_1

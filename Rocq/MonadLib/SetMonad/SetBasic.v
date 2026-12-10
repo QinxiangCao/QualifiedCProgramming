@@ -1,6 +1,6 @@
 Require Import SetsClass.SetsClass.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Classes.Morphisms.
+From Stdlib Require Import ZArith.
+From Corelib Require Import Morphisms.
 Import SetsNotation.
 From FP Require Import SetsFixedpoints PartialOrder_Setoid.
 From MonadLib Require Export Monad.

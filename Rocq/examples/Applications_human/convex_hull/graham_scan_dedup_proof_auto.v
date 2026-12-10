@@ -131,6 +131,21 @@ Proof. Admitted.
 Lemma proof_of_build_hull_from_sorted_tail_dedup_safety_wit_17 : build_hull_from_sorted_tail_dedup_safety_wit_17.
 Proof. Admitted.
 
+Lemma proof_of_build_hull_from_sorted_tail_dedup_safety_wit_18 : build_hull_from_sorted_tail_dedup_safety_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_build_hull_from_sorted_tail_dedup_safety_wit_19 : build_hull_from_sorted_tail_dedup_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_build_hull_from_sorted_tail_dedup_safety_wit_20 : build_hull_from_sorted_tail_dedup_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_build_hull_from_sorted_tail_dedup_safety_wit_21 : build_hull_from_sorted_tail_dedup_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_build_hull_from_sorted_tail_dedup_safety_wit_22 : build_hull_from_sorted_tail_dedup_safety_wit_22.
+Proof. Admitted.
+
 Lemma proof_of_build_hull_from_sorted_tail_dedup_partial_solve_wit_1 : build_hull_from_sorted_tail_dedup_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -243,6 +258,18 @@ Lemma proof_of_partition_polar_points_safety_wit_14 : partition_polar_points_saf
 Proof. Admitted.
 
 Lemma proof_of_partition_polar_points_safety_wit_15 : partition_polar_points_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_partition_polar_points_safety_wit_16 : partition_polar_points_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_partition_polar_points_safety_wit_17 : partition_polar_points_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_partition_polar_points_safety_wit_18 : partition_polar_points_safety_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_partition_polar_points_safety_wit_19 : partition_polar_points_safety_wit_19.
 Proof. Admitted.
 
 Lemma proof_of_partition_polar_points_partial_solve_wit_1 : partition_polar_points_partial_solve_wit_1.
@@ -360,6 +387,42 @@ Lemma proof_of_dedup_points_and_find_leftmost_safety_wit_20 : dedup_points_and_f
 Proof. Admitted.
 
 Lemma proof_of_dedup_points_and_find_leftmost_safety_wit_21 : dedup_points_and_find_leftmost_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_dedup_points_and_find_leftmost_safety_wit_22 : dedup_points_and_find_leftmost_safety_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_dedup_points_and_find_leftmost_safety_wit_23 : dedup_points_and_find_leftmost_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_dedup_points_and_find_leftmost_safety_wit_24 : dedup_points_and_find_leftmost_safety_wit_24.
+Proof. Admitted.
+
+Lemma proof_of_dedup_points_and_find_leftmost_safety_wit_25 : dedup_points_and_find_leftmost_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_dedup_points_and_find_leftmost_safety_wit_26 : dedup_points_and_find_leftmost_safety_wit_26.
+Proof. Admitted.
+
+Lemma proof_of_dedup_points_and_find_leftmost_safety_wit_27 : dedup_points_and_find_leftmost_safety_wit_27.
+Proof. Admitted.
+
+Lemma proof_of_dedup_points_and_find_leftmost_safety_wit_28 : dedup_points_and_find_leftmost_safety_wit_28.
+Proof. Admitted.
+
+Lemma proof_of_dedup_points_and_find_leftmost_safety_wit_29 : dedup_points_and_find_leftmost_safety_wit_29.
+Proof. Admitted.
+
+Lemma proof_of_dedup_points_and_find_leftmost_safety_wit_30 : dedup_points_and_find_leftmost_safety_wit_30.
+Proof. Admitted.
+
+Lemma proof_of_dedup_points_and_find_leftmost_safety_wit_31 : dedup_points_and_find_leftmost_safety_wit_31.
+Proof. Admitted.
+
+Lemma proof_of_dedup_points_and_find_leftmost_safety_wit_32 : dedup_points_and_find_leftmost_safety_wit_32.
+Proof. Admitted.
+
+Lemma proof_of_dedup_points_and_find_leftmost_safety_wit_33 : dedup_points_and_find_leftmost_safety_wit_33.
 Proof. Admitted.
 
 Lemma proof_of_dedup_points_and_find_leftmost_partial_solve_wit_1 : dedup_points_and_find_leftmost_partial_solve_wit_1.

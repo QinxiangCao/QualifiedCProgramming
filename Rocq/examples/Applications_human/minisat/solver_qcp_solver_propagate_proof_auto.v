@@ -20,10 +20,10 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_safety_wit_5 : solver_propagate_safety_wit_5.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_6_scan_move : solver_propagate_safety_wit_6_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_6 : solver_propagate_safety_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_7_scan_same : solver_propagate_safety_wit_7_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_7 : solver_propagate_safety_wit_7.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_8_scan_move : solver_propagate_safety_wit_8_scan_move.
@@ -65,10 +65,10 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_safety_wit_20_scan_move : solver_propagate_safety_wit_20_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_21_scan_move : solver_propagate_safety_wit_21_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_21_scan_same : solver_propagate_safety_wit_21_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_22_scan_same : solver_propagate_safety_wit_22_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_22_scan_move : solver_propagate_safety_wit_22_scan_move.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_23_scan_same : solver_propagate_safety_wit_23_scan_same.
@@ -77,58 +77,58 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_safety_wit_24_scan_move : solver_propagate_safety_wit_24_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_25_scan_move : solver_propagate_safety_wit_25_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_25_scan_same : solver_propagate_safety_wit_25_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_26_scan_same : solver_propagate_safety_wit_26_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_26_scan_move : solver_propagate_safety_wit_26_scan_move.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_27_scan_same : solver_propagate_safety_wit_27_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_28_scan_same : solver_propagate_safety_wit_28_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_28_scan_move : solver_propagate_safety_wit_28_scan_move.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_29_scan_move : solver_propagate_safety_wit_29_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_30_scan_same : solver_propagate_safety_wit_30_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_30_scan_move : solver_propagate_safety_wit_30_scan_move.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_31_scan_move : solver_propagate_safety_wit_31_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_32_scan_same : solver_propagate_safety_wit_32_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_32_scan_move : solver_propagate_safety_wit_32_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_33_scan_same : solver_propagate_safety_wit_33_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_33_scan_move : solver_propagate_safety_wit_33_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_34_scan_move : solver_propagate_safety_wit_34_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_34_scan_same : solver_propagate_safety_wit_34_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_35_scan_move : solver_propagate_safety_wit_35_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_35_scan_same : solver_propagate_safety_wit_35_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_36_scan_same : solver_propagate_safety_wit_36_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_36_scan_move : solver_propagate_safety_wit_36_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_37_scan_same : solver_propagate_safety_wit_37_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_37_scan_move : solver_propagate_safety_wit_37_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_38_scan_move : solver_propagate_safety_wit_38_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_38_scan_same : solver_propagate_safety_wit_38_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_39_scan_move : solver_propagate_safety_wit_39_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_39_scan_same : solver_propagate_safety_wit_39_scan_same.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_40_scan_same : solver_propagate_safety_wit_40_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_41_scan_same : solver_propagate_safety_wit_41_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_41_scan_move : solver_propagate_safety_wit_41_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_42_scan_move : solver_propagate_safety_wit_42_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_42_scan_same : solver_propagate_safety_wit_42_scan_same.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_43_scan_move : solver_propagate_safety_wit_43_scan_move.
@@ -176,16 +176,16 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_safety_wit_57_scan_same : solver_propagate_safety_wit_57_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_58_scan_same : solver_propagate_safety_wit_58_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_58_scan_move : solver_propagate_safety_wit_58_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_59_scan_same : solver_propagate_safety_wit_59_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_59_scan_move : solver_propagate_safety_wit_59_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_60_scan_move : solver_propagate_safety_wit_60_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_60_scan_same : solver_propagate_safety_wit_60_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_61_scan_move : solver_propagate_safety_wit_61_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_61_scan_same : solver_propagate_safety_wit_61_scan_same.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_62_scan_move : solver_propagate_safety_wit_62_scan_move.
@@ -200,28 +200,28 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_safety_wit_65_scan_same : solver_propagate_safety_wit_65_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_66_scan_same : solver_propagate_safety_wit_66_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_66_scan_move : solver_propagate_safety_wit_66_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_67_scan_same : solver_propagate_safety_wit_67_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_67_scan_move : solver_propagate_safety_wit_67_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_68_scan_move : solver_propagate_safety_wit_68_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_68_scan_same : solver_propagate_safety_wit_68_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_69_scan_move : solver_propagate_safety_wit_69_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_69_scan_same : solver_propagate_safety_wit_69_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_70_scan_move : solver_propagate_safety_wit_70_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_70_scan_same : solver_propagate_safety_wit_70_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_71_scan_move : solver_propagate_safety_wit_71_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_71_scan_same : solver_propagate_safety_wit_71_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_72_scan_same : solver_propagate_safety_wit_72_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_72_scan_move : solver_propagate_safety_wit_72_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_73_scan_same : solver_propagate_safety_wit_73_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_73_scan_move : solver_propagate_safety_wit_73_scan_move.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_74_scan_move : solver_propagate_safety_wit_74_scan_move.
@@ -236,16 +236,16 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_safety_wit_77_scan_same : solver_propagate_safety_wit_77_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_78_scan_move : solver_propagate_safety_wit_78_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_78_scan_same : solver_propagate_safety_wit_78_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_79_scan_move : solver_propagate_safety_wit_79_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_79_scan_same : solver_propagate_safety_wit_79_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_80_scan_same : solver_propagate_safety_wit_80_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_80_scan_move : solver_propagate_safety_wit_80_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_81_scan_same : solver_propagate_safety_wit_81_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_81_scan_move : solver_propagate_safety_wit_81_scan_move.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_82_scan_move : solver_propagate_safety_wit_82_scan_move.
@@ -269,10 +269,10 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_safety_wit_88_scan_same : solver_propagate_safety_wit_88_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_89_scan_move : solver_propagate_safety_wit_89_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_89_scan_same : solver_propagate_safety_wit_89_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_90_scan_same : solver_propagate_safety_wit_90_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_90_scan_move : solver_propagate_safety_wit_90_scan_move.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_91_scan_move : solver_propagate_safety_wit_91_scan_move.
@@ -284,10 +284,10 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_safety_wit_93_scan_same : solver_propagate_safety_wit_93_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_94_scan_same : solver_propagate_safety_wit_94_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_94_scan_move : solver_propagate_safety_wit_94_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_95_scan_same : solver_propagate_safety_wit_95_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_95_scan_move : solver_propagate_safety_wit_95_scan_move.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_96_scan_same : solver_propagate_safety_wit_96_scan_same.
@@ -296,148 +296,148 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_safety_wit_97_scan_same : solver_propagate_safety_wit_97_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_98_scan_same : solver_propagate_safety_wit_98_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_98_scan_move : solver_propagate_safety_wit_98_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_99_scan_same : solver_propagate_safety_wit_99_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_99_scan_move : solver_propagate_safety_wit_99_scan_move.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_100_scan_same : solver_propagate_safety_wit_100_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_101_scan_same : solver_propagate_safety_wit_101_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_101_scan_move : solver_propagate_safety_wit_101_scan_move.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_102_scan_same : solver_propagate_safety_wit_102_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_103_scan_same : solver_propagate_safety_wit_103_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_103_scan_move : solver_propagate_safety_wit_103_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_104_scan_move : solver_propagate_safety_wit_104_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_104_scan_same : solver_propagate_safety_wit_104_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_105_scan_move : solver_propagate_safety_wit_105_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_105_scan_same : solver_propagate_safety_wit_105_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_106_scan_move : solver_propagate_safety_wit_106_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_106_scan_same : solver_propagate_safety_wit_106_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_107_scan_move : solver_propagate_safety_wit_107_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_107_scan_same : solver_propagate_safety_wit_107_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_108_scan_move : solver_propagate_safety_wit_108_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_108_scan_same : solver_propagate_safety_wit_108_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_109_scan_move : solver_propagate_safety_wit_109_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_109_scan_same : solver_propagate_safety_wit_109_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_110_scan_move : solver_propagate_safety_wit_110_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_110_scan_same : solver_propagate_safety_wit_110_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_111_scan_move : solver_propagate_safety_wit_111_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_111_scan_same : solver_propagate_safety_wit_111_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_112_scan_move : solver_propagate_safety_wit_112_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_112_scan_same : solver_propagate_safety_wit_112_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_113_scan_move : solver_propagate_safety_wit_113_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_113_scan_same : solver_propagate_safety_wit_113_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_114_scan_move : solver_propagate_safety_wit_114_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_114_scan_same : solver_propagate_safety_wit_114_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_115_scan_move : solver_propagate_safety_wit_115_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_115_scan_same : solver_propagate_safety_wit_115_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_116_scan_same : solver_propagate_safety_wit_116_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_116_scan_move : solver_propagate_safety_wit_116_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_117_scan_same : solver_propagate_safety_wit_117_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_117_scan_move : solver_propagate_safety_wit_117_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_118_scan_same : solver_propagate_safety_wit_118_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_118_scan_move : solver_propagate_safety_wit_118_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_119_scan_same : solver_propagate_safety_wit_119_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_119_scan_move : solver_propagate_safety_wit_119_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_120_scan_same : solver_propagate_safety_wit_120_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_120_scan_move : solver_propagate_safety_wit_120_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_121_scan_same : solver_propagate_safety_wit_121_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_121_scan_move : solver_propagate_safety_wit_121_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_122_scan_same : solver_propagate_safety_wit_122_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_122_scan_move : solver_propagate_safety_wit_122_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_123_scan_same : solver_propagate_safety_wit_123_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_123_scan_move : solver_propagate_safety_wit_123_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_124_scan_same : solver_propagate_safety_wit_124_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_124_scan_move : solver_propagate_safety_wit_124_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_125_scan_same : solver_propagate_safety_wit_125_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_125_scan_move : solver_propagate_safety_wit_125_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_126_scan_same : solver_propagate_safety_wit_126_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_126_scan_move : solver_propagate_safety_wit_126_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_127_scan_same : solver_propagate_safety_wit_127_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_127_scan_move : solver_propagate_safety_wit_127_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_128_scan_move : solver_propagate_safety_wit_128_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_128_scan_same : solver_propagate_safety_wit_128_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_129_scan_move : solver_propagate_safety_wit_129_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_129_scan_same : solver_propagate_safety_wit_129_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_130_scan_move : solver_propagate_safety_wit_130_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_130_scan_same : solver_propagate_safety_wit_130_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_131_scan_move : solver_propagate_safety_wit_131_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_131_scan_same : solver_propagate_safety_wit_131_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_132_scan_move : solver_propagate_safety_wit_132_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_132_scan_same : solver_propagate_safety_wit_132_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_133_scan_move : solver_propagate_safety_wit_133_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_133_scan_same : solver_propagate_safety_wit_133_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_134_scan_move : solver_propagate_safety_wit_134_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_134_scan_same : solver_propagate_safety_wit_134_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_135_scan_move : solver_propagate_safety_wit_135_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_135_scan_same : solver_propagate_safety_wit_135_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_136_scan_move : solver_propagate_safety_wit_136_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_136_scan_same : solver_propagate_safety_wit_136_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_137_scan_move : solver_propagate_safety_wit_137_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_137_scan_same : solver_propagate_safety_wit_137_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_138_scan_move : solver_propagate_safety_wit_138_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_138_scan_same : solver_propagate_safety_wit_138_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_139_scan_move : solver_propagate_safety_wit_139_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_139_scan_same : solver_propagate_safety_wit_139_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_140_scan_same : solver_propagate_safety_wit_140_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_140_scan_move : solver_propagate_safety_wit_140_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_141_scan_same : solver_propagate_safety_wit_141_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_141_scan_move : solver_propagate_safety_wit_141_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_142_scan_same : solver_propagate_safety_wit_142_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_142_scan_move : solver_propagate_safety_wit_142_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_143_scan_same : solver_propagate_safety_wit_143_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_143_scan_move : solver_propagate_safety_wit_143_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_144_scan_same : solver_propagate_safety_wit_144_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_144_scan_move : solver_propagate_safety_wit_144_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_145_scan_same : solver_propagate_safety_wit_145_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_145_scan_move : solver_propagate_safety_wit_145_scan_move.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_146_scan_move : solver_propagate_safety_wit_146_scan_move.
@@ -506,10 +506,10 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_safety_wit_167_scan_same : solver_propagate_safety_wit_167_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_168_scan_move : solver_propagate_safety_wit_168_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_168_scan_same : solver_propagate_safety_wit_168_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_169_scan_move : solver_propagate_safety_wit_169_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_169_scan_same : solver_propagate_safety_wit_169_scan_same.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_170_scan_move : solver_propagate_safety_wit_170_scan_move.
@@ -518,34 +518,34 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_safety_wit_171_scan_move : solver_propagate_safety_wit_171_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_172_scan_same : solver_propagate_safety_wit_172_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_172_scan_move : solver_propagate_safety_wit_172_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_173_scan_same : solver_propagate_safety_wit_173_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_173_scan_move : solver_propagate_safety_wit_173_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_174_scan_same : solver_propagate_safety_wit_174_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_174_scan_move : solver_propagate_safety_wit_174_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_175_scan_same : solver_propagate_safety_wit_175_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_175_scan_move : solver_propagate_safety_wit_175_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_176_scan_move : solver_propagate_safety_wit_176_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_176_scan_same : solver_propagate_safety_wit_176_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_177_scan_move : solver_propagate_safety_wit_177_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_177_scan_same : solver_propagate_safety_wit_177_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_178_scan_move : solver_propagate_safety_wit_178_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_178_scan_same : solver_propagate_safety_wit_178_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_179_scan_move : solver_propagate_safety_wit_179_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_179_scan_same : solver_propagate_safety_wit_179_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_180_scan_same : solver_propagate_safety_wit_180_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_180_scan_move : solver_propagate_safety_wit_180_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_181_scan_same : solver_propagate_safety_wit_181_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_181_scan_move : solver_propagate_safety_wit_181_scan_move.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_182_scan_move : solver_propagate_safety_wit_182_scan_move.
@@ -560,28 +560,28 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_safety_wit_185_scan_same : solver_propagate_safety_wit_185_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_186_scan_move : solver_propagate_safety_wit_186_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_186_scan_same : solver_propagate_safety_wit_186_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_187_scan_move : solver_propagate_safety_wit_187_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_187_scan_same : solver_propagate_safety_wit_187_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_188_scan_same : solver_propagate_safety_wit_188_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_188_scan_move : solver_propagate_safety_wit_188_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_189_scan_same : solver_propagate_safety_wit_189_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_189_scan_move : solver_propagate_safety_wit_189_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_190_scan_same : solver_propagate_safety_wit_190_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_190_scan_move : solver_propagate_safety_wit_190_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_191_scan_same : solver_propagate_safety_wit_191_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_191_scan_move : solver_propagate_safety_wit_191_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_192_scan_move : solver_propagate_safety_wit_192_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_192_scan_same : solver_propagate_safety_wit_192_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_193_scan_move : solver_propagate_safety_wit_193_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_193_scan_same : solver_propagate_safety_wit_193_scan_same.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_194_scan_move : solver_propagate_safety_wit_194_scan_move.
@@ -596,28 +596,28 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_safety_wit_197_scan_same : solver_propagate_safety_wit_197_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_198_scan_same : solver_propagate_safety_wit_198_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_198_scan_move : solver_propagate_safety_wit_198_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_199_scan_same : solver_propagate_safety_wit_199_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_199_scan_move : solver_propagate_safety_wit_199_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_200_scan_move : solver_propagate_safety_wit_200_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_200_scan_same : solver_propagate_safety_wit_200_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_201_scan_move : solver_propagate_safety_wit_201_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_201_scan_same : solver_propagate_safety_wit_201_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_202_scan_move : solver_propagate_safety_wit_202_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_202_scan_same : solver_propagate_safety_wit_202_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_203_scan_move : solver_propagate_safety_wit_203_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_203_scan_same : solver_propagate_safety_wit_203_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_204_scan_same : solver_propagate_safety_wit_204_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_204_scan_move : solver_propagate_safety_wit_204_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_205_scan_same : solver_propagate_safety_wit_205_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_205_scan_move : solver_propagate_safety_wit_205_scan_move.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_206_scan_move : solver_propagate_safety_wit_206_scan_move.
@@ -632,25 +632,250 @@ Proof. Admitted.
 Lemma proof_of_solver_propagate_safety_wit_209_scan_same : solver_propagate_safety_wit_209_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_210_scan_move : solver_propagate_safety_wit_210_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_210_scan_same : solver_propagate_safety_wit_210_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_211_scan_move : solver_propagate_safety_wit_211_scan_move.
+Lemma proof_of_solver_propagate_safety_wit_211_scan_same : solver_propagate_safety_wit_211_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_214_scan_same : solver_propagate_safety_wit_214_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_212_scan_move : solver_propagate_safety_wit_212_scan_move.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_215_scan_same : solver_propagate_safety_wit_215_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_213_scan_move : solver_propagate_safety_wit_213_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_214_scan_move : solver_propagate_safety_wit_214_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_215_scan_move : solver_propagate_safety_wit_215_scan_move.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_safety_wit_216_scan_same : solver_propagate_safety_wit_216_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_217_unit_same : solver_propagate_safety_wit_217_unit_same.
+Lemma proof_of_solver_propagate_safety_wit_217_scan_same : solver_propagate_safety_wit_217_scan_same.
 Proof. Admitted.
 
-Lemma proof_of_solver_propagate_safety_wit_218_unit_move : solver_propagate_safety_wit_218_unit_move.
+Lemma proof_of_solver_propagate_safety_wit_218_scan_move : solver_propagate_safety_wit_218_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_219_scan_move : solver_propagate_safety_wit_219_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_220_scan_same : solver_propagate_safety_wit_220_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_221_scan_same : solver_propagate_safety_wit_221_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_222_scan_move : solver_propagate_safety_wit_222_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_223_scan_move : solver_propagate_safety_wit_223_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_224_scan_same : solver_propagate_safety_wit_224_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_225_scan_same : solver_propagate_safety_wit_225_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_226_scan_same : solver_propagate_safety_wit_226_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_227_scan_same : solver_propagate_safety_wit_227_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_228_scan_move : solver_propagate_safety_wit_228_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_229_scan_move : solver_propagate_safety_wit_229_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_230_scan_move : solver_propagate_safety_wit_230_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_231_scan_move : solver_propagate_safety_wit_231_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_232_scan_same : solver_propagate_safety_wit_232_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_233_scan_same : solver_propagate_safety_wit_233_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_234_scan_same : solver_propagate_safety_wit_234_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_235_scan_same : solver_propagate_safety_wit_235_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_236_scan_move : solver_propagate_safety_wit_236_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_237_scan_move : solver_propagate_safety_wit_237_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_238_scan_move : solver_propagate_safety_wit_238_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_239_scan_move : solver_propagate_safety_wit_239_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_240_scan_same : solver_propagate_safety_wit_240_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_241_scan_same : solver_propagate_safety_wit_241_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_242_scan_move : solver_propagate_safety_wit_242_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_243_scan_move : solver_propagate_safety_wit_243_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_244_scan_same : solver_propagate_safety_wit_244_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_245_scan_same : solver_propagate_safety_wit_245_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_246_scan_move : solver_propagate_safety_wit_246_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_247_scan_move : solver_propagate_safety_wit_247_scan_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_250_scan_same : solver_propagate_safety_wit_250_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_251_scan_same : solver_propagate_safety_wit_251_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_252_scan_same : solver_propagate_safety_wit_252_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_253_scan_same : solver_propagate_safety_wit_253_scan_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_254_unit_same : solver_propagate_safety_wit_254_unit_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_255_unit_move : solver_propagate_safety_wit_255_unit_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_256_unit_same : solver_propagate_safety_wit_256_unit_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_257_unit_move : solver_propagate_safety_wit_257_unit_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_258_unit_same : solver_propagate_safety_wit_258_unit_same.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_259_unit_move : solver_propagate_safety_wit_259_unit_move.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_260_unit_conflict_copy : solver_propagate_safety_wit_260_unit_conflict_copy.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_261_unit_conflict_copy : solver_propagate_safety_wit_261_unit_conflict_copy.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_262_unit_conflict_copy : solver_propagate_safety_wit_262_unit_conflict_copy.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_263_unit_conflict_copy : solver_propagate_safety_wit_263_unit_conflict_copy.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_264_binary_keep : solver_propagate_safety_wit_264_binary_keep.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_265_binary_keep : solver_propagate_safety_wit_265_binary_keep.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_266_binary_keep : solver_propagate_safety_wit_266_binary_keep.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_267_binary_keep : solver_propagate_safety_wit_267_binary_keep.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_268_real_satisfied : solver_propagate_safety_wit_268_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_269_real_satisfied : solver_propagate_safety_wit_269_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_270_real_satisfied : solver_propagate_safety_wit_270_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_271_real_satisfied : solver_propagate_safety_wit_271_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_272_real_satisfied : solver_propagate_safety_wit_272_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_273_real_satisfied : solver_propagate_safety_wit_273_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_274_real_satisfied : solver_propagate_safety_wit_274_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_275_real_satisfied : solver_propagate_safety_wit_275_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_276_real_satisfied : solver_propagate_safety_wit_276_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_277_real_satisfied : solver_propagate_safety_wit_277_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_278_real_satisfied : solver_propagate_safety_wit_278_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_279_real_satisfied : solver_propagate_safety_wit_279_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_280_real_satisfied : solver_propagate_safety_wit_280_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_281_real_satisfied : solver_propagate_safety_wit_281_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_282_real_satisfied : solver_propagate_safety_wit_282_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_283_real_satisfied : solver_propagate_safety_wit_283_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_284_real_satisfied : solver_propagate_safety_wit_284_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_285_real_satisfied : solver_propagate_safety_wit_285_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_286_real_satisfied : solver_propagate_safety_wit_286_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_287_real_satisfied : solver_propagate_safety_wit_287_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_288_real_satisfied : solver_propagate_safety_wit_288_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_289_real_satisfied : solver_propagate_safety_wit_289_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_290_real_satisfied : solver_propagate_safety_wit_290_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_291_real_satisfied : solver_propagate_safety_wit_291_real_satisfied.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_292_unit_success : solver_propagate_safety_wit_292_unit_success.
+Proof. Admitted.
+
+Lemma proof_of_solver_propagate_safety_wit_293_real_migrated : solver_propagate_safety_wit_293_real_migrated.
 Proof. Admitted.
 
 Lemma proof_of_solver_propagate_entail_wit_3_1_scan_move : solver_propagate_entail_wit_3_1_scan_move.

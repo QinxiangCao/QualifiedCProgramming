@@ -657,6 +657,25 @@ forall (PreH1 : (i = (0 : Int))) (PreH2 : ((0 : Int) <= ((i * width) + j))) (Pre
 
 noncomputable def zeroOneKnapsack_safety_wit_24 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (weights : Int) (values : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (width : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (i = (0 : Int))) (PreH2 : ((0 : Int) <= ((i * width) + j))) (PreH3 : (((i * width) + j) < ((n + 1) * (capacity + 1)))) (PreH4 : (j <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (width <= INT_MAX)) (PreH7 : (capacity <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (j >= INT_MIN)) (PreH10 : (i >= INT_MIN)) (PreH11 : (width >= INT_MIN)) (PreH12 : (capacity >= INT_MIN)) (PreH13 : (n >= INT_MIN)) (PreH14 : (j <= capacity)) (PreH15 : (width = (capacity + 1))) (PreH16 : ((0 : Int) <= n)) (PreH17 : (n <= 300)) (PreH18 : ((0 : Int) <= capacity)) (PreH19 : (capacity <= 300)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i <= n)) (PreH22 : ((0 : Int) <= j)) (PreH23 : (j <= (capacity + 1))) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) values_l)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dp_l)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (4000000)) dp_l)) (PreH29 : (KnapsackRowProgress weights_l values_l capacity dp_l i j)) ,
+  (intArray.seg ( &( "dp" ) ) (0 : Int) (((i * width) + j) + 1) (dp_l ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "dp" ) ) (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "width" ) )) # Int |-> (width))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) ((n + 1) * (capacity + 1)) 90601)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def zeroOneKnapsack_safety_wit_25 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (weights : Int) (values : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (width : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j = (0 : Int))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : ((0 : Int) <= ((i * width) + j))) (PreH4 : (((i * width) + j) < ((n + 1) * (capacity + 1)))) (PreH5 : (j <= INT_MAX)) (PreH6 : (i <= INT_MAX)) (PreH7 : (width <= INT_MAX)) (PreH8 : (capacity <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (j >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (width >= INT_MIN)) (PreH13 : (capacity >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (j <= capacity)) (PreH16 : (width = (capacity + 1))) (PreH17 : ((0 : Int) <= n)) (PreH18 : (n <= 300)) (PreH19 : ((0 : Int) <= capacity)) (PreH20 : (capacity <= 300)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i <= n)) (PreH23 : ((0 : Int) <= j)) (PreH24 : (j <= (capacity + 1))) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) values_l)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dp_l)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (4000000)) dp_l)) (PreH30 : (KnapsackRowProgress weights_l values_l capacity dp_l i j)) ,
   (intArray.seg ( &( "dp" ) ) (0 : Int) (((i * width) + j) + 1) (dp_l ++ ((0 : Int) :: (@List.nil Int))))
   ** (intArray.undef_seg ( &( "dp" ) ) (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
@@ -674,7 +693,26 @@ forall (PreH1 : (j = (0 : Int))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : ((0 : Int)
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def zeroOneKnapsack_safety_wit_25 : Prop :=
+noncomputable def zeroOneKnapsack_safety_wit_26 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (weights : Int) (values : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (width : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j = (0 : Int))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : ((0 : Int) <= ((i * width) + j))) (PreH4 : (((i * width) + j) < ((n + 1) * (capacity + 1)))) (PreH5 : (j <= INT_MAX)) (PreH6 : (i <= INT_MAX)) (PreH7 : (width <= INT_MAX)) (PreH8 : (capacity <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (j >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (width >= INT_MIN)) (PreH13 : (capacity >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (j <= capacity)) (PreH16 : (width = (capacity + 1))) (PreH17 : ((0 : Int) <= n)) (PreH18 : (n <= 300)) (PreH19 : ((0 : Int) <= capacity)) (PreH20 : (capacity <= 300)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i <= n)) (PreH23 : ((0 : Int) <= j)) (PreH24 : (j <= (capacity + 1))) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) values_l)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dp_l)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (4000000)) dp_l)) (PreH30 : (KnapsackRowProgress weights_l values_l capacity dp_l i j)) ,
+  (intArray.seg ( &( "dp" ) ) (0 : Int) (((i * width) + j) + 1) (dp_l ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "dp" ) ) (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "width" ) )) # Int |-> (width))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) ((n + 1) * (capacity + 1)) 90601)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def zeroOneKnapsack_safety_wit_27 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (weights : Int) (values : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (width : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : Int)))) - (0 : Int)) dp_l (0 : Int)) + (Znth (i - 1) values_l (0 : Int))) > (Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)))) (PreH2 : ((0 : Int) <= (((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : Int)))))) (PreH3 : ((((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : Int)))) < ((i * width) + j))) (PreH4 : ((Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)) <= INT_MAX)) (PreH5 : ((Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)) >= INT_MIN)) (PreH6 : ((Znth (i - 1) weights_l (0 : Int)) <= j)) (PreH7 : ((0 : Int) <= (((i - 1) * width) + j))) (PreH8 : ((((i - 1) * width) + j) < ((i * width) + j))) (PreH9 : (((i * width) + j) <= INT_MAX)) (PreH10 : ((i - 1) <= INT_MAX)) (PreH11 : ((Znth (i - 1) weights_l (0 : Int)) <= INT_MAX)) (PreH12 : ((Znth (i - 1) values_l (0 : Int)) <= INT_MAX)) (PreH13 : (((i * width) + j) >= INT_MIN)) (PreH14 : ((i - 1) >= INT_MIN)) (PreH15 : ((Znth (i - 1) weights_l (0 : Int)) >= INT_MIN)) (PreH16 : ((Znth (i - 1) values_l (0 : Int)) >= INT_MIN)) (PreH17 : (j ≠ (0 : Int))) (PreH18 : (i ≠ (0 : Int))) (PreH19 : ((0 : Int) <= ((i * width) + j))) (PreH20 : (((i * width) + j) < ((n + 1) * (capacity + 1)))) (PreH21 : (j <= INT_MAX)) (PreH22 : (i <= INT_MAX)) (PreH23 : (width <= INT_MAX)) (PreH24 : (capacity <= INT_MAX)) (PreH25 : (n <= INT_MAX)) (PreH26 : (j >= INT_MIN)) (PreH27 : (i >= INT_MIN)) (PreH28 : (width >= INT_MIN)) (PreH29 : (capacity >= INT_MIN)) (PreH30 : (n >= INT_MIN)) (PreH31 : (j <= capacity)) (PreH32 : (width = (capacity + 1))) (PreH33 : ((0 : Int) <= n)) (PreH34 : (n <= 300)) (PreH35 : ((0 : Int) <= capacity)) (PreH36 : (capacity <= 300)) (PreH37 : ((0 : Int) <= i)) (PreH38 : (i <= n)) (PreH39 : ((0 : Int) <= j)) (PreH40 : (j <= (capacity + 1))) (PreH41 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) values_l)) (PreH44 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dp_l)) (PreH45 : ((@Forall Int) ((GE.ge (α := Int)) (4000000)) dp_l)) (PreH46 : (KnapsackRowProgress weights_l values_l capacity dp_l i j)) ,
   (intArray.seg ( &( "dp" ) ) (0 : Int) (((i * width) + j) + 1) (dp_l ++ (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : Int)))) - (0 : Int)) dp_l (0 : Int)) + (Znth (i - 1) values_l (0 : Int))) :: (@List.nil Int))))
@@ -693,7 +731,26 @@ forall (PreH1 : (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def zeroOneKnapsack_safety_wit_26 : Prop :=
+noncomputable def zeroOneKnapsack_safety_wit_28 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (weights : Int) (values : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (width : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : Int)))) - (0 : Int)) dp_l (0 : Int)) + (Znth (i - 1) values_l (0 : Int))) > (Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)))) (PreH2 : ((0 : Int) <= (((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : Int)))))) (PreH3 : ((((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : Int)))) < ((i * width) + j))) (PreH4 : ((Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)) <= INT_MAX)) (PreH5 : ((Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)) >= INT_MIN)) (PreH6 : ((Znth (i - 1) weights_l (0 : Int)) <= j)) (PreH7 : ((0 : Int) <= (((i - 1) * width) + j))) (PreH8 : ((((i - 1) * width) + j) < ((i * width) + j))) (PreH9 : (((i * width) + j) <= INT_MAX)) (PreH10 : ((i - 1) <= INT_MAX)) (PreH11 : ((Znth (i - 1) weights_l (0 : Int)) <= INT_MAX)) (PreH12 : ((Znth (i - 1) values_l (0 : Int)) <= INT_MAX)) (PreH13 : (((i * width) + j) >= INT_MIN)) (PreH14 : ((i - 1) >= INT_MIN)) (PreH15 : ((Znth (i - 1) weights_l (0 : Int)) >= INT_MIN)) (PreH16 : ((Znth (i - 1) values_l (0 : Int)) >= INT_MIN)) (PreH17 : (j ≠ (0 : Int))) (PreH18 : (i ≠ (0 : Int))) (PreH19 : ((0 : Int) <= ((i * width) + j))) (PreH20 : (((i * width) + j) < ((n + 1) * (capacity + 1)))) (PreH21 : (j <= INT_MAX)) (PreH22 : (i <= INT_MAX)) (PreH23 : (width <= INT_MAX)) (PreH24 : (capacity <= INT_MAX)) (PreH25 : (n <= INT_MAX)) (PreH26 : (j >= INT_MIN)) (PreH27 : (i >= INT_MIN)) (PreH28 : (width >= INT_MIN)) (PreH29 : (capacity >= INT_MIN)) (PreH30 : (n >= INT_MIN)) (PreH31 : (j <= capacity)) (PreH32 : (width = (capacity + 1))) (PreH33 : ((0 : Int) <= n)) (PreH34 : (n <= 300)) (PreH35 : ((0 : Int) <= capacity)) (PreH36 : (capacity <= 300)) (PreH37 : ((0 : Int) <= i)) (PreH38 : (i <= n)) (PreH39 : ((0 : Int) <= j)) (PreH40 : (j <= (capacity + 1))) (PreH41 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) values_l)) (PreH44 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dp_l)) (PreH45 : ((@Forall Int) ((GE.ge (α := Int)) (4000000)) dp_l)) (PreH46 : (KnapsackRowProgress weights_l values_l capacity dp_l i j)) ,
+  (intArray.seg ( &( "dp" ) ) (0 : Int) (((i * width) + j) + 1) (dp_l ++ (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : Int)))) - (0 : Int)) dp_l (0 : Int)) + (Znth (i - 1) values_l (0 : Int))) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "dp" ) ) (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "width" ) )) # Int |-> (width))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full values n values_l)
+  ** (intArray.full weights n weights_l)
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** (intArray.undef_seg ( &( "dp" ) ) ((n + 1) * (capacity + 1)) 90601)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def zeroOneKnapsack_safety_wit_29 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (weights : Int) (values : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (width : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : Int)))) - (0 : Int)) dp_l (0 : Int)) + (Znth (i - 1) values_l (0 : Int))) <= (Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)))) (PreH2 : ((0 : Int) <= (((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : Int)))))) (PreH3 : ((((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : Int)))) < ((i * width) + j))) (PreH4 : ((Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)) <= INT_MAX)) (PreH5 : ((Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)) >= INT_MIN)) (PreH6 : ((Znth (i - 1) weights_l (0 : Int)) <= j)) (PreH7 : ((0 : Int) <= (((i - 1) * width) + j))) (PreH8 : ((((i - 1) * width) + j) < ((i * width) + j))) (PreH9 : (((i * width) + j) <= INT_MAX)) (PreH10 : ((i - 1) <= INT_MAX)) (PreH11 : ((Znth (i - 1) weights_l (0 : Int)) <= INT_MAX)) (PreH12 : ((Znth (i - 1) values_l (0 : Int)) <= INT_MAX)) (PreH13 : (((i * width) + j) >= INT_MIN)) (PreH14 : ((i - 1) >= INT_MIN)) (PreH15 : ((Znth (i - 1) weights_l (0 : Int)) >= INT_MIN)) (PreH16 : ((Znth (i - 1) values_l (0 : Int)) >= INT_MIN)) (PreH17 : (j ≠ (0 : Int))) (PreH18 : (i ≠ (0 : Int))) (PreH19 : ((0 : Int) <= ((i * width) + j))) (PreH20 : (((i * width) + j) < ((n + 1) * (capacity + 1)))) (PreH21 : (j <= INT_MAX)) (PreH22 : (i <= INT_MAX)) (PreH23 : (width <= INT_MAX)) (PreH24 : (capacity <= INT_MAX)) (PreH25 : (n <= INT_MAX)) (PreH26 : (j >= INT_MIN)) (PreH27 : (i >= INT_MIN)) (PreH28 : (width >= INT_MIN)) (PreH29 : (capacity >= INT_MIN)) (PreH30 : (n >= INT_MIN)) (PreH31 : (j <= capacity)) (PreH32 : (width = (capacity + 1))) (PreH33 : ((0 : Int) <= n)) (PreH34 : (n <= 300)) (PreH35 : ((0 : Int) <= capacity)) (PreH36 : (capacity <= 300)) (PreH37 : ((0 : Int) <= i)) (PreH38 : (i <= n)) (PreH39 : ((0 : Int) <= j)) (PreH40 : (j <= (capacity + 1))) (PreH41 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) values_l)) (PreH44 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dp_l)) (PreH45 : ((@Forall Int) ((GE.ge (α := Int)) (4000000)) dp_l)) (PreH46 : (KnapsackRowProgress weights_l values_l capacity dp_l i j)) ,
   (intArray.seg ( &( "dp" ) ) (0 : Int) (((i * width) + j) + 1) (dp_l ++ ((Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)) :: (@List.nil Int))))
@@ -712,7 +769,26 @@ forall (PreH1 : (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def zeroOneKnapsack_safety_wit_27 : Prop :=
+noncomputable def zeroOneKnapsack_safety_wit_30 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (weights : Int) (values : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (width : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : Int)))) - (0 : Int)) dp_l (0 : Int)) + (Znth (i - 1) values_l (0 : Int))) <= (Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)))) (PreH2 : ((0 : Int) <= (((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : Int)))))) (PreH3 : ((((i - 1) * width) + (j - (Znth (i - 1) weights_l (0 : Int)))) < ((i * width) + j))) (PreH4 : ((Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)) <= INT_MAX)) (PreH5 : ((Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)) >= INT_MIN)) (PreH6 : ((Znth (i - 1) weights_l (0 : Int)) <= j)) (PreH7 : ((0 : Int) <= (((i - 1) * width) + j))) (PreH8 : ((((i - 1) * width) + j) < ((i * width) + j))) (PreH9 : (((i * width) + j) <= INT_MAX)) (PreH10 : ((i - 1) <= INT_MAX)) (PreH11 : ((Znth (i - 1) weights_l (0 : Int)) <= INT_MAX)) (PreH12 : ((Znth (i - 1) values_l (0 : Int)) <= INT_MAX)) (PreH13 : (((i * width) + j) >= INT_MIN)) (PreH14 : ((i - 1) >= INT_MIN)) (PreH15 : ((Znth (i - 1) weights_l (0 : Int)) >= INT_MIN)) (PreH16 : ((Znth (i - 1) values_l (0 : Int)) >= INT_MIN)) (PreH17 : (j ≠ (0 : Int))) (PreH18 : (i ≠ (0 : Int))) (PreH19 : ((0 : Int) <= ((i * width) + j))) (PreH20 : (((i * width) + j) < ((n + 1) * (capacity + 1)))) (PreH21 : (j <= INT_MAX)) (PreH22 : (i <= INT_MAX)) (PreH23 : (width <= INT_MAX)) (PreH24 : (capacity <= INT_MAX)) (PreH25 : (n <= INT_MAX)) (PreH26 : (j >= INT_MIN)) (PreH27 : (i >= INT_MIN)) (PreH28 : (width >= INT_MIN)) (PreH29 : (capacity >= INT_MIN)) (PreH30 : (n >= INT_MIN)) (PreH31 : (j <= capacity)) (PreH32 : (width = (capacity + 1))) (PreH33 : ((0 : Int) <= n)) (PreH34 : (n <= 300)) (PreH35 : ((0 : Int) <= capacity)) (PreH36 : (capacity <= 300)) (PreH37 : ((0 : Int) <= i)) (PreH38 : (i <= n)) (PreH39 : ((0 : Int) <= j)) (PreH40 : (j <= (capacity + 1))) (PreH41 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) values_l)) (PreH44 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dp_l)) (PreH45 : ((@Forall Int) ((GE.ge (α := Int)) (4000000)) dp_l)) (PreH46 : (KnapsackRowProgress weights_l values_l capacity dp_l i j)) ,
+  (intArray.seg ( &( "dp" ) ) (0 : Int) (((i * width) + j) + 1) (dp_l ++ ((Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "dp" ) ) (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "width" ) )) # Int |-> (width))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full values n values_l)
+  ** (intArray.full weights n weights_l)
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** (intArray.undef_seg ( &( "dp" ) ) ((n + 1) * (capacity + 1)) 90601)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def zeroOneKnapsack_safety_wit_31 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (weights : Int) (values : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (width : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth (i - 1) weights_l (0 : Int)) > j)) (PreH2 : ((0 : Int) <= (((i - 1) * width) + j))) (PreH3 : ((((i - 1) * width) + j) < ((i * width) + j))) (PreH4 : (((i * width) + j) <= INT_MAX)) (PreH5 : ((i - 1) <= INT_MAX)) (PreH6 : ((Znth (i - 1) weights_l (0 : Int)) <= INT_MAX)) (PreH7 : ((Znth (i - 1) values_l (0 : Int)) <= INT_MAX)) (PreH8 : (((i * width) + j) >= INT_MIN)) (PreH9 : ((i - 1) >= INT_MIN)) (PreH10 : ((Znth (i - 1) weights_l (0 : Int)) >= INT_MIN)) (PreH11 : ((Znth (i - 1) values_l (0 : Int)) >= INT_MIN)) (PreH12 : (j ≠ (0 : Int))) (PreH13 : (i ≠ (0 : Int))) (PreH14 : ((0 : Int) <= ((i * width) + j))) (PreH15 : (((i * width) + j) < ((n + 1) * (capacity + 1)))) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (width <= INT_MAX)) (PreH19 : (capacity <= INT_MAX)) (PreH20 : (n <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (width >= INT_MIN)) (PreH24 : (capacity >= INT_MIN)) (PreH25 : (n >= INT_MIN)) (PreH26 : (j <= capacity)) (PreH27 : (width = (capacity + 1))) (PreH28 : ((0 : Int) <= n)) (PreH29 : (n <= 300)) (PreH30 : ((0 : Int) <= capacity)) (PreH31 : (capacity <= 300)) (PreH32 : ((0 : Int) <= i)) (PreH33 : (i <= n)) (PreH34 : ((0 : Int) <= j)) (PreH35 : (j <= (capacity + 1))) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) values_l)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dp_l)) (PreH40 : ((@Forall Int) ((GE.ge (α := Int)) (4000000)) dp_l)) (PreH41 : (KnapsackRowProgress weights_l values_l capacity dp_l i j)) ,
   (intArray.seg ( &( "dp" ) ) (0 : Int) (((i * width) + j) + 1) (dp_l ++ ((Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)) :: (@List.nil Int))))
@@ -731,7 +807,26 @@ forall (PreH1 : ((Znth (i - 1) weights_l (0 : Int)) > j)) (PreH2 : ((0 : Int) <=
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def zeroOneKnapsack_safety_wit_28 : Prop :=
+noncomputable def zeroOneKnapsack_safety_wit_32 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (weights : Int) (values : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (width : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth (i - 1) weights_l (0 : Int)) > j)) (PreH2 : ((0 : Int) <= (((i - 1) * width) + j))) (PreH3 : ((((i - 1) * width) + j) < ((i * width) + j))) (PreH4 : (((i * width) + j) <= INT_MAX)) (PreH5 : ((i - 1) <= INT_MAX)) (PreH6 : ((Znth (i - 1) weights_l (0 : Int)) <= INT_MAX)) (PreH7 : ((Znth (i - 1) values_l (0 : Int)) <= INT_MAX)) (PreH8 : (((i * width) + j) >= INT_MIN)) (PreH9 : ((i - 1) >= INT_MIN)) (PreH10 : ((Znth (i - 1) weights_l (0 : Int)) >= INT_MIN)) (PreH11 : ((Znth (i - 1) values_l (0 : Int)) >= INT_MIN)) (PreH12 : (j ≠ (0 : Int))) (PreH13 : (i ≠ (0 : Int))) (PreH14 : ((0 : Int) <= ((i * width) + j))) (PreH15 : (((i * width) + j) < ((n + 1) * (capacity + 1)))) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (width <= INT_MAX)) (PreH19 : (capacity <= INT_MAX)) (PreH20 : (n <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (width >= INT_MIN)) (PreH24 : (capacity >= INT_MIN)) (PreH25 : (n >= INT_MIN)) (PreH26 : (j <= capacity)) (PreH27 : (width = (capacity + 1))) (PreH28 : ((0 : Int) <= n)) (PreH29 : (n <= 300)) (PreH30 : ((0 : Int) <= capacity)) (PreH31 : (capacity <= 300)) (PreH32 : ((0 : Int) <= i)) (PreH33 : (i <= n)) (PreH34 : ((0 : Int) <= j)) (PreH35 : (j <= (capacity + 1))) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) values_l)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dp_l)) (PreH40 : ((@Forall Int) ((GE.ge (α := Int)) (4000000)) dp_l)) (PreH41 : (KnapsackRowProgress weights_l values_l capacity dp_l i j)) ,
+  (intArray.seg ( &( "dp" ) ) (0 : Int) (((i * width) + j) + 1) (dp_l ++ ((Znth ((((i - 1) * width) + j) - (0 : Int)) dp_l (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "dp" ) ) (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "width" ) )) # Int |-> (width))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full values n values_l)
+  ** (intArray.full weights n weights_l)
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** (intArray.undef_seg ( &( "dp" ) ) ((n + 1) * (capacity + 1)) 90601)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def zeroOneKnapsack_safety_wit_33 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (weights : Int) (values : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (width : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j > capacity)) (PreH2 : (width = (capacity + 1))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 300)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 300)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= (capacity + 1))) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) values_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dp_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (4000000)) dp_l)) (PreH16 : (KnapsackRowProgress weights_l values_l capacity dp_l i j)) ,
   ((( &( "weights" ) )) # Ptr |-> (weights))
@@ -749,7 +844,25 @@ forall (PreH1 : (j > capacity)) (PreH2 : (width = (capacity + 1))) (PreH3 : ((0 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def zeroOneKnapsack_safety_wit_29 : Prop :=
+noncomputable def zeroOneKnapsack_safety_wit_34 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (weights : Int) (values : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (width : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j > capacity)) (PreH2 : (width = (capacity + 1))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 300)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 300)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= (capacity + 1))) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) values_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dp_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (4000000)) dp_l)) (PreH16 : (KnapsackRowProgress weights_l values_l capacity dp_l i j)) ,
+  ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "width" ) )) # Int |-> (width))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.seg ( &( "dp" ) ) (0 : Int) ((i * width) + j) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (intArray.undef_seg ( &( "dp" ) ) ((n + 1) * (capacity + 1)) 90601)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def zeroOneKnapsack_safety_wit_35 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (weights : Int) (values : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (width : Int) ,
 forall (PreH1 : (width = (capacity + 1))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 300)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 300)) (PreH6 : (KnapsackMaxValue weights_l values_l n capacity (Znth ((n * width) + capacity) dp_l (0 : Int)))) (PreH7 : ((0 : Int) <= ((n * width) + capacity))) (PreH8 : (((n * width) + capacity) < ((n + 1) * (capacity + 1)))) ,
   ((( &( "result" ) )) # Int |->_)
@@ -766,7 +879,7 @@ forall (PreH1 : (width = (capacity + 1))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n
   “ (((n * width) + capacity) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((n * width) + capacity)) ”
 
-noncomputable def zeroOneKnapsack_safety_wit_30 : Prop :=
+noncomputable def zeroOneKnapsack_safety_wit_36 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (weights : Int) (values : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (width : Int) ,
 forall (PreH1 : (width = (capacity + 1))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 300)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 300)) (PreH6 : (KnapsackMaxValue weights_l values_l n capacity (Znth ((n * width) + capacity) dp_l (0 : Int)))) (PreH7 : ((0 : Int) <= ((n * width) + capacity))) (PreH8 : (((n * width) + capacity) < ((n + 1) * (capacity + 1)))) ,
   ((( &( "result" ) )) # Int |->_)
@@ -2108,6 +2221,12 @@ structure VC_Correct : Type where
   proof_of_zeroOneKnapsack_safety_wit_28 : zeroOneKnapsack_safety_wit_28
   proof_of_zeroOneKnapsack_safety_wit_29 : zeroOneKnapsack_safety_wit_29
   proof_of_zeroOneKnapsack_safety_wit_30 : zeroOneKnapsack_safety_wit_30
+  proof_of_zeroOneKnapsack_safety_wit_31 : zeroOneKnapsack_safety_wit_31
+  proof_of_zeroOneKnapsack_safety_wit_32 : zeroOneKnapsack_safety_wit_32
+  proof_of_zeroOneKnapsack_safety_wit_33 : zeroOneKnapsack_safety_wit_33
+  proof_of_zeroOneKnapsack_safety_wit_34 : zeroOneKnapsack_safety_wit_34
+  proof_of_zeroOneKnapsack_safety_wit_35 : zeroOneKnapsack_safety_wit_35
+  proof_of_zeroOneKnapsack_safety_wit_36 : zeroOneKnapsack_safety_wit_36
   proof_of_zeroOneKnapsack_return_wit_1 : zeroOneKnapsack_return_wit_1
   proof_of_zeroOneKnapsack_partial_solve_wit_1 : zeroOneKnapsack_partial_solve_wit_1
   proof_of_zeroOneKnapsack_partial_solve_wit_2 : zeroOneKnapsack_partial_solve_wit_2

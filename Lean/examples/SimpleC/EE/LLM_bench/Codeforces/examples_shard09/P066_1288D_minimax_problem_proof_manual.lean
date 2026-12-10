@@ -99,6 +99,12 @@ theorem proof_of_feasible_safety_wit_2_split_goal_4 : feasible_safety_wit_2_spli
   dump_pre_spatial
   omega
 
+theorem proof_of_feasible_safety_wit_2_split_goal_5 : feasible_safety_wit_2_split_goal_5 := by
+  unfold feasible_safety_wit_2_split_goal_5
+  intro rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  dump_pre_spatial
+  omega
+
 theorem proof_of_feasible_safety_wit_2 : feasible_safety_wit_2 := by
   unfold feasible_safety_wit_2
   right
@@ -108,44 +114,52 @@ theorem proof_of_feasible_safety_wit_2 : feasible_safety_wit_2 := by
   · exact proof_of_feasible_safety_wit_2_split_goal_2 rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   · exact proof_of_feasible_safety_wit_2_split_goal_3 rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   · exact proof_of_feasible_safety_wit_2_split_goal_4 rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  · exact proof_of_feasible_safety_wit_2_split_goal_5 rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
 
-theorem proof_of_feasible_safety_wit_14_split_goal_1 : feasible_safety_wit_14_split_goal_1 := by
-  unfold feasible_safety_wit_14_split_goal_1
+theorem proof_of_feasible_safety_wit_15_split_goal_1 : feasible_safety_wit_15_split_goal_1 := by
+  unfold feasible_safety_wit_15_split_goal_1
   intro rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   dump_pre_spatial
   have h0 : 0≤j := by omega
   have h8 : j≤8 := by omega
   interval_cases j <;> decide
 
-theorem proof_of_feasible_safety_wit_14_split_goal_2 : feasible_safety_wit_14_split_goal_2 := by
-  unfold feasible_safety_wit_14_split_goal_2
+theorem proof_of_feasible_safety_wit_15_split_goal_2 : feasible_safety_wit_15_split_goal_2 := by
+  unfold feasible_safety_wit_15_split_goal_2
   intro rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   dump_pre_spatial
   have h0 : 0≤j := by omega
   have h8 : j≤8 := by omega
   interval_cases j <;> decide
 
-theorem proof_of_feasible_safety_wit_14_split_goal_3 : feasible_safety_wit_14_split_goal_3 := by
-  unfold feasible_safety_wit_14_split_goal_3
+theorem proof_of_feasible_safety_wit_15_split_goal_3 : feasible_safety_wit_15_split_goal_3 := by
+  unfold feasible_safety_wit_15_split_goal_3
   intro rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   dump_pre_spatial
   omega
 
-theorem proof_of_feasible_safety_wit_14_split_goal_4 : feasible_safety_wit_14_split_goal_4 := by
-  unfold feasible_safety_wit_14_split_goal_4
+theorem proof_of_feasible_safety_wit_15_split_goal_4 : feasible_safety_wit_15_split_goal_4 := by
+  unfold feasible_safety_wit_15_split_goal_4
   intro rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   dump_pre_spatial
   omega
 
-theorem proof_of_feasible_safety_wit_14 : feasible_safety_wit_14 := by
-  unfold feasible_safety_wit_14
+theorem proof_of_feasible_safety_wit_15_split_goal_5 : feasible_safety_wit_15_split_goal_5 := by
+  unfold feasible_safety_wit_15_split_goal_5
+  intro rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  dump_pre_spatial
+  omega
+
+theorem proof_of_feasible_safety_wit_15 : feasible_safety_wit_15 := by
+  unfold feasible_safety_wit_15
   right
   intro rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   split_pures
-  · exact proof_of_feasible_safety_wit_14_split_goal_1 rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-  · exact proof_of_feasible_safety_wit_14_split_goal_2 rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-  · exact proof_of_feasible_safety_wit_14_split_goal_3 rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-  · exact proof_of_feasible_safety_wit_14_split_goal_4 rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  · exact proof_of_feasible_safety_wit_15_split_goal_1 rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  · exact proof_of_feasible_safety_wit_15_split_goal_2 rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  · exact proof_of_feasible_safety_wit_15_split_goal_3 rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  · exact proof_of_feasible_safety_wit_15_split_goal_4 rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  · exact proof_of_feasible_safety_wit_15_split_goal_5 rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
 
 theorem proof_of_feasible_entail_wit_1 : feasible_entail_wit_1 := by
   unfold feasible_entail_wit_1
@@ -229,7 +243,7 @@ theorem proof_of_feasible_entail_wit_5_1_split_goal_1 : feasible_entail_wit_5_1_
   unfold feasible_entail_wit_5_1_split_goal_1
   intro rows old_bi old_bj a_pre n_pre m_pre x_pre reps_2 full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   dump_pre_spatial
-  rw [signed_shift j (by omega)]
+  rw [shift_one j (by omega)]
   rw [Znth_indep rows i __default__List_Z [] (by omega)] at PreH3
   exact row_mask_set_next__row_mask_step rows x_pre i j mask (by omega) PreH29 PreH3
 
@@ -237,7 +251,7 @@ theorem proof_of_feasible_entail_wit_5_1_split_goal_2 : feasible_entail_wit_5_1_
   unfold feasible_entail_wit_5_1_split_goal_2
   intro rows old_bi old_bj a_pre n_pre m_pre x_pre reps_2 full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   dump_pre_spatial
-  rw [signed_shift j (by omega)]
+  rw [shift_one j (by omega)]
   rw [Znth_indep rows i __default__List_Z [] (by omega)] at PreH3
   have hn := row_mask_set_next__row_mask_step rows x_pre i j mask (by omega) PreH29 PreH3
   have hb:=hn.1
@@ -249,7 +263,7 @@ theorem proof_of_feasible_entail_wit_5_1_split_goal_3 : feasible_entail_wit_5_1_
   unfold feasible_entail_wit_5_1_split_goal_3
   intro rows old_bi old_bj a_pre n_pre m_pre x_pre reps_2 full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   dump_pre_spatial
-  rw [signed_shift j (by omega)]
+  rw [shift_one j (by omega)]
   rw [Znth_indep rows i __default__List_Z [] (by omega)] at PreH3
   exact (row_mask_set_next__row_mask_step rows x_pre i j mask (by omega) PreH29 PreH3).1.1
 

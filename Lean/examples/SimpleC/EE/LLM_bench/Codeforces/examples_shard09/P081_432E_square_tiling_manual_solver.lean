@@ -42,16 +42,16 @@ private theorem shape_full (x n : Int) :
     charArray.full_shape x n |-- EX l : List Int, charArray.full x n l := by
   apply shape_rec
 
-theorem proof_of_solver_safety_wit_18_split_goal_1 : solver_safety_wit_18_split_goal_1 := by
+theorem proof_of_solver_safety_wit_20_split_goal_1 : solver_safety_wit_20_split_goal_1 := by
   intro n_pre m_pre g_pre i j t c grid available PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
   dump_pre_spatial
   exact False.elim (PreH17 available (by omega) PreH20)
 
-theorem proof_of_solver_safety_wit_18 : solver_safety_wit_18 := by
-  unfold solver_safety_wit_18
+theorem proof_of_solver_safety_wit_20 : solver_safety_wit_20 := by
+  unfold solver_safety_wit_20
   right
   intro n_pre m_pre g_pre i j t c grid available PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
-  exact proof_of_solver_safety_wit_18_split_goal_1 n_pre m_pre g_pre i j t c grid available PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  exact proof_of_solver_safety_wit_20_split_goal_1 n_pre m_pre g_pre i j t c grid available PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
 
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   unfold solver_entail_wit_1

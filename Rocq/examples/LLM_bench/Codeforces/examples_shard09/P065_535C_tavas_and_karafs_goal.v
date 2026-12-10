@@ -3,6 +3,121 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P065_535C_tavas_and_karafs_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i64; i64;  * i64;  * i64;  * i64; i32;  * i64], void)%ctype :=
+  fun F =>
+ALL (_ : Inhabited ((Z * Z) * Z)),
+ALL (queries: (@list ((Z * Z) * Z))),
+ALL (left_limits: (@list Z)),
+ALL (times: (@list Z)),
+ALL (maxima: (@list Z)),
+HoareFun ([i64; i64;  * i64;  * i64;  * i64; i32;  * i64], void)%ctype
+  (fun '((_ as A), ((_ as B), ((_ as ql), ((_ as qt), ((_ as qm), ((_ as n), (_ as out))))))) =>
+  (“ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth i queries inhabitant))) <= 1000000))) ”
+  &&  “ (n = ((@Zlength ((Z * Z) * Z)) (queries))) ”
+  &&  “ (((@Zlength Z) (left_limits)) = n) ”
+  &&  “ (((@Zlength Z) (times)) = n) ”
+  &&  “ (((@Zlength Z) (maxima)) = n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((Znth i left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ ((Znth i times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ ((Znth i maxima 0) = ((@snd (Z * Z) Z) ((Znth i queries inhabitant)))))) ”
+  &&  (Int64Array.full ql n left_limits )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.full_shape out n )))
+  (fun '((_ as A), ((_ as B), ((_ as ql), ((_ as qt), ((_ as qm), ((_ as n), (_ as out))))))) (_ : unit) =>
+  (EX (result: (@list Z)) ,
+  “ (Spec A B queries result ) ”
+  &&  (Int64Array.full ql n left_limits )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.full out n result )))
+  F.
+End solver.
+Module answer_query.
+Definition default : naive_C_Rules.Spec ([i64; i64; i64; i64; i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64; i64; i64; i64; i64], i64)%ctype
+  (fun '((_ as A), ((_ as B), ((_ as l), ((_ as t), (_ as m))))) =>
+  (“ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= 1000000) ”
+  &&  “ (1 <= t) ”
+  &&  “ (t <= 1000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000) ”
+  &&  emp))
+  (fun '((_ as A), ((_ as B), ((_ as l), ((_ as t), (_ as m))))) retval =>
+  (“ ((-1) <= retval) ”
+  &&  “ (retval <= 2000000) ”
+  &&  “ (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) (l) (t))) (m)) retval ) ”
+  &&  emp))
+  F.
+End answer_query.
+Module range_sum.
+Definition default : naive_C_Rules.Spec ([i64; i64; i64; i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64; i64; i64; i64], i64)%ctype
+  (fun '((_ as A), ((_ as B), ((_ as l), (_ as r)))) =>
+  (“ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= l) ”
+  &&  “ (l <= r) ”
+  &&  “ (r <= 2000000) ”
+  &&  emp))
+  (fun '((_ as A), ((_ as B), ((_ as l), (_ as r)))) retval =>
+  (“ (retval = (((((A + ((l - 1 ) * B ) ) + A ) + ((r - 1 ) * B ) ) * ((r - l ) + 1 ) ) ÷ 2 )) ”
+  &&  emp))
+  F.
+End range_sum.
+Module height.
+Definition default : naive_C_Rules.Spec ([i64; i64; i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64; i64; i64], i64)%ctype
+  (fun '((_ as A), ((_ as B), (_ as i))) =>
+  (“ (1 <= A) ”
+  &&  “ (A <= 1000000) ”
+  &&  “ (1 <= B) ”
+  &&  “ (B <= 1000000) ”
+  &&  “ (1 <= i) ”
+  &&  “ (i <= 2000000) ”
+  &&  emp))
+  (fun '((_ as A), ((_ as B), (_ as i))) retval =>
+  (“ (retval = (A + ((i - 1 ) * B ) )) ”
+  &&  emp))
+  F.
+End height.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module answer_query.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "answer_query" ) ) Specs.answer_query.default.
+End answer_query.
+Module range_sum.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "range_sum" ) ) Specs.range_sum.default.
+End range_sum.
+Module height.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "height" ) ) Specs.height.default.
+End height.
+End FnPtrSpec.
+
 (*----- Function height -----*)
 
 Definition height_safety_wit_1 :=
@@ -1054,6 +1169,26 @@ forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
+Definition solver_safety_wit_3 :=
+forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z) (result: (@list Z)) (i: Z) (retval: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((-1) <= retval)) (PreH2 : (retval <= 2000000)) (PreH3 : (QueryAnswer A B ((@pair (Z * Z) Z) (((@pair Z Z) ((Znth i left_limits 0)) ((Znth i times 0)))) ((Znth i maxima 0))) retval )) (PreH4 : (i < n)) (PreH5 : (1 <= A)) (PreH6 : (A <= 1000000)) (PreH7 : (1 <= B)) (PreH8 : (B <= 1000000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 100000)) (PreH11 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH12 : (((@Zlength Z) (left_limits)) = n)) (PreH13 : (((@Zlength Z) (times)) = n)) (PreH14 : (((@Zlength Z) (maxima)) = n)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth k queries inhabitant))) <= 1000000)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((Znth k left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant)))))) /\ ((Znth k times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth k queries inhabitant))))))) /\ ((Znth k maxima 0) = ((@snd (Z * Z) Z) ((Znth k queries inhabitant))))))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (result)) = i)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (QueryAnswer A B (Znth k queries inhabitant) (Znth k result 0) ))),
+  (Int64Array.seg out 0 (i + 1 ) ((@app Z) (result) (((@cons Z) (retval) ((@nil Z))))) )
+  **  (Int64Array.undef_seg out (i + 1 ) n )
+  **  (Int64Array.full qm n maxima )
+  **  (Int64Array.full qt n times )
+  **  (Int64Array.full ql n left_limits )
+  **  ((( &( "A" ) )) # Int64  |-> A)
+  **  ((( &( "B" ) )) # Int64  |-> B)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qt" ) )) # Ptr  |-> qt)
+  **  ((( &( "qm" ) )) # Ptr  |-> qm)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition solver_entail_wit_1 :=
 (
 forall (queries: (@list ((Z * Z) * Z))) (left_limits: (@list Z)) (times: (@list Z)) (maxima: (@list Z)) (A: Z) (B: Z) (ql: Z) (qt: Z) (qm: Z) (n: Z) (out: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (1 <= A)) (PreH2 : (A <= 1000000)) (PreH3 : (1 <= B)) (PreH4 : (B <= 1000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))) <= 1000000)) /\ (1 <= ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))) /\ (((@snd (Z * Z) Z) ((Znth i queries inhabitant))) <= 1000000)))) (PreH8 : (n = ((@Zlength ((Z * Z) * Z)) (queries)))) (PreH9 : (((@Zlength Z) (left_limits)) = n)) (PreH10 : (((@Zlength Z) (times)) = n)) (PreH11 : (((@Zlength Z) (maxima)) = n)) (PreH12 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((Znth i left_limits 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant)))))) /\ ((Znth i times 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i queries inhabitant))))))) /\ ((Znth i maxima 0) = ((@snd (Z * Z) Z) ((Znth i queries inhabitant))))))),
@@ -1586,6 +1721,7 @@ Axiom proof_of_answer_query_partial_solve_wit_4_pure : answer_query_partial_solv
 Axiom proof_of_answer_query_partial_solve_wit_4 : answer_query_partial_solve_wit_4.
 Axiom proof_of_solver_safety_wit_1 : solver_safety_wit_1.
 Axiom proof_of_solver_safety_wit_2 : solver_safety_wit_2.
+Axiom proof_of_solver_safety_wit_3 : solver_safety_wit_3.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_return_wit_1 : solver_return_wit_1.

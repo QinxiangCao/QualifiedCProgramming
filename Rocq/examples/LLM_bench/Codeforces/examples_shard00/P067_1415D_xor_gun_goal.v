@@ -3,6 +3,33 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as a), (_ as n)) =>
+  (“ (2 <= ((@Zlength Z) (values))) ”
+  &&  “ (((@Zlength Z) (values)) <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ ((i + 1 ) < ((@Zlength Z) (values)))) -> ((Znth i values 0) <= (Znth (i + 1 ) values 0))) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  (IntArray.full a n values )))
+  (fun '((_ as a), (_ as n)) retval =>
+  (“ (Spec values retval ) ”
+  &&  (IntArray.full a n values )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -208,6 +235,23 @@ forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (by_coun
 .
 
 Definition solver_safety_wit_15 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (by_count: Z) (bz: Z) (x: Z) (bx: Z)  (PreH1 : (x > 1)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (1 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (vx = (Znth (i - 1 ) values 0))) (PreH10 : (vy = (Znth i values 0))) (PreH11 : (vz = (Znth (i + 1 ) values 0))) (PreH12 : (by_count = 0)) (PreH13 : (bz = 0)) (PreH14 : (1 <= vx)) (PreH15 : (vx <= 1000000000)) (PreH16 : (1 <= vy)) (PreH17 : (vy <= 1000000000)) (PreH18 : (1 <= vz)) (PreH19 : (vz <= 1000000000)) (PreH20 : (1 <= x)) (PreH21 : (x <= vx)) (PreH22 : (0 <= bx)) (PreH23 : (bx <= 30)) (PreH24 : (BitScanState vx x bx )) (PreH25 : (NoEqualBitTriplePrefix values i )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "y" ) )) # Int  |-> vy)
+  **  ((( &( "z" ) )) # Int  |-> vz)
+  **  ((( &( "by_count" ) )) # Int  |-> by_count)
+  **  ((( &( "bz" ) )) # Int  |-> bz)
+  **  ((( &( "x" ) )) # Int  |-> (Z.shiftr x 1))
+  **  ((( &( "bx" ) )) # Int  |-> bx)
+  **  (IntArray.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_16 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (bz: Z) (bx: Z) (y: Z) (by_count: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH5 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH6 : (1 <= i)) (PreH7 : ((i + 1 ) < n)) (PreH8 : (vx = (Znth (i - 1 ) values 0))) (PreH9 : (vy = (Znth i values 0))) (PreH10 : (vz = (Znth (i + 1 ) values 0))) (PreH11 : (x = 1)) (PreH12 : (bz = 0)) (PreH13 : (1 <= vx)) (PreH14 : (vx <= 1000000000)) (PreH15 : (1 <= vy)) (PreH16 : (vy <= 1000000000)) (PreH17 : (1 <= vz)) (PreH18 : (vz <= 1000000000)) (PreH19 : (0 <= bx)) (PreH20 : (bx <= 30)) (PreH21 : (BitScanState vx x bx )) (PreH22 : (1 <= y)) (PreH23 : (y <= vy)) (PreH24 : (0 <= by_count)) (PreH25 : (by_count <= 30)) (PreH26 : (BitScanState vy y by_count )) (PreH27 : (NoEqualBitTriplePrefix values i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -224,7 +268,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_17 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (bz: Z) (bx: Z) (y: Z) (by_count: Z)  (PreH1 : (y > 1)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (1 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (vx = (Znth (i - 1 ) values 0))) (PreH10 : (vy = (Znth i values 0))) (PreH11 : (vz = (Znth (i + 1 ) values 0))) (PreH12 : (x = 1)) (PreH13 : (bz = 0)) (PreH14 : (1 <= vx)) (PreH15 : (vx <= 1000000000)) (PreH16 : (1 <= vy)) (PreH17 : (vy <= 1000000000)) (PreH18 : (1 <= vz)) (PreH19 : (vz <= 1000000000)) (PreH20 : (0 <= bx)) (PreH21 : (bx <= 30)) (PreH22 : (BitScanState vx x bx )) (PreH23 : (1 <= y)) (PreH24 : (y <= vy)) (PreH25 : (0 <= by_count)) (PreH26 : (by_count <= 30)) (PreH27 : (BitScanState vy y by_count )) (PreH28 : (NoEqualBitTriplePrefix values i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -242,7 +286,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (
   &&  “ (0 <= 1) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_18 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (bz: Z) (bx: Z) (y: Z) (by_count: Z)  (PreH1 : (y > 1)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (1 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (vx = (Znth (i - 1 ) values 0))) (PreH10 : (vy = (Znth i values 0))) (PreH11 : (vz = (Znth (i + 1 ) values 0))) (PreH12 : (x = 1)) (PreH13 : (bz = 0)) (PreH14 : (1 <= vx)) (PreH15 : (vx <= 1000000000)) (PreH16 : (1 <= vy)) (PreH17 : (vy <= 1000000000)) (PreH18 : (1 <= vz)) (PreH19 : (vz <= 1000000000)) (PreH20 : (0 <= bx)) (PreH21 : (bx <= 30)) (PreH22 : (BitScanState vx x bx )) (PreH23 : (1 <= y)) (PreH24 : (y <= vy)) (PreH25 : (0 <= by_count)) (PreH26 : (by_count <= 30)) (PreH27 : (BitScanState vy y by_count )) (PreH28 : (NoEqualBitTriplePrefix values i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -259,7 +303,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_19 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (bz: Z) (bx: Z) (y: Z) (by_count: Z)  (PreH1 : (y > 1)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (1 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (vx = (Znth (i - 1 ) values 0))) (PreH10 : (vy = (Znth i values 0))) (PreH11 : (vz = (Znth (i + 1 ) values 0))) (PreH12 : (x = 1)) (PreH13 : (bz = 0)) (PreH14 : (1 <= vx)) (PreH15 : (vx <= 1000000000)) (PreH16 : (1 <= vy)) (PreH17 : (vy <= 1000000000)) (PreH18 : (1 <= vz)) (PreH19 : (vz <= 1000000000)) (PreH20 : (0 <= bx)) (PreH21 : (bx <= 30)) (PreH22 : (BitScanState vx x bx )) (PreH23 : (1 <= y)) (PreH24 : (y <= vy)) (PreH25 : (0 <= by_count)) (PreH26 : (by_count <= 30)) (PreH27 : (BitScanState vy y by_count )) (PreH28 : (NoEqualBitTriplePrefix values i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -276,43 +320,25 @@ forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (
   &&  “ ((INT_MIN) <= (by_count + 1 )) ”
 .
 
-Definition solver_safety_wit_19 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (y: Z) (bx: Z) (by_count: Z) (z: Z) (bz: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH5 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH6 : (1 <= i)) (PreH7 : ((i + 1 ) < n)) (PreH8 : (vx = (Znth (i - 1 ) values 0))) (PreH9 : (vy = (Znth i values 0))) (PreH10 : (vz = (Znth (i + 1 ) values 0))) (PreH11 : (x = 1)) (PreH12 : (y = 1)) (PreH13 : (1 <= vx)) (PreH14 : (vx <= 1000000000)) (PreH15 : (1 <= vy)) (PreH16 : (vy <= 1000000000)) (PreH17 : (1 <= vz)) (PreH18 : (vz <= 1000000000)) (PreH19 : (0 <= bx)) (PreH20 : (bx <= 30)) (PreH21 : (BitScanState vx x bx )) (PreH22 : (0 <= by_count)) (PreH23 : (by_count <= 30)) (PreH24 : (BitScanState vy y by_count )) (PreH25 : (1 <= z)) (PreH26 : (z <= vz)) (PreH27 : (0 <= bz)) (PreH28 : (bz <= 30)) (PreH29 : (BitScanState vz z bz )) (PreH30 : (NoEqualBitTriplePrefix values i )),
+Definition solver_safety_wit_20 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (bz: Z) (bx: Z) (y: Z) (by_count: Z)  (PreH1 : (y > 1)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (1 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (vx = (Znth (i - 1 ) values 0))) (PreH10 : (vy = (Znth i values 0))) (PreH11 : (vz = (Znth (i + 1 ) values 0))) (PreH12 : (x = 1)) (PreH13 : (bz = 0)) (PreH14 : (1 <= vx)) (PreH15 : (vx <= 1000000000)) (PreH16 : (1 <= vy)) (PreH17 : (vy <= 1000000000)) (PreH18 : (1 <= vz)) (PreH19 : (vz <= 1000000000)) (PreH20 : (0 <= bx)) (PreH21 : (bx <= 30)) (PreH22 : (BitScanState vx x bx )) (PreH23 : (1 <= y)) (PreH24 : (y <= vy)) (PreH25 : (0 <= by_count)) (PreH26 : (by_count <= 30)) (PreH27 : (BitScanState vy y by_count )) (PreH28 : (NoEqualBitTriplePrefix values i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "y" ) )) # Int  |-> y)
-  **  ((( &( "bx" ) )) # Int  |-> bx)
-  **  ((( &( "by_count" ) )) # Int  |-> by_count)
-  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "z" ) )) # Int  |-> vz)
   **  ((( &( "bz" ) )) # Int  |-> bz)
+  **  ((( &( "bx" ) )) # Int  |-> bx)
+  **  ((( &( "y" ) )) # Int  |-> (Z.shiftr y 1))
+  **  ((( &( "by_count" ) )) # Int  |-> by_count)
   **  (IntArray.full a n values )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_20 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (y: Z) (bx: Z) (by_count: Z) (z: Z) (bz: Z)  (PreH1 : (z > 1)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (1 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (vx = (Znth (i - 1 ) values 0))) (PreH10 : (vy = (Znth i values 0))) (PreH11 : (vz = (Znth (i + 1 ) values 0))) (PreH12 : (x = 1)) (PreH13 : (y = 1)) (PreH14 : (1 <= vx)) (PreH15 : (vx <= 1000000000)) (PreH16 : (1 <= vy)) (PreH17 : (vy <= 1000000000)) (PreH18 : (1 <= vz)) (PreH19 : (vz <= 1000000000)) (PreH20 : (0 <= bx)) (PreH21 : (bx <= 30)) (PreH22 : (BitScanState vx x bx )) (PreH23 : (0 <= by_count)) (PreH24 : (by_count <= 30)) (PreH25 : (BitScanState vy y by_count )) (PreH26 : (1 <= z)) (PreH27 : (z <= vz)) (PreH28 : (0 <= bz)) (PreH29 : (bz <= 30)) (PreH30 : (BitScanState vz z bz )) (PreH31 : (NoEqualBitTriplePrefix values i )),
-  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "y" ) )) # Int  |-> y)
-  **  ((( &( "bx" ) )) # Int  |-> bx)
-  **  ((( &( "by_count" ) )) # Int  |-> by_count)
-  **  ((( &( "z" ) )) # Int  |-> z)
-  **  ((( &( "bz" ) )) # Int  |-> bz)
-  **  (IntArray.full a n values )
-|--
-  “ (0 <= z) ”
-  &&  “ (1 <= 31) ”
-  &&  “ (0 <= 1) ”
-.
-
 Definition solver_safety_wit_21 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (y: Z) (bx: Z) (by_count: Z) (z: Z) (bz: Z)  (PreH1 : (z > 1)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (1 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (vx = (Znth (i - 1 ) values 0))) (PreH10 : (vy = (Znth i values 0))) (PreH11 : (vz = (Znth (i + 1 ) values 0))) (PreH12 : (x = 1)) (PreH13 : (y = 1)) (PreH14 : (1 <= vx)) (PreH15 : (vx <= 1000000000)) (PreH16 : (1 <= vy)) (PreH17 : (vy <= 1000000000)) (PreH18 : (1 <= vz)) (PreH19 : (vz <= 1000000000)) (PreH20 : (0 <= bx)) (PreH21 : (bx <= 30)) (PreH22 : (BitScanState vx x bx )) (PreH23 : (0 <= by_count)) (PreH24 : (by_count <= 30)) (PreH25 : (BitScanState vy y by_count )) (PreH26 : (1 <= z)) (PreH27 : (z <= vz)) (PreH28 : (0 <= bz)) (PreH29 : (bz <= 30)) (PreH30 : (BitScanState vz z bz )) (PreH31 : (NoEqualBitTriplePrefix values i )),
+forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (y: Z) (bx: Z) (by_count: Z) (z: Z) (bz: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH5 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH6 : (1 <= i)) (PreH7 : ((i + 1 ) < n)) (PreH8 : (vx = (Znth (i - 1 ) values 0))) (PreH9 : (vy = (Znth i values 0))) (PreH10 : (vz = (Znth (i + 1 ) values 0))) (PreH11 : (x = 1)) (PreH12 : (y = 1)) (PreH13 : (1 <= vx)) (PreH14 : (vx <= 1000000000)) (PreH15 : (1 <= vy)) (PreH16 : (vy <= 1000000000)) (PreH17 : (1 <= vz)) (PreH18 : (vz <= 1000000000)) (PreH19 : (0 <= bx)) (PreH20 : (bx <= 30)) (PreH21 : (BitScanState vx x bx )) (PreH22 : (0 <= by_count)) (PreH23 : (by_count <= 30)) (PreH24 : (BitScanState vy y by_count )) (PreH25 : (1 <= z)) (PreH26 : (z <= vz)) (PreH27 : (0 <= bz)) (PreH28 : (bz <= 30)) (PreH29 : (BitScanState vz z bz )) (PreH30 : (NoEqualBitTriplePrefix values i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -337,16 +363,17 @@ forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (
   **  ((( &( "y" ) )) # Int  |-> y)
   **  ((( &( "bx" ) )) # Int  |-> bx)
   **  ((( &( "by_count" ) )) # Int  |-> by_count)
-  **  ((( &( "z" ) )) # Int  |-> (Z.shiftr z 1))
+  **  ((( &( "z" ) )) # Int  |-> z)
   **  ((( &( "bz" ) )) # Int  |-> bz)
   **  (IntArray.full a n values )
 |--
-  “ ((bz + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (bz + 1 )) ”
+  “ (0 <= z) ”
+  &&  “ (1 <= 31) ”
+  &&  “ (0 <= 1) ”
 .
 
 Definition solver_safety_wit_23 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (y: Z) (bx: Z) (by_count: Z) (z: Z) (bz: Z)  (PreH1 : (by_count = bz)) (PreH2 : (bx = by_count)) (PreH3 : (z <= 1)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH9 : (1 <= i)) (PreH10 : ((i + 1 ) < n)) (PreH11 : (vx = (Znth (i - 1 ) values 0))) (PreH12 : (vy = (Znth i values 0))) (PreH13 : (vz = (Znth (i + 1 ) values 0))) (PreH14 : (x = 1)) (PreH15 : (y = 1)) (PreH16 : (1 <= vx)) (PreH17 : (vx <= 1000000000)) (PreH18 : (1 <= vy)) (PreH19 : (vy <= 1000000000)) (PreH20 : (1 <= vz)) (PreH21 : (vz <= 1000000000)) (PreH22 : (0 <= bx)) (PreH23 : (bx <= 30)) (PreH24 : (BitScanState vx x bx )) (PreH25 : (0 <= by_count)) (PreH26 : (by_count <= 30)) (PreH27 : (BitScanState vy y by_count )) (PreH28 : (1 <= z)) (PreH29 : (z <= vz)) (PreH30 : (0 <= bz)) (PreH31 : (bz <= 30)) (PreH32 : (BitScanState vz z bz )) (PreH33 : (NoEqualBitTriplePrefix values i )),
+forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (y: Z) (bx: Z) (by_count: Z) (z: Z) (bz: Z)  (PreH1 : (z > 1)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (1 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (vx = (Znth (i - 1 ) values 0))) (PreH10 : (vy = (Znth i values 0))) (PreH11 : (vz = (Znth (i + 1 ) values 0))) (PreH12 : (x = 1)) (PreH13 : (y = 1)) (PreH14 : (1 <= vx)) (PreH15 : (vx <= 1000000000)) (PreH16 : (1 <= vy)) (PreH17 : (vy <= 1000000000)) (PreH18 : (1 <= vz)) (PreH19 : (vz <= 1000000000)) (PreH20 : (0 <= bx)) (PreH21 : (bx <= 30)) (PreH22 : (BitScanState vx x bx )) (PreH23 : (0 <= by_count)) (PreH24 : (by_count <= 30)) (PreH25 : (BitScanState vy y by_count )) (PreH26 : (1 <= z)) (PreH27 : (z <= vz)) (PreH28 : (0 <= bz)) (PreH29 : (bz <= 30)) (PreH30 : (BitScanState vz z bz )) (PreH31 : (NoEqualBitTriplePrefix values i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -363,6 +390,57 @@ forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (
 .
 
 Definition solver_safety_wit_24 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (y: Z) (bx: Z) (by_count: Z) (z: Z) (bz: Z)  (PreH1 : (z > 1)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (1 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (vx = (Znth (i - 1 ) values 0))) (PreH10 : (vy = (Znth i values 0))) (PreH11 : (vz = (Znth (i + 1 ) values 0))) (PreH12 : (x = 1)) (PreH13 : (y = 1)) (PreH14 : (1 <= vx)) (PreH15 : (vx <= 1000000000)) (PreH16 : (1 <= vy)) (PreH17 : (vy <= 1000000000)) (PreH18 : (1 <= vz)) (PreH19 : (vz <= 1000000000)) (PreH20 : (0 <= bx)) (PreH21 : (bx <= 30)) (PreH22 : (BitScanState vx x bx )) (PreH23 : (0 <= by_count)) (PreH24 : (by_count <= 30)) (PreH25 : (BitScanState vy y by_count )) (PreH26 : (1 <= z)) (PreH27 : (z <= vz)) (PreH28 : (0 <= bz)) (PreH29 : (bz <= 30)) (PreH30 : (BitScanState vz z bz )) (PreH31 : (NoEqualBitTriplePrefix values i )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
+  **  ((( &( "bx" ) )) # Int  |-> bx)
+  **  ((( &( "by_count" ) )) # Int  |-> by_count)
+  **  ((( &( "z" ) )) # Int  |-> (Z.shiftr z 1))
+  **  ((( &( "bz" ) )) # Int  |-> bz)
+  **  (IntArray.full a n values )
+|--
+  “ ((bz + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (bz + 1 )) ”
+.
+
+Definition solver_safety_wit_25 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (y: Z) (bx: Z) (by_count: Z) (z: Z) (bz: Z)  (PreH1 : (z > 1)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (1 <= i)) (PreH8 : ((i + 1 ) < n)) (PreH9 : (vx = (Znth (i - 1 ) values 0))) (PreH10 : (vy = (Znth i values 0))) (PreH11 : (vz = (Znth (i + 1 ) values 0))) (PreH12 : (x = 1)) (PreH13 : (y = 1)) (PreH14 : (1 <= vx)) (PreH15 : (vx <= 1000000000)) (PreH16 : (1 <= vy)) (PreH17 : (vy <= 1000000000)) (PreH18 : (1 <= vz)) (PreH19 : (vz <= 1000000000)) (PreH20 : (0 <= bx)) (PreH21 : (bx <= 30)) (PreH22 : (BitScanState vx x bx )) (PreH23 : (0 <= by_count)) (PreH24 : (by_count <= 30)) (PreH25 : (BitScanState vy y by_count )) (PreH26 : (1 <= z)) (PreH27 : (z <= vz)) (PreH28 : (0 <= bz)) (PreH29 : (bz <= 30)) (PreH30 : (BitScanState vz z bz )) (PreH31 : (NoEqualBitTriplePrefix values i )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
+  **  ((( &( "bx" ) )) # Int  |-> bx)
+  **  ((( &( "by_count" ) )) # Int  |-> by_count)
+  **  ((( &( "z" ) )) # Int  |-> (Z.shiftr z 1))
+  **  ((( &( "bz" ) )) # Int  |-> bz)
+  **  (IntArray.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_26 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (y: Z) (bx: Z) (by_count: Z) (z: Z) (bz: Z)  (PreH1 : (by_count = bz)) (PreH2 : (bx = by_count)) (PreH3 : (z <= 1)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH9 : (1 <= i)) (PreH10 : ((i + 1 ) < n)) (PreH11 : (vx = (Znth (i - 1 ) values 0))) (PreH12 : (vy = (Znth i values 0))) (PreH13 : (vz = (Znth (i + 1 ) values 0))) (PreH14 : (x = 1)) (PreH15 : (y = 1)) (PreH16 : (1 <= vx)) (PreH17 : (vx <= 1000000000)) (PreH18 : (1 <= vy)) (PreH19 : (vy <= 1000000000)) (PreH20 : (1 <= vz)) (PreH21 : (vz <= 1000000000)) (PreH22 : (0 <= bx)) (PreH23 : (bx <= 30)) (PreH24 : (BitScanState vx x bx )) (PreH25 : (0 <= by_count)) (PreH26 : (by_count <= 30)) (PreH27 : (BitScanState vy y by_count )) (PreH28 : (1 <= z)) (PreH29 : (z <= vz)) (PreH30 : (0 <= bz)) (PreH31 : (bz <= 30)) (PreH32 : (BitScanState vz z bz )) (PreH33 : (NoEqualBitTriplePrefix values i )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
+  **  ((( &( "bx" ) )) # Int  |-> bx)
+  **  ((( &( "by_count" ) )) # Int  |-> by_count)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "bz" ) )) # Int  |-> bz)
+  **  (IntArray.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_27 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (y: Z) (bx: Z) (by_count: Z) (z: Z) (bz: Z)  (PreH1 : (bx <> by_count)) (PreH2 : (z <= 1)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH8 : (1 <= i)) (PreH9 : ((i + 1 ) < n)) (PreH10 : (vx = (Znth (i - 1 ) values 0))) (PreH11 : (vy = (Znth i values 0))) (PreH12 : (vz = (Znth (i + 1 ) values 0))) (PreH13 : (x = 1)) (PreH14 : (y = 1)) (PreH15 : (1 <= vx)) (PreH16 : (vx <= 1000000000)) (PreH17 : (1 <= vy)) (PreH18 : (vy <= 1000000000)) (PreH19 : (1 <= vz)) (PreH20 : (vz <= 1000000000)) (PreH21 : (0 <= bx)) (PreH22 : (bx <= 30)) (PreH23 : (BitScanState vx x bx )) (PreH24 : (0 <= by_count)) (PreH25 : (by_count <= 30)) (PreH26 : (BitScanState vy y by_count )) (PreH27 : (1 <= z)) (PreH28 : (z <= vz)) (PreH29 : (0 <= bz)) (PreH30 : (bz <= 30)) (PreH31 : (BitScanState vz z bz )) (PreH32 : (NoEqualBitTriplePrefix values i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -373,7 +451,18 @@ forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_28 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (y: Z) (bx: Z) (by_count: Z) (z: Z) (bz: Z)  (PreH1 : (bx <> by_count)) (PreH2 : (z <= 1)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH8 : (1 <= i)) (PreH9 : ((i + 1 ) < n)) (PreH10 : (vx = (Znth (i - 1 ) values 0))) (PreH11 : (vy = (Znth i values 0))) (PreH12 : (vz = (Znth (i + 1 ) values 0))) (PreH13 : (x = 1)) (PreH14 : (y = 1)) (PreH15 : (1 <= vx)) (PreH16 : (vx <= 1000000000)) (PreH17 : (1 <= vy)) (PreH18 : (vy <= 1000000000)) (PreH19 : (1 <= vz)) (PreH20 : (vz <= 1000000000)) (PreH21 : (0 <= bx)) (PreH22 : (bx <= 30)) (PreH23 : (BitScanState vx x bx )) (PreH24 : (0 <= by_count)) (PreH25 : (by_count <= 30)) (PreH26 : (BitScanState vy y by_count )) (PreH27 : (1 <= z)) (PreH28 : (z <= vz)) (PreH29 : (0 <= bz)) (PreH30 : (bz <= 30)) (PreH31 : (BitScanState vz z bz )) (PreH32 : (NoEqualBitTriplePrefix values i )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_29 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (y: Z) (bx: Z) (by_count: Z) (z: Z) (bz: Z)  (PreH1 : (by_count <> bz)) (PreH2 : (bx = by_count)) (PreH3 : (z <= 1)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH9 : (1 <= i)) (PreH10 : ((i + 1 ) < n)) (PreH11 : (vx = (Znth (i - 1 ) values 0))) (PreH12 : (vy = (Znth i values 0))) (PreH13 : (vz = (Znth (i + 1 ) values 0))) (PreH14 : (x = 1)) (PreH15 : (y = 1)) (PreH16 : (1 <= vx)) (PreH17 : (vx <= 1000000000)) (PreH18 : (1 <= vy)) (PreH19 : (vy <= 1000000000)) (PreH20 : (1 <= vz)) (PreH21 : (vz <= 1000000000)) (PreH22 : (0 <= bx)) (PreH23 : (bx <= 30)) (PreH24 : (BitScanState vx x bx )) (PreH25 : (0 <= by_count)) (PreH26 : (by_count <= 30)) (PreH27 : (BitScanState vy y by_count )) (PreH28 : (1 <= z)) (PreH29 : (z <= vz)) (PreH30 : (0 <= bz)) (PreH31 : (bz <= 30)) (PreH32 : (BitScanState vz z bz )) (PreH33 : (NoEqualBitTriplePrefix values i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -384,7 +473,18 @@ forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_30 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (vx: Z) (vy: Z) (vz: Z) (i: Z) (x: Z) (y: Z) (bx: Z) (by_count: Z) (z: Z) (bz: Z)  (PreH1 : (by_count <> bz)) (PreH2 : (bx = by_count)) (PreH3 : (z <= 1)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH9 : (1 <= i)) (PreH10 : ((i + 1 ) < n)) (PreH11 : (vx = (Znth (i - 1 ) values 0))) (PreH12 : (vy = (Znth i values 0))) (PreH13 : (vz = (Znth (i + 1 ) values 0))) (PreH14 : (x = 1)) (PreH15 : (y = 1)) (PreH16 : (1 <= vx)) (PreH17 : (vx <= 1000000000)) (PreH18 : (1 <= vy)) (PreH19 : (vy <= 1000000000)) (PreH20 : (1 <= vz)) (PreH21 : (vz <= 1000000000)) (PreH22 : (0 <= bx)) (PreH23 : (bx <= 30)) (PreH24 : (BitScanState vx x bx )) (PreH25 : (0 <= by_count)) (PreH26 : (by_count <= 30)) (PreH27 : (BitScanState vy y by_count )) (PreH28 : (1 <= z)) (PreH29 : (z <= vz)) (PreH30 : (0 <= bz)) (PreH31 : (bz <= 30)) (PreH32 : (BitScanState vz z bz )) (PreH33 : (NoEqualBitTriplePrefix values i )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_31 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (1 <= i)) (PreH8 : (i <= (n - 1 ))) (PreH9 : (NoEqualBitTriplePrefix values i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -394,7 +494,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH
   &&  “ ((INT_MIN) <= 60) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_32 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : (n > 60)) (PreH2 : ((i + 1 ) >= n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH8 : (1 <= i)) (PreH9 : (i <= (n - 1 ))) (PreH10 : (NoEqualBitTriplePrefix values i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -404,7 +504,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : (n > 60)) (PreH2 : ((i
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_33 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : (n <= 60)) (PreH2 : ((i + 1 ) >= n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH8 : (1 <= i)) (PreH9 : (i <= (n - 1 ))) (PreH10 : (NoEqualBitTriplePrefix values i )),
   ((( &( "i" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pre" ) ) 64 ((@repeat_Z Z) (0) (64)) )
@@ -416,7 +516,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z)  (PreH1 : (n <= 60)) (PreH2 : ((
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_34 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (PrefixXorTable values prefixes i )),
   (IntArray.full ( &( "pre" ) ) 64 ((@replace_Znth Z) ((i + 1 )) ((Z.lxor (Znth i prefixes 0) (Znth i values 0))) (prefixes)) )
   **  (IntArray.full a n values )
@@ -428,7 +528,19 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (i: Z)  (PreH1 : 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_35 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (PrefixXorTable values prefixes i )),
+  (IntArray.full ( &( "pre" ) ) 64 ((@replace_Znth Z) ((i + 1 )) ((Z.lxor (Znth i prefixes 0) (Znth i values 0))) (prefixes)) )
+  **  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_36 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (PrefixXorTable values prefixes i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -440,7 +552,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (i: Z)  (PreH1 : 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_31 :=
+Definition solver_safety_wit_37 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (PrefixXorTable values prefixes i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -452,7 +564,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (i: Z)  (PreH1 : 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_32 :=
+Definition solver_safety_wit_38 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (PrefixXorTable values prefixes i )),
   ((( &( "ans" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -464,7 +576,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (i: Z)  (PreH1 : 
   &&  “ ((INT_MIN) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_33 :=
+Definition solver_safety_wit_39 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (PrefixXorTable values prefixes i )),
   ((( &( "l" ) )) # Int  |->_)
   **  ((( &( "ans" ) )) # Int  |-> INT_MAX)
@@ -477,7 +589,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (i: Z)  (PreH1 : 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_34 :=
+Definition solver_safety_wit_40 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (ans: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (2 <= n)) (PreH3 : (n <= 60)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH5 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH6 : (0 <= l)) (PreH7 : (l < n)) (PreH8 : (l <= mid)) (PreH9 : (mid <= (n - 1 ))) (PreH10 : (0 <= ans)) (PreH11 : (ans <= INT_MAX)) (PreH12 : (PrefixXorTable values prefixes n )) (PreH13 : (BruteSearchState values l mid (mid + 1 ) ans )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -491,7 +603,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
   &&  “ ((INT_MIN) <= (mid + 1 )) ”
 .
 
-Definition solver_safety_wit_35 :=
+Definition solver_safety_wit_41 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (ans: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (2 <= n)) (PreH3 : (n <= 60)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH5 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH6 : (0 <= l)) (PreH7 : (l < n)) (PreH8 : (l <= mid)) (PreH9 : (mid <= (n - 1 ))) (PreH10 : (0 <= ans)) (PreH11 : (ans <= INT_MAX)) (PreH12 : (PrefixXorTable values prefixes n )) (PreH13 : (BruteSearchState values l mid (mid + 1 ) ans )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -505,7 +617,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_36 :=
+Definition solver_safety_wit_42 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (ans: Z)  (PreH1 : ((mid + 1 ) < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l < n)) (PreH9 : (l <= mid)) (PreH10 : (mid <= (n - 1 ))) (PreH11 : (0 <= ans)) (PreH12 : (ans <= INT_MAX)) (PreH13 : (PrefixXorTable values prefixes n )) (PreH14 : (BruteSearchState values l mid (mid + 1 ) ans )),
   ((( &( "r" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -520,7 +632,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
   &&  “ ((INT_MIN) <= (mid + 1 )) ”
 .
 
-Definition solver_safety_wit_37 :=
+Definition solver_safety_wit_43 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (ans: Z)  (PreH1 : ((mid + 1 ) < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l < n)) (PreH9 : (l <= mid)) (PreH10 : (mid <= (n - 1 ))) (PreH11 : (0 <= ans)) (PreH12 : (ans <= INT_MAX)) (PreH13 : (PrefixXorTable values prefixes n )) (PreH14 : (BruteSearchState values l mid (mid + 1 ) ans )),
   ((( &( "r" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -535,7 +647,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_38 :=
+Definition solver_safety_wit_44 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (r < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l <= mid)) (PreH9 : ((mid + 1 ) < n)) (PreH10 : ((mid + 1 ) <= r)) (PreH11 : (r <= n)) (PreH12 : (0 <= ans)) (PreH13 : (ans <= INT_MAX)) (PreH14 : (PrefixXorTable values prefixes n )) (PreH15 : (BruteSearchState values l mid r ans )),
   (IntArray.full ( &( "pre" ) ) 64 prefixes )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -550,7 +662,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
   &&  “ ((INT_MIN) <= (mid + 1 )) ”
 .
 
-Definition solver_safety_wit_39 :=
+Definition solver_safety_wit_45 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (r < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l <= mid)) (PreH9 : ((mid + 1 ) < n)) (PreH10 : ((mid + 1 ) <= r)) (PreH11 : (r <= n)) (PreH12 : (0 <= ans)) (PreH13 : (ans <= INT_MAX)) (PreH14 : (PrefixXorTable values prefixes n )) (PreH15 : (BruteSearchState values l mid r ans )),
   (IntArray.full ( &( "pre" ) ) 64 prefixes )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -565,7 +677,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
   &&  “ ((INT_MIN) <= (r + 1 )) ”
 .
 
-Definition solver_safety_wit_40 :=
+Definition solver_safety_wit_46 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (r < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l <= mid)) (PreH9 : ((mid + 1 ) < n)) (PreH10 : ((mid + 1 ) <= r)) (PreH11 : (r <= n)) (PreH12 : (0 <= ans)) (PreH13 : (ans <= INT_MAX)) (PreH14 : (PrefixXorTable values prefixes n )) (PreH15 : (BruteSearchState values l mid r ans )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -580,7 +692,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
   &&  “ ((INT_MIN) <= (mid + 1 )) ”
 .
 
-Definition solver_safety_wit_41 :=
+Definition solver_safety_wit_47 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (r < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l <= mid)) (PreH9 : ((mid + 1 ) < n)) (PreH10 : ((mid + 1 ) <= r)) (PreH11 : (r <= n)) (PreH12 : (0 <= ans)) (PreH13 : (ans <= INT_MAX)) (PreH14 : (PrefixXorTable values prefixes n )) (PreH15 : (BruteSearchState values l mid r ans )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -595,98 +707,8 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_42 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (r < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l <= mid)) (PreH9 : ((mid + 1 ) < n)) (PreH10 : ((mid + 1 ) <= r)) (PreH11 : (r <= n)) (PreH12 : (0 <= ans)) (PreH13 : (ans <= INT_MAX)) (PreH14 : (PrefixXorTable values prefixes n )) (PreH15 : (BruteSearchState values l mid r ans )),
-  (IntArray.full ( &( "pre" ) ) 64 prefixes )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "l" ) )) # Int  |-> l)
-  **  ((( &( "mid" ) )) # Int  |-> mid)
-  **  ((( &( "r" ) )) # Int  |-> r)
-  **  ((( &( "ans" ) )) # Int  |-> ans)
-  **  (IntArray.full a n values )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition solver_safety_wit_43 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (r < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l <= mid)) (PreH9 : ((mid + 1 ) < n)) (PreH10 : ((mid + 1 ) <= r)) (PreH11 : (r <= n)) (PreH12 : (0 <= ans)) (PreH13 : (ans <= INT_MAX)) (PreH14 : (PrefixXorTable values prefixes n )) (PreH15 : (BruteSearchState values l mid r ans )),
-  (IntArray.full ( &( "pre" ) ) 64 prefixes )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "l" ) )) # Int  |-> l)
-  **  ((( &( "mid" ) )) # Int  |-> mid)
-  **  ((( &( "r" ) )) # Int  |-> r)
-  **  ((( &( "ans" ) )) # Int  |-> ans)
-  **  (IntArray.full a n values )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition solver_safety_wit_44 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH2 : (r < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 60)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH8 : (0 <= l)) (PreH9 : (l <= mid)) (PreH10 : ((mid + 1 ) < n)) (PreH11 : ((mid + 1 ) <= r)) (PreH12 : (r <= n)) (PreH13 : (0 <= ans)) (PreH14 : (ans <= INT_MAX)) (PreH15 : (PrefixXorTable values prefixes n )) (PreH16 : (BruteSearchState values l mid r ans )),
-  (IntArray.full ( &( "pre" ) ) 64 prefixes )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "l" ) )) # Int  |-> l)
-  **  ((( &( "mid" ) )) # Int  |-> mid)
-  **  ((( &( "r" ) )) # Int  |-> r)
-  **  ((( &( "ans" ) )) # Int  |-> ans)
-  **  (IntArray.full a n values )
-|--
-  “ (((r - l ) - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((r - l ) - 1 )) ”
-.
-
-Definition solver_safety_wit_45 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH2 : (r < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 60)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH8 : (0 <= l)) (PreH9 : (l <= mid)) (PreH10 : ((mid + 1 ) < n)) (PreH11 : ((mid + 1 ) <= r)) (PreH12 : (r <= n)) (PreH13 : (0 <= ans)) (PreH14 : (ans <= INT_MAX)) (PreH15 : (PrefixXorTable values prefixes n )) (PreH16 : (BruteSearchState values l mid r ans )),
-  (IntArray.full ( &( "pre" ) ) 64 prefixes )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "l" ) )) # Int  |-> l)
-  **  ((( &( "mid" ) )) # Int  |-> mid)
-  **  ((( &( "r" ) )) # Int  |-> r)
-  **  ((( &( "ans" ) )) # Int  |-> ans)
-  **  (IntArray.full a n values )
-|--
-  “ ((r - l ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (r - l )) ”
-.
-
-Definition solver_safety_wit_46 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH2 : (r < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 60)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH8 : (0 <= l)) (PreH9 : (l <= mid)) (PreH10 : ((mid + 1 ) < n)) (PreH11 : ((mid + 1 ) <= r)) (PreH12 : (r <= n)) (PreH13 : (0 <= ans)) (PreH14 : (ans <= INT_MAX)) (PreH15 : (PrefixXorTable values prefixes n )) (PreH16 : (BruteSearchState values l mid r ans )),
-  (IntArray.full ( &( "pre" ) ) 64 prefixes )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "l" ) )) # Int  |-> l)
-  **  ((( &( "mid" ) )) # Int  |-> mid)
-  **  ((( &( "r" ) )) # Int  |-> r)
-  **  ((( &( "ans" ) )) # Int  |-> ans)
-  **  (IntArray.full a n values )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition solver_safety_wit_47 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (((r - l ) - 1 ) < ans)) (PreH2 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH3 : (r < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 60)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH9 : (0 <= l)) (PreH10 : (l <= mid)) (PreH11 : ((mid + 1 ) < n)) (PreH12 : ((mid + 1 ) <= r)) (PreH13 : (r <= n)) (PreH14 : (0 <= ans)) (PreH15 : (ans <= INT_MAX)) (PreH16 : (PrefixXorTable values prefixes n )) (PreH17 : (BruteSearchState values l mid r ans )),
-  (IntArray.full ( &( "pre" ) ) 64 prefixes )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "l" ) )) # Int  |-> l)
-  **  ((( &( "mid" ) )) # Int  |-> mid)
-  **  ((( &( "r" ) )) # Int  |-> r)
-  **  ((( &( "ans" ) )) # Int  |-> ans)
-  **  (IntArray.full a n values )
-|--
-  “ (((r - l ) - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((r - l ) - 1 )) ”
-.
-
 Definition solver_safety_wit_48 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (((r - l ) - 1 ) < ans)) (PreH2 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH3 : (r < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 60)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH9 : (0 <= l)) (PreH10 : (l <= mid)) (PreH11 : ((mid + 1 ) < n)) (PreH12 : ((mid + 1 ) <= r)) (PreH13 : (r <= n)) (PreH14 : (0 <= ans)) (PreH15 : (ans <= INT_MAX)) (PreH16 : (PrefixXorTable values prefixes n )) (PreH17 : (BruteSearchState values l mid r ans )),
+forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (r < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l <= mid)) (PreH9 : ((mid + 1 ) < n)) (PreH10 : ((mid + 1 ) <= r)) (PreH11 : (r <= n)) (PreH12 : (0 <= ans)) (PreH13 : (ans <= INT_MAX)) (PreH14 : (PrefixXorTable values prefixes n )) (PreH15 : (BruteSearchState values l mid r ans )),
   (IntArray.full ( &( "pre" ) ) 64 prefixes )
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -696,12 +718,12 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
   **  ((( &( "ans" ) )) # Int  |-> ans)
   **  (IntArray.full a n values )
 |--
-  “ ((r - l ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (r - l )) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_49 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (((r - l ) - 1 ) < ans)) (PreH2 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH3 : (r < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 60)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH9 : (0 <= l)) (PreH10 : (l <= mid)) (PreH11 : ((mid + 1 ) < n)) (PreH12 : ((mid + 1 ) <= r)) (PreH13 : (r <= n)) (PreH14 : (0 <= ans)) (PreH15 : (ans <= INT_MAX)) (PreH16 : (PrefixXorTable values prefixes n )) (PreH17 : (BruteSearchState values l mid r ans )),
+forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (r < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l <= mid)) (PreH9 : ((mid + 1 ) < n)) (PreH10 : ((mid + 1 ) <= r)) (PreH11 : (r <= n)) (PreH12 : (0 <= ans)) (PreH13 : (ans <= INT_MAX)) (PreH14 : (PrefixXorTable values prefixes n )) (PreH15 : (BruteSearchState values l mid r ans )),
   (IntArray.full ( &( "pre" ) ) 64 prefixes )
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -716,6 +738,96 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
 .
 
 Definition solver_safety_wit_50 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH2 : (r < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 60)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH8 : (0 <= l)) (PreH9 : (l <= mid)) (PreH10 : ((mid + 1 ) < n)) (PreH11 : ((mid + 1 ) <= r)) (PreH12 : (r <= n)) (PreH13 : (0 <= ans)) (PreH14 : (ans <= INT_MAX)) (PreH15 : (PrefixXorTable values prefixes n )) (PreH16 : (BruteSearchState values l mid r ans )),
+  (IntArray.full ( &( "pre" ) ) 64 prefixes )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "mid" ) )) # Int  |-> mid)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full a n values )
+|--
+  “ (((r - l ) - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((r - l ) - 1 )) ”
+.
+
+Definition solver_safety_wit_51 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH2 : (r < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 60)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH8 : (0 <= l)) (PreH9 : (l <= mid)) (PreH10 : ((mid + 1 ) < n)) (PreH11 : ((mid + 1 ) <= r)) (PreH12 : (r <= n)) (PreH13 : (0 <= ans)) (PreH14 : (ans <= INT_MAX)) (PreH15 : (PrefixXorTable values prefixes n )) (PreH16 : (BruteSearchState values l mid r ans )),
+  (IntArray.full ( &( "pre" ) ) 64 prefixes )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "mid" ) )) # Int  |-> mid)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full a n values )
+|--
+  “ ((r - l ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (r - l )) ”
+.
+
+Definition solver_safety_wit_52 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH2 : (r < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 60)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH8 : (0 <= l)) (PreH9 : (l <= mid)) (PreH10 : ((mid + 1 ) < n)) (PreH11 : ((mid + 1 ) <= r)) (PreH12 : (r <= n)) (PreH13 : (0 <= ans)) (PreH14 : (ans <= INT_MAX)) (PreH15 : (PrefixXorTable values prefixes n )) (PreH16 : (BruteSearchState values l mid r ans )),
+  (IntArray.full ( &( "pre" ) ) 64 prefixes )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "mid" ) )) # Int  |-> mid)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_53 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (((r - l ) - 1 ) < ans)) (PreH2 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH3 : (r < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 60)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH9 : (0 <= l)) (PreH10 : (l <= mid)) (PreH11 : ((mid + 1 ) < n)) (PreH12 : ((mid + 1 ) <= r)) (PreH13 : (r <= n)) (PreH14 : (0 <= ans)) (PreH15 : (ans <= INT_MAX)) (PreH16 : (PrefixXorTable values prefixes n )) (PreH17 : (BruteSearchState values l mid r ans )),
+  (IntArray.full ( &( "pre" ) ) 64 prefixes )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "mid" ) )) # Int  |-> mid)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full a n values )
+|--
+  “ (((r - l ) - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((r - l ) - 1 )) ”
+.
+
+Definition solver_safety_wit_54 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (((r - l ) - 1 ) < ans)) (PreH2 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH3 : (r < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 60)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH9 : (0 <= l)) (PreH10 : (l <= mid)) (PreH11 : ((mid + 1 ) < n)) (PreH12 : ((mid + 1 ) <= r)) (PreH13 : (r <= n)) (PreH14 : (0 <= ans)) (PreH15 : (ans <= INT_MAX)) (PreH16 : (PrefixXorTable values prefixes n )) (PreH17 : (BruteSearchState values l mid r ans )),
+  (IntArray.full ( &( "pre" ) ) 64 prefixes )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "mid" ) )) # Int  |-> mid)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full a n values )
+|--
+  “ ((r - l ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (r - l )) ”
+.
+
+Definition solver_safety_wit_55 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (((r - l ) - 1 ) < ans)) (PreH2 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH3 : (r < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 60)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH9 : (0 <= l)) (PreH10 : (l <= mid)) (PreH11 : ((mid + 1 ) < n)) (PreH12 : ((mid + 1 ) <= r)) (PreH13 : (r <= n)) (PreH14 : (0 <= ans)) (PreH15 : (ans <= INT_MAX)) (PreH16 : (PrefixXorTable values prefixes n )) (PreH17 : (BruteSearchState values l mid r ans )),
+  (IntArray.full ( &( "pre" ) ) 64 prefixes )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "mid" ) )) # Int  |-> mid)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_56 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (ans: Z)  (PreH1 : (ans = INT_MAX)) (PreH2 : (l >= n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 60)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH8 : (0 <= l)) (PreH9 : (l <= n)) (PreH10 : (0 <= ans)) (PreH11 : (ans <= INT_MAX)) (PreH12 : (PrefixXorTable values prefixes n )) (PreH13 : (BruteSearchState values l l (l + 1 ) ans )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -726,7 +838,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (ans: Z)  
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition solver_safety_wit_51 :=
+Definition solver_safety_wit_57 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (ans: Z)  (PreH1 : (l >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= INT_MAX)) (PreH11 : (PrefixXorTable values prefixes n )) (PreH12 : (BruteSearchState values l l (l + 1 ) ans )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -738,7 +850,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (ans: Z)  
   &&  “ ((INT_MIN) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_52 :=
+Definition solver_safety_wit_58 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (ans: Z)  (PreH1 : (ans = INT_MAX)) (PreH2 : (l >= n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 60)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH8 : (0 <= l)) (PreH9 : (l <= n)) (PreH10 : (0 <= ans)) (PreH11 : (ans <= INT_MAX)) (PreH12 : (PrefixXorTable values prefixes n )) (PreH13 : (BruteSearchState values l l (l + 1 ) ans )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -750,7 +862,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (ans: Z)  
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_53 :=
+Definition solver_safety_wit_59 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (ans: Z)  (PreH1 : ((mid + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l < n)) (PreH9 : (l <= mid)) (PreH10 : (mid <= (n - 1 ))) (PreH11 : (0 <= ans)) (PreH12 : (ans <= INT_MAX)) (PreH13 : (PrefixXorTable values prefixes n )) (PreH14 : (BruteSearchState values l mid (mid + 1 ) ans )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -763,7 +875,20 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
   &&  “ ((INT_MIN) <= (l + 1 )) ”
 .
 
-Definition solver_safety_wit_54 :=
+Definition solver_safety_wit_60 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (ans: Z)  (PreH1 : ((mid + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l < n)) (PreH9 : (l <= mid)) (PreH10 : (mid <= (n - 1 ))) (PreH11 : (0 <= ans)) (PreH12 : (ans <= INT_MAX)) (PreH13 : (PrefixXorTable values prefixes n )) (PreH14 : (BruteSearchState values l mid (mid + 1 ) ans )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full a n values )
+  **  (IntArray.full ( &( "pre" ) ) 64 prefixes )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_61 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (r >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l <= mid)) (PreH9 : ((mid + 1 ) < n)) (PreH10 : ((mid + 1 ) <= r)) (PreH11 : (r <= n)) (PreH12 : (0 <= ans)) (PreH13 : (ans <= INT_MAX)) (PreH14 : (PrefixXorTable values prefixes n )) (PreH15 : (BruteSearchState values l mid r ans )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -777,7 +902,21 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
   &&  “ ((INT_MIN) <= (mid + 1 )) ”
 .
 
-Definition solver_safety_wit_55 :=
+Definition solver_safety_wit_62 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (r >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 60)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH7 : (0 <= l)) (PreH8 : (l <= mid)) (PreH9 : ((mid + 1 ) < n)) (PreH10 : ((mid + 1 ) <= r)) (PreH11 : (r <= n)) (PreH12 : (0 <= ans)) (PreH13 : (ans <= INT_MAX)) (PreH14 : (PrefixXorTable values prefixes n )) (PreH15 : (BruteSearchState values l mid r ans )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "mid" ) )) # Int  |-> mid)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full a n values )
+  **  (IntArray.full ( &( "pre" ) ) 64 prefixes )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_63 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (((r - l ) - 1 ) < ans)) (PreH2 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH3 : (r < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 60)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH9 : (0 <= l)) (PreH10 : (l <= mid)) (PreH11 : ((mid + 1 ) < n)) (PreH12 : ((mid + 1 ) <= r)) (PreH13 : (r <= n)) (PreH14 : (0 <= ans)) (PreH15 : (ans <= INT_MAX)) (PreH16 : (PrefixXorTable values prefixes n )) (PreH17 : (BruteSearchState values l mid r ans )),
   (IntArray.full ( &( "pre" ) ) 64 prefixes )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -792,7 +931,22 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
   &&  “ ((INT_MIN) <= (r + 1 )) ”
 .
 
-Definition solver_safety_wit_56 :=
+Definition solver_safety_wit_64 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (((r - l ) - 1 ) < ans)) (PreH2 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH3 : (r < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 60)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH9 : (0 <= l)) (PreH10 : (l <= mid)) (PreH11 : ((mid + 1 ) < n)) (PreH12 : ((mid + 1 ) <= r)) (PreH13 : (r <= n)) (PreH14 : (0 <= ans)) (PreH15 : (ans <= INT_MAX)) (PreH16 : (PrefixXorTable values prefixes n )) (PreH17 : (BruteSearchState values l mid r ans )),
+  (IntArray.full ( &( "pre" ) ) 64 prefixes )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "mid" ) )) # Int  |-> mid)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "ans" ) )) # Int  |-> ((r - l ) - 1 ))
+  **  (IntArray.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_65 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) <= (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH2 : (r < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 60)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH8 : (0 <= l)) (PreH9 : (l <= mid)) (PreH10 : ((mid + 1 ) < n)) (PreH11 : ((mid + 1 ) <= r)) (PreH12 : (r <= n)) (PreH13 : (0 <= ans)) (PreH14 : (ans <= INT_MAX)) (PreH15 : (PrefixXorTable values prefixes n )) (PreH16 : (BruteSearchState values l mid r ans )),
   (IntArray.full ( &( "pre" ) ) 64 prefixes )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -807,7 +961,22 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
   &&  “ ((INT_MIN) <= (r + 1 )) ”
 .
 
-Definition solver_safety_wit_57 :=
+Definition solver_safety_wit_66 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) <= (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH2 : (r < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 60)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH8 : (0 <= l)) (PreH9 : (l <= mid)) (PreH10 : ((mid + 1 ) < n)) (PreH11 : ((mid + 1 ) <= r)) (PreH12 : (r <= n)) (PreH13 : (0 <= ans)) (PreH14 : (ans <= INT_MAX)) (PreH15 : (PrefixXorTable values prefixes n )) (PreH16 : (BruteSearchState values l mid r ans )),
+  (IntArray.full ( &( "pre" ) ) 64 prefixes )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "mid" ) )) # Int  |-> mid)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_67 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (((r - l ) - 1 ) >= ans)) (PreH2 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH3 : (r < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 60)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH9 : (0 <= l)) (PreH10 : (l <= mid)) (PreH11 : ((mid + 1 ) < n)) (PreH12 : ((mid + 1 ) <= r)) (PreH13 : (r <= n)) (PreH14 : (0 <= ans)) (PreH15 : (ans <= INT_MAX)) (PreH16 : (PrefixXorTable values prefixes n )) (PreH17 : (BruteSearchState values l mid r ans )),
   (IntArray.full ( &( "pre" ) ) 64 prefixes )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -820,6 +989,21 @@ forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (
 |--
   “ ((r + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (r + 1 )) ”
+.
+
+Definition solver_safety_wit_68 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (prefixes: (@list Z)) (l: Z) (mid: Z) (r: Z) (ans: Z)  (PreH1 : (((r - l ) - 1 ) >= ans)) (PreH2 : ((Z.lxor (Znth (mid + 1 ) prefixes 0) (Znth l prefixes 0)) > (Z.lxor (Znth (r + 1 ) prefixes 0) (Znth (mid + 1 ) prefixes 0)))) (PreH3 : (r < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 60)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))) (PreH9 : (0 <= l)) (PreH10 : (l <= mid)) (PreH11 : ((mid + 1 ) < n)) (PreH12 : ((mid + 1 ) <= r)) (PreH13 : (r <= n)) (PreH14 : (0 <= ans)) (PreH15 : (ans <= INT_MAX)) (PreH16 : (PrefixXorTable values prefixes n )) (PreH17 : (BruteSearchState values l mid r ans )),
+  (IntArray.full ( &( "pre" ) ) 64 prefixes )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "mid" ) )) # Int  |-> mid)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -842,24 +1026,12 @@ forall (values: (@list Z)) (n: Z)  (PreH1 : (2 <= ((@Zlength Z) (values)))) (Pre
   TT && emp 
 |--
   “ (NoEqualBitTriplePrefix values 1 ) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
 forall (values: (@list Z)) (n: Z)  (PreH1 : (2 <= ((@Zlength Z) (values)))) (PreH2 : (((@Zlength Z) (values)) <= 100000)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000)))) (PreH4 : forall (i : Z), (((0 <= i) /\ ((i + 1 ) < ((@Zlength Z) (values)))) -> ((Znth i values 0) <= (Znth (i + 1 ) values 0)))) (PreH5 : (n = ((@Zlength Z) (values)))),
   (NoEqualBitTriplePrefix values 1 )
-.
-
-Definition solver_entail_wit_1_split_goal_2 :=
-forall (values: (@list Z)) (n: Z)  (PreH1 : (2 <= ((@Zlength Z) (values)))) (PreH2 : (((@Zlength Z) (values)) <= 100000)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000)))) (PreH4 : forall (i : Z), (((0 <= i) /\ ((i + 1 ) < ((@Zlength Z) (values)))) -> ((Znth i values 0) <= (Znth (i + 1 ) values 0)))) (PreH5 : (n = ((@Zlength Z) (values)))),
-  forall (k : Z), (((0 <= k) /\ ((k + 1 ) < n)) -> ((Znth k values 0) <= (Znth (k + 1 ) values 0)))
-.
-
-Definition solver_entail_wit_1_split_goal_3 :=
-forall (values: (@list Z)) (n: Z)  (PreH1 : (2 <= ((@Zlength Z) (values)))) (PreH2 : (((@Zlength Z) (values)) <= 100000)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000)))) (PreH4 : forall (i : Z), (((0 <= i) /\ ((i + 1 ) < ((@Zlength Z) (values)))) -> ((Znth i values 0) <= (Znth (i + 1 ) values 0)))) (PreH5 : (n = ((@Zlength Z) (values)))),
-  forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))
 .
 
 Definition solver_entail_wit_2 :=
@@ -1942,6 +2114,17 @@ Axiom proof_of_solver_safety_wit_54 : solver_safety_wit_54.
 Axiom proof_of_solver_safety_wit_55 : solver_safety_wit_55.
 Axiom proof_of_solver_safety_wit_56 : solver_safety_wit_56.
 Axiom proof_of_solver_safety_wit_57 : solver_safety_wit_57.
+Axiom proof_of_solver_safety_wit_58 : solver_safety_wit_58.
+Axiom proof_of_solver_safety_wit_59 : solver_safety_wit_59.
+Axiom proof_of_solver_safety_wit_60 : solver_safety_wit_60.
+Axiom proof_of_solver_safety_wit_61 : solver_safety_wit_61.
+Axiom proof_of_solver_safety_wit_62 : solver_safety_wit_62.
+Axiom proof_of_solver_safety_wit_63 : solver_safety_wit_63.
+Axiom proof_of_solver_safety_wit_64 : solver_safety_wit_64.
+Axiom proof_of_solver_safety_wit_65 : solver_safety_wit_65.
+Axiom proof_of_solver_safety_wit_66 : solver_safety_wit_66.
+Axiom proof_of_solver_safety_wit_67 : solver_safety_wit_67.
+Axiom proof_of_solver_safety_wit_68 : solver_safety_wit_68.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

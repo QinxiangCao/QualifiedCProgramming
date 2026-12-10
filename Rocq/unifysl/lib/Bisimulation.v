@@ -1,6 +1,6 @@
-Require Export Coq.Relations.Relations.
-Require Import Coq.Classes.Morphisms.
-Require Export Coq.Classes.Equivalence.
+From Stdlib Require Export Relations.
+From Corelib Require Import Morphisms.
+From Corelib Require Export Equivalence.
 Require Import Logic.lib.Relation_ext.
 
 Definition bisimulation {A: Type} (bis: relation A) (R: relation A): Prop :=

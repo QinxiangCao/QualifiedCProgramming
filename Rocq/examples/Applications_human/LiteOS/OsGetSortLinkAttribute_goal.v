@@ -9,6 +9,44 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_goal.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
 
+Module Specs.
+Module OsGetSortLinkAttribute.
+Definition default : naive_C_Rules.Spec ([i32],  * struct "SortLinkAttribute")%ctype :=
+  fun F =>
+ALL (u: Z),
+HoareFun ([i32],  * struct "SortLinkAttribute")%ctype
+  (fun type =>
+  (“ (( &( "g_taskSortLink" ) ) <> 0) ”
+  &&  “ (( &( "g_swtmrSortLink" ) ) <> 0) ”
+  &&  “ (type = u) ”
+  &&  emp))
+  (fun type retval =>
+(orp
+  (“ (u <> 1) ”
+  &&  “ (u <> 2) ”
+  &&  “ (retval = 0) ”
+  &&  “ (type = u) ”
+  &&  emp)
+(orp
+  (“ (u = 2) ”
+  &&  “ (retval = ( &( "g_swtmrSortLink" ) )) ”
+  &&  “ (type = u) ”
+  &&  emp)
+  (“ (u = 1) ”
+  &&  “ (retval = ( &( "g_taskSortLink" ) )) ”
+  &&  “ (type = u) ”
+  &&  emp))))
+  F.
+End OsGetSortLinkAttribute.
+End Specs.
+
+Module FnPtrSpec.
+Module OsGetSortLinkAttribute.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "OsGetSortLinkAttribute" ) ) Specs.OsGetSortLinkAttribute.default.
+End OsGetSortLinkAttribute.
+End FnPtrSpec.
+
 (*----- Function OsGetSortLinkAttribute -----*)
 
 Definition OsGetSortLinkAttribute_safety_wit_1 :=

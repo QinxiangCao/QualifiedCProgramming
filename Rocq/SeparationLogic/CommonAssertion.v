@@ -1,13 +1,9 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import ZArith Bool List.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import Psatz.
 Set Warnings "-warn-library-file-stdlib-vector".
-Require Coq.Vectors.Vector.
-Require Import String.
-Require Import Permutation.
+From Stdlib Require Vector.
+From Stdlib Require Import String Permutation.
 
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap Tactics.
 Require Import ListLib.Base.Positional.

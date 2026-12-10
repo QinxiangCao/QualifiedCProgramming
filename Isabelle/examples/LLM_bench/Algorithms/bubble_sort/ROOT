@@ -1,0 +1,4 @@
+session QCP_bubble_sort = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "AUXLib"
+  theories bubble_sort_goal bubble_sort_proof_auto bubble_sort_proof_manual bubble_sort_goal_check

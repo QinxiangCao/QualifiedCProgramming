@@ -1,0 +1,56 @@
+theory linear_modular_inverse_proof_auto
+  imports linear_modular_inverse_goal
+begin
+
+context
+begin
+interpretation rules?: QCP32BE_Rules by unfold_locales
+interpretation vc: linear_modular_inverse_goal.linear_modular_inverse_goal_Operations by unfold_locales
+unbundle qcp_sac
+
+unbundle qcp_integer_notation
+unbundle qcp_c_notation
+unbundle qcp_typed_store
+
+lemma proof_of_linear_modular_inverse_safety_wit_1 [linear_modular_inverse_goal_vc_proofs]: "vc.linear_modular_inverse_safety_wit_1"
+  sorry
+
+lemma proof_of_linear_modular_inverse_safety_wit_2 [linear_modular_inverse_goal_vc_proofs]: "vc.linear_modular_inverse_safety_wit_2"
+  sorry
+
+lemma proof_of_linear_modular_inverse_safety_wit_3 [linear_modular_inverse_goal_vc_proofs]: "vc.linear_modular_inverse_safety_wit_3"
+  sorry
+
+lemma proof_of_linear_modular_inverse_safety_wit_4 [linear_modular_inverse_goal_vc_proofs]: "vc.linear_modular_inverse_safety_wit_4"
+  sorry
+
+lemma proof_of_linear_modular_inverse_safety_wit_5 [linear_modular_inverse_goal_vc_proofs]: "vc.linear_modular_inverse_safety_wit_5"
+  sorry
+
+lemma proof_of_linear_modular_inverse_safety_wit_6 [linear_modular_inverse_goal_vc_proofs]: "vc.linear_modular_inverse_safety_wit_6"
+  sorry
+
+lemma proof_of_linear_modular_inverse_safety_wit_7 [linear_modular_inverse_goal_vc_proofs]: "vc.linear_modular_inverse_safety_wit_7"
+  sorry
+
+lemma proof_of_linear_modular_inverse_safety_wit_8 [linear_modular_inverse_goal_vc_proofs]: "vc.linear_modular_inverse_safety_wit_8"
+  sorry
+
+lemma proof_of_linear_modular_inverse_safety_wit_9 [linear_modular_inverse_goal_vc_proofs]: "vc.linear_modular_inverse_safety_wit_9"
+  sorry
+
+lemma proof_of_linear_modular_inverse_safety_wit_10 [linear_modular_inverse_goal_vc_proofs]: "vc.linear_modular_inverse_safety_wit_10"
+  sorry
+
+lemma proof_of_linear_modular_inverse_partial_solve_wit_1 [linear_modular_inverse_goal_vc_proofs]: "vc.linear_modular_inverse_partial_solve_wit_1"
+  sorry
+
+lemma proof_of_linear_modular_inverse_partial_solve_wit_2 [linear_modular_inverse_goal_vc_proofs]: "vc.linear_modular_inverse_partial_solve_wit_2"
+  sorry
+
+lemma proof_of_linear_modular_inverse_partial_solve_wit_3 [linear_modular_inverse_goal_vc_proofs]: "vc.linear_modular_inverse_partial_solve_wit_3"
+  sorry
+
+end
+
+end

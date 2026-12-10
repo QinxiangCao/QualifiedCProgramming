@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -101,9 +99,7 @@ Definition SolverSearchMeaning
     lo <= best <= hi /\
     PairAtLeast rows lo current_i current_j.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.ZArith.Zquot.
+From Stdlib Require Import Lia Psatz Zquot.
 Lemma row_mask_set_next__row_mask_step :
   forall rows threshold row j mask,
     0 <= j ->

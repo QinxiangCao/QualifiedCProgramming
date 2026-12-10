@@ -43,6 +43,21 @@ Proof. Admitted.
 Lemma proof_of_gmp_udiv_qr_3by2_safety_wit_13 : gmp_udiv_qr_3by2_safety_wit_13.
 Proof. Admitted.
 
+Lemma proof_of_gmp_udiv_qr_3by2_safety_wit_14 : gmp_udiv_qr_3by2_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_gmp_udiv_qr_3by2_safety_wit_15 : gmp_udiv_qr_3by2_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_gmp_udiv_qr_3by2_safety_wit_16 : gmp_udiv_qr_3by2_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_gmp_udiv_qr_3by2_safety_wit_17 : gmp_udiv_qr_3by2_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_gmp_udiv_qr_3by2_safety_wit_18 : gmp_udiv_qr_3by2_safety_wit_18.
+Proof. Admitted.
+
 Lemma proof_of_gmp_udiv_qr_3by2_entail_wit_1 : gmp_udiv_qr_3by2_entail_wit_1.
 Proof. Admitted.
 

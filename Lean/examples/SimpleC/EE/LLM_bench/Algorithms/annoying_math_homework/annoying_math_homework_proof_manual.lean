@@ -138,8 +138,8 @@ theorem proof_of_digits_sum_init_safety_wit_8 : digits_sum_init_safety_wit_8 := 
     | exact proof_of_digits_sum_init_safety_wit_8_split_goal_2 dp_pre power_pre power_l i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5
 
 
-theorem proof_of_digits_sum_init_safety_wit_36_split_goal_1 : digits_sum_init_safety_wit_36_split_goal_1 := by
-  unfold digits_sum_init_safety_wit_36_split_goal_1
+theorem proof_of_digits_sum_init_safety_wit_40_split_goal_1 : digits_sum_init_safety_wit_40_split_goal_1 := by
+  unfold digits_sum_init_safety_wit_40_split_goal_1
   intro dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
   first
   | assumption
@@ -160,8 +160,8 @@ theorem proof_of_digits_sum_init_safety_wit_36_split_goal_1 : digits_sum_init_sa
     have hb := digits_dp_previous_term_bounds__digits_dp_cell power_l dp_l k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
     omega
 
-theorem proof_of_digits_sum_init_safety_wit_36_split_goal_2 : digits_sum_init_safety_wit_36_split_goal_2 := by
-  unfold digits_sum_init_safety_wit_36_split_goal_2
+theorem proof_of_digits_sum_init_safety_wit_40_split_goal_2 : digits_sum_init_safety_wit_40_split_goal_2 := by
+  unfold digits_sum_init_safety_wit_40_split_goal_2
   intro dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
   first
   | assumption
@@ -182,8 +182,8 @@ theorem proof_of_digits_sum_init_safety_wit_36_split_goal_2 : digits_sum_init_sa
     have hb := digits_dp_previous_term_bounds__digits_dp_cell power_l dp_l k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
     omega
 
-theorem proof_of_digits_sum_init_safety_wit_36 : digits_sum_init_safety_wit_36 := by
-  unfold digits_sum_init_safety_wit_36
+theorem proof_of_digits_sum_init_safety_wit_40 : digits_sum_init_safety_wit_40 := by
+  unfold digits_sum_init_safety_wit_40
   right
   intro dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
   have PreH1 : (k < 10) := NewPreH1
@@ -201,12 +201,12 @@ theorem proof_of_digits_sum_init_safety_wit_36 : digits_sum_init_safety_wit_36 :
     | assumption
     | omega
     | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-    | exact proof_of_digits_sum_init_safety_wit_36_split_goal_1 dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
-    | exact proof_of_digits_sum_init_safety_wit_36_split_goal_2 dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
+    | exact proof_of_digits_sum_init_safety_wit_40_split_goal_1 dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
+    | exact proof_of_digits_sum_init_safety_wit_40_split_goal_2 dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
 
 
-theorem proof_of_digits_sum_init_safety_wit_38_split_goal_1 : digits_sum_init_safety_wit_38_split_goal_1 := by
-  unfold digits_sum_init_safety_wit_38_split_goal_1
+theorem proof_of_digits_sum_init_safety_wit_42_split_goal_1 : digits_sum_init_safety_wit_42_split_goal_1 := by
+  unfold digits_sum_init_safety_wit_42_split_goal_1
   intro dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
   first
   | assumption
@@ -223,8 +223,8 @@ theorem proof_of_digits_sum_init_safety_wit_38_split_goal_1 : digits_sum_init_sa
     unfold digit_sum_modulus at *
     omega
 
-theorem proof_of_digits_sum_init_safety_wit_38_split_goal_2 : digits_sum_init_safety_wit_38_split_goal_2 := by
-  unfold digits_sum_init_safety_wit_38_split_goal_2
+theorem proof_of_digits_sum_init_safety_wit_42_split_goal_2 : digits_sum_init_safety_wit_42_split_goal_2 := by
+  unfold digits_sum_init_safety_wit_42_split_goal_2
   intro dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
   first
   | assumption
@@ -241,8 +241,8 @@ theorem proof_of_digits_sum_init_safety_wit_38_split_goal_2 : digits_sum_init_sa
     unfold digit_sum_modulus at *
     omega
 
-theorem proof_of_digits_sum_init_safety_wit_38 : digits_sum_init_safety_wit_38 := by
-  unfold digits_sum_init_safety_wit_38
+theorem proof_of_digits_sum_init_safety_wit_42 : digits_sum_init_safety_wit_42 := by
+  unfold digits_sum_init_safety_wit_42
   right
   intro dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
   have PreH1 : (k < 10) := NewPreH1
@@ -260,12 +260,12 @@ theorem proof_of_digits_sum_init_safety_wit_38 : digits_sum_init_safety_wit_38 :
     | assumption
     | omega
     | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-    | exact proof_of_digits_sum_init_safety_wit_38_split_goal_1 dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
-    | exact proof_of_digits_sum_init_safety_wit_38_split_goal_2 dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
+    | exact proof_of_digits_sum_init_safety_wit_42_split_goal_1 dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
+    | exact proof_of_digits_sum_init_safety_wit_42_split_goal_2 dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
 
 
-theorem proof_of_digits_sum_init_safety_wit_47_split_goal_1 : digits_sum_init_safety_wit_47_split_goal_1 := by
-  unfold digits_sum_init_safety_wit_47_split_goal_1
+theorem proof_of_digits_sum_init_safety_wit_51_split_goal_1 : digits_sum_init_safety_wit_51_split_goal_1 := by
+  unfold digits_sum_init_safety_wit_51_split_goal_1
   intro dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
   first
   | assumption
@@ -286,8 +286,8 @@ theorem proof_of_digits_sum_init_safety_wit_47_split_goal_1 : digits_sum_init_sa
     have hb := digits_dp_current_plus_moving_bounds__digits_dp_cell power_l dp_l k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
     omega
 
-theorem proof_of_digits_sum_init_safety_wit_47_split_goal_2 : digits_sum_init_safety_wit_47_split_goal_2 := by
-  unfold digits_sum_init_safety_wit_47_split_goal_2
+theorem proof_of_digits_sum_init_safety_wit_51_split_goal_2 : digits_sum_init_safety_wit_51_split_goal_2 := by
+  unfold digits_sum_init_safety_wit_51_split_goal_2
   intro dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
   first
   | assumption
@@ -308,8 +308,8 @@ theorem proof_of_digits_sum_init_safety_wit_47_split_goal_2 : digits_sum_init_sa
     have hb := digits_dp_current_plus_moving_bounds__digits_dp_cell power_l dp_l k j i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
     omega
 
-theorem proof_of_digits_sum_init_safety_wit_47 : digits_sum_init_safety_wit_47 := by
-  unfold digits_sum_init_safety_wit_47
+theorem proof_of_digits_sum_init_safety_wit_51 : digits_sum_init_safety_wit_51 := by
+  unfold digits_sum_init_safety_wit_51
   right
   intro dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
   have PreH1 : (k < 10) := NewPreH1
@@ -327,8 +327,8 @@ theorem proof_of_digits_sum_init_safety_wit_47 : digits_sum_init_safety_wit_47 :
     | assumption
     | omega
     | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-    | exact proof_of_digits_sum_init_safety_wit_47_split_goal_1 dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
-    | exact proof_of_digits_sum_init_safety_wit_47_split_goal_2 dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
+    | exact proof_of_digits_sum_init_safety_wit_51_split_goal_1 dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
+    | exact proof_of_digits_sum_init_safety_wit_51_split_goal_2 dp_pre power_pre dp_l power_l i j k NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10
 
 
 theorem proof_of_digits_sum_init_entail_wit_1 : digits_sum_init_entail_wit_1 := by
@@ -408,11 +408,15 @@ theorem proof_of_digits_sum_init_entail_wit_3 : digits_sum_init_entail_wit_3 := 
   refine Automation.exp_right_rule (CRules := naive_C_Rules) ([] : List Int) ?_
   simp only [Int.zero_mul]
   split_pure_spatial
-  · change intArray.undef_seg dp_pre 0 200 |-- intArray.seg dp_pre 0 0 [] ** intArray.undef_seg dp_pre 0 200
-    sep_apply_r_atomic (intArray.seg_empty dp_pre 0 0).2
-    split_pure_spatial
-    · cancel
-    · dump_pre_spatial; rfl
+  · have hemp : emp |-- intArray.seg dp_pre 0 0 [] := by
+      refine naive_C_Rules.toContext.derivable1_trans _ ( “ ((0 : Int) = 0) ” && emp) _ ?_ (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp (intArray.seg_empty dp_pre 0 0)).2)
+      split_pure_spatial
+      · cancel
+      · dump_pre_spatial; rfl
+    refine naive_C_Rules.toContext.derivable1_trans _ (emp ** intArray.undef_seg dp_pre 0 200) _ ?_ ?_
+    · change intArray.undef_seg dp_pre 0 200 |-- emp ** intArray.undef_seg dp_pre 0 200
+      cancel
+    · exact naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ hemp (naive_C_Rules.toContext.derivable1_refl _)
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | exact Forall.nil | omega | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega)) | assumption | omega
 
@@ -843,8 +847,8 @@ theorem proof_of_digits_sum_init_return_wit_1 : digits_sum_init_return_wit_1 := 
       | exact proof_of_digits_sum_init_return_wit_1_split_goal_1 dp_l_2 power_l_2 i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6
 
 
-theorem proof_of_prefix_digits_sum_safety_wit_17_split_goal_1 : prefix_digits_sum_safety_wit_17_split_goal_1 := by
-  unfold prefix_digits_sum_safety_wit_17_split_goal_1
+theorem proof_of_prefix_digits_sum_safety_wit_18_split_goal_1 : prefix_digits_sum_safety_wit_18_split_goal_1 := by
+  unfold prefix_digits_sum_safety_wit_18_split_goal_1
   intro dp_l x_pre dp_pre digits_pre digits_l ans tmpx i m power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
   first
   | assumption
@@ -859,8 +863,8 @@ theorem proof_of_prefix_digits_sum_safety_wit_17_split_goal_1 : prefix_digits_su
     have he := PreH11.2
     omega
 
-theorem proof_of_prefix_digits_sum_safety_wit_17_split_goal_2 : prefix_digits_sum_safety_wit_17_split_goal_2 := by
-  unfold prefix_digits_sum_safety_wit_17_split_goal_2
+theorem proof_of_prefix_digits_sum_safety_wit_18_split_goal_2 : prefix_digits_sum_safety_wit_18_split_goal_2 := by
+  unfold prefix_digits_sum_safety_wit_18_split_goal_2
   intro dp_l x_pre dp_pre digits_pre digits_l ans tmpx i m power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
   first
   | assumption
@@ -875,8 +879,8 @@ theorem proof_of_prefix_digits_sum_safety_wit_17_split_goal_2 : prefix_digits_su
     have he := PreH11.2
     omega
 
-theorem proof_of_prefix_digits_sum_safety_wit_17 : prefix_digits_sum_safety_wit_17 := by
-  unfold prefix_digits_sum_safety_wit_17
+theorem proof_of_prefix_digits_sum_safety_wit_18 : prefix_digits_sum_safety_wit_18 := by
+  unfold prefix_digits_sum_safety_wit_18
   right
   intro dp_l x_pre dp_pre digits_pre digits_l ans tmpx i m power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
   have PreH1 : (i < m) := NewPreH1
@@ -897,12 +901,12 @@ theorem proof_of_prefix_digits_sum_safety_wit_17 : prefix_digits_sum_safety_wit_
     | assumption
     | omega
     | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-    | exact proof_of_prefix_digits_sum_safety_wit_17_split_goal_1 dp_l x_pre dp_pre digits_pre digits_l ans tmpx i m power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
-    | exact proof_of_prefix_digits_sum_safety_wit_17_split_goal_2 dp_l x_pre dp_pre digits_pre digits_l ans tmpx i m power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
+    | exact proof_of_prefix_digits_sum_safety_wit_18_split_goal_1 dp_l x_pre dp_pre digits_pre digits_l ans tmpx i m power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
+    | exact proof_of_prefix_digits_sum_safety_wit_18_split_goal_2 dp_l x_pre dp_pre digits_pre digits_l ans tmpx i m power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14
 
 
-theorem proof_of_prefix_digits_sum_safety_wit_23_split_goal_1 : prefix_digits_sum_safety_wit_23_split_goal_1 := by
-  unfold prefix_digits_sum_safety_wit_23_split_goal_1
+theorem proof_of_prefix_digits_sum_safety_wit_25_split_goal_1 : prefix_digits_sum_safety_wit_25_split_goal_1 := by
+  unfold prefix_digits_sum_safety_wit_25_split_goal_1
   intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
   first
   | assumption
@@ -916,8 +920,8 @@ theorem proof_of_prefix_digits_sum_safety_wit_23_split_goal_1 : prefix_digits_su
     simp only [digit_sum_modulus, INT_MAX, INT_MIN] at *
     omega
 
-theorem proof_of_prefix_digits_sum_safety_wit_23_split_goal_2 : prefix_digits_sum_safety_wit_23_split_goal_2 := by
-  unfold prefix_digits_sum_safety_wit_23_split_goal_2
+theorem proof_of_prefix_digits_sum_safety_wit_25_split_goal_2 : prefix_digits_sum_safety_wit_25_split_goal_2 := by
+  unfold prefix_digits_sum_safety_wit_25_split_goal_2
   intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
   first
   | assumption
@@ -931,8 +935,8 @@ theorem proof_of_prefix_digits_sum_safety_wit_23_split_goal_2 : prefix_digits_su
     simp only [digit_sum_modulus, INT_MAX, INT_MIN] at *
     omega
 
-theorem proof_of_prefix_digits_sum_safety_wit_23 : prefix_digits_sum_safety_wit_23 := by
-  unfold prefix_digits_sum_safety_wit_23
+theorem proof_of_prefix_digits_sum_safety_wit_25 : prefix_digits_sum_safety_wit_25 := by
+  unfold prefix_digits_sum_safety_wit_25
   right
   intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
   have PreH1 : (j < (Znth i digits_l (0 : Int))) := NewPreH1
@@ -958,65 +962,8 @@ theorem proof_of_prefix_digits_sum_safety_wit_23 : prefix_digits_sum_safety_wit_
     | assumption
     | omega
     | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-    | exact proof_of_prefix_digits_sum_safety_wit_23_split_goal_1 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
-    | exact proof_of_prefix_digits_sum_safety_wit_23_split_goal_2 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
-
-
-theorem proof_of_prefix_digits_sum_safety_wit_30_split_goal_1 : prefix_digits_sum_safety_wit_30_split_goal_1 := by
-  unfold prefix_digits_sum_safety_wit_30_split_goal_1
-  intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
-  first
-  | assumption
-  | omega
-  | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-  |
-    dump_pre_spatial
-    left
-    omega
-
-theorem proof_of_prefix_digits_sum_safety_wit_30_split_goal_2 : prefix_digits_sum_safety_wit_30_split_goal_2 := by
-  unfold prefix_digits_sum_safety_wit_30_split_goal_2
-  intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
-  first
-  | assumption
-  | omega
-  | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-  |
-    have PreH5 : (1 <= i) := NewPreH5
-    have PreH18 : (OuterDigitPositionPower i power_ll) := NewPreH19
-    dump_pre_spatial
-    have hp := outer_power_pos i power_ll PreH5 PreH18
-    omega
-
-theorem proof_of_prefix_digits_sum_safety_wit_30 : prefix_digits_sum_safety_wit_30 := by
-  unfold prefix_digits_sum_safety_wit_30
-  right
-  intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
-  have PreH1 : (j >= (Znth i digits_l (0 : Int))) := NewPreH1
-  have PreH2 : (1 <= x_pre) := NewPreH2
-  have PreH3 : (x_pre <= 1000000000000000000) := NewPreH3
-  have PreH4 : (tmpx = (0 : Int)) := NewPreH4
-  have PreH5 : (1 <= i) := NewPreH5
-  have PreH6 : (i <= m) := NewPreH6
-  have PreH7 : (m <= 19) := NewPreH7
-  have PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int))) := NewPreH8
-  have PreH9 : ((Znth i digits_l (0 : Int)) < 10) := NewPreH9
-  have PreH10 : ((0 : Int) <= j) := NewPreH10
-  have PreH11 : (j <= (Znth i digits_l (0 : Int))) := NewPreH11
-  have PreH12 : ((0 : Int) <= ans) := NewPreH12
-  have PreH13 : (ans < 1000000007) := NewPreH13
-  have PreH14 : (ExtractedDigitBuffer x_pre digits_l m (0 : Int)) := NewPreH15
-  have PreH15 : (ExtractedDigitCount x_pre m) := NewPreH16
-  have PreH17 : (AccumulatedDigitSumCorrect x_pre i answer_before) := NewPreH18
-  have PreH18 : (OuterDigitPositionPower i power_ll) := NewPreH19
-  have PreH19 : (DigitDPTable dp_l) := NewPreH20
-  split_pures
-  all_goals first
-    | assumption
-    | omega
-    | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-    | exact proof_of_prefix_digits_sum_safety_wit_30_split_goal_1 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
-    | exact proof_of_prefix_digits_sum_safety_wit_30_split_goal_2 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+    | exact proof_of_prefix_digits_sum_safety_wit_25_split_goal_1 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+    | exact proof_of_prefix_digits_sum_safety_wit_25_split_goal_2 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
 
 
 theorem proof_of_prefix_digits_sum_safety_wit_33_split_goal_1 : prefix_digits_sum_safety_wit_33_split_goal_1 := by
@@ -1027,16 +974,8 @@ theorem proof_of_prefix_digits_sum_safety_wit_33_split_goal_1 : prefix_digits_su
   | omega
   | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
   |
-    have PreH5 : (1 <= i) := NewPreH5
-    have PreH18 : (OuterDigitPositionPower i power_ll) := NewPreH19
     dump_pre_spatial
-    have hp := outer_power_pos i power_ll PreH5 PreH18
-    have hb : power_ll ≤ 1000000000000000000 := by
-      rcases PreH18 with ⟨hz, _⟩ | ⟨hr, he⟩
-      · omega
-      · rw [he]
-        exact pow10_bound (i-1) 18 (by omega) (by change i-1 ≤ 18; omega)
-    have hr := rem_nonneg_bounds x_pre power_ll (by omega) hp
+    left
     omega
 
 theorem proof_of_prefix_digits_sum_safety_wit_33_split_goal_2 : prefix_digits_sum_safety_wit_33_split_goal_2 := by
@@ -1051,12 +990,6 @@ theorem proof_of_prefix_digits_sum_safety_wit_33_split_goal_2 : prefix_digits_su
     have PreH18 : (OuterDigitPositionPower i power_ll) := NewPreH19
     dump_pre_spatial
     have hp := outer_power_pos i power_ll PreH5 PreH18
-    have hb : power_ll ≤ 1000000000000000000 := by
-      rcases PreH18 with ⟨hz, _⟩ | ⟨hr, he⟩
-      · omega
-      · rw [he]
-        exact pow10_bound (i-1) 18 (by omega) (by change i-1 ≤ 18; omega)
-    have hr := rem_nonneg_bounds x_pre power_ll (by omega) hp
     omega
 
 theorem proof_of_prefix_digits_sum_safety_wit_33 : prefix_digits_sum_safety_wit_33 := by
@@ -1090,8 +1023,79 @@ theorem proof_of_prefix_digits_sum_safety_wit_33 : prefix_digits_sum_safety_wit_
     | exact proof_of_prefix_digits_sum_safety_wit_33_split_goal_2 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
 
 
-theorem proof_of_prefix_digits_sum_safety_wit_34_split_goal_1 : prefix_digits_sum_safety_wit_34_split_goal_1 := by
-  unfold prefix_digits_sum_safety_wit_34_split_goal_1
+theorem proof_of_prefix_digits_sum_safety_wit_36_split_goal_1 : prefix_digits_sum_safety_wit_36_split_goal_1 := by
+  unfold prefix_digits_sum_safety_wit_36_split_goal_1
+  intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+  first
+  | assumption
+  | omega
+  | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
+  |
+    have PreH5 : (1 <= i) := NewPreH5
+    have PreH18 : (OuterDigitPositionPower i power_ll) := NewPreH19
+    dump_pre_spatial
+    have hp := outer_power_pos i power_ll PreH5 PreH18
+    have hb : power_ll ≤ 1000000000000000000 := by
+      rcases PreH18 with ⟨hz, _⟩ | ⟨hr, he⟩
+      · omega
+      · rw [he]
+        exact pow10_bound (i-1) 18 (by omega) (by change i-1 ≤ 18; omega)
+    have hr := rem_nonneg_bounds x_pre power_ll (by omega) hp
+    omega
+
+theorem proof_of_prefix_digits_sum_safety_wit_36_split_goal_2 : prefix_digits_sum_safety_wit_36_split_goal_2 := by
+  unfold prefix_digits_sum_safety_wit_36_split_goal_2
+  intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+  first
+  | assumption
+  | omega
+  | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
+  |
+    have PreH5 : (1 <= i) := NewPreH5
+    have PreH18 : (OuterDigitPositionPower i power_ll) := NewPreH19
+    dump_pre_spatial
+    have hp := outer_power_pos i power_ll PreH5 PreH18
+    have hb : power_ll ≤ 1000000000000000000 := by
+      rcases PreH18 with ⟨hz, _⟩ | ⟨hr, he⟩
+      · omega
+      · rw [he]
+        exact pow10_bound (i-1) 18 (by omega) (by change i-1 ≤ 18; omega)
+    have hr := rem_nonneg_bounds x_pre power_ll (by omega) hp
+    omega
+
+theorem proof_of_prefix_digits_sum_safety_wit_36 : prefix_digits_sum_safety_wit_36 := by
+  unfold prefix_digits_sum_safety_wit_36
+  right
+  intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+  have PreH1 : (j >= (Znth i digits_l (0 : Int))) := NewPreH1
+  have PreH2 : (1 <= x_pre) := NewPreH2
+  have PreH3 : (x_pre <= 1000000000000000000) := NewPreH3
+  have PreH4 : (tmpx = (0 : Int)) := NewPreH4
+  have PreH5 : (1 <= i) := NewPreH5
+  have PreH6 : (i <= m) := NewPreH6
+  have PreH7 : (m <= 19) := NewPreH7
+  have PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int))) := NewPreH8
+  have PreH9 : ((Znth i digits_l (0 : Int)) < 10) := NewPreH9
+  have PreH10 : ((0 : Int) <= j) := NewPreH10
+  have PreH11 : (j <= (Znth i digits_l (0 : Int))) := NewPreH11
+  have PreH12 : ((0 : Int) <= ans) := NewPreH12
+  have PreH13 : (ans < 1000000007) := NewPreH13
+  have PreH14 : (ExtractedDigitBuffer x_pre digits_l m (0 : Int)) := NewPreH15
+  have PreH15 : (ExtractedDigitCount x_pre m) := NewPreH16
+  have PreH17 : (AccumulatedDigitSumCorrect x_pre i answer_before) := NewPreH18
+  have PreH18 : (OuterDigitPositionPower i power_ll) := NewPreH19
+  have PreH19 : (DigitDPTable dp_l) := NewPreH20
+  split_pures
+  all_goals first
+    | assumption
+    | omega
+    | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
+    | exact proof_of_prefix_digits_sum_safety_wit_36_split_goal_1 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+    | exact proof_of_prefix_digits_sum_safety_wit_36_split_goal_2 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+
+
+theorem proof_of_prefix_digits_sum_safety_wit_37_split_goal_1 : prefix_digits_sum_safety_wit_37_split_goal_1 := by
+  unfold prefix_digits_sum_safety_wit_37_split_goal_1
   intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
   first
   | assumption
@@ -1102,8 +1106,8 @@ theorem proof_of_prefix_digits_sum_safety_wit_34_split_goal_1 : prefix_digits_su
     left
     omega
 
-theorem proof_of_prefix_digits_sum_safety_wit_34_split_goal_2 : prefix_digits_sum_safety_wit_34_split_goal_2 := by
-  unfold prefix_digits_sum_safety_wit_34_split_goal_2
+theorem proof_of_prefix_digits_sum_safety_wit_37_split_goal_2 : prefix_digits_sum_safety_wit_37_split_goal_2 := by
+  unfold prefix_digits_sum_safety_wit_37_split_goal_2
   intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
   first
   | assumption
@@ -1116,8 +1120,8 @@ theorem proof_of_prefix_digits_sum_safety_wit_34_split_goal_2 : prefix_digits_su
     have hp := outer_power_pos i power_ll PreH5 PreH18
     omega
 
-theorem proof_of_prefix_digits_sum_safety_wit_34 : prefix_digits_sum_safety_wit_34 := by
-  unfold prefix_digits_sum_safety_wit_34
+theorem proof_of_prefix_digits_sum_safety_wit_37 : prefix_digits_sum_safety_wit_37 := by
+  unfold prefix_digits_sum_safety_wit_37
   right
   intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
   have PreH1 : (j >= (Znth i digits_l (0 : Int))) := NewPreH1
@@ -1143,81 +1147,8 @@ theorem proof_of_prefix_digits_sum_safety_wit_34 : prefix_digits_sum_safety_wit_
     | assumption
     | omega
     | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-    | exact proof_of_prefix_digits_sum_safety_wit_34_split_goal_1 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
-    | exact proof_of_prefix_digits_sum_safety_wit_34_split_goal_2 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
-
-
-theorem proof_of_prefix_digits_sum_safety_wit_38_split_goal_1 : prefix_digits_sum_safety_wit_38_split_goal_1 := by
-  unfold prefix_digits_sum_safety_wit_38_split_goal_1
-  intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
-  first
-  | assumption
-  | omega
-  | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-  |
-    have PreH5 : (1 <= i) := NewPreH5
-    have PreH18 : (OuterDigitPositionPower i power_ll) := NewPreH19
-    dump_pre_spatial
-    have hp := outer_power_pos i power_ll PreH5 PreH18
-    have hr := rem_nonneg_bounds x_pre power_ll (by omega) hp
-    have hl := rem_nonneg_bounds (Z.rem x_pre power_ll+1) 1000000007 (by omega) (by decide)
-    have hq : 0 ≤ Z.quot x_pre power_ll := Int.tdiv_nonneg (by omega) (by omega)
-    have hd := rem_nonneg_bounds (Z.quot x_pre power_ll) 10 hq (by decide)
-    have hp0 := Int.mul_nonneg hl.1 hd.1
-    have hp1 := Int.mul_le_mul_of_nonneg_left (show Z.rem (Z.quot x_pre power_ll) 10 ≤ 10 by omega) hl.1
-    have hm := rem_nonneg_bounds (Z.rem (Z.rem x_pre power_ll+1) 1000000007 * Z.rem (Z.quot x_pre power_ll) 10) 1000000007 hp0 (by decide)
-    omega
-
-theorem proof_of_prefix_digits_sum_safety_wit_38_split_goal_2 : prefix_digits_sum_safety_wit_38_split_goal_2 := by
-  unfold prefix_digits_sum_safety_wit_38_split_goal_2
-  intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
-  first
-  | assumption
-  | omega
-  | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-  |
-    have PreH5 : (1 <= i) := NewPreH5
-    have PreH18 : (OuterDigitPositionPower i power_ll) := NewPreH19
-    dump_pre_spatial
-    have hp := outer_power_pos i power_ll PreH5 PreH18
-    have hr := rem_nonneg_bounds x_pre power_ll (by omega) hp
-    have hl := rem_nonneg_bounds (Z.rem x_pre power_ll+1) 1000000007 (by omega) (by decide)
-    have hq : 0 ≤ Z.quot x_pre power_ll := Int.tdiv_nonneg (by omega) (by omega)
-    have hd := rem_nonneg_bounds (Z.quot x_pre power_ll) 10 hq (by decide)
-    have hp0 := Int.mul_nonneg hl.1 hd.1
-    have hp1 := Int.mul_le_mul_of_nonneg_left (show Z.rem (Z.quot x_pre power_ll) 10 ≤ 10 by omega) hl.1
-    have hm := rem_nonneg_bounds (Z.rem (Z.rem x_pre power_ll+1) 1000000007 * Z.rem (Z.quot x_pre power_ll) 10) 1000000007 hp0 (by decide)
-    omega
-
-theorem proof_of_prefix_digits_sum_safety_wit_38 : prefix_digits_sum_safety_wit_38 := by
-  unfold prefix_digits_sum_safety_wit_38
-  right
-  intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
-  have PreH1 : (j >= (Znth i digits_l (0 : Int))) := NewPreH1
-  have PreH2 : (1 <= x_pre) := NewPreH2
-  have PreH3 : (x_pre <= 1000000000000000000) := NewPreH3
-  have PreH4 : (tmpx = (0 : Int)) := NewPreH4
-  have PreH5 : (1 <= i) := NewPreH5
-  have PreH6 : (i <= m) := NewPreH6
-  have PreH7 : (m <= 19) := NewPreH7
-  have PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int))) := NewPreH8
-  have PreH9 : ((Znth i digits_l (0 : Int)) < 10) := NewPreH9
-  have PreH10 : ((0 : Int) <= j) := NewPreH10
-  have PreH11 : (j <= (Znth i digits_l (0 : Int))) := NewPreH11
-  have PreH12 : ((0 : Int) <= ans) := NewPreH12
-  have PreH13 : (ans < 1000000007) := NewPreH13
-  have PreH14 : (ExtractedDigitBuffer x_pre digits_l m (0 : Int)) := NewPreH15
-  have PreH15 : (ExtractedDigitCount x_pre m) := NewPreH16
-  have PreH17 : (AccumulatedDigitSumCorrect x_pre i answer_before) := NewPreH18
-  have PreH18 : (OuterDigitPositionPower i power_ll) := NewPreH19
-  have PreH19 : (DigitDPTable dp_l) := NewPreH20
-  split_pures
-  all_goals first
-    | assumption
-    | omega
-    | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
-    | exact proof_of_prefix_digits_sum_safety_wit_38_split_goal_1 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
-    | exact proof_of_prefix_digits_sum_safety_wit_38_split_goal_2 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+    | exact proof_of_prefix_digits_sum_safety_wit_37_split_goal_1 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+    | exact proof_of_prefix_digits_sum_safety_wit_37_split_goal_2 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
 
 
 theorem proof_of_prefix_digits_sum_safety_wit_41_split_goal_1 : prefix_digits_sum_safety_wit_41_split_goal_1 := by
@@ -1291,6 +1222,79 @@ theorem proof_of_prefix_digits_sum_safety_wit_41 : prefix_digits_sum_safety_wit_
     | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
     | exact proof_of_prefix_digits_sum_safety_wit_41_split_goal_1 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
     | exact proof_of_prefix_digits_sum_safety_wit_41_split_goal_2 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+
+
+theorem proof_of_prefix_digits_sum_safety_wit_44_split_goal_1 : prefix_digits_sum_safety_wit_44_split_goal_1 := by
+  unfold prefix_digits_sum_safety_wit_44_split_goal_1
+  intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+  first
+  | assumption
+  | omega
+  | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
+  |
+    have PreH5 : (1 <= i) := NewPreH5
+    have PreH18 : (OuterDigitPositionPower i power_ll) := NewPreH19
+    dump_pre_spatial
+    have hp := outer_power_pos i power_ll PreH5 PreH18
+    have hr := rem_nonneg_bounds x_pre power_ll (by omega) hp
+    have hl := rem_nonneg_bounds (Z.rem x_pre power_ll+1) 1000000007 (by omega) (by decide)
+    have hq : 0 ≤ Z.quot x_pre power_ll := Int.tdiv_nonneg (by omega) (by omega)
+    have hd := rem_nonneg_bounds (Z.quot x_pre power_ll) 10 hq (by decide)
+    have hp0 := Int.mul_nonneg hl.1 hd.1
+    have hp1 := Int.mul_le_mul_of_nonneg_left (show Z.rem (Z.quot x_pre power_ll) 10 ≤ 10 by omega) hl.1
+    have hm := rem_nonneg_bounds (Z.rem (Z.rem x_pre power_ll+1) 1000000007 * Z.rem (Z.quot x_pre power_ll) 10) 1000000007 hp0 (by decide)
+    omega
+
+theorem proof_of_prefix_digits_sum_safety_wit_44_split_goal_2 : prefix_digits_sum_safety_wit_44_split_goal_2 := by
+  unfold prefix_digits_sum_safety_wit_44_split_goal_2
+  intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+  first
+  | assumption
+  | omega
+  | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
+  |
+    have PreH5 : (1 <= i) := NewPreH5
+    have PreH18 : (OuterDigitPositionPower i power_ll) := NewPreH19
+    dump_pre_spatial
+    have hp := outer_power_pos i power_ll PreH5 PreH18
+    have hr := rem_nonneg_bounds x_pre power_ll (by omega) hp
+    have hl := rem_nonneg_bounds (Z.rem x_pre power_ll+1) 1000000007 (by omega) (by decide)
+    have hq : 0 ≤ Z.quot x_pre power_ll := Int.tdiv_nonneg (by omega) (by omega)
+    have hd := rem_nonneg_bounds (Z.quot x_pre power_ll) 10 hq (by decide)
+    have hp0 := Int.mul_nonneg hl.1 hd.1
+    have hp1 := Int.mul_le_mul_of_nonneg_left (show Z.rem (Z.quot x_pre power_ll) 10 ≤ 10 by omega) hl.1
+    have hm := rem_nonneg_bounds (Z.rem (Z.rem x_pre power_ll+1) 1000000007 * Z.rem (Z.quot x_pre power_ll) 10) 1000000007 hp0 (by decide)
+    omega
+
+theorem proof_of_prefix_digits_sum_safety_wit_44 : prefix_digits_sum_safety_wit_44 := by
+  unfold prefix_digits_sum_safety_wit_44
+  right
+  intro dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+  have PreH1 : (j >= (Znth i digits_l (0 : Int))) := NewPreH1
+  have PreH2 : (1 <= x_pre) := NewPreH2
+  have PreH3 : (x_pre <= 1000000000000000000) := NewPreH3
+  have PreH4 : (tmpx = (0 : Int)) := NewPreH4
+  have PreH5 : (1 <= i) := NewPreH5
+  have PreH6 : (i <= m) := NewPreH6
+  have PreH7 : (m <= 19) := NewPreH7
+  have PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int))) := NewPreH8
+  have PreH9 : ((Znth i digits_l (0 : Int)) < 10) := NewPreH9
+  have PreH10 : ((0 : Int) <= j) := NewPreH10
+  have PreH11 : (j <= (Znth i digits_l (0 : Int))) := NewPreH11
+  have PreH12 : ((0 : Int) <= ans) := NewPreH12
+  have PreH13 : (ans < 1000000007) := NewPreH13
+  have PreH14 : (ExtractedDigitBuffer x_pre digits_l m (0 : Int)) := NewPreH15
+  have PreH15 : (ExtractedDigitCount x_pre m) := NewPreH16
+  have PreH17 : (AccumulatedDigitSumCorrect x_pre i answer_before) := NewPreH18
+  have PreH18 : (OuterDigitPositionPower i power_ll) := NewPreH19
+  have PreH19 : (DigitDPTable dp_l) := NewPreH20
+  split_pures
+  all_goals first
+    | assumption
+    | omega
+    | (solve | (simp only [Zlength_app, Zlength_cons, Zlength_nil] <;> omega))
+    | exact proof_of_prefix_digits_sum_safety_wit_44_split_goal_1 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
+    | exact proof_of_prefix_digits_sum_safety_wit_44_split_goal_2 dp_l x_pre dp_pre digits_pre digits_l answer_before tmpx i m j ans power_ll NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13 NewPreH14 NewPreH15 NewPreH16 NewPreH17 NewPreH18 NewPreH19 NewPreH20
 
 
 theorem proof_of_prefix_digits_sum_entail_wit_1 : prefix_digits_sum_entail_wit_1 := by
@@ -1841,19 +1845,20 @@ theorem proof_of_prefix_digits_sum_entail_wit_10 : prefix_digits_sum_entail_wit_
 
 theorem proof_of_prefix_digits_sum_return_wit_1_split_goal_1 : prefix_digits_sum_return_wit_1_split_goal_1 := by
   unfold prefix_digits_sum_return_wit_1_split_goal_1
-  intro dp_l x_pre digits_l tmpx i m ans power_ll H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
-  rcases H13 with ⟨_, hs⟩ | ⟨hi, _⟩
-  · exact hs
+  intro dp_l x digits_l tmpx i m ans power_ll hle hxlo hxhi htmp hilo him hm hanslo hanshi hlen hbuffer hcount hacc hpower hdp
+  rcases hacc with ⟨_, hprefix⟩ | ⟨hpositive, _⟩
+  · exact hprefix
   · omega
 
 theorem proof_of_prefix_digits_sum_return_wit_1 : prefix_digits_sum_return_wit_1 := by
   unfold prefix_digits_sum_return_wit_1
   right
-  intro dp_l x_pre digits_l tmpx i m ans power_ll H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
+  intro dp_l x digits_l tmpx i m ans power_ll hle hxlo hxhi htmp hilo him hm hanslo hanshi hlen hbuffer hcount hacc hpower hdp
   split_pure_spatial
   · cancel
-  · dump_pre_spatial
-    exact proof_of_prefix_digits_sum_return_wit_1_split_goal_1 dp_l x_pre digits_l tmpx i m ans power_ll H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
+  · split_pures
+    dump_pre_spatial
+    exact proof_of_prefix_digits_sum_return_wit_1_split_goal_1 dp_l x digits_l tmpx i m ans power_ll hle hxlo hxhi htmp hilo him hm hanslo hanshi hlen hbuffer hcount hacc hpower hdp
 
 
 theorem proof_of_prefix_digits_sum_return_wit_2_split_goal_1 : prefix_digits_sum_return_wit_2_split_goal_1 := by
@@ -1929,14 +1934,14 @@ theorem proof_of_interval_digits_sum_entail_wit_2 : interval_digits_sum_entail_w
       intArray.full (&("power")) 20 power_l
     |-- (intArray.undef_full (&("dp")) 200 ** intArray.undef_full (&("power")) 20) **
       intArray.undef_full (&("digits")) 20
-  have convert_arrays (nd np ng : Int) :
-      (intArray.full (&("dp")) nd dp_l ** intArray.undef_full (&("digits")) ng) **
-        intArray.full (&("power")) np power_l
-      |-- (intArray.undef_full (&("dp")) nd ** intArray.undef_full (&("power")) np) **
-        intArray.undef_full (&("digits")) ng := by
-    sep_apply_l_atomic (intArray.full_to_undef_full (&("dp")) nd dp_l)
-    sep_apply_l_atomic (intArray.full_to_undef_full (&("power")) np power_l)
-    cancel
-  exact convert_arrays 200 20 20
+  refine naive_C_Rules.toContext.derivable1_trans _
+    ((intArray.undef_full (&("dp")) 200 ** intArray.undef_full (&("digits")) 20) **
+      intArray.undef_full (&("power")) 20) _ ?_ ?_
+  · exact naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _
+      (naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _
+        (intArray.full_to_undef_full (&("dp")) 200 dp_l)
+        (naive_C_Rules.toContext.derivable1_refl _))
+      (intArray.full_to_undef_full (&("power")) 20 power_l)
+  · cancel
 
 end SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_proof_manual

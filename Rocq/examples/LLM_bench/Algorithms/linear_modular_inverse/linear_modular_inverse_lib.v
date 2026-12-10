@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib.
 
 Import ListNotations.
@@ -23,7 +23,7 @@ Definition ModularInversePrefix
     CanonicalModularInverse p index
       (Znth (index - 1) values 0).
 
-From Coq Require Import Lia Psatz.
+From Stdlib Require Import Lia Psatz.
 Lemma linear_inverse_division_facts__recurrence_core :
   forall p i,
     PrimeForLinearInverse p ->

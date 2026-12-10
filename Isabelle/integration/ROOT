@@ -1,0 +1,7 @@
+session Library_Integration_Tests in "." = SimpleC_SL +
+  options [quick_and_dirty = false, timeout = 600,
+           threads = 1, parallel_proofs = 0]
+  sessions "MonadLib" "Unifysl" "SimpleC_Printer_Interface" "MaxMinLib" "SumLib" "GraphLib" "TraceLib" "CDCLLib" "Algorithms"
+  theories
+    Representation_Boundaries
+    Library_Integration

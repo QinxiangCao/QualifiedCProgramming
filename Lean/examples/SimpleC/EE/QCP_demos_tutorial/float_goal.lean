@@ -124,12 +124,14 @@ noncomputable def double_identity_return_wit_1 : Prop :=
 noncomputable def float_literals_return_wit_1 : Prop :=
     TT && emp 
 |--
-  TT && emp 
+  “ ((fp32_of_real (2E+1)) = (fp32_of_real (20.0))) ”
+  &&  emp
 
 noncomputable def double_literals_return_wit_1 : Prop :=
     TT && emp 
 |--
-  TT && emp 
+  “ ((fp64_of_real (2E+1)) = (fp64_of_real (20.0))) ”
+  &&  emp
 
 noncomputable def float_literal_addition_return_wit_1 : Prop :=
     TT && emp 
@@ -176,12 +178,14 @@ forall (PreH1 : (fp64_isFinite x)) (PreH2 : (x < (DBL_MAX - (fp64_of_real (1.0))
 noncomputable def float_literal_arithmetic_return_wit_1 : Prop :=
     TT && emp 
 |--
-  TT && emp 
+  “ ((fp32_div ((fp32_mul ((fp32_add ((fp32_of_real (1.0))) ((fp32_of_real (2.0))))) ((fp32_sub ((fp32_of_real (3.0))) ((fp32_of_real (4.0))))))) ((fp32_of_real (5.0)))) = (fp32_div ((fp32_mul ((fp32_add ((fp32_of_real (1.0))) ((fp32_of_real (2.0))))) ((fp32_sub ((fp32_of_real (3.0))) ((fp32_of_real (4.0))))))) ((fp32_of_real (5.0))))) ”
+  &&  emp
 
 noncomputable def double_literal_arithmetic_return_wit_1 : Prop :=
     TT && emp 
 |--
-  TT && emp 
+  “ ((fp64_div ((fp64_mul ((fp64_add ((fp64_of_real (1.0))) ((fp64_of_real (2.0))))) ((fp64_sub ((fp64_of_real (3.0))) ((fp64_of_real (4.0))))))) ((fp64_of_real (5.0)))) = (fp64_div ((fp64_mul ((fp64_add ((fp64_of_real (1.0))) ((fp64_of_real (2.0))))) ((fp64_sub ((fp64_of_real (3.0))) ((fp64_of_real (4.0))))))) ((fp64_of_real (5.0))))) ”
+  &&  emp
 
 noncomputable def float_neg_return_wit_1 : Prop :=
   forall (x : fp32) ,

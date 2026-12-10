@@ -125,12 +125,24 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((@
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "sum" ) )) # Int64 |-> ((sum_2 + (Znth i values (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_5 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum_2 : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (Pre values)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (sum_2 = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (values)))))) (PreH10 : ((0 : Int) <= sum_2)) (PreH11 : (sum_2 <= (1000000000 * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "sum" ) )) # Int64 |-> (sum_2))
 |--
   “ ((sum_2 + (Znth i values (0 : Int))) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (sum_2 + (Znth i values (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_6 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum_2 : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (Pre values)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (sum_2 = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (values)))))) (PreH10 : ((0 : Int) <= sum_2)) (PreH11 : (sum_2 <= (1000000000 * i))) ,
   ((( &( "answer" ) )) # Int64 |->_)
@@ -144,7 +156,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum_2 : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (Pre values)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (sum_2 = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (values)))))) (PreH10 : ((0 : Int) <= sum_2)) (PreH11 : (sum_2 <= (1000000000 * i))) ,
   ((( &( "balance" ) )) # Int64 |->_)
@@ -157,7 +169,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum_2 : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (Pre values)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (sum_2 = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (values)))))) (PreH10 : ((0 : Int) <= sum_2)) (PreH11 : (sum_2 <= (1000000000 * i))) ,
   ((( &( "target" ) )) # Int64 |->_)
@@ -169,7 +181,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((
   “ ((sum_2 ≠ (-9223372036854775808)) ∨ (n ≠ (-1))) ” &&
   “ (n ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum_2 : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (Pre values)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (sum_2 = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (values)))))) (PreH10 : ((0 : Int) <= sum_2)) (PreH11 : (sum_2 <= (1000000000 * i))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -184,7 +196,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) (PreH3 : (((@Zlength Int) (values)) = n)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (Pre values)) (PreH6 : (sum_2 = (ListLib.sum (values)))) (PreH7 : ((0 : Int) <= sum_2)) (PreH8 : (sum_2 <= (1000000000 * n))) (PreH9 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH10 : ((0 : Int) <= target)) (PreH11 : (target <= 1000000000)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (balance = (PrefixImbalance (values) (i)))) (PreH15 : (((-1000000000) * i) <= balance)) (PreH16 : (balance <= (1000000000 * i))) (PreH17 : (answer = (PrefixTransportCost (values) (i)))) (PreH18 : ((0 : Int) <= answer)) (PreH19 : (answer <= ((1000000000 * i) * i))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -199,7 +211,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) (PreH3 : (((@Zlength Int) (valu
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) (PreH3 : (((@Zlength Int) (values)) = n)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (Pre values)) (PreH6 : (sum_2 = (ListLib.sum (values)))) (PreH7 : ((0 : Int) <= sum_2)) (PreH8 : (sum_2 <= (1000000000 * n))) (PreH9 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH10 : ((0 : Int) <= target)) (PreH11 : (target <= 1000000000)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (balance = (PrefixImbalance (values) (i)))) (PreH15 : (((-1000000000) * i) <= balance)) (PreH16 : (balance <= (1000000000 * i))) (PreH17 : (answer = (PrefixTransportCost (values) (i)))) (PreH18 : ((0 : Int) <= answer)) (PreH19 : (answer <= ((1000000000 * i) * i))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -214,7 +226,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) (PreH3 : (((@Zlength Int) (valu
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
 forall (PreH1 : ((i + 1) < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (Pre values)) (PreH7 : (sum_2 = (ListLib.sum (values)))) (PreH8 : ((0 : Int) <= sum_2)) (PreH9 : (sum_2 <= (1000000000 * n))) (PreH10 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH11 : ((0 : Int) <= target)) (PreH12 : (target <= 1000000000)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (balance = (PrefixImbalance (values) (i)))) (PreH16 : (((-1000000000) * i) <= balance)) (PreH17 : (balance <= (1000000000 * i))) (PreH18 : (answer = (PrefixTransportCost (values) (i)))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((1000000000 * i) * i))) ,
   (int64Array.full a n values)
@@ -229,7 +241,7 @@ forall (PreH1 : ((i + 1) < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 
   “ ((balance + ((Znth i values (0 : Int)) - target)) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (balance + ((Znth i values (0 : Int)) - target))) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
 forall (PreH1 : ((i + 1) < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (Pre values)) (PreH7 : (sum_2 = (ListLib.sum (values)))) (PreH8 : ((0 : Int) <= sum_2)) (PreH9 : (sum_2 <= (1000000000 * n))) (PreH10 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH11 : ((0 : Int) <= target)) (PreH12 : (target <= 1000000000)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (balance = (PrefixImbalance (values) (i)))) (PreH16 : (((-1000000000) * i) <= balance)) (PreH17 : (balance <= (1000000000 * i))) (PreH18 : (answer = (PrefixTransportCost (values) (i)))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((1000000000 * i) * i))) ,
   (int64Array.full a n values)
@@ -244,7 +256,7 @@ forall (PreH1 : ((i + 1) < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 
   “ (((Znth i values (0 : Int)) - target) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= ((Znth i values (0 : Int)) - target)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
 forall (PreH1 : ((balance + ((Znth i values (0 : Int)) - target)) >= (0 : Int))) (PreH2 : ((i + 1) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (Pre values)) (PreH8 : (sum_2 = (ListLib.sum (values)))) (PreH9 : ((0 : Int) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * n))) (PreH11 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH12 : ((0 : Int) <= target)) (PreH13 : (target <= 1000000000)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= (n - 1))) (PreH16 : (balance = (PrefixImbalance (values) (i)))) (PreH17 : (((-1000000000) * i) <= balance)) (PreH18 : (balance <= (1000000000 * i))) (PreH19 : (answer = (PrefixTransportCost (values) (i)))) (PreH20 : ((0 : Int) <= answer)) (PreH21 : (answer <= ((1000000000 * i) * i))) ,
   (int64Array.full a n values)
@@ -259,7 +271,7 @@ forall (PreH1 : ((balance + ((Znth i values (0 : Int)) - target)) >= (0 : Int)))
   “ ((answer + (balance + ((Znth i values (0 : Int)) - target))) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (answer + (balance + ((Znth i values (0 : Int)) - target)))) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
 forall (PreH1 : ((balance + ((Znth i values (0 : Int)) - target)) < (0 : Int))) (PreH2 : ((i + 1) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (Pre values)) (PreH8 : (sum_2 = (ListLib.sum (values)))) (PreH9 : ((0 : Int) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * n))) (PreH11 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH12 : ((0 : Int) <= target)) (PreH13 : (target <= 1000000000)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= (n - 1))) (PreH16 : (balance = (PrefixImbalance (values) (i)))) (PreH17 : (((-1000000000) * i) <= balance)) (PreH18 : (balance <= (1000000000 * i))) (PreH19 : (answer = (PrefixTransportCost (values) (i)))) (PreH20 : ((0 : Int) <= answer)) (PreH21 : (answer <= ((1000000000 * i) * i))) ,
   (int64Array.full a n values)
@@ -274,7 +286,7 @@ forall (PreH1 : ((balance + ((Znth i values (0 : Int)) - target)) < (0 : Int))) 
   “ ((answer + (-(balance + ((Znth i values (0 : Int)) - target)))) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (answer + (-(balance + ((Znth i values (0 : Int)) - target))))) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
 forall (PreH1 : ((balance + ((Znth i values (0 : Int)) - target)) < (0 : Int))) (PreH2 : ((i + 1) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (Pre values)) (PreH8 : (sum_2 = (ListLib.sum (values)))) (PreH9 : ((0 : Int) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * n))) (PreH11 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH12 : ((0 : Int) <= target)) (PreH13 : (target <= 1000000000)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= (n - 1))) (PreH16 : (balance = (PrefixImbalance (values) (i)))) (PreH17 : (((-1000000000) * i) <= balance)) (PreH18 : (balance <= (1000000000 * i))) (PreH19 : (answer = (PrefixTransportCost (values) (i)))) (PreH20 : ((0 : Int) <= answer)) (PreH21 : (answer <= ((1000000000 * i) * i))) ,
   (int64Array.full a n values)
@@ -288,7 +300,7 @@ forall (PreH1 : ((balance + ((Znth i values (0 : Int)) - target)) < (0 : Int))) 
 |--
   “ ((balance + ((Znth i values (0 : Int)) - target)) ≠ (-9223372036854775808)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
 forall (PreH1 : ((i + 1) < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (Pre values)) (PreH7 : (sum_2 = (ListLib.sum (values)))) (PreH8 : ((0 : Int) <= sum_2)) (PreH9 : (sum_2 <= (1000000000 * n))) (PreH10 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH11 : ((0 : Int) <= target)) (PreH12 : (target <= 1000000000)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (balance = (PrefixImbalance (values) (i)))) (PreH16 : (((-1000000000) * i) <= balance)) (PreH17 : (balance <= (1000000000 * i))) (PreH18 : (answer = (PrefixTransportCost (values) (i)))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((1000000000 * i) * i))) ,
   (int64Array.full a n values)
@@ -303,7 +315,7 @@ forall (PreH1 : ((i + 1) < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
 forall (PreH1 : ((balance + ((Znth i values (0 : Int)) - target)) < (0 : Int))) (PreH2 : ((i + 1) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (Pre values)) (PreH8 : (sum_2 = (ListLib.sum (values)))) (PreH9 : ((0 : Int) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * n))) (PreH11 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH12 : ((0 : Int) <= target)) (PreH13 : (target <= 1000000000)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= (n - 1))) (PreH16 : (balance = (PrefixImbalance (values) (i)))) (PreH17 : (((-1000000000) * i) <= balance)) (PreH18 : (balance <= (1000000000 * i))) (PreH19 : (answer = (PrefixTransportCost (values) (i)))) (PreH20 : ((0 : Int) <= answer)) (PreH21 : (answer <= ((1000000000 * i) * i))) ,
   (int64Array.full a n values)
@@ -318,7 +330,22 @@ forall (PreH1 : ((balance + ((Znth i values (0 : Int)) - target)) < (0 : Int))) 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
+forall (PreH1 : ((balance + ((Znth i values (0 : Int)) - target)) < (0 : Int))) (PreH2 : ((i + 1) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (Pre values)) (PreH8 : (sum_2 = (ListLib.sum (values)))) (PreH9 : ((0 : Int) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * n))) (PreH11 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH12 : ((0 : Int) <= target)) (PreH13 : (target <= 1000000000)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= (n - 1))) (PreH16 : (balance = (PrefixImbalance (values) (i)))) (PreH17 : (((-1000000000) * i) <= balance)) (PreH18 : (balance <= (1000000000 * i))) (PreH19 : (answer = (PrefixTransportCost (values) (i)))) (PreH20 : ((0 : Int) <= answer)) (PreH21 : (answer <= ((1000000000 * i) * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "sum" ) )) # Int64 |-> (sum_2))
+  ** ((( &( "target" ) )) # Int64 |-> (target))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "balance" ) )) # Int64 |-> ((balance + ((Znth i values (0 : Int)) - target))))
+  ** ((( &( "answer" ) )) # Int64 |-> ((answer + (-(balance + ((Znth i values (0 : Int)) - target))))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
 forall (PreH1 : ((balance + ((Znth i values (0 : Int)) - target)) >= (0 : Int))) (PreH2 : ((i + 1) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (Pre values)) (PreH8 : (sum_2 = (ListLib.sum (values)))) (PreH9 : ((0 : Int) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * n))) (PreH11 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH12 : ((0 : Int) <= target)) (PreH13 : (target <= 1000000000)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= (n - 1))) (PreH16 : (balance = (PrefixImbalance (values) (i)))) (PreH17 : (((-1000000000) * i) <= balance)) (PreH18 : (balance <= (1000000000 * i))) (PreH19 : (answer = (PrefixTransportCost (values) (i)))) (PreH20 : ((0 : Int) <= answer)) (PreH21 : (answer <= ((1000000000 * i) * i))) ,
   (int64Array.full a n values)
@@ -332,6 +359,21 @@ forall (PreH1 : ((balance + ((Znth i values (0 : Int)) - target)) >= (0 : Int)))
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
+forall (PreH1 : ((balance + ((Znth i values (0 : Int)) - target)) >= (0 : Int))) (PreH2 : ((i + 1) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (Pre values)) (PreH8 : (sum_2 = (ListLib.sum (values)))) (PreH9 : ((0 : Int) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * n))) (PreH11 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH12 : ((0 : Int) <= target)) (PreH13 : (target <= 1000000000)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= (n - 1))) (PreH16 : (balance = (PrefixImbalance (values) (i)))) (PreH17 : (((-1000000000) * i) <= balance)) (PreH18 : (balance <= (1000000000 * i))) (PreH19 : (answer = (PrefixTransportCost (values) (i)))) (PreH20 : ((0 : Int) <= answer)) (PreH21 : (answer <= ((1000000000 * i) * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "sum" ) )) # Int64 |-> (sum_2))
+  ** ((( &( "target" ) )) # Int64 |-> (target))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "balance" ) )) # Int64 |-> ((balance + ((Znth i values (0 : Int)) - target))))
+  ** ((( &( "answer" ) )) # Int64 |-> ((answer + (balance + ((Znth i values (0 : Int)) - target)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -356,8 +398,7 @@ forall (values : (List Int)) (n : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (values)) <= 50000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> (((0 : Int) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH4 : (Pre values)) (PreH5 : (n = ((@Zlength Int) (values)))) ,
   TT && emp 
 |--
-  “ ((0 : Int) = (ListLib.sum (((@sublist Int) ((0 : Int)) ((0 : Int)) (values))))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000))) ”
+  “ ((0 : Int) = (ListLib.sum (((@sublist Int) ((0 : Int)) ((0 : Int)) (values))))) ”
   &&  emp
 )
 
@@ -365,11 +406,6 @@ noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
   forall (values : (List Int)) (n : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (values)) <= 50000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> (((0 : Int) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH4 : (Pre values)) (PreH5 : (n = ((@Zlength Int) (values)))) ,
   ((0 : Int) = (ListLib.sum (((@sublist Int) ((0 : Int)) ((0 : Int)) (values)))))
-
-noncomputable def solver_entail_wit_1_split_goal_2 : Prop :=
-  forall (values : (List Int)) (n : Int) ,
-forall (PreH1 : (1 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (values)) <= 50000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> (((0 : Int) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH4 : (Pre values)) (PreH5 : (n = ((@Zlength Int) (values)))) ,
-  forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))
 
 noncomputable def solver_entail_wit_2 : Prop :=
   (
@@ -676,6 +712,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_safety_wit_17 : solver_safety_wit_17
   proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_entail_wit_1 : solver_entail_wit_1

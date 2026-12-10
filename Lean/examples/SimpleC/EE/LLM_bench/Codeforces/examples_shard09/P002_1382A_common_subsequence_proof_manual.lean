@@ -153,15 +153,22 @@ theorem proof_of_solver_entail_wit_4 : solver_entail_wit_4 := by
       | exact (fun k hk => False.elim (by omega))
 
 theorem proof_of_solver_entail_wit_5 : solver_entail_wit_5 := by
-  right
-  intro left right n m seen j H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
-  split_pure_spatial
-  · cancel
-  · dump_pre_spatial
+  unfold solver_entail_wit_5
+  intro left right a n b m seen j H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
+  have hp : ∀ k, 0 ≤ k ∧ k < j + 1 → Znth (Znth k right 0) seen 0 = 0 := by
     intro k hk
     by_cases he : k = j
     · subst k; exact H17
     · exact H16 k ⟨hk.1,by omega⟩
+  Exists seen
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial
+    all_goals first
+      | assumption
+      | exact hp
+      | (change 0 ≤ j + 1; omega)
+      | (change j + 1 ≤ m; omega)
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   unfold solver_return_wit_1

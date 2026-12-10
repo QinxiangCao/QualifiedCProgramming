@@ -268,6 +268,19 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
 
 noncomputable def digits_sum_init_safety_wit_12 : Prop :=
   forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
+forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
+  (intArray.seg power (0 : Int) (i + 1) (power_l ++ ((signed_last_nbits ((Z.rem ((Znth ((i - 1) - (0 : Int)) power_l (0 : Int)) * 10) 1000000007)) (32)) :: (@List.nil Int))))
+  ** (intArray.undef_seg power (i + 1) 20)
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "power" ) )) # Ptr |-> (power))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.undef_full dp 200)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def digits_sum_init_safety_wit_13 : Prop :=
+  forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   ((( &( "i" ) )) # Int |->_)
   ** ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -279,7 +292,7 @@ forall (PreH1 : (i >= 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Z
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_13 : Prop :=
+noncomputable def digits_sum_init_safety_wit_14 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i <= 20)) (PreH3 : (((@Zlength Int) (dp_l)) = (i * 10))) (PreH4 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH5 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -292,7 +305,7 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i <= 20)) (PreH3 : (((@Zlength Int) 
   “ (20 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 20) ”
 
-noncomputable def digits_sum_init_safety_wit_14 : Prop :=
+noncomputable def digits_sum_init_safety_wit_15 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (dp_l)) = (i * 10))) (PreH5 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH6 : (PowerTable power_l)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -306,7 +319,7 @@ forall (PreH1 : (i < 20)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 20)) (PreH4 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_15 : Prop :=
+noncomputable def digits_sum_init_safety_wit_16 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < 20)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= 10)) (PreH5 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH6 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH7 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -320,7 +333,7 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < 20)) (PreH3 : ((0 : Int) <= j)) 
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_16 : Prop :=
+noncomputable def digits_sum_init_safety_wit_17 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -334,7 +347,7 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 :
   “ (((i * 10) + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i * 10) + j)) ”
 
-noncomputable def digits_sum_init_safety_wit_17 : Prop :=
+noncomputable def digits_sum_init_safety_wit_18 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -348,7 +361,7 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 :
   “ ((i * 10) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * 10)) ”
 
-noncomputable def digits_sum_init_safety_wit_18 : Prop :=
+noncomputable def digits_sum_init_safety_wit_19 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -362,7 +375,7 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 :
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_19 : Prop :=
+noncomputable def digits_sum_init_safety_wit_20 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -376,7 +389,7 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_20 : Prop :=
+noncomputable def digits_sum_init_safety_wit_21 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   (intArray.seg dp (0 : Int) (((i * 10) + j) + 1) (dp_l ++ ((0 : Int) :: (@List.nil Int))))
@@ -390,7 +403,21 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 :
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_21 : Prop :=
+noncomputable def digits_sum_init_safety_wit_22 : Prop :=
+  forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
+  (intArray.seg dp (0 : Int) (((i * 10) + j) + 1) (dp_l ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg dp (((i * 10) + j) + 1) 200)
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "power" ) )) # Ptr |-> (power))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full power 20 power_l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def digits_sum_init_safety_wit_23 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -403,7 +430,20 @@ forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_22 : Prop :=
+noncomputable def digits_sum_init_safety_wit_24 : Prop :=
+  forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
+  ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "power" ) )) # Ptr |-> (power))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg dp (0 : Int) ((i * 10) + j) dp_l)
+  ** (intArray.undef_seg dp ((i * 10) + j) 200)
+  ** (intArray.full power 20 power_l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def digits_sum_init_safety_wit_25 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 20)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (dp_l)) = (i * 10))) (PreH5 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH6 : (PowerTable power_l)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -416,7 +456,7 @@ forall (PreH1 : (i >= 20)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 20)) (PreH4
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_23 : Prop :=
+noncomputable def digits_sum_init_safety_wit_26 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j <= 10)) (PreH3 : (((@Zlength Int) (dp_l)) = 200)) (PreH4 : (DigitDPBaseProgress dp_l j)) (PreH5 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -428,7 +468,7 @@ forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j <= 10)) (PreH3 : (((@Zlength Int) 
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_24 : Prop :=
+noncomputable def digits_sum_init_safety_wit_27 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -440,7 +480,7 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 
   “ ((10 + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (10 + j)) ”
 
-noncomputable def digits_sum_init_safety_wit_25 : Prop :=
+noncomputable def digits_sum_init_safety_wit_28 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -452,7 +492,7 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_26 : Prop :=
+noncomputable def digits_sum_init_safety_wit_29 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
   (intArray.full dp 200 ((@replace_Znth Int) ((10 + j)) (j) (dp_l)))
@@ -464,7 +504,19 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_27 : Prop :=
+noncomputable def digits_sum_init_safety_wit_30 : Prop :=
+  forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
+forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
+  (intArray.full dp 200 ((@replace_Znth Int) ((10 + j)) (j) (dp_l)))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "power" ) )) # Ptr |-> (power))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full power 20 power_l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def digits_sum_init_safety_wit_31 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -476,7 +528,7 @@ forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def digits_sum_init_safety_wit_28 : Prop :=
+noncomputable def digits_sum_init_safety_wit_32 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (2 <= i)) (PreH2 : (i <= 20)) (PreH3 : (((@Zlength Int) (dp_l)) = 200)) (PreH4 : (DigitDPOuterProgress dp_l i)) (PreH5 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -488,7 +540,7 @@ forall (PreH1 : (2 <= i)) (PreH2 : (i <= 20)) (PreH3 : (((@Zlength Int) (dp_l)) 
   “ (20 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 20) ”
 
-noncomputable def digits_sum_init_safety_wit_29 : Prop :=
+noncomputable def digits_sum_init_safety_wit_33 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (2 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPOuterProgress dp_l i)) (PreH6 : (PowerTable power_l)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -501,7 +553,7 @@ forall (PreH1 : (i < 20)) (PreH2 : (2 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_30 : Prop :=
+noncomputable def digits_sum_init_safety_wit_34 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (2 <= i)) (PreH2 : (i < 20)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= 10)) (PreH5 : (((@Zlength Int) (dp_l)) = 200)) (PreH6 : (DigitDPRowProgress dp_l i j)) (PreH7 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -514,7 +566,7 @@ forall (PreH1 : (2 <= i)) (PreH2 : (i < 20)) (PreH3 : ((0 : Int) <= j)) (PreH4 :
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_31 : Prop :=
+noncomputable def digits_sum_init_safety_wit_35 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = 200)) (PreH7 : (DigitDPRowProgress dp_l i j)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "k" ) )) # Int |->_)
@@ -528,7 +580,7 @@ forall (PreH1 : (j < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_32 : Prop :=
+noncomputable def digits_sum_init_safety_wit_36 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (2 <= i)) (PreH2 : (i < 20)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < 10)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= 10)) (PreH7 : (((@Zlength Int) (dp_l)) = 200)) (PreH8 : (DigitDPCellProgress dp_l i j k)) (PreH9 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -542,7 +594,7 @@ forall (PreH1 : (2 <= i)) (PreH2 : (i < 20)) (PreH3 : ((0 : Int) <= j)) (PreH4 :
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_33 : Prop :=
+noncomputable def digits_sum_init_safety_wit_37 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "sub_power" ) )) # Int64 |->_)
@@ -557,7 +609,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((i - 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 2)) ”
 
-noncomputable def digits_sum_init_safety_wit_34 : Prop :=
+noncomputable def digits_sum_init_safety_wit_38 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "sub_power" ) )) # Int64 |->_)
@@ -572,7 +624,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def digits_sum_init_safety_wit_35 : Prop :=
+noncomputable def digits_sum_init_safety_wit_39 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -588,7 +640,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_36 : Prop :=
+noncomputable def digits_sum_init_safety_wit_40 : Prop :=
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
@@ -622,7 +674,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007))) ”
 )
 
-noncomputable def digits_sum_init_safety_wit_36_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_safety_wit_40_split_goal_1 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -637,7 +689,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
 |--
   “ (((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) <= 9223372036854775807) ”
 
-noncomputable def digits_sum_init_safety_wit_36_split_goal_2 : Prop :=
+noncomputable def digits_sum_init_safety_wit_40_split_goal_2 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -652,7 +704,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
 |--
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007))) ”
 
-noncomputable def digits_sum_init_safety_wit_37 : Prop :=
+noncomputable def digits_sum_init_safety_wit_41 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -668,7 +720,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((((Znth (i - 2) power_l (0 : Int)) * j) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_38 : Prop :=
+noncomputable def digits_sum_init_safety_wit_42 : Prop :=
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
@@ -702,7 +754,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((-9223372036854775808) <= ((Znth (i - 2) power_l (0 : Int)) * j)) ”
 )
 
-noncomputable def digits_sum_init_safety_wit_38_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_safety_wit_42_split_goal_1 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -717,7 +769,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
 |--
   “ (((Znth (i - 2) power_l (0 : Int)) * j) <= 9223372036854775807) ”
 
-noncomputable def digits_sum_init_safety_wit_38_split_goal_2 : Prop :=
+noncomputable def digits_sum_init_safety_wit_42_split_goal_2 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -732,7 +784,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
 |--
   “ ((-9223372036854775808) <= ((Znth (i - 2) power_l (0 : Int)) * j)) ”
 
-noncomputable def digits_sum_init_safety_wit_39 : Prop :=
+noncomputable def digits_sum_init_safety_wit_43 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -748,7 +800,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((((i - 1) * 10) + k) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((i - 1) * 10) + k)) ”
 
-noncomputable def digits_sum_init_safety_wit_40 : Prop :=
+noncomputable def digits_sum_init_safety_wit_44 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -764,7 +816,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (((i - 1) * 10) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i - 1) * 10)) ”
 
-noncomputable def digits_sum_init_safety_wit_41 : Prop :=
+noncomputable def digits_sum_init_safety_wit_45 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -780,7 +832,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_42 : Prop :=
+noncomputable def digits_sum_init_safety_wit_46 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -796,7 +848,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def digits_sum_init_safety_wit_43 : Prop :=
+noncomputable def digits_sum_init_safety_wit_47 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -812,7 +864,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_44 : Prop :=
+noncomputable def digits_sum_init_safety_wit_48 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -828,7 +880,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def digits_sum_init_safety_wit_45 : Prop :=
+noncomputable def digits_sum_init_safety_wit_49 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -844,7 +896,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def digits_sum_init_safety_wit_46 : Prop :=
+noncomputable def digits_sum_init_safety_wit_50 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -861,7 +913,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((((Znth ((i * 10) + j) dp_l (0 : Int)) + (Z.rem ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) 1000000007)) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_47 : Prop :=
+noncomputable def digits_sum_init_safety_wit_51 : Prop :=
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
@@ -897,7 +949,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((-9223372036854775808) <= ((Znth ((i * 10) + j) dp_l (0 : Int)) + (Z.rem ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) 1000000007))) ”
 )
 
-noncomputable def digits_sum_init_safety_wit_47_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_safety_wit_51_split_goal_1 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -913,7 +965,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
 |--
   “ (((Znth ((i * 10) + j) dp_l (0 : Int)) + (Z.rem ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) 1000000007)) <= 9223372036854775807) ”
 
-noncomputable def digits_sum_init_safety_wit_47_split_goal_2 : Prop :=
+noncomputable def digits_sum_init_safety_wit_51_split_goal_2 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -929,7 +981,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
 |--
   “ ((-9223372036854775808) <= ((Znth ((i * 10) + j) dp_l (0 : Int)) + (Z.rem ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) 1000000007))) ”
 
-noncomputable def digits_sum_init_safety_wit_48 : Prop :=
+noncomputable def digits_sum_init_safety_wit_52 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "new_dp" ) )) # Int64 |->_)
@@ -946,7 +998,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (((i * 10) + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i * 10) + j)) ”
 
-noncomputable def digits_sum_init_safety_wit_49 : Prop :=
+noncomputable def digits_sum_init_safety_wit_53 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "new_dp" ) )) # Int64 |->_)
@@ -963,7 +1015,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((i * 10) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * 10)) ”
 
-noncomputable def digits_sum_init_safety_wit_50 : Prop :=
+noncomputable def digits_sum_init_safety_wit_54 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "new_dp" ) )) # Int64 |->_)
@@ -980,7 +1032,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_51 : Prop :=
+noncomputable def digits_sum_init_safety_wit_55 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -997,7 +1049,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def digits_sum_init_safety_wit_52 : Prop :=
+noncomputable def digits_sum_init_safety_wit_56 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -1014,7 +1066,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (((i * 10) + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i * 10) + j)) ”
 
-noncomputable def digits_sum_init_safety_wit_53 : Prop :=
+noncomputable def digits_sum_init_safety_wit_57 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -1031,7 +1083,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((i * 10) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * 10)) ”
 
-noncomputable def digits_sum_init_safety_wit_54 : Prop :=
+noncomputable def digits_sum_init_safety_wit_58 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -1048,7 +1100,7 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_55 : Prop :=
+noncomputable def digits_sum_init_safety_wit_59 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 ((@replace_Znth Int) (((i * 10) + j)) ((signed_last_nbits ((Z.rem ((Znth ((i * 10) + j) dp_l (0 : Int)) + (Z.rem ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) 1000000007)) 1000000007)) (32))) (dp_l)))
@@ -1062,7 +1114,21 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_56 : Prop :=
+noncomputable def digits_sum_init_safety_wit_60 : Prop :=
+  forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
+  (intArray.full dp 200 ((@replace_Znth Int) (((i * 10) + j)) ((signed_last_nbits ((Z.rem ((Znth ((i * 10) + j) dp_l (0 : Int)) + (Z.rem ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) 1000000007)) 1000000007)) (32))) (dp_l)))
+  ** (intArray.full power 20 power_l)
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "power" ) )) # Ptr |-> (power))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def digits_sum_init_safety_wit_61 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -1075,7 +1141,20 @@ forall (PreH1 : (k >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_57 : Prop :=
+noncomputable def digits_sum_init_safety_wit_62 : Prop :=
+  forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : (k >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
+  ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "power" ) )) # Ptr |-> (power))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full dp 200 dp_l)
+  ** (intArray.full power 20 power_l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def digits_sum_init_safety_wit_63 : Prop :=
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = 200)) (PreH7 : (DigitDPRowProgress dp_l i j)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -1086,6 +1165,18 @@ forall (PreH1 : (j >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def digits_sum_init_safety_wit_64 : Prop :=
+  forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = 200)) (PreH7 : (DigitDPRowProgress dp_l i j)) (PreH8 : (PowerTable power_l)) ,
+  ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "power" ) )) # Ptr |-> (power))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full dp 200 dp_l)
+  ** (intArray.full power 20 power_l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def digits_sum_init_entail_wit_1 : Prop :=
   (
@@ -1881,6 +1972,23 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def prefix_digits_sum_safety_wit_10 : Prop :=
+  forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (m : Int) (ans : Int) (power_ll : Int) (i : Int) ,
+forall (PreH1 : (i < 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (m = (0 : Int))) (PreH5 : (ans = (0 : Int))) (PreH6 : (power_ll = 1)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 20)) (PreH9 : (((@Zlength Int) (digits_l)) = i)) (PreH10 : ((@Forall Int) ((@Eq Int) ((0 : Int))) digits_l)) (PreH11 : (DigitDPTable dp_l)) ,
+  (intArray.seg digits (0 : Int) (i + 1) (digits_l ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg digits (i + 1) 20)
+  ** ((( &( "x" ) )) # Int64 |-> (x))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "digits" ) )) # Ptr |-> (digits))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "power_ll" ) )) # Int64 |-> (power_ll))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full dp 200 dp_l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prefix_digits_sum_safety_wit_11 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -1896,7 +2004,7 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   “ ((m + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (m + 1)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_11 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_12 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -1912,7 +2020,7 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prefix_digits_sum_safety_wit_12 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_13 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -1928,7 +2036,7 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   “ ((tmpx ≠ (-9223372036854775808)) ∨ (10 ≠ (-1))) ” &&
   “ (10 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_13 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_14 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -1943,22 +2051,6 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
 |--
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
-
-noncomputable def prefix_digits_sum_safety_wit_14 : Prop :=
-  forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
-forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
-  (intArray.full digits 20 ((@replace_Znth Int) ((m + 1)) ((signed_last_nbits ((Z.rem tmpx 10)) (32))) (digits_l)))
-  ** ((( &( "x" ) )) # Int64 |-> (x))
-  ** ((( &( "dp" ) )) # Ptr |-> (dp))
-  ** ((( &( "digits" ) )) # Ptr |-> (digits))
-  ** ((( &( "ans" ) )) # Int |-> (ans))
-  ** ((( &( "power_ll" ) )) # Int64 |-> (power_ll))
-  ** ((( &( "m" ) )) # Int |-> ((m + 1)))
-  ** ((( &( "tmpx" ) )) # Int64 |-> (tmpx))
-  ** (intArray.full dp 200 dp_l)
-|--
-  “ ((tmpx ≠ (-9223372036854775808)) ∨ (10 ≠ (-1))) ” &&
-  “ (10 ≠ (0 : Int)) ”
 
 noncomputable def prefix_digits_sum_safety_wit_15 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
@@ -1973,10 +2065,26 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   ** ((( &( "tmpx" ) )) # Int64 |-> (tmpx))
   ** (intArray.full dp 200 dp_l)
 |--
+  “ ((tmpx ≠ (-9223372036854775808)) ∨ (10 ≠ (-1))) ” &&
+  “ (10 ≠ (0 : Int)) ”
+
+noncomputable def prefix_digits_sum_safety_wit_16 : Prop :=
+  forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
+forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
+  (intArray.full digits 20 ((@replace_Znth Int) ((m + 1)) ((signed_last_nbits ((Z.rem tmpx 10)) (32))) (digits_l)))
+  ** ((( &( "x" ) )) # Int64 |-> (x))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "digits" ) )) # Ptr |-> (digits))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "power_ll" ) )) # Int64 |-> (power_ll))
+  ** ((( &( "m" ) )) # Int |-> ((m + 1)))
+  ** ((( &( "tmpx" ) )) # Int64 |-> (tmpx))
+  ** (intArray.full dp 200 dp_l)
+|--
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def prefix_digits_sum_safety_wit_16 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_17 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx = (0 : Int))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -1993,7 +2101,7 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prefix_digits_sum_safety_wit_17 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_18 : Prop :=
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
@@ -2029,7 +2137,7 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000))
   “ ((-9223372036854775808) <= (power_ll * 10)) ”
 )
 
-noncomputable def prefix_digits_sum_safety_wit_17_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_18_split_goal_1 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2045,7 +2153,7 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000))
 |--
   “ ((power_ll * 10) <= 9223372036854775807) ”
 
-noncomputable def prefix_digits_sum_safety_wit_17_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_18_split_goal_2 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2061,7 +2169,7 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000))
 |--
   “ ((-9223372036854775808) <= (power_ll * 10)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_18 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_19 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2078,7 +2186,7 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000))
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def prefix_digits_sum_safety_wit_19 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_20 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2095,7 +2203,24 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_20 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_21 : Prop :=
+  forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
+forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
+  ((( &( "x" ) )) # Int64 |-> (x))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "digits" ) )) # Ptr |-> (digits))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "tmpx" ) )) # Int64 |-> (tmpx))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "power_ll" ) )) # Int64 |-> ((power_ll * 10)))
+  ** (intArray.full dp 200 dp_l)
+  ** (intArray.full digits 20 digits_l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prefix_digits_sum_safety_wit_22 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (tmpx : Int) (i : Int) (m : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (tmpx = (0 : Int))) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= m)) (PreH6 : (m <= 19)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans < 1000000007)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (AccumulatedDigitSumCorrect x i ans)) (PreH13 : (OuterDigitPositionPower i power_ll)) (PreH14 : (DigitDPTable dp_l)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2112,7 +2237,7 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (tmpx = 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_21 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_23 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (tmpx : Int) (i : Int) (m : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (i > (0 : Int))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans < 1000000007)) (PreH10 : (((@Zlength Int) (digits_l)) = 20)) (PreH11 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH12 : (ExtractedDigitCount x m)) (PreH13 : (AccumulatedDigitSumCorrect x i ans)) (PreH14 : (OuterDigitPositionPower i power_ll)) (PreH15 : (DigitDPTable dp_l)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -2130,7 +2255,7 @@ forall (PreH1 : (i > (0 : Int))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_22 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_24 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full dp 200 dp_l)
@@ -2148,7 +2273,7 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ (((ans + (Znth ((i * 10) + j) dp_l (0 : Int))) ≠ (INT_MIN)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_23 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_25 : Prop :=
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
@@ -2186,7 +2311,7 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ ((INT_MIN) <= (ans + (Znth ((i * 10) + j) dp_l (0 : Int)))) ”
 )
 
-noncomputable def prefix_digits_sum_safety_wit_23_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_25_split_goal_1 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full dp 200 dp_l)
@@ -2203,7 +2328,7 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
 |--
   “ ((ans + (Znth ((i * 10) + j) dp_l (0 : Int))) <= INT_MAX) ”
 
-noncomputable def prefix_digits_sum_safety_wit_23_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_25_split_goal_2 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full dp 200 dp_l)
@@ -2220,7 +2345,7 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
 |--
   “ ((INT_MIN) <= (ans + (Znth ((i * 10) + j) dp_l (0 : Int)))) ”
 
-noncomputable def prefix_digits_sum_safety_wit_24 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_26 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full digits 20 digits_l)
@@ -2238,7 +2363,7 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ (((i * 10) + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i * 10) + j)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_25 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_27 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full digits 20 digits_l)
@@ -2256,7 +2381,7 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ ((i * 10) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * 10)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_26 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_28 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full digits 20 digits_l)
@@ -2274,7 +2399,7 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def prefix_digits_sum_safety_wit_27 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_29 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full dp 200 dp_l)
@@ -2292,7 +2417,7 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def prefix_digits_sum_safety_wit_28 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_30 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full dp 200 dp_l)
@@ -2310,7 +2435,25 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_29 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_31 : Prop :=
+  forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
+forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
+  (intArray.full dp 200 dp_l)
+  ** (intArray.full digits 20 digits_l)
+  ** ((( &( "x" ) )) # Int64 |-> (x))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "digits" ) )) # Ptr |-> (digits))
+  ** ((( &( "tmpx" ) )) # Int64 |-> (tmpx))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ans" ) )) # Int |-> ((Z.rem (ans + (Znth ((i * 10) + j) dp_l (0 : Int))) 1000000007)))
+  ** ((( &( "power_ll" ) )) # Int64 |-> (power_ll))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prefix_digits_sum_safety_wit_32 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "current_digit" ) )) # Int64 |->_)
@@ -2328,7 +2471,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (((Z.quot x power_ll) ≠ (-9223372036854775808)) ∨ (10 ≠ (-1))) ” &&
   “ (10 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_30 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_33 : Prop :=
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
@@ -2366,7 +2509,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (power_ll ≠ (0 : Int)) ”
 )
 
-noncomputable def prefix_digits_sum_safety_wit_30_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_33_split_goal_1 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "current_digit" ) )) # Int64 |->_)
@@ -2383,7 +2526,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ ((x ≠ (-9223372036854775808)) ∨ (power_ll ≠ (-1))) ”
 
-noncomputable def prefix_digits_sum_safety_wit_30_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_33_split_goal_2 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "current_digit" ) )) # Int64 |->_)
@@ -2400,7 +2543,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ (power_ll ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_31 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_34 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "current_digit" ) )) # Int64 |->_)
@@ -2418,7 +2561,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def prefix_digits_sum_safety_wit_32 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_35 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "lower_digits" ) )) # Int64 |->_)
@@ -2437,7 +2580,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ ((((Z.rem x power_ll) + 1) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_33 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_36 : Prop :=
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
@@ -2477,7 +2620,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ ((-9223372036854775808) <= ((Z.rem x power_ll) + 1)) ”
 )
 
-noncomputable def prefix_digits_sum_safety_wit_33_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_36_split_goal_1 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "lower_digits" ) )) # Int64 |->_)
@@ -2495,7 +2638,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ (((Z.rem x power_ll) + 1) <= 9223372036854775807) ”
 
-noncomputable def prefix_digits_sum_safety_wit_33_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_36_split_goal_2 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "lower_digits" ) )) # Int64 |->_)
@@ -2513,7 +2656,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ ((-9223372036854775808) <= ((Z.rem x power_ll) + 1)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_34 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_37 : Prop :=
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
@@ -2553,7 +2696,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (power_ll ≠ (0 : Int)) ”
 )
 
-noncomputable def prefix_digits_sum_safety_wit_34_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_37_split_goal_1 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "lower_digits" ) )) # Int64 |->_)
@@ -2571,7 +2714,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ ((x ≠ (-9223372036854775808)) ∨ (power_ll ≠ (-1))) ”
 
-noncomputable def prefix_digits_sum_safety_wit_34_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_37_split_goal_2 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "lower_digits" ) )) # Int64 |->_)
@@ -2589,7 +2732,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ (power_ll ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_35 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_38 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "lower_digits" ) )) # Int64 |->_)
@@ -2608,7 +2751,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prefix_digits_sum_safety_wit_36 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_39 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "lower_digits" ) )) # Int64 |->_)
@@ -2627,7 +2770,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def prefix_digits_sum_safety_wit_37 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_40 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -2647,7 +2790,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ ((((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_38 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_41 : Prop :=
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
@@ -2689,7 +2832,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ ((-9223372036854775808) <= ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10))) ”
 )
 
-noncomputable def prefix_digits_sum_safety_wit_38_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_41_split_goal_1 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -2708,7 +2851,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ (((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) <= 9223372036854775807) ”
 
-noncomputable def prefix_digits_sum_safety_wit_38_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_41_split_goal_2 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -2727,7 +2870,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ ((-9223372036854775808) <= ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10))) ”
 
-noncomputable def prefix_digits_sum_safety_wit_39 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_42 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -2747,7 +2890,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def prefix_digits_sum_safety_wit_40 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_43 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "new_ans" ) )) # Int64 |->_)
@@ -2768,7 +2911,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (((ans + (Z.rem ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) 1000000007)) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_41 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_44 : Prop :=
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
@@ -2812,7 +2955,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ ((-9223372036854775808) <= (ans + (Z.rem ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) 1000000007))) ”
 )
 
-noncomputable def prefix_digits_sum_safety_wit_41_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_44_split_goal_1 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "new_ans" ) )) # Int64 |->_)
@@ -2832,7 +2975,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ ((ans + (Z.rem ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) 1000000007)) <= 9223372036854775807) ”
 
-noncomputable def prefix_digits_sum_safety_wit_41_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_44_split_goal_2 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "new_ans" ) )) # Int64 |->_)
@@ -2852,7 +2995,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ ((-9223372036854775808) <= (ans + (Z.rem ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) 1000000007))) ”
 
-noncomputable def prefix_digits_sum_safety_wit_42 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_45 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "new_ans" ) )) # Int64 |->_)
@@ -2873,7 +3016,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def prefix_digits_sum_safety_wit_43 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_46 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full digits 20 digits_l)
@@ -2890,7 +3033,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ ((power_ll ≠ (-9223372036854775808)) ∨ (10 ≠ (-1))) ” &&
   “ (10 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_44 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_47 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full digits 20 digits_l)
@@ -2907,7 +3050,7 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def prefix_digits_sum_safety_wit_45 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_48 : Prop :=
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full digits 20 digits_l)
@@ -2923,6 +3066,23 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
+
+noncomputable def prefix_digits_sum_safety_wit_49 : Prop :=
+  forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
+forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
+  (intArray.full digits 20 digits_l)
+  ** ((( &( "x" ) )) # Int64 |-> (x))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "digits" ) )) # Ptr |-> (digits))
+  ** ((( &( "tmpx" ) )) # Int64 |-> (tmpx))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "ans" ) )) # Int |-> ((signed_last_nbits ((Z.rem (ans + (Z.rem ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) 1000000007)) 1000000007)) (32))))
+  ** ((( &( "power_ll" ) )) # Int64 |-> ((Z.quot power_ll 10)))
+  ** (intArray.full dp 200 dp_l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def prefix_digits_sum_entail_wit_1 : Prop :=
   (
@@ -4013,25 +4173,32 @@ structure VC_Correct : Type where
   proof_of_digits_sum_init_safety_wit_33 : digits_sum_init_safety_wit_33
   proof_of_digits_sum_init_safety_wit_34 : digits_sum_init_safety_wit_34
   proof_of_digits_sum_init_safety_wit_35 : digits_sum_init_safety_wit_35
+  proof_of_digits_sum_init_safety_wit_36 : digits_sum_init_safety_wit_36
   proof_of_digits_sum_init_safety_wit_37 : digits_sum_init_safety_wit_37
+  proof_of_digits_sum_init_safety_wit_38 : digits_sum_init_safety_wit_38
   proof_of_digits_sum_init_safety_wit_39 : digits_sum_init_safety_wit_39
-  proof_of_digits_sum_init_safety_wit_40 : digits_sum_init_safety_wit_40
   proof_of_digits_sum_init_safety_wit_41 : digits_sum_init_safety_wit_41
-  proof_of_digits_sum_init_safety_wit_42 : digits_sum_init_safety_wit_42
   proof_of_digits_sum_init_safety_wit_43 : digits_sum_init_safety_wit_43
   proof_of_digits_sum_init_safety_wit_44 : digits_sum_init_safety_wit_44
   proof_of_digits_sum_init_safety_wit_45 : digits_sum_init_safety_wit_45
   proof_of_digits_sum_init_safety_wit_46 : digits_sum_init_safety_wit_46
+  proof_of_digits_sum_init_safety_wit_47 : digits_sum_init_safety_wit_47
   proof_of_digits_sum_init_safety_wit_48 : digits_sum_init_safety_wit_48
   proof_of_digits_sum_init_safety_wit_49 : digits_sum_init_safety_wit_49
   proof_of_digits_sum_init_safety_wit_50 : digits_sum_init_safety_wit_50
-  proof_of_digits_sum_init_safety_wit_51 : digits_sum_init_safety_wit_51
   proof_of_digits_sum_init_safety_wit_52 : digits_sum_init_safety_wit_52
   proof_of_digits_sum_init_safety_wit_53 : digits_sum_init_safety_wit_53
   proof_of_digits_sum_init_safety_wit_54 : digits_sum_init_safety_wit_54
   proof_of_digits_sum_init_safety_wit_55 : digits_sum_init_safety_wit_55
   proof_of_digits_sum_init_safety_wit_56 : digits_sum_init_safety_wit_56
   proof_of_digits_sum_init_safety_wit_57 : digits_sum_init_safety_wit_57
+  proof_of_digits_sum_init_safety_wit_58 : digits_sum_init_safety_wit_58
+  proof_of_digits_sum_init_safety_wit_59 : digits_sum_init_safety_wit_59
+  proof_of_digits_sum_init_safety_wit_60 : digits_sum_init_safety_wit_60
+  proof_of_digits_sum_init_safety_wit_61 : digits_sum_init_safety_wit_61
+  proof_of_digits_sum_init_safety_wit_62 : digits_sum_init_safety_wit_62
+  proof_of_digits_sum_init_safety_wit_63 : digits_sum_init_safety_wit_63
+  proof_of_digits_sum_init_safety_wit_64 : digits_sum_init_safety_wit_64
   proof_of_digits_sum_init_partial_solve_wit_1 : digits_sum_init_partial_solve_wit_1
   proof_of_digits_sum_init_partial_solve_wit_2 : digits_sum_init_partial_solve_wit_2
   proof_of_digits_sum_init_partial_solve_wit_3 : digits_sum_init_partial_solve_wit_3
@@ -4057,28 +4224,32 @@ structure VC_Correct : Type where
   proof_of_prefix_digits_sum_safety_wit_14 : prefix_digits_sum_safety_wit_14
   proof_of_prefix_digits_sum_safety_wit_15 : prefix_digits_sum_safety_wit_15
   proof_of_prefix_digits_sum_safety_wit_16 : prefix_digits_sum_safety_wit_16
-  proof_of_prefix_digits_sum_safety_wit_18 : prefix_digits_sum_safety_wit_18
+  proof_of_prefix_digits_sum_safety_wit_17 : prefix_digits_sum_safety_wit_17
   proof_of_prefix_digits_sum_safety_wit_19 : prefix_digits_sum_safety_wit_19
   proof_of_prefix_digits_sum_safety_wit_20 : prefix_digits_sum_safety_wit_20
   proof_of_prefix_digits_sum_safety_wit_21 : prefix_digits_sum_safety_wit_21
   proof_of_prefix_digits_sum_safety_wit_22 : prefix_digits_sum_safety_wit_22
+  proof_of_prefix_digits_sum_safety_wit_23 : prefix_digits_sum_safety_wit_23
   proof_of_prefix_digits_sum_safety_wit_24 : prefix_digits_sum_safety_wit_24
-  proof_of_prefix_digits_sum_safety_wit_25 : prefix_digits_sum_safety_wit_25
   proof_of_prefix_digits_sum_safety_wit_26 : prefix_digits_sum_safety_wit_26
   proof_of_prefix_digits_sum_safety_wit_27 : prefix_digits_sum_safety_wit_27
   proof_of_prefix_digits_sum_safety_wit_28 : prefix_digits_sum_safety_wit_28
   proof_of_prefix_digits_sum_safety_wit_29 : prefix_digits_sum_safety_wit_29
+  proof_of_prefix_digits_sum_safety_wit_30 : prefix_digits_sum_safety_wit_30
   proof_of_prefix_digits_sum_safety_wit_31 : prefix_digits_sum_safety_wit_31
   proof_of_prefix_digits_sum_safety_wit_32 : prefix_digits_sum_safety_wit_32
+  proof_of_prefix_digits_sum_safety_wit_34 : prefix_digits_sum_safety_wit_34
   proof_of_prefix_digits_sum_safety_wit_35 : prefix_digits_sum_safety_wit_35
-  proof_of_prefix_digits_sum_safety_wit_36 : prefix_digits_sum_safety_wit_36
-  proof_of_prefix_digits_sum_safety_wit_37 : prefix_digits_sum_safety_wit_37
+  proof_of_prefix_digits_sum_safety_wit_38 : prefix_digits_sum_safety_wit_38
   proof_of_prefix_digits_sum_safety_wit_39 : prefix_digits_sum_safety_wit_39
   proof_of_prefix_digits_sum_safety_wit_40 : prefix_digits_sum_safety_wit_40
   proof_of_prefix_digits_sum_safety_wit_42 : prefix_digits_sum_safety_wit_42
   proof_of_prefix_digits_sum_safety_wit_43 : prefix_digits_sum_safety_wit_43
-  proof_of_prefix_digits_sum_safety_wit_44 : prefix_digits_sum_safety_wit_44
   proof_of_prefix_digits_sum_safety_wit_45 : prefix_digits_sum_safety_wit_45
+  proof_of_prefix_digits_sum_safety_wit_46 : prefix_digits_sum_safety_wit_46
+  proof_of_prefix_digits_sum_safety_wit_47 : prefix_digits_sum_safety_wit_47
+  proof_of_prefix_digits_sum_safety_wit_48 : prefix_digits_sum_safety_wit_48
+  proof_of_prefix_digits_sum_safety_wit_49 : prefix_digits_sum_safety_wit_49
   proof_of_prefix_digits_sum_partial_solve_wit_1 : prefix_digits_sum_partial_solve_wit_1
   proof_of_prefix_digits_sum_partial_solve_wit_2 : prefix_digits_sum_partial_solve_wit_2
   proof_of_prefix_digits_sum_partial_solve_wit_3 : prefix_digits_sum_partial_solve_wit_3
@@ -4100,9 +4271,9 @@ structure VC_Correct : Type where
   proof_of_interval_digits_sum_partial_solve_wit_2 : interval_digits_sum_partial_solve_wit_2
   proof_of_interval_digits_sum_partial_solve_wit_3 : interval_digits_sum_partial_solve_wit_3
   proof_of_digits_sum_init_safety_wit_8 : digits_sum_init_safety_wit_8
-  proof_of_digits_sum_init_safety_wit_36 : digits_sum_init_safety_wit_36
-  proof_of_digits_sum_init_safety_wit_38 : digits_sum_init_safety_wit_38
-  proof_of_digits_sum_init_safety_wit_47 : digits_sum_init_safety_wit_47
+  proof_of_digits_sum_init_safety_wit_40 : digits_sum_init_safety_wit_40
+  proof_of_digits_sum_init_safety_wit_42 : digits_sum_init_safety_wit_42
+  proof_of_digits_sum_init_safety_wit_51 : digits_sum_init_safety_wit_51
   proof_of_digits_sum_init_entail_wit_1 : digits_sum_init_entail_wit_1
   proof_of_digits_sum_init_entail_wit_2 : digits_sum_init_entail_wit_2
   proof_of_digits_sum_init_entail_wit_3 : digits_sum_init_entail_wit_3
@@ -4118,13 +4289,13 @@ structure VC_Correct : Type where
   proof_of_digits_sum_init_entail_wit_13 : digits_sum_init_entail_wit_13
   proof_of_digits_sum_init_entail_wit_14 : digits_sum_init_entail_wit_14
   proof_of_digits_sum_init_return_wit_1 : digits_sum_init_return_wit_1
-  proof_of_prefix_digits_sum_safety_wit_17 : prefix_digits_sum_safety_wit_17
-  proof_of_prefix_digits_sum_safety_wit_23 : prefix_digits_sum_safety_wit_23
-  proof_of_prefix_digits_sum_safety_wit_30 : prefix_digits_sum_safety_wit_30
+  proof_of_prefix_digits_sum_safety_wit_18 : prefix_digits_sum_safety_wit_18
+  proof_of_prefix_digits_sum_safety_wit_25 : prefix_digits_sum_safety_wit_25
   proof_of_prefix_digits_sum_safety_wit_33 : prefix_digits_sum_safety_wit_33
-  proof_of_prefix_digits_sum_safety_wit_34 : prefix_digits_sum_safety_wit_34
-  proof_of_prefix_digits_sum_safety_wit_38 : prefix_digits_sum_safety_wit_38
+  proof_of_prefix_digits_sum_safety_wit_36 : prefix_digits_sum_safety_wit_36
+  proof_of_prefix_digits_sum_safety_wit_37 : prefix_digits_sum_safety_wit_37
   proof_of_prefix_digits_sum_safety_wit_41 : prefix_digits_sum_safety_wit_41
+  proof_of_prefix_digits_sum_safety_wit_44 : prefix_digits_sum_safety_wit_44
   proof_of_prefix_digits_sum_entail_wit_1 : prefix_digits_sum_entail_wit_1
   proof_of_prefix_digits_sum_entail_wit_2 : prefix_digits_sum_entail_wit_2
   proof_of_prefix_digits_sum_entail_wit_3 : prefix_digits_sum_entail_wit_3

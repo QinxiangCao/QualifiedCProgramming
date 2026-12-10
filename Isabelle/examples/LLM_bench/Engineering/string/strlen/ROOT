@@ -1,0 +1,4 @@
+session QCP_strlen = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "SimpleC_SL" "ListLib" "Strategy_string"
+  theories strlen_goal strlen_proof_auto strlen_proof_manual strlen_goal_check

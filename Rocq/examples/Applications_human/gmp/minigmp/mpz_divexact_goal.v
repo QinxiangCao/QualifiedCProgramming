@@ -7,6 +7,77 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpz_divexact.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (zn: Z),
+ALL (zd: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as q), ((_ as num), (_ as den))) =>
+  (“ (q <> 0) ”
+  &&  “ (zd <> 0) ”
+  &&  “ (zn = ((zn ÷ zd ) * zd )) ”
+  &&  (store_Z q old )
+  **  (store_Z num zn )
+  **  (store_Z den zd )))
+  (fun '((_ as q), ((_ as num), (_ as den))) (_ : unit) =>
+  ((store_Z q (zn ÷ zd ) )
+  **  (store_Z num zn )
+  **  (store_Z den zd )))
+  F.
+End mpz_divexact.
+Module mpz_div_qr.
+Definition nonalias : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"; i32], i32)%ctype :=
+  fun F =>
+ALL (q0: Z),
+ALL (r0: Z),
+ALL (n0: Z),
+ALL (d0: Z),
+ALL (mode0: Z),
+ALL (old_q: Z),
+ALL (old_r: Z),
+ALL (zn: Z),
+ALL (zd: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"; i32], i32)%ctype
+  (fun '((_ as q), ((_ as r), ((_ as n), ((_ as d), (_ as mode))))) =>
+  (“ (q = q0) ”
+  &&  “ (r = r0) ”
+  &&  “ (n = n0) ”
+  &&  “ (d = d0) ”
+  &&  “ (mode = mode0) ”
+  &&  “ (zd <> 0) ”
+  &&  “ (mode0 = 2) ”
+  &&  (store_Z n0 zn )
+  **  (store_Z d0 zd )
+  **  (optional_store_Z q0 old_q )
+  **  (optional_store_Z r0 old_r )))
+  (fun '((_ as q), ((_ as r), ((_ as n), ((_ as d), (_ as mode))))) retval =>
+  (EX (qv: Z)  (rv: Z) ,
+  “ (mpz_div_qr_math mode0 zn zd qv rv ) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval <= 1) ”
+  &&  “ (mpz_div_qr_ret_ok retval rv ) ”
+  &&  (store_Z n0 zn )
+  **  (store_Z d0 zd )
+  **  (optional_store_Z q0 qv )
+  **  (optional_store_Z r0 rv )))
+  F.
+End mpz_div_qr.
+End Specs.
+
+Module FnPtrSpec.
+Module mpz_divexact.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_divexact" ) ) Specs.mpz_divexact.default.
+End mpz_divexact.
+Module mpz_div_qr.
+Definition nonalias : Assertion :=
+  func_ptr_spec ( &( "mpz_div_qr" ) ) Specs.mpz_div_qr.nonalias.
+End mpz_div_qr.
+End FnPtrSpec.
+
 (*----- Function mpz_divexact -----*)
 
 Definition mpz_divexact_safety_wit_1 :=

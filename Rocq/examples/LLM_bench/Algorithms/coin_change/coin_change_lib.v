@@ -1,7 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Relations.Relation_Operators Coq.Relations.Operators_Properties.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import ZArith List Relation_Operators Operators_Properties Psatz.
 From AUXLib Require Import ListLib MonotonicList.
 From MaxMinLib Require Import MaxMin Interface.
 

@@ -4,7 +4,7 @@ From SimpleC.EE.QCP_demos_LLM Require Import IntArray2D_proof_auto.
 Import naive_C_Rules.
 Local Open Scope sac.
 
-Lemma proof_of_max_fill_array2_safety_wit_6_split_goal_1 : max_fill_array2_safety_wit_6_split_goal_1.
+Lemma proof_of_max_fill_array2_safety_wit_7_split_goal_1 : max_fill_array2_safety_wit_7_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH12 i j ltac:(lia)) as Hcell.
@@ -12,7 +12,7 @@ Proof.
   int_auto.
 Qed.
 
-Lemma proof_of_max_fill_array2_safety_wit_6_split_goal_2 : max_fill_array2_safety_wit_6_split_goal_2.
+Lemma proof_of_max_fill_array2_safety_wit_7_split_goal_2 : max_fill_array2_safety_wit_7_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH12 i j ltac:(lia)) as Hcell.
@@ -20,36 +20,11 @@ Proof.
   int_auto.
 Qed.
 
-Lemma proof_of_max_fill_array2_safety_wit_6 : max_fill_array2_safety_wit_6.
+Lemma proof_of_max_fill_array2_safety_wit_7 : max_fill_array2_safety_wit_7.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_max_fill_array2_safety_wit_6_split_goal_1.
-  - Goal_apply proof_of_max_fill_array2_safety_wit_6_split_goal_2.
-Qed.
-
-Lemma proof_of_max_fill_array2_safety_wit_9_split_goal_1 : max_fill_array2_safety_wit_9_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (Hquot : 0 <= Z.quot (sum - 1) capacity <= sum - 1).
-  { split; [apply Z.quot_pos; lia | apply Z.quot_le_upper_bound; nia]. }
-  nia.
-Qed.
-
-Lemma proof_of_max_fill_array2_safety_wit_9_split_goal_2 : max_fill_array2_safety_wit_9_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (Hquot : 0 <= Z.quot (sum - 1) capacity <= sum - 1).
-  { split; [apply Z.quot_pos; lia | apply Z.quot_le_upper_bound; nia]. }
-  nia.
-Qed.
-
-Lemma proof_of_max_fill_array2_safety_wit_9 : max_fill_array2_safety_wit_9.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_max_fill_array2_safety_wit_9_split_goal_1.
-  - Goal_apply proof_of_max_fill_array2_safety_wit_9_split_goal_2.
+  - Goal_apply proof_of_max_fill_array2_safety_wit_7_split_goal_1.
+  - Goal_apply proof_of_max_fill_array2_safety_wit_7_split_goal_2.
 Qed.
 
 Lemma proof_of_max_fill_array2_safety_wit_10_split_goal_1 : max_fill_array2_safety_wit_10_split_goal_1.
@@ -75,6 +50,31 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_max_fill_array2_safety_wit_10_split_goal_1.
   - Goal_apply proof_of_max_fill_array2_safety_wit_10_split_goal_2.
+Qed.
+
+Lemma proof_of_max_fill_array2_safety_wit_11_split_goal_1 : max_fill_array2_safety_wit_11_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hquot : 0 <= Z.quot (sum - 1) capacity <= sum - 1).
+  { split; [apply Z.quot_pos; lia | apply Z.quot_le_upper_bound; nia]. }
+  nia.
+Qed.
+
+Lemma proof_of_max_fill_array2_safety_wit_11_split_goal_2 : max_fill_array2_safety_wit_11_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hquot : 0 <= Z.quot (sum - 1) capacity <= sum - 1).
+  { split; [apply Z.quot_pos; lia | apply Z.quot_le_upper_bound; nia]. }
+  nia.
+Qed.
+
+Lemma proof_of_max_fill_array2_safety_wit_11 : max_fill_array2_safety_wit_11.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_max_fill_array2_safety_wit_11_split_goal_1.
+  - Goal_apply proof_of_max_fill_array2_safety_wit_11_split_goal_2.
 Qed.
 
 Lemma proof_of_max_fill_array2_entail_wit_2_split_goal_1 : max_fill_array2_entail_wit_2_split_goal_1.

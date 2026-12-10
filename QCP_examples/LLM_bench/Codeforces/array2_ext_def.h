@@ -37,6 +37,7 @@
 */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib */
+/*@ Import Isabelle imports Strategy_array2_ext.Array2_ExtLib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib */
 /*@ Printing Lean Name Array2::some_rows := SimpleC.EE.LLM_bench.Codeforces.Array2.some_rows */
 /*@ Printing Lean Name Array2::mixed_cell := SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_cell */

@@ -297,13 +297,28 @@ forall (PreH1 : ((used + ((Z.quot d (Znth i sorted (0 : Int))) + 1)) <= n)) (Pre
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "d" ) )) # Int |-> (d))
   ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "wins" ) )) # Int |-> (wins))
+  ** ((( &( "used" ) )) # Int64 |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_10 : Prop :=
+  forall (powers : (List Int)) (p : Int) (n : Int) (d : Int) (sorted : (List Int)) (i : Int) (wins : Int) (used : Int) ,
+forall (PreH1 : ((used + ((Z.quot d (Znth i sorted (0 : Int))) + 1)) <= n)) (PreH2 : (i < n)) (PreH3 : (1 <= d)) (PreH4 : (d <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (sorted)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation powers sorted)) (PreH10 : ( AUXLib.mono_noninc  sorted)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (wins = i)) (PreH14 : ((0 : Int) <= used)) (PreH15 : (used <= n)) (PreH16 : (BasketballGreedyPrefix sorted d i used)) ,
+  (intArray.full p n sorted)
+  ** ((( &( "need" ) )) # Int64 |-> (((Z.quot d (Znth i sorted (0 : Int))) + 1)))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "wins" ) )) # Int |-> ((wins + 1)))
   ** ((( &( "used" ) )) # Int64 |-> (used))
 |--
   “ ((used + ((Z.quot d (Znth i sorted (0 : Int))) + 1)) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (used + ((Z.quot d (Znth i sorted (0 : Int))) + 1))) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (powers : (List Int)) (p : Int) (n : Int) (d : Int) (sorted : (List Int)) (i : Int) (wins : Int) (used : Int) ,
 forall (PreH1 : ((used + ((Z.quot d (Znth i sorted (0 : Int))) + 1)) <= n)) (PreH2 : (i < n)) (PreH3 : (1 <= d)) (PreH4 : (d <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (sorted)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation powers sorted)) (PreH10 : ( AUXLib.mono_noninc  sorted)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (wins = i)) (PreH14 : ((0 : Int) <= used)) (PreH15 : (used <= n)) (PreH16 : (BasketballGreedyPrefix sorted d i used)) ,
   (intArray.full p n sorted)
@@ -316,6 +331,20 @@ forall (PreH1 : ((used + ((Z.quot d (Znth i sorted (0 : Int))) + 1)) <= n)) (Pre
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
+  forall (powers : (List Int)) (p : Int) (n : Int) (d : Int) (sorted : (List Int)) (i : Int) (wins : Int) (used : Int) ,
+forall (PreH1 : ((used + ((Z.quot d (Znth i sorted (0 : Int))) + 1)) <= n)) (PreH2 : (i < n)) (PreH3 : (1 <= d)) (PreH4 : (d <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (sorted)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation powers sorted)) (PreH10 : ( AUXLib.mono_noninc  sorted)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (wins = i)) (PreH14 : ((0 : Int) <= used)) (PreH15 : (used <= n)) (PreH16 : (BasketballGreedyPrefix sorted d i used)) ,
+  (intArray.full p n sorted)
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "wins" ) )) # Int |-> ((wins + 1)))
+  ** ((( &( "used" ) )) # Int64 |-> ((used + ((Z.quot d (Znth i sorted (0 : Int))) + 1))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -532,6 +561,8 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12
   proof_of_solver_return_wit_2 : solver_return_wit_2
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2

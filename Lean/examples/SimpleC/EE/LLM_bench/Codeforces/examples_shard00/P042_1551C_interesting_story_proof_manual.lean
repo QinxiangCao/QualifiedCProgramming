@@ -115,7 +115,7 @@ theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   intro state hh
   constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
-private noncomputable def canonical_solver_safety_wit_13 : Prop :=
+private noncomputable def canonical_solver_safety_wit_15 : Prop :=
 (
 forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
 forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))) (PreH3 : (len <= INT_MAX)) (PreH4 : (len >= INT_MIN)) (PreH5 : (c < 5)) (PreH6 : (n = ((@Zlength (List Int)) (words_data)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : ((TotalLength (words_data)) <= 200000)) (PreH10 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH11 : (((@Zlength (List Int)) (rows)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH16 : ((0 : Int) <= c)) (PreH17 : (c <= 5)) (PreH18 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH19 : (((@Zlength Int) (cnt_data)) = 5)) (PreH20 : (ScoreRowState words_data i c score_mem)) (PreH21 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
@@ -153,9 +153,9 @@ forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))
   “ ((INT_MIN) <= ((2 * (Znth c cnt_data (0 : Int))) - len)) ”
 )
 
-theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P042_1551C_interesting_story_goal.solver_safety_wit_13 := by
-  change canonical_solver_safety_wit_13
-  unfold canonical_solver_safety_wit_13
+theorem proof_of_solver_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P042_1551C_interesting_story_goal.solver_safety_wit_15 := by
+  change canonical_solver_safety_wit_15
+  unfold canonical_solver_safety_wit_15
   right
   intro words_data rows words n score_mem cnt_data row_ptr i len c score H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
   have hb:=count_state_bound (Znth i words_data []) len c cnt_data H21 ⟨H16,H5⟩
@@ -163,7 +163,7 @@ theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples
   intro state hh
   constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
-private noncomputable def canonical_solver_safety_wit_14 : Prop :=
+private noncomputable def canonical_solver_safety_wit_16 : Prop :=
 (
 forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
 forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))) (PreH3 : (len <= INT_MAX)) (PreH4 : (len >= INT_MIN)) (PreH5 : (c < 5)) (PreH6 : (n = ((@Zlength (List Int)) (words_data)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : ((TotalLength (words_data)) <= 200000)) (PreH10 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH11 : (((@Zlength (List Int)) (rows)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH16 : ((0 : Int) <= c)) (PreH17 : (c <= 5)) (PreH18 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH19 : (((@Zlength Int) (cnt_data)) = 5)) (PreH20 : (ScoreRowState words_data i c score_mem)) (PreH21 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
@@ -201,63 +201,20 @@ forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))
   “ ((INT_MIN) <= (2 * (Znth c cnt_data (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P042_1551C_interesting_story_goal.solver_safety_wit_14 := by
-  change canonical_solver_safety_wit_14
-  unfold canonical_solver_safety_wit_14
+theorem proof_of_solver_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P042_1551C_interesting_story_goal.solver_safety_wit_16 := by
+  change canonical_solver_safety_wit_16
+  unfold canonical_solver_safety_wit_16
   right
   intro words_data rows words n score_mem cnt_data row_ptr i len c score H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
   have hb:=count_state_bound (Znth i words_data []) len c cnt_data H21 ⟨H16,H5⟩
   have hl:=total_length_row words_data i (by omega)
-  intro state hh
-  constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
-
-private noncomputable def canonical_solver_safety_wit_24 : Prop :=
-(
-forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
-  (naive_C_Rules.IntArray.full score (5 * n) scores)
-  ** ((( &( "words" ) )) # Ptr |-> (words))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "answer" ) )) # Int |-> (answer))
-  ** ((( &( "take" ) )) # Int |-> (take))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** (naive_C_Rules.CharPtrArray2.full words n rows)
-  ** ((( &( "score" ) )) # Ptr |-> (score))
-|--
-  “ ((sum + (Znth ((c * n) + take) scores (0 : Int))) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (sum + (Znth ((c * n) + take) scores (0 : Int)))) ”
-) ∨
-(
-forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
-  (naive_C_Rules.IntArray.full score (5 * n) scores)
-  ** ((( &( "words" ) )) # Ptr |-> (words))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "answer" ) )) # Int |-> (answer))
-  ** ((( &( "take" ) )) # Int |-> (take))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** (naive_C_Rules.CharPtrArray2.full words n rows)
-  ** ((( &( "score" ) )) # Ptr |-> (score))
-|--
-  “ ((sum + (Znth ((c * n) + take) scores (0 : Int))) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (sum + (Znth ((c * n) + take) scores (0 : Int)))) ”
-)
-
-theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P042_1551C_interesting_story_goal.solver_safety_wit_24 := by
-  change canonical_solver_safety_wit_24
-  unfold canonical_solver_safety_wit_24
-  right
-  intro words_data rows words n scores c answer take sum score H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
-  have hb:=H15 (c*n+take) ⟨H18,H19 H1⟩
   intro state hh
   constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
 private noncomputable def canonical_solver_safety_wit_28 : Prop :=
 (
 forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
   (naive_C_Rules.IntArray.full score (5 * n) scores)
   ** ((( &( "words" ) )) # Ptr |-> (words))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -273,7 +230,7 @@ forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) 
 ) ∨
 (
 forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
   (naive_C_Rules.IntArray.full score (5 * n) scores)
   ** ((( &( "words" ) )) # Ptr |-> (words))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -291,6 +248,49 @@ forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) 
 theorem proof_of_solver_safety_wit_28 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P042_1551C_interesting_story_goal.solver_safety_wit_28 := by
   change canonical_solver_safety_wit_28
   unfold canonical_solver_safety_wit_28
+  right
+  intro words_data rows words n scores c answer take sum score H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
+  have hb:=H15 (c*n+take) ⟨H18,H19 H1⟩
+  intro state hh
+  constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
+
+private noncomputable def canonical_solver_safety_wit_32 : Prop :=
+(
+forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
+forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+  (naive_C_Rules.IntArray.full score (5 * n) scores)
+  ** ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** ((( &( "take" ) )) # Int |-> (take))
+  ** ((( &( "sum" ) )) # Int |-> (sum))
+  ** (naive_C_Rules.CharPtrArray2.full words n rows)
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+|--
+  “ ((sum + (Znth ((c * n) + take) scores (0 : Int))) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (sum + (Znth ((c * n) + take) scores (0 : Int)))) ”
+) ∨
+(
+forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
+forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+  (naive_C_Rules.IntArray.full score (5 * n) scores)
+  ** ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** ((( &( "take" ) )) # Int |-> (take))
+  ** ((( &( "sum" ) )) # Int |-> (sum))
+  ** (naive_C_Rules.CharPtrArray2.full words n rows)
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+|--
+  “ ((sum + (Znth ((c * n) + take) scores (0 : Int))) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (sum + (Znth ((c * n) + take) scores (0 : Int)))) ”
+)
+
+theorem proof_of_solver_safety_wit_32 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P042_1551C_interesting_story_goal.solver_safety_wit_32 := by
+  change canonical_solver_safety_wit_32
+  unfold canonical_solver_safety_wit_32
   right
   intro words_data rows words n scores c answer take sum score H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
   have hb:=H16 (c*n+take) ⟨H19,H20 H2⟩

@@ -1,8 +1,6 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
-Require Import Coq.ZArith.Znumtheory.
+From Stdlib Require Import Znumtheory.
 
 Import ListNotations.
 Local Open Scope Z_scope.
@@ -127,9 +125,7 @@ Definition ExtractionScale (rem d e : Z) : Prop :=
    row is the (duplicate-free) list of primes in one square-free factor.  The
    value of an empty residual row is zero; nonempty rows are valued by their
    prime product. *)
-Require Import Coq.Bool.Bool.
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Bool Lia Psatz.
 
 Definition NFRowProduct (r : list Z) : Z :=
   fold_right Z.mul 1 r.
@@ -2290,9 +2286,7 @@ Theorem LayerOptimalityCertificate_spec : forall orig ps es mx total,
   total = sum_range 1 mx (LayerValue ps es) -> Spec orig total.
 Proof. intros. subst. exact H. Qed.
 
-Require Import Coq.ZArith.Zpow_facts.
-Require Import Coq.ZArith.Zquot.
-Require Import Coq.ZArith.Zwf.
+From Stdlib Require Import Zpow_facts Zquot Zwf.
 Lemma prime_divisor_exists__extraction_start :
   forall n, 1 < n -> exists p, prime p /\ (p | n).
 Proof.

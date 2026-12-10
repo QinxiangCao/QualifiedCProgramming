@@ -1,5 +1,4 @@
-From Coq Require Import ZArith List Lia.
-Require Import Coq.ZArith.Zbitwise.
+From Stdlib Require Import ZArith List Lia Zbitwise.
 Require Import AUXLib.ListLib.
 Require Import SumLib.ZRange.
 

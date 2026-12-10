@@ -387,9 +387,15 @@ theorem proof_of_sort_entail_wit_14_split_goal_spatial : sort_entail_wit_14_spli
   intro input n_pre sorted_2 live bucket_starts i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13
   have PreH2 : ((0 : Int) <= n_pre) := NewPreH2
   have PreH3 : (n_pre <= 100) := NewPreH3
-  sep_apply (intArray.seg_to_undef_seg (&("output")) 0 n_pre sorted_2)
-  simpa only [Int.zero_mul, Int.add_zero, Int.sub_zero] using
-    intArray.undef_seg_merge_to_undef_full (&("output")) 0 n_pre 100 ⟨PreH2, PreH3⟩
+  have hout : intArray.seg (&("output")) 0 n_pre sorted_2 ** intArray.undef_seg (&("output")) n_pre 100
+      |-- intArray.undef_full (&("output")) 100 := by
+    refine naive_C_Rules.toContext.derivable1_trans _ _ _
+      (naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _
+        (intArray.seg_to_undef_seg (&("output")) 0 n_pre sorted_2)
+        (naive_C_Rules.toContext.derivable1_refl _)) ?_
+    simpa only [Int.zero_mul, Int.add_zero, Int.sub_zero] using
+      intArray.undef_seg_merge_to_undef_full (&("output")) 0 n_pre 100 ⟨PreH2, PreH3⟩
+  exact hout
 
 
 theorem proof_of_sort_return_wit_1_split_goal_1 : sort_return_wit_1_split_goal_1 := by
@@ -414,8 +420,8 @@ theorem proof_of_sort_return_wit_1_split_goal_2 : sort_return_wit_1_split_goal_2
     have PreH5 : (CountingSorted input sorted) := NewPreH5
     exact PreH5.1
 
-theorem proof_of_sort_safety_wit_10 : sort_safety_wit_10 := by
-  unfold sort_safety_wit_10
+theorem proof_of_sort_safety_wit_13 : sort_safety_wit_13 := by
+  unfold sort_safety_wit_13
   right
   intro input a_pre n_pre output_mixed positions value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have h0 := bounds_index positions 0 n_pre value PreH11 PreH12 ⟨by omega, by omega⟩
@@ -434,13 +440,9 @@ theorem proof_of_sort_entail_wit_1 : sort_entail_wit_1 := by
   refine Automation.exp_right_rule (CRules := naive_C_Rules) (List.replicate 100 (none : Option Int)) ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) (List.replicate 100 (none : Option Int)) ?_
   split_pure_spatial
-  · sep_apply (intArray.undef_full_to_mixed_full (&("output")) 100)
-    sep_apply (intArray.undef_full_to_mixed_full (&("count")) 100)
-    change intArray.mixed_full (&("count")) 100 (List.replicate 100 (none : Option Int)) **
-        intArray.mixed_full (&("output")) 100 (List.replicate 100 (none : Option Int)) |--
-      intArray.mixed_full (&("output")) 100 (List.replicate 100 (none : Option Int)) **
-        intArray.mixed_full (&("count")) 100 (List.replicate 100 (none : Option Int))
-    cancel
+  · exact naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _
+      (intArray.undef_full_to_mixed_full (&("output")) 100)
+      (intArray.undef_full_to_mixed_full (&("count")) 100)
   · split_pures <;> dump_pre_spatial
     all_goals first
       | assumption

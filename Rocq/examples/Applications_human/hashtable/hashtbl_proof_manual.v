@@ -1,3 +1,4 @@
+From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_proof_manual_create_bucks.
 From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_proof_manual_init_hashtbl.
 From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_proof_manual_create_hashtbl.

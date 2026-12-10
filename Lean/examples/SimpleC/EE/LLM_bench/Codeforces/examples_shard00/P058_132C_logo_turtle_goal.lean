@@ -2588,6 +2588,28 @@ forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + (Z.lxor dir 1)) * W) + pos))
 
 noncomputable def solver_safety_wit_113 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + (Z.lxor dir 1)) * W) + pos))) (PreH2 : ((((((c + flip) * 2) + (Z.lxor dir 1)) * W) + pos) < (((changes + 1) * 2) * W))) (PreH3 : (pos < W)) (PreH4 : (pos >= (0 : Int))) (PreH5 : ((0 : Int) <= (Z.lxor dir 1))) (PreH6 : ((Z.lxor dir 1) < 2)) (PreH7 : (flip <= INT_MAX)) (PreH8 : (dir <= INT_MAX)) (PreH9 : (c <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (O <= INT_MAX)) (PreH12 : (W <= INT_MAX)) (PreH13 : (len <= INT_MAX)) (PreH14 : (changes <= INT_MAX)) (PreH15 : (pos <= INT_MAX)) (PreH16 : (flip >= INT_MIN)) (PreH17 : (dir >= INT_MIN)) (PreH18 : (c >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (O >= INT_MIN)) (PreH21 : (W >= INT_MIN)) (PreH22 : (len >= INT_MIN)) (PreH23 : (changes >= INT_MIN)) (PreH24 : (pos >= INT_MIN)) (PreH25 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 84)) (PreH26 : ((c + flip) <= changes)) (PreH27 : (flip <= 1)) (PreH28 : (changes = n)) (PreH29 : (len = ((@Zlength Int) (commands)))) (PreH30 : (W = ((2 * len) + 1))) (PreH31 : (O = len)) (PreH32 : (1 <= len)) (PreH33 : (len <= 100)) (PreH34 : (1 <= changes)) (PreH35 : (changes <= 50)) (PreH36 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH37 : ((0 : Int) <= i)) (PreH38 : (i < len)) (PreH39 : ((0 : Int) <= c)) (PreH40 : (c <= changes)) (PreH41 : ((0 : Int) <= dir)) (PreH42 : (dir < 2)) (PreH43 : ((0 : Int) <= pos)) (PreH44 : (pos < W)) (PreH45 : ((0 : Int) <= flip)) (PreH46 : (flip <= 2)) (PreH47 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH48 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH49 : (dp ≠ (0 : Int))) (PreH50 : (ndp ≠ (0 : Int))) (PreH51 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH52 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH53 : (TurtleLayerMeaning commands i changes current_table)) (PreH54 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH55 : (flip ≠ (0 : Int))) ,
+  (ucharArray.full ndp (((changes + 1) * 2) * W) ((@replace_Znth Int) ((((((c + flip) * 2) + (Z.lxor dir 1)) * W) + pos)) (1) (next_table)))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "flip" ) )) # Int |-> (flip))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "dir" ) )) # Int |-> (dir))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_114 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + (Z.lxor dir 1)) * W) + pos))) (PreH2 : ((((((c + flip) * 2) + (Z.lxor dir 1)) * W) + pos) < (((changes + 1) * 2) * W))) (PreH3 : (pos < W)) (PreH4 : (pos >= (0 : Int))) (PreH5 : ((0 : Int) <= (Z.lxor dir 1))) (PreH6 : ((Z.lxor dir 1) < 2)) (PreH7 : (flip <= INT_MAX)) (PreH8 : (dir <= INT_MAX)) (PreH9 : (c <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (O <= INT_MAX)) (PreH12 : (W <= INT_MAX)) (PreH13 : (len <= INT_MAX)) (PreH14 : (changes <= INT_MAX)) (PreH15 : (pos <= INT_MAX)) (PreH16 : (flip >= INT_MIN)) (PreH17 : (dir >= INT_MIN)) (PreH18 : (c >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (O >= INT_MIN)) (PreH21 : (W >= INT_MIN)) (PreH22 : (len >= INT_MIN)) (PreH23 : (changes >= INT_MIN)) (PreH24 : (pos >= INT_MIN)) (PreH25 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 84)) (PreH26 : ((c + flip) <= changes)) (PreH27 : (flip <= 1)) (PreH28 : (changes = n)) (PreH29 : (len = ((@Zlength Int) (commands)))) (PreH30 : (W = ((2 * len) + 1))) (PreH31 : (O = len)) (PreH32 : (1 <= len)) (PreH33 : (len <= 100)) (PreH34 : (1 <= changes)) (PreH35 : (changes <= 50)) (PreH36 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH37 : ((0 : Int) <= i)) (PreH38 : (i < len)) (PreH39 : ((0 : Int) <= c)) (PreH40 : (c <= changes)) (PreH41 : ((0 : Int) <= dir)) (PreH42 : (dir < 2)) (PreH43 : ((0 : Int) <= pos)) (PreH44 : (pos < W)) (PreH45 : ((0 : Int) <= flip)) (PreH46 : (flip <= 2)) (PreH47 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH48 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH49 : (dp ≠ (0 : Int))) (PreH50 : (ndp ≠ (0 : Int))) (PreH51 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH52 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH53 : (TurtleLayerMeaning commands i changes current_table)) (PreH54 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH55 : (flip = (0 : Int))) ,
   (ucharArray.full ndp (((changes + 1) * 2) * W) ((@replace_Znth Int) ((((((c + flip) * 2) + (Z.lxor dir 1)) * W) + pos)) (1) (next_table)))
   ** ((( &( "c" ) )) # Int |-> (c))
@@ -2608,7 +2630,29 @@ forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + (Z.lxor dir 1)) * W) + pos))
   “ ((flip + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (flip + 1)) ”
 
-noncomputable def solver_safety_wit_114 : Prop :=
+noncomputable def solver_safety_wit_115 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + (Z.lxor dir 1)) * W) + pos))) (PreH2 : ((((((c + flip) * 2) + (Z.lxor dir 1)) * W) + pos) < (((changes + 1) * 2) * W))) (PreH3 : (pos < W)) (PreH4 : (pos >= (0 : Int))) (PreH5 : ((0 : Int) <= (Z.lxor dir 1))) (PreH6 : ((Z.lxor dir 1) < 2)) (PreH7 : (flip <= INT_MAX)) (PreH8 : (dir <= INT_MAX)) (PreH9 : (c <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (O <= INT_MAX)) (PreH12 : (W <= INT_MAX)) (PreH13 : (len <= INT_MAX)) (PreH14 : (changes <= INT_MAX)) (PreH15 : (pos <= INT_MAX)) (PreH16 : (flip >= INT_MIN)) (PreH17 : (dir >= INT_MIN)) (PreH18 : (c >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (O >= INT_MIN)) (PreH21 : (W >= INT_MIN)) (PreH22 : (len >= INT_MIN)) (PreH23 : (changes >= INT_MIN)) (PreH24 : (pos >= INT_MIN)) (PreH25 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 84)) (PreH26 : ((c + flip) <= changes)) (PreH27 : (flip <= 1)) (PreH28 : (changes = n)) (PreH29 : (len = ((@Zlength Int) (commands)))) (PreH30 : (W = ((2 * len) + 1))) (PreH31 : (O = len)) (PreH32 : (1 <= len)) (PreH33 : (len <= 100)) (PreH34 : (1 <= changes)) (PreH35 : (changes <= 50)) (PreH36 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH37 : ((0 : Int) <= i)) (PreH38 : (i < len)) (PreH39 : ((0 : Int) <= c)) (PreH40 : (c <= changes)) (PreH41 : ((0 : Int) <= dir)) (PreH42 : (dir < 2)) (PreH43 : ((0 : Int) <= pos)) (PreH44 : (pos < W)) (PreH45 : ((0 : Int) <= flip)) (PreH46 : (flip <= 2)) (PreH47 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH48 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH49 : (dp ≠ (0 : Int))) (PreH50 : (ndp ≠ (0 : Int))) (PreH51 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH52 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH53 : (TurtleLayerMeaning commands i changes current_table)) (PreH54 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH55 : (flip = (0 : Int))) ,
+  (ucharArray.full ndp (((changes + 1) * 2) * W) ((@replace_Znth Int) ((((((c + flip) * 2) + (Z.lxor dir 1)) * W) + pos)) (1) (next_table)))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "flip" ) )) # Int |-> (flip))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "dir" ) )) # Int |-> (dir))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_116 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + dir) * W) + (pos + (-1))))) (PreH2 : ((((((c + flip) * 2) + dir) * W) + (pos + (-1))) < (((changes + 1) * 2) * W))) (PreH3 : ((pos + (-1)) < W)) (PreH4 : ((pos + (-1)) >= (0 : Int))) (PreH5 : ((0 : Int) <= dir)) (PreH6 : (dir < 2)) (PreH7 : (flip <= INT_MAX)) (PreH8 : (pos <= INT_MAX)) (PreH9 : (dir <= INT_MAX)) (PreH10 : (c <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (O <= INT_MAX)) (PreH13 : (W <= INT_MAX)) (PreH14 : (len <= INT_MAX)) (PreH15 : (changes <= INT_MAX)) (PreH16 : ((pos + (-1)) <= INT_MAX)) (PreH17 : (flip >= INT_MIN)) (PreH18 : (pos >= INT_MIN)) (PreH19 : (dir >= INT_MIN)) (PreH20 : (c >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (O >= INT_MIN)) (PreH23 : (W >= INT_MIN)) (PreH24 : (len >= INT_MIN)) (PreH25 : (changes >= INT_MIN)) (PreH26 : ((pos + (-1)) >= INT_MIN)) (PreH27 : (dir ≠ (0 : Int))) (PreH28 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 84)) (PreH29 : ((c + flip) <= changes)) (PreH30 : (flip <= 1)) (PreH31 : (changes = n)) (PreH32 : (len = ((@Zlength Int) (commands)))) (PreH33 : (W = ((2 * len) + 1))) (PreH34 : (O = len)) (PreH35 : (1 <= len)) (PreH36 : (len <= 100)) (PreH37 : (1 <= changes)) (PreH38 : (changes <= 50)) (PreH39 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH40 : ((0 : Int) <= i)) (PreH41 : (i < len)) (PreH42 : ((0 : Int) <= c)) (PreH43 : (c <= changes)) (PreH44 : ((0 : Int) <= dir)) (PreH45 : (dir < 2)) (PreH46 : ((0 : Int) <= pos)) (PreH47 : (pos < W)) (PreH48 : ((0 : Int) <= flip)) (PreH49 : (flip <= 2)) (PreH50 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH51 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH52 : (dp ≠ (0 : Int))) (PreH53 : (ndp ≠ (0 : Int))) (PreH54 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH55 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH56 : (TurtleLayerMeaning commands i changes current_table)) (PreH57 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH58 : (flip ≠ (0 : Int))) ,
   (ucharArray.full ndp (((changes + 1) * 2) * W) ((@replace_Znth Int) ((((((c + flip) * 2) + dir) * W) + (pos + (-1)))) (1) (next_table)))
@@ -2630,7 +2674,29 @@ forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + dir) * W) + (pos + (-1))))) 
   “ ((flip + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (flip + 1)) ”
 
-noncomputable def solver_safety_wit_115 : Prop :=
+noncomputable def solver_safety_wit_117 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + dir) * W) + (pos + (-1))))) (PreH2 : ((((((c + flip) * 2) + dir) * W) + (pos + (-1))) < (((changes + 1) * 2) * W))) (PreH3 : ((pos + (-1)) < W)) (PreH4 : ((pos + (-1)) >= (0 : Int))) (PreH5 : ((0 : Int) <= dir)) (PreH6 : (dir < 2)) (PreH7 : (flip <= INT_MAX)) (PreH8 : (pos <= INT_MAX)) (PreH9 : (dir <= INT_MAX)) (PreH10 : (c <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (O <= INT_MAX)) (PreH13 : (W <= INT_MAX)) (PreH14 : (len <= INT_MAX)) (PreH15 : (changes <= INT_MAX)) (PreH16 : ((pos + (-1)) <= INT_MAX)) (PreH17 : (flip >= INT_MIN)) (PreH18 : (pos >= INT_MIN)) (PreH19 : (dir >= INT_MIN)) (PreH20 : (c >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (O >= INT_MIN)) (PreH23 : (W >= INT_MIN)) (PreH24 : (len >= INT_MIN)) (PreH25 : (changes >= INT_MIN)) (PreH26 : ((pos + (-1)) >= INT_MIN)) (PreH27 : (dir ≠ (0 : Int))) (PreH28 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 84)) (PreH29 : ((c + flip) <= changes)) (PreH30 : (flip <= 1)) (PreH31 : (changes = n)) (PreH32 : (len = ((@Zlength Int) (commands)))) (PreH33 : (W = ((2 * len) + 1))) (PreH34 : (O = len)) (PreH35 : (1 <= len)) (PreH36 : (len <= 100)) (PreH37 : (1 <= changes)) (PreH38 : (changes <= 50)) (PreH39 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH40 : ((0 : Int) <= i)) (PreH41 : (i < len)) (PreH42 : ((0 : Int) <= c)) (PreH43 : (c <= changes)) (PreH44 : ((0 : Int) <= dir)) (PreH45 : (dir < 2)) (PreH46 : ((0 : Int) <= pos)) (PreH47 : (pos < W)) (PreH48 : ((0 : Int) <= flip)) (PreH49 : (flip <= 2)) (PreH50 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH51 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH52 : (dp ≠ (0 : Int))) (PreH53 : (ndp ≠ (0 : Int))) (PreH54 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH55 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH56 : (TurtleLayerMeaning commands i changes current_table)) (PreH57 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH58 : (flip ≠ (0 : Int))) ,
+  (ucharArray.full ndp (((changes + 1) * 2) * W) ((@replace_Znth Int) ((((((c + flip) * 2) + dir) * W) + (pos + (-1)))) (1) (next_table)))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "flip" ) )) # Int |-> (flip))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "dir" ) )) # Int |-> (dir))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_118 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + dir) * W) + (pos + 1)))) (PreH2 : ((((((c + flip) * 2) + dir) * W) + (pos + 1)) < (((changes + 1) * 2) * W))) (PreH3 : ((pos + 1) < W)) (PreH4 : ((pos + 1) >= (0 : Int))) (PreH5 : ((0 : Int) <= dir)) (PreH6 : (dir < 2)) (PreH7 : (flip <= INT_MAX)) (PreH8 : (pos <= INT_MAX)) (PreH9 : (dir <= INT_MAX)) (PreH10 : (c <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (O <= INT_MAX)) (PreH13 : (W <= INT_MAX)) (PreH14 : (len <= INT_MAX)) (PreH15 : (changes <= INT_MAX)) (PreH16 : ((pos + 1) <= INT_MAX)) (PreH17 : (flip >= INT_MIN)) (PreH18 : (pos >= INT_MIN)) (PreH19 : (dir >= INT_MIN)) (PreH20 : (c >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (O >= INT_MIN)) (PreH23 : (W >= INT_MIN)) (PreH24 : (len >= INT_MIN)) (PreH25 : (changes >= INT_MIN)) (PreH26 : ((pos + 1) >= INT_MIN)) (PreH27 : (dir = (0 : Int))) (PreH28 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 84)) (PreH29 : ((c + flip) <= changes)) (PreH30 : (flip <= 1)) (PreH31 : (changes = n)) (PreH32 : (len = ((@Zlength Int) (commands)))) (PreH33 : (W = ((2 * len) + 1))) (PreH34 : (O = len)) (PreH35 : (1 <= len)) (PreH36 : (len <= 100)) (PreH37 : (1 <= changes)) (PreH38 : (changes <= 50)) (PreH39 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH40 : ((0 : Int) <= i)) (PreH41 : (i < len)) (PreH42 : ((0 : Int) <= c)) (PreH43 : (c <= changes)) (PreH44 : ((0 : Int) <= dir)) (PreH45 : (dir < 2)) (PreH46 : ((0 : Int) <= pos)) (PreH47 : (pos < W)) (PreH48 : ((0 : Int) <= flip)) (PreH49 : (flip <= 2)) (PreH50 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH51 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH52 : (dp ≠ (0 : Int))) (PreH53 : (ndp ≠ (0 : Int))) (PreH54 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH55 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH56 : (TurtleLayerMeaning commands i changes current_table)) (PreH57 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH58 : (flip ≠ (0 : Int))) ,
   (ucharArray.full ndp (((changes + 1) * 2) * W) ((@replace_Znth Int) ((((((c + flip) * 2) + dir) * W) + (pos + 1))) (1) (next_table)))
@@ -2652,7 +2718,29 @@ forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + dir) * W) + (pos + 1)))) (Pr
   “ ((flip + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (flip + 1)) ”
 
-noncomputable def solver_safety_wit_116 : Prop :=
+noncomputable def solver_safety_wit_119 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + dir) * W) + (pos + 1)))) (PreH2 : ((((((c + flip) * 2) + dir) * W) + (pos + 1)) < (((changes + 1) * 2) * W))) (PreH3 : ((pos + 1) < W)) (PreH4 : ((pos + 1) >= (0 : Int))) (PreH5 : ((0 : Int) <= dir)) (PreH6 : (dir < 2)) (PreH7 : (flip <= INT_MAX)) (PreH8 : (pos <= INT_MAX)) (PreH9 : (dir <= INT_MAX)) (PreH10 : (c <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (O <= INT_MAX)) (PreH13 : (W <= INT_MAX)) (PreH14 : (len <= INT_MAX)) (PreH15 : (changes <= INT_MAX)) (PreH16 : ((pos + 1) <= INT_MAX)) (PreH17 : (flip >= INT_MIN)) (PreH18 : (pos >= INT_MIN)) (PreH19 : (dir >= INT_MIN)) (PreH20 : (c >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (O >= INT_MIN)) (PreH23 : (W >= INT_MIN)) (PreH24 : (len >= INT_MIN)) (PreH25 : (changes >= INT_MIN)) (PreH26 : ((pos + 1) >= INT_MIN)) (PreH27 : (dir = (0 : Int))) (PreH28 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 84)) (PreH29 : ((c + flip) <= changes)) (PreH30 : (flip <= 1)) (PreH31 : (changes = n)) (PreH32 : (len = ((@Zlength Int) (commands)))) (PreH33 : (W = ((2 * len) + 1))) (PreH34 : (O = len)) (PreH35 : (1 <= len)) (PreH36 : (len <= 100)) (PreH37 : (1 <= changes)) (PreH38 : (changes <= 50)) (PreH39 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH40 : ((0 : Int) <= i)) (PreH41 : (i < len)) (PreH42 : ((0 : Int) <= c)) (PreH43 : (c <= changes)) (PreH44 : ((0 : Int) <= dir)) (PreH45 : (dir < 2)) (PreH46 : ((0 : Int) <= pos)) (PreH47 : (pos < W)) (PreH48 : ((0 : Int) <= flip)) (PreH49 : (flip <= 2)) (PreH50 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH51 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH52 : (dp ≠ (0 : Int))) (PreH53 : (ndp ≠ (0 : Int))) (PreH54 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH55 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH56 : (TurtleLayerMeaning commands i changes current_table)) (PreH57 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH58 : (flip ≠ (0 : Int))) ,
+  (ucharArray.full ndp (((changes + 1) * 2) * W) ((@replace_Znth Int) ((((((c + flip) * 2) + dir) * W) + (pos + 1))) (1) (next_table)))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "flip" ) )) # Int |-> (flip))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "dir" ) )) # Int |-> (dir))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_120 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + dir) * W) + (pos + (-1))))) (PreH2 : ((((((c + flip) * 2) + dir) * W) + (pos + (-1))) < (((changes + 1) * 2) * W))) (PreH3 : ((pos + (-1)) < W)) (PreH4 : ((pos + (-1)) >= (0 : Int))) (PreH5 : ((0 : Int) <= dir)) (PreH6 : (dir < 2)) (PreH7 : (flip <= INT_MAX)) (PreH8 : (pos <= INT_MAX)) (PreH9 : (dir <= INT_MAX)) (PreH10 : (c <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (O <= INT_MAX)) (PreH13 : (W <= INT_MAX)) (PreH14 : (len <= INT_MAX)) (PreH15 : (changes <= INT_MAX)) (PreH16 : ((pos + (-1)) <= INT_MAX)) (PreH17 : (flip >= INT_MIN)) (PreH18 : (pos >= INT_MIN)) (PreH19 : (dir >= INT_MIN)) (PreH20 : (c >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (O >= INT_MIN)) (PreH23 : (W >= INT_MIN)) (PreH24 : (len >= INT_MIN)) (PreH25 : (changes >= INT_MIN)) (PreH26 : ((pos + (-1)) >= INT_MIN)) (PreH27 : (dir ≠ (0 : Int))) (PreH28 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 84)) (PreH29 : ((c + flip) <= changes)) (PreH30 : (flip <= 1)) (PreH31 : (changes = n)) (PreH32 : (len = ((@Zlength Int) (commands)))) (PreH33 : (W = ((2 * len) + 1))) (PreH34 : (O = len)) (PreH35 : (1 <= len)) (PreH36 : (len <= 100)) (PreH37 : (1 <= changes)) (PreH38 : (changes <= 50)) (PreH39 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH40 : ((0 : Int) <= i)) (PreH41 : (i < len)) (PreH42 : ((0 : Int) <= c)) (PreH43 : (c <= changes)) (PreH44 : ((0 : Int) <= dir)) (PreH45 : (dir < 2)) (PreH46 : ((0 : Int) <= pos)) (PreH47 : (pos < W)) (PreH48 : ((0 : Int) <= flip)) (PreH49 : (flip <= 2)) (PreH50 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH51 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH52 : (dp ≠ (0 : Int))) (PreH53 : (ndp ≠ (0 : Int))) (PreH54 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH55 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH56 : (TurtleLayerMeaning commands i changes current_table)) (PreH57 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH58 : (flip = (0 : Int))) ,
   (ucharArray.full ndp (((changes + 1) * 2) * W) ((@replace_Znth Int) ((((((c + flip) * 2) + dir) * W) + (pos + (-1)))) (1) (next_table)))
@@ -2674,7 +2762,29 @@ forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + dir) * W) + (pos + (-1))))) 
   “ ((flip + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (flip + 1)) ”
 
-noncomputable def solver_safety_wit_117 : Prop :=
+noncomputable def solver_safety_wit_121 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + dir) * W) + (pos + (-1))))) (PreH2 : ((((((c + flip) * 2) + dir) * W) + (pos + (-1))) < (((changes + 1) * 2) * W))) (PreH3 : ((pos + (-1)) < W)) (PreH4 : ((pos + (-1)) >= (0 : Int))) (PreH5 : ((0 : Int) <= dir)) (PreH6 : (dir < 2)) (PreH7 : (flip <= INT_MAX)) (PreH8 : (pos <= INT_MAX)) (PreH9 : (dir <= INT_MAX)) (PreH10 : (c <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (O <= INT_MAX)) (PreH13 : (W <= INT_MAX)) (PreH14 : (len <= INT_MAX)) (PreH15 : (changes <= INT_MAX)) (PreH16 : ((pos + (-1)) <= INT_MAX)) (PreH17 : (flip >= INT_MIN)) (PreH18 : (pos >= INT_MIN)) (PreH19 : (dir >= INT_MIN)) (PreH20 : (c >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (O >= INT_MIN)) (PreH23 : (W >= INT_MIN)) (PreH24 : (len >= INT_MIN)) (PreH25 : (changes >= INT_MIN)) (PreH26 : ((pos + (-1)) >= INT_MIN)) (PreH27 : (dir ≠ (0 : Int))) (PreH28 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 84)) (PreH29 : ((c + flip) <= changes)) (PreH30 : (flip <= 1)) (PreH31 : (changes = n)) (PreH32 : (len = ((@Zlength Int) (commands)))) (PreH33 : (W = ((2 * len) + 1))) (PreH34 : (O = len)) (PreH35 : (1 <= len)) (PreH36 : (len <= 100)) (PreH37 : (1 <= changes)) (PreH38 : (changes <= 50)) (PreH39 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH40 : ((0 : Int) <= i)) (PreH41 : (i < len)) (PreH42 : ((0 : Int) <= c)) (PreH43 : (c <= changes)) (PreH44 : ((0 : Int) <= dir)) (PreH45 : (dir < 2)) (PreH46 : ((0 : Int) <= pos)) (PreH47 : (pos < W)) (PreH48 : ((0 : Int) <= flip)) (PreH49 : (flip <= 2)) (PreH50 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH51 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH52 : (dp ≠ (0 : Int))) (PreH53 : (ndp ≠ (0 : Int))) (PreH54 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH55 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH56 : (TurtleLayerMeaning commands i changes current_table)) (PreH57 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH58 : (flip = (0 : Int))) ,
+  (ucharArray.full ndp (((changes + 1) * 2) * W) ((@replace_Znth Int) ((((((c + flip) * 2) + dir) * W) + (pos + (-1)))) (1) (next_table)))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "flip" ) )) # Int |-> (flip))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "dir" ) )) # Int |-> (dir))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_122 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + dir) * W) + (pos + 1)))) (PreH2 : ((((((c + flip) * 2) + dir) * W) + (pos + 1)) < (((changes + 1) * 2) * W))) (PreH3 : ((pos + 1) < W)) (PreH4 : ((pos + 1) >= (0 : Int))) (PreH5 : ((0 : Int) <= dir)) (PreH6 : (dir < 2)) (PreH7 : (flip <= INT_MAX)) (PreH8 : (pos <= INT_MAX)) (PreH9 : (dir <= INT_MAX)) (PreH10 : (c <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (O <= INT_MAX)) (PreH13 : (W <= INT_MAX)) (PreH14 : (len <= INT_MAX)) (PreH15 : (changes <= INT_MAX)) (PreH16 : ((pos + 1) <= INT_MAX)) (PreH17 : (flip >= INT_MIN)) (PreH18 : (pos >= INT_MIN)) (PreH19 : (dir >= INT_MIN)) (PreH20 : (c >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (O >= INT_MIN)) (PreH23 : (W >= INT_MIN)) (PreH24 : (len >= INT_MIN)) (PreH25 : (changes >= INT_MIN)) (PreH26 : ((pos + 1) >= INT_MIN)) (PreH27 : (dir = (0 : Int))) (PreH28 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 84)) (PreH29 : ((c + flip) <= changes)) (PreH30 : (flip <= 1)) (PreH31 : (changes = n)) (PreH32 : (len = ((@Zlength Int) (commands)))) (PreH33 : (W = ((2 * len) + 1))) (PreH34 : (O = len)) (PreH35 : (1 <= len)) (PreH36 : (len <= 100)) (PreH37 : (1 <= changes)) (PreH38 : (changes <= 50)) (PreH39 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH40 : ((0 : Int) <= i)) (PreH41 : (i < len)) (PreH42 : ((0 : Int) <= c)) (PreH43 : (c <= changes)) (PreH44 : ((0 : Int) <= dir)) (PreH45 : (dir < 2)) (PreH46 : ((0 : Int) <= pos)) (PreH47 : (pos < W)) (PreH48 : ((0 : Int) <= flip)) (PreH49 : (flip <= 2)) (PreH50 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH51 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH52 : (dp ≠ (0 : Int))) (PreH53 : (ndp ≠ (0 : Int))) (PreH54 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH55 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH56 : (TurtleLayerMeaning commands i changes current_table)) (PreH57 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH58 : (flip = (0 : Int))) ,
   (ucharArray.full ndp (((changes + 1) * 2) * W) ((@replace_Znth Int) ((((((c + flip) * 2) + dir) * W) + (pos + 1))) (1) (next_table)))
@@ -2696,7 +2806,29 @@ forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + dir) * W) + (pos + 1)))) (Pr
   “ ((flip + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (flip + 1)) ”
 
-noncomputable def solver_safety_wit_118 : Prop :=
+noncomputable def solver_safety_wit_123 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : ((0 : Int) <= (((((c + flip) * 2) + dir) * W) + (pos + 1)))) (PreH2 : ((((((c + flip) * 2) + dir) * W) + (pos + 1)) < (((changes + 1) * 2) * W))) (PreH3 : ((pos + 1) < W)) (PreH4 : ((pos + 1) >= (0 : Int))) (PreH5 : ((0 : Int) <= dir)) (PreH6 : (dir < 2)) (PreH7 : (flip <= INT_MAX)) (PreH8 : (pos <= INT_MAX)) (PreH9 : (dir <= INT_MAX)) (PreH10 : (c <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (O <= INT_MAX)) (PreH13 : (W <= INT_MAX)) (PreH14 : (len <= INT_MAX)) (PreH15 : (changes <= INT_MAX)) (PreH16 : ((pos + 1) <= INT_MAX)) (PreH17 : (flip >= INT_MIN)) (PreH18 : (pos >= INT_MIN)) (PreH19 : (dir >= INT_MIN)) (PreH20 : (c >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (O >= INT_MIN)) (PreH23 : (W >= INT_MIN)) (PreH24 : (len >= INT_MIN)) (PreH25 : (changes >= INT_MIN)) (PreH26 : ((pos + 1) >= INT_MIN)) (PreH27 : (dir = (0 : Int))) (PreH28 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 84)) (PreH29 : ((c + flip) <= changes)) (PreH30 : (flip <= 1)) (PreH31 : (changes = n)) (PreH32 : (len = ((@Zlength Int) (commands)))) (PreH33 : (W = ((2 * len) + 1))) (PreH34 : (O = len)) (PreH35 : (1 <= len)) (PreH36 : (len <= 100)) (PreH37 : (1 <= changes)) (PreH38 : (changes <= 50)) (PreH39 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH40 : ((0 : Int) <= i)) (PreH41 : (i < len)) (PreH42 : ((0 : Int) <= c)) (PreH43 : (c <= changes)) (PreH44 : ((0 : Int) <= dir)) (PreH45 : (dir < 2)) (PreH46 : ((0 : Int) <= pos)) (PreH47 : (pos < W)) (PreH48 : ((0 : Int) <= flip)) (PreH49 : (flip <= 2)) (PreH50 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH51 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH52 : (dp ≠ (0 : Int))) (PreH53 : (ndp ≠ (0 : Int))) (PreH54 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH55 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH56 : (TurtleLayerMeaning commands i changes current_table)) (PreH57 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH58 : (flip = (0 : Int))) ,
+  (ucharArray.full ndp (((changes + 1) * 2) * W) ((@replace_Znth Int) ((((((c + flip) * 2) + dir) * W) + (pos + 1))) (1) (next_table)))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "flip" ) )) # Int |-> (flip))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "dir" ) )) # Int |-> (dir))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_124 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((pos + (-1)) < (0 : Int))) (PreH2 : ((0 : Int) <= dir)) (PreH3 : (dir < 2)) (PreH4 : (flip <= INT_MAX)) (PreH5 : (pos <= INT_MAX)) (PreH6 : (dir <= INT_MAX)) (PreH7 : (c <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (O <= INT_MAX)) (PreH10 : (W <= INT_MAX)) (PreH11 : (len <= INT_MAX)) (PreH12 : (changes <= INT_MAX)) (PreH13 : ((pos + (-1)) <= INT_MAX)) (PreH14 : (flip >= INT_MIN)) (PreH15 : (pos >= INT_MIN)) (PreH16 : (dir >= INT_MIN)) (PreH17 : (c >= INT_MIN)) (PreH18 : (i >= INT_MIN)) (PreH19 : (O >= INT_MIN)) (PreH20 : (W >= INT_MIN)) (PreH21 : (len >= INT_MIN)) (PreH22 : (changes >= INT_MIN)) (PreH23 : ((pos + (-1)) >= INT_MIN)) (PreH24 : (dir ≠ (0 : Int))) (PreH25 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 84)) (PreH26 : ((c + flip) <= changes)) (PreH27 : (flip <= 1)) (PreH28 : (changes = n)) (PreH29 : (len = ((@Zlength Int) (commands)))) (PreH30 : (W = ((2 * len) + 1))) (PreH31 : (O = len)) (PreH32 : (1 <= len)) (PreH33 : (len <= 100)) (PreH34 : (1 <= changes)) (PreH35 : (changes <= 50)) (PreH36 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH37 : ((0 : Int) <= i)) (PreH38 : (i < len)) (PreH39 : ((0 : Int) <= c)) (PreH40 : (c <= changes)) (PreH41 : ((0 : Int) <= dir)) (PreH42 : (dir < 2)) (PreH43 : ((0 : Int) <= pos)) (PreH44 : (pos < W)) (PreH45 : ((0 : Int) <= flip)) (PreH46 : (flip <= 2)) (PreH47 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH48 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH49 : (dp ≠ (0 : Int))) (PreH50 : (ndp ≠ (0 : Int))) (PreH51 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH52 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH53 : (TurtleLayerMeaning commands i changes current_table)) (PreH54 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH55 : (flip = (0 : Int))) ,
   (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
@@ -2718,7 +2850,29 @@ forall (PreH1 : ((pos + (-1)) < (0 : Int))) (PreH2 : ((0 : Int) <= dir)) (PreH3 
   “ ((flip + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (flip + 1)) ”
 
-noncomputable def solver_safety_wit_119 : Prop :=
+noncomputable def solver_safety_wit_125 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : ((pos + (-1)) < (0 : Int))) (PreH2 : ((0 : Int) <= dir)) (PreH3 : (dir < 2)) (PreH4 : (flip <= INT_MAX)) (PreH5 : (pos <= INT_MAX)) (PreH6 : (dir <= INT_MAX)) (PreH7 : (c <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (O <= INT_MAX)) (PreH10 : (W <= INT_MAX)) (PreH11 : (len <= INT_MAX)) (PreH12 : (changes <= INT_MAX)) (PreH13 : ((pos + (-1)) <= INT_MAX)) (PreH14 : (flip >= INT_MIN)) (PreH15 : (pos >= INT_MIN)) (PreH16 : (dir >= INT_MIN)) (PreH17 : (c >= INT_MIN)) (PreH18 : (i >= INT_MIN)) (PreH19 : (O >= INT_MIN)) (PreH20 : (W >= INT_MIN)) (PreH21 : (len >= INT_MIN)) (PreH22 : (changes >= INT_MIN)) (PreH23 : ((pos + (-1)) >= INT_MIN)) (PreH24 : (dir ≠ (0 : Int))) (PreH25 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 84)) (PreH26 : ((c + flip) <= changes)) (PreH27 : (flip <= 1)) (PreH28 : (changes = n)) (PreH29 : (len = ((@Zlength Int) (commands)))) (PreH30 : (W = ((2 * len) + 1))) (PreH31 : (O = len)) (PreH32 : (1 <= len)) (PreH33 : (len <= 100)) (PreH34 : (1 <= changes)) (PreH35 : (changes <= 50)) (PreH36 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH37 : ((0 : Int) <= i)) (PreH38 : (i < len)) (PreH39 : ((0 : Int) <= c)) (PreH40 : (c <= changes)) (PreH41 : ((0 : Int) <= dir)) (PreH42 : (dir < 2)) (PreH43 : ((0 : Int) <= pos)) (PreH44 : (pos < W)) (PreH45 : ((0 : Int) <= flip)) (PreH46 : (flip <= 2)) (PreH47 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH48 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH49 : (dp ≠ (0 : Int))) (PreH50 : (ndp ≠ (0 : Int))) (PreH51 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH52 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH53 : (TurtleLayerMeaning commands i changes current_table)) (PreH54 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH55 : (flip = (0 : Int))) ,
+  (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "dir" ) )) # Int |-> (dir))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "flip" ) )) # Int |-> (flip))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) next_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_126 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((pos + (-1)) < (0 : Int))) (PreH2 : ((0 : Int) <= dir)) (PreH3 : (dir < 2)) (PreH4 : (flip <= INT_MAX)) (PreH5 : (pos <= INT_MAX)) (PreH6 : (dir <= INT_MAX)) (PreH7 : (c <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (O <= INT_MAX)) (PreH10 : (W <= INT_MAX)) (PreH11 : (len <= INT_MAX)) (PreH12 : (changes <= INT_MAX)) (PreH13 : ((pos + (-1)) <= INT_MAX)) (PreH14 : (flip >= INT_MIN)) (PreH15 : (pos >= INT_MIN)) (PreH16 : (dir >= INT_MIN)) (PreH17 : (c >= INT_MIN)) (PreH18 : (i >= INT_MIN)) (PreH19 : (O >= INT_MIN)) (PreH20 : (W >= INT_MIN)) (PreH21 : (len >= INT_MIN)) (PreH22 : (changes >= INT_MIN)) (PreH23 : ((pos + (-1)) >= INT_MIN)) (PreH24 : (dir ≠ (0 : Int))) (PreH25 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 84)) (PreH26 : ((c + flip) <= changes)) (PreH27 : (flip <= 1)) (PreH28 : (changes = n)) (PreH29 : (len = ((@Zlength Int) (commands)))) (PreH30 : (W = ((2 * len) + 1))) (PreH31 : (O = len)) (PreH32 : (1 <= len)) (PreH33 : (len <= 100)) (PreH34 : (1 <= changes)) (PreH35 : (changes <= 50)) (PreH36 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH37 : ((0 : Int) <= i)) (PreH38 : (i < len)) (PreH39 : ((0 : Int) <= c)) (PreH40 : (c <= changes)) (PreH41 : ((0 : Int) <= dir)) (PreH42 : (dir < 2)) (PreH43 : ((0 : Int) <= pos)) (PreH44 : (pos < W)) (PreH45 : ((0 : Int) <= flip)) (PreH46 : (flip <= 2)) (PreH47 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH48 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH49 : (dp ≠ (0 : Int))) (PreH50 : (ndp ≠ (0 : Int))) (PreH51 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH52 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH53 : (TurtleLayerMeaning commands i changes current_table)) (PreH54 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH55 : (flip ≠ (0 : Int))) ,
   (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
@@ -2740,7 +2894,29 @@ forall (PreH1 : ((pos + (-1)) < (0 : Int))) (PreH2 : ((0 : Int) <= dir)) (PreH3 
   “ ((flip + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (flip + 1)) ”
 
-noncomputable def solver_safety_wit_120 : Prop :=
+noncomputable def solver_safety_wit_127 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : ((pos + (-1)) < (0 : Int))) (PreH2 : ((0 : Int) <= dir)) (PreH3 : (dir < 2)) (PreH4 : (flip <= INT_MAX)) (PreH5 : (pos <= INT_MAX)) (PreH6 : (dir <= INT_MAX)) (PreH7 : (c <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (O <= INT_MAX)) (PreH10 : (W <= INT_MAX)) (PreH11 : (len <= INT_MAX)) (PreH12 : (changes <= INT_MAX)) (PreH13 : ((pos + (-1)) <= INT_MAX)) (PreH14 : (flip >= INT_MIN)) (PreH15 : (pos >= INT_MIN)) (PreH16 : (dir >= INT_MIN)) (PreH17 : (c >= INT_MIN)) (PreH18 : (i >= INT_MIN)) (PreH19 : (O >= INT_MIN)) (PreH20 : (W >= INT_MIN)) (PreH21 : (len >= INT_MIN)) (PreH22 : (changes >= INT_MIN)) (PreH23 : ((pos + (-1)) >= INT_MIN)) (PreH24 : (dir ≠ (0 : Int))) (PreH25 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 84)) (PreH26 : ((c + flip) <= changes)) (PreH27 : (flip <= 1)) (PreH28 : (changes = n)) (PreH29 : (len = ((@Zlength Int) (commands)))) (PreH30 : (W = ((2 * len) + 1))) (PreH31 : (O = len)) (PreH32 : (1 <= len)) (PreH33 : (len <= 100)) (PreH34 : (1 <= changes)) (PreH35 : (changes <= 50)) (PreH36 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH37 : ((0 : Int) <= i)) (PreH38 : (i < len)) (PreH39 : ((0 : Int) <= c)) (PreH40 : (c <= changes)) (PreH41 : ((0 : Int) <= dir)) (PreH42 : (dir < 2)) (PreH43 : ((0 : Int) <= pos)) (PreH44 : (pos < W)) (PreH45 : ((0 : Int) <= flip)) (PreH46 : (flip <= 2)) (PreH47 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH48 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH49 : (dp ≠ (0 : Int))) (PreH50 : (ndp ≠ (0 : Int))) (PreH51 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH52 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH53 : (TurtleLayerMeaning commands i changes current_table)) (PreH54 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH55 : (flip ≠ (0 : Int))) ,
+  (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "dir" ) )) # Int |-> (dir))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "flip" ) )) # Int |-> (flip))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) next_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_128 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((pos + 1) >= W)) (PreH2 : ((pos + 1) >= (0 : Int))) (PreH3 : ((0 : Int) <= dir)) (PreH4 : (dir < 2)) (PreH5 : (flip <= INT_MAX)) (PreH6 : (pos <= INT_MAX)) (PreH7 : (dir <= INT_MAX)) (PreH8 : (c <= INT_MAX)) (PreH9 : (i <= INT_MAX)) (PreH10 : (O <= INT_MAX)) (PreH11 : (W <= INT_MAX)) (PreH12 : (len <= INT_MAX)) (PreH13 : (changes <= INT_MAX)) (PreH14 : ((pos + 1) <= INT_MAX)) (PreH15 : (flip >= INT_MIN)) (PreH16 : (pos >= INT_MIN)) (PreH17 : (dir >= INT_MIN)) (PreH18 : (c >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (O >= INT_MIN)) (PreH21 : (W >= INT_MIN)) (PreH22 : (len >= INT_MIN)) (PreH23 : (changes >= INT_MIN)) (PreH24 : ((pos + 1) >= INT_MIN)) (PreH25 : (dir = (0 : Int))) (PreH26 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 84)) (PreH27 : ((c + flip) <= changes)) (PreH28 : (flip <= 1)) (PreH29 : (changes = n)) (PreH30 : (len = ((@Zlength Int) (commands)))) (PreH31 : (W = ((2 * len) + 1))) (PreH32 : (O = len)) (PreH33 : (1 <= len)) (PreH34 : (len <= 100)) (PreH35 : (1 <= changes)) (PreH36 : (changes <= 50)) (PreH37 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH38 : ((0 : Int) <= i)) (PreH39 : (i < len)) (PreH40 : ((0 : Int) <= c)) (PreH41 : (c <= changes)) (PreH42 : ((0 : Int) <= dir)) (PreH43 : (dir < 2)) (PreH44 : ((0 : Int) <= pos)) (PreH45 : (pos < W)) (PreH46 : ((0 : Int) <= flip)) (PreH47 : (flip <= 2)) (PreH48 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH49 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH50 : (dp ≠ (0 : Int))) (PreH51 : (ndp ≠ (0 : Int))) (PreH52 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH53 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH54 : (TurtleLayerMeaning commands i changes current_table)) (PreH55 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH56 : (flip ≠ (0 : Int))) ,
   (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
@@ -2762,7 +2938,29 @@ forall (PreH1 : ((pos + 1) >= W)) (PreH2 : ((pos + 1) >= (0 : Int))) (PreH3 : ((
   “ ((flip + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (flip + 1)) ”
 
-noncomputable def solver_safety_wit_121 : Prop :=
+noncomputable def solver_safety_wit_129 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : ((pos + 1) >= W)) (PreH2 : ((pos + 1) >= (0 : Int))) (PreH3 : ((0 : Int) <= dir)) (PreH4 : (dir < 2)) (PreH5 : (flip <= INT_MAX)) (PreH6 : (pos <= INT_MAX)) (PreH7 : (dir <= INT_MAX)) (PreH8 : (c <= INT_MAX)) (PreH9 : (i <= INT_MAX)) (PreH10 : (O <= INT_MAX)) (PreH11 : (W <= INT_MAX)) (PreH12 : (len <= INT_MAX)) (PreH13 : (changes <= INT_MAX)) (PreH14 : ((pos + 1) <= INT_MAX)) (PreH15 : (flip >= INT_MIN)) (PreH16 : (pos >= INT_MIN)) (PreH17 : (dir >= INT_MIN)) (PreH18 : (c >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (O >= INT_MIN)) (PreH21 : (W >= INT_MIN)) (PreH22 : (len >= INT_MIN)) (PreH23 : (changes >= INT_MIN)) (PreH24 : ((pos + 1) >= INT_MIN)) (PreH25 : (dir = (0 : Int))) (PreH26 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 84)) (PreH27 : ((c + flip) <= changes)) (PreH28 : (flip <= 1)) (PreH29 : (changes = n)) (PreH30 : (len = ((@Zlength Int) (commands)))) (PreH31 : (W = ((2 * len) + 1))) (PreH32 : (O = len)) (PreH33 : (1 <= len)) (PreH34 : (len <= 100)) (PreH35 : (1 <= changes)) (PreH36 : (changes <= 50)) (PreH37 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH38 : ((0 : Int) <= i)) (PreH39 : (i < len)) (PreH40 : ((0 : Int) <= c)) (PreH41 : (c <= changes)) (PreH42 : ((0 : Int) <= dir)) (PreH43 : (dir < 2)) (PreH44 : ((0 : Int) <= pos)) (PreH45 : (pos < W)) (PreH46 : ((0 : Int) <= flip)) (PreH47 : (flip <= 2)) (PreH48 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH49 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH50 : (dp ≠ (0 : Int))) (PreH51 : (ndp ≠ (0 : Int))) (PreH52 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH53 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH54 : (TurtleLayerMeaning commands i changes current_table)) (PreH55 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH56 : (flip ≠ (0 : Int))) ,
+  (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "dir" ) )) # Int |-> (dir))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "flip" ) )) # Int |-> (flip))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) next_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_130 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((pos + 1) >= W)) (PreH2 : ((pos + 1) >= (0 : Int))) (PreH3 : ((0 : Int) <= dir)) (PreH4 : (dir < 2)) (PreH5 : (flip <= INT_MAX)) (PreH6 : (pos <= INT_MAX)) (PreH7 : (dir <= INT_MAX)) (PreH8 : (c <= INT_MAX)) (PreH9 : (i <= INT_MAX)) (PreH10 : (O <= INT_MAX)) (PreH11 : (W <= INT_MAX)) (PreH12 : (len <= INT_MAX)) (PreH13 : (changes <= INT_MAX)) (PreH14 : ((pos + 1) <= INT_MAX)) (PreH15 : (flip >= INT_MIN)) (PreH16 : (pos >= INT_MIN)) (PreH17 : (dir >= INT_MIN)) (PreH18 : (c >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (O >= INT_MIN)) (PreH21 : (W >= INT_MIN)) (PreH22 : (len >= INT_MIN)) (PreH23 : (changes >= INT_MIN)) (PreH24 : ((pos + 1) >= INT_MIN)) (PreH25 : (dir = (0 : Int))) (PreH26 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 84)) (PreH27 : ((c + flip) <= changes)) (PreH28 : (flip <= 1)) (PreH29 : (changes = n)) (PreH30 : (len = ((@Zlength Int) (commands)))) (PreH31 : (W = ((2 * len) + 1))) (PreH32 : (O = len)) (PreH33 : (1 <= len)) (PreH34 : (len <= 100)) (PreH35 : (1 <= changes)) (PreH36 : (changes <= 50)) (PreH37 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH38 : ((0 : Int) <= i)) (PreH39 : (i < len)) (PreH40 : ((0 : Int) <= c)) (PreH41 : (c <= changes)) (PreH42 : ((0 : Int) <= dir)) (PreH43 : (dir < 2)) (PreH44 : ((0 : Int) <= pos)) (PreH45 : (pos < W)) (PreH46 : ((0 : Int) <= flip)) (PreH47 : (flip <= 2)) (PreH48 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH49 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH50 : (dp ≠ (0 : Int))) (PreH51 : (ndp ≠ (0 : Int))) (PreH52 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH53 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH54 : (TurtleLayerMeaning commands i changes current_table)) (PreH55 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH56 : (flip = (0 : Int))) ,
   (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
@@ -2784,7 +2982,29 @@ forall (PreH1 : ((pos + 1) >= W)) (PreH2 : ((pos + 1) >= (0 : Int))) (PreH3 : ((
   “ ((flip + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (flip + 1)) ”
 
-noncomputable def solver_safety_wit_122 : Prop :=
+noncomputable def solver_safety_wit_131 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : ((pos + 1) >= W)) (PreH2 : ((pos + 1) >= (0 : Int))) (PreH3 : ((0 : Int) <= dir)) (PreH4 : (dir < 2)) (PreH5 : (flip <= INT_MAX)) (PreH6 : (pos <= INT_MAX)) (PreH7 : (dir <= INT_MAX)) (PreH8 : (c <= INT_MAX)) (PreH9 : (i <= INT_MAX)) (PreH10 : (O <= INT_MAX)) (PreH11 : (W <= INT_MAX)) (PreH12 : (len <= INT_MAX)) (PreH13 : (changes <= INT_MAX)) (PreH14 : ((pos + 1) <= INT_MAX)) (PreH15 : (flip >= INT_MIN)) (PreH16 : (pos >= INT_MIN)) (PreH17 : (dir >= INT_MIN)) (PreH18 : (c >= INT_MIN)) (PreH19 : (i >= INT_MIN)) (PreH20 : (O >= INT_MIN)) (PreH21 : (W >= INT_MIN)) (PreH22 : (len >= INT_MIN)) (PreH23 : (changes >= INT_MIN)) (PreH24 : ((pos + 1) >= INT_MIN)) (PreH25 : (dir = (0 : Int))) (PreH26 : ((Znth i (commands ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 84)) (PreH27 : ((c + flip) <= changes)) (PreH28 : (flip <= 1)) (PreH29 : (changes = n)) (PreH30 : (len = ((@Zlength Int) (commands)))) (PreH31 : (W = ((2 * len) + 1))) (PreH32 : (O = len)) (PreH33 : (1 <= len)) (PreH34 : (len <= 100)) (PreH35 : (1 <= changes)) (PreH36 : (changes <= 50)) (PreH37 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH38 : ((0 : Int) <= i)) (PreH39 : (i < len)) (PreH40 : ((0 : Int) <= c)) (PreH41 : (c <= changes)) (PreH42 : ((0 : Int) <= dir)) (PreH43 : (dir < 2)) (PreH44 : ((0 : Int) <= pos)) (PreH45 : (pos < W)) (PreH46 : ((0 : Int) <= flip)) (PreH47 : (flip <= 2)) (PreH48 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH49 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH50 : (dp ≠ (0 : Int))) (PreH51 : (ndp ≠ (0 : Int))) (PreH52 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH53 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH54 : (TurtleLayerMeaning commands i changes current_table)) (PreH55 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) (PreH56 : (flip = (0 : Int))) ,
+  (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "dir" ) )) # Int |-> (dir))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "flip" ) )) # Int |-> (flip))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) next_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_132 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((c + flip) > changes)) (PreH2 : (flip <= 1)) (PreH3 : (changes = n)) (PreH4 : (len = ((@Zlength Int) (commands)))) (PreH5 : (W = ((2 * len) + 1))) (PreH6 : (O = len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : (1 <= changes)) (PreH10 : (changes <= 50)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < len)) (PreH14 : ((0 : Int) <= c)) (PreH15 : (c <= changes)) (PreH16 : ((0 : Int) <= dir)) (PreH17 : (dir < 2)) (PreH18 : ((0 : Int) <= pos)) (PreH19 : (pos < W)) (PreH20 : ((0 : Int) <= flip)) (PreH21 : (flip <= 2)) (PreH22 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH23 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH24 : (dp ≠ (0 : Int))) (PreH25 : (ndp ≠ (0 : Int))) (PreH26 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH27 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH28 : (TurtleLayerMeaning commands i changes current_table)) (PreH29 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -2806,7 +3026,29 @@ forall (PreH1 : ((c + flip) > changes)) (PreH2 : (flip <= 1)) (PreH3 : (changes 
   “ ((flip + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (flip + 1)) ”
 
-noncomputable def solver_safety_wit_123 : Prop :=
+noncomputable def solver_safety_wit_133 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : ((c + flip) > changes)) (PreH2 : (flip <= 1)) (PreH3 : (changes = n)) (PreH4 : (len = ((@Zlength Int) (commands)))) (PreH5 : (W = ((2 * len) + 1))) (PreH6 : (O = len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : (1 <= changes)) (PreH10 : (changes <= 50)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < len)) (PreH14 : ((0 : Int) <= c)) (PreH15 : (c <= changes)) (PreH16 : ((0 : Int) <= dir)) (PreH17 : (dir < 2)) (PreH18 : ((0 : Int) <= pos)) (PreH19 : (pos < W)) (PreH20 : ((0 : Int) <= flip)) (PreH21 : (flip <= 2)) (PreH22 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH23 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH24 : (dp ≠ (0 : Int))) (PreH25 : (ndp ≠ (0 : Int))) (PreH26 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH27 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH28 : (TurtleLayerMeaning commands i changes current_table)) (PreH29 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) ,
+  ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "dir" ) )) # Int |-> (dir))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "flip" ) )) # Int |-> (flip))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) next_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_134 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : (flip > 1)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int) (commands)))) (PreH4 : (W = ((2 * len) + 1))) (PreH5 : (O = len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : (1 <= changes)) (PreH9 : (changes <= 50)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < len)) (PreH13 : ((0 : Int) <= c)) (PreH14 : (c <= changes)) (PreH15 : ((0 : Int) <= dir)) (PreH16 : (dir < 2)) (PreH17 : ((0 : Int) <= pos)) (PreH18 : (pos < W)) (PreH19 : ((0 : Int) <= flip)) (PreH20 : (flip <= 2)) (PreH21 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH22 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH23 : (dp ≠ (0 : Int))) (PreH24 : (ndp ≠ (0 : Int))) (PreH25 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH26 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH27 : (TurtleLayerMeaning commands i changes current_table)) (PreH28 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -2827,7 +3069,28 @@ forall (PreH1 : (flip > 1)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength I
   “ ((pos + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (pos + 1)) ”
 
-noncomputable def solver_safety_wit_124 : Prop :=
+noncomputable def solver_safety_wit_135 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (flip : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : (flip > 1)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int) (commands)))) (PreH4 : (W = ((2 * len) + 1))) (PreH5 : (O = len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : (1 <= changes)) (PreH9 : (changes <= 50)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < len)) (PreH13 : ((0 : Int) <= c)) (PreH14 : (c <= changes)) (PreH15 : ((0 : Int) <= dir)) (PreH16 : (dir < 2)) (PreH17 : ((0 : Int) <= pos)) (PreH18 : (pos < W)) (PreH19 : ((0 : Int) <= flip)) (PreH20 : (flip <= 2)) (PreH21 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) ≠ (0 : Int))) (PreH22 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH23 : (dp ≠ (0 : Int))) (PreH24 : (ndp ≠ (0 : Int))) (PreH25 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH26 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH27 : (TurtleLayerMeaning commands i changes current_table)) (PreH28 : (TurtleNextPrefix commands i changes ((2 * ((((c * 2) + dir) * W) + pos)) + flip) next_table)) ,
+  ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "dir" ) )) # Int |-> (dir))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) next_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_136 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((c * 2) + dir) * W) + pos))) (PreH2 : (((((c * 2) + dir) * W) + pos) < (((changes + 1) * 2) * W))) (PreH3 : (i <= INT_MAX)) (PreH4 : (O <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (i >= INT_MIN)) (PreH7 : (O >= INT_MIN)) (PreH8 : (len >= INT_MIN)) (PreH9 : (pos < W)) (PreH10 : (changes = n)) (PreH11 : (len = ((@Zlength Int) (commands)))) (PreH12 : (W = ((2 * len) + 1))) (PreH13 : (O = len)) (PreH14 : (1 <= len)) (PreH15 : (len <= 100)) (PreH16 : (1 <= changes)) (PreH17 : (changes <= 50)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < len)) (PreH21 : ((0 : Int) <= c)) (PreH22 : (c <= changes)) (PreH23 : ((0 : Int) <= dir)) (PreH24 : (dir < 2)) (PreH25 : ((0 : Int) <= pos)) (PreH26 : (pos <= W)) (PreH27 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH28 : ((0 : Int) <= ((((c * 2) + dir) * W) + pos))) (PreH29 : (((((c * 2) + dir) * W) + pos) <= (((changes + 1) * 2) * W))) (PreH30 : (dp ≠ (0 : Int))) (PreH31 : (ndp ≠ (0 : Int))) (PreH32 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH33 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH34 : (TurtleLayerMeaning commands i changes current_table)) (PreH35 : (TurtleNextPrefix commands i changes (2 * ((((c * 2) + dir) * W) + pos)) next_table)) (PreH36 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) = (0 : Int))) ,
   (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
@@ -2848,7 +3111,28 @@ forall (PreH1 : ((0 : Int) <= ((((c * 2) + dir) * W) + pos))) (PreH2 : (((((c * 
   “ ((pos + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (pos + 1)) ”
 
-noncomputable def solver_safety_wit_125 : Prop :=
+noncomputable def solver_safety_wit_137 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : ((0 : Int) <= ((((c * 2) + dir) * W) + pos))) (PreH2 : (((((c * 2) + dir) * W) + pos) < (((changes + 1) * 2) * W))) (PreH3 : (i <= INT_MAX)) (PreH4 : (O <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (i >= INT_MIN)) (PreH7 : (O >= INT_MIN)) (PreH8 : (len >= INT_MIN)) (PreH9 : (pos < W)) (PreH10 : (changes = n)) (PreH11 : (len = ((@Zlength Int) (commands)))) (PreH12 : (W = ((2 * len) + 1))) (PreH13 : (O = len)) (PreH14 : (1 <= len)) (PreH15 : (len <= 100)) (PreH16 : (1 <= changes)) (PreH17 : (changes <= 50)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < len)) (PreH21 : ((0 : Int) <= c)) (PreH22 : (c <= changes)) (PreH23 : ((0 : Int) <= dir)) (PreH24 : (dir < 2)) (PreH25 : ((0 : Int) <= pos)) (PreH26 : (pos <= W)) (PreH27 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH28 : ((0 : Int) <= ((((c * 2) + dir) * W) + pos))) (PreH29 : (((((c * 2) + dir) * W) + pos) <= (((changes + 1) * 2) * W))) (PreH30 : (dp ≠ (0 : Int))) (PreH31 : (ndp ≠ (0 : Int))) (PreH32 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH33 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH34 : (TurtleLayerMeaning commands i changes current_table)) (PreH35 : (TurtleNextPrefix commands i changes (2 * ((((c * 2) + dir) * W) + pos)) next_table)) (PreH36 : ((Znth ((((c * 2) + dir) * W) + pos) current_table (0 : Int)) = (0 : Int))) ,
+  (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "dir" ) )) # Int |-> (dir))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) next_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_138 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : (pos >= W)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int) (commands)))) (PreH4 : (W = ((2 * len) + 1))) (PreH5 : (O = len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : (1 <= changes)) (PreH9 : (changes <= 50)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < len)) (PreH13 : ((0 : Int) <= c)) (PreH14 : (c <= changes)) (PreH15 : ((0 : Int) <= dir)) (PreH16 : (dir < 2)) (PreH17 : ((0 : Int) <= pos)) (PreH18 : (pos <= W)) (PreH19 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH20 : ((0 : Int) <= ((((c * 2) + dir) * W) + pos))) (PreH21 : (((((c * 2) + dir) * W) + pos) <= (((changes + 1) * 2) * W))) (PreH22 : (dp ≠ (0 : Int))) (PreH23 : (ndp ≠ (0 : Int))) (PreH24 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH25 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH26 : (TurtleLayerMeaning commands i changes current_table)) (PreH27 : (TurtleNextPrefix commands i changes (2 * ((((c * 2) + dir) * W) + pos)) next_table)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -2868,7 +3152,27 @@ forall (PreH1 : (pos >= W)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength I
   “ ((dir + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (dir + 1)) ”
 
-noncomputable def solver_safety_wit_126 : Prop :=
+noncomputable def solver_safety_wit_139 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (pos : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : (pos >= W)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int) (commands)))) (PreH4 : (W = ((2 * len) + 1))) (PreH5 : (O = len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : (1 <= changes)) (PreH9 : (changes <= 50)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < len)) (PreH13 : ((0 : Int) <= c)) (PreH14 : (c <= changes)) (PreH15 : ((0 : Int) <= dir)) (PreH16 : (dir < 2)) (PreH17 : ((0 : Int) <= pos)) (PreH18 : (pos <= W)) (PreH19 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH20 : ((0 : Int) <= ((((c * 2) + dir) * W) + pos))) (PreH21 : (((((c * 2) + dir) * W) + pos) <= (((changes + 1) * 2) * W))) (PreH22 : (dp ≠ (0 : Int))) (PreH23 : (ndp ≠ (0 : Int))) (PreH24 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH25 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH26 : (TurtleLayerMeaning commands i changes current_table)) (PreH27 : (TurtleNextPrefix commands i changes (2 * ((((c * 2) + dir) * W) + pos)) next_table)) ,
+  ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "dir" ) )) # Int |-> (dir))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) next_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_140 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : (dir >= 2)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int) (commands)))) (PreH4 : (W = ((2 * len) + 1))) (PreH5 : (O = len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : (1 <= changes)) (PreH9 : (changes <= 50)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < len)) (PreH13 : ((0 : Int) <= c)) (PreH14 : (c <= changes)) (PreH15 : ((0 : Int) <= dir)) (PreH16 : (dir <= 2)) (PreH17 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH18 : (dp ≠ (0 : Int))) (PreH19 : (ndp ≠ (0 : Int))) (PreH20 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH21 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH22 : (TurtleLayerMeaning commands i changes current_table)) (PreH23 : (TurtleNextPrefix commands i changes (2 * (((c * 2) + dir) * W)) next_table)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -2887,7 +3191,26 @@ forall (PreH1 : (dir >= 2)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength I
   “ ((c + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c + 1)) ”
 
-noncomputable def solver_safety_wit_127 : Prop :=
+noncomputable def solver_safety_wit_141 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (c : Int) (dir : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : (dir >= 2)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int) (commands)))) (PreH4 : (W = ((2 * len) + 1))) (PreH5 : (O = len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : (1 <= changes)) (PreH9 : (changes <= 50)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < len)) (PreH13 : ((0 : Int) <= c)) (PreH14 : (c <= changes)) (PreH15 : ((0 : Int) <= dir)) (PreH16 : (dir <= 2)) (PreH17 : ((((changes + 1) * 2) * W) <= INT_MAX)) (PreH18 : (dp ≠ (0 : Int))) (PreH19 : (ndp ≠ (0 : Int))) (PreH20 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH21 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH22 : (TurtleLayerMeaning commands i changes current_table)) (PreH23 : (TurtleNextPrefix commands i changes (2 * (((c * 2) + dir) * W)) next_table)) ,
+  ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) next_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_142 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : (changes = n)) (PreH2 : (len = ((@Zlength Int) (commands)))) (PreH3 : (W = ((2 * len) + 1))) (PreH4 : (O = len)) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : (1 <= changes)) (PreH8 : (changes <= 50)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < len)) (PreH12 : (dp ≠ (0 : Int))) (PreH13 : (ndp ≠ (0 : Int))) (PreH14 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH15 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH16 : (TurtleLayerMeaning commands i changes current_table)) (PreH17 : (TurtleNextPrefix commands i changes ((((changes + 1) * 2) * W) * 2) next_table)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -2905,7 +3228,25 @@ forall (PreH1 : (changes = n)) (PreH2 : (len = ((@Zlength Int) (commands)))) (Pr
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_128 : Prop :=
+noncomputable def solver_safety_wit_143 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (current_table : (List Int)) (next_table : (List Int)) (len : Int) (W : Int) (O : Int) (i : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : (changes = n)) (PreH2 : (len = ((@Zlength Int) (commands)))) (PreH3 : (W = ((2 * len) + 1))) (PreH4 : (O = len)) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : (1 <= changes)) (PreH8 : (changes <= 50)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < len)) (PreH12 : (dp ≠ (0 : Int))) (PreH13 : (ndp ≠ (0 : Int))) (PreH14 : (((@Zlength Int) (current_table)) = (((changes + 1) * 2) * W))) (PreH15 : (((@Zlength Int) (next_table)) = (((changes + 1) * 2) * W))) (PreH16 : (TurtleLayerMeaning commands i changes current_table)) (PreH17 : (TurtleNextPrefix commands i changes ((((changes + 1) * 2) * W) * 2) next_table)) ,
+  ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "dp" ) )) # Ptr |-> (ndp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (dp))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) current_table)
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) next_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_144 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : (changes = n)) (PreH2 : (len = ((@Zlength Int) (commands)))) (PreH3 : (W = ((2 * len) + 1))) (PreH4 : (O = len)) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : (1 <= changes)) (PreH8 : (changes <= 50)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH10 : (dp ≠ (0 : Int))) (PreH11 : (ndp ≠ (0 : Int))) (PreH12 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH13 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH14 : (TurtleLayerMeaning commands len changes final_table)) ,
   ((( &( "ans" ) )) # Int |->_)
@@ -2923,7 +3264,7 @@ forall (PreH1 : (changes = n)) (PreH2 : (len = ((@Zlength Int) (commands)))) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_129 : Prop :=
+noncomputable def solver_safety_wit_145 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : (changes = n)) (PreH2 : (len = ((@Zlength Int) (commands)))) (PreH3 : (W = ((2 * len) + 1))) (PreH4 : (O = len)) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : (1 <= changes)) (PreH8 : (changes <= 50)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH10 : (dp ≠ (0 : Int))) (PreH11 : (ndp ≠ (0 : Int))) (PreH12 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH13 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH14 : (TurtleLayerMeaning commands len changes final_table)) ,
   ((( &( "c" ) )) # Int |->_)
@@ -2942,7 +3283,7 @@ forall (PreH1 : (changes = n)) (PreH2 : (len = ((@Zlength Int) (commands)))) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_130 : Prop :=
+noncomputable def solver_safety_wit_146 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : (c <= changes)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int) (commands)))) (PreH4 : (W = ((2 * len) + 1))) (PreH5 : (O = len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : (1 <= changes)) (PreH9 : (changes <= 50)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH11 : ((0 : Int) <= c)) (PreH12 : (c <= (changes + 1))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= len)) (PreH15 : (dp ≠ (0 : Int))) (PreH16 : (ndp ≠ (0 : Int))) (PreH17 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH18 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH19 : (TurtleLayerMeaning commands len changes final_table)) (PreH20 : (TurtleAnswerPrefix commands changes ((c * 2) * W) ans)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -2961,7 +3302,7 @@ forall (PreH1 : (c <= changes)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zleng
   “ ((changes - c) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (changes - c)) ”
 
-noncomputable def solver_safety_wit_131 : Prop :=
+noncomputable def solver_safety_wit_147 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : (c <= changes)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int) (commands)))) (PreH4 : (W = ((2 * len) + 1))) (PreH5 : (O = len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : (1 <= changes)) (PreH9 : (changes <= 50)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH11 : ((0 : Int) <= c)) (PreH12 : (c <= (changes + 1))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= len)) (PreH15 : (dp ≠ (0 : Int))) (PreH16 : (ndp ≠ (0 : Int))) (PreH17 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH18 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH19 : (TurtleLayerMeaning commands len changes final_table)) (PreH20 : (TurtleAnswerPrefix commands changes ((c * 2) * W) ans)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -2980,7 +3321,7 @@ forall (PreH1 : (c <= changes)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zleng
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_132 : Prop :=
+noncomputable def solver_safety_wit_148 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : (c <= changes)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int) (commands)))) (PreH4 : (W = ((2 * len) + 1))) (PreH5 : (O = len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : (1 <= changes)) (PreH9 : (changes <= 50)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH11 : ((0 : Int) <= c)) (PreH12 : (c <= (changes + 1))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= len)) (PreH15 : (dp ≠ (0 : Int))) (PreH16 : (ndp ≠ (0 : Int))) (PreH17 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH18 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH19 : (TurtleLayerMeaning commands len changes final_table)) (PreH20 : (TurtleAnswerPrefix commands changes ((c * 2) * W) ans)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -2999,7 +3340,7 @@ forall (PreH1 : (c <= changes)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zleng
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_133 : Prop :=
+noncomputable def solver_safety_wit_149 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH2 : (c <= changes)) (PreH3 : (changes = n)) (PreH4 : (len = ((@Zlength Int) (commands)))) (PreH5 : (W = ((2 * len) + 1))) (PreH6 : (O = len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : (1 <= changes)) (PreH10 : (changes <= 50)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= (changes + 1))) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= len)) (PreH16 : (dp ≠ (0 : Int))) (PreH17 : (ndp ≠ (0 : Int))) (PreH18 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH19 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH20 : (TurtleLayerMeaning commands len changes final_table)) (PreH21 : (TurtleAnswerPrefix commands changes ((c * 2) * W) ans)) ,
   ((( &( "d" ) )) # Int |->_)
@@ -3019,7 +3360,7 @@ forall (PreH1 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH2 : (c <= changes))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_134 : Prop :=
+noncomputable def solver_safety_wit_150 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : (changes = n)) (PreH2 : (len = ((@Zlength Int) (commands)))) (PreH3 : (W = ((2 * len) + 1))) (PreH4 : (O = len)) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : (1 <= changes)) (PreH8 : (changes <= 50)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH10 : ((0 : Int) <= c)) (PreH11 : (c <= changes)) (PreH12 : ((0 : Int) <= d)) (PreH13 : (d <= 2)) (PreH14 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH15 : ((0 : Int) <= ans)) (PreH16 : (ans <= len)) (PreH17 : (dp ≠ (0 : Int))) (PreH18 : (ndp ≠ (0 : Int))) (PreH19 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH20 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH21 : (TurtleLayerMeaning commands len changes final_table)) (PreH22 : (TurtleAnswerPrefix commands changes (((c * 2) + d) * W) ans)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -3039,7 +3380,7 @@ forall (PreH1 : (changes = n)) (PreH2 : (len = ((@Zlength Int) (commands)))) (Pr
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_135 : Prop :=
+noncomputable def solver_safety_wit_151 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : (d < 2)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int) (commands)))) (PreH4 : (W = ((2 * len) + 1))) (PreH5 : (O = len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : (1 <= changes)) (PreH9 : (changes <= 50)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH11 : ((0 : Int) <= c)) (PreH12 : (c <= changes)) (PreH13 : ((0 : Int) <= d)) (PreH14 : (d <= 2)) (PreH15 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH16 : ((0 : Int) <= ans)) (PreH17 : (ans <= len)) (PreH18 : (dp ≠ (0 : Int))) (PreH19 : (ndp ≠ (0 : Int))) (PreH20 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH21 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH22 : (TurtleLayerMeaning commands len changes final_table)) (PreH23 : (TurtleAnswerPrefix commands changes (((c * 2) + d) * W) ans)) ,
   ((( &( "p" ) )) # Int |->_)
@@ -3060,7 +3401,7 @@ forall (PreH1 : (d < 2)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_136 : Prop :=
+noncomputable def solver_safety_wit_152 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH3 : (ans <= INT_MAX)) (PreH4 : (O <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (ans >= INT_MIN)) (PreH7 : (O >= INT_MIN)) (PreH8 : (len >= INT_MIN)) (PreH9 : (p < W)) (PreH10 : (changes = n)) (PreH11 : (len = ((@Zlength Int) (commands)))) (PreH12 : (W = ((2 * len) + 1))) (PreH13 : (O = len)) (PreH14 : (1 <= len)) (PreH15 : (len <= 100)) (PreH16 : (1 <= changes)) (PreH17 : (changes <= 50)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH19 : ((0 : Int) <= c)) (PreH20 : (c <= changes)) (PreH21 : ((0 : Int) <= d)) (PreH22 : (d < 2)) (PreH23 : ((0 : Int) <= p)) (PreH24 : (p <= W)) (PreH25 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH26 : ((0 : Int) <= ans)) (PreH27 : (ans <= len)) (PreH28 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH29 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH30 : (dp ≠ (0 : Int))) (PreH31 : (ndp ≠ (0 : Int))) (PreH32 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH33 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH34 : (TurtleLayerMeaning commands len changes final_table)) (PreH35 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) ,
   ((( &( "c" ) )) # Int |-> (c))
@@ -3081,7 +3422,7 @@ forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) +
   “ (((((c * 2) + d) * W) + p) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((((c * 2) + d) * W) + p)) ”
 
-noncomputable def solver_safety_wit_137 : Prop :=
+noncomputable def solver_safety_wit_153 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH3 : (ans <= INT_MAX)) (PreH4 : (O <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (ans >= INT_MIN)) (PreH7 : (O >= INT_MIN)) (PreH8 : (len >= INT_MIN)) (PreH9 : (p < W)) (PreH10 : (changes = n)) (PreH11 : (len = ((@Zlength Int) (commands)))) (PreH12 : (W = ((2 * len) + 1))) (PreH13 : (O = len)) (PreH14 : (1 <= len)) (PreH15 : (len <= 100)) (PreH16 : (1 <= changes)) (PreH17 : (changes <= 50)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH19 : ((0 : Int) <= c)) (PreH20 : (c <= changes)) (PreH21 : ((0 : Int) <= d)) (PreH22 : (d < 2)) (PreH23 : ((0 : Int) <= p)) (PreH24 : (p <= W)) (PreH25 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH26 : ((0 : Int) <= ans)) (PreH27 : (ans <= len)) (PreH28 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH29 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH30 : (dp ≠ (0 : Int))) (PreH31 : (ndp ≠ (0 : Int))) (PreH32 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH33 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH34 : (TurtleLayerMeaning commands len changes final_table)) (PreH35 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) ,
   ((( &( "c" ) )) # Int |-> (c))
@@ -3102,7 +3443,7 @@ forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) +
   “ ((((c * 2) + d) * W) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((c * 2) + d) * W)) ”
 
-noncomputable def solver_safety_wit_138 : Prop :=
+noncomputable def solver_safety_wit_154 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH3 : (ans <= INT_MAX)) (PreH4 : (O <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (ans >= INT_MIN)) (PreH7 : (O >= INT_MIN)) (PreH8 : (len >= INT_MIN)) (PreH9 : (p < W)) (PreH10 : (changes = n)) (PreH11 : (len = ((@Zlength Int) (commands)))) (PreH12 : (W = ((2 * len) + 1))) (PreH13 : (O = len)) (PreH14 : (1 <= len)) (PreH15 : (len <= 100)) (PreH16 : (1 <= changes)) (PreH17 : (changes <= 50)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH19 : ((0 : Int) <= c)) (PreH20 : (c <= changes)) (PreH21 : ((0 : Int) <= d)) (PreH22 : (d < 2)) (PreH23 : ((0 : Int) <= p)) (PreH24 : (p <= W)) (PreH25 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH26 : ((0 : Int) <= ans)) (PreH27 : (ans <= len)) (PreH28 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH29 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH30 : (dp ≠ (0 : Int))) (PreH31 : (ndp ≠ (0 : Int))) (PreH32 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH33 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH34 : (TurtleLayerMeaning commands len changes final_table)) (PreH35 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) ,
   ((( &( "c" ) )) # Int |-> (c))
@@ -3123,7 +3464,7 @@ forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) +
   “ (((c * 2) + d) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((c * 2) + d)) ”
 
-noncomputable def solver_safety_wit_139 : Prop :=
+noncomputable def solver_safety_wit_155 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH3 : (ans <= INT_MAX)) (PreH4 : (O <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (ans >= INT_MIN)) (PreH7 : (O >= INT_MIN)) (PreH8 : (len >= INT_MIN)) (PreH9 : (p < W)) (PreH10 : (changes = n)) (PreH11 : (len = ((@Zlength Int) (commands)))) (PreH12 : (W = ((2 * len) + 1))) (PreH13 : (O = len)) (PreH14 : (1 <= len)) (PreH15 : (len <= 100)) (PreH16 : (1 <= changes)) (PreH17 : (changes <= 50)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH19 : ((0 : Int) <= c)) (PreH20 : (c <= changes)) (PreH21 : ((0 : Int) <= d)) (PreH22 : (d < 2)) (PreH23 : ((0 : Int) <= p)) (PreH24 : (p <= W)) (PreH25 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH26 : ((0 : Int) <= ans)) (PreH27 : (ans <= len)) (PreH28 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH29 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH30 : (dp ≠ (0 : Int))) (PreH31 : (ndp ≠ (0 : Int))) (PreH32 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH33 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH34 : (TurtleLayerMeaning commands len changes final_table)) (PreH35 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) ,
   ((( &( "c" ) )) # Int |-> (c))
@@ -3144,7 +3485,7 @@ forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) +
   “ ((c * 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c * 2)) ”
 
-noncomputable def solver_safety_wit_140 : Prop :=
+noncomputable def solver_safety_wit_156 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH3 : (ans <= INT_MAX)) (PreH4 : (O <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (ans >= INT_MIN)) (PreH7 : (O >= INT_MIN)) (PreH8 : (len >= INT_MIN)) (PreH9 : (p < W)) (PreH10 : (changes = n)) (PreH11 : (len = ((@Zlength Int) (commands)))) (PreH12 : (W = ((2 * len) + 1))) (PreH13 : (O = len)) (PreH14 : (1 <= len)) (PreH15 : (len <= 100)) (PreH16 : (1 <= changes)) (PreH17 : (changes <= 50)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH19 : ((0 : Int) <= c)) (PreH20 : (c <= changes)) (PreH21 : ((0 : Int) <= d)) (PreH22 : (d < 2)) (PreH23 : ((0 : Int) <= p)) (PreH24 : (p <= W)) (PreH25 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH26 : ((0 : Int) <= ans)) (PreH27 : (ans <= len)) (PreH28 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH29 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH30 : (dp ≠ (0 : Int))) (PreH31 : (ndp ≠ (0 : Int))) (PreH32 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH33 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH34 : (TurtleLayerMeaning commands len changes final_table)) (PreH35 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) ,
   ((( &( "c" ) )) # Int |-> (c))
@@ -3165,7 +3506,7 @@ forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) +
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_141 : Prop :=
+noncomputable def solver_safety_wit_157 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH3 : (ans <= INT_MAX)) (PreH4 : (O <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (ans >= INT_MIN)) (PreH7 : (O >= INT_MIN)) (PreH8 : (len >= INT_MIN)) (PreH9 : (p < W)) (PreH10 : (changes = n)) (PreH11 : (len = ((@Zlength Int) (commands)))) (PreH12 : (W = ((2 * len) + 1))) (PreH13 : (O = len)) (PreH14 : (1 <= len)) (PreH15 : (len <= 100)) (PreH16 : (1 <= changes)) (PreH17 : (changes <= 50)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH19 : ((0 : Int) <= c)) (PreH20 : (c <= changes)) (PreH21 : ((0 : Int) <= d)) (PreH22 : (d < 2)) (PreH23 : ((0 : Int) <= p)) (PreH24 : (p <= W)) (PreH25 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH26 : ((0 : Int) <= ans)) (PreH27 : (ans <= len)) (PreH28 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH29 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH30 : (dp ≠ (0 : Int))) (PreH31 : (ndp ≠ (0 : Int))) (PreH32 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH33 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH34 : (TurtleLayerMeaning commands len changes final_table)) (PreH35 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) (PreH36 : ((Znth ((((c * 2) + d) * W) + p) final_table (0 : Int)) ≠ (0 : Int))) ,
   ((( &( "x" ) )) # Int |->_)
@@ -3187,7 +3528,7 @@ forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) +
   “ ((p - O) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p - O)) ”
 
-noncomputable def solver_safety_wit_142 : Prop :=
+noncomputable def solver_safety_wit_158 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) (retval : Int) ,
 forall (PreH1 : (retval > ans)) (PreH2 : ((0 : Int) <= (p - O))) (PreH3 : (retval = (p - O))) (PreH4 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH5 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH6 : (ans <= INT_MAX)) (PreH7 : (O <= INT_MAX)) (PreH8 : (len <= INT_MAX)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (O >= INT_MIN)) (PreH11 : (len >= INT_MIN)) (PreH12 : (p < W)) (PreH13 : (changes = n)) (PreH14 : (len = ((@Zlength Int) (commands)))) (PreH15 : (W = ((2 * len) + 1))) (PreH16 : (O = len)) (PreH17 : (1 <= len)) (PreH18 : (len <= 100)) (PreH19 : (1 <= changes)) (PreH20 : (changes <= 50)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH22 : ((0 : Int) <= c)) (PreH23 : (c <= changes)) (PreH24 : ((0 : Int) <= d)) (PreH25 : (d < 2)) (PreH26 : ((0 : Int) <= p)) (PreH27 : (p <= W)) (PreH28 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH29 : ((0 : Int) <= ans)) (PreH30 : (ans <= len)) (PreH31 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH32 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH33 : (dp ≠ (0 : Int))) (PreH34 : (ndp ≠ (0 : Int))) (PreH35 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH36 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH37 : (TurtleLayerMeaning commands len changes final_table)) (PreH38 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) (PreH39 : ((Znth ((((c * 2) + d) * W) + p) final_table (0 : Int)) ≠ (0 : Int))) ,
   (ucharArray.full dp (((changes + 1) * 2) * W) final_table)
@@ -3208,7 +3549,28 @@ forall (PreH1 : (retval > ans)) (PreH2 : ((0 : Int) <= (p - O))) (PreH3 : (retva
   “ ((p + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p + 1)) ”
 
-noncomputable def solver_safety_wit_143 : Prop :=
+noncomputable def solver_safety_wit_159 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) (retval : Int) ,
+forall (PreH1 : (retval > ans)) (PreH2 : ((0 : Int) <= (p - O))) (PreH3 : (retval = (p - O))) (PreH4 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH5 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH6 : (ans <= INT_MAX)) (PreH7 : (O <= INT_MAX)) (PreH8 : (len <= INT_MAX)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (O >= INT_MIN)) (PreH11 : (len >= INT_MIN)) (PreH12 : (p < W)) (PreH13 : (changes = n)) (PreH14 : (len = ((@Zlength Int) (commands)))) (PreH15 : (W = ((2 * len) + 1))) (PreH16 : (O = len)) (PreH17 : (1 <= len)) (PreH18 : (len <= 100)) (PreH19 : (1 <= changes)) (PreH20 : (changes <= 50)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH22 : ((0 : Int) <= c)) (PreH23 : (c <= changes)) (PreH24 : ((0 : Int) <= d)) (PreH25 : (d < 2)) (PreH26 : ((0 : Int) <= p)) (PreH27 : (p <= W)) (PreH28 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH29 : ((0 : Int) <= ans)) (PreH30 : (ans <= len)) (PreH31 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH32 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH33 : (dp ≠ (0 : Int))) (PreH34 : (ndp ≠ (0 : Int))) (PreH35 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH36 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH37 : (TurtleLayerMeaning commands len changes final_table)) (PreH38 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) (PreH39 : ((Znth ((((c * 2) + d) * W) + p) final_table (0 : Int)) ≠ (0 : Int))) ,
+  (ucharArray.full dp (((changes + 1) * 2) * W) final_table)
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "ans" ) )) # Int |-> (retval))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) spare_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_160 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) (retval : Int) ,
 forall (PreH1 : (retval > ans)) (PreH2 : ((p - O) < (0 : Int))) (PreH3 : (retval = (-(p - O)))) (PreH4 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH5 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH6 : (ans <= INT_MAX)) (PreH7 : (O <= INT_MAX)) (PreH8 : (len <= INT_MAX)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (O >= INT_MIN)) (PreH11 : (len >= INT_MIN)) (PreH12 : (p < W)) (PreH13 : (changes = n)) (PreH14 : (len = ((@Zlength Int) (commands)))) (PreH15 : (W = ((2 * len) + 1))) (PreH16 : (O = len)) (PreH17 : (1 <= len)) (PreH18 : (len <= 100)) (PreH19 : (1 <= changes)) (PreH20 : (changes <= 50)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH22 : ((0 : Int) <= c)) (PreH23 : (c <= changes)) (PreH24 : ((0 : Int) <= d)) (PreH25 : (d < 2)) (PreH26 : ((0 : Int) <= p)) (PreH27 : (p <= W)) (PreH28 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH29 : ((0 : Int) <= ans)) (PreH30 : (ans <= len)) (PreH31 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH32 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH33 : (dp ≠ (0 : Int))) (PreH34 : (ndp ≠ (0 : Int))) (PreH35 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH36 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH37 : (TurtleLayerMeaning commands len changes final_table)) (PreH38 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) (PreH39 : ((Znth ((((c * 2) + d) * W) + p) final_table (0 : Int)) ≠ (0 : Int))) ,
   (ucharArray.full dp (((changes + 1) * 2) * W) final_table)
@@ -3229,7 +3591,28 @@ forall (PreH1 : (retval > ans)) (PreH2 : ((p - O) < (0 : Int))) (PreH3 : (retval
   “ ((p + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p + 1)) ”
 
-noncomputable def solver_safety_wit_144 : Prop :=
+noncomputable def solver_safety_wit_161 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) (retval : Int) ,
+forall (PreH1 : (retval > ans)) (PreH2 : ((p - O) < (0 : Int))) (PreH3 : (retval = (-(p - O)))) (PreH4 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH5 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH6 : (ans <= INT_MAX)) (PreH7 : (O <= INT_MAX)) (PreH8 : (len <= INT_MAX)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (O >= INT_MIN)) (PreH11 : (len >= INT_MIN)) (PreH12 : (p < W)) (PreH13 : (changes = n)) (PreH14 : (len = ((@Zlength Int) (commands)))) (PreH15 : (W = ((2 * len) + 1))) (PreH16 : (O = len)) (PreH17 : (1 <= len)) (PreH18 : (len <= 100)) (PreH19 : (1 <= changes)) (PreH20 : (changes <= 50)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH22 : ((0 : Int) <= c)) (PreH23 : (c <= changes)) (PreH24 : ((0 : Int) <= d)) (PreH25 : (d < 2)) (PreH26 : ((0 : Int) <= p)) (PreH27 : (p <= W)) (PreH28 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH29 : ((0 : Int) <= ans)) (PreH30 : (ans <= len)) (PreH31 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH32 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH33 : (dp ≠ (0 : Int))) (PreH34 : (ndp ≠ (0 : Int))) (PreH35 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH36 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH37 : (TurtleLayerMeaning commands len changes final_table)) (PreH38 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) (PreH39 : ((Znth ((((c * 2) + d) * W) + p) final_table (0 : Int)) ≠ (0 : Int))) ,
+  (ucharArray.full dp (((changes + 1) * 2) * W) final_table)
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "ans" ) )) # Int |-> (retval))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) spare_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_162 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) (retval : Int) ,
 forall (PreH1 : (retval <= ans)) (PreH2 : ((0 : Int) <= (p - O))) (PreH3 : (retval = (p - O))) (PreH4 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH5 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH6 : (ans <= INT_MAX)) (PreH7 : (O <= INT_MAX)) (PreH8 : (len <= INT_MAX)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (O >= INT_MIN)) (PreH11 : (len >= INT_MIN)) (PreH12 : (p < W)) (PreH13 : (changes = n)) (PreH14 : (len = ((@Zlength Int) (commands)))) (PreH15 : (W = ((2 * len) + 1))) (PreH16 : (O = len)) (PreH17 : (1 <= len)) (PreH18 : (len <= 100)) (PreH19 : (1 <= changes)) (PreH20 : (changes <= 50)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH22 : ((0 : Int) <= c)) (PreH23 : (c <= changes)) (PreH24 : ((0 : Int) <= d)) (PreH25 : (d < 2)) (PreH26 : ((0 : Int) <= p)) (PreH27 : (p <= W)) (PreH28 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH29 : ((0 : Int) <= ans)) (PreH30 : (ans <= len)) (PreH31 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH32 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH33 : (dp ≠ (0 : Int))) (PreH34 : (ndp ≠ (0 : Int))) (PreH35 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH36 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH37 : (TurtleLayerMeaning commands len changes final_table)) (PreH38 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) (PreH39 : ((Znth ((((c * 2) + d) * W) + p) final_table (0 : Int)) ≠ (0 : Int))) ,
   (ucharArray.full dp (((changes + 1) * 2) * W) final_table)
@@ -3250,7 +3633,28 @@ forall (PreH1 : (retval <= ans)) (PreH2 : ((0 : Int) <= (p - O))) (PreH3 : (retv
   “ ((p + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p + 1)) ”
 
-noncomputable def solver_safety_wit_145 : Prop :=
+noncomputable def solver_safety_wit_163 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) (retval : Int) ,
+forall (PreH1 : (retval <= ans)) (PreH2 : ((0 : Int) <= (p - O))) (PreH3 : (retval = (p - O))) (PreH4 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH5 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH6 : (ans <= INT_MAX)) (PreH7 : (O <= INT_MAX)) (PreH8 : (len <= INT_MAX)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (O >= INT_MIN)) (PreH11 : (len >= INT_MIN)) (PreH12 : (p < W)) (PreH13 : (changes = n)) (PreH14 : (len = ((@Zlength Int) (commands)))) (PreH15 : (W = ((2 * len) + 1))) (PreH16 : (O = len)) (PreH17 : (1 <= len)) (PreH18 : (len <= 100)) (PreH19 : (1 <= changes)) (PreH20 : (changes <= 50)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH22 : ((0 : Int) <= c)) (PreH23 : (c <= changes)) (PreH24 : ((0 : Int) <= d)) (PreH25 : (d < 2)) (PreH26 : ((0 : Int) <= p)) (PreH27 : (p <= W)) (PreH28 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH29 : ((0 : Int) <= ans)) (PreH30 : (ans <= len)) (PreH31 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH32 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH33 : (dp ≠ (0 : Int))) (PreH34 : (ndp ≠ (0 : Int))) (PreH35 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH36 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH37 : (TurtleLayerMeaning commands len changes final_table)) (PreH38 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) (PreH39 : ((Znth ((((c * 2) + d) * W) + p) final_table (0 : Int)) ≠ (0 : Int))) ,
+  (ucharArray.full dp (((changes + 1) * 2) * W) final_table)
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) spare_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_164 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) (retval : Int) ,
 forall (PreH1 : (retval <= ans)) (PreH2 : ((p - O) < (0 : Int))) (PreH3 : (retval = (-(p - O)))) (PreH4 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH5 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH6 : (ans <= INT_MAX)) (PreH7 : (O <= INT_MAX)) (PreH8 : (len <= INT_MAX)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (O >= INT_MIN)) (PreH11 : (len >= INT_MIN)) (PreH12 : (p < W)) (PreH13 : (changes = n)) (PreH14 : (len = ((@Zlength Int) (commands)))) (PreH15 : (W = ((2 * len) + 1))) (PreH16 : (O = len)) (PreH17 : (1 <= len)) (PreH18 : (len <= 100)) (PreH19 : (1 <= changes)) (PreH20 : (changes <= 50)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH22 : ((0 : Int) <= c)) (PreH23 : (c <= changes)) (PreH24 : ((0 : Int) <= d)) (PreH25 : (d < 2)) (PreH26 : ((0 : Int) <= p)) (PreH27 : (p <= W)) (PreH28 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH29 : ((0 : Int) <= ans)) (PreH30 : (ans <= len)) (PreH31 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH32 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH33 : (dp ≠ (0 : Int))) (PreH34 : (ndp ≠ (0 : Int))) (PreH35 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH36 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH37 : (TurtleLayerMeaning commands len changes final_table)) (PreH38 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) (PreH39 : ((Znth ((((c * 2) + d) * W) + p) final_table (0 : Int)) ≠ (0 : Int))) ,
   (ucharArray.full dp (((changes + 1) * 2) * W) final_table)
@@ -3271,7 +3675,28 @@ forall (PreH1 : (retval <= ans)) (PreH2 : ((p - O) < (0 : Int))) (PreH3 : (retva
   “ ((p + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p + 1)) ”
 
-noncomputable def solver_safety_wit_146 : Prop :=
+noncomputable def solver_safety_wit_165 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) (retval : Int) ,
+forall (PreH1 : (retval <= ans)) (PreH2 : ((p - O) < (0 : Int))) (PreH3 : (retval = (-(p - O)))) (PreH4 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH5 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH6 : (ans <= INT_MAX)) (PreH7 : (O <= INT_MAX)) (PreH8 : (len <= INT_MAX)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (O >= INT_MIN)) (PreH11 : (len >= INT_MIN)) (PreH12 : (p < W)) (PreH13 : (changes = n)) (PreH14 : (len = ((@Zlength Int) (commands)))) (PreH15 : (W = ((2 * len) + 1))) (PreH16 : (O = len)) (PreH17 : (1 <= len)) (PreH18 : (len <= 100)) (PreH19 : (1 <= changes)) (PreH20 : (changes <= 50)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH22 : ((0 : Int) <= c)) (PreH23 : (c <= changes)) (PreH24 : ((0 : Int) <= d)) (PreH25 : (d < 2)) (PreH26 : ((0 : Int) <= p)) (PreH27 : (p <= W)) (PreH28 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH29 : ((0 : Int) <= ans)) (PreH30 : (ans <= len)) (PreH31 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH32 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH33 : (dp ≠ (0 : Int))) (PreH34 : (ndp ≠ (0 : Int))) (PreH35 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH36 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH37 : (TurtleLayerMeaning commands len changes final_table)) (PreH38 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) (PreH39 : ((Znth ((((c * 2) + d) * W) + p) final_table (0 : Int)) ≠ (0 : Int))) ,
+  (ucharArray.full dp (((changes + 1) * 2) * W) final_table)
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) spare_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_166 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH3 : (ans <= INT_MAX)) (PreH4 : (O <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (ans >= INT_MIN)) (PreH7 : (O >= INT_MIN)) (PreH8 : (len >= INT_MIN)) (PreH9 : (p < W)) (PreH10 : (changes = n)) (PreH11 : (len = ((@Zlength Int) (commands)))) (PreH12 : (W = ((2 * len) + 1))) (PreH13 : (O = len)) (PreH14 : (1 <= len)) (PreH15 : (len <= 100)) (PreH16 : (1 <= changes)) (PreH17 : (changes <= 50)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH19 : ((0 : Int) <= c)) (PreH20 : (c <= changes)) (PreH21 : ((0 : Int) <= d)) (PreH22 : (d < 2)) (PreH23 : ((0 : Int) <= p)) (PreH24 : (p <= W)) (PreH25 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH26 : ((0 : Int) <= ans)) (PreH27 : (ans <= len)) (PreH28 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH29 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH30 : (dp ≠ (0 : Int))) (PreH31 : (ndp ≠ (0 : Int))) (PreH32 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH33 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH34 : (TurtleLayerMeaning commands len changes final_table)) (PreH35 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) (PreH36 : ((Znth ((((c * 2) + d) * W) + p) final_table (0 : Int)) = (0 : Int))) ,
   (ucharArray.full dp (((changes + 1) * 2) * W) final_table)
@@ -3292,7 +3717,28 @@ forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) +
   “ ((p + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p + 1)) ”
 
-noncomputable def solver_safety_wit_147 : Prop :=
+noncomputable def solver_safety_wit_167 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH2 : (((((c * 2) + d) * W) + p) < (((changes + 1) * 2) * W))) (PreH3 : (ans <= INT_MAX)) (PreH4 : (O <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (ans >= INT_MIN)) (PreH7 : (O >= INT_MIN)) (PreH8 : (len >= INT_MIN)) (PreH9 : (p < W)) (PreH10 : (changes = n)) (PreH11 : (len = ((@Zlength Int) (commands)))) (PreH12 : (W = ((2 * len) + 1))) (PreH13 : (O = len)) (PreH14 : (1 <= len)) (PreH15 : (len <= 100)) (PreH16 : (1 <= changes)) (PreH17 : (changes <= 50)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH19 : ((0 : Int) <= c)) (PreH20 : (c <= changes)) (PreH21 : ((0 : Int) <= d)) (PreH22 : (d < 2)) (PreH23 : ((0 : Int) <= p)) (PreH24 : (p <= W)) (PreH25 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH26 : ((0 : Int) <= ans)) (PreH27 : (ans <= len)) (PreH28 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH29 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH30 : (dp ≠ (0 : Int))) (PreH31 : (ndp ≠ (0 : Int))) (PreH32 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH33 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH34 : (TurtleLayerMeaning commands len changes final_table)) (PreH35 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) (PreH36 : ((Znth ((((c * 2) + d) * W) + p) final_table (0 : Int)) = (0 : Int))) ,
+  (ucharArray.full dp (((changes + 1) * 2) * W) final_table)
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) spare_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_168 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : (p >= W)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int) (commands)))) (PreH4 : (W = ((2 * len) + 1))) (PreH5 : (O = len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : (1 <= changes)) (PreH9 : (changes <= 50)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH11 : ((0 : Int) <= c)) (PreH12 : (c <= changes)) (PreH13 : ((0 : Int) <= d)) (PreH14 : (d < 2)) (PreH15 : ((0 : Int) <= p)) (PreH16 : (p <= W)) (PreH17 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= len)) (PreH20 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH21 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH22 : (dp ≠ (0 : Int))) (PreH23 : (ndp ≠ (0 : Int))) (PreH24 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH25 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH26 : (TurtleLayerMeaning commands len changes final_table)) (PreH27 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -3312,7 +3758,27 @@ forall (PreH1 : (p >= W)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int
   “ ((d + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (d + 1)) ”
 
-noncomputable def solver_safety_wit_148 : Prop :=
+noncomputable def solver_safety_wit_169 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (p : Int) (ans : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : (p >= W)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int) (commands)))) (PreH4 : (W = ((2 * len) + 1))) (PreH5 : (O = len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : (1 <= changes)) (PreH9 : (changes <= 50)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH11 : ((0 : Int) <= c)) (PreH12 : (c <= changes)) (PreH13 : ((0 : Int) <= d)) (PreH14 : (d < 2)) (PreH15 : ((0 : Int) <= p)) (PreH16 : (p <= W)) (PreH17 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= len)) (PreH20 : ((0 : Int) <= ((((c * 2) + d) * W) + p))) (PreH21 : (((((c * 2) + d) * W) + p) <= (((changes + 1) * 2) * W))) (PreH22 : (dp ≠ (0 : Int))) (PreH23 : (ndp ≠ (0 : Int))) (PreH24 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH25 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH26 : (TurtleLayerMeaning commands len changes final_table)) (PreH27 : (TurtleAnswerPrefix commands changes ((((c * 2) + d) * W) + p) ans)) ,
+  ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) final_table)
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) spare_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_170 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : (d >= 2)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int) (commands)))) (PreH4 : (W = ((2 * len) + 1))) (PreH5 : (O = len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : (1 <= changes)) (PreH9 : (changes <= 50)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH11 : ((0 : Int) <= c)) (PreH12 : (c <= changes)) (PreH13 : ((0 : Int) <= d)) (PreH14 : (d <= 2)) (PreH15 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH16 : ((0 : Int) <= ans)) (PreH17 : (ans <= len)) (PreH18 : (dp ≠ (0 : Int))) (PreH19 : (ndp ≠ (0 : Int))) (PreH20 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH21 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH22 : (TurtleLayerMeaning commands len changes final_table)) (PreH23 : (TurtleAnswerPrefix commands changes (((c * 2) + d) * W) ans)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -3331,7 +3797,26 @@ forall (PreH1 : (d >= 2)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int
   “ ((c + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c + 1)) ”
 
-noncomputable def solver_safety_wit_149 : Prop :=
+noncomputable def solver_safety_wit_171 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (d : Int) (ans : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : (d >= 2)) (PreH2 : (changes = n)) (PreH3 : (len = ((@Zlength Int) (commands)))) (PreH4 : (W = ((2 * len) + 1))) (PreH5 : (O = len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : (1 <= changes)) (PreH9 : (changes <= 50)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH11 : ((0 : Int) <= c)) (PreH12 : (c <= changes)) (PreH13 : ((0 : Int) <= d)) (PreH14 : (d <= 2)) (PreH15 : ((Z.land (changes - c) 1) = (0 : Int))) (PreH16 : ((0 : Int) <= ans)) (PreH17 : (ans <= len)) (PreH18 : (dp ≠ (0 : Int))) (PreH19 : (ndp ≠ (0 : Int))) (PreH20 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH21 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH22 : (TurtleLayerMeaning commands len changes final_table)) (PreH23 : (TurtleAnswerPrefix commands changes (((c * 2) + d) * W) ans)) ,
+  ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) final_table)
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) spare_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_172 : Prop :=
   forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (ans : Int) (dp : Int) (ndp : Int) ,
 forall (PreH1 : ((Z.land (changes - c) 1) ≠ (0 : Int))) (PreH2 : (c <= changes)) (PreH3 : (changes = n)) (PreH4 : (len = ((@Zlength Int) (commands)))) (PreH5 : (W = ((2 * len) + 1))) (PreH6 : (O = len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : (1 <= changes)) (PreH10 : (changes <= 50)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= (changes + 1))) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= len)) (PreH16 : (dp ≠ (0 : Int))) (PreH17 : (ndp ≠ (0 : Int))) (PreH18 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH19 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH20 : (TurtleLayerMeaning commands len changes final_table)) (PreH21 : (TurtleAnswerPrefix commands changes ((c * 2) * W) ans)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -3349,6 +3834,25 @@ forall (PreH1 : ((Z.land (changes - c) 1) ≠ (0 : Int))) (PreH2 : (c <= changes
 |--
   “ ((c + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c + 1)) ”
+
+noncomputable def solver_safety_wit_173 : Prop :=
+  forall (n : Int) (commands : (List Int)) (s : Int) (changes : Int) (final_table : (List Int)) (spare_table : (List Int)) (len : Int) (W : Int) (O : Int) (c : Int) (ans : Int) (dp : Int) (ndp : Int) ,
+forall (PreH1 : ((Z.land (changes - c) 1) ≠ (0 : Int))) (PreH2 : (c <= changes)) (PreH3 : (changes = n)) (PreH4 : (len = ((@Zlength Int) (commands)))) (PreH5 : (W = ((2 * len) + 1))) (PreH6 : (O = len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : (1 <= changes)) (PreH10 : (changes <= 50)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < len)) -> (((Znth k commands (0 : Int)) = 70) ∨ ((Znth k commands (0 : Int)) = 84)))) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= (changes + 1))) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= len)) (PreH16 : (dp ≠ (0 : Int))) (PreH17 : (ndp ≠ (0 : Int))) (PreH18 : (((@Zlength Int) (final_table)) = (((changes + 1) * 2) * W))) (PreH19 : (((@Zlength Int) (spare_table)) = (((changes + 1) * 2) * W))) (PreH20 : (TurtleLayerMeaning commands len changes final_table)) (PreH21 : (TurtleAnswerPrefix commands changes ((c * 2) * W) ans)) ,
+  ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "changes" ) )) # Int |-> (changes))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "O" ) )) # Int |-> (O))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "ndp" ) )) # Ptr |-> (ndp))
+  ** (charArray.full s (len + 1) (commands ++ ((0 : Int) :: (@List.nil Int))))
+  ** (ucharArray.full dp (((changes + 1) * 2) * W) final_table)
+  ** (ucharArray.full ndp (((changes + 1) * 2) * W) spare_table)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -7580,6 +8084,30 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_147 : solver_safety_wit_147
   proof_of_solver_safety_wit_148 : solver_safety_wit_148
   proof_of_solver_safety_wit_149 : solver_safety_wit_149
+  proof_of_solver_safety_wit_150 : solver_safety_wit_150
+  proof_of_solver_safety_wit_151 : solver_safety_wit_151
+  proof_of_solver_safety_wit_152 : solver_safety_wit_152
+  proof_of_solver_safety_wit_153 : solver_safety_wit_153
+  proof_of_solver_safety_wit_154 : solver_safety_wit_154
+  proof_of_solver_safety_wit_155 : solver_safety_wit_155
+  proof_of_solver_safety_wit_156 : solver_safety_wit_156
+  proof_of_solver_safety_wit_157 : solver_safety_wit_157
+  proof_of_solver_safety_wit_158 : solver_safety_wit_158
+  proof_of_solver_safety_wit_159 : solver_safety_wit_159
+  proof_of_solver_safety_wit_160 : solver_safety_wit_160
+  proof_of_solver_safety_wit_161 : solver_safety_wit_161
+  proof_of_solver_safety_wit_162 : solver_safety_wit_162
+  proof_of_solver_safety_wit_163 : solver_safety_wit_163
+  proof_of_solver_safety_wit_164 : solver_safety_wit_164
+  proof_of_solver_safety_wit_165 : solver_safety_wit_165
+  proof_of_solver_safety_wit_166 : solver_safety_wit_166
+  proof_of_solver_safety_wit_167 : solver_safety_wit_167
+  proof_of_solver_safety_wit_168 : solver_safety_wit_168
+  proof_of_solver_safety_wit_169 : solver_safety_wit_169
+  proof_of_solver_safety_wit_170 : solver_safety_wit_170
+  proof_of_solver_safety_wit_171 : solver_safety_wit_171
+  proof_of_solver_safety_wit_172 : solver_safety_wit_172
+  proof_of_solver_safety_wit_173 : solver_safety_wit_173
   proof_of_solver_entail_wit_7_3 : solver_entail_wit_7_3
   proof_of_solver_entail_wit_7_4 : solver_entail_wit_7_4
   proof_of_solver_entail_wit_7_5 : solver_entail_wit_7_5

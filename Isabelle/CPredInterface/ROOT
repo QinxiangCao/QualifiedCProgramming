@@ -1,0 +1,7 @@
+session SimpleC_Printer_Interface = SimpleC_SL +
+  options [quick_and_dirty = false, threads = 1, parallel_proofs = 0]
+  theories IsabellePrinterPrelude Printer_String_Instances
+
+session SimpleC_Printer_Interface_Tests in Tests = SimpleC_Printer_Interface +
+  options [quick_and_dirty = false, threads = 1, parallel_proofs = 0]
+  theories Printer_Interface_Test Printer_Function_Profile_Test Printer_Notation_Test Printer_Literal_Pool_Test Printer_Poly_Witness_Test

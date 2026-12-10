@@ -118,9 +118,10 @@ def _restore_transaction(main_root: Path, target_files: dict[str, str], transact
 
 
 def recover_interrupted_refresh(
-    *, main_root: Path, target_files: dict[str, str], transaction_root: Path,
+    *, main_root: Path, target_files: dict[str, str], transaction_root: Path, all_files: bool = False,
 ) -> str | None:
-    target_files = {role: target_files[role] for role in GENERATED_FILE_KEYS}
+    if not all_files:
+        target_files = {role: target_files[role] for role in GENERATED_FILE_KEYS}
     try:
         transaction = fixed_path_under(transaction_root, transaction_root.parent, label="generated publication transaction")
         if not os.path.lexists(transaction):

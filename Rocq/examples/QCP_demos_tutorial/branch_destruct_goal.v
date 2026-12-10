@@ -2,6 +2,33 @@ From SimpleC.Verification Require Import VCPrelude.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Module Specs.
+Module example.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as x), (_ as y)) =>
+  (“ (x < 50) ”
+  &&  emp))
+  (fun '((_ as x), (_ as y)) retval =>
+(orp
+  (“ (x = y) ”
+  &&  “ (retval = 1) ”
+  &&  emp)
+  (“ (x <> y) ”
+  &&  “ (retval = 0) ”
+  &&  emp)))
+  F.
+End example.
+End Specs.
+
+Module FnPtrSpec.
+Module example.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "example" ) ) Specs.example.default.
+End example.
+End FnPtrSpec.
+
 (*----- Function example -----*)
 
 Definition example_safety_wit_1 :=

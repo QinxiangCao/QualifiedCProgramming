@@ -1,9 +1,5 @@
 # Coq source baseline and synchronization map
 
-> Historical migration baseline. The current QCP 2.2.0 snapshot is recorded
-> in the [release porting guide](../../Version_Log/V2-2-0.md);
-> the revisions below are retained for migration history.
-
 This document pins the Coq revisions used by the current Lean migration. It is
 the starting point for detecting and synchronizing future Coq updates; it does
 not imply that every declaration in each source repository has been migrated.
@@ -133,7 +129,7 @@ Accepted submodule pointers are:
 | --- | --- | --- | --- |
 | `annotated_simplec` | `8f2510abb17ea60651174f1a2138570e176ba4e4` | `auxlibs-lean`, `fixedpoints-lean/AUXLib/Relations.lean`, `separationlogic-lean`, `examples-lean` | The file and generated-witness slices inventoried in `migration_inconsistencies.md`, including all 487 completed source `proof_of_*` witness proofs and all 369 strategy correctness theorems. The nine additional completed helper lemmas in `simple_arith/exgcd_proof_manual.v` are implementation support rather than generated-witness API entries. This is not a repository-wide port. |
 | `annotated_simplec/compcert_lib` | `fec8f3f1000158e276e6b70b0a5931a761171e07` | `compcert-lean` | Dependency slices of `Coqlib.v`, `Integers.v`, and `Zbits.v`; not the complete CompCert integer library. |
-| `annotated_simplec/flocq` | vendored at main commit `8f2510abb17ea60651174f1a2138570e176ba4e4` (Flocq 4.2.2 source tree) | `flocq-lean` | FloatLib 所需声明切片，不是完整 35 文件库；逐文件与内部适配边界见 历史记录中的 `flocq_source_mapping.md`（本仓库未收录）。 |
+| `annotated_simplec/flocq` | vendored at main commit `8f2510abb17ea60651174f1a2138570e176ba4e4` (Flocq 4.2.2 source tree) | `flocq-lean` | FloatLib 所需声明切片，不是完整 35 文件库；逐文件与内部适配边界见 [`flocq_source_mapping.md`](flocq_source_mapping.md)。 |
 | `annotated_simplec/fixedpoints` | `b04f77d684cd6337b5eb1889ca7709314f81c193` | `fixedpoints-lean` | The source modules represented under `FP`, including the currently required fixed-point framework closure. |
 | `annotated_simplec/listlib` | `e942b70071b0bb2429e80a17ad85bd571bcea010` | `listlib-lean`; transparent shared compatibility remains in `auxlibs-lean/AUXLib/ListLib` | Complete active seven-file surface: `Base/Inductive.v`, `Base/Positional.v`, `General/Length.v`, `General/Forall.v`, `General/NoDup.v`, `General/Presuffix.v`, and `General/IndexedElements.v`. Coq-style full re-export through `AUXLib.ListLib` remains open in `MIG-LIST-004` because the Lean package graph would otherwise cycle. |
 | `annotated_simplec/MaxMinLib` | `973b797512ef1c16c4ffd6b420e42844a6aaebd7` | `maxminlib-lean` | Complete active semantic declarations from `MaxMin.v` and `Interface.v`, including `TotalOrder`, min/max object and value predicates, congruence instances, Z/Nat/option order instances, and finite-min support. Pattern-notation limitations are recorded by `MIG-MAXMIN-002`. |

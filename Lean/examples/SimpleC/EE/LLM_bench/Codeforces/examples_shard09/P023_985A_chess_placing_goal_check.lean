@@ -23,6 +23,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_
   proof_of_solver_safety_wit_14 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_proof_auto.proof_of_solver_safety_wit_14
   proof_of_solver_safety_wit_15 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_proof_auto.proof_of_solver_safety_wit_15
   proof_of_solver_safety_wit_16 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_proof_auto.proof_of_solver_safety_wit_16
+  proof_of_solver_safety_wit_17 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_proof_auto.proof_of_solver_safety_wit_17
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_proof_auto.proof_of_solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_proof_auto.proof_of_solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_proof_auto.proof_of_solver_partial_solve_wit_3

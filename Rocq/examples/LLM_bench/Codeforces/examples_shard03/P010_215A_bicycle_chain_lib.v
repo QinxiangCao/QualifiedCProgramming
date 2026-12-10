@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SumLib.ZRect.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 

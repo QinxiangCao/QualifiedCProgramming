@@ -393,7 +393,7 @@ theorem proof_of_solver_safety_wit_30 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hl:(-9223372036854775808)≤Znth i pre_values 0+0 := by omega
   exact ⟨hu,hl⟩
 
-private noncomputable def canonical_solver_safety_wit_42 : Prop :=
+private noncomputable def canonical_solver_safety_wit_50 : Prop :=
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (pp_values)) = i)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH11 : (VowelPrefixCounts text pre_values)) (PreH12 : (PrefixCountTotals pre_values pp_values)) ,
@@ -431,9 +431,9 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((-9223372036854775808) <= ((Znth ((i - 1) - (0 : Int)) pp_values (0 : Int)) + (Znth i pre_values (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_42 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_goal.solver_safety_wit_42 := by
-  change canonical_solver_safety_wit_42
-  unfold canonical_solver_safety_wit_42
+theorem proof_of_solver_safety_wit_50 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_goal.solver_safety_wit_50 := by
+  change canonical_solver_safety_wit_50
+  unfold canonical_solver_safety_wit_50
   right
   intro text s n term pre pp pre_values pp_values old_next i H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 state hh
   have ha:=H9 i ⟨by omega,by omega⟩
@@ -444,7 +444,7 @@ theorem proof_of_solver_safety_wit_42 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hl:(-9223372036854775808)≤Znth (i-1) pp_values 0+Znth i pre_values 0 := by omega
   exact ⟨hu,hl⟩
 
-private noncomputable def canonical_solver_safety_wit_46 : Prop :=
+private noncomputable def canonical_solver_safety_wit_54 : Prop :=
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
@@ -484,9 +484,9 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((-9223372036854775808) <= ((Znth n pp_values (0 : Int)) - (Znth (L - 1) pp_values (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_46 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_goal.solver_safety_wit_46 := by
-  change canonical_solver_safety_wit_46
-  unfold canonical_solver_safety_wit_46
+theorem proof_of_solver_safety_wit_54 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_goal.solver_safety_wit_54 := by
+  change canonical_solver_safety_wit_54
+  unfold canonical_solver_safety_wit_54
   right
   intro text s n term pre pp pre_values pp_values terms old_next L H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 state hh
   have ha:=H11 n ⟨by omega,by omega⟩
@@ -497,7 +497,7 @@ theorem proof_of_solver_safety_wit_46 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hl:(-9223372036854775808)≤Znth n pp_values 0-Znth (L-1) pp_values 0 := by omega
   exact ⟨hu,hl⟩
 
-private noncomputable def canonical_solver_safety_wit_52 : Prop :=
+private noncomputable def canonical_solver_safety_wit_60 : Prop :=
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
@@ -539,9 +539,9 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((-9223372036854775808) <= (((Znth n pp_values (0 : Int)) - (Znth (L - 1) pp_values (0 : Int))) - (Znth (n - L) pp_values (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_52 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_goal.solver_safety_wit_52 := by
-  change canonical_solver_safety_wit_52
-  unfold canonical_solver_safety_wit_52
+theorem proof_of_solver_safety_wit_60 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_goal.solver_safety_wit_60 := by
+  change canonical_solver_safety_wit_60
+  unfold canonical_solver_safety_wit_60
   right
   intro text s n term pre pp pre_values pp_values terms old_next L H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 state hh
   have ha:=H11 n ⟨by omega,by omega⟩

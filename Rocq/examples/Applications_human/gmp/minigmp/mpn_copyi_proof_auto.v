@@ -19,10 +19,19 @@ Proof. Admitted.
 Lemma proof_of_mpn_copyi_safety_wit_5_off_zero : mpn_copyi_safety_wit_5_off_zero.
 Proof. Admitted.
 
-Lemma proof_of_mpn_copyi_safety_wit_6_off_pos : mpn_copyi_safety_wit_6_off_pos.
+Lemma proof_of_mpn_copyi_safety_wit_6_off_zero : mpn_copyi_safety_wit_6_off_zero.
 Proof. Admitted.
 
-Lemma proof_of_mpn_copyi_safety_wit_7_non_alias : mpn_copyi_safety_wit_7_non_alias.
+Lemma proof_of_mpn_copyi_safety_wit_7_off_pos : mpn_copyi_safety_wit_7_off_pos.
+Proof. Admitted.
+
+Lemma proof_of_mpn_copyi_safety_wit_8_off_pos : mpn_copyi_safety_wit_8_off_pos.
+Proof. Admitted.
+
+Lemma proof_of_mpn_copyi_safety_wit_9_non_alias : mpn_copyi_safety_wit_9_non_alias.
+Proof. Admitted.
+
+Lemma proof_of_mpn_copyi_safety_wit_10_non_alias : mpn_copyi_safety_wit_10_non_alias.
 Proof. Admitted.
 
 Lemma proof_of_mpn_copyi_partial_solve_wit_1_non_alias : mpn_copyi_partial_solve_wit_1_non_alias.

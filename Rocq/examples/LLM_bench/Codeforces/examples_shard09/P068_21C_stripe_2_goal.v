@@ -3,6 +3,32 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i64; i32], i64)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+HoareFun ([ * i64; i32], i64)%ctype
+  (fun '((_ as a), (_ as n)) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((-10000) <= (Znth i values 0)) /\ ((Znth i values 0) <= 10000))) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  (Int64Array.full a n values )))
+  (fun '((_ as a), (_ as n)) retval =>
+  (“ (Spec values retval ) ”
+  &&  (Int64Array.full a n values )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -46,13 +72,25 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : (i < n)) (P
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int64  |-> (total + (Znth i values 0) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_5 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (values)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (total = (PrefixSum (values) (i)))) (PreH9 : (((-10000) * i ) <= total)) (PreH10 : (total <= (10000 * i ))),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "total" ) )) # Int64  |-> total)
 |--
   “ ((total + (Znth i values 0) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (total + (Znth i values 0) )) ”
 .
 
-Definition solver_safety_wit_5 :=
+Definition solver_safety_wit_6 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (values)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (total = (PrefixSum (values) (i)))) (PreH9 : (((-10000) * i ) <= total)) (PreH10 : (total <= (10000 * i ))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -63,7 +101,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : (i >= n)) (
   &&  “ (3 <> 0) ”
 .
 
-Definition solver_safety_wit_6 :=
+Definition solver_safety_wit_7 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (values)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (total = (PrefixSum (values) (i)))) (PreH9 : (((-10000) * i ) <= total)) (PreH10 : (total <= (10000 * i ))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -74,7 +112,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : (i >= n)) (
   &&  “ ((INT_MIN) <= 3) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_8 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (values)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (total = (PrefixSum (values) (i)))) (PreH9 : (((-10000) * i ) <= total)) (PreH10 : (total <= (10000 * i ))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -85,7 +123,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : (i >= n)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (total: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (values)) = n)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH5 : (total = (PrefixSum (values) (n)))) (PreH6 : (Spec values 0 )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -96,7 +134,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z)  (PreH1 : (1 <= n)) (PreH2 :
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_10 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : ((total % ( 3 ) ) = 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Z) (values)) = n)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (total = (PrefixSum (values) (i)))) (PreH10 : (((-10000) * i ) <= total)) (PreH11 : (total <= (10000 * i ))),
   ((( &( "ways" ) )) # Int64  |->_)
   **  ((( &( "first" ) )) # Int64  |-> 0)
@@ -111,7 +149,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : ((total % (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : ((total % ( 3 ) ) = 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Z) (values)) = n)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (total = (PrefixSum (values) (i)))) (PreH10 : (((-10000) * i ) <= total)) (PreH11 : (total <= (10000 * i ))),
   ((( &( "first" ) )) # Int64  |->_)
   **  ((( &( "run" ) )) # Int64  |-> 0)
@@ -125,7 +163,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : ((total % (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_12 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : ((total % ( 3 ) ) = 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Z) (values)) = n)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (total = (PrefixSum (values) (i)))) (PreH10 : (((-10000) * i ) <= total)) (PreH11 : (total <= (10000 * i ))),
   ((( &( "run" ) )) # Int64  |->_)
   **  ((( &( "third" ) )) # Int64  |-> (total ÷ 3 ))
@@ -138,7 +176,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : ((total % (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : ((total % ( 3 ) ) = 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Z) (values)) = n)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (total = (PrefixSum (values) (i)))) (PreH10 : (((-10000) * i ) <= total)) (PreH11 : (total <= (10000 * i ))),
   ((( &( "third" ) )) # Int64  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -150,7 +188,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : ((total % (
   &&  “ (3 <> 0) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_14 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : ((total % ( 3 ) ) = 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Z) (values)) = n)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (total = (PrefixSum (values) (i)))) (PreH10 : (((-10000) * i ) <= total)) (PreH11 : (total <= (10000 * i ))),
   ((( &( "third" ) )) # Int64  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -162,7 +200,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : ((total % (
   &&  “ ((INT_MIN) <= 3) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_15 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : ((total % ( 3 ) ) = 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Z) (values)) = n)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (total = (PrefixSum (values) (i)))) (PreH10 : (((-10000) * i ) <= total)) (PreH11 : (total <= (10000 * i ))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "ways" ) )) # Int64  |-> 0)
@@ -178,7 +216,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z)  (PreH1 : ((total % (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_16 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (values)) = n)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH5 : (total = (PrefixSum (values) (n)))) (PreH6 : (total = (3 * third ))) (PreH7 : (((-10000) * n ) <= total)) (PreH8 : (total <= (10000 * n ))) (PreH9 : (0 <= i)) (PreH10 : (i <= (n - 1 ))) (PreH11 : (run = (PrefixSum (values) (i)))) (PreH12 : (first = (FirstCutCount (values) (third) (i)))) (PreH13 : (ways = (ValidPairCount (values) (third) (i)))) (PreH14 : (((-10000) * i ) <= run)) (PreH15 : (run <= (10000 * i ))) (PreH16 : (0 <= first)) (PreH17 : (first <= i)) (PreH18 : (0 <= ways)) (PreH19 : (ways <= (100000 * i ))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -194,7 +232,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_17 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (values)) = n)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH5 : (total = (PrefixSum (values) (n)))) (PreH6 : (total = (3 * third ))) (PreH7 : (((-10000) * n ) <= total)) (PreH8 : (total <= (10000 * n ))) (PreH9 : (0 <= i)) (PreH10 : (i <= (n - 1 ))) (PreH11 : (run = (PrefixSum (values) (i)))) (PreH12 : (first = (FirstCutCount (values) (third) (i)))) (PreH13 : (ways = (ValidPairCount (values) (third) (i)))) (PreH14 : (((-10000) * i ) <= run)) (PreH15 : (run <= (10000 * i ))) (PreH16 : (0 <= first)) (PreH17 : (first <= i)) (PreH18 : (0 <= ways)) (PreH19 : (ways <= (100000 * i ))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -210,7 +248,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_18 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (values)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH6 : (total = (PrefixSum (values) (n)))) (PreH7 : (total = (3 * third ))) (PreH8 : (((-10000) * n ) <= total)) (PreH9 : (total <= (10000 * n ))) (PreH10 : (0 <= i)) (PreH11 : (i <= (n - 1 ))) (PreH12 : (run = (PrefixSum (values) (i)))) (PreH13 : (first = (FirstCutCount (values) (third) (i)))) (PreH14 : (ways = (ValidPairCount (values) (third) (i)))) (PreH15 : (((-10000) * i ) <= run)) (PreH16 : (run <= (10000 * i ))) (PreH17 : (0 <= first)) (PreH18 : (first <= i)) (PreH19 : (0 <= ways)) (PreH20 : (ways <= (100000 * i ))),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -226,7 +264,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
   &&  “ ((INT64_MIN) <= (run + (Znth i values 0) )) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_19 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (values)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH6 : (total = (PrefixSum (values) (n)))) (PreH7 : (total = (3 * third ))) (PreH8 : (((-10000) * n ) <= total)) (PreH9 : (total <= (10000 * n ))) (PreH10 : (0 <= i)) (PreH11 : (i <= (n - 1 ))) (PreH12 : (run = (PrefixSum (values) (i)))) (PreH13 : (first = (FirstCutCount (values) (third) (i)))) (PreH14 : (ways = (ValidPairCount (values) (third) (i)))) (PreH15 : (((-10000) * i ) <= run)) (PreH16 : (run <= (10000 * i ))) (PreH17 : (0 <= first)) (PreH18 : (first <= i)) (PreH19 : (0 <= ways)) (PreH20 : (ways <= (100000 * i ))),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -242,7 +280,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_20 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : (i >= 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Z) (values)) = n)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH7 : (total = (PrefixSum (values) (n)))) (PreH8 : (total = (3 * third ))) (PreH9 : (((-10000) * n ) <= total)) (PreH10 : (total <= (10000 * n ))) (PreH11 : (0 <= i)) (PreH12 : (i <= (n - 1 ))) (PreH13 : (run = (PrefixSum (values) (i)))) (PreH14 : (first = (FirstCutCount (values) (third) (i)))) (PreH15 : (ways = (ValidPairCount (values) (third) (i)))) (PreH16 : (((-10000) * i ) <= run)) (PreH17 : (run <= (10000 * i ))) (PreH18 : (0 <= first)) (PreH19 : (first <= i)) (PreH20 : (0 <= ways)) (PreH21 : (ways <= (100000 * i ))),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -258,7 +296,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
   &&  “ ((INT64_MIN) <= (2 * third )) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_21 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : (i >= 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Z) (values)) = n)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH7 : (total = (PrefixSum (values) (n)))) (PreH8 : (total = (3 * third ))) (PreH9 : (((-10000) * n ) <= total)) (PreH10 : (total <= (10000 * n ))) (PreH11 : (0 <= i)) (PreH12 : (i <= (n - 1 ))) (PreH13 : (run = (PrefixSum (values) (i)))) (PreH14 : (first = (FirstCutCount (values) (third) (i)))) (PreH15 : (ways = (ValidPairCount (values) (third) (i)))) (PreH16 : (((-10000) * i ) <= run)) (PreH17 : (run <= (10000 * i ))) (PreH18 : (0 <= first)) (PreH19 : (first <= i)) (PreH20 : (0 <= ways)) (PreH21 : (ways <= (100000 * i ))),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -274,7 +312,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_22 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) = (2 * third ))) (PreH2 : (i >= 1)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (values)) = n)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH8 : (total = (PrefixSum (values) (n)))) (PreH9 : (total = (3 * third ))) (PreH10 : (((-10000) * n ) <= total)) (PreH11 : (total <= (10000 * n ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (run = (PrefixSum (values) (i)))) (PreH15 : (first = (FirstCutCount (values) (third) (i)))) (PreH16 : (ways = (ValidPairCount (values) (third) (i)))) (PreH17 : (((-10000) * i ) <= run)) (PreH18 : (run <= (10000 * i ))) (PreH19 : (0 <= first)) (PreH20 : (first <= i)) (PreH21 : (0 <= ways)) (PreH22 : (ways <= (100000 * i ))),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -290,7 +328,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
   &&  “ ((INT64_MIN) <= (ways + first )) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_23 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) = third)) (PreH2 : ((run + (Znth i values 0) ) = (2 * third ))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (values)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third ))) (PreH11 : (((-10000) * n ) <= total)) (PreH12 : (total <= (10000 * n ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n - 1 ))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i ) <= run)) (PreH19 : (run <= (10000 * i ))) (PreH20 : (0 <= first)) (PreH21 : (first <= i)) (PreH22 : (0 <= ways)) (PreH23 : (ways <= (100000 * i ))),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -306,7 +344,23 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
   &&  “ ((INT64_MIN) <= (first + 1 )) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_24 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) = third)) (PreH2 : ((run + (Znth i values 0) ) = (2 * third ))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (values)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third ))) (PreH11 : (((-10000) * n ) <= total)) (PreH12 : (total <= (10000 * n ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n - 1 ))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i ) <= run)) (PreH19 : (run <= (10000 * i ))) (PreH20 : (0 <= first)) (PreH21 : (first <= i)) (PreH22 : (0 <= ways)) (PreH23 : (ways <= (100000 * i ))),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  ((( &( "third" ) )) # Int64  |-> third)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "run" ) )) # Int64  |-> (run + (Znth i values 0) ))
+  **  ((( &( "first" ) )) # Int64  |-> first)
+  **  ((( &( "ways" ) )) # Int64  |-> (ways + first ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_25 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) = third)) (PreH2 : (i < 1)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (values)) = n)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH8 : (total = (PrefixSum (values) (n)))) (PreH9 : (total = (3 * third ))) (PreH10 : (((-10000) * n ) <= total)) (PreH11 : (total <= (10000 * n ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (run = (PrefixSum (values) (i)))) (PreH15 : (first = (FirstCutCount (values) (third) (i)))) (PreH16 : (ways = (ValidPairCount (values) (third) (i)))) (PreH17 : (((-10000) * i ) <= run)) (PreH18 : (run <= (10000 * i ))) (PreH19 : (0 <= first)) (PreH20 : (first <= i)) (PreH21 : (0 <= ways)) (PreH22 : (ways <= (100000 * i ))),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -320,38 +374,6 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
 |--
   “ ((first + 1 ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (first + 1 )) ”
-.
-
-Definition solver_safety_wit_24 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) = third)) (PreH2 : ((run + (Znth i values 0) ) <> (2 * third ))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (values)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third ))) (PreH11 : (((-10000) * n ) <= total)) (PreH12 : (total <= (10000 * n ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n - 1 ))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i ) <= run)) (PreH19 : (run <= (10000 * i ))) (PreH20 : (0 <= first)) (PreH21 : (first <= i)) (PreH22 : (0 <= ways)) (PreH23 : (ways <= (100000 * i ))),
-  (Int64Array.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "total" ) )) # Int64  |-> total)
-  **  ((( &( "third" ) )) # Int64  |-> third)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "run" ) )) # Int64  |-> (run + (Znth i values 0) ))
-  **  ((( &( "first" ) )) # Int64  |-> first)
-  **  ((( &( "ways" ) )) # Int64  |-> ways)
-|--
-  “ ((first + 1 ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (first + 1 )) ”
-.
-
-Definition solver_safety_wit_25 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) = third)) (PreH2 : ((run + (Znth i values 0) ) = (2 * third ))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (values)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third ))) (PreH11 : (((-10000) * n ) <= total)) (PreH12 : (total <= (10000 * n ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n - 1 ))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i ) <= run)) (PreH19 : (run <= (10000 * i ))) (PreH20 : (0 <= first)) (PreH21 : (first <= i)) (PreH22 : (0 <= ways)) (PreH23 : (ways <= (100000 * i ))),
-  (Int64Array.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "total" ) )) # Int64  |-> total)
-  **  ((( &( "third" ) )) # Int64  |-> third)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "run" ) )) # Int64  |-> (run + (Znth i values 0) ))
-  **  ((( &( "first" ) )) # Int64  |-> (first + 1 ))
-  **  ((( &( "ways" ) )) # Int64  |-> (ways + first ))
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_26 :=
@@ -363,6 +385,86 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
   **  ((( &( "third" ) )) # Int64  |-> third)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "run" ) )) # Int64  |-> (run + (Znth i values 0) ))
+  **  ((( &( "first" ) )) # Int64  |-> first)
+  **  ((( &( "ways" ) )) # Int64  |-> ways)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_27 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) = third)) (PreH2 : ((run + (Znth i values 0) ) <> (2 * third ))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (values)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third ))) (PreH11 : (((-10000) * n ) <= total)) (PreH12 : (total <= (10000 * n ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n - 1 ))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i ) <= run)) (PreH19 : (run <= (10000 * i ))) (PreH20 : (0 <= first)) (PreH21 : (first <= i)) (PreH22 : (0 <= ways)) (PreH23 : (ways <= (100000 * i ))),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  ((( &( "third" ) )) # Int64  |-> third)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "run" ) )) # Int64  |-> (run + (Znth i values 0) ))
+  **  ((( &( "first" ) )) # Int64  |-> first)
+  **  ((( &( "ways" ) )) # Int64  |-> ways)
+|--
+  “ ((first + 1 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (first + 1 )) ”
+.
+
+Definition solver_safety_wit_28 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) = third)) (PreH2 : ((run + (Znth i values 0) ) <> (2 * third ))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (values)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third ))) (PreH11 : (((-10000) * n ) <= total)) (PreH12 : (total <= (10000 * n ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n - 1 ))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i ) <= run)) (PreH19 : (run <= (10000 * i ))) (PreH20 : (0 <= first)) (PreH21 : (first <= i)) (PreH22 : (0 <= ways)) (PreH23 : (ways <= (100000 * i ))),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  ((( &( "third" ) )) # Int64  |-> third)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "run" ) )) # Int64  |-> (run + (Znth i values 0) ))
+  **  ((( &( "first" ) )) # Int64  |-> first)
+  **  ((( &( "ways" ) )) # Int64  |-> ways)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_29 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) = third)) (PreH2 : ((run + (Znth i values 0) ) = (2 * third ))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (values)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third ))) (PreH11 : (((-10000) * n ) <= total)) (PreH12 : (total <= (10000 * n ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n - 1 ))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i ) <= run)) (PreH19 : (run <= (10000 * i ))) (PreH20 : (0 <= first)) (PreH21 : (first <= i)) (PreH22 : (0 <= ways)) (PreH23 : (ways <= (100000 * i ))),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  ((( &( "third" ) )) # Int64  |-> third)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "run" ) )) # Int64  |-> (run + (Znth i values 0) ))
+  **  ((( &( "first" ) )) # Int64  |-> (first + 1 ))
+  **  ((( &( "ways" ) )) # Int64  |-> (ways + first ))
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_30 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) = third)) (PreH2 : ((run + (Znth i values 0) ) = (2 * third ))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (values)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third ))) (PreH11 : (((-10000) * n ) <= total)) (PreH12 : (total <= (10000 * n ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n - 1 ))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i ) <= run)) (PreH19 : (run <= (10000 * i ))) (PreH20 : (0 <= first)) (PreH21 : (first <= i)) (PreH22 : (0 <= ways)) (PreH23 : (ways <= (100000 * i ))),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  ((( &( "third" ) )) # Int64  |-> third)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "run" ) )) # Int64  |-> (run + (Znth i values 0) ))
+  **  ((( &( "first" ) )) # Int64  |-> (first + 1 ))
+  **  ((( &( "ways" ) )) # Int64  |-> (ways + first ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_31 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) = third)) (PreH2 : (i < 1)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (values)) = n)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH8 : (total = (PrefixSum (values) (n)))) (PreH9 : (total = (3 * third ))) (PreH10 : (((-10000) * n ) <= total)) (PreH11 : (total <= (10000 * n ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (run = (PrefixSum (values) (i)))) (PreH15 : (first = (FirstCutCount (values) (third) (i)))) (PreH16 : (ways = (ValidPairCount (values) (third) (i)))) (PreH17 : (((-10000) * i ) <= run)) (PreH18 : (run <= (10000 * i ))) (PreH19 : (0 <= first)) (PreH20 : (first <= i)) (PreH21 : (0 <= ways)) (PreH22 : (ways <= (100000 * i ))),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  ((( &( "third" ) )) # Int64  |-> third)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "run" ) )) # Int64  |-> (run + (Znth i values 0) ))
   **  ((( &( "first" ) )) # Int64  |-> (first + 1 ))
   **  ((( &( "ways" ) )) # Int64  |-> ways)
 |--
@@ -370,7 +472,23 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_32 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) = third)) (PreH2 : (i < 1)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (values)) = n)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH8 : (total = (PrefixSum (values) (n)))) (PreH9 : (total = (3 * third ))) (PreH10 : (((-10000) * n ) <= total)) (PreH11 : (total <= (10000 * n ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (run = (PrefixSum (values) (i)))) (PreH15 : (first = (FirstCutCount (values) (third) (i)))) (PreH16 : (ways = (ValidPairCount (values) (third) (i)))) (PreH17 : (((-10000) * i ) <= run)) (PreH18 : (run <= (10000 * i ))) (PreH19 : (0 <= first)) (PreH20 : (first <= i)) (PreH21 : (0 <= ways)) (PreH22 : (ways <= (100000 * i ))),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  ((( &( "third" ) )) # Int64  |-> third)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "run" ) )) # Int64  |-> (run + (Znth i values 0) ))
+  **  ((( &( "first" ) )) # Int64  |-> (first + 1 ))
+  **  ((( &( "ways" ) )) # Int64  |-> ways)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_33 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) = third)) (PreH2 : ((run + (Znth i values 0) ) <> (2 * third ))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (values)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third ))) (PreH11 : (((-10000) * n ) <= total)) (PreH12 : (total <= (10000 * n ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n - 1 ))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i ) <= run)) (PreH19 : (run <= (10000 * i ))) (PreH20 : (0 <= first)) (PreH21 : (first <= i)) (PreH22 : (0 <= ways)) (PreH23 : (ways <= (100000 * i ))),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -386,7 +504,23 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_34 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) = third)) (PreH2 : ((run + (Znth i values 0) ) <> (2 * third ))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (values)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third ))) (PreH11 : (((-10000) * n ) <= total)) (PreH12 : (total <= (10000 * n ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n - 1 ))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i ) <= run)) (PreH19 : (run <= (10000 * i ))) (PreH20 : (0 <= first)) (PreH21 : (first <= i)) (PreH22 : (0 <= ways)) (PreH23 : (ways <= (100000 * i ))),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  ((( &( "third" ) )) # Int64  |-> third)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "run" ) )) # Int64  |-> (run + (Znth i values 0) ))
+  **  ((( &( "first" ) )) # Int64  |-> (first + 1 ))
+  **  ((( &( "ways" ) )) # Int64  |-> ways)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_35 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) <> third)) (PreH2 : ((run + (Znth i values 0) ) = (2 * third ))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (values)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third ))) (PreH11 : (((-10000) * n ) <= total)) (PreH12 : (total <= (10000 * n ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n - 1 ))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i ) <= run)) (PreH19 : (run <= (10000 * i ))) (PreH20 : (0 <= first)) (PreH21 : (first <= i)) (PreH22 : (0 <= ways)) (PreH23 : (ways <= (100000 * i ))),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -402,7 +536,23 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_36 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) <> third)) (PreH2 : ((run + (Znth i values 0) ) = (2 * third ))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (values)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third ))) (PreH11 : (((-10000) * n ) <= total)) (PreH12 : (total <= (10000 * n ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n - 1 ))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i ) <= run)) (PreH19 : (run <= (10000 * i ))) (PreH20 : (0 <= first)) (PreH21 : (first <= i)) (PreH22 : (0 <= ways)) (PreH23 : (ways <= (100000 * i ))),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  ((( &( "third" ) )) # Int64  |-> third)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "run" ) )) # Int64  |-> (run + (Znth i values 0) ))
+  **  ((( &( "first" ) )) # Int64  |-> first)
+  **  ((( &( "ways" ) )) # Int64  |-> (ways + first ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_37 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) <> third)) (PreH2 : (i < 1)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (values)) = n)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH8 : (total = (PrefixSum (values) (n)))) (PreH9 : (total = (3 * third ))) (PreH10 : (((-10000) * n ) <= total)) (PreH11 : (total <= (10000 * n ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (run = (PrefixSum (values) (i)))) (PreH15 : (first = (FirstCutCount (values) (third) (i)))) (PreH16 : (ways = (ValidPairCount (values) (third) (i)))) (PreH17 : (((-10000) * i ) <= run)) (PreH18 : (run <= (10000 * i ))) (PreH19 : (0 <= first)) (PreH20 : (first <= i)) (PreH21 : (0 <= ways)) (PreH22 : (ways <= (100000 * i ))),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -418,7 +568,23 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_38 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) <> third)) (PreH2 : (i < 1)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (values)) = n)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH8 : (total = (PrefixSum (values) (n)))) (PreH9 : (total = (3 * third ))) (PreH10 : (((-10000) * n ) <= total)) (PreH11 : (total <= (10000 * n ))) (PreH12 : (0 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (run = (PrefixSum (values) (i)))) (PreH15 : (first = (FirstCutCount (values) (third) (i)))) (PreH16 : (ways = (ValidPairCount (values) (third) (i)))) (PreH17 : (((-10000) * i ) <= run)) (PreH18 : (run <= (10000 * i ))) (PreH19 : (0 <= first)) (PreH20 : (first <= i)) (PreH21 : (0 <= ways)) (PreH22 : (ways <= (100000 * i ))),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  ((( &( "third" ) )) # Int64  |-> third)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "run" ) )) # Int64  |-> (run + (Znth i values 0) ))
+  **  ((( &( "first" ) )) # Int64  |-> first)
+  **  ((( &( "ways" ) )) # Int64  |-> ways)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_39 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) <> third)) (PreH2 : ((run + (Znth i values 0) ) <> (2 * third ))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (values)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third ))) (PreH11 : (((-10000) * n ) <= total)) (PreH12 : (total <= (10000 * n ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n - 1 ))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i ) <= run)) (PreH19 : (run <= (10000 * i ))) (PreH20 : (0 <= first)) (PreH21 : (first <= i)) (PreH22 : (0 <= ways)) (PreH23 : (ways <= (100000 * i ))),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -432,6 +598,22 @@ forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_40 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (total: Z) (third: Z) (i: Z) (run: Z) (first: Z) (ways: Z)  (PreH1 : ((run + (Znth i values 0) ) <> third)) (PreH2 : ((run + (Znth i values 0) ) <> (2 * third ))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (values)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((-10000) <= (Znth k values 0)) /\ ((Znth k values 0) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third ))) (PreH11 : (((-10000) * n ) <= total)) (PreH12 : (total <= (10000 * n ))) (PreH13 : (0 <= i)) (PreH14 : (i <= (n - 1 ))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i ) <= run)) (PreH19 : (run <= (10000 * i ))) (PreH20 : (0 <= first)) (PreH21 : (first <= i)) (PreH22 : (0 <= ways)) (PreH23 : (ways <= (100000 * i ))),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  ((( &( "third" ) )) # Int64  |-> third)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "run" ) )) # Int64  |-> (run + (Znth i values 0) ))
+  **  ((( &( "first" ) )) # Int64  |-> first)
+  **  ((( &( "ways" ) )) # Int64  |-> ways)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -1055,6 +1237,16 @@ Axiom proof_of_solver_safety_wit_27 : solver_safety_wit_27.
 Axiom proof_of_solver_safety_wit_28 : solver_safety_wit_28.
 Axiom proof_of_solver_safety_wit_29 : solver_safety_wit_29.
 Axiom proof_of_solver_safety_wit_30 : solver_safety_wit_30.
+Axiom proof_of_solver_safety_wit_31 : solver_safety_wit_31.
+Axiom proof_of_solver_safety_wit_32 : solver_safety_wit_32.
+Axiom proof_of_solver_safety_wit_33 : solver_safety_wit_33.
+Axiom proof_of_solver_safety_wit_34 : solver_safety_wit_34.
+Axiom proof_of_solver_safety_wit_35 : solver_safety_wit_35.
+Axiom proof_of_solver_safety_wit_36 : solver_safety_wit_36.
+Axiom proof_of_solver_safety_wit_37 : solver_safety_wit_37.
+Axiom proof_of_solver_safety_wit_38 : solver_safety_wit_38.
+Axiom proof_of_solver_safety_wit_39 : solver_safety_wit_39.
+Axiom proof_of_solver_safety_wit_40 : solver_safety_wit_40.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

@@ -177,8 +177,7 @@ forall (PreH1 : (i = n)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Int) (sourc
 )
 
 theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_goal.solver_entail_wit_3 := by
-  change canonical_solver_entail_wit_3
-  unfold canonical_solver_entail_wit_3
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_goal.solver_entail_wit_3
   right
   pre_process
   have hvs := bits_valid source PreH8

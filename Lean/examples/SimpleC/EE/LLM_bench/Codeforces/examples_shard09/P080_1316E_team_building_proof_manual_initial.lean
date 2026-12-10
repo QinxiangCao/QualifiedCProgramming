@@ -100,11 +100,11 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   “ (((@Zlength Int) (audience_sorted_2)) = n) ” &&
   “ (((@Zlength Int) (order_sorted_2)) = n) ” &&
   “ (((@Zlength Int) ((List.flatten (skill)))) = (n * p)) ” &&
-  “ ((signed_last_nbits ((Z.shiftl 1 p)) (32)) = (Z.shiftl 1 p)) ” &&
-  “ (2 <= (signed_last_nbits ((Z.shiftl 1 p)) (32))) ” &&
-  “ ((signed_last_nbits ((Z.shiftl 1 p)) (32)) <= 128) ” &&
+  “ ((Z.shiftl 1 p) = (Z.shiftl 1 p)) ” &&
+  “ (2 <= (Z.shiftl 1 p)) ” &&
+  “ ((Z.shiftl 1 p) <= 128) ” &&
   “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= (signed_last_nbits ((Z.shiftl 1 p)) (32))) ” &&
+  “ ((0 : Int) <= (Z.shiftl 1 p)) ” &&
   “ (((@Zlength Int) (dp_values)) = 128) ” &&
   “ (Pre k aud skill) ” &&
   “ (SortedPeopleState aud order_values audience_sorted_2 order_sorted_2) ” &&
@@ -119,7 +119,6 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   ** (naive_C_Rules.Int64Array.full dp 128 dp_values)
   ** (naive_C_Rules.Int64Array.full_shape ndp 128)
   have hb:=full_bounds ⟨PreH3,PreH4⟩
-  rw [signed_small _ ⟨by omega,hb.2⟩]
   sep_apply (shape_values dp 128)
   Intros values
   pureIntros

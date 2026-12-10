@@ -3,6 +3,31 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.linear_modular_inverse.linear_modular_inverse_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module linear_modular_inverse.
+Definition default : naive_C_Rules.Spec ([i32;  * i32], void)%ctype :=
+  fun F =>
+HoareFun ([i32;  * i32], void)%ctype
+  (fun '((_ as p), (_ as inverse)) =>
+  (“ (PrimeForLinearInverse p ) ”
+  &&  “ (2 <= p) ”
+  &&  “ (p <= 46340) ”
+  &&  (IntArray.undef_seg inverse 1 p )))
+  (fun '((_ as p), (_ as inverse)) (_ : unit) =>
+  (EX (values: (@list Z)) ,
+  “ (ModularInversePrefix p p values ) ”
+  &&  (IntArray.seg inverse 1 p values )))
+  F.
+End linear_modular_inverse.
+End Specs.
+
+Module FnPtrSpec.
+Module linear_modular_inverse.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "linear_modular_inverse" ) ) Specs.linear_modular_inverse.default.
+End linear_modular_inverse.
+End FnPtrSpec.
+
 (*----- Function linear_modular_inverse -----*)
 
 Definition linear_modular_inverse_safety_wit_1 :=
@@ -116,6 +141,18 @@ forall (p: Z) (inverse: Z) (values: (@list Z)) (i: Z) (quotient: Z) (remainder: 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition linear_modular_inverse_safety_wit_10 :=
+forall (p: Z) (inverse: Z) (values: (@list Z)) (i: Z) (quotient: Z) (remainder: Z)  (PreH1 : (PrimeForLinearInverse p )) (PreH2 : (2 <= p)) (PreH3 : (p <= 46340)) (PreH4 : (2 <= i)) (PreH5 : (i < p)) (PreH6 : (quotient = (p ÷ i ))) (PreH7 : (remainder = (p % ( i ) ))) (PreH8 : (1 <= remainder)) (PreH9 : (remainder < i)) (PreH10 : (0 < (p - quotient ))) (PreH11 : ((p - quotient ) < p)) (PreH12 : (0 < (Znth (remainder - 1 ) values 0))) (PreH13 : ((Znth (remainder - 1 ) values 0) < p)) (PreH14 : (((@Zlength Z) (values)) = (i - 1 ))) (PreH15 : (ModularInversePrefix p i values )),
+  (IntArray.seg inverse 1 (i + 1 ) ((@app Z) (values) (((@cons Z) ((((p - quotient ) * (Znth (remainder - 1 ) values 0) ) % ( p ) )) ((@nil Z))))) )
+  **  (IntArray.undef_seg inverse (i + 1 ) p )
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "inverse" ) )) # Ptr  |-> inverse)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition linear_modular_inverse_entail_wit_1 :=
@@ -346,6 +383,7 @@ Axiom proof_of_linear_modular_inverse_safety_wit_6 : linear_modular_inverse_safe
 Axiom proof_of_linear_modular_inverse_safety_wit_7 : linear_modular_inverse_safety_wit_7.
 Axiom proof_of_linear_modular_inverse_safety_wit_8 : linear_modular_inverse_safety_wit_8.
 Axiom proof_of_linear_modular_inverse_safety_wit_9 : linear_modular_inverse_safety_wit_9.
+Axiom proof_of_linear_modular_inverse_safety_wit_10 : linear_modular_inverse_safety_wit_10.
 Axiom proof_of_linear_modular_inverse_entail_wit_1 : linear_modular_inverse_entail_wit_1.
 Axiom proof_of_linear_modular_inverse_entail_wit_2 : linear_modular_inverse_entail_wit_2.
 Axiom proof_of_linear_modular_inverse_entail_wit_3 : linear_modular_inverse_entail_wit_3.

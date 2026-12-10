@@ -79,6 +79,18 @@ theorem proof_of_solve_safety_wit_20 : SimpleC.EE.LLM_bench.Algorithms.catalan_n
 theorem proof_of_solve_safety_wit_21 : SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_goal.solve_safety_wit_21 := by
   sorry
 
+theorem proof_of_solve_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_goal.solve_safety_wit_22 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_23 : SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_goal.solve_safety_wit_23 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_24 : SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_goal.solve_safety_wit_24 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_goal.solve_safety_wit_25 := by
+  sorry
+
 theorem proof_of_solve_return_wit_1 : SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_goal.solve_return_wit_1 := by
   sorry
 

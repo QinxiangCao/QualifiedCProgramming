@@ -13,6 +13,388 @@ From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_proof.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_goal.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_proof.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i8; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (_ : Inhabited ((Z * Z) * Z)),
+ALL (_ : Inhabited (Z * Z)),
+ALL (text: (@list Z)),
+ALL (qs: (@list ((Z * Z) * Z))),
+ALL (ql_data: (@list Z)),
+ALL (qr_data: (@list Z)),
+ALL (qk_data: (@list Z)),
+HoareFun ([ * i8; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as s), ((_ as w), ((_ as m), ((_ as ql), ((_ as qr), ((_ as qk), ((_ as out1), (_ as out2)))))))) =>
+  (“ (2 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ (1 <= w) ”
+  &&  “ (w < ((@Zlength Z) (text))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> ((48 <= (Znth i text 0)) /\ ((Znth i text 0) <= 57))) ”
+  &&  “ (m = ((@Zlength ((Z * Z) * Z)) (qs))) ”
+  &&  “ (((@Zlength Z) (ql_data)) = m) ”
+  &&  “ (((@Zlength Z) (qr_data)) = m) ”
+  &&  “ (((@Zlength Z) (qk_data)) = m) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < m)) -> (((((((((Znth i ql_data 0) = (ztriple_1 ((Znth i qs inhabitant)))) /\ ((Znth i qr_data 0) = (ztriple_2 ((Znth i qs inhabitant))))) /\ ((Znth i qk_data 0) = (ztriple_3 ((Znth i qs inhabitant))))) /\ (1 <= (Znth i ql_data 0))) /\ ((Znth i ql_data 0) <= (Znth i qr_data 0))) /\ ((Znth i qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth i qk_data 0))) /\ ((Znth i qk_data 0) < 9))) ”
+  &&  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )))
+  (fun '((_ as s), ((_ as w), ((_ as m), ((_ as ql), ((_ as qr), ((_ as qk), ((_ as out1), (_ as out2)))))))) (_ : unit) =>
+  (EX (out: (@list (Z * Z)))  (out1_data: (@list Z))  (out2_data: (@list Z)) ,
+  “ (Spec w text qs out ) ”
+  &&  “ (((@Zlength (Z * Z)) (out)) = m) ”
+  &&  “ (((@Zlength Z) (out1_data)) = m) ”
+  &&  “ (((@Zlength Z) (out2_data)) = m) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < m)) -> (((Znth i out1_data 0) = ((@fst Z Z) ((Znth i out inhabitant)))) /\ ((Znth i out2_data 0) = ((@snd Z Z) ((Znth i out inhabitant)))))) ”
+  &&  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.full out1 m out1_data )
+  **  (IntArray.full out2 m out2_data )))
+  F.
+End solver.
+Module free.
+Definition default : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (EX (values: (@list Z))  (cap: Z) ,
+  (IntArray.full ptr cap values )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+End free.
+Module calloc.
+Definition default : naive_C_Rules.Spec ([u32; u32],  * void)%ctype :=
+  fun F =>
+HoareFun ([u32; u32],  * void)%ctype
+  (fun '((_ as nmemb), (_ as size)) =>
+  (“ (0 <= nmemb) ”
+  &&  “ (size = sizeof(INT)) ”
+  &&  emp))
+  (fun '((_ as nmemb), (_ as size)) retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.full retval nmemb ((@repeat_Z Z) (0) (nmemb)) )))
+  F.
+End calloc.
+Module strncat.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (dst_str: (@list Z)),
+ALL (src_str: (@list Z)),
+HoareFun ([ * i8;  * i8; i32],  * i8)%ctype
+  (fun '((_ as dest), ((_ as src), (_ as n))) =>
+  (“ (valid_string dst_str ) ”
+  &&  “ (valid_string src_str ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ ((((string_length (dst_str)) + n ) + 1 ) < INT_MAX) ”
+  &&  (store_string dest dst_str )
+  **  (CharArray.undef_seg dest ((string_length (dst_str)) + 1 ) (((string_length (dst_str)) + n ) + 1 ) )
+  **  (store_string src src_str )))
+  (fun '((_ as dest), ((_ as src), (_ as n))) retval =>
+  (EX (out: (@list Z)) ,
+  “ (strncat_result dst_str src_str n out ) ”
+  &&  “ (retval = dest) ”
+  &&  (store_string dest out )
+  **  (CharArray.undef_seg dest ((string_length (out)) + 1 ) (((string_length (dst_str)) + n ) + 1 ) )
+  **  (store_string src src_str )))
+  F.
+End strncat.
+Module strcat.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8],  * i8)%ctype :=
+  fun F =>
+ALL (dst_str: (@list Z)),
+ALL (src_str: (@list Z)),
+HoareFun ([ * i8;  * i8],  * i8)%ctype
+  (fun '((_ as dest), (_ as src)) =>
+  (“ (valid_string dst_str ) ”
+  &&  “ (valid_string src_str ) ”
+  &&  “ ((((string_length (dst_str)) + (string_length (src_str)) ) + 1 ) < INT_MAX) ”
+  &&  (store_string dest dst_str )
+  **  (CharArray.undef_seg dest ((string_length (dst_str)) + 1 ) (((string_length (dst_str)) + (string_length (src_str)) ) + 1 ) )
+  **  (store_string src src_str )))
+  (fun '((_ as dest), (_ as src)) retval =>
+  (“ (retval = dest) ”
+  &&  (store_string dest ((@app Z) (dst_str) (src_str)) )
+  **  (store_string src src_str )))
+  F.
+End strcat.
+Module strncpy.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (src_str: (@list Z)),
+HoareFun ([ * i8;  * i8; i32],  * i8)%ctype
+  (fun '((_ as dest), ((_ as src), (_ as n))) =>
+  (“ (valid_string src_str ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (CharArray.undef_full dest n )
+  **  (store_string src src_str )))
+  (fun '((_ as dest), ((_ as src), (_ as n))) retval =>
+  (EX (out: (@list Z)) ,
+  “ (strncpy_content src_str n out ) ”
+  &&  “ (retval = dest) ”
+  &&  (CharArray.full dest n out )
+  **  (store_string src src_str )))
+  F.
+End strncpy.
+Module strcpy.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8],  * i8)%ctype :=
+  fun F =>
+ALL (src_str: (@list Z)),
+HoareFun ([ * i8;  * i8],  * i8)%ctype
+  (fun '((_ as dest), (_ as src)) =>
+  (“ (valid_string src_str ) ”
+  &&  “ ((string_length (src_str)) < INT_MAX) ”
+  &&  (CharArray.undef_full dest ((string_length (src_str)) + 1 ) )
+  **  (store_string src src_str )))
+  (fun '((_ as dest), (_ as src)) retval =>
+  (“ (retval = dest) ”
+  &&  (store_string dest src_str )
+  **  (store_string src src_str )))
+  F.
+End strcpy.
+Module strncmp.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32], i32)%ctype :=
+  fun F =>
+ALL (str1: (@list Z)),
+ALL (str2: (@list Z)),
+HoareFun ([ * i8;  * i8; i32], i32)%ctype
+  (fun '((_ as s1), ((_ as s2), (_ as n))) =>
+  (“ (valid_string str1 ) ”
+  &&  “ (valid_string str2 ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ ((string_length (str1)) < INT_MAX) ”
+  &&  “ ((string_length (str2)) < INT_MAX) ”
+  &&  (store_string s1 str1 )
+  **  (store_string s2 str2 )))
+  (fun '((_ as s1), ((_ as s2), (_ as n))) retval =>
+  (“ (strncmp_result str1 str2 n retval ) ”
+  &&  (store_string s1 str1 )
+  **  (store_string s2 str2 )))
+  F.
+End strncmp.
+Module strcmp.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8], i32)%ctype :=
+  fun F =>
+ALL (str1: (@list Z)),
+ALL (str2: (@list Z)),
+HoareFun ([ * i8;  * i8], i32)%ctype
+  (fun '((_ as s1), (_ as s2)) =>
+  (“ (valid_string str1 ) ”
+  &&  “ (valid_string str2 ) ”
+  &&  “ ((string_length (str1)) < INT_MAX) ”
+  &&  “ ((string_length (str2)) < INT_MAX) ”
+  &&  (store_string s1 str1 )
+  **  (store_string s2 str2 )))
+  (fun '((_ as s1), (_ as s2)) retval =>
+  (“ (strcmp_result str1 str2 retval ) ”
+  &&  (store_string s1 str1 )
+  **  (store_string s2 str2 )))
+  F.
+End strcmp.
+Module strchr.
+Definition default : naive_C_Rules.Spec ([ * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (str: (@list Z)),
+HoareFun ([ * i8; i32],  * i8)%ctype
+  (fun '((_ as s), (_ as c)) =>
+  (“ (valid_string str ) ”
+  &&  “ (0 <= c) ”
+  &&  “ (c <= 127) ”
+  &&  “ ((string_length (str)) < INT_MAX) ”
+  &&  (store_string s str )))
+  (fun '((_ as s), (_ as c)) retval =>
+  (“ (strchr_result str c retval s ) ”
+  &&  (store_string s str )))
+  F.
+End strchr.
+Module memchr.
+Definition default : naive_C_Rules.Spec ([ * i8; i32; i32],  * i8)%ctype :=
+  fun F =>
+ALL (bytes: (@list Z)),
+HoareFun ([ * i8; i32; i32],  * i8)%ctype
+  (fun '((_ as s), ((_ as c), (_ as n))) =>
+  (“ (all_ascii bytes ) ”
+  &&  “ (((@Zlength Z) (bytes)) = n) ”
+  &&  “ (0 <= c) ”
+  &&  “ (c <= 127) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (CharArray.full s n bytes )))
+  (fun '((_ as s), ((_ as c), (_ as n))) retval =>
+  (“ (memchr_result bytes c n retval s ) ”
+  &&  (CharArray.full s n bytes )))
+  F.
+End memchr.
+Module memset.
+Definition default : naive_C_Rules.Spec ([ * i8; i32; i32],  * i8)%ctype :=
+  fun F =>
+HoareFun ([ * i8; i32; i32],  * i8)%ctype
+  (fun '((_ as s), ((_ as c), (_ as n))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (0 <= c) ”
+  &&  “ (c <= 127) ”
+  &&  (CharArray.undef_full s n )))
+  (fun '((_ as s), ((_ as c), (_ as n))) retval =>
+  (“ (retval = s) ”
+  &&  (CharArray.full s n ((@repeat_Z Z) (c) (n)) )))
+  F.
+End memset.
+Module memmove.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (bytes: (@list Z)),
+ALL (memory: (@list Z)),
+ALL (base: Z),
+ALL (source: Z),
+ALL (destination: Z),
+ALL (mode: Z),
+ALL (dest0: Z),
+ALL (src0: Z),
+ALL (n0: Z),
+HoareFun ([ * i8;  * i8; i32],  * i8)%ctype
+  (fun '((_ as dest), ((_ as src), (_ as n))) =>
+(orp
+  (“ (dest = dest0) ”
+  &&  “ (src = src0) ”
+  &&  “ (n = n0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (mode = 1) ”
+  &&  “ (all_ascii memory ) ”
+  &&  “ (0 <= source) ”
+  &&  “ (0 <= destination) ”
+  &&  “ ((source + n ) <= ((@Zlength Z) (memory))) ”
+  &&  “ ((destination + n ) <= ((@Zlength Z) (memory))) ”
+  &&  “ (src = (base + source )) ”
+  &&  “ (dest = (base + destination )) ”
+  &&  (CharArray.full base ((@Zlength Z) (memory)) memory ))
+  (“ (dest = dest0) ”
+  &&  “ (src = src0) ”
+  &&  “ (n = n0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (mode = 0) ”
+  &&  “ (all_ascii bytes ) ”
+  &&  “ (((@Zlength Z) (bytes)) = n) ”
+  &&  (CharArray.undef_full dest n )
+  **  (CharArray.full src n bytes ))))
+  (fun '((_ as dest), ((_ as src), (_ as n))) retval =>
+(orp
+  (“ (retval = dest0) ”
+  &&  “ (mode = 1) ”
+  &&  (CharArray.full base ((@Zlength Z) (memory)) (memmove_content (memory) (source) (destination) (n0)) ))
+  (“ (retval = dest0) ”
+  &&  “ (mode = 0) ”
+  &&  (CharArray.full dest0 n0 bytes )
+  **  (CharArray.full src0 n0 bytes ))))
+  F.
+End memmove.
+Module memcpy.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (bytes: (@list Z)),
+HoareFun ([ * i8;  * i8; i32],  * i8)%ctype
+  (fun '((_ as dest), ((_ as src), (_ as n))) =>
+  (“ (all_ascii bytes ) ”
+  &&  “ (((@Zlength Z) (bytes)) = n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (CharArray.undef_full dest n )
+  **  (CharArray.full src n bytes )))
+  (fun '((_ as dest), ((_ as src), (_ as n))) retval =>
+  (“ (retval = dest) ”
+  &&  (CharArray.full dest n bytes )
+  **  (CharArray.full src n bytes )))
+  F.
+End memcpy.
+Module strlen.
+Definition default : naive_C_Rules.Spec ([ * i8], i32)%ctype :=
+  fun F =>
+ALL (str: (@list Z)),
+HoareFun ([ * i8], i32)%ctype
+  (fun s =>
+  (“ (valid_string str ) ”
+  &&  “ ((string_length (str)) < INT_MAX) ”
+  &&  (store_string s str )))
+  (fun s retval =>
+  (“ (retval = (string_length (str))) ”
+  &&  (store_string s str )))
+  F.
+End strlen.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.default.
+End free.
+Module calloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "calloc" ) ) Specs.calloc.default.
+End calloc.
+Module strncat.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strncat" ) ) Specs.strncat.default.
+End strncat.
+Module strcat.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strcat" ) ) Specs.strcat.default.
+End strcat.
+Module strncpy.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strncpy" ) ) Specs.strncpy.default.
+End strncpy.
+Module strcpy.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strcpy" ) ) Specs.strcpy.default.
+End strcpy.
+Module strncmp.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strncmp" ) ) Specs.strncmp.default.
+End strncmp.
+Module strcmp.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strcmp" ) ) Specs.strcmp.default.
+End strcmp.
+Module strchr.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strchr" ) ) Specs.strchr.default.
+End strchr.
+Module memchr.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memchr" ) ) Specs.memchr.default.
+End memchr.
+Module memset.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memset" ) ) Specs.memset.default.
+End memset.
+Module memmove.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memmove" ) ) Specs.memmove.default.
+End memmove.
+Module memcpy.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memcpy" ) ) Specs.memcpy.default.
+End memcpy.
+Module strlen.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strlen" ) ) Specs.strlen.default.
+End strlen.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -90,6 +472,31 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
 
 Definition solver_safety_wit_4 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
+  (IntArray.full pre (n + 1 ) ((@replace_Znth Z) ((i + 1 )) ((((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) - 48 )) (prefix_values)) )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_5 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "w" ) )) # Int  |-> w)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -113,7 +520,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_5 :=
+Definition solver_safety_wit_6 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "w" ) )) # Int  |-> w)
@@ -138,104 +545,6 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_6 :=
-(
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
-  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (IntArray.full pre (n + 1 ) prefix_values )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql)
-  **  ((( &( "qr" ) )) # Ptr  |-> qr)
-  **  ((( &( "qk" ) )) # Ptr  |-> qk)
-  **  ((( &( "out1" ) )) # Ptr  |-> out1)
-  **  ((( &( "out2" ) )) # Ptr  |-> out2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full ql m ql_data )
-  **  (IntArray.full qr m qr_data )
-  **  (IntArray.full qk m qk_data )
-  **  (IntArray.undef_full out1 m )
-  **  (IntArray.undef_full out2 m )
-|--
-  “ ((((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) - 48 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) - 48 )) ”
-) \/
-(
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
-  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (IntArray.full pre (n + 1 ) prefix_values )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql)
-  **  ((( &( "qr" ) )) # Ptr  |-> qr)
-  **  ((( &( "qk" ) )) # Ptr  |-> qk)
-  **  ((( &( "out1" ) )) # Ptr  |-> out1)
-  **  ((( &( "out2" ) )) # Ptr  |-> out2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full ql m ql_data )
-  **  (IntArray.full qr m qr_data )
-  **  (IntArray.full qk m qk_data )
-  **  (IntArray.undef_full out1 m )
-  **  (IntArray.undef_full out2 m )
-|--
-  “ ((((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) - 48 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) - 48 )) ”
-).
-
-Definition solver_safety_wit_6_split_goal_1 :=
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
-  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (IntArray.full pre (n + 1 ) prefix_values )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql)
-  **  ((( &( "qr" ) )) # Ptr  |-> qr)
-  **  ((( &( "qk" ) )) # Ptr  |-> qk)
-  **  ((( &( "out1" ) )) # Ptr  |-> out1)
-  **  ((( &( "out2" ) )) # Ptr  |-> out2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full ql m ql_data )
-  **  (IntArray.full qr m qr_data )
-  **  (IntArray.full qk m qk_data )
-  **  (IntArray.undef_full out1 m )
-  **  (IntArray.undef_full out2 m )
-|--
-  “ ((((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) - 48 ) <= INT_MAX) ”
-.
-
-Definition solver_safety_wit_6_split_goal_2 :=
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
-  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
-  **  (IntArray.full pre (n + 1 ) prefix_values )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql)
-  **  ((( &( "qr" ) )) # Ptr  |-> qr)
-  **  ((( &( "qk" ) )) # Ptr  |-> qk)
-  **  ((( &( "out1" ) )) # Ptr  |-> out1)
-  **  ((( &( "out2" ) )) # Ptr  |-> out2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full ql m ql_data )
-  **  (IntArray.full qr m qr_data )
-  **  (IntArray.full qk m qk_data )
-  **  (IntArray.undef_full out1 m )
-  **  (IntArray.undef_full out2 m )
-|--
-  “ ((INT_MIN) <= (((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) - 48 )) ”
-.
-
 Definition solver_safety_wit_7 :=
 (
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
@@ -258,8 +567,8 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   **  (IntArray.undef_full out1 m )
   **  (IntArray.undef_full out2 m )
 |--
-  “ (((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) )) ”
+  “ ((((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) - 48 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) - 48 )) ”
 ) \/
 (
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
@@ -282,8 +591,8 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   **  (IntArray.undef_full out1 m )
   **  (IntArray.undef_full out2 m )
 |--
-  “ (((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) )) ”
+  “ ((((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) - 48 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) - 48 )) ”
 ).
 
 Definition solver_safety_wit_7_split_goal_1 :=
@@ -307,7 +616,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   **  (IntArray.undef_full out1 m )
   **  (IntArray.undef_full out2 m )
 |--
-  “ (((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) <= INT_MAX) ”
+  “ ((((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) - 48 ) <= INT_MAX) ”
 .
 
 Definition solver_safety_wit_7_split_goal_2 :=
@@ -331,10 +640,108 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   **  (IntArray.undef_full out1 m )
   **  (IntArray.undef_full out2 m )
 |--
-  “ ((INT_MIN) <= ((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) )) ”
+  “ ((INT_MIN) <= (((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) - 48 )) ”
 .
 
 Definition solver_safety_wit_8 :=
+(
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
+  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )
+|--
+  “ (((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) )) ”
+) \/
+(
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
+  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )
+|--
+  “ (((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) )) ”
+).
+
+Definition solver_safety_wit_8_split_goal_1 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
+  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )
+|--
+  “ (((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) ) <= INT_MAX) ”
+.
+
+Definition solver_safety_wit_8_split_goal_2 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
+  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )
+|--
+  “ ((INT_MIN) <= ((Znth i prefix_values 0) + (Znth i (c_string (text)) 0) )) ”
+.
+
+Definition solver_safety_wit_9 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
   (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
   **  (IntArray.full pre (n + 1 ) prefix_values )
@@ -359,7 +766,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 48) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_10 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values i )) (PreH20 : forall (j : Z), (((0 <= j) /\ (j <= i)) -> ((0 <= (Znth j prefix_values 0)) /\ ((Znth j prefix_values 0) <= (9 * j ))))),
   ((( &( "r" ) )) # Int  |->_)
   **  (IntArray.undef_full ( &( "pos" ) ) 18 )
@@ -385,7 +792,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (r: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (n = ((@Zlength Z) (text)))) (PreH2 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH3 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH4 : (pre <> 0)) (PreH5 : (2 <= ((@Zlength Z) (text)))) (PreH6 : (((@Zlength Z) (text)) <= 200000)) (PreH7 : (1 <= w)) (PreH8 : (w < ((@Zlength Z) (text)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH10 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH11 : (((@Zlength Z) (ql_data)) = m)) (PreH12 : (((@Zlength Z) (qr_data)) = m)) (PreH13 : (((@Zlength Z) (qk_data)) = m)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH15 : (0 <= r)) (PreH16 : (r <= 9)) (PreH17 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH18 : (DigitPrefixSums text prefix_values n )) (PreH19 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "w" ) )) # Int  |-> w)
@@ -412,7 +819,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 9) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_12 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (r: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (r < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= r)) (PreH17 : (r <= 9)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values n )) (PreH20 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "w" ) )) # Int  |-> w)
@@ -439,7 +846,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (2 * r )) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (r: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (r < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= r)) (PreH17 : (r <= 9)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values n )) (PreH20 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "w" ) )) # Int  |-> w)
@@ -466,7 +873,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_14 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (r: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (r < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= r)) (PreH17 : (r <= 9)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values n )) (PreH20 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "w" ) )) # Int  |-> w)
@@ -492,7 +899,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_15 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (r: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (r < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= r)) (PreH17 : (r <= 9)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values n )) (PreH20 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "w" ) )) # Int  |-> w)
@@ -519,7 +926,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_16 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (r: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (r < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= r)) (PreH17 : (r <= 9)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values n )) (PreH20 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))),
   (IntArray.seg ( &( "pos" ) ) 0 ((2 * r ) + 1 ) ((@app Z) (((@repeat_Z Z) ((-1)) ((2 * r )))) (((@cons Z) ((-1)) ((@nil Z))))) )
   **  (IntArray.undef_seg ( &( "pos" ) ) ((2 * r ) + 1 ) 18 )
@@ -546,7 +953,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= ((2 * r ) + 1 )) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_17 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (r: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (r < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= r)) (PreH17 : (r <= 9)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values n )) (PreH20 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))),
   (IntArray.seg ( &( "pos" ) ) 0 ((2 * r ) + 1 ) ((@app Z) (((@repeat_Z Z) ((-1)) ((2 * r )))) (((@cons Z) ((-1)) ((@nil Z))))) )
   **  (IntArray.undef_seg ( &( "pos" ) ) ((2 * r ) + 1 ) 18 )
@@ -573,7 +980,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (2 * r )) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_18 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (r: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (r < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= r)) (PreH17 : (r <= 9)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values n )) (PreH20 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))),
   (IntArray.seg ( &( "pos" ) ) 0 ((2 * r ) + 1 ) ((@app Z) (((@repeat_Z Z) ((-1)) ((2 * r )))) (((@cons Z) ((-1)) ((@nil Z))))) )
   **  (IntArray.undef_seg ( &( "pos" ) ) ((2 * r ) + 1 ) 18 )
@@ -600,7 +1007,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_19 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (r: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (r < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= r)) (PreH17 : (r <= 9)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values n )) (PreH20 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))),
   (IntArray.seg ( &( "pos" ) ) 0 ((2 * r ) + 1 ) ((@app Z) (((@repeat_Z Z) ((-1)) ((2 * r )))) (((@cons Z) ((-1)) ((@nil Z))))) )
   **  (IntArray.undef_seg ( &( "pos" ) ) ((2 * r ) + 1 ) 18 )
@@ -625,32 +1032,6 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition solver_safety_wit_19 :=
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (r: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (r < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= r)) (PreH17 : (r <= 9)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values n )) (PreH20 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))),
-  (IntArray.seg ( &( "pos" ) ) 0 ((2 * r ) + 1 ) ((@app Z) (((@repeat_Z Z) ((-1)) ((2 * r )))) (((@cons Z) ((-1)) ((@nil Z))))) )
-  **  (IntArray.undef_seg ( &( "pos" ) ) ((2 * r ) + 1 ) 18 )
-  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql)
-  **  ((( &( "qr" ) )) # Ptr  |-> qr)
-  **  ((( &( "qk" ) )) # Ptr  |-> qk)
-  **  ((( &( "out1" ) )) # Ptr  |-> out1)
-  **  ((( &( "out2" ) )) # Ptr  |-> out2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "r" ) )) # Int  |-> r)
-  **  (IntArray.full ql m ql_data )
-  **  (IntArray.full qr m qr_data )
-  **  (IntArray.full qk m qk_data )
-  **  (IntArray.undef_full out1 m )
-  **  (IntArray.undef_full out2 m )
-  **  (IntArray.full pre (n + 1 ) prefix_values )
-|--
-  “ (1 <> (INT_MIN)) ”
 .
 
 Definition solver_safety_wit_20 :=
@@ -676,11 +1057,37 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   **  (IntArray.undef_full out2 m )
   **  (IntArray.full pre (n + 1 ) prefix_values )
 |--
+  “ (1 <> (INT_MIN)) ”
+.
+
+Definition solver_safety_wit_21 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (r: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (r < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= r)) (PreH17 : (r <= 9)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values n )) (PreH20 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))),
+  (IntArray.seg ( &( "pos" ) ) 0 ((2 * r ) + 1 ) ((@app Z) (((@repeat_Z Z) ((-1)) ((2 * r )))) (((@cons Z) ((-1)) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "pos" ) ) ((2 * r ) + 1 ) 18 )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_22 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (r: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (r < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= r)) (PreH17 : (r <= 9)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values n )) (PreH20 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))),
   (IntArray.seg ( &( "pos" ) ) 0 (((2 * r ) + 1 ) + 1 ) ((@app Z) (((@app Z) (((@repeat_Z Z) ((-1)) ((2 * r )))) (((@cons Z) ((-1)) ((@nil Z)))))) (((@cons Z) ((-1)) ((@nil Z))))) )
   **  (IntArray.undef_seg ( &( "pos" ) ) (((2 * r ) + 1 ) + 1 ) 18 )
@@ -707,7 +1114,34 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (r + 1 )) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_23 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (r: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (r < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= r)) (PreH17 : (r <= 9)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values n )) (PreH20 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))),
+  (IntArray.seg ( &( "pos" ) ) 0 (((2 * r ) + 1 ) + 1 ) ((@app Z) (((@app Z) (((@repeat_Z Z) ((-1)) ((2 * r )))) (((@cons Z) ((-1)) ((@nil Z)))))) (((@cons Z) ((-1)) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "pos" ) ) (((2 * r ) + 1 ) + 1 ) 18 )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_24 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (n: Z) (pre: Z) (r: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (r >= 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= r)) (PreH17 : (r <= 9)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (DigitPrefixSums text prefix_values n )) (PreH20 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -734,7 +1168,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_25 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (n = ((@Zlength Z) (text)))) (PreH2 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH3 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH4 : (pre <> 0)) (PreH5 : (2 <= ((@Zlength Z) (text)))) (PreH6 : (((@Zlength Z) (text)) <= 200000)) (PreH7 : (1 <= w)) (PreH8 : (w < ((@Zlength Z) (text)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH10 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH11 : (((@Zlength Z) (ql_data)) = m)) (PreH12 : (((@Zlength Z) (qr_data)) = m)) (PreH13 : (((@Zlength Z) (qk_data)) = m)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH15 : (0 <= i)) (PreH16 : (i <= ((n - w ) + 1 ))) (PreH17 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH18 : (((@Zlength Z) (position_values)) = 18)) (PreH19 : (DigitPrefixSums text prefix_values n )) (PreH20 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH21 : (FlatPositionsPrefix text w i position_values )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "w" ) )) # Int  |-> w)
@@ -760,7 +1194,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (i + w )) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_26 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((i + w ) <= n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= ((n - w ) + 1 ))) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full pre (n + 1 ) prefix_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -787,7 +1221,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ (9 <> 0) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_27 :=
 (
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((i + w ) <= n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= ((n - w ) + 1 ))) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full pre (n + 1 ) prefix_values )
@@ -841,7 +1275,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= ((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) )) ”
 ).
 
-Definition solver_safety_wit_25_split_goal_1 :=
+Definition solver_safety_wit_27_split_goal_1 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((i + w ) <= n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= ((n - w ) + 1 ))) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full pre (n + 1 ) prefix_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -867,7 +1301,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   “ (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_25_split_goal_2 :=
+Definition solver_safety_wit_27_split_goal_2 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((i + w ) <= n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= ((n - w ) + 1 ))) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full pre (n + 1 ) prefix_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -893,7 +1327,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   “ ((INT_MIN) <= ((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) )) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_28 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((i + w ) <= n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= ((n - w ) + 1 ))) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w i position_values )),
   ((( &( "r" ) )) # Int  |->_)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -920,7 +1354,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (i + w )) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_29 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((i + w ) <= n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= ((n - w ) + 1 ))) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full pre (n + 1 ) prefix_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -947,7 +1381,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 9) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_30 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH2 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH3 : (i <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (m <= INT_MAX)) (PreH6 : (w <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (m >= INT_MIN)) (PreH10 : (w >= INT_MIN)) (PreH11 : ((i + w ) <= n)) (PreH12 : (n = ((@Zlength Z) (text)))) (PreH13 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH14 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH15 : (pre <> 0)) (PreH16 : (2 <= ((@Zlength Z) (text)))) (PreH17 : (((@Zlength Z) (text)) <= 200000)) (PreH18 : (1 <= w)) (PreH19 : (w < ((@Zlength Z) (text)))) (PreH20 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH21 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH22 : (((@Zlength Z) (ql_data)) = m)) (PreH23 : (((@Zlength Z) (qr_data)) = m)) (PreH24 : (((@Zlength Z) (qk_data)) = m)) (PreH25 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH26 : (0 <= i)) (PreH27 : (i <= ((n - w ) + 1 ))) (PreH28 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH29 : (((@Zlength Z) (position_values)) = 18)) (PreH30 : (DigitPrefixSums text prefix_values n )) (PreH31 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH32 : (FlatPositionsPrefix text w i position_values )),
   ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
   **  (IntArray.full pre (n + 1 ) prefix_values )
@@ -974,7 +1408,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) )) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_31 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH2 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH3 : (i <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (m <= INT_MAX)) (PreH6 : (w <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (m >= INT_MIN)) (PreH10 : (w >= INT_MIN)) (PreH11 : ((i + w ) <= n)) (PreH12 : (n = ((@Zlength Z) (text)))) (PreH13 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH14 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH15 : (pre <> 0)) (PreH16 : (2 <= ((@Zlength Z) (text)))) (PreH17 : (((@Zlength Z) (text)) <= 200000)) (PreH18 : (1 <= w)) (PreH19 : (w < ((@Zlength Z) (text)))) (PreH20 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH21 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH22 : (((@Zlength Z) (ql_data)) = m)) (PreH23 : (((@Zlength Z) (qr_data)) = m)) (PreH24 : (((@Zlength Z) (qk_data)) = m)) (PreH25 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH26 : (0 <= i)) (PreH27 : (i <= ((n - w ) + 1 ))) (PreH28 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH29 : (((@Zlength Z) (position_values)) = 18)) (PreH30 : (DigitPrefixSums text prefix_values n )) (PreH31 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH32 : (FlatPositionsPrefix text w i position_values )),
   ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
   **  (IntArray.full pre (n + 1 ) prefix_values )
@@ -1001,7 +1435,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_32 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH2 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH3 : (i <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (m <= INT_MAX)) (PreH6 : (w <= INT_MAX)) (PreH7 : (i >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (m >= INT_MIN)) (PreH10 : (w >= INT_MIN)) (PreH11 : ((i + w ) <= n)) (PreH12 : (n = ((@Zlength Z) (text)))) (PreH13 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH14 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH15 : (pre <> 0)) (PreH16 : (2 <= ((@Zlength Z) (text)))) (PreH17 : (((@Zlength Z) (text)) <= 200000)) (PreH18 : (1 <= w)) (PreH19 : (w < ((@Zlength Z) (text)))) (PreH20 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH21 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH22 : (((@Zlength Z) (ql_data)) = m)) (PreH23 : (((@Zlength Z) (qr_data)) = m)) (PreH24 : (((@Zlength Z) (qk_data)) = m)) (PreH25 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH26 : (0 <= i)) (PreH27 : (i <= ((n - w ) + 1 ))) (PreH28 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH29 : (((@Zlength Z) (position_values)) = 18)) (PreH30 : (DigitPrefixSums text prefix_values n )) (PreH31 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH32 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
@@ -1026,60 +1460,6 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition solver_safety_wit_31 :=
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) < 0)) (PreH2 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH3 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH4 : (i <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (m <= INT_MAX)) (PreH7 : (w <= INT_MAX)) (PreH8 : (i >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (w >= INT_MIN)) (PreH12 : ((i + w ) <= n)) (PreH13 : (n = ((@Zlength Z) (text)))) (PreH14 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH15 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH16 : (pre <> 0)) (PreH17 : (2 <= ((@Zlength Z) (text)))) (PreH18 : (((@Zlength Z) (text)) <= 200000)) (PreH19 : (1 <= w)) (PreH20 : (w < ((@Zlength Z) (text)))) (PreH21 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH22 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH23 : (((@Zlength Z) (ql_data)) = m)) (PreH24 : (((@Zlength Z) (qr_data)) = m)) (PreH25 : (((@Zlength Z) (qk_data)) = m)) (PreH26 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH27 : (0 <= i)) (PreH28 : (i <= ((n - w ) + 1 ))) (PreH29 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH30 : (((@Zlength Z) (position_values)) = 18)) (PreH31 : (DigitPrefixSums text prefix_values n )) (PreH32 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH33 : (FlatPositionsPrefix text w i position_values )),
-  (IntArray.full ( &( "pos" ) ) 18 position_values )
-  **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
-  **  (IntArray.full pre (n + 1 ) prefix_values )
-  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql)
-  **  ((( &( "qr" ) )) # Ptr  |-> qr)
-  **  ((( &( "qk" ) )) # Ptr  |-> qk)
-  **  ((( &( "out1" ) )) # Ptr  |-> out1)
-  **  ((( &( "out2" ) )) # Ptr  |-> out2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full ql m ql_data )
-  **  (IntArray.full qr m qr_data )
-  **  (IntArray.full qk m qk_data )
-  **  (IntArray.undef_full out1 m )
-  **  (IntArray.undef_full out2 m )
-|--
-  “ ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) )) ”
-.
-
-Definition solver_safety_wit_32 :=
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) < 0)) (PreH2 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH3 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH4 : (i <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (m <= INT_MAX)) (PreH7 : (w <= INT_MAX)) (PreH8 : (i >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (w >= INT_MIN)) (PreH12 : ((i + w ) <= n)) (PreH13 : (n = ((@Zlength Z) (text)))) (PreH14 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH15 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH16 : (pre <> 0)) (PreH17 : (2 <= ((@Zlength Z) (text)))) (PreH18 : (((@Zlength Z) (text)) <= 200000)) (PreH19 : (1 <= w)) (PreH20 : (w < ((@Zlength Z) (text)))) (PreH21 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH22 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH23 : (((@Zlength Z) (ql_data)) = m)) (PreH24 : (((@Zlength Z) (qr_data)) = m)) (PreH25 : (((@Zlength Z) (qk_data)) = m)) (PreH26 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH27 : (0 <= i)) (PreH28 : (i <= ((n - w ) + 1 ))) (PreH29 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH30 : (((@Zlength Z) (position_values)) = 18)) (PreH31 : (DigitPrefixSums text prefix_values n )) (PreH32 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH33 : (FlatPositionsPrefix text w i position_values )),
-  (IntArray.full ( &( "pos" ) ) 18 position_values )
-  **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
-  **  (IntArray.full pre (n + 1 ) prefix_values )
-  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql)
-  **  ((( &( "qr" ) )) # Ptr  |-> qr)
-  **  ((( &( "qk" ) )) # Ptr  |-> qk)
-  **  ((( &( "out1" ) )) # Ptr  |-> out1)
-  **  ((( &( "out2" ) )) # Ptr  |-> out2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full ql m ql_data )
-  **  (IntArray.full qr m qr_data )
-  **  (IntArray.full qk m qk_data )
-  **  (IntArray.undef_full out1 m )
-  **  (IntArray.undef_full out2 m )
-|--
-  “ (2 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 2) ”
 .
 
 Definition solver_safety_wit_33 :=
@@ -1105,11 +1485,65 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   **  (IntArray.undef_full out1 m )
   **  (IntArray.undef_full out2 m )
 |--
+  “ ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) )) ”
+.
+
+Definition solver_safety_wit_34 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) < 0)) (PreH2 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH3 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH4 : (i <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (m <= INT_MAX)) (PreH7 : (w <= INT_MAX)) (PreH8 : (i >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (w >= INT_MIN)) (PreH12 : ((i + w ) <= n)) (PreH13 : (n = ((@Zlength Z) (text)))) (PreH14 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH15 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH16 : (pre <> 0)) (PreH17 : (2 <= ((@Zlength Z) (text)))) (PreH18 : (((@Zlength Z) (text)) <= 200000)) (PreH19 : (1 <= w)) (PreH20 : (w < ((@Zlength Z) (text)))) (PreH21 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH22 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH23 : (((@Zlength Z) (ql_data)) = m)) (PreH24 : (((@Zlength Z) (qr_data)) = m)) (PreH25 : (((@Zlength Z) (qk_data)) = m)) (PreH26 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH27 : (0 <= i)) (PreH28 : (i <= ((n - w ) + 1 ))) (PreH29 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH30 : (((@Zlength Z) (position_values)) = 18)) (PreH31 : (DigitPrefixSums text prefix_values n )) (PreH32 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH33 : (FlatPositionsPrefix text w i position_values )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )
+|--
+  “ (2 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition solver_safety_wit_35 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) < 0)) (PreH2 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH3 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH4 : (i <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (m <= INT_MAX)) (PreH7 : (w <= INT_MAX)) (PreH8 : (i >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (w >= INT_MIN)) (PreH12 : ((i + w ) <= n)) (PreH13 : (n = ((@Zlength Z) (text)))) (PreH14 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH15 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH16 : (pre <> 0)) (PreH17 : (2 <= ((@Zlength Z) (text)))) (PreH18 : (((@Zlength Z) (text)) <= 200000)) (PreH19 : (1 <= w)) (PreH20 : (w < ((@Zlength Z) (text)))) (PreH21 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH22 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH23 : (((@Zlength Z) (ql_data)) = m)) (PreH24 : (((@Zlength Z) (qr_data)) = m)) (PreH25 : (((@Zlength Z) (qk_data)) = m)) (PreH26 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH27 : (0 <= i)) (PreH28 : (i <= ((n - w ) + 1 ))) (PreH29 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH30 : (((@Zlength Z) (position_values)) = 18)) (PreH31 : (DigitPrefixSums text prefix_values n )) (PreH32 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH33 : (FlatPositionsPrefix text w i position_values )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )
+|--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_34 :=
+Definition solver_safety_wit_36 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) < 0)) (PreH2 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH3 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH4 : (i <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (m <= INT_MAX)) (PreH7 : (w <= INT_MAX)) (PreH8 : (i >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (w >= INT_MIN)) (PreH12 : ((i + w ) <= n)) (PreH13 : (n = ((@Zlength Z) (text)))) (PreH14 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH15 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH16 : (pre <> 0)) (PreH17 : (2 <= ((@Zlength Z) (text)))) (PreH18 : (((@Zlength Z) (text)) <= 200000)) (PreH19 : (1 <= w)) (PreH20 : (w < ((@Zlength Z) (text)))) (PreH21 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH22 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH23 : (((@Zlength Z) (ql_data)) = m)) (PreH24 : (((@Zlength Z) (qr_data)) = m)) (PreH25 : (((@Zlength Z) (qk_data)) = m)) (PreH26 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH27 : (0 <= i)) (PreH28 : (i <= ((n - w ) + 1 ))) (PreH29 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH30 : (((@Zlength Z) (position_values)) = 18)) (PreH31 : (DigitPrefixSums text prefix_values n )) (PreH32 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH33 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
@@ -1136,7 +1570,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_35 :=
+Definition solver_safety_wit_37 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH2 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH3 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH4 : (i <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (m <= INT_MAX)) (PreH7 : (w <= INT_MAX)) (PreH8 : (i >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (w >= INT_MIN)) (PreH12 : ((i + w ) <= n)) (PreH13 : (n = ((@Zlength Z) (text)))) (PreH14 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH15 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH16 : (pre <> 0)) (PreH17 : (2 <= ((@Zlength Z) (text)))) (PreH18 : (((@Zlength Z) (text)) <= 200000)) (PreH19 : (1 <= w)) (PreH20 : (w < ((@Zlength Z) (text)))) (PreH21 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH22 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH23 : (((@Zlength Z) (ql_data)) = m)) (PreH24 : (((@Zlength Z) (qr_data)) = m)) (PreH25 : (((@Zlength Z) (qk_data)) = m)) (PreH26 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH27 : (0 <= i)) (PreH28 : (i <= ((n - w ) + 1 ))) (PreH29 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH30 : (((@Zlength Z) (position_values)) = 18)) (PreH31 : (DigitPrefixSums text prefix_values n )) (PreH32 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH33 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
@@ -1163,7 +1597,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 )) ”
 .
 
-Definition solver_safety_wit_36 :=
+Definition solver_safety_wit_38 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH2 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH3 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH4 : (i <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (m <= INT_MAX)) (PreH7 : (w <= INT_MAX)) (PreH8 : (i >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (w >= INT_MIN)) (PreH12 : ((i + w ) <= n)) (PreH13 : (n = ((@Zlength Z) (text)))) (PreH14 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH15 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH16 : (pre <> 0)) (PreH17 : (2 <= ((@Zlength Z) (text)))) (PreH18 : (((@Zlength Z) (text)) <= 200000)) (PreH19 : (1 <= w)) (PreH20 : (w < ((@Zlength Z) (text)))) (PreH21 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH22 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH23 : (((@Zlength Z) (ql_data)) = m)) (PreH24 : (((@Zlength Z) (qr_data)) = m)) (PreH25 : (((@Zlength Z) (qk_data)) = m)) (PreH26 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH27 : (0 <= i)) (PreH28 : (i <= ((n - w ) + 1 ))) (PreH29 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH30 : (((@Zlength Z) (position_values)) = 18)) (PreH31 : (DigitPrefixSums text prefix_values n )) (PreH32 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH33 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
@@ -1190,7 +1624,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) )) ”
 .
 
-Definition solver_safety_wit_37 :=
+Definition solver_safety_wit_39 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH2 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH3 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH4 : (i <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (m <= INT_MAX)) (PreH7 : (w <= INT_MAX)) (PreH8 : (i >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (w >= INT_MIN)) (PreH12 : ((i + w ) <= n)) (PreH13 : (n = ((@Zlength Z) (text)))) (PreH14 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH15 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH16 : (pre <> 0)) (PreH17 : (2 <= ((@Zlength Z) (text)))) (PreH18 : (((@Zlength Z) (text)) <= 200000)) (PreH19 : (1 <= w)) (PreH20 : (w < ((@Zlength Z) (text)))) (PreH21 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH22 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH23 : (((@Zlength Z) (ql_data)) = m)) (PreH24 : (((@Zlength Z) (qr_data)) = m)) (PreH25 : (((@Zlength Z) (qk_data)) = m)) (PreH26 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH27 : (0 <= i)) (PreH28 : (i <= ((n - w ) + 1 ))) (PreH29 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH30 : (((@Zlength Z) (position_values)) = 18)) (PreH31 : (DigitPrefixSums text prefix_values n )) (PreH32 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH33 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
@@ -1217,7 +1651,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_38 :=
+Definition solver_safety_wit_40 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH2 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH3 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH4 : (i <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (m <= INT_MAX)) (PreH7 : (w <= INT_MAX)) (PreH8 : (i >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (w >= INT_MIN)) (PreH12 : ((i + w ) <= n)) (PreH13 : (n = ((@Zlength Z) (text)))) (PreH14 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH15 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH16 : (pre <> 0)) (PreH17 : (2 <= ((@Zlength Z) (text)))) (PreH18 : (((@Zlength Z) (text)) <= 200000)) (PreH19 : (1 <= w)) (PreH20 : (w < ((@Zlength Z) (text)))) (PreH21 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH22 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH23 : (((@Zlength Z) (ql_data)) = m)) (PreH24 : (((@Zlength Z) (qr_data)) = m)) (PreH25 : (((@Zlength Z) (qk_data)) = m)) (PreH26 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH27 : (0 <= i)) (PreH28 : (i <= ((n - w ) + 1 ))) (PreH29 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH30 : (((@Zlength Z) (position_values)) = 18)) (PreH31 : (DigitPrefixSums text prefix_values n )) (PreH32 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH33 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
@@ -1244,7 +1678,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_39 :=
+Definition solver_safety_wit_41 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH2 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH3 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH4 : (i <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (m <= INT_MAX)) (PreH7 : (w <= INT_MAX)) (PreH8 : (i >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (w >= INT_MIN)) (PreH12 : ((i + w ) <= n)) (PreH13 : (n = ((@Zlength Z) (text)))) (PreH14 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH15 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH16 : (pre <> 0)) (PreH17 : (2 <= ((@Zlength Z) (text)))) (PreH18 : (((@Zlength Z) (text)) <= 200000)) (PreH19 : (1 <= w)) (PreH20 : (w < ((@Zlength Z) (text)))) (PreH21 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH22 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH23 : (((@Zlength Z) (ql_data)) = m)) (PreH24 : (((@Zlength Z) (qr_data)) = m)) (PreH25 : (((@Zlength Z) (qk_data)) = m)) (PreH26 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH27 : (0 <= i)) (PreH28 : (i <= ((n - w ) + 1 ))) (PreH29 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH30 : (((@Zlength Z) (position_values)) = 18)) (PreH31 : (DigitPrefixSums text prefix_values n )) (PreH32 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH33 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
@@ -1271,7 +1705,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_40 :=
+Definition solver_safety_wit_42 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 ) position_values 0) < 0)) (PreH2 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH3 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH4 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (w <= INT_MAX)) (PreH9 : (i >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (m >= INT_MIN)) (PreH12 : (w >= INT_MIN)) (PreH13 : ((i + w ) <= n)) (PreH14 : (n = ((@Zlength Z) (text)))) (PreH15 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH16 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH17 : (pre <> 0)) (PreH18 : (2 <= ((@Zlength Z) (text)))) (PreH19 : (((@Zlength Z) (text)) <= 200000)) (PreH20 : (1 <= w)) (PreH21 : (w < ((@Zlength Z) (text)))) (PreH22 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH23 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH24 : (((@Zlength Z) (ql_data)) = m)) (PreH25 : (((@Zlength Z) (qr_data)) = m)) (PreH26 : (((@Zlength Z) (qk_data)) = m)) (PreH27 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH28 : (0 <= i)) (PreH29 : (i <= ((n - w ) + 1 ))) (PreH30 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH31 : (((@Zlength Z) (position_values)) = 18)) (PreH32 : (DigitPrefixSums text prefix_values n )) (PreH33 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH34 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
@@ -1298,7 +1732,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 )) ”
 .
 
-Definition solver_safety_wit_41 :=
+Definition solver_safety_wit_43 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 ) position_values 0) < 0)) (PreH2 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH3 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH4 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (w <= INT_MAX)) (PreH9 : (i >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (m >= INT_MIN)) (PreH12 : (w >= INT_MIN)) (PreH13 : ((i + w ) <= n)) (PreH14 : (n = ((@Zlength Z) (text)))) (PreH15 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH16 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH17 : (pre <> 0)) (PreH18 : (2 <= ((@Zlength Z) (text)))) (PreH19 : (((@Zlength Z) (text)) <= 200000)) (PreH20 : (1 <= w)) (PreH21 : (w < ((@Zlength Z) (text)))) (PreH22 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH23 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH24 : (((@Zlength Z) (ql_data)) = m)) (PreH25 : (((@Zlength Z) (qr_data)) = m)) (PreH26 : (((@Zlength Z) (qk_data)) = m)) (PreH27 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH28 : (0 <= i)) (PreH29 : (i <= ((n - w ) + 1 ))) (PreH30 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH31 : (((@Zlength Z) (position_values)) = 18)) (PreH32 : (DigitPrefixSums text prefix_values n )) (PreH33 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH34 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
@@ -1325,7 +1759,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) )) ”
 .
 
-Definition solver_safety_wit_42 :=
+Definition solver_safety_wit_44 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 ) position_values 0) < 0)) (PreH2 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH3 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH4 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (w <= INT_MAX)) (PreH9 : (i >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (m >= INT_MIN)) (PreH12 : (w >= INT_MIN)) (PreH13 : ((i + w ) <= n)) (PreH14 : (n = ((@Zlength Z) (text)))) (PreH15 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH16 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH17 : (pre <> 0)) (PreH18 : (2 <= ((@Zlength Z) (text)))) (PreH19 : (((@Zlength Z) (text)) <= 200000)) (PreH20 : (1 <= w)) (PreH21 : (w < ((@Zlength Z) (text)))) (PreH22 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH23 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH24 : (((@Zlength Z) (ql_data)) = m)) (PreH25 : (((@Zlength Z) (qr_data)) = m)) (PreH26 : (((@Zlength Z) (qk_data)) = m)) (PreH27 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH28 : (0 <= i)) (PreH29 : (i <= ((n - w ) + 1 ))) (PreH30 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH31 : (((@Zlength Z) (position_values)) = 18)) (PreH32 : (DigitPrefixSums text prefix_values n )) (PreH33 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH34 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
@@ -1350,60 +1784,6 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
-.
-
-Definition solver_safety_wit_43 :=
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 ) position_values 0) < 0)) (PreH2 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH3 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH4 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (w <= INT_MAX)) (PreH9 : (i >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (m >= INT_MIN)) (PreH12 : (w >= INT_MIN)) (PreH13 : ((i + w ) <= n)) (PreH14 : (n = ((@Zlength Z) (text)))) (PreH15 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH16 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH17 : (pre <> 0)) (PreH18 : (2 <= ((@Zlength Z) (text)))) (PreH19 : (((@Zlength Z) (text)) <= 200000)) (PreH20 : (1 <= w)) (PreH21 : (w < ((@Zlength Z) (text)))) (PreH22 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH23 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH24 : (((@Zlength Z) (ql_data)) = m)) (PreH25 : (((@Zlength Z) (qr_data)) = m)) (PreH26 : (((@Zlength Z) (qk_data)) = m)) (PreH27 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH28 : (0 <= i)) (PreH29 : (i <= ((n - w ) + 1 ))) (PreH30 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH31 : (((@Zlength Z) (position_values)) = 18)) (PreH32 : (DigitPrefixSums text prefix_values n )) (PreH33 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH34 : (FlatPositionsPrefix text w i position_values )),
-  (IntArray.full ( &( "pos" ) ) 18 position_values )
-  **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
-  **  (IntArray.full pre (n + 1 ) prefix_values )
-  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql)
-  **  ((( &( "qr" ) )) # Ptr  |-> qr)
-  **  ((( &( "qk" ) )) # Ptr  |-> qk)
-  **  ((( &( "out1" ) )) # Ptr  |-> out1)
-  **  ((( &( "out2" ) )) # Ptr  |-> out2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full ql m ql_data )
-  **  (IntArray.full qr m qr_data )
-  **  (IntArray.full qk m qk_data )
-  **  (IntArray.undef_full out1 m )
-  **  (IntArray.undef_full out2 m )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition solver_safety_wit_44 :=
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 ) position_values 0) < 0)) (PreH2 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH3 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH4 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (w <= INT_MAX)) (PreH9 : (i >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (m >= INT_MIN)) (PreH12 : (w >= INT_MIN)) (PreH13 : ((i + w ) <= n)) (PreH14 : (n = ((@Zlength Z) (text)))) (PreH15 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH16 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH17 : (pre <> 0)) (PreH18 : (2 <= ((@Zlength Z) (text)))) (PreH19 : (((@Zlength Z) (text)) <= 200000)) (PreH20 : (1 <= w)) (PreH21 : (w < ((@Zlength Z) (text)))) (PreH22 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH23 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH24 : (((@Zlength Z) (ql_data)) = m)) (PreH25 : (((@Zlength Z) (qr_data)) = m)) (PreH26 : (((@Zlength Z) (qk_data)) = m)) (PreH27 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH28 : (0 <= i)) (PreH29 : (i <= ((n - w ) + 1 ))) (PreH30 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH31 : (((@Zlength Z) (position_values)) = 18)) (PreH32 : (DigitPrefixSums text prefix_values n )) (PreH33 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH34 : (FlatPositionsPrefix text w i position_values )),
-  (IntArray.full ( &( "pos" ) ) 18 position_values )
-  **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
-  **  (IntArray.full pre (n + 1 ) prefix_values )
-  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql)
-  **  ((( &( "qr" ) )) # Ptr  |-> qr)
-  **  ((( &( "qk" ) )) # Ptr  |-> qk)
-  **  ((( &( "out1" ) )) # Ptr  |-> out1)
-  **  ((( &( "out2" ) )) # Ptr  |-> out2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full ql m ql_data )
-  **  (IntArray.full qr m qr_data )
-  **  (IntArray.full qk m qk_data )
-  **  (IntArray.undef_full out1 m )
-  **  (IntArray.undef_full out2 m )
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_45 :=
@@ -1434,8 +1814,9 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
 .
 
 Definition solver_safety_wit_46 :=
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) < 0)) (PreH2 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH3 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH4 : (i <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (m <= INT_MAX)) (PreH7 : (w <= INT_MAX)) (PreH8 : (i >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (w >= INT_MIN)) (PreH12 : ((i + w ) <= n)) (PreH13 : (n = ((@Zlength Z) (text)))) (PreH14 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH15 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH16 : (pre <> 0)) (PreH17 : (2 <= ((@Zlength Z) (text)))) (PreH18 : (((@Zlength Z) (text)) <= 200000)) (PreH19 : (1 <= w)) (PreH20 : (w < ((@Zlength Z) (text)))) (PreH21 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH22 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH23 : (((@Zlength Z) (ql_data)) = m)) (PreH24 : (((@Zlength Z) (qr_data)) = m)) (PreH25 : (((@Zlength Z) (qk_data)) = m)) (PreH26 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH27 : (0 <= i)) (PreH28 : (i <= ((n - w ) + 1 ))) (PreH29 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH30 : (((@Zlength Z) (position_values)) = 18)) (PreH31 : (DigitPrefixSums text prefix_values n )) (PreH32 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH33 : (FlatPositionsPrefix text w i position_values )),
-  (IntArray.full ( &( "pos" ) ) 18 ((@replace_Znth Z) ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) )) ((i + 1 )) (position_values)) )
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 ) position_values 0) < 0)) (PreH2 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH3 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH4 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (w <= INT_MAX)) (PreH9 : (i >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (m >= INT_MIN)) (PreH12 : (w >= INT_MIN)) (PreH13 : ((i + w ) <= n)) (PreH14 : (n = ((@Zlength Z) (text)))) (PreH15 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH16 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH17 : (pre <> 0)) (PreH18 : (2 <= ((@Zlength Z) (text)))) (PreH19 : (((@Zlength Z) (text)) <= 200000)) (PreH20 : (1 <= w)) (PreH21 : (w < ((@Zlength Z) (text)))) (PreH22 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH23 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH24 : (((@Zlength Z) (ql_data)) = m)) (PreH25 : (((@Zlength Z) (qr_data)) = m)) (PreH26 : (((@Zlength Z) (qk_data)) = m)) (PreH27 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH28 : (0 <= i)) (PreH29 : (i <= ((n - w ) + 1 ))) (PreH30 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH31 : (((@Zlength Z) (position_values)) = 18)) (PreH32 : (DigitPrefixSums text prefix_values n )) (PreH33 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH34 : (FlatPositionsPrefix text w i position_values )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
   **  (IntArray.full pre (n + 1 ) prefix_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -1461,6 +1842,85 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
 
 Definition solver_safety_wit_47 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 ) position_values 0) < 0)) (PreH2 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH3 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH4 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (w <= INT_MAX)) (PreH9 : (i >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (m >= INT_MIN)) (PreH12 : (w >= INT_MIN)) (PreH13 : ((i + w ) <= n)) (PreH14 : (n = ((@Zlength Z) (text)))) (PreH15 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH16 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH17 : (pre <> 0)) (PreH18 : (2 <= ((@Zlength Z) (text)))) (PreH19 : (((@Zlength Z) (text)) <= 200000)) (PreH20 : (1 <= w)) (PreH21 : (w < ((@Zlength Z) (text)))) (PreH22 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH23 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH24 : (((@Zlength Z) (ql_data)) = m)) (PreH25 : (((@Zlength Z) (qr_data)) = m)) (PreH26 : (((@Zlength Z) (qk_data)) = m)) (PreH27 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH28 : (0 <= i)) (PreH29 : (i <= ((n - w ) + 1 ))) (PreH30 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH31 : (((@Zlength Z) (position_values)) = 18)) (PreH32 : (DigitPrefixSums text prefix_values n )) (PreH33 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH34 : (FlatPositionsPrefix text w i position_values )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  ((( &( "r" ) )) # Int  |-> (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_48 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) < 0)) (PreH2 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH3 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH4 : (i <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (m <= INT_MAX)) (PreH7 : (w <= INT_MAX)) (PreH8 : (i >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (w >= INT_MIN)) (PreH12 : ((i + w ) <= n)) (PreH13 : (n = ((@Zlength Z) (text)))) (PreH14 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH15 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH16 : (pre <> 0)) (PreH17 : (2 <= ((@Zlength Z) (text)))) (PreH18 : (((@Zlength Z) (text)) <= 200000)) (PreH19 : (1 <= w)) (PreH20 : (w < ((@Zlength Z) (text)))) (PreH21 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH22 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH23 : (((@Zlength Z) (ql_data)) = m)) (PreH24 : (((@Zlength Z) (qr_data)) = m)) (PreH25 : (((@Zlength Z) (qk_data)) = m)) (PreH26 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH27 : (0 <= i)) (PreH28 : (i <= ((n - w ) + 1 ))) (PreH29 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH30 : (((@Zlength Z) (position_values)) = 18)) (PreH31 : (DigitPrefixSums text prefix_values n )) (PreH32 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH33 : (FlatPositionsPrefix text w i position_values )),
+  (IntArray.full ( &( "pos" ) ) 18 ((@replace_Znth Z) ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) )) ((i + 1 )) (position_values)) )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_49 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) < 0)) (PreH2 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH3 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH4 : (i <= INT_MAX)) (PreH5 : (n <= INT_MAX)) (PreH6 : (m <= INT_MAX)) (PreH7 : (w <= INT_MAX)) (PreH8 : (i >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (w >= INT_MIN)) (PreH12 : ((i + w ) <= n)) (PreH13 : (n = ((@Zlength Z) (text)))) (PreH14 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH15 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH16 : (pre <> 0)) (PreH17 : (2 <= ((@Zlength Z) (text)))) (PreH18 : (((@Zlength Z) (text)) <= 200000)) (PreH19 : (1 <= w)) (PreH20 : (w < ((@Zlength Z) (text)))) (PreH21 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH22 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH23 : (((@Zlength Z) (ql_data)) = m)) (PreH24 : (((@Zlength Z) (qr_data)) = m)) (PreH25 : (((@Zlength Z) (qk_data)) = m)) (PreH26 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH27 : (0 <= i)) (PreH28 : (i <= ((n - w ) + 1 ))) (PreH29 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH30 : (((@Zlength Z) (position_values)) = 18)) (PreH31 : (DigitPrefixSums text prefix_values n )) (PreH32 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH33 : (FlatPositionsPrefix text w i position_values )),
+  (IntArray.full ( &( "pos" ) ) 18 ((@replace_Znth Z) ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) )) ((i + 1 )) (position_values)) )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_50 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 ) position_values 0) < 0)) (PreH2 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH3 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH4 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (w <= INT_MAX)) (PreH9 : (i >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (m >= INT_MIN)) (PreH12 : (w >= INT_MIN)) (PreH13 : ((i + w ) <= n)) (PreH14 : (n = ((@Zlength Z) (text)))) (PreH15 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH16 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH17 : (pre <> 0)) (PreH18 : (2 <= ((@Zlength Z) (text)))) (PreH19 : (((@Zlength Z) (text)) <= 200000)) (PreH20 : (1 <= w)) (PreH21 : (w < ((@Zlength Z) (text)))) (PreH22 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH23 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH24 : (((@Zlength Z) (ql_data)) = m)) (PreH25 : (((@Zlength Z) (qr_data)) = m)) (PreH26 : (((@Zlength Z) (qk_data)) = m)) (PreH27 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH28 : (0 <= i)) (PreH29 : (i <= ((n - w ) + 1 ))) (PreH30 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH31 : (((@Zlength Z) (position_values)) = 18)) (PreH32 : (DigitPrefixSums text prefix_values n )) (PreH33 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH34 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full ( &( "pos" ) ) 18 ((@replace_Znth Z) (((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 )) ((i + 1 )) (position_values)) )
   **  (IntArray.full pre (n + 1 ) prefix_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -1485,7 +1945,33 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_48 :=
+Definition solver_safety_wit_51 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 ) position_values 0) < 0)) (PreH2 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH3 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH4 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (w <= INT_MAX)) (PreH9 : (i >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (m >= INT_MIN)) (PreH12 : (w >= INT_MIN)) (PreH13 : ((i + w ) <= n)) (PreH14 : (n = ((@Zlength Z) (text)))) (PreH15 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH16 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH17 : (pre <> 0)) (PreH18 : (2 <= ((@Zlength Z) (text)))) (PreH19 : (((@Zlength Z) (text)) <= 200000)) (PreH20 : (1 <= w)) (PreH21 : (w < ((@Zlength Z) (text)))) (PreH22 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH23 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH24 : (((@Zlength Z) (ql_data)) = m)) (PreH25 : (((@Zlength Z) (qr_data)) = m)) (PreH26 : (((@Zlength Z) (qk_data)) = m)) (PreH27 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH28 : (0 <= i)) (PreH29 : (i <= ((n - w ) + 1 ))) (PreH30 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH31 : (((@Zlength Z) (position_values)) = 18)) (PreH32 : (DigitPrefixSums text prefix_values n )) (PreH33 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH34 : (FlatPositionsPrefix text w i position_values )),
+  (IntArray.full ( &( "pos" ) ) 18 ((@replace_Znth Z) (((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 )) ((i + 1 )) (position_values)) )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_52 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 ) position_values 0) >= 0)) (PreH2 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH3 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH4 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (w <= INT_MAX)) (PreH9 : (i >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (m >= INT_MIN)) (PreH12 : (w >= INT_MIN)) (PreH13 : ((i + w ) <= n)) (PreH14 : (n = ((@Zlength Z) (text)))) (PreH15 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH16 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH17 : (pre <> 0)) (PreH18 : (2 <= ((@Zlength Z) (text)))) (PreH19 : (((@Zlength Z) (text)) <= 200000)) (PreH20 : (1 <= w)) (PreH21 : (w < ((@Zlength Z) (text)))) (PreH22 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH23 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH24 : (((@Zlength Z) (ql_data)) = m)) (PreH25 : (((@Zlength Z) (qr_data)) = m)) (PreH26 : (((@Zlength Z) (qk_data)) = m)) (PreH27 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH28 : (0 <= i)) (PreH29 : (i <= ((n - w ) + 1 ))) (PreH30 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH31 : (((@Zlength Z) (position_values)) = 18)) (PreH32 : (DigitPrefixSums text prefix_values n )) (PreH33 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH34 : (FlatPositionsPrefix text w i position_values )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (IntArray.full pre (n + 1 ) prefix_values )
@@ -1511,7 +1997,33 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_49 :=
+Definition solver_safety_wit_53 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) + 1 ) position_values 0) >= 0)) (PreH2 : ((Znth (2 * (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH3 : (0 <= (((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ))) (PreH4 : ((((Znth (i + w ) prefix_values 0) - (Znth i prefix_values 0) ) % ( 9 ) ) < 9)) (PreH5 : (i <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (w <= INT_MAX)) (PreH9 : (i >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (m >= INT_MIN)) (PreH12 : (w >= INT_MIN)) (PreH13 : ((i + w ) <= n)) (PreH14 : (n = ((@Zlength Z) (text)))) (PreH15 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH16 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH17 : (pre <> 0)) (PreH18 : (2 <= ((@Zlength Z) (text)))) (PreH19 : (((@Zlength Z) (text)) <= 200000)) (PreH20 : (1 <= w)) (PreH21 : (w < ((@Zlength Z) (text)))) (PreH22 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH23 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH24 : (((@Zlength Z) (ql_data)) = m)) (PreH25 : (((@Zlength Z) (qr_data)) = m)) (PreH26 : (((@Zlength Z) (qk_data)) = m)) (PreH27 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH28 : (0 <= i)) (PreH29 : (i <= ((n - w ) + 1 ))) (PreH30 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH31 : (((@Zlength Z) (position_values)) = 18)) (PreH32 : (DigitPrefixSums text prefix_values n )) (PreH33 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH34 : (FlatPositionsPrefix text w i position_values )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.undef_full out1 m )
+  **  (IntArray.undef_full out2 m )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_54 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (n: Z) (pre: Z) (i: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((i + w ) > n)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= i)) (PreH17 : (i <= ((n - w ) + 1 ))) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w i position_values )),
   ((( &( "z" ) )) # Int  |->_)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -1537,181 +2049,10 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_50 :=
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
-  ((( &( "best2" ) )) # Int  |->_)
-  **  ((( &( "best1" ) )) # Int  |-> (Z.shiftl 1 30))
-  **  (IntArray.full pre (n + 1 ) prefix_values )
-  **  ((( &( "v" ) )) # Int  |-> (((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) % ( 9 ) ))
-  **  (IntArray.full qk m qk_data )
-  **  ((( &( "k" ) )) # Int  |-> (Znth z qk_data 0))
-  **  (IntArray.full qr m qr_data )
-  **  ((( &( "r" ) )) # Int  |-> (Znth z qr_data 0))
-  **  (IntArray.full ql m ql_data )
-  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "l" ) )) # Int  |-> (Znth z ql_data 0))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql)
-  **  ((( &( "qr" ) )) # Ptr  |-> qr)
-  **  ((( &( "qk" ) )) # Ptr  |-> qk)
-  **  ((( &( "out1" ) )) # Ptr  |-> out1)
-  **  ((( &( "out2" ) )) # Ptr  |-> out2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "z" ) )) # Int  |-> z)
-  **  (IntArray.seg out1 0 z out1_prefix )
-  **  (IntArray.undef_seg out1 z m )
-  **  (IntArray.seg out2 0 z out2_prefix )
-  **  (IntArray.undef_seg out2 z m )
-  **  (IntArray.full ( &( "pos" ) ) 18 position_values )
-|--
-  “ ((signed_last_nbits ((1 * (2^30) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^30) )) (32))) ”
-  &&  “ (30 <= 31) ”
-  &&  “ (0 <= 30) ”
-.
-
-Definition solver_safety_wit_51 :=
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
-  ((( &( "best2" ) )) # Int  |->_)
-  **  ((( &( "best1" ) )) # Int  |-> (Z.shiftl 1 30))
-  **  (IntArray.full pre (n + 1 ) prefix_values )
-  **  ((( &( "v" ) )) # Int  |-> (((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) % ( 9 ) ))
-  **  (IntArray.full qk m qk_data )
-  **  ((( &( "k" ) )) # Int  |-> (Znth z qk_data 0))
-  **  (IntArray.full qr m qr_data )
-  **  ((( &( "r" ) )) # Int  |-> (Znth z qr_data 0))
-  **  (IntArray.full ql m ql_data )
-  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "l" ) )) # Int  |-> (Znth z ql_data 0))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql)
-  **  ((( &( "qr" ) )) # Ptr  |-> qr)
-  **  ((( &( "qk" ) )) # Ptr  |-> qk)
-  **  ((( &( "out1" ) )) # Ptr  |-> out1)
-  **  ((( &( "out2" ) )) # Ptr  |-> out2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "z" ) )) # Int  |-> z)
-  **  (IntArray.seg out1 0 z out1_prefix )
-  **  (IntArray.undef_seg out1 z m )
-  **  (IntArray.seg out2 0 z out2_prefix )
-  **  (IntArray.undef_seg out2 z m )
-  **  (IntArray.full ( &( "pos" ) ) 18 position_values )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition solver_safety_wit_52 :=
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
-  ((( &( "best2" ) )) # Int  |->_)
-  **  ((( &( "best1" ) )) # Int  |-> (Z.shiftl 1 30))
-  **  (IntArray.full pre (n + 1 ) prefix_values )
-  **  ((( &( "v" ) )) # Int  |-> (((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) % ( 9 ) ))
-  **  (IntArray.full qk m qk_data )
-  **  ((( &( "k" ) )) # Int  |-> (Znth z qk_data 0))
-  **  (IntArray.full qr m qr_data )
-  **  ((( &( "r" ) )) # Int  |-> (Znth z qr_data 0))
-  **  (IntArray.full ql m ql_data )
-  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "l" ) )) # Int  |-> (Znth z ql_data 0))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql)
-  **  ((( &( "qr" ) )) # Ptr  |-> qr)
-  **  ((( &( "qk" ) )) # Ptr  |-> qk)
-  **  ((( &( "out1" ) )) # Ptr  |-> out1)
-  **  ((( &( "out2" ) )) # Ptr  |-> out2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "z" ) )) # Int  |-> z)
-  **  (IntArray.seg out1 0 z out1_prefix )
-  **  (IntArray.undef_seg out1 z m )
-  **  (IntArray.seg out2 0 z out2_prefix )
-  **  (IntArray.undef_seg out2 z m )
-  **  (IntArray.full ( &( "pos" ) ) 18 position_values )
-|--
-  “ (30 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 30) ”
-.
-
-Definition solver_safety_wit_53 :=
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
-  ((( &( "best1" ) )) # Int  |->_)
-  **  (IntArray.full pre (n + 1 ) prefix_values )
-  **  ((( &( "v" ) )) # Int  |-> (((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) % ( 9 ) ))
-  **  (IntArray.full qk m qk_data )
-  **  ((( &( "k" ) )) # Int  |-> (Znth z qk_data 0))
-  **  (IntArray.full qr m qr_data )
-  **  ((( &( "r" ) )) # Int  |-> (Znth z qr_data 0))
-  **  (IntArray.full ql m ql_data )
-  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "l" ) )) # Int  |-> (Znth z ql_data 0))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql)
-  **  ((( &( "qr" ) )) # Ptr  |-> qr)
-  **  ((( &( "qk" ) )) # Ptr  |-> qk)
-  **  ((( &( "out1" ) )) # Ptr  |-> out1)
-  **  ((( &( "out2" ) )) # Ptr  |-> out2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "z" ) )) # Int  |-> z)
-  **  (IntArray.seg out1 0 z out1_prefix )
-  **  (IntArray.undef_seg out1 z m )
-  **  (IntArray.seg out2 0 z out2_prefix )
-  **  (IntArray.undef_seg out2 z m )
-  **  (IntArray.full ( &( "pos" ) ) 18 position_values )
-|--
-  “ ((signed_last_nbits ((1 * (2^30) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^30) )) (32))) ”
-  &&  “ (30 <= 31) ”
-  &&  “ (0 <= 30) ”
-.
-
-Definition solver_safety_wit_54 :=
-forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
-  ((( &( "best1" ) )) # Int  |->_)
-  **  (IntArray.full pre (n + 1 ) prefix_values )
-  **  ((( &( "v" ) )) # Int  |-> (((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) % ( 9 ) ))
-  **  (IntArray.full qk m qk_data )
-  **  ((( &( "k" ) )) # Int  |-> (Znth z qk_data 0))
-  **  (IntArray.full qr m qr_data )
-  **  ((( &( "r" ) )) # Int  |-> (Znth z qr_data 0))
-  **  (IntArray.full ql m ql_data )
-  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
-  **  ((( &( "l" ) )) # Int  |-> (Znth z ql_data 0))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "ql" ) )) # Ptr  |-> ql)
-  **  ((( &( "qr" ) )) # Ptr  |-> qr)
-  **  ((( &( "qk" ) )) # Ptr  |-> qk)
-  **  ((( &( "out1" ) )) # Ptr  |-> out1)
-  **  ((( &( "out2" ) )) # Ptr  |-> out2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "z" ) )) # Int  |-> z)
-  **  (IntArray.seg out1 0 z out1_prefix )
-  **  (IntArray.undef_seg out1 z m )
-  **  (IntArray.seg out2 0 z out2_prefix )
-  **  (IntArray.undef_seg out2 z m )
-  **  (IntArray.full ( &( "pos" ) ) 18 position_values )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
 Definition solver_safety_wit_55 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
-  ((( &( "best1" ) )) # Int  |->_)
+  ((( &( "best2" ) )) # Int  |->_)
+  **  ((( &( "best1" ) )) # Int  |-> (Z.shiftl 1 30))
   **  (IntArray.full pre (n + 1 ) prefix_values )
   **  ((( &( "v" ) )) # Int  |-> (((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) % ( 9 ) ))
   **  (IntArray.full qk m qk_data )
@@ -1738,11 +2079,184 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   **  (IntArray.undef_seg out2 z m )
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
 |--
-  “ (30 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 30) ”
+  “ ((Z.shiftl 1 30) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 30)) ”
+  &&  “ (0 <= 1) ”
+  &&  “ (30 <= 31) ”
+  &&  “ (0 <= 30) ”
 .
 
 Definition solver_safety_wit_56 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
+  ((( &( "best2" ) )) # Int  |->_)
+  **  ((( &( "best1" ) )) # Int  |-> (Z.shiftl 1 30))
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  ((( &( "v" ) )) # Int  |-> (((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) % ( 9 ) ))
+  **  (IntArray.full qk m qk_data )
+  **  ((( &( "k" ) )) # Int  |-> (Znth z qk_data 0))
+  **  (IntArray.full qr m qr_data )
+  **  ((( &( "r" ) )) # Int  |-> (Znth z qr_data 0))
+  **  (IntArray.full ql m ql_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "l" ) )) # Int  |-> (Znth z ql_data 0))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full ( &( "pos" ) ) 18 position_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_57 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
+  ((( &( "best2" ) )) # Int  |->_)
+  **  ((( &( "best1" ) )) # Int  |-> (Z.shiftl 1 30))
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  ((( &( "v" ) )) # Int  |-> (((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) % ( 9 ) ))
+  **  (IntArray.full qk m qk_data )
+  **  ((( &( "k" ) )) # Int  |-> (Znth z qk_data 0))
+  **  (IntArray.full qr m qr_data )
+  **  ((( &( "r" ) )) # Int  |-> (Znth z qr_data 0))
+  **  (IntArray.full ql m ql_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "l" ) )) # Int  |-> (Znth z ql_data 0))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full ( &( "pos" ) ) 18 position_values )
+|--
+  “ (30 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 30) ”
+.
+
+Definition solver_safety_wit_58 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
+  ((( &( "best1" ) )) # Int  |->_)
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  ((( &( "v" ) )) # Int  |-> (((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) % ( 9 ) ))
+  **  (IntArray.full qk m qk_data )
+  **  ((( &( "k" ) )) # Int  |-> (Znth z qk_data 0))
+  **  (IntArray.full qr m qr_data )
+  **  ((( &( "r" ) )) # Int  |-> (Znth z qr_data 0))
+  **  (IntArray.full ql m ql_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "l" ) )) # Int  |-> (Znth z ql_data 0))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full ( &( "pos" ) ) 18 position_values )
+|--
+  “ ((Z.shiftl 1 30) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 30)) ”
+  &&  “ (0 <= 1) ”
+  &&  “ (30 <= 31) ”
+  &&  “ (0 <= 30) ”
+.
+
+Definition solver_safety_wit_59 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
+  ((( &( "best1" ) )) # Int  |->_)
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  ((( &( "v" ) )) # Int  |-> (((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) % ( 9 ) ))
+  **  (IntArray.full qk m qk_data )
+  **  ((( &( "k" ) )) # Int  |-> (Znth z qk_data 0))
+  **  (IntArray.full qr m qr_data )
+  **  ((( &( "r" ) )) # Int  |-> (Znth z qr_data 0))
+  **  (IntArray.full ql m ql_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "l" ) )) # Int  |-> (Znth z ql_data 0))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full ( &( "pos" ) ) 18 position_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_60 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
+  ((( &( "best1" ) )) # Int  |->_)
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  ((( &( "v" ) )) # Int  |-> (((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) % ( 9 ) ))
+  **  (IntArray.full qk m qk_data )
+  **  ((( &( "k" ) )) # Int  |-> (Znth z qk_data 0))
+  **  (IntArray.full qr m qr_data )
+  **  ((( &( "r" ) )) # Int  |-> (Znth z qr_data 0))
+  **  (IntArray.full ql m ql_data )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "l" ) )) # Int  |-> (Znth z ql_data 0))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full ( &( "pos" ) ) 18 position_values )
+|--
+  “ (30 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 30) ”
+.
+
+Definition solver_safety_wit_61 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
   (IntArray.full pre (n + 1 ) prefix_values )
   **  ((( &( "v" ) )) # Int  |->_)
@@ -1774,7 +2288,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ (9 <> 0) ”
 .
 
-Definition solver_safety_wit_57 :=
+Definition solver_safety_wit_62 :=
 (
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
   (IntArray.full pre (n + 1 ) prefix_values )
@@ -1838,7 +2352,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= ((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) )) ”
 ).
 
-Definition solver_safety_wit_57_split_goal_1 :=
+Definition solver_safety_wit_62_split_goal_1 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
   (IntArray.full pre (n + 1 ) prefix_values )
   **  ((( &( "v" ) )) # Int  |->_)
@@ -1869,7 +2383,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   “ (((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_57_split_goal_2 :=
+Definition solver_safety_wit_62_split_goal_2 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
   (IntArray.full pre (n + 1 ) prefix_values )
   **  ((( &( "v" ) )) # Int  |->_)
@@ -1900,7 +2414,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   “ ((INT_MIN) <= ((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) )) ”
 .
 
-Definition solver_safety_wit_58 :=
+Definition solver_safety_wit_63 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
   (IntArray.full pre (n + 1 ) prefix_values )
   **  ((( &( "v" ) )) # Int  |->_)
@@ -1932,7 +2446,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= ((Znth z ql_data 0) - 1 )) ”
 .
 
-Definition solver_safety_wit_59 :=
+Definition solver_safety_wit_64 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
   (IntArray.full pre (n + 1 ) prefix_values )
   **  ((( &( "v" ) )) # Int  |->_)
@@ -1964,7 +2478,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_60 :=
+Definition solver_safety_wit_65 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z <= m)) (PreH18 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH19 : (((@Zlength Z) (position_values)) = 18)) (PreH20 : (DigitPrefixSums text prefix_values n )) (PreH21 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH22 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH23 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
   (IntArray.full pre (n + 1 ) prefix_values )
   **  ((( &( "v" ) )) # Int  |->_)
@@ -1996,7 +2510,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 9) ”
 .
 
-Definition solver_safety_wit_61 :=
+Definition solver_safety_wit_66 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (0 <= (((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH2 : ((((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) % ( 9 ) ) < 9)) (PreH3 : (z <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (m <= INT_MAX)) (PreH6 : (w <= INT_MAX)) (PreH7 : ((Znth z ql_data 0) <= INT_MAX)) (PreH8 : ((Znth z qr_data 0) <= INT_MAX)) (PreH9 : ((Znth z qk_data 0) <= INT_MAX)) (PreH10 : ((Z.shiftl 1 30) <= INT_MAX)) (PreH11 : (z >= INT_MIN)) (PreH12 : (n >= INT_MIN)) (PreH13 : (m >= INT_MIN)) (PreH14 : (w >= INT_MIN)) (PreH15 : ((Znth z ql_data 0) >= INT_MIN)) (PreH16 : ((Znth z qr_data 0) >= INT_MIN)) (PreH17 : ((Znth z qk_data 0) >= INT_MIN)) (PreH18 : ((Z.shiftl 1 30) >= INT_MIN)) (PreH19 : (z < m)) (PreH20 : (n = ((@Zlength Z) (text)))) (PreH21 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH22 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH23 : (pre <> 0)) (PreH24 : (2 <= ((@Zlength Z) (text)))) (PreH25 : (((@Zlength Z) (text)) <= 200000)) (PreH26 : (1 <= w)) (PreH27 : (w < ((@Zlength Z) (text)))) (PreH28 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH29 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH30 : (((@Zlength Z) (ql_data)) = m)) (PreH31 : (((@Zlength Z) (qr_data)) = m)) (PreH32 : (((@Zlength Z) (qk_data)) = m)) (PreH33 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH34 : (0 <= z)) (PreH35 : (z <= m)) (PreH36 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH37 : (((@Zlength Z) (position_values)) = 18)) (PreH38 : (DigitPrefixSums text prefix_values n )) (PreH39 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH40 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH41 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )),
   ((( &( "a" ) )) # Int  |->_)
   **  ((( &( "v" ) )) # Int  |-> (((Znth (Znth z qr_data 0) prefix_values 0) - (Znth ((Znth z ql_data 0) - 1 ) prefix_values 0) ) % ( 9 ) ))
@@ -2031,7 +2545,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_62 :=
+Definition solver_safety_wit_67 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (n = ((@Zlength Z) (text)))) (PreH2 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH3 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH4 : (pre <> 0)) (PreH5 : (2 <= ((@Zlength Z) (text)))) (PreH6 : (((@Zlength Z) (text)) <= 200000)) (PreH7 : (1 <= w)) (PreH8 : (w < ((@Zlength Z) (text)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH10 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH11 : (((@Zlength Z) (ql_data)) = m)) (PreH12 : (((@Zlength Z) (qr_data)) = m)) (PreH13 : (((@Zlength Z) (qk_data)) = m)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH15 : (0 <= z)) (PreH16 : (z < m)) (PreH17 : (0 <= a)) (PreH18 : (a <= 9)) (PreH19 : (l = (Znth z ql_data 0))) (PreH20 : (r = (Znth z qr_data 0))) (PreH21 : (k = (Znth z qk_data 0))) (PreH22 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH23 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH24 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH25 : (1 <= l)) (PreH26 : (l <= r)) (PreH27 : (r <= n)) (PreH28 : (0 <= k)) (PreH29 : (k < 9)) (PreH30 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH31 : (0 <= v)) (PreH32 : (v < 9)) (PreH33 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (position_values)) = 18)) (PreH35 : (DigitPrefixSums text prefix_values n )) (PreH36 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH37 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH38 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH39 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "w" ) )) # Int  |-> w)
@@ -2066,7 +2580,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 9) ”
 .
 
-Definition solver_safety_wit_63 :=
+Definition solver_safety_wit_68 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z < m)) (PreH18 : (0 <= a)) (PreH19 : (a <= 9)) (PreH20 : (l = (Znth z ql_data 0))) (PreH21 : (r = (Znth z qr_data 0))) (PreH22 : (k = (Znth z qk_data 0))) (PreH23 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH24 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH25 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH26 : (1 <= l)) (PreH27 : (l <= r)) (PreH28 : (r <= n)) (PreH29 : (0 <= k)) (PreH30 : (k < 9)) (PreH31 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH32 : (0 <= v)) (PreH33 : (v < 9)) (PreH34 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH35 : (((@Zlength Z) (position_values)) = 18)) (PreH36 : (DigitPrefixSums text prefix_values n )) (PreH37 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH38 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH39 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH40 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "b" ) )) # Int  |->_)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -2102,7 +2616,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ (9 <> 0) ”
 .
 
-Definition solver_safety_wit_64 :=
+Definition solver_safety_wit_69 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z < m)) (PreH18 : (0 <= a)) (PreH19 : (a <= 9)) (PreH20 : (l = (Znth z ql_data 0))) (PreH21 : (r = (Znth z qr_data 0))) (PreH22 : (k = (Znth z qk_data 0))) (PreH23 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH24 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH25 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH26 : (1 <= l)) (PreH27 : (l <= r)) (PreH28 : (r <= n)) (PreH29 : (0 <= k)) (PreH30 : (k < 9)) (PreH31 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH32 : (0 <= v)) (PreH33 : (v < 9)) (PreH34 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH35 : (((@Zlength Z) (position_values)) = 18)) (PreH36 : (DigitPrefixSums text prefix_values n )) (PreH37 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH38 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH39 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH40 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "b" ) )) # Int  |->_)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -2138,7 +2652,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (k - (a * v ) )) ”
 .
 
-Definition solver_safety_wit_65 :=
+Definition solver_safety_wit_70 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z < m)) (PreH18 : (0 <= a)) (PreH19 : (a <= 9)) (PreH20 : (l = (Znth z ql_data 0))) (PreH21 : (r = (Znth z qr_data 0))) (PreH22 : (k = (Znth z qk_data 0))) (PreH23 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH24 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH25 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH26 : (1 <= l)) (PreH27 : (l <= r)) (PreH28 : (r <= n)) (PreH29 : (0 <= k)) (PreH30 : (k < 9)) (PreH31 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH32 : (0 <= v)) (PreH33 : (v < 9)) (PreH34 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH35 : (((@Zlength Z) (position_values)) = 18)) (PreH36 : (DigitPrefixSums text prefix_values n )) (PreH37 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH38 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH39 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH40 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "b" ) )) # Int  |->_)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -2174,7 +2688,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a * v )) ”
 .
 
-Definition solver_safety_wit_66 :=
+Definition solver_safety_wit_71 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z < m)) (PreH18 : (0 <= a)) (PreH19 : (a <= 9)) (PreH20 : (l = (Znth z ql_data 0))) (PreH21 : (r = (Znth z qr_data 0))) (PreH22 : (k = (Znth z qk_data 0))) (PreH23 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH24 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH25 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH26 : (1 <= l)) (PreH27 : (l <= r)) (PreH28 : (r <= n)) (PreH29 : (0 <= k)) (PreH30 : (k < 9)) (PreH31 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH32 : (0 <= v)) (PreH33 : (v < 9)) (PreH34 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH35 : (((@Zlength Z) (position_values)) = 18)) (PreH36 : (DigitPrefixSums text prefix_values n )) (PreH37 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH38 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH39 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH40 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "b" ) )) # Int  |->_)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -2210,7 +2724,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 9) ”
 .
 
-Definition solver_safety_wit_67 :=
+Definition solver_safety_wit_72 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a < 9)) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z < m)) (PreH18 : (0 <= a)) (PreH19 : (a <= 9)) (PreH20 : (l = (Znth z ql_data 0))) (PreH21 : (r = (Znth z qr_data 0))) (PreH22 : (k = (Znth z qk_data 0))) (PreH23 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH24 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH25 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH26 : (1 <= l)) (PreH27 : (l <= r)) (PreH28 : (r <= n)) (PreH29 : (0 <= k)) (PreH30 : (k < 9)) (PreH31 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH32 : (0 <= v)) (PreH33 : (v < 9)) (PreH34 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH35 : (((@Zlength Z) (position_values)) = 18)) (PreH36 : (DigitPrefixSums text prefix_values n )) (PreH37 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH38 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH39 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH40 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "b" ) )) # Int  |-> ((k - (a * v ) ) % ( 9 ) ))
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -2246,7 +2760,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_68 :=
+Definition solver_safety_wit_73 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH2 : (a < 9)) (PreH3 : (n = ((@Zlength Z) (text)))) (PreH4 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH5 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH6 : (pre <> 0)) (PreH7 : (2 <= ((@Zlength Z) (text)))) (PreH8 : (((@Zlength Z) (text)) <= 200000)) (PreH9 : (1 <= w)) (PreH10 : (w < ((@Zlength Z) (text)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH12 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH13 : (((@Zlength Z) (ql_data)) = m)) (PreH14 : (((@Zlength Z) (qr_data)) = m)) (PreH15 : (((@Zlength Z) (qk_data)) = m)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH17 : (0 <= z)) (PreH18 : (z < m)) (PreH19 : (0 <= a)) (PreH20 : (a <= 9)) (PreH21 : (l = (Znth z ql_data 0))) (PreH22 : (r = (Znth z qr_data 0))) (PreH23 : (k = (Znth z qk_data 0))) (PreH24 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH25 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH26 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH27 : (1 <= l)) (PreH28 : (l <= r)) (PreH29 : (r <= n)) (PreH30 : (0 <= k)) (PreH31 : (k < 9)) (PreH32 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH33 : (0 <= v)) (PreH34 : (v < 9)) (PreH35 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (position_values)) = 18)) (PreH37 : (DigitPrefixSums text prefix_values n )) (PreH38 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH39 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH40 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH41 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "b" ) )) # Int  |-> ((k - (a * v ) ) % ( 9 ) ))
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -2282,7 +2796,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (((k - (a * v ) ) % ( 9 ) ) + 9 )) ”
 .
 
-Definition solver_safety_wit_69 :=
+Definition solver_safety_wit_74 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH2 : (a < 9)) (PreH3 : (n = ((@Zlength Z) (text)))) (PreH4 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH5 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH6 : (pre <> 0)) (PreH7 : (2 <= ((@Zlength Z) (text)))) (PreH8 : (((@Zlength Z) (text)) <= 200000)) (PreH9 : (1 <= w)) (PreH10 : (w < ((@Zlength Z) (text)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH12 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH13 : (((@Zlength Z) (ql_data)) = m)) (PreH14 : (((@Zlength Z) (qr_data)) = m)) (PreH15 : (((@Zlength Z) (qk_data)) = m)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH17 : (0 <= z)) (PreH18 : (z < m)) (PreH19 : (0 <= a)) (PreH20 : (a <= 9)) (PreH21 : (l = (Znth z ql_data 0))) (PreH22 : (r = (Znth z qr_data 0))) (PreH23 : (k = (Znth z qk_data 0))) (PreH24 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH25 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH26 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH27 : (1 <= l)) (PreH28 : (l <= r)) (PreH29 : (r <= n)) (PreH30 : (0 <= k)) (PreH31 : (k < 9)) (PreH32 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH33 : (0 <= v)) (PreH34 : (v < 9)) (PreH35 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (position_values)) = 18)) (PreH37 : (DigitPrefixSums text prefix_values n )) (PreH38 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH39 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH40 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH41 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "b" ) )) # Int  |-> ((k - (a * v ) ) % ( 9 ) ))
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -2318,7 +2832,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 9) ”
 .
 
-Definition solver_safety_wit_70 :=
+Definition solver_safety_wit_75 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH2 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH3 : (best1 <= INT_MAX)) (PreH4 : (best2 <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : (k <= INT_MAX)) (PreH7 : (r <= INT_MAX)) (PreH8 : (l <= INT_MAX)) (PreH9 : (a <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (m <= INT_MAX)) (PreH13 : (w <= INT_MAX)) (PreH14 : (best1 >= INT_MIN)) (PreH15 : (best2 >= INT_MIN)) (PreH16 : (v >= INT_MIN)) (PreH17 : (k >= INT_MIN)) (PreH18 : (r >= INT_MIN)) (PreH19 : (l >= INT_MIN)) (PreH20 : (a >= INT_MIN)) (PreH21 : (z >= INT_MIN)) (PreH22 : (n >= INT_MIN)) (PreH23 : (m >= INT_MIN)) (PreH24 : (w >= INT_MIN)) (PreH25 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH26 : (a < 9)) (PreH27 : (n = ((@Zlength Z) (text)))) (PreH28 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH29 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH30 : (pre <> 0)) (PreH31 : (2 <= ((@Zlength Z) (text)))) (PreH32 : (((@Zlength Z) (text)) <= 200000)) (PreH33 : (1 <= w)) (PreH34 : (w < ((@Zlength Z) (text)))) (PreH35 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH36 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH37 : (((@Zlength Z) (ql_data)) = m)) (PreH38 : (((@Zlength Z) (qr_data)) = m)) (PreH39 : (((@Zlength Z) (qk_data)) = m)) (PreH40 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH41 : (0 <= z)) (PreH42 : (z < m)) (PreH43 : (0 <= a)) (PreH44 : (a <= 9)) (PreH45 : (l = (Znth z ql_data 0))) (PreH46 : (r = (Znth z qr_data 0))) (PreH47 : (k = (Znth z qk_data 0))) (PreH48 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH49 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH50 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH51 : (1 <= l)) (PreH52 : (l <= r)) (PreH53 : (r <= n)) (PreH54 : (0 <= k)) (PreH55 : (k < 9)) (PreH56 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH57 : (0 <= v)) (PreH58 : (v < 9)) (PreH59 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH60 : (((@Zlength Z) (position_values)) = 18)) (PreH61 : (DigitPrefixSums text prefix_values n )) (PreH62 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH63 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH64 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH65 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "b" ) )) # Int  |-> ((k - (a * v ) ) % ( 9 ) ))
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -2354,7 +2868,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (2 * a )) ”
 .
 
-Definition solver_safety_wit_71 :=
+Definition solver_safety_wit_76 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH2 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH3 : (best1 <= INT_MAX)) (PreH4 : (best2 <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : (k <= INT_MAX)) (PreH7 : (r <= INT_MAX)) (PreH8 : (l <= INT_MAX)) (PreH9 : (a <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (m <= INT_MAX)) (PreH13 : (w <= INT_MAX)) (PreH14 : (best1 >= INT_MIN)) (PreH15 : (best2 >= INT_MIN)) (PreH16 : (v >= INT_MIN)) (PreH17 : (k >= INT_MIN)) (PreH18 : (r >= INT_MIN)) (PreH19 : (l >= INT_MIN)) (PreH20 : (a >= INT_MIN)) (PreH21 : (z >= INT_MIN)) (PreH22 : (n >= INT_MIN)) (PreH23 : (m >= INT_MIN)) (PreH24 : (w >= INT_MIN)) (PreH25 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH26 : (a < 9)) (PreH27 : (n = ((@Zlength Z) (text)))) (PreH28 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH29 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH30 : (pre <> 0)) (PreH31 : (2 <= ((@Zlength Z) (text)))) (PreH32 : (((@Zlength Z) (text)) <= 200000)) (PreH33 : (1 <= w)) (PreH34 : (w < ((@Zlength Z) (text)))) (PreH35 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH36 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH37 : (((@Zlength Z) (ql_data)) = m)) (PreH38 : (((@Zlength Z) (qr_data)) = m)) (PreH39 : (((@Zlength Z) (qk_data)) = m)) (PreH40 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH41 : (0 <= z)) (PreH42 : (z < m)) (PreH43 : (0 <= a)) (PreH44 : (a <= 9)) (PreH45 : (l = (Znth z ql_data 0))) (PreH46 : (r = (Znth z qr_data 0))) (PreH47 : (k = (Znth z qk_data 0))) (PreH48 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH49 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH50 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH51 : (1 <= l)) (PreH52 : (l <= r)) (PreH53 : (r <= n)) (PreH54 : (0 <= k)) (PreH55 : (k < 9)) (PreH56 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH57 : (0 <= v)) (PreH58 : (v < 9)) (PreH59 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH60 : (((@Zlength Z) (position_values)) = 18)) (PreH61 : (DigitPrefixSums text prefix_values n )) (PreH62 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH63 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH64 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH65 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "b" ) )) # Int  |-> (((k - (a * v ) ) % ( 9 ) ) + 9 ))
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -2390,7 +2904,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (2 * a )) ”
 .
 
-Definition solver_safety_wit_72 :=
+Definition solver_safety_wit_77 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH2 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH3 : (best1 <= INT_MAX)) (PreH4 : (best2 <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : (k <= INT_MAX)) (PreH7 : (r <= INT_MAX)) (PreH8 : (l <= INT_MAX)) (PreH9 : (a <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (m <= INT_MAX)) (PreH13 : (w <= INT_MAX)) (PreH14 : (best1 >= INT_MIN)) (PreH15 : (best2 >= INT_MIN)) (PreH16 : (v >= INT_MIN)) (PreH17 : (k >= INT_MIN)) (PreH18 : (r >= INT_MIN)) (PreH19 : (l >= INT_MIN)) (PreH20 : (a >= INT_MIN)) (PreH21 : (z >= INT_MIN)) (PreH22 : (n >= INT_MIN)) (PreH23 : (m >= INT_MIN)) (PreH24 : (w >= INT_MIN)) (PreH25 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH26 : (a < 9)) (PreH27 : (n = ((@Zlength Z) (text)))) (PreH28 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH29 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH30 : (pre <> 0)) (PreH31 : (2 <= ((@Zlength Z) (text)))) (PreH32 : (((@Zlength Z) (text)) <= 200000)) (PreH33 : (1 <= w)) (PreH34 : (w < ((@Zlength Z) (text)))) (PreH35 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH36 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH37 : (((@Zlength Z) (ql_data)) = m)) (PreH38 : (((@Zlength Z) (qr_data)) = m)) (PreH39 : (((@Zlength Z) (qk_data)) = m)) (PreH40 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH41 : (0 <= z)) (PreH42 : (z < m)) (PreH43 : (0 <= a)) (PreH44 : (a <= 9)) (PreH45 : (l = (Znth z ql_data 0))) (PreH46 : (r = (Znth z qr_data 0))) (PreH47 : (k = (Znth z qk_data 0))) (PreH48 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH49 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH50 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH51 : (1 <= l)) (PreH52 : (l <= r)) (PreH53 : (r <= n)) (PreH54 : (0 <= k)) (PreH55 : (k < 9)) (PreH56 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH57 : (0 <= v)) (PreH58 : (v < 9)) (PreH59 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH60 : (((@Zlength Z) (position_values)) = 18)) (PreH61 : (DigitPrefixSums text prefix_values n )) (PreH62 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH63 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH64 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH65 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "b" ) )) # Int  |-> (((k - (a * v ) ) % ( 9 ) ) + 9 ))
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -2426,7 +2940,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_73 :=
+Definition solver_safety_wit_78 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH2 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH3 : (best1 <= INT_MAX)) (PreH4 : (best2 <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : (k <= INT_MAX)) (PreH7 : (r <= INT_MAX)) (PreH8 : (l <= INT_MAX)) (PreH9 : (a <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (m <= INT_MAX)) (PreH13 : (w <= INT_MAX)) (PreH14 : (best1 >= INT_MIN)) (PreH15 : (best2 >= INT_MIN)) (PreH16 : (v >= INT_MIN)) (PreH17 : (k >= INT_MIN)) (PreH18 : (r >= INT_MIN)) (PreH19 : (l >= INT_MIN)) (PreH20 : (a >= INT_MIN)) (PreH21 : (z >= INT_MIN)) (PreH22 : (n >= INT_MIN)) (PreH23 : (m >= INT_MIN)) (PreH24 : (w >= INT_MIN)) (PreH25 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH26 : (a < 9)) (PreH27 : (n = ((@Zlength Z) (text)))) (PreH28 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH29 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH30 : (pre <> 0)) (PreH31 : (2 <= ((@Zlength Z) (text)))) (PreH32 : (((@Zlength Z) (text)) <= 200000)) (PreH33 : (1 <= w)) (PreH34 : (w < ((@Zlength Z) (text)))) (PreH35 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH36 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH37 : (((@Zlength Z) (ql_data)) = m)) (PreH38 : (((@Zlength Z) (qr_data)) = m)) (PreH39 : (((@Zlength Z) (qk_data)) = m)) (PreH40 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH41 : (0 <= z)) (PreH42 : (z < m)) (PreH43 : (0 <= a)) (PreH44 : (a <= 9)) (PreH45 : (l = (Znth z ql_data 0))) (PreH46 : (r = (Znth z qr_data 0))) (PreH47 : (k = (Znth z qk_data 0))) (PreH48 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH49 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH50 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH51 : (1 <= l)) (PreH52 : (l <= r)) (PreH53 : (r <= n)) (PreH54 : (0 <= k)) (PreH55 : (k < 9)) (PreH56 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH57 : (0 <= v)) (PreH58 : (v < 9)) (PreH59 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH60 : (((@Zlength Z) (position_values)) = 18)) (PreH61 : (DigitPrefixSums text prefix_values n )) (PreH62 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH63 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH64 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH65 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "b" ) )) # Int  |-> ((k - (a * v ) ) % ( 9 ) ))
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -2462,7 +2976,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_74 :=
+Definition solver_safety_wit_79 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH2 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH3 : (best1 <= INT_MAX)) (PreH4 : (best2 <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : (k <= INT_MAX)) (PreH7 : (r <= INT_MAX)) (PreH8 : (l <= INT_MAX)) (PreH9 : (a <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (m <= INT_MAX)) (PreH13 : (w <= INT_MAX)) (PreH14 : (best1 >= INT_MIN)) (PreH15 : (best2 >= INT_MIN)) (PreH16 : (v >= INT_MIN)) (PreH17 : (k >= INT_MIN)) (PreH18 : (r >= INT_MIN)) (PreH19 : (l >= INT_MIN)) (PreH20 : (a >= INT_MIN)) (PreH21 : (z >= INT_MIN)) (PreH22 : (n >= INT_MIN)) (PreH23 : (m >= INT_MIN)) (PreH24 : (w >= INT_MIN)) (PreH25 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH26 : (a < 9)) (PreH27 : (n = ((@Zlength Z) (text)))) (PreH28 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH29 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH30 : (pre <> 0)) (PreH31 : (2 <= ((@Zlength Z) (text)))) (PreH32 : (((@Zlength Z) (text)) <= 200000)) (PreH33 : (1 <= w)) (PreH34 : (w < ((@Zlength Z) (text)))) (PreH35 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH36 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH37 : (((@Zlength Z) (ql_data)) = m)) (PreH38 : (((@Zlength Z) (qr_data)) = m)) (PreH39 : (((@Zlength Z) (qk_data)) = m)) (PreH40 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH41 : (0 <= z)) (PreH42 : (z < m)) (PreH43 : (0 <= a)) (PreH44 : (a <= 9)) (PreH45 : (l = (Znth z ql_data 0))) (PreH46 : (r = (Znth z qr_data 0))) (PreH47 : (k = (Znth z qk_data 0))) (PreH48 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH49 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH50 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH51 : (1 <= l)) (PreH52 : (l <= r)) (PreH53 : (r <= n)) (PreH54 : (0 <= k)) (PreH55 : (k < 9)) (PreH56 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH57 : (0 <= v)) (PreH58 : (v < 9)) (PreH59 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH60 : (((@Zlength Z) (position_values)) = 18)) (PreH61 : (DigitPrefixSums text prefix_values n )) (PreH62 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH63 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH64 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH65 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "b" ) )) # Int  |-> (((k - (a * v ) ) % ( 9 ) ) + 9 ))
@@ -2498,7 +3012,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_75 :=
+Definition solver_safety_wit_80 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH2 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH3 : (best1 <= INT_MAX)) (PreH4 : (best2 <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : (k <= INT_MAX)) (PreH7 : (r <= INT_MAX)) (PreH8 : (l <= INT_MAX)) (PreH9 : (a <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (m <= INT_MAX)) (PreH13 : (w <= INT_MAX)) (PreH14 : (best1 >= INT_MIN)) (PreH15 : (best2 >= INT_MIN)) (PreH16 : (v >= INT_MIN)) (PreH17 : (k >= INT_MIN)) (PreH18 : (r >= INT_MIN)) (PreH19 : (l >= INT_MIN)) (PreH20 : (a >= INT_MIN)) (PreH21 : (z >= INT_MIN)) (PreH22 : (n >= INT_MIN)) (PreH23 : (m >= INT_MIN)) (PreH24 : (w >= INT_MIN)) (PreH25 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH26 : (a < 9)) (PreH27 : (n = ((@Zlength Z) (text)))) (PreH28 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH29 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH30 : (pre <> 0)) (PreH31 : (2 <= ((@Zlength Z) (text)))) (PreH32 : (((@Zlength Z) (text)) <= 200000)) (PreH33 : (1 <= w)) (PreH34 : (w < ((@Zlength Z) (text)))) (PreH35 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH36 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH37 : (((@Zlength Z) (ql_data)) = m)) (PreH38 : (((@Zlength Z) (qr_data)) = m)) (PreH39 : (((@Zlength Z) (qk_data)) = m)) (PreH40 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH41 : (0 <= z)) (PreH42 : (z < m)) (PreH43 : (0 <= a)) (PreH44 : (a <= 9)) (PreH45 : (l = (Znth z ql_data 0))) (PreH46 : (r = (Znth z qr_data 0))) (PreH47 : (k = (Znth z qk_data 0))) (PreH48 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH49 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH50 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH51 : (1 <= l)) (PreH52 : (l <= r)) (PreH53 : (r <= n)) (PreH54 : (0 <= k)) (PreH55 : (k < 9)) (PreH56 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH57 : (0 <= v)) (PreH58 : (v < 9)) (PreH59 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH60 : (((@Zlength Z) (position_values)) = 18)) (PreH61 : (DigitPrefixSums text prefix_values n )) (PreH62 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH63 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH64 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH65 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "b" ) )) # Int  |-> ((k - (a * v ) ) % ( 9 ) ))
@@ -2534,7 +3048,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_76 :=
+Definition solver_safety_wit_81 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH4 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p2" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -2572,7 +3086,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 )) ”
 .
 
-Definition solver_safety_wit_77 :=
+Definition solver_safety_wit_82 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH4 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p2" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -2610,7 +3124,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) )) ”
 .
 
-Definition solver_safety_wit_78 :=
+Definition solver_safety_wit_83 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH4 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p2" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -2648,7 +3162,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_79 :=
+Definition solver_safety_wit_84 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH4 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p2" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -2686,7 +3200,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_80 :=
+Definition solver_safety_wit_85 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a <> (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH4 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p2" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -2724,7 +3238,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) )) ”
 .
 
-Definition solver_safety_wit_81 :=
+Definition solver_safety_wit_86 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a <> (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH4 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p2" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -2762,7 +3276,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_82 :=
+Definition solver_safety_wit_87 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH4 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p2" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -2800,7 +3314,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 )) ”
 .
 
-Definition solver_safety_wit_83 :=
+Definition solver_safety_wit_88 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH4 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p2" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -2838,7 +3352,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (2 * ((k - (a * v ) ) % ( 9 ) ) )) ”
 .
 
-Definition solver_safety_wit_84 :=
+Definition solver_safety_wit_89 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH4 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p2" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -2876,7 +3390,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_85 :=
+Definition solver_safety_wit_90 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH4 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p2" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -2914,7 +3428,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_86 :=
+Definition solver_safety_wit_91 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a <> ((k - (a * v ) ) % ( 9 ) ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH4 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p2" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -2952,7 +3466,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (2 * ((k - (a * v ) ) % ( 9 ) ) )) ”
 .
 
-Definition solver_safety_wit_87 :=
+Definition solver_safety_wit_92 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a <> ((k - (a * v ) ) % ( 9 ) ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH4 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p2" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -2990,7 +3504,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_88 :=
+Definition solver_safety_wit_93 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH2 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH3 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH4 : (best1 <= INT_MAX)) (PreH5 : (best2 <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : (k <= INT_MAX)) (PreH8 : (r <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (a <= INT_MAX)) (PreH11 : (z <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (m <= INT_MAX)) (PreH14 : (w <= INT_MAX)) (PreH15 : (best1 >= INT_MIN)) (PreH16 : (best2 >= INT_MIN)) (PreH17 : (v >= INT_MIN)) (PreH18 : (k >= INT_MIN)) (PreH19 : (r >= INT_MIN)) (PreH20 : (l >= INT_MIN)) (PreH21 : (a >= INT_MIN)) (PreH22 : (z >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : (m >= INT_MIN)) (PreH25 : (w >= INT_MIN)) (PreH26 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH27 : (a < 9)) (PreH28 : (n = ((@Zlength Z) (text)))) (PreH29 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH30 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH31 : (pre <> 0)) (PreH32 : (2 <= ((@Zlength Z) (text)))) (PreH33 : (((@Zlength Z) (text)) <= 200000)) (PreH34 : (1 <= w)) (PreH35 : (w < ((@Zlength Z) (text)))) (PreH36 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH37 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH38 : (((@Zlength Z) (ql_data)) = m)) (PreH39 : (((@Zlength Z) (qr_data)) = m)) (PreH40 : (((@Zlength Z) (qk_data)) = m)) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH42 : (0 <= z)) (PreH43 : (z < m)) (PreH44 : (0 <= a)) (PreH45 : (a <= 9)) (PreH46 : (l = (Znth z ql_data 0))) (PreH47 : (r = (Znth z qr_data 0))) (PreH48 : (k = (Znth z qk_data 0))) (PreH49 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH50 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH51 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH52 : (1 <= l)) (PreH53 : (l <= r)) (PreH54 : (r <= n)) (PreH55 : (0 <= k)) (PreH56 : (k < 9)) (PreH57 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH58 : (0 <= v)) (PreH59 : (v < 9)) (PreH60 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH61 : (((@Zlength Z) (position_values)) = 18)) (PreH62 : (DigitPrefixSums text prefix_values n )) (PreH63 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH64 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH65 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH66 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p1" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -3027,7 +3541,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (2 * a )) ”
 .
 
-Definition solver_safety_wit_89 :=
+Definition solver_safety_wit_94 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH2 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH3 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH4 : (best1 <= INT_MAX)) (PreH5 : (best2 <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : (k <= INT_MAX)) (PreH8 : (r <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (a <= INT_MAX)) (PreH11 : (z <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (m <= INT_MAX)) (PreH14 : (w <= INT_MAX)) (PreH15 : (best1 >= INT_MIN)) (PreH16 : (best2 >= INT_MIN)) (PreH17 : (v >= INT_MIN)) (PreH18 : (k >= INT_MIN)) (PreH19 : (r >= INT_MIN)) (PreH20 : (l >= INT_MIN)) (PreH21 : (a >= INT_MIN)) (PreH22 : (z >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : (m >= INT_MIN)) (PreH25 : (w >= INT_MIN)) (PreH26 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH27 : (a < 9)) (PreH28 : (n = ((@Zlength Z) (text)))) (PreH29 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH30 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH31 : (pre <> 0)) (PreH32 : (2 <= ((@Zlength Z) (text)))) (PreH33 : (((@Zlength Z) (text)) <= 200000)) (PreH34 : (1 <= w)) (PreH35 : (w < ((@Zlength Z) (text)))) (PreH36 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH37 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH38 : (((@Zlength Z) (ql_data)) = m)) (PreH39 : (((@Zlength Z) (qr_data)) = m)) (PreH40 : (((@Zlength Z) (qk_data)) = m)) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH42 : (0 <= z)) (PreH43 : (z < m)) (PreH44 : (0 <= a)) (PreH45 : (a <= 9)) (PreH46 : (l = (Znth z ql_data 0))) (PreH47 : (r = (Znth z qr_data 0))) (PreH48 : (k = (Znth z qk_data 0))) (PreH49 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH50 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH51 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH52 : (1 <= l)) (PreH53 : (l <= r)) (PreH54 : (r <= n)) (PreH55 : (0 <= k)) (PreH56 : (k < 9)) (PreH57 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH58 : (0 <= v)) (PreH59 : (v < 9)) (PreH60 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH61 : (((@Zlength Z) (position_values)) = 18)) (PreH62 : (DigitPrefixSums text prefix_values n )) (PreH63 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH64 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH65 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH66 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p1" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -3064,7 +3578,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_90 :=
+Definition solver_safety_wit_95 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH2 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH3 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH4 : (best1 <= INT_MAX)) (PreH5 : (best2 <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : (k <= INT_MAX)) (PreH8 : (r <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (a <= INT_MAX)) (PreH11 : (z <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (m <= INT_MAX)) (PreH14 : (w <= INT_MAX)) (PreH15 : (best1 >= INT_MIN)) (PreH16 : (best2 >= INT_MIN)) (PreH17 : (v >= INT_MIN)) (PreH18 : (k >= INT_MIN)) (PreH19 : (r >= INT_MIN)) (PreH20 : (l >= INT_MIN)) (PreH21 : (a >= INT_MIN)) (PreH22 : (z >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : (m >= INT_MIN)) (PreH25 : (w >= INT_MIN)) (PreH26 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH27 : (a < 9)) (PreH28 : (n = ((@Zlength Z) (text)))) (PreH29 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH30 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH31 : (pre <> 0)) (PreH32 : (2 <= ((@Zlength Z) (text)))) (PreH33 : (((@Zlength Z) (text)) <= 200000)) (PreH34 : (1 <= w)) (PreH35 : (w < ((@Zlength Z) (text)))) (PreH36 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH37 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH38 : (((@Zlength Z) (ql_data)) = m)) (PreH39 : (((@Zlength Z) (qr_data)) = m)) (PreH40 : (((@Zlength Z) (qk_data)) = m)) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH42 : (0 <= z)) (PreH43 : (z < m)) (PreH44 : (0 <= a)) (PreH45 : (a <= 9)) (PreH46 : (l = (Znth z ql_data 0))) (PreH47 : (r = (Znth z qr_data 0))) (PreH48 : (k = (Znth z qk_data 0))) (PreH49 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH50 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH51 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH52 : (1 <= l)) (PreH53 : (l <= r)) (PreH54 : (r <= n)) (PreH55 : (0 <= k)) (PreH56 : (k < 9)) (PreH57 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH58 : (0 <= v)) (PreH59 : (v < 9)) (PreH60 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH61 : (((@Zlength Z) (position_values)) = 18)) (PreH62 : (DigitPrefixSums text prefix_values n )) (PreH63 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH64 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH65 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH66 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p1" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -3101,7 +3615,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (2 * a )) ”
 .
 
-Definition solver_safety_wit_91 :=
+Definition solver_safety_wit_96 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH2 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH3 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH4 : (best1 <= INT_MAX)) (PreH5 : (best2 <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : (k <= INT_MAX)) (PreH8 : (r <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (a <= INT_MAX)) (PreH11 : (z <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (m <= INT_MAX)) (PreH14 : (w <= INT_MAX)) (PreH15 : (best1 >= INT_MIN)) (PreH16 : (best2 >= INT_MIN)) (PreH17 : (v >= INT_MIN)) (PreH18 : (k >= INT_MIN)) (PreH19 : (r >= INT_MIN)) (PreH20 : (l >= INT_MIN)) (PreH21 : (a >= INT_MIN)) (PreH22 : (z >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : (m >= INT_MIN)) (PreH25 : (w >= INT_MIN)) (PreH26 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH27 : (a < 9)) (PreH28 : (n = ((@Zlength Z) (text)))) (PreH29 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH30 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH31 : (pre <> 0)) (PreH32 : (2 <= ((@Zlength Z) (text)))) (PreH33 : (((@Zlength Z) (text)) <= 200000)) (PreH34 : (1 <= w)) (PreH35 : (w < ((@Zlength Z) (text)))) (PreH36 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH37 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH38 : (((@Zlength Z) (ql_data)) = m)) (PreH39 : (((@Zlength Z) (qr_data)) = m)) (PreH40 : (((@Zlength Z) (qk_data)) = m)) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH42 : (0 <= z)) (PreH43 : (z < m)) (PreH44 : (0 <= a)) (PreH45 : (a <= 9)) (PreH46 : (l = (Znth z ql_data 0))) (PreH47 : (r = (Znth z qr_data 0))) (PreH48 : (k = (Znth z qk_data 0))) (PreH49 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH50 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH51 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH52 : (1 <= l)) (PreH53 : (l <= r)) (PreH54 : (r <= n)) (PreH55 : (0 <= k)) (PreH56 : (k < 9)) (PreH57 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH58 : (0 <= v)) (PreH59 : (v < 9)) (PreH60 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH61 : (((@Zlength Z) (position_values)) = 18)) (PreH62 : (DigitPrefixSums text prefix_values n )) (PreH63 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH64 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH65 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH66 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   ((( &( "p1" ) )) # Int  |->_)
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
@@ -3138,7 +3652,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_92 :=
+Definition solver_safety_wit_97 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH4 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "p2" ) )) # Int  |-> (Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0))
@@ -3176,7 +3690,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_93 :=
+Definition solver_safety_wit_98 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a <> (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH4 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "p2" ) )) # Int  |-> (Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0))
@@ -3214,7 +3728,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_94 :=
+Definition solver_safety_wit_99 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH4 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "p2" ) )) # Int  |-> (Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0))
@@ -3252,7 +3766,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_95 :=
+Definition solver_safety_wit_100 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (a <> ((k - (a * v ) ) % ( 9 ) ))) (PreH2 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH3 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH4 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH5 : (best1 <= INT_MAX)) (PreH6 : (best2 <= INT_MAX)) (PreH7 : (v <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (a <= INT_MAX)) (PreH12 : (z <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (m <= INT_MAX)) (PreH15 : (w <= INT_MAX)) (PreH16 : (best1 >= INT_MIN)) (PreH17 : (best2 >= INT_MIN)) (PreH18 : (v >= INT_MIN)) (PreH19 : (k >= INT_MIN)) (PreH20 : (r >= INT_MIN)) (PreH21 : (l >= INT_MIN)) (PreH22 : (a >= INT_MIN)) (PreH23 : (z >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (m >= INT_MIN)) (PreH26 : (w >= INT_MIN)) (PreH27 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH28 : (a < 9)) (PreH29 : (n = ((@Zlength Z) (text)))) (PreH30 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH31 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH32 : (pre <> 0)) (PreH33 : (2 <= ((@Zlength Z) (text)))) (PreH34 : (((@Zlength Z) (text)) <= 200000)) (PreH35 : (1 <= w)) (PreH36 : (w < ((@Zlength Z) (text)))) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH38 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH39 : (((@Zlength Z) (ql_data)) = m)) (PreH40 : (((@Zlength Z) (qr_data)) = m)) (PreH41 : (((@Zlength Z) (qk_data)) = m)) (PreH42 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH43 : (0 <= z)) (PreH44 : (z < m)) (PreH45 : (0 <= a)) (PreH46 : (a <= 9)) (PreH47 : (l = (Znth z ql_data 0))) (PreH48 : (r = (Znth z qr_data 0))) (PreH49 : (k = (Znth z qk_data 0))) (PreH50 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH51 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH52 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH53 : (1 <= l)) (PreH54 : (l <= r)) (PreH55 : (r <= n)) (PreH56 : (0 <= k)) (PreH57 : (k < 9)) (PreH58 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH59 : (0 <= v)) (PreH60 : (v < 9)) (PreH61 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH62 : (((@Zlength Z) (position_values)) = 18)) (PreH63 : (DigitPrefixSums text prefix_values n )) (PreH64 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH65 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH66 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH67 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  ((( &( "p2" ) )) # Int  |-> (Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0))
@@ -3290,7 +3804,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_96 :=
+Definition solver_safety_wit_101 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) < best1)) (PreH2 : ((Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH3 : (a <> ((k - (a * v ) ) % ( 9 ) ))) (PreH4 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH5 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH6 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH7 : (best1 <= INT_MAX)) (PreH8 : (best2 <= INT_MAX)) (PreH9 : (v <= INT_MAX)) (PreH10 : (k <= INT_MAX)) (PreH11 : (r <= INT_MAX)) (PreH12 : (l <= INT_MAX)) (PreH13 : (a <= INT_MAX)) (PreH14 : (z <= INT_MAX)) (PreH15 : (n <= INT_MAX)) (PreH16 : (m <= INT_MAX)) (PreH17 : (w <= INT_MAX)) (PreH18 : (best1 >= INT_MIN)) (PreH19 : (best2 >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (k >= INT_MIN)) (PreH22 : (r >= INT_MIN)) (PreH23 : (l >= INT_MIN)) (PreH24 : (a >= INT_MIN)) (PreH25 : (z >= INT_MIN)) (PreH26 : (n >= INT_MIN)) (PreH27 : (m >= INT_MIN)) (PreH28 : (w >= INT_MIN)) (PreH29 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH30 : (a < 9)) (PreH31 : (n = ((@Zlength Z) (text)))) (PreH32 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH33 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH34 : (pre <> 0)) (PreH35 : (2 <= ((@Zlength Z) (text)))) (PreH36 : (((@Zlength Z) (text)) <= 200000)) (PreH37 : (1 <= w)) (PreH38 : (w < ((@Zlength Z) (text)))) (PreH39 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH40 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH41 : (((@Zlength Z) (ql_data)) = m)) (PreH42 : (((@Zlength Z) (qr_data)) = m)) (PreH43 : (((@Zlength Z) (qk_data)) = m)) (PreH44 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH45 : (0 <= z)) (PreH46 : (z < m)) (PreH47 : (0 <= a)) (PreH48 : (a <= 9)) (PreH49 : (l = (Znth z ql_data 0))) (PreH50 : (r = (Znth z qr_data 0))) (PreH51 : (k = (Znth z qk_data 0))) (PreH52 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH53 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH54 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH55 : (1 <= l)) (PreH56 : (l <= r)) (PreH57 : (r <= n)) (PreH58 : (0 <= k)) (PreH59 : (k < 9)) (PreH60 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH61 : (0 <= v)) (PreH62 : (v < 9)) (PreH63 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH64 : (((@Zlength Z) (position_values)) = 18)) (PreH65 : (DigitPrefixSums text prefix_values n )) (PreH66 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH67 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH68 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH69 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3325,7 +3839,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_97 :=
+Definition solver_safety_wit_102 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) < best1)) (PreH2 : ((Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH3 : (a <> ((k - (a * v ) ) % ( 9 ) ))) (PreH4 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH5 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH6 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH7 : (best1 <= INT_MAX)) (PreH8 : (best2 <= INT_MAX)) (PreH9 : (v <= INT_MAX)) (PreH10 : (k <= INT_MAX)) (PreH11 : (r <= INT_MAX)) (PreH12 : (l <= INT_MAX)) (PreH13 : (a <= INT_MAX)) (PreH14 : (z <= INT_MAX)) (PreH15 : (n <= INT_MAX)) (PreH16 : (m <= INT_MAX)) (PreH17 : (w <= INT_MAX)) (PreH18 : (best1 >= INT_MIN)) (PreH19 : (best2 >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (k >= INT_MIN)) (PreH22 : (r >= INT_MIN)) (PreH23 : (l >= INT_MIN)) (PreH24 : (a >= INT_MIN)) (PreH25 : (z >= INT_MIN)) (PreH26 : (n >= INT_MIN)) (PreH27 : (m >= INT_MIN)) (PreH28 : (w >= INT_MIN)) (PreH29 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH30 : (a < 9)) (PreH31 : (n = ((@Zlength Z) (text)))) (PreH32 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH33 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH34 : (pre <> 0)) (PreH35 : (2 <= ((@Zlength Z) (text)))) (PreH36 : (((@Zlength Z) (text)) <= 200000)) (PreH37 : (1 <= w)) (PreH38 : (w < ((@Zlength Z) (text)))) (PreH39 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH40 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH41 : (((@Zlength Z) (ql_data)) = m)) (PreH42 : (((@Zlength Z) (qr_data)) = m)) (PreH43 : (((@Zlength Z) (qk_data)) = m)) (PreH44 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH45 : (0 <= z)) (PreH46 : (z < m)) (PreH47 : (0 <= a)) (PreH48 : (a <= 9)) (PreH49 : (l = (Znth z ql_data 0))) (PreH50 : (r = (Znth z qr_data 0))) (PreH51 : (k = (Znth z qk_data 0))) (PreH52 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH53 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH54 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH55 : (1 <= l)) (PreH56 : (l <= r)) (PreH57 : (r <= n)) (PreH58 : (0 <= k)) (PreH59 : (k < 9)) (PreH60 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH61 : (0 <= v)) (PreH62 : (v < 9)) (PreH63 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH64 : (((@Zlength Z) (position_values)) = 18)) (PreH65 : (DigitPrefixSums text prefix_values n )) (PreH66 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH67 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH68 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH69 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> (Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0))
+  **  ((( &( "best1" ) )) # Int  |-> (Znth (2 * a ) position_values 0))
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_103 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) < best1)) (PreH2 : ((Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0) >= 0)) (PreH3 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH4 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH5 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH6 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH7 : (best1 <= INT_MAX)) (PreH8 : (best2 <= INT_MAX)) (PreH9 : (v <= INT_MAX)) (PreH10 : (k <= INT_MAX)) (PreH11 : (r <= INT_MAX)) (PreH12 : (l <= INT_MAX)) (PreH13 : (a <= INT_MAX)) (PreH14 : (z <= INT_MAX)) (PreH15 : (n <= INT_MAX)) (PreH16 : (m <= INT_MAX)) (PreH17 : (w <= INT_MAX)) (PreH18 : (best1 >= INT_MIN)) (PreH19 : (best2 >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (k >= INT_MIN)) (PreH22 : (r >= INT_MIN)) (PreH23 : (l >= INT_MIN)) (PreH24 : (a >= INT_MIN)) (PreH25 : (z >= INT_MIN)) (PreH26 : (n >= INT_MIN)) (PreH27 : (m >= INT_MIN)) (PreH28 : (w >= INT_MIN)) (PreH29 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH30 : (a < 9)) (PreH31 : (n = ((@Zlength Z) (text)))) (PreH32 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH33 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH34 : (pre <> 0)) (PreH35 : (2 <= ((@Zlength Z) (text)))) (PreH36 : (((@Zlength Z) (text)) <= 200000)) (PreH37 : (1 <= w)) (PreH38 : (w < ((@Zlength Z) (text)))) (PreH39 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH40 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH41 : (((@Zlength Z) (ql_data)) = m)) (PreH42 : (((@Zlength Z) (qr_data)) = m)) (PreH43 : (((@Zlength Z) (qk_data)) = m)) (PreH44 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH45 : (0 <= z)) (PreH46 : (z < m)) (PreH47 : (0 <= a)) (PreH48 : (a <= 9)) (PreH49 : (l = (Znth z ql_data 0))) (PreH50 : (r = (Znth z qr_data 0))) (PreH51 : (k = (Znth z qk_data 0))) (PreH52 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH53 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH54 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH55 : (1 <= l)) (PreH56 : (l <= r)) (PreH57 : (r <= n)) (PreH58 : (0 <= k)) (PreH59 : (k < 9)) (PreH60 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH61 : (0 <= v)) (PreH62 : (v < 9)) (PreH63 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH64 : (((@Zlength Z) (position_values)) = 18)) (PreH65 : (DigitPrefixSums text prefix_values n )) (PreH66 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH67 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH68 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH69 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3360,7 +3909,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_98 :=
+Definition solver_safety_wit_104 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) < best1)) (PreH2 : ((Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0) >= 0)) (PreH3 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH4 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH5 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH6 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH7 : (best1 <= INT_MAX)) (PreH8 : (best2 <= INT_MAX)) (PreH9 : (v <= INT_MAX)) (PreH10 : (k <= INT_MAX)) (PreH11 : (r <= INT_MAX)) (PreH12 : (l <= INT_MAX)) (PreH13 : (a <= INT_MAX)) (PreH14 : (z <= INT_MAX)) (PreH15 : (n <= INT_MAX)) (PreH16 : (m <= INT_MAX)) (PreH17 : (w <= INT_MAX)) (PreH18 : (best1 >= INT_MIN)) (PreH19 : (best2 >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (k >= INT_MIN)) (PreH22 : (r >= INT_MIN)) (PreH23 : (l >= INT_MIN)) (PreH24 : (a >= INT_MIN)) (PreH25 : (z >= INT_MIN)) (PreH26 : (n >= INT_MIN)) (PreH27 : (m >= INT_MIN)) (PreH28 : (w >= INT_MIN)) (PreH29 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH30 : (a < 9)) (PreH31 : (n = ((@Zlength Z) (text)))) (PreH32 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH33 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH34 : (pre <> 0)) (PreH35 : (2 <= ((@Zlength Z) (text)))) (PreH36 : (((@Zlength Z) (text)) <= 200000)) (PreH37 : (1 <= w)) (PreH38 : (w < ((@Zlength Z) (text)))) (PreH39 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH40 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH41 : (((@Zlength Z) (ql_data)) = m)) (PreH42 : (((@Zlength Z) (qr_data)) = m)) (PreH43 : (((@Zlength Z) (qk_data)) = m)) (PreH44 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH45 : (0 <= z)) (PreH46 : (z < m)) (PreH47 : (0 <= a)) (PreH48 : (a <= 9)) (PreH49 : (l = (Znth z ql_data 0))) (PreH50 : (r = (Znth z qr_data 0))) (PreH51 : (k = (Znth z qk_data 0))) (PreH52 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH53 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH54 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH55 : (1 <= l)) (PreH56 : (l <= r)) (PreH57 : (r <= n)) (PreH58 : (0 <= k)) (PreH59 : (k < 9)) (PreH60 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH61 : (0 <= v)) (PreH62 : (v < 9)) (PreH63 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH64 : (((@Zlength Z) (position_values)) = 18)) (PreH65 : (DigitPrefixSums text prefix_values n )) (PreH66 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH67 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH68 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH69 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> (Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0))
+  **  ((( &( "best1" ) )) # Int  |-> (Znth (2 * a ) position_values 0))
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_105 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) < best1)) (PreH2 : ((Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0) >= 0)) (PreH3 : (a <> (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH4 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH5 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH6 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH7 : (best1 <= INT_MAX)) (PreH8 : (best2 <= INT_MAX)) (PreH9 : (v <= INT_MAX)) (PreH10 : (k <= INT_MAX)) (PreH11 : (r <= INT_MAX)) (PreH12 : (l <= INT_MAX)) (PreH13 : (a <= INT_MAX)) (PreH14 : (z <= INT_MAX)) (PreH15 : (n <= INT_MAX)) (PreH16 : (m <= INT_MAX)) (PreH17 : (w <= INT_MAX)) (PreH18 : (best1 >= INT_MIN)) (PreH19 : (best2 >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (k >= INT_MIN)) (PreH22 : (r >= INT_MIN)) (PreH23 : (l >= INT_MIN)) (PreH24 : (a >= INT_MIN)) (PreH25 : (z >= INT_MIN)) (PreH26 : (n >= INT_MIN)) (PreH27 : (m >= INT_MIN)) (PreH28 : (w >= INT_MIN)) (PreH29 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH30 : (a < 9)) (PreH31 : (n = ((@Zlength Z) (text)))) (PreH32 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH33 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH34 : (pre <> 0)) (PreH35 : (2 <= ((@Zlength Z) (text)))) (PreH36 : (((@Zlength Z) (text)) <= 200000)) (PreH37 : (1 <= w)) (PreH38 : (w < ((@Zlength Z) (text)))) (PreH39 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH40 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH41 : (((@Zlength Z) (ql_data)) = m)) (PreH42 : (((@Zlength Z) (qr_data)) = m)) (PreH43 : (((@Zlength Z) (qk_data)) = m)) (PreH44 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH45 : (0 <= z)) (PreH46 : (z < m)) (PreH47 : (0 <= a)) (PreH48 : (a <= 9)) (PreH49 : (l = (Znth z ql_data 0))) (PreH50 : (r = (Znth z qr_data 0))) (PreH51 : (k = (Znth z qk_data 0))) (PreH52 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH53 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH54 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH55 : (1 <= l)) (PreH56 : (l <= r)) (PreH57 : (r <= n)) (PreH58 : (0 <= k)) (PreH59 : (k < 9)) (PreH60 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH61 : (0 <= v)) (PreH62 : (v < 9)) (PreH63 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH64 : (((@Zlength Z) (position_values)) = 18)) (PreH65 : (DigitPrefixSums text prefix_values n )) (PreH66 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH67 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH68 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH69 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3395,7 +3979,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_99 :=
+Definition solver_safety_wit_106 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) < best1)) (PreH2 : ((Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0) >= 0)) (PreH3 : (a <> (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH4 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH5 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH6 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH7 : (best1 <= INT_MAX)) (PreH8 : (best2 <= INT_MAX)) (PreH9 : (v <= INT_MAX)) (PreH10 : (k <= INT_MAX)) (PreH11 : (r <= INT_MAX)) (PreH12 : (l <= INT_MAX)) (PreH13 : (a <= INT_MAX)) (PreH14 : (z <= INT_MAX)) (PreH15 : (n <= INT_MAX)) (PreH16 : (m <= INT_MAX)) (PreH17 : (w <= INT_MAX)) (PreH18 : (best1 >= INT_MIN)) (PreH19 : (best2 >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (k >= INT_MIN)) (PreH22 : (r >= INT_MIN)) (PreH23 : (l >= INT_MIN)) (PreH24 : (a >= INT_MIN)) (PreH25 : (z >= INT_MIN)) (PreH26 : (n >= INT_MIN)) (PreH27 : (m >= INT_MIN)) (PreH28 : (w >= INT_MIN)) (PreH29 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH30 : (a < 9)) (PreH31 : (n = ((@Zlength Z) (text)))) (PreH32 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH33 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH34 : (pre <> 0)) (PreH35 : (2 <= ((@Zlength Z) (text)))) (PreH36 : (((@Zlength Z) (text)) <= 200000)) (PreH37 : (1 <= w)) (PreH38 : (w < ((@Zlength Z) (text)))) (PreH39 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH40 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH41 : (((@Zlength Z) (ql_data)) = m)) (PreH42 : (((@Zlength Z) (qr_data)) = m)) (PreH43 : (((@Zlength Z) (qk_data)) = m)) (PreH44 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH45 : (0 <= z)) (PreH46 : (z < m)) (PreH47 : (0 <= a)) (PreH48 : (a <= 9)) (PreH49 : (l = (Znth z ql_data 0))) (PreH50 : (r = (Znth z qr_data 0))) (PreH51 : (k = (Znth z qk_data 0))) (PreH52 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH53 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH54 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH55 : (1 <= l)) (PreH56 : (l <= r)) (PreH57 : (r <= n)) (PreH58 : (0 <= k)) (PreH59 : (k < 9)) (PreH60 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH61 : (0 <= v)) (PreH62 : (v < 9)) (PreH63 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH64 : (((@Zlength Z) (position_values)) = 18)) (PreH65 : (DigitPrefixSums text prefix_values n )) (PreH66 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH67 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH68 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH69 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> (Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0))
+  **  ((( &( "best1" ) )) # Int  |-> (Znth (2 * a ) position_values 0))
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_107 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) < best1)) (PreH2 : ((Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0) >= 0)) (PreH3 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH4 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH5 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH6 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH7 : (best1 <= INT_MAX)) (PreH8 : (best2 <= INT_MAX)) (PreH9 : (v <= INT_MAX)) (PreH10 : (k <= INT_MAX)) (PreH11 : (r <= INT_MAX)) (PreH12 : (l <= INT_MAX)) (PreH13 : (a <= INT_MAX)) (PreH14 : (z <= INT_MAX)) (PreH15 : (n <= INT_MAX)) (PreH16 : (m <= INT_MAX)) (PreH17 : (w <= INT_MAX)) (PreH18 : (best1 >= INT_MIN)) (PreH19 : (best2 >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (k >= INT_MIN)) (PreH22 : (r >= INT_MIN)) (PreH23 : (l >= INT_MIN)) (PreH24 : (a >= INT_MIN)) (PreH25 : (z >= INT_MIN)) (PreH26 : (n >= INT_MIN)) (PreH27 : (m >= INT_MIN)) (PreH28 : (w >= INT_MIN)) (PreH29 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH30 : (a < 9)) (PreH31 : (n = ((@Zlength Z) (text)))) (PreH32 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH33 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH34 : (pre <> 0)) (PreH35 : (2 <= ((@Zlength Z) (text)))) (PreH36 : (((@Zlength Z) (text)) <= 200000)) (PreH37 : (1 <= w)) (PreH38 : (w < ((@Zlength Z) (text)))) (PreH39 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH40 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH41 : (((@Zlength Z) (ql_data)) = m)) (PreH42 : (((@Zlength Z) (qr_data)) = m)) (PreH43 : (((@Zlength Z) (qk_data)) = m)) (PreH44 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH45 : (0 <= z)) (PreH46 : (z < m)) (PreH47 : (0 <= a)) (PreH48 : (a <= 9)) (PreH49 : (l = (Znth z ql_data 0))) (PreH50 : (r = (Znth z qr_data 0))) (PreH51 : (k = (Znth z qk_data 0))) (PreH52 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH53 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH54 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH55 : (1 <= l)) (PreH56 : (l <= r)) (PreH57 : (r <= n)) (PreH58 : (0 <= k)) (PreH59 : (k < 9)) (PreH60 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH61 : (0 <= v)) (PreH62 : (v < 9)) (PreH63 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH64 : (((@Zlength Z) (position_values)) = 18)) (PreH65 : (DigitPrefixSums text prefix_values n )) (PreH66 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH67 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH68 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH69 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3430,7 +4049,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_100 :=
+Definition solver_safety_wit_108 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) < best1)) (PreH2 : ((Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0) >= 0)) (PreH3 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH4 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH5 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH6 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH7 : (best1 <= INT_MAX)) (PreH8 : (best2 <= INT_MAX)) (PreH9 : (v <= INT_MAX)) (PreH10 : (k <= INT_MAX)) (PreH11 : (r <= INT_MAX)) (PreH12 : (l <= INT_MAX)) (PreH13 : (a <= INT_MAX)) (PreH14 : (z <= INT_MAX)) (PreH15 : (n <= INT_MAX)) (PreH16 : (m <= INT_MAX)) (PreH17 : (w <= INT_MAX)) (PreH18 : (best1 >= INT_MIN)) (PreH19 : (best2 >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (k >= INT_MIN)) (PreH22 : (r >= INT_MIN)) (PreH23 : (l >= INT_MIN)) (PreH24 : (a >= INT_MIN)) (PreH25 : (z >= INT_MIN)) (PreH26 : (n >= INT_MIN)) (PreH27 : (m >= INT_MIN)) (PreH28 : (w >= INT_MIN)) (PreH29 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH30 : (a < 9)) (PreH31 : (n = ((@Zlength Z) (text)))) (PreH32 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH33 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH34 : (pre <> 0)) (PreH35 : (2 <= ((@Zlength Z) (text)))) (PreH36 : (((@Zlength Z) (text)) <= 200000)) (PreH37 : (1 <= w)) (PreH38 : (w < ((@Zlength Z) (text)))) (PreH39 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH40 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH41 : (((@Zlength Z) (ql_data)) = m)) (PreH42 : (((@Zlength Z) (qr_data)) = m)) (PreH43 : (((@Zlength Z) (qk_data)) = m)) (PreH44 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH45 : (0 <= z)) (PreH46 : (z < m)) (PreH47 : (0 <= a)) (PreH48 : (a <= 9)) (PreH49 : (l = (Znth z ql_data 0))) (PreH50 : (r = (Znth z qr_data 0))) (PreH51 : (k = (Znth z qk_data 0))) (PreH52 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH53 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH54 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH55 : (1 <= l)) (PreH56 : (l <= r)) (PreH57 : (r <= n)) (PreH58 : (0 <= k)) (PreH59 : (k < 9)) (PreH60 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH61 : (0 <= v)) (PreH62 : (v < 9)) (PreH63 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH64 : (((@Zlength Z) (position_values)) = 18)) (PreH65 : (DigitPrefixSums text prefix_values n )) (PreH66 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH67 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH68 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH69 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> (Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0))
+  **  ((( &( "best1" ) )) # Int  |-> (Znth (2 * a ) position_values 0))
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_109 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0) < best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0) >= 0)) (PreH5 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH8 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3465,7 +4119,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_101 :=
+Definition solver_safety_wit_110 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0) < best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0) >= 0)) (PreH5 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH8 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> (Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0))
+  **  ((( &( "best1" ) )) # Int  |-> (Znth (2 * a ) position_values 0))
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_111 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0) < best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0) >= 0)) (PreH5 : (a <> (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH8 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3500,7 +4189,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_102 :=
+Definition solver_safety_wit_112 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0) < best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0) >= 0)) (PreH5 : (a <> (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH8 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> (Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0))
+  **  ((( &( "best1" ) )) # Int  |-> (Znth (2 * a ) position_values 0))
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_113 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0) < best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0) >= 0)) (PreH5 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH8 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3535,7 +4259,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_103 :=
+Definition solver_safety_wit_114 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0) < best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0) >= 0)) (PreH5 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH8 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> (Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0))
+  **  ((( &( "best1" ) )) # Int  |-> (Znth (2 * a ) position_values 0))
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_115 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0) < best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH5 : (a <> ((k - (a * v ) ) % ( 9 ) ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH8 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3570,7 +4329,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_104 :=
+Definition solver_safety_wit_116 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0) < best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH5 : (a <> ((k - (a * v ) ) % ( 9 ) ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH8 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> (Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0))
+  **  ((( &( "best1" ) )) # Int  |-> (Znth (2 * a ) position_values 0))
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_117 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0) >= best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0) >= 0)) (PreH5 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH8 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3605,7 +4399,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_105 :=
+Definition solver_safety_wit_118 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0) >= best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0) >= 0)) (PreH5 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH8 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> best2)
+  **  ((( &( "best1" ) )) # Int  |-> best1)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_119 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0) >= best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0) >= 0)) (PreH5 : (a <> (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH8 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3640,7 +4469,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_106 :=
+Definition solver_safety_wit_120 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0) >= best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0) >= 0)) (PreH5 : (a <> (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH8 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> best2)
+  **  ((( &( "best1" ) )) # Int  |-> best1)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_121 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0) >= best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0) >= 0)) (PreH5 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH8 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3675,7 +4539,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_107 :=
+Definition solver_safety_wit_122 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0) >= best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0) >= 0)) (PreH5 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH8 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> best2)
+  **  ((( &( "best1" ) )) # Int  |-> best1)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_123 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0) >= best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH5 : (a <> ((k - (a * v ) ) % ( 9 ) ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH8 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3710,7 +4609,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_108 :=
+Definition solver_safety_wit_124 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0) >= best2)) (PreH2 : ((Znth (2 * a ) position_values 0) = best1)) (PreH3 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH4 : ((Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH5 : (a <> ((k - (a * v ) ) % ( 9 ) ))) (PreH6 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH7 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH8 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH9 : (best1 <= INT_MAX)) (PreH10 : (best2 <= INT_MAX)) (PreH11 : (v <= INT_MAX)) (PreH12 : (k <= INT_MAX)) (PreH13 : (r <= INT_MAX)) (PreH14 : (l <= INT_MAX)) (PreH15 : (a <= INT_MAX)) (PreH16 : (z <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (m <= INT_MAX)) (PreH19 : (w <= INT_MAX)) (PreH20 : (best1 >= INT_MIN)) (PreH21 : (best2 >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (k >= INT_MIN)) (PreH24 : (r >= INT_MIN)) (PreH25 : (l >= INT_MIN)) (PreH26 : (a >= INT_MIN)) (PreH27 : (z >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (m >= INT_MIN)) (PreH30 : (w >= INT_MIN)) (PreH31 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH32 : (a < 9)) (PreH33 : (n = ((@Zlength Z) (text)))) (PreH34 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH35 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH36 : (pre <> 0)) (PreH37 : (2 <= ((@Zlength Z) (text)))) (PreH38 : (((@Zlength Z) (text)) <= 200000)) (PreH39 : (1 <= w)) (PreH40 : (w < ((@Zlength Z) (text)))) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH42 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH43 : (((@Zlength Z) (ql_data)) = m)) (PreH44 : (((@Zlength Z) (qr_data)) = m)) (PreH45 : (((@Zlength Z) (qk_data)) = m)) (PreH46 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH47 : (0 <= z)) (PreH48 : (z < m)) (PreH49 : (0 <= a)) (PreH50 : (a <= 9)) (PreH51 : (l = (Znth z ql_data 0))) (PreH52 : (r = (Znth z qr_data 0))) (PreH53 : (k = (Znth z qk_data 0))) (PreH54 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH55 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH56 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH57 : (1 <= l)) (PreH58 : (l <= r)) (PreH59 : (r <= n)) (PreH60 : (0 <= k)) (PreH61 : (k < 9)) (PreH62 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH63 : (0 <= v)) (PreH64 : (v < 9)) (PreH65 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH66 : (((@Zlength Z) (position_values)) = 18)) (PreH67 : (DigitPrefixSums text prefix_values n )) (PreH68 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH69 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH70 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH71 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> best2)
+  **  ((( &( "best1" ) )) # Int  |-> best1)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_125 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) <> best1)) (PreH2 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH3 : ((Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH4 : (a <> ((k - (a * v ) ) % ( 9 ) ))) (PreH5 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH6 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH7 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH8 : (best1 <= INT_MAX)) (PreH9 : (best2 <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (k <= INT_MAX)) (PreH12 : (r <= INT_MAX)) (PreH13 : (l <= INT_MAX)) (PreH14 : (a <= INT_MAX)) (PreH15 : (z <= INT_MAX)) (PreH16 : (n <= INT_MAX)) (PreH17 : (m <= INT_MAX)) (PreH18 : (w <= INT_MAX)) (PreH19 : (best1 >= INT_MIN)) (PreH20 : (best2 >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (k >= INT_MIN)) (PreH23 : (r >= INT_MIN)) (PreH24 : (l >= INT_MIN)) (PreH25 : (a >= INT_MIN)) (PreH26 : (z >= INT_MIN)) (PreH27 : (n >= INT_MIN)) (PreH28 : (m >= INT_MIN)) (PreH29 : (w >= INT_MIN)) (PreH30 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH31 : (a < 9)) (PreH32 : (n = ((@Zlength Z) (text)))) (PreH33 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH34 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH35 : (pre <> 0)) (PreH36 : (2 <= ((@Zlength Z) (text)))) (PreH37 : (((@Zlength Z) (text)) <= 200000)) (PreH38 : (1 <= w)) (PreH39 : (w < ((@Zlength Z) (text)))) (PreH40 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH41 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH42 : (((@Zlength Z) (ql_data)) = m)) (PreH43 : (((@Zlength Z) (qr_data)) = m)) (PreH44 : (((@Zlength Z) (qk_data)) = m)) (PreH45 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH46 : (0 <= z)) (PreH47 : (z < m)) (PreH48 : (0 <= a)) (PreH49 : (a <= 9)) (PreH50 : (l = (Znth z ql_data 0))) (PreH51 : (r = (Znth z qr_data 0))) (PreH52 : (k = (Znth z qk_data 0))) (PreH53 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH54 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH55 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH56 : (1 <= l)) (PreH57 : (l <= r)) (PreH58 : (r <= n)) (PreH59 : (0 <= k)) (PreH60 : (k < 9)) (PreH61 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH62 : (0 <= v)) (PreH63 : (v < 9)) (PreH64 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH65 : (((@Zlength Z) (position_values)) = 18)) (PreH66 : (DigitPrefixSums text prefix_values n )) (PreH67 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH68 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH69 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH70 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3745,7 +4679,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_109 :=
+Definition solver_safety_wit_126 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) <> best1)) (PreH2 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH3 : ((Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0) >= 0)) (PreH4 : (a <> ((k - (a * v ) ) % ( 9 ) ))) (PreH5 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH6 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH7 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH8 : (best1 <= INT_MAX)) (PreH9 : (best2 <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (k <= INT_MAX)) (PreH12 : (r <= INT_MAX)) (PreH13 : (l <= INT_MAX)) (PreH14 : (a <= INT_MAX)) (PreH15 : (z <= INT_MAX)) (PreH16 : (n <= INT_MAX)) (PreH17 : (m <= INT_MAX)) (PreH18 : (w <= INT_MAX)) (PreH19 : (best1 >= INT_MIN)) (PreH20 : (best2 >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (k >= INT_MIN)) (PreH23 : (r >= INT_MIN)) (PreH24 : (l >= INT_MIN)) (PreH25 : (a >= INT_MIN)) (PreH26 : (z >= INT_MIN)) (PreH27 : (n >= INT_MIN)) (PreH28 : (m >= INT_MIN)) (PreH29 : (w >= INT_MIN)) (PreH30 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH31 : (a < 9)) (PreH32 : (n = ((@Zlength Z) (text)))) (PreH33 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH34 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH35 : (pre <> 0)) (PreH36 : (2 <= ((@Zlength Z) (text)))) (PreH37 : (((@Zlength Z) (text)) <= 200000)) (PreH38 : (1 <= w)) (PreH39 : (w < ((@Zlength Z) (text)))) (PreH40 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH41 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH42 : (((@Zlength Z) (ql_data)) = m)) (PreH43 : (((@Zlength Z) (qr_data)) = m)) (PreH44 : (((@Zlength Z) (qk_data)) = m)) (PreH45 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH46 : (0 <= z)) (PreH47 : (z < m)) (PreH48 : (0 <= a)) (PreH49 : (a <= 9)) (PreH50 : (l = (Znth z ql_data 0))) (PreH51 : (r = (Znth z qr_data 0))) (PreH52 : (k = (Znth z qk_data 0))) (PreH53 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH54 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH55 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH56 : (1 <= l)) (PreH57 : (l <= r)) (PreH58 : (r <= n)) (PreH59 : (0 <= k)) (PreH60 : (k < 9)) (PreH61 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH62 : (0 <= v)) (PreH63 : (v < 9)) (PreH64 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH65 : (((@Zlength Z) (position_values)) = 18)) (PreH66 : (DigitPrefixSums text prefix_values n )) (PreH67 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH68 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH69 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH70 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> best2)
+  **  ((( &( "best1" ) )) # Int  |-> best1)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_127 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) <> best1)) (PreH2 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH3 : ((Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0) >= 0)) (PreH4 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH5 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH6 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH7 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH8 : (best1 <= INT_MAX)) (PreH9 : (best2 <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (k <= INT_MAX)) (PreH12 : (r <= INT_MAX)) (PreH13 : (l <= INT_MAX)) (PreH14 : (a <= INT_MAX)) (PreH15 : (z <= INT_MAX)) (PreH16 : (n <= INT_MAX)) (PreH17 : (m <= INT_MAX)) (PreH18 : (w <= INT_MAX)) (PreH19 : (best1 >= INT_MIN)) (PreH20 : (best2 >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (k >= INT_MIN)) (PreH23 : (r >= INT_MIN)) (PreH24 : (l >= INT_MIN)) (PreH25 : (a >= INT_MIN)) (PreH26 : (z >= INT_MIN)) (PreH27 : (n >= INT_MIN)) (PreH28 : (m >= INT_MIN)) (PreH29 : (w >= INT_MIN)) (PreH30 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH31 : (a < 9)) (PreH32 : (n = ((@Zlength Z) (text)))) (PreH33 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH34 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH35 : (pre <> 0)) (PreH36 : (2 <= ((@Zlength Z) (text)))) (PreH37 : (((@Zlength Z) (text)) <= 200000)) (PreH38 : (1 <= w)) (PreH39 : (w < ((@Zlength Z) (text)))) (PreH40 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH41 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH42 : (((@Zlength Z) (ql_data)) = m)) (PreH43 : (((@Zlength Z) (qr_data)) = m)) (PreH44 : (((@Zlength Z) (qk_data)) = m)) (PreH45 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH46 : (0 <= z)) (PreH47 : (z < m)) (PreH48 : (0 <= a)) (PreH49 : (a <= 9)) (PreH50 : (l = (Znth z ql_data 0))) (PreH51 : (r = (Znth z qr_data 0))) (PreH52 : (k = (Znth z qk_data 0))) (PreH53 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH54 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH55 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH56 : (1 <= l)) (PreH57 : (l <= r)) (PreH58 : (r <= n)) (PreH59 : (0 <= k)) (PreH60 : (k < 9)) (PreH61 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH62 : (0 <= v)) (PreH63 : (v < 9)) (PreH64 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH65 : (((@Zlength Z) (position_values)) = 18)) (PreH66 : (DigitPrefixSums text prefix_values n )) (PreH67 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH68 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH69 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH70 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3780,7 +4749,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_110 :=
+Definition solver_safety_wit_128 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) <> best1)) (PreH2 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH3 : ((Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0) >= 0)) (PreH4 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH5 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH6 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH7 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH8 : (best1 <= INT_MAX)) (PreH9 : (best2 <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (k <= INT_MAX)) (PreH12 : (r <= INT_MAX)) (PreH13 : (l <= INT_MAX)) (PreH14 : (a <= INT_MAX)) (PreH15 : (z <= INT_MAX)) (PreH16 : (n <= INT_MAX)) (PreH17 : (m <= INT_MAX)) (PreH18 : (w <= INT_MAX)) (PreH19 : (best1 >= INT_MIN)) (PreH20 : (best2 >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (k >= INT_MIN)) (PreH23 : (r >= INT_MIN)) (PreH24 : (l >= INT_MIN)) (PreH25 : (a >= INT_MIN)) (PreH26 : (z >= INT_MIN)) (PreH27 : (n >= INT_MIN)) (PreH28 : (m >= INT_MIN)) (PreH29 : (w >= INT_MIN)) (PreH30 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH31 : (a < 9)) (PreH32 : (n = ((@Zlength Z) (text)))) (PreH33 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH34 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH35 : (pre <> 0)) (PreH36 : (2 <= ((@Zlength Z) (text)))) (PreH37 : (((@Zlength Z) (text)) <= 200000)) (PreH38 : (1 <= w)) (PreH39 : (w < ((@Zlength Z) (text)))) (PreH40 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH41 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH42 : (((@Zlength Z) (ql_data)) = m)) (PreH43 : (((@Zlength Z) (qr_data)) = m)) (PreH44 : (((@Zlength Z) (qk_data)) = m)) (PreH45 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH46 : (0 <= z)) (PreH47 : (z < m)) (PreH48 : (0 <= a)) (PreH49 : (a <= 9)) (PreH50 : (l = (Znth z ql_data 0))) (PreH51 : (r = (Znth z qr_data 0))) (PreH52 : (k = (Znth z qk_data 0))) (PreH53 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH54 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH55 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH56 : (1 <= l)) (PreH57 : (l <= r)) (PreH58 : (r <= n)) (PreH59 : (0 <= k)) (PreH60 : (k < 9)) (PreH61 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH62 : (0 <= v)) (PreH63 : (v < 9)) (PreH64 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH65 : (((@Zlength Z) (position_values)) = 18)) (PreH66 : (DigitPrefixSums text prefix_values n )) (PreH67 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH68 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH69 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH70 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> best2)
+  **  ((( &( "best1" ) )) # Int  |-> best1)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_129 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) <> best1)) (PreH2 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH3 : ((Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0) >= 0)) (PreH4 : (a <> (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH5 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH6 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH7 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH8 : (best1 <= INT_MAX)) (PreH9 : (best2 <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (k <= INT_MAX)) (PreH12 : (r <= INT_MAX)) (PreH13 : (l <= INT_MAX)) (PreH14 : (a <= INT_MAX)) (PreH15 : (z <= INT_MAX)) (PreH16 : (n <= INT_MAX)) (PreH17 : (m <= INT_MAX)) (PreH18 : (w <= INT_MAX)) (PreH19 : (best1 >= INT_MIN)) (PreH20 : (best2 >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (k >= INT_MIN)) (PreH23 : (r >= INT_MIN)) (PreH24 : (l >= INT_MIN)) (PreH25 : (a >= INT_MIN)) (PreH26 : (z >= INT_MIN)) (PreH27 : (n >= INT_MIN)) (PreH28 : (m >= INT_MIN)) (PreH29 : (w >= INT_MIN)) (PreH30 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH31 : (a < 9)) (PreH32 : (n = ((@Zlength Z) (text)))) (PreH33 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH34 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH35 : (pre <> 0)) (PreH36 : (2 <= ((@Zlength Z) (text)))) (PreH37 : (((@Zlength Z) (text)) <= 200000)) (PreH38 : (1 <= w)) (PreH39 : (w < ((@Zlength Z) (text)))) (PreH40 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH41 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH42 : (((@Zlength Z) (ql_data)) = m)) (PreH43 : (((@Zlength Z) (qr_data)) = m)) (PreH44 : (((@Zlength Z) (qk_data)) = m)) (PreH45 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH46 : (0 <= z)) (PreH47 : (z < m)) (PreH48 : (0 <= a)) (PreH49 : (a <= 9)) (PreH50 : (l = (Znth z ql_data 0))) (PreH51 : (r = (Znth z qr_data 0))) (PreH52 : (k = (Znth z qk_data 0))) (PreH53 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH54 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH55 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH56 : (1 <= l)) (PreH57 : (l <= r)) (PreH58 : (r <= n)) (PreH59 : (0 <= k)) (PreH60 : (k < 9)) (PreH61 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH62 : (0 <= v)) (PreH63 : (v < 9)) (PreH64 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH65 : (((@Zlength Z) (position_values)) = 18)) (PreH66 : (DigitPrefixSums text prefix_values n )) (PreH67 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH68 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH69 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH70 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3815,7 +4819,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_111 :=
+Definition solver_safety_wit_130 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) <> best1)) (PreH2 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH3 : ((Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0) >= 0)) (PreH4 : (a <> (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH5 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH6 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH7 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH8 : (best1 <= INT_MAX)) (PreH9 : (best2 <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (k <= INT_MAX)) (PreH12 : (r <= INT_MAX)) (PreH13 : (l <= INT_MAX)) (PreH14 : (a <= INT_MAX)) (PreH15 : (z <= INT_MAX)) (PreH16 : (n <= INT_MAX)) (PreH17 : (m <= INT_MAX)) (PreH18 : (w <= INT_MAX)) (PreH19 : (best1 >= INT_MIN)) (PreH20 : (best2 >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (k >= INT_MIN)) (PreH23 : (r >= INT_MIN)) (PreH24 : (l >= INT_MIN)) (PreH25 : (a >= INT_MIN)) (PreH26 : (z >= INT_MIN)) (PreH27 : (n >= INT_MIN)) (PreH28 : (m >= INT_MIN)) (PreH29 : (w >= INT_MIN)) (PreH30 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH31 : (a < 9)) (PreH32 : (n = ((@Zlength Z) (text)))) (PreH33 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH34 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH35 : (pre <> 0)) (PreH36 : (2 <= ((@Zlength Z) (text)))) (PreH37 : (((@Zlength Z) (text)) <= 200000)) (PreH38 : (1 <= w)) (PreH39 : (w < ((@Zlength Z) (text)))) (PreH40 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH41 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH42 : (((@Zlength Z) (ql_data)) = m)) (PreH43 : (((@Zlength Z) (qr_data)) = m)) (PreH44 : (((@Zlength Z) (qk_data)) = m)) (PreH45 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH46 : (0 <= z)) (PreH47 : (z < m)) (PreH48 : (0 <= a)) (PreH49 : (a <= 9)) (PreH50 : (l = (Znth z ql_data 0))) (PreH51 : (r = (Znth z qr_data 0))) (PreH52 : (k = (Znth z qk_data 0))) (PreH53 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH54 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH55 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH56 : (1 <= l)) (PreH57 : (l <= r)) (PreH58 : (r <= n)) (PreH59 : (0 <= k)) (PreH60 : (k < 9)) (PreH61 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH62 : (0 <= v)) (PreH63 : (v < 9)) (PreH64 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH65 : (((@Zlength Z) (position_values)) = 18)) (PreH66 : (DigitPrefixSums text prefix_values n )) (PreH67 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH68 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH69 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH70 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> best2)
+  **  ((( &( "best1" ) )) # Int  |-> best1)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_131 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) <> best1)) (PreH2 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH3 : ((Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0) >= 0)) (PreH4 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH5 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH6 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH7 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH8 : (best1 <= INT_MAX)) (PreH9 : (best2 <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (k <= INT_MAX)) (PreH12 : (r <= INT_MAX)) (PreH13 : (l <= INT_MAX)) (PreH14 : (a <= INT_MAX)) (PreH15 : (z <= INT_MAX)) (PreH16 : (n <= INT_MAX)) (PreH17 : (m <= INT_MAX)) (PreH18 : (w <= INT_MAX)) (PreH19 : (best1 >= INT_MIN)) (PreH20 : (best2 >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (k >= INT_MIN)) (PreH23 : (r >= INT_MIN)) (PreH24 : (l >= INT_MIN)) (PreH25 : (a >= INT_MIN)) (PreH26 : (z >= INT_MIN)) (PreH27 : (n >= INT_MIN)) (PreH28 : (m >= INT_MIN)) (PreH29 : (w >= INT_MIN)) (PreH30 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH31 : (a < 9)) (PreH32 : (n = ((@Zlength Z) (text)))) (PreH33 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH34 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH35 : (pre <> 0)) (PreH36 : (2 <= ((@Zlength Z) (text)))) (PreH37 : (((@Zlength Z) (text)) <= 200000)) (PreH38 : (1 <= w)) (PreH39 : (w < ((@Zlength Z) (text)))) (PreH40 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH41 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH42 : (((@Zlength Z) (ql_data)) = m)) (PreH43 : (((@Zlength Z) (qr_data)) = m)) (PreH44 : (((@Zlength Z) (qk_data)) = m)) (PreH45 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH46 : (0 <= z)) (PreH47 : (z < m)) (PreH48 : (0 <= a)) (PreH49 : (a <= 9)) (PreH50 : (l = (Znth z ql_data 0))) (PreH51 : (r = (Znth z qr_data 0))) (PreH52 : (k = (Znth z qk_data 0))) (PreH53 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH54 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH55 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH56 : (1 <= l)) (PreH57 : (l <= r)) (PreH58 : (r <= n)) (PreH59 : (0 <= k)) (PreH60 : (k < 9)) (PreH61 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH62 : (0 <= v)) (PreH63 : (v < 9)) (PreH64 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH65 : (((@Zlength Z) (position_values)) = 18)) (PreH66 : (DigitPrefixSums text prefix_values n )) (PreH67 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH68 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH69 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH70 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3850,7 +4889,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_112 :=
+Definition solver_safety_wit_132 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) <> best1)) (PreH2 : ((Znth (2 * a ) position_values 0) >= best1)) (PreH3 : ((Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0) >= 0)) (PreH4 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH5 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH6 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH7 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH8 : (best1 <= INT_MAX)) (PreH9 : (best2 <= INT_MAX)) (PreH10 : (v <= INT_MAX)) (PreH11 : (k <= INT_MAX)) (PreH12 : (r <= INT_MAX)) (PreH13 : (l <= INT_MAX)) (PreH14 : (a <= INT_MAX)) (PreH15 : (z <= INT_MAX)) (PreH16 : (n <= INT_MAX)) (PreH17 : (m <= INT_MAX)) (PreH18 : (w <= INT_MAX)) (PreH19 : (best1 >= INT_MIN)) (PreH20 : (best2 >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (k >= INT_MIN)) (PreH23 : (r >= INT_MIN)) (PreH24 : (l >= INT_MIN)) (PreH25 : (a >= INT_MIN)) (PreH26 : (z >= INT_MIN)) (PreH27 : (n >= INT_MIN)) (PreH28 : (m >= INT_MIN)) (PreH29 : (w >= INT_MIN)) (PreH30 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH31 : (a < 9)) (PreH32 : (n = ((@Zlength Z) (text)))) (PreH33 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH34 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH35 : (pre <> 0)) (PreH36 : (2 <= ((@Zlength Z) (text)))) (PreH37 : (((@Zlength Z) (text)) <= 200000)) (PreH38 : (1 <= w)) (PreH39 : (w < ((@Zlength Z) (text)))) (PreH40 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH41 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH42 : (((@Zlength Z) (ql_data)) = m)) (PreH43 : (((@Zlength Z) (qr_data)) = m)) (PreH44 : (((@Zlength Z) (qk_data)) = m)) (PreH45 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH46 : (0 <= z)) (PreH47 : (z < m)) (PreH48 : (0 <= a)) (PreH49 : (a <= 9)) (PreH50 : (l = (Znth z ql_data 0))) (PreH51 : (r = (Znth z qr_data 0))) (PreH52 : (k = (Znth z qk_data 0))) (PreH53 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH54 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH55 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH56 : (1 <= l)) (PreH57 : (l <= r)) (PreH58 : (r <= n)) (PreH59 : (0 <= k)) (PreH60 : (k < 9)) (PreH61 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH62 : (0 <= v)) (PreH63 : (v < 9)) (PreH64 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH65 : (((@Zlength Z) (position_values)) = 18)) (PreH66 : (DigitPrefixSums text prefix_values n )) (PreH67 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH68 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH69 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH70 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> best2)
+  **  ((( &( "best1" ) )) # Int  |-> best1)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_133 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) < 0)) (PreH2 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH3 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH4 : (best1 <= INT_MAX)) (PreH5 : (best2 <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : (k <= INT_MAX)) (PreH8 : (r <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (a <= INT_MAX)) (PreH11 : (z <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (m <= INT_MAX)) (PreH14 : (w <= INT_MAX)) (PreH15 : (best1 >= INT_MIN)) (PreH16 : (best2 >= INT_MIN)) (PreH17 : (v >= INT_MIN)) (PreH18 : (k >= INT_MIN)) (PreH19 : (r >= INT_MIN)) (PreH20 : (l >= INT_MIN)) (PreH21 : (a >= INT_MIN)) (PreH22 : (z >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : (m >= INT_MIN)) (PreH25 : (w >= INT_MIN)) (PreH26 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH27 : (a < 9)) (PreH28 : (n = ((@Zlength Z) (text)))) (PreH29 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH30 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH31 : (pre <> 0)) (PreH32 : (2 <= ((@Zlength Z) (text)))) (PreH33 : (((@Zlength Z) (text)) <= 200000)) (PreH34 : (1 <= w)) (PreH35 : (w < ((@Zlength Z) (text)))) (PreH36 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH37 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH38 : (((@Zlength Z) (ql_data)) = m)) (PreH39 : (((@Zlength Z) (qr_data)) = m)) (PreH40 : (((@Zlength Z) (qk_data)) = m)) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH42 : (0 <= z)) (PreH43 : (z < m)) (PreH44 : (0 <= a)) (PreH45 : (a <= 9)) (PreH46 : (l = (Znth z ql_data 0))) (PreH47 : (r = (Znth z qr_data 0))) (PreH48 : (k = (Znth z qk_data 0))) (PreH49 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH50 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH51 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH52 : (1 <= l)) (PreH53 : (l <= r)) (PreH54 : (r <= n)) (PreH55 : (0 <= k)) (PreH56 : (k < 9)) (PreH57 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH58 : (0 <= v)) (PreH59 : (v < 9)) (PreH60 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH61 : (((@Zlength Z) (position_values)) = 18)) (PreH62 : (DigitPrefixSums text prefix_values n )) (PreH63 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH64 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH65 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH66 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3885,7 +4959,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_113 :=
+Definition solver_safety_wit_134 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) < 0)) (PreH2 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH3 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH4 : (best1 <= INT_MAX)) (PreH5 : (best2 <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : (k <= INT_MAX)) (PreH8 : (r <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (a <= INT_MAX)) (PreH11 : (z <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (m <= INT_MAX)) (PreH14 : (w <= INT_MAX)) (PreH15 : (best1 >= INT_MIN)) (PreH16 : (best2 >= INT_MIN)) (PreH17 : (v >= INT_MIN)) (PreH18 : (k >= INT_MIN)) (PreH19 : (r >= INT_MIN)) (PreH20 : (l >= INT_MIN)) (PreH21 : (a >= INT_MIN)) (PreH22 : (z >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : (m >= INT_MIN)) (PreH25 : (w >= INT_MIN)) (PreH26 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH27 : (a < 9)) (PreH28 : (n = ((@Zlength Z) (text)))) (PreH29 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH30 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH31 : (pre <> 0)) (PreH32 : (2 <= ((@Zlength Z) (text)))) (PreH33 : (((@Zlength Z) (text)) <= 200000)) (PreH34 : (1 <= w)) (PreH35 : (w < ((@Zlength Z) (text)))) (PreH36 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH37 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH38 : (((@Zlength Z) (ql_data)) = m)) (PreH39 : (((@Zlength Z) (qr_data)) = m)) (PreH40 : (((@Zlength Z) (qk_data)) = m)) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH42 : (0 <= z)) (PreH43 : (z < m)) (PreH44 : (0 <= a)) (PreH45 : (a <= 9)) (PreH46 : (l = (Znth z ql_data 0))) (PreH47 : (r = (Znth z qr_data 0))) (PreH48 : (k = (Znth z qk_data 0))) (PreH49 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH50 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH51 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH52 : (1 <= l)) (PreH53 : (l <= r)) (PreH54 : (r <= n)) (PreH55 : (0 <= k)) (PreH56 : (k < 9)) (PreH57 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH58 : (0 <= v)) (PreH59 : (v < 9)) (PreH60 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH61 : (((@Zlength Z) (position_values)) = 18)) (PreH62 : (DigitPrefixSums text prefix_values n )) (PreH63 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH64 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH65 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH66 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> best2)
+  **  ((( &( "best1" ) )) # Int  |-> best1)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_135 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) < 0)) (PreH2 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH3 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH4 : (best1 <= INT_MAX)) (PreH5 : (best2 <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : (k <= INT_MAX)) (PreH8 : (r <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (a <= INT_MAX)) (PreH11 : (z <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (m <= INT_MAX)) (PreH14 : (w <= INT_MAX)) (PreH15 : (best1 >= INT_MIN)) (PreH16 : (best2 >= INT_MIN)) (PreH17 : (v >= INT_MIN)) (PreH18 : (k >= INT_MIN)) (PreH19 : (r >= INT_MIN)) (PreH20 : (l >= INT_MIN)) (PreH21 : (a >= INT_MIN)) (PreH22 : (z >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : (m >= INT_MIN)) (PreH25 : (w >= INT_MIN)) (PreH26 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH27 : (a < 9)) (PreH28 : (n = ((@Zlength Z) (text)))) (PreH29 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH30 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH31 : (pre <> 0)) (PreH32 : (2 <= ((@Zlength Z) (text)))) (PreH33 : (((@Zlength Z) (text)) <= 200000)) (PreH34 : (1 <= w)) (PreH35 : (w < ((@Zlength Z) (text)))) (PreH36 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH37 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH38 : (((@Zlength Z) (ql_data)) = m)) (PreH39 : (((@Zlength Z) (qr_data)) = m)) (PreH40 : (((@Zlength Z) (qk_data)) = m)) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH42 : (0 <= z)) (PreH43 : (z < m)) (PreH44 : (0 <= a)) (PreH45 : (a <= 9)) (PreH46 : (l = (Znth z ql_data 0))) (PreH47 : (r = (Znth z qr_data 0))) (PreH48 : (k = (Znth z qk_data 0))) (PreH49 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH50 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH51 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH52 : (1 <= l)) (PreH53 : (l <= r)) (PreH54 : (r <= n)) (PreH55 : (0 <= k)) (PreH56 : (k < 9)) (PreH57 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH58 : (0 <= v)) (PreH59 : (v < 9)) (PreH60 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH61 : (((@Zlength Z) (position_values)) = 18)) (PreH62 : (DigitPrefixSums text prefix_values n )) (PreH63 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH64 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH65 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH66 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3920,7 +5029,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_114 :=
+Definition solver_safety_wit_136 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * a ) position_values 0) < 0)) (PreH2 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH3 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH4 : (best1 <= INT_MAX)) (PreH5 : (best2 <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : (k <= INT_MAX)) (PreH8 : (r <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (a <= INT_MAX)) (PreH11 : (z <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (m <= INT_MAX)) (PreH14 : (w <= INT_MAX)) (PreH15 : (best1 >= INT_MIN)) (PreH16 : (best2 >= INT_MIN)) (PreH17 : (v >= INT_MIN)) (PreH18 : (k >= INT_MIN)) (PreH19 : (r >= INT_MIN)) (PreH20 : (l >= INT_MIN)) (PreH21 : (a >= INT_MIN)) (PreH22 : (z >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : (m >= INT_MIN)) (PreH25 : (w >= INT_MIN)) (PreH26 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH27 : (a < 9)) (PreH28 : (n = ((@Zlength Z) (text)))) (PreH29 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH30 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH31 : (pre <> 0)) (PreH32 : (2 <= ((@Zlength Z) (text)))) (PreH33 : (((@Zlength Z) (text)) <= 200000)) (PreH34 : (1 <= w)) (PreH35 : (w < ((@Zlength Z) (text)))) (PreH36 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH37 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH38 : (((@Zlength Z) (ql_data)) = m)) (PreH39 : (((@Zlength Z) (qr_data)) = m)) (PreH40 : (((@Zlength Z) (qk_data)) = m)) (PreH41 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH42 : (0 <= z)) (PreH43 : (z < m)) (PreH44 : (0 <= a)) (PreH45 : (a <= 9)) (PreH46 : (l = (Znth z ql_data 0))) (PreH47 : (r = (Znth z qr_data 0))) (PreH48 : (k = (Znth z qk_data 0))) (PreH49 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH50 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH51 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH52 : (1 <= l)) (PreH53 : (l <= r)) (PreH54 : (r <= n)) (PreH55 : (0 <= k)) (PreH56 : (k < 9)) (PreH57 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH58 : (0 <= v)) (PreH59 : (v < 9)) (PreH60 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH61 : (((@Zlength Z) (position_values)) = 18)) (PreH62 : (DigitPrefixSums text prefix_values n )) (PreH63 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH64 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH65 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH66 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> best2)
+  **  ((( &( "best1" ) )) # Int  |-> best1)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_137 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0) < 0)) (PreH2 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH3 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH4 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH5 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH6 : (best1 <= INT_MAX)) (PreH7 : (best2 <= INT_MAX)) (PreH8 : (v <= INT_MAX)) (PreH9 : (k <= INT_MAX)) (PreH10 : (r <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : (a <= INT_MAX)) (PreH13 : (z <= INT_MAX)) (PreH14 : (n <= INT_MAX)) (PreH15 : (m <= INT_MAX)) (PreH16 : (w <= INT_MAX)) (PreH17 : (best1 >= INT_MIN)) (PreH18 : (best2 >= INT_MIN)) (PreH19 : (v >= INT_MIN)) (PreH20 : (k >= INT_MIN)) (PreH21 : (r >= INT_MIN)) (PreH22 : (l >= INT_MIN)) (PreH23 : (a >= INT_MIN)) (PreH24 : (z >= INT_MIN)) (PreH25 : (n >= INT_MIN)) (PreH26 : (m >= INT_MIN)) (PreH27 : (w >= INT_MIN)) (PreH28 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH29 : (a < 9)) (PreH30 : (n = ((@Zlength Z) (text)))) (PreH31 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH32 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH33 : (pre <> 0)) (PreH34 : (2 <= ((@Zlength Z) (text)))) (PreH35 : (((@Zlength Z) (text)) <= 200000)) (PreH36 : (1 <= w)) (PreH37 : (w < ((@Zlength Z) (text)))) (PreH38 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH39 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH40 : (((@Zlength Z) (ql_data)) = m)) (PreH41 : (((@Zlength Z) (qr_data)) = m)) (PreH42 : (((@Zlength Z) (qk_data)) = m)) (PreH43 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH44 : (0 <= z)) (PreH45 : (z < m)) (PreH46 : (0 <= a)) (PreH47 : (a <= 9)) (PreH48 : (l = (Znth z ql_data 0))) (PreH49 : (r = (Znth z qr_data 0))) (PreH50 : (k = (Znth z qk_data 0))) (PreH51 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH52 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH53 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH54 : (1 <= l)) (PreH55 : (l <= r)) (PreH56 : (r <= n)) (PreH57 : (0 <= k)) (PreH58 : (k < 9)) (PreH59 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH60 : (0 <= v)) (PreH61 : (v < 9)) (PreH62 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH63 : (((@Zlength Z) (position_values)) = 18)) (PreH64 : (DigitPrefixSums text prefix_values n )) (PreH65 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH66 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH67 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH68 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3955,7 +5099,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_115 :=
+Definition solver_safety_wit_138 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) + 1 ) position_values 0) < 0)) (PreH2 : (a = (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH3 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH4 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH5 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH6 : (best1 <= INT_MAX)) (PreH7 : (best2 <= INT_MAX)) (PreH8 : (v <= INT_MAX)) (PreH9 : (k <= INT_MAX)) (PreH10 : (r <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : (a <= INT_MAX)) (PreH13 : (z <= INT_MAX)) (PreH14 : (n <= INT_MAX)) (PreH15 : (m <= INT_MAX)) (PreH16 : (w <= INT_MAX)) (PreH17 : (best1 >= INT_MIN)) (PreH18 : (best2 >= INT_MIN)) (PreH19 : (v >= INT_MIN)) (PreH20 : (k >= INT_MIN)) (PreH21 : (r >= INT_MIN)) (PreH22 : (l >= INT_MIN)) (PreH23 : (a >= INT_MIN)) (PreH24 : (z >= INT_MIN)) (PreH25 : (n >= INT_MIN)) (PreH26 : (m >= INT_MIN)) (PreH27 : (w >= INT_MIN)) (PreH28 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH29 : (a < 9)) (PreH30 : (n = ((@Zlength Z) (text)))) (PreH31 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH32 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH33 : (pre <> 0)) (PreH34 : (2 <= ((@Zlength Z) (text)))) (PreH35 : (((@Zlength Z) (text)) <= 200000)) (PreH36 : (1 <= w)) (PreH37 : (w < ((@Zlength Z) (text)))) (PreH38 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH39 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH40 : (((@Zlength Z) (ql_data)) = m)) (PreH41 : (((@Zlength Z) (qr_data)) = m)) (PreH42 : (((@Zlength Z) (qk_data)) = m)) (PreH43 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH44 : (0 <= z)) (PreH45 : (z < m)) (PreH46 : (0 <= a)) (PreH47 : (a <= 9)) (PreH48 : (l = (Znth z ql_data 0))) (PreH49 : (r = (Znth z qr_data 0))) (PreH50 : (k = (Znth z qk_data 0))) (PreH51 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH52 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH53 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH54 : (1 <= l)) (PreH55 : (l <= r)) (PreH56 : (r <= n)) (PreH57 : (0 <= k)) (PreH58 : (k < 9)) (PreH59 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH60 : (0 <= v)) (PreH61 : (v < 9)) (PreH62 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH63 : (((@Zlength Z) (position_values)) = 18)) (PreH64 : (DigitPrefixSums text prefix_values n )) (PreH65 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH66 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH67 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH68 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> best2)
+  **  ((( &( "best1" ) )) # Int  |-> best1)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_139 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0) < 0)) (PreH2 : (a <> (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH3 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH4 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH5 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH6 : (best1 <= INT_MAX)) (PreH7 : (best2 <= INT_MAX)) (PreH8 : (v <= INT_MAX)) (PreH9 : (k <= INT_MAX)) (PreH10 : (r <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : (a <= INT_MAX)) (PreH13 : (z <= INT_MAX)) (PreH14 : (n <= INT_MAX)) (PreH15 : (m <= INT_MAX)) (PreH16 : (w <= INT_MAX)) (PreH17 : (best1 >= INT_MIN)) (PreH18 : (best2 >= INT_MIN)) (PreH19 : (v >= INT_MIN)) (PreH20 : (k >= INT_MIN)) (PreH21 : (r >= INT_MIN)) (PreH22 : (l >= INT_MIN)) (PreH23 : (a >= INT_MIN)) (PreH24 : (z >= INT_MIN)) (PreH25 : (n >= INT_MIN)) (PreH26 : (m >= INT_MIN)) (PreH27 : (w >= INT_MIN)) (PreH28 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH29 : (a < 9)) (PreH30 : (n = ((@Zlength Z) (text)))) (PreH31 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH32 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH33 : (pre <> 0)) (PreH34 : (2 <= ((@Zlength Z) (text)))) (PreH35 : (((@Zlength Z) (text)) <= 200000)) (PreH36 : (1 <= w)) (PreH37 : (w < ((@Zlength Z) (text)))) (PreH38 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH39 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH40 : (((@Zlength Z) (ql_data)) = m)) (PreH41 : (((@Zlength Z) (qr_data)) = m)) (PreH42 : (((@Zlength Z) (qk_data)) = m)) (PreH43 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH44 : (0 <= z)) (PreH45 : (z < m)) (PreH46 : (0 <= a)) (PreH47 : (a <= 9)) (PreH48 : (l = (Znth z ql_data 0))) (PreH49 : (r = (Znth z qr_data 0))) (PreH50 : (k = (Znth z qk_data 0))) (PreH51 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH52 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH53 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH54 : (1 <= l)) (PreH55 : (l <= r)) (PreH56 : (r <= n)) (PreH57 : (0 <= k)) (PreH58 : (k < 9)) (PreH59 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH60 : (0 <= v)) (PreH61 : (v < 9)) (PreH62 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH63 : (((@Zlength Z) (position_values)) = 18)) (PreH64 : (DigitPrefixSums text prefix_values n )) (PreH65 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH66 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH67 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH68 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -3990,7 +5169,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_116 :=
+Definition solver_safety_wit_140 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * (((k - (a * v ) ) % ( 9 ) ) + 9 ) ) position_values 0) < 0)) (PreH2 : (a <> (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH3 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH4 : (0 <= (((k - (a * v ) ) % ( 9 ) ) + 9 ))) (PreH5 : ((((k - (a * v ) ) % ( 9 ) ) + 9 ) < 9)) (PreH6 : (best1 <= INT_MAX)) (PreH7 : (best2 <= INT_MAX)) (PreH8 : (v <= INT_MAX)) (PreH9 : (k <= INT_MAX)) (PreH10 : (r <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : (a <= INT_MAX)) (PreH13 : (z <= INT_MAX)) (PreH14 : (n <= INT_MAX)) (PreH15 : (m <= INT_MAX)) (PreH16 : (w <= INT_MAX)) (PreH17 : (best1 >= INT_MIN)) (PreH18 : (best2 >= INT_MIN)) (PreH19 : (v >= INT_MIN)) (PreH20 : (k >= INT_MIN)) (PreH21 : (r >= INT_MIN)) (PreH22 : (l >= INT_MIN)) (PreH23 : (a >= INT_MIN)) (PreH24 : (z >= INT_MIN)) (PreH25 : (n >= INT_MIN)) (PreH26 : (m >= INT_MIN)) (PreH27 : (w >= INT_MIN)) (PreH28 : (((k - (a * v ) ) % ( 9 ) ) < 0)) (PreH29 : (a < 9)) (PreH30 : (n = ((@Zlength Z) (text)))) (PreH31 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH32 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH33 : (pre <> 0)) (PreH34 : (2 <= ((@Zlength Z) (text)))) (PreH35 : (((@Zlength Z) (text)) <= 200000)) (PreH36 : (1 <= w)) (PreH37 : (w < ((@Zlength Z) (text)))) (PreH38 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH39 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH40 : (((@Zlength Z) (ql_data)) = m)) (PreH41 : (((@Zlength Z) (qr_data)) = m)) (PreH42 : (((@Zlength Z) (qk_data)) = m)) (PreH43 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH44 : (0 <= z)) (PreH45 : (z < m)) (PreH46 : (0 <= a)) (PreH47 : (a <= 9)) (PreH48 : (l = (Znth z ql_data 0))) (PreH49 : (r = (Znth z qr_data 0))) (PreH50 : (k = (Znth z qk_data 0))) (PreH51 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH52 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH53 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH54 : (1 <= l)) (PreH55 : (l <= r)) (PreH56 : (r <= n)) (PreH57 : (0 <= k)) (PreH58 : (k < 9)) (PreH59 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH60 : (0 <= v)) (PreH61 : (v < 9)) (PreH62 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH63 : (((@Zlength Z) (position_values)) = 18)) (PreH64 : (DigitPrefixSums text prefix_values n )) (PreH65 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH66 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH67 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH68 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> best2)
+  **  ((( &( "best1" ) )) # Int  |-> best1)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_141 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0) < 0)) (PreH2 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH3 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH4 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH5 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH6 : (best1 <= INT_MAX)) (PreH7 : (best2 <= INT_MAX)) (PreH8 : (v <= INT_MAX)) (PreH9 : (k <= INT_MAX)) (PreH10 : (r <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : (a <= INT_MAX)) (PreH13 : (z <= INT_MAX)) (PreH14 : (n <= INT_MAX)) (PreH15 : (m <= INT_MAX)) (PreH16 : (w <= INT_MAX)) (PreH17 : (best1 >= INT_MIN)) (PreH18 : (best2 >= INT_MIN)) (PreH19 : (v >= INT_MIN)) (PreH20 : (k >= INT_MIN)) (PreH21 : (r >= INT_MIN)) (PreH22 : (l >= INT_MIN)) (PreH23 : (a >= INT_MIN)) (PreH24 : (z >= INT_MIN)) (PreH25 : (n >= INT_MIN)) (PreH26 : (m >= INT_MIN)) (PreH27 : (w >= INT_MIN)) (PreH28 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH29 : (a < 9)) (PreH30 : (n = ((@Zlength Z) (text)))) (PreH31 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH32 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH33 : (pre <> 0)) (PreH34 : (2 <= ((@Zlength Z) (text)))) (PreH35 : (((@Zlength Z) (text)) <= 200000)) (PreH36 : (1 <= w)) (PreH37 : (w < ((@Zlength Z) (text)))) (PreH38 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH39 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH40 : (((@Zlength Z) (ql_data)) = m)) (PreH41 : (((@Zlength Z) (qr_data)) = m)) (PreH42 : (((@Zlength Z) (qk_data)) = m)) (PreH43 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH44 : (0 <= z)) (PreH45 : (z < m)) (PreH46 : (0 <= a)) (PreH47 : (a <= 9)) (PreH48 : (l = (Znth z ql_data 0))) (PreH49 : (r = (Znth z qr_data 0))) (PreH50 : (k = (Znth z qk_data 0))) (PreH51 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH52 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH53 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH54 : (1 <= l)) (PreH55 : (l <= r)) (PreH56 : (r <= n)) (PreH57 : (0 <= k)) (PreH58 : (k < 9)) (PreH59 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH60 : (0 <= v)) (PreH61 : (v < 9)) (PreH62 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH63 : (((@Zlength Z) (position_values)) = 18)) (PreH64 : (DigitPrefixSums text prefix_values n )) (PreH65 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH66 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH67 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH68 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -4025,7 +5239,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_117 :=
+Definition solver_safety_wit_142 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth ((2 * ((k - (a * v ) ) % ( 9 ) ) ) + 1 ) position_values 0) < 0)) (PreH2 : (a = ((k - (a * v ) ) % ( 9 ) ))) (PreH3 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH4 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH5 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH6 : (best1 <= INT_MAX)) (PreH7 : (best2 <= INT_MAX)) (PreH8 : (v <= INT_MAX)) (PreH9 : (k <= INT_MAX)) (PreH10 : (r <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : (a <= INT_MAX)) (PreH13 : (z <= INT_MAX)) (PreH14 : (n <= INT_MAX)) (PreH15 : (m <= INT_MAX)) (PreH16 : (w <= INT_MAX)) (PreH17 : (best1 >= INT_MIN)) (PreH18 : (best2 >= INT_MIN)) (PreH19 : (v >= INT_MIN)) (PreH20 : (k >= INT_MIN)) (PreH21 : (r >= INT_MIN)) (PreH22 : (l >= INT_MIN)) (PreH23 : (a >= INT_MIN)) (PreH24 : (z >= INT_MIN)) (PreH25 : (n >= INT_MIN)) (PreH26 : (m >= INT_MIN)) (PreH27 : (w >= INT_MIN)) (PreH28 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH29 : (a < 9)) (PreH30 : (n = ((@Zlength Z) (text)))) (PreH31 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH32 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH33 : (pre <> 0)) (PreH34 : (2 <= ((@Zlength Z) (text)))) (PreH35 : (((@Zlength Z) (text)) <= 200000)) (PreH36 : (1 <= w)) (PreH37 : (w < ((@Zlength Z) (text)))) (PreH38 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH39 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH40 : (((@Zlength Z) (ql_data)) = m)) (PreH41 : (((@Zlength Z) (qr_data)) = m)) (PreH42 : (((@Zlength Z) (qk_data)) = m)) (PreH43 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH44 : (0 <= z)) (PreH45 : (z < m)) (PreH46 : (0 <= a)) (PreH47 : (a <= 9)) (PreH48 : (l = (Znth z ql_data 0))) (PreH49 : (r = (Znth z qr_data 0))) (PreH50 : (k = (Znth z qk_data 0))) (PreH51 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH52 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH53 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH54 : (1 <= l)) (PreH55 : (l <= r)) (PreH56 : (r <= n)) (PreH57 : (0 <= k)) (PreH58 : (k < 9)) (PreH59 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH60 : (0 <= v)) (PreH61 : (v < 9)) (PreH62 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH63 : (((@Zlength Z) (position_values)) = 18)) (PreH64 : (DigitPrefixSums text prefix_values n )) (PreH65 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH66 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH67 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH68 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> best2)
+  **  ((( &( "best1" ) )) # Int  |-> best1)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_143 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0) < 0)) (PreH2 : (a <> ((k - (a * v ) ) % ( 9 ) ))) (PreH3 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH4 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH5 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH6 : (best1 <= INT_MAX)) (PreH7 : (best2 <= INT_MAX)) (PreH8 : (v <= INT_MAX)) (PreH9 : (k <= INT_MAX)) (PreH10 : (r <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : (a <= INT_MAX)) (PreH13 : (z <= INT_MAX)) (PreH14 : (n <= INT_MAX)) (PreH15 : (m <= INT_MAX)) (PreH16 : (w <= INT_MAX)) (PreH17 : (best1 >= INT_MIN)) (PreH18 : (best2 >= INT_MIN)) (PreH19 : (v >= INT_MIN)) (PreH20 : (k >= INT_MIN)) (PreH21 : (r >= INT_MIN)) (PreH22 : (l >= INT_MIN)) (PreH23 : (a >= INT_MIN)) (PreH24 : (z >= INT_MIN)) (PreH25 : (n >= INT_MIN)) (PreH26 : (m >= INT_MIN)) (PreH27 : (w >= INT_MIN)) (PreH28 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH29 : (a < 9)) (PreH30 : (n = ((@Zlength Z) (text)))) (PreH31 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH32 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH33 : (pre <> 0)) (PreH34 : (2 <= ((@Zlength Z) (text)))) (PreH35 : (((@Zlength Z) (text)) <= 200000)) (PreH36 : (1 <= w)) (PreH37 : (w < ((@Zlength Z) (text)))) (PreH38 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH39 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH40 : (((@Zlength Z) (ql_data)) = m)) (PreH41 : (((@Zlength Z) (qr_data)) = m)) (PreH42 : (((@Zlength Z) (qk_data)) = m)) (PreH43 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH44 : (0 <= z)) (PreH45 : (z < m)) (PreH46 : (0 <= a)) (PreH47 : (a <= 9)) (PreH48 : (l = (Znth z ql_data 0))) (PreH49 : (r = (Znth z qr_data 0))) (PreH50 : (k = (Znth z qk_data 0))) (PreH51 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH52 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH53 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH54 : (1 <= l)) (PreH55 : (l <= r)) (PreH56 : (r <= n)) (PreH57 : (0 <= k)) (PreH58 : (k < 9)) (PreH59 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH60 : (0 <= v)) (PreH61 : (v < 9)) (PreH62 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH63 : (((@Zlength Z) (position_values)) = 18)) (PreH64 : (DigitPrefixSums text prefix_values n )) (PreH65 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH66 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH67 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH68 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
   (IntArray.full ( &( "pos" ) ) 18 position_values )
   **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
@@ -4060,7 +5309,42 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (a + 1 )) ”
 .
 
-Definition solver_safety_wit_118 :=
+Definition solver_safety_wit_144 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (a: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((Znth (2 * ((k - (a * v ) ) % ( 9 ) ) ) position_values 0) < 0)) (PreH2 : (a <> ((k - (a * v ) ) % ( 9 ) ))) (PreH3 : ((Znth (2 * a ) position_values 0) >= 0)) (PreH4 : (0 <= ((k - (a * v ) ) % ( 9 ) ))) (PreH5 : (((k - (a * v ) ) % ( 9 ) ) < 9)) (PreH6 : (best1 <= INT_MAX)) (PreH7 : (best2 <= INT_MAX)) (PreH8 : (v <= INT_MAX)) (PreH9 : (k <= INT_MAX)) (PreH10 : (r <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : (a <= INT_MAX)) (PreH13 : (z <= INT_MAX)) (PreH14 : (n <= INT_MAX)) (PreH15 : (m <= INT_MAX)) (PreH16 : (w <= INT_MAX)) (PreH17 : (best1 >= INT_MIN)) (PreH18 : (best2 >= INT_MIN)) (PreH19 : (v >= INT_MIN)) (PreH20 : (k >= INT_MIN)) (PreH21 : (r >= INT_MIN)) (PreH22 : (l >= INT_MIN)) (PreH23 : (a >= INT_MIN)) (PreH24 : (z >= INT_MIN)) (PreH25 : (n >= INT_MIN)) (PreH26 : (m >= INT_MIN)) (PreH27 : (w >= INT_MIN)) (PreH28 : (((k - (a * v ) ) % ( 9 ) ) >= 0)) (PreH29 : (a < 9)) (PreH30 : (n = ((@Zlength Z) (text)))) (PreH31 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH32 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH33 : (pre <> 0)) (PreH34 : (2 <= ((@Zlength Z) (text)))) (PreH35 : (((@Zlength Z) (text)) <= 200000)) (PreH36 : (1 <= w)) (PreH37 : (w < ((@Zlength Z) (text)))) (PreH38 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH39 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH40 : (((@Zlength Z) (ql_data)) = m)) (PreH41 : (((@Zlength Z) (qr_data)) = m)) (PreH42 : (((@Zlength Z) (qk_data)) = m)) (PreH43 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH44 : (0 <= z)) (PreH45 : (z < m)) (PreH46 : (0 <= a)) (PreH47 : (a <= 9)) (PreH48 : (l = (Znth z ql_data 0))) (PreH49 : (r = (Znth z qr_data 0))) (PreH50 : (k = (Znth z qk_data 0))) (PreH51 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH52 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH53 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH54 : (1 <= l)) (PreH55 : (l <= r)) (PreH56 : (r <= n)) (PreH57 : (0 <= k)) (PreH58 : (k < 9)) (PreH59 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH60 : (0 <= v)) (PreH61 : (v < 9)) (PreH62 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH63 : (((@Zlength Z) (position_values)) = 18)) (PreH64 : (DigitPrefixSums text prefix_values n )) (PreH65 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH66 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH67 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH68 : (QueryBestPrefix text w (Znth z qs inhabitant) a best1 best2 )),
+  (IntArray.full ( &( "pos" ) ) 18 position_values )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "best2" ) )) # Int  |-> best2)
+  **  ((( &( "best1" ) )) # Int  |-> best1)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.seg out1 0 z out1_prefix )
+  **  (IntArray.undef_seg out1 z m )
+  **  (IntArray.seg out2 0 z out2_prefix )
+  **  (IntArray.undef_seg out2 z m )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_145 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 = (Z.shiftl 1 30))) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z < m)) (PreH18 : (l = (Znth z ql_data 0))) (PreH19 : (r = (Znth z qr_data 0))) (PreH20 : (k = (Znth z qk_data 0))) (PreH21 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH22 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH23 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH24 : (1 <= l)) (PreH25 : (l <= r)) (PreH26 : (r <= n)) (PreH27 : (0 <= k)) (PreH28 : (k < 9)) (PreH29 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH30 : (0 <= v)) (PreH31 : (v < 9)) (PreH32 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (position_values)) = 18)) (PreH34 : (DigitPrefixSums text prefix_values n )) (PreH35 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH36 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH37 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH38 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "w" ) )) # Int  |-> w)
@@ -4093,7 +5377,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition solver_safety_wit_119 :=
+Definition solver_safety_wit_146 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (n = ((@Zlength Z) (text)))) (PreH2 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH3 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH4 : (pre <> 0)) (PreH5 : (2 <= ((@Zlength Z) (text)))) (PreH6 : (((@Zlength Z) (text)) <= 200000)) (PreH7 : (1 <= w)) (PreH8 : (w < ((@Zlength Z) (text)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH10 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH11 : (((@Zlength Z) (ql_data)) = m)) (PreH12 : (((@Zlength Z) (qr_data)) = m)) (PreH13 : (((@Zlength Z) (qk_data)) = m)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH15 : (0 <= z)) (PreH16 : (z < m)) (PreH17 : (l = (Znth z ql_data 0))) (PreH18 : (r = (Znth z qr_data 0))) (PreH19 : (k = (Znth z qk_data 0))) (PreH20 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH21 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH22 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH23 : (1 <= l)) (PreH24 : (l <= r)) (PreH25 : (r <= n)) (PreH26 : (0 <= k)) (PreH27 : (k < 9)) (PreH28 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH29 : (0 <= v)) (PreH30 : (v < 9)) (PreH31 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH32 : (((@Zlength Z) (position_values)) = 18)) (PreH33 : (DigitPrefixSums text prefix_values n )) (PreH34 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH35 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH36 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH37 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "w" ) )) # Int  |-> w)
@@ -4123,13 +5407,14 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   **  (IntArray.full pre (n + 1 ) prefix_values )
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
 |--
-  “ ((signed_last_nbits ((1 * (2^30) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^30) )) (32))) ”
+  “ ((Z.shiftl 1 30) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 30)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (30 <= 31) ”
   &&  “ (0 <= 30) ”
 .
 
-Definition solver_safety_wit_120 :=
+Definition solver_safety_wit_147 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (n = ((@Zlength Z) (text)))) (PreH2 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH3 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH4 : (pre <> 0)) (PreH5 : (2 <= ((@Zlength Z) (text)))) (PreH6 : (((@Zlength Z) (text)) <= 200000)) (PreH7 : (1 <= w)) (PreH8 : (w < ((@Zlength Z) (text)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH10 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH11 : (((@Zlength Z) (ql_data)) = m)) (PreH12 : (((@Zlength Z) (qr_data)) = m)) (PreH13 : (((@Zlength Z) (qk_data)) = m)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH15 : (0 <= z)) (PreH16 : (z < m)) (PreH17 : (l = (Znth z ql_data 0))) (PreH18 : (r = (Znth z qr_data 0))) (PreH19 : (k = (Znth z qk_data 0))) (PreH20 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH21 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH22 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH23 : (1 <= l)) (PreH24 : (l <= r)) (PreH25 : (r <= n)) (PreH26 : (0 <= k)) (PreH27 : (k < 9)) (PreH28 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH29 : (0 <= v)) (PreH30 : (v < 9)) (PreH31 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH32 : (((@Zlength Z) (position_values)) = 18)) (PreH33 : (DigitPrefixSums text prefix_values n )) (PreH34 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH35 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH36 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH37 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "w" ) )) # Int  |-> w)
@@ -4163,7 +5448,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_121 :=
+Definition solver_safety_wit_148 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (n = ((@Zlength Z) (text)))) (PreH2 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH3 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH4 : (pre <> 0)) (PreH5 : (2 <= ((@Zlength Z) (text)))) (PreH6 : (((@Zlength Z) (text)) <= 200000)) (PreH7 : (1 <= w)) (PreH8 : (w < ((@Zlength Z) (text)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH10 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH11 : (((@Zlength Z) (ql_data)) = m)) (PreH12 : (((@Zlength Z) (qr_data)) = m)) (PreH13 : (((@Zlength Z) (qk_data)) = m)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH15 : (0 <= z)) (PreH16 : (z < m)) (PreH17 : (l = (Znth z ql_data 0))) (PreH18 : (r = (Znth z qr_data 0))) (PreH19 : (k = (Znth z qk_data 0))) (PreH20 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH21 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH22 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH23 : (1 <= l)) (PreH24 : (l <= r)) (PreH25 : (r <= n)) (PreH26 : (0 <= k)) (PreH27 : (k < 9)) (PreH28 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH29 : (0 <= v)) (PreH30 : (v < 9)) (PreH31 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH32 : (((@Zlength Z) (position_values)) = 18)) (PreH33 : (DigitPrefixSums text prefix_values n )) (PreH34 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH35 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH36 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH37 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "w" ) )) # Int  |-> w)
@@ -4197,7 +5482,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 30) ”
 .
 
-Definition solver_safety_wit_122 :=
+Definition solver_safety_wit_149 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 = (Z.shiftl 1 30))) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z < m)) (PreH18 : (l = (Znth z ql_data 0))) (PreH19 : (r = (Znth z qr_data 0))) (PreH20 : (k = (Znth z qk_data 0))) (PreH21 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH22 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH23 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH24 : (1 <= l)) (PreH25 : (l <= r)) (PreH26 : (r <= n)) (PreH27 : (0 <= k)) (PreH28 : (k < 9)) (PreH29 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH30 : (0 <= v)) (PreH31 : (v < 9)) (PreH32 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (position_values)) = 18)) (PreH34 : (DigitPrefixSums text prefix_values n )) (PreH35 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH36 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH37 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH38 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "w" ) )) # Int  |-> w)
@@ -4231,7 +5516,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_123 :=
+Definition solver_safety_wit_150 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 = (Z.shiftl 1 30))) (PreH2 : (best1 = (Z.shiftl 1 30))) (PreH3 : (n = ((@Zlength Z) (text)))) (PreH4 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH5 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH6 : (pre <> 0)) (PreH7 : (2 <= ((@Zlength Z) (text)))) (PreH8 : (((@Zlength Z) (text)) <= 200000)) (PreH9 : (1 <= w)) (PreH10 : (w < ((@Zlength Z) (text)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH12 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH13 : (((@Zlength Z) (ql_data)) = m)) (PreH14 : (((@Zlength Z) (qr_data)) = m)) (PreH15 : (((@Zlength Z) (qk_data)) = m)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH17 : (0 <= z)) (PreH18 : (z < m)) (PreH19 : (l = (Znth z ql_data 0))) (PreH20 : (r = (Znth z qr_data 0))) (PreH21 : (k = (Znth z qk_data 0))) (PreH22 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH23 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH24 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH25 : (1 <= l)) (PreH26 : (l <= r)) (PreH27 : (r <= n)) (PreH28 : (0 <= k)) (PreH29 : (k < 9)) (PreH30 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH31 : (0 <= v)) (PreH32 : (v < 9)) (PreH33 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (position_values)) = 18)) (PreH35 : (DigitPrefixSums text prefix_values n )) (PreH36 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH37 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH38 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH39 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   (IntArray.seg out1 0 (z + 1 ) ((@app Z) (out1_prefix) (((@cons Z) ((-1)) ((@nil Z))))) )
   **  (IntArray.undef_seg out1 (z + 1 ) m )
@@ -4264,7 +5549,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition solver_safety_wit_124 :=
+Definition solver_safety_wit_151 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 = (Z.shiftl 1 30))) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z < m)) (PreH18 : (l = (Znth z ql_data 0))) (PreH19 : (r = (Znth z qr_data 0))) (PreH20 : (k = (Znth z qk_data 0))) (PreH21 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH22 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH23 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH24 : (1 <= l)) (PreH25 : (l <= r)) (PreH26 : (r <= n)) (PreH27 : (0 <= k)) (PreH28 : (k < 9)) (PreH29 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH30 : (0 <= v)) (PreH31 : (v < 9)) (PreH32 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (position_values)) = 18)) (PreH34 : (DigitPrefixSums text prefix_values n )) (PreH35 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH36 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH37 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH38 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   (IntArray.seg out1 0 (z + 1 ) ((@app Z) (out1_prefix) (((@cons Z) ((-1)) ((@nil Z))))) )
   **  (IntArray.undef_seg out1 (z + 1 ) m )
@@ -4294,13 +5579,14 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   **  (IntArray.full pre (n + 1 ) prefix_values )
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
 |--
-  “ ((signed_last_nbits ((1 * (2^30) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^30) )) (32))) ”
+  “ ((Z.shiftl 1 30) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 30)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (30 <= 31) ”
   &&  “ (0 <= 30) ”
 .
 
-Definition solver_safety_wit_125 :=
+Definition solver_safety_wit_152 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 = (Z.shiftl 1 30))) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z < m)) (PreH18 : (l = (Znth z ql_data 0))) (PreH19 : (r = (Znth z qr_data 0))) (PreH20 : (k = (Znth z qk_data 0))) (PreH21 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH22 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH23 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH24 : (1 <= l)) (PreH25 : (l <= r)) (PreH26 : (r <= n)) (PreH27 : (0 <= k)) (PreH28 : (k < 9)) (PreH29 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH30 : (0 <= v)) (PreH31 : (v < 9)) (PreH32 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (position_values)) = 18)) (PreH34 : (DigitPrefixSums text prefix_values n )) (PreH35 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH36 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH37 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH38 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   (IntArray.seg out1 0 (z + 1 ) ((@app Z) (out1_prefix) (((@cons Z) ((-1)) ((@nil Z))))) )
   **  (IntArray.undef_seg out1 (z + 1 ) m )
@@ -4334,7 +5620,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_126 :=
+Definition solver_safety_wit_153 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 = (Z.shiftl 1 30))) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z < m)) (PreH18 : (l = (Znth z ql_data 0))) (PreH19 : (r = (Znth z qr_data 0))) (PreH20 : (k = (Znth z qk_data 0))) (PreH21 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH22 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH23 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH24 : (1 <= l)) (PreH25 : (l <= r)) (PreH26 : (r <= n)) (PreH27 : (0 <= k)) (PreH28 : (k < 9)) (PreH29 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH30 : (0 <= v)) (PreH31 : (v < 9)) (PreH32 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (position_values)) = 18)) (PreH34 : (DigitPrefixSums text prefix_values n )) (PreH35 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH36 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH37 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH38 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   (IntArray.seg out1 0 (z + 1 ) ((@app Z) (out1_prefix) (((@cons Z) ((-1)) ((@nil Z))))) )
   **  (IntArray.undef_seg out1 (z + 1 ) m )
@@ -4368,7 +5654,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 30) ”
 .
 
-Definition solver_safety_wit_127 :=
+Definition solver_safety_wit_154 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 <> (Z.shiftl 1 30))) (PreH2 : (best1 = (Z.shiftl 1 30))) (PreH3 : (n = ((@Zlength Z) (text)))) (PreH4 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH5 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH6 : (pre <> 0)) (PreH7 : (2 <= ((@Zlength Z) (text)))) (PreH8 : (((@Zlength Z) (text)) <= 200000)) (PreH9 : (1 <= w)) (PreH10 : (w < ((@Zlength Z) (text)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH12 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH13 : (((@Zlength Z) (ql_data)) = m)) (PreH14 : (((@Zlength Z) (qr_data)) = m)) (PreH15 : (((@Zlength Z) (qk_data)) = m)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH17 : (0 <= z)) (PreH18 : (z < m)) (PreH19 : (l = (Znth z ql_data 0))) (PreH20 : (r = (Znth z qr_data 0))) (PreH21 : (k = (Znth z qk_data 0))) (PreH22 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH23 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH24 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH25 : (1 <= l)) (PreH26 : (l <= r)) (PreH27 : (r <= n)) (PreH28 : (0 <= k)) (PreH29 : (k < 9)) (PreH30 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH31 : (0 <= v)) (PreH32 : (v < 9)) (PreH33 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (position_values)) = 18)) (PreH35 : (DigitPrefixSums text prefix_values n )) (PreH36 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH37 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH38 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH39 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   (IntArray.seg out1 0 (z + 1 ) ((@app Z) (out1_prefix) (((@cons Z) ((-1)) ((@nil Z))))) )
   **  (IntArray.undef_seg out1 (z + 1 ) m )
@@ -4401,7 +5687,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   “ False ”
 .
 
-Definition solver_safety_wit_128 :=
+Definition solver_safety_wit_155 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 = (Z.shiftl 1 30))) (PreH2 : (best1 = (Z.shiftl 1 30))) (PreH3 : (n = ((@Zlength Z) (text)))) (PreH4 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH5 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH6 : (pre <> 0)) (PreH7 : (2 <= ((@Zlength Z) (text)))) (PreH8 : (((@Zlength Z) (text)) <= 200000)) (PreH9 : (1 <= w)) (PreH10 : (w < ((@Zlength Z) (text)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH12 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH13 : (((@Zlength Z) (ql_data)) = m)) (PreH14 : (((@Zlength Z) (qr_data)) = m)) (PreH15 : (((@Zlength Z) (qk_data)) = m)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH17 : (0 <= z)) (PreH18 : (z < m)) (PreH19 : (l = (Znth z ql_data 0))) (PreH20 : (r = (Znth z qr_data 0))) (PreH21 : (k = (Znth z qk_data 0))) (PreH22 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH23 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH24 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH25 : (1 <= l)) (PreH26 : (l <= r)) (PreH27 : (r <= n)) (PreH28 : (0 <= k)) (PreH29 : (k < 9)) (PreH30 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH31 : (0 <= v)) (PreH32 : (v < 9)) (PreH33 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (position_values)) = 18)) (PreH35 : (DigitPrefixSums text prefix_values n )) (PreH36 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH37 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH38 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH39 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   (IntArray.seg out1 0 (z + 1 ) ((@app Z) (out1_prefix) (((@cons Z) ((-1)) ((@nil Z))))) )
   **  (IntArray.undef_seg out1 (z + 1 ) m )
@@ -4435,7 +5721,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_129 :=
+Definition solver_safety_wit_156 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 <> (Z.shiftl 1 30))) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z < m)) (PreH18 : (l = (Znth z ql_data 0))) (PreH19 : (r = (Znth z qr_data 0))) (PreH20 : (k = (Znth z qk_data 0))) (PreH21 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH22 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH23 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH24 : (1 <= l)) (PreH25 : (l <= r)) (PreH26 : (r <= n)) (PreH27 : (0 <= k)) (PreH28 : (k < 9)) (PreH29 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH30 : (0 <= v)) (PreH31 : (v < 9)) (PreH32 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (position_values)) = 18)) (PreH34 : (DigitPrefixSums text prefix_values n )) (PreH35 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH36 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH37 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH38 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   (IntArray.seg out1 0 (z + 1 ) ((@app Z) (out1_prefix) (((@cons Z) (best1) ((@nil Z))))) )
   **  (IntArray.undef_seg out1 (z + 1 ) m )
@@ -4465,13 +5751,14 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   **  (IntArray.full pre (n + 1 ) prefix_values )
   **  (IntArray.full ( &( "pos" ) ) 18 position_values )
 |--
-  “ ((signed_last_nbits ((1 * (2^30) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^30) )) (32))) ”
+  “ ((Z.shiftl 1 30) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 30)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (30 <= 31) ”
   &&  “ (0 <= 30) ”
 .
 
-Definition solver_safety_wit_130 :=
+Definition solver_safety_wit_157 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 <> (Z.shiftl 1 30))) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z < m)) (PreH18 : (l = (Znth z ql_data 0))) (PreH19 : (r = (Znth z qr_data 0))) (PreH20 : (k = (Znth z qk_data 0))) (PreH21 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH22 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH23 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH24 : (1 <= l)) (PreH25 : (l <= r)) (PreH26 : (r <= n)) (PreH27 : (0 <= k)) (PreH28 : (k < 9)) (PreH29 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH30 : (0 <= v)) (PreH31 : (v < 9)) (PreH32 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (position_values)) = 18)) (PreH34 : (DigitPrefixSums text prefix_values n )) (PreH35 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH36 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH37 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH38 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   (IntArray.seg out1 0 (z + 1 ) ((@app Z) (out1_prefix) (((@cons Z) (best1) ((@nil Z))))) )
   **  (IntArray.undef_seg out1 (z + 1 ) m )
@@ -4505,7 +5792,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_131 :=
+Definition solver_safety_wit_158 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 <> (Z.shiftl 1 30))) (PreH2 : (n = ((@Zlength Z) (text)))) (PreH3 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH4 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH5 : (pre <> 0)) (PreH6 : (2 <= ((@Zlength Z) (text)))) (PreH7 : (((@Zlength Z) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Z) (text)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH11 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH12 : (((@Zlength Z) (ql_data)) = m)) (PreH13 : (((@Zlength Z) (qr_data)) = m)) (PreH14 : (((@Zlength Z) (qk_data)) = m)) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH16 : (0 <= z)) (PreH17 : (z < m)) (PreH18 : (l = (Znth z ql_data 0))) (PreH19 : (r = (Znth z qr_data 0))) (PreH20 : (k = (Znth z qk_data 0))) (PreH21 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH22 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH23 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH24 : (1 <= l)) (PreH25 : (l <= r)) (PreH26 : (r <= n)) (PreH27 : (0 <= k)) (PreH28 : (k < 9)) (PreH29 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH30 : (0 <= v)) (PreH31 : (v < 9)) (PreH32 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (position_values)) = 18)) (PreH34 : (DigitPrefixSums text prefix_values n )) (PreH35 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH36 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH37 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH38 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   (IntArray.seg out1 0 (z + 1 ) ((@app Z) (out1_prefix) (((@cons Z) (best1) ((@nil Z))))) )
   **  (IntArray.undef_seg out1 (z + 1 ) m )
@@ -4539,7 +5826,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= 30) ”
 .
 
-Definition solver_safety_wit_132 :=
+Definition solver_safety_wit_159 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 = (Z.shiftl 1 30))) (PreH2 : (best1 <> (Z.shiftl 1 30))) (PreH3 : (n = ((@Zlength Z) (text)))) (PreH4 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH5 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH6 : (pre <> 0)) (PreH7 : (2 <= ((@Zlength Z) (text)))) (PreH8 : (((@Zlength Z) (text)) <= 200000)) (PreH9 : (1 <= w)) (PreH10 : (w < ((@Zlength Z) (text)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH12 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH13 : (((@Zlength Z) (ql_data)) = m)) (PreH14 : (((@Zlength Z) (qr_data)) = m)) (PreH15 : (((@Zlength Z) (qk_data)) = m)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH17 : (0 <= z)) (PreH18 : (z < m)) (PreH19 : (l = (Znth z ql_data 0))) (PreH20 : (r = (Znth z qr_data 0))) (PreH21 : (k = (Znth z qk_data 0))) (PreH22 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH23 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH24 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH25 : (1 <= l)) (PreH26 : (l <= r)) (PreH27 : (r <= n)) (PreH28 : (0 <= k)) (PreH29 : (k < 9)) (PreH30 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH31 : (0 <= v)) (PreH32 : (v < 9)) (PreH33 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (position_values)) = 18)) (PreH35 : (DigitPrefixSums text prefix_values n )) (PreH36 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH37 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH38 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH39 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   (IntArray.seg out1 0 (z + 1 ) ((@app Z) (out1_prefix) (((@cons Z) (best1) ((@nil Z))))) )
   **  (IntArray.undef_seg out1 (z + 1 ) m )
@@ -4572,7 +5859,7 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   “ False ”
 .
 
-Definition solver_safety_wit_133 :=
+Definition solver_safety_wit_160 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 = (Z.shiftl 1 30))) (PreH2 : (best1 = (Z.shiftl 1 30))) (PreH3 : (n = ((@Zlength Z) (text)))) (PreH4 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH5 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH6 : (pre <> 0)) (PreH7 : (2 <= ((@Zlength Z) (text)))) (PreH8 : (((@Zlength Z) (text)) <= 200000)) (PreH9 : (1 <= w)) (PreH10 : (w < ((@Zlength Z) (text)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH12 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH13 : (((@Zlength Z) (ql_data)) = m)) (PreH14 : (((@Zlength Z) (qr_data)) = m)) (PreH15 : (((@Zlength Z) (qk_data)) = m)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH17 : (0 <= z)) (PreH18 : (z < m)) (PreH19 : (l = (Znth z ql_data 0))) (PreH20 : (r = (Znth z qr_data 0))) (PreH21 : (k = (Znth z qk_data 0))) (PreH22 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH23 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH24 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH25 : (1 <= l)) (PreH26 : (l <= r)) (PreH27 : (r <= n)) (PreH28 : (0 <= k)) (PreH29 : (k < 9)) (PreH30 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH31 : (0 <= v)) (PreH32 : (v < 9)) (PreH33 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (position_values)) = 18)) (PreH35 : (DigitPrefixSums text prefix_values n )) (PreH36 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH37 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH38 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH39 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   (IntArray.seg out2 0 (z + 1 ) ((@app Z) (out2_prefix) (((@cons Z) ((-1)) ((@nil Z))))) )
   **  (IntArray.undef_seg out2 (z + 1 ) m )
@@ -4600,7 +5887,35 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
   &&  “ ((INT_MIN) <= (z + 1 )) ”
 .
 
-Definition solver_safety_wit_134 :=
+Definition solver_safety_wit_161 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 = (Z.shiftl 1 30))) (PreH2 : (best1 = (Z.shiftl 1 30))) (PreH3 : (n = ((@Zlength Z) (text)))) (PreH4 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH5 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH6 : (pre <> 0)) (PreH7 : (2 <= ((@Zlength Z) (text)))) (PreH8 : (((@Zlength Z) (text)) <= 200000)) (PreH9 : (1 <= w)) (PreH10 : (w < ((@Zlength Z) (text)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH12 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH13 : (((@Zlength Z) (ql_data)) = m)) (PreH14 : (((@Zlength Z) (qr_data)) = m)) (PreH15 : (((@Zlength Z) (qk_data)) = m)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH17 : (0 <= z)) (PreH18 : (z < m)) (PreH19 : (l = (Znth z ql_data 0))) (PreH20 : (r = (Znth z qr_data 0))) (PreH21 : (k = (Znth z qk_data 0))) (PreH22 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH23 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH24 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH25 : (1 <= l)) (PreH26 : (l <= r)) (PreH27 : (r <= n)) (PreH28 : (0 <= k)) (PreH29 : (k < 9)) (PreH30 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH31 : (0 <= v)) (PreH32 : (v < 9)) (PreH33 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (position_values)) = 18)) (PreH35 : (DigitPrefixSums text prefix_values n )) (PreH36 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH37 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH38 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH39 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
+  (IntArray.seg out2 0 (z + 1 ) ((@app Z) (out2_prefix) (((@cons Z) ((-1)) ((@nil Z))))) )
+  **  (IntArray.undef_seg out2 (z + 1 ) m )
+  **  (IntArray.seg out1 0 (z + 1 ) ((@app Z) (out1_prefix) (((@cons Z) ((-1)) ((@nil Z))))) )
+  **  (IntArray.undef_seg out1 (z + 1 ) m )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  (IntArray.full ( &( "pos" ) ) 18 position_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_162 :=
 forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 <> (Z.shiftl 1 30))) (PreH2 : (best1 <> (Z.shiftl 1 30))) (PreH3 : (n = ((@Zlength Z) (text)))) (PreH4 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH5 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH6 : (pre <> 0)) (PreH7 : (2 <= ((@Zlength Z) (text)))) (PreH8 : (((@Zlength Z) (text)) <= 200000)) (PreH9 : (1 <= w)) (PreH10 : (w < ((@Zlength Z) (text)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH12 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH13 : (((@Zlength Z) (ql_data)) = m)) (PreH14 : (((@Zlength Z) (qr_data)) = m)) (PreH15 : (((@Zlength Z) (qk_data)) = m)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH17 : (0 <= z)) (PreH18 : (z < m)) (PreH19 : (l = (Znth z ql_data 0))) (PreH20 : (r = (Znth z qr_data 0))) (PreH21 : (k = (Znth z qk_data 0))) (PreH22 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH23 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH24 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH25 : (1 <= l)) (PreH26 : (l <= r)) (PreH27 : (r <= n)) (PreH28 : (0 <= k)) (PreH29 : (k < 9)) (PreH30 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH31 : (0 <= v)) (PreH32 : (v < 9)) (PreH33 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (position_values)) = 18)) (PreH35 : (DigitPrefixSums text prefix_values n )) (PreH36 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH37 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH38 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH39 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
   (IntArray.seg out2 0 (z + 1 ) ((@app Z) (out2_prefix) (((@cons Z) (best2) ((@nil Z))))) )
   **  (IntArray.undef_seg out2 (z + 1 ) m )
@@ -4626,6 +5941,34 @@ forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_da
 |--
   “ ((z + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (z + 1 )) ”
+.
+
+Definition solver_safety_wit_163 :=
+forall (text: (@list Z)) (qs: (@list ((Z * Z) * Z))) (ql_data: (@list Z)) (qr_data: (@list Z)) (qk_data: (@list Z)) (s: Z) (w: Z) (m: Z) (ql: Z) (qr: Z) (qk: Z) (out1: Z) (out2: Z) (prefix_values: (@list Z)) (position_values: (@list Z)) (out1_prefix: (@list Z)) (out2_prefix: (@list Z)) (n: Z) (pre: Z) (z: Z) (l: Z) (r: Z) (k: Z) (v: Z) (best2: Z) (best1: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (best1 <> (Z.shiftl 1 30))) (PreH2 : (best1 <> (Z.shiftl 1 30))) (PreH3 : (n = ((@Zlength Z) (text)))) (PreH4 : ((string_length (text)) = ((@Zlength Z) (text)))) (PreH5 : ((c_string (text)) = ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))))) (PreH6 : (pre <> 0)) (PreH7 : (2 <= ((@Zlength Z) (text)))) (PreH8 : (((@Zlength Z) (text)) <= 200000)) (PreH9 : (1 <= w)) (PreH10 : (w < ((@Zlength Z) (text)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57)))) (PreH12 : (m = ((@Zlength ((Z * Z) * Z)) (qs)))) (PreH13 : (((@Zlength Z) (ql_data)) = m)) (PreH14 : (((@Zlength Z) (qr_data)) = m)) (PreH15 : (((@Zlength Z) (qk_data)) = m)) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < m)) -> (((((((((Znth j ql_data 0) = (ztriple_1 ((Znth j qs inhabitant)))) /\ ((Znth j qr_data 0) = (ztriple_2 ((Znth j qs inhabitant))))) /\ ((Znth j qk_data 0) = (ztriple_3 ((Znth j qs inhabitant))))) /\ (1 <= (Znth j ql_data 0))) /\ ((Znth j ql_data 0) <= (Znth j qr_data 0))) /\ ((Znth j qr_data 0) <= ((@Zlength Z) (text)))) /\ (0 <= (Znth j qk_data 0))) /\ ((Znth j qk_data 0) < 9)))) (PreH17 : (0 <= z)) (PreH18 : (z < m)) (PreH19 : (l = (Znth z ql_data 0))) (PreH20 : (r = (Znth z qr_data 0))) (PreH21 : (k = (Znth z qk_data 0))) (PreH22 : (l = (ztriple_1 ((Znth z qs inhabitant))))) (PreH23 : (r = (ztriple_2 ((Znth z qs inhabitant))))) (PreH24 : (k = (ztriple_3 ((Znth z qs inhabitant))))) (PreH25 : (1 <= l)) (PreH26 : (l <= r)) (PreH27 : (r <= n)) (PreH28 : (0 <= k)) (PreH29 : (k < 9)) (PreH30 : (v = (((Znth r prefix_values 0) - (Znth (l - 1 ) prefix_values 0) ) % ( 9 ) ))) (PreH31 : (0 <= v)) (PreH32 : (v < 9)) (PreH33 : (((@Zlength Z) (prefix_values)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (position_values)) = 18)) (PreH35 : (DigitPrefixSums text prefix_values n )) (PreH36 : forall (lo : Z), forall (hi : Z), ((((0 <= lo) /\ (lo <= hi)) /\ (hi <= n)) -> ((0 <= ((Znth hi prefix_values 0) - (Znth lo prefix_values 0) )) /\ (((Znth hi prefix_values 0) - (Znth lo prefix_values 0) ) <= (9 * (hi - lo ) ))))) (PreH37 : (FlatPositionsPrefix text w ((n - w ) + 1 ) position_values )) (PreH38 : (QueryOutputPrefix w text qs z out1_prefix out2_prefix )) (PreH39 : (QueryBestPrefix text w (Znth z qs inhabitant) 9 best1 best2 )),
+  (IntArray.seg out2 0 (z + 1 ) ((@app Z) (out2_prefix) (((@cons Z) (best2) ((@nil Z))))) )
+  **  (IntArray.undef_seg out2 (z + 1 ) m )
+  **  (IntArray.seg out1 0 (z + 1 ) ((@app Z) (out1_prefix) (((@cons Z) (best1) ((@nil Z))))) )
+  **  (IntArray.undef_seg out1 (z + 1 ) m )
+  **  (CharArray.full s ((string_length (text)) + 1 ) (c_string (text)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "ql" ) )) # Ptr  |-> ql)
+  **  ((( &( "qr" ) )) # Ptr  |-> qr)
+  **  ((( &( "qk" ) )) # Ptr  |-> qk)
+  **  ((( &( "out1" ) )) # Ptr  |-> out1)
+  **  ((( &( "out2" ) )) # Ptr  |-> out2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  (IntArray.full ql m ql_data )
+  **  (IntArray.full qr m qr_data )
+  **  (IntArray.full qk m qk_data )
+  **  (IntArray.full pre (n + 1 ) prefix_values )
+  **  (IntArray.full ( &( "pos" ) ) 18 position_values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -9865,6 +11208,35 @@ Axiom proof_of_solver_safety_wit_131 : solver_safety_wit_131.
 Axiom proof_of_solver_safety_wit_132 : solver_safety_wit_132.
 Axiom proof_of_solver_safety_wit_133 : solver_safety_wit_133.
 Axiom proof_of_solver_safety_wit_134 : solver_safety_wit_134.
+Axiom proof_of_solver_safety_wit_135 : solver_safety_wit_135.
+Axiom proof_of_solver_safety_wit_136 : solver_safety_wit_136.
+Axiom proof_of_solver_safety_wit_137 : solver_safety_wit_137.
+Axiom proof_of_solver_safety_wit_138 : solver_safety_wit_138.
+Axiom proof_of_solver_safety_wit_139 : solver_safety_wit_139.
+Axiom proof_of_solver_safety_wit_140 : solver_safety_wit_140.
+Axiom proof_of_solver_safety_wit_141 : solver_safety_wit_141.
+Axiom proof_of_solver_safety_wit_142 : solver_safety_wit_142.
+Axiom proof_of_solver_safety_wit_143 : solver_safety_wit_143.
+Axiom proof_of_solver_safety_wit_144 : solver_safety_wit_144.
+Axiom proof_of_solver_safety_wit_145 : solver_safety_wit_145.
+Axiom proof_of_solver_safety_wit_146 : solver_safety_wit_146.
+Axiom proof_of_solver_safety_wit_147 : solver_safety_wit_147.
+Axiom proof_of_solver_safety_wit_148 : solver_safety_wit_148.
+Axiom proof_of_solver_safety_wit_149 : solver_safety_wit_149.
+Axiom proof_of_solver_safety_wit_150 : solver_safety_wit_150.
+Axiom proof_of_solver_safety_wit_151 : solver_safety_wit_151.
+Axiom proof_of_solver_safety_wit_152 : solver_safety_wit_152.
+Axiom proof_of_solver_safety_wit_153 : solver_safety_wit_153.
+Axiom proof_of_solver_safety_wit_154 : solver_safety_wit_154.
+Axiom proof_of_solver_safety_wit_155 : solver_safety_wit_155.
+Axiom proof_of_solver_safety_wit_156 : solver_safety_wit_156.
+Axiom proof_of_solver_safety_wit_157 : solver_safety_wit_157.
+Axiom proof_of_solver_safety_wit_158 : solver_safety_wit_158.
+Axiom proof_of_solver_safety_wit_159 : solver_safety_wit_159.
+Axiom proof_of_solver_safety_wit_160 : solver_safety_wit_160.
+Axiom proof_of_solver_safety_wit_161 : solver_safety_wit_161.
+Axiom proof_of_solver_safety_wit_162 : solver_safety_wit_162.
+Axiom proof_of_solver_safety_wit_163 : solver_safety_wit_163.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

@@ -247,6 +247,21 @@ forall (PreH1 : (best < ((Znth i price_l (0 : Int)) + (Znth ((j - i) - (0 : Int)
 
 noncomputable def rod_cutting_safety_wit_9 : Prop :=
   forall (price_l : (List Int)) (price : Int) (n : Int) (revenue_l : (List Int)) (j : Int) (i : Int) (best : Int) ,
+forall (PreH1 : (best < ((Znth i price_l (0 : Int)) + (Znth ((j - i) - (0 : Int)) revenue_l (0 : Int))))) (PreH2 : (i <= j)) (PreH3 : (n <= 1000)) (PreH4 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) price_l)) (PreH5 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) price_l)) (PreH6 : (1 <= j)) (PreH7 : (j <= n)) (PreH8 : (1 <= i)) (PreH9 : (i <= (j + 1))) (PreH10 : ((0 : Int) <= best)) (PreH11 : (best <= (j * 1000000))) (PreH12 : (RodCutRevenueTable price_l revenue_l j)) (PreH13 : (RodCutScanBest price_l revenue_l j i best)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < j)) -> (((0 : Int) <= (Znth k revenue_l (0 : Int))) ∧ ((Znth k revenue_l (0 : Int)) <= (k * 1000000))))) ,
+  (intArray.seg ( &( "revenue" ) ) (0 : Int) j revenue_l)
+  ** (intArray.full price (n + 1) price_l)
+  ** ((( &( "price" ) )) # Ptr |-> (price))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "best" ) )) # Int |-> (((Znth i price_l (0 : Int)) + (Znth ((j - i) - (0 : Int)) revenue_l (0 : Int)))))
+  ** (intArray.undef_seg ( &( "revenue" ) ) j 1001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def rod_cutting_safety_wit_10 : Prop :=
+  forall (price_l : (List Int)) (price : Int) (n : Int) (revenue_l : (List Int)) (j : Int) (i : Int) (best : Int) ,
 forall (PreH1 : (best >= ((Znth i price_l (0 : Int)) + (Znth ((j - i) - (0 : Int)) revenue_l (0 : Int))))) (PreH2 : (i <= j)) (PreH3 : (n <= 1000)) (PreH4 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) price_l)) (PreH5 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) price_l)) (PreH6 : (1 <= j)) (PreH7 : (j <= n)) (PreH8 : (1 <= i)) (PreH9 : (i <= (j + 1))) (PreH10 : ((0 : Int) <= best)) (PreH11 : (best <= (j * 1000000))) (PreH12 : (RodCutRevenueTable price_l revenue_l j)) (PreH13 : (RodCutScanBest price_l revenue_l j i best)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < j)) -> (((0 : Int) <= (Znth k revenue_l (0 : Int))) ∧ ((Znth k revenue_l (0 : Int)) <= (k * 1000000))))) ,
   (intArray.seg ( &( "revenue" ) ) (0 : Int) j revenue_l)
   ** (intArray.full price (n + 1) price_l)
@@ -260,7 +275,22 @@ forall (PreH1 : (best >= ((Znth i price_l (0 : Int)) + (Znth ((j - i) - (0 : Int
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def rod_cutting_safety_wit_10 : Prop :=
+noncomputable def rod_cutting_safety_wit_11 : Prop :=
+  forall (price_l : (List Int)) (price : Int) (n : Int) (revenue_l : (List Int)) (j : Int) (i : Int) (best : Int) ,
+forall (PreH1 : (best >= ((Znth i price_l (0 : Int)) + (Znth ((j - i) - (0 : Int)) revenue_l (0 : Int))))) (PreH2 : (i <= j)) (PreH3 : (n <= 1000)) (PreH4 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) price_l)) (PreH5 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) price_l)) (PreH6 : (1 <= j)) (PreH7 : (j <= n)) (PreH8 : (1 <= i)) (PreH9 : (i <= (j + 1))) (PreH10 : ((0 : Int) <= best)) (PreH11 : (best <= (j * 1000000))) (PreH12 : (RodCutRevenueTable price_l revenue_l j)) (PreH13 : (RodCutScanBest price_l revenue_l j i best)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < j)) -> (((0 : Int) <= (Znth k revenue_l (0 : Int))) ∧ ((Znth k revenue_l (0 : Int)) <= (k * 1000000))))) ,
+  (intArray.seg ( &( "revenue" ) ) (0 : Int) j revenue_l)
+  ** (intArray.full price (n + 1) price_l)
+  ** ((( &( "price" ) )) # Ptr |-> (price))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "best" ) )) # Int |-> (best))
+  ** (intArray.undef_seg ( &( "revenue" ) ) j 1001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def rod_cutting_safety_wit_12 : Prop :=
   forall (price_l : (List Int)) (price : Int) (n : Int) (revenue_l : (List Int)) (j : Int) (i : Int) (best : Int) ,
 forall (PreH1 : (i > j)) (PreH2 : (n <= 1000)) (PreH3 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) price_l)) (PreH4 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) price_l)) (PreH5 : (1 <= j)) (PreH6 : (j <= n)) (PreH7 : (1 <= i)) (PreH8 : (i <= (j + 1))) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best <= (j * 1000000))) (PreH11 : (RodCutRevenueTable price_l revenue_l j)) (PreH12 : (RodCutScanBest price_l revenue_l j i best)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < j)) -> (((0 : Int) <= (Znth k revenue_l (0 : Int))) ∧ ((Znth k revenue_l (0 : Int)) <= (k * 1000000))))) ,
   (intArray.seg ( &( "revenue" ) ) (0 : Int) (j + 1) (revenue_l ++ (best :: (@List.nil Int))))
@@ -272,6 +302,19 @@ forall (PreH1 : (i > j)) (PreH2 : (n <= 1000)) (PreH3 : ((@Forall Int) ((LE.le (
 |--
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
+
+noncomputable def rod_cutting_safety_wit_13 : Prop :=
+  forall (price_l : (List Int)) (price : Int) (n : Int) (revenue_l : (List Int)) (j : Int) (i : Int) (best : Int) ,
+forall (PreH1 : (i > j)) (PreH2 : (n <= 1000)) (PreH3 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) price_l)) (PreH4 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) price_l)) (PreH5 : (1 <= j)) (PreH6 : (j <= n)) (PreH7 : (1 <= i)) (PreH8 : (i <= (j + 1))) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best <= (j * 1000000))) (PreH11 : (RodCutRevenueTable price_l revenue_l j)) (PreH12 : (RodCutScanBest price_l revenue_l j i best)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < j)) -> (((0 : Int) <= (Znth k revenue_l (0 : Int))) ∧ ((Znth k revenue_l (0 : Int)) <= (k * 1000000))))) ,
+  (intArray.seg ( &( "revenue" ) ) (0 : Int) (j + 1) (revenue_l ++ (best :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "revenue" ) ) (j + 1) 1001)
+  ** ((( &( "price" ) )) # Ptr |-> (price))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full price (n + 1) price_l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def rod_cutting_entail_wit_1 : Prop :=
   (
@@ -641,6 +684,9 @@ structure VC_Correct : Type where
   proof_of_rod_cutting_safety_wit_8 : rod_cutting_safety_wit_8
   proof_of_rod_cutting_safety_wit_9 : rod_cutting_safety_wit_9
   proof_of_rod_cutting_safety_wit_10 : rod_cutting_safety_wit_10
+  proof_of_rod_cutting_safety_wit_11 : rod_cutting_safety_wit_11
+  proof_of_rod_cutting_safety_wit_12 : rod_cutting_safety_wit_12
+  proof_of_rod_cutting_safety_wit_13 : rod_cutting_safety_wit_13
   proof_of_rod_cutting_return_wit_1 : rod_cutting_return_wit_1
   proof_of_rod_cutting_partial_solve_wit_1 : rod_cutting_partial_solve_wit_1
   proof_of_rod_cutting_partial_solve_wit_2 : rod_cutting_partial_solve_wit_2

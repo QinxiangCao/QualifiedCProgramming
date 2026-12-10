@@ -1,9 +1,5 @@
 # Coq source baseline and synchronization map
 
-> Historical migration baseline. The current QCP 2.2.0 snapshot is recorded
-> in the [release porting guide](../../Version_Log/V2-2-0.md);
-> the July revisions below are retained for migration history.
-
 This document pins the Coq revisions used by the current Lean migration. It is
 the starting point for detecting and synchronizing future Coq updates; it does
 not imply that every declaration in each source repository has been migrated.

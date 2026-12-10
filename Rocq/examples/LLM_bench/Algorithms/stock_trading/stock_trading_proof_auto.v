@@ -13,6 +13,9 @@ Proof. Admitted.
 Lemma proof_of_stock_init_storage_safety_wit_3 : stock_init_storage_safety_wit_3.
 Proof. Admitted.
 
+Lemma proof_of_stock_init_storage_safety_wit_4 : stock_init_storage_safety_wit_4.
+Proof. Admitted.
+
 Lemma proof_of_stock_init_storage_return_wit_1 : stock_init_storage_return_wit_1.
 Proof. Admitted.
 
@@ -226,6 +229,9 @@ Proof. Admitted.
 Lemma proof_of_maximum_profit_safety_wit_69 : maximum_profit_safety_wit_69.
 Proof. Admitted.
 
+Lemma proof_of_maximum_profit_safety_wit_70 : maximum_profit_safety_wit_70.
+Proof. Admitted.
+
 Lemma proof_of_maximum_profit_safety_wit_71 : maximum_profit_safety_wit_71.
 Proof. Admitted.
 
@@ -247,10 +253,10 @@ Proof. Admitted.
 Lemma proof_of_maximum_profit_safety_wit_77 : maximum_profit_safety_wit_77.
 Proof. Admitted.
 
-Lemma proof_of_maximum_profit_safety_wit_78 : maximum_profit_safety_wit_78.
+Lemma proof_of_maximum_profit_safety_wit_79 : maximum_profit_safety_wit_79.
 Proof. Admitted.
 
-Lemma proof_of_maximum_profit_safety_wit_79 : maximum_profit_safety_wit_79.
+Lemma proof_of_maximum_profit_safety_wit_80 : maximum_profit_safety_wit_80.
 Proof. Admitted.
 
 Lemma proof_of_maximum_profit_safety_wit_81 : maximum_profit_safety_wit_81.
@@ -274,7 +280,7 @@ Proof. Admitted.
 Lemma proof_of_maximum_profit_safety_wit_87 : maximum_profit_safety_wit_87.
 Proof. Admitted.
 
-Lemma proof_of_maximum_profit_safety_wit_89 : maximum_profit_safety_wit_89.
+Lemma proof_of_maximum_profit_safety_wit_88 : maximum_profit_safety_wit_88.
 Proof. Admitted.
 
 Lemma proof_of_maximum_profit_safety_wit_90 : maximum_profit_safety_wit_90.
@@ -295,7 +301,7 @@ Proof. Admitted.
 Lemma proof_of_maximum_profit_safety_wit_95 : maximum_profit_safety_wit_95.
 Proof. Admitted.
 
-Lemma proof_of_maximum_profit_safety_wit_97 : maximum_profit_safety_wit_97.
+Lemma proof_of_maximum_profit_safety_wit_96 : maximum_profit_safety_wit_96.
 Proof. Admitted.
 
 Lemma proof_of_maximum_profit_safety_wit_98 : maximum_profit_safety_wit_98.
@@ -319,9 +325,6 @@ Proof. Admitted.
 Lemma proof_of_maximum_profit_safety_wit_104 : maximum_profit_safety_wit_104.
 Proof. Admitted.
 
-Lemma proof_of_maximum_profit_safety_wit_105 : maximum_profit_safety_wit_105.
-Proof. Admitted.
-
 Lemma proof_of_maximum_profit_safety_wit_106 : maximum_profit_safety_wit_106.
 Proof. Admitted.
 
@@ -331,7 +334,13 @@ Proof. Admitted.
 Lemma proof_of_maximum_profit_safety_wit_108 : maximum_profit_safety_wit_108.
 Proof. Admitted.
 
+Lemma proof_of_maximum_profit_safety_wit_109 : maximum_profit_safety_wit_109.
+Proof. Admitted.
+
 Lemma proof_of_maximum_profit_safety_wit_110 : maximum_profit_safety_wit_110.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_111 : maximum_profit_safety_wit_111.
 Proof. Admitted.
 
 Lemma proof_of_maximum_profit_safety_wit_112 : maximum_profit_safety_wit_112.
@@ -361,13 +370,7 @@ Proof. Admitted.
 Lemma proof_of_maximum_profit_safety_wit_120 : maximum_profit_safety_wit_120.
 Proof. Admitted.
 
-Lemma proof_of_maximum_profit_safety_wit_121 : maximum_profit_safety_wit_121.
-Proof. Admitted.
-
 Lemma proof_of_maximum_profit_safety_wit_122 : maximum_profit_safety_wit_122.
-Proof. Admitted.
-
-Lemma proof_of_maximum_profit_safety_wit_123 : maximum_profit_safety_wit_123.
 Proof. Admitted.
 
 Lemma proof_of_maximum_profit_safety_wit_124 : maximum_profit_safety_wit_124.
@@ -383,6 +386,9 @@ Lemma proof_of_maximum_profit_safety_wit_127 : maximum_profit_safety_wit_127.
 Proof. Admitted.
 
 Lemma proof_of_maximum_profit_safety_wit_128 : maximum_profit_safety_wit_128.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_129 : maximum_profit_safety_wit_129.
 Proof. Admitted.
 
 Lemma proof_of_maximum_profit_safety_wit_130 : maximum_profit_safety_wit_130.
@@ -412,6 +418,9 @@ Proof. Admitted.
 Lemma proof_of_maximum_profit_safety_wit_138 : maximum_profit_safety_wit_138.
 Proof. Admitted.
 
+Lemma proof_of_maximum_profit_safety_wit_139 : maximum_profit_safety_wit_139.
+Proof. Admitted.
+
 Lemma proof_of_maximum_profit_safety_wit_140 : maximum_profit_safety_wit_140.
 Proof. Admitted.
 
@@ -424,13 +433,13 @@ Proof. Admitted.
 Lemma proof_of_maximum_profit_safety_wit_143 : maximum_profit_safety_wit_143.
 Proof. Admitted.
 
-Lemma proof_of_maximum_profit_safety_wit_144 : maximum_profit_safety_wit_144.
-Proof. Admitted.
-
 Lemma proof_of_maximum_profit_safety_wit_145 : maximum_profit_safety_wit_145.
 Proof. Admitted.
 
 Lemma proof_of_maximum_profit_safety_wit_146 : maximum_profit_safety_wit_146.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_147 : maximum_profit_safety_wit_147.
 Proof. Admitted.
 
 Lemma proof_of_maximum_profit_safety_wit_148 : maximum_profit_safety_wit_148.
@@ -475,9 +484,6 @@ Proof. Admitted.
 Lemma proof_of_maximum_profit_safety_wit_162 : maximum_profit_safety_wit_162.
 Proof. Admitted.
 
-Lemma proof_of_maximum_profit_safety_wit_163 : maximum_profit_safety_wit_163.
-Proof. Admitted.
-
 Lemma proof_of_maximum_profit_safety_wit_164 : maximum_profit_safety_wit_164.
 Proof. Admitted.
 
@@ -490,10 +496,13 @@ Proof. Admitted.
 Lemma proof_of_maximum_profit_safety_wit_167 : maximum_profit_safety_wit_167.
 Proof. Admitted.
 
+Lemma proof_of_maximum_profit_safety_wit_168 : maximum_profit_safety_wit_168.
+Proof. Admitted.
+
 Lemma proof_of_maximum_profit_safety_wit_169 : maximum_profit_safety_wit_169.
 Proof. Admitted.
 
-Lemma proof_of_maximum_profit_safety_wit_171 : maximum_profit_safety_wit_171.
+Lemma proof_of_maximum_profit_safety_wit_170 : maximum_profit_safety_wit_170.
 Proof. Admitted.
 
 Lemma proof_of_maximum_profit_safety_wit_172 : maximum_profit_safety_wit_172.
@@ -541,16 +550,88 @@ Proof. Admitted.
 Lemma proof_of_maximum_profit_safety_wit_186 : maximum_profit_safety_wit_186.
 Proof. Admitted.
 
-Lemma proof_of_maximum_profit_safety_wit_187 : maximum_profit_safety_wit_187.
-Proof. Admitted.
-
 Lemma proof_of_maximum_profit_safety_wit_188 : maximum_profit_safety_wit_188.
 Proof. Admitted.
 
-Lemma proof_of_maximum_profit_safety_wit_189 : maximum_profit_safety_wit_189.
+Lemma proof_of_maximum_profit_safety_wit_190 : maximum_profit_safety_wit_190.
 Proof. Admitted.
 
-Lemma proof_of_maximum_profit_safety_wit_190 : maximum_profit_safety_wit_190.
+Lemma proof_of_maximum_profit_safety_wit_191 : maximum_profit_safety_wit_191.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_192 : maximum_profit_safety_wit_192.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_193 : maximum_profit_safety_wit_193.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_194 : maximum_profit_safety_wit_194.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_195 : maximum_profit_safety_wit_195.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_196 : maximum_profit_safety_wit_196.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_197 : maximum_profit_safety_wit_197.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_198 : maximum_profit_safety_wit_198.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_199 : maximum_profit_safety_wit_199.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_200 : maximum_profit_safety_wit_200.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_201 : maximum_profit_safety_wit_201.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_202 : maximum_profit_safety_wit_202.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_203 : maximum_profit_safety_wit_203.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_204 : maximum_profit_safety_wit_204.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_205 : maximum_profit_safety_wit_205.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_206 : maximum_profit_safety_wit_206.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_207 : maximum_profit_safety_wit_207.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_208 : maximum_profit_safety_wit_208.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_209 : maximum_profit_safety_wit_209.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_210 : maximum_profit_safety_wit_210.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_211 : maximum_profit_safety_wit_211.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_212 : maximum_profit_safety_wit_212.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_213 : maximum_profit_safety_wit_213.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_214 : maximum_profit_safety_wit_214.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_215 : maximum_profit_safety_wit_215.
+Proof. Admitted.
+
+Lemma proof_of_maximum_profit_safety_wit_216 : maximum_profit_safety_wit_216.
 Proof. Admitted.
 
 Lemma proof_of_maximum_profit_entail_wit_3 : maximum_profit_entail_wit_3.

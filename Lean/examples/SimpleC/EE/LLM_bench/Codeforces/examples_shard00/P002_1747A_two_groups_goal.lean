@@ -189,6 +189,19 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "sum" ) )) # Int64 |-> ((sum_2 + (Znth i input (0 : Int)))))
+  ** (int64Array.undef_seg a n 100005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_5 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (sum_2 : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-1000000000) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (sum_2 = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (input)))))) (PreH9 : (((-1000000000) * i) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * i))) ,
+  (int64Array.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "sum" ) )) # Int64 |-> (sum_2))
   ** (int64Array.undef_seg a n 100005)
 |--
@@ -219,8 +232,7 @@ forall (input : (List Int)) (n : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (input)))) (PreH2 : (1 <= ((@Zlength Int) (input)))) (PreH3 : (((@Zlength Int) (input)) <= 100000)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input)))) -> (((-1000000000) <= (Znth i input (0 : Int))) ∧ ((Znth i input (0 : Int)) <= 1000000000)))) ,
   TT && emp 
 |--
-  “ ((0 : Int) = (ListLib.sum (((@sublist Int) ((0 : Int)) ((0 : Int)) (input))))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-1000000000) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000))) ”
+  “ ((0 : Int) = (ListLib.sum (((@sublist Int) ((0 : Int)) ((0 : Int)) (input))))) ”
   &&  emp
 )
 
@@ -228,11 +240,6 @@ noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
   forall (input : (List Int)) (n : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (input)))) (PreH2 : (1 <= ((@Zlength Int) (input)))) (PreH3 : (((@Zlength Int) (input)) <= 100000)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input)))) -> (((-1000000000) <= (Znth i input (0 : Int))) ∧ ((Znth i input (0 : Int)) <= 1000000000)))) ,
   ((0 : Int) = (ListLib.sum (((@sublist Int) ((0 : Int)) ((0 : Int)) (input)))))
-
-noncomputable def solver_entail_wit_1_split_goal_2 : Prop :=
-  forall (input : (List Int)) (n : Int) ,
-forall (PreH1 : (n = ((@Zlength Int) (input)))) (PreH2 : (1 <= ((@Zlength Int) (input)))) (PreH3 : (((@Zlength Int) (input)) <= 100000)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input)))) -> (((-1000000000) <= (Znth i input (0 : Int))) ∧ ((Znth i input (0 : Int)) <= 1000000000)))) ,
-  forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-1000000000) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))
 
 noncomputable def solver_entail_wit_2 : Prop :=
   (
@@ -347,6 +354,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_2 : solver_safety_wit_2
   proof_of_solver_safety_wit_3 : solver_safety_wit_3
   proof_of_solver_safety_wit_4 : solver_safety_wit_4
+  proof_of_solver_safety_wit_5 : solver_safety_wit_5
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_llabs_return_wit_1 : llabs_return_wit_1

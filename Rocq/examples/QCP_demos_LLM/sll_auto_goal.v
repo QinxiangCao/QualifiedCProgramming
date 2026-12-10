@@ -5,6 +5,138 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_shape_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_shape_strategy_proof.
 
+Module Specs.
+Module multi_append.
+Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list";  * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+HoareFun ([ * struct "list";  * struct "list";  * struct "list"],  * struct "list")%ctype
+  (fun '((_ as x), ((_ as y), (_ as z))) =>
+  ((listrep x )
+  **  (listrep y )
+  **  (listrep z )))
+  (fun '((_ as x), ((_ as y), (_ as z))) retval =>
+  ((listrep retval )))
+  F.
+End multi_append.
+Module merge.
+Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
+  (fun '((_ as x), (_ as y)) =>
+  ((listrep x )
+  **  (listrep y )))
+  (fun '((_ as x), (_ as y)) retval =>
+  ((listrep retval )))
+  F.
+End merge.
+Module append.
+Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
+  (fun '((_ as x), (_ as y)) =>
+  ((listrep x )
+  **  (listrep y )))
+  (fun '((_ as x), (_ as y)) retval =>
+  ((listrep retval )))
+  F.
+End append.
+Module reverse.
+Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun p =>
+  ((listrep p )))
+  (fun p retval =>
+  ((listrep retval )))
+  F.
+End reverse.
+Module sll_free.
+Definition default : naive_C_Rules.Spec ([ * struct "list"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "list"], void)%ctype
+  (fun x =>
+  ((listrep x )))
+  (fun x (_ : unit) =>
+  (TT && emp ))
+  F.
+End sll_free.
+Module sll_copy.
+Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun x =>
+  ((listrep x )))
+  (fun x retval =>
+  ((listrep retval )
+  **  (listrep x )))
+  F.
+End sll_copy.
+Module free_list.
+Definition default : naive_C_Rules.Spec ([ * struct "list"], void)%ctype :=
+  fun F =>
+ALL (d: Z),
+ALL (n: Z),
+HoareFun ([ * struct "list"], void)%ctype
+  (fun x =>
+  (((&((x)  # "list" ->ₛ "data")) # Int  |-> d)
+  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> n)))
+  (fun x (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_list.
+Module malloc_list.
+Definition default : naive_C_Rules.Spec ([i32],  * struct "list")%ctype :=
+  fun F =>
+ALL (data0: Z),
+HoareFun ([i32],  * struct "list")%ctype
+  (fun data =>
+  (“ (data = data0) ”
+  &&  emp))
+  (fun data retval =>
+  (EX (retval_next: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (retval_next = 0) ”
+  &&  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> data0)
+  **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)))
+  F.
+End malloc_list.
+End Specs.
+
+Module FnPtrSpec.
+Module multi_append.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "multi_append" ) ) Specs.multi_append.default.
+End multi_append.
+Module merge.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "merge" ) ) Specs.merge.default.
+End merge.
+Module append.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "append" ) ) Specs.append.default.
+End append.
+Module reverse.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "reverse" ) ) Specs.reverse.default.
+End reverse.
+Module sll_free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sll_free" ) ) Specs.sll_free.default.
+End sll_free.
+Module sll_copy.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sll_copy" ) ) Specs.sll_copy.default.
+End sll_copy.
+Module free_list.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_list" ) ) Specs.free_list.default.
+End free_list.
+Module malloc_list.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_list" ) ) Specs.malloc_list.default.
+End malloc_list.
+End FnPtrSpec.
+
 (*----- Function sll_copy -----*)
 
 Definition sll_copy_safety_wit_1 :=

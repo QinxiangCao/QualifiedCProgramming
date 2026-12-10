@@ -1,4 +1,4 @@
-Require Import Coq.Reals.Reals.
+From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 From SimpleC.Verification Require Import VCPrelude.
 Import naive_C_Rules.
@@ -9,6 +9,1969 @@ From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_strategy_go
 From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_strategy_proof.
 From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_strategy_goal.
 From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_strategy_proof.
+
+Module Specs.
+Module sortrnd.
+Definition default : naive_C_Rules.Spec ([ *  * void; i32;  * (CT_basic (CT_double))], void)%ctype :=
+  fun F =>
+ALL (srt_db: dbmap),
+ALL (srt_activities: (@list fp32)),
+ALL (srt_origin: (@list Z)),
+ALL (seed_value: fp64),
+ALL (seed_shadow: Z),
+HoareFun ([ *  * void; i32;  * (CT_basic (CT_double))], void)%ctype
+  (fun '((_ as array), ((_ as size), (_ as seed))) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (srt_origin)) = size) ”
+  &&  “ (learnt_sort_context srt_db srt_activities ) ”
+  &&  “ (learnt_sort_segment_domain srt_db srt_origin ) ”
+  &&  “ (fp64_eq seed_value (Z_to_fp64 (seed_shadow))) ”
+  &&  “ (1 <= seed_shadow) ”
+  &&  “ (seed_shadow <= 2147483646) ”
+  &&  (PtrArray.seg array 0 size srt_origin )
+  **  (learnt_sort_rep srt_db srt_activities )
+  **  ((seed) # Double  |-> seed_value)))
+  (fun '((_ as array), ((_ as size), (_ as seed))) (_ : unit) =>
+  (EX (current: (@list Z))  (seed_value1: fp64)  (seed_shadow1: Z) ,
+  “ ((@Permutation Z) srt_origin current ) ”
+  &&  “ (((@Zlength Z) (current)) = size) ”
+  &&  “ (fp64_eq seed_value1 (Z_to_fp64 (seed_shadow1))) ”
+  &&  “ (1 <= seed_shadow1) ”
+  &&  “ (seed_shadow1 <= 2147483646) ”
+  &&  (PtrArray.seg array 0 size current )
+  **  (learnt_sort_rep srt_db srt_activities )
+  **  ((seed) # Double  |-> seed_value1)))
+  F.
+End sortrnd.
+Module selectionsort.
+Definition default : naive_C_Rules.Spec ([ *  * void; i32], void)%ctype :=
+  fun F =>
+ALL (db: dbmap),
+ALL (activities: (@list fp32)),
+ALL (origin: (@list Z)),
+HoareFun ([ *  * void; i32], void)%ctype
+  (fun '((_ as array), (_ as size)) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (origin)) = size) ”
+  &&  “ (learnt_sort_context db activities ) ”
+  &&  “ (learnt_sort_segment_domain db origin ) ”
+  &&  (PtrArray.seg array 0 size origin )
+  **  (learnt_sort_rep db activities )))
+  (fun '((_ as array), (_ as size)) (_ : unit) =>
+  (EX (current: (@list Z)) ,
+  “ ((@Permutation Z) origin current ) ”
+  &&  “ (((@Zlength Z) (current)) = size) ”
+  &&  (PtrArray.seg array 0 size current )
+  **  (learnt_sort_rep db activities )))
+  F.
+End selectionsort.
+Module clause_cmp.
+Definition default : naive_C_Rules.Spec ([ * void;  * void], i32)%ctype :=
+  fun F =>
+ALL (db: dbmap),
+ALL (activities: (@list fp32)),
+HoareFun ([ * void;  * void], i32)%ctype
+  (fun '((_ as x), (_ as y)) =>
+  (“ ((@In Z) x (db_words (db)) ) ”
+  &&  “ ((@In Z) y (db_words (db)) ) ”
+  &&  (learnt_sort_rep db activities )))
+  (fun '((_ as x), (_ as y)) retval =>
+  (“ (learnt_cmp_result db activities x y retval ) ”
+  &&  (learnt_sort_rep db activities )))
+  F.
+End clause_cmp.
+Module act_clause_rescale.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], void)%ctype :=
+  fun F =>
+ALL (db: dbmap),
+ALL (cla_inc0: fp32),
+HoareFun ([ * struct "solver_t"], void)%ctype
+  (fun s =>
+  (“ (learnt_db db ) ”
+  &&  “ (msat_fp32_nonnegative cla_inc0 ) ”
+  &&  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words (db)) )
+  **  (clause_db_rep db )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc0)))
+  (fun s (_ : unit) =>
+  (EX (cla_inc1: fp32) ,
+  “ (msat_fp32_nonnegative cla_inc1 ) ”
+  &&  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words (db)) )
+  **  (clause_db_rep db )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc1)))
+  F.
+End act_clause_rescale.
+Module act_var_rescale.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (activity_ptr: Z),
+ALL (activity0: (@list fp64)),
+ALL (var_inc0: fp64),
+HoareFun ([ * struct "solver_t"], void)%ctype
+  (fun s =>
+  (“ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength fp64) (activity0)) = n) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc0)))
+  (fun s (_ : unit) =>
+  (EX (activity1: (@list fp64))  (var_inc1: fp64) ,
+  “ (((@Zlength fp64) (activity1)) = n) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (DoubleArray.seg activity_ptr 0 n activity1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)))
+  F.
+End act_var_rescale.
+Module clause_setactivity.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"; (CT_basic (CT_float))], void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (old: fp32),
+HoareFun ([ * struct "clause_t"; (CT_basic (CT_float))], void)%ctype
+  (fun '((_ as c), (_ as a)) =>
+  (“ (0 <= size) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (msat_true) (size)))
+  **  (((clause_act_addr (c) (size))) # Float  |-> old)))
+  (fun '((_ as c), (_ as a)) (_ : unit) =>
+  ((((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (msat_true) (size)))
+  **  (((clause_act_addr (c) (size))) # Float  |-> a)))
+  F.
+End clause_setactivity.
+Module clause_activity.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], (CT_basic (CT_float)))%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (a: fp32),
+HoareFun ([ * struct "clause_t"], (CT_basic (CT_float)))%ctype
+  (fun c =>
+  (“ (0 <= size) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (msat_true) (size)))
+  **  (((clause_act_addr (c) (size))) # Float  |-> a)))
+  (fun c retval =>
+  (“ (msat_fp32_same retval a ) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (msat_true) (size)))
+  **  (((clause_act_addr (c) (size))) # Float  |-> a)))
+  F.
+End clause_activity.
+Module check.
+Definition default : naive_C_Rules.Spec ([i32], void)%ctype :=
+  fun F =>
+HoareFun ([i32], void)%ctype
+  (fun expr =>
+  (“ (expr <> 0) ”
+  &&  emp))
+  (fun expr (_ : unit) =>
+  (TT && emp ))
+  F.
+End check.
+Module sort.
+Definition sort_spec : naive_C_Rules.Spec ([ *  * void; i32], void)%ctype :=
+  fun F =>
+ALL (db: dbmap),
+ALL (origin: (@list Z)),
+HoareFun ([ *  * void; i32], void)%ctype
+  (fun '((_ as array), (_ as size)) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (origin)) = size) ”
+  &&  “ (learnt_sort_domain db origin ) ”
+  &&  “ ((@NoDup Z) (db_words (db)) ) ”
+  &&  (PtrArray.seg array 0 size origin )
+  **  (clause_db_rep db )))
+  (fun '((_ as array), (_ as size)) (_ : unit) =>
+  (EX (current: (@list Z)) ,
+  “ ((@Permutation Z) origin current ) ”
+  &&  “ (((@Zlength Z) (current)) = size) ”
+  &&  (PtrArray.seg array 0 size current )
+  **  (clause_db_rep db )))
+  F.
+End sort.
+Module solver_reducedb.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], void)%ctype :=
+  fun F_2 =>
+ALL (levels_ptr: Z),
+ALL (wl: Z),
+ALL (n: Z),
+ALL (F: cnf),
+ALL (A_arr: (@list literal)),
+ALL (A_inst: (@list literal)),
+ALL (M: msolver),
+HoareFun ([ * struct "solver_t"], void)%ctype
+  (fun s =>
+  ((solver_reducedb_pre_at s levels_ptr n F A_arr A_inst M wl )))
+  (fun s (_ : unit) =>
+  ((solver_reducedb_post_at s levels_ptr n F A_arr A_inst M wl )))
+  F_2.
+End solver_reducedb.
+Module solver_propagate.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"],  * struct "clause_t")%ctype :=
+  fun F_2 =>
+ALL (n: Z),
+ALL (F: cnf),
+ALL (A_arr: (@list literal)),
+ALL (K: solver_propagation_context),
+ALL (M0: msolver),
+ALL (assigns_entry: Z),
+ALL (levels_entry: Z),
+ALL (wlists_entry: Z),
+HoareFun ([ * struct "solver_t"],  * struct "clause_t")%ctype
+  (fun s =>
+  (“ (solver_propagation_inv n F A_arr K M0 ) ”
+  &&  “ (msolver_seed_shadow M0 ) ”
+  &&  (solver_rep_assigns_levels_at s M0 assigns_entry levels_entry wlists_entry )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)))
+  (fun s retval =>
+(orp
+  (EX (propagation_result: msolver) ,
+  “ (retval = 0) ”
+  &&  “ (solver_propagation_inv n F A_arr K propagation_result ) ”
+  &&  “ (propagation_caller_frame M0 propagation_result ) ”
+  &&  “ (minisat_propagation_reuse_live M0 propagation_result ) ”
+  &&  “ (msolver_seed_shadow propagation_result ) ”
+  &&  “ ((mt_qhead ((ms_core (propagation_result)))) = (ms_qtail (propagation_result))) ”
+  &&  (solver_rep_assigns_levels_at s propagation_result assigns_entry levels_entry wlists_entry )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1))
+  (EX (propagation_result_2: msolver)  (result_focus: Z)  (result_clause: clause) ,
+  “ (retval <> 0) ”
+  &&  “ ((mt_qhead ((ms_core (M0)))) < (ms_qtail (M0))) ”
+  &&  “ (propagation_cancel_ready n F A_arr K propagation_result_2 result_focus ) ”
+  &&  “ (propagation_caller_frame M0 propagation_result_2 ) ”
+  &&  “ ((minisat_base_watch_completed M0 ) -> (minisat_watch_conflict_ready n propagation_result_2 )) ”
+  &&  “ (minisat_resident_false_clause propagation_result_2 ) ”
+  &&  “ (msolver_seed_shadow propagation_result_2 ) ”
+  &&  “ (propagation_conflict_cert n F propagation_result_2 result_clause ) ”
+  &&  “ (conflict_ptr_denotes propagation_result_2 retval result_clause ) ”
+  &&  (solver_rep_assigns_levels_at s propagation_result_2 assigns_entry levels_entry wlists_entry )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1))))
+  F_2.
+End solver_propagate.
+Module solver_analyze.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t";  * struct "clause_t";  * struct "veci_t"], void)%ctype :=
+  fun F =>
+ALL (anz_n: Z),
+ALL (anz_F: cnf),
+ALL (anz_A_arr: (@list literal)),
+ALL (K: solver_propagation_context),
+ALL (M: msolver),
+ALL (anz_focus: Z),
+ALL (C: clause),
+ALL (levels_ptr: Z),
+ALL (anz_wl: Z),
+HoareFun ([ * struct "solver_t";  * struct "clause_t";  * struct "veci_t"], void)%ctype
+  (fun '((_ as s), ((_ as c), (_ as learnt))) =>
+  ((solver_analyze_pre s c learnt levels_ptr anz_n anz_F anz_A_arr K M anz_focus C anz_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun '((_ as s), ((_ as c), (_ as learnt))) (_ : unit) =>
+  ((solver_analyze_post s learnt levels_ptr anz_n anz_F anz_A_arr K M anz_focus anz_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  F.
+End solver_analyze.
+Module enqueue.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32;  * struct "clause_t"], i32)%ctype :=
+  fun F =>
+ALL (asg: Z),
+ALL (lvl: Z),
+ALL (n: Z),
+ALL (cap: Z),
+ALL (qtail: Z),
+ALL (l0: Z),
+ALL (assigns: (@list Z)),
+ALL (levels0: (@list Z)),
+ALL (reasons0: (@list Z)),
+ALL (trail: (@list Z)),
+ALL (lim: (@list Z)),
+HoareFun ([ * struct "solver_t"; i32;  * struct "clause_t"], i32)%ctype
+  (fun '((_ as s), ((_ as l), (_ as reason))) =>
+  (“ (l = l0) ”
+  &&  “ (enqueue_input n l0 qtail assigns levels0 reasons0 trail ) ”
+  &&  (enqueue_state_at s asg lvl n cap qtail assigns levels0 reasons0 trail lim )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)))
+  (fun '((_ as s), ((_ as l), (_ as reason))) retval =>
+  ((enqueue_post_at s asg lvl l0 reason n cap qtail retval assigns levels0 reasons0 trail lim )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)))
+  F.
+End enqueue.
+Module clause_simplify.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t";  * struct "clause_t"], i8)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (clause_words: (@list Z)),
+ALL (assigns0: (@list Z)),
+ALL (is_learnt: bool),
+ALL (assigns_ptr: Z),
+HoareFun ([ * struct "solver_t";  * struct "clause_t"], i8)%ctype
+  (fun '((_ as s), (_ as c)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ ((2 * n ) <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (assigns0)) = n) ”
+  &&  “ ((@Forall Z) lbool_cell assigns0 ) ”
+  &&  “ ((@Forall Z) (lit_wf_c (n)) clause_words ) ”
+  &&  “ (0 < c) ”
+  &&  “ ((c % ( 2 ) ) = 0) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))))
+  **  (activity_state c is_learnt ((@Zlength Z) (clause_words)) )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") z_nil )
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))))
+  (fun '((_ as s), (_ as c)) retval =>
+  (“ (clause_simplify_result clause_words assigns0 retval ) ”
+  &&  “ (0 < c) ”
+  &&  “ ((c % ( 2 ) ) = 0) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))))
+  **  (activity_state c is_learnt ((@Zlength Z) (clause_words)) )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") z_nil )
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))))
+  F.
+End clause_simplify.
+Module clause_remove.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t";  * struct "clause_t"], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (cap: Z),
+ALL (wl: Z),
+ALL (reasons_ptr: Z),
+ALL (wm: (@list (@list Z))),
+ALL (is_learnt: bool),
+ALL (clause_words: (@list Z)),
+ALL (stats0: (@list Z)),
+ALL (reasons0: (@list Z)),
+HoareFun ([ * struct "solver_t";  * struct "clause_t"], void)%ctype
+  (fun '((_ as s), (_ as c)) =>
+  ((clause_remove_pre s c n cap wl reasons_ptr wm is_learnt clause_words stats0 reasons0 )))
+  (fun '((_ as s), (_ as c)) (_ : unit) =>
+  ((clause_remove_post s c n cap wl reasons_ptr wm clause_words stats0 reasons0 )))
+  F.
+End clause_remove.
+Module clause_new.
+Definition clause_new_spec : naive_C_Rules.Spec ([ * struct "solver_t";  * i32;  * i32; i32],  * struct "clause_t")%ctype :=
+  fun F =>
+ALL (lvl: Z),
+ALL (cn_n: Z),
+ALL (cn_F: cnf),
+ALL (cn_A_arr: (@list literal)),
+ALL (cn_A_inst: (@list literal)),
+ALL (cn_M: msolver),
+ALL (cn_words: (@list Z)),
+ALL (cn_sel: Z),
+ALL (cn_wl: Z),
+ALL (cn_root: Z),
+HoareFun ([ * struct "solver_t";  * i32;  * i32; i32],  * struct "clause_t")%ctype
+  (fun '((_ as s), ((_ as begin), ((_ as endvar), (_ as learnt)))) =>
+  (“ (learnt = cn_sel) ”
+  &&  “ (0 <= cn_sel) ”
+  &&  “ (cn_sel <= 1) ”
+  &&  “ (endvar = (begin + (((@Zlength Z) (cn_words)) * sizeof(INT)))) ”
+  &&  “ (2 <= ((@Zlength Z) (cn_words))) ”
+  &&  “ (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX) ”
+  &&  “ ((@Forall Z) (lit_wf_c (cn_n)) cn_words ) ”
+  &&  “ ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) ) ”
+  &&  “ (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) ) ”
+  &&  “ (solver_shape cn_M ) ”
+  &&  “ (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (cn_M)) = 0) ”
+  &&  “ (msolver_seed_shadow cn_M ) ”
+  &&  (solver_rep_levels_wl_at s cn_M cn_wl lvl )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )))
+  (fun '((_ as s), ((_ as begin), ((_ as endvar), (_ as learnt)))) retval =>
+  ((clause_new_pending_at_root s begin lvl cn_n cn_F cn_A_arr cn_A_inst cn_M cn_words retval cn_sel cn_wl cn_root )))
+  F.
+End clause_new.
+Module act_clause_decay.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], void)%ctype :=
+  fun F =>
+ALL (cla_inc0: fp32),
+ALL (cla_decay0: fp32),
+HoareFun ([ * struct "solver_t"], void)%ctype
+  (fun s =>
+  (“ (msat_fp32_nonnegative cla_inc0 ) ”
+  &&  “ (msat_fp32_positive_finite cla_decay0 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc0)
+  **  ((&((s)  # "solver_t" ->ₛ "cla_decay")) # Float  |-> cla_decay0)))
+  (fun s (_ : unit) =>
+  (EX (cla_inc1: fp32) ,
+  “ (msat_fp32_nonnegative cla_inc1 ) ”
+  &&  “ (msat_fp32_positive_finite cla_decay0 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc1)
+  **  ((&((s)  # "solver_t" ->ₛ "cla_decay")) # Float  |-> cla_decay0)))
+  F.
+End act_clause_decay.
+Module act_clause_bump.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t";  * struct "clause_t"], void)%ctype :=
+  fun F =>
+ALL (db: dbmap),
+ALL (cla_inc0: fp32),
+HoareFun ([ * struct "solver_t";  * struct "clause_t"], void)%ctype
+  (fun '((_ as s), (_ as c)) =>
+  (“ (learnt_db db ) ”
+  &&  “ ((@In Z) c (db_words (db)) ) ”
+  &&  “ (msat_fp32_nonnegative cla_inc0 ) ”
+  &&  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words (db)) )
+  **  (clause_db_rep db )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc0)))
+  (fun '((_ as s), (_ as c)) (_ : unit) =>
+  (EX (cla_inc1: fp32) ,
+  “ (msat_fp32_nonnegative cla_inc1 ) ”
+  &&  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words (db)) )
+  **  (clause_db_rep db )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc1)))
+  F.
+End act_clause_bump.
+Module act_var_decay.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], void)%ctype :=
+  fun F =>
+ALL (var_inc0: fp64),
+ALL (var_decay0: fp64),
+HoareFun ([ * struct "solver_t"], void)%ctype
+  (fun s =>
+  (((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc0)
+  **  ((&((s)  # "solver_t" ->ₛ "var_decay")) # Double  |-> var_decay0)))
+  (fun s (_ : unit) =>
+  (EX (var_inc1: fp64) ,
+  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  ((&((s)  # "solver_t" ->ₛ "var_decay")) # Double  |-> var_decay0)))
+  F.
+End act_var_decay.
+Module act_var_bump.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (heap0: (@list Z)),
+ALL (orderpos0: (@list Z)),
+ALL (activity0: (@list fp64)),
+ALL (orderpos_ptr: Z),
+ALL (activity_ptr: Z),
+ALL (var_inc0: fp64),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as v)) =>
+  (“ (order_heap_wf n heap0 orderpos0 ) ”
+  &&  “ (0 <= v) ”
+  &&  “ (v < n) ”
+  &&  “ (((@Zlength fp64) (activity0)) = n) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap0 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc0)))
+  (fun '((_ as s), (_ as v)) (_ : unit) =>
+  (EX (heap1: (@list Z))  (orderpos1: (@list Z))  (activity1: (@list fp64))  (var_inc1: fp64) ,
+  “ (order_heap_wf n heap1 orderpos1 ) ”
+  &&  “ ((@Permutation Z) heap0 heap1 ) ”
+  &&  “ forall (u : Z), (((0 <= u) /\ (u < n)) -> ((((@Znth Z) (u) (orderpos0) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1)))) ”
+  &&  “ forall (u : Z), (((0 <= u) /\ (u < n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos0) ((-1))) = (-1)))) ”
+  &&  “ (((@Zlength fp64) (activity1)) = n) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos1 )
+  **  (DoubleArray.seg activity_ptr 0 n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)))
+  F.
+End act_var_bump.
+Module order_select.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; (CT_basic (CT_float))], i32)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (heap0: (@list Z)),
+ALL (orderpos0: (@list Z)),
+ALL (assigns0: (@list Z)),
+ALL (trail0: (@list Z)),
+ALL (activity0: (@list fp64)),
+ALL (qhead: Z),
+ALL (orderpos_ptr: Z),
+ALL (assigns_ptr: Z),
+ALL (activity_ptr: Z),
+ALL (seed_value: fp64),
+ALL (seed_shadow: Z),
+HoareFun ([ * struct "solver_t"; (CT_basic (CT_float))], i32)%ctype
+  (fun '((_ as s), (_ as random_var_freq)) =>
+  (“ (order_select_pre n heap0 orderpos0 assigns0 trail0 qhead ) ”
+  &&  “ (((@Zlength fp64) (activity0)) = n) ”
+  &&  “ (fp64_eq seed_value (Z_to_fp64 (seed_shadow))) ”
+  &&  “ (1 <= seed_shadow) ”
+  &&  “ (seed_shadow <= 2147483646) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> seed_value)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos0 )
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap0 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))))
+  (fun '((_ as s), (_ as random_var_freq)) retval =>
+  (EX (heap1: (@list Z))  (orderpos1: (@list Z))  (seed_value1: fp64)  (seed_shadow1: Z) ,
+  “ (order_select_post n retval heap0 heap1 orderpos1 assigns0 trail0 qhead ) ”
+  &&  “ (fp64_eq seed_value1 (Z_to_fp64 (seed_shadow1))) ”
+  &&  “ (1 <= seed_shadow1) ”
+  &&  “ (seed_shadow1 <= 2147483646) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> seed_value1)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos1 )
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))))
+  F.
+End order_select.
+Module order_unassigned.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (heap0: (@list Z)),
+ALL (orderpos0: (@list Z)),
+ALL (activity0: (@list fp64)),
+ALL (orderpos_ptr: Z),
+ALL (activity_ptr: Z),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as v)) =>
+  (“ (order_unassigned_pre n v heap0 orderpos0 ) ”
+  &&  “ (((@Zlength fp64) (activity0)) = n) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap0 )))
+  (fun '((_ as s), (_ as v)) (_ : unit) =>
+  (EX (heap1: (@list Z))  (orderpos1: (@list Z)) ,
+  “ (order_unassigned_post n v heap0 orderpos0 heap1 orderpos1 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos1 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )))
+  F.
+End order_unassigned.
+Module order_assigned.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as v)) =>
+  (TT && emp ))
+  (fun '((_ as s), (_ as v)) (_ : unit) =>
+  (TT && emp ))
+  F.
+End order_assigned.
+Module order_update.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (heap0: (@list Z)),
+ALL (orderpos0: (@list Z)),
+ALL (activity0: (@list fp64)),
+ALL (orderpos_ptr: Z),
+ALL (activity_ptr: Z),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as v)) =>
+  (“ (order_update_pre n v heap0 orderpos0 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap0 )))
+  (fun '((_ as s), (_ as v)) (_ : unit) =>
+  (EX (heap1: (@list Z))  (orderpos1: (@list Z)) ,
+  “ (order_update_post n v heap0 orderpos0 heap1 orderpos1 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos1 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )))
+  F.
+End order_update.
+Module solver_read_wlist.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32],  * struct "vecp_t")%ctype :=
+  fun F =>
+ALL (rdw_wl: Z),
+HoareFun ([ * struct "solver_t"; i32],  * struct "vecp_t")%ctype
+  (fun '((_ as s), (_ as l)) =>
+  (“ (0 <= l) ”
+  &&  (solver_wlists_handle s rdw_wl )))
+  (fun '((_ as s), (_ as l)) retval =>
+  (“ (retval = (Vecp.slot (rdw_wl) (l))) ”
+  &&  (solver_wlists_handle s rdw_wl )))
+  F.
+End solver_read_wlist.
+Module solver_dlevel.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (lim: (@list Z)),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") lim )))
+  (fun s retval =>
+  (“ (retval = ((@Zlength Z) (lim))) ”
+  &&  “ ((lim = z_nil) -> (retval = 0)) ”
+  &&  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") lim )))
+  F.
+End solver_dlevel.
+Module clause_read_lit.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], i32)%ctype :=
+  fun F =>
+HoareFun ([ * struct "clause_t"], i32)%ctype
+  (fun c =>
+  (“ (0 <= c) ”
+  &&  “ (tagged_word c ) ”
+  &&  “ (0 <= (tag_lit (c))) ”
+  &&  “ ((tag_lit (c)) <= INT_MAX) ”
+  &&  emp))
+  (fun c retval =>
+  (“ (retval = (tag_lit (c))) ”
+  &&  emp))
+  F.
+End clause_read_lit.
+Module clause_is_lit.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], i32)%ctype :=
+  fun F =>
+HoareFun ([ * struct "clause_t"], i32)%ctype
+  (fun c =>
+  (“ (0 <= c) ”
+  &&  emp))
+  (fun c retval =>
+(orp
+  (“ (clause_is_lit_result c retval ) ”
+  &&  “ (retval = 1) ”
+  &&  “ ((is_tag (c)) = msat_true) ”
+  &&  emp)
+  (“ (clause_is_lit_result c retval ) ”
+  &&  “ (retval = 0) ”
+  &&  “ ((is_tag (c)) = msat_false) ”
+  &&  emp)))
+  F.
+End clause_is_lit.
+Module clause_from_lit.
+Definition default : naive_C_Rules.Spec ([i32],  * struct "clause_t")%ctype :=
+  fun F =>
+HoareFun ([i32],  * struct "clause_t")%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (tag_of_lit (l))) ”
+  &&  emp))
+  F.
+End clause_from_lit.
+Module clause_learnt.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], i32)%ctype :=
+  fun F =>
+ALL (header_2: Z),
+HoareFun ([ * struct "clause_t"], i32)%ctype
+  (fun c =>
+  (“ (0 <= header_2) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> header_2)))
+  (fun c retval =>
+  (“ (retval = (header_2 % ( 2 ) )) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> header_2)))
+  F.
+End clause_learnt.
+Module clause_begin.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"],  * i32)%ctype :=
+  fun F =>
+HoareFun ([ * struct "clause_t"],  * i32)%ctype
+  (fun c =>
+  (TT && emp ))
+  (fun c retval =>
+  (“ (retval = (clause_lits_addr (c))) ”
+  &&  emp))
+  F.
+End clause_begin.
+Module clause_size.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], i32)%ctype :=
+  fun F =>
+ALL (header_2: Z),
+HoareFun ([ * struct "clause_t"], i32)%ctype
+  (fun c =>
+  (“ (0 <= header_2) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> header_2)))
+  (fun c retval =>
+  (“ (retval = (header_2 ÷ 2 )) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> header_2)))
+  F.
+End clause_size.
+Module minisat_simpdb_props_after_propagation.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun value =>
+  (TT && emp ))
+  (fun value retval =>
+(orp
+  (“ (value <> INT_MIN) ”
+  &&  “ (retval = (value - 1 )) ”
+  &&  emp)
+  (“ (value = INT_MIN) ”
+  &&  “ (retval = value) ”
+  &&  emp)))
+  F.
+End minisat_simpdb_props_after_propagation.
+Module solver_setnvars.
+Definition setnvars_spec : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+ALL (sn_F: cnf),
+ALL (sn_A_arr: (@list literal)),
+ALL (sn_A_inst: (@list literal)),
+ALL (sn_M: msolver),
+ALL (sn_root: Z),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= (Z.max ((ms_cap (sn_M))) ((INT_MAX ÷ 4 )))) ”
+  &&  “ ((2 * (ms_cap (sn_M)) ) <= INT_MAX) ”
+  &&  “ (solver_support_inv (ms_size (sn_M)) sn_F sn_A_arr sn_A_inst sn_root sn_M ) ”
+  &&  (solver_rep_growable s sn_M )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
+  (fun '((_ as s), (_ as n)) (_ : unit) =>
+  (EX (Mnew: msolver) ,
+  “ ((ms_size (sn_M)) <= (ms_size (Mnew))) ”
+  &&  “ ((ms_cap (sn_M)) <= (ms_cap (Mnew))) ”
+  &&  “ ((2 * (ms_cap (Mnew)) ) <= INT_MAX) ”
+  &&  “ ((ms_root_level (Mnew)) = (ms_root_level (sn_M))) ”
+  &&  “ (solver_support_inv (ms_size (Mnew)) sn_F sn_A_arr sn_A_inst sn_root Mnew ) ”
+  &&  “ (((((@Zlength Z) ((mt_lim ((ms_core (sn_M)))))) = 0) /\ (((ms_capacity_root_propagation_pending (sn_M)) = 0) /\ (msolver_seed_shadow sn_M ))) -> ((((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0) /\ (((ms_capacity_root_propagation_pending (Mnew)) = 0) /\ (msolver_seed_shadow Mnew )))) ”
+  &&  “ ((minisat_watch_completed sn_M ) -> (minisat_watch_completed Mnew )) ”
+  &&  “ ((ms_size (Mnew)) = (Z.max ((ms_size (sn_M))) (n))) ”
+  &&  (solver_rep_growable s Mnew )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
+  F.
+End solver_setnvars.
+Module solver_nconflicts.
+Definition solver_nconflicts_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (conflicts: Z),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_conflict_count_cell s conflicts )))
+  (fun s retval =>
+  (“ (retval = (MiniSatTarget.signed_low32 (conflicts))) ”
+  &&  (solver_conflict_count_cell s conflicts )))
+  F.
+End solver_nconflicts.
+Module solver_nclauses.
+Definition solver_nclauses_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_clauses_rep s l )))
+  (fun s retval =>
+  (“ (retval = ((@Zlength Z) (l))) ”
+  &&  (solver_clauses_rep s l )))
+  F.
+End solver_nclauses.
+Module solver_nvars.
+Definition solver_nvars_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (n: Z),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_size_cell s n )))
+  (fun s retval =>
+  (“ (retval = n) ”
+  &&  (solver_size_cell s n )))
+  F.
+End solver_nvars.
+Module solver_solve.
+Definition solver_solve_spec : naive_C_Rules.Spec ([ * struct "solver_t";  * i32;  * i32], i32)%ctype :=
+  fun F_2 =>
+ALL (solve_wl: Z),
+ALL (n: Z),
+ALL (F: cnf),
+ALL (A_arr: (@list literal)),
+ALL (M: msolver),
+HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) =>
+  (“ (solver_update_ready n F (@nil literal) M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (M)) = 0) ”
+  &&  “ (solver_query_watch_ready M ) ”
+  &&  “ (solver_assumptions_entry_ready A_arr M ) ”
+  &&  “ (msolver_seed_shadow M ) ”
+  &&  (solver_rep_wl s M solve_wl )
+  **  (assumptions_array n begin endvar A_arr )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) retval =>
+(orp
+  (EX (Msat: msolver) ,
+  “ (retval = 1) ”
+  &&  “ ((ms_size (Msat)) = n) ”
+  &&  “ (((@Zlength Z) ((ms_model (Msat)))) = n) ”
+  &&  “ (model_is_total (ms_model (Msat)) ) ”
+  &&  “ (models (rho_of_model ((ms_model (Msat)))) F ) ”
+  &&  “ (assumptions_true_under (rho_of_model ((ms_model (Msat)))) A_arr ) ”
+  &&  “ (solver_query_ready n F Msat ) ”
+  &&  “ (msolver_seed_shadow Msat ) ”
+  &&  “ ((ms_cap (Msat)) = (ms_cap (M))) ”
+  &&  “ ((solver_query_reuse_guard M ) -> (minisat_watch_completed Msat )) ”
+  &&  (assumptions_array n begin endvar A_arr )
+  **  (solver_rep_wl s Msat solve_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))
+  (EX (Munsat: msolver) ,
+  “ (retval = 0) ”
+  &&  “ ((ms_size (Munsat)) = n) ”
+  &&  “ (cnf_unsat n (cnf_with_units (F) (A_arr)) ) ”
+  &&  “ ((ms_cap (Munsat)) = (ms_cap (M))) ”
+  &&  “ ((solver_query_reuse_guard M ) -> (((solver_base_recovery n F Munsat ) /\ (solver_query_reentry n F Munsat )) /\ (msolver_seed_shadow Munsat ))) ”
+  &&  (assumptions_array n begin endvar A_arr )
+  **  (solver_rep_wl s Munsat solve_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))))
+  F_2.
+End solver_solve.
+Module solver_simplify.
+Definition solver_simplify_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (smp_n: Z),
+ALL (smp_F: cnf),
+ALL (smp_A_arr: (@list literal)),
+ALL (M: msolver),
+ALL (levels_ptr: Z),
+ALL (smp_wl: Z),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_simplify_pre_at s smp_n smp_F smp_A_arr M levels_ptr smp_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun s retval =>
+(orp
+  (“ (retval = 0) ”
+  &&  (solver_simplify_post_at s smp_n smp_F smp_A_arr M levels_ptr retval smp_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))
+  (“ (retval = 1) ”
+  &&  (solver_simplify_post_at s smp_n smp_F smp_A_arr M levels_ptr retval smp_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))))
+  F.
+End solver_simplify.
+Module solver_addclause.
+Definition addclause_spec : naive_C_Rules.Spec ([ * struct "solver_t";  * i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (ac_F: cnf),
+ALL (ac_A_arr: (@list literal)),
+ALL (ac_A_inst: (@list literal)),
+ALL (ac_M: msolver),
+ALL (ac_n: Z),
+ALL (ac_input: (@list Z)),
+HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) =>
+  (“ (0 <= ac_n) ”
+  &&  “ (ac_n <= (Z.max ((ms_cap (ac_M))) ((INT_MAX ÷ 4 )))) ”
+  &&  “ ((2 * (ms_cap (ac_M)) ) <= INT_MAX) ”
+  &&  “ (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT)))) ”
+  &&  “ (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX) ”
+  &&  “ ((@Forall Z) (lit_wf_c (ac_n)) ac_input ) ”
+  &&  “ (solver_shape ac_M ) ”
+  &&  “ (solver_support_inv (ms_size (ac_M)) ac_F ac_A_arr ac_A_inst 0 ac_M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (ac_M)) = 0) ”
+  &&  “ (((@Zlength Z) ((mt_lim ((ms_core (ac_M)))))) = 0) ”
+  &&  “ (msolver_seed_shadow ac_M ) ”
+  &&  (solver_rep_growable s ac_M )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (ac_input)) ac_input )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) retval =>
+(orp
+  (“ (retval = 1) ”
+  &&  (addclause_support_post_at s begin ac_n ac_F ac_A_arr ac_A_inst ac_M ac_input retval )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))
+  (“ (retval = 0) ”
+  &&  (addclause_support_post_at s begin ac_n ac_F ac_A_arr ac_A_inst ac_M ac_input retval )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))))
+  F.
+End solver_addclause.
+Module solver_new.
+Definition solver_new_spec : naive_C_Rules.Spec ([],  * struct "solver_t")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "solver_t")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (EX (M: msolver) ,
+  “ (retval <> 0) ”
+  &&  “ ((ms_size (M)) = 0) ”
+  &&  “ ((ms_cap (M)) = 0) ”
+  &&  “ (solver_update_ready 0 cnf_nil (@nil literal) M ) ”
+  &&  “ (solver_query_watch_ready M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (M)) = 0) ”
+  &&  “ (solver_normal_root 0 cnf_nil M ) ”
+  &&  (solver_incremental_ownership_at retval M )))
+  F.
+End solver_new.
+Module lit_sign.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_sign_c (l))) ”
+  &&  emp))
+  F.
+End lit_sign.
+Module lit_var.
+Definition bounded_index : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+ALL (lv_bound_n: Z),
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l < (2 * lv_bound_n )) ”
+  &&  “ (0 <= lv_bound_n) ”
+  &&  “ ((2 * lv_bound_n ) <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_var_c (l))) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval < lv_bound_n) ”
+  &&  emp))
+  F.
+Definition zero_index : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+ALL (lv_asg: Z),
+ALL (lv_assigns: (@list Z)),
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l < (2 * ((@Zlength Z) (lv_assigns)) )) ”
+  &&  “ ((2 * ((@Zlength Z) (lv_assigns)) ) <= INT_MAX) ”
+  &&  “ (((@Znth Z) ((lit_var_c (l))) (lv_assigns) (0)) = 0) ”
+  &&  (((lv_asg + ((lit_var_c (l)) * sizeof(CHAR)))) # Char  |-> ((@Znth Z) ((lit_var_c (l))) (lv_assigns) (0)))
+  **  (CharArray.missing_i lv_asg (lit_var_c (l)) 0 ((@Zlength Z) (lv_assigns)) lv_assigns )))
+  (fun l retval =>
+  (“ (retval = (lit_var_c (l))) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval < ((@Zlength Z) (lv_assigns))) ”
+  &&  “ ((Znth (retval - 0 ) lv_assigns 0) = 0) ”
+  &&  (((lv_asg + (retval * sizeof(CHAR)))) # Char  |-> (Znth (retval - 0 ) lv_assigns 0))
+  **  (CharArray.missing_i lv_asg retval 0 ((@Zlength Z) (lv_assigns)) lv_assigns )))
+  F.
+Definition original : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_var_c (l))) ”
+  &&  emp))
+  F.
+End lit_var.
+Module lit_neg.
+Definition bounded : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+ALL (lit_bound_n: Z),
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l < (2 * lit_bound_n )) ”
+  &&  “ (0 <= lit_bound_n) ”
+  &&  “ ((2 * lit_bound_n ) <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_neg_c (l))) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval < (2 * lit_bound_n )) ”
+  &&  emp))
+  F.
+Definition original : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_neg_c (l))) ”
+  &&  emp))
+  F.
+Definition sentinel : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ ((0 - 2 ) <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_neg_c (l))) ”
+  &&  emp))
+  F.
+End lit_neg.
+Module toLit.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun v =>
+  (“ (0 <= v) ”
+  &&  “ ((v + v ) <= INT_MAX) ”
+  &&  emp))
+  (fun v retval =>
+  (“ (retval = (v + v )) ”
+  &&  emp))
+  F.
+End toLit.
+Module vecp_remove.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t";  * void], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t";  * void], void)%ctype
+  (fun '((_ as v), (_ as e)) =>
+  (“ ((@In Z) e l ) ”
+  &&  (Vecp.rep v l )))
+  (fun '((_ as v), (_ as e)) (_ : unit) =>
+  (EX (k: Z) ,
+  “ ((@first_occurrence Z) e l k ) ”
+  &&  (Vecp.rep v ((@remove_nth Z) (k) (l)) )))
+  F.
+End vecp_remove.
+Module vecp_push.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t";  * void], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t";  * void], void)%ctype
+  (fun '((_ as v), (_ as e)) =>
+  ((Vecp.rep v l )))
+  (fun '((_ as v), (_ as e)) (_ : unit) =>
+  ((Vecp.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )))
+  F.
+End vecp_push.
+Module vecp_resize.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"; i32], void)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"; i32], void)%ctype
+  (fun '((_ as v), (_ as k)) =>
+  (“ (0 <= k) ”
+  &&  “ (k <= ((@Zlength Z) (l))) ”
+  &&  (Vecp.rep_ptr v p l )))
+  (fun '((_ as v), (_ as k)) (_ : unit) =>
+  (“ (((@Zlength Z) (((@sublist Z) (0) (k) (l)))) = k) ”
+  &&  (Vecp.rep_ptr v p ((@sublist Z) (0) (k) (l)) )))
+  F.
+End vecp_resize.
+Module vecp_size.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], i32)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"], i32)%ctype
+  (fun v =>
+  ((Vecp.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = ((@Zlength Z) (l))) ”
+  &&  (Vecp.rep_ptr v p l )))
+  F.
+End vecp_size.
+Module vecp_begin.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"],  *  * void)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"],  *  * void)%ctype
+  (fun v =>
+  ((Vecp.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = p) ”
+  &&  (Vecp.rep_ptr v p l )))
+  F.
+End vecp_begin.
+Module vecp_delete.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"], void)%ctype
+  (fun v =>
+  ((Vecp.rep v l )))
+  (fun v (_ : unit) =>
+  ((Vecp.shell v )))
+  F.
+End vecp_delete.
+Module vecp_new.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "vecp_t"], void)%ctype
+  (fun v =>
+  ((Vecp.shell v )))
+  (fun v (_ : unit) =>
+  ((Vecp.rep v (@nil Z) )))
+  F.
+End vecp_new.
+Module veci_push.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"; i32], void)%ctype
+  (fun '((_ as v), (_ as e)) =>
+  ((Veci.rep v l )))
+  (fun '((_ as v), (_ as e)) (_ : unit) =>
+  ((Veci.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )))
+  F.
+End veci_push.
+Module vec_next_capacity.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun cap =>
+  (“ (0 <= cap) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  emp))
+  (fun cap retval =>
+(orp
+  (“ (cap < retval) ”
+  &&  “ (retval <= INT_MAX) ”
+  &&  “ (retval = ((cap * 2 ) + 1 )) ”
+  &&  “ (cap <= 1073741823) ”
+  &&  emp)
+  (“ (cap < retval) ”
+  &&  “ (retval <= INT_MAX) ”
+  &&  “ (retval = (cap + 1 )) ”
+  &&  “ (cap > 1073741823) ”
+  &&  emp)))
+  F.
+End vec_next_capacity.
+Module veci_resize.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"; i32], void)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"; i32], void)%ctype
+  (fun '((_ as v), (_ as k)) =>
+  (“ (0 <= k) ”
+  &&  “ (k <= ((@Zlength Z) (l))) ”
+  &&  (Veci.rep_ptr v p l )))
+  (fun '((_ as v), (_ as k)) (_ : unit) =>
+  (“ (((@Zlength Z) (((@sublist Z) (0) (k) (l)))) = k) ”
+  &&  (Veci.rep_ptr v p ((@sublist Z) (0) (k) (l)) )))
+  F.
+End veci_resize.
+Module veci_size.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], i32)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"], i32)%ctype
+  (fun v =>
+  ((Veci.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = ((@Zlength Z) (l))) ”
+  &&  (Veci.rep_ptr v p l )))
+  F.
+End veci_size.
+Module veci_begin.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"],  * i32)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"],  * i32)%ctype
+  (fun v =>
+  ((Veci.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = p) ”
+  &&  (Veci.rep_ptr v p l )))
+  F.
+End veci_begin.
+Module veci_delete.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"], void)%ctype
+  (fun v =>
+  ((Veci.rep v l )))
+  (fun v (_ : unit) =>
+  ((Veci.shell v )))
+  F.
+End veci_delete.
+Module veci_new.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "veci_t"], void)%ctype
+  (fun v =>
+  ((Veci.shell v )))
+  (fun v (_ : unit) =>
+  ((Veci.rep v (@nil Z) )))
+  F.
+End veci_new.
+Module minisat_budget_to_int.
+Definition default : naive_C_Rules.Spec ([(CT_basic (CT_double))], i32)%ctype :=
+  fun F =>
+HoareFun ([(CT_basic (CT_double))], i32)%ctype
+  (fun x =>
+  (TT && emp ))
+  (fun x retval =>
+  (TT && emp ))
+  F.
+End minisat_budget_to_int.
+Module irand.
+Definition default : naive_C_Rules.Spec ([ * (CT_basic (CT_double)); i32], i32)%ctype :=
+  fun F =>
+ALL (v: fp64),
+ALL (z: Z),
+HoareFun ([ * (CT_basic (CT_double)); i32], i32)%ctype
+  (fun '((_ as seed), (_ as size)) =>
+  (“ (size >= 1) ”
+  &&  “ (fp64_eq v (Z_to_fp64 (z))) ”
+  &&  “ (1 <= z) ”
+  &&  “ (z <= 2147483646) ”
+  &&  ((seed) # Double  |-> v)))
+  (fun '((_ as seed), (_ as size)) retval =>
+  (EX (v2: fp64)  (z2: Z) ,
+  “ (fp64_eq v2 (Z_to_fp64 (z2))) ”
+  &&  “ (1 <= z2) ”
+  &&  “ (z2 <= 2147483646) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval < size) ”
+  &&  ((seed) # Double  |-> v2)))
+  F.
+End irand.
+Module drand.
+Definition default : naive_C_Rules.Spec ([ * (CT_basic (CT_double))], (CT_basic (CT_double)))%ctype :=
+  fun F =>
+ALL (v: fp64),
+ALL (z: Z),
+HoareFun ([ * (CT_basic (CT_double))], (CT_basic (CT_double)))%ctype
+  (fun seed =>
+  (“ (fp64_eq v (Z_to_fp64 (z))) ”
+  &&  “ (1 <= z) ”
+  &&  “ (z <= 2147483646) ”
+  &&  ((seed) # Double  |-> v)))
+  (fun seed retval =>
+  (EX (v2: fp64)  (z2: Z) ,
+  “ (fp64_eq v2 (Z_to_fp64 (z2))) ”
+  &&  “ (1 <= z2) ”
+  &&  “ (z2 <= 2147483646) ”
+  &&  “ (fp64_ge retval (fp64_of_real ((0.0)%R)) ) ”
+  &&  “ (fp64_lt retval (fp64_of_real ((1.0)%R)) ) ”
+  &&  ((seed) # Double  |-> v2)))
+  F.
+End drand.
+Module minisat_vecp_array_grow.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"; i32; i32; i32;  * i32],  * struct "vecp_t")%ctype :=
+  fun F =>
+ALL (wm: (@list (@list Z))),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ * struct "vecp_t"; i32; i32; i32;  * i32],  * struct "vecp_t")%ctype
+  (fun '((_ as p), ((_ as n), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= old_cap) ”
+  &&  “ ((2 * old_cap ) <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ ((2 * preferred ) <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (wlists_rep p n wm )
+  **  (VecpArray.undef_seg p (2 * n ) physical )))
+  (fun '((_ as p), ((_ as n), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (wlists_rep retval n wm )
+  **  (VecpArray.undef_seg retval (2 * n ) (2 * actual ) )))
+  F.
+End minisat_vecp_array_grow.
+Module minisat_double_array_grow.
+Definition default : naive_C_Rules.Spec ([ * (CT_basic (CT_double)); i32; i32; i32;  * i32],  * (CT_basic (CT_double)))%ctype :=
+  fun F =>
+ALL (l: (@list fp64)),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ * (CT_basic (CT_double)); i32; i32; i32;  * i32],  * (CT_basic (CT_double)))%ctype
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= old_cap) ”
+  &&  “ (old_cap <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ (preferred <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (DoubleArray.seg p 0 size l )
+  **  (DoubleArray.undef_seg p size physical )))
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (DoubleArray.seg retval 0 size l )
+  **  (DoubleArray.undef_seg retval size actual )))
+  F.
+End minisat_double_array_grow.
+Module minisat_char_array_grow.
+Definition default : naive_C_Rules.Spec ([ * i8; i32; i32; i32;  * i32],  * i8)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ * i8; i32; i32; i32;  * i32],  * i8)%ctype
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= old_cap) ”
+  &&  “ (old_cap <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ (preferred <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (CharArray.seg p 0 size l )
+  **  (CharArray.undef_seg p size physical )))
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (CharArray.seg retval 0 size l )
+  **  (CharArray.undef_seg retval size actual )))
+  F.
+End minisat_char_array_grow.
+Module minisat_ptr_array_grow.
+Definition default : naive_C_Rules.Spec ([ *  * void; i32; i32; i32;  * i32],  *  * void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ *  * void; i32; i32; i32;  * i32],  *  * void)%ctype
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= old_cap) ”
+  &&  “ (old_cap <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ (preferred <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (PtrArray.seg p 0 size l )
+  **  (PtrArray.undef_seg p size physical )))
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (PtrArray.seg retval 0 size l )
+  **  (PtrArray.undef_seg retval size actual )))
+  F.
+End minisat_ptr_array_grow.
+Module minisat_int_array_grow.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32;  * i32],  * i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ * i32; i32; i32; i32;  * i32],  * i32)%ctype
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= old_cap) ”
+  &&  “ (old_cap <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ (preferred <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (IntArray.seg p 0 size l )
+  **  (IntArray.undef_seg p size physical )))
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (IntArray.seg retval 0 size l )
+  **  (IntArray.undef_seg retval size actual )))
+  F.
+End minisat_int_array_grow.
+Module minisat_clause_free.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (is_learnt: bool),
+HoareFun ([ * struct "clause_t"], void)%ctype
+  (fun c =>
+  ((MiniSatClause.owned c is_learnt size )))
+  (fun c (_ : unit) =>
+  (TT && emp ))
+  F.
+End minisat_clause_free.
+Module minisat_clause_alloc.
+Definition default : naive_C_Rules.Spec ([i32; i32],  * struct "clause_t")%ctype :=
+  fun F =>
+HoareFun ([i32; i32],  * struct "clause_t")%ctype
+  (fun '((_ as size), (_ as learnt)) =>
+  (“ (size > 1) ”
+  &&  “ (0 <= learnt) ”
+  &&  “ (learnt <= 1) ”
+  &&  emp))
+  (fun '((_ as size), (_ as learnt)) retval =>
+  (“ (retval <> 0) ”
+  &&  “ ((retval % ( 2 ) ) = 0) ”
+  &&  “ ((Z.land retval 1) = 0) ”
+  &&  (MiniSatClause.undef retval (solver_selected_is_learnt (learnt)) size )))
+  F.
+End minisat_clause_alloc.
+Module minisat_solver_alloc.
+Definition default : naive_C_Rules.Spec ([],  * struct "solver_t")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "solver_t")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  (solver_storage_undef retval )))
+  F.
+End minisat_solver_alloc.
+Module pow.
+Definition default : naive_C_Rules.Spec ([(CT_basic (CT_double)); (CT_basic (CT_double))], (CT_basic (CT_double)))%ctype :=
+  fun F =>
+HoareFun ([(CT_basic (CT_double)); (CT_basic (CT_double))], (CT_basic (CT_double)))%ctype
+  (fun '((_ as base), (_ as exponent)) =>
+  (TT && emp ))
+  (fun '((_ as base), (_ as exponent)) retval =>
+  (“ (msat_fp64_value retval ) ”
+  &&  emp))
+  F.
+End pow.
+Module qcp_qcp_assert.
+Definition default : naive_C_Rules.Spec ([i32], void)%ctype :=
+  fun F =>
+HoareFun ([i32], void)%ctype
+  (fun expr =>
+  (“ (expr <> 0) ”
+  &&  emp))
+  (fun expr (_ : unit) =>
+  (TT && emp ))
+  F.
+End qcp_qcp_assert.
+Module vec_ptr_array_free.
+Definition default : naive_C_Rules.Spec ([ *  * void], void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (cap: Z),
+ALL (l: (@list Z)),
+HoareFun ([ *  * void], void)%ctype
+  (fun p =>
+  (“ (0 <= size) ”
+  &&  “ (size <= cap) ”
+  &&  “ ((cap = 0) -> (p = 0)) ”
+  &&  (PtrArray.seg p 0 size l )
+  **  (PtrArray.undef_seg p size cap )))
+  (fun p (_ : unit) =>
+  (TT && emp ))
+  F.
+End vec_ptr_array_free.
+Module vec_ptr_array_realloc.
+Definition default : naive_C_Rules.Spec ([ *  * void; i32;  * i32],  *  * void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (l: (@list Z)),
+ALL (preferred: Z),
+HoareFun ([ *  * void; i32;  * i32],  *  * void)%ctype
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) =>
+  (“ (0 <= size) ”
+  &&  “ (size = old_cap) ”
+  &&  “ (old_cap < preferred) ”
+  &&  “ ((old_cap = 0) -> (p = 0)) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (PtrArray.seg p 0 size l )))
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) retval =>
+(orp
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  “ (actual = preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (PtrArray.seg retval 0 size l )
+  **  (PtrArray.undef_seg retval size actual ))
+  (EX (actual_2: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual_2) ”
+  &&  “ (actual_2 <= preferred) ”
+  &&  “ (actual_2 = (old_cap + 1 )) ”
+  &&  ((new_cap) # Int  |-> actual_2)
+  **  (PtrArray.seg retval 0 size l )
+  **  (PtrArray.undef_seg retval size actual_2 ))))
+  F.
+End vec_ptr_array_realloc.
+Module vec_ptr_array_alloc.
+Definition default : naive_C_Rules.Spec ([i32],  *  * void)%ctype :=
+  fun F =>
+HoareFun ([i32],  *  * void)%ctype
+  (fun cap =>
+  (“ (cap > 0) ”
+  &&  emp))
+  (fun cap retval =>
+  (“ (retval <> 0) ”
+  &&  (PtrArray.undef_full retval cap )))
+  F.
+End vec_ptr_array_alloc.
+Module vec_int_array_free.
+Definition default : naive_C_Rules.Spec ([ * i32], void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (cap: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * i32], void)%ctype
+  (fun p =>
+  (“ (0 <= size) ”
+  &&  “ (size <= cap) ”
+  &&  “ ((cap = 0) -> (p = 0)) ”
+  &&  (IntArray.seg p 0 size l )
+  **  (IntArray.undef_seg p size cap )))
+  (fun p (_ : unit) =>
+  (TT && emp ))
+  F.
+End vec_int_array_free.
+Module vec_int_array_realloc.
+Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i32],  * i32)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (l: (@list Z)),
+ALL (preferred: Z),
+HoareFun ([ * i32; i32;  * i32],  * i32)%ctype
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) =>
+  (“ (0 <= size) ”
+  &&  “ (size = old_cap) ”
+  &&  “ (old_cap < preferred) ”
+  &&  “ ((old_cap = 0) -> (p = 0)) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (IntArray.seg p 0 size l )))
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) retval =>
+(orp
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  “ (actual = preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (IntArray.seg retval 0 size l )
+  **  (IntArray.undef_seg retval size actual ))
+  (EX (actual_2: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual_2) ”
+  &&  “ (actual_2 <= preferred) ”
+  &&  “ (actual_2 = (old_cap + 1 )) ”
+  &&  ((new_cap) # Int  |-> actual_2)
+  **  (IntArray.seg retval 0 size l )
+  **  (IntArray.undef_seg retval size actual_2 ))))
+  F.
+End vec_int_array_realloc.
+Module vec_resource_stop.
+Definition default : naive_C_Rules.Spec ([], void)%ctype :=
+  fun F =>
+HoareFun ([], void)%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ (_ : unit) =>
+  (“ (0 = 1) ”
+  &&  emp))
+  F.
+End vec_resource_stop.
+End Specs.
+
+Module FnPtrSpec.
+Module sortrnd.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sortrnd" ) ) Specs.sortrnd.default.
+End sortrnd.
+Module selectionsort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "selectionsort" ) ) Specs.selectionsort.default.
+End selectionsort.
+Module clause_cmp.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_cmp" ) ) Specs.clause_cmp.default.
+End clause_cmp.
+Module act_clause_rescale.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "act_clause_rescale" ) ) Specs.act_clause_rescale.default.
+End act_clause_rescale.
+Module act_var_rescale.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "act_var_rescale" ) ) Specs.act_var_rescale.default.
+End act_var_rescale.
+Module clause_setactivity.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_setactivity" ) ) Specs.clause_setactivity.default.
+End clause_setactivity.
+Module clause_activity.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_activity" ) ) Specs.clause_activity.default.
+End clause_activity.
+Module check.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "check" ) ) Specs.check.default.
+End check.
+Module sort.
+Definition sort_spec : Assertion :=
+  func_ptr_spec ( &( "sort" ) ) Specs.sort.sort_spec.
+End sort.
+Module solver_reducedb.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_reducedb" ) ) Specs.solver_reducedb.default.
+End solver_reducedb.
+Module solver_propagate.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_propagate" ) ) Specs.solver_propagate.default.
+End solver_propagate.
+Module solver_analyze.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_analyze" ) ) Specs.solver_analyze.default.
+End solver_analyze.
+Module enqueue.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "enqueue" ) ) Specs.enqueue.default.
+End enqueue.
+Module clause_simplify.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_simplify" ) ) Specs.clause_simplify.default.
+End clause_simplify.
+Module clause_remove.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_remove" ) ) Specs.clause_remove.default.
+End clause_remove.
+Module clause_new.
+Definition clause_new_spec : Assertion :=
+  func_ptr_spec ( &( "clause_new" ) ) Specs.clause_new.clause_new_spec.
+End clause_new.
+Module act_clause_decay.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "act_clause_decay" ) ) Specs.act_clause_decay.default.
+End act_clause_decay.
+Module act_clause_bump.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "act_clause_bump" ) ) Specs.act_clause_bump.default.
+End act_clause_bump.
+Module act_var_decay.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "act_var_decay" ) ) Specs.act_var_decay.default.
+End act_var_decay.
+Module act_var_bump.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "act_var_bump" ) ) Specs.act_var_bump.default.
+End act_var_bump.
+Module order_select.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "order_select" ) ) Specs.order_select.default.
+End order_select.
+Module order_unassigned.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "order_unassigned" ) ) Specs.order_unassigned.default.
+End order_unassigned.
+Module order_assigned.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "order_assigned" ) ) Specs.order_assigned.default.
+End order_assigned.
+Module order_update.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "order_update" ) ) Specs.order_update.default.
+End order_update.
+Module solver_read_wlist.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_read_wlist" ) ) Specs.solver_read_wlist.default.
+End solver_read_wlist.
+Module solver_dlevel.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_dlevel" ) ) Specs.solver_dlevel.default.
+End solver_dlevel.
+Module clause_read_lit.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_read_lit" ) ) Specs.clause_read_lit.default.
+End clause_read_lit.
+Module clause_is_lit.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_is_lit" ) ) Specs.clause_is_lit.default.
+End clause_is_lit.
+Module clause_from_lit.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_from_lit" ) ) Specs.clause_from_lit.default.
+End clause_from_lit.
+Module clause_learnt.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_learnt" ) ) Specs.clause_learnt.default.
+End clause_learnt.
+Module clause_begin.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_begin" ) ) Specs.clause_begin.default.
+End clause_begin.
+Module clause_size.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_size" ) ) Specs.clause_size.default.
+End clause_size.
+Module minisat_simpdb_props_after_propagation.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_simpdb_props_after_propagation" ) ) Specs.minisat_simpdb_props_after_propagation.default.
+End minisat_simpdb_props_after_propagation.
+Module solver_setnvars.
+Definition setnvars_spec : Assertion :=
+  func_ptr_spec ( &( "solver_setnvars" ) ) Specs.solver_setnvars.setnvars_spec.
+End solver_setnvars.
+Module solver_nconflicts.
+Definition solver_nconflicts_spec : Assertion :=
+  func_ptr_spec ( &( "solver_nconflicts" ) ) Specs.solver_nconflicts.solver_nconflicts_spec.
+End solver_nconflicts.
+Module solver_nclauses.
+Definition solver_nclauses_spec : Assertion :=
+  func_ptr_spec ( &( "solver_nclauses" ) ) Specs.solver_nclauses.solver_nclauses_spec.
+End solver_nclauses.
+Module solver_nvars.
+Definition solver_nvars_spec : Assertion :=
+  func_ptr_spec ( &( "solver_nvars" ) ) Specs.solver_nvars.solver_nvars_spec.
+End solver_nvars.
+Module solver_solve.
+Definition solver_solve_spec : Assertion :=
+  func_ptr_spec ( &( "solver_solve" ) ) Specs.solver_solve.solver_solve_spec.
+End solver_solve.
+Module solver_simplify.
+Definition solver_simplify_spec : Assertion :=
+  func_ptr_spec ( &( "solver_simplify" ) ) Specs.solver_simplify.solver_simplify_spec.
+End solver_simplify.
+Module solver_addclause.
+Definition addclause_spec : Assertion :=
+  func_ptr_spec ( &( "solver_addclause" ) ) Specs.solver_addclause.addclause_spec.
+End solver_addclause.
+Module solver_new.
+Definition solver_new_spec : Assertion :=
+  func_ptr_spec ( &( "solver_new" ) ) Specs.solver_new.solver_new_spec.
+End solver_new.
+Module lit_sign.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "lit_sign" ) ) Specs.lit_sign.default.
+End lit_sign.
+Module lit_var.
+Definition bounded_index : Assertion :=
+  func_ptr_spec ( &( "lit_var" ) ) Specs.lit_var.bounded_index.
+Definition zero_index : Assertion :=
+  func_ptr_spec ( &( "lit_var" ) ) Specs.lit_var.zero_index.
+Definition original : Assertion :=
+  func_ptr_spec ( &( "lit_var" ) ) Specs.lit_var.original.
+End lit_var.
+Module lit_neg.
+Definition bounded : Assertion :=
+  func_ptr_spec ( &( "lit_neg" ) ) Specs.lit_neg.bounded.
+Definition original : Assertion :=
+  func_ptr_spec ( &( "lit_neg" ) ) Specs.lit_neg.original.
+Definition sentinel : Assertion :=
+  func_ptr_spec ( &( "lit_neg" ) ) Specs.lit_neg.sentinel.
+End lit_neg.
+Module toLit.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "toLit" ) ) Specs.toLit.default.
+End toLit.
+Module vecp_remove.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_remove" ) ) Specs.vecp_remove.default.
+End vecp_remove.
+Module vecp_push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_push" ) ) Specs.vecp_push.default.
+End vecp_push.
+Module vecp_resize.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_resize" ) ) Specs.vecp_resize.default.
+End vecp_resize.
+Module vecp_size.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_size" ) ) Specs.vecp_size.default.
+End vecp_size.
+Module vecp_begin.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_begin" ) ) Specs.vecp_begin.default.
+End vecp_begin.
+Module vecp_delete.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_delete" ) ) Specs.vecp_delete.default.
+End vecp_delete.
+Module vecp_new.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_new" ) ) Specs.vecp_new.default.
+End vecp_new.
+Module veci_push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_push" ) ) Specs.veci_push.default.
+End veci_push.
+Module vec_next_capacity.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_next_capacity" ) ) Specs.vec_next_capacity.default.
+End vec_next_capacity.
+Module veci_resize.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_resize" ) ) Specs.veci_resize.default.
+End veci_resize.
+Module veci_size.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_size" ) ) Specs.veci_size.default.
+End veci_size.
+Module veci_begin.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_begin" ) ) Specs.veci_begin.default.
+End veci_begin.
+Module veci_delete.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_delete" ) ) Specs.veci_delete.default.
+End veci_delete.
+Module veci_new.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_new" ) ) Specs.veci_new.default.
+End veci_new.
+Module minisat_budget_to_int.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_budget_to_int" ) ) Specs.minisat_budget_to_int.default.
+End minisat_budget_to_int.
+Module irand.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "irand" ) ) Specs.irand.default.
+End irand.
+Module drand.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "drand" ) ) Specs.drand.default.
+End drand.
+Module minisat_vecp_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_vecp_array_grow" ) ) Specs.minisat_vecp_array_grow.default.
+End minisat_vecp_array_grow.
+Module minisat_double_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_double_array_grow" ) ) Specs.minisat_double_array_grow.default.
+End minisat_double_array_grow.
+Module minisat_char_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_char_array_grow" ) ) Specs.minisat_char_array_grow.default.
+End minisat_char_array_grow.
+Module minisat_ptr_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_ptr_array_grow" ) ) Specs.minisat_ptr_array_grow.default.
+End minisat_ptr_array_grow.
+Module minisat_int_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_int_array_grow" ) ) Specs.minisat_int_array_grow.default.
+End minisat_int_array_grow.
+Module minisat_clause_free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_clause_free" ) ) Specs.minisat_clause_free.default.
+End minisat_clause_free.
+Module minisat_clause_alloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_clause_alloc" ) ) Specs.minisat_clause_alloc.default.
+End minisat_clause_alloc.
+Module minisat_solver_alloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_solver_alloc" ) ) Specs.minisat_solver_alloc.default.
+End minisat_solver_alloc.
+Module pow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pow" ) ) Specs.pow.default.
+End pow.
+Module qcp_qcp_assert.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "qcp_assert" ) ) Specs.qcp_qcp_assert.default.
+End qcp_qcp_assert.
+Module vec_ptr_array_free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_ptr_array_free" ) ) Specs.vec_ptr_array_free.default.
+End vec_ptr_array_free.
+Module vec_ptr_array_realloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_ptr_array_realloc" ) ) Specs.vec_ptr_array_realloc.default.
+End vec_ptr_array_realloc.
+Module vec_ptr_array_alloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_ptr_array_alloc" ) ) Specs.vec_ptr_array_alloc.default.
+End vec_ptr_array_alloc.
+Module vec_int_array_free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_int_array_free" ) ) Specs.vec_int_array_free.default.
+End vec_int_array_free.
+Module vec_int_array_realloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_int_array_realloc" ) ) Specs.vec_int_array_realloc.default.
+End vec_int_array_realloc.
+Module vec_resource_stop.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_resource_stop" ) ) Specs.vec_resource_stop.default.
+End vec_resource_stop.
+End FnPtrSpec.
 
 (*----- Function toLit -----*)
 
@@ -3614,6 +5577,40 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
 .
 
 Definition order_select_safety_wit_26 :=
+forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (fp64_lt (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH2 : (vec_buf_ok cap heap )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH6 : ((child + 1 ) < size)) (PreH7 : (child < size)) (PreH8 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH9 : (((@Zlength fp64) (activity0)) = n)) (PreH10 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH11 : (1 <= sift_seed_shadow_now)) (PreH12 : (sift_seed_shadow_now <= 2147483646)) (PreH13 : (0 < n)) (PreH14 : (0 <= next)) (PreH15 : (next < n)) (PreH16 : (0 <= x)) (PreH17 : (x < n)) (PreH18 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH19 : (0 <= i)) (PreH20 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH21 : (1 <= child)) (PreH22 : (child = ((2 * i ) + 1 ))) (PreH23 : ((child + 1 ) < size)) (PreH24 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH25 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH26 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH27 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH28 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
+  (IntArray.seg heap 0 ((@Zlength Z) (sift_heap_now)) sift_heap_now )
+  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "next" ) )) # Int  |-> next)
+  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
+  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "child" ) )) # Int  |-> child)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n sift_orderpos_now )
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "random_var_freq" ) )) # Float  |->_)
+  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition order_select_safety_wit_27 :=
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : ((child + 1 ) >= size)) (PreH2 : (fp64_lt (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH3 : (vec_buf_ok cap heap )) (PreH4 : (cap <= INT_MAX)) (PreH5 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH6 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH7 : ((child + 1 ) < size)) (PreH8 : (child < size)) (PreH9 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH10 : (((@Zlength fp64) (activity0)) = n)) (PreH11 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH12 : (1 <= sift_seed_shadow_now)) (PreH13 : (sift_seed_shadow_now <= 2147483646)) (PreH14 : (0 < n)) (PreH15 : (0 <= next)) (PreH16 : (next < n)) (PreH17 : (0 <= x)) (PreH18 : (x < n)) (PreH19 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH20 : (0 <= i)) (PreH21 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH22 : (1 <= child)) (PreH23 : (child = ((2 * i ) + 1 ))) (PreH24 : ((child + 1 ) < size)) (PreH25 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH26 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH27 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH28 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH29 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
   (IntArray.seg heap 0 ((@Zlength Z) (sift_heap_now)) sift_heap_now )
   **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
@@ -3646,7 +5643,7 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   “ False ”
 .
 
-Definition order_select_safety_wit_27 :=
+Definition order_select_safety_wit_28 :=
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z)  (PreH1 : (child >= size)) (PreH2 : ((child + 1 ) >= size)) (PreH3 : (child < size)) (PreH4 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH5 : (((@Zlength fp64) (activity0)) = n)) (PreH6 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH7 : (1 <= sift_seed_shadow_now)) (PreH8 : (sift_seed_shadow_now <= 2147483646)) (PreH9 : (0 < n)) (PreH10 : (0 <= next)) (PreH11 : (next < n)) (PreH12 : (0 <= x)) (PreH13 : (x < n)) (PreH14 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH15 : (0 <= i)) (PreH16 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH17 : (1 <= child)) (PreH18 : (child = ((2 * i ) + 1 ))) (PreH19 : (child < size)) (PreH20 : (size <= (child + 1 ))) (PreH21 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH22 : ((Znth (child - 0 ) sift_heap_now 0) < n)),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -3676,7 +5673,7 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   “ False ”
 .
 
-Definition order_select_safety_wit_28 :=
+Definition order_select_safety_wit_29 :=
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (child >= size)) (PreH2 : (fp64_ge (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH3 : (vec_buf_ok cap heap )) (PreH4 : (cap <= INT_MAX)) (PreH5 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH6 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH7 : ((child + 1 ) < size)) (PreH8 : (child < size)) (PreH9 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH10 : (((@Zlength fp64) (activity0)) = n)) (PreH11 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH12 : (1 <= sift_seed_shadow_now)) (PreH13 : (sift_seed_shadow_now <= 2147483646)) (PreH14 : (0 < n)) (PreH15 : (0 <= next)) (PreH16 : (next < n)) (PreH17 : (0 <= x)) (PreH18 : (x < n)) (PreH19 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH20 : (0 <= i)) (PreH21 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH22 : (1 <= child)) (PreH23 : (child = ((2 * i ) + 1 ))) (PreH24 : ((child + 1 ) < size)) (PreH25 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH26 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH27 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH28 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH29 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
   (IntArray.seg heap 0 ((@Zlength Z) (sift_heap_now)) sift_heap_now )
   **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
@@ -3707,140 +5704,6 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
 |--
   “ False ”
-.
-
-Definition order_select_safety_wit_29 :=
-(
-forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (child < size)) (PreH15 : (fp64_ge (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
-  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
-  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
-  **  ((( &( "i" ) )) # Int  |-> child)
-  **  ((( &( "child" ) )) # Int  |-> child)
-  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "next" ) )) # Int  |-> next)
-  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
-  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
-  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
-  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
-  **  (CharArray.seg assigns_ptr 0 n assigns0 )
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "random_var_freq" ) )) # Float  |->_)
-  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
-|--
-  “ (((2 * child ) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((2 * child ) + 1 )) ”
-) \/
-(
-forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (child < size)) (PreH15 : (fp64_ge (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
-  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
-  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
-  **  ((( &( "i" ) )) # Int  |-> child)
-  **  ((( &( "child" ) )) # Int  |-> child)
-  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "next" ) )) # Int  |-> next)
-  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
-  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
-  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
-  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
-  **  (CharArray.seg assigns_ptr 0 n assigns0 )
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "random_var_freq" ) )) # Float  |->_)
-  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
-|--
-  “ (((2 * child ) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((2 * child ) + 1 )) ”
-).
-
-Definition order_select_safety_wit_29_split_goal_1 :=
-forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (child < size)) (PreH15 : (fp64_ge (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
-  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
-  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
-  **  ((( &( "i" ) )) # Int  |-> child)
-  **  ((( &( "child" ) )) # Int  |-> child)
-  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "next" ) )) # Int  |-> next)
-  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
-  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
-  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
-  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
-  **  (CharArray.seg assigns_ptr 0 n assigns0 )
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "random_var_freq" ) )) # Float  |->_)
-  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
-|--
-  “ (((2 * child ) + 1 ) <= INT_MAX) ”
-.
-
-Definition order_select_safety_wit_29_split_goal_2 :=
-forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (child < size)) (PreH15 : (fp64_ge (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
-  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
-  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
-  **  ((( &( "i" ) )) # Int  |-> child)
-  **  ((( &( "child" ) )) # Int  |-> child)
-  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "next" ) )) # Int  |-> next)
-  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
-  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
-  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
-  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
-  **  (CharArray.seg assigns_ptr 0 n assigns0 )
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "random_var_freq" ) )) # Float  |->_)
-  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
-|--
-  “ ((INT_MIN) <= ((2 * child ) + 1 )) ”
 .
 
 Definition order_select_safety_wit_30 :=
@@ -3874,6 +5737,140 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
   **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
 |--
+  “ (((2 * child ) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((2 * child ) + 1 )) ”
+) \/
+(
+forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (child < size)) (PreH15 : (fp64_ge (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
+  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
+  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
+  **  ((( &( "i" ) )) # Int  |-> child)
+  **  ((( &( "child" ) )) # Int  |-> child)
+  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "next" ) )) # Int  |-> next)
+  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
+  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "random_var_freq" ) )) # Float  |->_)
+  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+|--
+  “ (((2 * child ) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((2 * child ) + 1 )) ”
+).
+
+Definition order_select_safety_wit_30_split_goal_1 :=
+forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (child < size)) (PreH15 : (fp64_ge (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
+  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
+  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
+  **  ((( &( "i" ) )) # Int  |-> child)
+  **  ((( &( "child" ) )) # Int  |-> child)
+  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "next" ) )) # Int  |-> next)
+  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
+  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "random_var_freq" ) )) # Float  |->_)
+  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+|--
+  “ (((2 * child ) + 1 ) <= INT_MAX) ”
+.
+
+Definition order_select_safety_wit_30_split_goal_2 :=
+forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (child < size)) (PreH15 : (fp64_ge (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
+  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
+  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
+  **  ((( &( "i" ) )) # Int  |-> child)
+  **  ((( &( "child" ) )) # Int  |-> child)
+  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "next" ) )) # Int  |-> next)
+  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
+  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "random_var_freq" ) )) # Float  |->_)
+  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+|--
+  “ ((INT_MIN) <= ((2 * child ) + 1 )) ”
+.
+
+Definition order_select_safety_wit_31 :=
+(
+forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (child < size)) (PreH15 : (fp64_ge (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
+  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
+  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
+  **  ((( &( "i" ) )) # Int  |-> child)
+  **  ((( &( "child" ) )) # Int  |-> child)
+  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "next" ) )) # Int  |-> next)
+  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
+  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "random_var_freq" ) )) # Float  |->_)
+  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+|--
   “ ((2 * child ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (2 * child )) ”
 ) \/
@@ -3911,7 +5908,7 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   &&  “ ((INT_MIN) <= (2 * child )) ”
 ).
 
-Definition order_select_safety_wit_30_split_goal_1 :=
+Definition order_select_safety_wit_31_split_goal_1 :=
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (child < size)) (PreH15 : (fp64_ge (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
   (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
   **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
@@ -3944,7 +5941,7 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   “ ((2 * child ) <= INT_MAX) ”
 .
 
-Definition order_select_safety_wit_30_split_goal_2 :=
+Definition order_select_safety_wit_31_split_goal_2 :=
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (child < size)) (PreH15 : (fp64_ge (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
   (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
   **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
@@ -3977,7 +5974,7 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   “ ((INT_MIN) <= (2 * child )) ”
 .
 
-Definition order_select_safety_wit_31 :=
+Definition order_select_safety_wit_32 :=
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (child < size)) (PreH15 : (fp64_ge (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
   (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
   **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
@@ -4011,7 +6008,7 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition order_select_safety_wit_32 :=
+Definition order_select_safety_wit_33 :=
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (child < size)) (PreH15 : (fp64_ge (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
   (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
   **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
@@ -4043,140 +6040,6 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition order_select_safety_wit_33 :=
-(
-forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : ((child + 1 ) < size)) (PreH15 : (fp64_lt (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
-  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
-  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) )
-  **  ((( &( "i" ) )) # Int  |-> (child + 1 ))
-  **  ((( &( "child" ) )) # Int  |-> (child + 1 ))
-  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "next" ) )) # Int  |-> next)
-  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
-  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
-  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
-  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
-  **  (CharArray.seg assigns_ptr 0 n assigns0 )
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "random_var_freq" ) )) # Float  |->_)
-  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
-|--
-  “ (((2 * (child + 1 ) ) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((2 * (child + 1 ) ) + 1 )) ”
-) \/
-(
-forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : ((child + 1 ) < size)) (PreH15 : (fp64_lt (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
-  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
-  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) )
-  **  ((( &( "i" ) )) # Int  |-> (child + 1 ))
-  **  ((( &( "child" ) )) # Int  |-> (child + 1 ))
-  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "next" ) )) # Int  |-> next)
-  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
-  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
-  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
-  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
-  **  (CharArray.seg assigns_ptr 0 n assigns0 )
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "random_var_freq" ) )) # Float  |->_)
-  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
-|--
-  “ (((2 * (child + 1 ) ) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((2 * (child + 1 ) ) + 1 )) ”
-).
-
-Definition order_select_safety_wit_33_split_goal_1 :=
-forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : ((child + 1 ) < size)) (PreH15 : (fp64_lt (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
-  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
-  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) )
-  **  ((( &( "i" ) )) # Int  |-> (child + 1 ))
-  **  ((( &( "child" ) )) # Int  |-> (child + 1 ))
-  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "next" ) )) # Int  |-> next)
-  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
-  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
-  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
-  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
-  **  (CharArray.seg assigns_ptr 0 n assigns0 )
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "random_var_freq" ) )) # Float  |->_)
-  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
-|--
-  “ (((2 * (child + 1 ) ) + 1 ) <= INT_MAX) ”
-.
-
-Definition order_select_safety_wit_33_split_goal_2 :=
-forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : ((child + 1 ) < size)) (PreH15 : (fp64_lt (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
-  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
-  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) )
-  **  ((( &( "i" ) )) # Int  |-> (child + 1 ))
-  **  ((( &( "child" ) )) # Int  |-> (child + 1 ))
-  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "next" ) )) # Int  |-> next)
-  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
-  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
-  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
-  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
-  **  (CharArray.seg assigns_ptr 0 n assigns0 )
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "random_var_freq" ) )) # Float  |->_)
-  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
-  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
-|--
-  “ ((INT_MIN) <= ((2 * (child + 1 ) ) + 1 )) ”
 .
 
 Definition order_select_safety_wit_34 :=
@@ -4210,6 +6073,140 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
   **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
 |--
+  “ (((2 * (child + 1 ) ) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((2 * (child + 1 ) ) + 1 )) ”
+) \/
+(
+forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : ((child + 1 ) < size)) (PreH15 : (fp64_lt (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
+  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
+  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) )
+  **  ((( &( "i" ) )) # Int  |-> (child + 1 ))
+  **  ((( &( "child" ) )) # Int  |-> (child + 1 ))
+  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "next" ) )) # Int  |-> next)
+  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
+  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "random_var_freq" ) )) # Float  |->_)
+  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+|--
+  “ (((2 * (child + 1 ) ) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((2 * (child + 1 ) ) + 1 )) ”
+).
+
+Definition order_select_safety_wit_34_split_goal_1 :=
+forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : ((child + 1 ) < size)) (PreH15 : (fp64_lt (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
+  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
+  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) )
+  **  ((( &( "i" ) )) # Int  |-> (child + 1 ))
+  **  ((( &( "child" ) )) # Int  |-> (child + 1 ))
+  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "next" ) )) # Int  |-> next)
+  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
+  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "random_var_freq" ) )) # Float  |->_)
+  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+|--
+  “ (((2 * (child + 1 ) ) + 1 ) <= INT_MAX) ”
+.
+
+Definition order_select_safety_wit_34_split_goal_2 :=
+forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : ((child + 1 ) < size)) (PreH15 : (fp64_lt (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
+  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
+  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) )
+  **  ((( &( "i" ) )) # Int  |-> (child + 1 ))
+  **  ((( &( "child" ) )) # Int  |-> (child + 1 ))
+  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "next" ) )) # Int  |-> next)
+  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
+  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "random_var_freq" ) )) # Float  |->_)
+  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+|--
+  “ ((INT_MIN) <= ((2 * (child + 1 ) ) + 1 )) ”
+.
+
+Definition order_select_safety_wit_35 :=
+(
+forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : ((child + 1 ) < size)) (PreH15 : (fp64_lt (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
+  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
+  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) )
+  **  ((( &( "i" ) )) # Int  |-> (child + 1 ))
+  **  ((( &( "child" ) )) # Int  |-> (child + 1 ))
+  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "next" ) )) # Int  |-> next)
+  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
+  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "random_var_freq" ) )) # Float  |->_)
+  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth (child - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (((activity_ptr + ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) * sizeof(DOUBLE)))) # Double  |-> (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)))
+  **  (double_array_missing2 activity_ptr (Znth (child - 0 ) sift_heap_now 0) (Znth ((child + 1 ) - 0 ) sift_heap_now 0) n activity0 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+|--
   “ ((2 * (child + 1 ) ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (2 * (child + 1 ) )) ”
 ) \/
@@ -4247,7 +6244,7 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   &&  “ ((INT_MIN) <= (2 * (child + 1 ) )) ”
 ).
 
-Definition order_select_safety_wit_34_split_goal_1 :=
+Definition order_select_safety_wit_35_split_goal_1 :=
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : ((child + 1 ) < size)) (PreH15 : (fp64_lt (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
   (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
   **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) )
@@ -4280,7 +6277,7 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   “ ((2 * (child + 1 ) ) <= INT_MAX) ”
 .
 
-Definition order_select_safety_wit_34_split_goal_2 :=
+Definition order_select_safety_wit_35_split_goal_2 :=
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : ((child + 1 ) < size)) (PreH15 : (fp64_lt (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
   (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
   **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) )
@@ -4313,7 +6310,7 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   “ ((INT_MIN) <= (2 * (child + 1 ) )) ”
 .
 
-Definition order_select_safety_wit_35 :=
+Definition order_select_safety_wit_36 :=
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : ((child + 1 ) < size)) (PreH15 : (fp64_lt (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
   (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
   **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) )
@@ -4347,7 +6344,7 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition order_select_safety_wit_36 :=
+Definition order_select_safety_wit_37 :=
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : ((child + 1 ) < size)) (PreH15 : (fp64_lt (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) (double_Znth (((Znth ((child + 1 ) - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH16 : (vec_buf_ok cap heap )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH20 : ((child + 1 ) < size)) (PreH21 : (child < size)) (PreH22 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH23 : (((@Zlength fp64) (activity0)) = n)) (PreH24 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH25 : (1 <= sift_seed_shadow_now)) (PreH26 : (sift_seed_shadow_now <= 2147483646)) (PreH27 : (0 < n)) (PreH28 : (0 <= next)) (PreH29 : (next < n)) (PreH30 : (0 <= x)) (PreH31 : (x < n)) (PreH32 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH33 : (0 <= i)) (PreH34 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH35 : (1 <= child)) (PreH36 : (child = ((2 * i ) + 1 ))) (PreH37 : ((child + 1 ) < size)) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)) (PreH40 : (0 <= (Znth ((child + 1 ) - 0 ) sift_heap_now 0))) (PreH41 : ((Znth ((child + 1 ) - 0 ) sift_heap_now 0) < n)) (PreH42 : ((Znth (child - 0 ) sift_heap_now 0) <> (Znth ((child + 1 ) - 0 ) sift_heap_now 0))),
   (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
   **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth ((child + 1 ) - 0 ) sift_heap_now 0)) (sift_heap_now)) )
@@ -4381,132 +6378,6 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition order_select_safety_wit_37 :=
-(
-forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (vec_buf_ok cap heap )) (PreH15 : (cap <= INT_MAX)) (PreH16 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH17 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH18 : (child < size)) (PreH19 : ((child + 1 ) >= size)) (PreH20 : (child < size)) (PreH21 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH22 : (((@Zlength fp64) (activity0)) = n)) (PreH23 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH24 : (1 <= sift_seed_shadow_now)) (PreH25 : (sift_seed_shadow_now <= 2147483646)) (PreH26 : (0 < n)) (PreH27 : (0 <= next)) (PreH28 : (next < n)) (PreH29 : (0 <= x)) (PreH30 : (x < n)) (PreH31 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH32 : (0 <= i)) (PreH33 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH34 : (1 <= child)) (PreH35 : (child = ((2 * i ) + 1 ))) (PreH36 : (child < size)) (PreH37 : (size <= (child + 1 ))) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)),
-  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
-  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
-  **  ((( &( "i" ) )) # Int  |-> child)
-  **  ((( &( "child" ) )) # Int  |-> child)
-  **  (DoubleArray.seg activity_ptr 0 n activity0 )
-  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "next" ) )) # Int  |-> next)
-  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
-  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
-  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
-  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
-  **  (CharArray.seg assigns_ptr 0 n assigns0 )
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "random_var_freq" ) )) # Float  |->_)
-  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
-|--
-  “ (((2 * child ) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((2 * child ) + 1 )) ”
-) \/
-(
-forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (vec_buf_ok cap heap )) (PreH15 : (cap <= INT_MAX)) (PreH16 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH17 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH18 : (child < size)) (PreH19 : ((child + 1 ) >= size)) (PreH20 : (child < size)) (PreH21 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH22 : (((@Zlength fp64) (activity0)) = n)) (PreH23 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH24 : (1 <= sift_seed_shadow_now)) (PreH25 : (sift_seed_shadow_now <= 2147483646)) (PreH26 : (0 < n)) (PreH27 : (0 <= next)) (PreH28 : (next < n)) (PreH29 : (0 <= x)) (PreH30 : (x < n)) (PreH31 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH32 : (0 <= i)) (PreH33 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH34 : (1 <= child)) (PreH35 : (child = ((2 * i ) + 1 ))) (PreH36 : (child < size)) (PreH37 : (size <= (child + 1 ))) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)),
-  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
-  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
-  **  ((( &( "i" ) )) # Int  |-> child)
-  **  ((( &( "child" ) )) # Int  |-> child)
-  **  (DoubleArray.seg activity_ptr 0 n activity0 )
-  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "next" ) )) # Int  |-> next)
-  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
-  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
-  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
-  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
-  **  (CharArray.seg assigns_ptr 0 n assigns0 )
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "random_var_freq" ) )) # Float  |->_)
-  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
-|--
-  “ (((2 * child ) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((2 * child ) + 1 )) ”
-).
-
-Definition order_select_safety_wit_37_split_goal_1 :=
-forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (vec_buf_ok cap heap )) (PreH15 : (cap <= INT_MAX)) (PreH16 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH17 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH18 : (child < size)) (PreH19 : ((child + 1 ) >= size)) (PreH20 : (child < size)) (PreH21 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH22 : (((@Zlength fp64) (activity0)) = n)) (PreH23 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH24 : (1 <= sift_seed_shadow_now)) (PreH25 : (sift_seed_shadow_now <= 2147483646)) (PreH26 : (0 < n)) (PreH27 : (0 <= next)) (PreH28 : (next < n)) (PreH29 : (0 <= x)) (PreH30 : (x < n)) (PreH31 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH32 : (0 <= i)) (PreH33 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH34 : (1 <= child)) (PreH35 : (child = ((2 * i ) + 1 ))) (PreH36 : (child < size)) (PreH37 : (size <= (child + 1 ))) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)),
-  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
-  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
-  **  ((( &( "i" ) )) # Int  |-> child)
-  **  ((( &( "child" ) )) # Int  |-> child)
-  **  (DoubleArray.seg activity_ptr 0 n activity0 )
-  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "next" ) )) # Int  |-> next)
-  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
-  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
-  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
-  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
-  **  (CharArray.seg assigns_ptr 0 n assigns0 )
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "random_var_freq" ) )) # Float  |->_)
-  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
-|--
-  “ (((2 * child ) + 1 ) <= INT_MAX) ”
-.
-
-Definition order_select_safety_wit_37_split_goal_2 :=
-forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (vec_buf_ok cap heap )) (PreH15 : (cap <= INT_MAX)) (PreH16 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH17 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH18 : (child < size)) (PreH19 : ((child + 1 ) >= size)) (PreH20 : (child < size)) (PreH21 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH22 : (((@Zlength fp64) (activity0)) = n)) (PreH23 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH24 : (1 <= sift_seed_shadow_now)) (PreH25 : (sift_seed_shadow_now <= 2147483646)) (PreH26 : (0 < n)) (PreH27 : (0 <= next)) (PreH28 : (next < n)) (PreH29 : (0 <= x)) (PreH30 : (x < n)) (PreH31 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH32 : (0 <= i)) (PreH33 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH34 : (1 <= child)) (PreH35 : (child = ((2 * i ) + 1 ))) (PreH36 : (child < size)) (PreH37 : (size <= (child + 1 ))) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)),
-  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
-  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
-  **  ((( &( "i" ) )) # Int  |-> child)
-  **  ((( &( "child" ) )) # Int  |-> child)
-  **  (DoubleArray.seg activity_ptr 0 n activity0 )
-  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "next" ) )) # Int  |-> next)
-  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
-  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
-  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
-  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
-  **  (CharArray.seg assigns_ptr 0 n assigns0 )
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "random_var_freq" ) )) # Float  |->_)
-  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
-|--
-  “ ((INT_MIN) <= ((2 * child ) + 1 )) ”
-.
-
 Definition order_select_safety_wit_38 :=
 (
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (vec_buf_ok cap heap )) (PreH15 : (cap <= INT_MAX)) (PreH16 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH17 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH18 : (child < size)) (PreH19 : ((child + 1 ) >= size)) (PreH20 : (child < size)) (PreH21 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH22 : (((@Zlength fp64) (activity0)) = n)) (PreH23 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH24 : (1 <= sift_seed_shadow_now)) (PreH25 : (sift_seed_shadow_now <= 2147483646)) (PreH26 : (0 < n)) (PreH27 : (0 <= next)) (PreH28 : (next < n)) (PreH29 : (0 <= x)) (PreH30 : (x < n)) (PreH31 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH32 : (0 <= i)) (PreH33 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH34 : (1 <= child)) (PreH35 : (child = ((2 * i ) + 1 ))) (PreH36 : (child < size)) (PreH37 : (size <= (child + 1 ))) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)),
@@ -4536,8 +6407,8 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
   **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
 |--
-  “ ((2 * child ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (2 * child )) ”
+  “ (((2 * child ) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((2 * child ) + 1 )) ”
 ) \/
 (
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (vec_buf_ok cap heap )) (PreH15 : (cap <= INT_MAX)) (PreH16 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH17 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH18 : (child < size)) (PreH19 : ((child + 1 ) >= size)) (PreH20 : (child < size)) (PreH21 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH22 : (((@Zlength fp64) (activity0)) = n)) (PreH23 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH24 : (1 <= sift_seed_shadow_now)) (PreH25 : (sift_seed_shadow_now <= 2147483646)) (PreH26 : (0 < n)) (PreH27 : (0 <= next)) (PreH28 : (next < n)) (PreH29 : (0 <= x)) (PreH30 : (x < n)) (PreH31 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH32 : (0 <= i)) (PreH33 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH34 : (1 <= child)) (PreH35 : (child = ((2 * i ) + 1 ))) (PreH36 : (child < size)) (PreH37 : (size <= (child + 1 ))) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)),
@@ -4567,8 +6438,8 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
   **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
 |--
-  “ ((2 * child ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (2 * child )) ”
+  “ (((2 * child ) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((2 * child ) + 1 )) ”
 ).
 
 Definition order_select_safety_wit_38_split_goal_1 :=
@@ -4599,7 +6470,7 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
   **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
 |--
-  “ ((2 * child ) <= INT_MAX) ”
+  “ (((2 * child ) + 1 ) <= INT_MAX) ”
 .
 
 Definition order_select_safety_wit_38_split_goal_2 :=
@@ -4630,10 +6501,136 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
   **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
 |--
-  “ ((INT_MIN) <= (2 * child )) ”
+  “ ((INT_MIN) <= ((2 * child ) + 1 )) ”
 .
 
 Definition order_select_safety_wit_39 :=
+(
+forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (vec_buf_ok cap heap )) (PreH15 : (cap <= INT_MAX)) (PreH16 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH17 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH18 : (child < size)) (PreH19 : ((child + 1 ) >= size)) (PreH20 : (child < size)) (PreH21 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH22 : (((@Zlength fp64) (activity0)) = n)) (PreH23 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH24 : (1 <= sift_seed_shadow_now)) (PreH25 : (sift_seed_shadow_now <= 2147483646)) (PreH26 : (0 < n)) (PreH27 : (0 <= next)) (PreH28 : (next < n)) (PreH29 : (0 <= x)) (PreH30 : (x < n)) (PreH31 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH32 : (0 <= i)) (PreH33 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH34 : (1 <= child)) (PreH35 : (child = ((2 * i ) + 1 ))) (PreH36 : (child < size)) (PreH37 : (size <= (child + 1 ))) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)),
+  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
+  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
+  **  ((( &( "i" ) )) # Int  |-> child)
+  **  ((( &( "child" ) )) # Int  |-> child)
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "next" ) )) # Int  |-> next)
+  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
+  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "random_var_freq" ) )) # Float  |->_)
+  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+|--
+  “ ((2 * child ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (2 * child )) ”
+) \/
+(
+forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (vec_buf_ok cap heap )) (PreH15 : (cap <= INT_MAX)) (PreH16 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH17 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH18 : (child < size)) (PreH19 : ((child + 1 ) >= size)) (PreH20 : (child < size)) (PreH21 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH22 : (((@Zlength fp64) (activity0)) = n)) (PreH23 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH24 : (1 <= sift_seed_shadow_now)) (PreH25 : (sift_seed_shadow_now <= 2147483646)) (PreH26 : (0 < n)) (PreH27 : (0 <= next)) (PreH28 : (next < n)) (PreH29 : (0 <= x)) (PreH30 : (x < n)) (PreH31 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH32 : (0 <= i)) (PreH33 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH34 : (1 <= child)) (PreH35 : (child = ((2 * i ) + 1 ))) (PreH36 : (child < size)) (PreH37 : (size <= (child + 1 ))) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)),
+  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
+  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
+  **  ((( &( "i" ) )) # Int  |-> child)
+  **  ((( &( "child" ) )) # Int  |-> child)
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "next" ) )) # Int  |-> next)
+  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
+  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "random_var_freq" ) )) # Float  |->_)
+  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+|--
+  “ ((2 * child ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (2 * child )) ”
+).
+
+Definition order_select_safety_wit_39_split_goal_1 :=
+forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (vec_buf_ok cap heap )) (PreH15 : (cap <= INT_MAX)) (PreH16 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH17 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH18 : (child < size)) (PreH19 : ((child + 1 ) >= size)) (PreH20 : (child < size)) (PreH21 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH22 : (((@Zlength fp64) (activity0)) = n)) (PreH23 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH24 : (1 <= sift_seed_shadow_now)) (PreH25 : (sift_seed_shadow_now <= 2147483646)) (PreH26 : (0 < n)) (PreH27 : (0 <= next)) (PreH28 : (next < n)) (PreH29 : (0 <= x)) (PreH30 : (x < n)) (PreH31 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH32 : (0 <= i)) (PreH33 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH34 : (1 <= child)) (PreH35 : (child = ((2 * i ) + 1 ))) (PreH36 : (child < size)) (PreH37 : (size <= (child + 1 ))) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)),
+  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
+  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
+  **  ((( &( "i" ) )) # Int  |-> child)
+  **  ((( &( "child" ) )) # Int  |-> child)
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "next" ) )) # Int  |-> next)
+  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
+  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "random_var_freq" ) )) # Float  |->_)
+  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+|--
+  “ ((2 * child ) <= INT_MAX) ”
+.
+
+Definition order_select_safety_wit_39_split_goal_2 :=
+forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (vec_buf_ok cap heap )) (PreH15 : (cap <= INT_MAX)) (PreH16 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH17 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH18 : (child < size)) (PreH19 : ((child + 1 ) >= size)) (PreH20 : (child < size)) (PreH21 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH22 : (((@Zlength fp64) (activity0)) = n)) (PreH23 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH24 : (1 <= sift_seed_shadow_now)) (PreH25 : (sift_seed_shadow_now <= 2147483646)) (PreH26 : (0 < n)) (PreH27 : (0 <= next)) (PreH28 : (next < n)) (PreH29 : (0 <= x)) (PreH30 : (x < n)) (PreH31 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH32 : (0 <= i)) (PreH33 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH34 : (1 <= child)) (PreH35 : (child = ((2 * i ) + 1 ))) (PreH36 : (child < size)) (PreH37 : (size <= (child + 1 ))) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)),
+  (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
+  **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
+  **  ((( &( "i" ) )) # Int  |-> child)
+  **  ((( &( "child" ) )) # Int  |-> child)
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (IntArray.undef_seg heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "order") heap ((@Zlength Z) (sift_heap_now)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "next" ) )) # Int  |-> next)
+  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
+  **  ((( &( "orderpos" ) )) # Ptr  |-> orderpos_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> sift_seed_value_now)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "random_var_freq" ) )) # Float  |->_)
+  **  ((( &( "act" ) )) # Double  |-> (double_Znth ((x - 0 )) (activity0)))
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+|--
+  “ ((INT_MIN) <= (2 * child )) ”
+.
+
+Definition order_select_safety_wit_40 :=
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (vec_buf_ok cap heap )) (PreH15 : (cap <= INT_MAX)) (PreH16 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH17 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH18 : (child < size)) (PreH19 : ((child + 1 ) >= size)) (PreH20 : (child < size)) (PreH21 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH22 : (((@Zlength fp64) (activity0)) = n)) (PreH23 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH24 : (1 <= sift_seed_shadow_now)) (PreH25 : (sift_seed_shadow_now <= 2147483646)) (PreH26 : (0 < n)) (PreH27 : (0 <= next)) (PreH28 : (next < n)) (PreH29 : (0 <= x)) (PreH30 : (x < n)) (PreH31 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH32 : (0 <= i)) (PreH33 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH34 : (1 <= child)) (PreH35 : (child = ((2 * i ) + 1 ))) (PreH36 : (child < size)) (PreH37 : (size <= (child + 1 ))) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)),
   (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
   **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
@@ -4665,7 +6662,7 @@ forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (acti
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition order_select_safety_wit_40 :=
+Definition order_select_safety_wit_41 :=
 forall (n: Z) (heap0: (@list Z)) (assigns0: (@list Z)) (trail0: (@list Z)) (activity0: (@list fp64)) (qhead: Z) (orderpos_ptr: Z) (assigns_ptr: Z) (activity_ptr: Z) (s: Z) (sift_heap_before: (@list Z)) (sift_heap_now: (@list Z)) (sift_orderpos_now: (@list Z)) (sift_seed_value_now: fp64) (sift_seed_shadow_now: Z) (i: Z) (x: Z) (next: Z) (size: Z) (child: Z) (heap: Z) (cap: Z)  (PreH1 : (0 <= (Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0))) (PreH2 : ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0) < n)) (PreH3 : ((-1) <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (size <= INT_MAX)) (PreH6 : (next <= INT_MAX)) (PreH7 : (x <= INT_MAX)) (PreH8 : ((-1) >= INT_MIN)) (PreH9 : (n >= INT_MIN)) (PreH10 : (size >= INT_MIN)) (PreH11 : (next >= INT_MIN)) (PreH12 : (x >= INT_MIN)) (PreH13 : (fp64_lt (double_Znth ((x - 0 )) (activity0)) (double_Znth (((Znth (child - 0 ) sift_heap_now 0) - 0 )) (activity0)) )) (PreH14 : (vec_buf_ok cap heap )) (PreH15 : (cap <= INT_MAX)) (PreH16 : (((@Zlength Z) (sift_heap_now)) <= cap)) (PreH17 : (0 <= ((@Zlength Z) (sift_heap_now)))) (PreH18 : (child < size)) (PreH19 : ((child + 1 ) >= size)) (PreH20 : (child < size)) (PreH21 : (order_select_sift_inv n next x i heap0 sift_heap_before sift_heap_now sift_orderpos_now assigns0 trail0 qhead )) (PreH22 : (((@Zlength fp64) (activity0)) = n)) (PreH23 : (fp64_eq sift_seed_value_now (Z_to_fp64 (sift_seed_shadow_now)))) (PreH24 : (1 <= sift_seed_shadow_now)) (PreH25 : (sift_seed_shadow_now <= 2147483646)) (PreH26 : (0 < n)) (PreH27 : (0 <= next)) (PreH28 : (next < n)) (PreH29 : (0 <= x)) (PreH30 : (x < n)) (PreH31 : (((@Zlength Z) (sift_heap_now)) = size)) (PreH32 : (0 <= i)) (PreH33 : (i < ((@Zlength Z) (sift_heap_now)))) (PreH34 : (1 <= child)) (PreH35 : (child = ((2 * i ) + 1 ))) (PreH36 : (child < size)) (PreH37 : (size <= (child + 1 ))) (PreH38 : (0 <= (Znth (child - 0 ) sift_heap_now 0))) (PreH39 : ((Znth (child - 0 ) sift_heap_now 0) < n)),
   (IntArray.full orderpos_ptr n ((@replace_Znth Z) ((Znth i ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) 0)) (i) (sift_orderpos_now)) )
   **  (IntArray.full heap ((@Zlength Z) (sift_heap_now)) ((@replace_Znth Z) (i) ((Znth (child - 0 ) sift_heap_now 0)) (sift_heap_now)) )
@@ -11718,6 +13715,21 @@ forall (n: Z) (activity_ptr: Z) (var_inc0: fp64) (s: Z) (activity_now: (@list fp
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
+Definition act_var_rescale_safety_wit_5 :=
+forall (n: Z) (activity_ptr: Z) (var_inc0: fp64) (s: Z) (activity_now: (@list fp64)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (((@Zlength fp64) (activity_now)) = n)) (PreH5 : (i < n)),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "activity" ) )) # Ptr  |-> activity_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc0)
+  **  (((activity_ptr + (i * sizeof(DOUBLE)))) # Double  |-> (fp64_mul ((double_Znth ((i - 0 )) (activity_now))) ((fp64_of_real ((1e-100)%R)))))
+  **  (DoubleArray.missing_i activity_ptr i 0 n activity_now )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition act_var_rescale_entail_wit_1 :=
 forall (n: Z) (activity_ptr: Z) (activity0: (@list fp64)) (var_inc0: fp64) (s: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (((@Zlength fp64) (activity0)) = n)),
   ((( &( "i" ) )) # Int  |-> 0)
@@ -12287,6 +14299,21 @@ forall (db: dbmap) (cla_inc0: fp32) (s: Z) (activity_now: fp32) (i: Z) (cs: Z) (
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition act_clause_rescale_safety_wit_3 :=
+forall (db: dbmap) (cla_inc0: fp32) (s: Z) (activity_now: fp32) (i: Z) (cs: Z) (retval: Z) (cap: Z) (retval_2: fp32)  (PreH1 : (learnt_db db )) (PreH2 : (0 < (Znth (i - 0 ) (db_words (db)) 0))) (PreH3 : (msat_fp32_nonnegative retval_2 )) (PreH4 : (msat_fp32_same retval_2 activity_now )) (PreH5 : (vec_buf_ok cap cs )) (PreH6 : (cap <= INT_MAX)) (PreH7 : (((@Zlength Z) ((db_words (db)))) <= cap)) (PreH8 : (0 <= ((@Zlength Z) ((db_words (db)))))) (PreH9 : (learnt_db db )) (PreH10 : (msat_fp32_nonnegative activity_now )) (PreH11 : (0 < (Znth (i - 0 ) (db_words (db)) 0))) (PreH12 : (((Znth (i - 0 ) (db_words (db)) 0) % ( 2 ) ) = 0)) (PreH13 : (i < retval)) (PreH14 : (retval = ((@Zlength Z) ((db_words (db)))))) (PreH15 : (0 <= i)) (PreH16 : (i <= ((@Zlength Z) ((db_words (db)))))) (PreH17 : (learnt_db db )) (PreH18 : (msat_fp32_nonnegative cla_inc0 )),
+  ((( &( "i" ) )) # Int  |-> i)
+  **  (clause_db_rep db )
+  **  (PtrArray.seg cs 0 ((@Zlength Z) ((db_words (db)))) (db_words (db)) )
+  **  (PtrArray.undef_seg cs ((@Zlength Z) ((db_words (db)))) cap )
+  **  (Vecp.header &((s)  # "solver_t" ->ₛ "learnts") cs ((@Zlength Z) ((db_words (db)))) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "cs" ) )) # Ptr  |-> cs)
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition act_clause_rescale_entail_wit_1 :=
@@ -13376,8 +15403,9 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   **  ((( &( "endvar" ) )) # Ptr  |-> (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))
   **  ((( &( "learnt" ) )) # Int  |-> cn_sel)
 |--
-  “ ((signed_last_nbits (((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) * (2^1) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits (((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) * (2^1) )) (32))) ”
+  “ ((Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1)) ”
+  &&  “ (0 <= (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) )) ”
   &&  “ (1 <= 31) ”
   &&  “ (0 <= 1) ”
 ) \/
@@ -13401,8 +15429,9 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   **  ((( &( "endvar" ) )) # Ptr  |-> (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))
   **  ((( &( "learnt" ) )) # Int  |-> cn_sel)
 |--
-  “ ((signed_last_nbits (((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) * (2^1) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits (((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) * (2^1) )) (32))) ”
+  “ ((Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1)) ”
+  &&  “ (0 <= (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) )) ”
   &&  “ (1 <= 31) ”
   &&  “ (0 <= 1) ”
 ).
@@ -13427,7 +15456,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   **  ((( &( "endvar" ) )) # Ptr  |-> (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))
   **  ((( &( "learnt" ) )) # Int  |-> cn_sel)
 |--
-  “ ((signed_last_nbits (((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) * (2^1) )) (32)) <= INT_MAX) ”
+  “ ((Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1) <= ((2^31) - 1 )) ”
 .
 
 Definition clause_new_safety_wit_7_split_goal_2 :=
@@ -13450,7 +15479,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   **  ((( &( "endvar" ) )) # Ptr  |-> (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))
   **  ((( &( "learnt" ) )) # Int  |-> cn_sel)
 |--
-  “ ((INT_MIN) <= (signed_last_nbits (((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) * (2^1) )) (32))) ”
+  “ ((-(2^31)) <= (Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1)) ”
 .
 
 Definition clause_new_safety_wit_7_split_goal_3 :=
@@ -13473,10 +15502,33 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   **  ((( &( "endvar" ) )) # Ptr  |-> (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))
   **  ((( &( "learnt" ) )) # Int  |-> cn_sel)
 |--
-  “ (1 <= 31) ”
+  “ (0 <= (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) )) ”
 .
 
 Definition clause_new_safety_wit_7_split_goal_4 :=
+forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (endvar: Z) (learnt: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (retval: Z)  (PreH1 : (0 < retval)) (PreH2 : ((retval % ( 2 ) ) = 0)) (PreH3 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )) (PreH4 : (clause_allocator_fresh cn_M retval )) (PreH5 : (retval <> 0)) (PreH6 : ((retval % ( 2 ) ) = 0)) (PreH7 : ((Z.land retval 1) = 0)) (PreH8 : (2 <= ((@Zlength Z) (cn_words)))) (PreH9 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH10 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH11 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH12 : (solver_shape cn_M )) (PreH13 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH14 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH15 : (msolver_seed_shadow cn_M )) (PreH16 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH17 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH18 : (cn_sel < 2)) (PreH19 : (cn_sel >= 0)) (PreH20 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) > 1)) (PreH21 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) = ((@Zlength Z) (cn_words)))) (PreH22 : (0 <= cn_sel)) (PreH23 : (cn_sel <= 1)) (PreH24 : (2 <= ((@Zlength Z) (cn_words)))) (PreH25 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH26 : (cn_n = (ms_size (cn_M)))) (PreH27 : (solver_shape cn_M )) (PreH28 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH29 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH30 : (msolver_seed_shadow cn_M )) (PreH31 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH32 : ((Vecp.slot (cn_wl) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) <> (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))))))) (PreH33 : (learnt = cn_sel)) (PreH34 : (0 <= cn_sel)) (PreH35 : (cn_sel <= 1)) (PreH36 : (endvar = (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))) (PreH37 : (2 <= ((@Zlength Z) (cn_words)))) (PreH38 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH39 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH40 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH41 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH42 : (solver_shape cn_M )) (PreH43 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH44 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH45 : (msolver_seed_shadow cn_M )),
+  ((( &( "c" ) )) # Ptr  |-> retval)
+  **  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |->_)
+  **  ((( &( "size" ) )) # Int  |-> (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ))
+  **  (activity_undef retval (solver_selected_is_learnt (cn_sel)) (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
+  **  (IntArray.undef_seg &((retval)  # "clause_t" ->ₛ "lits") 0 (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
+  **  (clause_db_rep (solver_selected_db (cn_sel) (cn_M)) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  (clause_new_transaction_rest_at_gen s cn_wl (lit_neg_c ((Znth (0 - 0 ) cn_words 0))) (lit_neg_c ((Znth (1 - 0 ) cn_words 0))) cn_M lvl cn_sel )
+  **  (Vecp.rep (solver_selected_vec (s) (cn_sel)) (db_words ((solver_selected_db (cn_sel) (cn_M)))) )
+  **  (Vecp.rep (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) watch_words0 )
+  **  (Vecp.rep (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) watch_words1 )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> cn_n)
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "endvar" ) )) # Ptr  |-> (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))
+  **  ((( &( "learnt" ) )) # Int  |-> cn_sel)
+|--
+  “ (1 <= 31) ”
+.
+
+Definition clause_new_safety_wit_7_split_goal_5 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (endvar: Z) (learnt: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (retval: Z)  (PreH1 : (0 < retval)) (PreH2 : ((retval % ( 2 ) ) = 0)) (PreH3 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )) (PreH4 : (clause_allocator_fresh cn_M retval )) (PreH5 : (retval <> 0)) (PreH6 : ((retval % ( 2 ) ) = 0)) (PreH7 : ((Z.land retval 1) = 0)) (PreH8 : (2 <= ((@Zlength Z) (cn_words)))) (PreH9 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH10 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH11 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH12 : (solver_shape cn_M )) (PreH13 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH14 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH15 : (msolver_seed_shadow cn_M )) (PreH16 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH17 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH18 : (cn_sel < 2)) (PreH19 : (cn_sel >= 0)) (PreH20 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) > 1)) (PreH21 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) = ((@Zlength Z) (cn_words)))) (PreH22 : (0 <= cn_sel)) (PreH23 : (cn_sel <= 1)) (PreH24 : (2 <= ((@Zlength Z) (cn_words)))) (PreH25 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH26 : (cn_n = (ms_size (cn_M)))) (PreH27 : (solver_shape cn_M )) (PreH28 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH29 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH30 : (msolver_seed_shadow cn_M )) (PreH31 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH32 : ((Vecp.slot (cn_wl) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) <> (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))))))) (PreH33 : (learnt = cn_sel)) (PreH34 : (0 <= cn_sel)) (PreH35 : (cn_sel <= 1)) (PreH36 : (endvar = (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))) (PreH37 : (2 <= ((@Zlength Z) (cn_words)))) (PreH38 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH39 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH40 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH41 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH42 : (solver_shape cn_M )) (PreH43 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH44 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH45 : (msolver_seed_shadow cn_M )),
   ((( &( "c" ) )) # Ptr  |-> retval)
   **  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |->_)
@@ -13526,7 +15578,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
 Definition clause_new_safety_wit_9 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (endvar: Z) (learnt: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (retval: Z)  (PreH1 : (0 < retval)) (PreH2 : ((retval % ( 2 ) ) = 0)) (PreH3 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )) (PreH4 : (clause_allocator_fresh cn_M retval )) (PreH5 : (retval <> 0)) (PreH6 : ((retval % ( 2 ) ) = 0)) (PreH7 : ((Z.land retval 1) = 0)) (PreH8 : (2 <= ((@Zlength Z) (cn_words)))) (PreH9 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH10 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH11 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH12 : (solver_shape cn_M )) (PreH13 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH14 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH15 : (msolver_seed_shadow cn_M )) (PreH16 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH17 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH18 : (cn_sel < 2)) (PreH19 : (cn_sel >= 0)) (PreH20 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) > 1)) (PreH21 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) = ((@Zlength Z) (cn_words)))) (PreH22 : (0 <= cn_sel)) (PreH23 : (cn_sel <= 1)) (PreH24 : (2 <= ((@Zlength Z) (cn_words)))) (PreH25 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH26 : (cn_n = (ms_size (cn_M)))) (PreH27 : (solver_shape cn_M )) (PreH28 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH29 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH30 : (msolver_seed_shadow cn_M )) (PreH31 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH32 : ((Vecp.slot (cn_wl) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) <> (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))))))) (PreH33 : (learnt = cn_sel)) (PreH34 : (0 <= cn_sel)) (PreH35 : (cn_sel <= 1)) (PreH36 : (endvar = (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))) (PreH37 : (2 <= ((@Zlength Z) (cn_words)))) (PreH38 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH39 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH40 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH41 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH42 : (solver_shape cn_M )) (PreH43 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH44 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH45 : (msolver_seed_shadow cn_M )),
   ((( &( "c" ) )) # Ptr  |-> retval)
-  **  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> (Z.lor (signed_last_nbits ((Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1)) (32)) cn_sel))
+  **  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> (Z.lor (Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1) cn_sel))
   **  ((( &( "size" ) )) # Int  |-> (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ))
   **  (activity_undef retval (solver_selected_is_learnt (cn_sel)) (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
   **  (IntArray.undef_seg &((retval)  # "clause_t" ->ₛ "lits") 0 (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
@@ -13550,7 +15602,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
 Definition clause_new_safety_wit_10 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (endvar: Z) (learnt: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (retval: Z)  (PreH1 : (0 < retval)) (PreH2 : ((retval % ( 2 ) ) = 0)) (PreH3 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )) (PreH4 : (clause_allocator_fresh cn_M retval )) (PreH5 : (retval <> 0)) (PreH6 : ((retval % ( 2 ) ) = 0)) (PreH7 : ((Z.land retval 1) = 0)) (PreH8 : (2 <= ((@Zlength Z) (cn_words)))) (PreH9 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH10 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH11 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH12 : (solver_shape cn_M )) (PreH13 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH14 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH15 : (msolver_seed_shadow cn_M )) (PreH16 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH17 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH18 : (cn_sel < 2)) (PreH19 : (cn_sel >= 0)) (PreH20 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) > 1)) (PreH21 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) = ((@Zlength Z) (cn_words)))) (PreH22 : (0 <= cn_sel)) (PreH23 : (cn_sel <= 1)) (PreH24 : (2 <= ((@Zlength Z) (cn_words)))) (PreH25 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH26 : (cn_n = (ms_size (cn_M)))) (PreH27 : (solver_shape cn_M )) (PreH28 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH29 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH30 : (msolver_seed_shadow cn_M )) (PreH31 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH32 : ((Vecp.slot (cn_wl) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) <> (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))))))) (PreH33 : (learnt = cn_sel)) (PreH34 : (0 <= cn_sel)) (PreH35 : (cn_sel <= 1)) (PreH36 : (endvar = (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))) (PreH37 : (2 <= ((@Zlength Z) (cn_words)))) (PreH38 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH39 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH40 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH41 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH42 : (solver_shape cn_M )) (PreH43 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH44 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH45 : (msolver_seed_shadow cn_M )),
   ((( &( "c" ) )) # Ptr  |-> retval)
-  **  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> (Z.lor (signed_last_nbits ((Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1)) (32)) cn_sel))
+  **  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> (Z.lor (Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1) cn_sel))
   **  ((( &( "size" ) )) # Int  |-> (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ))
   **  (activity_undef retval (solver_selected_is_learnt (cn_sel)) (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
   **  (IntArray.undef_seg &((retval)  # "clause_t" ->ₛ "lits") 0 (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
@@ -13574,7 +15626,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
 Definition clause_new_safety_wit_11 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (endvar: Z) (learnt: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (retval: Z)  (PreH1 : ((Z.land retval 1) <> 0)) (PreH2 : (0 < retval)) (PreH3 : ((retval % ( 2 ) ) = 0)) (PreH4 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )) (PreH5 : (clause_allocator_fresh cn_M retval )) (PreH6 : (retval <> 0)) (PreH7 : ((retval % ( 2 ) ) = 0)) (PreH8 : ((Z.land retval 1) = 0)) (PreH9 : (2 <= ((@Zlength Z) (cn_words)))) (PreH10 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH11 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH12 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH13 : (solver_shape cn_M )) (PreH14 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH15 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH16 : (msolver_seed_shadow cn_M )) (PreH17 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH18 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH19 : (cn_sel < 2)) (PreH20 : (cn_sel >= 0)) (PreH21 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) > 1)) (PreH22 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) = ((@Zlength Z) (cn_words)))) (PreH23 : (0 <= cn_sel)) (PreH24 : (cn_sel <= 1)) (PreH25 : (2 <= ((@Zlength Z) (cn_words)))) (PreH26 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH27 : (cn_n = (ms_size (cn_M)))) (PreH28 : (solver_shape cn_M )) (PreH29 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH30 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH31 : (msolver_seed_shadow cn_M )) (PreH32 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH33 : ((Vecp.slot (cn_wl) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) <> (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))))))) (PreH34 : (learnt = cn_sel)) (PreH35 : (0 <= cn_sel)) (PreH36 : (cn_sel <= 1)) (PreH37 : (endvar = (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))) (PreH38 : (2 <= ((@Zlength Z) (cn_words)))) (PreH39 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH40 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH41 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH42 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH43 : (solver_shape cn_M )) (PreH44 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH45 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH46 : (msolver_seed_shadow cn_M )),
   ((( &( "c" ) )) # Ptr  |-> retval)
-  **  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> (Z.lor (signed_last_nbits ((Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1)) (32)) cn_sel))
+  **  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> (Z.lor (Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1) cn_sel))
   **  ((( &( "size" ) )) # Int  |-> (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ))
   **  (activity_undef retval (solver_selected_is_learnt (cn_sel)) (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
   **  (IntArray.undef_seg &((retval)  # "clause_t" ->ₛ "lits") 0 (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
@@ -13597,7 +15649,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
 Definition clause_new_safety_wit_12 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (endvar: Z) (learnt: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (retval: Z)  (PreH1 : ((Z.land retval 1) = 0)) (PreH2 : (0 < retval)) (PreH3 : ((retval % ( 2 ) ) = 0)) (PreH4 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )) (PreH5 : (clause_allocator_fresh cn_M retval )) (PreH6 : (retval <> 0)) (PreH7 : ((retval % ( 2 ) ) = 0)) (PreH8 : ((Z.land retval 1) = 0)) (PreH9 : (2 <= ((@Zlength Z) (cn_words)))) (PreH10 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH11 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH12 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH13 : (solver_shape cn_M )) (PreH14 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH15 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH16 : (msolver_seed_shadow cn_M )) (PreH17 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH18 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH19 : (cn_sel < 2)) (PreH20 : (cn_sel >= 0)) (PreH21 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) > 1)) (PreH22 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) = ((@Zlength Z) (cn_words)))) (PreH23 : (0 <= cn_sel)) (PreH24 : (cn_sel <= 1)) (PreH25 : (2 <= ((@Zlength Z) (cn_words)))) (PreH26 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH27 : (cn_n = (ms_size (cn_M)))) (PreH28 : (solver_shape cn_M )) (PreH29 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH30 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH31 : (msolver_seed_shadow cn_M )) (PreH32 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH33 : ((Vecp.slot (cn_wl) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) <> (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))))))) (PreH34 : (learnt = cn_sel)) (PreH35 : (0 <= cn_sel)) (PreH36 : (cn_sel <= 1)) (PreH37 : (endvar = (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))) (PreH38 : (2 <= ((@Zlength Z) (cn_words)))) (PreH39 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH40 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH41 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH42 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH43 : (solver_shape cn_M )) (PreH44 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH45 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH46 : (msolver_seed_shadow cn_M )),
   ((( &( "c" ) )) # Ptr  |-> retval)
-  **  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> (Z.lor (signed_last_nbits ((Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1)) (32)) cn_sel))
+  **  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> (Z.lor (Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1) cn_sel))
   **  ((( &( "size" ) )) # Int  |-> (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ))
   **  (activity_undef retval (solver_selected_is_learnt (cn_sel)) (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
   **  (IntArray.undef_seg &((retval)  # "clause_t" ->ₛ "lits") 0 (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
@@ -13644,6 +15696,31 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
 .
 
 Definition clause_new_safety_wit_14 :=
+forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : (i < size)) (PreH2 : (0 <= cn_sel)) (PreH3 : (cn_sel <= 1)) (PreH4 : (0 <= i)) (PreH5 : (i <= size)) (PreH6 : (size = ((@Zlength Z) (cn_words)))) (PreH7 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH8 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH9 : (cn_n = (ms_size (cn_M)))) (PreH10 : (2 <= ((@Zlength Z) (cn_words)))) (PreH11 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH12 : (0 < c)) (PreH13 : ((c % ( 2 ) ) = 0)) (PreH14 : (clause_allocator_fresh cn_M c )) (PreH15 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
+  (IntArray.seg &((c)  # "clause_t" ->ₛ "lits") 0 (i + 1 ) ((@app Z) (((@sublist Z) (0) (i) (cn_words))) (((@cons Z) ((Znth (i - 0 ) cn_words 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg &((c)  # "clause_t" ->ₛ "lits") (i + 1 ) size )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "learnt" ) )) # Int  |-> cn_sel)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((&((c)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> ((size * 2 ) + cn_sel ))
+  **  (activity_undef c (solver_selected_is_learnt (cn_sel)) size )
+  **  (Vecp.rep (solver_selected_vec (s) (cn_sel)) (db_words ((solver_selected_db (cn_sel) (cn_M)))) )
+  **  (Vecp.rep (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) watch_words0 )
+  **  (Vecp.rep (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) watch_words1 )
+  **  (clause_db_rep (solver_selected_db (cn_sel) (cn_M)) )
+  **  (clause_new_transaction_rest_at_gen s cn_wl (lit_neg_c ((Znth (0 - 0 ) cn_words 0))) (lit_neg_c ((Znth (1 - 0 ) cn_words 0))) cn_M lvl cn_sel )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> cn_n)
+  **  ((( &( "endvar" ) )) # Ptr  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition clause_new_safety_wit_15 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : (0 <= cn_sel)) (PreH2 : (cn_sel <= 1)) (PreH3 : (i = size)) (PreH4 : (size = ((@Zlength Z) (cn_words)))) (PreH5 : (cn_n = (ms_size (cn_M)))) (PreH6 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH7 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH8 : (2 <= ((@Zlength Z) (cn_words)))) (PreH9 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH10 : ((2 * cn_n ) <= INT_MAX)) (PreH11 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH12 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH13 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH14 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH15 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH16 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH17 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH18 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH19 : (0 < c)) (PreH20 : ((c % ( 2 ) ) = 0)) (PreH21 : (clause_allocator_fresh cn_M c )) (PreH22 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "begin" ) )) # Ptr  |-> begin)
@@ -13665,7 +15742,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition clause_new_safety_wit_15 :=
+Definition clause_new_safety_wit_16 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : (0 <= cn_sel)) (PreH2 : (cn_sel <= 1)) (PreH3 : (i = size)) (PreH4 : (size = ((@Zlength Z) (cn_words)))) (PreH5 : (cn_n = (ms_size (cn_M)))) (PreH6 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH7 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH8 : (2 <= ((@Zlength Z) (cn_words)))) (PreH9 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH10 : ((2 * cn_n ) <= INT_MAX)) (PreH11 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH12 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH13 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH14 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH15 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH16 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH17 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH18 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH19 : (0 < c)) (PreH20 : ((c % ( 2 ) ) = 0)) (PreH21 : (clause_allocator_fresh cn_M c )) (PreH22 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13687,7 +15764,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition clause_new_safety_wit_16 :=
+Definition clause_new_safety_wit_17 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : ((Znth (0 - 0 ) cn_words 0) < 0)) (PreH2 : (0 <= cn_sel)) (PreH3 : (cn_sel <= 1)) (PreH4 : (i = size)) (PreH5 : (size = ((@Zlength Z) (cn_words)))) (PreH6 : (cn_n = (ms_size (cn_M)))) (PreH7 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH8 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH9 : (2 <= ((@Zlength Z) (cn_words)))) (PreH10 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH11 : ((2 * cn_n ) <= INT_MAX)) (PreH12 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH13 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH14 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH15 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH16 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH17 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH18 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH19 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH20 : (0 < c)) (PreH21 : ((c % ( 2 ) ) = 0)) (PreH22 : (clause_allocator_fresh cn_M c )) (PreH23 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13708,7 +15785,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   “ False ”
 .
 
-Definition clause_new_safety_wit_17 :=
+Definition clause_new_safety_wit_18 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH2 : (0 <= cn_sel)) (PreH3 : (cn_sel <= 1)) (PreH4 : (i = size)) (PreH5 : (size = ((@Zlength Z) (cn_words)))) (PreH6 : (cn_n = (ms_size (cn_M)))) (PreH7 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH8 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH9 : (2 <= ((@Zlength Z) (cn_words)))) (PreH10 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH11 : ((2 * cn_n ) <= INT_MAX)) (PreH12 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH13 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH14 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH15 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH16 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH17 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH18 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH19 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH20 : (0 < c)) (PreH21 : ((c % ( 2 ) ) = 0)) (PreH22 : (clause_allocator_fresh cn_M c )) (PreH23 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13728,28 +15805,6 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
 |--
   “ ((cn_n * 2 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (cn_n * 2 )) ”
-.
-
-Definition clause_new_safety_wit_18 :=
-forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH2 : (0 <= cn_sel)) (PreH3 : (cn_sel <= 1)) (PreH4 : (i = size)) (PreH5 : (size = ((@Zlength Z) (cn_words)))) (PreH6 : (cn_n = (ms_size (cn_M)))) (PreH7 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH8 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH9 : (2 <= ((@Zlength Z) (cn_words)))) (PreH10 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH11 : ((2 * cn_n ) <= INT_MAX)) (PreH12 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH13 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH14 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH15 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH16 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH17 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH18 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH19 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH20 : (0 < c)) (PreH21 : ((c % ( 2 ) ) = 0)) (PreH22 : (clause_allocator_fresh cn_M c )) (PreH23 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
-  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "begin" ) )) # Ptr  |-> begin)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((( &( "learnt" ) )) # Int  |-> cn_sel)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  (MiniSatClause.rep c (solver_selected_is_learnt (cn_sel)) cn_words )
-  **  (Vecp.rep (solver_selected_vec (s) (cn_sel)) (db_words ((solver_selected_db (cn_sel) (cn_M)))) )
-  **  (Vecp.rep (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) watch_words0 )
-  **  (Vecp.rep (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) watch_words1 )
-  **  (clause_db_rep (solver_selected_db (cn_sel) (cn_M)) )
-  **  (clause_new_transaction_rest_at_gen s cn_wl (lit_neg_c ((Znth (0 - 0 ) cn_words 0))) (lit_neg_c ((Znth (1 - 0 ) cn_words 0))) cn_M lvl cn_sel )
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> cn_n)
-  **  ((( &( "endvar" ) )) # Ptr  |->_)
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition clause_new_safety_wit_19 :=
@@ -13770,11 +15825,33 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> cn_n)
   **  ((( &( "endvar" ) )) # Ptr  |->_)
 |--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition clause_new_safety_wit_20 :=
+forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH2 : (0 <= cn_sel)) (PreH3 : (cn_sel <= 1)) (PreH4 : (i = size)) (PreH5 : (size = ((@Zlength Z) (cn_words)))) (PreH6 : (cn_n = (ms_size (cn_M)))) (PreH7 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH8 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH9 : (2 <= ((@Zlength Z) (cn_words)))) (PreH10 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH11 : ((2 * cn_n ) <= INT_MAX)) (PreH12 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH13 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH14 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH15 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH16 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH17 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH18 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH19 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH20 : (0 < c)) (PreH21 : ((c % ( 2 ) ) = 0)) (PreH22 : (clause_allocator_fresh cn_M c )) (PreH23 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
+  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "learnt" ) )) # Int  |-> cn_sel)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  (MiniSatClause.rep c (solver_selected_is_learnt (cn_sel)) cn_words )
+  **  (Vecp.rep (solver_selected_vec (s) (cn_sel)) (db_words ((solver_selected_db (cn_sel) (cn_M)))) )
+  **  (Vecp.rep (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) watch_words0 )
+  **  (Vecp.rep (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) watch_words1 )
+  **  (clause_db_rep (solver_selected_db (cn_sel) (cn_M)) )
+  **  (clause_new_transaction_rest_at_gen s cn_wl (lit_neg_c ((Znth (0 - 0 ) cn_words 0))) (lit_neg_c ((Znth (1 - 0 ) cn_words 0))) cn_M lvl cn_sel )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> cn_n)
+  **  ((( &( "endvar" ) )) # Ptr  |->_)
+|--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition clause_new_safety_wit_20 :=
+Definition clause_new_safety_wit_21 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : ((Znth (0 - 0 ) cn_words 0) >= (cn_n * 2 ))) (PreH2 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH3 : (0 <= cn_sel)) (PreH4 : (cn_sel <= 1)) (PreH5 : (i = size)) (PreH6 : (size = ((@Zlength Z) (cn_words)))) (PreH7 : (cn_n = (ms_size (cn_M)))) (PreH8 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH9 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH10 : (2 <= ((@Zlength Z) (cn_words)))) (PreH11 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH12 : ((2 * cn_n ) <= INT_MAX)) (PreH13 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH14 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH15 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH16 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH17 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH18 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH19 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH20 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH21 : (0 < c)) (PreH22 : ((c % ( 2 ) ) = 0)) (PreH23 : (clause_allocator_fresh cn_M c )) (PreH24 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13795,7 +15872,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   “ False ”
 .
 
-Definition clause_new_safety_wit_21 :=
+Definition clause_new_safety_wit_22 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH2 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH3 : (0 <= cn_sel)) (PreH4 : (cn_sel <= 1)) (PreH5 : (i = size)) (PreH6 : (size = ((@Zlength Z) (cn_words)))) (PreH7 : (cn_n = (ms_size (cn_M)))) (PreH8 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH9 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH10 : (2 <= ((@Zlength Z) (cn_words)))) (PreH11 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH12 : ((2 * cn_n ) <= INT_MAX)) (PreH13 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH14 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH15 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH16 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH17 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH18 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH19 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH20 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH21 : (0 < c)) (PreH22 : ((c % ( 2 ) ) = 0)) (PreH23 : (clause_allocator_fresh cn_M c )) (PreH24 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13817,7 +15894,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition clause_new_safety_wit_22 :=
+Definition clause_new_safety_wit_23 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH2 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH3 : (0 <= cn_sel)) (PreH4 : (cn_sel <= 1)) (PreH5 : (i = size)) (PreH6 : (size = ((@Zlength Z) (cn_words)))) (PreH7 : (cn_n = (ms_size (cn_M)))) (PreH8 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH9 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH10 : (2 <= ((@Zlength Z) (cn_words)))) (PreH11 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH12 : ((2 * cn_n ) <= INT_MAX)) (PreH13 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH14 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH15 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH16 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH17 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH18 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH19 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH20 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH21 : (0 < c)) (PreH22 : ((c % ( 2 ) ) = 0)) (PreH23 : (clause_allocator_fresh cn_M c )) (PreH24 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13839,7 +15916,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition clause_new_safety_wit_23 :=
+Definition clause_new_safety_wit_24 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : ((Znth (1 - 0 ) cn_words 0) < 0)) (PreH2 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH3 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH4 : (0 <= cn_sel)) (PreH5 : (cn_sel <= 1)) (PreH6 : (i = size)) (PreH7 : (size = ((@Zlength Z) (cn_words)))) (PreH8 : (cn_n = (ms_size (cn_M)))) (PreH9 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH10 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH11 : (2 <= ((@Zlength Z) (cn_words)))) (PreH12 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH13 : ((2 * cn_n ) <= INT_MAX)) (PreH14 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH15 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH16 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH17 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH18 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH19 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH20 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH21 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH22 : (0 < c)) (PreH23 : ((c % ( 2 ) ) = 0)) (PreH24 : (clause_allocator_fresh cn_M c )) (PreH25 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13860,7 +15937,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   “ False ”
 .
 
-Definition clause_new_safety_wit_24 :=
+Definition clause_new_safety_wit_25 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH2 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH3 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH4 : (0 <= cn_sel)) (PreH5 : (cn_sel <= 1)) (PreH6 : (i = size)) (PreH7 : (size = ((@Zlength Z) (cn_words)))) (PreH8 : (cn_n = (ms_size (cn_M)))) (PreH9 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH10 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH11 : (2 <= ((@Zlength Z) (cn_words)))) (PreH12 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH13 : ((2 * cn_n ) <= INT_MAX)) (PreH14 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH15 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH16 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH17 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH18 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH19 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH20 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH21 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH22 : (0 < c)) (PreH23 : ((c % ( 2 ) ) = 0)) (PreH24 : (clause_allocator_fresh cn_M c )) (PreH25 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13882,7 +15959,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= (cn_n * 2 )) ”
 .
 
-Definition clause_new_safety_wit_25 :=
+Definition clause_new_safety_wit_26 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH2 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH3 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH4 : (0 <= cn_sel)) (PreH5 : (cn_sel <= 1)) (PreH6 : (i = size)) (PreH7 : (size = ((@Zlength Z) (cn_words)))) (PreH8 : (cn_n = (ms_size (cn_M)))) (PreH9 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH10 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH11 : (2 <= ((@Zlength Z) (cn_words)))) (PreH12 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH13 : ((2 * cn_n ) <= INT_MAX)) (PreH14 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH15 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH16 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH17 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH18 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH19 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH20 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH21 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH22 : (0 < c)) (PreH23 : ((c % ( 2 ) ) = 0)) (PreH24 : (clause_allocator_fresh cn_M c )) (PreH25 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13904,7 +15981,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition clause_new_safety_wit_26 :=
+Definition clause_new_safety_wit_27 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH2 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH3 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH4 : (0 <= cn_sel)) (PreH5 : (cn_sel <= 1)) (PreH6 : (i = size)) (PreH7 : (size = ((@Zlength Z) (cn_words)))) (PreH8 : (cn_n = (ms_size (cn_M)))) (PreH9 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH10 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH11 : (2 <= ((@Zlength Z) (cn_words)))) (PreH12 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH13 : ((2 * cn_n ) <= INT_MAX)) (PreH14 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH15 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH16 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH17 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH18 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH19 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH20 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH21 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH22 : (0 < c)) (PreH23 : ((c % ( 2 ) ) = 0)) (PreH24 : (clause_allocator_fresh cn_M c )) (PreH25 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13926,7 +16003,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition clause_new_safety_wit_27 :=
+Definition clause_new_safety_wit_28 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : ((Znth (1 - 0 ) cn_words 0) >= (cn_n * 2 ))) (PreH2 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH3 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH4 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH5 : (0 <= cn_sel)) (PreH6 : (cn_sel <= 1)) (PreH7 : (i = size)) (PreH8 : (size = ((@Zlength Z) (cn_words)))) (PreH9 : (cn_n = (ms_size (cn_M)))) (PreH10 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH11 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH12 : (2 <= ((@Zlength Z) (cn_words)))) (PreH13 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH14 : ((2 * cn_n ) <= INT_MAX)) (PreH15 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH16 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH17 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH18 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH19 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH20 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH21 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH22 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH23 : (0 < c)) (PreH24 : ((c % ( 2 ) ) = 0)) (PreH25 : (clause_allocator_fresh cn_M c )) (PreH26 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13947,7 +16024,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   “ False ”
 .
 
-Definition clause_new_safety_wit_28 :=
+Definition clause_new_safety_wit_29 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z)  (PreH1 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH2 : (0 <= retval)) (PreH3 : (retval < (2 * cn_n ))) (PreH4 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH5 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH6 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH7 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH8 : (0 <= cn_sel)) (PreH9 : (cn_sel <= 1)) (PreH10 : (i = size)) (PreH11 : (size = ((@Zlength Z) (cn_words)))) (PreH12 : (cn_n = (ms_size (cn_M)))) (PreH13 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH14 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH15 : (2 <= ((@Zlength Z) (cn_words)))) (PreH16 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH17 : ((2 * cn_n ) <= INT_MAX)) (PreH18 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH19 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH20 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH21 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH22 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH23 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH24 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH25 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH26 : (0 < c)) (PreH27 : ((c % ( 2 ) ) = 0)) (PreH28 : (clause_allocator_fresh cn_M c )) (PreH29 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13969,7 +16046,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= (cn_n * 2 )) ”
 .
 
-Definition clause_new_safety_wit_29 :=
+Definition clause_new_safety_wit_30 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z)  (PreH1 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH2 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH3 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH4 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH5 : (0 <= cn_sel)) (PreH6 : (cn_sel <= 1)) (PreH7 : (i = size)) (PreH8 : (size = ((@Zlength Z) (cn_words)))) (PreH9 : (cn_n = (ms_size (cn_M)))) (PreH10 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH11 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH12 : (2 <= ((@Zlength Z) (cn_words)))) (PreH13 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH14 : ((2 * cn_n ) <= INT_MAX)) (PreH15 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH16 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH17 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH18 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH19 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH20 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH21 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH22 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH23 : (0 < c)) (PreH24 : ((c % ( 2 ) ) = 0)) (PreH25 : (clause_allocator_fresh cn_M c )) (PreH26 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13991,7 +16068,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition clause_new_safety_wit_30 :=
+Definition clause_new_safety_wit_31 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z)  (PreH1 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH2 : (0 <= retval)) (PreH3 : (retval < (2 * cn_n ))) (PreH4 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH5 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH6 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH7 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH8 : (0 <= cn_sel)) (PreH9 : (cn_sel <= 1)) (PreH10 : (i = size)) (PreH11 : (size = ((@Zlength Z) (cn_words)))) (PreH12 : (cn_n = (ms_size (cn_M)))) (PreH13 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH14 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH15 : (2 <= ((@Zlength Z) (cn_words)))) (PreH16 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH17 : ((2 * cn_n ) <= INT_MAX)) (PreH18 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH19 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH20 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH21 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH22 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH23 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH24 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH25 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH26 : (0 < c)) (PreH27 : ((c % ( 2 ) ) = 0)) (PreH28 : (clause_allocator_fresh cn_M c )) (PreH29 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -14013,7 +16090,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition clause_new_safety_wit_31 :=
+Definition clause_new_safety_wit_32 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z)  (PreH1 : (retval >= (cn_n * 2 ))) (PreH2 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH3 : (0 <= retval)) (PreH4 : (retval < (2 * cn_n ))) (PreH5 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH6 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH7 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH8 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH9 : (0 <= cn_sel)) (PreH10 : (cn_sel <= 1)) (PreH11 : (i = size)) (PreH12 : (size = ((@Zlength Z) (cn_words)))) (PreH13 : (cn_n = (ms_size (cn_M)))) (PreH14 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH15 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH16 : (2 <= ((@Zlength Z) (cn_words)))) (PreH17 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH18 : ((2 * cn_n ) <= INT_MAX)) (PreH19 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH20 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH21 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH22 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH23 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH24 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH25 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH26 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH27 : (0 < c)) (PreH28 : ((c % ( 2 ) ) = 0)) (PreH29 : (clause_allocator_fresh cn_M c )) (PreH30 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -14034,7 +16111,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   “ False ”
 .
 
-Definition clause_new_safety_wit_32 :=
+Definition clause_new_safety_wit_33 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH2 : (0 <= retval_2)) (PreH3 : (retval_2 < (2 * cn_n ))) (PreH4 : (retval < (cn_n * 2 ))) (PreH5 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH6 : (0 <= retval)) (PreH7 : (retval < (2 * cn_n ))) (PreH8 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH9 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH10 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH11 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH12 : (0 <= cn_sel)) (PreH13 : (cn_sel <= 1)) (PreH14 : (i = size)) (PreH15 : (size = ((@Zlength Z) (cn_words)))) (PreH16 : (cn_n = (ms_size (cn_M)))) (PreH17 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH18 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH19 : (2 <= ((@Zlength Z) (cn_words)))) (PreH20 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH21 : ((2 * cn_n ) <= INT_MAX)) (PreH22 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH23 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH24 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH25 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH26 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH27 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH28 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH29 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH30 : (0 < c)) (PreH31 : ((c % ( 2 ) ) = 0)) (PreH32 : (clause_allocator_fresh cn_M c )) (PreH33 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -14056,7 +16133,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= (cn_n * 2 )) ”
 .
 
-Definition clause_new_safety_wit_33 :=
+Definition clause_new_safety_wit_34 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z)  (PreH1 : (retval < (cn_n * 2 ))) (PreH2 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH3 : (0 <= retval)) (PreH4 : (retval < (2 * cn_n ))) (PreH5 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH6 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH7 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH8 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH9 : (0 <= cn_sel)) (PreH10 : (cn_sel <= 1)) (PreH11 : (i = size)) (PreH12 : (size = ((@Zlength Z) (cn_words)))) (PreH13 : (cn_n = (ms_size (cn_M)))) (PreH14 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH15 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH16 : (2 <= ((@Zlength Z) (cn_words)))) (PreH17 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH18 : ((2 * cn_n ) <= INT_MAX)) (PreH19 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH20 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH21 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH22 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH23 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH24 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH25 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH26 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH27 : (0 < c)) (PreH28 : ((c % ( 2 ) ) = 0)) (PreH29 : (clause_allocator_fresh cn_M c )) (PreH30 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -14078,7 +16155,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition clause_new_safety_wit_34 :=
+Definition clause_new_safety_wit_35 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH2 : (0 <= retval_2)) (PreH3 : (retval_2 < (2 * cn_n ))) (PreH4 : (retval < (cn_n * 2 ))) (PreH5 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH6 : (0 <= retval)) (PreH7 : (retval < (2 * cn_n ))) (PreH8 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH9 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH10 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH11 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH12 : (0 <= cn_sel)) (PreH13 : (cn_sel <= 1)) (PreH14 : (i = size)) (PreH15 : (size = ((@Zlength Z) (cn_words)))) (PreH16 : (cn_n = (ms_size (cn_M)))) (PreH17 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH18 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH19 : (2 <= ((@Zlength Z) (cn_words)))) (PreH20 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH21 : ((2 * cn_n ) <= INT_MAX)) (PreH22 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH23 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH24 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH25 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH26 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH27 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH28 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH29 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH30 : (0 < c)) (PreH31 : ((c % ( 2 ) ) = 0)) (PreH32 : (clause_allocator_fresh cn_M c )) (PreH33 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -14100,7 +16177,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition clause_new_safety_wit_35 :=
+Definition clause_new_safety_wit_36 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 >= (cn_n * 2 ))) (PreH2 : (retval_2 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH3 : (0 <= retval_2)) (PreH4 : (retval_2 < (2 * cn_n ))) (PreH5 : (retval < (cn_n * 2 ))) (PreH6 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH7 : (0 <= retval)) (PreH8 : (retval < (2 * cn_n ))) (PreH9 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH10 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH11 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH12 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH13 : (0 <= cn_sel)) (PreH14 : (cn_sel <= 1)) (PreH15 : (i = size)) (PreH16 : (size = ((@Zlength Z) (cn_words)))) (PreH17 : (cn_n = (ms_size (cn_M)))) (PreH18 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH19 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH20 : (2 <= ((@Zlength Z) (cn_words)))) (PreH21 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH22 : ((2 * cn_n ) <= INT_MAX)) (PreH23 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH24 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH25 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH26 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH27 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH28 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH29 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH30 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH31 : (0 < c)) (PreH32 : ((c % ( 2 ) ) = 0)) (PreH33 : (clause_allocator_fresh cn_M c )) (PreH34 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -14121,7 +16198,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   “ False ”
 .
 
-Definition clause_new_safety_wit_36 :=
+Definition clause_new_safety_wit_37 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 < (cn_n * 2 ))) (PreH2 : (retval_2 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH3 : (0 <= retval_2)) (PreH4 : (retval_2 < (2 * cn_n ))) (PreH5 : (retval < (cn_n * 2 ))) (PreH6 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH7 : (0 <= retval)) (PreH8 : (retval < (2 * cn_n ))) (PreH9 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH10 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH11 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH12 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH13 : (0 <= cn_sel)) (PreH14 : (cn_sel <= 1)) (PreH15 : (i = size)) (PreH16 : (size = ((@Zlength Z) (cn_words)))) (PreH17 : (cn_n = (ms_size (cn_M)))) (PreH18 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH19 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH20 : (2 <= ((@Zlength Z) (cn_words)))) (PreH21 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH22 : ((2 * cn_n ) <= INT_MAX)) (PreH23 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH24 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH25 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH26 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH27 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH28 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH29 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH30 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH31 : (0 < c)) (PreH32 : ((c % ( 2 ) ) = 0)) (PreH33 : (clause_allocator_fresh cn_M c )) (PreH34 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  (solver_wlists_handle s cn_wl )
@@ -14145,7 +16222,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition clause_new_safety_wit_37 :=
+Definition clause_new_safety_wit_38 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (retval_4 = (Vecp.slot (cn_wl) (retval_3)))) (PreH2 : (retval_3 = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH3 : (retval_2 < (cn_n * 2 ))) (PreH4 : (retval_2 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH5 : (0 <= retval_2)) (PreH6 : (retval_2 < (2 * cn_n ))) (PreH7 : (retval < (cn_n * 2 ))) (PreH8 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH9 : (0 <= retval)) (PreH10 : (retval < (2 * cn_n ))) (PreH11 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH12 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH13 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH14 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH15 : (0 <= cn_sel)) (PreH16 : (cn_sel <= 1)) (PreH17 : (i = size)) (PreH18 : (size = ((@Zlength Z) (cn_words)))) (PreH19 : (cn_n = (ms_size (cn_M)))) (PreH20 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH21 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH22 : (2 <= ((@Zlength Z) (cn_words)))) (PreH23 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH24 : ((2 * cn_n ) <= INT_MAX)) (PreH25 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH26 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH27 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH28 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH29 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH30 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH31 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH32 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH33 : (0 < c)) (PreH34 : ((c % ( 2 ) ) = 0)) (PreH35 : (clause_allocator_fresh cn_M c )) (PreH36 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (solver_wlists_handle s cn_wl )
   **  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
@@ -14169,7 +16246,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition clause_new_safety_wit_38 :=
+Definition clause_new_safety_wit_39 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (size <= 2)) (PreH2 : (retval_4 = (Vecp.slot (cn_wl) (retval_3)))) (PreH3 : (retval_3 = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH4 : (retval_2 < (cn_n * 2 ))) (PreH5 : (retval_2 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH6 : (0 <= retval_2)) (PreH7 : (retval_2 < (2 * cn_n ))) (PreH8 : (retval < (cn_n * 2 ))) (PreH9 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH10 : (0 <= retval)) (PreH11 : (retval < (2 * cn_n ))) (PreH12 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH13 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH14 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH15 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH16 : (0 <= cn_sel)) (PreH17 : (cn_sel <= 1)) (PreH18 : (i = size)) (PreH19 : (size = ((@Zlength Z) (cn_words)))) (PreH20 : (cn_n = (ms_size (cn_M)))) (PreH21 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH22 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH23 : (2 <= ((@Zlength Z) (cn_words)))) (PreH24 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH25 : ((2 * cn_n ) <= INT_MAX)) (PreH26 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH27 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH28 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH29 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH30 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH31 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH32 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH33 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH34 : (0 < c)) (PreH35 : ((c % ( 2 ) ) = 0)) (PreH36 : (clause_allocator_fresh cn_M c )) (PreH37 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (solver_wlists_handle s cn_wl )
   **  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
@@ -14193,7 +16270,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition clause_new_safety_wit_39 :=
+Definition clause_new_safety_wit_40 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (size > 2)) (PreH2 : (retval_4 = (Vecp.slot (cn_wl) (retval_3)))) (PreH3 : (retval_3 = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH4 : (retval_2 < (cn_n * 2 ))) (PreH5 : (retval_2 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH6 : (0 <= retval_2)) (PreH7 : (retval_2 < (2 * cn_n ))) (PreH8 : (retval < (cn_n * 2 ))) (PreH9 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH10 : (0 <= retval)) (PreH11 : (retval < (2 * cn_n ))) (PreH12 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH13 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH14 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH15 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH16 : (0 <= cn_sel)) (PreH17 : (cn_sel <= 1)) (PreH18 : (i = size)) (PreH19 : (size = ((@Zlength Z) (cn_words)))) (PreH20 : (cn_n = (ms_size (cn_M)))) (PreH21 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH22 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH23 : (2 <= ((@Zlength Z) (cn_words)))) (PreH24 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH25 : ((2 * cn_n ) <= INT_MAX)) (PreH26 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH27 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH28 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH29 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH30 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH31 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH32 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH33 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH34 : (0 < c)) (PreH35 : ((c % ( 2 ) ) = 0)) (PreH36 : (clause_allocator_fresh cn_M c )) (PreH37 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (Vecp.rep retval_4 ((@app Z) (((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z)))) (((@cons Z) (c) ((@nil Z))))) )
   **  (solver_wlists_handle s cn_wl )
@@ -14217,7 +16294,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition clause_new_safety_wit_40 :=
+Definition clause_new_safety_wit_41 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z)  (PreH1 : (retval_6 = (Vecp.slot (cn_wl) (retval_5)))) (PreH2 : (retval_5 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH3 : (size > 2)) (PreH4 : (retval_4 = (Vecp.slot (cn_wl) (retval_3)))) (PreH5 : (retval_3 = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH6 : (retval_2 < (cn_n * 2 ))) (PreH7 : (retval_2 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH8 : (0 <= retval_2)) (PreH9 : (retval_2 < (2 * cn_n ))) (PreH10 : (retval < (cn_n * 2 ))) (PreH11 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH12 : (0 <= retval)) (PreH13 : (retval < (2 * cn_n ))) (PreH14 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH15 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH16 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH17 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH18 : (0 <= cn_sel)) (PreH19 : (cn_sel <= 1)) (PreH20 : (i = size)) (PreH21 : (size = ((@Zlength Z) (cn_words)))) (PreH22 : (cn_n = (ms_size (cn_M)))) (PreH23 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH24 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH25 : (2 <= ((@Zlength Z) (cn_words)))) (PreH26 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH27 : ((2 * cn_n ) <= INT_MAX)) (PreH28 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH29 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH30 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH31 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH32 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH33 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH34 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH35 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH36 : (0 < c)) (PreH37 : ((c % ( 2 ) ) = 0)) (PreH38 : (clause_allocator_fresh cn_M c )) (PreH39 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (solver_wlists_handle s cn_wl )
   **  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
@@ -14241,7 +16318,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition clause_new_safety_wit_41 :=
+Definition clause_new_safety_wit_42 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z)  (PreH1 : (size <= 2)) (PreH2 : (retval_6 = (Vecp.slot (cn_wl) (retval_5)))) (PreH3 : (retval_5 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH4 : (size > 2)) (PreH5 : (retval_4 = (Vecp.slot (cn_wl) (retval_3)))) (PreH6 : (retval_3 = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH7 : (retval_2 < (cn_n * 2 ))) (PreH8 : (retval_2 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH9 : (0 <= retval_2)) (PreH10 : (retval_2 < (2 * cn_n ))) (PreH11 : (retval < (cn_n * 2 ))) (PreH12 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH13 : (0 <= retval)) (PreH14 : (retval < (2 * cn_n ))) (PreH15 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH16 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH17 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH18 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH19 : (0 <= cn_sel)) (PreH20 : (cn_sel <= 1)) (PreH21 : (i = size)) (PreH22 : (size = ((@Zlength Z) (cn_words)))) (PreH23 : (cn_n = (ms_size (cn_M)))) (PreH24 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH25 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH26 : (2 <= ((@Zlength Z) (cn_words)))) (PreH27 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH28 : ((2 * cn_n ) <= INT_MAX)) (PreH29 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH30 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH31 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH32 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH33 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH34 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH35 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH36 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH37 : (0 < c)) (PreH38 : ((c % ( 2 ) ) = 0)) (PreH39 : (clause_allocator_fresh cn_M c )) (PreH40 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (solver_wlists_handle s cn_wl )
   **  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
@@ -14264,7 +16341,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   “ False ”
 .
 
-Definition clause_new_safety_wit_42 :=
+Definition clause_new_safety_wit_43 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : (retval_5 = (tag_of_lit ((Znth (1 - 0 ) cn_words 0))))) (PreH2 : (size <= 2)) (PreH3 : (retval_4 = (Vecp.slot (cn_wl) (retval_3)))) (PreH4 : (retval_3 = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH5 : (retval_2 < (cn_n * 2 ))) (PreH6 : (retval_2 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH7 : (0 <= retval_2)) (PreH8 : (retval_2 < (2 * cn_n ))) (PreH9 : (retval < (cn_n * 2 ))) (PreH10 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH11 : (0 <= retval)) (PreH12 : (retval < (2 * cn_n ))) (PreH13 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH14 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH15 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH16 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH17 : (0 <= cn_sel)) (PreH18 : (cn_sel <= 1)) (PreH19 : (i = size)) (PreH20 : (size = ((@Zlength Z) (cn_words)))) (PreH21 : (cn_n = (ms_size (cn_M)))) (PreH22 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH23 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH24 : (2 <= ((@Zlength Z) (cn_words)))) (PreH25 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH26 : ((2 * cn_n ) <= INT_MAX)) (PreH27 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH28 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH29 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH30 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH31 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH32 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH33 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH34 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH35 : (0 < c)) (PreH36 : ((c % ( 2 ) ) = 0)) (PreH37 : (clause_allocator_fresh cn_M c )) (PreH38 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (Vecp.rep retval_4 ((@app Z) (((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z)))) (((@cons Z) (retval_5) ((@nil Z))))) )
   **  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
@@ -14288,7 +16365,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition clause_new_safety_wit_43 :=
+Definition clause_new_safety_wit_44 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z)  (PreH1 : (retval_7 = (Vecp.slot (cn_wl) (retval_6)))) (PreH2 : (retval_6 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH3 : (retval_5 = (tag_of_lit ((Znth (1 - 0 ) cn_words 0))))) (PreH4 : (size <= 2)) (PreH5 : (retval_4 = (Vecp.slot (cn_wl) (retval_3)))) (PreH6 : (retval_3 = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH7 : (retval_2 < (cn_n * 2 ))) (PreH8 : (retval_2 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH9 : (0 <= retval_2)) (PreH10 : (retval_2 < (2 * cn_n ))) (PreH11 : (retval < (cn_n * 2 ))) (PreH12 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH13 : (0 <= retval)) (PreH14 : (retval < (2 * cn_n ))) (PreH15 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH16 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH17 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH18 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH19 : (0 <= cn_sel)) (PreH20 : (cn_sel <= 1)) (PreH21 : (i = size)) (PreH22 : (size = ((@Zlength Z) (cn_words)))) (PreH23 : (cn_n = (ms_size (cn_M)))) (PreH24 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH25 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH26 : (2 <= ((@Zlength Z) (cn_words)))) (PreH27 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH28 : ((2 * cn_n ) <= INT_MAX)) (PreH29 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH30 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH31 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH32 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH33 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH34 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH35 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH36 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH37 : (0 < c)) (PreH38 : ((c % ( 2 ) ) = 0)) (PreH39 : (clause_allocator_fresh cn_M c )) (PreH40 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (solver_wlists_handle s cn_wl )
   **  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
@@ -14312,7 +16389,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition clause_new_safety_wit_44 :=
+Definition clause_new_safety_wit_45 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z)  (PreH1 : (size > 2)) (PreH2 : (retval_7 = (Vecp.slot (cn_wl) (retval_6)))) (PreH3 : (retval_6 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH4 : (retval_5 = (tag_of_lit ((Znth (1 - 0 ) cn_words 0))))) (PreH5 : (size <= 2)) (PreH6 : (retval_4 = (Vecp.slot (cn_wl) (retval_3)))) (PreH7 : (retval_3 = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH8 : (retval_2 < (cn_n * 2 ))) (PreH9 : (retval_2 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH10 : (0 <= retval_2)) (PreH11 : (retval_2 < (2 * cn_n ))) (PreH12 : (retval < (cn_n * 2 ))) (PreH13 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH14 : (0 <= retval)) (PreH15 : (retval < (2 * cn_n ))) (PreH16 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH17 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH18 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH19 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH20 : (0 <= cn_sel)) (PreH21 : (cn_sel <= 1)) (PreH22 : (i = size)) (PreH23 : (size = ((@Zlength Z) (cn_words)))) (PreH24 : (cn_n = (ms_size (cn_M)))) (PreH25 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH26 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH27 : (2 <= ((@Zlength Z) (cn_words)))) (PreH28 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH29 : ((2 * cn_n ) <= INT_MAX)) (PreH30 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH31 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH32 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH33 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH34 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH35 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH36 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH37 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH38 : (0 < c)) (PreH39 : ((c % ( 2 ) ) = 0)) (PreH40 : (clause_allocator_fresh cn_M c )) (PreH41 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (solver_wlists_handle s cn_wl )
   **  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
@@ -14335,7 +16412,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   “ False ”
 .
 
-Definition clause_new_safety_wit_45 :=
+Definition clause_new_safety_wit_46 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (i: Z) (size: Z) (c: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z)  (PreH1 : (size <= 2)) (PreH2 : (retval_7 = (Vecp.slot (cn_wl) (retval_6)))) (PreH3 : (retval_6 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH4 : (retval_5 = (tag_of_lit ((Znth (1 - 0 ) cn_words 0))))) (PreH5 : (size <= 2)) (PreH6 : (retval_4 = (Vecp.slot (cn_wl) (retval_3)))) (PreH7 : (retval_3 = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH8 : (retval_2 < (cn_n * 2 ))) (PreH9 : (retval_2 = (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH10 : (0 <= retval_2)) (PreH11 : (retval_2 < (2 * cn_n ))) (PreH12 : (retval < (cn_n * 2 ))) (PreH13 : (retval = (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH14 : (0 <= retval)) (PreH15 : (retval < (2 * cn_n ))) (PreH16 : ((Znth (1 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH17 : ((Znth (1 - 0 ) cn_words 0) >= 0)) (PreH18 : ((Znth (0 - 0 ) cn_words 0) < (cn_n * 2 ))) (PreH19 : ((Znth (0 - 0 ) cn_words 0) >= 0)) (PreH20 : (0 <= cn_sel)) (PreH21 : (cn_sel <= 1)) (PreH22 : (i = size)) (PreH23 : (size = ((@Zlength Z) (cn_words)))) (PreH24 : (cn_n = (ms_size (cn_M)))) (PreH25 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH26 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH27 : (2 <= ((@Zlength Z) (cn_words)))) (PreH28 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH29 : ((2 * cn_n ) <= INT_MAX)) (PreH30 : (0 <= ((@Znth Z) (0) (cn_words) (0)))) (PreH31 : (((@Znth Z) (0) (cn_words) (0)) < (2 * cn_n ))) (PreH32 : (0 <= ((@Znth Z) (1) (cn_words) (0)))) (PreH33 : (((@Znth Z) (1) (cn_words) (0)) < (2 * cn_n ))) (PreH34 : (0 <= (lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) (PreH35 : ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH36 : (0 <= (lit_neg_c ((Znth (1 - 0 ) cn_words 0))))) (PreH37 : ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))) < (2 * cn_n ))) (PreH38 : (0 < c)) (PreH39 : ((c % ( 2 ) ) = 0)) (PreH40 : (clause_allocator_fresh cn_M c )) (PreH41 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )),
   (solver_wlists_handle s cn_wl )
   **  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )
@@ -14362,7 +16439,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
 Definition clause_new_entail_wit_1 :=
 (
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (endvar: Z) (learnt: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (retval: Z)  (PreH1 : ((Z.land retval 1) = 0)) (PreH2 : (0 < retval)) (PreH3 : ((retval % ( 2 ) ) = 0)) (PreH4 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )) (PreH5 : (clause_allocator_fresh cn_M retval )) (PreH6 : (retval <> 0)) (PreH7 : ((retval % ( 2 ) ) = 0)) (PreH8 : ((Z.land retval 1) = 0)) (PreH9 : (2 <= ((@Zlength Z) (cn_words)))) (PreH10 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH11 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH12 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH13 : (solver_shape cn_M )) (PreH14 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH15 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH16 : (msolver_seed_shadow cn_M )) (PreH17 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH18 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH19 : (cn_sel < 2)) (PreH20 : (cn_sel >= 0)) (PreH21 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) > 1)) (PreH22 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) = ((@Zlength Z) (cn_words)))) (PreH23 : (0 <= cn_sel)) (PreH24 : (cn_sel <= 1)) (PreH25 : (2 <= ((@Zlength Z) (cn_words)))) (PreH26 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH27 : (cn_n = (ms_size (cn_M)))) (PreH28 : (solver_shape cn_M )) (PreH29 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH30 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH31 : (msolver_seed_shadow cn_M )) (PreH32 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH33 : ((Vecp.slot (cn_wl) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) <> (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))))))) (PreH34 : (learnt = cn_sel)) (PreH35 : (0 <= cn_sel)) (PreH36 : (cn_sel <= 1)) (PreH37 : (endvar = (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))) (PreH38 : (2 <= ((@Zlength Z) (cn_words)))) (PreH39 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH40 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH41 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH42 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH43 : (solver_shape cn_M )) (PreH44 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH45 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH46 : (msolver_seed_shadow cn_M )),
-  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> (Z.lor (signed_last_nbits ((Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1)) (32)) cn_sel))
+  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> (Z.lor (Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1) cn_sel))
   **  (activity_undef retval (solver_selected_is_learnt (cn_sel)) (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
   **  (IntArray.undef_seg &((retval)  # "clause_t" ->ₛ "lits") 0 (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
   **  (clause_db_rep (solver_selected_db (cn_sel) (cn_M)) )
@@ -14405,14 +16482,14 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
 forall (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (begin: Z) (endvar: Z) (learnt: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (retval: Z)  (PreH1 : ((Z.land retval 1) = 0)) (PreH2 : (0 < retval)) (PreH3 : ((retval % ( 2 ) ) = 0)) (PreH4 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )) (PreH5 : (clause_allocator_fresh cn_M retval )) (PreH6 : (retval <> 0)) (PreH7 : ((retval % ( 2 ) ) = 0)) (PreH8 : ((Z.land retval 1) = 0)) (PreH9 : (2 <= ((@Zlength Z) (cn_words)))) (PreH10 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH11 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH12 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH13 : (solver_shape cn_M )) (PreH14 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH15 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH16 : (msolver_seed_shadow cn_M )) (PreH17 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH18 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH19 : (cn_sel < 2)) (PreH20 : (cn_sel >= 0)) (PreH21 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) > 1)) (PreH22 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) = ((@Zlength Z) (cn_words)))) (PreH23 : (0 <= cn_sel)) (PreH24 : (cn_sel <= 1)) (PreH25 : (2 <= ((@Zlength Z) (cn_words)))) (PreH26 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH27 : (cn_n = (ms_size (cn_M)))) (PreH28 : (solver_shape cn_M )) (PreH29 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH30 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH31 : (msolver_seed_shadow cn_M )) (PreH32 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH33 : ((Vecp.slot (cn_wl) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) <> (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))))))) (PreH34 : (learnt = cn_sel)) (PreH35 : (0 <= cn_sel)) (PreH36 : (cn_sel <= 1)) (PreH37 : (endvar = (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))) (PreH38 : (2 <= ((@Zlength Z) (cn_words)))) (PreH39 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH40 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH41 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH42 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH43 : (solver_shape cn_M )) (PreH44 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH45 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH46 : (msolver_seed_shadow cn_M )),
   TT && emp 
 |--
-  “ ((Z.lor (signed_last_nbits ((Z.shiftl ((endvar - begin ) ÷ sizeof(INT) ) 1)) (32)) cn_sel) = ((((endvar - begin ) ÷ sizeof(INT) ) * 2 ) + cn_sel )) ”
+  “ ((Z.lor (Z.shiftl ((endvar - begin ) ÷ sizeof(INT) ) 1) cn_sel) = ((((endvar - begin ) ÷ sizeof(INT) ) * 2 ) + cn_sel )) ”
   &&  “ (((@sublist Z) (0) (0) (cn_words)) = (@nil Z)) ”
   &&  emp
 ).
 
 Definition clause_new_entail_wit_1_split_goal_1 :=
 forall (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (begin: Z) (endvar: Z) (learnt: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (retval: Z)  (PreH1 : ((Z.land retval 1) = 0)) (PreH2 : (0 < retval)) (PreH3 : ((retval % ( 2 ) ) = 0)) (PreH4 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )) (PreH5 : (clause_allocator_fresh cn_M retval )) (PreH6 : (retval <> 0)) (PreH7 : ((retval % ( 2 ) ) = 0)) (PreH8 : ((Z.land retval 1) = 0)) (PreH9 : (2 <= ((@Zlength Z) (cn_words)))) (PreH10 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH11 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH12 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH13 : (solver_shape cn_M )) (PreH14 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH15 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH16 : (msolver_seed_shadow cn_M )) (PreH17 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH18 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH19 : (cn_sel < 2)) (PreH20 : (cn_sel >= 0)) (PreH21 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) > 1)) (PreH22 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) = ((@Zlength Z) (cn_words)))) (PreH23 : (0 <= cn_sel)) (PreH24 : (cn_sel <= 1)) (PreH25 : (2 <= ((@Zlength Z) (cn_words)))) (PreH26 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH27 : (cn_n = (ms_size (cn_M)))) (PreH28 : (solver_shape cn_M )) (PreH29 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH30 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH31 : (msolver_seed_shadow cn_M )) (PreH32 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH33 : ((Vecp.slot (cn_wl) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) <> (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))))))) (PreH34 : (learnt = cn_sel)) (PreH35 : (0 <= cn_sel)) (PreH36 : (cn_sel <= 1)) (PreH37 : (endvar = (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))) (PreH38 : (2 <= ((@Zlength Z) (cn_words)))) (PreH39 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH40 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH41 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH42 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH43 : (solver_shape cn_M )) (PreH44 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH45 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH46 : (msolver_seed_shadow cn_M )),
-  ((Z.lor (signed_last_nbits ((Z.shiftl ((endvar - begin ) ÷ sizeof(INT) ) 1)) (32)) cn_sel) = ((((endvar - begin ) ÷ sizeof(INT) ) * 2 ) + cn_sel ))
+  ((Z.lor (Z.shiftl ((endvar - begin ) ÷ sizeof(INT) ) 1) cn_sel) = ((((endvar - begin ) ÷ sizeof(INT) ) * 2 ) + cn_sel ))
 .
 
 Definition clause_new_entail_wit_1_split_goal_2 :=
@@ -15489,7 +17566,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
 
 Definition clause_new_partial_solve_wit_9 :=
 forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@list literal)) (cn_M: msolver) (cn_words: (@list Z)) (cn_sel: Z) (cn_wl: Z) (cn_root: Z) (s: Z) (begin: Z) (endvar: Z) (learnt: Z) (watch_words0: (@list Z)) (watch_words1: (@list Z)) (retval: Z)  (PreH1 : ((Z.land retval 1) = 0)) (PreH2 : (0 < retval)) (PreH3 : ((retval % ( 2 ) ) = 0)) (PreH4 : (clause_new_stage_ready_root cn_n cn_F cn_A_arr cn_A_inst cn_M cn_M cn_words cn_sel cn_root )) (PreH5 : (clause_allocator_fresh cn_M retval )) (PreH6 : (retval <> 0)) (PreH7 : ((retval % ( 2 ) ) = 0)) (PreH8 : ((Z.land retval 1) = 0)) (PreH9 : (2 <= ((@Zlength Z) (cn_words)))) (PreH10 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH11 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH12 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH13 : (solver_shape cn_M )) (PreH14 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH15 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH16 : (msolver_seed_shadow cn_M )) (PreH17 : (watch_words0 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH18 : (watch_words1 = ((@Znth (@list Z)) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0)))) ((ms_wm (cn_M))) ((@nil Z))))) (PreH19 : (cn_sel < 2)) (PreH20 : (cn_sel >= 0)) (PreH21 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) > 1)) (PreH22 : ((((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) = ((@Zlength Z) (cn_words)))) (PreH23 : (0 <= cn_sel)) (PreH24 : (cn_sel <= 1)) (PreH25 : (2 <= ((@Zlength Z) (cn_words)))) (PreH26 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH27 : (cn_n = (ms_size (cn_M)))) (PreH28 : (solver_shape cn_M )) (PreH29 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH30 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH31 : (msolver_seed_shadow cn_M )) (PreH32 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH33 : ((Vecp.slot (cn_wl) ((lit_neg_c ((Znth (0 - 0 ) cn_words 0))))) <> (Vecp.slot (cn_wl) ((lit_neg_c ((Znth (1 - 0 ) cn_words 0))))))) (PreH34 : (learnt = cn_sel)) (PreH35 : (0 <= cn_sel)) (PreH36 : (cn_sel <= 1)) (PreH37 : (endvar = (begin + (((@Zlength Z) (cn_words)) * sizeof(INT))))) (PreH38 : (2 <= ((@Zlength Z) (cn_words)))) (PreH39 : (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX)) (PreH40 : ((@Forall Z) (lit_wf_c (cn_n)) cn_words )) (PreH41 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) )) (PreH42 : (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) )) (PreH43 : (solver_shape cn_M )) (PreH44 : (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M )) (PreH45 : ((ms_capacity_root_propagation_pending (cn_M)) = 0)) (PreH46 : (msolver_seed_shadow cn_M )),
-  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> (Z.lor (signed_last_nbits ((Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1)) (32)) cn_sel))
+  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> (Z.lor (Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1) cn_sel))
   **  (activity_undef retval (solver_selected_is_learnt (cn_sel)) (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
   **  (IntArray.undef_seg &((retval)  # "clause_t" ->ₛ "lits") 0 (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
   **  (clause_db_rep (solver_selected_db (cn_sel) (cn_M)) )
@@ -15547,7 +17624,7 @@ forall (lvl: Z) (cn_n: Z) (cn_F: cnf) (cn_A_arr: (@list literal)) (cn_A_inst: (@
   &&  “ (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M ) ”
   &&  “ ((ms_capacity_root_propagation_pending (cn_M)) = 0) ”
   &&  “ (msolver_seed_shadow cn_M ) ”
-  &&  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> (Z.lor (signed_last_nbits ((Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1)) (32)) cn_sel))
+  &&  ((&((retval)  # "clause_t" ->ₛ "size_learnt")) # Int  |-> (Z.lor (Z.shiftl (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) 1) cn_sel))
   **  (activity_undef retval (solver_selected_is_learnt (cn_sel)) (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
   **  (IntArray.undef_seg &((retval)  # "clause_t" ->ₛ "lits") 0 (((begin + (((@Zlength Z) (cn_words)) * sizeof(INT))) - begin ) ÷ sizeof(INT) ) )
   **  (clause_db_rep (solver_selected_db (cn_sel) (cn_M)) )
@@ -18593,6 +20670,134 @@ forall (n: Z) (cap: Z) (wl: Z) (reasons_ptr: Z) (wm: (@list (@list Z))) (is_lear
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition clause_remove_safety_wit_23 :=
+forall (n: Z) (cap: Z) (wl: Z) (reasons_ptr: Z) (wm: (@list (@list Z))) (is_learnt: bool) (clause_words: (@list Z)) (stats0: (@list Z)) (reasons0: (@list Z)) (s: Z) (c: Z) (lits: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (k: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (k_2: Z) (retval_9: Z)  (PreH1 : (retval_9 = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) % ( 2 ) ))) (PreH2 : ((@first_occurrence Z) c ((@Znth (@list Z)) (retval_6) (((@replace_Znth (@list Z)) (retval_3) (((@remove_nth Z) (k) (((@Znth (@list Z)) (retval_3) (wm) ((@nil Z)))))) (wm))) ((@nil Z))) k_2 )) (PreH3 : (retval_8 > 2)) (PreH4 : (retval_8 = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH5 : (retval_7 = (Vecp.slot (wl) (retval_6)))) (PreH6 : (retval_6 = (lit_neg_c (((@Znth Z) (1) (clause_words) (0)))))) (PreH7 : ((@first_occurrence Z) c ((@Znth (@list Z)) (retval_3) (wm) ((@nil Z))) k )) (PreH8 : (((@Zlength (@list Z)) (wm)) = (2 * n ))) (PreH9 : (retval_5 > 2)) (PreH10 : (retval_5 = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH11 : (retval_4 = (Vecp.slot (wl) (retval_3)))) (PreH12 : (retval_3 = (lit_neg_c (((@Znth Z) (0) (clause_words) (0)))))) (PreH13 : (((@Znth Z) (0) (clause_words) (0)) < (n * 2 ))) (PreH14 : (retval_2 < (n * 2 ))) (PreH15 : (retval_2 = (lit_neg_c (((@Znth Z) (1) (clause_words) (0)))))) (PreH16 : (retval < (n * 2 ))) (PreH17 : (retval = (lit_neg_c (((@Znth Z) (0) (clause_words) (0)))))) (PreH18 : (lits = (clause_lits_addr (c)))) (PreH19 : (0 <= n)) (PreH20 : (n <= cap)) (PreH21 : ((2 * n ) <= INT_MAX)) (PreH22 : (0 < c)) (PreH23 : ((c % ( 2 ) ) = 0)) (PreH24 : (((@Zlength Z) (reasons0)) = n)) (PreH25 : (clause_remove_ready n c clause_words wm stats0 )) (PreH26 : (clause_unlocked_words c reasons0 )) (PreH27 : (0 <= ((@Znth Z) (0) (clause_words) (0)))) (PreH28 : (((@Znth Z) (0) (clause_words) (0)) < (2 * n ))) (PreH29 : (0 <= ((@Znth Z) (1) (clause_words) (0)))) (PreH30 : (((@Znth Z) (1) (clause_words) (0)) < (2 * n ))) (PreH31 : (0 <= (lit_neg_c (((@Znth Z) (0) (clause_words) (0)))))) (PreH32 : ((lit_neg_c (((@Znth Z) (0) (clause_words) (0)))) < (2 * n ))) (PreH33 : (0 <= (lit_neg_c (((@Znth Z) (1) (clause_words) (0)))))) (PreH34 : ((lit_neg_c (((@Znth Z) (1) (clause_words) (0)))) < (2 * n ))) (PreH35 : (retval_9 <> 0)),
+  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))))
+  **  (VecpArray.full wl (2 * n ) ((@replace_Znth (@list Z)) (retval_6) (((@remove_nth Z) (k_2) (((@Znth (@list Z)) (retval_6) (((@replace_Znth (@list Z)) (retval_3) (((@remove_nth Z) (k) (((@Znth (@list Z)) (retval_3) (wm) ((@nil Z)))))) (wm))) ((@nil Z)))))) (((@replace_Znth (@list Z)) (retval_3) (((@remove_nth Z) (k) (((@Znth (@list Z)) (retval_3) (wm) ((@nil Z)))))) (wm)))) )
+  **  (solver_wlists_handle s wl )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "tot_literals")) # UInt64  |-> (stats_tot_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "max_literals")) # UInt64  |-> (stats_max_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "learnts_literals")) # UInt64  |-> (stats_learnts_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "learnts")) # UInt64  |-> (stats_learnts (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "clauses_literals")) # UInt64  |-> (stats_clauses_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "clauses")) # UInt64  |-> (stats_clauses (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "conflicts")) # UInt64  |-> (stats_conflicts (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "inspects")) # UInt64  |-> (stats_inspects (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "propagations")) # UInt64  |-> (stats_propagations (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "decisions")) # UInt64  |-> (stats_decisions (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "starts")) # UInt64  |-> (stats_starts (stats0)))
+  **  (solver_ptr_tail reasons_ptr n cap )
+  **  (PtrArray.seg reasons_ptr 0 n reasons0 )
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  (activity_state c is_learnt ((@Zlength Z) (clause_words)) )
+  **  (((lits + (0 * sizeof(INT)))) # Int  |-> ((@Znth Z) (0) (clause_words) (0)))
+  **  (((lits + (1 * sizeof(INT)))) # Int  |-> ((@Znth Z) (1) (clause_words) (0)))
+  **  (IntArray.seg lits 2 ((@Zlength Z) (clause_words)) ((@sublist Z) (2) (((@Zlength Z) (clause_words))) (clause_words)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition clause_remove_safety_wit_24 :=
+forall (n: Z) (cap: Z) (wl: Z) (reasons_ptr: Z) (wm: (@list (@list Z))) (is_learnt: bool) (clause_words: (@list Z)) (stats0: (@list Z)) (reasons0: (@list Z)) (s: Z) (c: Z) (lits: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (k: Z) (retval_7: Z) (retval_8: Z) (retval_9: Z) (retval_10: Z) (k_2: Z) (retval_11: Z)  (PreH1 : (retval_11 = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) % ( 2 ) ))) (PreH2 : ((@first_occurrence Z) retval_10 ((@Znth (@list Z)) (retval_7) (((@replace_Znth (@list Z)) (retval_3) (((@remove_nth Z) (k) (((@Znth (@list Z)) (retval_3) (wm) ((@nil Z)))))) (wm))) ((@nil Z))) k_2 )) (PreH3 : (retval_10 = (tag_of_lit (((@Znth Z) (0) (clause_words) (0)))))) (PreH4 : (retval_9 <= 2)) (PreH5 : (retval_9 = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH6 : (retval_8 = (Vecp.slot (wl) (retval_7)))) (PreH7 : (retval_7 = (lit_neg_c (((@Znth Z) (1) (clause_words) (0)))))) (PreH8 : ((@first_occurrence Z) retval_6 ((@Znth (@list Z)) (retval_3) (wm) ((@nil Z))) k )) (PreH9 : (((@Zlength (@list Z)) (wm)) = (2 * n ))) (PreH10 : (retval_6 = (tag_of_lit (((@Znth Z) (1) (clause_words) (0)))))) (PreH11 : (retval_5 <= 2)) (PreH12 : (retval_5 = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH13 : (retval_4 = (Vecp.slot (wl) (retval_3)))) (PreH14 : (retval_3 = (lit_neg_c (((@Znth Z) (0) (clause_words) (0)))))) (PreH15 : (((@Znth Z) (0) (clause_words) (0)) < (n * 2 ))) (PreH16 : (retval_2 < (n * 2 ))) (PreH17 : (retval_2 = (lit_neg_c (((@Znth Z) (1) (clause_words) (0)))))) (PreH18 : (retval < (n * 2 ))) (PreH19 : (retval = (lit_neg_c (((@Znth Z) (0) (clause_words) (0)))))) (PreH20 : (lits = (clause_lits_addr (c)))) (PreH21 : (0 <= n)) (PreH22 : (n <= cap)) (PreH23 : ((2 * n ) <= INT_MAX)) (PreH24 : (0 < c)) (PreH25 : ((c % ( 2 ) ) = 0)) (PreH26 : (((@Zlength Z) (reasons0)) = n)) (PreH27 : (clause_remove_ready n c clause_words wm stats0 )) (PreH28 : (clause_unlocked_words c reasons0 )) (PreH29 : (0 <= ((@Znth Z) (0) (clause_words) (0)))) (PreH30 : (((@Znth Z) (0) (clause_words) (0)) < (2 * n ))) (PreH31 : (0 <= ((@Znth Z) (1) (clause_words) (0)))) (PreH32 : (((@Znth Z) (1) (clause_words) (0)) < (2 * n ))) (PreH33 : (0 <= (lit_neg_c (((@Znth Z) (0) (clause_words) (0)))))) (PreH34 : ((lit_neg_c (((@Znth Z) (0) (clause_words) (0)))) < (2 * n ))) (PreH35 : (0 <= (lit_neg_c (((@Znth Z) (1) (clause_words) (0)))))) (PreH36 : ((lit_neg_c (((@Znth Z) (1) (clause_words) (0)))) < (2 * n ))) (PreH37 : (retval_11 <> 0)),
+  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))))
+  **  (VecpArray.full wl (2 * n ) ((@replace_Znth (@list Z)) (retval_7) (((@remove_nth Z) (k_2) (((@Znth (@list Z)) (retval_7) (((@replace_Znth (@list Z)) (retval_3) (((@remove_nth Z) (k) (((@Znth (@list Z)) (retval_3) (wm) ((@nil Z)))))) (wm))) ((@nil Z)))))) (((@replace_Znth (@list Z)) (retval_3) (((@remove_nth Z) (k) (((@Znth (@list Z)) (retval_3) (wm) ((@nil Z)))))) (wm)))) )
+  **  (solver_wlists_handle s wl )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "tot_literals")) # UInt64  |-> (stats_tot_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "max_literals")) # UInt64  |-> (stats_max_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "learnts_literals")) # UInt64  |-> (stats_learnts_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "learnts")) # UInt64  |-> (stats_learnts (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "clauses_literals")) # UInt64  |-> (stats_clauses_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "clauses")) # UInt64  |-> (stats_clauses (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "conflicts")) # UInt64  |-> (stats_conflicts (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "inspects")) # UInt64  |-> (stats_inspects (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "propagations")) # UInt64  |-> (stats_propagations (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "decisions")) # UInt64  |-> (stats_decisions (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "starts")) # UInt64  |-> (stats_starts (stats0)))
+  **  (solver_ptr_tail reasons_ptr n cap )
+  **  (PtrArray.seg reasons_ptr 0 n reasons0 )
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  (activity_state c is_learnt ((@Zlength Z) (clause_words)) )
+  **  (((lits + (0 * sizeof(INT)))) # Int  |-> ((@Znth Z) (0) (clause_words) (0)))
+  **  (((lits + (1 * sizeof(INT)))) # Int  |-> ((@Znth Z) (1) (clause_words) (0)))
+  **  (IntArray.seg lits 2 ((@Zlength Z) (clause_words)) ((@sublist Z) (2) (((@Zlength Z) (clause_words))) (clause_words)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition clause_remove_safety_wit_25 :=
+forall (n: Z) (cap: Z) (wl: Z) (reasons_ptr: Z) (wm: (@list (@list Z))) (is_learnt: bool) (clause_words: (@list Z)) (stats0: (@list Z)) (reasons0: (@list Z)) (s: Z) (c: Z) (lits: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (k: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (k_2: Z) (retval_9: Z)  (PreH1 : (retval_9 = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) % ( 2 ) ))) (PreH2 : ((@first_occurrence Z) c ((@Znth (@list Z)) (retval_6) (((@replace_Znth (@list Z)) (retval_3) (((@remove_nth Z) (k) (((@Znth (@list Z)) (retval_3) (wm) ((@nil Z)))))) (wm))) ((@nil Z))) k_2 )) (PreH3 : (retval_8 > 2)) (PreH4 : (retval_8 = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH5 : (retval_7 = (Vecp.slot (wl) (retval_6)))) (PreH6 : (retval_6 = (lit_neg_c (((@Znth Z) (1) (clause_words) (0)))))) (PreH7 : ((@first_occurrence Z) c ((@Znth (@list Z)) (retval_3) (wm) ((@nil Z))) k )) (PreH8 : (((@Zlength (@list Z)) (wm)) = (2 * n ))) (PreH9 : (retval_5 > 2)) (PreH10 : (retval_5 = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH11 : (retval_4 = (Vecp.slot (wl) (retval_3)))) (PreH12 : (retval_3 = (lit_neg_c (((@Znth Z) (0) (clause_words) (0)))))) (PreH13 : (((@Znth Z) (0) (clause_words) (0)) < (n * 2 ))) (PreH14 : (retval_2 < (n * 2 ))) (PreH15 : (retval_2 = (lit_neg_c (((@Znth Z) (1) (clause_words) (0)))))) (PreH16 : (retval < (n * 2 ))) (PreH17 : (retval = (lit_neg_c (((@Znth Z) (0) (clause_words) (0)))))) (PreH18 : (lits = (clause_lits_addr (c)))) (PreH19 : (0 <= n)) (PreH20 : (n <= cap)) (PreH21 : ((2 * n ) <= INT_MAX)) (PreH22 : (0 < c)) (PreH23 : ((c % ( 2 ) ) = 0)) (PreH24 : (((@Zlength Z) (reasons0)) = n)) (PreH25 : (clause_remove_ready n c clause_words wm stats0 )) (PreH26 : (clause_unlocked_words c reasons0 )) (PreH27 : (0 <= ((@Znth Z) (0) (clause_words) (0)))) (PreH28 : (((@Znth Z) (0) (clause_words) (0)) < (2 * n ))) (PreH29 : (0 <= ((@Znth Z) (1) (clause_words) (0)))) (PreH30 : (((@Znth Z) (1) (clause_words) (0)) < (2 * n ))) (PreH31 : (0 <= (lit_neg_c (((@Znth Z) (0) (clause_words) (0)))))) (PreH32 : ((lit_neg_c (((@Znth Z) (0) (clause_words) (0)))) < (2 * n ))) (PreH33 : (0 <= (lit_neg_c (((@Znth Z) (1) (clause_words) (0)))))) (PreH34 : ((lit_neg_c (((@Znth Z) (1) (clause_words) (0)))) < (2 * n ))) (PreH35 : (retval_9 = 0)),
+  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))))
+  **  (VecpArray.full wl (2 * n ) ((@replace_Znth (@list Z)) (retval_6) (((@remove_nth Z) (k_2) (((@Znth (@list Z)) (retval_6) (((@replace_Znth (@list Z)) (retval_3) (((@remove_nth Z) (k) (((@Znth (@list Z)) (retval_3) (wm) ((@nil Z)))))) (wm))) ((@nil Z)))))) (((@replace_Znth (@list Z)) (retval_3) (((@remove_nth Z) (k) (((@Znth (@list Z)) (retval_3) (wm) ((@nil Z)))))) (wm)))) )
+  **  (solver_wlists_handle s wl )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "tot_literals")) # UInt64  |-> (stats_tot_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "max_literals")) # UInt64  |-> (stats_max_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "learnts_literals")) # UInt64  |-> (stats_learnts_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "learnts")) # UInt64  |-> (stats_learnts (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "clauses_literals")) # UInt64  |-> (stats_clauses_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "clauses")) # UInt64  |-> (stats_clauses (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "conflicts")) # UInt64  |-> (stats_conflicts (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "inspects")) # UInt64  |-> (stats_inspects (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "propagations")) # UInt64  |-> (stats_propagations (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "decisions")) # UInt64  |-> (stats_decisions (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "starts")) # UInt64  |-> (stats_starts (stats0)))
+  **  (solver_ptr_tail reasons_ptr n cap )
+  **  (PtrArray.seg reasons_ptr 0 n reasons0 )
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  (activity_state c is_learnt ((@Zlength Z) (clause_words)) )
+  **  (((lits + (0 * sizeof(INT)))) # Int  |-> ((@Znth Z) (0) (clause_words) (0)))
+  **  (((lits + (1 * sizeof(INT)))) # Int  |-> ((@Znth Z) (1) (clause_words) (0)))
+  **  (IntArray.seg lits 2 ((@Zlength Z) (clause_words)) ((@sublist Z) (2) (((@Zlength Z) (clause_words))) (clause_words)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition clause_remove_safety_wit_26 :=
+forall (n: Z) (cap: Z) (wl: Z) (reasons_ptr: Z) (wm: (@list (@list Z))) (is_learnt: bool) (clause_words: (@list Z)) (stats0: (@list Z)) (reasons0: (@list Z)) (s: Z) (c: Z) (lits: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (k: Z) (retval_7: Z) (retval_8: Z) (retval_9: Z) (retval_10: Z) (k_2: Z) (retval_11: Z)  (PreH1 : (retval_11 = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) % ( 2 ) ))) (PreH2 : ((@first_occurrence Z) retval_10 ((@Znth (@list Z)) (retval_7) (((@replace_Znth (@list Z)) (retval_3) (((@remove_nth Z) (k) (((@Znth (@list Z)) (retval_3) (wm) ((@nil Z)))))) (wm))) ((@nil Z))) k_2 )) (PreH3 : (retval_10 = (tag_of_lit (((@Znth Z) (0) (clause_words) (0)))))) (PreH4 : (retval_9 <= 2)) (PreH5 : (retval_9 = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH6 : (retval_8 = (Vecp.slot (wl) (retval_7)))) (PreH7 : (retval_7 = (lit_neg_c (((@Znth Z) (1) (clause_words) (0)))))) (PreH8 : ((@first_occurrence Z) retval_6 ((@Znth (@list Z)) (retval_3) (wm) ((@nil Z))) k )) (PreH9 : (((@Zlength (@list Z)) (wm)) = (2 * n ))) (PreH10 : (retval_6 = (tag_of_lit (((@Znth Z) (1) (clause_words) (0)))))) (PreH11 : (retval_5 <= 2)) (PreH12 : (retval_5 = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH13 : (retval_4 = (Vecp.slot (wl) (retval_3)))) (PreH14 : (retval_3 = (lit_neg_c (((@Znth Z) (0) (clause_words) (0)))))) (PreH15 : (((@Znth Z) (0) (clause_words) (0)) < (n * 2 ))) (PreH16 : (retval_2 < (n * 2 ))) (PreH17 : (retval_2 = (lit_neg_c (((@Znth Z) (1) (clause_words) (0)))))) (PreH18 : (retval < (n * 2 ))) (PreH19 : (retval = (lit_neg_c (((@Znth Z) (0) (clause_words) (0)))))) (PreH20 : (lits = (clause_lits_addr (c)))) (PreH21 : (0 <= n)) (PreH22 : (n <= cap)) (PreH23 : ((2 * n ) <= INT_MAX)) (PreH24 : (0 < c)) (PreH25 : ((c % ( 2 ) ) = 0)) (PreH26 : (((@Zlength Z) (reasons0)) = n)) (PreH27 : (clause_remove_ready n c clause_words wm stats0 )) (PreH28 : (clause_unlocked_words c reasons0 )) (PreH29 : (0 <= ((@Znth Z) (0) (clause_words) (0)))) (PreH30 : (((@Znth Z) (0) (clause_words) (0)) < (2 * n ))) (PreH31 : (0 <= ((@Znth Z) (1) (clause_words) (0)))) (PreH32 : (((@Znth Z) (1) (clause_words) (0)) < (2 * n ))) (PreH33 : (0 <= (lit_neg_c (((@Znth Z) (0) (clause_words) (0)))))) (PreH34 : ((lit_neg_c (((@Znth Z) (0) (clause_words) (0)))) < (2 * n ))) (PreH35 : (0 <= (lit_neg_c (((@Znth Z) (1) (clause_words) (0)))))) (PreH36 : ((lit_neg_c (((@Znth Z) (1) (clause_words) (0)))) < (2 * n ))) (PreH37 : (retval_11 = 0)),
+  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))))
+  **  (VecpArray.full wl (2 * n ) ((@replace_Znth (@list Z)) (retval_7) (((@remove_nth Z) (k_2) (((@Znth (@list Z)) (retval_7) (((@replace_Znth (@list Z)) (retval_3) (((@remove_nth Z) (k) (((@Znth (@list Z)) (retval_3) (wm) ((@nil Z)))))) (wm))) ((@nil Z)))))) (((@replace_Znth (@list Z)) (retval_3) (((@remove_nth Z) (k) (((@Znth (@list Z)) (retval_3) (wm) ((@nil Z)))))) (wm)))) )
+  **  (solver_wlists_handle s wl )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "tot_literals")) # UInt64  |-> (stats_tot_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "max_literals")) # UInt64  |-> (stats_max_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "learnts_literals")) # UInt64  |-> (stats_learnts_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "learnts")) # UInt64  |-> (stats_learnts (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "clauses_literals")) # UInt64  |-> (stats_clauses_literals (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "clauses")) # UInt64  |-> (stats_clauses (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "conflicts")) # UInt64  |-> (stats_conflicts (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "inspects")) # UInt64  |-> (stats_inspects (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "propagations")) # UInt64  |-> (stats_propagations (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "decisions")) # UInt64  |-> (stats_decisions (stats0)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "starts")) # UInt64  |-> (stats_starts (stats0)))
+  **  (solver_ptr_tail reasons_ptr n cap )
+  **  (PtrArray.seg reasons_ptr 0 n reasons0 )
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  (activity_state c is_learnt ((@Zlength Z) (clause_words)) )
+  **  (((lits + (0 * sizeof(INT)))) # Int  |-> ((@Znth Z) (0) (clause_words) (0)))
+  **  (((lits + (1 * sizeof(INT)))) # Int  |-> ((@Znth Z) (1) (clause_words) (0)))
+  **  (IntArray.seg lits 2 ((@Zlength Z) (clause_words)) ((@sublist Z) (2) (((@Zlength Z) (clause_words))) (clause_words)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition clause_remove_entail_wit_1 :=
@@ -23222,8 +25427,8 @@ forall (n: Z) (clause_words: (@list Z)) (assigns0: (@list Z)) (is_learnt: bool) 
   **  ((( &( "l_True" ) )) # Char  |-> 1)
   **  ((( &( "l_False" ) )) # Char  |-> (-1))
 |--
-  “ ((0 + (0 - 1 ) ) <= 127) ”
-  &&  “ ((-128) <= (0 + (0 - 1 ) )) ”
+  “ ((0 + (0 - 1 ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (0 + (0 - 1 ) )) ”
 .
 
 Definition clause_simplify_safety_wit_5 :=
@@ -23288,8 +25493,8 @@ forall (n: Z) (clause_words: (@list Z)) (assigns0: (@list Z)) (is_learnt: bool) 
   **  ((( &( "l_True" ) )) # Char  |-> 1)
   **  ((( &( "l_False" ) )) # Char  |-> (-1))
 |--
-  “ ((1 + (1 - 1 ) ) <= 127) ”
-  &&  “ ((-128) <= (1 + (1 - 1 ) )) ”
+  “ ((1 + (1 - 1 ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (1 + (1 - 1 ) )) ”
 .
 
 Definition clause_simplify_safety_wit_8 :=
@@ -23419,6 +25624,27 @@ forall (n: Z) (clause_words: (@list Z)) (assigns0: (@list Z)) (is_learnt: bool) 
 .
 
 Definition clause_simplify_safety_wit_11 :=
+forall (n: Z) (clause_words: (@list Z)) (assigns0: (@list Z)) (is_learnt: bool) (assigns_ptr: Z) (s: Z) (c: Z) (current_lit: Z) (lits: Z) (i: Z) (retval: Z) (retval_2: Z) (current_value: Z) (retval_3: Z)  (PreH1 : ((Znth retval_3 ((@replace_Znth Z) ((lit_var_c (current_lit))) (current_value) (assigns0)) 0) <> (0 + (0 - 1 ) ))) (PreH2 : (retval_3 = (lit_var_c (current_lit)))) (PreH3 : (current_value = ((@Znth Z) ((lit_var_c (current_lit))) (assigns0) (0)))) (PreH4 : (0 <= 0)) (PreH5 : (0 <= 1)) (PreH6 : ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH7 : (current_lit <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH10 : (current_lit >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (retval_2 <> 0)) (PreH13 : (retval_2 = (lit_sign_c (current_lit)))) (PreH14 : (current_lit = ((@Znth Z) (i) (clause_words) (0)))) (PreH15 : (0 <= (lit_var_c (current_lit)))) (PreH16 : ((lit_var_c (current_lit)) < n)) (PreH17 : (i < retval)) (PreH18 : (retval = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH19 : (lits = (clause_lits_addr (c)))) (PreH20 : (0 <= ((@Zlength Z) (clause_words)))) (PreH21 : (0 < c)) (PreH22 : ((c % ( 2 ) ) = 0)) (PreH23 : (clause_simplify_scan_inv n clause_words assigns0 i )),
+  (CharArray.full assigns_ptr n ((@replace_Znth Z) ((lit_var_c (current_lit))) (current_value) (assigns0)) )
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  (((lits + (i * sizeof(INT)))) # Int  |-> current_lit)
+  **  (IntArray.missing_i lits i 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  (activity_state c is_learnt ((@Zlength Z) (clause_words)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") z_nil )
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition clause_simplify_safety_wit_12 :=
 (
 forall (n: Z) (clause_words: (@list Z)) (assigns0: (@list Z)) (is_learnt: bool) (assigns_ptr: Z) (s: Z) (c: Z) (current_lit: Z) (lits: Z) (i: Z) (retval: Z) (retval_2: Z) (current_value: Z) (retval_3: Z)  (PreH1 : ((Znth retval_3 ((@replace_Znth Z) ((lit_var_c (current_lit))) (current_value) (assigns0)) 0) <> (1 + (1 - 1 ) ))) (PreH2 : (retval_3 = (lit_var_c (current_lit)))) (PreH3 : (current_value = ((@Znth Z) ((lit_var_c (current_lit))) (assigns0) (0)))) (PreH4 : (0 <= 1)) (PreH5 : (1 <= 1)) (PreH6 : ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH7 : (current_lit <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH10 : (current_lit >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (retval_2 = 0)) (PreH13 : (retval_2 = (lit_sign_c (current_lit)))) (PreH14 : (current_lit = ((@Znth Z) (i) (clause_words) (0)))) (PreH15 : (0 <= (lit_var_c (current_lit)))) (PreH16 : ((lit_var_c (current_lit)) < n)) (PreH17 : (i < retval)) (PreH18 : (retval = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH19 : (lits = (clause_lits_addr (c)))) (PreH20 : (0 <= ((@Zlength Z) (clause_words)))) (PreH21 : (0 < c)) (PreH22 : ((c % ( 2 ) ) = 0)) (PreH23 : (clause_simplify_scan_inv n clause_words assigns0 i )),
   (CharArray.full assigns_ptr n ((@replace_Znth Z) ((lit_var_c (current_lit))) (current_value) (assigns0)) )
@@ -23460,7 +25686,7 @@ forall (n: Z) (clause_words: (@list Z)) (assigns0: (@list Z)) (is_learnt: bool) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 ).
 
-Definition clause_simplify_safety_wit_11_split_goal_1 :=
+Definition clause_simplify_safety_wit_12_split_goal_1 :=
 forall (n: Z) (clause_words: (@list Z)) (assigns0: (@list Z)) (is_learnt: bool) (assigns_ptr: Z) (s: Z) (c: Z) (current_lit: Z) (lits: Z) (i: Z) (retval: Z) (retval_2: Z) (current_value: Z) (retval_3: Z)  (PreH1 : ((Znth retval_3 ((@replace_Znth Z) ((lit_var_c (current_lit))) (current_value) (assigns0)) 0) <> (1 + (1 - 1 ) ))) (PreH2 : (retval_3 = (lit_var_c (current_lit)))) (PreH3 : (current_value = ((@Znth Z) ((lit_var_c (current_lit))) (assigns0) (0)))) (PreH4 : (0 <= 1)) (PreH5 : (1 <= 1)) (PreH6 : ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH7 : (current_lit <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH10 : (current_lit >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (retval_2 = 0)) (PreH13 : (retval_2 = (lit_sign_c (current_lit)))) (PreH14 : (current_lit = ((@Znth Z) (i) (clause_words) (0)))) (PreH15 : (0 <= (lit_var_c (current_lit)))) (PreH16 : ((lit_var_c (current_lit)) < n)) (PreH17 : (i < retval)) (PreH18 : (retval = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH19 : (lits = (clause_lits_addr (c)))) (PreH20 : (0 <= ((@Zlength Z) (clause_words)))) (PreH21 : (0 < c)) (PreH22 : ((c % ( 2 ) ) = 0)) (PreH23 : (clause_simplify_scan_inv n clause_words assigns0 i )),
   (CharArray.full assigns_ptr n ((@replace_Znth Z) ((lit_var_c (current_lit))) (current_value) (assigns0)) )
   **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
@@ -23480,7 +25706,7 @@ forall (n: Z) (clause_words: (@list Z)) (assigns0: (@list Z)) (is_learnt: bool) 
   “ ((i + 1 ) <= INT_MAX) ”
 .
 
-Definition clause_simplify_safety_wit_11_split_goal_2 :=
+Definition clause_simplify_safety_wit_12_split_goal_2 :=
 forall (n: Z) (clause_words: (@list Z)) (assigns0: (@list Z)) (is_learnt: bool) (assigns_ptr: Z) (s: Z) (c: Z) (current_lit: Z) (lits: Z) (i: Z) (retval: Z) (retval_2: Z) (current_value: Z) (retval_3: Z)  (PreH1 : ((Znth retval_3 ((@replace_Znth Z) ((lit_var_c (current_lit))) (current_value) (assigns0)) 0) <> (1 + (1 - 1 ) ))) (PreH2 : (retval_3 = (lit_var_c (current_lit)))) (PreH3 : (current_value = ((@Znth Z) ((lit_var_c (current_lit))) (assigns0) (0)))) (PreH4 : (0 <= 1)) (PreH5 : (1 <= 1)) (PreH6 : ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH7 : (current_lit <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH10 : (current_lit >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (retval_2 = 0)) (PreH13 : (retval_2 = (lit_sign_c (current_lit)))) (PreH14 : (current_lit = ((@Znth Z) (i) (clause_words) (0)))) (PreH15 : (0 <= (lit_var_c (current_lit)))) (PreH16 : ((lit_var_c (current_lit)) < n)) (PreH17 : (i < retval)) (PreH18 : (retval = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH19 : (lits = (clause_lits_addr (c)))) (PreH20 : (0 <= ((@Zlength Z) (clause_words)))) (PreH21 : (0 < c)) (PreH22 : ((c % ( 2 ) ) = 0)) (PreH23 : (clause_simplify_scan_inv n clause_words assigns0 i )),
   (CharArray.full assigns_ptr n ((@replace_Znth Z) ((lit_var_c (current_lit))) (current_value) (assigns0)) )
   **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
@@ -23498,6 +25724,27 @@ forall (n: Z) (clause_words: (@list Z)) (assigns0: (@list Z)) (is_learnt: bool) 
   **  ((( &( "l_False" ) )) # Char  |-> (-1))
 |--
   “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition clause_simplify_safety_wit_13 :=
+forall (n: Z) (clause_words: (@list Z)) (assigns0: (@list Z)) (is_learnt: bool) (assigns_ptr: Z) (s: Z) (c: Z) (current_lit: Z) (lits: Z) (i: Z) (retval: Z) (retval_2: Z) (current_value: Z) (retval_3: Z)  (PreH1 : ((Znth retval_3 ((@replace_Znth Z) ((lit_var_c (current_lit))) (current_value) (assigns0)) 0) <> (1 + (1 - 1 ) ))) (PreH2 : (retval_3 = (lit_var_c (current_lit)))) (PreH3 : (current_value = ((@Znth Z) ((lit_var_c (current_lit))) (assigns0) (0)))) (PreH4 : (0 <= 1)) (PreH5 : (1 <= 1)) (PreH6 : ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH7 : (current_lit <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH10 : (current_lit >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (retval_2 = 0)) (PreH13 : (retval_2 = (lit_sign_c (current_lit)))) (PreH14 : (current_lit = ((@Znth Z) (i) (clause_words) (0)))) (PreH15 : (0 <= (lit_var_c (current_lit)))) (PreH16 : ((lit_var_c (current_lit)) < n)) (PreH17 : (i < retval)) (PreH18 : (retval = ((clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH19 : (lits = (clause_lits_addr (c)))) (PreH20 : (0 <= ((@Zlength Z) (clause_words)))) (PreH21 : (0 < c)) (PreH22 : ((c % ( 2 ) ) = 0)) (PreH23 : (clause_simplify_scan_inv n clause_words assigns0 i )),
+  (CharArray.full assigns_ptr n ((@replace_Znth Z) ((lit_var_c (current_lit))) (current_value) (assigns0)) )
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  (((lits + (i * sizeof(INT)))) # Int  |-> current_lit)
+  **  (IntArray.missing_i lits i 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  (activity_state c is_learnt ((@Zlength Z) (clause_words)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") z_nil )
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition clause_simplify_entail_wit_1 :=
@@ -26280,6 +28527,32 @@ forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst:
 .
 
 Definition solver_reducedb_safety_wit_7 :=
+forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (lits_now: (@list Z)) (activity_now: fp32) (extra_lim: fp64) (j: Z) (i: Z) (learnts: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH2 : (db_compaction_inv Mcur ((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)) (i + 1 ) (j + 1 ) )) (PreH3 : (msat_fp64_count_limit ((@Zlength Z) (((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)))) extra_lim )) (PreH4 : (0 <= j)) (PreH5 : (j <= i)) (PreH6 : (i < ((@Zlength Z) (words)))) (PreH7 : (retval_2 <= 2)) (PreH8 : (retval_2 = ((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ))) (PreH9 : (vec_buf_ok cap learnts )) (PreH10 : (cap <= INT_MAX)) (PreH11 : (((@Zlength Z) (words)) <= cap)) (PreH12 : (0 <= ((@Zlength Z) (words)))) (PreH13 : (db_compaction_inv Mcur words i j )) (PreH14 : (msat_fp64_count_limit ((@Zlength Z) (words)) extra_lim )) (PreH15 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH16 : (msat_fp32_nonnegative activity_now )) (PreH17 : (0 <= i)) (PreH18 : (i < ((@Zlength Z) (words)))) (PreH19 : ((@Forall Z) (lit_wf_c (n)) lits_now )) (PreH20 : (((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ) = ((@Zlength Z) (lits_now)))) (PreH21 : (2 <= ((@Zlength Z) (lits_now)))) (PreH22 : (0 <= (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH23 : ((lit_var_c ((Znth (0 - 0 ) lits_now 0))) < (ms_size (Mcur)))) (PreH24 : (0 < (Znth (i - 0 ) words 0))) (PreH25 : (((Znth (i - 0 ) words 0) % ( 2 ) ) = 0)) (PreH26 : (i < (retval ÷ 2 ))) (PreH27 : (retval = ((@Zlength Z) (words)))) (PreH28 : (solver_reducedb_loop_state n F A_arr A_inst M Mcur words i j extra_lim )) (PreH29 : (0 <= j)) (PreH30 : (j <= i)) (PreH31 : (i <= ((@Zlength Z) (words)))),
+  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "extra_lim" ) )) # Double  |-> extra_lim)
+  **  (clause_db_rep (ms_learnt (Mcur)) )
+  **  (PtrArray.full learnts ((@Zlength Z) (words)) ((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)) )
+  **  (PtrArray.undef_seg learnts ((@Zlength Z) (words)) cap )
+  **  (Vecp.header &((s)  # "solver_t" ->ₛ "learnts") learnts ((@Zlength Z) (words)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> (ms_size (Mcur)))
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mcur)))
+  **  ((&((s)  # "solver_t" ->ₛ "wlists")) # Ptr  |-> wl)
+  **  (wlists_rep wl (ms_size (Mcur)) (ms_wm (Mcur)) )
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  (PtrArray.seg reasons_ptr 0 (ms_size (Mcur)) (ms_reason_words (Mcur)) )
+  **  (solver_ptr_tail reasons_ptr (ms_size (Mcur)) (ms_cap (Mcur)) )
+  **  ((( &( "learnts" ) )) # Ptr  |-> learnts)
+  **  (stats_rep &((s)  # "solver_t" ->ₛ "stats") (ms_stats (Mcur)) )
+  **  (solver_db_mutation_frame_at s Mcur levels_ptr )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_reducedb_safety_wit_8 :=
 forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (lits_now: (@list Z)) (activity_now: fp32) (extra_lim: fp64) (j: Z) (i: Z) (learnts: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH2 : (db_compaction_inv Mcur ((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)) (i + 1 ) (j + 1 ) )) (PreH3 : (msat_fp64_count_limit ((@Zlength Z) (((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)))) extra_lim )) (PreH4 : (0 <= j)) (PreH5 : (j <= i)) (PreH6 : (i < ((@Zlength Z) (words)))) (PreH7 : ((Znth (retval_4 - 0 ) (ms_reason_words (Mcur)) 0) = (Znth (i - 0 ) words 0))) (PreH8 : (retval_4 = (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH9 : (retval_3 = (clause_lits_addr ((Znth (i - 0 ) words 0))))) (PreH10 : (retval_2 > 2)) (PreH11 : (retval_2 = ((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ))) (PreH12 : (vec_buf_ok cap learnts )) (PreH13 : (cap <= INT_MAX)) (PreH14 : (((@Zlength Z) (words)) <= cap)) (PreH15 : (0 <= ((@Zlength Z) (words)))) (PreH16 : (db_compaction_inv Mcur words i j )) (PreH17 : (msat_fp64_count_limit ((@Zlength Z) (words)) extra_lim )) (PreH18 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH19 : (msat_fp32_nonnegative activity_now )) (PreH20 : (0 <= i)) (PreH21 : (i < ((@Zlength Z) (words)))) (PreH22 : ((@Forall Z) (lit_wf_c (n)) lits_now )) (PreH23 : (((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ) = ((@Zlength Z) (lits_now)))) (PreH24 : (2 <= ((@Zlength Z) (lits_now)))) (PreH25 : (0 <= (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH26 : ((lit_var_c ((Znth (0 - 0 ) lits_now 0))) < (ms_size (Mcur)))) (PreH27 : (0 < (Znth (i - 0 ) words 0))) (PreH28 : (((Znth (i - 0 ) words 0) % ( 2 ) ) = 0)) (PreH29 : (i < (retval ÷ 2 ))) (PreH30 : (retval = ((@Zlength Z) (words)))) (PreH31 : (solver_reducedb_loop_state n F A_arr A_inst M Mcur words i j extra_lim )) (PreH32 : (0 <= j)) (PreH33 : (j <= i)) (PreH34 : (i <= ((@Zlength Z) (words)))),
   ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -26305,7 +28578,33 @@ forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_reducedb_safety_wit_8 :=
+Definition solver_reducedb_safety_wit_9 :=
+forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (lits_now: (@list Z)) (activity_now: fp32) (extra_lim: fp64) (j: Z) (i: Z) (learnts: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH2 : (db_compaction_inv Mcur ((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)) (i + 1 ) (j + 1 ) )) (PreH3 : (msat_fp64_count_limit ((@Zlength Z) (((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)))) extra_lim )) (PreH4 : (0 <= j)) (PreH5 : (j <= i)) (PreH6 : (i < ((@Zlength Z) (words)))) (PreH7 : ((Znth (retval_4 - 0 ) (ms_reason_words (Mcur)) 0) = (Znth (i - 0 ) words 0))) (PreH8 : (retval_4 = (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH9 : (retval_3 = (clause_lits_addr ((Znth (i - 0 ) words 0))))) (PreH10 : (retval_2 > 2)) (PreH11 : (retval_2 = ((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ))) (PreH12 : (vec_buf_ok cap learnts )) (PreH13 : (cap <= INT_MAX)) (PreH14 : (((@Zlength Z) (words)) <= cap)) (PreH15 : (0 <= ((@Zlength Z) (words)))) (PreH16 : (db_compaction_inv Mcur words i j )) (PreH17 : (msat_fp64_count_limit ((@Zlength Z) (words)) extra_lim )) (PreH18 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH19 : (msat_fp32_nonnegative activity_now )) (PreH20 : (0 <= i)) (PreH21 : (i < ((@Zlength Z) (words)))) (PreH22 : ((@Forall Z) (lit_wf_c (n)) lits_now )) (PreH23 : (((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ) = ((@Zlength Z) (lits_now)))) (PreH24 : (2 <= ((@Zlength Z) (lits_now)))) (PreH25 : (0 <= (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH26 : ((lit_var_c ((Znth (0 - 0 ) lits_now 0))) < (ms_size (Mcur)))) (PreH27 : (0 < (Znth (i - 0 ) words 0))) (PreH28 : (((Znth (i - 0 ) words 0) % ( 2 ) ) = 0)) (PreH29 : (i < (retval ÷ 2 ))) (PreH30 : (retval = ((@Zlength Z) (words)))) (PreH31 : (solver_reducedb_loop_state n F A_arr A_inst M Mcur words i j extra_lim )) (PreH32 : (0 <= j)) (PreH33 : (j <= i)) (PreH34 : (i <= ((@Zlength Z) (words)))),
+  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "extra_lim" ) )) # Double  |-> extra_lim)
+  **  (clause_db_rep (ms_learnt (Mcur)) )
+  **  (PtrArray.full learnts ((@Zlength Z) (words)) ((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)) )
+  **  (PtrArray.seg reasons_ptr 0 (ms_size (Mcur)) (ms_reason_words (Mcur)) )
+  **  (PtrArray.undef_seg learnts ((@Zlength Z) (words)) cap )
+  **  (Vecp.header &((s)  # "solver_t" ->ₛ "learnts") learnts ((@Zlength Z) (words)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> (ms_size (Mcur)))
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mcur)))
+  **  ((&((s)  # "solver_t" ->ₛ "wlists")) # Ptr  |-> wl)
+  **  (wlists_rep wl (ms_size (Mcur)) (ms_wm (Mcur)) )
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  (solver_ptr_tail reasons_ptr (ms_size (Mcur)) (ms_cap (Mcur)) )
+  **  ((( &( "learnts" ) )) # Ptr  |-> learnts)
+  **  (stats_rep &((s)  # "solver_t" ->ₛ "stats") (ms_stats (Mcur)) )
+  **  (solver_db_mutation_frame_at s Mcur levels_ptr )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_reducedb_safety_wit_10 :=
 (
 forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (Mnext: msolver) (words_next: (@list Z)) (i: Z) (extra_lim: fp64) (j: Z) (learnts: Z)  (PreH1 : (db_compaction_step Mcur (Znth (i - 0 ) words 0) Mnext )) (PreH2 : (solver_reducedb_loop_state n F A_arr A_inst M Mnext words_next (i + 1 ) j extra_lim )),
   ((( &( "s" ) )) # Ptr  |-> s)
@@ -26353,7 +28652,7 @@ forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 ).
 
-Definition solver_reducedb_safety_wit_8_split_goal_1 :=
+Definition solver_reducedb_safety_wit_10_split_goal_1 :=
 forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (Mnext: msolver) (words_next: (@list Z)) (i: Z) (extra_lim: fp64) (j: Z) (learnts: Z)  (PreH1 : (db_compaction_step Mcur (Znth (i - 0 ) words 0) Mnext )) (PreH2 : (solver_reducedb_loop_state n F A_arr A_inst M Mnext words_next (i + 1 ) j extra_lim )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -26376,7 +28675,7 @@ forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst:
   “ ((i + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_reducedb_safety_wit_8_split_goal_2 :=
+Definition solver_reducedb_safety_wit_10_split_goal_2 :=
 forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (Mnext: msolver) (words_next: (@list Z)) (i: Z) (extra_lim: fp64) (j: Z) (learnts: Z)  (PreH1 : (db_compaction_step Mcur (Znth (i - 0 ) words 0) Mnext )) (PreH2 : (solver_reducedb_loop_state n F A_arr A_inst M Mnext words_next (i + 1 ) j extra_lim )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -26399,7 +28698,31 @@ forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst:
   “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_reducedb_safety_wit_9 :=
+Definition solver_reducedb_safety_wit_11 :=
+forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (Mnext: msolver) (words_next: (@list Z)) (i: Z) (extra_lim: fp64) (j: Z) (learnts: Z)  (PreH1 : (db_compaction_step Mcur (Znth (i - 0 ) words 0) Mnext )) (PreH2 : (solver_reducedb_loop_state n F A_arr A_inst M Mnext words_next (i + 1 ) j extra_lim )),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "extra_lim" ) )) # Double  |-> extra_lim)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> (ms_size (Mnext)))
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mnext)))
+  **  ((&((s)  # "solver_t" ->ₛ "wlists")) # Ptr  |-> wl)
+  **  (wlists_rep wl (ms_size (Mnext)) (ms_wm (Mnext)) )
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  (PtrArray.seg reasons_ptr 0 (ms_size (Mnext)) (ms_reason_words (Mnext)) )
+  **  (solver_ptr_tail reasons_ptr (ms_size (Mnext)) (ms_cap (Mnext)) )
+  **  ((( &( "learnts" ) )) # Ptr  |-> learnts)
+  **  (Vecp.rep_ptr &((s)  # "solver_t" ->ₛ "learnts") learnts words_next )
+  **  (clause_db_rep (ms_learnt (Mnext)) )
+  **  (stats_rep &((s)  # "solver_t" ->ₛ "stats") (ms_stats (Mnext)) )
+  **  (solver_db_mutation_frame_at s Mnext levels_ptr )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_reducedb_safety_wit_12 :=
 forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (lits_now: (@list Z)) (activity_now: fp32) (extra_lim: fp64) (j: Z) (i: Z) (learnts: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : (retval_2 = ((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ))) (PreH2 : (vec_buf_ok cap learnts )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (words)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (words)))) (PreH6 : (db_compaction_inv Mcur words i j )) (PreH7 : (msat_fp64_count_limit ((@Zlength Z) (words)) extra_lim )) (PreH8 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH9 : (msat_fp64_nonnegative extra_lim )) (PreH10 : (msat_fp32_nonnegative activity_now )) (PreH11 : (0 <= i)) (PreH12 : (i < ((@Zlength Z) (words)))) (PreH13 : ((@Forall Z) (lit_wf_c (n)) lits_now )) (PreH14 : (((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ) = ((@Zlength Z) (lits_now)))) (PreH15 : (2 <= ((@Zlength Z) (lits_now)))) (PreH16 : (0 <= (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH17 : ((lit_var_c ((Znth (0 - 0 ) lits_now 0))) < (ms_size (Mcur)))) (PreH18 : (0 < (Znth (i - 0 ) words 0))) (PreH19 : (((Znth (i - 0 ) words 0) % ( 2 ) ) = 0)) (PreH20 : (i < retval)) (PreH21 : (retval = ((@Zlength Z) (words)))) (PreH22 : (solver_reducedb_loop_state n F A_arr A_inst M Mcur words i j extra_lim )) (PreH23 : (0 <= j)) (PreH24 : (j <= i)) (PreH25 : (i <= ((@Zlength Z) (words)))),
   (((clause_hdr_addr ((Znth (i - 0 ) words 0)))) # Int  |-> (clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))))
   **  (PtrArray.seg learnts 0 ((@Zlength Z) (words)) words )
@@ -26428,7 +28751,7 @@ forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst:
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_reducedb_safety_wit_10 :=
+Definition solver_reducedb_safety_wit_13 :=
 forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (lits_now: (@list Z)) (activity_now: fp32) (extra_lim: fp64) (j: Z) (i: Z) (learnts: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH2 : (db_compaction_inv Mcur ((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)) (i + 1 ) (j + 1 ) )) (PreH3 : (msat_fp64_count_limit ((@Zlength Z) (((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)))) extra_lim )) (PreH4 : (0 <= j)) (PreH5 : (j <= i)) (PreH6 : (i < ((@Zlength Z) (words)))) (PreH7 : ((Znth (retval_4 - 0 ) (ms_reason_words (Mcur)) 0) = (Znth (i - 0 ) words 0))) (PreH8 : (retval_4 = (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH9 : (retval_3 = (clause_lits_addr ((Znth (i - 0 ) words 0))))) (PreH10 : (retval_2 > 2)) (PreH11 : (retval_2 = ((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ))) (PreH12 : (vec_buf_ok cap learnts )) (PreH13 : (cap <= INT_MAX)) (PreH14 : (((@Zlength Z) (words)) <= cap)) (PreH15 : (0 <= ((@Zlength Z) (words)))) (PreH16 : (db_compaction_inv Mcur words i j )) (PreH17 : (msat_fp64_count_limit ((@Zlength Z) (words)) extra_lim )) (PreH18 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH19 : (msat_fp64_nonnegative extra_lim )) (PreH20 : (msat_fp32_nonnegative activity_now )) (PreH21 : (0 <= i)) (PreH22 : (i < ((@Zlength Z) (words)))) (PreH23 : ((@Forall Z) (lit_wf_c (n)) lits_now )) (PreH24 : (((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ) = ((@Zlength Z) (lits_now)))) (PreH25 : (2 <= ((@Zlength Z) (lits_now)))) (PreH26 : (0 <= (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH27 : ((lit_var_c ((Znth (0 - 0 ) lits_now 0))) < (ms_size (Mcur)))) (PreH28 : (0 < (Znth (i - 0 ) words 0))) (PreH29 : (((Znth (i - 0 ) words 0) % ( 2 ) ) = 0)) (PreH30 : (i < retval)) (PreH31 : (retval = ((@Zlength Z) (words)))) (PreH32 : (solver_reducedb_loop_state n F A_arr A_inst M Mcur words i j extra_lim )) (PreH33 : (0 <= j)) (PreH34 : (j <= i)) (PreH35 : (i <= ((@Zlength Z) (words)))),
   ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -26454,7 +28777,33 @@ forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_reducedb_safety_wit_11 :=
+Definition solver_reducedb_safety_wit_14 :=
+forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (lits_now: (@list Z)) (activity_now: fp32) (extra_lim: fp64) (j: Z) (i: Z) (learnts: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH2 : (db_compaction_inv Mcur ((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)) (i + 1 ) (j + 1 ) )) (PreH3 : (msat_fp64_count_limit ((@Zlength Z) (((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)))) extra_lim )) (PreH4 : (0 <= j)) (PreH5 : (j <= i)) (PreH6 : (i < ((@Zlength Z) (words)))) (PreH7 : ((Znth (retval_4 - 0 ) (ms_reason_words (Mcur)) 0) = (Znth (i - 0 ) words 0))) (PreH8 : (retval_4 = (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH9 : (retval_3 = (clause_lits_addr ((Znth (i - 0 ) words 0))))) (PreH10 : (retval_2 > 2)) (PreH11 : (retval_2 = ((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ))) (PreH12 : (vec_buf_ok cap learnts )) (PreH13 : (cap <= INT_MAX)) (PreH14 : (((@Zlength Z) (words)) <= cap)) (PreH15 : (0 <= ((@Zlength Z) (words)))) (PreH16 : (db_compaction_inv Mcur words i j )) (PreH17 : (msat_fp64_count_limit ((@Zlength Z) (words)) extra_lim )) (PreH18 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH19 : (msat_fp64_nonnegative extra_lim )) (PreH20 : (msat_fp32_nonnegative activity_now )) (PreH21 : (0 <= i)) (PreH22 : (i < ((@Zlength Z) (words)))) (PreH23 : ((@Forall Z) (lit_wf_c (n)) lits_now )) (PreH24 : (((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ) = ((@Zlength Z) (lits_now)))) (PreH25 : (2 <= ((@Zlength Z) (lits_now)))) (PreH26 : (0 <= (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH27 : ((lit_var_c ((Znth (0 - 0 ) lits_now 0))) < (ms_size (Mcur)))) (PreH28 : (0 < (Znth (i - 0 ) words 0))) (PreH29 : (((Znth (i - 0 ) words 0) % ( 2 ) ) = 0)) (PreH30 : (i < retval)) (PreH31 : (retval = ((@Zlength Z) (words)))) (PreH32 : (solver_reducedb_loop_state n F A_arr A_inst M Mcur words i j extra_lim )) (PreH33 : (0 <= j)) (PreH34 : (j <= i)) (PreH35 : (i <= ((@Zlength Z) (words)))),
+  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "extra_lim" ) )) # Double  |-> extra_lim)
+  **  (clause_db_rep (ms_learnt (Mcur)) )
+  **  (PtrArray.full learnts ((@Zlength Z) (words)) ((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)) )
+  **  (PtrArray.seg reasons_ptr 0 (ms_size (Mcur)) (ms_reason_words (Mcur)) )
+  **  (PtrArray.undef_seg learnts ((@Zlength Z) (words)) cap )
+  **  (Vecp.header &((s)  # "solver_t" ->ₛ "learnts") learnts ((@Zlength Z) (words)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> (ms_size (Mcur)))
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mcur)))
+  **  ((&((s)  # "solver_t" ->ₛ "wlists")) # Ptr  |-> wl)
+  **  (wlists_rep wl (ms_size (Mcur)) (ms_wm (Mcur)) )
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  (solver_ptr_tail reasons_ptr (ms_size (Mcur)) (ms_cap (Mcur)) )
+  **  ((( &( "learnts" ) )) # Ptr  |-> learnts)
+  **  (stats_rep &((s)  # "solver_t" ->ₛ "stats") (ms_stats (Mcur)) )
+  **  (solver_db_mutation_frame_at s Mcur levels_ptr )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_reducedb_safety_wit_15 :=
 forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (lits_now: (@list Z)) (activity_now: fp32) (extra_lim: fp64) (j: Z) (i: Z) (learnts: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH2 : (db_compaction_inv Mcur ((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)) (i + 1 ) (j + 1 ) )) (PreH3 : (msat_fp64_count_limit ((@Zlength Z) (((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)))) extra_lim )) (PreH4 : (0 <= j)) (PreH5 : (j <= i)) (PreH6 : (i < ((@Zlength Z) (words)))) (PreH7 : (retval_2 <= 2)) (PreH8 : (retval_2 = ((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ))) (PreH9 : (vec_buf_ok cap learnts )) (PreH10 : (cap <= INT_MAX)) (PreH11 : (((@Zlength Z) (words)) <= cap)) (PreH12 : (0 <= ((@Zlength Z) (words)))) (PreH13 : (db_compaction_inv Mcur words i j )) (PreH14 : (msat_fp64_count_limit ((@Zlength Z) (words)) extra_lim )) (PreH15 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH16 : (msat_fp64_nonnegative extra_lim )) (PreH17 : (msat_fp32_nonnegative activity_now )) (PreH18 : (0 <= i)) (PreH19 : (i < ((@Zlength Z) (words)))) (PreH20 : ((@Forall Z) (lit_wf_c (n)) lits_now )) (PreH21 : (((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ) = ((@Zlength Z) (lits_now)))) (PreH22 : (2 <= ((@Zlength Z) (lits_now)))) (PreH23 : (0 <= (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH24 : ((lit_var_c ((Znth (0 - 0 ) lits_now 0))) < (ms_size (Mcur)))) (PreH25 : (0 < (Znth (i - 0 ) words 0))) (PreH26 : (((Znth (i - 0 ) words 0) % ( 2 ) ) = 0)) (PreH27 : (i < retval)) (PreH28 : (retval = ((@Zlength Z) (words)))) (PreH29 : (solver_reducedb_loop_state n F A_arr A_inst M Mcur words i j extra_lim )) (PreH30 : (0 <= j)) (PreH31 : (j <= i)) (PreH32 : (i <= ((@Zlength Z) (words)))),
   ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -26480,7 +28829,33 @@ forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_reducedb_safety_wit_12 :=
+Definition solver_reducedb_safety_wit_16 :=
+forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (lits_now: (@list Z)) (activity_now: fp32) (extra_lim: fp64) (j: Z) (i: Z) (learnts: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH2 : (db_compaction_inv Mcur ((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)) (i + 1 ) (j + 1 ) )) (PreH3 : (msat_fp64_count_limit ((@Zlength Z) (((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)))) extra_lim )) (PreH4 : (0 <= j)) (PreH5 : (j <= i)) (PreH6 : (i < ((@Zlength Z) (words)))) (PreH7 : (retval_2 <= 2)) (PreH8 : (retval_2 = ((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ))) (PreH9 : (vec_buf_ok cap learnts )) (PreH10 : (cap <= INT_MAX)) (PreH11 : (((@Zlength Z) (words)) <= cap)) (PreH12 : (0 <= ((@Zlength Z) (words)))) (PreH13 : (db_compaction_inv Mcur words i j )) (PreH14 : (msat_fp64_count_limit ((@Zlength Z) (words)) extra_lim )) (PreH15 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH16 : (msat_fp64_nonnegative extra_lim )) (PreH17 : (msat_fp32_nonnegative activity_now )) (PreH18 : (0 <= i)) (PreH19 : (i < ((@Zlength Z) (words)))) (PreH20 : ((@Forall Z) (lit_wf_c (n)) lits_now )) (PreH21 : (((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ) = ((@Zlength Z) (lits_now)))) (PreH22 : (2 <= ((@Zlength Z) (lits_now)))) (PreH23 : (0 <= (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH24 : ((lit_var_c ((Znth (0 - 0 ) lits_now 0))) < (ms_size (Mcur)))) (PreH25 : (0 < (Znth (i - 0 ) words 0))) (PreH26 : (((Znth (i - 0 ) words 0) % ( 2 ) ) = 0)) (PreH27 : (i < retval)) (PreH28 : (retval = ((@Zlength Z) (words)))) (PreH29 : (solver_reducedb_loop_state n F A_arr A_inst M Mcur words i j extra_lim )) (PreH30 : (0 <= j)) (PreH31 : (j <= i)) (PreH32 : (i <= ((@Zlength Z) (words)))),
+  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "extra_lim" ) )) # Double  |-> extra_lim)
+  **  (clause_db_rep (ms_learnt (Mcur)) )
+  **  (PtrArray.full learnts ((@Zlength Z) (words)) ((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)) )
+  **  (PtrArray.undef_seg learnts ((@Zlength Z) (words)) cap )
+  **  (Vecp.header &((s)  # "solver_t" ->ₛ "learnts") learnts ((@Zlength Z) (words)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> (ms_size (Mcur)))
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mcur)))
+  **  ((&((s)  # "solver_t" ->ₛ "wlists")) # Ptr  |-> wl)
+  **  (wlists_rep wl (ms_size (Mcur)) (ms_wm (Mcur)) )
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  (PtrArray.seg reasons_ptr 0 (ms_size (Mcur)) (ms_reason_words (Mcur)) )
+  **  (solver_ptr_tail reasons_ptr (ms_size (Mcur)) (ms_cap (Mcur)) )
+  **  ((( &( "learnts" ) )) # Ptr  |-> learnts)
+  **  (stats_rep &((s)  # "solver_t" ->ₛ "stats") (ms_stats (Mcur)) )
+  **  (solver_db_mutation_frame_at s Mcur levels_ptr )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_reducedb_safety_wit_17 :=
 forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (lits_now: (@list Z)) (activity_now: fp32) (extra_lim: fp64) (j: Z) (i: Z) (learnts: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: fp32)  (PreH1 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH2 : (db_compaction_inv Mcur ((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)) (i + 1 ) (j + 1 ) )) (PreH3 : (msat_fp64_count_limit ((@Zlength Z) (((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)))) extra_lim )) (PreH4 : (0 <= j)) (PreH5 : (j <= i)) (PreH6 : (i < ((@Zlength Z) (words)))) (PreH7 : (fp64_ge (fp32_to_fp64 (retval_5)) extra_lim )) (PreH8 : (msat_fp32_same retval_5 activity_now )) (PreH9 : ((Znth (retval_4 - 0 ) (ms_reason_words (Mcur)) 0) <> (Znth (i - 0 ) words 0))) (PreH10 : (retval_4 = (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH11 : (retval_3 = (clause_lits_addr ((Znth (i - 0 ) words 0))))) (PreH12 : (retval_2 > 2)) (PreH13 : (retval_2 = ((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ))) (PreH14 : (vec_buf_ok cap learnts )) (PreH15 : (cap <= INT_MAX)) (PreH16 : (((@Zlength Z) (words)) <= cap)) (PreH17 : (0 <= ((@Zlength Z) (words)))) (PreH18 : (db_compaction_inv Mcur words i j )) (PreH19 : (msat_fp64_count_limit ((@Zlength Z) (words)) extra_lim )) (PreH20 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH21 : (msat_fp64_nonnegative extra_lim )) (PreH22 : (msat_fp32_nonnegative activity_now )) (PreH23 : (0 <= i)) (PreH24 : (i < ((@Zlength Z) (words)))) (PreH25 : ((@Forall Z) (lit_wf_c (n)) lits_now )) (PreH26 : (((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ) = ((@Zlength Z) (lits_now)))) (PreH27 : (2 <= ((@Zlength Z) (lits_now)))) (PreH28 : (0 <= (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH29 : ((lit_var_c ((Znth (0 - 0 ) lits_now 0))) < (ms_size (Mcur)))) (PreH30 : (0 < (Znth (i - 0 ) words 0))) (PreH31 : (((Znth (i - 0 ) words 0) % ( 2 ) ) = 0)) (PreH32 : (i < retval)) (PreH33 : (retval = ((@Zlength Z) (words)))) (PreH34 : (solver_reducedb_loop_state n F A_arr A_inst M Mcur words i j extra_lim )) (PreH35 : (0 <= j)) (PreH36 : (j <= i)) (PreH37 : (i <= ((@Zlength Z) (words)))),
   ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -26506,7 +28881,33 @@ forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_reducedb_safety_wit_13 :=
+Definition solver_reducedb_safety_wit_18 :=
+forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (lits_now: (@list Z)) (activity_now: fp32) (extra_lim: fp64) (j: Z) (i: Z) (learnts: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: fp32)  (PreH1 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH2 : (db_compaction_inv Mcur ((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)) (i + 1 ) (j + 1 ) )) (PreH3 : (msat_fp64_count_limit ((@Zlength Z) (((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)))) extra_lim )) (PreH4 : (0 <= j)) (PreH5 : (j <= i)) (PreH6 : (i < ((@Zlength Z) (words)))) (PreH7 : (fp64_ge (fp32_to_fp64 (retval_5)) extra_lim )) (PreH8 : (msat_fp32_same retval_5 activity_now )) (PreH9 : ((Znth (retval_4 - 0 ) (ms_reason_words (Mcur)) 0) <> (Znth (i - 0 ) words 0))) (PreH10 : (retval_4 = (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH11 : (retval_3 = (clause_lits_addr ((Znth (i - 0 ) words 0))))) (PreH12 : (retval_2 > 2)) (PreH13 : (retval_2 = ((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ))) (PreH14 : (vec_buf_ok cap learnts )) (PreH15 : (cap <= INT_MAX)) (PreH16 : (((@Zlength Z) (words)) <= cap)) (PreH17 : (0 <= ((@Zlength Z) (words)))) (PreH18 : (db_compaction_inv Mcur words i j )) (PreH19 : (msat_fp64_count_limit ((@Zlength Z) (words)) extra_lim )) (PreH20 : (msat_fp32_same (ms_cla_decay (Mcur)) (ms_cla_decay (M)) )) (PreH21 : (msat_fp64_nonnegative extra_lim )) (PreH22 : (msat_fp32_nonnegative activity_now )) (PreH23 : (0 <= i)) (PreH24 : (i < ((@Zlength Z) (words)))) (PreH25 : ((@Forall Z) (lit_wf_c (n)) lits_now )) (PreH26 : (((clause_hdr_word (msat_true) (((@Zlength Z) (lits_now)))) ÷ 2 ) = ((@Zlength Z) (lits_now)))) (PreH27 : (2 <= ((@Zlength Z) (lits_now)))) (PreH28 : (0 <= (lit_var_c ((Znth (0 - 0 ) lits_now 0))))) (PreH29 : ((lit_var_c ((Znth (0 - 0 ) lits_now 0))) < (ms_size (Mcur)))) (PreH30 : (0 < (Znth (i - 0 ) words 0))) (PreH31 : (((Znth (i - 0 ) words 0) % ( 2 ) ) = 0)) (PreH32 : (i < retval)) (PreH33 : (retval = ((@Zlength Z) (words)))) (PreH34 : (solver_reducedb_loop_state n F A_arr A_inst M Mcur words i j extra_lim )) (PreH35 : (0 <= j)) (PreH36 : (j <= i)) (PreH37 : (i <= ((@Zlength Z) (words)))),
+  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "extra_lim" ) )) # Double  |-> extra_lim)
+  **  (clause_db_rep (ms_learnt (Mcur)) )
+  **  (PtrArray.full learnts ((@Zlength Z) (words)) ((@replace_Znth Z) (j) ((Znth (i - 0 ) words 0)) (words)) )
+  **  (PtrArray.seg reasons_ptr 0 (ms_size (Mcur)) (ms_reason_words (Mcur)) )
+  **  (PtrArray.undef_seg learnts ((@Zlength Z) (words)) cap )
+  **  (Vecp.header &((s)  # "solver_t" ->ₛ "learnts") learnts ((@Zlength Z) (words)) cap )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> (ms_size (Mcur)))
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mcur)))
+  **  ((&((s)  # "solver_t" ->ₛ "wlists")) # Ptr  |-> wl)
+  **  (wlists_rep wl (ms_size (Mcur)) (ms_wm (Mcur)) )
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  (solver_ptr_tail reasons_ptr (ms_size (Mcur)) (ms_cap (Mcur)) )
+  **  ((( &( "learnts" ) )) # Ptr  |-> learnts)
+  **  (stats_rep &((s)  # "solver_t" ->ₛ "stats") (ms_stats (Mcur)) )
+  **  (solver_db_mutation_frame_at s Mcur levels_ptr )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_reducedb_safety_wit_19 :=
 (
 forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (Mnext: msolver) (words_next: (@list Z)) (i: Z) (extra_lim: fp64) (j: Z) (learnts: Z)  (PreH1 : (db_compaction_step Mcur (Znth (i - 0 ) words 0) Mnext )) (PreH2 : (solver_reducedb_loop_state n F A_arr A_inst M Mnext words_next (i + 1 ) j extra_lim )),
   ((( &( "s" ) )) # Ptr  |-> s)
@@ -26554,7 +28955,7 @@ forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 ).
 
-Definition solver_reducedb_safety_wit_13_split_goal_1 :=
+Definition solver_reducedb_safety_wit_19_split_goal_1 :=
 forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (Mnext: msolver) (words_next: (@list Z)) (i: Z) (extra_lim: fp64) (j: Z) (learnts: Z)  (PreH1 : (db_compaction_step Mcur (Znth (i - 0 ) words 0) Mnext )) (PreH2 : (solver_reducedb_loop_state n F A_arr A_inst M Mnext words_next (i + 1 ) j extra_lim )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -26577,7 +28978,7 @@ forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst:
   “ ((i + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_reducedb_safety_wit_13_split_goal_2 :=
+Definition solver_reducedb_safety_wit_19_split_goal_2 :=
 forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (Mnext: msolver) (words_next: (@list Z)) (i: Z) (extra_lim: fp64) (j: Z) (learnts: Z)  (PreH1 : (db_compaction_step Mcur (Znth (i - 0 ) words 0) Mnext )) (PreH2 : (solver_reducedb_loop_state n F A_arr A_inst M Mnext words_next (i + 1 ) j extra_lim )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -26598,6 +28999,30 @@ forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst:
   **  (solver_db_mutation_frame_at s Mnext levels_ptr )
 |--
   “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_reducedb_safety_wit_20 :=
+forall (levels_ptr: Z) (wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (reasons_ptr: Z) (Mcur: msolver) (words: (@list Z)) (Mnext: msolver) (words_next: (@list Z)) (i: Z) (extra_lim: fp64) (j: Z) (learnts: Z)  (PreH1 : (db_compaction_step Mcur (Znth (i - 0 ) words 0) Mnext )) (PreH2 : (solver_reducedb_loop_state n F A_arr A_inst M Mnext words_next (i + 1 ) j extra_lim )),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "extra_lim" ) )) # Double  |-> extra_lim)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> (ms_size (Mnext)))
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mnext)))
+  **  ((&((s)  # "solver_t" ->ₛ "wlists")) # Ptr  |-> wl)
+  **  (wlists_rep wl (ms_size (Mnext)) (ms_wm (Mnext)) )
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  (PtrArray.seg reasons_ptr 0 (ms_size (Mnext)) (ms_reason_words (Mnext)) )
+  **  (solver_ptr_tail reasons_ptr (ms_size (Mnext)) (ms_cap (Mnext)) )
+  **  ((( &( "learnts" ) )) # Ptr  |-> learnts)
+  **  (Vecp.rep_ptr &((s)  # "solver_t" ->ₛ "learnts") learnts words_next )
+  **  (clause_db_rep (ms_learnt (Mnext)) )
+  **  (stats_rep &((s)  # "solver_t" ->ₛ "stats") (ms_stats (Mnext)) )
+  **  (solver_db_mutation_frame_at s Mnext levels_ptr )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_reducedb_entail_wit_1 :=
@@ -32072,6 +34497,21 @@ forall (db: dbmap) (activities: (@list fp32)) (origin: (@list Z)) (array: Z) (si
 .
 
 Definition selectionsort_safety_wit_8 :=
+forall (db: dbmap) (activities: (@list fp32)) (origin: (@list Z)) (array: Z) (size: Z) (current: (@list Z)) (best_i: Z) (j: Z) (i: Z) (retval: Z)  (PreH1 : (retval < 0)) (PreH2 : (learnt_cmp_result db activities (Znth (j - 0 ) current 0) (Znth (best_i - 0 ) current 0) retval )) (PreH3 : (j < size)) (PreH4 : (selectionsort_inner_inv db activities origin current size i j best_i )) (PreH5 : (((@Zlength Z) (current)) = size)) (PreH6 : (0 <= i)) (PreH7 : (i < (size - 1 ))) (PreH8 : (i <= best_i)) (PreH9 : (best_i < j)) (PreH10 : ((i + 1 ) <= j)) (PreH11 : (j <= size)),
+  (learnt_sort_rep db activities )
+  **  (PtrArray.seg array 0 size current )
+  **  ((( &( "array" ) )) # Ptr  |-> array)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "best_i" ) )) # Int  |-> j)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "tmp" ) )) # Ptr  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition selectionsort_safety_wit_9 :=
 forall (db: dbmap) (activities: (@list fp32)) (origin: (@list Z)) (array: Z) (size: Z) (current: (@list Z)) (best_i: Z) (j: Z) (i: Z) (retval: Z)  (PreH1 : (retval >= 0)) (PreH2 : (learnt_cmp_result db activities (Znth (j - 0 ) current 0) (Znth (best_i - 0 ) current 0) retval )) (PreH3 : (j < size)) (PreH4 : (selectionsort_inner_inv db activities origin current size i j best_i )) (PreH5 : (((@Zlength Z) (current)) = size)) (PreH6 : (0 <= i)) (PreH7 : (i < (size - 1 ))) (PreH8 : (i <= best_i)) (PreH9 : (best_i < j)) (PreH10 : ((i + 1 ) <= j)) (PreH11 : (j <= size)),
   (learnt_sort_rep db activities )
   **  (PtrArray.seg array 0 size current )
@@ -32086,7 +34526,22 @@ forall (db: dbmap) (activities: (@list fp32)) (origin: (@list Z)) (array: Z) (si
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition selectionsort_safety_wit_9 :=
+Definition selectionsort_safety_wit_10 :=
+forall (db: dbmap) (activities: (@list fp32)) (origin: (@list Z)) (array: Z) (size: Z) (current: (@list Z)) (best_i: Z) (j: Z) (i: Z) (retval: Z)  (PreH1 : (retval >= 0)) (PreH2 : (learnt_cmp_result db activities (Znth (j - 0 ) current 0) (Znth (best_i - 0 ) current 0) retval )) (PreH3 : (j < size)) (PreH4 : (selectionsort_inner_inv db activities origin current size i j best_i )) (PreH5 : (((@Zlength Z) (current)) = size)) (PreH6 : (0 <= i)) (PreH7 : (i < (size - 1 ))) (PreH8 : (i <= best_i)) (PreH9 : (best_i < j)) (PreH10 : ((i + 1 ) <= j)) (PreH11 : (j <= size)),
+  (learnt_sort_rep db activities )
+  **  (PtrArray.seg array 0 size current )
+  **  ((( &( "array" ) )) # Ptr  |-> array)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "best_i" ) )) # Int  |-> best_i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "tmp" ) )) # Ptr  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition selectionsort_safety_wit_11 :=
 forall (db: dbmap) (activities: (@list fp32)) (origin: (@list Z)) (array: Z) (size: Z) (current: (@list Z)) (best_i: Z) (j: Z) (i: Z)  (PreH1 : (j >= size)) (PreH2 : (selectionsort_inner_inv db activities origin current size i j best_i )) (PreH3 : (((@Zlength Z) (current)) = size)) (PreH4 : (0 <= i)) (PreH5 : (i < (size - 1 ))) (PreH6 : (i <= best_i)) (PreH7 : (best_i < j)) (PreH8 : ((i + 1 ) <= j)) (PreH9 : (j <= size)),
   (PtrArray.full array size ((@replace_Znth Z) (best_i) ((Znth (i - 0 ) current 0)) (((@replace_Znth Z) (i) ((Znth (best_i - 0 ) current 0)) (current)))) )
   **  ((( &( "array" ) )) # Ptr  |-> array)
@@ -32099,6 +34554,21 @@ forall (db: dbmap) (activities: (@list fp32)) (origin: (@list Z)) (array: Z) (si
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition selectionsort_safety_wit_12 :=
+forall (db: dbmap) (activities: (@list fp32)) (origin: (@list Z)) (array: Z) (size: Z) (current: (@list Z)) (best_i: Z) (j: Z) (i: Z)  (PreH1 : (j >= size)) (PreH2 : (selectionsort_inner_inv db activities origin current size i j best_i )) (PreH3 : (((@Zlength Z) (current)) = size)) (PreH4 : (0 <= i)) (PreH5 : (i < (size - 1 ))) (PreH6 : (i <= best_i)) (PreH7 : (best_i < j)) (PreH8 : ((i + 1 ) <= j)) (PreH9 : (j <= size)),
+  (PtrArray.full array size ((@replace_Znth Z) (best_i) ((Znth (i - 0 ) current 0)) (((@replace_Znth Z) (i) ((Znth (best_i - 0 ) current 0)) (current)))) )
+  **  ((( &( "array" ) )) # Ptr  |-> array)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "best_i" ) )) # Int  |-> best_i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (learnt_sort_rep db activities )
+  **  ((( &( "tmp" ) )) # Ptr  |-> (Znth (i - 0 ) current 0))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition selectionsort_entail_wit_1 :=
@@ -32555,6 +35025,23 @@ forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (a
 .
 
 Definition sortrnd_safety_wit_6 :=
+forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (array: Z) (size: Z) (seed: Z) (current: (@list Z)) (seed_value_now: fp64) (seed_shadow_now: Z) (j: Z) (i: Z) (pivot: Z)  (PreH1 : (sortrnd_partition_inv srt_db srt_activities srt_origin current size pivot i j )) (PreH2 : (((@Zlength Z) (current)) = size)) (PreH3 : ((-1) <= i)) (PreH4 : (i < j)) (PreH5 : (0 < j)) (PreH6 : (j <= size)) (PreH7 : (size <= INT_MAX)) (PreH8 : (fp64_eq seed_value_now (Z_to_fp64 (seed_shadow_now)))) (PreH9 : (1 <= seed_shadow_now)) (PreH10 : (seed_shadow_now <= 2147483646)),
+  ((( &( "array" ) )) # Ptr  |-> array)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "seed" ) )) # Ptr  |-> seed)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pivot" ) )) # Ptr  |-> pivot)
+  **  (PtrArray.seg array 0 size current )
+  **  (learnt_sort_rep srt_db srt_activities )
+  **  ((seed) # Double  |-> seed_value_now)
+  **  ((( &( "tmp" ) )) # Ptr  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sortrnd_safety_wit_7 :=
 forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (array: Z) (size: Z) (seed: Z) (current: (@list Z)) (seed_value_now: fp64) (seed_shadow_now: Z) (j: Z) (i: Z) (pivot: Z) (retval: Z)  (PreH1 : (retval < 0)) (PreH2 : (learnt_cmp_result srt_db srt_activities (Znth (i - 0 ) current 0) pivot retval )) (PreH3 : (sortrnd_left_scan_inv srt_db srt_activities srt_origin current size pivot (i - 1 ) j )) (PreH4 : (((@Zlength Z) (current)) = size)) (PreH5 : (0 <= i)) (PreH6 : (i < size)) (PreH7 : (size <= INT_MAX)) (PreH8 : (0 < j)) (PreH9 : (j <= size)) (PreH10 : (fp64_eq seed_value_now (Z_to_fp64 (seed_shadow_now)))) (PreH11 : (1 <= seed_shadow_now)) (PreH12 : (seed_shadow_now <= 2147483646)),
   (learnt_sort_rep srt_db srt_activities )
   **  (PtrArray.seg array 0 size current )
@@ -32571,7 +35058,24 @@ forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (a
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition sortrnd_safety_wit_7 :=
+Definition sortrnd_safety_wit_8 :=
+forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (array: Z) (size: Z) (seed: Z) (current: (@list Z)) (seed_value_now: fp64) (seed_shadow_now: Z) (j: Z) (i: Z) (pivot: Z) (retval: Z)  (PreH1 : (retval < 0)) (PreH2 : (learnt_cmp_result srt_db srt_activities (Znth (i - 0 ) current 0) pivot retval )) (PreH3 : (sortrnd_left_scan_inv srt_db srt_activities srt_origin current size pivot (i - 1 ) j )) (PreH4 : (((@Zlength Z) (current)) = size)) (PreH5 : (0 <= i)) (PreH6 : (i < size)) (PreH7 : (size <= INT_MAX)) (PreH8 : (0 < j)) (PreH9 : (j <= size)) (PreH10 : (fp64_eq seed_value_now (Z_to_fp64 (seed_shadow_now)))) (PreH11 : (1 <= seed_shadow_now)) (PreH12 : (seed_shadow_now <= 2147483646)),
+  (learnt_sort_rep srt_db srt_activities )
+  **  (PtrArray.seg array 0 size current )
+  **  ((( &( "array" ) )) # Ptr  |-> array)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "seed" ) )) # Ptr  |-> seed)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pivot" ) )) # Ptr  |-> pivot)
+  **  ((seed) # Double  |-> seed_value_now)
+  **  ((( &( "tmp" ) )) # Ptr  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sortrnd_safety_wit_9 :=
 forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (array: Z) (size: Z) (seed: Z) (current: (@list Z)) (seed_value_now: fp64) (seed_shadow_now: Z) (j: Z) (i: Z) (pivot: Z) (retval: Z)  (PreH1 : (learnt_cmp_result srt_db srt_activities (Znth (i - 0 ) current 0) pivot retval )) (PreH2 : (sortrnd_left_scan_inv srt_db srt_activities srt_origin current size pivot (i - 1 ) j )) (PreH3 : (((@Zlength Z) (current)) = size)) (PreH4 : (0 <= i)) (PreH5 : (i < size)) (PreH6 : (size <= INT_MAX)) (PreH7 : (0 < j)) (PreH8 : (j <= size)) (PreH9 : (fp64_eq seed_value_now (Z_to_fp64 (seed_shadow_now)))) (PreH10 : (1 <= seed_shadow_now)) (PreH11 : (seed_shadow_now <= 2147483646)),
   (learnt_sort_rep srt_db srt_activities )
   **  (PtrArray.seg array 0 size current )
@@ -32588,7 +35092,7 @@ forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (a
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sortrnd_safety_wit_8 :=
+Definition sortrnd_safety_wit_10 :=
 forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (array: Z) (size: Z) (seed: Z) (current: (@list Z)) (seed_value_now: fp64) (seed_shadow_now: Z) (j: Z) (i: Z) (pivot: Z) (retval: Z)  (PreH1 : (retval >= 0)) (PreH2 : (learnt_cmp_result srt_db srt_activities (Znth (i - 0 ) current 0) pivot retval )) (PreH3 : (sortrnd_left_scan_inv srt_db srt_activities srt_origin current size pivot (i - 1 ) j )) (PreH4 : (((@Zlength Z) (current)) = size)) (PreH5 : (0 <= i)) (PreH6 : (i < size)) (PreH7 : (size <= INT_MAX)) (PreH8 : (0 < j)) (PreH9 : (j <= size)) (PreH10 : (fp64_eq seed_value_now (Z_to_fp64 (seed_shadow_now)))) (PreH11 : (1 <= seed_shadow_now)) (PreH12 : (seed_shadow_now <= 2147483646)),
   (learnt_sort_rep srt_db srt_activities )
   **  (PtrArray.seg array 0 size current )
@@ -32605,7 +35109,24 @@ forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (a
   &&  “ ((INT_MIN) <= (j - 1 )) ”
 .
 
-Definition sortrnd_safety_wit_9 :=
+Definition sortrnd_safety_wit_11 :=
+forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (array: Z) (size: Z) (seed: Z) (current: (@list Z)) (seed_value_now: fp64) (seed_shadow_now: Z) (j: Z) (i: Z) (pivot: Z) (retval: Z)  (PreH1 : (retval >= 0)) (PreH2 : (learnt_cmp_result srt_db srt_activities (Znth (i - 0 ) current 0) pivot retval )) (PreH3 : (sortrnd_left_scan_inv srt_db srt_activities srt_origin current size pivot (i - 1 ) j )) (PreH4 : (((@Zlength Z) (current)) = size)) (PreH5 : (0 <= i)) (PreH6 : (i < size)) (PreH7 : (size <= INT_MAX)) (PreH8 : (0 < j)) (PreH9 : (j <= size)) (PreH10 : (fp64_eq seed_value_now (Z_to_fp64 (seed_shadow_now)))) (PreH11 : (1 <= seed_shadow_now)) (PreH12 : (seed_shadow_now <= 2147483646)),
+  (learnt_sort_rep srt_db srt_activities )
+  **  (PtrArray.seg array 0 size current )
+  **  ((( &( "array" ) )) # Ptr  |-> array)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "seed" ) )) # Ptr  |-> seed)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pivot" ) )) # Ptr  |-> pivot)
+  **  ((seed) # Double  |-> seed_value_now)
+  **  ((( &( "tmp" ) )) # Ptr  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sortrnd_safety_wit_12 :=
 forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (array: Z) (size: Z) (seed: Z) (current: (@list Z)) (seed_value_now: fp64) (seed_shadow_now: Z) (j: Z) (i: Z) (pivot: Z) (retval: Z)  (PreH1 : (retval < 0)) (PreH2 : (learnt_cmp_result srt_db srt_activities pivot (Znth (j - 0 ) current 0) retval )) (PreH3 : (sortrnd_right_scan_inv srt_db srt_activities srt_origin current size pivot i (j + 1 ) )) (PreH4 : (((@Zlength Z) (current)) = size)) (PreH5 : (0 <= i)) (PreH6 : (i < size)) (PreH7 : (size <= INT_MAX)) (PreH8 : (0 <= j)) (PreH9 : (j < size)) (PreH10 : (fp64_eq seed_value_now (Z_to_fp64 (seed_shadow_now)))) (PreH11 : (1 <= seed_shadow_now)) (PreH12 : (seed_shadow_now <= 2147483646)),
   (learnt_sort_rep srt_db srt_activities )
   **  (PtrArray.seg array 0 size current )
@@ -32622,7 +35143,24 @@ forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (a
   &&  “ ((INT_MIN) <= (j - 1 )) ”
 .
 
-Definition sortrnd_safety_wit_10 :=
+Definition sortrnd_safety_wit_13 :=
+forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (array: Z) (size: Z) (seed: Z) (current: (@list Z)) (seed_value_now: fp64) (seed_shadow_now: Z) (j: Z) (i: Z) (pivot: Z) (retval: Z)  (PreH1 : (retval < 0)) (PreH2 : (learnt_cmp_result srt_db srt_activities pivot (Znth (j - 0 ) current 0) retval )) (PreH3 : (sortrnd_right_scan_inv srt_db srt_activities srt_origin current size pivot i (j + 1 ) )) (PreH4 : (((@Zlength Z) (current)) = size)) (PreH5 : (0 <= i)) (PreH6 : (i < size)) (PreH7 : (size <= INT_MAX)) (PreH8 : (0 <= j)) (PreH9 : (j < size)) (PreH10 : (fp64_eq seed_value_now (Z_to_fp64 (seed_shadow_now)))) (PreH11 : (1 <= seed_shadow_now)) (PreH12 : (seed_shadow_now <= 2147483646)),
+  (learnt_sort_rep srt_db srt_activities )
+  **  (PtrArray.seg array 0 size current )
+  **  ((( &( "array" ) )) # Ptr  |-> array)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "seed" ) )) # Ptr  |-> seed)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pivot" ) )) # Ptr  |-> pivot)
+  **  ((seed) # Double  |-> seed_value_now)
+  **  ((( &( "tmp" ) )) # Ptr  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sortrnd_safety_wit_14 :=
 forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (array: Z) (size: Z) (seed: Z) (current: (@list Z)) (seed_value_now: fp64) (seed_shadow_now: Z) (j: Z) (i: Z) (pivot: Z) (retval: Z)  (PreH1 : (learnt_cmp_result srt_db srt_activities pivot (Znth (j - 0 ) current 0) retval )) (PreH2 : (sortrnd_right_scan_inv srt_db srt_activities srt_origin current size pivot i (j + 1 ) )) (PreH3 : (((@Zlength Z) (current)) = size)) (PreH4 : (0 <= i)) (PreH5 : (i < size)) (PreH6 : (size <= INT_MAX)) (PreH7 : (0 <= j)) (PreH8 : (j < size)) (PreH9 : (fp64_eq seed_value_now (Z_to_fp64 (seed_shadow_now)))) (PreH10 : (1 <= seed_shadow_now)) (PreH11 : (seed_shadow_now <= 2147483646)),
   (learnt_sort_rep srt_db srt_activities )
   **  (PtrArray.seg array 0 size current )
@@ -32639,7 +35177,7 @@ forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (a
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sortrnd_safety_wit_11 :=
+Definition sortrnd_safety_wit_15 :=
 forall (srt_db: dbmap) (srt_activities: (@list fp32)) (srt_origin: (@list Z)) (array: Z) (size: Z) (seed: Z) (current: (@list Z)) (seed_split: fp64) (seed_shadow_split: Z) (left: (@list Z)) (right: (@list Z)) (left_after: (@list Z)) (seed_after_left: fp64) (shadow_after_left: Z) (seed_value_now: fp64) (seed_shadow_now: Z) (j: Z) (i: Z) (pivot: Z) (retval: Z) (current_2: (@list Z)) (seed_value1: fp64) (seed_shadow1: Z)  (PreH1 : ((@Permutation Z) left left_after )) (PreH2 : (((@Zlength Z) (left_after)) = i)) (PreH3 : (fp64_eq seed_after_left (Z_to_fp64 (shadow_after_left)))) (PreH4 : (1 <= shadow_after_left)) (PreH5 : (shadow_after_left <= 2147483646)) (PreH6 : ((@Permutation Z) left current_2 )) (PreH7 : (((@Zlength Z) (current_2)) = i)) (PreH8 : (fp64_eq seed_value1 (Z_to_fp64 (seed_shadow1)))) (PreH9 : (1 <= seed_shadow1)) (PreH10 : (seed_shadow1 <= 2147483646)) (PreH11 : (sortrnd_split srt_db srt_origin current left right size i )) (PreH12 : ((@Permutation Z) srt_origin current )) (PreH13 : (((@Zlength Z) (current)) = size)) (PreH14 : (0 <= i)) (PreH15 : (i <= size)) (PreH16 : (learnt_sort_context srt_db srt_activities )) (PreH17 : (learnt_sort_segment_domain srt_db current )) (PreH18 : (fp64_eq seed_split (Z_to_fp64 (seed_shadow_split)))) (PreH19 : (1 <= seed_shadow_split)) (PreH20 : (seed_shadow_split <= 2147483646)) (PreH21 : (i >= j)) (PreH22 : (retval >= 0)) (PreH23 : (learnt_cmp_result srt_db srt_activities pivot (Znth (j - 0 ) current 0) retval )) (PreH24 : (sortrnd_right_scan_inv srt_db srt_activities srt_origin current size pivot i (j + 1 ) )) (PreH25 : (((@Zlength Z) (current)) = size)) (PreH26 : (0 <= i)) (PreH27 : (i < size)) (PreH28 : (size <= INT_MAX)) (PreH29 : (0 <= j)) (PreH30 : (j < size)) (PreH31 : (fp64_eq seed_value_now (Z_to_fp64 (seed_shadow_now)))) (PreH32 : (1 <= seed_shadow_now)) (PreH33 : (seed_shadow_now <= 2147483646)),
   ((( &( "size" ) )) # Int  |-> size)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -34336,6 +36874,7 @@ Axiom proof_of_order_select_safety_wit_37 : order_select_safety_wit_37.
 Axiom proof_of_order_select_safety_wit_38 : order_select_safety_wit_38.
 Axiom proof_of_order_select_safety_wit_39 : order_select_safety_wit_39.
 Axiom proof_of_order_select_safety_wit_40 : order_select_safety_wit_40.
+Axiom proof_of_order_select_safety_wit_41 : order_select_safety_wit_41.
 Axiom proof_of_order_select_entail_wit_1 : order_select_entail_wit_1.
 Axiom proof_of_order_select_entail_wit_2_1 : order_select_entail_wit_2_1.
 Axiom proof_of_order_select_entail_wit_2_2 : order_select_entail_wit_2_2.
@@ -34427,6 +36966,7 @@ Axiom proof_of_act_var_rescale_safety_wit_1 : act_var_rescale_safety_wit_1.
 Axiom proof_of_act_var_rescale_safety_wit_2 : act_var_rescale_safety_wit_2.
 Axiom proof_of_act_var_rescale_safety_wit_3 : act_var_rescale_safety_wit_3.
 Axiom proof_of_act_var_rescale_safety_wit_4 : act_var_rescale_safety_wit_4.
+Axiom proof_of_act_var_rescale_safety_wit_5 : act_var_rescale_safety_wit_5.
 Axiom proof_of_act_var_rescale_entail_wit_1 : act_var_rescale_entail_wit_1.
 Axiom proof_of_act_var_rescale_entail_wit_2 : act_var_rescale_entail_wit_2.
 Axiom proof_of_act_var_rescale_return_wit_1 : act_var_rescale_return_wit_1.
@@ -34447,6 +36987,7 @@ Axiom proof_of_act_var_bump_partial_solve_wit_6 : act_var_bump_partial_solve_wit
 Axiom proof_of_act_var_decay_return_wit_1 : act_var_decay_return_wit_1.
 Axiom proof_of_act_clause_rescale_safety_wit_1 : act_clause_rescale_safety_wit_1.
 Axiom proof_of_act_clause_rescale_safety_wit_2 : act_clause_rescale_safety_wit_2.
+Axiom proof_of_act_clause_rescale_safety_wit_3 : act_clause_rescale_safety_wit_3.
 Axiom proof_of_act_clause_rescale_entail_wit_1 : act_clause_rescale_entail_wit_1.
 Axiom proof_of_act_clause_rescale_entail_wit_2 : act_clause_rescale_entail_wit_2.
 Axiom proof_of_act_clause_rescale_return_wit_1 : act_clause_rescale_return_wit_1.
@@ -34521,6 +37062,7 @@ Axiom proof_of_clause_new_safety_wit_42 : clause_new_safety_wit_42.
 Axiom proof_of_clause_new_safety_wit_43 : clause_new_safety_wit_43.
 Axiom proof_of_clause_new_safety_wit_44 : clause_new_safety_wit_44.
 Axiom proof_of_clause_new_safety_wit_45 : clause_new_safety_wit_45.
+Axiom proof_of_clause_new_safety_wit_46 : clause_new_safety_wit_46.
 Axiom proof_of_clause_new_entail_wit_1 : clause_new_entail_wit_1.
 Axiom proof_of_clause_new_entail_wit_2 : clause_new_entail_wit_2.
 Axiom proof_of_clause_new_entail_wit_3_1 : clause_new_entail_wit_3_1.
@@ -34604,6 +37146,10 @@ Axiom proof_of_clause_remove_safety_wit_19 : clause_remove_safety_wit_19.
 Axiom proof_of_clause_remove_safety_wit_20 : clause_remove_safety_wit_20.
 Axiom proof_of_clause_remove_safety_wit_21 : clause_remove_safety_wit_21.
 Axiom proof_of_clause_remove_safety_wit_22 : clause_remove_safety_wit_22.
+Axiom proof_of_clause_remove_safety_wit_23 : clause_remove_safety_wit_23.
+Axiom proof_of_clause_remove_safety_wit_24 : clause_remove_safety_wit_24.
+Axiom proof_of_clause_remove_safety_wit_25 : clause_remove_safety_wit_25.
+Axiom proof_of_clause_remove_safety_wit_26 : clause_remove_safety_wit_26.
 Axiom proof_of_clause_remove_entail_wit_1 : clause_remove_entail_wit_1.
 Axiom proof_of_clause_remove_return_wit_1 : clause_remove_return_wit_1.
 Axiom proof_of_clause_remove_return_wit_2 : clause_remove_return_wit_2.
@@ -34672,6 +37218,8 @@ Axiom proof_of_clause_simplify_safety_wit_8 : clause_simplify_safety_wit_8.
 Axiom proof_of_clause_simplify_safety_wit_9 : clause_simplify_safety_wit_9.
 Axiom proof_of_clause_simplify_safety_wit_10 : clause_simplify_safety_wit_10.
 Axiom proof_of_clause_simplify_safety_wit_11 : clause_simplify_safety_wit_11.
+Axiom proof_of_clause_simplify_safety_wit_12 : clause_simplify_safety_wit_12.
+Axiom proof_of_clause_simplify_safety_wit_13 : clause_simplify_safety_wit_13.
 Axiom proof_of_clause_simplify_entail_wit_1 : clause_simplify_entail_wit_1.
 Axiom proof_of_clause_simplify_entail_wit_2_1 : clause_simplify_entail_wit_2_1.
 Axiom proof_of_clause_simplify_entail_wit_2_2 : clause_simplify_entail_wit_2_2.
@@ -34752,6 +37300,13 @@ Axiom proof_of_solver_reducedb_safety_wit_10 : solver_reducedb_safety_wit_10.
 Axiom proof_of_solver_reducedb_safety_wit_11 : solver_reducedb_safety_wit_11.
 Axiom proof_of_solver_reducedb_safety_wit_12 : solver_reducedb_safety_wit_12.
 Axiom proof_of_solver_reducedb_safety_wit_13 : solver_reducedb_safety_wit_13.
+Axiom proof_of_solver_reducedb_safety_wit_14 : solver_reducedb_safety_wit_14.
+Axiom proof_of_solver_reducedb_safety_wit_15 : solver_reducedb_safety_wit_15.
+Axiom proof_of_solver_reducedb_safety_wit_16 : solver_reducedb_safety_wit_16.
+Axiom proof_of_solver_reducedb_safety_wit_17 : solver_reducedb_safety_wit_17.
+Axiom proof_of_solver_reducedb_safety_wit_18 : solver_reducedb_safety_wit_18.
+Axiom proof_of_solver_reducedb_safety_wit_19 : solver_reducedb_safety_wit_19.
+Axiom proof_of_solver_reducedb_safety_wit_20 : solver_reducedb_safety_wit_20.
 Axiom proof_of_solver_reducedb_entail_wit_1 : solver_reducedb_entail_wit_1.
 Axiom proof_of_solver_reducedb_entail_wit_2_1 : solver_reducedb_entail_wit_2_1.
 Axiom proof_of_solver_reducedb_entail_wit_2_2 : solver_reducedb_entail_wit_2_2.
@@ -34846,6 +37401,9 @@ Axiom proof_of_selectionsort_safety_wit_6 : selectionsort_safety_wit_6.
 Axiom proof_of_selectionsort_safety_wit_7 : selectionsort_safety_wit_7.
 Axiom proof_of_selectionsort_safety_wit_8 : selectionsort_safety_wit_8.
 Axiom proof_of_selectionsort_safety_wit_9 : selectionsort_safety_wit_9.
+Axiom proof_of_selectionsort_safety_wit_10 : selectionsort_safety_wit_10.
+Axiom proof_of_selectionsort_safety_wit_11 : selectionsort_safety_wit_11.
+Axiom proof_of_selectionsort_safety_wit_12 : selectionsort_safety_wit_12.
 Axiom proof_of_selectionsort_entail_wit_1 : selectionsort_entail_wit_1.
 Axiom proof_of_selectionsort_entail_wit_2 : selectionsort_entail_wit_2.
 Axiom proof_of_selectionsort_entail_wit_3_1 : selectionsort_entail_wit_3_1.
@@ -34871,6 +37429,10 @@ Axiom proof_of_sortrnd_safety_wit_8 : sortrnd_safety_wit_8.
 Axiom proof_of_sortrnd_safety_wit_9 : sortrnd_safety_wit_9.
 Axiom proof_of_sortrnd_safety_wit_10 : sortrnd_safety_wit_10.
 Axiom proof_of_sortrnd_safety_wit_11 : sortrnd_safety_wit_11.
+Axiom proof_of_sortrnd_safety_wit_12 : sortrnd_safety_wit_12.
+Axiom proof_of_sortrnd_safety_wit_13 : sortrnd_safety_wit_13.
+Axiom proof_of_sortrnd_safety_wit_14 : sortrnd_safety_wit_14.
+Axiom proof_of_sortrnd_safety_wit_15 : sortrnd_safety_wit_15.
 Axiom proof_of_sortrnd_entail_wit_1 : sortrnd_entail_wit_1.
 Axiom proof_of_sortrnd_entail_wit_2 : sortrnd_entail_wit_2.
 Axiom proof_of_sortrnd_entail_wit_3 : sortrnd_entail_wit_3.

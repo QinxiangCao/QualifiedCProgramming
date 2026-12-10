@@ -1,5 +1,4 @@
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Logic.Classical_Pred_Type.
+From Stdlib Require Import Classical_Prop Classical_Pred_Type.
 Require Import Logic.lib.Bijection.
 Require Import Logic.lib.Countable.
 Require Import Logic.GeneralLogic.Base.
@@ -27,7 +26,7 @@ Require Import Logic.SeparationLogic.Model.SeparationAlgebra.
 Require Import Logic.SeparationLogic.Model.OrderedSA.
 Require Import Logic.SeparationLogic.Semantics.FlatSemantics.
 Require Import Logic.SeparationLogic.Complete.ContextProperty_Flat.
-Require Import Morphisms.
+From Corelib Require Import Morphisms.
 
 Local Open Scope logic_base.
 Local Open Scope syntax.

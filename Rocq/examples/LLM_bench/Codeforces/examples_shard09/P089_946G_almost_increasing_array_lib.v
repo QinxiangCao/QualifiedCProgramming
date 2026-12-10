@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -225,9 +223,7 @@ Definition RankSearchState (l : list Z) (v lo hi : Z) : Prop :=
 
 Notation mono_nondec := AUXLib.MonotonicList.mono_nondec.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.ZArith.Zbitwise.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Zbitwise Psatz.
 Lemma lowbit_positive__bit_update_fenwick :
   forall x, 0 < x -> 0 < MaxBitLowbit x.
 Proof.

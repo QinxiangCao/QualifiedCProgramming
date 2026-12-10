@@ -40,6 +40,9 @@ theorem proof_of_matrix_equal_gmp_safety_wit_11 : SimpleC.EE.test_code_verify.ma
 theorem proof_of_matrix_equal_gmp_safety_wit_12 : SimpleC.EE.test_code_verify.matrix_equal_gmp_goal.matrix_equal_gmp_safety_wit_12 := by
   sorry
 
+theorem proof_of_matrix_equal_gmp_safety_wit_13 : SimpleC.EE.test_code_verify.matrix_equal_gmp_goal.matrix_equal_gmp_safety_wit_13 := by
+  sorry
+
 theorem proof_of_matrix_equal_gmp_partial_solve_wit_1 : SimpleC.EE.test_code_verify.matrix_equal_gmp_goal.matrix_equal_gmp_partial_solve_wit_1 := by
   sorry
 

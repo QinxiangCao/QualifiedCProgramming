@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -129,8 +127,7 @@ Definition CollisionClosurePrefix
           (cell = cell_cursor /\ i < core_done))))) /\
     (Znth i times 0 <> t -> Znth i times 0 = Znth i old 0).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import Lia Classical_Prop.
 Lemma lock_times_through_zero__solver_init :
   forall (ins : list (list Z)) (times : list Z),
     Zlength times = Zlength ins ->

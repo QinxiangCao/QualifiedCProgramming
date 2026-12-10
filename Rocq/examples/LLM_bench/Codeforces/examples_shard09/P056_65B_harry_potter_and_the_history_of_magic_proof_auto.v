@@ -169,6 +169,48 @@ Proof. Admitted.
 Lemma proof_of_next_year_safety_wit_67 : next_year_safety_wit_67.
 Proof. Admitted.
 
+Lemma proof_of_next_year_safety_wit_68 : next_year_safety_wit_68.
+Proof. Admitted.
+
+Lemma proof_of_next_year_safety_wit_69 : next_year_safety_wit_69.
+Proof. Admitted.
+
+Lemma proof_of_next_year_safety_wit_70 : next_year_safety_wit_70.
+Proof. Admitted.
+
+Lemma proof_of_next_year_safety_wit_71 : next_year_safety_wit_71.
+Proof. Admitted.
+
+Lemma proof_of_next_year_safety_wit_72 : next_year_safety_wit_72.
+Proof. Admitted.
+
+Lemma proof_of_next_year_safety_wit_73 : next_year_safety_wit_73.
+Proof. Admitted.
+
+Lemma proof_of_next_year_safety_wit_74 : next_year_safety_wit_74.
+Proof. Admitted.
+
+Lemma proof_of_next_year_safety_wit_75 : next_year_safety_wit_75.
+Proof. Admitted.
+
+Lemma proof_of_next_year_safety_wit_76 : next_year_safety_wit_76.
+Proof. Admitted.
+
+Lemma proof_of_next_year_safety_wit_77 : next_year_safety_wit_77.
+Proof. Admitted.
+
+Lemma proof_of_next_year_safety_wit_78 : next_year_safety_wit_78.
+Proof. Admitted.
+
+Lemma proof_of_next_year_safety_wit_79 : next_year_safety_wit_79.
+Proof. Admitted.
+
+Lemma proof_of_next_year_safety_wit_80 : next_year_safety_wit_80.
+Proof. Admitted.
+
+Lemma proof_of_next_year_safety_wit_81 : next_year_safety_wit_81.
+Proof. Admitted.
+
 Lemma proof_of_next_year_partial_solve_wit_1 : next_year_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -224,6 +266,9 @@ Lemma proof_of_solver_safety_wit_5 : solver_safety_wit_5.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_6 : solver_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_7 : solver_safety_wit_7.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.

@@ -21,6 +21,9 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.quicksort_lomuto_index.quic
   proof_of_partition_safety_wit_7 := SimpleC.EE.LLM_bench.Algorithms.quicksort_lomuto_index.quicksort_proof_auto.proof_of_partition_safety_wit_7
   proof_of_partition_safety_wit_8 := SimpleC.EE.LLM_bench.Algorithms.quicksort_lomuto_index.quicksort_proof_auto.proof_of_partition_safety_wit_8
   proof_of_partition_safety_wit_9 := SimpleC.EE.LLM_bench.Algorithms.quicksort_lomuto_index.quicksort_proof_auto.proof_of_partition_safety_wit_9
+  proof_of_partition_safety_wit_10 := SimpleC.EE.LLM_bench.Algorithms.quicksort_lomuto_index.quicksort_proof_auto.proof_of_partition_safety_wit_10
+  proof_of_partition_safety_wit_11 := SimpleC.EE.LLM_bench.Algorithms.quicksort_lomuto_index.quicksort_proof_auto.proof_of_partition_safety_wit_11
+  proof_of_partition_safety_wit_12 := SimpleC.EE.LLM_bench.Algorithms.quicksort_lomuto_index.quicksort_proof_auto.proof_of_partition_safety_wit_12
   proof_of_partition_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Algorithms.quicksort_lomuto_index.quicksort_proof_auto.proof_of_partition_partial_solve_wit_1
   proof_of_partition_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Algorithms.quicksort_lomuto_index.quicksort_proof_auto.proof_of_partition_partial_solve_wit_2
   proof_of_partition_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Algorithms.quicksort_lomuto_index.quicksort_proof_auto.proof_of_partition_partial_solve_wit_3

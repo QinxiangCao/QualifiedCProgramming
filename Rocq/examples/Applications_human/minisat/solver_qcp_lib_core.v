@@ -1,9 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import Coq.setoid_ring.Field.
-Require Import Coq.Arith.PeanoNat.
-Require Import Coq.Arith.Wf_nat.
-Require Import Coq.Logic.FunctionalExtensionality.
-From Coq Require Reals SpecFloat.
+From Stdlib Require Import Field PeanoNat Wf_nat FunctionalExtensionality.
+From Stdlib Require Reals.
+From Corelib Require SpecFloat.
 From Flocq.Core Require Core.
 From Flocq.IEEE754 Require Import Binary.
 From CDCLLib Require Export cdcl_shared_lib.

@@ -953,13 +953,49 @@ forall (PreH1 : (((@Zlength Int) (l_u1)) = n)) (PreH2 : (((@Zlength Int) (l_v1))
   ** ((( &( "left" ) )) # Int |-> (left))
   ** ((( &( "right" ) )) # Int |-> (right))
   ** ((( &( "pivot_w" ) )) # Int |-> (pivot_w))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def partitionByWeight_safety_wit_3 : Prop :=
+  forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (((@Zlength Int) (l_u1)) = n)) (PreH2 : (((@Zlength Int) (l_v1)) = n)) (PreH3 : (((@Zlength Int) (l_w1)) = n)) (PreH4 : ((Znth j l_w1 (0 : Int)) < pivot_w)) (PreH5 : (j < right)) (PreH6 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n <= INT_MAX)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= right)) (PreH11 : (right < n)) (PreH12 : (left <= i)) (PreH13 : (i <= j)) (PreH14 : (j <= right)) (PreH15 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH16 : (Permutation edge_order edge_order1)) (PreH17 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH18 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH19 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH20 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
+  (intArray.full u n ((@replace_Znth Int) (j) ((Znth i l_u1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_u1 (0 : Int))) (l_u1)))))
+  ** (intArray.full v n ((@replace_Znth Int) (j) ((Znth i l_v1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_v1 (0 : Int))) (l_v1)))))
+  ** (intArray.full w n ((@replace_Znth Int) (j) ((Znth i l_w1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_w1 (0 : Int))) (l_w1)))))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "w" ) )) # Ptr |-> (w))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "pivot_w" ) )) # Int |-> (pivot_w))
   ** ((( &( "i" ) )) # Int |-> ((i + 1)))
   ** ((( &( "j" ) )) # Int |-> (j))
 |--
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def partitionByWeight_safety_wit_3 : Prop :=
+noncomputable def partitionByWeight_safety_wit_4 : Prop :=
+  forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (((@Zlength Int) (l_u1)) = n)) (PreH2 : (((@Zlength Int) (l_v1)) = n)) (PreH3 : (((@Zlength Int) (l_w1)) = n)) (PreH4 : ((Znth j l_w1 (0 : Int)) < pivot_w)) (PreH5 : (j < right)) (PreH6 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n <= INT_MAX)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= right)) (PreH11 : (right < n)) (PreH12 : (left <= i)) (PreH13 : (i <= j)) (PreH14 : (j <= right)) (PreH15 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH16 : (Permutation edge_order edge_order1)) (PreH17 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH18 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH19 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH20 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
+  (intArray.full u n ((@replace_Znth Int) (j) ((Znth i l_u1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_u1 (0 : Int))) (l_u1)))))
+  ** (intArray.full v n ((@replace_Znth Int) (j) ((Znth i l_v1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_v1 (0 : Int))) (l_v1)))))
+  ** (intArray.full w n ((@replace_Znth Int) (j) ((Znth i l_w1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_w1 (0 : Int))) (l_w1)))))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "w" ) )) # Ptr |-> (w))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "pivot_w" ) )) # Int |-> (pivot_w))
+  ** ((( &( "i" ) )) # Int |-> ((i + 1)))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def partitionByWeight_safety_wit_5 : Prop :=
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l_w1 (0 : Int)) >= pivot_w)) (PreH2 : (j < right)) (PreH3 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (left <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= right)) (PreH12 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH13 : (Permutation edge_order edge_order1)) (PreH14 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH15 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH16 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH17 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   (intArray.full w n l_w1)
@@ -976,6 +1012,24 @@ forall (PreH1 : ((Znth j l_w1 (0 : Int)) >= pivot_w)) (PreH2 : (j < right)) (Pre
 |--
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
+
+noncomputable def partitionByWeight_safety_wit_6 : Prop :=
+  forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l_w1 (0 : Int)) >= pivot_w)) (PreH2 : (j < right)) (PreH3 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (left <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= right)) (PreH12 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH13 : (Permutation edge_order edge_order1)) (PreH14 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH15 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH16 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH17 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
+  (intArray.full w n l_w1)
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "w" ) )) # Ptr |-> (w))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "pivot_w" ) )) # Int |-> (pivot_w))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full u n l_u1)
+  ** (intArray.full v n l_v1)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def partitionByWeight_entail_wit_1 : Prop :=
   (
@@ -2105,6 +2159,39 @@ forall (PreH1 : (root_u ≠ root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)
   “ ((INT_MIN) <= (chosen + 1)) ”
 
 noncomputable def kruskal_safety_wit_12 : Prop :=
+  forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (root_u : Int) (root_v : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
+forall (PreH1 : (root_u ≠ root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)) (PreH4 : ((0 : Int) <= chosen)) (PreH5 : (chosen <= (n - 1))) (PreH6 : (chosen < (n - 1))) (PreH7 : (edge_u = (Znth i l_u (0 : Int)))) (PreH8 : (edge_v = (Znth i l_v (0 : Int)))) (PreH9 : (edge_w = (Znth i l_w (0 : Int)))) (PreH10 : ((0 : Int) <= edge_u)) (PreH11 : (edge_u < n)) (PreH12 : ((0 : Int) <= edge_v)) (PreH13 : (edge_v < n)) (PreH14 : ((0 : Int) <= root_u)) (PreH15 : (root_u < n)) (PreH16 : ((0 : Int) <= root_v)) (PreH17 : (root_v < n)) (PreH18 : (root_u = (repr_of (edge_u)))) (PreH19 : (root_v = (repr_of (edge_v)))) (PreH20 : (2 <= n)) (PreH21 : (n < INT_MAX)) (PreH22 : (1 <= m)) (PreH23 : (m < INT_MAX)) (PreH24 : (array_graph n m orig_u orig_v orig_w g)) (PreH25 : (KruskalEnv g)) (PreH26 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH27 : (kruskal_scan_state g edge_order i chosen s)) (PreH28 : (kruskal_scan_phase g s chosen)) (PreH29 : (union_find_connectivity_matches_state g s repr_of)) (PreH30 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH31 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
+  (intArray.seg out_w (0 : Int) (chosen + 1) (l_out_w ++ (edge_w :: (@List.nil Int))))
+  ** (intArray.undef_seg out_w (chosen + 1) (n - 1))
+  ** (intArray.seg out_v (0 : Int) (chosen + 1) (l_out_v ++ (edge_v :: (@List.nil Int))))
+  ** (intArray.undef_seg out_v (chosen + 1) (n - 1))
+  ** (intArray.seg out_u (0 : Int) (chosen + 1) (l_out_u ++ (edge_u :: (@List.nil Int))))
+  ** (intArray.undef_seg out_u (chosen + 1) (n - 1))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "chosen" ) )) # Int |-> (chosen))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "edge_u" ) )) # Int |-> (edge_u))
+  ** ((( &( "edge_v" ) )) # Int |-> (edge_v))
+  ** ((( &( "edge_w" ) )) # Int |-> (edge_w))
+  ** ((( &( "root_u" ) )) # Int |-> (root_u))
+  ** ((( &( "root_v" ) )) # Int |-> (root_v))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "w" ) )) # Ptr |-> (w))
+  ** ((( &( "uf" ) )) # Ptr |-> (uf))
+  ** (UF uf n repr_of)
+  ** (intArray.full u m l_u)
+  ** (intArray.full v m l_v)
+  ** (intArray.full w m l_w)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** ((( &( "out_w" ) )) # Ptr |-> (out_w))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def kruskal_safety_wit_13 : Prop :=
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s_after : St) (repr_of_after : (Int -> Int)) (i : Int) (chosen : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (root_u : Int) (root_v : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= chosen)) (PreH4 : (chosen <= (n - 1))) (PreH5 : (edge_u = (Znth i l_u (0 : Int)))) (PreH6 : (edge_v = (Znth i l_v (0 : Int)))) (PreH7 : (edge_w = (Znth i l_w (0 : Int)))) (PreH8 : ((0 : Int) <= edge_u)) (PreH9 : (edge_u < n)) (PreH10 : ((0 : Int) <= edge_v)) (PreH11 : (edge_v < n)) (PreH12 : ((0 : Int) <= root_u)) (PreH13 : (root_u < n)) (PreH14 : ((0 : Int) <= root_v)) (PreH15 : (root_v < n)) (PreH16 : (2 <= n)) (PreH17 : (n < INT_MAX)) (PreH18 : (1 <= m)) (PreH19 : (m < INT_MAX)) (PreH20 : (array_graph n m orig_u orig_v orig_w g)) (PreH21 : (KruskalEnv g)) (PreH22 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH23 : (kruskal_scan_state g edge_order (i + 1) chosen s_after)) (PreH24 : (kruskal_scan_phase g s_after chosen)) (PreH25 : (union_find_connectivity_matches_state g s_after repr_of_after)) (PreH26 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s_after)) (PreH27 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s_after)) (KruskalProg (g)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -2131,6 +2218,34 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= chose
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def kruskal_safety_wit_14 : Prop :=
+  forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s_after : St) (repr_of_after : (Int -> Int)) (i : Int) (chosen : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (root_u : Int) (root_v : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
+forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= chosen)) (PreH4 : (chosen <= (n - 1))) (PreH5 : (edge_u = (Znth i l_u (0 : Int)))) (PreH6 : (edge_v = (Znth i l_v (0 : Int)))) (PreH7 : (edge_w = (Znth i l_w (0 : Int)))) (PreH8 : ((0 : Int) <= edge_u)) (PreH9 : (edge_u < n)) (PreH10 : ((0 : Int) <= edge_v)) (PreH11 : (edge_v < n)) (PreH12 : ((0 : Int) <= root_u)) (PreH13 : (root_u < n)) (PreH14 : ((0 : Int) <= root_v)) (PreH15 : (root_v < n)) (PreH16 : (2 <= n)) (PreH17 : (n < INT_MAX)) (PreH18 : (1 <= m)) (PreH19 : (m < INT_MAX)) (PreH20 : (array_graph n m orig_u orig_v orig_w g)) (PreH21 : (KruskalEnv g)) (PreH22 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH23 : (kruskal_scan_state g edge_order (i + 1) chosen s_after)) (PreH24 : (kruskal_scan_phase g s_after chosen)) (PreH25 : (union_find_connectivity_matches_state g s_after repr_of_after)) (PreH26 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s_after)) (PreH27 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s_after)) (KruskalProg (g)) X)) ,
+  ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "chosen" ) )) # Int |-> (chosen))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "w" ) )) # Ptr |-> (w))
+  ** ((( &( "uf" ) )) # Ptr |-> (uf))
+  ** (UF uf n repr_of_after)
+  ** (intArray.full u m l_u)
+  ** (intArray.full v m l_v)
+  ** (intArray.full w m l_w)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.seg out_u (0 : Int) chosen l_out_u)
+  ** (intArray.undef_seg out_u chosen (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.seg out_v (0 : Int) chosen l_out_v)
+  ** (intArray.undef_seg out_v chosen (n - 1))
+  ** ((( &( "out_w" ) )) # Ptr |-> (out_w))
+  ** (intArray.seg out_w (0 : Int) chosen l_out_w)
+  ** (intArray.undef_seg out_w chosen (n - 1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def kruskal_entail_wit_1 : Prop :=
   (
@@ -3862,6 +3977,9 @@ structure VC_Correct : Type where
   proof_of_partitionByWeight_safety_wit_1 : partitionByWeight_safety_wit_1
   proof_of_partitionByWeight_safety_wit_2 : partitionByWeight_safety_wit_2
   proof_of_partitionByWeight_safety_wit_3 : partitionByWeight_safety_wit_3
+  proof_of_partitionByWeight_safety_wit_4 : partitionByWeight_safety_wit_4
+  proof_of_partitionByWeight_safety_wit_5 : partitionByWeight_safety_wit_5
+  proof_of_partitionByWeight_safety_wit_6 : partitionByWeight_safety_wit_6
   proof_of_partitionByWeight_partial_solve_wit_1 : partitionByWeight_partial_solve_wit_1
   proof_of_partitionByWeight_partial_solve_wit_2 : partitionByWeight_partial_solve_wit_2
   proof_of_partitionByWeight_partial_solve_wit_3 : partitionByWeight_partial_solve_wit_3
@@ -3890,6 +4008,8 @@ structure VC_Correct : Type where
   proof_of_kruskal_safety_wit_10 : kruskal_safety_wit_10
   proof_of_kruskal_safety_wit_11 : kruskal_safety_wit_11
   proof_of_kruskal_safety_wit_12 : kruskal_safety_wit_12
+  proof_of_kruskal_safety_wit_13 : kruskal_safety_wit_13
+  proof_of_kruskal_safety_wit_14 : kruskal_safety_wit_14
   proof_of_kruskal_partial_solve_wit_1 : kruskal_partial_solve_wit_1
   proof_of_kruskal_partial_solve_wit_2 : kruskal_partial_solve_wit_2
   proof_of_kruskal_partial_solve_wit_3 : kruskal_partial_solve_wit_3

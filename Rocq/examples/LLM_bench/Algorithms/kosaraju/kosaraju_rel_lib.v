@@ -1,16 +1,7 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Strings.String.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.micromega.Psatz.
-Require Import Lia.
-Require Import Coq.Logic.Classical.
-Require Import Coq.Logic.ClassicalDescription.
-Require Import Coq.Logic.FunctionalExtensionality.
-Require Import Coq.Logic.PropExtensionality.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith Bool String List.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import Psatz Lia Classical ClassicalDescription FunctionalExtensionality
+  PropExtensionality Permutation.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap relations.
 From SumLib Require Import Sum ZRange.
 Require Import SetsClass.SetsClass. Import SetsNotation.

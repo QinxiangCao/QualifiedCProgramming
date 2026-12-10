@@ -1,0 +1,7 @@
+#include "safeexec_schema.h"
+id : 5
+priority : core(0)
+right : (bind{?Sigma, ?A, ?B}(?c11, ?c12) == bind{Sigma, A, B}(?c21, ?c22)) at 0
+action : right_erase(0);
+         right_add(c11 == c21);
+         right_add(c12 == c22);

@@ -1,4 +1,4 @@
-Require Import Coq.Lists.List.
+From Stdlib Require Import List.
 Require Import Logic.LogicGenerator.Utils.
 Require Import Logic.LogicGenerator.ConfigLang.
 

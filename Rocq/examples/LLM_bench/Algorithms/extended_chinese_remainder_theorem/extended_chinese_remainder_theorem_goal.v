@@ -4,6 +4,99 @@ Require Import SimpleC.EE.LLM_bench.Algorithms.modular_mul.modular_mul_lib.
 Require Import SimpleC.EE.LLM_bench.Algorithms.extended_chinese_remainder_theorem.extended_chinese_remainder_theorem_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module extended_chinese_remainder_theorem.
+Definition default : naive_C_Rules.Spec ([i32;  * i32;  * i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (residue_values: (@list Z)),
+ALL (modulus_values: (@list Z)),
+HoareFun ([i32;  * i32;  * i32;  * i32], i32)%ctype
+  (fun '((_ as n), ((_ as residues), ((_ as moduli), (_ as combined_modulus)))) =>
+  (“ (1 <= n) ”
+  &&  “ ((@Forall Z) (Z.lt (0)) modulus_values ) ”
+  &&  “ ((@Forall Z) (Z.ge (INT_MAX)) modulus_values ) ”
+  &&  “ ((@Forall Z) (Z.le (0)) residue_values ) ”
+  &&  “ ((@Forall2 Z Z) Z.lt residue_values modulus_values ) ”
+  &&  “ forall (count : Z), (((1 <= count) /\ (count <= n)) -> ((CRTLCMPrefix (modulus_values) (count)) <= INT_MAX)) ”
+  &&  “ forall (index : Z), (((1 <= index) /\ (index < n)) -> ((2 * (((@Znth Z) (index) (modulus_values) (0)) ÷ (Zgcd ((CRTLCMPrefix (modulus_values) (index))) (((@Znth Z) (index) (modulus_values) (0)))) ) ) <= INT_MAX)) ”
+  &&  “ (ExtendedCRTSystemCompatible residue_values modulus_values n ) ”
+  &&  (IntArray.full residues n residue_values )
+  **  (IntArray.full moduli n modulus_values )
+  **  ((combined_modulus) # Int  |->_)))
+  (fun '((_ as n), ((_ as residues), ((_ as moduli), (_ as combined_modulus)))) retval =>
+  (EX (combined_modulus_v: Z) ,
+  “ (ExtendedCRTSystemResult residue_values modulus_values n retval combined_modulus_v ) ”
+  &&  ((combined_modulus) # Int  |-> combined_modulus_v)
+  **  (IntArray.full residues n residue_values )
+  **  (IntArray.full moduli n modulus_values )))
+  F.
+End extended_chinese_remainder_theorem.
+Module modular_mul.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32], i32)%ctype
+  (fun '((_ as a), ((_ as b), (_ as modulus))) =>
+  (“ ((0 - modulus ) < a) ”
+  &&  “ (a < modulus) ”
+  &&  “ (INT_MIN < b) ”
+  &&  “ (b <= INT_MAX) ”
+  &&  “ (0 < modulus) ”
+  &&  “ ((modulus * 2 ) <= INT_MAX) ”
+  &&  emp))
+  (fun '((_ as a), ((_ as b), (_ as modulus))) retval =>
+  (“ (ModularMul a b modulus retval ) ”
+  &&  emp))
+  F.
+End modular_mul.
+Module exgcd.
+Definition default : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32;  * i32;  * i32], i32)%ctype
+  (fun '((_ as a), ((_ as b), ((_ as x), (_ as y)))) =>
+  (“ (0 < a) ”
+  &&  “ (a <= INT_MAX) ”
+  &&  “ (0 < b) ”
+  &&  “ (b <= INT_MAX) ”
+  &&  ((x) # Int  |->_)
+  **  ((y) # Int  |->_)))
+  (fun '((_ as a), ((_ as b), ((_ as x), (_ as y)))) retval =>
+(orp
+  (EX (x_v: Z)  (y_v: Z) ,
+  “ (0 < retval) ”
+  &&  “ (retval = (Zgcd (a) (b))) ”
+  &&  “ (((a * x_v ) + (b * y_v ) ) = retval) ”
+  &&  “ ((Zabs (x_v)) <= (b ÷ retval )) ”
+  &&  “ ((a % ( b ) ) <> 0) ”
+  &&  ((x) # Int  |-> x_v)
+  **  ((y) # Int  |-> y_v))
+  (EX (x_v_2: Z)  (y_v_2: Z) ,
+  “ (0 < retval) ”
+  &&  “ (retval = (Zgcd (a) (b))) ”
+  &&  “ (((a * x_v_2 ) + (b * y_v_2 ) ) = retval) ”
+  &&  “ ((Zabs (x_v_2)) <= (b ÷ retval )) ”
+  &&  “ ((a % ( b ) ) = 0) ”
+  &&  “ (x_v_2 = 0) ”
+  &&  ((x) # Int  |-> x_v_2)
+  **  ((y) # Int  |-> y_v_2))))
+  F.
+End exgcd.
+End Specs.
+
+Module FnPtrSpec.
+Module extended_chinese_remainder_theorem.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "extended_chinese_remainder_theorem" ) ) Specs.extended_chinese_remainder_theorem.default.
+End extended_chinese_remainder_theorem.
+Module modular_mul.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "modular_mul" ) ) Specs.modular_mul.default.
+End modular_mul.
+Module exgcd.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "exgcd" ) ) Specs.exgcd.default.
+End exgcd.
+End FnPtrSpec.
+
 (*----- Function extended_chinese_remainder_theorem -----*)
 
 Definition extended_chinese_remainder_theorem_safety_wit_1 :=
@@ -1266,6 +1359,23 @@ forall (residue_values: (@list Z)) (modulus_values: (@list Z)) (n: Z) (residues:
 .
 
 Definition extended_chinese_remainder_theorem_safety_wit_27 :=
+forall (residue_values: (@list Z)) (modulus_values: (@list Z)) (n: Z) (residues: Z) (moduli: Z) (combined_modulus: Z) (i: Z) (answer: Z) (lcm: Z) (retval: Z) (x_v: Z) (y_v: Z) (retval_2: Z)  (PreH1 : (0 <= (retval_2 + ((Znth i modulus_values 0) ÷ retval ) ))) (PreH2 : ((retval_2 + ((Znth i modulus_values 0) ÷ retval ) ) < ((Znth i modulus_values 0) ÷ retval ))) (PreH3 : ((lcm * ((Znth i modulus_values 0) ÷ retval ) ) <= INT_MAX)) (PreH4 : (CRTReducedMergeEquation answer lcm ((@Znth Z) (i) (residue_values) (0)) ((@Znth Z) (i) (modulus_values) (0)) (retval_2 + ((Znth i modulus_values 0) ÷ retval ) ) )) (PreH5 : (retval_2 < 0)) (PreH6 : (ModularMul x_v (((Znth i residue_values 0) - answer ) ÷ retval ) ((Znth i modulus_values 0) ÷ retval ) retval_2 )) (PreH7 : (0 < retval)) (PreH8 : (retval = (Zgcd (lcm) ((Znth i modulus_values 0))))) (PreH9 : (((lcm * x_v ) + ((Znth i modulus_values 0) * y_v ) ) = retval)) (PreH10 : ((Zabs (x_v)) <= ((Znth i modulus_values 0) ÷ retval ))) (PreH11 : ((lcm % ( (Znth i modulus_values 0) ) ) <> 0)) (PreH12 : (i < n)) (PreH13 : ((@Forall Z) (Z.lt (0)) modulus_values )) (PreH14 : ((@Forall Z) (Z.ge (INT_MAX)) modulus_values )) (PreH15 : ((@Forall Z) (Z.le (0)) residue_values )) (PreH16 : ((@Forall2 Z Z) Z.lt residue_values modulus_values )) (PreH17 : forall (count : Z), (((1 <= count) /\ (count <= n)) -> ((CRTLCMPrefix (modulus_values) (count)) <= INT_MAX))) (PreH18 : forall (index : Z), (((1 <= index) /\ (index < n)) -> ((2 * (((@Znth Z) (index) (modulus_values) (0)) ÷ (Zgcd ((CRTLCMPrefix (modulus_values) (index))) (((@Znth Z) (index) (modulus_values) (0)))) ) ) <= INT_MAX))) (PreH19 : (ExtendedCRTSystemCompatible residue_values modulus_values n )) (PreH20 : (1 <= i)) (PreH21 : (i <= n)) (PreH22 : (0 <= answer)) (PreH23 : (answer < lcm)) (PreH24 : (0 < lcm)) (PreH25 : (lcm <= INT_MAX)) (PreH26 : (CRTPrefixMeaning residue_values modulus_values i answer lcm )),
+  ((( &( "lcm" ) )) # Int  |-> (lcm * ((Znth i modulus_values 0) ÷ retval ) ))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> (answer + ((retval_2 + ((Znth i modulus_values 0) ÷ retval ) ) * lcm ) ))
+  **  (IntArray.full residues n residue_values )
+  **  (IntArray.full moduli n modulus_values )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "residues" ) )) # Ptr  |-> residues)
+  **  ((( &( "moduli" ) )) # Ptr  |-> moduli)
+  **  ((( &( "combined_modulus" ) )) # Ptr  |-> combined_modulus)
+  **  ((combined_modulus) # Int  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition extended_chinese_remainder_theorem_safety_wit_28 :=
 forall (residue_values: (@list Z)) (modulus_values: (@list Z)) (n: Z) (residues: Z) (moduli: Z) (combined_modulus: Z) (i: Z) (answer: Z) (lcm: Z) (retval: Z) (x_v: Z) (y_v: Z) (retval_2: Z)  (PreH1 : (0 <= (retval_2 + ((Znth i modulus_values 0) ÷ retval ) ))) (PreH2 : ((retval_2 + ((Znth i modulus_values 0) ÷ retval ) ) < ((Znth i modulus_values 0) ÷ retval ))) (PreH3 : ((lcm * ((Znth i modulus_values 0) ÷ retval ) ) <= INT_MAX)) (PreH4 : (CRTReducedMergeEquation answer lcm ((@Znth Z) (i) (residue_values) (0)) ((@Znth Z) (i) (modulus_values) (0)) (retval_2 + ((Znth i modulus_values 0) ÷ retval ) ) )) (PreH5 : (retval_2 < 0)) (PreH6 : (ModularMul x_v (((Znth i residue_values 0) - answer ) ÷ retval ) ((Znth i modulus_values 0) ÷ retval ) retval_2 )) (PreH7 : (0 < retval)) (PreH8 : (retval = (Zgcd (lcm) ((Znth i modulus_values 0))))) (PreH9 : (((lcm * x_v ) + ((Znth i modulus_values 0) * y_v ) ) = retval)) (PreH10 : ((Zabs (x_v)) <= ((Znth i modulus_values 0) ÷ retval ))) (PreH11 : ((lcm % ( (Znth i modulus_values 0) ) ) = 0)) (PreH12 : (x_v = 0)) (PreH13 : (i < n)) (PreH14 : ((@Forall Z) (Z.lt (0)) modulus_values )) (PreH15 : ((@Forall Z) (Z.ge (INT_MAX)) modulus_values )) (PreH16 : ((@Forall Z) (Z.le (0)) residue_values )) (PreH17 : ((@Forall2 Z Z) Z.lt residue_values modulus_values )) (PreH18 : forall (count : Z), (((1 <= count) /\ (count <= n)) -> ((CRTLCMPrefix (modulus_values) (count)) <= INT_MAX))) (PreH19 : forall (index : Z), (((1 <= index) /\ (index < n)) -> ((2 * (((@Znth Z) (index) (modulus_values) (0)) ÷ (Zgcd ((CRTLCMPrefix (modulus_values) (index))) (((@Znth Z) (index) (modulus_values) (0)))) ) ) <= INT_MAX))) (PreH20 : (ExtendedCRTSystemCompatible residue_values modulus_values n )) (PreH21 : (1 <= i)) (PreH22 : (i <= n)) (PreH23 : (0 <= answer)) (PreH24 : (answer < lcm)) (PreH25 : (0 < lcm)) (PreH26 : (lcm <= INT_MAX)) (PreH27 : (CRTPrefixMeaning residue_values modulus_values i answer lcm )),
   ((( &( "lcm" ) )) # Int  |-> (lcm * ((Znth i modulus_values 0) ÷ retval ) ))
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1282,7 +1392,24 @@ forall (residue_values: (@list Z)) (modulus_values: (@list Z)) (n: Z) (residues:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition extended_chinese_remainder_theorem_safety_wit_28 :=
+Definition extended_chinese_remainder_theorem_safety_wit_29 :=
+forall (residue_values: (@list Z)) (modulus_values: (@list Z)) (n: Z) (residues: Z) (moduli: Z) (combined_modulus: Z) (i: Z) (answer: Z) (lcm: Z) (retval: Z) (x_v: Z) (y_v: Z) (retval_2: Z)  (PreH1 : (0 <= (retval_2 + ((Znth i modulus_values 0) ÷ retval ) ))) (PreH2 : ((retval_2 + ((Znth i modulus_values 0) ÷ retval ) ) < ((Znth i modulus_values 0) ÷ retval ))) (PreH3 : ((lcm * ((Znth i modulus_values 0) ÷ retval ) ) <= INT_MAX)) (PreH4 : (CRTReducedMergeEquation answer lcm ((@Znth Z) (i) (residue_values) (0)) ((@Znth Z) (i) (modulus_values) (0)) (retval_2 + ((Znth i modulus_values 0) ÷ retval ) ) )) (PreH5 : (retval_2 < 0)) (PreH6 : (ModularMul x_v (((Znth i residue_values 0) - answer ) ÷ retval ) ((Znth i modulus_values 0) ÷ retval ) retval_2 )) (PreH7 : (0 < retval)) (PreH8 : (retval = (Zgcd (lcm) ((Znth i modulus_values 0))))) (PreH9 : (((lcm * x_v ) + ((Znth i modulus_values 0) * y_v ) ) = retval)) (PreH10 : ((Zabs (x_v)) <= ((Znth i modulus_values 0) ÷ retval ))) (PreH11 : ((lcm % ( (Znth i modulus_values 0) ) ) = 0)) (PreH12 : (x_v = 0)) (PreH13 : (i < n)) (PreH14 : ((@Forall Z) (Z.lt (0)) modulus_values )) (PreH15 : ((@Forall Z) (Z.ge (INT_MAX)) modulus_values )) (PreH16 : ((@Forall Z) (Z.le (0)) residue_values )) (PreH17 : ((@Forall2 Z Z) Z.lt residue_values modulus_values )) (PreH18 : forall (count : Z), (((1 <= count) /\ (count <= n)) -> ((CRTLCMPrefix (modulus_values) (count)) <= INT_MAX))) (PreH19 : forall (index : Z), (((1 <= index) /\ (index < n)) -> ((2 * (((@Znth Z) (index) (modulus_values) (0)) ÷ (Zgcd ((CRTLCMPrefix (modulus_values) (index))) (((@Znth Z) (index) (modulus_values) (0)))) ) ) <= INT_MAX))) (PreH20 : (ExtendedCRTSystemCompatible residue_values modulus_values n )) (PreH21 : (1 <= i)) (PreH22 : (i <= n)) (PreH23 : (0 <= answer)) (PreH24 : (answer < lcm)) (PreH25 : (0 < lcm)) (PreH26 : (lcm <= INT_MAX)) (PreH27 : (CRTPrefixMeaning residue_values modulus_values i answer lcm )),
+  ((( &( "lcm" ) )) # Int  |-> (lcm * ((Znth i modulus_values 0) ÷ retval ) ))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> (answer + ((retval_2 + ((Znth i modulus_values 0) ÷ retval ) ) * lcm ) ))
+  **  (IntArray.full residues n residue_values )
+  **  (IntArray.full moduli n modulus_values )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "residues" ) )) # Ptr  |-> residues)
+  **  ((( &( "moduli" ) )) # Ptr  |-> moduli)
+  **  ((( &( "combined_modulus" ) )) # Ptr  |-> combined_modulus)
+  **  ((combined_modulus) # Int  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition extended_chinese_remainder_theorem_safety_wit_30 :=
 forall (residue_values: (@list Z)) (modulus_values: (@list Z)) (n: Z) (residues: Z) (moduli: Z) (combined_modulus: Z) (i: Z) (answer: Z) (lcm: Z) (retval: Z) (x_v: Z) (y_v: Z) (retval_2: Z)  (PreH1 : (0 <= retval_2)) (PreH2 : (retval_2 < ((Znth i modulus_values 0) ÷ retval ))) (PreH3 : ((lcm * ((Znth i modulus_values 0) ÷ retval ) ) <= INT_MAX)) (PreH4 : (CRTReducedMergeEquation answer lcm ((@Znth Z) (i) (residue_values) (0)) ((@Znth Z) (i) (modulus_values) (0)) retval_2 )) (PreH5 : (retval_2 >= 0)) (PreH6 : (ModularMul x_v (((Znth i residue_values 0) - answer ) ÷ retval ) ((Znth i modulus_values 0) ÷ retval ) retval_2 )) (PreH7 : (0 < retval)) (PreH8 : (retval = (Zgcd (lcm) ((Znth i modulus_values 0))))) (PreH9 : (((lcm * x_v ) + ((Znth i modulus_values 0) * y_v ) ) = retval)) (PreH10 : ((Zabs (x_v)) <= ((Znth i modulus_values 0) ÷ retval ))) (PreH11 : ((lcm % ( (Znth i modulus_values 0) ) ) <> 0)) (PreH12 : (i < n)) (PreH13 : ((@Forall Z) (Z.lt (0)) modulus_values )) (PreH14 : ((@Forall Z) (Z.ge (INT_MAX)) modulus_values )) (PreH15 : ((@Forall Z) (Z.le (0)) residue_values )) (PreH16 : ((@Forall2 Z Z) Z.lt residue_values modulus_values )) (PreH17 : forall (count : Z), (((1 <= count) /\ (count <= n)) -> ((CRTLCMPrefix (modulus_values) (count)) <= INT_MAX))) (PreH18 : forall (index : Z), (((1 <= index) /\ (index < n)) -> ((2 * (((@Znth Z) (index) (modulus_values) (0)) ÷ (Zgcd ((CRTLCMPrefix (modulus_values) (index))) (((@Znth Z) (index) (modulus_values) (0)))) ) ) <= INT_MAX))) (PreH19 : (ExtendedCRTSystemCompatible residue_values modulus_values n )) (PreH20 : (1 <= i)) (PreH21 : (i <= n)) (PreH22 : (0 <= answer)) (PreH23 : (answer < lcm)) (PreH24 : (0 < lcm)) (PreH25 : (lcm <= INT_MAX)) (PreH26 : (CRTPrefixMeaning residue_values modulus_values i answer lcm )),
   ((( &( "lcm" ) )) # Int  |-> (lcm * ((Znth i modulus_values 0) ÷ retval ) ))
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1299,7 +1426,24 @@ forall (residue_values: (@list Z)) (modulus_values: (@list Z)) (n: Z) (residues:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition extended_chinese_remainder_theorem_safety_wit_29 :=
+Definition extended_chinese_remainder_theorem_safety_wit_31 :=
+forall (residue_values: (@list Z)) (modulus_values: (@list Z)) (n: Z) (residues: Z) (moduli: Z) (combined_modulus: Z) (i: Z) (answer: Z) (lcm: Z) (retval: Z) (x_v: Z) (y_v: Z) (retval_2: Z)  (PreH1 : (0 <= retval_2)) (PreH2 : (retval_2 < ((Znth i modulus_values 0) ÷ retval ))) (PreH3 : ((lcm * ((Znth i modulus_values 0) ÷ retval ) ) <= INT_MAX)) (PreH4 : (CRTReducedMergeEquation answer lcm ((@Znth Z) (i) (residue_values) (0)) ((@Znth Z) (i) (modulus_values) (0)) retval_2 )) (PreH5 : (retval_2 >= 0)) (PreH6 : (ModularMul x_v (((Znth i residue_values 0) - answer ) ÷ retval ) ((Znth i modulus_values 0) ÷ retval ) retval_2 )) (PreH7 : (0 < retval)) (PreH8 : (retval = (Zgcd (lcm) ((Znth i modulus_values 0))))) (PreH9 : (((lcm * x_v ) + ((Znth i modulus_values 0) * y_v ) ) = retval)) (PreH10 : ((Zabs (x_v)) <= ((Znth i modulus_values 0) ÷ retval ))) (PreH11 : ((lcm % ( (Znth i modulus_values 0) ) ) <> 0)) (PreH12 : (i < n)) (PreH13 : ((@Forall Z) (Z.lt (0)) modulus_values )) (PreH14 : ((@Forall Z) (Z.ge (INT_MAX)) modulus_values )) (PreH15 : ((@Forall Z) (Z.le (0)) residue_values )) (PreH16 : ((@Forall2 Z Z) Z.lt residue_values modulus_values )) (PreH17 : forall (count : Z), (((1 <= count) /\ (count <= n)) -> ((CRTLCMPrefix (modulus_values) (count)) <= INT_MAX))) (PreH18 : forall (index : Z), (((1 <= index) /\ (index < n)) -> ((2 * (((@Znth Z) (index) (modulus_values) (0)) ÷ (Zgcd ((CRTLCMPrefix (modulus_values) (index))) (((@Znth Z) (index) (modulus_values) (0)))) ) ) <= INT_MAX))) (PreH19 : (ExtendedCRTSystemCompatible residue_values modulus_values n )) (PreH20 : (1 <= i)) (PreH21 : (i <= n)) (PreH22 : (0 <= answer)) (PreH23 : (answer < lcm)) (PreH24 : (0 < lcm)) (PreH25 : (lcm <= INT_MAX)) (PreH26 : (CRTPrefixMeaning residue_values modulus_values i answer lcm )),
+  ((( &( "lcm" ) )) # Int  |-> (lcm * ((Znth i modulus_values 0) ÷ retval ) ))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> (answer + (retval_2 * lcm ) ))
+  **  (IntArray.full residues n residue_values )
+  **  (IntArray.full moduli n modulus_values )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "residues" ) )) # Ptr  |-> residues)
+  **  ((( &( "moduli" ) )) # Ptr  |-> moduli)
+  **  ((( &( "combined_modulus" ) )) # Ptr  |-> combined_modulus)
+  **  ((combined_modulus) # Int  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition extended_chinese_remainder_theorem_safety_wit_32 :=
 forall (residue_values: (@list Z)) (modulus_values: (@list Z)) (n: Z) (residues: Z) (moduli: Z) (combined_modulus: Z) (i: Z) (answer: Z) (lcm: Z) (retval: Z) (x_v: Z) (y_v: Z) (retval_2: Z)  (PreH1 : (0 <= retval_2)) (PreH2 : (retval_2 < ((Znth i modulus_values 0) ÷ retval ))) (PreH3 : ((lcm * ((Znth i modulus_values 0) ÷ retval ) ) <= INT_MAX)) (PreH4 : (CRTReducedMergeEquation answer lcm ((@Znth Z) (i) (residue_values) (0)) ((@Znth Z) (i) (modulus_values) (0)) retval_2 )) (PreH5 : (retval_2 >= 0)) (PreH6 : (ModularMul x_v (((Znth i residue_values 0) - answer ) ÷ retval ) ((Znth i modulus_values 0) ÷ retval ) retval_2 )) (PreH7 : (0 < retval)) (PreH8 : (retval = (Zgcd (lcm) ((Znth i modulus_values 0))))) (PreH9 : (((lcm * x_v ) + ((Znth i modulus_values 0) * y_v ) ) = retval)) (PreH10 : ((Zabs (x_v)) <= ((Znth i modulus_values 0) ÷ retval ))) (PreH11 : ((lcm % ( (Znth i modulus_values 0) ) ) = 0)) (PreH12 : (x_v = 0)) (PreH13 : (i < n)) (PreH14 : ((@Forall Z) (Z.lt (0)) modulus_values )) (PreH15 : ((@Forall Z) (Z.ge (INT_MAX)) modulus_values )) (PreH16 : ((@Forall Z) (Z.le (0)) residue_values )) (PreH17 : ((@Forall2 Z Z) Z.lt residue_values modulus_values )) (PreH18 : forall (count : Z), (((1 <= count) /\ (count <= n)) -> ((CRTLCMPrefix (modulus_values) (count)) <= INT_MAX))) (PreH19 : forall (index : Z), (((1 <= index) /\ (index < n)) -> ((2 * (((@Znth Z) (index) (modulus_values) (0)) ÷ (Zgcd ((CRTLCMPrefix (modulus_values) (index))) (((@Znth Z) (index) (modulus_values) (0)))) ) ) <= INT_MAX))) (PreH20 : (ExtendedCRTSystemCompatible residue_values modulus_values n )) (PreH21 : (1 <= i)) (PreH22 : (i <= n)) (PreH23 : (0 <= answer)) (PreH24 : (answer < lcm)) (PreH25 : (0 < lcm)) (PreH26 : (lcm <= INT_MAX)) (PreH27 : (CRTPrefixMeaning residue_values modulus_values i answer lcm )),
   ((( &( "lcm" ) )) # Int  |-> (lcm * ((Znth i modulus_values 0) ÷ retval ) ))
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1314,6 +1458,23 @@ forall (residue_values: (@list Z)) (modulus_values: (@list Z)) (n: Z) (residues:
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition extended_chinese_remainder_theorem_safety_wit_33 :=
+forall (residue_values: (@list Z)) (modulus_values: (@list Z)) (n: Z) (residues: Z) (moduli: Z) (combined_modulus: Z) (i: Z) (answer: Z) (lcm: Z) (retval: Z) (x_v: Z) (y_v: Z) (retval_2: Z)  (PreH1 : (0 <= retval_2)) (PreH2 : (retval_2 < ((Znth i modulus_values 0) ÷ retval ))) (PreH3 : ((lcm * ((Znth i modulus_values 0) ÷ retval ) ) <= INT_MAX)) (PreH4 : (CRTReducedMergeEquation answer lcm ((@Znth Z) (i) (residue_values) (0)) ((@Znth Z) (i) (modulus_values) (0)) retval_2 )) (PreH5 : (retval_2 >= 0)) (PreH6 : (ModularMul x_v (((Znth i residue_values 0) - answer ) ÷ retval ) ((Znth i modulus_values 0) ÷ retval ) retval_2 )) (PreH7 : (0 < retval)) (PreH8 : (retval = (Zgcd (lcm) ((Znth i modulus_values 0))))) (PreH9 : (((lcm * x_v ) + ((Znth i modulus_values 0) * y_v ) ) = retval)) (PreH10 : ((Zabs (x_v)) <= ((Znth i modulus_values 0) ÷ retval ))) (PreH11 : ((lcm % ( (Znth i modulus_values 0) ) ) = 0)) (PreH12 : (x_v = 0)) (PreH13 : (i < n)) (PreH14 : ((@Forall Z) (Z.lt (0)) modulus_values )) (PreH15 : ((@Forall Z) (Z.ge (INT_MAX)) modulus_values )) (PreH16 : ((@Forall Z) (Z.le (0)) residue_values )) (PreH17 : ((@Forall2 Z Z) Z.lt residue_values modulus_values )) (PreH18 : forall (count : Z), (((1 <= count) /\ (count <= n)) -> ((CRTLCMPrefix (modulus_values) (count)) <= INT_MAX))) (PreH19 : forall (index : Z), (((1 <= index) /\ (index < n)) -> ((2 * (((@Znth Z) (index) (modulus_values) (0)) ÷ (Zgcd ((CRTLCMPrefix (modulus_values) (index))) (((@Znth Z) (index) (modulus_values) (0)))) ) ) <= INT_MAX))) (PreH20 : (ExtendedCRTSystemCompatible residue_values modulus_values n )) (PreH21 : (1 <= i)) (PreH22 : (i <= n)) (PreH23 : (0 <= answer)) (PreH24 : (answer < lcm)) (PreH25 : (0 < lcm)) (PreH26 : (lcm <= INT_MAX)) (PreH27 : (CRTPrefixMeaning residue_values modulus_values i answer lcm )),
+  ((( &( "lcm" ) )) # Int  |-> (lcm * ((Znth i modulus_values 0) ÷ retval ) ))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> (answer + (retval_2 * lcm ) ))
+  **  (IntArray.full residues n residue_values )
+  **  (IntArray.full moduli n modulus_values )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "residues" ) )) # Ptr  |-> residues)
+  **  ((( &( "moduli" ) )) # Ptr  |-> moduli)
+  **  ((( &( "combined_modulus" ) )) # Ptr  |-> combined_modulus)
+  **  ((combined_modulus) # Int  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition extended_chinese_remainder_theorem_entail_wit_1 :=
@@ -2596,6 +2757,10 @@ Axiom proof_of_extended_chinese_remainder_theorem_safety_wit_26 : extended_chine
 Axiom proof_of_extended_chinese_remainder_theorem_safety_wit_27 : extended_chinese_remainder_theorem_safety_wit_27.
 Axiom proof_of_extended_chinese_remainder_theorem_safety_wit_28 : extended_chinese_remainder_theorem_safety_wit_28.
 Axiom proof_of_extended_chinese_remainder_theorem_safety_wit_29 : extended_chinese_remainder_theorem_safety_wit_29.
+Axiom proof_of_extended_chinese_remainder_theorem_safety_wit_30 : extended_chinese_remainder_theorem_safety_wit_30.
+Axiom proof_of_extended_chinese_remainder_theorem_safety_wit_31 : extended_chinese_remainder_theorem_safety_wit_31.
+Axiom proof_of_extended_chinese_remainder_theorem_safety_wit_32 : extended_chinese_remainder_theorem_safety_wit_32.
+Axiom proof_of_extended_chinese_remainder_theorem_safety_wit_33 : extended_chinese_remainder_theorem_safety_wit_33.
 Axiom proof_of_extended_chinese_remainder_theorem_entail_wit_1 : extended_chinese_remainder_theorem_entail_wit_1.
 Axiom proof_of_extended_chinese_remainder_theorem_entail_wit_2_1 : extended_chinese_remainder_theorem_entail_wit_2_1.
 Axiom proof_of_extended_chinese_remainder_theorem_entail_wit_2_2 : extended_chinese_remainder_theorem_entail_wit_2_2.

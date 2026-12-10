@@ -1,0 +1,3 @@
+session QCP_insertion_sort = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  theories insertion_sort_goal insertion_sort_proof_auto insertion_sort_proof_manual insertion_sort_goal_check

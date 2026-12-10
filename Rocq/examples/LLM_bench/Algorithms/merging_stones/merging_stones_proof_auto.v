@@ -31,7 +31,7 @@ Proof. Admitted.
 Lemma proof_of_mergingStones_safety_wit_9 : mergingStones_safety_wit_9.
 Proof. Admitted.
 
-Lemma proof_of_mergingStones_safety_wit_11 : mergingStones_safety_wit_11.
+Lemma proof_of_mergingStones_safety_wit_10 : mergingStones_safety_wit_10.
 Proof. Admitted.
 
 Lemma proof_of_mergingStones_safety_wit_12 : mergingStones_safety_wit_12.
@@ -73,6 +73,9 @@ Proof. Admitted.
 Lemma proof_of_mergingStones_safety_wit_24 : mergingStones_safety_wit_24.
 Proof. Admitted.
 
+Lemma proof_of_mergingStones_safety_wit_25 : mergingStones_safety_wit_25.
+Proof. Admitted.
+
 Lemma proof_of_mergingStones_safety_wit_26 : mergingStones_safety_wit_26.
 Proof. Admitted.
 
@@ -80,9 +83,6 @@ Lemma proof_of_mergingStones_safety_wit_27 : mergingStones_safety_wit_27.
 Proof. Admitted.
 
 Lemma proof_of_mergingStones_safety_wit_28 : mergingStones_safety_wit_28.
-Proof. Admitted.
-
-Lemma proof_of_mergingStones_safety_wit_29 : mergingStones_safety_wit_29.
 Proof. Admitted.
 
 Lemma proof_of_mergingStones_safety_wit_30 : mergingStones_safety_wit_30.
@@ -100,16 +100,16 @@ Proof. Admitted.
 Lemma proof_of_mergingStones_safety_wit_34 : mergingStones_safety_wit_34.
 Proof. Admitted.
 
+Lemma proof_of_mergingStones_safety_wit_35 : mergingStones_safety_wit_35.
+Proof. Admitted.
+
+Lemma proof_of_mergingStones_safety_wit_36 : mergingStones_safety_wit_36.
+Proof. Admitted.
+
 Lemma proof_of_mergingStones_safety_wit_37 : mergingStones_safety_wit_37.
 Proof. Admitted.
 
 Lemma proof_of_mergingStones_safety_wit_38 : mergingStones_safety_wit_38.
-Proof. Admitted.
-
-Lemma proof_of_mergingStones_safety_wit_39 : mergingStones_safety_wit_39.
-Proof. Admitted.
-
-Lemma proof_of_mergingStones_safety_wit_40 : mergingStones_safety_wit_40.
 Proof. Admitted.
 
 Lemma proof_of_mergingStones_safety_wit_41 : mergingStones_safety_wit_41.
@@ -131,6 +131,30 @@ Lemma proof_of_mergingStones_safety_wit_46 : mergingStones_safety_wit_46.
 Proof. Admitted.
 
 Lemma proof_of_mergingStones_safety_wit_47 : mergingStones_safety_wit_47.
+Proof. Admitted.
+
+Lemma proof_of_mergingStones_safety_wit_48 : mergingStones_safety_wit_48.
+Proof. Admitted.
+
+Lemma proof_of_mergingStones_safety_wit_49 : mergingStones_safety_wit_49.
+Proof. Admitted.
+
+Lemma proof_of_mergingStones_safety_wit_50 : mergingStones_safety_wit_50.
+Proof. Admitted.
+
+Lemma proof_of_mergingStones_safety_wit_51 : mergingStones_safety_wit_51.
+Proof. Admitted.
+
+Lemma proof_of_mergingStones_safety_wit_52 : mergingStones_safety_wit_52.
+Proof. Admitted.
+
+Lemma proof_of_mergingStones_safety_wit_53 : mergingStones_safety_wit_53.
+Proof. Admitted.
+
+Lemma proof_of_mergingStones_safety_wit_54 : mergingStones_safety_wit_54.
+Proof. Admitted.
+
+Lemma proof_of_mergingStones_safety_wit_55 : mergingStones_safety_wit_55.
 Proof. Admitted.
 
 Lemma proof_of_mergingStones_entail_wit_1 : mergingStones_entail_wit_1.

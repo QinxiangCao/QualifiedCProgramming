@@ -1,7 +1,6 @@
 Require Import Logic.lib.Coqlib.
 Require Import Logic.lib.Ensembles_ext.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Classes.RelationClasses.
+From Corelib Require Import Morphisms RelationClasses.
 Require Import Logic.GeneralLogic.Base.
 
 Local Open Scope logic_base.

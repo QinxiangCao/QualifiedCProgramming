@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 Require Import AUXLib.ListLib AUXLib.MonotonicList.
 From MaxMinLib Require Import MaxMin Interface.
 
@@ -73,7 +73,7 @@ Definition MatrixChainSplitMinimum (dimensions table : list Z)
       MatrixChainSplitCandidate dimensions table width left (left + len - 1) split candidate)
     (fun candidate => candidate) best.
 
-From Coq Require Import Lia.
+From Stdlib Require Import Lia.
 Lemma matrix_chain_zero_table_lengths_done__initialization :
   forall dimensions table matrix_count,
     1 <= matrix_count ->

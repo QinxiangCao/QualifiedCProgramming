@@ -31,6 +31,9 @@ theorem proof_of_copy_matrix_gmp_safety_wit_8 : SimpleC.EE.test_code_verify.copy
 theorem proof_of_copy_matrix_gmp_safety_wit_9 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_safety_wit_9 := by
   sorry
 
+theorem proof_of_copy_matrix_gmp_safety_wit_10 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_safety_wit_10 := by
+  sorry
+
 theorem proof_of_copy_matrix_gmp_partial_solve_wit_1 : SimpleC.EE.test_code_verify.copy_matrix_gmp_goal.copy_matrix_gmp_partial_solve_wit_1 := by
   sorry
 

@@ -31,6 +31,18 @@ theorem proof_of_solver_safety_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
 theorem proof_of_solver_safety_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P023_765B_code_obfuscation_goal.solver_safety_wit_9 := by
   sorry
 
+theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P023_765B_code_obfuscation_goal.solver_safety_wit_10 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P023_765B_code_obfuscation_goal.solver_safety_wit_11 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P023_765B_code_obfuscation_goal.solver_safety_wit_12 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P023_765B_code_obfuscation_goal.solver_safety_wit_13 := by
+  sorry
+
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P023_765B_code_obfuscation_goal.solver_partial_solve_wit_1 := by
   sorry
 

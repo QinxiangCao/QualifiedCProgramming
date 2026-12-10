@@ -7,6 +7,212 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpz_mul.
+Definition r_eq_op2 : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (z1: Z),
+ALL (z2: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), ((_ as op1), (_ as op2))) =>
+  (“ (rop = op2) ”
+  &&  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )))
+  (fun '((_ as rop), ((_ as op1), (_ as op2))) (_ : unit) =>
+  (“ (rop = op2) ”
+  &&  (store_Z op1 z1 )
+  **  (store_Z op2 (z1 * z2 ) )))
+  F.
+Definition r_eq_op1 : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (z1: Z),
+ALL (z2: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), ((_ as op1), (_ as op2))) =>
+  (“ (rop = op1) ”
+  &&  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )))
+  (fun '((_ as rop), ((_ as op1), (_ as op2))) (_ : unit) =>
+  (“ (rop = op1) ”
+  &&  (store_Z op1 (z1 * z2 ) )
+  **  (store_Z op2 z2 )))
+  F.
+Definition neq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (z1: Z),
+ALL (z2: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), ((_ as op1), (_ as op2))) =>
+  ((store_Z rop old )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )))
+  (fun '((_ as rop), ((_ as op1), (_ as op2))) (_ : unit) =>
+  ((store_Z rop (z1 * z2 ) )
+  **  (store_Z op1 z1 )
+  **  (store_Z op2 z2 )))
+  F.
+End mpz_mul.
+Module mpn_mul.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype :=
+  fun F =>
+ALL (l_src: (@list Z)),
+ALL (l_vp: (@list Z)),
+HoareFun ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype
+  (fun '((_ as rp), ((_ as up), ((_ as un), ((_ as vp), (_ as vn))))) =>
+  (“ (un > 0) ”
+  &&  “ (vn > 0) ”
+  &&  “ (vn <= un) ”
+  &&  “ (((@Zlength Z) (l_src)) = un) ”
+  &&  “ (((@Zlength Z) (l_vp)) = vn) ”
+  &&  “ (list_within_bound UINT_MOD l_src ) ”
+  &&  “ (list_within_bound UINT_MOD l_vp ) ”
+  &&  (UIntArray.undef_full rp (un + vn ) )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )))
+  (fun '((_ as rp), ((_ as up), ((_ as un), ((_ as vp), (_ as vn))))) retval =>
+  (EX (l_out: (@list Z))  (val_out: Z) ,
+  “ (((@Zlength Z) (l_out)) = (un + vn )) ”
+  &&  “ (list_within_bound UINT_MOD l_out ) ”
+  &&  “ ((list_to_Z (UINT_MOD) (l_out)) = val_out) ”
+  &&  “ (val_out = ((list_to_Z (UINT_MOD) (l_src)) * (list_to_Z (UINT_MOD) (l_vp)) )) ”
+  &&  (UIntArray.full rp (un + vn ) l_out )
+  **  (UIntArray.full up un l_src )
+  **  (UIntArray.full vp vn l_vp )))
+  F.
+End mpn_mul.
+Module mpz_swap.
+Definition plain : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (m: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as u), (_ as v)) =>
+  ((store_Z u n )
+  **  (store_Z v m )))
+  (fun '((_ as u), (_ as v)) (_ : unit) =>
+  ((store_Z u m )
+  **  (store_Z v n )))
+  F.
+End mpz_swap.
+Module mpz_clear.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+HoareFun ([ * struct "__mpz_struct"], void)%ctype
+  (fun r =>
+  ((store_Z r n )))
+  (fun r (_ : unit) =>
+  (EX (size: Z)  (cap: Z)  (ptr: Z) ,
+  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
+  F.
+End mpz_clear.
+Module mpz_init2.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"; u64], void)%ctype :=
+  fun F =>
+ALL (alloc: Z),
+HoareFun ([ * struct "__mpz_struct"; u64], void)%ctype
+  (fun '((_ as x), (_ as bits)) =>
+  (“ (bits = (alloc * 32 )) ”
+  &&  “ (alloc > 0) ”
+  &&  “ (alloc <= INT_MAX) ”
+  &&  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
+  (fun '((_ as x), (_ as bits)) (_ : unit) =>
+  (EX (ptr: Z)  (x__mp_size: Z) ,
+  “ (ptr <> 0) ”
+  &&  “ (x__mp_size = 0) ”
+  &&  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> alloc)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> x__mp_size)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (UIntArray.undef_full ptr alloc )))
+  F.
+End mpz_init2.
+Module free_mpz_struct.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (cap: Z),
+ALL (ptr: Z),
+HoareFun ([ * struct "__mpz_struct"], void)%ctype
+  (fun x =>
+  (((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
+  (fun x (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_mpz_struct.
+Module malloc_mpz_struct.
+Definition default : naive_C_Rules.Spec ([],  * struct "__mpz_struct")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "__mpz_struct")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
+  F.
+End malloc_mpz_struct.
+Module gmp_abs.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun x =>
+  (“ (INT_MIN < x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (retval = (Zabs (x))) ”
+  &&  emp))
+  F.
+End gmp_abs.
+End Specs.
+
+Module FnPtrSpec.
+Module mpz_mul.
+Definition r_eq_op2 : Assertion :=
+  func_ptr_spec ( &( "mpz_mul" ) ) Specs.mpz_mul.r_eq_op2.
+Definition r_eq_op1 : Assertion :=
+  func_ptr_spec ( &( "mpz_mul" ) ) Specs.mpz_mul.r_eq_op1.
+Definition neq : Assertion :=
+  func_ptr_spec ( &( "mpz_mul" ) ) Specs.mpz_mul.neq.
+End mpz_mul.
+Module mpn_mul.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_mul" ) ) Specs.mpn_mul.default.
+End mpn_mul.
+Module mpz_swap.
+Definition plain : Assertion :=
+  func_ptr_spec ( &( "mpz_swap" ) ) Specs.mpz_swap.plain.
+End mpz_swap.
+Module mpz_clear.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_clear" ) ) Specs.mpz_clear.default.
+End mpz_clear.
+Module mpz_init2.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_init2" ) ) Specs.mpz_init2.default.
+End mpz_init2.
+Module free_mpz_struct.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_mpz_struct" ) ) Specs.free_mpz_struct.default.
+End free_mpz_struct.
+Module malloc_mpz_struct.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_mpz_struct" ) ) Specs.malloc_mpz_struct.default.
+End malloc_mpz_struct.
+Module gmp_abs.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_abs" ) ) Specs.gmp_abs.default.
+End gmp_abs.
+End FnPtrSpec.
+
 (*----- Function mpz_mul -----*)
 
 Definition mpz_mul_safety_wit_1_neq :=

@@ -1,10 +1,5 @@
 Require Import SumLib.ZRange.
-Require Import Coq.Relations.Relation_Operators.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.Strings.String.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Relation_Operators List Permutation String ZArith Lia.
 Require Import AUXLib.ListLib.
 From compcert.lib Require Import Integers.
 From Flocq.IEEE754 Require Import Bits.
@@ -936,9 +931,7 @@ Proof.
   apply pointf_swap_permutation__swap_partition; lia.
 Qed.
 
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Reals.Reals.
-Require Import Coq.micromega.Lra.
+From Stdlib Require Import Psatz Reals Lra.
 Lemma fp32_compare_finite_refl__partition :
   forall f, fp32_isFinite f -> fp32_compare f f = Some Datatypes.Eq.
 Proof.

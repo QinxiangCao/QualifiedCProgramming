@@ -3,14 +3,6 @@ From SimpleC.Verification.BuiltIn Require Import mixed_uint64_array_strategy_goa
 Import naive_C_Rules.
 Local Open Scope sac.
 
-Lemma mixed_uint64_array_strategy104_correctness : mixed_uint64_array_strategy104.
-Proof.
-  pre_process_default.
-  sep_apply (UInt64Array.mixed_full_to_undef_full p n l).
-  cancel.
-Qed.
-
-
 Lemma mixed_uint64_array_strategy101_correctness : mixed_uint64_array_strategy101.
 Proof.
   pre_process_default.
@@ -236,5 +228,12 @@ Proof.
   1: dump_pre_spatial; lia.
 
   fold (repeat_Z (@None Z) (y - x)).
+  cancel.
+Qed.
+
+Lemma mixed_uint64_array_strategy104_correctness : mixed_uint64_array_strategy104.
+Proof.
+  pre_process_default.
+  sep_apply_l_atomic (UInt64Array.mixed_full_to_undef_full p n l).
   cancel.
 Qed.

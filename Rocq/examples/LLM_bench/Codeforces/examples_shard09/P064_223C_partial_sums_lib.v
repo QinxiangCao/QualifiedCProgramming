@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -59,11 +57,7 @@ Definition ConvolutionAccumulator
           Znth (output_index - j) coefficients 0 *
           ((Znth j values 0) mod 1000000007))) mod 1000000007.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.ZArith.Zpow_facts.
-Require Import Coq.Bool.Bool.
+From Stdlib Require Import Lia Ring Psatz Zpow_facts Bool.
 Lemma mod_congruent_pow__power_loop :
   forall p x y e,
     p <> 0 ->

@@ -5,9 +5,9 @@ From MonadLib Require Import Monad.
 From MonadLib.OptionMonad Require Import OptionMonad.
 Import MonadNotation. Local Open Scope monad_scope.
 
-Require Import Coq.Unicode.Utf8.
+From Stdlib Require Import Utf8.
 
-Require Import Coq.Lists.List. Import ListNotations.
+From Stdlib Require Import List. Import ListNotations.
 
 #[export] Instance list_monad: Monad list := {
   bind := fun A B mx f =>
@@ -25,7 +25,7 @@ Definition mapM {M} `{Monad M} {A B} (f : A → M B) : list A → M (list B) :=
   | x :: l => y <- f x;; k <- go l;; return (y :: k)
   end.
 
-From Coq Require Import ssreflect ssrfun ssrbool.
+From Corelib Require Import ssreflect ssrfun ssrbool.
 
 Section mapM.
   Context {A B : Type} (f : A → option B).

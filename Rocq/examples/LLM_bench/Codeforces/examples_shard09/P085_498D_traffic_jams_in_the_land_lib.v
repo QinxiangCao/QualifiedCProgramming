@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -190,10 +188,7 @@ Definition TreeStaleAt (cells : list (list (option Z))) (arr : list Z)
     (v lo hi pos : Z) : Prop :=
   exists arr0, AgreeExceptIdx (pos - 1) arr0 arr /\ TreeOK cells arr0 v lo hi.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.ZArith.Znumtheory.
-Require Import Coq.ZArith.Zquot.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Znumtheory Zquot Psatz.
 Lemma nth_replace_nth_diff__pull_merge :
   forall {A : Type} (l : list A) (m n : nat) (x d : A),
   m <> n -> nth n (replace_nth m l x) d = nth n l d.

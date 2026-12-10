@@ -7,9 +7,156 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module gmp_udiv_qr_3by2.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32;  * u32; u32; u32; u32; u32; u32; u32], void)%ctype :=
+  fun F =>
+HoareFun ([ * u32;  * u32;  * u32; u32; u32; u32; u32; u32; u32], void)%ctype
+  (fun '((_ as q), ((_ as r1), ((_ as r0), ((_ as n2), ((_ as n1), ((_ as n0), ((_ as d1), ((_ as d0), (_ as dinv))))))))) =>
+  (“ (0 <= n2) ”
+  &&  “ (n2 <= UINT_MAX) ”
+  &&  “ (0 <= n1) ”
+  &&  “ (n1 <= UINT_MAX) ”
+  &&  “ (0 <= n0) ”
+  &&  “ (n0 <= UINT_MAX) ”
+  &&  “ (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 )) ”
+  &&  “ ((UINT_MOD ÷ 2 ) <= d1) ”
+  &&  “ (d1 <= UINT_MAX) ”
+  &&  “ (0 <= d0) ”
+  &&  “ (d0 <= UINT_MAX) ”
+  &&  “ (0 <= dinv) ”
+  &&  “ (dinv <= UINT_MAX) ”
+  &&  “ (((dinv + UINT_MOD ) * ((UINT_MOD * d1 ) + d0 ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 )) ”
+  &&  “ (((Z.pow (UINT_MOD) (3)) - 1 ) < (((dinv + UINT_MOD ) + 1 ) * ((UINT_MOD * d1 ) + d0 ) )) ”
+  &&  ((q) # UInt  |->_)
+  **  ((r1) # UInt  |->_)
+  **  ((r0) # UInt  |->_)))
+  (fun '((_ as q), ((_ as r1), ((_ as r0), ((_ as n2), ((_ as n1), ((_ as n0), ((_ as d1), ((_ as d0), (_ as dinv))))))))) (_ : unit) =>
+  (EX (qv: Z)  (rv1: Z)  (rv0: Z) ,
+  “ (0 <= qv) ”
+  &&  “ (qv <= UINT_MAX) ”
+  &&  “ (0 <= rv1) ”
+  &&  “ (rv1 <= UINT_MAX) ”
+  &&  “ (0 <= rv0) ”
+  &&  “ (rv0 <= UINT_MAX) ”
+  &&  “ (((rv1 * UINT_MOD ) + rv0 ) < ((d1 * UINT_MOD ) + d0 )) ”
+  &&  “ ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qv * ((d1 * UINT_MOD ) + d0 ) ) + (rv1 * UINT_MOD ) ) + rv0 )) ”
+  &&  ((q) # UInt  |-> qv)
+  **  ((r1) # UInt  |-> rv1)
+  **  ((r0) # UInt  |-> rv0)))
+  F.
+End gmp_udiv_qr_3by2.
+Module gmp_umul_ppmm.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32; u32; u32], void)%ctype :=
+  fun F =>
+HoareFun ([ * u32;  * u32; u32; u32], void)%ctype
+  (fun '((_ as w0), ((_ as w1), ((_ as u), (_ as v)))) =>
+  (((w0) # UInt  |->_)
+  **  ((w1) # UInt  |->_)))
+  (fun '((_ as w0), ((_ as w1), ((_ as u), (_ as v)))) (_ : unit) =>
+  (EX (w0_value: Z)  (w1_value: Z) ,
+  “ (((w1_value * UINT_MOD ) + w0_value ) = (u * v )) ”
+  &&  ((w0) # UInt  |-> w0_value)
+  **  ((w1) # UInt  |-> w1_value)))
+  F.
+End gmp_umul_ppmm.
+End Specs.
+
+Module FnPtrSpec.
+Module gmp_udiv_qr_3by2.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_udiv_qr_3by2" ) ) Specs.gmp_udiv_qr_3by2.default.
+End gmp_udiv_qr_3by2.
+Module gmp_umul_ppmm.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_umul_ppmm" ) ) Specs.gmp_umul_ppmm.default.
+End gmp_umul_ppmm.
+End FnPtrSpec.
+
 (*----- Function gmp_udiv_qr_3by2 -----*)
 
 Definition gmp_udiv_qr_3by2_safety_wit_1 :=
+forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qhat: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (qext = (qhat + 1 ))) (PreH2 : (0 <= n2)) (PreH3 : (n2 <= UINT_MAX)) (PreH4 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH5 : (0 <= n1)) (PreH6 : (n1 <= UINT_MAX)) (PreH7 : (0 <= n0)) (PreH8 : (n0 <= UINT_MAX)) (PreH9 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH10 : (d1 <= UINT_MAX)) (PreH11 : (0 <= d0)) (PreH12 : (d0 <= UINT_MAX)) (PreH13 : (0 <= dinv)) (PreH14 : (dinv <= UINT_MAX)) (PreH15 : (0 <= qhat)) (PreH16 : (qhat <= UINT_MAX)) (PreH17 : (1 <= qext)) (PreH18 : (qext <= UINT_MOD)) (PreH19 : (0 <= rpre1)) (PreH20 : (rpre1 <= UINT_MAX)) (PreH21 : (0 <= rpre0)) (PreH22 : (rpre0 <= UINT_MAX)) (PreH23 : (0 <= qlo)) (PreH24 : (qlo <= UINT_MAX)) (PreH25 : (rpre1 < qlo)) (PreH26 : ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
+  ((( &( "qv" ) )) # UInt  |-> qhat)
+  **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
+  **  ((( &( "rv0" ) )) # UInt  |-> rpre0)
+  **  ((( &( "q0" ) )) # UInt  |-> qlo)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  ((( &( "r1" ) )) # Ptr  |-> r1)
+  **  ((( &( "r0" ) )) # Ptr  |-> r0)
+  **  ((( &( "n2" ) )) # UInt  |-> n2)
+  **  ((( &( "n1" ) )) # UInt  |-> n1)
+  **  ((( &( "n0" ) )) # UInt  |-> n0)
+  **  ((( &( "d1" ) )) # UInt  |-> d1)
+  **  ((( &( "d0" ) )) # UInt  |-> d0)
+  **  ((( &( "dinv" ) )) # UInt  |-> dinv)
+  **  ((q) # UInt  |->_)
+  **  ((r1) # UInt  |->_)
+  **  ((r0) # UInt  |->_)
+  **  ((( &( "t1" ) )) # UInt  |->_)
+  **  ((( &( "t0" ) )) # UInt  |->_)
+  **  ((( &( "mask" ) )) # UInt  |->_)
+  **  ((( &( "x" ) )) # UInt  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition gmp_udiv_qr_3by2_safety_wit_2 :=
+forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qhat: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (qext = (qhat + 1 ))) (PreH2 : (0 <= n2)) (PreH3 : (n2 <= UINT_MAX)) (PreH4 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH5 : (0 <= n1)) (PreH6 : (n1 <= UINT_MAX)) (PreH7 : (0 <= n0)) (PreH8 : (n0 <= UINT_MAX)) (PreH9 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH10 : (d1 <= UINT_MAX)) (PreH11 : (0 <= d0)) (PreH12 : (d0 <= UINT_MAX)) (PreH13 : (0 <= dinv)) (PreH14 : (dinv <= UINT_MAX)) (PreH15 : (0 <= qhat)) (PreH16 : (qhat <= UINT_MAX)) (PreH17 : (1 <= qext)) (PreH18 : (qext <= UINT_MOD)) (PreH19 : (0 <= rpre1)) (PreH20 : (rpre1 <= UINT_MAX)) (PreH21 : (0 <= rpre0)) (PreH22 : (rpre0 <= UINT_MAX)) (PreH23 : (0 <= qlo)) (PreH24 : (qlo <= UINT_MAX)) (PreH25 : (rpre1 >= qlo)) (PreH26 : ((((rpre1 * UINT_MOD ) + rpre0 ) + ((d1 * UINT_MOD ) + d0 ) ) >= (Z.pow (UINT_MOD) (2)))) (PreH27 : (((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) + (Z.pow (UINT_MOD) (2)) ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
+  ((( &( "qv" ) )) # UInt  |-> qhat)
+  **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
+  **  ((( &( "rv0" ) )) # UInt  |-> rpre0)
+  **  ((( &( "q0" ) )) # UInt  |-> qlo)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  ((( &( "r1" ) )) # Ptr  |-> r1)
+  **  ((( &( "r0" ) )) # Ptr  |-> r0)
+  **  ((( &( "n2" ) )) # UInt  |-> n2)
+  **  ((( &( "n1" ) )) # UInt  |-> n1)
+  **  ((( &( "n0" ) )) # UInt  |-> n0)
+  **  ((( &( "d1" ) )) # UInt  |-> d1)
+  **  ((( &( "d0" ) )) # UInt  |-> d0)
+  **  ((( &( "dinv" ) )) # UInt  |-> dinv)
+  **  ((q) # UInt  |->_)
+  **  ((r1) # UInt  |->_)
+  **  ((r0) # UInt  |->_)
+  **  ((( &( "t1" ) )) # UInt  |->_)
+  **  ((( &( "t0" ) )) # UInt  |->_)
+  **  ((( &( "mask" ) )) # UInt  |->_)
+  **  ((( &( "x" ) )) # UInt  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition gmp_udiv_qr_3by2_safety_wit_3 :=
+forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qhat: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (qext = (qhat + 1 ))) (PreH2 : (0 <= n2)) (PreH3 : (n2 <= UINT_MAX)) (PreH4 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH5 : (0 <= n1)) (PreH6 : (n1 <= UINT_MAX)) (PreH7 : (0 <= n0)) (PreH8 : (n0 <= UINT_MAX)) (PreH9 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH10 : (d1 <= UINT_MAX)) (PreH11 : (0 <= d0)) (PreH12 : (d0 <= UINT_MAX)) (PreH13 : (0 <= dinv)) (PreH14 : (dinv <= UINT_MAX)) (PreH15 : (0 <= qhat)) (PreH16 : (qhat <= UINT_MAX)) (PreH17 : (1 <= qext)) (PreH18 : (qext <= UINT_MOD)) (PreH19 : (0 <= rpre1)) (PreH20 : (rpre1 <= UINT_MAX)) (PreH21 : (0 <= rpre0)) (PreH22 : (rpre0 <= UINT_MAX)) (PreH23 : (0 <= qlo)) (PreH24 : (qlo <= UINT_MAX)) (PreH25 : (rpre1 >= qlo)) (PreH26 : ((((rpre1 * UINT_MOD ) + rpre0 ) + ((d1 * UINT_MOD ) + d0 ) ) < (Z.pow (UINT_MOD) (2)))) (PreH27 : ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
+  ((( &( "qv" ) )) # UInt  |-> qhat)
+  **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
+  **  ((( &( "rv0" ) )) # UInt  |-> rpre0)
+  **  ((( &( "q0" ) )) # UInt  |-> qlo)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  ((( &( "r1" ) )) # Ptr  |-> r1)
+  **  ((( &( "r0" ) )) # Ptr  |-> r0)
+  **  ((( &( "n2" ) )) # UInt  |-> n2)
+  **  ((( &( "n1" ) )) # UInt  |-> n1)
+  **  ((( &( "n0" ) )) # UInt  |-> n0)
+  **  ((( &( "d1" ) )) # UInt  |-> d1)
+  **  ((( &( "d0" ) )) # UInt  |-> d0)
+  **  ((( &( "dinv" ) )) # UInt  |-> dinv)
+  **  ((q) # UInt  |->_)
+  **  ((r1) # UInt  |->_)
+  **  ((r0) # UInt  |->_)
+  **  ((( &( "t1" ) )) # UInt  |->_)
+  **  ((( &( "t0" ) )) # UInt  |->_)
+  **  ((( &( "mask" ) )) # UInt  |->_)
+  **  ((( &( "x" ) )) # UInt  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition gmp_udiv_qr_3by2_safety_wit_4 :=
 forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qpre: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (rpre1 < qlo)) (PreH2 : (0 < qpre)) (PreH3 : (qext = qpre)) (PreH4 : (0 <= n2)) (PreH5 : (n2 <= UINT_MAX)) (PreH6 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH7 : (0 <= n1)) (PreH8 : (n1 <= UINT_MAX)) (PreH9 : (0 <= n0)) (PreH10 : (n0 <= UINT_MAX)) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH12 : (d1 <= UINT_MAX)) (PreH13 : (0 <= d0)) (PreH14 : (d0 <= UINT_MAX)) (PreH15 : (0 <= dinv)) (PreH16 : (dinv <= UINT_MAX)) (PreH17 : (0 <= qpre)) (PreH18 : (qpre <= UINT_MAX)) (PreH19 : (1 <= qext)) (PreH20 : (qext <= UINT_MOD)) (PreH21 : (0 <= rpre1)) (PreH22 : (rpre1 <= UINT_MAX)) (PreH23 : (0 <= rpre0)) (PreH24 : (rpre0 <= UINT_MAX)) (PreH25 : (0 <= qlo)) (PreH26 : (qlo <= UINT_MAX)) (PreH27 : (rpre1 < qlo)) (PreH28 : ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
   ((( &( "qv" ) )) # UInt  |-> qpre)
   **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
@@ -35,7 +182,7 @@ forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) 
   “ (0 <> (INT_MIN)) ”
 .
 
-Definition gmp_udiv_qr_3by2_safety_wit_2 :=
+Definition gmp_udiv_qr_3by2_safety_wit_5 :=
 forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qpre: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (rpre1 >= qlo)) (PreH2 : (0 < qpre)) (PreH3 : (qext = qpre)) (PreH4 : (0 <= n2)) (PreH5 : (n2 <= UINT_MAX)) (PreH6 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH7 : (0 <= n1)) (PreH8 : (n1 <= UINT_MAX)) (PreH9 : (0 <= n0)) (PreH10 : (n0 <= UINT_MAX)) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH12 : (d1 <= UINT_MAX)) (PreH13 : (0 <= d0)) (PreH14 : (d0 <= UINT_MAX)) (PreH15 : (0 <= dinv)) (PreH16 : (dinv <= UINT_MAX)) (PreH17 : (0 <= qpre)) (PreH18 : (qpre <= UINT_MAX)) (PreH19 : (1 <= qext)) (PreH20 : (qext <= UINT_MOD)) (PreH21 : (0 <= rpre1)) (PreH22 : (rpre1 <= UINT_MAX)) (PreH23 : (0 <= rpre0)) (PreH24 : (rpre0 <= UINT_MAX)) (PreH25 : (0 <= qlo)) (PreH26 : (qlo <= UINT_MAX)) (PreH27 : (rpre1 < qlo)) (PreH28 : ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
   ((( &( "qv" ) )) # UInt  |-> qpre)
   **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
@@ -61,7 +208,7 @@ forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) 
   “ False ”
 .
 
-Definition gmp_udiv_qr_3by2_safety_wit_3 :=
+Definition gmp_udiv_qr_3by2_safety_wit_6 :=
 forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qpre: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (rpre1 >= qlo)) (PreH2 : (0 < qpre)) (PreH3 : (qext = qpre)) (PreH4 : (0 <= n2)) (PreH5 : (n2 <= UINT_MAX)) (PreH6 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH7 : (0 <= n1)) (PreH8 : (n1 <= UINT_MAX)) (PreH9 : (0 <= n0)) (PreH10 : (n0 <= UINT_MAX)) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH12 : (d1 <= UINT_MAX)) (PreH13 : (0 <= d0)) (PreH14 : (d0 <= UINT_MAX)) (PreH15 : (0 <= dinv)) (PreH16 : (dinv <= UINT_MAX)) (PreH17 : (0 <= qpre)) (PreH18 : (qpre <= UINT_MAX)) (PreH19 : (1 <= qext)) (PreH20 : (qext <= UINT_MOD)) (PreH21 : (0 <= rpre1)) (PreH22 : (rpre1 <= UINT_MAX)) (PreH23 : (0 <= rpre0)) (PreH24 : (rpre0 <= UINT_MAX)) (PreH25 : (0 <= qlo)) (PreH26 : (qlo <= UINT_MAX)) (PreH27 : (rpre1 >= qlo)) (PreH28 : ((((rpre1 * UINT_MOD ) + rpre0 ) + ((d1 * UINT_MOD ) + d0 ) ) >= (Z.pow (UINT_MOD) (2)))) (PreH29 : (((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) + (Z.pow (UINT_MOD) (2)) ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
   ((( &( "qv" ) )) # UInt  |-> qpre)
   **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
@@ -87,7 +234,7 @@ forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) 
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition gmp_udiv_qr_3by2_safety_wit_4 :=
+Definition gmp_udiv_qr_3by2_safety_wit_7 :=
 forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qpre: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (rpre1 < qlo)) (PreH2 : (0 < qpre)) (PreH3 : (qext = qpre)) (PreH4 : (0 <= n2)) (PreH5 : (n2 <= UINT_MAX)) (PreH6 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH7 : (0 <= n1)) (PreH8 : (n1 <= UINT_MAX)) (PreH9 : (0 <= n0)) (PreH10 : (n0 <= UINT_MAX)) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH12 : (d1 <= UINT_MAX)) (PreH13 : (0 <= d0)) (PreH14 : (d0 <= UINT_MAX)) (PreH15 : (0 <= dinv)) (PreH16 : (dinv <= UINT_MAX)) (PreH17 : (0 <= qpre)) (PreH18 : (qpre <= UINT_MAX)) (PreH19 : (1 <= qext)) (PreH20 : (qext <= UINT_MOD)) (PreH21 : (0 <= rpre1)) (PreH22 : (rpre1 <= UINT_MAX)) (PreH23 : (0 <= rpre0)) (PreH24 : (rpre0 <= UINT_MAX)) (PreH25 : (0 <= qlo)) (PreH26 : (qlo <= UINT_MAX)) (PreH27 : (rpre1 >= qlo)) (PreH28 : ((((rpre1 * UINT_MOD ) + rpre0 ) + ((d1 * UINT_MOD ) + d0 ) ) >= (Z.pow (UINT_MOD) (2)))) (PreH29 : (((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) + (Z.pow (UINT_MOD) (2)) ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
   ((( &( "qv" ) )) # UInt  |-> qpre)
   **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
@@ -113,7 +260,7 @@ forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) 
   “ False ”
 .
 
-Definition gmp_udiv_qr_3by2_safety_wit_5 :=
+Definition gmp_udiv_qr_3by2_safety_wit_8 :=
 forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qpre: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (rpre1 >= qlo)) (PreH2 : (0 < qpre)) (PreH3 : (qext = qpre)) (PreH4 : (0 <= n2)) (PreH5 : (n2 <= UINT_MAX)) (PreH6 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH7 : (0 <= n1)) (PreH8 : (n1 <= UINT_MAX)) (PreH9 : (0 <= n0)) (PreH10 : (n0 <= UINT_MAX)) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH12 : (d1 <= UINT_MAX)) (PreH13 : (0 <= d0)) (PreH14 : (d0 <= UINT_MAX)) (PreH15 : (0 <= dinv)) (PreH16 : (dinv <= UINT_MAX)) (PreH17 : (0 <= qpre)) (PreH18 : (qpre <= UINT_MAX)) (PreH19 : (1 <= qext)) (PreH20 : (qext <= UINT_MOD)) (PreH21 : (0 <= rpre1)) (PreH22 : (rpre1 <= UINT_MAX)) (PreH23 : (0 <= rpre0)) (PreH24 : (rpre0 <= UINT_MAX)) (PreH25 : (0 <= qlo)) (PreH26 : (qlo <= UINT_MAX)) (PreH27 : (rpre1 >= qlo)) (PreH28 : ((((rpre1 * UINT_MOD ) + rpre0 ) + ((d1 * UINT_MOD ) + d0 ) ) < (Z.pow (UINT_MOD) (2)))) (PreH29 : ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
   ((( &( "qv" ) )) # UInt  |-> qpre)
   **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
@@ -139,7 +286,7 @@ forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) 
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition gmp_udiv_qr_3by2_safety_wit_6 :=
+Definition gmp_udiv_qr_3by2_safety_wit_9 :=
 forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qpre: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (rpre1 < qlo)) (PreH2 : (0 < qpre)) (PreH3 : (qext = qpre)) (PreH4 : (0 <= n2)) (PreH5 : (n2 <= UINT_MAX)) (PreH6 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH7 : (0 <= n1)) (PreH8 : (n1 <= UINT_MAX)) (PreH9 : (0 <= n0)) (PreH10 : (n0 <= UINT_MAX)) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH12 : (d1 <= UINT_MAX)) (PreH13 : (0 <= d0)) (PreH14 : (d0 <= UINT_MAX)) (PreH15 : (0 <= dinv)) (PreH16 : (dinv <= UINT_MAX)) (PreH17 : (0 <= qpre)) (PreH18 : (qpre <= UINT_MAX)) (PreH19 : (1 <= qext)) (PreH20 : (qext <= UINT_MOD)) (PreH21 : (0 <= rpre1)) (PreH22 : (rpre1 <= UINT_MAX)) (PreH23 : (0 <= rpre0)) (PreH24 : (rpre0 <= UINT_MAX)) (PreH25 : (0 <= qlo)) (PreH26 : (qlo <= UINT_MAX)) (PreH27 : (rpre1 >= qlo)) (PreH28 : ((((rpre1 * UINT_MOD ) + rpre0 ) + ((d1 * UINT_MOD ) + d0 ) ) < (Z.pow (UINT_MOD) (2)))) (PreH29 : ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
   ((( &( "qv" ) )) # UInt  |-> qpre)
   **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
@@ -165,7 +312,7 @@ forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) 
   “ False ”
 .
 
-Definition gmp_udiv_qr_3by2_safety_wit_7 :=
+Definition gmp_udiv_qr_3by2_safety_wit_10 :=
 forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qpre: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (rpre1 < qlo)) (PreH2 : (qpre = 0)) (PreH3 : (qext = UINT_MOD)) (PreH4 : (0 <= n2)) (PreH5 : (n2 <= UINT_MAX)) (PreH6 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH7 : (0 <= n1)) (PreH8 : (n1 <= UINT_MAX)) (PreH9 : (0 <= n0)) (PreH10 : (n0 <= UINT_MAX)) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH12 : (d1 <= UINT_MAX)) (PreH13 : (0 <= d0)) (PreH14 : (d0 <= UINT_MAX)) (PreH15 : (0 <= dinv)) (PreH16 : (dinv <= UINT_MAX)) (PreH17 : (0 <= qpre)) (PreH18 : (qpre <= UINT_MAX)) (PreH19 : (1 <= qext)) (PreH20 : (qext <= UINT_MOD)) (PreH21 : (0 <= rpre1)) (PreH22 : (rpre1 <= UINT_MAX)) (PreH23 : (0 <= rpre0)) (PreH24 : (rpre0 <= UINT_MAX)) (PreH25 : (0 <= qlo)) (PreH26 : (qlo <= UINT_MAX)) (PreH27 : (rpre1 < qlo)) (PreH28 : ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
   ((( &( "qv" ) )) # UInt  |-> qpre)
   **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
@@ -191,7 +338,7 @@ forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) 
   “ (0 <> (INT_MIN)) ”
 .
 
-Definition gmp_udiv_qr_3by2_safety_wit_8 :=
+Definition gmp_udiv_qr_3by2_safety_wit_11 :=
 forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qpre: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (rpre1 >= qlo)) (PreH2 : (qpre = 0)) (PreH3 : (qext = UINT_MOD)) (PreH4 : (0 <= n2)) (PreH5 : (n2 <= UINT_MAX)) (PreH6 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH7 : (0 <= n1)) (PreH8 : (n1 <= UINT_MAX)) (PreH9 : (0 <= n0)) (PreH10 : (n0 <= UINT_MAX)) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH12 : (d1 <= UINT_MAX)) (PreH13 : (0 <= d0)) (PreH14 : (d0 <= UINT_MAX)) (PreH15 : (0 <= dinv)) (PreH16 : (dinv <= UINT_MAX)) (PreH17 : (0 <= qpre)) (PreH18 : (qpre <= UINT_MAX)) (PreH19 : (1 <= qext)) (PreH20 : (qext <= UINT_MOD)) (PreH21 : (0 <= rpre1)) (PreH22 : (rpre1 <= UINT_MAX)) (PreH23 : (0 <= rpre0)) (PreH24 : (rpre0 <= UINT_MAX)) (PreH25 : (0 <= qlo)) (PreH26 : (qlo <= UINT_MAX)) (PreH27 : (rpre1 < qlo)) (PreH28 : ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
   ((( &( "qv" ) )) # UInt  |-> qpre)
   **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
@@ -217,7 +364,7 @@ forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) 
   “ False ”
 .
 
-Definition gmp_udiv_qr_3by2_safety_wit_9 :=
+Definition gmp_udiv_qr_3by2_safety_wit_12 :=
 forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qpre: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (rpre1 >= qlo)) (PreH2 : (qpre = 0)) (PreH3 : (qext = UINT_MOD)) (PreH4 : (0 <= n2)) (PreH5 : (n2 <= UINT_MAX)) (PreH6 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH7 : (0 <= n1)) (PreH8 : (n1 <= UINT_MAX)) (PreH9 : (0 <= n0)) (PreH10 : (n0 <= UINT_MAX)) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH12 : (d1 <= UINT_MAX)) (PreH13 : (0 <= d0)) (PreH14 : (d0 <= UINT_MAX)) (PreH15 : (0 <= dinv)) (PreH16 : (dinv <= UINT_MAX)) (PreH17 : (0 <= qpre)) (PreH18 : (qpre <= UINT_MAX)) (PreH19 : (1 <= qext)) (PreH20 : (qext <= UINT_MOD)) (PreH21 : (0 <= rpre1)) (PreH22 : (rpre1 <= UINT_MAX)) (PreH23 : (0 <= rpre0)) (PreH24 : (rpre0 <= UINT_MAX)) (PreH25 : (0 <= qlo)) (PreH26 : (qlo <= UINT_MAX)) (PreH27 : (rpre1 >= qlo)) (PreH28 : ((((rpre1 * UINT_MOD ) + rpre0 ) + ((d1 * UINT_MOD ) + d0 ) ) >= (Z.pow (UINT_MOD) (2)))) (PreH29 : (((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) + (Z.pow (UINT_MOD) (2)) ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
   ((( &( "qv" ) )) # UInt  |-> qpre)
   **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
@@ -243,7 +390,7 @@ forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) 
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition gmp_udiv_qr_3by2_safety_wit_10 :=
+Definition gmp_udiv_qr_3by2_safety_wit_13 :=
 forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qpre: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (rpre1 < qlo)) (PreH2 : (qpre = 0)) (PreH3 : (qext = UINT_MOD)) (PreH4 : (0 <= n2)) (PreH5 : (n2 <= UINT_MAX)) (PreH6 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH7 : (0 <= n1)) (PreH8 : (n1 <= UINT_MAX)) (PreH9 : (0 <= n0)) (PreH10 : (n0 <= UINT_MAX)) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH12 : (d1 <= UINT_MAX)) (PreH13 : (0 <= d0)) (PreH14 : (d0 <= UINT_MAX)) (PreH15 : (0 <= dinv)) (PreH16 : (dinv <= UINT_MAX)) (PreH17 : (0 <= qpre)) (PreH18 : (qpre <= UINT_MAX)) (PreH19 : (1 <= qext)) (PreH20 : (qext <= UINT_MOD)) (PreH21 : (0 <= rpre1)) (PreH22 : (rpre1 <= UINT_MAX)) (PreH23 : (0 <= rpre0)) (PreH24 : (rpre0 <= UINT_MAX)) (PreH25 : (0 <= qlo)) (PreH26 : (qlo <= UINT_MAX)) (PreH27 : (rpre1 >= qlo)) (PreH28 : ((((rpre1 * UINT_MOD ) + rpre0 ) + ((d1 * UINT_MOD ) + d0 ) ) >= (Z.pow (UINT_MOD) (2)))) (PreH29 : (((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) + (Z.pow (UINT_MOD) (2)) ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
   ((( &( "qv" ) )) # UInt  |-> qpre)
   **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
@@ -269,7 +416,7 @@ forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) 
   “ False ”
 .
 
-Definition gmp_udiv_qr_3by2_safety_wit_11 :=
+Definition gmp_udiv_qr_3by2_safety_wit_14 :=
 forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qpre: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (rpre1 >= qlo)) (PreH2 : (qpre = 0)) (PreH3 : (qext = UINT_MOD)) (PreH4 : (0 <= n2)) (PreH5 : (n2 <= UINT_MAX)) (PreH6 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH7 : (0 <= n1)) (PreH8 : (n1 <= UINT_MAX)) (PreH9 : (0 <= n0)) (PreH10 : (n0 <= UINT_MAX)) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH12 : (d1 <= UINT_MAX)) (PreH13 : (0 <= d0)) (PreH14 : (d0 <= UINT_MAX)) (PreH15 : (0 <= dinv)) (PreH16 : (dinv <= UINT_MAX)) (PreH17 : (0 <= qpre)) (PreH18 : (qpre <= UINT_MAX)) (PreH19 : (1 <= qext)) (PreH20 : (qext <= UINT_MOD)) (PreH21 : (0 <= rpre1)) (PreH22 : (rpre1 <= UINT_MAX)) (PreH23 : (0 <= rpre0)) (PreH24 : (rpre0 <= UINT_MAX)) (PreH25 : (0 <= qlo)) (PreH26 : (qlo <= UINT_MAX)) (PreH27 : (rpre1 >= qlo)) (PreH28 : ((((rpre1 * UINT_MOD ) + rpre0 ) + ((d1 * UINT_MOD ) + d0 ) ) < (Z.pow (UINT_MOD) (2)))) (PreH29 : ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
   ((( &( "qv" ) )) # UInt  |-> qpre)
   **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
@@ -295,7 +442,7 @@ forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) 
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition gmp_udiv_qr_3by2_safety_wit_12 :=
+Definition gmp_udiv_qr_3by2_safety_wit_15 :=
 forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qpre: Z) (qext: Z) (rpre1: Z) (rpre0: Z) (qlo: Z)  (PreH1 : (rpre1 < qlo)) (PreH2 : (qpre = 0)) (PreH3 : (qext = UINT_MOD)) (PreH4 : (0 <= n2)) (PreH5 : (n2 <= UINT_MAX)) (PreH6 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH7 : (0 <= n1)) (PreH8 : (n1 <= UINT_MAX)) (PreH9 : (0 <= n0)) (PreH10 : (n0 <= UINT_MAX)) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH12 : (d1 <= UINT_MAX)) (PreH13 : (0 <= d0)) (PreH14 : (d0 <= UINT_MAX)) (PreH15 : (0 <= dinv)) (PreH16 : (dinv <= UINT_MAX)) (PreH17 : (0 <= qpre)) (PreH18 : (qpre <= UINT_MAX)) (PreH19 : (1 <= qext)) (PreH20 : (qext <= UINT_MOD)) (PreH21 : (0 <= rpre1)) (PreH22 : (rpre1 <= UINT_MAX)) (PreH23 : (0 <= rpre0)) (PreH24 : (rpre0 <= UINT_MAX)) (PreH25 : (0 <= qlo)) (PreH26 : (qlo <= UINT_MAX)) (PreH27 : (rpre1 >= qlo)) (PreH28 : ((((rpre1 * UINT_MOD ) + rpre0 ) + ((d1 * UINT_MOD ) + d0 ) ) < (Z.pow (UINT_MOD) (2)))) (PreH29 : ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qext * ((d1 * UINT_MOD ) + d0 ) ) + (rpre1 * UINT_MOD ) ) + rpre0 ))),
   ((( &( "qv" ) )) # UInt  |-> qpre)
   **  ((( &( "rv1" ) )) # UInt  |-> rpre1)
@@ -321,7 +468,61 @@ forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) 
   “ False ”
 .
 
-Definition gmp_udiv_qr_3by2_safety_wit_13 :=
+Definition gmp_udiv_qr_3by2_safety_wit_16 :=
+forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qmid: Z) (rmid1: Z) (rmid0: Z)  (PreH1 : (rmid1 > d1)) (PreH2 : (rmid1 >= d1)) (PreH3 : (0 <= n2)) (PreH4 : (n2 <= UINT_MAX)) (PreH5 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH6 : (0 <= n1)) (PreH7 : (n1 <= UINT_MAX)) (PreH8 : (0 <= n0)) (PreH9 : (n0 <= UINT_MAX)) (PreH10 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH11 : (d1 <= UINT_MAX)) (PreH12 : (0 <= d0)) (PreH13 : (d0 <= UINT_MAX)) (PreH14 : (0 <= dinv)) (PreH15 : (dinv <= UINT_MAX)) (PreH16 : (0 <= qmid)) (PreH17 : (qmid <= UINT_MAX)) (PreH18 : (0 <= rmid1)) (PreH19 : (rmid1 <= UINT_MAX)) (PreH20 : (0 <= rmid0)) (PreH21 : (rmid0 <= UINT_MAX)) (PreH22 : (((rmid1 * UINT_MOD ) + rmid0 ) < (2 * ((d1 * UINT_MOD ) + d0 ) ))) (PreH23 : ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qmid * ((d1 * UINT_MOD ) + d0 ) ) + (rmid1 * UINT_MOD ) ) + rmid0 ))),
+  ((( &( "qv" ) )) # UInt  |-> qmid)
+  **  ((( &( "rv1" ) )) # UInt  |-> rmid1)
+  **  ((( &( "rv0" ) )) # UInt  |-> rmid0)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  ((( &( "r1" ) )) # Ptr  |-> r1)
+  **  ((( &( "r0" ) )) # Ptr  |-> r0)
+  **  ((( &( "n2" ) )) # UInt  |-> n2)
+  **  ((( &( "n1" ) )) # UInt  |-> n1)
+  **  ((( &( "n0" ) )) # UInt  |-> n0)
+  **  ((( &( "d1" ) )) # UInt  |-> d1)
+  **  ((( &( "d0" ) )) # UInt  |-> d0)
+  **  ((( &( "dinv" ) )) # UInt  |-> dinv)
+  **  ((q) # UInt  |->_)
+  **  ((r1) # UInt  |->_)
+  **  ((r0) # UInt  |->_)
+  **  ((( &( "q0" ) )) # UInt  |->_)
+  **  ((( &( "t1" ) )) # UInt  |->_)
+  **  ((( &( "t0" ) )) # UInt  |->_)
+  **  ((( &( "mask" ) )) # UInt  |->_)
+  **  ((( &( "x" ) )) # UInt  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition gmp_udiv_qr_3by2_safety_wit_17 :=
+forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qmid: Z) (rmid1: Z) (rmid0: Z)  (PreH1 : (rmid0 >= d0)) (PreH2 : (rmid1 <= d1)) (PreH3 : (rmid1 >= d1)) (PreH4 : (0 <= n2)) (PreH5 : (n2 <= UINT_MAX)) (PreH6 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH7 : (0 <= n1)) (PreH8 : (n1 <= UINT_MAX)) (PreH9 : (0 <= n0)) (PreH10 : (n0 <= UINT_MAX)) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH12 : (d1 <= UINT_MAX)) (PreH13 : (0 <= d0)) (PreH14 : (d0 <= UINT_MAX)) (PreH15 : (0 <= dinv)) (PreH16 : (dinv <= UINT_MAX)) (PreH17 : (0 <= qmid)) (PreH18 : (qmid <= UINT_MAX)) (PreH19 : (0 <= rmid1)) (PreH20 : (rmid1 <= UINT_MAX)) (PreH21 : (0 <= rmid0)) (PreH22 : (rmid0 <= UINT_MAX)) (PreH23 : (((rmid1 * UINT_MOD ) + rmid0 ) < (2 * ((d1 * UINT_MOD ) + d0 ) ))) (PreH24 : ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qmid * ((d1 * UINT_MOD ) + d0 ) ) + (rmid1 * UINT_MOD ) ) + rmid0 ))),
+  ((( &( "qv" ) )) # UInt  |-> qmid)
+  **  ((( &( "rv1" ) )) # UInt  |-> rmid1)
+  **  ((( &( "rv0" ) )) # UInt  |-> rmid0)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  ((( &( "r1" ) )) # Ptr  |-> r1)
+  **  ((( &( "r0" ) )) # Ptr  |-> r0)
+  **  ((( &( "n2" ) )) # UInt  |-> n2)
+  **  ((( &( "n1" ) )) # UInt  |-> n1)
+  **  ((( &( "n0" ) )) # UInt  |-> n0)
+  **  ((( &( "d1" ) )) # UInt  |-> d1)
+  **  ((( &( "d0" ) )) # UInt  |-> d0)
+  **  ((( &( "dinv" ) )) # UInt  |-> dinv)
+  **  ((q) # UInt  |->_)
+  **  ((r1) # UInt  |->_)
+  **  ((r0) # UInt  |->_)
+  **  ((( &( "q0" ) )) # UInt  |->_)
+  **  ((( &( "t1" ) )) # UInt  |->_)
+  **  ((( &( "t0" ) )) # UInt  |->_)
+  **  ((( &( "mask" ) )) # UInt  |->_)
+  **  ((( &( "x" ) )) # UInt  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition gmp_udiv_qr_3by2_safety_wit_18 :=
 forall (q: Z) (r1: Z) (r0: Z) (n2: Z) (n1: Z) (n0: Z) (d1: Z) (d0: Z) (dinv: Z) (qmid: Z) (rmid1: Z) (rmid0: Z)  (PreH1 : (rmid0 < d0)) (PreH2 : (rmid0 >= d0)) (PreH3 : (rmid1 <= d1)) (PreH4 : (rmid1 >= d1)) (PreH5 : (0 <= n2)) (PreH6 : (n2 <= UINT_MAX)) (PreH7 : (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 ))) (PreH8 : (0 <= n1)) (PreH9 : (n1 <= UINT_MAX)) (PreH10 : (0 <= n0)) (PreH11 : (n0 <= UINT_MAX)) (PreH12 : ((UINT_MOD ÷ 2 ) <= d1)) (PreH13 : (d1 <= UINT_MAX)) (PreH14 : (0 <= d0)) (PreH15 : (d0 <= UINT_MAX)) (PreH16 : (0 <= dinv)) (PreH17 : (dinv <= UINT_MAX)) (PreH18 : (0 <= qmid)) (PreH19 : (qmid <= UINT_MAX)) (PreH20 : (0 <= rmid1)) (PreH21 : (rmid1 <= UINT_MAX)) (PreH22 : (0 <= rmid0)) (PreH23 : (rmid0 <= UINT_MAX)) (PreH24 : (((rmid1 * UINT_MOD ) + rmid0 ) < (2 * ((d1 * UINT_MOD ) + d0 ) ))) (PreH25 : ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qmid * ((d1 * UINT_MOD ) + d0 ) ) + (rmid1 * UINT_MOD ) ) + rmid0 ))),
   ((( &( "qv" ) )) # UInt  |-> (unsigned_last_nbits ((qmid + 1 )) (32)))
   **  ((( &( "rv1" ) )) # UInt  |-> rmid1)
@@ -4212,6 +4413,11 @@ Axiom proof_of_gmp_udiv_qr_3by2_safety_wit_10 : gmp_udiv_qr_3by2_safety_wit_10.
 Axiom proof_of_gmp_udiv_qr_3by2_safety_wit_11 : gmp_udiv_qr_3by2_safety_wit_11.
 Axiom proof_of_gmp_udiv_qr_3by2_safety_wit_12 : gmp_udiv_qr_3by2_safety_wit_12.
 Axiom proof_of_gmp_udiv_qr_3by2_safety_wit_13 : gmp_udiv_qr_3by2_safety_wit_13.
+Axiom proof_of_gmp_udiv_qr_3by2_safety_wit_14 : gmp_udiv_qr_3by2_safety_wit_14.
+Axiom proof_of_gmp_udiv_qr_3by2_safety_wit_15 : gmp_udiv_qr_3by2_safety_wit_15.
+Axiom proof_of_gmp_udiv_qr_3by2_safety_wit_16 : gmp_udiv_qr_3by2_safety_wit_16.
+Axiom proof_of_gmp_udiv_qr_3by2_safety_wit_17 : gmp_udiv_qr_3by2_safety_wit_17.
+Axiom proof_of_gmp_udiv_qr_3by2_safety_wit_18 : gmp_udiv_qr_3by2_safety_wit_18.
 Axiom proof_of_gmp_udiv_qr_3by2_entail_wit_1 : gmp_udiv_qr_3by2_entail_wit_1.
 Axiom proof_of_gmp_udiv_qr_3by2_entail_wit_2 : gmp_udiv_qr_3by2_entail_wit_2.
 Axiom proof_of_gmp_udiv_qr_3by2_entail_wit_3_1 : gmp_udiv_qr_3by2_entail_wit_3_1.

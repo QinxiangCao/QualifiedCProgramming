@@ -1,6 +1,8 @@
-(coq.theory
+(rocq.theory
  (name SimpleC.EE.LLM_bench.Algorithms)
  (theories
+  SimpleC.Verification
+  Stdlib
   SimpleC.EE.LLM_bench.Codeforces
   SimpleC.EE.LLM_bench.Data_structures
   Algorithms

@@ -37,6 +37,12 @@ theorem proof_of_maxAreaLinear_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.c
 theorem proof_of_maxAreaLinear_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_linear.container_with_most_water_linear_goal.maxAreaLinear_safety_wit_13 := by
   sorry
 
+theorem proof_of_maxAreaLinear_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_linear.container_with_most_water_linear_goal.maxAreaLinear_safety_wit_14 := by
+  sorry
+
+theorem proof_of_maxAreaLinear_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_linear.container_with_most_water_linear_goal.maxAreaLinear_safety_wit_15 := by
+  sorry
+
 theorem proof_of_maxAreaLinear_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_linear.container_with_most_water_linear_goal.maxAreaLinear_partial_solve_wit_1 := by
   sorry
 

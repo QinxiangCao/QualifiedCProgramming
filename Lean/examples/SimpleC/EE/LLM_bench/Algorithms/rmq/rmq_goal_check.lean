@@ -18,8 +18,8 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.VC_Correct whe
   proof_of_build_safety_wit_9 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_9
   proof_of_build_safety_wit_10 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_10
   proof_of_build_safety_wit_11 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_11
+  proof_of_build_safety_wit_12 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_12
   proof_of_build_safety_wit_13 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_13
-  proof_of_build_safety_wit_14 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_14
   proof_of_build_safety_wit_15 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_15
   proof_of_build_safety_wit_16 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_16
   proof_of_build_safety_wit_17 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_17
@@ -33,8 +33,13 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.VC_Correct whe
   proof_of_build_safety_wit_25 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_25
   proof_of_build_safety_wit_26 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_26
   proof_of_build_safety_wit_27 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_27
+  proof_of_build_safety_wit_28 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_28
   proof_of_build_safety_wit_29 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_29
   proof_of_build_safety_wit_30 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_30
+  proof_of_build_safety_wit_31 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_31
+  proof_of_build_safety_wit_33 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_33
+  proof_of_build_safety_wit_34 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_34
+  proof_of_build_safety_wit_35 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_safety_wit_35
   proof_of_build_entail_wit_1 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_entail_wit_1
   proof_of_build_entail_wit_2 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_entail_wit_2
   proof_of_build_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_build_partial_solve_wit_1
@@ -61,10 +66,11 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.VC_Correct whe
   proof_of_query_safety_wit_15 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_query_safety_wit_15
   proof_of_query_safety_wit_16 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_query_safety_wit_16
   proof_of_query_safety_wit_17 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_query_safety_wit_17
+  proof_of_query_safety_wit_18 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_query_safety_wit_18
   proof_of_query_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_query_partial_solve_wit_1
   proof_of_query_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto.proof_of_query_partial_solve_wit_2
-  proof_of_build_safety_wit_12 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_manual.proof_of_build_safety_wit_12
-  proof_of_build_safety_wit_28 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_manual.proof_of_build_safety_wit_28
+  proof_of_build_safety_wit_14 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_manual.proof_of_build_safety_wit_14
+  proof_of_build_safety_wit_32 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_manual.proof_of_build_safety_wit_32
   proof_of_build_entail_wit_3 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_manual.proof_of_build_entail_wit_3
   proof_of_build_entail_wit_4 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_manual.proof_of_build_entail_wit_4
   proof_of_build_entail_wit_5 := SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_manual.proof_of_build_entail_wit_5

@@ -1,0 +1,39 @@
+session GraphLib = MaxMinLib +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0, timeout=600]
+  sessions ListLib "Graph_Theory" "HOL-Eisbach"
+  directories reachable directed undirected subgraph examples Support
+  theories
+    graph_basic
+    Graph_Syntax
+    reachable_basic
+    reachable_restricted
+    bfs_dist
+    path
+    path_basic
+    Zweight
+    vpath
+    epath
+    subgraph
+    undirected_basic
+    tree
+    rootedtree
+    dfstree
+    floyd
+    dijkstra
+    prim
+    kruskal
+    tarjan
+    GraphLib
+    Graph_AFP
+
+session GraphLib_Tests in Tests = GraphLib +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0, timeout=600]
+  theories
+    GraphLib_Test
+    Graph_Boundary_Test
+    Graph_Automation_Test
+    Graph_Weight_Test
+    Path_Representation_Prototype
+    Path_Interface_Test
+    
+    Graph_Model_Test

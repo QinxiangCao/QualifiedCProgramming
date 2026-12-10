@@ -3,6 +3,106 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i64;  * i64; i32], i64)%ctype :=
+  fun F =>
+ALL (_ : Inhabited (@list Z)),
+ALL (caves: (@list (@list Z))),
+ALL (requirements: (@list Z)),
+ALL (gains: (@list Z)),
+HoareFun ([ * i64;  * i64; i32], i64)%ctype
+  (fun '((_ as req), ((_ as gain), (_ as n))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 < ((@Zlength Z) ((Znth i caves inhabitant)))) /\ (((@Zlength Z) ((Znth i caves inhabitant))) <= 100000))) ”
+  &&  “ (((@Zlength Z) ((concat (caves)))) <= 100000) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) ((concat (caves)))))) -> ((1 <= (Znth k (concat (caves)) 0)) /\ ((Znth k (concat (caves)) 0) <= 1000000000))) ”
+  &&  “ (n = ((@Zlength (@list Z)) (caves))) ”
+  &&  “ (((@Zlength Z) (requirements)) = n) ”
+  &&  “ (((@Zlength Z) (gains)) = n) ”
+  &&  “ (CaveSummaryBridge caves requirements gains ) ”
+  &&  (Int64Array.full req n requirements )
+  **  (Int64Array.full gain n gains )))
+  (fun '((_ as req), ((_ as gain), (_ as n))) retval =>
+  (EX (req_after: (@list Z))  (gain_after: (@list Z)) ,
+  “ (Spec caves retval ) ”
+  &&  “ (((@Zlength Z) (req_after)) = n) ”
+  &&  “ (((@Zlength Z) (gain_after)) = n) ”
+  &&  (Int64Array.full req n req_after )
+  **  (Int64Array.full gain n gain_after )))
+  F.
+End solver.
+Module sort_caves.
+Definition default : naive_C_Rules.Spec ([ * i64;  * i64; i32], void)%ctype :=
+  fun F =>
+ALL (requirements: (@list Z)),
+ALL (gains: (@list Z)),
+HoareFun ([ * i64;  * i64; i32], void)%ctype
+  (fun '((_ as req), ((_ as gain), (_ as n))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (((@Zlength Z) (requirements)) = n) ”
+  &&  “ (((@Zlength Z) (gains)) = n) ”
+  &&  (Int64Array.full req n requirements )
+  **  (Int64Array.full gain n gains )))
+  (fun '((_ as req), ((_ as gain), (_ as n))) (_ : unit) =>
+  (EX (requirements_after: (@list Z))  (gains_after: (@list Z)) ,
+  “ (((@Zlength Z) (requirements_after)) = n) ”
+  &&  “ (((@Zlength Z) (gains_after)) = n) ”
+  &&  “ (ParallelPermutation requirements gains requirements_after gains_after ) ”
+  &&  “ (increasing requirements_after ) ”
+  &&  (Int64Array.full req n requirements_after )
+  **  (Int64Array.full gain n gains_after )))
+  F.
+End sort_caves.
+Module sift_caves.
+Definition default : naive_C_Rules.Spec ([ * i64;  * i64; i32; i32], void)%ctype :=
+  fun F =>
+ALL (requirements: (@list Z)),
+ALL (gains: (@list Z)),
+ALL (n: Z),
+HoareFun ([ * i64;  * i64; i32; i32], void)%ctype
+  (fun '((_ as req), ((_ as gain), ((_ as root), (_ as hi)))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (((@Zlength Z) (requirements)) = n) ”
+  &&  “ (((@Zlength Z) (gains)) = n) ”
+  &&  “ (0 <= root) ”
+  &&  “ (root <= hi) ”
+  &&  “ (hi < n) ”
+  &&  “ (HeapOrderedExceptAtFrom requirements root hi root ) ”
+  &&  (Int64Array.full req n requirements )
+  **  (Int64Array.full gain n gains )))
+  (fun '((_ as req), ((_ as gain), ((_ as root), (_ as hi)))) (_ : unit) =>
+  (EX (requirements_after: (@list Z))  (gains_after: (@list Z)) ,
+  “ (((@Zlength Z) (requirements_after)) = n) ”
+  &&  “ (((@Zlength Z) (gains_after)) = n) ”
+  &&  “ (ParallelPermutation requirements gains requirements_after gains_after ) ”
+  &&  “ (HeapParentsFrom requirements_after root hi ) ”
+  &&  “ (((@sublist Z) ((hi + 1 )) (n) (requirements_after)) = ((@sublist Z) ((hi + 1 )) (n) (requirements))) ”
+  &&  “ (((@sublist Z) ((hi + 1 )) (n) (gains_after)) = ((@sublist Z) ((hi + 1 )) (n) (gains))) ”
+  &&  (Int64Array.full req n requirements_after )
+  **  (Int64Array.full gain n gains_after )))
+  F.
+End sift_caves.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module sort_caves.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sort_caves" ) ) Specs.sort_caves.default.
+End sort_caves.
+Module sift_caves.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sift_caves" ) ) Specs.sift_caves.default.
+End sift_caves.
+End FnPtrSpec.
+
 (*----- Function sift_caves -----*)
 
 Definition sift_caves_safety_wit_1 :=
@@ -348,6 +448,20 @@ forall (requirements: (@list Z)) (gains: (@list Z)) (n: Z) (req: Z) (gain: Z) (r
 .
 
 Definition sift_caves_safety_wit_26 :=
+forall (requirements: (@list Z)) (gains: (@list Z)) (n: Z) (req: Z) (gain: Z) (root: Z) (hi: Z) (requirements_now: (@list Z)) (gains_now: (@list Z))  (PreH1 : ((Znth ((2 * root ) + 1 ) requirements_now 0) < (Znth (((2 * root ) + 1 ) + 1 ) requirements_now 0))) (PreH2 : ((((2 * root ) + 1 ) + 1 ) <= hi)) (PreH3 : (((2 * root ) + 1 ) <= hi)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (requirements_now)) = n)) (PreH7 : (((@Zlength Z) (gains_now)) = n)) (PreH8 : (0 <= root)) (PreH9 : (root <= root)) (PreH10 : (root <= hi)) (PreH11 : (hi < n)) (PreH12 : (0 <= ((2 * root ) + 1 ))) (PreH13 : (((2 * root ) + 1 ) <= INT_MAX)) (PreH14 : (ParallelPermutation requirements gains requirements_now gains_now )) (PreH15 : (HeapOrderedExceptAtFrom requirements_now root hi root )) (PreH16 : (((@sublist Z) ((hi + 1 )) (n) (requirements_now)) = ((@sublist Z) ((hi + 1 )) (n) (requirements)))) (PreH17 : (((@sublist Z) ((hi + 1 )) (n) (gains_now)) = ((@sublist Z) ((hi + 1 )) (n) (gains)))),
+  (Int64Array.full req n requirements_now )
+  **  ((( &( "child" ) )) # Int  |-> ((2 * root ) + 1 ))
+  **  ((( &( "req" ) )) # Ptr  |-> req)
+  **  ((( &( "gain" ) )) # Ptr  |-> gain)
+  **  ((( &( "hi" ) )) # Int  |-> hi)
+  **  ((( &( "root" ) )) # Int  |-> root)
+  **  (Int64Array.full gain n gains_now )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sift_caves_safety_wit_27 :=
 forall (requirements: (@list Z)) (gains: (@list Z)) (n: Z) (req: Z) (gain: Z) (root: Z) (hi: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (root_2: Z)  (PreH1 : ((Znth ((2 * root_2 ) + 1 ) requirements_now 0) < (Znth (((2 * root_2 ) + 1 ) + 1 ) requirements_now 0))) (PreH2 : ((((2 * root_2 ) + 1 ) + 1 ) <= hi)) (PreH3 : (((2 * root_2 ) + 1 ) <= hi)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (requirements_now)) = n)) (PreH7 : (((@Zlength Z) (gains_now)) = n)) (PreH8 : (0 <= root)) (PreH9 : (root <= root_2)) (PreH10 : (root_2 <= hi)) (PreH11 : (hi < n)) (PreH12 : (0 <= ((2 * root_2 ) + 1 ))) (PreH13 : (((2 * root_2 ) + 1 ) <= INT_MAX)) (PreH14 : (ParallelPermutation requirements gains requirements_now gains_now )) (PreH15 : (HeapOrderedExceptAtFrom requirements_now root hi root_2 )) (PreH16 : ((((2 * root_2 ) + 1 ) <= hi) -> ((Znth ((2 * root_2 ) + 1 ) requirements_now 0) <= (Znth ((root_2 - 1 ) ÷ 2 ) requirements_now 0)))) (PreH17 : ((((2 * root_2 ) + 2 ) <= hi) -> ((Znth ((2 * root_2 ) + 2 ) requirements_now 0) <= (Znth ((root_2 - 1 ) ÷ 2 ) requirements_now 0)))) (PreH18 : (((@sublist Z) ((hi + 1 )) (n) (requirements_now)) = ((@sublist Z) ((hi + 1 )) (n) (requirements)))) (PreH19 : (((@sublist Z) ((hi + 1 )) (n) (gains_now)) = ((@sublist Z) ((hi + 1 )) (n) (gains)))),
   (Int64Array.full req n requirements_now )
   **  ((( &( "child" ) )) # Int  |-> ((2 * root_2 ) + 1 ))
@@ -359,6 +473,20 @@ forall (requirements: (@list Z)) (gains: (@list Z)) (n: Z) (req: Z) (gain: Z) (r
 |--
   “ ((((2 * root_2 ) + 1 ) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (((2 * root_2 ) + 1 ) + 1 )) ”
+.
+
+Definition sift_caves_safety_wit_28 :=
+forall (requirements: (@list Z)) (gains: (@list Z)) (n: Z) (req: Z) (gain: Z) (root: Z) (hi: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (root_2: Z)  (PreH1 : ((Znth ((2 * root_2 ) + 1 ) requirements_now 0) < (Znth (((2 * root_2 ) + 1 ) + 1 ) requirements_now 0))) (PreH2 : ((((2 * root_2 ) + 1 ) + 1 ) <= hi)) (PreH3 : (((2 * root_2 ) + 1 ) <= hi)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (requirements_now)) = n)) (PreH7 : (((@Zlength Z) (gains_now)) = n)) (PreH8 : (0 <= root)) (PreH9 : (root <= root_2)) (PreH10 : (root_2 <= hi)) (PreH11 : (hi < n)) (PreH12 : (0 <= ((2 * root_2 ) + 1 ))) (PreH13 : (((2 * root_2 ) + 1 ) <= INT_MAX)) (PreH14 : (ParallelPermutation requirements gains requirements_now gains_now )) (PreH15 : (HeapOrderedExceptAtFrom requirements_now root hi root_2 )) (PreH16 : ((((2 * root_2 ) + 1 ) <= hi) -> ((Znth ((2 * root_2 ) + 1 ) requirements_now 0) <= (Znth ((root_2 - 1 ) ÷ 2 ) requirements_now 0)))) (PreH17 : ((((2 * root_2 ) + 2 ) <= hi) -> ((Znth ((2 * root_2 ) + 2 ) requirements_now 0) <= (Znth ((root_2 - 1 ) ÷ 2 ) requirements_now 0)))) (PreH18 : (((@sublist Z) ((hi + 1 )) (n) (requirements_now)) = ((@sublist Z) ((hi + 1 )) (n) (requirements)))) (PreH19 : (((@sublist Z) ((hi + 1 )) (n) (gains_now)) = ((@sublist Z) ((hi + 1 )) (n) (gains)))),
+  (Int64Array.full req n requirements_now )
+  **  ((( &( "child" ) )) # Int  |-> ((2 * root_2 ) + 1 ))
+  **  ((( &( "req" ) )) # Ptr  |-> req)
+  **  ((( &( "gain" ) )) # Ptr  |-> gain)
+  **  ((( &( "hi" ) )) # Int  |-> hi)
+  **  ((( &( "root" ) )) # Int  |-> root_2)
+  **  (Int64Array.full gain n gains_now )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition sift_caves_entail_wit_1 :=
@@ -1849,6 +1977,19 @@ forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (r
 .
 
 Definition sort_caves_safety_wit_9 :=
+forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (root: Z) (requirements_after: (@list Z)) (gains_after: (@list Z))  (PreH1 : (((@Zlength Z) (requirements_after)) = n)) (PreH2 : (((@Zlength Z) (gains_after)) = n)) (PreH3 : (ParallelPermutation requirements_now gains_now requirements_after gains_after )) (PreH4 : (HeapParentsFrom requirements_after root (n - 1 ) )) (PreH5 : (((@sublist Z) (((n - 1 ) + 1 )) (n) (requirements_after)) = ((@sublist Z) (((n - 1 ) + 1 )) (n) (requirements_now)))) (PreH6 : (((@sublist Z) (((n - 1 ) + 1 )) (n) (gains_after)) = ((@sublist Z) (((n - 1 ) + 1 )) (n) (gains_now)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 100000)) (PreH9 : (((@Zlength Z) (requirements)) = n)) (PreH10 : (((@Zlength Z) (gains)) = n)) (PreH11 : (((@Zlength Z) (requirements_now)) = n)) (PreH12 : (((@Zlength Z) (gains_now)) = n)) (PreH13 : (0 <= root)) (PreH14 : (root <= ((n ÷ 2 ) - 1 ))) (PreH15 : (ParallelPermutation requirements gains requirements_now gains_now )) (PreH16 : (HeapOrderedExceptAtFrom requirements_now root (n - 1 ) root )),
+  (Int64Array.full req n requirements_after )
+  **  (Int64Array.full gain n gains_after )
+  **  ((( &( "req" ) )) # Ptr  |-> req)
+  **  ((( &( "gain" ) )) # Ptr  |-> gain)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "root" ) )) # Int  |-> root)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_caves_safety_wit_10 :=
 forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (root: Z)  (PreH1 : (root < 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (requirements)) = n)) (PreH5 : (((@Zlength Z) (gains)) = n)) (PreH6 : (((@Zlength Z) (requirements_now)) = n)) (PreH7 : (((@Zlength Z) (gains_now)) = n)) (PreH8 : ((-1) <= root)) (PreH9 : (root <= ((n ÷ 2 ) - 1 ))) (PreH10 : (ParallelPermutation requirements gains requirements_now gains_now )) (PreH11 : (HeapParentsFrom requirements_now (root + 1 ) (n - 1 ) )),
   ((( &( "hi" ) )) # Int  |->_)
   **  ((( &( "req" ) )) # Ptr  |-> req)
@@ -1861,7 +2002,7 @@ forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (r
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition sort_caves_safety_wit_10 :=
+Definition sort_caves_safety_wit_11 :=
 forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (root: Z)  (PreH1 : (root < 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (requirements)) = n)) (PreH5 : (((@Zlength Z) (gains)) = n)) (PreH6 : (((@Zlength Z) (requirements_now)) = n)) (PreH7 : (((@Zlength Z) (gains_now)) = n)) (PreH8 : ((-1) <= root)) (PreH9 : (root <= ((n ÷ 2 ) - 1 ))) (PreH10 : (ParallelPermutation requirements gains requirements_now gains_now )) (PreH11 : (HeapParentsFrom requirements_now (root + 1 ) (n - 1 ) )),
   ((( &( "hi" ) )) # Int  |->_)
   **  ((( &( "req" ) )) # Ptr  |-> req)
@@ -1874,7 +2015,7 @@ forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (r
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_caves_safety_wit_11 :=
+Definition sort_caves_safety_wit_12 :=
 forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (hi: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (requirements)) = n)) (PreH4 : (((@Zlength Z) (gains)) = n)) (PreH5 : (((@Zlength Z) (requirements_now)) = n)) (PreH6 : (((@Zlength Z) (gains_now)) = n)) (PreH7 : (0 <= hi)) (PreH8 : (hi <= (n - 1 ))) (PreH9 : (HeapSortState requirements gains requirements_now gains_now hi )),
   ((( &( "req" ) )) # Ptr  |-> req)
   **  ((( &( "gain" ) )) # Ptr  |-> gain)
@@ -1887,7 +2028,7 @@ forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (r
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_caves_safety_wit_12 :=
+Definition sort_caves_safety_wit_13 :=
 forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (hi: Z)  (PreH1 : (hi > 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (requirements)) = n)) (PreH5 : (((@Zlength Z) (gains)) = n)) (PreH6 : (((@Zlength Z) (requirements_now)) = n)) (PreH7 : (((@Zlength Z) (gains_now)) = n)) (PreH8 : (0 <= hi)) (PreH9 : (hi <= (n - 1 ))) (PreH10 : (HeapSortState requirements gains requirements_now gains_now hi )),
   ((( &( "t" ) )) # Int64  |->_)
   **  ((( &( "req" ) )) # Ptr  |-> req)
@@ -1901,7 +2042,7 @@ forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (r
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_caves_safety_wit_13 :=
+Definition sort_caves_safety_wit_14 :=
 forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (hi: Z)  (PreH1 : (hi > 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (requirements)) = n)) (PreH5 : (((@Zlength Z) (gains)) = n)) (PreH6 : (((@Zlength Z) (requirements_now)) = n)) (PreH7 : (((@Zlength Z) (gains_now)) = n)) (PreH8 : (0 <= hi)) (PreH9 : (hi <= (n - 1 ))) (PreH10 : (HeapSortState requirements gains requirements_now gains_now hi )),
   (Int64Array.full req n requirements_now )
   **  ((( &( "t" ) )) # Int64  |-> (Znth 0 requirements_now 0))
@@ -1915,7 +2056,7 @@ forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (r
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_caves_safety_wit_14 :=
+Definition sort_caves_safety_wit_15 :=
 forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (hi: Z)  (PreH1 : (hi > 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (requirements)) = n)) (PreH5 : (((@Zlength Z) (gains)) = n)) (PreH6 : (((@Zlength Z) (requirements_now)) = n)) (PreH7 : (((@Zlength Z) (gains_now)) = n)) (PreH8 : (0 <= hi)) (PreH9 : (hi <= (n - 1 ))) (PreH10 : (HeapSortState requirements gains requirements_now gains_now hi )),
   (Int64Array.full req n ((@replace_Znth Z) (hi) ((Znth 0 requirements_now 0)) (((@replace_Znth Z) (0) ((Znth hi requirements_now 0)) (requirements_now)))) )
   **  ((( &( "t" ) )) # Int64  |-> (Znth 0 requirements_now 0))
@@ -1929,7 +2070,7 @@ forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (r
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_caves_safety_wit_15 :=
+Definition sort_caves_safety_wit_16 :=
 forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (hi: Z)  (PreH1 : (hi > 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (requirements)) = n)) (PreH5 : (((@Zlength Z) (gains)) = n)) (PreH6 : (((@Zlength Z) (requirements_now)) = n)) (PreH7 : (((@Zlength Z) (gains_now)) = n)) (PreH8 : (0 <= hi)) (PreH9 : (hi <= (n - 1 ))) (PreH10 : (HeapSortState requirements gains requirements_now gains_now hi )),
   (Int64Array.full gain n gains_now )
   **  (Int64Array.full req n ((@replace_Znth Z) (hi) ((Znth 0 requirements_now 0)) (((@replace_Znth Z) (0) ((Znth hi requirements_now 0)) (requirements_now)))) )
@@ -1943,7 +2084,7 @@ forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (r
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_caves_safety_wit_16 :=
+Definition sort_caves_safety_wit_17 :=
 forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (hi: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (requirements)) = n)) (PreH4 : (((@Zlength Z) (gains)) = n)) (PreH5 : (((@Zlength Z) (requirements_now)) = n)) (PreH6 : (((@Zlength Z) (gains_now)) = n)) (PreH7 : (1 <= hi)) (PreH8 : (hi <= (n - 1 ))) (PreH9 : (ParallelPermutation requirements gains requirements_now gains_now )) (PreH10 : (HeapOrderedExceptAtFrom requirements_now 0 (hi - 1 ) 0 )) (PreH11 : (increasing ((@sublist Z) (hi) (n) (requirements_now)) )) (PreH12 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < hi)) /\ (hi <= q)) /\ (q < n)) -> ((Znth p requirements_now 0) <= (Znth q requirements_now 0)))),
   ((( &( "req" ) )) # Ptr  |-> req)
   **  ((( &( "gain" ) )) # Ptr  |-> gain)
@@ -1957,7 +2098,7 @@ forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (r
   &&  “ ((INT_MIN) <= (hi - 1 )) ”
 .
 
-Definition sort_caves_safety_wit_17 :=
+Definition sort_caves_safety_wit_18 :=
 forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (hi: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (requirements)) = n)) (PreH4 : (((@Zlength Z) (gains)) = n)) (PreH5 : (((@Zlength Z) (requirements_now)) = n)) (PreH6 : (((@Zlength Z) (gains_now)) = n)) (PreH7 : (1 <= hi)) (PreH8 : (hi <= (n - 1 ))) (PreH9 : (ParallelPermutation requirements gains requirements_now gains_now )) (PreH10 : (HeapOrderedExceptAtFrom requirements_now 0 (hi - 1 ) 0 )) (PreH11 : (increasing ((@sublist Z) (hi) (n) (requirements_now)) )) (PreH12 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < hi)) /\ (hi <= q)) /\ (q < n)) -> ((Znth p requirements_now 0) <= (Znth q requirements_now 0)))),
   ((( &( "req" ) )) # Ptr  |-> req)
   **  ((( &( "gain" ) )) # Ptr  |-> gain)
@@ -1971,7 +2112,7 @@ forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (r
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_caves_safety_wit_18 :=
+Definition sort_caves_safety_wit_19 :=
 forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (hi: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Z) (requirements)) = n)) (PreH4 : (((@Zlength Z) (gains)) = n)) (PreH5 : (((@Zlength Z) (requirements_now)) = n)) (PreH6 : (((@Zlength Z) (gains_now)) = n)) (PreH7 : (1 <= hi)) (PreH8 : (hi <= (n - 1 ))) (PreH9 : (ParallelPermutation requirements gains requirements_now gains_now )) (PreH10 : (HeapOrderedExceptAtFrom requirements_now 0 (hi - 1 ) 0 )) (PreH11 : (increasing ((@sublist Z) (hi) (n) (requirements_now)) )) (PreH12 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < hi)) /\ (hi <= q)) /\ (q < n)) -> ((Znth p requirements_now 0) <= (Znth q requirements_now 0)))),
   ((( &( "req" ) )) # Ptr  |-> req)
   **  ((( &( "gain" ) )) # Ptr  |-> gain)
@@ -1985,7 +2126,7 @@ forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (r
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_caves_safety_wit_19 :=
+Definition sort_caves_safety_wit_20 :=
 forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (hi: Z) (requirements_after: (@list Z)) (gains_after: (@list Z))  (PreH1 : (((@Zlength Z) (requirements_after)) = n)) (PreH2 : (((@Zlength Z) (gains_after)) = n)) (PreH3 : (ParallelPermutation requirements_now gains_now requirements_after gains_after )) (PreH4 : (HeapParentsFrom requirements_after 0 (hi - 1 ) )) (PreH5 : (((@sublist Z) (((hi - 1 ) + 1 )) (n) (requirements_after)) = ((@sublist Z) (((hi - 1 ) + 1 )) (n) (requirements_now)))) (PreH6 : (((@sublist Z) (((hi - 1 ) + 1 )) (n) (gains_after)) = ((@sublist Z) (((hi - 1 ) + 1 )) (n) (gains_now)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 100000)) (PreH9 : (((@Zlength Z) (requirements)) = n)) (PreH10 : (((@Zlength Z) (gains)) = n)) (PreH11 : (((@Zlength Z) (requirements_now)) = n)) (PreH12 : (((@Zlength Z) (gains_now)) = n)) (PreH13 : (1 <= hi)) (PreH14 : (hi <= (n - 1 ))) (PreH15 : (ParallelPermutation requirements gains requirements_now gains_now )) (PreH16 : (HeapOrderedExceptAtFrom requirements_now 0 (hi - 1 ) 0 )) (PreH17 : (increasing ((@sublist Z) (hi) (n) (requirements_now)) )) (PreH18 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < hi)) /\ (hi <= q)) /\ (q < n)) -> ((Znth p requirements_now 0) <= (Znth q requirements_now 0)))),
   (Int64Array.full req n requirements_after )
   **  (Int64Array.full gain n gains_after )
@@ -1996,6 +2137,19 @@ forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (r
 |--
   “ ((hi - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (hi - 1 )) ”
+.
+
+Definition sort_caves_safety_wit_21 :=
+forall (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_now: (@list Z)) (gains_now: (@list Z)) (hi: Z) (requirements_after: (@list Z)) (gains_after: (@list Z))  (PreH1 : (((@Zlength Z) (requirements_after)) = n)) (PreH2 : (((@Zlength Z) (gains_after)) = n)) (PreH3 : (ParallelPermutation requirements_now gains_now requirements_after gains_after )) (PreH4 : (HeapParentsFrom requirements_after 0 (hi - 1 ) )) (PreH5 : (((@sublist Z) (((hi - 1 ) + 1 )) (n) (requirements_after)) = ((@sublist Z) (((hi - 1 ) + 1 )) (n) (requirements_now)))) (PreH6 : (((@sublist Z) (((hi - 1 ) + 1 )) (n) (gains_after)) = ((@sublist Z) (((hi - 1 ) + 1 )) (n) (gains_now)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 100000)) (PreH9 : (((@Zlength Z) (requirements)) = n)) (PreH10 : (((@Zlength Z) (gains)) = n)) (PreH11 : (((@Zlength Z) (requirements_now)) = n)) (PreH12 : (((@Zlength Z) (gains_now)) = n)) (PreH13 : (1 <= hi)) (PreH14 : (hi <= (n - 1 ))) (PreH15 : (ParallelPermutation requirements gains requirements_now gains_now )) (PreH16 : (HeapOrderedExceptAtFrom requirements_now 0 (hi - 1 ) 0 )) (PreH17 : (increasing ((@sublist Z) (hi) (n) (requirements_now)) )) (PreH18 : forall (p : Z), forall (q : Z), (((((0 <= p) /\ (p < hi)) /\ (hi <= q)) /\ (q < n)) -> ((Znth p requirements_now 0) <= (Znth q requirements_now 0)))),
+  (Int64Array.full req n requirements_after )
+  **  (Int64Array.full gain n gains_after )
+  **  ((( &( "req" ) )) # Ptr  |-> req)
+  **  ((( &( "gain" ) )) # Ptr  |-> gain)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "hi" ) )) # Int  |-> hi)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition sort_caves_entail_wit_1 :=
@@ -2779,6 +2933,21 @@ forall (caves: (@list (@list Z))) (requirements: (@list Z)) (gains: (@list Z)) (
 .
 
 Definition solver_safety_wit_8 :=
+forall (caves: (@list (@list Z))) (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_sorted: (@list Z)) (gains_sorted: (@list Z)) (i: Z) (gained: Z) (need: Z)  (PreH1 : (((Znth i requirements_sorted 0) - gained ) > need)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength (@list Z)) (caves)))) (PreH6 : (((@Zlength Z) (requirements_sorted)) = n)) (PreH7 : (((@Zlength Z) (gains_sorted)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= gained)) (PreH11 : (gained <= 100000)) (PreH12 : (0 <= need)) (PreH13 : (need <= 1000000001)) (PreH14 : (gained = (sum (((@sublist Z) (0) (i) (gains_sorted)))))) (PreH15 : (CaveInputBounds caves )) (PreH16 : (SortedCaveSummaries caves requirements gains requirements_sorted gains_sorted )) (PreH17 : (CaveSummaryBounds requirements_sorted gains_sorted )) (PreH18 : (GreedyNeed requirements_sorted gains_sorted i need )),
+  (Int64Array.full gain n gains_sorted )
+  **  (Int64Array.full req n requirements_sorted )
+  **  ((( &( "req" ) )) # Ptr  |-> req)
+  **  ((( &( "gain" ) )) # Ptr  |-> gain)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "gained" ) )) # Int64  |-> (gained + (Znth i gains_sorted 0) ))
+  **  ((( &( "need" ) )) # Int64  |-> ((Znth i requirements_sorted 0) - gained ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_9 :=
 forall (caves: (@list (@list Z))) (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_sorted: (@list Z)) (gains_sorted: (@list Z)) (i: Z) (gained: Z) (need: Z)  (PreH1 : (((Znth i requirements_sorted 0) - gained ) <= need)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength (@list Z)) (caves)))) (PreH6 : (((@Zlength Z) (requirements_sorted)) = n)) (PreH7 : (((@Zlength Z) (gains_sorted)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= gained)) (PreH11 : (gained <= 100000)) (PreH12 : (0 <= need)) (PreH13 : (need <= 1000000001)) (PreH14 : (gained = (sum (((@sublist Z) (0) (i) (gains_sorted)))))) (PreH15 : (CaveInputBounds caves )) (PreH16 : (SortedCaveSummaries caves requirements gains requirements_sorted gains_sorted )) (PreH17 : (CaveSummaryBounds requirements_sorted gains_sorted )) (PreH18 : (GreedyNeed requirements_sorted gains_sorted i need )),
   (Int64Array.full gain n gains_sorted )
   **  (Int64Array.full req n requirements_sorted )
@@ -2791,6 +2960,21 @@ forall (caves: (@list (@list Z))) (requirements: (@list Z)) (gains: (@list Z)) (
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_10 :=
+forall (caves: (@list (@list Z))) (requirements: (@list Z)) (gains: (@list Z)) (req: Z) (gain: Z) (n: Z) (requirements_sorted: (@list Z)) (gains_sorted: (@list Z)) (i: Z) (gained: Z) (need: Z)  (PreH1 : (((Znth i requirements_sorted 0) - gained ) <= need)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength (@list Z)) (caves)))) (PreH6 : (((@Zlength Z) (requirements_sorted)) = n)) (PreH7 : (((@Zlength Z) (gains_sorted)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= gained)) (PreH11 : (gained <= 100000)) (PreH12 : (0 <= need)) (PreH13 : (need <= 1000000001)) (PreH14 : (gained = (sum (((@sublist Z) (0) (i) (gains_sorted)))))) (PreH15 : (CaveInputBounds caves )) (PreH16 : (SortedCaveSummaries caves requirements gains requirements_sorted gains_sorted )) (PreH17 : (CaveSummaryBounds requirements_sorted gains_sorted )) (PreH18 : (GreedyNeed requirements_sorted gains_sorted i need )),
+  (Int64Array.full gain n gains_sorted )
+  **  (Int64Array.full req n requirements_sorted )
+  **  ((( &( "req" ) )) # Ptr  |-> req)
+  **  ((( &( "gain" ) )) # Ptr  |-> gain)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "gained" ) )) # Int64  |-> (gained + (Znth i gains_sorted 0) ))
+  **  ((( &( "need" ) )) # Int64  |-> need)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -3151,6 +3335,8 @@ Axiom proof_of_sift_caves_safety_wit_23 : sift_caves_safety_wit_23.
 Axiom proof_of_sift_caves_safety_wit_24 : sift_caves_safety_wit_24.
 Axiom proof_of_sift_caves_safety_wit_25 : sift_caves_safety_wit_25.
 Axiom proof_of_sift_caves_safety_wit_26 : sift_caves_safety_wit_26.
+Axiom proof_of_sift_caves_safety_wit_27 : sift_caves_safety_wit_27.
+Axiom proof_of_sift_caves_safety_wit_28 : sift_caves_safety_wit_28.
 Axiom proof_of_sift_caves_entail_wit_1 : sift_caves_entail_wit_1.
 Axiom proof_of_sift_caves_entail_wit_2_1 : sift_caves_entail_wit_2_1.
 Axiom proof_of_sift_caves_entail_wit_2_2 : sift_caves_entail_wit_2_2.
@@ -3209,6 +3395,8 @@ Axiom proof_of_sort_caves_safety_wit_16 : sort_caves_safety_wit_16.
 Axiom proof_of_sort_caves_safety_wit_17 : sort_caves_safety_wit_17.
 Axiom proof_of_sort_caves_safety_wit_18 : sort_caves_safety_wit_18.
 Axiom proof_of_sort_caves_safety_wit_19 : sort_caves_safety_wit_19.
+Axiom proof_of_sort_caves_safety_wit_20 : sort_caves_safety_wit_20.
+Axiom proof_of_sort_caves_safety_wit_21 : sort_caves_safety_wit_21.
 Axiom proof_of_sort_caves_entail_wit_1 : sort_caves_entail_wit_1.
 Axiom proof_of_sort_caves_entail_wit_2 : sort_caves_entail_wit_2.
 Axiom proof_of_sort_caves_entail_wit_3 : sort_caves_entail_wit_3.
@@ -3235,6 +3423,8 @@ Axiom proof_of_solver_safety_wit_5 : solver_safety_wit_5.
 Axiom proof_of_solver_safety_wit_6 : solver_safety_wit_6.
 Axiom proof_of_solver_safety_wit_7 : solver_safety_wit_7.
 Axiom proof_of_solver_safety_wit_8 : solver_safety_wit_8.
+Axiom proof_of_solver_safety_wit_9 : solver_safety_wit_9.
+Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

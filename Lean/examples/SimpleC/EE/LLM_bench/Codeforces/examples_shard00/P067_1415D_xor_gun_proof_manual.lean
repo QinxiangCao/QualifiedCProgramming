@@ -49,36 +49,11 @@ forall (PreH1 : (2 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (val
   &&  emp
 )
 
-theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_goal.solver_entail_wit_1 := by
-  change canonical_solver_entail_wit_1
-  unfold canonical_solver_entail_wit_1
-  left
-  intro values a n H1 H2 H3 H4 H5
-  intro state hh
-  have ht:=triple_init values
-  have hb:∀k,0≤k ∧ k<n→1≤Znth k values 0 ∧ Znth k values 0≤1000000000:=by simpa only[H5] using H3
-  have hs:∀k,0≤k ∧ k+1<n→Znth k values 0≤Znth (k+1) values 0:=by simpa only[H5] using H4
-  have hsp:
-    (naive_C_Rules.IntArray.full a n values)
-    |-- (naive_C_Rules.IntArray.full a n values) := by
-    cancel
-  have hp0 : (n = ((@Zlength Int) (values))) := by
-    first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
-  have hp1 : (2 <= n) := by
-    first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
-  have hp2 : (n <= 100000) := by
-    first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
-  have hp3 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000))) := by
-    first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
-  have hp4 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1) < n)) -> ((Znth k values (0 : Int)) <= (Znth (k + 1) values (0 : Int)))) := by
-    first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
-  have hp5 : (1 <= 1) := by
-    first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
-  have hp6 : (1 <= (n - 1)) := by
-    first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
-  have hp7 : (NoEqualBitTriplePrefix values 1) := by
-    first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
-  exact ⟨hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hsp state hh⟩
+theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_goal.solver_entail_wit_1  := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_goal.solver_entail_wit_1
+  right
+  intro values n H1 H2 H3 H4 H5 state hh
+  exact ⟨triple_init values, hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
 (

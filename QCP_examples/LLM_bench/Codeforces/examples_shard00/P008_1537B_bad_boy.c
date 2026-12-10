@@ -15,6 +15,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P008_1537B_bad_boy_lib
       (Int64Array::undef_full : Z -> Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P008_1537B_bad_boy_lib */
+/*@ Import Isabelle imports P008_1537B_bad_boy_lib */
 /* QCP_INSERT_END:P008_1537B_bad_boy.support */
 static void solver(long long n, long long m, long long i, long long j,
                    long long out[4]) /* QCP_INSERT_BEGIN:P008_1537B_bad_boy.contract */

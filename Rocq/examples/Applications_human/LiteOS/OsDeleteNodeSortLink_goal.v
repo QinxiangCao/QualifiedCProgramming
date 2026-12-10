@@ -9,6 +9,65 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_goal.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
 
+Module Specs.
+Module OsDeleteNodeSortLink.
+Definition default : naive_C_Rules.Spec ([ * struct "SortLinkList"], void)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (x: Z),
+ALL (t: Z),
+ALL (storeA: (Z -> (A -> Assertion))),
+ALL (a: A),
+ALL (l1: (@list (@DL_Node (@sortedLinkNode A)))),
+ALL (l2: (@list (@DL_Node (@sortedLinkNode A)))),
+HoareFun ([ * struct "SortLinkList"], void)%ctype
+  (fun sortList =>
+  (((@store_sorted_dll A) storeA x ((@app (@DL_Node (@sortedLinkNode A))) (l1) (((@cons (@DL_Node (@sortedLinkNode A))) (((@Build_DL_Node (@sortedLinkNode A)) (((@mksortedLinkNode A) (a) (t))) (sortList))) (l2)))) )))
+  (fun sortList (_ : unit) =>
+  (EX (v: Z)  (v_2: Z) ,
+  “ (v = 0) ”
+  &&  “ (v_2 = 0) ”
+  &&  ((&((sortList)  # "SortLinkList" ->ₛ "sortLinkNode" .ₛ "pstPrev")) # Ptr  |-> v)
+  **  ((&((sortList)  # "SortLinkList" ->ₛ "sortLinkNode" .ₛ "pstNext")) # Ptr  |-> v_2)
+  **  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) ((unsigned_last_nbits ((-1)) (64)))) )
+  **  ((@store_sorted_dll A) storeA x ((@app (@DL_Node (@sortedLinkNode A))) (l1) (l2)) )))
+  F.
+End OsDeleteNodeSortLink.
+Module LOS_ListDelete.
+Definition default : naive_C_Rules.Spec ([ * struct "LOS_DL_LIST"], void)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (x: Z),
+ALL (storeA: (Z -> (A -> Assertion))),
+ALL (a: A),
+ALL (l1: (@list (@DL_Node A))),
+ALL (l2: (@list (@DL_Node A))),
+HoareFun ([ * struct "LOS_DL_LIST"], void)%ctype
+  (fun node =>
+  (((@store_dll A) storeA x ((@app (@DL_Node A)) (l1) (((@cons (@DL_Node A)) (((@Build_DL_Node A) (a) (node))) (l2)))) )))
+  (fun node (_ : unit) =>
+  (EX (node_pstPrev: Z)  (node_pstNext: Z) ,
+  “ (node_pstPrev = 0) ”
+  &&  “ (node_pstNext = 0) ”
+  &&  ((&((node)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> node_pstPrev)
+  **  ((&((node)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> node_pstNext)
+  **  (storeA node a )
+  **  ((@store_dll A) storeA x ((@app (@DL_Node A)) (l1) (l2)) )))
+  F.
+End LOS_ListDelete.
+End Specs.
+
+Module FnPtrSpec.
+Module OsDeleteNodeSortLink.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "OsDeleteNodeSortLink" ) ) Specs.OsDeleteNodeSortLink.default.
+End OsDeleteNodeSortLink.
+Module LOS_ListDelete.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "LOS_ListDelete" ) ) Specs.LOS_ListDelete.default.
+End LOS_ListDelete.
+End FnPtrSpec.
+
 (*----- Function OsDeleteNodeSortLink -----*)
 
 Definition OsDeleteNodeSortLink_safety_wit_1 :=

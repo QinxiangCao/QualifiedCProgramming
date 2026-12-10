@@ -1,0 +1,4 @@
+session QCP_P002_1382A_common_subsequence = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "Strategy_string" "ListLib" "MaxMinLib"
+  theories P002_1382A_common_subsequence_goal P002_1382A_common_subsequence_proof_auto P002_1382A_common_subsequence_proof_manual P002_1382A_common_subsequence_goal_check

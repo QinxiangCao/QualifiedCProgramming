@@ -1,7 +1,4 @@
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import List ZArith Bool Lia.
 Require Import AUXLib.ListLib.
 
 Import ListNotations.
@@ -3122,7 +3119,7 @@ Qed.
 
 From SumLib Require Import ZRange.
 From MaxMinLib Require Import MaxMin Interface.
-Require Import Coq.Relations.Relation_Operators.
+From Stdlib Require Import Relation_Operators.
 
 (** Legacy region/count interfaces retained for the existing helper proofs.
     The public C contract below uses EditStringsAnswer and legal swaps. *)
@@ -3280,7 +3277,7 @@ Definition EditRemainingMatches (s1 s2 t1 t2 regions1 regions2 prefix1 prefix2 :
     (EditFeasibleSuffix s1 s2 t1 t2 regions1 regions2 prefix1 prefix2 i zeroes1 ones1 zeroes2 ones2)
     (fun outputs => EditPairMatches (fst outputs) (snd outputs)) answer.
 
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import Classical_Prop.
 Require Import AUXLib.MonotonicList.
 
 Lemma edit_pair_cons a b xs ys :

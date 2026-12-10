@@ -569,7 +569,22 @@ forall (PreH1 : ((next_green - i) > ans)) (PreH2 : ((Znth (Z.rem i n_2) (lights 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_35_yellow : Prop :=
+noncomputable def solver_safety_wit_35_red : Prop :=
+  forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
+forall (PreH1 : ((next_green - i) > ans)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = c_2)) (PreH3 : (i < n_2)) (PreH4 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH5 : ((0 : Int) <= (Z.rem i n_2))) (PreH6 : ((Z.rem i n_2) < n_2)) (PreH7 : (next_green <= INT_MAX)) (PreH8 : (ans <= INT_MAX)) (PreH9 : (next_green >= INT_MIN)) (PreH10 : (ans >= INT_MIN)) (PreH11 : (i >= (0 : Int))) (PreH12 : (n_2 = ((@Zlength Int) (lights)))) (PreH13 : (1 <= n_2)) (PreH14 : (n_2 <= 200000)) (PreH15 : (c_2 = 114)) (PreH16 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH17 : (Pre c_2 lights)) (PreH18 : ((-1) <= i)) (PreH19 : (i < (2 * n_2))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= n_2)) (PreH22 : ((-1) <= next_green)) (PreH23 : (next_green < (2 * n_2))) (PreH24 : (TrafficScanState c_2 lights i ans next_green)) (PreH25 : (c ≠ 103)) (PreH26 : (n = ((@Zlength Int) (lights)))) (PreH27 : (1 <= ((@Zlength Int) (lights)))) (PreH28 : (((@Zlength Int) (lights)) <= 200000)) (PreH29 : (c = 114)) (PreH30 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH31 : (Pre c lights)) ,
+  (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "n" ) )) # Int |-> (n_2))
+  ** ((( &( "c" ) )) # Char |-> (c_2))
+  ** ((( &( "ans" ) )) # Int |-> ((next_green - i)))
+  ** ((( &( "next_green" ) )) # Int |-> (next_green))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** (charArray.undef_seg s (n + 1) 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_36_yellow : Prop :=
   forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
 forall (PreH1 : ((next_green - i) > ans)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = c_2)) (PreH3 : (i < n_2)) (PreH4 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH5 : ((0 : Int) <= (Z.rem i n_2))) (PreH6 : ((Z.rem i n_2) < n_2)) (PreH7 : (next_green <= INT_MAX)) (PreH8 : (ans <= INT_MAX)) (PreH9 : (next_green >= INT_MIN)) (PreH10 : (ans >= INT_MIN)) (PreH11 : (i >= (0 : Int))) (PreH12 : (n_2 = ((@Zlength Int) (lights)))) (PreH13 : (1 <= n_2)) (PreH14 : (n_2 <= 200000)) (PreH15 : (c_2 = 121)) (PreH16 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH17 : (Pre c_2 lights)) (PreH18 : ((-1) <= i)) (PreH19 : (i < (2 * n_2))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= n_2)) (PreH22 : ((-1) <= next_green)) (PreH23 : (next_green < (2 * n_2))) (PreH24 : (TrafficScanState c_2 lights i ans next_green)) (PreH25 : (c ≠ 103)) (PreH26 : (n = ((@Zlength Int) (lights)))) (PreH27 : (1 <= ((@Zlength Int) (lights)))) (PreH28 : (((@Zlength Int) (lights)) <= 200000)) (PreH29 : (c = 121)) (PreH30 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH31 : (Pre c lights)) ,
   (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
@@ -584,7 +599,22 @@ forall (PreH1 : ((next_green - i) > ans)) (PreH2 : ((Znth (Z.rem i n_2) (lights 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_36_yellow : Prop :=
+noncomputable def solver_safety_wit_37_yellow : Prop :=
+  forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
+forall (PreH1 : ((next_green - i) > ans)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = c_2)) (PreH3 : (i < n_2)) (PreH4 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH5 : ((0 : Int) <= (Z.rem i n_2))) (PreH6 : ((Z.rem i n_2) < n_2)) (PreH7 : (next_green <= INT_MAX)) (PreH8 : (ans <= INT_MAX)) (PreH9 : (next_green >= INT_MIN)) (PreH10 : (ans >= INT_MIN)) (PreH11 : (i >= (0 : Int))) (PreH12 : (n_2 = ((@Zlength Int) (lights)))) (PreH13 : (1 <= n_2)) (PreH14 : (n_2 <= 200000)) (PreH15 : (c_2 = 121)) (PreH16 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH17 : (Pre c_2 lights)) (PreH18 : ((-1) <= i)) (PreH19 : (i < (2 * n_2))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= n_2)) (PreH22 : ((-1) <= next_green)) (PreH23 : (next_green < (2 * n_2))) (PreH24 : (TrafficScanState c_2 lights i ans next_green)) (PreH25 : (c ≠ 103)) (PreH26 : (n = ((@Zlength Int) (lights)))) (PreH27 : (1 <= ((@Zlength Int) (lights)))) (PreH28 : (((@Zlength Int) (lights)) <= 200000)) (PreH29 : (c = 121)) (PreH30 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH31 : (Pre c lights)) ,
+  (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "n" ) )) # Int |-> (n_2))
+  ** ((( &( "c" ) )) # Char |-> (c_2))
+  ** ((( &( "ans" ) )) # Int |-> ((next_green - i)))
+  ** ((( &( "next_green" ) )) # Int |-> (next_green))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** (charArray.undef_seg s (n + 1) 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_38_yellow : Prop :=
   forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
 forall (PreH1 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ c_2)) (PreH2 : (i < n_2)) (PreH3 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH4 : ((0 : Int) <= (Z.rem i n_2))) (PreH5 : ((Z.rem i n_2) < n_2)) (PreH6 : (next_green <= INT_MAX)) (PreH7 : (ans <= INT_MAX)) (PreH8 : (next_green >= INT_MIN)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (i >= (0 : Int))) (PreH11 : (n_2 = ((@Zlength Int) (lights)))) (PreH12 : (1 <= n_2)) (PreH13 : (n_2 <= 200000)) (PreH14 : (c_2 = 121)) (PreH15 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH16 : (Pre c_2 lights)) (PreH17 : ((-1) <= i)) (PreH18 : (i < (2 * n_2))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= n_2)) (PreH21 : ((-1) <= next_green)) (PreH22 : (next_green < (2 * n_2))) (PreH23 : (TrafficScanState c_2 lights i ans next_green)) (PreH24 : (c ≠ 103)) (PreH25 : (n = ((@Zlength Int) (lights)))) (PreH26 : (1 <= ((@Zlength Int) (lights)))) (PreH27 : (((@Zlength Int) (lights)) <= 200000)) (PreH28 : (c = 121)) (PreH29 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH30 : (Pre c lights)) ,
   (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
@@ -599,7 +629,22 @@ forall (PreH1 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_37_red : Prop :=
+noncomputable def solver_safety_wit_39_yellow : Prop :=
+  forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
+forall (PreH1 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ c_2)) (PreH2 : (i < n_2)) (PreH3 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH4 : ((0 : Int) <= (Z.rem i n_2))) (PreH5 : ((Z.rem i n_2) < n_2)) (PreH6 : (next_green <= INT_MAX)) (PreH7 : (ans <= INT_MAX)) (PreH8 : (next_green >= INT_MIN)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (i >= (0 : Int))) (PreH11 : (n_2 = ((@Zlength Int) (lights)))) (PreH12 : (1 <= n_2)) (PreH13 : (n_2 <= 200000)) (PreH14 : (c_2 = 121)) (PreH15 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH16 : (Pre c_2 lights)) (PreH17 : ((-1) <= i)) (PreH18 : (i < (2 * n_2))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= n_2)) (PreH21 : ((-1) <= next_green)) (PreH22 : (next_green < (2 * n_2))) (PreH23 : (TrafficScanState c_2 lights i ans next_green)) (PreH24 : (c ≠ 103)) (PreH25 : (n = ((@Zlength Int) (lights)))) (PreH26 : (1 <= ((@Zlength Int) (lights)))) (PreH27 : (((@Zlength Int) (lights)) <= 200000)) (PreH28 : (c = 121)) (PreH29 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH30 : (Pre c lights)) ,
+  (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "n" ) )) # Int |-> (n_2))
+  ** ((( &( "c" ) )) # Char |-> (c_2))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "next_green" ) )) # Int |-> (next_green))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** (charArray.undef_seg s (n + 1) 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_40_red : Prop :=
   forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
 forall (PreH1 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ c_2)) (PreH2 : (i < n_2)) (PreH3 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH4 : ((0 : Int) <= (Z.rem i n_2))) (PreH5 : ((Z.rem i n_2) < n_2)) (PreH6 : (next_green <= INT_MAX)) (PreH7 : (ans <= INT_MAX)) (PreH8 : (next_green >= INT_MIN)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (i >= (0 : Int))) (PreH11 : (n_2 = ((@Zlength Int) (lights)))) (PreH12 : (1 <= n_2)) (PreH13 : (n_2 <= 200000)) (PreH14 : (c_2 = 114)) (PreH15 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH16 : (Pre c_2 lights)) (PreH17 : ((-1) <= i)) (PreH18 : (i < (2 * n_2))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= n_2)) (PreH21 : ((-1) <= next_green)) (PreH22 : (next_green < (2 * n_2))) (PreH23 : (TrafficScanState c_2 lights i ans next_green)) (PreH24 : (c ≠ 103)) (PreH25 : (n = ((@Zlength Int) (lights)))) (PreH26 : (1 <= ((@Zlength Int) (lights)))) (PreH27 : (((@Zlength Int) (lights)) <= 200000)) (PreH28 : (c = 114)) (PreH29 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH30 : (Pre c lights)) ,
   (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
@@ -614,7 +659,22 @@ forall (PreH1 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_38_yellow : Prop :=
+noncomputable def solver_safety_wit_41_red : Prop :=
+  forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
+forall (PreH1 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ c_2)) (PreH2 : (i < n_2)) (PreH3 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH4 : ((0 : Int) <= (Z.rem i n_2))) (PreH5 : ((Z.rem i n_2) < n_2)) (PreH6 : (next_green <= INT_MAX)) (PreH7 : (ans <= INT_MAX)) (PreH8 : (next_green >= INT_MIN)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (i >= (0 : Int))) (PreH11 : (n_2 = ((@Zlength Int) (lights)))) (PreH12 : (1 <= n_2)) (PreH13 : (n_2 <= 200000)) (PreH14 : (c_2 = 114)) (PreH15 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH16 : (Pre c_2 lights)) (PreH17 : ((-1) <= i)) (PreH18 : (i < (2 * n_2))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= n_2)) (PreH21 : ((-1) <= next_green)) (PreH22 : (next_green < (2 * n_2))) (PreH23 : (TrafficScanState c_2 lights i ans next_green)) (PreH24 : (c ≠ 103)) (PreH25 : (n = ((@Zlength Int) (lights)))) (PreH26 : (1 <= ((@Zlength Int) (lights)))) (PreH27 : (((@Zlength Int) (lights)) <= 200000)) (PreH28 : (c = 114)) (PreH29 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH30 : (Pre c lights)) ,
+  (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "n" ) )) # Int |-> (n_2))
+  ** ((( &( "c" ) )) # Char |-> (c_2))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "next_green" ) )) # Int |-> (next_green))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** (charArray.undef_seg s (n + 1) 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_42_yellow : Prop :=
   forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
 forall (PreH1 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ c_2)) (PreH2 : (i < n_2)) (PreH3 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 103)) (PreH4 : ((0 : Int) <= (Z.rem i n_2))) (PreH5 : ((Z.rem i n_2) < n_2)) (PreH6 : (next_green <= INT_MAX)) (PreH7 : (ans <= INT_MAX)) (PreH8 : (next_green >= INT_MIN)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (i >= (0 : Int))) (PreH11 : (n_2 = ((@Zlength Int) (lights)))) (PreH12 : (1 <= n_2)) (PreH13 : (n_2 <= 200000)) (PreH14 : (c_2 = 121)) (PreH15 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH16 : (Pre c_2 lights)) (PreH17 : ((-1) <= i)) (PreH18 : (i < (2 * n_2))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= n_2)) (PreH21 : ((-1) <= next_green)) (PreH22 : (next_green < (2 * n_2))) (PreH23 : (TrafficScanState c_2 lights i ans next_green)) (PreH24 : (c ≠ 103)) (PreH25 : (n = ((@Zlength Int) (lights)))) (PreH26 : (1 <= ((@Zlength Int) (lights)))) (PreH27 : (((@Zlength Int) (lights)) <= 200000)) (PreH28 : (c = 121)) (PreH29 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH30 : (Pre c lights)) ,
   (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
@@ -629,7 +689,22 @@ forall (PreH1 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_39_red : Prop :=
+noncomputable def solver_safety_wit_43_yellow : Prop :=
+  forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
+forall (PreH1 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ c_2)) (PreH2 : (i < n_2)) (PreH3 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 103)) (PreH4 : ((0 : Int) <= (Z.rem i n_2))) (PreH5 : ((Z.rem i n_2) < n_2)) (PreH6 : (next_green <= INT_MAX)) (PreH7 : (ans <= INT_MAX)) (PreH8 : (next_green >= INT_MIN)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (i >= (0 : Int))) (PreH11 : (n_2 = ((@Zlength Int) (lights)))) (PreH12 : (1 <= n_2)) (PreH13 : (n_2 <= 200000)) (PreH14 : (c_2 = 121)) (PreH15 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH16 : (Pre c_2 lights)) (PreH17 : ((-1) <= i)) (PreH18 : (i < (2 * n_2))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= n_2)) (PreH21 : ((-1) <= next_green)) (PreH22 : (next_green < (2 * n_2))) (PreH23 : (TrafficScanState c_2 lights i ans next_green)) (PreH24 : (c ≠ 103)) (PreH25 : (n = ((@Zlength Int) (lights)))) (PreH26 : (1 <= ((@Zlength Int) (lights)))) (PreH27 : (((@Zlength Int) (lights)) <= 200000)) (PreH28 : (c = 121)) (PreH29 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH30 : (Pre c lights)) ,
+  (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "n" ) )) # Int |-> (n_2))
+  ** ((( &( "c" ) )) # Char |-> (c_2))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "next_green" ) )) # Int |-> (i))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** (charArray.undef_seg s (n + 1) 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_44_red : Prop :=
   forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
 forall (PreH1 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ c_2)) (PreH2 : (i < n_2)) (PreH3 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 103)) (PreH4 : ((0 : Int) <= (Z.rem i n_2))) (PreH5 : ((Z.rem i n_2) < n_2)) (PreH6 : (next_green <= INT_MAX)) (PreH7 : (ans <= INT_MAX)) (PreH8 : (next_green >= INT_MIN)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (i >= (0 : Int))) (PreH11 : (n_2 = ((@Zlength Int) (lights)))) (PreH12 : (1 <= n_2)) (PreH13 : (n_2 <= 200000)) (PreH14 : (c_2 = 114)) (PreH15 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH16 : (Pre c_2 lights)) (PreH17 : ((-1) <= i)) (PreH18 : (i < (2 * n_2))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= n_2)) (PreH21 : ((-1) <= next_green)) (PreH22 : (next_green < (2 * n_2))) (PreH23 : (TrafficScanState c_2 lights i ans next_green)) (PreH24 : (c ≠ 103)) (PreH25 : (n = ((@Zlength Int) (lights)))) (PreH26 : (1 <= ((@Zlength Int) (lights)))) (PreH27 : (((@Zlength Int) (lights)) <= 200000)) (PreH28 : (c = 114)) (PreH29 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH30 : (Pre c lights)) ,
   (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
@@ -644,7 +719,22 @@ forall (PreH1 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_40_red : Prop :=
+noncomputable def solver_safety_wit_45_red : Prop :=
+  forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
+forall (PreH1 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ c_2)) (PreH2 : (i < n_2)) (PreH3 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 103)) (PreH4 : ((0 : Int) <= (Z.rem i n_2))) (PreH5 : ((Z.rem i n_2) < n_2)) (PreH6 : (next_green <= INT_MAX)) (PreH7 : (ans <= INT_MAX)) (PreH8 : (next_green >= INT_MIN)) (PreH9 : (ans >= INT_MIN)) (PreH10 : (i >= (0 : Int))) (PreH11 : (n_2 = ((@Zlength Int) (lights)))) (PreH12 : (1 <= n_2)) (PreH13 : (n_2 <= 200000)) (PreH14 : (c_2 = 114)) (PreH15 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH16 : (Pre c_2 lights)) (PreH17 : ((-1) <= i)) (PreH18 : (i < (2 * n_2))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= n_2)) (PreH21 : ((-1) <= next_green)) (PreH22 : (next_green < (2 * n_2))) (PreH23 : (TrafficScanState c_2 lights i ans next_green)) (PreH24 : (c ≠ 103)) (PreH25 : (n = ((@Zlength Int) (lights)))) (PreH26 : (1 <= ((@Zlength Int) (lights)))) (PreH27 : (((@Zlength Int) (lights)) <= 200000)) (PreH28 : (c = 114)) (PreH29 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH30 : (Pre c lights)) ,
+  (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "n" ) )) # Int |-> (n_2))
+  ** ((( &( "c" ) )) # Char |-> (c_2))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "next_green" ) )) # Int |-> (i))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** (charArray.undef_seg s (n + 1) 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_46_red : Prop :=
   forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
 forall (PreH1 : (i >= n_2)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 103)) (PreH3 : ((0 : Int) <= (Z.rem i n_2))) (PreH4 : ((Z.rem i n_2) < n_2)) (PreH5 : (next_green <= INT_MAX)) (PreH6 : (ans <= INT_MAX)) (PreH7 : (next_green >= INT_MIN)) (PreH8 : (ans >= INT_MIN)) (PreH9 : (i >= (0 : Int))) (PreH10 : (n_2 = ((@Zlength Int) (lights)))) (PreH11 : (1 <= n_2)) (PreH12 : (n_2 <= 200000)) (PreH13 : (c_2 = 114)) (PreH14 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH15 : (Pre c_2 lights)) (PreH16 : ((-1) <= i)) (PreH17 : (i < (2 * n_2))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= n_2)) (PreH20 : ((-1) <= next_green)) (PreH21 : (next_green < (2 * n_2))) (PreH22 : (TrafficScanState c_2 lights i ans next_green)) (PreH23 : (c ≠ 103)) (PreH24 : (n = ((@Zlength Int) (lights)))) (PreH25 : (1 <= ((@Zlength Int) (lights)))) (PreH26 : (((@Zlength Int) (lights)) <= 200000)) (PreH27 : (c = 114)) (PreH28 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH29 : (Pre c lights)) ,
   (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
@@ -659,7 +749,22 @@ forall (PreH1 : (i >= n_2)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_41_yellow : Prop :=
+noncomputable def solver_safety_wit_47_red : Prop :=
+  forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
+forall (PreH1 : (i >= n_2)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 103)) (PreH3 : ((0 : Int) <= (Z.rem i n_2))) (PreH4 : ((Z.rem i n_2) < n_2)) (PreH5 : (next_green <= INT_MAX)) (PreH6 : (ans <= INT_MAX)) (PreH7 : (next_green >= INT_MIN)) (PreH8 : (ans >= INT_MIN)) (PreH9 : (i >= (0 : Int))) (PreH10 : (n_2 = ((@Zlength Int) (lights)))) (PreH11 : (1 <= n_2)) (PreH12 : (n_2 <= 200000)) (PreH13 : (c_2 = 114)) (PreH14 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH15 : (Pre c_2 lights)) (PreH16 : ((-1) <= i)) (PreH17 : (i < (2 * n_2))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= n_2)) (PreH20 : ((-1) <= next_green)) (PreH21 : (next_green < (2 * n_2))) (PreH22 : (TrafficScanState c_2 lights i ans next_green)) (PreH23 : (c ≠ 103)) (PreH24 : (n = ((@Zlength Int) (lights)))) (PreH25 : (1 <= ((@Zlength Int) (lights)))) (PreH26 : (((@Zlength Int) (lights)) <= 200000)) (PreH27 : (c = 114)) (PreH28 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH29 : (Pre c lights)) ,
+  (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "n" ) )) # Int |-> (n_2))
+  ** ((( &( "c" ) )) # Char |-> (c_2))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "next_green" ) )) # Int |-> (i))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** (charArray.undef_seg s (n + 1) 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_48_yellow : Prop :=
   forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
 forall (PreH1 : (i >= n_2)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 103)) (PreH3 : ((0 : Int) <= (Z.rem i n_2))) (PreH4 : ((Z.rem i n_2) < n_2)) (PreH5 : (next_green <= INT_MAX)) (PreH6 : (ans <= INT_MAX)) (PreH7 : (next_green >= INT_MIN)) (PreH8 : (ans >= INT_MIN)) (PreH9 : (i >= (0 : Int))) (PreH10 : (n_2 = ((@Zlength Int) (lights)))) (PreH11 : (1 <= n_2)) (PreH12 : (n_2 <= 200000)) (PreH13 : (c_2 = 121)) (PreH14 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH15 : (Pre c_2 lights)) (PreH16 : ((-1) <= i)) (PreH17 : (i < (2 * n_2))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= n_2)) (PreH20 : ((-1) <= next_green)) (PreH21 : (next_green < (2 * n_2))) (PreH22 : (TrafficScanState c_2 lights i ans next_green)) (PreH23 : (c ≠ 103)) (PreH24 : (n = ((@Zlength Int) (lights)))) (PreH25 : (1 <= ((@Zlength Int) (lights)))) (PreH26 : (((@Zlength Int) (lights)) <= 200000)) (PreH27 : (c = 121)) (PreH28 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH29 : (Pre c lights)) ,
   (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
@@ -674,7 +779,22 @@ forall (PreH1 : (i >= n_2)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_42_red : Prop :=
+noncomputable def solver_safety_wit_49_yellow : Prop :=
+  forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
+forall (PreH1 : (i >= n_2)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 103)) (PreH3 : ((0 : Int) <= (Z.rem i n_2))) (PreH4 : ((Z.rem i n_2) < n_2)) (PreH5 : (next_green <= INT_MAX)) (PreH6 : (ans <= INT_MAX)) (PreH7 : (next_green >= INT_MIN)) (PreH8 : (ans >= INT_MIN)) (PreH9 : (i >= (0 : Int))) (PreH10 : (n_2 = ((@Zlength Int) (lights)))) (PreH11 : (1 <= n_2)) (PreH12 : (n_2 <= 200000)) (PreH13 : (c_2 = 121)) (PreH14 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH15 : (Pre c_2 lights)) (PreH16 : ((-1) <= i)) (PreH17 : (i < (2 * n_2))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= n_2)) (PreH20 : ((-1) <= next_green)) (PreH21 : (next_green < (2 * n_2))) (PreH22 : (TrafficScanState c_2 lights i ans next_green)) (PreH23 : (c ≠ 103)) (PreH24 : (n = ((@Zlength Int) (lights)))) (PreH25 : (1 <= ((@Zlength Int) (lights)))) (PreH26 : (((@Zlength Int) (lights)) <= 200000)) (PreH27 : (c = 121)) (PreH28 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH29 : (Pre c lights)) ,
+  (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "n" ) )) # Int |-> (n_2))
+  ** ((( &( "c" ) )) # Char |-> (c_2))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "next_green" ) )) # Int |-> (i))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** (charArray.undef_seg s (n + 1) 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_50_red : Prop :=
   forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
 forall (PreH1 : (i >= n_2)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH3 : ((0 : Int) <= (Z.rem i n_2))) (PreH4 : ((Z.rem i n_2) < n_2)) (PreH5 : (next_green <= INT_MAX)) (PreH6 : (ans <= INT_MAX)) (PreH7 : (next_green >= INT_MIN)) (PreH8 : (ans >= INT_MIN)) (PreH9 : (i >= (0 : Int))) (PreH10 : (n_2 = ((@Zlength Int) (lights)))) (PreH11 : (1 <= n_2)) (PreH12 : (n_2 <= 200000)) (PreH13 : (c_2 = 114)) (PreH14 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH15 : (Pre c_2 lights)) (PreH16 : ((-1) <= i)) (PreH17 : (i < (2 * n_2))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= n_2)) (PreH20 : ((-1) <= next_green)) (PreH21 : (next_green < (2 * n_2))) (PreH22 : (TrafficScanState c_2 lights i ans next_green)) (PreH23 : (c ≠ 103)) (PreH24 : (n = ((@Zlength Int) (lights)))) (PreH25 : (1 <= ((@Zlength Int) (lights)))) (PreH26 : (((@Zlength Int) (lights)) <= 200000)) (PreH27 : (c = 114)) (PreH28 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH29 : (Pre c lights)) ,
   (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
@@ -689,7 +809,22 @@ forall (PreH1 : (i >= n_2)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_43_yellow : Prop :=
+noncomputable def solver_safety_wit_51_red : Prop :=
+  forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
+forall (PreH1 : (i >= n_2)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH3 : ((0 : Int) <= (Z.rem i n_2))) (PreH4 : ((Z.rem i n_2) < n_2)) (PreH5 : (next_green <= INT_MAX)) (PreH6 : (ans <= INT_MAX)) (PreH7 : (next_green >= INT_MIN)) (PreH8 : (ans >= INT_MIN)) (PreH9 : (i >= (0 : Int))) (PreH10 : (n_2 = ((@Zlength Int) (lights)))) (PreH11 : (1 <= n_2)) (PreH12 : (n_2 <= 200000)) (PreH13 : (c_2 = 114)) (PreH14 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH15 : (Pre c_2 lights)) (PreH16 : ((-1) <= i)) (PreH17 : (i < (2 * n_2))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= n_2)) (PreH20 : ((-1) <= next_green)) (PreH21 : (next_green < (2 * n_2))) (PreH22 : (TrafficScanState c_2 lights i ans next_green)) (PreH23 : (c ≠ 103)) (PreH24 : (n = ((@Zlength Int) (lights)))) (PreH25 : (1 <= ((@Zlength Int) (lights)))) (PreH26 : (((@Zlength Int) (lights)) <= 200000)) (PreH27 : (c = 114)) (PreH28 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH29 : (Pre c lights)) ,
+  (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "n" ) )) # Int |-> (n_2))
+  ** ((( &( "c" ) )) # Char |-> (c_2))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "next_green" ) )) # Int |-> (next_green))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** (charArray.undef_seg s (n + 1) 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_52_yellow : Prop :=
   forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
 forall (PreH1 : (i >= n_2)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH3 : ((0 : Int) <= (Z.rem i n_2))) (PreH4 : ((Z.rem i n_2) < n_2)) (PreH5 : (next_green <= INT_MAX)) (PreH6 : (ans <= INT_MAX)) (PreH7 : (next_green >= INT_MIN)) (PreH8 : (ans >= INT_MIN)) (PreH9 : (i >= (0 : Int))) (PreH10 : (n_2 = ((@Zlength Int) (lights)))) (PreH11 : (1 <= n_2)) (PreH12 : (n_2 <= 200000)) (PreH13 : (c_2 = 121)) (PreH14 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH15 : (Pre c_2 lights)) (PreH16 : ((-1) <= i)) (PreH17 : (i < (2 * n_2))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= n_2)) (PreH20 : ((-1) <= next_green)) (PreH21 : (next_green < (2 * n_2))) (PreH22 : (TrafficScanState c_2 lights i ans next_green)) (PreH23 : (c ≠ 103)) (PreH24 : (n = ((@Zlength Int) (lights)))) (PreH25 : (1 <= ((@Zlength Int) (lights)))) (PreH26 : (((@Zlength Int) (lights)) <= 200000)) (PreH27 : (c = 121)) (PreH28 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH29 : (Pre c lights)) ,
   (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
@@ -704,7 +839,22 @@ forall (PreH1 : (i >= n_2)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_44_red : Prop :=
+noncomputable def solver_safety_wit_53_yellow : Prop :=
+  forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
+forall (PreH1 : (i >= n_2)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH3 : ((0 : Int) <= (Z.rem i n_2))) (PreH4 : ((Z.rem i n_2) < n_2)) (PreH5 : (next_green <= INT_MAX)) (PreH6 : (ans <= INT_MAX)) (PreH7 : (next_green >= INT_MIN)) (PreH8 : (ans >= INT_MIN)) (PreH9 : (i >= (0 : Int))) (PreH10 : (n_2 = ((@Zlength Int) (lights)))) (PreH11 : (1 <= n_2)) (PreH12 : (n_2 <= 200000)) (PreH13 : (c_2 = 121)) (PreH14 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH15 : (Pre c_2 lights)) (PreH16 : ((-1) <= i)) (PreH17 : (i < (2 * n_2))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= n_2)) (PreH20 : ((-1) <= next_green)) (PreH21 : (next_green < (2 * n_2))) (PreH22 : (TrafficScanState c_2 lights i ans next_green)) (PreH23 : (c ≠ 103)) (PreH24 : (n = ((@Zlength Int) (lights)))) (PreH25 : (1 <= ((@Zlength Int) (lights)))) (PreH26 : (((@Zlength Int) (lights)) <= 200000)) (PreH27 : (c = 121)) (PreH28 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH29 : (Pre c lights)) ,
+  (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "n" ) )) # Int |-> (n_2))
+  ** ((( &( "c" ) )) # Char |-> (c_2))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "next_green" ) )) # Int |-> (next_green))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** (charArray.undef_seg s (n + 1) 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_54_red : Prop :=
   forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
 forall (PreH1 : ((next_green - i) <= ans)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = c_2)) (PreH3 : (i < n_2)) (PreH4 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH5 : ((0 : Int) <= (Z.rem i n_2))) (PreH6 : ((Z.rem i n_2) < n_2)) (PreH7 : (next_green <= INT_MAX)) (PreH8 : (ans <= INT_MAX)) (PreH9 : (next_green >= INT_MIN)) (PreH10 : (ans >= INT_MIN)) (PreH11 : (i >= (0 : Int))) (PreH12 : (n_2 = ((@Zlength Int) (lights)))) (PreH13 : (1 <= n_2)) (PreH14 : (n_2 <= 200000)) (PreH15 : (c_2 = 114)) (PreH16 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH17 : (Pre c_2 lights)) (PreH18 : ((-1) <= i)) (PreH19 : (i < (2 * n_2))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= n_2)) (PreH22 : ((-1) <= next_green)) (PreH23 : (next_green < (2 * n_2))) (PreH24 : (TrafficScanState c_2 lights i ans next_green)) (PreH25 : (c ≠ 103)) (PreH26 : (n = ((@Zlength Int) (lights)))) (PreH27 : (1 <= ((@Zlength Int) (lights)))) (PreH28 : (((@Zlength Int) (lights)) <= 200000)) (PreH29 : (c = 114)) (PreH30 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH31 : (Pre c lights)) ,
   (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
@@ -719,7 +869,22 @@ forall (PreH1 : ((next_green - i) <= ans)) (PreH2 : ((Znth (Z.rem i n_2) (lights
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_45_yellow : Prop :=
+noncomputable def solver_safety_wit_55_red : Prop :=
+  forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
+forall (PreH1 : ((next_green - i) <= ans)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = c_2)) (PreH3 : (i < n_2)) (PreH4 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH5 : ((0 : Int) <= (Z.rem i n_2))) (PreH6 : ((Z.rem i n_2) < n_2)) (PreH7 : (next_green <= INT_MAX)) (PreH8 : (ans <= INT_MAX)) (PreH9 : (next_green >= INT_MIN)) (PreH10 : (ans >= INT_MIN)) (PreH11 : (i >= (0 : Int))) (PreH12 : (n_2 = ((@Zlength Int) (lights)))) (PreH13 : (1 <= n_2)) (PreH14 : (n_2 <= 200000)) (PreH15 : (c_2 = 114)) (PreH16 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH17 : (Pre c_2 lights)) (PreH18 : ((-1) <= i)) (PreH19 : (i < (2 * n_2))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= n_2)) (PreH22 : ((-1) <= next_green)) (PreH23 : (next_green < (2 * n_2))) (PreH24 : (TrafficScanState c_2 lights i ans next_green)) (PreH25 : (c ≠ 103)) (PreH26 : (n = ((@Zlength Int) (lights)))) (PreH27 : (1 <= ((@Zlength Int) (lights)))) (PreH28 : (((@Zlength Int) (lights)) <= 200000)) (PreH29 : (c = 114)) (PreH30 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH31 : (Pre c lights)) ,
+  (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "n" ) )) # Int |-> (n_2))
+  ** ((( &( "c" ) )) # Char |-> (c_2))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "next_green" ) )) # Int |-> (next_green))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** (charArray.undef_seg s (n + 1) 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_56_yellow : Prop :=
   forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
 forall (PreH1 : ((next_green - i) <= ans)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = c_2)) (PreH3 : (i < n_2)) (PreH4 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH5 : ((0 : Int) <= (Z.rem i n_2))) (PreH6 : ((Z.rem i n_2) < n_2)) (PreH7 : (next_green <= INT_MAX)) (PreH8 : (ans <= INT_MAX)) (PreH9 : (next_green >= INT_MIN)) (PreH10 : (ans >= INT_MIN)) (PreH11 : (i >= (0 : Int))) (PreH12 : (n_2 = ((@Zlength Int) (lights)))) (PreH13 : (1 <= n_2)) (PreH14 : (n_2 <= 200000)) (PreH15 : (c_2 = 121)) (PreH16 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH17 : (Pre c_2 lights)) (PreH18 : ((-1) <= i)) (PreH19 : (i < (2 * n_2))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= n_2)) (PreH22 : ((-1) <= next_green)) (PreH23 : (next_green < (2 * n_2))) (PreH24 : (TrafficScanState c_2 lights i ans next_green)) (PreH25 : (c ≠ 103)) (PreH26 : (n = ((@Zlength Int) (lights)))) (PreH27 : (1 <= ((@Zlength Int) (lights)))) (PreH28 : (((@Zlength Int) (lights)) <= 200000)) (PreH29 : (c = 121)) (PreH30 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH31 : (Pre c lights)) ,
   (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
@@ -733,6 +898,21 @@ forall (PreH1 : ((next_green - i) <= ans)) (PreH2 : ((Znth (Z.rem i n_2) (lights
 |--
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
+
+noncomputable def solver_safety_wit_57_yellow : Prop :=
+  forall (lights : (List Int)) (s : Int) (n : Int) (c : Int) (n_2 : Int) (c_2 : Int) (i : Int) (ans : Int) (next_green : Int) ,
+forall (PreH1 : ((next_green - i) <= ans)) (PreH2 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = c_2)) (PreH3 : (i < n_2)) (PreH4 : ((Znth (Z.rem i n_2) (lights ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 103)) (PreH5 : ((0 : Int) <= (Z.rem i n_2))) (PreH6 : ((Z.rem i n_2) < n_2)) (PreH7 : (next_green <= INT_MAX)) (PreH8 : (ans <= INT_MAX)) (PreH9 : (next_green >= INT_MIN)) (PreH10 : (ans >= INT_MIN)) (PreH11 : (i >= (0 : Int))) (PreH12 : (n_2 = ((@Zlength Int) (lights)))) (PreH13 : (1 <= n_2)) (PreH14 : (n_2 <= 200000)) (PreH15 : (c_2 = 121)) (PreH16 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n_2)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH17 : (Pre c_2 lights)) (PreH18 : ((-1) <= i)) (PreH19 : (i < (2 * n_2))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= n_2)) (PreH22 : ((-1) <= next_green)) (PreH23 : (next_green < (2 * n_2))) (PreH24 : (TrafficScanState c_2 lights i ans next_green)) (PreH25 : (c ≠ 103)) (PreH26 : (n = ((@Zlength Int) (lights)))) (PreH27 : (1 <= ((@Zlength Int) (lights)))) (PreH28 : (((@Zlength Int) (lights)) <= 200000)) (PreH29 : (c = 121)) (PreH30 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH31 : (Pre c lights)) ,
+  (charArray.full s (n + 1) (lights ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "n" ) )) # Int |-> (n_2))
+  ** ((( &( "c" ) )) # Char |-> (c_2))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "next_green" ) )) # Int |-> (next_green))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** (charArray.undef_seg s (n + 1) 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1_red : Prop :=
   (
@@ -769,8 +949,7 @@ forall (lights : (List Int)) (n : Int) (c : Int) ,
 forall (PreH1 : (c ≠ 103)) (PreH2 : (n = ((@Zlength Int) (lights)))) (PreH3 : (1 <= ((@Zlength Int) (lights)))) (PreH4 : (((@Zlength Int) (lights)) <= 200000)) (PreH5 : (c = 114)) (PreH6 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH7 : (Pre c lights)) ,
   TT && emp 
 |--
-  “ (TrafficScanState 114 lights ((2 * n) - 1) (0 : Int) (-1)) ” &&
-  “ forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103))) ”
+  “ (TrafficScanState 114 lights ((2 * n) - 1) (0 : Int) (-1)) ”
   &&  emp
 )
 
@@ -778,11 +957,6 @@ noncomputable def solver_entail_wit_1_red_split_goal_1 : Prop :=
   forall (lights : (List Int)) (n : Int) (c : Int) ,
 forall (PreH1 : (c ≠ 103)) (PreH2 : (n = ((@Zlength Int) (lights)))) (PreH3 : (1 <= ((@Zlength Int) (lights)))) (PreH4 : (((@Zlength Int) (lights)) <= 200000)) (PreH5 : (c = 114)) (PreH6 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH7 : (Pre c lights)) ,
   (TrafficScanState 114 lights ((2 * n) - 1) (0 : Int) (-1))
-
-noncomputable def solver_entail_wit_1_red_split_goal_2 : Prop :=
-  forall (lights : (List Int)) (n : Int) (c : Int) ,
-forall (PreH1 : (c ≠ 103)) (PreH2 : (n = ((@Zlength Int) (lights)))) (PreH3 : (1 <= ((@Zlength Int) (lights)))) (PreH4 : (((@Zlength Int) (lights)) <= 200000)) (PreH5 : (c = 114)) (PreH6 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH7 : (Pre c lights)) ,
-  forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))
 
 noncomputable def solver_entail_wit_2_yellow : Prop :=
   (
@@ -819,8 +993,7 @@ forall (lights : (List Int)) (n : Int) (c : Int) ,
 forall (PreH1 : (c ≠ 103)) (PreH2 : (n = ((@Zlength Int) (lights)))) (PreH3 : (1 <= ((@Zlength Int) (lights)))) (PreH4 : (((@Zlength Int) (lights)) <= 200000)) (PreH5 : (c = 121)) (PreH6 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH7 : (Pre c lights)) ,
   TT && emp 
 |--
-  “ (TrafficScanState 121 lights ((2 * n) - 1) (0 : Int) (-1)) ” &&
-  “ forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103))) ”
+  “ (TrafficScanState 121 lights ((2 * n) - 1) (0 : Int) (-1)) ”
   &&  emp
 )
 
@@ -828,11 +1001,6 @@ noncomputable def solver_entail_wit_2_yellow_split_goal_1 : Prop :=
   forall (lights : (List Int)) (n : Int) (c : Int) ,
 forall (PreH1 : (c ≠ 103)) (PreH2 : (n = ((@Zlength Int) (lights)))) (PreH3 : (1 <= ((@Zlength Int) (lights)))) (PreH4 : (((@Zlength Int) (lights)) <= 200000)) (PreH5 : (c = 121)) (PreH6 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH7 : (Pre c lights)) ,
   (TrafficScanState 121 lights ((2 * n) - 1) (0 : Int) (-1))
-
-noncomputable def solver_entail_wit_2_yellow_split_goal_2 : Prop :=
-  forall (lights : (List Int)) (n : Int) (c : Int) ,
-forall (PreH1 : (c ≠ 103)) (PreH2 : (n = ((@Zlength Int) (lights)))) (PreH3 : (1 <= ((@Zlength Int) (lights)))) (PreH4 : (((@Zlength Int) (lights)) <= 200000)) (PreH5 : (c = 121)) (PreH6 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (lights)))) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))) (PreH7 : (Pre c lights)) ,
-  forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((((Znth idx lights (0 : Int)) = 114) ∨ ((Znth idx lights (0 : Int)) = 121)) ∨ ((Znth idx lights (0 : Int)) = 103)))
 
 noncomputable def solver_entail_wit_3_red : Prop :=
   (
@@ -1697,17 +1865,29 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_32_red : solver_safety_wit_32_red
   proof_of_solver_safety_wit_33_yellow : solver_safety_wit_33_yellow
   proof_of_solver_safety_wit_34_red : solver_safety_wit_34_red
-  proof_of_solver_safety_wit_35_yellow : solver_safety_wit_35_yellow
+  proof_of_solver_safety_wit_35_red : solver_safety_wit_35_red
   proof_of_solver_safety_wit_36_yellow : solver_safety_wit_36_yellow
-  proof_of_solver_safety_wit_37_red : solver_safety_wit_37_red
+  proof_of_solver_safety_wit_37_yellow : solver_safety_wit_37_yellow
   proof_of_solver_safety_wit_38_yellow : solver_safety_wit_38_yellow
-  proof_of_solver_safety_wit_39_red : solver_safety_wit_39_red
+  proof_of_solver_safety_wit_39_yellow : solver_safety_wit_39_yellow
   proof_of_solver_safety_wit_40_red : solver_safety_wit_40_red
-  proof_of_solver_safety_wit_41_yellow : solver_safety_wit_41_yellow
-  proof_of_solver_safety_wit_42_red : solver_safety_wit_42_red
+  proof_of_solver_safety_wit_41_red : solver_safety_wit_41_red
+  proof_of_solver_safety_wit_42_yellow : solver_safety_wit_42_yellow
   proof_of_solver_safety_wit_43_yellow : solver_safety_wit_43_yellow
   proof_of_solver_safety_wit_44_red : solver_safety_wit_44_red
-  proof_of_solver_safety_wit_45_yellow : solver_safety_wit_45_yellow
+  proof_of_solver_safety_wit_45_red : solver_safety_wit_45_red
+  proof_of_solver_safety_wit_46_red : solver_safety_wit_46_red
+  proof_of_solver_safety_wit_47_red : solver_safety_wit_47_red
+  proof_of_solver_safety_wit_48_yellow : solver_safety_wit_48_yellow
+  proof_of_solver_safety_wit_49_yellow : solver_safety_wit_49_yellow
+  proof_of_solver_safety_wit_50_red : solver_safety_wit_50_red
+  proof_of_solver_safety_wit_51_red : solver_safety_wit_51_red
+  proof_of_solver_safety_wit_52_yellow : solver_safety_wit_52_yellow
+  proof_of_solver_safety_wit_53_yellow : solver_safety_wit_53_yellow
+  proof_of_solver_safety_wit_54_red : solver_safety_wit_54_red
+  proof_of_solver_safety_wit_55_red : solver_safety_wit_55_red
+  proof_of_solver_safety_wit_56_yellow : solver_safety_wit_56_yellow
+  proof_of_solver_safety_wit_57_yellow : solver_safety_wit_57_yellow
   proof_of_solver_partial_solve_wit_1_red : solver_partial_solve_wit_1_red
   proof_of_solver_partial_solve_wit_2_yellow : solver_partial_solve_wit_2_yellow
   proof_of_solver_entail_wit_1_red : solver_entail_wit_1_red

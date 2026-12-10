@@ -166,134 +166,12 @@ theorem proof_of_solver_safety_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   intro state hs
   constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
-private noncomputable def canonical_solver_safety_wit_7 : Prop :=
-(
-forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
-forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
-  (naive_C_Rules.IntArray.full ( &( "need" ) ) 1000001 need_data)
-  ** (naive_C_Rules.IntArray.full ( &( "have" ) ) 1000001 have_data)
-  ** (naive_C_Rules.IntArray.full a n values)
-  ** ((( &( "v" ) )) # Int |-> ((Znth i values (0 : Int))))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "b" ) )) # Ptr |-> (b))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "matched" ) )) # Int |-> (matched))
-  ** ((( &( "answer" ) )) # Int |-> (answer))
-  ** (naive_C_Rules.IntArray.full b m b_data)
-|--
-  “ ((matched - retval) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (matched - retval)) ”
-) ∨
-(
-forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
-forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
-  (naive_C_Rules.IntArray.full ( &( "need" ) ) 1000001 need_data)
-  ** (naive_C_Rules.IntArray.full ( &( "have" ) ) 1000001 have_data)
-  ** (naive_C_Rules.IntArray.full a n values)
-  ** ((( &( "v" ) )) # Int |-> ((Znth i values (0 : Int))))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "b" ) )) # Ptr |-> (b))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "matched" ) )) # Int |-> (matched))
-  ** ((( &( "answer" ) )) # Int |-> (answer))
-  ** (naive_C_Rules.IntArray.full b m b_data)
-|--
-  “ ((matched - retval) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (matched - retval)) ”
-)
-
-theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_7 := by
-  change canonical_solver_safety_wit_7
-  unfold canonical_solver_safety_wit_7
-  right
-  intro values b_data a n b m k need_data have_data i matched answer retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
-  have hn:=read_bounds b_data need_data H16 (by omega)
-  have hl:=slice_length values (0) i (by omega) (by omega)
-  have hhave:=read_bounds (sublist (0) i values) have_data H17 (by omega)
-  have hvi0:0≤Znth i values 0 ∧ Znth i values 0<1000001:=by have hv:=H7 i (by omega);omega
-  have hni:=hn _ hvi0
-  have hhi:=hhave _ hvi0
-  have hp:=write_bounds have_data (Znth i values 0) (Znth (Znth i values 0) have_data 0+1) (-1) 200001 H17.1 hvi0 (by omega) (fun q hq=>by have hb:=hhave q hq;omega)
-  have hpi:=hp _ hvi0
-  have hr1 : -2≤retval ∧ retval≤200002 := by
-    rw[H1]
-    apply minimum_bounds <;> omega
-  intro state hh
-  constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
-
-private noncomputable def canonical_solver_safety_wit_8 : Prop :=
-(
-forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
-forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
-  (naive_C_Rules.IntArray.full ( &( "have" ) ) 1000001 have_data)
-  ** (naive_C_Rules.IntArray.full ( &( "need" ) ) 1000001 need_data)
-  ** (naive_C_Rules.IntArray.full a n values)
-  ** ((( &( "v" ) )) # Int |-> ((Znth i values (0 : Int))))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "b" ) )) # Ptr |-> (b))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "matched" ) )) # Int |-> ((matched - retval)))
-  ** ((( &( "answer" ) )) # Int |-> (answer))
-  ** (naive_C_Rules.IntArray.full b m b_data)
-|--
-  “ (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) ”
-) ∨
-(
-forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
-forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
-  (naive_C_Rules.IntArray.full ( &( "have" ) ) 1000001 have_data)
-  ** (naive_C_Rules.IntArray.full ( &( "need" ) ) 1000001 need_data)
-  ** (naive_C_Rules.IntArray.full a n values)
-  ** ((( &( "v" ) )) # Int |-> ((Znth i values (0 : Int))))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "b" ) )) # Ptr |-> (b))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "matched" ) )) # Int |-> ((matched - retval)))
-  ** ((( &( "answer" ) )) # Int |-> (answer))
-  ** (naive_C_Rules.IntArray.full b m b_data)
-|--
-  “ (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) ”
-)
-
-theorem proof_of_solver_safety_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_8 := by
-  change canonical_solver_safety_wit_8
-  unfold canonical_solver_safety_wit_8
-  right
-  intro values b_data a n b m k need_data have_data i matched answer retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
-  have hn:=read_bounds b_data need_data H16 (by omega)
-  have hl:=slice_length values (0) i (by omega) (by omega)
-  have hhave:=read_bounds (sublist (0) i values) have_data H17 (by omega)
-  have hvi0:0≤Znth i values 0 ∧ Znth i values 0<1000001:=by have hv:=H7 i (by omega);omega
-  have hni:=hn _ hvi0
-  have hhi:=hhave _ hvi0
-  have hp:=write_bounds have_data (Znth i values 0) (Znth (Znth i values 0) have_data 0+1) (-1) 200001 H17.1 hvi0 (by omega) (fun q hq=>by have hb:=hhave q hq;omega)
-  have hpi:=hp _ hvi0
-  have hr1 : -2≤retval ∧ retval≤200002 := by
-    rw[H1]
-    apply minimum_bounds <;> omega
-  intro state hh
-  constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
-
 private noncomputable def canonical_solver_safety_wit_9 : Prop :=
 (
-forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
-forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = (0 : Int))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) ,
+forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
+forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (naive_C_Rules.IntArray.full ( &( "need" ) ) 1000001 need_data)
-  ** (naive_C_Rules.IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)))
+  ** (naive_C_Rules.IntArray.full ( &( "have" ) ) 1000001 have_data)
   ** (naive_C_Rules.IntArray.full a n values)
   ** ((( &( "v" ) )) # Int |-> ((Znth i values (0 : Int))))
   ** ((( &( "a" ) )) # Ptr |-> (a))
@@ -302,18 +180,18 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   ** ((( &( "m" ) )) # Int |-> (m))
   ** ((( &( "k" ) )) # Int |-> (k))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "matched" ) )) # Int |-> ((matched - retval)))
+  ** ((( &( "matched" ) )) # Int |-> (matched))
   ** ((( &( "answer" ) )) # Int |-> (answer))
   ** (naive_C_Rules.IntArray.full b m b_data)
 |--
-  “ (((matched - retval) + retval_2) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((matched - retval) + retval_2)) ”
+  “ ((matched - retval) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (matched - retval)) ”
 ) ∨
 (
-forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
-forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = (0 : Int))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) ,
+forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
+forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (naive_C_Rules.IntArray.full ( &( "need" ) ) 1000001 need_data)
-  ** (naive_C_Rules.IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)))
+  ** (naive_C_Rules.IntArray.full ( &( "have" ) ) 1000001 have_data)
   ** (naive_C_Rules.IntArray.full a n values)
   ** ((( &( "v" ) )) # Int |-> ((Znth i values (0 : Int))))
   ** ((( &( "a" ) )) # Ptr |-> (a))
@@ -322,17 +200,139 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   ** ((( &( "m" ) )) # Int |-> (m))
   ** ((( &( "k" ) )) # Int |-> (k))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "matched" ) )) # Int |-> ((matched - retval)))
+  ** ((( &( "matched" ) )) # Int |-> (matched))
   ** ((( &( "answer" ) )) # Int |-> (answer))
   ** (naive_C_Rules.IntArray.full b m b_data)
 |--
-  “ (((matched - retval) + retval_2) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((matched - retval) + retval_2)) ”
+  “ ((matched - retval) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (matched - retval)) ”
 )
 
 theorem proof_of_solver_safety_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_9 := by
   change canonical_solver_safety_wit_9
   unfold canonical_solver_safety_wit_9
+  right
+  intro values b_data a n b m k need_data have_data i matched answer retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
+  have hn:=read_bounds b_data need_data H16 (by omega)
+  have hl:=slice_length values (0) i (by omega) (by omega)
+  have hhave:=read_bounds (sublist (0) i values) have_data H17 (by omega)
+  have hvi0:0≤Znth i values 0 ∧ Znth i values 0<1000001:=by have hv:=H7 i (by omega);omega
+  have hni:=hn _ hvi0
+  have hhi:=hhave _ hvi0
+  have hp:=write_bounds have_data (Znth i values 0) (Znth (Znth i values 0) have_data 0+1) (-1) 200001 H17.1 hvi0 (by omega) (fun q hq=>by have hb:=hhave q hq;omega)
+  have hpi:=hp _ hvi0
+  have hr1 : -2≤retval ∧ retval≤200002 := by
+    rw[H1]
+    apply minimum_bounds <;> omega
+  intro state hh
+  constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
+
+private noncomputable def canonical_solver_safety_wit_10 : Prop :=
+(
+forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
+forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
+  (naive_C_Rules.IntArray.full ( &( "have" ) ) 1000001 have_data)
+  ** (naive_C_Rules.IntArray.full ( &( "need" ) ) 1000001 need_data)
+  ** (naive_C_Rules.IntArray.full a n values)
+  ** ((( &( "v" ) )) # Int |-> ((Znth i values (0 : Int))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "matched" ) )) # Int |-> ((matched - retval)))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** (naive_C_Rules.IntArray.full b m b_data)
+|--
+  “ (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) ”
+) ∨
+(
+forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
+forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
+  (naive_C_Rules.IntArray.full ( &( "have" ) ) 1000001 have_data)
+  ** (naive_C_Rules.IntArray.full ( &( "need" ) ) 1000001 need_data)
+  ** (naive_C_Rules.IntArray.full a n values)
+  ** ((( &( "v" ) )) # Int |-> ((Znth i values (0 : Int))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "matched" ) )) # Int |-> ((matched - retval)))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** (naive_C_Rules.IntArray.full b m b_data)
+|--
+  “ (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) ”
+)
+
+theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_10 := by
+  change canonical_solver_safety_wit_10
+  unfold canonical_solver_safety_wit_10
+  right
+  intro values b_data a n b m k need_data have_data i matched answer retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
+  have hn:=read_bounds b_data need_data H16 (by omega)
+  have hl:=slice_length values (0) i (by omega) (by omega)
+  have hhave:=read_bounds (sublist (0) i values) have_data H17 (by omega)
+  have hvi0:0≤Znth i values 0 ∧ Znth i values 0<1000001:=by have hv:=H7 i (by omega);omega
+  have hni:=hn _ hvi0
+  have hhi:=hhave _ hvi0
+  have hp:=write_bounds have_data (Znth i values 0) (Znth (Znth i values 0) have_data 0+1) (-1) 200001 H17.1 hvi0 (by omega) (fun q hq=>by have hb:=hhave q hq;omega)
+  have hpi:=hp _ hvi0
+  have hr1 : -2≤retval ∧ retval≤200002 := by
+    rw[H1]
+    apply minimum_bounds <;> omega
+  intro state hh
+  constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
+
+private noncomputable def canonical_solver_safety_wit_12 : Prop :=
+(
+forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = (0 : Int))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) ,
+  (naive_C_Rules.IntArray.full ( &( "need" ) ) 1000001 need_data)
+  ** (naive_C_Rules.IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)))
+  ** (naive_C_Rules.IntArray.full a n values)
+  ** ((( &( "v" ) )) # Int |-> ((Znth i values (0 : Int))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "matched" ) )) # Int |-> ((matched - retval)))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** (naive_C_Rules.IntArray.full b m b_data)
+|--
+  “ (((matched - retval) + retval_2) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((matched - retval) + retval_2)) ”
+) ∨
+(
+forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = (0 : Int))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) ,
+  (naive_C_Rules.IntArray.full ( &( "need" ) ) 1000001 need_data)
+  ** (naive_C_Rules.IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)))
+  ** (naive_C_Rules.IntArray.full a n values)
+  ** ((( &( "v" ) )) # Int |-> ((Znth i values (0 : Int))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "matched" ) )) # Int |-> ((matched - retval)))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** (naive_C_Rules.IntArray.full b m b_data)
+|--
+  “ (((matched - retval) + retval_2) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((matched - retval) + retval_2)) ”
+)
+
+theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_12 := by
+  change canonical_solver_safety_wit_12
+  unfold canonical_solver_safety_wit_12
   right
   intro values b_data a n b m k need_data have_data i matched answer retval retval_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
   have hn:=read_bounds b_data need_data H17 (by omega)
@@ -352,7 +352,7 @@ theorem proof_of_solver_safety_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   intro state hh
   constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
-private noncomputable def canonical_solver_safety_wit_13 : Prop :=
+private noncomputable def canonical_solver_safety_wit_18 : Prop :=
 (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= m)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= ((i - m) + 1))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) (PreH20 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -394,9 +394,9 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_dat
   “ ((INT_MIN) <= (matched - retval)) ”
 )
 
-theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_13 := by
-  change canonical_solver_safety_wit_13
-  unfold canonical_solver_safety_wit_13
+theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_18 := by
+  change canonical_solver_safety_wit_18
+  unfold canonical_solver_safety_wit_18
   right
   intro values b_data a n b m k need_data have_data i matched answer retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
   have hn:=read_bounds b_data need_data H17 (by omega)
@@ -419,7 +419,7 @@ theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples
   intro state hh
   constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
-private noncomputable def canonical_solver_safety_wit_14 : Prop :=
+private noncomputable def canonical_solver_safety_wit_19 : Prop :=
 (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= m)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= ((i - m) + 1))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) (PreH20 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -461,9 +461,9 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_dat
   “ ((INT_MIN) <= ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) ”
 )
 
-theorem proof_of_solver_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_14 := by
-  change canonical_solver_safety_wit_14
-  unfold canonical_solver_safety_wit_14
+theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_19 := by
+  change canonical_solver_safety_wit_19
+  unfold canonical_solver_safety_wit_19
   right
   intro values b_data a n b m k need_data have_data i matched answer retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
   have hn:=read_bounds b_data need_data H17 (by omega)
@@ -486,7 +486,7 @@ theorem proof_of_solver_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples
   intro state hh
   constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
-private noncomputable def canonical_solver_safety_wit_15 : Prop :=
+private noncomputable def canonical_solver_safety_wit_21 : Prop :=
 (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : (m <= i)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= m)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= ((i - m) + 1))) (PreH18 : (FrequencyTable b_data need_data)) (PreH19 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH20 : (TableMatchScore need_data have_data matched)) (PreH21 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -528,9 +528,9 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@rep
   “ ((INT_MIN) <= ((matched - retval) + retval_2)) ”
 )
 
-theorem proof_of_solver_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_15 := by
-  change canonical_solver_safety_wit_15
-  unfold canonical_solver_safety_wit_15
+theorem proof_of_solver_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_21 := by
+  change canonical_solver_safety_wit_21
+  unfold canonical_solver_safety_wit_21
   right
   intro values b_data a n b m k need_data have_data i matched answer retval retval_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
   have hn:=read_bounds b_data need_data H18 (by omega)
@@ -556,7 +556,7 @@ theorem proof_of_solver_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples
   intro state hh
   constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
-private noncomputable def canonical_solver_safety_wit_16 : Prop :=
+private noncomputable def canonical_solver_safety_wit_22 : Prop :=
 (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Int) (b_data)))) (PreH7 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (m = ((@Zlength Int) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= matched)) (PreH16 : (matched <= m)) (PreH17 : ((0 : Int) <= answer)) (PreH18 : (answer <= ((i - m) + 1))) (PreH19 : (FrequencyTable b_data need_data)) (PreH20 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH21 : (TableMatchScore need_data have_data matched)) (PreH22 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -598,9 +598,9 @@ forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   “ ((INT_MIN) <= (((matched - retval) + retval_2) - retval_3)) ”
 )
 
-theorem proof_of_solver_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_16 := by
-  change canonical_solver_safety_wit_16
-  unfold canonical_solver_safety_wit_16
+theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_22 := by
+  change canonical_solver_safety_wit_22
+  unfold canonical_solver_safety_wit_22
   right
   intro values b_data a n b m k need_data have_data i matched answer retval retval_2 retval_3 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
   have hn:=read_bounds b_data need_data H19 (by omega)
@@ -629,7 +629,7 @@ theorem proof_of_solver_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples
   intro state hh
   constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
-private noncomputable def canonical_solver_safety_wit_17 : Prop :=
+private noncomputable def canonical_solver_safety_wit_23 : Prop :=
 (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Int) (b_data)))) (PreH7 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (m = ((@Zlength Int) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= matched)) (PreH16 : (matched <= m)) (PreH17 : ((0 : Int) <= answer)) (PreH18 : (answer <= ((i - m) + 1))) (PreH19 : (FrequencyTable b_data need_data)) (PreH20 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH21 : (TableMatchScore need_data have_data matched)) (PreH22 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -671,9 +671,9 @@ forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   “ ((INT_MIN) <= ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) ”
 )
 
-theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_17 := by
-  change canonical_solver_safety_wit_17
-  unfold canonical_solver_safety_wit_17
+theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_23 := by
+  change canonical_solver_safety_wit_23
+  unfold canonical_solver_safety_wit_23
   right
   intro values b_data a n b m k need_data have_data i matched answer retval retval_2 retval_3 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
   have hn:=read_bounds b_data need_data H19 (by omega)
@@ -702,7 +702,7 @@ theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples
   intro state hh
   constructor <;> change _≤_ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
-private noncomputable def canonical_solver_safety_wit_18 : Prop :=
+private noncomputable def canonical_solver_safety_wit_25 : Prop :=
 (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= ((@Zlength Int) (b_data)))) (PreH8 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (values)) <= 200000)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH12 : (n = ((@Zlength Int) (values)))) (PreH13 : (m = ((@Zlength Int) (b_data)))) (PreH14 : (m <= i)) (PreH15 : (i <= n)) (PreH16 : ((0 : Int) <= matched)) (PreH17 : (matched <= m)) (PreH18 : ((0 : Int) <= answer)) (PreH19 : (answer <= ((i - m) + 1))) (PreH20 : (FrequencyTable b_data need_data)) (PreH21 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH22 : (TableMatchScore need_data have_data matched)) (PreH23 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -744,9 +744,9 @@ forall (PreH1 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   “ ((INT_MIN) <= ((((matched - retval) + retval_2) - retval_3) + retval_4)) ”
 )
 
-theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_18 := by
-  change canonical_solver_safety_wit_18
-  unfold canonical_solver_safety_wit_18
+theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal.solver_safety_wit_25 := by
+  change canonical_solver_safety_wit_25
+  unfold canonical_solver_safety_wit_25
   right
   intro values b_data a n b m k need_data have_data i matched answer retval retval_2 retval_3 retval_4 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
   have hn:=read_bounds b_data need_data H20 (by omega)

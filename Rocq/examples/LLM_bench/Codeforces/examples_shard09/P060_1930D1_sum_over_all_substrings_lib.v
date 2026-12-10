@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -81,7 +79,7 @@ Definition PrefixCoverSummary
        positions = prefix ++ last :: nil /\ cover = last + 2) /\
     (left < upto -> FValue (sublist left upto s) count).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 Lemma ThreeSeparated_app_last :
   forall positions last,
@@ -1730,7 +1728,7 @@ Proof.
     rewrite Heq. exists first_right, (rest ++ intervals'). reflexivity.
 Qed.
 
-Require Import Coq.Arith.Arith.
+From Stdlib Require Import Arith.
 
 Lemma LeftOrderedMajorityIntervals_partition :
   forall q intervals,

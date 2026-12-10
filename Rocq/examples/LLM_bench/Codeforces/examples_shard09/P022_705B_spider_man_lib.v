@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -63,9 +61,7 @@ Definition SpiderPrefixState
       (CycleMoveCount (sublist 0 (i + 1) added))
       (Znth i out 0).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Logic.ClassicalChoice.
-Require Import Coq.Logic.ClassicalEpsilon.
+From Stdlib Require Import Lia ClassicalChoice ClassicalEpsilon.
 Lemma land_one_eq_rem_two_nonnegative__parity_foundation :
   forall z, 0 <= z -> Z.land z 1 = Z.rem z 2.
 Proof.

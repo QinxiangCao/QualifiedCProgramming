@@ -3,6 +3,48 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.maximum_subarray.maximum_subarray_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module max_sub_array.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as arr), (_ as n)) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (((@Zlength Z) (l)) = n) ”
+  &&  “ ((@Forall Z) (Z.le ((-10000))) l ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) l ) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), (_ as n)) retval =>
+  (“ (MaxSubarraySumPrefix l n retval ) ”
+  &&  (IntArray.full arr n l )))
+  F.
+End max_sub_array.
+Module max.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as a), (_ as b)) =>
+  (TT && emp ))
+  (fun '((_ as a), (_ as b)) retval =>
+  (“ (retval = (max_Z (a) (b))) ”
+  &&  emp))
+  F.
+End max.
+End Specs.
+
+Module FnPtrSpec.
+Module max_sub_array.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "max_sub_array" ) ) Specs.max_sub_array.default.
+End max_sub_array.
+Module max.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "max" ) ) Specs.max.default.
+End max.
+End FnPtrSpec.
+
 (*----- Function max -----*)
 
 Definition max_return_wit_1 :=
@@ -165,6 +207,19 @@ forall (l: (@list Z)) (arr: Z) (n: Z) (i: Z) (cur: Z) (res: Z) (retval: Z) (retv
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition max_sub_array_safety_wit_8 :=
+forall (l: (@list Z)) (arr: Z) (n: Z) (i: Z) (cur: Z) (res: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l 0)) ((cur + (Znth i l 0) ))))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (l)) = n)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur )) (PreH14 : (MaxSubarraySumPrefix l i res )) (PreH15 : ((@Forall Z) (Z.le ((-10000))) l )) (PreH16 : ((@Forall Z) (Z.ge (10000)) l )),
+  (IntArray.full arr n l )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "cur" ) )) # Int  |-> retval)
+  **  ((( &( "res" ) )) # Int  |-> retval_2)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition max_sub_array_entail_wit_1 :=
@@ -441,6 +496,7 @@ Axiom proof_of_max_sub_array_safety_wit_4 : max_sub_array_safety_wit_4.
 Axiom proof_of_max_sub_array_safety_wit_5 : max_sub_array_safety_wit_5.
 Axiom proof_of_max_sub_array_safety_wit_6 : max_sub_array_safety_wit_6.
 Axiom proof_of_max_sub_array_safety_wit_7 : max_sub_array_safety_wit_7.
+Axiom proof_of_max_sub_array_safety_wit_8 : max_sub_array_safety_wit_8.
 Axiom proof_of_max_sub_array_entail_wit_1 : max_sub_array_entail_wit_1.
 Axiom proof_of_max_sub_array_entail_wit_2 : max_sub_array_entail_wit_2.
 Axiom proof_of_max_sub_array_return_wit_1 : max_sub_array_return_wit_1.

@@ -19,7 +19,7 @@ set_option linter.unusedVariables false
 
 private theorem rem_two (i : Int) (hi:0≤i) : Z.rem i 2=i%2 := Int.tmod_eq_emod_of_nonneg hi
 
-private noncomputable def canonical_solver_safety_wit_19 : Prop :=
+private noncomputable def canonical_solver_safety_wit_20 : Prop :=
 (
 forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= alt)) ,
@@ -49,9 +49,9 @@ forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) 
   “ ((INT_MIN) <= (97 + (Z.rem i 2))) ”
 )
 
-theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P035_288A_polo_the_penguin_and_strings_goal.solver_safety_wit_19 := by
-  change canonical_solver_safety_wit_19
-  unfold canonical_solver_safety_wit_19
+theorem proof_of_solver_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P035_288A_polo_the_penguin_and_strings_goal.solver_safety_wit_20 := by
+  change canonical_solver_safety_wit_20
+  unfold canonical_solver_safety_wit_20
   right
   intro length alphabet_size n k out alt i H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 state hh
   have hr:=rem_two i H12

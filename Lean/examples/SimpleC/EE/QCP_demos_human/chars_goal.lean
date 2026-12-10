@@ -106,6 +106,19 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def chars_initialize_safety_wit_3 : Prop :=
+  forall (a : Int) (n : Int) (m : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n < INT_MAX)) ,
+  (charArray.full a (i + 1) (((@repeat_Z Int) (m) (i)) ++ (m :: (@List.nil Int))))
+  ** (charArray.undef_seg a (i + 1) n)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Char |-> (m))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def chars_initialize_entail_wit_1 : Prop :=
   (
 forall (a : Int) (n : Int) (m : Int) ,
@@ -204,6 +217,7 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
 structure VC_Correct : Type where
   proof_of_chars_initialize_safety_wit_1 : chars_initialize_safety_wit_1
   proof_of_chars_initialize_safety_wit_2 : chars_initialize_safety_wit_2
+  proof_of_chars_initialize_safety_wit_3 : chars_initialize_safety_wit_3
   proof_of_chars_initialize_partial_solve_wit_1 : chars_initialize_partial_solve_wit_1
   proof_of_chars_initialize_entail_wit_1 : chars_initialize_entail_wit_1
   proof_of_chars_initialize_entail_wit_2 : chars_initialize_entail_wit_2

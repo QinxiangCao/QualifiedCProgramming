@@ -139,6 +139,17 @@ forall (PreH1 : ((Z.land (Z.shiftr x b) 1) = (0 : Int))) (PreH2 : (1 <= l)) (Pre
 
 noncomputable def solver_safety_wit_6 : Prop :=
   forall (l : Int) (r : Int) (x : Int) (b : Int) ,
+forall (PreH1 : ((Z.land (Z.shiftr x b) 1) = (0 : Int))) (PreH2 : (1 <= l)) (PreH3 : (l <= r)) (PreH4 : (r <= 1000000000000000000)) (PreH5 : ((0 : Int) < x)) (PreH6 : (x <= 18446744073709551615)) (PreH7 : ((0 : Int) <= b)) (PreH8 : (b <= 63)) (PreH9 : (HighestBitScan l r x b)) ,
+  ((( &( "l" ) )) # UInt64 |-> (l))
+  ** ((( &( "r" ) )) # UInt64 |-> (r))
+  ** ((( &( "x" ) )) # UInt64 |-> (x))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_7 : Prop :=
+  forall (l : Int) (r : Int) (x : Int) (b : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr x b) 1) ≠ (0 : Int))) (PreH2 : (1 <= l)) (PreH3 : (l <= r)) (PreH4 : (r <= 1000000000000000000)) (PreH5 : ((0 : Int) < x)) (PreH6 : (x <= 18446744073709551615)) (PreH7 : ((0 : Int) <= b)) (PreH8 : (b <= 63)) (PreH9 : (HighestBitScan l r x b)) ,
   ((( &( "l" ) )) # UInt64 |-> (l))
   ** ((( &( "r" ) )) # UInt64 |-> (r))
@@ -148,7 +159,7 @@ forall (PreH1 : ((Z.land (Z.shiftr x b) 1) ≠ (0 : Int))) (PreH2 : (1 <= l)) (P
   “ (63 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 63) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (l : Int) (r : Int) (x : Int) (b : Int) ,
 forall (PreH1 : (b ≠ 63)) (PreH2 : ((Z.land (Z.shiftr x b) 1) ≠ (0 : Int))) (PreH3 : (1 <= l)) (PreH4 : (l <= r)) (PreH5 : (r <= 1000000000000000000)) (PreH6 : ((0 : Int) < x)) (PreH7 : (x <= 18446744073709551615)) (PreH8 : ((0 : Int) <= b)) (PreH9 : (b <= 63)) (PreH10 : (HighestBitScan l r x b)) ,
   ((( &( "l" ) )) # UInt64 |-> (l))
@@ -159,7 +170,7 @@ forall (PreH1 : (b ≠ 63)) (PreH2 : ((Z.land (Z.shiftr x b) 1) ≠ (0 : Int))) 
   “ ((b + 1) <= 63) ” &&
   “ ((0 : Int) <= (b + 1)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (l : Int) (r : Int) (x : Int) (b : Int) ,
 forall (PreH1 : (b ≠ 63)) (PreH2 : ((Z.land (Z.shiftr x b) 1) ≠ (0 : Int))) (PreH3 : (1 <= l)) (PreH4 : (l <= r)) (PreH5 : (r <= 1000000000000000000)) (PreH6 : ((0 : Int) < x)) (PreH7 : (x <= 18446744073709551615)) (PreH8 : ((0 : Int) <= b)) (PreH9 : (b <= 63)) (PreH10 : (HighestBitScan l r x b)) ,
   ((( &( "l" ) )) # UInt64 |-> (l))
@@ -170,7 +181,7 @@ forall (PreH1 : (b ≠ 63)) (PreH2 : ((Z.land (Z.shiftr x b) 1) ≠ (0 : Int))) 
   “ ((b + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (b + 1)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (l : Int) (r : Int) (x : Int) (b : Int) ,
 forall (PreH1 : (b ≠ 63)) (PreH2 : ((Z.land (Z.shiftr x b) 1) ≠ (0 : Int))) (PreH3 : (1 <= l)) (PreH4 : (l <= r)) (PreH5 : (r <= 1000000000000000000)) (PreH6 : ((0 : Int) < x)) (PreH7 : (x <= 18446744073709551615)) (PreH8 : ((0 : Int) <= b)) (PreH9 : (b <= 63)) (PreH10 : (HighestBitScan l r x b)) ,
   ((( &( "l" ) )) # UInt64 |-> (l))
@@ -181,7 +192,7 @@ forall (PreH1 : (b ≠ 63)) (PreH2 : ((Z.land (Z.shiftr x b) 1) ≠ (0 : Int))) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (l : Int) (r : Int) (x : Int) (b : Int) ,
 forall (PreH1 : (b ≠ 63)) (PreH2 : ((Z.land (Z.shiftr x b) 1) ≠ (0 : Int))) (PreH3 : (1 <= l)) (PreH4 : (l <= r)) (PreH5 : (r <= 1000000000000000000)) (PreH6 : ((0 : Int) < x)) (PreH7 : (x <= 18446744073709551615)) (PreH8 : ((0 : Int) <= b)) (PreH9 : (b <= 63)) (PreH10 : (HighestBitScan l r x b)) ,
   ((( &( "l" ) )) # UInt64 |-> (l))
@@ -351,6 +362,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_return_wit_1 : solver_return_wit_1

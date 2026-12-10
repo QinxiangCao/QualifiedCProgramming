@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -48,8 +47,7 @@ Definition SegmentCountPrefix
   segments = #(fun col : Z =>
     0 <= col < next_col /\ StartsWallSegment grid col).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Lia Permutation.
 Lemma wall_columns_during_row_zero__row_boundaries : forall grid row occupied,
   WallColumnsAfterRows grid row occupied ->
   WallColumnsDuringRow grid row 0 occupied.

@@ -183,6 +183,21 @@ forall (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high)) (PreH3 : 
 noncomputable def partition_safety_wit_4 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = (Znth high l (0 : Int)))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (Permutation l l1)) (PreH11 : (same_outside_range l l1 low high)) (PreH12 : ((Znth high l1 (0 : Int)) = pivot)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH14 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
+  (intArray.full arr n l1)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def partition_safety_wit_5 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = (Znth high l (0 : Int)))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (Permutation l l1)) (PreH11 : (same_outside_range l l1 low high)) (PreH12 : ((Znth high l1 (0 : Int)) = pivot)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH14 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
   (intArray.full arr n ((@replace_Znth Int) (j) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (j) (l1) ((0 : Int)))) (l1)))))
   ** ((( &( "arr" ) )) # Ptr |-> (arr))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -195,7 +210,22 @@ forall (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high)) (PreH3 : 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def partition_safety_wit_5 : Prop :=
+noncomputable def partition_safety_wit_6 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l1 (0 : Int)) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = (Znth high l (0 : Int)))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (Permutation l l1)) (PreH11 : (same_outside_range l l1 low high)) (PreH12 : ((Znth high l1 (0 : Int)) = pivot)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH14 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
+  (intArray.full arr n ((@replace_Znth Int) (j) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (j) (l1) ((0 : Int)))) (l1)))))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> ((i + 1)))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def partition_safety_wit_7 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l1 (0 : Int)) > pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = (Znth high l (0 : Int)))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (Permutation l l1)) (PreH11 : (same_outside_range l l1 low high)) (PreH12 : ((Znth high l1 (0 : Int)) = pivot)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH14 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
   (intArray.full arr n l1)
@@ -210,7 +240,22 @@ forall (PreH1 : ((Znth j l1 (0 : Int)) > pivot)) (PreH2 : (j < high)) (PreH3 : (
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def partition_safety_wit_6 : Prop :=
+noncomputable def partition_safety_wit_8 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l1 (0 : Int)) > pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = (Znth high l (0 : Int)))) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (Permutation l l1)) (PreH11 : (same_outside_range l l1 low high)) (PreH12 : ((Znth high l1 (0 : Int)) = pivot)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH14 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
+  (intArray.full arr n l1)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def partition_safety_wit_9 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= high)) (PreH2 : (pivot = (Znth high l (0 : Int)))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (Permutation l l1)) (PreH10 : (same_outside_range l l1 low high)) (PreH11 : ((Znth high l1 (0 : Int)) = pivot)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH13 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -224,7 +269,7 @@ forall (PreH1 : (j >= high)) (PreH2 : (pivot = (Znth high l (0 : Int)))) (PreH3 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def partition_safety_wit_7 : Prop :=
+noncomputable def partition_safety_wit_10 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= high)) (PreH2 : (pivot = (Znth high l (0 : Int)))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (Permutation l l1)) (PreH10 : (same_outside_range l l1 low high)) (PreH11 : ((Znth high l1 (0 : Int)) = pivot)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH13 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -238,7 +283,7 @@ forall (PreH1 : (j >= high)) (PreH2 : (pivot = (Znth high l (0 : Int)))) (PreH3 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def partition_safety_wit_8 : Prop :=
+noncomputable def partition_safety_wit_11 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= high)) (PreH2 : (pivot = (Znth high l (0 : Int)))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (Permutation l l1)) (PreH10 : (same_outside_range l l1 low high)) (PreH11 : ((Znth high l1 (0 : Int)) = pivot)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH13 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
   (intArray.full arr n ((@replace_Znth Int) (high) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (high) (l1) ((0 : Int)))) (l1)))))
@@ -252,7 +297,7 @@ forall (PreH1 : (j >= high)) (PreH2 : (pivot = (Znth high l (0 : Int)))) (PreH3 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def partition_safety_wit_9 : Prop :=
+noncomputable def partition_safety_wit_12 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= high)) (PreH2 : (pivot = (Znth high l (0 : Int)))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (Permutation l l1)) (PreH10 : (same_outside_range l l1 low high)) (PreH11 : ((Znth high l1 (0 : Int)) = pivot)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH13 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
   (intArray.full arr n ((@replace_Znth Int) (high) (((@Znth Int) ((i + 1)) (l1) ((0 : Int)))) (((@replace_Znth Int) ((i + 1)) (((@Znth Int) (high) (l1) ((0 : Int)))) (l1)))))
@@ -988,6 +1033,9 @@ structure VC_Correct : Type where
   proof_of_partition_safety_wit_7 : partition_safety_wit_7
   proof_of_partition_safety_wit_8 : partition_safety_wit_8
   proof_of_partition_safety_wit_9 : partition_safety_wit_9
+  proof_of_partition_safety_wit_10 : partition_safety_wit_10
+  proof_of_partition_safety_wit_11 : partition_safety_wit_11
+  proof_of_partition_safety_wit_12 : partition_safety_wit_12
   proof_of_partition_partial_solve_wit_1 : partition_partial_solve_wit_1
   proof_of_partition_partial_solve_wit_2 : partition_partial_solve_wit_2
   proof_of_partition_partial_solve_wit_3 : partition_partial_solve_wit_3

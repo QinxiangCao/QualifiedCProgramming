@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib.
 From SimpleC.SL Require Import Mem SeparationLogic.
 From SimpleC.EE.LLM_bench.Algorithms.DFS Require Export concrete_graphs.
@@ -101,7 +100,7 @@ Definition visited
 
 End DFSAdjacencyMatrix2Darray.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 Lemma visited_values_after_visit__dfs_2darray :
   forall g values before u,

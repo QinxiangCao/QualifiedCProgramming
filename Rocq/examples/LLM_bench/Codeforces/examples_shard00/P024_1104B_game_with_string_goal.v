@@ -3,6 +3,33 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P024_1104B_game_with_string_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i8], i32)%ctype :=
+  fun F =>
+ALL (text: (@list Z)),
+HoareFun ([ * i8], i32)%ctype
+  (fun s =>
+  (“ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122))) ”
+  &&  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full ( &( "stack" ) ) 100005 )))
+  (fun s retval =>
+  (“ (Spec text retval ) ”
+  &&  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_full ( &( "stack" ) ) 100005 )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -89,6 +116,20 @@ forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z) 
   **  (CharArray.full ( &( "stack" ) ) top reduced )
   **  ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "moves" ) )) # Int  |-> moves)
+  **  (CharArray.undef_seg ( &( "stack" ) ) top 100005 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_8 :=
+forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z)  (PreH1 : ((Znth (top - 1 ) reduced 0) = (Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : (top <> 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 100000)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH6 : (0 <= i)) (PreH7 : (i <= ((@Zlength Z) (text)))) (PreH8 : (0 <= top)) (PreH9 : (top <= i)) (PreH10 : (top = ((@Zlength Z) (reduced)))) (PreH11 : (0 <= moves)) (PreH12 : (moves <= i)) (PreH13 : (i = (top + (2 * moves ) ))) (PreH14 : (PrefixGameState ((@sublist Z) (0) (i) (text)) reduced moves )) (PreH15 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)),
+  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.full ( &( "stack" ) ) top reduced )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "top" ) )) # Int  |-> (top - 1 ))
   **  ((( &( "moves" ) )) # Int  |-> moves)
   **  (CharArray.undef_seg ( &( "stack" ) ) top 100005 )
@@ -97,7 +138,21 @@ forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z) 
   &&  “ ((INT_MIN) <= (moves + 1 )) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
+forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z)  (PreH1 : ((Znth (top - 1 ) reduced 0) = (Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : (top <> 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 100000)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH6 : (0 <= i)) (PreH7 : (i <= ((@Zlength Z) (text)))) (PreH8 : (0 <= top)) (PreH9 : (top <= i)) (PreH10 : (top = ((@Zlength Z) (reduced)))) (PreH11 : (0 <= moves)) (PreH12 : (moves <= i)) (PreH13 : (i = (top + (2 * moves ) ))) (PreH14 : (PrefixGameState ((@sublist Z) (0) (i) (text)) reduced moves )) (PreH15 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)),
+  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.full ( &( "stack" ) ) top reduced )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "top" ) )) # Int  |-> (top - 1 ))
+  **  ((( &( "moves" ) )) # Int  |-> moves)
+  **  (CharArray.undef_seg ( &( "stack" ) ) top 100005 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
 forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z)  (PreH1 : (top = 0)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 100000)) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH5 : (0 <= i)) (PreH6 : (i <= ((@Zlength Z) (text)))) (PreH7 : (0 <= top)) (PreH8 : (top <= i)) (PreH9 : (top = ((@Zlength Z) (reduced)))) (PreH10 : (0 <= moves)) (PreH11 : (moves <= i)) (PreH12 : (i = (top + (2 * moves ) ))) (PreH13 : (PrefixGameState ((@sublist Z) (0) (i) (text)) reduced moves )) (PreH14 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)),
   (CharArray.full ( &( "stack" ) ) (top + 1 ) ((@app Z) (reduced) (((@cons Z) ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
   **  (CharArray.undef_seg ( &( "stack" ) ) (top + 1 ) 100005 )
@@ -111,7 +166,21 @@ forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z) 
   &&  “ ((INT_MIN) <= (top + 1 )) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_11 :=
+forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z)  (PreH1 : (top = 0)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 100000)) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH5 : (0 <= i)) (PreH6 : (i <= ((@Zlength Z) (text)))) (PreH7 : (0 <= top)) (PreH8 : (top <= i)) (PreH9 : (top = ((@Zlength Z) (reduced)))) (PreH10 : (0 <= moves)) (PreH11 : (moves <= i)) (PreH12 : (i = (top + (2 * moves ) ))) (PreH13 : (PrefixGameState ((@sublist Z) (0) (i) (text)) reduced moves )) (PreH14 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)),
+  (CharArray.full ( &( "stack" ) ) (top + 1 ) ((@app Z) (reduced) (((@cons Z) ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg ( &( "stack" ) ) (top + 1 ) 100005 )
+  **  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "moves" ) )) # Int  |-> moves)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_12 :=
 forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z)  (PreH1 : ((Znth (top - 1 ) reduced 0) <> (Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : (top <> 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 100000)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH6 : (0 <= i)) (PreH7 : (i <= ((@Zlength Z) (text)))) (PreH8 : (0 <= top)) (PreH9 : (top <= i)) (PreH10 : (top = ((@Zlength Z) (reduced)))) (PreH11 : (0 <= moves)) (PreH12 : (moves <= i)) (PreH13 : (i = (top + (2 * moves ) ))) (PreH14 : (PrefixGameState ((@sublist Z) (0) (i) (text)) reduced moves )) (PreH15 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)),
   (CharArray.full ( &( "stack" ) ) (top + 1 ) ((@app Z) (reduced) (((@cons Z) ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
   **  (CharArray.undef_seg ( &( "stack" ) ) (top + 1 ) 100005 )
@@ -125,7 +194,21 @@ forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z) 
   &&  “ ((INT_MIN) <= (top + 1 )) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_13 :=
+forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z)  (PreH1 : ((Znth (top - 1 ) reduced 0) <> (Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : (top <> 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 100000)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH6 : (0 <= i)) (PreH7 : (i <= ((@Zlength Z) (text)))) (PreH8 : (0 <= top)) (PreH9 : (top <= i)) (PreH10 : (top = ((@Zlength Z) (reduced)))) (PreH11 : (0 <= moves)) (PreH12 : (moves <= i)) (PreH13 : (i = (top + (2 * moves ) ))) (PreH14 : (PrefixGameState ((@sublist Z) (0) (i) (text)) reduced moves )) (PreH15 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)),
+  (CharArray.full ( &( "stack" ) ) (top + 1 ) ((@app Z) (reduced) (((@cons Z) ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg ( &( "stack" ) ) (top + 1 ) 100005 )
+  **  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "moves" ) )) # Int  |-> moves)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_14 :=
 forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z)  (PreH1 : ((Znth (top - 1 ) reduced 0) = (Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : (top <> 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 100000)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH6 : (0 <= i)) (PreH7 : (i <= ((@Zlength Z) (text)))) (PreH8 : (0 <= top)) (PreH9 : (top <= i)) (PreH10 : (top = ((@Zlength Z) (reduced)))) (PreH11 : (0 <= moves)) (PreH12 : (moves <= i)) (PreH13 : (i = (top + (2 * moves ) ))) (PreH14 : (PrefixGameState ((@sublist Z) (0) (i) (text)) reduced moves )) (PreH15 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)),
   (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
   **  (CharArray.full ( &( "stack" ) ) top reduced )
@@ -139,7 +222,21 @@ forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_15 :=
+forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z)  (PreH1 : ((Znth (top - 1 ) reduced 0) = (Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : (top <> 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 100000)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH6 : (0 <= i)) (PreH7 : (i <= ((@Zlength Z) (text)))) (PreH8 : (0 <= top)) (PreH9 : (top <= i)) (PreH10 : (top = ((@Zlength Z) (reduced)))) (PreH11 : (0 <= moves)) (PreH12 : (moves <= i)) (PreH13 : (i = (top + (2 * moves ) ))) (PreH14 : (PrefixGameState ((@sublist Z) (0) (i) (text)) reduced moves )) (PreH15 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)),
+  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.full ( &( "stack" ) ) top reduced )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "top" ) )) # Int  |-> (top - 1 ))
+  **  ((( &( "moves" ) )) # Int  |-> (moves + 1 ))
+  **  (CharArray.undef_seg ( &( "stack" ) ) top 100005 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_16 :=
 forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z)  (PreH1 : (top = 0)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 100000)) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH5 : (0 <= i)) (PreH6 : (i <= ((@Zlength Z) (text)))) (PreH7 : (0 <= top)) (PreH8 : (top <= i)) (PreH9 : (top = ((@Zlength Z) (reduced)))) (PreH10 : (0 <= moves)) (PreH11 : (moves <= i)) (PreH12 : (i = (top + (2 * moves ) ))) (PreH13 : (PrefixGameState ((@sublist Z) (0) (i) (text)) reduced moves )) (PreH14 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)),
   (CharArray.full ( &( "stack" ) ) (top + 1 ) ((@app Z) (reduced) (((@cons Z) ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
   **  (CharArray.undef_seg ( &( "stack" ) ) (top + 1 ) 100005 )
@@ -153,7 +250,21 @@ forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_17 :=
+forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z)  (PreH1 : (top = 0)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 100000)) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH5 : (0 <= i)) (PreH6 : (i <= ((@Zlength Z) (text)))) (PreH7 : (0 <= top)) (PreH8 : (top <= i)) (PreH9 : (top = ((@Zlength Z) (reduced)))) (PreH10 : (0 <= moves)) (PreH11 : (moves <= i)) (PreH12 : (i = (top + (2 * moves ) ))) (PreH13 : (PrefixGameState ((@sublist Z) (0) (i) (text)) reduced moves )) (PreH14 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)),
+  (CharArray.full ( &( "stack" ) ) (top + 1 ) ((@app Z) (reduced) (((@cons Z) ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg ( &( "stack" ) ) (top + 1 ) 100005 )
+  **  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "top" ) )) # Int  |-> (top + 1 ))
+  **  ((( &( "moves" ) )) # Int  |-> moves)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_18 :=
 forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z)  (PreH1 : ((Znth (top - 1 ) reduced 0) <> (Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : (top <> 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 100000)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH6 : (0 <= i)) (PreH7 : (i <= ((@Zlength Z) (text)))) (PreH8 : (0 <= top)) (PreH9 : (top <= i)) (PreH10 : (top = ((@Zlength Z) (reduced)))) (PreH11 : (0 <= moves)) (PreH12 : (moves <= i)) (PreH13 : (i = (top + (2 * moves ) ))) (PreH14 : (PrefixGameState ((@sublist Z) (0) (i) (text)) reduced moves )) (PreH15 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)),
   (CharArray.full ( &( "stack" ) ) (top + 1 ) ((@app Z) (reduced) (((@cons Z) ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
   **  (CharArray.undef_seg ( &( "stack" ) ) (top + 1 ) 100005 )
@@ -167,7 +278,21 @@ forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_19 :=
+forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z)  (PreH1 : ((Znth (top - 1 ) reduced 0) <> (Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : (top <> 0)) (PreH3 : (1 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 100000)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH6 : (0 <= i)) (PreH7 : (i <= ((@Zlength Z) (text)))) (PreH8 : (0 <= top)) (PreH9 : (top <= i)) (PreH10 : (top = ((@Zlength Z) (reduced)))) (PreH11 : (0 <= moves)) (PreH12 : (moves <= i)) (PreH13 : (i = (top + (2 * moves ) ))) (PreH14 : (PrefixGameState ((@sublist Z) (0) (i) (text)) reduced moves )) (PreH15 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)),
+  (CharArray.full ( &( "stack" ) ) (top + 1 ) ((@app Z) (reduced) (((@cons Z) ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0)) ((@nil Z))))) )
+  **  (CharArray.undef_seg ( &( "stack" ) ) (top + 1 ) 100005 )
+  **  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "top" ) )) # Int  |-> (top + 1 ))
+  **  ((( &( "moves" ) )) # Int  |-> moves)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_20 :=
 forall (text: (@list Z)) (s: Z) (reduced: (@list Z)) (i: Z) (top: Z) (moves: Z)  (PreH1 : (1 <= ((@Zlength Z) (text)))) (PreH2 : (((@Zlength Z) (text)) <= 100000)) (PreH3 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> ((97 <= (Znth j text 0)) /\ ((Znth j text 0) <= 122)))) (PreH4 : (0 <= i)) (PreH5 : (i <= ((@Zlength Z) (text)))) (PreH6 : (0 <= top)) (PreH7 : (top <= i)) (PreH8 : (top = ((@Zlength Z) (reduced)))) (PreH9 : (0 <= moves)) (PreH10 : (moves <= i)) (PreH11 : (i = (top + (2 * moves ) ))) (PreH12 : (PrefixGameState ((@sublist Z) (0) (i) (text)) reduced moves )) (PreH13 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) = 0)),
   (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -600,6 +725,13 @@ Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
 Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
 Axiom proof_of_solver_safety_wit_12 : solver_safety_wit_12.
 Axiom proof_of_solver_safety_wit_13 : solver_safety_wit_13.
+Axiom proof_of_solver_safety_wit_14 : solver_safety_wit_14.
+Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
+Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
+Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
+Axiom proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Axiom proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -30,8 +29,7 @@ Definition VerdictCode (answer : bool) (code : Z) : Prop :=
   (answer = true /\ code = 1) \/
   (answer = false /\ code = 0).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Lia Ring.
 Lemma transition_pair_balance__endpoint_verdicts :
   forall x y,
     (x = 83 \/ x = 70) ->

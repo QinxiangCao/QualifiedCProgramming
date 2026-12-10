@@ -9,7 +9,7 @@
     As before, the notation is pure surface syntax: each example is proved
     *definitionally equal* (by [reflexivity]) to the underlying combinator term. *)
 
-Require Import Coq.ZArith.ZArith.
+From Stdlib Require Import ZArith.
 Require Import SetsClass.SetsClass.
 From MonadLib.MonadErr Require Import MonadErrBasic MonadErrLoop.
 Import Monad MonadNotation MonadErrProgNotations SetsNotation.

@@ -3,6 +3,70 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i64; i32;  * i32;  * i64], void)%ctype :=
+  fun F =>
+ALL (pile_sizes: (@list Z)),
+ALL (worm_queries: (@list Z)),
+HoareFun ([ * i32; i32;  * i64; i32;  * i32;  * i64], void)%ctype
+  (fun '((_ as piles), ((_ as n), ((_ as queries), ((_ as m), ((_ as out), (_ as pre)))))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i pile_sizes 0)) /\ ((Znth i pile_sizes 0) <= 1000))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < m)) -> (1 <= (Znth i worm_queries 0))) ”
+  &&  “ (Pre pile_sizes worm_queries ) ”
+  &&  “ (n = ((@Zlength Z) (pile_sizes))) ”
+  &&  “ (m = ((@Zlength Z) (worm_queries))) ”
+  &&  (IntArray.full piles n pile_sizes )
+  **  (Int64Array.full queries m worm_queries )
+  **  (IntArray.full_shape out m )
+  **  (Int64Array.full_shape pre (n + 1 ) )))
+  (fun '((_ as piles), ((_ as n), ((_ as queries), ((_ as m), ((_ as out), (_ as pre)))))) (_ : unit) =>
+  (EX (result: (@list Z)) ,
+  “ (Spec pile_sizes worm_queries result ) ”
+  &&  (IntArray.full piles n pile_sizes )
+  **  (Int64Array.full queries m worm_queries )
+  **  (IntArray.full out m result )
+  **  (Int64Array.full_shape pre (n + 1 ) )))
+  F.
+End solver.
+Module locate_pile.
+Definition default : naive_C_Rules.Spec ([ * i64; i32; i64], i32)%ctype :=
+  fun F =>
+ALL (pile_sizes: (@list Z)),
+ALL (prefix: (@list Z)),
+HoareFun ([ * i64; i32; i64], i32)%ctype
+  (fun '((_ as pre), ((_ as n), (_ as q))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength Z) (pile_sizes))) ”
+  &&  “ (((@Zlength Z) (prefix)) = (n + 1 )) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k pile_sizes 0)) /\ ((Znth k pile_sizes 0) <= 1000))) ”
+  &&  “ (1 <= q) ”
+  &&  “ (q <= (Znth n prefix 0)) ”
+  &&  “ (PrefixSums pile_sizes prefix ) ”
+  &&  (Int64Array.full pre (n + 1 ) prefix )))
+  (fun '((_ as pre), ((_ as n), (_ as q))) retval =>
+  (“ (PileIndex pile_sizes q retval ) ”
+  &&  (Int64Array.full pre (n + 1 ) prefix )))
+  F.
+End locate_pile.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module locate_pile.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "locate_pile" ) ) Specs.locate_pile.default.
+End locate_pile.
+End FnPtrSpec.
+
 (*----- Function locate_pile -----*)
 
 Definition locate_pile_safety_wit_1 :=
@@ -525,6 +589,25 @@ forall (pile_sizes: (@list Z)) (worm_queries: (@list Z)) (piles: Z) (n: Z) (quer
 .
 
 Definition solver_safety_wit_8 :=
+forall (pile_sizes: (@list Z)) (worm_queries: (@list Z)) (piles: Z) (n: Z) (queries: Z) (m: Z) (out: Z) (pre: Z) (prefix_next: (@list Z)) (i: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k pile_sizes 0)) /\ ((Znth k pile_sizes 0) <= 1000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (1 <= (Znth k worm_queries 0)))) (PreH7 : (Pre pile_sizes worm_queries )) (PreH8 : (n = ((@Zlength Z) (pile_sizes)))) (PreH9 : (m = ((@Zlength Z) (worm_queries)))) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (((@Zlength Z) (prefix_next)) = (i + 2 ))) (PreH13 : (PrefixSumsPrefix pile_sizes prefix_next )),
+  ((( &( "piles" ) )) # Ptr  |-> piles)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full piles n pile_sizes )
+  **  (Int64Array.full queries m worm_queries )
+  **  (IntArray.full_shape out m )
+  **  (Int64Array.seg pre 0 (i + 2 ) prefix_next )
+  **  (Int64Array.seg_shape pre (i + 2 ) (n + 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_9 :=
 forall (pile_sizes: (@list Z)) (worm_queries: (@list Z)) (piles: Z) (n: Z) (queries: Z) (m: Z) (out: Z) (pre: Z) (prefix: (@list Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k pile_sizes 0)) /\ ((Znth k pile_sizes 0) <= 1000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (1 <= (Znth k worm_queries 0)))) (PreH7 : (Pre pile_sizes worm_queries )) (PreH8 : (n = ((@Zlength Z) (pile_sizes)))) (PreH9 : (m = ((@Zlength Z) (worm_queries)))) (PreH10 : (PrefixSums pile_sizes prefix )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "piles" ) )) # Ptr  |-> piles)
@@ -542,7 +625,7 @@ forall (pile_sizes: (@list Z)) (worm_queries: (@list Z)) (piles: Z) (n: Z) (quer
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_10 :=
 forall (pile_sizes: (@list Z)) (worm_queries: (@list Z)) (piles: Z) (n: Z) (queries: Z) (m: Z) (out: Z) (pre: Z) (prefix: (@list Z)) (result_next: (@list Z)) (i: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k pile_sizes 0)) /\ ((Znth k pile_sizes 0) <= 1000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (1 <= (Znth k worm_queries 0)))) (PreH7 : (Pre pile_sizes worm_queries )) (PreH8 : (n = ((@Zlength Z) (pile_sizes)))) (PreH9 : (m = ((@Zlength Z) (worm_queries)))) (PreH10 : (PrefixSums pile_sizes prefix )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (((@Zlength Z) (result_next)) = (i + 1 ))) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < (i + 1 ))) -> (PileIndex pile_sizes (Znth j worm_queries 0) (Znth j result_next 0) ))),
   ((( &( "piles" ) )) # Ptr  |-> piles)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -559,6 +642,25 @@ forall (pile_sizes: (@list Z)) (worm_queries: (@list Z)) (piles: Z) (n: Z) (quer
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_11 :=
+forall (pile_sizes: (@list Z)) (worm_queries: (@list Z)) (piles: Z) (n: Z) (queries: Z) (m: Z) (out: Z) (pre: Z) (prefix: (@list Z)) (result_next: (@list Z)) (i: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k pile_sizes 0)) /\ ((Znth k pile_sizes 0) <= 1000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (1 <= (Znth k worm_queries 0)))) (PreH7 : (Pre pile_sizes worm_queries )) (PreH8 : (n = ((@Zlength Z) (pile_sizes)))) (PreH9 : (m = ((@Zlength Z) (worm_queries)))) (PreH10 : (PrefixSums pile_sizes prefix )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (((@Zlength Z) (result_next)) = (i + 1 ))) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < (i + 1 ))) -> (PileIndex pile_sizes (Znth j worm_queries 0) (Znth j result_next 0) ))),
+  ((( &( "piles" ) )) # Ptr  |-> piles)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "queries" ) )) # Ptr  |-> queries)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full piles n pile_sizes )
+  **  (Int64Array.full queries m worm_queries )
+  **  (IntArray.seg out 0 (i + 1 ) result_next )
+  **  (IntArray.seg_shape out (i + 1 ) m )
+  **  (Int64Array.full pre (n + 1 ) prefix )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -1402,6 +1504,8 @@ Axiom proof_of_solver_safety_wit_6 : solver_safety_wit_6.
 Axiom proof_of_solver_safety_wit_7 : solver_safety_wit_7.
 Axiom proof_of_solver_safety_wit_8 : solver_safety_wit_8.
 Axiom proof_of_solver_safety_wit_9 : solver_safety_wit_9.
+Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
+Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

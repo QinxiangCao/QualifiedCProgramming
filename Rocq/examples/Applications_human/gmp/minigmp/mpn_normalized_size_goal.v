@@ -7,6 +7,46 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpn_normalized_size.
+Definition read0 : naive_C_Rules.Spec ([ * u32; i32], i32)%ctype :=
+  fun F =>
+ALL (val: Z),
+HoareFun ([ * u32; i32], i32)%ctype
+  (fun '((_ as xp), (_ as n)) =>
+  (“ (n > 0) ”
+  &&  (mpd_store_Z UINT_MOD xp val n )))
+  (fun '((_ as xp), (_ as n)) retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval <= n) ”
+  &&  (mpd_store_Z_compact_read0 xp val retval )
+  **  (UIntArray.undef_seg xp (Zmax (retval) (1)) n )))
+  F.
+Definition plain : naive_C_Rules.Spec ([ * u32; i32], i32)%ctype :=
+  fun F =>
+ALL (val: Z),
+HoareFun ([ * u32; i32], i32)%ctype
+  (fun '((_ as xp), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  (mpd_store_Z UINT_MOD xp val n )))
+  (fun '((_ as xp), (_ as n)) retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval <= n) ”
+  &&  (mpd_store_Z_compact UINT_MOD xp val retval )
+  **  (UIntArray.undef_seg xp retval n )))
+  F.
+End mpn_normalized_size.
+End Specs.
+
+Module FnPtrSpec.
+Module mpn_normalized_size.
+Definition read0 : Assertion :=
+  func_ptr_spec ( &( "mpn_normalized_size" ) ) Specs.mpn_normalized_size.read0.
+Definition plain : Assertion :=
+  func_ptr_spec ( &( "mpn_normalized_size" ) ) Specs.mpn_normalized_size.plain.
+End mpn_normalized_size.
+End FnPtrSpec.
+
 (*----- Function mpn_normalized_size -----*)
 
 Definition mpn_normalized_size_safety_wit_1_read0 :=
@@ -103,7 +143,17 @@ forall (val: Z) (xp: Z) (n: Z) (l: (@list Z)) (n_2: Z)  (PreH1 : ((Znth (n_2 - 1
   &&  “ ((INT_MIN) <= (n_2 - 1 )) ”
 .
 
-Definition mpn_normalized_size_safety_wit_10_plain :=
+Definition mpn_normalized_size_safety_wit_10_read0 :=
+forall (val: Z) (xp: Z) (n: Z) (l: (@list Z)) (n_2: Z)  (PreH1 : ((Znth (n_2 - 1 ) l 0) = 0)) (PreH2 : (n_2 > 0)) (PreH3 : (n > 0)) (PreH4 : (n_2 >= 0)) (PreH5 : (n_2 <= n)) (PreH6 : (normalized_size_read0_guard n_2 l )) (PreH7 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (n_2) (l)))) = val)) (PreH8 : (list_within_bound UINT_MOD l )) (PreH9 : (((@Zlength Z) (l)) = n)) (PreH10 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH11 : (list_within_bound UINT_MOD l )) (PreH12 : (((@Zlength Z) (l)) = n)) (PreH13 : (n <= INT_MAX)) (PreH14 : (n > 0)),
+  (UIntArray.full xp n l )
+  **  ((( &( "xp" ) )) # Ptr  |-> xp)
+  **  ((( &( "n" ) )) # Int  |-> n_2)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_normalized_size_safety_wit_11_plain :=
 forall (val: Z) (xp: Z) (n: Z) (lp: (@list Z)) (n_2: Z)  (PreH1 : ((Znth (n_2 - 1 ) ((@sublist Z) (0) (n_2) (lp)) 0) = 0)) (PreH2 : (n_2 > 0)) (PreH3 : (n_2 >= 0)) (PreH4 : (n_2 <= n)) (PreH5 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (n_2) (lp)))) = val)) (PreH6 : (n <= INT_MAX)) (PreH7 : ((list_to_Z (UINT_MOD) (lp)) = val)) (PreH8 : (list_within_bound UINT_MOD lp )) (PreH9 : (((@Zlength Z) (lp)) = n)) (PreH10 : (0 <= n)),
   (UIntArray.full xp n_2 ((@sublist Z) (0) (n_2) (lp)) )
   **  ((( &( "n" ) )) # Int  |-> n_2)
@@ -112,6 +162,17 @@ forall (val: Z) (xp: Z) (n: Z) (lp: (@list Z)) (n_2: Z)  (PreH1 : ((Znth (n_2 - 
 |--
   “ ((n_2 - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (n_2 - 1 )) ”
+.
+
+Definition mpn_normalized_size_safety_wit_12_plain :=
+forall (val: Z) (xp: Z) (n: Z) (lp: (@list Z)) (n_2: Z)  (PreH1 : ((Znth (n_2 - 1 ) ((@sublist Z) (0) (n_2) (lp)) 0) = 0)) (PreH2 : (n_2 > 0)) (PreH3 : (n_2 >= 0)) (PreH4 : (n_2 <= n)) (PreH5 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (n_2) (lp)))) = val)) (PreH6 : (n <= INT_MAX)) (PreH7 : ((list_to_Z (UINT_MOD) (lp)) = val)) (PreH8 : (list_within_bound UINT_MOD lp )) (PreH9 : (((@Zlength Z) (lp)) = n)) (PreH10 : (0 <= n)),
+  (UIntArray.full xp n_2 ((@sublist Z) (0) (n_2) (lp)) )
+  **  ((( &( "n" ) )) # Int  |-> n_2)
+  **  (UIntArray.undef_seg xp n_2 n )
+  **  ((( &( "xp" ) )) # Ptr  |-> xp)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_normalized_size_entail_wit_1_plain :=
@@ -545,7 +606,9 @@ Axiom proof_of_mpn_normalized_size_safety_wit_6_read0 : mpn_normalized_size_safe
 Axiom proof_of_mpn_normalized_size_safety_wit_7_plain : mpn_normalized_size_safety_wit_7_plain.
 Axiom proof_of_mpn_normalized_size_safety_wit_8_read0 : mpn_normalized_size_safety_wit_8_read0.
 Axiom proof_of_mpn_normalized_size_safety_wit_9_read0 : mpn_normalized_size_safety_wit_9_read0.
-Axiom proof_of_mpn_normalized_size_safety_wit_10_plain : mpn_normalized_size_safety_wit_10_plain.
+Axiom proof_of_mpn_normalized_size_safety_wit_10_read0 : mpn_normalized_size_safety_wit_10_read0.
+Axiom proof_of_mpn_normalized_size_safety_wit_11_plain : mpn_normalized_size_safety_wit_11_plain.
+Axiom proof_of_mpn_normalized_size_safety_wit_12_plain : mpn_normalized_size_safety_wit_12_plain.
 Axiom proof_of_mpn_normalized_size_entail_wit_1_plain : mpn_normalized_size_entail_wit_1_plain.
 Axiom proof_of_mpn_normalized_size_entail_wit_2_read0 : mpn_normalized_size_entail_wit_2_read0.
 Axiom proof_of_mpn_normalized_size_entail_wit_3_read0 : mpn_normalized_size_entail_wit_3_read0.

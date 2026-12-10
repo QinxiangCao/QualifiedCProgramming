@@ -1,7 +1,4 @@
-Require Export Coq.ZArith.ZArith.
-Require Export Coq.Lists.List.
-Require Export Coq.Reals.Reals.
-Require Export Coq.Logic.ClassicalEpsilon.
+From Stdlib Require Export ZArith List Reals ClassicalEpsilon.
 Require Export SetsClass.SetsClass.
 Require Export ListLib.Base.Inductive.
 Require Export ListLib.Base.Positional.

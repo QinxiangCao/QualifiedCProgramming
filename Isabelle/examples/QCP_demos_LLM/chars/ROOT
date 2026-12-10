@@ -1,0 +1,3 @@
+session QCP_chars = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  theories chars_goal chars_proof_auto chars_proof_manual chars_goal_check

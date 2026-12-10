@@ -43,6 +43,12 @@ theorem proof_of_paint_house_ii_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.
 theorem proof_of_paint_house_ii_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_goal.paint_house_ii_safety_wit_13 := by
   sorry
 
+theorem proof_of_paint_house_ii_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_goal.paint_house_ii_safety_wit_14 := by
+  sorry
+
+theorem proof_of_paint_house_ii_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_goal.paint_house_ii_safety_wit_15 := by
+  sorry
+
 theorem proof_of_paint_house_ii_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_goal.paint_house_ii_partial_solve_wit_1 := by
   sorry
 

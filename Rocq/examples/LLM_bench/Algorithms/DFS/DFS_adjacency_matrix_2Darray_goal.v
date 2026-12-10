@@ -10,6 +10,90 @@ From SimpleC.Verification Require Import safeexec_strategy_proof.
 From SimpleC.Verification Require Import int_ptr_array2_strategy_goal.
 From SimpleC.Verification Require Import int_ptr_array2_strategy_proof.
 
+Module Specs.
+Module dfs_adjacency_matrix_2Darray.
+Definition low_level_spec : naive_C_Rules.Spec ([ *  * i32; i32;  * i32; i32], void)%ctype :=
+  fun F =>
+ALL (g: G),
+ALL (rows: (@list (@list Z))),
+ALL (visited_set: (Z -> Prop)),
+ALL (X: (unit -> ((Z -> Prop) -> Prop))),
+HoareFun ([ *  * i32; i32;  * i32; i32], void)%ctype
+  (fun '((_ as matrix), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) =>
+  (“ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ”
+  &&  “ (0 < vertex_count_2) ”
+  &&  “ (vertex_count_2 < INT_MAX) ”
+  &&  “ (ZSimpleGraph.vertex_valid g vertex ) ”
+  &&  “ ((@safeExec (Z -> Prop) unit) ((@eq (Z -> Prop)) (visited_set)) (DFSAdjacencyMatrix2Darray.dfs_program (g) (vertex)) X ) ”
+  &&  (DFSAdjacencyMatrix2Darray.store_graph matrix g rows )
+  **  (DFSAdjacencyMatrix2Darray.visited visited_2 g visited_set )))
+  (fun '((_ as matrix), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) (_ : unit) =>
+  (EX (low_visited_set: (Z -> Prop)) ,
+  “ (DFSAdjacencyMatrix2Darray.visited_extension visited_set low_visited_set ) ”
+  &&  “ (low_visited_set vertex ) ”
+  &&  “ ((@safeExec (Z -> Prop) unit) ((@eq (Z -> Prop)) (low_visited_set)) ((@Monad.ret ( StateRelMonad.M  (Z -> Prop)) _ unit) (tt)) X ) ”
+  &&  (DFSAdjacencyMatrix2Darray.store_graph matrix g rows )
+  **  (DFSAdjacencyMatrix2Darray.visited visited_2 g low_visited_set )))
+  F.
+Definition bind_spec : naive_C_Rules.Spec ([ *  * i32; i32;  * i32; i32], void)%ctype :=
+  fun F =>
+ALL B : Type,
+ALL (g: G),
+ALL (rows: (@list (@list Z))),
+ALL (visited_set: (Z -> Prop)),
+ALL (c: (unit -> (@ StateRelMonad.M  (Z -> Prop) B))),
+ALL (X: (B -> ((Z -> Prop) -> Prop))),
+HoareFun ([ *  * i32; i32;  * i32; i32], void)%ctype
+  (fun '((_ as matrix), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) =>
+  (“ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ”
+  &&  “ (0 < vertex_count_2) ”
+  &&  “ (vertex_count_2 < INT_MAX) ”
+  &&  “ (ZSimpleGraph.vertex_valid g vertex ) ”
+  &&  “ ((@safeExec (Z -> Prop) B) ((@eq (Z -> Prop)) (visited_set)) ((@Monad.bind ( StateRelMonad.M  (Z -> Prop)) _ unit B) ((DFSAdjacencyMatrix2Darray.dfs_program (g) (vertex))) (c)) X ) ”
+  &&  (DFSAdjacencyMatrix2Darray.store_graph matrix g rows )
+  **  (DFSAdjacencyMatrix2Darray.visited visited_2 g visited_set )))
+  (fun '((_ as matrix), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) (_ : unit) =>
+  (EX (bind_visited_set: (Z -> Prop)) ,
+  “ (DFSAdjacencyMatrix2Darray.visited_extension visited_set bind_visited_set ) ”
+  &&  “ (bind_visited_set vertex ) ”
+  &&  “ ((@safeExec (Z -> Prop) B) ((@eq (Z -> Prop)) (bind_visited_set)) ((@applyf unit (@ StateRelMonad.M  (Z -> Prop) B)) (c) (tt)) X ) ”
+  &&  (DFSAdjacencyMatrix2Darray.store_graph matrix g rows )
+  **  (DFSAdjacencyMatrix2Darray.visited visited_2 g bind_visited_set )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([ *  * i32; i32;  * i32; i32], void)%ctype :=
+  fun F =>
+ALL (g: G),
+ALL (initial_visited_set: (Z -> Prop)),
+HoareFun ([ *  * i32; i32;  * i32; i32], void)%ctype
+  (fun '((_ as matrix), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) =>
+  (“ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ”
+  &&  “ (0 < vertex_count_2) ”
+  &&  “ (vertex_count_2 < INT_MAX) ”
+  &&  “ (ZSimpleGraph.vertex_valid g vertex ) ”
+  &&  “ (DFSAdjacencyMatrix2Darray.empty_visited initial_visited_set ) ”
+  &&  (DFSAdjacencyMatrix2Darray.graph matrix g )
+  **  (DFSAdjacencyMatrix2Darray.visited visited_2 g initial_visited_set )))
+  (fun '((_ as matrix), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) (_ : unit) =>
+  (EX (high_visited_set: (Z -> Prop)) ,
+  “ forall (v : Z), ((high_visited_set v ) -> (DFSAdjacencyMatrix2Darray.graph_reachable g vertex v )) ”
+  &&  “ forall (v : Z), ((DFSAdjacencyMatrix2Darray.graph_reachable g vertex v ) -> (high_visited_set v )) ”
+  &&  (DFSAdjacencyMatrix2Darray.graph matrix g )
+  **  (DFSAdjacencyMatrix2Darray.visited visited_2 g high_visited_set )))
+  F.
+End dfs_adjacency_matrix_2Darray.
+End Specs.
+
+Module FnPtrSpec.
+Module dfs_adjacency_matrix_2Darray.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "dfs_adjacency_matrix_2Darray" ) ) Specs.dfs_adjacency_matrix_2Darray.low_level_spec.
+Definition bind_spec : Assertion :=
+  func_ptr_spec ( &( "dfs_adjacency_matrix_2Darray" ) ) Specs.dfs_adjacency_matrix_2Darray.bind_spec.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "dfs_adjacency_matrix_2Darray" ) ) Specs.dfs_adjacency_matrix_2Darray.high_level_spec.
+End dfs_adjacency_matrix_2Darray.
+End FnPtrSpec.
+
 (*----- Function dfs_adjacency_matrix_2Darray -----*)
 
 Definition dfs_adjacency_matrix_2Darray_safety_wit_1 :=
@@ -81,6 +165,20 @@ forall (g: G) (rows: (@list (@list Z))) (visited_set: (Z -> Prop)) (X: (unit -> 
 |--
   “ ((neighbor + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (neighbor + 1 )) ”
+.
+
+Definition dfs_adjacency_matrix_2Darray_safety_wit_6 :=
+forall (g: G) (rows: (@list (@list Z))) (visited_set: (Z -> Prop)) (X: (unit -> ((Z -> Prop) -> Prop))) (matrix: Z) (vertex_count_2: Z) (visited_2: Z) (vertex: Z) (visited_set2: (Z -> Prop)) (values2: (@list Z)) (neighbor: Z) (edge_exists: Z)  (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : (0 < vertex_count_2)) (PreH3 : (vertex_count_2 < INT_MAX)) (PreH4 : (0 <= vertex)) (PreH5 : (vertex < vertex_count_2)) (PreH6 : (0 <= neighbor)) (PreH7 : (neighbor < vertex_count_2)) (PreH8 : (edge_exists = ((@Znth Z) (neighbor) (((@Znth (@list Z)) (vertex) (rows) ((@nil Z)))) (0)))) (PreH9 : (ZSimpleGraph.vertex_valid g vertex )) (PreH10 : (DFSAdjacencyMatrix2Darray.processed_neighbors g vertex (neighbor + 1 ) visited_set2 )) (PreH11 : (DFSAdjacencyMatrix2Darray.visited_extension visited_set visited_set2 )) (PreH12 : ((@safeExec (Z -> Prop) unit) ((@eq (Z -> Prop)) (visited_set2)) (DFSAdjacencyMatrix2Darray.dfs_loop (g) (vertex)) X )) (PreH13 : (DFSAdjacencyMatrix2Darray.adjacency_matrix_model g rows )) (PreH14 : (((@Zlength Z) (((@Znth (@list Z)) (vertex) (rows) ((@nil Z))))) = vertex_count_2)) (PreH15 : (ZSimpleGraph.visited_values g values2 visited_set2 )),
+  ((( &( "matrix" ) )) # Ptr  |-> matrix)
+  **  ((( &( "visited" ) )) # Ptr  |-> visited_2)
+  **  ((( &( "vertex_count" ) )) # Int  |-> vertex_count_2)
+  **  ((( &( "vertex" ) )) # Int  |-> vertex)
+  **  ((( &( "neighbor" ) )) # Int  |-> neighbor)
+  **  (IntPtrArray2.full matrix vertex_count_2 rows )
+  **  (IntArray.full visited_2 vertex_count_2 values2 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition dfs_adjacency_matrix_2Darray_entail_wit_1 :=
@@ -613,14 +711,14 @@ forall (g: G) (rows: (@list (@list Z))) (visited_set: (Z -> Prop)) (X: (unit -> 
 (* Shallow FunAssertion specs for dfs_adjacency_matrix_2Darray. *)
 Definition dfs_adjacency_matrix_2Darray_sig : FuncSig := ([ *  * i32; i32;  * i32; i32], void)%ctype.
 
-Definition dfs_adjacency_matrix_2Darray_low_level_spec : Spec dfs_adjacency_matrix_2Darray_sig :=
+Definition dfs_adjacency_matrix_2Darray_low_level_spec : naive_C_Rules.Spec dfs_adjacency_matrix_2Darray_sig :=
   fun F =>
 ALL (g: G),
 ALL (rows: (@list (@list Z))),
 ALL (visited_set: (Z -> Prop)),
 ALL (X: (unit -> ((Z -> Prop) -> Prop))),
 HoareFun ([ *  * i32; i32;  * i32; i32], void)%ctype
-  (fun '(matrix, (vertex_count_2, (visited_2, vertex))) =>
+  (fun '((_ as matrix), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) =>
   (“ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ”
   &&  “ (0 < vertex_count_2) ”
   &&  “ (vertex_count_2 < INT_MAX) ”
@@ -628,7 +726,7 @@ HoareFun ([ *  * i32; i32;  * i32; i32], void)%ctype
   &&  “ ((@safeExec (Z -> Prop) unit) ((@eq (Z -> Prop)) (visited_set)) (DFSAdjacencyMatrix2Darray.dfs_program (g) (vertex)) X ) ”
   &&  (DFSAdjacencyMatrix2Darray.store_graph matrix g rows )
   **  (DFSAdjacencyMatrix2Darray.visited visited_2 g visited_set )))
-  (fun '(matrix, (vertex_count_2, (visited_2, vertex))) (_ : unit) =>
+  (fun '((_ as matrix), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) (_ : unit) =>
   (EX (low_visited_set: (Z -> Prop)) ,
   “ (DFSAdjacencyMatrix2Darray.visited_extension visited_set low_visited_set ) ”
   &&  “ (low_visited_set vertex ) ”
@@ -637,7 +735,7 @@ HoareFun ([ *  * i32; i32;  * i32; i32], void)%ctype
   **  (DFSAdjacencyMatrix2Darray.visited visited_2 g low_visited_set )))
   F.
 
-Definition dfs_adjacency_matrix_2Darray_bind_spec : Spec dfs_adjacency_matrix_2Darray_sig :=
+Definition dfs_adjacency_matrix_2Darray_bind_spec : naive_C_Rules.Spec dfs_adjacency_matrix_2Darray_sig :=
   fun F =>
 ALL B : Type,
 ALL (g: G),
@@ -646,7 +744,7 @@ ALL (visited_set: (Z -> Prop)),
 ALL (c: (unit -> (@ StateRelMonad.M  (Z -> Prop) B))),
 ALL (X: (B -> ((Z -> Prop) -> Prop))),
 HoareFun ([ *  * i32; i32;  * i32; i32], void)%ctype
-  (fun '(matrix, (vertex_count_2, (visited_2, vertex))) =>
+  (fun '((_ as matrix), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) =>
   (“ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ”
   &&  “ (0 < vertex_count_2) ”
   &&  “ (vertex_count_2 < INT_MAX) ”
@@ -654,7 +752,7 @@ HoareFun ([ *  * i32; i32;  * i32; i32], void)%ctype
   &&  “ ((@safeExec (Z -> Prop) B) ((@eq (Z -> Prop)) (visited_set)) ((@Monad.bind ( StateRelMonad.M  (Z -> Prop)) _ unit B) ((DFSAdjacencyMatrix2Darray.dfs_program (g) (vertex))) (c)) X ) ”
   &&  (DFSAdjacencyMatrix2Darray.store_graph matrix g rows )
   **  (DFSAdjacencyMatrix2Darray.visited visited_2 g visited_set )))
-  (fun '(matrix, (vertex_count_2, (visited_2, vertex))) (_ : unit) =>
+  (fun '((_ as matrix), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) (_ : unit) =>
   (EX (bind_visited_set: (Z -> Prop)) ,
   “ (DFSAdjacencyMatrix2Darray.visited_extension visited_set bind_visited_set ) ”
   &&  “ (bind_visited_set vertex ) ”
@@ -663,12 +761,12 @@ HoareFun ([ *  * i32; i32;  * i32; i32], void)%ctype
   **  (DFSAdjacencyMatrix2Darray.visited visited_2 g bind_visited_set )))
   F.
 
-Definition dfs_adjacency_matrix_2Darray_high_level_spec : Spec dfs_adjacency_matrix_2Darray_sig :=
+Definition dfs_adjacency_matrix_2Darray_high_level_spec : naive_C_Rules.Spec dfs_adjacency_matrix_2Darray_sig :=
   fun F =>
 ALL (g: G),
 ALL (initial_visited_set: (Z -> Prop)),
 HoareFun ([ *  * i32; i32;  * i32; i32], void)%ctype
-  (fun '(matrix, (vertex_count_2, (visited_2, vertex))) =>
+  (fun '((_ as matrix), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) =>
   (“ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ”
   &&  “ (0 < vertex_count_2) ”
   &&  “ (vertex_count_2 < INT_MAX) ”
@@ -676,7 +774,7 @@ HoareFun ([ *  * i32; i32;  * i32; i32], void)%ctype
   &&  “ (DFSAdjacencyMatrix2Darray.empty_visited initial_visited_set ) ”
   &&  (DFSAdjacencyMatrix2Darray.graph matrix g )
   **  (DFSAdjacencyMatrix2Darray.visited visited_2 g initial_visited_set )))
-  (fun '(matrix, (vertex_count_2, (visited_2, vertex))) (_ : unit) =>
+  (fun '((_ as matrix), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) (_ : unit) =>
   (EX (high_visited_set: (Z -> Prop)) ,
   “ forall (v : Z), ((high_visited_set v ) -> (DFSAdjacencyMatrix2Darray.graph_reachable g vertex v )) ”
   &&  “ forall (v : Z), ((DFSAdjacencyMatrix2Darray.graph_reachable g vertex v ) -> (high_visited_set v )) ”
@@ -761,6 +859,7 @@ Axiom proof_of_dfs_adjacency_matrix_2Darray_safety_wit_2 : dfs_adjacency_matrix_
 Axiom proof_of_dfs_adjacency_matrix_2Darray_safety_wit_3 : dfs_adjacency_matrix_2Darray_safety_wit_3.
 Axiom proof_of_dfs_adjacency_matrix_2Darray_safety_wit_4 : dfs_adjacency_matrix_2Darray_safety_wit_4.
 Axiom proof_of_dfs_adjacency_matrix_2Darray_safety_wit_5 : dfs_adjacency_matrix_2Darray_safety_wit_5.
+Axiom proof_of_dfs_adjacency_matrix_2Darray_safety_wit_6 : dfs_adjacency_matrix_2Darray_safety_wit_6.
 Axiom proof_of_dfs_adjacency_matrix_2Darray_entail_wit_1 : dfs_adjacency_matrix_2Darray_entail_wit_1.
 Axiom proof_of_dfs_adjacency_matrix_2Darray_entail_wit_2 : dfs_adjacency_matrix_2Darray_entail_wit_2.
 Axiom proof_of_dfs_adjacency_matrix_2Darray_entail_wit_3 : dfs_adjacency_matrix_2Darray_entail_wit_3.

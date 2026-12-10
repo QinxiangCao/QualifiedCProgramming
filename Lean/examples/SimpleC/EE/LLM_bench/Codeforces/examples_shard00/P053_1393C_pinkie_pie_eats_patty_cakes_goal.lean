@@ -155,6 +155,21 @@ forall (PreH1 : (i < n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (mx = (0 : Int))
 noncomputable def solver_safety_wit_6 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (mx : Int) (c : Int) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (mx = (0 : Int))) (PreH4 : (c = (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (2 <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH9 : (Pre values)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (CountPrefix values i counts)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= i)))) ,
+  (intArray.full cnt (n + 1) counts)
+  ** (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "cnt" ) )) # Ptr |-> (cnt))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_7 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (mx : Int) (c : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (mx = (0 : Int))) (PreH4 : (c = (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (2 <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH9 : (Pre values)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (CountPrefix values i counts)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= i)))) ,
   (intArray.full cnt (n + 1) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) counts (0 : Int)) + 1)) (counts)))
   ** (intArray.full a n values)
   ** ((( &( "a" ) )) # Ptr |-> (a))
@@ -167,7 +182,22 @@ forall (PreH1 : (i < n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (mx = (0 : Int))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (mx : Int) (c : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (mx = (0 : Int))) (PreH4 : (c = (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (2 <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH9 : (Pre values)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (CountPrefix values i counts)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= i)))) ,
+  (intArray.full cnt (n + 1) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) counts (0 : Int)) + 1)) (counts)))
+  ** (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "cnt" ) )) # Ptr |-> (cnt))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (mx : Int) (c : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (mx = (0 : Int))) (PreH4 : (c = (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (2 <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH9 : (Pre values)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (CountPrefix values i counts)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= i)))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -182,7 +212,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (mx = (0 : Int)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : ((Znth i counts (0 : Int)) > mx)) (PreH2 : (i <= n)) (PreH3 : (cnt ≠ (0 : Int))) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (2 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH8 : (Pre values)) (PreH9 : (1 <= i)) (PreH10 : (i <= (n + 1))) (PreH11 : ((0 : Int) <= mx)) (PreH12 : (mx <= n)) (PreH13 : ((0 : Int) <= c)) (PreH14 : (c <= (i - 1))) (PreH15 : (CountPrefix values n counts)) (PreH16 : (MaximumFrequencyPrefix counts i mx c)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
   (intArray.full cnt (n + 1) counts)
@@ -197,7 +227,7 @@ forall (PreH1 : ((Znth i counts (0 : Int)) > mx)) (PreH2 : (i <= n)) (PreH3 : (c
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : ((Znth i counts (0 : Int)) = mx)) (PreH2 : ((Znth i counts (0 : Int)) <= mx)) (PreH3 : (i <= n)) (PreH4 : (cnt ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (2 <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH9 : (Pre values)) (PreH10 : (1 <= i)) (PreH11 : (i <= (n + 1))) (PreH12 : ((0 : Int) <= mx)) (PreH13 : (mx <= n)) (PreH14 : ((0 : Int) <= c)) (PreH15 : (c <= (i - 1))) (PreH16 : (CountPrefix values n counts)) (PreH17 : (MaximumFrequencyPrefix counts i mx c)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
   (intArray.full cnt (n + 1) counts)
@@ -212,7 +242,22 @@ forall (PreH1 : ((Znth i counts (0 : Int)) = mx)) (PreH2 : ((Znth i counts (0 : 
   “ ((c + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c + 1)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
+forall (PreH1 : ((Znth i counts (0 : Int)) = mx)) (PreH2 : ((Znth i counts (0 : Int)) <= mx)) (PreH3 : (i <= n)) (PreH4 : (cnt ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (2 <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH9 : (Pre values)) (PreH10 : (1 <= i)) (PreH11 : (i <= (n + 1))) (PreH12 : ((0 : Int) <= mx)) (PreH13 : (mx <= n)) (PreH14 : ((0 : Int) <= c)) (PreH15 : (c <= (i - 1))) (PreH16 : (CountPrefix values n counts)) (PreH17 : (MaximumFrequencyPrefix counts i mx c)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
+  (intArray.full cnt (n + 1) counts)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "cnt" ) )) # Ptr |-> (cnt))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** (intArray.full a n values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : ((Znth i counts (0 : Int)) > mx)) (PreH2 : (i <= n)) (PreH3 : (cnt ≠ (0 : Int))) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (2 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH8 : (Pre values)) (PreH9 : (1 <= i)) (PreH10 : (i <= (n + 1))) (PreH11 : ((0 : Int) <= mx)) (PreH12 : (mx <= n)) (PreH13 : ((0 : Int) <= c)) (PreH14 : (c <= (i - 1))) (PreH15 : (CountPrefix values n counts)) (PreH16 : (MaximumFrequencyPrefix counts i mx c)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
   (intArray.full cnt (n + 1) counts)
@@ -227,7 +272,22 @@ forall (PreH1 : ((Znth i counts (0 : Int)) > mx)) (PreH2 : (i <= n)) (PreH3 : (c
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
+forall (PreH1 : ((Znth i counts (0 : Int)) > mx)) (PreH2 : (i <= n)) (PreH3 : (cnt ≠ (0 : Int))) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (2 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH8 : (Pre values)) (PreH9 : (1 <= i)) (PreH10 : (i <= (n + 1))) (PreH11 : ((0 : Int) <= mx)) (PreH12 : (mx <= n)) (PreH13 : ((0 : Int) <= c)) (PreH14 : (c <= (i - 1))) (PreH15 : (CountPrefix values n counts)) (PreH16 : (MaximumFrequencyPrefix counts i mx c)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
+  (intArray.full cnt (n + 1) counts)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "cnt" ) )) # Ptr |-> (cnt))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mx" ) )) # Int |-> ((Znth i counts (0 : Int))))
+  ** ((( &( "c" ) )) # Int |-> (1))
+  ** (intArray.full a n values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : ((Znth i counts (0 : Int)) = mx)) (PreH2 : ((Znth i counts (0 : Int)) <= mx)) (PreH3 : (i <= n)) (PreH4 : (cnt ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (2 <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH9 : (Pre values)) (PreH10 : (1 <= i)) (PreH11 : (i <= (n + 1))) (PreH12 : ((0 : Int) <= mx)) (PreH13 : (mx <= n)) (PreH14 : ((0 : Int) <= c)) (PreH15 : (c <= (i - 1))) (PreH16 : (CountPrefix values n counts)) (PreH17 : (MaximumFrequencyPrefix counts i mx c)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
   (intArray.full cnt (n + 1) counts)
@@ -242,7 +302,22 @@ forall (PreH1 : ((Znth i counts (0 : Int)) = mx)) (PreH2 : ((Znth i counts (0 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
+forall (PreH1 : ((Znth i counts (0 : Int)) = mx)) (PreH2 : ((Znth i counts (0 : Int)) <= mx)) (PreH3 : (i <= n)) (PreH4 : (cnt ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (2 <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH9 : (Pre values)) (PreH10 : (1 <= i)) (PreH11 : (i <= (n + 1))) (PreH12 : ((0 : Int) <= mx)) (PreH13 : (mx <= n)) (PreH14 : ((0 : Int) <= c)) (PreH15 : (c <= (i - 1))) (PreH16 : (CountPrefix values n counts)) (PreH17 : (MaximumFrequencyPrefix counts i mx c)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
+  (intArray.full cnt (n + 1) counts)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "cnt" ) )) # Ptr |-> (cnt))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+  ** ((( &( "c" ) )) # Int |-> ((c + 1)))
+  ** (intArray.full a n values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : ((Znth i counts (0 : Int)) ≠ mx)) (PreH2 : ((Znth i counts (0 : Int)) <= mx)) (PreH3 : (i <= n)) (PreH4 : (cnt ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (2 <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH9 : (Pre values)) (PreH10 : (1 <= i)) (PreH11 : (i <= (n + 1))) (PreH12 : ((0 : Int) <= mx)) (PreH13 : (mx <= n)) (PreH14 : ((0 : Int) <= c)) (PreH15 : (c <= (i - 1))) (PreH16 : (CountPrefix values n counts)) (PreH17 : (MaximumFrequencyPrefix counts i mx c)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
   (intArray.full cnt (n + 1) counts)
@@ -257,7 +332,22 @@ forall (PreH1 : ((Znth i counts (0 : Int)) ≠ mx)) (PreH2 : ((Znth i counts (0 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
+forall (PreH1 : ((Znth i counts (0 : Int)) ≠ mx)) (PreH2 : ((Znth i counts (0 : Int)) <= mx)) (PreH3 : (i <= n)) (PreH4 : (cnt ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (2 <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH9 : (Pre values)) (PreH10 : (1 <= i)) (PreH11 : (i <= (n + 1))) (PreH12 : ((0 : Int) <= mx)) (PreH13 : (mx <= n)) (PreH14 : ((0 : Int) <= c)) (PreH15 : (c <= (i - 1))) (PreH16 : (CountPrefix values n counts)) (PreH17 : (MaximumFrequencyPrefix counts i mx c)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
+  (intArray.full cnt (n + 1) counts)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "cnt" ) )) # Ptr |-> (cnt))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mx" ) )) # Int |-> (mx))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** (intArray.full a n values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_19 : Prop :=
   (
 forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (2 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH7 : (Pre values)) (PreH8 : (1 <= i)) (PreH9 : (i <= (n + 1))) (PreH10 : ((0 : Int) <= mx)) (PreH11 : (mx <= n)) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= (i - 1))) (PreH14 : (CountPrefix values n counts)) (PreH15 : (MaximumFrequencyPrefix counts i mx c)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
@@ -289,7 +379,7 @@ forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength 
   “ ((INT_MIN) <= ((Z.quot (n - c) (mx - 1)) - 1)) ”
 )
 
-noncomputable def solver_safety_wit_13_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_19_split_goal_1 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (2 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH7 : (Pre values)) (PreH8 : (1 <= i)) (PreH9 : (i <= (n + 1))) (PreH10 : ((0 : Int) <= mx)) (PreH11 : (mx <= n)) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= (i - 1))) (PreH14 : (CountPrefix values n counts)) (PreH15 : (MaximumFrequencyPrefix counts i mx c)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
   ((( &( "ans" ) )) # Int |->_)
@@ -303,7 +393,7 @@ forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength 
 |--
   “ (((Z.quot (n - c) (mx - 1)) - 1) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_13_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_19_split_goal_2 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (2 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH7 : (Pre values)) (PreH8 : (1 <= i)) (PreH9 : (i <= (n + 1))) (PreH10 : ((0 : Int) <= mx)) (PreH11 : (mx <= n)) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= (i - 1))) (PreH14 : (CountPrefix values n counts)) (PreH15 : (MaximumFrequencyPrefix counts i mx c)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
   ((( &( "ans" ) )) # Int |->_)
@@ -317,7 +407,7 @@ forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength 
 |--
   “ ((INT_MIN) <= ((Z.quot (n - c) (mx - 1)) - 1)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   (
 forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (2 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH7 : (Pre values)) (PreH8 : (1 <= i)) (PreH9 : (i <= (n + 1))) (PreH10 : ((0 : Int) <= mx)) (PreH11 : (mx <= n)) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= (i - 1))) (PreH14 : (CountPrefix values n counts)) (PreH15 : (MaximumFrequencyPrefix counts i mx c)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
@@ -349,7 +439,7 @@ forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength 
   “ ((mx - 1) ≠ (0 : Int)) ”
 )
 
-noncomputable def solver_safety_wit_14_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_20_split_goal_1 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (2 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH7 : (Pre values)) (PreH8 : (1 <= i)) (PreH9 : (i <= (n + 1))) (PreH10 : ((0 : Int) <= mx)) (PreH11 : (mx <= n)) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= (i - 1))) (PreH14 : (CountPrefix values n counts)) (PreH15 : (MaximumFrequencyPrefix counts i mx c)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
   ((( &( "ans" ) )) # Int |->_)
@@ -363,7 +453,7 @@ forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength 
 |--
   “ (((n - c) ≠ (INT_MIN)) ∨ ((mx - 1) ≠ (-1))) ”
 
-noncomputable def solver_safety_wit_14_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_20_split_goal_2 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (2 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH7 : (Pre values)) (PreH8 : (1 <= i)) (PreH9 : (i <= (n + 1))) (PreH10 : ((0 : Int) <= mx)) (PreH11 : (mx <= n)) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= (i - 1))) (PreH14 : (CountPrefix values n counts)) (PreH15 : (MaximumFrequencyPrefix counts i mx c)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
   ((( &( "ans" ) )) # Int |->_)
@@ -377,7 +467,7 @@ forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength 
 |--
   “ ((mx - 1) ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (2 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH7 : (Pre values)) (PreH8 : (1 <= i)) (PreH9 : (i <= (n + 1))) (PreH10 : ((0 : Int) <= mx)) (PreH11 : (mx <= n)) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= (i - 1))) (PreH14 : (CountPrefix values n counts)) (PreH15 : (MaximumFrequencyPrefix counts i mx c)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
   ((( &( "ans" ) )) # Int |->_)
@@ -392,7 +482,7 @@ forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength 
   “ ((mx - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (mx - 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (2 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH7 : (Pre values)) (PreH8 : (1 <= i)) (PreH9 : (i <= (n + 1))) (PreH10 : ((0 : Int) <= mx)) (PreH11 : (mx <= n)) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= (i - 1))) (PreH14 : (CountPrefix values n counts)) (PreH15 : (MaximumFrequencyPrefix counts i mx c)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
   ((( &( "ans" ) )) # Int |->_)
@@ -407,7 +497,7 @@ forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength 
   “ ((n - c) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - c)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (2 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH7 : (Pre values)) (PreH8 : (1 <= i)) (PreH9 : (i <= (n + 1))) (PreH10 : ((0 : Int) <= mx)) (PreH11 : (mx <= n)) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= (i - 1))) (PreH14 : (CountPrefix values n counts)) (PreH15 : (MaximumFrequencyPrefix counts i mx c)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
   ((( &( "ans" ) )) # Int |->_)
@@ -422,7 +512,7 @@ forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (cnt : Int) (i : Int) (mx : Int) (c : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (cnt ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (2 <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= ((@Zlength Int) (values)))))) (PreH7 : (Pre values)) (PreH8 : (1 <= i)) (PreH9 : (i <= (n + 1))) (PreH10 : ((0 : Int) <= mx)) (PreH11 : (mx <= n)) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= (i - 1))) (PreH14 : (CountPrefix values n counts)) (PreH15 : (MaximumFrequencyPrefix counts i mx c)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k counts (0 : Int))) ∧ ((Znth k counts (0 : Int)) <= n)))) ,
   ((( &( "ans" ) )) # Int |->_)
@@ -961,10 +1051,16 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
   proof_of_solver_safety_wit_12 : solver_safety_wit_12
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_safety_wit_17 : solver_safety_wit_17
   proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
+  proof_of_solver_safety_wit_23 : solver_safety_wit_23
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24
   proof_of_solver_return_wit_1 : solver_return_wit_1
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
@@ -974,8 +1070,8 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6
   proof_of_solver_partial_solve_wit_7 : solver_partial_solve_wit_7
   proof_of_solver_partial_solve_wit_8 : solver_partial_solve_wit_8
-  proof_of_solver_safety_wit_13 : solver_safety_wit_13
-  proof_of_solver_safety_wit_14 : solver_safety_wit_14
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

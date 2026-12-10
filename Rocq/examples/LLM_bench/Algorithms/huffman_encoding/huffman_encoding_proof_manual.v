@@ -140,46 +140,46 @@ Ltac huffman_scan_goal :=
 
 
 
-Lemma proof_of_huffman_cost_safety_wit_15_split_goal_1 : huffman_cost_safety_wit_15_split_goal_1.
+Lemma proof_of_huffman_cost_safety_wit_22_split_goal_1 : huffman_cost_safety_wit_22_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   huffman_after_preprocess. specialize (Hlive second ltac:(lia)).
   dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_huffman_cost_safety_wit_15_split_goal_2 : huffman_cost_safety_wit_15_split_goal_2.
+Lemma proof_of_huffman_cost_safety_wit_22_split_goal_2 : huffman_cost_safety_wit_22_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   huffman_after_preprocess. specialize (Hlive second ltac:(lia)).
   dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_huffman_cost_safety_wit_15 : huffman_cost_safety_wit_15.
+Lemma proof_of_huffman_cost_safety_wit_22 : huffman_cost_safety_wit_22.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_huffman_cost_safety_wit_15_split_goal_1.
-  - Goal_apply proof_of_huffman_cost_safety_wit_15_split_goal_2.
+  - Goal_apply proof_of_huffman_cost_safety_wit_22_split_goal_1.
+  - Goal_apply proof_of_huffman_cost_safety_wit_22_split_goal_2.
 Qed.
 
-Lemma proof_of_huffman_cost_safety_wit_16_split_goal_1 : huffman_cost_safety_wit_16_split_goal_1.
+Lemma proof_of_huffman_cost_safety_wit_23_split_goal_1 : huffman_cost_safety_wit_23_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   huffman_after_preprocess. specialize (Hlive second ltac:(lia)).
   dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_huffman_cost_safety_wit_16_split_goal_2 : huffman_cost_safety_wit_16_split_goal_2.
+Lemma proof_of_huffman_cost_safety_wit_23_split_goal_2 : huffman_cost_safety_wit_23_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   huffman_after_preprocess. specialize (Hlive second ltac:(lia)).
   dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_huffman_cost_safety_wit_16 : huffman_cost_safety_wit_16.
+Lemma proof_of_huffman_cost_safety_wit_23 : huffman_cost_safety_wit_23.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_huffman_cost_safety_wit_16_split_goal_1.
-  - Goal_apply proof_of_huffman_cost_safety_wit_16_split_goal_2.
+  - Goal_apply proof_of_huffman_cost_safety_wit_23_split_goal_1.
+  - Goal_apply proof_of_huffman_cost_safety_wit_23_split_goal_2.
 Qed.
 
 Lemma proof_of_huffman_cost_entail_wit_1 : huffman_cost_entail_wit_1.

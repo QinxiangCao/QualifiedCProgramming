@@ -52,6 +52,9 @@ theorem proof_of_compare_concatenated_order_safety_wit_16 : SimpleC.EE.LLM_bench
 theorem proof_of_compare_concatenated_order_safety_wit_17 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.compare_concatenated_order_safety_wit_17 := by
   sorry
 
+theorem proof_of_compare_concatenated_order_safety_wit_18 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.compare_concatenated_order_safety_wit_18 := by
+  sorry
+
 theorem proof_of_compare_concatenated_order_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.compare_concatenated_order_partial_solve_wit_1 := by
   sorry
 
@@ -97,7 +100,7 @@ theorem proof_of_concatenating_numbers_dp_safety_wit_9 : SimpleC.EE.LLM_bench.Al
 theorem proof_of_concatenating_numbers_dp_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.concatenating_numbers_dp_safety_wit_10 := by
   sorry
 
-theorem proof_of_concatenating_numbers_dp_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.concatenating_numbers_dp_safety_wit_12 := by
+theorem proof_of_concatenating_numbers_dp_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.concatenating_numbers_dp_safety_wit_11 := by
   sorry
 
 theorem proof_of_concatenating_numbers_dp_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.concatenating_numbers_dp_safety_wit_13 := by
@@ -145,7 +148,19 @@ theorem proof_of_concatenating_numbers_dp_safety_wit_26 : SimpleC.EE.LLM_bench.A
 theorem proof_of_concatenating_numbers_dp_safety_wit_27 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.concatenating_numbers_dp_safety_wit_27 := by
   sorry
 
+theorem proof_of_concatenating_numbers_dp_safety_wit_28 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.concatenating_numbers_dp_safety_wit_28 := by
+  sorry
+
 theorem proof_of_concatenating_numbers_dp_safety_wit_29 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.concatenating_numbers_dp_safety_wit_29 := by
+  sorry
+
+theorem proof_of_concatenating_numbers_dp_safety_wit_30 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.concatenating_numbers_dp_safety_wit_30 := by
+  sorry
+
+theorem proof_of_concatenating_numbers_dp_safety_wit_31 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.concatenating_numbers_dp_safety_wit_31 := by
+  sorry
+
+theorem proof_of_concatenating_numbers_dp_safety_wit_33 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.concatenating_numbers_dp_safety_wit_33 := by
   sorry
 
 theorem proof_of_concatenating_numbers_dp_entail_wit_7 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.concatenating_numbers_dp_entail_wit_7 := by

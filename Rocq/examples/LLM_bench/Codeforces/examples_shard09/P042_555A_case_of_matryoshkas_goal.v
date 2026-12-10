@@ -3,6 +3,37 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P042_555A_case_of_matryoshkas_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32;  * i32; i32; i32], i64)%ctype :=
+  fun F =>
+ALL (chains: (@list (@list Z))),
+HoareFun ([i32;  * i32; i32; i32], i64)%ctype
+  (fun '((_ as n), ((_ as m), ((_ as k), (_ as p)))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (1 <= k) ”
+  &&  “ (k <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < k)) -> ((1 <= (Znth i (ChainLengths (chains)) 0)) /\ ((Znth i (ChainLengths (chains)) 0) <= n))) ”
+  &&  “ (Pre n chains ) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i (concat (chains)) 0)) /\ ((Znth i (concat (chains)) 0) <= n))) ”
+  &&  “ (k = ((@Zlength (@list Z)) (chains))) ”
+  &&  “ (p = (usable_prefix (chains))) ”
+  &&  (IntArray.full m k (ChainLengths (chains)) )))
+  (fun '((_ as n), ((_ as m), ((_ as k), (_ as p)))) retval =>
+  (“ (Spec n chains retval ) ”
+  &&  (IntArray.full m k (ChainLengths (chains)) )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -54,13 +85,27 @@ forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ops" ) )) # Int64  |-> (ops + ((Znth i (ChainLengths (chains)) 0) - 1 ) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_5 :=
+forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains )) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j (concat (chains)) 0)) /\ ((Znth j (concat (chains)) 0) <= n)))) (PreH6 : (k = ((@Zlength (@list Z)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) 0)) /\ ((Znth j (ChainLengths (chains)) 0) <= n)))) (PreH13 : (0 <= i)) (PreH14 : (i <= k)) (PreH15 : (0 <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))),
+  (IntArray.full m k (ChainLengths (chains)) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Ptr  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "ops" ) )) # Int64  |-> ops)
 |--
   “ ((ops + ((Znth i (ChainLengths (chains)) 0) - 1 ) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (ops + ((Znth i (ChainLengths (chains)) 0) - 1 ) )) ”
 .
 
-Definition solver_safety_wit_5 :=
+Definition solver_safety_wit_6 :=
 forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains )) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j (concat (chains)) 0)) /\ ((Znth j (concat (chains)) 0) <= n)))) (PreH6 : (k = ((@Zlength (@list Z)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) 0)) /\ ((Znth j (ChainLengths (chains)) 0) <= n)))) (PreH13 : (0 <= i)) (PreH14 : (i <= k)) (PreH15 : (0 <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))),
   (IntArray.full m k (ChainLengths (chains)) )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -74,7 +119,7 @@ forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  
   &&  “ ((INT_MIN) <= ((Znth i (ChainLengths (chains)) 0) - 1 )) ”
 .
 
-Definition solver_safety_wit_6 :=
+Definition solver_safety_wit_7 :=
 forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains )) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j (concat (chains)) 0)) /\ ((Znth j (concat (chains)) 0) <= n)))) (PreH6 : (k = ((@Zlength (@list Z)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) 0)) /\ ((Znth j (ChainLengths (chains)) 0) <= n)))) (PreH13 : (0 <= i)) (PreH14 : (i <= k)) (PreH15 : (0 <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))),
   (IntArray.full m k (ChainLengths (chains)) )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -88,7 +133,7 @@ forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_8 :=
 forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains )) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j (concat (chains)) 0)) /\ ((Znth j (concat (chains)) 0) <= n)))) (PreH6 : (k = ((@Zlength (@list Z)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) 0)) /\ ((Znth j (ChainLengths (chains)) 0) <= n)))) (PreH13 : (0 <= i)) (PreH14 : (i <= k)) (PreH15 : (0 <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Ptr  |-> m)
@@ -101,7 +146,7 @@ forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  
   &&  “ ((INT64_MIN) <= (ops - (p - 1 ) )) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
 forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains )) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j (concat (chains)) 0)) /\ ((Znth j (concat (chains)) 0) <= n)))) (PreH6 : (k = ((@Zlength (@list Z)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) 0)) /\ ((Znth j (ChainLengths (chains)) 0) <= n)))) (PreH13 : (0 <= i)) (PreH14 : (i <= k)) (PreH15 : (0 <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Ptr  |-> m)
@@ -114,7 +159,7 @@ forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  
   &&  “ ((INT_MIN) <= (p - 1 )) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_10 :=
 forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains )) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j (concat (chains)) 0)) /\ ((Znth j (concat (chains)) 0) <= n)))) (PreH6 : (k = ((@Zlength (@list Z)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) 0)) /\ ((Znth j (ChainLengths (chains)) 0) <= n)))) (PreH13 : (0 <= i)) (PreH14 : (i <= k)) (PreH15 : (0 <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Ptr  |-> m)
@@ -127,7 +172,7 @@ forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
 forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains )) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j (concat (chains)) 0)) /\ ((Znth j (concat (chains)) 0) <= n)))) (PreH6 : (k = ((@Zlength (@list Z)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) 0)) /\ ((Znth j (ChainLengths (chains)) 0) <= n)))) (PreH13 : (0 <= i)) (PreH14 : (i <= k)) (PreH15 : (0 <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Ptr  |-> m)
@@ -140,7 +185,7 @@ forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  
   &&  “ ((INT64_MIN) <= ((ops - (p - 1 ) ) + (n - p ) )) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_12 :=
 forall (chains: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (p: Z) (i: Z) (ops: Z)  (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains )) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j (concat (chains)) 0)) /\ ((Znth j (concat (chains)) 0) <= n)))) (PreH6 : (k = ((@Zlength (@list Z)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) 0)) /\ ((Znth j (ChainLengths (chains)) 0) <= n)))) (PreH13 : (0 <= i)) (PreH14 : (i <= k)) (PreH15 : (0 <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Ptr  |-> m)
@@ -317,6 +362,7 @@ Axiom proof_of_solver_safety_wit_8 : solver_safety_wit_8.
 Axiom proof_of_solver_safety_wit_9 : solver_safety_wit_9.
 Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
 Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
+Axiom proof_of_solver_safety_wit_12 : solver_safety_wit_12.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

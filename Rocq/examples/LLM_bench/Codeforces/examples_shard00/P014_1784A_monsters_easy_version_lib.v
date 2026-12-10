@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -92,7 +91,7 @@ Definition FullPreparationSpecBridge (original sorted : list Z) : Prop :=
     MaximalCascadePreparation sorted prepared ->
     Spec original (ZListSum sorted - ZListSum prepared).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma Forall_Znth_bounds__greedy_transitions :
   forall (xs : list Z) lo hi,
     (forall i, 0 <= i < Zlength xs -> lo <= Znth i xs 0 <= hi) ->

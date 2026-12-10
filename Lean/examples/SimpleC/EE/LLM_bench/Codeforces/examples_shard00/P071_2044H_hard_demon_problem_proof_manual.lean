@@ -1129,7 +1129,7 @@ theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples
   intro state hh
   constructor <;> change _ ≤ _ <;> omega
 
-private noncomputable def canonical_solver_safety_wit_48 : Prop :=
+private noncomputable def canonical_solver_safety_wit_50 : Prop :=
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (((Int × Int) × Int) × Int)),
@@ -1200,106 +1200,9 @@ forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH
 )
 
 
-theorem proof_of_solver_safety_wit_48 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_48 := by
-  change canonical_solver_safety_wit_48
-  unfold canonical_solver_safety_wit_48
-  right
-  intro matrix_data queries_data raw_queries n matrix q queries out values values_2 values_3 result S cells i x1 y1 x2 y2 sum row col retval retval_2 retval_3 __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41
-  have hsafe:=H40
-  dsimp only[QueryArithmeticSafe] at hsafe
-  rw[←H7] at hsafe
-  rw[←H4] at hsafe
-  rw[←H1] at hsafe
-  have hsmb:0 ≤ retval ∧ retval ≤ 4000000000000:=by have hh:=H9;norm_num only[Z.pow] at hh;omega
-  have hprod:0 ≤ x1*retval ∧ x1*retval ≤ 8000000000000000:=by
-    constructor
-    · exact mul_nonneg (by omega) hsmb.1
-    · nlinarith[mul_nonneg (show 0 ≤ 2000-x1 by omega) hsmb.1]
-  have hprody:0 ≤ (y1-1)*retval ∧ (y1-1)*retval ≤ 8000000000000000:=by
-    constructor
-    · exact mul_nonneg (by omega) hsmb.1
-    · nlinarith[mul_nonneg (show 0 ≤ 2000-(y1-1) by omega) hsmb.1]
-  have hprodrow:0 ≤ (y2-y1+1)*(retval_2-x1*retval) ∧ (y2-y1+1)*(retval_2-x1*retval) ≤ 8000000000000000000:=by
-    constructor
-    · exact mul_nonneg (by omega) hsafe.1.1
-    · nlinarith[mul_nonneg (show 0 ≤ 2000-(y2-y1+1) by omega) hsafe.1.1]
-  intro state hh
-  constructor <;> change _ ≤ _ <;> omega
-
-private noncomputable def canonical_solver_safety_wit_49 : Prop :=
-  (
-forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
-forall (__default : (((Int × Int) × Int) × Int)),
-forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH2 : ((0 : Int) <= retval_3)) (PreH3 : (retval_3 <= 4002000000000000)) (PreH4 : (retval_2 = (RectLookup (row_l) (S) (x1) (y1) (x2) (y2)))) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= 4002000000000000)) (PreH7 : (retval = (RectLookup (sum_l) (S) (x1) (y1) (x2) (y2)))) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= (4 * (Z.pow (10) (12))))) (PreH10 : (S = (n + 1))) (PreH11 : (cells = (S * S))) (PreH12 : (1 <= n)) (PreH13 : (n <= 2000)) (PreH14 : (1 <= q)) (PreH15 : (q <= 1000000)) (PreH16 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH17 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH18 : (MatrixValuesBounded matrix_data n)) (PreH19 : (QueriesBounded queries_data n)) (PreH20 : (RawQueriesEncode queries_data raw_queries)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < q)) (PreH23 : (x1 = ((zquad_1 ((Znth i queries_data __default))) + 1))) (PreH24 : (y1 = ((zquad_2 ((Znth i queries_data __default))) + 1))) (PreH25 : (x2 = ((zquad_3 ((Znth i queries_data __default))) + 1))) (PreH26 : (y2 = ((zquad_4 ((Znth i queries_data __default))) + 1))) (PreH27 : (1 <= x1)) (PreH28 : (x1 <= x2)) (PreH29 : (x2 < S)) (PreH30 : (1 <= y1)) (PreH31 : (y1 <= y2)) (PreH32 : (y2 < S)) (PreH33 : (TablesReady matrix_data sum_l row_l col_l n S)) (PreH34 : (RectanglesBounded sum_l S (4 * (Z.pow (10) (12))))) (PreH35 : (RectanglesBounded row_l S 4002000000000000)) (PreH36 : (RectanglesBounded col_l S 4002000000000000)) (PreH37 : (RectIntermediatesSafe sum_l S)) (PreH38 : (RectIntermediatesSafe row_l S)) (PreH39 : (RectIntermediatesSafe col_l S)) (PreH40 : (QueryArithmeticSafe sum_l row_l col_l S x1 y1 x2 y2)) (PreH41 : (OutputPrefix matrix_data n queries_data result i)) ,
-  ((( &( "w" ) )) # Int64 |-> (((y2 - y1) + 1)))
-  ** (int64Array.full col (S * S) col_l)
-  ** ((( &( "cs" ) )) # Int64 |-> (retval_3))
-  ** (int64Array.full row (S * S) row_l)
-  ** ((( &( "rs" ) )) # Int64 |-> (retval_2))
-  ** (int64Array.full sum (S * S) sum_l)
-  ** ((( &( "sm" ) )) # Int64 |-> (retval))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "matrix" ) )) # Ptr |-> (matrix))
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "queries" ) )) # Ptr |-> (queries))
-  ** ((( &( "out" ) )) # Ptr |-> (out))
-  ** ((( &( "S" ) )) # Int |-> (S))
-  ** ((( &( "cells" ) )) # UInt |-> (cells))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "x1" ) )) # Int |-> (x1))
-  ** ((( &( "y1" ) )) # Int |-> (y1))
-  ** ((( &( "x2" ) )) # Int |-> (x2))
-  ** ((( &( "y2" ) )) # Int |-> (y2))
-  ** (int64Array.full matrix (n * n) matrix_data)
-  ** (intArray.full queries (4 * q) raw_queries)
-  ** (int64Array.seg out (0 : Int) i result)
-  ** (int64Array.undef_seg out i q)
-  ** ((( &( "sum" ) )) # Ptr |-> (sum))
-  ** ((( &( "row" ) )) # Ptr |-> (row))
-  ** ((( &( "col" ) )) # Ptr |-> (col))
-|--
-  “ (((y1 - 1) * retval) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((y1 - 1) * retval)) ”
-) ∨
-(
-forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
-forall (__default : (((Int × Int) × Int) × Int)),
-forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH2 : ((0 : Int) <= retval_3)) (PreH3 : (retval_3 <= 4002000000000000)) (PreH4 : (retval_2 = (RectLookup (row_l) (S) (x1) (y1) (x2) (y2)))) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= 4002000000000000)) (PreH7 : (retval = (RectLookup (sum_l) (S) (x1) (y1) (x2) (y2)))) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= (4 * (Z.pow (10) (12))))) (PreH10 : (S = (n + 1))) (PreH11 : (cells = (S * S))) (PreH12 : (1 <= n)) (PreH13 : (n <= 2000)) (PreH14 : (1 <= q)) (PreH15 : (q <= 1000000)) (PreH16 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH17 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH18 : (MatrixValuesBounded matrix_data n)) (PreH19 : (QueriesBounded queries_data n)) (PreH20 : (RawQueriesEncode queries_data raw_queries)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < q)) (PreH23 : (x1 = ((zquad_1 ((Znth i queries_data __default))) + 1))) (PreH24 : (y1 = ((zquad_2 ((Znth i queries_data __default))) + 1))) (PreH25 : (x2 = ((zquad_3 ((Znth i queries_data __default))) + 1))) (PreH26 : (y2 = ((zquad_4 ((Znth i queries_data __default))) + 1))) (PreH27 : (1 <= x1)) (PreH28 : (x1 <= x2)) (PreH29 : (x2 < S)) (PreH30 : (1 <= y1)) (PreH31 : (y1 <= y2)) (PreH32 : (y2 < S)) (PreH33 : (TablesReady matrix_data sum_l row_l col_l n S)) (PreH34 : (RectanglesBounded sum_l S (4 * (Z.pow (10) (12))))) (PreH35 : (RectanglesBounded row_l S 4002000000000000)) (PreH36 : (RectanglesBounded col_l S 4002000000000000)) (PreH37 : (RectIntermediatesSafe sum_l S)) (PreH38 : (RectIntermediatesSafe row_l S)) (PreH39 : (RectIntermediatesSafe col_l S)) (PreH40 : (QueryArithmeticSafe sum_l row_l col_l S x1 y1 x2 y2)) (PreH41 : (OutputPrefix matrix_data n queries_data result i)) ,
-  ((( &( "w" ) )) # Int64 |-> (((y2 - y1) + 1)))
-  ** (int64Array.full col (S * S) col_l)
-  ** ((( &( "cs" ) )) # Int64 |-> (retval_3))
-  ** (int64Array.full row (S * S) row_l)
-  ** ((( &( "rs" ) )) # Int64 |-> (retval_2))
-  ** (int64Array.full sum (S * S) sum_l)
-  ** ((( &( "sm" ) )) # Int64 |-> (retval))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "matrix" ) )) # Ptr |-> (matrix))
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "queries" ) )) # Ptr |-> (queries))
-  ** ((( &( "out" ) )) # Ptr |-> (out))
-  ** ((( &( "S" ) )) # Int |-> (S))
-  ** ((( &( "cells" ) )) # UInt |-> (cells))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "x1" ) )) # Int |-> (x1))
-  ** ((( &( "y1" ) )) # Int |-> (y1))
-  ** ((( &( "x2" ) )) # Int |-> (x2))
-  ** ((( &( "y2" ) )) # Int |-> (y2))
-  ** (int64Array.full matrix (n * n) matrix_data)
-  ** (intArray.full queries (4 * q) raw_queries)
-  ** (int64Array.seg out (0 : Int) i result)
-  ** (int64Array.undef_seg out i q)
-  ** ((( &( "sum" ) )) # Ptr |-> (sum))
-  ** ((( &( "row" ) )) # Ptr |-> (row))
-  ** ((( &( "col" ) )) # Ptr |-> (col))
-|--
-  “ (((y1 - 1) * retval) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((y1 - 1) * retval)) ”
-)
-
-
-theorem proof_of_solver_safety_wit_49 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_49 := by
-  change canonical_solver_safety_wit_49
-  unfold canonical_solver_safety_wit_49
+theorem proof_of_solver_safety_wit_50 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_50 := by
+  change canonical_solver_safety_wit_50
+  unfold canonical_solver_safety_wit_50
   right
   intro matrix_data queries_data raw_queries n matrix q queries out values values_2 values_3 result S cells i x1 y1 x2 y2 sum row col retval retval_2 retval_3 __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41
   have hsafe:=H40
@@ -1355,8 +1258,8 @@ forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH
   ** ((( &( "row" ) )) # Ptr |-> (row))
   ** ((( &( "col" ) )) # Ptr |-> (col))
 |--
-  “ (((((y2 - y1) + 1) * (retval_2 - (x1 * retval))) + retval_3) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((((y2 - y1) + 1) * (retval_2 - (x1 * retval))) + retval_3)) ”
+  “ (((y1 - 1) * retval) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((y1 - 1) * retval)) ”
 ) ∨
 (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
@@ -1389,111 +1292,14 @@ forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH
   ** ((( &( "row" ) )) # Ptr |-> (row))
   ** ((( &( "col" ) )) # Ptr |-> (col))
 |--
-  “ (((((y2 - y1) + 1) * (retval_2 - (x1 * retval))) + retval_3) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((((y2 - y1) + 1) * (retval_2 - (x1 * retval))) + retval_3)) ”
+  “ (((y1 - 1) * retval) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((y1 - 1) * retval)) ”
 )
 
 
 theorem proof_of_solver_safety_wit_51 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_51 := by
   change canonical_solver_safety_wit_51
   unfold canonical_solver_safety_wit_51
-  right
-  intro matrix_data queries_data raw_queries n matrix q queries out values values_2 values_3 result S cells i x1 y1 x2 y2 sum row col retval retval_2 retval_3 __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41
-  have hsafe:=H40
-  dsimp only[QueryArithmeticSafe] at hsafe
-  rw[←H7] at hsafe
-  rw[←H4] at hsafe
-  rw[←H1] at hsafe
-  have hsmb:0 ≤ retval ∧ retval ≤ 4000000000000:=by have hh:=H9;norm_num only[Z.pow] at hh;omega
-  have hprod:0 ≤ x1*retval ∧ x1*retval ≤ 8000000000000000:=by
-    constructor
-    · exact mul_nonneg (by omega) hsmb.1
-    · nlinarith[mul_nonneg (show 0 ≤ 2000-x1 by omega) hsmb.1]
-  have hprody:0 ≤ (y1-1)*retval ∧ (y1-1)*retval ≤ 8000000000000000:=by
-    constructor
-    · exact mul_nonneg (by omega) hsmb.1
-    · nlinarith[mul_nonneg (show 0 ≤ 2000-(y1-1) by omega) hsmb.1]
-  have hprodrow:0 ≤ (y2-y1+1)*(retval_2-x1*retval) ∧ (y2-y1+1)*(retval_2-x1*retval) ≤ 8000000000000000000:=by
-    constructor
-    · exact mul_nonneg (by omega) hsafe.1.1
-    · nlinarith[mul_nonneg (show 0 ≤ 2000-(y2-y1+1) by omega) hsafe.1.1]
-  intro state hh
-  constructor <;> change _ ≤ _ <;> omega
-
-private noncomputable def canonical_solver_safety_wit_52 : Prop :=
-  (
-forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
-forall (__default : (((Int × Int) × Int) × Int)),
-forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH2 : ((0 : Int) <= retval_3)) (PreH3 : (retval_3 <= 4002000000000000)) (PreH4 : (retval_2 = (RectLookup (row_l) (S) (x1) (y1) (x2) (y2)))) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= 4002000000000000)) (PreH7 : (retval = (RectLookup (sum_l) (S) (x1) (y1) (x2) (y2)))) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= (4 * (Z.pow (10) (12))))) (PreH10 : (S = (n + 1))) (PreH11 : (cells = (S * S))) (PreH12 : (1 <= n)) (PreH13 : (n <= 2000)) (PreH14 : (1 <= q)) (PreH15 : (q <= 1000000)) (PreH16 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH17 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH18 : (MatrixValuesBounded matrix_data n)) (PreH19 : (QueriesBounded queries_data n)) (PreH20 : (RawQueriesEncode queries_data raw_queries)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < q)) (PreH23 : (x1 = ((zquad_1 ((Znth i queries_data __default))) + 1))) (PreH24 : (y1 = ((zquad_2 ((Znth i queries_data __default))) + 1))) (PreH25 : (x2 = ((zquad_3 ((Znth i queries_data __default))) + 1))) (PreH26 : (y2 = ((zquad_4 ((Znth i queries_data __default))) + 1))) (PreH27 : (1 <= x1)) (PreH28 : (x1 <= x2)) (PreH29 : (x2 < S)) (PreH30 : (1 <= y1)) (PreH31 : (y1 <= y2)) (PreH32 : (y2 < S)) (PreH33 : (TablesReady matrix_data sum_l row_l col_l n S)) (PreH34 : (RectanglesBounded sum_l S (4 * (Z.pow (10) (12))))) (PreH35 : (RectanglesBounded row_l S 4002000000000000)) (PreH36 : (RectanglesBounded col_l S 4002000000000000)) (PreH37 : (RectIntermediatesSafe sum_l S)) (PreH38 : (RectIntermediatesSafe row_l S)) (PreH39 : (RectIntermediatesSafe col_l S)) (PreH40 : (QueryArithmeticSafe sum_l row_l col_l S x1 y1 x2 y2)) (PreH41 : (OutputPrefix matrix_data n queries_data result i)) ,
-  ((( &( "w" ) )) # Int64 |-> (((y2 - y1) + 1)))
-  ** (int64Array.full col (S * S) col_l)
-  ** ((( &( "cs" ) )) # Int64 |-> (retval_3))
-  ** (int64Array.full row (S * S) row_l)
-  ** ((( &( "rs" ) )) # Int64 |-> (retval_2))
-  ** (int64Array.full sum (S * S) sum_l)
-  ** ((( &( "sm" ) )) # Int64 |-> (retval))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "matrix" ) )) # Ptr |-> (matrix))
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "queries" ) )) # Ptr |-> (queries))
-  ** ((( &( "out" ) )) # Ptr |-> (out))
-  ** ((( &( "S" ) )) # Int |-> (S))
-  ** ((( &( "cells" ) )) # UInt |-> (cells))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "x1" ) )) # Int |-> (x1))
-  ** ((( &( "y1" ) )) # Int |-> (y1))
-  ** ((( &( "x2" ) )) # Int |-> (x2))
-  ** ((( &( "y2" ) )) # Int |-> (y2))
-  ** (int64Array.full matrix (n * n) matrix_data)
-  ** (intArray.full queries (4 * q) raw_queries)
-  ** (int64Array.seg out (0 : Int) i result)
-  ** (int64Array.undef_seg out i q)
-  ** ((( &( "sum" ) )) # Ptr |-> (sum))
-  ** ((( &( "row" ) )) # Ptr |-> (row))
-  ** ((( &( "col" ) )) # Ptr |-> (col))
-|--
-  “ ((((y2 - y1) + 1) * (retval_2 - (x1 * retval))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (((y2 - y1) + 1) * (retval_2 - (x1 * retval)))) ”
-) ∨
-(
-forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
-forall (__default : (((Int × Int) × Int) × Int)),
-forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH2 : ((0 : Int) <= retval_3)) (PreH3 : (retval_3 <= 4002000000000000)) (PreH4 : (retval_2 = (RectLookup (row_l) (S) (x1) (y1) (x2) (y2)))) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= 4002000000000000)) (PreH7 : (retval = (RectLookup (sum_l) (S) (x1) (y1) (x2) (y2)))) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= (4 * (Z.pow (10) (12))))) (PreH10 : (S = (n + 1))) (PreH11 : (cells = (S * S))) (PreH12 : (1 <= n)) (PreH13 : (n <= 2000)) (PreH14 : (1 <= q)) (PreH15 : (q <= 1000000)) (PreH16 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH17 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH18 : (MatrixValuesBounded matrix_data n)) (PreH19 : (QueriesBounded queries_data n)) (PreH20 : (RawQueriesEncode queries_data raw_queries)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < q)) (PreH23 : (x1 = ((zquad_1 ((Znth i queries_data __default))) + 1))) (PreH24 : (y1 = ((zquad_2 ((Znth i queries_data __default))) + 1))) (PreH25 : (x2 = ((zquad_3 ((Znth i queries_data __default))) + 1))) (PreH26 : (y2 = ((zquad_4 ((Znth i queries_data __default))) + 1))) (PreH27 : (1 <= x1)) (PreH28 : (x1 <= x2)) (PreH29 : (x2 < S)) (PreH30 : (1 <= y1)) (PreH31 : (y1 <= y2)) (PreH32 : (y2 < S)) (PreH33 : (TablesReady matrix_data sum_l row_l col_l n S)) (PreH34 : (RectanglesBounded sum_l S (4 * (Z.pow (10) (12))))) (PreH35 : (RectanglesBounded row_l S 4002000000000000)) (PreH36 : (RectanglesBounded col_l S 4002000000000000)) (PreH37 : (RectIntermediatesSafe sum_l S)) (PreH38 : (RectIntermediatesSafe row_l S)) (PreH39 : (RectIntermediatesSafe col_l S)) (PreH40 : (QueryArithmeticSafe sum_l row_l col_l S x1 y1 x2 y2)) (PreH41 : (OutputPrefix matrix_data n queries_data result i)) ,
-  ((( &( "w" ) )) # Int64 |-> (((y2 - y1) + 1)))
-  ** (int64Array.full col (S * S) col_l)
-  ** ((( &( "cs" ) )) # Int64 |-> (retval_3))
-  ** (int64Array.full row (S * S) row_l)
-  ** ((( &( "rs" ) )) # Int64 |-> (retval_2))
-  ** (int64Array.full sum (S * S) sum_l)
-  ** ((( &( "sm" ) )) # Int64 |-> (retval))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "matrix" ) )) # Ptr |-> (matrix))
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "queries" ) )) # Ptr |-> (queries))
-  ** ((( &( "out" ) )) # Ptr |-> (out))
-  ** ((( &( "S" ) )) # Int |-> (S))
-  ** ((( &( "cells" ) )) # UInt |-> (cells))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "x1" ) )) # Int |-> (x1))
-  ** ((( &( "y1" ) )) # Int |-> (y1))
-  ** ((( &( "x2" ) )) # Int |-> (x2))
-  ** ((( &( "y2" ) )) # Int |-> (y2))
-  ** (int64Array.full matrix (n * n) matrix_data)
-  ** (intArray.full queries (4 * q) raw_queries)
-  ** (int64Array.seg out (0 : Int) i result)
-  ** (int64Array.undef_seg out i q)
-  ** ((( &( "sum" ) )) # Ptr |-> (sum))
-  ** ((( &( "row" ) )) # Ptr |-> (row))
-  ** ((( &( "col" ) )) # Ptr |-> (col))
-|--
-  “ ((((y2 - y1) + 1) * (retval_2 - (x1 * retval))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (((y2 - y1) + 1) * (retval_2 - (x1 * retval)))) ”
-)
-
-
-theorem proof_of_solver_safety_wit_52 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_52 := by
-  change canonical_solver_safety_wit_52
-  unfold canonical_solver_safety_wit_52
   right
   intro matrix_data queries_data raw_queries n matrix q queries out values values_2 values_3 result S cells i x1 y1 x2 y2 sum row col retval retval_2 retval_3 __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41
   have hsafe:=H40
@@ -1549,8 +1355,8 @@ forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH
   ** ((( &( "row" ) )) # Ptr |-> (row))
   ** ((( &( "col" ) )) # Ptr |-> (col))
 |--
-  “ ((retval_2 - (x1 * retval)) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (retval_2 - (x1 * retval))) ”
+  “ (((((y2 - y1) + 1) * (retval_2 - (x1 * retval))) + retval_3) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((((y2 - y1) + 1) * (retval_2 - (x1 * retval))) + retval_3)) ”
 ) ∨
 (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
@@ -1583,8 +1389,8 @@ forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH
   ** ((( &( "row" ) )) # Ptr |-> (row))
   ** ((( &( "col" ) )) # Ptr |-> (col))
 |--
-  “ ((retval_2 - (x1 * retval)) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (retval_2 - (x1 * retval))) ”
+  “ (((((y2 - y1) + 1) * (retval_2 - (x1 * retval))) + retval_3) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((((y2 - y1) + 1) * (retval_2 - (x1 * retval))) + retval_3)) ”
 )
 
 
@@ -1646,6 +1452,200 @@ forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH
   ** ((( &( "row" ) )) # Ptr |-> (row))
   ** ((( &( "col" ) )) # Ptr |-> (col))
 |--
+  “ ((((y2 - y1) + 1) * (retval_2 - (x1 * retval))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (((y2 - y1) + 1) * (retval_2 - (x1 * retval)))) ”
+) ∨
+(
+forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
+forall (__default : (((Int × Int) × Int) × Int)),
+forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH2 : ((0 : Int) <= retval_3)) (PreH3 : (retval_3 <= 4002000000000000)) (PreH4 : (retval_2 = (RectLookup (row_l) (S) (x1) (y1) (x2) (y2)))) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= 4002000000000000)) (PreH7 : (retval = (RectLookup (sum_l) (S) (x1) (y1) (x2) (y2)))) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= (4 * (Z.pow (10) (12))))) (PreH10 : (S = (n + 1))) (PreH11 : (cells = (S * S))) (PreH12 : (1 <= n)) (PreH13 : (n <= 2000)) (PreH14 : (1 <= q)) (PreH15 : (q <= 1000000)) (PreH16 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH17 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH18 : (MatrixValuesBounded matrix_data n)) (PreH19 : (QueriesBounded queries_data n)) (PreH20 : (RawQueriesEncode queries_data raw_queries)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < q)) (PreH23 : (x1 = ((zquad_1 ((Znth i queries_data __default))) + 1))) (PreH24 : (y1 = ((zquad_2 ((Znth i queries_data __default))) + 1))) (PreH25 : (x2 = ((zquad_3 ((Znth i queries_data __default))) + 1))) (PreH26 : (y2 = ((zquad_4 ((Znth i queries_data __default))) + 1))) (PreH27 : (1 <= x1)) (PreH28 : (x1 <= x2)) (PreH29 : (x2 < S)) (PreH30 : (1 <= y1)) (PreH31 : (y1 <= y2)) (PreH32 : (y2 < S)) (PreH33 : (TablesReady matrix_data sum_l row_l col_l n S)) (PreH34 : (RectanglesBounded sum_l S (4 * (Z.pow (10) (12))))) (PreH35 : (RectanglesBounded row_l S 4002000000000000)) (PreH36 : (RectanglesBounded col_l S 4002000000000000)) (PreH37 : (RectIntermediatesSafe sum_l S)) (PreH38 : (RectIntermediatesSafe row_l S)) (PreH39 : (RectIntermediatesSafe col_l S)) (PreH40 : (QueryArithmeticSafe sum_l row_l col_l S x1 y1 x2 y2)) (PreH41 : (OutputPrefix matrix_data n queries_data result i)) ,
+  ((( &( "w" ) )) # Int64 |-> (((y2 - y1) + 1)))
+  ** (int64Array.full col (S * S) col_l)
+  ** ((( &( "cs" ) )) # Int64 |-> (retval_3))
+  ** (int64Array.full row (S * S) row_l)
+  ** ((( &( "rs" ) )) # Int64 |-> (retval_2))
+  ** (int64Array.full sum (S * S) sum_l)
+  ** ((( &( "sm" ) )) # Int64 |-> (retval))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "matrix" ) )) # Ptr |-> (matrix))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "queries" ) )) # Ptr |-> (queries))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "S" ) )) # Int |-> (S))
+  ** ((( &( "cells" ) )) # UInt |-> (cells))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "x1" ) )) # Int |-> (x1))
+  ** ((( &( "y1" ) )) # Int |-> (y1))
+  ** ((( &( "x2" ) )) # Int |-> (x2))
+  ** ((( &( "y2" ) )) # Int |-> (y2))
+  ** (int64Array.full matrix (n * n) matrix_data)
+  ** (intArray.full queries (4 * q) raw_queries)
+  ** (int64Array.seg out (0 : Int) i result)
+  ** (int64Array.undef_seg out i q)
+  ** ((( &( "sum" ) )) # Ptr |-> (sum))
+  ** ((( &( "row" ) )) # Ptr |-> (row))
+  ** ((( &( "col" ) )) # Ptr |-> (col))
+|--
+  “ ((((y2 - y1) + 1) * (retval_2 - (x1 * retval))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (((y2 - y1) + 1) * (retval_2 - (x1 * retval)))) ”
+)
+
+
+theorem proof_of_solver_safety_wit_54 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_54 := by
+  change canonical_solver_safety_wit_54
+  unfold canonical_solver_safety_wit_54
+  right
+  intro matrix_data queries_data raw_queries n matrix q queries out values values_2 values_3 result S cells i x1 y1 x2 y2 sum row col retval retval_2 retval_3 __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41
+  have hsafe:=H40
+  dsimp only[QueryArithmeticSafe] at hsafe
+  rw[←H7] at hsafe
+  rw[←H4] at hsafe
+  rw[←H1] at hsafe
+  have hsmb:0 ≤ retval ∧ retval ≤ 4000000000000:=by have hh:=H9;norm_num only[Z.pow] at hh;omega
+  have hprod:0 ≤ x1*retval ∧ x1*retval ≤ 8000000000000000:=by
+    constructor
+    · exact mul_nonneg (by omega) hsmb.1
+    · nlinarith[mul_nonneg (show 0 ≤ 2000-x1 by omega) hsmb.1]
+  have hprody:0 ≤ (y1-1)*retval ∧ (y1-1)*retval ≤ 8000000000000000:=by
+    constructor
+    · exact mul_nonneg (by omega) hsmb.1
+    · nlinarith[mul_nonneg (show 0 ≤ 2000-(y1-1) by omega) hsmb.1]
+  have hprodrow:0 ≤ (y2-y1+1)*(retval_2-x1*retval) ∧ (y2-y1+1)*(retval_2-x1*retval) ≤ 8000000000000000000:=by
+    constructor
+    · exact mul_nonneg (by omega) hsafe.1.1
+    · nlinarith[mul_nonneg (show 0 ≤ 2000-(y2-y1+1) by omega) hsafe.1.1]
+  intro state hh
+  constructor <;> change _ ≤ _ <;> omega
+
+private noncomputable def canonical_solver_safety_wit_55 : Prop :=
+  (
+forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
+forall (__default : (((Int × Int) × Int) × Int)),
+forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH2 : ((0 : Int) <= retval_3)) (PreH3 : (retval_3 <= 4002000000000000)) (PreH4 : (retval_2 = (RectLookup (row_l) (S) (x1) (y1) (x2) (y2)))) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= 4002000000000000)) (PreH7 : (retval = (RectLookup (sum_l) (S) (x1) (y1) (x2) (y2)))) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= (4 * (Z.pow (10) (12))))) (PreH10 : (S = (n + 1))) (PreH11 : (cells = (S * S))) (PreH12 : (1 <= n)) (PreH13 : (n <= 2000)) (PreH14 : (1 <= q)) (PreH15 : (q <= 1000000)) (PreH16 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH17 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH18 : (MatrixValuesBounded matrix_data n)) (PreH19 : (QueriesBounded queries_data n)) (PreH20 : (RawQueriesEncode queries_data raw_queries)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < q)) (PreH23 : (x1 = ((zquad_1 ((Znth i queries_data __default))) + 1))) (PreH24 : (y1 = ((zquad_2 ((Znth i queries_data __default))) + 1))) (PreH25 : (x2 = ((zquad_3 ((Znth i queries_data __default))) + 1))) (PreH26 : (y2 = ((zquad_4 ((Znth i queries_data __default))) + 1))) (PreH27 : (1 <= x1)) (PreH28 : (x1 <= x2)) (PreH29 : (x2 < S)) (PreH30 : (1 <= y1)) (PreH31 : (y1 <= y2)) (PreH32 : (y2 < S)) (PreH33 : (TablesReady matrix_data sum_l row_l col_l n S)) (PreH34 : (RectanglesBounded sum_l S (4 * (Z.pow (10) (12))))) (PreH35 : (RectanglesBounded row_l S 4002000000000000)) (PreH36 : (RectanglesBounded col_l S 4002000000000000)) (PreH37 : (RectIntermediatesSafe sum_l S)) (PreH38 : (RectIntermediatesSafe row_l S)) (PreH39 : (RectIntermediatesSafe col_l S)) (PreH40 : (QueryArithmeticSafe sum_l row_l col_l S x1 y1 x2 y2)) (PreH41 : (OutputPrefix matrix_data n queries_data result i)) ,
+  ((( &( "w" ) )) # Int64 |-> (((y2 - y1) + 1)))
+  ** (int64Array.full col (S * S) col_l)
+  ** ((( &( "cs" ) )) # Int64 |-> (retval_3))
+  ** (int64Array.full row (S * S) row_l)
+  ** ((( &( "rs" ) )) # Int64 |-> (retval_2))
+  ** (int64Array.full sum (S * S) sum_l)
+  ** ((( &( "sm" ) )) # Int64 |-> (retval))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "matrix" ) )) # Ptr |-> (matrix))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "queries" ) )) # Ptr |-> (queries))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "S" ) )) # Int |-> (S))
+  ** ((( &( "cells" ) )) # UInt |-> (cells))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "x1" ) )) # Int |-> (x1))
+  ** ((( &( "y1" ) )) # Int |-> (y1))
+  ** ((( &( "x2" ) )) # Int |-> (x2))
+  ** ((( &( "y2" ) )) # Int |-> (y2))
+  ** (int64Array.full matrix (n * n) matrix_data)
+  ** (intArray.full queries (4 * q) raw_queries)
+  ** (int64Array.seg out (0 : Int) i result)
+  ** (int64Array.undef_seg out i q)
+  ** ((( &( "sum" ) )) # Ptr |-> (sum))
+  ** ((( &( "row" ) )) # Ptr |-> (row))
+  ** ((( &( "col" ) )) # Ptr |-> (col))
+|--
+  “ ((retval_2 - (x1 * retval)) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (retval_2 - (x1 * retval))) ”
+) ∨
+(
+forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
+forall (__default : (((Int × Int) × Int) × Int)),
+forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH2 : ((0 : Int) <= retval_3)) (PreH3 : (retval_3 <= 4002000000000000)) (PreH4 : (retval_2 = (RectLookup (row_l) (S) (x1) (y1) (x2) (y2)))) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= 4002000000000000)) (PreH7 : (retval = (RectLookup (sum_l) (S) (x1) (y1) (x2) (y2)))) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= (4 * (Z.pow (10) (12))))) (PreH10 : (S = (n + 1))) (PreH11 : (cells = (S * S))) (PreH12 : (1 <= n)) (PreH13 : (n <= 2000)) (PreH14 : (1 <= q)) (PreH15 : (q <= 1000000)) (PreH16 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH17 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH18 : (MatrixValuesBounded matrix_data n)) (PreH19 : (QueriesBounded queries_data n)) (PreH20 : (RawQueriesEncode queries_data raw_queries)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < q)) (PreH23 : (x1 = ((zquad_1 ((Znth i queries_data __default))) + 1))) (PreH24 : (y1 = ((zquad_2 ((Znth i queries_data __default))) + 1))) (PreH25 : (x2 = ((zquad_3 ((Znth i queries_data __default))) + 1))) (PreH26 : (y2 = ((zquad_4 ((Znth i queries_data __default))) + 1))) (PreH27 : (1 <= x1)) (PreH28 : (x1 <= x2)) (PreH29 : (x2 < S)) (PreH30 : (1 <= y1)) (PreH31 : (y1 <= y2)) (PreH32 : (y2 < S)) (PreH33 : (TablesReady matrix_data sum_l row_l col_l n S)) (PreH34 : (RectanglesBounded sum_l S (4 * (Z.pow (10) (12))))) (PreH35 : (RectanglesBounded row_l S 4002000000000000)) (PreH36 : (RectanglesBounded col_l S 4002000000000000)) (PreH37 : (RectIntermediatesSafe sum_l S)) (PreH38 : (RectIntermediatesSafe row_l S)) (PreH39 : (RectIntermediatesSafe col_l S)) (PreH40 : (QueryArithmeticSafe sum_l row_l col_l S x1 y1 x2 y2)) (PreH41 : (OutputPrefix matrix_data n queries_data result i)) ,
+  ((( &( "w" ) )) # Int64 |-> (((y2 - y1) + 1)))
+  ** (int64Array.full col (S * S) col_l)
+  ** ((( &( "cs" ) )) # Int64 |-> (retval_3))
+  ** (int64Array.full row (S * S) row_l)
+  ** ((( &( "rs" ) )) # Int64 |-> (retval_2))
+  ** (int64Array.full sum (S * S) sum_l)
+  ** ((( &( "sm" ) )) # Int64 |-> (retval))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "matrix" ) )) # Ptr |-> (matrix))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "queries" ) )) # Ptr |-> (queries))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "S" ) )) # Int |-> (S))
+  ** ((( &( "cells" ) )) # UInt |-> (cells))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "x1" ) )) # Int |-> (x1))
+  ** ((( &( "y1" ) )) # Int |-> (y1))
+  ** ((( &( "x2" ) )) # Int |-> (x2))
+  ** ((( &( "y2" ) )) # Int |-> (y2))
+  ** (int64Array.full matrix (n * n) matrix_data)
+  ** (intArray.full queries (4 * q) raw_queries)
+  ** (int64Array.seg out (0 : Int) i result)
+  ** (int64Array.undef_seg out i q)
+  ** ((( &( "sum" ) )) # Ptr |-> (sum))
+  ** ((( &( "row" ) )) # Ptr |-> (row))
+  ** ((( &( "col" ) )) # Ptr |-> (col))
+|--
+  “ ((retval_2 - (x1 * retval)) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (retval_2 - (x1 * retval))) ”
+)
+
+
+theorem proof_of_solver_safety_wit_55 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_55 := by
+  change canonical_solver_safety_wit_55
+  unfold canonical_solver_safety_wit_55
+  right
+  intro matrix_data queries_data raw_queries n matrix q queries out values values_2 values_3 result S cells i x1 y1 x2 y2 sum row col retval retval_2 retval_3 __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41
+  have hsafe:=H40
+  dsimp only[QueryArithmeticSafe] at hsafe
+  rw[←H7] at hsafe
+  rw[←H4] at hsafe
+  rw[←H1] at hsafe
+  have hsmb:0 ≤ retval ∧ retval ≤ 4000000000000:=by have hh:=H9;norm_num only[Z.pow] at hh;omega
+  have hprod:0 ≤ x1*retval ∧ x1*retval ≤ 8000000000000000:=by
+    constructor
+    · exact mul_nonneg (by omega) hsmb.1
+    · nlinarith[mul_nonneg (show 0 ≤ 2000-x1 by omega) hsmb.1]
+  have hprody:0 ≤ (y1-1)*retval ∧ (y1-1)*retval ≤ 8000000000000000:=by
+    constructor
+    · exact mul_nonneg (by omega) hsmb.1
+    · nlinarith[mul_nonneg (show 0 ≤ 2000-(y1-1) by omega) hsmb.1]
+  have hprodrow:0 ≤ (y2-y1+1)*(retval_2-x1*retval) ∧ (y2-y1+1)*(retval_2-x1*retval) ≤ 8000000000000000000:=by
+    constructor
+    · exact mul_nonneg (by omega) hsafe.1.1
+    · nlinarith[mul_nonneg (show 0 ≤ 2000-(y2-y1+1) by omega) hsafe.1.1]
+  intro state hh
+  constructor <;> change _ ≤ _ <;> omega
+
+private noncomputable def canonical_solver_safety_wit_56 : Prop :=
+  (
+forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
+forall (__default : (((Int × Int) × Int) × Int)),
+forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH2 : ((0 : Int) <= retval_3)) (PreH3 : (retval_3 <= 4002000000000000)) (PreH4 : (retval_2 = (RectLookup (row_l) (S) (x1) (y1) (x2) (y2)))) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= 4002000000000000)) (PreH7 : (retval = (RectLookup (sum_l) (S) (x1) (y1) (x2) (y2)))) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= (4 * (Z.pow (10) (12))))) (PreH10 : (S = (n + 1))) (PreH11 : (cells = (S * S))) (PreH12 : (1 <= n)) (PreH13 : (n <= 2000)) (PreH14 : (1 <= q)) (PreH15 : (q <= 1000000)) (PreH16 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH17 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH18 : (MatrixValuesBounded matrix_data n)) (PreH19 : (QueriesBounded queries_data n)) (PreH20 : (RawQueriesEncode queries_data raw_queries)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < q)) (PreH23 : (x1 = ((zquad_1 ((Znth i queries_data __default))) + 1))) (PreH24 : (y1 = ((zquad_2 ((Znth i queries_data __default))) + 1))) (PreH25 : (x2 = ((zquad_3 ((Znth i queries_data __default))) + 1))) (PreH26 : (y2 = ((zquad_4 ((Znth i queries_data __default))) + 1))) (PreH27 : (1 <= x1)) (PreH28 : (x1 <= x2)) (PreH29 : (x2 < S)) (PreH30 : (1 <= y1)) (PreH31 : (y1 <= y2)) (PreH32 : (y2 < S)) (PreH33 : (TablesReady matrix_data sum_l row_l col_l n S)) (PreH34 : (RectanglesBounded sum_l S (4 * (Z.pow (10) (12))))) (PreH35 : (RectanglesBounded row_l S 4002000000000000)) (PreH36 : (RectanglesBounded col_l S 4002000000000000)) (PreH37 : (RectIntermediatesSafe sum_l S)) (PreH38 : (RectIntermediatesSafe row_l S)) (PreH39 : (RectIntermediatesSafe col_l S)) (PreH40 : (QueryArithmeticSafe sum_l row_l col_l S x1 y1 x2 y2)) (PreH41 : (OutputPrefix matrix_data n queries_data result i)) ,
+  ((( &( "w" ) )) # Int64 |-> (((y2 - y1) + 1)))
+  ** (int64Array.full col (S * S) col_l)
+  ** ((( &( "cs" ) )) # Int64 |-> (retval_3))
+  ** (int64Array.full row (S * S) row_l)
+  ** ((( &( "rs" ) )) # Int64 |-> (retval_2))
+  ** (int64Array.full sum (S * S) sum_l)
+  ** ((( &( "sm" ) )) # Int64 |-> (retval))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "matrix" ) )) # Ptr |-> (matrix))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "queries" ) )) # Ptr |-> (queries))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "S" ) )) # Int |-> (S))
+  ** ((( &( "cells" ) )) # UInt |-> (cells))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "x1" ) )) # Int |-> (x1))
+  ** ((( &( "y1" ) )) # Int |-> (y1))
+  ** ((( &( "x2" ) )) # Int |-> (x2))
+  ** ((( &( "y2" ) )) # Int |-> (y2))
+  ** (int64Array.full matrix (n * n) matrix_data)
+  ** (intArray.full queries (4 * q) raw_queries)
+  ** (int64Array.seg out (0 : Int) i result)
+  ** (int64Array.undef_seg out i q)
+  ** ((( &( "sum" ) )) # Ptr |-> (sum))
+  ** ((( &( "row" ) )) # Ptr |-> (row))
+  ** ((( &( "col" ) )) # Ptr |-> (col))
+|--
   “ ((x1 * retval) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (x1 * retval)) ”
 ) ∨
@@ -1685,9 +1685,9 @@ forall (PreH1 : (retval_3 = (RectLookup (col_l) (S) (x1) (y1) (x2) (y2)))) (PreH
 )
 
 
-theorem proof_of_solver_safety_wit_54 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_54 := by
-  change canonical_solver_safety_wit_54
-  unfold canonical_solver_safety_wit_54
+theorem proof_of_solver_safety_wit_56 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_56 := by
+  change canonical_solver_safety_wit_56
+  unfold canonical_solver_safety_wit_56
   right
   intro matrix_data queries_data raw_queries n matrix q queries out values values_2 values_3 result S cells i x1 y1 x2 y2 sum row col retval retval_2 retval_3 __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41
   have hsafe:=H40

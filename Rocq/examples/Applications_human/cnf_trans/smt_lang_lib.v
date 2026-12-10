@@ -1,11 +1,6 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.micromega.Psatz.
-Require Import Permutation.
-Require Import String.
+From Stdlib Require Import ZArith Bool List.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import Psatz Permutation String.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
@@ -14,7 +9,7 @@ Local Open Scope Z_scope.
 Local Open Scope sets.
 Import ListNotations.
 Local Open Scope list.
-Require Import String.
+From Stdlib Require Import String.
 Local Open Scope string.
 
 Import naive_C_Rules.
@@ -23,8 +18,6 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human Require Import super_poly_sll2.
 
 (* Module smt_lang_enums1. *)
-
-Unset Automatic Proposition Inductives.
 
 Inductive SmtPropBop : Type :=
   | SMTPROP_AND: SmtPropBop

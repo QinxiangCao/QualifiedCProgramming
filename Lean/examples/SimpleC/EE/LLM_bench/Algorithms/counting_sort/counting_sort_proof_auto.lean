@@ -31,13 +31,13 @@ theorem proof_of_sort_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.counting_so
 theorem proof_of_sort_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_safety_wit_9 := by
   sorry
 
+theorem proof_of_sort_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_safety_wit_10 := by
+  sorry
+
 theorem proof_of_sort_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_safety_wit_11 := by
   sorry
 
 theorem proof_of_sort_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_safety_wit_12 := by
-  sorry
-
-theorem proof_of_sort_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_safety_wit_13 := by
   sorry
 
 theorem proof_of_sort_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_safety_wit_14 := by
@@ -59,6 +59,27 @@ theorem proof_of_sort_safety_wit_19 : SimpleC.EE.LLM_bench.Algorithms.counting_s
   sorry
 
 theorem proof_of_sort_safety_wit_20 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_safety_wit_20 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_21 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_safety_wit_21 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_safety_wit_22 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_23 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_safety_wit_23 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_24 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_safety_wit_24 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_safety_wit_25 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_26 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_safety_wit_26 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_27 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_safety_wit_27 := by
   sorry
 
 theorem proof_of_sort_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal.sort_partial_solve_wit_1 := by

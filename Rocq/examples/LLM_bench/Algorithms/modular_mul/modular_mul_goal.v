@@ -3,6 +3,33 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.modular_mul.modular_mul_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module modular_mul.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32], i32)%ctype
+  (fun '((_ as a), ((_ as b), (_ as modulus))) =>
+  (“ ((0 - modulus ) < a) ”
+  &&  “ (a < modulus) ”
+  &&  “ (INT_MIN < b) ”
+  &&  “ (b <= INT_MAX) ”
+  &&  “ (0 < modulus) ”
+  &&  “ ((modulus * 2 ) <= INT_MAX) ”
+  &&  emp))
+  (fun '((_ as a), ((_ as b), (_ as modulus))) retval =>
+  (“ (ModularMul a b modulus retval ) ”
+  &&  emp))
+  F.
+End modular_mul.
+End Specs.
+
+Module FnPtrSpec.
+Module modular_mul.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "modular_mul" ) ) Specs.modular_mul.default.
+End modular_mul.
+End FnPtrSpec.
+
 (*----- Function modular_mul -----*)
 
 Definition modular_mul_safety_wit_1 :=

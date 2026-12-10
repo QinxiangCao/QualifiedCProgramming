@@ -1,0 +1,4 @@
+session QCP_house_robber = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "MaxMinLib"
+  theories house_robber_goal house_robber_proof_auto house_robber_proof_manual house_robber_goal_check

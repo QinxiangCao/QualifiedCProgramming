@@ -1,4 +1,4 @@
-(coq.theory
+(rocq.theory
  (name SimpleC.SL)
- (theories AUXLib Flocq Logic MonadLib SetsClass compcert.lib
+ (theories Stdlib AUXLib Flocq Logic MonadLib SetsClass compcert.lib
   SimpleC.Common SimpleC.CoreLang))

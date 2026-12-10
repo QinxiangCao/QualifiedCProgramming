@@ -1,10 +1,7 @@
-Require Import Coq.Sets.Ensembles.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Logic.ChoiceFacts.
-Require Import Coq.Logic.ClassicalChoice.
-Require Export Coq.Classes.RelationClasses.
-Require Import Coq.Relations.Relations.
-Require Export Coq.Classes.Morphisms.
+From Stdlib Require Import Ensembles Classical_Prop ChoiceFacts ClassicalChoice.
+From Corelib Require Export RelationClasses.
+From Stdlib Require Import Relations.
+From Corelib Require Export Morphisms.
 Require Export Logic.lib.Relation_ext.
 Require Export Logic.lib.RelationPairs_ext.
 Require Import Logic.GeneralLogic.Base. (* Import for scope only *)

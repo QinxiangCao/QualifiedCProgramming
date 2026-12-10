@@ -3,6 +3,66 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32; i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i32; i64], i64)%ctype
+  (fun '((_ as n), (_ as m)) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 5000) ”
+  &&  “ (10 <= m) ”
+  &&  “ (m <= 1000000000) ”
+  &&  emp))
+  (fun '((_ as n), (_ as m)) retval =>
+  (“ (Spec n m retval ) ”
+  &&  emp))
+  F.
+End solver.
+Module free.
+Definition default : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (count: Z),
+ALL (cells: (@list (@option Z))),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (“ (0 <= count) ”
+  &&  “ (((@Zlength (@option Z)) (cells)) = count) ”
+  &&  (Int64Array.mixed_full ptr count cells )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+End free.
+Module malloc.
+Definition default : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (count: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 <= count) ”
+  &&  “ (size = (count * 8 )) ”
+  &&  emp))
+  (fun size retval =>
+  ((Int64Array.undef_full retval count )))
+  F.
+End malloc.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.default.
+End free.
+Module malloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.default.
+End malloc.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -328,6 +388,29 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (
 .
 
 Definition solver_safety_wit_20 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i < (n + 2 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (0 <= i)) (PreH7 : (i <= (n + 2 ))) (PreH8 : (((@Zlength Z) (lA)) = i)) (PreH9 : (((@Zlength Z) (lBrow)) = i)) (PreH10 : (((@Zlength Z) (lP)) = i)) (PreH11 : (lA = (Zeros (i)))) (PreH12 : (lBrow = (Zeros (i)))) (PreH13 : (lP = (Zeros (i)))),
+  (Int64Array.full P (i + 1 ) ((@app Z) (lP) (((@cons Z) (0) ((@nil Z))))) )
+  **  (Int64Array.undef_seg P (i + 1 ) (n + 2 ) )
+  **  (Int64Array.full Brow (i + 1 ) ((@app Z) (lBrow) (((@cons Z) (0) ((@nil Z))))) )
+  **  (Int64Array.undef_seg Brow (i + 1 ) (n + 2 ) )
+  **  (Int64Array.full A (i + 1 ) ((@app Z) (lA) (((@cons Z) (0) ((@nil Z))))) )
+  **  (Int64Array.undef_seg A (i + 1 ) (n + 2 ) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.undef_full Q ((2 * n ) + 4 ) )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_full pow2 (n + 2 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_21 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i >= (n + 2 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (0 <= i)) (PreH7 : (i <= (n + 2 ))) (PreH8 : (((@Zlength Z) (lA)) = i)) (PreH9 : (((@Zlength Z) (lBrow)) = i)) (PreH10 : (((@Zlength Z) (lP)) = i)) (PreH11 : (lA = (Zeros (i)))) (PreH12 : (lBrow = (Zeros (i)))) (PreH13 : (lP = (Zeros (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -350,7 +433,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_22 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 5000)) (PreH3 : (10 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (0 <= i)) (PreH6 : (i <= ((2 * n ) + 4 ))) (PreH7 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH8 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH10 : (lA = (Zeros ((n + 2 ))))) (PreH11 : (lBrow = (Zeros ((n + 2 ))))) (PreH12 : (lP = (Zeros ((n + 2 ))))) (PreH13 : (((@Zlength Z) (lQ)) = i)) (PreH14 : (lQ = (Zeros (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -371,7 +454,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT_MIN) <= ((2 * n ) + 4 )) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_23 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 5000)) (PreH3 : (10 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (0 <= i)) (PreH6 : (i <= ((2 * n ) + 4 ))) (PreH7 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH8 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH10 : (lA = (Zeros ((n + 2 ))))) (PreH11 : (lBrow = (Zeros ((n + 2 ))))) (PreH12 : (lP = (Zeros ((n + 2 ))))) (PreH13 : (((@Zlength Z) (lQ)) = i)) (PreH14 : (lQ = (Zeros (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -392,7 +475,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT_MIN) <= (2 * n )) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_24 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 5000)) (PreH3 : (10 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (0 <= i)) (PreH6 : (i <= ((2 * n ) + 4 ))) (PreH7 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH8 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH10 : (lA = (Zeros ((n + 2 ))))) (PreH11 : (lBrow = (Zeros ((n + 2 ))))) (PreH12 : (lP = (Zeros ((n + 2 ))))) (PreH13 : (((@Zlength Z) (lQ)) = i)) (PreH14 : (lQ = (Zeros (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -413,7 +496,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_25 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 5000)) (PreH3 : (10 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (0 <= i)) (PreH6 : (i <= ((2 * n ) + 4 ))) (PreH7 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH8 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH10 : (lA = (Zeros ((n + 2 ))))) (PreH11 : (lBrow = (Zeros ((n + 2 ))))) (PreH12 : (lP = (Zeros ((n + 2 ))))) (PreH13 : (((@Zlength Z) (lQ)) = i)) (PreH14 : (lQ = (Zeros (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -434,7 +517,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT_MIN) <= 4) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_26 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i < ((2 * n ) + 4 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (0 <= i)) (PreH7 : (i <= ((2 * n ) + 4 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = i)) (PreH15 : (lQ = (Zeros (i)))),
   (Int64Array.full Q (i + 1 ) ((@app Z) (lQ) (((@cons Z) (0) ((@nil Z))))) )
   **  (Int64Array.undef_seg Q (i + 1 ) ((2 * n ) + 4 ) )
@@ -455,7 +538,28 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_27 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i < ((2 * n ) + 4 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (0 <= i)) (PreH7 : (i <= ((2 * n ) + 4 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = i)) (PreH15 : (lQ = (Zeros (i)))),
+  (Int64Array.full Q (i + 1 ) ((@app Z) (lQ) (((@cons Z) (0) ((@nil Z))))) )
+  **  (Int64Array.undef_seg Q (i + 1 ) ((2 * n ) + 4 ) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_full pow2 (n + 2 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_28 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i < ((2 * n ) + 4 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (0 <= i)) (PreH7 : (i <= ((2 * n ) + 4 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = i)) (PreH15 : (lQ = (Zeros (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -476,7 +580,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_29 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i >= ((2 * n ) + 4 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (0 <= i)) (PreH7 : (i <= ((2 * n ) + 4 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = i)) (PreH15 : (lQ = (Zeros (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -497,7 +601,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_30 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i >= ((2 * n ) + 4 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (0 <= i)) (PreH7 : (i <= ((2 * n ) + 4 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = i)) (PreH15 : (lQ = (Zeros (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -518,7 +622,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_31 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i >= ((2 * n ) + 4 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (0 <= i)) (PreH7 : (i <= ((2 * n ) + 4 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = i)) (PreH15 : (lQ = (Zeros (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -539,7 +643,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_32 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i >= ((2 * n ) + 4 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (0 <= i)) (PreH7 : (i <= ((2 * n ) + 4 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = i)) (PreH15 : (lQ = (Zeros (i)))),
   (((pow2 + (0 * sizeof(INT64)))) # Int64  |-> (1 % ( m ) ))
   **  (Int64Array.undef_seg pow2 1 (n + 2 ) )
@@ -560,7 +664,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_31 :=
+Definition solver_safety_wit_33 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (lpow2: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= (n + 1 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (lQ = (Zeros (((2 * n ) + 4 ))))) (PreH16 : (((@Zlength Z) (lpow2)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))),
   (Int64Array.full pow2 (i + 1 ) ((@app Z) (lpow2) (((@cons Z) ((((Znth (i - 1 ) lpow2 0) * 2 ) % ( m ) )) ((@nil Z))))) )
   **  (Int64Array.undef_seg pow2 (i + 1 ) (n + 2 ) )
@@ -581,7 +685,28 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_32 :=
+Definition solver_safety_wit_34 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (lpow2: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= (n + 1 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (lQ = (Zeros (((2 * n ) + 4 ))))) (PreH16 : (((@Zlength Z) (lpow2)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))),
+  (Int64Array.full pow2 (i + 1 ) ((@app Z) (lpow2) (((@cons Z) ((((Znth (i - 1 ) lpow2 0) * 2 ) % ( m ) )) ((@nil Z))))) )
+  **  (Int64Array.undef_seg pow2 (i + 1 ) (n + 2 ) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_35 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (lpow2: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= (n + 1 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (lQ = (Zeros (((2 * n ) + 4 ))))) (PreH16 : (((@Zlength Z) (lpow2)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))),
   (Int64Array.full pow2 i lpow2 )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -602,7 +727,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_33 :=
+Definition solver_safety_wit_36 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (lpow2: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= (n + 1 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (lQ = (Zeros (((2 * n ) + 4 ))))) (PreH16 : (((@Zlength Z) (lpow2)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))),
   (Int64Array.full pow2 i lpow2 )
@@ -644,7 +769,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT64_MIN) <= ((Znth (i - 1 ) lpow2 0) * 2 )) ”
 ).
 
-Definition solver_safety_wit_33_split_goal_1 :=
+Definition solver_safety_wit_36_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (lpow2: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= (n + 1 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (lQ = (Zeros (((2 * n ) + 4 ))))) (PreH16 : (((@Zlength Z) (lpow2)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))),
   (Int64Array.full pow2 i lpow2 )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -664,7 +789,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   “ (((Znth (i - 1 ) lpow2 0) * 2 ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_33_split_goal_2 :=
+Definition solver_safety_wit_36_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (lpow2: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= (n + 1 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (lQ = (Zeros (((2 * n ) + 4 ))))) (PreH16 : (((@Zlength Z) (lpow2)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))),
   (Int64Array.full pow2 i lpow2 )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -684,7 +809,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   “ ((INT64_MIN) <= ((Znth (i - 1 ) lpow2 0) * 2 )) ”
 .
 
-Definition solver_safety_wit_34 :=
+Definition solver_safety_wit_37 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (lpow2: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= (n + 1 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (lQ = (Zeros (((2 * n ) + 4 ))))) (PreH16 : (((@Zlength Z) (lpow2)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -705,7 +830,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition solver_safety_wit_35 :=
+Definition solver_safety_wit_38 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (lpow2: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= (n + 1 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (lQ = (Zeros (((2 * n ) + 4 ))))) (PreH16 : (((@Zlength Z) (lpow2)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -726,7 +851,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_36 :=
+Definition solver_safety_wit_39 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (lpow2: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= (n + 1 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (lQ = (Zeros (((2 * n ) + 4 ))))) (PreH16 : (((@Zlength Z) (lpow2)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))),
   (Int64Array.full pow2 i lpow2 )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -747,7 +872,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_37 :=
+Definition solver_safety_wit_40 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@list Z)) (lpow2: (@list Z)) (i: Z) (A: Z) (Brow: Z) (P: Z) (Q: Z) (pow2: Z)  (PreH1 : (i > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= (n + 1 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH11 : (lA = (Zeros ((n + 2 ))))) (PreH12 : (lBrow = (Zeros ((n + 2 ))))) (PreH13 : (lP = (Zeros ((n + 2 ))))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (lQ = (Zeros (((2 * n ) + 4 ))))) (PreH16 : (((@Zlength Z) (lpow2)) = i)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < i)) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -768,7 +893,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (lQ: (@l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_38 :=
+Definition solver_safety_wit_41 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= (n + 1 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH10 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH11 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH12 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH14 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH15 : (lQ = (DPQ (m) (n) ((i - 1 ))))),
   ((( &( "blocked" ) )) # Int64  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -790,7 +915,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_39 :=
+Definition solver_safety_wit_42 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= (n + 1 ))) (PreH8 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH9 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH10 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH11 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH12 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH14 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH15 : (lQ = (DPQ (m) (n) ((i - 1 ))))),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "blocked" ) )) # Int64  |-> 0)
@@ -813,7 +938,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_40 :=
+Definition solver_safety_wit_43 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "d" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -837,7 +962,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (i - j )) ”
 .
 
-Definition solver_safety_wit_41 :=
+Definition solver_safety_wit_44 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "w" ) )) # Int64  |->_)
   **  ((( &( "d" ) )) # Int  |-> (i - j ))
@@ -862,7 +987,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_42 :=
+Definition solver_safety_wit_45 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "w" ) )) # Int64  |->_)
   **  ((( &( "d" ) )) # Int  |-> (i - j ))
@@ -887,7 +1012,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_43 :=
+Definition solver_safety_wit_46 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "z0" ) )) # Int  |->_)
   **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
@@ -913,7 +1038,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (2 <> 0) ”
 .
 
-Definition solver_safety_wit_44 :=
+Definition solver_safety_wit_47 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "z0" ) )) # Int  |->_)
   **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
@@ -939,7 +1064,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (((i - j ) + j ) + 2 )) ”
 .
 
-Definition solver_safety_wit_45 :=
+Definition solver_safety_wit_48 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "z0" ) )) # Int  |->_)
   **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
@@ -965,7 +1090,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= ((i - j ) + j )) ”
 .
 
-Definition solver_safety_wit_46 :=
+Definition solver_safety_wit_49 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "z0" ) )) # Int  |->_)
   **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
@@ -991,7 +1116,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_47 :=
+Definition solver_safety_wit_50 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "z0" ) )) # Int  |->_)
   **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
@@ -1017,7 +1142,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_48 :=
+Definition solver_safety_wit_51 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "Lmax" ) )) # Int  |->_)
@@ -1071,7 +1196,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) )) ”
 ).
 
-Definition solver_safety_wit_48_split_goal_1 :=
+Definition solver_safety_wit_51_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "Lmax" ) )) # Int  |->_)
   **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
@@ -1097,7 +1222,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_48_split_goal_2 :=
+Definition solver_safety_wit_51_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "Lmax" ) )) # Int  |->_)
   **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
@@ -1123,7 +1248,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT_MIN) <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) )) ”
 .
 
-Definition solver_safety_wit_49 :=
+Definition solver_safety_wit_52 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
   **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
@@ -1150,245 +1275,6 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_50 :=
-forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
-  (Int64Array.full pow2 (n + 1 ) lpow2 )
-  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
-  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
-  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
-  **  ((( &( "d" ) )) # Int  |-> (i - j ))
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int64  |-> m)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
-  **  ((( &( "A" ) )) # Ptr  |-> A)
-  **  (Int64Array.full A (n + 2 ) lA )
-  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
-  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
-  **  ((( &( "Q" ) )) # Ptr  |-> Q)
-  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
-  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
-  **  (Int64Array.full Brow (n + 2 ) lBrow )
-  **  ((( &( "P" ) )) # Ptr  |-> P)
-  **  (Int64Array.full P (n + 2 ) lP )
-|--
-  “ ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) <> (INT64_MIN)) \/ (m <> (-1))) ”
-  &&  “ (m <> 0) ”
-.
-
-Definition solver_safety_wit_51 :=
-(
-forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
-  (Int64Array.full pow2 (n + 1 ) lpow2 )
-  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
-  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
-  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
-  **  ((( &( "d" ) )) # Int  |-> (i - j ))
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int64  |-> m)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
-  **  ((( &( "A" ) )) # Ptr  |-> A)
-  **  (Int64Array.full A (n + 2 ) lA )
-  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
-  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
-  **  ((( &( "Q" ) )) # Ptr  |-> Q)
-  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
-  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
-  **  (Int64Array.full Brow (n + 2 ) lBrow )
-  **  ((( &( "P" ) )) # Ptr  |-> P)
-  **  (Int64Array.full P (n + 2 ) lP )
-|--
-  “ (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m )) ”
-) \/
-(
-forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
-  (Int64Array.full pow2 (n + 1 ) lpow2 )
-  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
-  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
-  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
-  **  ((( &( "d" ) )) # Int  |-> (i - j ))
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int64  |-> m)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
-  **  ((( &( "A" ) )) # Ptr  |-> A)
-  **  (Int64Array.full A (n + 2 ) lA )
-  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
-  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
-  **  ((( &( "Q" ) )) # Ptr  |-> Q)
-  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
-  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
-  **  (Int64Array.full Brow (n + 2 ) lBrow )
-  **  ((( &( "P" ) )) # Ptr  |-> P)
-  **  (Int64Array.full P (n + 2 ) lP )
-|--
-  “ (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m )) ”
-).
-
-Definition solver_safety_wit_51_split_goal_1 :=
-forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
-  (Int64Array.full pow2 (n + 1 ) lpow2 )
-  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
-  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
-  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
-  **  ((( &( "d" ) )) # Int  |-> (i - j ))
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int64  |-> m)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
-  **  ((( &( "A" ) )) # Ptr  |-> A)
-  **  (Int64Array.full A (n + 2 ) lA )
-  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
-  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
-  **  ((( &( "Q" ) )) # Ptr  |-> Q)
-  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
-  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
-  **  (Int64Array.full Brow (n + 2 ) lBrow )
-  **  ((( &( "P" ) )) # Ptr  |-> P)
-  **  (Int64Array.full P (n + 2 ) lP )
-|--
-  “ (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) <= INT64_MAX) ”
-.
-
-Definition solver_safety_wit_51_split_goal_2 :=
-forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
-  (Int64Array.full pow2 (n + 1 ) lpow2 )
-  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
-  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
-  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
-  **  ((( &( "d" ) )) # Int  |-> (i - j ))
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int64  |-> m)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
-  **  ((( &( "A" ) )) # Ptr  |-> A)
-  **  (Int64Array.full A (n + 2 ) lA )
-  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
-  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
-  **  ((( &( "Q" ) )) # Ptr  |-> Q)
-  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
-  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
-  **  (Int64Array.full Brow (n + 2 ) lBrow )
-  **  ((( &( "P" ) )) # Ptr  |-> P)
-  **  (Int64Array.full P (n + 2 ) lP )
-|--
-  “ ((INT64_MIN) <= ((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m )) ”
-.
-
-Definition solver_safety_wit_52 :=
-(
-forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
-  (Int64Array.full pow2 (n + 1 ) lpow2 )
-  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
-  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
-  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
-  **  ((( &( "d" ) )) # Int  |-> (i - j ))
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int64  |-> m)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
-  **  ((( &( "A" ) )) # Ptr  |-> A)
-  **  (Int64Array.full A (n + 2 ) lA )
-  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
-  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
-  **  ((( &( "Q" ) )) # Ptr  |-> Q)
-  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
-  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
-  **  (Int64Array.full Brow (n + 2 ) lBrow )
-  **  ((( &( "P" ) )) # Ptr  |-> P)
-  **  (Int64Array.full P (n + 2 ) lP )
-|--
-  “ ((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) )) ”
-) \/
-(
-forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
-  (Int64Array.full pow2 (n + 1 ) lpow2 )
-  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
-  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
-  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
-  **  ((( &( "d" ) )) # Int  |-> (i - j ))
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int64  |-> m)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
-  **  ((( &( "A" ) )) # Ptr  |-> A)
-  **  (Int64Array.full A (n + 2 ) lA )
-  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
-  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
-  **  ((( &( "Q" ) )) # Ptr  |-> Q)
-  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
-  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
-  **  (Int64Array.full Brow (n + 2 ) lBrow )
-  **  ((( &( "P" ) )) # Ptr  |-> P)
-  **  (Int64Array.full P (n + 2 ) lP )
-|--
-  “ ((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) )) ”
-).
-
-Definition solver_safety_wit_52_split_goal_1 :=
-forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
-  (Int64Array.full pow2 (n + 1 ) lpow2 )
-  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
-  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
-  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
-  **  ((( &( "d" ) )) # Int  |-> (i - j ))
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int64  |-> m)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
-  **  ((( &( "A" ) )) # Ptr  |-> A)
-  **  (Int64Array.full A (n + 2 ) lA )
-  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
-  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
-  **  ((( &( "Q" ) )) # Ptr  |-> Q)
-  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
-  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
-  **  (Int64Array.full Brow (n + 2 ) lBrow )
-  **  ((( &( "P" ) )) # Ptr  |-> P)
-  **  (Int64Array.full P (n + 2 ) lP )
-|--
-  “ ((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) <= INT64_MAX) ”
-.
-
-Definition solver_safety_wit_52_split_goal_2 :=
-forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
-  (Int64Array.full pow2 (n + 1 ) lpow2 )
-  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
-  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
-  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
-  **  ((( &( "d" ) )) # Int  |-> (i - j ))
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int64  |-> m)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
-  **  ((( &( "A" ) )) # Ptr  |-> A)
-  **  (Int64Array.full A (n + 2 ) lA )
-  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
-  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
-  **  ((( &( "Q" ) )) # Ptr  |-> Q)
-  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
-  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
-  **  (Int64Array.full Brow (n + 2 ) lBrow )
-  **  ((( &( "P" ) )) # Ptr  |-> P)
-  **  (Int64Array.full P (n + 2 ) lP )
-|--
-  “ ((INT64_MIN) <= (((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) )) ”
-.
-
 Definition solver_safety_wit_53 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full pow2 (n + 1 ) lpow2 )
@@ -1412,7 +1298,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   **  ((( &( "P" ) )) # Ptr  |-> P)
   **  (Int64Array.full P (n + 2 ) lP )
 |--
-  “ ((1 <> (INT64_MIN)) \/ (m <> (-1))) ”
+  “ ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) <> (INT64_MIN)) \/ (m <> (-1))) ”
   &&  “ (m <> 0) ”
 .
 
@@ -1440,6 +1326,245 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   **  ((( &( "P" ) )) # Ptr  |-> P)
   **  (Int64Array.full P (n + 2 ) lP )
 |--
+  “ (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m )) ”
+) \/
+(
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
+  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
+  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
+  **  ((( &( "d" ) )) # Int  |-> (i - j ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m )) ”
+).
+
+Definition solver_safety_wit_54_split_goal_1 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
+  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
+  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
+  **  ((( &( "d" ) )) # Int  |-> (i - j ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) <= INT64_MAX) ”
+.
+
+Definition solver_safety_wit_54_split_goal_2 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
+  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
+  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
+  **  ((( &( "d" ) )) # Int  |-> (i - j ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ ((INT64_MIN) <= ((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m )) ”
+.
+
+Definition solver_safety_wit_55 :=
+(
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
+  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
+  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
+  **  ((( &( "d" ) )) # Int  |-> (i - j ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ ((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) )) ”
+) \/
+(
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
+  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
+  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
+  **  ((( &( "d" ) )) # Int  |-> (i - j ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ ((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) )) ”
+).
+
+Definition solver_safety_wit_55_split_goal_1 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
+  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
+  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
+  **  ((( &( "d" ) )) # Int  |-> (i - j ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ ((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) <= INT64_MAX) ”
+.
+
+Definition solver_safety_wit_55_split_goal_2 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
+  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
+  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
+  **  ((( &( "d" ) )) # Int  |-> (i - j ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ ((INT64_MIN) <= (((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) )) ”
+.
+
+Definition solver_safety_wit_56 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
+  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
+  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
+  **  ((( &( "d" ) )) # Int  |-> (i - j ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ ((1 <> (INT64_MIN)) \/ (m <> (-1))) ”
+  &&  “ (m <> 0) ”
+.
+
+Definition solver_safety_wit_57 :=
+(
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
+  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
+  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
+  **  ((( &( "d" ) )) # Int  |-> (i - j ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
   “ (((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= ((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) )) ”
 ) \/
@@ -1470,7 +1595,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= ((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) )) ”
 ).
 
-Definition solver_safety_wit_54_split_goal_1 :=
+Definition solver_safety_wit_57_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full pow2 (n + 1 ) lpow2 )
   **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
@@ -1496,7 +1621,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ (((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_54_split_goal_2 :=
+Definition solver_safety_wit_57_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full pow2 (n + 1 ) lpow2 )
   **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
@@ -1522,7 +1647,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= ((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) )) ”
 .
 
-Definition solver_safety_wit_55 :=
+Definition solver_safety_wit_58 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full pow2 (n + 1 ) lpow2 )
   **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
@@ -1549,96 +1674,13 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_56 :=
-forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
-  ((( &( "D" ) )) # Int  |->_)
-  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
-  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
-  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
-  **  ((( &( "w" ) )) # Int64  |-> (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ))
-  **  ((( &( "d" ) )) # Int  |-> (i - j ))
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int64  |-> m)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
-  **  ((( &( "A" ) )) # Ptr  |-> A)
-  **  (Int64Array.full A (n + 2 ) lA )
-  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
-  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
-  **  ((( &( "Q" ) )) # Ptr  |-> Q)
-  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
-  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
-  **  (Int64Array.full Brow (n + 2 ) lBrow )
-  **  ((( &( "P" ) )) # Ptr  |-> P)
-  **  (Int64Array.full P (n + 2 ) lP )
-|--
-  “ ((((i - j ) - j ) - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((i - j ) - j ) - 1 )) ”
-.
-
-Definition solver_safety_wit_57 :=
-forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
-  ((( &( "D" ) )) # Int  |->_)
-  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
-  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
-  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
-  **  ((( &( "w" ) )) # Int64  |-> (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ))
-  **  ((( &( "d" ) )) # Int  |-> (i - j ))
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int64  |-> m)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
-  **  ((( &( "A" ) )) # Ptr  |-> A)
-  **  (Int64Array.full A (n + 2 ) lA )
-  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
-  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
-  **  ((( &( "Q" ) )) # Ptr  |-> Q)
-  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
-  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
-  **  (Int64Array.full Brow (n + 2 ) lBrow )
-  **  ((( &( "P" ) )) # Ptr  |-> P)
-  **  (Int64Array.full P (n + 2 ) lP )
-|--
-  “ (((i - j ) - j ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((i - j ) - j )) ”
-.
-
-Definition solver_safety_wit_58 :=
-forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
-  ((( &( "D" ) )) # Int  |->_)
-  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
-  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
-  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
-  **  ((( &( "w" ) )) # Int64  |-> (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ))
-  **  ((( &( "d" ) )) # Int  |-> (i - j ))
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int64  |-> m)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
-  **  ((( &( "A" ) )) # Ptr  |-> A)
-  **  (Int64Array.full A (n + 2 ) lA )
-  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
-  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
-  **  ((( &( "Q" ) )) # Ptr  |-> Q)
-  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
-  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
-  **  (Int64Array.full Brow (n + 2 ) lBrow )
-  **  ((( &( "P" ) )) # Ptr  |-> P)
-  **  (Int64Array.full P (n + 2 ) lP )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
 Definition solver_safety_wit_59 :=
-forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH2 : (j < i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= i)) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH14 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH15 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH16 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH19 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH20 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH21 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH22 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "D" ) )) # Int  |->_)
+  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
   **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
   **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
-  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
+  **  ((( &( "w" ) )) # Int64  |-> (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ))
   **  ((( &( "d" ) )) # Int  |-> (i - j ))
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -1648,7 +1690,6 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   **  ((( &( "A" ) )) # Ptr  |-> A)
   **  (Int64Array.full A (n + 2 ) lA )
   **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
-  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
   **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
   **  ((( &( "Q" ) )) # Ptr  |-> Q)
   **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
@@ -1662,6 +1703,90 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
 .
 
 Definition solver_safety_wit_60 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  ((( &( "D" ) )) # Int  |->_)
+  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
+  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
+  **  ((( &( "w" ) )) # Int64  |-> (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ))
+  **  ((( &( "d" ) )) # Int  |-> (i - j ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ (((i - j ) - j ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((i - j ) - j )) ”
+.
+
+Definition solver_safety_wit_61 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  ((( &( "D" ) )) # Int  |->_)
+  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
+  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
+  **  ((( &( "w" ) )) # Int64  |-> (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ))
+  **  ((( &( "d" ) )) # Int  |-> (i - j ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_62 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH2 : (j < i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= i)) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH14 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH15 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH16 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH19 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH20 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH21 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH22 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  ((( &( "D" ) )) # Int  |->_)
+  **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
+  **  ((( &( "z0" ) )) # Int  |-> ((((i - j ) + j ) + 2 ) ÷ 2 ))
+  **  ((( &( "w" ) )) # Int64  |-> (1 % ( m ) ))
+  **  ((( &( "d" ) )) # Int  |-> (i - j ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ ((((i - j ) - j ) - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((i - j ) - j ) - 1 )) ”
+.
+
+Definition solver_safety_wit_63 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH2 : (j < i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= i)) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH14 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH15 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH16 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH19 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH20 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH21 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH22 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "D" ) )) # Int  |->_)
   **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
@@ -1689,7 +1814,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= ((i - j ) - j )) ”
 .
 
-Definition solver_safety_wit_61 :=
+Definition solver_safety_wit_64 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH2 : (j < i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= i)) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH14 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH15 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH16 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH19 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH20 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH21 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH22 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "D" ) )) # Int  |->_)
   **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
@@ -1717,7 +1842,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_62 :=
+Definition solver_safety_wit_65 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (i >= INT_MIN)) (PreH16 : (n >= INT_MIN)) (PreH17 : ((i - j ) >= INT_MIN)) (PreH18 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH19 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH20 : (j < i)) (PreH21 : (1 <= n)) (PreH22 : (n <= 5000)) (PreH23 : (10 <= m)) (PreH24 : (m <= 1000000000)) (PreH25 : (1 <= i)) (PreH26 : (i <= n)) (PreH27 : (1 <= j)) (PreH28 : (j <= i)) (PreH29 : (0 <= blocked)) (PreH30 : (blocked < m)) (PreH31 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH32 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH33 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH34 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH36 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH37 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH38 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH39 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH40 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "D" ) )) # Int  |-> (((i - j ) - j ) - 1 ))
   **  (Int64Array.full pow2 (n + 1 ) lpow2 )
@@ -1745,7 +1870,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_63 :=
+Definition solver_safety_wit_66 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH2 : (j < i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= i)) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH14 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH15 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH16 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH19 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH20 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH21 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH22 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "D" ) )) # Int  |-> (((i - j ) - j ) - 1 ))
   **  ((( &( "Lmax" ) )) # Int  |-> ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))
@@ -1773,7 +1898,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_64 :=
+Definition solver_safety_wit_67 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) <= INT64_MAX)) (PreH4 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) >= INT64_MIN)) (PreH5 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH6 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH7 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH8 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH9 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH10 : (blocked <= INT64_MAX)) (PreH11 : (m <= INT64_MAX)) (PreH12 : ((1 % ( m ) ) <= INT64_MAX)) (PreH13 : (blocked >= INT64_MIN)) (PreH14 : (m >= INT64_MIN)) (PreH15 : ((1 % ( m ) ) >= INT64_MIN)) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : ((i - j ) <= INT_MAX)) (PreH20 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : ((i - j ) >= INT_MIN)) (PreH25 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH26 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH27 : (j < i)) (PreH28 : (1 <= n)) (PreH29 : (n <= 5000)) (PreH30 : (10 <= m)) (PreH31 : (m <= 1000000000)) (PreH32 : (1 <= i)) (PreH33 : (i <= n)) (PreH34 : (1 <= j)) (PreH35 : (j <= i)) (PreH36 : (0 <= blocked)) (PreH37 : (blocked < m)) (PreH38 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH39 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH40 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH41 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH42 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH43 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH44 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH45 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH46 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH47 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Q ((2 * n ) + 4 ) lQ )
   **  ((( &( "D" ) )) # Int  |-> (((i - j ) - j ) - 1 ))
@@ -1801,7 +1926,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_65 :=
+Definition solver_safety_wit_68 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) <= INT64_MAX)) (PreH4 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) >= INT64_MIN)) (PreH5 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH6 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH7 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH8 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH9 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH10 : (blocked <= INT64_MAX)) (PreH11 : (m <= INT64_MAX)) (PreH12 : ((1 % ( m ) ) <= INT64_MAX)) (PreH13 : (blocked >= INT64_MIN)) (PreH14 : (m >= INT64_MIN)) (PreH15 : ((1 % ( m ) ) >= INT64_MIN)) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : ((i - j ) <= INT_MAX)) (PreH20 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : ((i - j ) >= INT_MIN)) (PreH25 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH26 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH27 : (j < i)) (PreH28 : (1 <= n)) (PreH29 : (n <= 5000)) (PreH30 : (10 <= m)) (PreH31 : (m <= 1000000000)) (PreH32 : (1 <= i)) (PreH33 : (i <= n)) (PreH34 : (1 <= j)) (PreH35 : (j <= i)) (PreH36 : (0 <= blocked)) (PreH37 : (blocked < m)) (PreH38 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH39 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH40 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH41 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH42 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH43 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH44 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH45 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH46 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH47 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Q ((2 * n ) + 4 ) lQ )
@@ -1857,7 +1982,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) )) ”
 ).
 
-Definition solver_safety_wit_65_split_goal_1 :=
+Definition solver_safety_wit_68_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) <= INT64_MAX)) (PreH4 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) >= INT64_MIN)) (PreH5 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH6 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH7 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH8 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH9 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH10 : (blocked <= INT64_MAX)) (PreH11 : (m <= INT64_MAX)) (PreH12 : ((1 % ( m ) ) <= INT64_MAX)) (PreH13 : (blocked >= INT64_MIN)) (PreH14 : (m >= INT64_MIN)) (PreH15 : ((1 % ( m ) ) >= INT64_MIN)) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : ((i - j ) <= INT_MAX)) (PreH20 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : ((i - j ) >= INT_MIN)) (PreH25 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH26 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH27 : (j < i)) (PreH28 : (1 <= n)) (PreH29 : (n <= 5000)) (PreH30 : (10 <= m)) (PreH31 : (m <= 1000000000)) (PreH32 : (1 <= i)) (PreH33 : (i <= n)) (PreH34 : (1 <= j)) (PreH35 : (j <= i)) (PreH36 : (0 <= blocked)) (PreH37 : (blocked < m)) (PreH38 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH39 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH40 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH41 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH42 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH43 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH44 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH45 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH46 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH47 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Q ((2 * n ) + 4 ) lQ )
   **  ((( &( "D" ) )) # Int  |-> (((i - j ) - j ) - 1 ))
@@ -1884,7 +2009,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ (((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_65_split_goal_2 :=
+Definition solver_safety_wit_68_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) <= INT64_MAX)) (PreH4 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) >= INT64_MIN)) (PreH5 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH6 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH7 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH8 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH9 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH10 : (blocked <= INT64_MAX)) (PreH11 : (m <= INT64_MAX)) (PreH12 : ((1 % ( m ) ) <= INT64_MAX)) (PreH13 : (blocked >= INT64_MIN)) (PreH14 : (m >= INT64_MIN)) (PreH15 : ((1 % ( m ) ) >= INT64_MIN)) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : ((i - j ) <= INT_MAX)) (PreH20 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : ((i - j ) >= INT_MIN)) (PreH25 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH26 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH27 : (j < i)) (PreH28 : (1 <= n)) (PreH29 : (n <= 5000)) (PreH30 : (10 <= m)) (PreH31 : (m <= 1000000000)) (PreH32 : (1 <= i)) (PreH33 : (i <= n)) (PreH34 : (1 <= j)) (PreH35 : (j <= i)) (PreH36 : (0 <= blocked)) (PreH37 : (blocked < m)) (PreH38 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH39 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH40 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH41 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH42 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH43 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH44 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH45 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH46 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH47 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Q ((2 * n ) + 4 ) lQ )
   **  ((( &( "D" ) )) # Int  |-> (((i - j ) - j ) - 1 ))
@@ -1911,7 +2036,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) )) ”
 .
 
-Definition solver_safety_wit_66 :=
+Definition solver_safety_wit_69 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH21 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH22 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH23 : (j < i)) (PreH24 : (1 <= n)) (PreH25 : (n <= 5000)) (PreH26 : (10 <= m)) (PreH27 : (m <= 1000000000)) (PreH28 : (1 <= i)) (PreH29 : (i <= n)) (PreH30 : (1 <= j)) (PreH31 : (j <= i)) (PreH32 : (0 <= blocked)) (PreH33 : (blocked < m)) (PreH34 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH37 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH38 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH39 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH40 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH41 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH42 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH43 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Q ((2 * n ) + 4 ) lQ )
   **  ((( &( "D" ) )) # Int  |-> (((i - j ) - j ) - 1 ))
@@ -1939,7 +2064,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_67 :=
+Definition solver_safety_wit_70 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH21 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH22 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH23 : (j < i)) (PreH24 : (1 <= n)) (PreH25 : (n <= 5000)) (PreH26 : (10 <= m)) (PreH27 : (m <= 1000000000)) (PreH28 : (1 <= i)) (PreH29 : (i <= n)) (PreH30 : (1 <= j)) (PreH31 : (j <= i)) (PreH32 : (0 <= blocked)) (PreH33 : (blocked < m)) (PreH34 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH37 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH38 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH39 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH40 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH41 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH42 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH43 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Q ((2 * n ) + 4 ) lQ )
@@ -1995,7 +2120,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= ((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) )) ”
 ).
 
-Definition solver_safety_wit_67_split_goal_1 :=
+Definition solver_safety_wit_70_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH21 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH22 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH23 : (j < i)) (PreH24 : (1 <= n)) (PreH25 : (n <= 5000)) (PreH26 : (10 <= m)) (PreH27 : (m <= 1000000000)) (PreH28 : (1 <= i)) (PreH29 : (i <= n)) (PreH30 : (1 <= j)) (PreH31 : (j <= i)) (PreH32 : (0 <= blocked)) (PreH33 : (blocked < m)) (PreH34 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH37 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH38 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH39 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH40 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH41 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH42 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH43 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Q ((2 * n ) + 4 ) lQ )
   **  ((( &( "D" ) )) # Int  |-> (((i - j ) - j ) - 1 ))
@@ -2022,7 +2147,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ (((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_67_split_goal_2 :=
+Definition solver_safety_wit_70_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH21 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH22 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH23 : (j < i)) (PreH24 : (1 <= n)) (PreH25 : (n <= 5000)) (PreH26 : (10 <= m)) (PreH27 : (m <= 1000000000)) (PreH28 : (1 <= i)) (PreH29 : (i <= n)) (PreH30 : (1 <= j)) (PreH31 : (j <= i)) (PreH32 : (0 <= blocked)) (PreH33 : (blocked < m)) (PreH34 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH37 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH38 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH39 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH40 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH41 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH42 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH43 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Q ((2 * n ) + 4 ) lQ )
   **  ((( &( "D" ) )) # Int  |-> (((i - j ) - j ) - 1 ))
@@ -2049,7 +2174,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= ((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) )) ”
 .
 
-Definition solver_safety_wit_68 :=
+Definition solver_safety_wit_71 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) <= INT64_MAX)) (PreH4 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) >= INT64_MIN)) (PreH5 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH6 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH7 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH8 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH9 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH10 : (blocked <= INT64_MAX)) (PreH11 : (m <= INT64_MAX)) (PreH12 : ((1 % ( m ) ) <= INT64_MAX)) (PreH13 : (blocked >= INT64_MIN)) (PreH14 : (m >= INT64_MIN)) (PreH15 : ((1 % ( m ) ) >= INT64_MIN)) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : ((i - j ) <= INT_MAX)) (PreH20 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : ((i - j ) >= INT_MIN)) (PreH25 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH26 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH27 : (j < i)) (PreH28 : (1 <= n)) (PreH29 : (n <= 5000)) (PreH30 : (10 <= m)) (PreH31 : (m <= 1000000000)) (PreH32 : (1 <= i)) (PreH33 : (i <= n)) (PreH34 : (1 <= j)) (PreH35 : (j <= i)) (PreH36 : (0 <= blocked)) (PreH37 : (blocked < m)) (PreH38 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH39 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH40 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH41 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH42 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH43 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH44 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH45 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH46 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH47 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
   **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
@@ -2077,7 +2202,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_69 :=
+Definition solver_safety_wit_72 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) <= INT64_MAX)) (PreH4 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) >= INT64_MIN)) (PreH5 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH6 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH7 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH8 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH9 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH10 : (blocked <= INT64_MAX)) (PreH11 : (m <= INT64_MAX)) (PreH12 : ((1 % ( m ) ) <= INT64_MAX)) (PreH13 : (blocked >= INT64_MIN)) (PreH14 : (m >= INT64_MIN)) (PreH15 : ((1 % ( m ) ) >= INT64_MIN)) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : ((i - j ) <= INT_MAX)) (PreH20 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : ((i - j ) >= INT_MIN)) (PreH25 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH26 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH27 : (j < i)) (PreH28 : (1 <= n)) (PreH29 : (n <= 5000)) (PreH30 : (10 <= m)) (PreH31 : (m <= 1000000000)) (PreH32 : (1 <= i)) (PreH33 : (i <= n)) (PreH34 : (1 <= j)) (PreH35 : (j <= i)) (PreH36 : (0 <= blocked)) (PreH37 : (blocked < m)) (PreH38 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH39 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH40 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH41 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH42 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH43 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH44 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH45 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH46 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH47 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
@@ -2133,7 +2258,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= ((Znth j lA 0) * (((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) )) ”
 ).
 
-Definition solver_safety_wit_69_split_goal_1 :=
+Definition solver_safety_wit_72_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) <= INT64_MAX)) (PreH4 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) >= INT64_MIN)) (PreH5 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH6 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH7 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH8 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH9 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH10 : (blocked <= INT64_MAX)) (PreH11 : (m <= INT64_MAX)) (PreH12 : ((1 % ( m ) ) <= INT64_MAX)) (PreH13 : (blocked >= INT64_MIN)) (PreH14 : (m >= INT64_MIN)) (PreH15 : ((1 % ( m ) ) >= INT64_MIN)) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : ((i - j ) <= INT_MAX)) (PreH20 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : ((i - j ) >= INT_MIN)) (PreH25 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH26 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH27 : (j < i)) (PreH28 : (1 <= n)) (PreH29 : (n <= 5000)) (PreH30 : (10 <= m)) (PreH31 : (m <= 1000000000)) (PreH32 : (1 <= i)) (PreH33 : (i <= n)) (PreH34 : (1 <= j)) (PreH35 : (j <= i)) (PreH36 : (0 <= blocked)) (PreH37 : (blocked < m)) (PreH38 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH39 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH40 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH41 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH42 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH43 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH44 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH45 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH46 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH47 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
   **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
@@ -2160,7 +2285,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ (((Znth j lA 0) * (((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_69_split_goal_2 :=
+Definition solver_safety_wit_72_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) <= INT64_MAX)) (PreH4 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) >= INT64_MIN)) (PreH5 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH6 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH7 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH8 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH9 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH10 : (blocked <= INT64_MAX)) (PreH11 : (m <= INT64_MAX)) (PreH12 : ((1 % ( m ) ) <= INT64_MAX)) (PreH13 : (blocked >= INT64_MIN)) (PreH14 : (m >= INT64_MIN)) (PreH15 : ((1 % ( m ) ) >= INT64_MIN)) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : ((i - j ) <= INT_MAX)) (PreH20 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : ((i - j ) >= INT_MIN)) (PreH25 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH26 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH27 : (j < i)) (PreH28 : (1 <= n)) (PreH29 : (n <= 5000)) (PreH30 : (10 <= m)) (PreH31 : (m <= 1000000000)) (PreH32 : (1 <= i)) (PreH33 : (i <= n)) (PreH34 : (1 <= j)) (PreH35 : (j <= i)) (PreH36 : (0 <= blocked)) (PreH37 : (blocked < m)) (PreH38 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH39 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH40 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH41 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH42 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH43 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH44 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH45 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH46 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH47 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
   **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
@@ -2187,7 +2312,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= ((Znth j lA 0) * (((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) )) ”
 .
 
-Definition solver_safety_wit_70 :=
+Definition solver_safety_wit_73 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH21 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH22 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH23 : (j < i)) (PreH24 : (1 <= n)) (PreH25 : (n <= 5000)) (PreH26 : (10 <= m)) (PreH27 : (m <= 1000000000)) (PreH28 : (1 <= i)) (PreH29 : (i <= n)) (PreH30 : (1 <= j)) (PreH31 : (j <= i)) (PreH32 : (0 <= blocked)) (PreH33 : (blocked < m)) (PreH34 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH37 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH38 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH39 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH40 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH41 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH42 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH43 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
   **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
@@ -2215,7 +2340,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_71 :=
+Definition solver_safety_wit_74 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH21 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH22 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH23 : (j < i)) (PreH24 : (1 <= n)) (PreH25 : (n <= 5000)) (PreH26 : (10 <= m)) (PreH27 : (m <= 1000000000)) (PreH28 : (1 <= i)) (PreH29 : (i <= n)) (PreH30 : (1 <= j)) (PreH31 : (j <= i)) (PreH32 : (0 <= blocked)) (PreH33 : (blocked < m)) (PreH34 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH37 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH38 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH39 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH40 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH41 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH42 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH43 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
@@ -2271,7 +2396,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= ((Znth j lA 0) * (((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) )) ”
 ).
 
-Definition solver_safety_wit_71_split_goal_1 :=
+Definition solver_safety_wit_74_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH21 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH22 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH23 : (j < i)) (PreH24 : (1 <= n)) (PreH25 : (n <= 5000)) (PreH26 : (10 <= m)) (PreH27 : (m <= 1000000000)) (PreH28 : (1 <= i)) (PreH29 : (i <= n)) (PreH30 : (1 <= j)) (PreH31 : (j <= i)) (PreH32 : (0 <= blocked)) (PreH33 : (blocked < m)) (PreH34 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH37 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH38 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH39 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH40 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH41 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH42 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH43 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
   **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
@@ -2298,7 +2423,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ (((Znth j lA 0) * (((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_71_split_goal_2 :=
+Definition solver_safety_wit_74_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH21 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH22 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH23 : (j < i)) (PreH24 : (1 <= n)) (PreH25 : (n <= 5000)) (PreH26 : (10 <= m)) (PreH27 : (m <= 1000000000)) (PreH28 : (1 <= i)) (PreH29 : (i <= n)) (PreH30 : (1 <= j)) (PreH31 : (j <= i)) (PreH32 : (0 <= blocked)) (PreH33 : (blocked < m)) (PreH34 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH37 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH38 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH39 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH40 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH41 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH42 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH43 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
   **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
@@ -2325,7 +2450,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= ((Znth j lA 0) * (((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) )) ”
 .
 
-Definition solver_safety_wit_72 :=
+Definition solver_safety_wit_75 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH3 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH4 : (blocked <= INT64_MAX)) (PreH5 : (m <= INT64_MAX)) (PreH6 : ((1 % ( m ) ) <= INT64_MAX)) (PreH7 : (blocked >= INT64_MIN)) (PreH8 : (m >= INT64_MIN)) (PreH9 : ((1 % ( m ) ) >= INT64_MIN)) (PreH10 : (j <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : ((i - j ) <= INT_MAX)) (PreH14 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH21 : (j < i)) (PreH22 : (1 <= n)) (PreH23 : (n <= 5000)) (PreH24 : (10 <= m)) (PreH25 : (m <= 1000000000)) (PreH26 : (1 <= i)) (PreH27 : (i <= n)) (PreH28 : (1 <= j)) (PreH29 : (j <= i)) (PreH30 : (0 <= blocked)) (PreH31 : (blocked < m)) (PreH32 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH33 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH35 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH36 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH37 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH38 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH39 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH40 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH41 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
   **  ((( &( "D" ) )) # Int  |-> (((i - j ) - j ) - 1 ))
@@ -2353,7 +2478,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_73 :=
+Definition solver_safety_wit_76 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH3 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH4 : (blocked <= INT64_MAX)) (PreH5 : (m <= INT64_MAX)) (PreH6 : ((1 % ( m ) ) <= INT64_MAX)) (PreH7 : (blocked >= INT64_MIN)) (PreH8 : (m >= INT64_MIN)) (PreH9 : ((1 % ( m ) ) >= INT64_MIN)) (PreH10 : (j <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : ((i - j ) <= INT_MAX)) (PreH14 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH21 : (j < i)) (PreH22 : (1 <= n)) (PreH23 : (n <= 5000)) (PreH24 : (10 <= m)) (PreH25 : (m <= 1000000000)) (PreH26 : (1 <= i)) (PreH27 : (i <= n)) (PreH28 : (1 <= j)) (PreH29 : (j <= i)) (PreH30 : (0 <= blocked)) (PreH31 : (blocked < m)) (PreH32 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH33 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH35 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH36 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH37 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH38 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH39 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH40 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH41 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
@@ -2409,7 +2534,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= ((Znth j lA 0) * (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) )) ”
 ).
 
-Definition solver_safety_wit_73_split_goal_1 :=
+Definition solver_safety_wit_76_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH3 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH4 : (blocked <= INT64_MAX)) (PreH5 : (m <= INT64_MAX)) (PreH6 : ((1 % ( m ) ) <= INT64_MAX)) (PreH7 : (blocked >= INT64_MIN)) (PreH8 : (m >= INT64_MIN)) (PreH9 : ((1 % ( m ) ) >= INT64_MIN)) (PreH10 : (j <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : ((i - j ) <= INT_MAX)) (PreH14 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH21 : (j < i)) (PreH22 : (1 <= n)) (PreH23 : (n <= 5000)) (PreH24 : (10 <= m)) (PreH25 : (m <= 1000000000)) (PreH26 : (1 <= i)) (PreH27 : (i <= n)) (PreH28 : (1 <= j)) (PreH29 : (j <= i)) (PreH30 : (0 <= blocked)) (PreH31 : (blocked < m)) (PreH32 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH33 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH35 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH36 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH37 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH38 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH39 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH40 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH41 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
   **  ((( &( "D" ) )) # Int  |-> (((i - j ) - j ) - 1 ))
@@ -2436,7 +2561,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ (((Znth j lA 0) * (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_73_split_goal_2 :=
+Definition solver_safety_wit_76_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH3 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH4 : (blocked <= INT64_MAX)) (PreH5 : (m <= INT64_MAX)) (PreH6 : ((1 % ( m ) ) <= INT64_MAX)) (PreH7 : (blocked >= INT64_MIN)) (PreH8 : (m >= INT64_MIN)) (PreH9 : ((1 % ( m ) ) >= INT64_MIN)) (PreH10 : (j <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : ((i - j ) <= INT_MAX)) (PreH14 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH21 : (j < i)) (PreH22 : (1 <= n)) (PreH23 : (n <= 5000)) (PreH24 : (10 <= m)) (PreH25 : (m <= 1000000000)) (PreH26 : (1 <= i)) (PreH27 : (i <= n)) (PreH28 : (1 <= j)) (PreH29 : (j <= i)) (PreH30 : (0 <= blocked)) (PreH31 : (blocked < m)) (PreH32 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH33 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH35 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH36 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH37 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH38 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH39 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH40 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH41 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
   **  ((( &( "D" ) )) # Int  |-> (((i - j ) - j ) - 1 ))
@@ -2463,7 +2588,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= ((Znth j lA 0) * (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) )) ”
 .
 
-Definition solver_safety_wit_74 :=
+Definition solver_safety_wit_77 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH3 : (j < i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= j)) (PreH11 : (j <= i)) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH21 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH23 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
   **  ((( &( "D" ) )) # Int  |-> (((i - j ) - j ) - 1 ))
@@ -2491,7 +2616,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_75 :=
+Definition solver_safety_wit_78 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH3 : (j < i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= j)) (PreH11 : (j <= i)) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH21 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH23 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
@@ -2547,7 +2672,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= ((Znth j lA 0) * (1 % ( m ) ) )) ”
 ).
 
-Definition solver_safety_wit_75_split_goal_1 :=
+Definition solver_safety_wit_78_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH3 : (j < i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= j)) (PreH11 : (j <= i)) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH21 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH23 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
   **  ((( &( "D" ) )) # Int  |-> (((i - j ) - j ) - 1 ))
@@ -2574,7 +2699,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ (((Znth j lA 0) * (1 % ( m ) ) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_75_split_goal_2 :=
+Definition solver_safety_wit_78_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH3 : (j < i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= j)) (PreH11 : (j <= i)) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH21 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH23 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full A (n + 2 ) lA )
   **  ((( &( "D" ) )) # Int  |-> (((i - j ) - j ) - 1 ))
@@ -2601,7 +2726,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= ((Znth j lA 0) * (1 % ( m ) ) )) ”
 .
 
-Definition solver_safety_wit_76 :=
+Definition solver_safety_wit_79 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) <= INT64_MAX)) (PreH4 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) >= INT64_MIN)) (PreH5 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH6 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH7 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH8 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH9 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH10 : (blocked <= INT64_MAX)) (PreH11 : (m <= INT64_MAX)) (PreH12 : ((1 % ( m ) ) <= INT64_MAX)) (PreH13 : (blocked >= INT64_MIN)) (PreH14 : (m >= INT64_MIN)) (PreH15 : ((1 % ( m ) ) >= INT64_MIN)) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : ((i - j ) <= INT_MAX)) (PreH20 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : ((i - j ) >= INT_MIN)) (PreH25 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH26 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH27 : (j < i)) (PreH28 : (1 <= n)) (PreH29 : (n <= 5000)) (PreH30 : (10 <= m)) (PreH31 : (m <= 1000000000)) (PreH32 : (1 <= i)) (PreH33 : (i <= n)) (PreH34 : (1 <= j)) (PreH35 : (j <= i)) (PreH36 : (0 <= blocked)) (PreH37 : (blocked < m)) (PreH38 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH39 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH40 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH41 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH42 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH43 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH44 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH45 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH46 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH47 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -2629,7 +2754,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_77 :=
+Definition solver_safety_wit_80 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) <= INT64_MAX)) (PreH4 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) >= INT64_MIN)) (PreH5 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH6 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH7 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH8 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH9 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH10 : (blocked <= INT64_MAX)) (PreH11 : (m <= INT64_MAX)) (PreH12 : ((1 % ( m ) ) <= INT64_MAX)) (PreH13 : (blocked >= INT64_MIN)) (PreH14 : (m >= INT64_MIN)) (PreH15 : ((1 % ( m ) ) >= INT64_MIN)) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : ((i - j ) <= INT_MAX)) (PreH20 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : ((i - j ) >= INT_MIN)) (PreH25 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH26 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH27 : (j < i)) (PreH28 : (1 <= n)) (PreH29 : (n <= 5000)) (PreH30 : (10 <= m)) (PreH31 : (m <= 1000000000)) (PreH32 : (1 <= i)) (PreH33 : (i <= n)) (PreH34 : (1 <= j)) (PreH35 : (j <= i)) (PreH36 : (0 <= blocked)) (PreH37 : (blocked < m)) (PreH38 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH39 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH40 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH41 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH42 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH43 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH44 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH45 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH46 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH47 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) )
@@ -2685,7 +2810,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= (blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) 0) )) ”
 ).
 
-Definition solver_safety_wit_77_split_goal_1 :=
+Definition solver_safety_wit_80_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) <= INT64_MAX)) (PreH4 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) >= INT64_MIN)) (PreH5 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH6 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH7 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH8 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH9 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH10 : (blocked <= INT64_MAX)) (PreH11 : (m <= INT64_MAX)) (PreH12 : ((1 % ( m ) ) <= INT64_MAX)) (PreH13 : (blocked >= INT64_MIN)) (PreH14 : (m >= INT64_MIN)) (PreH15 : ((1 % ( m ) ) >= INT64_MIN)) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : ((i - j ) <= INT_MAX)) (PreH20 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : ((i - j ) >= INT_MIN)) (PreH25 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH26 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH27 : (j < i)) (PreH28 : (1 <= n)) (PreH29 : (n <= 5000)) (PreH30 : (10 <= m)) (PreH31 : (m <= 1000000000)) (PreH32 : (1 <= i)) (PreH33 : (i <= n)) (PreH34 : (1 <= j)) (PreH35 : (j <= i)) (PreH36 : (0 <= blocked)) (PreH37 : (blocked < m)) (PreH38 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH39 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH40 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH41 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH42 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH43 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH44 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH45 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH46 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH47 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -2712,7 +2837,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_77_split_goal_2 :=
+Definition solver_safety_wit_80_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) <= INT64_MAX)) (PreH4 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) >= INT64_MIN)) (PreH5 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH6 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH7 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH8 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH9 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH10 : (blocked <= INT64_MAX)) (PreH11 : (m <= INT64_MAX)) (PreH12 : ((1 % ( m ) ) <= INT64_MAX)) (PreH13 : (blocked >= INT64_MIN)) (PreH14 : (m >= INT64_MIN)) (PreH15 : ((1 % ( m ) ) >= INT64_MIN)) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : ((i - j ) <= INT_MAX)) (PreH20 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : ((i - j ) >= INT_MIN)) (PreH25 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH26 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH27 : (j < i)) (PreH28 : (1 <= n)) (PreH29 : (n <= 5000)) (PreH30 : (10 <= m)) (PreH31 : (m <= 1000000000)) (PreH32 : (1 <= i)) (PreH33 : (i <= n)) (PreH34 : (1 <= j)) (PreH35 : (j <= i)) (PreH36 : (0 <= blocked)) (PreH37 : (blocked < m)) (PreH38 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH39 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH40 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH41 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH42 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH43 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH44 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH45 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH46 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH47 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -2739,7 +2864,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= (blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) 0) )) ”
 .
 
-Definition solver_safety_wit_78 :=
+Definition solver_safety_wit_81 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH21 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH22 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH23 : (j < i)) (PreH24 : (1 <= n)) (PreH25 : (n <= 5000)) (PreH26 : (10 <= m)) (PreH27 : (m <= 1000000000)) (PreH28 : (1 <= i)) (PreH29 : (i <= n)) (PreH30 : (1 <= j)) (PreH31 : (j <= i)) (PreH32 : (0 <= blocked)) (PreH33 : (blocked < m)) (PreH34 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH37 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH38 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH39 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH40 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH41 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH42 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH43 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -2767,7 +2892,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_79 :=
+Definition solver_safety_wit_82 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH21 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH22 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH23 : (j < i)) (PreH24 : (1 <= n)) (PreH25 : (n <= 5000)) (PreH26 : (10 <= m)) (PreH27 : (m <= 1000000000)) (PreH28 : (1 <= i)) (PreH29 : (i <= n)) (PreH30 : (1 <= j)) (PreH31 : (j <= i)) (PreH32 : (0 <= blocked)) (PreH33 : (blocked < m)) (PreH34 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH37 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH38 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH39 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH40 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH41 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH42 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH43 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) )
@@ -2823,7 +2948,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= (blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) 0) )) ”
 ).
 
-Definition solver_safety_wit_79_split_goal_1 :=
+Definition solver_safety_wit_82_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH21 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH22 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH23 : (j < i)) (PreH24 : (1 <= n)) (PreH25 : (n <= 5000)) (PreH26 : (10 <= m)) (PreH27 : (m <= 1000000000)) (PreH28 : (1 <= i)) (PreH29 : (i <= n)) (PreH30 : (1 <= j)) (PreH31 : (j <= i)) (PreH32 : (0 <= blocked)) (PreH33 : (blocked < m)) (PreH34 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH37 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH38 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH39 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH40 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH41 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH42 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH43 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -2850,7 +2975,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_79_split_goal_2 :=
+Definition solver_safety_wit_82_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH21 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH22 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH23 : (j < i)) (PreH24 : (1 <= n)) (PreH25 : (n <= 5000)) (PreH26 : (10 <= m)) (PreH27 : (m <= 1000000000)) (PreH28 : (1 <= i)) (PreH29 : (i <= n)) (PreH30 : (1 <= j)) (PreH31 : (j <= i)) (PreH32 : (0 <= blocked)) (PreH33 : (blocked < m)) (PreH34 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH37 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH38 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH39 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH40 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH41 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH42 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH43 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -2877,7 +3002,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= (blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) 0) )) ”
 .
 
-Definition solver_safety_wit_80 :=
+Definition solver_safety_wit_83 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH3 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH4 : (blocked <= INT64_MAX)) (PreH5 : (m <= INT64_MAX)) (PreH6 : ((1 % ( m ) ) <= INT64_MAX)) (PreH7 : (blocked >= INT64_MIN)) (PreH8 : (m >= INT64_MIN)) (PreH9 : ((1 % ( m ) ) >= INT64_MIN)) (PreH10 : (j <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : ((i - j ) <= INT_MAX)) (PreH14 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH21 : (j < i)) (PreH22 : (1 <= n)) (PreH23 : (n <= 5000)) (PreH24 : (10 <= m)) (PreH25 : (m <= 1000000000)) (PreH26 : (1 <= i)) (PreH27 : (i <= n)) (PreH28 : (1 <= j)) (PreH29 : (j <= i)) (PreH30 : (0 <= blocked)) (PreH31 : (blocked < m)) (PreH32 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH33 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH35 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH36 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH37 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH38 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH39 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH40 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH41 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -2905,7 +3030,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_81 :=
+Definition solver_safety_wit_84 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH3 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH4 : (blocked <= INT64_MAX)) (PreH5 : (m <= INT64_MAX)) (PreH6 : ((1 % ( m ) ) <= INT64_MAX)) (PreH7 : (blocked >= INT64_MIN)) (PreH8 : (m >= INT64_MIN)) (PreH9 : ((1 % ( m ) ) >= INT64_MIN)) (PreH10 : (j <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : ((i - j ) <= INT_MAX)) (PreH14 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH21 : (j < i)) (PreH22 : (1 <= n)) (PreH23 : (n <= 5000)) (PreH24 : (10 <= m)) (PreH25 : (m <= 1000000000)) (PreH26 : (1 <= i)) (PreH27 : (i <= n)) (PreH28 : (1 <= j)) (PreH29 : (j <= i)) (PreH30 : (0 <= blocked)) (PreH31 : (blocked < m)) (PreH32 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH33 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH35 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH36 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH37 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH38 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH39 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH40 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH41 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) ) % ( m ) )) (lBrow)) )
@@ -2961,7 +3086,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= (blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) ) % ( m ) )) (lBrow)) 0) )) ”
 ).
 
-Definition solver_safety_wit_81_split_goal_1 :=
+Definition solver_safety_wit_84_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH3 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH4 : (blocked <= INT64_MAX)) (PreH5 : (m <= INT64_MAX)) (PreH6 : ((1 % ( m ) ) <= INT64_MAX)) (PreH7 : (blocked >= INT64_MIN)) (PreH8 : (m >= INT64_MIN)) (PreH9 : ((1 % ( m ) ) >= INT64_MIN)) (PreH10 : (j <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : ((i - j ) <= INT_MAX)) (PreH14 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH21 : (j < i)) (PreH22 : (1 <= n)) (PreH23 : (n <= 5000)) (PreH24 : (10 <= m)) (PreH25 : (m <= 1000000000)) (PreH26 : (1 <= i)) (PreH27 : (i <= n)) (PreH28 : (1 <= j)) (PreH29 : (j <= i)) (PreH30 : (0 <= blocked)) (PreH31 : (blocked < m)) (PreH32 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH33 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH35 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH36 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH37 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH38 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH39 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH40 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH41 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -2988,7 +3113,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) ) % ( m ) )) (lBrow)) 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_81_split_goal_2 :=
+Definition solver_safety_wit_84_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH3 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH4 : (blocked <= INT64_MAX)) (PreH5 : (m <= INT64_MAX)) (PreH6 : ((1 % ( m ) ) <= INT64_MAX)) (PreH7 : (blocked >= INT64_MIN)) (PreH8 : (m >= INT64_MIN)) (PreH9 : ((1 % ( m ) ) >= INT64_MIN)) (PreH10 : (j <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : ((i - j ) <= INT_MAX)) (PreH14 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH21 : (j < i)) (PreH22 : (1 <= n)) (PreH23 : (n <= 5000)) (PreH24 : (10 <= m)) (PreH25 : (m <= 1000000000)) (PreH26 : (1 <= i)) (PreH27 : (i <= n)) (PreH28 : (1 <= j)) (PreH29 : (j <= i)) (PreH30 : (0 <= blocked)) (PreH31 : (blocked < m)) (PreH32 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH33 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH35 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH36 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH37 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH38 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH39 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH40 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH41 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -3015,7 +3140,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= (blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) ) % ( m ) )) (lBrow)) 0) )) ”
 .
 
-Definition solver_safety_wit_82 :=
+Definition solver_safety_wit_85 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH3 : (j < i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= j)) (PreH11 : (j <= i)) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH21 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH23 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (1 % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -3043,7 +3168,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_83 :=
+Definition solver_safety_wit_86 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH3 : (j < i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= j)) (PreH11 : (j <= i)) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH21 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH23 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (1 % ( m ) ) ) % ( m ) )) (lBrow)) )
@@ -3099,7 +3224,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= (blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (1 % ( m ) ) ) % ( m ) )) (lBrow)) 0) )) ”
 ).
 
-Definition solver_safety_wit_83_split_goal_1 :=
+Definition solver_safety_wit_86_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH3 : (j < i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= j)) (PreH11 : (j <= i)) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH21 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH23 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (1 % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -3126,7 +3251,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (1 % ( m ) ) ) % ( m ) )) (lBrow)) 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_83_split_goal_2 :=
+Definition solver_safety_wit_86_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH3 : (j < i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= j)) (PreH11 : (j <= i)) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH21 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH23 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (1 % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -3153,7 +3278,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= (blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (1 % ( m ) ) ) % ( m ) )) (lBrow)) 0) )) ”
 .
 
-Definition solver_safety_wit_84 :=
+Definition solver_safety_wit_87 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) <= INT64_MAX)) (PreH4 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) >= INT64_MIN)) (PreH5 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH6 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH7 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH8 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH9 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH10 : (blocked <= INT64_MAX)) (PreH11 : (m <= INT64_MAX)) (PreH12 : ((1 % ( m ) ) <= INT64_MAX)) (PreH13 : (blocked >= INT64_MIN)) (PreH14 : (m >= INT64_MIN)) (PreH15 : ((1 % ( m ) ) >= INT64_MIN)) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : ((i - j ) <= INT_MAX)) (PreH20 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : ((i - j ) >= INT_MIN)) (PreH25 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH26 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH27 : (j < i)) (PreH28 : (1 <= n)) (PreH29 : (n <= 5000)) (PreH30 : (10 <= m)) (PreH31 : (m <= 1000000000)) (PreH32 : (1 <= i)) (PreH33 : (i <= n)) (PreH34 : (1 <= j)) (PreH35 : (j <= i)) (PreH36 : (0 <= blocked)) (PreH37 : (blocked < m)) (PreH38 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH39 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH40 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH41 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH42 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH43 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH44 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH45 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH46 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH47 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -3176,7 +3301,30 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_85 :=
+Definition solver_safety_wit_88 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) <= INT64_MAX)) (PreH4 : ((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) >= INT64_MIN)) (PreH5 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH6 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH7 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH8 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH9 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH10 : (blocked <= INT64_MAX)) (PreH11 : (m <= INT64_MAX)) (PreH12 : ((1 % ( m ) ) <= INT64_MAX)) (PreH13 : (blocked >= INT64_MIN)) (PreH14 : (m >= INT64_MIN)) (PreH15 : ((1 % ( m ) ) >= INT64_MIN)) (PreH16 : (j <= INT_MAX)) (PreH17 : (i <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : ((i - j ) <= INT_MAX)) (PreH20 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH21 : (j >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : ((i - j ) >= INT_MIN)) (PreH25 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH26 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH27 : (j < i)) (PreH28 : (1 <= n)) (PreH29 : (n <= 5000)) (PreH30 : (10 <= m)) (PreH31 : (m <= 1000000000)) (PreH32 : (1 <= i)) (PreH33 : (i <= n)) (PreH34 : (1 <= j)) (PreH35 : (j <= i)) (PreH36 : (0 <= blocked)) (PreH37 : (blocked < m)) (PreH38 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH39 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH40 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH41 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH42 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH43 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH44 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH45 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH46 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH47 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) )
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> ((blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) 0) ) % ( m ) ))
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_89 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH21 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH22 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH23 : (j < i)) (PreH24 : (1 <= n)) (PreH25 : (n <= 5000)) (PreH26 : (10 <= m)) (PreH27 : (m <= 1000000000)) (PreH28 : (1 <= i)) (PreH29 : (i <= n)) (PreH30 : (1 <= j)) (PreH31 : (j <= i)) (PreH32 : (0 <= blocked)) (PreH33 : (blocked < m)) (PreH34 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH37 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH38 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH39 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH40 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH41 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH42 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH43 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -3199,7 +3347,30 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_86 :=
+Definition solver_safety_wit_90 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (0 <= (((i - j ) - j ) - 1 ))) (PreH2 : ((((i - j ) - j ) - 1 ) < ((2 * n ) + 4 ))) (PreH3 : (blocked <= INT64_MAX)) (PreH4 : (m <= INT64_MAX)) (PreH5 : ((1 % ( m ) ) <= INT64_MAX)) (PreH6 : (blocked >= INT64_MIN)) (PreH7 : (m >= INT64_MIN)) (PreH8 : ((1 % ( m ) ) >= INT64_MIN)) (PreH9 : (j <= INT_MAX)) (PreH10 : (i <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((i - j ) <= INT_MAX)) (PreH13 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH14 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= INT_MIN)) (PreH21 : ((((i - j ) - j ) - 1 ) >= 0)) (PreH22 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH23 : (j < i)) (PreH24 : (1 <= n)) (PreH25 : (n <= 5000)) (PreH26 : (10 <= m)) (PreH27 : (m <= 1000000000)) (PreH28 : (1 <= i)) (PreH29 : (i <= n)) (PreH30 : (1 <= j)) (PreH31 : (j <= i)) (PreH32 : (0 <= blocked)) (PreH33 : (blocked < m)) (PreH34 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH35 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH36 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH37 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH38 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH39 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH40 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH41 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH42 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH43 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) )
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> ((blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((1 % ( m ) ) + (Znth (((i - j ) - j ) - 1 ) lQ 0) ) % ( m ) ) ) % ( m ) )) (lBrow)) 0) ) % ( m ) ))
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_91 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH3 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH4 : (blocked <= INT64_MAX)) (PreH5 : (m <= INT64_MAX)) (PreH6 : ((1 % ( m ) ) <= INT64_MAX)) (PreH7 : (blocked >= INT64_MIN)) (PreH8 : (m >= INT64_MIN)) (PreH9 : ((1 % ( m ) ) >= INT64_MIN)) (PreH10 : (j <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : ((i - j ) <= INT_MAX)) (PreH14 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH21 : (j < i)) (PreH22 : (1 <= n)) (PreH23 : (n <= 5000)) (PreH24 : (10 <= m)) (PreH25 : (m <= 1000000000)) (PreH26 : (1 <= i)) (PreH27 : (i <= n)) (PreH28 : (1 <= j)) (PreH29 : (j <= i)) (PreH30 : (0 <= blocked)) (PreH31 : (blocked < m)) (PreH32 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH33 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH35 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH36 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH37 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH38 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH39 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH40 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH41 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -3222,7 +3393,30 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_87 :=
+Definition solver_safety_wit_92 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (0 <= ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ))) (PreH3 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < (n + 1 ))) (PreH4 : (blocked <= INT64_MAX)) (PreH5 : (m <= INT64_MAX)) (PreH6 : ((1 % ( m ) ) <= INT64_MAX)) (PreH7 : (blocked >= INT64_MIN)) (PreH8 : (m >= INT64_MIN)) (PreH9 : ((1 % ( m ) ) >= INT64_MIN)) (PreH10 : (j <= INT_MAX)) (PreH11 : (i <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : ((i - j ) <= INT_MAX)) (PreH14 : (((((i - j ) + j ) + 2 ) ÷ 2 ) <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : (n >= INT_MIN)) (PreH18 : ((i - j ) >= INT_MIN)) (PreH19 : (((((i - j ) + j ) + 2 ) ÷ 2 ) >= INT_MIN)) (PreH20 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) >= 1)) (PreH21 : (j < i)) (PreH22 : (1 <= n)) (PreH23 : (n <= 5000)) (PreH24 : (10 <= m)) (PreH25 : (m <= 1000000000)) (PreH26 : (1 <= i)) (PreH27 : (i <= n)) (PreH28 : (1 <= j)) (PreH29 : (j <= i)) (PreH30 : (0 <= blocked)) (PreH31 : (blocked < m)) (PreH32 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH33 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH34 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH35 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH36 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH37 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH38 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH39 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH40 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH41 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) ) % ( m ) )) (lBrow)) )
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> ((blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (((((1 % ( m ) ) + (Znth ((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) lpow2 0) ) - (1 % ( m ) ) ) + m ) % ( m ) ) ) % ( m ) )) (lBrow)) 0) ) % ( m ) ))
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_93 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH3 : (j < i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= j)) (PreH11 : (j <= i)) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH21 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH23 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (1 % ( m ) ) ) % ( m ) )) (lBrow)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -3245,7 +3439,30 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_88 :=
+Definition solver_safety_wit_94 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((((i - j ) - j ) - 1 ) < 0)) (PreH2 : (((i - j ) - ((((i - j ) + j ) + 2 ) ÷ 2 ) ) < 1)) (PreH3 : (j < i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (1 <= j)) (PreH11 : (j <= i)) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH21 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH23 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
+  (Int64Array.full Brow (n + 2 ) ((@replace_Znth Z) (j) ((((Znth j lA 0) * (1 % ( m ) ) ) % ( m ) )) (lBrow)) )
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "blocked" ) )) # Int64  |-> ((blocked + (Znth j ((@replace_Znth Z) (j) ((((Znth j lA 0) * (1 % ( m ) ) ) % ( m ) )) (lBrow)) 0) ) % ( m ) ))
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_95 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j >= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full pow2 (n + 1 ) lpow2 )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3267,7 +3484,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_89 :=
+Definition solver_safety_wit_96 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j >= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full pow2 (n + 1 ) lpow2 )
@@ -3311,7 +3528,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= ((((Znth (i - 1 ) lpow2 0) - blocked ) % ( m ) ) + m )) ”
 ).
 
-Definition solver_safety_wit_89_split_goal_1 :=
+Definition solver_safety_wit_96_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j >= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full pow2 (n + 1 ) lpow2 )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3332,7 +3549,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ (((((Znth (i - 1 ) lpow2 0) - blocked ) % ( m ) ) + m ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_89_split_goal_2 :=
+Definition solver_safety_wit_96_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j >= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full pow2 (n + 1 ) lpow2 )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3353,7 +3570,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= ((((Znth (i - 1 ) lpow2 0) - blocked ) % ( m ) ) + m )) ”
 .
 
-Definition solver_safety_wit_90 :=
+Definition solver_safety_wit_97 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j >= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full pow2 (n + 1 ) lpow2 )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3375,7 +3592,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_91 :=
+Definition solver_safety_wit_98 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j >= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full pow2 (n + 1 ) lpow2 )
@@ -3419,7 +3636,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= ((Znth (i - 1 ) lpow2 0) - blocked )) ”
 ).
 
-Definition solver_safety_wit_91_split_goal_1 :=
+Definition solver_safety_wit_98_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j >= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full pow2 (n + 1 ) lpow2 )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3440,7 +3657,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ (((Znth (i - 1 ) lpow2 0) - blocked ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_91_split_goal_2 :=
+Definition solver_safety_wit_98_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j >= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   (Int64Array.full pow2 (n + 1 ) lpow2 )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3461,7 +3678,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= ((Znth (i - 1 ) lpow2 0) - blocked )) ”
 .
 
-Definition solver_safety_wit_92 :=
+Definition solver_safety_wit_99 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j >= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -3483,7 +3700,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition solver_safety_wit_93 :=
+Definition solver_safety_wit_100 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (j: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (j >= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH14 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH15 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH18 : (lA = (DPA (m) (n) ((i - 1 ))))) (PreH19 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH20 : (blocked = (RowBlocked (m) (n) (i) ((j - 1 ))))) (PreH21 : forall (jj : Z), (((1 <= jj) /\ (jj < j)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -3505,7 +3722,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_94 :=
+Definition solver_safety_wit_101 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 5000)) (PreH3 : (10 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= blocked)) (PreH8 : (blocked < m)) (PreH9 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH11 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH12 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH15 : (lA = (DPA (m) (n) (i)))) (PreH16 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH17 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH18 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "run" ) )) # Int64  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3528,7 +3745,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_95 :=
+Definition solver_safety_wit_102 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (blocked: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 5000)) (PreH3 : (10 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= blocked)) (PreH8 : (blocked < m)) (PreH9 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH10 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH11 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH12 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH13 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH15 : (lA = (DPA (m) (n) (i)))) (PreH16 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH17 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH18 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))),
   ((( &( "q" ) )) # Int  |->_)
   **  ((( &( "run" ) )) # Int64  |-> 0)
@@ -3552,7 +3769,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_96 :=
+Definition solver_safety_wit_103 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q <= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= q)) (PreH9 : (q <= (i + 1 ))) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (0 <= run)) (PreH13 : (run < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) (i)))) (PreH21 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH23 : (run = (RowRun (m) (n) (i) (q)))) (PreH24 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH25 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   ((( &( "c" ) )) # Int64  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3577,7 +3794,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_97 :=
+Definition solver_safety_wit_104 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q = 0)) (PreH2 : (q <= i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= q)) (PreH10 : (q <= (i + 1 ))) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (0 <= run)) (PreH14 : (run < m)) (PreH15 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH17 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH18 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH19 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH21 : (lA = (DPA (m) (n) (i)))) (PreH22 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH23 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH24 : (run = (RowRun (m) (n) (i) (q)))) (PreH25 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH26 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   ((( &( "c" ) )) # Int64  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3602,7 +3819,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_98 :=
+Definition solver_safety_wit_105 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q = 0)) (PreH2 : (q <= i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= q)) (PreH10 : (q <= (i + 1 ))) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (0 <= run)) (PreH14 : (run < m)) (PreH15 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH17 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH18 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH19 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH21 : (lA = (DPA (m) (n) (i)))) (PreH22 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH23 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH24 : (run = (RowRun (m) (n) (i) (q)))) (PreH25 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH26 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   ((( &( "c" ) )) # Int64  |-> 0)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3627,7 +3844,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_99 :=
+Definition solver_safety_wit_106 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q = 0)) (PreH2 : (q <= i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= q)) (PreH10 : (q <= (i + 1 ))) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (0 <= run)) (PreH14 : (run < m)) (PreH15 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH17 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH18 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH19 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH21 : (lA = (DPA (m) (n) (i)))) (PreH22 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH23 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH24 : (run = (RowRun (m) (n) (i) (q)))) (PreH25 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH26 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   ((( &( "c" ) )) # Int64  |-> 0)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3652,7 +3869,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= (run + 0 )) ”
 .
 
-Definition solver_safety_wit_100 :=
+Definition solver_safety_wit_107 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q < i)) (PreH2 : (q <> 0)) (PreH3 : (q <= i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= q)) (PreH11 : (q <= (i + 1 ))) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (0 <= run)) (PreH15 : (run < m)) (PreH16 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH18 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH19 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH20 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH22 : (lA = (DPA (m) (n) (i)))) (PreH23 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH24 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH25 : (run = (RowRun (m) (n) (i) (q)))) (PreH26 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH27 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full Brow (n + 2 ) lBrow )
   **  ((( &( "c" ) )) # Int64  |-> (Znth q lBrow 0))
@@ -3677,7 +3894,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_101 :=
+Definition solver_safety_wit_108 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q < i)) (PreH2 : (q <> 0)) (PreH3 : (q <= i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= q)) (PreH11 : (q <= (i + 1 ))) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (0 <= run)) (PreH15 : (run < m)) (PreH16 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH18 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH19 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH20 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH22 : (lA = (DPA (m) (n) (i)))) (PreH23 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH24 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH25 : (run = (RowRun (m) (n) (i) (q)))) (PreH26 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH27 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full Brow (n + 2 ) lBrow )
@@ -3727,7 +3944,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= (run + (Znth q lBrow 0) )) ”
 ).
 
-Definition solver_safety_wit_101_split_goal_1 :=
+Definition solver_safety_wit_108_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q < i)) (PreH2 : (q <> 0)) (PreH3 : (q <= i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= q)) (PreH11 : (q <= (i + 1 ))) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (0 <= run)) (PreH15 : (run < m)) (PreH16 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH18 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH19 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH20 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH22 : (lA = (DPA (m) (n) (i)))) (PreH23 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH24 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH25 : (run = (RowRun (m) (n) (i) (q)))) (PreH26 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH27 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full Brow (n + 2 ) lBrow )
   **  ((( &( "c" ) )) # Int64  |-> (Znth q lBrow 0))
@@ -3751,7 +3968,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((run + (Znth q lBrow 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_101_split_goal_2 :=
+Definition solver_safety_wit_108_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q < i)) (PreH2 : (q <> 0)) (PreH3 : (q <= i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= q)) (PreH11 : (q <= (i + 1 ))) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (0 <= run)) (PreH15 : (run < m)) (PreH16 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH18 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH19 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH20 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH22 : (lA = (DPA (m) (n) (i)))) (PreH23 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH24 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH25 : (run = (RowRun (m) (n) (i) (q)))) (PreH26 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH27 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full Brow (n + 2 ) lBrow )
   **  ((( &( "c" ) )) # Int64  |-> (Znth q lBrow 0))
@@ -3775,7 +3992,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= (run + (Znth q lBrow 0) )) ”
 .
 
-Definition solver_safety_wit_102 :=
+Definition solver_safety_wit_109 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q >= i)) (PreH2 : (q <> 0)) (PreH3 : (q <= i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= q)) (PreH11 : (q <= (i + 1 ))) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (0 <= run)) (PreH15 : (run < m)) (PreH16 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH18 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH19 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH20 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH22 : (lA = (DPA (m) (n) (i)))) (PreH23 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH24 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH25 : (run = (RowRun (m) (n) (i) (q)))) (PreH26 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH27 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full A (n + 2 ) lA )
   **  ((( &( "c" ) )) # Int64  |-> (Znth i lA 0))
@@ -3800,7 +4017,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_103 :=
+Definition solver_safety_wit_110 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q >= i)) (PreH2 : (q <> 0)) (PreH3 : (q <= i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= q)) (PreH11 : (q <= (i + 1 ))) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (0 <= run)) (PreH15 : (run < m)) (PreH16 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH18 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH19 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH20 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH22 : (lA = (DPA (m) (n) (i)))) (PreH23 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH24 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH25 : (run = (RowRun (m) (n) (i) (q)))) (PreH26 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH27 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full A (n + 2 ) lA )
@@ -3850,7 +4067,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= (run + (Znth i lA 0) )) ”
 ).
 
-Definition solver_safety_wit_103_split_goal_1 :=
+Definition solver_safety_wit_110_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q >= i)) (PreH2 : (q <> 0)) (PreH3 : (q <= i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= q)) (PreH11 : (q <= (i + 1 ))) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (0 <= run)) (PreH15 : (run < m)) (PreH16 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH18 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH19 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH20 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH22 : (lA = (DPA (m) (n) (i)))) (PreH23 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH24 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH25 : (run = (RowRun (m) (n) (i) (q)))) (PreH26 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH27 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full A (n + 2 ) lA )
   **  ((( &( "c" ) )) # Int64  |-> (Znth i lA 0))
@@ -3874,7 +4091,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((run + (Znth i lA 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_103_split_goal_2 :=
+Definition solver_safety_wit_110_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q >= i)) (PreH2 : (q <> 0)) (PreH3 : (q <= i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= q)) (PreH11 : (q <= (i + 1 ))) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (0 <= run)) (PreH15 : (run < m)) (PreH16 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH18 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH19 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH20 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH22 : (lA = (DPA (m) (n) (i)))) (PreH23 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH24 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH25 : (run = (RowRun (m) (n) (i) (q)))) (PreH26 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH27 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full A (n + 2 ) lA )
   **  ((( &( "c" ) )) # Int64  |-> (Znth i lA 0))
@@ -3898,7 +4115,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= (run + (Znth i lA 0) )) ”
 .
 
-Definition solver_safety_wit_104 :=
+Definition solver_safety_wit_111 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q = 0)) (PreH2 : (q <= i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= q)) (PreH10 : (q <= (i + 1 ))) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (0 <= run)) (PreH14 : (run < m)) (PreH15 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH17 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH18 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH19 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH21 : (lA = (DPA (m) (n) (i)))) (PreH22 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH23 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH24 : (run = (RowRun (m) (n) (i) (q)))) (PreH25 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH26 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full P (n + 2 ) ((@replace_Znth Z) (q) (((run + 0 ) % ( m ) )) (lP)) )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3922,7 +4139,31 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (q + 1 )) ”
 .
 
-Definition solver_safety_wit_105 :=
+Definition solver_safety_wit_112 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q = 0)) (PreH2 : (q <= i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= q)) (PreH10 : (q <= (i + 1 ))) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (0 <= run)) (PreH14 : (run < m)) (PreH15 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH17 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH18 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH19 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH21 : (lA = (DPA (m) (n) (i)))) (PreH22 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH23 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH24 : (run = (RowRun (m) (n) (i) (q)))) (PreH25 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH26 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
+  (Int64Array.full P (n + 2 ) ((@replace_Znth Z) (q) (((run + 0 ) % ( m ) )) (lP)) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "run" ) )) # Int64  |-> ((run + 0 ) % ( m ) ))
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_113 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q < i)) (PreH2 : (q <> 0)) (PreH3 : (q <= i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= q)) (PreH11 : (q <= (i + 1 ))) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (0 <= run)) (PreH15 : (run < m)) (PreH16 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH18 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH19 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH20 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH22 : (lA = (DPA (m) (n) (i)))) (PreH23 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH24 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH25 : (run = (RowRun (m) (n) (i) (q)))) (PreH26 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH27 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full P (n + 2 ) ((@replace_Znth Z) (q) (((run + (Znth q lBrow 0) ) % ( m ) )) (lP)) )
   **  (Int64Array.full Brow (n + 2 ) lBrow )
@@ -3946,7 +4187,31 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (q + 1 )) ”
 .
 
-Definition solver_safety_wit_106 :=
+Definition solver_safety_wit_114 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q < i)) (PreH2 : (q <> 0)) (PreH3 : (q <= i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= q)) (PreH11 : (q <= (i + 1 ))) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (0 <= run)) (PreH15 : (run < m)) (PreH16 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH18 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH19 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH20 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH22 : (lA = (DPA (m) (n) (i)))) (PreH23 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH24 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH25 : (run = (RowRun (m) (n) (i) (q)))) (PreH26 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH27 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
+  (Int64Array.full P (n + 2 ) ((@replace_Znth Z) (q) (((run + (Znth q lBrow 0) ) % ( m ) )) (lP)) )
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "run" ) )) # Int64  |-> ((run + (Znth q lBrow 0) ) % ( m ) ))
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_115 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q >= i)) (PreH2 : (q <> 0)) (PreH3 : (q <= i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= q)) (PreH11 : (q <= (i + 1 ))) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (0 <= run)) (PreH15 : (run < m)) (PreH16 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH18 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH19 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH20 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH22 : (lA = (DPA (m) (n) (i)))) (PreH23 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH24 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH25 : (run = (RowRun (m) (n) (i) (q)))) (PreH26 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH27 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full P (n + 2 ) ((@replace_Znth Z) (q) (((run + (Znth i lA 0) ) % ( m ) )) (lP)) )
   **  (Int64Array.full A (n + 2 ) lA )
@@ -3970,7 +4235,31 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (q + 1 )) ”
 .
 
-Definition solver_safety_wit_107 :=
+Definition solver_safety_wit_116 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q >= i)) (PreH2 : (q <> 0)) (PreH3 : (q <= i)) (PreH4 : (1 <= n)) (PreH5 : (n <= 5000)) (PreH6 : (10 <= m)) (PreH7 : (m <= 1000000000)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= q)) (PreH11 : (q <= (i + 1 ))) (PreH12 : (0 <= blocked)) (PreH13 : (blocked < m)) (PreH14 : (0 <= run)) (PreH15 : (run < m)) (PreH16 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH17 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH18 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH19 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH20 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH22 : (lA = (DPA (m) (n) (i)))) (PreH23 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH24 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH25 : (run = (RowRun (m) (n) (i) (q)))) (PreH26 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH27 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
+  (Int64Array.full P (n + 2 ) ((@replace_Znth Z) (q) (((run + (Znth i lA 0) ) % ( m ) )) (lP)) )
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "run" ) )) # Int64  |-> ((run + (Znth i lA 0) ) % ( m ) ))
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_117 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (q: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (q > i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= q)) (PreH9 : (q <= (i + 1 ))) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (0 <= run)) (PreH13 : (run < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) (i)))) (PreH21 : (lQ = (DPQ (m) (n) ((i - 1 ))))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH23 : (run = (RowRun (m) (n) (i) (q)))) (PreH24 : forall (jj : Z), (((1 <= jj) /\ (jj < i)) -> (((@Znth Z) (jj) (lBrow) (0)) = (RowBrow (m) (n) (i) (jj))))) (PreH25 : forall (qq : Z), (((0 <= qq) /\ (qq < q)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   ((( &( "t" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3994,7 +4283,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_108 :=
+Definition solver_safety_wit_118 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (t: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (t < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= t)) (PreH9 : (t <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (0 <= run)) (PreH13 : (run < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) (i)))) (PreH21 : (lQ = (QPartial (m) (n) (i) (t)))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH23 : (run = (RowRun (m) (n) (i) ((i + 1 ))))) (PreH24 : forall (qq : Z), (((0 <= qq) /\ (qq <= i)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -4018,7 +4307,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (2 * n )) ”
 .
 
-Definition solver_safety_wit_109 :=
+Definition solver_safety_wit_119 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (t: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (t < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= t)) (PreH9 : (t <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (0 <= run)) (PreH13 : (run < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) (i)))) (PreH21 : (lQ = (QPartial (m) (n) (i) (t)))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH23 : (run = (RowRun (m) (n) (i) ((i + 1 ))))) (PreH24 : forall (qq : Z), (((0 <= qq) /\ (qq <= i)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -4042,7 +4331,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (i + t )) ”
 .
 
-Definition solver_safety_wit_110 :=
+Definition solver_safety_wit_120 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (t: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (t < i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 5000)) (PreH4 : (10 <= m)) (PreH5 : (m <= 1000000000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= t)) (PreH9 : (t <= i)) (PreH10 : (0 <= blocked)) (PreH11 : (blocked < m)) (PreH12 : (0 <= run)) (PreH13 : (run < m)) (PreH14 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH16 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH17 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH18 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH20 : (lA = (DPA (m) (n) (i)))) (PreH21 : (lQ = (QPartial (m) (n) (i) (t)))) (PreH22 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH23 : (run = (RowRun (m) (n) (i) ((i + 1 ))))) (PreH24 : forall (qq : Z), (((0 <= qq) /\ (qq <= i)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -4066,7 +4355,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_111 :=
+Definition solver_safety_wit_121 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (t: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((i + t ) > (2 * n ))) (PreH2 : (t < i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= t)) (PreH10 : (t <= i)) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (0 <= run)) (PreH14 : (run < m)) (PreH15 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH17 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH18 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH19 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH21 : (lA = (DPA (m) (n) (i)))) (PreH22 : (lQ = (QPartial (m) (n) (i) (t)))) (PreH23 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH24 : (run = (RowRun (m) (n) (i) ((i + 1 ))))) (PreH25 : forall (qq : Z), (((0 <= qq) /\ (qq <= i)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -4089,7 +4378,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ False ”
 .
 
-Definition solver_safety_wit_112 :=
+Definition solver_safety_wit_122 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (t: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((i + t ) <= (2 * n ))) (PreH2 : (t < i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= t)) (PreH10 : (t <= i)) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (0 <= run)) (PreH14 : (run < m)) (PreH15 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH17 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH18 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH19 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH21 : (lA = (DPA (m) (n) (i)))) (PreH22 : (lQ = (QPartial (m) (n) (i) (t)))) (PreH23 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH24 : (run = (RowRun (m) (n) (i) ((i + 1 ))))) (PreH25 : forall (qq : Z), (((0 <= qq) /\ (qq <= i)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -4113,7 +4402,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (i + t )) ”
 .
 
-Definition solver_safety_wit_113 :=
+Definition solver_safety_wit_123 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (t: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((i + t ) <= (2 * n ))) (PreH2 : (t < i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= t)) (PreH10 : (t <= i)) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (0 <= run)) (PreH14 : (run < m)) (PreH15 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH17 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH18 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH19 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH21 : (lA = (DPA (m) (n) (i)))) (PreH22 : (lQ = (QPartial (m) (n) (i) (t)))) (PreH23 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH24 : (run = (RowRun (m) (n) (i) ((i + 1 ))))) (PreH25 : forall (qq : Z), (((0 <= qq) /\ (qq <= i)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full P (n + 2 ) lP )
   **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
@@ -4137,7 +4426,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ (m <> 0) ”
 .
 
-Definition solver_safety_wit_114 :=
+Definition solver_safety_wit_124 :=
 (
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (t: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((i + t ) <= (2 * n ))) (PreH2 : (t < i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= t)) (PreH10 : (t <= i)) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (0 <= run)) (PreH14 : (run < m)) (PreH15 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH17 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH18 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH19 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH21 : (lA = (DPA (m) (n) (i)))) (PreH22 : (lQ = (QPartial (m) (n) (i) (t)))) (PreH23 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH24 : (run = (RowRun (m) (n) (i) ((i + 1 ))))) (PreH25 : forall (qq : Z), (((0 <= qq) /\ (qq <= i)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full P (n + 2 ) lP )
@@ -4185,7 +4474,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT64_MIN) <= ((Znth (i + t ) lQ 0) + (Znth t lP 0) )) ”
 ).
 
-Definition solver_safety_wit_114_split_goal_1 :=
+Definition solver_safety_wit_124_split_goal_1 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (t: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((i + t ) <= (2 * n ))) (PreH2 : (t < i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= t)) (PreH10 : (t <= i)) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (0 <= run)) (PreH14 : (run < m)) (PreH15 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH17 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH18 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH19 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH21 : (lA = (DPA (m) (n) (i)))) (PreH22 : (lQ = (QPartial (m) (n) (i) (t)))) (PreH23 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH24 : (run = (RowRun (m) (n) (i) ((i + 1 ))))) (PreH25 : forall (qq : Z), (((0 <= qq) /\ (qq <= i)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full P (n + 2 ) lP )
   **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
@@ -4208,7 +4497,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ (((Znth (i + t ) lQ 0) + (Znth t lP 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_114_split_goal_2 :=
+Definition solver_safety_wit_124_split_goal_2 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (t: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((i + t ) <= (2 * n ))) (PreH2 : (t < i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= t)) (PreH10 : (t <= i)) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (0 <= run)) (PreH14 : (run < m)) (PreH15 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH17 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH18 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH19 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH21 : (lA = (DPA (m) (n) (i)))) (PreH22 : (lQ = (QPartial (m) (n) (i) (t)))) (PreH23 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH24 : (run = (RowRun (m) (n) (i) ((i + 1 ))))) (PreH25 : forall (qq : Z), (((0 <= qq) /\ (qq <= i)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full P (n + 2 ) lP )
   **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
@@ -4231,7 +4520,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   “ ((INT64_MIN) <= ((Znth (i + t ) lQ 0) + (Znth t lP 0) )) ”
 .
 
-Definition solver_safety_wit_115 :=
+Definition solver_safety_wit_125 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (t: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((i + t ) <= (2 * n ))) (PreH2 : (t < i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= t)) (PreH10 : (t <= i)) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (0 <= run)) (PreH14 : (run < m)) (PreH15 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH17 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH18 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH19 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH21 : (lA = (DPA (m) (n) (i)))) (PreH22 : (lQ = (QPartial (m) (n) (i) (t)))) (PreH23 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH24 : (run = (RowRun (m) (n) (i) ((i + 1 ))))) (PreH25 : forall (qq : Z), (((0 <= qq) /\ (qq <= i)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -4255,7 +4544,7 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (i + t )) ”
 .
 
-Definition solver_safety_wit_116 :=
+Definition solver_safety_wit_126 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (t: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((i + t ) <= (2 * n ))) (PreH2 : (t < i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= t)) (PreH10 : (t <= i)) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (0 <= run)) (PreH14 : (run < m)) (PreH15 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH17 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH18 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH19 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH21 : (lA = (DPA (m) (n) (i)))) (PreH22 : (lQ = (QPartial (m) (n) (i) (t)))) (PreH23 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH24 : (run = (RowRun (m) (n) (i) ((i + 1 ))))) (PreH25 : forall (qq : Z), (((0 <= qq) /\ (qq <= i)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
   (Int64Array.full Q ((2 * n ) + 4 ) ((@replace_Znth Z) ((i + t )) ((((Znth (i + t ) lQ 0) + (Znth t lP 0) ) % ( m ) )) (lQ)) )
   **  (Int64Array.full P (n + 2 ) lP )
@@ -4279,7 +4568,31 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
   &&  “ ((INT_MIN) <= (t + 1 )) ”
 .
 
-Definition solver_safety_wit_117 :=
+Definition solver_safety_wit_127 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (t: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : ((i + t ) <= (2 * n ))) (PreH2 : (t < i)) (PreH3 : (1 <= n)) (PreH4 : (n <= 5000)) (PreH5 : (10 <= m)) (PreH6 : (m <= 1000000000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= t)) (PreH10 : (t <= i)) (PreH11 : (0 <= blocked)) (PreH12 : (blocked < m)) (PreH13 : (0 <= run)) (PreH14 : (run < m)) (PreH15 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH16 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH17 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH18 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH19 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH21 : (lA = (DPA (m) (n) (i)))) (PreH22 : (lQ = (QPartial (m) (n) (i) (t)))) (PreH23 : (blocked = (RowBlocked (m) (n) (i) ((i - 1 ))))) (PreH24 : (run = (RowRun (m) (n) (i) ((i + 1 ))))) (PreH25 : forall (qq : Z), (((0 <= qq) /\ (qq <= i)) -> (((@Znth Z) (qq) (lP) (0)) = (RowP (m) (n) (i) (qq))))),
+  (Int64Array.full Q ((2 * n ) + 4 ) ((@replace_Znth Z) ((i + t )) ((((Znth (i + t ) lQ 0) + (Znth t lP 0) ) % ( m ) )) (lQ)) )
+  **  (Int64Array.full P (n + 2 ) lP )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "t" ) )) # Int  |-> t)
+  **  ((( &( "blocked" ) )) # Int64  |-> blocked)
+  **  ((( &( "run" ) )) # Int64  |-> run)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_128 :=
 forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 5000)) (PreH3 : (10 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= blocked)) (PreH8 : (blocked < m)) (PreH9 : (0 <= run)) (PreH10 : (run < m)) (PreH11 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH12 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH13 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH14 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH17 : (lA = (DPA (m) (n) (i)))) (PreH18 : (lQ = (DPQ (m) (n) (i)))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int64  |-> m)
@@ -4298,6 +4611,27 @@ forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_129 :=
+forall (n: Z) (m: Z) (lA: (@list Z)) (lpow2: (@list Z)) (lQ: (@list Z)) (lBrow: (@list Z)) (lP: (@list Z)) (i: Z) (blocked: Z) (run: Z) (A: Z) (pow2: Z) (Q: Z) (Brow: Z) (P: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 5000)) (PreH3 : (10 <= m)) (PreH4 : (m <= 1000000000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= blocked)) (PreH8 : (blocked < m)) (PreH9 : (0 <= run)) (PreH10 : (run < m)) (PreH11 : (((@Zlength Z) (lA)) = (n + 2 ))) (PreH12 : (((@Zlength Z) (lpow2)) = (n + 1 ))) (PreH13 : (((@Zlength Z) (lQ)) = ((2 * n ) + 4 ))) (PreH14 : (((@Zlength Z) (lBrow)) = (n + 2 ))) (PreH15 : (((@Zlength Z) (lP)) = (n + 2 ))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((@Znth Z) (k) (lpow2) (0)) = (Pow2Mod (k) (m))))) (PreH17 : (lA = (DPA (m) (n) (i)))) (PreH18 : (lQ = (DPQ (m) (n) (i)))),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "A" ) )) # Ptr  |-> A)
+  **  (Int64Array.full A (n + 2 ) lA )
+  **  ((( &( "pow2" ) )) # Ptr  |-> pow2)
+  **  (Int64Array.full pow2 (n + 1 ) lpow2 )
+  **  (Int64Array.undef_seg pow2 (n + 1 ) (n + 2 ) )
+  **  ((( &( "Q" ) )) # Ptr  |-> Q)
+  **  (Int64Array.full Q ((2 * n ) + 4 ) lQ )
+  **  ((( &( "Brow" ) )) # Ptr  |-> Brow)
+  **  (Int64Array.full Brow (n + 2 ) lBrow )
+  **  ((( &( "P" ) )) # Ptr  |-> P)
+  **  (Int64Array.full P (n + 2 ) lP )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -8227,6 +8561,18 @@ Axiom proof_of_solver_safety_wit_114 : solver_safety_wit_114.
 Axiom proof_of_solver_safety_wit_115 : solver_safety_wit_115.
 Axiom proof_of_solver_safety_wit_116 : solver_safety_wit_116.
 Axiom proof_of_solver_safety_wit_117 : solver_safety_wit_117.
+Axiom proof_of_solver_safety_wit_118 : solver_safety_wit_118.
+Axiom proof_of_solver_safety_wit_119 : solver_safety_wit_119.
+Axiom proof_of_solver_safety_wit_120 : solver_safety_wit_120.
+Axiom proof_of_solver_safety_wit_121 : solver_safety_wit_121.
+Axiom proof_of_solver_safety_wit_122 : solver_safety_wit_122.
+Axiom proof_of_solver_safety_wit_123 : solver_safety_wit_123.
+Axiom proof_of_solver_safety_wit_124 : solver_safety_wit_124.
+Axiom proof_of_solver_safety_wit_125 : solver_safety_wit_125.
+Axiom proof_of_solver_safety_wit_126 : solver_safety_wit_126.
+Axiom proof_of_solver_safety_wit_127 : solver_safety_wit_127.
+Axiom proof_of_solver_safety_wit_128 : solver_safety_wit_128.
+Axiom proof_of_solver_safety_wit_129 : solver_safety_wit_129.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

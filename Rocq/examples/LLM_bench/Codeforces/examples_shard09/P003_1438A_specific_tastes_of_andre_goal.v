@@ -3,6 +3,30 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P003_1438A_specific_tastes_of_andre_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32;  * i32], void)%ctype :=
+  fun F =>
+HoareFun ([i32;  * i32], void)%ctype
+  (fun '((_ as n), (_ as out)) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  (IntArray.undef_full out n )))
+  (fun '((_ as n), (_ as out)) (_ : unit) =>
+  (EX (out_spec: (@list Z)) ,
+  “ (Spec n out_spec ) ”
+  &&  (IntArray.full out n out_spec )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -29,6 +53,18 @@ forall (n: Z) (out: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (
 .
 
 Definition solver_safety_wit_3 :=
+forall (n: Z) (out: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (written)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
+  (IntArray.seg out 0 (i + 1 ) ((@app Z) (written) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg out (i + 1 ) n )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_4 :=
 forall (n: Z) (out: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Z) (written)) = i)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k written 0) = 1))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -155,6 +191,7 @@ Module Type VC_Correct.
 Axiom proof_of_solver_safety_wit_1 : solver_safety_wit_1.
 Axiom proof_of_solver_safety_wit_2 : solver_safety_wit_2.
 Axiom proof_of_solver_safety_wit_3 : solver_safety_wit_3.
+Axiom proof_of_solver_safety_wit_4 : solver_safety_wit_4.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_return_wit_1 : solver_return_wit_1.

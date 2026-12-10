@@ -31,6 +31,12 @@ theorem proof_of_partition_safety_wit_3 : SimpleC.EE.LLM_bench.Algorithms.quicks
 theorem proof_of_partition_safety_wit_4 : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index2.quicksort_goal.partition_safety_wit_4 := by
   sorry
 
+theorem proof_of_partition_safety_wit_5 : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index2.quicksort_goal.partition_safety_wit_5 := by
+  sorry
+
+theorem proof_of_partition_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index2.quicksort_goal.partition_safety_wit_6 := by
+  sorry
+
 theorem proof_of_partition_entail_wit_2 : SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index2.quicksort_goal.partition_entail_wit_2 := by
   sorry
 

@@ -5,10 +5,7 @@
     [first_occurrence] and [remove_nth].  Nothing here is about vectors or
     separation logic; the facts are polymorphic in the element type. *)
 
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Psatz Permutation.
 From AUXLib Require Import ListLib.
 Import ListNotations.
 Local Open Scope Z_scope.

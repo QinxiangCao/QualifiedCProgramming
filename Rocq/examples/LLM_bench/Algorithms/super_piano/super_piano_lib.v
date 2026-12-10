@@ -1,7 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import ZArith List Permutation Lia.
 From AUXLib Require Import ListLib MonotonicList.
 From MaxMinLib Require Import MaxMin Interface.
 
@@ -546,8 +543,7 @@ Proof.
   eapply PrefixSums_diff_int_bounds; eauto; lia.
 Qed.
 
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import Psatz Classical_Prop.
 
 Lemma valid_chord_value_int_bound :
   forall l ps n L R code,

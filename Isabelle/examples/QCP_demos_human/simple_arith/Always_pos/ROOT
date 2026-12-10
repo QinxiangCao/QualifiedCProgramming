@@ -1,0 +1,3 @@
+session QCP_Always_pos = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  theories Always_pos_goal Always_pos_proof_auto Always_pos_proof_manual Always_pos_goal_check

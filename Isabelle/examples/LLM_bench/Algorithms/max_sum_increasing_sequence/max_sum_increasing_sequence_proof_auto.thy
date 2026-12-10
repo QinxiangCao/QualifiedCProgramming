@@ -1,0 +1,106 @@
+theory max_sum_increasing_sequence_proof_auto
+  imports max_sum_increasing_sequence_goal
+begin
+
+context
+begin
+interpretation rules?: QCP32BE_Rules by unfold_locales
+interpretation vc: max_sum_increasing_sequence_goal.max_sum_increasing_sequence_goal_Operations by unfold_locales
+unbundle qcp_sac
+
+unbundle qcp_integer_notation
+unbundle qcp_c_notation
+unbundle qcp_typed_store
+
+local_setup \<open>Printer_External_Syntax.bind [("Forall", "List.list_all")]\<close>
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_1 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_1"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_2 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_2"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_3 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_3"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_4 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_4"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_5 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_5"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_7 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_7"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_8 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_8"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_9 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_9"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_10 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_10"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_11 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_11"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_12 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_12"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_13 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_13"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_14 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_14"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_15 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_15"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_safety_wit_16 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_safety_wit_16"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_return_wit_1 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_return_wit_1"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_partial_solve_wit_1 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_partial_solve_wit_1"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_partial_solve_wit_2 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_partial_solve_wit_2"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_partial_solve_wit_3 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_partial_solve_wit_3"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_partial_solve_wit_4 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_partial_solve_wit_4"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_partial_solve_wit_5 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_partial_solve_wit_5"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_partial_solve_wit_6 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_partial_solve_wit_6"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_partial_solve_wit_7 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_partial_solve_wit_7"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_partial_solve_wit_8 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_partial_solve_wit_8"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_partial_solve_wit_9 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_partial_solve_wit_9"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_partial_solve_wit_10 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_partial_solve_wit_10"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_partial_solve_wit_11 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_partial_solve_wit_11"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_partial_solve_wit_12 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_partial_solve_wit_12"
+  sorry
+
+lemma proof_of_maxSumIncreasingSequence_partial_solve_wit_13 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_partial_solve_wit_13"
+  sorry
+
+end
+
+end

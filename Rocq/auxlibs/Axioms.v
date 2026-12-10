@@ -1,5 +1,4 @@
-Require Import Coq.Logic.FunctionalExtensionality.
-Require Import Coq.Logic.PropExtensionality.
+From Stdlib Require Import FunctionalExtensionality PropExtensionality.
 
 Theorem functional_extensionality :
     forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),

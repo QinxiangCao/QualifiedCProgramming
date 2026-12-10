@@ -113,7 +113,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_canceluntil_safety_wit_5 : solver_canceluntil_safety_wit_5.
+Lemma proof_of_solver_canceluntil_safety_wit_6 : solver_canceluntil_safety_wit_6.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  snv_shape; msat_manual_entailer_with ltac:(lia).
@@ -209,7 +209,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_search_safety_wit_19 : solver_search_safety_wit_19.
+Lemma proof_of_solver_search_safety_wit_22 : solver_search_safety_wit_22.
 Proof.
 msat_search_safety_qtail_gap.
 Qed.
@@ -388,7 +388,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_simplify_safety_wit_18 : solver_simplify_safety_wit_18.
+Lemma proof_of_solver_simplify_safety_wit_20 : solver_simplify_safety_wit_20.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply (Vecp.rep_ptr_bounds cs cls words_next).

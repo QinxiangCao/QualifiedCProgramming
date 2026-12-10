@@ -24,6 +24,9 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_goa
   proof_of_sortArray_safety_wit_15 := SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_proof_auto.proof_of_sortArray_safety_wit_15
   proof_of_sortArray_safety_wit_16 := SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_proof_auto.proof_of_sortArray_safety_wit_16
   proof_of_sortArray_safety_wit_17 := SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_proof_auto.proof_of_sortArray_safety_wit_17
+  proof_of_sortArray_safety_wit_18 := SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_proof_auto.proof_of_sortArray_safety_wit_18
+  proof_of_sortArray_safety_wit_19 := SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_proof_auto.proof_of_sortArray_safety_wit_19
+  proof_of_sortArray_safety_wit_20 := SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_proof_auto.proof_of_sortArray_safety_wit_20
   proof_of_sortArray_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_proof_auto.proof_of_sortArray_partial_solve_wit_1
   proof_of_sortArray_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_proof_auto.proof_of_sortArray_partial_solve_wit_2
   proof_of_sortArray_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_proof_auto.proof_of_sortArray_partial_solve_wit_3

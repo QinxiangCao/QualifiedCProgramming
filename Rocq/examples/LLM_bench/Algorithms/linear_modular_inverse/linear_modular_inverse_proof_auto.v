@@ -31,6 +31,9 @@ Proof. Admitted.
 Lemma proof_of_linear_modular_inverse_safety_wit_9 : linear_modular_inverse_safety_wit_9.
 Proof. Admitted.
 
+Lemma proof_of_linear_modular_inverse_safety_wit_10 : linear_modular_inverse_safety_wit_10.
+Proof. Admitted.
+
 Lemma proof_of_linear_modular_inverse_partial_solve_wit_1 : linear_modular_inverse_partial_solve_wit_1.
 Proof. Admitted.
 

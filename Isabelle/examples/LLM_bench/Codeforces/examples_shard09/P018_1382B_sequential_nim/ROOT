@@ -1,0 +1,4 @@
+session QCP_P018_1382B_sequential_nim = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "ListLib" "AUXLib"
+  theories P018_1382B_sequential_nim_goal P018_1382B_sequential_nim_proof_auto P018_1382B_sequential_nim_proof_manual P018_1382B_sequential_nim_goal_check

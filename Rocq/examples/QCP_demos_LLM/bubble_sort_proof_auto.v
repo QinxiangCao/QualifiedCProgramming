@@ -61,6 +61,15 @@ Proof. Admitted.
 Lemma proof_of_bubble_sort_safety_wit_19 : bubble_sort_safety_wit_19.
 Proof. Admitted.
 
+Lemma proof_of_bubble_sort_safety_wit_20 : bubble_sort_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_bubble_sort_safety_wit_21 : bubble_sort_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_bubble_sort_safety_wit_22 : bubble_sort_safety_wit_22.
+Proof. Admitted.
+
 Lemma proof_of_bubble_sort_partial_solve_wit_1 : bubble_sort_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -140,6 +149,15 @@ Lemma proof_of_bubble_sort_alter_safety_wit_20_normal : bubble_sort_alter_safety
 Proof. Admitted.
 
 Lemma proof_of_bubble_sort_alter_safety_wit_21_normal : bubble_sort_alter_safety_wit_21_normal.
+Proof. Admitted.
+
+Lemma proof_of_bubble_sort_alter_safety_wit_22_normal : bubble_sort_alter_safety_wit_22_normal.
+Proof. Admitted.
+
+Lemma proof_of_bubble_sort_alter_safety_wit_23_normal : bubble_sort_alter_safety_wit_23_normal.
+Proof. Admitted.
+
+Lemma proof_of_bubble_sort_alter_safety_wit_24_normal : bubble_sort_alter_safety_wit_24_normal.
 Proof. Admitted.
 
 Lemma proof_of_bubble_sort_alter_entail_wit_1_zero : bubble_sort_alter_entail_wit_1_zero.
@@ -224,6 +242,15 @@ Lemma proof_of_bubble_sort_alter1_safety_wit_20_normal : bubble_sort_alter1_safe
 Proof. Admitted.
 
 Lemma proof_of_bubble_sort_alter1_safety_wit_21_normal : bubble_sort_alter1_safety_wit_21_normal.
+Proof. Admitted.
+
+Lemma proof_of_bubble_sort_alter1_safety_wit_22_normal : bubble_sort_alter1_safety_wit_22_normal.
+Proof. Admitted.
+
+Lemma proof_of_bubble_sort_alter1_safety_wit_23_normal : bubble_sort_alter1_safety_wit_23_normal.
+Proof. Admitted.
+
+Lemma proof_of_bubble_sort_alter1_safety_wit_24_normal : bubble_sort_alter1_safety_wit_24_normal.
 Proof. Admitted.
 
 Lemma proof_of_bubble_sort_alter1_entail_wit_1_zero : bubble_sort_alter1_entail_wit_1_zero.

@@ -3,6 +3,502 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module superPiano.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32; i32], i64)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32; i32; i32; i32], i64)%ctype
+  (fun '((_ as arr), ((_ as n), ((_ as k), ((_ as L), (_ as R_2))))) =>
+  (EX (ps: (@list Z))  (ans: Z) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (1 <= L) ”
+  &&  “ (L <= R_2) ”
+  &&  “ (R_2 <= n) ”
+  &&  “ (1 <= k) ”
+  &&  “ (((n + k ) + 1 ) <= 200000) ”
+  &&  “ (((@Zlength Z) (l)) = n) ”
+  &&  “ (PrefixSums l ps ) ”
+  &&  “ ((@Forall Z) (Z.le (INT_MIN)) ps ) ”
+  &&  “ ((@Forall Z) (Z.ge (INT_MAX)) ps ) ”
+  &&  “ (SuperPianoAnswerByPrefix ps n L R_2 k ans ) ”
+  &&  “ ((INT64_MIN) <= ans) ”
+  &&  “ (ans <= INT64_MAX) ”
+  &&  “ ((@Forall Z) (Z.le ((-1000))) l ) ”
+  &&  “ ((@Forall Z) (Z.ge (1000)) l ) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), ((_ as n), ((_ as k), ((_ as L), (_ as R_2))))) retval =>
+  (EX (ps_2: (@list Z)) ,
+  “ (PrefixSums l ps_2 ) ”
+  &&  “ (SuperPianoAnswerByPrefix ps_2 n L R_2 k retval ) ”
+  &&  (IntArray.full arr n l )))
+  F.
+End superPiano.
+Module piano_prefix_at.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (ps: (@list Z)),
+HoareFun ([ * i32; i32; i32], i32)%ctype
+  (fun '((_ as pre), ((_ as len), (_ as index))) =>
+  (“ (0 <= index) ”
+  &&  “ (index < len) ”
+  &&  (IntArray.full pre len ps )))
+  (fun '((_ as pre), ((_ as len), (_ as index))) retval =>
+  (“ (retval = (Znth index ps 0)) ”
+  &&  (IntArray.full pre len ps )))
+  F.
+End piano_prefix_at.
+Module build_initial_frontier.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32;  * i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (ps: (@list Z)),
+ALL (st_slots: (@list Z)),
+HoareFun ([ * i32; i32; i32; i32;  * i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], i32)%ctype
+  (fun '((_ as pre), ((_ as n), ((_ as L), ((_ as R_2), ((_ as st), ((_ as cap), ((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), (_ as heap_best))))))))))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (1 <= L) ”
+  &&  “ (L <= R_2) ”
+  &&  “ (R_2 <= n) ”
+  &&  “ (((n - L ) + 1 ) <= cap) ”
+  &&  “ (cap <= 200000) ”
+  &&  “ ((@Forall Z) (Z.le ((-100000000))) ps ) ”
+  &&  “ ((@Forall Z) (Z.ge (100000000)) ps ) ”
+  &&  “ (((@Zlength Z) (ps)) = (n + 1 )) ”
+  &&  “ (PianoSparseTable ps st_slots (n + 1 ) ) ”
+  &&  (IntArray.full pre (n + 1 ) ps )
+  **  (IntArray.full st ((n + 1 ) * 17 ) st_slots )
+  **  (IntArray.undef_full heap_value cap )
+  **  (IntArray.undef_full heap_start cap )
+  **  (IntArray.undef_full heap_lo cap )
+  **  (IntArray.undef_full heap_hi cap )
+  **  (IntArray.undef_full heap_best cap )))
+  (fun '((_ as pre), ((_ as n), ((_ as L), ((_ as R_2), ((_ as st), ((_ as cap), ((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), (_ as heap_best))))))))))) retval =>
+  (EX (slots: (@list ((((Z * Z) * Z) * Z) * Z)))  (vals: (@list Z))  (starts: (@list Z))  (los: (@list Z))  (his: (@list Z))  (bests: (@list Z)) ,
+  “ (retval = ((n - L ) + 1 )) ”
+  &&  “ (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap) ”
+  &&  “ (NodeArrays slots vals starts los his bests ) ”
+  &&  “ (NodeHeapState slots retval ) ”
+  &&  “ (InitialFrontierState ps n L R_2 ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (retval) (slots)) ) ”
+  &&  (IntArray.full pre (n + 1 ) ps )
+  **  (IntArray.full st ((n + 1 ) * 17 ) st_slots )
+  **  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  F.
+End build_initial_frontier.
+Module frontier_push.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32; i32; i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (vals: (@list Z)),
+ALL (starts: (@list Z)),
+ALL (los: (@list Z)),
+ALL (his: (@list Z)),
+ALL (bests: (@list Z)),
+HoareFun ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32; i32; i32; i32; i32; i32], void)%ctype
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), ((_ as size), ((_ as value), ((_ as start), ((_ as lo), ((_ as hi), (_ as best)))))))))))) =>
+  (“ (0 <= size) ”
+  &&  “ (size < cap) ”
+  &&  “ (((@Zlength ((((Z * Z) * Z) * Z) * Z)) ((PianoNodes (vals) (starts) (los) (his) (bests)))) = cap) ”
+  &&  “ (NodeArrays (PianoNodes (vals) (starts) (los) (his) (bests)) vals starts los his bests ) ”
+  &&  “ (NodeHeapState (PianoNodes (vals) (starts) (los) (his) (bests)) size ) ”
+  &&  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), ((_ as size), ((_ as value), ((_ as start), ((_ as lo), ((_ as hi), (_ as best)))))))))))) (_ : unit) =>
+  (EX (slots_out: (@list ((((Z * Z) * Z) * Z) * Z)))  (vals_out: (@list Z))  (starts_out: (@list Z))  (los_out: (@list Z))  (his_out: (@list Z))  (bests_out: (@list Z)) ,
+  “ (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots_out)) = cap) ”
+  &&  “ (NodeArrays slots_out vals_out starts_out los_out his_out bests_out ) ”
+  &&  “ (NodeHeapState slots_out (size + 1 ) ) ”
+  &&  “ (FrontierPushFields (PianoNodes (vals) (starts) (los) (his) (bests)) size value start lo hi best slots_out ) ”
+  &&  (IntArray.full heap_value cap vals_out )
+  **  (IntArray.full heap_start cap starts_out )
+  **  (IntArray.full heap_lo cap los_out )
+  **  (IntArray.full heap_hi cap his_out )
+  **  (IntArray.full heap_best cap bests_out )))
+  F.
+End frontier_push.
+Module frontier_pop_only.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (vals: (@list Z)),
+ALL (starts: (@list Z)),
+ALL (los: (@list Z)),
+ALL (his: (@list Z)),
+ALL (bests: (@list Z)),
+HoareFun ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32], void)%ctype
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), (_ as size))))))) =>
+  (“ (0 < size) ”
+  &&  “ (size <= cap) ”
+  &&  “ (cap <= 200000) ”
+  &&  “ (((@Zlength ((((Z * Z) * Z) * Z) * Z)) ((PianoNodes (vals) (starts) (los) (his) (bests)))) = cap) ”
+  &&  “ (NodeArrays (PianoNodes (vals) (starts) (los) (his) (bests)) vals starts los his bests ) ”
+  &&  “ (NodeHeapState (PianoNodes (vals) (starts) (los) (his) (bests)) size ) ”
+  &&  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), (_ as size))))))) (_ : unit) =>
+  (EX (slots_out: (@list ((((Z * Z) * Z) * Z) * Z)))  (vals_out: (@list Z))  (starts_out: (@list Z))  (los_out: (@list Z))  (his_out: (@list Z))  (bests_out: (@list Z)) ,
+  “ (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots_out)) = cap) ”
+  &&  “ (NodeArrays slots_out vals_out starts_out los_out his_out bests_out ) ”
+  &&  “ (NodeHeapState slots_out (size - 1 ) ) ”
+  &&  “ (FrontierPopTop (PianoNodes (vals) (starts) (los) (his) (bests)) size slots_out ) ”
+  &&  (IntArray.full heap_value cap vals_out )
+  **  (IntArray.full heap_start cap starts_out )
+  **  (IntArray.full heap_lo cap los_out )
+  **  (IntArray.full heap_hi cap his_out )
+  **  (IntArray.full heap_best cap bests_out )))
+  F.
+End frontier_pop_only.
+Module frontier_top_best.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (vals: (@list Z)),
+ALL (starts: (@list Z)),
+ALL (los: (@list Z)),
+ALL (his: (@list Z)),
+ALL (bests: (@list Z)),
+HoareFun ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32], i32)%ctype
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), (_ as size))))))) =>
+  (“ (0 < size) ”
+  &&  “ (size <= cap) ”
+  &&  “ (((@Zlength ((((Z * Z) * Z) * Z) * Z)) ((PianoNodes (vals) (starts) (los) (his) (bests)))) = cap) ”
+  &&  “ (NodeArrays (PianoNodes (vals) (starts) (los) (his) (bests)) vals starts los his bests ) ”
+  &&  “ (NodeHeapState (PianoNodes (vals) (starts) (los) (his) (bests)) size ) ”
+  &&  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), (_ as size))))))) retval =>
+  (“ (retval = (heap_top_best ((PianoNodes (vals) (starts) (los) (his) (bests))))) ”
+  &&  “ (NodeArrays (PianoNodes (vals) (starts) (los) (his) (bests)) vals starts los his bests ) ”
+  &&  “ (NodeHeapState (PianoNodes (vals) (starts) (los) (his) (bests)) size ) ”
+  &&  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  F.
+End frontier_top_best.
+Module frontier_top_hi.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (vals: (@list Z)),
+ALL (starts: (@list Z)),
+ALL (los: (@list Z)),
+ALL (his: (@list Z)),
+ALL (bests: (@list Z)),
+HoareFun ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32], i32)%ctype
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), (_ as size))))))) =>
+  (“ (0 < size) ”
+  &&  “ (size <= cap) ”
+  &&  “ (((@Zlength ((((Z * Z) * Z) * Z) * Z)) ((PianoNodes (vals) (starts) (los) (his) (bests)))) = cap) ”
+  &&  “ (NodeArrays (PianoNodes (vals) (starts) (los) (his) (bests)) vals starts los his bests ) ”
+  &&  “ (NodeHeapState (PianoNodes (vals) (starts) (los) (his) (bests)) size ) ”
+  &&  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), (_ as size))))))) retval =>
+  (“ (retval = (heap_top_hi ((PianoNodes (vals) (starts) (los) (his) (bests))))) ”
+  &&  “ (NodeArrays (PianoNodes (vals) (starts) (los) (his) (bests)) vals starts los his bests ) ”
+  &&  “ (NodeHeapState (PianoNodes (vals) (starts) (los) (his) (bests)) size ) ”
+  &&  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  F.
+End frontier_top_hi.
+Module frontier_top_lo.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (vals: (@list Z)),
+ALL (starts: (@list Z)),
+ALL (los: (@list Z)),
+ALL (his: (@list Z)),
+ALL (bests: (@list Z)),
+HoareFun ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32], i32)%ctype
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), (_ as size))))))) =>
+  (“ (0 < size) ”
+  &&  “ (size <= cap) ”
+  &&  “ (((@Zlength ((((Z * Z) * Z) * Z) * Z)) ((PianoNodes (vals) (starts) (los) (his) (bests)))) = cap) ”
+  &&  “ (NodeArrays (PianoNodes (vals) (starts) (los) (his) (bests)) vals starts los his bests ) ”
+  &&  “ (NodeHeapState (PianoNodes (vals) (starts) (los) (his) (bests)) size ) ”
+  &&  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), (_ as size))))))) retval =>
+  (“ (retval = (heap_top_lo ((PianoNodes (vals) (starts) (los) (his) (bests))))) ”
+  &&  “ (NodeArrays (PianoNodes (vals) (starts) (los) (his) (bests)) vals starts los his bests ) ”
+  &&  “ (NodeHeapState (PianoNodes (vals) (starts) (los) (his) (bests)) size ) ”
+  &&  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  F.
+End frontier_top_lo.
+Module frontier_top_start.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (vals: (@list Z)),
+ALL (starts: (@list Z)),
+ALL (los: (@list Z)),
+ALL (his: (@list Z)),
+ALL (bests: (@list Z)),
+HoareFun ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32], i32)%ctype
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), (_ as size))))))) =>
+  (“ (0 < size) ”
+  &&  “ (size <= cap) ”
+  &&  “ (((@Zlength ((((Z * Z) * Z) * Z) * Z)) ((PianoNodes (vals) (starts) (los) (his) (bests)))) = cap) ”
+  &&  “ (NodeArrays (PianoNodes (vals) (starts) (los) (his) (bests)) vals starts los his bests ) ”
+  &&  “ (NodeHeapState (PianoNodes (vals) (starts) (los) (his) (bests)) size ) ”
+  &&  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), (_ as size))))))) retval =>
+  (“ (retval = (heap_top_start ((PianoNodes (vals) (starts) (los) (his) (bests))))) ”
+  &&  “ (NodeArrays (PianoNodes (vals) (starts) (los) (his) (bests)) vals starts los his bests ) ”
+  &&  “ (NodeHeapState (PianoNodes (vals) (starts) (los) (his) (bests)) size ) ”
+  &&  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  F.
+End frontier_top_start.
+Module frontier_top_value.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (vals: (@list Z)),
+ALL (starts: (@list Z)),
+ALL (los: (@list Z)),
+ALL (his: (@list Z)),
+ALL (bests: (@list Z)),
+HoareFun ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32], i32)%ctype
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), (_ as size))))))) =>
+  (“ (0 < size) ”
+  &&  “ (size <= cap) ”
+  &&  “ (((@Zlength ((((Z * Z) * Z) * Z) * Z)) ((PianoNodes (vals) (starts) (los) (his) (bests)))) = cap) ”
+  &&  “ (NodeArrays (PianoNodes (vals) (starts) (los) (his) (bests)) vals starts los his bests ) ”
+  &&  “ (NodeHeapState (PianoNodes (vals) (starts) (los) (his) (bests)) size ) ”
+  &&  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), (_ as size))))))) retval =>
+  (“ (retval = (heap_top_value ((PianoNodes (vals) (starts) (los) (his) (bests))))) ”
+  &&  “ (NodeArrays (PianoNodes (vals) (starts) (los) (his) (bests)) vals starts los his bests ) ”
+  &&  “ (NodeHeapState (PianoNodes (vals) (starts) (los) (his) (bests)) size ) ”
+  &&  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  F.
+End frontier_top_value.
+Module piano_swap_node.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (vals: (@list Z)),
+ALL (starts: (@list Z)),
+ALL (los: (@list Z)),
+ALL (his: (@list Z)),
+ALL (bests: (@list Z)),
+HoareFun ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32; i32], void)%ctype
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), ((_ as a), (_ as b)))))))) =>
+  (“ (0 <= a) ”
+  &&  “ (a < cap) ”
+  &&  “ (0 <= b) ”
+  &&  “ (b < cap) ”
+  &&  “ (NodeArrays (PianoNodes (vals) (starts) (los) (his) (bests)) vals starts los his bests ) ”
+  &&  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), ((_ as a), (_ as b)))))))) (_ : unit) =>
+  (EX (vals_out: (@list Z))  (starts_out: (@list Z))  (los_out: (@list Z))  (his_out: (@list Z))  (bests_out: (@list Z)) ,
+  “ (NodeArrays (PianoSwap ((PianoNodes (vals) (starts) (los) (his) (bests))) (a) (b)) vals_out starts_out los_out his_out bests_out ) ”
+  &&  (IntArray.full heap_value cap vals_out )
+  **  (IntArray.full heap_start cap starts_out )
+  **  (IntArray.full heap_lo cap los_out )
+  **  (IntArray.full heap_hi cap his_out )
+  **  (IntArray.full heap_best cap bests_out )))
+  F.
+End piano_swap_node.
+Module piano_set_node.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32; i32; i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (vals: (@list Z)),
+ALL (starts: (@list Z)),
+ALL (los: (@list Z)),
+ALL (his: (@list Z)),
+ALL (bests: (@list Z)),
+HoareFun ([ * i32;  * i32;  * i32;  * i32;  * i32; i32; i32; i32; i32; i32; i32; i32], void)%ctype
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), ((_ as index), ((_ as value), ((_ as start), ((_ as lo), ((_ as hi), (_ as best)))))))))))) =>
+  (“ (0 <= index) ”
+  &&  “ (index < cap) ”
+  &&  “ (NodeArrays (PianoNodes (vals) (starts) (los) (his) (bests)) vals starts los his bests ) ”
+  &&  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )))
+  (fun '((_ as heap_value), ((_ as heap_start), ((_ as heap_lo), ((_ as heap_hi), ((_ as heap_best), ((_ as cap), ((_ as index), ((_ as value), ((_ as start), ((_ as lo), ((_ as hi), (_ as best)))))))))))) (_ : unit) =>
+  (EX (vals_out: (@list Z))  (starts_out: (@list Z))  (los_out: (@list Z))  (his_out: (@list Z))  (bests_out: (@list Z)) ,
+  “ (NodeArrays ((@replace_Znth ((((Z * Z) * Z) * Z) * Z)) (index) ((mkNode (value) (start) (lo) (hi) (best))) ((PianoNodes (vals) (starts) (los) (his) (bests)))) vals_out starts_out los_out his_out bests_out ) ”
+  &&  (IntArray.full heap_value cap vals_out )
+  **  (IntArray.full heap_start cap starts_out )
+  **  (IntArray.full heap_lo cap los_out )
+  **  (IntArray.full heap_hi cap his_out )
+  **  (IntArray.full heap_best cap bests_out )))
+  F.
+End piano_set_node.
+Module query_argmax.
+Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (ps: (@list Z)),
+ALL (st_slots: (@list Z)),
+HoareFun ([ * i32; i32;  * i32; i32; i32], i32)%ctype
+  (fun '((_ as pre), ((_ as len), ((_ as st), ((_ as lo), (_ as hi))))) =>
+  (“ (1 <= len) ”
+  &&  “ (len <= 100001) ”
+  &&  “ (0 <= lo) ”
+  &&  “ (lo <= hi) ”
+  &&  “ (hi < len) ”
+  &&  “ (PianoSparseTable ps st_slots len ) ”
+  &&  (IntArray.full pre len ps )
+  **  (IntArray.full st (len * 17 ) st_slots )))
+  (fun '((_ as pre), ((_ as len), ((_ as st), ((_ as lo), (_ as hi))))) retval =>
+  (“ (lo <= retval) ”
+  &&  “ (retval <= hi) ”
+  &&  “ (RangeArgmax ps lo hi retval ) ”
+  &&  (IntArray.full pre len ps )
+  **  (IntArray.full st (len * 17 ) st_slots )))
+  F.
+End query_argmax.
+Module build_sparse_argmax.
+Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (ps: (@list Z)),
+HoareFun ([ * i32; i32;  * i32], void)%ctype
+  (fun '((_ as pre), ((_ as len), (_ as st))) =>
+  (“ (1 <= len) ”
+  &&  “ (len <= 100001) ”
+  &&  (IntArray.full pre len ps )
+  **  (IntArray.undef_full st (len * 17 ) )))
+  (fun '((_ as pre), ((_ as len), (_ as st))) (_ : unit) =>
+  (EX (table: (@list Z)) ,
+  “ (PianoSparseTable ps table len ) ”
+  &&  (IntArray.full pre len ps )
+  **  (IntArray.full st (len * 17 ) table )))
+  F.
+End build_sparse_argmax.
+Module build_prefix.
+Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32;  * i32], void)%ctype
+  (fun '((_ as arr), ((_ as n), (_ as pre))) =>
+  (EX (ps: (@list Z)) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (((@Zlength Z) (l)) = n) ”
+  &&  “ (PrefixSums l ps ) ”
+  &&  “ ((@Forall Z) (Z.le (INT_MIN)) ps ) ”
+  &&  “ ((@Forall Z) (Z.ge (INT_MAX)) ps ) ”
+  &&  “ ((@Forall Z) (Z.le ((-1000))) l ) ”
+  &&  “ ((@Forall Z) (Z.ge (1000)) l ) ”
+  &&  (IntArray.full arr n l )
+  **  (IntArray.undef_full pre (n + 1 ) )))
+  (fun '((_ as arr), ((_ as n), (_ as pre))) (_ : unit) =>
+  (EX (ps_2: (@list Z)) ,
+  “ (PrefixSums l ps_2 ) ”
+  &&  (IntArray.full arr n l )
+  **  (IntArray.full pre (n + 1 ) ps_2 )))
+  F.
+End build_prefix.
+End Specs.
+
+Module FnPtrSpec.
+Module superPiano.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "superPiano" ) ) Specs.superPiano.default.
+End superPiano.
+Module piano_prefix_at.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "piano_prefix_at" ) ) Specs.piano_prefix_at.default.
+End piano_prefix_at.
+Module build_initial_frontier.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "build_initial_frontier" ) ) Specs.build_initial_frontier.default.
+End build_initial_frontier.
+Module frontier_push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "frontier_push" ) ) Specs.frontier_push.default.
+End frontier_push.
+Module frontier_pop_only.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "frontier_pop_only" ) ) Specs.frontier_pop_only.default.
+End frontier_pop_only.
+Module frontier_top_best.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "frontier_top_best" ) ) Specs.frontier_top_best.default.
+End frontier_top_best.
+Module frontier_top_hi.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "frontier_top_hi" ) ) Specs.frontier_top_hi.default.
+End frontier_top_hi.
+Module frontier_top_lo.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "frontier_top_lo" ) ) Specs.frontier_top_lo.default.
+End frontier_top_lo.
+Module frontier_top_start.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "frontier_top_start" ) ) Specs.frontier_top_start.default.
+End frontier_top_start.
+Module frontier_top_value.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "frontier_top_value" ) ) Specs.frontier_top_value.default.
+End frontier_top_value.
+Module piano_swap_node.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "piano_swap_node" ) ) Specs.piano_swap_node.default.
+End piano_swap_node.
+Module piano_set_node.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "piano_set_node" ) ) Specs.piano_set_node.default.
+End piano_set_node.
+Module query_argmax.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "query_argmax" ) ) Specs.query_argmax.default.
+End query_argmax.
+Module build_sparse_argmax.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "build_sparse_argmax" ) ) Specs.build_sparse_argmax.default.
+End build_sparse_argmax.
+Module build_prefix.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "build_prefix" ) ) Specs.build_prefix.default.
+End build_prefix.
+End FnPtrSpec.
+
 (*----- Function build_prefix -----*)
 
 Definition build_prefix_safety_wit_1 :=
@@ -137,6 +633,20 @@ forall (l: (@list Z)) (arr: Z) (n: Z) (pre: Z) (pref: (@list Z)) (i: Z)  (PreH1 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition build_prefix_safety_wit_8 :=
+forall (l: (@list Z)) (arr: Z) (n: Z) (pre: Z) (pref: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Z) (l)) = n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (PrefixArrayPrefix l pref i )) (PreH8 : ((@Forall Z) (Z.le ((-1000))) l )) (PreH9 : ((@Forall Z) (Z.ge (1000)) l )),
+  (IntArray.seg pre 0 ((i + 1 ) + 1 ) ((@app Z) (pref) (((@cons Z) (((Znth (i - 0 ) pref 0) + (Znth i l 0) )) ((@nil Z))))) )
+  **  (IntArray.undef_seg pre ((i + 1 ) + 1 ) (n + 1 ) )
+  **  (IntArray.full arr n l )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition build_prefix_entail_wit_1 :=
@@ -386,6 +896,20 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (Pre
 .
 
 Definition build_sparse_argmax_safety_wit_6 :=
+forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (PreH1 : (i < (len * 17 ))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= i)) (PreH5 : (i <= (len * 17 ))),
+  (IntArray.seg st 0 (i + 1 ) ((@app Z) (table) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg st (i + 1 ) (len * 17 ) )
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full pre len ps )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_sparse_argmax_safety_wit_7 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (PreH1 : (i >= (len * 17 ))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= i)) (PreH5 : (i <= (len * 17 ))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -399,7 +923,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (Pre
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition build_sparse_argmax_safety_wit_7 :=
+Definition build_sparse_argmax_safety_wit_8 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (PreH1 : (i < len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= i)) (PreH5 : (i <= len)) (PreH6 : (PianoSparseProgress ps table len 0 i )),
   ((( &( "pre" ) )) # Ptr  |-> pre)
   **  ((( &( "len" ) )) # Int  |-> len)
@@ -412,7 +936,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (Pre
   &&  “ ((INT_MIN) <= (i * 17 )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_8 :=
+Definition build_sparse_argmax_safety_wit_9 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (PreH1 : (i < len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= i)) (PreH5 : (i <= len)) (PreH6 : (PianoSparseProgress ps table len 0 i )),
   ((( &( "pre" ) )) # Ptr  |-> pre)
   **  ((( &( "len" ) )) # Int  |-> len)
@@ -425,7 +949,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (Pre
   &&  “ ((INT_MIN) <= 17) ”
 .
 
-Definition build_sparse_argmax_safety_wit_9 :=
+Definition build_sparse_argmax_safety_wit_10 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (PreH1 : (i < len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= i)) (PreH5 : (i <= len)) (PreH6 : (PianoSparseProgress ps table len 0 i )),
   (IntArray.full st (len * 17 ) ((@replace_Znth Z) ((i * 17 )) (i) (table)) )
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -438,7 +962,20 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (Pre
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_10 :=
+Definition build_sparse_argmax_safety_wit_11 :=
+forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (PreH1 : (i < len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= i)) (PreH5 : (i <= len)) (PreH6 : (PianoSparseProgress ps table len 0 i )),
+  (IntArray.full st (len * 17 ) ((@replace_Znth Z) ((i * 17 )) (i) (table)) )
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full pre len ps )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_sparse_argmax_safety_wit_12 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (PreH1 : (i >= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= i)) (PreH5 : (i <= len)) (PreH6 : (PianoSparseProgress ps table len 0 i )),
   ((( &( "half" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -451,7 +988,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (Pre
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition build_sparse_argmax_safety_wit_11 :=
+Definition build_sparse_argmax_safety_wit_13 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (PreH1 : (i >= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= i)) (PreH5 : (i <= len)) (PreH6 : (PianoSparseProgress ps table len 0 i )),
   ((( &( "width" ) )) # Int  |->_)
   **  ((( &( "half" ) )) # Int  |-> 1)
@@ -465,7 +1002,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (Pre
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition build_sparse_argmax_safety_wit_12 :=
+Definition build_sparse_argmax_safety_wit_14 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (PreH1 : (i >= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= i)) (PreH5 : (i <= len)) (PreH6 : (PianoSparseProgress ps table len 0 i )),
   ((( &( "level" ) )) # Int  |->_)
   **  ((( &( "width" ) )) # Int  |-> 2)
@@ -480,7 +1017,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (i: Z)  (Pre
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition build_sparse_argmax_safety_wit_13 :=
+Definition build_sparse_argmax_safety_wit_15 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z)  (PreH1 : (1 <= len)) (PreH2 : (len <= 100001)) (PreH3 : (1 <= level)) (PreH4 : (level <= 17)) (PreH5 : (half = (Power2 ((level - 1 ))))) (PreH6 : (width = (Power2 (level)))) (PreH7 : (1 <= half)) (PreH8 : (half <= 65536)) (PreH9 : (width = (half + half ))) (PreH10 : (PianoSparseProgress ps table len level 0 )),
   ((( &( "pre" ) )) # Ptr  |-> pre)
   **  ((( &( "len" ) )) # Int  |-> len)
@@ -495,7 +1032,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= 17) ”
 .
 
-Definition build_sparse_argmax_safety_wit_14 :=
+Definition build_sparse_argmax_safety_wit_16 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z)  (PreH1 : (level < 17)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level <= 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (PianoSparseProgress ps table len level 0 )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -511,7 +1048,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition build_sparse_argmax_safety_wit_15 :=
+Definition build_sparse_argmax_safety_wit_17 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : (1 <= len)) (PreH2 : (len <= 100001)) (PreH3 : (1 <= level)) (PreH4 : (level < 17)) (PreH5 : (half = (Power2 ((level - 1 ))))) (PreH6 : (width = (Power2 (level)))) (PreH7 : (1 <= half)) (PreH8 : (half <= 65536)) (PreH9 : (width = (half + half ))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (PianoSparseProgress ps table len level i )),
   ((( &( "pre" ) )) # Ptr  |-> pre)
   **  ((( &( "len" ) )) # Int  |-> len)
@@ -527,7 +1064,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= (i + width )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_16 :=
+Definition build_sparse_argmax_safety_wit_18 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) <= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
   ((( &( "a" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -544,7 +1081,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= (((i * 17 ) + level ) - 1 )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_17 :=
+Definition build_sparse_argmax_safety_wit_19 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) <= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
   ((( &( "a" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -561,7 +1098,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= ((i * 17 ) + level )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_18 :=
+Definition build_sparse_argmax_safety_wit_20 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) <= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
   ((( &( "a" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -578,7 +1115,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= (i * 17 )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_19 :=
+Definition build_sparse_argmax_safety_wit_21 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) <= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
   ((( &( "a" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -595,7 +1132,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= 17) ”
 .
 
-Definition build_sparse_argmax_safety_wit_20 :=
+Definition build_sparse_argmax_safety_wit_22 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) <= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
   ((( &( "a" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -612,7 +1149,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition build_sparse_argmax_safety_wit_21 :=
+Definition build_sparse_argmax_safety_wit_23 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) <= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
   ((( &( "c" ) )) # Int  |->_)
   **  (IntArray.full st (len * 17 ) table )
@@ -630,7 +1167,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= ((((i + half ) * 17 ) + level ) - 1 )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_22 :=
+Definition build_sparse_argmax_safety_wit_24 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) <= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
   ((( &( "c" ) )) # Int  |->_)
   **  (IntArray.full st (len * 17 ) table )
@@ -648,7 +1185,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= (((i + half ) * 17 ) + level )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_23 :=
+Definition build_sparse_argmax_safety_wit_25 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) <= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
   ((( &( "c" ) )) # Int  |->_)
   **  (IntArray.full st (len * 17 ) table )
@@ -666,7 +1203,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= ((i + half ) * 17 )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_24 :=
+Definition build_sparse_argmax_safety_wit_26 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) <= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
   ((( &( "c" ) )) # Int  |->_)
   **  (IntArray.full st (len * 17 ) table )
@@ -684,7 +1221,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= (i + half )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_25 :=
+Definition build_sparse_argmax_safety_wit_27 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) <= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
   ((( &( "c" ) )) # Int  |->_)
   **  (IntArray.full st (len * 17 ) table )
@@ -702,7 +1239,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= 17) ”
 .
 
-Definition build_sparse_argmax_safety_wit_26 :=
+Definition build_sparse_argmax_safety_wit_28 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) <= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
   ((( &( "c" ) )) # Int  |->_)
   **  (IntArray.full st (len * 17 ) table )
@@ -720,7 +1257,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition build_sparse_argmax_safety_wit_27 :=
+Definition build_sparse_argmax_safety_wit_29 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z) (a: Z) (c: Z)  (PreH1 : ((Znth a ps 0) >= (Znth c ps 0))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : ((i + width ) <= len)) (PreH13 : (a = ((@Znth Z) ((((i * 17 ) + level ) - 1 )) (table) (0)))) (PreH14 : (c = ((@Znth Z) (((((i + half ) * 17 ) + level ) - 1 )) (table) (0)))) (PreH15 : (0 <= a)) (PreH16 : (a < len)) (PreH17 : (0 <= c)) (PreH18 : (c < len)) (PreH19 : (PianoSparseProgress ps table len level i )),
   (IntArray.full pre len ps )
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -738,7 +1275,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= ((i * 17 ) + level )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_28 :=
+Definition build_sparse_argmax_safety_wit_30 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z) (a: Z) (c: Z)  (PreH1 : ((Znth a ps 0) >= (Znth c ps 0))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : ((i + width ) <= len)) (PreH13 : (a = ((@Znth Z) ((((i * 17 ) + level ) - 1 )) (table) (0)))) (PreH14 : (c = ((@Znth Z) (((((i + half ) * 17 ) + level ) - 1 )) (table) (0)))) (PreH15 : (0 <= a)) (PreH16 : (a < len)) (PreH17 : (0 <= c)) (PreH18 : (c < len)) (PreH19 : (PianoSparseProgress ps table len level i )),
   (IntArray.full pre len ps )
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -756,7 +1293,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= (i * 17 )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_29 :=
+Definition build_sparse_argmax_safety_wit_31 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z) (a: Z) (c: Z)  (PreH1 : ((Znth a ps 0) >= (Znth c ps 0))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : ((i + width ) <= len)) (PreH13 : (a = ((@Znth Z) ((((i * 17 ) + level ) - 1 )) (table) (0)))) (PreH14 : (c = ((@Znth Z) (((((i + half ) * 17 ) + level ) - 1 )) (table) (0)))) (PreH15 : (0 <= a)) (PreH16 : (a < len)) (PreH17 : (0 <= c)) (PreH18 : (c < len)) (PreH19 : (PianoSparseProgress ps table len level i )),
   (IntArray.full pre len ps )
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -772,42 +1309,6 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
 |--
   “ (17 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 17) ”
-.
-
-Definition build_sparse_argmax_safety_wit_30 :=
-forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z) (a: Z) (c: Z)  (PreH1 : ((Znth a ps 0) < (Znth c ps 0))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : ((i + width ) <= len)) (PreH13 : (a = ((@Znth Z) ((((i * 17 ) + level ) - 1 )) (table) (0)))) (PreH14 : (c = ((@Znth Z) (((((i + half ) * 17 ) + level ) - 1 )) (table) (0)))) (PreH15 : (0 <= a)) (PreH16 : (a < len)) (PreH17 : (0 <= c)) (PreH18 : (c < len)) (PreH19 : (PianoSparseProgress ps table len level i )),
-  (IntArray.full pre len ps )
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "len" ) )) # Int  |-> len)
-  **  ((( &( "st" ) )) # Ptr  |-> st)
-  **  ((( &( "level" ) )) # Int  |-> level)
-  **  ((( &( "half" ) )) # Int  |-> half)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "c" ) )) # Int  |-> c)
-  **  (IntArray.full st (len * 17 ) table )
-|--
-  “ (((i * 17 ) + level ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((i * 17 ) + level )) ”
-.
-
-Definition build_sparse_argmax_safety_wit_31 :=
-forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z) (a: Z) (c: Z)  (PreH1 : ((Znth a ps 0) < (Znth c ps 0))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : ((i + width ) <= len)) (PreH13 : (a = ((@Znth Z) ((((i * 17 ) + level ) - 1 )) (table) (0)))) (PreH14 : (c = ((@Znth Z) (((((i + half ) * 17 ) + level ) - 1 )) (table) (0)))) (PreH15 : (0 <= a)) (PreH16 : (a < len)) (PreH17 : (0 <= c)) (PreH18 : (c < len)) (PreH19 : (PianoSparseProgress ps table len level i )),
-  (IntArray.full pre len ps )
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "len" ) )) # Int  |-> len)
-  **  ((( &( "st" ) )) # Ptr  |-> st)
-  **  ((( &( "level" ) )) # Int  |-> level)
-  **  ((( &( "half" ) )) # Int  |-> half)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "c" ) )) # Int  |-> c)
-  **  (IntArray.full st (len * 17 ) table )
-|--
-  “ ((i * 17 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i * 17 )) ”
 .
 
 Definition build_sparse_argmax_safety_wit_32 :=
@@ -824,11 +1325,47 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   **  ((( &( "c" ) )) # Int  |-> c)
   **  (IntArray.full st (len * 17 ) table )
 |--
+  “ (((i * 17 ) + level ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((i * 17 ) + level )) ”
+.
+
+Definition build_sparse_argmax_safety_wit_33 :=
+forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z) (a: Z) (c: Z)  (PreH1 : ((Znth a ps 0) < (Znth c ps 0))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : ((i + width ) <= len)) (PreH13 : (a = ((@Znth Z) ((((i * 17 ) + level ) - 1 )) (table) (0)))) (PreH14 : (c = ((@Znth Z) (((((i + half ) * 17 ) + level ) - 1 )) (table) (0)))) (PreH15 : (0 <= a)) (PreH16 : (a < len)) (PreH17 : (0 <= c)) (PreH18 : (c < len)) (PreH19 : (PianoSparseProgress ps table len level i )),
+  (IntArray.full pre len ps )
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "level" ) )) # Int  |-> level)
+  **  ((( &( "half" ) )) # Int  |-> half)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  (IntArray.full st (len * 17 ) table )
+|--
+  “ ((i * 17 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i * 17 )) ”
+.
+
+Definition build_sparse_argmax_safety_wit_34 :=
+forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z) (a: Z) (c: Z)  (PreH1 : ((Znth a ps 0) < (Znth c ps 0))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : ((i + width ) <= len)) (PreH13 : (a = ((@Znth Z) ((((i * 17 ) + level ) - 1 )) (table) (0)))) (PreH14 : (c = ((@Znth Z) (((((i + half ) * 17 ) + level ) - 1 )) (table) (0)))) (PreH15 : (0 <= a)) (PreH16 : (a < len)) (PreH17 : (0 <= c)) (PreH18 : (c < len)) (PreH19 : (PianoSparseProgress ps table len level i )),
+  (IntArray.full pre len ps )
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "level" ) )) # Int  |-> level)
+  **  ((( &( "half" ) )) # Int  |-> half)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  (IntArray.full st (len * 17 ) table )
+|--
   “ (17 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 17) ”
 .
 
-Definition build_sparse_argmax_safety_wit_33 :=
+Definition build_sparse_argmax_safety_wit_35 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z) (a: Z) (c: Z)  (PreH1 : ((Znth a ps 0) >= (Znth c ps 0))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : ((i + width ) <= len)) (PreH13 : (a = ((@Znth Z) ((((i * 17 ) + level ) - 1 )) (table) (0)))) (PreH14 : (c = ((@Znth Z) (((((i + half ) * 17 ) + level ) - 1 )) (table) (0)))) (PreH15 : (0 <= a)) (PreH16 : (a < len)) (PreH17 : (0 <= c)) (PreH18 : (c < len)) (PreH19 : (PianoSparseProgress ps table len level i )),
   (IntArray.full st (len * 17 ) ((@replace_Znth Z) (((i * 17 ) + level )) (a) (table)) )
   **  (IntArray.full pre len ps )
@@ -844,7 +1381,23 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_34 :=
+Definition build_sparse_argmax_safety_wit_36 :=
+forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z) (a: Z) (c: Z)  (PreH1 : ((Znth a ps 0) >= (Znth c ps 0))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : ((i + width ) <= len)) (PreH13 : (a = ((@Znth Z) ((((i * 17 ) + level ) - 1 )) (table) (0)))) (PreH14 : (c = ((@Znth Z) (((((i + half ) * 17 ) + level ) - 1 )) (table) (0)))) (PreH15 : (0 <= a)) (PreH16 : (a < len)) (PreH17 : (0 <= c)) (PreH18 : (c < len)) (PreH19 : (PianoSparseProgress ps table len level i )),
+  (IntArray.full st (len * 17 ) ((@replace_Znth Z) (((i * 17 ) + level )) (a) (table)) )
+  **  (IntArray.full pre len ps )
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "level" ) )) # Int  |-> level)
+  **  ((( &( "half" ) )) # Int  |-> half)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_sparse_argmax_safety_wit_37 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z) (a: Z) (c: Z)  (PreH1 : ((Znth a ps 0) < (Znth c ps 0))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : ((i + width ) <= len)) (PreH13 : (a = ((@Znth Z) ((((i * 17 ) + level ) - 1 )) (table) (0)))) (PreH14 : (c = ((@Znth Z) (((((i + half ) * 17 ) + level ) - 1 )) (table) (0)))) (PreH15 : (0 <= a)) (PreH16 : (a < len)) (PreH17 : (0 <= c)) (PreH18 : (c < len)) (PreH19 : (PianoSparseProgress ps table len level i )),
   (IntArray.full st (len * 17 ) ((@replace_Znth Z) (((i * 17 ) + level )) (c) (table)) )
   **  (IntArray.full pre len ps )
@@ -860,7 +1413,23 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_35 :=
+Definition build_sparse_argmax_safety_wit_38 :=
+forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z) (a: Z) (c: Z)  (PreH1 : ((Znth a ps 0) < (Znth c ps 0))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : ((i + width ) <= len)) (PreH13 : (a = ((@Znth Z) ((((i * 17 ) + level ) - 1 )) (table) (0)))) (PreH14 : (c = ((@Znth Z) (((((i + half ) * 17 ) + level ) - 1 )) (table) (0)))) (PreH15 : (0 <= a)) (PreH16 : (a < len)) (PreH17 : (0 <= c)) (PreH18 : (c < len)) (PreH19 : (PianoSparseProgress ps table len level i )),
+  (IntArray.full st (len * 17 ) ((@replace_Znth Z) (((i * 17 ) + level )) (c) (table)) )
+  **  (IntArray.full pre len ps )
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "level" ) )) # Int  |-> level)
+  **  ((( &( "half" ) )) # Int  |-> half)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_sparse_argmax_safety_wit_39 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) > len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
   ((( &( "pre" ) )) # Ptr  |-> pre)
   **  ((( &( "len" ) )) # Int  |-> len)
@@ -875,7 +1444,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= (width * 2 )) ”
 .
 
-Definition build_sparse_argmax_safety_wit_36 :=
+Definition build_sparse_argmax_safety_wit_40 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) > len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
   ((( &( "pre" ) )) # Ptr  |-> pre)
   **  ((( &( "len" ) )) # Int  |-> len)
@@ -890,7 +1459,7 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition build_sparse_argmax_safety_wit_37 :=
+Definition build_sparse_argmax_safety_wit_41 :=
 forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) > len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
   ((( &( "pre" ) )) # Ptr  |-> pre)
   **  ((( &( "len" ) )) # Int  |-> len)
@@ -903,6 +1472,21 @@ forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (
 |--
   “ ((level + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (level + 1 )) ”
+.
+
+Definition build_sparse_argmax_safety_wit_42 :=
+forall (ps: (@list Z)) (pre: Z) (len: Z) (st: Z) (table: (@list Z)) (level: Z) (half: Z) (width: Z) (i: Z)  (PreH1 : ((i + width ) > len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (1 <= level)) (PreH5 : (level < 17)) (PreH6 : (half = (Power2 ((level - 1 ))))) (PreH7 : (width = (Power2 (level)))) (PreH8 : (1 <= half)) (PreH9 : (half <= 65536)) (PreH10 : (width = (half + half ))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (PianoSparseProgress ps table len level i )),
+  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "level" ) )) # Int  |-> level)
+  **  ((( &( "half" ) )) # Int  |-> width)
+  **  ((( &( "width" ) )) # Int  |-> (width * 2 ))
+  **  (IntArray.full pre len ps )
+  **  (IntArray.full st (len * 17 ) table )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition build_sparse_argmax_entail_wit_1 :=
@@ -1619,6 +2203,22 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (
 .
 
 Definition query_argmax_safety_wit_11 :=
+forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (hi: Z) (level: Z) (width: Z)  (PreH1 : ((width * 2 ) <= ((hi - lo ) + 1 ))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= lo)) (PreH5 : (lo <= hi)) (PreH6 : (hi < len)) (PreH7 : (0 <= level)) (PreH8 : (level < 17)) (PreH9 : (width = (Power2 (level)))) (PreH10 : (1 <= width)) (PreH11 : (width <= ((hi - lo ) + 1 ))) (PreH12 : (PianoSparseTable ps st_slots len )),
+  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "lo" ) )) # Int  |-> lo)
+  **  ((( &( "hi" ) )) # Int  |-> hi)
+  **  ((( &( "level" ) )) # Int  |-> level)
+  **  ((( &( "width" ) )) # Int  |-> (width * 2 ))
+  **  (IntArray.full pre len ps )
+  **  (IntArray.full st (len * 17 ) st_slots )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition query_argmax_safety_wit_12 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (hi: Z) (level: Z) (width: Z)  (PreH1 : ((width * 2 ) > ((hi - lo ) + 1 ))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= lo)) (PreH5 : (lo <= hi)) (PreH6 : (hi < len)) (PreH7 : (0 <= level)) (PreH8 : (level < 17)) (PreH9 : (width = (Power2 (level)))) (PreH10 : (1 <= width)) (PreH11 : (width <= ((hi - lo ) + 1 ))) (PreH12 : (PianoSparseTable ps st_slots len )),
   ((( &( "a" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -1635,7 +2235,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (
   &&  “ ((INT_MIN) <= ((lo * 17 ) + level )) ”
 .
 
-Definition query_argmax_safety_wit_12 :=
+Definition query_argmax_safety_wit_13 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (hi: Z) (level: Z) (width: Z)  (PreH1 : ((width * 2 ) > ((hi - lo ) + 1 ))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= lo)) (PreH5 : (lo <= hi)) (PreH6 : (hi < len)) (PreH7 : (0 <= level)) (PreH8 : (level < 17)) (PreH9 : (width = (Power2 (level)))) (PreH10 : (1 <= width)) (PreH11 : (width <= ((hi - lo ) + 1 ))) (PreH12 : (PianoSparseTable ps st_slots len )),
   ((( &( "a" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -1652,7 +2252,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (
   &&  “ ((INT_MIN) <= (lo * 17 )) ”
 .
 
-Definition query_argmax_safety_wit_13 :=
+Definition query_argmax_safety_wit_14 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (hi: Z) (level: Z) (width: Z)  (PreH1 : ((width * 2 ) > ((hi - lo ) + 1 ))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= lo)) (PreH5 : (lo <= hi)) (PreH6 : (hi < len)) (PreH7 : (0 <= level)) (PreH8 : (level < 17)) (PreH9 : (width = (Power2 (level)))) (PreH10 : (1 <= width)) (PreH11 : (width <= ((hi - lo ) + 1 ))) (PreH12 : (PianoSparseTable ps st_slots len )),
   ((( &( "a" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -1669,7 +2269,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (
   &&  “ ((INT_MIN) <= 17) ”
 .
 
-Definition query_argmax_safety_wit_14 :=
+Definition query_argmax_safety_wit_15 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (hi: Z) (level: Z) (width: Z)  (PreH1 : ((width * 2 ) > ((hi - lo ) + 1 ))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= lo)) (PreH5 : (lo <= hi)) (PreH6 : (hi < len)) (PreH7 : (0 <= level)) (PreH8 : (level < 17)) (PreH9 : (width = (Power2 (level)))) (PreH10 : (1 <= width)) (PreH11 : (width <= ((hi - lo ) + 1 ))) (PreH12 : (PianoSparseTable ps st_slots len )),
   ((( &( "c" ) )) # Int  |->_)
   **  (IntArray.full st (len * 17 ) st_slots )
@@ -1687,7 +2287,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (
   &&  “ ((INT_MIN) <= ((((hi - width ) + 1 ) * 17 ) + level )) ”
 .
 
-Definition query_argmax_safety_wit_15 :=
+Definition query_argmax_safety_wit_16 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (hi: Z) (level: Z) (width: Z)  (PreH1 : ((width * 2 ) > ((hi - lo ) + 1 ))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= lo)) (PreH5 : (lo <= hi)) (PreH6 : (hi < len)) (PreH7 : (0 <= level)) (PreH8 : (level < 17)) (PreH9 : (width = (Power2 (level)))) (PreH10 : (1 <= width)) (PreH11 : (width <= ((hi - lo ) + 1 ))) (PreH12 : (PianoSparseTable ps st_slots len )),
   ((( &( "c" ) )) # Int  |->_)
   **  (IntArray.full st (len * 17 ) st_slots )
@@ -1705,7 +2305,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (
   &&  “ ((INT_MIN) <= (((hi - width ) + 1 ) * 17 )) ”
 .
 
-Definition query_argmax_safety_wit_16 :=
+Definition query_argmax_safety_wit_17 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (hi: Z) (level: Z) (width: Z)  (PreH1 : ((width * 2 ) > ((hi - lo ) + 1 ))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= lo)) (PreH5 : (lo <= hi)) (PreH6 : (hi < len)) (PreH7 : (0 <= level)) (PreH8 : (level < 17)) (PreH9 : (width = (Power2 (level)))) (PreH10 : (1 <= width)) (PreH11 : (width <= ((hi - lo ) + 1 ))) (PreH12 : (PianoSparseTable ps st_slots len )),
   ((( &( "c" ) )) # Int  |->_)
   **  (IntArray.full st (len * 17 ) st_slots )
@@ -1723,7 +2323,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (
   &&  “ ((INT_MIN) <= ((hi - width ) + 1 )) ”
 .
 
-Definition query_argmax_safety_wit_17 :=
+Definition query_argmax_safety_wit_18 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (hi: Z) (level: Z) (width: Z)  (PreH1 : ((width * 2 ) > ((hi - lo ) + 1 ))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= lo)) (PreH5 : (lo <= hi)) (PreH6 : (hi < len)) (PreH7 : (0 <= level)) (PreH8 : (level < 17)) (PreH9 : (width = (Power2 (level)))) (PreH10 : (1 <= width)) (PreH11 : (width <= ((hi - lo ) + 1 ))) (PreH12 : (PianoSparseTable ps st_slots len )),
   ((( &( "c" ) )) # Int  |->_)
   **  (IntArray.full st (len * 17 ) st_slots )
@@ -1741,7 +2341,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (
   &&  “ ((INT_MIN) <= (hi - width )) ”
 .
 
-Definition query_argmax_safety_wit_18 :=
+Definition query_argmax_safety_wit_19 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (hi: Z) (level: Z) (width: Z)  (PreH1 : ((width * 2 ) > ((hi - lo ) + 1 ))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= lo)) (PreH5 : (lo <= hi)) (PreH6 : (hi < len)) (PreH7 : (0 <= level)) (PreH8 : (level < 17)) (PreH9 : (width = (Power2 (level)))) (PreH10 : (1 <= width)) (PreH11 : (width <= ((hi - lo ) + 1 ))) (PreH12 : (PianoSparseTable ps st_slots len )),
   ((( &( "c" ) )) # Int  |->_)
   **  (IntArray.full st (len * 17 ) st_slots )
@@ -1759,7 +2359,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition query_argmax_safety_wit_19 :=
+Definition query_argmax_safety_wit_20 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (len: Z) (st: Z) (lo: Z) (hi: Z) (level: Z) (width: Z)  (PreH1 : ((width * 2 ) > ((hi - lo ) + 1 ))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100001)) (PreH4 : (0 <= lo)) (PreH5 : (lo <= hi)) (PreH6 : (hi < len)) (PreH7 : (0 <= level)) (PreH8 : (level < 17)) (PreH9 : (width = (Power2 (level)))) (PreH10 : (1 <= width)) (PreH11 : (width <= ((hi - lo ) + 1 ))) (PreH12 : (PianoSparseTable ps st_slots len )),
   ((( &( "c" ) )) # Int  |->_)
   **  (IntArray.full st (len * 17 ) st_slots )
@@ -4905,6 +5505,37 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
 .
 
 Definition build_initial_frontier_safety_wit_8 :=
+forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (i: Z)  (PreH1 : (i < cap)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= L)) (PreH5 : (L <= R_2)) (PreH6 : (R_2 <= n)) (PreH7 : (((n - L ) + 1 ) <= cap)) (PreH8 : (cap <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i <= cap)) (PreH11 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH12 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH13 : (PianoSparseTable ps st_slots (n + 1 ) )),
+  (IntArray.seg heap_best 0 (i + 1 ) ((@app Z) (bests) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg heap_best (i + 1 ) cap )
+  **  (IntArray.seg heap_hi 0 (i + 1 ) ((@app Z) (his) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg heap_hi (i + 1 ) cap )
+  **  (IntArray.seg heap_lo 0 (i + 1 ) ((@app Z) (los) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg heap_lo (i + 1 ) cap )
+  **  (IntArray.seg heap_start 0 (i + 1 ) ((@app Z) (starts) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg heap_start (i + 1 ) cap )
+  **  (IntArray.seg heap_value 0 (i + 1 ) ((@app Z) (vals) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg heap_value (i + 1 ) cap )
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "L" ) )) # Int  |-> L)
+  **  ((( &( "R" ) )) # Int  |-> R_2)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "heap_value" ) )) # Ptr  |-> heap_value)
+  **  ((( &( "heap_start" ) )) # Ptr  |-> heap_start)
+  **  ((( &( "heap_lo" ) )) # Ptr  |-> heap_lo)
+  **  ((( &( "heap_hi" ) )) # Ptr  |-> heap_hi)
+  **  ((( &( "heap_best" ) )) # Ptr  |-> heap_best)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full pre (n + 1 ) ps )
+  **  (IntArray.full st ((n + 1 ) * 17 ) st_slots )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_initial_frontier_safety_wit_9 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (i: Z)  (PreH1 : (i >= cap)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= L)) (PreH5 : (L <= R_2)) (PreH6 : (R_2 <= n)) (PreH7 : (((n - L ) + 1 ) <= cap)) (PreH8 : (cap <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i <= cap)) (PreH11 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH12 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH13 : (PianoSparseTable ps st_slots (n + 1 ) )),
   ((( &( "size" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -4935,7 +5566,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition build_initial_frontier_safety_wit_9 :=
+Definition build_initial_frontier_safety_wit_10 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (i: Z)  (PreH1 : (i >= cap)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= L)) (PreH5 : (L <= R_2)) (PreH6 : (R_2 <= n)) (PreH7 : (((n - L ) + 1 ) <= cap)) (PreH8 : (cap <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i <= cap)) (PreH11 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH12 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH13 : (PianoSparseTable ps st_slots (n + 1 ) )),
   ((( &( "start" ) )) # Int  |->_)
   **  ((( &( "size" ) )) # Int  |-> 0)
@@ -4967,7 +5598,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition build_initial_frontier_safety_wit_10 :=
+Definition build_initial_frontier_safety_wit_11 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= L)) (PreH4 : (L <= R_2)) (PreH5 : (R_2 <= n)) (PreH6 : (((n - L ) + 1 ) <= cap)) (PreH7 : (cap <= 200000)) (PreH8 : (0 <= size)) (PreH9 : (size <= ((n - L ) + 1 ))) (PreH10 : (1 <= start)) (PreH11 : (start <= ((n - L ) + 2 ))) (PreH12 : (size = (start - 1 ))) (PreH13 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH14 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH15 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH16 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH17 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH18 : (NodeHeapState slots size )) (PreH19 : (NodeArrays slots vals starts los his bests )),
   ((( &( "pre" ) )) # Ptr  |-> pre)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4994,7 +5625,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= ((n - L ) + 1 )) ”
 .
 
-Definition build_initial_frontier_safety_wit_11 :=
+Definition build_initial_frontier_safety_wit_12 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= L)) (PreH4 : (L <= R_2)) (PreH5 : (R_2 <= n)) (PreH6 : (((n - L ) + 1 ) <= cap)) (PreH7 : (cap <= 200000)) (PreH8 : (0 <= size)) (PreH9 : (size <= ((n - L ) + 1 ))) (PreH10 : (1 <= start)) (PreH11 : (start <= ((n - L ) + 2 ))) (PreH12 : (size = (start - 1 ))) (PreH13 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH14 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH15 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH16 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH17 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH18 : (NodeHeapState slots size )) (PreH19 : (NodeArrays slots vals starts los his bests )),
   ((( &( "pre" ) )) # Ptr  |-> pre)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -5021,7 +5652,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= (n - L )) ”
 .
 
-Definition build_initial_frontier_safety_wit_12 :=
+Definition build_initial_frontier_safety_wit_13 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= L)) (PreH4 : (L <= R_2)) (PreH5 : (R_2 <= n)) (PreH6 : (((n - L ) + 1 ) <= cap)) (PreH7 : (cap <= 200000)) (PreH8 : (0 <= size)) (PreH9 : (size <= ((n - L ) + 1 ))) (PreH10 : (1 <= start)) (PreH11 : (start <= ((n - L ) + 2 ))) (PreH12 : (size = (start - 1 ))) (PreH13 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH14 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH15 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH16 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH17 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH18 : (NodeHeapState slots size )) (PreH19 : (NodeArrays slots vals starts los his bests )),
   ((( &( "pre" ) )) # Ptr  |-> pre)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -5048,7 +5679,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition build_initial_frontier_safety_wit_13 :=
+Definition build_initial_frontier_safety_wit_14 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z)  (PreH1 : (start <= ((n - L ) + 1 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= L)) (PreH5 : (L <= R_2)) (PreH6 : (R_2 <= n)) (PreH7 : (((n - L ) + 1 ) <= cap)) (PreH8 : (cap <= 200000)) (PreH9 : (0 <= size)) (PreH10 : (size <= ((n - L ) + 1 ))) (PreH11 : (1 <= start)) (PreH12 : (start <= ((n - L ) + 2 ))) (PreH13 : (size = (start - 1 ))) (PreH14 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH15 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH16 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH17 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH18 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH19 : (NodeHeapState slots size )) (PreH20 : (NodeArrays slots vals starts los his bests )),
   ((( &( "lo" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -5076,7 +5707,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= ((start + L ) - 1 )) ”
 .
 
-Definition build_initial_frontier_safety_wit_14 :=
+Definition build_initial_frontier_safety_wit_15 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z)  (PreH1 : (start <= ((n - L ) + 1 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= L)) (PreH5 : (L <= R_2)) (PreH6 : (R_2 <= n)) (PreH7 : (((n - L ) + 1 ) <= cap)) (PreH8 : (cap <= 200000)) (PreH9 : (0 <= size)) (PreH10 : (size <= ((n - L ) + 1 ))) (PreH11 : (1 <= start)) (PreH12 : (start <= ((n - L ) + 2 ))) (PreH13 : (size = (start - 1 ))) (PreH14 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH15 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH16 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH17 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH18 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH19 : (NodeHeapState slots size )) (PreH20 : (NodeArrays slots vals starts los his bests )),
   ((( &( "lo" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -5104,7 +5735,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= (start + L )) ”
 .
 
-Definition build_initial_frontier_safety_wit_15 :=
+Definition build_initial_frontier_safety_wit_16 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z)  (PreH1 : (start <= ((n - L ) + 1 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= L)) (PreH5 : (L <= R_2)) (PreH6 : (R_2 <= n)) (PreH7 : (((n - L ) + 1 ) <= cap)) (PreH8 : (cap <= 200000)) (PreH9 : (0 <= size)) (PreH10 : (size <= ((n - L ) + 1 ))) (PreH11 : (1 <= start)) (PreH12 : (start <= ((n - L ) + 2 ))) (PreH13 : (size = (start - 1 ))) (PreH14 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH15 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH16 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH17 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH18 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH19 : (NodeHeapState slots size )) (PreH20 : (NodeArrays slots vals starts los his bests )),
   ((( &( "lo" ) )) # Int  |->_)
   **  ((( &( "pre" ) )) # Ptr  |-> pre)
@@ -5132,7 +5763,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition build_initial_frontier_safety_wit_16 :=
+Definition build_initial_frontier_safety_wit_17 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z)  (PreH1 : (start <= ((n - L ) + 1 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= L)) (PreH5 : (L <= R_2)) (PreH6 : (R_2 <= n)) (PreH7 : (((n - L ) + 1 ) <= cap)) (PreH8 : (cap <= 200000)) (PreH9 : (0 <= size)) (PreH10 : (size <= ((n - L ) + 1 ))) (PreH11 : (1 <= start)) (PreH12 : (start <= ((n - L ) + 2 ))) (PreH13 : (size = (start - 1 ))) (PreH14 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH15 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH16 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH17 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH18 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH19 : (NodeHeapState slots size )) (PreH20 : (NodeArrays slots vals starts los his bests )),
   ((( &( "hi" ) )) # Int  |->_)
   **  ((( &( "lo" ) )) # Int  |-> ((start + L ) - 1 ))
@@ -5161,7 +5792,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= ((start + R_2 ) - 1 )) ”
 .
 
-Definition build_initial_frontier_safety_wit_17 :=
+Definition build_initial_frontier_safety_wit_18 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z)  (PreH1 : (start <= ((n - L ) + 1 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= L)) (PreH5 : (L <= R_2)) (PreH6 : (R_2 <= n)) (PreH7 : (((n - L ) + 1 ) <= cap)) (PreH8 : (cap <= 200000)) (PreH9 : (0 <= size)) (PreH10 : (size <= ((n - L ) + 1 ))) (PreH11 : (1 <= start)) (PreH12 : (start <= ((n - L ) + 2 ))) (PreH13 : (size = (start - 1 ))) (PreH14 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH15 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH16 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH17 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH18 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH19 : (NodeHeapState slots size )) (PreH20 : (NodeArrays slots vals starts los his bests )),
   ((( &( "hi" ) )) # Int  |->_)
   **  ((( &( "lo" ) )) # Int  |-> ((start + L ) - 1 ))
@@ -5190,7 +5821,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= (start + R_2 )) ”
 .
 
-Definition build_initial_frontier_safety_wit_18 :=
+Definition build_initial_frontier_safety_wit_19 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z)  (PreH1 : (start <= ((n - L ) + 1 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= L)) (PreH5 : (L <= R_2)) (PreH6 : (R_2 <= n)) (PreH7 : (((n - L ) + 1 ) <= cap)) (PreH8 : (cap <= 200000)) (PreH9 : (0 <= size)) (PreH10 : (size <= ((n - L ) + 1 ))) (PreH11 : (1 <= start)) (PreH12 : (start <= ((n - L ) + 2 ))) (PreH13 : (size = (start - 1 ))) (PreH14 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH15 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH16 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH17 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH18 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH19 : (NodeHeapState slots size )) (PreH20 : (NodeArrays slots vals starts los his bests )),
   ((( &( "hi" ) )) # Int  |->_)
   **  ((( &( "lo" ) )) # Int  |-> ((start + L ) - 1 ))
@@ -5219,7 +5850,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition build_initial_frontier_safety_wit_19 :=
+Definition build_initial_frontier_safety_wit_20 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z)  (PreH1 : (((start + R_2 ) - 1 ) > n)) (PreH2 : (start <= ((n - L ) + 1 ))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= L)) (PreH6 : (L <= R_2)) (PreH7 : (R_2 <= n)) (PreH8 : (((n - L ) + 1 ) <= cap)) (PreH9 : (cap <= 200000)) (PreH10 : (0 <= size)) (PreH11 : (size <= ((n - L ) + 1 ))) (PreH12 : (1 <= start)) (PreH13 : (start <= ((n - L ) + 2 ))) (PreH14 : (size = (start - 1 ))) (PreH15 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH16 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH17 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH18 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH19 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH20 : (NodeHeapState slots size )) (PreH21 : (NodeArrays slots vals starts los his bests )),
   ((( &( "best" ) )) # Int  |->_)
   **  ((( &( "hi" ) )) # Int  |-> n)
@@ -5249,7 +5880,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= (n + 1 )) ”
 .
 
-Definition build_initial_frontier_safety_wit_20 :=
+Definition build_initial_frontier_safety_wit_21 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z)  (PreH1 : (((start + R_2 ) - 1 ) > n)) (PreH2 : (start <= ((n - L ) + 1 ))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= L)) (PreH6 : (L <= R_2)) (PreH7 : (R_2 <= n)) (PreH8 : (((n - L ) + 1 ) <= cap)) (PreH9 : (cap <= 200000)) (PreH10 : (0 <= size)) (PreH11 : (size <= ((n - L ) + 1 ))) (PreH12 : (1 <= start)) (PreH13 : (start <= ((n - L ) + 2 ))) (PreH14 : (size = (start - 1 ))) (PreH15 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH16 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH17 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH18 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH19 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH20 : (NodeHeapState slots size )) (PreH21 : (NodeArrays slots vals starts los his bests )),
   ((( &( "best" ) )) # Int  |->_)
   **  ((( &( "hi" ) )) # Int  |-> n)
@@ -5277,36 +5908,6 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition build_initial_frontier_safety_wit_21 :=
-forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z)  (PreH1 : (((start + R_2 ) - 1 ) <= n)) (PreH2 : (start <= ((n - L ) + 1 ))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= L)) (PreH6 : (L <= R_2)) (PreH7 : (R_2 <= n)) (PreH8 : (((n - L ) + 1 ) <= cap)) (PreH9 : (cap <= 200000)) (PreH10 : (0 <= size)) (PreH11 : (size <= ((n - L ) + 1 ))) (PreH12 : (1 <= start)) (PreH13 : (start <= ((n - L ) + 2 ))) (PreH14 : (size = (start - 1 ))) (PreH15 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH16 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH17 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH18 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH19 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH20 : (NodeHeapState slots size )) (PreH21 : (NodeArrays slots vals starts los his bests )),
-  ((( &( "best" ) )) # Int  |->_)
-  **  ((( &( "hi" ) )) # Int  |-> ((start + R_2 ) - 1 ))
-  **  ((( &( "lo" ) )) # Int  |-> ((start + L ) - 1 ))
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "L" ) )) # Int  |-> L)
-  **  ((( &( "R" ) )) # Int  |-> R_2)
-  **  ((( &( "st" ) )) # Ptr  |-> st)
-  **  ((( &( "heap_value" ) )) # Ptr  |-> heap_value)
-  **  ((( &( "heap_start" ) )) # Ptr  |-> heap_start)
-  **  ((( &( "heap_lo" ) )) # Ptr  |-> heap_lo)
-  **  ((( &( "heap_hi" ) )) # Ptr  |-> heap_hi)
-  **  ((( &( "heap_best" ) )) # Ptr  |-> heap_best)
-  **  ((( &( "cap" ) )) # Int  |-> cap)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((( &( "start" ) )) # Int  |-> start)
-  **  (IntArray.full pre (n + 1 ) ps )
-  **  (IntArray.full st ((n + 1 ) * 17 ) st_slots )
-  **  (IntArray.full heap_value cap vals )
-  **  (IntArray.full heap_start cap starts )
-  **  (IntArray.full heap_lo cap los )
-  **  (IntArray.full heap_hi cap his )
-  **  (IntArray.full heap_best cap bests )
-|--
-  “ ((n + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n + 1 )) ”
 .
 
 Definition build_initial_frontier_safety_wit_22 :=
@@ -5335,11 +5936,41 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   **  (IntArray.full heap_hi cap his )
   **  (IntArray.full heap_best cap bests )
 |--
+  “ ((n + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n + 1 )) ”
+.
+
+Definition build_initial_frontier_safety_wit_23 :=
+forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z)  (PreH1 : (((start + R_2 ) - 1 ) <= n)) (PreH2 : (start <= ((n - L ) + 1 ))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= L)) (PreH6 : (L <= R_2)) (PreH7 : (R_2 <= n)) (PreH8 : (((n - L ) + 1 ) <= cap)) (PreH9 : (cap <= 200000)) (PreH10 : (0 <= size)) (PreH11 : (size <= ((n - L ) + 1 ))) (PreH12 : (1 <= start)) (PreH13 : (start <= ((n - L ) + 2 ))) (PreH14 : (size = (start - 1 ))) (PreH15 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH16 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH17 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH18 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH19 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH20 : (NodeHeapState slots size )) (PreH21 : (NodeArrays slots vals starts los his bests )),
+  ((( &( "best" ) )) # Int  |->_)
+  **  ((( &( "hi" ) )) # Int  |-> ((start + R_2 ) - 1 ))
+  **  ((( &( "lo" ) )) # Int  |-> ((start + L ) - 1 ))
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "L" ) )) # Int  |-> L)
+  **  ((( &( "R" ) )) # Int  |-> R_2)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "heap_value" ) )) # Ptr  |-> heap_value)
+  **  ((( &( "heap_start" ) )) # Ptr  |-> heap_start)
+  **  ((( &( "heap_lo" ) )) # Ptr  |-> heap_lo)
+  **  ((( &( "heap_hi" ) )) # Ptr  |-> heap_hi)
+  **  ((( &( "heap_best" ) )) # Ptr  |-> heap_best)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "start" ) )) # Int  |-> start)
+  **  (IntArray.full pre (n + 1 ) ps )
+  **  (IntArray.full st ((n + 1 ) * 17 ) st_slots )
+  **  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )
+|--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition build_initial_frontier_safety_wit_23 :=
+Definition build_initial_frontier_safety_wit_24 :=
 (
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z)  (PreH1 : (((start + L ) - 1 ) <= retval)) (PreH2 : (retval <= n)) (PreH3 : (RangeArgmax ps ((start + L ) - 1 ) n retval )) (PreH4 : (((start + R_2 ) - 1 ) > n)) (PreH5 : (start <= ((n - L ) + 1 ))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= L)) (PreH9 : (L <= R_2)) (PreH10 : (R_2 <= n)) (PreH11 : (((n - L ) + 1 ) <= cap)) (PreH12 : (cap <= 200000)) (PreH13 : (0 <= size)) (PreH14 : (size <= ((n - L ) + 1 ))) (PreH15 : (1 <= start)) (PreH16 : (start <= ((n - L ) + 2 ))) (PreH17 : (size = (start - 1 ))) (PreH18 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH19 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH20 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH21 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH22 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH23 : (NodeHeapState slots size )) (PreH24 : (NodeArrays slots vals starts los his bests )),
   (IntArray.full pre (n + 1 ) ps )
@@ -5401,7 +6032,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= ((Znth retval ps 0) - (Znth (start - 1 ) ps 0) )) ”
 ).
 
-Definition build_initial_frontier_safety_wit_23_split_goal_1 :=
+Definition build_initial_frontier_safety_wit_24_split_goal_1 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z)  (PreH1 : (((start + L ) - 1 ) <= retval)) (PreH2 : (retval <= n)) (PreH3 : (RangeArgmax ps ((start + L ) - 1 ) n retval )) (PreH4 : (((start + R_2 ) - 1 ) > n)) (PreH5 : (start <= ((n - L ) + 1 ))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= L)) (PreH9 : (L <= R_2)) (PreH10 : (R_2 <= n)) (PreH11 : (((n - L ) + 1 ) <= cap)) (PreH12 : (cap <= 200000)) (PreH13 : (0 <= size)) (PreH14 : (size <= ((n - L ) + 1 ))) (PreH15 : (1 <= start)) (PreH16 : (start <= ((n - L ) + 2 ))) (PreH17 : (size = (start - 1 ))) (PreH18 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH19 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH20 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH21 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH22 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH23 : (NodeHeapState slots size )) (PreH24 : (NodeArrays slots vals starts los his bests )),
   (IntArray.full pre (n + 1 ) ps )
   **  ((( &( "value" ) )) # Int  |->_)
@@ -5431,7 +6062,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   “ (((Znth retval ps 0) - (Znth (start - 1 ) ps 0) ) <= INT_MAX) ”
 .
 
-Definition build_initial_frontier_safety_wit_23_split_goal_2 :=
+Definition build_initial_frontier_safety_wit_24_split_goal_2 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z)  (PreH1 : (((start + L ) - 1 ) <= retval)) (PreH2 : (retval <= n)) (PreH3 : (RangeArgmax ps ((start + L ) - 1 ) n retval )) (PreH4 : (((start + R_2 ) - 1 ) > n)) (PreH5 : (start <= ((n - L ) + 1 ))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= L)) (PreH9 : (L <= R_2)) (PreH10 : (R_2 <= n)) (PreH11 : (((n - L ) + 1 ) <= cap)) (PreH12 : (cap <= 200000)) (PreH13 : (0 <= size)) (PreH14 : (size <= ((n - L ) + 1 ))) (PreH15 : (1 <= start)) (PreH16 : (start <= ((n - L ) + 2 ))) (PreH17 : (size = (start - 1 ))) (PreH18 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH19 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH20 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH21 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH22 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH23 : (NodeHeapState slots size )) (PreH24 : (NodeArrays slots vals starts los his bests )),
   (IntArray.full pre (n + 1 ) ps )
   **  ((( &( "value" ) )) # Int  |->_)
@@ -5459,37 +6090,6 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   **  (IntArray.full heap_best cap bests )
 |--
   “ ((INT_MIN) <= ((Znth retval ps 0) - (Znth (start - 1 ) ps 0) )) ”
-.
-
-Definition build_initial_frontier_safety_wit_24 :=
-forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z)  (PreH1 : (((start + L ) - 1 ) <= retval)) (PreH2 : (retval <= n)) (PreH3 : (RangeArgmax ps ((start + L ) - 1 ) n retval )) (PreH4 : (((start + R_2 ) - 1 ) > n)) (PreH5 : (start <= ((n - L ) + 1 ))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= L)) (PreH9 : (L <= R_2)) (PreH10 : (R_2 <= n)) (PreH11 : (((n - L ) + 1 ) <= cap)) (PreH12 : (cap <= 200000)) (PreH13 : (0 <= size)) (PreH14 : (size <= ((n - L ) + 1 ))) (PreH15 : (1 <= start)) (PreH16 : (start <= ((n - L ) + 2 ))) (PreH17 : (size = (start - 1 ))) (PreH18 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH19 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH20 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH21 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH22 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH23 : (NodeHeapState slots size )) (PreH24 : (NodeArrays slots vals starts los his bests )),
-  (IntArray.full pre (n + 1 ) ps )
-  **  ((( &( "value" ) )) # Int  |->_)
-  **  (IntArray.full st ((n + 1 ) * 17 ) st_slots )
-  **  ((( &( "best" ) )) # Int  |-> retval)
-  **  ((( &( "hi" ) )) # Int  |-> n)
-  **  ((( &( "lo" ) )) # Int  |-> ((start + L ) - 1 ))
-  **  ((( &( "pre" ) )) # Ptr  |-> pre)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "L" ) )) # Int  |-> L)
-  **  ((( &( "R" ) )) # Int  |-> R_2)
-  **  ((( &( "st" ) )) # Ptr  |-> st)
-  **  ((( &( "heap_value" ) )) # Ptr  |-> heap_value)
-  **  ((( &( "heap_start" ) )) # Ptr  |-> heap_start)
-  **  ((( &( "heap_lo" ) )) # Ptr  |-> heap_lo)
-  **  ((( &( "heap_hi" ) )) # Ptr  |-> heap_hi)
-  **  ((( &( "heap_best" ) )) # Ptr  |-> heap_best)
-  **  ((( &( "cap" ) )) # Int  |-> cap)
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((( &( "start" ) )) # Int  |-> start)
-  **  (IntArray.full heap_value cap vals )
-  **  (IntArray.full heap_start cap starts )
-  **  (IntArray.full heap_lo cap los )
-  **  (IntArray.full heap_hi cap his )
-  **  (IntArray.full heap_best cap bests )
-|--
-  “ ((start - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (start - 1 )) ”
 .
 
 Definition build_initial_frontier_safety_wit_25 :=
@@ -5519,11 +6119,42 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   **  (IntArray.full heap_hi cap his )
   **  (IntArray.full heap_best cap bests )
 |--
+  “ ((start - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (start - 1 )) ”
+.
+
+Definition build_initial_frontier_safety_wit_26 :=
+forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z)  (PreH1 : (((start + L ) - 1 ) <= retval)) (PreH2 : (retval <= n)) (PreH3 : (RangeArgmax ps ((start + L ) - 1 ) n retval )) (PreH4 : (((start + R_2 ) - 1 ) > n)) (PreH5 : (start <= ((n - L ) + 1 ))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= L)) (PreH9 : (L <= R_2)) (PreH10 : (R_2 <= n)) (PreH11 : (((n - L ) + 1 ) <= cap)) (PreH12 : (cap <= 200000)) (PreH13 : (0 <= size)) (PreH14 : (size <= ((n - L ) + 1 ))) (PreH15 : (1 <= start)) (PreH16 : (start <= ((n - L ) + 2 ))) (PreH17 : (size = (start - 1 ))) (PreH18 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH19 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH20 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH21 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH22 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH23 : (NodeHeapState slots size )) (PreH24 : (NodeArrays slots vals starts los his bests )),
+  (IntArray.full pre (n + 1 ) ps )
+  **  ((( &( "value" ) )) # Int  |->_)
+  **  (IntArray.full st ((n + 1 ) * 17 ) st_slots )
+  **  ((( &( "best" ) )) # Int  |-> retval)
+  **  ((( &( "hi" ) )) # Int  |-> n)
+  **  ((( &( "lo" ) )) # Int  |-> ((start + L ) - 1 ))
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "L" ) )) # Int  |-> L)
+  **  ((( &( "R" ) )) # Int  |-> R_2)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "heap_value" ) )) # Ptr  |-> heap_value)
+  **  ((( &( "heap_start" ) )) # Ptr  |-> heap_start)
+  **  ((( &( "heap_lo" ) )) # Ptr  |-> heap_lo)
+  **  ((( &( "heap_hi" ) )) # Ptr  |-> heap_hi)
+  **  ((( &( "heap_best" ) )) # Ptr  |-> heap_best)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "start" ) )) # Int  |-> start)
+  **  (IntArray.full heap_value cap vals )
+  **  (IntArray.full heap_start cap starts )
+  **  (IntArray.full heap_lo cap los )
+  **  (IntArray.full heap_hi cap his )
+  **  (IntArray.full heap_best cap bests )
+|--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition build_initial_frontier_safety_wit_26 :=
+Definition build_initial_frontier_safety_wit_27 :=
 (
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z)  (PreH1 : (((start + L ) - 1 ) <= retval)) (PreH2 : (retval <= ((start + R_2 ) - 1 ))) (PreH3 : (RangeArgmax ps ((start + L ) - 1 ) ((start + R_2 ) - 1 ) retval )) (PreH4 : (((start + R_2 ) - 1 ) <= n)) (PreH5 : (start <= ((n - L ) + 1 ))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= L)) (PreH9 : (L <= R_2)) (PreH10 : (R_2 <= n)) (PreH11 : (((n - L ) + 1 ) <= cap)) (PreH12 : (cap <= 200000)) (PreH13 : (0 <= size)) (PreH14 : (size <= ((n - L ) + 1 ))) (PreH15 : (1 <= start)) (PreH16 : (start <= ((n - L ) + 2 ))) (PreH17 : (size = (start - 1 ))) (PreH18 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH19 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH20 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH21 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH22 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH23 : (NodeHeapState slots size )) (PreH24 : (NodeArrays slots vals starts los his bests )),
   (IntArray.full pre (n + 1 ) ps )
@@ -5585,7 +6216,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= ((Znth retval ps 0) - (Znth (start - 1 ) ps 0) )) ”
 ).
 
-Definition build_initial_frontier_safety_wit_26_split_goal_1 :=
+Definition build_initial_frontier_safety_wit_27_split_goal_1 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z)  (PreH1 : (((start + L ) - 1 ) <= retval)) (PreH2 : (retval <= ((start + R_2 ) - 1 ))) (PreH3 : (RangeArgmax ps ((start + L ) - 1 ) ((start + R_2 ) - 1 ) retval )) (PreH4 : (((start + R_2 ) - 1 ) <= n)) (PreH5 : (start <= ((n - L ) + 1 ))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= L)) (PreH9 : (L <= R_2)) (PreH10 : (R_2 <= n)) (PreH11 : (((n - L ) + 1 ) <= cap)) (PreH12 : (cap <= 200000)) (PreH13 : (0 <= size)) (PreH14 : (size <= ((n - L ) + 1 ))) (PreH15 : (1 <= start)) (PreH16 : (start <= ((n - L ) + 2 ))) (PreH17 : (size = (start - 1 ))) (PreH18 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH19 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH20 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH21 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH22 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH23 : (NodeHeapState slots size )) (PreH24 : (NodeArrays slots vals starts los his bests )),
   (IntArray.full pre (n + 1 ) ps )
   **  ((( &( "value" ) )) # Int  |->_)
@@ -5615,7 +6246,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   “ (((Znth retval ps 0) - (Znth (start - 1 ) ps 0) ) <= INT_MAX) ”
 .
 
-Definition build_initial_frontier_safety_wit_26_split_goal_2 :=
+Definition build_initial_frontier_safety_wit_27_split_goal_2 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z)  (PreH1 : (((start + L ) - 1 ) <= retval)) (PreH2 : (retval <= ((start + R_2 ) - 1 ))) (PreH3 : (RangeArgmax ps ((start + L ) - 1 ) ((start + R_2 ) - 1 ) retval )) (PreH4 : (((start + R_2 ) - 1 ) <= n)) (PreH5 : (start <= ((n - L ) + 1 ))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= L)) (PreH9 : (L <= R_2)) (PreH10 : (R_2 <= n)) (PreH11 : (((n - L ) + 1 ) <= cap)) (PreH12 : (cap <= 200000)) (PreH13 : (0 <= size)) (PreH14 : (size <= ((n - L ) + 1 ))) (PreH15 : (1 <= start)) (PreH16 : (start <= ((n - L ) + 2 ))) (PreH17 : (size = (start - 1 ))) (PreH18 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH19 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH20 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH21 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH22 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH23 : (NodeHeapState slots size )) (PreH24 : (NodeArrays slots vals starts los his bests )),
   (IntArray.full pre (n + 1 ) ps )
   **  ((( &( "value" ) )) # Int  |->_)
@@ -5645,7 +6276,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   “ ((INT_MIN) <= ((Znth retval ps 0) - (Znth (start - 1 ) ps 0) )) ”
 .
 
-Definition build_initial_frontier_safety_wit_27 :=
+Definition build_initial_frontier_safety_wit_28 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z)  (PreH1 : (((start + L ) - 1 ) <= retval)) (PreH2 : (retval <= ((start + R_2 ) - 1 ))) (PreH3 : (RangeArgmax ps ((start + L ) - 1 ) ((start + R_2 ) - 1 ) retval )) (PreH4 : (((start + R_2 ) - 1 ) <= n)) (PreH5 : (start <= ((n - L ) + 1 ))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= L)) (PreH9 : (L <= R_2)) (PreH10 : (R_2 <= n)) (PreH11 : (((n - L ) + 1 ) <= cap)) (PreH12 : (cap <= 200000)) (PreH13 : (0 <= size)) (PreH14 : (size <= ((n - L ) + 1 ))) (PreH15 : (1 <= start)) (PreH16 : (start <= ((n - L ) + 2 ))) (PreH17 : (size = (start - 1 ))) (PreH18 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH19 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH20 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH21 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH22 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH23 : (NodeHeapState slots size )) (PreH24 : (NodeArrays slots vals starts los his bests )),
   (IntArray.full pre (n + 1 ) ps )
   **  ((( &( "value" ) )) # Int  |->_)
@@ -5676,7 +6307,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= (start - 1 )) ”
 .
 
-Definition build_initial_frontier_safety_wit_28 :=
+Definition build_initial_frontier_safety_wit_29 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z)  (PreH1 : (((start + L ) - 1 ) <= retval)) (PreH2 : (retval <= ((start + R_2 ) - 1 ))) (PreH3 : (RangeArgmax ps ((start + L ) - 1 ) ((start + R_2 ) - 1 ) retval )) (PreH4 : (((start + R_2 ) - 1 ) <= n)) (PreH5 : (start <= ((n - L ) + 1 ))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= L)) (PreH9 : (L <= R_2)) (PreH10 : (R_2 <= n)) (PreH11 : (((n - L ) + 1 ) <= cap)) (PreH12 : (cap <= 200000)) (PreH13 : (0 <= size)) (PreH14 : (size <= ((n - L ) + 1 ))) (PreH15 : (1 <= start)) (PreH16 : (start <= ((n - L ) + 2 ))) (PreH17 : (size = (start - 1 ))) (PreH18 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH19 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH20 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH21 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH22 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH23 : (NodeHeapState slots size )) (PreH24 : (NodeArrays slots vals starts los his bests )),
   (IntArray.full pre (n + 1 ) ps )
   **  ((( &( "value" ) )) # Int  |->_)
@@ -5707,7 +6338,7 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition build_initial_frontier_safety_wit_29 :=
+Definition build_initial_frontier_safety_wit_30 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z) (slots_out: (@list ((((Z * Z) * Z) * Z) * Z))) (vals_out: (@list Z)) (starts_out: (@list Z)) (los_out: (@list Z)) (his_out: (@list Z)) (bests_out: (@list Z))  (PreH1 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots_out)) = cap)) (PreH2 : (NodeArrays slots_out vals_out starts_out los_out his_out bests_out )) (PreH3 : (NodeHeapState slots_out (size + 1 ) )) (PreH4 : (FrontierPushFields (PianoNodes (vals) (starts) (los) (his) (bests)) size ((Znth retval ps 0) - (Znth (start - 1 ) ps 0) ) start ((start + L ) - 1 ) n retval slots_out )) (PreH5 : (((start + L ) - 1 ) <= retval)) (PreH6 : (retval <= n)) (PreH7 : (RangeArgmax ps ((start + L ) - 1 ) n retval )) (PreH8 : (((start + R_2 ) - 1 ) > n)) (PreH9 : (start <= ((n - L ) + 1 ))) (PreH10 : (1 <= n)) (PreH11 : (n <= 100000)) (PreH12 : (1 <= L)) (PreH13 : (L <= R_2)) (PreH14 : (R_2 <= n)) (PreH15 : (((n - L ) + 1 ) <= cap)) (PreH16 : (cap <= 200000)) (PreH17 : (0 <= size)) (PreH18 : (size <= ((n - L ) + 1 ))) (PreH19 : (1 <= start)) (PreH20 : (start <= ((n - L ) + 2 ))) (PreH21 : (size = (start - 1 ))) (PreH22 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH23 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH24 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH25 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH26 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH27 : (NodeHeapState slots size )) (PreH28 : (NodeArrays slots vals starts los his bests )),
   (IntArray.full heap_value cap vals_out )
   **  (IntArray.full heap_start cap starts_out )
@@ -5738,7 +6369,38 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= (size + 1 )) ”
 .
 
-Definition build_initial_frontier_safety_wit_30 :=
+Definition build_initial_frontier_safety_wit_31 :=
+forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z) (slots_out: (@list ((((Z * Z) * Z) * Z) * Z))) (vals_out: (@list Z)) (starts_out: (@list Z)) (los_out: (@list Z)) (his_out: (@list Z)) (bests_out: (@list Z))  (PreH1 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots_out)) = cap)) (PreH2 : (NodeArrays slots_out vals_out starts_out los_out his_out bests_out )) (PreH3 : (NodeHeapState slots_out (size + 1 ) )) (PreH4 : (FrontierPushFields (PianoNodes (vals) (starts) (los) (his) (bests)) size ((Znth retval ps 0) - (Znth (start - 1 ) ps 0) ) start ((start + L ) - 1 ) n retval slots_out )) (PreH5 : (((start + L ) - 1 ) <= retval)) (PreH6 : (retval <= n)) (PreH7 : (RangeArgmax ps ((start + L ) - 1 ) n retval )) (PreH8 : (((start + R_2 ) - 1 ) > n)) (PreH9 : (start <= ((n - L ) + 1 ))) (PreH10 : (1 <= n)) (PreH11 : (n <= 100000)) (PreH12 : (1 <= L)) (PreH13 : (L <= R_2)) (PreH14 : (R_2 <= n)) (PreH15 : (((n - L ) + 1 ) <= cap)) (PreH16 : (cap <= 200000)) (PreH17 : (0 <= size)) (PreH18 : (size <= ((n - L ) + 1 ))) (PreH19 : (1 <= start)) (PreH20 : (start <= ((n - L ) + 2 ))) (PreH21 : (size = (start - 1 ))) (PreH22 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH23 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH24 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH25 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH26 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH27 : (NodeHeapState slots size )) (PreH28 : (NodeArrays slots vals starts los his bests )),
+  (IntArray.full heap_value cap vals_out )
+  **  (IntArray.full heap_start cap starts_out )
+  **  (IntArray.full heap_lo cap los_out )
+  **  (IntArray.full heap_hi cap his_out )
+  **  (IntArray.full heap_best cap bests_out )
+  **  (IntArray.full pre (n + 1 ) ps )
+  **  ((( &( "value" ) )) # Int  |-> ((Znth retval ps 0) - (Znth (start - 1 ) ps 0) ))
+  **  (IntArray.full st ((n + 1 ) * 17 ) st_slots )
+  **  ((( &( "best" ) )) # Int  |-> retval)
+  **  ((( &( "hi" ) )) # Int  |-> n)
+  **  ((( &( "lo" ) )) # Int  |-> ((start + L ) - 1 ))
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "L" ) )) # Int  |-> L)
+  **  ((( &( "R" ) )) # Int  |-> R_2)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "heap_value" ) )) # Ptr  |-> heap_value)
+  **  ((( &( "heap_start" ) )) # Ptr  |-> heap_start)
+  **  ((( &( "heap_lo" ) )) # Ptr  |-> heap_lo)
+  **  ((( &( "heap_hi" ) )) # Ptr  |-> heap_hi)
+  **  ((( &( "heap_best" ) )) # Ptr  |-> heap_best)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "start" ) )) # Int  |-> start)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_initial_frontier_safety_wit_32 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z) (slots_out: (@list ((((Z * Z) * Z) * Z) * Z))) (vals_out: (@list Z)) (starts_out: (@list Z)) (los_out: (@list Z)) (his_out: (@list Z)) (bests_out: (@list Z))  (PreH1 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots_out)) = cap)) (PreH2 : (NodeArrays slots_out vals_out starts_out los_out his_out bests_out )) (PreH3 : (NodeHeapState slots_out (size + 1 ) )) (PreH4 : (FrontierPushFields (PianoNodes (vals) (starts) (los) (his) (bests)) size ((Znth retval ps 0) - (Znth (start - 1 ) ps 0) ) start ((start + L ) - 1 ) ((start + R_2 ) - 1 ) retval slots_out )) (PreH5 : (((start + L ) - 1 ) <= retval)) (PreH6 : (retval <= ((start + R_2 ) - 1 ))) (PreH7 : (RangeArgmax ps ((start + L ) - 1 ) ((start + R_2 ) - 1 ) retval )) (PreH8 : (((start + R_2 ) - 1 ) <= n)) (PreH9 : (start <= ((n - L ) + 1 ))) (PreH10 : (1 <= n)) (PreH11 : (n <= 100000)) (PreH12 : (1 <= L)) (PreH13 : (L <= R_2)) (PreH14 : (R_2 <= n)) (PreH15 : (((n - L ) + 1 ) <= cap)) (PreH16 : (cap <= 200000)) (PreH17 : (0 <= size)) (PreH18 : (size <= ((n - L ) + 1 ))) (PreH19 : (1 <= start)) (PreH20 : (start <= ((n - L ) + 2 ))) (PreH21 : (size = (start - 1 ))) (PreH22 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH23 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH24 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH25 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH26 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH27 : (NodeHeapState slots size )) (PreH28 : (NodeArrays slots vals starts los his bests )),
   (IntArray.full heap_value cap vals_out )
   **  (IntArray.full heap_start cap starts_out )
@@ -5769,7 +6431,38 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= (size + 1 )) ”
 .
 
-Definition build_initial_frontier_safety_wit_31 :=
+Definition build_initial_frontier_safety_wit_33 :=
+forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z) (slots_out: (@list ((((Z * Z) * Z) * Z) * Z))) (vals_out: (@list Z)) (starts_out: (@list Z)) (los_out: (@list Z)) (his_out: (@list Z)) (bests_out: (@list Z))  (PreH1 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots_out)) = cap)) (PreH2 : (NodeArrays slots_out vals_out starts_out los_out his_out bests_out )) (PreH3 : (NodeHeapState slots_out (size + 1 ) )) (PreH4 : (FrontierPushFields (PianoNodes (vals) (starts) (los) (his) (bests)) size ((Znth retval ps 0) - (Znth (start - 1 ) ps 0) ) start ((start + L ) - 1 ) ((start + R_2 ) - 1 ) retval slots_out )) (PreH5 : (((start + L ) - 1 ) <= retval)) (PreH6 : (retval <= ((start + R_2 ) - 1 ))) (PreH7 : (RangeArgmax ps ((start + L ) - 1 ) ((start + R_2 ) - 1 ) retval )) (PreH8 : (((start + R_2 ) - 1 ) <= n)) (PreH9 : (start <= ((n - L ) + 1 ))) (PreH10 : (1 <= n)) (PreH11 : (n <= 100000)) (PreH12 : (1 <= L)) (PreH13 : (L <= R_2)) (PreH14 : (R_2 <= n)) (PreH15 : (((n - L ) + 1 ) <= cap)) (PreH16 : (cap <= 200000)) (PreH17 : (0 <= size)) (PreH18 : (size <= ((n - L ) + 1 ))) (PreH19 : (1 <= start)) (PreH20 : (start <= ((n - L ) + 2 ))) (PreH21 : (size = (start - 1 ))) (PreH22 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH23 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH24 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH25 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH26 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH27 : (NodeHeapState slots size )) (PreH28 : (NodeArrays slots vals starts los his bests )),
+  (IntArray.full heap_value cap vals_out )
+  **  (IntArray.full heap_start cap starts_out )
+  **  (IntArray.full heap_lo cap los_out )
+  **  (IntArray.full heap_hi cap his_out )
+  **  (IntArray.full heap_best cap bests_out )
+  **  (IntArray.full pre (n + 1 ) ps )
+  **  ((( &( "value" ) )) # Int  |-> ((Znth retval ps 0) - (Znth (start - 1 ) ps 0) ))
+  **  (IntArray.full st ((n + 1 ) * 17 ) st_slots )
+  **  ((( &( "best" ) )) # Int  |-> retval)
+  **  ((( &( "hi" ) )) # Int  |-> ((start + R_2 ) - 1 ))
+  **  ((( &( "lo" ) )) # Int  |-> ((start + L ) - 1 ))
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "L" ) )) # Int  |-> L)
+  **  ((( &( "R" ) )) # Int  |-> R_2)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "heap_value" ) )) # Ptr  |-> heap_value)
+  **  ((( &( "heap_start" ) )) # Ptr  |-> heap_start)
+  **  ((( &( "heap_lo" ) )) # Ptr  |-> heap_lo)
+  **  ((( &( "heap_hi" ) )) # Ptr  |-> heap_hi)
+  **  ((( &( "heap_best" ) )) # Ptr  |-> heap_best)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "start" ) )) # Int  |-> start)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_initial_frontier_safety_wit_34 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z) (slots_out: (@list ((((Z * Z) * Z) * Z) * Z))) (vals_out: (@list Z)) (starts_out: (@list Z)) (los_out: (@list Z)) (his_out: (@list Z)) (bests_out: (@list Z))  (PreH1 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots_out)) = cap)) (PreH2 : (NodeArrays slots_out vals_out starts_out los_out his_out bests_out )) (PreH3 : (NodeHeapState slots_out (size + 1 ) )) (PreH4 : (FrontierPushFields (PianoNodes (vals) (starts) (los) (his) (bests)) size ((Znth retval ps 0) - (Znth (start - 1 ) ps 0) ) start ((start + L ) - 1 ) n retval slots_out )) (PreH5 : (((start + L ) - 1 ) <= retval)) (PreH6 : (retval <= n)) (PreH7 : (RangeArgmax ps ((start + L ) - 1 ) n retval )) (PreH8 : (((start + R_2 ) - 1 ) > n)) (PreH9 : (start <= ((n - L ) + 1 ))) (PreH10 : (1 <= n)) (PreH11 : (n <= 100000)) (PreH12 : (1 <= L)) (PreH13 : (L <= R_2)) (PreH14 : (R_2 <= n)) (PreH15 : (((n - L ) + 1 ) <= cap)) (PreH16 : (cap <= 200000)) (PreH17 : (0 <= size)) (PreH18 : (size <= ((n - L ) + 1 ))) (PreH19 : (1 <= start)) (PreH20 : (start <= ((n - L ) + 2 ))) (PreH21 : (size = (start - 1 ))) (PreH22 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH23 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH24 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH25 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH26 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH27 : (NodeHeapState slots size )) (PreH28 : (NodeArrays slots vals starts los his bests )),
   (IntArray.full heap_value cap vals_out )
   **  (IntArray.full heap_start cap starts_out )
@@ -5796,7 +6489,34 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
   &&  “ ((INT_MIN) <= (start + 1 )) ”
 .
 
-Definition build_initial_frontier_safety_wit_32 :=
+Definition build_initial_frontier_safety_wit_35 :=
+forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z) (slots_out: (@list ((((Z * Z) * Z) * Z) * Z))) (vals_out: (@list Z)) (starts_out: (@list Z)) (los_out: (@list Z)) (his_out: (@list Z)) (bests_out: (@list Z))  (PreH1 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots_out)) = cap)) (PreH2 : (NodeArrays slots_out vals_out starts_out los_out his_out bests_out )) (PreH3 : (NodeHeapState slots_out (size + 1 ) )) (PreH4 : (FrontierPushFields (PianoNodes (vals) (starts) (los) (his) (bests)) size ((Znth retval ps 0) - (Znth (start - 1 ) ps 0) ) start ((start + L ) - 1 ) n retval slots_out )) (PreH5 : (((start + L ) - 1 ) <= retval)) (PreH6 : (retval <= n)) (PreH7 : (RangeArgmax ps ((start + L ) - 1 ) n retval )) (PreH8 : (((start + R_2 ) - 1 ) > n)) (PreH9 : (start <= ((n - L ) + 1 ))) (PreH10 : (1 <= n)) (PreH11 : (n <= 100000)) (PreH12 : (1 <= L)) (PreH13 : (L <= R_2)) (PreH14 : (R_2 <= n)) (PreH15 : (((n - L ) + 1 ) <= cap)) (PreH16 : (cap <= 200000)) (PreH17 : (0 <= size)) (PreH18 : (size <= ((n - L ) + 1 ))) (PreH19 : (1 <= start)) (PreH20 : (start <= ((n - L ) + 2 ))) (PreH21 : (size = (start - 1 ))) (PreH22 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH23 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH24 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH25 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH26 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH27 : (NodeHeapState slots size )) (PreH28 : (NodeArrays slots vals starts los his bests )),
+  (IntArray.full heap_value cap vals_out )
+  **  (IntArray.full heap_start cap starts_out )
+  **  (IntArray.full heap_lo cap los_out )
+  **  (IntArray.full heap_hi cap his_out )
+  **  (IntArray.full heap_best cap bests_out )
+  **  (IntArray.full pre (n + 1 ) ps )
+  **  (IntArray.full st ((n + 1 ) * 17 ) st_slots )
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "L" ) )) # Int  |-> L)
+  **  ((( &( "R" ) )) # Int  |-> R_2)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "heap_value" ) )) # Ptr  |-> heap_value)
+  **  ((( &( "heap_start" ) )) # Ptr  |-> heap_start)
+  **  ((( &( "heap_lo" ) )) # Ptr  |-> heap_lo)
+  **  ((( &( "heap_hi" ) )) # Ptr  |-> heap_hi)
+  **  ((( &( "heap_best" ) )) # Ptr  |-> heap_best)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "size" ) )) # Int  |-> (size + 1 ))
+  **  ((( &( "start" ) )) # Int  |-> start)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_initial_frontier_safety_wit_36 :=
 forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z) (slots_out: (@list ((((Z * Z) * Z) * Z) * Z))) (vals_out: (@list Z)) (starts_out: (@list Z)) (los_out: (@list Z)) (his_out: (@list Z)) (bests_out: (@list Z))  (PreH1 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots_out)) = cap)) (PreH2 : (NodeArrays slots_out vals_out starts_out los_out his_out bests_out )) (PreH3 : (NodeHeapState slots_out (size + 1 ) )) (PreH4 : (FrontierPushFields (PianoNodes (vals) (starts) (los) (his) (bests)) size ((Znth retval ps 0) - (Znth (start - 1 ) ps 0) ) start ((start + L ) - 1 ) ((start + R_2 ) - 1 ) retval slots_out )) (PreH5 : (((start + L ) - 1 ) <= retval)) (PreH6 : (retval <= ((start + R_2 ) - 1 ))) (PreH7 : (RangeArgmax ps ((start + L ) - 1 ) ((start + R_2 ) - 1 ) retval )) (PreH8 : (((start + R_2 ) - 1 ) <= n)) (PreH9 : (start <= ((n - L ) + 1 ))) (PreH10 : (1 <= n)) (PreH11 : (n <= 100000)) (PreH12 : (1 <= L)) (PreH13 : (L <= R_2)) (PreH14 : (R_2 <= n)) (PreH15 : (((n - L ) + 1 ) <= cap)) (PreH16 : (cap <= 200000)) (PreH17 : (0 <= size)) (PreH18 : (size <= ((n - L ) + 1 ))) (PreH19 : (1 <= start)) (PreH20 : (start <= ((n - L ) + 2 ))) (PreH21 : (size = (start - 1 ))) (PreH22 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH23 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH24 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH25 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH26 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH27 : (NodeHeapState slots size )) (PreH28 : (NodeArrays slots vals starts los his bests )),
   (IntArray.full heap_value cap vals_out )
   **  (IntArray.full heap_start cap starts_out )
@@ -5821,6 +6541,33 @@ forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st
 |--
   “ ((start + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (start + 1 )) ”
+.
+
+Definition build_initial_frontier_safety_wit_37 :=
+forall (ps: (@list Z)) (st_slots: (@list Z)) (pre: Z) (n: Z) (L: Z) (R_2: Z) (st: Z) (cap: Z) (heap_value: Z) (heap_start: Z) (heap_lo: Z) (heap_hi: Z) (heap_best: Z) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (size: Z) (start: Z) (retval: Z) (slots_out: (@list ((((Z * Z) * Z) * Z) * Z))) (vals_out: (@list Z)) (starts_out: (@list Z)) (los_out: (@list Z)) (his_out: (@list Z)) (bests_out: (@list Z))  (PreH1 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots_out)) = cap)) (PreH2 : (NodeArrays slots_out vals_out starts_out los_out his_out bests_out )) (PreH3 : (NodeHeapState slots_out (size + 1 ) )) (PreH4 : (FrontierPushFields (PianoNodes (vals) (starts) (los) (his) (bests)) size ((Znth retval ps 0) - (Znth (start - 1 ) ps 0) ) start ((start + L ) - 1 ) ((start + R_2 ) - 1 ) retval slots_out )) (PreH5 : (((start + L ) - 1 ) <= retval)) (PreH6 : (retval <= ((start + R_2 ) - 1 ))) (PreH7 : (RangeArgmax ps ((start + L ) - 1 ) ((start + R_2 ) - 1 ) retval )) (PreH8 : (((start + R_2 ) - 1 ) <= n)) (PreH9 : (start <= ((n - L ) + 1 ))) (PreH10 : (1 <= n)) (PreH11 : (n <= 100000)) (PreH12 : (1 <= L)) (PreH13 : (L <= R_2)) (PreH14 : (R_2 <= n)) (PreH15 : (((n - L ) + 1 ) <= cap)) (PreH16 : (cap <= 200000)) (PreH17 : (0 <= size)) (PreH18 : (size <= ((n - L ) + 1 ))) (PreH19 : (1 <= start)) (PreH20 : (start <= ((n - L ) + 2 ))) (PreH21 : (size = (start - 1 ))) (PreH22 : ((@Forall Z) (Z.le ((-100000000))) ps )) (PreH23 : ((@Forall Z) (Z.ge (100000000)) ps )) (PreH24 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH25 : (PianoInitialPrefix ps n L R_2 start ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (size) (slots)) )) (PreH26 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = cap)) (PreH27 : (NodeHeapState slots size )) (PreH28 : (NodeArrays slots vals starts los his bests )),
+  (IntArray.full heap_value cap vals_out )
+  **  (IntArray.full heap_start cap starts_out )
+  **  (IntArray.full heap_lo cap los_out )
+  **  (IntArray.full heap_hi cap his_out )
+  **  (IntArray.full heap_best cap bests_out )
+  **  (IntArray.full pre (n + 1 ) ps )
+  **  (IntArray.full st ((n + 1 ) * 17 ) st_slots )
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "L" ) )) # Int  |-> L)
+  **  ((( &( "R" ) )) # Int  |-> R_2)
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "heap_value" ) )) # Ptr  |-> heap_value)
+  **  ((( &( "heap_start" ) )) # Ptr  |-> heap_start)
+  **  ((( &( "heap_lo" ) )) # Ptr  |-> heap_lo)
+  **  ((( &( "heap_hi" ) )) # Ptr  |-> heap_hi)
+  **  ((( &( "heap_best" ) )) # Ptr  |-> heap_best)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "size" ) )) # Int  |-> (size + 1 ))
+  **  ((( &( "start" ) )) # Int  |-> start)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition build_initial_frontier_entail_wit_1 :=
@@ -13395,6 +14142,37 @@ forall (l: (@list Z)) (arr: Z) (n: Z) (k: Z) (L: Z) (R_2: Z) (ps: (@list Z)) (an
   &&  “ ((INT_MIN) <= (t + 1 )) ”
 .
 
+Definition superPiano_safety_wit_154 :=
+forall (l: (@list Z)) (arr: Z) (n: Z) (k: Z) (L: Z) (R_2: Z) (ps: (@list Z)) (ans: Z) (st_slots: (@list Z)) (slots: (@list ((((Z * Z) * Z) * Z) * Z))) (vals: (@list Z)) (starts: (@list Z)) (los: (@list Z)) (his: (@list Z)) (bests: (@list Z)) (chosen: (@list Z)) (heap_cap: Z) (has_left: Z) (has_right: Z) (left_best: Z) (right_best: Z) (left_value: Z) (right_value: Z) (t: Z) (hsize: Z) (total: Z) (best: Z) (start: Z) (hi: Z) (lo: Z) (value: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= L)) (PreH4 : (L <= R_2)) (PreH5 : (R_2 <= n)) (PreH6 : (1 <= k)) (PreH7 : (((n + k ) + 1 ) <= 200000)) (PreH8 : (heap_cap = ((n + k ) + 1 ))) (PreH9 : (((@Zlength Z) (l)) = n)) (PreH10 : (PrefixSums l ps )) (PreH11 : (PianoSparseTable ps st_slots (n + 1 ) )) (PreH12 : (SuperPianoAnswerByPrefix ps n L R_2 k ans )) (PreH13 : (((@Zlength ((((Z * Z) * Z) * Z) * Z)) (slots)) = heap_cap)) (PreH14 : (NodeArrays slots vals starts los his bests )) (PreH15 : (0 <= has_left)) (PreH16 : (has_left <= 1)) (PreH17 : (0 <= has_right)) (PreH18 : (has_right <= 1)) (PreH19 : (0 <= left_best)) (PreH20 : (left_best < (n + 1 ))) (PreH21 : (0 <= right_best)) (PreH22 : (right_best < (n + 1 ))) (PreH23 : (INT_MIN <= left_value)) (PreH24 : (left_value <= INT_MAX)) (PreH25 : (INT_MIN <= right_value)) (PreH26 : (right_value <= INT_MAX)) (PreH27 : (0 <= t)) (PreH28 : (t < k)) (PreH29 : (0 <= hsize)) (PreH30 : (hsize < heap_cap)) (PreH31 : ((hsize + (k - (t + 1 ) ) ) < heap_cap)) (PreH32 : (FrontierState ps n L R_2 ((@cons Z) ((ChordCode (n) (start) (best))) (chosen)) (t + 1 ) total ((@sublist ((((Z * Z) * Z) * Z) * Z)) (0) (hsize) (slots)) )) (PreH33 : (NodeHeapState slots hsize )) (PreH34 : (ValidNodeFields ps n L R_2 value start lo hi best )) (PreH35 : (1 <= start)) (PreH36 : (start <= n)) (PreH37 : (0 <= (start - 1 ))) (PreH38 : ((start - 1 ) < (n + 1 ))) (PreH39 : (((start + L ) - 1 ) <= lo)) (PreH40 : (0 <= lo)) (PreH41 : (lo <= best)) (PreH42 : (best <= hi)) (PreH43 : (hi <= n)) (PreH44 : ((@Forall Z) (Z.le ((-1000))) l )) (PreH45 : ((@Forall Z) (Z.ge (1000)) l )),
+  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "L" ) )) # Int  |-> L)
+  **  ((( &( "R" ) )) # Int  |-> R_2)
+  **  ((( &( "heap_cap" ) )) # Int  |-> heap_cap)
+  **  ((( &( "t" ) )) # Int  |-> t)
+  **  ((( &( "hsize" ) )) # Int  |-> hsize)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  (IntArray.undef_seg (( &( "prefix" ) ) + (0 * sizeof(INT))) (n + 1 ) 100001 )
+  **  (IntArray.undef_seg (( &( "st" ) ) + (0 * sizeof(INT))) ((n + 1 ) * 17 ) 1700017 )
+  **  (IntArray.undef_seg (( &( "heap_value" ) ) + (0 * sizeof(INT))) heap_cap 200000 )
+  **  (IntArray.undef_seg (( &( "heap_start" ) ) + (0 * sizeof(INT))) heap_cap 200000 )
+  **  (IntArray.undef_seg (( &( "heap_lo" ) ) + (0 * sizeof(INT))) heap_cap 200000 )
+  **  (IntArray.undef_seg (( &( "heap_hi" ) ) + (0 * sizeof(INT))) heap_cap 200000 )
+  **  (IntArray.undef_seg (( &( "heap_best" ) ) + (0 * sizeof(INT))) heap_cap 200000 )
+  **  (IntArray.full arr n l )
+  **  (IntArray.full (( &( "prefix" ) ) + (0 * sizeof(INT))) (n + 1 ) ps )
+  **  (IntArray.full (( &( "st" ) ) + (0 * sizeof(INT))) ((n + 1 ) * 17 ) st_slots )
+  **  (IntArray.full (( &( "heap_value" ) ) + (0 * sizeof(INT))) heap_cap vals )
+  **  (IntArray.full (( &( "heap_start" ) ) + (0 * sizeof(INT))) heap_cap starts )
+  **  (IntArray.full (( &( "heap_lo" ) ) + (0 * sizeof(INT))) heap_cap los )
+  **  (IntArray.full (( &( "heap_hi" ) ) + (0 * sizeof(INT))) heap_cap his )
+  **  (IntArray.full (( &( "heap_best" ) ) + (0 * sizeof(INT))) heap_cap bests )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition superPiano_entail_wit_1 :=
 (
 forall (l: (@list Z)) (arr: Z) (n: Z) (k: Z) (L: Z) (R_2: Z) (ps: (@list Z)) (ans: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= L)) (PreH4 : (L <= R_2)) (PreH5 : (R_2 <= n)) (PreH6 : (1 <= k)) (PreH7 : (((n + k ) + 1 ) <= 200000)) (PreH8 : (((@Zlength Z) (l)) = n)) (PreH9 : (PrefixSums l ps )) (PreH10 : ((@Forall Z) (Z.le (INT_MIN)) ps )) (PreH11 : ((@Forall Z) (Z.ge (INT_MAX)) ps )) (PreH12 : (SuperPianoAnswerByPrefix ps n L R_2 k ans )) (PreH13 : ((INT64_MIN) <= ans)) (PreH14 : (ans <= INT64_MAX)) (PreH15 : ((@Forall Z) (Z.le ((-1000))) l )) (PreH16 : ((@Forall Z) (Z.ge (1000)) l )),
@@ -19356,6 +20134,7 @@ Axiom proof_of_build_prefix_safety_wit_4 : build_prefix_safety_wit_4.
 Axiom proof_of_build_prefix_safety_wit_5 : build_prefix_safety_wit_5.
 Axiom proof_of_build_prefix_safety_wit_6 : build_prefix_safety_wit_6.
 Axiom proof_of_build_prefix_safety_wit_7 : build_prefix_safety_wit_7.
+Axiom proof_of_build_prefix_safety_wit_8 : build_prefix_safety_wit_8.
 Axiom proof_of_build_prefix_entail_wit_1 : build_prefix_entail_wit_1.
 Axiom proof_of_build_prefix_entail_wit_2 : build_prefix_entail_wit_2.
 Axiom proof_of_build_prefix_return_wit_1 : build_prefix_return_wit_1.
@@ -19400,6 +20179,11 @@ Axiom proof_of_build_sparse_argmax_safety_wit_34 : build_sparse_argmax_safety_wi
 Axiom proof_of_build_sparse_argmax_safety_wit_35 : build_sparse_argmax_safety_wit_35.
 Axiom proof_of_build_sparse_argmax_safety_wit_36 : build_sparse_argmax_safety_wit_36.
 Axiom proof_of_build_sparse_argmax_safety_wit_37 : build_sparse_argmax_safety_wit_37.
+Axiom proof_of_build_sparse_argmax_safety_wit_38 : build_sparse_argmax_safety_wit_38.
+Axiom proof_of_build_sparse_argmax_safety_wit_39 : build_sparse_argmax_safety_wit_39.
+Axiom proof_of_build_sparse_argmax_safety_wit_40 : build_sparse_argmax_safety_wit_40.
+Axiom proof_of_build_sparse_argmax_safety_wit_41 : build_sparse_argmax_safety_wit_41.
+Axiom proof_of_build_sparse_argmax_safety_wit_42 : build_sparse_argmax_safety_wit_42.
 Axiom proof_of_build_sparse_argmax_entail_wit_1 : build_sparse_argmax_entail_wit_1.
 Axiom proof_of_build_sparse_argmax_entail_wit_2 : build_sparse_argmax_entail_wit_2.
 Axiom proof_of_build_sparse_argmax_entail_wit_3 : build_sparse_argmax_entail_wit_3.
@@ -19438,6 +20222,7 @@ Axiom proof_of_query_argmax_safety_wit_16 : query_argmax_safety_wit_16.
 Axiom proof_of_query_argmax_safety_wit_17 : query_argmax_safety_wit_17.
 Axiom proof_of_query_argmax_safety_wit_18 : query_argmax_safety_wit_18.
 Axiom proof_of_query_argmax_safety_wit_19 : query_argmax_safety_wit_19.
+Axiom proof_of_query_argmax_safety_wit_20 : query_argmax_safety_wit_20.
 Axiom proof_of_query_argmax_entail_wit_1 : query_argmax_entail_wit_1.
 Axiom proof_of_query_argmax_entail_wit_2 : query_argmax_entail_wit_2.
 Axiom proof_of_query_argmax_entail_wit_3 : query_argmax_entail_wit_3.
@@ -19583,6 +20368,11 @@ Axiom proof_of_build_initial_frontier_safety_wit_29 : build_initial_frontier_saf
 Axiom proof_of_build_initial_frontier_safety_wit_30 : build_initial_frontier_safety_wit_30.
 Axiom proof_of_build_initial_frontier_safety_wit_31 : build_initial_frontier_safety_wit_31.
 Axiom proof_of_build_initial_frontier_safety_wit_32 : build_initial_frontier_safety_wit_32.
+Axiom proof_of_build_initial_frontier_safety_wit_33 : build_initial_frontier_safety_wit_33.
+Axiom proof_of_build_initial_frontier_safety_wit_34 : build_initial_frontier_safety_wit_34.
+Axiom proof_of_build_initial_frontier_safety_wit_35 : build_initial_frontier_safety_wit_35.
+Axiom proof_of_build_initial_frontier_safety_wit_36 : build_initial_frontier_safety_wit_36.
+Axiom proof_of_build_initial_frontier_safety_wit_37 : build_initial_frontier_safety_wit_37.
 Axiom proof_of_build_initial_frontier_entail_wit_1 : build_initial_frontier_entail_wit_1.
 Axiom proof_of_build_initial_frontier_entail_wit_2 : build_initial_frontier_entail_wit_2.
 Axiom proof_of_build_initial_frontier_entail_wit_3 : build_initial_frontier_entail_wit_3.
@@ -19759,6 +20549,7 @@ Axiom proof_of_superPiano_safety_wit_150 : superPiano_safety_wit_150.
 Axiom proof_of_superPiano_safety_wit_151 : superPiano_safety_wit_151.
 Axiom proof_of_superPiano_safety_wit_152 : superPiano_safety_wit_152.
 Axiom proof_of_superPiano_safety_wit_153 : superPiano_safety_wit_153.
+Axiom proof_of_superPiano_safety_wit_154 : superPiano_safety_wit_154.
 Axiom proof_of_superPiano_entail_wit_1 : superPiano_entail_wit_1.
 Axiom proof_of_superPiano_entail_wit_2 : superPiano_entail_wit_2.
 Axiom proof_of_superPiano_entail_wit_3 : superPiano_entail_wit_3.

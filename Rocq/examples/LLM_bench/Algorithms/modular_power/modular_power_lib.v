@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 Import ListNotations.
 Local Open Scope Z_scope.
 
@@ -12,8 +12,7 @@ Definition ModularPowerProgress
   (accumulator * current_base ^ remaining_exponent) mod modulus =
   (original_base ^ original_exponent) mod modulus.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Lia Ring.
 Lemma pow_mod_base__loop_transitions :
   forall x m n,
     m <> 0 ->

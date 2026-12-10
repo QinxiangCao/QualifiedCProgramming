@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -84,9 +83,7 @@ Definition PrefixPlacementState
         LastOccupiedBefore s k competitor processed competitor_last /\
         last <= competitor_last.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Permutation Psatz.
 Lemma right_nearest_bounds__nearest_suffix :
   forall s k from nearest,
     0 <= k ->

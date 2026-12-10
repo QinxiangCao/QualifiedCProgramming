@@ -1,4 +1,4 @@
-Require Import Coq.Lists.List.
+From Stdlib Require Import List.
 Import ListNotations.
 
 (** * What users need to know **)

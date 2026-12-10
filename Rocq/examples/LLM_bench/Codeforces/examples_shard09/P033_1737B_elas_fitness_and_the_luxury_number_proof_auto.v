@@ -61,6 +61,15 @@ Proof. Admitted.
 Lemma proof_of_count_upto_safety_wit_14 : count_upto_safety_wit_14.
 Proof. Admitted.
 
+Lemma proof_of_count_upto_safety_wit_15 : count_upto_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_count_upto_safety_wit_16 : count_upto_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_count_upto_safety_wit_17 : count_upto_safety_wit_17.
+Proof. Admitted.
+
 Lemma proof_of_count_upto_partial_solve_wit_1 : count_upto_partial_solve_wit_1.
 Proof. Admitted.
 

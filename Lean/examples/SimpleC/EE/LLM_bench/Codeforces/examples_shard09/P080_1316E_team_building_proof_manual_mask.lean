@@ -38,7 +38,7 @@ theorem proof_of_solver_entail_wit_14_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155
   have hshift60 : Z.shiftl 1 60=1152921504606846976 := by rfl
-  change ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))))
+  change ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (Z.shiftl 1 j))))
   ** (naive_C_Rules.Int64Array.full s (n * p) (List.flatten (skill)))
   ** (naive_C_Rules.Int64Array.full dp 128 dp_values_3)
   ** ((( &( "v" ) )) # Int64 |-> (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int)))))
@@ -62,8 +62,8 @@ theorem proof_of_solver_entail_wit_14_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   ** (naive_C_Rules.IntArray.full order n order_sorted_3)
   ** (naive_C_Rules.Int64Array.full ndp 128 ndp_values_3)
 |--
-  “ ((0 : Int) <= (Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ” &&
-  “ ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) < full_3) ” &&
+  “ ((0 : Int) <= (Z.lor m_2 (Z.shiftl 1 j))) ” &&
+  “ ((Z.lor m_2 (Z.shiftl 1 j)) < full_3) ” &&
   “ (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int))) <= 9223372036854775807) ” &&
   “ (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int))) >= (-9223372036854775808)) ” &&
   “ (j <= INT_MAX) ” &&
@@ -84,7 +84,7 @@ theorem proof_of_solver_entail_wit_14_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ (m_2 >= INT_MIN) ” &&
   “ (i_2 >= INT_MIN) ” &&
   “ (full_3 >= INT_MIN) ” &&
-  “ ((Z.land m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) = (0 : Int)) ” &&
+  “ ((Z.land m_2 (Z.shiftl 1 j)) = (0 : Int)) ” &&
   “ (j < p) ” &&
   “ (2 <= n) ” &&
   “ (n <= 100000) ” &&
@@ -225,7 +225,7 @@ theorem proof_of_solver_entail_wit_14_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((Znth q order_values (0 : Int)) = q)) ” &&
   “ forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < (n * p))) -> ((1 <= (Znth idx (List.flatten (skill)) (0 : Int))) ∧ ((Znth idx (List.flatten (skill)) (0 : Int)) <= 1000000000))) ” &&
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < full_2)) -> (((((-1152921504606846976) <= (Znth q dp_values (0 : Int))) ∧ ((Znth q dp_values (0 : Int)) <= 100000000000000)) ∧ ((-1152921504606846976) <= (Znth q ndp_values (0 : Int)))) ∧ ((Znth q ndp_values (0 : Int)) <= 100000000000000))) ”
-  &&  ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))))
+  &&  ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (Z.shiftl 1 j))))
   ** ((( &( "full" ) )) # Int |-> (full_3))
   ** (naive_C_Rules.Int64Array.full s (n * p) (List.flatten (skill)))
   ** (naive_C_Rules.Int64Array.full dp 128 dp_values_3)
@@ -250,7 +250,7 @@ theorem proof_of_solver_entail_wit_14_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   ** (naive_C_Rules.Int64Array.full ndp 128 ndp_values_3)
   have hb:=power_bounds (p:=j) (by omega)
   have hs:Z.shiftl 1 j=Z.pow 2 j:=shift_one_pow j (by omega)
-  have he:signed_last_nbits (Z.shiftl 1 j) 32=Z.pow 2 j:=by rw [hs,signed_small _ ⟨by omega,hb.2⟩]
+  have he:Z.shiftl 1 j=Z.pow 2 j:=by exact hs
   have hf:full_3=Z.pow 2 p:=by rw [←shift_one_pow p (by omega)]; assumption
   have hm:=mask_set_bounds (mask:=m_2) (p:=p) (role:=j) (by omega) (by omega)
   have hland:=Z_land_range_lo_r m_2 (Z.pow 2 j) (by omega)
@@ -270,7 +270,7 @@ theorem proof_of_solver_entail_wit_14_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155
   have hshift60 : Z.shiftl 1 60=1152921504606846976 := by rfl
-  change ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))))
+  change ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (Z.shiftl 1 j))))
   ** (naive_C_Rules.Int64Array.full s (n * p) (List.flatten (skill)))
   ** (naive_C_Rules.Int64Array.full dp 128 dp_values_3)
   ** ((( &( "v" ) )) # Int64 |-> (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int)))))
@@ -294,8 +294,8 @@ theorem proof_of_solver_entail_wit_14_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   ** (naive_C_Rules.IntArray.full order n order_sorted_3)
   ** (naive_C_Rules.Int64Array.full ndp 128 ndp_values_3)
 |--
-  “ ((0 : Int) <= (Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ” &&
-  “ ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) < full_3) ” &&
+  “ ((0 : Int) <= (Z.lor m_2 (Z.shiftl 1 j))) ” &&
+  “ ((Z.lor m_2 (Z.shiftl 1 j)) < full_3) ” &&
   “ (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int))) <= 9223372036854775807) ” &&
   “ (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int))) >= (-9223372036854775808)) ” &&
   “ (j <= INT_MAX) ” &&
@@ -316,7 +316,7 @@ theorem proof_of_solver_entail_wit_14_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ (m_2 >= INT_MIN) ” &&
   “ (i_2 >= INT_MIN) ” &&
   “ (full_3 >= INT_MIN) ” &&
-  “ ((Z.land m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) = (0 : Int)) ” &&
+  “ ((Z.land m_2 (Z.shiftl 1 j)) = (0 : Int)) ” &&
   “ (j < p) ” &&
   “ (2 <= n) ” &&
   “ (n <= 100000) ” &&
@@ -457,7 +457,7 @@ theorem proof_of_solver_entail_wit_14_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((Znth q order_values (0 : Int)) = q)) ” &&
   “ forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < (n * p))) -> ((1 <= (Znth idx (List.flatten (skill)) (0 : Int))) ∧ ((Znth idx (List.flatten (skill)) (0 : Int)) <= 1000000000))) ” &&
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < full_2)) -> (((((-1152921504606846976) <= (Znth q dp_values (0 : Int))) ∧ ((Znth q dp_values (0 : Int)) <= 100000000000000)) ∧ ((-1152921504606846976) <= (Znth q ndp_values (0 : Int)))) ∧ ((Znth q ndp_values (0 : Int)) <= 100000000000000))) ”
-  &&  ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))))
+  &&  ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (Z.shiftl 1 j))))
   ** ((( &( "full" ) )) # Int |-> (full_3))
   ** (naive_C_Rules.Int64Array.full s (n * p) (List.flatten (skill)))
   ** (naive_C_Rules.Int64Array.full dp 128 dp_values_3)
@@ -482,7 +482,7 @@ theorem proof_of_solver_entail_wit_14_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   ** (naive_C_Rules.Int64Array.full ndp 128 ndp_values_3)
   have hb:=power_bounds (p:=j) (by omega)
   have hs:Z.shiftl 1 j=Z.pow 2 j:=shift_one_pow j (by omega)
-  have he:signed_last_nbits (Z.shiftl 1 j) 32=Z.pow 2 j:=by rw [hs,signed_small _ ⟨by omega,hb.2⟩]
+  have he:Z.shiftl 1 j=Z.pow 2 j:=by exact hs
   have hf:full_3=Z.pow 2 p:=by rw [←shift_one_pow p (by omega)]; assumption
   have hm:=mask_set_bounds (mask:=m_2) (p:=p) (role:=j) (by omega) (by omega)
   have hland:=Z_land_range_lo_r m_2 (Z.pow 2 j) (by omega)
@@ -502,7 +502,7 @@ theorem proof_of_solver_entail_wit_14_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155
   have hshift60 : Z.shiftl 1 60=1152921504606846976 := by rfl
-  change ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))))
+  change ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (Z.shiftl 1 j))))
   ** (naive_C_Rules.Int64Array.full s (n * p) (List.flatten (skill)))
   ** (naive_C_Rules.Int64Array.full dp 128 dp_values_3)
   ** ((( &( "v" ) )) # Int64 |-> (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int)))))
@@ -526,8 +526,8 @@ theorem proof_of_solver_entail_wit_14_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   ** (naive_C_Rules.IntArray.full order n order_sorted_3)
   ** (naive_C_Rules.Int64Array.full ndp 128 ndp_values_3)
 |--
-  “ ((0 : Int) <= (Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ” &&
-  “ ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) < full_3) ” &&
+  “ ((0 : Int) <= (Z.lor m_2 (Z.shiftl 1 j))) ” &&
+  “ ((Z.lor m_2 (Z.shiftl 1 j)) < full_3) ” &&
   “ (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int))) <= 9223372036854775807) ” &&
   “ (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int))) >= (-9223372036854775808)) ” &&
   “ (j <= INT_MAX) ” &&
@@ -548,7 +548,7 @@ theorem proof_of_solver_entail_wit_14_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ (m_2 >= INT_MIN) ” &&
   “ (i_2 >= INT_MIN) ” &&
   “ (full_3 >= INT_MIN) ” &&
-  “ ((Z.land m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) = (0 : Int)) ” &&
+  “ ((Z.land m_2 (Z.shiftl 1 j)) = (0 : Int)) ” &&
   “ (j < p) ” &&
   “ (2 <= n) ” &&
   “ (n <= 100000) ” &&
@@ -689,7 +689,7 @@ theorem proof_of_solver_entail_wit_14_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((Znth q order_values (0 : Int)) = q)) ” &&
   “ forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < (n * p))) -> ((1 <= (Znth idx (List.flatten (skill)) (0 : Int))) ∧ ((Znth idx (List.flatten (skill)) (0 : Int)) <= 1000000000))) ” &&
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < full_2)) -> (((((-1152921504606846976) <= (Znth q dp_values (0 : Int))) ∧ ((Znth q dp_values (0 : Int)) <= 100000000000000)) ∧ ((-1152921504606846976) <= (Znth q ndp_values (0 : Int)))) ∧ ((Znth q ndp_values (0 : Int)) <= 100000000000000))) ”
-  &&  ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))))
+  &&  ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (Z.shiftl 1 j))))
   ** ((( &( "full" ) )) # Int |-> (full_3))
   ** (naive_C_Rules.Int64Array.full s (n * p) (List.flatten (skill)))
   ** (naive_C_Rules.Int64Array.full dp 128 dp_values_3)
@@ -714,7 +714,7 @@ theorem proof_of_solver_entail_wit_14_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   ** (naive_C_Rules.Int64Array.full ndp 128 ndp_values_3)
   have hb:=power_bounds (p:=j) (by omega)
   have hs:Z.shiftl 1 j=Z.pow 2 j:=shift_one_pow j (by omega)
-  have he:signed_last_nbits (Z.shiftl 1 j) 32=Z.pow 2 j:=by rw [hs,signed_small _ ⟨by omega,hb.2⟩]
+  have he:Z.shiftl 1 j=Z.pow 2 j:=by exact hs
   have hf:full_3=Z.pow 2 p:=by rw [←shift_one_pow p (by omega)]; assumption
   have hm:=mask_set_bounds (mask:=m_2) (p:=p) (role:=j) (by omega) (by omega)
   have hland:=Z_land_range_lo_r m_2 (Z.pow 2 j) (by omega)
@@ -734,7 +734,7 @@ theorem proof_of_solver_entail_wit_14_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155
   have hshift60 : Z.shiftl 1 60=1152921504606846976 := by rfl
-  change ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))))
+  change ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (Z.shiftl 1 j))))
   ** (naive_C_Rules.Int64Array.full s (n * p) (List.flatten (skill)))
   ** (naive_C_Rules.Int64Array.full dp 128 dp_values_3)
   ** ((( &( "v" ) )) # Int64 |-> (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int)))))
@@ -758,8 +758,8 @@ theorem proof_of_solver_entail_wit_14_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   ** (naive_C_Rules.IntArray.full order n order_sorted_3)
   ** (naive_C_Rules.Int64Array.full ndp 128 ndp_values_3)
 |--
-  “ ((0 : Int) <= (Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ” &&
-  “ ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) < full_3) ” &&
+  “ ((0 : Int) <= (Z.lor m_2 (Z.shiftl 1 j))) ” &&
+  “ ((Z.lor m_2 (Z.shiftl 1 j)) < full_3) ” &&
   “ (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int))) <= 9223372036854775807) ” &&
   “ (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int))) >= (-9223372036854775808)) ” &&
   “ (j <= INT_MAX) ” &&
@@ -780,7 +780,7 @@ theorem proof_of_solver_entail_wit_14_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ (m_2 >= INT_MIN) ” &&
   “ (i_2 >= INT_MIN) ” &&
   “ (full_3 >= INT_MIN) ” &&
-  “ ((Z.land m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) = (0 : Int)) ” &&
+  “ ((Z.land m_2 (Z.shiftl 1 j)) = (0 : Int)) ” &&
   “ (j < p) ” &&
   “ (2 <= n) ” &&
   “ (n <= 100000) ” &&
@@ -921,7 +921,7 @@ theorem proof_of_solver_entail_wit_14_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((Znth q order_values (0 : Int)) = q)) ” &&
   “ forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < (n * p))) -> ((1 <= (Znth idx (List.flatten (skill)) (0 : Int))) ∧ ((Znth idx (List.flatten (skill)) (0 : Int)) <= 1000000000))) ” &&
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < full_2)) -> (((((-1152921504606846976) <= (Znth q dp_values (0 : Int))) ∧ ((Znth q dp_values (0 : Int)) <= 100000000000000)) ∧ ((-1152921504606846976) <= (Znth q ndp_values (0 : Int)))) ∧ ((Znth q ndp_values (0 : Int)) <= 100000000000000))) ”
-  &&  ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))))
+  &&  ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (Z.shiftl 1 j))))
   ** ((( &( "full" ) )) # Int |-> (full_3))
   ** (naive_C_Rules.Int64Array.full s (n * p) (List.flatten (skill)))
   ** (naive_C_Rules.Int64Array.full dp 128 dp_values_3)
@@ -946,7 +946,7 @@ theorem proof_of_solver_entail_wit_14_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   ** (naive_C_Rules.Int64Array.full ndp 128 ndp_values_3)
   have hb:=power_bounds (p:=j) (by omega)
   have hs:Z.shiftl 1 j=Z.pow 2 j:=shift_one_pow j (by omega)
-  have he:signed_last_nbits (Z.shiftl 1 j) 32=Z.pow 2 j:=by rw [hs,signed_small _ ⟨by omega,hb.2⟩]
+  have he:Z.shiftl 1 j=Z.pow 2 j:=by exact hs
   have hf:full_3=Z.pow 2 p:=by rw [←shift_one_pow p (by omega)]; assumption
   have hm:=mask_set_bounds (mask:=m_2) (p:=p) (role:=j) (by omega) (by omega)
   have hland:=Z_land_range_lo_r m_2 (Z.pow 2 j) (by omega)
@@ -966,7 +966,7 @@ theorem proof_of_solver_entail_wit_14_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154
   have hshift60 : Z.shiftl 1 60=1152921504606846976 := by rfl
-  change ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))))
+  change ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (Z.shiftl 1 j))))
   ** (naive_C_Rules.Int64Array.full s (n * p) (List.flatten (skill)))
   ** (naive_C_Rules.Int64Array.full dp 128 dp_values_3)
   ** ((( &( "v" ) )) # Int64 |-> (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int)))))
@@ -990,8 +990,8 @@ theorem proof_of_solver_entail_wit_14_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   ** (naive_C_Rules.IntArray.full order n order_sorted_3)
   ** (naive_C_Rules.Int64Array.full ndp 128 ndp_values_3)
 |--
-  “ ((0 : Int) <= (Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ” &&
-  “ ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) < full_3) ” &&
+  “ ((0 : Int) <= (Z.lor m_2 (Z.shiftl 1 j))) ” &&
+  “ ((Z.lor m_2 (Z.shiftl 1 j)) < full_3) ” &&
   “ (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int))) <= 9223372036854775807) ” &&
   “ (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int))) >= (-9223372036854775808)) ” &&
   “ (j <= INT_MAX) ” &&
@@ -1012,7 +1012,7 @@ theorem proof_of_solver_entail_wit_14_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ (m_2 >= INT_MIN) ” &&
   “ (i_2 >= INT_MIN) ” &&
   “ (full_3 >= INT_MIN) ” &&
-  “ ((Z.land m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) = (0 : Int)) ” &&
+  “ ((Z.land m_2 (Z.shiftl 1 j)) = (0 : Int)) ” &&
   “ (j < p) ” &&
   “ (2 <= n) ” &&
   “ (n <= 100000) ” &&
@@ -1152,7 +1152,7 @@ theorem proof_of_solver_entail_wit_14_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((Znth q order_values (0 : Int)) = q)) ” &&
   “ forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < (n * p))) -> ((1 <= (Znth idx (List.flatten (skill)) (0 : Int))) ∧ ((Znth idx (List.flatten (skill)) (0 : Int)) <= 1000000000))) ” &&
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < full_2)) -> (((((-1152921504606846976) <= (Znth q dp_values (0 : Int))) ∧ ((Znth q dp_values (0 : Int)) <= 100000000000000)) ∧ ((-1152921504606846976) <= (Znth q ndp_values (0 : Int)))) ∧ ((Znth q ndp_values (0 : Int)) <= 100000000000000))) ”
-  &&  ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))))
+  &&  ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (Z.shiftl 1 j))))
   ** ((( &( "full" ) )) # Int |-> (full_3))
   ** (naive_C_Rules.Int64Array.full s (n * p) (List.flatten (skill)))
   ** (naive_C_Rules.Int64Array.full dp 128 dp_values_3)
@@ -1177,7 +1177,7 @@ theorem proof_of_solver_entail_wit_14_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   ** (naive_C_Rules.Int64Array.full ndp 128 ndp_values_3)
   have hb:=power_bounds (p:=j) (by omega)
   have hs:Z.shiftl 1 j=Z.pow 2 j:=shift_one_pow j (by omega)
-  have he:signed_last_nbits (Z.shiftl 1 j) 32=Z.pow 2 j:=by rw [hs,signed_small _ ⟨by omega,hb.2⟩]
+  have he:Z.shiftl 1 j=Z.pow 2 j:=by exact hs
   have hf:full_3=Z.pow 2 p:=by rw [←shift_one_pow p (by omega)]; assumption
   have hm:=mask_set_bounds (mask:=m_2) (p:=p) (role:=j) (by omega) (by omega)
   have hland:=Z_land_range_lo_r m_2 (Z.pow 2 j) (by omega)
@@ -1197,7 +1197,7 @@ theorem proof_of_solver_entail_wit_14_6 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154
   have hshift60 : Z.shiftl 1 60=1152921504606846976 := by rfl
-  change ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))))
+  change ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (Z.shiftl 1 j))))
   ** (naive_C_Rules.Int64Array.full s (n * p) (List.flatten (skill)))
   ** (naive_C_Rules.Int64Array.full dp 128 dp_values_3)
   ** ((( &( "v" ) )) # Int64 |-> (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int)))))
@@ -1221,8 +1221,8 @@ theorem proof_of_solver_entail_wit_14_6 : SimpleC.EE.LLM_bench.Codeforces.exampl
   ** (naive_C_Rules.IntArray.full order n order_sorted_3)
   ** (naive_C_Rules.Int64Array.full ndp 128 ndp_values_3)
 |--
-  “ ((0 : Int) <= (Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ” &&
-  “ ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) < full_3) ” &&
+  “ ((0 : Int) <= (Z.lor m_2 (Z.shiftl 1 j))) ” &&
+  “ ((Z.lor m_2 (Z.shiftl 1 j)) < full_3) ” &&
   “ (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int))) <= 9223372036854775807) ” &&
   “ (((Znth m_2 dp_values_3 (0 : Int)) + (Znth ((person_2 * p) + j) (List.flatten (skill)) (0 : Int))) >= (-9223372036854775808)) ” &&
   “ (j <= INT_MAX) ” &&
@@ -1243,7 +1243,7 @@ theorem proof_of_solver_entail_wit_14_6 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ (m_2 >= INT_MIN) ” &&
   “ (i_2 >= INT_MIN) ” &&
   “ (full_3 >= INT_MIN) ” &&
-  “ ((Z.land m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) = (0 : Int)) ” &&
+  “ ((Z.land m_2 (Z.shiftl 1 j)) = (0 : Int)) ” &&
   “ (j < p) ” &&
   “ (2 <= n) ” &&
   “ (n <= 100000) ” &&
@@ -1383,7 +1383,7 @@ theorem proof_of_solver_entail_wit_14_6 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((Znth q order_values (0 : Int)) = q)) ” &&
   “ forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < (n * p))) -> ((1 <= (Znth idx (List.flatten (skill)) (0 : Int))) ∧ ((Znth idx (List.flatten (skill)) (0 : Int)) <= 1000000000))) ” &&
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < full_2)) -> (((((-1152921504606846976) <= (Znth q dp_values (0 : Int))) ∧ ((Znth q dp_values (0 : Int)) <= 100000000000000)) ∧ ((-1152921504606846976) <= (Znth q ndp_values (0 : Int)))) ∧ ((Znth q ndp_values (0 : Int)) <= 100000000000000))) ”
-  &&  ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32)))))
+  &&  ((( &( "nm" ) )) # Int |-> ((Z.lor m_2 (Z.shiftl 1 j))))
   ** ((( &( "full" ) )) # Int |-> (full_3))
   ** (naive_C_Rules.Int64Array.full s (n * p) (List.flatten (skill)))
   ** (naive_C_Rules.Int64Array.full dp 128 dp_values_3)
@@ -1408,7 +1408,7 @@ theorem proof_of_solver_entail_wit_14_6 : SimpleC.EE.LLM_bench.Codeforces.exampl
   ** (naive_C_Rules.Int64Array.full ndp 128 ndp_values_3)
   have hb:=power_bounds (p:=j) (by omega)
   have hs:Z.shiftl 1 j=Z.pow 2 j:=shift_one_pow j (by omega)
-  have he:signed_last_nbits (Z.shiftl 1 j) 32=Z.pow 2 j:=by rw [hs,signed_small _ ⟨by omega,hb.2⟩]
+  have he:Z.shiftl 1 j=Z.pow 2 j:=by exact hs
   have hf:full_3=Z.pow 2 p:=by rw [←shift_one_pow p (by omega)]; assumption
   have hm:=mask_set_bounds (mask:=m_2) (p:=p) (role:=j) (by omega) (by omega)
   have hland:=Z_land_range_lo_r m_2 (Z.pow 2 j) (by omega)

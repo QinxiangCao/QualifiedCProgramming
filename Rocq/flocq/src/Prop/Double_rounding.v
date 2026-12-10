@@ -21,7 +21,7 @@ COPYING file for more details.
 
 (** * Conditions for innocuous double rounding. *)
 
-From Coq Require Import ZArith Reals Psatz.
+From Stdlib Require Import ZArith Reals Psatz.
 
 Require Import Core FTZ.
 

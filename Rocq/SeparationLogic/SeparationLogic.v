@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import String.
+From Stdlib Require Import ZArith String.
 
 From compcert.lib Require Export Integers.
 
@@ -98,28 +97,30 @@ End naive_C_Rules64.
 
 Module Snaive_C_Rules32 <: SeparationLogicSig.
   Include FunAssertion.SL.
-  Include DerivedPredSig Arch32 BigEndian.
-  Include StoreLibSig Arch32 BigEndian.
-  Include ArrayLibSig Arch32 BigEndian.
-  Include Array2LibSig Arch32 BigEndian.
-  Include Array3LibSig Arch32 BigEndian.
-  Include PtrArray2LibSig Arch32 BigEndian.
-  Include MapLibSig Arch32 BigEndian.
-  Include StringLibSig Arch32 BigEndian.
+  Include DerivedPredSig Arch32 LittleEndian.
+  Include StoreLibSig Arch32 LittleEndian.
+  Include ArrayLibSig Arch32 LittleEndian.
+  Include Array2LibSig Arch32 LittleEndian.
+  Include Array3LibSig Arch32 LittleEndian.
+  Include PtrArray2LibSig Arch32 LittleEndian.
+  Include MapLibSig Arch32 LittleEndian.
+  Include StringLibSig Arch32 LittleEndian.
 
   Export SimpleCtypeNotations.
 End Snaive_C_Rules32.
 
+Module Snaive_C_Rules := Snaive_C_Rules32.
+
 Module Snaive_C_Rules64 <: SeparationLogicSig.
   Include FunAssertion.SL.
-  Include DerivedPredSig Arch64 BigEndian.
-  Include StoreLibSig Arch64 BigEndian.
-  Include ArrayLibSig Arch64 BigEndian.
-  Include Array2LibSig Arch64 BigEndian.
-  Include Array3LibSig Arch64 BigEndian.
-  Include PtrArray2LibSig Arch64 BigEndian.
-  Include MapLibSig Arch64 BigEndian.
-  Include StringLibSig Arch64 BigEndian.
+  Include DerivedPredSig Arch64 LittleEndian.
+  Include StoreLibSig Arch64 LittleEndian.
+  Include ArrayLibSig Arch64 LittleEndian.
+  Include Array2LibSig Arch64 LittleEndian.
+  Include Array3LibSig Arch64 LittleEndian.
+  Include PtrArray2LibSig Arch64 LittleEndian.
+  Include MapLibSig Arch64 LittleEndian.
+  Include StringLibSig Arch64 LittleEndian.
 
   Export SimpleCtypeNotations.
 End Snaive_C_Rules64.

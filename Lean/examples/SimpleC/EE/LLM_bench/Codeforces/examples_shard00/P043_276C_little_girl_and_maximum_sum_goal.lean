@@ -177,6 +177,25 @@ forall (PreH1 : ((0 : Int) <= ((Znth i lefts (0 : Int)) - 1))) (PreH2 : (((Znth 
   “ ((-9223372036854775808) <= ((Znth ((Znth i lefts (0 : Int)) - 1) diff_data (0 : Int)) + 1)) ”
 
 noncomputable def solver_safety_wit_6 : Prop :=
+  forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((0 : Int) <= ((Znth i lefts (0 : Int)) - 1))) (PreH2 : (((Znth i lefts (0 : Int)) - 1) < n)) (PreH3 : ((0 : Int) <= (Znth i rights (0 : Int)))) (PreH4 : ((Znth i rights (0 : Int)) <= n)) (PreH5 : (q <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (q >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (i < q)) (PreH10 : (diff ≠ (0 : Int))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH13 : (((@Zlength Int) (lefts)) = q)) (PreH14 : (((@Zlength Int) (rights)) = q)) (PreH15 : (1 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (1 <= q)) (PreH18 : (q <= 200000)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((@Prod.fst Int Int) ((Znth k queries __default))) = ((Znth k lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) = ((Znth k rights (0 : Int)) - 1))))) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i <= q)) (PreH24 : (DifferencePrefix queries n i diff_data)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-i) <= (Znth k diff_data (0 : Int))) ∧ ((Znth k diff_data (0 : Int)) <= i)))) ,
+  (int64Array.full diff (n + 1) diff_data)
+  ** (intArray.full left q lefts)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "diff" ) )) # Ptr |-> (diff))
+  ** (int64Array.full a n values)
+  ** (intArray.full right q rights)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_7 : Prop :=
   (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -216,7 +235,7 @@ forall (PreH1 : ((0 : Int) <= ((Znth i lefts (0 : Int)) - 1))) (PreH2 : (((Znth 
   “ ((-9223372036854775808) <= ((Znth (Znth i rights (0 : Int)) ((@replace_Znth Int) (((Znth i lefts (0 : Int)) - 1)) (((Znth ((Znth i lefts (0 : Int)) - 1) diff_data (0 : Int)) + 1)) (diff_data)) (0 : Int)) - 1)) ”
 )
 
-noncomputable def solver_safety_wit_6_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_7_split_goal_1 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((0 : Int) <= ((Znth i lefts (0 : Int)) - 1))) (PreH2 : (((Znth i lefts (0 : Int)) - 1) < n)) (PreH3 : ((0 : Int) <= (Znth i rights (0 : Int)))) (PreH4 : ((Znth i rights (0 : Int)) <= n)) (PreH5 : (q <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (q >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (i < q)) (PreH10 : (diff ≠ (0 : Int))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH13 : (((@Zlength Int) (lefts)) = q)) (PreH14 : (((@Zlength Int) (rights)) = q)) (PreH15 : (1 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (1 <= q)) (PreH18 : (q <= 200000)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((@Prod.fst Int Int) ((Znth k queries __default))) = ((Znth k lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) = ((Znth k rights (0 : Int)) - 1))))) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i <= q)) (PreH24 : (DifferencePrefix queries n i diff_data)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-i) <= (Znth k diff_data (0 : Int))) ∧ ((Znth k diff_data (0 : Int)) <= i)))) ,
@@ -234,7 +253,7 @@ forall (PreH1 : ((0 : Int) <= ((Znth i lefts (0 : Int)) - 1))) (PreH2 : (((Znth 
 |--
   “ (((Znth (Znth i rights (0 : Int)) ((@replace_Znth Int) (((Znth i lefts (0 : Int)) - 1)) (((Znth ((Znth i lefts (0 : Int)) - 1) diff_data (0 : Int)) + 1)) (diff_data)) (0 : Int)) - 1) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_6_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_7_split_goal_2 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((0 : Int) <= ((Znth i lefts (0 : Int)) - 1))) (PreH2 : (((Znth i lefts (0 : Int)) - 1) < n)) (PreH3 : ((0 : Int) <= (Znth i rights (0 : Int)))) (PreH4 : ((Znth i rights (0 : Int)) <= n)) (PreH5 : (q <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (q >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (i < q)) (PreH10 : (diff ≠ (0 : Int))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH13 : (((@Zlength Int) (lefts)) = q)) (PreH14 : (((@Zlength Int) (rights)) = q)) (PreH15 : (1 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (1 <= q)) (PreH18 : (q <= 200000)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((@Prod.fst Int Int) ((Znth k queries __default))) = ((Znth k lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) = ((Znth k rights (0 : Int)) - 1))))) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i <= q)) (PreH24 : (DifferencePrefix queries n i diff_data)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-i) <= (Znth k diff_data (0 : Int))) ∧ ((Znth k diff_data (0 : Int)) <= i)))) ,
@@ -252,7 +271,26 @@ forall (PreH1 : ((0 : Int) <= ((Znth i lefts (0 : Int)) - 1))) (PreH2 : (((Znth 
 |--
   “ ((-9223372036854775808) <= ((Znth (Znth i rights (0 : Int)) ((@replace_Znth Int) (((Znth i lefts (0 : Int)) - 1)) (((Znth ((Znth i lefts (0 : Int)) - 1) diff_data (0 : Int)) + 1)) (diff_data)) (0 : Int)) - 1)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
+  forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((0 : Int) <= ((Znth i lefts (0 : Int)) - 1))) (PreH2 : (((Znth i lefts (0 : Int)) - 1) < n)) (PreH3 : ((0 : Int) <= (Znth i rights (0 : Int)))) (PreH4 : ((Znth i rights (0 : Int)) <= n)) (PreH5 : (q <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (q >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (i < q)) (PreH10 : (diff ≠ (0 : Int))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH13 : (((@Zlength Int) (lefts)) = q)) (PreH14 : (((@Zlength Int) (rights)) = q)) (PreH15 : (1 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (1 <= q)) (PreH18 : (q <= 200000)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((@Prod.fst Int Int) ((Znth k queries __default))) = ((Znth k lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) = ((Znth k rights (0 : Int)) - 1))))) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i <= q)) (PreH24 : (DifferencePrefix queries n i diff_data)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-i) <= (Znth k diff_data (0 : Int))) ∧ ((Znth k diff_data (0 : Int)) <= i)))) ,
+  (int64Array.full diff (n + 1) ((@replace_Znth Int) (((Znth i lefts (0 : Int)) - 1)) (((Znth ((Znth i lefts (0 : Int)) - 1) diff_data (0 : Int)) + 1)) (diff_data)))
+  ** (intArray.full right q rights)
+  ** (intArray.full left q lefts)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "diff" ) )) # Ptr |-> (diff))
+  ** (int64Array.full a n values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((0 : Int) <= ((Znth i lefts (0 : Int)) - 1))) (PreH2 : (((Znth i lefts (0 : Int)) - 1) < n)) (PreH3 : ((0 : Int) <= (Znth i rights (0 : Int)))) (PreH4 : ((Znth i rights (0 : Int)) <= n)) (PreH5 : (q <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (q >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (i < q)) (PreH10 : (diff ≠ (0 : Int))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH13 : (((@Zlength Int) (lefts)) = q)) (PreH14 : (((@Zlength Int) (rights)) = q)) (PreH15 : (1 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (1 <= q)) (PreH18 : (q <= 200000)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((@Prod.fst Int Int) ((Znth k queries __default))) = ((Znth k lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) = ((Znth k rights (0 : Int)) - 1))))) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i <= q)) (PreH24 : (DifferencePrefix queries n i diff_data)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-i) <= (Znth k diff_data (0 : Int))) ∧ ((Znth k diff_data (0 : Int)) <= i)))) ,
@@ -271,7 +309,26 @@ forall (PreH1 : ((0 : Int) <= ((Znth i lefts (0 : Int)) - 1))) (PreH2 : (((Znth 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
+  forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((0 : Int) <= ((Znth i lefts (0 : Int)) - 1))) (PreH2 : (((Znth i lefts (0 : Int)) - 1) < n)) (PreH3 : ((0 : Int) <= (Znth i rights (0 : Int)))) (PreH4 : ((Znth i rights (0 : Int)) <= n)) (PreH5 : (q <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (q >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (i < q)) (PreH10 : (diff ≠ (0 : Int))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH13 : (((@Zlength Int) (lefts)) = q)) (PreH14 : (((@Zlength Int) (rights)) = q)) (PreH15 : (1 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (1 <= q)) (PreH18 : (q <= 200000)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((@Prod.fst Int Int) ((Znth k queries __default))) = ((Znth k lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) = ((Znth k rights (0 : Int)) - 1))))) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i <= q)) (PreH24 : (DifferencePrefix queries n i diff_data)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-i) <= (Znth k diff_data (0 : Int))) ∧ ((Znth k diff_data (0 : Int)) <= i)))) ,
+  (int64Array.full diff (n + 1) ((@replace_Znth Int) ((Znth i rights (0 : Int))) (((Znth (Znth i rights (0 : Int)) ((@replace_Znth Int) (((Znth i lefts (0 : Int)) - 1)) (((Znth ((Znth i lefts (0 : Int)) - 1) diff_data (0 : Int)) + 1)) (diff_data)) (0 : Int)) - 1)) (((@replace_Znth Int) (((Znth i lefts (0 : Int)) - 1)) (((Znth ((Znth i lefts (0 : Int)) - 1) diff_data (0 : Int)) + 1)) (diff_data)))))
+  ** (intArray.full right q rights)
+  ** (intArray.full left q lefts)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "diff" ) )) # Ptr |-> (diff))
+  ** (int64Array.full a n values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= q)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((@Prod.fst Int Int) ((Znth k queries __default))) = ((Znth k lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) = ((Znth k rights (0 : Int)) - 1))))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= q)) (PreH16 : (DifferencePrefix queries n i diff_data)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-i) <= (Znth k diff_data (0 : Int))) ∧ ((Znth k diff_data (0 : Int)) <= i)))) ,
@@ -290,7 +347,7 @@ forall (PreH1 : (i >= q)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlengt
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((@Prod.fst Int Int) ((Znth k queries __default))) = ((Znth k lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) = ((Znth k rights (0 : Int)) - 1))))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (CoveragePrefixState queries n i diff_data)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-q) <= (Znth k diff_data (0 : Int))) ∧ ((Znth k diff_data (0 : Int)) <= q)))) ,
@@ -309,7 +366,26 @@ forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
+  forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((@Prod.fst Int Int) ((Znth k queries __default))) = ((Znth k lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) = ((Znth k rights (0 : Int)) - 1))))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (CoveragePrefixState queries n i diff_data)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-q) <= (Znth k diff_data (0 : Int))) ∧ ((Znth k diff_data (0 : Int)) <= q)))) ,
+  (int64Array.full diff (n + 1) ((@replace_Znth Int) (i) (((Znth i diff_data (0 : Int)) + (Znth (i - 1) diff_data (0 : Int)))) (diff_data)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "diff" ) )) # Ptr |-> (diff))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full a n values)
+  ** (intArray.full left q lefts)
+  ** (intArray.full right q rights)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((@Prod.fst Int Int) ((Znth k queries __default))) = ((Znth k lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) = ((Znth k rights (0 : Int)) - 1))))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (CoveragePrefixState queries n i diff_data)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-q) <= (Znth k diff_data (0 : Int))) ∧ ((Znth k diff_data (0 : Int)) <= q)))) ,
@@ -328,7 +404,7 @@ forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength
   “ (((Znth i diff_data (0 : Int)) + (Znth (i - 1) diff_data (0 : Int))) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= ((Znth i diff_data (0 : Int)) + (Znth (i - 1) diff_data (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((@Prod.fst Int Int) ((Znth k queries __default))) = ((Znth k lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) = ((Znth k rights (0 : Int)) - 1))))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (CoveragePrefixState queries n i diff_data)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-q) <= (Znth k diff_data (0 : Int))) ∧ ((Znth k diff_data (0 : Int)) <= q)))) ,
@@ -347,7 +423,7 @@ forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((@Prod.fst Int Int) ((Znth k queries __default))) = ((Znth k lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) = ((Znth k rights (0 : Int)) - 1))))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (CoveragePrefixState queries n i diff_data)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-q) <= (Znth k diff_data (0 : Int))) ∧ ((Znth k diff_data (0 : Int)) <= q)))) ,
@@ -366,7 +442,7 @@ forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (diff ≠ (0 : Int))) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH4 : (((@Zlength Int) (lefts)) = q)) (PreH5 : (((@Zlength Int) (rights)) = q)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (1 <= q)) (PreH9 : (q <= 200000)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH12 : (((@Zlength Int) (values_sorted)) = n)) (PreH13 : (((@Zlength Int) (frequencies)) = n)) (PreH14 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH15 : (((@Zlength Int) (tail)) = 1)) (PreH16 : (Permutation values values_sorted)) (PreH17 : (increasing values_sorted)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH19 : (CoverageProfile queries n frequencies)) (PreH20 : (Permutation frequencies frequencies_sorted)) (PreH21 : (increasing frequencies_sorted)) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) ,
@@ -385,7 +461,7 @@ forall (PreH1 : (diff ≠ (0 : Int))) (PreH2 : (n = ((@Zlength Int) (values)))) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (diff ≠ (0 : Int))) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH4 : (((@Zlength Int) (lefts)) = q)) (PreH5 : (((@Zlength Int) (rights)) = q)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (1 <= q)) (PreH9 : (q <= 200000)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH12 : (((@Zlength Int) (values_sorted)) = n)) (PreH13 : (((@Zlength Int) (frequencies)) = n)) (PreH14 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH15 : (((@Zlength Int) (tail)) = 1)) (PreH16 : (Permutation values values_sorted)) (PreH17 : (increasing values_sorted)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH19 : (CoverageProfile queries n frequencies)) (PreH20 : (Permutation frequencies frequencies_sorted)) (PreH21 : (increasing frequencies_sorted)) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) ,
@@ -405,7 +481,7 @@ forall (PreH1 : (diff ≠ (0 : Int))) (PreH2 : (n = ((@Zlength Int) (values)))) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (values_sorted)) = n)) (PreH16 : (((@Zlength Int) (frequencies)) = n)) (PreH17 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH18 : (((@Zlength Int) (tail)) = 1)) (PreH19 : (Permutation values values_sorted)) (PreH20 : (increasing values_sorted)) (PreH21 : (CoverageProfile queries n frequencies)) (PreH22 : (Permutation frequencies frequencies_sorted)) (PreH23 : (increasing frequencies_sorted)) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) (PreH26 : ((0 : Int) <= answer)) (PreH27 : (answer <= ((i * 200000) * q))) (PreH28 : (DotProductPrefix values_sorted frequencies_sorted i answer)) ,
@@ -425,7 +501,27 @@ forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
+  forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (values_sorted)) = n)) (PreH16 : (((@Zlength Int) (frequencies)) = n)) (PreH17 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH18 : (((@Zlength Int) (tail)) = 1)) (PreH19 : (Permutation values values_sorted)) (PreH20 : (increasing values_sorted)) (PreH21 : (CoverageProfile queries n frequencies)) (PreH22 : (Permutation frequencies frequencies_sorted)) (PreH23 : (increasing frequencies_sorted)) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) (PreH26 : ((0 : Int) <= answer)) (PreH27 : (answer <= ((i * 200000) * q))) (PreH28 : (DotProductPrefix values_sorted frequencies_sorted i answer)) ,
+  (int64Array.full diff (n + 1) (frequencies_sorted ++ tail))
+  ** (int64Array.full a n values_sorted)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "diff" ) )) # Ptr |-> (diff))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "answer" ) )) # Int64 |-> ((answer + ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int))))))
+  ** (intArray.full left q lefts)
+  ** (intArray.full right q rights)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_21 : Prop :=
   (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
 forall (__default : (Int × Int)),
@@ -467,7 +563,7 @@ forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength
   “ ((-9223372036854775808) <= (answer + ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int))))) ”
 )
 
-noncomputable def solver_safety_wit_16_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_21_split_goal_1 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (values_sorted)) = n)) (PreH16 : (((@Zlength Int) (frequencies)) = n)) (PreH17 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH18 : (((@Zlength Int) (tail)) = 1)) (PreH19 : (Permutation values values_sorted)) (PreH20 : (increasing values_sorted)) (PreH21 : (CoverageProfile queries n frequencies)) (PreH22 : (Permutation frequencies frequencies_sorted)) (PreH23 : (increasing frequencies_sorted)) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) (PreH26 : ((0 : Int) <= answer)) (PreH27 : (answer <= ((i * 200000) * q))) (PreH28 : (DotProductPrefix values_sorted frequencies_sorted i answer)) ,
@@ -486,7 +582,7 @@ forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength
 |--
   “ ((answer + ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int)))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_16_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_21_split_goal_2 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (values_sorted)) = n)) (PreH16 : (((@Zlength Int) (frequencies)) = n)) (PreH17 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH18 : (((@Zlength Int) (tail)) = 1)) (PreH19 : (Permutation values values_sorted)) (PreH20 : (increasing values_sorted)) (PreH21 : (CoverageProfile queries n frequencies)) (PreH22 : (Permutation frequencies frequencies_sorted)) (PreH23 : (increasing frequencies_sorted)) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) (PreH26 : ((0 : Int) <= answer)) (PreH27 : (answer <= ((i * 200000) * q))) (PreH28 : (DotProductPrefix values_sorted frequencies_sorted i answer)) ,
@@ -505,7 +601,7 @@ forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength
 |--
   “ ((-9223372036854775808) <= (answer + ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int))))) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
 forall (__default : (Int × Int)),
@@ -547,7 +643,7 @@ forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength
   “ ((-9223372036854775808) <= ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_17_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_22_split_goal_1 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (values_sorted)) = n)) (PreH16 : (((@Zlength Int) (frequencies)) = n)) (PreH17 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH18 : (((@Zlength Int) (tail)) = 1)) (PreH19 : (Permutation values values_sorted)) (PreH20 : (increasing values_sorted)) (PreH21 : (CoverageProfile queries n frequencies)) (PreH22 : (Permutation frequencies frequencies_sorted)) (PreH23 : (increasing frequencies_sorted)) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) (PreH26 : ((0 : Int) <= answer)) (PreH27 : (answer <= ((i * 200000) * q))) (PreH28 : (DotProductPrefix values_sorted frequencies_sorted i answer)) ,
@@ -566,7 +662,7 @@ forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength
 |--
   “ (((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_17_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_22_split_goal_2 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (values_sorted)) = n)) (PreH16 : (((@Zlength Int) (frequencies)) = n)) (PreH17 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH18 : (((@Zlength Int) (tail)) = 1)) (PreH19 : (Permutation values values_sorted)) (PreH20 : (increasing values_sorted)) (PreH21 : (CoverageProfile queries n frequencies)) (PreH22 : (Permutation frequencies frequencies_sorted)) (PreH23 : (increasing frequencies_sorted)) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) (PreH26 : ((0 : Int) <= answer)) (PreH27 : (answer <= ((i * 200000) * q))) (PreH28 : (DotProductPrefix values_sorted frequencies_sorted i answer)) ,
@@ -624,9 +720,7 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= ((@Zlength Int) (values))
   TT && emp 
 |--
   “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-(0 : Int)) <= (Znth k ((@repeat_Z Int) ((0 : Int)) ((n + 1))) (0 : Int))) ∧ ((Znth k ((@repeat_Z Int) ((0 : Int)) ((n + 1))) (0 : Int)) <= (0 : Int)))) ” &&
-  “ (DifferencePrefix queries n (0 : Int) ((@repeat_Z Int) ((0 : Int)) ((n + 1)))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000))) ”
+  “ (DifferencePrefix queries n (0 : Int) ((@repeat_Z Int) ((0 : Int)) ((n + 1)))) ”
   &&  emp
 )
 
@@ -641,18 +735,6 @@ noncomputable def solver_entail_wit_1_split_goal_2 : Prop :=
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength (Int × Int)) (queries)) <= 200000)) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 200000)))) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (queries)))) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth i queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth i queries __default))) <= ((@Prod.snd Int Int) ((Znth i queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth i queries __default))) < ((@Zlength Int) (values)))))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH10 : (((@Zlength Int) (lefts)) = q)) (PreH11 : (((@Zlength Int) (rights)) = q)) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < q)) -> ((((@Prod.fst Int Int) ((Znth i queries __default))) = ((Znth i lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth i queries __default))) = ((Znth i rights (0 : Int)) - 1))))) ,
   (DifferencePrefix queries n (0 : Int) ((@repeat_Z Int) ((0 : Int)) ((n + 1))))
-
-noncomputable def solver_entail_wit_1_split_goal_3 : Prop :=
-  forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (n : Int) (q : Int) (retval : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength (Int × Int)) (queries)) <= 200000)) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 200000)))) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (queries)))) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth i queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth i queries __default))) <= ((@Prod.snd Int Int) ((Znth i queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth i queries __default))) < ((@Zlength Int) (values)))))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH10 : (((@Zlength Int) (lefts)) = q)) (PreH11 : (((@Zlength Int) (rights)) = q)) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < q)) -> ((((@Prod.fst Int Int) ((Znth i queries __default))) = ((Znth i lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth i queries __default))) = ((Znth i rights (0 : Int)) - 1))))) ,
-  forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))
-
-noncomputable def solver_entail_wit_1_split_goal_4 : Prop :=
-  forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (n : Int) (q : Int) (retval : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength (Int × Int)) (queries)) <= 200000)) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 200000)))) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (queries)))) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth i queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth i queries __default))) <= ((@Prod.snd Int Int) ((Znth i queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth i queries __default))) < ((@Zlength Int) (values)))))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH10 : (((@Zlength Int) (lefts)) = q)) (PreH11 : (((@Zlength Int) (rights)) = q)) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < q)) -> ((((@Prod.fst Int Int) ((Znth i queries __default))) = ((Znth i lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth i queries __default))) = ((Znth i rights (0 : Int)) - 1))))) ,
-  forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))
 
 noncomputable def solver_entail_wit_2 : Prop :=
   (
@@ -1143,7 +1225,6 @@ forall (PreH1 : (diff ≠ (0 : Int))) (PreH2 : (n = ((@Zlength Int) (values)))) 
   TT && emp 
 |--
   “ (DotProductPrefix values_sorted frequencies_sorted (0 : Int) (0 : Int)) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= ((@Zlength (Int × Int)) (queries))))) ” &&
   “ (Permutation values frequencies_sorted) ” &&
   “ (CoverageProfile queries n values) ”
   &&  emp
@@ -1159,15 +1240,9 @@ noncomputable def solver_entail_wit_9_split_goal_2 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (n : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (diff ≠ (0 : Int))) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH4 : (((@Zlength Int) (lefts)) = q)) (PreH5 : (((@Zlength Int) (rights)) = q)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (1 <= q)) (PreH9 : (q <= 200000)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH12 : (((@Zlength Int) (values_sorted)) = n)) (PreH13 : (((@Zlength Int) (frequencies)) = n)) (PreH14 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH15 : (((@Zlength Int) (tail)) = 1)) (PreH16 : (Permutation values values_sorted)) (PreH17 : (increasing values_sorted)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH19 : (CoverageProfile queries n frequencies)) (PreH20 : (Permutation frequencies frequencies_sorted)) (PreH21 : (increasing frequencies_sorted)) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) ,
-  forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= ((@Zlength (Int × Int)) (queries)))))
-
-noncomputable def solver_entail_wit_9_split_goal_3 : Prop :=
-  forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (n : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (diff ≠ (0 : Int))) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH4 : (((@Zlength Int) (lefts)) = q)) (PreH5 : (((@Zlength Int) (rights)) = q)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (1 <= q)) (PreH9 : (q <= 200000)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH12 : (((@Zlength Int) (values_sorted)) = n)) (PreH13 : (((@Zlength Int) (frequencies)) = n)) (PreH14 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH15 : (((@Zlength Int) (tail)) = 1)) (PreH16 : (Permutation values values_sorted)) (PreH17 : (increasing values_sorted)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH19 : (CoverageProfile queries n frequencies)) (PreH20 : (Permutation frequencies frequencies_sorted)) (PreH21 : (increasing frequencies_sorted)) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) ,
   (Permutation values frequencies_sorted)
 
-noncomputable def solver_entail_wit_9_split_goal_4 : Prop :=
+noncomputable def solver_entail_wit_9_split_goal_3 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (n : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (diff ≠ (0 : Int))) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH4 : (((@Zlength Int) (lefts)) = q)) (PreH5 : (((@Zlength Int) (rights)) = q)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (1 <= q)) (PreH9 : (q <= 200000)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH12 : (((@Zlength Int) (values_sorted)) = n)) (PreH13 : (((@Zlength Int) (frequencies)) = n)) (PreH14 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH15 : (((@Zlength Int) (tail)) = 1)) (PreH16 : (Permutation values values_sorted)) (PreH17 : (increasing values_sorted)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH19 : (CoverageProfile queries n frequencies)) (PreH20 : (Permutation frequencies frequencies_sorted)) (PreH21 : (increasing frequencies_sorted)) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) ,
@@ -1225,7 +1300,6 @@ forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength
   “ (DotProductPrefix values_sorted frequencies_sorted (i + 1) (answer + ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int))))) ” &&
   “ ((answer + ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int)))) <= (((i + 1) * 200000) * q)) ” &&
   “ ((0 : Int) <= (answer + ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int))))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= ((@Zlength (Int × Int)) (queries))))) ” &&
   “ (Permutation values frequencies_sorted) ” &&
   “ (CoverageProfile queries n values) ”
   &&  emp
@@ -1253,15 +1327,9 @@ noncomputable def solver_entail_wit_10_split_goal_4 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (n : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (values_sorted)) = n)) (PreH16 : (((@Zlength Int) (frequencies)) = n)) (PreH17 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH18 : (((@Zlength Int) (tail)) = 1)) (PreH19 : (Permutation values values_sorted)) (PreH20 : (increasing values_sorted)) (PreH21 : (CoverageProfile queries n frequencies)) (PreH22 : (Permutation frequencies frequencies_sorted)) (PreH23 : (increasing frequencies_sorted)) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) (PreH26 : ((0 : Int) <= answer)) (PreH27 : (answer <= ((i * 200000) * q))) (PreH28 : (DotProductPrefix values_sorted frequencies_sorted i answer)) ,
-  forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= ((@Zlength (Int × Int)) (queries)))))
-
-noncomputable def solver_entail_wit_10_split_goal_5 : Prop :=
-  forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (n : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (values_sorted)) = n)) (PreH16 : (((@Zlength Int) (frequencies)) = n)) (PreH17 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH18 : (((@Zlength Int) (tail)) = 1)) (PreH19 : (Permutation values values_sorted)) (PreH20 : (increasing values_sorted)) (PreH21 : (CoverageProfile queries n frequencies)) (PreH22 : (Permutation frequencies frequencies_sorted)) (PreH23 : (increasing frequencies_sorted)) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) (PreH26 : ((0 : Int) <= answer)) (PreH27 : (answer <= ((i * 200000) * q))) (PreH28 : (DotProductPrefix values_sorted frequencies_sorted i answer)) ,
   (Permutation values frequencies_sorted)
 
-noncomputable def solver_entail_wit_10_split_goal_6 : Prop :=
+noncomputable def solver_entail_wit_10_split_goal_5 : Prop :=
   forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (n : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (values_sorted)) = n)) (PreH16 : (((@Zlength Int) (frequencies)) = n)) (PreH17 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH18 : (((@Zlength Int) (tail)) = 1)) (PreH19 : (Permutation values values_sorted)) (PreH20 : (increasing values_sorted)) (PreH21 : (CoverageProfile queries n frequencies)) (PreH22 : (Permutation frequencies frequencies_sorted)) (PreH23 : (increasing frequencies_sorted)) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) (PreH26 : ((0 : Int) <= answer)) (PreH27 : (answer <= ((i * 200000) * q))) (PreH28 : (DotProductPrefix values_sorted frequencies_sorted i answer)) ,
@@ -1866,7 +1934,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_3 : solver_safety_wit_3
   proof_of_solver_safety_wit_4 : solver_safety_wit_4
   proof_of_solver_safety_wit_5 : solver_safety_wit_5
-  proof_of_solver_safety_wit_7 : solver_safety_wit_7
+  proof_of_solver_safety_wit_6 : solver_safety_wit_6
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
@@ -1875,6 +1943,11 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_13 : solver_safety_wit_13
   proof_of_solver_safety_wit_14 : solver_safety_wit_14
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -1890,9 +1963,9 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_13 : solver_partial_solve_wit_13
   proof_of_solver_partial_solve_wit_14 : solver_partial_solve_wit_14
   proof_of_solver_partial_solve_wit_15 : solver_partial_solve_wit_15
-  proof_of_solver_safety_wit_6 : solver_safety_wit_6
-  proof_of_solver_safety_wit_16 : solver_safety_wit_16
-  proof_of_solver_safety_wit_17 : solver_safety_wit_17
+  proof_of_solver_safety_wit_7 : solver_safety_wit_7
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

@@ -1,10 +1,10 @@
 (* This file is copied from RamifyCoq project. *)
 
-Require Coq.Setoids.Setoid.
-Require Import Coq.Classes.Morphisms.
-Require Export Coq.Classes.Equivalence.
-Require Export Coq.Sets.Ensembles.
-Require Import Coq.Sets.Constructive_sets.
+From Corelib Require Setoid.
+From Corelib Require Import Morphisms.
+From Corelib Require Export Equivalence.
+From Stdlib Require Export Ensembles.
+From Stdlib Require Import Constructive_sets.
 Require Import Logic.lib.Coqlib.
 
 Lemma Full_set_spec: forall A (v: A), Full_set A v <-> True.

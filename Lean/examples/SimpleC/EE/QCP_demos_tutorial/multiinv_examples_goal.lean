@@ -127,6 +127,15 @@ forall (PreH1 : (x_2 < 50)) (PreH2 : (x_2 >= INT_MIN)) (PreH3 : (y <= INT_MAX)) 
 
 noncomputable def example_safety_wit_6_neq : Prop :=
   forall (x : Int) (x_2 : Int) (y : Int) ,
+forall (PreH1 : (x_2 < 50)) (PreH2 : (x_2 >= INT_MIN)) (PreH3 : (y <= INT_MAX)) (PreH4 : (y >= INT_MIN)) (PreH5 : (x_2 < 100)) (PreH6 : (x_2 <= 50)) (PreH7 : (y = 50)) (PreH8 : (x < 50)) ,
+  ((( &( "x" ) )) # Int |-> (x_2))
+  ** ((( &( "y" ) )) # Int |-> (y))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def example_safety_wit_7_neq : Prop :=
+  forall (x : Int) (x_2 : Int) (y : Int) ,
 forall (PreH1 : (x_2 >= 50)) (PreH2 : (x_2 >= INT_MIN)) (PreH3 : (y <= INT_MAX)) (PreH4 : (y >= INT_MIN)) (PreH5 : (x_2 < 100)) (PreH6 : (x_2 <= 50)) (PreH7 : (y = 50)) (PreH8 : (x < 50)) ,
   ((( &( "x" ) )) # Int |-> (x_2))
   ** ((( &( "y" ) )) # Int |-> (y))
@@ -134,7 +143,16 @@ forall (PreH1 : (x_2 >= 50)) (PreH2 : (x_2 >= INT_MIN)) (PreH3 : (y <= INT_MAX))
   “ ((x_2 + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (x_2 + 1)) ”
 
-noncomputable def example_safety_wit_7_neq : Prop :=
+noncomputable def example_safety_wit_8_neq : Prop :=
+  forall (x : Int) (x_2 : Int) (y : Int) ,
+forall (PreH1 : (x_2 >= 50)) (PreH2 : (x_2 >= INT_MIN)) (PreH3 : (y <= INT_MAX)) (PreH4 : (y >= INT_MIN)) (PreH5 : (x_2 < 100)) (PreH6 : (x_2 <= 50)) (PreH7 : (y = 50)) (PreH8 : (x < 50)) ,
+  ((( &( "x" ) )) # Int |-> (x_2))
+  ** ((( &( "y" ) )) # Int |-> (y))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def example_safety_wit_9_neq : Prop :=
   forall (x : Int) (x_2 : Int) (y : Int) ,
 forall (PreH1 : (x_2 >= 50)) (PreH2 : (x_2 >= INT_MIN)) (PreH3 : (y <= INT_MAX)) (PreH4 : (y >= INT_MIN)) (PreH5 : (x_2 < 100)) (PreH6 : (x_2 <= 50)) (PreH7 : (y = 50)) (PreH8 : (x < 50)) ,
   ((( &( "x" ) )) # Int |-> ((x_2 + 1)))
@@ -143,7 +161,16 @@ forall (PreH1 : (x_2 >= 50)) (PreH2 : (x_2 >= INT_MIN)) (PreH3 : (y <= INT_MAX))
   “ ((y + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (y + 1)) ”
 
-noncomputable def example_safety_wit_8_eq : Prop :=
+noncomputable def example_safety_wit_10_neq : Prop :=
+  forall (x : Int) (x_2 : Int) (y : Int) ,
+forall (PreH1 : (x_2 >= 50)) (PreH2 : (x_2 >= INT_MIN)) (PreH3 : (y <= INT_MAX)) (PreH4 : (y >= INT_MIN)) (PreH5 : (x_2 < 100)) (PreH6 : (x_2 <= 50)) (PreH7 : (y = 50)) (PreH8 : (x < 50)) ,
+  ((( &( "x" ) )) # Int |-> ((x_2 + 1)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def example_safety_wit_11_eq : Prop :=
   forall (x : Int) (x_2 : Int) (y : Int) (x_3 : Int) (y_2 : Int) ,
 forall (PreH1 : (x_3 >= 50)) (PreH2 : (x_3 < 100)) (PreH3 : (x_3 > 50)) (PreH4 : (x_3 = y_2)) (PreH5 : (x_2 >= 50)) (PreH6 : (x_2 >= INT_MIN)) (PreH7 : (y <= INT_MAX)) (PreH8 : (y >= INT_MIN)) (PreH9 : (x_2 < 100)) (PreH10 : (x_2 <= 50)) (PreH11 : (y = 50)) (PreH12 : (x < 50)) ,
   ((( &( "x" ) )) # Int |-> ((x_3 + 1)))
@@ -152,7 +179,16 @@ forall (PreH1 : (x_3 >= 50)) (PreH2 : (x_3 < 100)) (PreH3 : (x_3 > 50)) (PreH4 :
   “ ((y_2 + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (y_2 + 1)) ”
 
-noncomputable def example_safety_wit_9_eq : Prop :=
+noncomputable def example_safety_wit_12_eq : Prop :=
+  forall (x : Int) (x_2 : Int) (y : Int) (x_3 : Int) (y_2 : Int) ,
+forall (PreH1 : (x_3 >= 50)) (PreH2 : (x_3 < 100)) (PreH3 : (x_3 > 50)) (PreH4 : (x_3 = y_2)) (PreH5 : (x_2 >= 50)) (PreH6 : (x_2 >= INT_MIN)) (PreH7 : (y <= INT_MAX)) (PreH8 : (y >= INT_MIN)) (PreH9 : (x_2 < 100)) (PreH10 : (x_2 <= 50)) (PreH11 : (y = 50)) (PreH12 : (x < 50)) ,
+  ((( &( "x" ) )) # Int |-> ((x_3 + 1)))
+  ** ((( &( "y" ) )) # Int |-> (y_2))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def example_safety_wit_13_eq : Prop :=
   forall (x : Int) (x_2 : Int) (y : Int) (x_3 : Int) (y_2 : Int) ,
 forall (PreH1 : (x_3 >= 50)) (PreH2 : (x_3 < 100)) (PreH3 : (x_3 > 50)) (PreH4 : (x_3 = y_2)) (PreH5 : (x_2 >= 50)) (PreH6 : (x_2 >= INT_MIN)) (PreH7 : (y <= INT_MAX)) (PreH8 : (y >= INT_MIN)) (PreH9 : (x_2 < 100)) (PreH10 : (x_2 <= 50)) (PreH11 : (y = 50)) (PreH12 : (x < 50)) ,
   ((( &( "x" ) )) # Int |-> (x_3))
@@ -161,7 +197,16 @@ forall (PreH1 : (x_3 >= 50)) (PreH2 : (x_3 < 100)) (PreH3 : (x_3 > 50)) (PreH4 :
   “ ((x_3 + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (x_3 + 1)) ”
 
-noncomputable def example_safety_wit_10_eq : Prop :=
+noncomputable def example_safety_wit_14_eq : Prop :=
+  forall (x : Int) (x_2 : Int) (y : Int) (x_3 : Int) (y_2 : Int) ,
+forall (PreH1 : (x_3 >= 50)) (PreH2 : (x_3 < 100)) (PreH3 : (x_3 > 50)) (PreH4 : (x_3 = y_2)) (PreH5 : (x_2 >= 50)) (PreH6 : (x_2 >= INT_MIN)) (PreH7 : (y <= INT_MAX)) (PreH8 : (y >= INT_MIN)) (PreH9 : (x_2 < 100)) (PreH10 : (x_2 <= 50)) (PreH11 : (y = 50)) (PreH12 : (x < 50)) ,
+  ((( &( "x" ) )) # Int |-> (x_3))
+  ** ((( &( "y" ) )) # Int |-> (y_2))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def example_safety_wit_15_eq : Prop :=
   forall (x : Int) (x_2 : Int) (y : Int) (x_3 : Int) (y_2 : Int) ,
 forall (PreH1 : (x_3 > 50)) (PreH2 : (x_3 = y_2)) (PreH3 : (x_2 >= 50)) (PreH4 : (x_2 >= INT_MIN)) (PreH5 : (y <= INT_MAX)) (PreH6 : (y >= INT_MIN)) (PreH7 : (x_2 < 100)) (PreH8 : (x_2 <= 50)) (PreH9 : (y = 50)) (PreH10 : (x < 50)) ,
   ((( &( "x" ) )) # Int |-> (x_3))
@@ -170,7 +215,7 @@ forall (PreH1 : (x_3 > 50)) (PreH2 : (x_3 = y_2)) (PreH3 : (x_2 >= 50)) (PreH4 :
   “ (100 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 100) ”
 
-noncomputable def example_safety_wit_11_eq : Prop :=
+noncomputable def example_safety_wit_16_eq : Prop :=
   forall (x : Int) (x_2 : Int) (y : Int) (x_3 : Int) (y_2 : Int) ,
 forall (PreH1 : (x_3 < 100)) (PreH2 : (x_3 > 50)) (PreH3 : (x_3 = y_2)) (PreH4 : (x_2 >= 50)) (PreH5 : (x_2 >= INT_MIN)) (PreH6 : (y <= INT_MAX)) (PreH7 : (y >= INT_MIN)) (PreH8 : (x_2 < 100)) (PreH9 : (x_2 <= 50)) (PreH10 : (y = 50)) (PreH11 : (x < 50)) ,
   ((( &( "x" ) )) # Int |-> (x_3))
@@ -179,7 +224,7 @@ forall (PreH1 : (x_3 < 100)) (PreH2 : (x_3 > 50)) (PreH3 : (x_3 = y_2)) (PreH4 :
   “ (50 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 50) ”
 
-noncomputable def example_safety_wit_12_eq : Prop :=
+noncomputable def example_safety_wit_17_eq : Prop :=
   forall (x : Int) (x_2 : Int) (y : Int) (x_3 : Int) (y_2 : Int) ,
 forall (PreH1 : (x_3 < 50)) (PreH2 : (x_3 < 100)) (PreH3 : (x_3 > 50)) (PreH4 : (x_3 = y_2)) (PreH5 : (x_2 >= 50)) (PreH6 : (x_2 >= INT_MIN)) (PreH7 : (y <= INT_MAX)) (PreH8 : (y >= INT_MIN)) (PreH9 : (x_2 < 100)) (PreH10 : (x_2 <= 50)) (PreH11 : (y = 50)) (PreH12 : (x < 50)) ,
   ((( &( "x" ) )) # Int |-> (x_3))
@@ -187,7 +232,7 @@ forall (PreH1 : (x_3 < 50)) (PreH2 : (x_3 < 100)) (PreH3 : (x_3 > 50)) (PreH4 : 
 |--
   “ False ”
 
-noncomputable def example_safety_wit_13_eq : Prop :=
+noncomputable def example_safety_wit_18_eq : Prop :=
   forall (x : Int) (x_2 : Int) (y : Int) (x_3 : Int) (y_2 : Int) ,
 forall (PreH1 : (x_3 ≠ y_2)) (PreH2 : (x_3 >= 100)) (PreH3 : (x_3 > 50)) (PreH4 : (x_3 = y_2)) (PreH5 : (x_2 >= 50)) (PreH6 : (x_2 >= INT_MIN)) (PreH7 : (y <= INT_MAX)) (PreH8 : (y >= INT_MIN)) (PreH9 : (x_2 < 100)) (PreH10 : (x_2 <= 50)) (PreH11 : (y = 50)) (PreH12 : (x < 50)) ,
   ((( &( "x" ) )) # Int |-> (x_3))
@@ -355,12 +400,17 @@ structure VC_Correct : Type where
   proof_of_example_safety_wit_5_neq : example_safety_wit_5_neq
   proof_of_example_safety_wit_6_neq : example_safety_wit_6_neq
   proof_of_example_safety_wit_7_neq : example_safety_wit_7_neq
-  proof_of_example_safety_wit_8_eq : example_safety_wit_8_eq
-  proof_of_example_safety_wit_9_eq : example_safety_wit_9_eq
-  proof_of_example_safety_wit_10_eq : example_safety_wit_10_eq
+  proof_of_example_safety_wit_8_neq : example_safety_wit_8_neq
+  proof_of_example_safety_wit_9_neq : example_safety_wit_9_neq
+  proof_of_example_safety_wit_10_neq : example_safety_wit_10_neq
   proof_of_example_safety_wit_11_eq : example_safety_wit_11_eq
   proof_of_example_safety_wit_12_eq : example_safety_wit_12_eq
   proof_of_example_safety_wit_13_eq : example_safety_wit_13_eq
+  proof_of_example_safety_wit_14_eq : example_safety_wit_14_eq
+  proof_of_example_safety_wit_15_eq : example_safety_wit_15_eq
+  proof_of_example_safety_wit_16_eq : example_safety_wit_16_eq
+  proof_of_example_safety_wit_17_eq : example_safety_wit_17_eq
+  proof_of_example_safety_wit_18_eq : example_safety_wit_18_eq
   proof_of_example_entail_wit_1_neq : example_entail_wit_1_neq
   proof_of_example_entail_wit_2_neq : example_entail_wit_2_neq
   proof_of_example_entail_wit_3_eq : example_entail_wit_3_eq

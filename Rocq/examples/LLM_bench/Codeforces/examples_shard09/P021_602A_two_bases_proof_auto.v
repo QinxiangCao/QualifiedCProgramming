@@ -13,6 +13,9 @@ Proof. Admitted.
 Lemma proof_of_numeral_value_safety_wit_3 : numeral_value_safety_wit_3.
 Proof. Admitted.
 
+Lemma proof_of_numeral_value_safety_wit_4 : numeral_value_safety_wit_4.
+Proof. Admitted.
+
 Lemma proof_of_numeral_value_partial_solve_wit_1 : numeral_value_partial_solve_wit_1.
 Proof. Admitted.
 

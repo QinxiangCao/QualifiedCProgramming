@@ -110,6 +110,18 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : ((0 : 
 noncomputable def solver_safety_wit_3 : Prop :=
   forall (n : Int) (out : Int) (written : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Int) (written)) = i)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((Znth k written (0 : Int)) = 1))) ,
+  (intArray.seg out (0 : Int) (i + 1) (written ++ (1 :: (@List.nil Int))))
+  ** (intArray.undef_seg out (i + 1) n)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_4 : Prop :=
+  forall (n : Int) (out : Int) (written : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Int) (written)) = i)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((Znth k written (0 : Int)) = 1))) ,
   ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "out" ) )) # Ptr |-> (out))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -239,6 +251,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_1 : solver_safety_wit_1
   proof_of_solver_safety_wit_2 : solver_safety_wit_2
   proof_of_solver_safety_wit_3 : solver_safety_wit_3
+  proof_of_solver_safety_wit_4 : solver_safety_wit_4
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2

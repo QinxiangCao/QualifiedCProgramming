@@ -34,10 +34,10 @@ Proof. Admitted.
 Lemma proof_of_prim_adjacency_matrix_safety_wit_9 : prim_adjacency_matrix_safety_wit_9.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_10_boot : prim_adjacency_matrix_safety_wit_10_boot.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_10 : prim_adjacency_matrix_safety_wit_10.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_11_boot : prim_adjacency_matrix_safety_wit_11_boot.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_11 : prim_adjacency_matrix_safety_wit_11.
 Proof. Admitted.
 
 Lemma proof_of_prim_adjacency_matrix_safety_wit_12_boot : prim_adjacency_matrix_safety_wit_12_boot.
@@ -139,28 +139,28 @@ Proof. Admitted.
 Lemma proof_of_prim_adjacency_matrix_safety_wit_44_boot : prim_adjacency_matrix_safety_wit_44_boot.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_45_running : prim_adjacency_matrix_safety_wit_45_running.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_45_boot : prim_adjacency_matrix_safety_wit_45_boot.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_46_running : prim_adjacency_matrix_safety_wit_46_running.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_46_boot : prim_adjacency_matrix_safety_wit_46_boot.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_47_running : prim_adjacency_matrix_safety_wit_47_running.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_47_boot : prim_adjacency_matrix_safety_wit_47_boot.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_48_running : prim_adjacency_matrix_safety_wit_48_running.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_48_boot : prim_adjacency_matrix_safety_wit_48_boot.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_49_running : prim_adjacency_matrix_safety_wit_49_running.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_49_boot : prim_adjacency_matrix_safety_wit_49_boot.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_50_running : prim_adjacency_matrix_safety_wit_50_running.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_50_boot : prim_adjacency_matrix_safety_wit_50_boot.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_51_running : prim_adjacency_matrix_safety_wit_51_running.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_51_boot : prim_adjacency_matrix_safety_wit_51_boot.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_52_running : prim_adjacency_matrix_safety_wit_52_running.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_52_boot : prim_adjacency_matrix_safety_wit_52_boot.
 Proof. Admitted.
 
 Lemma proof_of_prim_adjacency_matrix_safety_wit_53_boot : prim_adjacency_matrix_safety_wit_53_boot.
@@ -169,19 +169,76 @@ Proof. Admitted.
 Lemma proof_of_prim_adjacency_matrix_safety_wit_54_boot : prim_adjacency_matrix_safety_wit_54_boot.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_55_running : prim_adjacency_matrix_safety_wit_55_running.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_55_boot : prim_adjacency_matrix_safety_wit_55_boot.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_56_running : prim_adjacency_matrix_safety_wit_56_running.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_56_boot : prim_adjacency_matrix_safety_wit_56_boot.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_57_running : prim_adjacency_matrix_safety_wit_57_running.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_57_boot : prim_adjacency_matrix_safety_wit_57_boot.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_58_running : prim_adjacency_matrix_safety_wit_58_running.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_58_boot : prim_adjacency_matrix_safety_wit_58_boot.
 Proof. Admitted.
 
-Lemma proof_of_prim_adjacency_matrix_safety_wit_60_running : prim_adjacency_matrix_safety_wit_60_running.
+Lemma proof_of_prim_adjacency_matrix_safety_wit_59_boot : prim_adjacency_matrix_safety_wit_59_boot.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_60_boot : prim_adjacency_matrix_safety_wit_60_boot.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_61_running : prim_adjacency_matrix_safety_wit_61_running.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_62_running : prim_adjacency_matrix_safety_wit_62_running.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_63_running : prim_adjacency_matrix_safety_wit_63_running.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_64_running : prim_adjacency_matrix_safety_wit_64_running.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_65_running : prim_adjacency_matrix_safety_wit_65_running.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_66_running : prim_adjacency_matrix_safety_wit_66_running.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_67_running : prim_adjacency_matrix_safety_wit_67_running.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_68_running : prim_adjacency_matrix_safety_wit_68_running.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_69_boot : prim_adjacency_matrix_safety_wit_69_boot.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_70_boot : prim_adjacency_matrix_safety_wit_70_boot.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_71_boot : prim_adjacency_matrix_safety_wit_71_boot.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_72_boot : prim_adjacency_matrix_safety_wit_72_boot.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_73_running : prim_adjacency_matrix_safety_wit_73_running.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_74_running : prim_adjacency_matrix_safety_wit_74_running.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_75_running : prim_adjacency_matrix_safety_wit_75_running.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_76_running : prim_adjacency_matrix_safety_wit_76_running.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_78_running : prim_adjacency_matrix_safety_wit_78_running.
+Proof. Admitted.
+
+Lemma proof_of_prim_adjacency_matrix_safety_wit_79_running : prim_adjacency_matrix_safety_wit_79_running.
 Proof. Admitted.
 
 Lemma proof_of_prim_adjacency_matrix_entail_wit_6_boot : prim_adjacency_matrix_entail_wit_6_boot.

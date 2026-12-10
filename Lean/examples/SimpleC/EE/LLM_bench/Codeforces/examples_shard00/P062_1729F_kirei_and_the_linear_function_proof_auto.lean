@@ -19,7 +19,7 @@ theorem proof_of_solver_safety_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
 theorem proof_of_solver_safety_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_5 := by
   sorry
 
-theorem proof_of_solver_safety_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_8 := by
+theorem proof_of_solver_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_6 := by
   sorry
 
 theorem proof_of_solver_safety_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_9 := by
@@ -70,10 +70,10 @@ theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_24 := by
   sorry
 
-theorem proof_of_solver_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_26 := by
+theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_25 := by
   sorry
 
-theorem proof_of_solver_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_27 := by
+theorem proof_of_solver_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_26 := by
   sorry
 
 theorem proof_of_solver_safety_wit_28 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_28 := by
@@ -163,6 +163,9 @@ theorem proof_of_solver_safety_wit_55 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_56 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_56 := by
   sorry
 
+theorem proof_of_solver_safety_wit_57 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_57 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_58 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_58 := by
   sorry
 
@@ -173,9 +176,6 @@ theorem proof_of_solver_safety_wit_60 : SimpleC.EE.LLM_bench.Codeforces.examples
   sorry
 
 theorem proof_of_solver_safety_wit_61 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_61 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_62 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_62 := by
   sorry
 
 theorem proof_of_solver_safety_wit_63 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_63 := by
@@ -392,6 +392,93 @@ theorem proof_of_solver_safety_wit_133 : SimpleC.EE.LLM_bench.Codeforces.example
   sorry
 
 theorem proof_of_solver_safety_wit_134 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_134 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_135 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_135 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_136 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_136 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_137 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_137 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_138 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_138 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_139 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_139 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_140 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_140 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_141 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_141 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_142 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_142 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_143 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_143 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_144 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_144 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_145 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_145 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_146 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_146 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_147 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_147 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_148 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_148 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_149 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_149 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_150 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_150 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_151 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_151 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_152 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_152 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_153 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_153 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_154 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_154 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_155 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_155 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_156 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_156 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_157 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_157 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_158 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_158 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_159 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_159 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_160 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_160 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_161 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_161 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_162 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_162 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_163 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_163 := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_partial_solve_wit_1 := by

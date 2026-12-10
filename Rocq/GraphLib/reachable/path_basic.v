@@ -1,9 +1,6 @@
 
 Require Import SetsClass.SetsClass.
-Require Import Coq.Lists.List.
-Require Import Lia.
-Require Import Coq.Logic.Classical.
-Require Import Coq.Arith.Arith.
+From Stdlib Require Import List Lia Classical Arith.
 From GraphLib Require Import graph_basic Syntax path.
 
 Import ListNotations.

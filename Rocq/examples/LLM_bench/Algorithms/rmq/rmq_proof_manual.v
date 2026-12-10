@@ -5,44 +5,44 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_lib.
 Local Open Scope sac.
 
-Lemma proof_of_build_safety_wit_12_split_goal_1 : build_safety_wit_12_split_goal_1.
+Lemma proof_of_build_safety_wit_14_split_goal_1 : build_safety_wit_14_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   pose proof (worker_Power2_bound_lt_30 j K ltac:(lia) ltac:(lia)).
   dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_build_safety_wit_12_split_goal_2 : build_safety_wit_12_split_goal_2.
+Lemma proof_of_build_safety_wit_14_split_goal_2 : build_safety_wit_14_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   pose proof (worker_Power2_nonneg j).
   dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_build_safety_wit_12 : build_safety_wit_12.
+Lemma proof_of_build_safety_wit_14 : build_safety_wit_14.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_build_safety_wit_12_split_goal_1.
-  - Goal_apply proof_of_build_safety_wit_12_split_goal_2.
+  - Goal_apply proof_of_build_safety_wit_14_split_goal_1.
+  - Goal_apply proof_of_build_safety_wit_14_split_goal_2.
 Qed.
 
-Lemma proof_of_build_safety_wit_28_split_goal_1 : build_safety_wit_28_split_goal_1.
+Lemma proof_of_build_safety_wit_32_split_goal_1 : build_safety_wit_32_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   pose proof (worker_Power2_double_int_bound_30 j K ltac:(lia) ltac:(lia)).
   dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_build_safety_wit_28_split_goal_2 : build_safety_wit_28_split_goal_2.
+Lemma proof_of_build_safety_wit_32_split_goal_2 : build_safety_wit_32_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
 Qed.
 
-Lemma proof_of_build_safety_wit_28 : build_safety_wit_28.
+Lemma proof_of_build_safety_wit_32 : build_safety_wit_32.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_build_safety_wit_28_split_goal_1.
-  - Goal_apply proof_of_build_safety_wit_28_split_goal_2.
+  - Goal_apply proof_of_build_safety_wit_32_split_goal_1.
+  - Goal_apply proof_of_build_safety_wit_32_split_goal_2.
 Qed.
 
 Lemma proof_of_build_entail_wit_3_split_goal_1 : build_entail_wit_3_split_goal_1.

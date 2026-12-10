@@ -28,10 +28,10 @@ theorem proof_of_choir_singing_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.ch
 theorem proof_of_choir_singing_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_8 := by
   sorry
 
-theorem proof_of_choir_singing_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_10 := by
+theorem proof_of_choir_singing_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_9 := by
   sorry
 
-theorem proof_of_choir_singing_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_12 := by
+theorem proof_of_choir_singing_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_11 := by
   sorry
 
 theorem proof_of_choir_singing_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_13 := by
@@ -61,7 +61,13 @@ theorem proof_of_choir_singing_safety_wit_20 : SimpleC.EE.LLM_bench.Algorithms.c
 theorem proof_of_choir_singing_safety_wit_21 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_21 := by
   sorry
 
+theorem proof_of_choir_singing_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_22 := by
+  sorry
+
 theorem proof_of_choir_singing_safety_wit_23 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_23 := by
+  sorry
+
+theorem proof_of_choir_singing_safety_wit_24 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_24 := by
   sorry
 
 theorem proof_of_choir_singing_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_25 := by
@@ -70,19 +76,22 @@ theorem proof_of_choir_singing_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.c
 theorem proof_of_choir_singing_safety_wit_26 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_26 := by
   sorry
 
-theorem proof_of_choir_singing_safety_wit_27 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_27 := by
-  sorry
-
 theorem proof_of_choir_singing_safety_wit_28 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_28 := by
-  sorry
-
-theorem proof_of_choir_singing_safety_wit_29 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_29 := by
   sorry
 
 theorem proof_of_choir_singing_safety_wit_30 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_30 := by
   sorry
 
 theorem proof_of_choir_singing_safety_wit_31 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_31 := by
+  sorry
+
+theorem proof_of_choir_singing_safety_wit_32 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_32 := by
+  sorry
+
+theorem proof_of_choir_singing_safety_wit_33 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_33 := by
+  sorry
+
+theorem proof_of_choir_singing_safety_wit_34 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_34 := by
   sorry
 
 theorem proof_of_choir_singing_safety_wit_35 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_35 := by
@@ -95,6 +104,30 @@ theorem proof_of_choir_singing_safety_wit_37 : SimpleC.EE.LLM_bench.Algorithms.c
   sorry
 
 theorem proof_of_choir_singing_safety_wit_38 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_38 := by
+  sorry
+
+theorem proof_of_choir_singing_safety_wit_39 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_39 := by
+  sorry
+
+theorem proof_of_choir_singing_safety_wit_40 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_40 := by
+  sorry
+
+theorem proof_of_choir_singing_safety_wit_44 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_44 := by
+  sorry
+
+theorem proof_of_choir_singing_safety_wit_45 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_45 := by
+  sorry
+
+theorem proof_of_choir_singing_safety_wit_46 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_46 := by
+  sorry
+
+theorem proof_of_choir_singing_safety_wit_47 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_47 := by
+  sorry
+
+theorem proof_of_choir_singing_safety_wit_48 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_48 := by
+  sorry
+
+theorem proof_of_choir_singing_safety_wit_49 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_49 := by
   sorry
 
 theorem proof_of_choir_singing_return_wit_1 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_return_wit_1 := by

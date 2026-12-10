@@ -343,20 +343,20 @@ forall (PreH1 : (i = (n - 1))) (PreH2 : (i >= (0 : Int))) (PreH3 : (1 <= n)) (Pr
 
 noncomputable def solver_safety_wit_20 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) (prev : Int) ,
-forall (PreH1 : ((Znth i values (0 : Int)) < (0 : Int))) (PreH2 : ((prev - 1) > (Znth i values (0 : Int)))) (PreH3 : (i ≠ (n - 1))) (PreH4 : (i >= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= total)) (PreH12 : (total <= (((n - i) - 1) * 1000000000))) (PreH13 : ((0 : Int) <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1) total prev)) ,
+forall (PreH1 : (i = (n - 1))) (PreH2 : (i >= (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : ((-1) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= total)) (PreH10 : (total <= (((n - i) - 1) * 1000000000))) (PreH11 : ((0 : Int) <= prev)) (PreH12 : (prev <= 1000000000)) (PreH13 : (SuffixDominantState values (i + 1) total prev)) ,
   (intArray.full a n values)
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "total" ) )) # Int64 |-> ((total + (0 : Int))))
-  ** ((( &( "prev" ) )) # Int64 |-> ((0 : Int)))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + (Znth i values (0 : Int)))))
+  ** ((( &( "prev" ) )) # Int64 |-> ((Znth i values (0 : Int))))
 |--
-  “ ((i - 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i - 1)) ”
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_21 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) (prev : Int) ,
-forall (PreH1 : ((prev - 1) < (0 : Int))) (PreH2 : ((prev - 1) <= (Znth i values (0 : Int)))) (PreH3 : (i ≠ (n - 1))) (PreH4 : (i >= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= total)) (PreH12 : (total <= (((n - i) - 1) * 1000000000))) (PreH13 : ((0 : Int) <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1) total prev)) ,
+forall (PreH1 : ((Znth i values (0 : Int)) < (0 : Int))) (PreH2 : ((prev - 1) > (Znth i values (0 : Int)))) (PreH3 : (i ≠ (n - 1))) (PreH4 : (i >= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= total)) (PreH12 : (total <= (((n - i) - 1) * 1000000000))) (PreH13 : ((0 : Int) <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1) total prev)) ,
   (intArray.full a n values)
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -369,6 +369,45 @@ forall (PreH1 : ((prev - 1) < (0 : Int))) (PreH2 : ((prev - 1) <= (Znth i values
 
 noncomputable def solver_safety_wit_22 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) (prev : Int) ,
+forall (PreH1 : ((Znth i values (0 : Int)) < (0 : Int))) (PreH2 : ((prev - 1) > (Znth i values (0 : Int)))) (PreH3 : (i ≠ (n - 1))) (PreH4 : (i >= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= total)) (PreH12 : (total <= (((n - i) - 1) * 1000000000))) (PreH13 : ((0 : Int) <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1) total prev)) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + (0 : Int))))
+  ** ((( &( "prev" ) )) # Int64 |-> ((0 : Int)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_23 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) (prev : Int) ,
+forall (PreH1 : ((prev - 1) < (0 : Int))) (PreH2 : ((prev - 1) <= (Znth i values (0 : Int)))) (PreH3 : (i ≠ (n - 1))) (PreH4 : (i >= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= total)) (PreH12 : (total <= (((n - i) - 1) * 1000000000))) (PreH13 : ((0 : Int) <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1) total prev)) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + (0 : Int))))
+  ** ((( &( "prev" ) )) # Int64 |-> ((0 : Int)))
+|--
+  “ ((i - 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i - 1)) ”
+
+noncomputable def solver_safety_wit_24 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) (prev : Int) ,
+forall (PreH1 : ((prev - 1) < (0 : Int))) (PreH2 : ((prev - 1) <= (Znth i values (0 : Int)))) (PreH3 : (i ≠ (n - 1))) (PreH4 : (i >= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= total)) (PreH12 : (total <= (((n - i) - 1) * 1000000000))) (PreH13 : ((0 : Int) <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1) total prev)) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + (0 : Int))))
+  ** ((( &( "prev" ) )) # Int64 |-> ((0 : Int)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_25 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) (prev : Int) ,
 forall (PreH1 : ((Znth i values (0 : Int)) >= (0 : Int))) (PreH2 : ((prev - 1) > (Znth i values (0 : Int)))) (PreH3 : (i ≠ (n - 1))) (PreH4 : (i >= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= total)) (PreH12 : (total <= (((n - i) - 1) * 1000000000))) (PreH13 : ((0 : Int) <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1) total prev)) ,
   (intArray.full a n values)
   ** ((( &( "a" ) )) # Ptr |-> (a))
@@ -380,7 +419,20 @@ forall (PreH1 : ((Znth i values (0 : Int)) >= (0 : Int))) (PreH2 : ((prev - 1) >
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) (prev : Int) ,
+forall (PreH1 : ((Znth i values (0 : Int)) >= (0 : Int))) (PreH2 : ((prev - 1) > (Znth i values (0 : Int)))) (PreH3 : (i ≠ (n - 1))) (PreH4 : (i >= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= total)) (PreH12 : (total <= (((n - i) - 1) * 1000000000))) (PreH13 : ((0 : Int) <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1) total prev)) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + (Znth i values (0 : Int)))))
+  ** ((( &( "prev" ) )) # Int64 |-> ((Znth i values (0 : Int))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) (prev : Int) ,
 forall (PreH1 : ((prev - 1) >= (0 : Int))) (PreH2 : ((prev - 1) <= (Znth i values (0 : Int)))) (PreH3 : (i ≠ (n - 1))) (PreH4 : (i >= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= total)) (PreH12 : (total <= (((n - i) - 1) * 1000000000))) (PreH13 : ((0 : Int) <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1) total prev)) ,
   (intArray.full a n values)
@@ -392,6 +444,19 @@ forall (PreH1 : ((prev - 1) >= (0 : Int))) (PreH2 : ((prev - 1) <= (Znth i value
 |--
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
+
+noncomputable def solver_safety_wit_28 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) (prev : Int) ,
+forall (PreH1 : ((prev - 1) >= (0 : Int))) (PreH2 : ((prev - 1) <= (Znth i values (0 : Int)))) (PreH3 : (i ≠ (n - 1))) (PreH4 : (i >= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= total)) (PreH12 : (total <= (((n - i) - 1) * 1000000000))) (PreH13 : ((0 : Int) <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1) total prev)) ,
+  (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + (prev - 1))))
+  ** ((( &( "prev" ) )) # Int64 |-> ((prev - 1)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -703,6 +768,11 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_21 : solver_safety_wit_21
   proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25
+  proof_of_solver_safety_wit_26 : solver_safety_wit_26
+  proof_of_solver_safety_wit_27 : solver_safety_wit_27
+  proof_of_solver_safety_wit_28 : solver_safety_wit_28
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

@@ -5,6 +5,8 @@ description: main agent 在 final-apply 发布当前 proving_merged 后使用；
 
 # 最终检查
 
+Isabelle run 同时遵循 [Isabelle 后端约定](../../docs/isabelle-backend.md)。使用当前 action，不调用 Rocq 工具代替 Isabelle 检查；QCP 完成与全内核完成分别报告。
+
 只由 main agent 在 controller 完成 `final-apply` 后调用，不创建 subagent。使用当前 action 的完整 argv/cwd；action 根据当前任务状态派生，不沿用旧报告中的命令。
 
 完整读取[执行流程](workflows/final-check.md)，并遵循 orchestrator 的[路径与命令](../verification-orchestrator/workflows/paths-and-commands.md)及[公共接口](../verification-orchestrator/docs/controller-cli.md)。不要改 proof、手动清理目录或自行调用 raw Coq/Dune/Make。

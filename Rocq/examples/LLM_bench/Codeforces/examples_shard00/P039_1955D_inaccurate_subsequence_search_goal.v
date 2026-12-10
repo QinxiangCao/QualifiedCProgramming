@@ -3,6 +3,58 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+ALL (b_data: (@list Z)),
+HoareFun ([ * i32; i32;  * i32; i32; i32], i32)%ctype
+  (fun '((_ as a), ((_ as n), ((_ as b), ((_ as m), (_ as k))))) =>
+  (“ (1 <= k) ”
+  &&  “ (k <= ((@Zlength Z) (b_data))) ”
+  &&  “ (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values))) ”
+  &&  “ (((@Zlength Z) (values)) <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth i b_data 0)) /\ ((Znth i b_data 0) <= 1000000))) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  “ (m = ((@Zlength Z) (b_data))) ”
+  &&  (IntArray.full a n values )
+  **  (IntArray.full b m b_data )
+  **  (IntArray.full ( &( "need" ) ) 1000001 ((@repeat_Z Z) (0) (1000001)) )
+  **  (IntArray.full ( &( "have" ) ) 1000001 ((@repeat_Z Z) (0) (1000001)) )))
+  (fun '((_ as a), ((_ as n), ((_ as b), ((_ as m), (_ as k))))) retval =>
+  (“ (Spec k values b_data retval ) ”
+  &&  (IntArray.full a n values )
+  **  (IntArray.full b m b_data )
+  **  (IntArray.full ( &( "need" ) ) 1000001 ((@repeat_Z Z) (0) (1000001)) )
+  **  (IntArray.full ( &( "have" ) ) 1000001 ((@repeat_Z Z) (0) (1000001)) )))
+  F.
+End solver.
+Module minimum.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as a), (_ as b)) =>
+  (TT && emp ))
+  (fun '((_ as a), (_ as b)) retval =>
+  (“ (retval = (z_min (a) (b))) ”
+  &&  emp))
+  F.
+End minimum.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module minimum.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minimum" ) ) Specs.minimum.default.
+End minimum.
+End FnPtrSpec.
+
 (*----- Function minimum -----*)
 
 Definition minimum_return_wit_1 :=
@@ -134,6 +186,23 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
 
 Definition solver_safety_wit_3 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (i: Z)  (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Z) (0) (i) (b_data)) need_data )),
+  (IntArray.full ( &( "need" ) ) 1000001 need_data )
+  **  (IntArray.full b m b_data )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full a n values )
+  **  (IntArray.full ( &( "have" ) ) 1000001 ((@repeat_Z Z) (0) (1000001)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_4 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (i: Z)  (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Z) (0) (i) (b_data)) need_data )),
   (IntArray.full ( &( "need" ) ) 1000001 ((@replace_Znth Z) ((Znth i b_data 0)) (((Znth (Znth i b_data 0) need_data 0) + 1 )) (need_data)) )
   **  (IntArray.full b m b_data )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -149,7 +218,24 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_4 :=
+Definition solver_safety_wit_5 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (i: Z)  (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Z) (0) (i) (b_data)) need_data )),
+  (IntArray.full ( &( "need" ) ) 1000001 ((@replace_Znth Z) ((Znth i b_data 0)) (((Znth (Znth i b_data 0) need_data 0) + 1 )) (need_data)) )
+  **  (IntArray.full b m b_data )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full a n values )
+  **  (IntArray.full ( &( "have" ) ) 1000001 ((@repeat_Z Z) (0) (1000001)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_6 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (i: Z)  (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Z) (0) (i) (b_data)) need_data )),
   ((( &( "answer" ) )) # Int  |->_)
   **  ((( &( "matched" ) )) # Int  |-> 0)
@@ -167,7 +253,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_5 :=
+Definition solver_safety_wit_7 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (i: Z)  (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Z) (0) (i) (b_data)) need_data )),
   ((( &( "matched" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -184,7 +270,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_6 :=
+Definition solver_safety_wit_8 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (i: Z)  (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Z) (0) (i) (b_data)) need_data )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "answer" ) )) # Int  |-> 0)
@@ -203,7 +289,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_9 :=
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z)  (PreH1 : (retval = (z_min ((Znth (Znth i values 0) have_data 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = 0)) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) (0) (i) (values)) have_data )) (PreH18 : (TableMatchScore need_data have_data matched )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
@@ -243,7 +329,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= (matched - retval )) ”
 ).
 
-Definition solver_safety_wit_7_split_goal_1 :=
+Definition solver_safety_wit_9_split_goal_1 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z)  (PreH1 : (retval = (z_min ((Znth (Znth i values 0) have_data 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = 0)) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) (0) (i) (values)) have_data )) (PreH18 : (TableMatchScore need_data have_data matched )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 have_data )
@@ -262,7 +348,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ ((matched - retval ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_7_split_goal_2 :=
+Definition solver_safety_wit_9_split_goal_2 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z)  (PreH1 : (retval = (z_min ((Znth (Znth i values 0) have_data 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = 0)) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) (0) (i) (values)) have_data )) (PreH18 : (TableMatchScore need_data have_data matched )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 have_data )
@@ -281,7 +367,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ ((INT_MIN) <= (matched - retval )) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_10 :=
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z)  (PreH1 : (retval = (z_min ((Znth (Znth i values 0) have_data 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = 0)) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) (0) (i) (values)) have_data )) (PreH18 : (TableMatchScore need_data have_data matched )),
   (IntArray.full ( &( "have" ) ) 1000001 have_data )
@@ -321,7 +407,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= ((Znth (Znth i values 0) have_data 0) + 1 )) ”
 ).
 
-Definition solver_safety_wit_8_split_goal_1 :=
+Definition solver_safety_wit_10_split_goal_1 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z)  (PreH1 : (retval = (z_min ((Znth (Znth i values 0) have_data 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = 0)) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) (0) (i) (values)) have_data )) (PreH18 : (TableMatchScore need_data have_data matched )),
   (IntArray.full ( &( "have" ) ) 1000001 have_data )
   **  (IntArray.full ( &( "need" ) ) 1000001 need_data )
@@ -340,7 +426,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ (((Znth (Znth i values 0) have_data 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_8_split_goal_2 :=
+Definition solver_safety_wit_10_split_goal_2 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z)  (PreH1 : (retval = (z_min ((Znth (Znth i values 0) have_data 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = 0)) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) (0) (i) (values)) have_data )) (PreH18 : (TableMatchScore need_data have_data matched )),
   (IntArray.full ( &( "have" ) ) 1000001 have_data )
   **  (IntArray.full ( &( "need" ) ) 1000001 need_data )
@@ -359,7 +445,27 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ ((INT_MIN) <= ((Znth (Znth i values 0) have_data 0) + 1 )) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_11 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z)  (PreH1 : (retval = (z_min ((Znth (Znth i values 0) have_data 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = 0)) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) (0) (i) (values)) have_data )) (PreH18 : (TableMatchScore need_data have_data matched )),
+  (IntArray.full ( &( "have" ) ) 1000001 have_data )
+  **  (IntArray.full ( &( "need" ) ) 1000001 need_data )
+  **  (IntArray.full a n values )
+  **  ((( &( "v" ) )) # Int  |-> (Znth i values 0))
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "matched" ) )) # Int  |-> (matched - retval ))
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  (IntArray.full b m b_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_12 :=
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) have_data 0) + 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval = (z_min ((Znth (Znth i values 0) have_data 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Z) (b_data)))) (PreH6 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (values)) <= 200000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH10 : (n = ((@Zlength Z) (values)))) (PreH11 : (m = ((@Zlength Z) (b_data)))) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (0 <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = 0)) (PreH17 : (FrequencyTable b_data need_data )) (PreH18 : (FrequencyTable ((@sublist Z) (0) (i) (values)) have_data )) (PreH19 : (TableMatchScore need_data have_data matched )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
@@ -399,7 +505,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= ((matched - retval ) + retval_2 )) ”
 ).
 
-Definition solver_safety_wit_9_split_goal_1 :=
+Definition solver_safety_wit_12_split_goal_1 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) have_data 0) + 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval = (z_min ((Znth (Znth i values 0) have_data 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Z) (b_data)))) (PreH6 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (values)) <= 200000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH10 : (n = ((@Zlength Z) (values)))) (PreH11 : (m = ((@Zlength Z) (b_data)))) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (0 <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = 0)) (PreH17 : (FrequencyTable b_data need_data )) (PreH18 : (FrequencyTable ((@sublist Z) (0) (i) (values)) have_data )) (PreH19 : (TableMatchScore need_data have_data matched )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) have_data 0) + 1 )) (have_data)) )
@@ -418,7 +524,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ (((matched - retval ) + retval_2 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_9_split_goal_2 :=
+Definition solver_safety_wit_12_split_goal_2 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) have_data 0) + 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval = (z_min ((Znth (Znth i values 0) have_data 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Z) (b_data)))) (PreH6 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (values)) <= 200000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH10 : (n = ((@Zlength Z) (values)))) (PreH11 : (m = ((@Zlength Z) (b_data)))) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (0 <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = 0)) (PreH17 : (FrequencyTable b_data need_data )) (PreH18 : (FrequencyTable ((@sublist Z) (0) (i) (values)) have_data )) (PreH19 : (TableMatchScore need_data have_data matched )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) have_data 0) + 1 )) (have_data)) )
@@ -437,7 +543,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ ((INT_MIN) <= ((matched - retval ) + retval_2 )) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_13 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) have_data 0) + 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval = (z_min ((Znth (Znth i values 0) have_data 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Z) (b_data)))) (PreH6 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (values)) <= 200000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH10 : (n = ((@Zlength Z) (values)))) (PreH11 : (m = ((@Zlength Z) (b_data)))) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (0 <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = 0)) (PreH17 : (FrequencyTable b_data need_data )) (PreH18 : (FrequencyTable ((@sublist Z) (0) (i) (values)) have_data )) (PreH19 : (TableMatchScore need_data have_data matched )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) have_data 0) + 1 )) (have_data)) )
@@ -456,7 +562,26 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_14 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) have_data 0) + 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval = (z_min ((Znth (Znth i values 0) have_data 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Z) (b_data)))) (PreH6 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (values)) <= 200000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH10 : (n = ((@Zlength Z) (values)))) (PreH11 : (m = ((@Zlength Z) (b_data)))) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (0 <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = 0)) (PreH17 : (FrequencyTable b_data need_data )) (PreH18 : (FrequencyTable ((@sublist Z) (0) (i) (values)) have_data )) (PreH19 : (TableMatchScore need_data have_data matched )),
+  (IntArray.full ( &( "need" ) ) 1000001 need_data )
+  **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) have_data 0) + 1 )) (have_data)) )
+  **  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "matched" ) )) # Int  |-> ((matched - retval ) + retval_2 ))
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  (IntArray.full b m b_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_15 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z)  (PreH1 : (matched >= k)) (PreH2 : (i >= m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = 0)) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) (0) (i) (values)) have_data )) (PreH18 : (TableMatchScore need_data have_data matched )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -474,7 +599,25 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= (answer + 1 )) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_16 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z)  (PreH1 : (matched >= k)) (PreH2 : (i >= m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = 0)) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) (0) (i) (values)) have_data )) (PreH18 : (TableMatchScore need_data have_data matched )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "matched" ) )) # Int  |-> matched)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  (IntArray.full a n values )
+  **  (IntArray.full b m b_data )
+  **  (IntArray.full ( &( "need" ) ) 1000001 need_data )
+  **  (IntArray.full ( &( "have" ) ) 1000001 have_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_17 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (m <= i)) (PreH11 : (i <= n)) (PreH12 : (0 <= matched)) (PreH13 : (matched <= m)) (PreH14 : (0 <= answer)) (PreH15 : (answer <= ((i - m ) + 1 ))) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH18 : (TableMatchScore need_data have_data matched )) (PreH19 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   ((( &( "v" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -494,7 +637,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= (i - m )) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_18 :=
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z)  (PreH1 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= m)) (PreH15 : (0 <= answer)) (PreH16 : (answer <= ((i - m ) + 1 ))) (PreH17 : (FrequencyTable b_data need_data )) (PreH18 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH19 : (TableMatchScore need_data have_data matched )) (PreH20 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
@@ -534,7 +677,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= (matched - retval )) ”
 ).
 
-Definition solver_safety_wit_13_split_goal_1 :=
+Definition solver_safety_wit_18_split_goal_1 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z)  (PreH1 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= m)) (PreH15 : (0 <= answer)) (PreH16 : (answer <= ((i - m ) + 1 ))) (PreH17 : (FrequencyTable b_data need_data )) (PreH18 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH19 : (TableMatchScore need_data have_data matched )) (PreH20 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 have_data )
@@ -553,7 +696,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ ((matched - retval ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_13_split_goal_2 :=
+Definition solver_safety_wit_18_split_goal_2 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z)  (PreH1 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= m)) (PreH15 : (0 <= answer)) (PreH16 : (answer <= ((i - m ) + 1 ))) (PreH17 : (FrequencyTable b_data need_data )) (PreH18 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH19 : (TableMatchScore need_data have_data matched )) (PreH20 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 have_data )
@@ -572,7 +715,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ ((INT_MIN) <= (matched - retval )) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_19 :=
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z)  (PreH1 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= m)) (PreH15 : (0 <= answer)) (PreH16 : (answer <= ((i - m ) + 1 ))) (PreH17 : (FrequencyTable b_data need_data )) (PreH18 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH19 : (TableMatchScore need_data have_data matched )) (PreH20 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "have" ) ) 1000001 have_data )
@@ -612,7 +755,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= ((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) ”
 ).
 
-Definition solver_safety_wit_14_split_goal_1 :=
+Definition solver_safety_wit_19_split_goal_1 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z)  (PreH1 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= m)) (PreH15 : (0 <= answer)) (PreH16 : (answer <= ((i - m ) + 1 ))) (PreH17 : (FrequencyTable b_data need_data )) (PreH18 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH19 : (TableMatchScore need_data have_data matched )) (PreH20 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "have" ) ) 1000001 have_data )
   **  (IntArray.full ( &( "need" ) ) 1000001 need_data )
@@ -631,7 +774,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ (((Znth (Znth (i - m ) values 0) have_data 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_14_split_goal_2 :=
+Definition solver_safety_wit_19_split_goal_2 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z)  (PreH1 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= m)) (PreH15 : (0 <= answer)) (PreH16 : (answer <= ((i - m ) + 1 ))) (PreH17 : (FrequencyTable b_data need_data )) (PreH18 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH19 : (TableMatchScore need_data have_data matched )) (PreH20 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "have" ) ) 1000001 have_data )
   **  (IntArray.full ( &( "need" ) ) 1000001 need_data )
@@ -650,7 +793,27 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ ((INT_MIN) <= ((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_20 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z)  (PreH1 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (b_data)))) (PreH5 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (values)) <= 200000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH9 : (n = ((@Zlength Z) (values)))) (PreH10 : (m = ((@Zlength Z) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= matched)) (PreH14 : (matched <= m)) (PreH15 : (0 <= answer)) (PreH16 : (answer <= ((i - m ) + 1 ))) (PreH17 : (FrequencyTable b_data need_data )) (PreH18 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH19 : (TableMatchScore need_data have_data matched )) (PreH20 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
+  (IntArray.full ( &( "have" ) ) 1000001 have_data )
+  **  (IntArray.full ( &( "need" ) ) 1000001 need_data )
+  **  (IntArray.full a n values )
+  **  ((( &( "v" ) )) # Int  |-> (Znth (i - m ) values 0))
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "matched" ) )) # Int  |-> (matched - retval ))
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  (IntArray.full b m b_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_21 :=
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH2 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Z) (b_data)))) (PreH6 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (values)) <= 200000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH10 : (n = ((@Zlength Z) (values)))) (PreH11 : (m = ((@Zlength Z) (b_data)))) (PreH12 : (m <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= matched)) (PreH15 : (matched <= m)) (PreH16 : (0 <= answer)) (PreH17 : (answer <= ((i - m ) + 1 ))) (PreH18 : (FrequencyTable b_data need_data )) (PreH19 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH20 : (TableMatchScore need_data have_data matched )) (PreH21 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
@@ -690,7 +853,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= ((matched - retval ) + retval_2 )) ”
 ).
 
-Definition solver_safety_wit_15_split_goal_1 :=
+Definition solver_safety_wit_21_split_goal_1 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH2 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Z) (b_data)))) (PreH6 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (values)) <= 200000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH10 : (n = ((@Zlength Z) (values)))) (PreH11 : (m = ((@Zlength Z) (b_data)))) (PreH12 : (m <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= matched)) (PreH15 : (matched <= m)) (PreH16 : (0 <= answer)) (PreH17 : (answer <= ((i - m ) + 1 ))) (PreH18 : (FrequencyTable b_data need_data )) (PreH19 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH20 : (TableMatchScore need_data have_data matched )) (PreH21 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) )
@@ -709,7 +872,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ (((matched - retval ) + retval_2 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_15_split_goal_2 :=
+Definition solver_safety_wit_21_split_goal_2 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH2 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Z) (b_data)))) (PreH6 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (values)) <= 200000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH10 : (n = ((@Zlength Z) (values)))) (PreH11 : (m = ((@Zlength Z) (b_data)))) (PreH12 : (m <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= matched)) (PreH15 : (matched <= m)) (PreH16 : (0 <= answer)) (PreH17 : (answer <= ((i - m ) + 1 ))) (PreH18 : (FrequencyTable b_data need_data )) (PreH19 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH20 : (TableMatchScore need_data have_data matched )) (PreH21 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) )
@@ -728,7 +891,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ ((INT_MIN) <= ((matched - retval ) + retval_2 )) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_22 :=
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Z) (b_data)))) (PreH7 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH8 : (((@Zlength Z) (values)) <= 200000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH11 : (n = ((@Zlength Z) (values)))) (PreH12 : (m = ((@Zlength Z) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= matched)) (PreH16 : (matched <= m)) (PreH17 : (0 <= answer)) (PreH18 : (answer <= ((i - m ) + 1 ))) (PreH19 : (FrequencyTable b_data need_data )) (PreH20 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH21 : (TableMatchScore need_data have_data matched )) (PreH22 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
@@ -768,7 +931,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= (((matched - retval ) + retval_2 ) - retval_3 )) ”
 ).
 
-Definition solver_safety_wit_16_split_goal_1 :=
+Definition solver_safety_wit_22_split_goal_1 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Z) (b_data)))) (PreH7 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH8 : (((@Zlength Z) (values)) <= 200000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH11 : (n = ((@Zlength Z) (values)))) (PreH12 : (m = ((@Zlength Z) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= matched)) (PreH16 : (matched <= m)) (PreH17 : (0 <= answer)) (PreH18 : (answer <= ((i - m ) + 1 ))) (PreH19 : (FrequencyTable b_data need_data )) (PreH20 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH21 : (TableMatchScore need_data have_data matched )) (PreH22 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) )
@@ -787,7 +950,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ ((((matched - retval ) + retval_2 ) - retval_3 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_16_split_goal_2 :=
+Definition solver_safety_wit_22_split_goal_2 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Z) (b_data)))) (PreH7 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH8 : (((@Zlength Z) (values)) <= 200000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH11 : (n = ((@Zlength Z) (values)))) (PreH12 : (m = ((@Zlength Z) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= matched)) (PreH16 : (matched <= m)) (PreH17 : (0 <= answer)) (PreH18 : (answer <= ((i - m ) + 1 ))) (PreH19 : (FrequencyTable b_data need_data )) (PreH20 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH21 : (TableMatchScore need_data have_data matched )) (PreH22 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) )
@@ -806,7 +969,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ ((INT_MIN) <= (((matched - retval ) + retval_2 ) - retval_3 )) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_23 :=
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Z) (b_data)))) (PreH7 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH8 : (((@Zlength Z) (values)) <= 200000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH11 : (n = ((@Zlength Z) (values)))) (PreH12 : (m = ((@Zlength Z) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= matched)) (PreH16 : (matched <= m)) (PreH17 : (0 <= answer)) (PreH18 : (answer <= ((i - m ) + 1 ))) (PreH19 : (FrequencyTable b_data need_data )) (PreH20 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH21 : (TableMatchScore need_data have_data matched )) (PreH22 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) )
@@ -846,7 +1009,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) ”
 ).
 
-Definition solver_safety_wit_17_split_goal_1 :=
+Definition solver_safety_wit_23_split_goal_1 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Z) (b_data)))) (PreH7 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH8 : (((@Zlength Z) (values)) <= 200000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH11 : (n = ((@Zlength Z) (values)))) (PreH12 : (m = ((@Zlength Z) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= matched)) (PreH16 : (matched <= m)) (PreH17 : (0 <= answer)) (PreH18 : (answer <= ((i - m ) + 1 ))) (PreH19 : (FrequencyTable b_data need_data )) (PreH20 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH21 : (TableMatchScore need_data have_data matched )) (PreH22 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) )
   **  (IntArray.full ( &( "need" ) ) 1000001 need_data )
@@ -865,7 +1028,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_17_split_goal_2 :=
+Definition solver_safety_wit_23_split_goal_2 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Z) (b_data)))) (PreH7 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH8 : (((@Zlength Z) (values)) <= 200000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH11 : (n = ((@Zlength Z) (values)))) (PreH12 : (m = ((@Zlength Z) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= matched)) (PreH16 : (matched <= m)) (PreH17 : (0 <= answer)) (PreH18 : (answer <= ((i - m ) + 1 ))) (PreH19 : (FrequencyTable b_data need_data )) (PreH20 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH21 : (TableMatchScore need_data have_data matched )) (PreH22 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) )
   **  (IntArray.full ( &( "need" ) ) 1000001 need_data )
@@ -884,7 +1047,27 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ ((INT_MIN) <= ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_24 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Z) (b_data)))) (PreH7 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH8 : (((@Zlength Z) (values)) <= 200000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH11 : (n = ((@Zlength Z) (values)))) (PreH12 : (m = ((@Zlength Z) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= matched)) (PreH16 : (matched <= m)) (PreH17 : (0 <= answer)) (PreH18 : (answer <= ((i - m ) + 1 ))) (PreH19 : (FrequencyTable b_data need_data )) (PreH20 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH21 : (TableMatchScore need_data have_data matched )) (PreH22 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
+  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) )
+  **  (IntArray.full ( &( "need" ) ) 1000001 need_data )
+  **  (IntArray.full a n values )
+  **  ((( &( "v" ) )) # Int  |-> (Znth i values 0))
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "matched" ) )) # Int  |-> (((matched - retval ) + retval_2 ) - retval_3 ))
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  (IntArray.full b m b_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_25 :=
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (retval_4 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH3 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH4 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= ((@Zlength Z) (b_data)))) (PreH8 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (values)) <= 200000)) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH12 : (n = ((@Zlength Z) (values)))) (PreH13 : (m = ((@Zlength Z) (b_data)))) (PreH14 : (m <= i)) (PreH15 : (i <= n)) (PreH16 : (0 <= matched)) (PreH17 : (matched <= m)) (PreH18 : (0 <= answer)) (PreH19 : (answer <= ((i - m ) + 1 ))) (PreH20 : (FrequencyTable b_data need_data )) (PreH21 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH22 : (TableMatchScore need_data have_data matched )) (PreH23 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
@@ -924,7 +1107,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= ((((matched - retval ) + retval_2 ) - retval_3 ) + retval_4 )) ”
 ).
 
-Definition solver_safety_wit_18_split_goal_1 :=
+Definition solver_safety_wit_25_split_goal_1 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (retval_4 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH3 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH4 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= ((@Zlength Z) (b_data)))) (PreH8 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (values)) <= 200000)) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH12 : (n = ((@Zlength Z) (values)))) (PreH13 : (m = ((@Zlength Z) (b_data)))) (PreH14 : (m <= i)) (PreH15 : (i <= n)) (PreH16 : (0 <= matched)) (PreH17 : (matched <= m)) (PreH18 : (0 <= answer)) (PreH19 : (answer <= ((i - m ) + 1 ))) (PreH20 : (FrequencyTable b_data need_data )) (PreH21 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH22 : (TableMatchScore need_data have_data matched )) (PreH23 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) )
@@ -943,7 +1126,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ (((((matched - retval ) + retval_2 ) - retval_3 ) + retval_4 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_18_split_goal_2 :=
+Definition solver_safety_wit_25_split_goal_2 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (retval_4 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH2 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH3 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH4 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= ((@Zlength Z) (b_data)))) (PreH8 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (values)) <= 200000)) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH12 : (n = ((@Zlength Z) (values)))) (PreH13 : (m = ((@Zlength Z) (b_data)))) (PreH14 : (m <= i)) (PreH15 : (i <= n)) (PreH16 : (0 <= matched)) (PreH17 : (matched <= m)) (PreH18 : (0 <= answer)) (PreH19 : (answer <= ((i - m ) + 1 ))) (PreH20 : (FrequencyTable b_data need_data )) (PreH21 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH22 : (TableMatchScore need_data have_data matched )) (PreH23 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) )
@@ -962,7 +1145,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   “ ((INT_MIN) <= ((((matched - retval ) + retval_2 ) - retval_3 ) + retval_4 )) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_26 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (((((matched - retval ) + retval_2 ) - retval_3 ) + retval_4 ) >= k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Z) (b_data)))) (PreH9 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH10 : (((@Zlength Z) (values)) <= 200000)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH13 : (n = ((@Zlength Z) (values)))) (PreH14 : (m = ((@Zlength Z) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : (0 <= matched)) (PreH18 : (matched <= m)) (PreH19 : (0 <= answer)) (PreH20 : (answer <= ((i - m ) + 1 ))) (PreH21 : (FrequencyTable b_data need_data )) (PreH22 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH23 : (TableMatchScore need_data have_data matched )) (PreH24 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) )
@@ -982,7 +1165,27 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= (answer + 1 )) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_27 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (((((matched - retval ) + retval_2 ) - retval_3 ) + retval_4 ) >= k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Z) (b_data)))) (PreH9 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH10 : (((@Zlength Z) (values)) <= 200000)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH13 : (n = ((@Zlength Z) (values)))) (PreH14 : (m = ((@Zlength Z) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : (0 <= matched)) (PreH18 : (matched <= m)) (PreH19 : (0 <= answer)) (PreH20 : (answer <= ((i - m ) + 1 ))) (PreH21 : (FrequencyTable b_data need_data )) (PreH22 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH23 : (TableMatchScore need_data have_data matched )) (PreH24 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
+  (IntArray.full ( &( "need" ) ) 1000001 need_data )
+  **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) )
+  **  (IntArray.full a n values )
+  **  ((( &( "v" ) )) # Int  |-> (Znth i values 0))
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "matched" ) )) # Int  |-> ((((matched - retval ) + retval_2 ) - retval_3 ) + retval_4 ))
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  (IntArray.full b m b_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_28 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (((((matched - retval ) + retval_2 ) - retval_3 ) + retval_4 ) >= k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Z) (b_data)))) (PreH9 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH10 : (((@Zlength Z) (values)) <= 200000)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH13 : (n = ((@Zlength Z) (values)))) (PreH14 : (m = ((@Zlength Z) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : (0 <= matched)) (PreH18 : (matched <= m)) (PreH19 : (0 <= answer)) (PreH20 : (answer <= ((i - m ) + 1 ))) (PreH21 : (FrequencyTable b_data need_data )) (PreH22 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH23 : (TableMatchScore need_data have_data matched )) (PreH24 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) )
@@ -1001,7 +1204,26 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_29 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (((((matched - retval ) + retval_2 ) - retval_3 ) + retval_4 ) >= k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Z) (b_data)))) (PreH9 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH10 : (((@Zlength Z) (values)) <= 200000)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH13 : (n = ((@Zlength Z) (values)))) (PreH14 : (m = ((@Zlength Z) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : (0 <= matched)) (PreH18 : (matched <= m)) (PreH19 : (0 <= answer)) (PreH20 : (answer <= ((i - m ) + 1 ))) (PreH21 : (FrequencyTable b_data need_data )) (PreH22 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH23 : (TableMatchScore need_data have_data matched )) (PreH24 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
+  (IntArray.full ( &( "need" ) ) 1000001 need_data )
+  **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) )
+  **  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "matched" ) )) # Int  |-> ((((matched - retval ) + retval_2 ) - retval_3 ) + retval_4 ))
+  **  ((( &( "answer" ) )) # Int  |-> (answer + 1 ))
+  **  (IntArray.full b m b_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_30 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (((((matched - retval ) + retval_2 ) - retval_3 ) + retval_4 ) < k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Z) (b_data)))) (PreH9 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH10 : (((@Zlength Z) (values)) <= 200000)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH13 : (n = ((@Zlength Z) (values)))) (PreH14 : (m = ((@Zlength Z) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : (0 <= matched)) (PreH18 : (matched <= m)) (PreH19 : (0 <= answer)) (PreH20 : (answer <= ((i - m ) + 1 ))) (PreH21 : (FrequencyTable b_data need_data )) (PreH22 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH23 : (TableMatchScore need_data have_data matched )) (PreH24 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 need_data )
   **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) )
@@ -1020,7 +1242,26 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_31 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (((((matched - retval ) + retval_2 ) - retval_3 ) + retval_4 ) < k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth i values 0) need_data 0))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m ) values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m ) values 0) have_data 0)) ((Znth (Znth (i - m ) values 0) need_data 0))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Z) (b_data)))) (PreH9 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH10 : (((@Zlength Z) (values)) <= 200000)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH13 : (n = ((@Zlength Z) (values)))) (PreH14 : (m = ((@Zlength Z) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : (0 <= matched)) (PreH18 : (matched <= m)) (PreH19 : (0 <= answer)) (PreH20 : (answer <= ((i - m ) + 1 ))) (PreH21 : (FrequencyTable b_data need_data )) (PreH22 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH23 : (TableMatchScore need_data have_data matched )) (PreH24 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
+  (IntArray.full ( &( "need" ) ) 1000001 need_data )
+  **  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth i values 0)) (((Znth (Znth i values 0) ((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth (i - m ) values 0)) (((Znth (Znth (i - m ) values 0) have_data 0) - 1 )) (have_data)))) )
+  **  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "matched" ) )) # Int  |-> ((((matched - retval ) + retval_2 ) - retval_3 ) + retval_4 ))
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  (IntArray.full b m b_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_32 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (m <= i)) (PreH11 : (i <= n)) (PreH12 : (0 <= matched)) (PreH13 : (matched <= m)) (PreH14 : (0 <= answer)) (PreH15 : (answer <= ((i - m ) + 1 ))) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) ((i - m )) (i) (values)) have_data )) (PreH18 : (TableMatchScore need_data have_data matched )) (PreH19 : (CountedGoodWindows k values b_data ((i - m ) + 1 ) answer )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1039,7 +1280,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_33 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (original_have: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (0 <= matched)) (PreH13 : (matched <= m)) (PreH14 : (0 <= answer)) (PreH15 : (answer <= ((n - m ) + 1 ))) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) ((n - m )) (n) (values)) original_have )) (PreH18 : (ClearedByPrefix original_have values i have_data )) (PreH19 : (TableMatchScore need_data original_have matched )) (PreH20 : (CountedGoodWindows k values b_data ((n - m ) + 1 ) answer )),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1058,7 +1299,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_34 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (original_have: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (0 <= matched)) (PreH13 : (matched <= m)) (PreH14 : (0 <= answer)) (PreH15 : (answer <= ((n - m ) + 1 ))) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) ((n - m )) (n) (values)) original_have )) (PreH18 : (ClearedByPrefix original_have values i have_data )) (PreH19 : (TableMatchScore need_data original_have matched )) (PreH20 : (CountedGoodWindows k values b_data ((n - m ) + 1 ) answer )),
   (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth i values 0)) (0) (have_data)) )
   **  (IntArray.full a n values )
@@ -1077,7 +1318,26 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_35 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (original_have: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (0 <= matched)) (PreH13 : (matched <= m)) (PreH14 : (0 <= answer)) (PreH15 : (answer <= ((n - m ) + 1 ))) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) ((n - m )) (n) (values)) original_have )) (PreH18 : (ClearedByPrefix original_have values i have_data )) (PreH19 : (TableMatchScore need_data original_have matched )) (PreH20 : (CountedGoodWindows k values b_data ((n - m ) + 1 ) answer )),
+  (IntArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Z) ((Znth i values 0)) (0) (have_data)) )
+  **  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "matched" ) )) # Int  |-> matched)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  (IntArray.full b m b_data )
+  **  (IntArray.full ( &( "need" ) ) 1000001 need_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_36 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (need_data: (@list Z)) (original_have: (@list Z)) (have_data: (@list Z)) (i: Z) (matched: Z) (answer: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (0 <= matched)) (PreH13 : (matched <= m)) (PreH14 : (0 <= answer)) (PreH15 : (answer <= ((n - m ) + 1 ))) (PreH16 : (FrequencyTable b_data need_data )) (PreH17 : (FrequencyTable ((@sublist Z) ((n - m )) (n) (values)) original_have )) (PreH18 : (ClearedByPrefix original_have values i have_data )) (PreH19 : (TableMatchScore need_data original_have matched )) (PreH20 : (CountedGoodWindows k values b_data ((n - m ) + 1 ) answer )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1096,7 +1356,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_37 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (original_need: (@list Z)) (need_data: (@list Z)) (i: Z) (matched: Z) (answer: Z)  (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (0 <= matched)) (PreH13 : (matched <= m)) (PreH14 : (0 <= answer)) (PreH15 : (answer <= ((n - m ) + 1 ))) (PreH16 : (FrequencyTable b_data original_need )) (PreH17 : (ClearedByPrefix original_need b_data i need_data )) (PreH18 : (CountedGoodWindows k values b_data ((n - m ) + 1 ) answer )),
   (IntArray.full b m b_data )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1115,7 +1375,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_38 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (original_need: (@list Z)) (need_data: (@list Z)) (i: Z) (matched: Z) (answer: Z)  (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (0 <= matched)) (PreH13 : (matched <= m)) (PreH14 : (0 <= answer)) (PreH15 : (answer <= ((n - m ) + 1 ))) (PreH16 : (FrequencyTable b_data original_need )) (PreH17 : (ClearedByPrefix original_need b_data i need_data )) (PreH18 : (CountedGoodWindows k values b_data ((n - m ) + 1 ) answer )),
   (IntArray.full ( &( "need" ) ) 1000001 ((@replace_Znth Z) ((Znth i b_data 0)) (0) (need_data)) )
   **  (IntArray.full b m b_data )
@@ -1132,6 +1392,25 @@ forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_39 :=
+forall (values: (@list Z)) (b_data: (@list Z)) (a: Z) (n: Z) (b: Z) (m: Z) (k: Z) (original_need: (@list Z)) (need_data: (@list Z)) (i: Z) (matched: Z) (answer: Z)  (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Z) (b_data)))) (PreH4 : (((@Zlength Z) (b_data)) <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (values)))) -> ((1 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth j b_data 0)) /\ ((Znth j b_data 0) <= 1000000)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (m = ((@Zlength Z) (b_data)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (0 <= matched)) (PreH13 : (matched <= m)) (PreH14 : (0 <= answer)) (PreH15 : (answer <= ((n - m ) + 1 ))) (PreH16 : (FrequencyTable b_data original_need )) (PreH17 : (ClearedByPrefix original_need b_data i need_data )) (PreH18 : (CountedGoodWindows k values b_data ((n - m ) + 1 ) answer )),
+  (IntArray.full ( &( "need" ) ) 1000001 ((@replace_Znth Z) ((Znth i b_data 0)) (0) (need_data)) )
+  **  (IntArray.full b m b_data )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "matched" ) )) # Int  |-> matched)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  (IntArray.full a n values )
+  **  (IntArray.full ( &( "have" ) ) 1000001 ((@repeat_Z Z) (0) (1000001)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -2910,6 +3189,18 @@ Axiom proof_of_solver_safety_wit_24 : solver_safety_wit_24.
 Axiom proof_of_solver_safety_wit_25 : solver_safety_wit_25.
 Axiom proof_of_solver_safety_wit_26 : solver_safety_wit_26.
 Axiom proof_of_solver_safety_wit_27 : solver_safety_wit_27.
+Axiom proof_of_solver_safety_wit_28 : solver_safety_wit_28.
+Axiom proof_of_solver_safety_wit_29 : solver_safety_wit_29.
+Axiom proof_of_solver_safety_wit_30 : solver_safety_wit_30.
+Axiom proof_of_solver_safety_wit_31 : solver_safety_wit_31.
+Axiom proof_of_solver_safety_wit_32 : solver_safety_wit_32.
+Axiom proof_of_solver_safety_wit_33 : solver_safety_wit_33.
+Axiom proof_of_solver_safety_wit_34 : solver_safety_wit_34.
+Axiom proof_of_solver_safety_wit_35 : solver_safety_wit_35.
+Axiom proof_of_solver_safety_wit_36 : solver_safety_wit_36.
+Axiom proof_of_solver_safety_wit_37 : solver_safety_wit_37.
+Axiom proof_of_solver_safety_wit_38 : solver_safety_wit_38.
+Axiom proof_of_solver_safety_wit_39 : solver_safety_wit_39.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

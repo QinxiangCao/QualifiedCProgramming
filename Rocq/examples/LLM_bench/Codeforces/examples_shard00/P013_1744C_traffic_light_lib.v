@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -60,7 +59,7 @@ Definition TrafficScanState
   FirstProcessedGreen s i next /\
   ProcessedTrafficMaximum current s i ans.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma traffic_scan_state_initial__initialization :
   forall (current : Z) (lights : list Z),
     1 <= Zlength lights ->

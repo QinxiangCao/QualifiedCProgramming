@@ -3,6 +3,65 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_matching_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (a: (@list Z)),
+ALL (b: (@list Z)),
+HoareFun ([ * i32;  * i32; i32;  * i32], i32)%ctype
+  (fun '((_ as pa), ((_ as pb), ((_ as n), (_ as cnt)))) =>
+  (EX (pa_spec: (@list Z))  (pb_spec: (@list Z)) ,
+  “ (Pre a b ) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= n))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i b 0)) /\ ((Znth i b 0) <= n))) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (b)) = n) ”
+  &&  “ (((@Zlength Z) (pa_spec)) = (n + 1 )) ”
+  &&  “ (((@Zlength Z) (pb_spec)) = (n + 1 )) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec 0) = i) /\ ((Znth (Znth i b 0) pb_spec 0) = i))) ”
+  &&  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+  **  (IntArray.undef_full cnt n )))
+  (fun '((_ as pa), ((_ as pb), ((_ as n), (_ as cnt)))) retval =>
+  (EX (pa_spec_2: (@list Z))  (pb_spec_2: (@list Z)) ,
+  “ (Spec a b retval ) ”
+  &&  “ (((@Zlength Z) (pa_spec_2)) = (n + 1 )) ”
+  &&  “ (((@Zlength Z) (pb_spec_2)) = (n + 1 )) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth (Znth i a 0) pa_spec_2 0) = i) /\ ((Znth (Znth i b 0) pb_spec_2 0) = i))) ”
+  &&  (IntArray.full pa (n + 1 ) pa_spec_2 )
+  **  (IntArray.full pb (n + 1 ) pb_spec_2 )
+  **  (IntArray.full_shape cnt n )))
+  F.
+End solver.
+Module memset.
+Definition default : naive_C_Rules.Spec ([ * void; i32; u32],  * void)%ctype :=
+  fun F =>
+HoareFun ([ * void; i32; u32],  * void)%ctype
+  (fun '((_ as dst), ((_ as c), (_ as n))) =>
+  (“ (0 <= n) ”
+  &&  “ (c = 0) ”
+  &&  (UCharArray.undef_full dst n )))
+  (fun '((_ as dst), ((_ as c), (_ as n))) retval =>
+  (“ (retval = dst) ”
+  &&  (UCharArray.full dst n ((@repeat_Z Z) (0) (n)) )))
+  F.
+End memset.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module memset.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memset" ) ) Specs.memset.default.
+End memset.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -222,6 +281,21 @@ forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (
 .
 
 Definition solver_safety_wit_9 :=
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z) (shift: Z)  (PreH1 : (Pre a b )) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (b)) = n)) (PreH6 : (1 <= v)) (PreH7 : (v <= n)) (PreH8 : (0 <= shift)) (PreH9 : (shift < n)) (PreH10 : (shift = ((((Znth v pa_spec 0) - (Znth v pb_spec 0) ) + n ) % ( n ) ))) (PreH11 : (PositionTable a pa_spec n )) (PreH12 : (PositionTable b pb_spec n )) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
+  (IntArray.full cnt n ((@replace_Znth Z) (shift) (((Znth shift counts 0) + 1 )) (counts)) )
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
 forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v > n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
   ((( &( "best" ) )) # Int  |->_)
   **  ((( &( "pa" ) )) # Ptr  |-> pa)
@@ -236,7 +310,7 @@ forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
 forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (v: Z)  (PreH1 : (v > n)) (PreH2 : (Pre a b )) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1 ))) (PreH9 : (PositionTable a pa_spec n )) (PreH10 : (PositionTable b pb_spec n )) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts )),
   ((( &( "s" ) )) # Int  |->_)
   **  ((( &( "best" ) )) # Int  |-> 0)
@@ -252,7 +326,7 @@ forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_12 :=
 forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : ((Znth s counts 0) > best)) (PreH2 : (s < n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (0 <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
   (IntArray.full cnt n counts )
   **  ((( &( "pa" ) )) # Ptr  |-> pa)
@@ -268,7 +342,23 @@ forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (
   &&  “ ((INT_MIN) <= (s + 1 )) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : ((Znth s counts 0) > best)) (PreH2 : (s < n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (0 <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
+  (IntArray.full cnt n counts )
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
+  **  ((( &( "s" ) )) # Int  |-> s)
+  **  ((( &( "best" ) )) # Int  |-> (Znth s counts 0))
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_14 :=
 forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : ((Znth s counts 0) <= best)) (PreH2 : (s < n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (0 <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
   (IntArray.full cnt n counts )
   **  ((( &( "pa" ) )) # Ptr  |-> pa)
@@ -282,6 +372,22 @@ forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (
 |--
   “ ((s + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (s + 1 )) ”
+.
+
+Definition solver_safety_wit_15 :=
+forall (a: (@list Z)) (b: (@list Z)) (pa: Z) (pb: Z) (n: Z) (cnt: Z) (pa_spec: (@list Z)) (pb_spec: (@list Z)) (counts: (@list Z)) (s: Z) (best: Z)  (PreH1 : ((Znth s counts 0) <= best)) (PreH2 : (s < n)) (PreH3 : (Pre a b )) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : (0 <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n )) (PreH11 : (PositionTable b pb_spec n )) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1 ) counts )) (PreH13 : (CountPrefixMaximum counts s best )),
+  (IntArray.full cnt n counts )
+  **  ((( &( "pa" ) )) # Ptr  |-> pa)
+  **  ((( &( "pb" ) )) # Ptr  |-> pb)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
+  **  ((( &( "s" ) )) # Int  |-> s)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  (IntArray.full pa (n + 1 ) pa_spec )
+  **  (IntArray.full pb (n + 1 ) pb_spec )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -899,6 +1005,9 @@ Axiom proof_of_solver_safety_wit_9 : solver_safety_wit_9.
 Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
 Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
 Axiom proof_of_solver_safety_wit_12 : solver_safety_wit_12.
+Axiom proof_of_solver_safety_wit_13 : solver_safety_wit_13.
+Axiom proof_of_solver_safety_wit_14 : solver_safety_wit_14.
+Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

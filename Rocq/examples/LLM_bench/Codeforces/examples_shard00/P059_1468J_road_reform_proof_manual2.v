@@ -47,7 +47,7 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_6_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_19_split_goal_1 : solver_safety_wit_19_split_goal_1.
+Lemma proof_of_solver_safety_wit_25_split_goal_1 : solver_safety_wit_25_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -55,16 +55,16 @@ Proof.
   int_auto; lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_19_split_goal_2 : solver_safety_wit_19_split_goal_2.
+Lemma proof_of_solver_safety_wit_25_split_goal_2 : solver_safety_wit_25_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Lemma proof_of_solver_safety_wit_25 : solver_safety_wit_25.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_19_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_19_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_25_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_25_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
@@ -470,9 +470,10 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
 Proof.
-aggressive_pre_process.
- Goal_apply proof_of_solver_entail_wit_5_split_goal_1.
- Goal_apply proof_of_solver_entail_wit_5_split_goal_2.
+  aggressive_pre_process.
+  - apply derivable1_andp_elim1.
+  - apply dump_spatial_left. lia.
+  - apply dump_spatial_left. reflexivity.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6_split_goal_1 : solver_entail_wit_6_split_goal_1.
@@ -788,8 +789,9 @@ Qed.
 
 Lemma proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure.
 Proof.
-  aggressive_pre_process.
-  Goal_apply proof_of_solver_partial_solve_wit_2_pure_split_goal_1.
+  unfold solver_partial_solve_wit_2_pure.
+  right.
+  exact proof_of_solver_partial_solve_wit_2_pure_split_goal_1.
 Qed.
 
 

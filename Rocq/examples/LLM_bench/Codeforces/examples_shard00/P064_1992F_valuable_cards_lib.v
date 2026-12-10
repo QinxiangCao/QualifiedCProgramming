@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -154,7 +153,7 @@ Definition ValuableAlignedHistory
             (Znth (k + 1) starts 0 + 1) a)) /\
     ValuablePartitionAlignment x a processed segments starts.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 Lemma valuable_partition_alignment_initial : forall x a,
   ValuablePartitionAlignment x a 0 1 (0 :: nil).
@@ -216,10 +215,7 @@ Proof.
   - apply valuable_partition_alignment_initial.
 Qed.
 
-Require Import Coq.ZArith.Zquot.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import Zquot Psatz Permutation Classical_Prop.
 Lemma valuable_initial_states__initialization :
   forall (x : Z) (a : list Z),
     2 <= x ->

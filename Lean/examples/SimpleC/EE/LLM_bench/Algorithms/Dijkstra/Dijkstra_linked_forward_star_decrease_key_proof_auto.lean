@@ -19,6 +19,9 @@ theorem proof_of_dijkstra_linked_forward_star_init_safety_wit_4 : SimpleC.EE.LLM
 theorem proof_of_dijkstra_linked_forward_star_init_safety_wit_5 : SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_init_safety_wit_5 := by
   sorry
 
+theorem proof_of_dijkstra_linked_forward_star_init_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_init_safety_wit_6 := by
+  sorry
+
 theorem proof_of_dijkstra_linked_forward_star_init_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_init_partial_solve_wit_1 := by
   sorry
 
@@ -116,6 +119,9 @@ theorem proof_of_dijkstra_linked_forward_star_decrease_key_safety_wit_30 : Simpl
   sorry
 
 theorem proof_of_dijkstra_linked_forward_star_decrease_key_safety_wit_31 : SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_safety_wit_31 := by
+  sorry
+
+theorem proof_of_dijkstra_linked_forward_star_decrease_key_safety_wit_32 : SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_safety_wit_32 := by
   sorry
 
 theorem proof_of_dijkstra_linked_forward_star_decrease_key_return_wit_1 : SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_return_wit_1 := by

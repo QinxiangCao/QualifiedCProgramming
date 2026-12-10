@@ -1,7 +1,6 @@
-Require Import Coq.Arith.EqNat.
-Require Import Coq.Lists.List.
-Require Import Coq.Numbers.BinNums.
-Require Import Coq.PArith.BinPosDef.
+From Stdlib Require Import EqNat List.
+From Corelib Require Import BinNums.
+From Stdlib Require Import BinPosDef.
 Require Import Logic.lib.PTree.
 
 Section StructOfCancel.

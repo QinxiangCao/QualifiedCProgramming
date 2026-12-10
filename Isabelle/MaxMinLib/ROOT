@@ -1,0 +1,11 @@
+session MaxMinLib = SetsClass +
+  options [quick_and_dirty = false, threads = 1, parallel_proofs = 0]
+  theories
+    MaxMin
+    MaxMin_Interface
+
+session MaxMinLib_Tests in "Tests" = MaxMinLib +
+  options [quick_and_dirty = false, threads = 1, parallel_proofs = 0]
+  theories
+    MaxMin_Test
+    Notation_Test

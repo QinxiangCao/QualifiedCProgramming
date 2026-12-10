@@ -200,6 +200,6 @@ theorem uint_array_strategy104_correctness : SimpleC.EE.QCP_demos_LLM.generated.
   unfold SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy104
   pre_process_default
   sep_apply (proofRules.UIntArray.full_to_undef_full p n l)
-  entailer!
+  cancel
 
 end SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_proof

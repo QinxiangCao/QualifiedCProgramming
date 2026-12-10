@@ -52,15 +52,21 @@ theorem proof_of_solver_entail_wit_3_2 : solver_entail_wit_3_2 := by
     exact proof_of_solver_entail_wit_3_2_split_goal_1 piles n c h1 h2 h3 h4 h5 h6 h7 h8 h9
 
 theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
-  right
-  intro piles n c H1 H2 H3 H4 H5 H6 H7 H8 H9
-  split_pure_spatial
-  · cancel
-  · dump_pre_spatial
+  unfold solver_entail_wit_2
+  intro piles a n c H1 H2 H3 H4 H5 H6 H7 H8 H9
+  have hp : ∀ k, 0 ≤ k ∧ k < c + 1 → Znth k piles 0 = 1 := by
     intro k hk
     by_cases he : k = c
     · subst k; exact H1
     · exact H9 k ⟨hk.1,by omega⟩
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial
+    all_goals first
+      | assumption
+      | exact hp
+      | (change 0 ≤ c + 1; omega)
+      | (change c + 1 ≤ n; omega)
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   unfold solver_return_wit_1

@@ -25,12 +25,12 @@ theorem proof_of_check_dict_case_safety_wit_39_split_goal_1 : SimpleC.EE.QCP_dem
 theorem proof_of_check_dict_case_safety_wit_39_split_goal_2 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_39_split_goal_2 := by
   LLM_pre_process (first | omega | int_auto)
 
-theorem proof_of_check_dict_case_safety_wit_40_split_goal_1 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_40_split_goal_1 := by
+theorem proof_of_check_dict_case_safety_wit_41_split_goal_1 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_41_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
   have hrow := PreH16 k ⟨PreH11, PreH12⟩
   entailer_with (int_auto)
 
-theorem proof_of_check_dict_case_safety_wit_40_split_goal_2 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_40_split_goal_2 := by
+theorem proof_of_check_dict_case_safety_wit_41_split_goal_2 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_41_split_goal_2 := by
   LLM_pre_process (first | omega | int_auto)
 
 theorem proof_of_check_dict_case_entail_wit_2_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_entail_wit_2_split_goal_spatial := by
@@ -157,14 +157,14 @@ theorem proof_of_check_dict_case_safety_wit_39 : SimpleC.EE.QCP_demos_LLM.CharPt
     | exact hs
     | constructor
 
-theorem proof_of_check_dict_case_safety_wit_40 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_40 := by
+theorem proof_of_check_dict_case_safety_wit_41 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_41 := by
   right
   intro rows keys dict_size k isupper islower i row_ptr PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 state hs
   repeat' first
-    | exact proof_of_check_dict_case_safety_wit_40_split_goal_1 rows keys dict_size k isupper islower i row_ptr PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 state hs
-    | exact proof_of_check_dict_case_safety_wit_40_split_goal_1 rows keys dict_size k isupper islower i row_ptr PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
-    | exact proof_of_check_dict_case_safety_wit_40_split_goal_2 rows keys dict_size k isupper islower i row_ptr PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 state hs
-    | exact proof_of_check_dict_case_safety_wit_40_split_goal_2 rows keys dict_size k isupper islower i row_ptr PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+    | exact proof_of_check_dict_case_safety_wit_41_split_goal_1 rows keys dict_size k isupper islower i row_ptr PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 state hs
+    | exact proof_of_check_dict_case_safety_wit_41_split_goal_1 rows keys dict_size k isupper islower i row_ptr PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+    | exact proof_of_check_dict_case_safety_wit_41_split_goal_2 rows keys dict_size k isupper islower i row_ptr PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 state hs
+    | exact proof_of_check_dict_case_safety_wit_41_split_goal_2 rows keys dict_size k isupper islower i row_ptr PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
     | exact hs.2
     | exact hs
     | constructor

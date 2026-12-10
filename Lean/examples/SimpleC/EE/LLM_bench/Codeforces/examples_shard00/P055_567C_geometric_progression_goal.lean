@@ -550,6 +550,24 @@ forall (PreH1 : (i < n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solver_safety_wit_3 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (a : Int) (vals : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= 200000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) ,
+  (int64Array.seg vals (0 : Int) (i + 1) (((@sublist Int) ((0 : Int)) (i) (values)) ++ ((Znth i values (0 : Int)) :: (@List.nil Int))))
+  ** (int64Array.undef_seg vals (i + 1) n)
+  ** (int64Array.full input n values)
+  ** (int64Array.seg a (0 : Int) (i + 1) (((@sublist Int) ((0 : Int)) (i) (values)) ++ ((Znth i values (0 : Int)) :: (@List.nil Int))))
+  ** (int64Array.undef_seg a (i + 1) n)
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_4 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (a : Int) (vals : Int) (sorted : (List Int)) ,
 forall (PreH1 : (Permutation values sorted)) (PreH2 : (increasing sorted)) (PreH3 : (((@Zlength Int) (sorted)) = n)) (PreH4 : (a ≠ (0 : Int))) (PreH5 : (vals ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) ,
   ((( &( "un" ) )) # Int |->_)
@@ -565,7 +583,7 @@ forall (PreH1 : (Permutation values sorted)) (PreH2 : (increasing sorted)) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_4 : Prop :=
+noncomputable def solver_safety_wit_5 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (a : Int) (vals : Int) (sorted : (List Int)) ,
 forall (PreH1 : (Permutation values sorted)) (PreH2 : (increasing sorted)) (PreH3 : (((@Zlength Int) (sorted)) = n)) (PreH4 : (a ≠ (0 : Int))) (PreH5 : (vals ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -582,7 +600,7 @@ forall (PreH1 : (Permutation values sorted)) (PreH2 : (increasing sorted)) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_6 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= 200000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH10 : (((@Zlength Int) (sorted)) = n)) (PreH11 : (((@Zlength Int) (storage)) = n)) (PreH12 : (Permutation values sorted)) (PreH13 : (increasing sorted)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= n)) (PreH16 : ((0 : Int) <= un)) (PreH17 : (un <= i)) (PreH18 : (CompressionState sorted i un storage)) ,
   ((( &( "input" ) )) # Ptr |-> (input))
@@ -599,7 +617,7 @@ forall (PreH1 : (i < n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
 forall (PreH1 : (i ≠ (0 : Int))) (PreH2 : (i < n)) (PreH3 : (a ≠ (0 : Int))) (PreH4 : (vals ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH11 : (((@Zlength Int) (sorted)) = n)) (PreH12 : (((@Zlength Int) (storage)) = n)) (PreH13 : (Permutation values sorted)) (PreH14 : (increasing sorted)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= un)) (PreH18 : (un <= i)) (PreH19 : (CompressionState sorted i un storage)) ,
   (int64Array.full vals n storage)
@@ -616,7 +634,7 @@ forall (PreH1 : (i ≠ (0 : Int))) (PreH2 : (i < n)) (PreH3 : (a ≠ (0 : Int)))
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
 forall (PreH1 : (i ≠ (0 : Int))) (PreH2 : (i < n)) (PreH3 : (a ≠ (0 : Int))) (PreH4 : (vals ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH11 : (((@Zlength Int) (sorted)) = n)) (PreH12 : (((@Zlength Int) (storage)) = n)) (PreH13 : (Permutation values sorted)) (PreH14 : (increasing sorted)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= un)) (PreH18 : (un <= i)) (PreH19 : (CompressionState sorted i un storage)) ,
   (int64Array.full vals n storage)
@@ -633,26 +651,9 @@ forall (PreH1 : (i ≠ (0 : Int))) (PreH2 : (i < n)) (PreH3 : (a ≠ (0 : Int)))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
-  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
-forall (PreH1 : (i = (0 : Int))) (PreH2 : (i < n)) (PreH3 : (a ≠ (0 : Int))) (PreH4 : (vals ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH11 : (((@Zlength Int) (sorted)) = n)) (PreH12 : (((@Zlength Int) (storage)) = n)) (PreH13 : (Permutation values sorted)) (PreH14 : (increasing sorted)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= un)) (PreH18 : (un <= i)) (PreH19 : (CompressionState sorted i un storage)) ,
-  (int64Array.full vals n ((@replace_Znth Int) (un) ((Znth i storage (0 : Int))) (storage)))
-  ** ((( &( "input" ) )) # Ptr |-> (input))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int64 |-> (k))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "vals" ) )) # Ptr |-> (vals))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "un" ) )) # Int |-> (un))
-  ** (int64Array.full input n values)
-  ** (int64Array.full a n values)
-|--
-  “ ((un + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (un + 1)) ”
-
 noncomputable def solver_safety_wit_9 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
-forall (PreH1 : ((Znth i storage (0 : Int)) ≠ (Znth (i - 1) storage (0 : Int)))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (a ≠ (0 : Int))) (PreH5 : (vals ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH12 : (((@Zlength Int) (sorted)) = n)) (PreH13 : (((@Zlength Int) (storage)) = n)) (PreH14 : (Permutation values sorted)) (PreH15 : (increasing sorted)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= un)) (PreH19 : (un <= i)) (PreH20 : (CompressionState sorted i un storage)) ,
+forall (PreH1 : (i = (0 : Int))) (PreH2 : (i < n)) (PreH3 : (a ≠ (0 : Int))) (PreH4 : (vals ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH11 : (((@Zlength Int) (sorted)) = n)) (PreH12 : (((@Zlength Int) (storage)) = n)) (PreH13 : (Permutation values sorted)) (PreH14 : (increasing sorted)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= un)) (PreH18 : (un <= i)) (PreH19 : (CompressionState sorted i un storage)) ,
   (int64Array.full vals n ((@replace_Znth Int) (un) ((Znth i storage (0 : Int))) (storage)))
   ** ((( &( "input" ) )) # Ptr |-> (input))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -677,6 +678,57 @@ forall (PreH1 : (i = (0 : Int))) (PreH2 : (i < n)) (PreH3 : (a ≠ (0 : Int))) (
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "vals" ) )) # Ptr |-> (vals))
   ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** (int64Array.full input n values)
+  ** (int64Array.full a n values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
+forall (PreH1 : ((Znth i storage (0 : Int)) ≠ (Znth (i - 1) storage (0 : Int)))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (a ≠ (0 : Int))) (PreH5 : (vals ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH12 : (((@Zlength Int) (sorted)) = n)) (PreH13 : (((@Zlength Int) (storage)) = n)) (PreH14 : (Permutation values sorted)) (PreH15 : (increasing sorted)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= un)) (PreH19 : (un <= i)) (PreH20 : (CompressionState sorted i un storage)) ,
+  (int64Array.full vals n ((@replace_Znth Int) (un) ((Znth i storage (0 : Int))) (storage)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** (int64Array.full input n values)
+  ** (int64Array.full a n values)
+|--
+  “ ((un + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (un + 1)) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
+forall (PreH1 : ((Znth i storage (0 : Int)) ≠ (Znth (i - 1) storage (0 : Int)))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (a ≠ (0 : Int))) (PreH5 : (vals ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH12 : (((@Zlength Int) (sorted)) = n)) (PreH13 : (((@Zlength Int) (storage)) = n)) (PreH14 : (Permutation values sorted)) (PreH15 : (increasing sorted)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= un)) (PreH19 : (un <= i)) (PreH20 : (CompressionState sorted i un storage)) ,
+  (int64Array.full vals n ((@replace_Znth Int) (un) ((Znth i storage (0 : Int))) (storage)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** (int64Array.full input n values)
+  ** (int64Array.full a n values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_13 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
+forall (PreH1 : (i = (0 : Int))) (PreH2 : (i < n)) (PreH3 : (a ≠ (0 : Int))) (PreH4 : (vals ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH11 : (((@Zlength Int) (sorted)) = n)) (PreH12 : (((@Zlength Int) (storage)) = n)) (PreH13 : (Permutation values sorted)) (PreH14 : (increasing sorted)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= un)) (PreH18 : (un <= i)) (PreH19 : (CompressionState sorted i un storage)) ,
+  (int64Array.full vals n ((@replace_Znth Int) (un) ((Znth i storage (0 : Int))) (storage)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "un" ) )) # Int |-> ((un + 1)))
   ** (int64Array.full input n values)
   ** (int64Array.full a n values)
@@ -684,7 +736,24 @@ forall (PreH1 : (i = (0 : Int))) (PreH2 : (i < n)) (PreH3 : (a ≠ (0 : Int))) (
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
+forall (PreH1 : (i = (0 : Int))) (PreH2 : (i < n)) (PreH3 : (a ≠ (0 : Int))) (PreH4 : (vals ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH11 : (((@Zlength Int) (sorted)) = n)) (PreH12 : (((@Zlength Int) (storage)) = n)) (PreH13 : (Permutation values sorted)) (PreH14 : (increasing sorted)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= un)) (PreH18 : (un <= i)) (PreH19 : (CompressionState sorted i un storage)) ,
+  (int64Array.full vals n ((@replace_Znth Int) (un) ((Znth i storage (0 : Int))) (storage)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "un" ) )) # Int |-> ((un + 1)))
+  ** (int64Array.full input n values)
+  ** (int64Array.full a n values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
 forall (PreH1 : ((Znth i storage (0 : Int)) ≠ (Znth (i - 1) storage (0 : Int)))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (a ≠ (0 : Int))) (PreH5 : (vals ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH12 : (((@Zlength Int) (sorted)) = n)) (PreH13 : (((@Zlength Int) (storage)) = n)) (PreH14 : (Permutation values sorted)) (PreH15 : (increasing sorted)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= un)) (PreH19 : (un <= i)) (PreH20 : (CompressionState sorted i un storage)) ,
   (int64Array.full vals n ((@replace_Znth Int) (un) ((Znth i storage (0 : Int))) (storage)))
@@ -701,7 +770,24 @@ forall (PreH1 : ((Znth i storage (0 : Int)) ≠ (Znth (i - 1) storage (0 : Int))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
+forall (PreH1 : ((Znth i storage (0 : Int)) ≠ (Znth (i - 1) storage (0 : Int)))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (a ≠ (0 : Int))) (PreH5 : (vals ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH12 : (((@Zlength Int) (sorted)) = n)) (PreH13 : (((@Zlength Int) (storage)) = n)) (PreH14 : (Permutation values sorted)) (PreH15 : (increasing sorted)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= un)) (PreH19 : (un <= i)) (PreH20 : (CompressionState sorted i un storage)) ,
+  (int64Array.full vals n ((@replace_Znth Int) (un) ((Znth i storage (0 : Int))) (storage)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "un" ) )) # Int |-> ((un + 1)))
+  ** (int64Array.full input n values)
+  ** (int64Array.full a n values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
 forall (PreH1 : ((Znth i storage (0 : Int)) = (Znth (i - 1) storage (0 : Int)))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (a ≠ (0 : Int))) (PreH5 : (vals ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH12 : (((@Zlength Int) (sorted)) = n)) (PreH13 : (((@Zlength Int) (storage)) = n)) (PreH14 : (Permutation values sorted)) (PreH15 : (increasing sorted)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= un)) (PreH19 : (un <= i)) (PreH20 : (CompressionState sorted i un storage)) ,
   (int64Array.full vals n storage)
@@ -718,7 +804,24 @@ forall (PreH1 : ((Znth i storage (0 : Int)) = (Znth (i - 1) storage (0 : Int))))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
+forall (PreH1 : ((Znth i storage (0 : Int)) = (Znth (i - 1) storage (0 : Int)))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (a ≠ (0 : Int))) (PreH5 : (vals ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH12 : (((@Zlength Int) (sorted)) = n)) (PreH13 : (((@Zlength Int) (storage)) = n)) (PreH14 : (Permutation values sorted)) (PreH15 : (increasing sorted)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= un)) (PreH19 : (un <= i)) (PreH20 : (CompressionState sorted i un storage)) ,
+  (int64Array.full vals n storage)
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** (int64Array.full input n values)
+  ** (int64Array.full a n values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (a : Int) (vals : Int) (un : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (a ≠ (0 : Int))) (PreH4 : (vals ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : (1 <= un)) (PreH11 : (un <= n)) (PreH12 : (((@Zlength Int) (sorted)) = n)) (PreH13 : (((@Zlength Int) (keys)) = un)) (PreH14 : (((@Zlength Int) (tail)) = (n - un))) (PreH15 : (Permutation values sorted)) (PreH16 : (increasing sorted)) (PreH17 : (UniqueKeys sorted keys)) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH19 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -740,7 +843,7 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (index : Int) ,
 forall (PreH1 : (a ≠ (0 : Int))) (PreH2 : (vals ≠ (0 : Int))) (PreH3 : (left ≠ (0 : Int))) (PreH4 : (right ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : (1 <= un)) (PreH11 : (un <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (((@Zlength Int) (sorted)) = n)) (PreH15 : (((@Zlength Int) (keys)) = un)) (PreH16 : (((@Zlength Int) (tail)) = (n - un))) (PreH17 : (((@Zlength Int) (left_data)) = un)) (PreH18 : (((@Zlength Int) (right_data)) = un)) (PreH19 : (Permutation values sorted)) (PreH20 : (increasing sorted)) (PreH21 : (UniqueKeys sorted keys)) (PreH22 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH23 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH24 : ((0 : Int) <= index)) (PreH25 : (index < un)) (PreH26 : (KeyAt keys (Znth i values (0 : Int)) index)) (PreH27 : (RightBuildState values i keys right_data)) (PreH28 : (left_data = ((@repeat_Z Int) ((0 : Int)) (un)))) (PreH29 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= i)))) ,
   (int64Array.full right un right_data)
@@ -763,7 +866,30 @@ forall (PreH1 : (a ≠ (0 : Int))) (PreH2 : (vals ≠ (0 : Int))) (PreH3 : (left
   “ (((Znth index right_data (0 : Int)) + 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= ((Znth index right_data (0 : Int)) + 1)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (index : Int) ,
+forall (PreH1 : (a ≠ (0 : Int))) (PreH2 : (vals ≠ (0 : Int))) (PreH3 : (left ≠ (0 : Int))) (PreH4 : (right ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : (1 <= un)) (PreH11 : (un <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (((@Zlength Int) (sorted)) = n)) (PreH15 : (((@Zlength Int) (keys)) = un)) (PreH16 : (((@Zlength Int) (tail)) = (n - un))) (PreH17 : (((@Zlength Int) (left_data)) = un)) (PreH18 : (((@Zlength Int) (right_data)) = un)) (PreH19 : (Permutation values sorted)) (PreH20 : (increasing sorted)) (PreH21 : (UniqueKeys sorted keys)) (PreH22 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH23 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH24 : ((0 : Int) <= index)) (PreH25 : (index < un)) (PreH26 : (KeyAt keys (Znth i values (0 : Int)) index)) (PreH27 : (RightBuildState values i keys right_data)) (PreH28 : (left_data = ((@repeat_Z Int) ((0 : Int)) (un)))) (PreH29 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= i)))) ,
+  (int64Array.full right un right_data)
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "index" ) )) # Int |-> (index))
+  ** (int64Array.full input n values)
+  ** (int64Array.full a n values)
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.seg vals un n tail)
+  ** (int64Array.full left un left_data)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (index : Int) ,
 forall (PreH1 : (a ≠ (0 : Int))) (PreH2 : (vals ≠ (0 : Int))) (PreH3 : (left ≠ (0 : Int))) (PreH4 : (right ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : (1 <= un)) (PreH11 : (un <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (((@Zlength Int) (sorted)) = n)) (PreH15 : (((@Zlength Int) (keys)) = un)) (PreH16 : (((@Zlength Int) (tail)) = (n - un))) (PreH17 : (((@Zlength Int) (left_data)) = un)) (PreH18 : (((@Zlength Int) (right_data)) = un)) (PreH19 : (Permutation values sorted)) (PreH20 : (increasing sorted)) (PreH21 : (UniqueKeys sorted keys)) (PreH22 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH23 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH24 : ((0 : Int) <= index)) (PreH25 : (index < un)) (PreH26 : (KeyAt keys (Znth i values (0 : Int)) index)) (PreH27 : (RightBuildState values i keys right_data)) (PreH28 : (left_data = ((@repeat_Z Int) ((0 : Int)) (un)))) (PreH29 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= i)))) ,
   (int64Array.full right un ((@replace_Znth Int) (index) (((Znth index right_data (0 : Int)) + 1)) (right_data)))
@@ -785,7 +911,29 @@ forall (PreH1 : (a ≠ (0 : Int))) (PreH2 : (vals ≠ (0 : Int))) (PreH3 : (left
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (index : Int) ,
+forall (PreH1 : (a ≠ (0 : Int))) (PreH2 : (vals ≠ (0 : Int))) (PreH3 : (left ≠ (0 : Int))) (PreH4 : (right ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : (1 <= un)) (PreH11 : (un <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (((@Zlength Int) (sorted)) = n)) (PreH15 : (((@Zlength Int) (keys)) = un)) (PreH16 : (((@Zlength Int) (tail)) = (n - un))) (PreH17 : (((@Zlength Int) (left_data)) = un)) (PreH18 : (((@Zlength Int) (right_data)) = un)) (PreH19 : (Permutation values sorted)) (PreH20 : (increasing sorted)) (PreH21 : (UniqueKeys sorted keys)) (PreH22 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH23 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH24 : ((0 : Int) <= index)) (PreH25 : (index < un)) (PreH26 : (KeyAt keys (Znth i values (0 : Int)) index)) (PreH27 : (RightBuildState values i keys right_data)) (PreH28 : (left_data = ((@repeat_Z Int) ((0 : Int)) (un)))) (PreH29 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= i)))) ,
+  (int64Array.full right un ((@replace_Znth Int) (index) (((Znth index right_data (0 : Int)) + 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full input n values)
+  ** (int64Array.full a n values)
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.seg vals un n tail)
+  ** (int64Array.full left un left_data)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : (((@Zlength Int) (sorted)) = n)) (PreH14 : (((@Zlength Int) (keys)) = un)) (PreH15 : (((@Zlength Int) (tail)) = (n - un))) (PreH16 : (((@Zlength Int) (left_data)) = un)) (PreH17 : (((@Zlength Int) (right_data)) = un)) (PreH18 : (Permutation values sorted)) (PreH19 : (increasing sorted)) (PreH20 : (UniqueKeys sorted keys)) (PreH21 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH22 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i <= n)) (PreH25 : (RightBuildState values i keys right_data)) (PreH26 : (left_data = ((@repeat_Z Int) ((0 : Int)) (un)))) (PreH27 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= i)))) ,
   ((( &( "ans" ) )) # Int64 |->_)
@@ -807,7 +955,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : In
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : (((@Zlength Int) (sorted)) = n)) (PreH14 : (((@Zlength Int) (keys)) = un)) (PreH15 : (((@Zlength Int) (tail)) = (n - un))) (PreH16 : (((@Zlength Int) (left_data)) = un)) (PreH17 : (((@Zlength Int) (right_data)) = un)) (PreH18 : (Permutation values sorted)) (PreH19 : (increasing sorted)) (PreH20 : (UniqueKeys sorted keys)) (PreH21 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH22 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i <= n)) (PreH25 : (RightBuildState values i keys right_data)) (PreH26 : (left_data = ((@repeat_Z Int) ((0 : Int)) (un)))) (PreH27 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= i)))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -830,7 +978,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : In
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) ,
 forall (PreH1 : (a ≠ (0 : Int))) (PreH2 : (vals ≠ (0 : Int))) (PreH3 : (left ≠ (0 : Int))) (PreH4 : (right ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : (1 <= un)) (PreH11 : (un <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= ((n * n) * n))) (PreH16 : (((@Zlength Int) (sorted)) = n)) (PreH17 : (((@Zlength Int) (keys)) = un)) (PreH18 : (((@Zlength Int) (tail)) = (n - un))) (PreH19 : (((@Zlength Int) (left_data)) = un)) (PreH20 : (((@Zlength Int) (right_data)) = un)) (PreH21 : (Permutation values sorted)) (PreH22 : (increasing sorted)) (PreH23 : (UniqueKeys sorted keys)) (PreH24 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH26 : ((0 : Int) <= ix)) (PreH27 : (ix < un)) (PreH28 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH29 : (CountingState k values i keys left_data right_data ans)) (PreH30 : (1 <= (Znth ix right_data (0 : Int)))) (PreH31 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH32 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
   (int64Array.full right un right_data)
@@ -854,7 +1002,31 @@ forall (PreH1 : (a ≠ (0 : Int))) (PreH2 : (vals ≠ (0 : Int))) (PreH3 : (left
   “ (((Znth ix right_data (0 : Int)) - 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= ((Znth ix right_data (0 : Int)) - 1)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_27 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) ,
+forall (PreH1 : (a ≠ (0 : Int))) (PreH2 : (vals ≠ (0 : Int))) (PreH3 : (left ≠ (0 : Int))) (PreH4 : (right ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : (1 <= un)) (PreH11 : (un <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= ((n * n) * n))) (PreH16 : (((@Zlength Int) (sorted)) = n)) (PreH17 : (((@Zlength Int) (keys)) = un)) (PreH18 : (((@Zlength Int) (tail)) = (n - un))) (PreH19 : (((@Zlength Int) (left_data)) = un)) (PreH20 : (((@Zlength Int) (right_data)) = un)) (PreH21 : (Permutation values sorted)) (PreH22 : (increasing sorted)) (PreH23 : (UniqueKeys sorted keys)) (PreH24 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH26 : ((0 : Int) <= ix)) (PreH27 : (ix < un)) (PreH28 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH29 : (CountingState k values i keys left_data right_data ans)) (PreH30 : (1 <= (Znth ix right_data (0 : Int)))) (PreH31 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH32 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full right un right_data)
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** ((( &( "ix" ) )) # Int |-> (ix))
+  ** (int64Array.full input n values)
+  ** (int64Array.full a n values)
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.seg vals un n tail)
+  ** (int64Array.full left un left_data)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_28 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) ,
 forall (PreH1 : (a ≠ (0 : Int))) (PreH2 : (vals ≠ (0 : Int))) (PreH3 : (left ≠ (0 : Int))) (PreH4 : (right ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : (1 <= un)) (PreH11 : (un <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= ((n * n) * n))) (PreH16 : (((@Zlength Int) (sorted)) = n)) (PreH17 : (((@Zlength Int) (keys)) = un)) (PreH18 : (((@Zlength Int) (tail)) = (n - un))) (PreH19 : (((@Zlength Int) (left_data)) = un)) (PreH20 : (((@Zlength Int) (right_data)) = un)) (PreH21 : (Permutation values sorted)) (PreH22 : (increasing sorted)) (PreH23 : (UniqueKeys sorted keys)) (PreH24 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH26 : ((0 : Int) <= ix)) (PreH27 : (ix < un)) (PreH28 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH29 : (CountingState k values i keys left_data right_data ans)) (PreH30 : (1 <= (Znth ix right_data (0 : Int)))) (PreH31 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH32 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
   (int64Array.full a n values)
@@ -878,7 +1050,7 @@ forall (PreH1 : (a ≠ (0 : Int))) (PreH2 : (vals ≠ (0 : Int))) (PreH3 : (left
   “ (((Znth i values (0 : Int)) ≠ (-9223372036854775808)) ∨ (k ≠ (-1))) ” &&
   “ (k ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_29 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) ,
 forall (PreH1 : (a ≠ (0 : Int))) (PreH2 : (vals ≠ (0 : Int))) (PreH3 : (left ≠ (0 : Int))) (PreH4 : (right ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : (1 <= un)) (PreH11 : (un <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= ((n * n) * n))) (PreH16 : (((@Zlength Int) (sorted)) = n)) (PreH17 : (((@Zlength Int) (keys)) = un)) (PreH18 : (((@Zlength Int) (tail)) = (n - un))) (PreH19 : (((@Zlength Int) (left_data)) = un)) (PreH20 : (((@Zlength Int) (right_data)) = un)) (PreH21 : (Permutation values sorted)) (PreH22 : (increasing sorted)) (PreH23 : (UniqueKeys sorted keys)) (PreH24 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH26 : ((0 : Int) <= ix)) (PreH27 : (ix < un)) (PreH28 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH29 : (CountingState k values i keys left_data right_data ans)) (PreH30 : (1 <= (Znth ix right_data (0 : Int)))) (PreH31 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH32 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
   (int64Array.full a n values)
@@ -902,7 +1074,7 @@ forall (PreH1 : (a ≠ (0 : Int))) (PreH2 : (vals ≠ (0 : Int))) (PreH3 : (left
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_30 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) ,
 forall (PreH1 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= ans)) (PreH16 : (ans <= ((n * n) * n))) (PreH17 : (((@Zlength Int) (sorted)) = n)) (PreH18 : (((@Zlength Int) (keys)) = un)) (PreH19 : (((@Zlength Int) (tail)) = (n - un))) (PreH20 : (((@Zlength Int) (left_data)) = un)) (PreH21 : (((@Zlength Int) (right_data)) = un)) (PreH22 : (Permutation values sorted)) (PreH23 : (increasing sorted)) (PreH24 : (UniqueKeys sorted keys)) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH26 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH27 : ((0 : Int) <= ix)) (PreH28 : (ix < un)) (PreH29 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH30 : (CountingState k values i keys left_data right_data ans)) (PreH31 : (1 <= (Znth ix right_data (0 : Int)))) (PreH32 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
   (int64Array.full a n values)
@@ -927,7 +1099,7 @@ forall (PreH1 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH2 : (a �
   “ (((Znth i values (0 : Int)) ≠ (-9223372036854775808)) ∨ (k ≠ (-1))) ” &&
   “ (k ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) ,
 forall (PreH1 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= ans)) (PreH16 : (ans <= ((n * n) * n))) (PreH17 : (((@Zlength Int) (sorted)) = n)) (PreH18 : (((@Zlength Int) (keys)) = un)) (PreH19 : (((@Zlength Int) (tail)) = (n - un))) (PreH20 : (((@Zlength Int) (left_data)) = un)) (PreH21 : (((@Zlength Int) (right_data)) = un)) (PreH22 : (Permutation values sorted)) (PreH23 : (increasing sorted)) (PreH24 : (UniqueKeys sorted keys)) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH26 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH27 : ((0 : Int) <= ix)) (PreH28 : (ix < un)) (PreH29 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH30 : (CountingState k values i keys left_data right_data ans)) (PreH31 : (1 <= (Znth ix right_data (0 : Int)))) (PreH32 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
   (int64Array.full a n values)
@@ -953,7 +1125,7 @@ forall (PreH1 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH2 : (a �
   “ (((Znth i values (0 : Int)) * k) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= ((Znth i values (0 : Int)) * k)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -1011,7 +1183,7 @@ forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values 
   “ ((-9223372036854775808) <= (ans + ((Znth retval left_data (0 : Int)) * (Znth retval_2 ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)) (0 : Int))))) ”
 )
 
-noncomputable def solver_safety_wit_23_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_32_split_goal_1 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
   (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
@@ -1038,7 +1210,7 @@ forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values 
 |--
   “ ((ans + ((Znth retval left_data (0 : Int)) * (Znth retval_2 ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)) (0 : Int)))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_23_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_32_split_goal_2 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
   (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
@@ -1065,7 +1237,7 @@ forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values 
 |--
   “ ((-9223372036854775808) <= (ans + ((Znth retval left_data (0 : Int)) * (Znth retval_2 ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)) (0 : Int))))) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_33 : Prop :=
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -1123,7 +1295,7 @@ forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values 
   “ ((-9223372036854775808) <= ((Znth retval left_data (0 : Int)) * (Znth retval_2 ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_24_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_33_split_goal_1 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
   (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
@@ -1150,7 +1322,7 @@ forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values 
 |--
   “ (((Znth retval left_data (0 : Int)) * (Znth retval_2 ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_24_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_33_split_goal_2 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
   (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
@@ -1177,226 +1349,13 @@ forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values 
 |--
   “ ((-9223372036854775808) <= ((Znth retval left_data (0 : Int)) * (Znth retval_2 ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)) (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
-  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
-forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
-  (int64Array.full left un left_data)
-  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
-  ** (int64Array.seg vals (0 : Int) un keys)
-  ** (int64Array.full a n values)
-  ** ((( &( "input" ) )) # Ptr |-> (input))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int64 |-> (k))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "vals" ) )) # Ptr |-> (vals))
-  ** ((( &( "left" ) )) # Ptr |-> (left))
-  ** ((( &( "right" ) )) # Ptr |-> (right))
-  ** ((( &( "un" ) )) # Int |-> (un))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "ans" ) )) # Int64 |-> ((ans + ((Znth retval left_data (0 : Int)) * (Znth retval_2 ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)) (0 : Int))))))
-  ** ((( &( "ix" ) )) # Int |-> (ix))
-  ** (int64Array.full input n values)
-  ** (int64Array.seg vals un n tail)
-|--
-  “ (((Znth ix left_data (0 : Int)) + 1) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((Znth ix left_data (0 : Int)) + 1)) ”
-
-noncomputable def solver_safety_wit_26 : Prop :=
-  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
-forall (PreH1 : (retval_2 >= un)) (PreH2 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH3 : (retval < un)) (PreH4 : ((0 : Int) <= retval_2)) (PreH5 : (retval_2 <= un)) (PreH6 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH7 : ((0 : Int) <= retval)) (PreH8 : (retval <= un)) (PreH9 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH10 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH11 : (a ≠ (0 : Int))) (PreH12 : (vals ≠ (0 : Int))) (PreH13 : (left ≠ (0 : Int))) (PreH14 : (right ≠ (0 : Int))) (PreH15 : (n = ((@Zlength Int) (values)))) (PreH16 : (1 <= k)) (PreH17 : (k <= 200000)) (PreH18 : (1 <= n)) (PreH19 : (n <= 200000)) (PreH20 : (1 <= un)) (PreH21 : (un <= n)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= ans)) (PreH25 : (ans <= ((n * n) * n))) (PreH26 : (((@Zlength Int) (sorted)) = n)) (PreH27 : (((@Zlength Int) (keys)) = un)) (PreH28 : (((@Zlength Int) (tail)) = (n - un))) (PreH29 : (((@Zlength Int) (left_data)) = un)) (PreH30 : (((@Zlength Int) (right_data)) = un)) (PreH31 : (Permutation values sorted)) (PreH32 : (increasing sorted)) (PreH33 : (UniqueKeys sorted keys)) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH36 : ((0 : Int) <= ix)) (PreH37 : (ix < un)) (PreH38 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH39 : (CountingState k values i keys left_data right_data ans)) (PreH40 : (1 <= (Znth ix right_data (0 : Int)))) (PreH41 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH42 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
-  (int64Array.full left un left_data)
-  ** (int64Array.seg vals (0 : Int) un keys)
-  ** (int64Array.full a n values)
-  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
-  ** ((( &( "input" ) )) # Ptr |-> (input))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int64 |-> (k))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "vals" ) )) # Ptr |-> (vals))
-  ** ((( &( "left" ) )) # Ptr |-> (left))
-  ** ((( &( "right" ) )) # Ptr |-> (right))
-  ** ((( &( "un" ) )) # Int |-> (un))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "ans" ) )) # Int64 |-> (ans))
-  ** ((( &( "ix" ) )) # Int |-> (ix))
-  ** (int64Array.full input n values)
-  ** (int64Array.seg vals un n tail)
-|--
-  “ (((Znth ix left_data (0 : Int)) + 1) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((Znth ix left_data (0 : Int)) + 1)) ”
-
-noncomputable def solver_safety_wit_27 : Prop :=
-  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
-forall (PreH1 : (retval >= un)) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 <= un)) (PreH4 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH5 : ((0 : Int) <= retval)) (PreH6 : (retval <= un)) (PreH7 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH8 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH9 : (a ≠ (0 : Int))) (PreH10 : (vals ≠ (0 : Int))) (PreH11 : (left ≠ (0 : Int))) (PreH12 : (right ≠ (0 : Int))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (1 <= k)) (PreH15 : (k <= 200000)) (PreH16 : (1 <= n)) (PreH17 : (n <= 200000)) (PreH18 : (1 <= un)) (PreH19 : (un <= n)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= ans)) (PreH23 : (ans <= ((n * n) * n))) (PreH24 : (((@Zlength Int) (sorted)) = n)) (PreH25 : (((@Zlength Int) (keys)) = un)) (PreH26 : (((@Zlength Int) (tail)) = (n - un))) (PreH27 : (((@Zlength Int) (left_data)) = un)) (PreH28 : (((@Zlength Int) (right_data)) = un)) (PreH29 : (Permutation values sorted)) (PreH30 : (increasing sorted)) (PreH31 : (UniqueKeys sorted keys)) (PreH32 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH34 : ((0 : Int) <= ix)) (PreH35 : (ix < un)) (PreH36 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH37 : (CountingState k values i keys left_data right_data ans)) (PreH38 : (1 <= (Znth ix right_data (0 : Int)))) (PreH39 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH40 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH41 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
-  (int64Array.full left un left_data)
-  ** (int64Array.seg vals (0 : Int) un keys)
-  ** (int64Array.full a n values)
-  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
-  ** ((( &( "input" ) )) # Ptr |-> (input))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int64 |-> (k))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "vals" ) )) # Ptr |-> (vals))
-  ** ((( &( "left" ) )) # Ptr |-> (left))
-  ** ((( &( "right" ) )) # Ptr |-> (right))
-  ** ((( &( "un" ) )) # Int |-> (un))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "ans" ) )) # Int64 |-> (ans))
-  ** ((( &( "ix" ) )) # Int |-> (ix))
-  ** (int64Array.full input n values)
-  ** (int64Array.seg vals un n tail)
-|--
-  “ (((Znth ix left_data (0 : Int)) + 1) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((Znth ix left_data (0 : Int)) + 1)) ”
-
-noncomputable def solver_safety_wit_28 : Prop :=
-  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
-forall (PreH1 : ((Znth (retval - (0 : Int)) keys (0 : Int)) ≠ (Z.quot (Znth i values (0 : Int)) k))) (PreH2 : (retval < un)) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 <= un)) (PreH5 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH6 : ((0 : Int) <= retval)) (PreH7 : (retval <= un)) (PreH8 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH9 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH10 : (a ≠ (0 : Int))) (PreH11 : (vals ≠ (0 : Int))) (PreH12 : (left ≠ (0 : Int))) (PreH13 : (right ≠ (0 : Int))) (PreH14 : (n = ((@Zlength Int) (values)))) (PreH15 : (1 <= k)) (PreH16 : (k <= 200000)) (PreH17 : (1 <= n)) (PreH18 : (n <= 200000)) (PreH19 : (1 <= un)) (PreH20 : (un <= n)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < n)) (PreH23 : ((0 : Int) <= ans)) (PreH24 : (ans <= ((n * n) * n))) (PreH25 : (((@Zlength Int) (sorted)) = n)) (PreH26 : (((@Zlength Int) (keys)) = un)) (PreH27 : (((@Zlength Int) (tail)) = (n - un))) (PreH28 : (((@Zlength Int) (left_data)) = un)) (PreH29 : (((@Zlength Int) (right_data)) = un)) (PreH30 : (Permutation values sorted)) (PreH31 : (increasing sorted)) (PreH32 : (UniqueKeys sorted keys)) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH35 : ((0 : Int) <= ix)) (PreH36 : (ix < un)) (PreH37 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH38 : (CountingState k values i keys left_data right_data ans)) (PreH39 : (1 <= (Znth ix right_data (0 : Int)))) (PreH40 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH41 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH42 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
-  (int64Array.full left un left_data)
-  ** (int64Array.seg vals (0 : Int) un keys)
-  ** (int64Array.full a n values)
-  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
-  ** ((( &( "input" ) )) # Ptr |-> (input))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int64 |-> (k))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "vals" ) )) # Ptr |-> (vals))
-  ** ((( &( "left" ) )) # Ptr |-> (left))
-  ** ((( &( "right" ) )) # Ptr |-> (right))
-  ** ((( &( "un" ) )) # Int |-> (un))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "ans" ) )) # Int64 |-> (ans))
-  ** ((( &( "ix" ) )) # Int |-> (ix))
-  ** (int64Array.full input n values)
-  ** (int64Array.seg vals un n tail)
-|--
-  “ (((Znth ix left_data (0 : Int)) + 1) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((Znth ix left_data (0 : Int)) + 1)) ”
-
-noncomputable def solver_safety_wit_29 : Prop :=
-  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
-forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) ≠ ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
-  (int64Array.full left un left_data)
-  ** (int64Array.seg vals (0 : Int) un keys)
-  ** (int64Array.full a n values)
-  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
-  ** ((( &( "input" ) )) # Ptr |-> (input))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int64 |-> (k))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "vals" ) )) # Ptr |-> (vals))
-  ** ((( &( "left" ) )) # Ptr |-> (left))
-  ** ((( &( "right" ) )) # Ptr |-> (right))
-  ** ((( &( "un" ) )) # Int |-> (un))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "ans" ) )) # Int64 |-> (ans))
-  ** ((( &( "ix" ) )) # Int |-> (ix))
-  ** (int64Array.full input n values)
-  ** (int64Array.seg vals un n tail)
-|--
-  “ (((Znth ix left_data (0 : Int)) + 1) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((Znth ix left_data (0 : Int)) + 1)) ”
-
-noncomputable def solver_safety_wit_30 : Prop :=
-  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) ,
-forall (PreH1 : ((Z.rem (Znth i values (0 : Int)) k) ≠ (0 : Int))) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= ans)) (PreH16 : (ans <= ((n * n) * n))) (PreH17 : (((@Zlength Int) (sorted)) = n)) (PreH18 : (((@Zlength Int) (keys)) = un)) (PreH19 : (((@Zlength Int) (tail)) = (n - un))) (PreH20 : (((@Zlength Int) (left_data)) = un)) (PreH21 : (((@Zlength Int) (right_data)) = un)) (PreH22 : (Permutation values sorted)) (PreH23 : (increasing sorted)) (PreH24 : (UniqueKeys sorted keys)) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH26 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH27 : ((0 : Int) <= ix)) (PreH28 : (ix < un)) (PreH29 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH30 : (CountingState k values i keys left_data right_data ans)) (PreH31 : (1 <= (Znth ix right_data (0 : Int)))) (PreH32 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
-  (int64Array.full left un left_data)
-  ** (int64Array.full a n values)
-  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
-  ** ((( &( "input" ) )) # Ptr |-> (input))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int64 |-> (k))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "vals" ) )) # Ptr |-> (vals))
-  ** ((( &( "left" ) )) # Ptr |-> (left))
-  ** ((( &( "right" ) )) # Ptr |-> (right))
-  ** ((( &( "un" ) )) # Int |-> (un))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "ans" ) )) # Int64 |-> (ans))
-  ** ((( &( "ix" ) )) # Int |-> (ix))
-  ** (int64Array.full input n values)
-  ** (int64Array.seg vals (0 : Int) un keys)
-  ** (int64Array.seg vals un n tail)
-|--
-  “ (((Znth ix left_data (0 : Int)) + 1) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((Znth ix left_data (0 : Int)) + 1)) ”
-
-noncomputable def solver_safety_wit_31 : Prop :=
-  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
-forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
-  (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
-  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
-  ** (int64Array.seg vals (0 : Int) un keys)
-  ** (int64Array.full a n values)
-  ** ((( &( "input" ) )) # Ptr |-> (input))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int64 |-> (k))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "vals" ) )) # Ptr |-> (vals))
-  ** ((( &( "left" ) )) # Ptr |-> (left))
-  ** ((( &( "right" ) )) # Ptr |-> (right))
-  ** ((( &( "un" ) )) # Int |-> (un))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "ans" ) )) # Int64 |-> ((ans + ((Znth retval left_data (0 : Int)) * (Znth retval_2 ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)) (0 : Int))))))
-  ** (int64Array.full input n values)
-  ** (int64Array.seg vals un n tail)
-|--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
-
-noncomputable def solver_safety_wit_32 : Prop :=
-  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
-forall (PreH1 : (retval_2 >= un)) (PreH2 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH3 : (retval < un)) (PreH4 : ((0 : Int) <= retval_2)) (PreH5 : (retval_2 <= un)) (PreH6 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH7 : ((0 : Int) <= retval)) (PreH8 : (retval <= un)) (PreH9 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH10 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH11 : (a ≠ (0 : Int))) (PreH12 : (vals ≠ (0 : Int))) (PreH13 : (left ≠ (0 : Int))) (PreH14 : (right ≠ (0 : Int))) (PreH15 : (n = ((@Zlength Int) (values)))) (PreH16 : (1 <= k)) (PreH17 : (k <= 200000)) (PreH18 : (1 <= n)) (PreH19 : (n <= 200000)) (PreH20 : (1 <= un)) (PreH21 : (un <= n)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= ans)) (PreH25 : (ans <= ((n * n) * n))) (PreH26 : (((@Zlength Int) (sorted)) = n)) (PreH27 : (((@Zlength Int) (keys)) = un)) (PreH28 : (((@Zlength Int) (tail)) = (n - un))) (PreH29 : (((@Zlength Int) (left_data)) = un)) (PreH30 : (((@Zlength Int) (right_data)) = un)) (PreH31 : (Permutation values sorted)) (PreH32 : (increasing sorted)) (PreH33 : (UniqueKeys sorted keys)) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH36 : ((0 : Int) <= ix)) (PreH37 : (ix < un)) (PreH38 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH39 : (CountingState k values i keys left_data right_data ans)) (PreH40 : (1 <= (Znth ix right_data (0 : Int)))) (PreH41 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH42 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
-  (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
-  ** (int64Array.seg vals (0 : Int) un keys)
-  ** (int64Array.full a n values)
-  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
-  ** ((( &( "input" ) )) # Ptr |-> (input))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int64 |-> (k))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "vals" ) )) # Ptr |-> (vals))
-  ** ((( &( "left" ) )) # Ptr |-> (left))
-  ** ((( &( "right" ) )) # Ptr |-> (right))
-  ** ((( &( "un" ) )) # Int |-> (un))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "ans" ) )) # Int64 |-> (ans))
-  ** (int64Array.full input n values)
-  ** (int64Array.seg vals un n tail)
-|--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
-
-noncomputable def solver_safety_wit_33 : Prop :=
-  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
-forall (PreH1 : (retval >= un)) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 <= un)) (PreH4 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH5 : ((0 : Int) <= retval)) (PreH6 : (retval <= un)) (PreH7 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH8 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH9 : (a ≠ (0 : Int))) (PreH10 : (vals ≠ (0 : Int))) (PreH11 : (left ≠ (0 : Int))) (PreH12 : (right ≠ (0 : Int))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (1 <= k)) (PreH15 : (k <= 200000)) (PreH16 : (1 <= n)) (PreH17 : (n <= 200000)) (PreH18 : (1 <= un)) (PreH19 : (un <= n)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= ans)) (PreH23 : (ans <= ((n * n) * n))) (PreH24 : (((@Zlength Int) (sorted)) = n)) (PreH25 : (((@Zlength Int) (keys)) = un)) (PreH26 : (((@Zlength Int) (tail)) = (n - un))) (PreH27 : (((@Zlength Int) (left_data)) = un)) (PreH28 : (((@Zlength Int) (right_data)) = un)) (PreH29 : (Permutation values sorted)) (PreH30 : (increasing sorted)) (PreH31 : (UniqueKeys sorted keys)) (PreH32 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH34 : ((0 : Int) <= ix)) (PreH35 : (ix < un)) (PreH36 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH37 : (CountingState k values i keys left_data right_data ans)) (PreH38 : (1 <= (Znth ix right_data (0 : Int)))) (PreH39 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH40 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH41 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
-  (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
-  ** (int64Array.seg vals (0 : Int) un keys)
-  ** (int64Array.full a n values)
-  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
-  ** ((( &( "input" ) )) # Ptr |-> (input))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int64 |-> (k))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "vals" ) )) # Ptr |-> (vals))
-  ** ((( &( "left" ) )) # Ptr |-> (left))
-  ** ((( &( "right" ) )) # Ptr |-> (right))
-  ** ((( &( "un" ) )) # Int |-> (un))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "ans" ) )) # Int64 |-> (ans))
-  ** (int64Array.full input n values)
-  ** (int64Array.seg vals un n tail)
-|--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
-
 noncomputable def solver_safety_wit_34 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
-forall (PreH1 : ((Znth (retval - (0 : Int)) keys (0 : Int)) ≠ (Z.quot (Znth i values (0 : Int)) k))) (PreH2 : (retval < un)) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 <= un)) (PreH5 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH6 : ((0 : Int) <= retval)) (PreH7 : (retval <= un)) (PreH8 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH9 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH10 : (a ≠ (0 : Int))) (PreH11 : (vals ≠ (0 : Int))) (PreH12 : (left ≠ (0 : Int))) (PreH13 : (right ≠ (0 : Int))) (PreH14 : (n = ((@Zlength Int) (values)))) (PreH15 : (1 <= k)) (PreH16 : (k <= 200000)) (PreH17 : (1 <= n)) (PreH18 : (n <= 200000)) (PreH19 : (1 <= un)) (PreH20 : (un <= n)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < n)) (PreH23 : ((0 : Int) <= ans)) (PreH24 : (ans <= ((n * n) * n))) (PreH25 : (((@Zlength Int) (sorted)) = n)) (PreH26 : (((@Zlength Int) (keys)) = un)) (PreH27 : (((@Zlength Int) (tail)) = (n - un))) (PreH28 : (((@Zlength Int) (left_data)) = un)) (PreH29 : (((@Zlength Int) (right_data)) = un)) (PreH30 : (Permutation values sorted)) (PreH31 : (increasing sorted)) (PreH32 : (UniqueKeys sorted keys)) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH35 : ((0 : Int) <= ix)) (PreH36 : (ix < un)) (PreH37 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH38 : (CountingState k values i keys left_data right_data ans)) (PreH39 : (1 <= (Znth ix right_data (0 : Int)))) (PreH40 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH41 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH42 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
-  (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
+forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un left_data)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
   ** (int64Array.seg vals (0 : Int) un keys)
   ** (int64Array.full a n values)
-  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
   ** ((( &( "input" ) )) # Ptr |-> (input))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "k" ) )) # Int64 |-> (k))
@@ -1406,15 +1365,464 @@ forall (PreH1 : ((Znth (retval - (0 : Int)) keys (0 : Int)) ≠ (Z.quot (Znth i 
   ** ((( &( "right" ) )) # Ptr |-> (right))
   ** ((( &( "un" ) )) # Int |-> (un))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** ((( &( "ans" ) )) # Int64 |-> ((ans + ((Znth retval left_data (0 : Int)) * (Znth retval_2 ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)) (0 : Int))))))
+  ** ((( &( "ix" ) )) # Int |-> (ix))
   ** (int64Array.full input n values)
   ** (int64Array.seg vals un n tail)
 |--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
+  “ (((Znth ix left_data (0 : Int)) + 1) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((Znth ix left_data (0 : Int)) + 1)) ”
 
 noncomputable def solver_safety_wit_35 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un left_data)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> ((ans + ((Znth retval left_data (0 : Int)) * (Znth retval_2 ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)) (0 : Int))))))
+  ** ((( &( "ix" ) )) # Int |-> (ix))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_36 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 >= un)) (PreH2 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH3 : (retval < un)) (PreH4 : ((0 : Int) <= retval_2)) (PreH5 : (retval_2 <= un)) (PreH6 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH7 : ((0 : Int) <= retval)) (PreH8 : (retval <= un)) (PreH9 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH10 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH11 : (a ≠ (0 : Int))) (PreH12 : (vals ≠ (0 : Int))) (PreH13 : (left ≠ (0 : Int))) (PreH14 : (right ≠ (0 : Int))) (PreH15 : (n = ((@Zlength Int) (values)))) (PreH16 : (1 <= k)) (PreH17 : (k <= 200000)) (PreH18 : (1 <= n)) (PreH19 : (n <= 200000)) (PreH20 : (1 <= un)) (PreH21 : (un <= n)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= ans)) (PreH25 : (ans <= ((n * n) * n))) (PreH26 : (((@Zlength Int) (sorted)) = n)) (PreH27 : (((@Zlength Int) (keys)) = un)) (PreH28 : (((@Zlength Int) (tail)) = (n - un))) (PreH29 : (((@Zlength Int) (left_data)) = un)) (PreH30 : (((@Zlength Int) (right_data)) = un)) (PreH31 : (Permutation values sorted)) (PreH32 : (increasing sorted)) (PreH33 : (UniqueKeys sorted keys)) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH36 : ((0 : Int) <= ix)) (PreH37 : (ix < un)) (PreH38 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH39 : (CountingState k values i keys left_data right_data ans)) (PreH40 : (1 <= (Znth ix right_data (0 : Int)))) (PreH41 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH42 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un left_data)
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** ((( &( "ix" ) )) # Int |-> (ix))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (((Znth ix left_data (0 : Int)) + 1) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((Znth ix left_data (0 : Int)) + 1)) ”
+
+noncomputable def solver_safety_wit_37 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 >= un)) (PreH2 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH3 : (retval < un)) (PreH4 : ((0 : Int) <= retval_2)) (PreH5 : (retval_2 <= un)) (PreH6 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH7 : ((0 : Int) <= retval)) (PreH8 : (retval <= un)) (PreH9 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH10 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH11 : (a ≠ (0 : Int))) (PreH12 : (vals ≠ (0 : Int))) (PreH13 : (left ≠ (0 : Int))) (PreH14 : (right ≠ (0 : Int))) (PreH15 : (n = ((@Zlength Int) (values)))) (PreH16 : (1 <= k)) (PreH17 : (k <= 200000)) (PreH18 : (1 <= n)) (PreH19 : (n <= 200000)) (PreH20 : (1 <= un)) (PreH21 : (un <= n)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= ans)) (PreH25 : (ans <= ((n * n) * n))) (PreH26 : (((@Zlength Int) (sorted)) = n)) (PreH27 : (((@Zlength Int) (keys)) = un)) (PreH28 : (((@Zlength Int) (tail)) = (n - un))) (PreH29 : (((@Zlength Int) (left_data)) = un)) (PreH30 : (((@Zlength Int) (right_data)) = un)) (PreH31 : (Permutation values sorted)) (PreH32 : (increasing sorted)) (PreH33 : (UniqueKeys sorted keys)) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH36 : ((0 : Int) <= ix)) (PreH37 : (ix < un)) (PreH38 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH39 : (CountingState k values i keys left_data right_data ans)) (PreH40 : (1 <= (Znth ix right_data (0 : Int)))) (PreH41 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH42 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un left_data)
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** ((( &( "ix" ) )) # Int |-> (ix))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_38 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval >= un)) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 <= un)) (PreH4 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH5 : ((0 : Int) <= retval)) (PreH6 : (retval <= un)) (PreH7 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH8 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH9 : (a ≠ (0 : Int))) (PreH10 : (vals ≠ (0 : Int))) (PreH11 : (left ≠ (0 : Int))) (PreH12 : (right ≠ (0 : Int))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (1 <= k)) (PreH15 : (k <= 200000)) (PreH16 : (1 <= n)) (PreH17 : (n <= 200000)) (PreH18 : (1 <= un)) (PreH19 : (un <= n)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= ans)) (PreH23 : (ans <= ((n * n) * n))) (PreH24 : (((@Zlength Int) (sorted)) = n)) (PreH25 : (((@Zlength Int) (keys)) = un)) (PreH26 : (((@Zlength Int) (tail)) = (n - un))) (PreH27 : (((@Zlength Int) (left_data)) = un)) (PreH28 : (((@Zlength Int) (right_data)) = un)) (PreH29 : (Permutation values sorted)) (PreH30 : (increasing sorted)) (PreH31 : (UniqueKeys sorted keys)) (PreH32 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH34 : ((0 : Int) <= ix)) (PreH35 : (ix < un)) (PreH36 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH37 : (CountingState k values i keys left_data right_data ans)) (PreH38 : (1 <= (Znth ix right_data (0 : Int)))) (PreH39 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH40 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH41 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un left_data)
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** ((( &( "ix" ) )) # Int |-> (ix))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (((Znth ix left_data (0 : Int)) + 1) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((Znth ix left_data (0 : Int)) + 1)) ”
+
+noncomputable def solver_safety_wit_39 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval >= un)) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 <= un)) (PreH4 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH5 : ((0 : Int) <= retval)) (PreH6 : (retval <= un)) (PreH7 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH8 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH9 : (a ≠ (0 : Int))) (PreH10 : (vals ≠ (0 : Int))) (PreH11 : (left ≠ (0 : Int))) (PreH12 : (right ≠ (0 : Int))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (1 <= k)) (PreH15 : (k <= 200000)) (PreH16 : (1 <= n)) (PreH17 : (n <= 200000)) (PreH18 : (1 <= un)) (PreH19 : (un <= n)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= ans)) (PreH23 : (ans <= ((n * n) * n))) (PreH24 : (((@Zlength Int) (sorted)) = n)) (PreH25 : (((@Zlength Int) (keys)) = un)) (PreH26 : (((@Zlength Int) (tail)) = (n - un))) (PreH27 : (((@Zlength Int) (left_data)) = un)) (PreH28 : (((@Zlength Int) (right_data)) = un)) (PreH29 : (Permutation values sorted)) (PreH30 : (increasing sorted)) (PreH31 : (UniqueKeys sorted keys)) (PreH32 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH34 : ((0 : Int) <= ix)) (PreH35 : (ix < un)) (PreH36 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH37 : (CountingState k values i keys left_data right_data ans)) (PreH38 : (1 <= (Znth ix right_data (0 : Int)))) (PreH39 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH40 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH41 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un left_data)
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** ((( &( "ix" ) )) # Int |-> (ix))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_40 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : ((Znth (retval - (0 : Int)) keys (0 : Int)) ≠ (Z.quot (Znth i values (0 : Int)) k))) (PreH2 : (retval < un)) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 <= un)) (PreH5 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH6 : ((0 : Int) <= retval)) (PreH7 : (retval <= un)) (PreH8 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH9 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH10 : (a ≠ (0 : Int))) (PreH11 : (vals ≠ (0 : Int))) (PreH12 : (left ≠ (0 : Int))) (PreH13 : (right ≠ (0 : Int))) (PreH14 : (n = ((@Zlength Int) (values)))) (PreH15 : (1 <= k)) (PreH16 : (k <= 200000)) (PreH17 : (1 <= n)) (PreH18 : (n <= 200000)) (PreH19 : (1 <= un)) (PreH20 : (un <= n)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < n)) (PreH23 : ((0 : Int) <= ans)) (PreH24 : (ans <= ((n * n) * n))) (PreH25 : (((@Zlength Int) (sorted)) = n)) (PreH26 : (((@Zlength Int) (keys)) = un)) (PreH27 : (((@Zlength Int) (tail)) = (n - un))) (PreH28 : (((@Zlength Int) (left_data)) = un)) (PreH29 : (((@Zlength Int) (right_data)) = un)) (PreH30 : (Permutation values sorted)) (PreH31 : (increasing sorted)) (PreH32 : (UniqueKeys sorted keys)) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH35 : ((0 : Int) <= ix)) (PreH36 : (ix < un)) (PreH37 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH38 : (CountingState k values i keys left_data right_data ans)) (PreH39 : (1 <= (Znth ix right_data (0 : Int)))) (PreH40 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH41 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH42 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un left_data)
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** ((( &( "ix" ) )) # Int |-> (ix))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (((Znth ix left_data (0 : Int)) + 1) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((Znth ix left_data (0 : Int)) + 1)) ”
+
+noncomputable def solver_safety_wit_41 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : ((Znth (retval - (0 : Int)) keys (0 : Int)) ≠ (Z.quot (Znth i values (0 : Int)) k))) (PreH2 : (retval < un)) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 <= un)) (PreH5 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH6 : ((0 : Int) <= retval)) (PreH7 : (retval <= un)) (PreH8 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH9 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH10 : (a ≠ (0 : Int))) (PreH11 : (vals ≠ (0 : Int))) (PreH12 : (left ≠ (0 : Int))) (PreH13 : (right ≠ (0 : Int))) (PreH14 : (n = ((@Zlength Int) (values)))) (PreH15 : (1 <= k)) (PreH16 : (k <= 200000)) (PreH17 : (1 <= n)) (PreH18 : (n <= 200000)) (PreH19 : (1 <= un)) (PreH20 : (un <= n)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < n)) (PreH23 : ((0 : Int) <= ans)) (PreH24 : (ans <= ((n * n) * n))) (PreH25 : (((@Zlength Int) (sorted)) = n)) (PreH26 : (((@Zlength Int) (keys)) = un)) (PreH27 : (((@Zlength Int) (tail)) = (n - un))) (PreH28 : (((@Zlength Int) (left_data)) = un)) (PreH29 : (((@Zlength Int) (right_data)) = un)) (PreH30 : (Permutation values sorted)) (PreH31 : (increasing sorted)) (PreH32 : (UniqueKeys sorted keys)) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH35 : ((0 : Int) <= ix)) (PreH36 : (ix < un)) (PreH37 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH38 : (CountingState k values i keys left_data right_data ans)) (PreH39 : (1 <= (Znth ix right_data (0 : Int)))) (PreH40 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH41 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH42 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un left_data)
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** ((( &( "ix" ) )) # Int |-> (ix))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_42 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) ≠ ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un left_data)
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** ((( &( "ix" ) )) # Int |-> (ix))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (((Znth ix left_data (0 : Int)) + 1) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((Znth ix left_data (0 : Int)) + 1)) ”
+
+noncomputable def solver_safety_wit_43 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) ≠ ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un left_data)
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** ((( &( "ix" ) )) # Int |-> (ix))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_44 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) ,
+forall (PreH1 : ((Z.rem (Znth i values (0 : Int)) k) ≠ (0 : Int))) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= ans)) (PreH16 : (ans <= ((n * n) * n))) (PreH17 : (((@Zlength Int) (sorted)) = n)) (PreH18 : (((@Zlength Int) (keys)) = un)) (PreH19 : (((@Zlength Int) (tail)) = (n - un))) (PreH20 : (((@Zlength Int) (left_data)) = un)) (PreH21 : (((@Zlength Int) (right_data)) = un)) (PreH22 : (Permutation values sorted)) (PreH23 : (increasing sorted)) (PreH24 : (UniqueKeys sorted keys)) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH26 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH27 : ((0 : Int) <= ix)) (PreH28 : (ix < un)) (PreH29 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH30 : (CountingState k values i keys left_data right_data ans)) (PreH31 : (1 <= (Znth ix right_data (0 : Int)))) (PreH32 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un left_data)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** ((( &( "ix" ) )) # Int |-> (ix))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (((Znth ix left_data (0 : Int)) + 1) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((Znth ix left_data (0 : Int)) + 1)) ”
+
+noncomputable def solver_safety_wit_45 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) ,
+forall (PreH1 : ((Z.rem (Znth i values (0 : Int)) k) ≠ (0 : Int))) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= ans)) (PreH16 : (ans <= ((n * n) * n))) (PreH17 : (((@Zlength Int) (sorted)) = n)) (PreH18 : (((@Zlength Int) (keys)) = un)) (PreH19 : (((@Zlength Int) (tail)) = (n - un))) (PreH20 : (((@Zlength Int) (left_data)) = un)) (PreH21 : (((@Zlength Int) (right_data)) = un)) (PreH22 : (Permutation values sorted)) (PreH23 : (increasing sorted)) (PreH24 : (UniqueKeys sorted keys)) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH26 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH27 : ((0 : Int) <= ix)) (PreH28 : (ix < un)) (PreH29 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH30 : (CountingState k values i keys left_data right_data ans)) (PreH31 : (1 <= (Znth ix right_data (0 : Int)))) (PreH32 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un left_data)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** ((( &( "ix" ) )) # Int |-> (ix))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_46 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> ((ans + ((Znth retval left_data (0 : Int)) * (Znth retval_2 ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)) (0 : Int))))))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_47 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> ((ans + ((Znth retval left_data (0 : Int)) * (Znth retval_2 ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)) (0 : Int))))))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_48 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 >= un)) (PreH2 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH3 : (retval < un)) (PreH4 : ((0 : Int) <= retval_2)) (PreH5 : (retval_2 <= un)) (PreH6 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH7 : ((0 : Int) <= retval)) (PreH8 : (retval <= un)) (PreH9 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH10 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH11 : (a ≠ (0 : Int))) (PreH12 : (vals ≠ (0 : Int))) (PreH13 : (left ≠ (0 : Int))) (PreH14 : (right ≠ (0 : Int))) (PreH15 : (n = ((@Zlength Int) (values)))) (PreH16 : (1 <= k)) (PreH17 : (k <= 200000)) (PreH18 : (1 <= n)) (PreH19 : (n <= 200000)) (PreH20 : (1 <= un)) (PreH21 : (un <= n)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= ans)) (PreH25 : (ans <= ((n * n) * n))) (PreH26 : (((@Zlength Int) (sorted)) = n)) (PreH27 : (((@Zlength Int) (keys)) = un)) (PreH28 : (((@Zlength Int) (tail)) = (n - un))) (PreH29 : (((@Zlength Int) (left_data)) = un)) (PreH30 : (((@Zlength Int) (right_data)) = un)) (PreH31 : (Permutation values sorted)) (PreH32 : (increasing sorted)) (PreH33 : (UniqueKeys sorted keys)) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH36 : ((0 : Int) <= ix)) (PreH37 : (ix < un)) (PreH38 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH39 : (CountingState k values i keys left_data right_data ans)) (PreH40 : (1 <= (Znth ix right_data (0 : Int)))) (PreH41 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH42 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_49 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 >= un)) (PreH2 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH3 : (retval < un)) (PreH4 : ((0 : Int) <= retval_2)) (PreH5 : (retval_2 <= un)) (PreH6 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH7 : ((0 : Int) <= retval)) (PreH8 : (retval <= un)) (PreH9 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH10 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH11 : (a ≠ (0 : Int))) (PreH12 : (vals ≠ (0 : Int))) (PreH13 : (left ≠ (0 : Int))) (PreH14 : (right ≠ (0 : Int))) (PreH15 : (n = ((@Zlength Int) (values)))) (PreH16 : (1 <= k)) (PreH17 : (k <= 200000)) (PreH18 : (1 <= n)) (PreH19 : (n <= 200000)) (PreH20 : (1 <= un)) (PreH21 : (un <= n)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= ans)) (PreH25 : (ans <= ((n * n) * n))) (PreH26 : (((@Zlength Int) (sorted)) = n)) (PreH27 : (((@Zlength Int) (keys)) = un)) (PreH28 : (((@Zlength Int) (tail)) = (n - un))) (PreH29 : (((@Zlength Int) (left_data)) = un)) (PreH30 : (((@Zlength Int) (right_data)) = un)) (PreH31 : (Permutation values sorted)) (PreH32 : (increasing sorted)) (PreH33 : (UniqueKeys sorted keys)) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH36 : ((0 : Int) <= ix)) (PreH37 : (ix < un)) (PreH38 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH39 : (CountingState k values i keys left_data right_data ans)) (PreH40 : (1 <= (Znth ix right_data (0 : Int)))) (PreH41 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH42 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_50 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval >= un)) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 <= un)) (PreH4 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH5 : ((0 : Int) <= retval)) (PreH6 : (retval <= un)) (PreH7 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH8 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH9 : (a ≠ (0 : Int))) (PreH10 : (vals ≠ (0 : Int))) (PreH11 : (left ≠ (0 : Int))) (PreH12 : (right ≠ (0 : Int))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (1 <= k)) (PreH15 : (k <= 200000)) (PreH16 : (1 <= n)) (PreH17 : (n <= 200000)) (PreH18 : (1 <= un)) (PreH19 : (un <= n)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= ans)) (PreH23 : (ans <= ((n * n) * n))) (PreH24 : (((@Zlength Int) (sorted)) = n)) (PreH25 : (((@Zlength Int) (keys)) = un)) (PreH26 : (((@Zlength Int) (tail)) = (n - un))) (PreH27 : (((@Zlength Int) (left_data)) = un)) (PreH28 : (((@Zlength Int) (right_data)) = un)) (PreH29 : (Permutation values sorted)) (PreH30 : (increasing sorted)) (PreH31 : (UniqueKeys sorted keys)) (PreH32 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH34 : ((0 : Int) <= ix)) (PreH35 : (ix < un)) (PreH36 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH37 : (CountingState k values i keys left_data right_data ans)) (PreH38 : (1 <= (Znth ix right_data (0 : Int)))) (PreH39 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH40 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH41 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_51 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval >= un)) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 <= un)) (PreH4 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH5 : ((0 : Int) <= retval)) (PreH6 : (retval <= un)) (PreH7 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH8 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH9 : (a ≠ (0 : Int))) (PreH10 : (vals ≠ (0 : Int))) (PreH11 : (left ≠ (0 : Int))) (PreH12 : (right ≠ (0 : Int))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (1 <= k)) (PreH15 : (k <= 200000)) (PreH16 : (1 <= n)) (PreH17 : (n <= 200000)) (PreH18 : (1 <= un)) (PreH19 : (un <= n)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= ans)) (PreH23 : (ans <= ((n * n) * n))) (PreH24 : (((@Zlength Int) (sorted)) = n)) (PreH25 : (((@Zlength Int) (keys)) = un)) (PreH26 : (((@Zlength Int) (tail)) = (n - un))) (PreH27 : (((@Zlength Int) (left_data)) = un)) (PreH28 : (((@Zlength Int) (right_data)) = un)) (PreH29 : (Permutation values sorted)) (PreH30 : (increasing sorted)) (PreH31 : (UniqueKeys sorted keys)) (PreH32 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH34 : ((0 : Int) <= ix)) (PreH35 : (ix < un)) (PreH36 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH37 : (CountingState k values i keys left_data right_data ans)) (PreH38 : (1 <= (Znth ix right_data (0 : Int)))) (PreH39 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH40 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH41 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_52 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : ((Znth (retval - (0 : Int)) keys (0 : Int)) ≠ (Z.quot (Znth i values (0 : Int)) k))) (PreH2 : (retval < un)) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 <= un)) (PreH5 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH6 : ((0 : Int) <= retval)) (PreH7 : (retval <= un)) (PreH8 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH9 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH10 : (a ≠ (0 : Int))) (PreH11 : (vals ≠ (0 : Int))) (PreH12 : (left ≠ (0 : Int))) (PreH13 : (right ≠ (0 : Int))) (PreH14 : (n = ((@Zlength Int) (values)))) (PreH15 : (1 <= k)) (PreH16 : (k <= 200000)) (PreH17 : (1 <= n)) (PreH18 : (n <= 200000)) (PreH19 : (1 <= un)) (PreH20 : (un <= n)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < n)) (PreH23 : ((0 : Int) <= ans)) (PreH24 : (ans <= ((n * n) * n))) (PreH25 : (((@Zlength Int) (sorted)) = n)) (PreH26 : (((@Zlength Int) (keys)) = un)) (PreH27 : (((@Zlength Int) (tail)) = (n - un))) (PreH28 : (((@Zlength Int) (left_data)) = un)) (PreH29 : (((@Zlength Int) (right_data)) = un)) (PreH30 : (Permutation values sorted)) (PreH31 : (increasing sorted)) (PreH32 : (UniqueKeys sorted keys)) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH35 : ((0 : Int) <= ix)) (PreH36 : (ix < un)) (PreH37 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH38 : (CountingState k values i keys left_data right_data ans)) (PreH39 : (1 <= (Znth ix right_data (0 : Int)))) (PreH40 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH41 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH42 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_53 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : ((Znth (retval - (0 : Int)) keys (0 : Int)) ≠ (Z.quot (Znth i values (0 : Int)) k))) (PreH2 : (retval < un)) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 <= un)) (PreH5 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH6 : ((0 : Int) <= retval)) (PreH7 : (retval <= un)) (PreH8 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH9 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH10 : (a ≠ (0 : Int))) (PreH11 : (vals ≠ (0 : Int))) (PreH12 : (left ≠ (0 : Int))) (PreH13 : (right ≠ (0 : Int))) (PreH14 : (n = ((@Zlength Int) (values)))) (PreH15 : (1 <= k)) (PreH16 : (k <= 200000)) (PreH17 : (1 <= n)) (PreH18 : (n <= 200000)) (PreH19 : (1 <= un)) (PreH20 : (un <= n)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < n)) (PreH23 : ((0 : Int) <= ans)) (PreH24 : (ans <= ((n * n) * n))) (PreH25 : (((@Zlength Int) (sorted)) = n)) (PreH26 : (((@Zlength Int) (keys)) = un)) (PreH27 : (((@Zlength Int) (tail)) = (n - un))) (PreH28 : (((@Zlength Int) (left_data)) = un)) (PreH29 : (((@Zlength Int) (right_data)) = un)) (PreH30 : (Permutation values sorted)) (PreH31 : (increasing sorted)) (PreH32 : (UniqueKeys sorted keys)) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH35 : ((0 : Int) <= ix)) (PreH36 : (ix < un)) (PreH37 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH38 : (CountingState k values i keys left_data right_data ans)) (PreH39 : (1 <= (Znth ix right_data (0 : Int)))) (PreH40 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH41 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH42 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_54 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) ≠ ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
   (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
   ** (int64Array.seg vals (0 : Int) un keys)
@@ -1436,7 +1844,30 @@ forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) ≠ ((Znth i value
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_36 : Prop :=
+noncomputable def solver_safety_wit_55 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) ≠ ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_56 : Prop :=
   forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) ,
 forall (PreH1 : ((Z.rem (Znth i values (0 : Int)) k) ≠ (0 : Int))) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= ans)) (PreH16 : (ans <= ((n * n) * n))) (PreH17 : (((@Zlength Int) (sorted)) = n)) (PreH18 : (((@Zlength Int) (keys)) = un)) (PreH19 : (((@Zlength Int) (tail)) = (n - un))) (PreH20 : (((@Zlength Int) (left_data)) = un)) (PreH21 : (((@Zlength Int) (right_data)) = un)) (PreH22 : (Permutation values sorted)) (PreH23 : (increasing sorted)) (PreH24 : (UniqueKeys sorted keys)) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH26 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH27 : ((0 : Int) <= ix)) (PreH28 : (ix < un)) (PreH29 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH30 : (CountingState k values i keys left_data right_data ans)) (PreH31 : (1 <= (Znth ix right_data (0 : Int)))) (PreH32 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
   (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
@@ -1458,6 +1889,29 @@ forall (PreH1 : ((Z.rem (Znth i values (0 : Int)) k) ≠ (0 : Int))) (PreH2 : (a
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_57 : Prop :=
+  forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) ,
+forall (PreH1 : ((Z.rem (Znth i values (0 : Int)) k) ≠ (0 : Int))) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= ans)) (PreH16 : (ans <= ((n * n) * n))) (PreH17 : (((@Zlength Int) (sorted)) = n)) (PreH18 : (((@Zlength Int) (keys)) = un)) (PreH19 : (((@Zlength Int) (tail)) = (n - un))) (PreH20 : (((@Zlength Int) (left_data)) = un)) (PreH21 : (((@Zlength Int) (right_data)) = un)) (PreH22 : (Permutation values sorted)) (PreH23 : (increasing sorted)) (PreH24 : (UniqueKeys sorted keys)) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH26 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH27 : ((0 : Int) <= ix)) (PreH28 : (ix < un)) (PreH29 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH30 : (CountingState k values i keys left_data right_data ans)) (PreH31 : (1 <= (Znth ix right_data (0 : Int)))) (PreH32 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
+  (int64Array.full left un ((@replace_Znth Int) (ix) (((Znth ix left_data (0 : Int)) + 1)) (left_data)))
+  ** (int64Array.full a n values)
+  ** (int64Array.full right un ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "vals" ) )) # Ptr |-> (vals))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "un" ) )) # Int |-> (un))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int64 |-> (ans))
+  ** (int64Array.full input n values)
+  ** (int64Array.seg vals (0 : Int) un keys)
+  ** (int64Array.seg vals un n tail)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -1488,7 +1942,6 @@ forall (values : (List Int)) (n : Int) (k : Int) (retval : Int) (retval_2 : Int)
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (1 <= k)) (PreH4 : (k <= 200000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> (((-1000000000) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) ,
   TT && emp 
 |--
-  “ forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000))) ” &&
   “ (((@sublist Int) ((0 : Int)) ((0 : Int)) (values)) = (@List.nil Int)) ” &&
   “ (((@sublist Int) ((0 : Int)) ((0 : Int)) (values)) = (@List.nil Int)) ”
   &&  emp
@@ -1497,14 +1950,9 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH
 noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
   forall (values : (List Int)) (n : Int) (k : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (1 <= k)) (PreH4 : (k <= 200000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> (((-1000000000) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) ,
-  forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))
-
-noncomputable def solver_entail_wit_1_split_goal_2 : Prop :=
-  forall (values : (List Int)) (n : Int) (k : Int) (retval : Int) (retval_2 : Int) ,
-forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (1 <= k)) (PreH4 : (k <= 200000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> (((-1000000000) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) ,
   (((@sublist Int) ((0 : Int)) ((0 : Int)) (values)) = (@List.nil Int))
 
-noncomputable def solver_entail_wit_1_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_1_split_goal_2 : Prop :=
   forall (values : (List Int)) (n : Int) (k : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (1 <= k)) (PreH4 : (k <= 200000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> (((-1000000000) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) ,
   (((@sublist Int) ((0 : Int)) ((0 : Int)) (values)) = (@List.nil Int))
@@ -5478,6 +5926,8 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_20 : solver_safety_wit_20
   proof_of_solver_safety_wit_21 : solver_safety_wit_21
   proof_of_solver_safety_wit_22 : solver_safety_wit_22
+  proof_of_solver_safety_wit_23 : solver_safety_wit_23
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24
   proof_of_solver_safety_wit_25 : solver_safety_wit_25
   proof_of_solver_safety_wit_26 : solver_safety_wit_26
   proof_of_solver_safety_wit_27 : solver_safety_wit_27
@@ -5485,11 +5935,30 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_29 : solver_safety_wit_29
   proof_of_solver_safety_wit_30 : solver_safety_wit_30
   proof_of_solver_safety_wit_31 : solver_safety_wit_31
-  proof_of_solver_safety_wit_32 : solver_safety_wit_32
-  proof_of_solver_safety_wit_33 : solver_safety_wit_33
   proof_of_solver_safety_wit_34 : solver_safety_wit_34
   proof_of_solver_safety_wit_35 : solver_safety_wit_35
   proof_of_solver_safety_wit_36 : solver_safety_wit_36
+  proof_of_solver_safety_wit_37 : solver_safety_wit_37
+  proof_of_solver_safety_wit_38 : solver_safety_wit_38
+  proof_of_solver_safety_wit_39 : solver_safety_wit_39
+  proof_of_solver_safety_wit_40 : solver_safety_wit_40
+  proof_of_solver_safety_wit_41 : solver_safety_wit_41
+  proof_of_solver_safety_wit_42 : solver_safety_wit_42
+  proof_of_solver_safety_wit_43 : solver_safety_wit_43
+  proof_of_solver_safety_wit_44 : solver_safety_wit_44
+  proof_of_solver_safety_wit_45 : solver_safety_wit_45
+  proof_of_solver_safety_wit_46 : solver_safety_wit_46
+  proof_of_solver_safety_wit_47 : solver_safety_wit_47
+  proof_of_solver_safety_wit_48 : solver_safety_wit_48
+  proof_of_solver_safety_wit_49 : solver_safety_wit_49
+  proof_of_solver_safety_wit_50 : solver_safety_wit_50
+  proof_of_solver_safety_wit_51 : solver_safety_wit_51
+  proof_of_solver_safety_wit_52 : solver_safety_wit_52
+  proof_of_solver_safety_wit_53 : solver_safety_wit_53
+  proof_of_solver_safety_wit_54 : solver_safety_wit_54
+  proof_of_solver_safety_wit_55 : solver_safety_wit_55
+  proof_of_solver_safety_wit_56 : solver_safety_wit_56
+  proof_of_solver_safety_wit_57 : solver_safety_wit_57
   proof_of_solver_return_wit_1 : solver_return_wit_1
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
@@ -5547,8 +6016,8 @@ structure VC_Correct : Type where
   proof_of_lower_bound_ll_entail_wit_3_1 : lower_bound_ll_entail_wit_3_1
   proof_of_lower_bound_ll_entail_wit_3_2 : lower_bound_ll_entail_wit_3_2
   proof_of_lower_bound_ll_return_wit_1 : lower_bound_ll_return_wit_1
-  proof_of_solver_safety_wit_23 : solver_safety_wit_23
-  proof_of_solver_safety_wit_24 : solver_safety_wit_24
+  proof_of_solver_safety_wit_32 : solver_safety_wit_32
+  proof_of_solver_safety_wit_33 : solver_safety_wit_33
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

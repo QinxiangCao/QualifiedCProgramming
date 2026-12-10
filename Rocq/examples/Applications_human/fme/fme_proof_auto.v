@@ -169,7 +169,7 @@ Proof. Admitted.
 Lemma proof_of_generate_new_constr_safety_wit_23 : generate_new_constr_safety_wit_23.
 Proof. Admitted.
 
-Lemma proof_of_generate_new_constr_safety_wit_26 : generate_new_constr_safety_wit_26.
+Lemma proof_of_generate_new_constr_safety_wit_24 : generate_new_constr_safety_wit_24.
 Proof. Admitted.
 
 Lemma proof_of_generate_new_constr_safety_wit_27 : generate_new_constr_safety_wit_27.
@@ -182,6 +182,12 @@ Lemma proof_of_generate_new_constr_safety_wit_29 : generate_new_constr_safety_wi
 Proof. Admitted.
 
 Lemma proof_of_generate_new_constr_safety_wit_30 : generate_new_constr_safety_wit_30.
+Proof. Admitted.
+
+Lemma proof_of_generate_new_constr_safety_wit_31 : generate_new_constr_safety_wit_31.
+Proof. Admitted.
+
+Lemma proof_of_generate_new_constr_safety_wit_32 : generate_new_constr_safety_wit_32.
 Proof. Admitted.
 
 Lemma proof_of_generate_new_constr_entail_wit_1 : generate_new_constr_entail_wit_1.
@@ -356,6 +362,12 @@ Lemma proof_of_real_shadow_safety_wit_24 : real_shadow_safety_wit_24.
 Proof. Admitted.
 
 Lemma proof_of_real_shadow_safety_wit_25 : real_shadow_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_real_shadow_safety_wit_26 : real_shadow_safety_wit_26.
+Proof. Admitted.
+
+Lemma proof_of_real_shadow_safety_wit_27 : real_shadow_safety_wit_27.
 Proof. Admitted.
 
 Lemma proof_of_real_shadow_return_wit_2 : real_shadow_return_wit_2.

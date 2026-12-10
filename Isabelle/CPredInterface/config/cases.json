@@ -1,0 +1,336 @@
+{
+  "QCP_demos_LLM/simple_arith/delta": {
+    "input": "QCP_examples/QCP_demos_LLM/simple_arith/delta.c",
+    "session": "Example_QCP_demos_LLM_simple_arith_delta_Templates",
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_LLM/sum": {
+    "input": "QCP_examples/QCP_demos_LLM/sum.c",
+    "session": "Example_QCP_demos_LLM_sum_Templates",
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_human/sum": {
+    "input": "QCP_examples/QCP_demos_human/sum.c",
+    "session": "Example_QCP_demos_human_sum_Templates",
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_LLM/simple_arith/div_test": {
+    "input": "QCP_examples/QCP_demos_LLM/simple_arith/div_test.c",
+    "session": "Example_QCP_demos_LLM_simple_arith_div_test_Templates",
+    "support_files": [
+      "Isabelle/examples/QCP_demos_LLM/simple_arith/PDiv_lib.thy"
+    ],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_human/simple_arith/div_test": {
+    "input": "QCP_examples/QCP_demos_human/simple_arith/div_test.c",
+    "session": "Example_QCP_demos_human_simple_arith_div_test_Templates",
+    "support_files": [
+      "Isabelle/examples/QCP_demos_LLM/simple_arith/PDiv_lib.thy"
+    ],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_tutorial/swap_simple1": {
+    "input": "QCP_examples/QCP_demos_tutorial/swap_simple1.c",
+    "session": "Example_QCP_demos_tutorial_swap_simple1_Templates",
+    "support_files": [
+      "Isabelle/examples/QCP_demos_tutorial/swap_simple1/swap_simple1_lib.thy"
+    ]
+  },
+  "QCP_demos_tutorial/swap_simple2": {
+    "input": "QCP_examples/QCP_demos_tutorial/swap_simple2.c",
+    "session": "Example_QCP_demos_tutorial_swap_simple2_Templates",
+    "support_files": [
+      "Isabelle/examples/QCP_demos_tutorial/swap_simple1/swap_simple1_lib.thy"
+    ],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_tutorial/swap_simple3": {
+    "input": "QCP_examples/QCP_demos_tutorial/swap_simple3.c",
+    "session": "Example_QCP_demos_tutorial_swap_simple3_Templates",
+    "support_files": [
+      "Isabelle/examples/QCP_demos_tutorial/swap_simple3/swap_simple3_lib.thy"
+    ]
+  },
+  "QCP_demos_tutorial/swap_simple4": {
+    "input": "QCP_examples/QCP_demos_tutorial/swap_simple4.c",
+    "session": "Example_QCP_demos_tutorial_swap_simple4_Templates",
+    "support_files": [
+      "Isabelle/examples/QCP_demos_tutorial/swap_simple1/swap_simple1_lib.thy"
+    ],
+    "status": "source-annotations-pending"
+  },
+  "strategy/swap_simple2": {
+    "input": "QCP_examples/QCP_demos_tutorial/swap_simple2.strategies",
+    "session": "Example_Strategy_swap_simple2",
+    "support_files": [
+      "Isabelle/examples/QCP_demos_tutorial/swap_simple1/swap_simple1_lib.thy"
+    ],
+    "status": "source-annotations-pending"
+  },
+  "strategy/swap_simple3": {
+    "input": "QCP_examples/QCP_demos_tutorial/swap_simple3.strategies",
+    "session": "Strategy_swap_simple3",
+    "support_files": [
+      "Isabelle/examples/QCP_demos_tutorial/swap_simple3/swap_simple3_lib.thy"
+    ]
+  },
+  "strategy/swap_simple4": {
+    "input": "QCP_examples/QCP_demos_tutorial/swap_simple4.strategies",
+    "session": "Example_Strategy_swap_simple4",
+    "support_files": [
+      "Isabelle/examples/QCP_demos_tutorial/swap_simple1/swap_simple1_lib.thy"
+    ],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_human/simple_arith/Always_pos": {
+    "input": "QCP_examples/QCP_demos_human/simple_arith/Always_pos.c",
+    "session": "Example_QCP_demos_human_simple_arith_Always_pos_Templates",
+    "goal_name": "Always_pos_goal",
+    "include": [],
+    "support_files": [
+      "Isabelle/examples/QCP_demos_human/simple_arith/Apos_lib.thy"
+    ],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_LLM/simple_arith/Always_pos": {
+    "input": "QCP_examples/QCP_demos_LLM/simple_arith/Always_pos.c",
+    "session": "Example_QCP_demos_LLM_simple_arith_Always_pos_Templates",
+    "goal_name": "Always_pos_goal",
+    "include": [],
+    "support_files": [
+      "Isabelle/examples/QCP_demos_LLM/simple_arith/Always_pos_lib.thy"
+    ],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_LLM/CharPtrArray2D": {
+    "input": "QCP_examples/QCP_demos_LLM/CharPtrArray2D.c",
+    "session": "Example_QCP_demos_LLM_CharPtrArray2D_Templates",
+    "goal_name": "CharPtrArray2D_goal",
+    "include": []
+  },
+  "QCP_demos_LLM/IntPtrArray2D": {
+    "input": "QCP_examples/QCP_demos_LLM/IntPtrArray2D.c",
+    "session": "Example_QCP_demos_LLM_IntPtrArray2D_Templates",
+    "goal_name": "IntPtrArray2D_goal",
+    "include": []
+  },
+  "QCP_demos_LLM/GraphField3D": {
+    "input": "QCP_examples/QCP_demos_LLM/GraphField3D.c",
+    "session": "Example_QCP_demos_LLM_GraphField3D_Templates",
+    "goal_name": "GraphField3D_goal",
+    "include": []
+  },
+  "QCP_demos_LLM/GraphFieldOneRead3D": {
+    "input": "QCP_examples/QCP_demos_LLM/GraphFieldOneRead3D.c",
+    "session": "Example_QCP_demos_LLM_GraphFieldOneRead3D_Templates",
+    "goal_name": "GraphFieldOneRead3D_goal",
+    "include": []
+  },
+  "QCP_demos_LLM/IntArray2D": {
+    "input": "QCP_examples/QCP_demos_LLM/IntArray2D.c",
+    "session": "Example_QCP_demos_LLM_IntArray2D_Templates",
+    "goal_name": "IntArray2D_goal",
+    "include": []
+  },
+  "QCP_demos_human/simple_arith/abs": {
+    "input": "QCP_examples/QCP_demos_human/simple_arith/abs.c",
+    "session": "Example_QCP_demos_human_simple_arith_abs_Templates",
+    "goal_name": "abs_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_human/simple_arith/exgcd": {
+    "input": "QCP_examples/QCP_demos_human/simple_arith/exgcd.c",
+    "session": "Example_QCP_demos_human_simple_arith_exgcd_Templates",
+    "goal_name": "exgcd_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_human/simple_arith/gcd": {
+    "input": "QCP_examples/QCP_demos_human/simple_arith/gcd.c",
+    "session": "Example_QCP_demos_human_simple_arith_gcd_Templates",
+    "goal_name": "gcd_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_LLM/simple_arith/abs": {
+    "input": "QCP_examples/QCP_demos_LLM/simple_arith/abs.c",
+    "session": "Example_QCP_demos_LLM_simple_arith_abs_Templates",
+    "goal_name": "abs_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_LLM/simple_arith/exgcd": {
+    "input": "QCP_examples/QCP_demos_LLM/simple_arith/exgcd.c",
+    "session": "Example_QCP_demos_LLM_simple_arith_exgcd_Templates",
+    "goal_name": "exgcd_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_LLM/simple_arith/gcd": {
+    "input": "QCP_examples/QCP_demos_LLM/simple_arith/gcd.c",
+    "session": "Example_QCP_demos_LLM_simple_arith_gcd_Templates",
+    "goal_name": "gcd_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "modular_inverse": {
+    "input": "QCP_examples/LLM_bench/Algorithms/modular_inverse/modular_inverse.c",
+    "session": "Example_ModularInverse_Templates",
+    "goal_name": "modular_inverse_goal",
+    "include": [],
+    "support_files": [
+      "Isabelle/examples/LLM_bench/Algorithms/modular_inverse/modular_inverse_lib.thy"
+    ],
+    "status": "source-annotations-pending"
+  },
+  "modular_mul": {
+    "input": "QCP_examples/LLM_bench/Algorithms/modular_mul/modular_mul.c",
+    "session": "Example_ModularMul_Templates",
+    "goal_name": "modular_mul_goal",
+    "include": [],
+    "support_files": [
+      "Isabelle/examples/LLM_bench/Algorithms/modular_mul/modular_mul_lib.thy"
+    ],
+    "status": "source-annotations-pending"
+  },
+  "optimized_selection_sort": {
+    "input": "QCP_examples/LLM_bench/Algorithms/optimized_selection_sort/optimized_selection_sort.c",
+    "session": "Example_OptimizedSelectionSort_Templates",
+    "goal_name": "optimized_selection_sort_goal",
+    "include": [],
+    "support_files": [
+      "Isabelle/examples/LLM_bench/Algorithms/optimized_selection_sort/optimized_selection_sort_lib.thy"
+    ],
+    "status": "source-annotations-pending"
+  },
+  "selection_sort": {
+    "input": "QCP_examples/LLM_bench/Algorithms/selection_sort/selection_sort.c",
+    "session": "Example_SelectionSort_Templates",
+    "goal_name": "selection_sort_goal",
+    "include": [],
+    "support_files": [
+      "Isabelle/examples/LLM_bench/Algorithms/optimized_selection_sort/optimized_selection_sort_lib.thy"
+    ],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_human/chars": {
+    "input": "QCP_examples/QCP_demos_human/chars.c",
+    "session": "Example_QCP_demos_human_chars_Templates",
+    "goal_name": "chars_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_human/simple_arith/add": {
+    "input": "QCP_examples/QCP_demos_human/simple_arith/add.c",
+    "session": "Example_QCP_demos_human_simple_arith_add_Templates",
+    "goal_name": "add_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_human/simple_arith/max3": {
+    "input": "QCP_examples/QCP_demos_human/simple_arith/max3.c",
+    "session": "Example_QCP_demos_human_simple_arith_max3_Templates",
+    "goal_name": "max3_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_human/swap": {
+    "input": "QCP_examples/QCP_demos_human/swap.c",
+    "session": "Example_QCP_demos_human_swap_Templates",
+    "goal_name": "swap_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_LLM/chars": {
+    "input": "QCP_examples/QCP_demos_LLM/chars.c",
+    "session": "Example_QCP_demos_LLM_chars_Templates",
+    "goal_name": "chars_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_LLM/simple_arith/add": {
+    "input": "QCP_examples/QCP_demos_LLM/simple_arith/add.c",
+    "session": "Example_QCP_demos_LLM_simple_arith_add_Templates",
+    "goal_name": "add_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_LLM/simple_arith/max3": {
+    "input": "QCP_examples/QCP_demos_LLM/simple_arith/max3.c",
+    "session": "Example_QCP_demos_LLM_simple_arith_max3_Templates",
+    "goal_name": "max3_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_LLM/swap": {
+    "input": "QCP_examples/QCP_demos_LLM/swap.c",
+    "session": "Example_QCP_demos_LLM_swap_Templates",
+    "goal_name": "swap_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_tutorial/branch_destruct": {
+    "input": "QCP_examples/QCP_demos_tutorial/branch_destruct.c",
+    "session": "Example_QCP_demos_tutorial_branch_destruct_Templates",
+    "goal_name": "branch_destruct_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_tutorial/float": {
+    "input": "QCP_examples/QCP_demos_tutorial/float.c",
+    "session": "Example_QCP_demos_tutorial_float_Templates",
+    "goal_name": "float_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_tutorial/given_mark": {
+    "input": "QCP_examples/QCP_demos_tutorial/given_mark.c",
+    "session": "Example_QCP_demos_tutorial_given_mark_Templates",
+    "goal_name": "given_mark_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_tutorial/multiinv_examples": {
+    "input": "QCP_examples/QCP_demos_tutorial/multiinv_examples.c",
+    "session": "Example_QCP_demos_tutorial_multiinv_examples_Templates",
+    "goal_name": "multiinv_examples_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "branch_join_private_condition": {
+    "input": "QCP_examples/QCP_demos_tutorial/branch_join_private_condition.c",
+    "session": "Example_BranchJoinPrivateCondition_Templates",
+    "goal_name": "branch_join_private_condition_goal",
+    "include": [],
+    "support_files": [
+      "Isabelle/examples/QCP_demos_tutorial/branch_join_private_condition/branch_join_private_condition_lib.thy"
+    ],
+    "status": "source-annotations-pending"
+  },
+  "insertion_sort": {
+    "input": "QCP_examples/LLM_bench/Algorithms/insertion_sort/insertion_sort.c",
+    "session": "Printer_InsertionSort",
+    "goal_name": "insertion_sort_goal",
+    "include": [],
+    "support_files": [
+      "Isabelle/examples/LLM_bench/Algorithms/insertion_sort/insertion_sort_lib.thy"
+    ],
+    "status": "source-annotations-pending"
+  },
+  "QCP_demos_tutorial/given_mark_strong": {
+    "input": "QCP_examples/QCP_demos_tutorial/given_mark_strong.c",
+    "session": "Example_QCP_demos_tutorial_given_mark_strong_Templates",
+    "goal_name": "given_mark_strong_goal",
+    "include": [],
+    "status": "source-annotations-pending"
+  },
+  "LLM_bench/Algorithms/bubble_sort": {
+    "input": "QCP_examples/LLM_bench/Algorithms/bubble_sort/bubble_sort.c",
+    "session": "Example_LLM_bench_Algorithms_bubble_sort_Templates",
+    "support_files": [
+      "Isabelle/examples/LLM_bench/Algorithms/bubble_sort/bubble_sort_lib.thy"
+    ]
+  }
+}

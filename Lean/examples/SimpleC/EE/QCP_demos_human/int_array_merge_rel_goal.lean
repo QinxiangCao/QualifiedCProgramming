@@ -227,6 +227,27 @@ forall (PreH1 : ((Znth (i - i) l1 (0 : Int)) <= (Znth (j - j) l2 (0 : Int)))) (P
 
 noncomputable def merge_safety_wit_8 : Prop :=
   forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : ((Znth (i - i) l1 (0 : Int)) <= (Znth (j - j) l2 (0 : Int)))) (PreH2 : (j < (r + 1))) (PreH3 : (i < (q + 1))) (PreH4 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH5 : (p <= i)) (PreH6 : ((q + 1) <= j)) (PreH7 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH8 : ((0 : Int) <= p)) (PreH9 : (p <= q)) (PreH10 : (q < r)) (PreH11 : ((r + 1) <= INT_MAX)) ,
+  (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (i - i) l1 (0 : Int))) (l6)))
+  ** (intArray.seg arr i (q + 1) l1)
+  ** (intArray.seg arr j (r + 1) l2)
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "ret" ) )) # Ptr |-> (ret))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.seg arr p i l4)
+  ** (intArray.seg arr (q + 1) j l5)
+  ** (intArray.seg ret p k l3)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def merge_safety_wit_9 : Prop :=
+  forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : ((Znth (i - i) l1 (0 : Int)) > (Znth (j - j) l2 (0 : Int)))) (PreH2 : (j < (r + 1))) (PreH3 : (i < (q + 1))) (PreH4 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH5 : (p <= i)) (PreH6 : ((q + 1) <= j)) (PreH7 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH8 : ((0 : Int) <= p)) (PreH9 : (p <= q)) (PreH10 : (q < r)) (PreH11 : ((r + 1) <= INT_MAX)) ,
   (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (j - j) l2 (0 : Int))) (l6)))
   ** (intArray.seg arr j (r + 1) l2)
@@ -246,7 +267,28 @@ forall (PreH1 : ((Znth (i - i) l1 (0 : Int)) > (Znth (j - j) l2 (0 : Int)))) (Pr
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def merge_safety_wit_9 : Prop :=
+noncomputable def merge_safety_wit_10 : Prop :=
+  forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : ((Znth (i - i) l1 (0 : Int)) > (Znth (j - j) l2 (0 : Int)))) (PreH2 : (j < (r + 1))) (PreH3 : (i < (q + 1))) (PreH4 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH5 : (p <= i)) (PreH6 : ((q + 1) <= j)) (PreH7 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH8 : ((0 : Int) <= p)) (PreH9 : (p <= q)) (PreH10 : (q < r)) (PreH11 : ((r + 1) <= INT_MAX)) ,
+  (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (j - j) l2 (0 : Int))) (l6)))
+  ** (intArray.seg arr j (r + 1) l2)
+  ** (intArray.seg arr i (q + 1) l1)
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "ret" ) )) # Ptr |-> (ret))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.seg arr p i l4)
+  ** (intArray.seg arr (q + 1) j l5)
+  ** (intArray.seg ret p k l3)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def merge_safety_wit_11 : Prop :=
   forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : ((Znth (i - i) l1 (0 : Int)) <= (Znth (j - j) l2 (0 : Int)))) (PreH2 : (j < (r + 1))) (PreH3 : (i < (q + 1))) (PreH4 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH5 : (p <= i)) (PreH6 : ((q + 1) <= j)) (PreH7 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH8 : ((0 : Int) <= p)) (PreH9 : (p <= q)) (PreH10 : (q < r)) (PreH11 : ((r + 1) <= INT_MAX)) ,
   (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (i - i) l1 (0 : Int))) (l6)))
@@ -267,7 +309,28 @@ forall (PreH1 : ((Znth (i - i) l1 (0 : Int)) <= (Znth (j - j) l2 (0 : Int)))) (P
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def merge_safety_wit_10 : Prop :=
+noncomputable def merge_safety_wit_12 : Prop :=
+  forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : ((Znth (i - i) l1 (0 : Int)) <= (Znth (j - j) l2 (0 : Int)))) (PreH2 : (j < (r + 1))) (PreH3 : (i < (q + 1))) (PreH4 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH5 : (p <= i)) (PreH6 : ((q + 1) <= j)) (PreH7 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH8 : ((0 : Int) <= p)) (PreH9 : (p <= q)) (PreH10 : (q < r)) (PreH11 : ((r + 1) <= INT_MAX)) ,
+  (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (i - i) l1 (0 : Int))) (l6)))
+  ** (intArray.seg arr i (q + 1) l1)
+  ** (intArray.seg arr j (r + 1) l2)
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "ret" ) )) # Ptr |-> (ret))
+  ** ((( &( "i" ) )) # Int |-> ((i + 1)))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.seg arr p i l4)
+  ** (intArray.seg arr (q + 1) j l5)
+  ** (intArray.seg ret p k l3)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def merge_safety_wit_13 : Prop :=
   forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : ((Znth (i - i) l1 (0 : Int)) > (Znth (j - j) l2 (0 : Int)))) (PreH2 : (j < (r + 1))) (PreH3 : (i < (q + 1))) (PreH4 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH5 : (p <= i)) (PreH6 : ((q + 1) <= j)) (PreH7 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH8 : ((0 : Int) <= p)) (PreH9 : (p <= q)) (PreH10 : (q < r)) (PreH11 : ((r + 1) <= INT_MAX)) ,
   (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (j - j) l2 (0 : Int))) (l6)))
@@ -288,91 +351,112 @@ forall (PreH1 : ((Znth (i - i) l1 (0 : Int)) > (Znth (j - j) l2 (0 : Int)))) (Pr
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def merge_safety_wit_11 : Prop :=
-  forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
-forall (PreH1 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH2 : ((0 : Int) <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1) <= j)) (PreH8 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH9 : (j = (r + 1))) ,
-  ((( &( "p" ) )) # Int |-> (p))
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr))
-  ** ((( &( "ret" ) )) # Ptr |-> (ret))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** (intArray.seg arr p i l4)
-  ** (intArray.seg arr i (q + 1) l1)
-  ** (intArray.seg arr (q + 1) j l5)
-  ** (intArray.seg arr j (r + 1) l2)
-  ** (intArray.seg ret p k l3)
-  ** (intArray.seg ret k (r + 1) l6)
-|--
-  “ ((q + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (q + 1)) ”
-
-noncomputable def merge_safety_wit_12 : Prop :=
-  forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
-forall (PreH1 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH2 : ((0 : Int) <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1) <= j)) (PreH8 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH9 : (i = (q + 1))) ,
-  ((( &( "p" ) )) # Int |-> (p))
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr))
-  ** ((( &( "ret" ) )) # Ptr |-> (ret))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** (intArray.seg arr p i l4)
-  ** (intArray.seg arr i (q + 1) l1)
-  ** (intArray.seg arr (q + 1) j l5)
-  ** (intArray.seg arr j (r + 1) l2)
-  ** (intArray.seg ret p k l3)
-  ** (intArray.seg ret k (r + 1) l6)
-|--
-  “ ((q + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (q + 1)) ”
-
-noncomputable def merge_safety_wit_13 : Prop :=
-  forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
-forall (PreH1 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH2 : ((0 : Int) <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1) <= j)) (PreH8 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH9 : (i = (q + 1))) ,
-  ((( &( "p" ) )) # Int |-> (p))
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr))
-  ** ((( &( "ret" ) )) # Ptr |-> (ret))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** (intArray.seg arr p i l4)
-  ** (intArray.seg arr i (q + 1) l1)
-  ** (intArray.seg arr (q + 1) j l5)
-  ** (intArray.seg arr j (r + 1) l2)
-  ** (intArray.seg ret p k l3)
-  ** (intArray.seg ret k (r + 1) l6)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
-
 noncomputable def merge_safety_wit_14 : Prop :=
   forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
-forall (PreH1 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH2 : ((0 : Int) <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1) <= j)) (PreH8 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH9 : (j = (r + 1))) ,
-  ((( &( "p" ) )) # Int |-> (p))
+forall (PreH1 : ((Znth (i - i) l1 (0 : Int)) > (Znth (j - j) l2 (0 : Int)))) (PreH2 : (j < (r + 1))) (PreH3 : (i < (q + 1))) (PreH4 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH5 : (p <= i)) (PreH6 : ((q + 1) <= j)) (PreH7 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH8 : ((0 : Int) <= p)) (PreH9 : (p <= q)) (PreH10 : (q < r)) (PreH11 : ((r + 1) <= INT_MAX)) ,
+  (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (j - j) l2 (0 : Int))) (l6)))
+  ** (intArray.seg arr j (r + 1) l2)
+  ** (intArray.seg arr i (q + 1) l1)
+  ** ((( &( "p" ) )) # Int |-> (p))
   ** ((( &( "q" ) )) # Int |-> (q))
   ** ((( &( "r" ) )) # Int |-> (r))
   ** ((( &( "arr" ) )) # Ptr |-> (arr))
   ** ((( &( "ret" ) )) # Ptr |-> (ret))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "j" ) )) # Int |-> ((j + 1)))
   ** ((( &( "k" ) )) # Int |-> (k))
   ** (intArray.seg arr p i l4)
-  ** (intArray.seg arr i (q + 1) l1)
   ** (intArray.seg arr (q + 1) j l5)
-  ** (intArray.seg arr j (r + 1) l2)
   ** (intArray.seg ret p k l3)
-  ** (intArray.seg ret k (r + 1) l6)
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def merge_safety_wit_15 : Prop :=
+  forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH2 : ((0 : Int) <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1) <= j)) (PreH8 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH9 : (j = (r + 1))) ,
+  ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "ret" ) )) # Ptr |-> (ret))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.seg arr p i l4)
+  ** (intArray.seg arr i (q + 1) l1)
+  ** (intArray.seg arr (q + 1) j l5)
+  ** (intArray.seg arr j (r + 1) l2)
+  ** (intArray.seg ret p k l3)
+  ** (intArray.seg ret k (r + 1) l6)
+|--
+  “ ((q + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (q + 1)) ”
+
+noncomputable def merge_safety_wit_16 : Prop :=
+  forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH2 : ((0 : Int) <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1) <= j)) (PreH8 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH9 : (i = (q + 1))) ,
+  ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "ret" ) )) # Ptr |-> (ret))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.seg arr p i l4)
+  ** (intArray.seg arr i (q + 1) l1)
+  ** (intArray.seg arr (q + 1) j l5)
+  ** (intArray.seg arr j (r + 1) l2)
+  ** (intArray.seg ret p k l3)
+  ** (intArray.seg ret k (r + 1) l6)
+|--
+  “ ((q + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (q + 1)) ”
+
+noncomputable def merge_safety_wit_17 : Prop :=
+  forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH2 : ((0 : Int) <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1) <= j)) (PreH8 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH9 : (i = (q + 1))) ,
+  ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "ret" ) )) # Ptr |-> (ret))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.seg arr p i l4)
+  ** (intArray.seg arr i (q + 1) l1)
+  ** (intArray.seg arr (q + 1) j l5)
+  ** (intArray.seg arr j (r + 1) l2)
+  ** (intArray.seg ret p k l3)
+  ** (intArray.seg ret k (r + 1) l6)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def merge_safety_wit_18 : Prop :=
+  forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH2 : ((0 : Int) <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1) <= j)) (PreH8 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH9 : (j = (r + 1))) ,
+  ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "ret" ) )) # Ptr |-> (ret))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.seg arr p i l4)
+  ** (intArray.seg arr i (q + 1) l1)
+  ** (intArray.seg arr (q + 1) j l5)
+  ** (intArray.seg arr j (r + 1) l2)
+  ** (intArray.seg ret p k l3)
+  ** (intArray.seg ret k (r + 1) l6)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def merge_safety_wit_19 : Prop :=
   forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (i < (q + 1))) (PreH2 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH3 : ((0 : Int) <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1) <= j)) (PreH9 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH10 : (i = (q + 1))) ,
   ((( &( "p" ) )) # Int |-> (p))
@@ -392,7 +476,7 @@ forall (PreH1 : (i < (q + 1))) (PreH2 : ((@MonadLib.StateRelMonad.safeExec Unit 
 |--
   “ False ”
 
-noncomputable def merge_safety_wit_16 : Prop :=
+noncomputable def merge_safety_wit_20 : Prop :=
   forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (i < (q + 1))) (PreH2 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH3 : ((0 : Int) <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1) <= j)) (PreH9 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH10 : (j = (r + 1))) ,
   (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (i - i) l1 (0 : Int))) (l6)))
@@ -413,7 +497,28 @@ forall (PreH1 : (i < (q + 1))) (PreH2 : ((@MonadLib.StateRelMonad.safeExec Unit 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def merge_safety_wit_17 : Prop :=
+noncomputable def merge_safety_wit_21 : Prop :=
+  forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : (i < (q + 1))) (PreH2 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH3 : ((0 : Int) <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1) <= j)) (PreH9 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH10 : (j = (r + 1))) ,
+  (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (i - i) l1 (0 : Int))) (l6)))
+  ** (intArray.seg arr i (q + 1) l1)
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "ret" ) )) # Ptr |-> (ret))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.seg arr p i l4)
+  ** (intArray.seg arr (q + 1) j l5)
+  ** (intArray.seg arr j (r + 1) l2)
+  ** (intArray.seg ret p k l3)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def merge_safety_wit_22 : Prop :=
   forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (i < (q + 1))) (PreH2 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH3 : ((0 : Int) <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1) <= j)) (PreH9 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH10 : (j = (r + 1))) ,
   (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (i - i) l1 (0 : Int))) (l6)))
@@ -434,7 +539,28 @@ forall (PreH1 : (i < (q + 1))) (PreH2 : ((@MonadLib.StateRelMonad.safeExec Unit 
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def merge_safety_wit_18 : Prop :=
+noncomputable def merge_safety_wit_23 : Prop :=
+  forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : (i < (q + 1))) (PreH2 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel (l1) (l2) (l3)) X)) (PreH3 : ((0 : Int) <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1) <= j)) (PreH9 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH10 : (j = (r + 1))) ,
+  (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (i - i) l1 (0 : Int))) (l6)))
+  ** (intArray.seg arr i (q + 1) l1)
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "ret" ) )) # Ptr |-> (ret))
+  ** ((( &( "i" ) )) # Int |-> ((i + 1)))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.seg arr p i l4)
+  ** (intArray.seg arr (q + 1) j l5)
+  ** (intArray.seg arr j (r + 1) l2)
+  ** (intArray.seg ret p k l3)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def merge_safety_wit_24 : Prop :=
   forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel ((@List.nil Int)) (l2) (l3)) X)) (PreH2 : ((0 : Int) <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1) <= j)) (PreH8 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH9 : (i = (q + 1))) ,
   ((( &( "p" ) )) # Int |-> (p))
@@ -454,7 +580,7 @@ forall (PreH1 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.S
   “ ((r + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r + 1)) ”
 
-noncomputable def merge_safety_wit_19 : Prop :=
+noncomputable def merge_safety_wit_25 : Prop :=
   forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel ((@List.nil Int)) (l2) (l3)) X)) (PreH2 : ((0 : Int) <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1) <= j)) (PreH8 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH9 : (i = (q + 1))) ,
   ((( &( "p" ) )) # Int |-> (p))
@@ -474,7 +600,7 @@ forall (PreH1 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.S
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def merge_safety_wit_20 : Prop :=
+noncomputable def merge_safety_wit_26 : Prop :=
   forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (j < (r + 1))) (PreH2 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel ((@List.nil Int)) (l2) (l3)) X)) (PreH3 : ((0 : Int) <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1) <= j)) (PreH9 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH10 : (i = (q + 1))) ,
   (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (j - j) l2 (0 : Int))) (l6)))
@@ -494,7 +620,27 @@ forall (PreH1 : (j < (r + 1))) (PreH2 : ((@MonadLib.StateRelMonad.safeExec Unit 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def merge_safety_wit_21 : Prop :=
+noncomputable def merge_safety_wit_27 : Prop :=
+  forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : (j < (r + 1))) (PreH2 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel ((@List.nil Int)) (l2) (l3)) X)) (PreH3 : ((0 : Int) <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1) <= j)) (PreH9 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH10 : (i = (q + 1))) ,
+  (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (j - j) l2 (0 : Int))) (l6)))
+  ** (intArray.seg arr j (r + 1) l2)
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "ret" ) )) # Ptr |-> (ret))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.seg arr p i l4)
+  ** (intArray.seg arr (q + 1) j l5)
+  ** (intArray.seg ret p k l3)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def merge_safety_wit_28 : Prop :=
   forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (j < (r + 1))) (PreH2 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel ((@List.nil Int)) (l2) (l3)) X)) (PreH3 : ((0 : Int) <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1) <= j)) (PreH9 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH10 : (i = (q + 1))) ,
   (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (j - j) l2 (0 : Int))) (l6)))
@@ -513,6 +659,26 @@ forall (PreH1 : (j < (r + 1))) (PreH2 : ((@MonadLib.StateRelMonad.safeExec Unit 
 |--
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
+
+noncomputable def merge_safety_wit_29 : Prop :=
+  forall (X : ((List Int) -> (Unit -> Prop))) (arr : Int) (p : Int) (q : Int) (r : Int) (ret : Int) (l2 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (l6 : (List Int)) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : (j < (r + 1))) (PreH2 : ((@MonadLib.StateRelMonad.safeExec Unit (List Int)) (@MonadLib.StateRelMonad.ATrue Unit) (merge_from_mid_rel ((@List.nil Int)) (l2) (l3)) X)) (PreH3 : ((0 : Int) <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1) <= j)) (PreH9 : (k = ((p + (i - p)) + (j - (q + 1))))) (PreH10 : (i = (q + 1))) ,
+  (intArray.seg ret k (r + 1) ((@replace_Znth Int) ((k - k)) ((Znth (j - j) l2 (0 : Int))) (l6)))
+  ** (intArray.seg arr j (r + 1) l2)
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "ret" ) )) # Ptr |-> (ret))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> ((j + 1)))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.seg arr p i l4)
+  ** (intArray.seg arr (q + 1) j l5)
+  ** (intArray.seg ret p k l3)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def merge_entail_wit_1 : Prop :=
   (
@@ -1650,6 +1816,14 @@ structure VC_Correct : Type where
   proof_of_merge_safety_wit_19 : merge_safety_wit_19
   proof_of_merge_safety_wit_20 : merge_safety_wit_20
   proof_of_merge_safety_wit_21 : merge_safety_wit_21
+  proof_of_merge_safety_wit_22 : merge_safety_wit_22
+  proof_of_merge_safety_wit_23 : merge_safety_wit_23
+  proof_of_merge_safety_wit_24 : merge_safety_wit_24
+  proof_of_merge_safety_wit_25 : merge_safety_wit_25
+  proof_of_merge_safety_wit_26 : merge_safety_wit_26
+  proof_of_merge_safety_wit_27 : merge_safety_wit_27
+  proof_of_merge_safety_wit_28 : merge_safety_wit_28
+  proof_of_merge_safety_wit_29 : merge_safety_wit_29
   proof_of_merge_partial_solve_wit_1 : merge_partial_solve_wit_1
   proof_of_merge_partial_solve_wit_2 : merge_partial_solve_wit_2
   proof_of_merge_partial_solve_wit_3 : merge_partial_solve_wit_3

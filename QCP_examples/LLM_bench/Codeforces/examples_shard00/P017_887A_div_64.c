@@ -10,6 +10,7 @@
       (CharArray::full : Z -> Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P017_887A_div_64_lib */
+/*@ Import Isabelle imports P017_887A_div_64_lib */
 /*@ Extern Coq
       (PrefixScan : list Z -> Z -> Z -> Prop)
 */

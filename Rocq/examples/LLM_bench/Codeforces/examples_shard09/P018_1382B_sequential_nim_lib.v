@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -30,8 +28,7 @@ Definition Spec (piles : list Z) (out : Z) : Prop :=
 Definition SolverReturnBridge (out ret : Z) : Prop :=
   (out = 1 /\ ret = 1) \/ (out = 0 /\ ret = 0).
 
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import ZArith Psatz.
 Lemma leading_ones_unique__return_semantics :
   forall piles k1 k2,
     LeadingOnes piles k1 ->

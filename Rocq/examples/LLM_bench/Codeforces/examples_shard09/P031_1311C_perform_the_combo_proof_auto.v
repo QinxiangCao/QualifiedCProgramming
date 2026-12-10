@@ -7,6 +7,9 @@ Local Open Scope sac.
 Lemma proof_of_memset_safety_wit_1 : memset_safety_wit_1.
 Proof. Admitted.
 
+Lemma proof_of_memset_safety_wit_2 : memset_safety_wit_2.
+Proof. Admitted.
+
 Lemma proof_of_memset_partial_solve_wit_1 : memset_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -80,6 +83,12 @@ Lemma proof_of_solver_safety_wit_24 : solver_safety_wit_24.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_25 : solver_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_26 : solver_safety_wit_26.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_27 : solver_safety_wit_27.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.

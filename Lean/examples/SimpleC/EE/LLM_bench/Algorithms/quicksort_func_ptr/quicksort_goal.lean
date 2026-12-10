@@ -328,6 +328,32 @@ naive_C_Rules.HoareFun ([(CT_basic (CT_int Signed I32)), (CT_basic (CT_int Signe
 noncomputable def partition_safety_wit_5 : Prop :=
   forall (l : (List Int)) (cmp0 : Int) (arr : Int) (n : Int) (low : Int) (high : Int) (cmp : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) (retval : Int) ,
 forall (PreH1 : (retval <= (0 : Int))) (PreH2 : (int_comparison (Znth j l1 (0 : Int)) pivot retval)) (PreH3 : (j < high)) (PreH4 : (pivot = (Znth high l (0 : Int)))) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : ((low - 1) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (Permutation l l1)) (PreH12 : (same_outside_range l l1 low high)) (PreH13 : ((Znth high l1 (0 : Int)) = pivot)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH15 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
+(  (intArray.full arr n l1)
+  ** ((( &( "cmp" ) )) # Ptr |-> (cmp))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j)) &&
+(naive_C_Rules.func_ptr_spec cmp (fun F =>
+naive_C_Rules.HoareFun ([(CT_basic (CT_int Signed I32)), (CT_basic (CT_int Signed I32))], (CT_basic (CT_int Signed I32)))
+(fun ((x, y) : Int × Int) =>
+  (TT && emp ))
+(fun ((x, y) : Int × Int) (retval_2 : Int) =>
+  (“ (int_comparison x y retval_2) ”
+  &&  emp)) F)) &&
+(int_compare_spec (cmp)) &&
+(int_compare_spec (cmp)) &&
+(int_compare_spec (cmp0)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def partition_safety_wit_6 : Prop :=
+  forall (l : (List Int)) (cmp0 : Int) (arr : Int) (n : Int) (low : Int) (high : Int) (cmp : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) (retval : Int) ,
+forall (PreH1 : (retval <= (0 : Int))) (PreH2 : (int_comparison (Znth j l1 (0 : Int)) pivot retval)) (PreH3 : (j < high)) (PreH4 : (pivot = (Znth high l (0 : Int)))) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : ((low - 1) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (Permutation l l1)) (PreH12 : (same_outside_range l l1 low high)) (PreH13 : ((Znth high l1 (0 : Int)) = pivot)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH15 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
 (  (intArray.full arr n ((@replace_Znth Int) (j) ((Znth (i + 1) l1 (0 : Int))) (((@replace_Znth Int) ((i + 1)) ((Znth j l1 (0 : Int))) (l1)))))
   ** ((( &( "cmp" ) )) # Ptr |-> (cmp))
   ** ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -351,7 +377,33 @@ naive_C_Rules.HoareFun ([(CT_basic (CT_int Signed I32)), (CT_basic (CT_int Signe
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def partition_safety_wit_6 : Prop :=
+noncomputable def partition_safety_wit_7 : Prop :=
+  forall (l : (List Int)) (cmp0 : Int) (arr : Int) (n : Int) (low : Int) (high : Int) (cmp : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) (retval : Int) ,
+forall (PreH1 : (retval <= (0 : Int))) (PreH2 : (int_comparison (Znth j l1 (0 : Int)) pivot retval)) (PreH3 : (j < high)) (PreH4 : (pivot = (Znth high l (0 : Int)))) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : ((low - 1) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (Permutation l l1)) (PreH12 : (same_outside_range l l1 low high)) (PreH13 : ((Znth high l1 (0 : Int)) = pivot)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH15 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
+(  (intArray.full arr n ((@replace_Znth Int) (j) ((Znth (i + 1) l1 (0 : Int))) (((@replace_Znth Int) ((i + 1)) ((Znth j l1 (0 : Int))) (l1)))))
+  ** ((( &( "cmp" ) )) # Ptr |-> (cmp))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> ((i + 1)))
+  ** ((( &( "j" ) )) # Int |-> (j)) &&
+(naive_C_Rules.func_ptr_spec cmp (fun F =>
+naive_C_Rules.HoareFun ([(CT_basic (CT_int Signed I32)), (CT_basic (CT_int Signed I32))], (CT_basic (CT_int Signed I32)))
+(fun ((x, y) : Int × Int) =>
+  (TT && emp ))
+(fun ((x, y) : Int × Int) (retval_2 : Int) =>
+  (“ (int_comparison x y retval_2) ”
+  &&  emp)) F)) &&
+(int_compare_spec (cmp)) &&
+(int_compare_spec (cmp)) &&
+(int_compare_spec (cmp0)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def partition_safety_wit_8 : Prop :=
   forall (l : (List Int)) (cmp0 : Int) (arr : Int) (n : Int) (low : Int) (high : Int) (cmp : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) (retval : Int) ,
 forall (PreH1 : (retval > (0 : Int))) (PreH2 : (int_comparison (Znth j l1 (0 : Int)) pivot retval)) (PreH3 : (j < high)) (PreH4 : (pivot = (Znth high l (0 : Int)))) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : ((low - 1) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (Permutation l l1)) (PreH12 : (same_outside_range l l1 low high)) (PreH13 : ((Znth high l1 (0 : Int)) = pivot)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH15 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
 (  (intArray.full arr n l1)
@@ -377,7 +429,33 @@ naive_C_Rules.HoareFun ([(CT_basic (CT_int Signed I32)), (CT_basic (CT_int Signe
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def partition_safety_wit_7 : Prop :=
+noncomputable def partition_safety_wit_9 : Prop :=
+  forall (l : (List Int)) (cmp0 : Int) (arr : Int) (n : Int) (low : Int) (high : Int) (cmp : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) (retval : Int) ,
+forall (PreH1 : (retval > (0 : Int))) (PreH2 : (int_comparison (Znth j l1 (0 : Int)) pivot retval)) (PreH3 : (j < high)) (PreH4 : (pivot = (Znth high l (0 : Int)))) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : ((low - 1) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (Permutation l l1)) (PreH12 : (same_outside_range l l1 low high)) (PreH13 : ((Znth high l1 (0 : Int)) = pivot)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH15 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
+(  (intArray.full arr n l1)
+  ** ((( &( "cmp" ) )) # Ptr |-> (cmp))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "low" ) )) # Int |-> (low))
+  ** ((( &( "high" ) )) # Int |-> (high))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j)) &&
+(naive_C_Rules.func_ptr_spec cmp (fun F =>
+naive_C_Rules.HoareFun ([(CT_basic (CT_int Signed I32)), (CT_basic (CT_int Signed I32))], (CT_basic (CT_int Signed I32)))
+(fun ((x, y) : Int × Int) =>
+  (TT && emp ))
+(fun ((x, y) : Int × Int) (retval_2 : Int) =>
+  (“ (int_comparison x y retval_2) ”
+  &&  emp)) F)) &&
+(int_compare_spec (cmp)) &&
+(int_compare_spec (cmp)) &&
+(int_compare_spec (cmp0)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def partition_safety_wit_10 : Prop :=
   forall (l : (List Int)) (cmp0 : Int) (arr : Int) (n : Int) (low : Int) (high : Int) (cmp : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= high)) (PreH2 : (pivot = (Znth high l (0 : Int)))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (Permutation l l1)) (PreH10 : (same_outside_range l l1 low high)) (PreH11 : ((Znth high l1 (0 : Int)) = pivot)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH13 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
 (  ((( &( "cmp" ) )) # Ptr |-> (cmp))
@@ -394,7 +472,7 @@ forall (PreH1 : (j >= high)) (PreH2 : (pivot = (Znth high l (0 : Int)))) (PreH3 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def partition_safety_wit_8 : Prop :=
+noncomputable def partition_safety_wit_11 : Prop :=
   forall (l : (List Int)) (cmp0 : Int) (arr : Int) (n : Int) (low : Int) (high : Int) (cmp : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= high)) (PreH2 : (pivot = (Znth high l (0 : Int)))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (Permutation l l1)) (PreH10 : (same_outside_range l l1 low high)) (PreH11 : ((Znth high l1 (0 : Int)) = pivot)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH13 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
 (  ((( &( "cmp" ) )) # Ptr |-> (cmp))
@@ -411,7 +489,7 @@ forall (PreH1 : (j >= high)) (PreH2 : (pivot = (Znth high l (0 : Int)))) (PreH3 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def partition_safety_wit_9 : Prop :=
+noncomputable def partition_safety_wit_12 : Prop :=
   forall (l : (List Int)) (cmp0 : Int) (arr : Int) (n : Int) (low : Int) (high : Int) (cmp : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= high)) (PreH2 : (pivot = (Znth high l (0 : Int)))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (Permutation l l1)) (PreH10 : (same_outside_range l l1 low high)) (PreH11 : ((Znth high l1 (0 : Int)) = pivot)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH13 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
 (  (intArray.full arr n ((@replace_Znth Int) (high) ((Znth (i + 1) l1 (0 : Int))) (((@replace_Znth Int) ((i + 1)) ((Znth high l1 (0 : Int))) (l1)))))
@@ -428,7 +506,7 @@ forall (PreH1 : (j >= high)) (PreH2 : (pivot = (Znth high l (0 : Int)))) (PreH3 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def partition_safety_wit_10 : Prop :=
+noncomputable def partition_safety_wit_13 : Prop :=
   forall (l : (List Int)) (cmp0 : Int) (arr : Int) (n : Int) (low : Int) (high : Int) (cmp : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= high)) (PreH2 : (pivot = (Znth high l (0 : Int)))) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (Permutation l l1)) (PreH10 : (same_outside_range l l1 low high)) (PreH11 : ((Znth high l1 (0 : Int)) = pivot)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) (low) ((i + 1)) (l1)))) (PreH13 : ((@Forall Int) ((LT.lt (α := Int)) (pivot)) ((@sublist Int) ((i + 1)) (j) (l1)))) ,
 (  (intArray.full arr n ((@replace_Znth Int) (high) ((Znth (i + 1) l1 (0 : Int))) (((@replace_Znth Int) ((i + 1)) ((Znth high l1 (0 : Int))) (l1)))))
@@ -1498,6 +1576,9 @@ structure VC_Correct : Type where
   proof_of_partition_safety_wit_8 : partition_safety_wit_8
   proof_of_partition_safety_wit_9 : partition_safety_wit_9
   proof_of_partition_safety_wit_10 : partition_safety_wit_10
+  proof_of_partition_safety_wit_11 : partition_safety_wit_11
+  proof_of_partition_safety_wit_12 : partition_safety_wit_12
+  proof_of_partition_safety_wit_13 : partition_safety_wit_13
   proof_of_partition_partial_solve_wit_1 : partition_partial_solve_wit_1
   proof_of_partition_partial_solve_wit_2 : partition_partial_solve_wit_2
   proof_of_partition_partial_solve_wit_3 : partition_partial_solve_wit_3

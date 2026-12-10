@@ -49,6 +49,15 @@ theorem proof_of_divide_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.integer_
 theorem proof_of_divide_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_goal.divide_safety_wit_15 := by
   sorry
 
+theorem proof_of_divide_safety_wit_16 : SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_goal.divide_safety_wit_16 := by
+  sorry
+
+theorem proof_of_divide_safety_wit_17 : SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_goal.divide_safety_wit_17 := by
+  sorry
+
+theorem proof_of_divide_safety_wit_18 : SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_goal.divide_safety_wit_18 := by
+  sorry
+
 theorem proof_of_divide_entail_wit_2 : SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_goal.divide_entail_wit_2 := by
   sorry
 

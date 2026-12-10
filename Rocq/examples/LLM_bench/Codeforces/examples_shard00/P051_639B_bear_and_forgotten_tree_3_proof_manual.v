@@ -147,6 +147,17 @@ Qed.
 
 
 
+Lemma proof_of_solver_entail_wit_6_2_split_goal_1 : solver_entail_wit_6_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_solver_entail_wit_6_2 : solver_entail_wit_6_2.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_solver_entail_wit_6_2_split_goal_1.
+Qed.
+
 Lemma proof_of_solver_entail_wit_7_1_split_goal_1 : solver_entail_wit_7_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).

@@ -1,0 +1,4 @@
+session QCP_P006_38A_army = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "ListLib"
+  theories P006_38A_army_goal P006_38A_army_proof_auto P006_38A_army_proof_manual P006_38A_army_goal_check

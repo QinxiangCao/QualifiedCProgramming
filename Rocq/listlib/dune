@@ -1,6 +1,7 @@
 ; Converted from:
 ; - _CoqProject: -R Rocq/listlib ListLib
-(coq.theory
- (name ListLib))
+(rocq.theory
+ (name ListLib)
+ (theories Stdlib))
 
 (include_subdirs qualified)

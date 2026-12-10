@@ -1,0 +1,26 @@
+session ListLib in "." = HOL +
+  options [quick_and_dirty = false, timeout = 600,
+           threads = 1, parallel_proofs = 0]
+  sessions "HOL-Library"
+  directories
+    "Base"
+    "General"
+  theories
+    Positional
+    ListInductive
+    Length
+    Forall
+    NoDup
+    Presuffix
+    IndexedElements
+
+session ListLib_Tests in "Tests" = ListLib +
+  options [quick_and_dirty = false, timeout = 600,
+           threads = 1, parallel_proofs = 0]
+  sessions "HOL-Library"
+  theories
+    Positional_Test
+    Inductive_Test
+    Length_Test
+    Forall_Test
+    General_Completion_Test

@@ -3,6 +3,32 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i64;  * i64], i32)%ctype :=
+  fun F =>
+HoareFun ([i64;  * i64], i32)%ctype
+  (fun '((_ as n), (_ as out)) =>
+  (“ (2 <= n) ”
+  &&  “ (n <= 10000000000) ”
+  &&  (Int64Array.undef_full out 64 )))
+  (fun '((_ as n), (_ as out)) retval =>
+  (EX (result: (@list Z)) ,
+  “ (Spec n result ) ”
+  &&  “ (retval = ((@Zlength Z) (result))) ”
+  &&  (Int64Array.full out retval result )
+  **  (Int64Array.undef_seg out retval 64 )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -150,6 +176,21 @@ forall (n: Z) (out: Z) (ps: (@list Z)) (es: (@list Z)) (value: Z) (p: Z) (e: Z) 
 .
 
 Definition solver_safety_wit_11 :=
+forall (n: Z) (out: Z) (ps: (@list Z)) (es: (@list Z)) (value: Z) (p: Z) (e: Z) (best_exp: Z) (best_prime: Z)  (PreH1 : ((value % ( p ) ) = 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : (0 <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((e = 0) -> ((value % ( p ) ) = 0))) (PreH15 : (FactorExtractGuard value p e )) (PreH16 : (FactorExtractState n value p e best_prime best_exp )) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es )),
+  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "value" ) )) # Int64  |-> (value ÷ p ))
+  **  ((( &( "p" ) )) # Int64  |-> p)
+  **  ((( &( "e" ) )) # Int  |-> e)
+  **  ((( &( "best_exp" ) )) # Int  |-> best_exp)
+  **  ((( &( "best_prime" ) )) # Int64  |-> best_prime)
+  **  (Int64Array.undef_full out 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_12 :=
 forall (n: Z) (out: Z) (ps: (@list Z)) (es: (@list Z)) (value: Z) (p: Z) (e: Z) (best_exp: Z) (best_prime: Z)  (PreH1 : (e > best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : (1 <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((value % ( p ) ) <> 0)) (PreH15 : (FactorExtractGuard value p e )) (PreH16 : (FactorExtractState n value p e best_prime best_exp )) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es )) (PreH18 : (FactorExtractProfile n value p e best_prime best_exp ps es )),
   ((( &( "n" ) )) # Int64  |-> n)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -163,7 +204,21 @@ forall (n: Z) (out: Z) (ps: (@list Z)) (es: (@list Z)) (value: Z) (p: Z) (e: Z) 
   &&  “ ((INT64_MIN) <= (p + 1 )) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
+forall (n: Z) (out: Z) (ps: (@list Z)) (es: (@list Z)) (value: Z) (p: Z) (e: Z) (best_exp: Z) (best_prime: Z)  (PreH1 : (e > best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : (1 <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((value % ( p ) ) <> 0)) (PreH15 : (FactorExtractGuard value p e )) (PreH16 : (FactorExtractState n value p e best_prime best_exp )) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es )) (PreH18 : (FactorExtractProfile n value p e best_prime best_exp ps es )),
+  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "value" ) )) # Int64  |-> value)
+  **  ((( &( "p" ) )) # Int64  |-> p)
+  **  ((( &( "best_exp" ) )) # Int  |-> e)
+  **  ((( &( "best_prime" ) )) # Int64  |-> p)
+  **  (Int64Array.undef_full out 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_14 :=
 forall (n: Z) (out: Z) (ps: (@list Z)) (es: (@list Z)) (value: Z) (p: Z) (e: Z) (best_exp: Z) (best_prime: Z)  (PreH1 : (e <= best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : (1 <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((value % ( p ) ) <> 0)) (PreH15 : (FactorExtractGuard value p e )) (PreH16 : (FactorExtractState n value p e best_prime best_exp )) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es )) (PreH18 : (FactorExtractProfile n value p e best_prime best_exp ps es )),
   ((( &( "n" ) )) # Int64  |-> n)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -177,7 +232,21 @@ forall (n: Z) (out: Z) (ps: (@list Z)) (es: (@list Z)) (value: Z) (p: Z) (e: Z) 
   &&  “ ((INT64_MIN) <= (p + 1 )) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_15 :=
+forall (n: Z) (out: Z) (ps: (@list Z)) (es: (@list Z)) (value: Z) (p: Z) (e: Z) (best_exp: Z) (best_prime: Z)  (PreH1 : (e <= best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : (1 <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((value % ( p ) ) <> 0)) (PreH15 : (FactorExtractGuard value p e )) (PreH16 : (FactorExtractState n value p e best_prime best_exp )) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es )) (PreH18 : (FactorExtractProfile n value p e best_prime best_exp ps es )),
+  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "value" ) )) # Int64  |-> value)
+  **  ((( &( "p" ) )) # Int64  |-> p)
+  **  ((( &( "best_exp" ) )) # Int  |-> best_exp)
+  **  ((( &( "best_prime" ) )) # Int64  |-> best_prime)
+  **  (Int64Array.undef_full out 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_16 :=
 forall (n: Z) (out: Z) (ps: (@list Z)) (es: (@list Z)) (value: Z) (p: Z) (best_exp: Z) (best_prime: Z)  (PreH1 : ((value % ( p ) ) <> 0)) (PreH2 : ((p * p ) <= value)) (PreH3 : (2 <= n)) (PreH4 : (n <= 10000000000)) (PreH5 : (1 <= value)) (PreH6 : (value <= n)) (PreH7 : (2 <= p)) (PreH8 : (p <= 100001)) (PreH9 : ((p * p ) <= 1000000000000000000)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : (FactorSearchState n value p best_prime best_exp )) (PreH15 : (FactorSearchProfile n value p best_prime best_exp ps es )),
   ((( &( "n" ) )) # Int64  |-> n)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -191,7 +260,21 @@ forall (n: Z) (out: Z) (ps: (@list Z)) (es: (@list Z)) (value: Z) (p: Z) (best_e
   &&  “ ((INT64_MIN) <= (p + 1 )) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_17 :=
+forall (n: Z) (out: Z) (ps: (@list Z)) (es: (@list Z)) (value: Z) (p: Z) (best_exp: Z) (best_prime: Z)  (PreH1 : ((value % ( p ) ) <> 0)) (PreH2 : ((p * p ) <= value)) (PreH3 : (2 <= n)) (PreH4 : (n <= 10000000000)) (PreH5 : (1 <= value)) (PreH6 : (value <= n)) (PreH7 : (2 <= p)) (PreH8 : (p <= 100001)) (PreH9 : ((p * p ) <= 1000000000000000000)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : (FactorSearchState n value p best_prime best_exp )) (PreH15 : (FactorSearchProfile n value p best_prime best_exp ps es )),
+  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "value" ) )) # Int64  |-> value)
+  **  ((( &( "p" ) )) # Int64  |-> p)
+  **  ((( &( "best_exp" ) )) # Int  |-> best_exp)
+  **  ((( &( "best_prime" ) )) # Int64  |-> best_prime)
+  **  (Int64Array.undef_full out 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_18 :=
 forall (n: Z) (out: Z) (value: Z) (best_exp: Z) (best_prime: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (BestPowerChoice n best_prime best_exp )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "rest" ) )) # Int64  |-> n)
@@ -206,7 +289,7 @@ forall (n: Z) (out: Z) (value: Z) (best_exp: Z) (best_prime: Z)  (PreH1 : (2 <= 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_19 :=
 forall (n: Z) (out: Z) (written: (@list Z)) (value: Z) (best_exp: Z) (best_prime: Z) (i: Z) (rest: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (0 <= i)) (PreH10 : (i < best_exp)) (PreH11 : (1 <= rest)) (PreH12 : (rest <= n)) (PreH13 : (BestPowerChoice n best_prime best_exp )) (PreH14 : (OutputPrefixState n best_prime best_exp i rest written )),
   ((( &( "n" ) )) # Int64  |-> n)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -222,7 +305,7 @@ forall (n: Z) (out: Z) (written: (@list Z)) (value: Z) (best_exp: Z) (best_prime
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_20 :=
 forall (n: Z) (out: Z) (written: (@list Z)) (value: Z) (best_exp: Z) (best_prime: Z) (i: Z) (rest: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (0 <= i)) (PreH10 : (i < best_exp)) (PreH11 : (1 <= rest)) (PreH12 : (rest <= n)) (PreH13 : (BestPowerChoice n best_prime best_exp )) (PreH14 : (OutputPrefixState n best_prime best_exp i rest written )),
   ((( &( "n" ) )) # Int64  |-> n)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -238,7 +321,7 @@ forall (n: Z) (out: Z) (written: (@list Z)) (value: Z) (best_exp: Z) (best_prime
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_21 :=
 forall (n: Z) (out: Z) (written: (@list Z)) (value: Z) (best_exp: Z) (best_prime: Z) (i: Z) (rest: Z)  (PreH1 : ((i + 1 ) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (1 <= best_exp)) (PreH7 : (best_exp <= 64)) (PreH8 : (2 <= best_prime)) (PreH9 : (best_prime <= n)) (PreH10 : (0 <= i)) (PreH11 : (i < best_exp)) (PreH12 : (1 <= rest)) (PreH13 : (rest <= n)) (PreH14 : (BestPowerChoice n best_prime best_exp )) (PreH15 : (OutputPrefixState n best_prime best_exp i rest written )),
   (Int64Array.seg out 0 (i + 1 ) ((@app Z) (written) (((@cons Z) (best_prime) ((@nil Z))))) )
   **  (Int64Array.undef_seg out (i + 1 ) 64 )
@@ -254,7 +337,7 @@ forall (n: Z) (out: Z) (written: (@list Z)) (value: Z) (best_exp: Z) (best_prime
   &&  “ (best_prime <> 0) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_22 :=
 forall (n: Z) (out: Z) (written: (@list Z)) (value: Z) (best_exp: Z) (best_prime: Z) (i: Z) (rest: Z)  (PreH1 : ((i + 1 ) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (1 <= best_exp)) (PreH7 : (best_exp <= 64)) (PreH8 : (2 <= best_prime)) (PreH9 : (best_prime <= n)) (PreH10 : (0 <= i)) (PreH11 : (i < best_exp)) (PreH12 : (1 <= rest)) (PreH13 : (rest <= n)) (PreH14 : (BestPowerChoice n best_prime best_exp )) (PreH15 : (OutputPrefixState n best_prime best_exp i rest written )),
   (Int64Array.seg out 0 (i + 1 ) ((@app Z) (written) (((@cons Z) (best_prime) ((@nil Z))))) )
   **  (Int64Array.undef_seg out (i + 1 ) 64 )
@@ -270,7 +353,23 @@ forall (n: Z) (out: Z) (written: (@list Z)) (value: Z) (best_exp: Z) (best_prime
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_23 :=
+forall (n: Z) (out: Z) (written: (@list Z)) (value: Z) (best_exp: Z) (best_prime: Z) (i: Z) (rest: Z)  (PreH1 : ((i + 1 ) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (1 <= best_exp)) (PreH7 : (best_exp <= 64)) (PreH8 : (2 <= best_prime)) (PreH9 : (best_prime <= n)) (PreH10 : (0 <= i)) (PreH11 : (i < best_exp)) (PreH12 : (1 <= rest)) (PreH13 : (rest <= n)) (PreH14 : (BestPowerChoice n best_prime best_exp )) (PreH15 : (OutputPrefixState n best_prime best_exp i rest written )),
+  (Int64Array.seg out 0 (i + 1 ) ((@app Z) (written) (((@cons Z) (best_prime) ((@nil Z))))) )
+  **  (Int64Array.undef_seg out (i + 1 ) 64 )
+  **  ((( &( "n" ) )) # Int64  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "value" ) )) # Int64  |-> value)
+  **  ((( &( "best_exp" ) )) # Int  |-> best_exp)
+  **  ((( &( "best_prime" ) )) # Int64  |-> best_prime)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "rest" ) )) # Int64  |-> (rest ÷ best_prime ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_24 :=
 forall (n: Z) (out: Z) (written: (@list Z)) (value: Z) (best_exp: Z) (best_prime: Z) (rest: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (1 <= rest)) (PreH10 : (rest <= n)) (PreH11 : (BestPowerChoice n best_prime best_exp )) (PreH12 : (OutputPrefixState n best_prime best_exp (best_exp - 1 ) rest written )),
   ((( &( "n" ) )) # Int64  |-> n)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -285,7 +384,7 @@ forall (n: Z) (out: Z) (written: (@list Z)) (value: Z) (best_exp: Z) (best_prime
   &&  “ ((INT_MIN) <= (best_exp - 1 )) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_25 :=
 forall (n: Z) (out: Z) (written: (@list Z)) (value: Z) (best_exp: Z) (best_prime: Z) (rest: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (1 <= rest)) (PreH10 : (rest <= n)) (PreH11 : (BestPowerChoice n best_prime best_exp )) (PreH12 : (OutputPrefixState n best_prime best_exp (best_exp - 1 ) rest written )),
   ((( &( "n" ) )) # Int64  |-> n)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -844,6 +943,11 @@ Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
 Axiom proof_of_solver_safety_wit_18 : solver_safety_wit_18.
 Axiom proof_of_solver_safety_wit_19 : solver_safety_wit_19.
 Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
+Axiom proof_of_solver_safety_wit_21 : solver_safety_wit_21.
+Axiom proof_of_solver_safety_wit_22 : solver_safety_wit_22.
+Axiom proof_of_solver_safety_wit_23 : solver_safety_wit_23.
+Axiom proof_of_solver_safety_wit_24 : solver_safety_wit_24.
+Axiom proof_of_solver_safety_wit_25 : solver_safety_wit_25.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

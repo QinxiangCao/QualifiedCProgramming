@@ -55,6 +55,15 @@ theorem proof_of_sortArray_safety_wit_16 : SimpleC.EE.LLM_bench.Algorithms.bubbl
 theorem proof_of_sortArray_safety_wit_17 : SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_goal.sortArray_safety_wit_17 := by
   sorry
 
+theorem proof_of_sortArray_safety_wit_18 : SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_goal.sortArray_safety_wit_18 := by
+  sorry
+
+theorem proof_of_sortArray_safety_wit_19 : SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_goal.sortArray_safety_wit_19 := by
+  sorry
+
+theorem proof_of_sortArray_safety_wit_20 : SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_goal.sortArray_safety_wit_20 := by
+  sorry
+
 theorem proof_of_sortArray_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_goal.sortArray_partial_solve_wit_1 := by
   sorry
 

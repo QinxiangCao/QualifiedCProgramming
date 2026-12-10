@@ -108,6 +108,9 @@ Proof. Admitted.
 Lemma proof_of_generate_new_constr_safety_wit_4 : generate_new_constr_safety_wit_4.
 Proof. Admitted.
 
+Lemma proof_of_generate_new_constr_safety_wit_5 : generate_new_constr_safety_wit_5.
+Proof. Admitted.
+
 Lemma proof_of_generate_new_constr_partial_solve_wit_1 : generate_new_constr_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -256,6 +259,12 @@ Lemma proof_of_real_shadow_safety_wit_11 : real_shadow_safety_wit_11.
 Proof. Admitted.
 
 Lemma proof_of_real_shadow_safety_wit_12 : real_shadow_safety_wit_12.
+Proof. Admitted.
+
+Lemma proof_of_real_shadow_safety_wit_13 : real_shadow_safety_wit_13.
+Proof. Admitted.
+
+Lemma proof_of_real_shadow_safety_wit_14 : real_shadow_safety_wit_14.
 Proof. Admitted.
 
 Lemma proof_of_real_shadow_partial_solve_wit_1 : real_shadow_partial_solve_wit_1.

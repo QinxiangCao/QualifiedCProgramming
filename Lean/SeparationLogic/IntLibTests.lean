@@ -11,6 +11,15 @@ open SimpleC.SL.IntLib
 #check UINT64_MAX
 #check Zabs
 #check Zgcd
+#check ZNotBool
+
+example : ZNotBool 0 = 1 := rfl
+example : ZNotBool 5 = 0 := rfl
+example : ZNotBool (-5) = 0 := rfl
+example : ZNotBool (ZNotBool 5) = 1 := rfl
+example : ZNotBool 4294967296 = 0 := rfl
+example : Z.lnot 0 = -1 := rfl
+example : Z.lnot 5 = -6 := rfl
 #check unsigned_last_nbits
 #check signed_last_nbits
 #check Int128.min_signed

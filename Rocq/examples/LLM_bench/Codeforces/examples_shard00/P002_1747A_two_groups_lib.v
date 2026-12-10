@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -21,7 +20,7 @@ Definition Spec (a : list Z) (out : Z) : Prop :=
       TwoGroupValue a (fst candidate) (snd candidate))
     snd out.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma partition_indexed_sum__final_result :
   forall low high (first : Z -> Prop) (f : Z -> Z),
     sum (fun i => low <= i < high /\ first i) f +

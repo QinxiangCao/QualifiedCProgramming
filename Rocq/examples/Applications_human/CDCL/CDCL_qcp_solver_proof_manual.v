@@ -1,3 +1,4 @@
+From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.CDCL Require Export
   CDCL_qcp_proof_manual_part1
   CDCL_qcp_proof_manual_part2

@@ -16,7 +16,7 @@ Require Import Logic.SeparationLogic.ProofTheory.SeparationLogic.
 Require Import Logic.SeparationLogic.ProofTheory.TheoryOfSeparationAxioms.
 Require Import Logic.SeparationLogic.DeepEmbedded.Parameter.
 Require Logic.SeparationLogic.DeepEmbedded.SeparationEmpLanguage.
-Require Import Morphisms.
+From Corelib Require Import Morphisms.
 
 Local Open Scope logic_base.
 Local Open Scope syntax.

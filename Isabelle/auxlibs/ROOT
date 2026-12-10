@@ -1,0 +1,43 @@
+session AUXLib in "." = FP +
+  options [quick_and_dirty = false, timeout = 600,
+           threads = 1, parallel_proofs = 0]
+  sessions "CompCert_Lib" "ListLib" "SimpleC_Common" "HOL-Library" "HOL-Eisbach" "Proper_Support" "HOL-Computational_Algebra"
+  directories
+    "Support"
+  theories
+    Dependent_Family
+    Equality_Decision
+    BinaryTree_Algebra
+    Axioms
+    Feq
+    Idents
+    VMap
+    EqDec
+    int_auto
+    ListLib
+    MonotonicList_Support
+    MonotonicList
+    OrdersDecFact
+    BinaryTree
+    Morphisms
+    NiaCompat
+    SetoidRewrite
+    BinaryTree_Model
+    relations
+    AUX_Arithmetic
+    AUX_NumberTheory
+
+session AUXLib_Tests in "Tests" = AUXLib +
+  options [quick_and_dirty = false, timeout = 600,
+           threads = 1, parallel_proofs = 0]
+  sessions "HOL-Library" "HOL-Eisbach"
+  theories
+    AUXLib_Test
+    Axioms_Feq_Test
+    EqDec_Test
+    ListLib_Test
+    BinaryTree_Test
+    Relations_Test
+    Automation_Test
+    NumberTheory_Test
+    MonotonicList_Test

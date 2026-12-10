@@ -1,3 +1,5 @@
+/*@ Import Isabelle imports P055_276D_little_girl_and_maximum_xor_lib */
+
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P055_276D_little_girl_and_maximum_xor_lib
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P055_276D_little_girl_and_maximum_xor_lib

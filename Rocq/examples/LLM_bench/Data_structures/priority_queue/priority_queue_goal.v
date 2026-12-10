@@ -3,6 +3,88 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module heap_sort.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
+  fun F =>
+ALL (input: (@list Z)),
+HoareFun ([ * i32; i32], void)%ctype
+  (fun '((_ as heap), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  (IntArray.full heap n input )))
+  (fun '((_ as heap), (_ as n)) (_ : unit) =>
+  (EX (output: (@list Z)) ,
+  “ (Permutation input output ) ”
+  &&  “ (increasing output ) ”
+  &&  (IntArray.full heap n output )))
+  F.
+End heap_sort.
+Module pop.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (S_before: (@multiset Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as heap), (_ as n)) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  (store_heap heap S_before n )))
+  (fun '((_ as heap), (_ as n)) retval =>
+  (“ (multiset_maximum S_before retval ) ”
+  &&  (store_heap heap ((@multiset_remove Z) (S_before) (retval)) (n - 1 ) )
+  **  (IntArray.undef_seg heap (n - 1 ) n )))
+  F.
+End pop.
+Module build.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
+  fun F =>
+ALL (input: (@list Z)),
+HoareFun ([ * i32; i32], void)%ctype
+  (fun '((_ as heap), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  (IntArray.full heap n input )))
+  (fun '((_ as heap), (_ as n)) (_ : unit) =>
+  ((store_heap heap ((@list_to_multiset Z) (input)) n )))
+  F.
+End build.
+Module push.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (S_before: (@multiset Z)),
+HoareFun ([ * i32; i32; i32], void)%ctype
+  (fun '((_ as heap), ((_ as n), (_ as x))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
+  &&  (store_heap heap S_before n )
+  **  (IntArray.undef_seg heap n (n + 1 ) )))
+  (fun '((_ as heap), ((_ as n), (_ as x))) (_ : unit) =>
+  ((store_heap heap ((@multiset_insert Z) (S_before) (x)) (n + 1 ) )))
+  F.
+End push.
+End Specs.
+
+Module FnPtrSpec.
+Module heap_sort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "heap_sort" ) ) Specs.heap_sort.default.
+End heap_sort.
+Module pop.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pop" ) ) Specs.pop.default.
+End pop.
+Module build.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "build" ) ) Specs.build.default.
+End build.
+Module push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "push" ) ) Specs.push.default.
+End push.
+End FnPtrSpec.
+
 (*----- Function push -----*)
 
 Definition push_safety_wit_1 :=
@@ -354,6 +436,18 @@ forall (input: (@list Z)) (heap: Z) (n: Z) (S_prefix: (@multiset Z)) (i: Z) (x: 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition build_safety_wit_4 :=
+forall (input: (@list Z)) (heap: Z) (n: Z) (S_prefix: (@multiset Z)) (i: Z) (x: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= heap_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (x = (Znth i input 0))) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (BuildPrefixState S_prefix input i )),
+  (store_heap heap ((@multiset_insert Z) (S_prefix) (x)) (i + 1 ) )
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.seg heap (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (input)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition build_entail_wit_1 :=
@@ -1341,6 +1435,20 @@ forall (input: (@list Z)) (heap: Z) (n: Z) (active: (@multiset Z)) (suffix: (@li
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
+Definition heap_sort_safety_wit_5 :=
+forall (input: (@list Z)) (heap: Z) (n: Z) (active: (@multiset Z)) (suffix: (@list Z)) (i: Z) (retval: Z)  (PreH1 : (multiset_maximum active retval )) (PreH2 : (i > 0)) (PreH3 : (0 <= n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (((@Zlength Z) (input)) = n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (((@multiset_size Z) (active)) = i)) (PreH9 : (((@Zlength Z) (suffix)) = (n - i ))) (PreH10 : (HeapSortState input active suffix )),
+  (((heap + ((i - 1 ) * sizeof(INT)))) # Int  |-> retval)
+  **  (store_heap heap ((@multiset_remove Z) (active) (retval)) (i - 1 ) )
+  **  ((( &( "extracted" ) )) # Int  |-> retval)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.seg heap i n suffix )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition heap_sort_entail_wit_1 :=
 (
 forall (input: (@list Z)) (heap: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= heap_capacity)) (PreH3 : (((@Zlength Z) (input)) = n)),
@@ -1507,6 +1615,7 @@ Axiom proof_of_push_partial_solve_wit_7 : push_partial_solve_wit_7.
 Axiom proof_of_build_safety_wit_1 : build_safety_wit_1.
 Axiom proof_of_build_safety_wit_2 : build_safety_wit_2.
 Axiom proof_of_build_safety_wit_3 : build_safety_wit_3.
+Axiom proof_of_build_safety_wit_4 : build_safety_wit_4.
 Axiom proof_of_build_entail_wit_1 : build_entail_wit_1.
 Axiom proof_of_build_entail_wit_2 : build_entail_wit_2.
 Axiom proof_of_build_entail_wit_3 : build_entail_wit_3.
@@ -1558,6 +1667,7 @@ Axiom proof_of_heap_sort_safety_wit_1 : heap_sort_safety_wit_1.
 Axiom proof_of_heap_sort_safety_wit_2 : heap_sort_safety_wit_2.
 Axiom proof_of_heap_sort_safety_wit_3 : heap_sort_safety_wit_3.
 Axiom proof_of_heap_sort_safety_wit_4 : heap_sort_safety_wit_4.
+Axiom proof_of_heap_sort_safety_wit_5 : heap_sort_safety_wit_5.
 Axiom proof_of_heap_sort_entail_wit_1 : heap_sort_entail_wit_1.
 Axiom proof_of_heap_sort_entail_wit_2 : heap_sort_entail_wit_2.
 Axiom proof_of_heap_sort_return_wit_1 : heap_sort_return_wit_1.

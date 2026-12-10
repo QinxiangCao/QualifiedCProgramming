@@ -202,6 +202,28 @@ forall (PreH1 : ((Znth line last_numbers (0 : Int)) = 1)) (PreH2 : (line < n)) (
   “ ((INT_MIN) <= (depth + 1)) ”
 
 noncomputable def solver_safety_wit_7 : Prop :=
+  forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (depth : Int) (total : Int) ,
+forall (__default : (Option Int)),
+forall (PreH1 : ((Znth line last_numbers (0 : Int)) = 1)) (PreH2 : (line < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (n = ((@Zlength Int) (last_numbers)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH7 : (Pre last_numbers)) (PreH8 : (Spec last_numbers items)) (PreH9 : (((@Zlength (List Int)) (items)) = n)) (PreH10 : ((0 : Int) <= line)) (PreH11 : (line <= n)) (PreH12 : ((0 : Int) <= depth)) (PreH13 : (depth <= line)) (PreH14 : (depth = ((@Zlength Int) (active)))) (PreH15 : (CurrentItem items line active)) (PreH16 : (BoundedItem n active)) (PreH17 : (total = ((@Zlength Int) (flat_data)))) (PreH18 : ((0 : Int) <= total)) (PreH19 : (total <= (line * n))) (PreH20 : (FlatPrefix items line flat_data)) (PreH21 : (LengthsPrefix items line lengths_data)) (PreH22 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) ,
+  (intArray.mixed_full ( &( "stack" ) ) 1005 ((@replace_Znth (Option Int)) (depth) (((@Option.some Int) (1))) (cells)))
+  ** (intArray.full values n last_numbers)
+  ** ((( &( "x" ) )) # Int |-> ((Znth line last_numbers (0 : Int))))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "flat" ) )) # Ptr |-> (flat))
+  ** ((( &( "lengths" ) )) # Ptr |-> (lengths))
+  ** ((( &( "line" ) )) # Int |-> (line))
+  ** ((( &( "depth" ) )) # Int |-> (depth))
+  ** ((( &( "total" ) )) # Int |-> (total))
+  ** (intArray.seg flat (0 : Int) total flat_data)
+  ** (intArray.undef_seg flat total (n * n))
+  ** (intArray.seg lengths (0 : Int) line lengths_data)
+  ** (intArray.undef_seg lengths line n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_8 : Prop :=
   (
 forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (target : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (x : Int) (depth : Int) (total : Int) ,
 forall (__default : (Option Int)),
@@ -249,7 +271,7 @@ forall (PreH1 : (depth ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) 
   “ ((INT_MIN) <= ((Znth (depth - 1) active (0 : Int)) + 1)) ”
 )
 
-noncomputable def solver_safety_wit_7_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_8_split_goal_1 : Prop :=
   forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (target : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (x : Int) (depth : Int) (total : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (depth ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (n = ((@Zlength Int) (last_numbers)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH6 : (Pre last_numbers)) (PreH7 : (Spec last_numbers items)) (PreH8 : (((@Zlength (List Int)) (items)) = n)) (PreH9 : ((0 : Int) < line)) (PreH10 : (line < n)) (PreH11 : (x = ((@Znth Int) (line) (last_numbers) ((0 : Int))))) (PreH12 : (x ≠ 1)) (PreH13 : (target = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH14 : (1 <= depth)) (PreH15 : (depth <= line)) (PreH16 : (depth = ((@Zlength Int) (active)))) (PreH17 : (PopTarget active target x)) (PreH18 : (BoundedItem n active)) (PreH19 : (total = ((@Zlength Int) (flat_data)))) (PreH20 : ((0 : Int) <= total)) (PreH21 : (total <= (line * n))) (PreH22 : (FlatPrefix items line flat_data)) (PreH23 : (LengthsPrefix items line lengths_data)) (PreH24 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) (PreH26 : ((Znth (depth - 1) cells __default) = ((@Option.some Int) ((Znth (depth - 1) active (0 : Int)))))) ,
@@ -271,7 +293,7 @@ forall (PreH1 : (depth ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) 
 |--
   “ (((Znth (depth - 1) active (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_7_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_8_split_goal_2 : Prop :=
   forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (target : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (x : Int) (depth : Int) (total : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (depth ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (n = ((@Zlength Int) (last_numbers)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH6 : (Pre last_numbers)) (PreH7 : (Spec last_numbers items)) (PreH8 : (((@Zlength (List Int)) (items)) = n)) (PreH9 : ((0 : Int) < line)) (PreH10 : (line < n)) (PreH11 : (x = ((@Znth Int) (line) (last_numbers) ((0 : Int))))) (PreH12 : (x ≠ 1)) (PreH13 : (target = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH14 : (1 <= depth)) (PreH15 : (depth <= line)) (PreH16 : (depth = ((@Zlength Int) (active)))) (PreH17 : (PopTarget active target x)) (PreH18 : (BoundedItem n active)) (PreH19 : (total = ((@Zlength Int) (flat_data)))) (PreH20 : ((0 : Int) <= total)) (PreH21 : (total <= (line * n))) (PreH22 : (FlatPrefix items line flat_data)) (PreH23 : (LengthsPrefix items line lengths_data)) (PreH24 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) (PreH26 : ((Znth (depth - 1) cells __default) = ((@Option.some Int) ((Znth (depth - 1) active (0 : Int)))))) ,
@@ -293,7 +315,7 @@ forall (PreH1 : (depth ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) 
 |--
   “ ((INT_MIN) <= ((Znth (depth - 1) active (0 : Int)) + 1)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (target : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (x : Int) (depth : Int) (total : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (depth ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (n = ((@Zlength Int) (last_numbers)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH6 : (Pre last_numbers)) (PreH7 : (Spec last_numbers items)) (PreH8 : (((@Zlength (List Int)) (items)) = n)) (PreH9 : ((0 : Int) < line)) (PreH10 : (line < n)) (PreH11 : (x = ((@Znth Int) (line) (last_numbers) ((0 : Int))))) (PreH12 : (x ≠ 1)) (PreH13 : (target = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH14 : (1 <= depth)) (PreH15 : (depth <= line)) (PreH16 : (depth = ((@Zlength Int) (active)))) (PreH17 : (PopTarget active target x)) (PreH18 : (BoundedItem n active)) (PreH19 : (total = ((@Zlength Int) (flat_data)))) (PreH20 : ((0 : Int) <= total)) (PreH21 : (total <= (line * n))) (PreH22 : (FlatPrefix items line flat_data)) (PreH23 : (LengthsPrefix items line lengths_data)) (PreH24 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) (PreH26 : ((Znth (depth - 1) cells __default) = ((@Option.some Int) ((Znth (depth - 1) active (0 : Int)))))) ,
@@ -315,29 +337,6 @@ forall (PreH1 : (depth ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) 
 |--
   “ ((depth - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (depth - 1)) ”
-
-noncomputable def solver_safety_wit_9 : Prop :=
-  forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (target : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (x : Int) (depth : Int) (total : Int) ,
-forall (__default : (Option Int)),
-forall (PreH1 : (depth ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (n = ((@Zlength Int) (last_numbers)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH6 : (Pre last_numbers)) (PreH7 : (Spec last_numbers items)) (PreH8 : (((@Zlength (List Int)) (items)) = n)) (PreH9 : ((0 : Int) < line)) (PreH10 : (line < n)) (PreH11 : (x = ((@Znth Int) (line) (last_numbers) ((0 : Int))))) (PreH12 : (x ≠ 1)) (PreH13 : (target = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH14 : (1 <= depth)) (PreH15 : (depth <= line)) (PreH16 : (depth = ((@Zlength Int) (active)))) (PreH17 : (PopTarget active target x)) (PreH18 : (BoundedItem n active)) (PreH19 : (total = ((@Zlength Int) (flat_data)))) (PreH20 : ((0 : Int) <= total)) (PreH21 : (total <= (line * n))) (PreH22 : (FlatPrefix items line flat_data)) (PreH23 : (LengthsPrefix items line lengths_data)) (PreH24 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) (PreH26 : ((Znth (depth - 1) cells __default) = ((@Option.some Int) ((Znth (depth - 1) active (0 : Int)))))) ,
-  ((( &( "values" ) )) # Ptr |-> (values))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "flat" ) )) # Ptr |-> (flat))
-  ** ((( &( "lengths" ) )) # Ptr |-> (lengths))
-  ** ((( &( "line" ) )) # Int |-> (line))
-  ** ((( &( "x" ) )) # Int |-> (x))
-  ** ((( &( "depth" ) )) # Int |-> (depth))
-  ** ((( &( "total" ) )) # Int |-> (total))
-  ** (intArray.full values n last_numbers)
-  ** (((( &( "stack" ) ) + ((depth - 1) * sizeof(INT)))) # Int |-> ((Znth (depth - 1) active (0 : Int))))
-  ** (intArray.mixed_missing_i ( &( "stack" ) ) (depth - 1) (0 : Int) 1005 cells)
-  ** (intArray.seg flat (0 : Int) total flat_data)
-  ** (intArray.undef_seg flat total (n * n))
-  ** (intArray.seg lengths (0 : Int) line lengths_data)
-  ** (intArray.undef_seg lengths line n)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_10 : Prop :=
   forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (target : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (x : Int) (depth : Int) (total : Int) ,
@@ -365,6 +364,29 @@ forall (PreH1 : (depth ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) 
 noncomputable def solver_safety_wit_11 : Prop :=
   forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (target : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (x : Int) (depth : Int) (total : Int) ,
 forall (__default : (Option Int)),
+forall (PreH1 : (depth ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (n = ((@Zlength Int) (last_numbers)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH6 : (Pre last_numbers)) (PreH7 : (Spec last_numbers items)) (PreH8 : (((@Zlength (List Int)) (items)) = n)) (PreH9 : ((0 : Int) < line)) (PreH10 : (line < n)) (PreH11 : (x = ((@Znth Int) (line) (last_numbers) ((0 : Int))))) (PreH12 : (x ≠ 1)) (PreH13 : (target = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH14 : (1 <= depth)) (PreH15 : (depth <= line)) (PreH16 : (depth = ((@Zlength Int) (active)))) (PreH17 : (PopTarget active target x)) (PreH18 : (BoundedItem n active)) (PreH19 : (total = ((@Zlength Int) (flat_data)))) (PreH20 : ((0 : Int) <= total)) (PreH21 : (total <= (line * n))) (PreH22 : (FlatPrefix items line flat_data)) (PreH23 : (LengthsPrefix items line lengths_data)) (PreH24 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) (PreH26 : ((Znth (depth - 1) cells __default) = ((@Option.some Int) ((Znth (depth - 1) active (0 : Int)))))) ,
+  ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "flat" ) )) # Ptr |-> (flat))
+  ** ((( &( "lengths" ) )) # Ptr |-> (lengths))
+  ** ((( &( "line" ) )) # Int |-> (line))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "depth" ) )) # Int |-> (depth))
+  ** ((( &( "total" ) )) # Int |-> (total))
+  ** (intArray.full values n last_numbers)
+  ** (((( &( "stack" ) ) + ((depth - 1) * sizeof(INT)))) # Int |-> ((Znth (depth - 1) active (0 : Int))))
+  ** (intArray.mixed_missing_i ( &( "stack" ) ) (depth - 1) (0 : Int) 1005 cells)
+  ** (intArray.seg flat (0 : Int) total flat_data)
+  ** (intArray.undef_seg flat total (n * n))
+  ** (intArray.seg lengths (0 : Int) line lengths_data)
+  ** (intArray.undef_seg lengths line n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
+  forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (target : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (x : Int) (depth : Int) (total : Int) ,
+forall (__default : (Option Int)),
 forall (PreH1 : (depth = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (n = ((@Zlength Int) (last_numbers)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH6 : (Pre last_numbers)) (PreH7 : (Spec last_numbers items)) (PreH8 : (((@Zlength (List Int)) (items)) = n)) (PreH9 : ((0 : Int) < line)) (PreH10 : (line < n)) (PreH11 : (x = ((@Znth Int) (line) (last_numbers) ((0 : Int))))) (PreH12 : (x ≠ 1)) (PreH13 : (target = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH14 : (1 <= depth)) (PreH15 : (depth <= line)) (PreH16 : (depth = ((@Zlength Int) (active)))) (PreH17 : (PopTarget active target x)) (PreH18 : (BoundedItem n active)) (PreH19 : (total = ((@Zlength Int) (flat_data)))) (PreH20 : ((0 : Int) <= total)) (PreH21 : (total <= (line * n))) (PreH22 : (FlatPrefix items line flat_data)) (PreH23 : (LengthsPrefix items line lengths_data)) (PreH24 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) (PreH26 : ((Znth (depth - 1) cells __default) = ((@Option.some Int) ((Znth (depth - 1) active (0 : Int)))))) ,
   ((( &( "values" ) )) # Ptr |-> (values))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -384,7 +406,7 @@ forall (PreH1 : (depth = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (P
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (target : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (x : Int) (depth : Int) (total : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (((Znth (depth - 1) active (0 : Int)) + 1) ≠ x)) (PreH2 : (depth ≠ (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (n = ((@Zlength Int) (last_numbers)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH7 : (Pre last_numbers)) (PreH8 : (Spec last_numbers items)) (PreH9 : (((@Zlength (List Int)) (items)) = n)) (PreH10 : ((0 : Int) < line)) (PreH11 : (line < n)) (PreH12 : (x = ((@Znth Int) (line) (last_numbers) ((0 : Int))))) (PreH13 : (x ≠ 1)) (PreH14 : (target = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH15 : (1 <= depth)) (PreH16 : (depth <= line)) (PreH17 : (depth = ((@Zlength Int) (active)))) (PreH18 : (PopTarget active target x)) (PreH19 : (BoundedItem n active)) (PreH20 : (total = ((@Zlength Int) (flat_data)))) (PreH21 : ((0 : Int) <= total)) (PreH22 : (total <= (line * n))) (PreH23 : (FlatPrefix items line flat_data)) (PreH24 : (LengthsPrefix items line lengths_data)) (PreH25 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) (PreH27 : ((Znth (depth - 1) cells __default) = ((@Option.some Int) ((Znth (depth - 1) active (0 : Int)))))) ,
@@ -407,7 +429,30 @@ forall (PreH1 : (((Znth (depth - 1) active (0 : Int)) + 1) ≠ x)) (PreH2 : (dep
   “ ((depth - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (depth - 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (target : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (x : Int) (depth : Int) (total : Int) ,
+forall (__default : (Option Int)),
+forall (PreH1 : (((Znth (depth - 1) active (0 : Int)) + 1) ≠ x)) (PreH2 : (depth ≠ (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (n = ((@Zlength Int) (last_numbers)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH7 : (Pre last_numbers)) (PreH8 : (Spec last_numbers items)) (PreH9 : (((@Zlength (List Int)) (items)) = n)) (PreH10 : ((0 : Int) < line)) (PreH11 : (line < n)) (PreH12 : (x = ((@Znth Int) (line) (last_numbers) ((0 : Int))))) (PreH13 : (x ≠ 1)) (PreH14 : (target = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH15 : (1 <= depth)) (PreH16 : (depth <= line)) (PreH17 : (depth = ((@Zlength Int) (active)))) (PreH18 : (PopTarget active target x)) (PreH19 : (BoundedItem n active)) (PreH20 : (total = ((@Zlength Int) (flat_data)))) (PreH21 : ((0 : Int) <= total)) (PreH22 : (total <= (line * n))) (PreH23 : (FlatPrefix items line flat_data)) (PreH24 : (LengthsPrefix items line lengths_data)) (PreH25 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) (PreH27 : ((Znth (depth - 1) cells __default) = ((@Option.some Int) ((Znth (depth - 1) active (0 : Int)))))) ,
+  ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "flat" ) )) # Ptr |-> (flat))
+  ** ((( &( "lengths" ) )) # Ptr |-> (lengths))
+  ** ((( &( "line" ) )) # Int |-> (line))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "depth" ) )) # Int |-> (depth))
+  ** ((( &( "total" ) )) # Int |-> (total))
+  ** (intArray.full values n last_numbers)
+  ** (((( &( "stack" ) ) + ((depth - 1) * sizeof(INT)))) # Int |-> ((Znth (depth - 1) active (0 : Int))))
+  ** (intArray.mixed_missing_i ( &( "stack" ) ) (depth - 1) (0 : Int) 1005 cells)
+  ** (intArray.seg flat (0 : Int) total flat_data)
+  ** (intArray.undef_seg flat total (n * n))
+  ** (intArray.seg lengths (0 : Int) line lengths_data)
+  ** (intArray.undef_seg lengths line n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (target : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (x : Int) (depth : Int) (total : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (((Znth (depth - 1) active (0 : Int)) + 1) = x)) (PreH2 : (depth ≠ (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (n = ((@Zlength Int) (last_numbers)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH7 : (Pre last_numbers)) (PreH8 : (Spec last_numbers items)) (PreH9 : (((@Zlength (List Int)) (items)) = n)) (PreH10 : ((0 : Int) < line)) (PreH11 : (line < n)) (PreH12 : (x = ((@Znth Int) (line) (last_numbers) ((0 : Int))))) (PreH13 : (x ≠ 1)) (PreH14 : (target = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH15 : (1 <= depth)) (PreH16 : (depth <= line)) (PreH17 : (depth = ((@Zlength Int) (active)))) (PreH18 : (PopTarget active target x)) (PreH19 : (BoundedItem n active)) (PreH20 : (total = ((@Zlength Int) (flat_data)))) (PreH21 : ((0 : Int) <= total)) (PreH22 : (total <= (line * n))) (PreH23 : (FlatPrefix items line flat_data)) (PreH24 : (LengthsPrefix items line lengths_data)) (PreH25 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) (PreH27 : ((Znth (depth - 1) cells __default) = ((@Option.some Int) ((Znth (depth - 1) active (0 : Int)))))) ,
@@ -430,7 +475,7 @@ forall (PreH1 : (((Znth (depth - 1) active (0 : Int)) + 1) = x)) (PreH2 : (depth
   “ ((depth - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (depth - 1)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (target : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (x : Int) (depth : Int) (total : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (((Znth (depth - 1) active (0 : Int)) + 1) = x)) (PreH2 : (depth ≠ (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (n = ((@Zlength Int) (last_numbers)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH7 : (Pre last_numbers)) (PreH8 : (Spec last_numbers items)) (PreH9 : (((@Zlength (List Int)) (items)) = n)) (PreH10 : ((0 : Int) < line)) (PreH11 : (line < n)) (PreH12 : (x = ((@Znth Int) (line) (last_numbers) ((0 : Int))))) (PreH13 : (x ≠ 1)) (PreH14 : (target = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH15 : (1 <= depth)) (PreH16 : (depth <= line)) (PreH17 : (depth = ((@Zlength Int) (active)))) (PreH18 : (PopTarget active target x)) (PreH19 : (BoundedItem n active)) (PreH20 : (total = ((@Zlength Int) (flat_data)))) (PreH21 : ((0 : Int) <= total)) (PreH22 : (total <= (line * n))) (PreH23 : (FlatPrefix items line flat_data)) (PreH24 : (LengthsPrefix items line lengths_data)) (PreH25 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) (PreH27 : ((Znth (depth - 1) cells __default) = ((@Option.some Int) ((Znth (depth - 1) active (0 : Int)))))) ,
@@ -453,7 +498,7 @@ forall (PreH1 : (((Znth (depth - 1) active (0 : Int)) + 1) = x)) (PreH2 : (depth
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (depth : Int) (total : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (n = ((@Zlength Int) (last_numbers)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH5 : (Pre last_numbers)) (PreH6 : (Spec last_numbers items)) (PreH7 : (((@Zlength (List Int)) (items)) = n)) (PreH8 : ((0 : Int) <= line)) (PreH9 : (line < n)) (PreH10 : (active = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH11 : (1 <= depth)) (PreH12 : (depth <= (line + 1))) (PreH13 : (depth = ((@Zlength Int) (active)))) (PreH14 : (BoundedItem n active)) (PreH15 : (total = ((@Zlength Int) (flat_data)))) (PreH16 : ((0 : Int) <= total)) (PreH17 : (total <= (line * n))) (PreH18 : (FlatPrefix items line flat_data)) (PreH19 : (LengthsPrefix items line lengths_data)) (PreH20 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) ,
@@ -476,7 +521,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (n = ((@Zlength Int) (l
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (flat_before : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (depth : Int) (i : Int) (total : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (n = ((@Zlength Int) (last_numbers)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH5 : (Pre last_numbers)) (PreH6 : (Spec last_numbers items)) (PreH7 : (((@Zlength (List Int)) (items)) = n)) (PreH8 : ((0 : Int) <= line)) (PreH9 : (line < n)) (PreH10 : (active = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH11 : (1 <= depth)) (PreH12 : (depth <= (line + 1))) (PreH13 : ((line + 1) <= n)) (PreH14 : (depth = ((@Zlength Int) (active)))) (PreH15 : (BoundedItem n active)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < depth)) (PreH18 : (FlatPrefix items line flat_before)) (PreH19 : (flat_data = (flat_before ++ ((@sublist Int) ((0 : Int)) (i) (active))))) (PreH20 : (total = ((@Zlength Int) (flat_data)))) (PreH21 : ((0 : Int) <= total)) (PreH22 : ((total + (depth - i)) <= ((line + 1) * n))) (PreH23 : (((line + 1) * n) <= (n * n))) (PreH24 : (LengthsPrefix items (line + 1) lengths_data)) (PreH25 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) (PreH27 : ((Znth i cells __default) = ((@Option.some Int) ((Znth i active (0 : Int)))))) ,
@@ -499,7 +544,30 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (n = ((@Zlength Int) (l
   “ ((total + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (total + 1)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (flat_before : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (depth : Int) (i : Int) (total : Int) ,
+forall (__default : (Option Int)),
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (n = ((@Zlength Int) (last_numbers)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH5 : (Pre last_numbers)) (PreH6 : (Spec last_numbers items)) (PreH7 : (((@Zlength (List Int)) (items)) = n)) (PreH8 : ((0 : Int) <= line)) (PreH9 : (line < n)) (PreH10 : (active = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH11 : (1 <= depth)) (PreH12 : (depth <= (line + 1))) (PreH13 : ((line + 1) <= n)) (PreH14 : (depth = ((@Zlength Int) (active)))) (PreH15 : (BoundedItem n active)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < depth)) (PreH18 : (FlatPrefix items line flat_before)) (PreH19 : (flat_data = (flat_before ++ ((@sublist Int) ((0 : Int)) (i) (active))))) (PreH20 : (total = ((@Zlength Int) (flat_data)))) (PreH21 : ((0 : Int) <= total)) (PreH22 : ((total + (depth - i)) <= ((line + 1) * n))) (PreH23 : (((line + 1) * n) <= (n * n))) (PreH24 : (LengthsPrefix items (line + 1) lengths_data)) (PreH25 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) (PreH27 : ((Znth i cells __default) = ((@Option.some Int) ((Znth i active (0 : Int)))))) ,
+  (intArray.seg flat (0 : Int) (total + 1) (flat_data ++ ((Znth i active (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.mixed_full ( &( "stack" ) ) 1005 cells)
+  ** (intArray.undef_seg flat (total + 1) (n * n))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "flat" ) )) # Ptr |-> (flat))
+  ** ((( &( "lengths" ) )) # Ptr |-> (lengths))
+  ** ((( &( "line" ) )) # Int |-> (line))
+  ** ((( &( "depth" ) )) # Int |-> (depth))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "total" ) )) # Int |-> (total))
+  ** ((( &( "x" ) )) # Int |->_)
+  ** (intArray.full values n last_numbers)
+  ** (intArray.seg lengths (0 : Int) (line + 1) lengths_data)
+  ** (intArray.undef_seg lengths (line + 1) n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (flat_before : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (depth : Int) (i : Int) (total : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (n = ((@Zlength Int) (last_numbers)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH5 : (Pre last_numbers)) (PreH6 : (Spec last_numbers items)) (PreH7 : (((@Zlength (List Int)) (items)) = n)) (PreH8 : ((0 : Int) <= line)) (PreH9 : (line < n)) (PreH10 : (active = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH11 : (1 <= depth)) (PreH12 : (depth <= (line + 1))) (PreH13 : ((line + 1) <= n)) (PreH14 : (depth = ((@Zlength Int) (active)))) (PreH15 : (BoundedItem n active)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < depth)) (PreH18 : (FlatPrefix items line flat_before)) (PreH19 : (flat_data = (flat_before ++ ((@sublist Int) ((0 : Int)) (i) (active))))) (PreH20 : (total = ((@Zlength Int) (flat_data)))) (PreH21 : ((0 : Int) <= total)) (PreH22 : ((total + (depth - i)) <= ((line + 1) * n))) (PreH23 : (((line + 1) * n) <= (n * n))) (PreH24 : (LengthsPrefix items (line + 1) lengths_data)) (PreH25 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) (PreH27 : ((Znth i cells __default) = ((@Option.some Int) ((Znth i active (0 : Int)))))) ,
@@ -522,7 +590,30 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (n = ((@Zlength Int) (l
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (flat_before : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (depth : Int) (i : Int) (total : Int) ,
+forall (__default : (Option Int)),
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (n = ((@Zlength Int) (last_numbers)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH5 : (Pre last_numbers)) (PreH6 : (Spec last_numbers items)) (PreH7 : (((@Zlength (List Int)) (items)) = n)) (PreH8 : ((0 : Int) <= line)) (PreH9 : (line < n)) (PreH10 : (active = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH11 : (1 <= depth)) (PreH12 : (depth <= (line + 1))) (PreH13 : ((line + 1) <= n)) (PreH14 : (depth = ((@Zlength Int) (active)))) (PreH15 : (BoundedItem n active)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < depth)) (PreH18 : (FlatPrefix items line flat_before)) (PreH19 : (flat_data = (flat_before ++ ((@sublist Int) ((0 : Int)) (i) (active))))) (PreH20 : (total = ((@Zlength Int) (flat_data)))) (PreH21 : ((0 : Int) <= total)) (PreH22 : ((total + (depth - i)) <= ((line + 1) * n))) (PreH23 : (((line + 1) * n) <= (n * n))) (PreH24 : (LengthsPrefix items (line + 1) lengths_data)) (PreH25 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH26 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) (PreH27 : ((Znth i cells __default) = ((@Option.some Int) ((Znth i active (0 : Int)))))) ,
+  (intArray.seg flat (0 : Int) (total + 1) (flat_data ++ ((Znth i active (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.mixed_full ( &( "stack" ) ) 1005 cells)
+  ** (intArray.undef_seg flat (total + 1) (n * n))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "flat" ) )) # Ptr |-> (flat))
+  ** ((( &( "lengths" ) )) # Ptr |-> (lengths))
+  ** ((( &( "line" ) )) # Int |-> (line))
+  ** ((( &( "depth" ) )) # Int |-> (depth))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "total" ) )) # Int |-> ((total + 1)))
+  ** ((( &( "x" ) )) # Int |->_)
+  ** (intArray.full values n last_numbers)
+  ** (intArray.seg lengths (0 : Int) (line + 1) lengths_data)
+  ** (intArray.undef_seg lengths (line + 1) n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (flat_before : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (depth : Int) (i : Int) (total : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (i >= depth)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (n = ((@Zlength Int) (last_numbers)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH6 : (Pre last_numbers)) (PreH7 : (Spec last_numbers items)) (PreH8 : (((@Zlength (List Int)) (items)) = n)) (PreH9 : ((0 : Int) <= line)) (PreH10 : (line < n)) (PreH11 : (active = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH12 : (1 <= depth)) (PreH13 : (depth <= (line + 1))) (PreH14 : ((line + 1) <= n)) (PreH15 : (depth = ((@Zlength Int) (active)))) (PreH16 : (BoundedItem n active)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= depth)) (PreH19 : (FlatPrefix items line flat_before)) (PreH20 : (flat_data = (flat_before ++ ((@sublist Int) ((0 : Int)) (i) (active))))) (PreH21 : (total = ((@Zlength Int) (flat_data)))) (PreH22 : ((0 : Int) <= total)) (PreH23 : ((total + (depth - i)) <= ((line + 1) * n))) (PreH24 : (((line + 1) * n) <= (n * n))) (PreH25 : (LengthsPrefix items (line + 1) lengths_data)) (PreH26 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH27 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) ,
@@ -542,6 +633,27 @@ forall (PreH1 : (i >= depth)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : 
 |--
   “ ((line + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (line + 1)) ”
+
+noncomputable def solver_safety_wit_23 : Prop :=
+  forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (flat_before : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (depth : Int) (i : Int) (total : Int) ,
+forall (__default : (Option Int)),
+forall (PreH1 : (i >= depth)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (n = ((@Zlength Int) (last_numbers)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH6 : (Pre last_numbers)) (PreH7 : (Spec last_numbers items)) (PreH8 : (((@Zlength (List Int)) (items)) = n)) (PreH9 : ((0 : Int) <= line)) (PreH10 : (line < n)) (PreH11 : (active = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH12 : (1 <= depth)) (PreH13 : (depth <= (line + 1))) (PreH14 : ((line + 1) <= n)) (PreH15 : (depth = ((@Zlength Int) (active)))) (PreH16 : (BoundedItem n active)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= depth)) (PreH19 : (FlatPrefix items line flat_before)) (PreH20 : (flat_data = (flat_before ++ ((@sublist Int) ((0 : Int)) (i) (active))))) (PreH21 : (total = ((@Zlength Int) (flat_data)))) (PreH22 : ((0 : Int) <= total)) (PreH23 : ((total + (depth - i)) <= ((line + 1) * n))) (PreH24 : (((line + 1) * n) <= (n * n))) (PreH25 : (LengthsPrefix items (line + 1) lengths_data)) (PreH26 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH27 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) ,
+  ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "flat" ) )) # Ptr |-> (flat))
+  ** ((( &( "lengths" ) )) # Ptr |-> (lengths))
+  ** ((( &( "line" ) )) # Int |-> (line))
+  ** ((( &( "depth" ) )) # Int |-> (depth))
+  ** ((( &( "total" ) )) # Int |-> (total))
+  ** (intArray.full values n last_numbers)
+  ** (intArray.mixed_full ( &( "stack" ) ) 1005 cells)
+  ** (intArray.seg flat (0 : Int) total flat_data)
+  ** (intArray.undef_seg flat total (n * n))
+  ** (intArray.seg lengths (0 : Int) (line + 1) lengths_data)
+  ** (intArray.undef_seg lengths (line + 1) n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -1080,8 +1192,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (n = ((@Zlength Int) (l
 )
 
 noncomputable def solver_entail_wit_7 : Prop :=
-  (
-forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (flat_before : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (depth : Int) (i : Int) (total : Int) ,
+  forall (last_numbers : (List Int)) (values : Int) (n : Int) (flat : Int) (lengths : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (flat_before : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (depth : Int) (i : Int) (total : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (i < depth)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (n = ((@Zlength Int) (last_numbers)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH6 : (Pre last_numbers)) (PreH7 : (Spec last_numbers items)) (PreH8 : (((@Zlength (List Int)) (items)) = n)) (PreH9 : ((0 : Int) <= line)) (PreH10 : (line < n)) (PreH11 : (active = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH12 : (1 <= depth)) (PreH13 : (depth <= (line + 1))) (PreH14 : ((line + 1) <= n)) (PreH15 : (depth = ((@Zlength Int) (active)))) (PreH16 : (BoundedItem n active)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= depth)) (PreH19 : (FlatPrefix items line flat_before)) (PreH20 : (flat_data = (flat_before ++ ((@sublist Int) ((0 : Int)) (i) (active))))) (PreH21 : (total = ((@Zlength Int) (flat_data)))) (PreH22 : ((0 : Int) <= total)) (PreH23 : ((total + (depth - i)) <= ((line + 1) * n))) (PreH24 : (((line + 1) * n) <= (n * n))) (PreH25 : (LengthsPrefix items (line + 1) lengths_data)) (PreH26 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH27 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) ,
   (intArray.full values n last_numbers)
@@ -1126,27 +1237,6 @@ forall (PreH1 : (i < depth)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (
   ** (intArray.undef_seg flat total (n * n))
   ** (intArray.seg lengths (0 : Int) (line + 1) lengths_data_2)
   ** (intArray.undef_seg lengths (line + 1) n)
-) ∨
-(
-forall (last_numbers : (List Int)) (n : Int) (items : (List (List Int))) (cells : (List (Option Int))) (active : (List Int)) (flat_before : (List Int)) (flat_data : (List Int)) (lengths_data : (List Int)) (line : Int) (depth : Int) (i : Int) (total : Int) ,
-forall (__default : (Option Int)),
-forall (PreH1 : (i < depth)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (n = ((@Zlength Int) (last_numbers)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= ((@Znth Int) (k) (last_numbers) ((0 : Int)))) ∧ (((@Znth Int) (k) (last_numbers) ((0 : Int))) <= n)))) (PreH6 : (Pre last_numbers)) (PreH7 : (Spec last_numbers items)) (PreH8 : (((@Zlength (List Int)) (items)) = n)) (PreH9 : ((0 : Int) <= line)) (PreH10 : (line < n)) (PreH11 : (active = ((@Znth (List Int)) (line) (items) ((@List.nil Int))))) (PreH12 : (1 <= depth)) (PreH13 : (depth <= (line + 1))) (PreH14 : ((line + 1) <= n)) (PreH15 : (depth = ((@Zlength Int) (active)))) (PreH16 : (BoundedItem n active)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= depth)) (PreH19 : (FlatPrefix items line flat_before)) (PreH20 : (flat_data = (flat_before ++ ((@sublist Int) ((0 : Int)) (i) (active))))) (PreH21 : (total = ((@Zlength Int) (flat_data)))) (PreH22 : ((0 : Int) <= total)) (PreH23 : ((total + (depth - i)) <= ((line + 1) * n))) (PreH24 : (((line + 1) * n) <= (n * n))) (PreH25 : (LengthsPrefix items (line + 1) lengths_data)) (PreH26 : (((@Zlength (Option Int)) (cells)) = 1005)) (PreH27 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < depth)) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k active (0 : Int))))))) ,
-  TT && emp 
-|--
-  EX items_2 : (List (List Int)), EX flat_before_2 : (List Int),
-  “ ((Znth i cells __default) = ((@Option.some Int) ((Znth i ((@Znth (List Int)) (line) (items_2) ((@List.nil Int))) (0 : Int))))) ” &&
-  “ ((flat_before ++ ((@sublist Int) ((0 : Int)) (i) (active))) = (flat_before_2 ++ ((@sublist Int) ((0 : Int)) (i) (((@Znth (List Int)) (line) (items_2) ((@List.nil Int))))))) ” &&
-  “ (Spec last_numbers items_2) ” &&
-  “ (((@Zlength (List Int)) (items_2)) = ((@Zlength Int) (last_numbers))) ” &&
-  “ (((@Zlength Int) (active)) = ((@Zlength Int) (((@Znth (List Int)) (line) (items_2) ((@List.nil Int)))))) ” &&
-  “ (BoundedItem ((@Zlength Int) (last_numbers)) ((@Znth (List Int)) (line) (items_2) ((@List.nil Int)))) ” &&
-  “ (FlatPrefix items_2 line flat_before_2) ” &&
-  “ (((@Zlength Int) (flat_data)) = ((@Zlength Int) ((flat_before_2 ++ ((@sublist Int) ((0 : Int)) (i) (((@Znth (List Int)) (line) (items_2) ((@List.nil Int))))))))) ” &&
-  “ (LengthsPrefix items_2 (line + 1) lengths_data) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (active)))) -> ((Znth k cells __default) = ((@Option.some Int) ((Znth k ((@Znth (List Int)) (line) (items_2) ((@List.nil Int))) (0 : Int)))))) ” &&
-  “ ((Znth i cells __default) = ((@Option.some Int) ((Znth i ((@Znth (List Int)) (line) (items_2) ((@List.nil Int))) (0 : Int))))) ”
-  &&  emp
-)
 
 noncomputable def solver_entail_wit_8 : Prop :=
   (
@@ -1539,7 +1629,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_4 : solver_safety_wit_4
   proof_of_solver_safety_wit_5 : solver_safety_wit_5
   proof_of_solver_safety_wit_6 : solver_safety_wit_6
-  proof_of_solver_safety_wit_8 : solver_safety_wit_8
+  proof_of_solver_safety_wit_7 : solver_safety_wit_7
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
@@ -1550,20 +1640,25 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_safety_wit_17 : solver_safety_wit_17
   proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
+  proof_of_solver_safety_wit_23 : solver_safety_wit_23
   proof_of_solver_entail_wit_3_1 : solver_entail_wit_3_1
   proof_of_solver_entail_wit_3_2 : solver_entail_wit_3_2
+  proof_of_solver_entail_wit_7 : solver_entail_wit_7
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
   proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4
-  proof_of_solver_safety_wit_7 : solver_safety_wit_7
+  proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_4 : solver_entail_wit_4
   proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1
   proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2
   proof_of_solver_entail_wit_6 : solver_entail_wit_6
-  proof_of_solver_entail_wit_7 : solver_entail_wit_7
   proof_of_solver_entail_wit_8 : solver_entail_wit_8
   proof_of_solver_entail_wit_9 : solver_entail_wit_9
   proof_of_solver_entail_wit_10 : solver_entail_wit_10

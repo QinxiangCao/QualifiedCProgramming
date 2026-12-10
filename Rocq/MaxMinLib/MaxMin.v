@@ -1,7 +1,7 @@
 
 Require Import SetsClass.SetsClass.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Lists.List.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import List.
 
 Import ListNotations.
 Import SetsNotation.

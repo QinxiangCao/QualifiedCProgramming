@@ -18,7 +18,6 @@ build:
 	cd listlib && $(LAKE) build
 	cd fixedpoints && $(LAKE) build
 	cd maxminlib && $(LAKE) build
-	cd sumlib && $(LAKE) build
 	cd graphlib && $(LAKE) build
 	cd flocq && $(LAKE) build
 	cd SeparationLogic && $(LAKE) build
@@ -50,7 +49,6 @@ clean:
 	cd SeparationLogic && $(LAKE) clean
 	cd flocq && $(LAKE) clean
 	cd graphlib && $(LAKE) clean
-	cd sumlib && $(LAKE) clean
 	cd maxminlib && $(LAKE) clean
 	cd fixedpoints && $(LAKE) clean
 	cd listlib && $(LAKE) clean

@@ -10,6 +10,97 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_proof.
 
+Module Specs.
+Module mpz_init_set.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as r), (_ as x)) =>
+  (((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
+  **  (store_Z x z )))
+  (fun '((_ as r), (_ as x)) (_ : unit) =>
+  ((store_Z r z )
+  **  (store_Z x z )))
+  F.
+End mpz_init_set.
+Module malloc.
+Definition mpz_headers : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 < size) ”
+  &&  “ (size <= UINT_MAX) ”
+  &&  “ ((size % ( mpz_sizeof ) ) = 0) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (mpz_raw_range retval 0 (size ÷ mpz_sizeof ) )))
+  F.
+End malloc.
+Module copy_matrix_gmp.
+Definition default : naive_C_Rules.Spec ([i32; i32;  * struct "__mpz_struct"],  * struct "__mpz_struct")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (r: Z),
+ALL (c: Z),
+ALL (s: Z),
+HoareFun ([i32; i32;  * struct "__mpz_struct"],  * struct "__mpz_struct")%ctype
+  (fun '((_ as rows), ((_ as cols), (_ as source))) =>
+(orp
+  (“ (rows = r) ”
+  &&  “ (cols = c) ”
+  &&  “ (source = s) ”
+  &&  “ (0 <= rows) ”
+  &&  “ (rows <= INT_MAX) ”
+  &&  “ (0 <= cols) ”
+  &&  “ (cols <= INT_MAX) ”
+  &&  “ ((rows * cols ) <= INT_MAX) ”
+  &&  “ (((rows * cols ) * mpz_sizeof ) <= UINT_MAX) ”
+  &&  “ ((rows * cols ) = 0) ”
+  &&  (mpz_array source (rows * cols ) l ))
+  (“ (rows = r) ”
+  &&  “ (cols = c) ”
+  &&  “ (source = s) ”
+  &&  “ (0 <= rows) ”
+  &&  “ (rows <= INT_MAX) ”
+  &&  “ (0 <= cols) ”
+  &&  “ (cols <= INT_MAX) ”
+  &&  “ ((rows * cols ) <= INT_MAX) ”
+  &&  “ (((rows * cols ) * mpz_sizeof ) <= UINT_MAX) ”
+  &&  “ (source <> 0) ”
+  &&  (mpz_array source (rows * cols ) l ))))
+  (fun '((_ as rows), ((_ as cols), (_ as source))) retval =>
+(orp
+  (“ ((r * c ) > 0) ”
+  &&  “ (retval <> 0) ”
+  &&  (mpz_array s (r * c ) l )
+  **  (mpz_array retval (r * c ) l ))
+  (“ ((r * c ) = 0) ”
+  &&  “ (retval = 0) ”
+  &&  (mpz_array s (r * c ) l )
+  **  (mpz_array retval (r * c ) l ))))
+  F.
+End copy_matrix_gmp.
+End Specs.
+
+Module FnPtrSpec.
+Module mpz_init_set.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_init_set" ) ) Specs.mpz_init_set.default.
+End mpz_init_set.
+Module malloc.
+Definition mpz_headers : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.mpz_headers.
+End malloc.
+Module copy_matrix_gmp.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "copy_matrix_gmp" ) ) Specs.copy_matrix_gmp.default.
+End copy_matrix_gmp.
+End FnPtrSpec.
+
 (*----- Function copy_matrix_gmp -----*)
 
 Definition copy_matrix_gmp_safety_wit_1 :=
@@ -125,6 +216,23 @@ forall (l: (@list Z)) (r: Z) (c: Z) (s: Z) (count: Z) (i: Z) (destination: Z)  (
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition copy_matrix_gmp_safety_wit_10 :=
+forall (l: (@list Z)) (r: Z) (c: Z) (s: Z) (count: Z) (i: Z) (destination: Z)  (PreH1 : (i < count)) (PreH2 : (count = (r * c ))) (PreH3 : (0 < count)) (PreH4 : (count <= INT_MAX)) (PreH5 : (0 <= i)) (PreH6 : (i <= count)) (PreH7 : (destination <> 0)) (PreH8 : (s <> 0)),
+  (mpz_array s count l )
+  **  (store_Z (destination + (i * sizeof( "__mpz_struct" ))) ((@Znth Z) (i) (l) (0)) )
+  **  ((( &( "destination" ) )) # Ptr  |-> destination)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  (mpz_raw_range destination (i + 1 ) count )
+  **  ((( &( "rows" ) )) # Int  |-> r)
+  **  ((( &( "cols" ) )) # Int  |-> c)
+  **  ((( &( "source" ) )) # Ptr  |-> s)
+  **  (store_array_rec mpz_store destination 0 i ((@sublist Z) (0) (i) (l)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition copy_matrix_gmp_entail_wit_1 :=
@@ -463,6 +571,7 @@ Axiom proof_of_copy_matrix_gmp_safety_wit_6 : copy_matrix_gmp_safety_wit_6.
 Axiom proof_of_copy_matrix_gmp_safety_wit_7 : copy_matrix_gmp_safety_wit_7.
 Axiom proof_of_copy_matrix_gmp_safety_wit_8 : copy_matrix_gmp_safety_wit_8.
 Axiom proof_of_copy_matrix_gmp_safety_wit_9 : copy_matrix_gmp_safety_wit_9.
+Axiom proof_of_copy_matrix_gmp_safety_wit_10 : copy_matrix_gmp_safety_wit_10.
 Axiom proof_of_copy_matrix_gmp_entail_wit_1 : copy_matrix_gmp_entail_wit_1.
 Axiom proof_of_copy_matrix_gmp_entail_wit_2 : copy_matrix_gmp_entail_wit_2.
 Axiom proof_of_copy_matrix_gmp_return_wit_1 : copy_matrix_gmp_return_wit_1.

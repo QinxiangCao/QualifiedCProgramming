@@ -1,6 +1,4 @@
-Require Import Coq.Logic.ProofIrrelevance.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Arith.Arith.
+From Stdlib Require Import ProofIrrelevance Psatz Arith.
 Require Import Logic.lib.Bijection.
 Require Import Logic.lib.Countable.
 Require Import Logic.GeneralLogic.Base.

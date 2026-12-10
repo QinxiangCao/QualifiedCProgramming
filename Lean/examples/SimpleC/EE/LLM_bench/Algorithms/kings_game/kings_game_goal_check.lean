@@ -66,11 +66,15 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_goal.
   proof_of_kings_game_safety_wit_25 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_safety_wit_25
   proof_of_kings_game_safety_wit_26 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_safety_wit_26
   proof_of_kings_game_safety_wit_27 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_safety_wit_27
-  proof_of_kings_game_safety_wit_30 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_safety_wit_30
+  proof_of_kings_game_safety_wit_28 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_safety_wit_28
   proof_of_kings_game_safety_wit_31 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_safety_wit_31
   proof_of_kings_game_safety_wit_32 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_safety_wit_32
   proof_of_kings_game_safety_wit_33 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_safety_wit_33
   proof_of_kings_game_safety_wit_34 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_safety_wit_34
+  proof_of_kings_game_safety_wit_35 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_safety_wit_35
+  proof_of_kings_game_safety_wit_36 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_safety_wit_36
+  proof_of_kings_game_safety_wit_37 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_safety_wit_37
+  proof_of_kings_game_safety_wit_38 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_safety_wit_38
   proof_of_kings_game_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_partial_solve_wit_1
   proof_of_kings_game_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_partial_solve_wit_2
   proof_of_kings_game_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_partial_solve_wit_3
@@ -79,8 +83,8 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_goal.
   proof_of_kings_game_partial_solve_wit_6 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_partial_solve_wit_6
   proof_of_kings_game_partial_solve_wit_7 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_auto.proof_of_kings_game_partial_solve_wit_7
   proof_of_swap_ministers_return_wit_1 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_manual.proof_of_swap_ministers_return_wit_1
-  proof_of_kings_game_safety_wit_28 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_manual.proof_of_kings_game_safety_wit_28
   proof_of_kings_game_safety_wit_29 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_manual.proof_of_kings_game_safety_wit_29
+  proof_of_kings_game_safety_wit_30 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_manual.proof_of_kings_game_safety_wit_30
   proof_of_kings_game_entail_wit_1 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_manual.proof_of_kings_game_entail_wit_1
   proof_of_kings_game_entail_wit_2 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_manual.proof_of_kings_game_entail_wit_2
   proof_of_kings_game_entail_wit_3 := SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_proof_manual.proof_of_kings_game_entail_wit_3

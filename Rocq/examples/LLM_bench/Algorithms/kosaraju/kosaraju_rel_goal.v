@@ -13,6 +13,543 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_LLM Require Import safeexecE_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import safeexecE_strategy_proof.
 
+Module Specs.
+Module kosaraju.
+Definition high_level_spec : naive_C_Rules.Spec ([i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (g: AdjGraph),
+ALL (fadj_col_l: (@list Z)),
+ALL (fadj_row_l: (@list Z)),
+ALL (sid_l: (@list Z)),
+HoareFun ([i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as n), ((_ as fadj_col), ((_ as fadj_row), (_ as sid)))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (csr2_faithful g fadj_col_l fadj_row_l ) ”
+  &&  “ (AdjGraphValid g ) ”
+  &&  “ (csr_wf2_core g fadj_col_l fadj_row_l ) ”
+  &&  “ ((csr_lo (0) (fadj_row_l)) = 0) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ ((m_of (fadj_row_l)) > 0) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full sid n sid_l )))
+  (fun '((_ as n), ((_ as fadj_col), ((_ as fadj_row), (_ as sid)))) (_ : unit) =>
+  (EX (sid_l_: (@list Z)) ,
+  “ forall (u : Z), (((0 <= u) /\ (u < n)) -> forall (v : Z), (((0 <= v) /\ (v < n)) -> (((((@Znth Z) (u) (sid_l_) (0)) = ((@Znth Z) (v) (sid_l_) (0))) -> (mutually_reachable g u v )) /\ ((mutually_reachable g u v ) -> (((@Znth Z) (u) (sid_l_) (0)) = ((@Znth Z) (v) (sid_l_) (0))))))) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full sid n sid_l_ )))
+  F.
+End kosaraju.
+Module transpose.
+Definition low_level_spec : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (g: AdjGraph),
+ALL (fadj_col_l: (@list Z)),
+ALL (fadj_row_l: (@list Z)),
+ALL (radj_col_l: (@list Z)),
+ALL (radj_row_l: (@list Z)),
+ALL (pos_l: (@list Z)),
+HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as n), ((_ as m), ((_ as fadj_col), ((_ as fadj_row), ((_ as radj_col), ((_ as radj_row), (_ as pos))))))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (0 <= m) ”
+  &&  “ (m = (m_of (fadj_row_l))) ”
+  &&  “ (m <= 2147483646) ”
+  &&  “ (csr_wf2_core g fadj_col_l fadj_row_l ) ”
+  &&  “ ((csr_lo (0) (fadj_row_l)) = 0) ”
+  &&  “ (csr2_faithful g fadj_col_l fadj_row_l ) ”
+  &&  “ (AdjGraphValid g ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (((@Zlength Z) (radj_col_l)) = m) ”
+  &&  “ (((@Zlength Z) (radj_row_l)) = (n + 1 )) ”
+  &&  “ (((@Zlength Z) (pos_l)) = n) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full radj_col (m_of (fadj_row_l)) radj_col_l )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  (IntArray.full pos n pos_l )))
+  (fun '((_ as n), ((_ as m), ((_ as fadj_col), ((_ as fadj_row), ((_ as radj_col), ((_ as radj_row), (_ as pos))))))) (_ : unit) =>
+  (EX (radj_col_l_: (@list Z))  (radj_row_l_: (@list Z))  (pos_l_: (@list Z)) ,
+  “ (transpose_spec g fadj_col_l fadj_row_l radj_col_l_ radj_row_l_ n ) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full radj_col (m_of (fadj_row_l)) radj_col_l_ )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l_ )
+  **  (IntArray.full pos n pos_l_ )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (g: AdjGraph),
+ALL (fadj_col_l: (@list Z)),
+ALL (fadj_row_l: (@list Z)),
+ALL (radj_col_l: (@list Z)),
+ALL (radj_row_l: (@list Z)),
+ALL (pos_l: (@list Z)),
+HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as n), ((_ as m), ((_ as fadj_col), ((_ as fadj_row), ((_ as radj_col), ((_ as radj_row), (_ as pos))))))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (0 <= m) ”
+  &&  “ (m = (m_of (fadj_row_l))) ”
+  &&  “ (m <= 2147483646) ”
+  &&  “ (csr_wf2_core g fadj_col_l fadj_row_l ) ”
+  &&  “ ((csr_lo (0) (fadj_row_l)) = 0) ”
+  &&  “ (csr2_faithful g fadj_col_l fadj_row_l ) ”
+  &&  “ (AdjGraphValid g ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (((@Zlength Z) (radj_col_l)) = m) ”
+  &&  “ (((@Zlength Z) (radj_row_l)) = (n + 1 )) ”
+  &&  “ (((@Zlength Z) (pos_l)) = n) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full radj_col (m_of (fadj_row_l)) radj_col_l )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  (IntArray.full pos n pos_l )))
+  (fun '((_ as n), ((_ as m), ((_ as fadj_col), ((_ as fadj_row), ((_ as radj_col), ((_ as radj_row), (_ as pos))))))) (_ : unit) =>
+  (EX (radj_col_l_: (@list Z))  (radj_row_l_: (@list Z))  (pos_l_: (@list Z)) ,
+  “ (transpose_spec g fadj_col_l fadj_row_l radj_col_l_ radj_row_l_ n ) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full radj_col (m_of (fadj_row_l)) radj_col_l_ )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l_ )
+  **  (IntArray.full pos n pos_l_ )))
+  F.
+End transpose.
+Module free_int_array.
+Definition default : naive_C_Rules.Spec ([ * i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * i32], void)%ctype
+  (fun a =>
+  ((IntArray.full a n l )))
+  (fun a (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_int_array.
+Module malloc_int_array.
+Definition default : naive_C_Rules.Spec ([i32],  * i32)%ctype :=
+  fun F =>
+HoareFun ([i32],  * i32)%ctype
+  (fun n =>
+  (“ (n > 0) ”
+  &&  emp))
+  (fun n retval =>
+  (EX (l: (@list Z)) ,
+  “ (((@Zlength Z) (l)) = n) ”
+  &&  (IntArray.full retval n l )))
+  F.
+End malloc_int_array.
+Module dfs2.
+Definition bind_spec : naive_C_Rules.Spec ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL B : Type,
+ALL (g: AdjGraph),
+ALL (fadj_col_l: (@list Z)),
+ALL (fadj_row_l: (@list Z)),
+ALL (vis2_l: (@list Z)),
+ALL (sid_l: (@list Z)),
+ALL (root_v: Z),
+ALL (root0: Z),
+ALL (X: (B -> (KSt -> Prop))),
+ALL (f: (unit -> (@ MonadErr.M  KSt B))),
+HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) =>
+  (“ (csr_wf2 g fadj_col_l fadj_row_l vis2_l sid_l ) ”
+  &&  “ (csr2_faithful g fadj_col_l fadj_row_l ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ ((@safeExec KSt B) (pre_dfs2 (g) (fadj_col_l) (fadj_row_l) (vis2_l) (sid_l) (root_v)) ((@Monad.bind ( MonadErr.M  KSt) _ unit B) ((dfs_scc (g) (root) (u))) (f)) X ) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u < n) ”
+  &&  “ (0 <= root) ”
+  &&  “ (root < n) ”
+  &&  “ (root0 = root) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (((@Znth Z) (u) (vis2_l) (0)) = 0) ”
+  &&  “ (((@Znth Z) (root) (vis2_l) (0)) <> 0) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full vis2 n vis2_l )
+  **  (IntArray.full sid n sid_l )))
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) (_ : unit) =>
+  (EX (vis2_l_: (@list Z))  (sid_l_: (@list Z)) ,
+  “ (csr_wf2 g fadj_col_l fadj_row_l vis2_l_ sid_l_ ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ ((@safeExec KSt B) (pre_dfs2 (g) (fadj_col_l) (fadj_row_l) (vis2_l_) (sid_l_) (root_v)) ((@applyf unit (@ MonadErr.M  KSt B)) (f) (tt)) X ) ”
+  &&  “ (((@Znth Z) (u) (vis2_l_) (0)) <> 0) ”
+  &&  “ forall (w : Z), (((0 <= w) /\ (w < n)) -> ((((@Znth Z) (w) (vis2_l) (0)) <> 0) -> (((@Znth Z) (w) (vis2_l_) (0)) <> 0))) ”
+  &&  “ forall (w : Z), (((0 <= w) /\ (w < n)) -> ((((@Znth Z) (w) (vis2_l) (0)) <> 0) -> (((@Znth Z) (w) (sid_l_) (0)) = ((@Znth Z) (w) (sid_l) (0))))) ”
+  &&  “ forall (w : Z), (((0 <= w) /\ (w < n)) -> ((((@Znth Z) (w) (vis2_l_) (0)) <> 0) -> ((((@Znth Z) (w) (vis2_l) (0)) = 0) -> (((@Znth Z) (w) (sid_l_) (0)) = ((@Znth Z) (root0) (sid_l) (0)))))) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full vis2 n vis2_l_ )
+  **  (IntArray.full sid n sid_l_ )))
+  F.
+Definition phase2_spec : naive_C_Rules.Spec ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (g: AdjGraph),
+ALL (fadj_col_l: (@list Z)),
+ALL (fadj_row_l: (@list Z)),
+ALL (vis1_l: (@list Z)),
+ALL (vis2_l: (@list Z)),
+ALL (sid_before_l: (@list Z)),
+ALL (sid_l: (@list Z)),
+ALL (fin_l: (@list Z)),
+ALL (order_l: (@list Z)),
+ALL (timer_v: Z),
+ALL (k: Z),
+HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) =>
+  (“ (csr_wf2 g fadj_col_l fadj_row_l vis2_l sid_l ) ”
+  &&  “ (csr2_faithful g fadj_col_l fadj_row_l ) ”
+  &&  “ (AdjGraphValid g ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (csr_wf2_core g fadj_col_l fadj_row_l ) ”
+  &&  “ ((csr_lo (0) (fadj_row_l)) = 0) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k < n) ”
+  &&  “ (0 <= root) ”
+  &&  “ (root < n) ”
+  &&  “ (u = root) ”
+  &&  “ (root = ((@Znth Z) (k) (order_l) (0))) ”
+  &&  “ (((@Znth Z) (u) (vis2_l) (0)) = 0) ”
+  &&  “ (((@Znth Z) (root) (vis2_l) (0)) = 0) ”
+  &&  “ (((@Znth Z) (root) (sid_l) (0)) = root) ”
+  &&  “ (sid_l = ((@replace_Znth Z) (root) (root) (sid_before_l))) ”
+  &&  “ (phase2_sequence_residual_refinement g fin_l order_l vis1_l vis2_l sid_before_l timer_v n k ) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full vis2 n vis2_l )
+  **  (IntArray.full sid n sid_l )))
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) (_ : unit) =>
+  (EX (vis2_l_: (@list Z))  (sid_l_: (@list Z)) ,
+  “ (dfs2_high_level_post g fadj_col_l fadj_row_l vis2_l sid_l vis2_l_ sid_l_ root root n ) ”
+  &&  “ (dfs2_phase2_post g n vis2_l sid_l vis2_l_ sid_l_ root ) ”
+  &&  “ (phase2_sequence_residual_refinement g fin_l order_l vis1_l vis2_l_ sid_l_ timer_v n (k + 1 ) ) ”
+  &&  “ (csr_wf2 g fadj_col_l fadj_row_l vis2_l_ sid_l_ ) ”
+  &&  “ (csr2_faithful g fadj_col_l fadj_row_l ) ”
+  &&  “ (AdjGraphValid g ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (csr_wf2_core g fadj_col_l fadj_row_l ) ”
+  &&  “ ((csr_lo (0) (fadj_row_l)) = 0) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full vis2 n vis2_l_ )
+  **  (IntArray.full sid n sid_l_ )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (g: AdjGraph),
+ALL (fadj_col_l: (@list Z)),
+ALL (fadj_row_l: (@list Z)),
+ALL (vis2_l: (@list Z)),
+ALL (sid_l: (@list Z)),
+HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) =>
+(orp
+  (“ (csr_wf2 g fadj_col_l fadj_row_l vis2_l sid_l ) ”
+  &&  “ (csr2_faithful g fadj_col_l fadj_row_l ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u < n) ”
+  &&  “ (0 <= root) ”
+  &&  “ (root < n) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (((@Znth Z) (u) (vis2_l) (0)) = 0) ”
+  &&  “ (u = root) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full vis2 n vis2_l )
+  **  (IntArray.full sid n sid_l ))
+  (“ (csr_wf2 g fadj_col_l fadj_row_l vis2_l sid_l ) ”
+  &&  “ (csr2_faithful g fadj_col_l fadj_row_l ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u < n) ”
+  &&  “ (0 <= root) ”
+  &&  “ (root < n) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (((@Znth Z) (u) (vis2_l) (0)) = 0) ”
+  &&  “ (((@Znth Z) (root) (vis2_l) (0)) <> 0) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full vis2 n vis2_l )
+  **  (IntArray.full sid n sid_l ))))
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) (_ : unit) =>
+  (EX (vis2_l_: (@list Z))  (sid_l_: (@list Z)) ,
+  “ (dfs2_high_level_post g fadj_col_l fadj_row_l vis2_l sid_l vis2_l_ sid_l_ root u n ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full vis2 n vis2_l_ )
+  **  (IntArray.full sid n sid_l_ )))
+  F.
+Definition low_level_spec : naive_C_Rules.Spec ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (g: AdjGraph),
+ALL (fadj_col_l: (@list Z)),
+ALL (fadj_row_l: (@list Z)),
+ALL (vis2_l: (@list Z)),
+ALL (sid_l: (@list Z)),
+ALL (root_v: Z),
+ALL (X: (unit -> (KSt -> Prop))),
+ALL (root0: Z),
+ALL (n0: Z),
+ALL (u0: Z),
+ALL (fadj_col0: Z),
+ALL (fadj_row0: Z),
+ALL (vis20: Z),
+ALL (sid0: Z),
+HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) =>
+(orp
+  (“ (csr_wf2 g fadj_col_l fadj_row_l vis2_l sid_l ) ”
+  &&  “ (csr2_faithful g fadj_col_l fadj_row_l ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ ((@safeExec KSt unit) (pre_dfs2 (g) (fadj_col_l) (fadj_row_l) (vis2_l) (sid_l) (root_v)) (dfs_scc (g) (root) (u)) X ) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u < n) ”
+  &&  “ (0 <= root) ”
+  &&  “ (root < n) ”
+  &&  “ (root0 = root) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (((@Znth Z) (u) (vis2_l) (0)) = 0) ”
+  &&  “ (n0 = n) ”
+  &&  “ (u0 = u) ”
+  &&  “ (fadj_col0 = fadj_col) ”
+  &&  “ (fadj_row0 = fadj_row) ”
+  &&  “ (vis20 = vis2) ”
+  &&  “ (sid0 = sid) ”
+  &&  “ (u = root) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full vis2 n vis2_l )
+  **  (IntArray.full sid n sid_l ))
+  (“ (csr_wf2 g fadj_col_l fadj_row_l vis2_l sid_l ) ”
+  &&  “ (csr2_faithful g fadj_col_l fadj_row_l ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ ((@safeExec KSt unit) (pre_dfs2 (g) (fadj_col_l) (fadj_row_l) (vis2_l) (sid_l) (root_v)) (dfs_scc (g) (root) (u)) X ) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u < n) ”
+  &&  “ (0 <= root) ”
+  &&  “ (root < n) ”
+  &&  “ (root0 = root) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (((@Znth Z) (u) (vis2_l) (0)) = 0) ”
+  &&  “ (n0 = n) ”
+  &&  “ (u0 = u) ”
+  &&  “ (fadj_col0 = fadj_col) ”
+  &&  “ (fadj_row0 = fadj_row) ”
+  &&  “ (vis20 = vis2) ”
+  &&  “ (sid0 = sid) ”
+  &&  “ (((@Znth Z) (root) (vis2_l) (0)) <> 0) ”
+  &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full vis2 n vis2_l )
+  **  (IntArray.full sid n sid_l ))))
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) (_ : unit) =>
+  (EX (vis2_l_: (@list Z))  (sid_l_: (@list Z)) ,
+  “ (csr_wf2 g fadj_col_l fadj_row_l vis2_l_ sid_l_ ) ”
+  &&  “ ((adj_verts (g)) = n0) ”
+  &&  “ ((@safeExec KSt unit) (pre_dfs2 (g) (fadj_col_l) (fadj_row_l) (vis2_l_) (sid_l_) (root_v)) ((@Monad.ret ( MonadErr.M  KSt) _ unit) (tt)) X ) ”
+  &&  “ (((@Znth Z) (u0) (vis2_l_) (0)) <> 0) ”
+  &&  “ forall (w : Z), (((0 <= w) /\ (w < n0)) -> ((((@Znth Z) (w) (vis2_l) (0)) <> 0) -> (((@Znth Z) (w) (vis2_l_) (0)) <> 0))) ”
+  &&  “ forall (w : Z), (((0 <= w) /\ (w < n0)) -> ((((@Znth Z) (w) (vis2_l) (0)) <> 0) -> (((@Znth Z) (w) (sid_l_) (0)) = ((@Znth Z) (w) (sid_l) (0))))) ”
+  &&  “ forall (w : Z), (((0 <= w) /\ (w < n0)) -> ((((@Znth Z) (w) (vis2_l_) (0)) <> 0) -> ((((@Znth Z) (w) (vis2_l) (0)) = 0) -> (((@Znth Z) (w) (sid_l_) (0)) = ((@Znth Z) (root0) (sid_l) (0)))))) ”
+  &&  (IntArray.full fadj_col0 (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row0 (n0 + 1 ) fadj_row_l )
+  **  (IntArray.full vis20 n0 vis2_l_ )
+  **  (IntArray.full sid0 n0 sid_l_ )))
+  F.
+End dfs2.
+Module dfs1.
+Definition bind_spec : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL B : Type,
+ALL (g: AdjGraph),
+ALL (radj_col_l: (@list Z)),
+ALL (radj_row_l: (@list Z)),
+ALL (vis1_l: (@list Z)),
+ALL (fin_l: (@list Z)),
+ALL (timer_v: Z),
+ALL (X: (B -> (KSt -> Prop))),
+ALL (f: (unit -> (@ MonadErr.M  KSt B))),
+HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) =>
+  (“ (csr_wf1 g radj_col_l radj_row_l vis1_l fin_l ) ”
+  &&  “ (csr1_faithful g radj_col_l radj_row_l ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_l fin_l timer_v ) ”
+  &&  “ (dfs1_finish_prefix_marked fin_l vis1_l timer_v n ) ”
+  &&  “ ((@safeExec KSt B) (pre_dfs1_sequence (g) (radj_col_l) (radj_row_l) (vis1_l) (fin_l) (timer_v)) ((@Monad.bind ( MonadErr.M  KSt) _ unit B) ((dfs_finish (g) (u))) (f)) X ) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u < n) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (((@Znth Z) (u) (vis1_l) (0)) = 0) ”
+  &&  “ (0 <= timer_v) ”
+  &&  “ (timer_v <= (count_nonzero (vis1_l))) ”
+  &&  “ (timer_v < n) ”
+  &&  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  (IntArray.full vis1 n vis1_l )
+  **  (IntArray.full fin n fin_l )
+  **  ((timer_p) # Int  |-> timer_v)))
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) (_ : unit) =>
+  (EX (vis1_l_: (@list Z))  (fin_l_: (@list Z))  (timer_v_: Z) ,
+  “ (csr_wf1 g radj_col_l radj_row_l vis1_l_ fin_l_ ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_l_ fin_l_ timer_v_ ) ”
+  &&  “ (dfs1_sequence_extension g vis1_l fin_l timer_v vis1_l_ fin_l_ timer_v_ u ) ”
+  &&  “ (dfs1_finish_prefix_marked fin_l_ vis1_l_ timer_v_ n ) ”
+  &&  “ ((@safeExec KSt B) (pre_dfs1_sequence (g) (radj_col_l) (radj_row_l) (vis1_l_) (fin_l_) (timer_v_)) ((@applyf unit (@ MonadErr.M  KSt B)) (f) (tt)) X ) ”
+  &&  “ (0 <= timer_v_) ”
+  &&  “ (timer_v_ <= (count_nonzero (vis1_l_))) ”
+  &&  “ (timer_v <= timer_v_) ”
+  &&  “ (dfs1_timer_surplus_preserved vis1_l vis1_l_ timer_v timer_v_ ) ”
+  &&  “ forall (w : Z), ((((0 <= w) /\ (w < n)) /\ (((@Znth Z) (w) (vis1_l) (0)) <> 0)) -> (((@Znth Z) (w) (vis1_l_) (0)) <> 0)) ”
+  &&  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  (IntArray.full vis1 n vis1_l_ )
+  **  (IntArray.full fin n fin_l_ )
+  **  ((timer_p) # Int  |-> timer_v_)))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (g: AdjGraph),
+ALL (radj_col_l: (@list Z)),
+ALL (radj_row_l: (@list Z)),
+ALL (vis1_l: (@list Z)),
+ALL (fin_l: (@list Z)),
+ALL (timer_v: Z),
+ALL (X: (unit -> (KSt -> Prop))),
+HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) =>
+  (“ (csr_wf1 g radj_col_l radj_row_l vis1_l fin_l ) ”
+  &&  “ (csr1_faithful g radj_col_l radj_row_l ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_l fin_l timer_v ) ”
+  &&  “ (dfs1_finish_prefix_marked fin_l vis1_l timer_v n ) ”
+  &&  “ ((@safeExec KSt unit) (pre_dfs1_sequence (g) (radj_col_l) (radj_row_l) (vis1_l) (fin_l) (timer_v)) (dfs_finish (g) (u)) X ) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u < n) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (((@Znth Z) (u) (vis1_l) (0)) = 0) ”
+  &&  “ (0 <= timer_v) ”
+  &&  “ (timer_v <= (count_nonzero (vis1_l))) ”
+  &&  “ (timer_v < n) ”
+  &&  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  (IntArray.full vis1 n vis1_l )
+  **  (IntArray.full fin n fin_l )
+  **  ((timer_p) # Int  |-> timer_v)))
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) (_ : unit) =>
+  (EX (vis1_l_: (@list Z))  (fin_l_: (@list Z))  (timer_v_: Z) ,
+  “ (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_l_ fin_l_ timer_v_ ) ”
+  &&  “ (dfs1_sequence_extension g vis1_l fin_l timer_v vis1_l_ fin_l_ timer_v_ u ) ”
+  &&  “ (dfs1_finish_prefix_marked fin_l_ vis1_l_ timer_v_ n ) ”
+  &&  “ ((@safeExec KSt unit) (pre_dfs1_sequence (g) (radj_col_l) (radj_row_l) (vis1_l_) (fin_l_) (timer_v_)) ((@Monad.ret ( MonadErr.M  KSt) _ unit) (tt)) X ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  (IntArray.full vis1 n vis1_l_ )
+  **  (IntArray.full fin n fin_l_ )
+  **  ((timer_p) # Int  |-> timer_v_)))
+  F.
+Definition low_level_spec : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (g: AdjGraph),
+ALL (radj_col_l: (@list Z)),
+ALL (radj_row_l: (@list Z)),
+ALL (vis1_l: (@list Z)),
+ALL (fin_l: (@list Z)),
+ALL (timer_v: Z),
+ALL (X: (unit -> (KSt -> Prop))),
+HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) =>
+  (“ (csr_wf1 g radj_col_l radj_row_l vis1_l fin_l ) ”
+  &&  “ (csr1_faithful g radj_col_l radj_row_l ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_l fin_l timer_v ) ”
+  &&  “ (dfs1_finish_prefix_marked fin_l vis1_l timer_v n ) ”
+  &&  “ ((@safeExec KSt unit) (pre_dfs1_sequence (g) (radj_col_l) (radj_row_l) (vis1_l) (fin_l) (timer_v)) (dfs_finish (g) (u)) X ) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u < n) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (((@Znth Z) (u) (vis1_l) (0)) = 0) ”
+  &&  “ (0 <= timer_v) ”
+  &&  “ (timer_v <= (count_nonzero (vis1_l))) ”
+  &&  “ (timer_v < n) ”
+  &&  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  (IntArray.full vis1 n vis1_l )
+  **  (IntArray.full fin n fin_l )
+  **  ((timer_p) # Int  |-> timer_v)))
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) (_ : unit) =>
+  (EX (vis1_l_: (@list Z))  (fin_l_: (@list Z))  (timer_v_: Z) ,
+  “ (csr_wf1 g radj_col_l radj_row_l vis1_l_ fin_l_ ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_l_ fin_l_ timer_v_ ) ”
+  &&  “ (dfs1_sequence_extension g vis1_l fin_l timer_v vis1_l_ fin_l_ timer_v_ u ) ”
+  &&  “ (dfs1_finish_prefix_marked fin_l_ vis1_l_ timer_v_ n ) ”
+  &&  “ ((@safeExec KSt unit) (pre_dfs1_sequence (g) (radj_col_l) (radj_row_l) (vis1_l_) (fin_l_) (timer_v_)) ((@Monad.ret ( MonadErr.M  KSt) _ unit) (tt)) X ) ”
+  &&  “ (0 <= timer_v_) ”
+  &&  “ (timer_v_ <= (count_nonzero (vis1_l_))) ”
+  &&  “ (timer_v <= timer_v_) ”
+  &&  “ (dfs1_timer_surplus_preserved vis1_l vis1_l_ timer_v timer_v_ ) ”
+  &&  “ forall (w : Z), ((((0 <= w) /\ (w < n)) /\ (((@Znth Z) (w) (vis1_l) (0)) <> 0)) -> (((@Znth Z) (w) (vis1_l_) (0)) <> 0)) ”
+  &&  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  (IntArray.full vis1 n vis1_l_ )
+  **  (IntArray.full fin n fin_l_ )
+  **  ((timer_p) # Int  |-> timer_v_)))
+  F.
+End dfs1.
+End Specs.
+
+Module FnPtrSpec.
+Module kosaraju.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "kosaraju" ) ) Specs.kosaraju.high_level_spec.
+End kosaraju.
+Module transpose.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "transpose" ) ) Specs.transpose.low_level_spec.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "transpose" ) ) Specs.transpose.high_level_spec.
+End transpose.
+Module free_int_array.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_int_array" ) ) Specs.free_int_array.default.
+End free_int_array.
+Module malloc_int_array.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_int_array" ) ) Specs.malloc_int_array.default.
+End malloc_int_array.
+Module dfs2.
+Definition bind_spec : Assertion :=
+  func_ptr_spec ( &( "dfs2" ) ) Specs.dfs2.bind_spec.
+Definition phase2_spec : Assertion :=
+  func_ptr_spec ( &( "dfs2" ) ) Specs.dfs2.phase2_spec.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "dfs2" ) ) Specs.dfs2.high_level_spec.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "dfs2" ) ) Specs.dfs2.low_level_spec.
+End dfs2.
+Module dfs1.
+Definition bind_spec : Assertion :=
+  func_ptr_spec ( &( "dfs1" ) ) Specs.dfs1.bind_spec.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "dfs1" ) ) Specs.dfs1.high_level_spec.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "dfs1" ) ) Specs.dfs1.low_level_spec.
+End dfs1.
+End FnPtrSpec.
+
 (*----- Function transpose -----*)
 
 Definition transpose_safety_wit_1 :=
@@ -76,6 +613,26 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
 .
 
 Definition transpose_safety_wit_4 :=
+forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (pos_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rr_m: (@list Z)) (v: Z) (m: Z)  (PreH1 : (v < n)) (PreH2 : (0 <= v)) (PreH3 : (v <= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= m)) (PreH7 : (m = (m_of (fadj_row_l)))) (PreH8 : (m <= 2147483646)) (PreH9 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH10 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH11 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH12 : (AdjGraphValid g )) (PreH13 : ((adj_verts (g)) = n)) (PreH14 : (((@Zlength Z) (radj_col_l)) = m)) (PreH15 : (((@Zlength Z) (pos_l)) = n)) (PreH16 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < v)) -> (((@Znth Z) (k) (rr_m) (0)) = 0))),
+  (IntArray.full radj_row (n + 1 ) ((@replace_Znth Z) (v) (0) (rr_m)) )
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "fadj_col" ) )) # Ptr  |-> fadj_col)
+  **  ((( &( "fadj_row" ) )) # Ptr  |-> fadj_row)
+  **  ((( &( "radj_col" ) )) # Ptr  |-> radj_col)
+  **  ((( &( "radj_row" ) )) # Ptr  |-> radj_row)
+  **  ((( &( "pos" ) )) # Ptr  |-> pos)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full radj_col (m_of (fadj_row_l)) radj_col_l )
+  **  (IntArray.full pos n pos_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition transpose_safety_wit_5 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (pos_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rr_m: (@list Z)) (v: Z) (m: Z)  (PreH1 : (v >= n)) (PreH2 : (0 <= v)) (PreH3 : (v <= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= m)) (PreH7 : (m = (m_of (fadj_row_l)))) (PreH8 : (m <= 2147483646)) (PreH9 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH10 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH11 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH12 : (AdjGraphValid g )) (PreH13 : ((adj_verts (g)) = n)) (PreH14 : (((@Zlength Z) (radj_col_l)) = m)) (PreH15 : (((@Zlength Z) (pos_l)) = n)) (PreH16 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < v)) -> (((@Znth Z) (k) (rr_m) (0)) = 0))),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -95,7 +652,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition transpose_safety_wit_5 :=
+Definition transpose_safety_wit_6 :=
 (
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (pos_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rr_m: (@list Z)) (m: Z) (j: Z) (v: Z)  (PreH1 : (0 <= m)) (PreH2 : (0 <= j)) (PreH3 : (j < (m_of (fadj_row_l)))) (PreH4 : (m = (m_of (fadj_row_l)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 2147483646)) (PreH7 : (0 <= v)) (PreH8 : (v < n)) (PreH9 : (v = ((@Znth Z) (j) (fadj_col_l) (0)))) (PreH10 : (m <= 2147483646)) (PreH11 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH12 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH13 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH14 : (AdjGraphValid g )) (PreH15 : ((adj_verts (g)) = n)) (PreH16 : (((@Zlength Z) (radj_col_l)) = m)) (PreH17 : (((@Zlength Z) (pos_l)) = n)) (PreH18 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH19 : (transpose_count_ready n j rr_m )) (PreH20 : (transpose_count_values n j fadj_col_l rr_m )) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= ((@Znth Z) (k) (rr_m) (0))) /\ (((@Znth Z) (k) (rr_m) (0)) <= j)))),
   (IntArray.full radj_row (n + 1 ) rr_m )
@@ -137,7 +694,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= ((Znth v rr_m 0) + 1 )) ”
 ).
 
-Definition transpose_safety_wit_5_split_goal_1 :=
+Definition transpose_safety_wit_6_split_goal_1 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (pos_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rr_m: (@list Z)) (m: Z) (j: Z) (v: Z)  (PreH1 : (0 <= m)) (PreH2 : (0 <= j)) (PreH3 : (j < (m_of (fadj_row_l)))) (PreH4 : (m = (m_of (fadj_row_l)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 2147483646)) (PreH7 : (0 <= v)) (PreH8 : (v < n)) (PreH9 : (v = ((@Znth Z) (j) (fadj_col_l) (0)))) (PreH10 : (m <= 2147483646)) (PreH11 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH12 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH13 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH14 : (AdjGraphValid g )) (PreH15 : ((adj_verts (g)) = n)) (PreH16 : (((@Zlength Z) (radj_col_l)) = m)) (PreH17 : (((@Zlength Z) (pos_l)) = n)) (PreH18 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH19 : (transpose_count_ready n j rr_m )) (PreH20 : (transpose_count_values n j fadj_col_l rr_m )) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= ((@Znth Z) (k) (rr_m) (0))) /\ (((@Znth Z) (k) (rr_m) (0)) <= j)))),
   (IntArray.full radj_row (n + 1 ) rr_m )
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -157,7 +714,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   “ (((Znth v rr_m 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition transpose_safety_wit_5_split_goal_2 :=
+Definition transpose_safety_wit_6_split_goal_2 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (pos_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rr_m: (@list Z)) (m: Z) (j: Z) (v: Z)  (PreH1 : (0 <= m)) (PreH2 : (0 <= j)) (PreH3 : (j < (m_of (fadj_row_l)))) (PreH4 : (m = (m_of (fadj_row_l)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 2147483646)) (PreH7 : (0 <= v)) (PreH8 : (v < n)) (PreH9 : (v = ((@Znth Z) (j) (fadj_col_l) (0)))) (PreH10 : (m <= 2147483646)) (PreH11 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH12 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH13 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH14 : (AdjGraphValid g )) (PreH15 : ((adj_verts (g)) = n)) (PreH16 : (((@Zlength Z) (radj_col_l)) = m)) (PreH17 : (((@Zlength Z) (pos_l)) = n)) (PreH18 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH19 : (transpose_count_ready n j rr_m )) (PreH20 : (transpose_count_values n j fadj_col_l rr_m )) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= ((@Znth Z) (k) (rr_m) (0))) /\ (((@Znth Z) (k) (rr_m) (0)) <= j)))),
   (IntArray.full radj_row (n + 1 ) rr_m )
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -177,7 +734,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   “ ((INT_MIN) <= ((Znth v rr_m 0) + 1 )) ”
 .
 
-Definition transpose_safety_wit_6 :=
+Definition transpose_safety_wit_7 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (pos_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rr_m: (@list Z)) (m: Z) (j: Z) (v: Z)  (PreH1 : (0 <= m)) (PreH2 : (0 <= j)) (PreH3 : (j < (m_of (fadj_row_l)))) (PreH4 : (m = (m_of (fadj_row_l)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 2147483646)) (PreH7 : (0 <= v)) (PreH8 : (v < n)) (PreH9 : (v = ((@Znth Z) (j) (fadj_col_l) (0)))) (PreH10 : (m <= 2147483646)) (PreH11 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH12 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH13 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH14 : (AdjGraphValid g )) (PreH15 : ((adj_verts (g)) = n)) (PreH16 : (((@Zlength Z) (radj_col_l)) = m)) (PreH17 : (((@Zlength Z) (pos_l)) = n)) (PreH18 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH19 : (transpose_count_ready n j rr_m )) (PreH20 : (transpose_count_values n j fadj_col_l rr_m )) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= ((@Znth Z) (k) (rr_m) (0))) /\ (((@Znth Z) (k) (rr_m) (0)) <= j)))),
   (IntArray.full radj_row (n + 1 ) rr_m )
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -198,7 +755,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition transpose_safety_wit_7 :=
+Definition transpose_safety_wit_8 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (pos_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rr_m: (@list Z)) (m: Z) (j: Z) (v: Z)  (PreH1 : (0 <= m)) (PreH2 : (0 <= j)) (PreH3 : (j < (m_of (fadj_row_l)))) (PreH4 : (m = (m_of (fadj_row_l)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 2147483646)) (PreH7 : (0 <= v)) (PreH8 : (v < n)) (PreH9 : (v = ((@Znth Z) (j) (fadj_col_l) (0)))) (PreH10 : (m <= 2147483646)) (PreH11 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH12 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH13 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH14 : (AdjGraphValid g )) (PreH15 : ((adj_verts (g)) = n)) (PreH16 : (((@Zlength Z) (radj_col_l)) = m)) (PreH17 : (((@Zlength Z) (pos_l)) = n)) (PreH18 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH19 : (transpose_count_ready n j rr_m )) (PreH20 : (transpose_count_values n j fadj_col_l rr_m )) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= ((@Znth Z) (k) (rr_m) (0))) /\ (((@Znth Z) (k) (rr_m) (0)) <= j)))),
   (IntArray.full radj_row (n + 1 ) ((@replace_Znth Z) (v) (((Znth v rr_m 0) + 1 )) (rr_m)) )
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -218,7 +775,27 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition transpose_safety_wit_8 :=
+Definition transpose_safety_wit_9 :=
+forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (pos_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rr_m: (@list Z)) (m: Z) (j: Z) (v: Z)  (PreH1 : (0 <= m)) (PreH2 : (0 <= j)) (PreH3 : (j < (m_of (fadj_row_l)))) (PreH4 : (m = (m_of (fadj_row_l)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 2147483646)) (PreH7 : (0 <= v)) (PreH8 : (v < n)) (PreH9 : (v = ((@Znth Z) (j) (fadj_col_l) (0)))) (PreH10 : (m <= 2147483646)) (PreH11 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH12 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH13 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH14 : (AdjGraphValid g )) (PreH15 : ((adj_verts (g)) = n)) (PreH16 : (((@Zlength Z) (radj_col_l)) = m)) (PreH17 : (((@Zlength Z) (pos_l)) = n)) (PreH18 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH19 : (transpose_count_ready n j rr_m )) (PreH20 : (transpose_count_values n j fadj_col_l rr_m )) (PreH21 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= ((@Znth Z) (k) (rr_m) (0))) /\ (((@Znth Z) (k) (rr_m) (0)) <= j)))),
+  (IntArray.full radj_row (n + 1 ) ((@replace_Znth Z) (v) (((Znth v rr_m 0) + 1 )) (rr_m)) )
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "fadj_col" ) )) # Ptr  |-> fadj_col)
+  **  ((( &( "fadj_row" ) )) # Ptr  |-> fadj_row)
+  **  ((( &( "radj_col" ) )) # Ptr  |-> radj_col)
+  **  ((( &( "radj_row" ) )) # Ptr  |-> radj_row)
+  **  ((( &( "pos" ) )) # Ptr  |-> pos)
+  **  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full radj_col (m_of (fadj_row_l)) radj_col_l )
+  **  (IntArray.full pos n pos_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition transpose_safety_wit_10 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (pos_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rr_m: (@list Z)) (m: Z) (j: Z)  (PreH1 : (j >= m)) (PreH2 : (0 <= m)) (PreH3 : (m = (m_of (fadj_row_l)))) (PreH4 : (0 <= j)) (PreH5 : (j <= m)) (PreH6 : (1 <= n)) (PreH7 : (n <= 2147483646)) (PreH8 : (m <= 2147483646)) (PreH9 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH10 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH11 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH12 : (AdjGraphValid g )) (PreH13 : ((adj_verts (g)) = n)) (PreH14 : (((@Zlength Z) (radj_col_l)) = m)) (PreH15 : (((@Zlength Z) (pos_l)) = n)) (PreH16 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH17 : (transpose_count_ready n j rr_m )) (PreH18 : (transpose_count_values n j fadj_col_l rr_m )) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= ((@Znth Z) (k) (rr_m) (0))) /\ (((@Znth Z) (k) (rr_m) (0)) <= j)))),
   ((( &( "sum" ) )) # Int  |->_)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -238,7 +815,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition transpose_safety_wit_9 :=
+Definition transpose_safety_wit_11 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (pos_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rr_m: (@list Z)) (m: Z) (j: Z)  (PreH1 : (j >= m)) (PreH2 : (0 <= m)) (PreH3 : (m = (m_of (fadj_row_l)))) (PreH4 : (0 <= j)) (PreH5 : (j <= m)) (PreH6 : (1 <= n)) (PreH7 : (n <= 2147483646)) (PreH8 : (m <= 2147483646)) (PreH9 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH10 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH11 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH12 : (AdjGraphValid g )) (PreH13 : ((adj_verts (g)) = n)) (PreH14 : (((@Zlength Z) (radj_col_l)) = m)) (PreH15 : (((@Zlength Z) (pos_l)) = n)) (PreH16 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH17 : (transpose_count_ready n j rr_m )) (PreH18 : (transpose_count_values n j fadj_col_l rr_m )) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= ((@Znth Z) (k) (rr_m) (0))) /\ (((@Znth Z) (k) (rr_m) (0)) <= j)))),
   ((( &( "v" ) )) # Int  |->_)
   **  ((( &( "sum" ) )) # Int  |-> 0)
@@ -259,7 +836,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition transpose_safety_wit_10 :=
+Definition transpose_safety_wit_12 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rr_m: (@list Z)) (pos_m: (@list Z)) (cnt_m: (@list Z)) (v: Z) (m: Z) (sum: Z)  (PreH1 : (v < n)) (PreH2 : (0 <= v)) (PreH3 : (v <= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= m)) (PreH7 : (m = (m_of (fadj_row_l)))) (PreH8 : (m <= 2147483646)) (PreH9 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH10 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH11 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH12 : (AdjGraphValid g )) (PreH13 : ((adj_verts (g)) = n)) (PreH14 : (((@Zlength Z) (radj_col_l)) = m)) (PreH15 : (((@Zlength Z) (pos_m)) = n)) (PreH16 : (transpose_prefix_inv n m v sum rr_m cnt_m )) (PreH17 : (transpose_count_values n m fadj_col_l cnt_m )) (PreH18 : (transpose_prefix_offsets n v rr_m pos_m cnt_m )) (PreH19 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH20 : ((0 < v) -> ((csr_lo (0) (rr_m)) = 0))) (PreH21 : (0 <= sum)) (PreH22 : (sum <= m)) (PreH23 : ((v < n) -> ((sum + ((@Znth Z) (v) (rr_m) (0)) ) <= m))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= ((@Znth Z) (k) (rr_m) (0))) /\ (((@Znth Z) (k) (rr_m) (0)) <= m)))),
   (IntArray.full pos n ((@replace_Znth Z) (v) (sum) (pos_m)) )
   **  (IntArray.full radj_row (n + 1 ) ((@replace_Znth Z) (v) (sum) (rr_m)) )
@@ -281,7 +858,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= (sum + (Znth v rr_m 0) )) ”
 .
 
-Definition transpose_safety_wit_11 :=
+Definition transpose_safety_wit_13 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rr_m: (@list Z)) (pos_m: (@list Z)) (cnt_m: (@list Z)) (v: Z) (m: Z) (sum: Z)  (PreH1 : (v < n)) (PreH2 : (0 <= v)) (PreH3 : (v <= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= m)) (PreH7 : (m = (m_of (fadj_row_l)))) (PreH8 : (m <= 2147483646)) (PreH9 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH10 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH11 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH12 : (AdjGraphValid g )) (PreH13 : ((adj_verts (g)) = n)) (PreH14 : (((@Zlength Z) (radj_col_l)) = m)) (PreH15 : (((@Zlength Z) (pos_m)) = n)) (PreH16 : (transpose_prefix_inv n m v sum rr_m cnt_m )) (PreH17 : (transpose_count_values n m fadj_col_l cnt_m )) (PreH18 : (transpose_prefix_offsets n v rr_m pos_m cnt_m )) (PreH19 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH20 : ((0 < v) -> ((csr_lo (0) (rr_m)) = 0))) (PreH21 : (0 <= sum)) (PreH22 : (sum <= m)) (PreH23 : ((v < n) -> ((sum + ((@Znth Z) (v) (rr_m) (0)) ) <= m))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= ((@Znth Z) (k) (rr_m) (0))) /\ (((@Znth Z) (k) (rr_m) (0)) <= m)))),
   (IntArray.full pos n ((@replace_Znth Z) (v) (sum) (pos_m)) )
   **  (IntArray.full radj_row (n + 1 ) ((@replace_Znth Z) (v) (sum) (rr_m)) )
@@ -302,7 +879,28 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= (v + 1 )) ”
 .
 
-Definition transpose_safety_wit_12 :=
+Definition transpose_safety_wit_14 :=
+forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rr_m: (@list Z)) (pos_m: (@list Z)) (cnt_m: (@list Z)) (v: Z) (m: Z) (sum: Z)  (PreH1 : (v < n)) (PreH2 : (0 <= v)) (PreH3 : (v <= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= m)) (PreH7 : (m = (m_of (fadj_row_l)))) (PreH8 : (m <= 2147483646)) (PreH9 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH10 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH11 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH12 : (AdjGraphValid g )) (PreH13 : ((adj_verts (g)) = n)) (PreH14 : (((@Zlength Z) (radj_col_l)) = m)) (PreH15 : (((@Zlength Z) (pos_m)) = n)) (PreH16 : (transpose_prefix_inv n m v sum rr_m cnt_m )) (PreH17 : (transpose_count_values n m fadj_col_l cnt_m )) (PreH18 : (transpose_prefix_offsets n v rr_m pos_m cnt_m )) (PreH19 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH20 : ((0 < v) -> ((csr_lo (0) (rr_m)) = 0))) (PreH21 : (0 <= sum)) (PreH22 : (sum <= m)) (PreH23 : ((v < n) -> ((sum + ((@Znth Z) (v) (rr_m) (0)) ) <= m))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= ((@Znth Z) (k) (rr_m) (0))) /\ (((@Znth Z) (k) (rr_m) (0)) <= m)))),
+  (IntArray.full pos n ((@replace_Znth Z) (v) (sum) (pos_m)) )
+  **  (IntArray.full radj_row (n + 1 ) ((@replace_Znth Z) (v) (sum) (rr_m)) )
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "fadj_col" ) )) # Ptr  |-> fadj_col)
+  **  ((( &( "fadj_row" ) )) # Ptr  |-> fadj_row)
+  **  ((( &( "radj_col" ) )) # Ptr  |-> radj_col)
+  **  ((( &( "radj_row" ) )) # Ptr  |-> radj_row)
+  **  ((( &( "pos" ) )) # Ptr  |-> pos)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "sum" ) )) # Int  |-> (sum + (Znth v rr_m 0) ))
+  **  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full radj_col (m_of (fadj_row_l)) radj_col_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition transpose_safety_wit_15 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rr_m: (@list Z)) (pos_m: (@list Z)) (cnt_m: (@list Z)) (v: Z) (m: Z) (sum: Z)  (PreH1 : (v >= n)) (PreH2 : (0 <= v)) (PreH3 : (v <= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= m)) (PreH7 : (m = (m_of (fadj_row_l)))) (PreH8 : (m <= 2147483646)) (PreH9 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH10 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH11 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH12 : (AdjGraphValid g )) (PreH13 : ((adj_verts (g)) = n)) (PreH14 : (((@Zlength Z) (radj_col_l)) = m)) (PreH15 : (((@Zlength Z) (pos_m)) = n)) (PreH16 : (transpose_prefix_inv n m v sum rr_m cnt_m )) (PreH17 : (transpose_count_values n m fadj_col_l cnt_m )) (PreH18 : (transpose_prefix_offsets n v rr_m pos_m cnt_m )) (PreH19 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH20 : ((0 < v) -> ((csr_lo (0) (rr_m)) = 0))) (PreH21 : (0 <= sum)) (PreH22 : (sum <= m)) (PreH23 : ((v < n) -> ((sum + ((@Znth Z) (v) (rr_m) (0)) ) <= m))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= ((@Znth Z) (k) (rr_m) (0))) /\ (((@Znth Z) (k) (rr_m) (0)) <= m)))),
   ((( &( "u" ) )) # Int  |->_)
   **  (IntArray.full radj_row (n + 1 ) ((@replace_Znth Z) (n) (sum) (rr_m)) )
@@ -323,7 +921,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition transpose_safety_wit_13 :=
+Definition transpose_safety_wit_16 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rc_m: (@list Z)) (rr_m: (@list Z)) (pos_m: (@list Z)) (u: Z) (m: Z) (sum: Z)  (PreH1 : (u < n)) (PreH2 : (0 <= u)) (PreH3 : (u <= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= m)) (PreH7 : (m = (m_of (fadj_row_l)))) (PreH8 : (m <= 2147483646)) (PreH9 : (sum = m)) (PreH10 : (((@Zlength Z) (rc_m)) = (m_of (fadj_row_l)))) (PreH11 : (((@Zlength Z) (radj_col_l)) = m)) (PreH12 : (((@Zlength Z) (pos_m)) = n)) (PreH13 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH14 : ((csr_lo (0) (rr_m)) = 0)) (PreH15 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH16 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH17 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH18 : (AdjGraphValid g )) (PreH19 : ((adj_verts (g)) = n)) (PreH20 : (transpose_scatter_inv n m (csr_lo (u) (fadj_row_l)) fadj_col_l rr_m pos_m )) (PreH21 : (transpose_scatter_rows n m fadj_col_l rr_m )) (PreH22 : (transpose_scatter_contents g n (csr_lo (u) (fadj_row_l)) fadj_row_l fadj_col_l rr_m rc_m )),
   ((( &( "hi" ) )) # Int  |->_)
   **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
@@ -346,7 +944,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= (u + 1 )) ”
 .
 
-Definition transpose_safety_wit_14 :=
+Definition transpose_safety_wit_17 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rc_m: (@list Z)) (rr_m: (@list Z)) (pos_m: (@list Z)) (u: Z) (m: Z) (sum: Z)  (PreH1 : (u < n)) (PreH2 : (0 <= u)) (PreH3 : (u <= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= m)) (PreH7 : (m = (m_of (fadj_row_l)))) (PreH8 : (m <= 2147483646)) (PreH9 : (sum = m)) (PreH10 : (((@Zlength Z) (rc_m)) = (m_of (fadj_row_l)))) (PreH11 : (((@Zlength Z) (radj_col_l)) = m)) (PreH12 : (((@Zlength Z) (pos_m)) = n)) (PreH13 : (((@Zlength Z) (rr_m)) = (n + 1 ))) (PreH14 : ((csr_lo (0) (rr_m)) = 0)) (PreH15 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH16 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH17 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH18 : (AdjGraphValid g )) (PreH19 : ((adj_verts (g)) = n)) (PreH20 : (transpose_scatter_inv n m (csr_lo (u) (fadj_row_l)) fadj_col_l rr_m pos_m )) (PreH21 : (transpose_scatter_rows n m fadj_col_l rr_m )) (PreH22 : (transpose_scatter_contents g n (csr_lo (u) (fadj_row_l)) fadj_row_l fadj_col_l rr_m rc_m )),
   ((( &( "hi" ) )) # Int  |->_)
   **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
@@ -369,7 +967,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition transpose_safety_wit_15 :=
+Definition transpose_safety_wit_18 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rc_m: (@list Z)) (rr_m: (@list Z)) (pos_m: (@list Z)) (j: Z) (hi: Z) (p: Z) (v: Z) (u: Z) (m: Z) (sum: Z) (lo: Z)  (PreH1 : (0 <= j)) (PreH2 : (j < hi)) (PreH3 : (0 <= p)) (PreH4 : (p < (m_of (fadj_row_l)))) (PreH5 : (p = ((@Znth Z) (v) (pos_m) (0)))) (PreH6 : (0 <= v)) (PreH7 : (v < n)) (PreH8 : (v = ((@Znth Z) (j) (fadj_col_l) (0)))) (PreH9 : (0 <= u)) (PreH10 : (u < n)) (PreH11 : (1 <= n)) (PreH12 : (n <= 2147483646)) (PreH13 : (0 <= m)) (PreH14 : (m = (m_of (fadj_row_l)))) (PreH15 : (m <= 2147483646)) (PreH16 : (sum = m)) (PreH17 : (((@Zlength Z) (rc_m)) = (m_of (fadj_row_l)))) (PreH18 : (((@Zlength Z) (radj_col_l)) = m)) (PreH19 : (((@Zlength Z) (pos_m)) = n)) (PreH20 : ((csr_lo (0) (rr_m)) = 0)) (PreH21 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH22 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH23 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH24 : (AdjGraphValid g )) (PreH25 : ((adj_verts (g)) = n)) (PreH26 : (lo = (csr_lo (u) (fadj_row_l)))) (PreH27 : (hi = (csr_hi (u) (fadj_row_l)))) (PreH28 : (0 <= lo)) (PreH29 : (lo <= j)) (PreH30 : (j <= hi)) (PreH31 : (hi <= (m_of (fadj_row_l)))) (PreH32 : (transpose_scatter_inv n m j fadj_col_l rr_m pos_m )) (PreH33 : (transpose_scatter_rows n m fadj_col_l rr_m )) (PreH34 : (transpose_scatter_contents g n j fadj_row_l fadj_col_l rr_m rc_m )),
   (IntArray.full radj_col (m_of (fadj_row_l)) ((@replace_Znth Z) (p) (u) (rc_m)) )
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -395,7 +993,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= (p + 1 )) ”
 .
 
-Definition transpose_safety_wit_16 :=
+Definition transpose_safety_wit_19 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rc_m: (@list Z)) (rr_m: (@list Z)) (pos_m: (@list Z)) (j: Z) (hi: Z) (p: Z) (v: Z) (u: Z) (m: Z) (sum: Z) (lo: Z)  (PreH1 : (0 <= j)) (PreH2 : (j < hi)) (PreH3 : (0 <= p)) (PreH4 : (p < (m_of (fadj_row_l)))) (PreH5 : (p = ((@Znth Z) (v) (pos_m) (0)))) (PreH6 : (0 <= v)) (PreH7 : (v < n)) (PreH8 : (v = ((@Znth Z) (j) (fadj_col_l) (0)))) (PreH9 : (0 <= u)) (PreH10 : (u < n)) (PreH11 : (1 <= n)) (PreH12 : (n <= 2147483646)) (PreH13 : (0 <= m)) (PreH14 : (m = (m_of (fadj_row_l)))) (PreH15 : (m <= 2147483646)) (PreH16 : (sum = m)) (PreH17 : (((@Zlength Z) (rc_m)) = (m_of (fadj_row_l)))) (PreH18 : (((@Zlength Z) (radj_col_l)) = m)) (PreH19 : (((@Zlength Z) (pos_m)) = n)) (PreH20 : ((csr_lo (0) (rr_m)) = 0)) (PreH21 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH22 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH23 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH24 : (AdjGraphValid g )) (PreH25 : ((adj_verts (g)) = n)) (PreH26 : (lo = (csr_lo (u) (fadj_row_l)))) (PreH27 : (hi = (csr_hi (u) (fadj_row_l)))) (PreH28 : (0 <= lo)) (PreH29 : (lo <= j)) (PreH30 : (j <= hi)) (PreH31 : (hi <= (m_of (fadj_row_l)))) (PreH32 : (transpose_scatter_inv n m j fadj_col_l rr_m pos_m )) (PreH33 : (transpose_scatter_rows n m fadj_col_l rr_m )) (PreH34 : (transpose_scatter_contents g n j fadj_row_l fadj_col_l rr_m rc_m )),
   (IntArray.full radj_col (m_of (fadj_row_l)) ((@replace_Znth Z) (p) (u) (rc_m)) )
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -421,7 +1019,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition transpose_safety_wit_17 :=
+Definition transpose_safety_wit_20 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rc_m: (@list Z)) (rr_m: (@list Z)) (pos_m: (@list Z)) (j: Z) (hi: Z) (p: Z) (v: Z) (u: Z) (m: Z) (sum: Z) (lo: Z)  (PreH1 : (0 <= j)) (PreH2 : (j < hi)) (PreH3 : (0 <= p)) (PreH4 : (p < (m_of (fadj_row_l)))) (PreH5 : (p = ((@Znth Z) (v) (pos_m) (0)))) (PreH6 : (0 <= v)) (PreH7 : (v < n)) (PreH8 : (v = ((@Znth Z) (j) (fadj_col_l) (0)))) (PreH9 : (0 <= u)) (PreH10 : (u < n)) (PreH11 : (1 <= n)) (PreH12 : (n <= 2147483646)) (PreH13 : (0 <= m)) (PreH14 : (m = (m_of (fadj_row_l)))) (PreH15 : (m <= 2147483646)) (PreH16 : (sum = m)) (PreH17 : (((@Zlength Z) (rc_m)) = (m_of (fadj_row_l)))) (PreH18 : (((@Zlength Z) (radj_col_l)) = m)) (PreH19 : (((@Zlength Z) (pos_m)) = n)) (PreH20 : ((csr_lo (0) (rr_m)) = 0)) (PreH21 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH22 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH23 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH24 : (AdjGraphValid g )) (PreH25 : ((adj_verts (g)) = n)) (PreH26 : (lo = (csr_lo (u) (fadj_row_l)))) (PreH27 : (hi = (csr_hi (u) (fadj_row_l)))) (PreH28 : (0 <= lo)) (PreH29 : (lo <= j)) (PreH30 : (j <= hi)) (PreH31 : (hi <= (m_of (fadj_row_l)))) (PreH32 : (transpose_scatter_inv n m j fadj_col_l rr_m pos_m )) (PreH33 : (transpose_scatter_rows n m fadj_col_l rr_m )) (PreH34 : (transpose_scatter_contents g n j fadj_row_l fadj_col_l rr_m rc_m )),
   (IntArray.full pos n ((@replace_Znth Z) (v) ((p + 1 )) (pos_m)) )
   **  (IntArray.full radj_col (m_of (fadj_row_l)) ((@replace_Znth Z) (p) (u) (rc_m)) )
@@ -447,7 +1045,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition transpose_safety_wit_18 :=
+Definition transpose_safety_wit_21 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rc_m: (@list Z)) (rr_m: (@list Z)) (pos_m: (@list Z)) (j: Z) (hi: Z) (p: Z) (v: Z) (u: Z) (m: Z) (sum: Z) (lo: Z)  (PreH1 : (0 <= j)) (PreH2 : (j < hi)) (PreH3 : (0 <= p)) (PreH4 : (p < (m_of (fadj_row_l)))) (PreH5 : (p = ((@Znth Z) (v) (pos_m) (0)))) (PreH6 : (0 <= v)) (PreH7 : (v < n)) (PreH8 : (v = ((@Znth Z) (j) (fadj_col_l) (0)))) (PreH9 : (0 <= u)) (PreH10 : (u < n)) (PreH11 : (1 <= n)) (PreH12 : (n <= 2147483646)) (PreH13 : (0 <= m)) (PreH14 : (m = (m_of (fadj_row_l)))) (PreH15 : (m <= 2147483646)) (PreH16 : (sum = m)) (PreH17 : (((@Zlength Z) (rc_m)) = (m_of (fadj_row_l)))) (PreH18 : (((@Zlength Z) (radj_col_l)) = m)) (PreH19 : (((@Zlength Z) (pos_m)) = n)) (PreH20 : ((csr_lo (0) (rr_m)) = 0)) (PreH21 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH22 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH23 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH24 : (AdjGraphValid g )) (PreH25 : ((adj_verts (g)) = n)) (PreH26 : (lo = (csr_lo (u) (fadj_row_l)))) (PreH27 : (hi = (csr_hi (u) (fadj_row_l)))) (PreH28 : (0 <= lo)) (PreH29 : (lo <= j)) (PreH30 : (j <= hi)) (PreH31 : (hi <= (m_of (fadj_row_l)))) (PreH32 : (transpose_scatter_inv n m j fadj_col_l rr_m pos_m )) (PreH33 : (transpose_scatter_rows n m fadj_col_l rr_m )) (PreH34 : (transpose_scatter_contents g n j fadj_row_l fadj_col_l rr_m rc_m )),
   (IntArray.full pos n ((@replace_Znth Z) (v) ((p + 1 )) (pos_m)) )
   **  (IntArray.full radj_col (m_of (fadj_row_l)) ((@replace_Znth Z) (p) (u) (rc_m)) )
@@ -473,7 +1071,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition transpose_safety_wit_19 :=
+Definition transpose_safety_wit_22 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rc_m: (@list Z)) (rr_m: (@list Z)) (pos_m: (@list Z)) (u: Z) (m: Z) (sum: Z) (lo: Z) (hi: Z) (j: Z)  (PreH1 : (j >= hi)) (PreH2 : (0 <= u)) (PreH3 : (u < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= m)) (PreH7 : (m = (m_of (fadj_row_l)))) (PreH8 : (m <= 2147483646)) (PreH9 : (sum = m)) (PreH10 : (((@Zlength Z) (rc_m)) = (m_of (fadj_row_l)))) (PreH11 : (((@Zlength Z) (radj_col_l)) = m)) (PreH12 : (((@Zlength Z) (pos_m)) = n)) (PreH13 : ((csr_lo (0) (rr_m)) = 0)) (PreH14 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH15 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH16 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH17 : (AdjGraphValid g )) (PreH18 : ((adj_verts (g)) = n)) (PreH19 : (((@Zlength Z) (radj_col_l)) = m)) (PreH20 : (((@Zlength Z) (pos_m)) = n)) (PreH21 : (lo = (csr_lo (u) (fadj_row_l)))) (PreH22 : (hi = (csr_hi (u) (fadj_row_l)))) (PreH23 : (0 <= lo)) (PreH24 : (lo <= j)) (PreH25 : (j <= hi)) (PreH26 : (hi <= (m_of (fadj_row_l)))) (PreH27 : (transpose_scatter_inv n m j fadj_col_l rr_m pos_m )) (PreH28 : (transpose_scatter_rows n m fadj_col_l rr_m )) (PreH29 : (transpose_scatter_contents g n j fadj_row_l fadj_col_l rr_m rc_m )),
   ((( &( "u" ) )) # Int  |-> u)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -492,6 +1090,27 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l
 |--
   “ ((u + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (u + 1 )) ”
+.
+
+Definition transpose_safety_wit_23 :=
+forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (radj_col_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (rc_m: (@list Z)) (rr_m: (@list Z)) (pos_m: (@list Z)) (u: Z) (m: Z) (sum: Z) (lo: Z) (hi: Z) (j: Z)  (PreH1 : (j >= hi)) (PreH2 : (0 <= u)) (PreH3 : (u < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= m)) (PreH7 : (m = (m_of (fadj_row_l)))) (PreH8 : (m <= 2147483646)) (PreH9 : (sum = m)) (PreH10 : (((@Zlength Z) (rc_m)) = (m_of (fadj_row_l)))) (PreH11 : (((@Zlength Z) (radj_col_l)) = m)) (PreH12 : (((@Zlength Z) (pos_m)) = n)) (PreH13 : ((csr_lo (0) (rr_m)) = 0)) (PreH14 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH15 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH16 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH17 : (AdjGraphValid g )) (PreH18 : ((adj_verts (g)) = n)) (PreH19 : (((@Zlength Z) (radj_col_l)) = m)) (PreH20 : (((@Zlength Z) (pos_m)) = n)) (PreH21 : (lo = (csr_lo (u) (fadj_row_l)))) (PreH22 : (hi = (csr_hi (u) (fadj_row_l)))) (PreH23 : (0 <= lo)) (PreH24 : (lo <= j)) (PreH25 : (j <= hi)) (PreH26 : (hi <= (m_of (fadj_row_l)))) (PreH27 : (transpose_scatter_inv n m j fadj_col_l rr_m pos_m )) (PreH28 : (transpose_scatter_rows n m fadj_col_l rr_m )) (PreH29 : (transpose_scatter_contents g n j fadj_row_l fadj_col_l rr_m rc_m )),
+  ((( &( "u" ) )) # Int  |-> u)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "fadj_col" ) )) # Ptr  |-> fadj_col)
+  **  ((( &( "fadj_row" ) )) # Ptr  |-> fadj_row)
+  **  ((( &( "radj_col" ) )) # Ptr  |-> radj_col)
+  **  ((( &( "radj_row" ) )) # Ptr  |-> radj_row)
+  **  ((( &( "pos" ) )) # Ptr  |-> pos)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full radj_col (m_of (fadj_row_l)) rc_m )
+  **  (IntArray.full radj_row (n + 1 ) rr_m )
+  **  (IntArray.full pos n pos_m )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition transpose_entail_wit_1 :=
@@ -2118,6 +2737,35 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (sid_l: (@l
 .
 
 Definition kosaraju_safety_wit_8 :=
+forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (sid_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (radj_col_l0: (@list Z)) (radj_row_l0: (@list Z)) (pos_l0: (@list Z)) (fin_l0: (@list Z)) (vm: (@list Z)) (vm2: (@list Z)) (m: Z) (u: Z) (timer: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z) (fin: Z) (vis2: Z)  (PreH1 : (u < n)) (PreH2 : (m = (m_of (fadj_row_l)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 2147483646)) (PreH5 : (0 <= u)) (PreH6 : (u <= n)) (PreH7 : (timer = 0)) (PreH8 : (((@Zlength Z) (sid_l)) = n)) (PreH9 : (((@Zlength Z) (fin_l0)) = n)) (PreH10 : (((@Zlength Z) (vm)) = n)) (PreH11 : (((@Zlength Z) (vm2)) = n)) (PreH12 : forall (i : Z), (((0 <= i) /\ (i < u)) -> (((@Znth Z) (i) (vm) (0)) = 0))) (PreH13 : forall (i : Z), (((0 <= i) /\ (i < u)) -> (((@Znth Z) (i) (vm2) (0)) = 0))) (PreH14 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH15 : (AdjGraphValid g )) (PreH16 : ((adj_verts (g)) = n)) (PreH17 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH18 : ((csr_lo (0) (fadj_row_l)) = 0)),
+  (IntArray.full vis2 n ((@replace_Znth Z) (u) (0) (vm2)) )
+  **  (IntArray.full vis1 n ((@replace_Znth Z) (u) (0) (vm)) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "fadj_col" ) )) # Ptr  |-> fadj_col)
+  **  ((( &( "fadj_row" ) )) # Ptr  |-> fadj_row)
+  **  ((( &( "sid" ) )) # Ptr  |-> sid)
+  **  ((( &( "u" ) )) # Int  |-> u)
+  **  ((( &( "timer" ) )) # Int  |-> timer)
+  **  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full sid n sid_l )
+  **  ((( &( "radj_col" ) )) # Ptr  |-> radj_col)
+  **  (IntArray.full radj_col m radj_col_l0 )
+  **  ((( &( "radj_row" ) )) # Ptr  |-> radj_row)
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l0 )
+  **  ((( &( "pos" ) )) # Ptr  |-> pos)
+  **  (IntArray.full pos n pos_l0 )
+  **  ((( &( "vis1" ) )) # Ptr  |-> vis1)
+  **  ((( &( "fin" ) )) # Ptr  |-> fin)
+  **  (IntArray.full fin n fin_l0 )
+  **  ((( &( "vis2" ) )) # Ptr  |-> vis2)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition kosaraju_safety_wit_9 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (sid_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_l0: (@list Z)) (vis1_zero: (@list Z)) (vis2_zero: (@list Z)) (m: Z) (timer: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z) (fin: Z) (vis2: Z) (radj_col_l_: (@list Z)) (radj_row_l_: (@list Z)) (pos_l_: (@list Z))  (PreH1 : (transpose_spec g fadj_col_l fadj_row_l radj_col_l_ radj_row_l_ n )) (PreH2 : (m = (m_of (fadj_row_l)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 2147483646)) (PreH5 : (timer = 0)) (PreH6 : (((@Zlength Z) (sid_l)) = n)) (PreH7 : (((@Zlength Z) (vis1_zero)) = n)) (PreH8 : (((@Zlength Z) (vis2_zero)) = n)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((@Znth Z) (i) (vis1_zero) (0)) = 0))) (PreH10 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((@Znth Z) (i) (vis2_zero) (0)) = 0))) (PreH11 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH12 : (AdjGraphValid g )) (PreH13 : ((adj_verts (g)) = n)) (PreH14 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH15 : ((csr_lo (0) (fadj_row_l)) = 0)),
   ((( &( "u" ) )) # Int  |->_)
   **  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
@@ -2146,7 +2794,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (sid_l: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition kosaraju_safety_wit_9 :=
+Definition kosaraju_safety_wit_10 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (sid_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_l0: (@list Z)) (vis1_zero: (@list Z)) (vis2_zero: (@list Z)) (vis1_m: (@list Z)) (fin_m: (@list Z)) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (pos_l: (@list Z)) (m: Z) (u: Z) (timer: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z) (fin: Z) (vis2: Z)  (PreH1 : (u < n)) (PreH2 : (m = (m_of (fadj_row_l)))) (PreH3 : (m = (m_of (radj_row_l)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= u)) (PreH7 : (u <= n)) (PreH8 : (((@Zlength Z) (sid_l)) = n)) (PreH9 : (((@Zlength Z) (vis1_m)) = n)) (PreH10 : (((@Zlength Z) (vis2_zero)) = n)) (PreH11 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((@Znth Z) (i) (vis2_zero) (0)) = 0))) (PreH12 : (phase1_sequence_refinement g radj_col_l radj_row_l vis1_m fin_m vis1_zero fin_l0 timer n u )) (PreH13 : (dfs1_finish_prefix_marked fin_m vis1_m timer n )) (PreH14 : (transpose_spec g fadj_col_l fadj_row_l radj_col_l radj_row_l n )) (PreH15 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH16 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH17 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH18 : (AdjGraphValid g )) (PreH19 : ((adj_verts (g)) = n)),
   (IntArray.full vis1 n vis1_m )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2175,7 +2823,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (sid_l: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition kosaraju_safety_wit_10 :=
+Definition kosaraju_safety_wit_11 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (sid_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_l0: (@list Z)) (vis1_zero: (@list Z)) (vis2_zero: (@list Z)) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (pos_l: (@list Z)) (vis1_m_: (@list Z)) (fin_m_: (@list Z)) (timer_: Z) (u: Z) (m: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z) (fin: Z) (vis2: Z)  (PreH1 : ((@safeExec KSt unit) (pre_dfs1_sequence (g) (radj_col_l) (radj_row_l) (vis1_m_) (fin_m_) (timer_)) (dfs_finish_schedule (g) ((u + 1 )) (((n - u ) - 1 ))) ((@result_state KSt unit) ((pre_dfs1_sequence_initial (g) (radj_col_l) (radj_row_l) (vis1_zero) (fin_l0) (n))) ((dfs_finish_schedule (g) (0) (n)))) )) (PreH2 : ((adj_verts (g)) = n)) (PreH3 : (m = (m_of (fadj_row_l)))) (PreH4 : (m = (m_of (radj_row_l)))) (PreH5 : (((@Zlength Z) (sid_l)) = n)) (PreH6 : (((@Zlength Z) (vis2_zero)) = n)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((@Znth Z) (i) (vis2_zero) (0)) = 0))) (PreH8 : (1 <= n)) (PreH9 : (n <= 2147483646)) (PreH10 : (0 <= u)) (PreH11 : (u < n)) (PreH12 : (phase1_sequence_refinement g radj_col_l radj_row_l vis1_m_ fin_m_ vis1_zero fin_l0 timer_ n (u + 1 ) )) (PreH13 : (dfs1_finish_prefix_marked fin_m_ vis1_m_ timer_ n )) (PreH14 : (transpose_spec g fadj_col_l fadj_row_l radj_col_l radj_row_l n )) (PreH15 : (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_m_ fin_m_ timer_ )) (PreH16 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH17 : (AdjGraphValid g )) (PreH18 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH19 : ((csr_lo (0) (fadj_row_l)) = 0)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "u" ) )) # Int  |-> u)
@@ -2204,7 +2852,36 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (sid_l: (@l
   &&  “ ((INT_MIN) <= (u + 1 )) ”
 .
 
-Definition kosaraju_safety_wit_11 :=
+Definition kosaraju_safety_wit_12 :=
+forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (sid_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_l0: (@list Z)) (vis1_zero: (@list Z)) (vis2_zero: (@list Z)) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (pos_l: (@list Z)) (vis1_m_: (@list Z)) (fin_m_: (@list Z)) (timer_: Z) (u: Z) (m: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z) (fin: Z) (vis2: Z)  (PreH1 : ((@safeExec KSt unit) (pre_dfs1_sequence (g) (radj_col_l) (radj_row_l) (vis1_m_) (fin_m_) (timer_)) (dfs_finish_schedule (g) ((u + 1 )) (((n - u ) - 1 ))) ((@result_state KSt unit) ((pre_dfs1_sequence_initial (g) (radj_col_l) (radj_row_l) (vis1_zero) (fin_l0) (n))) ((dfs_finish_schedule (g) (0) (n)))) )) (PreH2 : ((adj_verts (g)) = n)) (PreH3 : (m = (m_of (fadj_row_l)))) (PreH4 : (m = (m_of (radj_row_l)))) (PreH5 : (((@Zlength Z) (sid_l)) = n)) (PreH6 : (((@Zlength Z) (vis2_zero)) = n)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((@Znth Z) (i) (vis2_zero) (0)) = 0))) (PreH8 : (1 <= n)) (PreH9 : (n <= 2147483646)) (PreH10 : (0 <= u)) (PreH11 : (u < n)) (PreH12 : (phase1_sequence_refinement g radj_col_l radj_row_l vis1_m_ fin_m_ vis1_zero fin_l0 timer_ n (u + 1 ) )) (PreH13 : (dfs1_finish_prefix_marked fin_m_ vis1_m_ timer_ n )) (PreH14 : (transpose_spec g fadj_col_l fadj_row_l radj_col_l radj_row_l n )) (PreH15 : (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_m_ fin_m_ timer_ )) (PreH16 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH17 : (AdjGraphValid g )) (PreH18 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH19 : ((csr_lo (0) (fadj_row_l)) = 0)),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "u" ) )) # Int  |-> u)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "fadj_col" ) )) # Ptr  |-> fadj_col)
+  **  ((( &( "fadj_row" ) )) # Ptr  |-> fadj_row)
+  **  ((( &( "sid" ) )) # Ptr  |-> sid)
+  **  ((( &( "timer" ) )) # Int  |-> timer_)
+  **  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full sid n sid_l )
+  **  ((( &( "radj_col" ) )) # Ptr  |-> radj_col)
+  **  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  ((( &( "radj_row" ) )) # Ptr  |-> radj_row)
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  ((( &( "pos" ) )) # Ptr  |-> pos)
+  **  (IntArray.full pos n pos_l )
+  **  ((( &( "vis1" ) )) # Ptr  |-> vis1)
+  **  (IntArray.full vis1 n vis1_m_ )
+  **  ((( &( "fin" ) )) # Ptr  |-> fin)
+  **  (IntArray.full fin n fin_m_ )
+  **  ((( &( "vis2" ) )) # Ptr  |-> vis2)
+  **  (IntArray.full vis2 n vis2_zero )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition kosaraju_safety_wit_13 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (sid_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_l0: (@list Z)) (vis1_zero: (@list Z)) (vis2_zero: (@list Z)) (vis1_m: (@list Z)) (fin_m: (@list Z)) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (pos_l: (@list Z)) (m: Z) (u: Z) (timer: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z) (fin: Z) (vis2: Z)  (PreH1 : ((Znth u vis1_m 0) <> 0)) (PreH2 : (u < n)) (PreH3 : (m = (m_of (fadj_row_l)))) (PreH4 : (m = (m_of (radj_row_l)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 2147483646)) (PreH7 : (0 <= u)) (PreH8 : (u <= n)) (PreH9 : (((@Zlength Z) (sid_l)) = n)) (PreH10 : (((@Zlength Z) (vis1_m)) = n)) (PreH11 : (((@Zlength Z) (vis2_zero)) = n)) (PreH12 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((@Znth Z) (i) (vis2_zero) (0)) = 0))) (PreH13 : (phase1_sequence_refinement g radj_col_l radj_row_l vis1_m fin_m vis1_zero fin_l0 timer n u )) (PreH14 : (dfs1_finish_prefix_marked fin_m vis1_m timer n )) (PreH15 : (transpose_spec g fadj_col_l fadj_row_l radj_col_l radj_row_l n )) (PreH16 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH17 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH18 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH19 : (AdjGraphValid g )) (PreH20 : ((adj_verts (g)) = n)),
   (IntArray.full vis1 n vis1_m )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2233,7 +2910,36 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (sid_l: (@l
   &&  “ ((INT_MIN) <= (u + 1 )) ”
 .
 
-Definition kosaraju_safety_wit_12 :=
+Definition kosaraju_safety_wit_14 :=
+forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (sid_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_l0: (@list Z)) (vis1_zero: (@list Z)) (vis2_zero: (@list Z)) (vis1_m: (@list Z)) (fin_m: (@list Z)) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (pos_l: (@list Z)) (m: Z) (u: Z) (timer: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z) (fin: Z) (vis2: Z)  (PreH1 : ((Znth u vis1_m 0) <> 0)) (PreH2 : (u < n)) (PreH3 : (m = (m_of (fadj_row_l)))) (PreH4 : (m = (m_of (radj_row_l)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 2147483646)) (PreH7 : (0 <= u)) (PreH8 : (u <= n)) (PreH9 : (((@Zlength Z) (sid_l)) = n)) (PreH10 : (((@Zlength Z) (vis1_m)) = n)) (PreH11 : (((@Zlength Z) (vis2_zero)) = n)) (PreH12 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((@Znth Z) (i) (vis2_zero) (0)) = 0))) (PreH13 : (phase1_sequence_refinement g radj_col_l radj_row_l vis1_m fin_m vis1_zero fin_l0 timer n u )) (PreH14 : (dfs1_finish_prefix_marked fin_m vis1_m timer n )) (PreH15 : (transpose_spec g fadj_col_l fadj_row_l radj_col_l radj_row_l n )) (PreH16 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH17 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH18 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH19 : (AdjGraphValid g )) (PreH20 : ((adj_verts (g)) = n)),
+  (IntArray.full vis1 n vis1_m )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "fadj_col" ) )) # Ptr  |-> fadj_col)
+  **  ((( &( "fadj_row" ) )) # Ptr  |-> fadj_row)
+  **  ((( &( "sid" ) )) # Ptr  |-> sid)
+  **  ((( &( "u" ) )) # Int  |-> u)
+  **  ((( &( "timer" ) )) # Int  |-> timer)
+  **  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full sid n sid_l )
+  **  ((( &( "radj_col" ) )) # Ptr  |-> radj_col)
+  **  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  ((( &( "radj_row" ) )) # Ptr  |-> radj_row)
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  ((( &( "pos" ) )) # Ptr  |-> pos)
+  **  (IntArray.full pos n pos_l )
+  **  ((( &( "vis1" ) )) # Ptr  |-> vis1)
+  **  ((( &( "fin" ) )) # Ptr  |-> fin)
+  **  (IntArray.full fin n fin_m )
+  **  ((( &( "vis2" ) )) # Ptr  |-> vis2)
+  **  (IntArray.full vis2 n vis2_zero )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition kosaraju_safety_wit_15 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (sid_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_l0: (@list Z)) (vis1_zero: (@list Z)) (vis2_zero: (@list Z)) (vis1_m: (@list Z)) (fin_m: (@list Z)) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (pos_l: (@list Z)) (m: Z) (u: Z) (timer: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z) (fin: Z) (vis2: Z)  (PreH1 : (u >= n)) (PreH2 : (m = (m_of (fadj_row_l)))) (PreH3 : (m = (m_of (radj_row_l)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= u)) (PreH7 : (u <= n)) (PreH8 : (((@Zlength Z) (sid_l)) = n)) (PreH9 : (((@Zlength Z) (vis1_m)) = n)) (PreH10 : (((@Zlength Z) (vis2_zero)) = n)) (PreH11 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((@Znth Z) (i) (vis2_zero) (0)) = 0))) (PreH12 : (phase1_sequence_refinement g radj_col_l radj_row_l vis1_m fin_m vis1_zero fin_l0 timer n u )) (PreH13 : (dfs1_finish_prefix_marked fin_m vis1_m timer n )) (PreH14 : (transpose_spec g fadj_col_l fadj_row_l radj_col_l radj_row_l n )) (PreH15 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH16 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH17 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH18 : (AdjGraphValid g )) (PreH19 : ((adj_verts (g)) = n)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2262,7 +2968,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (sid_l: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition kosaraju_safety_wit_13 :=
+Definition kosaraju_safety_wit_16 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_l0: (@list Z)) (vis1_zero: (@list Z)) (fin_m: (@list Z)) (order_l: (@list Z)) (vis1_m: (@list Z)) (vis2_m: (@list Z)) (sid_m: (@list Z)) (timer_m: Z) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (m: Z) (i: Z) (vis2: Z) (fin: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z)  (PreH1 : (i < n)) (PreH2 : (m = (m_of (fadj_row_l)))) (PreH3 : (m = (m_of (radj_row_l)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Z) (fin_m)) = n)) (PreH9 : (((@Zlength Z) (order_l)) = n)) (PreH10 : (((@Zlength Z) (vis1_m)) = n)) (PreH11 : (((@Zlength Z) (vis2_m)) = n)) (PreH12 : (((@Zlength Z) (sid_m)) = n)) (PreH13 : forall (u0 : Z), (((0 <= u0) /\ (u0 < n)) -> (((@Znth Z) (u0) (vis2_m) (0)) = 0))) (PreH14 : forall (u : Z), (((0 <= u) /\ (u < i)) -> (((@Znth Z) (u) (order_l) (0)) = ((@Znth Z) (((n - 1 ) - u )) (fin_m) (0))))) (PreH15 : (phase1_sequence_refinement g radj_col_l radj_row_l vis1_m fin_m vis1_zero fin_l0 timer_m n n )) (PreH16 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH17 : (AdjGraphValid g )) (PreH18 : ((adj_verts (g)) = n)) (PreH19 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH20 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH21 : (csr_wf2 g fadj_col_l fadj_row_l vis2_m sid_m )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -2291,7 +2997,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fad
   &&  “ ((INT_MIN) <= ((n - 1 ) - i )) ”
 .
 
-Definition kosaraju_safety_wit_14 :=
+Definition kosaraju_safety_wit_17 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_l0: (@list Z)) (vis1_zero: (@list Z)) (fin_m: (@list Z)) (order_l: (@list Z)) (vis1_m: (@list Z)) (vis2_m: (@list Z)) (sid_m: (@list Z)) (timer_m: Z) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (m: Z) (i: Z) (vis2: Z) (fin: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z)  (PreH1 : (i < n)) (PreH2 : (m = (m_of (fadj_row_l)))) (PreH3 : (m = (m_of (radj_row_l)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Z) (fin_m)) = n)) (PreH9 : (((@Zlength Z) (order_l)) = n)) (PreH10 : (((@Zlength Z) (vis1_m)) = n)) (PreH11 : (((@Zlength Z) (vis2_m)) = n)) (PreH12 : (((@Zlength Z) (sid_m)) = n)) (PreH13 : forall (u0 : Z), (((0 <= u0) /\ (u0 < n)) -> (((@Znth Z) (u0) (vis2_m) (0)) = 0))) (PreH14 : forall (u : Z), (((0 <= u) /\ (u < i)) -> (((@Znth Z) (u) (order_l) (0)) = ((@Znth Z) (((n - 1 ) - u )) (fin_m) (0))))) (PreH15 : (phase1_sequence_refinement g radj_col_l radj_row_l vis1_m fin_m vis1_zero fin_l0 timer_m n n )) (PreH16 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH17 : (AdjGraphValid g )) (PreH18 : ((adj_verts (g)) = n)) (PreH19 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH20 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH21 : (csr_wf2 g fadj_col_l fadj_row_l vis2_m sid_m )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -2320,7 +3026,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fad
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition kosaraju_safety_wit_15 :=
+Definition kosaraju_safety_wit_18 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_l0: (@list Z)) (vis1_zero: (@list Z)) (fin_m: (@list Z)) (order_l: (@list Z)) (vis1_m: (@list Z)) (vis2_m: (@list Z)) (sid_m: (@list Z)) (timer_m: Z) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (m: Z) (i: Z) (vis2: Z) (fin: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z)  (PreH1 : (i < n)) (PreH2 : (m = (m_of (fadj_row_l)))) (PreH3 : (m = (m_of (radj_row_l)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Z) (fin_m)) = n)) (PreH9 : (((@Zlength Z) (order_l)) = n)) (PreH10 : (((@Zlength Z) (vis1_m)) = n)) (PreH11 : (((@Zlength Z) (vis2_m)) = n)) (PreH12 : (((@Zlength Z) (sid_m)) = n)) (PreH13 : forall (u0 : Z), (((0 <= u0) /\ (u0 < n)) -> (((@Znth Z) (u0) (vis2_m) (0)) = 0))) (PreH14 : forall (u : Z), (((0 <= u) /\ (u < i)) -> (((@Znth Z) (u) (order_l) (0)) = ((@Znth Z) (((n - 1 ) - u )) (fin_m) (0))))) (PreH15 : (phase1_sequence_refinement g radj_col_l radj_row_l vis1_m fin_m vis1_zero fin_l0 timer_m n n )) (PreH16 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH17 : (AdjGraphValid g )) (PreH18 : ((adj_verts (g)) = n)) (PreH19 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH20 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH21 : (csr_wf2 g fadj_col_l fadj_row_l vis2_m sid_m )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -2349,7 +3055,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fad
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition kosaraju_safety_wit_16 :=
+Definition kosaraju_safety_wit_19 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_l0: (@list Z)) (vis1_zero: (@list Z)) (fin_m: (@list Z)) (order_l: (@list Z)) (vis1_m: (@list Z)) (vis2_m: (@list Z)) (sid_m: (@list Z)) (timer_m: Z) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (m: Z) (i: Z) (vis2: Z) (fin: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z)  (PreH1 : (i < n)) (PreH2 : (m = (m_of (fadj_row_l)))) (PreH3 : (m = (m_of (radj_row_l)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Z) (fin_m)) = n)) (PreH9 : (((@Zlength Z) (order_l)) = n)) (PreH10 : (((@Zlength Z) (vis1_m)) = n)) (PreH11 : (((@Zlength Z) (vis2_m)) = n)) (PreH12 : (((@Zlength Z) (sid_m)) = n)) (PreH13 : forall (u0 : Z), (((0 <= u0) /\ (u0 < n)) -> (((@Znth Z) (u0) (vis2_m) (0)) = 0))) (PreH14 : forall (u : Z), (((0 <= u) /\ (u < i)) -> (((@Znth Z) (u) (order_l) (0)) = ((@Znth Z) (((n - 1 ) - u )) (fin_m) (0))))) (PreH15 : (phase1_sequence_refinement g radj_col_l radj_row_l vis1_m fin_m vis1_zero fin_l0 timer_m n n )) (PreH16 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH17 : (AdjGraphValid g )) (PreH18 : ((adj_verts (g)) = n)) (PreH19 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH20 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH21 : (csr_wf2 g fadj_col_l fadj_row_l vis2_m sid_m )),
   (IntArray.full pos n ((@replace_Znth Z) (i) ((Znth ((n - 1 ) - i ) fin_m 0)) (order_l)) )
   **  (IntArray.full fin n fin_m )
@@ -2378,7 +3084,36 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fad
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition kosaraju_safety_wit_17 :=
+Definition kosaraju_safety_wit_20 :=
+forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_l0: (@list Z)) (vis1_zero: (@list Z)) (fin_m: (@list Z)) (order_l: (@list Z)) (vis1_m: (@list Z)) (vis2_m: (@list Z)) (sid_m: (@list Z)) (timer_m: Z) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (m: Z) (i: Z) (vis2: Z) (fin: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z)  (PreH1 : (i < n)) (PreH2 : (m = (m_of (fadj_row_l)))) (PreH3 : (m = (m_of (radj_row_l)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Z) (fin_m)) = n)) (PreH9 : (((@Zlength Z) (order_l)) = n)) (PreH10 : (((@Zlength Z) (vis1_m)) = n)) (PreH11 : (((@Zlength Z) (vis2_m)) = n)) (PreH12 : (((@Zlength Z) (sid_m)) = n)) (PreH13 : forall (u0 : Z), (((0 <= u0) /\ (u0 < n)) -> (((@Znth Z) (u0) (vis2_m) (0)) = 0))) (PreH14 : forall (u : Z), (((0 <= u) /\ (u < i)) -> (((@Znth Z) (u) (order_l) (0)) = ((@Znth Z) (((n - 1 ) - u )) (fin_m) (0))))) (PreH15 : (phase1_sequence_refinement g radj_col_l radj_row_l vis1_m fin_m vis1_zero fin_l0 timer_m n n )) (PreH16 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH17 : (AdjGraphValid g )) (PreH18 : ((adj_verts (g)) = n)) (PreH19 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH20 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH21 : (csr_wf2 g fadj_col_l fadj_row_l vis2_m sid_m )),
+  (IntArray.full pos n ((@replace_Znth Z) (i) ((Znth ((n - 1 ) - i ) fin_m 0)) (order_l)) )
+  **  (IntArray.full fin n fin_m )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "fadj_col" ) )) # Ptr  |-> fadj_col)
+  **  ((( &( "fadj_row" ) )) # Ptr  |-> fadj_row)
+  **  ((( &( "sid" ) )) # Ptr  |-> sid)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "timer" ) )) # Int  |-> timer_m)
+  **  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full sid n sid_m )
+  **  ((( &( "vis2" ) )) # Ptr  |-> vis2)
+  **  (IntArray.full vis2 n vis2_m )
+  **  ((( &( "fin" ) )) # Ptr  |-> fin)
+  **  ((( &( "radj_col" ) )) # Ptr  |-> radj_col)
+  **  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  ((( &( "radj_row" ) )) # Ptr  |-> radj_row)
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  ((( &( "pos" ) )) # Ptr  |-> pos)
+  **  ((( &( "vis1" ) )) # Ptr  |-> vis1)
+  **  (IntArray.full vis1 n vis1_m )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition kosaraju_safety_wit_21 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_l0: (@list Z)) (vis1_zero: (@list Z)) (fin_m: (@list Z)) (order_l: (@list Z)) (vis1_m: (@list Z)) (vis2_m: (@list Z)) (sid_m: (@list Z)) (timer_m: Z) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (m: Z) (i: Z) (vis2: Z) (fin: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z)  (PreH1 : (i >= n)) (PreH2 : (m = (m_of (fadj_row_l)))) (PreH3 : (m = (m_of (radj_row_l)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Z) (fin_m)) = n)) (PreH9 : (((@Zlength Z) (order_l)) = n)) (PreH10 : (((@Zlength Z) (vis1_m)) = n)) (PreH11 : (((@Zlength Z) (vis2_m)) = n)) (PreH12 : (((@Zlength Z) (sid_m)) = n)) (PreH13 : forall (u0 : Z), (((0 <= u0) /\ (u0 < n)) -> (((@Znth Z) (u0) (vis2_m) (0)) = 0))) (PreH14 : forall (u : Z), (((0 <= u) /\ (u < i)) -> (((@Znth Z) (u) (order_l) (0)) = ((@Znth Z) (((n - 1 ) - u )) (fin_m) (0))))) (PreH15 : (phase1_sequence_refinement g radj_col_l radj_row_l vis1_m fin_m vis1_zero fin_l0 timer_m n n )) (PreH16 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH17 : (AdjGraphValid g )) (PreH18 : ((adj_verts (g)) = n)) (PreH19 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH20 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH21 : (csr_wf2 g fadj_col_l fadj_row_l vis2_m sid_m )),
   ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2407,7 +3142,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fad
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition kosaraju_safety_wit_18 :=
+Definition kosaraju_safety_wit_22 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_m: (@list Z)) (order_l: (@list Z)) (vis1_m: (@list Z)) (vis2_m: (@list Z)) (sid_m: (@list Z)) (timer_m: Z) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (m: Z) (k: Z) (root: Z) (vis2: Z) (fin: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z)  (PreH1 : (m = (m_of (fadj_row_l)))) (PreH2 : (m = (m_of (radj_row_l)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 2147483646)) (PreH5 : (0 <= k)) (PreH6 : (k < n)) (PreH7 : (0 <= root)) (PreH8 : (root < n)) (PreH9 : (root = ((@Znth Z) (k) (order_l) (0)))) (PreH10 : (phase2_sequence_residual_refinement g fin_m order_l vis1_m vis2_m sid_m timer_m n k )) (PreH11 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH12 : (AdjGraphValid g )) (PreH13 : ((adj_verts (g)) = n)) (PreH14 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH15 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH16 : (csr_wf2 g fadj_col_l fadj_row_l vis2_m sid_m )),
   (IntArray.full vis2 n vis2_m )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2437,7 +3172,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fad
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition kosaraju_safety_wit_19 :=
+Definition kosaraju_safety_wit_23 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_m: (@list Z)) (order_l: (@list Z)) (vis1_m: (@list Z)) (vis2_m: (@list Z)) (sid_m: (@list Z)) (timer_m: Z) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (sid_m1: (@list Z)) (vis2_m_: (@list Z)) (sid_m_: (@list Z)) (root: Z) (m: Z) (k: Z) (vis2: Z) (fin: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z)  (PreH1 : (dfs2_high_level_post g fadj_col_l fadj_row_l vis2_m sid_m1 vis2_m_ sid_m_ root root n )) (PreH2 : (dfs2_phase2_post g n vis2_m sid_m1 vis2_m_ sid_m_ root )) (PreH3 : (csr_wf2 g fadj_col_l fadj_row_l vis2_m_ sid_m_ )) (PreH4 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH5 : (AdjGraphValid g )) (PreH6 : ((adj_verts (g)) = n)) (PreH7 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH8 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH9 : (m = (m_of (fadj_row_l)))) (PreH10 : (m = (m_of (radj_row_l)))) (PreH11 : (1 <= n)) (PreH12 : (n <= 2147483646)) (PreH13 : (0 <= k)) (PreH14 : (k < n)) (PreH15 : (0 <= root)) (PreH16 : (root < n)) (PreH17 : (root = ((@Znth Z) (k) (order_l) (0)))) (PreH18 : (((@Znth Z) (root) (vis2_m) (0)) = 0)) (PreH19 : (sid_m1 = ((@replace_Znth Z) (root) (root) (sid_m)))) (PreH20 : (phase2_sequence_residual_refinement g fin_m order_l vis1_m vis2_m_ sid_m_ timer_m n (k + 1 ) )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -2466,7 +3201,36 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fad
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
-Definition kosaraju_safety_wit_20 :=
+Definition kosaraju_safety_wit_24 :=
+forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_m: (@list Z)) (order_l: (@list Z)) (vis1_m: (@list Z)) (vis2_m: (@list Z)) (sid_m: (@list Z)) (timer_m: Z) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (sid_m1: (@list Z)) (vis2_m_: (@list Z)) (sid_m_: (@list Z)) (root: Z) (m: Z) (k: Z) (vis2: Z) (fin: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z)  (PreH1 : (dfs2_high_level_post g fadj_col_l fadj_row_l vis2_m sid_m1 vis2_m_ sid_m_ root root n )) (PreH2 : (dfs2_phase2_post g n vis2_m sid_m1 vis2_m_ sid_m_ root )) (PreH3 : (csr_wf2 g fadj_col_l fadj_row_l vis2_m_ sid_m_ )) (PreH4 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH5 : (AdjGraphValid g )) (PreH6 : ((adj_verts (g)) = n)) (PreH7 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH8 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH9 : (m = (m_of (fadj_row_l)))) (PreH10 : (m = (m_of (radj_row_l)))) (PreH11 : (1 <= n)) (PreH12 : (n <= 2147483646)) (PreH13 : (0 <= k)) (PreH14 : (k < n)) (PreH15 : (0 <= root)) (PreH16 : (root < n)) (PreH17 : (root = ((@Znth Z) (k) (order_l) (0)))) (PreH18 : (((@Znth Z) (root) (vis2_m) (0)) = 0)) (PreH19 : (sid_m1 = ((@replace_Znth Z) (root) (root) (sid_m)))) (PreH20 : (phase2_sequence_residual_refinement g fin_m order_l vis1_m vis2_m_ sid_m_ timer_m n (k + 1 ) )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "fadj_col" ) )) # Ptr  |-> fadj_col)
+  **  ((( &( "fadj_row" ) )) # Ptr  |-> fadj_row)
+  **  ((( &( "sid" ) )) # Ptr  |-> sid)
+  **  ((( &( "timer" ) )) # Int  |-> timer_m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  ((( &( "vis2" ) )) # Ptr  |-> vis2)
+  **  (IntArray.full vis2 n vis2_m_ )
+  **  (IntArray.full sid n sid_m_ )
+  **  ((( &( "fin" ) )) # Ptr  |-> fin)
+  **  (IntArray.full fin n fin_m )
+  **  ((( &( "radj_col" ) )) # Ptr  |-> radj_col)
+  **  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  ((( &( "radj_row" ) )) # Ptr  |-> radj_row)
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  ((( &( "pos" ) )) # Ptr  |-> pos)
+  **  (IntArray.full pos n order_l )
+  **  ((( &( "vis1" ) )) # Ptr  |-> vis1)
+  **  (IntArray.full vis1 n vis1_m )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition kosaraju_safety_wit_25 :=
 forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_m: (@list Z)) (order_l: (@list Z)) (vis1_m: (@list Z)) (vis2_m: (@list Z)) (sid_m: (@list Z)) (timer_m: Z) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (m: Z) (k: Z) (root: Z) (vis2: Z) (fin: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z)  (PreH1 : ((Znth root vis2_m 0) <> 0)) (PreH2 : (m = (m_of (fadj_row_l)))) (PreH3 : (m = (m_of (radj_row_l)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= k)) (PreH7 : (k < n)) (PreH8 : (0 <= root)) (PreH9 : (root < n)) (PreH10 : (root = ((@Znth Z) (k) (order_l) (0)))) (PreH11 : (phase2_sequence_residual_refinement g fin_m order_l vis1_m vis2_m sid_m timer_m n k )) (PreH12 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH13 : (AdjGraphValid g )) (PreH14 : ((adj_verts (g)) = n)) (PreH15 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH16 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH17 : (csr_wf2 g fadj_col_l fadj_row_l vis2_m sid_m )),
   (IntArray.full vis2 n vis2_m )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2493,6 +3257,35 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fad
 |--
   “ ((k + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (k + 1 )) ”
+.
+
+Definition kosaraju_safety_wit_26 :=
+forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fadj_col: Z) (fadj_row: Z) (sid: Z) (fin_m: (@list Z)) (order_l: (@list Z)) (vis1_m: (@list Z)) (vis2_m: (@list Z)) (sid_m: (@list Z)) (timer_m: Z) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (m: Z) (k: Z) (root: Z) (vis2: Z) (fin: Z) (radj_col: Z) (radj_row: Z) (pos: Z) (vis1: Z)  (PreH1 : ((Znth root vis2_m 0) <> 0)) (PreH2 : (m = (m_of (fadj_row_l)))) (PreH3 : (m = (m_of (radj_row_l)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2147483646)) (PreH6 : (0 <= k)) (PreH7 : (k < n)) (PreH8 : (0 <= root)) (PreH9 : (root < n)) (PreH10 : (root = ((@Znth Z) (k) (order_l) (0)))) (PreH11 : (phase2_sequence_residual_refinement g fin_m order_l vis1_m vis2_m sid_m timer_m n k )) (PreH12 : (csr2_faithful g fadj_col_l fadj_row_l )) (PreH13 : (AdjGraphValid g )) (PreH14 : ((adj_verts (g)) = n)) (PreH15 : (csr_wf2_core g fadj_col_l fadj_row_l )) (PreH16 : ((csr_lo (0) (fadj_row_l)) = 0)) (PreH17 : (csr_wf2 g fadj_col_l fadj_row_l vis2_m sid_m )),
+  (IntArray.full vis2 n vis2_m )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "fadj_col" ) )) # Ptr  |-> fadj_col)
+  **  ((( &( "fadj_row" ) )) # Ptr  |-> fadj_row)
+  **  ((( &( "sid" ) )) # Ptr  |-> sid)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "timer" ) )) # Int  |-> timer_m)
+  **  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
+  **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
+  **  (IntArray.full sid n sid_m )
+  **  ((( &( "vis2" ) )) # Ptr  |-> vis2)
+  **  ((( &( "fin" ) )) # Ptr  |-> fin)
+  **  (IntArray.full fin n fin_m )
+  **  ((( &( "radj_col" ) )) # Ptr  |-> radj_col)
+  **  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  ((( &( "radj_row" ) )) # Ptr  |-> radj_row)
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  ((( &( "pos" ) )) # Ptr  |-> pos)
+  **  (IntArray.full pos n order_l )
+  **  ((( &( "vis1" ) )) # Ptr  |-> vis1)
+  **  (IntArray.full vis1 n vis1_m )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition kosaraju_entail_wit_1 :=
@@ -4774,7 +5567,7 @@ forall (g: AdjGraph) (fadj_col_l: (@list Z)) (fadj_row_l: (@list Z)) (n: Z) (fad
 (* Shallow FunAssertion specs for transpose. *)
 Definition transpose_sig : FuncSig := ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype.
 
-Definition transpose_low_level_spec : Spec transpose_sig :=
+Definition transpose_low_level_spec : naive_C_Rules.Spec transpose_sig :=
   fun F =>
 ALL (g: AdjGraph),
 ALL (fadj_col_l: (@list Z)),
@@ -4783,7 +5576,7 @@ ALL (radj_col_l: (@list Z)),
 ALL (radj_row_l: (@list Z)),
 ALL (pos_l: (@list Z)),
 HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(n, (m, (fadj_col, (fadj_row, (radj_col, (radj_row, pos)))))) =>
+  (fun '((_ as n), ((_ as m), ((_ as fadj_col), ((_ as fadj_row), ((_ as radj_col), ((_ as radj_row), (_ as pos))))))) =>
   (“ (1 <= n) ”
   &&  “ (n <= 2147483646) ”
   &&  “ (0 <= m) ”
@@ -4802,7 +5595,7 @@ HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full radj_col (m_of (fadj_row_l)) radj_col_l )
   **  (IntArray.full radj_row (n + 1 ) radj_row_l )
   **  (IntArray.full pos n pos_l )))
-  (fun '(n, (m, (fadj_col, (fadj_row, (radj_col, (radj_row, pos)))))) (_ : unit) =>
+  (fun '((_ as n), ((_ as m), ((_ as fadj_col), ((_ as fadj_row), ((_ as radj_col), ((_ as radj_row), (_ as pos))))))) (_ : unit) =>
   (EX (radj_col_l_: (@list Z))  (radj_row_l_: (@list Z))  (pos_l_: (@list Z)) ,
   “ (transpose_spec g fadj_col_l fadj_row_l radj_col_l_ radj_row_l_ n ) ”
   &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
@@ -4812,7 +5605,7 @@ HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full pos n pos_l_ )))
   F.
 
-Definition transpose_high_level_spec : Spec transpose_sig :=
+Definition transpose_high_level_spec : naive_C_Rules.Spec transpose_sig :=
   fun F =>
 ALL (g: AdjGraph),
 ALL (fadj_col_l: (@list Z)),
@@ -4821,7 +5614,7 @@ ALL (radj_col_l: (@list Z)),
 ALL (radj_row_l: (@list Z)),
 ALL (pos_l: (@list Z)),
 HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(n, (m, (fadj_col, (fadj_row, (radj_col, (radj_row, pos)))))) =>
+  (fun '((_ as n), ((_ as m), ((_ as fadj_col), ((_ as fadj_row), ((_ as radj_col), ((_ as radj_row), (_ as pos))))))) =>
   (“ (1 <= n) ”
   &&  “ (n <= 2147483646) ”
   &&  “ (0 <= m) ”
@@ -4840,7 +5633,7 @@ HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full radj_col (m_of (fadj_row_l)) radj_col_l )
   **  (IntArray.full radj_row (n + 1 ) radj_row_l )
   **  (IntArray.full pos n pos_l )))
-  (fun '(n, (m, (fadj_col, (fadj_row, (radj_col, (radj_row, pos)))))) (_ : unit) =>
+  (fun '((_ as n), ((_ as m), ((_ as fadj_col), ((_ as fadj_row), ((_ as radj_col), ((_ as radj_row), (_ as pos))))))) (_ : unit) =>
   (EX (radj_col_l_: (@list Z))  (radj_row_l_: (@list Z))  (pos_l_: (@list Z)) ,
   “ (transpose_spec g fadj_col_l fadj_row_l radj_col_l_ radj_row_l_ n ) ”
   &&  (IntArray.full fadj_col (m_of (fadj_row_l)) fadj_col_l )
@@ -4911,7 +5704,7 @@ EX (g_2: AdjGraph) (fadj_col_l_2: (@list Z)) (fadj_row_l_2: (@list Z)) (radj_col
 (* Shallow FunAssertion specs for dfs2. *)
 Definition dfs2_sig : FuncSig := ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype.
 
-Definition dfs2_bind_spec : Spec dfs2_sig :=
+Definition dfs2_bind_spec : naive_C_Rules.Spec dfs2_sig :=
   fun F =>
 ALL B : Type,
 ALL (g: AdjGraph),
@@ -4924,7 +5717,7 @@ ALL (root0: Z),
 ALL (X: (B -> (KSt -> Prop))),
 ALL (f: (unit -> (@ MonadErr.M  KSt B))),
 HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(root, (u, (n, (fadj_col, (fadj_row, (vis2, sid)))))) =>
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) =>
   (“ (csr_wf2 g fadj_col_l fadj_row_l vis2_l sid_l ) ”
   &&  “ (csr2_faithful g fadj_col_l fadj_row_l ) ”
   &&  “ ((adj_verts (g)) = n) ”
@@ -4941,7 +5734,7 @@ HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
   **  (IntArray.full vis2 n vis2_l )
   **  (IntArray.full sid n sid_l )))
-  (fun '(root, (u, (n, (fadj_col, (fadj_row, (vis2, sid)))))) (_ : unit) =>
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) (_ : unit) =>
   (EX (vis2_l_: (@list Z))  (sid_l_: (@list Z)) ,
   “ (csr_wf2 g fadj_col_l fadj_row_l vis2_l_ sid_l_ ) ”
   &&  “ ((adj_verts (g)) = n) ”
@@ -4956,7 +5749,7 @@ HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full sid n sid_l_ )))
   F.
 
-Definition dfs2_phase2_spec : Spec dfs2_sig :=
+Definition dfs2_phase2_spec : naive_C_Rules.Spec dfs2_sig :=
   fun F =>
 ALL (g: AdjGraph),
 ALL (fadj_col_l: (@list Z)),
@@ -4970,7 +5763,7 @@ ALL (order_l: (@list Z)),
 ALL (timer_v: Z),
 ALL (k: Z),
 HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(root, (u, (n, (fadj_col, (fadj_row, (vis2, sid)))))) =>
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) =>
   (“ (csr_wf2 g fadj_col_l fadj_row_l vis2_l sid_l ) ”
   &&  “ (csr2_faithful g fadj_col_l fadj_row_l ) ”
   &&  “ (AdjGraphValid g ) ”
@@ -4994,7 +5787,7 @@ HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
   **  (IntArray.full vis2 n vis2_l )
   **  (IntArray.full sid n sid_l )))
-  (fun '(root, (u, (n, (fadj_col, (fadj_row, (vis2, sid)))))) (_ : unit) =>
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) (_ : unit) =>
   (EX (vis2_l_: (@list Z))  (sid_l_: (@list Z)) ,
   “ (dfs2_high_level_post g fadj_col_l fadj_row_l vis2_l sid_l vis2_l_ sid_l_ root root n ) ”
   &&  “ (dfs2_phase2_post g n vis2_l sid_l vis2_l_ sid_l_ root ) ”
@@ -5011,7 +5804,7 @@ HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full sid n sid_l_ )))
   F.
 
-Definition dfs2_high_level_spec : Spec dfs2_sig :=
+Definition dfs2_high_level_spec : naive_C_Rules.Spec dfs2_sig :=
   fun F =>
 ALL (g: AdjGraph),
 ALL (fadj_col_l: (@list Z)),
@@ -5019,7 +5812,7 @@ ALL (fadj_row_l: (@list Z)),
 ALL (vis2_l: (@list Z)),
 ALL (sid_l: (@list Z)),
 HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(root, (u, (n, (fadj_col, (fadj_row, (vis2, sid)))))) =>
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) =>
 (orp
   (“ (csr_wf2 g fadj_col_l fadj_row_l vis2_l sid_l ) ”
   &&  “ (csr2_faithful g fadj_col_l fadj_row_l ) ”
@@ -5049,7 +5842,7 @@ HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
   **  (IntArray.full vis2 n vis2_l )
   **  (IntArray.full sid n sid_l ))))
-  (fun '(root, (u, (n, (fadj_col, (fadj_row, (vis2, sid)))))) (_ : unit) =>
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) (_ : unit) =>
   (EX (vis2_l_: (@list Z))  (sid_l_: (@list Z)) ,
   “ (dfs2_high_level_post g fadj_col_l fadj_row_l vis2_l sid_l vis2_l_ sid_l_ root u n ) ”
   &&  “ ((adj_verts (g)) = n) ”
@@ -5059,7 +5852,7 @@ HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full sid n sid_l_ )))
   F.
 
-Definition dfs2_low_level_spec : Spec dfs2_sig :=
+Definition dfs2_low_level_spec : naive_C_Rules.Spec dfs2_sig :=
   fun F =>
 ALL (g: AdjGraph),
 ALL (fadj_col_l: (@list Z)),
@@ -5076,7 +5869,7 @@ ALL (fadj_row0: Z),
 ALL (vis20: Z),
 ALL (sid0: Z),
 HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(root, (u, (n, (fadj_col, (fadj_row, (vis2, sid)))))) =>
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) =>
 (orp
   (“ (csr_wf2 g fadj_col_l fadj_row_l vis2_l sid_l ) ”
   &&  “ (csr2_faithful g fadj_col_l fadj_row_l ) ”
@@ -5122,7 +5915,7 @@ HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full fadj_row (n + 1 ) fadj_row_l )
   **  (IntArray.full vis2 n vis2_l )
   **  (IntArray.full sid n sid_l ))))
-  (fun '(root, (u, (n, (fadj_col, (fadj_row, (vis2, sid)))))) (_ : unit) =>
+  (fun '((_ as root), ((_ as u), ((_ as n), ((_ as fadj_col), ((_ as fadj_row), ((_ as vis2), (_ as sid))))))) (_ : unit) =>
   (EX (vis2_l_: (@list Z))  (sid_l_: (@list Z)) ,
   “ (csr_wf2 g fadj_col_l fadj_row_l vis2_l_ sid_l_ ) ”
   &&  “ ((adj_verts (g)) = n0) ”
@@ -5436,7 +6229,7 @@ EX (g_2: AdjGraph) (fadj_col_l_2: (@list Z)) (fadj_row_l_2: (@list Z)) (vis2_l_2
 (* Shallow FunAssertion specs for dfs1. *)
 Definition dfs1_sig : FuncSig := ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype.
 
-Definition dfs1_bind_spec : Spec dfs1_sig :=
+Definition dfs1_bind_spec : naive_C_Rules.Spec dfs1_sig :=
   fun F =>
 ALL B : Type,
 ALL (g: AdjGraph),
@@ -5448,7 +6241,7 @@ ALL (timer_v: Z),
 ALL (X: (B -> (KSt -> Prop))),
 ALL (f: (unit -> (@ MonadErr.M  KSt B))),
 HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(u, (n, (radj_col, (radj_row, (vis1, (fin, timer_p)))))) =>
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) =>
   (“ (csr_wf1 g radj_col_l radj_row_l vis1_l fin_l ) ”
   &&  “ (csr1_faithful g radj_col_l radj_row_l ) ”
   &&  “ ((adj_verts (g)) = n) ”
@@ -5467,7 +6260,7 @@ HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full vis1 n vis1_l )
   **  (IntArray.full fin n fin_l )
   **  ((timer_p) # Int  |-> timer_v)))
-  (fun '(u, (n, (radj_col, (radj_row, (vis1, (fin, timer_p)))))) (_ : unit) =>
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) (_ : unit) =>
   (EX (vis1_l_: (@list Z))  (fin_l_: (@list Z))  (timer_v_: Z) ,
   “ (csr_wf1 g radj_col_l radj_row_l vis1_l_ fin_l_ ) ”
   &&  “ ((adj_verts (g)) = n) ”
@@ -5487,7 +6280,7 @@ HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  ((timer_p) # Int  |-> timer_v_)))
   F.
 
-Definition dfs1_high_level_spec : Spec dfs1_sig :=
+Definition dfs1_high_level_spec : naive_C_Rules.Spec dfs1_sig :=
   fun F =>
 ALL (g: AdjGraph),
 ALL (radj_col_l: (@list Z)),
@@ -5497,7 +6290,7 @@ ALL (fin_l: (@list Z)),
 ALL (timer_v: Z),
 ALL (X: (unit -> (KSt -> Prop))),
 HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(u, (n, (radj_col, (radj_row, (vis1, (fin, timer_p)))))) =>
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) =>
   (“ (csr_wf1 g radj_col_l radj_row_l vis1_l fin_l ) ”
   &&  “ (csr1_faithful g radj_col_l radj_row_l ) ”
   &&  “ ((adj_verts (g)) = n) ”
@@ -5516,7 +6309,7 @@ HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full vis1 n vis1_l )
   **  (IntArray.full fin n fin_l )
   **  ((timer_p) # Int  |-> timer_v)))
-  (fun '(u, (n, (radj_col, (radj_row, (vis1, (fin, timer_p)))))) (_ : unit) =>
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) (_ : unit) =>
   (EX (vis1_l_: (@list Z))  (fin_l_: (@list Z))  (timer_v_: Z) ,
   “ (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_l_ fin_l_ timer_v_ ) ”
   &&  “ (dfs1_sequence_extension g vis1_l fin_l timer_v vis1_l_ fin_l_ timer_v_ u ) ”
@@ -5530,7 +6323,7 @@ HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  ((timer_p) # Int  |-> timer_v_)))
   F.
 
-Definition dfs1_low_level_spec : Spec dfs1_sig :=
+Definition dfs1_low_level_spec : naive_C_Rules.Spec dfs1_sig :=
   fun F =>
 ALL (g: AdjGraph),
 ALL (radj_col_l: (@list Z)),
@@ -5540,7 +6333,7 @@ ALL (fin_l: (@list Z)),
 ALL (timer_v: Z),
 ALL (X: (unit -> (KSt -> Prop))),
 HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(u, (n, (radj_col, (radj_row, (vis1, (fin, timer_p)))))) =>
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) =>
   (“ (csr_wf1 g radj_col_l radj_row_l vis1_l fin_l ) ”
   &&  “ (csr1_faithful g radj_col_l radj_row_l ) ”
   &&  “ ((adj_verts (g)) = n) ”
@@ -5559,7 +6352,7 @@ HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full vis1 n vis1_l )
   **  (IntArray.full fin n fin_l )
   **  ((timer_p) # Int  |-> timer_v)))
-  (fun '(u, (n, (radj_col, (radj_row, (vis1, (fin, timer_p)))))) (_ : unit) =>
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) (_ : unit) =>
   (EX (vis1_l_: (@list Z))  (fin_l_: (@list Z))  (timer_v_: Z) ,
   “ (csr_wf1 g radj_col_l radj_row_l vis1_l_ fin_l_ ) ”
   &&  “ ((adj_verts (g)) = n) ”
@@ -5752,6 +6545,10 @@ Axiom proof_of_transpose_safety_wit_16 : transpose_safety_wit_16.
 Axiom proof_of_transpose_safety_wit_17 : transpose_safety_wit_17.
 Axiom proof_of_transpose_safety_wit_18 : transpose_safety_wit_18.
 Axiom proof_of_transpose_safety_wit_19 : transpose_safety_wit_19.
+Axiom proof_of_transpose_safety_wit_20 : transpose_safety_wit_20.
+Axiom proof_of_transpose_safety_wit_21 : transpose_safety_wit_21.
+Axiom proof_of_transpose_safety_wit_22 : transpose_safety_wit_22.
+Axiom proof_of_transpose_safety_wit_23 : transpose_safety_wit_23.
 Axiom proof_of_transpose_entail_wit_1 : transpose_entail_wit_1.
 Axiom proof_of_transpose_entail_wit_2 : transpose_entail_wit_2.
 Axiom proof_of_transpose_entail_wit_3 : transpose_entail_wit_3.
@@ -5800,6 +6597,12 @@ Axiom proof_of_kosaraju_safety_wit_17 : kosaraju_safety_wit_17.
 Axiom proof_of_kosaraju_safety_wit_18 : kosaraju_safety_wit_18.
 Axiom proof_of_kosaraju_safety_wit_19 : kosaraju_safety_wit_19.
 Axiom proof_of_kosaraju_safety_wit_20 : kosaraju_safety_wit_20.
+Axiom proof_of_kosaraju_safety_wit_21 : kosaraju_safety_wit_21.
+Axiom proof_of_kosaraju_safety_wit_22 : kosaraju_safety_wit_22.
+Axiom proof_of_kosaraju_safety_wit_23 : kosaraju_safety_wit_23.
+Axiom proof_of_kosaraju_safety_wit_24 : kosaraju_safety_wit_24.
+Axiom proof_of_kosaraju_safety_wit_25 : kosaraju_safety_wit_25.
+Axiom proof_of_kosaraju_safety_wit_26 : kosaraju_safety_wit_26.
 Axiom proof_of_kosaraju_entail_wit_1 : kosaraju_entail_wit_1.
 Axiom proof_of_kosaraju_entail_wit_2 : kosaraju_entail_wit_2.
 Axiom proof_of_kosaraju_entail_wit_3 : kosaraju_entail_wit_3.

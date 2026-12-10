@@ -82,6 +82,12 @@ theorem proof_of_build_safety_wit_8 : SimpleC.EE.LLM_bench.Data_structures.prior
 theorem proof_of_build_safety_wit_9 : SimpleC.EE.LLM_bench.Data_structures.priority_queue_index.priority_queue_index_goal.build_safety_wit_9 := by
   sorry
 
+theorem proof_of_build_safety_wit_10 : SimpleC.EE.LLM_bench.Data_structures.priority_queue_index.priority_queue_index_goal.build_safety_wit_10 := by
+  sorry
+
+theorem proof_of_build_safety_wit_11 : SimpleC.EE.LLM_bench.Data_structures.priority_queue_index.priority_queue_index_goal.build_safety_wit_11 := by
+  sorry
+
 theorem proof_of_build_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Data_structures.priority_queue_index.priority_queue_index_goal.build_partial_solve_wit_1 := by
   sorry
 

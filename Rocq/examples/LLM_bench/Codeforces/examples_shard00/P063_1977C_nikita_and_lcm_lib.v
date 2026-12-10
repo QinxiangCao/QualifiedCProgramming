@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -39,7 +38,7 @@ Definition CompareResult (a b out : Z) : Prop :=
   (a < b /\ out = -1) \/
   (a = b /\ out = 0).
 
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Permutation.
 
 Definition CopyMaxState
     (input copied : list Z) (processed mx : Z) : Prop :=
@@ -107,9 +106,7 @@ Definition DivisorBestState
     (EnumeratedScore values mx q z)
     (fun score => score) ans.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.ZArith.Zquot.
+From Stdlib Require Import Lia Psatz Zquot.
 Lemma gcd_mod_step_nonnegative__gcd_arithmetic :
   forall a b, 0 < b -> Z.gcd b (Z.rem a b) = Z.gcd a b.
 Proof.

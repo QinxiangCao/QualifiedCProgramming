@@ -3,6 +3,34 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P016_450A_jzzhu_and_children_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (wants_data: (@list Z)),
+HoareFun ([ * i32; i32; i32], i32)%ctype
+  (fun '((_ as wants), ((_ as n), (_ as m))) =>
+  (“ (1 <= ((@Zlength Z) (wants_data))) ”
+  &&  “ (((@Zlength Z) (wants_data)) <= 100) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth i wants_data 0)) /\ ((Znth i wants_data 0) <= 100))) ”
+  &&  “ (n = ((@Zlength Z) (wants_data))) ”
+  &&  (IntArray.full wants n wants_data )))
+  (fun '((_ as wants), ((_ as n), (_ as m))) retval =>
+  (“ (Spec m wants_data retval ) ”
+  &&  (IntArray.full wants n wants_data )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -149,6 +177,20 @@ forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best
 .
 
 Definition solver_safety_wit_11 :=
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) >= best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (wants_data)))) (PreH4 : (((@Zlength Z) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n = ((@Zlength Z) (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer )),
+  (IntArray.full wants n wants_data )
+  **  ((( &( "wants" ) )) # Ptr  |-> wants)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> (i + 1 ))
+  **  ((( &( "best" ) )) # Int  |-> ((((Znth i wants_data 0) + m ) - 1 ) ÷ m ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_12 :=
 forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) < best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (wants_data)))) (PreH4 : (((@Zlength Z) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n = ((@Zlength Z) (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer )),
   (IntArray.full wants n wants_data )
   **  ((( &( "wants" ) )) # Ptr  |-> wants)
@@ -160,6 +202,20 @@ forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_13 :=
+forall (wants_data: (@list Z)) (wants: Z) (n: Z) (m: Z) (i: Z) (answer: Z) (best: Z)  (PreH1 : (((((Znth i wants_data 0) + m ) - 1 ) ÷ m ) < best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Z) (wants_data)))) (PreH4 : (((@Zlength Z) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (wants_data)))) -> ((1 <= (Znth j wants_data 0)) /\ ((Znth j wants_data 0) <= 100)))) (PreH8 : (n = ((@Zlength Z) (wants_data)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer )),
+  (IntArray.full wants n wants_data )
+  **  ((( &( "wants" ) )) # Ptr  |-> wants)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  ((( &( "best" ) )) # Int  |-> best)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -302,6 +358,8 @@ Axiom proof_of_solver_safety_wit_8 : solver_safety_wit_8.
 Axiom proof_of_solver_safety_wit_9 : solver_safety_wit_9.
 Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
 Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
+Axiom proof_of_solver_safety_wit_12 : solver_safety_wit_12.
+Axiom proof_of_solver_safety_wit_13 : solver_safety_wit_13.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

@@ -6,8 +6,6 @@
 // #include <stdlib.h>
 #include "string.h"
 
-typedef unsigned long size_t;
-
 /* QCP_INSERT_BEGIN:P064_1992F_valuable_cards.support */
 /*@ Extern Coq
       (Pre : Z -> list Z -> Prop)

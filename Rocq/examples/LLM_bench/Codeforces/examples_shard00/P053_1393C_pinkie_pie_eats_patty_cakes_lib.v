@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -69,7 +67,7 @@ Proof.
   split; [exact Hmaximum | reflexivity].
 Qed.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma length_replace_nth__counting_invariant :
   forall {A : Type} (n : nat) (l : list A) (v : A),
     length (replace_nth n l v) = length l.

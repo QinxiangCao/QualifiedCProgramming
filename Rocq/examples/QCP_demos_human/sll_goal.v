@@ -5,6 +5,140 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_human Require Import sll_strategy_goal.
 From SimpleC.EE.QCP_demos_human Require Import sll_strategy_proof.
 
+Module Specs.
+Module append_2p.
+Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l1: (@list Z)),
+ALL (l2: (@list Z)),
+HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
+  (fun '((_ as x), (_ as y)) =>
+  ((sll x l1 )
+  **  (sll y l2 )))
+  (fun '((_ as x), (_ as y)) retval =>
+  ((sll retval ((@app Z) (l1) (l2)) )))
+  F.
+End append_2p.
+Module append_long.
+Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l1: (@list Z)),
+ALL (l2: (@list Z)),
+HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
+  (fun '((_ as x), (_ as y)) =>
+  ((sll x l1 )
+  **  (sll y l2 )))
+  (fun '((_ as x), (_ as y)) retval =>
+  ((sll retval ((@app Z) (l1) (l2)) )))
+  F.
+End append_long.
+Module append.
+Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l1: (@list Z)),
+ALL (l2: (@list Z)),
+HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
+  (fun '((_ as x), (_ as y)) =>
+  ((sll x l1 )
+  **  (sll y l2 )))
+  (fun '((_ as x), (_ as y)) retval =>
+  ((sll retval ((@app Z) (l1) (l2)) )))
+  F.
+End append.
+Module reverse_alter_style3.
+Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun p =>
+  ((sll p l )))
+  (fun p retval =>
+  ((sll retval ((@rev Z) (l)) )))
+  F.
+End reverse_alter_style3.
+Module reverse_alter_style2.
+Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun p =>
+  ((sll p l )))
+  (fun p retval =>
+  ((sll retval ((@rev Z) (l)) )))
+  F.
+End reverse_alter_style2.
+Module reverse_alter_style1.
+Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun p =>
+  ((sll p l )))
+  (fun p retval =>
+  ((sll retval ((@rev Z) (l)) )))
+  F.
+End reverse_alter_style1.
+Module reverse.
+Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun p =>
+  ((sll p l )))
+  (fun p retval =>
+  ((sll retval ((@rev Z) (l)) )))
+  F.
+End reverse.
+Module length.
+Definition default : naive_C_Rules.Spec ([ * struct "list"], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "list"], i32)%ctype
+  (fun p =>
+  (“ (((@Zlength Z) (l)) <= INT_MAX) ”
+  &&  (sll p l )))
+  (fun p retval =>
+  (“ (retval = ((@Zlength Z) (l))) ”
+  &&  (sll p l )))
+  F.
+End length.
+End Specs.
+
+Module FnPtrSpec.
+Module append_2p.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "append_2p" ) ) Specs.append_2p.default.
+End append_2p.
+Module append_long.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "append_long" ) ) Specs.append_long.default.
+End append_long.
+Module append.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "append" ) ) Specs.append.default.
+End append.
+Module reverse_alter_style3.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "reverse_alter_style3" ) ) Specs.reverse_alter_style3.default.
+End reverse_alter_style3.
+Module reverse_alter_style2.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "reverse_alter_style2" ) ) Specs.reverse_alter_style2.default.
+End reverse_alter_style2.
+Module reverse_alter_style1.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "reverse_alter_style1" ) ) Specs.reverse_alter_style1.default.
+End reverse_alter_style1.
+Module reverse.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "reverse" ) ) Specs.reverse.default.
+End reverse.
+Module length.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "length" ) ) Specs.length.default.
+End length.
+End FnPtrSpec.
+
 (*----- Function length -----*)
 
 Definition length_safety_wit_1 :=
@@ -65,6 +199,19 @@ forall (l: (@list Z)) (p: Z) (l1: (@list Z)) (l2: (@list Z)) (n: Z) (p_2: Z) (l3
   **  (sllseg p p_2 l1 )
 |--
   “ ((INT_MIN) <= (n + 1 )) ”
+.
+
+Definition length_safety_wit_3 :=
+forall (l: (@list Z)) (p: Z) (l1: (@list Z)) (l2: (@list Z)) (n: Z) (p_2: Z) (l3: (@list Z)) (p_data: Z) (p_next: Z)  (PreH1 : (l2 = ((@cons Z) (p_data) (l3)))) (PreH2 : (l = ((@app Z) (l1) (l2)))) (PreH3 : (n = ((@Zlength Z) (l1)))) (PreH4 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH5 : (p_2 <> 0)),
+  ((( &( "p" ) )) # Ptr  |-> p_2)
+  **  ((&((p_2)  # "list" ->ₛ "data")) # Int  |-> p_data)
+  **  ((&((p_2)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
+  **  (sll p_next l3 )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (sllseg p p_2 l1 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition length_entail_wit_1 :=
@@ -1269,6 +1416,7 @@ Include sll_Strategy_Correct.
 
 Axiom proof_of_length_safety_wit_1 : length_safety_wit_1.
 Axiom proof_of_length_safety_wit_2 : length_safety_wit_2.
+Axiom proof_of_length_safety_wit_3 : length_safety_wit_3.
 Axiom proof_of_length_entail_wit_1 : length_entail_wit_1.
 Axiom proof_of_length_entail_wit_2 : length_entail_wit_2.
 Axiom proof_of_length_return_wit_1 : length_return_wit_1.

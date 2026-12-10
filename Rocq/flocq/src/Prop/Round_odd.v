@@ -20,7 +20,7 @@ COPYING file for more details.
 (** * Rounding to odd and its properties, including the equivalence
       between rnd_NE and double rounding with rnd_odd and then rnd_NE *)
 
-From Coq Require Import ZArith Reals Psatz.
+From Stdlib Require Import ZArith Reals Psatz.
 
 Require Import Core Operations.
 

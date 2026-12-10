@@ -6,12 +6,9 @@
     Jiao Tong University, CS263 2020 spring, developed by Xinyi Wan and Zimeng
     Huang. Qinxiang Cao editted this file and add more theorems to it later. *)
 
-    Require Import ClassicalFacts.
-    Require Import Coq.Logic.Classical_Prop.
-    Require Import Coq.micromega.Psatz.
-    Require Import Coq.Classes.Morphisms.
-    Require Import Coq.Classes.Equivalence.
-    Require Import Coq.Classes.RelationPairs.
+    From Stdlib Require Import ClassicalFacts Classical_Prop Psatz.
+    From Corelib Require Import Morphisms Equivalence.
+    From Stdlib Require Import RelationPairs.
     Require Import SetsClass.SetsDomain.
     Require Import FP.PartialOrder_Setoid.
     Require Import FP.LiftConstructors.

@@ -34,6 +34,21 @@ Proof. Admitted.
 Lemma proof_of_maxSumIncreasingSequence_safety_wit_11 : maxSumIncreasingSequence_safety_wit_11.
 Proof. Admitted.
 
+Lemma proof_of_maxSumIncreasingSequence_safety_wit_12 : maxSumIncreasingSequence_safety_wit_12.
+Proof. Admitted.
+
+Lemma proof_of_maxSumIncreasingSequence_safety_wit_13 : maxSumIncreasingSequence_safety_wit_13.
+Proof. Admitted.
+
+Lemma proof_of_maxSumIncreasingSequence_safety_wit_14 : maxSumIncreasingSequence_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_maxSumIncreasingSequence_safety_wit_15 : maxSumIncreasingSequence_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_maxSumIncreasingSequence_safety_wit_16 : maxSumIncreasingSequence_safety_wit_16.
+Proof. Admitted.
+
 Lemma proof_of_maxSumIncreasingSequence_return_wit_1 : maxSumIncreasingSequence_return_wit_1.
 Proof. Admitted.
 

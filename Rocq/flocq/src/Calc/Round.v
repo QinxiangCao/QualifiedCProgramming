@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Helper function for computing the rounded value of a real number. *)
 
-From Coq Require Import ZArith Reals Lia.
+From Stdlib Require Import ZArith Reals Lia.
 
 Require Import Core Digits Float_prop Bracket.
 
@@ -331,7 +331,7 @@ Definition round_ZR (s : bool) l :=
 Theorem inbetween_int_ZR :
   forall x m l,
   inbetween_int m x l ->
-  Ztrunc x = cond_incr (round_ZR (Zlt_bool m 0) l) m.
+  Ztrunc x = cond_incr (round_ZR (Z.ltb m 0) l) m.
 Proof with auto with typeclass_instances.
 intros x m l Hl.
 inversion_clear Hl as [Hx|l' Hx Hl'].
@@ -365,9 +365,9 @@ Theorem inbetween_float_ZR :
   forall x m l,
   let e := cexp beta fexp x in
   inbetween_float beta m e x l ->
-  round beta fexp Ztrunc x = F2R (Float beta (cond_incr (round_ZR (Zlt_bool m 0) l) m) e).
+  round beta fexp Ztrunc x = F2R (Float beta (cond_incr (round_ZR (Z.ltb m 0) l) m) e).
 Proof.
-apply inbetween_float_round with (choice := fun m l => cond_incr (round_ZR (Zlt_bool m 0) l) m).
+apply inbetween_float_round with (choice := fun m l => cond_incr (round_ZR (Z.ltb m 0) l) m).
 exact inbetween_int_ZR.
 Qed.
 
@@ -557,19 +557,19 @@ Qed.
 Theorem inbetween_int_NA :
   forall x m l,
   inbetween_int m x l ->
-  ZnearestA x = cond_incr (round_N (Zle_bool 0 m) l) m.
+  ZnearestA x = cond_incr (round_N (Z.leb 0 m) l) m.
 Proof.
 intros x m l Hl.
-now apply inbetween_int_N with (choice := fun x => Zle_bool 0 x).
+now apply inbetween_int_N with (choice := fun x => Z.leb 0 x).
 Qed.
 
 Theorem inbetween_float_NA :
   forall x m l,
   let e := cexp beta fexp x in
   inbetween_float beta m e x l ->
-  round beta fexp ZnearestA x = F2R (Float beta (cond_incr (round_N (Zle_bool 0 m) l) m) e).
+  round beta fexp ZnearestA x = F2R (Float beta (cond_incr (round_N (Z.leb 0 m) l) m) e).
 Proof.
-apply inbetween_float_round with (choice := fun m l => cond_incr (round_N (Zle_bool 0 m) l) m).
+apply inbetween_float_round with (choice := fun m l => cond_incr (round_N (Z.leb 0 m) l) m).
 exact inbetween_int_NA.
 Qed.
 
@@ -579,7 +579,7 @@ Theorem inbetween_int_NA_sign :
   ZnearestA x = cond_Zopp (Rlt_bool x 0) (cond_incr (round_N true l) m).
 Proof.
 intros x m l Hl.
-erewrite inbetween_int_N_sign with (choice := Zle_bool 0).
+erewrite inbetween_int_N_sign with (choice := Z.leb 0).
 2: eexact Hl.
 apply f_equal.
 assert (Hm: (0 <= m)%Z).
@@ -638,7 +638,7 @@ Qed.
 Definition truncate t :=
   let '(m, e, l) := t in
   let k := (fexp (Zdigits beta m + e) - e)%Z in
-  if Zlt_bool 0 k then truncate_aux t k
+  if Z.ltb 0 k then truncate_aux t k
   else t.
 
 Theorem truncate_0 :
@@ -648,7 +648,7 @@ Theorem truncate_0 :
 Proof.
 intros e l.
 unfold truncate.
-case Zlt_bool.
+case Z.ltb.
 simpl.
 apply Zdiv_0_l.
 apply refl_equal.
@@ -757,7 +757,7 @@ intros x m e l Hx H1 H2.
 unfold truncate.
 rewrite <- cexp_inbetween_float with (1 := Hx) (2 := H1) by now left.
 generalize (Zlt_cases 0 (cexp beta fexp x - e)).
-destruct Zlt_bool ; intros Hk.
+destruct Z.ltb ; intros Hk.
 - split.
   now apply inbetween_float_new_location.
   ring.
@@ -805,7 +805,7 @@ intros x m e l [Hx|Hx] H1 H2.
     rewrite H2 in H1 |- *.
     simpl.
     generalize (Zlt_cases 0 (fexp (Zdigits beta m + e) - e)).
-    destruct Zlt_bool.
+    destruct Z.ltb.
       intros H.
       apply False_ind.
       lia.
@@ -833,7 +833,7 @@ intros x m e l [Hx|Hx] H1 H2.
   destruct H1 as [_ | l' [H _] _].
   + assert (exists e', truncate (Z0, e, loc_Exact) = (Z0, e', loc_Exact)).
       unfold truncate, truncate_aux.
-      case Zlt_bool.
+      case Z.ltb.
         rewrite Zdiv_0_l, Zmod_0_l.
         eexists.
         apply f_equal.
@@ -1079,13 +1079,13 @@ Definition round_trunc_sign_UP_correct' :=
   round_trunc_sign_any_correct' _ (fun s m l => cond_incr (round_sign_UP s l) m) inbetween_int_UP_sign.
 
 Definition round_ZR_correct :=
-  round_any_correct _ (fun m l => cond_incr (round_ZR (Zlt_bool m 0) l) m) inbetween_int_ZR.
+  round_any_correct _ (fun m l => cond_incr (round_ZR (Z.ltb m 0) l) m) inbetween_int_ZR.
 
 Definition round_trunc_ZR_correct :=
-  round_trunc_any_correct _ (fun m l => cond_incr (round_ZR (Zlt_bool m 0) l) m) inbetween_int_ZR.
+  round_trunc_any_correct _ (fun m l => cond_incr (round_ZR (Z.ltb m 0) l) m) inbetween_int_ZR.
 
 Definition round_trunc_ZR_correct' :=
-  round_trunc_any_correct' _ (fun m l => cond_incr (round_ZR (Zlt_bool m 0) l) m) inbetween_int_ZR.
+  round_trunc_any_correct' _ (fun m l => cond_incr (round_ZR (Z.ltb m 0) l) m) inbetween_int_ZR.
 
 Definition round_sign_ZR_correct :=
   round_sign_any_correct _ (fun s m l => m) inbetween_int_ZR_sign.
@@ -1115,13 +1115,13 @@ Definition round_trunc_sign_NE_correct' :=
   round_trunc_sign_any_correct' _ (fun s m l => cond_incr (round_N (negb (Z.even m)) l) m) inbetween_int_NE_sign.
 
 Definition round_NA_correct :=
-  round_any_correct _ (fun m l => cond_incr (round_N (Zle_bool 0 m) l) m) inbetween_int_NA.
+  round_any_correct _ (fun m l => cond_incr (round_N (Z.leb 0 m) l) m) inbetween_int_NA.
 
 Definition round_trunc_NA_correct :=
-  round_trunc_any_correct _ (fun m l => cond_incr (round_N (Zle_bool 0 m) l) m) inbetween_int_NA.
+  round_trunc_any_correct _ (fun m l => cond_incr (round_N (Z.leb 0 m) l) m) inbetween_int_NA.
 
 Definition round_trunc_NA_correct' :=
-  round_trunc_any_correct' _ (fun m l => cond_incr (round_N (Zle_bool 0 m) l) m) inbetween_int_NA.
+  round_trunc_any_correct' _ (fun m l => cond_incr (round_N (Z.leb 0 m) l) m) inbetween_int_NA.
 
 Definition round_sign_NA_correct :=
   round_sign_any_correct _ (fun s m l => cond_incr (round_N true l) m) inbetween_int_NA_sign.
@@ -1141,7 +1141,7 @@ Variable emin : Z.
 Definition truncate_FIX t :=
   let '(m, e, l) := t in
   let k := (emin - e)%Z in
-  if Zlt_bool 0 k then
+  if Z.ltb 0 k then
     let p := Zpower beta k in
     (Z.div m p, (e + k)%Z, new_location p (Z.modulo m p) l)
   else t.
@@ -1160,7 +1160,7 @@ set (k := (emin - e)%Z).
 set (p := Zpower beta k).
 unfold cexp, FIX_exp.
 generalize (Zlt_cases 0 k).
-case (Zlt_bool 0 k) ; intros Hk.
+case (Z.ltb 0 k) ; intros Hk.
 (* shift *)
 split.
 now apply inbetween_float_new_location.

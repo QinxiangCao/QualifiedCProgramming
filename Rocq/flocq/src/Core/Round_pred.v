@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Roundings: properties and/or functions *)
 
-From Coq Require Import Reals.
+From Stdlib Require Import Reals.
 
 Require Import Raux Defs.
 

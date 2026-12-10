@@ -1912,7 +1912,7 @@ Proof.
   - Goal_apply proof_of_can_place_return_wit_10_split_goal_1.
 Qed.
 
-Lemma proof_of_solver_safety_wit_18_split_goal_1 : solver_safety_wit_18_split_goal_1.
+Lemma proof_of_solver_safety_wit_20_split_goal_1 : solver_safety_wit_20_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold NoPlaceableColorBelow in PreH17.
@@ -1920,10 +1920,10 @@ Proof.
   contradiction.
 Qed.
 
-Lemma proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Lemma proof_of_solver_safety_wit_20 : solver_safety_wit_20.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_18_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_20_split_goal_1.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.

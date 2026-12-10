@@ -10,13 +10,19 @@ Proof. Admitted.
 Lemma proof_of_mpn_common_scan_safety_wit_2 : mpn_common_scan_safety_wit_2.
 Proof. Admitted.
 
-Lemma proof_of_mpn_common_scan_safety_wit_5 : mpn_common_scan_safety_wit_5.
+Lemma proof_of_mpn_common_scan_safety_wit_4 : mpn_common_scan_safety_wit_4.
 Proof. Admitted.
 
 Lemma proof_of_mpn_common_scan_safety_wit_6 : mpn_common_scan_safety_wit_6.
 Proof. Admitted.
 
 Lemma proof_of_mpn_common_scan_safety_wit_7 : mpn_common_scan_safety_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_mpn_common_scan_safety_wit_8 : mpn_common_scan_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_mpn_common_scan_safety_wit_9 : mpn_common_scan_safety_wit_9.
 Proof. Admitted.
 
 Lemma proof_of_mpn_common_scan_entail_wit_1 : mpn_common_scan_entail_wit_1.

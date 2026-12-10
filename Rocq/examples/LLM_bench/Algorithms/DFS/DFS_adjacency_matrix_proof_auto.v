@@ -23,6 +23,9 @@ Proof. Admitted.
 Lemma proof_of_dfs_adjacency_matrix_safety_wit_7 : dfs_adjacency_matrix_safety_wit_7.
 Proof. Admitted.
 
+Lemma proof_of_dfs_adjacency_matrix_safety_wit_8 : dfs_adjacency_matrix_safety_wit_8.
+Proof. Admitted.
+
 Lemma proof_of_dfs_adjacency_matrix_partial_solve_wit_1 : dfs_adjacency_matrix_partial_solve_wit_1.
 Proof. Admitted.
 

@@ -213,6 +213,19 @@ forall (PreH1 : ((Znth i ((@List.flatten Int) (photo)) (0 : Int)) ≠ 89)) (PreH
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (photo : (List (List Int))) (px : Int) (n : Int) (m : Int) (i : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : ((Znth i ((@List.flatten Int) (photo)) (0 : Int)) ≠ 89)) (PreH2 : ((Znth i ((@List.flatten Int) (photo)) (0 : Int)) ≠ 77)) (PreH3 : ((Znth i ((@List.flatten Int) (photo)) (0 : Int)) ≠ 67)) (PreH4 : (i < (n * m))) (PreH5 : (n = ((@Zlength (List Int)) (photo)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((@Zlength Int) ((Znth r photo __default))) = m))) (PreH11 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> forall (c : Int), ((((0 : Int) <= c) ∧ (c < m)) -> (((((((Znth c (Znth r photo __default) (0 : Int)) = 67) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 77)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 89)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 87)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 71)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 66))))) (PreH12 : (((@Zlength Int) (((@List.flatten Int) (photo)))) = (n * m))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n * m))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 67) ∧ ((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 77)) ∧ ((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 89)))) ,
+  (charArray.full px (n * m) ((@List.flatten Int) (photo)))
+  ** ((( &( "px" ) )) # Ptr |-> (px))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def solver_entail_wit_1 : Prop :=
   (
 forall (photo : (List (List Int))) (px : Int) (n : Int) (m : Int) ,
@@ -257,8 +270,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <=
   (((@Zlength Int) (((@List.flatten Int) (photo)))) = (n * m))
 
 noncomputable def solver_entail_wit_2 : Prop :=
-  (
-forall (photo : (List (List Int))) (px : Int) (n : Int) (m : Int) (i : Int) ,
+  forall (photo : (List (List Int))) (px : Int) (n : Int) (m : Int) (i : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth i ((@List.flatten Int) (photo)) (0 : Int)) ≠ 89)) (PreH2 : ((Znth i ((@List.flatten Int) (photo)) (0 : Int)) ≠ 77)) (PreH3 : ((Znth i ((@List.flatten Int) (photo)) (0 : Int)) ≠ 67)) (PreH4 : (i < (n * m))) (PreH5 : (n = ((@Zlength (List Int)) (photo)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((@Zlength Int) ((Znth r photo __default))) = m))) (PreH11 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> forall (c : Int), ((((0 : Int) <= c) ∧ (c < m)) -> (((((((Znth c (Znth r photo __default) (0 : Int)) = 67) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 77)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 89)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 87)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 71)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 66))))) (PreH12 : (((@Zlength Int) (((@List.flatten Int) (photo)))) = (n * m))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n * m))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 67) ∧ ((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 77)) ∧ ((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 89)))) ,
   (charArray.full px (n * m) ((@List.flatten Int) (photo)))
@@ -275,22 +287,6 @@ forall (PreH1 : ((Znth i ((@List.flatten Int) (photo)) (0 : Int)) ≠ 89)) (PreH
   “ ((i + 1) <= (n * m)) ” &&
   “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> ((((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 67) ∧ ((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 77)) ∧ ((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 89))) ”
   &&  (charArray.full px (n * m) ((@List.flatten Int) (photo)))
-) ∨
-(
-forall (photo : (List (List Int))) (n : Int) (m : Int) (i : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : ((Znth i ((@List.flatten Int) (photo)) (0 : Int)) ≠ 89)) (PreH2 : ((Znth i ((@List.flatten Int) (photo)) (0 : Int)) ≠ 77)) (PreH3 : ((Znth i ((@List.flatten Int) (photo)) (0 : Int)) ≠ 67)) (PreH4 : (i < (n * m))) (PreH5 : (n = ((@Zlength (List Int)) (photo)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((@Zlength Int) ((Znth r photo __default))) = m))) (PreH11 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> forall (c : Int), ((((0 : Int) <= c) ∧ (c < m)) -> (((((((Znth c (Znth r photo __default) (0 : Int)) = 67) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 77)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 89)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 87)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 71)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 66))))) (PreH12 : (((@Zlength Int) (((@List.flatten Int) (photo)))) = (n * m))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n * m))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 67) ∧ ((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 77)) ∧ ((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 89)))) ,
-  TT && emp 
-|--
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> ((((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 67) ∧ ((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 77)) ∧ ((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 89))) ”
-  &&  emp
-)
-
-noncomputable def solver_entail_wit_2_split_goal_1 : Prop :=
-  forall (photo : (List (List Int))) (n : Int) (m : Int) (i : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : ((Znth i ((@List.flatten Int) (photo)) (0 : Int)) ≠ 89)) (PreH2 : ((Znth i ((@List.flatten Int) (photo)) (0 : Int)) ≠ 77)) (PreH3 : ((Znth i ((@List.flatten Int) (photo)) (0 : Int)) ≠ 67)) (PreH4 : (i < (n * m))) (PreH5 : (n = ((@Zlength (List Int)) (photo)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((@Zlength Int) ((Znth r photo __default))) = m))) (PreH11 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> forall (c : Int), ((((0 : Int) <= c) ∧ (c < m)) -> (((((((Znth c (Znth r photo __default) (0 : Int)) = 67) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 77)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 89)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 87)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 71)) ∨ ((Znth c (Znth r photo __default) (0 : Int)) = 66))))) (PreH12 : (((@Zlength Int) (((@List.flatten Int) (photo)))) = (n * m))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n * m))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 67) ∧ ((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 77)) ∧ ((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 89)))) ,
-  forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> ((((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 67) ∧ ((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 77)) ∧ ((Znth k ((@List.flatten Int) (photo)) (0 : Int)) ≠ 89)))
 
 noncomputable def solver_return_wit_1 : Prop :=
   (
@@ -466,11 +462,12 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11
+  proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
-  proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_return_wit_1 : solver_return_wit_1
   proof_of_solver_return_wit_2 : solver_return_wit_2
   proof_of_solver_return_wit_3 : solver_return_wit_3

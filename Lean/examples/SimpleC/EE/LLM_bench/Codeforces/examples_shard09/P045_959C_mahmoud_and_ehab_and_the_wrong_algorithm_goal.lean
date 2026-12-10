@@ -169,7 +169,7 @@ forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   ** (intArray.undef_seg ev 1 (n - 1))
   ** (((eu + ((0 : Int) * sizeof(INT)))) # Int |-> (1))
   ** (intArray.undef_seg eu 1 (n - 1))
-  ** ((( &( "m" ) )) # Int |-> (((0 : Int) + 1)))
+  ** ((( &( "m" ) )) # Int |-> ((0 : Int)))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "eu" ) )) # Ptr |-> (eu))
   ** ((( &( "ev" ) )) # Ptr |-> (ev))
@@ -178,6 +178,21 @@ forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_8 : Prop :=
+  forall (n : Int) (eu : Int) (ev : Int) ,
+forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
+  (((ev + ((0 : Int) * sizeof(INT)))) # Int |-> (2))
+  ** (intArray.undef_seg ev 1 (n - 1))
+  ** (((eu + ((0 : Int) * sizeof(INT)))) # Int |-> (1))
+  ** (intArray.undef_seg eu 1 (n - 1))
+  ** ((( &( "m" ) )) # Int |-> (((0 : Int) + 1)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) ,
 forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   (intArray.undef_seg eu (1 + 1) (n - 1))
@@ -193,7 +208,7 @@ forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   “ (3 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 3) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) ,
 forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   (intArray.undef_seg ev (1 + 1) (n - 1))
@@ -210,7 +225,24 @@ forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   “ ((((0 : Int) + 1) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((0 : Int) + 1) + 1)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (n : Int) (eu : Int) (ev : Int) ,
+forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
+  (intArray.undef_seg ev (1 + 1) (n - 1))
+  ** (((ev + (((0 : Int) + 1) * sizeof(INT)))) # Int |-> (3))
+  ** (intArray.undef_seg eu (1 + 1) (n - 1))
+  ** (((eu + (((0 : Int) + 1) * sizeof(INT)))) # Int |-> (1))
+  ** (((ev + ((0 : Int) * sizeof(INT)))) # Int |-> (2))
+  ** (((eu + ((0 : Int) * sizeof(INT)))) # Int |-> (1))
+  ** ((( &( "m" ) )) # Int |-> (((0 : Int) + 1)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) ,
 forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   (intArray.undef_seg ev (1 + 1) (n - 1))
@@ -227,7 +259,7 @@ forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) ,
 forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   (intArray.undef_seg eu ((1 + 1) + 1) (n - 1))
@@ -245,7 +277,7 @@ forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) ,
 forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   (intArray.undef_seg ev ((1 + 1) + 1) (n - 1))
@@ -264,7 +296,26 @@ forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   “ (((((0 : Int) + 1) + 1) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((((0 : Int) + 1) + 1) + 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
+  forall (n : Int) (eu : Int) (ev : Int) ,
+forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
+  (intArray.undef_seg ev ((1 + 1) + 1) (n - 1))
+  ** (((ev + ((((0 : Int) + 1) + 1) * sizeof(INT)))) # Int |-> (4))
+  ** (intArray.undef_seg eu ((1 + 1) + 1) (n - 1))
+  ** (((eu + ((((0 : Int) + 1) + 1) * sizeof(INT)))) # Int |-> (1))
+  ** (((ev + (((0 : Int) + 1) * sizeof(INT)))) # Int |-> (3))
+  ** (((eu + (((0 : Int) + 1) * sizeof(INT)))) # Int |-> (1))
+  ** (((ev + ((0 : Int) * sizeof(INT)))) # Int |-> (2))
+  ** (((eu + ((0 : Int) * sizeof(INT)))) # Int |-> (1))
+  ** ((( &( "m" ) )) # Int |-> ((((0 : Int) + 1) + 1)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) ,
 forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   (intArray.undef_seg ev ((1 + 1) + 1) (n - 1))
@@ -283,7 +334,7 @@ forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) ,
 forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   (intArray.undef_seg eu (((1 + 1) + 1) + 1) (n - 1))
@@ -303,7 +354,7 @@ forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   “ (5 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 5) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) ,
 forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   (intArray.undef_seg ev (((1 + 1) + 1) + 1) (n - 1))
@@ -324,7 +375,28 @@ forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   “ ((((((0 : Int) + 1) + 1) + 1) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((((0 : Int) + 1) + 1) + 1) + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (n : Int) (eu : Int) (ev : Int) ,
+forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
+  (intArray.undef_seg ev (((1 + 1) + 1) + 1) (n - 1))
+  ** (((ev + (((((0 : Int) + 1) + 1) + 1) * sizeof(INT)))) # Int |-> (5))
+  ** (intArray.undef_seg eu (((1 + 1) + 1) + 1) (n - 1))
+  ** (((eu + (((((0 : Int) + 1) + 1) + 1) * sizeof(INT)))) # Int |-> (2))
+  ** (((ev + ((((0 : Int) + 1) + 1) * sizeof(INT)))) # Int |-> (4))
+  ** (((eu + ((((0 : Int) + 1) + 1) * sizeof(INT)))) # Int |-> (1))
+  ** (((ev + (((0 : Int) + 1) * sizeof(INT)))) # Int |-> (3))
+  ** (((eu + (((0 : Int) + 1) * sizeof(INT)))) # Int |-> (1))
+  ** (((ev + ((0 : Int) * sizeof(INT)))) # Int |-> (2))
+  ** (((eu + ((0 : Int) * sizeof(INT)))) # Int |-> (1))
+  ** ((( &( "m" ) )) # Int |-> (((((0 : Int) + 1) + 1) + 1)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) ,
 forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   (intArray.undef_seg ev (((1 + 1) + 1) + 1) (n - 1))
@@ -345,7 +417,7 @@ forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) ,
 forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   (intArray.undef_seg eu ((((1 + 1) + 1) + 1) + 1) (n - 1))
@@ -367,7 +439,7 @@ forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   “ (6 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 6) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) ,
 forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   (intArray.undef_seg ev ((((1 + 1) + 1) + 1) + 1) (n - 1))
@@ -390,7 +462,30 @@ forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   “ (((((((0 : Int) + 1) + 1) + 1) + 1) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((((((0 : Int) + 1) + 1) + 1) + 1) + 1)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
+  forall (n : Int) (eu : Int) (ev : Int) ,
+forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
+  (intArray.undef_seg ev ((((1 + 1) + 1) + 1) + 1) (n - 1))
+  ** (((ev + ((((((0 : Int) + 1) + 1) + 1) + 1) * sizeof(INT)))) # Int |-> (6))
+  ** (intArray.undef_seg eu ((((1 + 1) + 1) + 1) + 1) (n - 1))
+  ** (((eu + ((((((0 : Int) + 1) + 1) + 1) + 1) * sizeof(INT)))) # Int |-> (2))
+  ** (((ev + (((((0 : Int) + 1) + 1) + 1) * sizeof(INT)))) # Int |-> (5))
+  ** (((eu + (((((0 : Int) + 1) + 1) + 1) * sizeof(INT)))) # Int |-> (2))
+  ** (((ev + ((((0 : Int) + 1) + 1) * sizeof(INT)))) # Int |-> (4))
+  ** (((eu + ((((0 : Int) + 1) + 1) * sizeof(INT)))) # Int |-> (1))
+  ** (((ev + (((0 : Int) + 1) * sizeof(INT)))) # Int |-> (3))
+  ** (((eu + (((0 : Int) + 1) * sizeof(INT)))) # Int |-> (1))
+  ** (((ev + ((0 : Int) * sizeof(INT)))) # Int |-> (2))
+  ** (((eu + ((0 : Int) * sizeof(INT)))) # Int |-> (1))
+  ** ((( &( "m" ) )) # Int |-> ((((((0 : Int) + 1) + 1) + 1) + 1)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) ,
 forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   ((( &( "v" ) )) # Int |->_)
@@ -414,7 +509,7 @@ forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
   “ (7 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 7) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) (v : Int) (m : Int) (us : (List Int)) (vs : (List Int)) ,
 forall (PreH1 : (v <= n)) (PreH2 : (6 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (7 <= v)) (PreH5 : (v <= (n + 1))) (PreH6 : (m = (v - 2))) (PreH7 : (((@Zlength Int) (us)) = m)) (PreH8 : (((@Zlength Int) (vs)) = m)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((i = 3) ∨ (i = 4)) -> ((Znth i us (0 : Int)) = 2)) ∧ (((i ≠ 3) ∧ (i ≠ 4)) -> ((Znth i us (0 : Int)) = 1))) ∧ ((Znth i vs (0 : Int)) = (i + 2))))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -430,7 +525,7 @@ forall (PreH1 : (v <= n)) (PreH2 : (6 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (7
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) (v : Int) (m : Int) (us : (List Int)) (vs : (List Int)) ,
 forall (PreH1 : (v <= n)) (PreH2 : (6 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (7 <= v)) (PreH5 : (v <= (n + 1))) (PreH6 : (m = (v - 2))) (PreH7 : (((@Zlength Int) (us)) = m)) (PreH8 : (((@Zlength Int) (vs)) = m)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((i = 3) ∨ (i = 4)) -> ((Znth i us (0 : Int)) = 2)) ∧ (((i ≠ 3) ∧ (i ≠ 4)) -> ((Znth i us (0 : Int)) = 1))) ∧ ((Znth i vs (0 : Int)) = (i + 2))))) ,
   (intArray.seg ev (0 : Int) (m + 1) (vs ++ (v :: (@List.nil Int))))
@@ -446,7 +541,23 @@ forall (PreH1 : (v <= n)) (PreH2 : (6 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (7
   “ ((m + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (m + 1)) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_27 : Prop :=
+  forall (n : Int) (eu : Int) (ev : Int) (v : Int) (m : Int) (us : (List Int)) (vs : (List Int)) ,
+forall (PreH1 : (v <= n)) (PreH2 : (6 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (7 <= v)) (PreH5 : (v <= (n + 1))) (PreH6 : (m = (v - 2))) (PreH7 : (((@Zlength Int) (us)) = m)) (PreH8 : (((@Zlength Int) (vs)) = m)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((i = 3) ∨ (i = 4)) -> ((Znth i us (0 : Int)) = 2)) ∧ (((i ≠ 3) ∧ (i ≠ 4)) -> ((Znth i us (0 : Int)) = 1))) ∧ ((Znth i vs (0 : Int)) = (i + 2))))) ,
+  (intArray.seg ev (0 : Int) (m + 1) (vs ++ (v :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (m + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (m + 1) (us ++ (1 :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (m + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "m" ) )) # Int |-> (m))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_28 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) (v : Int) (m : Int) (us : (List Int)) (vs : (List Int)) ,
 forall (PreH1 : (v <= n)) (PreH2 : (6 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (7 <= v)) (PreH5 : (v <= (n + 1))) (PreH6 : (m = (v - 2))) (PreH7 : (((@Zlength Int) (us)) = m)) (PreH8 : (((@Zlength Int) (vs)) = m)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((i = 3) ∨ (i = 4)) -> ((Znth i us (0 : Int)) = 2)) ∧ (((i ≠ 3) ∧ (i ≠ 4)) -> ((Znth i us (0 : Int)) = 1))) ∧ ((Znth i vs (0 : Int)) = (i + 2))))) ,
   (intArray.seg ev (0 : Int) (m + 1) (vs ++ (v :: (@List.nil Int))))
@@ -462,7 +573,23 @@ forall (PreH1 : (v <= n)) (PreH2 : (6 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (7
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_29 : Prop :=
+  forall (n : Int) (eu : Int) (ev : Int) (v : Int) (m : Int) (us : (List Int)) (vs : (List Int)) ,
+forall (PreH1 : (v <= n)) (PreH2 : (6 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (7 <= v)) (PreH5 : (v <= (n + 1))) (PreH6 : (m = (v - 2))) (PreH7 : (((@Zlength Int) (us)) = m)) (PreH8 : (((@Zlength Int) (vs)) = m)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((i = 3) ∨ (i = 4)) -> ((Znth i us (0 : Int)) = 2)) ∧ (((i ≠ 3) ∧ (i ≠ 4)) -> ((Znth i us (0 : Int)) = 1))) ∧ ((Znth i vs (0 : Int)) = (i + 2))))) ,
+  (intArray.seg ev (0 : Int) (m + 1) (vs ++ (v :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (m + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (m + 1) (us ++ (1 :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (m + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "m" ) )) # Int |-> ((m + 1)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_30 : Prop :=
   forall (n : Int) (eu : Int) (ev : Int) (v : Int) (m : Int) (us : (List Int)) (vs : (List Int)) ,
 forall (PreH1 : (v > n)) (PreH2 : (6 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (7 <= v)) (PreH5 : (v <= (n + 1))) (PreH6 : (m = (v - 2))) (PreH7 : (((@Zlength Int) (us)) = m)) (PreH8 : (((@Zlength Int) (vs)) = m)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((i = 3) ∨ (i = 4)) -> ((Znth i us (0 : Int)) = 2)) ∧ (((i ≠ 3) ∧ (i ≠ 4)) -> ((Znth i us (0 : Int)) = 1))) ∧ ((Znth i vs (0 : Int)) = (i + 2))))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -937,6 +1064,13 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_21 : solver_safety_wit_21
   proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25
+  proof_of_solver_safety_wit_26 : solver_safety_wit_26
+  proof_of_solver_safety_wit_27 : solver_safety_wit_27
+  proof_of_solver_safety_wit_28 : solver_safety_wit_28
+  proof_of_solver_safety_wit_29 : solver_safety_wit_29
+  proof_of_solver_safety_wit_30 : solver_safety_wit_30
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

@@ -1,6 +1,22 @@
+(* Generated with explicit manual field ownership in scripts/generation_tasks.py.
+   Automatic aliases exclude the configured, proved manual fields. *)
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P005_707A_brains_photos_goal P005_707A_brains_photos_proof_auto P005_707A_brains_photos_proof_manual.
 
 Module VC_Correctness : VC_Correct.
-  Include P005_707A_brains_photos_proof_auto.
+  Definition proof_of_solver_safety_wit_1 := P005_707A_brains_photos_proof_auto.proof_of_solver_safety_wit_1.
+  Definition proof_of_solver_safety_wit_2 := P005_707A_brains_photos_proof_auto.proof_of_solver_safety_wit_2.
+  Definition proof_of_solver_safety_wit_3 := P005_707A_brains_photos_proof_auto.proof_of_solver_safety_wit_3.
+  Definition proof_of_solver_safety_wit_4 := P005_707A_brains_photos_proof_auto.proof_of_solver_safety_wit_4.
+  Definition proof_of_solver_safety_wit_5 := P005_707A_brains_photos_proof_auto.proof_of_solver_safety_wit_5.
+  Definition proof_of_solver_safety_wit_6 := P005_707A_brains_photos_proof_auto.proof_of_solver_safety_wit_6.
+  Definition proof_of_solver_safety_wit_7 := P005_707A_brains_photos_proof_auto.proof_of_solver_safety_wit_7.
+  Definition proof_of_solver_safety_wit_8 := P005_707A_brains_photos_proof_auto.proof_of_solver_safety_wit_8.
+  Definition proof_of_solver_safety_wit_9 := P005_707A_brains_photos_proof_auto.proof_of_solver_safety_wit_9.
+  Definition proof_of_solver_safety_wit_10 := P005_707A_brains_photos_proof_auto.proof_of_solver_safety_wit_10.
+  Definition proof_of_solver_safety_wit_11 := P005_707A_brains_photos_proof_auto.proof_of_solver_safety_wit_11.
+  Definition proof_of_solver_partial_solve_wit_1 := P005_707A_brains_photos_proof_auto.proof_of_solver_partial_solve_wit_1.
+  Definition proof_of_solver_partial_solve_wit_2 := P005_707A_brains_photos_proof_auto.proof_of_solver_partial_solve_wit_2.
+  Definition proof_of_solver_partial_solve_wit_3 := P005_707A_brains_photos_proof_auto.proof_of_solver_partial_solve_wit_3.
+  Definition proof_of_solver_entail_wit_2 := P005_707A_brains_photos_proof_manual.verified_solver_entail_wit_2.
   Include P005_707A_brains_photos_proof_manual.
 End VC_Correctness.

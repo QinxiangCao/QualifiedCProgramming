@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 From AUXLib Require Import ListLib.
 
@@ -147,10 +146,8 @@ Definition Spec (matrix : list Z) (n : Z)
     (queries : list (Z * Z * Z * Z)) (out : list Z) : Prop :=
   Forall2 (FlattenedWeightedSum matrix n) queries out.
 
-Require Import Coq.micromega.Psatz.
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
-Require Import Coq.micromega.Lia Coq.micromega.Psatz Coq.setoid_ring.Ring.
+From Stdlib Require Import Psatz Lia Ring.
+From Stdlib Require Import Lia Psatz Ring.
 Lemma prefix_tables_repeat_zero_initial__prefix_init_boundary :
   forall matrix n,
     1 <= n ->

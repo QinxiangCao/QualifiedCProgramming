@@ -191,7 +191,7 @@ Proof.
   - Goal_apply proof_of_power_return_wit_1_split_goal_1.
 Qed.
 
-Lemma proof_of_solver_safety_wit_14_split_goal_1 : solver_safety_wit_14_split_goal_1.
+Lemma proof_of_solver_safety_wit_16_split_goal_1 : solver_safety_wit_16_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -201,7 +201,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_14_split_goal_2 : solver_safety_wit_14_split_goal_2.
+Lemma proof_of_solver_safety_wit_16_split_goal_2 : solver_safety_wit_16_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -211,14 +211,14 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_14 : solver_safety_wit_14.
+Lemma proof_of_solver_safety_wit_16 : solver_safety_wit_16.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_14_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_14_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_16_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_16_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_25_split_goal_1 : solver_safety_wit_25_split_goal_1.
+Lemma proof_of_solver_safety_wit_27_split_goal_1 : solver_safety_wit_27_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -239,7 +239,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_25_split_goal_2 : solver_safety_wit_25_split_goal_2.
+Lemma proof_of_solver_safety_wit_27_split_goal_2 : solver_safety_wit_27_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -259,59 +259,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_25 : solver_safety_wit_25.
+Lemma proof_of_solver_safety_wit_27 : solver_safety_wit_27.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_25_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_25_split_goal_2.
-Qed.
-
-Lemma proof_of_solver_safety_wit_26_split_goal_1 : solver_safety_wit_26_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  pose proof (PreH11 i ltac:(lia)) as Hi.
-  pose proof (rem_nonneg_bound__solver_arith_safety (j - i) 1000000007 ltac:(lia) ltac:(lia)) as H1.
-  pose proof (rem_nonneg_bound__solver_arith_safety (Znth i l1 0) 1000000007 ltac:(lia) ltac:(lia)) as H2.
-  pose proof (rem_nonneg_bound__solver_arith_safety fact 1000000007 ltac:(lia) ltac:(lia)) as H3.
-  assert (0 <= Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007) as Hp1.
-  { apply Z.mul_nonneg_nonneg; lia. }
-  assert (0 <= Z.rem fact 1000000007 * retval) as Hp2.
-  { apply Z.mul_nonneg_nonneg; lia. }
-  pose proof (rem_nonneg_bound__solver_arith_safety (Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007) 1000000007 ltac:(lia) ltac:(lia)) as HA.
-  pose proof (rem_nonneg_bound__solver_arith_safety (Z.rem fact 1000000007 * retval) 1000000007 ltac:(lia) ltac:(lia)) as HB.
-  assert (Z.rem (Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007) 1000000007
-          * Z.rem (Z.rem fact 1000000007 * retval) 1000000007
-          <= 1000000006 * 1000000006) as Hub.
-  { apply Z.mul_le_mono_nonneg; lia. }
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_26_split_goal_2 : solver_safety_wit_26_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  pose proof (PreH11 i ltac:(lia)) as Hi.
-  pose proof (rem_nonneg_bound__solver_arith_safety (j - i) 1000000007 ltac:(lia) ltac:(lia)) as H1.
-  pose proof (rem_nonneg_bound__solver_arith_safety (Znth i l1 0) 1000000007 ltac:(lia) ltac:(lia)) as H2.
-  pose proof (rem_nonneg_bound__solver_arith_safety fact 1000000007 ltac:(lia) ltac:(lia)) as H3.
-  assert (0 <= Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007) as Hp1.
-  { apply Z.mul_nonneg_nonneg; lia. }
-  assert (0 <= Z.rem fact 1000000007 * retval) as Hp2.
-  { apply Z.mul_nonneg_nonneg; lia. }
-  pose proof (rem_nonneg_bound__solver_arith_safety (Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007) 1000000007 ltac:(lia) ltac:(lia)) as HA.
-  pose proof (rem_nonneg_bound__solver_arith_safety (Z.rem fact 1000000007 * retval) 1000000007 ltac:(lia) ltac:(lia)) as HB.
-  assert (0 <= Z.rem (Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007) 1000000007
-               * Z.rem (Z.rem fact 1000000007 * retval) 1000000007) as Hlb.
-  { apply Z.mul_nonneg_nonneg; lia. }
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_26 : solver_safety_wit_26.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_26_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_26_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_27_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_27_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_safety_wit_28_split_goal_1 : solver_safety_wit_28_split_goal_1.
@@ -321,7 +273,15 @@ Proof.
   pose proof (PreH11 i ltac:(lia)) as Hi.
   pose proof (rem_nonneg_bound__solver_arith_safety (j - i) 1000000007 ltac:(lia) ltac:(lia)) as H1.
   pose proof (rem_nonneg_bound__solver_arith_safety (Znth i l1 0) 1000000007 ltac:(lia) ltac:(lia)) as H2.
-  assert (Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007
+  pose proof (rem_nonneg_bound__solver_arith_safety fact 1000000007 ltac:(lia) ltac:(lia)) as H3.
+  assert (0 <= Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007) as Hp1.
+  { apply Z.mul_nonneg_nonneg; lia. }
+  assert (0 <= Z.rem fact 1000000007 * retval) as Hp2.
+  { apply Z.mul_nonneg_nonneg; lia. }
+  pose proof (rem_nonneg_bound__solver_arith_safety (Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007) 1000000007 ltac:(lia) ltac:(lia)) as HA.
+  pose proof (rem_nonneg_bound__solver_arith_safety (Z.rem fact 1000000007 * retval) 1000000007 ltac:(lia) ltac:(lia)) as HB.
+  assert (Z.rem (Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007) 1000000007
+          * Z.rem (Z.rem fact 1000000007 * retval) 1000000007
           <= 1000000006 * 1000000006) as Hub.
   { apply Z.mul_le_mono_nonneg; lia. }
   lia.
@@ -334,7 +294,15 @@ Proof.
   pose proof (PreH11 i ltac:(lia)) as Hi.
   pose proof (rem_nonneg_bound__solver_arith_safety (j - i) 1000000007 ltac:(lia) ltac:(lia)) as H1.
   pose proof (rem_nonneg_bound__solver_arith_safety (Znth i l1 0) 1000000007 ltac:(lia) ltac:(lia)) as H2.
-  assert (0 <= Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007) as Hlb.
+  pose proof (rem_nonneg_bound__solver_arith_safety fact 1000000007 ltac:(lia) ltac:(lia)) as H3.
+  assert (0 <= Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007) as Hp1.
+  { apply Z.mul_nonneg_nonneg; lia. }
+  assert (0 <= Z.rem fact 1000000007 * retval) as Hp2.
+  { apply Z.mul_nonneg_nonneg; lia. }
+  pose proof (rem_nonneg_bound__solver_arith_safety (Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007) 1000000007 ltac:(lia) ltac:(lia)) as HA.
+  pose proof (rem_nonneg_bound__solver_arith_safety (Z.rem fact 1000000007 * retval) 1000000007 ltac:(lia) ltac:(lia)) as HB.
+  assert (0 <= Z.rem (Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007) 1000000007
+               * Z.rem (Z.rem fact 1000000007 * retval) 1000000007) as Hlb.
   { apply Z.mul_nonneg_nonneg; lia. }
   lia.
 Qed.
@@ -344,6 +312,38 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_safety_wit_28_split_goal_1.
   - Goal_apply proof_of_solver_safety_wit_28_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_30_split_goal_1 : solver_safety_wit_30_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (PreH11 i ltac:(lia)) as Hi.
+  pose proof (rem_nonneg_bound__solver_arith_safety (j - i) 1000000007 ltac:(lia) ltac:(lia)) as H1.
+  pose proof (rem_nonneg_bound__solver_arith_safety (Znth i l1 0) 1000000007 ltac:(lia) ltac:(lia)) as H2.
+  assert (Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007
+          <= 1000000006 * 1000000006) as Hub.
+  { apply Z.mul_le_mono_nonneg; lia. }
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_30_split_goal_2 : solver_safety_wit_30_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (PreH11 i ltac:(lia)) as Hi.
+  pose proof (rem_nonneg_bound__solver_arith_safety (j - i) 1000000007 ltac:(lia) ltac:(lia)) as H1.
+  pose proof (rem_nonneg_bound__solver_arith_safety (Znth i l1 0) 1000000007 ltac:(lia) ltac:(lia)) as H2.
+  assert (0 <= Z.rem (j - i) 1000000007 * Z.rem (Znth i l1 0) 1000000007) as Hlb.
+  { apply Z.mul_nonneg_nonneg; lia. }
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_30 : solver_safety_wit_30.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_30_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_30_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
@@ -686,13 +686,16 @@ Proof.
   - Goal_apply proof_of_solver_partial_solve_wit_4_pure_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_entail_wit_6 : solver_entail_wit_6.
+Lemma verified_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
-  aggressive_pre_process.
-  intros k Hk.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hprefix : forall k : Z, i <= k < j + 1 -> Znth k l1 0 = Znth i l1 0).
+  { intros k Hk.
     destruct (Z.eq_dec k j) as [Heq | Hneq].
-  - subst k.
-      try match goal with H : Znth _ (_ ++ _) _ = _ |- _ => rewrite Znth_app1 in H by lia end.
-      tauto.
-  - match goal with H : forall k : Z, i <= k < j -> _ |- _ => apply H; lia end.
+    - subst k. exact PreH1.
+    - apply PreH14. lia. }
+  Exists l1.
+  split_pure_spatial.
+  - cancel.
+  - split_pures; dump_pre_spatial; try assumption; lia.
 Qed.

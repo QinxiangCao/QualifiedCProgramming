@@ -3,8 +3,7 @@ Require Import GraphLib.reachable.reachable_basic.
 Require Import GraphLib.reachable.reachable_restricted.
 Require Import GraphLib.reachable.epath.
 Require Import GraphLib.reachable.path.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import List Permutation.
 Require Import SetsClass.SetsClass.
 From ListLib Require Import General.NoDup.
 (* g1 is the subgraph of g2 *)

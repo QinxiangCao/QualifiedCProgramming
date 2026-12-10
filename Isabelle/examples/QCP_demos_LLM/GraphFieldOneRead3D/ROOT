@@ -1,0 +1,4 @@
+session QCP_GraphFieldOneRead3D = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "Strategy_array3" "Strategy_array2"
+  theories GraphFieldOneRead3D_goal GraphFieldOneRead3D_proof_auto GraphFieldOneRead3D_proof_manual GraphFieldOneRead3D_goal_check

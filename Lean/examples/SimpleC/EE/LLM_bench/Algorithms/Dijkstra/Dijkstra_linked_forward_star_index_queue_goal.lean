@@ -137,6 +137,18 @@ forall (PreH1 : (i < 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_
 
 noncomputable def dijkstra_linked_forward_star_init_safety_wit_5 : Prop :=
   forall (vertex_count : Int) (source : Int) (dist : Int) (dist_cur : (List Int)) (i : Int) ,
+forall (PreH1 : (i < 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : ((0 : Int) <= source)) (PreH5 : (source < vertex_count)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur)) ,
+  (intArray.full dist 10 ((@replace_Znth Int) (i) (1000000000) (dist_cur)))
+  ** ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
+  ** ((( &( "source" ) )) # Int |-> (source))
+  ** ((( &( "dist" ) )) # Ptr |-> (dist))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def dijkstra_linked_forward_star_init_safety_wit_6 : Prop :=
+  forall (vertex_count : Int) (source : Int) (dist : Int) (dist_cur : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : ((0 : Int) <= source)) (PreH5 : (source < vertex_count)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
   ** ((( &( "source" ) )) # Int |-> (source))
@@ -2260,6 +2272,7 @@ structure VC_Correct : Type where
   proof_of_dijkstra_linked_forward_star_init_safety_wit_3 : dijkstra_linked_forward_star_init_safety_wit_3
   proof_of_dijkstra_linked_forward_star_init_safety_wit_4 : dijkstra_linked_forward_star_init_safety_wit_4
   proof_of_dijkstra_linked_forward_star_init_safety_wit_5 : dijkstra_linked_forward_star_init_safety_wit_5
+  proof_of_dijkstra_linked_forward_star_init_safety_wit_6 : dijkstra_linked_forward_star_init_safety_wit_6
   proof_of_dijkstra_linked_forward_star_init_partial_solve_wit_1 : dijkstra_linked_forward_star_init_partial_solve_wit_1
   proof_of_dijkstra_linked_forward_star_init_partial_solve_wit_2 : dijkstra_linked_forward_star_init_partial_solve_wit_2
   proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_1 : dijkstra_linked_forward_star_index_queue_safety_wit_1

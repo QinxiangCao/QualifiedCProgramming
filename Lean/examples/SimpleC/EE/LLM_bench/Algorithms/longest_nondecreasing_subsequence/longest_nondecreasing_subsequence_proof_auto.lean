@@ -22,7 +22,7 @@ theorem proof_of_lengthOfLNDS_safety_wit_5 : SimpleC.EE.LLM_bench.Algorithms.lon
 theorem proof_of_lengthOfLNDS_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_goal.lengthOfLNDS_safety_wit_6 := by
   sorry
 
-theorem proof_of_lengthOfLNDS_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_goal.lengthOfLNDS_safety_wit_8 := by
+theorem proof_of_lengthOfLNDS_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_goal.lengthOfLNDS_safety_wit_7 := by
   sorry
 
 theorem proof_of_lengthOfLNDS_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_goal.lengthOfLNDS_safety_wit_9 := by
@@ -44,6 +44,12 @@ theorem proof_of_lengthOfLNDS_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.lo
   sorry
 
 theorem proof_of_lengthOfLNDS_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_goal.lengthOfLNDS_safety_wit_15 := by
+  sorry
+
+theorem proof_of_lengthOfLNDS_safety_wit_16 : SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_goal.lengthOfLNDS_safety_wit_16 := by
+  sorry
+
+theorem proof_of_lengthOfLNDS_safety_wit_17 : SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_goal.lengthOfLNDS_safety_wit_17 := by
   sorry
 
 theorem proof_of_lengthOfLNDS_entail_wit_9 : SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_goal.lengthOfLNDS_entail_wit_9 := by

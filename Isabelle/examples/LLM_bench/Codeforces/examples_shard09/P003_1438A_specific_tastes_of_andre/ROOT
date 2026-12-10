@@ -1,0 +1,3 @@
+session QCP_P003_1438A_specific_tastes_of_andre = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  theories P003_1438A_specific_tastes_of_andre_goal P003_1438A_specific_tastes_of_andre_proof_auto P003_1438A_specific_tastes_of_andre_proof_manual P003_1438A_specific_tastes_of_andre_goal_check

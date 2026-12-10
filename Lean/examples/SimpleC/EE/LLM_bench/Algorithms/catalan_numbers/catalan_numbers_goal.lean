@@ -388,6 +388,19 @@ forall (PreH1 : (retval = ((i * (n + 1)) + j))) (PreH2 : (i = (0 : Int))) (PreH3
   “ ((INT_MIN) <= (j + 1)) ”
 
 noncomputable def solve_safety_wit_18 : Prop :=
+  forall (n : Int) (table : (List Int)) (i : Int) (j : Int) (retval : Int) ,
+forall (PreH1 : (retval = ((i * (n + 1)) + j))) (PreH2 : (i = (0 : Int))) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n <= 7)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= (n + 1))) (PreH10 : (StackTablePrefix n table ((i * (n + 1)) + j))) (PreH11 : forall (r : Int), forall (c : Int), (((((((0 : Int) <= r) ∧ (r <= n)) ∧ ((0 : Int) <= c)) ∧ (c <= n)) ∧ (((r * (n + 1)) + c) < ((i * (n + 1)) + j))) -> (((0 : Int) <= (Znth ((r * (n + 1)) + c) table (0 : Int))) ∧ ((Znth ((r * (n + 1)) + c) table (0 : Int)) <= (Zpower (2) (((2 * r) + c))))))) ,
+  (intArray.seg ( &( "f" ) ) (0 : Int) (((i * (n + 1)) + j) + 1) (table ++ (1 :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "f" ) ) (((i * (n + 1)) + j) + 1) ((n + 1) * (n + 1)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.undef_seg ( &( "f" ) ) ((n + 1) * (n + 1)) 64)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_19 : Prop :=
   forall (n : Int) (table : (List Int)) (i : Int) (j : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (((i - 1) * (n + 1)) + (j + 1)))) (PreH2 : (retval = ((i * (n + 1)) + j))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 7)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (j = (0 : Int))) (PreH8 : ((0 : Int) <= ((i * (n + 1)) + j))) (PreH9 : (((i * (n + 1)) + j) < ((n + 1) * (n + 1)))) (PreH10 : ((0 : Int) <= (((i - 1) * (n + 1)) + (j + 1)))) (PreH11 : ((((i - 1) * (n + 1)) + (j + 1)) < ((i * (n + 1)) + j))) (PreH12 : (StackTablePrefix n table ((i * (n + 1)) + j))) (PreH13 : forall (r : Int), forall (c : Int), (((((((0 : Int) <= r) ∧ (r <= n)) ∧ ((0 : Int) <= c)) ∧ (c <= n)) ∧ (((r * (n + 1)) + c) < ((i * (n + 1)) + j))) -> (((0 : Int) <= (Znth ((r * (n + 1)) + c) table (0 : Int))) ∧ ((Znth ((r * (n + 1)) + c) table (0 : Int)) <= (Zpower (2) (((2 * r) + c))))))) ,
   (intArray.seg ( &( "f" ) ) (0 : Int) (((i * (n + 1)) + j) + 1) (table ++ ((Znth (retval_2 - (0 : Int)) table (0 : Int)) :: (@List.nil Int))))
@@ -400,7 +413,20 @@ forall (PreH1 : (retval_2 = (((i - 1) * (n + 1)) + (j + 1)))) (PreH2 : (retval =
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solve_safety_wit_19 : Prop :=
+noncomputable def solve_safety_wit_20 : Prop :=
+  forall (n : Int) (table : (List Int)) (i : Int) (j : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 = (((i - 1) * (n + 1)) + (j + 1)))) (PreH2 : (retval = ((i * (n + 1)) + j))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 7)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (j = (0 : Int))) (PreH8 : ((0 : Int) <= ((i * (n + 1)) + j))) (PreH9 : (((i * (n + 1)) + j) < ((n + 1) * (n + 1)))) (PreH10 : ((0 : Int) <= (((i - 1) * (n + 1)) + (j + 1)))) (PreH11 : ((((i - 1) * (n + 1)) + (j + 1)) < ((i * (n + 1)) + j))) (PreH12 : (StackTablePrefix n table ((i * (n + 1)) + j))) (PreH13 : forall (r : Int), forall (c : Int), (((((((0 : Int) <= r) ∧ (r <= n)) ∧ ((0 : Int) <= c)) ∧ (c <= n)) ∧ (((r * (n + 1)) + c) < ((i * (n + 1)) + j))) -> (((0 : Int) <= (Znth ((r * (n + 1)) + c) table (0 : Int))) ∧ ((Znth ((r * (n + 1)) + c) table (0 : Int)) <= (Zpower (2) (((2 * r) + c))))))) ,
+  (intArray.seg ( &( "f" ) ) (0 : Int) (((i * (n + 1)) + j) + 1) (table ++ ((Znth (retval_2 - (0 : Int)) table (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "f" ) ) (((i * (n + 1)) + j) + 1) ((n + 1) * (n + 1)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.undef_seg ( &( "f" ) ) ((n + 1) * (n + 1)) 64)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_21 : Prop :=
   forall (n : Int) (table : (List Int)) (i : Int) (j : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = ((i * (n + 1)) + (j - 1)))) (PreH2 : (retval_2 = (((i - 1) * (n + 1)) + (j + 1)))) (PreH3 : (retval = ((i * (n + 1)) + j))) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n <= 7)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= n)) (PreH10 : ((0 : Int) <= ((i * (n + 1)) + j))) (PreH11 : (((i * (n + 1)) + j) < ((n + 1) * (n + 1)))) (PreH12 : ((0 : Int) <= (((i - 1) * (n + 1)) + (j + 1)))) (PreH13 : ((((i - 1) * (n + 1)) + (j + 1)) < ((i * (n + 1)) + j))) (PreH14 : ((0 : Int) <= ((i * (n + 1)) + (j - 1)))) (PreH15 : (((i * (n + 1)) + (j - 1)) < ((i * (n + 1)) + j))) (PreH16 : (StackTablePrefix n table ((i * (n + 1)) + j))) (PreH17 : forall (r : Int), forall (c : Int), (((((((0 : Int) <= r) ∧ (r <= n)) ∧ ((0 : Int) <= c)) ∧ (c <= n)) ∧ (((r * (n + 1)) + c) < ((i * (n + 1)) + j))) -> (((0 : Int) <= (Znth ((r * (n + 1)) + c) table (0 : Int))) ∧ ((Znth ((r * (n + 1)) + c) table (0 : Int)) <= (Zpower (2) (((2 * r) + c))))))) ,
   (intArray.seg ( &( "f" ) ) (0 : Int) (((i * (n + 1)) + j) + 1) (table ++ (((Znth (retval_2 - (0 : Int)) table (0 : Int)) + (Znth (retval_3 - (0 : Int)) table (0 : Int))) :: (@List.nil Int))))
@@ -413,7 +439,20 @@ forall (PreH1 : (retval_3 = ((i * (n + 1)) + (j - 1)))) (PreH2 : (retval_2 = (((
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solve_safety_wit_20 : Prop :=
+noncomputable def solve_safety_wit_22 : Prop :=
+  forall (n : Int) (table : (List Int)) (i : Int) (j : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
+forall (PreH1 : (retval_3 = ((i * (n + 1)) + (j - 1)))) (PreH2 : (retval_2 = (((i - 1) * (n + 1)) + (j + 1)))) (PreH3 : (retval = ((i * (n + 1)) + j))) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n <= 7)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= n)) (PreH10 : ((0 : Int) <= ((i * (n + 1)) + j))) (PreH11 : (((i * (n + 1)) + j) < ((n + 1) * (n + 1)))) (PreH12 : ((0 : Int) <= (((i - 1) * (n + 1)) + (j + 1)))) (PreH13 : ((((i - 1) * (n + 1)) + (j + 1)) < ((i * (n + 1)) + j))) (PreH14 : ((0 : Int) <= ((i * (n + 1)) + (j - 1)))) (PreH15 : (((i * (n + 1)) + (j - 1)) < ((i * (n + 1)) + j))) (PreH16 : (StackTablePrefix n table ((i * (n + 1)) + j))) (PreH17 : forall (r : Int), forall (c : Int), (((((((0 : Int) <= r) ∧ (r <= n)) ∧ ((0 : Int) <= c)) ∧ (c <= n)) ∧ (((r * (n + 1)) + c) < ((i * (n + 1)) + j))) -> (((0 : Int) <= (Znth ((r * (n + 1)) + c) table (0 : Int))) ∧ ((Znth ((r * (n + 1)) + c) table (0 : Int)) <= (Zpower (2) (((2 * r) + c))))))) ,
+  (intArray.seg ( &( "f" ) ) (0 : Int) (((i * (n + 1)) + j) + 1) (table ++ (((Znth (retval_2 - (0 : Int)) table (0 : Int)) + (Znth (retval_3 - (0 : Int)) table (0 : Int))) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "f" ) ) (((i * (n + 1)) + j) + 1) ((n + 1) * (n + 1)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.undef_seg ( &( "f" ) ) ((n + 1) * (n + 1)) 64)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_23 : Prop :=
   forall (n : Int) (table : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j > n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 7)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= (n + 1))) (PreH8 : (StackTablePrefix n table ((i * (n + 1)) + j))) (PreH9 : forall (r : Int), forall (c : Int), (((((((0 : Int) <= r) ∧ (r <= n)) ∧ ((0 : Int) <= c)) ∧ (c <= n)) ∧ (((r * (n + 1)) + c) < ((i * (n + 1)) + j))) -> (((0 : Int) <= (Znth ((r * (n + 1)) + c) table (0 : Int))) ∧ ((Znth ((r * (n + 1)) + c) table (0 : Int)) <= (Zpower (2) (((2 * r) + c))))))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -425,7 +464,19 @@ forall (PreH1 : (j > n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 7)) (PreH4 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_21 : Prop :=
+noncomputable def solve_safety_wit_24 : Prop :=
+  forall (n : Int) (table : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : (j > n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 7)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= (n + 1))) (PreH8 : (StackTablePrefix n table ((i * (n + 1)) + j))) (PreH9 : forall (r : Int), forall (c : Int), (((((((0 : Int) <= r) ∧ (r <= n)) ∧ ((0 : Int) <= c)) ∧ (c <= n)) ∧ (((r * (n + 1)) + c) < ((i * (n + 1)) + j))) -> (((0 : Int) <= (Znth ((r * (n + 1)) + c) table (0 : Int))) ∧ ((Znth ((r * (n + 1)) + c) table (0 : Int)) <= (Zpower (2) (((2 * r) + c))))))) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg ( &( "f" ) ) (0 : Int) ((i * (n + 1)) + j) table)
+  ** (intArray.undef_seg ( &( "f" ) ) ((i * (n + 1)) + j) ((n + 1) * (n + 1)))
+  ** (intArray.undef_seg ( &( "f" ) ) ((n + 1) * (n + 1)) 64)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_25 : Prop :=
   forall (n : Int) (table : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= 7)) (PreH3 : ((0 : Int) <= (n * (n + 1)))) (PreH4 : ((n * (n + 1)) < ((n + 1) * (n + 1)))) (PreH5 : (StackSequenceCount n (Znth (n * (n + 1)) table (0 : Int)))) ,
   ((( &( "result" ) )) # Int |->_)
@@ -1227,6 +1278,10 @@ structure VC_Correct : Type where
   proof_of_solve_safety_wit_19 : solve_safety_wit_19
   proof_of_solve_safety_wit_20 : solve_safety_wit_20
   proof_of_solve_safety_wit_21 : solve_safety_wit_21
+  proof_of_solve_safety_wit_22 : solve_safety_wit_22
+  proof_of_solve_safety_wit_23 : solve_safety_wit_23
+  proof_of_solve_safety_wit_24 : solve_safety_wit_24
+  proof_of_solve_safety_wit_25 : solve_safety_wit_25
   proof_of_solve_return_wit_1 : solve_return_wit_1
   proof_of_solve_partial_solve_wit_1 : solve_partial_solve_wit_1
   proof_of_solve_partial_solve_wit_2 : solve_partial_solve_wit_2

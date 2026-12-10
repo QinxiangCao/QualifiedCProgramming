@@ -175,19 +175,19 @@ theorem proof_of_prim_safety_wit_56 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_
 theorem proof_of_prim_safety_wit_57 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_57 := by
   sorry
 
-theorem proof_of_prim_safety_wit_58_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_58_boot := by
+theorem proof_of_prim_safety_wit_58 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_58 := by
   sorry
 
-theorem proof_of_prim_safety_wit_59_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_59_boot := by
+theorem proof_of_prim_safety_wit_59 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_59 := by
   sorry
 
-theorem proof_of_prim_safety_wit_60_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_60_boot := by
+theorem proof_of_prim_safety_wit_60 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_60 := by
   sorry
 
-theorem proof_of_prim_safety_wit_61_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_61_boot := by
+theorem proof_of_prim_safety_wit_61 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_61 := by
   sorry
 
-theorem proof_of_prim_safety_wit_62_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_62_boot := by
+theorem proof_of_prim_safety_wit_62 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_62 := by
   sorry
 
 theorem proof_of_prim_safety_wit_63_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_63_boot := by
@@ -304,28 +304,28 @@ theorem proof_of_prim_safety_wit_99_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.
 theorem proof_of_prim_safety_wit_100_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_100_boot := by
   sorry
 
-theorem proof_of_prim_safety_wit_101_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_101_running := by
+theorem proof_of_prim_safety_wit_101_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_101_boot := by
   sorry
 
-theorem proof_of_prim_safety_wit_102_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_102_running := by
+theorem proof_of_prim_safety_wit_102_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_102_boot := by
   sorry
 
-theorem proof_of_prim_safety_wit_103_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_103_running := by
+theorem proof_of_prim_safety_wit_103_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_103_boot := by
   sorry
 
-theorem proof_of_prim_safety_wit_104_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_104_running := by
+theorem proof_of_prim_safety_wit_104_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_104_boot := by
   sorry
 
-theorem proof_of_prim_safety_wit_105_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_105_running := by
+theorem proof_of_prim_safety_wit_105_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_105_boot := by
   sorry
 
-theorem proof_of_prim_safety_wit_106_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_106_running := by
+theorem proof_of_prim_safety_wit_106_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_106_boot := by
   sorry
 
-theorem proof_of_prim_safety_wit_107_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_107_running := by
+theorem proof_of_prim_safety_wit_107_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_107_boot := by
   sorry
 
-theorem proof_of_prim_safety_wit_108_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_108_running := by
+theorem proof_of_prim_safety_wit_108_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_108_boot := by
   sorry
 
 theorem proof_of_prim_safety_wit_109_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_109_boot := by
@@ -334,7 +334,7 @@ theorem proof_of_prim_safety_wit_109_boot : SimpleC.EE.LLM_bench.Algorithms.Prim
 theorem proof_of_prim_safety_wit_110_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_110_boot := by
   sorry
 
-theorem proof_of_prim_safety_wit_111_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_111_running := by
+theorem proof_of_prim_safety_wit_111_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_111_boot := by
   sorry
 
 theorem proof_of_prim_safety_wit_112_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_112_running := by
@@ -361,16 +361,16 @@ theorem proof_of_prim_safety_wit_118_running : SimpleC.EE.LLM_bench.Algorithms.P
 theorem proof_of_prim_safety_wit_119_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_119_running := by
   sorry
 
-theorem proof_of_prim_safety_wit_120_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_120_running := by
+theorem proof_of_prim_safety_wit_120_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_120_boot := by
   sorry
 
-theorem proof_of_prim_safety_wit_121_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_121_running := by
+theorem proof_of_prim_safety_wit_121_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_121_boot := by
   sorry
 
-theorem proof_of_prim_safety_wit_122_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_122_running := by
+theorem proof_of_prim_safety_wit_122_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_122_boot := by
   sorry
 
-theorem proof_of_prim_safety_wit_123_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_123_running := by
+theorem proof_of_prim_safety_wit_123_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_123_boot := by
   sorry
 
 theorem proof_of_prim_safety_wit_124_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_124_running := by
@@ -383,6 +383,51 @@ theorem proof_of_prim_safety_wit_126_running : SimpleC.EE.LLM_bench.Algorithms.P
   sorry
 
 theorem proof_of_prim_safety_wit_127_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_127_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_128_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_128_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_129_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_129_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_130_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_130_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_131_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_131_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_132_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_132_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_133_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_133_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_134_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_134_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_135_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_135_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_136_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_136_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_137_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_137_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_138_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_138_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_139_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_139_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_140_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_140_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_141_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_141_running := by
+  sorry
+
+theorem proof_of_prim_safety_wit_142_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_safety_wit_142_running := by
   sorry
 
 theorem proof_of_prim_entail_wit_13_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_goal.prim_entail_wit_13_boot := by

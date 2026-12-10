@@ -1299,105 +1299,6 @@ Proof.
   - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_15_split_goal_1.
 Qed.
 
-Lemma proof_of_andrew_build_from_sorted_safety_wit_32_split_goal_1 : andrew_build_from_sorted_safety_wit_32_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  dump_pre_spatial.
-  assert (Hmember : forall j, 0 <= j < k -> In (Znth j hull_all inhabitant) sorted).
-  { intros j Hj. eapply (hull_point_in_sorted__upper_cross sorted lower before hull_all i k lower_n);
-      try assumption; try lia. unfold pointf_upper_capacity. repeat split; intros; lia. }
-  match goal with
-  | H : forall a b c : PointF, _ |- _ =>
-    pose proof (H (Znth (k-2) hull_all inhabitant) (Znth (k-1) hull_all inhabitant)
-      (Znth i sorted inhabitant) ltac:(repeat split; first [apply Hmember; lia |
-        apply Znth_In_range__andrew; lia])) as Hfinite
-  end.
-  unfold pointf_cross in Hfinite. cbn [pointf_get_x pointf_get_y] in *.
-  tauto.
-Qed.
-
-Lemma proof_of_andrew_build_from_sorted_safety_wit_32_split_goal_2 : andrew_build_from_sorted_safety_wit_32_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  dump_pre_spatial. exact fp32_of_real_zero_finite__andrew.
-Qed.
-
-Lemma proof_of_andrew_build_from_sorted_safety_wit_32 : andrew_build_from_sorted_safety_wit_32.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_32_split_goal_1.
-  - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_32_split_goal_2.
-Qed.
-
-Lemma proof_of_andrew_build_from_sorted_safety_wit_33_split_goal_1 : andrew_build_from_sorted_safety_wit_33_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  dump_pre_spatial.
-  assert (Hmember : forall j, 0 <= j < k -> In (Znth j hull_all inhabitant) sorted).
-  { intros j Hj. eapply (hull_point_in_sorted__upper_cross sorted lower before hull_all i k lower_n);
-      try assumption; try lia. unfold pointf_upper_capacity. repeat split; intros; lia. }
-  match goal with
-  | H : forall a b c : PointF, _ |- _ =>
-    pose proof (H (Znth (k-2) hull_all inhabitant) (Znth (k-1) hull_all inhabitant)
-      (Znth i sorted inhabitant) ltac:(repeat split; first [apply Hmember; lia |
-        apply Znth_In_range__andrew; lia])) as Hfinite
-  end.
-  unfold pointf_cross in Hfinite. cbn [pointf_get_x pointf_get_y] in *.
-  tauto.
-Qed.
-
-Lemma proof_of_andrew_build_from_sorted_safety_wit_33 : andrew_build_from_sorted_safety_wit_33.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_33_split_goal_1.
-Qed.
-
-Lemma proof_of_andrew_build_from_sorted_safety_wit_34_split_goal_1 : andrew_build_from_sorted_safety_wit_34_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  dump_pre_spatial.
-  assert (Hmember : forall j, 0 <= j < k -> In (Znth j hull_all inhabitant) sorted).
-  { intros j Hj. eapply (hull_point_in_sorted__upper_cross sorted lower before hull_all i k lower_n);
-      try assumption; try lia. unfold pointf_upper_capacity. repeat split; intros; lia. }
-  match goal with
-  | H : forall a b c : PointF, _ |- _ =>
-    pose proof (H (Znth (k-2) hull_all inhabitant) (Znth (k-1) hull_all inhabitant)
-      (Znth i sorted inhabitant) ltac:(repeat split; first [apply Hmember; lia |
-        apply Znth_In_range__andrew; lia])) as Hfinite
-  end.
-  unfold pointf_cross in Hfinite. cbn [pointf_get_x pointf_get_y] in *.
-  tauto.
-Qed.
-
-Lemma proof_of_andrew_build_from_sorted_safety_wit_34 : andrew_build_from_sorted_safety_wit_34.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_34_split_goal_1.
-Qed.
-
-Lemma proof_of_andrew_build_from_sorted_safety_wit_35_split_goal_1 : andrew_build_from_sorted_safety_wit_35_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  dump_pre_spatial.
-  assert (Hmember : forall j, 0 <= j < k -> In (Znth j hull_all inhabitant) sorted).
-  { intros j Hj. eapply (hull_point_in_sorted__upper_cross sorted lower before hull_all i k lower_n);
-      try assumption; try lia. unfold pointf_upper_capacity. repeat split; intros; lia. }
-  match goal with
-  | H : forall a b c : PointF, _ |- _ =>
-    pose proof (H (Znth (k-2) hull_all inhabitant) (Znth (k-1) hull_all inhabitant)
-      (Znth i sorted inhabitant) ltac:(repeat split; first [apply Hmember; lia |
-        apply Znth_In_range__andrew; lia])) as Hfinite
-  end.
-  unfold pointf_cross in Hfinite. cbn [pointf_get_x pointf_get_y] in *.
-  tauto.
-Qed.
-
-Lemma proof_of_andrew_build_from_sorted_safety_wit_35 : andrew_build_from_sorted_safety_wit_35.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_35_split_goal_1.
-Qed.
-
 Lemma proof_of_andrew_build_from_sorted_safety_wit_37_split_goal_1 : andrew_build_from_sorted_safety_wit_37_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
@@ -1415,10 +1316,63 @@ Proof.
   tauto.
 Qed.
 
+Lemma proof_of_andrew_build_from_sorted_safety_wit_37_split_goal_2 : andrew_build_from_sorted_safety_wit_37_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+  dump_pre_spatial. exact fp32_of_real_zero_finite__andrew.
+Qed.
+
 Lemma proof_of_andrew_build_from_sorted_safety_wit_37 : andrew_build_from_sorted_safety_wit_37.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_37_split_goal_1.
+  - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_37_split_goal_2.
+Qed.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_38_split_goal_1 : andrew_build_from_sorted_safety_wit_38_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+  dump_pre_spatial.
+  assert (Hmember : forall j, 0 <= j < k -> In (Znth j hull_all inhabitant) sorted).
+  { intros j Hj. eapply (hull_point_in_sorted__upper_cross sorted lower before hull_all i k lower_n);
+      try assumption; try lia. unfold pointf_upper_capacity. repeat split; intros; lia. }
+  match goal with
+  | H : forall a b c : PointF, _ |- _ =>
+    pose proof (H (Znth (k-2) hull_all inhabitant) (Znth (k-1) hull_all inhabitant)
+      (Znth i sorted inhabitant) ltac:(repeat split; first [apply Hmember; lia |
+        apply Znth_In_range__andrew; lia])) as Hfinite
+  end.
+  unfold pointf_cross in Hfinite. cbn [pointf_get_x pointf_get_y] in *.
+  tauto.
+Qed.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_38 : andrew_build_from_sorted_safety_wit_38.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_38_split_goal_1.
+Qed.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_39_split_goal_1 : andrew_build_from_sorted_safety_wit_39_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+  dump_pre_spatial.
+  assert (Hmember : forall j, 0 <= j < k -> In (Znth j hull_all inhabitant) sorted).
+  { intros j Hj. eapply (hull_point_in_sorted__upper_cross sorted lower before hull_all i k lower_n);
+      try assumption; try lia. unfold pointf_upper_capacity. repeat split; intros; lia. }
+  match goal with
+  | H : forall a b c : PointF, _ |- _ =>
+    pose proof (H (Znth (k-2) hull_all inhabitant) (Znth (k-1) hull_all inhabitant)
+      (Znth i sorted inhabitant) ltac:(repeat split; first [apply Hmember; lia |
+        apply Znth_In_range__andrew; lia])) as Hfinite
+  end.
+  unfold pointf_cross in Hfinite. cbn [pointf_get_x pointf_get_y] in *.
+  tauto.
+Qed.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_39 : andrew_build_from_sorted_safety_wit_39.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_39_split_goal_1.
 Qed.
 
 Lemma proof_of_andrew_build_from_sorted_safety_wit_40_split_goal_1 : andrew_build_from_sorted_safety_wit_40_split_goal_1.
@@ -1444,7 +1398,7 @@ Proof.
   - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_40_split_goal_1.
 Qed.
 
-Lemma proof_of_andrew_build_from_sorted_safety_wit_41_split_goal_1 : andrew_build_from_sorted_safety_wit_41_split_goal_1.
+Lemma proof_of_andrew_build_from_sorted_safety_wit_42_split_goal_1 : andrew_build_from_sorted_safety_wit_42_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   dump_pre_spatial.
@@ -1461,13 +1415,13 @@ Proof.
   tauto.
 Qed.
 
-Lemma proof_of_andrew_build_from_sorted_safety_wit_41 : andrew_build_from_sorted_safety_wit_41.
+Lemma proof_of_andrew_build_from_sorted_safety_wit_42 : andrew_build_from_sorted_safety_wit_42.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_41_split_goal_1.
+  - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_42_split_goal_1.
 Qed.
 
-Lemma proof_of_andrew_build_from_sorted_safety_wit_43_split_goal_1 : andrew_build_from_sorted_safety_wit_43_split_goal_1.
+Lemma proof_of_andrew_build_from_sorted_safety_wit_45_split_goal_1 : andrew_build_from_sorted_safety_wit_45_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   dump_pre_spatial.
@@ -1484,10 +1438,56 @@ Proof.
   tauto.
 Qed.
 
-Lemma proof_of_andrew_build_from_sorted_safety_wit_43 : andrew_build_from_sorted_safety_wit_43.
+Lemma proof_of_andrew_build_from_sorted_safety_wit_45 : andrew_build_from_sorted_safety_wit_45.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_43_split_goal_1.
+  - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_45_split_goal_1.
+Qed.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_46_split_goal_1 : andrew_build_from_sorted_safety_wit_46_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+  dump_pre_spatial.
+  assert (Hmember : forall j, 0 <= j < k -> In (Znth j hull_all inhabitant) sorted).
+  { intros j Hj. eapply (hull_point_in_sorted__upper_cross sorted lower before hull_all i k lower_n);
+      try assumption; try lia. unfold pointf_upper_capacity. repeat split; intros; lia. }
+  match goal with
+  | H : forall a b c : PointF, _ |- _ =>
+    pose proof (H (Znth (k-2) hull_all inhabitant) (Znth (k-1) hull_all inhabitant)
+      (Znth i sorted inhabitant) ltac:(repeat split; first [apply Hmember; lia |
+        apply Znth_In_range__andrew; lia])) as Hfinite
+  end.
+  unfold pointf_cross in Hfinite. cbn [pointf_get_x pointf_get_y] in *.
+  tauto.
+Qed.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_46 : andrew_build_from_sorted_safety_wit_46.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_46_split_goal_1.
+Qed.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_48_split_goal_1 : andrew_build_from_sorted_safety_wit_48_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+  dump_pre_spatial.
+  assert (Hmember : forall j, 0 <= j < k -> In (Znth j hull_all inhabitant) sorted).
+  { intros j Hj. eapply (hull_point_in_sorted__upper_cross sorted lower before hull_all i k lower_n);
+      try assumption; try lia. unfold pointf_upper_capacity. repeat split; intros; lia. }
+  match goal with
+  | H : forall a b c : PointF, _ |- _ =>
+    pose proof (H (Znth (k-2) hull_all inhabitant) (Znth (k-1) hull_all inhabitant)
+      (Znth i sorted inhabitant) ltac:(repeat split; first [apply Hmember; lia |
+        apply Znth_In_range__andrew; lia])) as Hfinite
+  end.
+  unfold pointf_cross in Hfinite. cbn [pointf_get_x pointf_get_y] in *.
+  tauto.
+Qed.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_48 : andrew_build_from_sorted_safety_wit_48.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_andrew_build_from_sorted_safety_wit_48_split_goal_1.
 Qed.
 
 Lemma proof_of_andrew_build_from_sorted_entail_wit_1_split_goal_1 : andrew_build_from_sorted_entail_wit_1_split_goal_1.

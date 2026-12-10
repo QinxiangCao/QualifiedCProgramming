@@ -219,6 +219,15 @@ forall (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)) ,
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
+noncomputable def add1_2_safety_wit_2 : Prop :=
+  forall (v : Int) (x : Int) ,
+forall (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)) ,
+  ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((x) # Int |-> (v))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def add1_2_return_wit_1 : Prop :=
   forall (v : Int) (x : Int) ,
 forall (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)) ,
@@ -275,6 +284,7 @@ structure VC_Correct : Type where
   proof_of_add1_1_safety_wit_2 : add1_1_safety_wit_2
   proof_of_add1_1_return_wit_1 : add1_1_return_wit_1
   proof_of_add1_2_safety_wit_1 : add1_2_safety_wit_1
+  proof_of_add1_2_safety_wit_2 : add1_2_safety_wit_2
   proof_of_add1_2_return_wit_1 : add1_2_return_wit_1
   proof_of_add1_3_safety_wit_1 : add1_3_safety_wit_1
   proof_of_add1_3_safety_wit_2 : add1_3_safety_wit_2

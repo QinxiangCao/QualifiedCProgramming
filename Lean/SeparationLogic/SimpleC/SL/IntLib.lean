@@ -14,6 +14,9 @@ abbrev UINT64_MAX : Int := 18446744073709551615
 abbrev Zabs : Int -> Int := Z.abs
 abbrev Zgcd : Int -> Int -> Int := Z.gcd
 
+/-- C logical negation, returning an integer 0 or 1. -/
+def ZNotBool (x : Int) : Int := Bool.toInt (x == 0)
+
 def unsigned_last_nbits (x n : Int) : Int :=
   Z.modulo x (Z.pow 2 n)
 

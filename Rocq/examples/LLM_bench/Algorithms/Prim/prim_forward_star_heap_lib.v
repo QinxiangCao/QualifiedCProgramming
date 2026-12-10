@@ -1,8 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.Logic.ClassicalDescription.
+From Stdlib Require Import ZArith Lia List Permutation ClassicalDescription.
 From ListLib.Base Require Import Positional.
 Require Import ListLib.General.Length.
 From SimpleC.SL Require Import IntLib.

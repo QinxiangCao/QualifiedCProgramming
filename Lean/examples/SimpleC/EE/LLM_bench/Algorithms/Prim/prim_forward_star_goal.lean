@@ -955,6 +955,37 @@ forall (PreH1 : (i < m)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def prim_safety_wit_33 : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new_prefix : (List Int)) (l_to_new_prefix : (List Int)) (l_weight_new_prefix : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) ,
+forall (PreH1 : (i < m)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph_prefix i g l_from_new_prefix l_to_new_prefix l_weight_new_prefix)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
+  (intArray.seg weight_new (0 : Int) (((2 * i) + 1) + 1) ((l_weight_new_prefix ++ ((Znth i lw (0 : Int)) :: (@List.nil Int))) ++ ((Znth i lw (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg weight_new (((2 * i) + 1) + 1) (2 * m))
+  ** (intArray.full weight_arr m lw)
+  ** (intArray.seg to_new (0 : Int) (((2 * i) + 1) + 1) ((l_to_new_prefix ++ ((Znth i lt (0 : Int)) :: (@List.nil Int))) ++ ((Znth i lf (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg to_new (((2 * i) + 1) + 1) (2 * m))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.seg from_new (0 : Int) (((2 * i) + 1) + 1) ((l_from_new_prefix ++ ((Znth i lf (0 : Int)) :: (@List.nil Int))) ++ ((Znth i lt (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg from_new (((2 * i) + 1) + 1) (2 * m))
+  ** (intArray.full to_arr m lt)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_34 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new_prefix : (List Int)) (l_to_new_prefix : (List Int)) (l_weight_new_prefix : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (retval : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph_prefix i g l_from_new_prefix l_to_new_prefix l_weight_new_prefix)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "link" ) )) # Ptr |->_)
@@ -985,7 +1016,7 @@ forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1
   “ ((2 * m) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * m)) ”
 
-noncomputable def prim_safety_wit_34 : Prop :=
+noncomputable def prim_safety_wit_35 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new_prefix : (List Int)) (l_to_new_prefix : (List Int)) (l_weight_new_prefix : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (retval : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph_prefix i g l_from_new_prefix l_to_new_prefix l_weight_new_prefix)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "link" ) )) # Ptr |->_)
@@ -1016,7 +1047,7 @@ forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def prim_safety_wit_35 : Prop :=
+noncomputable def prim_safety_wit_36 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new_prefix : (List Int)) (l_to_new_prefix : (List Int)) (l_weight_new_prefix : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph_prefix i g l_from_new_prefix l_to_new_prefix l_weight_new_prefix)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.undef_full retval_2 (2 * m))
@@ -1048,7 +1079,7 @@ forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_36 : Prop :=
+noncomputable def prim_safety_wit_37 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1080,7 +1111,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_safety_wit_37 : Prop :=
+noncomputable def prim_safety_wit_38 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1113,7 +1144,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_38 : Prop :=
+noncomputable def prim_safety_wit_39 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.seg first (0 : Int) (i + 1) (((@repeat_Z Int) ((-1)) (i)) ++ ((-1) :: (@List.nil Int))))
@@ -1146,7 +1177,40 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_safety_wit_39 : Prop :=
+noncomputable def prim_safety_wit_40 : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
+  (intArray.seg first (0 : Int) (i + 1) (((@repeat_Z Int) ((-1)) (i)) ++ ((-1) :: (@List.nil Int))))
+  ** (intArray.undef_seg first (i + 1) n)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.undef_full link (2 * m))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_41 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1179,7 +1243,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_40 : Prop :=
+noncomputable def prim_safety_wit_42 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (2 * m))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH11 : (array_graph n m lf lt lw g)) (PreH12 : (PrimEnv g src)) (PreH13 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1212,7 +1276,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
   “ ((2 * m) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * m)) ”
 
-noncomputable def prim_safety_wit_41 : Prop :=
+noncomputable def prim_safety_wit_43 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (2 * m))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH11 : (array_graph n m lf lt lw g)) (PreH12 : (PrimEnv g src)) (PreH13 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1245,7 +1309,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def prim_safety_wit_42 : Prop :=
+noncomputable def prim_safety_wit_44 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
 forall (PreH1 : (i < (2 * m))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (2 * m))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1277,7 +1341,7 @@ forall (PreH1 : (i < (2 * m))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_safety_wit_43 : Prop :=
+noncomputable def prim_safety_wit_45 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
 forall (PreH1 : (i < (2 * m))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (2 * m))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1310,7 +1374,7 @@ forall (PreH1 : (i < (2 * m))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_44 : Prop :=
+noncomputable def prim_safety_wit_46 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
 forall (PreH1 : (i < (2 * m))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (2 * m))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.seg link (0 : Int) (i + 1) (((@repeat_Z Int) ((-1)) (i)) ++ ((-1) :: (@List.nil Int))))
@@ -1343,7 +1407,40 @@ forall (PreH1 : (i < (2 * m))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_safety_wit_45 : Prop :=
+noncomputable def prim_safety_wit_47 : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
+forall (PreH1 : (i < (2 * m))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (2 * m))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
+  (intArray.seg link (0 : Int) (i + 1) (((@repeat_Z Int) ((-1)) (i)) ++ ((-1) :: (@List.nil Int))))
+  ** (intArray.undef_seg link (i + 1) (2 * m))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n ((@repeat_Z Int) ((-1)) (n)))
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_48 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
 forall (PreH1 : (i >= (2 * m))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (2 * m))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1376,7 +1473,7 @@ forall (PreH1 : (i >= (2 * m))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_46 : Prop :=
+noncomputable def prim_safety_wit_49 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (2 * m))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH11 : (array_graph n m lf lt lw g)) (PreH12 : (PrimEnv g src)) (PreH13 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH14 : (first_link_matches_inserted_vertex_directed_edges g i l_from_new l_first l_link)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1408,7 +1505,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
   “ ((2 * m) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * m)) ”
 
-noncomputable def prim_safety_wit_47 : Prop :=
+noncomputable def prim_safety_wit_50 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (2 * m))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH11 : (array_graph n m lf lt lw g)) (PreH12 : (PrimEnv g src)) (PreH13 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH14 : (first_link_matches_inserted_vertex_directed_edges g i l_from_new l_first l_link)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1440,7 +1537,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def prim_safety_wit_48 : Prop :=
+noncomputable def prim_safety_wit_51 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (u : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < (2 * m))) (PreH8 : (u = ((@Znth Int) (i) (l_from_new) ((0 : Int))))) (PreH9 : ((0 : Int) <= u)) (PreH10 : (u < n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_inserted_vertex_directed_edges g i l_from_new l_first l_link)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.full link (2 * m) ((@replace_Znth Int) (i) ((Znth u l_first (0 : Int))) (l_link)))
@@ -1472,7 +1569,39 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_safety_wit_49 : Prop :=
+noncomputable def prim_safety_wit_52 : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (u : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) ,
+forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < (2 * m))) (PreH8 : (u = ((@Znth Int) (i) (l_from_new) ((0 : Int))))) (PreH9 : ((0 : Int) <= u)) (PreH10 : (u < n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_inserted_vertex_directed_edges g i l_from_new l_first l_link)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
+  (intArray.full link (2 * m) ((@replace_Znth Int) (i) ((Znth u l_first (0 : Int))) (l_link)))
+  ** (intArray.full first n ((@replace_Znth Int) (u) (i) (l_first)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_53 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (i >= (2 * m))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (2 * m))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_inserted_vertex_directed_edges g i l_from_new l_first l_link)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.undef_full retval_3 n)
@@ -1510,7 +1639,7 @@ forall (PreH1 : (i >= (2 * m))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_50 : Prop :=
+noncomputable def prim_safety_wit_54 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1551,7 +1680,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
   “ (1000000000 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000000) ”
 
-noncomputable def prim_safety_wit_51 : Prop :=
+noncomputable def prim_safety_wit_55 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.seg lowcost (0 : Int) (i + 1) (((@repeat_Z Int) (1000000000) (i)) ++ (1000000000 :: (@List.nil Int))))
@@ -1592,7 +1721,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_52 : Prop :=
+noncomputable def prim_safety_wit_56 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.seg visited (0 : Int) (i + 1) (((@repeat_Z Int) ((0 : Int)) (i)) ++ ((0 : Int) :: (@List.nil Int))))
@@ -1632,7 +1761,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_safety_wit_53 : Prop :=
+noncomputable def prim_safety_wit_57 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.seg visited (0 : Int) (i + 1) (((@repeat_Z Int) ((0 : Int)) (i)) ++ ((0 : Int) :: (@List.nil Int))))
@@ -1673,7 +1802,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_54 : Prop :=
+noncomputable def prim_safety_wit_58 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.seg edge_parent (0 : Int) (i + 1) (((@repeat_Z Int) ((-1)) (i)) ++ ((-1) :: (@List.nil Int))))
@@ -1714,7 +1843,48 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_safety_wit_55 : Prop :=
+noncomputable def prim_safety_wit_59 : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
+  (intArray.seg edge_parent (0 : Int) (i + 1) (((@repeat_Z Int) ((-1)) (i)) ++ ((-1) :: (@List.nil Int))))
+  ** (intArray.undef_seg edge_parent (i + 1) n)
+  ** (intArray.seg visited (0 : Int) (i + 1) (((@repeat_Z Int) ((0 : Int)) (i)) ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg visited (i + 1) n)
+  ** (intArray.seg lowcost (0 : Int) (i + 1) (((@repeat_Z Int) (1000000000) (i)) ++ (1000000000 :: (@List.nil Int))))
+  ** (intArray.undef_seg lowcost (i + 1) n)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_60 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH9 : (array_graph n m lf lt lw g)) (PreH10 : (PrimEnv g src)) (PreH11 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH12 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH13 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1752,7 +1922,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_56 : Prop :=
+noncomputable def prim_safety_wit_61 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH9 : (array_graph n m lf lt lw g)) (PreH10 : (PrimEnv g src)) (PreH11 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH12 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH13 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1790,7 +1960,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_57 : Prop :=
+noncomputable def prim_safety_wit_62 : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH9 : (array_graph n m lf lt lw g)) (PreH10 : (PrimEnv g src)) (PreH11 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH12 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH13 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.full lowcost n ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))
@@ -1828,7 +1998,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_58_boot : Prop :=
+noncomputable def prim_safety_wit_63_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (i = (0 : Int))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH11 : (array_graph n m lf lt lw g)) (PreH12 : (PrimEnv g src)) (PreH13 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH14 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH15 : (2 <= n)) (PreH16 : (n < INT_MAX)) (PreH17 : (1 <= m)) (PreH18 : ((2 * m) < INT_MAX)) (PreH19 : (src = (0 : Int))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH23 : (array_graph n m lf lt lw g)) (PreH24 : (PrimEnv g src)) (PreH25 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH26 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH27 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1865,7 +2035,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1
 |--
   “ False ”
 
-noncomputable def prim_safety_wit_59_boot : Prop :=
+noncomputable def prim_safety_wit_64_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (i = (0 : Int))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH11 : (array_graph n m lf lt lw g)) (PreH12 : (PrimEnv g src)) (PreH13 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH14 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH15 : (2 <= n)) (PreH16 : (n < INT_MAX)) (PreH17 : (1 <= m)) (PreH18 : ((2 * m) < INT_MAX)) (PreH19 : (src = (0 : Int))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH23 : (array_graph n m lf lt lw g)) (PreH24 : (PrimEnv g src)) (PreH25 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH26 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH27 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "min" ) )) # Int |->_)
@@ -1904,7 +2074,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
   “ (1000000000 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000000) ”
 
-noncomputable def prim_safety_wit_60_boot : Prop :=
+noncomputable def prim_safety_wit_65_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (i = (0 : Int))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH11 : (array_graph n m lf lt lw g)) (PreH12 : (PrimEnv g src)) (PreH13 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH14 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH15 : (2 <= n)) (PreH16 : (n < INT_MAX)) (PreH17 : (1 <= m)) (PreH18 : ((2 * m) < INT_MAX)) (PreH19 : (src = (0 : Int))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH23 : (array_graph n m lf lt lw g)) (PreH24 : (PrimEnv g src)) (PreH25 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH26 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH27 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "minIndex" ) )) # Int |->_)
@@ -1943,7 +2113,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_safety_wit_61_boot : Prop :=
+noncomputable def prim_safety_wit_66_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (i = (0 : Int))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH11 : (array_graph n m lf lt lw g)) (PreH12 : (PrimEnv g src)) (PreH13 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH14 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH15 : (2 <= n)) (PreH16 : (n < INT_MAX)) (PreH17 : (1 <= m)) (PreH18 : ((2 * m) < INT_MAX)) (PreH19 : (src = (0 : Int))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH23 : (array_graph n m lf lt lw g)) (PreH24 : (PrimEnv g src)) (PreH25 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH26 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH27 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "minIndex" ) )) # Int |->_)
@@ -1983,7 +2153,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_62_boot : Prop :=
+noncomputable def prim_safety_wit_67_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (i : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (i = (0 : Int))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH11 : (array_graph n m lf lt lw g)) (PreH12 : (PrimEnv g src)) (PreH13 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH14 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH15 : (2 <= n)) (PreH16 : (n < INT_MAX)) (PreH17 : (1 <= m)) (PreH18 : ((2 * m) < INT_MAX)) (PreH19 : (src = (0 : Int))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH23 : (array_graph n m lf lt lw g)) (PreH24 : (PrimEnv g src)) (PreH25 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH26 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH27 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -2024,7 +2194,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_63_boot : Prop :=
+noncomputable def prim_safety_wit_68_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : (i = (0 : Int))) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH18 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH19 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH20 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH21 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH22 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH23 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) ,
   (intArray.full visited n l_visited)
@@ -2065,7 +2235,7 @@ forall (PreH1 : (j < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_64_boot : Prop :=
+noncomputable def prim_safety_wit_69_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (j : Int) (i : Int) (minIndex : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : (1 <= i)) (PreH17 : (i < n)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = i)) (PreH22 : (parent_edges_match_state g src s l_edge_parent)) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH24 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH25 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH26 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH27 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH28 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
   (intArray.full visited n l_visited)
@@ -2106,7 +2276,7 @@ forall (PreH1 : (j < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_65_boot : Prop :=
+noncomputable def prim_safety_wit_70_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (i = (0 : Int))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH20 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH21 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH22 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH23 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH24 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH25 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) ,
   (intArray.full lowcost n l_lowcost)
@@ -2147,7 +2317,48 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visite
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_safety_wit_66_boot : Prop :=
+noncomputable def prim_safety_wit_71_boot : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (i = (0 : Int))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH20 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH21 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH22 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH23 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH24 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH25 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) ,
+  (intArray.full lowcost n l_lowcost)
+  ** (intArray.full visited n l_visited)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "min" ) )) # Int |-> ((Znth j l_lowcost (0 : Int))))
+  ** ((( &( "minIndex" ) )) # Int |-> (j))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_72_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (j : Int) (i : Int) (minIndex : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH21 : (growing_subgraph_state g s)) (PreH22 : (visited_matches_state g s l_visited)) (PreH23 : ((state_vertex_count (s)) = i)) (PreH24 : (parent_edges_match_state g src s l_edge_parent)) (PreH25 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH26 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH27 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH28 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH29 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH30 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
   (intArray.full lowcost n l_lowcost)
@@ -2188,7 +2399,48 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visite
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_safety_wit_67_boot : Prop :=
+noncomputable def prim_safety_wit_73_boot : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (j : Int) (i : Int) (minIndex : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH21 : (growing_subgraph_state g s)) (PreH22 : (visited_matches_state g s l_visited)) (PreH23 : ((state_vertex_count (s)) = i)) (PreH24 : (parent_edges_match_state g src s l_edge_parent)) (PreH25 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH26 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH27 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH28 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH29 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH30 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
+  (intArray.full lowcost n l_lowcost)
+  ** (intArray.full visited n l_visited)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "minIndex" ) )) # Int |-> (j))
+  ** ((( &( "min" ) )) # Int |-> ((Znth j l_lowcost (0 : Int))))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_74_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (i = (0 : Int))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH20 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH21 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH22 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH23 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH24 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH25 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) ,
   (intArray.full lowcost n l_lowcost)
@@ -2229,7 +2481,48 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visit
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_safety_wit_68_boot : Prop :=
+noncomputable def prim_safety_wit_75_boot : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (i = (0 : Int))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH20 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH21 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH22 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH23 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH24 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH25 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) ,
+  (intArray.full lowcost n l_lowcost)
+  ** (intArray.full visited n l_visited)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "min" ) )) # Int |-> (min))
+  ** ((( &( "minIndex" ) )) # Int |-> (minIndex))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_76_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (j : Int) (i : Int) (minIndex : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH21 : (growing_subgraph_state g s)) (PreH22 : (visited_matches_state g s l_visited)) (PreH23 : ((state_vertex_count (s)) = i)) (PreH24 : (parent_edges_match_state g src s l_edge_parent)) (PreH25 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH26 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH27 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH28 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH29 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH30 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
   (intArray.full lowcost n l_lowcost)
@@ -2270,7 +2563,48 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visit
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_safety_wit_69_boot : Prop :=
+noncomputable def prim_safety_wit_77_boot : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (j : Int) (i : Int) (minIndex : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH21 : (growing_subgraph_state g s)) (PreH22 : (visited_matches_state g s l_visited)) (PreH23 : ((state_vertex_count (s)) = i)) (PreH24 : (parent_edges_match_state g src s l_edge_parent)) (PreH25 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH26 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH27 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH28 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH29 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH30 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
+  (intArray.full lowcost n l_lowcost)
+  ** (intArray.full visited n l_visited)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "minIndex" ) )) # Int |-> (minIndex))
+  ** ((( &( "min" ) )) # Int |-> (min))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_78_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m) < INT_MAX)) (PreH7 : (src = (0 : Int))) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= n)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH13 : (array_graph n m lf lt lw g)) (PreH14 : (PrimEnv g src)) (PreH15 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH16 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH17 : (i = (0 : Int))) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH19 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH20 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH21 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH22 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH23 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH24 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) ,
   (intArray.full visited n l_visited)
@@ -2311,7 +2645,48 @@ forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_safety_wit_70_boot : Prop :=
+noncomputable def prim_safety_wit_79_boot : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m) < INT_MAX)) (PreH7 : (src = (0 : Int))) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= n)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH13 : (array_graph n m lf lt lw g)) (PreH14 : (PrimEnv g src)) (PreH15 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH16 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH17 : (i = (0 : Int))) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH19 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH20 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH21 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH22 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH23 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH24 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) ,
+  (intArray.full visited n l_visited)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "min" ) )) # Int |-> (min))
+  ** ((( &( "minIndex" ) )) # Int |-> (minIndex))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_80_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (j : Int) (i : Int) (minIndex : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m) < INT_MAX)) (PreH7 : (src = (0 : Int))) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= n)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH13 : (array_graph n m lf lt lw g)) (PreH14 : (PrimEnv g src)) (PreH15 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH16 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH17 : (1 <= i)) (PreH18 : (i < n)) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH20 : (growing_subgraph_state g s)) (PreH21 : (visited_matches_state g s l_visited)) (PreH22 : ((state_vertex_count (s)) = i)) (PreH23 : (parent_edges_match_state g src s l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH26 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH27 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH28 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH29 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
   (intArray.full visited n l_visited)
@@ -2352,7 +2727,48 @@ forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_safety_wit_71_boot : Prop :=
+noncomputable def prim_safety_wit_81_boot : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (j : Int) (i : Int) (minIndex : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m) < INT_MAX)) (PreH7 : (src = (0 : Int))) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= n)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH13 : (array_graph n m lf lt lw g)) (PreH14 : (PrimEnv g src)) (PreH15 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH16 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH17 : (1 <= i)) (PreH18 : (i < n)) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH20 : (growing_subgraph_state g s)) (PreH21 : (visited_matches_state g s l_visited)) (PreH22 : ((state_vertex_count (s)) = i)) (PreH23 : (parent_edges_match_state g src s l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH26 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH27 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH28 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH29 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
+  (intArray.full visited n l_visited)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "minIndex" ) )) # Int |-> (minIndex))
+  ** ((( &( "min" ) )) # Int |-> (min))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_82_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : ((0 : Int) <= minIndex)) (PreH7 : (minIndex < n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH11 : (array_graph n m lf lt lw g)) (PreH12 : (PrimEnv g src)) (PreH13 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH14 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH15 : (1 <= i)) (PreH16 : (i < n)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH18 : (growing_subgraph_state g s)) (PreH19 : (visited_matches_state g s l_visited)) (PreH20 : ((state_vertex_count (s)) = i)) (PreH21 : (parent_edges_match_state g src s l_edge_parent)) (PreH22 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH23 : (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (minIndex ≠ (-1))) (PreH25 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH26 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH27 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2392,7 +2808,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_safety_wit_72_boot : Prop :=
+noncomputable def prim_safety_wit_83_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : ((0 : Int) <= minIndex)) (PreH7 : (minIndex < n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH11 : (array_graph n m lf lt lw g)) (PreH12 : (PrimEnv g src)) (PreH13 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH14 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH15 : (i = (0 : Int))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH17 : (min = (0 : Int))) (PreH18 : (minIndex = (0 : Int))) (PreH19 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH20 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH21 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2432,7 +2848,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_safety_wit_73_boot : Prop :=
+noncomputable def prim_safety_wit_84_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : ((0 : Int) <= minIndex)) (PreH7 : (minIndex < n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH11 : (array_graph n m lf lt lw g)) (PreH12 : (PrimEnv g src)) (PreH13 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH14 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH15 : (i = (0 : Int))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH17 : (min = (0 : Int))) (PreH18 : (minIndex = (0 : Int))) (PreH19 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH20 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH21 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2473,7 +2889,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_74_boot : Prop :=
+noncomputable def prim_safety_wit_85_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : ((0 : Int) <= minIndex)) (PreH7 : (minIndex < n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH11 : (array_graph n m lf lt lw g)) (PreH12 : (PrimEnv g src)) (PreH13 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH14 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH15 : (1 <= i)) (PreH16 : (i < n)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH18 : (growing_subgraph_state g s)) (PreH19 : (visited_matches_state g s l_visited)) (PreH20 : ((state_vertex_count (s)) = i)) (PreH21 : (parent_edges_match_state g src s l_edge_parent)) (PreH22 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH23 : (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (minIndex ≠ (-1))) (PreH25 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH26 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH27 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2514,7 +2930,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_75_boot : Prop :=
+noncomputable def prim_safety_wit_86_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (minIndex = (-1))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : (i = (0 : Int))) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH18 : (min = (0 : Int))) (PreH19 : (minIndex = (0 : Int))) (PreH20 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH21 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH22 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2554,7 +2970,7 @@ forall (PreH1 : (minIndex = (-1))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (P
 |--
   “ False ”
 
-noncomputable def prim_safety_wit_76_boot : Prop :=
+noncomputable def prim_safety_wit_87_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (minIndex = (-1))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : (1 <= i)) (PreH17 : (i < n)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = i)) (PreH22 : (parent_edges_match_state g src s l_edge_parent)) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (minIndex ≠ (-1))) (PreH26 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH28 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2594,7 +3010,7 @@ forall (PreH1 : (minIndex = (-1))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (P
 |--
   “ False ”
 
-noncomputable def prim_safety_wit_77_boot : Prop :=
+noncomputable def prim_safety_wit_88_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (minIndex ≠ (-1))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : (i = (0 : Int))) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH18 : (min = (0 : Int))) (PreH19 : (minIndex = (0 : Int))) (PreH20 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH21 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH22 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2635,7 +3051,7 @@ forall (PreH1 : (minIndex ≠ (-1))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_78_boot : Prop :=
+noncomputable def prim_safety_wit_89_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (s : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (minIndex ≠ (-1))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : (1 <= i)) (PreH17 : (i < n)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = i)) (PreH22 : (parent_edges_match_state g src s l_edge_parent)) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (minIndex ≠ (-1))) (PreH26 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH28 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2676,7 +3092,7 @@ forall (PreH1 : (minIndex ≠ (-1))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_79_boot : Prop :=
+noncomputable def prim_safety_wit_90_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : (minIndex ≠ (-1))) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH10 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : (i = (0 : Int))) (PreH17 : (min = (0 : Int))) (PreH18 : (minIndex = (0 : Int))) (PreH19 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH20 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH21 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH22 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH23 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH24 : ((state_vertex_count (s_after)) = (i + 1))) (PreH25 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH26 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2717,7 +3133,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_safety_wit_80_boot : Prop :=
+noncomputable def prim_safety_wit_91_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (x_u : Int) (x_v : Int) (s_next : St) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : (minIndex ≠ (-1))) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH10 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : (1 <= i)) (PreH17 : (i < n)) (PreH18 : (growing_subgraph_state g s)) (PreH19 : (visited_matches_state g s l_visited)) (PreH20 : ((state_vertex_count (s)) = i)) (PreH21 : (parent_edges_match_state g src s l_edge_parent)) (PreH22 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH23 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH24 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH25 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH26 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH27 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH28 : ((state_vertex_count (s_next)) = (i + 1))) (PreH29 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH30 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH31 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH32 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH33 : ((state_vertex_count (s_after)) = (i + 1))) (PreH34 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH35 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2758,7 +3174,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_safety_wit_81_boot : Prop :=
+noncomputable def prim_safety_wit_92_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (x_u : Int) (x_v : Int) (s_next : St) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : (minIndex ≠ (-1))) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH10 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : (1 <= i)) (PreH17 : (i < n)) (PreH18 : (growing_subgraph_state g s)) (PreH19 : (visited_matches_state g s l_visited)) (PreH20 : ((state_vertex_count (s)) = i)) (PreH21 : (parent_edges_match_state g src s l_edge_parent)) (PreH22 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH23 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH24 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH25 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH26 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH27 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH28 : ((state_vertex_count (s_next)) = (i + 1))) (PreH29 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH30 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH31 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH32 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH33 : ((state_vertex_count (s_after)) = (i + 1))) (PreH34 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH35 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2800,7 +3216,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_82_boot : Prop :=
+noncomputable def prim_safety_wit_93_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : (minIndex ≠ (-1))) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH10 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH16 : (i = (0 : Int))) (PreH17 : (min = (0 : Int))) (PreH18 : (minIndex = (0 : Int))) (PreH19 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH20 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH21 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH22 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH23 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH24 : ((state_vertex_count (s_after)) = (i + 1))) (PreH25 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH26 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2842,7 +3258,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_83_boot : Prop :=
+noncomputable def prim_safety_wit_94_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (x_u : Int) (x_v : Int) (s_next : St) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (current_e ≠ (-1))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (minIndex ≠ (-1))) (PreH8 : ((0 : Int) <= minIndex)) (PreH9 : (minIndex < n)) (PreH10 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH13 : (array_graph n m lf lt lw g)) (PreH14 : (PrimEnv g src)) (PreH15 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH16 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH17 : (1 <= i)) (PreH18 : (i < n)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = i)) (PreH22 : (parent_edges_match_state g src s l_edge_parent)) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH25 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH26 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH27 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH28 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH29 : ((state_vertex_count (s_next)) = (i + 1))) (PreH30 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH31 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH32 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH33 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH34 : ((state_vertex_count (s_after)) = (i + 1))) (PreH35 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH36 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2884,7 +3300,7 @@ forall (PreH1 : (current_e ≠ (-1))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_84_boot : Prop :=
+noncomputable def prim_safety_wit_95_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (current_e ≠ (-1))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (minIndex ≠ (-1))) (PreH8 : ((0 : Int) <= minIndex)) (PreH9 : (minIndex < n)) (PreH10 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH13 : (array_graph n m lf lt lw g)) (PreH14 : (PrimEnv g src)) (PreH15 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH16 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH17 : (i = (0 : Int))) (PreH18 : (min = (0 : Int))) (PreH19 : (minIndex = (0 : Int))) (PreH20 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH21 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH22 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH23 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH24 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH25 : ((state_vertex_count (s_after)) = (i + 1))) (PreH26 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH27 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2926,7 +3342,7 @@ forall (PreH1 : (current_e ≠ (-1))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_85_boot : Prop :=
+noncomputable def prim_safety_wit_96_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (x_u : Int) (x_v : Int) (s_next : St) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m) < INT_MAX)) (PreH7 : (src = (0 : Int))) (PreH8 : (minIndex ≠ (-1))) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : (growing_subgraph_state g s)) (PreH21 : (visited_matches_state g s l_visited)) (PreH22 : ((state_vertex_count (s)) = i)) (PreH23 : (parent_edges_match_state g src s l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH26 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH27 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH28 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH29 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH30 : ((state_vertex_count (s_next)) = (i + 1))) (PreH31 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH32 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH33 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH34 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH35 : ((state_vertex_count (s_after)) = (i + 1))) (PreH36 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH37 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2968,7 +3384,7 @@ forall (PreH1 : ((0 : Int) <= current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 
   “ ((2 * m) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * m)) ”
 
-noncomputable def prim_safety_wit_86_boot : Prop :=
+noncomputable def prim_safety_wit_97_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m) < INT_MAX)) (PreH7 : (src = (0 : Int))) (PreH8 : (minIndex ≠ (-1))) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (i = (0 : Int))) (PreH19 : (min = (0 : Int))) (PreH20 : (minIndex = (0 : Int))) (PreH21 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH22 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH23 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH24 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH25 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH26 : ((state_vertex_count (s_after)) = (i + 1))) (PreH27 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH28 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -3010,7 +3426,7 @@ forall (PreH1 : ((0 : Int) <= current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 
   “ ((2 * m) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * m)) ”
 
-noncomputable def prim_safety_wit_87_boot : Prop :=
+noncomputable def prim_safety_wit_98_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m) < INT_MAX)) (PreH7 : (src = (0 : Int))) (PreH8 : (minIndex ≠ (-1))) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (i = (0 : Int))) (PreH19 : (min = (0 : Int))) (PreH20 : (minIndex = (0 : Int))) (PreH21 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH22 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH23 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH24 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH25 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH26 : ((state_vertex_count (s_after)) = (i + 1))) (PreH27 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH28 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -3052,7 +3468,7 @@ forall (PreH1 : ((0 : Int) <= current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def prim_safety_wit_88_boot : Prop :=
+noncomputable def prim_safety_wit_99_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (x_u : Int) (x_v : Int) (s_next : St) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m) < INT_MAX)) (PreH7 : (src = (0 : Int))) (PreH8 : (minIndex ≠ (-1))) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : (growing_subgraph_state g s)) (PreH21 : (visited_matches_state g s l_visited)) (PreH22 : ((state_vertex_count (s)) = i)) (PreH23 : (parent_edges_match_state g src s l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH26 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH27 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH28 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH29 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH30 : ((state_vertex_count (s_next)) = (i + 1))) (PreH31 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH32 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH33 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH34 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH35 : ((state_vertex_count (s_after)) = (i + 1))) (PreH36 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH37 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -3094,7 +3510,7 @@ forall (PreH1 : ((0 : Int) <= current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def prim_safety_wit_89_boot : Prop :=
+noncomputable def prim_safety_wit_100_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (x_u : Int) (x_v : Int) (s_next : St) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (current_e < (2 * m))) (PreH2 : ((0 : Int) <= current_e)) (PreH3 : (current_e ≠ (-1))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : (minIndex ≠ (-1))) (PreH10 : ((0 : Int) <= minIndex)) (PreH11 : (minIndex < n)) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : (1 <= i)) (PreH20 : (i < n)) (PreH21 : (growing_subgraph_state g s)) (PreH22 : (visited_matches_state g s l_visited)) (PreH23 : ((state_vertex_count (s)) = i)) (PreH24 : (parent_edges_match_state g src s l_edge_parent)) (PreH25 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH26 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH28 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH29 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH30 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH31 : ((state_vertex_count (s_next)) = (i + 1))) (PreH32 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH33 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH34 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH35 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH38 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   (intArray.full weight_new (2 * m) l_weight_new)
@@ -3138,7 +3554,7 @@ forall (PreH1 : (current_e < (2 * m))) (PreH2 : ((0 : Int) <= current_e)) (PreH3
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_90_boot : Prop :=
+noncomputable def prim_safety_wit_101_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (current_e < (2 * m))) (PreH2 : ((0 : Int) <= current_e)) (PreH3 : (current_e ≠ (-1))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : (minIndex ≠ (-1))) (PreH10 : ((0 : Int) <= minIndex)) (PreH11 : (minIndex < n)) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : (i = (0 : Int))) (PreH20 : (min = (0 : Int))) (PreH21 : (minIndex = (0 : Int))) (PreH22 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH23 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH24 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH25 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH26 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH27 : ((state_vertex_count (s_after)) = (i + 1))) (PreH28 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH29 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   (intArray.full weight_new (2 * m) l_weight_new)
@@ -3182,7 +3598,7 @@ forall (PreH1 : (current_e < (2 * m))) (PreH2 : ((0 : Int) <= current_e)) (PreH3
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_91_boot : Prop :=
+noncomputable def prim_safety_wit_102_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((Znth current_e l_to_new (0 : Int)) < n)) (PreH2 : ((0 : Int) <= (Znth current_e l_to_new (0 : Int)))) (PreH3 : (current_e < (2 * m))) (PreH4 : ((0 : Int) <= current_e)) (PreH5 : (current_e ≠ (-1))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : (1 <= m)) (PreH9 : ((2 * m) < INT_MAX)) (PreH10 : (src = (0 : Int))) (PreH11 : (minIndex ≠ (-1))) (PreH12 : ((0 : Int) <= minIndex)) (PreH13 : (minIndex < n)) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH15 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH16 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH17 : (array_graph n m lf lt lw g)) (PreH18 : (PrimEnv g src)) (PreH19 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH20 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH21 : (i = (0 : Int))) (PreH22 : (min = (0 : Int))) (PreH23 : (minIndex = (0 : Int))) (PreH24 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH25 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH26 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH27 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH28 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH29 : ((state_vertex_count (s_after)) = (i + 1))) (PreH30 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH31 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   (intArray.full visited n ((@replace_Znth Int) (minIndex) (1) (l_visited)))
@@ -3226,7 +3642,7 @@ forall (PreH1 : ((Znth current_e l_to_new (0 : Int)) < n)) (PreH2 : ((0 : Int) <
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_92_boot : Prop :=
+noncomputable def prim_safety_wit_103_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (x_u : Int) (x_v : Int) (s_next : St) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((Znth current_e l_to_new (0 : Int)) < n)) (PreH2 : ((0 : Int) <= (Znth current_e l_to_new (0 : Int)))) (PreH3 : (current_e < (2 * m))) (PreH4 : ((0 : Int) <= current_e)) (PreH5 : (current_e ≠ (-1))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : (1 <= m)) (PreH9 : ((2 * m) < INT_MAX)) (PreH10 : (src = (0 : Int))) (PreH11 : (minIndex ≠ (-1))) (PreH12 : ((0 : Int) <= minIndex)) (PreH13 : (minIndex < n)) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH15 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH16 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH17 : (array_graph n m lf lt lw g)) (PreH18 : (PrimEnv g src)) (PreH19 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH20 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH21 : (1 <= i)) (PreH22 : (i < n)) (PreH23 : (growing_subgraph_state g s)) (PreH24 : (visited_matches_state g s l_visited)) (PreH25 : ((state_vertex_count (s)) = i)) (PreH26 : (parent_edges_match_state g src s l_edge_parent)) (PreH27 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH28 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH29 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH30 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH31 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH32 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH33 : ((state_vertex_count (s_next)) = (i + 1))) (PreH34 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH35 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH36 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH37 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH38 : ((state_vertex_count (s_after)) = (i + 1))) (PreH39 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH40 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   (intArray.full visited n ((@replace_Znth Int) (minIndex) (1) (l_visited)))
@@ -3270,7 +3686,7 @@ forall (PreH1 : ((Znth current_e l_to_new (0 : Int)) < n)) (PreH2 : ((0 : Int) <
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_93_boot : Prop :=
+noncomputable def prim_safety_wit_104_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((0 : Int) > current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m) < INT_MAX)) (PreH7 : (src = (0 : Int))) (PreH8 : (minIndex ≠ (-1))) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (i = (0 : Int))) (PreH19 : (min = (0 : Int))) (PreH20 : (minIndex = (0 : Int))) (PreH21 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH22 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH23 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH24 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH25 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH26 : ((state_vertex_count (s_after)) = (i + 1))) (PreH27 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH28 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -3311,7 +3727,7 @@ forall (PreH1 : ((0 : Int) > current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 :
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_safety_wit_94_boot : Prop :=
+noncomputable def prim_safety_wit_105_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((0 : Int) > current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m) < INT_MAX)) (PreH7 : (src = (0 : Int))) (PreH8 : (minIndex ≠ (-1))) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (i = (0 : Int))) (PreH19 : (min = (0 : Int))) (PreH20 : (minIndex = (0 : Int))) (PreH21 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH22 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH23 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH24 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH25 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH26 : ((state_vertex_count (s_after)) = (i + 1))) (PreH27 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH28 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -3353,7 +3769,7 @@ forall (PreH1 : ((0 : Int) > current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_95_boot : Prop :=
+noncomputable def prim_safety_wit_106_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (x_u : Int) (x_v : Int) (s_next : St) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((0 : Int) > current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m) < INT_MAX)) (PreH7 : (src = (0 : Int))) (PreH8 : (minIndex ≠ (-1))) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : (growing_subgraph_state g s)) (PreH21 : (visited_matches_state g s l_visited)) (PreH22 : ((state_vertex_count (s)) = i)) (PreH23 : (parent_edges_match_state g src s l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH26 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH27 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH28 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH29 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH30 : ((state_vertex_count (s_next)) = (i + 1))) (PreH31 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH32 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH33 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH34 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH35 : ((state_vertex_count (s_after)) = (i + 1))) (PreH36 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH37 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -3394,7 +3810,7 @@ forall (PreH1 : ((0 : Int) > current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 :
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_safety_wit_96_boot : Prop :=
+noncomputable def prim_safety_wit_107_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (x_u : Int) (x_v : Int) (s_next : St) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((0 : Int) > current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m) < INT_MAX)) (PreH7 : (src = (0 : Int))) (PreH8 : (minIndex ≠ (-1))) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : (growing_subgraph_state g s)) (PreH21 : (visited_matches_state g s l_visited)) (PreH22 : ((state_vertex_count (s)) = i)) (PreH23 : (parent_edges_match_state g src s l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH26 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH27 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH28 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH29 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH30 : ((state_vertex_count (s_next)) = (i + 1))) (PreH31 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH32 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH33 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH34 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH35 : ((state_vertex_count (s_after)) = (i + 1))) (PreH36 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH37 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -3436,7 +3852,7 @@ forall (PreH1 : ((0 : Int) > current_e)) (PreH2 : (current_e ≠ (-1))) (PreH3 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_97_boot : Prop :=
+noncomputable def prim_safety_wit_108_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (x_u : Int) (x_v : Int) (s_next : St) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (current_e >= (2 * m))) (PreH2 : ((0 : Int) <= current_e)) (PreH3 : (current_e ≠ (-1))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : (minIndex ≠ (-1))) (PreH10 : ((0 : Int) <= minIndex)) (PreH11 : (minIndex < n)) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : (1 <= i)) (PreH20 : (i < n)) (PreH21 : (growing_subgraph_state g s)) (PreH22 : (visited_matches_state g s l_visited)) (PreH23 : ((state_vertex_count (s)) = i)) (PreH24 : (parent_edges_match_state g src s l_edge_parent)) (PreH25 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH26 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH28 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH29 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH30 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH31 : ((state_vertex_count (s_next)) = (i + 1))) (PreH32 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH33 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH34 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH35 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH38 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -3476,451 +3892,451 @@ forall (PreH1 : (current_e >= (2 * m))) (PreH2 : ((0 : Int) <= current_e)) (PreH
   ** (intArray.full edge_parent n l_edge_parent_cur)
 |--
   “ (1 ≠ (INT_MIN)) ”
-
-noncomputable def prim_safety_wit_98_boot : Prop :=
-  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (x_u : Int) (x_v : Int) (s_next : St) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
-forall (PreH1 : (current_e >= (2 * m))) (PreH2 : ((0 : Int) <= current_e)) (PreH3 : (current_e ≠ (-1))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : (minIndex ≠ (-1))) (PreH10 : ((0 : Int) <= minIndex)) (PreH11 : (minIndex < n)) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : (1 <= i)) (PreH20 : (i < n)) (PreH21 : (growing_subgraph_state g s)) (PreH22 : (visited_matches_state g s l_visited)) (PreH23 : ((state_vertex_count (s)) = i)) (PreH24 : (parent_edges_match_state g src s l_edge_parent)) (PreH25 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH26 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH28 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH29 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH30 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH31 : ((state_vertex_count (s_next)) = (i + 1))) (PreH32 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH33 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH34 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH35 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH38 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
-  ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
-  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
-  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
-  ** ((( &( "j" ) )) # Int |-> (n))
-  ** ((( &( "minIndex" ) )) # Int |-> (minIndex))
-  ** ((( &( "cur_edge" ) )) # Int |-> (current_e))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "min" ) )) # Int |-> (min))
-  ** (intArray.full from_arr m lf)
-  ** (intArray.full to_arr m lt)
-  ** (intArray.full weight_arr m lw)
-  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
-  ** (intArray.undef_full out_u (n - 1))
-  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
-  ** (intArray.undef_full out_v (n - 1))
-  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
-  ** (intArray.undef_full out_wt (n - 1))
-  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
-  ** (intArray.full from_new (2 * m) l_from_new)
-  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
-  ** (intArray.full to_new (2 * m) l_to_new)
-  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
-  ** (intArray.full weight_new (2 * m) l_weight_new)
-  ** ((( &( "first" ) )) # Ptr |-> (first))
-  ** (intArray.full first n l_first)
-  ** ((( &( "link" ) )) # Ptr |-> (link))
-  ** (intArray.full link (2 * m) l_link)
-  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
-  ** (intArray.full lowcost n l_lowcost_cur)
-  ** ((( &( "visited" ) )) # Ptr |-> (visited))
-  ** (intArray.full visited n ((@replace_Znth Int) (minIndex) (1) (l_visited)))
-  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
-  ** (intArray.full edge_parent n l_edge_parent_cur)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
-
-noncomputable def prim_safety_wit_99_boot : Prop :=
-  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
-forall (PreH1 : (current_e >= (2 * m))) (PreH2 : ((0 : Int) <= current_e)) (PreH3 : (current_e ≠ (-1))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : (minIndex ≠ (-1))) (PreH10 : ((0 : Int) <= minIndex)) (PreH11 : (minIndex < n)) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : (i = (0 : Int))) (PreH20 : (min = (0 : Int))) (PreH21 : (minIndex = (0 : Int))) (PreH22 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH23 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH24 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH25 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH26 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH27 : ((state_vertex_count (s_after)) = (i + 1))) (PreH28 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH29 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
-  ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
-  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
-  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
-  ** ((( &( "j" ) )) # Int |-> (n))
-  ** ((( &( "minIndex" ) )) # Int |-> (minIndex))
-  ** ((( &( "cur_edge" ) )) # Int |-> (current_e))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "min" ) )) # Int |-> (min))
-  ** (intArray.full from_arr m lf)
-  ** (intArray.full to_arr m lt)
-  ** (intArray.full weight_arr m lw)
-  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
-  ** (intArray.undef_full out_u (n - 1))
-  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
-  ** (intArray.undef_full out_v (n - 1))
-  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
-  ** (intArray.undef_full out_wt (n - 1))
-  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
-  ** (intArray.full from_new (2 * m) l_from_new)
-  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
-  ** (intArray.full to_new (2 * m) l_to_new)
-  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
-  ** (intArray.full weight_new (2 * m) l_weight_new)
-  ** ((( &( "first" ) )) # Ptr |-> (first))
-  ** (intArray.full first n l_first)
-  ** ((( &( "link" ) )) # Ptr |-> (link))
-  ** (intArray.full link (2 * m) l_link)
-  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
-  ** (intArray.full lowcost n l_lowcost_cur)
-  ** ((( &( "visited" ) )) # Ptr |-> (visited))
-  ** (intArray.full visited n ((@replace_Znth Int) (minIndex) (1) (l_visited)))
-  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
-  ** (intArray.full edge_parent n l_edge_parent_cur)
-|--
-  “ (1 ≠ (INT_MIN)) ”
-
-noncomputable def prim_safety_wit_100_boot : Prop :=
-  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
-forall (PreH1 : (current_e >= (2 * m))) (PreH2 : ((0 : Int) <= current_e)) (PreH3 : (current_e ≠ (-1))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : (minIndex ≠ (-1))) (PreH10 : ((0 : Int) <= minIndex)) (PreH11 : (minIndex < n)) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : (i = (0 : Int))) (PreH20 : (min = (0 : Int))) (PreH21 : (minIndex = (0 : Int))) (PreH22 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH23 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH24 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH25 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH26 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH27 : ((state_vertex_count (s_after)) = (i + 1))) (PreH28 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH29 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
-  ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
-  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
-  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
-  ** ((( &( "j" ) )) # Int |-> (n))
-  ** ((( &( "minIndex" ) )) # Int |-> (minIndex))
-  ** ((( &( "cur_edge" ) )) # Int |-> (current_e))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "min" ) )) # Int |-> (min))
-  ** (intArray.full from_arr m lf)
-  ** (intArray.full to_arr m lt)
-  ** (intArray.full weight_arr m lw)
-  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
-  ** (intArray.undef_full out_u (n - 1))
-  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
-  ** (intArray.undef_full out_v (n - 1))
-  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
-  ** (intArray.undef_full out_wt (n - 1))
-  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
-  ** (intArray.full from_new (2 * m) l_from_new)
-  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
-  ** (intArray.full to_new (2 * m) l_to_new)
-  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
-  ** (intArray.full weight_new (2 * m) l_weight_new)
-  ** ((( &( "first" ) )) # Ptr |-> (first))
-  ** (intArray.full first n l_first)
-  ** ((( &( "link" ) )) # Ptr |-> (link))
-  ** (intArray.full link (2 * m) l_link)
-  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
-  ** (intArray.full lowcost n l_lowcost_cur)
-  ** ((( &( "visited" ) )) # Ptr |-> (visited))
-  ** (intArray.full visited n ((@replace_Znth Int) (minIndex) (1) (l_visited)))
-  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
-  ** (intArray.full edge_parent n l_edge_parent_cur)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
-
-noncomputable def prim_safety_wit_101_running : Prop :=
-  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
-forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (i = (0 : Int))) (PreH42 : (min = (0 : Int))) (PreH43 : (minIndex = (0 : Int))) (PreH44 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH45 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH46 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH47 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH48 : ((state_vertex_count (s_after)) = (i + 1))) (PreH49 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH50 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH51 : (growing_subgraph_state g s_after)) (PreH52 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH54 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
-  ((( &( "j" ) )) # Int |->_)
-  ** ((( &( "minIndex" ) )) # Int |-> ((-1)))
-  ** ((( &( "min" ) )) # Int |-> (1000000000))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
-  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
-  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
-  ** ((( &( "i" ) )) # Int |-> (i_2))
-  ** (intArray.full from_arr m lf)
-  ** (intArray.full to_arr m lt)
-  ** (intArray.full weight_arr m lw)
-  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
-  ** (intArray.undef_full out_u (n - 1))
-  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
-  ** (intArray.undef_full out_v (n - 1))
-  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
-  ** (intArray.undef_full out_wt (n - 1))
-  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
-  ** (intArray.full from_new (2 * m) l_from_new_2)
-  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
-  ** (intArray.full to_new (2 * m) l_to_new_2)
-  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
-  ** (intArray.full weight_new (2 * m) l_weight_new_2)
-  ** ((( &( "first" ) )) # Ptr |-> (first))
-  ** (intArray.full first n l_first_2)
-  ** ((( &( "link" ) )) # Ptr |-> (link))
-  ** (intArray.full link (2 * m) l_link_2)
-  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
-  ** (intArray.full lowcost n l_lowcost_2)
-  ** ((( &( "visited" ) )) # Ptr |-> (visited))
-  ** (intArray.full visited n l_visited_2)
-  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
-  ** (intArray.full edge_parent n l_edge_parent_2)
-|--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
-
-noncomputable def prim_safety_wit_102_running : Prop :=
-  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (x_u : Int) (x_v : Int) (s_next : St) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
-forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (1 <= i)) (PreH42 : (i < n)) (PreH43 : (growing_subgraph_state g s)) (PreH44 : (visited_matches_state g s l_visited)) (PreH45 : ((state_vertex_count (s)) = i)) (PreH46 : (parent_edges_match_state g src s l_edge_parent)) (PreH47 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH48 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH49 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH50 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH51 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH52 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : ((state_vertex_count (s_next)) = (i + 1))) (PreH54 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH55 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH56 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH57 : ((state_vertex_count (s_after)) = (i + 1))) (PreH58 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH59 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH60 : (growing_subgraph_state g s_after)) (PreH61 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH62 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH63 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
-  ((( &( "j" ) )) # Int |->_)
-  ** ((( &( "minIndex" ) )) # Int |-> ((-1)))
-  ** ((( &( "min" ) )) # Int |-> (1000000000))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
-  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
-  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
-  ** ((( &( "i" ) )) # Int |-> (i_2))
-  ** (intArray.full from_arr m lf)
-  ** (intArray.full to_arr m lt)
-  ** (intArray.full weight_arr m lw)
-  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
-  ** (intArray.undef_full out_u (n - 1))
-  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
-  ** (intArray.undef_full out_v (n - 1))
-  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
-  ** (intArray.undef_full out_wt (n - 1))
-  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
-  ** (intArray.full from_new (2 * m) l_from_new_2)
-  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
-  ** (intArray.full to_new (2 * m) l_to_new_2)
-  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
-  ** (intArray.full weight_new (2 * m) l_weight_new_2)
-  ** ((( &( "first" ) )) # Ptr |-> (first))
-  ** (intArray.full first n l_first_2)
-  ** ((( &( "link" ) )) # Ptr |-> (link))
-  ** (intArray.full link (2 * m) l_link_2)
-  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
-  ** (intArray.full lowcost n l_lowcost_2)
-  ** ((( &( "visited" ) )) # Ptr |-> (visited))
-  ** (intArray.full visited n l_visited_2)
-  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
-  ** (intArray.full edge_parent n l_edge_parent_2)
-|--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
-
-noncomputable def prim_safety_wit_103_running : Prop :=
-  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
-forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (i = (0 : Int))) (PreH42 : (min = (0 : Int))) (PreH43 : (minIndex = (0 : Int))) (PreH44 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH45 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH46 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH47 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH48 : ((state_vertex_count (s_after)) = (i + 1))) (PreH49 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH50 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH51 : (growing_subgraph_state g s_after)) (PreH52 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH54 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
-  ((( &( "minIndex" ) )) # Int |->_)
-  ** ((( &( "min" ) )) # Int |-> (1000000000))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
-  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
-  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
-  ** ((( &( "i" ) )) # Int |-> (i_2))
-  ** (intArray.full from_arr m lf)
-  ** (intArray.full to_arr m lt)
-  ** (intArray.full weight_arr m lw)
-  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
-  ** (intArray.undef_full out_u (n - 1))
-  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
-  ** (intArray.undef_full out_v (n - 1))
-  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
-  ** (intArray.undef_full out_wt (n - 1))
-  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
-  ** (intArray.full from_new (2 * m) l_from_new_2)
-  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
-  ** (intArray.full to_new (2 * m) l_to_new_2)
-  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
-  ** (intArray.full weight_new (2 * m) l_weight_new_2)
-  ** ((( &( "first" ) )) # Ptr |-> (first))
-  ** (intArray.full first n l_first_2)
-  ** ((( &( "link" ) )) # Ptr |-> (link))
-  ** (intArray.full link (2 * m) l_link_2)
-  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
-  ** (intArray.full lowcost n l_lowcost_2)
-  ** ((( &( "visited" ) )) # Ptr |-> (visited))
-  ** (intArray.full visited n l_visited_2)
-  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
-  ** (intArray.full edge_parent n l_edge_parent_2)
-|--
-  “ (1 ≠ (INT_MIN)) ”
-
-noncomputable def prim_safety_wit_104_running : Prop :=
-  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
-forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (i = (0 : Int))) (PreH42 : (min = (0 : Int))) (PreH43 : (minIndex = (0 : Int))) (PreH44 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH45 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH46 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH47 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH48 : ((state_vertex_count (s_after)) = (i + 1))) (PreH49 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH50 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH51 : (growing_subgraph_state g s_after)) (PreH52 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH54 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
-  ((( &( "minIndex" ) )) # Int |->_)
-  ** ((( &( "min" ) )) # Int |-> (1000000000))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
-  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
-  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
-  ** ((( &( "i" ) )) # Int |-> (i_2))
-  ** (intArray.full from_arr m lf)
-  ** (intArray.full to_arr m lt)
-  ** (intArray.full weight_arr m lw)
-  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
-  ** (intArray.undef_full out_u (n - 1))
-  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
-  ** (intArray.undef_full out_v (n - 1))
-  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
-  ** (intArray.undef_full out_wt (n - 1))
-  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
-  ** (intArray.full from_new (2 * m) l_from_new_2)
-  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
-  ** (intArray.full to_new (2 * m) l_to_new_2)
-  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
-  ** (intArray.full weight_new (2 * m) l_weight_new_2)
-  ** ((( &( "first" ) )) # Ptr |-> (first))
-  ** (intArray.full first n l_first_2)
-  ** ((( &( "link" ) )) # Ptr |-> (link))
-  ** (intArray.full link (2 * m) l_link_2)
-  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
-  ** (intArray.full lowcost n l_lowcost_2)
-  ** ((( &( "visited" ) )) # Ptr |-> (visited))
-  ** (intArray.full visited n l_visited_2)
-  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
-  ** (intArray.full edge_parent n l_edge_parent_2)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
-
-noncomputable def prim_safety_wit_105_running : Prop :=
-  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (x_u : Int) (x_v : Int) (s_next : St) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
-forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (1 <= i)) (PreH42 : (i < n)) (PreH43 : (growing_subgraph_state g s)) (PreH44 : (visited_matches_state g s l_visited)) (PreH45 : ((state_vertex_count (s)) = i)) (PreH46 : (parent_edges_match_state g src s l_edge_parent)) (PreH47 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH48 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH49 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH50 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH51 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH52 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : ((state_vertex_count (s_next)) = (i + 1))) (PreH54 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH55 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH56 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH57 : ((state_vertex_count (s_after)) = (i + 1))) (PreH58 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH59 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH60 : (growing_subgraph_state g s_after)) (PreH61 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH62 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH63 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
-  ((( &( "minIndex" ) )) # Int |->_)
-  ** ((( &( "min" ) )) # Int |-> (1000000000))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
-  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
-  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
-  ** ((( &( "i" ) )) # Int |-> (i_2))
-  ** (intArray.full from_arr m lf)
-  ** (intArray.full to_arr m lt)
-  ** (intArray.full weight_arr m lw)
-  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
-  ** (intArray.undef_full out_u (n - 1))
-  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
-  ** (intArray.undef_full out_v (n - 1))
-  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
-  ** (intArray.undef_full out_wt (n - 1))
-  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
-  ** (intArray.full from_new (2 * m) l_from_new_2)
-  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
-  ** (intArray.full to_new (2 * m) l_to_new_2)
-  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
-  ** (intArray.full weight_new (2 * m) l_weight_new_2)
-  ** ((( &( "first" ) )) # Ptr |-> (first))
-  ** (intArray.full first n l_first_2)
-  ** ((( &( "link" ) )) # Ptr |-> (link))
-  ** (intArray.full link (2 * m) l_link_2)
-  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
-  ** (intArray.full lowcost n l_lowcost_2)
-  ** ((( &( "visited" ) )) # Ptr |-> (visited))
-  ** (intArray.full visited n l_visited_2)
-  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
-  ** (intArray.full edge_parent n l_edge_parent_2)
-|--
-  “ (1 ≠ (INT_MIN)) ”
-
-noncomputable def prim_safety_wit_106_running : Prop :=
-  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (x_u : Int) (x_v : Int) (s_next : St) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
-forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (1 <= i)) (PreH42 : (i < n)) (PreH43 : (growing_subgraph_state g s)) (PreH44 : (visited_matches_state g s l_visited)) (PreH45 : ((state_vertex_count (s)) = i)) (PreH46 : (parent_edges_match_state g src s l_edge_parent)) (PreH47 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH48 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH49 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH50 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH51 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH52 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : ((state_vertex_count (s_next)) = (i + 1))) (PreH54 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH55 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH56 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH57 : ((state_vertex_count (s_after)) = (i + 1))) (PreH58 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH59 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH60 : (growing_subgraph_state g s_after)) (PreH61 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH62 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH63 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
-  ((( &( "minIndex" ) )) # Int |->_)
-  ** ((( &( "min" ) )) # Int |-> (1000000000))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
-  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
-  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
-  ** ((( &( "i" ) )) # Int |-> (i_2))
-  ** (intArray.full from_arr m lf)
-  ** (intArray.full to_arr m lt)
-  ** (intArray.full weight_arr m lw)
-  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
-  ** (intArray.undef_full out_u (n - 1))
-  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
-  ** (intArray.undef_full out_v (n - 1))
-  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
-  ** (intArray.undef_full out_wt (n - 1))
-  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
-  ** (intArray.full from_new (2 * m) l_from_new_2)
-  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
-  ** (intArray.full to_new (2 * m) l_to_new_2)
-  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
-  ** (intArray.full weight_new (2 * m) l_weight_new_2)
-  ** ((( &( "first" ) )) # Ptr |-> (first))
-  ** (intArray.full first n l_first_2)
-  ** ((( &( "link" ) )) # Ptr |-> (link))
-  ** (intArray.full link (2 * m) l_link_2)
-  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
-  ** (intArray.full lowcost n l_lowcost_2)
-  ** ((( &( "visited" ) )) # Ptr |-> (visited))
-  ** (intArray.full visited n l_visited_2)
-  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
-  ** (intArray.full edge_parent n l_edge_parent_2)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
-
-noncomputable def prim_safety_wit_107_running : Prop :=
-  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
-forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (i = (0 : Int))) (PreH42 : (min = (0 : Int))) (PreH43 : (minIndex = (0 : Int))) (PreH44 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH45 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH46 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH47 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH48 : ((state_vertex_count (s_after)) = (i + 1))) (PreH49 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH50 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH51 : (growing_subgraph_state g s_after)) (PreH52 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH54 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
-  ((( &( "min" ) )) # Int |->_)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
-  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
-  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
-  ** ((( &( "i" ) )) # Int |-> (i_2))
-  ** (intArray.full from_arr m lf)
-  ** (intArray.full to_arr m lt)
-  ** (intArray.full weight_arr m lw)
-  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
-  ** (intArray.undef_full out_u (n - 1))
-  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
-  ** (intArray.undef_full out_v (n - 1))
-  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
-  ** (intArray.undef_full out_wt (n - 1))
-  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
-  ** (intArray.full from_new (2 * m) l_from_new_2)
-  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
-  ** (intArray.full to_new (2 * m) l_to_new_2)
-  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
-  ** (intArray.full weight_new (2 * m) l_weight_new_2)
-  ** ((( &( "first" ) )) # Ptr |-> (first))
-  ** (intArray.full first n l_first_2)
-  ** ((( &( "link" ) )) # Ptr |-> (link))
-  ** (intArray.full link (2 * m) l_link_2)
-  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
-  ** (intArray.full lowcost n l_lowcost_2)
-  ** ((( &( "visited" ) )) # Ptr |-> (visited))
-  ** (intArray.full visited n l_visited_2)
-  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
-  ** (intArray.full edge_parent n l_edge_parent_2)
-|--
-  “ (1000000000 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1000000000) ”
-
-noncomputable def prim_safety_wit_108_running : Prop :=
-  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (x_u : Int) (x_v : Int) (s_next : St) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
-forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (1 <= i)) (PreH42 : (i < n)) (PreH43 : (growing_subgraph_state g s)) (PreH44 : (visited_matches_state g s l_visited)) (PreH45 : ((state_vertex_count (s)) = i)) (PreH46 : (parent_edges_match_state g src s l_edge_parent)) (PreH47 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH48 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH49 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH50 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH51 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH52 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : ((state_vertex_count (s_next)) = (i + 1))) (PreH54 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH55 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH56 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH57 : ((state_vertex_count (s_after)) = (i + 1))) (PreH58 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH59 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH60 : (growing_subgraph_state g s_after)) (PreH61 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH62 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH63 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
-  ((( &( "min" ) )) # Int |->_)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
-  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
-  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
-  ** ((( &( "i" ) )) # Int |-> (i_2))
-  ** (intArray.full from_arr m lf)
-  ** (intArray.full to_arr m lt)
-  ** (intArray.full weight_arr m lw)
-  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
-  ** (intArray.undef_full out_u (n - 1))
-  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
-  ** (intArray.undef_full out_v (n - 1))
-  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
-  ** (intArray.undef_full out_wt (n - 1))
-  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
-  ** (intArray.full from_new (2 * m) l_from_new_2)
-  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
-  ** (intArray.full to_new (2 * m) l_to_new_2)
-  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
-  ** (intArray.full weight_new (2 * m) l_weight_new_2)
-  ** ((( &( "first" ) )) # Ptr |-> (first))
-  ** (intArray.full first n l_first_2)
-  ** ((( &( "link" ) )) # Ptr |-> (link))
-  ** (intArray.full link (2 * m) l_link_2)
-  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
-  ** (intArray.full lowcost n l_lowcost_2)
-  ** ((( &( "visited" ) )) # Ptr |-> (visited))
-  ** (intArray.full visited n l_visited_2)
-  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
-  ** (intArray.full edge_parent n l_edge_parent_2)
-|--
-  “ (1000000000 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1000000000) ”
 
 noncomputable def prim_safety_wit_109_boot : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (x_u : Int) (x_v : Int) (s_next : St) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (current_e >= (2 * m))) (PreH2 : ((0 : Int) <= current_e)) (PreH3 : (current_e ≠ (-1))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : (minIndex ≠ (-1))) (PreH10 : ((0 : Int) <= minIndex)) (PreH11 : (minIndex < n)) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : (1 <= i)) (PreH20 : (i < n)) (PreH21 : (growing_subgraph_state g s)) (PreH22 : (visited_matches_state g s l_visited)) (PreH23 : ((state_vertex_count (s)) = i)) (PreH24 : (parent_edges_match_state g src s l_edge_parent)) (PreH25 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH26 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH28 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH29 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH30 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH31 : ((state_vertex_count (s_next)) = (i + 1))) (PreH32 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH33 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH34 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH35 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH38 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "j" ) )) # Int |-> (n))
+  ** ((( &( "minIndex" ) )) # Int |-> (minIndex))
+  ** ((( &( "cur_edge" ) )) # Int |-> (current_e))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "min" ) )) # Int |-> (min))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost_cur)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n ((@replace_Znth Int) (minIndex) (1) (l_visited)))
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent_cur)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_110_boot : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (current_e >= (2 * m))) (PreH2 : ((0 : Int) <= current_e)) (PreH3 : (current_e ≠ (-1))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : (minIndex ≠ (-1))) (PreH10 : ((0 : Int) <= minIndex)) (PreH11 : (minIndex < n)) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : (i = (0 : Int))) (PreH20 : (min = (0 : Int))) (PreH21 : (minIndex = (0 : Int))) (PreH22 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH23 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH24 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH25 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH26 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH27 : ((state_vertex_count (s_after)) = (i + 1))) (PreH28 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH29 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "j" ) )) # Int |-> (n))
+  ** ((( &( "minIndex" ) )) # Int |-> (minIndex))
+  ** ((( &( "cur_edge" ) )) # Int |-> (current_e))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "min" ) )) # Int |-> (min))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost_cur)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n ((@replace_Znth Int) (minIndex) (1) (l_visited)))
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent_cur)
+|--
+  “ (1 ≠ (INT_MIN)) ”
+
+noncomputable def prim_safety_wit_111_boot : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (current_e : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_cur : (List Int)) (l_edge_parent_cur : (List Int)) (s : St) (s_after : St) (minIndex : Int) (i : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (current_e >= (2 * m))) (PreH2 : ((0 : Int) <= current_e)) (PreH3 : (current_e ≠ (-1))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : (minIndex ≠ (-1))) (PreH10 : ((0 : Int) <= minIndex)) (PreH11 : (minIndex < n)) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : (i = (0 : Int))) (PreH20 : (min = (0 : Int))) (PreH21 : (minIndex = (0 : Int))) (PreH22 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH23 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH24 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH25 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH26 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH27 : ((state_vertex_count (s_after)) = (i + 1))) (PreH28 : (parent_edges_match_state g src s_after l_edge_parent_cur)) (PreH29 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex current_e l_lowcost l_edge_parent l_lowcost_cur l_edge_parent_cur)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "j" ) )) # Int |-> (n))
+  ** ((( &( "minIndex" ) )) # Int |-> (minIndex))
+  ** ((( &( "cur_edge" ) )) # Int |-> (current_e))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "min" ) )) # Int |-> (min))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost_cur)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n ((@replace_Znth Int) (minIndex) (1) (l_visited)))
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent_cur)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_112_running : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (i = (0 : Int))) (PreH42 : (min = (0 : Int))) (PreH43 : (minIndex = (0 : Int))) (PreH44 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH45 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH46 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH47 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH48 : ((state_vertex_count (s_after)) = (i + 1))) (PreH49 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH50 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH51 : (growing_subgraph_state g s_after)) (PreH52 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH54 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
+  ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "minIndex" ) )) # Int |-> ((-1)))
+  ** ((( &( "min" ) )) # Int |-> (1000000000))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i_2))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new_2)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new_2)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new_2)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first_2)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link_2)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost_2)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n l_visited_2)
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent_2)
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def prim_safety_wit_113_running : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (x_u : Int) (x_v : Int) (s_next : St) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (1 <= i)) (PreH42 : (i < n)) (PreH43 : (growing_subgraph_state g s)) (PreH44 : (visited_matches_state g s l_visited)) (PreH45 : ((state_vertex_count (s)) = i)) (PreH46 : (parent_edges_match_state g src s l_edge_parent)) (PreH47 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH48 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH49 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH50 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH51 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH52 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : ((state_vertex_count (s_next)) = (i + 1))) (PreH54 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH55 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH56 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH57 : ((state_vertex_count (s_after)) = (i + 1))) (PreH58 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH59 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH60 : (growing_subgraph_state g s_after)) (PreH61 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH62 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH63 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
+  ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "minIndex" ) )) # Int |-> ((-1)))
+  ** ((( &( "min" ) )) # Int |-> (1000000000))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i_2))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new_2)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new_2)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new_2)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first_2)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link_2)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost_2)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n l_visited_2)
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent_2)
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def prim_safety_wit_114_running : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (i = (0 : Int))) (PreH42 : (min = (0 : Int))) (PreH43 : (minIndex = (0 : Int))) (PreH44 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH45 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH46 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH47 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH48 : ((state_vertex_count (s_after)) = (i + 1))) (PreH49 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH50 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH51 : (growing_subgraph_state g s_after)) (PreH52 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH54 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
+  ((( &( "minIndex" ) )) # Int |->_)
+  ** ((( &( "min" ) )) # Int |-> (1000000000))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i_2))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new_2)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new_2)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new_2)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first_2)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link_2)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost_2)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n l_visited_2)
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent_2)
+|--
+  “ (1 ≠ (INT_MIN)) ”
+
+noncomputable def prim_safety_wit_115_running : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (i = (0 : Int))) (PreH42 : (min = (0 : Int))) (PreH43 : (minIndex = (0 : Int))) (PreH44 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH45 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH46 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH47 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH48 : ((state_vertex_count (s_after)) = (i + 1))) (PreH49 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH50 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH51 : (growing_subgraph_state g s_after)) (PreH52 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH54 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
+  ((( &( "minIndex" ) )) # Int |->_)
+  ** ((( &( "min" ) )) # Int |-> (1000000000))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i_2))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new_2)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new_2)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new_2)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first_2)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link_2)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost_2)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n l_visited_2)
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent_2)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_116_running : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (x_u : Int) (x_v : Int) (s_next : St) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (1 <= i)) (PreH42 : (i < n)) (PreH43 : (growing_subgraph_state g s)) (PreH44 : (visited_matches_state g s l_visited)) (PreH45 : ((state_vertex_count (s)) = i)) (PreH46 : (parent_edges_match_state g src s l_edge_parent)) (PreH47 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH48 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH49 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH50 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH51 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH52 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : ((state_vertex_count (s_next)) = (i + 1))) (PreH54 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH55 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH56 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH57 : ((state_vertex_count (s_after)) = (i + 1))) (PreH58 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH59 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH60 : (growing_subgraph_state g s_after)) (PreH61 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH62 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH63 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
+  ((( &( "minIndex" ) )) # Int |->_)
+  ** ((( &( "min" ) )) # Int |-> (1000000000))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i_2))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new_2)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new_2)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new_2)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first_2)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link_2)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost_2)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n l_visited_2)
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent_2)
+|--
+  “ (1 ≠ (INT_MIN)) ”
+
+noncomputable def prim_safety_wit_117_running : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (x_u : Int) (x_v : Int) (s_next : St) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (1 <= i)) (PreH42 : (i < n)) (PreH43 : (growing_subgraph_state g s)) (PreH44 : (visited_matches_state g s l_visited)) (PreH45 : ((state_vertex_count (s)) = i)) (PreH46 : (parent_edges_match_state g src s l_edge_parent)) (PreH47 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH48 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH49 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH50 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH51 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH52 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : ((state_vertex_count (s_next)) = (i + 1))) (PreH54 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH55 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH56 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH57 : ((state_vertex_count (s_after)) = (i + 1))) (PreH58 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH59 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH60 : (growing_subgraph_state g s_after)) (PreH61 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH62 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH63 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
+  ((( &( "minIndex" ) )) # Int |->_)
+  ** ((( &( "min" ) )) # Int |-> (1000000000))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i_2))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new_2)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new_2)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new_2)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first_2)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link_2)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost_2)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n l_visited_2)
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent_2)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_118_running : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (i = (0 : Int))) (PreH42 : (min = (0 : Int))) (PreH43 : (minIndex = (0 : Int))) (PreH44 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH45 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH46 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH47 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH48 : ((state_vertex_count (s_after)) = (i + 1))) (PreH49 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH50 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH51 : (growing_subgraph_state g s_after)) (PreH52 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH54 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
+  ((( &( "min" ) )) # Int |->_)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i_2))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new_2)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new_2)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new_2)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first_2)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link_2)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost_2)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n l_visited_2)
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent_2)
+|--
+  “ (1000000000 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1000000000) ”
+
+noncomputable def prim_safety_wit_119_running : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (x_u : Int) (x_v : Int) (s_next : St) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (i_2 < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (1 <= i)) (PreH42 : (i < n)) (PreH43 : (growing_subgraph_state g s)) (PreH44 : (visited_matches_state g s l_visited)) (PreH45 : ((state_vertex_count (s)) = i)) (PreH46 : (parent_edges_match_state g src s l_edge_parent)) (PreH47 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH48 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH49 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH50 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH51 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH52 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : ((state_vertex_count (s_next)) = (i + 1))) (PreH54 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH55 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH56 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH57 : ((state_vertex_count (s_after)) = (i + 1))) (PreH58 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH59 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH60 : (growing_subgraph_state g s_after)) (PreH61 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH62 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH63 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
+  ((( &( "min" ) )) # Int |->_)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i_2))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new_2)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new_2)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new_2)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first_2)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link_2)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost_2)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n l_visited_2)
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent_2)
+|--
+  “ (1000000000 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1000000000) ”
+
+noncomputable def prim_safety_wit_120_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (minIndex ≠ (-1))) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (cur_edge = (-1))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH20 : (i = (0 : Int))) (PreH21 : (min = (0 : Int))) (PreH22 : (minIndex = (0 : Int))) (PreH23 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH24 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH25 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH26 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH27 : ((state_vertex_count (s_after)) = (i + 1))) (PreH28 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH29 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH30 : (growing_subgraph_state g s_after)) (PreH31 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH32 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH33 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -3958,7 +4374,45 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_safety_wit_110_boot : Prop :=
+noncomputable def prim_safety_wit_121_boot : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (minIndex ≠ (-1))) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (cur_edge = (-1))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH20 : (i = (0 : Int))) (PreH21 : (min = (0 : Int))) (PreH22 : (minIndex = (0 : Int))) (PreH23 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH24 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH25 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH26 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH27 : ((state_vertex_count (s_after)) = (i + 1))) (PreH28 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH29 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH30 : (growing_subgraph_state g s_after)) (PreH31 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH32 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH33 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost_next)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n ((@replace_Znth Int) (minIndex) (1) (l_visited)))
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent_next)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_122_boot : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (x_u : Int) (x_v : Int) (s_next : St) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (minIndex ≠ (-1))) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (cur_edge = (-1))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH20 : (1 <= i)) (PreH21 : (i < n)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = i)) (PreH25 : (parent_edges_match_state g src s l_edge_parent)) (PreH26 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH27 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH28 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH29 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH30 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH31 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH32 : ((state_vertex_count (s_next)) = (i + 1))) (PreH33 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH34 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH35 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH38 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH39 : (growing_subgraph_state g s_after)) (PreH40 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH41 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH42 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -3996,7 +4450,45 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_safety_wit_111_running : Prop :=
+noncomputable def prim_safety_wit_123_boot : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (x_u : Int) (x_v : Int) (s_next : St) (min : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : ((2 * m) < INT_MAX)) (PreH5 : (src = (0 : Int))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (minIndex ≠ (-1))) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (cur_edge = (-1))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH20 : (1 <= i)) (PreH21 : (i < n)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = i)) (PreH25 : (parent_edges_match_state g src s l_edge_parent)) (PreH26 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH27 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH28 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH29 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH30 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH31 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH32 : ((state_vertex_count (s_next)) = (i + 1))) (PreH33 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH34 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH35 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH38 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH39 : (growing_subgraph_state g s_after)) (PreH40 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH41 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH42 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** (intArray.undef_full out_u (n - 1))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** (intArray.undef_full out_v (n - 1))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** (intArray.undef_full out_wt (n - 1))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost_next)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n ((@replace_Znth Int) (minIndex) (1) (l_visited)))
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+  ** (intArray.full edge_parent n l_edge_parent_next)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_124_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i_2 >= n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (i = (0 : Int))) (PreH42 : (min = (0 : Int))) (PreH43 : (minIndex = (0 : Int))) (PreH44 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH45 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH46 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH47 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH48 : ((state_vertex_count (s_after)) = (i + 1))) (PreH49 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH50 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH51 : (growing_subgraph_state g s_after)) (PreH52 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH54 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -4034,7 +4526,7 @@ forall (PreH1 : (i_2 >= n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_112_running : Prop :=
+noncomputable def prim_safety_wit_125_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (x_u : Int) (x_v : Int) (s_next : St) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i_2 >= n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (1 <= i)) (PreH42 : (i < n)) (PreH43 : (growing_subgraph_state g s)) (PreH44 : (visited_matches_state g s l_visited)) (PreH45 : ((state_vertex_count (s)) = i)) (PreH46 : (parent_edges_match_state g src s l_edge_parent)) (PreH47 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH48 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH49 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH50 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH51 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH52 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : ((state_vertex_count (s_next)) = (i + 1))) (PreH54 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH55 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH56 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH57 : ((state_vertex_count (s_after)) = (i + 1))) (PreH58 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH59 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH60 : (growing_subgraph_state g s_after)) (PreH61 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH62 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH63 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -4072,7 +4564,7 @@ forall (PreH1 : (i_2 >= n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_113_running : Prop :=
+noncomputable def prim_safety_wit_126_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i_2 >= n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (i = (0 : Int))) (PreH42 : (min = (0 : Int))) (PreH43 : (minIndex = (0 : Int))) (PreH44 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH45 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH46 : (l_edge_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH47 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH48 : ((state_vertex_count (s_after)) = (i + 1))) (PreH49 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH50 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH51 : (growing_subgraph_state g s_after)) (PreH52 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH54 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
   ((( &( "mst_idx" ) )) # Int |->_)
@@ -4111,7 +4603,7 @@ forall (PreH1 : (i_2 >= n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_114_running : Prop :=
+noncomputable def prim_safety_wit_127_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_lowcost_next : (List Int)) (l_edge_parent_next : (List Int)) (s : St) (s_after : St) (i : Int) (minIndex : Int) (cur_edge : Int) (x_u : Int) (x_v : Int) (s_next : St) (min : Int) (l_first_2 : (List Int)) (l_link_2 : (List Int)) (l_from_new_2 : (List Int)) (l_to_new_2 : (List Int)) (l_weight_new_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_visited_2 : (List Int)) (l_edge_parent_2 : (List Int)) (s_2 : St) (i_2 : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i_2 >= n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i_2)) (PreH8 : (i_2 <= n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000)))) (PreH12 : (array_graph n m lf lt lw g)) (PreH13 : (PrimEnv g src)) (PreH14 : (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2)) (PreH15 : (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2)) (PreH16 : (growing_subgraph_state g s_2)) (PreH17 : (visited_matches_state g s_2 l_visited_2)) (PreH18 : ((state_vertex_count (s_2)) = i_2)) (PreH19 : (parent_edges_match_state g src s_2 l_edge_parent_2)) (PreH20 : (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000)) (PreH21 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s_2 l_lowcost_2 l_edge_parent_2 1000000000))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH23 : (2 <= n)) (PreH24 : (n < INT_MAX)) (PreH25 : (1 <= m)) (PreH26 : ((2 * m) < INT_MAX)) (PreH27 : (src = (0 : Int))) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i < n)) (PreH30 : (minIndex ≠ (-1))) (PreH31 : ((0 : Int) <= minIndex)) (PreH32 : (minIndex < n)) (PreH33 : (cur_edge = (-1))) (PreH34 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH35 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH36 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH37 : (array_graph n m lf lt lw g)) (PreH38 : (PrimEnv g src)) (PreH39 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH40 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH41 : (1 <= i)) (PreH42 : (i < n)) (PreH43 : (growing_subgraph_state g s)) (PreH44 : (visited_matches_state g s l_visited)) (PreH45 : ((state_vertex_count (s)) = i)) (PreH46 : (parent_edges_match_state g src s l_edge_parent)) (PreH47 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH48 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH49 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH50 : (selected_parent_pair g s l_from_new l_to_new l_edge_parent minIndex x_u x_v)) (PreH51 : (selected_parent_add_to_mst g s s_next l_from_new l_to_new l_edge_parent minIndex)) (PreH52 : (visited_matches_state g s_next ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH53 : ((state_vertex_count (s_next)) = (i + 1))) (PreH54 : (parent_edges_match_state g src s_next l_edge_parent)) (PreH55 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) (PreH56 : (selected_state_after_add g src i n s s_after l_from_new l_to_new l_edge_parent l_lowcost l_visited minIndex)) (PreH57 : ((state_vertex_count (s_after)) = (i + 1))) (PreH58 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH59 : (scan_minIndex_adjacency_prefix_update g s_after l_from_new l_first l_link l_to_new l_weight_new minIndex cur_edge l_lowcost l_edge_parent l_lowcost_next l_edge_parent_next)) (PreH60 : (growing_subgraph_state g s_after)) (PreH61 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH62 : (parent_edges_match_state g src s_after l_edge_parent_next)) (PreH63 : (lowcost_parent_match g s_after l_lowcost_next l_edge_parent_next 1000000000)) ,
   ((( &( "mst_idx" ) )) # Int |->_)
@@ -4150,7 +4642,7 @@ forall (PreH1 : (i_2 >= n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_115_running : Prop :=
+noncomputable def prim_safety_wit_128_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (mst_idx <= (n - 1))) (PreH10 : (mst_idx = (i - 1))) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (growing_subgraph_state g s)) (PreH19 : (visited_matches_state g s l_visited)) (PreH20 : ((state_vertex_count (s)) = n)) (PreH21 : (parent_edges_match_state g src s l_edge_parent)) (PreH22 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH23 : (prim_state_graph_matches rg s)) (PreH24 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH25 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH26 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH27 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full edge_parent n l_edge_parent)
@@ -4191,7 +4683,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_safety_wit_116_running : Prop :=
+noncomputable def prim_safety_wit_129_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= m)) (PreH5 : ((2 * m) < INT_MAX)) (PreH6 : (src = (0 : Int))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (mst_idx <= (n - 1))) (PreH10 : (mst_idx = (i - 1))) (PreH11 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH14 : (array_graph n m lf lt lw g)) (PreH15 : (PrimEnv g src)) (PreH16 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH17 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH18 : (growing_subgraph_state g s)) (PreH19 : (visited_matches_state g s l_visited)) (PreH20 : ((state_vertex_count (s)) = n)) (PreH21 : (parent_edges_match_state g src s l_edge_parent)) (PreH22 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH23 : (prim_state_graph_matches rg s)) (PreH24 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH25 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH26 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH27 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full edge_parent n l_edge_parent)
@@ -4233,7 +4725,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_117_running : Prop :=
+noncomputable def prim_safety_wit_130_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((Znth i l_edge_parent (0 : Int)) = (-1))) (PreH2 : (i < n)) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m) < INT_MAX)) (PreH7 : (src = (0 : Int))) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (mst_idx <= (n - 1))) (PreH11 : (mst_idx = (i - 1))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = n)) (PreH22 : (parent_edges_match_state g src s l_edge_parent)) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (prim_state_graph_matches rg s)) (PreH25 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH26 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH27 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH28 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full edge_parent n l_edge_parent)
@@ -4274,7 +4766,7 @@ forall (PreH1 : ((Znth i l_edge_parent (0 : Int)) = (-1))) (PreH2 : (i < n)) (Pr
 |--
   “ False ”
 
-noncomputable def prim_safety_wit_118_running : Prop :=
+noncomputable def prim_safety_wit_131_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((Znth i l_edge_parent (0 : Int)) ≠ (-1))) (PreH2 : (i < n)) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m) < INT_MAX)) (PreH7 : (src = (0 : Int))) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (mst_idx <= (n - 1))) (PreH11 : (mst_idx = (i - 1))) (PreH12 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g)) (PreH16 : (PrimEnv g src)) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = n)) (PreH22 : (parent_edges_match_state g src s l_edge_parent)) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (prim_state_graph_matches rg s)) (PreH25 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH26 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH27 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH28 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full edge_parent n l_edge_parent)
@@ -4317,7 +4809,7 @@ forall (PreH1 : ((Znth i l_edge_parent (0 : Int)) ≠ (-1))) (PreH2 : (i < n)) (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_safety_wit_119_running : Prop :=
+noncomputable def prim_safety_wit_132_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((0 : Int) > (Znth i l_edge_parent (0 : Int)))) (PreH2 : ((Znth i l_edge_parent (0 : Int)) ≠ (-1))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : (1 <= i)) (PreH10 : (i <= n)) (PreH11 : (mst_idx <= (n - 1))) (PreH12 : (mst_idx = (i - 1))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH15 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH16 : (array_graph n m lf lt lw g)) (PreH17 : (PrimEnv g src)) (PreH18 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH19 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH20 : (growing_subgraph_state g s)) (PreH21 : (visited_matches_state g s l_visited)) (PreH22 : ((state_vertex_count (s)) = n)) (PreH23 : (parent_edges_match_state g src s l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (prim_state_graph_matches rg s)) (PreH26 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH27 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH28 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH29 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full edge_parent n l_edge_parent)
@@ -4359,7 +4851,7 @@ forall (PreH1 : ((0 : Int) > (Znth i l_edge_parent (0 : Int)))) (PreH2 : ((Znth 
 |--
   “ False ”
 
-noncomputable def prim_safety_wit_120_running : Prop :=
+noncomputable def prim_safety_wit_133_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= (Znth i l_edge_parent (0 : Int)))) (PreH2 : ((Znth i l_edge_parent (0 : Int)) ≠ (-1))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : (1 <= i)) (PreH10 : (i <= n)) (PreH11 : (mst_idx <= (n - 1))) (PreH12 : (mst_idx = (i - 1))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH15 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH16 : (array_graph n m lf lt lw g)) (PreH17 : (PrimEnv g src)) (PreH18 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH19 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH20 : (growing_subgraph_state g s)) (PreH21 : (visited_matches_state g s l_visited)) (PreH22 : ((state_vertex_count (s)) = n)) (PreH23 : (parent_edges_match_state g src s l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (prim_state_graph_matches rg s)) (PreH26 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH27 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH28 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH29 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full edge_parent n l_edge_parent)
@@ -4402,7 +4894,7 @@ forall (PreH1 : ((0 : Int) <= (Znth i l_edge_parent (0 : Int)))) (PreH2 : ((Znth
   “ ((2 * m) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * m)) ”
 
-noncomputable def prim_safety_wit_121_running : Prop :=
+noncomputable def prim_safety_wit_134_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= (Znth i l_edge_parent (0 : Int)))) (PreH2 : ((Znth i l_edge_parent (0 : Int)) ≠ (-1))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= m)) (PreH7 : ((2 * m) < INT_MAX)) (PreH8 : (src = (0 : Int))) (PreH9 : (1 <= i)) (PreH10 : (i <= n)) (PreH11 : (mst_idx <= (n - 1))) (PreH12 : (mst_idx = (i - 1))) (PreH13 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH15 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH16 : (array_graph n m lf lt lw g)) (PreH17 : (PrimEnv g src)) (PreH18 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH19 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH20 : (growing_subgraph_state g s)) (PreH21 : (visited_matches_state g s l_visited)) (PreH22 : ((state_vertex_count (s)) = n)) (PreH23 : (parent_edges_match_state g src s l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (prim_state_graph_matches rg s)) (PreH26 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH27 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH28 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH29 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full edge_parent n l_edge_parent)
@@ -4445,7 +4937,7 @@ forall (PreH1 : ((0 : Int) <= (Znth i l_edge_parent (0 : Int)))) (PreH2 : ((Znth
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def prim_safety_wit_122_running : Prop :=
+noncomputable def prim_safety_wit_135_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((Znth i l_edge_parent (0 : Int)) >= (2 * m))) (PreH2 : ((0 : Int) <= (Znth i l_edge_parent (0 : Int)))) (PreH3 : ((Znth i l_edge_parent (0 : Int)) ≠ (-1))) (PreH4 : (i < n)) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (1 <= m)) (PreH8 : ((2 * m) < INT_MAX)) (PreH9 : (src = (0 : Int))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (mst_idx <= (n - 1))) (PreH13 : (mst_idx = (i - 1))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH15 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH16 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH17 : (array_graph n m lf lt lw g)) (PreH18 : (PrimEnv g src)) (PreH19 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH20 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH21 : (growing_subgraph_state g s)) (PreH22 : (visited_matches_state g s l_visited)) (PreH23 : ((state_vertex_count (s)) = n)) (PreH24 : (parent_edges_match_state g src s l_edge_parent)) (PreH25 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH26 : (prim_state_graph_matches rg s)) (PreH27 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH28 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH29 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH30 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full edge_parent n l_edge_parent)
@@ -4487,7 +4979,7 @@ forall (PreH1 : ((Znth i l_edge_parent (0 : Int)) >= (2 * m))) (PreH2 : ((0 : In
 |--
   “ False ”
 
-noncomputable def prim_safety_wit_123_running : Prop :=
+noncomputable def prim_safety_wit_136_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((Znth i l_edge_parent (0 : Int)) < (2 * m))) (PreH2 : ((0 : Int) <= (Znth i l_edge_parent (0 : Int)))) (PreH3 : ((Znth i l_edge_parent (0 : Int)) ≠ (-1))) (PreH4 : (i < n)) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (1 <= m)) (PreH8 : ((2 * m) < INT_MAX)) (PreH9 : (src = (0 : Int))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (mst_idx <= (n - 1))) (PreH13 : (mst_idx = (i - 1))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH15 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH16 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH17 : (array_graph n m lf lt lw g)) (PreH18 : (PrimEnv g src)) (PreH19 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH20 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH21 : (growing_subgraph_state g s)) (PreH22 : (visited_matches_state g s l_visited)) (PreH23 : ((state_vertex_count (s)) = n)) (PreH24 : (parent_edges_match_state g src s l_edge_parent)) (PreH25 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH26 : (prim_state_graph_matches rg s)) (PreH27 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH28 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH29 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH30 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full edge_parent n l_edge_parent)
@@ -4530,7 +5022,7 @@ forall (PreH1 : ((Znth i l_edge_parent (0 : Int)) < (2 * m))) (PreH2 : ((0 : Int
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def prim_safety_wit_124_running : Prop :=
+noncomputable def prim_safety_wit_137_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : ((Znth i l_edge_parent (0 : Int)) < (2 * m))) (PreH2 : ((0 : Int) <= (Znth i l_edge_parent (0 : Int)))) (PreH3 : ((Znth i l_edge_parent (0 : Int)) ≠ (-1))) (PreH4 : (i < n)) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (1 <= m)) (PreH8 : ((2 * m) < INT_MAX)) (PreH9 : (src = (0 : Int))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (mst_idx <= (n - 1))) (PreH13 : (mst_idx = (i - 1))) (PreH14 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH15 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH16 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH17 : (array_graph n m lf lt lw g)) (PreH18 : (PrimEnv g src)) (PreH19 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH20 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH21 : (growing_subgraph_state g s)) (PreH22 : (visited_matches_state g s l_visited)) (PreH23 : ((state_vertex_count (s)) = n)) (PreH24 : (parent_edges_match_state g src s l_edge_parent)) (PreH25 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH26 : (prim_state_graph_matches rg s)) (PreH27 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH28 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH29 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH30 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full edge_parent n l_edge_parent)
@@ -4573,7 +5065,7 @@ forall (PreH1 : ((Znth i l_edge_parent (0 : Int)) < (2 * m))) (PreH2 : ((0 : Int
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_safety_wit_125_running : Prop :=
+noncomputable def prim_safety_wit_138_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (mst_idx >= (n - 1))) (PreH2 : ((Znth i l_edge_parent (0 : Int)) < (2 * m))) (PreH3 : ((0 : Int) <= (Znth i l_edge_parent (0 : Int)))) (PreH4 : ((Znth i l_edge_parent (0 : Int)) ≠ (-1))) (PreH5 : (i < n)) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : (1 <= m)) (PreH9 : ((2 * m) < INT_MAX)) (PreH10 : (src = (0 : Int))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (mst_idx <= (n - 1))) (PreH14 : (mst_idx = (i - 1))) (PreH15 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH16 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH17 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH18 : (array_graph n m lf lt lw g)) (PreH19 : (PrimEnv g src)) (PreH20 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH21 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = n)) (PreH25 : (parent_edges_match_state g src s l_edge_parent)) (PreH26 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH27 : (prim_state_graph_matches rg s)) (PreH28 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH29 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH30 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH31 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full edge_parent n l_edge_parent)
@@ -4615,7 +5107,7 @@ forall (PreH1 : (mst_idx >= (n - 1))) (PreH2 : ((Znth i l_edge_parent (0 : Int))
 |--
   “ False ”
 
-noncomputable def prim_safety_wit_126_running : Prop :=
+noncomputable def prim_safety_wit_139_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (mst_idx < (n - 1))) (PreH2 : ((Znth i l_edge_parent (0 : Int)) < (2 * m))) (PreH3 : ((0 : Int) <= (Znth i l_edge_parent (0 : Int)))) (PreH4 : ((Znth i l_edge_parent (0 : Int)) ≠ (-1))) (PreH5 : (i < n)) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : (1 <= m)) (PreH9 : ((2 * m) < INT_MAX)) (PreH10 : (src = (0 : Int))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (mst_idx <= (n - 1))) (PreH14 : (mst_idx = (i - 1))) (PreH15 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH16 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH17 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH18 : (array_graph n m lf lt lw g)) (PreH19 : (PrimEnv g src)) (PreH20 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH21 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = n)) (PreH25 : (parent_edges_match_state g src s l_edge_parent)) (PreH26 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH27 : (prim_state_graph_matches rg s)) (PreH28 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH29 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH30 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH31 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.seg out_wt (0 : Int) (mst_idx + 1) (l_out_wt ++ ((Znth (Znth i l_edge_parent (0 : Int)) l_weight_new (0 : Int)) :: (@List.nil Int))))
@@ -4658,7 +5150,50 @@ forall (PreH1 : (mst_idx < (n - 1))) (PreH2 : ((Znth i l_edge_parent (0 : Int)) 
   “ ((mst_idx + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (mst_idx + 1)) ”
 
-noncomputable def prim_safety_wit_127_running : Prop :=
+noncomputable def prim_safety_wit_140_running : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (mst_idx < (n - 1))) (PreH2 : ((Znth i l_edge_parent (0 : Int)) < (2 * m))) (PreH3 : ((0 : Int) <= (Znth i l_edge_parent (0 : Int)))) (PreH4 : ((Znth i l_edge_parent (0 : Int)) ≠ (-1))) (PreH5 : (i < n)) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : (1 <= m)) (PreH9 : ((2 * m) < INT_MAX)) (PreH10 : (src = (0 : Int))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (mst_idx <= (n - 1))) (PreH14 : (mst_idx = (i - 1))) (PreH15 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH16 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH17 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH18 : (array_graph n m lf lt lw g)) (PreH19 : (PrimEnv g src)) (PreH20 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH21 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = n)) (PreH25 : (parent_edges_match_state g src s l_edge_parent)) (PreH26 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH27 : (prim_state_graph_matches rg s)) (PreH28 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH29 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH30 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH31 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
+  (intArray.seg out_wt (0 : Int) (mst_idx + 1) (l_out_wt ++ ((Znth (Znth i l_edge_parent (0 : Int)) l_weight_new (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg out_wt (mst_idx + 1) (n - 1))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** (intArray.seg out_v (0 : Int) (mst_idx + 1) (l_out_v ++ ((Znth (Znth i l_edge_parent (0 : Int)) l_to_new (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg out_v (mst_idx + 1) (n - 1))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** (intArray.seg out_u (0 : Int) (mst_idx + 1) (l_out_u ++ ((Znth (Znth i l_edge_parent (0 : Int)) l_from_new (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg out_u (mst_idx + 1) (n - 1))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** (intArray.full edge_parent n l_edge_parent)
+  ** ((( &( "edge_id" ) )) # Int |-> ((Znth i l_edge_parent (0 : Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mst_idx" ) )) # Int |-> (mst_idx))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n l_visited)
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def prim_safety_wit_141_running : Prop :=
   forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
 forall (PreH1 : (mst_idx < (n - 1))) (PreH2 : ((Znth i l_edge_parent (0 : Int)) < (2 * m))) (PreH3 : ((0 : Int) <= (Znth i l_edge_parent (0 : Int)))) (PreH4 : ((Znth i l_edge_parent (0 : Int)) ≠ (-1))) (PreH5 : (i < n)) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : (1 <= m)) (PreH9 : ((2 * m) < INT_MAX)) (PreH10 : (src = (0 : Int))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (mst_idx <= (n - 1))) (PreH14 : (mst_idx = (i - 1))) (PreH15 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH16 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH17 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH18 : (array_graph n m lf lt lw g)) (PreH19 : (PrimEnv g src)) (PreH20 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH21 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = n)) (PreH25 : (parent_edges_match_state g src s l_edge_parent)) (PreH26 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH27 : (prim_state_graph_matches rg s)) (PreH28 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH29 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH30 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH31 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.seg out_wt (0 : Int) (mst_idx + 1) (l_out_wt ++ ((Znth (Znth i l_edge_parent (0 : Int)) l_weight_new (0 : Int)) :: (@List.nil Int))))
@@ -4699,6 +5234,48 @@ forall (PreH1 : (mst_idx < (n - 1))) (PreH2 : ((Znth i l_edge_parent (0 : Int)) 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def prim_safety_wit_142_running : Prop :=
+  forall (lf : (List Int)) (lt : (List Int)) (lw : (List Int)) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (from_arr : Int) (to_arr : Int) (weight_arr : Int) (n : Int) (m : Int) (l_first : (List Int)) (l_link : (List Int)) (l_from_new : (List Int)) (l_to_new : (List Int)) (l_weight_new : (List Int)) (l_lowcost : (List Int)) (l_visited : (List Int)) (l_edge_parent : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_wt : (List Int)) (s : St) (rg : G) (i : Int) (mst_idx : Int) (out_u : Int) (out_v : Int) (out_wt : Int) (from_new : Int) (to_new : Int) (weight_new : Int) (first : Int) (link : Int) (lowcost : Int) (visited : Int) (edge_parent : Int) ,
+forall (PreH1 : (mst_idx < (n - 1))) (PreH2 : ((Znth i l_edge_parent (0 : Int)) < (2 * m))) (PreH3 : ((0 : Int) <= (Znth i l_edge_parent (0 : Int)))) (PreH4 : ((Znth i l_edge_parent (0 : Int)) ≠ (-1))) (PreH5 : (i < n)) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : (1 <= m)) (PreH9 : ((2 * m) < INT_MAX)) (PreH10 : (src = (0 : Int))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (mst_idx <= (n - 1))) (PreH14 : (mst_idx = (i - 1))) (PreH15 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n)))) (PreH16 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n)))) (PreH17 : forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000)))) (PreH18 : (array_graph n m lf lt lw g)) (PreH19 : (PrimEnv g src)) (PreH20 : (directed_array_graph g l_from_new l_to_new l_weight_new)) (PreH21 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = n)) (PreH25 : (parent_edges_match_state g src s l_edge_parent)) (PreH26 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH27 : (prim_state_graph_matches rg s)) (PreH28 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new)) (PreH29 : forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH30 : ((i < n) -> (((0 : Int) <= ((@Znth Int) (i) (l_edge_parent) ((0 : Int)))) ∧ (((@Znth Int) (i) (l_edge_parent) ((0 : Int))) < (2 * m))))) (PreH31 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
+  (intArray.seg out_wt (0 : Int) (mst_idx + 1) (l_out_wt ++ ((Znth (Znth i l_edge_parent (0 : Int)) l_weight_new (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg out_wt (mst_idx + 1) (n - 1))
+  ** (intArray.full weight_new (2 * m) l_weight_new)
+  ** (intArray.seg out_v (0 : Int) (mst_idx + 1) (l_out_v ++ ((Znth (Znth i l_edge_parent (0 : Int)) l_to_new (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg out_v (mst_idx + 1) (n - 1))
+  ** (intArray.full to_new (2 * m) l_to_new)
+  ** (intArray.seg out_u (0 : Int) (mst_idx + 1) (l_out_u ++ ((Znth (Znth i l_edge_parent (0 : Int)) l_from_new (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg out_u (mst_idx + 1) (n - 1))
+  ** (intArray.full from_new (2 * m) l_from_new)
+  ** (intArray.full edge_parent n l_edge_parent)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
+  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
+  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "mst_idx" ) )) # Int |-> ((mst_idx + 1)))
+  ** (intArray.full from_arr m lf)
+  ** (intArray.full to_arr m lt)
+  ** (intArray.full weight_arr m lw)
+  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
+  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
+  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
+  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
+  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
+  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
+  ** ((( &( "first" ) )) # Ptr |-> (first))
+  ** (intArray.full first n l_first)
+  ** ((( &( "link" ) )) # Ptr |-> (link))
+  ** (intArray.full link (2 * m) l_link)
+  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
+  ** (intArray.full lowcost n l_lowcost)
+  ** ((( &( "visited" ) )) # Ptr |-> (visited))
+  ** (intArray.full visited n l_visited)
+  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def prim_entail_wit_1 : Prop :=
   (
@@ -13100,11 +13677,11 @@ structure VC_Correct : Type where
   proof_of_prim_safety_wit_55 : prim_safety_wit_55
   proof_of_prim_safety_wit_56 : prim_safety_wit_56
   proof_of_prim_safety_wit_57 : prim_safety_wit_57
-  proof_of_prim_safety_wit_58_boot : prim_safety_wit_58_boot
-  proof_of_prim_safety_wit_59_boot : prim_safety_wit_59_boot
-  proof_of_prim_safety_wit_60_boot : prim_safety_wit_60_boot
-  proof_of_prim_safety_wit_61_boot : prim_safety_wit_61_boot
-  proof_of_prim_safety_wit_62_boot : prim_safety_wit_62_boot
+  proof_of_prim_safety_wit_58 : prim_safety_wit_58
+  proof_of_prim_safety_wit_59 : prim_safety_wit_59
+  proof_of_prim_safety_wit_60 : prim_safety_wit_60
+  proof_of_prim_safety_wit_61 : prim_safety_wit_61
+  proof_of_prim_safety_wit_62 : prim_safety_wit_62
   proof_of_prim_safety_wit_63_boot : prim_safety_wit_63_boot
   proof_of_prim_safety_wit_64_boot : prim_safety_wit_64_boot
   proof_of_prim_safety_wit_65_boot : prim_safety_wit_65_boot
@@ -13143,17 +13720,17 @@ structure VC_Correct : Type where
   proof_of_prim_safety_wit_98_boot : prim_safety_wit_98_boot
   proof_of_prim_safety_wit_99_boot : prim_safety_wit_99_boot
   proof_of_prim_safety_wit_100_boot : prim_safety_wit_100_boot
-  proof_of_prim_safety_wit_101_running : prim_safety_wit_101_running
-  proof_of_prim_safety_wit_102_running : prim_safety_wit_102_running
-  proof_of_prim_safety_wit_103_running : prim_safety_wit_103_running
-  proof_of_prim_safety_wit_104_running : prim_safety_wit_104_running
-  proof_of_prim_safety_wit_105_running : prim_safety_wit_105_running
-  proof_of_prim_safety_wit_106_running : prim_safety_wit_106_running
-  proof_of_prim_safety_wit_107_running : prim_safety_wit_107_running
-  proof_of_prim_safety_wit_108_running : prim_safety_wit_108_running
+  proof_of_prim_safety_wit_101_boot : prim_safety_wit_101_boot
+  proof_of_prim_safety_wit_102_boot : prim_safety_wit_102_boot
+  proof_of_prim_safety_wit_103_boot : prim_safety_wit_103_boot
+  proof_of_prim_safety_wit_104_boot : prim_safety_wit_104_boot
+  proof_of_prim_safety_wit_105_boot : prim_safety_wit_105_boot
+  proof_of_prim_safety_wit_106_boot : prim_safety_wit_106_boot
+  proof_of_prim_safety_wit_107_boot : prim_safety_wit_107_boot
+  proof_of_prim_safety_wit_108_boot : prim_safety_wit_108_boot
   proof_of_prim_safety_wit_109_boot : prim_safety_wit_109_boot
   proof_of_prim_safety_wit_110_boot : prim_safety_wit_110_boot
-  proof_of_prim_safety_wit_111_running : prim_safety_wit_111_running
+  proof_of_prim_safety_wit_111_boot : prim_safety_wit_111_boot
   proof_of_prim_safety_wit_112_running : prim_safety_wit_112_running
   proof_of_prim_safety_wit_113_running : prim_safety_wit_113_running
   proof_of_prim_safety_wit_114_running : prim_safety_wit_114_running
@@ -13162,14 +13739,29 @@ structure VC_Correct : Type where
   proof_of_prim_safety_wit_117_running : prim_safety_wit_117_running
   proof_of_prim_safety_wit_118_running : prim_safety_wit_118_running
   proof_of_prim_safety_wit_119_running : prim_safety_wit_119_running
-  proof_of_prim_safety_wit_120_running : prim_safety_wit_120_running
-  proof_of_prim_safety_wit_121_running : prim_safety_wit_121_running
-  proof_of_prim_safety_wit_122_running : prim_safety_wit_122_running
-  proof_of_prim_safety_wit_123_running : prim_safety_wit_123_running
+  proof_of_prim_safety_wit_120_boot : prim_safety_wit_120_boot
+  proof_of_prim_safety_wit_121_boot : prim_safety_wit_121_boot
+  proof_of_prim_safety_wit_122_boot : prim_safety_wit_122_boot
+  proof_of_prim_safety_wit_123_boot : prim_safety_wit_123_boot
   proof_of_prim_safety_wit_124_running : prim_safety_wit_124_running
   proof_of_prim_safety_wit_125_running : prim_safety_wit_125_running
   proof_of_prim_safety_wit_126_running : prim_safety_wit_126_running
   proof_of_prim_safety_wit_127_running : prim_safety_wit_127_running
+  proof_of_prim_safety_wit_128_running : prim_safety_wit_128_running
+  proof_of_prim_safety_wit_129_running : prim_safety_wit_129_running
+  proof_of_prim_safety_wit_130_running : prim_safety_wit_130_running
+  proof_of_prim_safety_wit_131_running : prim_safety_wit_131_running
+  proof_of_prim_safety_wit_132_running : prim_safety_wit_132_running
+  proof_of_prim_safety_wit_133_running : prim_safety_wit_133_running
+  proof_of_prim_safety_wit_134_running : prim_safety_wit_134_running
+  proof_of_prim_safety_wit_135_running : prim_safety_wit_135_running
+  proof_of_prim_safety_wit_136_running : prim_safety_wit_136_running
+  proof_of_prim_safety_wit_137_running : prim_safety_wit_137_running
+  proof_of_prim_safety_wit_138_running : prim_safety_wit_138_running
+  proof_of_prim_safety_wit_139_running : prim_safety_wit_139_running
+  proof_of_prim_safety_wit_140_running : prim_safety_wit_140_running
+  proof_of_prim_safety_wit_141_running : prim_safety_wit_141_running
+  proof_of_prim_safety_wit_142_running : prim_safety_wit_142_running
   proof_of_prim_entail_wit_13_boot : prim_entail_wit_13_boot
   proof_of_prim_partial_solve_wit_1 : prim_partial_solve_wit_1
   proof_of_prim_partial_solve_wit_2 : prim_partial_solve_wit_2

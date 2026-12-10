@@ -20,6 +20,9 @@ main-root-relative and must be inside `QCP_examples/<collection>/...`. Other opt
 
 | Option | Meaning |
 |---|---|
+| `--backend rocq\|isabelle` | Backend, default Rocq; fixed after initialization |
+| `--isabelle-command-json <JSON>` | Isabelle command argv prefix, or use `QCP_ISABELLE_COMMAND` |
+| `--arch 32\|64`, `--endian big\|little` | Isabelle profile, default 32-bit big-endian |
 | `--formal-case-lib-policy present\|create\|absent` | Use an existing library, create a seed, or keep it absent; defaults according to the current file |
 | `--freeze-spec <function>` | Freeze a user-provided specification; repeat or use comma-separated names; omission assigns specification writing to the annotation owner |
 | `--max-witnesses-per-group <n>` | Positive integer; default 12 |
@@ -30,24 +33,32 @@ main-root-relative and must be inside `QCP_examples/<collection>/...`. Other opt
 | `--spec-hint` / `--preferred-hidden-property` / `--forbidden-pattern` / `--reference-case-hint` | Repeatable owner hints |
 | `--timestamp <YYYYMMDDhhmmss>` | Optional 14-digit run timestamp |
 
-## Current 18 commands
+## Public commands
 
 | Command | Arguments besides `--run` | Purpose |
 |---|---|---|
-| `init-run` | See above | Create a schema 4 run |
+| `init-run` | See above | Create a schema 5 program run |
+| `init-strategy-run` | `--case --strategy-source`, optional `--isabelle-session --include --dependency-file` and profile/command options | Create or select an independent Isabelle strategy run by input version; no annotation stage |
 | `step` | None | Read current facts and return actions, waiting, and blockers |
 | `claim-attempt` | `--next-action --owner` | Claim the current owner action; return its handoff and finalize invocation |
 | `finalize-delivery` | `--attempt --owner` | Record that the owner has stopped and directly perform all acceptance checks for its role |
 | `retry-round` | `--phase annotation\|vc-checking --reason --previous-attempt` | Execute the retry specified by the current action |
+| `retry-parent` | `--round --reason` | Explicitly retry the same proving round's whole-file check after infrastructure repair |
+| `retry-final-apply` | `--reason` | Retry the complete Isabelle publication check when no publication transaction is active; does not accept or publish proofs |
 | `unfreeze` | `--round` | Remove the current annotation's specification baseline constraint after user approval |
 | `dune-build` | None | Prepare dependencies with the selected native backend, then enter VC checking or empty proving |
+| `prepare-dependencies` | None | Check current Isabelle templates and dependencies; return independent strategy tasks when needed |
+| `prepare-strategy` | None | Generate and type-check an independent strategy, without certifying its proofs |
 | `vc-proving-preparing` | `--round` | Create current group copies and handoffs |
 | `vc-proving-verify` | `--round` | Read current groups, mechanically merge, and run the parent check |
 | `symexec` | `--round` | Let the annotation owner generate and publish outputs for its current task |
 | `coq-check` | `--round --target-kind`; group kinds also require `--group` | Development/exact checks |
 | `coq-debug` | `--round`; group owners also require `--group` | Check an authorized debug script/copy |
+| `check-proof` | Same arguments as `coq-check` | Backend-neutral library/group check |
+| `debug-proof` | `--round`; group owners also require `--group` | Backend-specific isolated diagnostic check |
 | `final-apply` | None | Recheck the latest candidate and publish with recovery support |
 | `final-check` | None | Check actual files, independent replay, and cleanup; success marks done |
+| `cleanup-generated` | None | Revalidate a completed Isabelle run and recoverably archive/remove its three generation metadata files |
 | `pause-run` | `--reason` | Pause the run while retaining task facts |
 | `cancel-action` | `--action --reason` | Validate the current/claimed action id and pause the run |
 | `resume-run` | None | Recompute actions after explicit resumption |
@@ -69,6 +80,5 @@ Results vary by command. Tool checks require both successful exit and JSON `pass
 run status and current actions. Exit code 0, an owner's `completed`, or one `valid` report does not
 mean the whole run is complete.
 
-There are no separate annotation/VC acceptance commands. Older-schema runs are not migrated; do not
-hand-edit their schema to continue. Recover with their original code or initialize a new run. After
-a user pause, `resume-run` requires explicit authorization to resume.
+There are no separate annotation/VC acceptance commands. Initialize tasks through the current CLI;
+do not hand-edit state schemas. After a user pause, `resume-run` requires explicit authorization.

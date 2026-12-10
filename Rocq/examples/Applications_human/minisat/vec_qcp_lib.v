@@ -6,10 +6,7 @@
     gets its predicates, its strategies ([vec_qcp.strategies]) and their
     proofs ([vec_qcp_strategy_proof.v]) from here. *)
 
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Strings.String.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import ZArith List String Psatz.
 From AUXLib Require Import ListLib.
 From SimpleC.SL Require Import SeparationLogic.
 From SimpleC.EE.Applications_human Require Export dynvec_lib.

@@ -10,6 +10,40 @@ From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_proof.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_goal.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_proof.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i8.[201]], void)%ctype :=
+  fun F =>
+ALL (_ : Inhabited (@list Z)),
+ALL (prefix_lengths: (@list Z)),
+HoareFun ([ * i32; i32;  * i8.[201]], void)%ctype
+  (fun '((_ as a), ((_ as n), (_ as out))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i prefix_lengths 0)) /\ ((Znth i prefix_lengths 0) <= 50))) ”
+  &&  “ (n = ((@Zlength Z) (prefix_lengths))) ”
+  &&  (IntArray.full a n prefix_lengths )
+  **  (CharArray2.undef_full out (n + 1 ) 201 )))
+  (fun '((_ as a), ((_ as n), (_ as out))) (_ : unit) =>
+  (EX (out_spec: (@list (@list Z)))  (out_rows: (@list (@list Z))) ,
+  “ (Spec prefix_lengths out_spec ) ”
+  &&  “ (((@Zlength (@list Z)) (out_spec)) = (n + 1 )) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < (n + 1 ))) -> (((@Zlength Z) ((Znth i out_spec inhabitant))) = 200)) ”
+  &&  “ (((@Zlength (@list Z)) (out_rows)) = (n + 1 )) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < (n + 1 ))) -> ((Znth i out_rows inhabitant) = ((@app Z) ((Znth i out_spec inhabitant)) (((@cons Z) (0) ((@nil Z))))))) ”
+  &&  (IntArray.full a n prefix_lengths )
+  **  (CharArray2.full out (n + 1 ) 201 out_rows )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -52,6 +86,19 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
 .
 
 Definition solver_safety_wit_4 :=
+forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (j: Z)  `(Inhabited (@list (@option Z))) (PreH1 : (j < 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i prefix_lengths 0)) /\ ((Znth i prefix_lengths 0) <= 50)))) (PreH6 : (0 <= j)) (PreH7 : (j <= 200)) (PreH8 : (InitialRowProgress n j rows )),
+  (CharArray2.mixed_full out (n + 1 ) 201 (Array2.replace_mixed_row (0) (((@replace_Znth (@option Z)) (j) (((@Some Z) (97))) ((Znth 0 rows inhabitant)))) (rows)) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.full a n prefix_lengths )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_5 :=
 forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (j: Z)  (PreH1 : (j < 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i prefix_lengths 0)) /\ ((Znth i prefix_lengths 0) <= 50)))) (PreH6 : (0 <= j)) (PreH7 : (j <= 200)) (PreH8 : (InitialRowProgress n j rows )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -64,7 +111,7 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_5 :=
+Definition solver_safety_wit_6 :=
 forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (j: Z)  (PreH1 : (j < 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i prefix_lengths 0)) /\ ((Znth i prefix_lengths 0) <= 50)))) (PreH6 : (0 <= j)) (PreH7 : (j <= 200)) (PreH8 : (InitialRowProgress n j rows )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -77,7 +124,7 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
   &&  “ ((INT_MIN) <= 97) ”
 .
 
-Definition solver_safety_wit_6 :=
+Definition solver_safety_wit_7 :=
 forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (j: Z)  (PreH1 : (j >= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i prefix_lengths 0)) /\ ((Znth i prefix_lengths 0) <= 50)))) (PreH6 : (0 <= j)) (PreH7 : (j <= 200)) (PreH8 : (InitialRowProgress n j rows )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -89,7 +136,7 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_8 :=
 forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (j: Z)  (PreH1 : (j >= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i prefix_lengths 0)) /\ ((Znth i prefix_lengths 0) <= 50)))) (PreH6 : (0 <= j)) (PreH7 : (j <= 200)) (PreH8 : (InitialRowProgress n j rows )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -101,7 +148,7 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
   &&  “ ((INT_MIN) <= 200) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
 forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (j: Z)  (PreH1 : (j >= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i prefix_lengths 0)) /\ ((Znth i prefix_lengths 0) <= 50)))) (PreH6 : (0 <= j)) (PreH7 : (j <= 200)) (PreH8 : (InitialRowProgress n j rows )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -113,7 +160,7 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_10 :=
 forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (j: Z)  `(Inhabited (@list (@option Z))) (PreH1 : (j >= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i prefix_lengths 0)) /\ ((Znth i prefix_lengths 0) <= 50)))) (PreH6 : (0 <= j)) (PreH7 : (j <= 200)) (PreH8 : (InitialRowProgress n j rows )),
   ((( &( "i" ) )) # Int  |->_)
   **  (CharArray2.mixed_full out (n + 1 ) 201 (Array2.replace_mixed_row (0) (((@replace_Znth (@option Z)) (200) (((@Some Z) (0))) ((Znth 0 rows inhabitant)))) (rows)) )
@@ -126,7 +173,7 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
 forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (ProducedRows prefix_lengths (i + 1 ) rows )),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -140,7 +187,7 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_12 :=
 forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (j: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH4 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (0 <= j)) (PreH8 : (j <= 201)) (PreH9 : (CopyProgress prefix_lengths i j rows )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -154,7 +201,7 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
   &&  “ ((INT_MIN) <= 200) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
 forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (j: Z)  `(Inhabited (@list (@option Z))) (PreH1 : (j <= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j <= 201)) (PreH10 : (CopyProgress prefix_lengths i j rows )),
   (CharArray2.mixed_full out (n + 1 ) 201 (Array2.replace_mixed_row ((i + 1 )) (((@replace_Znth (@option Z)) (j) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (j))))) ((Znth (i + 1 ) (Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (j) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (j))))) ((Znth i rows inhabitant)))) (rows)) inhabitant)))) ((Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (j) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (j))))) ((Znth i rows inhabitant)))) (rows)))) )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -168,41 +215,27 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_13 :=
-forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (j: Z)  (PreH1 : (j <= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j <= 201)) (PreH10 : (CopyProgress prefix_lengths i j rows )),
-  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  (IntArray.full a n prefix_lengths )
-  **  (CharArray2.mixed_full out (n + 1 ) 201 rows )
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
 Definition solver_safety_wit_14 :=
-forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (j: Z)  (PreH1 : (j <= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j <= 201)) (PreH10 : (CopyProgress prefix_lengths i j rows )),
-  ((( &( "n" ) )) # Int  |-> n)
+forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (j: Z)  `(Inhabited (@list (@option Z))) (PreH1 : (j <= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j <= 201)) (PreH10 : (CopyProgress prefix_lengths i j rows )),
+  (CharArray2.mixed_full out (n + 1 ) 201 (Array2.replace_mixed_row ((i + 1 )) (((@replace_Znth (@option Z)) (j) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (j))))) ((Znth (i + 1 ) (Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (j) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (j))))) ((Znth i rows inhabitant)))) (rows)) inhabitant)))) ((Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (j) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (j))))) ((Znth i rows inhabitant)))) (rows)))) )
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  (IntArray.full a n prefix_lengths )
-  **  (CharArray2.mixed_full out (n + 1 ) 201 rows )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_15 :=
-forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (k: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH4 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (k = (Znth i prefix_lengths 0))) (PreH8 : (0 <= k)) (PreH9 : (k <= 50)) (PreH10 : (CopyProgress prefix_lengths i 201 rows )),
+forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (j: Z)  (PreH1 : (j <= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j <= 201)) (PreH10 : (CopyProgress prefix_lengths i j rows )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "j" ) )) # Int  |-> j)
   **  (IntArray.full a n prefix_lengths )
   **  (CharArray2.mixed_full out (n + 1 ) 201 rows )
 |--
@@ -211,6 +244,34 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
 .
 
 Definition solver_safety_wit_16 :=
+forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (j: Z)  (PreH1 : (j <= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j <= 201)) (PreH10 : (CopyProgress prefix_lengths i j rows )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.full a n prefix_lengths )
+  **  (CharArray2.mixed_full out (n + 1 ) 201 rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_17 :=
+forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (k: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH4 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (k = (Znth i prefix_lengths 0))) (PreH8 : (0 <= k)) (PreH9 : (k <= 50)) (PreH10 : (CopyProgress prefix_lengths i 201 rows )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.full a n prefix_lengths )
+  **  (CharArray2.mixed_full out (n + 1 ) 201 rows )
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_18 :=
 forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (k: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH4 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (k = (Znth i prefix_lengths 0))) (PreH8 : (0 <= k)) (PreH9 : (k <= 50)) (PreH10 : (CopyProgress prefix_lengths i 201 rows )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -224,36 +285,8 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_17 :=
-forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (k: Z)  `(Inhabited (@list (@option Z))) (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH4 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (k = (Znth i prefix_lengths 0))) (PreH8 : (0 <= k)) (PreH9 : (k <= 50)) (PreH10 : (CopyProgress prefix_lengths i 201 rows )),
-  (CharArray2.mixed_full out (n + 1 ) 201 (Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (k) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (k))))) ((Znth i rows inhabitant)))) (rows)) )
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  (IntArray.full a n prefix_lengths )
-|--
-  “ (97 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 97) ”
-.
-
-Definition solver_safety_wit_18 :=
-forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (k: Z)  `(Inhabited (@list (@option Z))) (PreH1 : ((Array2.mixed_val ((Znth i rows inhabitant)) (k)) = 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths 0))) (PreH9 : (0 <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows )),
-  (CharArray2.mixed_full out (n + 1 ) 201 (Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (k) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (k))))) ((Znth i rows inhabitant)))) (rows)) )
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  (IntArray.full a n prefix_lengths )
-|--
-  “ (98 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 98) ”
-.
-
 Definition solver_safety_wit_19 :=
-forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (k: Z)  `(Inhabited (@list (@option Z))) (PreH1 : ((Array2.mixed_val ((Znth i rows inhabitant)) (k)) <> 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths 0))) (PreH9 : (0 <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows )),
+forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (k: Z)  `(Inhabited (@list (@option Z))) (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH4 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (k = (Znth i prefix_lengths 0))) (PreH8 : (0 <= k)) (PreH9 : (k <= 50)) (PreH10 : (CopyProgress prefix_lengths i 201 rows )),
   (CharArray2.mixed_full out (n + 1 ) 201 (Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (k) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (k))))) ((Znth i rows inhabitant)))) (rows)) )
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -268,6 +301,34 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
 
 Definition solver_safety_wit_20 :=
 forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (k: Z)  `(Inhabited (@list (@option Z))) (PreH1 : ((Array2.mixed_val ((Znth i rows inhabitant)) (k)) = 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths 0))) (PreH9 : (0 <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows )),
+  (CharArray2.mixed_full out (n + 1 ) 201 (Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (k) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (k))))) ((Znth i rows inhabitant)))) (rows)) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.full a n prefix_lengths )
+|--
+  “ (98 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 98) ”
+.
+
+Definition solver_safety_wit_21 :=
+forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (k: Z)  `(Inhabited (@list (@option Z))) (PreH1 : ((Array2.mixed_val ((Znth i rows inhabitant)) (k)) <> 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths 0))) (PreH9 : (0 <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows )),
+  (CharArray2.mixed_full out (n + 1 ) 201 (Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (k) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (k))))) ((Znth i rows inhabitant)))) (rows)) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.full a n prefix_lengths )
+|--
+  “ (97 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 97) ”
+.
+
+Definition solver_safety_wit_22 :=
+forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (k: Z)  `(Inhabited (@list (@option Z))) (PreH1 : ((Array2.mixed_val ((Znth i rows inhabitant)) (k)) = 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths 0))) (PreH9 : (0 <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows )),
   (CharArray2.mixed_full out (n + 1 ) 201 (Array2.replace_mixed_row ((i + 1 )) (((@replace_Znth (@option Z)) (k) (((@Some Z) (98))) ((Znth (i + 1 ) (Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (k) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (k))))) ((Znth i rows inhabitant)))) (rows)) inhabitant)))) ((Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (k) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (k))))) ((Znth i rows inhabitant)))) (rows)))) )
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -279,7 +340,20 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_23 :=
+forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (k: Z)  `(Inhabited (@list (@option Z))) (PreH1 : ((Array2.mixed_val ((Znth i rows inhabitant)) (k)) = 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths 0))) (PreH9 : (0 <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows )),
+  (CharArray2.mixed_full out (n + 1 ) 201 (Array2.replace_mixed_row ((i + 1 )) (((@replace_Znth (@option Z)) (k) (((@Some Z) (98))) ((Znth (i + 1 ) (Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (k) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (k))))) ((Znth i rows inhabitant)))) (rows)) inhabitant)))) ((Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (k) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (k))))) ((Znth i rows inhabitant)))) (rows)))) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full a n prefix_lengths )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_24 :=
 forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (k: Z)  `(Inhabited (@list (@option Z))) (PreH1 : ((Array2.mixed_val ((Znth i rows inhabitant)) (k)) <> 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths 0))) (PreH9 : (0 <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows )),
   (CharArray2.mixed_full out (n + 1 ) 201 (Array2.replace_mixed_row ((i + 1 )) (((@replace_Znth (@option Z)) (k) (((@Some Z) (97))) ((Znth (i + 1 ) (Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (k) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (k))))) ((Znth i rows inhabitant)))) (rows)) inhabitant)))) ((Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (k) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (k))))) ((Znth i rows inhabitant)))) (rows)))) )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -290,6 +364,19 @@ forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_25 :=
+forall (prefix_lengths: (@list Z)) (a: Z) (n: Z) (out: Z) (rows: (@list (@list (@option Z)))) (i: Z) (k: Z)  `(Inhabited (@list (@option Z))) (PreH1 : ((Array2.mixed_val ((Znth i rows inhabitant)) (k)) <> 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Z) (prefix_lengths)))) (PreH5 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((0 <= (Znth r prefix_lengths 0)) /\ ((Znth r prefix_lengths 0) <= 50)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths 0))) (PreH9 : (0 <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows )),
+  (CharArray2.mixed_full out (n + 1 ) 201 (Array2.replace_mixed_row ((i + 1 )) (((@replace_Znth (@option Z)) (k) (((@Some Z) (97))) ((Znth (i + 1 ) (Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (k) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (k))))) ((Znth i rows inhabitant)))) (rows)) inhabitant)))) ((Array2.replace_mixed_row (i) (((@replace_Znth (@option Z)) (k) (((@Some Z) ((Array2.mixed_val ((Znth i rows inhabitant)) (k))))) ((Znth i rows inhabitant)))) (rows)))) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full a n prefix_lengths )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -844,6 +931,10 @@ Axiom proof_of_solver_safety_wit_18 : solver_safety_wit_18.
 Axiom proof_of_solver_safety_wit_19 : solver_safety_wit_19.
 Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
 Axiom proof_of_solver_safety_wit_21 : solver_safety_wit_21.
+Axiom proof_of_solver_safety_wit_22 : solver_safety_wit_22.
+Axiom proof_of_solver_safety_wit_23 : solver_safety_wit_23.
+Axiom proof_of_solver_safety_wit_24 : solver_safety_wit_24.
+Axiom proof_of_solver_safety_wit_25 : solver_safety_wit_25.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

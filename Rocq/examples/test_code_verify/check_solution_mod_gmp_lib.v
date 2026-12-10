@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 Import ListNotations.
 Local Open Scope Z_scope.
 
@@ -8,7 +8,7 @@ Require Export SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib.
    is true exactly when all original augmented equations hold modulo p.
    No case-local predicate or assumption that the candidate is a solution. *)
 
-From Coq Require Import Lia.
+From Stdlib Require Import Lia.
 Lemma substitution_dot_step__substitution_math : forall l lx n M X i j,
   rep_matrix l n (n+1) M -> rep_vector lx n X ->
   0 <= i < n -> 0 <= j < n ->

@@ -3,6 +3,32 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.sieve_of_eratosthenes.sieve_of_eratosthenes_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solve.
+Definition default : naive_C_Rules.Spec ([i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (initial: (@list Z)),
+HoareFun ([i32;  * i32], void)%ctype
+  (fun '((_ as n), (_ as f)) =>
+  (“ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (((@Zlength Z) (initial)) = n) ”
+  &&  (IntArray.seg f 1 (n + 1 ) initial )))
+  (fun '((_ as n), (_ as f)) (_ : unit) =>
+  (EX (result: (@list Z)) ,
+  “ (PrimeIndicatorList n result ) ”
+  &&  (IntArray.seg f 1 (n + 1 ) result )))
+  F.
+End solve.
+End Specs.
+
+Module FnPtrSpec.
+Module solve.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solve" ) ) Specs.solve.default.
+End solve.
+End FnPtrSpec.
+
 (*----- Function solve -----*)
 
 Definition solve_safety_wit_1 :=
@@ -39,10 +65,11 @@ forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : (i <= n)) (PreH2 : (2
 .
 
 Definition solve_safety_wit_4 :=
-forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : (i > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (SieveInitPrefix n i current )),
-  ((( &( "f" ) )) # Ptr  |-> f)
+forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : (i <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (SieveInitPrefix n i current )),
+  (IntArray.seg f 1 (n + 1 ) ((@replace_Znth Z) ((i - 1 )) (1) (current)) )
+  **  ((( &( "f" ) )) # Ptr  |-> f)
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  (IntArray.seg f 1 (n + 1 ) current )
+  **  ((( &( "i" ) )) # Int  |-> i)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -54,11 +81,21 @@ forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : (i > n)) (PreH2 : (2 
   **  ((( &( "n" ) )) # Int  |-> n)
   **  (IntArray.seg f 1 (n + 1 ) current )
 |--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solve_safety_wit_6 :=
+forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : (i > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (SieveInitPrefix n i current )),
+  ((( &( "f" ) )) # Ptr  |-> f)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.seg f 1 (n + 1 ) current )
+|--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solve_safety_wit_6 :=
+Definition solve_safety_wit_7 :=
 forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : (i > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (SieveInitPrefix n i current )),
   (IntArray.seg f 1 (n + 1 ) ((@replace_Znth Z) ((1 - 1 )) (0) (current)) )
   **  ((( &( "f" ) )) # Ptr  |-> f)
@@ -68,7 +105,7 @@ forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : (i > n)) (PreH2 : (2 
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solve_safety_wit_7 :=
+Definition solve_safety_wit_8 :=
 forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : (i > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (SieveInitPrefix n i current )),
   (IntArray.seg f 1 (n + 1 ) ((@replace_Znth Z) ((1 - 1 )) (0) (current)) )
   **  ((( &( "f" ) )) # Ptr  |-> f)
@@ -78,7 +115,7 @@ forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : (i > n)) (PreH2 : (2 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solve_safety_wit_8 :=
+Definition solve_safety_wit_9 :=
 forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : (i > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (SieveInitPrefix n i current )),
   ((( &( "i" ) )) # Int  |->_)
   **  (IntArray.seg f 1 (n + 1 ) ((@replace_Znth Z) ((2 - 1 )) (1) (((@replace_Znth Z) ((1 - 1 )) (0) (current)))) )
@@ -89,7 +126,7 @@ forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : (i > n)) (PreH2 : (2 
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solve_safety_wit_9 :=
+Definition solve_safety_wit_10 :=
 forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : (i <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (2 <= i)) (PreH5 : (i <= (n + 1 ))) (PreH6 : (SieveStage n i current )),
   (IntArray.seg f 1 (n + 1 ) current )
   **  ((( &( "f" ) )) # Ptr  |-> f)
@@ -100,7 +137,7 @@ forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : (i <= n)) (PreH2 : (2
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solve_safety_wit_10 :=
+Definition solve_safety_wit_11 :=
 forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : ((Znth (i - 1 ) current 0) = 1)) (PreH2 : (i <= n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (2 <= i)) (PreH6 : (i <= (n + 1 ))) (PreH7 : (SieveStage n i current )),
   ((( &( "j" ) )) # Int  |->_)
   **  (IntArray.seg f 1 (n + 1 ) current )
@@ -112,7 +149,7 @@ forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : ((Znth (i - 1 ) curre
   &&  “ ((INT_MIN) <= (i * 2 )) ”
 .
 
-Definition solve_safety_wit_11 :=
+Definition solve_safety_wit_12 :=
 forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : ((Znth (i - 1 ) current 0) = 1)) (PreH2 : (i <= n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (2 <= i)) (PreH6 : (i <= (n + 1 ))) (PreH7 : (SieveStage n i current )),
   ((( &( "j" ) )) # Int  |->_)
   **  (IntArray.seg f 1 (n + 1 ) current )
@@ -124,7 +161,7 @@ forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : ((Znth (i - 1 ) curre
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solve_safety_wit_12 :=
+Definition solve_safety_wit_13 :=
 forall (n: Z) (f: Z) (current: (@list Z)) (i: Z) (j: Z)  (PreH1 : (j <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (2 <= i)) (PreH5 : (i <= n)) (PreH6 : ((2 * i ) <= j)) (PreH7 : (j <= (n + i ))) (PreH8 : (SieveMarkState n i j current )),
   ((( &( "f" ) )) # Ptr  |-> f)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -136,7 +173,7 @@ forall (n: Z) (f: Z) (current: (@list Z)) (i: Z) (j: Z)  (PreH1 : (j <= n)) (Pre
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solve_safety_wit_13 :=
+Definition solve_safety_wit_14 :=
 forall (n: Z) (f: Z) (current: (@list Z)) (i: Z) (j: Z)  (PreH1 : (j <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (2 <= i)) (PreH5 : (i <= n)) (PreH6 : ((2 * i ) <= j)) (PreH7 : (j <= (n + i ))) (PreH8 : (SieveMarkState n i j current )),
   (IntArray.seg f 1 (n + 1 ) ((@replace_Znth Z) ((j - 1 )) (0) (current)) )
   **  ((( &( "f" ) )) # Ptr  |-> f)
@@ -148,7 +185,7 @@ forall (n: Z) (f: Z) (current: (@list Z)) (i: Z) (j: Z)  (PreH1 : (j <= n)) (Pre
   &&  “ ((INT_MIN) <= (j + i )) ”
 .
 
-Definition solve_safety_wit_14 :=
+Definition solve_safety_wit_15 :=
 forall (n: Z) (f: Z) (current: (@list Z)) (i: Z) (j: Z)  (PreH1 : (j > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (2 <= i)) (PreH5 : (i <= n)) (PreH6 : ((2 * i ) <= j)) (PreH7 : (j <= (n + i ))) (PreH8 : (SieveMarkState n i j current )),
   ((( &( "f" ) )) # Ptr  |-> f)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -159,7 +196,18 @@ forall (n: Z) (f: Z) (current: (@list Z)) (i: Z) (j: Z)  (PreH1 : (j > n)) (PreH
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solve_safety_wit_15 :=
+Definition solve_safety_wit_16 :=
+forall (n: Z) (f: Z) (current: (@list Z)) (i: Z) (j: Z)  (PreH1 : (j > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (2 <= i)) (PreH5 : (i <= n)) (PreH6 : ((2 * i ) <= j)) (PreH7 : (j <= (n + i ))) (PreH8 : (SieveMarkState n i j current )),
+  ((( &( "f" ) )) # Ptr  |-> f)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.seg f 1 (n + 1 ) current )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solve_safety_wit_17 :=
 forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : ((Znth (i - 1 ) current 0) <> 1)) (PreH2 : (i <= n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (2 <= i)) (PreH6 : (i <= (n + 1 ))) (PreH7 : (SieveStage n i current )),
   (IntArray.seg f 1 (n + 1 ) current )
   **  ((( &( "f" ) )) # Ptr  |-> f)
@@ -168,6 +216,17 @@ forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : ((Znth (i - 1 ) curre
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solve_safety_wit_18 :=
+forall (n: Z) (f: Z) (current: (@list Z)) (i: Z)  (PreH1 : ((Znth (i - 1 ) current 0) <> 1)) (PreH2 : (i <= n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (2 <= i)) (PreH6 : (i <= (n + 1 ))) (PreH7 : (SieveStage n i current )),
+  (IntArray.seg f 1 (n + 1 ) current )
+  **  ((( &( "f" ) )) # Ptr  |-> f)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solve_entail_wit_1 :=
@@ -468,6 +527,9 @@ Axiom proof_of_solve_safety_wit_12 : solve_safety_wit_12.
 Axiom proof_of_solve_safety_wit_13 : solve_safety_wit_13.
 Axiom proof_of_solve_safety_wit_14 : solve_safety_wit_14.
 Axiom proof_of_solve_safety_wit_15 : solve_safety_wit_15.
+Axiom proof_of_solve_safety_wit_16 : solve_safety_wit_16.
+Axiom proof_of_solve_safety_wit_17 : solve_safety_wit_17.
+Axiom proof_of_solve_safety_wit_18 : solve_safety_wit_18.
 Axiom proof_of_solve_entail_wit_1 : solve_entail_wit_1.
 Axiom proof_of_solve_entail_wit_2 : solve_entail_wit_2.
 Axiom proof_of_solve_entail_wit_3 : solve_entail_wit_3.

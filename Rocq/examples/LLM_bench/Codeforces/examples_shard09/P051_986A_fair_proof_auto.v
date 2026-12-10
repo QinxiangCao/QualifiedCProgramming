@@ -69,6 +69,15 @@ Proof. Admitted.
 Lemma proof_of_bfs_type_safety_wit_21 : bfs_type_safety_wit_21.
 Proof. Admitted.
 
+Lemma proof_of_bfs_type_safety_wit_22 : bfs_type_safety_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_bfs_type_safety_wit_23 : bfs_type_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_bfs_type_safety_wit_24 : bfs_type_safety_wit_24.
+Proof. Admitted.
+
 Lemma proof_of_bfs_type_partial_solve_wit_1 : bfs_type_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -192,7 +201,25 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_28 : solver_safety_wit_28.
 Proof. Admitted.
 
+Lemma proof_of_solver_safety_wit_29 : solver_safety_wit_29.
+Proof. Admitted.
+
 Lemma proof_of_solver_safety_wit_30 : solver_safety_wit_30.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_31 : solver_safety_wit_31.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_32 : solver_safety_wit_32.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_33 : solver_safety_wit_33.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_35 : solver_safety_wit_35.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_36 : solver_safety_wit_36.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.

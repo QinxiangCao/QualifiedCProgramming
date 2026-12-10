@@ -1,10 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.ZArith.Znumtheory.
-Require Import Coq.ZArith.Zpow_facts.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import ZArith Znumtheory Zpow_facts Bool List Permutation Lia.
 Require Import SimpleC.EE.LLM_bench.Algorithms.euler_theorem_inverse.euler_theorem_inverse_lib.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
@@ -10746,7 +10740,7 @@ Proof.
   - rewrite <- Hretval; exact Hfailure.
 Qed.
 
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Ring.
 Lemma pow_mod_base__powmod_loop :
   forall x m n,
     m <> 0 ->

@@ -305,6 +305,26 @@ forall (PreH1 : (i < h)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 
   ** ((( &( "eu" ) )) # Ptr |-> (eu))
   ** ((( &( "ev" ) )) # Ptr |-> (ev))
   ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "next" ) )) # Int |-> (next))
+  ** ((( &( "last" ) )) # Int |-> (last))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+forall (PreH1 : (i < h)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= h)) (PreH10 : (count = i)) (PreH11 : (next = (i + 2))) (PreH12 : (last = (i + 1))) (PreH13 : (((@Zlength Int) (eu_data)) = count)) (PreH14 : (((@Zlength Int) (ev_data)) = count)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "count" ) )) # Int |-> ((count + 1)))
   ** ((( &( "next" ) )) # Int |-> (next))
   ** ((( &( "last" ) )) # Int |-> (next))
@@ -312,7 +332,27 @@ forall (PreH1 : (i < h)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 
   “ ((next + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (next + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+forall (PreH1 : (i < h)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= h)) (PreH10 : (count = i)) (PreH11 : (next = (i + 2))) (PreH12 : (last = (i + 1))) (PreH13 : (((@Zlength Int) (eu_data)) = count)) (PreH14 : (((@Zlength Int) (ev_data)) = count)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "next" ) )) # Int |-> (next))
+  ** ((( &( "last" ) )) # Int |-> (next))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
 forall (PreH1 : (i < h)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= h)) (PreH10 : (count = i)) (PreH11 : (next = (i + 2))) (PreH12 : (last = (i + 1))) (PreH13 : (((@Zlength Int) (eu_data)) = count)) (PreH14 : (((@Zlength Int) (ev_data)) = count)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
@@ -332,7 +372,27 @@ forall (PreH1 : (i < h)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+forall (PreH1 : (i < h)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= h)) (PreH10 : (count = i)) (PreH11 : (next = (i + 2))) (PreH12 : (last = (i + 1))) (PreH13 : (((@Zlength Int) (eu_data)) = count)) (PreH14 : (((@Zlength Int) (ev_data)) = count)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "next" ) )) # Int |-> ((next + 1)))
+  ** ((( &( "last" ) )) # Int |-> (next))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
 forall (PreH1 : (i >= h)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= h)) (PreH10 : (count = i)) (PreH11 : (next = (i + 2))) (PreH12 : (last = (i + 1))) (PreH13 : (((@Zlength Int) (eu_data)) = count)) (PreH14 : (((@Zlength Int) (ev_data)) = count)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -351,7 +411,7 @@ forall (PreH1 : (i >= h)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
 forall (PreH1 : (i >= h)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= h)) (PreH10 : (count = i)) (PreH11 : (next = (i + 2))) (PreH12 : (last = (i + 1))) (PreH13 : (((@Zlength Int) (eu_data)) = count)) (PreH14 : (((@Zlength Int) (ev_data)) = count)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -371,7 +431,7 @@ forall (PreH1 : (i >= h)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= h)) (PreH4 : (h <= d)) (PreH5 : (d <= (n - 1))) (PreH6 : (Feasible n d h)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (d - h))) (PreH9 : (count = (h + i))) (PreH10 : (next = ((h + i) + 2))) (PreH11 : (i = (0 : Int))) (PreH12 : (last = 1)) (PreH13 : (((@Zlength Int) (eu_data)) = count)) (PreH14 : (((@Zlength Int) (ev_data)) = count)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -391,7 +451,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= h)) (PreH4 : (h
   “ ((d - h) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (d - h)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= h)) (PreH4 : (h <= d)) (PreH5 : (d <= (n - 1))) (PreH6 : (Feasible n d h)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (d - h))) (PreH9 : (count = (h + i))) (PreH10 : (next = ((h + i) + 2))) (PreH11 : ((0 : Int) < i)) (PreH12 : (last = ((h + i) + 1))) (PreH13 : (((@Zlength Int) (eu_data)) = count)) (PreH14 : (((@Zlength Int) (ev_data)) = count)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -411,69 +471,9 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= h)) (PreH4 : (h
   “ ((d - h) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (d - h)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
-  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
-forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : ((0 : Int) < i)) (PreH13 : (last = ((h + i) + 1))) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
-  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
-  ** (intArray.undef_seg ev (count + 1) (n - 1))
-  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
-  ** (intArray.undef_seg eu (count + 1) (n - 1))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "d" ) )) # Int |-> (d))
-  ** ((( &( "h" ) )) # Int |-> (h))
-  ** ((( &( "eu" ) )) # Ptr |-> (eu))
-  ** ((( &( "ev" ) )) # Ptr |-> (ev))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "count" ) )) # Int |-> (count))
-  ** ((( &( "next" ) )) # Int |-> (next))
-  ** ((( &( "last" ) )) # Int |-> (last))
-|--
-  “ ((count + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (count + 1)) ”
-
-noncomputable def solver_safety_wit_22 : Prop :=
-  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
-forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : (i = (0 : Int))) (PreH13 : (last = 1)) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
-  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
-  ** (intArray.undef_seg ev (count + 1) (n - 1))
-  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
-  ** (intArray.undef_seg eu (count + 1) (n - 1))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "d" ) )) # Int |-> (d))
-  ** ((( &( "h" ) )) # Int |-> (h))
-  ** ((( &( "eu" ) )) # Ptr |-> (eu))
-  ** ((( &( "ev" ) )) # Ptr |-> (ev))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "count" ) )) # Int |-> (count))
-  ** ((( &( "next" ) )) # Int |-> (next))
-  ** ((( &( "last" ) )) # Int |-> (last))
-|--
-  “ ((count + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (count + 1)) ”
-
-noncomputable def solver_safety_wit_23 : Prop :=
-  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
-forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : ((0 : Int) < i)) (PreH13 : (last = ((h + i) + 1))) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
-  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
-  ** (intArray.undef_seg ev (count + 1) (n - 1))
-  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
-  ** (intArray.undef_seg eu (count + 1) (n - 1))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "d" ) )) # Int |-> (d))
-  ** ((( &( "h" ) )) # Int |-> (h))
-  ** ((( &( "eu" ) )) # Ptr |-> (eu))
-  ** ((( &( "ev" ) )) # Ptr |-> (ev))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
-  ** ((( &( "next" ) )) # Int |-> (next))
-  ** ((( &( "last" ) )) # Int |-> (next))
-|--
-  “ ((next + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (next + 1)) ”
-
 noncomputable def solver_safety_wit_24 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
-forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : (i = (0 : Int))) (PreH13 : (last = 1)) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : ((0 : Int) < i)) (PreH13 : (last = ((h + i) + 1))) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
   ** (intArray.undef_seg ev (count + 1) (n - 1))
   ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
@@ -484,12 +484,12 @@ forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4
   ** ((( &( "eu" ) )) # Ptr |-> (eu))
   ** ((( &( "ev" ) )) # Ptr |-> (ev))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "count" ) )) # Int |-> (count))
   ** ((( &( "next" ) )) # Int |-> (next))
-  ** ((( &( "last" ) )) # Int |-> (next))
+  ** ((( &( "last" ) )) # Int |-> (last))
 |--
-  “ ((next + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (next + 1)) ”
+  “ ((count + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (count + 1)) ”
 
 noncomputable def solver_safety_wit_25 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
@@ -504,6 +504,146 @@ forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4
   ** ((( &( "eu" ) )) # Ptr |-> (eu))
   ** ((( &( "ev" ) )) # Ptr |-> (ev))
   ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "next" ) )) # Int |-> (next))
+  ** ((( &( "last" ) )) # Int |-> (last))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_26 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : (i = (0 : Int))) (PreH13 : (last = 1)) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "next" ) )) # Int |-> (next))
+  ** ((( &( "last" ) )) # Int |-> (last))
+|--
+  “ ((count + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (count + 1)) ”
+
+noncomputable def solver_safety_wit_27 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : (i = (0 : Int))) (PreH13 : (last = 1)) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "next" ) )) # Int |-> (next))
+  ** ((( &( "last" ) )) # Int |-> (last))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_28 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : ((0 : Int) < i)) (PreH13 : (last = ((h + i) + 1))) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "next" ) )) # Int |-> (next))
+  ** ((( &( "last" ) )) # Int |-> (next))
+|--
+  “ ((next + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (next + 1)) ”
+
+noncomputable def solver_safety_wit_29 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : ((0 : Int) < i)) (PreH13 : (last = ((h + i) + 1))) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "next" ) )) # Int |-> (next))
+  ** ((( &( "last" ) )) # Int |-> (next))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_30 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : (i = (0 : Int))) (PreH13 : (last = 1)) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "next" ) )) # Int |-> (next))
+  ** ((( &( "last" ) )) # Int |-> (next))
+|--
+  “ ((next + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (next + 1)) ”
+
+noncomputable def solver_safety_wit_31 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : (i = (0 : Int))) (PreH13 : (last = 1)) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "next" ) )) # Int |-> (next))
+  ** ((( &( "last" ) )) # Int |-> (next))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_32 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : ((0 : Int) < i)) (PreH13 : (last = ((h + i) + 1))) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "count" ) )) # Int |-> ((count + 1)))
   ** ((( &( "next" ) )) # Int |-> ((next + 1)))
   ** ((( &( "last" ) )) # Int |-> (next))
@@ -511,7 +651,27 @@ forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_33 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : ((0 : Int) < i)) (PreH13 : (last = ((h + i) + 1))) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "next" ) )) # Int |-> ((next + 1)))
+  ** ((( &( "last" ) )) # Int |-> (next))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_34 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
 forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : (i = (0 : Int))) (PreH13 : (last = 1)) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
@@ -531,7 +691,27 @@ forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_35 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+forall (PreH1 : (i < (d - h))) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= (d - h))) (PreH10 : (count = (h + i))) (PreH11 : (next = ((h + i) + 2))) (PreH12 : (i = (0 : Int))) (PreH13 : (last = 1)) (PreH14 : (((@Zlength Int) (eu_data)) = count)) (PreH15 : (((@Zlength Int) (ev_data)) = count)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (last :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "next" ) )) # Int |-> ((next + 1)))
+  ** ((( &( "last" ) )) # Int |-> (next))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_36 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
 forall (PreH1 : (d = h)) (PreH2 : (i >= (d - h))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= h)) (PreH6 : (h <= d)) (PreH7 : (d <= (n - 1))) (PreH8 : (Feasible n d h)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= (d - h))) (PreH11 : (count = (h + i))) (PreH12 : (next = ((h + i) + 2))) (PreH13 : ((0 : Int) < i)) (PreH14 : (last = ((h + i) + 1))) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   ((( &( "attach" ) )) # Int |->_)
@@ -550,7 +730,7 @@ forall (PreH1 : (d = h)) (PreH2 : (i >= (d - h))) (PreH3 : (2 <= n)) (PreH4 : (n
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_37 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
 forall (PreH1 : (d ≠ h)) (PreH2 : (i >= (d - h))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= h)) (PreH6 : (h <= d)) (PreH7 : (d <= (n - 1))) (PreH8 : (Feasible n d h)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= (d - h))) (PreH11 : (count = (h + i))) (PreH12 : (next = ((h + i) + 2))) (PreH13 : ((0 : Int) < i)) (PreH14 : (last = ((h + i) + 1))) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   ((( &( "attach" ) )) # Int |->_)
@@ -570,7 +750,7 @@ forall (PreH1 : (d ≠ h)) (PreH2 : (i >= (d - h))) (PreH3 : (2 <= n)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_38 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
 forall (PreH1 : (d ≠ h)) (PreH2 : (i >= (d - h))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= h)) (PreH6 : (h <= d)) (PreH7 : (d <= (n - 1))) (PreH8 : (Feasible n d h)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= (d - h))) (PreH11 : (count = (h + i))) (PreH12 : (next = ((h + i) + 2))) (PreH13 : (i = (0 : Int))) (PreH14 : (last = 1)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   ((( &( "attach" ) )) # Int |->_)
@@ -589,7 +769,7 @@ forall (PreH1 : (d ≠ h)) (PreH2 : (i >= (d - h))) (PreH3 : (2 <= n)) (PreH4 : 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
 forall (PreH1 : (d = h)) (PreH2 : (i >= (d - h))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= h)) (PreH6 : (h <= d)) (PreH7 : (d <= (n - 1))) (PreH8 : (Feasible n d h)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= (d - h))) (PreH11 : (count = (h + i))) (PreH12 : (next = ((h + i) + 2))) (PreH13 : (i = (0 : Int))) (PreH14 : (last = 1)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   ((( &( "attach" ) )) # Int |->_)
@@ -609,7 +789,7 @@ forall (PreH1 : (d = h)) (PreH2 : (i >= (d - h))) (PreH3 : (2 <= n)) (PreH4 : (n
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_40 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (count : Int) (next : Int) (last : Int) (attach : Int) ,
 forall (PreH1 : (next > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : (d <= count)) (PreH9 : (count <= (n - 1))) (PreH10 : (next = (count + 2))) (PreH11 : (d = h)) (PreH12 : (last = 1)) (PreH13 : (d ≠ h)) (PreH14 : (attach = 1)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -628,7 +808,7 @@ forall (PreH1 : (next > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_32 : Prop :=
+noncomputable def solver_safety_wit_41 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (count : Int) (next : Int) (last : Int) (attach : Int) ,
 forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : (d <= count)) (PreH9 : (count <= (n - 1))) (PreH10 : (next = (count + 2))) (PreH11 : (d = h)) (PreH12 : (last = 1)) (PreH13 : (d ≠ h)) (PreH14 : (attach = 1)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -647,7 +827,7 @@ forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 :
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_33 : Prop :=
+noncomputable def solver_safety_wit_42 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (count : Int) (next : Int) (last : Int) (attach : Int) ,
 forall (PreH1 : (next > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : (d <= count)) (PreH9 : (count <= (n - 1))) (PreH10 : (next = (count + 2))) (PreH11 : (d ≠ h)) (PreH12 : (last = (d + 1))) (PreH13 : (d = h)) (PreH14 : (attach = 2)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -666,7 +846,7 @@ forall (PreH1 : (next > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_34 : Prop :=
+noncomputable def solver_safety_wit_43 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (count : Int) (next : Int) (last : Int) (attach : Int) ,
 forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : (d <= count)) (PreH9 : (count <= (n - 1))) (PreH10 : (next = (count + 2))) (PreH11 : (d ≠ h)) (PreH12 : (last = (d + 1))) (PreH13 : (d = h)) (PreH14 : (attach = 2)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -685,7 +865,7 @@ forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 :
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_35 : Prop :=
+noncomputable def solver_safety_wit_44 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (count : Int) (next : Int) (last : Int) (attach : Int) ,
 forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : (d <= count)) (PreH9 : (count <= (n - 1))) (PreH10 : (next = (count + 2))) (PreH11 : (d = h)) (PreH12 : (last = 1)) (PreH13 : (d = h)) (PreH14 : (attach = 2)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
@@ -705,7 +885,27 @@ forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 :
   “ ((count + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (count + 1)) ”
 
-noncomputable def solver_safety_wit_36 : Prop :=
+noncomputable def solver_safety_wit_45 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (count : Int) (next : Int) (last : Int) (attach : Int) ,
+forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : (d <= count)) (PreH9 : (count <= (n - 1))) (PreH10 : (next = (count + 2))) (PreH11 : (d = h)) (PreH12 : (last = 1)) (PreH13 : (d = h)) (PreH14 : (attach = 2)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (attach :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "next" ) )) # Int |-> (next))
+  ** ((( &( "last" ) )) # Int |-> (last))
+  ** ((( &( "attach" ) )) # Int |-> (attach))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_46 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (count : Int) (next : Int) (last : Int) (attach : Int) ,
 forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : (d <= count)) (PreH9 : (count <= (n - 1))) (PreH10 : (next = (count + 2))) (PreH11 : (d ≠ h)) (PreH12 : (last = (d + 1))) (PreH13 : (d ≠ h)) (PreH14 : (attach = 1)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
@@ -725,7 +925,27 @@ forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 :
   “ ((count + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (count + 1)) ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_47 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (count : Int) (next : Int) (last : Int) (attach : Int) ,
+forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : (d <= count)) (PreH9 : (count <= (n - 1))) (PreH10 : (next = (count + 2))) (PreH11 : (d ≠ h)) (PreH12 : (last = (d + 1))) (PreH13 : (d ≠ h)) (PreH14 : (attach = 1)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (attach :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "next" ) )) # Int |-> (next))
+  ** ((( &( "last" ) )) # Int |-> (last))
+  ** ((( &( "attach" ) )) # Int |-> (attach))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_48 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (count : Int) (next : Int) (last : Int) (attach : Int) ,
 forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : (d <= count)) (PreH9 : (count <= (n - 1))) (PreH10 : (next = (count + 2))) (PreH11 : (d = h)) (PreH12 : (last = 1)) (PreH13 : (d = h)) (PreH14 : (attach = 2)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
@@ -745,7 +965,27 @@ forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 :
   “ ((next + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (next + 1)) ”
 
-noncomputable def solver_safety_wit_38 : Prop :=
+noncomputable def solver_safety_wit_49 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (count : Int) (next : Int) (last : Int) (attach : Int) ,
+forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : (d <= count)) (PreH9 : (count <= (n - 1))) (PreH10 : (next = (count + 2))) (PreH11 : (d = h)) (PreH12 : (last = 1)) (PreH13 : (d = h)) (PreH14 : (attach = 2)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (attach :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "next" ) )) # Int |-> (next))
+  ** ((( &( "last" ) )) # Int |-> (last))
+  ** ((( &( "attach" ) )) # Int |-> (attach))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_50 : Prop :=
   forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (count : Int) (next : Int) (last : Int) (attach : Int) ,
 forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : (d <= count)) (PreH9 : (count <= (n - 1))) (PreH10 : (next = (count + 2))) (PreH11 : (d ≠ h)) (PreH12 : (last = (d + 1))) (PreH13 : (d ≠ h)) (PreH14 : (attach = 1)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
@@ -764,6 +1004,26 @@ forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 :
 |--
   “ ((next + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (next + 1)) ”
+
+noncomputable def solver_safety_wit_51 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (count : Int) (next : Int) (last : Int) (attach : Int) ,
+forall (PreH1 : (next <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= h)) (PreH5 : (h <= d)) (PreH6 : (d <= (n - 1))) (PreH7 : (Feasible n d h)) (PreH8 : (d <= count)) (PreH9 : (count <= (n - 1))) (PreH10 : (next = (count + 2))) (PreH11 : (d ≠ h)) (PreH12 : (last = (d + 1))) (PreH13 : (d ≠ h)) (PreH14 : (attach = 1)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  (intArray.seg ev (0 : Int) (count + 1) (ev_data ++ (next :: (@List.nil Int))))
+  ** (intArray.undef_seg ev (count + 1) (n - 1))
+  ** (intArray.seg eu (0 : Int) (count + 1) (eu_data ++ (attach :: (@List.nil Int))))
+  ** (intArray.undef_seg eu (count + 1) (n - 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "count" ) )) # Int |-> ((count + 1)))
+  ** ((( &( "next" ) )) # Int |-> (next))
+  ** ((( &( "last" ) )) # Int |-> (last))
+  ** ((( &( "attach" ) )) # Int |-> (attach))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1_1 : Prop :=
   (
@@ -1105,7 +1365,8 @@ forall (PreH1 : (d ≠ h)) (PreH2 : (i >= (d - h))) (PreH3 : (2 <= n)) (PreH4 : 
   ** (intArray.undef_seg ev count (n - 1))
 
 noncomputable def solver_entail_wit_6_2 : Prop :=
-  forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+  (
+forall (n : Int) (d : Int) (h : Int) (eu : Int) (ev : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
 forall (PreH1 : (d = h)) (PreH2 : (i >= (d - h))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= h)) (PreH6 : (h <= d)) (PreH7 : (d <= (n - 1))) (PreH8 : (Feasible n d h)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= (d - h))) (PreH11 : (count = (h + i))) (PreH12 : (next = ((h + i) + 2))) (PreH13 : (i = (0 : Int))) (PreH14 : (last = 1)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
   (intArray.seg eu (0 : Int) count eu_data)
   ** (intArray.undef_seg eu count (n - 1))
@@ -1133,6 +1394,20 @@ forall (PreH1 : (d = h)) (PreH2 : (i >= (d - h))) (PreH3 : (2 <= n)) (PreH4 : (n
   ** (intArray.undef_seg eu count (n - 1))
   ** (intArray.seg ev (0 : Int) count ev_data_2)
   ** (intArray.undef_seg ev count (n - 1))
+) ∨
+(
+forall (n : Int) (d : Int) (h : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+forall (PreH1 : (d = h)) (PreH2 : (i >= (d - h))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= h)) (PreH6 : (h <= d)) (PreH7 : (d <= (n - 1))) (PreH8 : (Feasible n d h)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= (d - h))) (PreH11 : (count = (h + i))) (PreH12 : (next = ((h + i) + 2))) (PreH13 : (i = (0 : Int))) (PreH14 : (last = 1)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  TT && emp 
+|--
+  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int)))) ”
+  &&  emp
+)
+
+noncomputable def solver_entail_wit_6_2_split_goal_1 : Prop :=
+  forall (n : Int) (d : Int) (h : Int) (eu_data : (List Int)) (ev_data : (List Int)) (i : Int) (count : Int) (next : Int) (last : Int) ,
+forall (PreH1 : (d = h)) (PreH2 : (i >= (d - h))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= h)) (PreH6 : (h <= d)) (PreH7 : (d <= (n - 1))) (PreH8 : (Feasible n d h)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= (d - h))) (PreH11 : (count = (h + i))) (PreH12 : (next = ((h + i) + 2))) (PreH13 : (i = (0 : Int))) (PreH14 : (last = 1)) (PreH15 : (((@Zlength Int) (eu_data)) = count)) (PreH16 : (((@Zlength Int) (ev_data)) = count)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))) ,
+  forall (k : Int), ((((0 : Int) <= k) ∧ (k < count)) -> (CanonicalEndpoints d h k (Znth k eu_data (0 : Int)) (Znth k ev_data (0 : Int))))
 
 noncomputable def solver_entail_wit_7_1 : Prop :=
   (
@@ -1692,9 +1967,21 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_36 : solver_safety_wit_36
   proof_of_solver_safety_wit_37 : solver_safety_wit_37
   proof_of_solver_safety_wit_38 : solver_safety_wit_38
+  proof_of_solver_safety_wit_39 : solver_safety_wit_39
+  proof_of_solver_safety_wit_40 : solver_safety_wit_40
+  proof_of_solver_safety_wit_41 : solver_safety_wit_41
+  proof_of_solver_safety_wit_42 : solver_safety_wit_42
+  proof_of_solver_safety_wit_43 : solver_safety_wit_43
+  proof_of_solver_safety_wit_44 : solver_safety_wit_44
+  proof_of_solver_safety_wit_45 : solver_safety_wit_45
+  proof_of_solver_safety_wit_46 : solver_safety_wit_46
+  proof_of_solver_safety_wit_47 : solver_safety_wit_47
+  proof_of_solver_safety_wit_48 : solver_safety_wit_48
+  proof_of_solver_safety_wit_49 : solver_safety_wit_49
+  proof_of_solver_safety_wit_50 : solver_safety_wit_50
+  proof_of_solver_safety_wit_51 : solver_safety_wit_51
   proof_of_solver_entail_wit_4 : solver_entail_wit_4
   proof_of_solver_entail_wit_6_1 : solver_entail_wit_6_1
-  proof_of_solver_entail_wit_6_2 : solver_entail_wit_6_2
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -1711,6 +1998,7 @@ structure VC_Correct : Type where
   proof_of_solver_entail_wit_3 : solver_entail_wit_3
   proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1
   proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2
+  proof_of_solver_entail_wit_6_2 : solver_entail_wit_6_2
   proof_of_solver_entail_wit_7_1 : solver_entail_wit_7_1
   proof_of_solver_entail_wit_7_2 : solver_entail_wit_7_2
   proof_of_solver_return_wit_1 : solver_return_wit_1

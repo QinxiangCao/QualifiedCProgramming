@@ -2,6 +2,28 @@ From SimpleC.Verification Require Import VCPrelude.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Module Specs.
+Module chars_initialize.
+Definition default : naive_C_Rules.Spec ([ * i8; i32; i8], void)%ctype :=
+  fun F =>
+HoareFun ([ * i8; i32; i8], void)%ctype
+  (fun '((_ as a), ((_ as n), (_ as m))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (CharArray.undef_full a n )))
+  (fun '((_ as a), ((_ as n), (_ as m))) (_ : unit) =>
+  ((CharArray.full a n ((@repeat_Z Z) (m) (n)) )))
+  F.
+End chars_initialize.
+End Specs.
+
+Module FnPtrSpec.
+Module chars_initialize.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "chars_initialize" ) ) Specs.chars_initialize.default.
+End chars_initialize.
+End FnPtrSpec.
+
 (*----- Function chars_initialize -----*)
 
 Definition chars_initialize_safety_wit_1 :=
@@ -27,6 +49,19 @@ forall (a: Z) (n: Z) (m: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition chars_initialize_safety_wit_3 :=
+forall (a: Z) (n: Z) (m: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
+  (CharArray.full a (i + 1 ) ((@app Z) (((@repeat_Z Z) (m) (i))) (((@cons Z) (m) ((@nil Z))))) )
+  **  (CharArray.undef_seg a (i + 1 ) n )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Char  |-> m)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition chars_initialize_entail_wit_1 :=
@@ -122,6 +157,7 @@ Module Type VC_Correct.
 
 Axiom proof_of_chars_initialize_safety_wit_1 : chars_initialize_safety_wit_1.
 Axiom proof_of_chars_initialize_safety_wit_2 : chars_initialize_safety_wit_2.
+Axiom proof_of_chars_initialize_safety_wit_3 : chars_initialize_safety_wit_3.
 Axiom proof_of_chars_initialize_entail_wit_1 : chars_initialize_entail_wit_1.
 Axiom proof_of_chars_initialize_entail_wit_2 : chars_initialize_entail_wit_2.
 Axiom proof_of_chars_initialize_return_wit_1 : chars_initialize_return_wit_1.

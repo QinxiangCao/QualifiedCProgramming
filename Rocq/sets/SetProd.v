@@ -1,5 +1,5 @@
-Require Import Coq.Classes.Morphisms.
-Require Coq.Lists.List.
+From Corelib Require Import Morphisms.
+From Stdlib Require List.
 Require Import SetsClass.SetsDomain.
 Local Open Scope sets_scope.
 

@@ -1,7 +1,5 @@
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Sorting.Permutation.
+From Corelib Require Import Morphisms RelationClasses.
+From Stdlib Require Import Classical_Prop Permutation.
 Require Import Logic.lib.Coqlib.
 Require Import Logic.lib.List_Func_ext.
 Require Import Logic.GeneralLogic.Base.

@@ -5,6 +5,213 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_LLM Require Import dll_shape_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import dll_shape_strategy_proof.
 
+Module Specs.
+Module multi_rev.
+Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
+  (fun '((_ as p), (_ as q)) =>
+  ((dlistrep_shape p 0 )
+  **  (dlistrep_shape q 0 )))
+  (fun '((_ as p), (_ as q)) retval =>
+  ((dlistrep_shape retval 0 )))
+  F.
+End multi_rev.
+Module multi_merge.
+Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list";  * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+HoareFun ([ * struct "list";  * struct "list";  * struct "list"],  * struct "list")%ctype
+  (fun '((_ as x), ((_ as y), (_ as z))) =>
+  ((dlistrep_shape x 0 )
+  **  (dlistrep_shape y 0 )
+  **  (dlistrep_shape z 0 )))
+  (fun '((_ as x), ((_ as y), (_ as z))) retval =>
+  ((dlistrep_shape retval 0 )))
+  F.
+End multi_merge.
+Module merge.
+Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (x_prev: Z),
+HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
+  (fun '((_ as x), (_ as y)) =>
+  ((dlistrep_shape x x_prev )
+  **  (dlistrep_shape y 0 )))
+  (fun '((_ as x), (_ as y)) retval =>
+  ((dlistrep_shape retval x_prev )))
+  F.
+End merge.
+Module iter_back_2.
+Definition default : naive_C_Rules.Spec ([ *  * struct "list";  *  * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (head_node: Z),
+ALL (tail_node: Z),
+ALL (tail_prev: Z),
+HoareFun ([ *  * struct "list";  *  * struct "list"],  * struct "list")%ctype
+  (fun '((_ as head), (_ as tail)) =>
+  (“ (head_node <> 0) ”
+  &&  “ (tail_node <> 0) ”
+  &&  ((head) # Ptr  |-> head_node)
+  **  ((tail) # Ptr  |-> tail_node)
+  **  (dllseg_shape head_node 0 tail_prev tail_node )
+  **  (dlistrep_shape tail_node tail_prev )))
+  (fun '((_ as head), (_ as tail)) retval =>
+  (((head) # Ptr  |-> head_node)
+  **  ((tail) # Ptr  |-> tail_node)
+  **  (dlistrep_shape retval 0 )))
+  F.
+End iter_back_2.
+Module iter_back.
+Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l_prev: Z),
+HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
+  (fun '((_ as l), (_ as head)) =>
+  (“ (head <> 0) ”
+  &&  (dllseg_shape head 0 l_prev l )
+  **  (dlistrep_shape l l_prev )))
+  (fun '((_ as l), (_ as head)) retval =>
+  ((dlistrep_shape retval 0 )))
+  F.
+End iter_back.
+Module iter.
+Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun l =>
+  ((dlistrep_shape l 0 )))
+  (fun l retval =>
+  ((dlistrep_shape retval 0 )))
+  F.
+End iter.
+Module append.
+Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
+  (fun '((_ as x), (_ as y)) =>
+  ((dlistrep_shape x 0 )
+  **  (dlistrep_shape y 0 )))
+  (fun '((_ as x), (_ as y)) retval =>
+  ((dlistrep_shape retval 0 )))
+  F.
+End append.
+Module reverse.
+Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun p =>
+  ((dlistrep_shape p 0 )))
+  (fun p retval =>
+  ((dlistrep_shape retval 0 )))
+  F.
+End reverse.
+Module dll_free.
+Definition default : naive_C_Rules.Spec ([ * struct "list"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "list"], void)%ctype
+  (fun x =>
+  ((dlistrep_shape x 0 )))
+  (fun x (_ : unit) =>
+  (TT && emp ))
+  F.
+End dll_free.
+Module dll_copy.
+Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun x =>
+  ((dlistrep_shape x 0 )))
+  (fun x retval =>
+  ((dlistrep_shape retval 0 )
+  **  (dlistrep_shape x 0 )))
+  F.
+End dll_copy.
+Module free_dlist.
+Definition default : naive_C_Rules.Spec ([ * struct "list"], void)%ctype :=
+  fun F =>
+ALL (d: Z),
+ALL (n: Z),
+ALL (p: Z),
+HoareFun ([ * struct "list"], void)%ctype
+  (fun x =>
+  (((&((x)  # "list" ->ₛ "data")) # Int  |-> d)
+  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> n)
+  **  ((&((x)  # "list" ->ₛ "prev")) # Ptr  |-> p)))
+  (fun x (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_dlist.
+Module malloc_dlist.
+Definition default : naive_C_Rules.Spec ([i32],  * struct "list")%ctype :=
+  fun F =>
+ALL (data0: Z),
+HoareFun ([i32],  * struct "list")%ctype
+  (fun data =>
+  (“ (data = data0) ”
+  &&  emp))
+  (fun data retval =>
+  (EX (retval_next: Z)  (retval_prev: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (retval_next = 0) ”
+  &&  “ (retval_prev = 0) ”
+  &&  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> data0)
+  **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
+  **  ((&((retval)  # "list" ->ₛ "prev")) # Ptr  |-> retval_prev)))
+  F.
+End malloc_dlist.
+End Specs.
+
+Module FnPtrSpec.
+Module multi_rev.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "multi_rev" ) ) Specs.multi_rev.default.
+End multi_rev.
+Module multi_merge.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "multi_merge" ) ) Specs.multi_merge.default.
+End multi_merge.
+Module merge.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "merge" ) ) Specs.merge.default.
+End merge.
+Module iter_back_2.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "iter_back_2" ) ) Specs.iter_back_2.default.
+End iter_back_2.
+Module iter_back.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "iter_back" ) ) Specs.iter_back.default.
+End iter_back.
+Module iter.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "iter" ) ) Specs.iter.default.
+End iter.
+Module append.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "append" ) ) Specs.append.default.
+End append.
+Module reverse.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "reverse" ) ) Specs.reverse.default.
+End reverse.
+Module dll_free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "dll_free" ) ) Specs.dll_free.default.
+End dll_free.
+Module dll_copy.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "dll_copy" ) ) Specs.dll_copy.default.
+End dll_copy.
+Module free_dlist.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_dlist" ) ) Specs.free_dlist.default.
+End free_dlist.
+Module malloc_dlist.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_dlist" ) ) Specs.malloc_dlist.default.
+End malloc_dlist.
+End FnPtrSpec.
+
 (*----- Function dll_copy -----*)
 
 Definition dll_copy_safety_wit_1 :=

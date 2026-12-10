@@ -1,0 +1,3 @@
+session Strategy_swap_simple4 = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  theories swap_simple4_strategy_goal swap_simple4_strategy_proof swap_simple4_strategy_goal_check

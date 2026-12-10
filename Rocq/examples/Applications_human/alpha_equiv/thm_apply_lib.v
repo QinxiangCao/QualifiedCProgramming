@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 From SimpleC.EE.Applications_human.alpha_equiv Require Export ast_lib.
 From MonadLib.StateRelMonad Require Import StateRelBasic StateRelHoare FixpointLib safeexec_lib.
 Import ListNotations.
@@ -91,7 +91,7 @@ Proof.
 Qed.
 
 
-Require Import Coq.Strings.String.
+From Stdlib Require Import String.
 Lemma store_term_const_fold_order__implication_returns: forall x ctype content, x <> 0 -> SimpleC.SL.SeparationLogic.naive_C_Rules.derivable1 (SimpleC.SL.SeparationLogic.naive_C_Rules.sepcon (SimpleC.SL.SeparationLogic.naive_C_Rules.sepcon (SimpleC.SL.SeparationLogic.naive_C_Rules.store_int (SimpleC.SL.CNotation.eval_addr_expr (SimpleC.SL.CNotation.RE_addr_of (SimpleC.SL.CNotation.LE_dot_field (SimpleC.SL.CNotation.LE_dot_field (SimpleC.SL.CNotation.LE_arrow_field (SimpleC.SL.CNotation.RE_const x (SimpleC.SL.CNotation.FET_alias "term"%string)) "content"%string) "Const"%string) "type"%string))) (ctID ctype)) (SimpleC.SL.SeparationLogic.naive_C_Rules.store_int (SimpleC.SL.CNotation.eval_addr_expr (SimpleC.SL.CNotation.RE_addr_of (SimpleC.SL.CNotation.LE_dot_field (SimpleC.SL.CNotation.LE_dot_field (SimpleC.SL.CNotation.LE_arrow_field (SimpleC.SL.CNotation.RE_const x (SimpleC.SL.CNotation.FET_alias "term"%string)) "content"%string) "Const"%string) "content"%string))) content)) (SimpleC.SL.SeparationLogic.naive_C_Rules.store_int (SimpleC.SL.CNotation.eval_addr_expr (SimpleC.SL.CNotation.RE_addr_of (SimpleC.SL.CNotation.LE_arrow_field (SimpleC.SL.CNotation.RE_const x (SimpleC.SL.CNotation.FET_alias "term"%string)) "type"%string))) (termtypeID (TermConst ctype content)))) (store_term x (TermConst ctype content)).
 Proof.
   Import SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion Logic.LogicGenerator.demo932.Interface SimpleC.SL.SeparationLogic.naive_C_Rules.

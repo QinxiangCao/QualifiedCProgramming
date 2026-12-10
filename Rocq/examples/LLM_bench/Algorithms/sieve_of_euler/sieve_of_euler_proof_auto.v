@@ -61,6 +61,21 @@ Proof. Admitted.
 Lemma proof_of_get_prime_safety_wit_19 : get_prime_safety_wit_19.
 Proof. Admitted.
 
+Lemma proof_of_get_prime_safety_wit_20 : get_prime_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_get_prime_safety_wit_21 : get_prime_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_get_prime_safety_wit_22 : get_prime_safety_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_get_prime_safety_wit_23 : get_prime_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_get_prime_safety_wit_24 : get_prime_safety_wit_24.
+Proof. Admitted.
+
 Lemma proof_of_get_prime_entail_wit_11_2 : get_prime_entail_wit_11_2.
 Proof. Admitted.
 

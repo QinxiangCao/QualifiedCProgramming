@@ -37,10 +37,10 @@ Proof. Admitted.
 Lemma proof_of_feasible_safety_wit_11 : feasible_safety_wit_11.
 Proof. Admitted.
 
-Lemma proof_of_feasible_safety_wit_13 : feasible_safety_wit_13.
+Lemma proof_of_feasible_safety_wit_12 : feasible_safety_wit_12.
 Proof. Admitted.
 
-Lemma proof_of_feasible_safety_wit_14 : feasible_safety_wit_14.
+Lemma proof_of_feasible_safety_wit_13 : feasible_safety_wit_13.
 Proof. Admitted.
 
 Lemma proof_of_feasible_safety_wit_15 : feasible_safety_wit_15.
@@ -52,7 +52,25 @@ Proof. Admitted.
 Lemma proof_of_feasible_safety_wit_17 : feasible_safety_wit_17.
 Proof. Admitted.
 
+Lemma proof_of_feasible_safety_wit_18 : feasible_safety_wit_18.
+Proof. Admitted.
+
 Lemma proof_of_feasible_safety_wit_19 : feasible_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_feasible_safety_wit_20 : feasible_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_feasible_safety_wit_21 : feasible_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_feasible_safety_wit_22 : feasible_safety_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_feasible_safety_wit_23 : feasible_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_feasible_safety_wit_25 : feasible_safety_wit_25.
 Proof. Admitted.
 
 Lemma proof_of_feasible_partial_solve_wit_1 : feasible_partial_solve_wit_1.
@@ -190,6 +208,12 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_31 : solver_safety_wit_31.
 Proof. Admitted.
 
+Lemma proof_of_solver_safety_wit_32 : solver_safety_wit_32.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_33 : solver_safety_wit_33.
+Proof. Admitted.
+
 Lemma proof_of_solver_safety_wit_34 : solver_safety_wit_34.
 Proof. Admitted.
 
@@ -199,13 +223,25 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_36 : solver_safety_wit_36.
 Proof. Admitted.
 
-Lemma proof_of_solver_safety_wit_38 : solver_safety_wit_38.
+Lemma proof_of_solver_safety_wit_37 : solver_safety_wit_37.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_40 : solver_safety_wit_40.
 Proof. Admitted.
 
+Lemma proof_of_solver_safety_wit_41 : solver_safety_wit_41.
+Proof. Admitted.
+
 Lemma proof_of_solver_safety_wit_42 : solver_safety_wit_42.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_44 : solver_safety_wit_44.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_46 : solver_safety_wit_46.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_48 : solver_safety_wit_48.
 Proof. Admitted.
 
 Lemma proof_of_solver_entail_wit_9 : solver_entail_wit_9.

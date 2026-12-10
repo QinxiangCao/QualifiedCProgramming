@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -26,7 +25,7 @@ Definition Spec (k : Z) (a : list Z) (out : Z) : Prop :=
       SimplifiedExams a k (fst candidate) /\
       ExamSadness (fst candidate) (snd candidate)) snd out.
 
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Permutation.
 Import ListNotations.
 
 Definition GcdResult (x y result : Z) : Prop :=
@@ -234,7 +233,7 @@ Proof.
     + reflexivity.
 Qed.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 (** A competitor is restricted at a scan prefix when it does not completely
     erase an interior one-block whose right boundary has not yet been reached.
@@ -621,7 +620,7 @@ Proof.
   exact (Hcert Hprofile).
 Qed.
 
-Require Import Coq.ZArith.Zquot.
+From Stdlib Require Import Zquot.
 Lemma canonical_profile_pair_block_disjoint__certificate_bootstrap :
   forall a lengths starts centres,
     Zlength starts = Zlength lengths ->

@@ -10,6 +10,135 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_proof.
 
+Module Specs.
+Module mod_norm_gmp.
+Definition low_level_spec : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (zx: Z),
+ALL (zp: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as r), ((_ as x), (_ as p))) =>
+  (“ (r <> 0) ”
+  &&  “ (zp > 0) ”
+  &&  (store_Z r old )
+  **  (store_Z x zx )
+  **  (store_Z p zp )))
+  (fun '((_ as r), ((_ as x), (_ as p))) (_ : unit) =>
+  (EX (out: Z) ,
+  “ (mod_norm_spec zp zx out ) ”
+  &&  (store_Z r out )
+  **  (store_Z x zx )
+  **  (store_Z p zp )))
+  F.
+End mod_norm_gmp.
+Module mpz_add.
+Definition r_eq_a : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (za: Z),
+ALL (zb: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as r), ((_ as a), (_ as b))) =>
+  (“ (r = a) ”
+  &&  (store_Z a za )
+  **  (store_Z b zb )))
+  (fun '((_ as r), ((_ as a), (_ as b))) (_ : unit) =>
+  ((store_Z a (za + zb ) )
+  **  (store_Z b zb )))
+  F.
+End mpz_add.
+Module mpz_sgn.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], i32)%ctype :=
+  fun F =>
+ALL (n: Z),
+HoareFun ([ * struct "__mpz_struct"], i32)%ctype
+  (fun u =>
+  ((store_Z u n )))
+  (fun u retval =>
+(orp
+  (“ (n < 0) ”
+  &&  “ (retval = (-1)) ”
+  &&  (store_Z u n ))
+(orp
+  (“ (n = 0) ”
+  &&  “ (retval = 0) ”
+  &&  (store_Z u n ))
+  (“ (n > 0) ”
+  &&  “ (retval = 1) ”
+  &&  (store_Z u n )))))
+  F.
+End mpz_sgn.
+Module mpz_tdiv_r.
+Definition r_eq_n : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (zn: Z),
+ALL (zd: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as r), ((_ as n), (_ as d))) =>
+  (“ (r = n) ”
+  &&  “ (n <> 0) ”
+  &&  “ (zd <> 0) ”
+  &&  (store_Z n zn )
+  **  (store_Z d zd )))
+  (fun '((_ as r), ((_ as n), (_ as d))) (_ : unit) =>
+(orp
+  (EX (qv: Z)  (rv: Z) ,
+  “ (r = n) ”
+  &&  “ (zd <> 0) ”
+  &&  “ (zn = ((qv * zd ) + rv )) ”
+  &&  “ ((Zabs (rv)) < (Zabs (zd))) ”
+  &&  “ (rv = 0) ”
+  &&  (store_Z n rv )
+  **  (store_Z d zd ))
+  (EX (qv_2: Z)  (rv_2: Z) ,
+  “ (r = n) ”
+  &&  “ (zd <> 0) ”
+  &&  “ (zn = ((qv_2 * zd ) + rv_2 )) ”
+  &&  “ ((Zabs (rv_2)) < (Zabs (zd))) ”
+  &&  “ (same_sign rv_2 zn ) ”
+  &&  (store_Z n rv_2 )
+  **  (store_Z d zd ))))
+  F.
+End mpz_tdiv_r.
+Module mpz_set.
+Definition neq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), (_ as op)) =>
+  ((store_Z rop old )
+  **  (store_Z op z )))
+  (fun '((_ as rop), (_ as op)) (_ : unit) =>
+  ((store_Z rop z )
+  **  (store_Z op z )))
+  F.
+End mpz_set.
+End Specs.
+
+Module FnPtrSpec.
+Module mod_norm_gmp.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "mod_norm_gmp" ) ) Specs.mod_norm_gmp.low_level_spec.
+End mod_norm_gmp.
+Module mpz_add.
+Definition r_eq_a : Assertion :=
+  func_ptr_spec ( &( "mpz_add" ) ) Specs.mpz_add.r_eq_a.
+End mpz_add.
+Module mpz_sgn.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_sgn" ) ) Specs.mpz_sgn.default.
+End mpz_sgn.
+Module mpz_tdiv_r.
+Definition r_eq_n : Assertion :=
+  func_ptr_spec ( &( "mpz_tdiv_r" ) ) Specs.mpz_tdiv_r.r_eq_n.
+End mpz_tdiv_r.
+Module mpz_set.
+Definition neq : Assertion :=
+  func_ptr_spec ( &( "mpz_set" ) ) Specs.mpz_set.neq.
+End mpz_set.
+End FnPtrSpec.
+
 (*----- Function mod_norm_gmp -----*)
 
 Definition mod_norm_gmp_safety_wit_1 :=

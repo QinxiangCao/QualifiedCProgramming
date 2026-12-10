@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Import ListNotations. Local Open Scope Z_scope.
 Definition OneAdjacentMatchMove (before after : list Z) : Prop := exists i,
@@ -22,8 +21,7 @@ Definition PrefixTransportCost (a : list Z) (edges : Z) : Z :=
   sum (fun k : Z => 0 <= k < edges)
       (fun k => Z.abs (PrefixImbalance a (k + 1))).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Lia Ring.
 Lemma sum_sublist_succ__prefix_accounting :
   forall (xs : list Z) i,
     0 <= i < Zlength xs ->

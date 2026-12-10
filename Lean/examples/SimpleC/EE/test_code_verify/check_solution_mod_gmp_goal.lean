@@ -297,6 +297,27 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 256)) (PreH4 
   “ ((INT_MIN) <= (j + 1)) ”
 
 noncomputable def check_solution_mod_gmp_safety_wit_11 : Prop :=
+  forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (residue_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) ,
+forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 256)) (PreH4 : (cols = (n + 1))) (PreH5 : (p ≠ (0 : Int))) (PreH6 : (aug ≠ (0 : Int))) (PreH7 : (x ≠ (0 : Int))) (PreH8 : ((0 : Int) < modulus)) (PreH9 : ((n * cols) <= INT_MAX)) (PreH10 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH11 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : ((0 : Int) <= j)) (PreH15 : (j <= n)) (PreH16 : ((0 : Int) <= ((i * cols) + j))) (PreH17 : (((i * cols) + j) < (n * cols))) (PreH18 : ((0 : Int) <= ((i * cols) + n))) (PreH19 : (((i * cols) + n) < (n * cols))) (PreH20 : (result = 1)) (PreH21 : (rep_matrix original_entries n cols original_matrix)) (PreH22 : (mat_mod modulus n cols original_matrix)) (PreH23 : (rep_vector solution_entries n solution)) (PreH24 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
+  (store_Z ( &( "sum" ) ) ((dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) + (((@Znth Int) (((i * (n + 1)) + j)) (original_entries) ((0 : Int))) * ((@Znth Int) (j) (solution_entries) ((0 : Int))))))
+  ** (store_Z ( &( "product" ) ) (((@Znth Int) (((i * (n + 1)) + j)) (original_entries) ((0 : Int))) * ((@Znth Int) (j) (solution_entries) ((0 : Int)))))
+  ** (mpz_array aug (n * cols) original_entries)
+  ** (mpz_array x n solution_entries)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "aug" ) )) # Ptr |-> (aug))
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "cols" ) )) # Int |-> (cols))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "result" ) )) # Bool |-> (result))
+  ** (store_Z p modulus)
+  ** (store_Z ( &( "residue" ) ) residue_value)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def check_solution_mod_gmp_safety_wit_12 : Prop :=
   forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) ,
 forall (PreH1 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH2 : (j >= n)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 256)) (PreH5 : (cols = (n + 1))) (PreH6 : (p ≠ (0 : Int))) (PreH7 : (aug ≠ (0 : Int))) (PreH8 : (x ≠ (0 : Int))) (PreH9 : ((0 : Int) < modulus)) (PreH10 : ((n * cols) <= INT_MAX)) (PreH11 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH12 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= j)) (PreH16 : (j <= n)) (PreH17 : ((0 : Int) <= ((i * cols) + j))) (PreH18 : (((i * cols) + j) < (n * cols))) (PreH19 : ((0 : Int) <= ((i * cols) + n))) (PreH20 : (((i * cols) + n) < (n * cols))) (PreH21 : (result = 1)) (PreH22 : (rep_matrix original_entries n cols original_matrix)) (PreH23 : (mat_mod modulus n cols original_matrix)) (PreH24 : (rep_vector solution_entries n solution)) (PreH25 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
   (store_Z ( &( "residue" ) ) normalized_value)
@@ -316,7 +337,7 @@ forall (PreH1 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_c
   “ ((i * cols) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * cols)) ”
 
-noncomputable def check_solution_mod_gmp_safety_wit_12 : Prop :=
+noncomputable def check_solution_mod_gmp_safety_wit_13 : Prop :=
   forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
 forall (PreH1 : (normalized_value < ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH2 : (retval = (-1))) (PreH3 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH4 : (j >= n)) (PreH5 : ((0 : Int) <= n)) (PreH6 : (n <= 256)) (PreH7 : (cols = (n + 1))) (PreH8 : (p ≠ (0 : Int))) (PreH9 : (aug ≠ (0 : Int))) (PreH10 : (x ≠ (0 : Int))) (PreH11 : ((0 : Int) < modulus)) (PreH12 : ((n * cols) <= INT_MAX)) (PreH13 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH14 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < n)) (PreH17 : ((0 : Int) <= j)) (PreH18 : (j <= n)) (PreH19 : ((0 : Int) <= ((i * cols) + j))) (PreH20 : (((i * cols) + j) < (n * cols))) (PreH21 : ((0 : Int) <= ((i * cols) + n))) (PreH22 : (((i * cols) + n) < (n * cols))) (PreH23 : (result = 1)) (PreH24 : (rep_matrix original_entries n cols original_matrix)) (PreH25 : (mat_mod modulus n cols original_matrix)) (PreH26 : (rep_vector solution_entries n solution)) (PreH27 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
   (mpz_array aug (n * cols) original_entries)
@@ -336,7 +357,7 @@ forall (PreH1 : (normalized_value < ((@Znth Int) (((i * cols) + n)) (original_en
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def check_solution_mod_gmp_safety_wit_13 : Prop :=
+noncomputable def check_solution_mod_gmp_safety_wit_14 : Prop :=
   forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
 forall (PreH1 : (normalized_value = ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH2 : (retval = (0 : Int))) (PreH3 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH4 : (j >= n)) (PreH5 : ((0 : Int) <= n)) (PreH6 : (n <= 256)) (PreH7 : (cols = (n + 1))) (PreH8 : (p ≠ (0 : Int))) (PreH9 : (aug ≠ (0 : Int))) (PreH10 : (x ≠ (0 : Int))) (PreH11 : ((0 : Int) < modulus)) (PreH12 : ((n * cols) <= INT_MAX)) (PreH13 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH14 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < n)) (PreH17 : ((0 : Int) <= j)) (PreH18 : (j <= n)) (PreH19 : ((0 : Int) <= ((i * cols) + j))) (PreH20 : (((i * cols) + j) < (n * cols))) (PreH21 : ((0 : Int) <= ((i * cols) + n))) (PreH22 : (((i * cols) + n) < (n * cols))) (PreH23 : (result = 1)) (PreH24 : (rep_matrix original_entries n cols original_matrix)) (PreH25 : (mat_mod modulus n cols original_matrix)) (PreH26 : (rep_vector solution_entries n solution)) (PreH27 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
   (mpz_array aug (n * cols) original_entries)
@@ -356,7 +377,7 @@ forall (PreH1 : (normalized_value = ((@Znth Int) (((i * cols) + n)) (original_en
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def check_solution_mod_gmp_safety_wit_14 : Prop :=
+noncomputable def check_solution_mod_gmp_safety_wit_15 : Prop :=
   forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
 forall (PreH1 : (normalized_value > ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH2 : (retval = 1)) (PreH3 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH4 : (j >= n)) (PreH5 : ((0 : Int) <= n)) (PreH6 : (n <= 256)) (PreH7 : (cols = (n + 1))) (PreH8 : (p ≠ (0 : Int))) (PreH9 : (aug ≠ (0 : Int))) (PreH10 : (x ≠ (0 : Int))) (PreH11 : ((0 : Int) < modulus)) (PreH12 : ((n * cols) <= INT_MAX)) (PreH13 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH14 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < n)) (PreH17 : ((0 : Int) <= j)) (PreH18 : (j <= n)) (PreH19 : ((0 : Int) <= ((i * cols) + j))) (PreH20 : (((i * cols) + j) < (n * cols))) (PreH21 : ((0 : Int) <= ((i * cols) + n))) (PreH22 : (((i * cols) + n) < (n * cols))) (PreH23 : (result = 1)) (PreH24 : (rep_matrix original_entries n cols original_matrix)) (PreH25 : (mat_mod modulus n cols original_matrix)) (PreH26 : (rep_vector solution_entries n solution)) (PreH27 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
   (mpz_array aug (n * cols) original_entries)
@@ -376,7 +397,7 @@ forall (PreH1 : (normalized_value > ((@Znth Int) (((i * cols) + n)) (original_en
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def check_solution_mod_gmp_safety_wit_15 : Prop :=
+noncomputable def check_solution_mod_gmp_safety_wit_16 : Prop :=
   forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : (normalized_value < ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = (-1))) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
   (mpz_array aug (n * cols) original_entries)
@@ -395,7 +416,7 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : (normalized_value < ((@Znth Int) 
 |--
   “ False ”
 
-noncomputable def check_solution_mod_gmp_safety_wit_16 : Prop :=
+noncomputable def check_solution_mod_gmp_safety_wit_17 : Prop :=
   forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value = ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = (0 : Int))) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
   (mpz_array aug (n * cols) original_entries)
@@ -414,7 +435,7 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value = ((@Znth Int
 |--
   “ False ”
 
-noncomputable def check_solution_mod_gmp_safety_wit_17 : Prop :=
+noncomputable def check_solution_mod_gmp_safety_wit_18 : Prop :=
   forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : (normalized_value > ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = 1)) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
   (mpz_array aug (n * cols) original_entries)
@@ -433,29 +454,9 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : (normalized_value > ((@Znth Int) 
 |--
   “ False ”
 
-noncomputable def check_solution_mod_gmp_safety_wit_18 : Prop :=
-  forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
-forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value < ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = (-1))) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
-  (mpz_array aug (n * cols) original_entries)
-  ** (store_Z ( &( "residue" ) ) normalized_value)
-  ** (store_Z ( &( "sum" ) ) (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)))
-  ** (store_Z p modulus)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "p" ) )) # Ptr |-> (p))
-  ** ((( &( "aug" ) )) # Ptr |-> (aug))
-  ** ((( &( "x" ) )) # Ptr |-> (x))
-  ** ((( &( "cols" ) )) # Int |-> (cols))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "result" ) )) # Bool |-> (result))
-  ** (mpz_array x n solution_entries)
-  ** (store_Z ( &( "product" ) ) product_value)
-|--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
-
 noncomputable def check_solution_mod_gmp_safety_wit_19 : Prop :=
   forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
-forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value > ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = 1)) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
+forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value < ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = (-1))) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
   (mpz_array aug (n * cols) original_entries)
   ** (store_Z ( &( "residue" ) ) normalized_value)
   ** (store_Z ( &( "sum" ) ) (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)))
@@ -475,7 +476,7 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value > ((@Znth Int
 
 noncomputable def check_solution_mod_gmp_safety_wit_20 : Prop :=
   forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
-forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value < ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = (-1))) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
+forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value > ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = 1)) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
   (mpz_array aug (n * cols) original_entries)
   ** (store_Z ( &( "residue" ) ) normalized_value)
   ** (store_Z ( &( "sum" ) ) (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)))
@@ -486,16 +487,16 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value < ((@Znth Int
   ** ((( &( "x" ) )) # Ptr |-> (x))
   ** ((( &( "cols" ) )) # Int |-> (cols))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "result" ) )) # Bool |-> ((0 : Int)))
+  ** ((( &( "result" ) )) # Bool |-> (result))
   ** (mpz_array x n solution_entries)
   ** (store_Z ( &( "product" ) ) product_value)
 |--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def check_solution_mod_gmp_safety_wit_21 : Prop :=
   forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
-forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value > ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = 1)) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
+forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value < ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = (-1))) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
   (mpz_array aug (n * cols) original_entries)
   ** (store_Z ( &( "residue" ) ) normalized_value)
   ** (store_Z ( &( "sum" ) ) (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)))
@@ -515,6 +516,66 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value > ((@Znth Int
 
 noncomputable def check_solution_mod_gmp_safety_wit_22 : Prop :=
   forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
+forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value < ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = (-1))) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
+  (mpz_array aug (n * cols) original_entries)
+  ** (store_Z ( &( "residue" ) ) normalized_value)
+  ** (store_Z ( &( "sum" ) ) (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)))
+  ** (store_Z p modulus)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "aug" ) )) # Ptr |-> (aug))
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "cols" ) )) # Int |-> (cols))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "result" ) )) # Bool |-> ((0 : Int)))
+  ** (mpz_array x n solution_entries)
+  ** (store_Z ( &( "product" ) ) product_value)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def check_solution_mod_gmp_safety_wit_23 : Prop :=
+  forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
+forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value > ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = 1)) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
+  (mpz_array aug (n * cols) original_entries)
+  ** (store_Z ( &( "residue" ) ) normalized_value)
+  ** (store_Z ( &( "sum" ) ) (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)))
+  ** (store_Z p modulus)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "aug" ) )) # Ptr |-> (aug))
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "cols" ) )) # Int |-> (cols))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "result" ) )) # Bool |-> ((0 : Int)))
+  ** (mpz_array x n solution_entries)
+  ** (store_Z ( &( "product" ) ) product_value)
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def check_solution_mod_gmp_safety_wit_24 : Prop :=
+  forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
+forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (normalized_value > ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = 1)) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
+  (mpz_array aug (n * cols) original_entries)
+  ** (store_Z ( &( "residue" ) ) normalized_value)
+  ** (store_Z ( &( "sum" ) ) (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)))
+  ** (store_Z p modulus)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "aug" ) )) # Ptr |-> (aug))
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "cols" ) )) # Int |-> (cols))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "result" ) )) # Bool |-> ((0 : Int)))
+  ** (mpz_array x n solution_entries)
+  ** (store_Z ( &( "product" ) ) product_value)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def check_solution_mod_gmp_safety_wit_25 : Prop :=
+  forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : (normalized_value = ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = (0 : Int))) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
   (mpz_array aug (n * cols) original_entries)
   ** (store_Z ( &( "residue" ) ) normalized_value)
@@ -532,6 +593,26 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : (normalized_value = ((@Znth Int) 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def check_solution_mod_gmp_safety_wit_26 : Prop :=
+  forall (original_matrix : matrix) (solution : vector) (original_entries : (List Int)) (solution_entries : (List Int)) (modulus : Int) (n : Int) (p : Int) (aug : Int) (x : Int) (product_value : Int) (cols : Int) (i : Int) (j : Int) (result : Int) (normalized_value : Int) (retval : Int) ,
+forall (PreH1 : (retval = (0 : Int))) (PreH2 : (normalized_value = ((@Znth Int) (((i * cols) + n)) (original_entries) ((0 : Int))))) (PreH3 : (retval = (0 : Int))) (PreH4 : (mod_norm_spec modulus (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)) normalized_value)) (PreH5 : (j >= n)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 256)) (PreH8 : (cols = (n + 1))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (x ≠ (0 : Int))) (PreH12 : ((0 : Int) < modulus)) (PreH13 : ((n * cols) <= INT_MAX)) (PreH14 : (((n * cols) * mpz_sizeof) <= UINT_MAX)) (PreH15 : ((n * mpz_sizeof) <= UINT_MAX)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= n)) (PreH20 : ((0 : Int) <= ((i * cols) + j))) (PreH21 : (((i * cols) + j) < (n * cols))) (PreH22 : ((0 : Int) <= ((i * cols) + n))) (PreH23 : (((i * cols) + n) < (n * cols))) (PreH24 : (result = 1)) (PreH25 : (rep_matrix original_entries n cols original_matrix)) (PreH26 : (mat_mod modulus n cols original_matrix)) (PreH27 : (rep_vector solution_entries n solution)) (PreH28 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < i)) -> (mod_norm_spec modulus (aug_linear_lhs (original_matrix) (solution) (row) (n)) ((@Znth Int) (((row * cols) + n)) (original_entries) ((0 : Int)))))) ,
+  (mpz_array aug (n * cols) original_entries)
+  ** (store_Z ( &( "residue" ) ) normalized_value)
+  ** (store_Z ( &( "sum" ) ) (dot_prod (original_matrix) ((vector_as_col (solution))) (i) ((0 : Int)) (j)))
+  ** (store_Z p modulus)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "aug" ) )) # Ptr |-> (aug))
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "cols" ) )) # Int |-> (cols))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "result" ) )) # Bool |-> (result))
+  ** (mpz_array x n solution_entries)
+  ** (store_Z ( &( "product" ) ) product_value)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def check_solution_mod_gmp_entail_wit_1 : Prop :=
   (
@@ -2064,6 +2145,10 @@ structure VC_Correct : Type where
   proof_of_check_solution_mod_gmp_safety_wit_20 : check_solution_mod_gmp_safety_wit_20
   proof_of_check_solution_mod_gmp_safety_wit_21 : check_solution_mod_gmp_safety_wit_21
   proof_of_check_solution_mod_gmp_safety_wit_22 : check_solution_mod_gmp_safety_wit_22
+  proof_of_check_solution_mod_gmp_safety_wit_23 : check_solution_mod_gmp_safety_wit_23
+  proof_of_check_solution_mod_gmp_safety_wit_24 : check_solution_mod_gmp_safety_wit_24
+  proof_of_check_solution_mod_gmp_safety_wit_25 : check_solution_mod_gmp_safety_wit_25
+  proof_of_check_solution_mod_gmp_safety_wit_26 : check_solution_mod_gmp_safety_wit_26
   proof_of_check_solution_mod_gmp_entail_wit_2_1 : check_solution_mod_gmp_entail_wit_2_1
   proof_of_check_solution_mod_gmp_entail_wit_2_2 : check_solution_mod_gmp_entail_wit_2_2
   proof_of_check_solution_mod_gmp_entail_wit_2_3 : check_solution_mod_gmp_entail_wit_2_3

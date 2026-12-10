@@ -28,13 +28,13 @@ theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
 theorem proof_of_solver_safety_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_safety_wit_8 := by
   sorry
 
+theorem proof_of_solver_safety_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_safety_wit_9 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_safety_wit_10 := by
   sorry
 
 theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_safety_wit_11 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_safety_wit_12 := by
   sorry
 
 theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_safety_wit_13 := by
@@ -59,6 +59,21 @@ theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples
   sorry
 
 theorem proof_of_solver_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_safety_wit_20 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_safety_wit_21 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_safety_wit_22 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_safety_wit_23 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_safety_wit_24 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_safety_wit_25 := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_partial_solve_wit_1 := by

@@ -26,6 +26,9 @@ Proof. Admitted.
 Lemma proof_of_dijkstra_linked_forward_star_init_safety_wit_5 : dijkstra_linked_forward_star_init_safety_wit_5.
 Proof. Admitted.
 
+Lemma proof_of_dijkstra_linked_forward_star_init_safety_wit_6 : dijkstra_linked_forward_star_init_safety_wit_6.
+Proof. Admitted.
+
 Lemma proof_of_dijkstra_linked_forward_star_init_partial_solve_wit_1 : dijkstra_linked_forward_star_init_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -123,6 +126,9 @@ Lemma proof_of_dijkstra_linked_forward_star_decrease_key_safety_wit_30 : dijkstr
 Proof. Admitted.
 
 Lemma proof_of_dijkstra_linked_forward_star_decrease_key_safety_wit_31 : dijkstra_linked_forward_star_decrease_key_safety_wit_31.
+Proof. Admitted.
+
+Lemma proof_of_dijkstra_linked_forward_star_decrease_key_safety_wit_32 : dijkstra_linked_forward_star_decrease_key_safety_wit_32.
 Proof. Admitted.
 
 Lemma proof_of_dijkstra_linked_forward_star_decrease_key_return_wit_1 : dijkstra_linked_forward_star_decrease_key_return_wit_1.

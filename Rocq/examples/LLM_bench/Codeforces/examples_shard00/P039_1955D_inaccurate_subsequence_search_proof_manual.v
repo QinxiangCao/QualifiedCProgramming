@@ -70,110 +70,42 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_7_split_goal_1 : solver_safety_wit_7_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia).
-  dump_pre_spatial.
-  pose proof (PreH7 i ltac:(lia)) as Hvalue.
-  pose proof (frequency_table_entry_bounds__initial_safety
-    (sublist 0 i values) have_data (Znth i values 0)
-    PreH17 ltac:(lia)) as Hhave.
-  pose proof (frequency_table_entry_bounds__initial_safety
-    b_data need_data (Znth i values 0) PreH16 ltac:(lia)) as Hneed.
-  assert (Hprefix_length : Zlength (sublist 0 i values) = i).
-  { rewrite Zlength_sublist; lia. }
-  unfold z_min in PreH1.
-  destruct (Z_le_dec (Znth (Znth i values 0) have_data 0)
-    (Znth (Znth i values 0) need_data 0)).
-  - rewrite Z.min_l in PreH1 by lia. lia.
-  - rewrite Z.min_r in PreH1 by lia. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_7_split_goal_2 : solver_safety_wit_7_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia).
-  dump_pre_spatial.
-  pose proof (PreH7 i ltac:(lia)) as Hvalue.
-  pose proof (frequency_table_entry_bounds__initial_safety
-    (sublist 0 i values) have_data (Znth i values 0)
-    PreH17 ltac:(lia)) as Hhave.
-  pose proof (frequency_table_entry_bounds__initial_safety
-    b_data need_data (Znth i values 0) PreH16 ltac:(lia)) as Hneed.
-  assert (Hprefix_length : Zlength (sublist 0 i values) = i).
-  { rewrite Zlength_sublist; lia. }
-  unfold z_min in PreH1.
-  destruct (Z_le_dec (Znth (Znth i values 0) have_data 0)
-    (Znth (Znth i values 0) need_data 0)).
-  - rewrite Z.min_l in PreH1 by lia. lia.
-  - rewrite Z.min_r in PreH1 by lia. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_7 : solver_safety_wit_7.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_7_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_7_split_goal_2.
-Qed.
-
-Lemma proof_of_solver_safety_wit_8_split_goal_1 : solver_safety_wit_8_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia).
-  dump_pre_spatial.
-  pose proof (PreH7 i ltac:(lia)) as Hvalue.
-  pose proof (frequency_table_entry_bounds__initial_safety
-    (sublist 0 i values) have_data (Znth i values 0)
-    PreH17 ltac:(lia)) as Hhave.
-  assert (Hprefix_length : Zlength (sublist 0 i values) = i).
-  { rewrite Zlength_sublist; lia. }
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_8_split_goal_2 : solver_safety_wit_8_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia).
-  dump_pre_spatial.
-  pose proof (PreH7 i ltac:(lia)) as Hvalue.
-  pose proof (frequency_table_entry_bounds__initial_safety
-    (sublist 0 i values) have_data (Znth i values 0)
-    PreH17 ltac:(lia)) as Hhave.
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_8 : solver_safety_wit_8.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_8_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_8_split_goal_2.
-Qed.
-
 Lemma proof_of_solver_safety_wit_9_split_goal_1 : solver_safety_wit_9_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
-  pose proof (PreH8 i ltac:(lia)) as Hvalue.
-  unfold FrequencyTable in PreH18.
-  destruct PreH18 as [Hhave_length _].
-  rewrite Znth_replace_Znth_Same in PreH1 by lia.
-  unfold z_min in PreH1, PreH2.
-  pose proof (z_min_increment_bounds__initial_safety
-    (Znth (Znth i values 0) have_data 0)
-    (Znth (Znth i values 0) need_data 0)) as Hincrement.
-  lia.
+  pose proof (PreH7 i ltac:(lia)) as Hvalue.
+  pose proof (frequency_table_entry_bounds__initial_safety
+    (sublist 0 i values) have_data (Znth i values 0)
+    PreH17 ltac:(lia)) as Hhave.
+  pose proof (frequency_table_entry_bounds__initial_safety
+    b_data need_data (Znth i values 0) PreH16 ltac:(lia)) as Hneed.
+  assert (Hprefix_length : Zlength (sublist 0 i values) = i).
+  { rewrite Zlength_sublist; lia. }
+  unfold z_min in PreH1.
+  destruct (Z_le_dec (Znth (Znth i values 0) have_data 0)
+    (Znth (Znth i values 0) need_data 0)).
+  - rewrite Z.min_l in PreH1 by lia. lia.
+  - rewrite Z.min_r in PreH1 by lia. lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_9_split_goal_2 : solver_safety_wit_9_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
-  pose proof (PreH8 i ltac:(lia)) as Hvalue.
-  unfold FrequencyTable in PreH18.
-  destruct PreH18 as [Hhave_length _].
-  rewrite Znth_replace_Znth_Same in PreH1 by lia.
-  unfold z_min in PreH1, PreH2.
-  pose proof (z_min_increment_bounds__initial_safety
-    (Znth (Znth i values 0) have_data 0)
-    (Znth (Znth i values 0) need_data 0)) as Hincrement.
-  lia.
+  pose proof (PreH7 i ltac:(lia)) as Hvalue.
+  pose proof (frequency_table_entry_bounds__initial_safety
+    (sublist 0 i values) have_data (Znth i values 0)
+    PreH17 ltac:(lia)) as Hhave.
+  pose proof (frequency_table_entry_bounds__initial_safety
+    b_data need_data (Znth i values 0) PreH16 ltac:(lia)) as Hneed.
+  assert (Hprefix_length : Zlength (sublist 0 i values) = i).
+  { rewrite Zlength_sublist; lia. }
+  unfold z_min in PreH1.
+  destruct (Z_le_dec (Znth (Znth i values 0) have_data 0)
+    (Znth (Znth i values 0) need_data 0)).
+  - rewrite Z.min_l in PreH1 by lia. lia.
+  - rewrite Z.min_r in PreH1 by lia. lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_9 : solver_safety_wit_9.
@@ -183,56 +115,124 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_9_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_13_split_goal_1 : solver_safety_wit_13_split_goal_1.
+Lemma proof_of_solver_safety_wit_10_split_goal_1 : solver_safety_wit_10_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  specialize (PreH7 (i - m) ltac:(lia)) as Hv.
-  assert (Hvrange :
-    0 <= Znth (i - m) values 0 < 1000001) by lia.
-  pose proof (frequency_table_entry_bounds__sliding_remove_safety
-    _ _ _ PreH18 Hvrange) as Hhave.
-  pose proof (frequency_table_entry_bounds__sliding_remove_safety
-    _ _ _ PreH17 Hvrange) as Hneed.
-  rewrite Zlength_sublist in Hhave by lia.
-  unfold z_min in PreH1.
-  destruct (Z_le_dec
-    (Znth (Znth (i - m) values 0) have_data 0)
-    (Znth (Znth (i - m) values 0) need_data 0)).
-  - rewrite Z.min_l in PreH1 by lia.
-    dump_pre_spatial. lia.
-  - rewrite Z.min_r in PreH1 by lia.
-    dump_pre_spatial. lia.
+  LLM_pre_process ltac:(lia).
+  dump_pre_spatial.
+  pose proof (PreH7 i ltac:(lia)) as Hvalue.
+  pose proof (frequency_table_entry_bounds__initial_safety
+    (sublist 0 i values) have_data (Znth i values 0)
+    PreH17 ltac:(lia)) as Hhave.
+  assert (Hprefix_length : Zlength (sublist 0 i values) = i).
+  { rewrite Zlength_sublist; lia. }
+  lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_13_split_goal_2 : solver_safety_wit_13_split_goal_2.
+Lemma proof_of_solver_safety_wit_10_split_goal_2 : solver_safety_wit_10_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  specialize (PreH7 (i - m) ltac:(lia)) as Hv.
-  assert (Hvrange :
-    0 <= Znth (i - m) values 0 < 1000001) by lia.
-  pose proof (frequency_table_entry_bounds__sliding_remove_safety
-    _ _ _ PreH18 Hvrange) as Hhave.
-  pose proof (frequency_table_entry_bounds__sliding_remove_safety
-    _ _ _ PreH17 Hvrange) as Hneed.
-  rewrite Zlength_sublist in Hhave by lia.
-  unfold z_min in PreH1.
-  destruct (Z_le_dec
-    (Znth (Znth (i - m) values 0) have_data 0)
-    (Znth (Znth (i - m) values 0) need_data 0)).
-  - rewrite Z.min_l in PreH1 by lia.
-    dump_pre_spatial. lia.
-  - rewrite Z.min_r in PreH1 by lia.
-    dump_pre_spatial. lia.
+  LLM_pre_process ltac:(lia).
+  dump_pre_spatial.
+  pose proof (PreH7 i ltac:(lia)) as Hvalue.
+  pose proof (frequency_table_entry_bounds__initial_safety
+    (sublist 0 i values) have_data (Znth i values 0)
+    PreH17 ltac:(lia)) as Hhave.
+  lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_13 : solver_safety_wit_13.
+Lemma proof_of_solver_safety_wit_10 : solver_safety_wit_10.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_13_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_13_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_10_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_10_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_14_split_goal_1 : solver_safety_wit_14_split_goal_1.
+Lemma proof_of_solver_safety_wit_12_split_goal_1 : solver_safety_wit_12_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia).
+  dump_pre_spatial.
+  pose proof (PreH8 i ltac:(lia)) as Hvalue.
+  unfold FrequencyTable in PreH18.
+  destruct PreH18 as [Hhave_length _].
+  rewrite Znth_replace_Znth_Same in PreH1 by lia.
+  unfold z_min in PreH1, PreH2.
+  pose proof (z_min_increment_bounds__initial_safety
+    (Znth (Znth i values 0) have_data 0)
+    (Znth (Znth i values 0) need_data 0)) as Hincrement.
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_12_split_goal_2 : solver_safety_wit_12_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia).
+  dump_pre_spatial.
+  pose proof (PreH8 i ltac:(lia)) as Hvalue.
+  unfold FrequencyTable in PreH18.
+  destruct PreH18 as [Hhave_length _].
+  rewrite Znth_replace_Znth_Same in PreH1 by lia.
+  unfold z_min in PreH1, PreH2.
+  pose proof (z_min_increment_bounds__initial_safety
+    (Znth (Znth i values 0) have_data 0)
+    (Znth (Znth i values 0) need_data 0)) as Hincrement.
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_12 : solver_safety_wit_12.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_12_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_12_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_18_split_goal_1 : solver_safety_wit_18_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  specialize (PreH7 (i - m) ltac:(lia)) as Hv.
+  assert (Hvrange :
+    0 <= Znth (i - m) values 0 < 1000001) by lia.
+  pose proof (frequency_table_entry_bounds__sliding_remove_safety
+    _ _ _ PreH18 Hvrange) as Hhave.
+  pose proof (frequency_table_entry_bounds__sliding_remove_safety
+    _ _ _ PreH17 Hvrange) as Hneed.
+  rewrite Zlength_sublist in Hhave by lia.
+  unfold z_min in PreH1.
+  destruct (Z_le_dec
+    (Znth (Znth (i - m) values 0) have_data 0)
+    (Znth (Znth (i - m) values 0) need_data 0)).
+  - rewrite Z.min_l in PreH1 by lia.
+    dump_pre_spatial. lia.
+  - rewrite Z.min_r in PreH1 by lia.
+    dump_pre_spatial. lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_18_split_goal_2 : solver_safety_wit_18_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  specialize (PreH7 (i - m) ltac:(lia)) as Hv.
+  assert (Hvrange :
+    0 <= Znth (i - m) values 0 < 1000001) by lia.
+  pose proof (frequency_table_entry_bounds__sliding_remove_safety
+    _ _ _ PreH18 Hvrange) as Hhave.
+  pose proof (frequency_table_entry_bounds__sliding_remove_safety
+    _ _ _ PreH17 Hvrange) as Hneed.
+  rewrite Zlength_sublist in Hhave by lia.
+  unfold z_min in PreH1.
+  destruct (Z_le_dec
+    (Znth (Znth (i - m) values 0) have_data 0)
+    (Znth (Znth (i - m) values 0) need_data 0)).
+  - rewrite Z.min_l in PreH1 by lia.
+    dump_pre_spatial. lia.
+  - rewrite Z.min_r in PreH1 by lia.
+    dump_pre_spatial. lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_18_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_18_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_19_split_goal_1 : solver_safety_wit_19_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH7 (i - m) ltac:(lia)) as Hv.
@@ -256,7 +256,7 @@ Proof.
   dump_pre_spatial. lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_14_split_goal_2 : solver_safety_wit_14_split_goal_2.
+Lemma proof_of_solver_safety_wit_19_split_goal_2 : solver_safety_wit_19_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH7 (i - m) ltac:(lia)) as Hv.
@@ -277,14 +277,14 @@ Proof.
   dump_pre_spatial. lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_14 : solver_safety_wit_14.
+Lemma proof_of_solver_safety_wit_19 : solver_safety_wit_19.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_14_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_14_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_19_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_19_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_15_split_goal_1 : solver_safety_wit_15_split_goal_1.
+Lemma proof_of_solver_safety_wit_21_split_goal_1 : solver_safety_wit_21_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH8 (i - m) ltac:(lia)) as Hv.
@@ -325,7 +325,7 @@ Proof.
     dump_pre_spatial. lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_15_split_goal_2 : solver_safety_wit_15_split_goal_2.
+Lemma proof_of_solver_safety_wit_21_split_goal_2 : solver_safety_wit_21_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH8 (i - m) ltac:(lia)) as Hv.
@@ -366,14 +366,14 @@ Proof.
     dump_pre_spatial. lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_15 : solver_safety_wit_15.
+Lemma proof_of_solver_safety_wit_21 : solver_safety_wit_21.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_15_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_15_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_21_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_21_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_16_split_goal_1 : solver_safety_wit_16_split_goal_1.
+Lemma proof_of_solver_safety_wit_22_split_goal_1 : solver_safety_wit_22_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -409,7 +409,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_16_split_goal_2 : solver_safety_wit_16_split_goal_2.
+Lemma proof_of_solver_safety_wit_22_split_goal_2 : solver_safety_wit_22_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -445,14 +445,14 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_16 : solver_safety_wit_16.
+Lemma proof_of_solver_safety_wit_22 : solver_safety_wit_22.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_16_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_16_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_22_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_22_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_17_split_goal_1 : solver_safety_wit_17_split_goal_1.
+Lemma proof_of_solver_safety_wit_23_split_goal_1 : solver_safety_wit_23_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -471,7 +471,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_17_split_goal_2 : solver_safety_wit_17_split_goal_2.
+Lemma proof_of_solver_safety_wit_23_split_goal_2 : solver_safety_wit_23_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -490,14 +490,14 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_17 : solver_safety_wit_17.
+Lemma proof_of_solver_safety_wit_23 : solver_safety_wit_23.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_17_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_17_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_23_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_23_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_18_split_goal_1 : solver_safety_wit_18_split_goal_1.
+Lemma proof_of_solver_safety_wit_25_split_goal_1 : solver_safety_wit_25_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -548,7 +548,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_18_split_goal_2 : solver_safety_wit_18_split_goal_2.
+Lemma proof_of_solver_safety_wit_25_split_goal_2 : solver_safety_wit_25_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -599,11 +599,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Lemma proof_of_solver_safety_wit_25 : solver_safety_wit_25.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_18_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_18_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_25_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_25_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.

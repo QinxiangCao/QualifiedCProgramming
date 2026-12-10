@@ -3,6 +3,32 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P030_1113B_sasha_and_magnetic_machines_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as a), (_ as n)) =>
+  (“ (2 <= ((@Zlength Z) (values))) ”
+  &&  “ (((@Zlength Z) (values)) <= 50000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 100))) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  (IntArray.full a n values )))
+  (fun '((_ as a), (_ as n)) retval =>
+  (“ (Spec values retval ) ”
+  &&  (IntArray.full a n values )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -68,6 +94,19 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (sum: Z) (mn: Z)  (PreH1 : ((Znt
 .
 
 Definition solver_safety_wit_6 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (sum: Z) (mn: Z)  (PreH1 : ((Znth i values 0) < mn)) (PreH2 : (i < n)) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= sum)) (PreH10 : (sum <= (100 * i ))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> (sum + (Znth i values 0) ))
+  **  ((( &( "mn" ) )) # Int  |-> (Znth i values 0))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_7 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (sum: Z) (mn: Z)  (PreH1 : ((Znth i values 0) >= mn)) (PreH2 : (i < n)) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= sum)) (PreH10 : (sum <= (100 * i ))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn )),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -80,7 +119,20 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (sum: Z) (mn: Z)  (PreH1 : ((Znt
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_8 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (sum: Z) (mn: Z)  (PreH1 : ((Znth i values 0) >= mn)) (PreH2 : (i < n)) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= sum)) (PreH10 : (sum <= (100 * i ))) (PreH11 : (1 <= mn)) (PreH12 : (mn <= 101)) (PreH13 : (PrefixSummary values i sum mn )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> (sum + (Znth i values 0) ))
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_9 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (sum: Z) (mn: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * i ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 101)) (PreH12 : (PrefixSummary values i sum mn )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "answer" ) )) # Int  |-> sum)
@@ -94,7 +146,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (sum: Z) (mn: Z)  (PreH1 : (i >=
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_10 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (answer: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= answer)) (PreH14 : (answer <= sum)) (PreH15 : (SearchMinimum values sum mn i 2 answer )),
   ((( &( "x" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -109,7 +161,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (answer: Z)  (P
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_11 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -122,130 +174,6 @@ forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer:
 |--
   “ (((Znth i values 0) <> (INT_MIN)) \/ (x <> (-1))) ”
   &&  “ (x <> 0) ”
-.
-
-Definition solver_safety_wit_10 :=
-(
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "candidate" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> answer)
-|--
-  “ (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) )) ”
-) \/
-(
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "candidate" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> answer)
-|--
-  “ (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) )) ”
-).
-
-Definition solver_safety_wit_10_split_goal_1 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "candidate" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> answer)
-|--
-  “ (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) <= INT_MAX) ”
-.
-
-Definition solver_safety_wit_10_split_goal_2 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "candidate" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> answer)
-|--
-  “ ((INT_MIN) <= ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) )) ”
-.
-
-Definition solver_safety_wit_11 :=
-(
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "candidate" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> answer)
-|--
-  “ ((mn * x ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (mn * x )) ”
-) \/
-(
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "candidate" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> answer)
-|--
-  “ ((mn * x ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (mn * x )) ”
-).
-
-Definition solver_safety_wit_11_split_goal_1 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "candidate" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> answer)
-|--
-  “ ((mn * x ) <= INT_MAX) ”
-.
-
-Definition solver_safety_wit_11_split_goal_2 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "candidate" ) )) # Int  |->_)
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> answer)
-|--
-  “ ((INT_MIN) <= (mn * x )) ”
 .
 
 Definition solver_safety_wit_12 :=
@@ -261,6 +189,130 @@ forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer:
   **  ((( &( "x" ) )) # Int  |-> x)
   **  ((( &( "answer" ) )) # Int  |-> answer)
 |--
+  “ (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) )) ”
+) \/
+(
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "candidate" ) )) # Int  |->_)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) )) ”
+).
+
+Definition solver_safety_wit_12_split_goal_1 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "candidate" ) )) # Int  |->_)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) <= INT_MAX) ”
+.
+
+Definition solver_safety_wit_12_split_goal_2 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "candidate" ) )) # Int  |->_)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ ((INT_MIN) <= ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) )) ”
+.
+
+Definition solver_safety_wit_13 :=
+(
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "candidate" ) )) # Int  |->_)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ ((mn * x ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (mn * x )) ”
+) \/
+(
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "candidate" ) )) # Int  |->_)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ ((mn * x ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (mn * x )) ”
+).
+
+Definition solver_safety_wit_13_split_goal_1 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "candidate" ) )) # Int  |->_)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ ((mn * x ) <= INT_MAX) ”
+.
+
+Definition solver_safety_wit_13_split_goal_2 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "candidate" ) )) # Int  |->_)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ ((INT_MIN) <= (mn * x )) ”
+.
+
+Definition solver_safety_wit_14 :=
+(
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "candidate" ) )) # Int  |->_)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
   “ ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) )) ”
 ) \/
@@ -280,7 +332,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer:
   &&  “ ((INT_MIN) <= (((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) )) ”
 ).
 
-Definition solver_safety_wit_12_split_goal_1 :=
+Definition solver_safety_wit_14_split_goal_1 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
   (IntArray.full a n values )
   **  ((( &( "candidate" ) )) # Int  |->_)
@@ -295,7 +347,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer:
   “ ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_12_split_goal_2 :=
+Definition solver_safety_wit_14_split_goal_2 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
   (IntArray.full a n values )
   **  ((( &( "candidate" ) )) # Int  |->_)
@@ -310,7 +362,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer:
   “ ((INT_MIN) <= (((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) )) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_15 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
   (IntArray.full a n values )
   **  ((( &( "candidate" ) )) # Int  |->_)
@@ -326,7 +378,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer:
   &&  “ (x <> 0) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_16 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
   (IntArray.full a n values )
   **  ((( &( "candidate" ) )) # Int  |->_)
@@ -342,7 +394,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer:
   &&  “ ((INT_MIN) <= ((sum - (Znth i values 0) ) - mn )) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_17 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) = 0)),
   (IntArray.full a n values )
   **  ((( &( "candidate" ) )) # Int  |->_)
@@ -358,125 +410,9 @@ forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer:
   &&  “ ((INT_MIN) <= (sum - (Znth i values 0) )) ”
 .
 
-Definition solver_safety_wit_16 :=
-(
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) < answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ))
-|--
-  “ ((x + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (x + 1 )) ”
-) \/
-(
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) < answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ))
-|--
-  “ ((x + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (x + 1 )) ”
-).
-
-Definition solver_safety_wit_16_split_goal_1 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) < answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ))
-|--
-  “ ((x + 1 ) <= INT_MAX) ”
-.
-
-Definition solver_safety_wit_16_split_goal_2 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) < answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ))
-|--
-  “ ((INT_MIN) <= (x + 1 )) ”
-.
-
-Definition solver_safety_wit_17 :=
-(
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) >= answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> answer)
-|--
-  “ ((x + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (x + 1 )) ”
-) \/
-(
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) >= answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> answer)
-|--
-  “ ((x + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (x + 1 )) ”
-).
-
-Definition solver_safety_wit_17_split_goal_1 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) >= answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> answer)
-|--
-  “ ((x + 1 ) <= INT_MAX) ”
-.
-
-Definition solver_safety_wit_17_split_goal_2 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) >= answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
-  (IntArray.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "mn" ) )) # Int  |-> mn)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> answer)
-|--
-  “ ((INT_MIN) <= (x + 1 )) ”
-.
-
 Definition solver_safety_wit_18 :=
 (
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) <> 0)),
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) < answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -484,13 +420,13 @@ forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer:
   **  ((( &( "sum" ) )) # Int  |-> sum)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  ((( &( "answer" ) )) # Int  |-> ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ))
 |--
   “ ((x + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (x + 1 )) ”
 ) \/
 (
-forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) <> 0)),
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) < answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -498,13 +434,159 @@ forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer:
   **  ((( &( "sum" ) )) # Int  |-> sum)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "x" ) )) # Int  |-> x)
-  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  ((( &( "answer" ) )) # Int  |-> ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ))
 |--
   “ ((x + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (x + 1 )) ”
 ).
 
 Definition solver_safety_wit_18_split_goal_1 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) < answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ))
+|--
+  “ ((x + 1 ) <= INT_MAX) ”
+.
+
+Definition solver_safety_wit_18_split_goal_2 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) < answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ))
+|--
+  “ ((INT_MIN) <= (x + 1 )) ”
+.
+
+Definition solver_safety_wit_19 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) < answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> ((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_20 :=
+(
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) >= answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ ((x + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (x + 1 )) ”
+) \/
+(
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) >= answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ ((x + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (x + 1 )) ”
+).
+
+Definition solver_safety_wit_20_split_goal_1 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) >= answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ ((x + 1 ) <= INT_MAX) ”
+.
+
+Definition solver_safety_wit_20_split_goal_2 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) >= answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ ((INT_MIN) <= (x + 1 )) ”
+.
+
+Definition solver_safety_wit_21 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (((((sum - (Znth i values 0) ) - mn ) + ((Znth i values 0) ÷ x ) ) + (mn * x ) ) >= answer)) (PreH2 : (x <= (Znth i values 0))) (PreH3 : (2 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 50000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (PrefixSummary values n sum mn )) (PreH8 : (0 <= sum)) (PreH9 : (sum <= (100 * n ))) (PreH10 : (1 <= mn)) (PreH11 : (mn <= 100)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (2 <= x)) (PreH15 : (x <= ((Znth i values 0) + 1 ))) (PreH16 : (0 <= answer)) (PreH17 : (answer <= sum)) (PreH18 : (SearchMinimum values sum mn i x answer )) (PreH19 : (((Znth i values 0) % ( x ) ) = 0)),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_22 :=
+(
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) <> 0)),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ ((x + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (x + 1 )) ”
+) \/
+(
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) <> 0)),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ ((x + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (x + 1 )) ”
+).
+
+Definition solver_safety_wit_22_split_goal_1 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) <> 0)),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -518,7 +600,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer:
   “ ((x + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_18_split_goal_2 :=
+Definition solver_safety_wit_22_split_goal_2 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) <> 0)),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -532,7 +614,22 @@ forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer:
   “ ((INT_MIN) <= (x + 1 )) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_23 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x <= (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )) (PreH18 : (((Znth i values 0) % ( x ) ) <> 0)),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_24 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x > (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -544,6 +641,20 @@ forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer:
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_25 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (mn: Z) (sum: Z) (i: Z) (x: Z) (answer: Z)  (PreH1 : (x > (Znth i values 0))) (PreH2 : (2 <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 50000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (values)))) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (PrefixSummary values n sum mn )) (PreH7 : (0 <= sum)) (PreH8 : (sum <= (100 * n ))) (PreH9 : (1 <= mn)) (PreH10 : (mn <= 100)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (2 <= x)) (PreH14 : (x <= ((Znth i values 0) + 1 ))) (PreH15 : (0 <= answer)) (PreH16 : (answer <= sum)) (PreH17 : (SearchMinimum values sum mn i x answer )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mn" ) )) # Int  |-> mn)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -1061,6 +1172,12 @@ Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
 Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
 Axiom proof_of_solver_safety_wit_18 : solver_safety_wit_18.
 Axiom proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
+Axiom proof_of_solver_safety_wit_21 : solver_safety_wit_21.
+Axiom proof_of_solver_safety_wit_22 : solver_safety_wit_22.
+Axiom proof_of_solver_safety_wit_23 : solver_safety_wit_23.
+Axiom proof_of_solver_safety_wit_24 : solver_safety_wit_24.
+Axiom proof_of_solver_safety_wit_25 : solver_safety_wit_25.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

@@ -89,7 +89,7 @@ Ltac bus_cancel :=
 
 
 
-Lemma proof_of_solve_safety_wit_6_split_goal_1 : solve_safety_wit_6_split_goal_1.
+Lemma proof_of_solve_safety_wit_7_split_goal_1 : solve_safety_wit_7_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -108,7 +108,7 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_6_split_goal_2 : solve_safety_wit_6_split_goal_2.
+Lemma proof_of_solve_safety_wit_7_split_goal_2 : solve_safety_wit_7_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -127,14 +127,14 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_6 : solve_safety_wit_6.
+Lemma proof_of_solve_safety_wit_7 : solve_safety_wit_7.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_6_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_6_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_7_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_7_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_8_split_goal_1 : solve_safety_wit_8_split_goal_1.
+Lemma proof_of_solve_safety_wit_9_split_goal_1 : solve_safety_wit_9_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -153,7 +153,7 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_8_split_goal_2 : solve_safety_wit_8_split_goal_2.
+Lemma proof_of_solve_safety_wit_9_split_goal_2 : solve_safety_wit_9_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -172,14 +172,14 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_8 : solve_safety_wit_8.
+Lemma proof_of_solve_safety_wit_9 : solve_safety_wit_9.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_8_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_8_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_9_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_9_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_10_split_goal_1 : solve_safety_wit_10_split_goal_1.
+Lemma proof_of_solve_safety_wit_11_split_goal_1 : solve_safety_wit_11_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -195,7 +195,7 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_10_split_goal_2 : solve_safety_wit_10_split_goal_2.
+Lemma proof_of_solve_safety_wit_11_split_goal_2 : solve_safety_wit_11_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -211,14 +211,14 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_10 : solve_safety_wit_10.
+Lemma proof_of_solve_safety_wit_11 : solve_safety_wit_11.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_10_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_10_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_11_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_11_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_12_split_goal_1 : solve_safety_wit_12_split_goal_1.
+Lemma proof_of_solve_safety_wit_13_split_goal_1 : solve_safety_wit_13_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -234,7 +234,7 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_12_split_goal_2 : solve_safety_wit_12_split_goal_2.
+Lemma proof_of_solve_safety_wit_13_split_goal_2 : solve_safety_wit_13_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -250,14 +250,14 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_12 : solve_safety_wit_12.
+Lemma proof_of_solve_safety_wit_13 : solve_safety_wit_13.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_12_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_12_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_13_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_13_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_22_split_goal_1 : solve_safety_wit_22_split_goal_1.
+Lemma proof_of_solve_safety_wit_25_split_goal_1 : solve_safety_wit_25_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -277,7 +277,7 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_22_split_goal_2 : solve_safety_wit_22_split_goal_2.
+Lemma proof_of_solve_safety_wit_25_split_goal_2 : solve_safety_wit_25_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -297,14 +297,14 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_22 : solve_safety_wit_22.
+Lemma proof_of_solve_safety_wit_25 : solve_safety_wit_25.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_22_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_22_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_25_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_25_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_23_split_goal_1 : solve_safety_wit_23_split_goal_1.
+Lemma proof_of_solve_safety_wit_26_split_goal_1 : solve_safety_wit_26_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -322,7 +322,7 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_23_split_goal_2 : solve_safety_wit_23_split_goal_2.
+Lemma proof_of_solve_safety_wit_26_split_goal_2 : solve_safety_wit_26_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -340,14 +340,14 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_23 : solve_safety_wit_23.
+Lemma proof_of_solve_safety_wit_26 : solve_safety_wit_26.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_23_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_23_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_26_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_26_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_39_split_goal_1 : solve_safety_wit_39_split_goal_1.
+Lemma proof_of_solve_safety_wit_46_split_goal_1 : solve_safety_wit_46_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -363,50 +363,13 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_39_split_goal_2 : solve_safety_wit_39_split_goal_2.
+Lemma proof_of_solve_safety_wit_46_split_goal_2 : solve_safety_wit_46_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
   all: bus_shapes.
   all: assert (Legacy_PreH22 : forall (station: Z) , (((0 <= station) /\ (station < n)) -> ((((((0 <= (Znth (station) (latest) (0))) /\ ((Znth (station) (latest) (0)) <= 100000)) /\ (0 <= (Znth (station) (counts) (0)))) /\ ((Znth (station) (counts) (0)) <= m)) /\ (0 <= (Znth (station) (arrivals) (0)))) /\ ((Znth (station) (arrivals) (0)) <= 200000)))) by (intros; repeat split; bus_points; lia).
   specialize (Legacy_PreH22 j ltac:(lia)).
-  dump_pre_spatial.
-  lia.
-
-  all: try solve [bus_forall].
-  all: try solve [intros; bus_points; lia].
-  all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
-Qed.
-
-Lemma proof_of_solve_safety_wit_39 : solve_safety_wit_39.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_39_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_39_split_goal_2.
-Qed.
-
-Lemma proof_of_solve_safety_wit_46_split_goal_1 : solve_safety_wit_46_split_goal_1.
-Proof.
-LLM_pre_process ltac:(lia || int_auto).
-  all: try (bus_make_inputs n m dist times origins destinations).
-  all: bus_shapes.
-  all: assert (Legacy_PreH18 : forall (edge: Z) , (((0 <= edge) /\ (edge < (n - 1 ))) -> ((0 <= (Znth (edge) (current_dist) (0))) /\ ((Znth (edge) (current_dist) (0)) <= 100)))) by (intros; repeat split; bus_points; lia).
-  specialize (Legacy_PreH18 pos ltac:(lia)).
-  dump_pre_spatial.
-  lia.
-
-  all: try solve [bus_forall].
-  all: try solve [intros; bus_points; lia].
-  all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
-Qed.
-
-Lemma proof_of_solve_safety_wit_46_split_goal_2 : solve_safety_wit_46_split_goal_2.
-Proof.
-LLM_pre_process ltac:(lia || int_auto).
-  all: try (bus_make_inputs n m dist times origins destinations).
-  all: bus_shapes.
-  all: assert (Legacy_PreH18 : forall (edge: Z) , (((0 <= edge) /\ (edge < (n - 1 ))) -> ((0 <= (Znth (edge) (current_dist) (0))) /\ ((Znth (edge) (current_dist) (0)) <= 100)))) by (intros; repeat split; bus_points; lia).
-  specialize (Legacy_PreH18 pos ltac:(lia)).
   dump_pre_spatial.
   lia.
 
@@ -422,13 +385,13 @@ Proof.
   - Goal_apply proof_of_solve_safety_wit_46_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_50_split_goal_1 : solve_safety_wit_50_split_goal_1.
+Lemma proof_of_solve_safety_wit_57_split_goal_1 : solve_safety_wit_57_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
   all: bus_shapes.
-  all: assert (Legacy_PreH19 : forall (station: Z) , (((0 <= station) /\ (station < n)) -> ((((((0 <= (Znth (station) (latest) (0))) /\ ((Znth (station) (latest) (0)) <= 100000)) /\ (0 <= (Znth (station) (counts) (0)))) /\ ((Znth (station) (counts) (0)) <= m)) /\ (0 <= (Znth (station) (new_arrivals) (0)))) /\ ((Znth (station) (new_arrivals) (0)) <= 200000)))) by (intros; repeat split; bus_points; lia).
-  specialize (Legacy_PreH19 i ltac:(lia)).
+  all: assert (Legacy_PreH18 : forall (edge: Z) , (((0 <= edge) /\ (edge < (n - 1 ))) -> ((0 <= (Znth (edge) (current_dist) (0))) /\ ((Znth (edge) (current_dist) (0)) <= 100)))) by (intros; repeat split; bus_points; lia).
+  specialize (Legacy_PreH18 pos ltac:(lia)).
   dump_pre_spatial.
   lia.
 
@@ -437,13 +400,13 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_50_split_goal_2 : solve_safety_wit_50_split_goal_2.
+Lemma proof_of_solve_safety_wit_57_split_goal_2 : solve_safety_wit_57_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
   all: bus_shapes.
-  all: assert (Legacy_PreH19 : forall (station: Z) , (((0 <= station) /\ (station < n)) -> ((((((0 <= (Znth (station) (latest) (0))) /\ ((Znth (station) (latest) (0)) <= 100000)) /\ (0 <= (Znth (station) (counts) (0)))) /\ ((Znth (station) (counts) (0)) <= m)) /\ (0 <= (Znth (station) (new_arrivals) (0)))) /\ ((Znth (station) (new_arrivals) (0)) <= 200000)))) by (intros; repeat split; bus_points; lia).
-  specialize (Legacy_PreH19 i ltac:(lia)).
+  all: assert (Legacy_PreH18 : forall (edge: Z) , (((0 <= edge) /\ (edge < (n - 1 ))) -> ((0 <= (Znth (edge) (current_dist) (0))) /\ ((Znth (edge) (current_dist) (0)) <= 100)))) by (intros; repeat split; bus_points; lia).
+  specialize (Legacy_PreH18 pos ltac:(lia)).
   dump_pre_spatial.
   lia.
 
@@ -452,14 +415,51 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_50 : solve_safety_wit_50.
+Lemma proof_of_solve_safety_wit_57 : solve_safety_wit_57.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_50_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_50_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_57_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_57_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_63_split_goal_1 : solve_safety_wit_63_split_goal_1.
+Lemma proof_of_solve_safety_wit_61_split_goal_1 : solve_safety_wit_61_split_goal_1.
+Proof.
+LLM_pre_process ltac:(lia || int_auto).
+  all: try (bus_make_inputs n m dist times origins destinations).
+  all: bus_shapes.
+  all: assert (Legacy_PreH19 : forall (station: Z) , (((0 <= station) /\ (station < n)) -> ((((((0 <= (Znth (station) (latest) (0))) /\ ((Znth (station) (latest) (0)) <= 100000)) /\ (0 <= (Znth (station) (counts) (0)))) /\ ((Znth (station) (counts) (0)) <= m)) /\ (0 <= (Znth (station) (new_arrivals) (0)))) /\ ((Znth (station) (new_arrivals) (0)) <= 200000)))) by (intros; repeat split; bus_points; lia).
+  specialize (Legacy_PreH19 i ltac:(lia)).
+  dump_pre_spatial.
+  lia.
+
+  all: try solve [bus_forall].
+  all: try solve [intros; bus_points; lia].
+  all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
+Qed.
+
+Lemma proof_of_solve_safety_wit_61_split_goal_2 : solve_safety_wit_61_split_goal_2.
+Proof.
+LLM_pre_process ltac:(lia || int_auto).
+  all: try (bus_make_inputs n m dist times origins destinations).
+  all: bus_shapes.
+  all: assert (Legacy_PreH19 : forall (station: Z) , (((0 <= station) /\ (station < n)) -> ((((((0 <= (Znth (station) (latest) (0))) /\ ((Znth (station) (latest) (0)) <= 100000)) /\ (0 <= (Znth (station) (counts) (0)))) /\ ((Znth (station) (counts) (0)) <= m)) /\ (0 <= (Znth (station) (new_arrivals) (0)))) /\ ((Znth (station) (new_arrivals) (0)) <= 200000)))) by (intros; repeat split; bus_points; lia).
+  specialize (Legacy_PreH19 i ltac:(lia)).
+  dump_pre_spatial.
+  lia.
+
+  all: try solve [bus_forall].
+  all: try solve [intros; bus_points; lia].
+  all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
+Qed.
+
+Lemma proof_of_solve_safety_wit_61 : solve_safety_wit_61.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_61_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_61_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_75_split_goal_1 : solve_safety_wit_75_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -478,7 +478,7 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_63_split_goal_2 : solve_safety_wit_63_split_goal_2.
+Lemma proof_of_solve_safety_wit_75_split_goal_2 : solve_safety_wit_75_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -511,14 +511,14 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_63 : solve_safety_wit_63.
+Lemma proof_of_solve_safety_wit_75 : solve_safety_wit_75.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_63_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_63_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_75_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_75_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_64_split_goal_1 : solve_safety_wit_64_split_goal_1.
+Lemma proof_of_solve_safety_wit_76_split_goal_1 : solve_safety_wit_76_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -535,7 +535,7 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_64_split_goal_2 : solve_safety_wit_64_split_goal_2.
+Lemma proof_of_solve_safety_wit_76_split_goal_2 : solve_safety_wit_76_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
   all: try (bus_make_inputs n m dist times origins destinations).
@@ -550,11 +550,11 @@ LLM_pre_process ltac:(lia || int_auto).
   all: try solve [rewrite ?Zlength_app, ?Zlength_cons, ?Zlength_nil; cbn; lia].
 Qed.
 
-Lemma proof_of_solve_safety_wit_64 : solve_safety_wit_64.
+Lemma proof_of_solve_safety_wit_76 : solve_safety_wit_76.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_64_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_64_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_76_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_76_split_goal_2.
 Qed.
 
 Lemma proof_of_solve_entail_wit_1 : solve_entail_wit_1.

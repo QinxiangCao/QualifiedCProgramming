@@ -586,7 +586,7 @@ Proof.
   - Goal_apply proof_of_bfs_type_return_wit_1_split_goal_1.
 Qed.
 
-Lemma proof_of_solver_safety_wit_29_split_goal_1 : solver_safety_wit_29_split_goal_1.
+Lemma proof_of_solver_safety_wit_34_split_goal_1 : solver_safety_wit_34_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -598,7 +598,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_29_split_goal_2 : solver_safety_wit_29_split_goal_2.
+Lemma proof_of_solver_safety_wit_34_split_goal_2 : solver_safety_wit_34_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -609,11 +609,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_29 : solver_safety_wit_29.
+Lemma proof_of_solver_safety_wit_34 : solver_safety_wit_34.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_29_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_29_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_34_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_34_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
@@ -627,11 +627,6 @@ Proof.
   LLM_pre_process ltac:(rewrite Zlength_nil; lia).
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto); try tauto; try (repeat split; eauto; try lia).
-  apply PreH11. lia.
-Qed.
 
 
 
@@ -648,7 +643,6 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.

@@ -284,6 +284,28 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 10000)) (PreH3 : (2 <= k)) (PreH4 : (k 
   “ ((INT_MIN) <= (c + 1)) ”
 
 noncomputable def paint_house_ii_safety_wit_13 : Prop :=
+  forall (costs_l : (List (List Int))) (costs : Int) (n : Int) (k : Int) (row_ptr : Int) (i : Int) (c : Int) (prev : Int) (total : Int) (min1_color : Int) (min2 : Int) (min1 : Int) (new_min1_color : Int) (new_min1 : Int) (new_min2 : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 10000)) (PreH3 : (2 <= k)) (PreH4 : (k <= 1000)) (PreH5 : ((n * k) <= 1000000)) (PreH6 : (((@Zlength (List Int)) (costs_l)) = n)) (PreH7 : ((@Forall Int) ((@Eq Int) (k)) ((@List.map (List Int) Int) ((@Zlength Int)) (costs_l)))) (PreH8 : ((@Forall (List Int)) ((@Forall Int) (((LE.le (α := Int)) ((0 : Int))))) costs_l)) (PreH9 : ((@Forall (List Int)) ((@Forall Int) (((GE.ge (α := Int)) (10000)))) costs_l)) (PreH10 : (((@Zlength Int) ((Znth i costs_l __default))) = k)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((0 : Int) <= c)) (PreH14 : (c < k)) (PreH15 : ((0 : Int) <= prev)) (PreH16 : (prev <= 1000000000)) (PreH17 : ((0 : Int) <= total)) (PreH18 : (total <= 1000000000)) (PreH19 : (total = (prev + (Znth c (Znth i costs_l __default) (0 : Int))))) (PreH20 : (PaintHouseIIPrevSelection min1 min2 min1_color c prev)) (PreH21 : ((-1) <= new_min1_color)) (PreH22 : (new_min1_color < k)) (PreH23 : ((0 : Int) <= new_min1)) (PreH24 : (new_min1 <= 1000000000)) (PreH25 : ((0 : Int) <= new_min2)) (PreH26 : (new_min2 <= 1000000000)) (PreH27 : ((0 : Int) <= i)) (PreH28 : (i <= n)) (PreH29 : (PaintHouseIIRowMinima costs_l n k i min1 min2 min1_color)) (PreH30 : ((0 : Int) <= i)) (PreH31 : (i < n)) (PreH32 : ((0 : Int) <= (c + 1))) (PreH33 : ((c + 1) <= k)) (PreH34 : (PaintHouseIIColorMinima costs_l n k i (c + 1) min1 min2 min1_color new_min1 new_min2 new_min1_color)) ,
+  ((( &( "costs" ) )) # Ptr |-> (costs))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "min1_color" ) )) # Int |-> (min1_color))
+  ** ((( &( "min2" ) )) # Int |-> (min2))
+  ** ((( &( "min1" ) )) # Int |-> (min1))
+  ** ((( &( "new_min1_color" ) )) # Int |-> (new_min1_color))
+  ** ((( &( "new_min1" ) )) # Int |-> (new_min1))
+  ** ((( &( "new_min2" ) )) # Int |-> (new_min2))
+  ** (intPtrArray2.missing_i costs n i row_ptr costs_l)
+  ** (((costs + (i * sizeof(PTR)))) # Ptr |-> (row_ptr))
+  ** (intArray.full row_ptr ((@Zlength Int) ((Znth i costs_l __default))) (Znth i costs_l __default))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def paint_house_ii_safety_wit_14 : Prop :=
   forall (costs_l : (List (List Int))) (costs : Int) (n : Int) (k : Int) (row_ptr : Int) (i : Int) (c : Int) (min1_color : Int) (min1 : Int) (min2 : Int) (new_min1_color : Int) (new_min1 : Int) (new_min2 : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (c >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000)) (PreH4 : (2 <= k)) (PreH5 : (k <= 1000)) (PreH6 : ((n * k) <= 1000000)) (PreH7 : (((@Zlength (List Int)) (costs_l)) = n)) (PreH8 : ((@Forall Int) ((@Eq Int) (k)) ((@List.map (List Int) Int) ((@Zlength Int)) (costs_l)))) (PreH9 : ((@Forall (List Int)) ((@Forall Int) (((LE.le (α := Int)) ((0 : Int))))) costs_l)) (PreH10 : ((@Forall (List Int)) ((@Forall Int) (((GE.ge (α := Int)) (10000)))) costs_l)) (PreH11 : (((@Zlength Int) ((Znth i costs_l __default))) = k)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : ((0 : Int) <= c)) (PreH15 : (c <= k)) (PreH16 : ((-1) <= min1_color)) (PreH17 : (min1_color < k)) (PreH18 : ((0 : Int) <= min1)) (PreH19 : (min1 <= 1000000000)) (PreH20 : ((0 : Int) <= min2)) (PreH21 : (min2 <= 1000000000)) (PreH22 : ((-1) <= new_min1_color)) (PreH23 : (new_min1_color < k)) (PreH24 : ((0 : Int) <= new_min1)) (PreH25 : (new_min1 <= 1000000000)) (PreH26 : ((0 : Int) <= new_min2)) (PreH27 : (new_min2 <= 1000000000)) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i <= n)) (PreH30 : (PaintHouseIIRowMinima costs_l n k i min1 min2 min1_color)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : ((0 : Int) <= c)) (PreH34 : (c <= k)) (PreH35 : (PaintHouseIIColorMinima costs_l n k i c min1 min2 min1_color new_min1 new_min2 new_min1_color)) ,
@@ -300,6 +322,24 @@ forall (PreH1 : (c >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000)) (PreH4 : (2 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def paint_house_ii_safety_wit_15 : Prop :=
+  forall (costs_l : (List (List Int))) (costs : Int) (n : Int) (k : Int) (row_ptr : Int) (i : Int) (c : Int) (min1_color : Int) (min1 : Int) (min2 : Int) (new_min1_color : Int) (new_min1 : Int) (new_min2 : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (c >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000)) (PreH4 : (2 <= k)) (PreH5 : (k <= 1000)) (PreH6 : ((n * k) <= 1000000)) (PreH7 : (((@Zlength (List Int)) (costs_l)) = n)) (PreH8 : ((@Forall Int) ((@Eq Int) (k)) ((@List.map (List Int) Int) ((@Zlength Int)) (costs_l)))) (PreH9 : ((@Forall (List Int)) ((@Forall Int) (((LE.le (α := Int)) ((0 : Int))))) costs_l)) (PreH10 : ((@Forall (List Int)) ((@Forall Int) (((GE.ge (α := Int)) (10000)))) costs_l)) (PreH11 : (((@Zlength Int) ((Znth i costs_l __default))) = k)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : ((0 : Int) <= c)) (PreH15 : (c <= k)) (PreH16 : ((-1) <= min1_color)) (PreH17 : (min1_color < k)) (PreH18 : ((0 : Int) <= min1)) (PreH19 : (min1 <= 1000000000)) (PreH20 : ((0 : Int) <= min2)) (PreH21 : (min2 <= 1000000000)) (PreH22 : ((-1) <= new_min1_color)) (PreH23 : (new_min1_color < k)) (PreH24 : ((0 : Int) <= new_min1)) (PreH25 : (new_min1 <= 1000000000)) (PreH26 : ((0 : Int) <= new_min2)) (PreH27 : (new_min2 <= 1000000000)) (PreH28 : ((0 : Int) <= i)) (PreH29 : (i <= n)) (PreH30 : (PaintHouseIIRowMinima costs_l n k i min1 min2 min1_color)) (PreH31 : ((0 : Int) <= i)) (PreH32 : (i < n)) (PreH33 : ((0 : Int) <= c)) (PreH34 : (c <= k)) (PreH35 : (PaintHouseIIColorMinima costs_l n k i c min1 min2 min1_color new_min1 new_min2 new_min1_color)) ,
+  ((( &( "costs" ) )) # Ptr |-> (costs))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "min1_color" ) )) # Int |-> (new_min1_color))
+  ** ((( &( "min1" ) )) # Int |-> (new_min1))
+  ** ((( &( "min2" ) )) # Int |-> (new_min2))
+  ** (intPtrArray2.missing_i costs n i row_ptr costs_l)
+  ** (((costs + (i * sizeof(PTR)))) # Ptr |-> (row_ptr))
+  ** (intArray.full row_ptr ((@Zlength Int) ((Znth i costs_l __default))) (Znth i costs_l __default))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def paint_house_ii_entail_wit_1 : Prop :=
   (
@@ -1058,6 +1098,8 @@ structure VC_Correct : Type where
   proof_of_paint_house_ii_safety_wit_11 : paint_house_ii_safety_wit_11
   proof_of_paint_house_ii_safety_wit_12 : paint_house_ii_safety_wit_12
   proof_of_paint_house_ii_safety_wit_13 : paint_house_ii_safety_wit_13
+  proof_of_paint_house_ii_safety_wit_14 : paint_house_ii_safety_wit_14
+  proof_of_paint_house_ii_safety_wit_15 : paint_house_ii_safety_wit_15
   proof_of_paint_house_ii_partial_solve_wit_1 : paint_house_ii_partial_solve_wit_1
   proof_of_paint_house_ii_entail_wit_1 : paint_house_ii_entail_wit_1
   proof_of_paint_house_ii_entail_wit_2 : paint_house_ii_entail_wit_2

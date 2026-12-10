@@ -55,7 +55,7 @@ Proof.
   - Goal_apply proof_of_digits_sum_init_safety_wit_8_split_goal_2.
 Qed.
 
-Lemma proof_of_digits_sum_init_safety_wit_36_split_goal_1 : digits_sum_init_safety_wit_36_split_goal_1.
+Lemma proof_of_digits_sum_init_safety_wit_40_split_goal_1 : digits_sum_init_safety_wit_40_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -105,7 +105,7 @@ Proof.
     + vm_compute; discriminate.
 Qed.
 
-Lemma proof_of_digits_sum_init_safety_wit_36_split_goal_2 : digits_sum_init_safety_wit_36_split_goal_2.
+Lemma proof_of_digits_sum_init_safety_wit_40_split_goal_2 : digits_sum_init_safety_wit_40_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -151,14 +151,14 @@ Proof.
     + apply Z.add_nonneg_nonneg; assumption.
 Qed.
 
-Lemma proof_of_digits_sum_init_safety_wit_36 : digits_sum_init_safety_wit_36.
+Lemma proof_of_digits_sum_init_safety_wit_40 : digits_sum_init_safety_wit_40.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_digits_sum_init_safety_wit_36_split_goal_1.
-  - Goal_apply proof_of_digits_sum_init_safety_wit_36_split_goal_2.
+  - Goal_apply proof_of_digits_sum_init_safety_wit_40_split_goal_1.
+  - Goal_apply proof_of_digits_sum_init_safety_wit_40_split_goal_2.
 Qed.
 
-Lemma proof_of_digits_sum_init_safety_wit_38_split_goal_1 : digits_sum_init_safety_wit_38_split_goal_1.
+Lemma proof_of_digits_sum_init_safety_wit_42_split_goal_1 : digits_sum_init_safety_wit_42_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -176,7 +176,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_digits_sum_init_safety_wit_38_split_goal_2 : digits_sum_init_safety_wit_38_split_goal_2.
+Lemma proof_of_digits_sum_init_safety_wit_42_split_goal_2 : digits_sum_init_safety_wit_42_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -194,14 +194,14 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_digits_sum_init_safety_wit_38 : digits_sum_init_safety_wit_38.
+Lemma proof_of_digits_sum_init_safety_wit_42 : digits_sum_init_safety_wit_42.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_digits_sum_init_safety_wit_38_split_goal_1.
-  - Goal_apply proof_of_digits_sum_init_safety_wit_38_split_goal_2.
+  - Goal_apply proof_of_digits_sum_init_safety_wit_42_split_goal_1.
+  - Goal_apply proof_of_digits_sum_init_safety_wit_42_split_goal_2.
 Qed.
 
-Lemma proof_of_digits_sum_init_safety_wit_47_split_goal_1 : digits_sum_init_safety_wit_47_split_goal_1.
+Lemma proof_of_digits_sum_init_safety_wit_51_split_goal_1 : digits_sum_init_safety_wit_51_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -252,7 +252,7 @@ Proof.
   - vm_compute; discriminate.
 Qed.
 
-Lemma proof_of_digits_sum_init_safety_wit_47_split_goal_2 : digits_sum_init_safety_wit_47_split_goal_2.
+Lemma proof_of_digits_sum_init_safety_wit_51_split_goal_2 : digits_sum_init_safety_wit_51_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -301,11 +301,11 @@ Proof.
   - apply Z.add_nonneg_nonneg; assumption.
 Qed.
 
-Lemma proof_of_digits_sum_init_safety_wit_47 : digits_sum_init_safety_wit_47.
+Lemma proof_of_digits_sum_init_safety_wit_51 : digits_sum_init_safety_wit_51.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_digits_sum_init_safety_wit_47_split_goal_1.
-  - Goal_apply proof_of_digits_sum_init_safety_wit_47_split_goal_2.
+  - Goal_apply proof_of_digits_sum_init_safety_wit_51_split_goal_1.
+  - Goal_apply proof_of_digits_sum_init_safety_wit_51_split_goal_2.
 Qed.
 
 Lemma proof_of_digits_sum_init_entail_wit_1 : digits_sum_init_entail_wit_1.
@@ -798,7 +798,7 @@ Proof.
   - Goal_apply proof_of_digits_sum_init_return_wit_1_split_goal_1.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_17_split_goal_1 : prefix_digits_sum_safety_wit_17_split_goal_1.
+Lemma proof_of_prefix_digits_sum_safety_wit_18_split_goal_1 : prefix_digits_sum_safety_wit_18_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -811,7 +811,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_17_split_goal_2 : prefix_digits_sum_safety_wit_17_split_goal_2.
+Lemma proof_of_prefix_digits_sum_safety_wit_18_split_goal_2 : prefix_digits_sum_safety_wit_18_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -823,14 +823,14 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_17 : prefix_digits_sum_safety_wit_17.
+Lemma proof_of_prefix_digits_sum_safety_wit_18 : prefix_digits_sum_safety_wit_18.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_prefix_digits_sum_safety_wit_17_split_goal_1.
-  - Goal_apply proof_of_prefix_digits_sum_safety_wit_17_split_goal_2.
+  - Goal_apply proof_of_prefix_digits_sum_safety_wit_18_split_goal_1.
+  - Goal_apply proof_of_prefix_digits_sum_safety_wit_18_split_goal_2.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_23_split_goal_1 : prefix_digits_sum_safety_wit_23_split_goal_1.
+Lemma proof_of_prefix_digits_sum_safety_wit_25_split_goal_1 : prefix_digits_sum_safety_wit_25_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -853,7 +853,7 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_23_split_goal_2 : prefix_digits_sum_safety_wit_23_split_goal_2.
+Lemma proof_of_prefix_digits_sum_safety_wit_25_split_goal_2 : prefix_digits_sum_safety_wit_25_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -876,19 +876,19 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_23 : prefix_digits_sum_safety_wit_23.
+Lemma proof_of_prefix_digits_sum_safety_wit_25 : prefix_digits_sum_safety_wit_25.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_prefix_digits_sum_safety_wit_23_split_goal_1.
-  - Goal_apply proof_of_prefix_digits_sum_safety_wit_23_split_goal_2.
+  - Goal_apply proof_of_prefix_digits_sum_safety_wit_25_split_goal_1.
+  - Goal_apply proof_of_prefix_digits_sum_safety_wit_25_split_goal_2.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_30_split_goal_1 : prefix_digits_sum_safety_wit_30_split_goal_1.
+Lemma proof_of_prefix_digits_sum_safety_wit_33_split_goal_1 : prefix_digits_sum_safety_wit_33_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_30_split_goal_2 : prefix_digits_sum_safety_wit_30_split_goal_2.
+Lemma proof_of_prefix_digits_sum_safety_wit_33_split_goal_2 : prefix_digits_sum_safety_wit_33_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -901,14 +901,14 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_30 : prefix_digits_sum_safety_wit_30.
+Lemma proof_of_prefix_digits_sum_safety_wit_33 : prefix_digits_sum_safety_wit_33.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_prefix_digits_sum_safety_wit_30_split_goal_1.
-  - Goal_apply proof_of_prefix_digits_sum_safety_wit_30_split_goal_2.
+  - Goal_apply proof_of_prefix_digits_sum_safety_wit_33_split_goal_1.
+  - Goal_apply proof_of_prefix_digits_sum_safety_wit_33_split_goal_2.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_33_split_goal_1 : prefix_digits_sum_safety_wit_33_split_goal_1.
+Lemma proof_of_prefix_digits_sum_safety_wit_36_split_goal_1 : prefix_digits_sum_safety_wit_36_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -929,7 +929,7 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_33_split_goal_2 : prefix_digits_sum_safety_wit_33_split_goal_2.
+Lemma proof_of_prefix_digits_sum_safety_wit_36_split_goal_2 : prefix_digits_sum_safety_wit_36_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -947,19 +947,19 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_33 : prefix_digits_sum_safety_wit_33.
+Lemma proof_of_prefix_digits_sum_safety_wit_36 : prefix_digits_sum_safety_wit_36.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_prefix_digits_sum_safety_wit_33_split_goal_1.
-  - Goal_apply proof_of_prefix_digits_sum_safety_wit_33_split_goal_2.
+  - Goal_apply proof_of_prefix_digits_sum_safety_wit_36_split_goal_1.
+  - Goal_apply proof_of_prefix_digits_sum_safety_wit_36_split_goal_2.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_34_split_goal_1 : prefix_digits_sum_safety_wit_34_split_goal_1.
+Lemma proof_of_prefix_digits_sum_safety_wit_37_split_goal_1 : prefix_digits_sum_safety_wit_37_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_34_split_goal_2 : prefix_digits_sum_safety_wit_34_split_goal_2.
+Lemma proof_of_prefix_digits_sum_safety_wit_37_split_goal_2 : prefix_digits_sum_safety_wit_37_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -972,62 +972,11 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_34 : prefix_digits_sum_safety_wit_34.
+Lemma proof_of_prefix_digits_sum_safety_wit_37 : prefix_digits_sum_safety_wit_37.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_prefix_digits_sum_safety_wit_34_split_goal_1.
-  - Goal_apply proof_of_prefix_digits_sum_safety_wit_34_split_goal_2.
-Qed.
-
-Lemma proof_of_prefix_digits_sum_safety_wit_38_split_goal_1 : prefix_digits_sum_safety_wit_38_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  split_pures; dump_pre_spatial.
-  rewrite ExtractedDigitCount_view in PreH16 by view_bounds.
-  destruct PreH16 as [[Hcountlo Hcounthi] [Hxlo Hxhi]].
-  rewrite OuterDigitPositionPower_view in PreH19 by view_bounds.
-  destruct PreH19 as [[Hz Hzero] | [[Hilo Hihi] Hpow]].
-  - lia.
-  - subst power_ll.
-    assert (Hpos : 0 < 10 ^ (i - 1)) by (apply Z.pow_pos_nonneg; lia).
-    assert (Hxpos : 0 < x).
-    { assert (0 < 10 ^ (m - 1)) by (apply Z.pow_pos_nonneg; lia). lia. }
-    pose proof (Z.rem_bound_pos_pos x (10 ^ (i - 1)) Hpos ltac:(lia)) as Hinner.
-    pose proof (Z.rem_bound_pos_pos (Z.rem x (10 ^ (i - 1)) + 1)
-      1000000007 ltac:(lia) ltac:(lia)) as Hlow.
-    assert (Hquot : 0 <= Z.quot x (10 ^ (i - 1))) by (apply Z.quot_pos; lia).
-    pose proof (Z.rem_bound_pos_pos (Z.quot x (10 ^ (i - 1))) 10
-      ltac:(lia) ltac:(lia)) as Hdigit.
-    nia.
-Qed.
-
-Lemma proof_of_prefix_digits_sum_safety_wit_38_split_goal_2 : prefix_digits_sum_safety_wit_38_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  split_pures; dump_pre_spatial.
-  rewrite ExtractedDigitCount_view in PreH16 by view_bounds.
-  destruct PreH16 as [[Hcountlo Hcounthi] [Hxlo Hxhi]].
-  rewrite OuterDigitPositionPower_view in PreH19 by view_bounds.
-  destruct PreH19 as [[Hz Hzero] | [[Hilo Hihi] Hpow]].
-  - lia.
-  - subst power_ll.
-    assert (Hpos : 0 < 10 ^ (i - 1)) by (apply Z.pow_pos_nonneg; lia).
-    assert (Hxpos : 0 < x).
-    { assert (0 < 10 ^ (m - 1)) by (apply Z.pow_pos_nonneg; lia). lia. }
-    pose proof (Z.rem_bound_pos_pos x (10 ^ (i - 1)) Hpos ltac:(lia)) as Hinner.
-    pose proof (Z.rem_bound_pos_pos (Z.rem x (10 ^ (i - 1)) + 1)
-      1000000007 ltac:(lia) ltac:(lia)) as Hlow.
-    assert (Hquot : 0 <= Z.quot x (10 ^ (i - 1))) by (apply Z.quot_pos; lia).
-    pose proof (Z.rem_bound_pos_pos (Z.quot x (10 ^ (i - 1))) 10
-      ltac:(lia) ltac:(lia)) as Hdigit.
-    nia.
-Qed.
-
-Lemma proof_of_prefix_digits_sum_safety_wit_38 : prefix_digits_sum_safety_wit_38.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_prefix_digits_sum_safety_wit_38_split_goal_1.
-  - Goal_apply proof_of_prefix_digits_sum_safety_wit_38_split_goal_2.
+  - Goal_apply proof_of_prefix_digits_sum_safety_wit_37_split_goal_1.
+  - Goal_apply proof_of_prefix_digits_sum_safety_wit_37_split_goal_2.
 Qed.
 
 Lemma proof_of_prefix_digits_sum_safety_wit_41_split_goal_1 : prefix_digits_sum_safety_wit_41_split_goal_1.
@@ -1049,14 +998,39 @@ Proof.
     assert (Hquot : 0 <= Z.quot x (10 ^ (i - 1))) by (apply Z.quot_pos; lia).
     pose proof (Z.rem_bound_pos_pos (Z.quot x (10 ^ (i - 1))) 10
       ltac:(lia) ltac:(lia)) as Hdigit.
-    pose proof (Z.rem_bound_pos_pos
-      (Z.rem (Z.rem x (10 ^ (i - 1)) + 1) 1000000007 *
-       Z.rem (Z.quot x (10 ^ (i - 1))) 10)
-      1000000007 ltac:(nia) ltac:(lia)) as Hmoving.
-    lia.
+    nia.
 Qed.
 
 Lemma proof_of_prefix_digits_sum_safety_wit_41_split_goal_2 : prefix_digits_sum_safety_wit_41_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  split_pures; dump_pre_spatial.
+  rewrite ExtractedDigitCount_view in PreH16 by view_bounds.
+  destruct PreH16 as [[Hcountlo Hcounthi] [Hxlo Hxhi]].
+  rewrite OuterDigitPositionPower_view in PreH19 by view_bounds.
+  destruct PreH19 as [[Hz Hzero] | [[Hilo Hihi] Hpow]].
+  - lia.
+  - subst power_ll.
+    assert (Hpos : 0 < 10 ^ (i - 1)) by (apply Z.pow_pos_nonneg; lia).
+    assert (Hxpos : 0 < x).
+    { assert (0 < 10 ^ (m - 1)) by (apply Z.pow_pos_nonneg; lia). lia. }
+    pose proof (Z.rem_bound_pos_pos x (10 ^ (i - 1)) Hpos ltac:(lia)) as Hinner.
+    pose proof (Z.rem_bound_pos_pos (Z.rem x (10 ^ (i - 1)) + 1)
+      1000000007 ltac:(lia) ltac:(lia)) as Hlow.
+    assert (Hquot : 0 <= Z.quot x (10 ^ (i - 1))) by (apply Z.quot_pos; lia).
+    pose proof (Z.rem_bound_pos_pos (Z.quot x (10 ^ (i - 1))) 10
+      ltac:(lia) ltac:(lia)) as Hdigit.
+    nia.
+Qed.
+
+Lemma proof_of_prefix_digits_sum_safety_wit_41 : prefix_digits_sum_safety_wit_41.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_prefix_digits_sum_safety_wit_41_split_goal_1.
+  - Goal_apply proof_of_prefix_digits_sum_safety_wit_41_split_goal_2.
+Qed.
+
+Lemma proof_of_prefix_digits_sum_safety_wit_44_split_goal_1 : prefix_digits_sum_safety_wit_44_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   split_pures; dump_pre_spatial.
@@ -1082,11 +1056,37 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_41 : prefix_digits_sum_safety_wit_41.
+Lemma proof_of_prefix_digits_sum_safety_wit_44_split_goal_2 : prefix_digits_sum_safety_wit_44_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  split_pures; dump_pre_spatial.
+  rewrite ExtractedDigitCount_view in PreH16 by view_bounds.
+  destruct PreH16 as [[Hcountlo Hcounthi] [Hxlo Hxhi]].
+  rewrite OuterDigitPositionPower_view in PreH19 by view_bounds.
+  destruct PreH19 as [[Hz Hzero] | [[Hilo Hihi] Hpow]].
+  - lia.
+  - subst power_ll.
+    assert (Hpos : 0 < 10 ^ (i - 1)) by (apply Z.pow_pos_nonneg; lia).
+    assert (Hxpos : 0 < x).
+    { assert (0 < 10 ^ (m - 1)) by (apply Z.pow_pos_nonneg; lia). lia. }
+    pose proof (Z.rem_bound_pos_pos x (10 ^ (i - 1)) Hpos ltac:(lia)) as Hinner.
+    pose proof (Z.rem_bound_pos_pos (Z.rem x (10 ^ (i - 1)) + 1)
+      1000000007 ltac:(lia) ltac:(lia)) as Hlow.
+    assert (Hquot : 0 <= Z.quot x (10 ^ (i - 1))) by (apply Z.quot_pos; lia).
+    pose proof (Z.rem_bound_pos_pos (Z.quot x (10 ^ (i - 1))) 10
+      ltac:(lia) ltac:(lia)) as Hdigit.
+    pose proof (Z.rem_bound_pos_pos
+      (Z.rem (Z.rem x (10 ^ (i - 1)) + 1) 1000000007 *
+       Z.rem (Z.quot x (10 ^ (i - 1))) 10)
+      1000000007 ltac:(nia) ltac:(lia)) as Hmoving.
+    lia.
+Qed.
+
+Lemma proof_of_prefix_digits_sum_safety_wit_44 : prefix_digits_sum_safety_wit_44.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_prefix_digits_sum_safety_wit_41_split_goal_1.
-  - Goal_apply proof_of_prefix_digits_sum_safety_wit_41_split_goal_2.
+  - Goal_apply proof_of_prefix_digits_sum_safety_wit_44_split_goal_1.
+  - Goal_apply proof_of_prefix_digits_sum_safety_wit_44_split_goal_2.
 Qed.
 
 Lemma proof_of_prefix_digits_sum_entail_wit_1_split_goal_1 : prefix_digits_sum_entail_wit_1_split_goal_1.
@@ -1615,9 +1615,11 @@ Proof.
   - lia.
 Qed.
 
+
 Lemma proof_of_prefix_digits_sum_return_wit_1 : prefix_digits_sum_return_wit_1.
 Proof.
   aggressive_pre_process.
+
   - Goal_apply proof_of_prefix_digits_sum_return_wit_1_split_goal_1.
 Qed.
 

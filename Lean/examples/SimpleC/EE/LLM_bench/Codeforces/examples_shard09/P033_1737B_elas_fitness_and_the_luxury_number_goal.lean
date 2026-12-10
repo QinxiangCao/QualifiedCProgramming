@@ -658,12 +658,36 @@ forall (PreH1 : ((base + (m * s)) <= x)) (PreH2 : (m < 3)) (PreH3 : (1 <= x)) (P
   ** ((( &( "s" ) )) # Int64 |-> (s))
   ** ((( &( "base" ) )) # Int64 |-> (base))
   ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "cnt" ) )) # Int64 |-> (cnt))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def count_upto_safety_wit_14 : Prop :=
+  forall (x : Int) (s : Int) (base : Int) (m : Int) (cnt : Int) ,
+forall (PreH1 : ((base + (m * s)) <= x)) (PreH2 : (m < 3)) (PreH3 : (1 <= x)) (PreH4 : (x <= 1000000000000000000)) (PreH5 : (1 <= s)) (PreH6 : (s <= 1000000000)) (PreH7 : (ISqrtSpec x s)) (PreH8 : (base = (s * s))) (PreH9 : ((0 : Int) <= m)) (PreH10 : (m <= 3)) (PreH11 : ((0 : Int) <= cnt)) (PreH12 : (cnt <= (3 * s))) (PreH13 : (cnt <= 3000000000)) (PreH14 : (LuxuryBlockPrefix x s m cnt)) ,
+  ((( &( "x" ) )) # Int64 |-> (x))
+  ** ((( &( "s" ) )) # Int64 |-> (s))
+  ** ((( &( "base" ) )) # Int64 |-> (base))
+  ** ((( &( "m" ) )) # Int |-> (m))
   ** ((( &( "cnt" ) )) # Int64 |-> ((cnt + 1)))
 |--
   “ ((m + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (m + 1)) ”
 
-noncomputable def count_upto_safety_wit_14 : Prop :=
+noncomputable def count_upto_safety_wit_15 : Prop :=
+  forall (x : Int) (s : Int) (base : Int) (m : Int) (cnt : Int) ,
+forall (PreH1 : ((base + (m * s)) <= x)) (PreH2 : (m < 3)) (PreH3 : (1 <= x)) (PreH4 : (x <= 1000000000000000000)) (PreH5 : (1 <= s)) (PreH6 : (s <= 1000000000)) (PreH7 : (ISqrtSpec x s)) (PreH8 : (base = (s * s))) (PreH9 : ((0 : Int) <= m)) (PreH10 : (m <= 3)) (PreH11 : ((0 : Int) <= cnt)) (PreH12 : (cnt <= (3 * s))) (PreH13 : (cnt <= 3000000000)) (PreH14 : (LuxuryBlockPrefix x s m cnt)) ,
+  ((( &( "x" ) )) # Int64 |-> (x))
+  ** ((( &( "s" ) )) # Int64 |-> (s))
+  ** ((( &( "base" ) )) # Int64 |-> (base))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "cnt" ) )) # Int64 |-> ((cnt + 1)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def count_upto_safety_wit_16 : Prop :=
   forall (x : Int) (s : Int) (base : Int) (m : Int) (cnt : Int) ,
 forall (PreH1 : ((base + (m * s)) > x)) (PreH2 : (m < 3)) (PreH3 : (1 <= x)) (PreH4 : (x <= 1000000000000000000)) (PreH5 : (1 <= s)) (PreH6 : (s <= 1000000000)) (PreH7 : (ISqrtSpec x s)) (PreH8 : (base = (s * s))) (PreH9 : ((0 : Int) <= m)) (PreH10 : (m <= 3)) (PreH11 : ((0 : Int) <= cnt)) (PreH12 : (cnt <= (3 * s))) (PreH13 : (cnt <= 3000000000)) (PreH14 : (LuxuryBlockPrefix x s m cnt)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -674,6 +698,18 @@ forall (PreH1 : ((base + (m * s)) > x)) (PreH2 : (m < 3)) (PreH3 : (1 <= x)) (Pr
 |--
   “ ((m + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (m + 1)) ”
+
+noncomputable def count_upto_safety_wit_17 : Prop :=
+  forall (x : Int) (s : Int) (base : Int) (m : Int) (cnt : Int) ,
+forall (PreH1 : ((base + (m * s)) > x)) (PreH2 : (m < 3)) (PreH3 : (1 <= x)) (PreH4 : (x <= 1000000000000000000)) (PreH5 : (1 <= s)) (PreH6 : (s <= 1000000000)) (PreH7 : (ISqrtSpec x s)) (PreH8 : (base = (s * s))) (PreH9 : ((0 : Int) <= m)) (PreH10 : (m <= 3)) (PreH11 : ((0 : Int) <= cnt)) (PreH12 : (cnt <= (3 * s))) (PreH13 : (cnt <= 3000000000)) (PreH14 : (LuxuryBlockPrefix x s m cnt)) ,
+  ((( &( "x" ) )) # Int64 |-> (x))
+  ** ((( &( "s" ) )) # Int64 |-> (s))
+  ** ((( &( "base" ) )) # Int64 |-> (base))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "cnt" ) )) # Int64 |-> (cnt))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def count_upto_entail_wit_1 : Prop :=
   (
@@ -973,6 +1009,9 @@ structure VC_Correct : Type where
   proof_of_count_upto_safety_wit_12 : count_upto_safety_wit_12
   proof_of_count_upto_safety_wit_13 : count_upto_safety_wit_13
   proof_of_count_upto_safety_wit_14 : count_upto_safety_wit_14
+  proof_of_count_upto_safety_wit_15 : count_upto_safety_wit_15
+  proof_of_count_upto_safety_wit_16 : count_upto_safety_wit_16
+  proof_of_count_upto_safety_wit_17 : count_upto_safety_wit_17
   proof_of_count_upto_partial_solve_wit_1 : count_upto_partial_solve_wit_1
   proof_of_solver_safety_wit_1 : solver_safety_wit_1
   proof_of_solver_safety_wit_2 : solver_safety_wit_2

@@ -1,4 +1,4 @@
-Require Import List.
+From Stdlib Require Import List.
 
 Lemma fold_right_map: forall {A1 B1 A2 B2} (f1: A1 -> B1 -> B1) (f2: A2 -> B2 -> B2) gA gB,
   (forall a b, gB (f1 a b) = f2 (gA a) (gB b)) ->

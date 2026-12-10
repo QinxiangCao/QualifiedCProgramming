@@ -118,13 +118,49 @@ theorem proof_of_solver_safety_wit_37 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_38 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_safety_wit_38 := by
   sorry
 
+theorem proof_of_solver_safety_wit_39 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_safety_wit_39 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_40 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_safety_wit_40 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_41 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_safety_wit_41 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_42 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_safety_wit_42 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_43 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_safety_wit_43 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_44 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_safety_wit_44 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_45 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_safety_wit_45 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_46 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_safety_wit_46 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_47 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_safety_wit_47 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_48 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_safety_wit_48 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_49 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_safety_wit_49 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_50 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_safety_wit_50 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_51 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_safety_wit_51 := by
+  sorry
+
 theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_entail_wit_4 := by
   sorry
 
 theorem proof_of_solver_entail_wit_6_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_entail_wit_6_1 := by
-  sorry
-
-theorem proof_of_solver_entail_wit_6_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_entail_wit_6_2 := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_partial_solve_wit_1 := by

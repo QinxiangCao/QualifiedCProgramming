@@ -3,6 +3,35 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.sieve_of_euler.sieve_of_euler_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module get_prime.
+Definition default : naive_C_Rules.Spec ([i32; i32;  * i32],  * i32)%ctype :=
+  fun F =>
+ALL (prime0: (@list Z)),
+HoareFun ([i32; i32;  * i32],  * i32)%ctype
+  (fun '((_ as n), ((_ as tot), (_ as prime))) =>
+  (“ (2 <= n) ”
+  &&  “ (n <= 46340) ”
+  &&  “ (((@Zlength Z) (prime0)) = n) ”
+  &&  (IntArray.seg prime 1 (n + 1 ) prime0 )))
+  (fun '((_ as n), ((_ as tot), (_ as prime))) retval =>
+  (EX (prime_out: (@list Z))  (final_tot: Z) ,
+  “ (retval = prime) ”
+  &&  “ (0 <= final_tot) ”
+  &&  “ (final_tot <= n) ”
+  &&  “ (Modern.PrimePrefixList n final_tot prime_out ) ”
+  &&  (IntArray.seg prime 1 (n + 1 ) prime_out )))
+  F.
+End get_prime.
+End Specs.
+
+Module FnPtrSpec.
+Module get_prime.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "get_prime" ) ) Specs.get_prime.default.
+End get_prime.
+End FnPtrSpec.
+
 (*----- Function get_prime -----*)
 
 Definition get_prime_safety_wit_1 :=
@@ -51,6 +80,22 @@ forall (prime0: (@list Z)) (n: Z) (tot: Z) (prime: Z) (flag_init: (@list Z)) (z:
 .
 
 Definition get_prime_safety_wit_4 :=
+forall (prime0: (@list Z)) (n: Z) (tot: Z) (prime: Z) (flag_init: (@list Z)) (z: Z)  (PreH1 : (z <= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 46340)) (PreH4 : (((@Zlength Z) (prime0)) = n)) (PreH5 : (2 <= z)) (PreH6 : (z <= (n + 1 ))) (PreH7 : (((@Zlength Z) (flag_init)) = (z - 2 ))),
+  (IntArray.seg ( &( "flag" ) ) 2 (z + 1 ) ((@app Z) (flag_init) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "flag" ) ) (z + 1 ) (n + 1 ) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "prime" ) )) # Ptr  |-> prime)
+  **  ((( &( "tot" ) )) # Int  |-> tot)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  (IntArray.seg prime 1 (n + 1 ) prime0 )
+  **  (IntArray.undef_seg ( &( "flag" ) ) 0 2 )
+  **  (IntArray.undef_seg ( &( "flag" ) ) (n + 1 ) 46341 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition get_prime_safety_wit_5 :=
 forall (prime0: (@list Z)) (n: Z) (tot: Z) (prime: Z) (flag_init: (@list Z)) (z: Z)  (PreH1 : (z > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 46340)) (PreH4 : (((@Zlength Z) (prime0)) = n)) (PreH5 : (2 <= z)) (PreH6 : (z <= (n + 1 ))) (PreH7 : (((@Zlength Z) (flag_init)) = (z - 2 ))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "prime" ) )) # Ptr  |-> prime)
@@ -65,7 +110,7 @@ forall (prime0: (@list Z)) (n: Z) (tot: Z) (prime: Z) (flag_init: (@list Z)) (z:
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition get_prime_safety_wit_5 :=
+Definition get_prime_safety_wit_6 :=
 forall (prime0: (@list Z)) (n: Z) (prime: Z) (flag_init: (@list Z)) (z: Z)  (PreH1 : (z > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 46340)) (PreH4 : (((@Zlength Z) (prime0)) = n)) (PreH5 : (2 <= z)) (PreH6 : (z <= (n + 1 ))) (PreH7 : (((@Zlength Z) (flag_init)) = (z - 2 ))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -81,7 +126,7 @@ forall (prime0: (@list Z)) (n: Z) (prime: Z) (flag_init: (@list Z)) (z: Z)  (Pre
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition get_prime_safety_wit_6 :=
+Definition get_prime_safety_wit_7 :=
 forall (prime0: (@list Z)) (n: Z) (prime: Z) (flag_l: (@list Z)) (tot: Z) (i: Z)  (PreH1 : (i <= n)) (PreH2 : (tot = 0)) (PreH3 : (2 <= n)) (PreH4 : (n <= 46340)) (PreH5 : (2 <= i)) (PreH6 : (i <= (n + 1 ))) (PreH7 : (EulerInitPrefix n i flag_l )) (PreH8 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH9 : (((@Zlength Z) (prime0)) = n)),
   (IntArray.seg ( &( "flag" ) ) 2 (n + 1 ) ((@replace_Znth Z) ((i - 2 )) (i) (flag_l)) )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -96,7 +141,22 @@ forall (prime0: (@list Z)) (n: Z) (prime: Z) (flag_l: (@list Z)) (tot: Z) (i: Z)
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition get_prime_safety_wit_7 :=
+Definition get_prime_safety_wit_8 :=
+forall (prime0: (@list Z)) (n: Z) (prime: Z) (flag_l: (@list Z)) (tot: Z) (i: Z)  (PreH1 : (i <= n)) (PreH2 : (tot = 0)) (PreH3 : (2 <= n)) (PreH4 : (n <= 46340)) (PreH5 : (2 <= i)) (PreH6 : (i <= (n + 1 ))) (PreH7 : (EulerInitPrefix n i flag_l )) (PreH8 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH9 : (((@Zlength Z) (prime0)) = n)),
+  (IntArray.seg ( &( "flag" ) ) 2 (n + 1 ) ((@replace_Znth Z) ((i - 2 )) (i) (flag_l)) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "prime" ) )) # Ptr  |-> prime)
+  **  ((( &( "tot" ) )) # Int  |-> tot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg ( &( "flag" ) ) 0 2 )
+  **  (IntArray.undef_seg ( &( "flag" ) ) (n + 1 ) 46341 )
+  **  (IntArray.seg prime 1 (n + 1 ) prime0 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition get_prime_safety_wit_9 :=
 forall (prime0: (@list Z)) (n: Z) (prime: Z) (flag_l: (@list Z)) (tot: Z) (i: Z)  (PreH1 : (i > n)) (PreH2 : (tot = 0)) (PreH3 : (2 <= n)) (PreH4 : (n <= 46340)) (PreH5 : (2 <= i)) (PreH6 : (i <= (n + 1 ))) (PreH7 : (EulerInitPrefix n i flag_l )) (PreH8 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH9 : (((@Zlength Z) (prime0)) = n)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -111,7 +171,7 @@ forall (prime0: (@list Z)) (n: Z) (prime: Z) (flag_l: (@list Z)) (tot: Z) (i: Z)
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition get_prime_safety_wit_8 :=
+Definition get_prime_safety_wit_10 :=
 forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z)  (PreH1 : ((Znth (i - 2 ) flag_l 0) = i)) (PreH2 : (i <= n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 46340)) (PreH5 : (2 <= i)) (PreH6 : (i <= (n + 1 ))) (PreH7 : (0 <= tot)) (PreH8 : (tot < i)) (PreH9 : (EulerOuterState n i tot flag_l prime_l )) (PreH10 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH11 : (((@Zlength Z) (prime_l)) = n)),
   (IntArray.seg ( &( "flag" ) ) 2 (n + 1 ) flag_l )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -126,7 +186,7 @@ forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z
   &&  “ ((INT_MIN) <= (tot + 1 )) ”
 .
 
-Definition get_prime_safety_wit_9 :=
+Definition get_prime_safety_wit_11 :=
 forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z)  (PreH1 : ((Znth (i - 2 ) flag_l 0) = i)) (PreH2 : (i <= n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 46340)) (PreH5 : (2 <= i)) (PreH6 : (i <= (n + 1 ))) (PreH7 : (0 <= tot)) (PreH8 : (tot < i)) (PreH9 : (EulerOuterState n i tot flag_l prime_l )) (PreH10 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH11 : (((@Zlength Z) (prime_l)) = n)),
   (IntArray.seg ( &( "flag" ) ) 2 (n + 1 ) flag_l )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -141,7 +201,7 @@ forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition get_prime_safety_wit_10 :=
+Definition get_prime_safety_wit_12 :=
 forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z)  (PreH1 : ((Znth (i - 2 ) flag_l 0) = i)) (PreH2 : (i <= n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 46340)) (PreH5 : (2 <= i)) (PreH6 : (i <= (n + 1 ))) (PreH7 : (0 <= tot)) (PreH8 : (tot < i)) (PreH9 : (EulerOuterState n i tot flag_l prime_l )) (PreH10 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH11 : (((@Zlength Z) (prime_l)) = n)),
   ((( &( "j" ) )) # Int  |->_)
   **  (IntArray.seg prime 1 (n + 1 ) ((@replace_Znth Z) (((tot + 1 ) - 1 )) (i) (prime_l)) )
@@ -157,7 +217,7 @@ forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition get_prime_safety_wit_11 :=
+Definition get_prime_safety_wit_13 :=
 forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z)  (PreH1 : ((Znth (i - 2 ) flag_l 0) <> i)) (PreH2 : (i <= n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 46340)) (PreH5 : (2 <= i)) (PreH6 : (i <= (n + 1 ))) (PreH7 : (0 <= tot)) (PreH8 : (tot < i)) (PreH9 : (EulerOuterState n i tot flag_l prime_l )) (PreH10 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH11 : (((@Zlength Z) (prime_l)) = n)),
   ((( &( "j" ) )) # Int  |->_)
   **  (IntArray.seg ( &( "flag" ) ) 2 (n + 1 ) flag_l )
@@ -173,7 +233,7 @@ forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition get_prime_safety_wit_12 :=
+Definition get_prime_safety_wit_14 :=
 forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z) (j: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 46340)) (PreH3 : (2 <= i)) (PreH4 : (i <= n)) (PreH5 : (1 <= tot)) (PreH6 : (tot <= n)) (PreH7 : (1 <= j)) (PreH8 : (j <= tot)) (PreH9 : (EulerInnerState n i j tot flag_l prime_l )) (PreH10 : (2 <= (Znth (j - 1 ) prime_l 0))) (PreH11 : ((Znth (j - 1 ) prime_l 0) <= i)) (PreH12 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH13 : (((@Zlength Z) (prime_l)) = n)) (PreH14 : (tot < (i + 1 ))),
   (IntArray.seg prime 1 (n + 1 ) prime_l )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -189,7 +249,7 @@ forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z
   &&  “ ((INT_MIN) <= (i * (Znth (j - 1 ) prime_l 0) )) ”
 .
 
-Definition get_prime_safety_wit_13 :=
+Definition get_prime_safety_wit_15 :=
 forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z) (j: Z)  (PreH1 : (j > tot)) (PreH2 : ((i * (Znth (j - 1 ) prime_l 0) ) <= n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 46340)) (PreH5 : (2 <= i)) (PreH6 : (i <= n)) (PreH7 : (1 <= tot)) (PreH8 : (tot <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= tot)) (PreH11 : (EulerInnerState n i j tot flag_l prime_l )) (PreH12 : (2 <= (Znth (j - 1 ) prime_l 0))) (PreH13 : ((Znth (j - 1 ) prime_l 0) <= i)) (PreH14 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH15 : (((@Zlength Z) (prime_l)) = n)) (PreH16 : (tot < (i + 1 ))),
   (IntArray.seg prime 1 (n + 1 ) prime_l )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -204,7 +264,7 @@ forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z
   “ False ”
 .
 
-Definition get_prime_safety_wit_14 :=
+Definition get_prime_safety_wit_16 :=
 forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z) (j: Z)  (PreH1 : (j <= tot)) (PreH2 : ((i * (Znth (j - 1 ) prime_l 0) ) <= n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 46340)) (PreH5 : (2 <= i)) (PreH6 : (i <= n)) (PreH7 : (1 <= tot)) (PreH8 : (tot <= n)) (PreH9 : (1 <= j)) (PreH10 : (j <= tot)) (PreH11 : (EulerInnerState n i j tot flag_l prime_l )) (PreH12 : (2 <= (Znth (j - 1 ) prime_l 0))) (PreH13 : ((Znth (j - 1 ) prime_l 0) <= i)) (PreH14 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH15 : (((@Zlength Z) (prime_l)) = n)) (PreH16 : (tot < (i + 1 ))),
   (IntArray.seg prime 1 (n + 1 ) prime_l )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -220,7 +280,7 @@ forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z
   &&  “ ((INT_MIN) <= (i * (Znth (j - 1 ) prime_l 0) )) ”
 .
 
-Definition get_prime_safety_wit_15 :=
+Definition get_prime_safety_wit_17 :=
 forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z) (j: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 46340)) (PreH3 : (2 <= i)) (PreH4 : (i <= n)) (PreH5 : (1 <= tot)) (PreH6 : (tot <= n)) (PreH7 : (1 <= j)) (PreH8 : (j <= tot)) (PreH9 : ((i * (Znth (j - 1 ) prime_l 0) ) <= n)) (PreH10 : (EulerInnerMarkedState n i j tot flag_l prime_l )) (PreH11 : (2 <= (Znth (j - 1 ) prime_l 0))) (PreH12 : ((Znth (j - 1 ) prime_l 0) <= i)) (PreH13 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH14 : (((@Zlength Z) (prime_l)) = n)) (PreH15 : (tot < (i + 1 ))) (PreH16 : (~((Z.divide (Znth (j - 1 ) prime_l 0) i )) -> ((j + 1 ) <= tot))),
   (IntArray.seg prime 1 (n + 1 ) prime_l )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -236,7 +296,7 @@ forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z
   &&  “ ((Znth (j - 1 ) prime_l 0) <> 0) ”
 .
 
-Definition get_prime_safety_wit_16 :=
+Definition get_prime_safety_wit_18 :=
 forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z) (j: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 46340)) (PreH3 : (2 <= i)) (PreH4 : (i <= n)) (PreH5 : (1 <= tot)) (PreH6 : (tot <= n)) (PreH7 : (1 <= j)) (PreH8 : (j <= tot)) (PreH9 : ((i * (Znth (j - 1 ) prime_l 0) ) <= n)) (PreH10 : (EulerInnerMarkedState n i j tot flag_l prime_l )) (PreH11 : (2 <= (Znth (j - 1 ) prime_l 0))) (PreH12 : ((Znth (j - 1 ) prime_l 0) <= i)) (PreH13 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH14 : (((@Zlength Z) (prime_l)) = n)) (PreH15 : (tot < (i + 1 ))) (PreH16 : (~((Z.divide (Znth (j - 1 ) prime_l 0) i )) -> ((j + 1 ) <= tot))),
   (IntArray.seg prime 1 (n + 1 ) prime_l )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -252,7 +312,7 @@ forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition get_prime_safety_wit_17 :=
+Definition get_prime_safety_wit_19 :=
 forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z) (j: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 46340)) (PreH3 : (2 <= i)) (PreH4 : (i <= n)) (PreH5 : (1 <= tot)) (PreH6 : (tot <= n)) (PreH7 : (1 <= (j + 1 ))) (PreH8 : ((j + 1 ) <= tot)) (PreH9 : (EulerInnerState n i (j + 1 ) tot flag_l prime_l )) (PreH10 : (2 <= (Znth j prime_l 0))) (PreH11 : ((Znth j prime_l 0) <= i)) (PreH12 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH13 : (((@Zlength Z) (prime_l)) = n)) (PreH14 : (tot < (i + 1 ))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "prime" ) )) # Ptr  |-> prime)
@@ -268,7 +328,23 @@ forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition get_prime_safety_wit_18 :=
+Definition get_prime_safety_wit_20 :=
+forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z) (j: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 46340)) (PreH3 : (2 <= i)) (PreH4 : (i <= n)) (PreH5 : (1 <= tot)) (PreH6 : (tot <= n)) (PreH7 : (1 <= (j + 1 ))) (PreH8 : ((j + 1 ) <= tot)) (PreH9 : (EulerInnerState n i (j + 1 ) tot flag_l prime_l )) (PreH10 : (2 <= (Znth j prime_l 0))) (PreH11 : ((Znth j prime_l 0) <= i)) (PreH12 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH13 : (((@Zlength Z) (prime_l)) = n)) (PreH14 : (tot < (i + 1 ))),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "prime" ) )) # Ptr  |-> prime)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "tot" ) )) # Int  |-> tot)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.seg ( &( "flag" ) ) 2 (n + 1 ) flag_l )
+  **  (IntArray.undef_seg ( &( "flag" ) ) 0 2 )
+  **  (IntArray.undef_seg ( &( "flag" ) ) (n + 1 ) 46341 )
+  **  (IntArray.seg prime 1 (n + 1 ) prime_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition get_prime_safety_wit_21 :=
 forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z) (j: Z)  (PreH1 : ((i * (Znth (j - 1 ) prime_l 0) ) > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 46340)) (PreH4 : (2 <= i)) (PreH5 : (i <= n)) (PreH6 : (1 <= tot)) (PreH7 : (tot <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= tot)) (PreH10 : (EulerInnerState n i j tot flag_l prime_l )) (PreH11 : (2 <= (Znth (j - 1 ) prime_l 0))) (PreH12 : ((Znth (j - 1 ) prime_l 0) <= i)) (PreH13 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH14 : (((@Zlength Z) (prime_l)) = n)) (PreH15 : (tot < (i + 1 ))),
   (IntArray.seg prime 1 (n + 1 ) prime_l )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -283,7 +359,22 @@ forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition get_prime_safety_wit_19 :=
+Definition get_prime_safety_wit_22 :=
+forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z) (j: Z)  (PreH1 : ((i * (Znth (j - 1 ) prime_l 0) ) > n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 46340)) (PreH4 : (2 <= i)) (PreH5 : (i <= n)) (PreH6 : (1 <= tot)) (PreH7 : (tot <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= tot)) (PreH10 : (EulerInnerState n i j tot flag_l prime_l )) (PreH11 : (2 <= (Znth (j - 1 ) prime_l 0))) (PreH12 : ((Znth (j - 1 ) prime_l 0) <= i)) (PreH13 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH14 : (((@Zlength Z) (prime_l)) = n)) (PreH15 : (tot < (i + 1 ))),
+  (IntArray.seg prime 1 (n + 1 ) prime_l )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "prime" ) )) # Ptr  |-> prime)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "tot" ) )) # Int  |-> tot)
+  **  (IntArray.seg ( &( "flag" ) ) 2 (n + 1 ) flag_l )
+  **  (IntArray.undef_seg ( &( "flag" ) ) 0 2 )
+  **  (IntArray.undef_seg ( &( "flag" ) ) (n + 1 ) 46341 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition get_prime_safety_wit_23 :=
 forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z) (j: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 46340)) (PreH3 : (2 <= i)) (PreH4 : (i <= n)) (PreH5 : (1 <= tot)) (PreH6 : (tot <= n)) (PreH7 : (1 <= j)) (PreH8 : (j <= tot)) (PreH9 : (2 <= (Znth (j - 1 ) prime_l 0))) (PreH10 : ((Znth (j - 1 ) prime_l 0) <= i)) (PreH11 : (EulerOuterState n (i + 1 ) tot flag_l prime_l )) (PreH12 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH13 : (((@Zlength Z) (prime_l)) = n)) (PreH14 : (2 <= (i + 1 ))) (PreH15 : ((i + 1 ) <= (n + 1 ))) (PreH16 : (0 <= tot)) (PreH17 : (tot < (i + 1 ))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "prime" ) )) # Ptr  |-> prime)
@@ -296,6 +387,21 @@ forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition get_prime_safety_wit_24 :=
+forall (n: Z) (prime: Z) (flag_l: (@list Z)) (prime_l: (@list Z)) (i: Z) (tot: Z) (j: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 46340)) (PreH3 : (2 <= i)) (PreH4 : (i <= n)) (PreH5 : (1 <= tot)) (PreH6 : (tot <= n)) (PreH7 : (1 <= j)) (PreH8 : (j <= tot)) (PreH9 : (2 <= (Znth (j - 1 ) prime_l 0))) (PreH10 : ((Znth (j - 1 ) prime_l 0) <= i)) (PreH11 : (EulerOuterState n (i + 1 ) tot flag_l prime_l )) (PreH12 : (((@Zlength Z) (flag_l)) = (n - 1 ))) (PreH13 : (((@Zlength Z) (prime_l)) = n)) (PreH14 : (2 <= (i + 1 ))) (PreH15 : ((i + 1 ) <= (n + 1 ))) (PreH16 : (0 <= tot)) (PreH17 : (tot < (i + 1 ))),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "prime" ) )) # Ptr  |-> prime)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "tot" ) )) # Int  |-> tot)
+  **  (IntArray.seg ( &( "flag" ) ) 2 (n + 1 ) flag_l )
+  **  (IntArray.undef_seg ( &( "flag" ) ) 0 2 )
+  **  (IntArray.undef_seg ( &( "flag" ) ) (n + 1 ) 46341 )
+  **  (IntArray.seg prime 1 (n + 1 ) prime_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition get_prime_entail_wit_1 :=
@@ -1197,6 +1303,11 @@ Axiom proof_of_get_prime_safety_wit_16 : get_prime_safety_wit_16.
 Axiom proof_of_get_prime_safety_wit_17 : get_prime_safety_wit_17.
 Axiom proof_of_get_prime_safety_wit_18 : get_prime_safety_wit_18.
 Axiom proof_of_get_prime_safety_wit_19 : get_prime_safety_wit_19.
+Axiom proof_of_get_prime_safety_wit_20 : get_prime_safety_wit_20.
+Axiom proof_of_get_prime_safety_wit_21 : get_prime_safety_wit_21.
+Axiom proof_of_get_prime_safety_wit_22 : get_prime_safety_wit_22.
+Axiom proof_of_get_prime_safety_wit_23 : get_prime_safety_wit_23.
+Axiom proof_of_get_prime_safety_wit_24 : get_prime_safety_wit_24.
 Axiom proof_of_get_prime_entail_wit_1 : get_prime_entail_wit_1.
 Axiom proof_of_get_prime_entail_wit_2 : get_prime_entail_wit_2.
 Axiom proof_of_get_prime_entail_wit_3 : get_prime_entail_wit_3.

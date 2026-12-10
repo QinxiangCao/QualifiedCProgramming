@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -82,7 +80,7 @@ Definition CheckedSwapPrefix
     ~ SwapResidualSuccess
         values pre_values suf_values okpre_values oksuf_values i.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 Lemma checked_swap_prefix_init :
   forall values pre_values suf_values okpre_values oksuf_values,
@@ -133,7 +131,7 @@ Proof.
   exact (proj1 (Hflags k Hk)).
 Qed.
 
-Require Import Coq.Relations.Relation_Operators.
+From Stdlib Require Import Relation_Operators.
 Lemma prefix_residual_state_init__prefix_construction :
   forall values,
     PrefixResidualState values [0] [1].

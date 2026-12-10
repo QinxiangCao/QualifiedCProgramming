@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Import ListNotations.
 Local Open Scope list.
 Local Open Scope Z_scope.

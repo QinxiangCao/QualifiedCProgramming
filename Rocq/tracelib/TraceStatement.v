@@ -1,5 +1,5 @@
 Require Import TraceBasic TraceLogic.
-Require Import Coq.Logic.Classical_Prop Lia.
+From Stdlib Require Import Classical_Prop Lia.
 From MonadLib.StateRelMonad Require Import StateRelBasic StateRelHoare.
 Import MonadNotation.
 Local Open Scope monad.

@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Helper function and theorem for computing the rounded sum of two floating-point numbers. *)
 
-From Coq Require Import ZArith Reals Lia.
+From Stdlib Require Import ZArith Reals Lia.
 
 Require Import Core Bracket Operations Round.
 
@@ -35,7 +35,7 @@ Context { monotone_exp : Monotone_exp fexp }.
 Definition Fplus_core m1 e1 m2 e2 e :=
   let k := (e - e2)%Z in
   let '(m2', _, l) :=
-    if Zlt_bool 0 k then truncate_aux beta (m2, e2, loc_Exact) k
+    if Z.ltb 0 k then truncate_aux beta (m2, e2, loc_Exact) k
     else (m2 * Zpower beta (-k), e, loc_Exact)%Z in
   let m1' := (m1 * Zpower beta (e1 - e))%Z in
   (m1' + m2', l)%Z.
@@ -80,17 +80,17 @@ Qed.
 Definition Fplus (f1 f2 : float beta) :=
   let (m1, e1) := f1 in
   let (m2, e2) := f2 in
-  if Zeq_bool m1 0 then
+  if Z.eqb m1 0 then
     (m2, e2, loc_Exact)
-  else if Zeq_bool m2 0 then
+  else if Z.eqb m2 0 then
     (m1, e1, loc_Exact)
   else
   let p1 := (Zdigits beta m1 + e1)%Z in
   let p2 := (Zdigits beta m2 + e2)%Z in
-  if Zle_bool 2 (Z.abs (p1 - p2)) then
+  if Z.leb 2 (Z.abs (p1 - p2)) then
     let e := Z.min (Z.max e1 e2) (fexp (Z.max p1 p2 - 1)) in
     let (m, l) :=
-      if Zlt_bool e1 e then
+      if Z.ltb e1 e then
         Fplus_core m2 e2 m1 e1 e
       else
         Fplus_core m1 e1 m2 e2 e in

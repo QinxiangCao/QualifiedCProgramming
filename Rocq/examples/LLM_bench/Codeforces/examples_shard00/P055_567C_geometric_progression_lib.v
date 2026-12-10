@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Require Import AUXLib.ListLib.
 Local Open Scope Z_scope.
@@ -102,9 +100,7 @@ Definition CountingState
     Znth (snd (snd q)) values 0 =
       Znth (fst (snd q)) values 0 * k).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.ZArith.Zquot.
+From Stdlib Require Import Lia Psatz Zquot.
 Lemma compression_state_init__compression :
   forall sorted,
     CompressionState sorted 0 0 sorted.

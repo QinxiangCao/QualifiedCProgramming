@@ -10,6 +10,63 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_proof.
 
+Module Specs.
+Module copy_vector_to_col_gmp.
+Definition low_level_spec : naive_C_Rules.Spec ([i32;  * struct "__mpz_struct"; i32;  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (B: matrix),
+ALL (X: vector),
+ALL (linv: (@list Z)),
+ALL (lx: (@list Z)),
+HoareFun ([i32;  * struct "__mpz_struct"; i32;  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as n), ((_ as x), ((_ as col), (_ as inv)))) =>
+  (“ (x <> 0) ”
+  &&  “ (inv <> 0) ”
+  &&  “ (x <> inv) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (0 <= (n * n )) ”
+  &&  “ ((n * n ) <= INT_MAX) ”
+  &&  “ (0 <= col) ”
+  &&  “ (col < n) ”
+  &&  “ (rep_vector lx n X ) ”
+  &&  “ (partial_rep_matrix_cols linv n col B ) ”
+  &&  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv )))
+  (fun '((_ as n), ((_ as x), ((_ as col), (_ as inv)))) (_ : unit) =>
+  (EX (linv2: (@list Z)) ,
+  “ (partial_rep_matrix_cols linv2 n (col + 1 ) (matrix_set_col (B) (col) (X)) ) ”
+  &&  (mpz_array x n lx )
+  **  (mpz_array inv (n * n ) linv2 )))
+  F.
+End copy_vector_to_col_gmp.
+Module mpz_set.
+Definition neq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), (_ as op)) =>
+  ((store_Z rop old )
+  **  (store_Z op z )))
+  (fun '((_ as rop), (_ as op)) (_ : unit) =>
+  ((store_Z rop z )
+  **  (store_Z op z )))
+  F.
+End mpz_set.
+End Specs.
+
+Module FnPtrSpec.
+Module copy_vector_to_col_gmp.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "copy_vector_to_col_gmp" ) ) Specs.copy_vector_to_col_gmp.low_level_spec.
+End copy_vector_to_col_gmp.
+Module mpz_set.
+Definition neq : Assertion :=
+  func_ptr_spec ( &( "mpz_set" ) ) Specs.mpz_set.neq.
+End mpz_set.
+End FnPtrSpec.
+
 (*----- Function copy_vector_to_col_gmp -----*)
 
 Definition copy_vector_to_col_gmp_safety_wit_1 :=

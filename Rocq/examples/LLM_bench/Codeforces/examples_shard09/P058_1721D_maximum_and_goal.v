@@ -4,6 +4,95 @@ Require Import AUXLib.MonotonicList.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32; i32;  * u32;  * u32], u32)%ctype :=
+  fun F =>
+ALL (left: (@list Z)),
+ALL (right: (@list Z)),
+HoareFun ([ * u32;  * u32; i32;  * u32;  * u32], u32)%ctype
+  (fun '((_ as a), ((_ as b), ((_ as n), ((_ as ka), (_ as kb))))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i left 0)) /\ ((Znth i left 0) < 1073741824))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i right 0)) /\ ((Znth i right 0) < 1073741824))) ”
+  &&  “ (n = ((@Zlength Z) (left))) ”
+  &&  “ (((@Zlength Z) (right)) = n) ”
+  &&  (UIntArray.full a n left )
+  **  (UIntArray.full b n right )
+  **  (UIntArray.undef_full ka n )
+  **  (UIntArray.undef_full kb n )))
+  (fun '((_ as a), ((_ as b), ((_ as n), ((_ as ka), (_ as kb))))) retval =>
+  (“ (Spec left right retval ) ”
+  &&  (UIntArray.full a n left )
+  **  (UIntArray.full b n right )
+  **  (UIntArray.full_shape ka n )
+  **  (UIntArray.full_shape kb n )))
+  F.
+End solver.
+Module feasible.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32;  * u32;  * u32], i32)%ctype :=
+  fun F =>
+ALL (left: (@list Z)),
+ALL (right: (@list Z)),
+HoareFun ([ * u32;  * u32; i32; u32;  * u32;  * u32], i32)%ctype
+  (fun '((_ as a), ((_ as b), ((_ as n), ((_ as mask), ((_ as ka), (_ as kb)))))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (n = ((@Zlength Z) (left))) ”
+  &&  “ (((@Zlength Z) (right)) = n) ”
+  &&  “ (0 <= mask) ”
+  &&  “ (mask < 1073741824) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i left 0)) /\ ((Znth i left 0) < 1073741824))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i right 0)) /\ ((Znth i right 0) < 1073741824))) ”
+  &&  (UIntArray.full a n left )
+  **  (UIntArray.full b n right )
+  **  (UIntArray.undef_full ka n )
+  **  (UIntArray.undef_full kb n )))
+  (fun '((_ as a), ((_ as b), ((_ as n), ((_ as mask), ((_ as ka), (_ as kb)))))) retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval <= 1) ”
+  &&  “ ((retval = 1) -> (MaskFeasible left right mask )) ”
+  &&  “ ((retval = 0) -> ~((MaskFeasible left right mask ))) ”
+  &&  (UIntArray.full a n left )
+  **  (UIntArray.full b n right )
+  **  (UIntArray.full_shape ka n )
+  **  (UIntArray.full_shape kb n )))
+  F.
+End feasible.
+Module quicksort.
+Definition default : naive_C_Rules.Spec ([ * u32; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * u32; i32], void)%ctype
+  (fun '((_ as arr), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  (UIntArray.full arr n l )))
+  (fun '((_ as arr), (_ as n)) (_ : unit) =>
+  (EX (l1: (@list Z)) ,
+  “ (Permutation l l1 ) ”
+  &&  “ (mono_nondec l1 ) ”
+  &&  (UIntArray.full arr n l1 )))
+  F.
+End quicksort.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module feasible.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "feasible" ) ) Specs.feasible.default.
+End feasible.
+Module quicksort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quicksort" ) ) Specs.quicksort.default.
+End quicksort.
+End FnPtrSpec.
+
 (*----- Function feasible -----*)
 
 Definition feasible_safety_wit_1 :=
@@ -45,6 +134,26 @@ forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (mask: Z) (ka: 
 .
 
 Definition feasible_safety_wit_3 :=
+forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (mask: Z) (ka: Z) (kb: Z) (ka_next: (@list Z)) (kb_next: (@list Z)) (i: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (n = ((@Zlength Z) (left)))) (PreH4 : (((@Zlength Z) (right)) = n)) (PreH5 : (0 <= mask)) (PreH6 : (mask < 1073741824)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j left 0)) /\ ((Znth j left 0) < 1073741824)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j right 0)) /\ ((Znth j right 0) < 1073741824)))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (MaskedBuffersPrefix left right mask ka_next kb_next (i + 1 ) )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mask" ) )) # UInt  |-> mask)
+  **  ((( &( "ka" ) )) # Ptr  |-> ka)
+  **  ((( &( "kb" ) )) # Ptr  |-> kb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (UIntArray.full a n left )
+  **  (UIntArray.full b n right )
+  **  (UIntArray.seg ka 0 (i + 1 ) ka_next )
+  **  (UIntArray.undef_seg ka (i + 1 ) n )
+  **  (UIntArray.seg kb 0 (i + 1 ) kb_next )
+  **  (UIntArray.undef_seg kb (i + 1 ) n )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_4 :=
 forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (mask: Z) (ka: Z) (kb: Z) (ka_values: (@list Z)) (kb_values: (@list Z)) (sorted_ka: (@list Z)) (sorted_kb: (@list Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (n = ((@Zlength Z) (left)))) (PreH4 : (((@Zlength Z) (right)) = n)) (PreH5 : (0 <= mask)) (PreH6 : (mask < 1073741824)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j left 0)) /\ ((Znth j left 0) < 1073741824)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j right 0)) /\ ((Znth j right 0) < 1073741824)))) (PreH9 : (MaskedBuffersPrefix left right mask ka_values kb_values n )) (PreH10 : (Permutation ka_values sorted_ka )) (PreH11 : (Permutation kb_values sorted_kb )) (PreH12 : (mono_nondec sorted_ka )) (PreH13 : (mono_nondec sorted_kb )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -62,7 +171,7 @@ forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (mask: Z) (ka: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_4 :=
+Definition feasible_safety_wit_5 :=
 forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (mask: Z) (ka: Z) (kb: Z) (ka_values: (@list Z)) (kb_values: (@list Z)) (sorted_ka: (@list Z)) (sorted_kb: (@list Z)) (i: Z)  (PreH1 : ((Znth i sorted_ka 0) <> (Znth i sorted_kb 0))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (left)))) (PreH6 : (((@Zlength Z) (right)) = n)) (PreH7 : (0 <= mask)) (PreH8 : (mask < 1073741824)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j left 0)) /\ ((Znth j left 0) < 1073741824)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j right 0)) /\ ((Znth j right 0) < 1073741824)))) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (MaskedBuffersPrefix left right mask ka_values kb_values n )) (PreH14 : (Permutation ka_values sorted_ka )) (PreH15 : (Permutation kb_values sorted_kb )) (PreH16 : (mono_nondec sorted_ka )) (PreH17 : (mono_nondec sorted_kb )) (PreH18 : (((@sublist Z) (0) (i) (sorted_ka)) = ((@sublist Z) (0) (i) (sorted_kb)))),
   (UIntArray.full kb n sorted_kb )
   **  (UIntArray.full ka n sorted_ka )
@@ -80,7 +189,7 @@ forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (mask: Z) (ka: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_5 :=
+Definition feasible_safety_wit_6 :=
 forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (mask: Z) (ka: Z) (kb: Z) (ka_values: (@list Z)) (kb_values: (@list Z)) (sorted_ka: (@list Z)) (sorted_kb: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Z) (left)))) (PreH5 : (((@Zlength Z) (right)) = n)) (PreH6 : (0 <= mask)) (PreH7 : (mask < 1073741824)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j left 0)) /\ ((Znth j left 0) < 1073741824)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j right 0)) /\ ((Znth j right 0) < 1073741824)))) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (MaskedBuffersPrefix left right mask ka_values kb_values n )) (PreH13 : (Permutation ka_values sorted_ka )) (PreH14 : (Permutation kb_values sorted_kb )) (PreH15 : (mono_nondec sorted_ka )) (PreH16 : (mono_nondec sorted_kb )) (PreH17 : (((@sublist Z) (0) (i) (sorted_ka)) = ((@sublist Z) (0) (i) (sorted_kb)))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "b" ) )) # Ptr  |-> b)
@@ -97,7 +206,7 @@ forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (mask: Z) (ka: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition feasible_safety_wit_6 :=
+Definition feasible_safety_wit_7 :=
 forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (mask: Z) (ka: Z) (kb: Z) (ka_values: (@list Z)) (kb_values: (@list Z)) (sorted_ka: (@list Z)) (sorted_kb: (@list Z)) (i: Z)  (PreH1 : ((Znth i sorted_ka 0) = (Znth i sorted_kb 0))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (left)))) (PreH6 : (((@Zlength Z) (right)) = n)) (PreH7 : (0 <= mask)) (PreH8 : (mask < 1073741824)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j left 0)) /\ ((Znth j left 0) < 1073741824)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j right 0)) /\ ((Znth j right 0) < 1073741824)))) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (MaskedBuffersPrefix left right mask ka_values kb_values n )) (PreH14 : (Permutation ka_values sorted_ka )) (PreH15 : (Permutation kb_values sorted_kb )) (PreH16 : (mono_nondec sorted_ka )) (PreH17 : (mono_nondec sorted_kb )) (PreH18 : (((@sublist Z) (0) (i) (sorted_ka)) = ((@sublist Z) (0) (i) (sorted_kb)))),
   (UIntArray.full kb n sorted_kb )
   **  (UIntArray.full ka n sorted_ka )
@@ -113,6 +222,24 @@ forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (mask: Z) (ka: 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition feasible_safety_wit_8 :=
+forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (mask: Z) (ka: Z) (kb: Z) (ka_values: (@list Z)) (kb_values: (@list Z)) (sorted_ka: (@list Z)) (sorted_kb: (@list Z)) (i: Z)  (PreH1 : ((Znth i sorted_ka 0) = (Znth i sorted_kb 0))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Z) (left)))) (PreH6 : (((@Zlength Z) (right)) = n)) (PreH7 : (0 <= mask)) (PreH8 : (mask < 1073741824)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j left 0)) /\ ((Znth j left 0) < 1073741824)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j right 0)) /\ ((Znth j right 0) < 1073741824)))) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (MaskedBuffersPrefix left right mask ka_values kb_values n )) (PreH14 : (Permutation ka_values sorted_ka )) (PreH15 : (Permutation kb_values sorted_kb )) (PreH16 : (mono_nondec sorted_ka )) (PreH17 : (mono_nondec sorted_kb )) (PreH18 : (((@sublist Z) (0) (i) (sorted_ka)) = ((@sublist Z) (0) (i) (sorted_kb)))),
+  (UIntArray.full kb n sorted_kb )
+  **  (UIntArray.full ka n sorted_ka )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "mask" ) )) # UInt  |-> mask)
+  **  ((( &( "ka" ) )) # Ptr  |-> ka)
+  **  ((( &( "kb" ) )) # Ptr  |-> kb)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (UIntArray.full a n left )
+  **  (UIntArray.full b n right )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition feasible_entail_wit_1 :=
@@ -855,6 +982,24 @@ forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (ka: Z) (kb: Z)
 .
 
 Definition solver_safety_wit_9 :=
+forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (ka: Z) (kb: Z) (bit: Z) (ans: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval = 1) -> (MaskFeasible left right (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))) ))) (PreH4 : ((retval = 0) -> ~((MaskFeasible left right (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))) )))) (PreH5 : (0 <= (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))))) (PreH6 : ((Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))) < 1073741824)) (PreH7 : (ans <= UINT_MAX)) (PreH8 : (ans >= 0)) (PreH9 : (bit <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (bit >= INT_MIN)) (PreH12 : (n >= INT_MIN)) (PreH13 : (bit >= 0)) (PreH14 : (1 <= n)) (PreH15 : (n <= 100000)) (PreH16 : (n = ((@Zlength Z) (left)))) (PreH17 : (((@Zlength Z) (right)) = n)) (PreH18 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j left 0)) /\ ((Znth j left 0) < 1073741824)))) (PreH19 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j right 0)) /\ ((Znth j right 0) < 1073741824)))) (PreH20 : ((-1) <= bit)) (PreH21 : (bit <= 29)) (PreH22 : (0 <= ans)) (PreH23 : (ans < 1073741824)) (PreH24 : (GreedyMaskPrefixOptimal left right bit ans )) (PreH25 : (0 <= bit)) (PreH26 : (retval <> 0)),
+  (UIntArray.full a n left )
+  **  (UIntArray.full b n right )
+  **  (UIntArray.full_shape ka n )
+  **  (UIntArray.full_shape kb n )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "ka" ) )) # Ptr  |-> ka)
+  **  ((( &( "kb" ) )) # Ptr  |-> kb)
+  **  ((( &( "bit" ) )) # Int  |-> bit)
+  **  ((( &( "ans" ) )) # UInt  |-> (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
 forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (ka: Z) (kb: Z) (bit: Z) (ans: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval = 1) -> (MaskFeasible left right (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))) ))) (PreH4 : ((retval = 0) -> ~((MaskFeasible left right (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))) )))) (PreH5 : (0 <= (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))))) (PreH6 : ((Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))) < 1073741824)) (PreH7 : (ans <= UINT_MAX)) (PreH8 : (ans >= 0)) (PreH9 : (bit <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (bit >= INT_MIN)) (PreH12 : (n >= INT_MIN)) (PreH13 : (bit >= 0)) (PreH14 : (1 <= n)) (PreH15 : (n <= 100000)) (PreH16 : (n = ((@Zlength Z) (left)))) (PreH17 : (((@Zlength Z) (right)) = n)) (PreH18 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j left 0)) /\ ((Znth j left 0) < 1073741824)))) (PreH19 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j right 0)) /\ ((Znth j right 0) < 1073741824)))) (PreH20 : ((-1) <= bit)) (PreH21 : (bit <= 29)) (PreH22 : (0 <= ans)) (PreH23 : (ans < 1073741824)) (PreH24 : (GreedyMaskPrefixOptimal left right bit ans )) (PreH25 : (0 <= bit)) (PreH26 : (retval = 0)),
   (UIntArray.full a n left )
   **  (UIntArray.full b n right )
@@ -870,6 +1015,24 @@ forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (ka: Z) (kb: Z)
 |--
   “ ((bit - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (bit - 1 )) ”
+.
+
+Definition solver_safety_wit_11 :=
+forall (left: (@list Z)) (right: (@list Z)) (a: Z) (b: Z) (n: Z) (ka: Z) (kb: Z) (bit: Z) (ans: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval = 1) -> (MaskFeasible left right (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))) ))) (PreH4 : ((retval = 0) -> ~((MaskFeasible left right (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))) )))) (PreH5 : (0 <= (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))))) (PreH6 : ((Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))) < 1073741824)) (PreH7 : (ans <= UINT_MAX)) (PreH8 : (ans >= 0)) (PreH9 : (bit <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (bit >= INT_MIN)) (PreH12 : (n >= INT_MIN)) (PreH13 : (bit >= 0)) (PreH14 : (1 <= n)) (PreH15 : (n <= 100000)) (PreH16 : (n = ((@Zlength Z) (left)))) (PreH17 : (((@Zlength Z) (right)) = n)) (PreH18 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j left 0)) /\ ((Znth j left 0) < 1073741824)))) (PreH19 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j right 0)) /\ ((Znth j right 0) < 1073741824)))) (PreH20 : ((-1) <= bit)) (PreH21 : (bit <= 29)) (PreH22 : (0 <= ans)) (PreH23 : (ans < 1073741824)) (PreH24 : (GreedyMaskPrefixOptimal left right bit ans )) (PreH25 : (0 <= bit)) (PreH26 : (retval = 0)),
+  (UIntArray.full a n left )
+  **  (UIntArray.full b n right )
+  **  (UIntArray.full_shape ka n )
+  **  (UIntArray.full_shape kb n )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "ka" ) )) # Ptr  |-> ka)
+  **  ((( &( "kb" ) )) # Ptr  |-> kb)
+  **  ((( &( "bit" ) )) # Int  |-> bit)
+  **  ((( &( "ans" ) )) # UInt  |-> ans)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -1135,6 +1298,8 @@ Axiom proof_of_feasible_safety_wit_3 : feasible_safety_wit_3.
 Axiom proof_of_feasible_safety_wit_4 : feasible_safety_wit_4.
 Axiom proof_of_feasible_safety_wit_5 : feasible_safety_wit_5.
 Axiom proof_of_feasible_safety_wit_6 : feasible_safety_wit_6.
+Axiom proof_of_feasible_safety_wit_7 : feasible_safety_wit_7.
+Axiom proof_of_feasible_safety_wit_8 : feasible_safety_wit_8.
 Axiom proof_of_feasible_entail_wit_1 : feasible_entail_wit_1.
 Axiom proof_of_feasible_entail_wit_2 : feasible_entail_wit_2.
 Axiom proof_of_feasible_entail_wit_3 : feasible_entail_wit_3.
@@ -1161,6 +1326,8 @@ Axiom proof_of_solver_safety_wit_6 : solver_safety_wit_6.
 Axiom proof_of_solver_safety_wit_7 : solver_safety_wit_7.
 Axiom proof_of_solver_safety_wit_8 : solver_safety_wit_8.
 Axiom proof_of_solver_safety_wit_9 : solver_safety_wit_9.
+Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
+Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3_1 : solver_entail_wit_3_1.

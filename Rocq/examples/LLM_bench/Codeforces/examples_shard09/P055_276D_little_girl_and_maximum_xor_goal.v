@@ -3,6 +3,30 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P055_276D_little_girl_and_maximum_xor_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([u64; u64], u64)%ctype :=
+  fun F =>
+HoareFun ([u64; u64], u64)%ctype
+  (fun '((_ as l), (_ as r)) =>
+  (“ (1 <= l) ”
+  &&  “ (l <= r) ”
+  &&  “ (r <= 1000000000000000000) ”
+  &&  emp))
+  (fun '((_ as l), (_ as r)) retval =>
+  (“ (Spec l r retval ) ”
+  &&  emp))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -59,6 +83,17 @@ forall (l: Z) (r: Z) (x: Z) (b: Z)  (PreH1 : ((Z.land (Z.shiftr x b) 1) = 0)) (P
 .
 
 Definition solver_safety_wit_6 :=
+forall (l: Z) (r: Z) (x: Z) (b: Z)  (PreH1 : ((Z.land (Z.shiftr x b) 1) = 0)) (PreH2 : (1 <= l)) (PreH3 : (l <= r)) (PreH4 : (r <= 1000000000000000000)) (PreH5 : (0 < x)) (PreH6 : (x <= UINT64_MAX)) (PreH7 : (0 <= b)) (PreH8 : (b <= 63)) (PreH9 : (HighestBitScan l r x b )),
+  ((( &( "l" ) )) # UInt64  |-> l)
+  **  ((( &( "r" ) )) # UInt64  |-> r)
+  **  ((( &( "x" ) )) # UInt64  |-> x)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_7 :=
 forall (l: Z) (r: Z) (x: Z) (b: Z)  (PreH1 : ((Z.land (Z.shiftr x b) 1) <> 0)) (PreH2 : (1 <= l)) (PreH3 : (l <= r)) (PreH4 : (r <= 1000000000000000000)) (PreH5 : (0 < x)) (PreH6 : (x <= UINT64_MAX)) (PreH7 : (0 <= b)) (PreH8 : (b <= 63)) (PreH9 : (HighestBitScan l r x b )),
   ((( &( "l" ) )) # UInt64  |-> l)
   **  ((( &( "r" ) )) # UInt64  |-> r)
@@ -69,7 +104,7 @@ forall (l: Z) (r: Z) (x: Z) (b: Z)  (PreH1 : ((Z.land (Z.shiftr x b) 1) <> 0)) (
   &&  “ ((INT_MIN) <= 63) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_8 :=
 forall (l: Z) (r: Z) (x: Z) (b: Z)  (PreH1 : (b <> 63)) (PreH2 : ((Z.land (Z.shiftr x b) 1) <> 0)) (PreH3 : (1 <= l)) (PreH4 : (l <= r)) (PreH5 : (r <= 1000000000000000000)) (PreH6 : (0 < x)) (PreH7 : (x <= UINT64_MAX)) (PreH8 : (0 <= b)) (PreH9 : (b <= 63)) (PreH10 : (HighestBitScan l r x b )),
   ((( &( "l" ) )) # UInt64  |-> l)
   **  ((( &( "r" ) )) # UInt64  |-> r)
@@ -80,7 +115,7 @@ forall (l: Z) (r: Z) (x: Z) (b: Z)  (PreH1 : (b <> 63)) (PreH2 : ((Z.land (Z.shi
   &&  “ (0 <= (b + 1 )) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
 forall (l: Z) (r: Z) (x: Z) (b: Z)  (PreH1 : (b <> 63)) (PreH2 : ((Z.land (Z.shiftr x b) 1) <> 0)) (PreH3 : (1 <= l)) (PreH4 : (l <= r)) (PreH5 : (r <= 1000000000000000000)) (PreH6 : (0 < x)) (PreH7 : (x <= UINT64_MAX)) (PreH8 : (0 <= b)) (PreH9 : (b <= 63)) (PreH10 : (HighestBitScan l r x b )),
   ((( &( "l" ) )) # UInt64  |-> l)
   **  ((( &( "r" ) )) # UInt64  |-> r)
@@ -91,7 +126,7 @@ forall (l: Z) (r: Z) (x: Z) (b: Z)  (PreH1 : (b <> 63)) (PreH2 : ((Z.land (Z.shi
   &&  “ ((INT_MIN) <= (b + 1 )) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_10 :=
 forall (l: Z) (r: Z) (x: Z) (b: Z)  (PreH1 : (b <> 63)) (PreH2 : ((Z.land (Z.shiftr x b) 1) <> 0)) (PreH3 : (1 <= l)) (PreH4 : (l <= r)) (PreH5 : (r <= 1000000000000000000)) (PreH6 : (0 < x)) (PreH7 : (x <= UINT64_MAX)) (PreH8 : (0 <= b)) (PreH9 : (b <= 63)) (PreH10 : (HighestBitScan l r x b )),
   ((( &( "l" ) )) # UInt64  |-> l)
   **  ((( &( "r" ) )) # UInt64  |-> r)
@@ -102,7 +137,7 @@ forall (l: Z) (r: Z) (x: Z) (b: Z)  (PreH1 : (b <> 63)) (PreH2 : ((Z.land (Z.shi
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
 forall (l: Z) (r: Z) (x: Z) (b: Z)  (PreH1 : (b <> 63)) (PreH2 : ((Z.land (Z.shiftr x b) 1) <> 0)) (PreH3 : (1 <= l)) (PreH4 : (l <= r)) (PreH5 : (r <= 1000000000000000000)) (PreH6 : (0 < x)) (PreH7 : (x <= UINT64_MAX)) (PreH8 : (0 <= b)) (PreH9 : (b <= 63)) (PreH10 : (HighestBitScan l r x b )),
   ((( &( "l" ) )) # UInt64  |-> l)
   **  ((( &( "r" ) )) # UInt64  |-> r)
@@ -263,6 +298,7 @@ Axiom proof_of_solver_safety_wit_7 : solver_safety_wit_7.
 Axiom proof_of_solver_safety_wit_8 : solver_safety_wit_8.
 Axiom proof_of_solver_safety_wit_9 : solver_safety_wit_9.
 Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
+Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_return_wit_1 : solver_return_wit_1.

@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 Definition ExplainsCandyReports (l r a : list Z) : Prop :=
@@ -42,8 +41,7 @@ Definition CandyCheckedPrefix
       (filter (fun j => Znth i a 0 <? Znth j a 0)
         (Zrange (i + 1) (Zlength a))).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Lia Permutation.
 Lemma candy_candidate_prefix_nil__candidate_construction :
   forall n l r,
     CandyCandidatePrefix n l r 0 nil.

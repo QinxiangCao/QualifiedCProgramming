@@ -1,5 +1,4 @@
-Require Import Coq.Logic.Classical.
-Require Import Relations.
+From Stdlib Require Import Classical Relations.
 Require Import SetsClass.SetsClass.
 
 Ltac destruct_equality_impl x y :=

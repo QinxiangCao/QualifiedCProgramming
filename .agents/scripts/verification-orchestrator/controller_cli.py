@@ -12,7 +12,10 @@ from controller_final import final_apply, final_check
 from controller_proving import retry_parent, vc_proving_preparing, vc_proving_verify
 from controller_rounds import DEFAULT_MAX_PARALLEL_GROUP_WORKERS, step
 from controller_state import init_run
-from controller_tools import coq_check, coq_debug, symexec
+from controller_tools import coq_check, coq_debug, symexec, check_proof, debug_proof
+from isabelle_backend.generation import prepare_dependencies
+from isabelle_backend.final import retry_final_apply, cleanup_generated
+from isabelle_backend.strategies import init_strategy_run, prepare_strategy
 from symexec_tooling import DEFAULT_SYMEXEC_PROFILE, SYMEXEC_PROFILES
 
 
@@ -25,18 +28,24 @@ def build_parser() -> argparse.ArgumentParser:
         "resume-run": resume_run, "claim-attempt": claim_attempt, "finalize-delivery": finalize_delivery,
         "retry-round": retry_round, "unfreeze": unfreeze, "dune-build": dune_build,
         "retry-parent": retry_parent,
+        "retry-final-apply": retry_final_apply,
+        "cleanup-generated": cleanup_generated,
         "vc-proving-preparing": vc_proving_preparing, "vc-proving-verify": vc_proving_verify,
         "symexec": symexec, "coq-check": coq_check, "coq-debug": coq_debug,
+        "check-proof": check_proof, "debug-proof": debug_proof, "prepare-dependencies": prepare_dependencies,
+        "init-strategy-run": init_strategy_run, "prepare-strategy": prepare_strategy,
         "final-apply": final_apply, "final-check": final_check, "validate-artifact": validate_artifact,
     }
     commands = {}
     for name, handler in handlers.items():
         command = sub.add_parser(name, help=(handler.__doc__ or name).splitlines()[0])
         command.set_defaults(func=handler)
-        if name not in {"init-run", "validate-artifact"}:
+        if name not in {"init-run", "init-strategy-run", "validate-artifact"}:
             command.add_argument("--run", required=True)
         commands[name] = command
     init = commands["init-run"]
+    init.add_argument("--backend", choices=["rocq", "isabelle"], default="rocq")
+    init.add_argument("--isabelle-command-json", help="JSON argv prefix for Isabelle, including any platform wrapper.")
     init.add_argument("--case", required=True, help="Authoritative Rocq artifact stem; independent of the C filename.")
     init.add_argument("--target-c-file", required=True, help="Absolute or repository-relative C file under QCP_examples.")
     init.add_argument("--timestamp")
@@ -50,6 +59,19 @@ def build_parser() -> argparse.ArgumentParser:
         init.add_argument("--" + option, default="")
     for option in ("spec-hint", "preferred-hidden-property", "forbidden-pattern", "reference-case-hint"):
         init.add_argument("--" + option, action="append", default=[])
+    strategy = commands["init-strategy-run"]
+    strategy.add_argument("--case", required=True)
+    strategy.add_argument("--strategy-source", required=True)
+    strategy.add_argument("--isabelle-session")
+    strategy.add_argument("--isabelle-command-json")
+    strategy.add_argument("--dependency-file", action="append", default=[])
+    strategy.add_argument("--include", action="append", default=[])
+    strategy.add_argument("--timestamp")
+    strategy.add_argument("--max-witnesses-per-group", type=int, default=12)
+    strategy.add_argument("--max-parallel-group-workers", type=int, default=DEFAULT_MAX_PARALLEL_GROUP_WORKERS)
+    for command in (init, strategy):
+        command.add_argument("--arch", choices=["32", "64"], default="32")
+        command.add_argument("--endian", choices=["big", "little"], default="big")
     for name in ("pause-run", "cancel-action"):
         commands[name].add_argument("--reason", required=True)
     commands["cancel-action"].add_argument("--action", required=True)
@@ -63,11 +85,14 @@ def build_parser() -> argparse.ArgumentParser:
     retry.add_argument("--previous-attempt", required=True)
     commands["retry-parent"].add_argument("--round", required=True)
     commands["retry-parent"].add_argument("--reason", required=True)
-    for name in ("unfreeze", "vc-proving-preparing", "vc-proving-verify", "symexec", "coq-check", "coq-debug"):
+    commands["retry-final-apply"].add_argument("--reason", required=True)
+    for name in ("unfreeze", "vc-proving-preparing", "vc-proving-verify", "symexec", "coq-check", "coq-debug", "check-proof", "debug-proof"):
         commands[name].add_argument("--round", required=True)
     commands["coq-check"].add_argument("--target-kind", required=True,
         choices=["formal-case-lib-design", "formal-case-lib", "group-development", "group-check"])
-    for name in ("coq-check", "coq-debug"):
+    commands["check-proof"].add_argument("--target-kind", required=True,
+        choices=["formal-case-lib-design", "formal-case-lib", "group-development", "group-check"])
+    for name in ("coq-check", "coq-debug", "check-proof", "debug-proof"):
         commands[name].add_argument("--group")
     commands["validate-artifact"].add_argument("--kind", required=True,
         choices=["agent-report", "group-worker-report", "annotation-plan", "controller-state", "run-log"])

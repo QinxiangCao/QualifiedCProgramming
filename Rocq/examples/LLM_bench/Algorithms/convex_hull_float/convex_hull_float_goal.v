@@ -1,4 +1,4 @@
-Require Import Coq.Reals.Reals.
+From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 From SimpleC.Verification Require Import VCPrelude.
 Import naive_C_Rules.
@@ -6,6 +6,200 @@ Require Import SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_flo
 Local Open Scope sac.
 From SimpleC.EE.LLM_bench.Algorithms.convex_hull_float Require Import pointf_array_strategy_goal.
 From SimpleC.EE.LLM_bench.Algorithms.convex_hull_float Require Import pointf_array_strategy_proof.
+
+Module Specs.
+Module convex_hull_float.
+Definition default : naive_C_Rules.Spec ([ * struct "PointF"; i32;  * struct "PointF"], i32)%ctype :=
+  fun F =>
+ALL (input: (@list PointF)),
+ALL (hull_init: (@list PointF)),
+HoareFun ([ * struct "PointF"; i32;  * struct "PointF"], i32)%ctype
+  (fun '((_ as pts), ((_ as n), (_ as hull))) =>
+  (“ (2 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  “ (((@Zlength PointF) (input)) = n) ”
+  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (input)) ) ”
+  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (input)) ) ”
+  &&  “ forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa input ) /\ ((@In PointF) pb input )) /\ ((@In PointF) pc input )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) ))) ”
+  &&  “ (((@Zlength PointF) (hull_init)) = (2 * n )) ”
+  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_init)) ) ”
+  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_init)) ) ”
+  &&  (PointFArray.full pts n input )
+  **  (PointFArray.full hull (2 * n ) hull_init )))
+  (fun '((_ as pts), ((_ as n), (_ as hull))) retval =>
+  (EX (sorted: (@list PointF))  (hull_all: (@list PointF))  (out: (@list PointF)) ,
+  “ (out = ((@sublist PointF) (0) (retval) (hull_all))) ”
+  &&  “ (((@Zlength PointF) (out)) = retval) ”
+  &&  “ (is_andrew_hull_float input sorted out ) ”
+  &&  (PointFArray.full pts n sorted )
+  **  (PointFArray.full hull (2 * n ) hull_all )))
+  F.
+End convex_hull_float.
+Module andrew_build_from_sorted.
+Definition default : naive_C_Rules.Spec ([ * struct "PointF"; i32;  * struct "PointF"], i32)%ctype :=
+  fun F =>
+ALL (sorted: (@list PointF)),
+ALL (hull_init: (@list PointF)),
+HoareFun ([ * struct "PointF"; i32;  * struct "PointF"], i32)%ctype
+  (fun '((_ as pts), ((_ as n), (_ as hull))) =>
+  (“ (2 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  “ (((@Zlength PointF) (sorted)) = n) ”
+  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) ) ”
+  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) ) ”
+  &&  “ forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) ))) ”
+  &&  “ (pointf_xy_sorted sorted ) ”
+  &&  “ (((@Zlength PointF) (hull_init)) = (2 * n )) ”
+  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_init)) ) ”
+  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_init)) ) ”
+  &&  (PointFArray.full pts n sorted )
+  **  (PointFArray.full hull (2 * n ) hull_init )))
+  (fun '((_ as pts), ((_ as n), (_ as hull))) retval =>
+  (EX (pts_out: (@list PointF))  (hull_all: (@list PointF))  (out: (@list PointF)) ,
+  “ (out = ((@sublist PointF) (0) (retval) (hull_all))) ”
+  &&  “ (((@Zlength PointF) (out)) = retval) ”
+  &&  “ (is_andrew_hull_float sorted pts_out out ) ”
+  &&  (PointFArray.full pts n pts_out )
+  **  (PointFArray.full hull (2 * n ) hull_all )))
+  F.
+End andrew_build_from_sorted.
+Module quicksort_xy_points.
+Definition default : naive_C_Rules.Spec ([ * struct "PointF"; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list PointF)),
+HoareFun ([ * struct "PointF"; i32; i32; i32], void)%ctype
+  (fun '((_ as pts), ((_ as n), ((_ as left), (_ as right)))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  “ (0 <= left) ”
+  &&  “ ((-1) <= right) ”
+  &&  “ (right < n) ”
+  &&  “ (((@Zlength PointF) (l)) = n) ”
+  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (l)) ) ”
+  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (l)) ) ”
+  &&  “ forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa l ) /\ ((@In PointF) pb l )) /\ ((@In PointF) pc l )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) ))) ”
+  &&  (PointFArray.full pts n l )))
+  (fun '((_ as pts), ((_ as n), ((_ as left), (_ as right)))) (_ : unit) =>
+  (EX (out: (@list PointF)) ,
+  “ (pointf_permutation l out ) ”
+  &&  “ (pointf_same_outside_range l out left right ) ”
+  &&  “ (pointf_xy_sorted_range out left right ) ”
+  &&  (PointFArray.full pts n out )))
+  F.
+End quicksort_xy_points.
+Module partition_xy_points.
+Definition default : naive_C_Rules.Spec ([ * struct "PointF"; i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list PointF)),
+HoareFun ([ * struct "PointF"; i32; i32; i32], i32)%ctype
+  (fun '((_ as pts), ((_ as n), ((_ as low), (_ as high)))) =>
+  (“ (0 <= low) ”
+  &&  “ (low <= high) ”
+  &&  “ (high < n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  “ (((@Zlength PointF) (l)) = n) ”
+  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (l)) ) ”
+  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (l)) ) ”
+  &&  “ forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa l ) /\ ((@In PointF) pb l )) /\ ((@In PointF) pc l )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) ))) ”
+  &&  (PointFArray.full pts n l )))
+  (fun '((_ as pts), ((_ as n), ((_ as low), (_ as high)))) retval =>
+  (EX (out: (@list PointF)) ,
+  “ (low <= retval) ”
+  &&  “ (retval <= high) ”
+  &&  “ (pointf_permutation l out ) ”
+  &&  “ (pointf_same_outside_range l out low high ) ”
+  &&  “ (pointf_xy_partitioned_at out low high retval ) ”
+  &&  (PointFArray.full pts n out )))
+  F.
+End partition_xy_points.
+Module swap_points.
+Definition default : naive_C_Rules.Spec ([ * struct "PointF"; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list PointF)),
+HoareFun ([ * struct "PointF"; i32; i32; i32], void)%ctype
+  (fun '((_ as pts), ((_ as n), ((_ as i), (_ as j)))) =>
+  (“ (0 <= i) ”
+  &&  “ (i < n) ”
+  &&  “ (0 <= j) ”
+  &&  “ (j < n) ”
+  &&  “ (((@Zlength PointF) (l)) = n) ”
+  &&  (PointFArray.full pts n l )))
+  (fun '((_ as pts), ((_ as n), ((_ as i), (_ as j)))) (_ : unit) =>
+  ((PointFArray.full pts n (pointf_swap (l) (i) (j)) )))
+  F.
+End swap_points.
+Module point_cross.
+Definition default : naive_C_Rules.Spec ([(CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float))], (CT_basic (CT_float)))%ctype :=
+  fun F =>
+HoareFun ([(CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float))], (CT_basic (CT_float)))%ctype
+  (fun '((_ as ax), ((_ as ay), ((_ as bx), ((_ as b_y), ((_ as cx), (_ as cy)))))) =>
+  (“ (fp32_isFinite (pointf_get_x ((pointf_mk (ax) (ay)))) ) ”
+  &&  “ (fp32_isFinite (pointf_get_y ((pointf_mk (ax) (ay)))) ) ”
+  &&  “ (fp32_isFinite (pointf_get_x ((pointf_mk (bx) (b_y)))) ) ”
+  &&  “ (fp32_isFinite (pointf_get_y ((pointf_mk (bx) (b_y)))) ) ”
+  &&  “ (fp32_isFinite (pointf_get_x ((pointf_mk (cx) (cy)))) ) ”
+  &&  “ (fp32_isFinite (pointf_get_y ((pointf_mk (cx) (cy)))) ) ”
+  &&  “ (fp32_isFinite (fp32_sub ((pointf_get_x ((pointf_mk (bx) (b_y))))) ((pointf_get_x ((pointf_mk (ax) (ay)))))) ) ”
+  &&  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((pointf_mk (cx) (cy))))) ((pointf_get_y ((pointf_mk (ax) (ay)))))) ) ”
+  &&  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((pointf_mk (bx) (b_y))))) ((pointf_get_y ((pointf_mk (ax) (ay)))))) ) ”
+  &&  “ (fp32_isFinite (fp32_sub ((pointf_get_x ((pointf_mk (cx) (cy))))) ((pointf_get_x ((pointf_mk (ax) (ay)))))) ) ”
+  &&  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x ((pointf_mk (bx) (b_y))))) ((pointf_get_x ((pointf_mk (ax) (ay))))))) ((fp32_sub ((pointf_get_y ((pointf_mk (cx) (cy))))) ((pointf_get_y ((pointf_mk (ax) (ay)))))))) ) ”
+  &&  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y ((pointf_mk (bx) (b_y))))) ((pointf_get_y ((pointf_mk (ax) (ay))))))) ((fp32_sub ((pointf_get_x ((pointf_mk (cx) (cy))))) ((pointf_get_x ((pointf_mk (ax) (ay)))))))) ) ”
+  &&  “ (fp32_isFinite (pointf_cross ((pointf_mk (ax) (ay))) ((pointf_mk (bx) (b_y))) ((pointf_mk (cx) (cy)))) ) ”
+  &&  emp))
+  (fun '((_ as ax), ((_ as ay), ((_ as bx), ((_ as b_y), ((_ as cx), (_ as cy)))))) retval =>
+  (“ (fp32_eq retval (pointf_cross ((pointf_mk (ax) (ay))) ((pointf_mk (bx) (b_y))) ((pointf_mk (cx) (cy))))) ”
+  &&  emp))
+  F.
+End point_cross.
+Module point_cmp_xy.
+Definition default : naive_C_Rules.Spec ([(CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float))], i32)%ctype :=
+  fun F =>
+HoareFun ([(CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float))], i32)%ctype
+  (fun '((_ as ax), ((_ as ay), ((_ as bx), (_ as b_y)))) =>
+  (“ (fp32_isFinite (pointf_get_x ((pointf_mk (ax) (ay)))) ) ”
+  &&  “ (fp32_isFinite (pointf_get_y ((pointf_mk (ax) (ay)))) ) ”
+  &&  “ (fp32_isFinite (pointf_get_x ((pointf_mk (bx) (b_y)))) ) ”
+  &&  “ (fp32_isFinite (pointf_get_y ((pointf_mk (bx) (b_y)))) ) ”
+  &&  emp))
+  (fun '((_ as ax), ((_ as ay), ((_ as bx), (_ as b_y)))) retval =>
+  (“ (retval = (pointf_cmp_xy ((pointf_mk (ax) (ay))) ((pointf_mk (bx) (b_y))))) ”
+  &&  emp))
+  F.
+End point_cmp_xy.
+End Specs.
+
+Module FnPtrSpec.
+Module convex_hull_float.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "convex_hull_float" ) ) Specs.convex_hull_float.default.
+End convex_hull_float.
+Module andrew_build_from_sorted.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "andrew_build_from_sorted" ) ) Specs.andrew_build_from_sorted.default.
+End andrew_build_from_sorted.
+Module quicksort_xy_points.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quicksort_xy_points" ) ) Specs.quicksort_xy_points.default.
+End quicksort_xy_points.
+Module partition_xy_points.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "partition_xy_points" ) ) Specs.partition_xy_points.default.
+End partition_xy_points.
+Module swap_points.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "swap_points" ) ) Specs.swap_points.default.
+End swap_points.
+Module point_cross.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "point_cross" ) ) Specs.point_cross.default.
+End point_cross.
+Module point_cmp_xy.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "point_cmp_xy" ) ) Specs.point_cmp_xy.default.
+End point_cmp_xy.
+End FnPtrSpec.
 
 (*----- Function point_cmp_xy -----*)
 
@@ -837,6 +1031,25 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list Point
 .
 
 Definition partition_xy_points_safety_wit_5 :=
+forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list PointF)) (i: Z) (j: Z) (pivot_x: fp32) (pivot_y: fp32) (retval: Z)  `(Inhabited PointF) (PreH1 : (retval <= 0)) (PreH2 : (retval = (pointf_cmp_xy ((pointf_mk ((pointf_get_x ((Znth j cur inhabitant)))) ((pointf_get_y ((Znth j cur inhabitant)))))) ((pointf_mk (pivot_x) (pivot_y)))))) (PreH3 : (j < high)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((@Zlength PointF) (cur)) = n)) (PreH13 : (fp32_eq ((Znth high cur inhabitant).(pointf_x) ) pivot_x)) (PreH14 : (fp32_eq ((Znth high cur inhabitant).(pointf_y) ) pivot_y)) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (cur)) )) (PreH16 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (cur)) )) (PreH17 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa cur ) /\ ((@In PointF) pb cur )) /\ ((@In PointF) pc cur )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH18 : (fp32_isFinite (pointf_get_x ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH19 : (fp32_isFinite (pointf_get_y ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH20 : (pointf_xy_partition_scan_inv l cur low high (pointf_mk (pivot_x) (pivot_y)) i j )),
+  ((( &( "c" ) )) # Int  |-> retval)
+  **  (PointFArray.full pts n cur )
+  **  ((( &( "ay" ) )) # Float  |-> (pointf_get_y ((Znth j cur inhabitant))))
+  **  ((( &( "ax" ) )) # Float  |-> (pointf_get_x ((Znth j cur inhabitant))))
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pivot_x" ) )) # Float  |-> pivot_x)
+  **  ((( &( "pivot_y" ) )) # Float  |-> pivot_y)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_xy_points_safety_wit_6 :=
 forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list PointF)) (i: Z) (j: Z) (pivot_x: fp32) (pivot_y: fp32) (retval: Z)  `(Inhabited PointF) (PreH1 : ((i + 1 ) <> j)) (PreH2 : (retval <= 0)) (PreH3 : (retval = (pointf_cmp_xy ((pointf_mk ((pointf_get_x ((Znth j cur inhabitant)))) ((pointf_get_y ((Znth j cur inhabitant)))))) ((pointf_mk (pivot_x) (pivot_y)))))) (PreH4 : (j < high)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (0 <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : ((low - 1 ) <= i)) (PreH11 : (i < j)) (PreH12 : (j <= high)) (PreH13 : (((@Zlength PointF) (cur)) = n)) (PreH14 : (fp32_eq ((Znth high cur inhabitant).(pointf_x) ) pivot_x)) (PreH15 : (fp32_eq ((Znth high cur inhabitant).(pointf_y) ) pivot_y)) (PreH16 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (cur)) )) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (cur)) )) (PreH18 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa cur ) /\ ((@In PointF) pb cur )) /\ ((@In PointF) pc cur )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH19 : (fp32_isFinite (pointf_get_x ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH20 : (fp32_isFinite (pointf_get_y ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH21 : (pointf_xy_partition_scan_inv l cur low high (pointf_mk (pivot_x) (pivot_y)) i j )),
   (PointFArray.full pts n (pointf_swap (cur) ((i + 1 )) (j)) )
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
@@ -852,7 +1065,23 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list Point
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition partition_xy_points_safety_wit_6 :=
+Definition partition_xy_points_safety_wit_7 :=
+forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list PointF)) (i: Z) (j: Z) (pivot_x: fp32) (pivot_y: fp32) (retval: Z)  `(Inhabited PointF) (PreH1 : ((i + 1 ) <> j)) (PreH2 : (retval <= 0)) (PreH3 : (retval = (pointf_cmp_xy ((pointf_mk ((pointf_get_x ((Znth j cur inhabitant)))) ((pointf_get_y ((Znth j cur inhabitant)))))) ((pointf_mk (pivot_x) (pivot_y)))))) (PreH4 : (j < high)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (0 <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : ((low - 1 ) <= i)) (PreH11 : (i < j)) (PreH12 : (j <= high)) (PreH13 : (((@Zlength PointF) (cur)) = n)) (PreH14 : (fp32_eq ((Znth high cur inhabitant).(pointf_x) ) pivot_x)) (PreH15 : (fp32_eq ((Znth high cur inhabitant).(pointf_y) ) pivot_y)) (PreH16 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (cur)) )) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (cur)) )) (PreH18 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa cur ) /\ ((@In PointF) pb cur )) /\ ((@In PointF) pc cur )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH19 : (fp32_isFinite (pointf_get_x ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH20 : (fp32_isFinite (pointf_get_y ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH21 : (pointf_xy_partition_scan_inv l cur low high (pointf_mk (pivot_x) (pivot_y)) i j )),
+  (PointFArray.full pts n (pointf_swap (cur) ((i + 1 )) (j)) )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pivot_x" ) )) # Float  |-> pivot_x)
+  **  ((( &( "pivot_y" ) )) # Float  |-> pivot_y)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_xy_points_safety_wit_8 :=
 forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list PointF)) (i: Z) (j: Z) (pivot_x: fp32) (pivot_y: fp32) (retval: Z)  `(Inhabited PointF) (PreH1 : ((i + 1 ) = j)) (PreH2 : (retval <= 0)) (PreH3 : (retval = (pointf_cmp_xy ((pointf_mk ((pointf_get_x ((Znth j cur inhabitant)))) ((pointf_get_y ((Znth j cur inhabitant)))))) ((pointf_mk (pivot_x) (pivot_y)))))) (PreH4 : (j < high)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (0 <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : ((low - 1 ) <= i)) (PreH11 : (i < j)) (PreH12 : (j <= high)) (PreH13 : (((@Zlength PointF) (cur)) = n)) (PreH14 : (fp32_eq ((Znth high cur inhabitant).(pointf_x) ) pivot_x)) (PreH15 : (fp32_eq ((Znth high cur inhabitant).(pointf_y) ) pivot_y)) (PreH16 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (cur)) )) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (cur)) )) (PreH18 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa cur ) /\ ((@In PointF) pb cur )) /\ ((@In PointF) pc cur )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH19 : (fp32_isFinite (pointf_get_x ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH20 : (fp32_isFinite (pointf_get_y ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH21 : (pointf_xy_partition_scan_inv l cur low high (pointf_mk (pivot_x) (pivot_y)) i j )),
   (PointFArray.full pts n cur )
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
@@ -868,7 +1097,23 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list Point
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition partition_xy_points_safety_wit_7 :=
+Definition partition_xy_points_safety_wit_9 :=
+forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list PointF)) (i: Z) (j: Z) (pivot_x: fp32) (pivot_y: fp32) (retval: Z)  `(Inhabited PointF) (PreH1 : ((i + 1 ) = j)) (PreH2 : (retval <= 0)) (PreH3 : (retval = (pointf_cmp_xy ((pointf_mk ((pointf_get_x ((Znth j cur inhabitant)))) ((pointf_get_y ((Znth j cur inhabitant)))))) ((pointf_mk (pivot_x) (pivot_y)))))) (PreH4 : (j < high)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (0 <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : ((low - 1 ) <= i)) (PreH11 : (i < j)) (PreH12 : (j <= high)) (PreH13 : (((@Zlength PointF) (cur)) = n)) (PreH14 : (fp32_eq ((Znth high cur inhabitant).(pointf_x) ) pivot_x)) (PreH15 : (fp32_eq ((Znth high cur inhabitant).(pointf_y) ) pivot_y)) (PreH16 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (cur)) )) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (cur)) )) (PreH18 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa cur ) /\ ((@In PointF) pb cur )) /\ ((@In PointF) pc cur )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH19 : (fp32_isFinite (pointf_get_x ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH20 : (fp32_isFinite (pointf_get_y ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH21 : (pointf_xy_partition_scan_inv l cur low high (pointf_mk (pivot_x) (pivot_y)) i j )),
+  (PointFArray.full pts n cur )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pivot_x" ) )) # Float  |-> pivot_x)
+  **  ((( &( "pivot_y" ) )) # Float  |-> pivot_y)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_xy_points_safety_wit_10 :=
 forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list PointF)) (i: Z) (j: Z) (pivot_x: fp32) (pivot_y: fp32) (retval: Z)  `(Inhabited PointF) (PreH1 : (retval > 0)) (PreH2 : (retval = (pointf_cmp_xy ((pointf_mk ((pointf_get_x ((Znth j cur inhabitant)))) ((pointf_get_y ((Znth j cur inhabitant)))))) ((pointf_mk (pivot_x) (pivot_y)))))) (PreH3 : (j < high)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((@Zlength PointF) (cur)) = n)) (PreH13 : (fp32_eq ((Znth high cur inhabitant).(pointf_x) ) pivot_x)) (PreH14 : (fp32_eq ((Znth high cur inhabitant).(pointf_y) ) pivot_y)) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (cur)) )) (PreH16 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (cur)) )) (PreH17 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa cur ) /\ ((@In PointF) pb cur )) /\ ((@In PointF) pc cur )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH18 : (fp32_isFinite (pointf_get_x ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH19 : (fp32_isFinite (pointf_get_y ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH20 : (pointf_xy_partition_scan_inv l cur low high (pointf_mk (pivot_x) (pivot_y)) i j )),
   (PointFArray.full pts n cur )
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
@@ -884,7 +1129,23 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list Point
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition partition_xy_points_safety_wit_8 :=
+Definition partition_xy_points_safety_wit_11 :=
+forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list PointF)) (i: Z) (j: Z) (pivot_x: fp32) (pivot_y: fp32) (retval: Z)  `(Inhabited PointF) (PreH1 : (retval > 0)) (PreH2 : (retval = (pointf_cmp_xy ((pointf_mk ((pointf_get_x ((Znth j cur inhabitant)))) ((pointf_get_y ((Znth j cur inhabitant)))))) ((pointf_mk (pivot_x) (pivot_y)))))) (PreH3 : (j < high)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((@Zlength PointF) (cur)) = n)) (PreH13 : (fp32_eq ((Znth high cur inhabitant).(pointf_x) ) pivot_x)) (PreH14 : (fp32_eq ((Znth high cur inhabitant).(pointf_y) ) pivot_y)) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (cur)) )) (PreH16 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (cur)) )) (PreH17 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa cur ) /\ ((@In PointF) pb cur )) /\ ((@In PointF) pc cur )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH18 : (fp32_isFinite (pointf_get_x ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH19 : (fp32_isFinite (pointf_get_y ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH20 : (pointf_xy_partition_scan_inv l cur low high (pointf_mk (pivot_x) (pivot_y)) i j )),
+  (PointFArray.full pts n cur )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pivot_x" ) )) # Float  |-> pivot_x)
+  **  ((( &( "pivot_y" ) )) # Float  |-> pivot_y)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_xy_points_safety_wit_12 :=
 forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list PointF)) (i: Z) (j: Z) (pivot_x: fp32) (pivot_y: fp32)  `(Inhabited PointF) (PreH1 : (j >= high)) (PreH2 : (0 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (((@Zlength PointF) (cur)) = n)) (PreH11 : (fp32_eq ((Znth high cur inhabitant).(pointf_x) ) pivot_x)) (PreH12 : (fp32_eq ((Znth high cur inhabitant).(pointf_y) ) pivot_y)) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (cur)) )) (PreH14 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (cur)) )) (PreH15 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa cur ) /\ ((@In PointF) pb cur )) /\ ((@In PointF) pc cur )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH16 : (fp32_isFinite (pointf_get_x ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH17 : (fp32_isFinite (pointf_get_y ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH18 : (pointf_xy_partition_scan_inv l cur low high (pointf_mk (pivot_x) (pivot_y)) i j )),
   ((( &( "pts" ) )) # Ptr  |-> pts)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -897,6 +1158,21 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list Point
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition partition_xy_points_safety_wit_13 :=
+forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list PointF)) (i: Z) (j: Z) (pivot_x: fp32) (pivot_y: fp32)  `(Inhabited PointF) (PreH1 : (j >= high)) (PreH2 : (0 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (((@Zlength PointF) (cur)) = n)) (PreH11 : (fp32_eq ((Znth high cur inhabitant).(pointf_x) ) pivot_x)) (PreH12 : (fp32_eq ((Znth high cur inhabitant).(pointf_y) ) pivot_y)) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (cur)) )) (PreH14 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (cur)) )) (PreH15 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa cur ) /\ ((@In PointF) pb cur )) /\ ((@In PointF) pc cur )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH16 : (fp32_isFinite (pointf_get_x ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH17 : (fp32_isFinite (pointf_get_y ((pointf_mk (pivot_x) (pivot_y)))) )) (PreH18 : (pointf_xy_partition_scan_inv l cur low high (pointf_mk (pivot_x) (pivot_y)) i j )),
+  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pivot_x" ) )) # Float  |-> pivot_x)
+  **  ((( &( "pivot_y" ) )) # Float  |-> pivot_y)
+  **  (PointFArray.full pts n cur )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition partition_xy_points_entail_wit_1 :=
@@ -2602,8 +2878,8 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
 .
 
 Definition andrew_build_from_sorted_safety_wit_25 :=
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k < 2)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i < n)) (PreH6 : (0 <= k)) (PreH7 : (k <= i)) (PreH8 : (((@Zlength PointF) (sorted)) = n)) (PreH9 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH10 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH11 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH12 : (pointf_xy_sorted sorted )) (PreH13 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH14 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH16 : (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k )),
-  (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (fp32_le (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) (fp32_of_real ((0.0)%R)) )) (PreH2 : (k >= 2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (0 <= k)) (PreH8 : (k <= i)) (PreH9 : (((@Zlength PointF) (sorted)) = n)) (PreH10 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH11 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH12 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH13 : (pointf_xy_sorted sorted )) (PreH14 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH16 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH17 : (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k )),
+  (PointFArray.full hull (2 * n ) hull_all )
   **  (PointFArray.full pts n sorted )
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
   **  ((( &( "hull" ) )) # Ptr  |-> hull)
@@ -2611,12 +2887,12 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> k)
 |--
-  “ ((k + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (k + 1 )) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition andrew_build_from_sorted_safety_wit_26 :=
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (fp32_gt (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) (fp32_of_real ((0.0)%R)) )) (PreH2 : (k >= 2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (0 <= k)) (PreH8 : (k <= i)) (PreH9 : (((@Zlength PointF) (sorted)) = n)) (PreH10 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH11 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH12 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH13 : (pointf_xy_sorted sorted )) (PreH14 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH16 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH17 : (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k )),
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k < 2)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i < n)) (PreH6 : (0 <= k)) (PreH7 : (k <= i)) (PreH8 : (((@Zlength PointF) (sorted)) = n)) (PreH9 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH10 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH11 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH12 : (pointf_xy_sorted sorted )) (PreH13 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH14 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH16 : (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k )),
   (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
   **  (PointFArray.full pts n sorted )
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
@@ -2637,13 +2913,69 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   **  ((( &( "hull" ) )) # Ptr  |-> hull)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_28 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (fp32_gt (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) (fp32_of_real ((0.0)%R)) )) (PreH2 : (k >= 2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (0 <= k)) (PreH8 : (k <= i)) (PreH9 : (((@Zlength PointF) (sorted)) = n)) (PreH10 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH11 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH12 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH13 : (pointf_xy_sorted sorted )) (PreH14 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH16 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH17 : (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k )),
+  (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ ((k + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (k + 1 )) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_29 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (fp32_gt (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) (fp32_of_real ((0.0)%R)) )) (PreH2 : (k >= 2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (0 <= k)) (PreH8 : (k <= i)) (PreH9 : (((@Zlength PointF) (sorted)) = n)) (PreH10 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH11 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH12 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH13 : (pointf_xy_sorted sorted )) (PreH14 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH16 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH17 : (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k )),
+  (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_30 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k < 2)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i < n)) (PreH6 : (0 <= k)) (PreH7 : (k <= i)) (PreH8 : (((@Zlength PointF) (sorted)) = n)) (PreH9 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH10 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH11 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH12 : (pointf_xy_sorted sorted )) (PreH13 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH14 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH16 : (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k )),
+  (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_28 :=
+Definition andrew_build_from_sorted_safety_wit_31 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k < 2)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i < n)) (PreH6 : (0 <= k)) (PreH7 : (k <= i)) (PreH8 : (((@Zlength PointF) (sorted)) = n)) (PreH9 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH10 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH11 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH12 : (pointf_xy_sorted sorted )) (PreH13 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH14 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH16 : (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k )),
+  (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_32 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (fp32_gt (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) (fp32_of_real ((0.0)%R)) )) (PreH2 : (k >= 2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (0 <= k)) (PreH8 : (k <= i)) (PreH9 : (((@Zlength PointF) (sorted)) = n)) (PreH10 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH11 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH12 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH13 : (pointf_xy_sorted sorted )) (PreH14 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH16 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH17 : (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k )),
   (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
   **  (PointFArray.full pts n sorted )
@@ -2657,7 +2989,21 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_29 :=
+Definition andrew_build_from_sorted_safety_wit_33 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (fp32_gt (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) (fp32_of_real ((0.0)%R)) )) (PreH2 : (k >= 2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (0 <= k)) (PreH8 : (k <= i)) (PreH9 : (((@Zlength PointF) (sorted)) = n)) (PreH10 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH11 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH12 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH13 : (pointf_xy_sorted sorted )) (PreH14 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH16 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH17 : (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k )),
+  (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_34 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (hull_all: (@list PointF)) (i: Z) (k: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= k)) (PreH7 : (k <= i)) (PreH8 : (((@Zlength PointF) (sorted)) = n)) (PreH9 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH10 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH11 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH12 : (pointf_xy_sorted sorted )) (PreH13 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH14 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH16 : (pointf_lower_scan_inv sorted ((@sublist PointF) (0) (k) (hull_all)) i k )) (PreH17 : ((n <= i) -> (2 <= k))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "lower_n" ) )) # Int  |-> k)
@@ -2672,7 +3018,7 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (hull_all: (@list Poin
   &&  “ ((INT_MIN) <= (n - 2 )) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_30 :=
+Definition andrew_build_from_sorted_safety_wit_35 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (hull_all: (@list PointF)) (i: Z) (k: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= k)) (PreH7 : (k <= i)) (PreH8 : (((@Zlength PointF) (sorted)) = n)) (PreH9 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH10 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH11 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH12 : (pointf_xy_sorted sorted )) (PreH13 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH14 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH15 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH16 : (pointf_lower_scan_inv sorted ((@sublist PointF) (0) (k) (hull_all)) i k )) (PreH17 : ((n <= i) -> (2 <= k))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "lower_n" ) )) # Int  |-> k)
@@ -2687,7 +3033,7 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (hull_all: (@list Poin
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_31 :=
+Definition andrew_build_from_sorted_safety_wit_36 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 50000)) (PreH3 : (0 <= (i + 1 ))) (PreH4 : ((i + 1 ) <= (n - 1 ))) (PreH5 : (2 <= lower_n)) (PreH6 : (lower_n <= k)) (PreH7 : (k <= (2 * n ))) (PreH8 : (lower_n = ((@Zlength PointF) (lower)))) (PreH9 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH10 : (((@Zlength PointF) (sorted)) = n)) (PreH11 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH13 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH14 : (pointf_xy_sorted sorted )) (PreH15 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH16 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH18 : (pointf_upper_scan_inv sorted lower ((@sublist PointF) (0) (k) (hull_all)) (i + 1 ) k lower_n )) (PreH19 : (lower_n <= n)) (PreH20 : (k <= (lower_n + (n - (i + 1 ) ) ))) (PreH21 : ((1 <= (i + 1 )) -> (k < (2 * n )))) (PreH22 : (((i + 1 ) <= 0) -> (lower_n < k))),
   ((( &( "pts" ) )) # Ptr  |-> pts)
   **  ((( &( "hull" ) )) # Ptr  |-> hull)
@@ -2702,205 +3048,6 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_32 :=
-(
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) ) ”
-  &&  “ (fp32_isFinite (fp32_of_real ((0.0)%R)) ) ”
-) \/
-(
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) ) ”
-  &&  “ (fp32_isFinite (fp32_of_real ((0.0)%R)) ) ”
-).
-
-Definition andrew_build_from_sorted_safety_wit_32_split_goal_1 :=
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) ) ”
-.
-
-Definition andrew_build_from_sorted_safety_wit_32_split_goal_2 :=
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_of_real ((0.0)%R)) ) ”
-.
-
-Definition andrew_build_from_sorted_safety_wit_33 :=
-(
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) ) ”
-) \/
-(
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) ) ”
-).
-
-Definition andrew_build_from_sorted_safety_wit_33_split_goal_1 :=
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) ) ”
-.
-
-Definition andrew_build_from_sorted_safety_wit_34 :=
-(
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))) ) ”
-) \/
-(
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))) ) ”
-).
-
-Definition andrew_build_from_sorted_safety_wit_34_split_goal_1 :=
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))) ) ”
-.
-
-Definition andrew_build_from_sorted_safety_wit_35 :=
-(
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
-) \/
-(
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
-).
-
-Definition andrew_build_from_sorted_safety_wit_35_split_goal_1 :=
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
-.
-
-Definition andrew_build_from_sorted_safety_wit_36 :=
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full pts n sorted )
-  **  (PointFArray.full hull (2 * n ) hull_all )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ ((k - 2 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (k - 2 )) ”
-.
-
 Definition andrew_build_from_sorted_safety_wit_37 :=
 (
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
@@ -2913,7 +3060,8 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
   **  ((( &( "k" ) )) # Int  |-> k)
 |--
-  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
+  “ (fp32_isFinite (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) ) ”
+  &&  “ (fp32_isFinite (fp32_of_real ((0.0)%R)) ) ”
 ) \/
 (
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
@@ -2926,7 +3074,8 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
   **  ((( &( "k" ) )) # Int  |-> k)
 |--
-  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
+  “ (fp32_isFinite (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) ) ”
+  &&  “ (fp32_isFinite (fp32_of_real ((0.0)%R)) ) ”
 ).
 
 Definition andrew_build_from_sorted_safety_wit_37_split_goal_1 :=
@@ -2940,11 +3089,26 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
   **  ((( &( "k" ) )) # Int  |-> k)
 |--
-  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
+  “ (fp32_isFinite (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) ) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_37_split_goal_2 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (fp32_isFinite (fp32_of_real ((0.0)%R)) ) ”
 .
 
 Definition andrew_build_from_sorted_safety_wit_38 :=
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+(
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full hull (2 * n ) hull_all )
   **  (PointFArray.full pts n sorted )
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
@@ -2954,12 +3118,39 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
   **  ((( &( "k" ) )) # Int  |-> k)
 |--
-  “ ((k - 2 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (k - 2 )) ”
+  “ (fp32_isFinite (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) ) ”
+) \/
+(
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (fp32_isFinite (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) ) ”
+).
+
+Definition andrew_build_from_sorted_safety_wit_38_split_goal_1 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (fp32_isFinite (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) ) ”
 .
 
 Definition andrew_build_from_sorted_safety_wit_39 :=
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+(
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full hull (2 * n ) hull_all )
   **  (PointFArray.full pts n sorted )
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
@@ -2969,8 +3160,34 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
   **  ((( &( "k" ) )) # Int  |-> k)
 |--
-  “ ((k - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (k - 1 )) ”
+  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))) ) ”
+) \/
+(
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))) ) ”
+).
+
+Definition andrew_build_from_sorted_safety_wit_39_split_goal_1 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))) ) ”
 .
 
 Definition andrew_build_from_sorted_safety_wit_40 :=
@@ -2985,7 +3202,7 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
   **  ((( &( "k" ) )) # Int  |-> k)
 |--
-  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))))) ) ”
+  “ (fp32_isFinite (fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
 ) \/
 (
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
@@ -2998,7 +3215,7 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
   **  ((( &( "k" ) )) # Int  |-> k)
 |--
-  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))))) ) ”
+  “ (fp32_isFinite (fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
 ).
 
 Definition andrew_build_from_sorted_safety_wit_40_split_goal_1 :=
@@ -3012,52 +3229,10 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
   **  ((( &( "k" ) )) # Int  |-> k)
 |--
-  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))))) ) ”
+  “ (fp32_isFinite (fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
 .
 
 Definition andrew_build_from_sorted_safety_wit_41 :=
-(
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
-) \/
-(
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
-).
-
-Definition andrew_build_from_sorted_safety_wit_41_split_goal_1 :=
-forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
-  (PointFArray.full hull (2 * n ) hull_all )
-  **  (PointFArray.full pts n sorted )
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-|--
-  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
-.
-
-Definition andrew_build_from_sorted_safety_wit_42 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full pts n sorted )
   **  (PointFArray.full hull (2 * n ) hull_all )
@@ -3072,7 +3247,178 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= (k - 2 )) ”
 .
 
+Definition andrew_build_from_sorted_safety_wit_42 :=
+(
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
+) \/
+(
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
+).
+
+Definition andrew_build_from_sorted_safety_wit_42_split_goal_1 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
+.
+
 Definition andrew_build_from_sorted_safety_wit_43 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ ((k - 2 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (k - 2 )) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_44 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ ((k - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (k - 1 )) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_45 :=
+(
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))))) ) ”
+) \/
+(
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))))) ) ”
+).
+
+Definition andrew_build_from_sorted_safety_wit_45_split_goal_1 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))))) ) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_46 :=
+(
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
+) \/
+(
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
+).
+
+Definition andrew_build_from_sorted_safety_wit_46_split_goal_1 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_47 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full pts n sorted )
+  **  (PointFArray.full hull (2 * n ) hull_all )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ ((k - 2 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (k - 2 )) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_48 :=
 (
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full hull (2 * n ) hull_all )
@@ -3100,7 +3446,7 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   “ (fp32_isFinite (fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
 ).
 
-Definition andrew_build_from_sorted_safety_wit_43_split_goal_1 :=
+Definition andrew_build_from_sorted_safety_wit_48_split_goal_1 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full hull (2 * n ) hull_all )
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
@@ -3114,7 +3460,7 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   “ (fp32_isFinite (fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))) ) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_44 :=
+Definition andrew_build_from_sorted_safety_wit_49 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full hull (2 * n ) hull_all )
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
@@ -3129,7 +3475,7 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= (k - 2 )) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_45 :=
+Definition andrew_build_from_sorted_safety_wit_50 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   ((( &( "pts" ) )) # Ptr  |-> pts)
   **  ((( &( "hull" ) )) # Ptr  |-> hull)
@@ -3144,7 +3490,7 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= (k - 1 )) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_46 :=
+Definition andrew_build_from_sorted_safety_wit_51 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   ((( &( "pts" ) )) # Ptr  |-> pts)
   **  ((( &( "hull" ) )) # Ptr  |-> hull)
@@ -3159,7 +3505,7 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_47 :=
+Definition andrew_build_from_sorted_safety_wit_52 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full hull (2 * n ) hull_all )
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
@@ -3174,7 +3520,7 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_48 :=
+Definition andrew_build_from_sorted_safety_wit_53 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full pts n sorted )
   **  (PointFArray.full hull (2 * n ) hull_all )
@@ -3189,7 +3535,7 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_49 :=
+Definition andrew_build_from_sorted_safety_wit_54 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full hull (2 * n ) hull_all )
   **  (PointFArray.full pts n sorted )
@@ -3204,7 +3550,7 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_50 :=
+Definition andrew_build_from_sorted_safety_wit_55 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full hull (2 * n ) hull_all )
   **  (PointFArray.full pts n sorted )
@@ -3219,7 +3565,7 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_51 :=
+Definition andrew_build_from_sorted_safety_wit_56 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (k > lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full pts n sorted )
   **  (PointFArray.full hull (2 * n ) hull_all )
@@ -3234,7 +3580,7 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_52 :=
+Definition andrew_build_from_sorted_safety_wit_57 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (fp32_le (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) (fp32_of_real ((0.0)%R)) )) (PreH2 : (k > lower_n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= i)) (PreH6 : (i <= (n - 2 ))) (PreH7 : (2 <= lower_n)) (PreH8 : (lower_n <= k)) (PreH9 : (k < (2 * n ))) (PreH10 : (lower_n = ((@Zlength PointF) (lower)))) (PreH11 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH12 : (((@Zlength PointF) (sorted)) = n)) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH14 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH15 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH16 : (pointf_xy_sorted sorted )) (PreH17 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH19 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH20 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH21 : (lower_n <= ((@Zlength PointF) (before)))) (PreH22 : (lower_n <= n)) (PreH23 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH24 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH25 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full hull (2 * n ) hull_all )
   **  (PointFArray.full pts n sorted )
@@ -3249,7 +3595,22 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= (k - 1 )) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_53 :=
+Definition andrew_build_from_sorted_safety_wit_58 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (fp32_le (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) (fp32_of_real ((0.0)%R)) )) (PreH2 : (k > lower_n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= i)) (PreH6 : (i <= (n - 2 ))) (PreH7 : (2 <= lower_n)) (PreH8 : (lower_n <= k)) (PreH9 : (k < (2 * n ))) (PreH10 : (lower_n = ((@Zlength PointF) (lower)))) (PreH11 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH12 : (((@Zlength PointF) (sorted)) = n)) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH14 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH15 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH16 : (pointf_xy_sorted sorted )) (PreH17 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH19 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH20 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH21 : (lower_n <= ((@Zlength PointF) (before)))) (PreH22 : (lower_n <= n)) (PreH23 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH24 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH25 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) hull_all )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_59 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k <= lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
   **  (PointFArray.full pts n sorted )
@@ -3264,7 +3625,22 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_54 :=
+Definition andrew_build_from_sorted_safety_wit_60 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k <= lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_61 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (fp32_gt (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) (fp32_of_real ((0.0)%R)) )) (PreH2 : (k > lower_n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= i)) (PreH6 : (i <= (n - 2 ))) (PreH7 : (2 <= lower_n)) (PreH8 : (lower_n <= k)) (PreH9 : (k < (2 * n ))) (PreH10 : (lower_n = ((@Zlength PointF) (lower)))) (PreH11 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH12 : (((@Zlength PointF) (sorted)) = n)) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH14 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH15 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH16 : (pointf_xy_sorted sorted )) (PreH17 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH19 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH20 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH21 : (lower_n <= ((@Zlength PointF) (before)))) (PreH22 : (lower_n <= n)) (PreH23 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH24 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH25 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
   **  (PointFArray.full pts n sorted )
@@ -3279,7 +3655,22 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_55 :=
+Definition andrew_build_from_sorted_safety_wit_62 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (fp32_gt (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) (fp32_of_real ((0.0)%R)) )) (PreH2 : (k > lower_n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= i)) (PreH6 : (i <= (n - 2 ))) (PreH7 : (2 <= lower_n)) (PreH8 : (lower_n <= k)) (PreH9 : (k < (2 * n ))) (PreH10 : (lower_n = ((@Zlength PointF) (lower)))) (PreH11 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH12 : (((@Zlength PointF) (sorted)) = n)) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH14 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH15 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH16 : (pointf_xy_sorted sorted )) (PreH17 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH19 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH20 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH21 : (lower_n <= ((@Zlength PointF) (before)))) (PreH22 : (lower_n <= n)) (PreH23 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH24 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH25 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_63 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k <= lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
   **  (PointFArray.full pts n sorted )
@@ -3294,7 +3685,22 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_56 :=
+Definition andrew_build_from_sorted_safety_wit_64 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (k <= lower_n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH20 : (lower_n <= ((@Zlength PointF) (before)))) (PreH21 : (lower_n <= n)) (PreH22 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH23 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH24 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_65 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (fp32_gt (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) (fp32_of_real ((0.0)%R)) )) (PreH2 : (k > lower_n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= i)) (PreH6 : (i <= (n - 2 ))) (PreH7 : (2 <= lower_n)) (PreH8 : (lower_n <= k)) (PreH9 : (k < (2 * n ))) (PreH10 : (lower_n = ((@Zlength PointF) (lower)))) (PreH11 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH12 : (((@Zlength PointF) (sorted)) = n)) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH14 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH15 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH16 : (pointf_xy_sorted sorted )) (PreH17 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH19 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH20 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH21 : (lower_n <= ((@Zlength PointF) (before)))) (PreH22 : (lower_n <= n)) (PreH23 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH24 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH25 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
   (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
   **  (PointFArray.full pts n sorted )
@@ -3309,7 +3715,22 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition andrew_build_from_sorted_safety_wit_57 :=
+Definition andrew_build_from_sorted_safety_wit_66 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (before: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited PointF) (PreH1 : (fp32_gt (fp32_sub ((fp32_mul ((fp32_sub ((pointf_get_x ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_y ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))))) ((fp32_mul ((fp32_sub ((pointf_get_y ((Znth (k - 1 ) hull_all inhabitant)))) ((pointf_get_y ((Znth (k - 2 ) hull_all inhabitant)))))) ((fp32_sub ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))))))) (fp32_of_real ((0.0)%R)) )) (PreH2 : (k > lower_n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= i)) (PreH6 : (i <= (n - 2 ))) (PreH7 : (2 <= lower_n)) (PreH8 : (lower_n <= k)) (PreH9 : (k < (2 * n ))) (PreH10 : (lower_n = ((@Zlength PointF) (lower)))) (PreH11 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH12 : (((@Zlength PointF) (sorted)) = n)) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH14 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH15 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH16 : (pointf_xy_sorted sorted )) (PreH17 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH19 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH20 : (pointf_upper_pop_inv sorted lower before ((@sublist PointF) (0) (k) (hull_all)) i k lower_n )) (PreH21 : (lower_n <= ((@Zlength PointF) (before)))) (PreH22 : (lower_n <= n)) (PreH23 : (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) ))) (PreH24 : ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n )))) (PreH25 : (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before))))),
+  (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant)))) ((pointf_get_y ((Znth i sorted inhabitant)))))) (((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)))) )
+  **  (PointFArray.full pts n sorted )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_67 :=
 forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (i < 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= (i + 1 ))) (PreH5 : ((i + 1 ) <= (n - 1 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k <= (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_scan_inv sorted lower ((@sublist PointF) (0) (k) (hull_all)) (i + 1 ) k lower_n )) (PreH20 : (lower_n <= n)) (PreH21 : (k <= (lower_n + (n - (i + 1 ) ) ))) (PreH22 : ((1 <= (i + 1 )) -> (k < (2 * n )))) (PreH23 : (((i + 1 ) <= 0) -> (lower_n < k))),
   ((( &( "pts" ) )) # Ptr  |-> pts)
   **  ((( &( "hull" ) )) # Ptr  |-> hull)
@@ -3321,6 +3742,20 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
 |--
   “ ((k - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (k - 1 )) ”
+.
+
+Definition andrew_build_from_sorted_safety_wit_68 :=
+forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)) (hull_all: (@list PointF)) (i: Z) (lower_n: Z) (k: Z)  (PreH1 : (i < 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= (i + 1 ))) (PreH5 : ((i + 1 ) <= (n - 1 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k <= (2 * n ))) (PreH9 : (lower_n = ((@Zlength PointF) (lower)))) (PreH10 : (lower = ((@sublist PointF) (0) (lower_n) (((@sublist PointF) (0) (k) (hull_all)))))) (PreH11 : (((@Zlength PointF) (sorted)) = n)) (PreH12 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) )) (PreH13 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) )) (PreH14 : forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) )))) (PreH15 : (pointf_xy_sorted sorted )) (PreH16 : (((@Zlength PointF) (hull_all)) = (2 * n ))) (PreH17 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) )) (PreH18 : ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) )) (PreH19 : (pointf_upper_scan_inv sorted lower ((@sublist PointF) (0) (k) (hull_all)) (i + 1 ) k lower_n )) (PreH20 : (lower_n <= n)) (PreH21 : (k <= (lower_n + (n - (i + 1 ) ) ))) (PreH22 : ((1 <= (i + 1 )) -> (k < (2 * n )))) (PreH23 : (((i + 1 ) <= 0) -> (lower_n < k))),
+  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (PointFArray.full pts n sorted )
+  **  (PointFArray.full hull (2 * n ) hull_all )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition andrew_build_from_sorted_entail_wit_1 :=
@@ -5138,6 +5573,11 @@ Axiom proof_of_partition_xy_points_safety_wit_5 : partition_xy_points_safety_wit
 Axiom proof_of_partition_xy_points_safety_wit_6 : partition_xy_points_safety_wit_6.
 Axiom proof_of_partition_xy_points_safety_wit_7 : partition_xy_points_safety_wit_7.
 Axiom proof_of_partition_xy_points_safety_wit_8 : partition_xy_points_safety_wit_8.
+Axiom proof_of_partition_xy_points_safety_wit_9 : partition_xy_points_safety_wit_9.
+Axiom proof_of_partition_xy_points_safety_wit_10 : partition_xy_points_safety_wit_10.
+Axiom proof_of_partition_xy_points_safety_wit_11 : partition_xy_points_safety_wit_11.
+Axiom proof_of_partition_xy_points_safety_wit_12 : partition_xy_points_safety_wit_12.
+Axiom proof_of_partition_xy_points_safety_wit_13 : partition_xy_points_safety_wit_13.
 Axiom proof_of_partition_xy_points_entail_wit_1 : partition_xy_points_entail_wit_1.
 Axiom proof_of_partition_xy_points_entail_wit_2_1 : partition_xy_points_entail_wit_2_1.
 Axiom proof_of_partition_xy_points_entail_wit_2_2 : partition_xy_points_entail_wit_2_2.
@@ -5227,6 +5667,17 @@ Axiom proof_of_andrew_build_from_sorted_safety_wit_54 : andrew_build_from_sorted
 Axiom proof_of_andrew_build_from_sorted_safety_wit_55 : andrew_build_from_sorted_safety_wit_55.
 Axiom proof_of_andrew_build_from_sorted_safety_wit_56 : andrew_build_from_sorted_safety_wit_56.
 Axiom proof_of_andrew_build_from_sorted_safety_wit_57 : andrew_build_from_sorted_safety_wit_57.
+Axiom proof_of_andrew_build_from_sorted_safety_wit_58 : andrew_build_from_sorted_safety_wit_58.
+Axiom proof_of_andrew_build_from_sorted_safety_wit_59 : andrew_build_from_sorted_safety_wit_59.
+Axiom proof_of_andrew_build_from_sorted_safety_wit_60 : andrew_build_from_sorted_safety_wit_60.
+Axiom proof_of_andrew_build_from_sorted_safety_wit_61 : andrew_build_from_sorted_safety_wit_61.
+Axiom proof_of_andrew_build_from_sorted_safety_wit_62 : andrew_build_from_sorted_safety_wit_62.
+Axiom proof_of_andrew_build_from_sorted_safety_wit_63 : andrew_build_from_sorted_safety_wit_63.
+Axiom proof_of_andrew_build_from_sorted_safety_wit_64 : andrew_build_from_sorted_safety_wit_64.
+Axiom proof_of_andrew_build_from_sorted_safety_wit_65 : andrew_build_from_sorted_safety_wit_65.
+Axiom proof_of_andrew_build_from_sorted_safety_wit_66 : andrew_build_from_sorted_safety_wit_66.
+Axiom proof_of_andrew_build_from_sorted_safety_wit_67 : andrew_build_from_sorted_safety_wit_67.
+Axiom proof_of_andrew_build_from_sorted_safety_wit_68 : andrew_build_from_sorted_safety_wit_68.
 Axiom proof_of_andrew_build_from_sorted_entail_wit_1 : andrew_build_from_sorted_entail_wit_1.
 Axiom proof_of_andrew_build_from_sorted_entail_wit_2 : andrew_build_from_sorted_entail_wit_2.
 Axiom proof_of_andrew_build_from_sorted_entail_wit_3 : andrew_build_from_sorted_entail_wit_3.

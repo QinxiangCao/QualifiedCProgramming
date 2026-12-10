@@ -1,14 +1,10 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Arith.PeanoNat.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Logic.Classical.
-Require Import Coq.Logic.ClassicalDescription.
-Require Import Coq.Logic.IndefiniteDescription.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import List PeanoNat.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import Classical_Prop Classical ClassicalDescription IndefiniteDescription
+  Psatz.
 Require Import SetsClass.SetsClass.
 (* From MonadLib.MonadErr Require Import StateRelBasic StateRelHoare FixpointLib. *)
-From MonadLib.MonadErr Require Import MonadErrBasic MonadErrHoare MonadErrLoop MonadErrHoarePartial MonadErrLoop.
+From MonadLib.MonadErr Require Import MonadErrBasic MonadErrHoare MonadErrHoarePartial MonadErrLoop.
 From GraphLib Require Import graph_basic reachable_basic.
 From SimpleC.EE.LLM_bench.Algorithms.kosaraju Require Import SCC.
 Require Import FP.BourbakiWitt.

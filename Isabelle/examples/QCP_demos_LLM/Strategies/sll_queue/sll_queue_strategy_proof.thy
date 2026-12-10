@@ -1,0 +1,56 @@
+theory sll_queue_strategy_proof
+  imports sll_queue_strategy_goal
+begin
+
+context
+begin
+interpretation rules?: QCP32BE_Rules by unfold_locales
+interpretation vc: sll_queue_strategy_goal.sll_queue_strategy_goal_Operations by unfold_locales
+unbundle qcp_sac
+
+unbundle qcp_integer_notation
+unbundle qcp_c_notation
+unbundle qcp_typed_store
+
+lemma proof_of_sll_queue_strategy0 [sll_queue_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.sll_queue_strategy0"
+  unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+    DerivedNamesSig.truep_def DerivedNamesSig.sepcon_def
+    DerivedNamesSig.emp_def DerivedNamesSig.allp_def
+    DerivedNamesSig.wand_def DerivedNamesSig.coq_prop_def
+  apply (simp only: mem_Collect_eq UNIV_I HOL.simp_thms)
+  apply (intro allI impI)
+  subgoal premises h for sp sl0 m
+  proof -
+    obtain a b where ab: "FunAssertion.SL.join a b m"
+      and ua: "FunAssertion.SL.is_unit a"
+      and qb: "b \<in> sll_queue_lib.QCP32BE_Operations.store_queue sp sl0"
+      using h by blast
+    have bm: "b = m"
+      using FunAssertion.SL.unit_spec[OF ua FunAssertion.SL.join_comm[OF ab]] .
+    show ?thesis
+      using ab ua qb bm FunAssertion.SL.unit_spec
+      by metis
+  qed
+  done
+
+lemma proof_of_sll_queue_strategy1 [sll_queue_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.sll_queue_strategy1"
+  unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+    DerivedNamesSig.truep_def DerivedNamesSig.sepcon_def
+    DerivedNamesSig.emp_def DerivedNamesSig.allp_def
+    DerivedNamesSig.wand_def DerivedNamesSig.coq_prop_def
+  apply (simp only: mem_Collect_eq UNIV_I HOL.simp_thms)
+  apply (intro allI impI)
+  subgoal premises h for m
+  proof -
+    obtain u where uu: "FunAssertion.SL.is_unit u"
+      and mu: "FunAssertion.SL.join m u m"
+      using FunAssertion.SL.unit_join[THEN spec, of m] by blast
+    show ?thesis
+      using h uu mu FunAssertion.SL.unit_spec
+        FunAssertion.SL.join_comm by metis
+  qed
+  done
+
+end
+
+end

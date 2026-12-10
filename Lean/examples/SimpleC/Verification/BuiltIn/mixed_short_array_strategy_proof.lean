@@ -255,6 +255,6 @@ theorem mixed_short_array_strategy104_correctness : SimpleC.Verification.BuiltIn
   unfold SimpleC.Verification.BuiltIn.mixed_short_array_strategy_goal.mixed_short_array_strategy104
   pre_process_default
   sep_apply (shortArray.mixed_full_to_undef_full p n l)
-  entailer!
+  cancel
 
 end SimpleC.Verification.BuiltIn.mixed_short_array_strategy_proof

@@ -7,6 +7,94 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpz_set_si.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"; i32], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (x0: Z),
+HoareFun ([ * struct "__mpz_struct"; i32], void)%ctype
+  (fun '((_ as r), (_ as x)) =>
+  (“ (x = x0) ”
+  &&  (store_Z r old )))
+  (fun '((_ as r), (_ as x)) (_ : unit) =>
+  ((store_Z r x0 )))
+  F.
+End mpz_set_si.
+Module mrz_realloc_if.
+Definition raw : naive_C_Rules.Spec ([ * struct "__mpz_struct"; i32],  * u32)%ctype :=
+  fun F =>
+ALL (ptr: Z),
+ALL (sz: Z),
+ALL (cap: Z),
+HoareFun ([ * struct "__mpz_struct"; i32],  * u32)%ctype
+  (fun '((_ as z), (_ as n)) =>
+  (“ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ (n >= 0) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ ((Zabs (sz)) <= (Z.max (n) (cap))) ”
+  &&  (UIntArray.undef_full ptr cap )
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
+  (fun '((_ as z), (_ as n)) retval =>
+  (EX (z__mp_alloc: Z) ,
+  “ (z__mp_alloc = (Z.max (n) (cap))) ”
+  &&  (UIntArray.undef_full retval (Z.max (n) (cap)) )
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> z__mp_alloc)
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)))
+  F.
+End mrz_realloc_if.
+Module mpz_neg.
+Definition eq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), (_ as op)) =>
+  (“ (rop = op) ”
+  &&  (store_Z op z )))
+  (fun '((_ as rop), (_ as op)) (_ : unit) =>
+  (“ (rop = op) ”
+  &&  (store_Z op (-z) )))
+  F.
+End mpz_neg.
+Module mpz_set_ui.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"; u32], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (x0: Z),
+HoareFun ([ * struct "__mpz_struct"; u32], void)%ctype
+  (fun '((_ as r), (_ as x)) =>
+  (“ (x = x0) ”
+  &&  “ (0 <= x0) ”
+  &&  (store_Z r old )))
+  (fun '((_ as r), (_ as x)) (_ : unit) =>
+  ((store_Z r x0 )))
+  F.
+End mpz_set_ui.
+End Specs.
+
+Module FnPtrSpec.
+Module mpz_set_si.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_set_si" ) ) Specs.mpz_set_si.default.
+End mpz_set_si.
+Module mrz_realloc_if.
+Definition raw : Assertion :=
+  func_ptr_spec ( &( "mrz_realloc_if" ) ) Specs.mrz_realloc_if.raw.
+End mrz_realloc_if.
+Module mpz_neg.
+Definition eq : Assertion :=
+  func_ptr_spec ( &( "mpz_neg" ) ) Specs.mpz_neg.eq.
+End mpz_neg.
+Module mpz_set_ui.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_set_ui" ) ) Specs.mpz_set_ui.default.
+End mpz_set_ui.
+End FnPtrSpec.
+
 (*----- Function mpz_set_si -----*)
 
 Definition mpz_set_si_safety_wit_1 :=

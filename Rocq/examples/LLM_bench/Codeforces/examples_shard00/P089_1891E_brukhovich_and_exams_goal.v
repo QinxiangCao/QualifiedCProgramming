@@ -3,6 +3,134 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32; i32;  * i64], i32)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+HoareFun ([i32; i32;  * i64], i32)%ctype
+  (fun '((_ as n), ((_ as k), (_ as a))) =>
+  (“ (1 <= k) ”
+  &&  “ (k <= ((@Zlength Z) (values))) ”
+  &&  “ (((@Zlength Z) (values)) <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((0 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000))) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  (Int64Array.full a n values )))
+  (fun '((_ as n), ((_ as k), (_ as a))) retval =>
+  (“ (Spec k values retval ) ”
+  &&  (Int64Array.full a n values )))
+  F.
+End solver.
+Module free.
+Definition free_int_prefix : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+ALL (used: Z),
+ALL (contents: (@list Z)),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (“ (0 <= used) ”
+  &&  “ (used <= cap) ”
+  &&  (IntArray.seg ptr 0 used contents )
+  **  (IntArray.undef_seg ptr used cap )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+End free.
+Module qsort.
+Definition qsort_int_prefix : naive_C_Rules.Spec ([ * i32; u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype :=
+  fun F =>
+ALL (contents: (@list Z)),
+HoareFun ([ * i32; u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype
+  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) =>
+  (“ (nmemb = ((@Zlength Z) (contents))) ”
+  &&  “ (size = sizeof(INT)) ”
+  &&  (IntArray.seg base 0 nmemb contents )))
+  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) (_ : unit) =>
+  (EX (sorted: (@list Z)) ,
+  “ (Permutation contents sorted ) ”
+  &&  “ (increasing sorted ) ”
+  &&  “ (((@Zlength Z) (sorted)) = nmemb) ”
+  &&  (IntArray.seg base 0 nmemb sorted )))
+  F.
+End qsort.
+Module malloc.
+Definition malloc_int : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 <= cap) ”
+  &&  “ (size = (cap * sizeof(INT) )) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.undef_full retval cap )))
+  F.
+End malloc.
+Module cmpi.
+Definition default : naive_C_Rules.Spec ([ * void;  * void], i32)%ctype :=
+  fun F =>
+ALL (x: Z),
+ALL (y: Z),
+HoareFun ([ * void;  * void], i32)%ctype
+  (fun '((_ as A), (_ as B)) =>
+  (“ (0 <= x) ”
+  &&  “ (x <= 100000) ”
+  &&  “ (0 <= y) ”
+  &&  “ (y <= 100000) ”
+  &&  ((A) # Int  |-> x)
+  **  ((B) # Int  |-> y)))
+  (fun '((_ as A), (_ as B)) retval =>
+  (“ (retval = (x - y )) ”
+  &&  ((A) # Int  |-> x)
+  **  ((B) # Int  |-> y)))
+  F.
+End cmpi.
+Module gcdll.
+Definition gcdll_spec : naive_C_Rules.Spec ([i64; i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64; i64], i64)%ctype
+  (fun '((_ as a), (_ as b)) =>
+  (“ (0 <= a) ”
+  &&  “ (a <= 1000000000) ”
+  &&  “ (0 <= b) ”
+  &&  “ (b <= 1000000000) ”
+  &&  emp))
+  (fun '((_ as a), (_ as b)) retval =>
+  (“ (GcdResult a b retval ) ”
+  &&  emp))
+  F.
+End gcdll.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module free.
+Definition free_int_prefix : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_int_prefix.
+End free.
+Module qsort.
+Definition qsort_int_prefix : Assertion :=
+  func_ptr_spec ( &( "qsort" ) ) Specs.qsort.qsort_int_prefix.
+End qsort.
+Module malloc.
+Definition malloc_int : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_int.
+End malloc.
+Module cmpi.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "cmpi" ) ) Specs.cmpi.default.
+End cmpi.
+Module gcdll.
+Definition gcdll_spec : Assertion :=
+  func_ptr_spec ( &( "gcdll" ) ) Specs.gcdll.gcdll_spec.
+End gcdll.
+End FnPtrSpec.
+
 (*----- Function gcdll -----*)
 
 Definition gcdll_safety_wit_1 :=
@@ -176,6 +304,19 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : ((Z
 .
 
 Definition solver_safety_wit_6 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= allone)) (PreH11 : (allone <= 1)) (PreH12 : (AllOnePrefix values i allone )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "allone" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_7 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= allone)) (PreH11 : (allone <= 1)) (PreH12 : (AllOnePrefix values i allone )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -188,7 +329,20 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : ((Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_8 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= allone)) (PreH11 : (allone <= 1)) (PreH12 : (AllOnePrefix values i allone )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_9 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : (k = n)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= allone)) (PreH11 : (allone <= 1)) (PreH12 : (AllOnePrefix values i allone )) (PreH13 : (allone <> 0)),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -200,7 +354,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : (k 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_10 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : (k <> n)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= allone)) (PreH11 : (allone <= 1)) (PreH12 : (AllOnePrefix values i allone )) (PreH13 : (allone <> 0)),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -212,7 +366,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : (k 
   &&  “ ((INT_MIN) <= (n - k )) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_11 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= allone)) (PreH10 : (allone <= 1)) (PreH11 : (AllOnePrefix values i allone )) (PreH12 : (allone = 0)),
   ((( &( "two" ) )) # Int  |->_)
   **  ((( &( "sad" ) )) # Int  |-> 0)
@@ -226,7 +380,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : (i 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_12 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= allone)) (PreH10 : (allone <= 1)) (PreH11 : (AllOnePrefix values i allone )) (PreH12 : (allone = 0)),
   ((( &( "sad" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -239,7 +393,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : (i 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_13 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= allone)) (PreH10 : (allone <= 1)) (PreH11 : (AllOnePrefix values i allone )) (PreH12 : (allone = 0)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "two" ) )) # Int  |-> 0)
@@ -254,52 +408,52 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (i: Z) (allone: Z)  (PreH1 : (i 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_12 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH6 : (allone = 0)) (PreH7 : (two = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (0 <= i)) (PreH10 : (i <= (n - 1 ))) (PreH11 : (0 <= sad)) (PreH12 : (sad <= i)) (PreH13 : (CoprimeEdgePrefixCount values i sad )),
-  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  (Int64Array.full a n values )
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
-Definition solver_safety_wit_13 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH6 : (allone = 0)) (PreH7 : (two = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (0 <= i)) (PreH10 : (i <= (n - 1 ))) (PreH11 : (0 <= sad)) (PreH12 : (sad <= i)) (PreH13 : (CoprimeEdgePrefixCount values i sad )),
-  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  (Int64Array.full a n values )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
 Definition solver_safety_wit_14 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (two = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (0 <= i)) (PreH11 : (i <= (n - 1 ))) (PreH12 : (0 <= sad)) (PreH13 : (sad <= i)) (PreH14 : (CoprimeEdgePrefixCount values i sad )),
-  (Int64Array.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH6 : (allone = 0)) (PreH7 : (two = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (0 <= i)) (PreH10 : (i <= (n - 1 ))) (PreH11 : (0 <= sad)) (PreH12 : (sad <= i)) (PreH13 : (CoprimeEdgePrefixCount values i sad )),
+  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "allone" ) )) # Int  |-> allone)
   **  ((( &( "two" ) )) # Int  |-> two)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  (Int64Array.full a n values )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition solver_safety_wit_15 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH6 : (allone = 0)) (PreH7 : (two = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (0 <= i)) (PreH10 : (i <= (n - 1 ))) (PreH11 : (0 <= sad)) (PreH12 : (sad <= i)) (PreH13 : (CoprimeEdgePrefixCount values i sad )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  (Int64Array.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_16 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (two = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (0 <= i)) (PreH11 : (i <= (n - 1 ))) (PreH12 : (0 <= sad)) (PreH13 : (sad <= i)) (PreH14 : (CoprimeEdgePrefixCount values i sad )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_17 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (two = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (0 <= i)) (PreH11 : (i <= (n - 1 ))) (PreH12 : (0 <= sad)) (PreH13 : (sad <= i)) (PreH14 : (CoprimeEdgePrefixCount values i sad )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -314,7 +468,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_18 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z) (retval: Z)  (PreH1 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (two = 0)) (PreH10 : (AllOnePrefix values n allone )) (PreH11 : (0 <= i)) (PreH12 : (i <= (n - 1 ))) (PreH13 : (0 <= sad)) (PreH14 : (sad <= i)) (PreH15 : (CoprimeEdgePrefixCount values i sad )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -329,7 +483,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_19 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z) (retval: Z)  (PreH1 : (retval = 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH9 : (allone = 0)) (PreH10 : (two = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (0 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (0 <= sad)) (PreH15 : (sad <= i)) (PreH16 : (CoprimeEdgePrefixCount values i sad )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -344,7 +498,22 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad
   &&  “ ((INT_MIN) <= (sad + 1 )) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_20 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z) (retval: Z)  (PreH1 : (retval = 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH9 : (allone = 0)) (PreH10 : (two = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (0 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (0 <= sad)) (PreH15 : (sad <= i)) (PreH16 : (CoprimeEdgePrefixCount values i sad )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_21 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z) (retval: Z)  (PreH1 : (retval = 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH9 : (allone = 0)) (PreH10 : (two = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (0 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (0 <= sad)) (PreH15 : (sad <= i)) (PreH16 : (CoprimeEdgePrefixCount values i sad )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -359,7 +528,22 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_22 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z) (retval: Z)  (PreH1 : (retval = 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH9 : (allone = 0)) (PreH10 : (two = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (0 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (0 <= sad)) (PreH15 : (sad <= i)) (PreH16 : (CoprimeEdgePrefixCount values i sad )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sad" ) )) # Int  |-> (sad + 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_23 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH9 : (allone = 0)) (PreH10 : (two = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (0 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (0 <= sad)) (PreH15 : (sad <= i)) (PreH16 : (CoprimeEdgePrefixCount values i sad )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -374,7 +558,22 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_24 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH9 : (allone = 0)) (PreH10 : (two = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (0 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (0 <= sad)) (PreH15 : (sad <= i)) (PreH16 : (CoprimeEdgePrefixCount values i sad )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_25 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (two = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (0 <= i)) (PreH11 : (i <= (n - 1 ))) (PreH12 : (0 <= sad)) (PreH13 : (sad <= i)) (PreH14 : (CoprimeEdgePrefixCount values i sad )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -389,7 +588,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (two: Z) (i: Z) (sad
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_26 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (two: Z)  (PreH1 : (n < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= n)) (PreH13 : (n <= n)) (PreH14 : (0 <= two)) (PreH15 : ((2 * two ) <= n)) (PreH16 : (PairSavingsPrefix values n two )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -403,7 +602,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (two: Z)  (
   “ False ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_27 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= two)) (PreH15 : ((2 * two ) <= i)) (PreH16 : (i = 0)) (PreH17 : (PairSavingsPrefix values i two )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -417,7 +616,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   “ False ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_28 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= two)) (PreH15 : ((2 * two ) <= i)) (PreH16 : ((Znth (i - 1 ) values 0) = 1)) (PreH17 : (PairSavingsPrefix values i two )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -432,7 +631,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_29 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= two)) (PreH15 : ((2 * two ) <= i)) (PreH16 : ((Znth i values 0) = 1)) (PreH17 : (PairSavingsPrefix values i two )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -447,7 +646,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_30 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= two)) (PreH15 : ((2 * two ) <= i)) (PreH16 : (i = 0)) (PreH17 : (PairSavingsPrefix values i two )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -462,7 +661,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_31 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= two)) (PreH16 : ((2 * two ) <= i)) (PreH17 : ((Znth i values 0) = 1)) (PreH18 : (PairSavingsPrefix values i two )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -476,7 +675,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   “ False ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_32 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= two)) (PreH16 : ((2 * two ) <= i)) (PreH17 : ((Znth (i - 1 ) values 0) = 1)) (PreH18 : (PairSavingsPrefix values i two )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -491,7 +690,22 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_33 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= two)) (PreH16 : ((2 * two ) <= i)) (PreH17 : ((Znth (i - 1 ) values 0) = 1)) (PreH18 : (PairSavingsPrefix values i two )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_34 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= two)) (PreH16 : ((2 * two ) <= i)) (PreH17 : ((Znth i values 0) = 1)) (PreH18 : (PairSavingsPrefix values i two )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -506,7 +720,22 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_35 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= two)) (PreH16 : ((2 * two ) <= i)) (PreH17 : ((Znth i values 0) = 1)) (PreH18 : (PairSavingsPrefix values i two )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_36 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= two)) (PreH16 : ((2 * two ) <= i)) (PreH17 : (i = 0)) (PreH18 : (PairSavingsPrefix values i two )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -521,7 +750,22 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_37 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= two)) (PreH16 : ((2 * two ) <= i)) (PreH17 : (i = 0)) (PreH18 : (PairSavingsPrefix values i two )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_38 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= two)) (PreH16 : ((2 * two ) <= i)) (PreH17 : ((Znth (i - 1 ) values 0) = 1)) (PreH18 : (PairSavingsPrefix values i two )),
   ((( &( "run" ) )) # Int  |->_)
   **  (Int64Array.full a n values )
@@ -537,7 +781,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_31 :=
+Definition solver_safety_wit_39 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= two)) (PreH16 : ((2 * two ) <= i)) (PreH17 : (i = 0)) (PreH18 : (PairSavingsPrefix values i two )),
   ((( &( "run" ) )) # Int  |->_)
   **  (Int64Array.full a n values )
@@ -553,7 +797,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_32 :=
+Definition solver_safety_wit_40 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH6 : (allone = 0)) (PreH7 : (AllOnePrefix values n allone )) (PreH8 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH9 : (0 <= sad)) (PreH10 : (sad < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= two)) (PreH14 : (0 <= run)) (PreH15 : (run <= (i + 1 ))) (PreH16 : (PairRunSuffix values (i + 1 ) run )) (PreH17 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH18 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -569,7 +813,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_33 :=
+Definition solver_safety_wit_41 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH6 : (allone = 0)) (PreH7 : (AllOnePrefix values n allone )) (PreH8 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH9 : (0 <= sad)) (PreH10 : (sad < n)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= two)) (PreH14 : (0 <= run)) (PreH15 : (run <= (i + 1 ))) (PreH16 : (PairRunSuffix values (i + 1 ) run )) (PreH17 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH18 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -585,7 +829,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_34 :=
+Definition solver_safety_wit_42 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -601,7 +845,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_35 :=
+Definition solver_safety_wit_43 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -617,7 +861,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_36 :=
+Definition solver_safety_wit_44 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -633,7 +877,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_37 :=
+Definition solver_safety_wit_45 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) <> 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -649,7 +893,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_38 :=
+Definition solver_safety_wit_46 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) <> 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -665,7 +909,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_39 :=
+Definition solver_safety_wit_47 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH2 : ((Znth (i + 1 ) values 0) <> 1)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH9 : (allone = 0)) (PreH10 : (AllOnePrefix values n allone )) (PreH11 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH12 : (0 <= sad)) (PreH13 : (sad < n)) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (0 <= two)) (PreH17 : (0 <= run)) (PreH18 : (run <= (i + 1 ))) (PreH19 : (PairRunSuffix values (i + 1 ) run )) (PreH20 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH21 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -681,7 +925,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_40 :=
+Definition solver_safety_wit_48 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval = 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -697,117 +941,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= (run + 1 )) ”
 .
 
-Definition solver_safety_wit_41 :=
-(
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
-  (Int64Array.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "run" ) )) # Int  |-> run)
-|--
-  “ ((two + (run ÷ 2 ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (two + (run ÷ 2 ) )) ”
-) \/
-(
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
-  (Int64Array.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "run" ) )) # Int  |-> run)
-|--
-  “ ((two + (run ÷ 2 ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (two + (run ÷ 2 ) )) ”
-).
-
-Definition solver_safety_wit_41_split_goal_1 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
-  (Int64Array.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "run" ) )) # Int  |-> run)
-|--
-  “ ((two + (run ÷ 2 ) ) <= INT_MAX) ”
-.
-
-Definition solver_safety_wit_41_split_goal_2 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
-  (Int64Array.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "run" ) )) # Int  |-> run)
-|--
-  “ ((INT_MIN) <= (two + (run ÷ 2 ) )) ”
-.
-
-Definition solver_safety_wit_42 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
-  (Int64Array.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "run" ) )) # Int  |-> run)
-|--
-  “ ((run <> (INT_MIN)) \/ (2 <> (-1))) ”
-  &&  “ (2 <> 0) ”
-.
-
-Definition solver_safety_wit_43 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
-  (Int64Array.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "run" ) )) # Int  |-> run)
-|--
-  “ (2 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 2) ”
-.
-
-Definition solver_safety_wit_44 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
-  (Int64Array.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "two" ) )) # Int  |-> (two + (run ÷ 2 ) ))
-  **  ((( &( "run" ) )) # Int  |-> run)
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition solver_safety_wit_45 :=
+Definition solver_safety_wit_49 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval = 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -817,13 +951,14 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   **  ((( &( "sad" ) )) # Int  |-> sad)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "run" ) )) # Int  |-> (run + 1 ))
+  **  ((( &( "run" ) )) # Int  |-> run)
 |--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_46 :=
+Definition solver_safety_wit_50 :=
+(
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -832,117 +967,6 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   **  ((( &( "allone" ) )) # Int  |-> allone)
   **  ((( &( "sad" ) )) # Int  |-> sad)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "two" ) )) # Int  |-> (two + (run ÷ 2 ) ))
-  **  ((( &( "run" ) )) # Int  |-> 0)
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
-Definition solver_safety_wit_47 :=
-(
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
-  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "run" ) )) # Int  |-> run)
-  **  (Int64Array.full a n values )
-|--
-  “ ((two + (run ÷ 2 ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (two + (run ÷ 2 ) )) ”
-) \/
-(
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
-  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "run" ) )) # Int  |-> run)
-  **  (Int64Array.full a n values )
-|--
-  “ ((two + (run ÷ 2 ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (two + (run ÷ 2 ) )) ”
-).
-
-Definition solver_safety_wit_47_split_goal_1 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
-  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "run" ) )) # Int  |-> run)
-  **  (Int64Array.full a n values )
-|--
-  “ ((two + (run ÷ 2 ) ) <= INT_MAX) ”
-.
-
-Definition solver_safety_wit_47_split_goal_2 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
-  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "run" ) )) # Int  |-> run)
-  **  (Int64Array.full a n values )
-|--
-  “ ((INT_MIN) <= (two + (run ÷ 2 ) )) ”
-.
-
-Definition solver_safety_wit_48 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
-  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "run" ) )) # Int  |-> run)
-  **  (Int64Array.full a n values )
-|--
-  “ ((run <> (INT_MIN)) \/ (2 <> (-1))) ”
-  &&  “ (2 <> 0) ”
-.
-
-Definition solver_safety_wit_49 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
-  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "two" ) )) # Int  |-> two)
-  **  ((( &( "run" ) )) # Int  |-> run)
-  **  (Int64Array.full a n values )
-|--
-  “ (2 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 2) ”
-.
-
-Definition solver_safety_wit_50 :=
-(
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) = 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
-  (Int64Array.full a n values )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "allone" ) )) # Int  |-> allone)
-  **  ((( &( "sad" ) )) # Int  |-> sad)
-  **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "two" ) )) # Int  |-> two)
   **  ((( &( "run" ) )) # Int  |-> run)
 |--
@@ -950,7 +974,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= (two + (run ÷ 2 ) )) ”
 ) \/
 (
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) = 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -966,7 +990,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
 ).
 
 Definition solver_safety_wit_50_split_goal_1 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) = 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -981,7 +1005,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
 .
 
 Definition solver_safety_wit_50_split_goal_2 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) = 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -996,7 +1020,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
 .
 
 Definition solver_safety_wit_51 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) = 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1012,7 +1036,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
 .
 
 Definition solver_safety_wit_52 :=
-forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) = 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1028,6 +1052,274 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
 .
 
 Definition solver_safety_wit_53 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> (two + (run ÷ 2 ) ))
+  **  ((( &( "run" ) )) # Int  |-> run)
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition solver_safety_wit_54 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval = 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "run" ) )) # Int  |-> (run + 1 ))
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_55 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval = 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "run" ) )) # Int  |-> (run + 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_56 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> (two + (run ÷ 2 ) ))
+  **  ((( &( "run" ) )) # Int  |-> 0)
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_57 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (GcdResult (Znth i values 0) (Znth (i + 1 ) values 0) retval )) (PreH3 : ((Znth (i + 1 ) values 0) <> 1)) (PreH4 : ((i + 1 ) < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH13 : (0 <= sad)) (PreH14 : (sad < n)) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= two)) (PreH18 : (0 <= run)) (PreH19 : (run <= (i + 1 ))) (PreH20 : (PairRunSuffix values (i + 1 ) run )) (PreH21 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH22 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> (two + (run ÷ 2 ) ))
+  **  ((( &( "run" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_58 :=
+(
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "run" ) )) # Int  |-> run)
+  **  (Int64Array.full a n values )
+|--
+  “ ((two + (run ÷ 2 ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (two + (run ÷ 2 ) )) ”
+) \/
+(
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "run" ) )) # Int  |-> run)
+  **  (Int64Array.full a n values )
+|--
+  “ ((two + (run ÷ 2 ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (two + (run ÷ 2 ) )) ”
+).
+
+Definition solver_safety_wit_58_split_goal_1 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "run" ) )) # Int  |-> run)
+  **  (Int64Array.full a n values )
+|--
+  “ ((two + (run ÷ 2 ) ) <= INT_MAX) ”
+.
+
+Definition solver_safety_wit_58_split_goal_2 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "run" ) )) # Int  |-> run)
+  **  (Int64Array.full a n values )
+|--
+  “ ((INT_MIN) <= (two + (run ÷ 2 ) )) ”
+.
+
+Definition solver_safety_wit_59 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "run" ) )) # Int  |-> run)
+  **  (Int64Array.full a n values )
+|--
+  “ ((run <> (INT_MIN)) \/ (2 <> (-1))) ”
+  &&  “ (2 <> 0) ”
+.
+
+Definition solver_safety_wit_60 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "run" ) )) # Int  |-> run)
+  **  (Int64Array.full a n values )
+|--
+  “ (2 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition solver_safety_wit_61 :=
+(
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) = 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "run" ) )) # Int  |-> run)
+|--
+  “ ((two + (run ÷ 2 ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (two + (run ÷ 2 ) )) ”
+) \/
+(
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) = 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "run" ) )) # Int  |-> run)
+|--
+  “ ((two + (run ÷ 2 ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (two + (run ÷ 2 ) )) ”
+).
+
+Definition solver_safety_wit_61_split_goal_1 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) = 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "run" ) )) # Int  |-> run)
+|--
+  “ ((two + (run ÷ 2 ) ) <= INT_MAX) ”
+.
+
+Definition solver_safety_wit_61_split_goal_2 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) = 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "run" ) )) # Int  |-> run)
+|--
+  “ ((INT_MIN) <= (two + (run ÷ 2 ) )) ”
+.
+
+Definition solver_safety_wit_62 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) = 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "run" ) )) # Int  |-> run)
+|--
+  “ ((run <> (INT_MIN)) \/ (2 <> (-1))) ”
+  &&  “ (2 <> 0) ”
+.
+
+Definition solver_safety_wit_63 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) = 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "run" ) )) # Int  |-> run)
+|--
+  “ (2 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition solver_safety_wit_64 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1043,7 +1335,23 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_54 :=
+Definition solver_safety_wit_65 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((i + 1 ) >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (0 <= sad)) (PreH11 : (sad < n)) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (0 <= two)) (PreH15 : (0 <= run)) (PreH16 : (run <= (i + 1 ))) (PreH17 : (PairRunSuffix values (i + 1 ) run )) (PreH18 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH19 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> (two + (run ÷ 2 ) ))
+  **  ((( &( "run" ) )) # Int  |-> run)
+  **  (Int64Array.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_66 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) = 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1059,7 +1367,23 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_55 :=
+Definition solver_safety_wit_67 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (i: Z) (two: Z) (run: Z) (scan_savings: Z)  (PreH1 : ((Znth (i + 1 ) values 0) = 1)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH11 : (0 <= sad)) (PreH12 : (sad < n)) (PreH13 : (0 <= i)) (PreH14 : (i < n)) (PreH15 : (0 <= two)) (PreH16 : (0 <= run)) (PreH17 : (run <= (i + 1 ))) (PreH18 : (PairRunSuffix values (i + 1 ) run )) (PreH19 : (scan_savings = (two + (run ÷ 2 ) ))) (PreH20 : (PairSavingsScan values (i + 1 ) two run scan_savings )),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "two" ) )) # Int  |-> (two + (run ÷ 2 ) ))
+  **  ((( &( "run" ) )) # Int  |-> run)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_68 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (two: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (PairSavingsPrefix values n two )) (PreH11 : (CanonicalExamBlockCollectionCertificate values sad two (@nil Z) )) (PreH12 : (0 <= sad)) (PreH13 : (sad < n)) (PreH14 : (0 <= two)) (PreH15 : ((2 * two ) <= n)),
   ((( &( "oc" ) )) # Int  |->_)
   **  (IntArray.undef_full retval n )
@@ -1076,7 +1400,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (two: Z) (r
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_56 :=
+Definition solver_safety_wit_69 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (two: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH10 : (PairSavingsPrefix values n two )) (PreH11 : (CanonicalExamBlockCollectionCertificate values sad two (@nil Z) )) (PreH12 : (0 <= sad)) (PreH13 : (sad < n)) (PreH14 : (0 <= two)) (PreH15 : ((2 * two ) <= n)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "oc" ) )) # Int  |-> 0)
@@ -1094,7 +1418,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (allone: Z) (sad: Z) (two: Z) (r
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_57 :=
+Definition solver_safety_wit_70 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (n < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= n)) (PreH11 : (n <= n)) (PreH12 : (0 <= oc)) (PreH13 : (oc <= n)) (PreH14 : (((@Zlength Z) (blocks)) = oc)) (PreH15 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH16 : (PairSavingsPrefix values n two )) (PreH17 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH18 : (JointPairBlockPrefix values n sad two blocks )) (PreH19 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH20 : (0 <= sad)) (PreH21 : (sad < n)) (PreH22 : (0 <= two)) (PreH23 : ((2 * two ) <= n)),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1112,7 +1436,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   “ False ”
 .
 
-Definition solver_safety_wit_58 :=
+Definition solver_safety_wit_71 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (0 <= oc)) (PreH13 : (oc <= i)) (PreH14 : (((@Zlength Z) (blocks)) = oc)) (PreH15 : (i = 0)) (PreH16 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH17 : (PairSavingsPrefix values n two )) (PreH18 : (CanonicalInteriorOneRunPrefix values i blocks )) (PreH19 : (JointPairBlockPrefix values i sad two blocks )) (PreH20 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH21 : (0 <= sad)) (PreH22 : (sad < n)) (PreH23 : (0 <= two)) (PreH24 : ((2 * two ) <= n)),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1130,7 +1454,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   “ False ”
 .
 
-Definition solver_safety_wit_59 :=
+Definition solver_safety_wit_72 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (0 <= oc)) (PreH13 : (oc <= i)) (PreH14 : (((@Zlength Z) (blocks)) = oc)) (PreH15 : ((Znth (i - 1 ) values 0) <> 1)) (PreH16 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH17 : (PairSavingsPrefix values n two )) (PreH18 : (CanonicalInteriorOneRunPrefix values i blocks )) (PreH19 : (JointPairBlockPrefix values i sad two blocks )) (PreH20 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH21 : (0 <= sad)) (PreH22 : (sad < n)) (PreH23 : (0 <= two)) (PreH24 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1149,7 +1473,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_60 :=
+Definition solver_safety_wit_73 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (0 <= oc)) (PreH13 : (oc <= i)) (PreH14 : (((@Zlength Z) (blocks)) = oc)) (PreH15 : ((Znth i values 0) <> 1)) (PreH16 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH17 : (PairSavingsPrefix values n two )) (PreH18 : (CanonicalInteriorOneRunPrefix values i blocks )) (PreH19 : (JointPairBlockPrefix values i sad two blocks )) (PreH20 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH21 : (0 <= sad)) (PreH22 : (sad < n)) (PreH23 : (0 <= two)) (PreH24 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1168,7 +1492,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_61 :=
+Definition solver_safety_wit_74 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (0 <= oc)) (PreH13 : (oc <= i)) (PreH14 : (((@Zlength Z) (blocks)) = oc)) (PreH15 : (i = 0)) (PreH16 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH17 : (PairSavingsPrefix values n two )) (PreH18 : (CanonicalInteriorOneRunPrefix values i blocks )) (PreH19 : (JointPairBlockPrefix values i sad two blocks )) (PreH20 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH21 : (0 <= sad)) (PreH22 : (sad < n)) (PreH23 : (0 <= two)) (PreH24 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1187,7 +1511,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_62 :=
+Definition solver_safety_wit_75 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (ones <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= i)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : ((Znth i values 0) <> 1)) (PreH17 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH18 : (PairSavingsPrefix values n two )) (PreH19 : (CanonicalInteriorOneRunPrefix values i blocks )) (PreH20 : (JointPairBlockPrefix values i sad two blocks )) (PreH21 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH22 : (0 <= sad)) (PreH23 : (sad < n)) (PreH24 : (0 <= two)) (PreH25 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1205,7 +1529,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   “ False ”
 .
 
-Definition solver_safety_wit_63 :=
+Definition solver_safety_wit_76 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (ones <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= i)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : ((Znth (i - 1 ) values 0) <> 1)) (PreH17 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH18 : (PairSavingsPrefix values n two )) (PreH19 : (CanonicalInteriorOneRunPrefix values i blocks )) (PreH20 : (JointPairBlockPrefix values i sad two blocks )) (PreH21 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH22 : (0 <= sad)) (PreH23 : (sad < n)) (PreH24 : (0 <= two)) (PreH25 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1224,7 +1548,26 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_64 :=
+Definition solver_safety_wit_77 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (ones <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= i)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : ((Znth (i - 1 ) values 0) <> 1)) (PreH17 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH18 : (PairSavingsPrefix values n two )) (PreH19 : (CanonicalInteriorOneRunPrefix values i blocks )) (PreH20 : (JointPairBlockPrefix values i sad two blocks )) (PreH21 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH22 : (0 <= sad)) (PreH23 : (sad < n)) (PreH24 : (0 <= two)) (PreH25 : ((2 * two ) <= n)),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "ones" ) )) # Ptr  |-> ones)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "oc" ) )) # Int  |-> oc)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  (IntArray.seg ones 0 oc blocks )
+  **  (IntArray.undef_seg ones oc n )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_78 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (ones <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= i)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : ((Znth i values 0) <> 1)) (PreH17 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH18 : (PairSavingsPrefix values n two )) (PreH19 : (CanonicalInteriorOneRunPrefix values i blocks )) (PreH20 : (JointPairBlockPrefix values i sad two blocks )) (PreH21 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH22 : (0 <= sad)) (PreH23 : (sad < n)) (PreH24 : (0 <= two)) (PreH25 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1243,7 +1586,26 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_65 :=
+Definition solver_safety_wit_79 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (ones <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= i)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : ((Znth i values 0) <> 1)) (PreH17 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH18 : (PairSavingsPrefix values n two )) (PreH19 : (CanonicalInteriorOneRunPrefix values i blocks )) (PreH20 : (JointPairBlockPrefix values i sad two blocks )) (PreH21 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH22 : (0 <= sad)) (PreH23 : (sad < n)) (PreH24 : (0 <= two)) (PreH25 : ((2 * two ) <= n)),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "ones" ) )) # Ptr  |-> ones)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "oc" ) )) # Int  |-> oc)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  (IntArray.seg ones 0 oc blocks )
+  **  (IntArray.undef_seg ones oc n )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_80 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (ones <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= i)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : (i = 0)) (PreH17 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH18 : (PairSavingsPrefix values n two )) (PreH19 : (CanonicalInteriorOneRunPrefix values i blocks )) (PreH20 : (JointPairBlockPrefix values i sad two blocks )) (PreH21 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH22 : (0 <= sad)) (PreH23 : (sad < n)) (PreH24 : (0 <= two)) (PreH25 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1262,7 +1624,26 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_66 :=
+Definition solver_safety_wit_81 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (ones <> 0)) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= i)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : (i = 0)) (PreH17 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH18 : (PairSavingsPrefix values n two )) (PreH19 : (CanonicalInteriorOneRunPrefix values i blocks )) (PreH20 : (JointPairBlockPrefix values i sad two blocks )) (PreH21 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH22 : (0 <= sad)) (PreH23 : (sad < n)) (PreH24 : (0 <= two)) (PreH25 : ((2 * two ) <= n)),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "ones" ) )) # Ptr  |-> ones)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "oc" ) )) # Int  |-> oc)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  (IntArray.seg ones 0 oc blocks )
+  **  (IntArray.undef_seg ones oc n )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_82 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= l)) (PreH11 : (l <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= l)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : ((Znth (l - 1 ) values 0) <> 1)) (PreH17 : ((Znth l values 0) = 1)) (PreH18 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH19 : (PairSavingsPrefix values n two )) (PreH20 : (CanonicalOneRunScanState values l i blocks )) (PreH21 : (JointPairBlockPrefix values l sad two blocks )) (PreH22 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH23 : (0 <= sad)) (PreH24 : (sad < n)) (PreH25 : (0 <= two)) (PreH26 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1282,7 +1663,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_67 :=
+Definition solver_safety_wit_83 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= l)) (PreH11 : (l <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= l)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : (l = 0)) (PreH17 : ((Znth l values 0) = 1)) (PreH18 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH19 : (PairSavingsPrefix values n two )) (PreH20 : (CanonicalOneRunScanState values l i blocks )) (PreH21 : (JointPairBlockPrefix values l sad two blocks )) (PreH22 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH23 : (0 <= sad)) (PreH24 : (sad < n)) (PreH25 : (0 <= two)) (PreH26 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1302,7 +1683,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_68 :=
+Definition solver_safety_wit_84 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (ones <> 0)) (PreH11 : (0 <= l)) (PreH12 : (l <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= oc)) (PreH15 : (oc <= l)) (PreH16 : (((@Zlength Z) (blocks)) = oc)) (PreH17 : (l = 0)) (PreH18 : ((Znth l values 0) = 1)) (PreH19 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH20 : (PairSavingsPrefix values n two )) (PreH21 : (CanonicalOneRunScanState values l i blocks )) (PreH22 : (JointPairBlockPrefix values l sad two blocks )) (PreH23 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH24 : (0 <= sad)) (PreH25 : (sad < n)) (PreH26 : (0 <= two)) (PreH27 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1322,7 +1703,27 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_69 :=
+Definition solver_safety_wit_85 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (ones <> 0)) (PreH11 : (0 <= l)) (PreH12 : (l <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= oc)) (PreH15 : (oc <= l)) (PreH16 : (((@Zlength Z) (blocks)) = oc)) (PreH17 : (l = 0)) (PreH18 : ((Znth l values 0) = 1)) (PreH19 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH20 : (PairSavingsPrefix values n two )) (PreH21 : (CanonicalOneRunScanState values l i blocks )) (PreH22 : (JointPairBlockPrefix values l sad two blocks )) (PreH23 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH24 : (0 <= sad)) (PreH25 : (sad < n)) (PreH26 : (0 <= two)) (PreH27 : ((2 * two ) <= n)),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "ones" ) )) # Ptr  |-> ones)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "oc" ) )) # Int  |-> oc)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  (IntArray.seg ones 0 oc blocks )
+  **  (IntArray.undef_seg ones oc n )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_86 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (ones <> 0)) (PreH11 : (0 <= l)) (PreH12 : (l <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= oc)) (PreH15 : (oc <= l)) (PreH16 : (((@Zlength Z) (blocks)) = oc)) (PreH17 : ((Znth (l - 1 ) values 0) <> 1)) (PreH18 : ((Znth l values 0) = 1)) (PreH19 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH20 : (PairSavingsPrefix values n two )) (PreH21 : (CanonicalOneRunScanState values l i blocks )) (PreH22 : (JointPairBlockPrefix values l sad two blocks )) (PreH23 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH24 : (0 <= sad)) (PreH25 : (sad < n)) (PreH26 : (0 <= two)) (PreH27 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1342,7 +1743,27 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_70 :=
+Definition solver_safety_wit_87 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (ones <> 0)) (PreH11 : (0 <= l)) (PreH12 : (l <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= oc)) (PreH15 : (oc <= l)) (PreH16 : (((@Zlength Z) (blocks)) = oc)) (PreH17 : ((Znth (l - 1 ) values 0) <> 1)) (PreH18 : ((Znth l values 0) = 1)) (PreH19 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH20 : (PairSavingsPrefix values n two )) (PreH21 : (CanonicalOneRunScanState values l i blocks )) (PreH22 : (JointPairBlockPrefix values l sad two blocks )) (PreH23 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH24 : (0 <= sad)) (PreH25 : (sad < n)) (PreH26 : (0 <= two)) (PreH27 : ((2 * two ) <= n)),
+  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "ones" ) )) # Ptr  |-> ones)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "oc" ) )) # Int  |-> oc)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  (IntArray.seg ones 0 oc blocks )
+  **  (IntArray.undef_seg ones oc n )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_88 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= l)) (PreH11 : (l <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= l)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : ((Znth (l - 1 ) values 0) <> 1)) (PreH17 : ((Znth l values 0) = 1)) (PreH18 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH19 : (PairSavingsPrefix values n two )) (PreH20 : (CanonicalOneRunScanState values l i blocks )) (PreH21 : (JointPairBlockPrefix values l sad two blocks )) (PreH22 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH23 : (0 <= sad)) (PreH24 : (sad < n)) (PreH25 : (0 <= two)) (PreH26 : ((2 * two ) <= n)),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1362,7 +1783,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_71 :=
+Definition solver_safety_wit_89 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= l)) (PreH11 : (l <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= l)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : (l = 0)) (PreH17 : ((Znth l values 0) = 1)) (PreH18 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH19 : (PairSavingsPrefix values n two )) (PreH20 : (CanonicalOneRunScanState values l i blocks )) (PreH21 : (JointPairBlockPrefix values l sad two blocks )) (PreH22 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH23 : (0 <= sad)) (PreH24 : (sad < n)) (PreH25 : (0 <= two)) (PreH26 : ((2 * two ) <= n)),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1382,7 +1803,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_72 :=
+Definition solver_safety_wit_90 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (ones <> 0)) (PreH11 : (0 <= l)) (PreH12 : (l <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= oc)) (PreH15 : (oc <= l)) (PreH16 : (((@Zlength Z) (blocks)) = oc)) (PreH17 : (l = 0)) (PreH18 : ((Znth l values 0) = 1)) (PreH19 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH20 : (PairSavingsPrefix values n two )) (PreH21 : (CanonicalOneRunScanState values l i blocks )) (PreH22 : (JointPairBlockPrefix values l sad two blocks )) (PreH23 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH24 : (0 <= sad)) (PreH25 : (sad < n)) (PreH26 : (0 <= two)) (PreH27 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1402,7 +1823,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_73 :=
+Definition solver_safety_wit_91 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (ones <> 0)) (PreH11 : (0 <= l)) (PreH12 : (l <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= oc)) (PreH15 : (oc <= l)) (PreH16 : (((@Zlength Z) (blocks)) = oc)) (PreH17 : ((Znth (l - 1 ) values 0) <> 1)) (PreH18 : ((Znth l values 0) = 1)) (PreH19 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH20 : (PairSavingsPrefix values n two )) (PreH21 : (CanonicalOneRunScanState values l i blocks )) (PreH22 : (JointPairBlockPrefix values l sad two blocks )) (PreH23 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH24 : (0 <= sad)) (PreH25 : (sad < n)) (PreH26 : (0 <= two)) (PreH27 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1422,7 +1843,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_74 :=
+Definition solver_safety_wit_92 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (l > 0)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH8 : (allone = 0)) (PreH9 : (AllOnePrefix values n allone )) (PreH10 : (ones <> 0)) (PreH11 : (0 <= l)) (PreH12 : (l <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= oc)) (PreH15 : (oc <= l)) (PreH16 : (((@Zlength Z) (blocks)) = oc)) (PreH17 : (l = 0)) (PreH18 : ((Znth l values 0) = 1)) (PreH19 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH20 : (PairSavingsPrefix values n two )) (PreH21 : (CanonicalOneRunScanState values l i blocks )) (PreH22 : (JointPairBlockPrefix values l sad two blocks )) (PreH23 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH24 : (0 <= sad)) (PreH25 : (sad < n)) (PreH26 : (0 <= two)) (PreH27 : ((2 * two ) <= n)),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1441,7 +1862,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   “ False ”
 .
 
-Definition solver_safety_wit_75 :=
+Definition solver_safety_wit_93 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (l > 0)) (PreH2 : ((Znth i values 0) <> 1)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH9 : (allone = 0)) (PreH10 : (AllOnePrefix values n allone )) (PreH11 : (ones <> 0)) (PreH12 : (0 <= l)) (PreH13 : (l <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= oc)) (PreH16 : (oc <= l)) (PreH17 : (((@Zlength Z) (blocks)) = oc)) (PreH18 : (l = 0)) (PreH19 : ((Znth l values 0) = 1)) (PreH20 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH21 : (PairSavingsPrefix values n two )) (PreH22 : (CanonicalOneRunScanState values l i blocks )) (PreH23 : (JointPairBlockPrefix values l sad two blocks )) (PreH24 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH25 : (0 <= sad)) (PreH26 : (sad < n)) (PreH27 : (0 <= two)) (PreH28 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1460,7 +1881,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   “ False ”
 .
 
-Definition solver_safety_wit_76 :=
+Definition solver_safety_wit_94 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (i >= n)) (PreH2 : (l > 0)) (PreH3 : ((Znth i values 0) <> 1)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (ones <> 0)) (PreH13 : (0 <= l)) (PreH14 : (l <= i)) (PreH15 : (i <= n)) (PreH16 : (0 <= oc)) (PreH17 : (oc <= l)) (PreH18 : (((@Zlength Z) (blocks)) = oc)) (PreH19 : ((Znth (l - 1 ) values 0) <> 1)) (PreH20 : ((Znth l values 0) = 1)) (PreH21 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH22 : (PairSavingsPrefix values n two )) (PreH23 : (CanonicalOneRunScanState values l i blocks )) (PreH24 : (JointPairBlockPrefix values l sad two blocks )) (PreH25 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH26 : (0 <= sad)) (PreH27 : (sad < n)) (PreH28 : (0 <= two)) (PreH29 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1479,7 +1900,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   “ False ”
 .
 
-Definition solver_safety_wit_77 :=
+Definition solver_safety_wit_95 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (i < n)) (PreH2 : (l > 0)) (PreH3 : (i >= n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH9 : (allone = 0)) (PreH10 : (AllOnePrefix values n allone )) (PreH11 : (ones <> 0)) (PreH12 : (0 <= l)) (PreH13 : (l <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= oc)) (PreH16 : (oc <= l)) (PreH17 : (((@Zlength Z) (blocks)) = oc)) (PreH18 : ((Znth (l - 1 ) values 0) <> 1)) (PreH19 : ((Znth l values 0) = 1)) (PreH20 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH21 : (PairSavingsPrefix values n two )) (PreH22 : (CanonicalOneRunScanState values l i blocks )) (PreH23 : (JointPairBlockPrefix values l sad two blocks )) (PreH24 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH25 : (0 <= sad)) (PreH26 : (sad < n)) (PreH27 : (0 <= two)) (PreH28 : ((2 * two ) <= n)),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1498,7 +1919,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   “ False ”
 .
 
-Definition solver_safety_wit_78 :=
+Definition solver_safety_wit_96 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (i < n)) (PreH2 : (l > 0)) (PreH3 : ((Znth i values 0) <> 1)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (ones <> 0)) (PreH13 : (0 <= l)) (PreH14 : (l <= i)) (PreH15 : (i <= n)) (PreH16 : (0 <= oc)) (PreH17 : (oc <= l)) (PreH18 : (((@Zlength Z) (blocks)) = oc)) (PreH19 : ((Znth (l - 1 ) values 0) <> 1)) (PreH20 : ((Znth l values 0) = 1)) (PreH21 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH22 : (PairSavingsPrefix values n two )) (PreH23 : (CanonicalOneRunScanState values l i blocks )) (PreH24 : (JointPairBlockPrefix values l sad two blocks )) (PreH25 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH26 : (0 <= sad)) (PreH27 : (sad < n)) (PreH28 : (0 <= two)) (PreH29 : ((2 * two ) <= n)),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1518,7 +1939,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= (i - l )) ”
 .
 
-Definition solver_safety_wit_79 :=
+Definition solver_safety_wit_97 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (i < n)) (PreH2 : (l > 0)) (PreH3 : ((Znth i values 0) <> 1)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (ones <> 0)) (PreH13 : (0 <= l)) (PreH14 : (l <= i)) (PreH15 : (i <= n)) (PreH16 : (0 <= oc)) (PreH17 : (oc <= l)) (PreH18 : (((@Zlength Z) (blocks)) = oc)) (PreH19 : ((Znth (l - 1 ) values 0) <> 1)) (PreH20 : ((Znth l values 0) = 1)) (PreH21 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH22 : (PairSavingsPrefix values n two )) (PreH23 : (CanonicalOneRunScanState values l i blocks )) (PreH24 : (JointPairBlockPrefix values l sad two blocks )) (PreH25 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH26 : (0 <= sad)) (PreH27 : (sad < n)) (PreH28 : (0 <= two)) (PreH29 : ((2 * two ) <= n)),
   (IntArray.seg ones 0 (oc + 1 ) ((@app Z) (blocks) (((@cons Z) ((i - l )) ((@nil Z))))) )
   **  (IntArray.undef_seg ones (oc + 1 ) n )
@@ -1538,7 +1959,27 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= (oc + 1 )) ”
 .
 
-Definition solver_safety_wit_80 :=
+Definition solver_safety_wit_98 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (l: Z) (i: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (i < n)) (PreH2 : (l > 0)) (PreH3 : ((Znth i values 0) <> 1)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (ones <> 0)) (PreH13 : (0 <= l)) (PreH14 : (l <= i)) (PreH15 : (i <= n)) (PreH16 : (0 <= oc)) (PreH17 : (oc <= l)) (PreH18 : (((@Zlength Z) (blocks)) = oc)) (PreH19 : ((Znth (l - 1 ) values 0) <> 1)) (PreH20 : ((Znth l values 0) = 1)) (PreH21 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH22 : (PairSavingsPrefix values n two )) (PreH23 : (CanonicalOneRunScanState values l i blocks )) (PreH24 : (JointPairBlockPrefix values l sad two blocks )) (PreH25 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH26 : (0 <= sad)) (PreH27 : (sad < n)) (PreH28 : (0 <= two)) (PreH29 : ((2 * two ) <= n)),
+  (IntArray.seg ones 0 (oc + 1 ) ((@app Z) (blocks) (((@cons Z) ((i - l )) ((@nil Z))))) )
+  **  (IntArray.undef_seg ones (oc + 1 ) n )
+  **  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "ones" ) )) # Ptr  |-> ones)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "oc" ) )) # Int  |-> oc)
+  **  ((( &( "sad" ) )) # Int  |-> sad)
+  **  ((( &( "two" ) )) # Int  |-> two)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_99 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (k < two)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH14 : (PairSavingsPrefix values n two )) (PreH15 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH16 : (JointPairBlockPrefix values n sad two blocks )) (PreH17 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH18 : (ExamJointOptimizationCertificate values sad two blocks )) (PreH19 : (ExamOptimizationSummary values sad two blocks )) (PreH20 : (OptimizationSafetyBounds sad two blocks )) (PreH21 : (0 <= sad)) (PreH22 : (sad < n)) (PreH23 : (0 <= two)) (PreH24 : ((2 * two ) <= n)),
   ((( &( "use" ) )) # Int  |-> k)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1557,7 +1998,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= (sad - (2 * k ) )) ”
 .
 
-Definition solver_safety_wit_81 :=
+Definition solver_safety_wit_100 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (k < two)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH14 : (PairSavingsPrefix values n two )) (PreH15 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH16 : (JointPairBlockPrefix values n sad two blocks )) (PreH17 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH18 : (ExamJointOptimizationCertificate values sad two blocks )) (PreH19 : (ExamOptimizationSummary values sad two blocks )) (PreH20 : (OptimizationSafetyBounds sad two blocks )) (PreH21 : (0 <= sad)) (PreH22 : (sad < n)) (PreH23 : (0 <= two)) (PreH24 : ((2 * two ) <= n)),
   ((( &( "use" ) )) # Int  |-> k)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1576,7 +2017,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= (2 * k )) ”
 .
 
-Definition solver_safety_wit_82 :=
+Definition solver_safety_wit_101 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (k < two)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH14 : (PairSavingsPrefix values n two )) (PreH15 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH16 : (JointPairBlockPrefix values n sad two blocks )) (PreH17 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH18 : (ExamJointOptimizationCertificate values sad two blocks )) (PreH19 : (ExamOptimizationSummary values sad two blocks )) (PreH20 : (OptimizationSafetyBounds sad two blocks )) (PreH21 : (0 <= sad)) (PreH22 : (sad < n)) (PreH23 : (0 <= two)) (PreH24 : ((2 * two ) <= n)),
   ((( &( "use" ) )) # Int  |-> k)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1595,7 +2036,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_83 :=
+Definition solver_safety_wit_102 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (k >= two)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH14 : (PairSavingsPrefix values n two )) (PreH15 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH16 : (JointPairBlockPrefix values n sad two blocks )) (PreH17 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH18 : (ExamJointOptimizationCertificate values sad two blocks )) (PreH19 : (ExamOptimizationSummary values sad two blocks )) (PreH20 : (OptimizationSafetyBounds sad two blocks )) (PreH21 : (0 <= sad)) (PreH22 : (sad < n)) (PreH23 : (0 <= two)) (PreH24 : ((2 * two ) <= n)),
   ((( &( "use" ) )) # Int  |-> two)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1614,7 +2055,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= (sad - (2 * two ) )) ”
 .
 
-Definition solver_safety_wit_84 :=
+Definition solver_safety_wit_103 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (k >= two)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH14 : (PairSavingsPrefix values n two )) (PreH15 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH16 : (JointPairBlockPrefix values n sad two blocks )) (PreH17 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH18 : (ExamJointOptimizationCertificate values sad two blocks )) (PreH19 : (ExamOptimizationSummary values sad two blocks )) (PreH20 : (OptimizationSafetyBounds sad two blocks )) (PreH21 : (0 <= sad)) (PreH22 : (sad < n)) (PreH23 : (0 <= two)) (PreH24 : ((2 * two ) <= n)),
   ((( &( "use" ) )) # Int  |-> two)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1633,7 +2074,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= (2 * two )) ”
 .
 
-Definition solver_safety_wit_85 :=
+Definition solver_safety_wit_104 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (k >= two)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH14 : (PairSavingsPrefix values n two )) (PreH15 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH16 : (JointPairBlockPrefix values n sad two blocks )) (PreH17 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH18 : (ExamJointOptimizationCertificate values sad two blocks )) (PreH19 : (ExamOptimizationSummary values sad two blocks )) (PreH20 : (OptimizationSafetyBounds sad two blocks )) (PreH21 : (0 <= sad)) (PreH22 : (sad < n)) (PreH23 : (0 <= two)) (PreH24 : ((2 * two ) <= n)),
   ((( &( "use" ) )) # Int  |-> two)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1652,7 +2093,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_86 :=
+Definition solver_safety_wit_105 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (k < two)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH14 : (PairSavingsPrefix values n two )) (PreH15 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH16 : (JointPairBlockPrefix values n sad two blocks )) (PreH17 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH18 : (ExamJointOptimizationCertificate values sad two blocks )) (PreH19 : (ExamOptimizationSummary values sad two blocks )) (PreH20 : (OptimizationSafetyBounds sad two blocks )) (PreH21 : (0 <= sad)) (PreH22 : (sad < n)) (PreH23 : (0 <= two)) (PreH24 : ((2 * two ) <= n)),
   ((( &( "use" ) )) # Int  |-> k)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1671,7 +2112,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= (k - k )) ”
 .
 
-Definition solver_safety_wit_87 :=
+Definition solver_safety_wit_106 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (k >= two)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH14 : (PairSavingsPrefix values n two )) (PreH15 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH16 : (JointPairBlockPrefix values n sad two blocks )) (PreH17 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH18 : (ExamJointOptimizationCertificate values sad two blocks )) (PreH19 : (ExamOptimizationSummary values sad two blocks )) (PreH20 : (OptimizationSafetyBounds sad two blocks )) (PreH21 : (0 <= sad)) (PreH22 : (sad < n)) (PreH23 : (0 <= two)) (PreH24 : ((2 * two ) <= n)),
   ((( &( "use" ) )) # Int  |-> two)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1690,7 +2131,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  “ ((INT_MIN) <= (k - two )) ”
 .
 
-Definition solver_safety_wit_88 :=
+Definition solver_safety_wit_107 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (two: Z) (sad: Z) (use: Z) (k_2: Z)  (PreH1 : (n = ((@Zlength Z) (values)))) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : (allone = 0)) (PreH6 : (ones <> 0)) (PreH7 : (0 <= oc)) (PreH8 : (oc <= n)) (PreH9 : (((@Zlength Z) (blocks)) = oc)) (PreH10 : (((@Zlength Z) (sorted)) = oc)) (PreH11 : (Permutation blocks sorted )) (PreH12 : (increasing sorted )) (PreH13 : (ExamOptimizationSummary values (sad + (2 * use ) ) two blocks )) (PreH14 : (OptimizationSafetyBounds (sad + (2 * use ) ) two blocks )) (PreH15 : (MinValue k two use )) (PreH16 : (k_2 = (k - use ))) (PreH17 : (sad = ((sad + (2 * use ) ) - (2 * use ) ))) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= k_2)) (PreH21 : (k_2 <= n)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1710,7 +2151,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_89 :=
+Definition solver_safety_wit_108 :=
 (
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : ((Znth (i - 0 ) sorted 0) <= k_2)) (PreH2 : (i < oc)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : (allone = 0)) (PreH8 : (ones <> 0)) (PreH9 : (0 <= oc)) (PreH10 : (oc <= n)) (PreH11 : (((@Zlength Z) (blocks)) = oc)) (PreH12 : (((@Zlength Z) (sorted)) = oc)) (PreH13 : (Permutation blocks sorted )) (PreH14 : (increasing sorted )) (PreH15 : (ExamOptimizationSummary values base_sad two blocks )) (PreH16 : (OptimizationSafetyBounds base_sad two blocks )) (PreH17 : (MinValue k two use )) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= i)) (PreH21 : (i <= oc)) (PreH22 : (0 <= sad)) (PreH23 : (sad <= n)) (PreH24 : (0 <= k_2)) (PreH25 : (k_2 <= n)) (PreH26 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
@@ -1750,7 +2191,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   &&  “ ((INT_MIN) <= (k_2 - (Znth (i - 0 ) sorted 0) )) ”
 ).
 
-Definition solver_safety_wit_89_split_goal_1 :=
+Definition solver_safety_wit_108_split_goal_1 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : ((Znth (i - 0 ) sorted 0) <= k_2)) (PreH2 : (i < oc)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : (allone = 0)) (PreH8 : (ones <> 0)) (PreH9 : (0 <= oc)) (PreH10 : (oc <= n)) (PreH11 : (((@Zlength Z) (blocks)) = oc)) (PreH12 : (((@Zlength Z) (sorted)) = oc)) (PreH13 : (Permutation blocks sorted )) (PreH14 : (increasing sorted )) (PreH15 : (ExamOptimizationSummary values base_sad two blocks )) (PreH16 : (OptimizationSafetyBounds base_sad two blocks )) (PreH17 : (MinValue k two use )) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= i)) (PreH21 : (i <= oc)) (PreH22 : (0 <= sad)) (PreH23 : (sad <= n)) (PreH24 : (0 <= k_2)) (PreH25 : (k_2 <= n)) (PreH26 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1769,7 +2210,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   “ ((k_2 - (Znth (i - 0 ) sorted 0) ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_89_split_goal_2 :=
+Definition solver_safety_wit_108_split_goal_2 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : ((Znth (i - 0 ) sorted 0) <= k_2)) (PreH2 : (i < oc)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : (allone = 0)) (PreH8 : (ones <> 0)) (PreH9 : (0 <= oc)) (PreH10 : (oc <= n)) (PreH11 : (((@Zlength Z) (blocks)) = oc)) (PreH12 : (((@Zlength Z) (sorted)) = oc)) (PreH13 : (Permutation blocks sorted )) (PreH14 : (increasing sorted )) (PreH15 : (ExamOptimizationSummary values base_sad two blocks )) (PreH16 : (OptimizationSafetyBounds base_sad two blocks )) (PreH17 : (MinValue k two use )) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= i)) (PreH21 : (i <= oc)) (PreH22 : (0 <= sad)) (PreH23 : (sad <= n)) (PreH24 : (0 <= k_2)) (PreH25 : (k_2 <= n)) (PreH26 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1788,7 +2229,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   “ ((INT_MIN) <= (k_2 - (Znth (i - 0 ) sorted 0) )) ”
 .
 
-Definition solver_safety_wit_90 :=
+Definition solver_safety_wit_109 :=
 (
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : ((Znth (i - 0 ) sorted 0) <= k_2)) (PreH2 : (i < oc)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : (allone = 0)) (PreH8 : (ones <> 0)) (PreH9 : (0 <= oc)) (PreH10 : (oc <= n)) (PreH11 : (((@Zlength Z) (blocks)) = oc)) (PreH12 : (((@Zlength Z) (sorted)) = oc)) (PreH13 : (Permutation blocks sorted )) (PreH14 : (increasing sorted )) (PreH15 : (ExamOptimizationSummary values base_sad two blocks )) (PreH16 : (OptimizationSafetyBounds base_sad two blocks )) (PreH17 : (MinValue k two use )) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= i)) (PreH21 : (i <= oc)) (PreH22 : (0 <= sad)) (PreH23 : (sad <= n)) (PreH24 : (0 <= k_2)) (PreH25 : (k_2 <= n)) (PreH26 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
@@ -1828,7 +2269,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   &&  “ ((INT_MIN) <= (sad - ((Znth (i - 0 ) sorted 0) + 1 ) )) ”
 ).
 
-Definition solver_safety_wit_90_split_goal_1 :=
+Definition solver_safety_wit_109_split_goal_1 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : ((Znth (i - 0 ) sorted 0) <= k_2)) (PreH2 : (i < oc)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : (allone = 0)) (PreH8 : (ones <> 0)) (PreH9 : (0 <= oc)) (PreH10 : (oc <= n)) (PreH11 : (((@Zlength Z) (blocks)) = oc)) (PreH12 : (((@Zlength Z) (sorted)) = oc)) (PreH13 : (Permutation blocks sorted )) (PreH14 : (increasing sorted )) (PreH15 : (ExamOptimizationSummary values base_sad two blocks )) (PreH16 : (OptimizationSafetyBounds base_sad two blocks )) (PreH17 : (MinValue k two use )) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= i)) (PreH21 : (i <= oc)) (PreH22 : (0 <= sad)) (PreH23 : (sad <= n)) (PreH24 : (0 <= k_2)) (PreH25 : (k_2 <= n)) (PreH26 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1847,7 +2288,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   “ ((sad - ((Znth (i - 0 ) sorted 0) + 1 ) ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_90_split_goal_2 :=
+Definition solver_safety_wit_109_split_goal_2 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : ((Znth (i - 0 ) sorted 0) <= k_2)) (PreH2 : (i < oc)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : (allone = 0)) (PreH8 : (ones <> 0)) (PreH9 : (0 <= oc)) (PreH10 : (oc <= n)) (PreH11 : (((@Zlength Z) (blocks)) = oc)) (PreH12 : (((@Zlength Z) (sorted)) = oc)) (PreH13 : (Permutation blocks sorted )) (PreH14 : (increasing sorted )) (PreH15 : (ExamOptimizationSummary values base_sad two blocks )) (PreH16 : (OptimizationSafetyBounds base_sad two blocks )) (PreH17 : (MinValue k two use )) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= i)) (PreH21 : (i <= oc)) (PreH22 : (0 <= sad)) (PreH23 : (sad <= n)) (PreH24 : (0 <= k_2)) (PreH25 : (k_2 <= n)) (PreH26 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1866,7 +2307,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   “ ((INT_MIN) <= (sad - ((Znth (i - 0 ) sorted 0) + 1 ) )) ”
 .
 
-Definition solver_safety_wit_91 :=
+Definition solver_safety_wit_110 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : ((Znth (i - 0 ) sorted 0) <= k_2)) (PreH2 : (i < oc)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : (allone = 0)) (PreH8 : (ones <> 0)) (PreH9 : (0 <= oc)) (PreH10 : (oc <= n)) (PreH11 : (((@Zlength Z) (blocks)) = oc)) (PreH12 : (((@Zlength Z) (sorted)) = oc)) (PreH13 : (Permutation blocks sorted )) (PreH14 : (increasing sorted )) (PreH15 : (ExamOptimizationSummary values base_sad two blocks )) (PreH16 : (OptimizationSafetyBounds base_sad two blocks )) (PreH17 : (MinValue k two use )) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= i)) (PreH21 : (i <= oc)) (PreH22 : (0 <= sad)) (PreH23 : (sad <= n)) (PreH24 : (0 <= k_2)) (PreH25 : (k_2 <= n)) (PreH26 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1886,7 +2327,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   &&  “ ((INT_MIN) <= ((Znth (i - 0 ) sorted 0) + 1 )) ”
 .
 
-Definition solver_safety_wit_92 :=
+Definition solver_safety_wit_111 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : ((Znth (i - 0 ) sorted 0) <= k_2)) (PreH2 : (i < oc)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : (allone = 0)) (PreH8 : (ones <> 0)) (PreH9 : (0 <= oc)) (PreH10 : (oc <= n)) (PreH11 : (((@Zlength Z) (blocks)) = oc)) (PreH12 : (((@Zlength Z) (sorted)) = oc)) (PreH13 : (Permutation blocks sorted )) (PreH14 : (increasing sorted )) (PreH15 : (ExamOptimizationSummary values base_sad two blocks )) (PreH16 : (OptimizationSafetyBounds base_sad two blocks )) (PreH17 : (MinValue k two use )) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= i)) (PreH21 : (i <= oc)) (PreH22 : (0 <= sad)) (PreH23 : (sad <= n)) (PreH24 : (0 <= k_2)) (PreH25 : (k_2 <= n)) (PreH26 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1906,7 +2347,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_93 :=
+Definition solver_safety_wit_112 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : ((Znth (i - 0 ) sorted 0) <= k_2)) (PreH2 : (i < oc)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : (allone = 0)) (PreH8 : (ones <> 0)) (PreH9 : (0 <= oc)) (PreH10 : (oc <= n)) (PreH11 : (((@Zlength Z) (blocks)) = oc)) (PreH12 : (((@Zlength Z) (sorted)) = oc)) (PreH13 : (Permutation blocks sorted )) (PreH14 : (increasing sorted )) (PreH15 : (ExamOptimizationSummary values base_sad two blocks )) (PreH16 : (OptimizationSafetyBounds base_sad two blocks )) (PreH17 : (MinValue k two use )) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= i)) (PreH21 : (i <= oc)) (PreH22 : (0 <= sad)) (PreH23 : (sad <= n)) (PreH24 : (0 <= k_2)) (PreH25 : (k_2 <= n)) (PreH26 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1926,7 +2367,27 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_94 :=
+Definition solver_safety_wit_113 :=
+forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : ((Znth (i - 0 ) sorted 0) <= k_2)) (PreH2 : (i < oc)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : (allone = 0)) (PreH8 : (ones <> 0)) (PreH9 : (0 <= oc)) (PreH10 : (oc <= n)) (PreH11 : (((@Zlength Z) (blocks)) = oc)) (PreH12 : (((@Zlength Z) (sorted)) = oc)) (PreH13 : (Permutation blocks sorted )) (PreH14 : (increasing sorted )) (PreH15 : (ExamOptimizationSummary values base_sad two blocks )) (PreH16 : (OptimizationSafetyBounds base_sad two blocks )) (PreH17 : (MinValue k two use )) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= i)) (PreH21 : (i <= oc)) (PreH22 : (0 <= sad)) (PreH23 : (sad <= n)) (PreH24 : (0 <= k_2)) (PreH25 : (k_2 <= n)) (PreH26 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
+  (IntArray.seg ones 0 oc sorted )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "allone" ) )) # Int  |-> allone)
+  **  ((( &( "ones" ) )) # Ptr  |-> ones)
+  **  ((( &( "oc" ) )) # Int  |-> oc)
+  **  ((( &( "two" ) )) # Int  |-> two)
+  **  ((( &( "use" ) )) # Int  |-> use)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sad" ) )) # Int  |-> (sad - ((Znth (i - 0 ) sorted 0) + 1 ) ))
+  **  ((( &( "k" ) )) # Int  |-> (k_2 - (Znth (i - 0 ) sorted 0) ))
+  **  (Int64Array.full a n values )
+  **  (IntArray.undef_seg ones oc n )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_114 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : (k_2 > sad)) (PreH2 : (i >= oc)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : (allone = 0)) (PreH8 : (ones <> 0)) (PreH9 : (0 <= oc)) (PreH10 : (oc <= n)) (PreH11 : (((@Zlength Z) (blocks)) = oc)) (PreH12 : (((@Zlength Z) (sorted)) = oc)) (PreH13 : (Permutation blocks sorted )) (PreH14 : (increasing sorted )) (PreH15 : (ExamOptimizationSummary values base_sad two blocks )) (PreH16 : (OptimizationSafetyBounds base_sad two blocks )) (PreH17 : (MinValue k two use )) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= i)) (PreH21 : (i <= oc)) (PreH22 : (0 <= sad)) (PreH23 : (sad <= n)) (PreH24 : (0 <= k_2)) (PreH25 : (k_2 <= n)) (PreH26 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1945,7 +2406,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   &&  “ ((INT_MIN) <= (sad - sad )) ”
 .
 
-Definition solver_safety_wit_95 :=
+Definition solver_safety_wit_115 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : (k_2 > sad)) (PreH2 : ((Znth (i - 0 ) sorted 0) > k_2)) (PreH3 : (i < oc)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : (allone = 0)) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (((@Zlength Z) (sorted)) = oc)) (PreH14 : (Permutation blocks sorted )) (PreH15 : (increasing sorted )) (PreH16 : (ExamOptimizationSummary values base_sad two blocks )) (PreH17 : (OptimizationSafetyBounds base_sad two blocks )) (PreH18 : (MinValue k two use )) (PreH19 : (0 <= use)) (PreH20 : (use <= k)) (PreH21 : (0 <= i)) (PreH22 : (i <= oc)) (PreH23 : (0 <= sad)) (PreH24 : (sad <= n)) (PreH25 : (0 <= k_2)) (PreH26 : (k_2 <= n)) (PreH27 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -1964,7 +2425,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   &&  “ ((INT_MIN) <= (sad - sad )) ”
 .
 
-Definition solver_safety_wit_96 :=
+Definition solver_safety_wit_116 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : (k_2 <= sad)) (PreH2 : (i >= oc)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : (allone = 0)) (PreH8 : (ones <> 0)) (PreH9 : (0 <= oc)) (PreH10 : (oc <= n)) (PreH11 : (((@Zlength Z) (blocks)) = oc)) (PreH12 : (((@Zlength Z) (sorted)) = oc)) (PreH13 : (Permutation blocks sorted )) (PreH14 : (increasing sorted )) (PreH15 : (ExamOptimizationSummary values base_sad two blocks )) (PreH16 : (OptimizationSafetyBounds base_sad two blocks )) (PreH17 : (MinValue k two use )) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= i)) (PreH21 : (i <= oc)) (PreH22 : (0 <= sad)) (PreH23 : (sad <= n)) (PreH24 : (0 <= k_2)) (PreH25 : (k_2 <= n)) (PreH26 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1983,7 +2444,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   &&  “ ((INT_MIN) <= (sad - k_2 )) ”
 .
 
-Definition solver_safety_wit_97 :=
+Definition solver_safety_wit_117 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : (k_2 <= sad)) (PreH2 : ((Znth (i - 0 ) sorted 0) > k_2)) (PreH3 : (i < oc)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : (allone = 0)) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (((@Zlength Z) (sorted)) = oc)) (PreH14 : (Permutation blocks sorted )) (PreH15 : (increasing sorted )) (PreH16 : (ExamOptimizationSummary values base_sad two blocks )) (PreH17 : (OptimizationSafetyBounds base_sad two blocks )) (PreH18 : (MinValue k two use )) (PreH19 : (0 <= use)) (PreH20 : (use <= k)) (PreH21 : (0 <= i)) (PreH22 : (i <= oc)) (PreH23 : (0 <= sad)) (PreH24 : (sad <= n)) (PreH25 : (0 <= k_2)) (PreH26 : (k_2 <= n)) (PreH27 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -2002,7 +2463,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   &&  “ ((INT_MIN) <= (sad - k_2 )) ”
 .
 
-Definition solver_safety_wit_98 :=
+Definition solver_safety_wit_118 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : (k_2 > sad)) (PreH2 : (i >= oc)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : (allone = 0)) (PreH8 : (ones <> 0)) (PreH9 : (0 <= oc)) (PreH10 : (oc <= n)) (PreH11 : (((@Zlength Z) (blocks)) = oc)) (PreH12 : (((@Zlength Z) (sorted)) = oc)) (PreH13 : (Permutation blocks sorted )) (PreH14 : (increasing sorted )) (PreH15 : (ExamOptimizationSummary values base_sad two blocks )) (PreH16 : (OptimizationSafetyBounds base_sad two blocks )) (PreH17 : (MinValue k two use )) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= i)) (PreH21 : (i <= oc)) (PreH22 : (0 <= sad)) (PreH23 : (sad <= n)) (PreH24 : (0 <= k_2)) (PreH25 : (k_2 <= n)) (PreH26 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2021,7 +2482,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_99 :=
+Definition solver_safety_wit_119 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : (k_2 > sad)) (PreH2 : ((Znth (i - 0 ) sorted 0) > k_2)) (PreH3 : (i < oc)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : (allone = 0)) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (((@Zlength Z) (sorted)) = oc)) (PreH14 : (Permutation blocks sorted )) (PreH15 : (increasing sorted )) (PreH16 : (ExamOptimizationSummary values base_sad two blocks )) (PreH17 : (OptimizationSafetyBounds base_sad two blocks )) (PreH18 : (MinValue k two use )) (PreH19 : (0 <= use)) (PreH20 : (use <= k)) (PreH21 : (0 <= i)) (PreH22 : (i <= oc)) (PreH23 : (0 <= sad)) (PreH24 : (sad <= n)) (PreH25 : (0 <= k_2)) (PreH26 : (k_2 <= n)) (PreH27 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -2040,7 +2501,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_100 :=
+Definition solver_safety_wit_120 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : (k_2 <= sad)) (PreH2 : (i >= oc)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100000)) (PreH7 : (allone = 0)) (PreH8 : (ones <> 0)) (PreH9 : (0 <= oc)) (PreH10 : (oc <= n)) (PreH11 : (((@Zlength Z) (blocks)) = oc)) (PreH12 : (((@Zlength Z) (sorted)) = oc)) (PreH13 : (Permutation blocks sorted )) (PreH14 : (increasing sorted )) (PreH15 : (ExamOptimizationSummary values base_sad two blocks )) (PreH16 : (OptimizationSafetyBounds base_sad two blocks )) (PreH17 : (MinValue k two use )) (PreH18 : (0 <= use)) (PreH19 : (use <= k)) (PreH20 : (0 <= i)) (PreH21 : (i <= oc)) (PreH22 : (0 <= sad)) (PreH23 : (sad <= n)) (PreH24 : (0 <= k_2)) (PreH25 : (k_2 <= n)) (PreH26 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2059,7 +2520,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_101 :=
+Definition solver_safety_wit_121 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : (k_2 <= sad)) (PreH2 : ((Znth (i - 0 ) sorted 0) > k_2)) (PreH3 : (i < oc)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : (allone = 0)) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (((@Zlength Z) (sorted)) = oc)) (PreH14 : (Permutation blocks sorted )) (PreH15 : (increasing sorted )) (PreH16 : (ExamOptimizationSummary values base_sad two blocks )) (PreH17 : (OptimizationSafetyBounds base_sad two blocks )) (PreH18 : (MinValue k two use )) (PreH19 : (0 <= use)) (PreH20 : (use <= k)) (PreH21 : (0 <= i)) (PreH22 : (i <= oc)) (PreH23 : (0 <= sad)) (PreH24 : (sad <= n)) (PreH25 : (0 <= k_2)) (PreH26 : (k_2 <= n)) (PreH27 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -2078,7 +2539,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_102 :=
+Definition solver_safety_wit_122 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : ((sad - sad ) < 0)) (PreH2 : (k_2 > sad)) (PreH3 : (i >= oc)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : (allone = 0)) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (((@Zlength Z) (sorted)) = oc)) (PreH14 : (Permutation blocks sorted )) (PreH15 : (increasing sorted )) (PreH16 : (ExamOptimizationSummary values base_sad two blocks )) (PreH17 : (OptimizationSafetyBounds base_sad two blocks )) (PreH18 : (MinValue k two use )) (PreH19 : (0 <= use)) (PreH20 : (use <= k)) (PreH21 : (0 <= i)) (PreH22 : (i <= oc)) (PreH23 : (0 <= sad)) (PreH24 : (sad <= n)) (PreH25 : (0 <= k_2)) (PreH26 : (k_2 <= n)) (PreH27 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2096,7 +2557,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   “ False ”
 .
 
-Definition solver_safety_wit_103 :=
+Definition solver_safety_wit_123 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : ((sad - sad ) < 0)) (PreH2 : (k_2 > sad)) (PreH3 : ((Znth (i - 0 ) sorted 0) > k_2)) (PreH4 : (i < oc)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : (allone = 0)) (PreH10 : (ones <> 0)) (PreH11 : (0 <= oc)) (PreH12 : (oc <= n)) (PreH13 : (((@Zlength Z) (blocks)) = oc)) (PreH14 : (((@Zlength Z) (sorted)) = oc)) (PreH15 : (Permutation blocks sorted )) (PreH16 : (increasing sorted )) (PreH17 : (ExamOptimizationSummary values base_sad two blocks )) (PreH18 : (OptimizationSafetyBounds base_sad two blocks )) (PreH19 : (MinValue k two use )) (PreH20 : (0 <= use)) (PreH21 : (use <= k)) (PreH22 : (0 <= i)) (PreH23 : (i <= oc)) (PreH24 : (0 <= sad)) (PreH25 : (sad <= n)) (PreH26 : (0 <= k_2)) (PreH27 : (k_2 <= n)) (PreH28 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -2114,7 +2575,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   “ False ”
 .
 
-Definition solver_safety_wit_104 :=
+Definition solver_safety_wit_124 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : ((sad - k_2 ) < 0)) (PreH2 : (k_2 <= sad)) (PreH3 : (i >= oc)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 100000)) (PreH8 : (allone = 0)) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (((@Zlength Z) (sorted)) = oc)) (PreH14 : (Permutation blocks sorted )) (PreH15 : (increasing sorted )) (PreH16 : (ExamOptimizationSummary values base_sad two blocks )) (PreH17 : (OptimizationSafetyBounds base_sad two blocks )) (PreH18 : (MinValue k two use )) (PreH19 : (0 <= use)) (PreH20 : (use <= k)) (PreH21 : (0 <= i)) (PreH22 : (i <= oc)) (PreH23 : (0 <= sad)) (PreH24 : (sad <= n)) (PreH25 : (0 <= k_2)) (PreH26 : (k_2 <= n)) (PreH27 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2132,7 +2593,7 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@l
   “ False ”
 .
 
-Definition solver_safety_wit_105 :=
+Definition solver_safety_wit_125 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (sorted: (@list Z)) (base_sad: Z) (allone: Z) (ones: Z) (oc: Z) (two: Z) (use: Z) (i: Z) (sad: Z) (k_2: Z)  (PreH1 : ((sad - k_2 ) < 0)) (PreH2 : (k_2 <= sad)) (PreH3 : ((Znth (i - 0 ) sorted 0) > k_2)) (PreH4 : (i < oc)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : (allone = 0)) (PreH10 : (ones <> 0)) (PreH11 : (0 <= oc)) (PreH12 : (oc <= n)) (PreH13 : (((@Zlength Z) (blocks)) = oc)) (PreH14 : (((@Zlength Z) (sorted)) = oc)) (PreH15 : (Permutation blocks sorted )) (PreH16 : (increasing sorted )) (PreH17 : (ExamOptimizationSummary values base_sad two blocks )) (PreH18 : (OptimizationSafetyBounds base_sad two blocks )) (PreH19 : (MinValue k two use )) (PreH20 : (0 <= use)) (PreH21 : (use <= k)) (PreH22 : (0 <= i)) (PreH23 : (i <= oc)) (PreH24 : (0 <= sad)) (PreH25 : (sad <= n)) (PreH26 : (0 <= k_2)) (PreH27 : (k_2 <= n)) (PreH28 : (GreedyBlockState sorted i (k - use ) (base_sad - (2 * use ) ) k_2 sad )),
   (IntArray.seg ones 0 oc sorted )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -2172,18 +2633,12 @@ forall (values: (@list Z)) (n: Z) (k: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= ((@Z
   TT && emp 
 |--
   “ (AllOnePrefix values 0 1 ) ”
-  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
 forall (values: (@list Z)) (n: Z) (k: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 100000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((0 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000)))) (PreH5 : (n = ((@Zlength Z) (values)))),
   (AllOnePrefix values 0 1 )
-.
-
-Definition solver_entail_wit_1_split_goal_2 :=
-forall (values: (@list Z)) (n: Z) (k: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (values)) <= 100000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((0 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000)))) (PreH5 : (n = ((@Zlength Z) (values)))),
-  forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))
 .
 
 Definition solver_entail_wit_2_1 :=
@@ -4836,9 +5291,11 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
 Definition solver_entail_wit_16_1 :=
 (
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z) (sorted: (@list Z))  (PreH1 : (Permutation blocks sorted )) (PreH2 : (increasing sorted )) (PreH3 : (((@Zlength Z) (sorted)) = oc)) (PreH4 : (k < two)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (ones <> 0)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= n)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH17 : (PairSavingsPrefix values n two )) (PreH18 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH19 : (JointPairBlockPrefix values n sad two blocks )) (PreH20 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH21 : (ExamJointOptimizationCertificate values sad two blocks )) (PreH22 : (ExamOptimizationSummary values sad two blocks )) (PreH23 : (OptimizationSafetyBounds sad two blocks )) (PreH24 : (0 <= sad)) (PreH25 : (sad < n)) (PreH26 : (0 <= two)) (PreH27 : ((2 * two ) <= n)),
-  (IntArray.seg ones 0 oc sorted )
+(  (IntArray.seg ones 0 oc sorted )
   **  (Int64Array.full a n values )
   **  (IntArray.undef_seg ones oc n )
+&&
+(FnPtrSpec.cmpi.default))
 |--
   EX (blocks_2: (@list Z))  (sorted_2: (@list Z)) ,
   “ (n = ((@Zlength Z) (values))) ”
@@ -4868,7 +5325,9 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
 ) \/
 (
 forall (values: (@list Z)) (n: Z) (k: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z) (sorted: (@list Z))  (PreH1 : (Permutation blocks sorted )) (PreH2 : (increasing sorted )) (PreH3 : (((@Zlength Z) (sorted)) = oc)) (PreH4 : (k < two)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (ones <> 0)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= n)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH17 : (PairSavingsPrefix values n two )) (PreH18 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH19 : (JointPairBlockPrefix values n sad two blocks )) (PreH20 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH21 : (ExamJointOptimizationCertificate values sad two blocks )) (PreH22 : (ExamOptimizationSummary values sad two blocks )) (PreH23 : (OptimizationSafetyBounds sad two blocks )) (PreH24 : (0 <= sad)) (PreH25 : (sad < n)) (PreH26 : (0 <= two)) (PreH27 : ((2 * two ) <= n)),
-  TT && emp 
+(  TT && emp 
+&&
+(FnPtrSpec.cmpi.default))
 |--
   “ (MinValue k two k ) ”
   &&  “ (OptimizationSafetyBounds ((sad - (2 * k ) ) + (2 * k ) ) two sorted ) ”
@@ -4900,9 +5359,11 @@ forall (values: (@list Z)) (n: Z) (k: Z) (blocks: (@list Z)) (allone: Z) (ones: 
 Definition solver_entail_wit_16_2 :=
 (
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z) (sorted: (@list Z))  (PreH1 : (Permutation blocks sorted )) (PreH2 : (increasing sorted )) (PreH3 : (((@Zlength Z) (sorted)) = oc)) (PreH4 : (k >= two)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (ones <> 0)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= n)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH17 : (PairSavingsPrefix values n two )) (PreH18 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH19 : (JointPairBlockPrefix values n sad two blocks )) (PreH20 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH21 : (ExamJointOptimizationCertificate values sad two blocks )) (PreH22 : (ExamOptimizationSummary values sad two blocks )) (PreH23 : (OptimizationSafetyBounds sad two blocks )) (PreH24 : (0 <= sad)) (PreH25 : (sad < n)) (PreH26 : (0 <= two)) (PreH27 : ((2 * two ) <= n)),
-  (IntArray.seg ones 0 oc sorted )
+(  (IntArray.seg ones 0 oc sorted )
   **  (Int64Array.full a n values )
   **  (IntArray.undef_seg ones oc n )
+&&
+(FnPtrSpec.cmpi.default))
 |--
   EX (blocks_2: (@list Z))  (sorted_2: (@list Z)) ,
   “ (n = ((@Zlength Z) (values))) ”
@@ -4932,7 +5393,9 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
 ) \/
 (
 forall (values: (@list Z)) (n: Z) (k: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z) (sorted: (@list Z))  (PreH1 : (Permutation blocks sorted )) (PreH2 : (increasing sorted )) (PreH3 : (((@Zlength Z) (sorted)) = oc)) (PreH4 : (k >= two)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 100000)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (allone = 0)) (PreH11 : (AllOnePrefix values n allone )) (PreH12 : (ones <> 0)) (PreH13 : (0 <= oc)) (PreH14 : (oc <= n)) (PreH15 : (((@Zlength Z) (blocks)) = oc)) (PreH16 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH17 : (PairSavingsPrefix values n two )) (PreH18 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH19 : (JointPairBlockPrefix values n sad two blocks )) (PreH20 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH21 : (ExamJointOptimizationCertificate values sad two blocks )) (PreH22 : (ExamOptimizationSummary values sad two blocks )) (PreH23 : (OptimizationSafetyBounds sad two blocks )) (PreH24 : (0 <= sad)) (PreH25 : (sad < n)) (PreH26 : (0 <= two)) (PreH27 : ((2 * two ) <= n)),
-  TT && emp 
+(  TT && emp 
+&&
+(FnPtrSpec.cmpi.default))
 |--
   “ (MinValue k two two ) ”
   &&  “ (OptimizationSafetyBounds ((sad - (2 * two ) ) + (2 * two ) ) two sorted ) ”
@@ -5837,11 +6300,13 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
 
 Definition solver_partial_solve_wit_19 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (k < two)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH14 : (PairSavingsPrefix values n two )) (PreH15 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH16 : (JointPairBlockPrefix values n sad two blocks )) (PreH17 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH18 : (ExamJointOptimizationCertificate values sad two blocks )) (PreH19 : (ExamOptimizationSummary values sad two blocks )) (PreH20 : (OptimizationSafetyBounds sad two blocks )) (PreH21 : (0 <= sad)) (PreH22 : (sad < n)) (PreH23 : (0 <= two)) (PreH24 : ((2 * two ) <= n)),
-  (Int64Array.full a n values )
+(  (Int64Array.full a n values )
   **  (IntArray.seg ones 0 oc blocks )
   **  (IntArray.undef_seg ones oc n )
+&&
+(FnPtrSpec.cmpi.default))
 |--
-  “ (oc = ((@Zlength Z) (blocks))) ”
+(  “ (oc = ((@Zlength Z) (blocks))) ”
   &&  “ (sizeof(INT) = sizeof(INT)) ”
   &&  “ (k < two) ”
   &&  “ (n = ((@Zlength Z) (values))) ”
@@ -5870,15 +6335,19 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  (IntArray.seg ones 0 oc blocks )
   **  (Int64Array.full a n values )
   **  (IntArray.undef_seg ones oc n )
+&&
+(FnPtrSpec.cmpi.default))
 .
 
 Definition solver_partial_solve_wit_20 :=
 forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) (ones: Z) (oc: Z) (sad: Z) (two: Z)  (PreH1 : (k >= two)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH7 : (allone = 0)) (PreH8 : (AllOnePrefix values n allone )) (PreH9 : (ones <> 0)) (PreH10 : (0 <= oc)) (PreH11 : (oc <= n)) (PreH12 : (((@Zlength Z) (blocks)) = oc)) (PreH13 : (CoprimeEdgePrefixCount values (n - 1 ) sad )) (PreH14 : (PairSavingsPrefix values n two )) (PreH15 : (CanonicalInteriorOneRunPrefix values n blocks )) (PreH16 : (JointPairBlockPrefix values n sad two blocks )) (PreH17 : (CanonicalExamBlockCollectionCertificate values sad two blocks )) (PreH18 : (ExamJointOptimizationCertificate values sad two blocks )) (PreH19 : (ExamOptimizationSummary values sad two blocks )) (PreH20 : (OptimizationSafetyBounds sad two blocks )) (PreH21 : (0 <= sad)) (PreH22 : (sad < n)) (PreH23 : (0 <= two)) (PreH24 : ((2 * two ) <= n)),
-  (Int64Array.full a n values )
+(  (Int64Array.full a n values )
   **  (IntArray.seg ones 0 oc blocks )
   **  (IntArray.undef_seg ones oc n )
+&&
+(FnPtrSpec.cmpi.default))
 |--
-  “ (oc = ((@Zlength Z) (blocks))) ”
+(  “ (oc = ((@Zlength Z) (blocks))) ”
   &&  “ (sizeof(INT) = sizeof(INT)) ”
   &&  “ (k >= two) ”
   &&  “ (n = ((@Zlength Z) (values))) ”
@@ -5907,6 +6376,8 @@ forall (values: (@list Z)) (n: Z) (k: Z) (a: Z) (blocks: (@list Z)) (allone: Z) 
   &&  (IntArray.seg ones 0 oc blocks )
   **  (Int64Array.full a n values )
   **  (IntArray.undef_seg ones oc n )
+&&
+(FnPtrSpec.cmpi.default))
 .
 
 Definition solver_partial_solve_wit_21 :=
@@ -6170,6 +6641,26 @@ Axiom proof_of_solver_safety_wit_102 : solver_safety_wit_102.
 Axiom proof_of_solver_safety_wit_103 : solver_safety_wit_103.
 Axiom proof_of_solver_safety_wit_104 : solver_safety_wit_104.
 Axiom proof_of_solver_safety_wit_105 : solver_safety_wit_105.
+Axiom proof_of_solver_safety_wit_106 : solver_safety_wit_106.
+Axiom proof_of_solver_safety_wit_107 : solver_safety_wit_107.
+Axiom proof_of_solver_safety_wit_108 : solver_safety_wit_108.
+Axiom proof_of_solver_safety_wit_109 : solver_safety_wit_109.
+Axiom proof_of_solver_safety_wit_110 : solver_safety_wit_110.
+Axiom proof_of_solver_safety_wit_111 : solver_safety_wit_111.
+Axiom proof_of_solver_safety_wit_112 : solver_safety_wit_112.
+Axiom proof_of_solver_safety_wit_113 : solver_safety_wit_113.
+Axiom proof_of_solver_safety_wit_114 : solver_safety_wit_114.
+Axiom proof_of_solver_safety_wit_115 : solver_safety_wit_115.
+Axiom proof_of_solver_safety_wit_116 : solver_safety_wit_116.
+Axiom proof_of_solver_safety_wit_117 : solver_safety_wit_117.
+Axiom proof_of_solver_safety_wit_118 : solver_safety_wit_118.
+Axiom proof_of_solver_safety_wit_119 : solver_safety_wit_119.
+Axiom proof_of_solver_safety_wit_120 : solver_safety_wit_120.
+Axiom proof_of_solver_safety_wit_121 : solver_safety_wit_121.
+Axiom proof_of_solver_safety_wit_122 : solver_safety_wit_122.
+Axiom proof_of_solver_safety_wit_123 : solver_safety_wit_123.
+Axiom proof_of_solver_safety_wit_124 : solver_safety_wit_124.
+Axiom proof_of_solver_safety_wit_125 : solver_safety_wit_125.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import Coq.Reals.Reals.
+From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -186,7 +186,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_lit_removable_safety_wit_36 : solver_lit_removable_safety_wit_36.
+Lemma proof_of_solver_lit_removable_safety_wit_40 : solver_lit_removable_safety_wit_40.
 Proof.  LLM_pre_process ltac:(lia || int_auto).
   unfold clause_hdr_word in PreH12.
   apply _derivable1_andp_intros.

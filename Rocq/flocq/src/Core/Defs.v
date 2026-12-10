@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Basic definitions: float and rounding property *)
 
-From Coq Require Import ZArith Reals.
+From Stdlib Require Import ZArith Reals.
 
 Require Import Raux Zaux.
 

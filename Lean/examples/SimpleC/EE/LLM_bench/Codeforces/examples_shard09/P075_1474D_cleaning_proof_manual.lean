@@ -211,8 +211,8 @@ theorem proof_of_solver_safety_wit_6 : solver_safety_wit_6 := by
     | first | exact (proof_of_solver_safety_wit_6_split_goal_1 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values old_pre_i old_okpre_i i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10) | (dump_pre_spatial; exact (proof_of_solver_safety_wit_6_split_goal_1 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values old_pre_i old_okpre_i i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10))
     | first | exact (proof_of_solver_safety_wit_6_split_goal_2 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values old_pre_i old_okpre_i i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10) | (dump_pre_spatial; exact (proof_of_solver_safety_wit_6_split_goal_2 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values old_pre_i old_okpre_i i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10))
 
-theorem proof_of_solver_safety_wit_22_split_goal_1 : solver_safety_wit_22_split_goal_1 := by
-  unfold solver_safety_wit_22_split_goal_1
+theorem proof_of_solver_safety_wit_25_split_goal_1 : solver_safety_wit_25_split_goal_1 := by
+  unfold solver_safety_wit_25_split_goal_1
   intro values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values suf_prefix oksuf_prefix i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   dump_pre_spatial
   have hv := PreH4 (i-1) ⟨by omega,by omega⟩
@@ -222,8 +222,8 @@ theorem proof_of_solver_safety_wit_22_split_goal_1 : solver_safety_wit_22_split_
   try simp only [Int.sub_zero,Int.sub_self,Int.add_sub_cancel]
   omega
 
-theorem proof_of_solver_safety_wit_22_split_goal_2 : solver_safety_wit_22_split_goal_2 := by
-  unfold solver_safety_wit_22_split_goal_2
+theorem proof_of_solver_safety_wit_25_split_goal_2 : solver_safety_wit_25_split_goal_2 := by
+  unfold solver_safety_wit_25_split_goal_2
   intro values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values suf_prefix oksuf_prefix i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   dump_pre_spatial
   have hv := PreH4 (i-1) ⟨by omega,by omega⟩
@@ -233,17 +233,17 @@ theorem proof_of_solver_safety_wit_22_split_goal_2 : solver_safety_wit_22_split_
   try simp only [Int.sub_zero,Int.sub_self,Int.add_sub_cancel]
   omega
 
-theorem proof_of_solver_safety_wit_22 : solver_safety_wit_22 := by
-  unfold solver_safety_wit_22
+theorem proof_of_solver_safety_wit_25 : solver_safety_wit_25 := by
+  unfold solver_safety_wit_25
   right
   intro values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values suf_prefix oksuf_prefix i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   split_pures
   all_goals first
-    | first | exact (proof_of_solver_safety_wit_22_split_goal_1 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values suf_prefix oksuf_prefix i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16) | (dump_pre_spatial; exact (proof_of_solver_safety_wit_22_split_goal_1 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values suf_prefix oksuf_prefix i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16))
-    | first | exact (proof_of_solver_safety_wit_22_split_goal_2 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values suf_prefix oksuf_prefix i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16) | (dump_pre_spatial; exact (proof_of_solver_safety_wit_22_split_goal_2 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values suf_prefix oksuf_prefix i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16))
+    | first | exact (proof_of_solver_safety_wit_25_split_goal_1 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values suf_prefix oksuf_prefix i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16) | (dump_pre_spatial; exact (proof_of_solver_safety_wit_25_split_goal_1 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values suf_prefix oksuf_prefix i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16))
+    | first | exact (proof_of_solver_safety_wit_25_split_goal_2 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values suf_prefix oksuf_prefix i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16) | (dump_pre_spatial; exact (proof_of_solver_safety_wit_25_split_goal_2 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values suf_prefix oksuf_prefix i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16))
 
-theorem proof_of_solver_safety_wit_38_split_goal_1 : solver_safety_wit_38_split_goal_1 := by
-  unfold solver_safety_wit_38_split_goal_1
+theorem proof_of_solver_safety_wit_43_split_goal_1 : solver_safety_wit_43_split_goal_1 := by
+  unfold solver_safety_wit_43_split_goal_1
   intro values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   dump_pre_spatial
   have hv := PreH7 i ⟨by omega,by omega⟩
@@ -253,8 +253,8 @@ theorem proof_of_solver_safety_wit_38_split_goal_1 : solver_safety_wit_38_split_
   try simp only [Int.sub_zero,Int.sub_self,Int.add_sub_cancel]
   omega
 
-theorem proof_of_solver_safety_wit_38_split_goal_2 : solver_safety_wit_38_split_goal_2 := by
-  unfold solver_safety_wit_38_split_goal_2
+theorem proof_of_solver_safety_wit_43_split_goal_2 : solver_safety_wit_43_split_goal_2 := by
+  unfold solver_safety_wit_43_split_goal_2
   intro values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   dump_pre_spatial
   have hv := PreH7 i ⟨by omega,by omega⟩
@@ -264,17 +264,17 @@ theorem proof_of_solver_safety_wit_38_split_goal_2 : solver_safety_wit_38_split_
   try simp only [Int.sub_zero,Int.sub_self,Int.add_sub_cancel]
   omega
 
-theorem proof_of_solver_safety_wit_38 : solver_safety_wit_38 := by
-  unfold solver_safety_wit_38
+theorem proof_of_solver_safety_wit_43 : solver_safety_wit_43 := by
+  unfold solver_safety_wit_43
   right
   intro values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   split_pures
   all_goals first
-    | first | exact (proof_of_solver_safety_wit_38_split_goal_1 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18) | (dump_pre_spatial; exact (proof_of_solver_safety_wit_38_split_goal_1 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18))
-    | first | exact (proof_of_solver_safety_wit_38_split_goal_2 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18) | (dump_pre_spatial; exact (proof_of_solver_safety_wit_38_split_goal_2 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18))
+    | first | exact (proof_of_solver_safety_wit_43_split_goal_1 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18) | (dump_pre_spatial; exact (proof_of_solver_safety_wit_43_split_goal_1 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18))
+    | first | exact (proof_of_solver_safety_wit_43_split_goal_2 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18) | (dump_pre_spatial; exact (proof_of_solver_safety_wit_43_split_goal_2 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18))
 
-theorem proof_of_solver_safety_wit_44_split_goal_1 : solver_safety_wit_44_split_goal_1 := by
-  unfold solver_safety_wit_44_split_goal_1
+theorem proof_of_solver_safety_wit_49_split_goal_1 : solver_safety_wit_49_split_goal_1 := by
+  unfold solver_safety_wit_49_split_goal_1
   intro values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   dump_pre_spatial
   have hv1 := PreH8 (i-1) ⟨by omega,by omega⟩
@@ -285,8 +285,8 @@ theorem proof_of_solver_safety_wit_44_split_goal_1 : solver_safety_wit_44_split_
   try simp only [Int.sub_zero,Int.sub_self,Int.add_sub_cancel]
   omega
 
-theorem proof_of_solver_safety_wit_44_split_goal_2 : solver_safety_wit_44_split_goal_2 := by
-  unfold solver_safety_wit_44_split_goal_2
+theorem proof_of_solver_safety_wit_49_split_goal_2 : solver_safety_wit_49_split_goal_2 := by
+  unfold solver_safety_wit_49_split_goal_2
   intro values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   dump_pre_spatial
   have hv1 := PreH8 (i-1) ⟨by omega,by omega⟩
@@ -297,14 +297,14 @@ theorem proof_of_solver_safety_wit_44_split_goal_2 : solver_safety_wit_44_split_
   try simp only [Int.sub_zero,Int.sub_self,Int.add_sub_cancel]
   omega
 
-theorem proof_of_solver_safety_wit_44 : solver_safety_wit_44 := by
-  unfold solver_safety_wit_44
+theorem proof_of_solver_safety_wit_49 : solver_safety_wit_49 := by
+  unfold solver_safety_wit_49
   right
   intro values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   split_pures
   all_goals first
-    | first | exact (proof_of_solver_safety_wit_44_split_goal_1 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19) | (dump_pre_spatial; exact (proof_of_solver_safety_wit_44_split_goal_1 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19))
-    | first | exact (proof_of_solver_safety_wit_44_split_goal_2 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19) | (dump_pre_spatial; exact (proof_of_solver_safety_wit_44_split_goal_2 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19))
+    | first | exact (proof_of_solver_safety_wit_49_split_goal_1 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19) | (dump_pre_spatial; exact (proof_of_solver_safety_wit_49_split_goal_1 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19))
+    | first | exact (proof_of_solver_safety_wit_49_split_goal_2 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19) | (dump_pre_spatial; exact (proof_of_solver_safety_wit_49_split_goal_2 values a_pre n_pre pre_pre suf_pre okpre_pre oksuf_pre pre_values okpre_values suf_values oksuf_values i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19))
 
 theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
   unfold solver_entail_wit_2

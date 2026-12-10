@@ -3,6 +3,47 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.edit_strings.edit_strings_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module max_edit_string_matches.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (s1_l: (@list Z)),
+ALL (s2_l: (@list Z)),
+ALL (t1_l: (@list Z)),
+ALL (t2_l: (@list Z)),
+HoareFun ([ * i32;  * i32;  * i32;  * i32; i32], i32)%ctype
+  (fun '((_ as s1), ((_ as s2), ((_ as t1), ((_ as t2), (_ as n))))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ ((@Forall Z) (Z.le (0)) s1_l ) ”
+  &&  “ ((@Forall Z) (Z.ge (1)) s1_l ) ”
+  &&  “ ((@Forall Z) (Z.le (0)) s2_l ) ”
+  &&  “ ((@Forall Z) (Z.ge (1)) s2_l ) ”
+  &&  “ ((@Forall Z) (Z.le (0)) t1_l ) ”
+  &&  “ ((@Forall Z) (Z.ge (1)) t1_l ) ”
+  &&  “ ((@Forall Z) (Z.le (0)) t2_l ) ”
+  &&  “ ((@Forall Z) (Z.ge (1)) t2_l ) ”
+  &&  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )))
+  (fun '((_ as s1), ((_ as s2), ((_ as t1), ((_ as t2), (_ as n))))) retval =>
+  (“ (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) retval ) ”
+  &&  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )))
+  F.
+End max_edit_string_matches.
+End Specs.
+
+Module FnPtrSpec.
+Module max_edit_string_matches.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "max_edit_string_matches" ) ) Specs.max_edit_string_matches.default.
+End max_edit_string_matches.
+End FnPtrSpec.
+
 (*----- Function max_edit_string_matches -----*)
 
 Definition max_edit_string_matches_safety_wit_1 :=
@@ -194,6 +235,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
 .
 
 Definition max_edit_string_matches_safety_wit_7 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH15 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c21 )),
+  (IntArray.seg ( &( "cnt21" ) ) 0 (i + 1 ) ((@app Z) (c21) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) (i + 1 ) n )
+  **  (IntArray.seg ( &( "cnt20" ) ) 0 (i + 1 ) ((@app Z) (c20) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) (i + 1 ) n )
+  **  (IntArray.seg ( &( "cnt11" ) ) 0 (i + 1 ) ((@app Z) (c11) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) (i + 1 ) n )
+  **  (IntArray.seg ( &( "cnt10" ) ) 0 (i + 1 ) ((@app Z) (c10) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) (i + 1 ) n )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.undef_full ( &( "seg1" ) ) n )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.undef_full ( &( "seg2" ) ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_8 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH15 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c21 )),
   ((( &( "s1" ) )) # Ptr  |-> s1)
   **  ((( &( "s2" ) )) # Ptr  |-> s2)
@@ -225,7 +299,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_8 :=
+Definition max_edit_string_matches_safety_wit_9 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (n <= 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c21 )),
   ((( &( "s1" ) )) # Ptr  |-> s1)
   **  ((( &( "s2" ) )) # Ptr  |-> s2)
@@ -254,38 +328,6 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
 |--
   “ False ”
-.
-
-Definition max_edit_string_matches_safety_wit_9 :=
-forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (n > 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c21 )),
-  ((( &( "s1" ) )) # Ptr  |-> s1)
-  **  ((( &( "s2" ) )) # Ptr  |-> s2)
-  **  ((( &( "t1" ) )) # Ptr  |-> t1)
-  **  ((( &( "t2" ) )) # Ptr  |-> t2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  (IntArray.full s1 n s1_l )
-  **  (IntArray.full s2 n s2_l )
-  **  (IntArray.full t1 n t1_l )
-  **  (IntArray.full t2 n t2_l )
-  **  (IntArray.undef_full ( &( "seg1" ) ) n )
-  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
-  **  (IntArray.undef_full ( &( "seg2" ) ) n )
-  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
-  **  (IntArray.seg ( &( "cnt10" ) ) 0 i c10 )
-  **  (IntArray.undef_seg ( &( "cnt10" ) ) i n )
-  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
-  **  (IntArray.seg ( &( "cnt11" ) ) 0 i c11 )
-  **  (IntArray.undef_seg ( &( "cnt11" ) ) i n )
-  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
-  **  (IntArray.seg ( &( "cnt20" ) ) 0 i c20 )
-  **  (IntArray.undef_seg ( &( "cnt20" ) ) i n )
-  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
-  **  (IntArray.seg ( &( "cnt21" ) ) 0 i c21 )
-  **  (IntArray.undef_seg ( &( "cnt21" ) ) i n )
-  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition max_edit_string_matches_safety_wit_10 :=
@@ -322,6 +364,38 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
 
 Definition max_edit_string_matches_safety_wit_11 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (n > 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c21 )),
+  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.undef_full ( &( "seg1" ) ) n )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.undef_full ( &( "seg2" ) ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.seg ( &( "cnt10" ) ) 0 i c10 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) i n )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.seg ( &( "cnt11" ) ) 0 i c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) i n )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.seg ( &( "cnt20" ) ) 0 i c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) i n )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.seg ( &( "cnt21" ) ) 0 i c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) i n )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition max_edit_string_matches_safety_wit_12 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (n > 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c21 )),
   (((( &( "seg1" ) ) + (0 * sizeof(INT)))) # Int  |-> 0)
   **  (IntArray.undef_seg ( &( "seg1" ) ) 1 n )
   **  ((( &( "s1" ) )) # Ptr  |-> s1)
@@ -349,7 +423,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_12 :=
+Definition max_edit_string_matches_safety_wit_13 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (n > 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c21 )),
   (IntArray.full s1 n s1_l )
   **  (((( &( "seg1" ) ) + (0 * sizeof(INT)))) # Int  |-> 0)
@@ -378,7 +452,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_13 :=
+Definition max_edit_string_matches_safety_wit_14 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s1_l 0) = 0)) (PreH2 : (n > 0)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH19 : ((@Forall Z) ((@eq Z) (0)) c21 )),
   (IntArray.full s1 n s1_l )
   **  (((( &( "seg1" ) ) + (0 * sizeof(INT)))) # Int  |-> 0)
@@ -407,7 +481,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_14 :=
+Definition max_edit_string_matches_safety_wit_15 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s1_l 0) = 0)) (PreH2 : (n > 0)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH19 : ((@Forall Z) ((@eq Z) (0)) c21 )),
   (IntArray.seg ( &( "cnt10" ) ) 0 i c10 )
@@ -465,7 +539,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth (0 - 0 ) c10 0) + 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_14_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_15_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s1_l 0) = 0)) (PreH2 : (n > 0)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH19 : ((@Forall Z) ((@eq Z) (0)) c21 )),
   (IntArray.seg ( &( "cnt10" ) ) 0 i c10 )
   **  (IntArray.full s1 n s1_l )
@@ -493,7 +567,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth (0 - 0 ) c10 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_14_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_15_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s1_l 0) = 0)) (PreH2 : (n > 0)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH19 : ((@Forall Z) ((@eq Z) (0)) c21 )),
   (IntArray.seg ( &( "cnt10" ) ) 0 i c10 )
   **  (IntArray.full s1 n s1_l )
@@ -521,7 +595,36 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth (0 - 0 ) c10 0) + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_15 :=
+Definition max_edit_string_matches_safety_wit_16 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s1_l 0) = 0)) (PreH2 : (n > 0)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH19 : ((@Forall Z) ((@eq Z) (0)) c21 )),
+  (IntArray.seg ( &( "cnt10" ) ) 0 i c10 )
+  **  (IntArray.full s1 n s1_l )
+  **  (((( &( "seg1" ) ) + (0 * sizeof(INT)))) # Int  |-> 0)
+  **  (IntArray.undef_seg ( &( "seg1" ) ) 1 n )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.undef_full ( &( "seg2" ) ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.seg ( &( "cnt11" ) ) 0 i c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.seg ( &( "cnt20" ) ) 0 i c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.seg ( &( "cnt21" ) ) 0 i c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_17 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s1_l 0) <> 0)) (PreH2 : (n > 0)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH19 : ((@Forall Z) ((@eq Z) (0)) c21 )),
   (IntArray.full s1 n s1_l )
   **  (((( &( "seg1" ) ) + (0 * sizeof(INT)))) # Int  |-> 0)
@@ -550,7 +653,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_16 :=
+Definition max_edit_string_matches_safety_wit_18 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s1_l 0) <> 0)) (PreH2 : (n > 0)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH19 : ((@Forall Z) ((@eq Z) (0)) c21 )),
   (IntArray.seg ( &( "cnt11" ) ) 0 i c11 )
@@ -608,7 +711,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth (0 - 0 ) c11 0) + 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_16_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_18_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s1_l 0) <> 0)) (PreH2 : (n > 0)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH19 : ((@Forall Z) ((@eq Z) (0)) c21 )),
   (IntArray.seg ( &( "cnt11" ) ) 0 i c11 )
   **  (IntArray.full s1 n s1_l )
@@ -636,7 +739,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth (0 - 0 ) c11 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_16_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_18_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s1_l 0) <> 0)) (PreH2 : (n > 0)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH19 : ((@Forall Z) ((@eq Z) (0)) c21 )),
   (IntArray.seg ( &( "cnt11" ) ) 0 i c11 )
   **  (IntArray.full s1 n s1_l )
@@ -664,7 +767,36 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth (0 - 0 ) c11 0) + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_17 :=
+Definition max_edit_string_matches_safety_wit_19 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s1_l 0) <> 0)) (PreH2 : (n > 0)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH19 : ((@Forall Z) ((@eq Z) (0)) c21 )),
+  (IntArray.seg ( &( "cnt11" ) ) 0 i c11 )
+  **  (IntArray.full s1 n s1_l )
+  **  (((( &( "seg1" ) ) + (0 * sizeof(INT)))) # Int  |-> 0)
+  **  (IntArray.undef_seg ( &( "seg1" ) ) 1 n )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.undef_full ( &( "seg2" ) ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.seg ( &( "cnt10" ) ) 0 i c10 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.seg ( &( "cnt20" ) ) 0 i c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.seg ( &( "cnt21" ) ) 0 i c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_20 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s1_l 0) = 0)) (PreH2 : (n > 0)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH19 : ((@Forall Z) ((@eq Z) (0)) c21 )),
   ((( &( "i" ) )) # Int  |->_)
   **  (IntArray.full ( &( "cnt10" ) ) i ((@replace_Znth Z) (0) (((Znth (0 - 0 ) c10 0) + 1 )) (c10)) )
@@ -694,7 +826,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition max_edit_string_matches_safety_wit_18 :=
+Definition max_edit_string_matches_safety_wit_21 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s1_l 0) <> 0)) (PreH2 : (n > 0)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) ((@eq Z) (0)) c10 )) (PreH17 : ((@Forall Z) ((@eq Z) (0)) c11 )) (PreH18 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH19 : ((@Forall Z) ((@eq Z) (0)) c21 )),
   ((( &( "i" ) )) # Int  |->_)
   **  (IntArray.full ( &( "cnt11" ) ) i ((@replace_Znth Z) (0) (((Znth (0 - 0 ) c11 0) + 1 )) (c11)) )
@@ -724,7 +856,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition max_edit_string_matches_safety_wit_19 :=
+Definition max_edit_string_matches_safety_wit_22 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   ((( &( "s1" ) )) # Ptr  |-> s1)
   **  ((( &( "s2" ) )) # Ptr  |-> s2)
@@ -752,102 +884,11 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
 |--
   “ ((i - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i - 1 )) ”
-.
-
-Definition max_edit_string_matches_safety_wit_20 :=
-forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
-  ((( &( "s1" ) )) # Ptr  |-> s1)
-  **  ((( &( "s2" ) )) # Ptr  |-> s2)
-  **  ((( &( "t1" ) )) # Ptr  |-> t1)
-  **  ((( &( "t2" ) )) # Ptr  |-> t2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full s1 n s1_l )
-  **  (IntArray.full s2 n s2_l )
-  **  (IntArray.full t1 n t1_l )
-  **  (IntArray.full t2 n t2_l )
-  **  (IntArray.seg ( &( "seg1" ) ) 0 i sg1 )
-  **  (IntArray.undef_seg ( &( "seg1" ) ) i n )
-  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
-  **  (IntArray.undef_full ( &( "seg2" ) ) n )
-  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
-  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
-  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
-  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
-  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
-  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
-  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
-  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
-  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition max_edit_string_matches_safety_wit_21 :=
-forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
-  (IntArray.full t1 n t1_l )
-  **  ((( &( "s1" ) )) # Ptr  |-> s1)
-  **  ((( &( "s2" ) )) # Ptr  |-> s2)
-  **  ((( &( "t1" ) )) # Ptr  |-> t1)
-  **  ((( &( "t2" ) )) # Ptr  |-> t2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full s1 n s1_l )
-  **  (IntArray.full s2 n s2_l )
-  **  (IntArray.full t2 n t2_l )
-  **  (IntArray.seg ( &( "seg1" ) ) 0 i sg1 )
-  **  (IntArray.undef_seg ( &( "seg1" ) ) i n )
-  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
-  **  (IntArray.undef_full ( &( "seg2" ) ) n )
-  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
-  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
-  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
-  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
-  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
-  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
-  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
-  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
-  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition max_edit_string_matches_safety_wit_22 :=
-forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth (i - 1 ) t1_l 0) = 1)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
-  (IntArray.full t1 n t1_l )
-  **  ((( &( "s1" ) )) # Ptr  |-> s1)
-  **  ((( &( "s2" ) )) # Ptr  |-> s2)
-  **  ((( &( "t1" ) )) # Ptr  |-> t1)
-  **  ((( &( "t2" ) )) # Ptr  |-> t2)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.full s1 n s1_l )
-  **  (IntArray.full s2 n s2_l )
-  **  (IntArray.full t2 n t2_l )
-  **  (IntArray.seg ( &( "seg1" ) ) 0 i sg1 )
-  **  (IntArray.undef_seg ( &( "seg1" ) ) i n )
-  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
-  **  (IntArray.undef_full ( &( "seg2" ) ) n )
-  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
-  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
-  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
-  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
-  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
-  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
-  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
-  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
-  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition max_edit_string_matches_safety_wit_23 :=
-forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth i t1_l 0) = 1)) (PreH2 : ((Znth (i - 1 ) t1_l 0) = 1)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) c10 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH18 : ((@Forall Z) (Z.le (0)) c11 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH20 : ((@Forall Z) (Z.le (0)) c20 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH22 : ((@Forall Z) (Z.le (0)) c21 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH25 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH26 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
-  (IntArray.full t1 n t1_l )
-  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
+  ((( &( "s1" ) )) # Ptr  |-> s1)
   **  ((( &( "s2" ) )) # Ptr  |-> s2)
   **  ((( &( "t1" ) )) # Ptr  |-> t1)
   **  ((( &( "t2" ) )) # Ptr  |-> t2)
@@ -855,6 +896,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (IntArray.full s1 n s1_l )
   **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
   **  (IntArray.full t2 n t2_l )
   **  (IntArray.seg ( &( "seg1" ) ) 0 i sg1 )
   **  (IntArray.undef_seg ( &( "seg1" ) ) i n )
@@ -870,12 +912,12 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   **  (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
 |--
-  “ ((i - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i - 1 )) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition max_edit_string_matches_safety_wit_24 :=
-forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth i t1_l 0) = 1)) (PreH2 : ((Znth (i - 1 ) t1_l 0) = 1)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) c10 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH18 : ((@Forall Z) (Z.le (0)) c11 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH20 : ((@Forall Z) (Z.le (0)) c20 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH22 : ((@Forall Z) (Z.le (0)) c21 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH25 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH26 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   (IntArray.full t1 n t1_l )
   **  ((( &( "s1" ) )) # Ptr  |-> s1)
   **  ((( &( "s2" ) )) # Ptr  |-> s2)
@@ -905,6 +947,96 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
 .
 
 Definition max_edit_string_matches_safety_wit_25 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth (i - 1 ) t1_l 0) = 1)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
+  (IntArray.full t1 n t1_l )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.seg ( &( "seg1" ) ) 0 i sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) i n )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.undef_full ( &( "seg2" ) ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_26 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth i t1_l 0) = 1)) (PreH2 : ((Znth (i - 1 ) t1_l 0) = 1)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) c10 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH18 : ((@Forall Z) (Z.le (0)) c11 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH20 : ((@Forall Z) (Z.le (0)) c20 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH22 : ((@Forall Z) (Z.le (0)) c21 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH25 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH26 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
+  (IntArray.full t1 n t1_l )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.seg ( &( "seg1" ) ) 0 i sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) i n )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.undef_full ( &( "seg2" ) ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ ((i - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i - 1 )) ”
+.
+
+Definition max_edit_string_matches_safety_wit_27 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth i t1_l 0) = 1)) (PreH2 : ((Znth (i - 1 ) t1_l 0) = 1)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) c10 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH18 : ((@Forall Z) (Z.le (0)) c11 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH20 : ((@Forall Z) (Z.le (0)) c20 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH22 : ((@Forall Z) (Z.le (0)) c21 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH25 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH26 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
+  (IntArray.full t1 n t1_l )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.seg ( &( "seg1" ) ) 0 i sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) i n )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.undef_full ( &( "seg2" ) ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_28 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block1: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= i)) (PreH4 : (i <= n)) (PreH5 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH6 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH7 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH9 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) c10 )) (PreH14 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH15 : ((@Forall Z) (Z.le (0)) c11 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH17 : ((@Forall Z) (Z.le (0)) c20 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH19 : ((@Forall Z) (Z.le (0)) c21 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH21 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH23 : (i < n)) (PreH24 : (0 <= block1)) (PreH25 : (block1 <= i)) (PreH26 : (block1 = ((@Znth Z) (i) (sg1) (0)))) (PreH27 : (EditSegmentMeaning t1_l (i + 1 ) sg1 )) (PreH28 : (EditCountsMeaning s1_l t1_l n i c10 c11 )),
   (IntArray.full s1 n s1_l )
   **  ((( &( "s1" ) )) # Ptr  |-> s1)
@@ -935,7 +1067,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_26 :=
+Definition max_edit_string_matches_safety_wit_29 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block1: Z)  (PreH1 : ((Znth i s1_l 0) = 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (i < n)) (PreH25 : (0 <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Z) (i) (sg1) (0)))) (PreH28 : (EditSegmentMeaning t1_l (i + 1 ) sg1 )) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11 )),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
@@ -997,7 +1129,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth block1 c10 0) + 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_26_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_29_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block1: Z)  (PreH1 : ((Znth i s1_l 0) = 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (i < n)) (PreH25 : (0 <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Z) (i) (sg1) (0)))) (PreH28 : (EditSegmentMeaning t1_l (i + 1 ) sg1 )) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11 )),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full s1 n s1_l )
@@ -1027,7 +1159,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth block1 c10 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_26_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_29_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block1: Z)  (PreH1 : ((Znth i s1_l 0) = 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (i < n)) (PreH25 : (0 <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Z) (i) (sg1) (0)))) (PreH28 : (EditSegmentMeaning t1_l (i + 1 ) sg1 )) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11 )),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full s1 n s1_l )
@@ -1057,7 +1189,38 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth block1 c10 0) + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_27 :=
+Definition max_edit_string_matches_safety_wit_30 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block1: Z)  (PreH1 : ((Znth i s1_l 0) = 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (i < n)) (PreH25 : (0 <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Z) (i) (sg1) (0)))) (PreH28 : (EditSegmentMeaning t1_l (i + 1 ) sg1 )) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11 )),
+  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.full s1 n s1_l )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "block1" ) )) # Int  |-> block1)
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.seg ( &( "seg1" ) ) 0 (i + 1 ) sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) (i + 1 ) n )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.undef_full ( &( "seg2" ) ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_31 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block1: Z)  (PreH1 : ((Znth i s1_l 0) <> 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (i < n)) (PreH25 : (0 <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Z) (i) (sg1) (0)))) (PreH28 : (EditSegmentMeaning t1_l (i + 1 ) sg1 )) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11 )),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -1119,7 +1282,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth block1 c11 0) + 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_27_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_31_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block1: Z)  (PreH1 : ((Znth i s1_l 0) <> 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (i < n)) (PreH25 : (0 <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Z) (i) (sg1) (0)))) (PreH28 : (EditSegmentMeaning t1_l (i + 1 ) sg1 )) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11 )),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
   **  (IntArray.full s1 n s1_l )
@@ -1149,7 +1312,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth block1 c11 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_27_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_31_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block1: Z)  (PreH1 : ((Znth i s1_l 0) <> 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (i < n)) (PreH25 : (0 <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Z) (i) (sg1) (0)))) (PreH28 : (EditSegmentMeaning t1_l (i + 1 ) sg1 )) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11 )),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
   **  (IntArray.full s1 n s1_l )
@@ -1179,7 +1342,38 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth block1 c11 0) + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_28 :=
+Definition max_edit_string_matches_safety_wit_32 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block1: Z)  (PreH1 : ((Znth i s1_l 0) <> 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (i < n)) (PreH25 : (0 <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Z) (i) (sg1) (0)))) (PreH28 : (EditSegmentMeaning t1_l (i + 1 ) sg1 )) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11 )),
+  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.full s1 n s1_l )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "block1" ) )) # Int  |-> block1)
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.seg ( &( "seg1" ) ) 0 (i + 1 ) sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) (i + 1 ) n )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.undef_full ( &( "seg2" ) ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_33 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block1: Z)  (PreH1 : ((Znth i s1_l 0) = 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (i < n)) (PreH25 : (0 <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Z) (i) (sg1) (0)))) (PreH28 : (EditSegmentMeaning t1_l (i + 1 ) sg1 )) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11 )),
   (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (block1) (((Znth block1 c10 0) + 1 )) (c10)) )
   **  (IntArray.full s1 n s1_l )
@@ -1209,7 +1403,37 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_29 :=
+Definition max_edit_string_matches_safety_wit_34 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block1: Z)  (PreH1 : ((Znth i s1_l 0) = 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (i < n)) (PreH25 : (0 <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Z) (i) (sg1) (0)))) (PreH28 : (EditSegmentMeaning t1_l (i + 1 ) sg1 )) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11 )),
+  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (block1) (((Znth block1 c10 0) + 1 )) (c10)) )
+  **  (IntArray.full s1 n s1_l )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.seg ( &( "seg1" ) ) 0 (i + 1 ) sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) (i + 1 ) n )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.undef_full ( &( "seg2" ) ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_35 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block1: Z)  (PreH1 : ((Znth i s1_l 0) <> 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (i < n)) (PreH25 : (0 <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Z) (i) (sg1) (0)))) (PreH28 : (EditSegmentMeaning t1_l (i + 1 ) sg1 )) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11 )),
   (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (block1) (((Znth block1 c11 0) + 1 )) (c11)) )
   **  (IntArray.full s1 n s1_l )
@@ -1239,7 +1463,37 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_30 :=
+Definition max_edit_string_matches_safety_wit_36 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block1: Z)  (PreH1 : ((Znth i s1_l 0) <> 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (i < n)) (PreH25 : (0 <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Z) (i) (sg1) (0)))) (PreH28 : (EditSegmentMeaning t1_l (i + 1 ) sg1 )) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11 )),
+  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (block1) (((Znth block1 c11 0) + 1 )) (c11)) )
+  **  (IntArray.full s1 n s1_l )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.seg ( &( "seg1" ) ) 0 (i + 1 ) sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) (i + 1 ) n )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.undef_full ( &( "seg2" ) ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_37 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   ((( &( "s1" ) )) # Ptr  |-> s1)
   **  ((( &( "s2" ) )) # Ptr  |-> s2)
@@ -1268,7 +1522,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_31 :=
+Definition max_edit_string_matches_safety_wit_38 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   ((( &( "s1" ) )) # Ptr  |-> s1)
   **  ((( &( "s2" ) )) # Ptr  |-> s2)
@@ -1297,7 +1551,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_32 :=
+Definition max_edit_string_matches_safety_wit_39 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   (((( &( "seg2" ) ) + (0 * sizeof(INT)))) # Int  |-> 0)
   **  (IntArray.undef_seg ( &( "seg2" ) ) 1 n )
@@ -1326,7 +1580,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_33 :=
+Definition max_edit_string_matches_safety_wit_40 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   (IntArray.full s2 n s2_l )
   **  (((( &( "seg2" ) ) + (0 * sizeof(INT)))) # Int  |-> 0)
@@ -1355,7 +1609,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_34 :=
+Definition max_edit_string_matches_safety_wit_41 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s2_l 0) = 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   (IntArray.full s2 n s2_l )
   **  (((( &( "seg2" ) ) + (0 * sizeof(INT)))) # Int  |-> 0)
@@ -1384,7 +1638,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_35 :=
+Definition max_edit_string_matches_safety_wit_42 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s2_l 0) = 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
@@ -1442,7 +1696,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth 0 c20 0) + 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_35_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_42_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s2_l 0) = 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
   **  (IntArray.full s2 n s2_l )
@@ -1470,7 +1724,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth 0 c20 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_35_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_42_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s2_l 0) = 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
   **  (IntArray.full s2 n s2_l )
@@ -1498,7 +1752,36 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth 0 c20 0) + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_36 :=
+Definition max_edit_string_matches_safety_wit_43 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s2_l 0) = 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
+  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.full s2 n s2_l )
+  **  (((( &( "seg2" ) ) + (0 * sizeof(INT)))) # Int  |-> 0)
+  **  (IntArray.undef_seg ( &( "seg2" ) ) 1 n )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.seg ( &( "seg1" ) ) 0 i sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_44 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s2_l 0) <> 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   (IntArray.full s2 n s2_l )
   **  (((( &( "seg2" ) ) + (0 * sizeof(INT)))) # Int  |-> 0)
@@ -1527,7 +1810,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_37 :=
+Definition max_edit_string_matches_safety_wit_45 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s2_l 0) <> 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -1585,7 +1868,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth 0 c21 0) + 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_37_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_45_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s2_l 0) <> 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full s2 n s2_l )
@@ -1613,7 +1896,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth 0 c21 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_37_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_45_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s2_l 0) <> 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full s2 n s2_l )
@@ -1641,7 +1924,36 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth 0 c21 0) + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_38 :=
+Definition max_edit_string_matches_safety_wit_46 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s2_l 0) <> 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
+  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.full s2 n s2_l )
+  **  (((( &( "seg2" ) ) + (0 * sizeof(INT)))) # Int  |-> 0)
+  **  (IntArray.undef_seg ( &( "seg2" ) ) 1 n )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.seg ( &( "seg1" ) ) 0 i sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_47 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s2_l 0) = 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   ((( &( "i" ) )) # Int  |->_)
   **  (IntArray.full ( &( "cnt20" ) ) n ((@replace_Znth Z) (0) (((Znth 0 c20 0) + 1 )) (c20)) )
@@ -1671,7 +1983,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition max_edit_string_matches_safety_wit_39 :=
+Definition max_edit_string_matches_safety_wit_48 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth 0 s2_l 0) <> 0)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : ((@Forall Z) ((@eq Z) (0)) c20 )) (PreH24 : ((@Forall Z) ((@eq Z) (0)) c21 )) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11 )),
   ((( &( "i" ) )) # Int  |->_)
   **  (IntArray.full ( &( "cnt21" ) ) n ((@replace_Znth Z) (0) (((Znth 0 c21 0) + 1 )) (c21)) )
@@ -1701,7 +2013,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition max_edit_string_matches_safety_wit_40 :=
+Definition max_edit_string_matches_safety_wit_49 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21 )),
   ((( &( "s1" ) )) # Ptr  |-> s1)
   **  ((( &( "s2" ) )) # Ptr  |-> s2)
@@ -1731,7 +2043,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_41 :=
+Definition max_edit_string_matches_safety_wit_50 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21 )),
   ((( &( "s1" ) )) # Ptr  |-> s1)
   **  ((( &( "s2" ) )) # Ptr  |-> s2)
@@ -1761,7 +2073,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition max_edit_string_matches_safety_wit_42 :=
+Definition max_edit_string_matches_safety_wit_51 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21 )),
   (IntArray.full t2 n t2_l )
   **  ((( &( "s1" ) )) # Ptr  |-> s1)
@@ -1791,7 +2103,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition max_edit_string_matches_safety_wit_43 :=
+Definition max_edit_string_matches_safety_wit_52 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth (i - 1 ) t2_l 0) = 1)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH24 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21 )),
   (IntArray.full t2 n t2_l )
   **  ((( &( "s1" ) )) # Ptr  |-> s1)
@@ -1821,7 +2133,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition max_edit_string_matches_safety_wit_44 :=
+Definition max_edit_string_matches_safety_wit_53 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth i t2_l 0) = 1)) (PreH2 : ((Znth (i - 1 ) t2_l 0) = 1)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) c10 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH18 : ((@Forall Z) (Z.le (0)) c11 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH20 : ((@Forall Z) (Z.le (0)) c20 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH22 : ((@Forall Z) (Z.le (0)) c21 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH24 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH25 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21 )),
   (IntArray.full t2 n t2_l )
   **  ((( &( "s1" ) )) # Ptr  |-> s1)
@@ -1851,7 +2163,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_45 :=
+Definition max_edit_string_matches_safety_wit_54 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : ((Znth i t2_l 0) = 1)) (PreH2 : ((Znth (i - 1 ) t2_l 0) = 1)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) c10 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH18 : ((@Forall Z) (Z.le (0)) c11 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH20 : ((@Forall Z) (Z.le (0)) c20 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH22 : ((@Forall Z) (Z.le (0)) c21 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH24 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH25 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21 )),
   (IntArray.full t2 n t2_l )
   **  ((( &( "s1" ) )) # Ptr  |-> s1)
@@ -1881,7 +2193,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition max_edit_string_matches_safety_wit_46 :=
+Definition max_edit_string_matches_safety_wit_55 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block2: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= i)) (PreH4 : (i <= n)) (PreH5 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH6 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH7 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH9 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) c10 )) (PreH14 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH15 : ((@Forall Z) (Z.le (0)) c11 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH17 : ((@Forall Z) (Z.le (0)) c20 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH19 : ((@Forall Z) (Z.le (0)) c21 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH21 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH22 : (i < n)) (PreH23 : (0 <= block2)) (PreH24 : (block2 <= i)) (PreH25 : (block2 = ((@Znth Z) (i) (sg2) (0)))) (PreH26 : (EditSegmentMeaning t2_l (i + 1 ) sg2 )) (PreH27 : (EditCountsMeaning s2_l t2_l n i c20 c21 )),
   (IntArray.full s2 n s2_l )
   **  ((( &( "s1" ) )) # Ptr  |-> s1)
@@ -1912,7 +2224,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_47 :=
+Definition max_edit_string_matches_safety_wit_56 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block2: Z)  (PreH1 : ((Znth i s2_l 0) = 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (i < n)) (PreH24 : (0 <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Z) (i) (sg2) (0)))) (PreH27 : (EditSegmentMeaning t2_l (i + 1 ) sg2 )) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21 )),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
@@ -1974,7 +2286,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth block2 c20 0) + 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_47_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_56_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block2: Z)  (PreH1 : ((Znth i s2_l 0) = 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (i < n)) (PreH24 : (0 <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Z) (i) (sg2) (0)))) (PreH27 : (EditSegmentMeaning t2_l (i + 1 ) sg2 )) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21 )),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
   **  (IntArray.full s2 n s2_l )
@@ -2004,7 +2316,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth block2 c20 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_47_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_56_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block2: Z)  (PreH1 : ((Znth i s2_l 0) = 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (i < n)) (PreH24 : (0 <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Z) (i) (sg2) (0)))) (PreH27 : (EditSegmentMeaning t2_l (i + 1 ) sg2 )) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21 )),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
   **  (IntArray.full s2 n s2_l )
@@ -2034,7 +2346,38 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth block2 c20 0) + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_48 :=
+Definition max_edit_string_matches_safety_wit_57 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block2: Z)  (PreH1 : ((Znth i s2_l 0) = 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (i < n)) (PreH24 : (0 <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Z) (i) (sg2) (0)))) (PreH27 : (EditSegmentMeaning t2_l (i + 1 ) sg2 )) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21 )),
+  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.full s2 n s2_l )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "block2" ) )) # Int  |-> block2)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.seg ( &( "seg2" ) ) 0 (i + 1 ) sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) (i + 1 ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_58 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block2: Z)  (PreH1 : ((Znth i s2_l 0) <> 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (i < n)) (PreH24 : (0 <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Z) (i) (sg2) (0)))) (PreH27 : (EditSegmentMeaning t2_l (i + 1 ) sg2 )) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21 )),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -2096,7 +2439,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth block2 c21 0) + 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_48_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_58_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block2: Z)  (PreH1 : ((Znth i s2_l 0) <> 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (i < n)) (PreH24 : (0 <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Z) (i) (sg2) (0)))) (PreH27 : (EditSegmentMeaning t2_l (i + 1 ) sg2 )) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21 )),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full s2 n s2_l )
@@ -2126,7 +2469,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth block2 c21 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_48_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_58_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block2: Z)  (PreH1 : ((Znth i s2_l 0) <> 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (i < n)) (PreH24 : (0 <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Z) (i) (sg2) (0)))) (PreH27 : (EditSegmentMeaning t2_l (i + 1 ) sg2 )) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21 )),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full s2 n s2_l )
@@ -2156,7 +2499,38 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth block2 c21 0) + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_49 :=
+Definition max_edit_string_matches_safety_wit_59 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block2: Z)  (PreH1 : ((Znth i s2_l 0) <> 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (i < n)) (PreH24 : (0 <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Z) (i) (sg2) (0)))) (PreH27 : (EditSegmentMeaning t2_l (i + 1 ) sg2 )) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21 )),
+  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.full s2 n s2_l )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "block2" ) )) # Int  |-> block2)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.seg ( &( "seg2" ) ) 0 (i + 1 ) sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) (i + 1 ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_60 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block2: Z)  (PreH1 : ((Znth i s2_l 0) = 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (i < n)) (PreH24 : (0 <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Z) (i) (sg2) (0)))) (PreH27 : (EditSegmentMeaning t2_l (i + 1 ) sg2 )) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21 )),
   (IntArray.full ( &( "cnt20" ) ) n ((@replace_Znth Z) (block2) (((Znth block2 c20 0) + 1 )) (c20)) )
   **  (IntArray.full s2 n s2_l )
@@ -2186,7 +2560,37 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_50 :=
+Definition max_edit_string_matches_safety_wit_61 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block2: Z)  (PreH1 : ((Znth i s2_l 0) = 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (i < n)) (PreH24 : (0 <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Z) (i) (sg2) (0)))) (PreH27 : (EditSegmentMeaning t2_l (i + 1 ) sg2 )) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21 )),
+  (IntArray.full ( &( "cnt20" ) ) n ((@replace_Znth Z) (block2) (((Znth block2 c20 0) + 1 )) (c20)) )
+  **  (IntArray.full s2 n s2_l )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.seg ( &( "seg2" ) ) 0 (i + 1 ) sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) (i + 1 ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_62 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block2: Z)  (PreH1 : ((Znth i s2_l 0) <> 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (i < n)) (PreH24 : (0 <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Z) (i) (sg2) (0)))) (PreH27 : (EditSegmentMeaning t2_l (i + 1 ) sg2 )) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21 )),
   (IntArray.full ( &( "cnt21" ) ) n ((@replace_Znth Z) (block2) (((Znth block2 c21 0) + 1 )) (c21)) )
   **  (IntArray.full s2 n s2_l )
@@ -2216,7 +2620,37 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_51 :=
+Definition max_edit_string_matches_safety_wit_63 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z) (block2: Z)  (PreH1 : ((Znth i s2_l 0) <> 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (i < n)) (PreH24 : (0 <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Z) (i) (sg2) (0)))) (PreH27 : (EditSegmentMeaning t2_l (i + 1 ) sg2 )) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21 )),
+  (IntArray.full ( &( "cnt21" ) ) n ((@replace_Znth Z) (block2) (((Znth block2 c21 0) + 1 )) (c21)) )
+  **  (IntArray.full s2 n s2_l )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.seg ( &( "seg2" ) ) 0 (i + 1 ) sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) (i + 1 ) n )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_64 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21 )),
   ((( &( "ans" ) )) # Int  |->_)
   **  ((( &( "s1" ) )) # Ptr  |-> s1)
@@ -2246,7 +2680,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_52 :=
+Definition max_edit_string_matches_safety_wit_65 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH7 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH8 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH10 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) c10 )) (PreH15 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH16 : ((@Forall Z) (Z.le (0)) c11 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH18 : ((@Forall Z) (Z.le (0)) c20 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH20 : ((@Forall Z) (Z.le (0)) c21 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11 )) (PreH23 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21 )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "ans" ) )) # Int  |-> 0)
@@ -2277,7 +2711,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_53 :=
+Definition max_edit_string_matches_safety_wit_66 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= ans)) (PreH6 : (ans <= i)) (PreH7 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH8 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH9 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH11 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) c10 )) (PreH16 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH17 : ((@Forall Z) (Z.le (0)) c11 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH19 : ((@Forall Z) (Z.le (0)) c20 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH21 : ((@Forall Z) (Z.le (0)) c21 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH23 : (EditSegmentMeaning t1_l n sg1 )) (PreH24 : (EditSegmentMeaning t2_l n sg2 )) (PreH25 : (((@Zlength Z) (prefix1)) = i)) (PreH26 : (((@Zlength Z) (prefix2)) = i)) (PreH27 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH28 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH29 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH30 : (i < n)) (PreH31 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH32 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH33 : (0 <= a)) (PreH34 : (a < n)) (PreH35 : (0 <= b)) (PreH36 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  ((( &( "s1" ) )) # Ptr  |-> s1)
@@ -2309,7 +2743,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_54 :=
+Definition max_edit_string_matches_safety_wit_67 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= ans)) (PreH7 : (ans <= i)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) c10 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH18 : ((@Forall Z) (Z.le (0)) c11 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH20 : ((@Forall Z) (Z.le (0)) c20 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH22 : ((@Forall Z) (Z.le (0)) c21 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH24 : (EditSegmentMeaning t1_l n sg1 )) (PreH25 : (EditSegmentMeaning t2_l n sg2 )) (PreH26 : (((@Zlength Z) (prefix1)) = i)) (PreH27 : (((@Zlength Z) (prefix2)) = i)) (PreH28 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH29 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH30 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH31 : (i < n)) (PreH32 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH33 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH34 : (0 <= a)) (PreH35 : (a < n)) (PreH36 : (0 <= b)) (PreH37 : (b < n)),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
   **  (IntArray.full ( &( "cnt10" ) ) n c10 )
@@ -2341,7 +2775,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_55 :=
+Definition max_edit_string_matches_safety_wit_68 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c20 0) > 0)) (PreH2 : ((Znth a c10 0) > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
   **  (IntArray.full ( &( "cnt10" ) ) n c10 )
@@ -2373,7 +2807,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (ans + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_56 :=
+Definition max_edit_string_matches_safety_wit_69 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c20 0) > 0)) (PreH2 : ((Znth a c10 0) > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
+  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_70 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c20 0) > 0)) (PreH2 : ((Znth a c10 0) > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
@@ -2437,7 +2903,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth a c10 0) - 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_56_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_70_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c20 0) > 0)) (PreH2 : ((Znth a c10 0) > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full ( &( "cnt20" ) ) n c20 )
@@ -2468,7 +2934,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth a c10 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_56_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_70_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c20 0) > 0)) (PreH2 : ((Znth a c10 0) > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full ( &( "cnt20" ) ) n c20 )
@@ -2499,7 +2965,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth a c10 0) - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_57 :=
+Definition max_edit_string_matches_safety_wit_71 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c20 0) > 0)) (PreH2 : ((Znth a c10 0) > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
+  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> (ans + 1 ))
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_72 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c20 0) > 0)) (PreH2 : ((Znth a c10 0) > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
@@ -2563,7 +3061,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth b c20 0) - 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_57_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_72_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c20 0) > 0)) (PreH2 : ((Znth a c10 0) > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
   **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
@@ -2594,7 +3092,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth b c20 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_57_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_72_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c20 0) > 0)) (PreH2 : ((Znth a c10 0) > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
   **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
@@ -2625,7 +3123,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth b c20 0) - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_58 :=
+Definition max_edit_string_matches_safety_wit_73 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c20 0) > 0)) (PreH2 : ((Znth a c10 0) > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
+  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> (ans + 1 ))
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_74 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= ans)) (PreH7 : (ans <= i)) (PreH8 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH9 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH10 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH12 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) c10 )) (PreH17 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH18 : ((@Forall Z) (Z.le (0)) c11 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH20 : ((@Forall Z) (Z.le (0)) c20 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH22 : ((@Forall Z) (Z.le (0)) c21 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH24 : (EditSegmentMeaning t1_l n sg1 )) (PreH25 : (EditSegmentMeaning t2_l n sg2 )) (PreH26 : (((@Zlength Z) (prefix1)) = i)) (PreH27 : (((@Zlength Z) (prefix2)) = i)) (PreH28 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH29 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH30 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH31 : (i < n)) (PreH32 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH33 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH34 : (0 <= a)) (PreH35 : (a < n)) (PreH36 : (0 <= b)) (PreH37 : (b < n)),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
   **  (IntArray.full ( &( "cnt10" ) ) n c10 )
@@ -2657,7 +3187,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_59 :=
+Definition max_edit_string_matches_safety_wit_75 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c20 0) <= 0)) (PreH2 : ((Znth a c10 0) > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
   **  (IntArray.full ( &( "cnt20" ) ) n c20 )
@@ -2689,7 +3219,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_60 :=
+Definition max_edit_string_matches_safety_wit_76 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c11 0) > 0)) (PreH2 : ((Znth b c20 0) <= 0)) (PreH3 : ((Znth a c10 0) > 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -2721,7 +3251,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_61 :=
+Definition max_edit_string_matches_safety_wit_77 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c11 0) > 0)) (PreH2 : ((Znth a c10 0) <= 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -2753,7 +3283,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_62 :=
+Definition max_edit_string_matches_safety_wit_78 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -2785,7 +3315,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (ans + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_63 :=
+Definition max_edit_string_matches_safety_wit_79 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
+  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_80 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -2817,7 +3379,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (ans + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_64 :=
+Definition max_edit_string_matches_safety_wit_81 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
+  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_82 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -2881,7 +3475,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth a c11 0) - 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_64_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_82_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
   **  (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -2912,7 +3506,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth a c11 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_64_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_82_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
   **  (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -2943,7 +3537,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth a c11 0) - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_65 :=
+Definition max_edit_string_matches_safety_wit_83 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
+  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> (ans + 1 ))
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_84 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -3007,7 +3633,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth a c11 0) - 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_65_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_84_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
   **  (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -3038,7 +3664,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth a c11 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_65_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_84_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
   **  (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -3069,7 +3695,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth a c11 0) - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_66 :=
+Definition max_edit_string_matches_safety_wit_85 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
+  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> (ans + 1 ))
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_86 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -3133,7 +3791,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth b c21 0) - 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_66_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_86_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
@@ -3164,7 +3822,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth b c21 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_66_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_86_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
@@ -3195,7 +3853,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth b c21 0) - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_67 :=
+Definition max_edit_string_matches_safety_wit_87 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
+  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> (ans + 1 ))
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_88 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -3259,7 +3949,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth b c21 0) - 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_67_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_88_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
@@ -3290,7 +3980,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth b c21 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_67_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_88_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
@@ -3321,7 +4011,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth b c21 0) - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_68 :=
+Definition max_edit_string_matches_safety_wit_89 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
+  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> (ans + 1 ))
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_90 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c11 0) <= 0)) (PreH2 : ((Znth b c20 0) <= 0)) (PreH3 : ((Znth a c10 0) > 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -3353,7 +4075,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_69 :=
+Definition max_edit_string_matches_safety_wit_91 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c11 0) <= 0)) (PreH2 : ((Znth a c10 0) <= 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -3385,7 +4107,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_70 :=
+Definition max_edit_string_matches_safety_wit_92 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) <= 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -3417,7 +4139,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_71 :=
+Definition max_edit_string_matches_safety_wit_93 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) <= 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -3449,7 +4171,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_edit_string_matches_safety_wit_72 :=
+Definition max_edit_string_matches_safety_wit_94 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -3480,7 +4202,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ False ”
 .
 
-Definition max_edit_string_matches_safety_wit_73 :=
+Definition max_edit_string_matches_safety_wit_95 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -3511,7 +4233,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ False ”
 .
 
-Definition max_edit_string_matches_safety_wit_74 :=
+Definition max_edit_string_matches_safety_wit_96 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth a c10 0) <= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -3542,7 +4264,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ False ”
 .
 
-Definition max_edit_string_matches_safety_wit_75 :=
+Definition max_edit_string_matches_safety_wit_97 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth b c20 0) <= 0)) (PreH5 : ((Znth a c10 0) > 0)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH18 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH19 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH20 : ((@Forall Z) (Z.le (0)) c10 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH22 : ((@Forall Z) (Z.le (0)) c11 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH24 : ((@Forall Z) (Z.le (0)) c20 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH26 : ((@Forall Z) (Z.le (0)) c21 )) (PreH27 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH28 : (EditSegmentMeaning t1_l n sg1 )) (PreH29 : (EditSegmentMeaning t2_l n sg2 )) (PreH30 : (((@Zlength Z) (prefix1)) = i)) (PreH31 : (((@Zlength Z) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH34 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH37 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH38 : (0 <= a)) (PreH39 : (a < n)) (PreH40 : (0 <= b)) (PreH41 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -3573,7 +4295,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ False ”
 .
 
-Definition max_edit_string_matches_safety_wit_76 :=
+Definition max_edit_string_matches_safety_wit_98 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
@@ -3637,7 +4359,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth a c10 0) - 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_76_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_98_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -3668,7 +4390,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth a c10 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_76_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_98_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -3699,7 +4421,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth a c10 0) - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_77 :=
+Definition max_edit_string_matches_safety_wit_99 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
+  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_100 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth b c20 0) <= 0)) (PreH5 : ((Znth a c10 0) > 0)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH18 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH19 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH20 : ((@Forall Z) (Z.le (0)) c10 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH22 : ((@Forall Z) (Z.le (0)) c11 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH24 : ((@Forall Z) (Z.le (0)) c20 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH26 : ((@Forall Z) (Z.le (0)) c21 )) (PreH27 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH28 : (EditSegmentMeaning t1_l n sg1 )) (PreH29 : (EditSegmentMeaning t2_l n sg2 )) (PreH30 : (((@Zlength Z) (prefix1)) = i)) (PreH31 : (((@Zlength Z) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH34 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH37 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH38 : (0 <= a)) (PreH39 : (a < n)) (PreH40 : (0 <= b)) (PreH41 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
@@ -3763,7 +4517,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth a c10 0) - 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_77_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_100_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth b c20 0) <= 0)) (PreH5 : ((Znth a c10 0) > 0)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH18 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH19 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH20 : ((@Forall Z) (Z.le (0)) c10 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH22 : ((@Forall Z) (Z.le (0)) c11 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH24 : ((@Forall Z) (Z.le (0)) c20 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH26 : ((@Forall Z) (Z.le (0)) c21 )) (PreH27 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH28 : (EditSegmentMeaning t1_l n sg1 )) (PreH29 : (EditSegmentMeaning t2_l n sg2 )) (PreH30 : (((@Zlength Z) (prefix1)) = i)) (PreH31 : (((@Zlength Z) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH34 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH37 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH38 : (0 <= a)) (PreH39 : (a < n)) (PreH40 : (0 <= b)) (PreH41 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -3794,7 +4548,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth a c10 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_77_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_100_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth b c20 0) <= 0)) (PreH5 : ((Znth a c10 0) > 0)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH18 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH19 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH20 : ((@Forall Z) (Z.le (0)) c10 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH22 : ((@Forall Z) (Z.le (0)) c11 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH24 : ((@Forall Z) (Z.le (0)) c20 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH26 : ((@Forall Z) (Z.le (0)) c21 )) (PreH27 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH28 : (EditSegmentMeaning t1_l n sg1 )) (PreH29 : (EditSegmentMeaning t2_l n sg2 )) (PreH30 : (((@Zlength Z) (prefix1)) = i)) (PreH31 : (((@Zlength Z) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH34 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH37 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH38 : (0 <= a)) (PreH39 : (a < n)) (PreH40 : (0 <= b)) (PreH41 : (b < n)),
   (IntArray.full ( &( "cnt10" ) ) n c10 )
   **  (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -3825,7 +4579,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth a c10 0) - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_78 :=
+Definition max_edit_string_matches_safety_wit_101 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth b c20 0) <= 0)) (PreH5 : ((Znth a c10 0) > 0)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH18 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH19 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH20 : ((@Forall Z) (Z.le (0)) c10 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH22 : ((@Forall Z) (Z.le (0)) c11 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH24 : ((@Forall Z) (Z.le (0)) c20 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH26 : ((@Forall Z) (Z.le (0)) c21 )) (PreH27 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH28 : (EditSegmentMeaning t1_l n sg1 )) (PreH29 : (EditSegmentMeaning t2_l n sg2 )) (PreH30 : (((@Zlength Z) (prefix1)) = i)) (PreH31 : (((@Zlength Z) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH34 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH37 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH38 : (0 <= a)) (PreH39 : (a < n)) (PreH40 : (0 <= b)) (PreH41 : (b < n)),
+  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_102 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -3889,7 +4675,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth b c21 0) - 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_78_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_102_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
@@ -3920,7 +4706,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth b c21 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_78_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_102_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
@@ -3951,7 +4737,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth b c21 0) - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_79 :=
+Definition max_edit_string_matches_safety_wit_103 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
+  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_104 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth b c20 0) <= 0)) (PreH5 : ((Znth a c10 0) > 0)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH18 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH19 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH20 : ((@Forall Z) (Z.le (0)) c10 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH22 : ((@Forall Z) (Z.le (0)) c11 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH24 : ((@Forall Z) (Z.le (0)) c20 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH26 : ((@Forall Z) (Z.le (0)) c21 )) (PreH27 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH28 : (EditSegmentMeaning t1_l n sg1 )) (PreH29 : (EditSegmentMeaning t2_l n sg2 )) (PreH30 : (((@Zlength Z) (prefix1)) = i)) (PreH31 : (((@Zlength Z) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH34 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH37 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH38 : (0 <= a)) (PreH39 : (a < n)) (PreH40 : (0 <= b)) (PreH41 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
@@ -4015,7 +4833,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth b c21 0) - 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_79_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_104_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth b c20 0) <= 0)) (PreH5 : ((Znth a c10 0) > 0)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH18 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH19 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH20 : ((@Forall Z) (Z.le (0)) c10 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH22 : ((@Forall Z) (Z.le (0)) c11 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH24 : ((@Forall Z) (Z.le (0)) c20 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH26 : ((@Forall Z) (Z.le (0)) c21 )) (PreH27 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH28 : (EditSegmentMeaning t1_l n sg1 )) (PreH29 : (EditSegmentMeaning t2_l n sg2 )) (PreH30 : (((@Zlength Z) (prefix1)) = i)) (PreH31 : (((@Zlength Z) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH34 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH37 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH38 : (0 <= a)) (PreH39 : (a < n)) (PreH40 : (0 <= b)) (PreH41 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
@@ -4046,7 +4864,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth b c21 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_79_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_104_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth b c20 0) <= 0)) (PreH5 : ((Znth a c10 0) > 0)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH18 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH19 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH20 : ((@Forall Z) (Z.le (0)) c10 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH22 : ((@Forall Z) (Z.le (0)) c11 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH24 : ((@Forall Z) (Z.le (0)) c20 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH26 : ((@Forall Z) (Z.le (0)) c21 )) (PreH27 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH28 : (EditSegmentMeaning t1_l n sg1 )) (PreH29 : (EditSegmentMeaning t2_l n sg2 )) (PreH30 : (((@Zlength Z) (prefix1)) = i)) (PreH31 : (((@Zlength Z) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH34 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH37 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH38 : (0 <= a)) (PreH39 : (a < n)) (PreH40 : (0 <= b)) (PreH41 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n c21 )
   **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
@@ -4077,7 +4895,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth b c21 0) - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_80 :=
+Definition max_edit_string_matches_safety_wit_105 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth b c20 0) <= 0)) (PreH5 : ((Znth a c10 0) > 0)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH18 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH19 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH20 : ((@Forall Z) (Z.le (0)) c10 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH22 : ((@Forall Z) (Z.le (0)) c11 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH24 : ((@Forall Z) (Z.le (0)) c20 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH26 : ((@Forall Z) (Z.le (0)) c21 )) (PreH27 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH28 : (EditSegmentMeaning t1_l n sg1 )) (PreH29 : (EditSegmentMeaning t2_l n sg2 )) (PreH30 : (((@Zlength Z) (prefix1)) = i)) (PreH31 : (((@Zlength Z) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH34 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH37 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH38 : (0 <= a)) (PreH39 : (a < n)) (PreH40 : (0 <= b)) (PreH41 : (b < n)),
+  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_106 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -4141,7 +4991,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth a c11 0) - 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_80_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_106_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
   **  (IntArray.full ( &( "cnt10" ) ) n c10 )
@@ -4172,7 +5022,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth a c11 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_80_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_106_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
   **  (IntArray.full ( &( "cnt10" ) ) n c10 )
@@ -4203,7 +5053,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth a c11 0) - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_81 :=
+Definition max_edit_string_matches_safety_wit_107 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
+  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_108 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth a c10 0) <= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
@@ -4267,7 +5149,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth a c11 0) - 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_81_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_108_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth a c10 0) <= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
   **  (IntArray.full ( &( "cnt10" ) ) n c10 )
@@ -4298,7 +5180,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth a c11 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_81_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_108_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth a c10 0) <= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt11" ) ) n c11 )
   **  (IntArray.full ( &( "cnt10" ) ) n c10 )
@@ -4329,7 +5211,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth a c11 0) - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_82 :=
+Definition max_edit_string_matches_safety_wit_109 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth a c10 0) <= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
+  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_110 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
@@ -4393,7 +5307,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth b c20 0) - 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_82_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_110_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
   **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
@@ -4424,7 +5338,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth b c20 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_82_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_110_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
   **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
@@ -4455,7 +5369,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth b c20 0) - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_83 :=
+Definition max_edit_string_matches_safety_wit_111 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
+  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_112 :=
 (
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth a c10 0) <= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
@@ -4519,7 +5465,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= ((Znth b c20 0) - 1 )) ”
 ).
 
-Definition max_edit_string_matches_safety_wit_83_split_goal_1 :=
+Definition max_edit_string_matches_safety_wit_112_split_goal_1 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth a c10 0) <= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
   **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
@@ -4550,7 +5496,7 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ (((Znth b c20 0) - 1 ) <= INT_MAX) ”
 .
 
-Definition max_edit_string_matches_safety_wit_83_split_goal_2 :=
+Definition max_edit_string_matches_safety_wit_112_split_goal_2 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth a c10 0) <= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt20" ) ) n c20 )
   **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
@@ -4581,7 +5527,39 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   “ ((INT_MIN) <= ((Znth b c20 0) - 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_84 :=
+Definition max_edit_string_matches_safety_wit_113 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth a c10 0) <= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
+  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_114 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c20 0) > 0)) (PreH2 : ((Znth a c10 0) > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
   (IntArray.full ( &( "cnt20" ) ) n ((@replace_Znth Z) (b) (((Znth b c20 0) - 1 )) (c20)) )
   **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
@@ -4611,7 +5589,37 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_85 :=
+Definition max_edit_string_matches_safety_wit_115 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c20 0) > 0)) (PreH2 : ((Znth a c10 0) > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH10 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH11 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH13 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH17 : ((@Forall Z) (Z.le (0)) c10 )) (PreH18 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH19 : ((@Forall Z) (Z.le (0)) c11 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH21 : ((@Forall Z) (Z.le (0)) c20 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH23 : ((@Forall Z) (Z.le (0)) c21 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH25 : (EditSegmentMeaning t1_l n sg1 )) (PreH26 : (EditSegmentMeaning t2_l n sg2 )) (PreH27 : (((@Zlength Z) (prefix1)) = i)) (PreH28 : (((@Zlength Z) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH31 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH34 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH35 : (0 <= a)) (PreH36 : (a < n)) (PreH37 : (0 <= b)) (PreH38 : (b < n)),
+  (IntArray.full ( &( "cnt20" ) ) n ((@replace_Znth Z) (b) (((Znth b c20 0) - 1 )) (c20)) )
+  **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> (ans + 1 ))
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_116 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n ((@replace_Znth Z) (b) (((Znth b c21 0) - 1 )) (c21)) )
   **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
@@ -4641,7 +5649,37 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_86 :=
+Definition max_edit_string_matches_safety_wit_117 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
+  (IntArray.full ( &( "cnt21" ) ) n ((@replace_Znth Z) (b) (((Znth b c21 0) - 1 )) (c21)) )
+  **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> (ans + 1 ))
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_118 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n ((@replace_Znth Z) (b) (((Znth b c21 0) - 1 )) (c21)) )
   **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
@@ -4671,7 +5709,37 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_87 :=
+Definition max_edit_string_matches_safety_wit_119 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth b c21 0) > 0)) (PreH2 : ((Znth a c11 0) > 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
+  (IntArray.full ( &( "cnt21" ) ) n ((@replace_Znth Z) (b) (((Znth b c21 0) - 1 )) (c21)) )
+  **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> (ans + 1 ))
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_120 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n ((@replace_Znth Z) (b) (((Znth b c21 0) - 1 )) (c21)) )
   **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
@@ -4701,7 +5769,37 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_88 :=
+Definition max_edit_string_matches_safety_wit_121 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth b c20 0) <= 0)) (PreH4 : ((Znth a c10 0) > 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
+  (IntArray.full ( &( "cnt21" ) ) n ((@replace_Znth Z) (b) (((Znth b c21 0) - 1 )) (c21)) )
+  **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_122 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth b c20 0) <= 0)) (PreH5 : ((Znth a c10 0) > 0)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH18 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH19 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH20 : ((@Forall Z) (Z.le (0)) c10 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH22 : ((@Forall Z) (Z.le (0)) c11 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH24 : ((@Forall Z) (Z.le (0)) c20 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH26 : ((@Forall Z) (Z.le (0)) c21 )) (PreH27 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH28 : (EditSegmentMeaning t1_l n sg1 )) (PreH29 : (EditSegmentMeaning t2_l n sg2 )) (PreH30 : (((@Zlength Z) (prefix1)) = i)) (PreH31 : (((@Zlength Z) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH34 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH37 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH38 : (0 <= a)) (PreH39 : (a < n)) (PreH40 : (0 <= b)) (PreH41 : (b < n)),
   (IntArray.full ( &( "cnt21" ) ) n ((@replace_Znth Z) (b) (((Znth b c21 0) - 1 )) (c21)) )
   **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
@@ -4731,7 +5829,37 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_89 :=
+Definition max_edit_string_matches_safety_wit_123 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) > 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth b c20 0) <= 0)) (PreH5 : ((Znth a c10 0) > 0)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH14 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH18 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH19 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH20 : ((@Forall Z) (Z.le (0)) c10 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH22 : ((@Forall Z) (Z.le (0)) c11 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH24 : ((@Forall Z) (Z.le (0)) c20 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH26 : ((@Forall Z) (Z.le (0)) c21 )) (PreH27 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH28 : (EditSegmentMeaning t1_l n sg1 )) (PreH29 : (EditSegmentMeaning t2_l n sg2 )) (PreH30 : (((@Zlength Z) (prefix1)) = i)) (PreH31 : (((@Zlength Z) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH34 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH37 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH38 : (0 <= a)) (PreH39 : (a < n)) (PreH40 : (0 <= b)) (PreH41 : (b < n)),
+  (IntArray.full ( &( "cnt21" ) ) n ((@replace_Znth Z) (b) (((Znth b c21 0) - 1 )) (c21)) )
+  **  (IntArray.full ( &( "cnt10" ) ) n ((@replace_Znth Z) (a) (((Znth a c10 0) - 1 )) (c10)) )
+  **  (IntArray.full ( &( "cnt11" ) ) n c11 )
+  **  (IntArray.full ( &( "cnt20" ) ) n c20 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_124 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
   (IntArray.full ( &( "cnt20" ) ) n ((@replace_Znth Z) (b) (((Znth b c20 0) - 1 )) (c20)) )
   **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
@@ -4761,7 +5889,37 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition max_edit_string_matches_safety_wit_90 :=
+Definition max_edit_string_matches_safety_wit_125 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth a c11 0) <= 0)) (PreH3 : ((Znth a c10 0) <= 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH11 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH12 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH13 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH14 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH15 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH16 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH17 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH18 : ((@Forall Z) (Z.le (0)) c10 )) (PreH19 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH20 : ((@Forall Z) (Z.le (0)) c11 )) (PreH21 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH22 : ((@Forall Z) (Z.le (0)) c20 )) (PreH23 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH24 : ((@Forall Z) (Z.le (0)) c21 )) (PreH25 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH26 : (EditSegmentMeaning t1_l n sg1 )) (PreH27 : (EditSegmentMeaning t2_l n sg2 )) (PreH28 : (((@Zlength Z) (prefix1)) = i)) (PreH29 : (((@Zlength Z) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH32 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH35 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH36 : (0 <= a)) (PreH37 : (a < n)) (PreH38 : (0 <= b)) (PreH39 : (b < n)),
+  (IntArray.full ( &( "cnt20" ) ) n ((@replace_Znth Z) (b) (((Znth b c20 0) - 1 )) (c20)) )
+  **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_edit_string_matches_safety_wit_126 :=
 forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth a c10 0) <= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
   (IntArray.full ( &( "cnt20" ) ) n ((@replace_Znth Z) (b) (((Znth b c20 0) - 1 )) (c20)) )
   **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
@@ -4789,6 +5947,36 @@ forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition max_edit_string_matches_safety_wit_127 :=
+forall (s1_l: (@list Z)) (s2_l: (@list Z)) (t1_l: (@list Z)) (t2_l: (@list Z)) (s1: Z) (s2: Z) (t1: Z) (t2: Z) (n: Z) (sg1: (@list Z)) (sg2: (@list Z)) (c10: (@list Z)) (c11: (@list Z)) (c20: (@list Z)) (c21: (@list Z)) (rest: Z) (prefix1: (@list Z)) (prefix2: (@list Z)) (i: Z) (ans: Z) (a: Z) (b: Z)  (PreH1 : ((Znth a c10 0) <= 0)) (PreH2 : ((Znth b c21 0) <= 0)) (PreH3 : ((Znth a c11 0) > 0)) (PreH4 : ((Znth a c10 0) <= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Z) (Z.le (0)) s1_l )) (PreH12 : ((@Forall Z) (Z.ge (1)) s1_l )) (PreH13 : ((@Forall Z) (Z.le (0)) s2_l )) (PreH14 : ((@Forall Z) (Z.ge (1)) s2_l )) (PreH15 : ((@Forall Z) (Z.le (0)) t1_l )) (PreH16 : ((@Forall Z) (Z.ge (1)) t1_l )) (PreH17 : ((@Forall Z) (Z.le (0)) t2_l )) (PreH18 : ((@Forall Z) (Z.ge (1)) t2_l )) (PreH19 : ((@Forall Z) (Z.le (0)) c10 )) (PreH20 : ((@Forall Z) (Z.ge (n)) c10 )) (PreH21 : ((@Forall Z) (Z.le (0)) c11 )) (PreH22 : ((@Forall Z) (Z.ge (n)) c11 )) (PreH23 : ((@Forall Z) (Z.le (0)) c20 )) (PreH24 : ((@Forall Z) (Z.ge (n)) c20 )) (PreH25 : ((@Forall Z) (Z.le (0)) c21 )) (PreH26 : ((@Forall Z) (Z.ge (n)) c21 )) (PreH27 : (EditSegmentMeaning t1_l n sg1 )) (PreH28 : (EditSegmentMeaning t2_l n sg2 )) (PreH29 : (((@Zlength Z) (prefix1)) = i)) (PreH30 : (((@Zlength Z) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest )) (PreH33 : (EditStringsAnswer ((@map Z Z) ((Z.add (48))) (s1_l)) ((@map Z Z) ((Z.add (48))) (s2_l)) ((@map Z Z) ((Z.add (48))) (t1_l)) ((@map Z Z) ((Z.add (48))) (t2_l)) (ans + rest ) )) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Z) (i) (sg1) (0)))) (PreH36 : (b = ((@Znth Z) (i) (sg2) (0)))) (PreH37 : (0 <= a)) (PreH38 : (a < n)) (PreH39 : (0 <= b)) (PreH40 : (b < n)),
+  (IntArray.full ( &( "cnt20" ) ) n ((@replace_Znth Z) (b) (((Znth b c20 0) - 1 )) (c20)) )
+  **  (IntArray.full ( &( "cnt11" ) ) n ((@replace_Znth Z) (a) (((Znth a c11 0) - 1 )) (c11)) )
+  **  (IntArray.full ( &( "cnt10" ) ) n c10 )
+  **  (IntArray.full ( &( "cnt21" ) ) n c21 )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2)
+  **  ((( &( "t1" ) )) # Ptr  |-> t1)
+  **  ((( &( "t2" ) )) # Ptr  |-> t2)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full s1 n s1_l )
+  **  (IntArray.full s2 n s2_l )
+  **  (IntArray.full t1 n t1_l )
+  **  (IntArray.full t2 n t2_l )
+  **  (IntArray.full ( &( "seg1" ) ) n sg1 )
+  **  (IntArray.undef_seg ( &( "seg1" ) ) n 100000 )
+  **  (IntArray.full ( &( "seg2" ) ) n sg2 )
+  **  (IntArray.undef_seg ( &( "seg2" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt10" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt11" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt20" ) ) n 100000 )
+  **  (IntArray.undef_seg ( &( "cnt21" ) ) n 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition max_edit_string_matches_entail_wit_1 :=
@@ -13291,6 +14479,43 @@ Axiom proof_of_max_edit_string_matches_safety_wit_87 : max_edit_string_matches_s
 Axiom proof_of_max_edit_string_matches_safety_wit_88 : max_edit_string_matches_safety_wit_88.
 Axiom proof_of_max_edit_string_matches_safety_wit_89 : max_edit_string_matches_safety_wit_89.
 Axiom proof_of_max_edit_string_matches_safety_wit_90 : max_edit_string_matches_safety_wit_90.
+Axiom proof_of_max_edit_string_matches_safety_wit_91 : max_edit_string_matches_safety_wit_91.
+Axiom proof_of_max_edit_string_matches_safety_wit_92 : max_edit_string_matches_safety_wit_92.
+Axiom proof_of_max_edit_string_matches_safety_wit_93 : max_edit_string_matches_safety_wit_93.
+Axiom proof_of_max_edit_string_matches_safety_wit_94 : max_edit_string_matches_safety_wit_94.
+Axiom proof_of_max_edit_string_matches_safety_wit_95 : max_edit_string_matches_safety_wit_95.
+Axiom proof_of_max_edit_string_matches_safety_wit_96 : max_edit_string_matches_safety_wit_96.
+Axiom proof_of_max_edit_string_matches_safety_wit_97 : max_edit_string_matches_safety_wit_97.
+Axiom proof_of_max_edit_string_matches_safety_wit_98 : max_edit_string_matches_safety_wit_98.
+Axiom proof_of_max_edit_string_matches_safety_wit_99 : max_edit_string_matches_safety_wit_99.
+Axiom proof_of_max_edit_string_matches_safety_wit_100 : max_edit_string_matches_safety_wit_100.
+Axiom proof_of_max_edit_string_matches_safety_wit_101 : max_edit_string_matches_safety_wit_101.
+Axiom proof_of_max_edit_string_matches_safety_wit_102 : max_edit_string_matches_safety_wit_102.
+Axiom proof_of_max_edit_string_matches_safety_wit_103 : max_edit_string_matches_safety_wit_103.
+Axiom proof_of_max_edit_string_matches_safety_wit_104 : max_edit_string_matches_safety_wit_104.
+Axiom proof_of_max_edit_string_matches_safety_wit_105 : max_edit_string_matches_safety_wit_105.
+Axiom proof_of_max_edit_string_matches_safety_wit_106 : max_edit_string_matches_safety_wit_106.
+Axiom proof_of_max_edit_string_matches_safety_wit_107 : max_edit_string_matches_safety_wit_107.
+Axiom proof_of_max_edit_string_matches_safety_wit_108 : max_edit_string_matches_safety_wit_108.
+Axiom proof_of_max_edit_string_matches_safety_wit_109 : max_edit_string_matches_safety_wit_109.
+Axiom proof_of_max_edit_string_matches_safety_wit_110 : max_edit_string_matches_safety_wit_110.
+Axiom proof_of_max_edit_string_matches_safety_wit_111 : max_edit_string_matches_safety_wit_111.
+Axiom proof_of_max_edit_string_matches_safety_wit_112 : max_edit_string_matches_safety_wit_112.
+Axiom proof_of_max_edit_string_matches_safety_wit_113 : max_edit_string_matches_safety_wit_113.
+Axiom proof_of_max_edit_string_matches_safety_wit_114 : max_edit_string_matches_safety_wit_114.
+Axiom proof_of_max_edit_string_matches_safety_wit_115 : max_edit_string_matches_safety_wit_115.
+Axiom proof_of_max_edit_string_matches_safety_wit_116 : max_edit_string_matches_safety_wit_116.
+Axiom proof_of_max_edit_string_matches_safety_wit_117 : max_edit_string_matches_safety_wit_117.
+Axiom proof_of_max_edit_string_matches_safety_wit_118 : max_edit_string_matches_safety_wit_118.
+Axiom proof_of_max_edit_string_matches_safety_wit_119 : max_edit_string_matches_safety_wit_119.
+Axiom proof_of_max_edit_string_matches_safety_wit_120 : max_edit_string_matches_safety_wit_120.
+Axiom proof_of_max_edit_string_matches_safety_wit_121 : max_edit_string_matches_safety_wit_121.
+Axiom proof_of_max_edit_string_matches_safety_wit_122 : max_edit_string_matches_safety_wit_122.
+Axiom proof_of_max_edit_string_matches_safety_wit_123 : max_edit_string_matches_safety_wit_123.
+Axiom proof_of_max_edit_string_matches_safety_wit_124 : max_edit_string_matches_safety_wit_124.
+Axiom proof_of_max_edit_string_matches_safety_wit_125 : max_edit_string_matches_safety_wit_125.
+Axiom proof_of_max_edit_string_matches_safety_wit_126 : max_edit_string_matches_safety_wit_126.
+Axiom proof_of_max_edit_string_matches_safety_wit_127 : max_edit_string_matches_safety_wit_127.
 Axiom proof_of_max_edit_string_matches_entail_wit_1 : max_edit_string_matches_entail_wit_1.
 Axiom proof_of_max_edit_string_matches_entail_wit_2 : max_edit_string_matches_entail_wit_2.
 Axiom proof_of_max_edit_string_matches_entail_wit_3_1 : max_edit_string_matches_entail_wit_3_1.

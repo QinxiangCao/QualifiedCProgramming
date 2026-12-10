@@ -1,0 +1,7 @@
+interface_version	1
+dependency	safeexec_schema.h
+session	MonadLib
+import	MonadLib.StateRelBasic
+type	program	StateRelMonad.M
+type_arity	program	2
+symbol	bind	StateRelMonad.bind

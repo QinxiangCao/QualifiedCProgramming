@@ -350,7 +350,7 @@ theorem proof_of_magic_items_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.mag
     omega
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_magic_items_safety_wit_21 : Prop :=
+private noncomputable def canonical_magic_items_safety_wit_24 : Prop :=
 (
 forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (AUXLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
@@ -394,9 +394,9 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
   “ ((INT_MIN) <= (((Znth i bl (0 : Int)) - (Znth i al (0 : Int))) - c)) ”
 )
 
-theorem proof_of_magic_items_safety_wit_21 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_21 := by
-  change canonical_magic_items_safety_wit_21
-  unfold canonical_magic_items_safety_wit_21
+theorem proof_of_magic_items_safety_wit_24 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_24 := by
+  change canonical_magic_items_safety_wit_24
+  unfold canonical_magic_items_safety_wit_24
   left
   intro al bl n c a b dl k i ans H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
   intro heap hh
@@ -413,7 +413,7 @@ theorem proof_of_magic_items_safety_wit_21 : SimpleC.EE.LLM_bench.Algorithms.mag
     omega
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_magic_items_safety_wit_22 : Prop :=
+private noncomputable def canonical_magic_items_safety_wit_25 : Prop :=
 (
 forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (AUXLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
@@ -457,9 +457,9 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
   “ ((INT_MIN) <= ((Znth i bl (0 : Int)) - (Znth i al (0 : Int)))) ”
 )
 
-theorem proof_of_magic_items_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_22 := by
-  change canonical_magic_items_safety_wit_22
-  unfold canonical_magic_items_safety_wit_22
+theorem proof_of_magic_items_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_25 := by
+  change canonical_magic_items_safety_wit_25
+  unfold canonical_magic_items_safety_wit_25
   left
   intro al bl n c a b dl k i ans H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
   intro heap hh
@@ -476,7 +476,7 @@ theorem proof_of_magic_items_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.mag
     omega
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_magic_items_safety_wit_25 : Prop :=
+private noncomputable def canonical_magic_items_safety_wit_28 : Prop :=
 (
 forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= k)) (PreH12 : (1 <= (Znth i al (0 : Int)))) (PreH13 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH14 : ((0 : Int) < d)) (PreH15 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH16 : (c <= (AUXLib.sum (al)))) (PreH17 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= 10000000)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH21 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH25 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH26 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
@@ -524,9 +524,9 @@ forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4
   “ ((INT_MIN) <= (j - (Znth i al (0 : Int)))) ”
 )
 
-theorem proof_of_magic_items_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_25 := by
-  change canonical_magic_items_safety_wit_25
-  unfold canonical_magic_items_safety_wit_25
+theorem proof_of_magic_items_safety_wit_28 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_28 := by
+  change canonical_magic_items_safety_wit_28
+  unfold canonical_magic_items_safety_wit_28
   left
   intro al bl n c a b dl k i j d ans H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
   intro heap hh
@@ -547,7 +547,7 @@ theorem proof_of_magic_items_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.mag
     omega
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_magic_items_safety_wit_28 : Prop :=
+private noncomputable def canonical_magic_items_safety_wit_31 : Prop :=
 (
 forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : ((j - (Znth i al (0 : Int))) < (0 : Int))) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al (0 : Int)))) (PreH14 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH15 : ((0 : Int) < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH17 : (c <= (AUXLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH22 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH26 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH27 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
@@ -597,9 +597,9 @@ forall (PreH1 : ((j - (Znth i al (0 : Int))) < (0 : Int))) (PreH2 : (j > (0 : In
   “ ((INT_MIN) <= ((Znth (0 : Int) dl (0 : Int)) + d)) ”
 )
 
-theorem proof_of_magic_items_safety_wit_28 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_28 := by
-  change canonical_magic_items_safety_wit_28
-  unfold canonical_magic_items_safety_wit_28
+theorem proof_of_magic_items_safety_wit_31 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_31 := by
+  change canonical_magic_items_safety_wit_31
+  unfold canonical_magic_items_safety_wit_31
   left
   intro al bl n c a b dl k i j d ans H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27
   intro heap hh
@@ -620,7 +620,7 @@ theorem proof_of_magic_items_safety_wit_28 : SimpleC.EE.LLM_bench.Algorithms.mag
     omega
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_magic_items_safety_wit_29 : Prop :=
+private noncomputable def canonical_magic_items_safety_wit_32 : Prop :=
 (
 forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : ((j - (Znth i al (0 : Int))) >= (0 : Int))) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al (0 : Int)))) (PreH14 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH15 : ((0 : Int) < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH17 : (c <= (AUXLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH22 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH26 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH27 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
@@ -670,9 +670,9 @@ forall (PreH1 : ((j - (Znth i al (0 : Int))) >= (0 : Int))) (PreH2 : (j > (0 : I
   “ ((INT_MIN) <= ((Znth (j - (Znth i al (0 : Int))) dl (0 : Int)) + d)) ”
 )
 
-theorem proof_of_magic_items_safety_wit_29 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_29 := by
-  change canonical_magic_items_safety_wit_29
-  unfold canonical_magic_items_safety_wit_29
+theorem proof_of_magic_items_safety_wit_32 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_32 := by
+  change canonical_magic_items_safety_wit_32
+  unfold canonical_magic_items_safety_wit_32
   left
   intro al bl n c a b dl k i j d ans H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27
   intro heap hh
@@ -693,7 +693,7 @@ theorem proof_of_magic_items_safety_wit_29 : SimpleC.EE.LLM_bench.Algorithms.mag
     omega
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_magic_items_safety_wit_36 : Prop :=
+private noncomputable def canonical_magic_items_safety_wit_45 : Prop :=
 (
 forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (AUXLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
@@ -735,9 +735,9 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <
   “ ((INT_MIN) <= (ans - (Znth k dl (0 : Int)))) ”
 )
 
-theorem proof_of_magic_items_safety_wit_36 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_36 := by
-  change canonical_magic_items_safety_wit_36
-  unfold canonical_magic_items_safety_wit_36
+theorem proof_of_magic_items_safety_wit_45 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_45 := by
+  change canonical_magic_items_safety_wit_45
+  unfold canonical_magic_items_safety_wit_45
   left
   intro al bl n c a b dl k i ans H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
   intro heap hh

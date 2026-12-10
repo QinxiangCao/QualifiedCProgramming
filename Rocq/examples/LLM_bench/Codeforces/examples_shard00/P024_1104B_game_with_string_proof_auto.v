@@ -43,6 +43,27 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_13 : solver_safety_wit_13.
 Proof. Admitted.
 
+Lemma proof_of_solver_safety_wit_14 : solver_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_15 : solver_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_16 : solver_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_17 : solver_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_20 : solver_safety_wit_20.
+Proof. Admitted.
+
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Proof. Admitted.
 

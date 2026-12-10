@@ -97,6 +97,21 @@ theorem proof_of_minimal_representation_safety_wit_30 : SimpleC.EE.LLM_bench.Alg
 theorem proof_of_minimal_representation_safety_wit_31 : SimpleC.EE.LLM_bench.Algorithms.minimal_representation.minimal_representation_goal.minimal_representation_safety_wit_31 := by
   sorry
 
+theorem proof_of_minimal_representation_safety_wit_32 : SimpleC.EE.LLM_bench.Algorithms.minimal_representation.minimal_representation_goal.minimal_representation_safety_wit_32 := by
+  sorry
+
+theorem proof_of_minimal_representation_safety_wit_33 : SimpleC.EE.LLM_bench.Algorithms.minimal_representation.minimal_representation_goal.minimal_representation_safety_wit_33 := by
+  sorry
+
+theorem proof_of_minimal_representation_safety_wit_34 : SimpleC.EE.LLM_bench.Algorithms.minimal_representation.minimal_representation_goal.minimal_representation_safety_wit_34 := by
+  sorry
+
+theorem proof_of_minimal_representation_safety_wit_35 : SimpleC.EE.LLM_bench.Algorithms.minimal_representation.minimal_representation_goal.minimal_representation_safety_wit_35 := by
+  sorry
+
+theorem proof_of_minimal_representation_safety_wit_36 : SimpleC.EE.LLM_bench.Algorithms.minimal_representation.minimal_representation_goal.minimal_representation_safety_wit_36 := by
+  sorry
+
 theorem proof_of_minimal_representation_return_wit_1 : SimpleC.EE.LLM_bench.Algorithms.minimal_representation.minimal_representation_goal.minimal_representation_return_wit_1 := by
   sorry
 

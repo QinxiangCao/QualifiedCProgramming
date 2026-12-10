@@ -1,5 +1,5 @@
-Require Export Coq.Classes.Morphisms.
-Require Export Coq.micromega.ZMicromega. (* for tactic inv *)
+From Corelib Require Export Morphisms.
+From Stdlib Require Export ZMicromega. (* for tactic inv *)
 Require Export FP.Coqlib.
 Require Export FP.LiftConstructors.
 Require Export SetsClass.SetsDomain.

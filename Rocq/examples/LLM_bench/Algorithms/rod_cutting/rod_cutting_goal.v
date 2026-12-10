@@ -3,6 +3,34 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module rod_cutting.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (price_l: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as price), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 1000) ”
+  &&  “ (((@Zlength Z) (price_l)) = (n + 1 )) ”
+  &&  “ ((Znth 0 price_l 0) = 0) ”
+  &&  “ ((@Forall Z) (Z.le (0)) price_l ) ”
+  &&  “ ((@Forall Z) (Z.ge (1000000)) price_l ) ”
+  &&  (IntArray.full price (n + 1 ) price_l )))
+  (fun '((_ as price), (_ as n)) retval =>
+  (“ (RodCutOptimalRevenue price_l n retval ) ”
+  &&  (IntArray.full price (n + 1 ) price_l )))
+  F.
+End rod_cutting.
+End Specs.
+
+Module FnPtrSpec.
+Module rod_cutting.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "rod_cutting" ) ) Specs.rod_cutting.default.
+End rod_cutting.
+End FnPtrSpec.
+
 (*----- Function rod_cutting -----*)
 
 Definition rod_cutting_safety_wit_1 :=
@@ -165,6 +193,21 @@ forall (price_l: (@list Z)) (price: Z) (n: Z) (revenue_l: (@list Z)) (j: Z) (i: 
 .
 
 Definition rod_cutting_safety_wit_9 :=
+forall (price_l: (@list Z)) (price: Z) (n: Z) (revenue_l: (@list Z)) (j: Z) (i: Z) (best: Z)  (PreH1 : (best < ((Znth i price_l 0) + (Znth ((j - i ) - 0 ) revenue_l 0) ))) (PreH2 : (i <= j)) (PreH3 : (n <= 1000)) (PreH4 : ((@Forall Z) (Z.le (0)) price_l )) (PreH5 : ((@Forall Z) (Z.ge (1000000)) price_l )) (PreH6 : (1 <= j)) (PreH7 : (j <= n)) (PreH8 : (1 <= i)) (PreH9 : (i <= (j + 1 ))) (PreH10 : (0 <= best)) (PreH11 : (best <= (j * 1000000 ))) (PreH12 : (RodCutRevenueTable price_l revenue_l j )) (PreH13 : (RodCutScanBest price_l revenue_l j i best )) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < j)) -> ((0 <= (Znth k revenue_l 0)) /\ ((Znth k revenue_l 0) <= (k * 1000000 ))))),
+  (IntArray.seg ( &( "revenue" ) ) 0 j revenue_l )
+  **  (IntArray.full price (n + 1 ) price_l )
+  **  ((( &( "price" ) )) # Ptr  |-> price)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "best" ) )) # Int  |-> ((Znth i price_l 0) + (Znth ((j - i ) - 0 ) revenue_l 0) ))
+  **  (IntArray.undef_seg ( &( "revenue" ) ) j 1001 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition rod_cutting_safety_wit_10 :=
 forall (price_l: (@list Z)) (price: Z) (n: Z) (revenue_l: (@list Z)) (j: Z) (i: Z) (best: Z)  (PreH1 : (best >= ((Znth i price_l 0) + (Znth ((j - i ) - 0 ) revenue_l 0) ))) (PreH2 : (i <= j)) (PreH3 : (n <= 1000)) (PreH4 : ((@Forall Z) (Z.le (0)) price_l )) (PreH5 : ((@Forall Z) (Z.ge (1000000)) price_l )) (PreH6 : (1 <= j)) (PreH7 : (j <= n)) (PreH8 : (1 <= i)) (PreH9 : (i <= (j + 1 ))) (PreH10 : (0 <= best)) (PreH11 : (best <= (j * 1000000 ))) (PreH12 : (RodCutRevenueTable price_l revenue_l j )) (PreH13 : (RodCutScanBest price_l revenue_l j i best )) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < j)) -> ((0 <= (Znth k revenue_l 0)) /\ ((Znth k revenue_l 0) <= (k * 1000000 ))))),
   (IntArray.seg ( &( "revenue" ) ) 0 j revenue_l )
   **  (IntArray.full price (n + 1 ) price_l )
@@ -179,7 +222,22 @@ forall (price_l: (@list Z)) (price: Z) (n: Z) (revenue_l: (@list Z)) (j: Z) (i: 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition rod_cutting_safety_wit_10 :=
+Definition rod_cutting_safety_wit_11 :=
+forall (price_l: (@list Z)) (price: Z) (n: Z) (revenue_l: (@list Z)) (j: Z) (i: Z) (best: Z)  (PreH1 : (best >= ((Znth i price_l 0) + (Znth ((j - i ) - 0 ) revenue_l 0) ))) (PreH2 : (i <= j)) (PreH3 : (n <= 1000)) (PreH4 : ((@Forall Z) (Z.le (0)) price_l )) (PreH5 : ((@Forall Z) (Z.ge (1000000)) price_l )) (PreH6 : (1 <= j)) (PreH7 : (j <= n)) (PreH8 : (1 <= i)) (PreH9 : (i <= (j + 1 ))) (PreH10 : (0 <= best)) (PreH11 : (best <= (j * 1000000 ))) (PreH12 : (RodCutRevenueTable price_l revenue_l j )) (PreH13 : (RodCutScanBest price_l revenue_l j i best )) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < j)) -> ((0 <= (Znth k revenue_l 0)) /\ ((Znth k revenue_l 0) <= (k * 1000000 ))))),
+  (IntArray.seg ( &( "revenue" ) ) 0 j revenue_l )
+  **  (IntArray.full price (n + 1 ) price_l )
+  **  ((( &( "price" ) )) # Ptr  |-> price)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  (IntArray.undef_seg ( &( "revenue" ) ) j 1001 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition rod_cutting_safety_wit_12 :=
 forall (price_l: (@list Z)) (price: Z) (n: Z) (revenue_l: (@list Z)) (j: Z) (i: Z) (best: Z)  (PreH1 : (i > j)) (PreH2 : (n <= 1000)) (PreH3 : ((@Forall Z) (Z.le (0)) price_l )) (PreH4 : ((@Forall Z) (Z.ge (1000000)) price_l )) (PreH5 : (1 <= j)) (PreH6 : (j <= n)) (PreH7 : (1 <= i)) (PreH8 : (i <= (j + 1 ))) (PreH9 : (0 <= best)) (PreH10 : (best <= (j * 1000000 ))) (PreH11 : (RodCutRevenueTable price_l revenue_l j )) (PreH12 : (RodCutScanBest price_l revenue_l j i best )) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < j)) -> ((0 <= (Znth k revenue_l 0)) /\ ((Znth k revenue_l 0) <= (k * 1000000 ))))),
   (IntArray.seg ( &( "revenue" ) ) 0 (j + 1 ) ((@app Z) (revenue_l) (((@cons Z) (best) ((@nil Z))))) )
   **  (IntArray.undef_seg ( &( "revenue" ) ) (j + 1 ) 1001 )
@@ -190,6 +248,19 @@ forall (price_l: (@list Z)) (price: Z) (n: Z) (revenue_l: (@list Z)) (j: Z) (i: 
 |--
   “ ((j + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (j + 1 )) ”
+.
+
+Definition rod_cutting_safety_wit_13 :=
+forall (price_l: (@list Z)) (price: Z) (n: Z) (revenue_l: (@list Z)) (j: Z) (i: Z) (best: Z)  (PreH1 : (i > j)) (PreH2 : (n <= 1000)) (PreH3 : ((@Forall Z) (Z.le (0)) price_l )) (PreH4 : ((@Forall Z) (Z.ge (1000000)) price_l )) (PreH5 : (1 <= j)) (PreH6 : (j <= n)) (PreH7 : (1 <= i)) (PreH8 : (i <= (j + 1 ))) (PreH9 : (0 <= best)) (PreH10 : (best <= (j * 1000000 ))) (PreH11 : (RodCutRevenueTable price_l revenue_l j )) (PreH12 : (RodCutScanBest price_l revenue_l j i best )) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < j)) -> ((0 <= (Znth k revenue_l 0)) /\ ((Znth k revenue_l 0) <= (k * 1000000 ))))),
+  (IntArray.seg ( &( "revenue" ) ) 0 (j + 1 ) ((@app Z) (revenue_l) (((@cons Z) (best) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "revenue" ) ) (j + 1 ) 1001 )
+  **  ((( &( "price" ) )) # Ptr  |-> price)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.full price (n + 1 ) price_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition rod_cutting_entail_wit_1 :=
@@ -550,6 +621,9 @@ Axiom proof_of_rod_cutting_safety_wit_7 : rod_cutting_safety_wit_7.
 Axiom proof_of_rod_cutting_safety_wit_8 : rod_cutting_safety_wit_8.
 Axiom proof_of_rod_cutting_safety_wit_9 : rod_cutting_safety_wit_9.
 Axiom proof_of_rod_cutting_safety_wit_10 : rod_cutting_safety_wit_10.
+Axiom proof_of_rod_cutting_safety_wit_11 : rod_cutting_safety_wit_11.
+Axiom proof_of_rod_cutting_safety_wit_12 : rod_cutting_safety_wit_12.
+Axiom proof_of_rod_cutting_safety_wit_13 : rod_cutting_safety_wit_13.
 Axiom proof_of_rod_cutting_entail_wit_1 : rod_cutting_entail_wit_1.
 Axiom proof_of_rod_cutting_entail_wit_2 : rod_cutting_entail_wit_2.
 Axiom proof_of_rod_cutting_entail_wit_3_1 : rod_cutting_entail_wit_3_1.

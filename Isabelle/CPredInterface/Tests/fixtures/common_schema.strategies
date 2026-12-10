@@ -1,0 +1,9 @@
+id : 0
+priority : core(0)
+right : (?x : ?A == x) at 0
+action : right_erase(0);
+
+id : 1
+priority : core(1)
+right : exists x, (x : ?A == ?y : A) || (y == x) at 0
+action : instantiate(x -> y);

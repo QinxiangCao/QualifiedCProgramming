@@ -11,6 +11,280 @@ From SimpleC.EE.Applications_human.convex_hull Require Import point_array_strate
 From SimpleC.EE.Applications_human.convex_hull Require Import safeexec_strategy_goal.
 From SimpleC.EE.Applications_human.convex_hull Require Import safeexec_strategy_proof.
 
+Module Specs.
+Module graham_scan.
+Definition default : naive_C_Rules.Spec ([ * struct "Point"; i32;  * struct "Point"], i32)%ctype :=
+  fun F =>
+ALL (pts_l: (@list Point)),
+HoareFun ([ * struct "Point"; i32;  * struct "Point"], i32)%ctype
+  (fun '((_ as pts), ((_ as n), (_ as hull))) =>
+  (“ (2 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  “ (((@Zlength Point) (pts_l)) = n) ”
+  &&  “ (points_in_bound pts_l ) ”
+  &&  (PointArray.full pts n pts_l )
+  **  (PointArray.undef_full hull n )))
+  (fun '((_ as pts), ((_ as n), (_ as hull))) retval =>
+  (EX (pts_out: (@list Point))  (hull_out: (@list Point)) ,
+  “ (((@Zlength Point) (pts_out)) = n) ”
+  &&  “ (((@Zlength Point) (hull_out)) <= n) ”
+  &&  “ (((@Zlength Point) (hull_out)) >= 1) ”
+  &&  “ (points_in_bound pts_out ) ”
+  &&  “ (point_permutation pts_l pts_out ) ”
+  &&  “ (is_convex_hull pts_l hull_out ) ”
+  &&  “ (retval = ((@Zlength Point) (hull_out))) ”
+  &&  (PointArray.full pts n pts_out )
+  **  (PointArray.seg hull 0 retval hull_out )
+  **  (PointArray.undef_seg hull retval n )))
+  F.
+End graham_scan.
+Module quicksort_polar_points.
+Definition default : naive_C_Rules.Spec ([ * struct "Point"; i32; i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (pts_l: (@list Point)),
+HoareFun ([ * struct "Point"; i32; i32; i32; i32; i32], void)%ctype
+  (fun '((_ as pts), ((_ as n), ((_ as left), ((_ as right), ((_ as gx), (_ as gy)))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  “ (0 <= left) ”
+  &&  “ ((-1) <= right) ”
+  &&  “ (right < n) ”
+  &&  “ (((@Zlength Point) (pts_l)) = n) ”
+  &&  “ (points_in_bound pts_l ) ”
+  &&  “ (point_in_bound (point_mk (gx) (gy)) ) ”
+  &&  “ (leftmost (point_mk (gx) (gy)) pts_l ) ”
+  &&  (PointArray.full pts n pts_l )))
+  (fun '((_ as pts), ((_ as n), ((_ as left), ((_ as right), ((_ as gx), (_ as gy)))))) (_ : unit) =>
+  (EX (pts_out: (@list Point)) ,
+  “ (((@Zlength Point) (pts_out)) = n) ”
+  &&  “ (points_in_bound pts_out ) ”
+  &&  “ (leftmost (point_mk (gx) (gy)) pts_out ) ”
+  &&  “ (point_permutation pts_l pts_out ) ”
+  &&  “ (point_same_outside_range pts_l pts_out left right ) ”
+  &&  “ (point_sorted_range (point_mk (gx) (gy)) pts_out left right ) ”
+  &&  (PointArray.full pts n pts_out )))
+  F.
+End quicksort_polar_points.
+Module partition_polar_points.
+Definition default : naive_C_Rules.Spec ([ * struct "Point"; i32; i32; i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (pts_l: (@list Point)),
+HoareFun ([ * struct "Point"; i32; i32; i32; i32; i32], i32)%ctype
+  (fun '((_ as pts), ((_ as n), ((_ as low), ((_ as high), ((_ as gx), (_ as gy)))))) =>
+  (“ (0 <= low) ”
+  &&  “ (low <= high) ”
+  &&  “ (high < n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  “ (((@Zlength Point) (pts_l)) = n) ”
+  &&  “ (points_in_bound pts_l ) ”
+  &&  “ (point_in_bound (point_mk (gx) (gy)) ) ”
+  &&  “ (leftmost (point_mk (gx) (gy)) pts_l ) ”
+  &&  (PointArray.full pts n pts_l )))
+  (fun '((_ as pts), ((_ as n), ((_ as low), ((_ as high), ((_ as gx), (_ as gy)))))) retval =>
+  (EX (pts_out: (@list Point)) ,
+  “ (low <= retval) ”
+  &&  “ (retval <= high) ”
+  &&  “ (((@Zlength Point) (pts_out)) = n) ”
+  &&  “ (points_in_bound pts_out ) ”
+  &&  “ (leftmost (point_mk (gx) (gy)) pts_out ) ”
+  &&  “ (point_permutation pts_l pts_out ) ”
+  &&  “ (point_same_outside_range pts_l pts_out low high ) ”
+  &&  “ (point_polar_partitioned_at (point_mk (gx) (gy)) pts_out low high retval ) ”
+  &&  (PointArray.full pts n pts_out )))
+  F.
+End partition_polar_points.
+Module swap_points.
+Definition default : naive_C_Rules.Spec ([ * struct "Point"; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (pts_l: (@list Point)),
+HoareFun ([ * struct "Point"; i32; i32; i32], void)%ctype
+  (fun '((_ as pts), ((_ as n), ((_ as i), (_ as j)))) =>
+  (“ (0 <= i) ”
+  &&  “ (i < n) ”
+  &&  “ (0 <= j) ”
+  &&  “ (j < n) ”
+  &&  “ (i <> j) ”
+  &&  “ (((@Zlength Point) (pts_l)) = n) ”
+  &&  (PointArray.full pts n pts_l )))
+  (fun '((_ as pts), ((_ as n), ((_ as i), (_ as j)))) (_ : unit) =>
+  (“ (((@Zlength Point) (pts_l)) = n) ”
+  &&  (PointArray.full pts n (point_swap (pts_l) (i) (j)) )))
+  F.
+End swap_points.
+Module build_hull_from_sorted_tail.
+Definition low_level_spec : naive_C_Rules.Spec ([ * struct "Point";  * struct "Point"; i32;  * struct "Point"], i32)%ctype :=
+  fun F =>
+ALL (pivot0: Point),
+ALL (l: (@list Point)),
+ALL (X: (unit -> ((@list Point) -> Prop))),
+HoareFun ([ * struct "Point";  * struct "Point"; i32;  * struct "Point"], i32)%ctype
+  (fun '((_ as pivot), ((_ as sorted_tail), ((_ as tail_n), (_ as hull)))) =>
+  (“ (1 <= tail_n) ”
+  &&  “ (tail_n < INT_MAX) ”
+  &&  “ (tail_n = ((@Zlength Point) (l))) ”
+  &&  “ (point_polar_sorted pivot0 l ) ”
+  &&  “ (leftmost pivot0 ((@rev Point) (l)) ) ”
+  &&  “ (point_in_bound pivot0 ) ”
+  &&  “ (points_in_bound l ) ”
+  &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (empty_point_stack)) (build_hull (pivot0) (l)) X ) ”
+  &&  (store_point pivot pivot0 )
+  **  (PointArray.full sorted_tail tail_n l )
+  **  (PointArray.undef_full hull (tail_n + 1 ) )))
+  (fun '((_ as pivot), ((_ as sorted_tail), ((_ as tail_n), (_ as hull)))) retval =>
+  (EX (stk: (@list Point)) ,
+  “ (retval = ((@Zlength Point) (((@rev Point) (stk))))) ”
+  &&  “ (point_in_bound pivot0 ) ”
+  &&  “ (points_in_bound l ) ”
+  &&  “ (points_in_bound ((@rev Point) (stk)) ) ”
+  &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (stk)) ((@Monad.ret ( StateRelMonad.M  (@list Point)) _ unit) (tt)) X ) ”
+  &&  (store_point pivot pivot0 )
+  **  (PointArray.full sorted_tail tail_n l )
+  **  (PointArray.seg hull 0 retval ((@rev Point) (stk)) )
+  **  (PointArray.undef_seg hull retval (tail_n + 1 ) )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([ * struct "Point";  * struct "Point"; i32;  * struct "Point"], i32)%ctype :=
+  fun F =>
+ALL (pivot0: Point),
+ALL (l: (@list Point)),
+HoareFun ([ * struct "Point";  * struct "Point"; i32;  * struct "Point"], i32)%ctype
+  (fun '((_ as pivot), ((_ as sorted_tail), ((_ as tail_n), (_ as hull)))) =>
+  (“ (1 <= tail_n) ”
+  &&  “ (tail_n < INT_MAX) ”
+  &&  “ (tail_n = ((@Zlength Point) (l))) ”
+  &&  “ (point_polar_sorted pivot0 l ) ”
+  &&  “ (leftmost pivot0 ((@rev Point) (l)) ) ”
+  &&  “ (point_in_bound pivot0 ) ”
+  &&  “ (points_in_bound l ) ”
+  &&  (store_point pivot pivot0 )
+  **  (PointArray.full sorted_tail tail_n l )
+  **  (PointArray.undef_full hull (tail_n + 1 ) )))
+  (fun '((_ as pivot), ((_ as sorted_tail), ((_ as tail_n), (_ as hull)))) retval =>
+  (EX (hull_out: (@list Point)) ,
+  “ (retval = ((@Zlength Point) (hull_out))) ”
+  &&  “ (point_in_bound pivot0 ) ”
+  &&  “ (points_in_bound l ) ”
+  &&  “ (is_convex_hull ((@cons Point) (pivot0) (l)) hull_out ) ”
+  &&  (store_point pivot pivot0 )
+  **  (PointArray.full sorted_tail tail_n l )
+  **  (PointArray.seg hull 0 retval hull_out )
+  **  (PointArray.undef_seg hull retval (tail_n + 1 ) )))
+  F.
+End build_hull_from_sorted_tail.
+Module cmp_polar.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32; i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32; i32; i32; i32], i32)%ctype
+  (fun '((_ as gp_x), ((_ as gp_y), ((_ as a_x), ((_ as a_y), ((_ as b_x), (_ as b_y)))))) =>
+  (“ (point_in_bound (point_mk (gp_x) (gp_y)) ) ”
+  &&  “ (point_in_bound (point_mk (a_x) (a_y)) ) ”
+  &&  “ (point_in_bound (point_mk (b_x) (b_y)) ) ”
+  &&  emp))
+  (fun '((_ as gp_x), ((_ as gp_y), ((_ as a_x), ((_ as a_y), ((_ as b_x), (_ as b_y)))))) retval =>
+  (“ (retval = (point_cmp_polar ((point_mk (gp_x) (gp_y))) ((point_mk (a_x) (a_y))) ((point_mk (b_x) (b_y))))) ”
+  &&  emp))
+  F.
+End cmp_polar.
+Module dot_prod.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32; i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32; i32; i32; i32], i32)%ctype
+  (fun '((_ as a_x), ((_ as a_y), ((_ as b_x), ((_ as b_y), ((_ as c_x), (_ as c_y)))))) =>
+  (“ ((-point_bound) <= a_x) ”
+  &&  “ (a_x <= point_bound) ”
+  &&  “ ((-point_bound) <= a_y) ”
+  &&  “ (a_y <= point_bound) ”
+  &&  “ ((-point_bound) <= b_x) ”
+  &&  “ (b_x <= point_bound) ”
+  &&  “ ((-point_bound) <= b_y) ”
+  &&  “ (b_y <= point_bound) ”
+  &&  “ ((-point_bound) <= c_x) ”
+  &&  “ (c_x <= point_bound) ”
+  &&  “ ((-point_bound) <= c_y) ”
+  &&  “ (c_y <= point_bound) ”
+  &&  emp))
+  (fun '((_ as a_x), ((_ as a_y), ((_ as b_x), ((_ as b_y), ((_ as c_x), (_ as c_y)))))) retval =>
+  (“ (retval = (point_dot_by_value (a_x) (a_y) (b_x) (b_y) (c_x) (c_y))) ”
+  &&  emp))
+  F.
+End dot_prod.
+Module cross_prod.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32; i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32; i32; i32; i32], i32)%ctype
+  (fun '((_ as a_x), ((_ as a_y), ((_ as b_x), ((_ as b_y), ((_ as c_x), (_ as c_y)))))) =>
+  (“ ((-point_bound) <= a_x) ”
+  &&  “ (a_x <= point_bound) ”
+  &&  “ ((-point_bound) <= a_y) ”
+  &&  “ (a_y <= point_bound) ”
+  &&  “ ((-point_bound) <= b_x) ”
+  &&  “ (b_x <= point_bound) ”
+  &&  “ ((-point_bound) <= b_y) ”
+  &&  “ (b_y <= point_bound) ”
+  &&  “ ((-point_bound) <= c_x) ”
+  &&  “ (c_x <= point_bound) ”
+  &&  “ ((-point_bound) <= c_y) ”
+  &&  “ (c_y <= point_bound) ”
+  &&  emp))
+  (fun '((_ as a_x), ((_ as a_y), ((_ as b_x), ((_ as b_y), ((_ as c_x), (_ as c_y)))))) retval =>
+  (“ (retval = (point_cross_by_value (a_x) (a_y) (b_x) (b_y) (c_x) (c_y))) ”
+  &&  emp))
+  F.
+End cross_prod.
+Module leftdown.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32; i32], i32)%ctype
+  (fun '((_ as a_x), ((_ as a_y), ((_ as b_x), (_ as b_y)))) =>
+  (TT && emp ))
+  (fun '((_ as a_x), ((_ as a_y), ((_ as b_x), (_ as b_y)))) retval =>
+  (“ (retval = (point_cmp_leftdown ((point_mk (a_x) (a_y))) ((point_mk (b_x) (b_y))))) ”
+  &&  emp))
+  F.
+End leftdown.
+End Specs.
+
+Module FnPtrSpec.
+Module graham_scan.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "graham_scan" ) ) Specs.graham_scan.default.
+End graham_scan.
+Module quicksort_polar_points.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quicksort_polar_points" ) ) Specs.quicksort_polar_points.default.
+End quicksort_polar_points.
+Module partition_polar_points.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "partition_polar_points" ) ) Specs.partition_polar_points.default.
+End partition_polar_points.
+Module swap_points.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "swap_points" ) ) Specs.swap_points.default.
+End swap_points.
+Module build_hull_from_sorted_tail.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "build_hull_from_sorted_tail" ) ) Specs.build_hull_from_sorted_tail.low_level_spec.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "build_hull_from_sorted_tail" ) ) Specs.build_hull_from_sorted_tail.high_level_spec.
+End build_hull_from_sorted_tail.
+Module cmp_polar.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "cmp_polar" ) ) Specs.cmp_polar.default.
+End cmp_polar.
+Module dot_prod.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "dot_prod" ) ) Specs.dot_prod.default.
+End dot_prod.
+Module cross_prod.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "cross_prod" ) ) Specs.cross_prod.default.
+End cross_prod.
+Module leftdown.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "leftdown" ) ) Specs.leftdown.default.
+End leftdown.
+End FnPtrSpec.
+
 (*----- Function leftdown -----*)
 
 Definition leftdown_safety_wit_1 :=
@@ -2149,6 +2423,24 @@ forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop)))
 .
 
 Definition build_hull_from_sorted_tail_safety_wit_12 :=
+forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pivot: Z) (sorted_tail: Z) (tail_n: Z) (hull: Z) (stk: (@list Point)) (i: Z) (top: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval <= 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((top - 1 ) - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_y ((Znth ((top - 1 ) - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_x ((Znth (top - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_y ((Znth (top - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_x ((Znth i l inhabitant)))) ((point_y ((Znth i l inhabitant))))))) (PreH3 : (top >= 1)) (PreH4 : (0 <= i)) (PreH5 : (i < tail_n)) (PreH6 : (top <= i)) (PreH7 : (0 <= tail_n)) (PreH8 : (tail_n < INT_MAX)) (PreH9 : (tail_n = ((@Zlength Point) (l)))) (PreH10 : ((top + 1 ) = ((@Zlength Point) (((@rev Point) (stk)))))) (PreH11 : (point_polar_sorted pivot0 l )) (PreH12 : (point_in_bound pivot0 )) (PreH13 : (points_in_bound l )) (PreH14 : (points_in_bound ((@rev Point) (stk)) )) (PreH15 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (stk)) (build_hull_c_step (l) (i)) X )),
+  (PointArray.full sorted_tail tail_n l )
+  **  (PointArray.seg hull 0 (top + 1 ) ((@rev Point) (stk)) )
+  **  ((&((pivot)  # "Point" ->ₛ "y")) # Int  |-> (point_y (pivot0)))
+  **  ((&((pivot)  # "Point" ->ₛ "x")) # Int  |-> (point_x (pivot0)))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "tail_n" ) )) # Int  |-> tail_n)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "pivot" ) )) # Ptr  |-> pivot)
+  **  ((( &( "sorted_tail" ) )) # Ptr  |-> sorted_tail)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  (PointArray.undef_seg hull (top + 1 ) (tail_n + 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_hull_from_sorted_tail_safety_wit_13 :=
 forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pivot: Z) (sorted_tail: Z) (tail_n: Z) (hull: Z) (stk: (@list Point)) (i: Z) (top: Z)  (PreH1 : (top < 1)) (PreH2 : (0 <= i)) (PreH3 : (i < tail_n)) (PreH4 : (top <= i)) (PreH5 : (0 <= tail_n)) (PreH6 : (tail_n < INT_MAX)) (PreH7 : (tail_n = ((@Zlength Point) (l)))) (PreH8 : ((top + 1 ) = ((@Zlength Point) (((@rev Point) (stk)))))) (PreH9 : (point_polar_sorted pivot0 l )) (PreH10 : (point_in_bound pivot0 )) (PreH11 : (points_in_bound l )) (PreH12 : (points_in_bound ((@rev Point) (stk)) )) (PreH13 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (stk)) (build_hull_c_step (l) (i)) X )),
   ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "tail_n" ) )) # Int  |-> tail_n)
@@ -2165,7 +2457,24 @@ forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop)))
   &&  “ ((INT_MIN) <= (top + 1 )) ”
 .
 
-Definition build_hull_from_sorted_tail_safety_wit_13 :=
+Definition build_hull_from_sorted_tail_safety_wit_14 :=
+forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pivot: Z) (sorted_tail: Z) (tail_n: Z) (hull: Z) (stk: (@list Point)) (i: Z) (top: Z)  (PreH1 : (top < 1)) (PreH2 : (0 <= i)) (PreH3 : (i < tail_n)) (PreH4 : (top <= i)) (PreH5 : (0 <= tail_n)) (PreH6 : (tail_n < INT_MAX)) (PreH7 : (tail_n = ((@Zlength Point) (l)))) (PreH8 : ((top + 1 ) = ((@Zlength Point) (((@rev Point) (stk)))))) (PreH9 : (point_polar_sorted pivot0 l )) (PreH10 : (point_in_bound pivot0 )) (PreH11 : (points_in_bound l )) (PreH12 : (points_in_bound ((@rev Point) (stk)) )) (PreH13 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (stk)) (build_hull_c_step (l) (i)) X )),
+  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "tail_n" ) )) # Int  |-> tail_n)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "pivot" ) )) # Ptr  |-> pivot)
+  **  ((( &( "sorted_tail" ) )) # Ptr  |-> sorted_tail)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  (store_point pivot pivot0 )
+  **  (PointArray.full sorted_tail tail_n l )
+  **  (PointArray.seg hull 0 (top + 1 ) ((@rev Point) (stk)) )
+  **  (PointArray.undef_seg hull (top + 1 ) (tail_n + 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_hull_from_sorted_tail_safety_wit_15 :=
 forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pivot: Z) (sorted_tail: Z) (tail_n: Z) (hull: Z) (stk: (@list Point)) (i: Z) (top: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((top - 1 ) - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_y ((Znth ((top - 1 ) - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_x ((Znth (top - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_y ((Znth (top - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_x ((Znth i l inhabitant)))) ((point_y ((Znth i l inhabitant))))))) (PreH3 : (top >= 1)) (PreH4 : (0 <= i)) (PreH5 : (i < tail_n)) (PreH6 : (top <= i)) (PreH7 : (0 <= tail_n)) (PreH8 : (tail_n < INT_MAX)) (PreH9 : (tail_n = ((@Zlength Point) (l)))) (PreH10 : ((top + 1 ) = ((@Zlength Point) (((@rev Point) (stk)))))) (PreH11 : (point_polar_sorted pivot0 l )) (PreH12 : (point_in_bound pivot0 )) (PreH13 : (points_in_bound l )) (PreH14 : (points_in_bound ((@rev Point) (stk)) )) (PreH15 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (stk)) (build_hull_c_step (l) (i)) X )),
   (PointArray.full sorted_tail tail_n l )
   **  (PointArray.seg hull 0 (top + 1 ) ((@rev Point) (stk)) )
@@ -2183,7 +2492,25 @@ forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop)))
   &&  “ ((INT_MIN) <= (top + 1 )) ”
 .
 
-Definition build_hull_from_sorted_tail_safety_wit_14 :=
+Definition build_hull_from_sorted_tail_safety_wit_16 :=
+forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pivot: Z) (sorted_tail: Z) (tail_n: Z) (hull: Z) (stk: (@list Point)) (i: Z) (top: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((top - 1 ) - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_y ((Znth ((top - 1 ) - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_x ((Znth (top - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_y ((Znth (top - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_x ((Znth i l inhabitant)))) ((point_y ((Znth i l inhabitant))))))) (PreH3 : (top >= 1)) (PreH4 : (0 <= i)) (PreH5 : (i < tail_n)) (PreH6 : (top <= i)) (PreH7 : (0 <= tail_n)) (PreH8 : (tail_n < INT_MAX)) (PreH9 : (tail_n = ((@Zlength Point) (l)))) (PreH10 : ((top + 1 ) = ((@Zlength Point) (((@rev Point) (stk)))))) (PreH11 : (point_polar_sorted pivot0 l )) (PreH12 : (point_in_bound pivot0 )) (PreH13 : (points_in_bound l )) (PreH14 : (points_in_bound ((@rev Point) (stk)) )) (PreH15 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (stk)) (build_hull_c_step (l) (i)) X )),
+  (PointArray.full sorted_tail tail_n l )
+  **  (PointArray.seg hull 0 (top + 1 ) ((@rev Point) (stk)) )
+  **  ((&((pivot)  # "Point" ->ₛ "y")) # Int  |-> (point_y (pivot0)))
+  **  ((&((pivot)  # "Point" ->ₛ "x")) # Int  |-> (point_x (pivot0)))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "tail_n" ) )) # Int  |-> tail_n)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "pivot" ) )) # Ptr  |-> pivot)
+  **  ((( &( "sorted_tail" ) )) # Ptr  |-> sorted_tail)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  (PointArray.undef_seg hull (top + 1 ) (tail_n + 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_hull_from_sorted_tail_safety_wit_17 :=
 forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pivot: Z) (sorted_tail: Z) (tail_n: Z) (hull: Z) (stk: (@list Point)) (i: Z) (top: Z)  `(Inhabited Point) (PreH1 : (top < 1)) (PreH2 : (0 <= i)) (PreH3 : (i < tail_n)) (PreH4 : (top <= i)) (PreH5 : (0 <= tail_n)) (PreH6 : (tail_n < INT_MAX)) (PreH7 : (tail_n = ((@Zlength Point) (l)))) (PreH8 : ((top + 1 ) = ((@Zlength Point) (((@rev Point) (stk)))))) (PreH9 : (point_polar_sorted pivot0 l )) (PreH10 : (point_in_bound pivot0 )) (PreH11 : (points_in_bound l )) (PreH12 : (points_in_bound ((@rev Point) (stk)) )) (PreH13 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (stk)) (build_hull_c_step (l) (i)) X )),
   (PointArray.full sorted_tail tail_n l )
   **  ((&(((hull + ((top + 1 ) * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i l inhabitant))))
@@ -2203,7 +2530,27 @@ forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop)))
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition build_hull_from_sorted_tail_safety_wit_15 :=
+Definition build_hull_from_sorted_tail_safety_wit_18 :=
+forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pivot: Z) (sorted_tail: Z) (tail_n: Z) (hull: Z) (stk: (@list Point)) (i: Z) (top: Z)  `(Inhabited Point) (PreH1 : (top < 1)) (PreH2 : (0 <= i)) (PreH3 : (i < tail_n)) (PreH4 : (top <= i)) (PreH5 : (0 <= tail_n)) (PreH6 : (tail_n < INT_MAX)) (PreH7 : (tail_n = ((@Zlength Point) (l)))) (PreH8 : ((top + 1 ) = ((@Zlength Point) (((@rev Point) (stk)))))) (PreH9 : (point_polar_sorted pivot0 l )) (PreH10 : (point_in_bound pivot0 )) (PreH11 : (points_in_bound l )) (PreH12 : (points_in_bound ((@rev Point) (stk)) )) (PreH13 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (stk)) (build_hull_c_step (l) (i)) X )),
+  (PointArray.full sorted_tail tail_n l )
+  **  ((&(((hull + ((top + 1 ) * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i l inhabitant))))
+  **  (PointArray.undef_seg hull ((top + 1 ) + 1 ) (tail_n + 1 ) )
+  **  ((&(((hull + ((top + 1 ) * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i l inhabitant))))
+  **  ((&((pivot)  # "Point" ->ₛ "y")) # Int  |-> (point_y (pivot0)))
+  **  ((&((pivot)  # "Point" ->ₛ "x")) # Int  |-> (point_x (pivot0)))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "tail_n" ) )) # Int  |-> tail_n)
+  **  ((( &( "top" ) )) # Int  |-> (top + 1 ))
+  **  ((( &( "pivot" ) )) # Ptr  |-> pivot)
+  **  ((( &( "sorted_tail" ) )) # Ptr  |-> sorted_tail)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  (PointArray.seg hull 0 (top + 1 ) ((@rev Point) (stk)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_hull_from_sorted_tail_safety_wit_19 :=
 forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pivot: Z) (sorted_tail: Z) (tail_n: Z) (hull: Z) (stk: (@list Point)) (i: Z) (top: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((top - 1 ) - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_y ((Znth ((top - 1 ) - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_x ((Znth (top - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_y ((Znth (top - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_x ((Znth i l inhabitant)))) ((point_y ((Znth i l inhabitant))))))) (PreH3 : (top >= 1)) (PreH4 : (0 <= i)) (PreH5 : (i < tail_n)) (PreH6 : (top <= i)) (PreH7 : (0 <= tail_n)) (PreH8 : (tail_n < INT_MAX)) (PreH9 : (tail_n = ((@Zlength Point) (l)))) (PreH10 : ((top + 1 ) = ((@Zlength Point) (((@rev Point) (stk)))))) (PreH11 : (point_polar_sorted pivot0 l )) (PreH12 : (point_in_bound pivot0 )) (PreH13 : (points_in_bound l )) (PreH14 : (points_in_bound ((@rev Point) (stk)) )) (PreH15 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (stk)) (build_hull_c_step (l) (i)) X )),
   (PointArray.full sorted_tail tail_n l )
   **  ((&(((hull + ((top + 1 ) * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i l inhabitant))))
@@ -2223,7 +2570,27 @@ forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop)))
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition build_hull_from_sorted_tail_safety_wit_16 :=
+Definition build_hull_from_sorted_tail_safety_wit_20 :=
+forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pivot: Z) (sorted_tail: Z) (tail_n: Z) (hull: Z) (stk: (@list Point)) (i: Z) (top: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((top - 1 ) - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_y ((Znth ((top - 1 ) - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_x ((Znth (top - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_y ((Znth (top - 0 ) ((@rev Point) (stk)) inhabitant)))) ((point_x ((Znth i l inhabitant)))) ((point_y ((Znth i l inhabitant))))))) (PreH3 : (top >= 1)) (PreH4 : (0 <= i)) (PreH5 : (i < tail_n)) (PreH6 : (top <= i)) (PreH7 : (0 <= tail_n)) (PreH8 : (tail_n < INT_MAX)) (PreH9 : (tail_n = ((@Zlength Point) (l)))) (PreH10 : ((top + 1 ) = ((@Zlength Point) (((@rev Point) (stk)))))) (PreH11 : (point_polar_sorted pivot0 l )) (PreH12 : (point_in_bound pivot0 )) (PreH13 : (points_in_bound l )) (PreH14 : (points_in_bound ((@rev Point) (stk)) )) (PreH15 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (stk)) (build_hull_c_step (l) (i)) X )),
+  (PointArray.full sorted_tail tail_n l )
+  **  ((&(((hull + ((top + 1 ) * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i l inhabitant))))
+  **  (PointArray.undef_seg hull ((top + 1 ) + 1 ) (tail_n + 1 ) )
+  **  ((&(((hull + ((top + 1 ) * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i l inhabitant))))
+  **  (PointArray.seg hull 0 (top + 1 ) ((@rev Point) (stk)) )
+  **  ((&((pivot)  # "Point" ->ₛ "y")) # Int  |-> (point_y (pivot0)))
+  **  ((&((pivot)  # "Point" ->ₛ "x")) # Int  |-> (point_x (pivot0)))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "tail_n" ) )) # Int  |-> tail_n)
+  **  ((( &( "top" ) )) # Int  |-> (top + 1 ))
+  **  ((( &( "pivot" ) )) # Ptr  |-> pivot)
+  **  ((( &( "sorted_tail" ) )) # Ptr  |-> sorted_tail)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_hull_from_sorted_tail_safety_wit_21 :=
 forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pivot: Z) (sorted_tail: Z) (tail_n: Z) (hull: Z) (stk: (@list Point)) (i: Z) (top: Z)  (PreH1 : (i >= tail_n)) (PreH2 : (0 <= i)) (PreH3 : (i <= tail_n)) (PreH4 : (top <= i)) (PreH5 : (0 <= tail_n)) (PreH6 : (tail_n < INT_MAX)) (PreH7 : (tail_n = ((@Zlength Point) (l)))) (PreH8 : ((top + 1 ) = ((@Zlength Point) (((@rev Point) (stk)))))) (PreH9 : (point_polar_sorted pivot0 l )) (PreH10 : (point_in_bound pivot0 )) (PreH11 : (points_in_bound l )) (PreH12 : (points_in_bound ((@rev Point) (stk)) )) (PreH13 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (stk)) (build_hull_c_iter (l) (i)) X )),
   ((( &( "tail_n" ) )) # Int  |-> tail_n)
   **  ((( &( "top" ) )) # Int  |-> top)
@@ -2239,7 +2606,7 @@ forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop)))
   &&  “ ((INT_MIN) <= (top + 1 )) ”
 .
 
-Definition build_hull_from_sorted_tail_safety_wit_17 :=
+Definition build_hull_from_sorted_tail_safety_wit_22 :=
 forall (pivot0: Point) (l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pivot: Z) (sorted_tail: Z) (tail_n: Z) (hull: Z) (stk: (@list Point)) (i: Z) (top: Z)  (PreH1 : (i >= tail_n)) (PreH2 : (0 <= i)) (PreH3 : (i <= tail_n)) (PreH4 : (top <= i)) (PreH5 : (0 <= tail_n)) (PreH6 : (tail_n < INT_MAX)) (PreH7 : (tail_n = ((@Zlength Point) (l)))) (PreH8 : ((top + 1 ) = ((@Zlength Point) (((@rev Point) (stk)))))) (PreH9 : (point_polar_sorted pivot0 l )) (PreH10 : (point_in_bound pivot0 )) (PreH11 : (points_in_bound l )) (PreH12 : (points_in_bound ((@rev Point) (stk)) )) (PreH13 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (stk)) (build_hull_c_iter (l) (i)) X )),
   ((( &( "tail_n" ) )) # Int  |-> tail_n)
   **  ((( &( "top" ) )) # Int  |-> top)
@@ -3483,6 +3850,27 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z)
 .
 
 Definition partition_polar_points_safety_wit_5 :=
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval <= 0)) (PreH2 : (retval = (point_cmp_polar ((point_mk (gx) (gy))) ((point_mk ((point_x ((Znth j pts_cur inhabitant)))) ((point_y ((Znth j pts_cur inhabitant)))))) ((point_mk (pivot_x) (pivot_y)))))) (PreH3 : (j < high)) (PreH4 : (((@Zlength Point) (pts_cur)) = n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (0 <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : ((low - 1 ) <= i)) (PreH11 : (i < j)) (PreH12 : (j <= high)) (PreH13 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH14 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH15 : (points_in_bound pts_cur )) (PreH16 : (point_in_bound (point_mk (gx) (gy)) )) (PreH17 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH18 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH19 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH20 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
+  ((( &( "c" ) )) # Int  |-> retval)
+  **  (PointArray.full pts n pts_cur )
+  **  ((( &( "ay" ) )) # Int  |-> (point_y ((Znth j pts_cur inhabitant))))
+  **  ((( &( "ax" ) )) # Int  |-> (point_x ((Znth j pts_cur inhabitant))))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "gx" ) )) # Int  |-> gx)
+  **  ((( &( "gy" ) )) # Int  |-> gy)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pivot_x" ) )) # Int  |-> pivot_x)
+  **  ((( &( "pivot_y" ) )) # Int  |-> pivot_y)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_polar_points_safety_wit_6 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (((@Zlength Point) (pts_cur)) = n)) (PreH2 : ((i + 1 ) <> j)) (PreH3 : (retval <= 0)) (PreH4 : (retval = (point_cmp_polar ((point_mk (gx) (gy))) ((point_mk ((point_x ((Znth j pts_cur inhabitant)))) ((point_y ((Znth j pts_cur inhabitant)))))) ((point_mk (pivot_x) (pivot_y)))))) (PreH5 : (j < high)) (PreH6 : (((@Zlength Point) (pts_cur)) = n)) (PreH7 : (0 <= n)) (PreH8 : (n <= 50000)) (PreH9 : (0 <= low)) (PreH10 : (low <= high)) (PreH11 : (high < n)) (PreH12 : ((low - 1 ) <= i)) (PreH13 : (i < j)) (PreH14 : (j <= high)) (PreH15 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH16 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH17 : (points_in_bound pts_cur )) (PreH18 : (point_in_bound (point_mk (gx) (gy)) )) (PreH19 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH20 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH21 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH22 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
   (PointArray.full pts n (point_swap (pts_cur) ((i + 1 )) (j)) )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3500,7 +3888,25 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition partition_polar_points_safety_wit_6 :=
+Definition partition_polar_points_safety_wit_7 :=
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (((@Zlength Point) (pts_cur)) = n)) (PreH2 : ((i + 1 ) <> j)) (PreH3 : (retval <= 0)) (PreH4 : (retval = (point_cmp_polar ((point_mk (gx) (gy))) ((point_mk ((point_x ((Znth j pts_cur inhabitant)))) ((point_y ((Znth j pts_cur inhabitant)))))) ((point_mk (pivot_x) (pivot_y)))))) (PreH5 : (j < high)) (PreH6 : (((@Zlength Point) (pts_cur)) = n)) (PreH7 : (0 <= n)) (PreH8 : (n <= 50000)) (PreH9 : (0 <= low)) (PreH10 : (low <= high)) (PreH11 : (high < n)) (PreH12 : ((low - 1 ) <= i)) (PreH13 : (i < j)) (PreH14 : (j <= high)) (PreH15 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH16 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH17 : (points_in_bound pts_cur )) (PreH18 : (point_in_bound (point_mk (gx) (gy)) )) (PreH19 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH20 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH21 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH22 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
+  (PointArray.full pts n (point_swap (pts_cur) ((i + 1 )) (j)) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "gx" ) )) # Int  |-> gx)
+  **  ((( &( "gy" ) )) # Int  |-> gy)
+  **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pivot_x" ) )) # Int  |-> pivot_x)
+  **  ((( &( "pivot_y" ) )) # Int  |-> pivot_y)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_polar_points_safety_wit_8 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z) (retval: Z)  `(Inhabited Point) (PreH1 : ((i + 1 ) = j)) (PreH2 : (retval <= 0)) (PreH3 : (retval = (point_cmp_polar ((point_mk (gx) (gy))) ((point_mk ((point_x ((Znth j pts_cur inhabitant)))) ((point_y ((Znth j pts_cur inhabitant)))))) ((point_mk (pivot_x) (pivot_y)))))) (PreH4 : (j < high)) (PreH5 : (((@Zlength Point) (pts_cur)) = n)) (PreH6 : (0 <= n)) (PreH7 : (n <= 50000)) (PreH8 : (0 <= low)) (PreH9 : (low <= high)) (PreH10 : (high < n)) (PreH11 : ((low - 1 ) <= i)) (PreH12 : (i < j)) (PreH13 : (j <= high)) (PreH14 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH15 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH16 : (points_in_bound pts_cur )) (PreH17 : (point_in_bound (point_mk (gx) (gy)) )) (PreH18 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH19 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH20 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH21 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
   (PointArray.full pts n pts_cur )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3518,7 +3924,25 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition partition_polar_points_safety_wit_7 :=
+Definition partition_polar_points_safety_wit_9 :=
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z) (retval: Z)  `(Inhabited Point) (PreH1 : ((i + 1 ) = j)) (PreH2 : (retval <= 0)) (PreH3 : (retval = (point_cmp_polar ((point_mk (gx) (gy))) ((point_mk ((point_x ((Znth j pts_cur inhabitant)))) ((point_y ((Znth j pts_cur inhabitant)))))) ((point_mk (pivot_x) (pivot_y)))))) (PreH4 : (j < high)) (PreH5 : (((@Zlength Point) (pts_cur)) = n)) (PreH6 : (0 <= n)) (PreH7 : (n <= 50000)) (PreH8 : (0 <= low)) (PreH9 : (low <= high)) (PreH10 : (high < n)) (PreH11 : ((low - 1 ) <= i)) (PreH12 : (i < j)) (PreH13 : (j <= high)) (PreH14 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH15 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH16 : (points_in_bound pts_cur )) (PreH17 : (point_in_bound (point_mk (gx) (gy)) )) (PreH18 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH19 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH20 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH21 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
+  (PointArray.full pts n pts_cur )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "gx" ) )) # Int  |-> gx)
+  **  ((( &( "gy" ) )) # Int  |-> gy)
+  **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pivot_x" ) )) # Int  |-> pivot_x)
+  **  ((( &( "pivot_y" ) )) # Int  |-> pivot_y)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_polar_points_safety_wit_10 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cmp_polar ((point_mk (gx) (gy))) ((point_mk ((point_x ((Znth j pts_cur inhabitant)))) ((point_y ((Znth j pts_cur inhabitant)))))) ((point_mk (pivot_x) (pivot_y)))))) (PreH3 : (j < high)) (PreH4 : (((@Zlength Point) (pts_cur)) = n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (0 <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : ((low - 1 ) <= i)) (PreH11 : (i < j)) (PreH12 : (j <= high)) (PreH13 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH14 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH15 : (points_in_bound pts_cur )) (PreH16 : (point_in_bound (point_mk (gx) (gy)) )) (PreH17 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH18 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH19 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH20 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
   (PointArray.full pts n pts_cur )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3536,76 +3960,26 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition partition_polar_points_safety_wit_8 :=
-forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z)  `(Inhabited Point) (PreH1 : (j >= high)) (PreH2 : (((@Zlength Point) (pts_cur)) = n)) (PreH3 : (0 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : ((low - 1 ) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH12 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH13 : (points_in_bound pts_cur )) (PreH14 : (point_in_bound (point_mk (gx) (gy)) )) (PreH15 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH16 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH17 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH18 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
-  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "low" ) )) # Int  |-> low)
-  **  ((( &( "high" ) )) # Int  |-> high)
-  **  ((( &( "gx" ) )) # Int  |-> gx)
-  **  ((( &( "gy" ) )) # Int  |-> gy)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "pivot_x" ) )) # Int  |-> pivot_x)
-  **  ((( &( "pivot_y" ) )) # Int  |-> pivot_y)
-  **  (PointArray.full pts n pts_cur )
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
-Definition partition_polar_points_safety_wit_9 :=
-forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z)  `(Inhabited Point) (PreH1 : (j >= high)) (PreH2 : (((@Zlength Point) (pts_cur)) = n)) (PreH3 : (0 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : ((low - 1 ) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH12 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH13 : (points_in_bound pts_cur )) (PreH14 : (point_in_bound (point_mk (gx) (gy)) )) (PreH15 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH16 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH17 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH18 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
-  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "low" ) )) # Int  |-> low)
-  **  ((( &( "high" ) )) # Int  |-> high)
-  **  ((( &( "gx" ) )) # Int  |-> gx)
-  **  ((( &( "gy" ) )) # Int  |-> gy)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "pivot_x" ) )) # Int  |-> pivot_x)
-  **  ((( &( "pivot_y" ) )) # Int  |-> pivot_y)
-  **  (PointArray.full pts n pts_cur )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition partition_polar_points_safety_wit_10 :=
-forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z)  `(Inhabited Point) (PreH1 : ((i + 1 ) <> high)) (PreH2 : (j >= high)) (PreH3 : (((@Zlength Point) (pts_cur)) = n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH13 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH14 : (points_in_bound pts_cur )) (PreH15 : (point_in_bound (point_mk (gx) (gy)) )) (PreH16 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH17 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH18 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH19 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
-  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "low" ) )) # Int  |-> low)
-  **  ((( &( "high" ) )) # Int  |-> high)
-  **  ((( &( "gx" ) )) # Int  |-> gx)
-  **  ((( &( "gy" ) )) # Int  |-> gy)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "pivot_x" ) )) # Int  |-> pivot_x)
-  **  ((( &( "pivot_y" ) )) # Int  |-> pivot_y)
-  **  (PointArray.full pts n pts_cur )
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
 Definition partition_polar_points_safety_wit_11 :=
-forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z)  `(Inhabited Point) (PreH1 : ((i + 1 ) <> high)) (PreH2 : (j >= high)) (PreH3 : (((@Zlength Point) (pts_cur)) = n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH13 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH14 : (points_in_bound pts_cur )) (PreH15 : (point_in_bound (point_mk (gx) (gy)) )) (PreH16 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH17 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH18 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH19 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
-  ((( &( "n" ) )) # Int  |-> n)
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cmp_polar ((point_mk (gx) (gy))) ((point_mk ((point_x ((Znth j pts_cur inhabitant)))) ((point_y ((Znth j pts_cur inhabitant)))))) ((point_mk (pivot_x) (pivot_y)))))) (PreH3 : (j < high)) (PreH4 : (((@Zlength Point) (pts_cur)) = n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (0 <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : ((low - 1 ) <= i)) (PreH11 : (i < j)) (PreH12 : (j <= high)) (PreH13 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH14 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH15 : (points_in_bound pts_cur )) (PreH16 : (point_in_bound (point_mk (gx) (gy)) )) (PreH17 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH18 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH19 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH20 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
+  (PointArray.full pts n pts_cur )
+  **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
   **  ((( &( "low" ) )) # Int  |-> low)
   **  ((( &( "high" ) )) # Int  |-> high)
   **  ((( &( "gx" ) )) # Int  |-> gx)
   **  ((( &( "gy" ) )) # Int  |-> gy)
   **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "pivot_x" ) )) # Int  |-> pivot_x)
   **  ((( &( "pivot_y" ) )) # Int  |-> pivot_y)
-  **  (PointArray.full pts n pts_cur )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition partition_polar_points_safety_wit_12 :=
-forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z)  `(Inhabited Point) (PreH1 : ((i + 1 ) = high)) (PreH2 : (j >= high)) (PreH3 : (((@Zlength Point) (pts_cur)) = n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH13 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH14 : (points_in_bound pts_cur )) (PreH15 : (point_in_bound (point_mk (gx) (gy)) )) (PreH16 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH17 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH18 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH19 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z)  `(Inhabited Point) (PreH1 : (j >= high)) (PreH2 : (((@Zlength Point) (pts_cur)) = n)) (PreH3 : (0 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : ((low - 1 ) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH12 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH13 : (points_in_bound pts_cur )) (PreH14 : (point_in_bound (point_mk (gx) (gy)) )) (PreH15 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH16 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH17 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH18 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
   **  ((( &( "low" ) )) # Int  |-> low)
@@ -3622,6 +3996,74 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z)
 .
 
 Definition partition_polar_points_safety_wit_13 :=
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z)  `(Inhabited Point) (PreH1 : (j >= high)) (PreH2 : (((@Zlength Point) (pts_cur)) = n)) (PreH3 : (0 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (0 <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : ((low - 1 ) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH12 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH13 : (points_in_bound pts_cur )) (PreH14 : (point_in_bound (point_mk (gx) (gy)) )) (PreH15 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH16 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH17 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH18 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "gx" ) )) # Int  |-> gx)
+  **  ((( &( "gy" ) )) # Int  |-> gy)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pivot_x" ) )) # Int  |-> pivot_x)
+  **  ((( &( "pivot_y" ) )) # Int  |-> pivot_y)
+  **  (PointArray.full pts n pts_cur )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_polar_points_safety_wit_14 :=
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z)  `(Inhabited Point) (PreH1 : ((i + 1 ) <> high)) (PreH2 : (j >= high)) (PreH3 : (((@Zlength Point) (pts_cur)) = n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH13 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH14 : (points_in_bound pts_cur )) (PreH15 : (point_in_bound (point_mk (gx) (gy)) )) (PreH16 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH17 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH18 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH19 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "gx" ) )) # Int  |-> gx)
+  **  ((( &( "gy" ) )) # Int  |-> gy)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pivot_x" ) )) # Int  |-> pivot_x)
+  **  ((( &( "pivot_y" ) )) # Int  |-> pivot_y)
+  **  (PointArray.full pts n pts_cur )
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition partition_polar_points_safety_wit_15 :=
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z)  `(Inhabited Point) (PreH1 : ((i + 1 ) <> high)) (PreH2 : (j >= high)) (PreH3 : (((@Zlength Point) (pts_cur)) = n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH13 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH14 : (points_in_bound pts_cur )) (PreH15 : (point_in_bound (point_mk (gx) (gy)) )) (PreH16 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH17 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH18 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH19 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "gx" ) )) # Int  |-> gx)
+  **  ((( &( "gy" ) )) # Int  |-> gy)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pivot_x" ) )) # Int  |-> pivot_x)
+  **  ((( &( "pivot_y" ) )) # Int  |-> pivot_y)
+  **  (PointArray.full pts n pts_cur )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_polar_points_safety_wit_16 :=
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z)  `(Inhabited Point) (PreH1 : ((i + 1 ) = high)) (PreH2 : (j >= high)) (PreH3 : (((@Zlength Point) (pts_cur)) = n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH13 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH14 : (points_in_bound pts_cur )) (PreH15 : (point_in_bound (point_mk (gx) (gy)) )) (PreH16 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH17 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH18 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH19 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "gx" ) )) # Int  |-> gx)
+  **  ((( &( "gy" ) )) # Int  |-> gy)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pivot_x" ) )) # Int  |-> pivot_x)
+  **  ((( &( "pivot_y" ) )) # Int  |-> pivot_y)
+  **  (PointArray.full pts n pts_cur )
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition partition_polar_points_safety_wit_17 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z)  `(Inhabited Point) (PreH1 : (((@Zlength Point) (pts_cur)) = n)) (PreH2 : ((i + 1 ) <> high)) (PreH3 : (j >= high)) (PreH4 : (((@Zlength Point) (pts_cur)) = n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (0 <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : ((low - 1 ) <= i)) (PreH11 : (i < j)) (PreH12 : (j <= high)) (PreH13 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH14 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH15 : (points_in_bound pts_cur )) (PreH16 : (point_in_bound (point_mk (gx) (gy)) )) (PreH17 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH18 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH19 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH20 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
   (PointArray.full pts n (point_swap (pts_cur) ((i + 1 )) (high)) )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3638,7 +4080,7 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z)
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition partition_polar_points_safety_wit_14 :=
+Definition partition_polar_points_safety_wit_18 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z)  `(Inhabited Point) (PreH1 : (((@Zlength Point) (pts_cur)) = n)) (PreH2 : ((i + 1 ) <> high)) (PreH3 : (j >= high)) (PreH4 : (((@Zlength Point) (pts_cur)) = n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (0 <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : ((low - 1 ) <= i)) (PreH11 : (i < j)) (PreH12 : (j <= high)) (PreH13 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH14 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH15 : (points_in_bound pts_cur )) (PreH16 : (point_in_bound (point_mk (gx) (gy)) )) (PreH17 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH18 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH19 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH20 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
   (PointArray.full pts n (point_swap (pts_cur) ((i + 1 )) (high)) )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3655,7 +4097,7 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition partition_polar_points_safety_wit_15 :=
+Definition partition_polar_points_safety_wit_19 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (pts_cur: (@list Point)) (i: Z) (j: Z) (pivot_x: Z) (pivot_y: Z)  `(Inhabited Point) (PreH1 : ((i + 1 ) = high)) (PreH2 : (j >= high)) (PreH3 : (((@Zlength Point) (pts_cur)) = n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((Znth high pts_cur inhabitant).(x) ) = pivot_x)) (PreH13 : (((Znth high pts_cur inhabitant).(y) ) = pivot_y)) (PreH14 : (points_in_bound pts_cur )) (PreH15 : (point_in_bound (point_mk (gx) (gy)) )) (PreH16 : (point_in_bound (point_mk (pivot_x) (pivot_y)) )) (PreH17 : (leftmost (point_mk (gx) (gy)) pts_l )) (PreH18 : (leftmost (point_mk (gx) (gy)) pts_cur )) (PreH19 : (point_polar_partition_scan_inv (point_mk (gx) (gy)) pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
@@ -4681,6 +5123,20 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z) (r
 .
 
 Definition graham_scan_safety_wit_5 :=
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval < 0)) (PreH2 : (retval = (point_cmp_leftdown ((point_mk ((point_x ((Znth i pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) ((point_mk ((point_x ((Znth pivot_idx pts_l inhabitant)))) ((point_y ((Znth pivot_idx pts_l inhabitant))))))))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= pivot_idx)) (PreH10 : (pivot_idx < i)) (PreH11 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH12 : (((@Zlength Point) (pts_l)) = n)) (PreH13 : (points_in_bound pts_l )),
+  (PointArray.full pts n pts_l )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pivot_idx" ) )) # Int  |-> i)
+  **  (PointArray.undef_full hull n )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition graham_scan_safety_wit_6 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval >= 0)) (PreH2 : (retval = (point_cmp_leftdown ((point_mk ((point_x ((Znth i pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) ((point_mk ((point_x ((Znth pivot_idx pts_l inhabitant)))) ((point_y ((Znth pivot_idx pts_l inhabitant))))))))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= pivot_idx)) (PreH10 : (pivot_idx < i)) (PreH11 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH12 : (((@Zlength Point) (pts_l)) = n)) (PreH13 : (points_in_bound pts_l )),
   (PointArray.full pts n pts_l )
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
@@ -4694,7 +5150,21 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z) (r
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition graham_scan_safety_wit_6 :=
+Definition graham_scan_safety_wit_7 :=
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval >= 0)) (PreH2 : (retval = (point_cmp_leftdown ((point_mk ((point_x ((Znth i pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) ((point_mk ((point_x ((Znth pivot_idx pts_l inhabitant)))) ((point_y ((Znth pivot_idx pts_l inhabitant))))))))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= pivot_idx)) (PreH10 : (pivot_idx < i)) (PreH11 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH12 : (((@Zlength Point) (pts_l)) = n)) (PreH13 : (points_in_bound pts_l )),
+  (PointArray.full pts n pts_l )
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pivot_idx" ) )) # Int  |-> pivot_idx)
+  **  (PointArray.undef_full hull n )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition graham_scan_safety_wit_8 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= n)) (PreH3 : (0 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= pivot_idx)) (PreH8 : (pivot_idx < i)) (PreH9 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH10 : (((@Zlength Point) (pts_l)) = n)) (PreH11 : (points_in_bound pts_l )),
   ((( &( "pts" ) )) # Ptr  |-> pts)
   **  ((( &( "hull" ) )) # Ptr  |-> hull)
@@ -4707,7 +5177,7 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition graham_scan_safety_wit_7 :=
+Definition graham_scan_safety_wit_9 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  (PreH1 : (pivot_idx <> 0)) (PreH2 : (i >= n)) (PreH3 : (2 <= n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= pivot_idx)) (PreH9 : (pivot_idx < i)) (PreH10 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (points_in_bound pts_l )),
   ((( &( "pts" ) )) # Ptr  |-> pts)
   **  ((( &( "hull" ) )) # Ptr  |-> hull)
@@ -4720,7 +5190,7 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition graham_scan_safety_wit_8 :=
+Definition graham_scan_safety_wit_10 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  (PreH1 : (((@Zlength Point) (pts_l)) = n)) (PreH2 : (pivot_idx <> 0)) (PreH3 : (i >= n)) (PreH4 : (2 <= n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= pivot_idx)) (PreH10 : (pivot_idx < i)) (PreH11 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH12 : (((@Zlength Point) (pts_l)) = n)) (PreH13 : (points_in_bound pts_l )),
   ((( &( "gx" ) )) # Int  |->_)
   **  (PointArray.full pts n (point_swap (pts_l) (0) (pivot_idx)) )
@@ -4734,7 +5204,7 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition graham_scan_safety_wit_9 :=
+Definition graham_scan_safety_wit_11 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  (PreH1 : (pivot_idx = 0)) (PreH2 : (i >= n)) (PreH3 : (2 <= n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= pivot_idx)) (PreH9 : (pivot_idx < i)) (PreH10 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (points_in_bound pts_l )),
   ((( &( "gx" ) )) # Int  |->_)
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
@@ -4748,7 +5218,7 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition graham_scan_safety_wit_10 :=
+Definition graham_scan_safety_wit_12 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `(Inhabited Point) (PreH1 : (((@Zlength Point) (pts_l)) = n)) (PreH2 : (pivot_idx <> 0)) (PreH3 : (i >= n)) (PreH4 : (2 <= n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= pivot_idx)) (PreH10 : (pivot_idx < i)) (PreH11 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH12 : (((@Zlength Point) (pts_l)) = n)) (PreH13 : (points_in_bound pts_l )),
   ((( &( "gy" ) )) # Int  |->_)
   **  (PointArray.full pts n (point_swap (pts_l) (0) (pivot_idx)) )
@@ -4763,7 +5233,7 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition graham_scan_safety_wit_11 :=
+Definition graham_scan_safety_wit_13 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `(Inhabited Point) (PreH1 : (pivot_idx = 0)) (PreH2 : (i >= n)) (PreH3 : (2 <= n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= pivot_idx)) (PreH9 : (pivot_idx < i)) (PreH10 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (points_in_bound pts_l )),
   ((( &( "gy" ) )) # Int  |->_)
   **  (PointArray.full pts n pts_l )
@@ -4778,36 +5248,6 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition graham_scan_safety_wit_12 :=
-forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `(Inhabited Point) (PreH1 : (((@Zlength Point) (pts_l)) = n)) (PreH2 : (pivot_idx <> 0)) (PreH3 : (i >= n)) (PreH4 : (2 <= n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= pivot_idx)) (PreH10 : (pivot_idx < i)) (PreH11 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH12 : (((@Zlength Point) (pts_l)) = n)) (PreH13 : (points_in_bound pts_l )),
-  (PointArray.full pts n (point_swap (pts_l) (0) (pivot_idx)) )
-  **  ((( &( "gy" ) )) # Int  |-> (point_y ((Znth 0 (point_swap (pts_l) (0) (pivot_idx)) inhabitant))))
-  **  ((( &( "gx" ) )) # Int  |-> (point_x ((Znth 0 (point_swap (pts_l) (0) (pivot_idx)) inhabitant))))
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pivot_idx" ) )) # Int  |-> pivot_idx)
-  **  (PointArray.undef_full hull n )
-|--
-  “ ((n - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n - 1 )) ”
-.
-
-Definition graham_scan_safety_wit_13 :=
-forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `(Inhabited Point) (PreH1 : (((@Zlength Point) (pts_l)) = n)) (PreH2 : (pivot_idx <> 0)) (PreH3 : (i >= n)) (PreH4 : (2 <= n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= pivot_idx)) (PreH10 : (pivot_idx < i)) (PreH11 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH12 : (((@Zlength Point) (pts_l)) = n)) (PreH13 : (points_in_bound pts_l )),
-  (PointArray.full pts n (point_swap (pts_l) (0) (pivot_idx)) )
-  **  ((( &( "gy" ) )) # Int  |-> (point_y ((Znth 0 (point_swap (pts_l) (0) (pivot_idx)) inhabitant))))
-  **  ((( &( "gx" ) )) # Int  |-> (point_x ((Znth 0 (point_swap (pts_l) (0) (pivot_idx)) inhabitant))))
-  **  ((( &( "pts" ) )) # Ptr  |-> pts)
-  **  ((( &( "hull" ) )) # Ptr  |-> hull)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "pivot_idx" ) )) # Int  |-> pivot_idx)
-  **  (PointArray.undef_full hull n )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
 Definition graham_scan_safety_wit_14 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `(Inhabited Point) (PreH1 : (((@Zlength Point) (pts_l)) = n)) (PreH2 : (pivot_idx <> 0)) (PreH3 : (i >= n)) (PreH4 : (2 <= n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= pivot_idx)) (PreH10 : (pivot_idx < i)) (PreH11 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH12 : (((@Zlength Point) (pts_l)) = n)) (PreH13 : (points_in_bound pts_l )),
   (PointArray.full pts n (point_swap (pts_l) (0) (pivot_idx)) )
@@ -4819,30 +5259,30 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `
   **  ((( &( "pivot_idx" ) )) # Int  |-> pivot_idx)
   **  (PointArray.undef_full hull n )
 |--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
+  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
 Definition graham_scan_safety_wit_15 :=
-forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `(Inhabited Point) (PreH1 : (pivot_idx = 0)) (PreH2 : (i >= n)) (PreH3 : (2 <= n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= pivot_idx)) (PreH9 : (pivot_idx < i)) (PreH10 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (points_in_bound pts_l )),
-  (PointArray.full pts n pts_l )
-  **  ((( &( "gy" ) )) # Int  |-> (point_y ((Znth 0 pts_l inhabitant))))
-  **  ((( &( "gx" ) )) # Int  |-> (point_x ((Znth 0 pts_l inhabitant))))
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `(Inhabited Point) (PreH1 : (((@Zlength Point) (pts_l)) = n)) (PreH2 : (pivot_idx <> 0)) (PreH3 : (i >= n)) (PreH4 : (2 <= n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= pivot_idx)) (PreH10 : (pivot_idx < i)) (PreH11 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH12 : (((@Zlength Point) (pts_l)) = n)) (PreH13 : (points_in_bound pts_l )),
+  (PointArray.full pts n (point_swap (pts_l) (0) (pivot_idx)) )
+  **  ((( &( "gy" ) )) # Int  |-> (point_y ((Znth 0 (point_swap (pts_l) (0) (pivot_idx)) inhabitant))))
+  **  ((( &( "gx" ) )) # Int  |-> (point_x ((Znth 0 (point_swap (pts_l) (0) (pivot_idx)) inhabitant))))
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
   **  ((( &( "hull" ) )) # Ptr  |-> hull)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "pivot_idx" ) )) # Int  |-> pivot_idx)
   **  (PointArray.undef_full hull n )
 |--
-  “ ((n - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n - 1 )) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition graham_scan_safety_wit_16 :=
-forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `(Inhabited Point) (PreH1 : (pivot_idx = 0)) (PreH2 : (i >= n)) (PreH3 : (2 <= n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= pivot_idx)) (PreH9 : (pivot_idx < i)) (PreH10 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (points_in_bound pts_l )),
-  (PointArray.full pts n pts_l )
-  **  ((( &( "gy" ) )) # Int  |-> (point_y ((Znth 0 pts_l inhabitant))))
-  **  ((( &( "gx" ) )) # Int  |-> (point_x ((Znth 0 pts_l inhabitant))))
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `(Inhabited Point) (PreH1 : (((@Zlength Point) (pts_l)) = n)) (PreH2 : (pivot_idx <> 0)) (PreH3 : (i >= n)) (PreH4 : (2 <= n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (0 <= pivot_idx)) (PreH10 : (pivot_idx < i)) (PreH11 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH12 : (((@Zlength Point) (pts_l)) = n)) (PreH13 : (points_in_bound pts_l )),
+  (PointArray.full pts n (point_swap (pts_l) (0) (pivot_idx)) )
+  **  ((( &( "gy" ) )) # Int  |-> (point_y ((Znth 0 (point_swap (pts_l) (0) (pivot_idx)) inhabitant))))
+  **  ((( &( "gx" ) )) # Int  |-> (point_x ((Znth 0 (point_swap (pts_l) (0) (pivot_idx)) inhabitant))))
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
   **  ((( &( "hull" ) )) # Ptr  |-> hull)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4864,11 +5304,41 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `
   **  ((( &( "pivot_idx" ) )) # Int  |-> pivot_idx)
   **  (PointArray.undef_full hull n )
 |--
+  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n - 1 )) ”
+.
+
+Definition graham_scan_safety_wit_18 :=
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `(Inhabited Point) (PreH1 : (pivot_idx = 0)) (PreH2 : (i >= n)) (PreH3 : (2 <= n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= pivot_idx)) (PreH9 : (pivot_idx < i)) (PreH10 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (points_in_bound pts_l )),
+  (PointArray.full pts n pts_l )
+  **  ((( &( "gy" ) )) # Int  |-> (point_y ((Znth 0 pts_l inhabitant))))
+  **  ((( &( "gx" ) )) # Int  |-> (point_x ((Znth 0 pts_l inhabitant))))
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pivot_idx" ) )) # Int  |-> pivot_idx)
+  **  (PointArray.undef_full hull n )
+|--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition graham_scan_safety_wit_18 :=
+Definition graham_scan_safety_wit_19 :=
+forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z)  `(Inhabited Point) (PreH1 : (pivot_idx = 0)) (PreH2 : (i >= n)) (PreH3 : (2 <= n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= pivot_idx)) (PreH9 : (pivot_idx < i)) (PreH10 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (points_in_bound pts_l )),
+  (PointArray.full pts n pts_l )
+  **  ((( &( "gy" ) )) # Int  |-> (point_y ((Znth 0 pts_l inhabitant))))
+  **  ((( &( "gx" ) )) # Int  |-> (point_x ((Znth 0 pts_l inhabitant))))
+  **  ((( &( "pts" ) )) # Ptr  |-> pts)
+  **  ((( &( "hull" ) )) # Ptr  |-> hull)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pivot_idx" ) )) # Int  |-> pivot_idx)
+  **  (PointArray.undef_full hull n )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition graham_scan_safety_wit_20 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z) (pts_out: (@list Point))  `(Inhabited Point) (PreH1 : (((@Zlength Point) (pts_out)) = n)) (PreH2 : (points_in_bound pts_out )) (PreH3 : (leftmost (point_mk ((point_x ((Znth 0 (point_swap (pts_l) (0) (pivot_idx)) inhabitant)))) ((point_y ((Znth 0 (point_swap (pts_l) (0) (pivot_idx)) inhabitant))))) pts_out )) (PreH4 : (point_permutation (point_swap (pts_l) (0) (pivot_idx)) pts_out )) (PreH5 : (point_same_outside_range (point_swap (pts_l) (0) (pivot_idx)) pts_out 1 (n - 1 ) )) (PreH6 : (point_sorted_range (point_mk ((point_x ((Znth 0 (point_swap (pts_l) (0) (pivot_idx)) inhabitant)))) ((point_y ((Znth 0 (point_swap (pts_l) (0) (pivot_idx)) inhabitant))))) pts_out 1 (n - 1 ) )) (PreH7 : (((@Zlength Point) (pts_l)) = n)) (PreH8 : (pivot_idx <> 0)) (PreH9 : (i >= n)) (PreH10 : (2 <= n)) (PreH11 : (0 <= n)) (PreH12 : (n <= 50000)) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (0 <= pivot_idx)) (PreH16 : (pivot_idx < i)) (PreH17 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH18 : (((@Zlength Point) (pts_l)) = n)) (PreH19 : (points_in_bound pts_l )),
   ((( &( "tail" ) )) # Ptr  |->_)
   **  (PointArray.full pts n pts_out )
@@ -4884,7 +5354,7 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z) (p
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition graham_scan_safety_wit_19 :=
+Definition graham_scan_safety_wit_21 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z) (pts_out: (@list Point))  `(Inhabited Point) (PreH1 : (((@Zlength Point) (pts_out)) = n)) (PreH2 : (points_in_bound pts_out )) (PreH3 : (leftmost (point_mk ((point_x ((Znth 0 pts_l inhabitant)))) ((point_y ((Znth 0 pts_l inhabitant))))) pts_out )) (PreH4 : (point_permutation pts_l pts_out )) (PreH5 : (point_same_outside_range pts_l pts_out 1 (n - 1 ) )) (PreH6 : (point_sorted_range (point_mk ((point_x ((Znth 0 pts_l inhabitant)))) ((point_y ((Znth 0 pts_l inhabitant))))) pts_out 1 (n - 1 ) )) (PreH7 : (pivot_idx = 0)) (PreH8 : (i >= n)) (PreH9 : (2 <= n)) (PreH10 : (0 <= n)) (PreH11 : (n <= 50000)) (PreH12 : (1 <= i)) (PreH13 : (i <= n)) (PreH14 : (0 <= pivot_idx)) (PreH15 : (pivot_idx < i)) (PreH16 : (point_leftmost_prefix pts_l pivot_idx i )) (PreH17 : (((@Zlength Point) (pts_l)) = n)) (PreH18 : (points_in_bound pts_l )),
   ((( &( "tail" ) )) # Ptr  |->_)
   **  (PointArray.full pts n pts_out )
@@ -4900,7 +5370,7 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (i: Z) (pivot_idx: Z) (p
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition graham_scan_safety_wit_20 :=
+Definition graham_scan_safety_wit_22 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (pts_pivot: (@list Point)) (pts_sorted: (@list Point)) (tail_sorted: (@list Point)) (pivot0: Point) (tail: Z) (gy: Z) (gx: Z) (pivot_idx: Z)  `(Inhabited Point) (PreH1 : (tail = (pts + (1 * sizeof( "Point" ))))) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (pivot0 = (point_mk (gx) (gy)))) (PreH5 : (pts_pivot = (point_swap (pts_l) (0) (pivot_idx)))) (PreH6 : (((@Zlength Point) (pts_sorted)) = n)) (PreH7 : (((@Zlength Point) (tail_sorted)) = (n - 1 ))) (PreH8 : (tail_sorted = ((@sublist Point) (1) (n) (pts_sorted)))) (PreH9 : (points_in_bound pts_sorted )) (PreH10 : (points_in_bound tail_sorted )) (PreH11 : (point_in_bound pivot0 )) (PreH12 : (point_leftmost_prefix pts_l pivot_idx n )) (PreH13 : (leftmost pivot0 pts_sorted )) (PreH14 : (point_permutation pts_pivot pts_sorted )) (PreH15 : (point_sorted_range (point_mk (gx) (gy)) pts_sorted 1 (n - 1 ) )) (PreH16 : (point_polar_sorted pivot0 tail_sorted )) (PreH17 : (leftmost pivot0 ((@rev Point) (tail_sorted)) )) (PreH18 : (((Znth 0 pts_sorted inhabitant).(x) ) = gx)) (PreH19 : (((Znth 0 pts_sorted inhabitant).(y) ) = gy)),
   ((( &( "ret" ) )) # Int  |->_)
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
@@ -4918,7 +5388,7 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (pts_pivot: (@list Point
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition graham_scan_safety_wit_21 :=
+Definition graham_scan_safety_wit_23 :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (pts_pivot: (@list Point)) (pts_sorted: (@list Point)) (tail_sorted: (@list Point)) (pivot0: Point) (tail: Z) (gy: Z) (gx: Z) (pivot_idx: Z)  `(Inhabited Point) (PreH1 : (tail = (pts + (1 * sizeof( "Point" ))))) (PreH2 : (2 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (pivot0 = (point_mk (gx) (gy)))) (PreH5 : (pts_pivot = (point_swap (pts_l) (0) (pivot_idx)))) (PreH6 : (((@Zlength Point) (pts_sorted)) = n)) (PreH7 : (((@Zlength Point) (tail_sorted)) = (n - 1 ))) (PreH8 : (tail_sorted = ((@sublist Point) (1) (n) (pts_sorted)))) (PreH9 : (points_in_bound pts_sorted )) (PreH10 : (points_in_bound tail_sorted )) (PreH11 : (point_in_bound pivot0 )) (PreH12 : (point_leftmost_prefix pts_l pivot_idx n )) (PreH13 : (leftmost pivot0 pts_sorted )) (PreH14 : (point_permutation pts_pivot pts_sorted )) (PreH15 : (point_sorted_range (point_mk (gx) (gy)) pts_sorted 1 (n - 1 ) )) (PreH16 : (point_polar_sorted pivot0 tail_sorted )) (PreH17 : (leftmost pivot0 ((@rev Point) (tail_sorted)) )) (PreH18 : (((Znth 0 pts_sorted inhabitant).(x) ) = gx)) (PreH19 : (((Znth 0 pts_sorted inhabitant).(y) ) = gy)),
   ((( &( "ret" ) )) # Int  |->_)
   **  ((( &( "pts" ) )) # Ptr  |-> pts)
@@ -5661,13 +6131,13 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (pts_pivot: (@list Point
 (* Shallow FunAssertion specs for build_hull_from_sorted_tail. *)
 Definition build_hull_from_sorted_tail_sig : FuncSig := ([ * struct "Point";  * struct "Point"; i32;  * struct "Point"], i32)%ctype.
 
-Definition build_hull_from_sorted_tail_low_level_spec : Spec build_hull_from_sorted_tail_sig :=
+Definition build_hull_from_sorted_tail_low_level_spec : naive_C_Rules.Spec build_hull_from_sorted_tail_sig :=
   fun F =>
 ALL (pivot0: Point),
 ALL (l: (@list Point)),
 ALL (X: (unit -> ((@list Point) -> Prop))),
 HoareFun ([ * struct "Point";  * struct "Point"; i32;  * struct "Point"], i32)%ctype
-  (fun '(pivot, (sorted_tail, (tail_n, hull))) =>
+  (fun '((_ as pivot), ((_ as sorted_tail), ((_ as tail_n), (_ as hull)))) =>
   (“ (1 <= tail_n) ”
   &&  “ (tail_n < INT_MAX) ”
   &&  “ (tail_n = ((@Zlength Point) (l))) ”
@@ -5679,7 +6149,7 @@ HoareFun ([ * struct "Point";  * struct "Point"; i32;  * struct "Point"], i32)%c
   &&  (store_point pivot pivot0 )
   **  (PointArray.full sorted_tail tail_n l )
   **  (PointArray.undef_full hull (tail_n + 1 ) )))
-  (fun '(pivot, (sorted_tail, (tail_n, hull))) retval =>
+  (fun '((_ as pivot), ((_ as sorted_tail), ((_ as tail_n), (_ as hull)))) retval =>
   (EX (stk: (@list Point)) ,
   “ (retval = ((@Zlength Point) (((@rev Point) (stk))))) ”
   &&  “ (point_in_bound pivot0 ) ”
@@ -5692,12 +6162,12 @@ HoareFun ([ * struct "Point";  * struct "Point"; i32;  * struct "Point"], i32)%c
   **  (PointArray.undef_seg hull retval (tail_n + 1 ) )))
   F.
 
-Definition build_hull_from_sorted_tail_high_level_spec : Spec build_hull_from_sorted_tail_sig :=
+Definition build_hull_from_sorted_tail_high_level_spec : naive_C_Rules.Spec build_hull_from_sorted_tail_sig :=
   fun F =>
 ALL (pivot0: Point),
 ALL (l: (@list Point)),
 HoareFun ([ * struct "Point";  * struct "Point"; i32;  * struct "Point"], i32)%ctype
-  (fun '(pivot, (sorted_tail, (tail_n, hull))) =>
+  (fun '((_ as pivot), ((_ as sorted_tail), ((_ as tail_n), (_ as hull)))) =>
   (“ (1 <= tail_n) ”
   &&  “ (tail_n < INT_MAX) ”
   &&  “ (tail_n = ((@Zlength Point) (l))) ”
@@ -5708,7 +6178,7 @@ HoareFun ([ * struct "Point";  * struct "Point"; i32;  * struct "Point"], i32)%c
   &&  (store_point pivot pivot0 )
   **  (PointArray.full sorted_tail tail_n l )
   **  (PointArray.undef_full hull (tail_n + 1 ) )))
-  (fun '(pivot, (sorted_tail, (tail_n, hull))) retval =>
+  (fun '((_ as pivot), ((_ as sorted_tail), ((_ as tail_n), (_ as hull)))) retval =>
   (EX (hull_out: (@list Point)) ,
   “ (retval = ((@Zlength Point) (hull_out))) ”
   &&  “ (point_in_bound pivot0 ) ”
@@ -5850,6 +6320,11 @@ Axiom proof_of_build_hull_from_sorted_tail_safety_wit_14 : build_hull_from_sorte
 Axiom proof_of_build_hull_from_sorted_tail_safety_wit_15 : build_hull_from_sorted_tail_safety_wit_15.
 Axiom proof_of_build_hull_from_sorted_tail_safety_wit_16 : build_hull_from_sorted_tail_safety_wit_16.
 Axiom proof_of_build_hull_from_sorted_tail_safety_wit_17 : build_hull_from_sorted_tail_safety_wit_17.
+Axiom proof_of_build_hull_from_sorted_tail_safety_wit_18 : build_hull_from_sorted_tail_safety_wit_18.
+Axiom proof_of_build_hull_from_sorted_tail_safety_wit_19 : build_hull_from_sorted_tail_safety_wit_19.
+Axiom proof_of_build_hull_from_sorted_tail_safety_wit_20 : build_hull_from_sorted_tail_safety_wit_20.
+Axiom proof_of_build_hull_from_sorted_tail_safety_wit_21 : build_hull_from_sorted_tail_safety_wit_21.
+Axiom proof_of_build_hull_from_sorted_tail_safety_wit_22 : build_hull_from_sorted_tail_safety_wit_22.
 Axiom proof_of_build_hull_from_sorted_tail_entail_wit_1 : build_hull_from_sorted_tail_entail_wit_1.
 Axiom proof_of_build_hull_from_sorted_tail_entail_wit_2 : build_hull_from_sorted_tail_entail_wit_2.
 Axiom proof_of_build_hull_from_sorted_tail_entail_wit_3 : build_hull_from_sorted_tail_entail_wit_3.
@@ -5896,6 +6371,10 @@ Axiom proof_of_partition_polar_points_safety_wit_12 : partition_polar_points_saf
 Axiom proof_of_partition_polar_points_safety_wit_13 : partition_polar_points_safety_wit_13.
 Axiom proof_of_partition_polar_points_safety_wit_14 : partition_polar_points_safety_wit_14.
 Axiom proof_of_partition_polar_points_safety_wit_15 : partition_polar_points_safety_wit_15.
+Axiom proof_of_partition_polar_points_safety_wit_16 : partition_polar_points_safety_wit_16.
+Axiom proof_of_partition_polar_points_safety_wit_17 : partition_polar_points_safety_wit_17.
+Axiom proof_of_partition_polar_points_safety_wit_18 : partition_polar_points_safety_wit_18.
+Axiom proof_of_partition_polar_points_safety_wit_19 : partition_polar_points_safety_wit_19.
 Axiom proof_of_partition_polar_points_entail_wit_1 : partition_polar_points_entail_wit_1.
 Axiom proof_of_partition_polar_points_entail_wit_2_1 : partition_polar_points_entail_wit_2_1.
 Axiom proof_of_partition_polar_points_entail_wit_2_2 : partition_polar_points_entail_wit_2_2.
@@ -5946,6 +6425,8 @@ Axiom proof_of_graham_scan_safety_wit_18 : graham_scan_safety_wit_18.
 Axiom proof_of_graham_scan_safety_wit_19 : graham_scan_safety_wit_19.
 Axiom proof_of_graham_scan_safety_wit_20 : graham_scan_safety_wit_20.
 Axiom proof_of_graham_scan_safety_wit_21 : graham_scan_safety_wit_21.
+Axiom proof_of_graham_scan_safety_wit_22 : graham_scan_safety_wit_22.
+Axiom proof_of_graham_scan_safety_wit_23 : graham_scan_safety_wit_23.
 Axiom proof_of_graham_scan_entail_wit_1 : graham_scan_entail_wit_1.
 Axiom proof_of_graham_scan_entail_wit_2_1 : graham_scan_entail_wit_2_1.
 Axiom proof_of_graham_scan_entail_wit_2_2 : graham_scan_entail_wit_2_2.

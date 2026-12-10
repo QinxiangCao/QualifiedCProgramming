@@ -207,6 +207,9 @@ def _finish(state: dict, command: str, errors: list, *, conflict: str | None = N
 
 def final_apply(args) -> int:
     state = load_run(args)
+    if state.get("backend") == "isabelle":
+        from isabelle_backend.final import final_apply as apply_isabelle
+        return apply_isabelle(args)
     require_action(state, "final-apply")
     try:
         if state.get("final_apply_transaction"):
@@ -305,6 +308,9 @@ def _side_products(state: dict) -> list[Path]:
 
 def final_check(args) -> int:
     state = load_run(args)
+    if state.get("backend") == "isabelle":
+        from isabelle_backend.final import final_check as check_isabelle
+        return check_isabelle(args)
     require_action(state, "final-check")
     if (state.get("final_apply") or {}).get("status") != "applied":
         raise SystemExit("final-check requires an applied candidate")

@@ -7,6 +7,32 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module gmp_clz.
+Definition default : naive_C_Rules.Spec ([u32], u32)%ctype :=
+  fun F =>
+HoareFun ([u32], u32)%ctype
+  (fun x =>
+  (“ (0 < x) ”
+  &&  “ (x <= UINT_MAX) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval < 32) ”
+  &&  “ ((Z.pow (2) (31)) <= (x * (Z.pow (2) (retval)) )) ”
+  &&  “ ((x * (Z.pow (2) (retval)) ) < (Z.pow (2) (32))) ”
+  &&  emp))
+  F.
+End gmp_clz.
+End Specs.
+
+Module FnPtrSpec.
+Module gmp_clz.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_clz" ) ) Specs.gmp_clz.default.
+End gmp_clz.
+End FnPtrSpec.
+
 (*----- Function gmp_clz -----*)
 
 Definition gmp_clz_safety_wit_1 :=

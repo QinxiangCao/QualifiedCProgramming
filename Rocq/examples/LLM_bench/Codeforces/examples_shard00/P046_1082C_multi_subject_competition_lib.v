@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 Definition ValidDelegation (students : list (Z*Z)) (chosen : Z -> Prop) : Prop :=
@@ -99,8 +98,7 @@ Definition CompetitionAnswerPrefix
     (fun k : Z => 1 <= k <= done)
     (fun k => Znth k totals 0) 0 answer.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Lia Permutation.
 Lemma completed_contribution_at_zero__initialization :
   forall students k, CompletedContribution students 0 k = 0.
 Proof.

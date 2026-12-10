@@ -25,6 +25,9 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_
   proof_of_solver_safety_wit_16 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_proof_auto.proof_of_solver_safety_wit_16
   proof_of_solver_safety_wit_17 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_proof_auto.proof_of_solver_safety_wit_17
   proof_of_solver_safety_wit_18 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_proof_auto.proof_of_solver_safety_wit_18
+  proof_of_solver_safety_wit_19 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_proof_auto.proof_of_solver_safety_wit_19
+  proof_of_solver_safety_wit_20 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_proof_auto.proof_of_solver_safety_wit_20
+  proof_of_solver_safety_wit_21 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_proof_auto.proof_of_solver_safety_wit_21
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_proof_auto.proof_of_solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_proof_auto.proof_of_solver_partial_solve_wit_2
   proof_of_solver_entail_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_proof_manual.proof_of_solver_entail_wit_1

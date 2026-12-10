@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -21,7 +19,7 @@ Definition Pre (x y:Z) (a:list Z) : Prop :=
 Definition Spec (x y:Z) (a:list Z) (out:Z) : Prop :=
   out = if Z.ltb y x then Zlength a else (WeakDoorCount x a + 1) / 2.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma set_card_empty__count_transitions :
   forall {A : Type} (P : A -> Prop) (FP : Finite P),
     (forall x, ~ P x) -> @set_card A P FP = 0.

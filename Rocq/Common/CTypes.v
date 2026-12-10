@@ -1,7 +1,4 @@
-Require Import Coq.Structures.Equalities.
-Require Import Coq.Bool.Bool.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Classes.EquivDec.
+From Stdlib Require Import Equalities Bool ZArith EquivDec.
 
 Inductive Signedness: Type :=
   | Signed: Signedness
@@ -16,7 +13,10 @@ Inductive IntSize: Type :=
 Inductive CBasicType: Type :=
   | CT_void: CBasicType
   | CT_bool: CBasicType
-  | CT_int (s: Signedness) (i: IntSize): CBasicType.
+  | CT_int (s: Signedness) (i: IntSize): CBasicType
+  | CT_float: CBasicType
+  | CT_double: CBasicType
+  | CT_long_double: CBasicType.
 
 #[export] Instance Signedness_eqdec: EqDec Signedness eq.
   refine (fun x y => match 
@@ -44,6 +44,9 @@ Proof.
     x, y with
     | CT_void, CT_void => left eq_refl
     | CT_bool, CT_bool => left eq_refl
+    | CT_float, CT_float => left eq_refl
+    | CT_double, CT_double => left eq_refl
+    | CT_long_double, CT_long_double => left eq_refl
     | CT_int s1 i1, CT_int s2 i2 =>
         match Signedness_eqdec s1 s2, IntSize_eqdec i1 i2 with
         | left pf1, left pf2 => left (f_equal2 _ pf1 pf2)
@@ -112,6 +115,9 @@ Module CBasicType <: UsualBoolEq.
     match t1, t2 with
     | CT_void, CT_void => true
     | CT_bool, CT_bool => true
+    | CT_float, CT_float => true
+    | CT_double, CT_double => true
+    | CT_long_double, CT_long_double => true
     | CT_int s1 i1, CT_int s2 i2 => Signedness.eqb s1 s2 && IntSize.eqb i1 i2
     | _, _ => false
     end.

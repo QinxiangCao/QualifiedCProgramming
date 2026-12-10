@@ -1,13 +1,7 @@
 Require Import SumLib.ZRange.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Strings.String.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith Bool String List.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import Psatz Lia Permutation.
 From AUXLib Require Import MonotonicList int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
@@ -196,7 +190,7 @@ Definition point_swap_flat (flat : list Z) (i j : Z) : list Z :=
         (replace_Znth (2 * i) xj flat))).
 
 (* Helper imports migrated from sort_point__vc_proving_subagent_tmp_proof_manual__merged_r4.v. *)
-Require Import Coq.Strings.Ascii.
+From Stdlib Require Import Ascii.
 
 (* Helper lemmas migrated from sort_point__vc_proving_subagent_tmp_proof_manual__merged_r4.v. *)
 

@@ -1,6 +1,5 @@
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 
 Local Open Scope Z_scope.
 
@@ -28,8 +27,7 @@ Definition MatchedSuffixPrefix
     0 <= j < matched ->
     Znth j filtered 0 = Znth (prefix + j) given 0.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Bool.Bool.
+From Stdlib Require Import Lia Bool.
 Lemma filtered_prefix_step_non_a__filter_update :
   forall given i filtered,
     0 <= i < Zlength given ->

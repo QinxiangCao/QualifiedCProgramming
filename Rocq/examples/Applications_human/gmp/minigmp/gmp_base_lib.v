@@ -1,8 +1,8 @@
 Require Export SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 
 
-Require Import Coq.ZArith.ZArith Coq.micromega.Lia.
-Require Import Coq.ZArith.ZArith Coq.Lists.List Coq.micromega.Psatz.
+From Stdlib Require Import ZArith Lia.
+From Stdlib Require Import ZArith List Psatz.
 Lemma half_product_mod__umul_product : forall a b : Z,
   (0 <= a < 65536 -> 0 <= b < 65536 ->
   (a * b) mod 4294967296 = a * b)%Z.

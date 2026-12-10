@@ -1,0 +1,4 @@
+session QCP_memory = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "Strategy_string"
+  theories memory_goal memory_proof_auto memory_proof_manual memory_goal_check

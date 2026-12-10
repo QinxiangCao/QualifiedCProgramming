@@ -103,8 +103,8 @@ forall (PreH1 : (Pre rows)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : 
   ** (intArray.mixed_full bi 1 old_bi)
   ** (intArray.mixed_full bj 1 old_bj)
 |--
-  “ (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1)) ”
+  “ (((Z.shiftl 1 m) - 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((Z.shiftl 1 m) - 1)) ”
 ) ∨
 (
 forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) ,
@@ -123,8 +123,8 @@ forall (PreH1 : (Pre rows)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : 
   ** (intArray.mixed_full bi 1 old_bi)
   ** (intArray.mixed_full bj 1 old_bj)
 |--
-  “ (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1)) ”
+  “ (((Z.shiftl 1 m) - 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((Z.shiftl 1 m) - 1)) ”
 )
 
 noncomputable def feasible_safety_wit_1_split_goal_1 : Prop :=
@@ -144,7 +144,7 @@ forall (PreH1 : (Pre rows)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : 
   ** (intArray.mixed_full bi 1 old_bi)
   ** (intArray.mixed_full bj 1 old_bj)
 |--
-  “ (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1) <= INT_MAX) ”
+  “ (((Z.shiftl 1 m) - 1) <= INT_MAX) ”
 
 noncomputable def feasible_safety_wit_1_split_goal_2 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) ,
@@ -163,7 +163,7 @@ forall (PreH1 : (Pre rows)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : 
   ** (intArray.mixed_full bi 1 old_bi)
   ** (intArray.mixed_full bj 1 old_bj)
 |--
-  “ ((INT_MIN) <= ((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1)) ”
+  “ ((INT_MIN) <= ((Z.shiftl 1 m) - 1)) ”
 
 noncomputable def feasible_safety_wit_2 : Prop :=
   (
@@ -183,8 +183,9 @@ forall (PreH1 : (Pre rows)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : 
   ** (intArray.mixed_full bi 1 old_bi)
   ** (intArray.mixed_full bj 1 old_bj)
 |--
-  “ ((signed_last_nbits ((1 * (Z.pow (2) (m)))) (32)) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (Z.pow (2) (m)))) (32))) ” &&
+  “ ((Z.shiftl 1 m) <= ((Z.pow (2) (31)) - 1)) ” &&
+  “ ((-(Z.pow (2) (31))) <= (Z.shiftl 1 m)) ” &&
+  “ ((0 : Int) <= 1) ” &&
   “ (m <= 31) ” &&
   “ ((0 : Int) <= m) ”
 ) ∨
@@ -205,8 +206,9 @@ forall (PreH1 : (Pre rows)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : 
   ** (intArray.mixed_full bi 1 old_bi)
   ** (intArray.mixed_full bj 1 old_bj)
 |--
-  “ ((signed_last_nbits ((1 * (Z.pow (2) (m)))) (32)) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (Z.pow (2) (m)))) (32))) ” &&
+  “ ((Z.shiftl 1 m) <= ((Z.pow (2) (31)) - 1)) ” &&
+  “ ((-(Z.pow (2) (31))) <= (Z.shiftl 1 m)) ” &&
+  “ ((0 : Int) <= 1) ” &&
   “ (m <= 31) ” &&
   “ ((0 : Int) <= m) ”
 )
@@ -228,7 +230,7 @@ forall (PreH1 : (Pre rows)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : 
   ** (intArray.mixed_full bi 1 old_bi)
   ** (intArray.mixed_full bj 1 old_bj)
 |--
-  “ ((signed_last_nbits ((1 * (Z.pow (2) (m)))) (32)) <= INT_MAX) ”
+  “ ((Z.shiftl 1 m) <= ((Z.pow (2) (31)) - 1)) ”
 
 noncomputable def feasible_safety_wit_2_split_goal_2 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) ,
@@ -247,7 +249,7 @@ forall (PreH1 : (Pre rows)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : 
   ** (intArray.mixed_full bi 1 old_bi)
   ** (intArray.mixed_full bj 1 old_bj)
 |--
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (Z.pow (2) (m)))) (32))) ”
+  “ ((-(Z.pow (2) (31))) <= (Z.shiftl 1 m)) ”
 
 noncomputable def feasible_safety_wit_2_split_goal_3 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) ,
@@ -266,9 +268,28 @@ forall (PreH1 : (Pre rows)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : 
   ** (intArray.mixed_full bi 1 old_bi)
   ** (intArray.mixed_full bj 1 old_bj)
 |--
-  “ (m <= 31) ”
+  “ ((0 : Int) <= 1) ”
 
 noncomputable def feasible_safety_wit_2_split_goal_4 : Prop :=
+  forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (Pre rows)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 8)) (PreH6 : ((0 : Int) <= x)) (PreH7 : (x <= 1000000000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n * m))) -> (((0 : Int) <= (Znth k ((@List.flatten Int) (rows)) (0 : Int))) ∧ ((Znth k ((@List.flatten Int) (rows)) (0 : Int)) <= 1000000000)))) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) ,
+  ((( &( "full" ) )) # Int |->_)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "rep" ) )) # Ptr |-> (rep))
+  ** ((( &( "bi" ) )) # Ptr |-> (bi))
+  ** ((( &( "bj" ) )) # Ptr |-> (bj))
+  ** (intArray2.full a n m rows)
+  ** (intArray.full_shape rep 256)
+  ** (intArray.mixed_full bi 1 old_bi)
+  ** (intArray.mixed_full bj 1 old_bj)
+|--
+  “ (m <= 31) ”
+
+noncomputable def feasible_safety_wit_2_split_goal_5 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (Pre rows)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 8)) (PreH6 : ((0 : Int) <= x)) (PreH7 : (x <= 1000000000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n * m))) -> (((0 : Int) <= (Znth k ((@List.flatten Int) (rows)) (0 : Int))) ∧ ((Znth k ((@List.flatten Int) (rows)) (0 : Int)) <= 1000000000)))) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) ,
@@ -332,7 +353,7 @@ noncomputable def feasible_safety_wit_5 : Prop :=
 forall (__default : (List Int)),
 forall (PreH1 : (Pre rows)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 8)) (PreH6 : ((0 : Int) <= x)) (PreH7 : (x <= 1000000000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n * m))) -> (((0 : Int) <= (Znth k ((@List.flatten Int) (rows)) (0 : Int))) ∧ ((Znth k ((@List.flatten Int) (rows)) (0 : Int)) <= 1000000000)))) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) ,
   ((( &( "s" ) )) # Int |->_)
-  ** ((( &( "full" ) )) # Int |-> (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1)))
+  ** ((( &( "full" ) )) # Int |-> (((Z.shiftl 1 m) - 1)))
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int |-> (m))
@@ -373,6 +394,27 @@ noncomputable def feasible_safety_wit_7 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (s <= full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= s)) (PreH17 : (s <= (full_2 + 1))) (PreH18 : (((@Zlength Int) (reps)) = 256)) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < s)) -> ((Znth q reps (0 : Int)) = (-1)))) ,
+  (intArray.full rep 256 ((@replace_Znth Int) (s) ((-1)) (reps)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "rep" ) )) # Ptr |-> (rep))
+  ** ((( &( "bi" ) )) # Ptr |-> (bi))
+  ** ((( &( "bj" ) )) # Ptr |-> (bj))
+  ** ((( &( "full" ) )) # Int |-> (full_2))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** (intArray2.full a n m rows)
+  ** (intArray.mixed_full bi 1 old_bi)
+  ** (intArray.mixed_full bj 1 old_bj)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def feasible_safety_wit_8 : Prop :=
+  forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (s <= full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= s)) (PreH17 : (s <= (full_2 + 1))) (PreH18 : (((@Zlength Int) (reps)) = 256)) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < s)) -> ((Znth q reps (0 : Int)) = (-1)))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int |-> (m))
@@ -389,7 +431,7 @@ forall (PreH1 : (s <= full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : 
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def feasible_safety_wit_8 : Prop :=
+noncomputable def feasible_safety_wit_9 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (s <= full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= s)) (PreH17 : (s <= (full_2 + 1))) (PreH18 : (((@Zlength Int) (reps)) = 256)) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < s)) -> ((Znth q reps (0 : Int)) = (-1)))) ,
@@ -410,7 +452,7 @@ forall (PreH1 : (s <= full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def feasible_safety_wit_9 : Prop :=
+noncomputable def feasible_safety_wit_10 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (s > full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= s)) (PreH17 : (s <= (full_2 + 1))) (PreH18 : (((@Zlength Int) (reps)) = 256)) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < s)) -> ((Znth q reps (0 : Int)) = (-1)))) ,
@@ -431,7 +473,7 @@ forall (PreH1 : (s > full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def feasible_safety_wit_10 : Prop :=
+noncomputable def feasible_safety_wit_11 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < n)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Int) (reps)) = 256)) (PreH19 : (RepresentativePrefix rows x m i reps)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -453,7 +495,7 @@ forall (PreH1 : (i < n)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def feasible_safety_wit_11 : Prop :=
+noncomputable def feasible_safety_wit_12 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < n)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Int) (reps)) = 256)) (PreH19 : (RepresentativePrefix rows x m i reps)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -476,7 +518,7 @@ forall (PreH1 : (i < n)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def feasible_safety_wit_12 : Prop :=
+noncomputable def feasible_safety_wit_13 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (j < m)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= m)) (PreH20 : ((0 : Int) <= ((i * m) + j))) (PreH21 : (((i * m) + j) <= (n * m))) (PreH22 : ((0 : Int) <= mask)) (PreH23 : (mask <= full_2)) (PreH24 : (((@Zlength Int) (reps)) = 256)) (PreH25 : (RepresentativePrefix rows x m i reps)) (PreH26 : (RowMaskPrefix rows x i j mask)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -499,7 +541,7 @@ forall (PreH1 : (j < m)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 
   “ (((i * m) + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i * m) + j)) ”
 
-noncomputable def feasible_safety_wit_13 : Prop :=
+noncomputable def feasible_safety_wit_14 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (j < m)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= m)) (PreH20 : ((0 : Int) <= ((i * m) + j))) (PreH21 : (((i * m) + j) <= (n * m))) (PreH22 : ((0 : Int) <= mask)) (PreH23 : (mask <= full_2)) (PreH24 : (((@Zlength Int) (reps)) = 256)) (PreH25 : (RepresentativePrefix rows x m i reps)) (PreH26 : (RowMaskPrefix rows x i j mask)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -522,7 +564,7 @@ forall (PreH1 : (j < m)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 
   “ ((i * m) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * m)) ”
 
-noncomputable def feasible_safety_wit_14 : Prop :=
+noncomputable def feasible_safety_wit_15 : Prop :=
   (
 forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
 forall (__default : (List Int)),
@@ -545,8 +587,9 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) 
   ** (intArray.mixed_full bi 1 old_bi)
   ** (intArray.mixed_full bj 1 old_bj)
 |--
-  “ ((signed_last_nbits ((1 * (Z.pow (2) (j)))) (32)) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (Z.pow (2) (j)))) (32))) ” &&
+  “ ((Z.shiftl 1 j) <= ((Z.pow (2) (31)) - 1)) ” &&
+  “ ((-(Z.pow (2) (31))) <= (Z.shiftl 1 j)) ” &&
+  “ ((0 : Int) <= 1) ” &&
   “ (j <= 31) ” &&
   “ ((0 : Int) <= j) ”
 ) ∨
@@ -572,13 +615,14 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) 
   ** (intArray.mixed_full bi 1 old_bi)
   ** (intArray.mixed_full bj 1 old_bj)
 |--
-  “ ((signed_last_nbits ((1 * (Z.pow (2) (j)))) (32)) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (Z.pow (2) (j)))) (32))) ” &&
+  “ ((Z.shiftl 1 j) <= ((Z.pow (2) (31)) - 1)) ” &&
+  “ ((-(Z.pow (2) (31))) <= (Z.shiftl 1 j)) ” &&
+  “ ((0 : Int) <= 1) ” &&
   “ (j <= 31) ” &&
   “ ((0 : Int) <= j) ”
 )
 
-noncomputable def feasible_safety_wit_14_split_goal_1 : Prop :=
+noncomputable def feasible_safety_wit_15_split_goal_1 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= m)) (PreH21 : ((0 : Int) <= ((i * m) + j))) (PreH22 : (((i * m) + j) <= (n * m))) (PreH23 : ((0 : Int) <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Int) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps)) (PreH27 : (RowMaskPrefix rows x i j mask)) (PreH28 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -600,9 +644,9 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) 
   ** (intArray.mixed_full bi 1 old_bi)
   ** (intArray.mixed_full bj 1 old_bj)
 |--
-  “ ((signed_last_nbits ((1 * (Z.pow (2) (j)))) (32)) <= INT_MAX) ”
+  “ ((Z.shiftl 1 j) <= ((Z.pow (2) (31)) - 1)) ”
 
-noncomputable def feasible_safety_wit_14_split_goal_2 : Prop :=
+noncomputable def feasible_safety_wit_15_split_goal_2 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= m)) (PreH21 : ((0 : Int) <= ((i * m) + j))) (PreH22 : (((i * m) + j) <= (n * m))) (PreH23 : ((0 : Int) <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Int) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps)) (PreH27 : (RowMaskPrefix rows x i j mask)) (PreH28 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -624,9 +668,33 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) 
   ** (intArray.mixed_full bi 1 old_bi)
   ** (intArray.mixed_full bj 1 old_bj)
 |--
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (Z.pow (2) (j)))) (32))) ”
+  “ ((-(Z.pow (2) (31))) <= (Z.shiftl 1 j)) ”
 
-noncomputable def feasible_safety_wit_14_split_goal_3 : Prop :=
+noncomputable def feasible_safety_wit_15_split_goal_3 : Prop :=
+  forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= m)) (PreH21 : ((0 : Int) <= ((i * m) + j))) (PreH22 : (((i * m) + j) <= (n * m))) (PreH23 : ((0 : Int) <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Int) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps)) (PreH27 : (RowMaskPrefix rows x i j mask)) (PreH28 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
+  (((a + (((i * m) + j) * sizeof(INT)))) # Int |-> (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int)))))
+  ** (intArray.missing_i (a + ((i * m) * sizeof(INT))) j (0 : Int) m (Znth i rows __default))
+  ** (intArray2.missing_i a i (0 : Int) n m rows)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "rep" ) )) # Ptr |-> (rep))
+  ** ((( &( "bi" ) )) # Ptr |-> (bi))
+  ** ((( &( "bj" ) )) # Ptr |-> (bj))
+  ** ((( &( "full" ) )) # Int |-> (full_2))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "mask" ) )) # Int |-> (mask))
+  ** (intArray.full rep 256 reps)
+  ** (intArray.mixed_full bi 1 old_bi)
+  ** (intArray.mixed_full bj 1 old_bj)
+|--
+  “ ((0 : Int) <= 1) ”
+
+noncomputable def feasible_safety_wit_15_split_goal_4 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= m)) (PreH21 : ((0 : Int) <= ((i * m) + j))) (PreH22 : (((i * m) + j) <= (n * m))) (PreH23 : ((0 : Int) <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Int) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps)) (PreH27 : (RowMaskPrefix rows x i j mask)) (PreH28 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -650,7 +718,7 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) 
 |--
   “ (j <= 31) ”
 
-noncomputable def feasible_safety_wit_14_split_goal_4 : Prop :=
+noncomputable def feasible_safety_wit_15_split_goal_5 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= m)) (PreH21 : ((0 : Int) <= ((i * m) + j))) (PreH22 : (((i * m) + j) <= (n * m))) (PreH23 : ((0 : Int) <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Int) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps)) (PreH27 : (RowMaskPrefix rows x i j mask)) (PreH28 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -674,7 +742,7 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) 
 |--
   “ ((0 : Int) <= j) ”
 
-noncomputable def feasible_safety_wit_15 : Prop :=
+noncomputable def feasible_safety_wit_16 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= m)) (PreH21 : ((0 : Int) <= ((i * m) + j))) (PreH22 : (((i * m) + j) <= (n * m))) (PreH23 : ((0 : Int) <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Int) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps)) (PreH27 : (RowMaskPrefix rows x i j mask)) (PreH28 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -699,7 +767,7 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def feasible_safety_wit_16 : Prop :=
+noncomputable def feasible_safety_wit_17 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= m)) (PreH21 : ((0 : Int) <= ((i * m) + j))) (PreH22 : (((i * m) + j) <= (n * m))) (PreH23 : ((0 : Int) <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Int) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps)) (PreH27 : (RowMaskPrefix rows x i j mask)) (PreH28 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -716,7 +784,7 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) 
   ** ((( &( "full" ) )) # Int |-> (full_2))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "mask" ) )) # Int |-> ((Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32)))))
+  ** ((( &( "mask" ) )) # Int |-> ((Z.lor mask (Z.shiftl 1 j))))
   ** (intArray.full rep 256 reps)
   ** (intArray.mixed_full bi 1 old_bi)
   ** (intArray.mixed_full bj 1 old_bj)
@@ -724,7 +792,32 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def feasible_safety_wit_17 : Prop :=
+noncomputable def feasible_safety_wit_18 : Prop :=
+  forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= m)) (PreH21 : ((0 : Int) <= ((i * m) + j))) (PreH22 : (((i * m) + j) <= (n * m))) (PreH23 : ((0 : Int) <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Int) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps)) (PreH27 : (RowMaskPrefix rows x i j mask)) (PreH28 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
+  (((a + (((i * m) + j) * sizeof(INT)))) # Int |-> (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int)))))
+  ** (intArray.missing_i (a + ((i * m) * sizeof(INT))) j (0 : Int) m (Znth i rows __default))
+  ** (intArray2.missing_i a i (0 : Int) n m rows)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "rep" ) )) # Ptr |-> (rep))
+  ** ((( &( "bi" ) )) # Ptr |-> (bi))
+  ** ((( &( "bj" ) )) # Ptr |-> (bj))
+  ** ((( &( "full" ) )) # Int |-> (full_2))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "mask" ) )) # Int |-> ((Z.lor mask (Z.shiftl 1 j))))
+  ** (intArray.full rep 256 reps)
+  ** (intArray.mixed_full bi 1 old_bi)
+  ** (intArray.mixed_full bj 1 old_bj)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def feasible_safety_wit_19 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) < x)) (PreH2 : (j < m)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= m)) (PreH21 : ((0 : Int) <= ((i * m) + j))) (PreH22 : (((i * m) + j) <= (n * m))) (PreH23 : ((0 : Int) <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Int) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps)) (PreH27 : (RowMaskPrefix rows x i j mask)) (PreH28 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -749,7 +842,32 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) < x)) (
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def feasible_safety_wit_18 : Prop :=
+noncomputable def feasible_safety_wit_20 : Prop :=
+  forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) < x)) (PreH2 : (j < m)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= m)) (PreH21 : ((0 : Int) <= ((i * m) + j))) (PreH22 : (((i * m) + j) <= (n * m))) (PreH23 : ((0 : Int) <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Int) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps)) (PreH27 : (RowMaskPrefix rows x i j mask)) (PreH28 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
+  (((a + (((i * m) + j) * sizeof(INT)))) # Int |-> (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int)))))
+  ** (intArray.missing_i (a + ((i * m) * sizeof(INT))) j (0 : Int) m (Znth i rows __default))
+  ** (intArray2.missing_i a i (0 : Int) n m rows)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "rep" ) )) # Ptr |-> (rep))
+  ** ((( &( "bi" ) )) # Ptr |-> (bi))
+  ** ((( &( "bj" ) )) # Ptr |-> (bj))
+  ** ((( &( "full" ) )) # Int |-> (full_2))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "mask" ) )) # Int |-> (mask))
+  ** (intArray.full rep 256 reps)
+  ** (intArray.mixed_full bi 1 old_bi)
+  ** (intArray.mixed_full bj 1 old_bj)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def feasible_safety_wit_21 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (j >= m)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= j)) (PreH19 : (j <= m)) (PreH20 : ((0 : Int) <= ((i * m) + j))) (PreH21 : (((i * m) + j) <= (n * m))) (PreH22 : ((0 : Int) <= mask)) (PreH23 : (mask <= full_2)) (PreH24 : (((@Zlength Int) (reps)) = 256)) (PreH25 : (RepresentativePrefix rows x m i reps)) (PreH26 : (RowMaskPrefix rows x i j mask)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -771,7 +889,7 @@ forall (PreH1 : (j >= m)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def feasible_safety_wit_19 : Prop :=
+noncomputable def feasible_safety_wit_22 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth mask reps (0 : Int)) < (0 : Int))) (PreH2 : (j >= m)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= m)) (PreH21 : ((0 : Int) <= ((i * m) + j))) (PreH22 : (((i * m) + j) <= (n * m))) (PreH23 : ((0 : Int) <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Int) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps)) (PreH27 : (RowMaskPrefix rows x i j mask)) (PreH28 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -792,7 +910,28 @@ forall (PreH1 : ((Znth mask reps (0 : Int)) < (0 : Int))) (PreH2 : (j >= m)) (Pr
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def feasible_safety_wit_20 : Prop :=
+noncomputable def feasible_safety_wit_23 : Prop :=
+  forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : ((Znth mask reps (0 : Int)) < (0 : Int))) (PreH2 : (j >= m)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= m)) (PreH21 : ((0 : Int) <= ((i * m) + j))) (PreH22 : (((i * m) + j) <= (n * m))) (PreH23 : ((0 : Int) <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Int) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps)) (PreH27 : (RowMaskPrefix rows x i j mask)) (PreH28 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
+  (intArray.full rep 256 ((@replace_Znth Int) (mask) (i) (reps)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "rep" ) )) # Ptr |-> (rep))
+  ** ((( &( "bi" ) )) # Ptr |-> (bi))
+  ** ((( &( "bj" ) )) # Ptr |-> (bj))
+  ** ((( &( "full" ) )) # Int |-> (full_2))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray2.full a n m rows)
+  ** (intArray.mixed_full bi 1 old_bi)
+  ** (intArray.mixed_full bj 1 old_bj)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def feasible_safety_wit_24 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth mask reps (0 : Int)) >= (0 : Int))) (PreH2 : (j >= m)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= m)) (PreH21 : ((0 : Int) <= ((i * m) + j))) (PreH22 : (((i * m) + j) <= (n * m))) (PreH23 : ((0 : Int) <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Int) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps)) (PreH27 : (RowMaskPrefix rows x i j mask)) (PreH28 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -813,7 +952,28 @@ forall (PreH1 : ((Znth mask reps (0 : Int)) >= (0 : Int))) (PreH2 : (j >= m)) (P
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def feasible_safety_wit_21 : Prop :=
+noncomputable def feasible_safety_wit_25 : Prop :=
+  forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : ((Znth mask reps (0 : Int)) >= (0 : Int))) (PreH2 : (j >= m)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= m)) (PreH21 : ((0 : Int) <= ((i * m) + j))) (PreH22 : (((i * m) + j) <= (n * m))) (PreH23 : ((0 : Int) <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Int) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps)) (PreH27 : (RowMaskPrefix rows x i j mask)) (PreH28 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
+  (intArray.full rep 256 reps)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "rep" ) )) # Ptr |-> (rep))
+  ** ((( &( "bi" ) )) # Ptr |-> (bi))
+  ** ((( &( "bj" ) )) # Ptr |-> (bj))
+  ** ((( &( "full" ) )) # Int |-> (full_2))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray2.full a n m rows)
+  ** (intArray.mixed_full bi 1 old_bi)
+  ** (intArray.mixed_full bj 1 old_bj)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def feasible_safety_wit_26 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (i : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i >= n)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Int) (reps)) = 256)) (PreH19 : (RepresentativePrefix rows x m i reps)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < i)))) ,
@@ -834,7 +994,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def feasible_safety_wit_22 : Prop :=
+noncomputable def feasible_safety_wit_27 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (s <= full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= s)) (PreH17 : (s <= (full_2 + 1))) (PreH18 : (((@Zlength Int) (reps)) = 256)) (PreH19 : (RepresentativePrefix rows x m n reps)) (PreH20 : (NoCoverPrefix reps full_2 s (0 : Int))) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
@@ -855,7 +1015,7 @@ forall (PreH1 : (s <= full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def feasible_safety_wit_23 : Prop :=
+noncomputable def feasible_safety_wit_28 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth s reps (0 : Int)) >= (0 : Int))) (PreH2 : (s <= full_2)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= s)) (PreH18 : (s <= (full_2 + 1))) (PreH19 : (((@Zlength Int) (reps)) = 256)) (PreH20 : (RepresentativePrefix rows x m n reps)) (PreH21 : (NoCoverPrefix reps full_2 s (0 : Int))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
@@ -877,7 +1037,7 @@ forall (PreH1 : ((Znth s reps (0 : Int)) >= (0 : Int))) (PreH2 : (s <= full_2)) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def feasible_safety_wit_24 : Prop :=
+noncomputable def feasible_safety_wit_29 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) (u : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (u <= full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= s)) (PreH17 : (s <= full_2)) (PreH18 : ((0 : Int) <= u)) (PreH19 : (u <= (full_2 + 1))) (PreH20 : (((@Zlength Int) (reps)) = 256)) (PreH21 : ((0 : Int) <= (Znth s reps (0 : Int)))) (PreH22 : ((Znth s reps (0 : Int)) < n)) (PreH23 : (RepresentativePrefix rows x m n reps)) (PreH24 : (NoCoverPrefix reps full_2 s u)) (PreH25 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
@@ -899,7 +1059,7 @@ forall (PreH1 : (u <= full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def feasible_safety_wit_25 : Prop :=
+noncomputable def feasible_safety_wit_30 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) (u : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps (0 : Int)) >= (0 : Int))) (PreH3 : (u <= full_2)) (PreH4 : (Pre rows)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 8)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (n = ((@Zlength (List Int)) (rows)))) (PreH12 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH13 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH14 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH15 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH16 : ((0 : Int) <= full_2)) (PreH17 : (full_2 <= 255)) (PreH18 : ((0 : Int) <= s)) (PreH19 : (s <= full_2)) (PreH20 : ((0 : Int) <= u)) (PreH21 : (u <= (full_2 + 1))) (PreH22 : (((@Zlength Int) (reps)) = 256)) (PreH23 : ((0 : Int) <= (Znth s reps (0 : Int)))) (PreH24 : ((Znth s reps (0 : Int)) < n)) (PreH25 : (RepresentativePrefix rows x m n reps)) (PreH26 : (NoCoverPrefix reps full_2 s u)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
@@ -921,7 +1081,7 @@ forall (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps (0 : Int)) >= (0 
   “ (((Znth s reps (0 : Int)) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth s reps (0 : Int)) + 1)) ”
 
-noncomputable def feasible_safety_wit_26 : Prop :=
+noncomputable def feasible_safety_wit_31 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) (u : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps (0 : Int)) >= (0 : Int))) (PreH3 : (u <= full_2)) (PreH4 : (Pre rows)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 8)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (n = ((@Zlength (List Int)) (rows)))) (PreH12 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH13 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH14 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH15 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH16 : ((0 : Int) <= full_2)) (PreH17 : (full_2 <= 255)) (PreH18 : ((0 : Int) <= s)) (PreH19 : (s <= full_2)) (PreH20 : ((0 : Int) <= u)) (PreH21 : (u <= (full_2 + 1))) (PreH22 : (((@Zlength Int) (reps)) = 256)) (PreH23 : ((0 : Int) <= (Znth s reps (0 : Int)))) (PreH24 : ((Znth s reps (0 : Int)) < n)) (PreH25 : (RepresentativePrefix rows x m n reps)) (PreH26 : (NoCoverPrefix reps full_2 s u)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
@@ -943,7 +1103,7 @@ forall (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps (0 : Int)) >= (0 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def feasible_safety_wit_27 : Prop :=
+noncomputable def feasible_safety_wit_32 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) (u : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps (0 : Int)) >= (0 : Int))) (PreH3 : (u <= full_2)) (PreH4 : (Pre rows)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 8)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (n = ((@Zlength (List Int)) (rows)))) (PreH12 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH13 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH14 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH15 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH16 : ((0 : Int) <= full_2)) (PreH17 : (full_2 <= 255)) (PreH18 : ((0 : Int) <= s)) (PreH19 : (s <= full_2)) (PreH20 : ((0 : Int) <= u)) (PreH21 : (u <= (full_2 + 1))) (PreH22 : (((@Zlength Int) (reps)) = 256)) (PreH23 : ((0 : Int) <= (Znth s reps (0 : Int)))) (PreH24 : ((Znth s reps (0 : Int)) < n)) (PreH25 : (RepresentativePrefix rows x m n reps)) (PreH26 : (NoCoverPrefix reps full_2 s u)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
@@ -965,7 +1125,7 @@ forall (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps (0 : Int)) >= (0 
   “ (((Znth u reps (0 : Int)) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth u reps (0 : Int)) + 1)) ”
 
-noncomputable def feasible_safety_wit_28 : Prop :=
+noncomputable def feasible_safety_wit_33 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) (u : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps (0 : Int)) >= (0 : Int))) (PreH3 : (u <= full_2)) (PreH4 : (Pre rows)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 8)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (n = ((@Zlength (List Int)) (rows)))) (PreH12 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH13 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH14 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH15 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH16 : ((0 : Int) <= full_2)) (PreH17 : (full_2 <= 255)) (PreH18 : ((0 : Int) <= s)) (PreH19 : (s <= full_2)) (PreH20 : ((0 : Int) <= u)) (PreH21 : (u <= (full_2 + 1))) (PreH22 : (((@Zlength Int) (reps)) = 256)) (PreH23 : ((0 : Int) <= (Znth s reps (0 : Int)))) (PreH24 : ((Znth s reps (0 : Int)) < n)) (PreH25 : (RepresentativePrefix rows x m n reps)) (PreH26 : (NoCoverPrefix reps full_2 s u)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
@@ -987,7 +1147,7 @@ forall (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps (0 : Int)) >= (0 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def feasible_safety_wit_29 : Prop :=
+noncomputable def feasible_safety_wit_34 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) (u : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps (0 : Int)) >= (0 : Int))) (PreH3 : (u <= full_2)) (PreH4 : (Pre rows)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 8)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (n = ((@Zlength (List Int)) (rows)))) (PreH12 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH13 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH14 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH15 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH16 : ((0 : Int) <= full_2)) (PreH17 : (full_2 <= 255)) (PreH18 : ((0 : Int) <= s)) (PreH19 : (s <= full_2)) (PreH20 : ((0 : Int) <= u)) (PreH21 : (u <= (full_2 + 1))) (PreH22 : (((@Zlength Int) (reps)) = 256)) (PreH23 : ((0 : Int) <= (Znth s reps (0 : Int)))) (PreH24 : ((Znth s reps (0 : Int)) < n)) (PreH25 : (RepresentativePrefix rows x m n reps)) (PreH26 : (NoCoverPrefix reps full_2 s u)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
@@ -1009,7 +1169,7 @@ forall (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps (0 : Int)) >= (0 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def feasible_safety_wit_30 : Prop :=
+noncomputable def feasible_safety_wit_35 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) (u : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (u > full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= s)) (PreH17 : (s <= full_2)) (PreH18 : ((0 : Int) <= u)) (PreH19 : (u <= (full_2 + 1))) (PreH20 : (((@Zlength Int) (reps)) = 256)) (PreH21 : ((0 : Int) <= (Znth s reps (0 : Int)))) (PreH22 : ((Znth s reps (0 : Int)) < n)) (PreH23 : (RepresentativePrefix rows x m n reps)) (PreH24 : (NoCoverPrefix reps full_2 s u)) (PreH25 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
@@ -1030,7 +1190,28 @@ forall (PreH1 : (u > full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (
   “ ((s + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (s + 1)) ”
 
-noncomputable def feasible_safety_wit_31 : Prop :=
+noncomputable def feasible_safety_wit_36 : Prop :=
+  forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) (u : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (u > full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= s)) (PreH17 : (s <= full_2)) (PreH18 : ((0 : Int) <= u)) (PreH19 : (u <= (full_2 + 1))) (PreH20 : (((@Zlength Int) (reps)) = 256)) (PreH21 : ((0 : Int) <= (Znth s reps (0 : Int)))) (PreH22 : ((Znth s reps (0 : Int)) < n)) (PreH23 : (RepresentativePrefix rows x m n reps)) (PreH24 : (NoCoverPrefix reps full_2 s u)) (PreH25 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
+  ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "rep" ) )) # Ptr |-> (rep))
+  ** ((( &( "bi" ) )) # Ptr |-> (bi))
+  ** ((( &( "bj" ) )) # Ptr |-> (bj))
+  ** ((( &( "full" ) )) # Int |-> (full_2))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** (intArray2.full a n m rows)
+  ** (intArray.full rep 256 reps)
+  ** (intArray.mixed_full bi 1 old_bi)
+  ** (intArray.mixed_full bj 1 old_bj)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def feasible_safety_wit_37 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth s reps (0 : Int)) < (0 : Int))) (PreH2 : (s <= full_2)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= s)) (PreH18 : (s <= (full_2 + 1))) (PreH19 : (((@Zlength Int) (reps)) = 256)) (PreH20 : (RepresentativePrefix rows x m n reps)) (PreH21 : (NoCoverPrefix reps full_2 s (0 : Int))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
@@ -1051,7 +1232,28 @@ forall (PreH1 : ((Znth s reps (0 : Int)) < (0 : Int))) (PreH2 : (s <= full_2)) (
   “ ((s + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (s + 1)) ”
 
-noncomputable def feasible_safety_wit_32 : Prop :=
+noncomputable def feasible_safety_wit_38 : Prop :=
+  forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : ((Znth s reps (0 : Int)) < (0 : Int))) (PreH2 : (s <= full_2)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= s)) (PreH18 : (s <= (full_2 + 1))) (PreH19 : (((@Zlength Int) (reps)) = 256)) (PreH20 : (RepresentativePrefix rows x m n reps)) (PreH21 : (NoCoverPrefix reps full_2 s (0 : Int))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
+  (intArray.full rep 256 reps)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "rep" ) )) # Ptr |-> (rep))
+  ** ((( &( "bi" ) )) # Ptr |-> (bi))
+  ** ((( &( "bj" ) )) # Ptr |-> (bj))
+  ** ((( &( "full" ) )) # Int |-> (full_2))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** (intArray2.full a n m rows)
+  ** (intArray.mixed_full bi 1 old_bi)
+  ** (intArray.mixed_full bj 1 old_bj)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def feasible_safety_wit_39 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) (u : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth u reps (0 : Int)) < (0 : Int))) (PreH2 : (u <= full_2)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= s)) (PreH18 : (s <= full_2)) (PreH19 : ((0 : Int) <= u)) (PreH20 : (u <= (full_2 + 1))) (PreH21 : (((@Zlength Int) (reps)) = 256)) (PreH22 : ((0 : Int) <= (Znth s reps (0 : Int)))) (PreH23 : ((Znth s reps (0 : Int)) < n)) (PreH24 : (RepresentativePrefix rows x m n reps)) (PreH25 : (NoCoverPrefix reps full_2 s u)) (PreH26 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
@@ -1073,7 +1275,29 @@ forall (PreH1 : ((Znth u reps (0 : Int)) < (0 : Int))) (PreH2 : (u <= full_2)) (
   “ ((u + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (u + 1)) ”
 
-noncomputable def feasible_safety_wit_33 : Prop :=
+noncomputable def feasible_safety_wit_40 : Prop :=
+  forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) (u : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : ((Znth u reps (0 : Int)) < (0 : Int))) (PreH2 : (u <= full_2)) (PreH3 : (Pre rows)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (List Int)) (rows)))) (PreH11 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH12 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH13 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH15 : ((0 : Int) <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : ((0 : Int) <= s)) (PreH18 : (s <= full_2)) (PreH19 : ((0 : Int) <= u)) (PreH20 : (u <= (full_2 + 1))) (PreH21 : (((@Zlength Int) (reps)) = 256)) (PreH22 : ((0 : Int) <= (Znth s reps (0 : Int)))) (PreH23 : ((Znth s reps (0 : Int)) < n)) (PreH24 : (RepresentativePrefix rows x m n reps)) (PreH25 : (NoCoverPrefix reps full_2 s u)) (PreH26 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
+  (intArray.full rep 256 reps)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "rep" ) )) # Ptr |-> (rep))
+  ** ((( &( "bi" ) )) # Ptr |-> (bi))
+  ** ((( &( "bj" ) )) # Ptr |-> (bj))
+  ** ((( &( "full" ) )) # Int |-> (full_2))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "u" ) )) # Int |-> (u))
+  ** (intArray2.full a n m rows)
+  ** (intArray.mixed_full bi 1 old_bi)
+  ** (intArray.mixed_full bj 1 old_bj)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def feasible_safety_wit_41 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) (u : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Z.lor s u) ≠ full_2)) (PreH2 : ((Znth u reps (0 : Int)) >= (0 : Int))) (PreH3 : (u <= full_2)) (PreH4 : (Pre rows)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 8)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (n = ((@Zlength (List Int)) (rows)))) (PreH12 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH13 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH14 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH15 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH16 : ((0 : Int) <= full_2)) (PreH17 : (full_2 <= 255)) (PreH18 : ((0 : Int) <= s)) (PreH19 : (s <= full_2)) (PreH20 : ((0 : Int) <= u)) (PreH21 : (u <= (full_2 + 1))) (PreH22 : (((@Zlength Int) (reps)) = 256)) (PreH23 : ((0 : Int) <= (Znth s reps (0 : Int)))) (PreH24 : ((Znth s reps (0 : Int)) < n)) (PreH25 : (RepresentativePrefix rows x m n reps)) (PreH26 : (NoCoverPrefix reps full_2 s u)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
@@ -1095,7 +1319,29 @@ forall (PreH1 : ((Z.lor s u) ≠ full_2)) (PreH2 : ((Znth u reps (0 : Int)) >= (
   “ ((u + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (u + 1)) ”
 
-noncomputable def feasible_safety_wit_34 : Prop :=
+noncomputable def feasible_safety_wit_42 : Prop :=
+  forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) (u : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : ((Z.lor s u) ≠ full_2)) (PreH2 : ((Znth u reps (0 : Int)) >= (0 : Int))) (PreH3 : (u <= full_2)) (PreH4 : (Pre rows)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 8)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (n = ((@Zlength (List Int)) (rows)))) (PreH12 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH13 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH14 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH15 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH16 : ((0 : Int) <= full_2)) (PreH17 : (full_2 <= 255)) (PreH18 : ((0 : Int) <= s)) (PreH19 : (s <= full_2)) (PreH20 : ((0 : Int) <= u)) (PreH21 : (u <= (full_2 + 1))) (PreH22 : (((@Zlength Int) (reps)) = 256)) (PreH23 : ((0 : Int) <= (Znth s reps (0 : Int)))) (PreH24 : ((Znth s reps (0 : Int)) < n)) (PreH25 : (RepresentativePrefix rows x m n reps)) (PreH26 : (NoCoverPrefix reps full_2 s u)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
+  (intArray.full rep 256 reps)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "rep" ) )) # Ptr |-> (rep))
+  ** ((( &( "bi" ) )) # Ptr |-> (bi))
+  ** ((( &( "bj" ) )) # Ptr |-> (bj))
+  ** ((( &( "full" ) )) # Int |-> (full_2))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "u" ) )) # Int |-> (u))
+  ** (intArray2.full a n m rows)
+  ** (intArray.mixed_full bi 1 old_bi)
+  ** (intArray.mixed_full bj 1 old_bj)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def feasible_safety_wit_43 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (rep : Int) (bi : Int) (bj : Int) (reps : (List Int)) (full_2 : Int) (s : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (s > full_2)) (PreH2 : (Pre rows)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : ((0 : Int) <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (List Int)) (rows)))) (PreH10 : (m = ((@Zlength Int) ((Znth (0 : Int) rows __default))))) (PreH11 : (((@Zlength (Option Int)) (old_bi)) = 1)) (PreH12 : (((@Zlength (Option Int)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1))) (PreH14 : ((0 : Int) <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : ((0 : Int) <= s)) (PreH17 : (s <= (full_2 + 1))) (PreH18 : (((@Zlength Int) (reps)) = 256)) (PreH19 : (RepresentativePrefix rows x m n reps)) (PreH20 : (NoCoverPrefix reps full_2 s (0 : Int))) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps (0 : Int))) ∧ ((Znth q reps (0 : Int)) < n)))) ,
@@ -1137,11 +1383,11 @@ forall (PreH1 : (Pre rows)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : 
   “ (m = ((@Zlength Int) ((Znth (0 : Int) rows __default)))) ” &&
   “ (((@Zlength (Option Int)) (old_bi)) = 1) ” &&
   “ (((@Zlength (Option Int)) (old_bj)) = 1) ” &&
-  “ (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1) = ((Z.shiftl 1 m) - 1)) ” &&
-  “ ((0 : Int) <= ((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1)) ” &&
-  “ (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1) <= 255) ” &&
+  “ (((Z.shiftl 1 m) - 1) = ((Z.shiftl 1 m) - 1)) ” &&
+  “ ((0 : Int) <= ((Z.shiftl 1 m) - 1)) ” &&
+  “ (((Z.shiftl 1 m) - 1) <= 255) ” &&
   “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1) + 1)) ” &&
+  “ ((0 : Int) <= (((Z.shiftl 1 m) - 1) + 1)) ” &&
   “ (((@Zlength Int) (reps)) = 256) ” &&
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < (0 : Int))) -> ((Znth q reps (0 : Int)) = (-1))) ”
   &&  (intArray2.full a n m rows)
@@ -1167,11 +1413,10 @@ forall (PreH1 : (Pre rows)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : 
   “ (m = ((@Zlength Int) ((Znth (0 : Int) rows __default)))) ” &&
   “ (((@Zlength (Option Int)) (old_bi)) = 1) ” &&
   “ (((@Zlength (Option Int)) (old_bj)) = 1) ” &&
-  “ (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1) = ((Z.shiftl 1 m) - 1)) ” &&
-  “ ((0 : Int) <= ((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1)) ” &&
-  “ (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1) <= 255) ” &&
+  “ ((0 : Int) <= ((Z.shiftl 1 m) - 1)) ” &&
+  “ (((Z.shiftl 1 m) - 1) <= 255) ” &&
   “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1) + 1)) ” &&
+  “ ((0 : Int) <= (((Z.shiftl 1 m) - 1) + 1)) ” &&
   “ (((@Zlength Int) (reps)) = 256) ” &&
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < (0 : Int))) -> ((Znth q reps (0 : Int)) = (-1))) ”
   &&  (intArray.full rep 256 reps)
@@ -1390,11 +1635,11 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) >= x)) 
   “ ((j + 1) <= m) ” &&
   “ ((0 : Int) <= ((i * m) + (j + 1))) ” &&
   “ (((i * m) + (j + 1)) <= (n * m)) ” &&
-  “ ((0 : Int) <= (Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ” &&
-  “ ((Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32))) <= full_2) ” &&
+  “ ((0 : Int) <= (Z.lor mask (Z.shiftl 1 j))) ” &&
+  “ ((Z.lor mask (Z.shiftl 1 j)) <= full_2) ” &&
   “ (((@Zlength Int) (reps_2)) = 256) ” &&
   “ (RepresentativePrefix rows x m i reps_2) ” &&
-  “ (RowMaskPrefix rows x i (j + 1) (Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ” &&
+  “ (RowMaskPrefix rows x i (j + 1) (Z.lor mask (Z.shiftl 1 j))) ” &&
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q <= full_2)) -> (((-1) <= (Znth q reps_2 (0 : Int))) ∧ ((Znth q reps_2 (0 : Int)) < i))) ”
   &&  (intArray2.full a n m rows)
   ** (intArray.full rep 256 reps_2)
@@ -1409,9 +1654,9 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) <= INT_
   ** (intArray.missing_i (a + ((i * m) * sizeof(INT))) j (0 : Int) m (Znth i rows __default))
   ** (intArray2.missing_i a i (0 : Int) n m rows)
 |--
-  “ (RowMaskPrefix rows x i (j + 1) (Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ” &&
-  “ ((Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32))) <= ((Z.shiftl 1 m) - 1)) ” &&
-  “ ((0 : Int) <= (Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ” &&
+  “ (RowMaskPrefix rows x i (j + 1) (Z.lor mask (Z.shiftl 1 j))) ” &&
+  “ ((Z.lor mask (Z.shiftl 1 j)) <= ((Z.shiftl 1 m) - 1)) ” &&
+  “ ((0 : Int) <= (Z.lor mask (Z.shiftl 1 j))) ” &&
   “ (((i * m) + (j + 1)) <= (n * m)) ”
   &&  (intArray2.full a n m rows)
 )
@@ -1424,7 +1669,7 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) <= INT_
   ** (intArray.missing_i (a + ((i * m) * sizeof(INT))) j (0 : Int) m (Znth i rows __default))
   ** (intArray2.missing_i a i (0 : Int) n m rows)
 |--
-  “ (RowMaskPrefix rows x i (j + 1) (Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ”
+  “ (RowMaskPrefix rows x i (j + 1) (Z.lor mask (Z.shiftl 1 j))) ”
 
 noncomputable def feasible_entail_wit_5_1_split_goal_2 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
@@ -1434,7 +1679,7 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) <= INT_
   ** (intArray.missing_i (a + ((i * m) * sizeof(INT))) j (0 : Int) m (Znth i rows __default))
   ** (intArray2.missing_i a i (0 : Int) n m rows)
 |--
-  “ ((Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32))) <= ((Z.shiftl 1 m) - 1)) ”
+  “ ((Z.lor mask (Z.shiftl 1 j)) <= ((Z.shiftl 1 m) - 1)) ”
 
 noncomputable def feasible_entail_wit_5_1_split_goal_3 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
@@ -1444,7 +1689,7 @@ forall (PreH1 : (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))) <= INT_
   ** (intArray.missing_i (a + ((i * m) * sizeof(INT))) j (0 : Int) m (Znth i rows __default))
   ** (intArray2.missing_i a i (0 : Int) n m rows)
 |--
-  “ ((0 : Int) <= (Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ”
+  “ ((0 : Int) <= (Z.lor mask (Z.shiftl 1 j))) ”
 
 noncomputable def feasible_entail_wit_5_1_split_goal_4 : Prop :=
   forall (rows : (List (List Int))) (old_bi : (List (Option Int))) (old_bj : (List (Option Int))) (a : Int) (n : Int) (m : Int) (x : Int) (reps : (List Int)) (full_2 : Int) (i : Int) (j : Int) (mask : Int) ,
@@ -3975,7 +4220,7 @@ structure VC_Correct : Type where
   proof_of_feasible_safety_wit_11 : feasible_safety_wit_11
   proof_of_feasible_safety_wit_12 : feasible_safety_wit_12
   proof_of_feasible_safety_wit_13 : feasible_safety_wit_13
-  proof_of_feasible_safety_wit_15 : feasible_safety_wit_15
+  proof_of_feasible_safety_wit_14 : feasible_safety_wit_14
   proof_of_feasible_safety_wit_16 : feasible_safety_wit_16
   proof_of_feasible_safety_wit_17 : feasible_safety_wit_17
   proof_of_feasible_safety_wit_18 : feasible_safety_wit_18
@@ -3995,6 +4240,15 @@ structure VC_Correct : Type where
   proof_of_feasible_safety_wit_32 : feasible_safety_wit_32
   proof_of_feasible_safety_wit_33 : feasible_safety_wit_33
   proof_of_feasible_safety_wit_34 : feasible_safety_wit_34
+  proof_of_feasible_safety_wit_35 : feasible_safety_wit_35
+  proof_of_feasible_safety_wit_36 : feasible_safety_wit_36
+  proof_of_feasible_safety_wit_37 : feasible_safety_wit_37
+  proof_of_feasible_safety_wit_38 : feasible_safety_wit_38
+  proof_of_feasible_safety_wit_39 : feasible_safety_wit_39
+  proof_of_feasible_safety_wit_40 : feasible_safety_wit_40
+  proof_of_feasible_safety_wit_41 : feasible_safety_wit_41
+  proof_of_feasible_safety_wit_42 : feasible_safety_wit_42
+  proof_of_feasible_safety_wit_43 : feasible_safety_wit_43
   proof_of_feasible_entail_wit_8 : feasible_entail_wit_8
   proof_of_feasible_partial_solve_wit_1 : feasible_partial_solve_wit_1
   proof_of_feasible_partial_solve_wit_2 : feasible_partial_solve_wit_2
@@ -4031,7 +4285,7 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_7 : solver_partial_solve_wit_7
   proof_of_feasible_safety_wit_1 : feasible_safety_wit_1
   proof_of_feasible_safety_wit_2 : feasible_safety_wit_2
-  proof_of_feasible_safety_wit_14 : feasible_safety_wit_14
+  proof_of_feasible_safety_wit_15 : feasible_safety_wit_15
   proof_of_feasible_entail_wit_1 : feasible_entail_wit_1
   proof_of_feasible_entail_wit_2 : feasible_entail_wit_2
   proof_of_feasible_entail_wit_3 : feasible_entail_wit_3

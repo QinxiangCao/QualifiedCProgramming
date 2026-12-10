@@ -1,9 +1,6 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import ZArith Bool List.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import Psatz.
 
 Require Import AUXLib.Axioms.
 Require Import AUXLib.Feq.

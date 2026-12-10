@@ -7,6 +7,379 @@ From SimpleC.Verification Require Import int_ptr_array2_strategy_proof.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_strategy_goal.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_strategy_proof.
 
+Module Specs.
+Module qcpsat_fill_ints.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], void)%ctype :=
+  fun F =>
+HoareFun ([ * i32; i32; i32], void)%ctype
+  (fun '((_ as a), ((_ as n), (_ as value))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.undef_full a n )))
+  (fun '((_ as a), ((_ as n), (_ as value))) (_ : unit) =>
+  ((IntArray.full a n ((@repeat_Z Z) (value) (n)) )))
+  F.
+End qcpsat_fill_ints.
+Module cdcl_solver.
+Definition default : naive_C_Rules.Spec ([ * struct "sat_data"], i32)%ctype :=
+  fun F_2 =>
+ALL (F: cnf),
+ALL (original_count: Z),
+ALL (snap: dense_snapshot),
+ALL (ranks: (Z -> (@option nat))),
+ALL (values: Z),
+ALL (reasons: Z),
+ALL (levels: Z),
+ALL (states: Z),
+ALL (true_counts: Z),
+ALL (unassigned: Z),
+ALL (row_table: Z),
+ALL (n: Z),
+ALL (live: Z),
+ALL (cap: Z),
+HoareFun ([ * struct "sat_data"], i32)%ctype
+  (fun s =>
+  (“ (cnf_wf n F ) ”
+  &&  (solver_input_core s F original_count snap ranks values reasons levels states true_counts unassigned row_table n live cap )))
+  (fun s retval =>
+(orp
+  (EX (J: Assignment) ,
+  “ (retval = 1) ”
+  &&  “ (models J F ) ”
+  &&  (solver_sat_arm_core s F original_count snap ranks values reasons levels states true_counts unassigned row_table n live cap J ))
+(orp
+  (“ (retval = 0) ”
+  &&  “ (cnf_unsat n F ) ”
+  &&  (solver_unsat_arm_core s F original_count snap ranks values reasons levels states true_counts unassigned row_table n live cap ))
+  (“ (retval = (-2)) ”
+  &&  (solver_capacity_exhausted_arm_core s F original_count snap ranks values reasons levels states true_counts unassigned row_table n live cap )))))
+  F_2.
+End cdcl_solver.
+Module decide.
+Definition default : naive_C_Rules.Spec ([ * struct "sat_data"], i32)%ctype :=
+  fun F_2 =>
+ALL (F: cnf),
+ALL (original_count: Z),
+ALL (snap: dense_snapshot),
+ALL (ranks: (Z -> (@option nat))),
+ALL (logical_dl: Z),
+ALL (values: Z),
+ALL (reasons: Z),
+ALL (levels: Z),
+ALL (states: Z),
+ALL (true_counts: Z),
+ALL (unassigned: Z),
+ALL (row_table: Z),
+ALL (n: Z),
+ALL (live: Z),
+ALL (cap: Z),
+HoareFun ([ * struct "sat_data"], i32)%ctype
+  (fun s =>
+  (“ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (0 <= logical_dl) ”
+  &&  “ (logical_dl <= n) ”
+  &&  “ (0 <= original_count) ”
+  &&  “ (original_count <= live) ”
+  &&  “ (0 <= live) ”
+  &&  “ (live <= cap) ”
+  &&  “ (coherent_snapshot F n live original_count snap ) ”
+  &&  “ (stable_search_facts n snap ranks logical_dl ) ”
+  &&  “ (decision_ready (cdcl_view_of_snapshot (n) (snap) (ranks) (logical_dl)) ) ”
+  &&  (solver_state s values reasons levels states true_counts unassigned row_table n live cap logical_dl snap )))
+  (fun s retval =>
+(orp
+  (“ (retval = (-1)) ”
+  &&  “ (model_ready n (cdcl_view_of_snapshot (n) (snap) (ranks) (logical_dl)) ) ”
+  &&  (solver_state s values reasons levels states true_counts unassigned row_table n live cap logical_dl snap ))
+  (EX (final_snap: dense_snapshot)  (final_ranks: (Z -> (@option nat))) ,
+  “ (0 <= retval) ”
+  &&  “ (retval < n) ”
+  &&  “ (coherent_snapshot F n live original_count final_snap ) ”
+  &&  “ (stable_search_facts n final_snap final_ranks (logical_dl + 1 ) ) ”
+  &&  “ (bcp_ready (cdcl_view_of_snapshot (n) (final_snap) (final_ranks) ((logical_dl + 1 ))) ) ”
+  &&  (solver_state s values reasons levels states true_counts unassigned row_table n live cap (logical_dl + 1 ) final_snap ))))
+  F_2.
+End decide.
+Module backtrack.
+Definition default : naive_C_Rules.Spec ([i32;  * struct "sat_data"], void)%ctype :=
+  fun F_2 =>
+ALL (F: cnf),
+ALL (original_count: Z),
+ALL (start_snap: dense_snapshot),
+ALL (conflict_snap: dense_snapshot),
+ALL (snap: dense_snapshot),
+ALL (start_ranks: (Z -> (@option nat))),
+ALL (conflict_ranks: (Z -> (@option nat))),
+ALL (ranks: (Z -> (@option nat))),
+ALL (conflict_dl: Z),
+ALL (last: Z),
+ALL (learned: (@list literal)),
+ALL (values: Z),
+ALL (reasons: Z),
+ALL (levels: Z),
+ALL (states: Z),
+ALL (true_counts: Z),
+ALL (unassigned: Z),
+ALL (row_table: Z),
+ALL (n: Z),
+ALL (live: Z),
+ALL (cap: Z),
+HoareFun ([i32;  * struct "sat_data"], void)%ctype
+  (fun '((_ as back_dl), (_ as s)) =>
+  (“ (0 <= back_dl) ”
+  &&  “ (back_dl < conflict_dl) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (0 <= original_count) ”
+  &&  “ (original_count <= live) ”
+  &&  “ (0 <= live) ”
+  &&  “ (live <= cap) ”
+  &&  “ (coherent_snapshot F n live original_count snap ) ”
+  &&  “ (stable_search_facts n conflict_snap conflict_ranks conflict_dl ) ”
+  &&  (backjump_state s F original_count start_snap conflict_snap snap start_ranks conflict_ranks ranks conflict_dl back_dl last learned values reasons levels states true_counts unassigned row_table n live cap )))
+  (fun '((_ as back_dl), (_ as s)) (_ : unit) =>
+  (EX (final_snap: dense_snapshot)  (final_ranks: (Z -> (@option nat))) ,
+  “ (coherent_snapshot F n live original_count final_snap ) ”
+  &&  “ (stable_search_facts n final_snap final_ranks back_dl ) ”
+  &&  “ (bcp_ready (cdcl_view_of_snapshot (n) (final_snap) (final_ranks) (back_dl)) ) ”
+  &&  (solver_state s values reasons levels states true_counts unassigned row_table n live cap back_dl final_snap )))
+  F_2.
+End backtrack.
+Module bcp.
+Definition default : naive_C_Rules.Spec ([ * struct "sat_data"], i32)%ctype :=
+  fun F_2 =>
+ALL (F: cnf),
+ALL (original_count: Z),
+ALL (snap: dense_snapshot),
+ALL (ranks: (Z -> (@option nat))),
+ALL (logical_dl: Z),
+ALL (values: Z),
+ALL (reasons: Z),
+ALL (levels: Z),
+ALL (states: Z),
+ALL (true_counts: Z),
+ALL (unassigned: Z),
+ALL (row_table: Z),
+ALL (n: Z),
+ALL (live: Z),
+ALL (cap: Z),
+HoareFun ([ * struct "sat_data"], i32)%ctype
+  (fun s =>
+  (“ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (0 <= original_count) ”
+  &&  “ (original_count <= live) ”
+  &&  “ (0 <= live) ”
+  &&  “ (live <= cap) ”
+  &&  “ (coherent_snapshot F n live original_count snap ) ”
+  &&  “ (stable_search_facts n snap ranks logical_dl ) ”
+  &&  “ (bcp_ready (cdcl_view_of_snapshot (n) (snap) (ranks) (logical_dl)) ) ”
+  &&  (solver_state s values reasons levels states true_counts unassigned row_table n live cap logical_dl snap )))
+  (fun s retval =>
+(orp
+  (EX (snap1: dense_snapshot)  (ranks1: (Z -> (@option nat))) ,
+  “ (coherent_snapshot F n live original_count snap1 ) ”
+  &&  “ (stable_search_facts n snap1 ranks1 logical_dl ) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval < live) ”
+  &&  “ (learning_ready_conflict (cdcl_view_of_snapshot (n) (snap1) (ranks1) (logical_dl)) retval ) ”
+  &&  (propagation_result s values reasons levels states true_counts unassigned row_table n live cap logical_dl snap1 ranks1 ))
+  (EX (snap1_2: dense_snapshot)  (ranks1_2: (Z -> (@option nat))) ,
+  “ (coherent_snapshot F n live original_count snap1_2 ) ”
+  &&  “ (stable_search_facts n snap1_2 ranks1_2 logical_dl ) ”
+  &&  “ (retval = (-1)) ”
+  &&  “ (propagation_quiescent (cdcl_view_of_snapshot (n) (snap1_2) (ranks1_2) (logical_dl)) ) ”
+  &&  (solver_state s values reasons levels states true_counts unassigned row_table n live cap logical_dl snap1_2 ))))
+  F_2.
+End bcp.
+Module conflict_analysis.
+Definition default : naive_C_Rules.Spec ([ * i32;  * struct "sat_data"], i32)%ctype :=
+  fun F =>
+ALL (row: (@list Z)),
+ALL (snap: dense_snapshot),
+ALL (ranks: (Z -> (@option nat))),
+ALL (logical_dl: Z),
+ALL (n: Z),
+ALL (v_data: Z),
+ALL (levels: Z),
+HoareFun ([ * i32;  * struct "sat_data"], i32)%ctype
+  (fun '((_ as clause), (_ as s)) =>
+  (“ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (row_wf n row ) ”
+  &&  “ (clause_vars_assigned (cdcl_view_of_snapshot (n) (snap) (ranks) (logical_dl)) (dense_decode (row)) ) ”
+  &&  (conflict_levels_rep s clause n v_data levels row snap )))
+  (fun '((_ as clause), (_ as s)) retval =>
+(orp
+  (EX (max1: Z)  (max2: Z) ,
+  “ (top_two_levels_exact (cdcl_view_of_snapshot (n) (snap) (ranks) (logical_dl)) row n max1 max2 ) ”
+  &&  “ (max1 = (-1)) ”
+  &&  “ (retval = (-1)) ”
+  &&  (conflict_levels_rep s clause n v_data levels row snap ))
+(orp
+  (EX (max1_2: Z)  (max2_2: Z) ,
+  “ (top_two_levels_exact (cdcl_view_of_snapshot (n) (snap) (ranks) (logical_dl)) row n max1_2 max2_2 ) ”
+  &&  “ (max1_2 <> (-1)) ”
+  &&  “ (max2_2 = (-1)) ”
+  &&  “ (retval = 0) ”
+  &&  (conflict_levels_rep s clause n v_data levels row snap ))
+  (EX (max1_3: Z)  (max2_3: Z) ,
+  “ (top_two_levels_exact (cdcl_view_of_snapshot (n) (snap) (ranks) (logical_dl)) row n max1_3 max2_3 ) ”
+  &&  “ (max1_3 <> (-1)) ”
+  &&  “ (max2_3 <> (-1)) ”
+  &&  “ (retval = max2_3) ”
+  &&  (conflict_levels_rep s clause n v_data levels row snap )))))
+  F.
+End conflict_analysis.
+Module clause_learning.
+Definition default : naive_C_Rules.Spec ([i32;  * struct "sat_data"],  * i32)%ctype :=
+  fun F_2 =>
+ALL (F: cnf),
+ALL (original_count: Z),
+ALL (snap: dense_snapshot),
+ALL (ranks: (Z -> (@option nat))),
+ALL (logical_dl: Z),
+ALL (values: Z),
+ALL (reasons: Z),
+ALL (levels: Z),
+ALL (states: Z),
+ALL (true_counts: Z),
+ALL (unassigned: Z),
+ALL (row_table: Z),
+ALL (n: Z),
+ALL (live: Z),
+ALL (cap: Z),
+HoareFun ([i32;  * struct "sat_data"],  * i32)%ctype
+  (fun '((_ as wi), (_ as s)) =>
+  (“ (0 < n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (0 <= original_count) ”
+  &&  “ (original_count <= live) ”
+  &&  “ (0 <= wi) ”
+  &&  “ (wi < live) ”
+  &&  “ (0 <= live) ”
+  &&  “ (live <= cap) ”
+  &&  “ (0 < logical_dl) ”
+  &&  “ (coherent_snapshot F n live original_count snap ) ”
+  &&  “ (stable_search_facts n snap ranks logical_dl ) ”
+  &&  “ (learning_ready_conflict (cdcl_view_of_snapshot (n) (snap) (ranks) (logical_dl)) wi ) ”
+  &&  (learning_state s values reasons levels states true_counts unassigned row_table n live cap logical_dl snap )))
+  (fun '((_ as wi), (_ as s)) retval =>
+  (EX (learned_row: (@list Z)) ,
+  “ (row_wf n learned_row ) ”
+  &&  “ (current_learning_exit_cert F (cdcl_view_of_snapshot (n) (snap) (ranks) (logical_dl)) (dense_decode (learned_row)) ) ”
+  &&  (learning_state s values reasons levels states true_counts unassigned row_table n live cap logical_dl snap )
+  **  (IntArray.full retval n learned_row )))
+  F_2.
+End clause_learning.
+Module clause_resolution.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * struct "sat_data"],  * i32)%ctype :=
+  fun F =>
+ALL (left: (@list Z)),
+ALL (right: (@list Z)),
+ALL (n: Z),
+HoareFun ([ * i32;  * i32;  * struct "sat_data"],  * i32)%ctype
+  (fun '((_ as wi), ((_ as wj), (_ as s))) =>
+  (“ (0 < n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (row_wf n left ) ”
+  &&  “ (row_wf n right ) ”
+  &&  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  (IntArray.full wi n left )
+  **  (IntArray.full wj n right )))
+  (fun '((_ as wi), ((_ as wj), (_ as s))) retval =>
+  (“ (row_wf n (dense_cancel_union (left) (right)) ) ”
+  &&  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  (resolution_rows_rep wi wj retval n left right )))
+  F.
+End clause_resolution.
+Module qcpsat_fatal.
+Definition default : naive_C_Rules.Spec ([i32], void)%ctype :=
+  fun F =>
+HoareFun ([i32], void)%ctype
+  (fun site =>
+  (“ (0 = 1) ”
+  &&  emp))
+  (fun site (_ : unit) =>
+  (TT && emp ))
+  F.
+End qcpsat_fatal.
+Module qcpsat_free_row.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32], void)%ctype
+  (fun '((_ as row), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (IntArray.full row n l )))
+  (fun '((_ as row), (_ as n)) (_ : unit) =>
+  (TT && emp ))
+  F.
+End qcpsat_free_row.
+Module qcpsat_alloc_row.
+Definition default : naive_C_Rules.Spec ([i32],  * i32)%ctype :=
+  fun F =>
+HoareFun ([i32],  * i32)%ctype
+  (fun n =>
+  (“ (0 < n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  emp))
+  (fun n retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.undef_full retval n )))
+  F.
+End qcpsat_alloc_row.
+End Specs.
+
+Module FnPtrSpec.
+Module qcpsat_fill_ints.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "qcpsat_fill_ints" ) ) Specs.qcpsat_fill_ints.default.
+End qcpsat_fill_ints.
+Module cdcl_solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "cdcl_solver" ) ) Specs.cdcl_solver.default.
+End cdcl_solver.
+Module decide.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "decide" ) ) Specs.decide.default.
+End decide.
+Module backtrack.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "backtrack" ) ) Specs.backtrack.default.
+End backtrack.
+Module bcp.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "bcp" ) ) Specs.bcp.default.
+End bcp.
+Module conflict_analysis.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "conflict_analysis" ) ) Specs.conflict_analysis.default.
+End conflict_analysis.
+Module clause_learning.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_learning" ) ) Specs.clause_learning.default.
+End clause_learning.
+Module clause_resolution.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_resolution" ) ) Specs.clause_resolution.default.
+End clause_resolution.
+Module qcpsat_fatal.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "qcpsat_fatal" ) ) Specs.qcpsat_fatal.default.
+End qcpsat_fatal.
+Module qcpsat_free_row.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "qcpsat_free_row" ) ) Specs.qcpsat_free_row.default.
+End qcpsat_free_row.
+Module qcpsat_alloc_row.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "qcpsat_alloc_row" ) ) Specs.qcpsat_alloc_row.default.
+End qcpsat_alloc_row.
+End FnPtrSpec.
+
 (*----- Function backtrack -----*)
 
 Definition backtrack_safety_wit_1 :=
@@ -614,7 +987,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
 .
 
 Definition backtrack_safety_wit_18 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) > 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) > 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full true_counts live cur_true )
   **  (IntArray.full values n (snap_values (current_snap)) )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -647,12 +1020,12 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
 |--
-  “ (((Znth j cur_true 0) - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth j cur_true 0) - 1 )) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition backtrack_safety_wit_19 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) <= 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) > 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full true_counts live cur_true )
   **  (IntArray.full values n (snap_values (current_snap)) )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -690,6 +1063,120 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
 .
 
 Definition backtrack_safety_wit_20 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) > 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full true_counts live cur_true )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_21 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) <= 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full true_counts live cur_true )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (((Znth j cur_true 0) - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth j cur_true 0) - 1 )) ”
+.
+
+Definition backtrack_safety_wit_22 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) <= 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full true_counts live cur_true )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_23 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) <= 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full true_counts live cur_true )
   **  (IntArray.full values n (snap_values (current_snap)) )
@@ -727,7 +1214,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= ((Znth j cur_true 0) - 1 )) ”
 .
 
-Definition backtrack_safety_wit_21 :=
+Definition backtrack_safety_wit_24 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) <= 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full true_counts live cur_true )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_25 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) <= 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
@@ -765,7 +1290,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition backtrack_safety_wit_22 :=
+Definition backtrack_safety_wit_26 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) <= 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
@@ -803,159 +1328,8 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition backtrack_safety_wit_23 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (((-(Znth j cur_unassigned 0)) - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((-(Znth j cur_unassigned 0)) - 1 )) ”
-.
-
-Definition backtrack_safety_wit_24 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ ((Znth j cur_unassigned 0) <> (INT_MIN)) ”
-.
-
-Definition backtrack_safety_wit_25 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition backtrack_safety_wit_26 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH6 : ((Znth j cur_states 0) = 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (((-(Znth j cur_unassigned 0)) - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((-(Znth j cur_unassigned 0)) - 1 )) ”
-.
-
 Definition backtrack_safety_wit_27 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH6 : ((Znth j cur_states 0) = 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
   **  (IntArray.full values n (snap_values (current_snap)) )
@@ -988,10 +1362,161 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
 |--
-  “ ((Znth j cur_unassigned 0) <> (INT_MIN)) ”
+  “ (((-(Znth j cur_unassigned 0)) - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((-(Znth j cur_unassigned 0)) - 1 )) ”
 .
 
 Definition backtrack_safety_wit_28 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ ((Znth j cur_unassigned 0) <> (INT_MIN)) ”
+.
+
+Definition backtrack_safety_wit_29 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_30 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH6 : ((Znth j cur_states 0) = 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (((-(Znth j cur_unassigned 0)) - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((-(Znth j cur_unassigned 0)) - 1 )) ”
+.
+
+Definition backtrack_safety_wit_31 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH6 : ((Znth j cur_states 0) = 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ ((Znth j cur_unassigned 0) <> (INT_MIN)) ”
+.
+
+Definition backtrack_safety_wit_32 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH6 : ((Znth j cur_states 0) = 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
@@ -1029,7 +1554,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition backtrack_safety_wit_29 :=
+Definition backtrack_safety_wit_33 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) <= 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
@@ -1067,7 +1592,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition backtrack_safety_wit_30 :=
+Definition backtrack_safety_wit_34 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) <= 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH6 : ((Znth j cur_states 0) = 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
@@ -1105,7 +1630,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition backtrack_safety_wit_31 :=
+Definition backtrack_safety_wit_35 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) <> 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH3 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH4 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH5 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH6 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH7 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH8 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH9 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH10 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH11 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH12 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH13 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH14 : (snapshot_cells_wf n live after_snap )) (PreH15 : (snapshot_lengths n live after_snap )) (PreH16 : (snapshot_cells_wf n live current_snap )) (PreH17 : (snapshot_lengths n live current_snap )) (PreH18 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH19 : (coherent_snapshot F n live original_count snap )) (PreH20 : (live <= cap)) (PreH21 : (0 <= live)) (PreH22 : (original_count <= live)) (PreH23 : (0 <= original_count)) (PreH24 : (n < INT_MAX)) (PreH25 : (0 <= n)) (PreH26 : (back_dl < conflict_dl)) (PreH27 : (0 <= back_dl)) (PreH28 : (i < n)) (PreH29 : (0 <= i)) (PreH30 : (0 <= j)) (PreH31 : (j < live)) (PreH32 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH33 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH34 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH35 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full states live cur_states )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -1143,7 +1668,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition backtrack_safety_wit_32 :=
+Definition backtrack_safety_wit_36 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) = 1)) (PreH2 : ((Znth j cur_states 0) <> 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH4 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH5 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH6 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH7 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH8 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH10 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH11 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH12 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH13 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH14 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH15 : (snapshot_cells_wf n live after_snap )) (PreH16 : (snapshot_lengths n live after_snap )) (PreH17 : (snapshot_cells_wf n live current_snap )) (PreH18 : (snapshot_lengths n live current_snap )) (PreH19 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH20 : (coherent_snapshot F n live original_count snap )) (PreH21 : (live <= cap)) (PreH22 : (0 <= live)) (PreH23 : (original_count <= live)) (PreH24 : (0 <= original_count)) (PreH25 : (n < INT_MAX)) (PreH26 : (0 <= n)) (PreH27 : (back_dl < conflict_dl)) (PreH28 : (0 <= back_dl)) (PreH29 : (i < n)) (PreH30 : (0 <= i)) (PreH31 : (0 <= j)) (PreH32 : (j < live)) (PreH33 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH34 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH35 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH36 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
   **  (IntArray.full states live cur_states )
@@ -1181,7 +1706,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition backtrack_safety_wit_33 :=
+Definition backtrack_safety_wit_37 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH2 : ((Znth j cur_states 0) = 1)) (PreH3 : ((Znth j cur_states 0) <> 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH5 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH6 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH7 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH8 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH9 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH11 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH12 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH13 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH14 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH15 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH16 : (snapshot_cells_wf n live after_snap )) (PreH17 : (snapshot_lengths n live after_snap )) (PreH18 : (snapshot_cells_wf n live current_snap )) (PreH19 : (snapshot_lengths n live current_snap )) (PreH20 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH21 : (coherent_snapshot F n live original_count snap )) (PreH22 : (live <= cap)) (PreH23 : (0 <= live)) (PreH24 : (original_count <= live)) (PreH25 : (0 <= original_count)) (PreH26 : (n < INT_MAX)) (PreH27 : (0 <= n)) (PreH28 : (back_dl < conflict_dl)) (PreH29 : (0 <= back_dl)) (PreH30 : (i < n)) (PreH31 : (0 <= i)) (PreH32 : (0 <= j)) (PreH33 : (j < live)) (PreH34 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH35 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH36 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH37 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full values n (snap_values (current_snap)) )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -1219,157 +1744,157 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition backtrack_safety_wit_34 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (1 <> (INT_MIN)) ”
-.
-
-Definition backtrack_safety_wit_35 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH2 : ((Znth j cur_states 0) = 1)) (PreH3 : ((Znth j cur_states 0) <> 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH5 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH6 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH7 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH8 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH9 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH11 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH12 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH13 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH14 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH15 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH16 : (snapshot_cells_wf n live after_snap )) (PreH17 : (snapshot_lengths n live after_snap )) (PreH18 : (snapshot_cells_wf n live current_snap )) (PreH19 : (snapshot_lengths n live current_snap )) (PreH20 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH21 : (coherent_snapshot F n live original_count snap )) (PreH22 : (live <= cap)) (PreH23 : (0 <= live)) (PreH24 : (original_count <= live)) (PreH25 : (0 <= original_count)) (PreH26 : (n < INT_MAX)) (PreH27 : (0 <= n)) (PreH28 : (back_dl < conflict_dl)) (PreH29 : (0 <= back_dl)) (PreH30 : (i < n)) (PreH31 : (0 <= i)) (PreH32 : (0 <= j)) (PreH33 : (j < live)) (PreH34 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH35 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH36 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH37 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (1 <> (INT_MIN)) ”
-.
-
-Definition backtrack_safety_wit_36 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH2 : ((Znth j cur_states 0) = 1)) (PreH3 : ((Znth j cur_states 0) <> 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH5 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH6 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH7 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH8 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH9 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH11 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH12 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH13 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH14 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH15 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH16 : (snapshot_cells_wf n live after_snap )) (PreH17 : (snapshot_lengths n live after_snap )) (PreH18 : (snapshot_cells_wf n live current_snap )) (PreH19 : (snapshot_lengths n live current_snap )) (PreH20 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH21 : (coherent_snapshot F n live original_count snap )) (PreH22 : (live <= cap)) (PreH23 : (0 <= live)) (PreH24 : (original_count <= live)) (PreH25 : (0 <= original_count)) (PreH26 : (n < INT_MAX)) (PreH27 : (0 <= n)) (PreH28 : (back_dl < conflict_dl)) (PreH29 : (0 <= back_dl)) (PreH30 : (i < n)) (PreH31 : (0 <= i)) (PreH32 : (0 <= j)) (PreH33 : (j < live)) (PreH34 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH35 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH36 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH37 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition backtrack_safety_wit_37 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
 Definition backtrack_safety_wit_38 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <> (INT_MIN)) ”
+.
+
+Definition backtrack_safety_wit_39 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH2 : ((Znth j cur_states 0) = 1)) (PreH3 : ((Znth j cur_states 0) <> 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH5 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH6 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH7 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH8 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH9 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH11 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH12 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH13 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH14 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH15 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH16 : (snapshot_cells_wf n live after_snap )) (PreH17 : (snapshot_lengths n live after_snap )) (PreH18 : (snapshot_cells_wf n live current_snap )) (PreH19 : (snapshot_lengths n live current_snap )) (PreH20 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH21 : (coherent_snapshot F n live original_count snap )) (PreH22 : (live <= cap)) (PreH23 : (0 <= live)) (PreH24 : (original_count <= live)) (PreH25 : (0 <= original_count)) (PreH26 : (n < INT_MAX)) (PreH27 : (0 <= n)) (PreH28 : (back_dl < conflict_dl)) (PreH29 : (0 <= back_dl)) (PreH30 : (i < n)) (PreH31 : (0 <= i)) (PreH32 : (0 <= j)) (PreH33 : (j < live)) (PreH34 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH35 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH36 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH37 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <> (INT_MIN)) ”
+.
+
+Definition backtrack_safety_wit_40 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH2 : ((Znth j cur_states 0) = 1)) (PreH3 : ((Znth j cur_states 0) <> 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH5 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH6 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH7 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH8 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH9 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH11 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH12 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH13 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH14 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH15 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH16 : (snapshot_cells_wf n live after_snap )) (PreH17 : (snapshot_lengths n live after_snap )) (PreH18 : (snapshot_cells_wf n live current_snap )) (PreH19 : (snapshot_lengths n live current_snap )) (PreH20 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH21 : (coherent_snapshot F n live original_count snap )) (PreH22 : (live <= cap)) (PreH23 : (0 <= live)) (PreH24 : (original_count <= live)) (PreH25 : (0 <= original_count)) (PreH26 : (n < INT_MAX)) (PreH27 : (0 <= n)) (PreH28 : (back_dl < conflict_dl)) (PreH29 : (0 <= back_dl)) (PreH30 : (i < n)) (PreH31 : (0 <= i)) (PreH32 : (0 <= j)) (PreH33 : (j < live)) (PreH34 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH35 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH36 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH37 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_41 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_42 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
   **  (IntArray.full values n (snap_values (current_snap)) )
@@ -1406,7 +1931,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   “ False ”
 .
 
-Definition backtrack_safety_wit_39 :=
+Definition backtrack_safety_wit_43 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full values n (snap_values (current_snap)) )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -1444,7 +1969,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition backtrack_safety_wit_40 :=
+Definition backtrack_safety_wit_44 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full values n (snap_values (current_snap)) )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -1482,7 +2007,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition backtrack_safety_wit_41 :=
+Definition backtrack_safety_wit_45 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full values n (snap_values (current_snap)) )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -1520,7 +2045,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition backtrack_safety_wit_42 :=
+Definition backtrack_safety_wit_46 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) <> 1)) (PreH2 : ((Znth j cur_states 0) <> 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH4 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH5 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH6 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH7 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH8 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH10 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH11 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH12 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH13 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH14 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH15 : (snapshot_cells_wf n live after_snap )) (PreH16 : (snapshot_lengths n live after_snap )) (PreH17 : (snapshot_cells_wf n live current_snap )) (PreH18 : (snapshot_lengths n live current_snap )) (PreH19 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH20 : (coherent_snapshot F n live original_count snap )) (PreH21 : (live <= cap)) (PreH22 : (0 <= live)) (PreH23 : (original_count <= live)) (PreH24 : (0 <= original_count)) (PreH25 : (n < INT_MAX)) (PreH26 : (0 <= n)) (PreH27 : (back_dl < conflict_dl)) (PreH28 : (0 <= back_dl)) (PreH29 : (i < n)) (PreH30 : (0 <= i)) (PreH31 : (0 <= j)) (PreH32 : (j < live)) (PreH33 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH34 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH35 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH36 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full states live cur_states )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -1558,7 +2083,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition backtrack_safety_wit_43 :=
+Definition backtrack_safety_wit_47 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) = 2)) (PreH2 : ((Znth j cur_states 0) <> 1)) (PreH3 : ((Znth j cur_states 0) <> 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH5 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH6 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH7 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH8 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH9 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH11 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH12 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH13 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH14 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH15 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH16 : (snapshot_cells_wf n live after_snap )) (PreH17 : (snapshot_lengths n live after_snap )) (PreH18 : (snapshot_cells_wf n live current_snap )) (PreH19 : (snapshot_lengths n live current_snap )) (PreH20 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH21 : (coherent_snapshot F n live original_count snap )) (PreH22 : (live <= cap)) (PreH23 : (0 <= live)) (PreH24 : (original_count <= live)) (PreH25 : (0 <= original_count)) (PreH26 : (n < INT_MAX)) (PreH27 : (0 <= n)) (PreH28 : (back_dl < conflict_dl)) (PreH29 : (0 <= back_dl)) (PreH30 : (i < n)) (PreH31 : (0 <= i)) (PreH32 : (0 <= j)) (PreH33 : (j < live)) (PreH34 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH35 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH36 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH37 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
   **  (IntArray.full states live cur_states )
@@ -1596,7 +2121,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition backtrack_safety_wit_44 :=
+Definition backtrack_safety_wit_48 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH2 : ((Znth j cur_states 0) = 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full values n (snap_values (current_snap)) )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -1634,157 +2159,157 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition backtrack_safety_wit_45 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (1 <> (INT_MIN)) ”
-.
-
-Definition backtrack_safety_wit_46 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH2 : ((Znth j cur_states 0) = 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (1 <> (INT_MIN)) ”
-.
-
-Definition backtrack_safety_wit_47 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH2 : ((Znth j cur_states 0) = 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition backtrack_safety_wit_48 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
 Definition backtrack_safety_wit_49 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <> (INT_MIN)) ”
+.
+
+Definition backtrack_safety_wit_50 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH2 : ((Znth j cur_states 0) = 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <> (INT_MIN)) ”
+.
+
+Definition backtrack_safety_wit_51 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH2 : ((Znth j cur_states 0) = 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_52 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_53 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
   **  (IntArray.full values n (snap_values (current_snap)) )
@@ -1821,7 +2346,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   “ False ”
 .
 
-Definition backtrack_safety_wit_50 :=
+Definition backtrack_safety_wit_54 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full values n (snap_values (current_snap)) )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -1859,157 +2384,157 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition backtrack_safety_wit_51 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (2 <> (INT_MIN)) ”
-.
-
-Definition backtrack_safety_wit_52 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (2 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 2) ”
-.
-
-Definition backtrack_safety_wit_53 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (2 <> (INT_MIN)) ”
-.
-
-Definition backtrack_safety_wit_54 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (2 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 2) ”
-.
-
 Definition backtrack_safety_wit_55 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (2 <> (INT_MIN)) ”
+.
+
+Definition backtrack_safety_wit_56 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (2 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition backtrack_safety_wit_57 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (2 <> (INT_MIN)) ”
+.
+
+Definition backtrack_safety_wit_58 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (2 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition backtrack_safety_wit_59 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) <> 2)) (PreH2 : ((Znth j cur_states 0) <> 1)) (PreH3 : ((Znth j cur_states 0) <> 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH5 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH6 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH7 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH8 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH9 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH11 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH12 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH13 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH14 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH15 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH16 : (snapshot_cells_wf n live after_snap )) (PreH17 : (snapshot_lengths n live after_snap )) (PreH18 : (snapshot_cells_wf n live current_snap )) (PreH19 : (snapshot_lengths n live current_snap )) (PreH20 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH21 : (coherent_snapshot F n live original_count snap )) (PreH22 : (live <= cap)) (PreH23 : (0 <= live)) (PreH24 : (original_count <= live)) (PreH25 : (0 <= original_count)) (PreH26 : (n < INT_MAX)) (PreH27 : (0 <= n)) (PreH28 : (back_dl < conflict_dl)) (PreH29 : (0 <= back_dl)) (PreH30 : (i < n)) (PreH31 : (0 <= i)) (PreH32 : (0 <= j)) (PreH33 : (j < live)) (PreH34 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH35 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH36 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH37 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full states live cur_states )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -2047,7 +2572,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition backtrack_safety_wit_56 :=
+Definition backtrack_safety_wit_60 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) < 0)) (PreH2 : ((Znth j cur_states 0) <> 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full states live cur_states )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -2085,7 +2610,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= ((Znth j cur_states 0) - 1 )) ”
 .
 
-Definition backtrack_safety_wit_57 :=
+Definition backtrack_safety_wit_61 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) < 0)) (PreH2 : ((Znth j cur_states 0) <> 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full states live cur_states )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_62 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) > 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
@@ -2123,7 +2686,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
 .
 
-Definition backtrack_safety_wit_58 :=
+Definition backtrack_safety_wit_63 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) > 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_64 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) > 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
@@ -2161,7 +2762,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
 .
 
-Definition backtrack_safety_wit_59 :=
+Definition backtrack_safety_wit_65 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) > 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_66 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full states live ((@replace_Znth Z) (j) (((-(Znth j cur_unassigned 0)) - 1 )) (cur_states)) )
@@ -2199,7 +2838,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
 .
 
-Definition backtrack_safety_wit_60 :=
+Definition backtrack_safety_wit_67 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (((-(Znth j cur_unassigned 0)) - 1 )) (cur_states)) )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_68 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH6 : ((Znth j cur_states 0) = 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full states live ((@replace_Znth Z) (j) (((-(Znth j cur_unassigned 0)) - 1 )) (cur_states)) )
@@ -2237,7 +2914,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
 .
 
-Definition backtrack_safety_wit_61 :=
+Definition backtrack_safety_wit_69 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH6 : ((Znth j cur_states 0) = 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (((-(Znth j cur_unassigned 0)) - 1 )) (cur_states)) )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_70 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) <= 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
@@ -2275,7 +2990,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
 .
 
-Definition backtrack_safety_wit_62 :=
+Definition backtrack_safety_wit_71 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) <= 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_72 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) <= 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH6 : ((Znth j cur_states 0) = 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
@@ -2313,7 +3066,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
 .
 
-Definition backtrack_safety_wit_63 :=
+Definition backtrack_safety_wit_73 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) <= 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH6 : ((Znth j cur_states 0) = 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_74 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full values n (snap_values (current_snap)) )
@@ -2351,467 +3142,49 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
 .
 
-Definition backtrack_safety_wit_64 :=
+Definition backtrack_safety_wit_75 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_76 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH5 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH6 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH7 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH8 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH9 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH11 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH12 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH13 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH14 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH15 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH16 : (snapshot_cells_wf n live after_snap )) (PreH17 : (snapshot_lengths n live after_snap )) (PreH18 : (snapshot_cells_wf n live current_snap )) (PreH19 : (snapshot_lengths n live current_snap )) (PreH20 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH21 : (coherent_snapshot F n live original_count snap )) (PreH22 : (live <= cap)) (PreH23 : (0 <= live)) (PreH24 : (original_count <= live)) (PreH25 : (0 <= original_count)) (PreH26 : (n < INT_MAX)) (PreH27 : (0 <= n)) (PreH28 : (back_dl < conflict_dl)) (PreH29 : (0 <= back_dl)) (PreH30 : (i < n)) (PreH31 : (0 <= i)) (PreH32 : (0 <= j)) (PreH33 : (j < live)) (PreH34 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH35 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH36 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH37 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
   **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
-.
-
-Definition backtrack_safety_wit_65 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
-.
-
-Definition backtrack_safety_wit_66 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
-.
-
-Definition backtrack_safety_wit_67 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
-.
-
-Definition backtrack_safety_wit_68 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
-.
-
-Definition backtrack_safety_wit_69 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
-.
-
-Definition backtrack_safety_wit_70 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
-.
-
-Definition backtrack_safety_wit_71 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full states live ((@replace_Znth Z) (j) ((-2)) (cur_states)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
-.
-
-Definition backtrack_safety_wit_72 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full states live ((@replace_Znth Z) (j) ((-2)) (cur_states)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
-.
-
-Definition backtrack_safety_wit_73 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
-.
-
-Definition backtrack_safety_wit_74 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
-.
-
-Definition backtrack_safety_wit_75 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
-  **  (IntArray.full values n (snap_values (current_snap)) )
-  **  (IntArray.full states live cur_states )
-  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
-  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
-  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
-  **  (IntArray.seg_shape unassigned live cap )
-  **  (IntArray.seg_shape true_counts live cap )
-  **  (IntArray.full true_counts live cur_true )
-  **  (IntArray.seg_shape states live cap )
-  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
-  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
-  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
-  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
-  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
-  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
-  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
-  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
-  **  (PtrArray.undef_seg row_table live cap )
-  **  (IntArray.full levels n (snap_levels (current_snap)) )
-  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
-  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
-|--
-  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
-.
-
-Definition backtrack_safety_wit_76 :=
-forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) < 0)) (PreH2 : ((Znth j cur_states 0) <> 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
-  (IntArray.full unassigned live cur_unassigned )
-  **  (IntArray.full states live ((@replace_Znth Z) (j) (((Znth j cur_states 0) - 1 )) (cur_states)) )
-  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
   **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
   **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
   **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
@@ -2846,6 +3219,956 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
 .
 
 Definition backtrack_safety_wit_77 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH5 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH6 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH7 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH8 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH9 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH11 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH12 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH13 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH14 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH15 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH16 : (snapshot_cells_wf n live after_snap )) (PreH17 : (snapshot_lengths n live after_snap )) (PreH18 : (snapshot_cells_wf n live current_snap )) (PreH19 : (snapshot_lengths n live current_snap )) (PreH20 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH21 : (coherent_snapshot F n live original_count snap )) (PreH22 : (live <= cap)) (PreH23 : (0 <= live)) (PreH24 : (original_count <= live)) (PreH25 : (0 <= original_count)) (PreH26 : (n < INT_MAX)) (PreH27 : (0 <= n)) (PreH28 : (back_dl < conflict_dl)) (PreH29 : (0 <= back_dl)) (PreH30 : (i < n)) (PreH31 : (0 <= i)) (PreH32 : (0 <= j)) (PreH33 : (j < live)) (PreH34 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH35 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH36 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH37 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_78 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
+.
+
+Definition backtrack_safety_wit_79 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_80 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
+.
+
+Definition backtrack_safety_wit_81 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_82 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
+.
+
+Definition backtrack_safety_wit_83 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_84 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
+.
+
+Definition backtrack_safety_wit_85 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_86 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
+.
+
+Definition backtrack_safety_wit_87 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_88 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
+.
+
+Definition backtrack_safety_wit_89 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_90 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) ((-2)) (cur_states)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
+.
+
+Definition backtrack_safety_wit_91 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) ((-2)) (cur_states)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_92 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) ((-2)) (cur_states)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
+.
+
+Definition backtrack_safety_wit_93 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) ((-2)) (cur_states)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_94 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
+.
+
+Definition backtrack_safety_wit_95 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_96 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
+.
+
+Definition backtrack_safety_wit_97 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_98 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
+.
+
+Definition backtrack_safety_wit_99 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_100 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) < 0)) (PreH2 : ((Znth j cur_states 0) <> 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (((Znth j cur_states 0) - 1 )) (cur_states)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (((Znth j cur_unassigned 0) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
+.
+
+Definition backtrack_safety_wit_101 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) < 0)) (PreH2 : ((Znth j cur_states 0) <> 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (((Znth j cur_states 0) - 1 )) (cur_states)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_102 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) >= 0)) (PreH2 : ((Znth j cur_states 0) <> 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live cur_unassigned )
   **  (IntArray.full states live cur_states )
@@ -2883,7 +4206,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= ((Znth j cur_unassigned 0) + 1 )) ”
 .
 
-Definition backtrack_safety_wit_78 :=
+Definition backtrack_safety_wit_103 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) >= 0)) (PreH2 : ((Znth j cur_states 0) <> 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.full states live cur_states )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_104 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) > 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
@@ -2921,7 +4282,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_79 :=
+Definition backtrack_safety_wit_105 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) > 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_106 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) > 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
@@ -2959,7 +4358,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_80 :=
+Definition backtrack_safety_wit_107 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_true 0) > 1)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_108 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full states live ((@replace_Znth Z) (j) (((-(Znth j cur_unassigned 0)) - 1 )) (cur_states)) )
@@ -2997,7 +4434,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_81 :=
+Definition backtrack_safety_wit_109 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (((-(Znth j cur_unassigned 0)) - 1 )) (cur_states)) )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_110 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH6 : ((Znth j cur_states 0) = 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full states live ((@replace_Znth Z) (j) (((-(Znth j cur_unassigned 0)) - 1 )) (cur_states)) )
@@ -3035,7 +4510,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_82 :=
+Definition backtrack_safety_wit_111 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) > 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH6 : ((Znth j cur_states 0) = 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (((-(Znth j cur_unassigned 0)) - 1 )) (cur_states)) )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_112 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) <= 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
@@ -3073,7 +4586,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_83 :=
+Definition backtrack_safety_wit_113 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) <= 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH5 : ((Znth j cur_states 0) = 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_114 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) <= 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH6 : ((Znth j cur_states 0) = 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
@@ -3111,7 +4662,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_84 :=
+Definition backtrack_safety_wit_115 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_unassigned 0) <= 0)) (PreH2 : ((Znth j cur_true 0) <= 1)) (PreH3 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH6 : ((Znth j cur_states 0) = 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
+  **  (IntArray.full true_counts live ((@replace_Znth Z) (j) (((Znth j cur_true 0) - 1 )) (cur_true)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_116 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full values n (snap_values (current_snap)) )
@@ -3149,7 +4738,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_85 :=
+Definition backtrack_safety_wit_117 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_118 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH5 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH6 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH7 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH8 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH9 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH11 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH12 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH13 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH14 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH15 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH16 : (snapshot_cells_wf n live after_snap )) (PreH17 : (snapshot_lengths n live after_snap )) (PreH18 : (snapshot_cells_wf n live current_snap )) (PreH19 : (snapshot_lengths n live current_snap )) (PreH20 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH21 : (coherent_snapshot F n live original_count snap )) (PreH22 : (live <= cap)) (PreH23 : (0 <= live)) (PreH24 : (original_count <= live)) (PreH25 : (0 <= original_count)) (PreH26 : (n < INT_MAX)) (PreH27 : (0 <= n)) (PreH28 : (back_dl < conflict_dl)) (PreH29 : (0 <= back_dl)) (PreH30 : (i < n)) (PreH31 : (0 <= i)) (PreH32 : (0 <= j)) (PreH33 : (j < live)) (PreH34 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH35 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH36 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH37 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -3187,7 +4814,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_86 :=
+Definition backtrack_safety_wit_119 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 0)) (PreH4 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH5 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH6 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH7 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH8 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH9 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH11 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH12 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH13 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH14 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH15 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH16 : (snapshot_cells_wf n live after_snap )) (PreH17 : (snapshot_lengths n live after_snap )) (PreH18 : (snapshot_cells_wf n live current_snap )) (PreH19 : (snapshot_lengths n live current_snap )) (PreH20 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH21 : (coherent_snapshot F n live original_count snap )) (PreH22 : (live <= cap)) (PreH23 : (0 <= live)) (PreH24 : (original_count <= live)) (PreH25 : (0 <= original_count)) (PreH26 : (n < INT_MAX)) (PreH27 : (0 <= n)) (PreH28 : (back_dl < conflict_dl)) (PreH29 : (0 <= back_dl)) (PreH30 : (i < n)) (PreH31 : (0 <= i)) (PreH32 : (0 <= j)) (PreH33 : (j < live)) (PreH34 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH35 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH36 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH37 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_120 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -3225,7 +4890,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_87 :=
+Definition backtrack_safety_wit_121 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_122 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
@@ -3263,7 +4966,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_88 :=
+Definition backtrack_safety_wit_123 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_124 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
@@ -3301,7 +5042,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_89 :=
+Definition backtrack_safety_wit_125 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (2) (cur_states)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_126 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full values n (snap_values (current_snap)) )
@@ -3339,7 +5118,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_90 :=
+Definition backtrack_safety_wit_127 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_128 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -3377,7 +5194,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_91 :=
+Definition backtrack_safety_wit_129 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_130 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -3415,7 +5270,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_92 :=
+Definition backtrack_safety_wit_131 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_132 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full states live ((@replace_Znth Z) (j) ((-2)) (cur_states)) )
@@ -3453,7 +5346,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_93 :=
+Definition backtrack_safety_wit_133 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 0)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) ((-2)) (cur_states)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_134 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full states live ((@replace_Znth Z) (j) ((-2)) (cur_states)) )
@@ -3491,7 +5422,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_94 :=
+Definition backtrack_safety_wit_135 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) ((-2)) (cur_states)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_136 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full values n (snap_values (current_snap)) )
@@ -3529,7 +5498,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_95 :=
+Definition backtrack_safety_wit_137 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) <> 1)) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = (-1))) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_138 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -3567,7 +5574,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_96 :=
+Definition backtrack_safety_wit_139 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 1)) (PreH3 : ((Znth j cur_states 0) = 2)) (PreH4 : ((Znth j cur_states 0) <> 1)) (PreH5 : ((Znth j cur_states 0) <> 0)) (PreH6 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH7 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH8 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH9 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH10 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH11 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH12 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH13 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH14 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH15 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH16 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH17 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH18 : (snapshot_cells_wf n live after_snap )) (PreH19 : (snapshot_lengths n live after_snap )) (PreH20 : (snapshot_cells_wf n live current_snap )) (PreH21 : (snapshot_lengths n live current_snap )) (PreH22 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH23 : (coherent_snapshot F n live original_count snap )) (PreH24 : (live <= cap)) (PreH25 : (0 <= live)) (PreH26 : (original_count <= live)) (PreH27 : (0 <= original_count)) (PreH28 : (n < INT_MAX)) (PreH29 : (0 <= n)) (PreH30 : (back_dl < conflict_dl)) (PreH31 : (0 <= back_dl)) (PreH32 : (i < n)) (PreH33 : (0 <= i)) (PreH34 : (0 <= j)) (PreH35 : (j < live)) (PreH36 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH37 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH38 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH39 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_140 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
@@ -3605,7 +5650,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_97 :=
+Definition backtrack_safety_wit_141 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> (-1))) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> 0)) (PreH3 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 1)) (PreH4 : ((Znth j cur_states 0) = 2)) (PreH5 : ((Znth j cur_states 0) <> 1)) (PreH6 : ((Znth j cur_states 0) <> 0)) (PreH7 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH8 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH9 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH10 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH12 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH13 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH14 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH15 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH16 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH17 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH18 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH19 : (snapshot_cells_wf n live after_snap )) (PreH20 : (snapshot_lengths n live after_snap )) (PreH21 : (snapshot_cells_wf n live current_snap )) (PreH22 : (snapshot_lengths n live current_snap )) (PreH23 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH24 : (coherent_snapshot F n live original_count snap )) (PreH25 : (live <= cap)) (PreH26 : (0 <= live)) (PreH27 : (original_count <= live)) (PreH28 : (0 <= original_count)) (PreH29 : (n < INT_MAX)) (PreH30 : (0 <= n)) (PreH31 : (back_dl < conflict_dl)) (PreH32 : (0 <= back_dl)) (PreH33 : (i < n)) (PreH34 : (0 <= i)) (PreH35 : (0 <= j)) (PreH36 : (j < live)) (PreH37 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH38 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH39 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH40 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_142 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) < 0)) (PreH2 : ((Znth j cur_states 0) <> 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full states live ((@replace_Znth Z) (j) (((Znth j cur_states 0) - 1 )) (cur_states)) )
@@ -3643,7 +5726,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_98 :=
+Definition backtrack_safety_wit_143 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) < 0)) (PreH2 : ((Znth j cur_states 0) <> 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full states live ((@replace_Znth Z) (j) (((Znth j cur_states 0) - 1 )) (cur_states)) )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_144 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) >= 0)) (PreH2 : ((Znth j cur_states 0) <> 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
   **  (IntArray.full states live cur_states )
@@ -3681,7 +5802,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_99 :=
+Definition backtrack_safety_wit_145 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth j cur_states 0) >= 0)) (PreH2 : ((Znth j cur_states 0) <> 2)) (PreH3 : ((Znth j cur_states 0) <> 1)) (PreH4 : ((Znth j cur_states 0) <> 0)) (PreH5 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) <> 0)) (PreH6 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH7 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH8 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH9 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH10 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH11 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH12 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH13 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH14 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH15 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH16 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH17 : (snapshot_cells_wf n live after_snap )) (PreH18 : (snapshot_lengths n live after_snap )) (PreH19 : (snapshot_cells_wf n live current_snap )) (PreH20 : (snapshot_lengths n live current_snap )) (PreH21 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH22 : (coherent_snapshot F n live original_count snap )) (PreH23 : (live <= cap)) (PreH24 : (0 <= live)) (PreH25 : (original_count <= live)) (PreH26 : (0 <= original_count)) (PreH27 : (n < INT_MAX)) (PreH28 : (0 <= n)) (PreH29 : (back_dl < conflict_dl)) (PreH30 : (0 <= back_dl)) (PreH31 : (i < n)) (PreH32 : (0 <= i)) (PreH33 : (0 <= j)) (PreH34 : (j < live)) (PreH35 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH36 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH37 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH38 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full unassigned live ((@replace_Znth Z) (j) (((Znth j cur_unassigned 0) + 1 )) (cur_unassigned)) )
+  **  (IntArray.full states live cur_states )
+  **  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_146 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 0)) (PreH2 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH3 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH4 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH5 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH6 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH7 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH8 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH9 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH10 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH11 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH12 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH13 : (snapshot_cells_wf n live after_snap )) (PreH14 : (snapshot_lengths n live after_snap )) (PreH15 : (snapshot_cells_wf n live current_snap )) (PreH16 : (snapshot_lengths n live current_snap )) (PreH17 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH18 : (coherent_snapshot F n live original_count snap )) (PreH19 : (live <= cap)) (PreH20 : (0 <= live)) (PreH21 : (original_count <= live)) (PreH22 : (0 <= original_count)) (PreH23 : (n < INT_MAX)) (PreH24 : (0 <= n)) (PreH25 : (back_dl < conflict_dl)) (PreH26 : (0 <= back_dl)) (PreH27 : (i < n)) (PreH28 : (0 <= i)) (PreH29 : (0 <= j)) (PreH30 : (j < live)) (PreH31 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH32 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH33 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH34 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
   **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
@@ -3719,7 +5878,45 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition backtrack_safety_wit_100 :=
+Definition backtrack_safety_wit_147 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (row_ptr: Z) (j: Z) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) 0) = 0)) (PreH2 : (((@Znth Z) (j) (cur_states) (0)) <= 2)) (PreH3 : ((0 - n ) <= ((@Znth Z) (j) (cur_states) (0)))) (PreH4 : (((@Znth Z) (j) (cur_true) (0)) <= n)) (PreH5 : (0 <= ((@Znth Z) (j) (cur_true) (0)))) (PreH6 : (((@Znth Z) (j) (cur_unassigned) (0)) <= n)) (PreH7 : (0 <= ((@Znth Z) (j) (cur_unassigned) (0)))) (PreH8 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH9 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH10 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))))) (PreH11 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))))) (PreH12 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))))) (PreH13 : (snapshot_cells_wf n live after_snap )) (PreH14 : (snapshot_lengths n live after_snap )) (PreH15 : (snapshot_cells_wf n live current_snap )) (PreH16 : (snapshot_lengths n live current_snap )) (PreH17 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH18 : (coherent_snapshot F n live original_count snap )) (PreH19 : (live <= cap)) (PreH20 : (0 <= live)) (PreH21 : (original_count <= live)) (PreH22 : (0 <= original_count)) (PreH23 : (n < INT_MAX)) (PreH24 : (0 <= n)) (PreH25 : (back_dl < conflict_dl)) (PreH26 : (0 <= back_dl)) (PreH27 : (i < n)) (PreH28 : (0 <= i)) (PreH29 : (0 <= j)) (PreH30 : (j < live)) (PreH31 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH32 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH33 : (((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) = n)) (PreH34 : (backtrack_inner (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i j live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))))) ((@Znth (@list Z)) (j) ((snap_rows (current_snap))) ((@nil Z))) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  (IntPtrArray2.missing_i row_table live j row_ptr (snap_rows (current_snap)) )
+  **  (((row_table + (j * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  (IntArray.full states live cur_states )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (PtrArray.undef_seg row_table live cap )
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_148 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH2 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH3 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_levels (current_snap)))))) (PreH4 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_reasons (current_snap)))))) (PreH5 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_values (current_snap)))))) (PreH6 : (snapshot_cells_wf n live after_snap )) (PreH7 : (snapshot_lengths n live after_snap )) (PreH8 : (snapshot_cells_wf n live current_snap )) (PreH9 : (snapshot_lengths n live current_snap )) (PreH10 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH11 : (coherent_snapshot F n live original_count snap )) (PreH12 : (live <= cap)) (PreH13 : (0 <= live)) (PreH14 : (original_count <= live)) (PreH15 : (0 <= original_count)) (PreH16 : (n < INT_MAX)) (PreH17 : (0 <= n)) (PreH18 : (back_dl < conflict_dl)) (PreH19 : (0 <= back_dl)) (PreH20 : (i < n)) (PreH21 : (0 <= i)) (PreH22 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH23 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH24 : (clearing_variable (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
   **  (IntArray.seg_shape unassigned live cap )
@@ -3752,7 +5949,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition backtrack_safety_wit_101 :=
+Definition backtrack_safety_wit_149 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH2 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH3 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_levels (current_snap)))))) (PreH4 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_reasons (current_snap)))))) (PreH5 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_values (current_snap)))))) (PreH6 : (snapshot_cells_wf n live after_snap )) (PreH7 : (snapshot_lengths n live after_snap )) (PreH8 : (snapshot_cells_wf n live current_snap )) (PreH9 : (snapshot_lengths n live current_snap )) (PreH10 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH11 : (coherent_snapshot F n live original_count snap )) (PreH12 : (live <= cap)) (PreH13 : (0 <= live)) (PreH14 : (original_count <= live)) (PreH15 : (0 <= original_count)) (PreH16 : (n < INT_MAX)) (PreH17 : (0 <= n)) (PreH18 : (back_dl < conflict_dl)) (PreH19 : (0 <= back_dl)) (PreH20 : (i < n)) (PreH21 : (0 <= i)) (PreH22 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH23 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH24 : (clearing_variable (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
   **  (IntArray.seg_shape unassigned live cap )
@@ -3786,7 +5983,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition backtrack_safety_wit_102 :=
+Definition backtrack_safety_wit_150 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH2 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH3 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_levels (current_snap)))))) (PreH4 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_reasons (current_snap)))))) (PreH5 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_values (current_snap)))))) (PreH6 : (snapshot_cells_wf n live after_snap )) (PreH7 : (snapshot_lengths n live after_snap )) (PreH8 : (snapshot_cells_wf n live current_snap )) (PreH9 : (snapshot_lengths n live current_snap )) (PreH10 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH11 : (coherent_snapshot F n live original_count snap )) (PreH12 : (live <= cap)) (PreH13 : (0 <= live)) (PreH14 : (original_count <= live)) (PreH15 : (0 <= original_count)) (PreH16 : (n < INT_MAX)) (PreH17 : (0 <= n)) (PreH18 : (back_dl < conflict_dl)) (PreH19 : (0 <= back_dl)) (PreH20 : (i < n)) (PreH21 : (0 <= i)) (PreH22 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH23 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH24 : (clearing_variable (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full levels n ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))) )
   **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
@@ -3819,7 +6016,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition backtrack_safety_wit_103 :=
+Definition backtrack_safety_wit_151 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH2 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH3 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_levels (current_snap)))))) (PreH4 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_reasons (current_snap)))))) (PreH5 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_values (current_snap)))))) (PreH6 : (snapshot_cells_wf n live after_snap )) (PreH7 : (snapshot_lengths n live after_snap )) (PreH8 : (snapshot_cells_wf n live current_snap )) (PreH9 : (snapshot_lengths n live current_snap )) (PreH10 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH11 : (coherent_snapshot F n live original_count snap )) (PreH12 : (live <= cap)) (PreH13 : (0 <= live)) (PreH14 : (original_count <= live)) (PreH15 : (0 <= original_count)) (PreH16 : (n < INT_MAX)) (PreH17 : (0 <= n)) (PreH18 : (back_dl < conflict_dl)) (PreH19 : (0 <= back_dl)) (PreH20 : (i < n)) (PreH21 : (0 <= i)) (PreH22 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH23 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH24 : (clearing_variable (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full levels n ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))) )
   **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
@@ -3853,7 +6050,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition backtrack_safety_wit_104 :=
+Definition backtrack_safety_wit_152 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH2 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH3 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_levels (current_snap)))))) (PreH4 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_reasons (current_snap)))))) (PreH5 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_values (current_snap)))))) (PreH6 : (snapshot_cells_wf n live after_snap )) (PreH7 : (snapshot_lengths n live after_snap )) (PreH8 : (snapshot_cells_wf n live current_snap )) (PreH9 : (snapshot_lengths n live current_snap )) (PreH10 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH11 : (coherent_snapshot F n live original_count snap )) (PreH12 : (live <= cap)) (PreH13 : (0 <= live)) (PreH14 : (original_count <= live)) (PreH15 : (0 <= original_count)) (PreH16 : (n < INT_MAX)) (PreH17 : (0 <= n)) (PreH18 : (back_dl < conflict_dl)) (PreH19 : (0 <= back_dl)) (PreH20 : (i < n)) (PreH21 : (0 <= i)) (PreH22 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH23 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH24 : (clearing_variable (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full values n ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))) )
   **  (IntArray.full levels n ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))) )
@@ -3886,7 +6083,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition backtrack_safety_wit_105 :=
+Definition backtrack_safety_wit_153 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH2 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH3 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_levels (current_snap)))))) (PreH4 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_reasons (current_snap)))))) (PreH5 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_values (current_snap)))))) (PreH6 : (snapshot_cells_wf n live after_snap )) (PreH7 : (snapshot_lengths n live after_snap )) (PreH8 : (snapshot_cells_wf n live current_snap )) (PreH9 : (snapshot_lengths n live current_snap )) (PreH10 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH11 : (coherent_snapshot F n live original_count snap )) (PreH12 : (live <= cap)) (PreH13 : (0 <= live)) (PreH14 : (original_count <= live)) (PreH15 : (0 <= original_count)) (PreH16 : (n < INT_MAX)) (PreH17 : (0 <= n)) (PreH18 : (back_dl < conflict_dl)) (PreH19 : (0 <= back_dl)) (PreH20 : (i < n)) (PreH21 : (0 <= i)) (PreH22 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH23 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH24 : (clearing_variable (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full values n ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))) )
   **  (IntArray.full levels n ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))) )
@@ -3920,7 +6117,7 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition backtrack_safety_wit_106 :=
+Definition backtrack_safety_wit_154 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH2 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH3 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_levels (current_snap)))))) (PreH4 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_reasons (current_snap)))))) (PreH5 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_values (current_snap)))))) (PreH6 : (snapshot_cells_wf n live after_snap )) (PreH7 : (snapshot_lengths n live after_snap )) (PreH8 : (snapshot_cells_wf n live current_snap )) (PreH9 : (snapshot_lengths n live current_snap )) (PreH10 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH11 : (coherent_snapshot F n live original_count snap )) (PreH12 : (live <= cap)) (PreH13 : (0 <= live)) (PreH14 : (original_count <= live)) (PreH15 : (0 <= original_count)) (PreH16 : (n < INT_MAX)) (PreH17 : (0 <= n)) (PreH18 : (back_dl < conflict_dl)) (PreH19 : (0 <= back_dl)) (PreH20 : (i < n)) (PreH21 : (0 <= i)) (PreH22 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH23 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH24 : (clearing_variable (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
   (IntArray.full reasons n ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))) )
   **  (IntArray.full values n ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))) )
@@ -3954,7 +6151,41 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition backtrack_safety_wit_107 :=
+Definition backtrack_safety_wit_155 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (after_snap: dense_snapshot) (after_ranks: (Z -> (@option nat))) (cur_states: (@list Z)) (cur_true: (@list Z)) (cur_unassigned: (@list Z)) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH2 : ((snap_rows (after_snap)) = (snap_rows (current_snap)))) (PreH3 : ((snap_levels (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_levels (current_snap)))))) (PreH4 : ((snap_reasons (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_reasons (current_snap)))))) (PreH5 : ((snap_values (after_snap)) = ((@replace_Znth Z) (i) ((0 - 1 )) ((snap_values (current_snap)))))) (PreH6 : (snapshot_cells_wf n live after_snap )) (PreH7 : (snapshot_lengths n live after_snap )) (PreH8 : (snapshot_cells_wf n live current_snap )) (PreH9 : (snapshot_lengths n live current_snap )) (PreH10 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH11 : (coherent_snapshot F n live original_count snap )) (PreH12 : (live <= cap)) (PreH13 : (0 <= live)) (PreH14 : (original_count <= live)) (PreH15 : (0 <= original_count)) (PreH16 : (n < INT_MAX)) (PreH17 : (0 <= n)) (PreH18 : (back_dl < conflict_dl)) (PreH19 : (0 <= back_dl)) (PreH20 : (i < n)) (PreH21 : (0 <= i)) (PreH22 : (((@Znth Z) (i) ((snap_values (current_snap))) ((-1))) <> (-1))) (PreH23 : (((@Znth Z) (i) ((snap_levels (current_snap))) ((-1))) > back_dl)) (PreH24 : (clearing_variable (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) (cdcl_view_of_snapshot (n) (after_snap) (after_ranks) (back_dl)) n back_dl i live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) cur_states cur_true cur_unassigned )),
+  (IntArray.full reasons n ((@replace_Znth Z) (i) ((-1)) ((snap_reasons (current_snap)))) )
+  **  (IntArray.full values n ((@replace_Znth Z) (i) ((-1)) ((snap_values (current_snap)))) )
+  **  (IntArray.full levels n ((@replace_Znth Z) (i) ((-1)) ((snap_levels (current_snap)))) )
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.full unassigned live cur_unassigned )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.full true_counts live cur_true )
+  **  (IntArray.seg_shape states live cap )
+  **  (IntArray.full states live cur_states )
+  **  (installed_rows_capacity_rep row_table live cap (snap_rows (current_snap)) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_156 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = (-1))) (PreH2 : (i < n)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= back_dl)) (PreH6 : (back_dl < conflict_dl)) (PreH7 : (0 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (0 <= original_count)) (PreH10 : (original_count <= live)) (PreH11 : (0 <= live)) (PreH12 : (live <= cap)) (PreH13 : (coherent_snapshot F n live original_count snap )) (PreH14 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH15 : (snapshot_lengths n live current_snap )) (PreH16 : (snapshot_cells_wf n live current_snap )) (PreH17 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH18 : (backtrack_outer (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) n back_dl i live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) (snap_states (current_snap)) (snap_true_counts (current_snap)) (snap_unassigned (current_snap)) )),
   (IntArray.full values n (snap_values (current_snap)) )
   **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
@@ -3988,7 +6219,41 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition backtrack_safety_wit_108 :=
+Definition backtrack_safety_wit_157 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_values (current_snap)) 0) = (-1))) (PreH2 : (i < n)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= back_dl)) (PreH6 : (back_dl < conflict_dl)) (PreH7 : (0 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (0 <= original_count)) (PreH10 : (original_count <= live)) (PreH11 : (0 <= live)) (PreH12 : (live <= cap)) (PreH13 : (coherent_snapshot F n live original_count snap )) (PreH14 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH15 : (snapshot_lengths n live current_snap )) (PreH16 : (snapshot_cells_wf n live current_snap )) (PreH17 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH18 : (backtrack_outer (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) n back_dl i live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) (snap_states (current_snap)) (snap_true_counts (current_snap)) (snap_unassigned (current_snap)) )),
+  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (installed_rows_capacity_rep row_table live cap (snap_rows (current_snap)) )
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg unassigned 0 live (snap_unassigned (current_snap)) )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg true_counts 0 live (snap_true_counts (current_snap)) )
+  **  (IntArray.seg_shape states live cap )
+  **  (IntArray.seg states 0 live (snap_states (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition backtrack_safety_wit_158 :=
 forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_levels (current_snap)) 0) <= back_dl)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> (-1))) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= back_dl)) (PreH7 : (back_dl < conflict_dl)) (PreH8 : (0 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : (0 <= original_count)) (PreH11 : (original_count <= live)) (PreH12 : (0 <= live)) (PreH13 : (live <= cap)) (PreH14 : (coherent_snapshot F n live original_count snap )) (PreH15 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH16 : (snapshot_lengths n live current_snap )) (PreH17 : (snapshot_cells_wf n live current_snap )) (PreH18 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH19 : (backtrack_outer (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) n back_dl i live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) (snap_states (current_snap)) (snap_true_counts (current_snap)) (snap_unassigned (current_snap)) )),
   (IntArray.full levels n (snap_levels (current_snap)) )
   **  (IntArray.full values n (snap_values (current_snap)) )
@@ -4020,6 +6285,40 @@ forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap:
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition backtrack_safety_wit_159 :=
+forall (F: cnf) (original_count: Z) (start_snap: dense_snapshot) (conflict_snap: dense_snapshot) (snap: dense_snapshot) (start_ranks: (Z -> (@option nat))) (conflict_ranks: (Z -> (@option nat))) (ranks: (Z -> (@option nat))) (conflict_dl: Z) (last: Z) (learned: (@list literal)) (values: Z) (reasons: Z) (levels: Z) (states: Z) (true_counts: Z) (unassigned: Z) (row_table: Z) (n: Z) (live: Z) (cap: Z) (back_dl: Z) (s: Z) (current_snap: dense_snapshot) (current_ranks: (Z -> (@option nat))) (i: Z) (v_data: Z) (cl_data: Z)  (PreH1 : ((Znth i (snap_levels (current_snap)) 0) <= back_dl)) (PreH2 : ((Znth i (snap_values (current_snap)) 0) <> (-1))) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= back_dl)) (PreH7 : (back_dl < conflict_dl)) (PreH8 : (0 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : (0 <= original_count)) (PreH11 : (original_count <= live)) (PreH12 : (0 <= live)) (PreH13 : (live <= cap)) (PreH14 : (coherent_snapshot F n live original_count snap )) (PreH15 : (stable_search_facts n conflict_snap conflict_ranks conflict_dl )) (PreH16 : (snapshot_lengths n live current_snap )) (PreH17 : (snapshot_cells_wf n live current_snap )) (PreH18 : ((snap_rows (current_snap)) = (snap_rows (snap)))) (PreH19 : (backtrack_outer (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (current_snap) (current_ranks) (back_dl)) n back_dl i live cap (installed_clauses ((cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)))) (snap_states (current_snap)) (snap_true_counts (current_snap)) (snap_unassigned (current_snap)) )),
+  (IntArray.full levels n (snap_levels (current_snap)) )
+  **  (IntArray.full values n (snap_values (current_snap)) )
+  **  ((&((s)  # "sat_data" ->ₛ "v_size")) # Int  |-> n)
+  **  (IntArray.full reasons n (snap_reasons (current_snap)) )
+  **  ((&((s)  # "sat_data" ->ₛ "cl_data")) # Ptr  |-> cl_data)
+  **  ((&((s)  # "sat_data" ->ₛ "v_data")) # Ptr  |-> v_data)
+  **  ((&((s)  # "sat_data" ->ₛ "cur_dl")) # Int  |-> back_dl)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_maxsize")) # Int  |-> cap)
+  **  ((&((s)  # "sat_data" ->ₛ "cl_size")) # Int  |-> live)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "value")) # Ptr  |-> row_table)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "unassign_num")) # Ptr  |-> unassigned)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "lit_state")) # Ptr  |-> true_counts)
+  **  ((&((cl_data)  # "clause_data" ->ₛ "state")) # Ptr  |-> states)
+  **  ((&((v_data)  # "var_data" ->ₛ "dl")) # Ptr  |-> levels)
+  **  ((&((v_data)  # "var_data" ->ₛ "ancient")) # Ptr  |-> reasons)
+  **  ((&((v_data)  # "var_data" ->ₛ "value")) # Ptr  |-> values)
+  **  (installed_rows_capacity_rep row_table live cap (snap_rows (current_snap)) )
+  **  (IntArray.seg_shape unassigned live cap )
+  **  (IntArray.seg unassigned 0 live (snap_unassigned (current_snap)) )
+  **  (IntArray.seg_shape true_counts live cap )
+  **  (IntArray.seg true_counts 0 live (snap_true_counts (current_snap)) )
+  **  (IntArray.seg_shape states live cap )
+  **  (IntArray.seg states 0 live (snap_states (current_snap)) )
+  **  ((( &( "back_dl" ) )) # Int  |-> back_dl)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (pending_backjump_rep F (cdcl_view_of_snapshot (n) (start_snap) (start_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (conflict_snap) (conflict_ranks) (conflict_dl)) (cdcl_view_of_snapshot (n) (snap) (ranks) (conflict_dl)) back_dl back_dl last learned )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition backtrack_entail_wit_1 :=
@@ -15491,6 +17790,57 @@ Axiom proof_of_backtrack_safety_wit_105 : backtrack_safety_wit_105.
 Axiom proof_of_backtrack_safety_wit_106 : backtrack_safety_wit_106.
 Axiom proof_of_backtrack_safety_wit_107 : backtrack_safety_wit_107.
 Axiom proof_of_backtrack_safety_wit_108 : backtrack_safety_wit_108.
+Axiom proof_of_backtrack_safety_wit_109 : backtrack_safety_wit_109.
+Axiom proof_of_backtrack_safety_wit_110 : backtrack_safety_wit_110.
+Axiom proof_of_backtrack_safety_wit_111 : backtrack_safety_wit_111.
+Axiom proof_of_backtrack_safety_wit_112 : backtrack_safety_wit_112.
+Axiom proof_of_backtrack_safety_wit_113 : backtrack_safety_wit_113.
+Axiom proof_of_backtrack_safety_wit_114 : backtrack_safety_wit_114.
+Axiom proof_of_backtrack_safety_wit_115 : backtrack_safety_wit_115.
+Axiom proof_of_backtrack_safety_wit_116 : backtrack_safety_wit_116.
+Axiom proof_of_backtrack_safety_wit_117 : backtrack_safety_wit_117.
+Axiom proof_of_backtrack_safety_wit_118 : backtrack_safety_wit_118.
+Axiom proof_of_backtrack_safety_wit_119 : backtrack_safety_wit_119.
+Axiom proof_of_backtrack_safety_wit_120 : backtrack_safety_wit_120.
+Axiom proof_of_backtrack_safety_wit_121 : backtrack_safety_wit_121.
+Axiom proof_of_backtrack_safety_wit_122 : backtrack_safety_wit_122.
+Axiom proof_of_backtrack_safety_wit_123 : backtrack_safety_wit_123.
+Axiom proof_of_backtrack_safety_wit_124 : backtrack_safety_wit_124.
+Axiom proof_of_backtrack_safety_wit_125 : backtrack_safety_wit_125.
+Axiom proof_of_backtrack_safety_wit_126 : backtrack_safety_wit_126.
+Axiom proof_of_backtrack_safety_wit_127 : backtrack_safety_wit_127.
+Axiom proof_of_backtrack_safety_wit_128 : backtrack_safety_wit_128.
+Axiom proof_of_backtrack_safety_wit_129 : backtrack_safety_wit_129.
+Axiom proof_of_backtrack_safety_wit_130 : backtrack_safety_wit_130.
+Axiom proof_of_backtrack_safety_wit_131 : backtrack_safety_wit_131.
+Axiom proof_of_backtrack_safety_wit_132 : backtrack_safety_wit_132.
+Axiom proof_of_backtrack_safety_wit_133 : backtrack_safety_wit_133.
+Axiom proof_of_backtrack_safety_wit_134 : backtrack_safety_wit_134.
+Axiom proof_of_backtrack_safety_wit_135 : backtrack_safety_wit_135.
+Axiom proof_of_backtrack_safety_wit_136 : backtrack_safety_wit_136.
+Axiom proof_of_backtrack_safety_wit_137 : backtrack_safety_wit_137.
+Axiom proof_of_backtrack_safety_wit_138 : backtrack_safety_wit_138.
+Axiom proof_of_backtrack_safety_wit_139 : backtrack_safety_wit_139.
+Axiom proof_of_backtrack_safety_wit_140 : backtrack_safety_wit_140.
+Axiom proof_of_backtrack_safety_wit_141 : backtrack_safety_wit_141.
+Axiom proof_of_backtrack_safety_wit_142 : backtrack_safety_wit_142.
+Axiom proof_of_backtrack_safety_wit_143 : backtrack_safety_wit_143.
+Axiom proof_of_backtrack_safety_wit_144 : backtrack_safety_wit_144.
+Axiom proof_of_backtrack_safety_wit_145 : backtrack_safety_wit_145.
+Axiom proof_of_backtrack_safety_wit_146 : backtrack_safety_wit_146.
+Axiom proof_of_backtrack_safety_wit_147 : backtrack_safety_wit_147.
+Axiom proof_of_backtrack_safety_wit_148 : backtrack_safety_wit_148.
+Axiom proof_of_backtrack_safety_wit_149 : backtrack_safety_wit_149.
+Axiom proof_of_backtrack_safety_wit_150 : backtrack_safety_wit_150.
+Axiom proof_of_backtrack_safety_wit_151 : backtrack_safety_wit_151.
+Axiom proof_of_backtrack_safety_wit_152 : backtrack_safety_wit_152.
+Axiom proof_of_backtrack_safety_wit_153 : backtrack_safety_wit_153.
+Axiom proof_of_backtrack_safety_wit_154 : backtrack_safety_wit_154.
+Axiom proof_of_backtrack_safety_wit_155 : backtrack_safety_wit_155.
+Axiom proof_of_backtrack_safety_wit_156 : backtrack_safety_wit_156.
+Axiom proof_of_backtrack_safety_wit_157 : backtrack_safety_wit_157.
+Axiom proof_of_backtrack_safety_wit_158 : backtrack_safety_wit_158.
+Axiom proof_of_backtrack_safety_wit_159 : backtrack_safety_wit_159.
 Axiom proof_of_backtrack_entail_wit_1 : backtrack_entail_wit_1.
 Axiom proof_of_backtrack_entail_wit_2 : backtrack_entail_wit_2.
 Axiom proof_of_backtrack_entail_wit_3 : backtrack_entail_wit_3.

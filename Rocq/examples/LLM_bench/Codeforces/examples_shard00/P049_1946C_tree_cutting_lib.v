@@ -1,7 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Relations.Relation_Operators.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Relation_Operators Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -437,9 +434,7 @@ Definition SearchState
     ((lo <= optimum <= hi) \/
      (best = optimum /\ optimum < lo)).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Relations.Operators_Properties.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Operators_Properties Psatz.
 Lemma size_initialization_complete__feasible_size_init :
   forall n cursor initialized,
     SizeInitializationState n cursor initialized ->

@@ -44,8 +44,7 @@ lean_lib QCPStdlib where
 lean_lib QCPVerification where
   -- Prelude modules belong to separationlogic; this package owns BuiltIn only.
   roots := #[`SimpleC.Verification.BuiltIn]
-  -- BuiltIn has submodules but no BuiltIn.lean umbrella module.
-  globs := #[`SimpleC.Verification.BuiltIn.+]
+  globs := #[`SimpleC.Verification.BuiltIn.*]
 
 lean_lib QCPIntPtrArray2Verification where
   roots := #[

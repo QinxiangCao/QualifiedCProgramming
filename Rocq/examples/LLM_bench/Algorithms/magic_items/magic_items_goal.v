@@ -3,6 +3,38 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module magic_items.
+Definition default : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (al: (@list Z)),
+ALL (bl: (@list Z)),
+HoareFun ([i32; i32;  * i32;  * i32], i32)%ctype
+  (fun '((_ as n), ((_ as c), ((_ as a), (_ as b)))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 1000) ”
+  &&  “ (1 <= c) ”
+  &&  “ (c <= 5000) ”
+  &&  “ ((@Forall Z) (Z.le (1)) al ) ”
+  &&  “ ((@Forall2 Z Z) Z.le al bl ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) bl ) ”
+  &&  (IntArray.full a n al )
+  **  (IntArray.full b n bl )))
+  (fun '((_ as n), ((_ as c), ((_ as a), (_ as b)))) retval =>
+  (“ (MaximumMagicRevenue c al bl retval ) ”
+  &&  (IntArray.full a n al )
+  **  (IntArray.full b n bl )))
+  F.
+End magic_items.
+End Specs.
+
+Module FnPtrSpec.
+Module magic_items.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "magic_items" ) ) Specs.magic_items.default.
+End magic_items.
+End FnPtrSpec.
+
 (*----- Function magic_items -----*)
 
 Definition magic_items_safety_wit_1 :=
@@ -553,6 +585,24 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (i: Z) (t: Z)
 .
 
 Definition magic_items_safety_wit_13 :=
+forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (i: Z) (t: Z) (s: Z) (ans: Z)  (PreH1 : ((((Znth i bl 0) - (Znth i al 0) ) - c ) > 0)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : ((@Forall Z) (Z.le (1)) al )) (PreH10 : ((@Forall2 Z Z) Z.le al bl )) (PreH11 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH12 : (t = (ListLib.sum (((@sublist Z) (0) (i) (al)))))) (PreH13 : (s = (FreeCash (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH14 : (ans = (UnconstrainedRevenue (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH15 : (0 <= t)) (PreH16 : (t <= (10000 * i ))) (PreH17 : (0 <= s)) (PreH18 : (s <= (10000 * i ))) (PreH19 : (0 <= ans)) (PreH20 : (ans <= (10000 * i ))),
+  (IntArray.full a n al )
+  **  (IntArray.full b n bl )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "t" ) )) # Int  |-> (t + (Znth i al 0) ))
+  **  ((( &( "s" ) )) # Int  |-> s)
+  **  ((( &( "ans" ) )) # Int  |-> ((ans + (Znth i al 0) ) + (((Znth i bl 0) - (Znth i al 0) ) - c ) ))
+  **  (IntArray.undef_full ( &( "dp" ) ) 5001 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition magic_items_safety_wit_14 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (i: Z) (t: Z) (s: Z) (ans: Z)  (PreH1 : ((((Znth i bl 0) - (Znth i al 0) ) - c ) <= 0)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : ((@Forall Z) (Z.le (1)) al )) (PreH10 : ((@Forall2 Z Z) Z.le al bl )) (PreH11 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH12 : (t = (ListLib.sum (((@sublist Z) (0) (i) (al)))))) (PreH13 : (s = (FreeCash (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH14 : (ans = (UnconstrainedRevenue (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH15 : (0 <= t)) (PreH16 : (t <= (10000 * i ))) (PreH17 : (0 <= s)) (PreH18 : (s <= (10000 * i ))) (PreH19 : (0 <= ans)) (PreH20 : (ans <= (10000 * i ))),
   (IntArray.full a n al )
   **  (IntArray.full b n bl )
@@ -570,7 +620,25 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (i: Z) (t: Z)
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition magic_items_safety_wit_14 :=
+Definition magic_items_safety_wit_15 :=
+forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (i: Z) (t: Z) (s: Z) (ans: Z)  (PreH1 : ((((Znth i bl 0) - (Znth i al 0) ) - c ) <= 0)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : ((@Forall Z) (Z.le (1)) al )) (PreH10 : ((@Forall2 Z Z) Z.le al bl )) (PreH11 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH12 : (t = (ListLib.sum (((@sublist Z) (0) (i) (al)))))) (PreH13 : (s = (FreeCash (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH14 : (ans = (UnconstrainedRevenue (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH15 : (0 <= t)) (PreH16 : (t <= (10000 * i ))) (PreH17 : (0 <= s)) (PreH18 : (s <= (10000 * i ))) (PreH19 : (0 <= ans)) (PreH20 : (ans <= (10000 * i ))),
+  (IntArray.full a n al )
+  **  (IntArray.full b n bl )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "t" ) )) # Int  |-> (t + (Znth i al 0) ))
+  **  ((( &( "s" ) )) # Int  |-> (s + (Znth i al 0) ))
+  **  ((( &( "ans" ) )) # Int  |-> (ans + (Znth i al 0) ))
+  **  (IntArray.undef_full ( &( "dp" ) ) 5001 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition magic_items_safety_wit_16 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (i: Z) (t: Z) (s: Z) (ans: Z)  (PreH1 : (s < c)) (PreH2 : (t >= c)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Z) (Z.le (1)) al )) (PreH11 : ((@Forall2 Z Z) Z.le al bl )) (PreH12 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH13 : (t = (ListLib.sum (((@sublist Z) (0) (i) (al)))))) (PreH14 : (s = (FreeCash (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH15 : (ans = (UnconstrainedRevenue (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH16 : (0 <= t)) (PreH17 : (t <= (10000 * i ))) (PreH18 : (0 <= s)) (PreH19 : (s <= (10000 * i ))) (PreH20 : (0 <= ans)) (PreH21 : (ans <= (10000 * i ))),
   ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -588,43 +656,43 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (i: Z) (t: Z)
   &&  “ ((INT_MIN) <= (c - s )) ”
 .
 
-Definition magic_items_safety_wit_15 :=
-forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (i: Z) (t: Z) (s: Z) (ans: Z)  (PreH1 : (s < c)) (PreH2 : (t >= c)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Z) (Z.le (1)) al )) (PreH11 : ((@Forall2 Z Z) Z.le al bl )) (PreH12 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH13 : (t = (ListLib.sum (((@sublist Z) (0) (i) (al)))))) (PreH14 : (s = (FreeCash (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH15 : (ans = (UnconstrainedRevenue (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH16 : (0 <= t)) (PreH17 : (t <= (10000 * i ))) (PreH18 : (0 <= s)) (PreH19 : (s <= (10000 * i ))) (PreH20 : (0 <= ans)) (PreH21 : (ans <= (10000 * i ))),
-  ((( &( "k" ) )) # Int  |-> (c - s ))
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "b" ) )) # Ptr  |-> b)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "c" ) )) # Int  |-> c)
-  **  ((( &( "t" ) )) # Int  |-> t)
-  **  ((( &( "s" ) )) # Int  |-> s)
-  **  ((( &( "ans" ) )) # Int  |-> ans)
-  **  (IntArray.full a n al )
-  **  (IntArray.full b n bl )
-  **  (IntArray.undef_full ( &( "dp" ) ) 5001 )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition magic_items_safety_wit_16 :=
-forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (i: Z) (t: Z) (s: Z) (ans: Z)  (PreH1 : (s < c)) (PreH2 : (t >= c)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Z) (Z.le (1)) al )) (PreH11 : ((@Forall2 Z Z) Z.le al bl )) (PreH12 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH13 : (t = (ListLib.sum (((@sublist Z) (0) (i) (al)))))) (PreH14 : (s = (FreeCash (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH15 : (ans = (UnconstrainedRevenue (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH16 : (0 <= t)) (PreH17 : (t <= (10000 * i ))) (PreH18 : (0 <= s)) (PreH19 : (s <= (10000 * i ))) (PreH20 : (0 <= ans)) (PreH21 : (ans <= (10000 * i ))),
-  ((( &( "k" ) )) # Int  |-> (c - s ))
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "b" ) )) # Ptr  |-> b)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "c" ) )) # Int  |-> c)
-  **  ((( &( "t" ) )) # Int  |-> t)
-  **  ((( &( "s" ) )) # Int  |-> s)
-  **  ((( &( "ans" ) )) # Int  |-> ans)
-  **  (IntArray.full a n al )
-  **  (IntArray.full b n bl )
-  **  (IntArray.undef_full ( &( "dp" ) ) 5001 )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
 Definition magic_items_safety_wit_17 :=
+forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (i: Z) (t: Z) (s: Z) (ans: Z)  (PreH1 : (s < c)) (PreH2 : (t >= c)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Z) (Z.le (1)) al )) (PreH11 : ((@Forall2 Z Z) Z.le al bl )) (PreH12 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH13 : (t = (ListLib.sum (((@sublist Z) (0) (i) (al)))))) (PreH14 : (s = (FreeCash (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH15 : (ans = (UnconstrainedRevenue (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH16 : (0 <= t)) (PreH17 : (t <= (10000 * i ))) (PreH18 : (0 <= s)) (PreH19 : (s <= (10000 * i ))) (PreH20 : (0 <= ans)) (PreH21 : (ans <= (10000 * i ))),
+  ((( &( "k" ) )) # Int  |-> (c - s ))
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "t" ) )) # Int  |-> t)
+  **  ((( &( "s" ) )) # Int  |-> s)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full a n al )
+  **  (IntArray.full b n bl )
+  **  (IntArray.undef_full ( &( "dp" ) ) 5001 )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition magic_items_safety_wit_18 :=
+forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (i: Z) (t: Z) (s: Z) (ans: Z)  (PreH1 : (s < c)) (PreH2 : (t >= c)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Z) (Z.le (1)) al )) (PreH11 : ((@Forall2 Z Z) Z.le al bl )) (PreH12 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH13 : (t = (ListLib.sum (((@sublist Z) (0) (i) (al)))))) (PreH14 : (s = (FreeCash (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH15 : (ans = (UnconstrainedRevenue (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH16 : (0 <= t)) (PreH17 : (t <= (10000 * i ))) (PreH18 : (0 <= s)) (PreH19 : (s <= (10000 * i ))) (PreH20 : (0 <= ans)) (PreH21 : (ans <= (10000 * i ))),
+  ((( &( "k" ) )) # Int  |-> (c - s ))
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "t" ) )) # Int  |-> t)
+  **  ((( &( "s" ) )) # Int  |-> s)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full a n al )
+  **  (IntArray.full b n bl )
+  **  (IntArray.undef_full ( &( "dp" ) ) 5001 )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition magic_items_safety_wit_19 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (i: Z) (t: Z) (s: Z) (ans: Z)  (PreH1 : (s < c)) (PreH2 : (t >= c)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Z) (Z.le (1)) al )) (PreH11 : ((@Forall2 Z Z) Z.le al bl )) (PreH12 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH13 : (t = (ListLib.sum (((@sublist Z) (0) (i) (al)))))) (PreH14 : (s = (FreeCash (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH15 : (ans = (UnconstrainedRevenue (c) (((@sublist Z) (0) (i) (al))) (((@sublist Z) (0) (i) (bl)))))) (PreH16 : (0 <= t)) (PreH17 : (t <= (10000 * i ))) (PreH18 : (0 <= s)) (PreH19 : (s <= (10000 * i ))) (PreH20 : (0 <= ans)) (PreH21 : (ans <= (10000 * i ))),
   ((( &( "j" ) )) # Int  |->_)
   **  (((( &( "dp" ) ) + (0 * sizeof(INT)))) # Int  |-> 0)
@@ -644,7 +712,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (i: Z) (t: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition magic_items_safety_wit_18 :=
+Definition magic_items_safety_wit_20 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (j: Z) (ans: Z)  (PreH1 : (j <= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (1 <= j)) (PreH9 : (j <= (k + 1 ))) (PreH10 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : (0 <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Z) (Z.le (1)) al )) (PreH16 : ((@Forall2 Z Z) Z.le al bl )) (PreH17 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH18 : (((@Znth Z) (0) (dl) (0)) = 0)) (PreH19 : ((@Forall Z) ((@eq Z) (10000001)) ((@sublist Z) (1) (j) (dl)) )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "b" ) )) # Ptr  |-> b)
@@ -664,7 +732,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= 10000001) ”
 .
 
-Definition magic_items_safety_wit_19 :=
+Definition magic_items_safety_wit_21 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (j: Z) (ans: Z)  (PreH1 : (j <= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (1 <= j)) (PreH9 : (j <= (k + 1 ))) (PreH10 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : (0 <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Z) (Z.le (1)) al )) (PreH16 : ((@Forall2 Z Z) Z.le al bl )) (PreH17 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH18 : (((@Znth Z) (0) (dl) (0)) = 0)) (PreH19 : ((@Forall Z) ((@eq Z) (10000001)) ((@sublist Z) (1) (j) (dl)) )),
   (IntArray.seg ( &( "dp" ) ) 0 (j + 1 ) ((@app Z) (dl) (((@cons Z) (10000001) ((@nil Z))))) )
   **  (IntArray.undef_seg ( &( "dp" ) ) (j + 1 ) 5001 )
@@ -684,7 +752,27 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition magic_items_safety_wit_20 :=
+Definition magic_items_safety_wit_22 :=
+forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (j: Z) (ans: Z)  (PreH1 : (j <= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (1 <= j)) (PreH9 : (j <= (k + 1 ))) (PreH10 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : (0 <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Z) (Z.le (1)) al )) (PreH16 : ((@Forall2 Z Z) Z.le al bl )) (PreH17 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH18 : (((@Znth Z) (0) (dl) (0)) = 0)) (PreH19 : ((@Forall Z) ((@eq Z) (10000001)) ((@sublist Z) (1) (j) (dl)) )),
+  (IntArray.seg ( &( "dp" ) ) 0 (j + 1 ) ((@app Z) (dl) (((@cons Z) (10000001) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (j + 1 ) 5001 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full a n al )
+  **  (IntArray.full b n bl )
+  **  ((( &( "s" ) )) # Int  |->_)
+  **  ((( &( "t" ) )) # Int  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition magic_items_safety_wit_23 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (j: Z) (ans: Z)  (PreH1 : (j > k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (1 <= j)) (PreH9 : (j <= (k + 1 ))) (PreH10 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : (0 <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Z) (Z.le (1)) al )) (PreH16 : ((@Forall2 Z Z) Z.le al bl )) (PreH17 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH18 : (((@Znth Z) (0) (dl) (0)) = 0)) (PreH19 : ((@Forall Z) ((@eq Z) (10000001)) ((@sublist Z) (1) (j) (dl)) )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -704,7 +792,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition magic_items_safety_wit_21 :=
+Definition magic_items_safety_wit_24 :=
 (
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (ans: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : (0 <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Z) (Z.le (1)) al )) (PreH16 : ((@Forall2 Z Z) Z.le al bl )) (PreH17 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH18 : ((@Forall Z) (Z.le (0)) dl )) (PreH19 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full a n al )
@@ -746,7 +834,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= (((Znth i bl 0) - (Znth i al 0) ) - c )) ”
 ).
 
-Definition magic_items_safety_wit_21_split_goal_1 :=
+Definition magic_items_safety_wit_24_split_goal_1 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (ans: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : (0 <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Z) (Z.le (1)) al )) (PreH16 : ((@Forall2 Z Z) Z.le al bl )) (PreH17 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH18 : ((@Forall Z) (Z.le (0)) dl )) (PreH19 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full a n al )
   **  (IntArray.full b n bl )
@@ -766,7 +854,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   “ ((((Znth i bl 0) - (Znth i al 0) ) - c ) <= INT_MAX) ”
 .
 
-Definition magic_items_safety_wit_21_split_goal_2 :=
+Definition magic_items_safety_wit_24_split_goal_2 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (ans: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : (0 <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Z) (Z.le (1)) al )) (PreH16 : ((@Forall2 Z Z) Z.le al bl )) (PreH17 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH18 : ((@Forall Z) (Z.le (0)) dl )) (PreH19 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full a n al )
   **  (IntArray.full b n bl )
@@ -786,7 +874,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   “ ((INT_MIN) <= (((Znth i bl 0) - (Znth i al 0) ) - c )) ”
 .
 
-Definition magic_items_safety_wit_22 :=
+Definition magic_items_safety_wit_25 :=
 (
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (ans: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : (0 <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Z) (Z.le (1)) al )) (PreH16 : ((@Forall2 Z Z) Z.le al bl )) (PreH17 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH18 : ((@Forall Z) (Z.le (0)) dl )) (PreH19 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full a n al )
@@ -828,7 +916,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= ((Znth i bl 0) - (Znth i al 0) )) ”
 ).
 
-Definition magic_items_safety_wit_22_split_goal_1 :=
+Definition magic_items_safety_wit_25_split_goal_1 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (ans: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : (0 <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Z) (Z.le (1)) al )) (PreH16 : ((@Forall2 Z Z) Z.le al bl )) (PreH17 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH18 : ((@Forall Z) (Z.le (0)) dl )) (PreH19 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full a n al )
   **  (IntArray.full b n bl )
@@ -848,7 +936,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   “ (((Znth i bl 0) - (Znth i al 0) ) <= INT_MAX) ”
 .
 
-Definition magic_items_safety_wit_22_split_goal_2 :=
+Definition magic_items_safety_wit_25_split_goal_2 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (ans: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : (0 <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Z) (Z.le (1)) al )) (PreH16 : ((@Forall2 Z Z) Z.le al bl )) (PreH17 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH18 : ((@Forall Z) (Z.le (0)) dl )) (PreH19 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full a n al )
   **  (IntArray.full b n bl )
@@ -868,7 +956,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   “ ((INT_MIN) <= ((Znth i bl 0) - (Znth i al 0) )) ”
 .
 
-Definition magic_items_safety_wit_23 :=
+Definition magic_items_safety_wit_26 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (ans: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : (0 <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Z) (Z.le (1)) al )) (PreH16 : ((@Forall2 Z Z) Z.le al bl )) (PreH17 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH18 : ((@Forall Z) (Z.le (0)) dl )) (PreH19 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full a n al )
   **  (IntArray.full b n bl )
@@ -889,7 +977,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition magic_items_safety_wit_24 :=
+Definition magic_items_safety_wit_27 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (1 <= c)) (PreH4 : (c <= 5000)) (PreH5 : (1 <= k)) (PreH6 : (k <= c)) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= k)) (PreH11 : (1 <= (Znth i al 0))) (PreH12 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH13 : (0 < d)) (PreH14 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH15 : (c <= (ListLib.sum (al)))) (PreH16 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH17 : (0 <= ans)) (PreH18 : (ans <= 10000000)) (PreH19 : ((@Forall Z) (Z.le (1)) al )) (PreH20 : ((@Forall2 Z Z) Z.le al bl )) (PreH21 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH22 : ((@Forall Z) (Z.le (0)) dl )) (PreH23 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH25 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "b" ) )) # Ptr  |-> b)
@@ -911,7 +999,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition magic_items_safety_wit_25 :=
+Definition magic_items_safety_wit_28 :=
 (
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (j > 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= k)) (PreH12 : (1 <= (Znth i al 0))) (PreH13 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH14 : (0 < d)) (PreH15 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH16 : (c <= (ListLib.sum (al)))) (PreH17 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH18 : (0 <= ans)) (PreH19 : (ans <= 10000000)) (PreH20 : ((@Forall Z) (Z.le (1)) al )) (PreH21 : ((@Forall2 Z Z) Z.le al bl )) (PreH22 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH23 : ((@Forall Z) (Z.le (0)) dl )) (PreH24 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH26 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full a n al )
@@ -957,7 +1045,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= (j - (Znth i al 0) )) ”
 ).
 
-Definition magic_items_safety_wit_25_split_goal_1 :=
+Definition magic_items_safety_wit_28_split_goal_1 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (j > 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= k)) (PreH12 : (1 <= (Znth i al 0))) (PreH13 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH14 : (0 < d)) (PreH15 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH16 : (c <= (ListLib.sum (al)))) (PreH17 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH18 : (0 <= ans)) (PreH19 : (ans <= 10000000)) (PreH20 : ((@Forall Z) (Z.le (1)) al )) (PreH21 : ((@Forall2 Z Z) Z.le al bl )) (PreH22 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH23 : ((@Forall Z) (Z.le (0)) dl )) (PreH24 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH26 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full a n al )
   **  ((( &( "r" ) )) # Int  |->_)
@@ -979,7 +1067,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   “ ((j - (Znth i al 0) ) <= INT_MAX) ”
 .
 
-Definition magic_items_safety_wit_25_split_goal_2 :=
+Definition magic_items_safety_wit_28_split_goal_2 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (j > 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= k)) (PreH12 : (1 <= (Znth i al 0))) (PreH13 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH14 : (0 < d)) (PreH15 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH16 : (c <= (ListLib.sum (al)))) (PreH17 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH18 : (0 <= ans)) (PreH19 : (ans <= 10000000)) (PreH20 : ((@Forall Z) (Z.le (1)) al )) (PreH21 : ((@Forall2 Z Z) Z.le al bl )) (PreH22 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH23 : ((@Forall Z) (Z.le (0)) dl )) (PreH24 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH26 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full a n al )
   **  ((( &( "r" ) )) # Int  |->_)
@@ -1001,7 +1089,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   “ ((INT_MIN) <= (j - (Znth i al 0) )) ”
 .
 
-Definition magic_items_safety_wit_26 :=
+Definition magic_items_safety_wit_29 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (j > 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= k)) (PreH12 : (1 <= (Znth i al 0))) (PreH13 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH14 : (0 < d)) (PreH15 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH16 : (c <= (ListLib.sum (al)))) (PreH17 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH18 : (0 <= ans)) (PreH19 : (ans <= 10000000)) (PreH20 : ((@Forall Z) (Z.le (1)) al )) (PreH21 : ((@Forall2 Z Z) Z.le al bl )) (PreH22 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH23 : ((@Forall Z) (Z.le (0)) dl )) (PreH24 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH26 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full a n al )
   **  ((( &( "r" ) )) # Int  |-> (j - (Znth i al 0) ))
@@ -1024,7 +1112,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition magic_items_safety_wit_27 :=
+Definition magic_items_safety_wit_30 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : ((j - (Znth i al 0) ) < 0)) (PreH2 : (j > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al 0))) (PreH14 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH15 : (0 < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH17 : (c <= (ListLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : (0 <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Z) (Z.le (1)) al )) (PreH22 : ((@Forall2 Z Z) Z.le al bl )) (PreH23 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH24 : ((@Forall Z) (Z.le (0)) dl )) (PreH25 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH27 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full a n al )
   **  ((( &( "r" ) )) # Int  |-> (j - (Znth i al 0) ))
@@ -1047,7 +1135,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition magic_items_safety_wit_28 :=
+Definition magic_items_safety_wit_31 :=
 (
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : ((j - (Znth i al 0) ) < 0)) (PreH2 : (j > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al 0))) (PreH14 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH15 : (0 < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH17 : (c <= (ListLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : (0 <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Z) (Z.le (1)) al )) (PreH22 : ((@Forall2 Z Z) Z.le al bl )) (PreH23 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH24 : ((@Forall Z) (Z.le (0)) dl )) (PreH25 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH27 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
@@ -1095,7 +1183,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= ((Znth 0 dl 0) + d )) ”
 ).
 
-Definition magic_items_safety_wit_28_split_goal_1 :=
+Definition magic_items_safety_wit_31_split_goal_1 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : ((j - (Znth i al 0) ) < 0)) (PreH2 : (j > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al 0))) (PreH14 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH15 : (0 < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH17 : (c <= (ListLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : (0 <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Z) (Z.le (1)) al )) (PreH22 : ((@Forall2 Z Z) Z.le al bl )) (PreH23 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH24 : ((@Forall Z) (Z.le (0)) dl )) (PreH25 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH27 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
   **  ((( &( "v" ) )) # Int  |->_)
@@ -1118,7 +1206,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   “ (((Znth 0 dl 0) + d ) <= INT_MAX) ”
 .
 
-Definition magic_items_safety_wit_28_split_goal_2 :=
+Definition magic_items_safety_wit_31_split_goal_2 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : ((j - (Znth i al 0) ) < 0)) (PreH2 : (j > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al 0))) (PreH14 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH15 : (0 < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH17 : (c <= (ListLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : (0 <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Z) (Z.le (1)) al )) (PreH22 : ((@Forall2 Z Z) Z.le al bl )) (PreH23 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH24 : ((@Forall Z) (Z.le (0)) dl )) (PreH25 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH27 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
   **  ((( &( "v" ) )) # Int  |->_)
@@ -1141,7 +1229,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   “ ((INT_MIN) <= ((Znth 0 dl 0) + d )) ”
 .
 
-Definition magic_items_safety_wit_29 :=
+Definition magic_items_safety_wit_32 :=
 (
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : ((j - (Znth i al 0) ) >= 0)) (PreH2 : (j > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al 0))) (PreH14 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH15 : (0 < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH17 : (c <= (ListLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : (0 <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Z) (Z.le (1)) al )) (PreH22 : ((@Forall2 Z Z) Z.le al bl )) (PreH23 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH24 : ((@Forall Z) (Z.le (0)) dl )) (PreH25 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH27 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
@@ -1189,7 +1277,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= ((Znth (j - (Znth i al 0) ) dl 0) + d )) ”
 ).
 
-Definition magic_items_safety_wit_29_split_goal_1 :=
+Definition magic_items_safety_wit_32_split_goal_1 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : ((j - (Znth i al 0) ) >= 0)) (PreH2 : (j > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al 0))) (PreH14 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH15 : (0 < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH17 : (c <= (ListLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : (0 <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Z) (Z.le (1)) al )) (PreH22 : ((@Forall2 Z Z) Z.le al bl )) (PreH23 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH24 : ((@Forall Z) (Z.le (0)) dl )) (PreH25 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH27 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
   **  ((( &( "v" ) )) # Int  |->_)
@@ -1212,7 +1300,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   “ (((Znth (j - (Znth i al 0) ) dl 0) + d ) <= INT_MAX) ”
 .
 
-Definition magic_items_safety_wit_29_split_goal_2 :=
+Definition magic_items_safety_wit_32_split_goal_2 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : ((j - (Znth i al 0) ) >= 0)) (PreH2 : (j > 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al 0))) (PreH14 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH15 : (0 < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH17 : (c <= (ListLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : (0 <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Z) (Z.le (1)) al )) (PreH22 : ((@Forall2 Z Z) Z.le al bl )) (PreH23 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH24 : ((@Forall Z) (Z.le (0)) dl )) (PreH25 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH27 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
   **  ((( &( "v" ) )) # Int  |->_)
@@ -1235,7 +1323,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   “ ((INT_MIN) <= ((Znth (j - (Znth i al 0) ) dl 0) + d )) ”
 .
 
-Definition magic_items_safety_wit_30 :=
+Definition magic_items_safety_wit_33 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (((Znth 0 dl 0) + d ) < (Znth j dl 0))) (PreH2 : ((j - (Znth i al 0) ) < 0)) (PreH3 : (j > 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al 0))) (PreH15 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH16 : (0 < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : (0 <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Z) (Z.le (1)) al )) (PreH23 : ((@Forall2 Z Z) Z.le al bl )) (PreH24 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH25 : ((@Forall Z) (Z.le (0)) dl )) (PreH26 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH28 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full ( &( "dp" ) ) (k + 1 ) ((@replace_Znth Z) (j) (((Znth 0 dl 0) + d )) (dl)) )
   **  (IntArray.full a n al )
@@ -1257,7 +1345,29 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= (j - 1 )) ”
 .
 
-Definition magic_items_safety_wit_31 :=
+Definition magic_items_safety_wit_34 :=
+forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (((Znth 0 dl 0) + d ) < (Znth j dl 0))) (PreH2 : ((j - (Znth i al 0) ) < 0)) (PreH3 : (j > 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al 0))) (PreH15 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH16 : (0 < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : (0 <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Z) (Z.le (1)) al )) (PreH23 : ((@Forall2 Z Z) Z.le al bl )) (PreH24 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH25 : ((@Forall Z) (Z.le (0)) dl )) (PreH26 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH28 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
+  (IntArray.full ( &( "dp" ) ) (k + 1 ) ((@replace_Znth Z) (j) (((Znth 0 dl 0) + d )) (dl)) )
+  **  (IntArray.full a n al )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "d" ) )) # Int  |-> d)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full b n bl )
+  **  ((( &( "s" ) )) # Int  |->_)
+  **  ((( &( "t" ) )) # Int  |->_)
+  **  (IntArray.undef_seg ( &( "dp" ) ) (k + 1 ) 5001 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition magic_items_safety_wit_35 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (((Znth (j - (Znth i al 0) ) dl 0) + d ) < (Znth j dl 0))) (PreH2 : ((j - (Znth i al 0) ) >= 0)) (PreH3 : (j > 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al 0))) (PreH15 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH16 : (0 < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : (0 <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Z) (Z.le (1)) al )) (PreH23 : ((@Forall2 Z Z) Z.le al bl )) (PreH24 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH25 : ((@Forall Z) (Z.le (0)) dl )) (PreH26 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH28 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full ( &( "dp" ) ) (k + 1 ) ((@replace_Znth Z) (j) (((Znth (j - (Znth i al 0) ) dl 0) + d )) (dl)) )
   **  (IntArray.full a n al )
@@ -1279,7 +1389,29 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= (j - 1 )) ”
 .
 
-Definition magic_items_safety_wit_32 :=
+Definition magic_items_safety_wit_36 :=
+forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (((Znth (j - (Znth i al 0) ) dl 0) + d ) < (Znth j dl 0))) (PreH2 : ((j - (Znth i al 0) ) >= 0)) (PreH3 : (j > 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al 0))) (PreH15 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH16 : (0 < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : (0 <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Z) (Z.le (1)) al )) (PreH23 : ((@Forall2 Z Z) Z.le al bl )) (PreH24 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH25 : ((@Forall Z) (Z.le (0)) dl )) (PreH26 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH28 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
+  (IntArray.full ( &( "dp" ) ) (k + 1 ) ((@replace_Znth Z) (j) (((Znth (j - (Znth i al 0) ) dl 0) + d )) (dl)) )
+  **  (IntArray.full a n al )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "d" ) )) # Int  |-> d)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full b n bl )
+  **  ((( &( "s" ) )) # Int  |->_)
+  **  ((( &( "t" ) )) # Int  |->_)
+  **  (IntArray.undef_seg ( &( "dp" ) ) (k + 1 ) 5001 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition magic_items_safety_wit_37 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (((Znth 0 dl 0) + d ) >= (Znth j dl 0))) (PreH2 : ((j - (Znth i al 0) ) < 0)) (PreH3 : (j > 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al 0))) (PreH15 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH16 : (0 < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : (0 <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Z) (Z.le (1)) al )) (PreH23 : ((@Forall2 Z Z) Z.le al bl )) (PreH24 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH25 : ((@Forall Z) (Z.le (0)) dl )) (PreH26 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH28 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
   **  (IntArray.full a n al )
@@ -1301,7 +1433,29 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= (j - 1 )) ”
 .
 
-Definition magic_items_safety_wit_33 :=
+Definition magic_items_safety_wit_38 :=
+forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (((Znth 0 dl 0) + d ) >= (Znth j dl 0))) (PreH2 : ((j - (Znth i al 0) ) < 0)) (PreH3 : (j > 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al 0))) (PreH15 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH16 : (0 < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : (0 <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Z) (Z.le (1)) al )) (PreH23 : ((@Forall2 Z Z) Z.le al bl )) (PreH24 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH25 : ((@Forall Z) (Z.le (0)) dl )) (PreH26 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH28 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
+  (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
+  **  (IntArray.full a n al )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "d" ) )) # Int  |-> d)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full b n bl )
+  **  ((( &( "s" ) )) # Int  |->_)
+  **  ((( &( "t" ) )) # Int  |->_)
+  **  (IntArray.undef_seg ( &( "dp" ) ) (k + 1 ) 5001 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition magic_items_safety_wit_39 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (((Znth (j - (Znth i al 0) ) dl 0) + d ) >= (Znth j dl 0))) (PreH2 : ((j - (Znth i al 0) ) >= 0)) (PreH3 : (j > 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al 0))) (PreH15 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH16 : (0 < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : (0 <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Z) (Z.le (1)) al )) (PreH23 : ((@Forall2 Z Z) Z.le al bl )) (PreH24 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH25 : ((@Forall Z) (Z.le (0)) dl )) (PreH26 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH28 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
   **  (IntArray.full a n al )
@@ -1323,7 +1477,29 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= (j - 1 )) ”
 .
 
-Definition magic_items_safety_wit_34 :=
+Definition magic_items_safety_wit_40 :=
+forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (((Znth (j - (Znth i al 0) ) dl 0) + d ) >= (Znth j dl 0))) (PreH2 : ((j - (Znth i al 0) ) >= 0)) (PreH3 : (j > 0)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : (0 <= i)) (PreH11 : (i < n)) (PreH12 : (0 <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al 0))) (PreH15 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH16 : (0 < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : (0 <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Z) (Z.le (1)) al )) (PreH23 : ((@Forall2 Z Z) Z.le al bl )) (PreH24 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH25 : ((@Forall Z) (Z.le (0)) dl )) (PreH26 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH28 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
+  (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
+  **  (IntArray.full a n al )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "d" ) )) # Int  |-> d)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full b n bl )
+  **  ((( &( "s" ) )) # Int  |->_)
+  **  ((( &( "t" ) )) # Int  |->_)
+  **  (IntArray.undef_seg ( &( "dp" ) ) (k + 1 ) 5001 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition magic_items_safety_wit_41 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (j <= 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= k)) (PreH12 : (1 <= (Znth i al 0))) (PreH13 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH14 : (0 < d)) (PreH15 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH16 : (c <= (ListLib.sum (al)))) (PreH17 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH18 : (0 <= ans)) (PreH19 : (ans <= 10000000)) (PreH20 : ((@Forall Z) (Z.le (1)) al )) (PreH21 : ((@Forall2 Z Z) Z.le al bl )) (PreH22 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH23 : ((@Forall Z) (Z.le (0)) dl )) (PreH24 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH26 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "b" ) )) # Ptr  |-> b)
@@ -1343,7 +1519,27 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition magic_items_safety_wit_35 :=
+Definition magic_items_safety_wit_42 :=
+forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (j: Z) (d: Z) (ans: Z)  (PreH1 : (j <= 0)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= k)) (PreH12 : (1 <= (Znth i al 0))) (PreH13 : (d = ((((@Znth Z) (i) (bl) (0)) - ((@Znth Z) (i) (al) (0)) ) - c ))) (PreH14 : (0 < d)) (PreH15 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH16 : (c <= (ListLib.sum (al)))) (PreH17 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH18 : (0 <= ans)) (PreH19 : (ans <= 10000000)) (PreH20 : ((@Forall Z) (Z.le (1)) al )) (PreH21 : ((@Forall2 Z Z) Z.le al bl )) (PreH22 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH23 : ((@Forall Z) (Z.le (0)) dl )) (PreH24 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))) (PreH26 : forall (q : Z), (((j < q) /\ (q <= k)) -> (MinimumSacrifice c al bl (i + 1 ) q ((@Znth Z) (q) (dl) (0)) ))),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full a n al )
+  **  (IntArray.full b n bl )
+  **  ((( &( "s" ) )) # Int  |->_)
+  **  ((( &( "t" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (k + 1 ) 5001 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition magic_items_safety_wit_43 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (ans: Z)  (PreH1 : ((((Znth i bl 0) - (Znth i al 0) ) - c ) <= 0)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH12 : (c <= (ListLib.sum (al)))) (PreH13 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH14 : (0 <= ans)) (PreH15 : (ans <= 10000000)) (PreH16 : ((@Forall Z) (Z.le (1)) al )) (PreH17 : ((@Forall2 Z Z) Z.le al bl )) (PreH18 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH19 : ((@Forall Z) (Z.le (0)) dl )) (PreH20 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH21 : forall (q : Z), (((0 <= q) /\ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full a n al )
   **  (IntArray.full b n bl )
@@ -1363,7 +1559,27 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition magic_items_safety_wit_36 :=
+Definition magic_items_safety_wit_44 :=
+forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (ans: Z)  (PreH1 : ((((Znth i bl 0) - (Znth i al 0) ) - c ) <= 0)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH12 : (c <= (ListLib.sum (al)))) (PreH13 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH14 : (0 <= ans)) (PreH15 : (ans <= 10000000)) (PreH16 : ((@Forall Z) (Z.le (1)) al )) (PreH17 : ((@Forall2 Z Z) Z.le al bl )) (PreH18 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH19 : ((@Forall Z) (Z.le (0)) dl )) (PreH20 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH21 : forall (q : Z), (((0 <= q) /\ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))),
+  (IntArray.full a n al )
+  **  (IntArray.full b n bl )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  ((( &( "s" ) )) # Int  |->_)
+  **  ((( &( "t" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (k + 1 ) 5001 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition magic_items_safety_wit_45 :=
 (
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (ans: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : (0 <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Z) (Z.le (1)) al )) (PreH16 : ((@Forall2 Z Z) Z.le al bl )) (PreH17 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH18 : ((@Forall Z) (Z.le (0)) dl )) (PreH19 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
@@ -1403,7 +1619,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   &&  “ ((INT_MIN) <= (ans - (Znth k dl 0) )) ”
 ).
 
-Definition magic_items_safety_wit_36_split_goal_1 :=
+Definition magic_items_safety_wit_45_split_goal_1 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (ans: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : (0 <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Z) (Z.le (1)) al )) (PreH16 : ((@Forall2 Z Z) Z.le al bl )) (PreH17 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH18 : ((@Forall Z) (Z.le (0)) dl )) (PreH19 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
   **  ((( &( "result" ) )) # Int  |->_)
@@ -1422,7 +1638,7 @@ forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z
   “ ((ans - (Znth k dl 0) ) <= INT_MAX) ”
 .
 
-Definition magic_items_safety_wit_36_split_goal_2 :=
+Definition magic_items_safety_wit_45_split_goal_2 :=
 forall (al: (@list Z)) (bl: (@list Z)) (n: Z) (c: Z) (a: Z) (b: Z) (dl: (@list Z)) (k: Z) (i: Z) (ans: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl)) ))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : (0 <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Z) (Z.le (1)) al )) (PreH16 : ((@Forall2 Z Z) Z.le al bl )) (PreH17 : ((@Forall Z) (Z.ge (10000)) bl )) (PreH18 : ((@Forall Z) (Z.le (0)) dl )) (PreH19 : ((@Forall Z) (Z.ge (10000001)) dl )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Z) (q) (dl) (0)) ))),
   (IntArray.full ( &( "dp" ) ) (k + 1 ) dl )
   **  ((( &( "result" ) )) # Int  |->_)
@@ -2989,6 +3205,15 @@ Axiom proof_of_magic_items_safety_wit_33 : magic_items_safety_wit_33.
 Axiom proof_of_magic_items_safety_wit_34 : magic_items_safety_wit_34.
 Axiom proof_of_magic_items_safety_wit_35 : magic_items_safety_wit_35.
 Axiom proof_of_magic_items_safety_wit_36 : magic_items_safety_wit_36.
+Axiom proof_of_magic_items_safety_wit_37 : magic_items_safety_wit_37.
+Axiom proof_of_magic_items_safety_wit_38 : magic_items_safety_wit_38.
+Axiom proof_of_magic_items_safety_wit_39 : magic_items_safety_wit_39.
+Axiom proof_of_magic_items_safety_wit_40 : magic_items_safety_wit_40.
+Axiom proof_of_magic_items_safety_wit_41 : magic_items_safety_wit_41.
+Axiom proof_of_magic_items_safety_wit_42 : magic_items_safety_wit_42.
+Axiom proof_of_magic_items_safety_wit_43 : magic_items_safety_wit_43.
+Axiom proof_of_magic_items_safety_wit_44 : magic_items_safety_wit_44.
+Axiom proof_of_magic_items_safety_wit_45 : magic_items_safety_wit_45.
 Axiom proof_of_magic_items_entail_wit_1 : magic_items_entail_wit_1.
 Axiom proof_of_magic_items_entail_wit_2_1 : magic_items_entail_wit_2_1.
 Axiom proof_of_magic_items_entail_wit_2_2 : magic_items_entail_wit_2_2.

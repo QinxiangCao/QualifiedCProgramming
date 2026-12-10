@@ -579,6 +579,11 @@ theorem proof_of_concatenating_numbers_dp_entail_wit_3_split_goal_1 : concatenat
   unfold concatenating_numbers_dp_entail_wit_3_split_goal_1
   intro rows lens flat count_pre number_width_pre choices_2 state_count mask bit bit_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  have hr := signed_last_nbits_double_power__bit_scan bit_value state_count count_pre PreH13 PreH14 PreH2 PreH4
+  have hcast : signed_last_nbits (Z.shiftl bit_value 1) 32 = Z.shiftl bit_value 1 := by
+    rw [shift_pow bit_value 1 (by decide)]
+    exact signed_last_nbits_eq (bit_value * 2) 32 (by decide) hr
+  rw [← hcast]
   apply aux_concatenating_numbers_dp_entail_wit_3_split_goal_1 number_width_pre count_pre flat lens rows choices_2 bit_value bit mask state_count
   all_goals first | assumption | omega
 
@@ -586,6 +591,11 @@ theorem proof_of_concatenating_numbers_dp_entail_wit_3_split_goal_2 : concatenat
   unfold concatenating_numbers_dp_entail_wit_3_split_goal_2
   intro rows lens flat count_pre number_width_pre choices_2 state_count mask bit bit_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  have hr := signed_last_nbits_double_power__bit_scan bit_value state_count count_pre PreH13 PreH14 PreH2 PreH4
+  have hcast : signed_last_nbits (Z.shiftl bit_value 1) 32 = Z.shiftl bit_value 1 := by
+    rw [shift_pow bit_value 1 (by decide)]
+    exact signed_last_nbits_eq (bit_value * 2) 32 (by decide) hr
+  rw [← hcast]
   apply aux_concatenating_numbers_dp_entail_wit_3_split_goal_2 number_width_pre count_pre flat lens rows choices_2 bit_value bit mask state_count
   all_goals first | assumption | omega
 
@@ -593,6 +603,11 @@ theorem proof_of_concatenating_numbers_dp_entail_wit_3_split_goal_3 : concatenat
   unfold concatenating_numbers_dp_entail_wit_3_split_goal_3
   intro rows lens flat count_pre number_width_pre choices_2 state_count mask bit bit_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  have hr := signed_last_nbits_double_power__bit_scan bit_value state_count count_pre PreH13 PreH14 PreH2 PreH4
+  have hcast : signed_last_nbits (Z.shiftl bit_value 1) 32 = Z.shiftl bit_value 1 := by
+    rw [shift_pow bit_value 1 (by decide)]
+    exact signed_last_nbits_eq (bit_value * 2) 32 (by decide) hr
+  rw [← hcast]
   apply aux_concatenating_numbers_dp_entail_wit_3_split_goal_3 number_width_pre count_pre flat lens rows choices_2 bit_value bit mask state_count
   all_goals first | assumption | omega
 
@@ -691,6 +706,8 @@ theorem proof_of_concatenating_numbers_dp_entail_wit_12_split_goal_1 : concatena
   unfold concatenating_numbers_dp_entail_wit_12_split_goal_1
   intro rows lens flat count_pre number_width_pre choices_2 prior output_2 state_count mask first position result_length PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  have hshift := shift_small first count_pre PreH13 PreH14 PreH4
+  rw [← hshift.1]
   apply aux_concatenating_numbers_dp_entail_wit_14_split_goal_1 number_width_pre count_pre flat lens rows prior output_2 result_length position first choices_2 mask state_count
   all_goals first | assumption | omega
 
@@ -698,6 +715,8 @@ theorem proof_of_concatenating_numbers_dp_entail_wit_12_split_goal_2 : concatena
   unfold concatenating_numbers_dp_entail_wit_12_split_goal_2
   intro rows lens flat count_pre number_width_pre choices_2 prior output_2 state_count mask first position result_length PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  have hshift := shift_small first count_pre PreH13 PreH14 PreH4
+  rw [← hshift.1]
   apply aux_concatenating_numbers_dp_entail_wit_14_split_goal_2 number_width_pre count_pre flat lens rows prior output_2 result_length position first choices_2 mask state_count
   all_goals first | assumption | omega
 
@@ -705,6 +724,8 @@ theorem proof_of_concatenating_numbers_dp_entail_wit_12_split_goal_3 : concatena
   unfold concatenating_numbers_dp_entail_wit_12_split_goal_3
   intro rows lens flat count_pre number_width_pre choices_2 prior output_2 state_count mask first position result_length PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  have hshift := shift_small first count_pre PreH13 PreH14 PreH4
+  rw [← hshift.1]
   apply aux_concatenating_numbers_dp_entail_wit_14_split_goal_3 number_width_pre count_pre flat lens rows prior output_2 result_length position first choices_2 mask state_count
   all_goals first | assumption | omega
 
@@ -1049,28 +1070,19 @@ theorem proof_of_concatenating_numbers_dp_safety_wit_1_split_goal_1 : concatenat
   unfold concatenating_numbers_dp_safety_wit_1_split_goal_1
   intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
-  have hr := signed_Lastnbits_range (1*Z.pow 2 count_pre) 32 (by decide)
-  change -2147483648≤signed_last_nbits (1*Z.pow 2 count_pre) 32 ∧ signed_last_nbits (1*Z.pow 2 count_pre) 32<2147483648 at hr
   dump_pre_spatial
-  change signed_last_nbits (1*Z.pow 2 count_pre) 32≤2147483647
+  change Z.shiftl 1 count_pre ≤ (2147483647 : Int)
   omega
+
 
 theorem proof_of_concatenating_numbers_dp_safety_wit_1_split_goal_2 : concatenating_numbers_dp_safety_wit_1_split_goal_2 := by
   unfold concatenating_numbers_dp_safety_wit_1_split_goal_2
   intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
-  have hr := signed_Lastnbits_range (1*Z.pow 2 count_pre) 32 (by decide)
-  change -2147483648≤signed_last_nbits (1*Z.pow 2 count_pre) 32 ∧ signed_last_nbits (1*Z.pow 2 count_pre) 32<2147483648 at hr
   dump_pre_spatial
-  change (-2147483648:Int)≤signed_last_nbits (1*Z.pow 2 count_pre) 32
+  change (-2147483648 : Int) ≤ Z.shiftl 1 count_pre
   omega
 
-theorem proof_of_concatenating_numbers_dp_safety_wit_1_split_goal_3 : concatenating_numbers_dp_safety_wit_1_split_goal_3 := by
-  unfold concatenating_numbers_dp_safety_wit_1_split_goal_3
-  intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-  have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
-  dump_pre_spatial
-  omega
 
 theorem proof_of_concatenating_numbers_dp_safety_wit_1_split_goal_4 : concatenating_numbers_dp_safety_wit_1_split_goal_4 := by
   unfold concatenating_numbers_dp_safety_wit_1_split_goal_4
@@ -1079,69 +1091,86 @@ theorem proof_of_concatenating_numbers_dp_safety_wit_1_split_goal_4 : concatenat
   dump_pre_spatial
   omega
 
-theorem proof_of_concatenating_numbers_dp_safety_wit_11_split_goal_1 : concatenating_numbers_dp_safety_wit_11_split_goal_1 := by
-  unfold concatenating_numbers_dp_safety_wit_11_split_goal_1
-  intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre choices state_count mask bit bit_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-  have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-  have hr := signed_Lastnbits_range (bit_value*Z.pow 2 1) 32 (by decide)
-  change -2147483648≤signed_last_nbits (bit_value*Z.pow 2 1) 32 ∧ signed_last_nbits (bit_value*Z.pow 2 1) 32<2147483648 at hr
-  dump_pre_spatial
-  change signed_last_nbits (bit_value*Z.pow 2 1) 32≤2147483647
-  omega
-
-theorem proof_of_concatenating_numbers_dp_safety_wit_11_split_goal_2 : concatenating_numbers_dp_safety_wit_11_split_goal_2 := by
-  unfold concatenating_numbers_dp_safety_wit_11_split_goal_2
-  intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre choices state_count mask bit bit_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-  have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-  have hr := signed_Lastnbits_range (bit_value*Z.pow 2 1) 32 (by decide)
-  change -2147483648≤signed_last_nbits (bit_value*Z.pow 2 1) 32 ∧ signed_last_nbits (bit_value*Z.pow 2 1) 32<2147483648 at hr
-  dump_pre_spatial
-  change (-2147483648:Int)≤signed_last_nbits (bit_value*Z.pow 2 1) 32
-  omega
-
-theorem proof_of_concatenating_numbers_dp_safety_wit_11_split_goal_3 : concatenating_numbers_dp_safety_wit_11_split_goal_3 := by
-  unfold concatenating_numbers_dp_safety_wit_11_split_goal_3
-  intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre choices state_count mask bit bit_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-  have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+theorem proof_of_concatenating_numbers_dp_safety_wit_1_split_goal_5 : concatenating_numbers_dp_safety_wit_1_split_goal_5 := by
+  unfold concatenating_numbers_dp_safety_wit_1_split_goal_5
+  intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   dump_pre_spatial
   omega
 
-theorem proof_of_concatenating_numbers_dp_safety_wit_11_split_goal_4 : concatenating_numbers_dp_safety_wit_11_split_goal_4 := by
-  unfold concatenating_numbers_dp_safety_wit_11_split_goal_4
+theorem proof_of_concatenating_numbers_dp_safety_wit_12_split_goal_1 : concatenating_numbers_dp_safety_wit_12_split_goal_1 := by
+  unfold concatenating_numbers_dp_safety_wit_12_split_goal_1
+  intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre choices state_count mask bit bit_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  have hr := signed_last_nbits_double_power__bit_scan bit_value state_count count_pre PreH13 PreH14 PreH2 PreH4
+  change (-2147483648 : Int) ≤ bit_value * 2 ∧ bit_value * 2 < 2147483648 at hr
+  dump_pre_spatial
+  rw [shift_pow bit_value 1 (by decide)]
+  norm_num [Z.pow]
+  omega
+
+
+theorem proof_of_concatenating_numbers_dp_safety_wit_12_split_goal_2 : concatenating_numbers_dp_safety_wit_12_split_goal_2 := by
+  unfold concatenating_numbers_dp_safety_wit_12_split_goal_2
+  intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre choices state_count mask bit bit_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  have hr := signed_last_nbits_double_power__bit_scan bit_value state_count count_pre PreH13 PreH14 PreH2 PreH4
+  change (-2147483648 : Int) ≤ bit_value * 2 ∧ bit_value * 2 < 2147483648 at hr
+  dump_pre_spatial
+  rw [shift_pow bit_value 1 (by decide)]
+  norm_num [Z.pow]
+  omega
+
+
+theorem proof_of_concatenating_numbers_dp_safety_wit_12_split_goal_4 : concatenating_numbers_dp_safety_wit_12_split_goal_4 := by
+  unfold concatenating_numbers_dp_safety_wit_12_split_goal_4
   intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre choices state_count mask bit bit_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   dump_pre_spatial
   omega
 
-theorem proof_of_concatenating_numbers_dp_safety_wit_28_split_goal_1 : concatenating_numbers_dp_safety_wit_28_split_goal_1 := by
-  unfold concatenating_numbers_dp_safety_wit_28_split_goal_1
+theorem proof_of_concatenating_numbers_dp_safety_wit_12_split_goal_5 : concatenating_numbers_dp_safety_wit_12_split_goal_5 := by
+  unfold concatenating_numbers_dp_safety_wit_12_split_goal_5
+  intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre choices state_count mask bit bit_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  dump_pre_spatial
+  omega
+
+theorem proof_of_concatenating_numbers_dp_safety_wit_32_split_goal_1 : concatenating_numbers_dp_safety_wit_32_split_goal_1 := by
+  unfold concatenating_numbers_dp_safety_wit_32_split_goal_1
   intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre choices prior output state_count mask first position result_length PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
-  have hr := signed_Lastnbits_range (1*Z.pow 2 first) 32 (by decide)
-  change -2147483648≤signed_last_nbits (1*Z.pow 2 first) 32 ∧ signed_last_nbits (1*Z.pow 2 first) 32<2147483648 at hr
+  have hshift := shift_small first count_pre PreH13 PreH14 PreH4
+  have hr := signed_Lastnbits_range (Z.shiftl 1 first) 32 (by decide)
+  rw [hshift.1] at hr
+  change (-2147483648 : Int) ≤ Z.shiftl 1 first ∧ Z.shiftl 1 first < 2147483648 at hr
   dump_pre_spatial
-  change signed_last_nbits (1*Z.pow 2 first) 32≤2147483647
+  norm_num [Z.pow]
   omega
 
-theorem proof_of_concatenating_numbers_dp_safety_wit_28_split_goal_2 : concatenating_numbers_dp_safety_wit_28_split_goal_2 := by
-  unfold concatenating_numbers_dp_safety_wit_28_split_goal_2
+
+theorem proof_of_concatenating_numbers_dp_safety_wit_32_split_goal_2 : concatenating_numbers_dp_safety_wit_32_split_goal_2 := by
+  unfold concatenating_numbers_dp_safety_wit_32_split_goal_2
   intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre choices prior output state_count mask first position result_length PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
-  have hr := signed_Lastnbits_range (1*Z.pow 2 first) 32 (by decide)
-  change -2147483648≤signed_last_nbits (1*Z.pow 2 first) 32 ∧ signed_last_nbits (1*Z.pow 2 first) 32<2147483648 at hr
+  have hshift := shift_small first count_pre PreH13 PreH14 PreH4
+  have hr := signed_Lastnbits_range (Z.shiftl 1 first) 32 (by decide)
+  rw [hshift.1] at hr
+  change (-2147483648 : Int) ≤ Z.shiftl 1 first ∧ Z.shiftl 1 first < 2147483648 at hr
   dump_pre_spatial
-  change (-2147483648:Int)≤signed_last_nbits (1*Z.pow 2 first) 32
+  norm_num [Z.pow]
   omega
 
-theorem proof_of_concatenating_numbers_dp_safety_wit_28_split_goal_3 : concatenating_numbers_dp_safety_wit_28_split_goal_3 := by
-  unfold concatenating_numbers_dp_safety_wit_28_split_goal_3
+
+theorem proof_of_concatenating_numbers_dp_safety_wit_32_split_goal_4 : concatenating_numbers_dp_safety_wit_32_split_goal_4 := by
+  unfold concatenating_numbers_dp_safety_wit_32_split_goal_4
   intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre choices prior output state_count mask first position result_length PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   dump_pre_spatial
   omega
 
-theorem proof_of_concatenating_numbers_dp_safety_wit_28_split_goal_4 : concatenating_numbers_dp_safety_wit_28_split_goal_4 := by
-  unfold concatenating_numbers_dp_safety_wit_28_split_goal_4
+theorem proof_of_concatenating_numbers_dp_safety_wit_32_split_goal_5 : concatenating_numbers_dp_safety_wit_32_split_goal_5 := by
+  unfold concatenating_numbers_dp_safety_wit_32_split_goal_5
   intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre choices prior output state_count mask first position result_length PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   dump_pre_spatial
@@ -1170,86 +1199,36 @@ theorem proof_of_concatenating_numbers_dp_safety_wit_1 : concatenating_numbers_d
   intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   split_pures <;> dump_pre_spatial
-  all_goals first
-    | assumption
-    | omega
-    | trivial
-    | (solve |
-        have hr := signed_Lastnbits_range (1*Z.pow 2 count_pre) 32 (by decide)
-        change -2147483648≤signed_last_nbits (1*Z.pow 2 count_pre) 32 ∧ signed_last_nbits (1*Z.pow 2 count_pre) 32<2147483648 at hr
-        change signed_last_nbits (1*Z.pow 2 count_pre) 32≤2147483647
-        omega
-      )
-    | (solve |
-        have hr := signed_Lastnbits_range (1*Z.pow 2 count_pre) 32 (by decide)
-        change -2147483648≤signed_last_nbits (1*Z.pow 2 count_pre) 32 ∧ signed_last_nbits (1*Z.pow 2 count_pre) 32<2147483648 at hr
-        change (-2147483648:Int)≤signed_last_nbits (1*Z.pow 2 count_pre) 32
-        omega
-      )
-    | (solve |
-        omega
-      )
-    | (solve |
-        omega
-      )
+  all_goals norm_num [Z.pow]
+  all_goals omega
 
-theorem proof_of_concatenating_numbers_dp_safety_wit_11 : concatenating_numbers_dp_safety_wit_11 := by
-  unfold concatenating_numbers_dp_safety_wit_11
+
+theorem proof_of_concatenating_numbers_dp_safety_wit_12 : concatenating_numbers_dp_safety_wit_12 := by
+  unfold concatenating_numbers_dp_safety_wit_12
   right
   intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre choices state_count mask bit bit_value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  have hr := signed_last_nbits_double_power__bit_scan bit_value state_count count_pre PreH13 PreH14 PreH2 PreH4
+  change (-2147483648 : Int) ≤ bit_value * 2 ∧ bit_value * 2 < 2147483648 at hr
   split_pures <;> dump_pre_spatial
-  all_goals first
-    | assumption
-    | omega
-    | trivial
-    | (solve |
-        have hr := signed_Lastnbits_range (bit_value*Z.pow 2 1) 32 (by decide)
-        change -2147483648≤signed_last_nbits (bit_value*Z.pow 2 1) 32 ∧ signed_last_nbits (bit_value*Z.pow 2 1) 32<2147483648 at hr
-        change signed_last_nbits (bit_value*Z.pow 2 1) 32≤2147483647
-        omega
-      )
-    | (solve |
-        have hr := signed_Lastnbits_range (bit_value*Z.pow 2 1) 32 (by decide)
-        change -2147483648≤signed_last_nbits (bit_value*Z.pow 2 1) 32 ∧ signed_last_nbits (bit_value*Z.pow 2 1) 32<2147483648 at hr
-        change (-2147483648:Int)≤signed_last_nbits (bit_value*Z.pow 2 1) 32
-        omega
-      )
-    | (solve |
-        omega
-      )
-    | (solve |
-        omega
-      )
+  all_goals try rw [shift_pow bit_value 1 (by decide)]
+  all_goals norm_num [Z.pow]
+  all_goals omega
 
-theorem proof_of_concatenating_numbers_dp_safety_wit_28 : concatenating_numbers_dp_safety_wit_28 := by
-  unfold concatenating_numbers_dp_safety_wit_28
+
+theorem proof_of_concatenating_numbers_dp_safety_wit_32 : concatenating_numbers_dp_safety_wit_32 := by
+  unfold concatenating_numbers_dp_safety_wit_32
   right
   intro rows lens flat numbers_pre count_pre number_width_pre lengths_pre result_pre choices prior output state_count mask first position result_length PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
   have hWF : RowsWellFormed rows lens count_pre number_width_pre := rows_from_annotation rows lens count_pre number_width_pre PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  have hshift := shift_small first count_pre PreH13 PreH14 PreH4
+  have hr := signed_Lastnbits_range (Z.shiftl 1 first) 32 (by decide)
+  rw [hshift.1] at hr
+  change (-2147483648 : Int) ≤ Z.shiftl 1 first ∧ Z.shiftl 1 first < 2147483648 at hr
   split_pures <;> dump_pre_spatial
-  all_goals first
-    | assumption
-    | omega
-    | trivial
-    | (solve |
-        have hr := signed_Lastnbits_range (1*Z.pow 2 first) 32 (by decide)
-        change -2147483648≤signed_last_nbits (1*Z.pow 2 first) 32 ∧ signed_last_nbits (1*Z.pow 2 first) 32<2147483648 at hr
-        change signed_last_nbits (1*Z.pow 2 first) 32≤2147483647
-        omega
-      )
-    | (solve |
-        have hr := signed_Lastnbits_range (1*Z.pow 2 first) 32 (by decide)
-        change -2147483648≤signed_last_nbits (1*Z.pow 2 first) 32 ∧ signed_last_nbits (1*Z.pow 2 first) 32<2147483648 at hr
-        change (-2147483648:Int)≤signed_last_nbits (1*Z.pow 2 first) 32
-        omega
-      )
-    | (solve |
-        omega
-      )
-    | (solve |
-        omega
-      )
+  all_goals norm_num [Z.pow]
+  all_goals omega
+
 
 theorem proof_of_concatenating_numbers_dp_entail_wit_8 : concatenating_numbers_dp_entail_wit_8 := by
   unfold concatenating_numbers_dp_entail_wit_8
@@ -1286,11 +1265,6 @@ theorem proof_of_concatenating_numbers_dp_entail_wit_1 : concatenating_numbers_d
     · intro i hi
       rw [heq]
       exact decimal_rows_flat_row rows width i (by omega) hrows (by rw [hr]; exact hi)
-  have hcast : signed_last_nbits (Z.shiftl 1 count) 32 = Z.shiftl 1 count := by
-    apply signed_last_nbits_eq _ 32 (by decide)
-    change -2147483648 ≤ Z.shiftl 1 count ∧ Z.shiftl 1 count < 2147483648
-    omega
-  rw [hcast]
   have hsingle : ((&("best_first")) # Int |-> (-1 : Int)) |-- intArray.seg (&("best_first")) 0 1 [-1] := by
     have hs := intArray.seg_single (&("best_first")) 0 (-1 : Int)
     change (((&("best_first"))+0*sizeof(INT)) # Int |-> (-1 : Int)) |-- intArray.seg (&("best_first")) 0 1 [-1] at hs

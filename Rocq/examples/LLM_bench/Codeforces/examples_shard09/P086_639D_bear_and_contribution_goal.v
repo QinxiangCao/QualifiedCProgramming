@@ -3,6 +3,193 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P086_639D_bear_and_contribution_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i64; i32; i32; i64; i64;  * i64;  * i64;  * i64;  * i64], i64)%ctype :=
+  fun F =>
+ALL (contributions: (@list Z)),
+HoareFun ([ * i64; i32; i32; i64; i64;  * i64;  * i64;  * i64;  * i64], i64)%ctype
+  (fun '((_ as values), ((_ as n), ((_ as k), ((_ as b), ((_ as c), ((_ as shifted), ((_ as cand_t), ((_ as cand_base), (_ as heap))))))))) =>
+  (“ (2 <= k) ”
+  &&  “ (k <= ((@Zlength Z) (contributions))) ”
+  &&  “ (1 <= b) ”
+  &&  “ (b <= 1000) ”
+  &&  “ (1 <= c) ”
+  &&  “ (c <= 1000) ”
+  &&  “ (k <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((-1000000000) <= (Znth i contributions 0)) /\ ((Znth i contributions 0) <= 1000000000))) ”
+  &&  “ (n = ((@Zlength Z) (contributions))) ”
+  &&  (Int64Array.full values n contributions )
+  **  (Int64Array.full_shape shifted n )
+  **  (Int64Array.full_shape cand_t n )
+  **  (Int64Array.full_shape cand_base n )
+  **  (Int64Array.full_shape heap n )))
+  (fun '((_ as values), ((_ as n), ((_ as k), ((_ as b), ((_ as c), ((_ as shifted), ((_ as cand_t), ((_ as cand_base), (_ as heap))))))))) retval =>
+  (“ (Spec k b c contributions retval ) ”
+  &&  (Int64Array.full values n contributions )
+  **  (Int64Array.full_shape shifted n )
+  **  (Int64Array.full_shape cand_t n )
+  **  (Int64Array.full_shape cand_base n )
+  **  (Int64Array.full_shape heap n )))
+  F.
+End solver.
+Module sort_candidates.
+Definition default : naive_C_Rules.Spec ([ * i64;  * i64; i32], void)%ctype :=
+  fun F =>
+ALL (t0: (@list Z)),
+ALL (b0: (@list Z)),
+ALL (tlo: Z),
+ALL (thi: Z),
+ALL (blo: Z),
+ALL (bhi: Z),
+HoareFun ([ * i64;  * i64; i32], void)%ctype
+  (fun '((_ as cand_t), ((_ as cand_base), (_ as n))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (((@Zlength Z) (t0)) = n) ”
+  &&  “ (((@Zlength Z) (b0)) = n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((tlo <= (Znth i t0 0)) /\ ((Znth i t0 0) <= thi)) /\ (blo <= (Znth i b0 0))) /\ ((Znth i b0 0) <= bhi))) ”
+  &&  (Int64Array.full cand_t n t0 )
+  **  (Int64Array.full cand_base n b0 )))
+  (fun '((_ as cand_t), ((_ as cand_base), (_ as n))) (_ : unit) =>
+  (EX (t1: (@list Z))  (b1: (@list Z)) ,
+  “ (((@Zlength Z) (t1)) = n) ”
+  &&  “ (((@Zlength Z) (b1)) = n) ”
+  &&  “ (ZipPerm t0 b0 t1 b1 ) ”
+  &&  “ (Nondecreasing t1 ) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((tlo <= (Znth i t1 0)) /\ ((Znth i t1 0) <= thi)) /\ (blo <= (Znth i b1 0))) /\ ((Znth i b1 0) <= bhi))) ”
+  &&  (Int64Array.full cand_t n t1 )
+  **  (Int64Array.full cand_base n b1 )))
+  F.
+End sort_candidates.
+Module sift_candidates.
+Definition default : naive_C_Rules.Spec ([ * i64;  * i64; i32; i32], void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+ALL (t0: (@list Z)),
+ALL (b0: (@list Z)),
+ALL (tlo: Z),
+ALL (thi: Z),
+ALL (blo: Z),
+ALL (bhi: Z),
+HoareFun ([ * i64;  * i64; i32; i32], void)%ctype
+  (fun '((_ as cand_t), ((_ as cand_base), ((_ as root), (_ as hi)))) =>
+  (“ (0 <= root) ”
+  &&  “ (root <= hi) ”
+  &&  “ (hi < cap) ”
+  &&  “ (cap <= 200000) ”
+  &&  “ (((@Zlength Z) (t0)) = cap) ”
+  &&  “ (((@Zlength Z) (b0)) = cap) ”
+  &&  “ (HeapOrderedFrom t0 (hi + 1 ) (root + 1 ) ) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < cap)) -> ((((tlo <= (Znth i t0 0)) /\ ((Znth i t0 0) <= thi)) /\ (blo <= (Znth i b0 0))) /\ ((Znth i b0 0) <= bhi))) ”
+  &&  (Int64Array.full cand_t cap t0 )
+  **  (Int64Array.full cand_base cap b0 )))
+  (fun '((_ as cand_t), ((_ as cand_base), ((_ as root), (_ as hi)))) (_ : unit) =>
+  (EX (t1: (@list Z))  (b1: (@list Z)) ,
+  “ (((@Zlength Z) (t1)) = cap) ”
+  &&  “ (((@Zlength Z) (b1)) = cap) ”
+  &&  “ (HeapOrderedFrom t1 (hi + 1 ) root ) ”
+  &&  “ (ZipPerm t0 b0 t1 b1 ) ”
+  &&  “ (((@sublist Z) ((hi + 1 )) (cap) (t1)) = ((@sublist Z) ((hi + 1 )) (cap) (t0))) ”
+  &&  “ (((@sublist Z) ((hi + 1 )) (cap) (b1)) = ((@sublist Z) ((hi + 1 )) (cap) (b0))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < cap)) -> ((((tlo <= (Znth i t1 0)) /\ ((Znth i t1 0) <= thi)) /\ (blo <= (Znth i b1 0))) /\ ((Znth i b1 0) <= bhi))) ”
+  &&  (Int64Array.full cand_t cap t1 )
+  **  (Int64Array.full cand_base cap b1 )))
+  F.
+End sift_candidates.
+Module hpop.
+Definition default : naive_C_Rules.Spec ([ * i64;  * i32;  * i64], void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+ALL (l: (@list Z)),
+ALL (hs: Z),
+ALL (sm: Z),
+HoareFun ([ * i64;  * i32;  * i64], void)%ctype
+  (fun '((_ as heap), ((_ as hsize), (_ as hsum))) =>
+  (“ (1 <= hs) ”
+  &&  “ (hs <= cap) ”
+  &&  “ (cap <= 200000) ”
+  &&  “ (((@Zlength Z) (l)) = cap) ”
+  &&  “ (HeapOrdered l hs ) ”
+  &&  “ (sm = (ZSum (((@sublist Z) (0) (hs) (l))))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < hs)) -> (((-1000000000000) <= (Znth i l 0)) /\ ((Znth i l 0) <= 1000000000000))) ”
+  &&  “ ((-300000000000000000) <= sm) ”
+  &&  “ (sm <= 300000000000000000) ”
+  &&  (Int64Array.full heap cap l )
+  **  ((hsize) # Int  |-> hs)
+  **  ((hsum) # Int64  |-> sm)))
+  (fun '((_ as heap), ((_ as hsize), (_ as hsum))) (_ : unit) =>
+  (EX (l1: (@list Z)) ,
+  “ (((@Zlength Z) (l1)) = cap) ”
+  &&  “ (HeapOrdered l1 (hs - 1 ) ) ”
+  &&  “ (Permutation ((@sublist Z) (0) (hs) (l)) ((@cons Z) ((Znth 0 l 0)) (((@sublist Z) (0) ((hs - 1 )) (l1)))) ) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < hs)) -> ((Znth i l 0) <= (Znth 0 l 0))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < (hs - 1 ))) -> (((-1000000000000) <= (Znth i l1 0)) /\ ((Znth i l1 0) <= 1000000000000))) ”
+  &&  (Int64Array.full heap cap l1 )
+  **  ((hsize) # Int  |-> (hs - 1 ))
+  **  ((hsum) # Int64  |-> (sm - (Znth 0 l 0) ))))
+  F.
+End hpop.
+Module hpush.
+Definition default : naive_C_Rules.Spec ([ * i64;  * i32;  * i64; i64], void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+ALL (l: (@list Z)),
+ALL (hs: Z),
+ALL (sm: Z),
+HoareFun ([ * i64;  * i32;  * i64; i64], void)%ctype
+  (fun '((_ as heap), ((_ as hsize), ((_ as hsum), (_ as v)))) =>
+  (“ (0 <= hs) ”
+  &&  “ (hs < cap) ”
+  &&  “ (cap <= 200000) ”
+  &&  “ (((@Zlength Z) (l)) = cap) ”
+  &&  “ (HeapOrdered l hs ) ”
+  &&  “ (sm = (ZSum (((@sublist Z) (0) (hs) (l))))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < hs)) -> (((-1000000000000) <= (Znth i l 0)) /\ ((Znth i l 0) <= 1000000000000))) ”
+  &&  “ ((-1000000000000) <= v) ”
+  &&  “ (v <= 1000000000000) ”
+  &&  “ ((-300000000000000000) <= sm) ”
+  &&  “ (sm <= 300000000000000000) ”
+  &&  (Int64Array.full heap cap l )
+  **  ((hsize) # Int  |-> hs)
+  **  ((hsum) # Int64  |-> sm)))
+  (fun '((_ as heap), ((_ as hsize), ((_ as hsum), (_ as v)))) (_ : unit) =>
+  (EX (l1: (@list Z)) ,
+  “ (((@Zlength Z) (l1)) = cap) ”
+  &&  “ (HeapOrdered l1 (hs + 1 ) ) ”
+  &&  “ (Permutation ((@sublist Z) (0) ((hs + 1 )) (l1)) ((@cons Z) (v) (((@sublist Z) (0) (hs) (l)))) ) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < (hs + 1 ))) -> (((-1000000000000) <= (Znth i l1 0)) /\ ((Znth i l1 0) <= 1000000000000))) ”
+  &&  (Int64Array.full heap cap l1 )
+  **  ((hsize) # Int  |-> (hs + 1 ))
+  **  ((hsum) # Int64  |-> (sm + v ))))
+  F.
+End hpush.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module sort_candidates.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sort_candidates" ) ) Specs.sort_candidates.default.
+End sort_candidates.
+Module sift_candidates.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sift_candidates" ) ) Specs.sift_candidates.default.
+End sift_candidates.
+Module hpop.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "hpop" ) ) Specs.hpop.default.
+End hpop.
+Module hpush.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "hpush" ) ) Specs.hpush.default.
+End hpush.
+End FnPtrSpec.
+
 (*----- Function hpush -----*)
 
 Definition hpush_safety_wit_1 :=
@@ -3182,6 +3369,20 @@ forall (cap: Z) (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi:
   &&  “ ((INT_MIN) <= (((2 * root_2 ) + 1 ) + 1 )) ”
 .
 
+Definition sift_candidates_safety_wit_14 :=
+forall (cap: Z) (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (root: Z) (hi: Z) (t: (@list Z)) (b: (@list Z)) (root_2: Z)  (PreH1 : ((Znth ((2 * root_2 ) + 1 ) t 0) < (Znth (((2 * root_2 ) + 1 ) + 1 ) t 0))) (PreH2 : ((((2 * root_2 ) + 1 ) + 1 ) <= hi)) (PreH3 : (((2 * root_2 ) + 1 ) <= hi)) (PreH4 : (0 <= root)) (PreH5 : (root <= root_2)) (PreH6 : (root_2 <= hi)) (PreH7 : (hi < cap)) (PreH8 : (cap <= 200000)) (PreH9 : (((@Zlength Z) (t)) = cap)) (PreH10 : (((@Zlength Z) (b)) = cap)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < cap)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH12 : (SiftState t0 b0 t b (hi + 1 ) root root_2 )),
+  (Int64Array.full cand_t cap t )
+  **  ((( &( "child" ) )) # Int  |-> ((2 * root_2 ) + 1 ))
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "hi" ) )) # Int  |-> hi)
+  **  ((( &( "root" ) )) # Int  |-> root_2)
+  **  (Int64Array.full cand_base cap b )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition sift_candidates_entail_wit_1 :=
 (
 forall (cap: Z) (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (root: Z) (hi: Z)  (PreH1 : (0 <= root)) (PreH2 : (root <= hi)) (PreH3 : (hi < cap)) (PreH4 : (cap <= 200000)) (PreH5 : (((@Zlength Z) (t0)) = cap)) (PreH6 : (((@Zlength Z) (b0)) = cap)) (PreH7 : (HeapOrderedFrom t0 (hi + 1 ) (root + 1 ) )) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < cap)) -> ((((tlo <= (Znth i t0 0)) /\ ((Znth i t0 0) <= thi)) /\ (blo <= (Znth i b0 0))) /\ ((Znth i b0 0) <= bhi)))),
@@ -4390,16 +4591,16 @@ forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand
 .
 
 Definition sort_candidates_safety_wit_7 :=
-forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z)) (root: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (0 <= root)) (PreH4 : (root <= ((n ÷ 2 ) - 1 ))) (PreH5 : (root <= (n - 1 ))) (PreH6 : (((@Zlength Z) (t)) = n)) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH9 : (ZipPerm t0 b0 t b )) (PreH10 : (HeapOrderedFrom t ((n - 1 ) + 1 ) (root + 1 ) )),
-  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z)) (root: Z) (t1: (@list Z)) (b1: (@list Z))  (PreH1 : (((@Zlength Z) (t1)) = n)) (PreH2 : (((@Zlength Z) (b1)) = n)) (PreH3 : (HeapOrderedFrom t1 ((n - 1 ) + 1 ) root )) (PreH4 : (ZipPerm t b t1 b1 )) (PreH5 : (((@sublist Z) (((n - 1 ) + 1 )) (n) (t1)) = ((@sublist Z) (((n - 1 ) + 1 )) (n) (t)))) (PreH6 : (((@sublist Z) (((n - 1 ) + 1 )) (n) (b1)) = ((@sublist Z) (((n - 1 ) + 1 )) (n) (b)))) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((tlo <= (Znth i t1 0)) /\ ((Znth i t1 0) <= thi)) /\ (blo <= (Znth i b1 0))) /\ ((Znth i b1 0) <= bhi)))) (PreH8 : (0 <= n)) (PreH9 : (n <= 200000)) (PreH10 : (0 <= root)) (PreH11 : (root <= ((n ÷ 2 ) - 1 ))) (PreH12 : (root <= (n - 1 ))) (PreH13 : (((@Zlength Z) (t)) = n)) (PreH14 : (((@Zlength Z) (b)) = n)) (PreH15 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH16 : (ZipPerm t0 b0 t b )) (PreH17 : (HeapOrderedFrom t ((n - 1 ) + 1 ) (root + 1 ) )),
+  (Int64Array.full cand_t n t1 )
+  **  (Int64Array.full cand_base n b1 )
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
   **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "root" ) )) # Int  |-> root)
-  **  (Int64Array.full cand_t n t )
-  **  (Int64Array.full cand_base n b )
 |--
-  “ ((n - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n - 1 )) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition sort_candidates_safety_wit_8 :=
@@ -4411,11 +4612,24 @@ forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand
   **  (Int64Array.full cand_t n t )
   **  (Int64Array.full cand_base n b )
 |--
+  “ ((n - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (n - 1 )) ”
+.
+
+Definition sort_candidates_safety_wit_9 :=
+forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z)) (root: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (0 <= root)) (PreH4 : (root <= ((n ÷ 2 ) - 1 ))) (PreH5 : (root <= (n - 1 ))) (PreH6 : (((@Zlength Z) (t)) = n)) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH9 : (ZipPerm t0 b0 t b )) (PreH10 : (HeapOrderedFrom t ((n - 1 ) + 1 ) (root + 1 ) )),
+  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "root" ) )) # Int  |-> root)
+  **  (Int64Array.full cand_t n t )
+  **  (Int64Array.full cand_base n b )
+|--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_candidates_safety_wit_9 :=
+Definition sort_candidates_safety_wit_10 :=
 forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z))  (PreH1 : (0 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (((@Zlength Z) (t)) = n)) (PreH4 : (((@Zlength Z) (b)) = n)) (PreH5 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH6 : (ZipPerm t0 b0 t b )) (PreH7 : (HeapOrdered t n )) (PreH8 : (HeapSortState t n (n - 1 ) )),
   ((( &( "hi" ) )) # Int  |->_)
   **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
@@ -4428,7 +4642,7 @@ forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition sort_candidates_safety_wit_10 :=
+Definition sort_candidates_safety_wit_11 :=
 forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z))  (PreH1 : (0 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (((@Zlength Z) (t)) = n)) (PreH4 : (((@Zlength Z) (b)) = n)) (PreH5 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH6 : (ZipPerm t0 b0 t b )) (PreH7 : (HeapOrdered t n )) (PreH8 : (HeapSortState t n (n - 1 ) )),
   ((( &( "hi" ) )) # Int  |->_)
   **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
@@ -4441,7 +4655,7 @@ forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_candidates_safety_wit_11 :=
+Definition sort_candidates_safety_wit_12 :=
 forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z)) (hi: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((-1) <= hi)) (PreH4 : (hi <= (n - 1 ))) (PreH5 : (((@Zlength Z) (t)) = n)) (PreH6 : (((@Zlength Z) (b)) = n)) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH8 : (ZipPerm t0 b0 t b )) (PreH9 : (HeapOrdered t (hi + 1 ) )) (PreH10 : (HeapSortState t n hi )),
   ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
   **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
@@ -4454,7 +4668,7 @@ forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_candidates_safety_wit_12 :=
+Definition sort_candidates_safety_wit_13 :=
 forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z)) (hi: Z)  (PreH1 : (hi > 0)) (PreH2 : (0 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((-1) <= hi)) (PreH5 : (hi <= (n - 1 ))) (PreH6 : (((@Zlength Z) (t)) = n)) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH9 : (ZipPerm t0 b0 t b )) (PreH10 : (HeapOrdered t (hi + 1 ) )) (PreH11 : (HeapSortState t n hi )),
   ((( &( "v" ) )) # Int64  |->_)
   **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
@@ -4468,7 +4682,7 @@ forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_candidates_safety_wit_13 :=
+Definition sort_candidates_safety_wit_14 :=
 forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z)) (hi: Z)  (PreH1 : (hi > 0)) (PreH2 : (0 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((-1) <= hi)) (PreH5 : (hi <= (n - 1 ))) (PreH6 : (((@Zlength Z) (t)) = n)) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH9 : (ZipPerm t0 b0 t b )) (PreH10 : (HeapOrdered t (hi + 1 ) )) (PreH11 : (HeapSortState t n hi )),
   (Int64Array.full cand_t n t )
   **  ((( &( "v" ) )) # Int64  |-> (Znth 0 t 0))
@@ -4482,7 +4696,7 @@ forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_candidates_safety_wit_14 :=
+Definition sort_candidates_safety_wit_15 :=
 forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z)) (hi: Z)  (PreH1 : (hi > 0)) (PreH2 : (0 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((-1) <= hi)) (PreH5 : (hi <= (n - 1 ))) (PreH6 : (((@Zlength Z) (t)) = n)) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH9 : (ZipPerm t0 b0 t b )) (PreH10 : (HeapOrdered t (hi + 1 ) )) (PreH11 : (HeapSortState t n hi )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (hi) ((Znth 0 t 0)) (((@replace_Znth Z) (0) ((Znth hi t 0)) (t)))) )
   **  ((( &( "v" ) )) # Int64  |-> (Znth 0 t 0))
@@ -4496,7 +4710,7 @@ forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_candidates_safety_wit_15 :=
+Definition sort_candidates_safety_wit_16 :=
 forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z)) (hi: Z)  (PreH1 : (hi > 0)) (PreH2 : (0 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((-1) <= hi)) (PreH5 : (hi <= (n - 1 ))) (PreH6 : (((@Zlength Z) (t)) = n)) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH9 : (ZipPerm t0 b0 t b )) (PreH10 : (HeapOrdered t (hi + 1 ) )) (PreH11 : (HeapSortState t n hi )),
   (Int64Array.full cand_base n b )
   **  (Int64Array.full cand_t n ((@replace_Znth Z) (hi) ((Znth 0 t 0)) (((@replace_Znth Z) (0) ((Znth hi t 0)) (t)))) )
@@ -4510,7 +4724,7 @@ forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_candidates_safety_wit_16 :=
+Definition sort_candidates_safety_wit_17 :=
 forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z)) (hi: Z) (v: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= hi)) (PreH4 : (hi <= (n - 1 ))) (PreH5 : (v = (Znth hi b 0))) (PreH6 : (((@Zlength Z) (t)) = n)) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH9 : (ZipPerm t0 b0 t b )) (PreH10 : (HeapOrderedFrom t ((hi - 1 ) + 1 ) (0 + 1 ) )) (PreH11 : (HeapSortState t n (hi - 1 ) )),
   ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
   **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
@@ -4524,7 +4738,7 @@ forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand
   &&  “ ((INT_MIN) <= (hi - 1 )) ”
 .
 
-Definition sort_candidates_safety_wit_17 :=
+Definition sort_candidates_safety_wit_18 :=
 forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z)) (hi: Z) (v: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= hi)) (PreH4 : (hi <= (n - 1 ))) (PreH5 : (v = (Znth hi b 0))) (PreH6 : (((@Zlength Z) (t)) = n)) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH9 : (ZipPerm t0 b0 t b )) (PreH10 : (HeapOrderedFrom t ((hi - 1 ) + 1 ) (0 + 1 ) )) (PreH11 : (HeapSortState t n (hi - 1 ) )),
   ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
   **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
@@ -4538,7 +4752,7 @@ forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_candidates_safety_wit_18 :=
+Definition sort_candidates_safety_wit_19 :=
 forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z)) (hi: Z) (v: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= hi)) (PreH4 : (hi <= (n - 1 ))) (PreH5 : (v = (Znth hi b 0))) (PreH6 : (((@Zlength Z) (t)) = n)) (PreH7 : (((@Zlength Z) (b)) = n)) (PreH8 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH9 : (ZipPerm t0 b0 t b )) (PreH10 : (HeapOrderedFrom t ((hi - 1 ) + 1 ) (0 + 1 ) )) (PreH11 : (HeapSortState t n (hi - 1 ) )),
   ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
   **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
@@ -4552,7 +4766,7 @@ forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_candidates_safety_wit_19 :=
+Definition sort_candidates_safety_wit_20 :=
 forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z)) (hi: Z) (v: Z) (t1: (@list Z)) (b1: (@list Z))  (PreH1 : (((@Zlength Z) (t1)) = n)) (PreH2 : (((@Zlength Z) (b1)) = n)) (PreH3 : (HeapOrderedFrom t1 ((hi - 1 ) + 1 ) 0 )) (PreH4 : (ZipPerm t b t1 b1 )) (PreH5 : (((@sublist Z) (((hi - 1 ) + 1 )) (n) (t1)) = ((@sublist Z) (((hi - 1 ) + 1 )) (n) (t)))) (PreH6 : (((@sublist Z) (((hi - 1 ) + 1 )) (n) (b1)) = ((@sublist Z) (((hi - 1 ) + 1 )) (n) (b)))) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((tlo <= (Znth i t1 0)) /\ ((Znth i t1 0) <= thi)) /\ (blo <= (Znth i b1 0))) /\ ((Znth i b1 0) <= bhi)))) (PreH8 : (0 <= n)) (PreH9 : (n <= 200000)) (PreH10 : (1 <= hi)) (PreH11 : (hi <= (n - 1 ))) (PreH12 : (v = (Znth hi b 0))) (PreH13 : (((@Zlength Z) (t)) = n)) (PreH14 : (((@Zlength Z) (b)) = n)) (PreH15 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH16 : (ZipPerm t0 b0 t b )) (PreH17 : (HeapOrderedFrom t ((hi - 1 ) + 1 ) (0 + 1 ) )) (PreH18 : (HeapSortState t n (hi - 1 ) )),
   (Int64Array.full cand_t n t1 )
   **  (Int64Array.full cand_base n b1 )
@@ -4563,6 +4777,19 @@ forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand
 |--
   “ ((hi - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (hi - 1 )) ”
+.
+
+Definition sort_candidates_safety_wit_21 :=
+forall (t0: (@list Z)) (b0: (@list Z)) (tlo: Z) (thi: Z) (blo: Z) (bhi: Z) (cand_t: Z) (cand_base: Z) (n: Z) (t: (@list Z)) (b: (@list Z)) (hi: Z) (v: Z) (t1: (@list Z)) (b1: (@list Z))  (PreH1 : (((@Zlength Z) (t1)) = n)) (PreH2 : (((@Zlength Z) (b1)) = n)) (PreH3 : (HeapOrderedFrom t1 ((hi - 1 ) + 1 ) 0 )) (PreH4 : (ZipPerm t b t1 b1 )) (PreH5 : (((@sublist Z) (((hi - 1 ) + 1 )) (n) (t1)) = ((@sublist Z) (((hi - 1 ) + 1 )) (n) (t)))) (PreH6 : (((@sublist Z) (((hi - 1 ) + 1 )) (n) (b1)) = ((@sublist Z) (((hi - 1 ) + 1 )) (n) (b)))) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((tlo <= (Znth i t1 0)) /\ ((Znth i t1 0) <= thi)) /\ (blo <= (Znth i b1 0))) /\ ((Znth i b1 0) <= bhi)))) (PreH8 : (0 <= n)) (PreH9 : (n <= 200000)) (PreH10 : (1 <= hi)) (PreH11 : (hi <= (n - 1 ))) (PreH12 : (v = (Znth hi b 0))) (PreH13 : (((@Zlength Z) (t)) = n)) (PreH14 : (((@Zlength Z) (b)) = n)) (PreH15 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((tlo <= (Znth q t 0)) /\ ((Znth q t 0) <= thi)) /\ (blo <= (Znth q b 0))) /\ ((Znth q b 0) <= bhi)))) (PreH16 : (ZipPerm t0 b0 t b )) (PreH17 : (HeapOrderedFrom t ((hi - 1 ) + 1 ) (0 + 1 ) )) (PreH18 : (HeapSortState t n (hi - 1 ) )),
+  (Int64Array.full cand_t n t1 )
+  **  (Int64Array.full cand_base n b1 )
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "hi" ) )) # Int  |-> hi)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition sort_candidates_entail_wit_1 :=
@@ -5376,6 +5603,30 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
 
 Definition solver_safety_wit_12 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (best = (-1))) (PreH15 : (0 <= i)) (PreH16 : (i <= n)) (PreH17 : (((@Zlength Z) (sh)) = n)) (PreH18 : (((@Zlength Z) (ct)) = n)) (PreH19 : (((@Zlength Z) (cb)) = n)) (PreH20 : (((@Zlength Z) (hl)) = n)) (PreH21 : (ShiftedPrefix contributions sh i )),
+  (Int64Array.full shifted n ((@replace_Znth Z) (i) (((Znth i contributions 0) + 2000000000 )) (sh)) )
+  **  (Int64Array.full values n contributions )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64Array.full cand_t n ct )
+  **  (Int64Array.full cand_base n cb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_13 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (best = (-1))) (PreH15 : (0 <= i)) (PreH16 : (i <= n)) (PreH17 : (((@Zlength Z) (sh)) = n)) (PreH18 : (((@Zlength Z) (ct)) = n)) (PreH19 : (((@Zlength Z) (cb)) = n)) (PreH20 : (((@Zlength Z) (hl)) = n)) (PreH21 : (ShiftedPrefix contributions sh i )),
   (Int64Array.full values n contributions )
   **  ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -5398,7 +5649,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= ((Znth i contributions 0) + 2000000000 )) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_14 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (best = (-1))) (PreH15 : (0 <= i)) (PreH16 : (i <= n)) (PreH17 : (((@Zlength Z) (sh)) = n)) (PreH18 : (((@Zlength Z) (ct)) = n)) (PreH19 : (((@Zlength Z) (cb)) = n)) (PreH20 : (((@Zlength Z) (hl)) = n)) (PreH21 : (ShiftedPrefix contributions sh i )),
   (Int64Array.full values n contributions )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -5422,7 +5673,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= 2000000000) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_15 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (best: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (best = (-1))) (PreH15 : (0 <= i)) (PreH16 : (i <= n)) (PreH17 : (((@Zlength Z) (sh)) = n)) (PreH18 : (((@Zlength Z) (ct)) = n)) (PreH19 : (((@Zlength Z) (cb)) = n)) (PreH20 : (((@Zlength Z) (hl)) = n)) (PreH21 : (ShiftedPrefix contributions sh i )),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -5446,7 +5697,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_16 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j <= 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (((@Zlength Z) (sh)) = n)) (PreH18 : (((@Zlength Z) (ct)) = n)) (PreH19 : (((@Zlength Z) (cb)) = n)) (PreH20 : (((@Zlength Z) (hl)) = n)) (PreH21 : (ShiftedPrefix contributions sh n )) (PreH22 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH23 : (ResidueBest contributions k b c j best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -5470,7 +5721,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= 5) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_17 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j <= 5)) (PreH15 : (best = (-1))) (PreH16 : (((@Zlength Z) (sh)) = n)) (PreH17 : (((@Zlength Z) (ct)) = n)) (PreH18 : (((@Zlength Z) (cb)) = n)) (PreH19 : (((@Zlength Z) (hl)) = n)) (PreH20 : (ShiftedPrefix contributions sh n )) (PreH21 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH22 : (ResidueBest contributions k b c j best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -5494,7 +5745,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= 5) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_18 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (j < 5)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j <= 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (((@Zlength Z) (sh)) = n)) (PreH19 : (((@Zlength Z) (ct)) = n)) (PreH20 : (((@Zlength Z) (cb)) = n)) (PreH21 : (((@Zlength Z) (hl)) = n)) (PreH22 : (ShiftedPrefix contributions sh n )) (PreH23 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH24 : (ResidueBest contributions k b c j best )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -5519,7 +5770,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_19 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (j < 5)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j <= 5)) (PreH16 : (best = (-1))) (PreH17 : (((@Zlength Z) (sh)) = n)) (PreH18 : (((@Zlength Z) (ct)) = n)) (PreH19 : (((@Zlength Z) (cb)) = n)) (PreH20 : (((@Zlength Z) (hl)) = n)) (PreH21 : (ShiftedPrefix contributions sh n )) (PreH22 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH23 : (ResidueBest contributions k b c j best )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -5544,7 +5795,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_20 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
   **  ((( &( "rem" ) )) # Int64  |->_)
@@ -5570,7 +5821,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ (5 <> 0) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_21 :=
 (
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
@@ -5622,7 +5873,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= (((j - (Znth i sh 0) ) % ( 5 ) ) + 5 )) ”
 ).
 
-Definition solver_safety_wit_20_split_goal_1 :=
+Definition solver_safety_wit_21_split_goal_1 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
   **  ((( &( "rem" ) )) # Int64  |->_)
@@ -5647,7 +5898,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_20_split_goal_2 :=
+Definition solver_safety_wit_21_split_goal_2 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
   **  ((( &( "rem" ) )) # Int64  |->_)
@@ -5672,7 +5923,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((INT64_MIN) <= (((j - (Znth i sh 0) ) % ( 5 ) ) + 5 )) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_22 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
   **  ((( &( "rem" ) )) # Int64  |->_)
@@ -5698,7 +5949,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ (5 <> 0) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_23 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
   **  ((( &( "rem" ) )) # Int64  |->_)
@@ -5722,32 +5973,6 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
 |--
   “ ((j - (Znth i sh 0) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (j - (Znth i sh 0) )) ”
-.
-
-Definition solver_safety_wit_23 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
-  (Int64Array.full shifted n sh )
-  **  ((( &( "rem" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full cand_t n ct )
-  **  (Int64Array.full cand_base n cb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (5 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 5) ”
 .
 
 Definition solver_safety_wit_24 :=
@@ -5803,6 +6028,32 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
 .
 
 Definition solver_safety_wit_26 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full shifted n sh )
+  **  ((( &( "rem" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full cand_t n ct )
+  **  (Int64Array.full cand_base n cb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (5 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 5) ”
+.
+
+Definition solver_safety_wit_27 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
   **  ((( &( "rem" ) )) # Int64  |->_)
@@ -5828,7 +6079,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ (5 <> 0) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_28 :=
 (
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
@@ -5880,7 +6131,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= (((j - (Znth i sh 0) ) % ( 5 ) ) + 5 )) ”
 ).
 
-Definition solver_safety_wit_27_split_goal_1 :=
+Definition solver_safety_wit_28_split_goal_1 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
   **  ((( &( "rem" ) )) # Int64  |->_)
@@ -5905,7 +6156,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_27_split_goal_2 :=
+Definition solver_safety_wit_28_split_goal_2 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
   **  ((( &( "rem" ) )) # Int64  |->_)
@@ -5930,7 +6181,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((INT64_MIN) <= (((j - (Znth i sh 0) ) % ( 5 ) ) + 5 )) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_29 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
   **  ((( &( "rem" ) )) # Int64  |->_)
@@ -5956,7 +6207,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ (5 <> 0) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_30 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
   **  ((( &( "rem" ) )) # Int64  |->_)
@@ -5980,32 +6231,6 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
 |--
   “ ((j - (Znth i sh 0) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (j - (Znth i sh 0) )) ”
-.
-
-Definition solver_safety_wit_30 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
-  (Int64Array.full shifted n sh )
-  **  ((( &( "rem" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full cand_t n ct )
-  **  (Int64Array.full cand_base n cb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (5 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 5) ”
 .
 
 Definition solver_safety_wit_31 :=
@@ -6061,11 +6286,9 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
 .
 
 Definition solver_safety_wit_33 :=
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
-  **  ((( &( "tp" ) )) # Int64  |->_)
-  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
+  **  ((( &( "rem" ) )) # Int64  |->_)
   **  ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -6084,91 +6307,13 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   **  (Int64Array.full cand_base n cb )
   **  (Int64Array.full heap n hl )
 |--
-  “ (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) ”
-) \/
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
-  (Int64Array.full shifted n sh )
-  **  ((( &( "tp" ) )) # Int64  |->_)
-  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full cand_t n ct )
-  **  (Int64Array.full cand_base n cb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) ”
-).
-
-Definition solver_safety_wit_33_split_goal_1 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
-  (Int64Array.full shifted n sh )
-  **  ((( &( "tp" ) )) # Int64  |->_)
-  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full cand_t n ct )
-  **  (Int64Array.full cand_base n cb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) <= INT64_MAX) ”
-.
-
-Definition solver_safety_wit_33_split_goal_2 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
-  (Int64Array.full shifted n sh )
-  **  ((( &( "tp" ) )) # Int64  |->_)
-  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full cand_t n ct )
-  **  (Int64Array.full cand_base n cb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((INT64_MIN) <= ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) ”
+  “ (5 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 5) ”
 .
 
 Definition solver_safety_wit_34 :=
 (
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
   **  ((( &( "tp" ) )) # Int64  |->_)
   **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
@@ -6194,7 +6339,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) ”
 ) \/
 (
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
   **  ((( &( "tp" ) )) # Int64  |->_)
   **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
@@ -6221,7 +6366,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
 ).
 
 Definition solver_safety_wit_34_split_goal_1 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
   **  ((( &( "tp" ) )) # Int64  |->_)
   **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
@@ -6247,7 +6392,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
 .
 
 Definition solver_safety_wit_34_split_goal_2 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full shifted n sh )
   **  ((( &( "tp" ) )) # Int64  |->_)
   **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
@@ -6274,10 +6419,9 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
 
 Definition solver_safety_wit_35 :=
 (
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
-  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
-  **  (Int64Array.full shifted n sh )
-  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full shifted n sh )
+  **  ((( &( "tp" ) )) # Int64  |->_)
   **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
   **  ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6293,17 +6437,17 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   **  ((( &( "best" ) )) # Int64  |-> best)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (Int64Array.full values n contributions )
+  **  (Int64Array.full cand_t n ct )
   **  (Int64Array.full cand_base n cb )
   **  (Int64Array.full heap n hl )
 |--
-  “ (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) ”
+  “ (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) ”
 ) \/
 (
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
-  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
-  **  (Int64Array.full shifted n sh )
-  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full shifted n sh )
+  **  ((( &( "tp" ) )) # Int64  |->_)
   **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
   **  ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6319,18 +6463,18 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   **  ((( &( "best" ) )) # Int64  |-> best)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (Int64Array.full values n contributions )
+  **  (Int64Array.full cand_t n ct )
   **  (Int64Array.full cand_base n cb )
   **  (Int64Array.full heap n hl )
 |--
-  “ (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) ”
+  “ (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) ”
 ).
 
 Definition solver_safety_wit_35_split_goal_1 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
-  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
-  **  (Int64Array.full shifted n sh )
-  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full shifted n sh )
+  **  ((( &( "tp" ) )) # Int64  |->_)
   **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
   **  ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6346,17 +6490,17 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   **  ((( &( "best" ) )) # Int64  |-> best)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (Int64Array.full values n contributions )
+  **  (Int64Array.full cand_t n ct )
   **  (Int64Array.full cand_base n cb )
   **  (Int64Array.full heap n hl )
 |--
-  “ (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) ) <= INT64_MAX) ”
+  “ (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) <= INT64_MAX) ”
 .
 
 Definition solver_safety_wit_35_split_goal_2 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
-  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
-  **  (Int64Array.full shifted n sh )
-  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full shifted n sh )
+  **  ((( &( "tp" ) )) # Int64  |->_)
   **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
   **  ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6372,10 +6516,11 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   **  ((( &( "best" ) )) # Int64  |-> best)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (Int64Array.full values n contributions )
+  **  (Int64Array.full cand_t n ct )
   **  (Int64Array.full cand_base n cb )
   **  (Int64Array.full heap n hl )
 |--
-  “ ((INT64_MIN) <= ((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) ”
+  “ ((INT64_MIN) <= ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) ”
 .
 
 Definition solver_safety_wit_36 :=
@@ -6402,6 +6547,112 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   **  (Int64Array.full cand_base n cb )
   **  (Int64Array.full heap n hl )
 |--
+  “ (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) ”
+) \/
+(
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
+  **  (Int64Array.full shifted n sh )
+  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
+  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full cand_base n cb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) ”
+).
+
+Definition solver_safety_wit_36_split_goal_1 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
+  **  (Int64Array.full shifted n sh )
+  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
+  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full cand_base n cb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) ) <= INT64_MAX) ”
+.
+
+Definition solver_safety_wit_36_split_goal_2 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
+  **  (Int64Array.full shifted n sh )
+  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
+  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full cand_base n cb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((INT64_MIN) <= ((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) ”
+.
+
+Definition solver_safety_wit_37 :=
+(
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
+  **  (Int64Array.full shifted n sh )
+  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
+  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full cand_base n cb )
+  **  (Int64Array.full heap n hl )
+|--
   “ ((((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W )) ”
 ) \/
@@ -6432,7 +6683,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W )) ”
 ).
 
-Definition solver_safety_wit_36_split_goal_1 :=
+Definition solver_safety_wit_37_split_goal_1 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
   **  (Int64Array.full shifted n sh )
@@ -6458,7 +6709,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_36_split_goal_2 :=
+Definition solver_safety_wit_37_split_goal_2 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
   **  (Int64Array.full shifted n sh )
@@ -6484,7 +6735,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((INT64_MIN) <= (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W )) ”
 .
 
-Definition solver_safety_wit_37 :=
+Definition solver_safety_wit_38 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
   **  (Int64Array.full shifted n sh )
@@ -6511,7 +6762,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ (5 <> 0) ”
 .
 
-Definition solver_safety_wit_38 :=
+Definition solver_safety_wit_39 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
   **  (Int64Array.full shifted n sh )
@@ -6538,7 +6789,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j )) ”
 .
 
-Definition solver_safety_wit_39 :=
+Definition solver_safety_wit_40 :=
 (
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
@@ -6592,7 +6843,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= (((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c )) ”
 ).
 
-Definition solver_safety_wit_39_split_goal_1 :=
+Definition solver_safety_wit_40_split_goal_1 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
   **  (Int64Array.full shifted n sh )
@@ -6618,7 +6869,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_39_split_goal_2 :=
+Definition solver_safety_wit_40_split_goal_2 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
   **  (Int64Array.full shifted n sh )
@@ -6644,7 +6895,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((INT64_MIN) <= (((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c )) ”
 .
 
-Definition solver_safety_wit_40 :=
+Definition solver_safety_wit_41 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
   **  (Int64Array.full shifted n sh )
@@ -6669,112 +6920,6 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
 |--
   “ (5 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 5) ”
-.
-
-Definition solver_safety_wit_41 :=
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
-  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
-  **  (Int64Array.full shifted n sh )
-  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
-  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full cand_base n cb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) ”
-) \/
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
-  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
-  **  (Int64Array.full shifted n sh )
-  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
-  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full cand_base n cb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) ”
-).
-
-Definition solver_safety_wit_41_split_goal_1 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
-  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
-  **  (Int64Array.full shifted n sh )
-  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
-  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full cand_base n cb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) ) <= INT64_MAX) ”
-.
-
-Definition solver_safety_wit_41_split_goal_2 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
-  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
-  **  (Int64Array.full shifted n sh )
-  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
-  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full cand_base n cb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((INT64_MIN) <= ((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) ”
 .
 
 Definition solver_safety_wit_42 :=
@@ -6801,6 +6946,112 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   **  (Int64Array.full cand_base n cb )
   **  (Int64Array.full heap n hl )
 |--
+  “ (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) ”
+) \/
+(
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
+  **  (Int64Array.full shifted n sh )
+  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
+  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full cand_base n cb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) ”
+).
+
+Definition solver_safety_wit_42_split_goal_1 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
+  **  (Int64Array.full shifted n sh )
+  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
+  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full cand_base n cb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) ) <= INT64_MAX) ”
+.
+
+Definition solver_safety_wit_42_split_goal_2 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
+  **  (Int64Array.full shifted n sh )
+  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
+  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full cand_base n cb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((INT64_MIN) <= ((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) ”
+.
+
+Definition solver_safety_wit_43 :=
+(
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
+  **  (Int64Array.full shifted n sh )
+  **  ((( &( "tp" ) )) # Int64  |-> ((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ))
+  **  ((( &( "rem" ) )) # Int64  |-> ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ))
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full cand_base n cb )
+  **  (Int64Array.full heap n hl )
+|--
   “ ((((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W )) ”
 ) \/
@@ -6831,7 +7082,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W )) ”
 ).
 
-Definition solver_safety_wit_42_split_goal_1 :=
+Definition solver_safety_wit_43_split_goal_1 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
   **  (Int64Array.full shifted n sh )
@@ -6857,7 +7108,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_42_split_goal_2 :=
+Definition solver_safety_wit_43_split_goal_2 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
   **  (Int64Array.full shifted n sh )
@@ -6883,7 +7134,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((INT64_MIN) <= (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W )) ”
 .
 
-Definition solver_safety_wit_43 :=
+Definition solver_safety_wit_44 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
   **  (Int64Array.full shifted n sh )
@@ -6910,7 +7161,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ (5 <> 0) ”
 .
 
-Definition solver_safety_wit_44 :=
+Definition solver_safety_wit_45 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
   **  (Int64Array.full shifted n sh )
@@ -6937,7 +7188,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j )) ”
 .
 
-Definition solver_safety_wit_45 :=
+Definition solver_safety_wit_46 :=
 (
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
@@ -6991,7 +7242,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= (((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c )) ”
 ).
 
-Definition solver_safety_wit_45_split_goal_1 :=
+Definition solver_safety_wit_46_split_goal_1 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
   **  (Int64Array.full shifted n sh )
@@ -7017,7 +7268,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_45_split_goal_2 :=
+Definition solver_safety_wit_46_split_goal_2 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
   **  (Int64Array.full shifted n sh )
@@ -7043,7 +7294,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((INT64_MIN) <= (((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c )) ”
 .
 
-Definition solver_safety_wit_46 :=
+Definition solver_safety_wit_47 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
   **  (Int64Array.full shifted n sh )
@@ -7070,7 +7321,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= 5) ”
 .
 
-Definition solver_safety_wit_47 :=
+Definition solver_safety_wit_48 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_base n ((@replace_Znth Z) (i) (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) (cb)) )
   **  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
@@ -7095,7 +7346,32 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_48 :=
+Definition solver_safety_wit_49 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (((@Zlength Z) (sh)) = n)) (PreH21 : (((@Zlength Z) (ct)) = n)) (PreH22 : (((@Zlength Z) (cb)) = n)) (PreH23 : (((@Zlength Z) (hl)) = n)) (PreH24 : (ShiftedPrefix contributions sh n )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH26 : (CandPrefix sh j W c i ct cb )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full cand_base n ((@replace_Znth Z) (i) (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) (cb)) )
+  **  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
+  **  (Int64Array.full shifted n sh )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_50 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
   (Int64Array.full cand_base n ((@replace_Znth Z) (i) (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) (cb)) )
   **  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
@@ -7120,60 +7396,11 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_49 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (((@Zlength Z) (sh)) = n)) (PreH18 : (((@Zlength Z) (ct)) = n)) (PreH19 : (((@Zlength Z) (cb)) = n)) (PreH20 : (((@Zlength Z) (hl)) = n)) (PreH21 : (((@Zlength Z) (st)) = n)) (PreH22 : (((@Zlength Z) (sb)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c n ct cb )) (PreH26 : (ZipPerm ct cb st sb )) (PreH27 : (Nondecreasing st )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH29 : (ResidueBest contributions k b c j best )),
-  ((( &( "hsize" ) )) # Int  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_t n st )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition solver_safety_wit_50 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (((@Zlength Z) (sh)) = n)) (PreH17 : (((@Zlength Z) (ct)) = n)) (PreH18 : (((@Zlength Z) (cb)) = n)) (PreH19 : (((@Zlength Z) (hl)) = n)) (PreH20 : (((@Zlength Z) (st)) = n)) (PreH21 : (((@Zlength Z) (sb)) = n)) (PreH22 : (ShiftedPrefix contributions sh n )) (PreH23 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH24 : (CandPrefix sh j W c n ct cb )) (PreH25 : (ZipPerm ct cb st sb )) (PreH26 : (Nondecreasing st )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
-  ((( &( "hsize" ) )) # Int  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_t n st )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
 Definition solver_safety_wit_51 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (((@Zlength Z) (sh)) = n)) (PreH18 : (((@Zlength Z) (ct)) = n)) (PreH19 : (((@Zlength Z) (cb)) = n)) (PreH20 : (((@Zlength Z) (hl)) = n)) (PreH21 : (((@Zlength Z) (st)) = n)) (PreH22 : (((@Zlength Z) (sb)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c n ct cb )) (PreH26 : (ZipPerm ct cb st sb )) (PreH27 : (Nondecreasing st )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH29 : (ResidueBest contributions k b c j best )),
-  ((( &( "hsum" ) )) # Int64  |->_)
-  **  ((( &( "hsize" ) )) # Int  |-> 0)
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Z) (sh)) = n)) (PreH20 : (((@Zlength Z) (ct)) = n)) (PreH21 : (((@Zlength Z) (cb)) = n)) (PreH22 : (((@Zlength Z) (hl)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c i ct cb )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((((1000000000 <= (Znth q ct 0)) /\ ((Znth q ct 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q cb 0))) /\ ((Znth q cb 0) <= 4000)))) (PreH27 : (ResidueBest contributions k b c j best )),
+  (Int64Array.full cand_base n ((@replace_Znth Z) (i) (((((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) * c ) - (((((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) ) - j ) ÷ 5 ) * W ) )) (cb)) )
+  **  (Int64Array.full cand_t n ((@replace_Znth Z) (i) (((Znth i sh 0) + ((((j - (Znth i sh 0) ) % ( 5 ) ) + 5 ) % ( 5 ) ) )) (ct)) )
+  **  (Int64Array.full shifted n sh )
   **  ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -7186,20 +7413,17 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   **  ((( &( "W" ) )) # Int64  |-> W)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
   **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_t n st )
-  **  (Int64Array.full cand_base n sb )
   **  (Int64Array.full heap n hl )
 |--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_52 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (((@Zlength Z) (sh)) = n)) (PreH17 : (((@Zlength Z) (ct)) = n)) (PreH18 : (((@Zlength Z) (cb)) = n)) (PreH19 : (((@Zlength Z) (hl)) = n)) (PreH20 : (((@Zlength Z) (st)) = n)) (PreH21 : (((@Zlength Z) (sb)) = n)) (PreH22 : (ShiftedPrefix contributions sh n )) (PreH23 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH24 : (CandPrefix sh j W c n ct cb )) (PreH25 : (ZipPerm ct cb st sb )) (PreH26 : (Nondecreasing st )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
-  ((( &( "hsum" ) )) # Int64  |->_)
-  **  ((( &( "hsize" ) )) # Int  |-> 0)
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (((@Zlength Z) (sh)) = n)) (PreH18 : (((@Zlength Z) (ct)) = n)) (PreH19 : (((@Zlength Z) (cb)) = n)) (PreH20 : (((@Zlength Z) (hl)) = n)) (PreH21 : (((@Zlength Z) (st)) = n)) (PreH22 : (((@Zlength Z) (sb)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c n ct cb )) (PreH26 : (ZipPerm ct cb st sb )) (PreH27 : (Nondecreasing st )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH29 : (ResidueBest contributions k b c j best )),
+  ((( &( "hsize" ) )) # Int  |->_)
   **  ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -7223,10 +7447,8 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
 .
 
 Definition solver_safety_wit_53 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (((@Zlength Z) (sh)) = n)) (PreH18 : (((@Zlength Z) (ct)) = n)) (PreH19 : (((@Zlength Z) (cb)) = n)) (PreH20 : (((@Zlength Z) (hl)) = n)) (PreH21 : (((@Zlength Z) (st)) = n)) (PreH22 : (((@Zlength Z) (sb)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c n ct cb )) (PreH26 : (ZipPerm ct cb st sb )) (PreH27 : (Nondecreasing st )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH29 : (ResidueBest contributions k b c j best )),
-  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "hsum" ) )) # Int64  |-> 0)
-  **  ((( &( "hsize" ) )) # Int  |-> 0)
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (((@Zlength Z) (sh)) = n)) (PreH17 : (((@Zlength Z) (ct)) = n)) (PreH18 : (((@Zlength Z) (cb)) = n)) (PreH19 : (((@Zlength Z) (hl)) = n)) (PreH20 : (((@Zlength Z) (st)) = n)) (PreH21 : (((@Zlength Z) (sb)) = n)) (PreH22 : (ShiftedPrefix contributions sh n )) (PreH23 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH24 : (CandPrefix sh j W c n ct cb )) (PreH25 : (ZipPerm ct cb st sb )) (PreH26 : (Nondecreasing st )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
+  ((( &( "hsize" ) )) # Int  |->_)
   **  ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -7250,9 +7472,8 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
 .
 
 Definition solver_safety_wit_54 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (((@Zlength Z) (sh)) = n)) (PreH17 : (((@Zlength Z) (ct)) = n)) (PreH18 : (((@Zlength Z) (cb)) = n)) (PreH19 : (((@Zlength Z) (hl)) = n)) (PreH20 : (((@Zlength Z) (st)) = n)) (PreH21 : (((@Zlength Z) (sb)) = n)) (PreH22 : (ShiftedPrefix contributions sh n )) (PreH23 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH24 : (CandPrefix sh j W c n ct cb )) (PreH25 : (ZipPerm ct cb st sb )) (PreH26 : (Nondecreasing st )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
-  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "hsum" ) )) # Int64  |-> 0)
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (((@Zlength Z) (sh)) = n)) (PreH18 : (((@Zlength Z) (ct)) = n)) (PreH19 : (((@Zlength Z) (cb)) = n)) (PreH20 : (((@Zlength Z) (hl)) = n)) (PreH21 : (((@Zlength Z) (st)) = n)) (PreH22 : (((@Zlength Z) (sb)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c n ct cb )) (PreH26 : (ZipPerm ct cb st sb )) (PreH27 : (Nondecreasing st )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH29 : (ResidueBest contributions k b c j best )),
+  ((( &( "hsum" ) )) # Int64  |->_)
   **  ((( &( "hsize" ) )) # Int  |-> 0)
   **  ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -7277,6 +7498,86 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
 .
 
 Definition solver_safety_wit_55 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (((@Zlength Z) (sh)) = n)) (PreH17 : (((@Zlength Z) (ct)) = n)) (PreH18 : (((@Zlength Z) (cb)) = n)) (PreH19 : (((@Zlength Z) (hl)) = n)) (PreH20 : (((@Zlength Z) (st)) = n)) (PreH21 : (((@Zlength Z) (sb)) = n)) (PreH22 : (ShiftedPrefix contributions sh n )) (PreH23 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH24 : (CandPrefix sh j W c n ct cb )) (PreH25 : (ZipPerm ct cb st sb )) (PreH26 : (Nondecreasing st )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
+  ((( &( "hsum" ) )) # Int64  |->_)
+  **  ((( &( "hsize" ) )) # Int  |-> 0)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_t n st )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition solver_safety_wit_56 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (((@Zlength Z) (sh)) = n)) (PreH18 : (((@Zlength Z) (ct)) = n)) (PreH19 : (((@Zlength Z) (cb)) = n)) (PreH20 : (((@Zlength Z) (hl)) = n)) (PreH21 : (((@Zlength Z) (st)) = n)) (PreH22 : (((@Zlength Z) (sb)) = n)) (PreH23 : (ShiftedPrefix contributions sh n )) (PreH24 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH25 : (CandPrefix sh j W c n ct cb )) (PreH26 : (ZipPerm ct cb st sb )) (PreH27 : (Nondecreasing st )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH29 : (ResidueBest contributions k b c j best )),
+  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "hsum" ) )) # Int64  |-> 0)
+  **  ((( &( "hsize" ) )) # Int  |-> 0)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_t n st )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition solver_safety_wit_57 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (((@Zlength Z) (sh)) = n)) (PreH17 : (((@Zlength Z) (ct)) = n)) (PreH18 : (((@Zlength Z) (cb)) = n)) (PreH19 : (((@Zlength Z) (hl)) = n)) (PreH20 : (((@Zlength Z) (st)) = n)) (PreH21 : (((@Zlength Z) (sb)) = n)) (PreH22 : (ShiftedPrefix contributions sh n )) (PreH23 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH24 : (CandPrefix sh j W c n ct cb )) (PreH25 : (ZipPerm ct cb st sb )) (PreH26 : (Nondecreasing st )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH28 : (ResidueBest contributions k b c j best )),
+  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "hsum" ) )) # Int64  |-> 0)
+  **  ((( &( "hsize" ) )) # Int  |-> 0)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_t n st )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition solver_safety_wit_58 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z) (l1: (@list Z))  (PreH1 : ((k + 1 ) <= k)) (PreH2 : (((@Zlength Z) (l1)) = n)) (PreH3 : (HeapOrdered l1 (k + 1 ) )) (PreH4 : (Permutation ((@sublist Z) (0) ((k + 1 )) (l1)) ((@cons Z) ((Znth i sb 0)) (((@sublist Z) (0) (k) (hl)))) )) (PreH5 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < (k + 1 ))) -> (((-1000000000000) <= (Znth i_2 l1 0)) /\ ((Znth i_2 l1 0) <= 1000000000000)))) (PreH6 : (i < n)) (PreH7 : (2 <= k)) (PreH8 : (k <= n)) (PreH9 : (n <= 200000)) (PreH10 : (n = ((@Zlength Z) (contributions)))) (PreH11 : (1 <= b)) (PreH12 : (b <= 1000)) (PreH13 : (1 <= c)) (PreH14 : (c <= 1000)) (PreH15 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH16 : (W = (WCost (b) (c)))) (PreH17 : (1 <= W)) (PreH18 : (W <= 1000)) (PreH19 : (0 <= j)) (PreH20 : (j < 5)) (PreH21 : (0 <= best)) (PreH22 : (best <= 300000000000000000)) (PreH23 : (0 <= i)) (PreH24 : (i <= n)) (PreH25 : (0 <= k)) (PreH26 : (k < i)) (PreH27 : ((-300000000000000000) <= hsum)) (PreH28 : (hsum <= 300000000000000000)) (PreH29 : (((@Zlength Z) (sh)) = n)) (PreH30 : (((@Zlength Z) (ct)) = n)) (PreH31 : (((@Zlength Z) (cb)) = n)) (PreH32 : (((@Zlength Z) (hl)) = n)) (PreH33 : (((@Zlength Z) (st)) = n)) (PreH34 : (((@Zlength Z) (sb)) = n)) (PreH35 : (ShiftedPrefix contributions sh n )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH37 : (CandPrefix sh j W c n ct cb )) (PreH38 : (ZipPerm ct cb st sb )) (PreH39 : (Nondecreasing st )) (PreH40 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH41 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH42 : (HeapOrdered hl k )) (PreH43 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH44 : (HeapContent sb i ((@sublist Z) (0) (k) (hl)) hsum )) (PreH45 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full heap n l1 )
   **  ((( &( "hsize" ) )) # Int  |-> (k + 1 ))
@@ -7302,7 +7603,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ False ”
 .
 
-Definition solver_safety_wit_56 :=
+Definition solver_safety_wit_59 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z) (l1: (@list Z))  (PreH1 : ((k + 1 ) <= k)) (PreH2 : (((@Zlength Z) (l1)) = n)) (PreH3 : (HeapOrdered l1 (k + 1 ) )) (PreH4 : (Permutation ((@sublist Z) (0) ((k + 1 )) (l1)) ((@cons Z) ((Znth i sb 0)) (((@sublist Z) (0) (k) (hl)))) )) (PreH5 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < (k + 1 ))) -> (((-1000000000000) <= (Znth i_2 l1 0)) /\ ((Znth i_2 l1 0) <= 1000000000000)))) (PreH6 : (i < n)) (PreH7 : (2 <= k)) (PreH8 : (k <= n)) (PreH9 : (n <= 200000)) (PreH10 : (n = ((@Zlength Z) (contributions)))) (PreH11 : (1 <= b)) (PreH12 : (b <= 1000)) (PreH13 : (1 <= c)) (PreH14 : (c <= 1000)) (PreH15 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH16 : (W = (WCost (b) (c)))) (PreH17 : (1 <= W)) (PreH18 : (W <= 1000)) (PreH19 : (0 <= j)) (PreH20 : (j < 5)) (PreH21 : (best = (-1))) (PreH22 : (0 <= i)) (PreH23 : (i <= n)) (PreH24 : (0 <= k)) (PreH25 : (k < i)) (PreH26 : ((-300000000000000000) <= hsum)) (PreH27 : (hsum <= 300000000000000000)) (PreH28 : (((@Zlength Z) (sh)) = n)) (PreH29 : (((@Zlength Z) (ct)) = n)) (PreH30 : (((@Zlength Z) (cb)) = n)) (PreH31 : (((@Zlength Z) (hl)) = n)) (PreH32 : (((@Zlength Z) (st)) = n)) (PreH33 : (((@Zlength Z) (sb)) = n)) (PreH34 : (ShiftedPrefix contributions sh n )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH36 : (CandPrefix sh j W c n ct cb )) (PreH37 : (ZipPerm ct cb st sb )) (PreH38 : (Nondecreasing st )) (PreH39 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH40 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH41 : (HeapOrdered hl k )) (PreH42 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH43 : (HeapContent sb i ((@sublist Z) (0) (k) (hl)) hsum )) (PreH44 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full heap n l1 )
   **  ((( &( "hsize" ) )) # Int  |-> (k + 1 ))
@@ -7328,7 +7629,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ False ”
 .
 
-Definition solver_safety_wit_57 :=
+Definition solver_safety_wit_60 :=
 (
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
@@ -7384,7 +7685,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) )) ”
 ).
 
-Definition solver_safety_wit_57_split_goal_1 :=
+Definition solver_safety_wit_60_split_goal_1 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -7411,7 +7712,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_57_split_goal_2 :=
+Definition solver_safety_wit_60_split_goal_2 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -7436,257 +7737,10 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   **  (Int64Array.full heap n hl )
 |--
   “ ((INT64_MIN) <= (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) )) ”
-.
-
-Definition solver_safety_wit_58 :=
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
-) \/
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
-).
-
-Definition solver_safety_wit_58_split_goal_1 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
-.
-
-Definition solver_safety_wit_58_split_goal_2 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
-.
-
-Definition solver_safety_wit_59 :=
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
-) \/
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
-).
-
-Definition solver_safety_wit_59_split_goal_1 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
-.
-
-Definition solver_safety_wit_59_split_goal_2 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
-.
-
-Definition solver_safety_wit_60 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((((Znth i st 0) - j ) <> (INT64_MIN)) \/ (5 <> (-1))) ”
-  &&  “ (5 <> 0) ”
 .
 
 Definition solver_safety_wit_61 :=
+(
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -7710,11 +7764,258 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   **  (Int64Array.full cand_base n sb )
   **  (Int64Array.full heap n hl )
 |--
-  “ (((Znth i st 0) - j ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((Znth i st 0) - j )) ”
+  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
+) \/
+(
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
+).
+
+Definition solver_safety_wit_61_split_goal_1 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
+.
+
+Definition solver_safety_wit_61_split_goal_2 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
 .
 
 Definition solver_safety_wit_62 :=
+(
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
+) \/
+(
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
+).
+
+Definition solver_safety_wit_62_split_goal_1 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
+.
+
+Definition solver_safety_wit_62_split_goal_2 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
+.
+
+Definition solver_safety_wit_63 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((((Znth i st 0) - j ) <> (INT64_MIN)) \/ (5 <> (-1))) ”
+  &&  “ (5 <> 0) ”
+.
+
+Definition solver_safety_wit_64 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (((Znth i st 0) - j ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((Znth i st 0) - j )) ”
+.
+
+Definition solver_safety_wit_65 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= k)) (PreH20 : (k < (i + 1 ))) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -7742,7 +8043,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= 5) ”
 .
 
-Definition solver_safety_wit_63 :=
+Definition solver_safety_wit_66 :=
 (
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
@@ -7798,7 +8099,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) )) ”
 ).
 
-Definition solver_safety_wit_63_split_goal_1 :=
+Definition solver_safety_wit_66_split_goal_1 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -7825,7 +8126,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_63_split_goal_2 :=
+Definition solver_safety_wit_66_split_goal_2 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -7850,257 +8151,10 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   **  (Int64Array.full heap n hl )
 |--
   “ ((INT64_MIN) <= (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) )) ”
-.
-
-Definition solver_safety_wit_64 :=
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> hsize)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
-) \/
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> hsize)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
-).
-
-Definition solver_safety_wit_64_split_goal_1 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> hsize)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
-.
-
-Definition solver_safety_wit_64_split_goal_2 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> hsize)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
-.
-
-Definition solver_safety_wit_65 :=
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> hsize)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
-) \/
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> hsize)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
-).
-
-Definition solver_safety_wit_65_split_goal_1 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> hsize)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
-.
-
-Definition solver_safety_wit_65_split_goal_2 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> hsize)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
-.
-
-Definition solver_safety_wit_66 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> hsize)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((((Znth i st 0) - j ) <> (INT64_MIN)) \/ (5 <> (-1))) ”
-  &&  “ (5 <> 0) ”
 .
 
 Definition solver_safety_wit_67 :=
+(
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8124,11 +8178,258 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   **  (Int64Array.full cand_base n sb )
   **  (Int64Array.full heap n hl )
 |--
-  “ (((Znth i st 0) - j ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((Znth i st 0) - j )) ”
+  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
+) \/
+(
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> hsize)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
+).
+
+Definition solver_safety_wit_67_split_goal_1 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> hsize)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
+.
+
+Definition solver_safety_wit_67_split_goal_2 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> hsize)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
 .
 
 Definition solver_safety_wit_68 :=
+(
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> hsize)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
+) \/
+(
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> hsize)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
+).
+
+Definition solver_safety_wit_68_split_goal_1 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> hsize)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
+.
+
+Definition solver_safety_wit_68_split_goal_2 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> hsize)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
+.
+
+Definition solver_safety_wit_69 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> hsize)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((((Znth i st 0) - j ) <> (INT64_MIN)) \/ (5 <> (-1))) ”
+  &&  “ (5 <> 0) ”
+.
+
+Definition solver_safety_wit_70 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> hsize)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (((Znth i st 0) - j ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((Znth i st 0) - j )) ”
+.
+
+Definition solver_safety_wit_71 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8156,7 +8457,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= 5) ”
 .
 
-Definition solver_safety_wit_69 :=
+Definition solver_safety_wit_72 :=
 (
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
@@ -8212,7 +8513,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) )) ”
 ).
 
-Definition solver_safety_wit_69_split_goal_1 :=
+Definition solver_safety_wit_72_split_goal_1 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8239,7 +8540,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_69_split_goal_2 :=
+Definition solver_safety_wit_72_split_goal_2 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8264,257 +8565,257 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   **  (Int64Array.full heap n hl )
 |--
   “ ((INT64_MIN) <= (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) )) ”
-.
-
-Definition solver_safety_wit_70 :=
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
-) \/
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
-).
-
-Definition solver_safety_wit_70_split_goal_1 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
-.
-
-Definition solver_safety_wit_70_split_goal_2 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
-.
-
-Definition solver_safety_wit_71 :=
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
-) \/
-(
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
-).
-
-Definition solver_safety_wit_71_split_goal_1 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
-.
-
-Definition solver_safety_wit_71_split_goal_2 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
-.
-
-Definition solver_safety_wit_72 :=
-forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
-  (Int64Array.full cand_t n st )
-  **  ((( &( "total" ) )) # Int64  |->_)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "b" ) )) # Int64  |-> b)
-  **  ((( &( "c" ) )) # Int64  |-> c)
-  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
-  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
-  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
-  **  ((( &( "heap" ) )) # Ptr  |-> heap)
-  **  ((( &( "W" ) )) # Int64  |-> W)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int64  |-> best)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "hsize" ) )) # Int  |-> k)
-  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
-  **  (Int64Array.full values n contributions )
-  **  (Int64Array.full shifted n sh )
-  **  (Int64Array.full cand_base n sb )
-  **  (Int64Array.full heap n hl )
-|--
-  “ ((((Znth i st 0) - j ) <> (INT64_MIN)) \/ (5 <> (-1))) ”
-  &&  “ (5 <> 0) ”
 .
 
 Definition solver_safety_wit_73 :=
+(
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
+) \/
+(
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
+).
+
+Definition solver_safety_wit_73_split_goal_1 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
+.
+
+Definition solver_safety_wit_73_split_goal_2 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
+.
+
+Definition solver_safety_wit_74 :=
+(
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
+) \/
+(
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
+).
+
+Definition solver_safety_wit_74_split_goal_1 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
+.
+
+Definition solver_safety_wit_74_split_goal_2 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
+.
+
+Definition solver_safety_wit_75 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
+  (Int64Array.full cand_t n st )
+  **  ((( &( "total" ) )) # Int64  |->_)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ ((((Znth i st 0) - j ) <> (INT64_MIN)) \/ (5 <> (-1))) ”
+  &&  “ (5 <> 0) ”
+.
+
+Definition solver_safety_wit_76 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8542,7 +8843,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= ((Znth i st 0) - j )) ”
 .
 
-Definition solver_safety_wit_74 :=
+Definition solver_safety_wit_77 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= k)) (PreH19 : (k < (i + 1 ))) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (((@Zlength Z) (sh)) = n)) (PreH23 : (((@Zlength Z) (ct)) = n)) (PreH24 : (((@Zlength Z) (cb)) = n)) (PreH25 : (((@Zlength Z) (hl)) = n)) (PreH26 : (((@Zlength Z) (st)) = n)) (PreH27 : (((@Zlength Z) (sb)) = n)) (PreH28 : (ShiftedPrefix contributions sh n )) (PreH29 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH30 : (CandPrefix sh j W c n ct cb )) (PreH31 : (ZipPerm ct cb st sb )) (PreH32 : (Nondecreasing st )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH35 : (HeapOrdered hl k )) (PreH36 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH37 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH38 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8570,7 +8871,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= 5) ”
 .
 
-Definition solver_safety_wit_75 :=
+Definition solver_safety_wit_78 :=
 (
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
@@ -8626,7 +8927,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) )) ”
 ).
 
-Definition solver_safety_wit_75_split_goal_1 :=
+Definition solver_safety_wit_78_split_goal_1 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8653,7 +8954,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_75_split_goal_2 :=
+Definition solver_safety_wit_78_split_goal_2 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8680,7 +8981,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((INT64_MIN) <= (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) )) ”
 .
 
-Definition solver_safety_wit_76 :=
+Definition solver_safety_wit_79 :=
 (
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
@@ -8736,7 +9037,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
 ).
 
-Definition solver_safety_wit_76_split_goal_1 :=
+Definition solver_safety_wit_79_split_goal_1 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8763,7 +9064,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ (((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_76_split_goal_2 :=
+Definition solver_safety_wit_79_split_goal_2 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8790,7 +9091,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((INT64_MIN) <= ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W )) ”
 .
 
-Definition solver_safety_wit_77 :=
+Definition solver_safety_wit_80 :=
 (
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
@@ -8846,7 +9147,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
 ).
 
-Definition solver_safety_wit_77_split_goal_1 :=
+Definition solver_safety_wit_80_split_goal_1 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8873,7 +9174,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((k * (((Znth i st 0) - j ) ÷ 5 ) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_77_split_goal_2 :=
+Definition solver_safety_wit_80_split_goal_2 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8900,7 +9201,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ ((INT64_MIN) <= (k * (((Znth i st 0) - j ) ÷ 5 ) )) ”
 .
 
-Definition solver_safety_wit_78 :=
+Definition solver_safety_wit_81 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8928,7 +9229,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ (5 <> 0) ”
 .
 
-Definition solver_safety_wit_79 :=
+Definition solver_safety_wit_82 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8956,7 +9257,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT64_MIN) <= ((Znth i st 0) - j )) ”
 .
 
-Definition solver_safety_wit_80 :=
+Definition solver_safety_wit_83 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (Int64Array.full cand_t n st )
   **  ((( &( "total" ) )) # Int64  |->_)
@@ -8984,7 +9285,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= 5) ”
 .
 
-Definition solver_safety_wit_81 :=
+Definition solver_safety_wit_84 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z) (total: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (0 <= best)) (PreH16 : (best <= 300000000000000000)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : ((k - 1 ) <= i)) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (0 <= total)) (PreH23 : (total <= 300000000000000000)) (PreH24 : (total = (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ))) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl k )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH41 : (KSmallSum ((@sublist Z) (0) ((i + 1 )) (sb)) k hsum )) (PreH42 : (SweepValue st sb k j W i total )) (PreH43 : (TieCostAtResidue contributions k b c j total )) (PreH44 : (SweepBest contributions k b c j st sb W i best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -9012,7 +9313,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_82 :=
+Definition solver_safety_wit_85 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z) (total: Z)  (PreH1 : (2 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Z) (contributions)))) (PreH5 : (1 <= b)) (PreH6 : (b <= 1000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 1000)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH10 : (W = (WCost (b) (c)))) (PreH11 : (1 <= W)) (PreH12 : (W <= 1000)) (PreH13 : (0 <= j)) (PreH14 : (j < 5)) (PreH15 : (best = (-1))) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : ((k - 1 ) <= i)) (PreH19 : ((-300000000000000000) <= hsum)) (PreH20 : (hsum <= 300000000000000000)) (PreH21 : (0 <= total)) (PreH22 : (total <= 300000000000000000)) (PreH23 : (total = (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ))) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl k )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH40 : (KSmallSum ((@sublist Z) (0) ((i + 1 )) (sb)) k hsum )) (PreH41 : (SweepValue st sb k j W i total )) (PreH42 : (TieCostAtResidue contributions k b c j total )) (PreH43 : (SweepBest contributions k b c j st sb W i best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -9040,7 +9341,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_83 :=
+Definition solver_safety_wit_86 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z) (total: Z)  (PreH1 : (best < 0)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : ((k - 1 ) <= i)) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (0 <= total)) (PreH24 : (total <= 300000000000000000)) (PreH25 : (total = (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ))) (PreH26 : (((@Zlength Z) (sh)) = n)) (PreH27 : (((@Zlength Z) (ct)) = n)) (PreH28 : (((@Zlength Z) (cb)) = n)) (PreH29 : (((@Zlength Z) (hl)) = n)) (PreH30 : (((@Zlength Z) (st)) = n)) (PreH31 : (((@Zlength Z) (sb)) = n)) (PreH32 : (ShiftedPrefix contributions sh n )) (PreH33 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH34 : (CandPrefix sh j W c n ct cb )) (PreH35 : (ZipPerm ct cb st sb )) (PreH36 : (Nondecreasing st )) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH38 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH39 : (HeapOrdered hl k )) (PreH40 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH41 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH42 : (KSmallSum ((@sublist Z) (0) ((i + 1 )) (sb)) k hsum )) (PreH43 : (SweepValue st sb k j W i total )) (PreH44 : (TieCostAtResidue contributions k b c j total )) (PreH45 : (SweepBest contributions k b c j st sb W i best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -9067,7 +9368,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ False ”
 .
 
-Definition solver_safety_wit_84 :=
+Definition solver_safety_wit_87 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z) (total: Z)  (PreH1 : (best >= 0)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : ((k - 1 ) <= i)) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (0 <= total)) (PreH23 : (total <= 300000000000000000)) (PreH24 : (total = (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ))) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl k )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH41 : (KSmallSum ((@sublist Z) (0) ((i + 1 )) (sb)) k hsum )) (PreH42 : (SweepValue st sb k j W i total )) (PreH43 : (TieCostAtResidue contributions k b c j total )) (PreH44 : (SweepBest contributions k b c j st sb W i best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -9094,7 +9395,7 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   “ False ”
 .
 
-Definition solver_safety_wit_85 :=
+Definition solver_safety_wit_88 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z) (total: Z)  (PreH1 : (best < 0)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : ((k - 1 ) <= i)) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (0 <= total)) (PreH23 : (total <= 300000000000000000)) (PreH24 : (total = (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ))) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl k )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH41 : (KSmallSum ((@sublist Z) (0) ((i + 1 )) (sb)) k hsum )) (PreH42 : (SweepValue st sb k j W i total )) (PreH43 : (TieCostAtResidue contributions k b c j total )) (PreH44 : (SweepBest contributions k b c j st sb W i best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -9121,7 +9422,34 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_86 :=
+Definition solver_safety_wit_89 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z) (total: Z)  (PreH1 : (best < 0)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : ((k - 1 ) <= i)) (PreH20 : ((-300000000000000000) <= hsum)) (PreH21 : (hsum <= 300000000000000000)) (PreH22 : (0 <= total)) (PreH23 : (total <= 300000000000000000)) (PreH24 : (total = (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ))) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl k )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH41 : (KSmallSum ((@sublist Z) (0) ((i + 1 )) (sb)) k hsum )) (PreH42 : (SweepValue st sb k j W i total )) (PreH43 : (TieCostAtResidue contributions k b c j total )) (PreH44 : (SweepBest contributions k b c j st sb W i best )),
+  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> total)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_t n st )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_90 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z) (total: Z)  (PreH1 : (total < best)) (PreH2 : (best >= 0)) (PreH3 : (2 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (contributions)))) (PreH7 : (1 <= b)) (PreH8 : (b <= 1000)) (PreH9 : (1 <= c)) (PreH10 : (c <= 1000)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH12 : (W = (WCost (b) (c)))) (PreH13 : (1 <= W)) (PreH14 : (W <= 1000)) (PreH15 : (0 <= j)) (PreH16 : (j < 5)) (PreH17 : (0 <= best)) (PreH18 : (best <= 300000000000000000)) (PreH19 : (0 <= i)) (PreH20 : (i < n)) (PreH21 : ((k - 1 ) <= i)) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (0 <= total)) (PreH25 : (total <= 300000000000000000)) (PreH26 : (total = (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ))) (PreH27 : (((@Zlength Z) (sh)) = n)) (PreH28 : (((@Zlength Z) (ct)) = n)) (PreH29 : (((@Zlength Z) (cb)) = n)) (PreH30 : (((@Zlength Z) (hl)) = n)) (PreH31 : (((@Zlength Z) (st)) = n)) (PreH32 : (((@Zlength Z) (sb)) = n)) (PreH33 : (ShiftedPrefix contributions sh n )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH35 : (CandPrefix sh j W c n ct cb )) (PreH36 : (ZipPerm ct cb st sb )) (PreH37 : (Nondecreasing st )) (PreH38 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH39 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH40 : (HeapOrdered hl k )) (PreH41 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH42 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH43 : (KSmallSum ((@sublist Z) (0) ((i + 1 )) (sb)) k hsum )) (PreH44 : (SweepValue st sb k j W i total )) (PreH45 : (TieCostAtResidue contributions k b c j total )) (PreH46 : (SweepBest contributions k b c j st sb W i best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -9148,7 +9476,34 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_87 :=
+Definition solver_safety_wit_91 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z) (total: Z)  (PreH1 : (total < best)) (PreH2 : (best >= 0)) (PreH3 : (2 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (contributions)))) (PreH7 : (1 <= b)) (PreH8 : (b <= 1000)) (PreH9 : (1 <= c)) (PreH10 : (c <= 1000)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH12 : (W = (WCost (b) (c)))) (PreH13 : (1 <= W)) (PreH14 : (W <= 1000)) (PreH15 : (0 <= j)) (PreH16 : (j < 5)) (PreH17 : (0 <= best)) (PreH18 : (best <= 300000000000000000)) (PreH19 : (0 <= i)) (PreH20 : (i < n)) (PreH21 : ((k - 1 ) <= i)) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (0 <= total)) (PreH25 : (total <= 300000000000000000)) (PreH26 : (total = (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ))) (PreH27 : (((@Zlength Z) (sh)) = n)) (PreH28 : (((@Zlength Z) (ct)) = n)) (PreH29 : (((@Zlength Z) (cb)) = n)) (PreH30 : (((@Zlength Z) (hl)) = n)) (PreH31 : (((@Zlength Z) (st)) = n)) (PreH32 : (((@Zlength Z) (sb)) = n)) (PreH33 : (ShiftedPrefix contributions sh n )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH35 : (CandPrefix sh j W c n ct cb )) (PreH36 : (ZipPerm ct cb st sb )) (PreH37 : (Nondecreasing st )) (PreH38 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH39 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH40 : (HeapOrdered hl k )) (PreH41 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH42 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH43 : (KSmallSum ((@sublist Z) (0) ((i + 1 )) (sb)) k hsum )) (PreH44 : (SweepValue st sb k j W i total )) (PreH45 : (TieCostAtResidue contributions k b c j total )) (PreH46 : (SweepBest contributions k b c j st sb W i best )),
+  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> total)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_t n st )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_92 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z) (total: Z)  (PreH1 : (total >= best)) (PreH2 : (best >= 0)) (PreH3 : (2 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (contributions)))) (PreH7 : (1 <= b)) (PreH8 : (b <= 1000)) (PreH9 : (1 <= c)) (PreH10 : (c <= 1000)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH12 : (W = (WCost (b) (c)))) (PreH13 : (1 <= W)) (PreH14 : (W <= 1000)) (PreH15 : (0 <= j)) (PreH16 : (j < 5)) (PreH17 : (0 <= best)) (PreH18 : (best <= 300000000000000000)) (PreH19 : (0 <= i)) (PreH20 : (i < n)) (PreH21 : ((k - 1 ) <= i)) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (0 <= total)) (PreH25 : (total <= 300000000000000000)) (PreH26 : (total = (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ))) (PreH27 : (((@Zlength Z) (sh)) = n)) (PreH28 : (((@Zlength Z) (ct)) = n)) (PreH29 : (((@Zlength Z) (cb)) = n)) (PreH30 : (((@Zlength Z) (hl)) = n)) (PreH31 : (((@Zlength Z) (st)) = n)) (PreH32 : (((@Zlength Z) (sb)) = n)) (PreH33 : (ShiftedPrefix contributions sh n )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH35 : (CandPrefix sh j W c n ct cb )) (PreH36 : (ZipPerm ct cb st sb )) (PreH37 : (Nondecreasing st )) (PreH38 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH39 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH40 : (HeapOrdered hl k )) (PreH41 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH42 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH43 : (KSmallSum ((@sublist Z) (0) ((i + 1 )) (sb)) k hsum )) (PreH44 : (SweepValue st sb k j W i total )) (PreH45 : (TieCostAtResidue contributions k b c j total )) (PreH46 : (SweepBest contributions k b c j st sb W i best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -9175,7 +9530,34 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_88 :=
+Definition solver_safety_wit_93 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z) (total: Z)  (PreH1 : (total >= best)) (PreH2 : (best >= 0)) (PreH3 : (2 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Z) (contributions)))) (PreH7 : (1 <= b)) (PreH8 : (b <= 1000)) (PreH9 : (1 <= c)) (PreH10 : (c <= 1000)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH12 : (W = (WCost (b) (c)))) (PreH13 : (1 <= W)) (PreH14 : (W <= 1000)) (PreH15 : (0 <= j)) (PreH16 : (j < 5)) (PreH17 : (0 <= best)) (PreH18 : (best <= 300000000000000000)) (PreH19 : (0 <= i)) (PreH20 : (i < n)) (PreH21 : ((k - 1 ) <= i)) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (0 <= total)) (PreH25 : (total <= 300000000000000000)) (PreH26 : (total = (hsum + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ))) (PreH27 : (((@Zlength Z) (sh)) = n)) (PreH28 : (((@Zlength Z) (ct)) = n)) (PreH29 : (((@Zlength Z) (cb)) = n)) (PreH30 : (((@Zlength Z) (hl)) = n)) (PreH31 : (((@Zlength Z) (st)) = n)) (PreH32 : (((@Zlength Z) (sb)) = n)) (PreH33 : (ShiftedPrefix contributions sh n )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH35 : (CandPrefix sh j W c n ct cb )) (PreH36 : (ZipPerm ct cb st sb )) (PreH37 : (Nondecreasing st )) (PreH38 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH39 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH40 : (HeapOrdered hl k )) (PreH41 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH42 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (k) (hl)) hsum )) (PreH43 : (KSmallSum ((@sublist Z) (0) ((i + 1 )) (sb)) k hsum )) (PreH44 : (SweepValue st sb k j W i total )) (PreH45 : (TieCostAtResidue contributions k b c j total )) (PreH46 : (SweepBest contributions k b c j st sb W i best )),
+  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> k)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_t n st )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_94 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize <> k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -9202,7 +9584,34 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_89 :=
+Definition solver_safety_wit_95 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize <> k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
+  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> hsize)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_t n st )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_96 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize <> k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -9229,7 +9638,34 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_90 :=
+Definition solver_safety_wit_97 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize <> k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
+  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "hsize" ) )) # Int  |-> hsize)
+  **  ((( &( "hsum" ) )) # Int64  |-> hsum)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_t n st )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_98 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (0 <= k)) (PreH21 : (k < i)) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl k )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH39 : (HeapContent sb i ((@sublist Z) (0) (k) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -9253,7 +9689,31 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_91 :=
+Definition solver_safety_wit_99 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (0 <= k)) (PreH21 : (k < i)) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl k )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH39 : (HeapContent sb i ((@sublist Z) (0) (k) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
+  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_t n st )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_100 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (0 <= hsize)) (PreH21 : (i <= k)) (PreH22 : (hsize = i)) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb i ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -9277,7 +9737,31 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_92 :=
+Definition solver_safety_wit_101 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (0 <= hsize)) (PreH21 : (i <= k)) (PreH22 : (hsize = i)) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb i ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
+  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_t n st )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_102 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (0 <= k)) (PreH20 : (k < i)) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb i ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -9301,7 +9785,31 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_93 :=
+Definition solver_safety_wit_103 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsum: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (0 <= k)) (PreH20 : (k < i)) (PreH21 : ((-300000000000000000) <= hsum)) (PreH22 : (hsum <= 300000000000000000)) (PreH23 : (((@Zlength Z) (sh)) = n)) (PreH24 : (((@Zlength Z) (ct)) = n)) (PreH25 : (((@Zlength Z) (cb)) = n)) (PreH26 : (((@Zlength Z) (hl)) = n)) (PreH27 : (((@Zlength Z) (st)) = n)) (PreH28 : (((@Zlength Z) (sb)) = n)) (PreH29 : (ShiftedPrefix contributions sh n )) (PreH30 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH31 : (CandPrefix sh j W c n ct cb )) (PreH32 : (ZipPerm ct cb st sb )) (PreH33 : (Nondecreasing st )) (PreH34 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH36 : (HeapOrdered hl k )) (PreH37 : (hsum = (ZSum (((@sublist Z) (0) (k) (hl)))))) (PreH38 : (HeapContent sb i ((@sublist Z) (0) (k) (hl)) hsum )) (PreH39 : (SweepBest contributions k b c j st sb W i best )),
+  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_t n st )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_104 :=
 forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (0 <= hsize)) (PreH20 : (i <= k)) (PreH21 : (hsize = i)) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb i ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -9323,6 +9831,30 @@ forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shift
 |--
   “ ((j + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (j + 1 )) ”
+.
+
+Definition solver_safety_wit_105 :=
+forall (contributions: (@list Z)) (values: Z) (n: Z) (k: Z) (b: Z) (c: Z) (shifted: Z) (cand_t: Z) (cand_base: Z) (heap: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (0 <= hsize)) (PreH20 : (i <= k)) (PreH21 : (hsize = i)) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb i ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
+  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "c" ) )) # Int64  |-> c)
+  **  ((( &( "shifted" ) )) # Ptr  |-> shifted)
+  **  ((( &( "cand_t" ) )) # Ptr  |-> cand_t)
+  **  ((( &( "cand_base" ) )) # Ptr  |-> cand_base)
+  **  ((( &( "heap" ) )) # Ptr  |-> heap)
+  **  ((( &( "W" ) )) # Int64  |-> W)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  (Int64Array.full values n contributions )
+  **  (Int64Array.full shifted n sh )
+  **  (Int64Array.full cand_t n st )
+  **  (Int64Array.full cand_base n sb )
+  **  (Int64Array.full heap n hl )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1_1 :=
@@ -11028,7 +11560,6 @@ forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (c
   “ (TieCostAtResidue contributions k b c j ((ZSum (((@sublist Z) (0) (k) (hl)))) + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ) ) ”
   &&  “ (SweepValue st sb k j W i ((ZSum (((@sublist Z) (0) (k) (hl)))) + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ) ) ”
   &&  “ (KSmallSum ((@sublist Z) (0) ((i + 1 )) (sb)) k (ZSum (((@sublist Z) (0) (k) (hl)))) ) ”
-  &&  “ forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000))) ”
   &&  “ (ZipPerm contributions contributions st sb ) ”
   &&  “ (CandPrefix sh j W c n contributions contributions ) ”
   &&  “ (((ZSum (((@sublist Z) (0) (k) (hl)))) + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ) <= 300000000000000000) ”
@@ -11053,25 +11584,20 @@ forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (c
 
 Definition solver_entail_wit_9_2_split_goal_4 :=
 forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
-  forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))
+  (ZipPerm contributions contributions st sb )
 .
 
 Definition solver_entail_wit_9_2_split_goal_5 :=
 forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
-  (ZipPerm contributions contributions st sb )
+  (CandPrefix sh j W c n contributions contributions )
 .
 
 Definition solver_entail_wit_9_2_split_goal_6 :=
 forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
-  (CandPrefix sh j W c n contributions contributions )
-.
-
-Definition solver_entail_wit_9_2_split_goal_7 :=
-forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
   (((ZSum (((@sublist Z) (0) (k) (hl)))) + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ) <= 300000000000000000)
 .
 
-Definition solver_entail_wit_9_2_split_goal_8 :=
+Definition solver_entail_wit_9_2_split_goal_7 :=
 forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
   (0 <= ((ZSum (((@sublist Z) (0) (k) (hl)))) + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ))
 .
@@ -11252,7 +11778,6 @@ forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (c
   “ (TieCostAtResidue contributions k b c j ((ZSum (((@sublist Z) (0) (k) (hl)))) + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ) ) ”
   &&  “ (SweepValue st sb k j W i ((ZSum (((@sublist Z) (0) (k) (hl)))) + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ) ) ”
   &&  “ (KSmallSum ((@sublist Z) (0) ((i + 1 )) (sb)) k (ZSum (((@sublist Z) (0) (k) (hl)))) ) ”
-  &&  “ forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000))) ”
   &&  “ (ZipPerm contributions contributions st sb ) ”
   &&  “ (CandPrefix sh j W c n contributions contributions ) ”
   &&  “ (((ZSum (((@sublist Z) (0) (k) (hl)))) + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ) <= 300000000000000000) ”
@@ -11277,25 +11802,20 @@ forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (c
 
 Definition solver_entail_wit_9_4_split_goal_4 :=
 forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
-  forall (q : Z), (((0 <= q) /\ (q < k)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))
+  (ZipPerm contributions contributions st sb )
 .
 
 Definition solver_entail_wit_9_4_split_goal_5 :=
 forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
-  (ZipPerm contributions contributions st sb )
+  (CandPrefix sh j W c n contributions contributions )
 .
 
 Definition solver_entail_wit_9_4_split_goal_6 :=
 forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
-  (CandPrefix sh j W c n contributions contributions )
-.
-
-Definition solver_entail_wit_9_4_split_goal_7 :=
-forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (((ZSum (((@sublist Z) (0) (k) (hl)))) + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ) <= 300000000000000000)
 .
 
-Definition solver_entail_wit_9_4_split_goal_8 :=
+Definition solver_entail_wit_9_4_split_goal_7 :=
 forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize = k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (0 <= ((ZSum (((@sublist Z) (0) (k) (hl)))) + ((k * (((Znth i st 0) - j ) ÷ 5 ) ) * W ) ))
 .
@@ -11669,7 +12189,6 @@ forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (c
   TT && emp 
 |--
   “ (SweepBest contributions k b c j st sb W (i + 1 ) best ) ”
-  &&  “ forall (q : Z), (((0 <= q) /\ (q < (i + 1 ))) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000))) ”
   &&  “ (ZipPerm contributions contributions st sb ) ”
   &&  “ (CandPrefix sh j W c n contributions contributions ) ”
   &&  emp
@@ -11682,15 +12201,10 @@ forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (c
 
 Definition solver_entail_wit_10_4_split_goal_2 :=
 forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize <> k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
-  forall (q : Z), (((0 <= q) /\ (q < (i + 1 ))) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))
-.
-
-Definition solver_entail_wit_10_4_split_goal_3 :=
-forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize <> k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
   (ZipPerm contributions contributions st sb )
 .
 
-Definition solver_entail_wit_10_4_split_goal_4 :=
+Definition solver_entail_wit_10_4_split_goal_3 :=
 forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize <> k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (0 <= best)) (PreH17 : (best <= 300000000000000000)) (PreH18 : (0 <= i)) (PreH19 : (i < n)) (PreH20 : (0 <= hsize)) (PreH21 : ((i + 1 ) <= k)) (PreH22 : (hsize = (i + 1 ))) (PreH23 : ((-300000000000000000) <= hsum)) (PreH24 : (hsum <= 300000000000000000)) (PreH25 : (((@Zlength Z) (sh)) = n)) (PreH26 : (((@Zlength Z) (ct)) = n)) (PreH27 : (((@Zlength Z) (cb)) = n)) (PreH28 : (((@Zlength Z) (hl)) = n)) (PreH29 : (((@Zlength Z) (st)) = n)) (PreH30 : (((@Zlength Z) (sb)) = n)) (PreH31 : (ShiftedPrefix contributions sh n )) (PreH32 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH33 : (CandPrefix sh j W c n ct cb )) (PreH34 : (ZipPerm ct cb st sb )) (PreH35 : (Nondecreasing st )) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH38 : (HeapOrdered hl hsize )) (PreH39 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH40 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH41 : (SweepBest contributions k b c j st sb W i best )),
   (CandPrefix sh j W c n contributions contributions )
 .
@@ -11757,7 +12271,6 @@ forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (c
   TT && emp 
 |--
   “ (SweepBest contributions k b c j st sb W (i + 1 ) (-1) ) ”
-  &&  “ forall (q : Z), (((0 <= q) /\ (q < (i + 1 ))) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000))) ”
   &&  “ (ZipPerm contributions contributions st sb ) ”
   &&  “ (CandPrefix sh j W c n contributions contributions ) ”
   &&  emp
@@ -11770,15 +12283,10 @@ forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (c
 
 Definition solver_entail_wit_10_5_split_goal_2 :=
 forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize <> k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
-  forall (q : Z), (((0 <= q) /\ (q < (i + 1 ))) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))
-.
-
-Definition solver_entail_wit_10_5_split_goal_3 :=
-forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize <> k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (ZipPerm contributions contributions st sb )
 .
 
-Definition solver_entail_wit_10_5_split_goal_4 :=
+Definition solver_entail_wit_10_5_split_goal_3 :=
 forall (contributions: (@list Z)) (n: Z) (k: Z) (b: Z) (c: Z) (sh: (@list Z)) (ct: (@list Z)) (cb: (@list Z)) (st: (@list Z)) (sb: (@list Z)) (hl: (@list Z)) (W: Z) (j: Z) (best: Z) (i: Z) (hsize: Z) (hsum: Z)  (PreH1 : (hsize <> k)) (PreH2 : (2 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (contributions)))) (PreH6 : (1 <= b)) (PreH7 : (b <= 1000)) (PreH8 : (1 <= c)) (PreH9 : (c <= 1000)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < n)) -> (((-1000000000) <= (Znth q contributions 0)) /\ ((Znth q contributions 0) <= 1000000000)))) (PreH11 : (W = (WCost (b) (c)))) (PreH12 : (1 <= W)) (PreH13 : (W <= 1000)) (PreH14 : (0 <= j)) (PreH15 : (j < 5)) (PreH16 : (best = (-1))) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= hsize)) (PreH20 : ((i + 1 ) <= k)) (PreH21 : (hsize = (i + 1 ))) (PreH22 : ((-300000000000000000) <= hsum)) (PreH23 : (hsum <= 300000000000000000)) (PreH24 : (((@Zlength Z) (sh)) = n)) (PreH25 : (((@Zlength Z) (ct)) = n)) (PreH26 : (((@Zlength Z) (cb)) = n)) (PreH27 : (((@Zlength Z) (hl)) = n)) (PreH28 : (((@Zlength Z) (st)) = n)) (PreH29 : (((@Zlength Z) (sb)) = n)) (PreH30 : (ShiftedPrefix contributions sh n )) (PreH31 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((1000000000 <= (Znth q sh 0)) /\ ((Znth q sh 0) <= 3000000000)))) (PreH32 : (CandPrefix sh j W c n ct cb )) (PreH33 : (ZipPerm ct cb st sb )) (PreH34 : (Nondecreasing st )) (PreH35 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((((1000000000 <= (Znth q st 0)) /\ ((Znth q st 0) <= 3000000004)) /\ ((-600000000000) <= (Znth q sb 0))) /\ ((Znth q sb 0) <= 4000)))) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < hsize)) -> (((-600000000000) <= (Znth q hl 0)) /\ ((Znth q hl 0) <= 4000)))) (PreH37 : (HeapOrdered hl hsize )) (PreH38 : (hsum = (ZSum (((@sublist Z) (0) (hsize) (hl)))))) (PreH39 : (HeapContent sb (i + 1 ) ((@sublist Z) (0) (hsize) (hl)) hsum )) (PreH40 : (SweepBest contributions k b c j st sb W i best )),
   (CandPrefix sh j W c n contributions contributions )
 .
@@ -15106,6 +15614,7 @@ Axiom proof_of_sift_candidates_safety_wit_10 : sift_candidates_safety_wit_10.
 Axiom proof_of_sift_candidates_safety_wit_11 : sift_candidates_safety_wit_11.
 Axiom proof_of_sift_candidates_safety_wit_12 : sift_candidates_safety_wit_12.
 Axiom proof_of_sift_candidates_safety_wit_13 : sift_candidates_safety_wit_13.
+Axiom proof_of_sift_candidates_safety_wit_14 : sift_candidates_safety_wit_14.
 Axiom proof_of_sift_candidates_entail_wit_1 : sift_candidates_entail_wit_1.
 Axiom proof_of_sift_candidates_entail_wit_2_1 : sift_candidates_entail_wit_2_1.
 Axiom proof_of_sift_candidates_entail_wit_2_2 : sift_candidates_entail_wit_2_2.
@@ -15165,6 +15674,8 @@ Axiom proof_of_sort_candidates_safety_wit_16 : sort_candidates_safety_wit_16.
 Axiom proof_of_sort_candidates_safety_wit_17 : sort_candidates_safety_wit_17.
 Axiom proof_of_sort_candidates_safety_wit_18 : sort_candidates_safety_wit_18.
 Axiom proof_of_sort_candidates_safety_wit_19 : sort_candidates_safety_wit_19.
+Axiom proof_of_sort_candidates_safety_wit_20 : sort_candidates_safety_wit_20.
+Axiom proof_of_sort_candidates_safety_wit_21 : sort_candidates_safety_wit_21.
 Axiom proof_of_sort_candidates_entail_wit_1 : sort_candidates_entail_wit_1.
 Axiom proof_of_sort_candidates_entail_wit_2 : sort_candidates_entail_wit_2.
 Axiom proof_of_sort_candidates_entail_wit_3 : sort_candidates_entail_wit_3.
@@ -15276,6 +15787,18 @@ Axiom proof_of_solver_safety_wit_90 : solver_safety_wit_90.
 Axiom proof_of_solver_safety_wit_91 : solver_safety_wit_91.
 Axiom proof_of_solver_safety_wit_92 : solver_safety_wit_92.
 Axiom proof_of_solver_safety_wit_93 : solver_safety_wit_93.
+Axiom proof_of_solver_safety_wit_94 : solver_safety_wit_94.
+Axiom proof_of_solver_safety_wit_95 : solver_safety_wit_95.
+Axiom proof_of_solver_safety_wit_96 : solver_safety_wit_96.
+Axiom proof_of_solver_safety_wit_97 : solver_safety_wit_97.
+Axiom proof_of_solver_safety_wit_98 : solver_safety_wit_98.
+Axiom proof_of_solver_safety_wit_99 : solver_safety_wit_99.
+Axiom proof_of_solver_safety_wit_100 : solver_safety_wit_100.
+Axiom proof_of_solver_safety_wit_101 : solver_safety_wit_101.
+Axiom proof_of_solver_safety_wit_102 : solver_safety_wit_102.
+Axiom proof_of_solver_safety_wit_103 : solver_safety_wit_103.
+Axiom proof_of_solver_safety_wit_104 : solver_safety_wit_104.
+Axiom proof_of_solver_safety_wit_105 : solver_safety_wit_105.
 Axiom proof_of_solver_entail_wit_1_1 : solver_entail_wit_1_1.
 Axiom proof_of_solver_entail_wit_1_2 : solver_entail_wit_1_2.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.

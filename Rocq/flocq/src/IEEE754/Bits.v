@@ -19,7 +19,8 @@ COPYING file for more details.
 
 (** * IEEE-754 encoding of binary floating-point data *)
 
-From Coq Require Import ZArith Reals Lia SpecFloat.
+From Stdlib Require Import ZArith Reals Lia.
+From Corelib Require Import SpecFloat.
 
 Require Import Core BinarySingleNaN Binary.
 
@@ -77,7 +78,7 @@ Qed.
 Definition split_bits x :=
   let mm := Zpower 2 mw in
   let em := Zpower 2 ew in
-  (Zle_bool (mm * em) x, Z.modulo x mm, Z.modulo (Z.div x mm) em)%Z.
+  (Z.leb (mm * em) x, Z.modulo x mm, Z.modulo (Z.div x mm) em)%Z.
 
 Theorem split_join_bits :
   forall s m e,
@@ -171,8 +172,8 @@ rewrite Zmult_comm.
 apply f_equal.
 pattern (x / (2^mw))%Z at 2 ; rewrite Z.div_mod with (x / (2^mw))%Z (2^ew)%Z.
 apply (f_equal (fun v => (v + _)%Z)).
-replace (x / 2 ^ mw / 2 ^ ew)%Z with (if Zle_bool (2 ^ mw * 2 ^ ew) x then 1 else 0)%Z.
-case Zle_bool.
+replace (x / 2 ^ mw / 2 ^ ew)%Z with (if Z.leb (2 ^ mw * 2 ^ ew) x then 1 else 0)%Z.
+case Z.leb.
 now rewrite Zmult_1_r.
 now rewrite Zmult_0_r.
 rewrite Zdiv_Zdiv.
@@ -224,7 +225,7 @@ Definition bits_of_binary_float (x : binary_float) :=
   | B754_nan sx plx _ => join_bits sx (Zpos plx) (Zpower 2 ew - 1)
   | B754_finite sx mx ex _ =>
     let m := (Zpos mx - Zpower 2 mw)%Z in
-    if Zle_bool 0 m then
+    if Z.leb 0 m then
       join_bits sx m (ex - emin + 1)
     else
       join_bits sx (Zpos mx) 0
@@ -237,7 +238,7 @@ Definition split_bits_of_binary_float (x : binary_float) :=
   | B754_nan sx plx _ => (sx, Zpos plx, Zpower 2 ew - 1)%Z
   | B754_finite sx mx ex _ =>
     let m := (Zpos mx - Zpower 2 mw)%Z in
-    if Zle_bool 0 m then
+    if Z.leb 0 m then
       (sx, m, ex - emin + 1)%Z
     else
       (sx, Zpos mx, 0)%Z
@@ -264,7 +265,7 @@ assert (Hf: (emin <= ex /\ Zdigits radix2 (Zpos mx) <= prec)%Z).
 destruct (andb_prop _ _ Hx) as (Hx', _).
 unfold canonical_mantissa in Hx'.
 rewrite Zpos_digits2_pos in Hx'.
-generalize (Zeq_bool_eq _ _ Hx').
+generalize (proj1 (Z.eqb_eq _ _) Hx').
 unfold fexp, FLT_exp, emin.
 clear ; lia.
 case Zle_bool_spec ; intros H ;
@@ -320,7 +321,7 @@ intros [sx|sx|sx pl pl_range|sx mx ex H].
 - unfold bounded in H.
   apply Bool.andb_true_iff in H ; destruct H as [A B].
   apply Z.leb_le in B.
-  unfold canonical_mantissa, fexp, FLT_exp in A. apply Zeq_bool_eq in A.
+  unfold canonical_mantissa, fexp, FLT_exp in A. apply Z.eqb_eq in A.
   case Zle_bool_spec ; intros H.
   + apply join_bits_range.
     * split.
@@ -347,13 +348,13 @@ Qed.
 
 Definition binary_float_of_bits_aux x :=
   let '(sx, mx, ex) := split_bits x in
-  if Zeq_bool ex 0 then
+  if Z.eqb ex 0 then
     match mx with
     | Z0 => F754_zero sx
     | Zpos px => F754_finite sx px emin
     | Zneg _ => F754_nan false xH (* dummy *)
     end
-  else if Zeq_bool ex (Zpower 2 ew - 1) then
+  else if Z.eqb ex (Zpower 2 ew - 1) then
     match mx with
       | Z0 => F754_infinity sx
       | Zpos plx => F754_nan sx plx
@@ -533,7 +534,7 @@ apply refl_equal.
 discriminate.
 clear -Hew ; lia.
 destruct (andb_prop _ _ Bx) as (H1, _).
-generalize (Zeq_bool_eq _ _ H1).
+generalize (proj1 (Z.eqb_eq _ _) H1).
 rewrite Zpos_digits2_pos.
 unfold FLT_exp, emin.
 generalize (Zdigits radix2 (Zpos mx)).
@@ -545,7 +546,7 @@ rewrite Zeq_bool_true. 2: apply refl_equal.
 simpl.
 apply f_equal.
 destruct (andb_prop _ _ Bx) as (H1, _).
-generalize (Zeq_bool_eq _ _ H1).
+generalize (proj1 (Z.eqb_eq _ _) H1).
 rewrite Zpos_digits2_pos.
 unfold FLT_exp, emin, prec.
 apply -> Z.lt_sub_0 in Hm.

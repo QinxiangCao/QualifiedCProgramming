@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -60,9 +59,7 @@ Definition CandidateSearch (place x y score : Z) : Prop :=
 Definition FirstWinningCandidate (place x y score : Z) : Prop :=
   CandidateSearch place x y score /\ ShirtSelection score place.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
-Require Import Coq.ZArith.Zquot.
+From Stdlib Require Import Lia Ring Zquot.
 Lemma shirt_trace_prefix_exists__wins_scan :
   forall (score : Z) (n : nat),
     exists values,

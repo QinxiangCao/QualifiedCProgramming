@@ -2,6 +2,108 @@ From SimpleC.Verification Require Import VCPrelude.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Module Specs.
+Module add1_3.
+Definition default : naive_C_Rules.Spec ([ *  * i32], void)%ctype :=
+  fun F =>
+ALL (v: Z),
+HoareFun ([ *  * i32], void)%ctype
+  (fun x =>
+  (EX (x_v: Z) ,
+  “ (INT_MIN <= v) ”
+  &&  “ (v < INT_MAX) ”
+  &&  ((x) # Ptr  |-> x_v)
+  **  ((x_v) # Int  |-> v)))
+  (fun x (_ : unit) =>
+  (EX (x_v_2: Z)  (x_v_v: Z) ,
+  “ (x_v_v = (v + 1 )) ”
+  &&  ((x) # Ptr  |-> x_v_2)
+  **  ((x_v_2) # Int  |-> x_v_v)))
+  F.
+End add1_3.
+Module add1_2.
+Definition default : naive_C_Rules.Spec ([ * i32], void)%ctype :=
+  fun F =>
+ALL (v: Z),
+HoareFun ([ * i32], void)%ctype
+  (fun x =>
+  (“ (INT_MIN <= v) ”
+  &&  “ (v < INT_MAX) ”
+  &&  ((x) # Int  |-> v)))
+  (fun x (_ : unit) =>
+  (EX (x_v: Z) ,
+  “ (x_v = (v + 1 )) ”
+  &&  ((x) # Int  |-> x_v)))
+  F.
+End add1_2.
+Module add1_1.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun x =>
+  (“ (INT_MIN <= x) ”
+  &&  “ (x < INT_MAX) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (retval = (x + 1 )) ”
+  &&  emp))
+  F.
+End add1_1.
+Module slow_add.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as x), (_ as y)) =>
+  (“ (0 <= x) ”
+  &&  “ (x <= 100) ”
+  &&  “ (0 <= y) ”
+  &&  “ (y <= 100) ”
+  &&  emp))
+  (fun '((_ as x), (_ as y)) retval =>
+  (“ (retval = (x + y )) ”
+  &&  emp))
+  F.
+End slow_add.
+Module add.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as x), (_ as y)) =>
+  (“ (0 <= x) ”
+  &&  “ (x <= 100) ”
+  &&  “ (0 <= y) ”
+  &&  “ (y <= 100) ”
+  &&  emp))
+  (fun '((_ as x), (_ as y)) retval =>
+  (“ (retval = (x + y )) ”
+  &&  emp))
+  F.
+End add.
+End Specs.
+
+Module FnPtrSpec.
+Module add1_3.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "add1_3" ) ) Specs.add1_3.default.
+End add1_3.
+Module add1_2.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "add1_2" ) ) Specs.add1_2.default.
+End add1_2.
+Module add1_1.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "add1_1" ) ) Specs.add1_1.default.
+End add1_1.
+Module slow_add.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "slow_add" ) ) Specs.slow_add.default.
+End slow_add.
+Module add.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "add" ) ) Specs.add.default.
+End add.
+End FnPtrSpec.
+
 (*----- Function add -----*)
 
 Definition add_safety_wit_1 :=
@@ -148,6 +250,15 @@ forall (v: Z) (x: Z)  (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)),
   &&  “ ((INT_MIN) <= (v + 1 )) ”
 .
 
+Definition add1_2_safety_wit_2 :=
+forall (v: Z) (x: Z)  (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)),
+  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((x) # Int  |-> v)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition add1_2_return_wit_1 :=
 forall (v: Z) (x: Z)  (PreH1 : (INT_MIN <= v)) (PreH2 : (v < INT_MAX)),
   ((x) # Int  |-> (v + 1 ))
@@ -207,6 +318,7 @@ Axiom proof_of_add1_1_safety_wit_1 : add1_1_safety_wit_1.
 Axiom proof_of_add1_1_safety_wit_2 : add1_1_safety_wit_2.
 Axiom proof_of_add1_1_return_wit_1 : add1_1_return_wit_1.
 Axiom proof_of_add1_2_safety_wit_1 : add1_2_safety_wit_1.
+Axiom proof_of_add1_2_safety_wit_2 : add1_2_safety_wit_2.
 Axiom proof_of_add1_2_return_wit_1 : add1_2_return_wit_1.
 Axiom proof_of_add1_3_safety_wit_1 : add1_3_safety_wit_1.
 Axiom proof_of_add1_3_safety_wit_2 : add1_3_safety_wit_2.

@@ -49,6 +49,15 @@ theorem proof_of_solve_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.sieve_of_
 theorem proof_of_solve_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.sieve_of_eratosthenes.sieve_of_eratosthenes_goal.solve_safety_wit_15 := by
   sorry
 
+theorem proof_of_solve_safety_wit_16 : SimpleC.EE.LLM_bench.Algorithms.sieve_of_eratosthenes.sieve_of_eratosthenes_goal.solve_safety_wit_16 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_17 : SimpleC.EE.LLM_bench.Algorithms.sieve_of_eratosthenes.sieve_of_eratosthenes_goal.solve_safety_wit_17 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_18 : SimpleC.EE.LLM_bench.Algorithms.sieve_of_eratosthenes.sieve_of_eratosthenes_goal.solve_safety_wit_18 := by
+  sorry
+
 theorem proof_of_solve_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.sieve_of_eratosthenes.sieve_of_eratosthenes_goal.solve_partial_solve_wit_1 := by
   sorry
 

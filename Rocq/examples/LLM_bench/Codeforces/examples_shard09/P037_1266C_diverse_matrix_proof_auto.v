@@ -86,6 +86,15 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_27 : solver_safety_wit_27.
 Proof. Admitted.
 
+Lemma proof_of_solver_safety_wit_28 : solver_safety_wit_28.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_29 : solver_safety_wit_29.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_30 : solver_safety_wit_30.
+Proof. Admitted.
+
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof. Admitted.
 

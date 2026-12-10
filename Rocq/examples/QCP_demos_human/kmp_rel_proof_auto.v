@@ -55,6 +55,9 @@ Proof. Admitted.
 Lemma proof_of_constr_safety_wit_5 : constr_safety_wit_5.
 Proof. Admitted.
 
+Lemma proof_of_constr_safety_wit_6 : constr_safety_wit_6.
+Proof. Admitted.
+
 Lemma proof_of_constr_partial_solve_wit_1 : constr_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -98,6 +101,9 @@ Lemma proof_of_match_safety_wit_7 : match_safety_wit_7.
 Proof. Admitted.
 
 Lemma proof_of_match_safety_wit_8 : match_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_match_safety_wit_9 : match_safety_wit_9.
 Proof. Admitted.
 
 Lemma proof_of_match_partial_solve_wit_1 : match_partial_solve_wit_1.

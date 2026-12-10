@@ -140,6 +140,21 @@ forall (PreH1 : (i < k)) (PreH2 : (1 <= k)) (PreH3 : (k <= 50)) (PreH4 : ((0 : I
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def initCounts_safety_wit_5 : Prop :=
+  forall (seen : Int) (good : Int) (k : Int) (seen_l : (List Int)) (good_l : (List Int)) (i : Int) ,
+forall (PreH1 : (i < k)) (PreH2 : (1 <= k)) (PreH3 : (k <= 50)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= k)) (PreH6 : (((@Zlength Int) (seen_l)) = i)) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) seen_l)) (PreH8 : (((@Zlength Int) (good_l)) = i)) (PreH9 : ((@Forall Int) ((@Eq Int) ((0 : Int))) good_l)) ,
+  (intArray.seg good (0 : Int) (i + 1) (good_l ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg good (i + 1) k)
+  ** (intArray.seg seen (0 : Int) (i + 1) (seen_l ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg seen (i + 1) k)
+  ** ((( &( "seen" ) )) # Ptr |-> (seen))
+  ** ((( &( "good" ) )) # Ptr |-> (good))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def initCounts_entail_wit_1 : Prop :=
   (
 forall (seen : Int) (good : Int) (k : Int) ,
@@ -335,6 +350,19 @@ forall (PreH1 : (i < k)) (PreH2 : (1 <= k)) (PreH3 : (k <= 50)) (PreH4 : ((0 : I
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def copyCounts_safety_wit_3 : Prop :=
+  forall (seen_l : (List Int)) (good_old : (List Int)) (seen : Int) (good : Int) (k : Int) (good_cur : (List Int)) (i : Int) ,
+forall (PreH1 : (i < k)) (PreH2 : (1 <= k)) (PreH3 : (k <= 50)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= k)) (PreH6 : (((@Zlength Int) (seen_l)) = k)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) seen_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) seen_l)) (PreH9 : (((@Zlength Int) (good_old)) = k)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) good_old)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) good_old)) (PreH12 : (((@Zlength Int) (good_cur)) = k)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) good_cur)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) good_cur)) (PreH15 : (InnsCopiedPrefix seen_l good_old good_cur i k)) ,
+  (intArray.full good k ((@replace_Znth Int) (i) ((Znth i seen_l (0 : Int))) (good_cur)))
+  ** (intArray.full seen k seen_l)
+  ** ((( &( "seen" ) )) # Ptr |-> (seen))
+  ** ((( &( "good" ) )) # Ptr |-> (good))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def copyCounts_entail_wit_1 : Prop :=
   (
@@ -778,6 +806,26 @@ forall (PreH1 : (c = (Znth i colors_l (0 : Int)))) (PreH2 : (cost = (Znth i cost
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def countChoosingInns_safety_wit_14 : Prop :=
+  forall (colors_l : (List Int)) (costs_l : (List Int)) (colors : Int) (costs : Int) (n : Int) (k : Int) (p : Int) (seen_next : (List Int)) (c : Int) (i : Int) (cost : Int) (answer : Int) ,
+forall (PreH1 : (c = (Znth i colors_l (0 : Int)))) (PreH2 : (cost = (Znth i costs_l (0 : Int)))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 50)) (PreH7 : ((0 : Int) <= p)) (PreH8 : (p <= 100)) (PreH9 : (((@Zlength Int) (colors_l)) = n)) (PreH10 : (((@Zlength Int) (costs_l)) = n)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) colors_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) ((k - 1))) colors_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) costs_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (100)) costs_l)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < n)) (PreH17 : ((0 : Int) <= c)) (PreH18 : (c < k)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= 19999900000)) (PreH21 : ((0 : Int) <= (i + 1))) (PreH22 : ((i + 1) <= ((@Zlength Int) (colors_l)))) (PreH23 : (((@Zlength Int) (costs_l)) = ((@Zlength Int) (colors_l)))) (PreH24 : (((@Zlength Int) (seen_next)) = k)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) seen_next)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) ((i + 1))) seen_next)) (PreH27 : (((@Zlength Int) (seen_next)) = k)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) seen_next)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) ((i + 1))) seen_next)) (PreH30 : (InnsPrefixCounts colors_l costs_l (i + 1) k p answer seen_next seen_next)) ,
+  ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "costs" ) )) # Ptr |-> (costs))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "answer" ) )) # Int64 |-> (answer))
+  ** (intArray.full colors n colors_l)
+  ** (intArray.full costs n costs_l)
+  ** (intArray.full ( &( "seen" ) ) k seen_next)
+  ** (intArray.full ( &( "good" ) ) k seen_next)
+  ** (intArray.undef_seg ( &( "seen" ) ) k 50)
+  ** (intArray.undef_seg ( &( "good" ) ) k 50)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def countChoosingInns_safety_wit_15 : Prop :=
   forall (colors_l : (List Int)) (costs_l : (List Int)) (colors : Int) (costs : Int) (n : Int) (k : Int) (p : Int) (seen_next : (List Int)) (seen_l : (List Int)) (good_l : (List Int)) (c : Int) (i : Int) (cost : Int) (answer : Int) ,
 forall (PreH1 : (c = (Znth i colors_l (0 : Int)))) (PreH2 : (cost = (Znth i costs_l (0 : Int)))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 50)) (PreH7 : ((0 : Int) <= p)) (PreH8 : (p <= 100)) (PreH9 : (((@Zlength Int) (colors_l)) = n)) (PreH10 : (((@Zlength Int) (costs_l)) = n)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) colors_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) ((k - 1))) colors_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) costs_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (100)) costs_l)) (PreH15 : (p < cost)) (PreH16 : (cost <= 100)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= c)) (PreH20 : (c < k)) (PreH21 : ((0 : Int) <= answer)) (PreH22 : (answer <= 19999900000)) (PreH23 : (seen_next = ((@replace_Znth Int) (c) (((Znth c seen_l (0 : Int)) + 1)) (seen_l)))) (PreH24 : ((0 : Int) <= i)) (PreH25 : (i <= ((@Zlength Int) (colors_l)))) (PreH26 : (((@Zlength Int) (costs_l)) = ((@Zlength Int) (colors_l)))) (PreH27 : (((@Zlength Int) (seen_l)) = k)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) seen_l)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (i)) seen_l)) (PreH30 : (((@Zlength Int) (good_l)) = k)) (PreH31 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) good_l)) (PreH32 : ((@Forall Int) ((GE.ge (α := Int)) (i)) good_l)) (PreH33 : ((0 : Int) <= (i + 1))) (PreH34 : ((i + 1) <= ((@Zlength Int) (colors_l)))) (PreH35 : (((@Zlength Int) (costs_l)) = ((@Zlength Int) (colors_l)))) (PreH36 : (((@Zlength Int) (seen_next)) = k)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) seen_next)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) ((i + 1))) seen_next)) (PreH39 : (((@Zlength Int) (good_l)) = k)) (PreH40 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) good_l)) (PreH41 : ((@Forall Int) ((GE.ge (α := Int)) ((i + 1))) good_l)) (PreH42 : (InnsPrefixCounts colors_l costs_l i k p (answer - (Znth c good_l (0 : Int))) seen_l good_l)) (PreH43 : (InnsPrefixCounts colors_l costs_l (i + 1) k p answer seen_next good_l)) ,
   ((( &( "colors" ) )) # Ptr |-> (colors))
@@ -796,6 +844,26 @@ forall (PreH1 : (c = (Znth i colors_l (0 : Int)))) (PreH2 : (cost = (Znth i cost
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def countChoosingInns_safety_wit_16 : Prop :=
+  forall (colors_l : (List Int)) (costs_l : (List Int)) (colors : Int) (costs : Int) (n : Int) (k : Int) (p : Int) (seen_next : (List Int)) (seen_l : (List Int)) (good_l : (List Int)) (c : Int) (i : Int) (cost : Int) (answer : Int) ,
+forall (PreH1 : (c = (Znth i colors_l (0 : Int)))) (PreH2 : (cost = (Znth i costs_l (0 : Int)))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 50)) (PreH7 : ((0 : Int) <= p)) (PreH8 : (p <= 100)) (PreH9 : (((@Zlength Int) (colors_l)) = n)) (PreH10 : (((@Zlength Int) (costs_l)) = n)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) colors_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) ((k - 1))) colors_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) costs_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (100)) costs_l)) (PreH15 : (p < cost)) (PreH16 : (cost <= 100)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : ((0 : Int) <= c)) (PreH20 : (c < k)) (PreH21 : ((0 : Int) <= answer)) (PreH22 : (answer <= 19999900000)) (PreH23 : (seen_next = ((@replace_Znth Int) (c) (((Znth c seen_l (0 : Int)) + 1)) (seen_l)))) (PreH24 : ((0 : Int) <= i)) (PreH25 : (i <= ((@Zlength Int) (colors_l)))) (PreH26 : (((@Zlength Int) (costs_l)) = ((@Zlength Int) (colors_l)))) (PreH27 : (((@Zlength Int) (seen_l)) = k)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) seen_l)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (i)) seen_l)) (PreH30 : (((@Zlength Int) (good_l)) = k)) (PreH31 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) good_l)) (PreH32 : ((@Forall Int) ((GE.ge (α := Int)) (i)) good_l)) (PreH33 : ((0 : Int) <= (i + 1))) (PreH34 : ((i + 1) <= ((@Zlength Int) (colors_l)))) (PreH35 : (((@Zlength Int) (costs_l)) = ((@Zlength Int) (colors_l)))) (PreH36 : (((@Zlength Int) (seen_next)) = k)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) seen_next)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) ((i + 1))) seen_next)) (PreH39 : (((@Zlength Int) (good_l)) = k)) (PreH40 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) good_l)) (PreH41 : ((@Forall Int) ((GE.ge (α := Int)) ((i + 1))) good_l)) (PreH42 : (InnsPrefixCounts colors_l costs_l i k p (answer - (Znth c good_l (0 : Int))) seen_l good_l)) (PreH43 : (InnsPrefixCounts colors_l costs_l (i + 1) k p answer seen_next good_l)) ,
+  ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "costs" ) )) # Ptr |-> (costs))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "answer" ) )) # Int64 |-> (answer))
+  ** (intArray.full colors n colors_l)
+  ** (intArray.full costs n costs_l)
+  ** (intArray.full ( &( "seen" ) ) k seen_next)
+  ** (intArray.full ( &( "good" ) ) k good_l)
+  ** (intArray.undef_seg ( &( "seen" ) ) k 50)
+  ** (intArray.undef_seg ( &( "good" ) ) k 50)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def countChoosingInns_entail_wit_1 : Prop :=
   (
@@ -2088,11 +2156,13 @@ structure VC_Correct : Type where
   proof_of_initCounts_safety_wit_2 : initCounts_safety_wit_2
   proof_of_initCounts_safety_wit_3 : initCounts_safety_wit_3
   proof_of_initCounts_safety_wit_4 : initCounts_safety_wit_4
+  proof_of_initCounts_safety_wit_5 : initCounts_safety_wit_5
   proof_of_initCounts_return_wit_1 : initCounts_return_wit_1
   proof_of_initCounts_partial_solve_wit_1 : initCounts_partial_solve_wit_1
   proof_of_initCounts_partial_solve_wit_2 : initCounts_partial_solve_wit_2
   proof_of_copyCounts_safety_wit_1 : copyCounts_safety_wit_1
   proof_of_copyCounts_safety_wit_2 : copyCounts_safety_wit_2
+  proof_of_copyCounts_safety_wit_3 : copyCounts_safety_wit_3
   proof_of_copyCounts_partial_solve_wit_1 : copyCounts_partial_solve_wit_1
   proof_of_copyCounts_partial_solve_wit_2 : copyCounts_partial_solve_wit_2
   proof_of_countChoosingInns_safety_wit_1 : countChoosingInns_safety_wit_1
@@ -2109,6 +2179,8 @@ structure VC_Correct : Type where
   proof_of_countChoosingInns_safety_wit_12 : countChoosingInns_safety_wit_12
   proof_of_countChoosingInns_safety_wit_13 : countChoosingInns_safety_wit_13
   proof_of_countChoosingInns_safety_wit_14 : countChoosingInns_safety_wit_14
+  proof_of_countChoosingInns_safety_wit_15 : countChoosingInns_safety_wit_15
+  proof_of_countChoosingInns_safety_wit_16 : countChoosingInns_safety_wit_16
   proof_of_countChoosingInns_entail_wit_7_1 : countChoosingInns_entail_wit_7_1
   proof_of_countChoosingInns_entail_wit_7_2 : countChoosingInns_entail_wit_7_2
   proof_of_countChoosingInns_return_wit_1 : countChoosingInns_return_wit_1

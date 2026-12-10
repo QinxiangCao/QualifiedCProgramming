@@ -1,0 +1,3 @@
+session Strategy_pos_int_pair = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  theories pos_int_pair_strategy_goal pos_int_pair_strategy_proof pos_int_pair_strategy_goal_check

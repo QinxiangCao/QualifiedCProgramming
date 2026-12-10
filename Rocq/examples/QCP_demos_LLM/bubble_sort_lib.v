@@ -1,8 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import ZArith Bool List Permutation Psatz.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib MonotonicList VMap.
 Require Import SetsClass.SetsClass.
 Import SetsNotation.

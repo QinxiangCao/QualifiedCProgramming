@@ -46,7 +46,31 @@ Proof. Admitted.
 Lemma proof_of_huffman_cost_safety_wit_14 : huffman_cost_safety_wit_14.
 Proof. Admitted.
 
+Lemma proof_of_huffman_cost_safety_wit_15 : huffman_cost_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_huffman_cost_safety_wit_16 : huffman_cost_safety_wit_16.
+Proof. Admitted.
+
 Lemma proof_of_huffman_cost_safety_wit_17 : huffman_cost_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_huffman_cost_safety_wit_18 : huffman_cost_safety_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_huffman_cost_safety_wit_19 : huffman_cost_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_huffman_cost_safety_wit_20 : huffman_cost_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_huffman_cost_safety_wit_21 : huffman_cost_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_huffman_cost_safety_wit_24 : huffman_cost_safety_wit_24.
+Proof. Admitted.
+
+Lemma proof_of_huffman_cost_safety_wit_25 : huffman_cost_safety_wit_25.
 Proof. Admitted.
 
 Lemma proof_of_huffman_cost_entail_wit_5 : huffman_cost_entail_wit_5.

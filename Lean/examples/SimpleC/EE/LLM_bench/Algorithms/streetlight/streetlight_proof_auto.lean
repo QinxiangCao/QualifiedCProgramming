@@ -43,7 +43,7 @@ theorem proof_of_solve_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.streetlig
 theorem proof_of_solve_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_13 := by
   sorry
 
-theorem proof_of_solve_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_15 := by
+theorem proof_of_solve_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_14 := by
   sorry
 
 theorem proof_of_solve_safety_wit_16 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_16 := by
@@ -118,19 +118,19 @@ theorem proof_of_solve_safety_wit_38 : SimpleC.EE.LLM_bench.Algorithms.streetlig
 theorem proof_of_solve_safety_wit_39 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_39 := by
   sorry
 
+theorem proof_of_solve_safety_wit_40 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_40 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_41 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_41 := by
+  sorry
+
 theorem proof_of_solve_safety_wit_42 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_42 := by
   sorry
 
-theorem proof_of_solve_safety_wit_45 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_45 := by
+theorem proof_of_solve_safety_wit_43 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_43 := by
   sorry
 
 theorem proof_of_solve_safety_wit_46 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_46 := by
-  sorry
-
-theorem proof_of_solve_safety_wit_47 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_47 := by
-  sorry
-
-theorem proof_of_solve_safety_wit_48 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_48 := by
   sorry
 
 theorem proof_of_solve_safety_wit_49 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_49 := by
@@ -145,16 +145,16 @@ theorem proof_of_solve_safety_wit_51 : SimpleC.EE.LLM_bench.Algorithms.streetlig
 theorem proof_of_solve_safety_wit_52 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_52 := by
   sorry
 
+theorem proof_of_solve_safety_wit_53 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_53 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_54 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_54 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_55 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_55 := by
+  sorry
+
 theorem proof_of_solve_safety_wit_56 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_56 := by
-  sorry
-
-theorem proof_of_solve_safety_wit_57 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_57 := by
-  sorry
-
-theorem proof_of_solve_safety_wit_58 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_58 := by
-  sorry
-
-theorem proof_of_solve_safety_wit_59 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_59 := by
   sorry
 
 theorem proof_of_solve_safety_wit_60 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_60 := by
@@ -175,16 +175,16 @@ theorem proof_of_solve_safety_wit_64 : SimpleC.EE.LLM_bench.Algorithms.streetlig
 theorem proof_of_solve_safety_wit_65 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_65 := by
   sorry
 
-theorem proof_of_solve_safety_wit_72 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_72 := by
+theorem proof_of_solve_safety_wit_66 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_66 := by
   sorry
 
-theorem proof_of_solve_safety_wit_73 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_73 := by
+theorem proof_of_solve_safety_wit_67 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_67 := by
   sorry
 
-theorem proof_of_solve_safety_wit_74 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_74 := by
+theorem proof_of_solve_safety_wit_68 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_68 := by
   sorry
 
-theorem proof_of_solve_safety_wit_75 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_75 := by
+theorem proof_of_solve_safety_wit_69 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_69 := by
   sorry
 
 theorem proof_of_solve_safety_wit_76 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_76 := by
@@ -208,28 +208,28 @@ theorem proof_of_solve_safety_wit_81 : SimpleC.EE.LLM_bench.Algorithms.streetlig
 theorem proof_of_solve_safety_wit_82 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_82 := by
   sorry
 
+theorem proof_of_solve_safety_wit_83 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_83 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_84 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_84 := by
+  sorry
+
 theorem proof_of_solve_safety_wit_85 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_85 := by
   sorry
 
 theorem proof_of_solve_safety_wit_86 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_86 := by
   sorry
 
-theorem proof_of_solve_safety_wit_87 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_87 := by
+theorem proof_of_solve_safety_wit_89 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_89 := by
   sorry
 
-theorem proof_of_solve_safety_wit_88 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_88 := by
+theorem proof_of_solve_safety_wit_90 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_90 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_91 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_91 := by
   sorry
 
 theorem proof_of_solve_safety_wit_92 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_92 := by
-  sorry
-
-theorem proof_of_solve_safety_wit_93 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_93 := by
-  sorry
-
-theorem proof_of_solve_safety_wit_94 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_94 := by
-  sorry
-
-theorem proof_of_solve_safety_wit_95 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_95 := by
   sorry
 
 theorem proof_of_solve_safety_wit_96 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_96 := by
@@ -244,22 +244,22 @@ theorem proof_of_solve_safety_wit_98 : SimpleC.EE.LLM_bench.Algorithms.streetlig
 theorem proof_of_solve_safety_wit_99 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_99 := by
   sorry
 
+theorem proof_of_solve_safety_wit_100 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_100 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_101 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_101 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_102 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_102 := by
+  sorry
+
 theorem proof_of_solve_safety_wit_103 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_103 := by
   sorry
 
-theorem proof_of_solve_safety_wit_104 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_104 := by
+theorem proof_of_solve_safety_wit_107 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_107 := by
   sorry
 
 theorem proof_of_solve_safety_wit_108 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_108 := by
-  sorry
-
-theorem proof_of_solve_safety_wit_109 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_109 := by
-  sorry
-
-theorem proof_of_solve_safety_wit_110 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_110 := by
-  sorry
-
-theorem proof_of_solve_safety_wit_111 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_111 := by
   sorry
 
 theorem proof_of_solve_safety_wit_112 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_112 := by
@@ -350,6 +350,33 @@ theorem proof_of_solve_safety_wit_140 : SimpleC.EE.LLM_bench.Algorithms.streetli
   sorry
 
 theorem proof_of_solve_safety_wit_141 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_141 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_142 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_142 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_143 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_143 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_144 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_144 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_145 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_145 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_146 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_146 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_147 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_147 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_148 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_148 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_149 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_149 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_150 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_150 := by
   sorry
 
 theorem proof_of_solve_entail_wit_1 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_1 := by

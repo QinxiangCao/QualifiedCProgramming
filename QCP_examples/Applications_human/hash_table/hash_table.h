@@ -63,11 +63,12 @@ uint ht_int_hash(void *key)
     Ensure __return == (unsigned_last_nbits(key, 32) ^ (unsigned_last_nbits(key, 64) >> 32)) && emp
  */;
 
+/* The key_eq_is_eq contracts use equality of logical keys (eq). */
 void ht_init(struct hashtbl *h, uint capacity, ht_hash_fn hash,
              ht_equal_fn equal, ht_free_fn key_free, ht_free_fn value_free)
 /*@ With {K V} (storeK : Z -> K -> Assertion) (storeV : Z -> V -> Assertion)
           (key_eq : K -> K -> Prop) (key_hash : K -> Z)
-    Require h != 0 && 0 < capacity &&
+    Require 0 < capacity &&
             key_eq_equiv(key_eq) &&
             key_eq_hash_compatible(key_eq, key_hash) &&
             ht_hash_spec(storeK, key_hash, hash) &&
@@ -75,54 +76,104 @@ void ht_init(struct hashtbl *h, uint capacity, ht_hash_fn hash,
             ht_free_spec(storeK, key_free) &&
             ht_free_spec(storeV, value_free) &&
             undef_data_at(h)
-    Ensure ht_store_map(storeK, storeV, key_eq, key_hash, h, empty_mapping{K,V})
+    Ensure ht_store_map(storeK, storeV, key_eq, h, empty_mapping{K,V})
+ */
+/*@ key_eq_is_eq <= default
+    With {K V} (storeK : Z -> K -> Assertion) (storeV : Z -> V -> Assertion)
+          (key_hash : K -> Z)
+    Require 0 < capacity &&
+            ht_hash_spec(storeK, key_hash, hash) &&
+            ht_equal_spec(storeK, eq{K}, equal) &&
+            ht_free_spec(storeK, key_free) &&
+            ht_free_spec(storeV, value_free) &&
+            undef_data_at(h)
+    Ensure ht_store_map(storeK, storeV, eq{K}, h, empty_mapping{K,V})
  */;
 
 void ht_add(struct hashtbl *h, void *key, void *val)
 /*@ With {K V} (storeK : Z -> K -> Assertion) (storeV : Z -> V -> Assertion)
-          (key_eq : K -> K -> Prop) (key_hash : K -> Z)
-          (m : mapping K V)
+          (key_eq : K -> K -> Prop)
+          (m : K -> option V)
           (k : K) (v : V)
-    Require h != 0 &&
-            ht_store_map(storeK, storeV, key_eq, key_hash, h, m) *
+    Require ht_store_map(storeK, storeV, key_eq, h, m) *
             storeK(key, k) * storeV(val, v)
     Ensure exists new_m,
             map_insert(key_eq, k, v, m, new_m) &&
-            ht_store_map(storeK, storeV, key_eq, key_hash, h, new_m)
+            ht_store_map(storeK, storeV, key_eq, h, new_m)
+ */
+/*@ key_eq_is_eq <= default
+    With {K V} (storeK : Z -> K -> Assertion) (storeV : Z -> V -> Assertion)
+          (m : K -> option V)
+          (k : K) (v : V)
+    Require ht_store_map(storeK, storeV, eq{K}, h, m) *
+            storeK(key, k) * storeV(val, v)
+    Ensure exists new_m,
+            map_insert(eq{K}, k, v, m, new_m) &&
+            ht_store_map(storeK, storeV, eq{K}, h, new_m)
  */;
 
 void *ht_find(struct hashtbl *h, void *key, int *valid)
 /*@ With {K V} (storeK : Z -> K -> Assertion) (storeV : Z -> V -> Assertion)
-          (key_eq : K -> K -> Prop) (key_hash : K -> Z)
-          (m : mapping K V) (k : K)
-    Require h != 0 && valid != 0 &&
-            ht_store_map(storeK, storeV, key_eq, key_hash, h, m) *
+          (key_eq : K -> K -> Prop)
+          (m : K -> option V) (k : K)
+    Require valid != 0 &&
+            ht_store_map(storeK, storeV, key_eq, h, m) *
             storeK(key, k) *
             has_permission(valid)
     Ensure
-      (exists v, map_get(k, m, Some(v)) && storeV(__return, v) * store(valid, 1) * storeK(key, k) *
-        ht_store_map_value_hole(storeK, storeV, key_eq, key_hash, h, m, k, __return))
+      (exists v, m(k) == Some(v) && storeV(__return, v) * store(valid, 1) * storeK(key, k) *
+        ht_store_map_value_hole(storeK, storeV, key_eq, h, m, k, __return))
       ||
-      (map_get(k, m, None) && __return == 0 && store(valid, 0) * storeK(key, k) *
-        ht_store_map(storeK, storeV, key_eq, key_hash, h, m))
+      (m(k) == None && __return == 0 && store(valid, 0) * storeK(key, k) *
+        ht_store_map(storeK, storeV, key_eq, h, m))
+ */
+/*@ key_eq_is_eq <= default
+    With {K V} (storeK : Z -> K -> Assertion) (storeV : Z -> V -> Assertion)
+          (m : K -> option V) (k : K)
+    Require valid != 0 &&
+            ht_store_map(storeK, storeV, eq{K}, h, m) *
+            storeK(key, k) *
+            has_permission(valid)
+    Ensure
+      (exists v, m(k) == Some(v) && storeV(__return, v) * store(valid, 1) * storeK(key, k) *
+        ht_store_map_value_hole(storeK, storeV, eq{K}, h, m, k, __return))
+      ||
+      (m(k) == None && __return == 0 && store(valid, 0) * storeK(key, k) *
+        ht_store_map(storeK, storeV, eq{K}, h, m))
  */;
 
 void *ht_remove(struct hashtbl *h, void *key, int *removed)
 /*@ With {K V} (storeK : Z -> K -> Assertion) (storeV : Z -> V -> Assertion)
-          (key_eq : K -> K -> Prop) (key_hash : K -> Z)
-          (m : mapping K V) (k : K)
-    Require h != 0 && removed != 0 &&
-            ht_store_map(storeK, storeV, key_eq, key_hash, h, m) *
+          (key_eq : K -> K -> Prop)
+          (m : K -> option V) (k : K)
+    Require ht_store_map(storeK, storeV, key_eq, h, m) *
             storeK(key, k) *
             has_permission(removed)
     Ensure
       (exists v new_m,
-        map_get(k, m, Some(v)) &&
+        m(k) == Some(v) &&
         map_remove(key_eq, k, m, new_m) &&
         storeV(__return, v) * store(removed, 1) * storeK(key, k) *
-        ht_store_map(storeK, storeV, key_eq, key_hash, h, new_m))
+        ht_store_map(storeK, storeV, key_eq, h, new_m))
       ||
-      (map_get(k, m, None) && __return == 0 &&
+      (m(k) == None && __return == 0 &&
         store(removed, 0) * storeK(key, k) *
-        ht_store_map(storeK, storeV, key_eq, key_hash, h, m))
+        ht_store_map(storeK, storeV, key_eq, h, m))
+ */
+/*@ key_eq_is_eq <= default
+    With {K V} (storeK : Z -> K -> Assertion) (storeV : Z -> V -> Assertion)
+          (m : K -> option V) (k : K)
+    Require ht_store_map(storeK, storeV, eq{K}, h, m) *
+            storeK(key, k) *
+            has_permission(removed)
+    Ensure
+      (exists v new_m,
+        m(k) == Some(v) &&
+        map_remove(eq{K}, k, m, new_m) &&
+        storeV(__return, v) * store(removed, 1) * storeK(key, k) *
+        ht_store_map(storeK, storeV, eq{K}, h, new_m))
+      ||
+      (m(k) == None && __return == 0 &&
+        store(removed, 0) * storeK(key, k) *
+        ht_store_map(storeK, storeV, eq{K}, h, m))
  */;

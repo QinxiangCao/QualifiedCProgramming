@@ -1,6 +1,6 @@
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import Classical_Prop.
 Require Import Logic.lib.Coqlib.
-Require Import Coq.Logic.FunctionalExtensionality.
+From Stdlib Require Import FunctionalExtensionality.
 Require Import Logic.GeneralLogic.Base.
 Require Import Logic.GeneralLogic.Semantics.Kripke.
 Require Import Logic.GeneralLogic.KripkeModel.

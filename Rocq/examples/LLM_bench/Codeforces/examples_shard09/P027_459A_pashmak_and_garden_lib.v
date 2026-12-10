@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 
 Import ListNotations.
 Local Open Scope Z_scope.
@@ -45,7 +43,7 @@ Definition Spec (x1 y1 x2 y2 : Z) (out : Answer) : Prop :=
   | NoSolution        => NoCompletion x1 y1 x2 y2
   end.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma perm4_acdb__final_results : forall {A : Type} (a b c d : A),
   Permutation [a;b;c;d] [a;c;d;b].
 Proof.

@@ -1,5 +1,5 @@
 From RecordUpdate Require Import RecordSet.
-Require Import List.
+From Stdlib Require Import List.
 
 Import ListNotations.
 Import RecordSetNotations.

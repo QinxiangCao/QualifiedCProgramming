@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Require Import ListLib.General.Presuffix.
 
@@ -209,8 +207,7 @@ Inductive GreedyPlacementTrace (n m : Z) : Z -> list Z -> Prop :=
     PaintRectanglePrefix before after m i j side color (side * side) ->
     GreedyPlacementTrace n m (next + 1) after.
 
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Classical_Prop Lia.
 Lemma neighbor_conflict_five_colour_choice__colour_selection :
   forall flat n m i j left_override,
     exists color,

@@ -1,0 +1,4 @@
+session QCP_dll_queue = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "Strategy_dll_queue" "Strategy_sll"
+  theories dll_queue_goal dll_queue_proof_auto dll_queue_proof_manual dll_queue_goal_check

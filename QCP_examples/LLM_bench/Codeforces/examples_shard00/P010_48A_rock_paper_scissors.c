@@ -6,6 +6,8 @@
 #include "string.h"
 #include "array2_ext_def.h"
 
+/*@ Import Isabelle imports P010_48A_rock_paper_scissors_lib */
+
 /*@ Extern Coq
       (rock : list Z)
       (paper : list Z)

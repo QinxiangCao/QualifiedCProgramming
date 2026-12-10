@@ -1,0 +1,4 @@
+session QCP_P001_1031A_golden_plate = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "SumLib" "MaxMinLib" "AUXLib" "HOL"
+  theories P001_1031A_golden_plate_goal P001_1031A_golden_plate_proof_auto P001_1031A_golden_plate_proof_manual P001_1031A_golden_plate_goal_check

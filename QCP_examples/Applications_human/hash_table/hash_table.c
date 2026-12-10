@@ -60,9 +60,9 @@ void ht_specs_get_value_free_spec(ht_hash_fn hash, ht_equal_fn equal, ht_free_fn
 
 void ht_store_map_unfold(struct hashtbl *h)
 /*@ With {K V} (storeK : Z -> K -> Assertion) (storeV : Z -> V -> Assertion)
-          key_eq key_hash m
-    Require ht_store_map(storeK, storeV, key_eq, key_hash, h, m)
-    Ensure exists hash equal key_free value_free cap bucks ptrs buckets,
+          key_eq m
+    Require ht_store_map(storeK, storeV, key_eq, h, m)
+    Ensure exists (key_hash : K -> Z) hash equal key_free value_free cap bucks ptrs buckets,
            0 < cap &&
            Zlength(ptrs) == cap &&
            Zlength(buckets) == cap &&
@@ -122,7 +122,9 @@ uint ht_int_hash(void *key) {
 }
 
 void ht_init(struct hashtbl *h, uint capacity, ht_hash_fn hash,
-             ht_equal_fn equal, ht_free_fn key_free, ht_free_fn value_free) {
+             ht_equal_fn equal, ht_free_fn key_free, ht_free_fn value_free)
+/*@ default */
+{
   h->hash = hash;
   h->equal = equal;
   h->key_free = key_free;
@@ -131,8 +133,11 @@ void ht_init(struct hashtbl *h, uint capacity, ht_hash_fn hash,
   h->bucks = ht_alloc_buckets(capacity);
 }
 
-void ht_add(struct hashtbl *h, void *key, void *val) {
+void ht_add(struct hashtbl *h, void *key, void *val)
+/*@ default */
+{
   ht_store_map_unfold(h) /*@ where {K = K, V = V} */;
+  //@ Given key_hash
   //@ Given buckets
   //@ Given ptrs
   //@ Given cap
@@ -181,8 +186,11 @@ void ht_add(struct hashtbl *h, void *key, void *val) {
   h->bucks[index] = node;
 }
 
-void *ht_find(struct hashtbl *h, void *key, int *valid) {
+void *ht_find(struct hashtbl *h, void *key, int *valid)
+/*@ default */
+{
   ht_store_map_unfold(h) /*@ where {K = K, V = V} */;
+  //@ Given key_hash
   //@ Given buckets
   //@ Given ptrs
   //@ Given cap
@@ -218,8 +226,11 @@ void *ht_find(struct hashtbl *h, void *key, int *valid) {
   return 0;
 }
 
-void *ht_remove(struct hashtbl *h, void *key, int *removed) {
+void *ht_remove(struct hashtbl *h, void *key, int *removed)
+/*@ default */
+{
   ht_store_map_unfold(h) /*@ where {K = K, V = V} */;
+  //@ Given key_hash
   //@ Given hash
   //@ Given equal
   //@ Given key_free

@@ -323,7 +323,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_simplify_safety_wit_19 : solver_simplify_safety_wit_19.
+Lemma proof_of_solver_simplify_safety_wit_22 : solver_simplify_safety_wit_22.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold solver_simplify_outer_loop.

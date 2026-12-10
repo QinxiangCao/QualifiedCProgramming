@@ -1,14 +1,13 @@
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import List ZArith Lia Psatz.
 Require Import AUXLib.ListLib.
 
 Import ListNotations.
 Local Open Scope Z_scope.
 Local Open Scope list_scope.
 
-Require Import Coq.Relations.Relation_Operators Coq.Setoids.Setoid Coq.Classes.Morphisms SetsClass.SetsClass MaxMinLib.MaxMin AUXLib.MonotonicList.
+From Stdlib Require Import Relation_Operators.
+From Corelib Require Import Setoid Morphisms.
+Require Import SetsClass.SetsClass MaxMinLib.MaxMin AUXLib.MonotonicList.
 Module Legacy.
 Definition STOCK_NEG_INF : Z := -1000000000.
 Definition STOCK_MAX_PROFIT : Z := 1000000000.

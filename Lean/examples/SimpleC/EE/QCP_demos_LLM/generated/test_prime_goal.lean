@@ -144,6 +144,15 @@ forall (PreH1 : ((Z.rem x d) ≠ (0 : Int))) (PreH2 : (d < x)) (PreH3 : (2 <= d)
 
 noncomputable def test_prime_safety_wit_8 : Prop :=
   forall (x : Int) (d : Int) ,
+forall (PreH1 : ((Z.rem x d) ≠ (0 : Int))) (PreH2 : (d < x)) (PreH3 : (2 <= d)) (PreH4 : (d <= x)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ¬((HasFactorBetween x 2 d))) ,
+  ((( &( "x" ) )) # UInt |-> (x))
+  ** ((( &( "d" ) )) # Int |-> (d))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def test_prime_safety_wit_9 : Prop :=
+  forall (x : Int) (d : Int) ,
 forall (PreH1 : (d >= x)) (PreH2 : (2 <= d)) (PreH3 : (d <= x)) (PreH4 : (2 <= x)) (PreH5 : (x <= 1000000000)) (PreH6 : ¬((HasFactorBetween x 2 d))) ,
   ((( &( "x" ) )) # UInt |-> (x))
   ** ((( &( "d" ) )) # Int |-> (d))
@@ -348,6 +357,15 @@ forall (PreH1 : ((Z.rem x d) ≠ (0 : Int))) (PreH2 : ((d * d) <= x)) (PreH3 : (
 
 noncomputable def test_prime_sqrt_safety_wit_9 : Prop :=
   forall (x : Int) (d : Int) ,
+forall (PreH1 : ((Z.rem x d) ≠ (0 : Int))) (PreH2 : ((d * d) <= x)) (PreH3 : (2 <= d)) (PreH4 : (d <= 31624)) (PreH5 : (2 <= x)) (PreH6 : (x <= 1000000000)) (PreH7 : ¬((HasFactorBetween x 2 d))) ,
+  ((( &( "x" ) )) # UInt |-> (x))
+  ** ((( &( "d" ) )) # Int |-> (d))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def test_prime_sqrt_safety_wit_10 : Prop :=
+  forall (x : Int) (d : Int) ,
 forall (PreH1 : ((d * d) > x)) (PreH2 : (2 <= d)) (PreH3 : (d <= 31624)) (PreH4 : (2 <= x)) (PreH5 : (x <= 1000000000)) (PreH6 : ¬((HasFactorBetween x 2 d))) ,
   ((( &( "x" ) )) # UInt |-> (x))
   ** ((( &( "d" ) )) # Int |-> (d))
@@ -491,6 +509,7 @@ structure VC_Correct : Type where
   proof_of_test_prime_safety_wit_6 : test_prime_safety_wit_6
   proof_of_test_prime_safety_wit_7 : test_prime_safety_wit_7
   proof_of_test_prime_safety_wit_8 : test_prime_safety_wit_8
+  proof_of_test_prime_safety_wit_9 : test_prime_safety_wit_9
   proof_of_test_prime_sqrt_safety_wit_1 : test_prime_sqrt_safety_wit_1
   proof_of_test_prime_sqrt_safety_wit_2 : test_prime_sqrt_safety_wit_2
   proof_of_test_prime_sqrt_safety_wit_3 : test_prime_sqrt_safety_wit_3
@@ -500,6 +519,7 @@ structure VC_Correct : Type where
   proof_of_test_prime_sqrt_safety_wit_7 : test_prime_sqrt_safety_wit_7
   proof_of_test_prime_sqrt_safety_wit_8 : test_prime_sqrt_safety_wit_8
   proof_of_test_prime_sqrt_safety_wit_9 : test_prime_sqrt_safety_wit_9
+  proof_of_test_prime_sqrt_safety_wit_10 : test_prime_sqrt_safety_wit_10
   proof_of_test_prime_entail_wit_1 : test_prime_entail_wit_1
   proof_of_test_prime_entail_wit_2 : test_prime_entail_wit_2
   proof_of_test_prime_return_wit_1 : test_prime_return_wit_1

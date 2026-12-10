@@ -250,6 +250,19 @@ forall (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z (
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def max_sub_array_safety_wit_8 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (i : Int) (cur : Int) (res : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 = (max_Z (res) (retval)))) (PreH2 : (retval = (max_Z ((Znth i l (0 : Int))) ((cur + (Znth i l (0 : Int))))))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : ((-10000) <= cur)) (PreH10 : (cur <= 1000000000)) (PreH11 : ((-10000) <= res)) (PreH12 : (res <= 1000000000)) (PreH13 : (MaxSuffixSumPrefix l i cur)) (PreH14 : (MaxSubarraySumPrefix l i res)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full arr n l)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cur" ) )) # Int |-> (retval))
+  ** ((( &( "res" ) )) # Int |-> (retval_2))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def max_sub_array_entail_wit_1 : Prop :=
   (
 forall (l : (List Int)) (arr : Int) (n : Int) ,
@@ -526,6 +539,7 @@ structure VC_Correct : Type where
   proof_of_max_sub_array_safety_wit_4 : max_sub_array_safety_wit_4
   proof_of_max_sub_array_safety_wit_5 : max_sub_array_safety_wit_5
   proof_of_max_sub_array_safety_wit_7 : max_sub_array_safety_wit_7
+  proof_of_max_sub_array_safety_wit_8 : max_sub_array_safety_wit_8
   proof_of_max_sub_array_partial_solve_wit_1 : max_sub_array_partial_solve_wit_1
   proof_of_max_sub_array_partial_solve_wit_2 : max_sub_array_partial_solve_wit_2
   proof_of_max_sub_array_partial_solve_wit_3 : max_sub_array_partial_solve_wit_3

@@ -1,9 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Program.Wf.
-Require Import Coq.Arith.PeanoNat.
+From Stdlib Require Import ZArith List Permutation Lia Program.Wf WfExtensionality PeanoNat.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.

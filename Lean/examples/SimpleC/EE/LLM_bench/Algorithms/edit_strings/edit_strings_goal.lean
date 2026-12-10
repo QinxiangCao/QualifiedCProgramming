@@ -272,6 +272,39 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0
 
 noncomputable def max_edit_string_matches_safety_wit_7 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
+  (intArray.seg ( &( "cnt21" ) ) (0 : Int) (i + 1) (c21 ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "cnt21" ) ) (i + 1) n)
+  ** (intArray.seg ( &( "cnt20" ) ) (0 : Int) (i + 1) (c20 ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "cnt20" ) ) (i + 1) n)
+  ** (intArray.seg ( &( "cnt11" ) ) (0 : Int) (i + 1) (c11 ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "cnt11" ) ) (i + 1) n)
+  ** (intArray.seg ( &( "cnt10" ) ) (0 : Int) (i + 1) (c10 ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "cnt10" ) ) (i + 1) n)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.undef_full ( &( "seg1" ) ) n)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.undef_full ( &( "seg2" ) ) n)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_8 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
   ((( &( "s1" ) )) # Ptr |-> (s1))
   ** ((( &( "s2" ) )) # Ptr |-> (s2))
@@ -302,7 +335,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_8 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_9 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (n <= (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
   ((( &( "s1" ) )) # Ptr |-> (s1))
@@ -332,38 +365,6 @@ forall (PreH1 : (n <= (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 :
   ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
 |--
   “ False ”
-
-noncomputable def max_edit_string_matches_safety_wit_9 : Prop :=
-  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
-forall (PreH1 : (n > (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
-  ((( &( "s1" ) )) # Ptr |-> (s1))
-  ** ((( &( "s2" ) )) # Ptr |-> (s2))
-  ** ((( &( "t1" ) )) # Ptr |-> (t1))
-  ** ((( &( "t2" ) )) # Ptr |-> (t2))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** (intArray.full s1 n s1_l)
-  ** (intArray.full s2 n s2_l)
-  ** (intArray.full t1 n t1_l)
-  ** (intArray.full t2 n t2_l)
-  ** (intArray.undef_full ( &( "seg1" ) ) n)
-  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
-  ** (intArray.undef_full ( &( "seg2" ) ) n)
-  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
-  ** (intArray.seg ( &( "cnt10" ) ) (0 : Int) i c10)
-  ** (intArray.undef_seg ( &( "cnt10" ) ) i n)
-  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
-  ** (intArray.seg ( &( "cnt11" ) ) (0 : Int) i c11)
-  ** (intArray.undef_seg ( &( "cnt11" ) ) i n)
-  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
-  ** (intArray.seg ( &( "cnt20" ) ) (0 : Int) i c20)
-  ** (intArray.undef_seg ( &( "cnt20" ) ) i n)
-  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
-  ** (intArray.seg ( &( "cnt21" ) ) (0 : Int) i c21)
-  ** (intArray.undef_seg ( &( "cnt21" ) ) i n)
-  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
-|--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def max_edit_string_matches_safety_wit_10 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
@@ -400,6 +401,38 @@ forall (PreH1 : (n > (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : 
 noncomputable def max_edit_string_matches_safety_wit_11 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (n > (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
+  ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.undef_full ( &( "seg1" ) ) n)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.undef_full ( &( "seg2" ) ) n)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.seg ( &( "cnt10" ) ) (0 : Int) i c10)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) i n)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.seg ( &( "cnt11" ) ) (0 : Int) i c11)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) i n)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.seg ( &( "cnt20" ) ) (0 : Int) i c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) i n)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.seg ( &( "cnt21" ) ) (0 : Int) i c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) i n)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def max_edit_string_matches_safety_wit_12 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
+forall (PreH1 : (n > (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
   (((( &( "seg1" ) ) + ((0 : Int) * sizeof(INT)))) # Int |-> ((0 : Int)))
   ** (intArray.undef_seg ( &( "seg1" ) ) 1 n)
   ** ((( &( "s1" ) )) # Ptr |-> (s1))
@@ -426,7 +459,7 @@ forall (PreH1 : (n > (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_12 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_13 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (n > (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
   (intArray.full s1 n s1_l)
@@ -455,7 +488,7 @@ forall (PreH1 : (n > (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_13 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_14 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) = (0 : Int))) (PreH2 : (n > (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
   (intArray.full s1 n s1_l)
@@ -484,7 +517,7 @@ forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) = (0 : Int))) (PreH2 : (n > (0 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_14 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_15 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) = (0 : Int))) (PreH2 : (n > (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
@@ -544,7 +577,7 @@ forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) = (0 : Int))) (PreH2 : (n > (0 
   “ ((INT_MIN) <= ((Znth ((0 : Int) - (0 : Int)) c10 (0 : Int)) + 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_14_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_15_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) = (0 : Int))) (PreH2 : (n > (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
   (intArray.seg ( &( "cnt10" ) ) (0 : Int) i c10)
@@ -572,7 +605,7 @@ forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) = (0 : Int))) (PreH2 : (n > (0 
 |--
   “ (((Znth ((0 : Int) - (0 : Int)) c10 (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_14_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_15_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) = (0 : Int))) (PreH2 : (n > (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
   (intArray.seg ( &( "cnt10" ) ) (0 : Int) i c10)
@@ -600,7 +633,36 @@ forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) = (0 : Int))) (PreH2 : (n > (0 
 |--
   “ ((INT_MIN) <= ((Znth ((0 : Int) - (0 : Int)) c10 (0 : Int)) + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_15 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_16 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
+forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) = (0 : Int))) (PreH2 : (n > (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
+  (intArray.seg ( &( "cnt10" ) ) (0 : Int) i c10)
+  ** (intArray.full s1 n s1_l)
+  ** (((( &( "seg1" ) ) + ((0 : Int) * sizeof(INT)))) # Int |-> ((0 : Int)))
+  ** (intArray.undef_seg ( &( "seg1" ) ) 1 n)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.undef_full ( &( "seg2" ) ) n)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.seg ( &( "cnt11" ) ) (0 : Int) i c11)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.seg ( &( "cnt20" ) ) (0 : Int) i c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.seg ( &( "cnt21" ) ) (0 : Int) i c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_17 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (n > (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
   (intArray.full s1 n s1_l)
@@ -629,7 +691,7 @@ forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (n > (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_16 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_18 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (n > (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
@@ -689,7 +751,7 @@ forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (n > (
   “ ((INT_MIN) <= ((Znth ((0 : Int) - (0 : Int)) c11 (0 : Int)) + 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_16_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_18_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (n > (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
   (intArray.seg ( &( "cnt11" ) ) (0 : Int) i c11)
@@ -717,7 +779,7 @@ forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (n > (
 |--
   “ (((Znth ((0 : Int) - (0 : Int)) c11 (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_16_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_18_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (n > (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
   (intArray.seg ( &( "cnt11" ) ) (0 : Int) i c11)
@@ -745,7 +807,36 @@ forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (n > (
 |--
   “ ((INT_MIN) <= ((Znth ((0 : Int) - (0 : Int)) c11 (0 : Int)) + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_17 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_19 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
+forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (n > (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
+  (intArray.seg ( &( "cnt11" ) ) (0 : Int) i c11)
+  ** (intArray.full s1 n s1_l)
+  ** (((( &( "seg1" ) ) + ((0 : Int) * sizeof(INT)))) # Int |-> ((0 : Int)))
+  ** (intArray.undef_seg ( &( "seg1" ) ) 1 n)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.undef_full ( &( "seg2" ) ) n)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.seg ( &( "cnt10" ) ) (0 : Int) i c10)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.seg ( &( "cnt20" ) ) (0 : Int) i c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.seg ( &( "cnt21" ) ) (0 : Int) i c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_20 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) = (0 : Int))) (PreH2 : (n > (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -775,7 +866,7 @@ forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) = (0 : Int))) (PreH2 : (n > (0 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def max_edit_string_matches_safety_wit_18 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_21 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (n > (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -805,7 +896,7 @@ forall (PreH1 : ((Znth (0 : Int) s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (n > (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def max_edit_string_matches_safety_wit_19 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_22 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   ((( &( "s1" ) )) # Ptr |-> (s1))
@@ -835,7 +926,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_20 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_23 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   ((( &( "s1" ) )) # Ptr |-> (s1))
@@ -865,7 +956,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def max_edit_string_matches_safety_wit_21 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_24 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   (intArray.full t1 n t1_l)
@@ -895,7 +986,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def max_edit_string_matches_safety_wit_22 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_25 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (i - 1) t1_l (0 : Int)) = 1)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   (intArray.full t1 n t1_l)
@@ -925,7 +1016,7 @@ forall (PreH1 : ((Znth (i - 1) t1_l (0 : Int)) = 1)) (PreH2 : (i < n)) (PreH3 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def max_edit_string_matches_safety_wit_23 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_26 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth i t1_l (0 : Int)) = 1)) (PreH2 : ((Znth (i - 1) t1_l (0 : Int)) = 1)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH25 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH26 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   (intArray.full t1 n t1_l)
@@ -955,7 +1046,7 @@ forall (PreH1 : ((Znth i t1_l (0 : Int)) = 1)) (PreH2 : ((Znth (i - 1) t1_l (0 :
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_24 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_27 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth i t1_l (0 : Int)) = 1)) (PreH2 : ((Znth (i - 1) t1_l (0 : Int)) = 1)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH25 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH26 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   (intArray.full t1 n t1_l)
@@ -985,7 +1076,7 @@ forall (PreH1 : ((Znth i t1_l (0 : Int)) = 1)) (PreH2 : ((Znth (i - 1) t1_l (0 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def max_edit_string_matches_safety_wit_25 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_28 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block1 : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= i)) (PreH4 : (i <= n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH21 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= block1)) (PreH25 : (block1 <= i)) (PreH26 : (block1 = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH27 : (EditSegmentMeaning t1_l (i + 1) sg1)) (PreH28 : (EditCountsMeaning s1_l t1_l n i c10 c11)) ,
   (intArray.full s1 n s1_l)
@@ -1016,7 +1107,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= i)) (PreH4 : (i
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_26 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_29 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block1 : Int) ,
 forall (PreH1 : ((Znth i s1_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH28 : (EditSegmentMeaning t1_l (i + 1) sg1)) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11)) ,
@@ -1080,7 +1171,7 @@ forall (PreH1 : ((Znth i s1_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3
   “ ((INT_MIN) <= ((Znth block1 c10 (0 : Int)) + 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_26_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_29_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block1 : Int) ,
 forall (PreH1 : ((Znth i s1_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH28 : (EditSegmentMeaning t1_l (i + 1) sg1)) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -1110,7 +1201,7 @@ forall (PreH1 : ((Znth i s1_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3
 |--
   “ (((Znth block1 c10 (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_26_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_29_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block1 : Int) ,
 forall (PreH1 : ((Znth i s1_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH28 : (EditSegmentMeaning t1_l (i + 1) sg1)) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -1140,7 +1231,38 @@ forall (PreH1 : ((Znth i s1_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3
 |--
   “ ((INT_MIN) <= ((Znth block1 c10 (0 : Int)) + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_27 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_30 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block1 : Int) ,
+forall (PreH1 : ((Znth i s1_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH28 : (EditSegmentMeaning t1_l (i + 1) sg1)) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11)) ,
+  (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.full s1 n s1_l)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "block1" ) )) # Int |-> (block1))
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.seg ( &( "seg1" ) ) (0 : Int) (i + 1) sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) (i + 1) n)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.undef_full ( &( "seg2" ) ) n)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_31 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block1 : Int) ,
 forall (PreH1 : ((Znth i s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH28 : (EditSegmentMeaning t1_l (i + 1) sg1)) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11)) ,
@@ -1204,7 +1326,7 @@ forall (PreH1 : ((Znth i s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (Pre
   “ ((INT_MIN) <= ((Znth block1 c11 (0 : Int)) + 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_27_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_31_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block1 : Int) ,
 forall (PreH1 : ((Znth i s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH28 : (EditSegmentMeaning t1_l (i + 1) sg1)) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11)) ,
   (intArray.full ( &( "cnt11" ) ) n c11)
@@ -1234,7 +1356,7 @@ forall (PreH1 : ((Znth i s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (Pre
 |--
   “ (((Znth block1 c11 (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_27_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_31_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block1 : Int) ,
 forall (PreH1 : ((Znth i s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH28 : (EditSegmentMeaning t1_l (i + 1) sg1)) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11)) ,
   (intArray.full ( &( "cnt11" ) ) n c11)
@@ -1264,7 +1386,38 @@ forall (PreH1 : ((Znth i s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (Pre
 |--
   “ ((INT_MIN) <= ((Znth block1 c11 (0 : Int)) + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_28 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_32 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block1 : Int) ,
+forall (PreH1 : ((Znth i s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH28 : (EditSegmentMeaning t1_l (i + 1) sg1)) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11)) ,
+  (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.full s1 n s1_l)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "block1" ) )) # Int |-> (block1))
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.seg ( &( "seg1" ) ) (0 : Int) (i + 1) sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) (i + 1) n)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.undef_full ( &( "seg2" ) ) n)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_33 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block1 : Int) ,
 forall (PreH1 : ((Znth i s1_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH28 : (EditSegmentMeaning t1_l (i + 1) sg1)) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11)) ,
   (intArray.full ( &( "cnt10" ) ) n ((@replace_Znth Int) (block1) (((Znth block1 c10 (0 : Int)) + 1)) (c10)))
@@ -1294,7 +1447,37 @@ forall (PreH1 : ((Znth i s1_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_29 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_34 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block1 : Int) ,
+forall (PreH1 : ((Znth i s1_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH28 : (EditSegmentMeaning t1_l (i + 1) sg1)) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11)) ,
+  (intArray.full ( &( "cnt10" ) ) n ((@replace_Znth Int) (block1) (((Znth block1 c10 (0 : Int)) + 1)) (c10)))
+  ** (intArray.full s1 n s1_l)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.seg ( &( "seg1" ) ) (0 : Int) (i + 1) sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) (i + 1) n)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.undef_full ( &( "seg2" ) ) n)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_35 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block1 : Int) ,
 forall (PreH1 : ((Znth i s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH28 : (EditSegmentMeaning t1_l (i + 1) sg1)) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11)) ,
   (intArray.full ( &( "cnt11" ) ) n ((@replace_Znth Int) (block1) (((Znth block1 c11 (0 : Int)) + 1)) (c11)))
@@ -1324,7 +1507,37 @@ forall (PreH1 : ((Znth i s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (Pre
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_30 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_36 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block1 : Int) ,
+forall (PreH1 : ((Znth i s1_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= block1)) (PreH26 : (block1 <= i)) (PreH27 : (block1 = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH28 : (EditSegmentMeaning t1_l (i + 1) sg1)) (PreH29 : (EditCountsMeaning s1_l t1_l n i c10 c11)) ,
+  (intArray.full ( &( "cnt11" ) ) n ((@replace_Znth Int) (block1) (((Znth block1 c11 (0 : Int)) + 1)) (c11)))
+  ** (intArray.full s1 n s1_l)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.seg ( &( "seg1" ) ) (0 : Int) (i + 1) sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) (i + 1) n)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.undef_full ( &( "seg2" ) ) n)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_37 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   ((( &( "s1" ) )) # Ptr |-> (s1))
@@ -1353,7 +1566,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_31 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_38 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   ((( &( "s1" ) )) # Ptr |-> (s1))
@@ -1382,7 +1595,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_32 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_39 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   (((( &( "seg2" ) ) + ((0 : Int) * sizeof(INT)))) # Int |-> ((0 : Int)))
@@ -1411,7 +1624,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_33 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_40 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH24 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   (intArray.full s2 n s2_l)
@@ -1440,7 +1653,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_34 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_41 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   (intArray.full s2 n s2_l)
@@ -1469,7 +1682,7 @@ forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) = (0 : Int))) (PreH2 : (i >= n)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_35 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_42 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
@@ -1529,7 +1742,7 @@ forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) = (0 : Int))) (PreH2 : (i >= n)
   “ ((INT_MIN) <= ((Znth (0 : Int) c20 (0 : Int)) + 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_35_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_42_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   (intArray.full ( &( "cnt20" ) ) n c20)
@@ -1557,7 +1770,7 @@ forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) = (0 : Int))) (PreH2 : (i >= n)
 |--
   “ (((Znth (0 : Int) c20 (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_35_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_42_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   (intArray.full ( &( "cnt20" ) ) n c20)
@@ -1585,7 +1798,36 @@ forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) = (0 : Int))) (PreH2 : (i >= n)
 |--
   “ ((INT_MIN) <= ((Znth (0 : Int) c20 (0 : Int)) + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_36 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_43 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
+forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
+  (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.full s2 n s2_l)
+  ** (((( &( "seg2" ) ) + ((0 : Int) * sizeof(INT)))) # Int |-> ((0 : Int)))
+  ** (intArray.undef_seg ( &( "seg2" ) ) 1 n)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.seg ( &( "seg1" ) ) (0 : Int) i sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_44 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   (intArray.full s2 n s2_l)
@@ -1614,7 +1856,7 @@ forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (i >= 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_37 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_45 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
@@ -1674,7 +1916,7 @@ forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (i >= 
   “ ((INT_MIN) <= ((Znth (0 : Int) c21 (0 : Int)) + 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_37_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_45_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -1702,7 +1944,7 @@ forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (i >= 
 |--
   “ (((Znth (0 : Int) c21 (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_37_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_45_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -1730,7 +1972,36 @@ forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (i >= 
 |--
   “ ((INT_MIN) <= ((Znth (0 : Int) c21 (0 : Int)) + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_38 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_46 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
+forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
+  (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.full s2 n s2_l)
+  ** (((( &( "seg2" ) ) + ((0 : Int) * sizeof(INT)))) # Int |-> ((0 : Int)))
+  ** (intArray.undef_seg ( &( "seg2" ) ) 1 n)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.seg ( &( "seg1" ) ) (0 : Int) i sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_47 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -1760,7 +2031,7 @@ forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) = (0 : Int))) (PreH2 : (i >= n)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def max_edit_string_matches_safety_wit_39 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_48 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((@Eq Int) ((0 : Int))) c21)) (PreH25 : (EditBuildMeaning s1_l t1_l n i sg1 c10 c11)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -1790,7 +2061,7 @@ forall (PreH1 : ((Znth (0 : Int) s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (i >= 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def max_edit_string_matches_safety_wit_40 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_49 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21)) ,
   ((( &( "s1" ) )) # Ptr |-> (s1))
@@ -1820,7 +2091,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_41 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_50 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21)) ,
   ((( &( "s1" ) )) # Ptr |-> (s1))
@@ -1850,7 +2121,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def max_edit_string_matches_safety_wit_42 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_51 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21)) ,
   (intArray.full t2 n t2_l)
@@ -1880,7 +2151,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def max_edit_string_matches_safety_wit_43 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_52 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (i - 1) t2_l (0 : Int)) = 1)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH24 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21)) ,
   (intArray.full t2 n t2_l)
@@ -1910,7 +2181,7 @@ forall (PreH1 : ((Znth (i - 1) t2_l (0 : Int)) = 1)) (PreH2 : (i < n)) (PreH3 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def max_edit_string_matches_safety_wit_44 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_53 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth i t2_l (0 : Int)) = 1)) (PreH2 : ((Znth (i - 1) t2_l (0 : Int)) = 1)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH24 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH25 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21)) ,
   (intArray.full t2 n t2_l)
@@ -1940,7 +2211,7 @@ forall (PreH1 : ((Znth i t2_l (0 : Int)) = 1)) (PreH2 : ((Znth (i - 1) t2_l (0 :
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_45 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_54 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth i t2_l (0 : Int)) = 1)) (PreH2 : ((Znth (i - 1) t2_l (0 : Int)) = 1)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH24 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH25 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21)) ,
   (intArray.full t2 n t2_l)
@@ -1970,7 +2241,7 @@ forall (PreH1 : ((Znth i t2_l (0 : Int)) = 1)) (PreH2 : ((Znth (i - 1) t2_l (0 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def max_edit_string_matches_safety_wit_46 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_55 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block2 : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= i)) (PreH4 : (i <= n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH21 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH22 : (i < n)) (PreH23 : ((0 : Int) <= block2)) (PreH24 : (block2 <= i)) (PreH25 : (block2 = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH26 : (EditSegmentMeaning t2_l (i + 1) sg2)) (PreH27 : (EditCountsMeaning s2_l t2_l n i c20 c21)) ,
   (intArray.full s2 n s2_l)
@@ -2001,7 +2272,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= i)) (PreH4 : (i
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_47 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_56 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block2 : Int) ,
 forall (PreH1 : ((Znth i s2_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH27 : (EditSegmentMeaning t2_l (i + 1) sg2)) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21)) ,
@@ -2065,7 +2336,7 @@ forall (PreH1 : ((Znth i s2_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3
   “ ((INT_MIN) <= ((Znth block2 c20 (0 : Int)) + 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_47_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_56_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block2 : Int) ,
 forall (PreH1 : ((Znth i s2_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH27 : (EditSegmentMeaning t2_l (i + 1) sg2)) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21)) ,
   (intArray.full ( &( "cnt20" ) ) n c20)
@@ -2095,7 +2366,7 @@ forall (PreH1 : ((Znth i s2_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3
 |--
   “ (((Znth block2 c20 (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_47_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_56_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block2 : Int) ,
 forall (PreH1 : ((Znth i s2_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH27 : (EditSegmentMeaning t2_l (i + 1) sg2)) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21)) ,
   (intArray.full ( &( "cnt20" ) ) n c20)
@@ -2125,7 +2396,38 @@ forall (PreH1 : ((Znth i s2_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3
 |--
   “ ((INT_MIN) <= ((Znth block2 c20 (0 : Int)) + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_48 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_57 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block2 : Int) ,
+forall (PreH1 : ((Znth i s2_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH27 : (EditSegmentMeaning t2_l (i + 1) sg2)) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21)) ,
+  (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.full s2 n s2_l)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "block2" ) )) # Int |-> (block2))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.seg ( &( "seg2" ) ) (0 : Int) (i + 1) sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) (i + 1) n)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_58 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block2 : Int) ,
 forall (PreH1 : ((Znth i s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH27 : (EditSegmentMeaning t2_l (i + 1) sg2)) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21)) ,
@@ -2189,7 +2491,7 @@ forall (PreH1 : ((Znth i s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (Pre
   “ ((INT_MIN) <= ((Znth block2 c21 (0 : Int)) + 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_48_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_58_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block2 : Int) ,
 forall (PreH1 : ((Znth i s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH27 : (EditSegmentMeaning t2_l (i + 1) sg2)) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -2219,7 +2521,7 @@ forall (PreH1 : ((Znth i s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (Pre
 |--
   “ (((Znth block2 c21 (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_48_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_58_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block2 : Int) ,
 forall (PreH1 : ((Znth i s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH27 : (EditSegmentMeaning t2_l (i + 1) sg2)) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -2249,7 +2551,38 @@ forall (PreH1 : ((Znth i s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (Pre
 |--
   “ ((INT_MIN) <= ((Znth block2 c21 (0 : Int)) + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_49 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_59 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block2 : Int) ,
+forall (PreH1 : ((Znth i s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH27 : (EditSegmentMeaning t2_l (i + 1) sg2)) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21)) ,
+  (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.full s2 n s2_l)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "block2" ) )) # Int |-> (block2))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.seg ( &( "seg2" ) ) (0 : Int) (i + 1) sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) (i + 1) n)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_60 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block2 : Int) ,
 forall (PreH1 : ((Znth i s2_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH27 : (EditSegmentMeaning t2_l (i + 1) sg2)) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21)) ,
   (intArray.full ( &( "cnt20" ) ) n ((@replace_Znth Int) (block2) (((Znth block2 c20 (0 : Int)) + 1)) (c20)))
@@ -2279,7 +2612,37 @@ forall (PreH1 : ((Znth i s2_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_50 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_61 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block2 : Int) ,
+forall (PreH1 : ((Znth i s2_l (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH27 : (EditSegmentMeaning t2_l (i + 1) sg2)) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21)) ,
+  (intArray.full ( &( "cnt20" ) ) n ((@replace_Znth Int) (block2) (((Znth block2 c20 (0 : Int)) + 1)) (c20)))
+  ** (intArray.full s2 n s2_l)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.seg ( &( "seg2" ) ) (0 : Int) (i + 1) sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) (i + 1) n)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_62 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block2 : Int) ,
 forall (PreH1 : ((Znth i s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH27 : (EditSegmentMeaning t2_l (i + 1) sg2)) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21)) ,
   (intArray.full ( &( "cnt21" ) ) n ((@replace_Znth Int) (block2) (((Znth block2 c21 (0 : Int)) + 1)) (c21)))
@@ -2309,7 +2672,37 @@ forall (PreH1 : ((Znth i s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (Pre
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_51 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_63 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) (block2 : Int) ,
+forall (PreH1 : ((Znth i s2_l (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= block2)) (PreH25 : (block2 <= i)) (PreH26 : (block2 = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH27 : (EditSegmentMeaning t2_l (i + 1) sg2)) (PreH28 : (EditCountsMeaning s2_l t2_l n i c20 c21)) ,
+  (intArray.full ( &( "cnt21" ) ) n ((@replace_Znth Int) (block2) (((Znth block2 c21 (0 : Int)) + 1)) (c21)))
+  ** (intArray.full s2 n s2_l)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.seg ( &( "seg2" ) ) (0 : Int) (i + 1) sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) (i + 1) n)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_64 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21)) ,
   ((( &( "ans" ) )) # Int |->_)
@@ -2339,7 +2732,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_52 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_65 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH22 : (EditBuildMeaning s1_l t1_l n n sg1 c10 c11)) (PreH23 : (EditBuildMeaning s2_l t2_l n i sg2 c20 c21)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -2370,7 +2763,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_53 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_66 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n)) (PreH5 : ((0 : Int) <= ans)) (PreH6 : (ans <= i)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH8 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH23 : (EditSegmentMeaning t1_l n sg1)) (PreH24 : (EditSegmentMeaning t2_l n sg2)) (PreH25 : (((@Zlength Int) (prefix1)) = i)) (PreH26 : (((@Zlength Int) (prefix2)) = i)) (PreH27 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH28 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH29 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH30 : (i < n)) (PreH31 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH32 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH33 : ((0 : Int) <= a)) (PreH34 : (a < n)) (PreH35 : ((0 : Int) <= b)) (PreH36 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -2402,7 +2795,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : ((0 : Int) <= i)) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_54 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_67 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= ans)) (PreH7 : (ans <= i)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH24 : (EditSegmentMeaning t1_l n sg1)) (PreH25 : (EditSegmentMeaning t2_l n sg2)) (PreH26 : (((@Zlength Int) (prefix1)) = i)) (PreH27 : (((@Zlength Int) (prefix2)) = i)) (PreH28 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH29 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH30 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH31 : (i < n)) (PreH32 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH33 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH34 : ((0 : Int) <= a)) (PreH35 : (a < n)) (PreH36 : ((0 : Int) <= b)) (PreH37 : (b < n)) ,
   (intArray.full ( &( "cnt20" ) ) n c20)
@@ -2434,7 +2827,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_55 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_68 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
   (intArray.full ( &( "cnt20" ) ) n c20)
@@ -2466,7 +2859,39 @@ forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 :
   “ ((ans + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (ans + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_56 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_69 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
+  (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_70 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
@@ -2532,7 +2957,7 @@ forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 :
   “ ((INT_MIN) <= ((Znth a c10 (0 : Int)) - 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_56_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_70_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -2563,7 +2988,7 @@ forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 :
 |--
   “ (((Znth a c10 (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_56_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_70_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -2594,7 +3019,39 @@ forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 :
 |--
   “ ((INT_MIN) <= ((Znth a c10 (0 : Int)) - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_57 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_71 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
+  (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> ((ans + 1)))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_72 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
@@ -2660,7 +3117,7 @@ forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 :
   “ ((INT_MIN) <= ((Znth b c20 (0 : Int)) - 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_57_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_72_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
   (intArray.full ( &( "cnt20" ) ) n c20)
@@ -2691,7 +3148,7 @@ forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 :
 |--
   “ (((Znth b c20 (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_57_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_72_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
   (intArray.full ( &( "cnt20" ) ) n c20)
@@ -2722,7 +3179,39 @@ forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 :
 |--
   “ ((INT_MIN) <= ((Znth b c20 (0 : Int)) - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_58 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_73 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
+  (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.full ( &( "cnt10" ) ) n ((@replace_Znth Int) (a) (((Znth a c10 (0 : Int)) - 1)) (c10)))
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> ((ans + 1)))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_74 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= ans)) (PreH7 : (ans <= i)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH24 : (EditSegmentMeaning t1_l n sg1)) (PreH25 : (EditSegmentMeaning t2_l n sg2)) (PreH26 : (((@Zlength Int) (prefix1)) = i)) (PreH27 : (((@Zlength Int) (prefix2)) = i)) (PreH28 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH29 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH30 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH31 : (i < n)) (PreH32 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH33 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH34 : ((0 : Int) <= a)) (PreH35 : (a < n)) (PreH36 : ((0 : Int) <= b)) (PreH37 : (b < n)) ,
   (intArray.full ( &( "cnt11" ) ) n c11)
@@ -2754,7 +3243,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_59 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_75 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
   (intArray.full ( &( "cnt11" ) ) n c11)
@@ -2786,7 +3275,7 @@ forall (PreH1 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c10 (0 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_60 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_76 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -2818,7 +3307,7 @@ forall (PreH1 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c20 (0 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_61 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_77 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -2850,7 +3339,7 @@ forall (PreH1 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_62 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_78 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -2882,7 +3371,39 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
   “ ((ans + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (ans + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_63 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_79 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
+  (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_80 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -2914,7 +3435,39 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
   “ ((ans + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (ans + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_64 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_81 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
+  (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_82 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
@@ -2980,7 +3533,7 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
   “ ((INT_MIN) <= ((Znth a c11 (0 : Int)) - 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_64_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_82_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt11" ) ) n c11)
@@ -3011,7 +3564,7 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
 |--
   “ (((Znth a c11 (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_64_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_82_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt11" ) ) n c11)
@@ -3042,7 +3595,39 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
 |--
   “ ((INT_MIN) <= ((Znth a c11 (0 : Int)) - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_65 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_83 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
+  (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> ((ans + 1)))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_84 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
@@ -3108,7 +3693,7 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
   “ ((INT_MIN) <= ((Znth a c11 (0 : Int)) - 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_65_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_84_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt11" ) ) n c11)
@@ -3139,7 +3724,7 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
 |--
   “ (((Znth a c11 (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_65_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_84_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt11" ) ) n c11)
@@ -3170,7 +3755,39 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
 |--
   “ ((INT_MIN) <= ((Znth a c11 (0 : Int)) - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_66 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_85 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
+  (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> ((ans + 1)))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_86 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
@@ -3236,7 +3853,7 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
   “ ((INT_MIN) <= ((Znth b c21 (0 : Int)) - 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_66_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_86_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -3267,7 +3884,7 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
 |--
   “ (((Znth b c21 (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_66_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_86_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -3298,7 +3915,39 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
 |--
   “ ((INT_MIN) <= ((Znth b c21 (0 : Int)) - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_67 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_87 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
+  (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.full ( &( "cnt11" ) ) n ((@replace_Znth Int) (a) (((Znth a c11 (0 : Int)) - 1)) (c11)))
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> ((ans + 1)))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_88 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
@@ -3364,7 +4013,7 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
   “ ((INT_MIN) <= ((Znth b c21 (0 : Int)) - 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_67_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_88_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -3395,7 +4044,7 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
 |--
   “ (((Znth b c21 (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_67_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_88_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -3426,7 +4075,39 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
 |--
   “ ((INT_MIN) <= ((Znth b c21 (0 : Int)) - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_68 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_89 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
+  (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.full ( &( "cnt11" ) ) n ((@replace_Znth Int) (a) (((Znth a c11 (0 : Int)) - 1)) (c11)))
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> ((ans + 1)))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_90 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -3458,7 +4139,7 @@ forall (PreH1 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c20 (0 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_69 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_91 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -3490,7 +4171,7 @@ forall (PreH1 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c10 (0 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_70 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_92 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -3522,7 +4203,7 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_71 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_93 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -3554,7 +4235,7 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_72 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_94 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -3585,7 +4266,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 
 |--
   “ False ”
 
-noncomputable def max_edit_string_matches_safety_wit_73 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_95 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -3616,7 +4297,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
 |--
   “ False ”
 
-noncomputable def max_edit_string_matches_safety_wit_74 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_96 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -3647,7 +4328,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 :
 |--
   “ False ”
 
-noncomputable def max_edit_string_matches_safety_wit_75 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_97 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH5 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH28 : (EditSegmentMeaning t1_l n sg1)) (PreH29 : (EditSegmentMeaning t2_l n sg2)) (PreH30 : (((@Zlength Int) (prefix1)) = i)) (PreH31 : (((@Zlength Int) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH34 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH37 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH38 : ((0 : Int) <= a)) (PreH39 : (a < n)) (PreH40 : ((0 : Int) <= b)) (PreH41 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -3678,7 +4359,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 
 |--
   “ False ”
 
-noncomputable def max_edit_string_matches_safety_wit_76 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_98 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
@@ -3744,7 +4425,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
   “ ((INT_MIN) <= ((Znth a c10 (0 : Int)) - 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_76_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_98_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -3775,7 +4456,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
 |--
   “ (((Znth a c10 (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_76_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_98_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -3806,7 +4487,39 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
 |--
   “ ((INT_MIN) <= ((Znth a c10 (0 : Int)) - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_77 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_99 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
+  (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_100 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH5 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH28 : (EditSegmentMeaning t1_l n sg1)) (PreH29 : (EditSegmentMeaning t2_l n sg2)) (PreH30 : (((@Zlength Int) (prefix1)) = i)) (PreH31 : (((@Zlength Int) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH34 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH37 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH38 : ((0 : Int) <= a)) (PreH39 : (a < n)) (PreH40 : ((0 : Int) <= b)) (PreH41 : (b < n)) ,
@@ -3872,7 +4585,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 :
   “ ((INT_MIN) <= ((Znth a c10 (0 : Int)) - 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_77_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_100_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH5 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH28 : (EditSegmentMeaning t1_l n sg1)) (PreH29 : (EditSegmentMeaning t2_l n sg2)) (PreH30 : (((@Zlength Int) (prefix1)) = i)) (PreH31 : (((@Zlength Int) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH34 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH37 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH38 : ((0 : Int) <= a)) (PreH39 : (a < n)) (PreH40 : ((0 : Int) <= b)) (PreH41 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -3903,7 +4616,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 :
 |--
   “ (((Znth a c10 (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_77_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_100_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH5 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH28 : (EditSegmentMeaning t1_l n sg1)) (PreH29 : (EditSegmentMeaning t2_l n sg2)) (PreH30 : (((@Zlength Int) (prefix1)) = i)) (PreH31 : (((@Zlength Int) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH34 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH37 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH38 : ((0 : Int) <= a)) (PreH39 : (a < n)) (PreH40 : ((0 : Int) <= b)) (PreH41 : (b < n)) ,
   (intArray.full ( &( "cnt10" ) ) n c10)
@@ -3934,7 +4647,39 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 :
 |--
   “ ((INT_MIN) <= ((Znth a c10 (0 : Int)) - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_78 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_101 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH5 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH28 : (EditSegmentMeaning t1_l n sg1)) (PreH29 : (EditSegmentMeaning t2_l n sg2)) (PreH30 : (((@Zlength Int) (prefix1)) = i)) (PreH31 : (((@Zlength Int) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH34 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH37 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH38 : ((0 : Int) <= a)) (PreH39 : (a < n)) (PreH40 : ((0 : Int) <= b)) (PreH41 : (b < n)) ,
+  (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_102 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
@@ -4000,7 +4745,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
   “ ((INT_MIN) <= ((Znth b c21 (0 : Int)) - 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_78_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_102_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -4031,7 +4776,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
 |--
   “ (((Znth b c21 (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_78_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_102_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -4062,7 +4807,39 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
 |--
   “ ((INT_MIN) <= ((Znth b c21 (0 : Int)) - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_79 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_103 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
+  (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.full ( &( "cnt10" ) ) n ((@replace_Znth Int) (a) (((Znth a c10 (0 : Int)) - 1)) (c10)))
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_104 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH5 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH28 : (EditSegmentMeaning t1_l n sg1)) (PreH29 : (EditSegmentMeaning t2_l n sg2)) (PreH30 : (((@Zlength Int) (prefix1)) = i)) (PreH31 : (((@Zlength Int) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH34 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH37 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH38 : ((0 : Int) <= a)) (PreH39 : (a < n)) (PreH40 : ((0 : Int) <= b)) (PreH41 : (b < n)) ,
@@ -4128,7 +4905,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 :
   “ ((INT_MIN) <= ((Znth b c21 (0 : Int)) - 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_79_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_104_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH5 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH28 : (EditSegmentMeaning t1_l n sg1)) (PreH29 : (EditSegmentMeaning t2_l n sg2)) (PreH30 : (((@Zlength Int) (prefix1)) = i)) (PreH31 : (((@Zlength Int) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH34 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH37 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH38 : ((0 : Int) <= a)) (PreH39 : (a < n)) (PreH40 : ((0 : Int) <= b)) (PreH41 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -4159,7 +4936,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 :
 |--
   “ (((Znth b c21 (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_79_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_104_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH5 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH28 : (EditSegmentMeaning t1_l n sg1)) (PreH29 : (EditSegmentMeaning t2_l n sg2)) (PreH30 : (((@Zlength Int) (prefix1)) = i)) (PreH31 : (((@Zlength Int) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH34 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH37 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH38 : ((0 : Int) <= a)) (PreH39 : (a < n)) (PreH40 : ((0 : Int) <= b)) (PreH41 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n c21)
@@ -4190,7 +4967,39 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 :
 |--
   “ ((INT_MIN) <= ((Znth b c21 (0 : Int)) - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_80 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_105 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH5 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH28 : (EditSegmentMeaning t1_l n sg1)) (PreH29 : (EditSegmentMeaning t2_l n sg2)) (PreH30 : (((@Zlength Int) (prefix1)) = i)) (PreH31 : (((@Zlength Int) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH34 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH37 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH38 : ((0 : Int) <= a)) (PreH39 : (a < n)) (PreH40 : ((0 : Int) <= b)) (PreH41 : (b < n)) ,
+  (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.full ( &( "cnt10" ) ) n ((@replace_Znth Int) (a) (((Znth a c10 (0 : Int)) - 1)) (c10)))
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_106 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
@@ -4256,7 +5065,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 
   “ ((INT_MIN) <= ((Znth a c11 (0 : Int)) - 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_80_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_106_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt11" ) ) n c11)
@@ -4287,7 +5096,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 
 |--
   “ (((Znth a c11 (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_80_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_106_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt11" ) ) n c11)
@@ -4318,7 +5127,39 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 
 |--
   “ ((INT_MIN) <= ((Znth a c11 (0 : Int)) - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_81 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_107 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
+  (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_108 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
@@ -4384,7 +5225,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 
   “ ((INT_MIN) <= ((Znth a c11 (0 : Int)) - 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_81_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_108_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt11" ) ) n c11)
@@ -4415,7 +5256,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 
 |--
   “ (((Znth a c11 (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_81_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_108_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt11" ) ) n c11)
@@ -4446,7 +5287,39 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 
 |--
   “ ((INT_MIN) <= ((Znth a c11 (0 : Int)) - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_82 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_109 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
+  (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_110 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
@@ -4512,7 +5385,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 
   “ ((INT_MIN) <= ((Znth b c20 (0 : Int)) - 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_82_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_110_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt20" ) ) n c20)
@@ -4543,7 +5416,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 
 |--
   “ (((Znth b c20 (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_82_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_110_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt20" ) ) n c20)
@@ -4574,7 +5447,39 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 
 |--
   “ ((INT_MIN) <= ((Znth b c20 (0 : Int)) - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_83 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_111 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
+  (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.full ( &( "cnt11" ) ) n ((@replace_Znth Int) (a) (((Znth a c11 (0 : Int)) - 1)) (c11)))
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_112 : Prop :=
   (
 forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
@@ -4640,7 +5545,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 
   “ ((INT_MIN) <= ((Znth b c20 (0 : Int)) - 1)) ”
 )
 
-noncomputable def max_edit_string_matches_safety_wit_83_split_goal_1 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_112_split_goal_1 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt20" ) ) n c20)
@@ -4671,7 +5576,7 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 
 |--
   “ (((Znth b c20 (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def max_edit_string_matches_safety_wit_83_split_goal_2 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_112_split_goal_2 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt20" ) ) n c20)
@@ -4702,7 +5607,39 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 
 |--
   “ ((INT_MIN) <= ((Znth b c20 (0 : Int)) - 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_84 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_113 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
+  (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.full ( &( "cnt11" ) ) n ((@replace_Znth Int) (a) (((Znth a c11 (0 : Int)) - 1)) (c11)))
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_114 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
   (intArray.full ( &( "cnt20" ) ) n ((@replace_Znth Int) (b) (((Znth b c20 (0 : Int)) - 1)) (c20)))
@@ -4732,7 +5669,37 @@ forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 :
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_85 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_115 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth b c20 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans <= i)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH25 : (EditSegmentMeaning t1_l n sg1)) (PreH26 : (EditSegmentMeaning t2_l n sg2)) (PreH27 : (((@Zlength Int) (prefix1)) = i)) (PreH28 : (((@Zlength Int) (prefix2)) = i)) (PreH29 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH30 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH31 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH32 : (i < n)) (PreH33 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH34 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH35 : ((0 : Int) <= a)) (PreH36 : (a < n)) (PreH37 : ((0 : Int) <= b)) (PreH38 : (b < n)) ,
+  (intArray.full ( &( "cnt20" ) ) n ((@replace_Znth Int) (b) (((Znth b c20 (0 : Int)) - 1)) (c20)))
+  ** (intArray.full ( &( "cnt10" ) ) n ((@replace_Znth Int) (a) (((Znth a c10 (0 : Int)) - 1)) (c10)))
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> ((ans + 1)))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_116 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n ((@replace_Znth Int) (b) (((Znth b c21 (0 : Int)) - 1)) (c21)))
@@ -4762,7 +5729,37 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_86 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_117 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
+  (intArray.full ( &( "cnt21" ) ) n ((@replace_Znth Int) (b) (((Znth b c21 (0 : Int)) - 1)) (c21)))
+  ** (intArray.full ( &( "cnt11" ) ) n ((@replace_Znth Int) (a) (((Znth a c11 (0 : Int)) - 1)) (c11)))
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> ((ans + 1)))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_118 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n ((@replace_Znth Int) (b) (((Znth b c21 (0 : Int)) - 1)) (c21)))
@@ -4792,7 +5789,37 @@ forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_87 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_119 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth b c21 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
+  (intArray.full ( &( "cnt21" ) ) n ((@replace_Znth Int) (b) (((Znth b c21 (0 : Int)) - 1)) (c21)))
+  ** (intArray.full ( &( "cnt11" ) ) n ((@replace_Znth Int) (a) (((Znth a c11 (0 : Int)) - 1)) (c11)))
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> ((ans + 1)))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_120 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n ((@replace_Znth Int) (b) (((Znth b c21 (0 : Int)) - 1)) (c21)))
@@ -4822,7 +5849,37 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 :
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_88 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_121 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
+  (intArray.full ( &( "cnt21" ) ) n ((@replace_Znth Int) (b) (((Znth b c21 (0 : Int)) - 1)) (c21)))
+  ** (intArray.full ( &( "cnt10" ) ) n ((@replace_Znth Int) (a) (((Znth a c10 (0 : Int)) - 1)) (c10)))
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_122 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH5 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH28 : (EditSegmentMeaning t1_l n sg1)) (PreH29 : (EditSegmentMeaning t2_l n sg2)) (PreH30 : (((@Zlength Int) (prefix1)) = i)) (PreH31 : (((@Zlength Int) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH34 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH37 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH38 : ((0 : Int) <= a)) (PreH39 : (a < n)) (PreH40 : ((0 : Int) <= b)) (PreH41 : (b < n)) ,
   (intArray.full ( &( "cnt21" ) ) n ((@replace_Znth Int) (b) (((Znth b c21 (0 : Int)) - 1)) (c21)))
@@ -4852,7 +5909,37 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 :
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_89 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_123 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth b c20 (0 : Int)) <= (0 : Int))) (PreH5 : ((Znth a c10 (0 : Int)) > (0 : Int))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= ans)) (PreH11 : (ans <= i)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH28 : (EditSegmentMeaning t1_l n sg1)) (PreH29 : (EditSegmentMeaning t2_l n sg2)) (PreH30 : (((@Zlength Int) (prefix1)) = i)) (PreH31 : (((@Zlength Int) (prefix2)) = i)) (PreH32 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH33 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH34 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH35 : (i < n)) (PreH36 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH37 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH38 : ((0 : Int) <= a)) (PreH39 : (a < n)) (PreH40 : ((0 : Int) <= b)) (PreH41 : (b < n)) ,
+  (intArray.full ( &( "cnt21" ) ) n ((@replace_Znth Int) (b) (((Znth b c21 (0 : Int)) - 1)) (c21)))
+  ** (intArray.full ( &( "cnt10" ) ) n ((@replace_Znth Int) (a) (((Znth a c10 (0 : Int)) - 1)) (c10)))
+  ** (intArray.full ( &( "cnt11" ) ) n c11)
+  ** (intArray.full ( &( "cnt20" ) ) n c20)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_124 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
   (intArray.full ( &( "cnt20" ) ) n ((@replace_Znth Int) (b) (((Znth b c20 (0 : Int)) - 1)) (c20)))
@@ -4882,7 +5969,37 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def max_edit_string_matches_safety_wit_90 : Prop :=
+noncomputable def max_edit_string_matches_safety_wit_125 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth a c11 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans <= i)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH26 : (EditSegmentMeaning t1_l n sg1)) (PreH27 : (EditSegmentMeaning t2_l n sg2)) (PreH28 : (((@Zlength Int) (prefix1)) = i)) (PreH29 : (((@Zlength Int) (prefix2)) = i)) (PreH30 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH31 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH32 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH33 : (i < n)) (PreH34 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH35 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH36 : ((0 : Int) <= a)) (PreH37 : (a < n)) (PreH38 : ((0 : Int) <= b)) (PreH39 : (b < n)) ,
+  (intArray.full ( &( "cnt20" ) ) n ((@replace_Znth Int) (b) (((Znth b c20 (0 : Int)) - 1)) (c20)))
+  ** (intArray.full ( &( "cnt11" ) ) n ((@replace_Znth Int) (a) (((Znth a c11 (0 : Int)) - 1)) (c11)))
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_edit_string_matches_safety_wit_126 : Prop :=
   forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
 forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
   (intArray.full ( &( "cnt20" ) ) n ((@replace_Znth Int) (b) (((Znth b c20 (0 : Int)) - 1)) (c20)))
@@ -4911,6 +6028,36 @@ forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def max_edit_string_matches_safety_wit_127 : Prop :=
+  forall (s1_l : (List Int)) (s2_l : (List Int)) (t1_l : (List Int)) (t2_l : (List Int)) (s1 : Int) (s2 : Int) (t1 : Int) (t2 : Int) (n : Int) (sg1 : (List Int)) (sg2 : (List Int)) (c10 : (List Int)) (c11 : (List Int)) (c20 : (List Int)) (c21 : (List Int)) (rest : Int) (prefix1 : (List Int)) (prefix2 : (List Int)) (i : Int) (ans : Int) (a : Int) (b : Int) ,
+forall (PreH1 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH2 : ((Znth b c21 (0 : Int)) <= (0 : Int))) (PreH3 : ((Znth a c11 (0 : Int)) > (0 : Int))) (PreH4 : ((Znth a c10 (0 : Int)) <= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= i)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s1_l)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s1_l)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) s2_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (1)) s2_l)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t1_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t1_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) t2_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (1)) t2_l)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c10)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c10)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c11)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c11)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c20)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c20)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) c21)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) c21)) (PreH27 : (EditSegmentMeaning t1_l n sg1)) (PreH28 : (EditSegmentMeaning t2_l n sg2)) (PreH29 : (((@Zlength Int) (prefix1)) = i)) (PreH30 : (((@Zlength Int) (prefix2)) = i)) (PreH31 : (ans = (EditPairMatches (prefix1) (prefix2)))) (PreH32 : (EditRemainingMatches s1_l s2_l t1_l t2_l sg1 sg2 prefix1 prefix2 i c10 c11 c20 c21 rest)) (PreH33 : (EditStringsAnswer ((@List.map Int Int) ((Int.add (48))) (s1_l)) ((@List.map Int Int) ((Int.add (48))) (s2_l)) ((@List.map Int Int) ((Int.add (48))) (t1_l)) ((@List.map Int Int) ((Int.add (48))) (t2_l)) (ans + rest))) (PreH34 : (i < n)) (PreH35 : (a = ((@Znth Int) (i) (sg1) ((0 : Int))))) (PreH36 : (b = ((@Znth Int) (i) (sg2) ((0 : Int))))) (PreH37 : ((0 : Int) <= a)) (PreH38 : (a < n)) (PreH39 : ((0 : Int) <= b)) (PreH40 : (b < n)) ,
+  (intArray.full ( &( "cnt20" ) ) n ((@replace_Znth Int) (b) (((Znth b c20 (0 : Int)) - 1)) (c20)))
+  ** (intArray.full ( &( "cnt11" ) ) n ((@replace_Znth Int) (a) (((Znth a c11 (0 : Int)) - 1)) (c11)))
+  ** (intArray.full ( &( "cnt10" ) ) n c10)
+  ** (intArray.full ( &( "cnt21" ) ) n c21)
+  ** ((( &( "s1" ) )) # Ptr |-> (s1))
+  ** ((( &( "s2" ) )) # Ptr |-> (s2))
+  ** ((( &( "t1" ) )) # Ptr |-> (t1))
+  ** ((( &( "t2" ) )) # Ptr |-> (t2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full s1 n s1_l)
+  ** (intArray.full s2 n s2_l)
+  ** (intArray.full t1 n t1_l)
+  ** (intArray.full t2 n t2_l)
+  ** (intArray.full ( &( "seg1" ) ) n sg1)
+  ** (intArray.undef_seg ( &( "seg1" ) ) n 100000)
+  ** (intArray.full ( &( "seg2" ) ) n sg2)
+  ** (intArray.undef_seg ( &( "seg2" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt10" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt11" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt20" ) ) n 100000)
+  ** (intArray.undef_seg ( &( "cnt21" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def max_edit_string_matches_entail_wit_1 : Prop :=
   (
@@ -13386,9 +14533,9 @@ structure VC_Correct : Type where
   proof_of_max_edit_string_matches_safety_wit_11 : max_edit_string_matches_safety_wit_11
   proof_of_max_edit_string_matches_safety_wit_12 : max_edit_string_matches_safety_wit_12
   proof_of_max_edit_string_matches_safety_wit_13 : max_edit_string_matches_safety_wit_13
-  proof_of_max_edit_string_matches_safety_wit_15 : max_edit_string_matches_safety_wit_15
+  proof_of_max_edit_string_matches_safety_wit_14 : max_edit_string_matches_safety_wit_14
+  proof_of_max_edit_string_matches_safety_wit_16 : max_edit_string_matches_safety_wit_16
   proof_of_max_edit_string_matches_safety_wit_17 : max_edit_string_matches_safety_wit_17
-  proof_of_max_edit_string_matches_safety_wit_18 : max_edit_string_matches_safety_wit_18
   proof_of_max_edit_string_matches_safety_wit_19 : max_edit_string_matches_safety_wit_19
   proof_of_max_edit_string_matches_safety_wit_20 : max_edit_string_matches_safety_wit_20
   proof_of_max_edit_string_matches_safety_wit_21 : max_edit_string_matches_safety_wit_21
@@ -13396,23 +14543,25 @@ structure VC_Correct : Type where
   proof_of_max_edit_string_matches_safety_wit_23 : max_edit_string_matches_safety_wit_23
   proof_of_max_edit_string_matches_safety_wit_24 : max_edit_string_matches_safety_wit_24
   proof_of_max_edit_string_matches_safety_wit_25 : max_edit_string_matches_safety_wit_25
+  proof_of_max_edit_string_matches_safety_wit_26 : max_edit_string_matches_safety_wit_26
+  proof_of_max_edit_string_matches_safety_wit_27 : max_edit_string_matches_safety_wit_27
   proof_of_max_edit_string_matches_safety_wit_28 : max_edit_string_matches_safety_wit_28
-  proof_of_max_edit_string_matches_safety_wit_29 : max_edit_string_matches_safety_wit_29
   proof_of_max_edit_string_matches_safety_wit_30 : max_edit_string_matches_safety_wit_30
-  proof_of_max_edit_string_matches_safety_wit_31 : max_edit_string_matches_safety_wit_31
   proof_of_max_edit_string_matches_safety_wit_32 : max_edit_string_matches_safety_wit_32
   proof_of_max_edit_string_matches_safety_wit_33 : max_edit_string_matches_safety_wit_33
   proof_of_max_edit_string_matches_safety_wit_34 : max_edit_string_matches_safety_wit_34
+  proof_of_max_edit_string_matches_safety_wit_35 : max_edit_string_matches_safety_wit_35
   proof_of_max_edit_string_matches_safety_wit_36 : max_edit_string_matches_safety_wit_36
+  proof_of_max_edit_string_matches_safety_wit_37 : max_edit_string_matches_safety_wit_37
   proof_of_max_edit_string_matches_safety_wit_38 : max_edit_string_matches_safety_wit_38
   proof_of_max_edit_string_matches_safety_wit_39 : max_edit_string_matches_safety_wit_39
   proof_of_max_edit_string_matches_safety_wit_40 : max_edit_string_matches_safety_wit_40
   proof_of_max_edit_string_matches_safety_wit_41 : max_edit_string_matches_safety_wit_41
-  proof_of_max_edit_string_matches_safety_wit_42 : max_edit_string_matches_safety_wit_42
   proof_of_max_edit_string_matches_safety_wit_43 : max_edit_string_matches_safety_wit_43
   proof_of_max_edit_string_matches_safety_wit_44 : max_edit_string_matches_safety_wit_44
-  proof_of_max_edit_string_matches_safety_wit_45 : max_edit_string_matches_safety_wit_45
   proof_of_max_edit_string_matches_safety_wit_46 : max_edit_string_matches_safety_wit_46
+  proof_of_max_edit_string_matches_safety_wit_47 : max_edit_string_matches_safety_wit_47
+  proof_of_max_edit_string_matches_safety_wit_48 : max_edit_string_matches_safety_wit_48
   proof_of_max_edit_string_matches_safety_wit_49 : max_edit_string_matches_safety_wit_49
   proof_of_max_edit_string_matches_safety_wit_50 : max_edit_string_matches_safety_wit_50
   proof_of_max_edit_string_matches_safety_wit_51 : max_edit_string_matches_safety_wit_51
@@ -13420,27 +14569,62 @@ structure VC_Correct : Type where
   proof_of_max_edit_string_matches_safety_wit_53 : max_edit_string_matches_safety_wit_53
   proof_of_max_edit_string_matches_safety_wit_54 : max_edit_string_matches_safety_wit_54
   proof_of_max_edit_string_matches_safety_wit_55 : max_edit_string_matches_safety_wit_55
-  proof_of_max_edit_string_matches_safety_wit_58 : max_edit_string_matches_safety_wit_58
+  proof_of_max_edit_string_matches_safety_wit_57 : max_edit_string_matches_safety_wit_57
   proof_of_max_edit_string_matches_safety_wit_59 : max_edit_string_matches_safety_wit_59
   proof_of_max_edit_string_matches_safety_wit_60 : max_edit_string_matches_safety_wit_60
   proof_of_max_edit_string_matches_safety_wit_61 : max_edit_string_matches_safety_wit_61
   proof_of_max_edit_string_matches_safety_wit_62 : max_edit_string_matches_safety_wit_62
   proof_of_max_edit_string_matches_safety_wit_63 : max_edit_string_matches_safety_wit_63
+  proof_of_max_edit_string_matches_safety_wit_64 : max_edit_string_matches_safety_wit_64
+  proof_of_max_edit_string_matches_safety_wit_65 : max_edit_string_matches_safety_wit_65
+  proof_of_max_edit_string_matches_safety_wit_66 : max_edit_string_matches_safety_wit_66
+  proof_of_max_edit_string_matches_safety_wit_67 : max_edit_string_matches_safety_wit_67
   proof_of_max_edit_string_matches_safety_wit_68 : max_edit_string_matches_safety_wit_68
   proof_of_max_edit_string_matches_safety_wit_69 : max_edit_string_matches_safety_wit_69
-  proof_of_max_edit_string_matches_safety_wit_70 : max_edit_string_matches_safety_wit_70
   proof_of_max_edit_string_matches_safety_wit_71 : max_edit_string_matches_safety_wit_71
-  proof_of_max_edit_string_matches_safety_wit_72 : max_edit_string_matches_safety_wit_72
   proof_of_max_edit_string_matches_safety_wit_73 : max_edit_string_matches_safety_wit_73
   proof_of_max_edit_string_matches_safety_wit_74 : max_edit_string_matches_safety_wit_74
   proof_of_max_edit_string_matches_safety_wit_75 : max_edit_string_matches_safety_wit_75
-  proof_of_max_edit_string_matches_safety_wit_84 : max_edit_string_matches_safety_wit_84
+  proof_of_max_edit_string_matches_safety_wit_76 : max_edit_string_matches_safety_wit_76
+  proof_of_max_edit_string_matches_safety_wit_77 : max_edit_string_matches_safety_wit_77
+  proof_of_max_edit_string_matches_safety_wit_78 : max_edit_string_matches_safety_wit_78
+  proof_of_max_edit_string_matches_safety_wit_79 : max_edit_string_matches_safety_wit_79
+  proof_of_max_edit_string_matches_safety_wit_80 : max_edit_string_matches_safety_wit_80
+  proof_of_max_edit_string_matches_safety_wit_81 : max_edit_string_matches_safety_wit_81
+  proof_of_max_edit_string_matches_safety_wit_83 : max_edit_string_matches_safety_wit_83
   proof_of_max_edit_string_matches_safety_wit_85 : max_edit_string_matches_safety_wit_85
-  proof_of_max_edit_string_matches_safety_wit_86 : max_edit_string_matches_safety_wit_86
   proof_of_max_edit_string_matches_safety_wit_87 : max_edit_string_matches_safety_wit_87
-  proof_of_max_edit_string_matches_safety_wit_88 : max_edit_string_matches_safety_wit_88
   proof_of_max_edit_string_matches_safety_wit_89 : max_edit_string_matches_safety_wit_89
   proof_of_max_edit_string_matches_safety_wit_90 : max_edit_string_matches_safety_wit_90
+  proof_of_max_edit_string_matches_safety_wit_91 : max_edit_string_matches_safety_wit_91
+  proof_of_max_edit_string_matches_safety_wit_92 : max_edit_string_matches_safety_wit_92
+  proof_of_max_edit_string_matches_safety_wit_93 : max_edit_string_matches_safety_wit_93
+  proof_of_max_edit_string_matches_safety_wit_94 : max_edit_string_matches_safety_wit_94
+  proof_of_max_edit_string_matches_safety_wit_95 : max_edit_string_matches_safety_wit_95
+  proof_of_max_edit_string_matches_safety_wit_96 : max_edit_string_matches_safety_wit_96
+  proof_of_max_edit_string_matches_safety_wit_97 : max_edit_string_matches_safety_wit_97
+  proof_of_max_edit_string_matches_safety_wit_99 : max_edit_string_matches_safety_wit_99
+  proof_of_max_edit_string_matches_safety_wit_101 : max_edit_string_matches_safety_wit_101
+  proof_of_max_edit_string_matches_safety_wit_103 : max_edit_string_matches_safety_wit_103
+  proof_of_max_edit_string_matches_safety_wit_105 : max_edit_string_matches_safety_wit_105
+  proof_of_max_edit_string_matches_safety_wit_107 : max_edit_string_matches_safety_wit_107
+  proof_of_max_edit_string_matches_safety_wit_109 : max_edit_string_matches_safety_wit_109
+  proof_of_max_edit_string_matches_safety_wit_111 : max_edit_string_matches_safety_wit_111
+  proof_of_max_edit_string_matches_safety_wit_113 : max_edit_string_matches_safety_wit_113
+  proof_of_max_edit_string_matches_safety_wit_114 : max_edit_string_matches_safety_wit_114
+  proof_of_max_edit_string_matches_safety_wit_115 : max_edit_string_matches_safety_wit_115
+  proof_of_max_edit_string_matches_safety_wit_116 : max_edit_string_matches_safety_wit_116
+  proof_of_max_edit_string_matches_safety_wit_117 : max_edit_string_matches_safety_wit_117
+  proof_of_max_edit_string_matches_safety_wit_118 : max_edit_string_matches_safety_wit_118
+  proof_of_max_edit_string_matches_safety_wit_119 : max_edit_string_matches_safety_wit_119
+  proof_of_max_edit_string_matches_safety_wit_120 : max_edit_string_matches_safety_wit_120
+  proof_of_max_edit_string_matches_safety_wit_121 : max_edit_string_matches_safety_wit_121
+  proof_of_max_edit_string_matches_safety_wit_122 : max_edit_string_matches_safety_wit_122
+  proof_of_max_edit_string_matches_safety_wit_123 : max_edit_string_matches_safety_wit_123
+  proof_of_max_edit_string_matches_safety_wit_124 : max_edit_string_matches_safety_wit_124
+  proof_of_max_edit_string_matches_safety_wit_125 : max_edit_string_matches_safety_wit_125
+  proof_of_max_edit_string_matches_safety_wit_126 : max_edit_string_matches_safety_wit_126
+  proof_of_max_edit_string_matches_safety_wit_127 : max_edit_string_matches_safety_wit_127
   proof_of_max_edit_string_matches_return_wit_1 : max_edit_string_matches_return_wit_1
   proof_of_max_edit_string_matches_partial_solve_wit_1 : max_edit_string_matches_partial_solve_wit_1
   proof_of_max_edit_string_matches_partial_solve_wit_2 : max_edit_string_matches_partial_solve_wit_2
@@ -13526,28 +14710,28 @@ structure VC_Correct : Type where
   proof_of_max_edit_string_matches_partial_solve_wit_82 : max_edit_string_matches_partial_solve_wit_82
   proof_of_max_edit_string_matches_partial_solve_wit_83 : max_edit_string_matches_partial_solve_wit_83
   proof_of_max_edit_string_matches_partial_solve_wit_84 : max_edit_string_matches_partial_solve_wit_84
-  proof_of_max_edit_string_matches_safety_wit_14 : max_edit_string_matches_safety_wit_14
-  proof_of_max_edit_string_matches_safety_wit_16 : max_edit_string_matches_safety_wit_16
-  proof_of_max_edit_string_matches_safety_wit_26 : max_edit_string_matches_safety_wit_26
-  proof_of_max_edit_string_matches_safety_wit_27 : max_edit_string_matches_safety_wit_27
-  proof_of_max_edit_string_matches_safety_wit_35 : max_edit_string_matches_safety_wit_35
-  proof_of_max_edit_string_matches_safety_wit_37 : max_edit_string_matches_safety_wit_37
-  proof_of_max_edit_string_matches_safety_wit_47 : max_edit_string_matches_safety_wit_47
-  proof_of_max_edit_string_matches_safety_wit_48 : max_edit_string_matches_safety_wit_48
+  proof_of_max_edit_string_matches_safety_wit_15 : max_edit_string_matches_safety_wit_15
+  proof_of_max_edit_string_matches_safety_wit_18 : max_edit_string_matches_safety_wit_18
+  proof_of_max_edit_string_matches_safety_wit_29 : max_edit_string_matches_safety_wit_29
+  proof_of_max_edit_string_matches_safety_wit_31 : max_edit_string_matches_safety_wit_31
+  proof_of_max_edit_string_matches_safety_wit_42 : max_edit_string_matches_safety_wit_42
+  proof_of_max_edit_string_matches_safety_wit_45 : max_edit_string_matches_safety_wit_45
   proof_of_max_edit_string_matches_safety_wit_56 : max_edit_string_matches_safety_wit_56
-  proof_of_max_edit_string_matches_safety_wit_57 : max_edit_string_matches_safety_wit_57
-  proof_of_max_edit_string_matches_safety_wit_64 : max_edit_string_matches_safety_wit_64
-  proof_of_max_edit_string_matches_safety_wit_65 : max_edit_string_matches_safety_wit_65
-  proof_of_max_edit_string_matches_safety_wit_66 : max_edit_string_matches_safety_wit_66
-  proof_of_max_edit_string_matches_safety_wit_67 : max_edit_string_matches_safety_wit_67
-  proof_of_max_edit_string_matches_safety_wit_76 : max_edit_string_matches_safety_wit_76
-  proof_of_max_edit_string_matches_safety_wit_77 : max_edit_string_matches_safety_wit_77
-  proof_of_max_edit_string_matches_safety_wit_78 : max_edit_string_matches_safety_wit_78
-  proof_of_max_edit_string_matches_safety_wit_79 : max_edit_string_matches_safety_wit_79
-  proof_of_max_edit_string_matches_safety_wit_80 : max_edit_string_matches_safety_wit_80
-  proof_of_max_edit_string_matches_safety_wit_81 : max_edit_string_matches_safety_wit_81
+  proof_of_max_edit_string_matches_safety_wit_58 : max_edit_string_matches_safety_wit_58
+  proof_of_max_edit_string_matches_safety_wit_70 : max_edit_string_matches_safety_wit_70
+  proof_of_max_edit_string_matches_safety_wit_72 : max_edit_string_matches_safety_wit_72
   proof_of_max_edit_string_matches_safety_wit_82 : max_edit_string_matches_safety_wit_82
-  proof_of_max_edit_string_matches_safety_wit_83 : max_edit_string_matches_safety_wit_83
+  proof_of_max_edit_string_matches_safety_wit_84 : max_edit_string_matches_safety_wit_84
+  proof_of_max_edit_string_matches_safety_wit_86 : max_edit_string_matches_safety_wit_86
+  proof_of_max_edit_string_matches_safety_wit_88 : max_edit_string_matches_safety_wit_88
+  proof_of_max_edit_string_matches_safety_wit_98 : max_edit_string_matches_safety_wit_98
+  proof_of_max_edit_string_matches_safety_wit_100 : max_edit_string_matches_safety_wit_100
+  proof_of_max_edit_string_matches_safety_wit_102 : max_edit_string_matches_safety_wit_102
+  proof_of_max_edit_string_matches_safety_wit_104 : max_edit_string_matches_safety_wit_104
+  proof_of_max_edit_string_matches_safety_wit_106 : max_edit_string_matches_safety_wit_106
+  proof_of_max_edit_string_matches_safety_wit_108 : max_edit_string_matches_safety_wit_108
+  proof_of_max_edit_string_matches_safety_wit_110 : max_edit_string_matches_safety_wit_110
+  proof_of_max_edit_string_matches_safety_wit_112 : max_edit_string_matches_safety_wit_112
   proof_of_max_edit_string_matches_entail_wit_1 : max_edit_string_matches_entail_wit_1
   proof_of_max_edit_string_matches_entail_wit_2 : max_edit_string_matches_entail_wit_2
   proof_of_max_edit_string_matches_entail_wit_3_1 : max_edit_string_matches_entail_wit_3_1

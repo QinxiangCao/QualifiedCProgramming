@@ -1,7 +1,7 @@
 ; Converted from:
 ; - _CoqProject: -R Rocq/auxlibs AUXLib
-(coq.theory
+(rocq.theory
  (name AUXLib)
- (theories Ltac2 FP ListLib SetsClass SimpleC.Common compcert.lib))
+ (theories Stdlib Ltac2 FP ListLib SetsClass SimpleC.Common compcert.lib))
 
 (include_subdirs qualified)

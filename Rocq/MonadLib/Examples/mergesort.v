@@ -1,10 +1,6 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Strings.String.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith Bool String List.
+From Corelib Require Import RelationClasses.
+From Stdlib Require Import Psatz Permutation.
 From SetsClass Require Import SetsClass.
 From FP Require Import SetsFixedpoints.
 Require Import MonadLib.StateRelMonad.StateRelMonad.

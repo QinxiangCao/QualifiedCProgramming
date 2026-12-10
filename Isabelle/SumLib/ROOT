@@ -1,0 +1,18 @@
+session SumLib = AUXLib +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0, timeout=600]
+  directories Support
+  theories
+    Sum
+    ZRange
+    ZRect
+    List_Enumeration
+    ListMember
+    GraphSum
+    FiniteExtra
+    SumLib
+
+session SumLib_Tests in Tests = SumLib +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0, timeout=600]
+  theories
+    SumLib_Test
+    SumLib_Full_Test

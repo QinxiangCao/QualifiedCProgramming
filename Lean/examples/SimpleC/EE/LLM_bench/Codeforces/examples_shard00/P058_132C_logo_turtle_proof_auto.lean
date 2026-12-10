@@ -451,6 +451,78 @@ theorem proof_of_solver_safety_wit_148 : SimpleC.EE.LLM_bench.Codeforces.example
 theorem proof_of_solver_safety_wit_149 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_149 := by
   sorry
 
+theorem proof_of_solver_safety_wit_150 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_150 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_151 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_151 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_152 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_152 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_153 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_153 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_154 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_154 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_155 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_155 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_156 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_156 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_157 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_157 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_158 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_158 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_159 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_159 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_160 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_160 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_161 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_161 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_162 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_162 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_163 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_163 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_164 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_164 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_165 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_165 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_166 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_166 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_167 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_167 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_168 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_168 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_169 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_169 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_170 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_170 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_171 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_171 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_172 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_172 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_173 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_safety_wit_173 := by
+  sorry
+
 theorem proof_of_solver_entail_wit_7_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal.solver_entail_wit_7_3 := by
   sorry
 

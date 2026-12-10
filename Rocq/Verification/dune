@@ -1,5 +1,5 @@
-(coq.theory
+(rocq.theory
  (name SimpleC.Verification)
- (theories AUXLib FP Logic MonadLib SetsClass SimpleC.SL))
+ (theories Stdlib AUXLib FP Logic MonadLib SetsClass SimpleC.SL))
 
 (include_subdirs qualified)

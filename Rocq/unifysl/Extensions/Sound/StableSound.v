@@ -1,8 +1,5 @@
-Require Import Coq.Sets.Ensembles.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Equivalence.
-Require Import Coq.Relations.Relation_Definitions.
+From Stdlib Require Import Ensembles Classical_Prop.
+From Corelib Require Import RelationClasses Equivalence Relation_Definitions.
 Require Import Logic.lib.Ensembles_ext.
 Require Import Logic.lib.Bisimulation.
 Require Import Logic.GeneralLogic.Base.

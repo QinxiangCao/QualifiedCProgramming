@@ -1,57 +1,59 @@
-# VsRocq/VsCoq Setup
+# VsRocq Setup
 
-Use QIDE for annotated C files. Use VsCoq, coq-lsp, or another Rocq/Coq editor
-integration for generated `.v` proof files.
+Use QIDE for annotated C files and VsRocq for generated `.v` proofs.
 
 ## Install Extension
 
-It is recommended to install the `vscoq-2.2.3.vsix` extension from this
-repository root instead of the marketplace. The extension is compatible with
-Coq 8.20 and has been tested.
+Pair the [VsRocq extension](https://marketplace.visualstudio.com/items?itemName=rocq-prover.vsrocq)
+with the same version of `vsrocq-language-server`. Enable one Rocq editor
+extension for the workspace at a time.
 
-If you have other Coq extensions installed, disable them for this workspace
-while testing VsCoq 2.2.3. The `ejgallego.coq-lsp` and `rocq-prover.vsrocq`
-extensions are known to conflict with VsCoq 2.2.3.
+### Windows
 
-## Configure `vscoq.path`
+Rocq Platform 2026.07.0 for Rocq 9.1.0 ships with `vsrocq-language-server`
+**2.3.4**. In VS Code, use **Install Another Version…** to select VsRocq
+**2.3.4** and turn off auto-update for that extension. Use the Platform's
+bundled `vsrocqtop.exe`.
 
-VS Code may find `vscoqtop` executable automatically if it is in your `PATH`.
-If not, configure the absolute path to `vscoqtop` in VS Code settings:
+### Linux and macOS
 
-Windows Coq Platform example:
+Install the latest stable VsRocq extension. In the Extensions view, check its
+version and substitute it for `X.Y.Z` below. If opam cannot install that version
+with Rocq 9.1.0, use **Install Another Version…** to select the newest version
+available for both.
+
+```sh
+eval $(opam env --switch=rocq-9.1.0)
+opam install vsrocq-language-server.X.Y.Z
+opam list --installed vsrocq-language-server
+```
+
+Check that the version shown by `opam list` matches the extension.
+
+## Configure `vsrocq.path`
+
+Set `vsrocq.path` to the absolute path of `vsrocqtop` from the same
+environment that built the proof libraries. For example, on Windows:
 
 ```json
 {
-  "vscoq.path": "D:/Coq8.20/bin/vscoqtop.exe"
+  "vsrocq.path": "D:/Rocq9.1/bin/vsrocqtop.exe"
 }
 ```
 
-Linux/macOS opam switch example:
-
-```json
-{
-  "vscoq.path": "/absolute/path/to/opam-switch/bin/vscoqtop"
-}
-```
-
-Windows verification example:
-
-```powershell
-Test-Path "D:\Coq8.20\bin\vscoqtop.exe"
-& "D:\Coq8.20\bin\vscoqtop.exe" --version
-```
+On Linux/macOS, find the executable with `command -v vsrocqtop` after
+activating the switch. Open the repository root in VS Code so the editor
+can load `_CoqProject`.
 
 ## Optional Preferences
 
-Use the following VS Code settings block to keep proof interaction behavior
-stable across different VsCoq extension versions:
+For manual proof stepping through the next command, add these workspace
+settings:
 
 ```json
 {
-  "vscoq.path": ...,
-  "vscoq.args": [],
-  "vscoq.proof.mode": 0,
-  "vscoq.proof.pointInterpretationMode": 1,
-  "vscoq.proof.delegation": "None"
+  "vsrocq.proof.mode": 0,
+  "vsrocq.proof.pointInterpretationMode": 1,
+  "vsrocq.proof.delegation": "None"
 }
 ```

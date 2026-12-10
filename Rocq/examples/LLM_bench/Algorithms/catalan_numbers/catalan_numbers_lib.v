@@ -1,7 +1,4 @@
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Bool List ZArith Lia.
 From AUXLib Require Import ListLib.
 
 Import ListNotations.
@@ -456,7 +453,7 @@ Proof.
 Qed.
 
 From SumLib Require Import Sum FiniteExtra ZRange.
-Require Import Coq.Lists.ListDec.
+From Stdlib Require Import ListDec.
 
 (** Actual stack semantics: remaining input, stack top first, and output in
     production order.  A failed push/pop makes the execution invalid. *)

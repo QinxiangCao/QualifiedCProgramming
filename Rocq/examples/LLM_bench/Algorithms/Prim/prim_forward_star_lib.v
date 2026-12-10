@@ -1,9 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Relations.Relation_Operators.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Relation_Operators Classical_Prop Lia Permutation.
 Require Import SetsClass.SetsClass.
 Require Import GraphLib.graph_basic.
 Require Import GraphLib.reachable.reachable_basic.

@@ -3,6 +3,104 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module quicksort.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32], void)%ctype
+  (fun '((_ as arr), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), (_ as n)) (_ : unit) =>
+  (EX (l1: (@list Z)) ,
+  “ (Permutation l l1 ) ”
+  &&  “ (increasing l1 ) ”
+  &&  (IntArray.full arr n l1 )))
+  F.
+End quicksort.
+Module quicksort_range.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (n: Z),
+HoareFun ([ * i32; i32; i32], void)%ctype
+  (fun '((_ as arr), ((_ as left), (_ as right))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  “ (0 <= left) ”
+  &&  “ (left <= right) ”
+  &&  “ (right < n) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), ((_ as left), (_ as right))) (_ : unit) =>
+  (EX (l1: (@list Z)) ,
+  “ (Permutation l l1 ) ”
+  &&  “ (same_outside_range l l1 left right ) ”
+  &&  “ (range_nondecreasing l1 left right ) ”
+  &&  (IntArray.full arr n l1 )))
+  F.
+End quicksort_range.
+Module partition.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (n: Z),
+HoareFun ([ * i32; i32; i32], i32)%ctype
+  (fun '((_ as arr), ((_ as low), (_ as high))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  “ (0 <= low) ”
+  &&  “ (low <= high) ”
+  &&  “ (high < n) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), ((_ as low), (_ as high))) retval =>
+  (EX (l1: (@list Z)) ,
+  “ (low <= retval) ”
+  &&  “ (retval <= high) ”
+  &&  “ (Permutation l l1 ) ”
+  &&  “ (same_outside_range l l1 low high ) ”
+  &&  “ (partitioned_at l1 low high retval ) ”
+  &&  (IntArray.full arr n l1 )))
+  F.
+End partition.
+Module swap.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32; i32], void)%ctype
+  (fun '((_ as arr), ((_ as i), (_ as j))) =>
+  (“ (0 <= i) ”
+  &&  “ (i < n) ”
+  &&  “ (0 <= j) ”
+  &&  “ (j < n) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), ((_ as i), (_ as j))) (_ : unit) =>
+  ((IntArray.full arr n ((@replace_Znth Z) (j) ((Znth i l 0)) (((@replace_Znth Z) (i) ((Znth j l 0)) (l)))) )))
+  F.
+End swap.
+End Specs.
+
+Module FnPtrSpec.
+Module quicksort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quicksort" ) ) Specs.quicksort.default.
+End quicksort.
+Module quicksort_range.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quicksort_range" ) ) Specs.quicksort_range.default.
+End quicksort_range.
+Module partition.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "partition" ) ) Specs.partition.default.
+End partition.
+Module swap.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "swap" ) ) Specs.swap.default.
+End swap.
+End FnPtrSpec.
+
 (*----- Function swap -----*)
 
 Definition swap_return_wit_1 :=
@@ -77,6 +175,20 @@ forall (l: (@list Z)) (n: Z) (arr: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot:
 .
 
 Definition partition_safety_wit_2 :=
+forall (l: (@list Z)) (n: Z) (arr: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) >= pivot)) (PreH2 : (i < j)) (PreH3 : (pivot = (Znth low l 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 0) = pivot)) (PreH13 : (Permutation l l1 )) (PreH14 : (same_outside_range l l1 low high )) (PreH15 : ((Znth i l1 0) <= pivot)) (PreH16 : ((@Forall Z) (Z.ge (pivot)) ((@sublist Z) ((low + 1 )) (i) (l1)) )) (PreH17 : ((@Forall Z) (Z.le (pivot)) ((@sublist Z) ((j + 1 )) ((high + 1 )) (l1)) )),
+  (IntArray.full arr n l1 )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_safety_wit_3 :=
 forall (l: (@list Z)) (n: Z) (arr: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth i l1 0) <= pivot)) (PreH2 : (i < j)) (PreH3 : (pivot = (Znth low l 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 0) = pivot)) (PreH13 : (Permutation l l1 )) (PreH14 : (same_outside_range l l1 low high )) (PreH15 : ((@Forall Z) (Z.ge (pivot)) ((@sublist Z) ((low + 1 )) (i) (l1)) )) (PreH16 : ((@Forall Z) (Z.le (pivot)) ((@sublist Z) ((j + 1 )) ((high + 1 )) (l1)) )) (PreH17 : ((i < j) -> ((Znth j l1 0) < pivot))) (PreH18 : ((i = j) -> ((Znth i l1 0) <= pivot))),
   (IntArray.full arr n l1 )
   **  ((( &( "arr" ) )) # Ptr  |-> arr)
@@ -90,7 +202,21 @@ forall (l: (@list Z)) (n: Z) (arr: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition partition_safety_wit_3 :=
+Definition partition_safety_wit_4 :=
+forall (l: (@list Z)) (n: Z) (arr: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth i l1 0) <= pivot)) (PreH2 : (i < j)) (PreH3 : (pivot = (Znth low l 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 0) = pivot)) (PreH13 : (Permutation l l1 )) (PreH14 : (same_outside_range l l1 low high )) (PreH15 : ((@Forall Z) (Z.ge (pivot)) ((@sublist Z) ((low + 1 )) (i) (l1)) )) (PreH16 : ((@Forall Z) (Z.le (pivot)) ((@sublist Z) ((j + 1 )) ((high + 1 )) (l1)) )) (PreH17 : ((i < j) -> ((Znth j l1 0) < pivot))) (PreH18 : ((i = j) -> ((Znth i l1 0) <= pivot))),
+  (IntArray.full arr n l1 )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_safety_wit_5 :=
 forall (l: (@list Z)) (n: Z) (arr: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (i < j)) (PreH2 : (i >= j)) (PreH3 : (pivot = (Znth low l 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 0) = pivot)) (PreH13 : (Permutation l l1 )) (PreH14 : (same_outside_range l l1 low high )) (PreH15 : ((@Forall Z) (Z.ge (pivot)) ((@sublist Z) ((low + 1 )) (i) (l1)) )) (PreH16 : ((@Forall Z) (Z.le (pivot)) ((@sublist Z) ((j + 1 )) ((high + 1 )) (l1)) )) (PreH17 : ((i < j) -> ((Znth j l1 0) < pivot))) (PreH18 : ((i = j) -> ((Znth i l1 0) <= pivot))),
   ((( &( "arr" ) )) # Ptr  |-> arr)
   **  ((( &( "low" ) )) # Int  |-> low)
@@ -103,7 +229,7 @@ forall (l: (@list Z)) (n: Z) (arr: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot:
   “ False ”
 .
 
-Definition partition_safety_wit_4 :=
+Definition partition_safety_wit_6 :=
 forall (l: (@list Z)) (n: Z) (arr: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (i >= j)) (PreH2 : ((Znth i l1 0) > pivot)) (PreH3 : (i < j)) (PreH4 : (pivot = (Znth low l 0))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50000)) (PreH7 : (0 <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : (low <= i)) (PreH11 : (i <= j)) (PreH12 : (j <= high)) (PreH13 : ((Znth low l1 0) = pivot)) (PreH14 : (Permutation l l1 )) (PreH15 : (same_outside_range l l1 low high )) (PreH16 : ((@Forall Z) (Z.ge (pivot)) ((@sublist Z) ((low + 1 )) (i) (l1)) )) (PreH17 : ((@Forall Z) (Z.le (pivot)) ((@sublist Z) ((j + 1 )) ((high + 1 )) (l1)) )) (PreH18 : ((i < j) -> ((Znth j l1 0) < pivot))) (PreH19 : ((i = j) -> ((Znth i l1 0) <= pivot))),
   (IntArray.full arr n l1 )
   **  ((( &( "arr" ) )) # Ptr  |-> arr)
@@ -1152,6 +1278,8 @@ Axiom proof_of_partition_safety_wit_1 : partition_safety_wit_1.
 Axiom proof_of_partition_safety_wit_2 : partition_safety_wit_2.
 Axiom proof_of_partition_safety_wit_3 : partition_safety_wit_3.
 Axiom proof_of_partition_safety_wit_4 : partition_safety_wit_4.
+Axiom proof_of_partition_safety_wit_5 : partition_safety_wit_5.
+Axiom proof_of_partition_safety_wit_6 : partition_safety_wit_6.
 Axiom proof_of_partition_entail_wit_1 : partition_entail_wit_1.
 Axiom proof_of_partition_entail_wit_2 : partition_entail_wit_2.
 Axiom proof_of_partition_entail_wit_3 : partition_entail_wit_3.

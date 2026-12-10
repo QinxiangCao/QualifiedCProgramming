@@ -56,7 +56,7 @@ private theorem undef_nonneg (base n:Int):SegArray.undef_full base n |-- “0≤
   have hz:0=n:=hh.1
   omega
 
-private noncomputable def canonical_overlap_safety_wit_23 : Prop :=
+private noncomputable def canonical_overlap_safety_wit_26 : Prop :=
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (lo : Int) (hi : Int) (best : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
@@ -107,9 +107,9 @@ forall (PreH1 : ((Znth (lo - 1) «prefix» (0 : Int)) < ((@Prod.snd Int Int) ((Z
 )
 
 
-theorem proof_of_overlap_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_goal.overlap_safety_wit_23 := by
-  change canonical_overlap_safety_wit_23
-  unfold canonical_overlap_safety_wit_23
+theorem proof_of_overlap_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_goal.overlap_safety_wit_26 := by
+  change canonical_overlap_safety_wit_26
+  unfold canonical_overlap_safety_wit_26
   left
   intro left right a na b nb sorted «prefix» i lo hi best pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
   intro state hh
@@ -122,7 +122,7 @@ theorem proof_of_overlap_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.example
     first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
   repeat' (first | assumption | apply And.intro)
 
-private noncomputable def canonical_overlap_safety_wit_24 : Prop :=
+private noncomputable def canonical_overlap_safety_wit_27 : Prop :=
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (lo : Int) (hi : Int) (best : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
@@ -173,9 +173,9 @@ forall (PreH1 : ((Znth (lo - 1) «prefix» (0 : Int)) >= ((@Prod.snd Int Int) ((
 )
 
 
-theorem proof_of_overlap_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_goal.overlap_safety_wit_24 := by
-  change canonical_overlap_safety_wit_24
-  unfold canonical_overlap_safety_wit_24
+theorem proof_of_overlap_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_goal.overlap_safety_wit_27 := by
+  change canonical_overlap_safety_wit_27
+  unfold canonical_overlap_safety_wit_27
   left
   intro left right a na b nb sorted «prefix» i lo hi best pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
   intro state hh

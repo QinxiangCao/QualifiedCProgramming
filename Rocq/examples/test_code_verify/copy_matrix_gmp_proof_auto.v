@@ -32,6 +32,9 @@ Proof. Admitted.
 Lemma proof_of_copy_matrix_gmp_safety_wit_9 : copy_matrix_gmp_safety_wit_9.
 Proof. Admitted.
 
+Lemma proof_of_copy_matrix_gmp_safety_wit_10 : copy_matrix_gmp_safety_wit_10.
+Proof. Admitted.
+
 Lemma proof_of_copy_matrix_gmp_partial_solve_wit_1 : copy_matrix_gmp_partial_solve_wit_1.
 Proof. Admitted.
 

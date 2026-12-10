@@ -46,10 +46,13 @@ Proof. Admitted.
 Lemma proof_of_magic_items_safety_wit_20 : magic_items_safety_wit_20.
 Proof. Admitted.
 
-Lemma proof_of_magic_items_safety_wit_23 : magic_items_safety_wit_23.
+Lemma proof_of_magic_items_safety_wit_21 : magic_items_safety_wit_21.
 Proof. Admitted.
 
-Lemma proof_of_magic_items_safety_wit_24 : magic_items_safety_wit_24.
+Lemma proof_of_magic_items_safety_wit_22 : magic_items_safety_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_magic_items_safety_wit_23 : magic_items_safety_wit_23.
 Proof. Admitted.
 
 Lemma proof_of_magic_items_safety_wit_26 : magic_items_safety_wit_26.
@@ -58,13 +61,10 @@ Proof. Admitted.
 Lemma proof_of_magic_items_safety_wit_27 : magic_items_safety_wit_27.
 Proof. Admitted.
 
+Lemma proof_of_magic_items_safety_wit_29 : magic_items_safety_wit_29.
+Proof. Admitted.
+
 Lemma proof_of_magic_items_safety_wit_30 : magic_items_safety_wit_30.
-Proof. Admitted.
-
-Lemma proof_of_magic_items_safety_wit_31 : magic_items_safety_wit_31.
-Proof. Admitted.
-
-Lemma proof_of_magic_items_safety_wit_32 : magic_items_safety_wit_32.
 Proof. Admitted.
 
 Lemma proof_of_magic_items_safety_wit_33 : magic_items_safety_wit_33.
@@ -74,6 +74,33 @@ Lemma proof_of_magic_items_safety_wit_34 : magic_items_safety_wit_34.
 Proof. Admitted.
 
 Lemma proof_of_magic_items_safety_wit_35 : magic_items_safety_wit_35.
+Proof. Admitted.
+
+Lemma proof_of_magic_items_safety_wit_36 : magic_items_safety_wit_36.
+Proof. Admitted.
+
+Lemma proof_of_magic_items_safety_wit_37 : magic_items_safety_wit_37.
+Proof. Admitted.
+
+Lemma proof_of_magic_items_safety_wit_38 : magic_items_safety_wit_38.
+Proof. Admitted.
+
+Lemma proof_of_magic_items_safety_wit_39 : magic_items_safety_wit_39.
+Proof. Admitted.
+
+Lemma proof_of_magic_items_safety_wit_40 : magic_items_safety_wit_40.
+Proof. Admitted.
+
+Lemma proof_of_magic_items_safety_wit_41 : magic_items_safety_wit_41.
+Proof. Admitted.
+
+Lemma proof_of_magic_items_safety_wit_42 : magic_items_safety_wit_42.
+Proof. Admitted.
+
+Lemma proof_of_magic_items_safety_wit_43 : magic_items_safety_wit_43.
+Proof. Admitted.
+
+Lemma proof_of_magic_items_safety_wit_44 : magic_items_safety_wit_44.
 Proof. Admitted.
 
 Lemma proof_of_magic_items_return_wit_1 : magic_items_return_wit_1.

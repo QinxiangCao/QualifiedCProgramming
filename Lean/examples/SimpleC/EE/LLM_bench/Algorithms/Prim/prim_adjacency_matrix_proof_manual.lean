@@ -27,7 +27,7 @@ private theorem merge_int (p i n value:Int) (xs:List Int) (hi:0≤i ∧ i<n):
   naive_C_Rules.IntArray.missing_i_merge_to_full p i n value xs hi
 
 
-private noncomputable def canonical_prim_adjacency_matrix_safety_wit_59_running : Prop :=
+private noncomputable def canonical_prim_adjacency_matrix_safety_wit_77_running : Prop :=
 (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_edge_parent : (List E)) (s : St) (i : Int) (ret : Int) (visited : Int) (lowcost : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (ret = (lowcost_prefix_sum (i) (l_lowcost)))) (PreH5 : (src = (0 : Int))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s)) (PreH11 : (visited_matches_state g s l_visited)) (PreH12 : ((state_vertex_count (s)) = n)) (PreH13 : (selected_edges_match_state g src s l_edge_parent)) (PreH14 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH15 : (lowcost_sum_matches_state s l_lowcost)) (PreH16 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
@@ -61,9 +61,9 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ ((-9223372036854775808) <= (ret + (Znth i l_lowcost (0 : Int)))) ”
 )
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_59_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_59_running := by
-  change canonical_prim_adjacency_matrix_safety_wit_59_running
-  unfold canonical_prim_adjacency_matrix_safety_wit_59_running
+theorem proof_of_prim_adjacency_matrix_safety_wit_77_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_77_running := by
+  change canonical_prim_adjacency_matrix_safety_wit_77_running
+  unfold canonical_prim_adjacency_matrix_safety_wit_77_running
   right
   intro matrix g src X n graph l_visited l_lowcost l_edge_parent s i ret visited lowcost H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
   have hm_heap:

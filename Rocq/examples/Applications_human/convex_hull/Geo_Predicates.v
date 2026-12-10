@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import ZArith Psatz.
 From SimpleC.EE.Applications_human.convex_hull Require Import Geo_Point_Primitives.
 
 Local Open Scope Z_scope.

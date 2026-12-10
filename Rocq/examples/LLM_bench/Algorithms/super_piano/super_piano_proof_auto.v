@@ -22,6 +22,9 @@ Proof. Admitted.
 Lemma proof_of_build_prefix_safety_wit_7 : build_prefix_safety_wit_7.
 Proof. Admitted.
 
+Lemma proof_of_build_prefix_safety_wit_8 : build_prefix_safety_wit_8.
+Proof. Admitted.
+
 Lemma proof_of_build_prefix_partial_solve_wit_1 : build_prefix_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -145,6 +148,21 @@ Proof. Admitted.
 Lemma proof_of_build_sparse_argmax_safety_wit_37 : build_sparse_argmax_safety_wit_37.
 Proof. Admitted.
 
+Lemma proof_of_build_sparse_argmax_safety_wit_38 : build_sparse_argmax_safety_wit_38.
+Proof. Admitted.
+
+Lemma proof_of_build_sparse_argmax_safety_wit_39 : build_sparse_argmax_safety_wit_39.
+Proof. Admitted.
+
+Lemma proof_of_build_sparse_argmax_safety_wit_40 : build_sparse_argmax_safety_wit_40.
+Proof. Admitted.
+
+Lemma proof_of_build_sparse_argmax_safety_wit_41 : build_sparse_argmax_safety_wit_41.
+Proof. Admitted.
+
+Lemma proof_of_build_sparse_argmax_safety_wit_42 : build_sparse_argmax_safety_wit_42.
+Proof. Admitted.
+
 Lemma proof_of_build_sparse_argmax_entail_wit_1 : build_sparse_argmax_entail_wit_1.
 Proof. Admitted.
 
@@ -233,6 +251,9 @@ Lemma proof_of_query_argmax_safety_wit_18 : query_argmax_safety_wit_18.
 Proof. Admitted.
 
 Lemma proof_of_query_argmax_safety_wit_19 : query_argmax_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_query_argmax_safety_wit_20 : query_argmax_safety_wit_20.
 Proof. Admitted.
 
 Lemma proof_of_query_argmax_partial_solve_wit_1 : query_argmax_partial_solve_wit_1.
@@ -559,13 +580,13 @@ Proof. Admitted.
 Lemma proof_of_build_initial_frontier_safety_wit_22 : build_initial_frontier_safety_wit_22.
 Proof. Admitted.
 
-Lemma proof_of_build_initial_frontier_safety_wit_24 : build_initial_frontier_safety_wit_24.
+Lemma proof_of_build_initial_frontier_safety_wit_23 : build_initial_frontier_safety_wit_23.
 Proof. Admitted.
 
 Lemma proof_of_build_initial_frontier_safety_wit_25 : build_initial_frontier_safety_wit_25.
 Proof. Admitted.
 
-Lemma proof_of_build_initial_frontier_safety_wit_27 : build_initial_frontier_safety_wit_27.
+Lemma proof_of_build_initial_frontier_safety_wit_26 : build_initial_frontier_safety_wit_26.
 Proof. Admitted.
 
 Lemma proof_of_build_initial_frontier_safety_wit_28 : build_initial_frontier_safety_wit_28.
@@ -581,6 +602,21 @@ Lemma proof_of_build_initial_frontier_safety_wit_31 : build_initial_frontier_saf
 Proof. Admitted.
 
 Lemma proof_of_build_initial_frontier_safety_wit_32 : build_initial_frontier_safety_wit_32.
+Proof. Admitted.
+
+Lemma proof_of_build_initial_frontier_safety_wit_33 : build_initial_frontier_safety_wit_33.
+Proof. Admitted.
+
+Lemma proof_of_build_initial_frontier_safety_wit_34 : build_initial_frontier_safety_wit_34.
+Proof. Admitted.
+
+Lemma proof_of_build_initial_frontier_safety_wit_35 : build_initial_frontier_safety_wit_35.
+Proof. Admitted.
+
+Lemma proof_of_build_initial_frontier_safety_wit_36 : build_initial_frontier_safety_wit_36.
+Proof. Admitted.
+
+Lemma proof_of_build_initial_frontier_safety_wit_37 : build_initial_frontier_safety_wit_37.
 Proof. Admitted.
 
 Lemma proof_of_build_initial_frontier_entail_wit_1 : build_initial_frontier_entail_wit_1.
@@ -1079,6 +1115,9 @@ Lemma proof_of_superPiano_safety_wit_152 : superPiano_safety_wit_152.
 Proof. Admitted.
 
 Lemma proof_of_superPiano_safety_wit_153 : superPiano_safety_wit_153.
+Proof. Admitted.
+
+Lemma proof_of_superPiano_safety_wit_154 : superPiano_safety_wit_154.
 Proof. Admitted.
 
 Lemma proof_of_superPiano_entail_wit_8_1 : superPiano_entail_wit_8_1.

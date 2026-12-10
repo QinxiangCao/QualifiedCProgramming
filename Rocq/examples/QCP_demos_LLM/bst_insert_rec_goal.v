@@ -6,6 +6,60 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_LLM Require Import bst_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import bst_strategy_proof.
 
+Module Specs.
+Module insert.
+Definition low_level_spec : naive_C_Rules.Spec ([ * struct "tree"; i32; i32],  * struct "tree")%ctype :=
+  fun F =>
+ALL (tr: tree),
+HoareFun ([ * struct "tree"; i32; i32],  * struct "tree")%ctype
+  (fun '((_ as b), ((_ as x), (_ as value))) =>
+  (“ (INT_MIN <= x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  (store_tree b tr )))
+  (fun '((_ as b), ((_ as x), (_ as value))) retval =>
+  ((store_tree retval (tree_insert (x) (value) (tr)) )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([ * struct "tree"; i32; i32],  * struct "tree")%ctype :=
+  fun F =>
+ALL (m: mapping),
+HoareFun ([ * struct "tree"; i32; i32],  * struct "tree")%ctype
+  (fun '((_ as b), ((_ as x), (_ as value))) =>
+  (“ (INT_MIN <= x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  (Bst.store_map b m )))
+  (fun '((_ as b), ((_ as x), (_ as value))) retval =>
+  ((Bst.store_map retval (map_insert (x) (value) (m)) )))
+  F.
+End insert.
+Module malloc_tree_node.
+Definition default : naive_C_Rules.Spec ([],  * struct "tree")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "tree")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  ((&((retval)  # "tree" ->ₛ "key")) # Int  |->_)
+  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |->_)
+  **  ((&((retval)  # "tree" ->ₛ "left")) # Ptr  |->_)
+  **  ((&((retval)  # "tree" ->ₛ "right")) # Ptr  |->_)))
+  F.
+End malloc_tree_node.
+End Specs.
+
+Module FnPtrSpec.
+Module insert.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "insert" ) ) Specs.insert.low_level_spec.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "insert" ) ) Specs.insert.high_level_spec.
+End insert.
+Module malloc_tree_node.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_tree_node" ) ) Specs.malloc_tree_node.default.
+End malloc_tree_node.
+End FnPtrSpec.
+
 (*----- Function insert -----*)
 
 Definition insert_safety_wit_1 :=
@@ -323,27 +377,27 @@ Definition insert_partial_solve_wit_3 := insert_partial_solve_wit_3_pure -> inse
 (* Shallow FunAssertion specs for insert. *)
 Definition insert_sig : FuncSig := ([ * struct "tree"; i32; i32],  * struct "tree")%ctype.
 
-Definition insert_low_level_spec : Spec insert_sig :=
+Definition insert_low_level_spec : naive_C_Rules.Spec insert_sig :=
   fun F =>
 ALL (tr: tree),
 HoareFun ([ * struct "tree"; i32; i32],  * struct "tree")%ctype
-  (fun '(b, (x, value)) =>
+  (fun '((_ as b), ((_ as x), (_ as value))) =>
   (“ (INT_MIN <= x) ”
   &&  “ (x <= INT_MAX) ”
   &&  (store_tree b tr )))
-  (fun '(b, (x, value)) retval =>
+  (fun '((_ as b), ((_ as x), (_ as value))) retval =>
   ((store_tree retval (tree_insert (x) (value) (tr)) )))
   F.
 
-Definition insert_high_level_spec : Spec insert_sig :=
+Definition insert_high_level_spec : naive_C_Rules.Spec insert_sig :=
   fun F =>
 ALL (m: mapping),
 HoareFun ([ * struct "tree"; i32; i32],  * struct "tree")%ctype
-  (fun '(b, (x, value)) =>
+  (fun '((_ as b), ((_ as x), (_ as value))) =>
   (“ (INT_MIN <= x) ”
   &&  “ (x <= INT_MAX) ”
   &&  (Bst.store_map b m )))
-  (fun '(b, (x, value)) retval =>
+  (fun '((_ as b), ((_ as x), (_ as value))) retval =>
   ((Bst.store_map retval (map_insert (x) (value) (m)) )))
   F.
 

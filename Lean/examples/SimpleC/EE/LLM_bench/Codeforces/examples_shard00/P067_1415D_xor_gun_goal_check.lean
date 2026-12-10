@@ -64,6 +64,17 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D
   proof_of_solver_safety_wit_55 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_safety_wit_55
   proof_of_solver_safety_wit_56 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_safety_wit_56
   proof_of_solver_safety_wit_57 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_safety_wit_57
+  proof_of_solver_safety_wit_58 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_safety_wit_58
+  proof_of_solver_safety_wit_59 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_safety_wit_59
+  proof_of_solver_safety_wit_60 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_safety_wit_60
+  proof_of_solver_safety_wit_61 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_safety_wit_61
+  proof_of_solver_safety_wit_62 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_safety_wit_62
+  proof_of_solver_safety_wit_63 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_safety_wit_63
+  proof_of_solver_safety_wit_64 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_safety_wit_64
+  proof_of_solver_safety_wit_65 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_safety_wit_65
+  proof_of_solver_safety_wit_66 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_safety_wit_66
+  proof_of_solver_safety_wit_67 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_safety_wit_67
+  proof_of_solver_safety_wit_68 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_safety_wit_68
   proof_of_solver_entail_wit_12 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_entail_wit_12
   proof_of_solver_entail_wit_13 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_entail_wit_13
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_proof_auto.proof_of_solver_partial_solve_wit_1

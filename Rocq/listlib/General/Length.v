@@ -1,7 +1,5 @@
 
-Require Import Lia.
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
+From Stdlib Require Import Lia List ZArith.
 Require Import ListLib.Base.Inductive.
 Require Import ListLib.Base.Positional.
 

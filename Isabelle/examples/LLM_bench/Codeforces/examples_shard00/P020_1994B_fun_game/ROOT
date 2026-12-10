@@ -1,0 +1,4 @@
+session QCP_P020_1994B_fun_game = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "Strategy_string" "SumLib" "MaxMinLib" "AUXLib" "HOL"
+  theories P020_1994B_fun_game_goal P020_1994B_fun_game_proof_auto P020_1994B_fun_game_proof_manual P020_1994B_fun_game_goal_check

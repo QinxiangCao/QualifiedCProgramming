@@ -24,9 +24,9 @@ theorem proof_of_memchr_entail_wit_1 : SimpleC.EE.LLM_bench.Engineering.string.m
   exact ⟨fun k hk => by omega, hs.2⟩
 
 theorem proof_of_memchr_entail_wit_2 : SimpleC.EE.LLM_bench.Engineering.string.memchr_goal.memchr_entail_wit_2 := by
-  right
-  intro bytes c n i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 state hs
-  exact ⟨prefix_neq_extend bytes c i (by assumption) (by assumption), hs.2⟩
+  intro bytes s c n i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 state hs
+  exact ⟨PreH3, PreH4, PreH5, PreH6, PreH7, PreH8, (by change 0 ≤ i + 1; omega), (by change i + 1 ≤ n; omega),
+    prefix_neq_extend bytes c i PreH11 PreH1, hs⟩
 
 theorem proof_of_memchr_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.string.memchr_goal.memchr_return_wit_1 := by
   right

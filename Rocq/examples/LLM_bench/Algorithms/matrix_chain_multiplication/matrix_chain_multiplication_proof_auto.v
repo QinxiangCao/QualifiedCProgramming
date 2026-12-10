@@ -148,6 +148,21 @@ Proof. Admitted.
 Lemma proof_of_matrixChainMinCost_safety_wit_48 : matrixChainMinCost_safety_wit_48.
 Proof. Admitted.
 
+Lemma proof_of_matrixChainMinCost_safety_wit_49 : matrixChainMinCost_safety_wit_49.
+Proof. Admitted.
+
+Lemma proof_of_matrixChainMinCost_safety_wit_50 : matrixChainMinCost_safety_wit_50.
+Proof. Admitted.
+
+Lemma proof_of_matrixChainMinCost_safety_wit_51 : matrixChainMinCost_safety_wit_51.
+Proof. Admitted.
+
+Lemma proof_of_matrixChainMinCost_safety_wit_52 : matrixChainMinCost_safety_wit_52.
+Proof. Admitted.
+
+Lemma proof_of_matrixChainMinCost_safety_wit_53 : matrixChainMinCost_safety_wit_53.
+Proof. Admitted.
+
 Lemma proof_of_matrixChainMinCost_return_wit_1 : matrixChainMinCost_return_wit_1.
 Proof. Admitted.
 

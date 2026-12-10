@@ -75,6 +75,7 @@ def builtin_cJ_list : List Entry := [
   mono "Z.modulo" (z ~> z ~> z) (Z.modulo),
   mono "Z.opp" (z ~> z) (fun (x : Int) => -x),
   mono "Z.lnot" (z ~> z) (fun (x : Int) => -x-1),
+  mono "ZNotBool" (z ~> z) ZNotBool,
   mono "Z.pow" (z ~> z ~> z) (Z.pow),
   mono "unsigned_last_nbits" (z ~> z ~> z) (unsigned_last_nbits),
   mono "Z.le" (z ~> z ~> pr) (fun (x y : Int) => x ≤ y),

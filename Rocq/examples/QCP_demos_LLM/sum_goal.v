@@ -2,6 +2,129 @@ From SimpleC.Verification Require Import VCPrelude.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Module Specs.
+Module arr_sum_pointer.
+Definition default : naive_C_Rules.Spec ([i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([i32;  * i32], i32)%ctype
+  (fun '((_ as n), (_ as a)) =>
+  (“ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  &&  (IntArray.full a n l )))
+  (fun '((_ as n), (_ as a)) retval =>
+  (“ (retval = (sum (l))) ”
+  &&  (IntArray.full a n l )))
+  F.
+End arr_sum_pointer.
+Module arr_sum_update.
+Definition default : naive_C_Rules.Spec ([i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([i32;  * i32], i32)%ctype
+  (fun '((_ as n), (_ as a)) =>
+  (“ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  &&  (IntArray.full a n l )))
+  (fun '((_ as n), (_ as a)) retval =>
+  (EX (l1: (@list Z)) ,
+  “ (retval = (sum (l))) ”
+  &&  “ (n = ((@Zlength Z) (l1))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((Znth i l1 0) = 0)) ”
+  &&  (IntArray.full a n l1 )))
+  F.
+End arr_sum_update.
+Module arr_sum_which_implies.
+Definition default : naive_C_Rules.Spec ([i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([i32;  * i32], i32)%ctype
+  (fun '((_ as n), (_ as a)) =>
+  (“ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  &&  (IntArray.full a n l )))
+  (fun '((_ as n), (_ as a)) retval =>
+  (“ (retval = (sum (l))) ”
+  &&  (IntArray.full a n l )))
+  F.
+End arr_sum_which_implies.
+Module arr_sum_for.
+Definition default : naive_C_Rules.Spec ([i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([i32;  * i32], i32)%ctype
+  (fun '((_ as n), (_ as a)) =>
+  (“ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  &&  (IntArray.full a n l )))
+  (fun '((_ as n), (_ as a)) retval =>
+  (“ (retval = (sum (l))) ”
+  &&  (IntArray.full a n l )))
+  F.
+End arr_sum_for.
+Module arr_sum_do_while.
+Definition default : naive_C_Rules.Spec ([i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([i32;  * i32], i32)%ctype
+  (fun '((_ as n), (_ as a)) =>
+  (“ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  &&  (IntArray.full a n l )))
+  (fun '((_ as n), (_ as a)) retval =>
+  (“ (retval = (sum (l))) ”
+  &&  (IntArray.full a n l )))
+  F.
+End arr_sum_do_while.
+Module arr_sum.
+Definition default : naive_C_Rules.Spec ([i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([i32;  * i32], i32)%ctype
+  (fun '((_ as n), (_ as a)) =>
+  (“ (0 < n) ”
+  &&  “ (n < 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
+  &&  (IntArray.full a n l )))
+  (fun '((_ as n), (_ as a)) retval =>
+  (“ (retval = (sum (l))) ”
+  &&  (IntArray.full a n l )))
+  F.
+End arr_sum.
+End Specs.
+
+Module FnPtrSpec.
+Module arr_sum_pointer.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "arr_sum_pointer" ) ) Specs.arr_sum_pointer.default.
+End arr_sum_pointer.
+Module arr_sum_update.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "arr_sum_update" ) ) Specs.arr_sum_update.default.
+End arr_sum_update.
+Module arr_sum_which_implies.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "arr_sum_which_implies" ) ) Specs.arr_sum_which_implies.default.
+End arr_sum_which_implies.
+Module arr_sum_for.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "arr_sum_for" ) ) Specs.arr_sum_for.default.
+End arr_sum_for.
+Module arr_sum_do_while.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "arr_sum_do_while" ) ) Specs.arr_sum_do_while.default.
+End arr_sum_do_while.
+Module arr_sum.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "arr_sum" ) ) Specs.arr_sum.default.
+End arr_sum.
+End FnPtrSpec.
+
 (*----- Function arr_sum -----*)
 
 Definition arr_sum_safety_wit_1 :=
@@ -83,6 +206,18 @@ forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition arr_sum_safety_wit_5 :=
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ret" ) )) # Int  |-> (ret + (Znth i l 0) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition arr_sum_entail_wit_1 :=
@@ -223,6 +358,18 @@ forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH
 .
 
 Definition arr_sum_do_while_safety_wit_5 :=
+forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
+  (IntArray.full a n l )
+  **  ((( &( "ret" ) )) # Int  |-> (0 + (Znth 0 l 0) ))
+  **  ((( &( "i" ) )) # Int  |-> 0)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition arr_sum_do_while_safety_wit_6 :=
 forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   (IntArray.full a n l )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -234,7 +381,19 @@ forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 :
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition arr_sum_do_while_safety_wit_6 :=
+Definition arr_sum_do_while_safety_wit_7 :=
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ret" ) )) # Int  |-> (ret + (Znth i l 0) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition arr_sum_do_while_safety_wit_8 :=
 (
 forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   (IntArray.full a n l )
@@ -258,7 +417,7 @@ forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 :
   &&  “ ((INT_MIN) <= (ret + (Znth i l 0) )) ”
 ).
 
-Definition arr_sum_do_while_safety_wit_6_split_goal_1 :=
+Definition arr_sum_do_while_safety_wit_8_split_goal_1 :=
 forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   (IntArray.full a n l )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -269,7 +428,7 @@ forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 :
   “ ((ret + (Znth i l 0) ) <= INT_MAX) ”
 .
 
-Definition arr_sum_do_while_safety_wit_6_split_goal_2 :=
+Definition arr_sum_do_while_safety_wit_8_split_goal_2 :=
 forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i <> n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
   (IntArray.full a n l )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -463,6 +622,18 @@ forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
+Definition arr_sum_for_safety_wit_5 :=
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ret" ) )) # Int  |-> (ret + (Znth i l 0) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition arr_sum_for_entail_wit_1 :=
 (
 forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
@@ -633,6 +804,18 @@ forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition arr_sum_which_implies_safety_wit_5 :=
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ret" ) )) # Int  |-> (ret + (Znth i l 0) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition arr_sum_which_implies_entail_wit_1 :=
@@ -817,6 +1000,18 @@ forall (l: (@list Z)) (n: Z) (a: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition arr_sum_update_safety_wit_6 :=
+forall (l: (@list Z)) (n: Z) (a: Z) (l1: (@list Z)) (i: Z) (ret: Z)  (PreH1 : (i < n)) (PreH2 : (0 < n)) (PreH3 : (n < 100)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Z) (l)))) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < i)) -> ((Znth k l1 0) = 0))) (PreH10 : forall (k : Z), (((i <= k) /\ (k < n)) -> ((Znth k l1 0) = (Znth k l 0)))) (PreH11 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n ((@replace_Znth Z) (i) (0) (l1)) )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ret" ) )) # Int  |-> (ret + (Znth i l1 0) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition arr_sum_update_entail_wit_1 :=
@@ -1092,6 +1287,19 @@ forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (0 < n))
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
+Definition arr_sum_pointer_safety_wit_6 :=
+forall (l: (@list Z)) (n: Z) (a: Z) (i: Z) (endp: Z) (ret: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : (0 <= i)) (PreH4 : (i < n)) (PreH5 : (endp <> (a + (i * sizeof(INT))))) (PreH6 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 l 0)) /\ ((Znth i_2 l 0) < 100)))) (PreH7 : (n = ((@Zlength Z) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Z) (0) (i) (l)))))),
+  (IntArray.full a n l )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "endp" ) )) # Ptr  |-> endp)
+  **  ((( &( "ret" ) )) # Int  |-> (ret + (Znth i l 0) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition arr_sum_pointer_entail_wit_1 :=
 (
 forall (l: (@list Z)) (n: Z) (a: Z)  (PreH1 : (0 < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100)))),
@@ -1234,6 +1442,7 @@ Axiom proof_of_arr_sum_safety_wit_1 : arr_sum_safety_wit_1.
 Axiom proof_of_arr_sum_safety_wit_2 : arr_sum_safety_wit_2.
 Axiom proof_of_arr_sum_safety_wit_3 : arr_sum_safety_wit_3.
 Axiom proof_of_arr_sum_safety_wit_4 : arr_sum_safety_wit_4.
+Axiom proof_of_arr_sum_safety_wit_5 : arr_sum_safety_wit_5.
 Axiom proof_of_arr_sum_entail_wit_1 : arr_sum_entail_wit_1.
 Axiom proof_of_arr_sum_entail_wit_2 : arr_sum_entail_wit_2.
 Axiom proof_of_arr_sum_return_wit_1 : arr_sum_return_wit_1.
@@ -1244,6 +1453,8 @@ Axiom proof_of_arr_sum_do_while_safety_wit_3 : arr_sum_do_while_safety_wit_3.
 Axiom proof_of_arr_sum_do_while_safety_wit_4 : arr_sum_do_while_safety_wit_4.
 Axiom proof_of_arr_sum_do_while_safety_wit_5 : arr_sum_do_while_safety_wit_5.
 Axiom proof_of_arr_sum_do_while_safety_wit_6 : arr_sum_do_while_safety_wit_6.
+Axiom proof_of_arr_sum_do_while_safety_wit_7 : arr_sum_do_while_safety_wit_7.
+Axiom proof_of_arr_sum_do_while_safety_wit_8 : arr_sum_do_while_safety_wit_8.
 Axiom proof_of_arr_sum_do_while_entail_wit_1 : arr_sum_do_while_entail_wit_1.
 Axiom proof_of_arr_sum_do_while_entail_wit_2 : arr_sum_do_while_entail_wit_2.
 Axiom proof_of_arr_sum_do_while_return_wit_1 : arr_sum_do_while_return_wit_1.
@@ -1253,6 +1464,7 @@ Axiom proof_of_arr_sum_for_safety_wit_1 : arr_sum_for_safety_wit_1.
 Axiom proof_of_arr_sum_for_safety_wit_2 : arr_sum_for_safety_wit_2.
 Axiom proof_of_arr_sum_for_safety_wit_3 : arr_sum_for_safety_wit_3.
 Axiom proof_of_arr_sum_for_safety_wit_4 : arr_sum_for_safety_wit_4.
+Axiom proof_of_arr_sum_for_safety_wit_5 : arr_sum_for_safety_wit_5.
 Axiom proof_of_arr_sum_for_entail_wit_1 : arr_sum_for_entail_wit_1.
 Axiom proof_of_arr_sum_for_entail_wit_2 : arr_sum_for_entail_wit_2.
 Axiom proof_of_arr_sum_for_return_wit_1 : arr_sum_for_return_wit_1.
@@ -1261,6 +1473,7 @@ Axiom proof_of_arr_sum_which_implies_safety_wit_1 : arr_sum_which_implies_safety
 Axiom proof_of_arr_sum_which_implies_safety_wit_2 : arr_sum_which_implies_safety_wit_2.
 Axiom proof_of_arr_sum_which_implies_safety_wit_3 : arr_sum_which_implies_safety_wit_3.
 Axiom proof_of_arr_sum_which_implies_safety_wit_4 : arr_sum_which_implies_safety_wit_4.
+Axiom proof_of_arr_sum_which_implies_safety_wit_5 : arr_sum_which_implies_safety_wit_5.
 Axiom proof_of_arr_sum_which_implies_entail_wit_1 : arr_sum_which_implies_entail_wit_1.
 Axiom proof_of_arr_sum_which_implies_entail_wit_2 : arr_sum_which_implies_entail_wit_2.
 Axiom proof_of_arr_sum_which_implies_return_wit_1 : arr_sum_which_implies_return_wit_1.
@@ -1270,6 +1483,7 @@ Axiom proof_of_arr_sum_update_safety_wit_2 : arr_sum_update_safety_wit_2.
 Axiom proof_of_arr_sum_update_safety_wit_3 : arr_sum_update_safety_wit_3.
 Axiom proof_of_arr_sum_update_safety_wit_4 : arr_sum_update_safety_wit_4.
 Axiom proof_of_arr_sum_update_safety_wit_5 : arr_sum_update_safety_wit_5.
+Axiom proof_of_arr_sum_update_safety_wit_6 : arr_sum_update_safety_wit_6.
 Axiom proof_of_arr_sum_update_entail_wit_1 : arr_sum_update_entail_wit_1.
 Axiom proof_of_arr_sum_update_entail_wit_2 : arr_sum_update_entail_wit_2.
 Axiom proof_of_arr_sum_update_return_wit_1 : arr_sum_update_return_wit_1.
@@ -1280,6 +1494,7 @@ Axiom proof_of_arr_sum_pointer_safety_wit_2 : arr_sum_pointer_safety_wit_2.
 Axiom proof_of_arr_sum_pointer_safety_wit_3 : arr_sum_pointer_safety_wit_3.
 Axiom proof_of_arr_sum_pointer_safety_wit_4 : arr_sum_pointer_safety_wit_4.
 Axiom proof_of_arr_sum_pointer_safety_wit_5 : arr_sum_pointer_safety_wit_5.
+Axiom proof_of_arr_sum_pointer_safety_wit_6 : arr_sum_pointer_safety_wit_6.
 Axiom proof_of_arr_sum_pointer_entail_wit_1 : arr_sum_pointer_entail_wit_1.
 Axiom proof_of_arr_sum_pointer_entail_wit_2 : arr_sum_pointer_entail_wit_2.
 Axiom proof_of_arr_sum_pointer_entail_wit_3 : arr_sum_pointer_entail_wit_3.

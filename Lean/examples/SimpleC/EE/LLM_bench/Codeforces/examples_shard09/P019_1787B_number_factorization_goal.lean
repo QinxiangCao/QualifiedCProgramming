@@ -262,6 +262,20 @@ forall (PreH1 : ((Z.rem n_2 d) = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 1
 
 noncomputable def solver_safety_wit_11 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (e : Int) (n_2 : Int) (d : Int) (m : Int) ,
+forall (PreH1 : ((Z.rem n_2 d) = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : ((0 : Int) <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Int) (ps)) = m)) (PreH11 : (((@Zlength Int) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e)) (PreH13 : (FactorExtract n n_2 d ps es e)) ,
+  (int64Array.seg ( &( "ex" ) ) (0 : Int) (m + 1) (es ++ (e :: (@List.nil Int))))
+  ** ((( &( "n" ) )) # Int64 |-> ((Z.quot n_2 d)))
+  ** ((( &( "d" ) )) # Int64 |-> (d))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** (int64Array.seg ( &( "pr" ) ) (0 : Int) (m + 1) (ps ++ (d :: (@List.nil Int))))
+  ** (int64Array.undef_seg ( &( "pr" ) ) (m + 1) 40)
+  ** (int64Array.undef_seg ( &( "ex" ) ) (m + 1) 40)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
+  forall (n : Int) (ps : (List Int)) (es : (List Int)) (e : Int) (n_2 : Int) (d : Int) (m : Int) ,
 forall (PreH1 : ((Z.rem n_2 d) ≠ (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : ((0 : Int) <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Int) (ps)) = m)) (PreH11 : (((@Zlength Int) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e)) (PreH13 : (FactorExtract n n_2 d ps es e)) ,
   ((( &( "n" ) )) # Int64 |-> (n_2))
   ** ((( &( "d" ) )) # Int64 |-> (d))
@@ -274,7 +288,21 @@ forall (PreH1 : ((Z.rem n_2 d) ≠ (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <=
   “ ((m + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (m + 1)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
+  forall (n : Int) (ps : (List Int)) (es : (List Int)) (e : Int) (n_2 : Int) (d : Int) (m : Int) ,
+forall (PreH1 : ((Z.rem n_2 d) ≠ (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : ((0 : Int) <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Int) (ps)) = m)) (PreH11 : (((@Zlength Int) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e)) (PreH13 : (FactorExtract n n_2 d ps es e)) ,
+  ((( &( "n" ) )) # Int64 |-> (n_2))
+  ** ((( &( "d" ) )) # Int64 |-> (d))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** (int64Array.seg ( &( "pr" ) ) (0 : Int) (m + 1) (ps ++ (d :: (@List.nil Int))))
+  ** (int64Array.undef_seg ( &( "pr" ) ) (m + 1) 40)
+  ** (int64Array.seg ( &( "ex" ) ) (0 : Int) (m + 1) (es ++ (e :: (@List.nil Int))))
+  ** (int64Array.undef_seg ( &( "ex" ) ) (m + 1) 40)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (e : Int) (n_2 : Int) (d : Int) (m : Int) ,
 forall (PreH1 : ((Z.rem n_2 d) ≠ (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : ((0 : Int) <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Int) (ps)) = m)) (PreH11 : (((@Zlength Int) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e)) (PreH13 : (FactorExtract n n_2 d ps es e)) ,
   ((( &( "n" ) )) # Int64 |-> (n_2))
@@ -288,7 +316,21 @@ forall (PreH1 : ((Z.rem n_2 d) ≠ (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <=
   “ ((d + 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (d + 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
+  forall (n : Int) (ps : (List Int)) (es : (List Int)) (e : Int) (n_2 : Int) (d : Int) (m : Int) ,
+forall (PreH1 : ((Z.rem n_2 d) ≠ (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : ((0 : Int) <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Int) (ps)) = m)) (PreH11 : (((@Zlength Int) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e)) (PreH13 : (FactorExtract n n_2 d ps es e)) ,
+  ((( &( "n" ) )) # Int64 |-> (n_2))
+  ** ((( &( "d" ) )) # Int64 |-> (d))
+  ** ((( &( "m" ) )) # Int |-> ((m + 1)))
+  ** (int64Array.seg ( &( "pr" ) ) (0 : Int) (m + 1) (ps ++ (d :: (@List.nil Int))))
+  ** (int64Array.undef_seg ( &( "pr" ) ) (m + 1) 40)
+  ** (int64Array.seg ( &( "ex" ) ) (0 : Int) (m + 1) (es ++ (e :: (@List.nil Int))))
+  ** (int64Array.undef_seg ( &( "ex" ) ) (m + 1) 40)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (d : Int) (m : Int) ,
 forall (PreH1 : ((Z.rem n_2 d) ≠ (0 : Int))) (PreH2 : ((d * d) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d) <= 1000000000000000000)) (PreH10 : ((0 : Int) <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Int) (ps)) = m)) (PreH13 : (((@Zlength Int) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n_2))
@@ -302,7 +344,21 @@ forall (PreH1 : ((Z.rem n_2 d) ≠ (0 : Int))) (PreH2 : ((d * d) <= n_2)) (PreH3
   “ ((d + 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (d + 1)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
+  forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (d : Int) (m : Int) ,
+forall (PreH1 : ((Z.rem n_2 d) ≠ (0 : Int))) (PreH2 : ((d * d) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d) <= 1000000000000000000)) (PreH10 : ((0 : Int) <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Int) (ps)) = m)) (PreH13 : (((@Zlength Int) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es)) ,
+  ((( &( "n" ) )) # Int64 |-> (n_2))
+  ** ((( &( "d" ) )) # Int64 |-> (d))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** (int64Array.seg ( &( "pr" ) ) (0 : Int) m ps)
+  ** (int64Array.undef_seg ( &( "pr" ) ) m 40)
+  ** (int64Array.seg ( &( "ex" ) ) (0 : Int) m es)
+  ** (int64Array.undef_seg ( &( "ex" ) ) m 40)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (d : Int) (m : Int) ,
 forall (PreH1 : ((d * d) > n_2)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : ((d * d) <= 1000000000000000000)) (PreH9 : ((0 : Int) <= m)) (PreH10 : (m <= 29)) (PreH11 : (((@Zlength Int) (ps)) = m)) (PreH12 : (((@Zlength Int) (es)) = m)) (PreH13 : (FactorScan n n_2 d ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n_2))
@@ -315,7 +371,7 @@ forall (PreH1 : ((d * d) > n_2)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (d : Int) (m : Int) ,
 forall (PreH1 : (n_2 > 1)) (PreH2 : ((d * d) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d) <= 1000000000000000000)) (PreH10 : ((0 : Int) <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Int) (ps)) = m)) (PreH13 : (((@Zlength Int) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es)) ,
   (int64Array.seg ( &( "pr" ) ) (0 : Int) (m + 1) (ps ++ (n_2 :: (@List.nil Int))))
@@ -328,7 +384,7 @@ forall (PreH1 : (n_2 > 1)) (PreH2 : ((d * d) > n_2)) (PreH3 : (2 <= n)) (PreH4 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (d : Int) (m : Int) ,
 forall (PreH1 : (n_2 > 1)) (PreH2 : ((d * d) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d) <= 1000000000000000000)) (PreH10 : ((0 : Int) <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Int) (ps)) = m)) (PreH13 : (((@Zlength Int) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es)) ,
   (int64Array.seg ( &( "ex" ) ) (0 : Int) (m + 1) (es ++ (1 :: (@List.nil Int))))
@@ -341,7 +397,20 @@ forall (PreH1 : (n_2 > 1)) (PreH2 : ((d * d) > n_2)) (PreH3 : (2 <= n)) (PreH4 :
   “ ((m + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (m + 1)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (d : Int) (m : Int) ,
+forall (PreH1 : (n_2 > 1)) (PreH2 : ((d * d) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d) <= 1000000000000000000)) (PreH10 : ((0 : Int) <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Int) (ps)) = m)) (PreH13 : (((@Zlength Int) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es)) ,
+  (int64Array.seg ( &( "ex" ) ) (0 : Int) (m + 1) (es ++ (1 :: (@List.nil Int))))
+  ** (int64Array.undef_seg ( &( "ex" ) ) (m + 1) 40)
+  ** (int64Array.seg ( &( "pr" ) ) (0 : Int) (m + 1) (ps ++ (n_2 :: (@List.nil Int))))
+  ** (int64Array.undef_seg ( &( "pr" ) ) (m + 1) 40)
+  ** ((( &( "n" ) )) # Int64 |-> (n_2))
+  ** ((( &( "m" ) )) # Int |-> (m))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH4 : (n_2 <= n)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : (((@Zlength Int) (ps)) = m)) (PreH8 : (((@Zlength Int) (es)) = m)) (PreH9 : (PrimeFactorization n ps es)) ,
   ((( &( "maxe" ) )) # Int64 |->_)
@@ -355,7 +424,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH4 : (n_2 <= n)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : (((@Zlength Int) (ps)) = m)) (PreH8 : (((@Zlength Int) (es)) = m)) (PreH9 : (PrimeFactorization n ps es)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -370,7 +439,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (i : Int) (maxe : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe)) (PreH13 : (PrimeFactorization n ps es)) ,
   ((( &( "total" ) )) # Int64 |->_)
@@ -385,7 +454,7 @@ forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (i : Int) (maxe : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe)) (PreH14 : (PrimeFactorization n ps es)) ,
   (int64Array.seg ( &( "ex" ) ) (0 : Int) m es)
@@ -400,7 +469,22 @@ forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) > maxe)) (PreH2 : (i < m)) 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
+  forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (i : Int) (maxe : Int) ,
+forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe)) (PreH14 : (PrimeFactorization n ps es)) ,
+  (int64Array.seg ( &( "ex" ) ) (0 : Int) m es)
+  ** ((( &( "n" ) )) # Int64 |-> (n_2))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "maxe" ) )) # Int64 |-> ((Znth (i - (0 : Int)) es (0 : Int))))
+  ** (int64Array.seg ( &( "pr" ) ) (0 : Int) m ps)
+  ** (int64Array.undef_seg ( &( "pr" ) ) m 40)
+  ** (int64Array.undef_seg ( &( "ex" ) ) m 40)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (i : Int) (maxe : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) <= maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe)) (PreH14 : (PrimeFactorization n ps es)) ,
   (int64Array.seg ( &( "ex" ) ) (0 : Int) m es)
@@ -415,7 +499,22 @@ forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) <= maxe)) (PreH2 : (i < m))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
+  forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (i : Int) (maxe : Int) ,
+forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) <= maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe)) (PreH14 : (PrimeFactorization n ps es)) ,
+  (int64Array.seg ( &( "ex" ) ) (0 : Int) m es)
+  ** ((( &( "n" ) )) # Int64 |-> (n_2))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "maxe" ) )) # Int64 |-> (maxe))
+  ** (int64Array.seg ( &( "pr" ) ) (0 : Int) m ps)
+  ** (int64Array.undef_seg ( &( "pr" ) ) m 40)
+  ** (int64Array.undef_seg ( &( "ex" ) ) m 40)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_29 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (i : Int) (maxe : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe)) (PreH13 : (PrimeFactorization n ps es)) ,
   ((( &( "k" ) )) # Int64 |->_)
@@ -431,7 +530,7 @@ forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_30 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (total : Int) ,
 forall (PreH1 : (k <= maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1))) (PreH14 : (MaximumExponent es maxe)) (PreH15 : (LayerOptimalityCertificate n ps es maxe)) (PreH16 : (LayerSumPrefix n ps es maxe k total)) ,
   ((( &( "prod" ) )) # Int64 |->_)
@@ -448,7 +547,7 @@ forall (PreH1 : (k <= maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (Pre
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (total : Int) ,
 forall (PreH1 : (k <= maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1))) (PreH14 : (MaximumExponent es maxe)) (PreH15 : (LayerOptimalityCertificate n ps es maxe)) (PreH16 : (LayerSumPrefix n ps es maxe k total)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -466,7 +565,7 @@ forall (PreH1 : (k <= maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (Pre
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
   (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe)) (PreH18 : (LayerOptimalityCertificate n ps es maxe)) (PreH19 : (LayerSumPrefix n ps es maxe k total)) (PreH20 : (LayerProductPrefix n ps es k i prod_2)) ,
@@ -504,7 +603,7 @@ forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) >= k)) (PreH2 : (i < m)) (P
   “ ((-9223372036854775808) <= (prod_2 * (Znth (i - (0 : Int)) ps (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_25_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_32_split_goal_1 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe)) (PreH18 : (LayerOptimalityCertificate n ps es maxe)) (PreH19 : (LayerSumPrefix n ps es maxe k total)) (PreH20 : (LayerProductPrefix n ps es k i prod_2)) ,
   (int64Array.seg ( &( "pr" ) ) (0 : Int) m ps)
@@ -521,7 +620,7 @@ forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) >= k)) (PreH2 : (i < m)) (P
 |--
   “ ((prod_2 * (Znth (i - (0 : Int)) ps (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_25_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_32_split_goal_2 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe)) (PreH18 : (LayerOptimalityCertificate n ps es maxe)) (PreH19 : (LayerSumPrefix n ps es maxe k total)) (PreH20 : (LayerProductPrefix n ps es k i prod_2)) ,
   (int64Array.seg ( &( "pr" ) ) (0 : Int) m ps)
@@ -538,7 +637,7 @@ forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) >= k)) (PreH2 : (i < m)) (P
 |--
   “ ((-9223372036854775808) <= (prod_2 * (Znth (i - (0 : Int)) ps (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_33 : Prop :=
   (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe)) (PreH17 : (LayerOptimalityCertificate n ps es maxe)) (PreH18 : (LayerSumPrefix n ps es maxe k total)) (PreH19 : (LayerProductPrefix n ps es k i prod_2)) ,
@@ -574,7 +673,7 @@ forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 
   “ ((-9223372036854775808) <= (total + prod_2)) ”
 )
 
-noncomputable def solver_safety_wit_26_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_33_split_goal_1 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe)) (PreH17 : (LayerOptimalityCertificate n ps es maxe)) (PreH18 : (LayerSumPrefix n ps es maxe k total)) (PreH19 : (LayerProductPrefix n ps es k i prod_2)) ,
   ((( &( "n" ) )) # Int64 |-> (n_2))
@@ -590,7 +689,7 @@ forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 
 |--
   “ ((total + prod_2) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_26_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_33_split_goal_2 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe)) (PreH17 : (LayerOptimalityCertificate n ps es maxe)) (PreH18 : (LayerSumPrefix n ps es maxe k total)) (PreH19 : (LayerProductPrefix n ps es k i prod_2)) ,
   ((( &( "n" ) )) # Int64 |-> (n_2))
@@ -606,7 +705,7 @@ forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 
 |--
   “ ((-9223372036854775808) <= (total + prod_2)) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_34 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe)) (PreH18 : (LayerOptimalityCertificate n ps es maxe)) (PreH19 : (LayerSumPrefix n ps es maxe k total)) (PreH20 : (LayerProductPrefix n ps es k i prod_2)) ,
   (int64Array.seg ( &( "pr" ) ) (0 : Int) m ps)
@@ -624,7 +723,25 @@ forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) >= k)) (PreH2 : (i < m)) (P
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_35 : Prop :=
+  forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
+forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe)) (PreH18 : (LayerOptimalityCertificate n ps es maxe)) (PreH19 : (LayerSumPrefix n ps es maxe k total)) (PreH20 : (LayerProductPrefix n ps es k i prod_2)) ,
+  (int64Array.seg ( &( "pr" ) ) (0 : Int) m ps)
+  ** (int64Array.seg ( &( "ex" ) ) (0 : Int) m es)
+  ** ((( &( "n" ) )) # Int64 |-> (n_2))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "maxe" ) )) # Int64 |-> (maxe))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "prod" ) )) # Int64 |-> ((prod_2 * (Znth (i - (0 : Int)) ps (0 : Int)))))
+  ** (int64Array.undef_seg ( &( "pr" ) ) m 40)
+  ** (int64Array.undef_seg ( &( "ex" ) ) m 40)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_36 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) < k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe)) (PreH18 : (LayerOptimalityCertificate n ps es maxe)) (PreH19 : (LayerSumPrefix n ps es maxe k total)) (PreH20 : (LayerProductPrefix n ps es k i prod_2)) ,
   (int64Array.seg ( &( "ex" ) ) (0 : Int) m es)
@@ -642,7 +759,25 @@ forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) < k)) (PreH2 : (i < m)) (Pr
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_37 : Prop :=
+  forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
+forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) < k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe)) (PreH18 : (LayerOptimalityCertificate n ps es maxe)) (PreH19 : (LayerSumPrefix n ps es maxe k total)) (PreH20 : (LayerProductPrefix n ps es k i prod_2)) ,
+  (int64Array.seg ( &( "ex" ) ) (0 : Int) m es)
+  ** ((( &( "n" ) )) # Int64 |-> (n_2))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "maxe" ) )) # Int64 |-> (maxe))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "prod" ) )) # Int64 |-> (prod_2))
+  ** (int64Array.seg ( &( "pr" ) ) (0 : Int) m ps)
+  ** (int64Array.undef_seg ( &( "pr" ) ) m 40)
+  ** (int64Array.undef_seg ( &( "ex" ) ) m 40)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_38 : Prop :=
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe)) (PreH17 : (LayerOptimalityCertificate n ps es maxe)) (PreH18 : (LayerSumPrefix n ps es maxe k total)) (PreH19 : (LayerProductPrefix n ps es k i prod_2)) ,
   ((( &( "n" ) )) # Int64 |-> (n_2))
@@ -657,6 +792,22 @@ forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 
 |--
   “ ((k + 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (k + 1)) ”
+
+noncomputable def solver_safety_wit_39 : Prop :=
+  forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
+forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe)) (PreH17 : (LayerOptimalityCertificate n ps es maxe)) (PreH18 : (LayerSumPrefix n ps es maxe k total)) (PreH19 : (LayerProductPrefix n ps es k i prod_2)) ,
+  ((( &( "n" ) )) # Int64 |-> (n_2))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "maxe" ) )) # Int64 |-> (maxe))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + prod_2)))
+  ** (int64Array.seg ( &( "pr" ) ) (0 : Int) m ps)
+  ** (int64Array.undef_seg ( &( "pr" ) ) m 40)
+  ** (int64Array.seg ( &( "ex" ) ) (0 : Int) m es)
+  ** (int64Array.undef_seg ( &( "ex" ) ) m 40)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -1785,9 +1936,19 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
   proof_of_solver_safety_wit_24 : solver_safety_wit_24
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25
+  proof_of_solver_safety_wit_26 : solver_safety_wit_26
   proof_of_solver_safety_wit_27 : solver_safety_wit_27
   proof_of_solver_safety_wit_28 : solver_safety_wit_28
   proof_of_solver_safety_wit_29 : solver_safety_wit_29
+  proof_of_solver_safety_wit_30 : solver_safety_wit_30
+  proof_of_solver_safety_wit_31 : solver_safety_wit_31
+  proof_of_solver_safety_wit_34 : solver_safety_wit_34
+  proof_of_solver_safety_wit_35 : solver_safety_wit_35
+  proof_of_solver_safety_wit_36 : solver_safety_wit_36
+  proof_of_solver_safety_wit_37 : solver_safety_wit_37
+  proof_of_solver_safety_wit_38 : solver_safety_wit_38
+  proof_of_solver_safety_wit_39 : solver_safety_wit_39
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -1799,8 +1960,8 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_9 : solver_partial_solve_wit_9
   proof_of_solver_partial_solve_wit_10 : solver_partial_solve_wit_10
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
-  proof_of_solver_safety_wit_25 : solver_safety_wit_25
-  proof_of_solver_safety_wit_26 : solver_safety_wit_26
+  proof_of_solver_safety_wit_32 : solver_safety_wit_32
+  proof_of_solver_safety_wit_33 : solver_safety_wit_33
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

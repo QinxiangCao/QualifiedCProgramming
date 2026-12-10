@@ -1,7 +1,7 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib.
 Require Import MaxMinLib.MaxMin.
-From Coq Require Import Lia.
+From Stdlib Require Import Lia.
 
 Import ListNotations.
 Local Open Scope Z_scope.
@@ -91,7 +91,7 @@ Definition MRCandidateState
   best = j \/
   (Z.max i j <= best /\ ~ MRRotationEq l i j).
 
-From Coq Require Import Lia.
+From Stdlib Require Import Lia.
 Lemma Znth_double_add_length__candidate_transitions :
   forall (l : list Z) z,
     0 <= z < Zlength l ->

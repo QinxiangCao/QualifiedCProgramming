@@ -5,6 +5,94 @@ Local Open Scope sac.
 From SimpleC.Verification Require Import array2_strategy_goal.
 From SimpleC.Verification Require Import array2_strategy_proof.
 
+Module Specs.
+Module concatenating_numbers_dp.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32;  * i32;  * i32],  * i32)%ctype :=
+  fun F =>
+ALL (rows: (@list (@list Z))),
+ALL (lens: (@list Z)),
+ALL (flat: (@list Z)),
+HoareFun ([ * i32; i32; i32;  * i32;  * i32],  * i32)%ctype
+  (fun '((_ as numbers), ((_ as count), ((_ as number_width), ((_ as lengths), (_ as result))))) =>
+  (“ (1 <= count) ”
+  &&  “ (count <= 20) ”
+  &&  “ (1 <= number_width) ”
+  &&  “ (number_width <= 10) ”
+  &&  “ (2 <= (Z.shiftl (1) (count))) ”
+  &&  “ ((Z.shiftl (1) (count)) <= 1048576) ”
+  &&  “ (1 <= (sum (lens))) ”
+  &&  “ ((sum (lens)) <= 200) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = count) ”
+  &&  “ (((@Zlength Z) (lens)) = count) ”
+  &&  “ ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) ) ”
+  &&  “ ((@Forall Z) (Z.le (1)) lens ) ”
+  &&  “ ((@Forall Z) (Z.ge (number_width)) lens ) ”
+  &&  “ ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) ) ”
+  &&  “ ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) ) ”
+  &&  “ ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) ) ”
+  &&  “ ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) ) ”
+  &&  “ (flat = ((@concat Z) (rows))) ”
+  &&  “ ((@Forall Z) (Z.ge (1000000000)) (DecimalRowValues (rows) (lens)) ) ”
+  &&  (IntArray2.full numbers count number_width rows )
+  **  (IntArray.full lengths count lens )
+  **  (IntArray.undef_full result (sum (lens)) )))
+  (fun '((_ as numbers), ((_ as count), ((_ as number_width), ((_ as lengths), (_ as result))))) retval =>
+  (EX (output: (@list Z)) ,
+  “ (retval = result) ”
+  &&  “ (LargestConcatenation rows lens output ) ”
+  &&  (IntArray2.full numbers count number_width rows )
+  **  (IntArray.full lengths count lens )
+  **  (IntArray.full result (sum (lens)) output )))
+  F.
+End concatenating_numbers_dp.
+Module compare_concatenated_order.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (rows: (@list (@list Z))),
+ALL (lens: (@list Z)),
+ALL (flat: (@list Z)),
+ALL (count: Z),
+HoareFun ([ * i32;  * i32; i32; i32; i32], i32)%ctype
+  (fun '((_ as numbers), ((_ as lengths), ((_ as number_width), ((_ as left), (_ as right))))) =>
+  (“ (1 <= count) ”
+  &&  “ (count <= 20) ”
+  &&  “ (1 <= number_width) ”
+  &&  “ (number_width <= 10) ”
+  &&  “ (0 <= left) ”
+  &&  “ (left < count) ”
+  &&  “ (0 <= right) ”
+  &&  “ (right < count) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = count) ”
+  &&  “ (((@Zlength Z) (lens)) = count) ”
+  &&  “ ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) ) ”
+  &&  “ ((@Forall Z) (Z.le (1)) lens ) ”
+  &&  “ ((@Forall Z) (Z.ge (number_width)) lens ) ”
+  &&  “ ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) ) ”
+  &&  “ ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) ) ”
+  &&  “ ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) ) ”
+  &&  “ ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) ) ”
+  &&  “ (FlatRows flat rows count number_width ) ”
+  &&  (IntArray.full numbers (count * number_width ) flat )
+  **  (IntArray.full lengths count lens )))
+  (fun '((_ as numbers), ((_ as lengths), ((_ as number_width), ((_ as left), (_ as right))))) retval =>
+  (“ (ConcatCompareSignOutcome rows lens left right retval ) ”
+  &&  (IntArray.full numbers (count * number_width ) flat )
+  **  (IntArray.full lengths count lens )))
+  F.
+End compare_concatenated_order.
+End Specs.
+
+Module FnPtrSpec.
+Module concatenating_numbers_dp.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "concatenating_numbers_dp" ) ) Specs.concatenating_numbers_dp.default.
+End concatenating_numbers_dp.
+Module compare_concatenated_order.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "compare_concatenated_order" ) ) Specs.compare_concatenated_order.default.
+End compare_concatenated_order.
+End FnPtrSpec.
+
 (*----- Function compare_concatenated_order -----*)
 
 Definition compare_concatenated_order_safety_wit_1 :=
@@ -369,6 +457,24 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (count: Z) 
 .
 
 Definition compare_concatenated_order_safety_wit_17 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (count: Z) (numbers: Z) (lengths: Z) (number_width: Z) (left: Z) (right: Z) (left_length: Z) (right_length: Z) (total_length: Z) (position: Z) (left_then_right: Z) (right_then_left: Z)  (PreH1 : (left_then_right >= right_then_left)) (PreH2 : (left_then_right <= right_then_left)) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (0 <= left)) (PreH8 : (left < count)) (PreH9 : (0 <= right)) (PreH10 : (right < count)) (PreH11 : (1 <= left_length)) (PreH12 : (left_length <= number_width)) (PreH13 : (1 <= right_length)) (PreH14 : (right_length <= number_width)) (PreH15 : (total_length = (left_length + right_length ))) (PreH16 : (0 <= position)) (PreH17 : (position < total_length)) (PreH18 : (left_then_right = (ConcatLeftDigit (rows) (lens) (left) (right) (position)))) (PreH19 : (right_then_left = (ConcatRightDigit (rows) (lens) (left) (right) (position)))) (PreH20 : (((@Zlength (@list Z)) (rows)) = count)) (PreH21 : (((@Zlength Z) (lens)) = count)) (PreH22 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH23 : ((@Forall Z) (Z.le (1)) lens )) (PreH24 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH25 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH26 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH27 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH28 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH29 : (FlatRows flat rows count number_width )) (PreH30 : (ConcatCompareLoopState rows lens left right left_length right_length position )),
+  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
+  **  ((( &( "left_length" ) )) # Int  |-> left_length)
+  **  ((( &( "right_length" ) )) # Int  |-> right_length)
+  **  ((( &( "total_length" ) )) # Int  |-> total_length)
+  **  ((( &( "position" ) )) # Int  |-> position)
+  **  (IntArray.full numbers (count * number_width ) flat )
+  **  (IntArray.full lengths count lens )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition compare_concatenated_order_safety_wit_18 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (count: Z) (numbers: Z) (lengths: Z) (number_width: Z) (left: Z) (right: Z) (left_length: Z) (right_length: Z) (total_length: Z) (position: Z)  (PreH1 : (position >= total_length)) (PreH2 : (1 <= count)) (PreH3 : (count <= 20)) (PreH4 : (1 <= number_width)) (PreH5 : (number_width <= 10)) (PreH6 : (0 <= left)) (PreH7 : (left < count)) (PreH8 : (0 <= right)) (PreH9 : (right < count)) (PreH10 : (1 <= left_length)) (PreH11 : (left_length <= number_width)) (PreH12 : (1 <= right_length)) (PreH13 : (right_length <= number_width)) (PreH14 : (total_length = (left_length + right_length ))) (PreH15 : (0 <= position)) (PreH16 : (position <= total_length)) (PreH17 : (((@Zlength (@list Z)) (rows)) = count)) (PreH18 : (((@Zlength Z) (lens)) = count)) (PreH19 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH20 : ((@Forall Z) (Z.le (1)) lens )) (PreH21 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH23 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH24 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH25 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH26 : (FlatRows flat rows count number_width )) (PreH27 : (ConcatCompareLoopState rows lens left right left_length right_length position )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1386,8 +1492,9 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray.full lengths count lens )
   **  (IntArray.undef_full result (sum (lens)) )
 |--
-  “ ((signed_last_nbits ((1 * (2^count) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^count) )) (32))) ”
+  “ ((Z.shiftl 1 count) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 count)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (count <= 31) ”
   &&  “ (0 <= count) ”
 ) \/
@@ -1404,8 +1511,9 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray.full lengths count lens )
   **  (IntArray.undef_full result (sum (lens)) )
 |--
-  “ ((signed_last_nbits ((1 * (2^count) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^count) )) (32))) ”
+  “ ((Z.shiftl 1 count) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 count)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (count <= 31) ”
   &&  “ (0 <= count) ”
 ).
@@ -1423,7 +1531,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray.full lengths count lens )
   **  (IntArray.undef_full result (sum (lens)) )
 |--
-  “ ((signed_last_nbits ((1 * (2^count) )) (32)) <= INT_MAX) ”
+  “ ((Z.shiftl 1 count) <= ((2^31) - 1 )) ”
 .
 
 Definition concatenating_numbers_dp_safety_wit_1_split_goal_2 :=
@@ -1439,7 +1547,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray.full lengths count lens )
   **  (IntArray.undef_full result (sum (lens)) )
 |--
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^count) )) (32))) ”
+  “ ((-(2^31)) <= (Z.shiftl 1 count)) ”
 .
 
 Definition concatenating_numbers_dp_safety_wit_1_split_goal_3 :=
@@ -1455,10 +1563,26 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray.full lengths count lens )
   **  (IntArray.undef_full result (sum (lens)) )
 |--
-  “ (count <= 31) ”
+  “ (0 <= 1) ”
 .
 
 Definition concatenating_numbers_dp_safety_wit_1_split_goal_4 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z)  (PreH1 : (1 <= count)) (PreH2 : (count <= 20)) (PreH3 : (1 <= number_width)) (PreH4 : (number_width <= 10)) (PreH5 : (2 <= (Z.shiftl (1) (count)))) (PreH6 : ((Z.shiftl (1) (count)) <= 1048576)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (((@Zlength (@list Z)) (rows)) = count)) (PreH10 : (((@Zlength Z) (lens)) = count)) (PreH11 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH12 : ((@Forall Z) (Z.le (1)) lens )) (PreH13 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH14 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH15 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH16 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH17 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH18 : (flat = ((@concat Z) (rows)))) (PreH19 : ((@Forall Z) (Z.ge (1000000000)) (DecimalRowValues (rows) (lens)) )),
+  ((( &( "state_count" ) )) # Int  |->_)
+  **  (IntArray.undef_full ( &( "best_first" ) ) 1048576 )
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "result" ) )) # Ptr  |-> result)
+  **  (IntArray2.full numbers count number_width rows )
+  **  (IntArray.full lengths count lens )
+  **  (IntArray.undef_full result (sum (lens)) )
+|--
+  “ (count <= 31) ”
+.
+
+Definition concatenating_numbers_dp_safety_wit_1_split_goal_5 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z)  (PreH1 : (1 <= count)) (PreH2 : (count <= 20)) (PreH3 : (1 <= number_width)) (PreH4 : (number_width <= 10)) (PreH5 : (2 <= (Z.shiftl (1) (count)))) (PreH6 : ((Z.shiftl (1) (count)) <= 1048576)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (((@Zlength (@list Z)) (rows)) = count)) (PreH10 : (((@Zlength Z) (lens)) = count)) (PreH11 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH12 : ((@Forall Z) (Z.le (1)) lens )) (PreH13 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH14 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH15 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH16 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH17 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH18 : (flat = ((@concat Z) (rows)))) (PreH19 : ((@Forall Z) (Z.ge (1000000000)) (DecimalRowValues (rows) (lens)) )),
   ((( &( "state_count" ) )) # Int  |->_)
   **  (IntArray.undef_full ( &( "best_first" ) ) 1048576 )
@@ -1493,7 +1617,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
 
 Definition concatenating_numbers_dp_safety_wit_3 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z)  (PreH1 : (1 <= count)) (PreH2 : (count <= 20)) (PreH3 : (1 <= number_width)) (PreH4 : (number_width <= 10)) (PreH5 : (2 <= (Z.shiftl (1) (count)))) (PreH6 : ((Z.shiftl (1) (count)) <= 1048576)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (((@Zlength (@list Z)) (rows)) = count)) (PreH10 : (((@Zlength Z) (lens)) = count)) (PreH11 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH12 : ((@Forall Z) (Z.le (1)) lens )) (PreH13 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH14 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH15 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH16 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH17 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH18 : (flat = ((@concat Z) (rows)))) (PreH19 : ((@Forall Z) (Z.ge (1000000000)) (DecimalRowValues (rows) (lens)) )),
-  ((( &( "state_count" ) )) # Int  |-> (signed_last_nbits ((Z.shiftl 1 count)) (32)))
+  ((( &( "state_count" ) )) # Int  |-> (Z.shiftl 1 count))
   **  (IntArray.undef_full ( &( "best_first" ) ) 1048576 )
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "count" ) )) # Int  |-> count)
@@ -1510,7 +1634,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
 
 Definition concatenating_numbers_dp_safety_wit_4 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z)  (PreH1 : (1 <= count)) (PreH2 : (count <= 20)) (PreH3 : (1 <= number_width)) (PreH4 : (number_width <= 10)) (PreH5 : (2 <= (Z.shiftl (1) (count)))) (PreH6 : ((Z.shiftl (1) (count)) <= 1048576)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (((@Zlength (@list Z)) (rows)) = count)) (PreH10 : (((@Zlength Z) (lens)) = count)) (PreH11 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH12 : ((@Forall Z) (Z.le (1)) lens )) (PreH13 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH14 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH15 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH16 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH17 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH18 : (flat = ((@concat Z) (rows)))) (PreH19 : ((@Forall Z) (Z.ge (1000000000)) (DecimalRowValues (rows) (lens)) )),
-  ((( &( "state_count" ) )) # Int  |-> (signed_last_nbits ((Z.shiftl 1 count)) (32)))
+  ((( &( "state_count" ) )) # Int  |-> (Z.shiftl 1 count))
   **  (IntArray.undef_full ( &( "best_first" ) ) 1048576 )
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "count" ) )) # Int  |-> count)
@@ -1526,7 +1650,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
 
 Definition concatenating_numbers_dp_safety_wit_5 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z)  (PreH1 : (1 <= count)) (PreH2 : (count <= 20)) (PreH3 : (1 <= number_width)) (PreH4 : (number_width <= 10)) (PreH5 : (2 <= (Z.shiftl (1) (count)))) (PreH6 : ((Z.shiftl (1) (count)) <= 1048576)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (((@Zlength (@list Z)) (rows)) = count)) (PreH10 : (((@Zlength Z) (lens)) = count)) (PreH11 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH12 : ((@Forall Z) (Z.le (1)) lens )) (PreH13 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH14 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH15 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH16 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH17 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH18 : (flat = ((@concat Z) (rows)))) (PreH19 : ((@Forall Z) (Z.ge (1000000000)) (DecimalRowValues (rows) (lens)) )),
-  ((( &( "state_count" ) )) # Int  |-> (signed_last_nbits ((Z.shiftl 1 count)) (32)))
+  ((( &( "state_count" ) )) # Int  |-> (Z.shiftl 1 count))
   **  (IntArray.undef_full ( &( "best_first" ) ) 1048576 )
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "count" ) )) # Int  |-> count)
@@ -1546,7 +1670,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   ((( &( "mask" ) )) # Int  |->_)
   **  (((( &( "best_first" ) ) + (0 * sizeof(INT)))) # Int  |-> (-1))
   **  (IntArray.undef_seg ( &( "best_first" ) ) 1 1048576 )
-  **  ((( &( "state_count" ) )) # Int  |-> (signed_last_nbits ((Z.shiftl 1 count)) (32)))
+  **  ((( &( "state_count" ) )) # Int  |-> (Z.shiftl 1 count))
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "number_width" ) )) # Int  |-> number_width)
@@ -1648,6 +1772,28 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
 .
 
 Definition concatenating_numbers_dp_safety_wit_11 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (bit_value: Z)  (PreH1 : ((Z.land mask bit_value) = 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (0 <= bit)) (PreH12 : (bit <= count)) (PreH13 : (1 <= bit_value)) (PreH14 : (bit_value <= state_count)) (PreH15 : (((@Zlength (@list Z)) (rows)) = count)) (PreH16 : (((@Zlength Z) (lens)) = count)) (PreH17 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (1)) lens )) (PreH19 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH21 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH22 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH23 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH24 : (FlatRows flat rows count number_width )) (PreH25 : (((@Zlength Z) (choices)) = mask)) (PreH26 : (DPTablePrefix rows lens count mask choices )) (PreH27 : (BitScanState mask count bit bit_value )),
+  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "result" ) )) # Ptr  |-> result)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "state_count" ) )) # Int  |-> state_count)
+  **  ((( &( "mask" ) )) # Int  |-> mask)
+  **  ((( &( "bit" ) )) # Int  |-> bit)
+  **  ((( &( "bit_value" ) )) # Int  |-> bit_value)
+  **  (IntArray.full numbers (count * number_width ) flat )
+  **  (IntArray.full lengths count lens )
+  **  (IntArray.seg ( &( "best_first" ) ) 0 mask choices )
+  **  (IntArray.undef_seg ( &( "best_first" ) ) mask state_count )
+  **  (IntArray.undef_seg ( &( "best_first" ) ) (Z.shiftl (1) (count)) 1048576 )
+  **  (IntArray.undef_full result (sum (lens)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition concatenating_numbers_dp_safety_wit_12 :=
 (
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (bit_value: Z)  (PreH1 : ((Z.land mask bit_value) = 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (0 <= bit)) (PreH12 : (bit <= count)) (PreH13 : (1 <= bit_value)) (PreH14 : (bit_value <= state_count)) (PreH15 : (((@Zlength (@list Z)) (rows)) = count)) (PreH16 : (((@Zlength Z) (lens)) = count)) (PreH17 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (1)) lens )) (PreH19 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH21 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH22 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH23 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH24 : (FlatRows flat rows count number_width )) (PreH25 : (((@Zlength Z) (choices)) = mask)) (PreH26 : (DPTablePrefix rows lens count mask choices )) (PreH27 : (BitScanState mask count bit bit_value )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
@@ -1666,8 +1812,9 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray.undef_seg ( &( "best_first" ) ) (Z.shiftl (1) (count)) 1048576 )
   **  (IntArray.undef_full result (sum (lens)) )
 |--
-  “ ((signed_last_nbits ((bit_value * (2^1) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((bit_value * (2^1) )) (32))) ”
+  “ ((Z.shiftl bit_value 1) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl bit_value 1)) ”
+  &&  “ (0 <= bit_value) ”
   &&  “ (1 <= 31) ”
   &&  “ (0 <= 1) ”
 ) \/
@@ -1689,13 +1836,14 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray.undef_seg ( &( "best_first" ) ) (Z.shiftl (1) (count)) 1048576 )
   **  (IntArray.undef_full result (sum (lens)) )
 |--
-  “ ((signed_last_nbits ((bit_value * (2^1) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((bit_value * (2^1) )) (32))) ”
+  “ ((Z.shiftl bit_value 1) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl bit_value 1)) ”
+  &&  “ (0 <= bit_value) ”
   &&  “ (1 <= 31) ”
   &&  “ (0 <= 1) ”
 ).
 
-Definition concatenating_numbers_dp_safety_wit_11_split_goal_1 :=
+Definition concatenating_numbers_dp_safety_wit_12_split_goal_1 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (bit_value: Z)  (PreH1 : ((Z.land mask bit_value) = 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (0 <= bit)) (PreH12 : (bit <= count)) (PreH13 : (1 <= bit_value)) (PreH14 : (bit_value <= state_count)) (PreH15 : (((@Zlength (@list Z)) (rows)) = count)) (PreH16 : (((@Zlength Z) (lens)) = count)) (PreH17 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (1)) lens )) (PreH19 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH21 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH22 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH23 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH24 : (FlatRows flat rows count number_width )) (PreH25 : (((@Zlength Z) (choices)) = mask)) (PreH26 : (DPTablePrefix rows lens count mask choices )) (PreH27 : (BitScanState mask count bit bit_value )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1713,10 +1861,10 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray.undef_seg ( &( "best_first" ) ) (Z.shiftl (1) (count)) 1048576 )
   **  (IntArray.undef_full result (sum (lens)) )
 |--
-  “ ((signed_last_nbits ((bit_value * (2^1) )) (32)) <= INT_MAX) ”
+  “ ((Z.shiftl bit_value 1) <= ((2^31) - 1 )) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_11_split_goal_2 :=
+Definition concatenating_numbers_dp_safety_wit_12_split_goal_2 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (bit_value: Z)  (PreH1 : ((Z.land mask bit_value) = 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (0 <= bit)) (PreH12 : (bit <= count)) (PreH13 : (1 <= bit_value)) (PreH14 : (bit_value <= state_count)) (PreH15 : (((@Zlength (@list Z)) (rows)) = count)) (PreH16 : (((@Zlength Z) (lens)) = count)) (PreH17 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (1)) lens )) (PreH19 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH21 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH22 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH23 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH24 : (FlatRows flat rows count number_width )) (PreH25 : (((@Zlength Z) (choices)) = mask)) (PreH26 : (DPTablePrefix rows lens count mask choices )) (PreH27 : (BitScanState mask count bit bit_value )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1734,10 +1882,31 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray.undef_seg ( &( "best_first" ) ) (Z.shiftl (1) (count)) 1048576 )
   **  (IntArray.undef_full result (sum (lens)) )
 |--
-  “ ((INT_MIN) <= (signed_last_nbits ((bit_value * (2^1) )) (32))) ”
+  “ ((-(2^31)) <= (Z.shiftl bit_value 1)) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_11_split_goal_3 :=
+Definition concatenating_numbers_dp_safety_wit_12_split_goal_3 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (bit_value: Z)  (PreH1 : ((Z.land mask bit_value) = 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (0 <= bit)) (PreH12 : (bit <= count)) (PreH13 : (1 <= bit_value)) (PreH14 : (bit_value <= state_count)) (PreH15 : (((@Zlength (@list Z)) (rows)) = count)) (PreH16 : (((@Zlength Z) (lens)) = count)) (PreH17 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (1)) lens )) (PreH19 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH21 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH22 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH23 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH24 : (FlatRows flat rows count number_width )) (PreH25 : (((@Zlength Z) (choices)) = mask)) (PreH26 : (DPTablePrefix rows lens count mask choices )) (PreH27 : (BitScanState mask count bit bit_value )),
+  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "result" ) )) # Ptr  |-> result)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "state_count" ) )) # Int  |-> state_count)
+  **  ((( &( "mask" ) )) # Int  |-> mask)
+  **  ((( &( "bit" ) )) # Int  |-> (bit + 1 ))
+  **  ((( &( "bit_value" ) )) # Int  |-> bit_value)
+  **  (IntArray.full numbers (count * number_width ) flat )
+  **  (IntArray.full lengths count lens )
+  **  (IntArray.seg ( &( "best_first" ) ) 0 mask choices )
+  **  (IntArray.undef_seg ( &( "best_first" ) ) mask state_count )
+  **  (IntArray.undef_seg ( &( "best_first" ) ) (Z.shiftl (1) (count)) 1048576 )
+  **  (IntArray.undef_full result (sum (lens)) )
+|--
+  “ (0 <= bit_value) ”
+.
+
+Definition concatenating_numbers_dp_safety_wit_12_split_goal_4 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (bit_value: Z)  (PreH1 : ((Z.land mask bit_value) = 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (0 <= bit)) (PreH12 : (bit <= count)) (PreH13 : (1 <= bit_value)) (PreH14 : (bit_value <= state_count)) (PreH15 : (((@Zlength (@list Z)) (rows)) = count)) (PreH16 : (((@Zlength Z) (lens)) = count)) (PreH17 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (1)) lens )) (PreH19 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH21 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH22 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH23 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH24 : (FlatRows flat rows count number_width )) (PreH25 : (((@Zlength Z) (choices)) = mask)) (PreH26 : (DPTablePrefix rows lens count mask choices )) (PreH27 : (BitScanState mask count bit bit_value )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1758,7 +1927,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   “ (1 <= 31) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_11_split_goal_4 :=
+Definition concatenating_numbers_dp_safety_wit_12_split_goal_5 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (bit_value: Z)  (PreH1 : ((Z.land mask bit_value) = 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (0 <= bit)) (PreH12 : (bit <= count)) (PreH13 : (1 <= bit_value)) (PreH14 : (bit_value <= state_count)) (PreH15 : (((@Zlength (@list Z)) (rows)) = count)) (PreH16 : (((@Zlength Z) (lens)) = count)) (PreH17 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (1)) lens )) (PreH19 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH21 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH22 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH23 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH24 : (FlatRows flat rows count number_width )) (PreH25 : (((@Zlength Z) (choices)) = mask)) (PreH26 : (DPTablePrefix rows lens count mask choices )) (PreH27 : (BitScanState mask count bit bit_value )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1779,7 +1948,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   “ (0 <= 1) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_12 :=
+Definition concatenating_numbers_dp_safety_wit_13 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (bit_value: Z)  (PreH1 : ((Z.land mask bit_value) = 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (0 <= bit)) (PreH12 : (bit <= count)) (PreH13 : (1 <= bit_value)) (PreH14 : (bit_value <= state_count)) (PreH15 : (((@Zlength (@list Z)) (rows)) = count)) (PreH16 : (((@Zlength Z) (lens)) = count)) (PreH17 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (1)) lens )) (PreH19 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH21 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH22 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH23 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH24 : (FlatRows flat rows count number_width )) (PreH25 : (((@Zlength Z) (choices)) = mask)) (PreH26 : (DPTablePrefix rows lens count mask choices )) (PreH27 : (BitScanState mask count bit bit_value )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1801,7 +1970,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_13 :=
+Definition concatenating_numbers_dp_safety_wit_14 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (rest: Z) (previous_best: Z) (bit_value: Z)  (PreH1 : (state_count = (Z.shiftl (1) (count)))) (PreH2 : (1 <= count)) (PreH3 : (count <= 20)) (PreH4 : (1 <= number_width)) (PreH5 : (number_width <= 10)) (PreH6 : (1 <= (sum (lens)))) (PreH7 : ((sum (lens)) <= 200)) (PreH8 : (1 <= mask)) (PreH9 : (mask < state_count)) (PreH10 : (0 <= bit)) (PreH11 : (bit < count)) (PreH12 : (0 <= rest)) (PreH13 : (rest < mask)) (PreH14 : (((@Zlength Z) (choices)) = mask)) (PreH15 : (previous_best = ((@Znth Z) (rest) (choices) (0)))) (PreH16 : (rest = 0)) (PreH17 : (previous_best = (-1))) (PreH18 : (((@Zlength (@list Z)) (rows)) = count)) (PreH19 : (((@Zlength Z) (lens)) = count)) (PreH20 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH21 : ((@Forall Z) (Z.le (1)) lens )) (PreH22 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH23 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH24 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH25 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH26 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH27 : (FlatRows flat rows count number_width )) (PreH28 : (DPTablePrefix rows lens count mask choices )) (PreH29 : (SelectedBitState mask count bit bit_value rest )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1825,7 +1994,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_14 :=
+Definition concatenating_numbers_dp_safety_wit_15 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (rest: Z) (previous_best: Z) (bit_value: Z)  (PreH1 : (state_count = (Z.shiftl (1) (count)))) (PreH2 : (1 <= count)) (PreH3 : (count <= 20)) (PreH4 : (1 <= number_width)) (PreH5 : (number_width <= 10)) (PreH6 : (1 <= (sum (lens)))) (PreH7 : ((sum (lens)) <= 200)) (PreH8 : (1 <= mask)) (PreH9 : (mask < state_count)) (PreH10 : (0 <= bit)) (PreH11 : (bit < count)) (PreH12 : (0 <= rest)) (PreH13 : (rest < mask)) (PreH14 : (((@Zlength Z) (choices)) = mask)) (PreH15 : (previous_best = ((@Znth Z) (rest) (choices) (0)))) (PreH16 : (1 <= rest)) (PreH17 : (0 <= previous_best)) (PreH18 : (previous_best < count)) (PreH19 : (BestIndexForMask rows lens count rest previous_best )) (PreH20 : (((@Zlength (@list Z)) (rows)) = count)) (PreH21 : (((@Zlength Z) (lens)) = count)) (PreH22 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH23 : ((@Forall Z) (Z.le (1)) lens )) (PreH24 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH25 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH26 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH27 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH28 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH29 : (FlatRows flat rows count number_width )) (PreH30 : (DPTablePrefix rows lens count mask choices )) (PreH31 : (SelectedBitState mask count bit bit_value rest )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1849,7 +2018,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_15 :=
+Definition concatenating_numbers_dp_safety_wit_16 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (rest: Z) (previous_best: Z) (bit_value: Z)  (PreH1 : (previous_best >= 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (0 <= bit)) (PreH12 : (bit < count)) (PreH13 : (0 <= rest)) (PreH14 : (rest < mask)) (PreH15 : (((@Zlength Z) (choices)) = mask)) (PreH16 : (previous_best = ((@Znth Z) (rest) (choices) (0)))) (PreH17 : (rest = 0)) (PreH18 : (previous_best = (-1))) (PreH19 : (((@Zlength (@list Z)) (rows)) = count)) (PreH20 : (((@Zlength Z) (lens)) = count)) (PreH21 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH22 : ((@Forall Z) (Z.le (1)) lens )) (PreH23 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH24 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH25 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH26 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH27 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH28 : (FlatRows flat rows count number_width )) (PreH29 : (DPTablePrefix rows lens count mask choices )) (PreH30 : (SelectedBitState mask count bit bit_value rest )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1872,7 +2041,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   “ False ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_16 :=
+Definition concatenating_numbers_dp_safety_wit_17 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (rest: Z) (previous_best: Z) (bit_value: Z)  (PreH1 : (previous_best < 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (0 <= bit)) (PreH12 : (bit < count)) (PreH13 : (0 <= rest)) (PreH14 : (rest < mask)) (PreH15 : (((@Zlength Z) (choices)) = mask)) (PreH16 : (previous_best = ((@Znth Z) (rest) (choices) (0)))) (PreH17 : (1 <= rest)) (PreH18 : (0 <= previous_best)) (PreH19 : (previous_best < count)) (PreH20 : (BestIndexForMask rows lens count rest previous_best )) (PreH21 : (((@Zlength (@list Z)) (rows)) = count)) (PreH22 : (((@Zlength Z) (lens)) = count)) (PreH23 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH24 : ((@Forall Z) (Z.le (1)) lens )) (PreH25 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH26 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH27 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH28 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH29 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH30 : (FlatRows flat rows count number_width )) (PreH31 : (DPTablePrefix rows lens count mask choices )) (PreH32 : (SelectedBitState mask count bit bit_value rest )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1895,7 +2064,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   “ False ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_17 :=
+Definition concatenating_numbers_dp_safety_wit_18 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (rest: Z) (previous_best: Z) (bit_value: Z) (retval: Z)  (PreH1 : (ConcatCompareSignOutcome rows lens bit previous_best retval )) (PreH2 : (previous_best >= 0)) (PreH3 : (state_count = (Z.shiftl (1) (count)))) (PreH4 : (1 <= count)) (PreH5 : (count <= 20)) (PreH6 : (1 <= number_width)) (PreH7 : (number_width <= 10)) (PreH8 : (1 <= (sum (lens)))) (PreH9 : ((sum (lens)) <= 200)) (PreH10 : (1 <= mask)) (PreH11 : (mask < state_count)) (PreH12 : (0 <= bit)) (PreH13 : (bit < count)) (PreH14 : (0 <= rest)) (PreH15 : (rest < mask)) (PreH16 : (((@Zlength Z) (choices)) = mask)) (PreH17 : (previous_best = ((@Znth Z) (rest) (choices) (0)))) (PreH18 : (1 <= rest)) (PreH19 : (0 <= previous_best)) (PreH20 : (previous_best < count)) (PreH21 : (BestIndexForMask rows lens count rest previous_best )) (PreH22 : (((@Zlength (@list Z)) (rows)) = count)) (PreH23 : (((@Zlength Z) (lens)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH31 : (FlatRows flat rows count number_width )) (PreH32 : (DPTablePrefix rows lens count mask choices )) (PreH33 : (SelectedBitState mask count bit bit_value rest )),
   (IntArray.full numbers (count * number_width ) flat )
   **  (IntArray.full lengths count lens )
@@ -1919,7 +2088,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_18 :=
+Definition concatenating_numbers_dp_safety_wit_19 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z)  (PreH1 : (state_count = (Z.shiftl (1) (count)))) (PreH2 : (1 <= count)) (PreH3 : (count <= 20)) (PreH4 : (1 <= number_width)) (PreH5 : (number_width <= 10)) (PreH6 : (1 <= (sum (lens)))) (PreH7 : ((sum (lens)) <= 200)) (PreH8 : (1 <= mask)) (PreH9 : (mask < state_count)) (PreH10 : (((@Zlength (@list Z)) (rows)) = count)) (PreH11 : (((@Zlength Z) (lens)) = count)) (PreH12 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH13 : ((@Forall Z) (Z.le (1)) lens )) (PreH14 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH15 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH16 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH17 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH18 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH19 : (FlatRows flat rows count number_width )) (PreH20 : (((@Zlength Z) (choices)) = (mask + 1 ))) (PreH21 : (DPTablePrefix rows lens count (mask + 1 ) choices )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1939,7 +2108,27 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ ((INT_MIN) <= (mask + 1 )) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_19 :=
+Definition concatenating_numbers_dp_safety_wit_20 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z)  (PreH1 : (state_count = (Z.shiftl (1) (count)))) (PreH2 : (1 <= count)) (PreH3 : (count <= 20)) (PreH4 : (1 <= number_width)) (PreH5 : (number_width <= 10)) (PreH6 : (1 <= (sum (lens)))) (PreH7 : ((sum (lens)) <= 200)) (PreH8 : (1 <= mask)) (PreH9 : (mask < state_count)) (PreH10 : (((@Zlength (@list Z)) (rows)) = count)) (PreH11 : (((@Zlength Z) (lens)) = count)) (PreH12 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH13 : ((@Forall Z) (Z.le (1)) lens )) (PreH14 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH15 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH16 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH17 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH18 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH19 : (FlatRows flat rows count number_width )) (PreH20 : (((@Zlength Z) (choices)) = (mask + 1 ))) (PreH21 : (DPTablePrefix rows lens count (mask + 1 ) choices )),
+  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "result" ) )) # Ptr  |-> result)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "state_count" ) )) # Int  |-> state_count)
+  **  ((( &( "mask" ) )) # Int  |-> mask)
+  **  (IntArray.full numbers (count * number_width ) flat )
+  **  (IntArray.full lengths count lens )
+  **  (IntArray.seg ( &( "best_first" ) ) 0 (mask + 1 ) choices )
+  **  (IntArray.undef_seg ( &( "best_first" ) ) (mask + 1 ) state_count )
+  **  (IntArray.undef_seg ( &( "best_first" ) ) (Z.shiftl (1) (count)) 1048576 )
+  **  (IntArray.undef_full result (sum (lens)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition concatenating_numbers_dp_safety_wit_21 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z)  (PreH1 : (mask >= state_count)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask <= state_count)) (PreH11 : (((@Zlength (@list Z)) (rows)) = count)) (PreH12 : (((@Zlength Z) (lens)) = count)) (PreH13 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH14 : ((@Forall Z) (Z.le (1)) lens )) (PreH15 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH16 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH17 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH19 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH20 : (FlatRows flat rows count number_width )) (PreH21 : (((@Zlength Z) (choices)) = mask)) (PreH22 : (DPTablePrefix rows lens count mask choices )),
   ((( &( "mask" ) )) # Int  |->_)
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
@@ -1959,7 +2148,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ ((INT_MIN) <= (state_count - 1 )) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_20 :=
+Definition concatenating_numbers_dp_safety_wit_22 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z)  (PreH1 : (mask >= state_count)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask <= state_count)) (PreH11 : (((@Zlength (@list Z)) (rows)) = count)) (PreH12 : (((@Zlength Z) (lens)) = count)) (PreH13 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH14 : ((@Forall Z) (Z.le (1)) lens )) (PreH15 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH16 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH17 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH19 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH20 : (FlatRows flat rows count number_width )) (PreH21 : (((@Zlength Z) (choices)) = mask)) (PreH22 : (DPTablePrefix rows lens count mask choices )),
   ((( &( "mask" ) )) # Int  |->_)
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
@@ -1979,7 +2168,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_21 :=
+Definition concatenating_numbers_dp_safety_wit_23 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (state_count: Z) (mask: Z)  (PreH1 : (mask >= state_count)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask <= state_count)) (PreH11 : (((@Zlength (@list Z)) (rows)) = count)) (PreH12 : (((@Zlength Z) (lens)) = count)) (PreH13 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH14 : ((@Forall Z) (Z.le (1)) lens )) (PreH15 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH16 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH17 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH19 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH20 : (FlatRows flat rows count number_width )) (PreH21 : (((@Zlength Z) (choices)) = mask)) (PreH22 : (DPTablePrefix rows lens count mask choices )),
   ((( &( "result_length" ) )) # Int  |->_)
   **  ((( &( "mask" ) )) # Int  |-> (state_count - 1 ))
@@ -2000,7 +2189,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_22 :=
+Definition concatenating_numbers_dp_safety_wit_24 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (result_length: Z)  (PreH1 : (state_count = (Z.shiftl (1) (count)))) (PreH2 : (1 <= count)) (PreH3 : (count <= 20)) (PreH4 : (1 <= number_width)) (PreH5 : (number_width <= 10)) (PreH6 : (1 <= (sum (lens)))) (PreH7 : ((sum (lens)) <= 200)) (PreH8 : (0 <= mask)) (PreH9 : (mask < state_count)) (PreH10 : (result_length = ((@Zlength Z) (output)))) (PreH11 : (0 <= result_length)) (PreH12 : (result_length <= (sum (lens)))) (PreH13 : (((@Zlength (@list Z)) (rows)) = count)) (PreH14 : (((@Zlength Z) (lens)) = count)) (PreH15 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH16 : ((@Forall Z) (Z.le (1)) lens )) (PreH17 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH18 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH19 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH20 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH21 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH22 : (FlatRows flat rows count number_width )) (PreH23 : (((@Zlength Z) (choices)) = state_count)) (PreH24 : (DPTablePrefix rows lens count state_count choices )) (PreH25 : (GreedyOutputPrefix rows lens count mask output )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -2021,7 +2210,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_23 :=
+Definition concatenating_numbers_dp_safety_wit_25 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (result_length: Z)  (PreH1 : (mask <> 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (0 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (result_length = ((@Zlength Z) (output)))) (PreH12 : (0 <= result_length)) (PreH13 : (result_length <= (sum (lens)))) (PreH14 : (((@Zlength (@list Z)) (rows)) = count)) (PreH15 : (((@Zlength Z) (lens)) = count)) (PreH16 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH17 : ((@Forall Z) (Z.le (1)) lens )) (PreH18 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH19 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH20 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH21 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH22 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH23 : (FlatRows flat rows count number_width )) (PreH24 : (((@Zlength Z) (choices)) = state_count)) (PreH25 : (DPTablePrefix rows lens count state_count choices )) (PreH26 : (GreedyOutputPrefix rows lens count mask output )),
   ((( &( "position" ) )) # Int  |->_)
   **  (IntArray.full ( &( "best_first" ) ) state_count choices )
@@ -2044,7 +2233,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_24 :=
+Definition concatenating_numbers_dp_safety_wit_26 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (0 <= ((first * number_width ) + position ))) (PreH2 : (((first * number_width ) + position ) < (count * number_width ))) (PreH3 : (0 <= result_length)) (PreH4 : (result_length < (sum (lens)))) (PreH5 : (mask <= INT_MAX)) (PreH6 : (state_count <= INT_MAX)) (PreH7 : (mask >= INT_MIN)) (PreH8 : (state_count >= INT_MIN)) (PreH9 : (position < (Znth first lens 0))) (PreH10 : (state_count = (Z.shiftl (1) (count)))) (PreH11 : (1 <= count)) (PreH12 : (count <= 20)) (PreH13 : (1 <= number_width)) (PreH14 : (number_width <= 10)) (PreH15 : (1 <= (sum (lens)))) (PreH16 : ((sum (lens)) <= 200)) (PreH17 : (1 <= mask)) (PreH18 : (mask < state_count)) (PreH19 : (((@Zlength Z) (choices)) = state_count)) (PreH20 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH21 : (0 <= first)) (PreH22 : (first < count)) (PreH23 : (0 <= position)) (PreH24 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH25 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH26 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH27 : (result_length = ((@Zlength Z) (output)))) (PreH28 : (0 <= result_length)) (PreH29 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH30 : (((@Zlength (@list Z)) (rows)) = count)) (PreH31 : (((@Zlength Z) (lens)) = count)) (PreH32 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH33 : ((@Forall Z) (Z.le (1)) lens )) (PreH34 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH35 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH36 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH37 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH38 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH39 : (FlatRows flat rows count number_width )) (PreH40 : (DPTablePrefix rows lens count state_count choices )) (PreH41 : (BestIndexForMask rows lens count mask first )) (PreH42 : (GreedyOutputPrefix rows lens count mask prior )) (PreH43 : (AppendRowPrefix rows lens prior first position output )),
   ((( &( "first" ) )) # Int  |-> first)
   **  ((( &( "number_width" ) )) # Int  |-> number_width)
@@ -2067,7 +2256,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ ((INT_MIN) <= ((first * number_width ) + position )) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_25 :=
+Definition concatenating_numbers_dp_safety_wit_27 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (0 <= ((first * number_width ) + position ))) (PreH2 : (((first * number_width ) + position ) < (count * number_width ))) (PreH3 : (0 <= result_length)) (PreH4 : (result_length < (sum (lens)))) (PreH5 : (mask <= INT_MAX)) (PreH6 : (state_count <= INT_MAX)) (PreH7 : (mask >= INT_MIN)) (PreH8 : (state_count >= INT_MIN)) (PreH9 : (position < (Znth first lens 0))) (PreH10 : (state_count = (Z.shiftl (1) (count)))) (PreH11 : (1 <= count)) (PreH12 : (count <= 20)) (PreH13 : (1 <= number_width)) (PreH14 : (number_width <= 10)) (PreH15 : (1 <= (sum (lens)))) (PreH16 : ((sum (lens)) <= 200)) (PreH17 : (1 <= mask)) (PreH18 : (mask < state_count)) (PreH19 : (((@Zlength Z) (choices)) = state_count)) (PreH20 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH21 : (0 <= first)) (PreH22 : (first < count)) (PreH23 : (0 <= position)) (PreH24 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH25 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH26 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH27 : (result_length = ((@Zlength Z) (output)))) (PreH28 : (0 <= result_length)) (PreH29 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH30 : (((@Zlength (@list Z)) (rows)) = count)) (PreH31 : (((@Zlength Z) (lens)) = count)) (PreH32 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH33 : ((@Forall Z) (Z.le (1)) lens )) (PreH34 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH35 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH36 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH37 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH38 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH39 : (FlatRows flat rows count number_width )) (PreH40 : (DPTablePrefix rows lens count state_count choices )) (PreH41 : (BestIndexForMask rows lens count mask first )) (PreH42 : (GreedyOutputPrefix rows lens count mask prior )) (PreH43 : (AppendRowPrefix rows lens prior first position output )),
   ((( &( "first" ) )) # Int  |-> first)
   **  ((( &( "number_width" ) )) # Int  |-> number_width)
@@ -2090,7 +2279,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ ((INT_MIN) <= (first * number_width )) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_26 :=
+Definition concatenating_numbers_dp_safety_wit_28 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (0 <= ((first * number_width ) + position ))) (PreH2 : (((first * number_width ) + position ) < (count * number_width ))) (PreH3 : (0 <= result_length)) (PreH4 : (result_length < (sum (lens)))) (PreH5 : (mask <= INT_MAX)) (PreH6 : (state_count <= INT_MAX)) (PreH7 : (mask >= INT_MIN)) (PreH8 : (state_count >= INT_MIN)) (PreH9 : (position < (Znth first lens 0))) (PreH10 : (state_count = (Z.shiftl (1) (count)))) (PreH11 : (1 <= count)) (PreH12 : (count <= 20)) (PreH13 : (1 <= number_width)) (PreH14 : (number_width <= 10)) (PreH15 : (1 <= (sum (lens)))) (PreH16 : ((sum (lens)) <= 200)) (PreH17 : (1 <= mask)) (PreH18 : (mask < state_count)) (PreH19 : (((@Zlength Z) (choices)) = state_count)) (PreH20 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH21 : (0 <= first)) (PreH22 : (first < count)) (PreH23 : (0 <= position)) (PreH24 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH25 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH26 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH27 : (result_length = ((@Zlength Z) (output)))) (PreH28 : (0 <= result_length)) (PreH29 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH30 : (((@Zlength (@list Z)) (rows)) = count)) (PreH31 : (((@Zlength Z) (lens)) = count)) (PreH32 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH33 : ((@Forall Z) (Z.le (1)) lens )) (PreH34 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH35 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH36 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH37 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH38 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH39 : (FlatRows flat rows count number_width )) (PreH40 : (DPTablePrefix rows lens count state_count choices )) (PreH41 : (BestIndexForMask rows lens count mask first )) (PreH42 : (GreedyOutputPrefix rows lens count mask prior )) (PreH43 : (AppendRowPrefix rows lens prior first position output )),
   (IntArray.seg result 0 (result_length + 1 ) ((@app Z) (output) (((@cons Z) ((Znth ((first * number_width ) + position ) flat 0)) ((@nil Z))))) )
   **  (IntArray.undef_seg result (result_length + 1 ) (sum (lens)) )
@@ -2113,7 +2302,30 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ ((INT_MIN) <= (result_length + 1 )) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_27 :=
+Definition concatenating_numbers_dp_safety_wit_29 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (0 <= ((first * number_width ) + position ))) (PreH2 : (((first * number_width ) + position ) < (count * number_width ))) (PreH3 : (0 <= result_length)) (PreH4 : (result_length < (sum (lens)))) (PreH5 : (mask <= INT_MAX)) (PreH6 : (state_count <= INT_MAX)) (PreH7 : (mask >= INT_MIN)) (PreH8 : (state_count >= INT_MIN)) (PreH9 : (position < (Znth first lens 0))) (PreH10 : (state_count = (Z.shiftl (1) (count)))) (PreH11 : (1 <= count)) (PreH12 : (count <= 20)) (PreH13 : (1 <= number_width)) (PreH14 : (number_width <= 10)) (PreH15 : (1 <= (sum (lens)))) (PreH16 : ((sum (lens)) <= 200)) (PreH17 : (1 <= mask)) (PreH18 : (mask < state_count)) (PreH19 : (((@Zlength Z) (choices)) = state_count)) (PreH20 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH21 : (0 <= first)) (PreH22 : (first < count)) (PreH23 : (0 <= position)) (PreH24 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH25 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH26 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH27 : (result_length = ((@Zlength Z) (output)))) (PreH28 : (0 <= result_length)) (PreH29 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH30 : (((@Zlength (@list Z)) (rows)) = count)) (PreH31 : (((@Zlength Z) (lens)) = count)) (PreH32 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH33 : ((@Forall Z) (Z.le (1)) lens )) (PreH34 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH35 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH36 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH37 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH38 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH39 : (FlatRows flat rows count number_width )) (PreH40 : (DPTablePrefix rows lens count state_count choices )) (PreH41 : (BestIndexForMask rows lens count mask first )) (PreH42 : (GreedyOutputPrefix rows lens count mask prior )) (PreH43 : (AppendRowPrefix rows lens prior first position output )),
+  (IntArray.seg result 0 (result_length + 1 ) ((@app Z) (output) (((@cons Z) ((Znth ((first * number_width ) + position ) flat 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg result (result_length + 1 ) (sum (lens)) )
+  **  (IntArray.full numbers (count * number_width ) flat )
+  **  ((( &( "first" ) )) # Int  |-> first)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "position" ) )) # Int  |-> position)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "result_length" ) )) # Int  |-> result_length)
+  **  (IntArray.full lengths count lens )
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "result" ) )) # Ptr  |-> result)
+  **  ((( &( "state_count" ) )) # Int  |-> state_count)
+  **  ((( &( "mask" ) )) # Int  |-> mask)
+  **  (IntArray.full ( &( "best_first" ) ) state_count choices )
+  **  (IntArray.undef_seg ( &( "best_first" ) ) (Z.shiftl (1) (count)) 1048576 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition concatenating_numbers_dp_safety_wit_30 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (0 <= ((first * number_width ) + position ))) (PreH2 : (((first * number_width ) + position ) < (count * number_width ))) (PreH3 : (0 <= result_length)) (PreH4 : (result_length < (sum (lens)))) (PreH5 : (mask <= INT_MAX)) (PreH6 : (state_count <= INT_MAX)) (PreH7 : (mask >= INT_MIN)) (PreH8 : (state_count >= INT_MIN)) (PreH9 : (position < (Znth first lens 0))) (PreH10 : (state_count = (Z.shiftl (1) (count)))) (PreH11 : (1 <= count)) (PreH12 : (count <= 20)) (PreH13 : (1 <= number_width)) (PreH14 : (number_width <= 10)) (PreH15 : (1 <= (sum (lens)))) (PreH16 : ((sum (lens)) <= 200)) (PreH17 : (1 <= mask)) (PreH18 : (mask < state_count)) (PreH19 : (((@Zlength Z) (choices)) = state_count)) (PreH20 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH21 : (0 <= first)) (PreH22 : (first < count)) (PreH23 : (0 <= position)) (PreH24 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH25 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH26 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH27 : (result_length = ((@Zlength Z) (output)))) (PreH28 : (0 <= result_length)) (PreH29 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH30 : (((@Zlength (@list Z)) (rows)) = count)) (PreH31 : (((@Zlength Z) (lens)) = count)) (PreH32 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH33 : ((@Forall Z) (Z.le (1)) lens )) (PreH34 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH35 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH36 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH37 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH38 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH39 : (FlatRows flat rows count number_width )) (PreH40 : (DPTablePrefix rows lens count state_count choices )) (PreH41 : (BestIndexForMask rows lens count mask first )) (PreH42 : (GreedyOutputPrefix rows lens count mask prior )) (PreH43 : (AppendRowPrefix rows lens prior first position output )),
   (IntArray.seg result 0 (result_length + 1 ) ((@app Z) (output) (((@cons Z) ((Znth ((first * number_width ) + position ) flat 0)) ((@nil Z))))) )
   **  (IntArray.undef_seg result (result_length + 1 ) (sum (lens)) )
@@ -2136,7 +2348,30 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ ((INT_MIN) <= (position + 1 )) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_28 :=
+Definition concatenating_numbers_dp_safety_wit_31 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (0 <= ((first * number_width ) + position ))) (PreH2 : (((first * number_width ) + position ) < (count * number_width ))) (PreH3 : (0 <= result_length)) (PreH4 : (result_length < (sum (lens)))) (PreH5 : (mask <= INT_MAX)) (PreH6 : (state_count <= INT_MAX)) (PreH7 : (mask >= INT_MIN)) (PreH8 : (state_count >= INT_MIN)) (PreH9 : (position < (Znth first lens 0))) (PreH10 : (state_count = (Z.shiftl (1) (count)))) (PreH11 : (1 <= count)) (PreH12 : (count <= 20)) (PreH13 : (1 <= number_width)) (PreH14 : (number_width <= 10)) (PreH15 : (1 <= (sum (lens)))) (PreH16 : ((sum (lens)) <= 200)) (PreH17 : (1 <= mask)) (PreH18 : (mask < state_count)) (PreH19 : (((@Zlength Z) (choices)) = state_count)) (PreH20 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH21 : (0 <= first)) (PreH22 : (first < count)) (PreH23 : (0 <= position)) (PreH24 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH25 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH26 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH27 : (result_length = ((@Zlength Z) (output)))) (PreH28 : (0 <= result_length)) (PreH29 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH30 : (((@Zlength (@list Z)) (rows)) = count)) (PreH31 : (((@Zlength Z) (lens)) = count)) (PreH32 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH33 : ((@Forall Z) (Z.le (1)) lens )) (PreH34 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH35 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH36 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH37 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH38 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH39 : (FlatRows flat rows count number_width )) (PreH40 : (DPTablePrefix rows lens count state_count choices )) (PreH41 : (BestIndexForMask rows lens count mask first )) (PreH42 : (GreedyOutputPrefix rows lens count mask prior )) (PreH43 : (AppendRowPrefix rows lens prior first position output )),
+  (IntArray.seg result 0 (result_length + 1 ) ((@app Z) (output) (((@cons Z) ((Znth ((first * number_width ) + position ) flat 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg result (result_length + 1 ) (sum (lens)) )
+  **  (IntArray.full numbers (count * number_width ) flat )
+  **  ((( &( "first" ) )) # Int  |-> first)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "position" ) )) # Int  |-> position)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "result_length" ) )) # Int  |-> (result_length + 1 ))
+  **  (IntArray.full lengths count lens )
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "result" ) )) # Ptr  |-> result)
+  **  ((( &( "state_count" ) )) # Int  |-> state_count)
+  **  ((( &( "mask" ) )) # Int  |-> mask)
+  **  (IntArray.full ( &( "best_first" ) ) state_count choices )
+  **  (IntArray.undef_seg ( &( "best_first" ) ) (Z.shiftl (1) (count)) 1048576 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition concatenating_numbers_dp_safety_wit_32 :=
 (
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (position >= (Znth first lens 0))) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (((@Zlength Z) (choices)) = state_count)) (PreH12 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH13 : (0 <= first)) (PreH14 : (first < count)) (PreH15 : (0 <= position)) (PreH16 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH17 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH18 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH19 : (result_length = ((@Zlength Z) (output)))) (PreH20 : (0 <= result_length)) (PreH21 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH22 : (((@Zlength (@list Z)) (rows)) = count)) (PreH23 : (((@Zlength Z) (lens)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH31 : (FlatRows flat rows count number_width )) (PreH32 : (DPTablePrefix rows lens count state_count choices )) (PreH33 : (BestIndexForMask rows lens count mask first )) (PreH34 : (GreedyOutputPrefix rows lens count mask prior )) (PreH35 : (AppendRowPrefix rows lens prior first position output )),
   (IntArray.full lengths count lens )
@@ -2155,8 +2390,9 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray.seg result 0 result_length output )
   **  (IntArray.undef_seg result result_length (sum (lens)) )
 |--
-  “ ((signed_last_nbits ((1 * (2^first) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^first) )) (32))) ”
+  “ ((Z.shiftl 1 first) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 first)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (first <= 31) ”
   &&  “ (0 <= first) ”
 ) \/
@@ -2178,13 +2414,14 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray.seg result 0 result_length output )
   **  (IntArray.undef_seg result result_length (sum (lens)) )
 |--
-  “ ((signed_last_nbits ((1 * (2^first) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^first) )) (32))) ”
+  “ ((Z.shiftl 1 first) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 first)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (first <= 31) ”
   &&  “ (0 <= first) ”
 ).
 
-Definition concatenating_numbers_dp_safety_wit_28_split_goal_1 :=
+Definition concatenating_numbers_dp_safety_wit_32_split_goal_1 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (position >= (Znth first lens 0))) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (((@Zlength Z) (choices)) = state_count)) (PreH12 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH13 : (0 <= first)) (PreH14 : (first < count)) (PreH15 : (0 <= position)) (PreH16 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH17 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH18 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH19 : (result_length = ((@Zlength Z) (output)))) (PreH20 : (0 <= result_length)) (PreH21 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH22 : (((@Zlength (@list Z)) (rows)) = count)) (PreH23 : (((@Zlength Z) (lens)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH31 : (FlatRows flat rows count number_width )) (PreH32 : (DPTablePrefix rows lens count state_count choices )) (PreH33 : (BestIndexForMask rows lens count mask first )) (PreH34 : (GreedyOutputPrefix rows lens count mask prior )) (PreH35 : (AppendRowPrefix rows lens prior first position output )),
   (IntArray.full lengths count lens )
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
@@ -2202,10 +2439,10 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray.seg result 0 result_length output )
   **  (IntArray.undef_seg result result_length (sum (lens)) )
 |--
-  “ ((signed_last_nbits ((1 * (2^first) )) (32)) <= INT_MAX) ”
+  “ ((Z.shiftl 1 first) <= ((2^31) - 1 )) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_28_split_goal_2 :=
+Definition concatenating_numbers_dp_safety_wit_32_split_goal_2 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (position >= (Znth first lens 0))) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (((@Zlength Z) (choices)) = state_count)) (PreH12 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH13 : (0 <= first)) (PreH14 : (first < count)) (PreH15 : (0 <= position)) (PreH16 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH17 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH18 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH19 : (result_length = ((@Zlength Z) (output)))) (PreH20 : (0 <= result_length)) (PreH21 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH22 : (((@Zlength (@list Z)) (rows)) = count)) (PreH23 : (((@Zlength Z) (lens)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH31 : (FlatRows flat rows count number_width )) (PreH32 : (DPTablePrefix rows lens count state_count choices )) (PreH33 : (BestIndexForMask rows lens count mask first )) (PreH34 : (GreedyOutputPrefix rows lens count mask prior )) (PreH35 : (AppendRowPrefix rows lens prior first position output )),
   (IntArray.full lengths count lens )
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
@@ -2223,10 +2460,31 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray.seg result 0 result_length output )
   **  (IntArray.undef_seg result result_length (sum (lens)) )
 |--
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^first) )) (32))) ”
+  “ ((-(2^31)) <= (Z.shiftl 1 first)) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_28_split_goal_3 :=
+Definition concatenating_numbers_dp_safety_wit_32_split_goal_3 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (position >= (Znth first lens 0))) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (((@Zlength Z) (choices)) = state_count)) (PreH12 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH13 : (0 <= first)) (PreH14 : (first < count)) (PreH15 : (0 <= position)) (PreH16 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH17 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH18 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH19 : (result_length = ((@Zlength Z) (output)))) (PreH20 : (0 <= result_length)) (PreH21 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH22 : (((@Zlength (@list Z)) (rows)) = count)) (PreH23 : (((@Zlength Z) (lens)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH31 : (FlatRows flat rows count number_width )) (PreH32 : (DPTablePrefix rows lens count state_count choices )) (PreH33 : (BestIndexForMask rows lens count mask first )) (PreH34 : (GreedyOutputPrefix rows lens count mask prior )) (PreH35 : (AppendRowPrefix rows lens prior first position output )),
+  (IntArray.full lengths count lens )
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "result" ) )) # Ptr  |-> result)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "state_count" ) )) # Int  |-> state_count)
+  **  ((( &( "mask" ) )) # Int  |-> mask)
+  **  ((( &( "first" ) )) # Int  |-> first)
+  **  ((( &( "result_length" ) )) # Int  |-> result_length)
+  **  (IntArray.full numbers (count * number_width ) flat )
+  **  (IntArray.full ( &( "best_first" ) ) state_count choices )
+  **  (IntArray.undef_seg ( &( "best_first" ) ) (Z.shiftl (1) (count)) 1048576 )
+  **  (IntArray.seg result 0 result_length output )
+  **  (IntArray.undef_seg result result_length (sum (lens)) )
+|--
+  “ (0 <= 1) ”
+.
+
+Definition concatenating_numbers_dp_safety_wit_32_split_goal_4 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (position >= (Znth first lens 0))) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (((@Zlength Z) (choices)) = state_count)) (PreH12 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH13 : (0 <= first)) (PreH14 : (first < count)) (PreH15 : (0 <= position)) (PreH16 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH17 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH18 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH19 : (result_length = ((@Zlength Z) (output)))) (PreH20 : (0 <= result_length)) (PreH21 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH22 : (((@Zlength (@list Z)) (rows)) = count)) (PreH23 : (((@Zlength Z) (lens)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH31 : (FlatRows flat rows count number_width )) (PreH32 : (DPTablePrefix rows lens count state_count choices )) (PreH33 : (BestIndexForMask rows lens count mask first )) (PreH34 : (GreedyOutputPrefix rows lens count mask prior )) (PreH35 : (AppendRowPrefix rows lens prior first position output )),
   (IntArray.full lengths count lens )
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
@@ -2247,7 +2505,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   “ (first <= 31) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_28_split_goal_4 :=
+Definition concatenating_numbers_dp_safety_wit_32_split_goal_5 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (position >= (Znth first lens 0))) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (((@Zlength Z) (choices)) = state_count)) (PreH12 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH13 : (0 <= first)) (PreH14 : (first < count)) (PreH15 : (0 <= position)) (PreH16 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH17 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH18 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH19 : (result_length = ((@Zlength Z) (output)))) (PreH20 : (0 <= result_length)) (PreH21 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH22 : (((@Zlength (@list Z)) (rows)) = count)) (PreH23 : (((@Zlength Z) (lens)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH31 : (FlatRows flat rows count number_width )) (PreH32 : (DPTablePrefix rows lens count state_count choices )) (PreH33 : (BestIndexForMask rows lens count mask first )) (PreH34 : (GreedyOutputPrefix rows lens count mask prior )) (PreH35 : (AppendRowPrefix rows lens prior first position output )),
   (IntArray.full lengths count lens )
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
@@ -2268,7 +2526,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   “ (0 <= first) ”
 .
 
-Definition concatenating_numbers_dp_safety_wit_29 :=
+Definition concatenating_numbers_dp_safety_wit_33 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (position >= (Znth first lens 0))) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (((@Zlength Z) (choices)) = state_count)) (PreH12 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH13 : (0 <= first)) (PreH14 : (first < count)) (PreH15 : (0 <= position)) (PreH16 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH17 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH18 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH19 : (result_length = ((@Zlength Z) (output)))) (PreH20 : (0 <= result_length)) (PreH21 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH22 : (((@Zlength (@list Z)) (rows)) = count)) (PreH23 : (((@Zlength Z) (lens)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH31 : (FlatRows flat rows count number_width )) (PreH32 : (DPTablePrefix rows lens count state_count choices )) (PreH33 : (BestIndexForMask rows lens count mask first )) (PreH34 : (GreedyOutputPrefix rows lens count mask prior )) (PreH35 : (AppendRowPrefix rows lens prior first position output )),
   (IntArray.full lengths count lens )
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
@@ -2300,7 +2558,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray.undef_full result (sum (lens)) )
 |--
   EX (choices: (@list Z)) ,
-  “ ((signed_last_nbits ((Z.shiftl 1 count)) (32)) = (Z.shiftl (1) (count))) ”
+  “ ((Z.shiftl 1 count) = (Z.shiftl (1) (count))) ”
   &&  “ (1 <= count) ”
   &&  “ (count <= 20) ”
   &&  “ (1 <= number_width) ”
@@ -2308,7 +2566,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ (1 <= (sum (lens))) ”
   &&  “ ((sum (lens)) <= 200) ”
   &&  “ (1 <= 1) ”
-  &&  “ (1 <= (signed_last_nbits ((Z.shiftl 1 count)) (32))) ”
+  &&  “ (1 <= (Z.shiftl 1 count)) ”
   &&  “ (((@Zlength (@list Z)) (rows)) = count) ”
   &&  “ (((@Zlength Z) (lens)) = count) ”
   &&  “ ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) ) ”
@@ -2324,7 +2582,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  (IntArray.full numbers (count * number_width ) flat )
   **  (IntArray.full lengths count lens )
   **  (IntArray.seg ( &( "best_first" ) ) 0 1 choices )
-  **  (IntArray.undef_seg ( &( "best_first" ) ) 1 (signed_last_nbits ((Z.shiftl 1 count)) (32)) )
+  **  (IntArray.undef_seg ( &( "best_first" ) ) 1 (Z.shiftl 1 count) )
   **  (IntArray.undef_seg ( &( "best_first" ) ) (Z.shiftl (1) (count)) 1048576 )
   **  (IntArray.undef_full result (sum (lens)) )
 ) \/
@@ -2335,7 +2593,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   **  (IntArray2.full numbers count number_width rows )
 |--
   EX (choices: (@list Z)) ,
-  “ ((signed_last_nbits ((Z.shiftl 1 count)) (32)) = (Z.shiftl (1) (count))) ”
+  “ ((Z.shiftl 1 count) = (Z.shiftl (1) (count))) ”
   &&  “ (1 <= count) ”
   &&  “ (count <= 20) ”
   &&  “ (1 <= number_width) ”
@@ -2343,7 +2601,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ (1 <= (sum (lens))) ”
   &&  “ ((sum (lens)) <= 200) ”
   &&  “ (1 <= 1) ”
-  &&  “ (1 <= (signed_last_nbits ((Z.shiftl 1 count)) (32))) ”
+  &&  “ (1 <= (Z.shiftl 1 count)) ”
   &&  “ (((@Zlength (@list Z)) (rows)) = count) ”
   &&  “ (((@Zlength Z) (lens)) = count) ”
   &&  “ ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) ) ”
@@ -2358,7 +2616,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ (DPTablePrefix rows lens count 1 choices ) ”
   &&  (IntArray.full numbers (count * number_width ) flat )
   **  (IntArray.seg ( &( "best_first" ) ) 0 1 choices )
-  **  (IntArray.undef_seg ( &( "best_first" ) ) 1 (signed_last_nbits ((Z.shiftl 1 count)) (32)) )
+  **  (IntArray.undef_seg ( &( "best_first" ) ) 1 (Z.shiftl 1 count) )
   **  (IntArray.undef_seg ( &( "best_first" ) ) (Z.shiftl (1) (count)) 1048576 )
 ).
 
@@ -2441,8 +2699,8 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ (mask < state_count) ”
   &&  “ (0 <= (bit + 1 )) ”
   &&  “ ((bit + 1 ) <= count) ”
-  &&  “ (1 <= (signed_last_nbits ((Z.shiftl bit_value 1)) (32))) ”
-  &&  “ ((signed_last_nbits ((Z.shiftl bit_value 1)) (32)) <= state_count) ”
+  &&  “ (1 <= (Z.shiftl bit_value 1)) ”
+  &&  “ ((Z.shiftl bit_value 1) <= state_count) ”
   &&  “ (((@Zlength (@list Z)) (rows)) = count) ”
   &&  “ (((@Zlength Z) (lens)) = count) ”
   &&  “ ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) ) ”
@@ -2455,7 +2713,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ (FlatRows flat rows count number_width ) ”
   &&  “ (((@Zlength Z) (choices_2)) = mask) ”
   &&  “ (DPTablePrefix rows lens count mask choices_2 ) ”
-  &&  “ (BitScanState mask count (bit + 1 ) (signed_last_nbits ((Z.shiftl bit_value 1)) (32)) ) ”
+  &&  “ (BitScanState mask count (bit + 1 ) (Z.shiftl bit_value 1) ) ”
   &&  (IntArray.full numbers (count * number_width ) flat )
   **  (IntArray.full lengths count lens )
   **  (IntArray.seg ( &( "best_first" ) ) 0 mask choices_2 )
@@ -2467,26 +2725,26 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (count: Z) (number_width: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (bit_value: Z)  (PreH1 : ((Z.land mask bit_value) = 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (0 <= bit)) (PreH12 : (bit <= count)) (PreH13 : (1 <= bit_value)) (PreH14 : (bit_value <= state_count)) (PreH15 : (((@Zlength (@list Z)) (rows)) = count)) (PreH16 : (((@Zlength Z) (lens)) = count)) (PreH17 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (1)) lens )) (PreH19 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH21 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH22 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH23 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH24 : (FlatRows flat rows count number_width )) (PreH25 : (((@Zlength Z) (choices)) = mask)) (PreH26 : (DPTablePrefix rows lens count mask choices )) (PreH27 : (BitScanState mask count bit bit_value )),
   TT && emp 
 |--
-  “ (BitScanState mask count (bit + 1 ) (signed_last_nbits ((Z.shiftl bit_value 1)) (32)) ) ”
-  &&  “ ((signed_last_nbits ((Z.shiftl bit_value 1)) (32)) <= state_count) ”
-  &&  “ (1 <= (signed_last_nbits ((Z.shiftl bit_value 1)) (32))) ”
+  “ (BitScanState mask count (bit + 1 ) (Z.shiftl bit_value 1) ) ”
+  &&  “ ((Z.shiftl bit_value 1) <= state_count) ”
+  &&  “ (1 <= (Z.shiftl bit_value 1)) ”
   &&  “ ((bit + 1 ) <= count) ”
   &&  emp
 ).
 
 Definition concatenating_numbers_dp_entail_wit_3_split_goal_1 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (count: Z) (number_width: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (bit_value: Z)  (PreH1 : ((Z.land mask bit_value) = 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (0 <= bit)) (PreH12 : (bit <= count)) (PreH13 : (1 <= bit_value)) (PreH14 : (bit_value <= state_count)) (PreH15 : (((@Zlength (@list Z)) (rows)) = count)) (PreH16 : (((@Zlength Z) (lens)) = count)) (PreH17 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (1)) lens )) (PreH19 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH21 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH22 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH23 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH24 : (FlatRows flat rows count number_width )) (PreH25 : (((@Zlength Z) (choices)) = mask)) (PreH26 : (DPTablePrefix rows lens count mask choices )) (PreH27 : (BitScanState mask count bit bit_value )),
-  (BitScanState mask count (bit + 1 ) (signed_last_nbits ((Z.shiftl bit_value 1)) (32)) )
+  (BitScanState mask count (bit + 1 ) (Z.shiftl bit_value 1) )
 .
 
 Definition concatenating_numbers_dp_entail_wit_3_split_goal_2 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (count: Z) (number_width: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (bit_value: Z)  (PreH1 : ((Z.land mask bit_value) = 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (0 <= bit)) (PreH12 : (bit <= count)) (PreH13 : (1 <= bit_value)) (PreH14 : (bit_value <= state_count)) (PreH15 : (((@Zlength (@list Z)) (rows)) = count)) (PreH16 : (((@Zlength Z) (lens)) = count)) (PreH17 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (1)) lens )) (PreH19 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH21 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH22 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH23 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH24 : (FlatRows flat rows count number_width )) (PreH25 : (((@Zlength Z) (choices)) = mask)) (PreH26 : (DPTablePrefix rows lens count mask choices )) (PreH27 : (BitScanState mask count bit bit_value )),
-  ((signed_last_nbits ((Z.shiftl bit_value 1)) (32)) <= state_count)
+  ((Z.shiftl bit_value 1) <= state_count)
 .
 
 Definition concatenating_numbers_dp_entail_wit_3_split_goal_3 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (count: Z) (number_width: Z) (choices: (@list Z)) (state_count: Z) (mask: Z) (bit: Z) (bit_value: Z)  (PreH1 : ((Z.land mask bit_value) = 0)) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (0 <= bit)) (PreH12 : (bit <= count)) (PreH13 : (1 <= bit_value)) (PreH14 : (bit_value <= state_count)) (PreH15 : (((@Zlength (@list Z)) (rows)) = count)) (PreH16 : (((@Zlength Z) (lens)) = count)) (PreH17 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH18 : ((@Forall Z) (Z.le (1)) lens )) (PreH19 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH21 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH22 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH23 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH24 : (FlatRows flat rows count number_width )) (PreH25 : (((@Zlength Z) (choices)) = mask)) (PreH26 : (DPTablePrefix rows lens count mask choices )) (PreH27 : (BitScanState mask count bit bit_value )),
-  (1 <= (signed_last_nbits ((Z.shiftl bit_value 1)) (32)))
+  (1 <= (Z.shiftl bit_value 1))
 .
 
 Definition concatenating_numbers_dp_entail_wit_3_split_goal_4 :=
@@ -3218,8 +3476,8 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ (number_width <= 10) ”
   &&  “ (1 <= (sum (lens))) ”
   &&  “ ((sum (lens)) <= 200) ”
-  &&  “ (0 <= (Z.lxor mask (signed_last_nbits ((Z.shiftl 1 first)) (32)))) ”
-  &&  “ ((Z.lxor mask (signed_last_nbits ((Z.shiftl 1 first)) (32))) < state_count) ”
+  &&  “ (0 <= (Z.lxor mask (Z.shiftl 1 first))) ”
+  &&  “ ((Z.lxor mask (Z.shiftl 1 first)) < state_count) ”
   &&  “ (result_length = ((@Zlength Z) (output_2))) ”
   &&  “ (0 <= result_length) ”
   &&  “ (result_length <= (sum (lens))) ”
@@ -3235,7 +3493,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
   &&  “ (FlatRows flat rows count number_width ) ”
   &&  “ (((@Zlength Z) (choices_2)) = state_count) ”
   &&  “ (DPTablePrefix rows lens count state_count choices_2 ) ”
-  &&  “ (GreedyOutputPrefix rows lens count (Z.lxor mask (signed_last_nbits ((Z.shiftl 1 first)) (32))) output_2 ) ”
+  &&  “ (GreedyOutputPrefix rows lens count (Z.lxor mask (Z.shiftl 1 first)) output_2 ) ”
   &&  (IntArray.full numbers (count * number_width ) flat )
   **  (IntArray.full lengths count lens )
   **  (IntArray.full ( &( "best_first" ) ) state_count choices_2 )
@@ -3247,25 +3505,25 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (numbers: Z
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (count: Z) (number_width: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (position >= (Znth first lens 0))) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (((@Zlength Z) (choices)) = state_count)) (PreH12 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH13 : (0 <= first)) (PreH14 : (first < count)) (PreH15 : (0 <= position)) (PreH16 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH17 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH18 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH19 : (result_length = ((@Zlength Z) (output)))) (PreH20 : (0 <= result_length)) (PreH21 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH22 : (((@Zlength (@list Z)) (rows)) = count)) (PreH23 : (((@Zlength Z) (lens)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH31 : (FlatRows flat rows count number_width )) (PreH32 : (DPTablePrefix rows lens count state_count choices )) (PreH33 : (BestIndexForMask rows lens count mask first )) (PreH34 : (GreedyOutputPrefix rows lens count mask prior )) (PreH35 : (AppendRowPrefix rows lens prior first position output )),
   TT && emp 
 |--
-  “ (GreedyOutputPrefix rows lens count (Z.lxor mask (signed_last_nbits ((Z.shiftl 1 first)) (32))) output ) ”
-  &&  “ ((Z.lxor mask (signed_last_nbits ((Z.shiftl 1 first)) (32))) < state_count) ”
-  &&  “ (0 <= (Z.lxor mask (signed_last_nbits ((Z.shiftl 1 first)) (32)))) ”
+  “ (GreedyOutputPrefix rows lens count (Z.lxor mask (Z.shiftl 1 first)) output ) ”
+  &&  “ ((Z.lxor mask (Z.shiftl 1 first)) < state_count) ”
+  &&  “ (0 <= (Z.lxor mask (Z.shiftl 1 first))) ”
   &&  emp
 ).
 
 Definition concatenating_numbers_dp_entail_wit_12_split_goal_1 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (count: Z) (number_width: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (position >= (Znth first lens 0))) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (((@Zlength Z) (choices)) = state_count)) (PreH12 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH13 : (0 <= first)) (PreH14 : (first < count)) (PreH15 : (0 <= position)) (PreH16 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH17 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH18 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH19 : (result_length = ((@Zlength Z) (output)))) (PreH20 : (0 <= result_length)) (PreH21 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH22 : (((@Zlength (@list Z)) (rows)) = count)) (PreH23 : (((@Zlength Z) (lens)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH31 : (FlatRows flat rows count number_width )) (PreH32 : (DPTablePrefix rows lens count state_count choices )) (PreH33 : (BestIndexForMask rows lens count mask first )) (PreH34 : (GreedyOutputPrefix rows lens count mask prior )) (PreH35 : (AppendRowPrefix rows lens prior first position output )),
-  (GreedyOutputPrefix rows lens count (Z.lxor mask (signed_last_nbits ((Z.shiftl 1 first)) (32))) output )
+  (GreedyOutputPrefix rows lens count (Z.lxor mask (Z.shiftl 1 first)) output )
 .
 
 Definition concatenating_numbers_dp_entail_wit_12_split_goal_2 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (count: Z) (number_width: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (position >= (Znth first lens 0))) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (((@Zlength Z) (choices)) = state_count)) (PreH12 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH13 : (0 <= first)) (PreH14 : (first < count)) (PreH15 : (0 <= position)) (PreH16 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH17 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH18 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH19 : (result_length = ((@Zlength Z) (output)))) (PreH20 : (0 <= result_length)) (PreH21 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH22 : (((@Zlength (@list Z)) (rows)) = count)) (PreH23 : (((@Zlength Z) (lens)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH31 : (FlatRows flat rows count number_width )) (PreH32 : (DPTablePrefix rows lens count state_count choices )) (PreH33 : (BestIndexForMask rows lens count mask first )) (PreH34 : (GreedyOutputPrefix rows lens count mask prior )) (PreH35 : (AppendRowPrefix rows lens prior first position output )),
-  ((Z.lxor mask (signed_last_nbits ((Z.shiftl 1 first)) (32))) < state_count)
+  ((Z.lxor mask (Z.shiftl 1 first)) < state_count)
 .
 
 Definition concatenating_numbers_dp_entail_wit_12_split_goal_3 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (flat: (@list Z)) (count: Z) (number_width: Z) (choices: (@list Z)) (prior: (@list Z)) (output: (@list Z)) (state_count: Z) (mask: Z) (first: Z) (position: Z) (result_length: Z)  (PreH1 : (position >= (Znth first lens 0))) (PreH2 : (state_count = (Z.shiftl (1) (count)))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (1 <= (sum (lens)))) (PreH8 : ((sum (lens)) <= 200)) (PreH9 : (1 <= mask)) (PreH10 : (mask < state_count)) (PreH11 : (((@Zlength Z) (choices)) = state_count)) (PreH12 : (first = ((@Znth Z) (mask) (choices) (0)))) (PreH13 : (0 <= first)) (PreH14 : (first < count)) (PreH15 : (0 <= position)) (PreH16 : (position <= ((@Znth Z) (first) (lens) (0)))) (PreH17 : (1 <= ((@Znth Z) (first) (lens) (0)))) (PreH18 : (((@Znth Z) (first) (lens) (0)) <= number_width)) (PreH19 : (result_length = ((@Zlength Z) (output)))) (PreH20 : (0 <= result_length)) (PreH21 : ((result_length + (((@Znth Z) (first) (lens) (0)) - position ) ) <= (sum (lens)))) (PreH22 : (((@Zlength (@list Z)) (rows)) = count)) (PreH23 : (((@Zlength Z) (lens)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) )) (PreH31 : (FlatRows flat rows count number_width )) (PreH32 : (DPTablePrefix rows lens count state_count choices )) (PreH33 : (BestIndexForMask rows lens count mask first )) (PreH34 : (GreedyOutputPrefix rows lens count mask prior )) (PreH35 : (AppendRowPrefix rows lens prior first position output )),
-  (0 <= (Z.lxor mask (signed_last_nbits ((Z.shiftl 1 first)) (32))))
+  (0 <= (Z.lxor mask (Z.shiftl 1 first)))
 .
 
 Definition concatenating_numbers_dp_entail_wit_13 :=
@@ -3857,6 +4115,7 @@ Axiom proof_of_compare_concatenated_order_safety_wit_14 : compare_concatenated_o
 Axiom proof_of_compare_concatenated_order_safety_wit_15 : compare_concatenated_order_safety_wit_15.
 Axiom proof_of_compare_concatenated_order_safety_wit_16 : compare_concatenated_order_safety_wit_16.
 Axiom proof_of_compare_concatenated_order_safety_wit_17 : compare_concatenated_order_safety_wit_17.
+Axiom proof_of_compare_concatenated_order_safety_wit_18 : compare_concatenated_order_safety_wit_18.
 Axiom proof_of_compare_concatenated_order_entail_wit_1 : compare_concatenated_order_entail_wit_1.
 Axiom proof_of_compare_concatenated_order_entail_wit_2 : compare_concatenated_order_entail_wit_2.
 Axiom proof_of_compare_concatenated_order_entail_wit_3 : compare_concatenated_order_entail_wit_3.
@@ -3905,6 +4164,10 @@ Axiom proof_of_concatenating_numbers_dp_safety_wit_26 : concatenating_numbers_dp
 Axiom proof_of_concatenating_numbers_dp_safety_wit_27 : concatenating_numbers_dp_safety_wit_27.
 Axiom proof_of_concatenating_numbers_dp_safety_wit_28 : concatenating_numbers_dp_safety_wit_28.
 Axiom proof_of_concatenating_numbers_dp_safety_wit_29 : concatenating_numbers_dp_safety_wit_29.
+Axiom proof_of_concatenating_numbers_dp_safety_wit_30 : concatenating_numbers_dp_safety_wit_30.
+Axiom proof_of_concatenating_numbers_dp_safety_wit_31 : concatenating_numbers_dp_safety_wit_31.
+Axiom proof_of_concatenating_numbers_dp_safety_wit_32 : concatenating_numbers_dp_safety_wit_32.
+Axiom proof_of_concatenating_numbers_dp_safety_wit_33 : concatenating_numbers_dp_safety_wit_33.
 Axiom proof_of_concatenating_numbers_dp_entail_wit_1 : concatenating_numbers_dp_entail_wit_1.
 Axiom proof_of_concatenating_numbers_dp_entail_wit_2 : concatenating_numbers_dp_entail_wit_2.
 Axiom proof_of_concatenating_numbers_dp_entail_wit_3 : concatenating_numbers_dp_entail_wit_3.

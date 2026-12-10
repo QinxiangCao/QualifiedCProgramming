@@ -100,13 +100,13 @@ theorem proof_of_solver_safety_wit_31 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_32 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_32 := by
   sorry
 
+theorem proof_of_solver_safety_wit_33 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_33 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_34 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_34 := by
   sorry
 
 theorem proof_of_solver_safety_wit_35 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_35 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_36 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_36 := by
   sorry
 
 theorem proof_of_solver_safety_wit_37 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_37 := by
@@ -142,22 +142,22 @@ theorem proof_of_solver_safety_wit_46 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_47 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_47 := by
   sorry
 
+theorem proof_of_solver_safety_wit_48 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_48 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_49 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_49 := by
   sorry
 
 theorem proof_of_solver_safety_wit_50 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_50 := by
   sorry
 
+theorem proof_of_solver_safety_wit_52 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_52 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_53 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_53 := by
   sorry
 
-theorem proof_of_solver_safety_wit_55 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_55 := by
-  sorry
-
 theorem proof_of_solver_safety_wit_56 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_56 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_57 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_57 := by
   sorry
 
 theorem proof_of_solver_safety_wit_58 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_58 := by
@@ -181,40 +181,40 @@ theorem proof_of_solver_safety_wit_63 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_64 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_64 := by
   sorry
 
+theorem proof_of_solver_safety_wit_65 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_65 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_66 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_66 := by
   sorry
 
-theorem proof_of_solver_safety_wit_68 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_68 := by
+theorem proof_of_solver_safety_wit_67 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_67 := by
   sorry
 
-theorem proof_of_solver_safety_wit_70 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_70 := by
+theorem proof_of_solver_safety_wit_69 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_69 := by
   sorry
 
-theorem proof_of_solver_safety_wit_72 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_72 := by
+theorem proof_of_solver_safety_wit_71 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_71 := by
   sorry
 
-theorem proof_of_solver_safety_wit_74 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_74 := by
+theorem proof_of_solver_safety_wit_73 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_73 := by
   sorry
 
-theorem proof_of_solver_safety_wit_76 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_76 := by
+theorem proof_of_solver_safety_wit_75 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_75 := by
   sorry
 
-theorem proof_of_solver_safety_wit_78 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_78 := by
+theorem proof_of_solver_safety_wit_77 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_77 := by
   sorry
 
-theorem proof_of_solver_safety_wit_80 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_80 := by
+theorem proof_of_solver_safety_wit_79 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_79 := by
   sorry
 
-theorem proof_of_solver_safety_wit_82 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_82 := by
+theorem proof_of_solver_safety_wit_81 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_81 := by
   sorry
 
-theorem proof_of_solver_safety_wit_84 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_84 := by
+theorem proof_of_solver_safety_wit_83 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_83 := by
   sorry
 
 theorem proof_of_solver_safety_wit_85 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_85 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_86 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_86 := by
   sorry
 
 theorem proof_of_solver_safety_wit_87 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_87 := by
@@ -223,7 +223,13 @@ theorem proof_of_solver_safety_wit_87 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_88 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_88 := by
   sorry
 
+theorem proof_of_solver_safety_wit_89 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_89 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_90 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_90 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_91 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_91 := by
   sorry
 
 theorem proof_of_solver_safety_wit_92 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_92 := by
@@ -238,13 +244,7 @@ theorem proof_of_solver_safety_wit_94 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_95 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_95 := by
   sorry
 
-theorem proof_of_solver_safety_wit_96 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_96 := by
-  sorry
-
 theorem proof_of_solver_safety_wit_97 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_97 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_98 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_98 := by
   sorry
 
 theorem proof_of_solver_safety_wit_99 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_99 := by
@@ -253,7 +253,13 @@ theorem proof_of_solver_safety_wit_99 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_100 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_100 := by
   sorry
 
+theorem proof_of_solver_safety_wit_101 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_101 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_102 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_102 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_103 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_103 := by
   sorry
 
 theorem proof_of_solver_safety_wit_104 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_104 := by
@@ -268,13 +274,7 @@ theorem proof_of_solver_safety_wit_106 : SimpleC.EE.LLM_bench.Codeforces.example
 theorem proof_of_solver_safety_wit_107 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_107 := by
   sorry
 
-theorem proof_of_solver_safety_wit_108 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_108 := by
-  sorry
-
 theorem proof_of_solver_safety_wit_109 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_109 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_110 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_110 := by
   sorry
 
 theorem proof_of_solver_safety_wit_111 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_111 := by
@@ -286,6 +286,9 @@ theorem proof_of_solver_safety_wit_112 : SimpleC.EE.LLM_bench.Codeforces.example
 theorem proof_of_solver_safety_wit_113 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_113 := by
   sorry
 
+theorem proof_of_solver_safety_wit_114 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_114 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_115 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_115 := by
   sorry
 
@@ -293,6 +296,39 @@ theorem proof_of_solver_safety_wit_116 : SimpleC.EE.LLM_bench.Codeforces.example
   sorry
 
 theorem proof_of_solver_safety_wit_117 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_117 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_118 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_118 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_119 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_119 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_120 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_120 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_121 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_121 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_122 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_122 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_123 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_123 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_125 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_125 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_126 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_126 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_127 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_127 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_128 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_128 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_129 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_129 := by
   sorry
 
 theorem proof_of_solver_entail_wit_10_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_entail_wit_10_1 := by

@@ -5,6 +5,8 @@ description: Use by an independent vc-checking owner after the controller has cl
 
 # VC Checking
 
+When the handoff backend is `isabelle`, first read [Isabelle backend conventions](../../docs/isabelle-backend-en.md) completely. Its artifact, syntax and tool conventions replace Rocq-specific instructions; ownership and report contracts remain unchanged.
+
 You are the `vc-checking` owner for the current attempt and complete only VC analysis, grouping, and this delivery. Every attempt is a new independent session; rely only on the controller claim/handoff, the current `agent_input.md`, and files bound by the handoff. Do not depend on the parent transcript or speculate about or advance later annotation, group proving, merge, final apply, or other phases.
 
 ## Reading order

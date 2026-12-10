@@ -112,6 +112,16 @@ forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (str)) (0 : Int))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def strlen_safety_wit_4 : Prop :=
+  forall (str : (List Int)) (s : Int) (i : Int) ,
+forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (str)) (0 : Int)) ≠ (0 : Int))) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) < INT_MAX)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= ( SimpleC.stdlib.string_lib.string_length  (str)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((@Znth Int) (k) (str) ((0 : Int))) ≠ (0 : Int)))) ,
+  ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ( SimpleC.stdlib.string_lib.store_string  s str)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def strlen_entail_wit_1 : Prop :=
   (
 forall (str : (List Int)) (s : Int) ,
@@ -206,6 +216,7 @@ structure VC_Correct : Type where
   proof_of_strlen_safety_wit_1 : strlen_safety_wit_1
   proof_of_strlen_safety_wit_2 : strlen_safety_wit_2
   proof_of_strlen_safety_wit_3 : strlen_safety_wit_3
+  proof_of_strlen_safety_wit_4 : strlen_safety_wit_4
   proof_of_strlen_entail_wit_1 : strlen_entail_wit_1
   proof_of_strlen_entail_wit_2 : strlen_entail_wit_2
   proof_of_strlen_return_wit_1 : strlen_return_wit_1

@@ -46,7 +46,13 @@ theorem proof_of_solver_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_goal.solver_safety_wit_16 := by
   sorry
 
-theorem proof_of_solver_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_goal.solver_safety_wit_20 := by
+theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_goal.solver_safety_wit_17 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_goal.solver_safety_wit_18 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_goal.solver_safety_wit_22 := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_goal.solver_partial_solve_wit_1 := by

@@ -1,12 +1,12 @@
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import List ZArith Lia.
 Require Import AUXLib.ListLib.
 
 Import ListNotations.
 Local Open Scope Z_scope.
 
-Require Import Coq.ZArith.Znumtheory Coq.ZArith.Wf_Z MaxMinLib.MaxMin SetsClass.SetsClass AUXLib.MonotonicList Coq.Setoids.Setoid.
+From Stdlib Require Import Znumtheory Wf_Z.
+Require Import MaxMinLib.MaxMin SetsClass.SetsClass AUXLib.MonotonicList.
+From Corelib Require Import Setoid.
 Module Legacy.
 (** Mathematical primality, independent of the concrete sieve arrays. *)
 Definition StrictPrime (p : Z) : Prop :=

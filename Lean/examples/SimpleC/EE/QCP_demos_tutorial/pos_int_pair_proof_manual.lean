@@ -36,8 +36,8 @@ example : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_2_
     change _ ≤ (2147483647 : Int)
     omega
 
-example : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_3_split_goal_1 := by
-  unfold SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_3_split_goal_1
+example : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_4_split_goal_1 := by
+  unfold SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_4_split_goal_1
   simp only [store_pos_int_pair]
   LLM_pre_process (omega)
   all_goals (entailer_with (omega))
@@ -47,8 +47,8 @@ example : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_3_
     change _ ≤ (2147483647 : Int)
     omega
 
-example : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_3_split_goal_2 := by
-  unfold SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_3_split_goal_2
+example : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_4_split_goal_2 := by
+  unfold SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_4_split_goal_2
   simp only [store_pos_int_pair]
   LLM_pre_process (omega)
   all_goals (entailer_with (omega))
@@ -79,8 +79,8 @@ theorem proof_of_slow_sub_safety_wit_2 : SimpleC.EE.QCP_demos_tutorial.pos_int_p
     change _ ≤ (2147483647 : Int)
     omega
 
-theorem proof_of_slow_sub_safety_wit_3 : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_3 := by
-  unfold SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_3
+theorem proof_of_slow_sub_safety_wit_4 : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_4 := by
+  unfold SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_4
   simp only [store_pos_int_pair]
   LLM_pre_process (omega)
   all_goals (entailer_with (omega))

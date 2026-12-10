@@ -1,0 +1,4 @@
+session QCP_zero_one_knapsack = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "MaxMinLib"
+  theories zero_one_knapsack_goal zero_one_knapsack_proof_auto zero_one_knapsack_proof_manual zero_one_knapsack_goal_check

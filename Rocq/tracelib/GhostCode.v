@@ -1,8 +1,8 @@
 Require Import SetsClass.SetsClass.
-Require Import Coq.ZArith.ZArith.
+From Stdlib Require Import ZArith.
 From MonadLib Require Import StateRelBasic StateRelHoare.
 From FP Require Import SetsFixedpoints.
-Require Import Coq.Classes.Morphisms.
+From Corelib Require Import Morphisms.
 Require Import CommonTactics.
 Import SetsNotation.
 Import MonadNotation.

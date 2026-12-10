@@ -1,0 +1,4 @@
+session QCP_P011_765A_neverending_competitions = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "ListLib" "Strategy_array2_ext" "Strategy_array2" "Strategy_array2_char" "Unifysl"
+  theories P011_765A_neverending_competitions_goal P011_765A_neverending_competitions_proof_auto P011_765A_neverending_competitions_proof_manual P011_765A_neverending_competitions_goal_check

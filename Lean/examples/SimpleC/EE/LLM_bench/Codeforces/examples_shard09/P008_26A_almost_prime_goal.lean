@@ -127,6 +127,17 @@ forall (PreH1 : (m <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 3000)) (PreH4 : (2 <
 
 noncomputable def solver_safety_wit_5 : Prop :=
   forall (n : Int) (counts : (List Int)) (t : Int) (p : Int) (m : Int) ,
+forall (PreH1 : (m <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 3000)) (PreH4 : (2 <= p)) (PreH5 : (p <= n)) (PreH6 : forall (a : Int), forall (b : Int), (((2 <= a) ∧ (p = (a * b))) -> (p <= a))) (PreH7 : (p <= m)) (PreH8 : (m <= (n + p))) (PreH9 : (1 <= t)) (PreH10 : (m = (p * t))) (PreH11 : (((@Zlength Int) (counts)) = 3005)) (PreH12 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (p - 1))) ∧ exists (ps : (List Int)), ((((((@Zlength Int) (ps)) = (Znth x counts (0 : Int))) ∧ (NoDup ps)) ∧ forall (q : Int), ((In q ps) -> ((((2 <= q) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) ∧ ((q < p) ∨ ((q = p) ∧ (x < m)))))) ∧ forall (q : Int), (((((2 <= q) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) ∧ ((q < p) ∨ ((q = p) ∧ (x < m)))) -> (In q ps)))))) ,
+  (intArray.full ( &( "ndiv" ) ) 3005 counts)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "m" ) )) # Int |-> (m))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_6 : Prop :=
+  forall (n : Int) (counts : (List Int)) (t : Int) (p : Int) (m : Int) ,
 forall (PreH1 : (m > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 3000)) (PreH4 : (2 <= p)) (PreH5 : (p <= n)) (PreH6 : forall (a : Int), forall (b : Int), (((2 <= a) ∧ (p = (a * b))) -> (p <= a))) (PreH7 : (p <= m)) (PreH8 : (m <= (n + p))) (PreH9 : (1 <= t)) (PreH10 : (m = (p * t))) (PreH11 : (((@Zlength Int) (counts)) = 3005)) (PreH12 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (p - 1))) ∧ exists (ps : (List Int)), ((((((@Zlength Int) (ps)) = (Znth x counts (0 : Int))) ∧ (NoDup ps)) ∧ forall (q : Int), ((In q ps) -> ((((2 <= q) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) ∧ ((q < p) ∨ ((q = p) ∧ (x < m)))))) ∧ forall (q : Int), (((((2 <= q) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) ∧ ((q < p) ∨ ((q = p) ∧ (x < m)))) -> (In q ps)))))) ,
   ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "p" ) )) # Int |-> (p))
@@ -135,7 +146,17 @@ forall (PreH1 : (m > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 3000)) (PreH4 : (2 <=
   “ ((p + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p + 1)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
+  forall (n : Int) (counts : (List Int)) (t : Int) (p : Int) (m : Int) ,
+forall (PreH1 : (m > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 3000)) (PreH4 : (2 <= p)) (PreH5 : (p <= n)) (PreH6 : forall (a : Int), forall (b : Int), (((2 <= a) ∧ (p = (a * b))) -> (p <= a))) (PreH7 : (p <= m)) (PreH8 : (m <= (n + p))) (PreH9 : (1 <= t)) (PreH10 : (m = (p * t))) (PreH11 : (((@Zlength Int) (counts)) = 3005)) (PreH12 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (p - 1))) ∧ exists (ps : (List Int)), ((((((@Zlength Int) (ps)) = (Znth x counts (0 : Int))) ∧ (NoDup ps)) ∧ forall (q : Int), ((In q ps) -> ((((2 <= q) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) ∧ ((q < p) ∨ ((q = p) ∧ (x < m)))))) ∧ forall (q : Int), (((((2 <= q) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) ∧ ((q < p) ∨ ((q = p) ∧ (x < m)))) -> (In q ps)))))) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** (intArray.full ( &( "ndiv" ) ) 3005 counts)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (n : Int) (counts : (List Int)) (p : Int) ,
 forall (PreH1 : ((Znth p counts (0 : Int)) ≠ (0 : Int))) (PreH2 : (p <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (2 <= p)) (PreH6 : (p <= (n + 1))) (PreH7 : (((@Zlength Int) (counts)) = 3005)) (PreH8 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (p - 2))) ∧ exists (ps : (List Int)), ((((((@Zlength Int) (ps)) = (Znth x counts (0 : Int))) ∧ (NoDup ps)) ∧ forall (q : Int), ((In q ps) -> ((((2 <= q) ∧ (q < p)) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))))) ∧ forall (q : Int), (((((2 <= q) ∧ (q < p)) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) -> (In q ps)))))) ,
   (intArray.full ( &( "ndiv" ) ) 3005 counts)
@@ -145,7 +166,17 @@ forall (PreH1 : ((Znth p counts (0 : Int)) ≠ (0 : Int))) (PreH2 : (p <= n)) (P
   “ ((p + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p + 1)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
+  forall (n : Int) (counts : (List Int)) (p : Int) ,
+forall (PreH1 : ((Znth p counts (0 : Int)) ≠ (0 : Int))) (PreH2 : (p <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (2 <= p)) (PreH6 : (p <= (n + 1))) (PreH7 : (((@Zlength Int) (counts)) = 3005)) (PreH8 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (p - 2))) ∧ exists (ps : (List Int)), ((((((@Zlength Int) (ps)) = (Znth x counts (0 : Int))) ∧ (NoDup ps)) ∧ forall (q : Int), ((In q ps) -> ((((2 <= q) ∧ (q < p)) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))))) ∧ forall (q : Int), (((((2 <= q) ∧ (q < p)) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) -> (In q ps)))))) ,
+  (intArray.full ( &( "ndiv" ) ) 3005 counts)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "p" ) )) # Int |-> (p))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (n : Int) (counts : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 3000)) (PreH3 : (((@Zlength Int) (counts)) = 3005)) (PreH4 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (n - 1))) ∧ ((((Znth x counts (0 : Int)) = 2) ∧ (AlmostPrime x)) ∨ (((Znth x counts (0 : Int)) ≠ 2) ∧ ¬((AlmostPrime x))))))) ,
   ((( &( "cnt" ) )) # Int |->_)
@@ -155,7 +186,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 3000)) (PreH3 : (((@Zlength Int) (count
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (n : Int) (counts : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 3000)) (PreH3 : (((@Zlength Int) (counts)) = 3005)) (PreH4 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (n - 1))) ∧ ((((Znth x counts (0 : Int)) = 2) ∧ (AlmostPrime x)) ∨ (((Znth x counts (0 : Int)) ≠ 2) ∧ ¬((AlmostPrime x))))))) ,
   ((( &( "v" ) )) # Int |->_)
@@ -166,7 +197,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 3000)) (PreH3 : (((@Zlength Int) (count
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (n : Int) (counts : (List Int)) (v : Int) (cnt : Int) ,
 forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 3000)) (PreH4 : (1 <= v)) (PreH5 : (v <= (n + 1))) (PreH6 : ((0 : Int) <= cnt)) (PreH7 : (cnt <= (v - 1))) (PreH8 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_lib.Spec  (v - 1) cnt)) (PreH9 : (((@Zlength Int) (counts)) = 3005)) (PreH10 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (n - 1))) ∧ ((((Znth x counts (0 : Int)) = 2) ∧ (AlmostPrime x)) ∨ (((Znth x counts (0 : Int)) ≠ 2) ∧ ¬((AlmostPrime x))))))) ,
   (intArray.full ( &( "ndiv" ) ) 3005 counts)
@@ -177,7 +208,7 @@ forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 3000)) (PreH4 : (1 <
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (n : Int) (counts : (List Int)) (v : Int) (cnt : Int) ,
 forall (PreH1 : ((Znth v counts (0 : Int)) = 2)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (1 <= v)) (PreH6 : (v <= (n + 1))) (PreH7 : ((0 : Int) <= cnt)) (PreH8 : (cnt <= (v - 1))) (PreH9 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_lib.Spec  (v - 1) cnt)) (PreH10 : (((@Zlength Int) (counts)) = 3005)) (PreH11 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (n - 1))) ∧ ((((Znth x counts (0 : Int)) = 2) ∧ (AlmostPrime x)) ∨ (((Znth x counts (0 : Int)) ≠ 2) ∧ ¬((AlmostPrime x))))))) ,
   (intArray.full ( &( "ndiv" ) ) 3005 counts)
@@ -188,7 +219,18 @@ forall (PreH1 : ((Znth v counts (0 : Int)) = 2)) (PreH2 : (v <= n)) (PreH3 : (1 
   “ ((cnt + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (cnt + 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (n : Int) (counts : (List Int)) (v : Int) (cnt : Int) ,
+forall (PreH1 : ((Znth v counts (0 : Int)) = 2)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (1 <= v)) (PreH6 : (v <= (n + 1))) (PreH7 : ((0 : Int) <= cnt)) (PreH8 : (cnt <= (v - 1))) (PreH9 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_lib.Spec  (v - 1) cnt)) (PreH10 : (((@Zlength Int) (counts)) = 3005)) (PreH11 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (n - 1))) ∧ ((((Znth x counts (0 : Int)) = 2) ∧ (AlmostPrime x)) ∨ (((Znth x counts (0 : Int)) ≠ 2) ∧ ¬((AlmostPrime x))))))) ,
+  (intArray.full ( &( "ndiv" ) ) 3005 counts)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (n : Int) (counts : (List Int)) (v : Int) (cnt : Int) ,
 forall (PreH1 : ((Znth v counts (0 : Int)) = 2)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (1 <= v)) (PreH6 : (v <= (n + 1))) (PreH7 : ((0 : Int) <= cnt)) (PreH8 : (cnt <= (v - 1))) (PreH9 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_lib.Spec  (v - 1) cnt)) (PreH10 : (((@Zlength Int) (counts)) = 3005)) (PreH11 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (n - 1))) ∧ ((((Znth x counts (0 : Int)) = 2) ∧ (AlmostPrime x)) ∨ (((Znth x counts (0 : Int)) ≠ 2) ∧ ¬((AlmostPrime x))))))) ,
   (intArray.full ( &( "ndiv" ) ) 3005 counts)
@@ -199,7 +241,18 @@ forall (PreH1 : ((Znth v counts (0 : Int)) = 2)) (PreH2 : (v <= n)) (PreH3 : (1 
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (n : Int) (counts : (List Int)) (v : Int) (cnt : Int) ,
+forall (PreH1 : ((Znth v counts (0 : Int)) = 2)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (1 <= v)) (PreH6 : (v <= (n + 1))) (PreH7 : ((0 : Int) <= cnt)) (PreH8 : (cnt <= (v - 1))) (PreH9 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_lib.Spec  (v - 1) cnt)) (PreH10 : (((@Zlength Int) (counts)) = 3005)) (PreH11 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (n - 1))) ∧ ((((Znth x counts (0 : Int)) = 2) ∧ (AlmostPrime x)) ∨ (((Znth x counts (0 : Int)) ≠ 2) ∧ ¬((AlmostPrime x))))))) ,
+  (intArray.full ( &( "ndiv" ) ) 3005 counts)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> ((cnt + 1)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (n : Int) (counts : (List Int)) (v : Int) (cnt : Int) ,
 forall (PreH1 : ((Znth v counts (0 : Int)) ≠ 2)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (1 <= v)) (PreH6 : (v <= (n + 1))) (PreH7 : ((0 : Int) <= cnt)) (PreH8 : (cnt <= (v - 1))) (PreH9 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_lib.Spec  (v - 1) cnt)) (PreH10 : (((@Zlength Int) (counts)) = 3005)) (PreH11 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (n - 1))) ∧ ((((Znth x counts (0 : Int)) = 2) ∧ (AlmostPrime x)) ∨ (((Znth x counts (0 : Int)) ≠ 2) ∧ ¬((AlmostPrime x))))))) ,
   (intArray.full ( &( "ndiv" ) ) 3005 counts)
@@ -209,6 +262,17 @@ forall (PreH1 : ((Znth v counts (0 : Int)) ≠ 2)) (PreH2 : (v <= n)) (PreH3 : (
 |--
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
+
+noncomputable def solver_safety_wit_18 : Prop :=
+  forall (n : Int) (counts : (List Int)) (v : Int) (cnt : Int) ,
+forall (PreH1 : ((Znth v counts (0 : Int)) ≠ 2)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (1 <= v)) (PreH6 : (v <= (n + 1))) (PreH7 : ((0 : Int) <= cnt)) (PreH8 : (cnt <= (v - 1))) (PreH9 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_lib.Spec  (v - 1) cnt)) (PreH10 : (((@Zlength Int) (counts)) = 3005)) (PreH11 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (n - 1))) ∧ ((((Znth x counts (0 : Int)) = 2) ∧ (AlmostPrime x)) ∨ (((Znth x counts (0 : Int)) ≠ 2) ∧ ¬((AlmostPrime x))))))) ,
+  (intArray.full ( &( "ndiv" ) ) 3005 counts)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -606,6 +670,12 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
   proof_of_solver_safety_wit_12 : solver_safety_wit_12
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14
+  proof_of_solver_safety_wit_15 : solver_safety_wit_15
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

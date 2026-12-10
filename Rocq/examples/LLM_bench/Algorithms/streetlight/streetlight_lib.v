@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 Require Import AUXLib.ListLib.
 From MaxMinLib Require Import MaxMin Interface.
 
@@ -157,9 +157,7 @@ Definition StreetlightFinalCandidatesFacts
   StreetlightMinimumEnergyFacts
     positions powers start (Z.min left_answer right_answer).
 
-From Coq Require Import Lia.
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Psatz.
 Lemma streetlight_prefix_extend__prefix_setup :
   forall powers prefix i,
     0 <= i ->
@@ -6151,7 +6149,7 @@ Proof.
     + exfalso; lia.
 Qed.
 
-Require Import Coq.Relations.Relation_Operators.
+From Stdlib Require Import Relation_Operators.
 Require Import AUXLib.MonotonicList.
 Definition StreetlightState : Type := (Z * Z * Z * Z)%type.
 Definition StreetlightStep (positions powers : list Z) (start : Z)
@@ -6483,7 +6481,7 @@ Lemma streetlight_inf_progress_public : forall t n r c,
 Proof. intros t n r c Hr Hc H; apply streetlight_inf_progress_equiv; auto; exact (proj1 (proj1 H)). Qed.
 
 From SumLib Require Import ZRange.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Permutation.
 Local Notation sum := AUXLib.ListLib.sum.
 
 (** General itineraries specify the light switched off at each stop and the

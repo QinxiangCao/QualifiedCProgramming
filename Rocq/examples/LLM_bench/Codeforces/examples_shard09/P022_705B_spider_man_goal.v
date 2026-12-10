@@ -3,6 +3,54 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P022_705B_spider_man_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i64; i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (added_values: (@list Z)),
+HoareFun ([ * i64; i32;  * i32], void)%ctype
+  (fun '((_ as added), ((_ as n), (_ as out))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i added_values 0)) /\ ((Znth i added_values 0) <= 1000000000))) ”
+  &&  “ (n = ((@Zlength Z) (added_values))) ”
+  &&  (Int64Array.full added n added_values )
+  **  (IntArray.full_shape out n )))
+  (fun '((_ as added), ((_ as n), (_ as out))) (_ : unit) =>
+  (EX (result: (@list Z)) ,
+  “ (Spec added_values result ) ”
+  &&  (Int64Array.full added n added_values )
+  **  (IntArray.full out n result )))
+  F.
+End solver.
+Module next_parity.
+Definition default : naive_C_Rules.Spec ([i32; i64], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i64], i32)%ctype
+  (fun '((_ as par), (_ as a)) =>
+  (“ (0 <= par) ”
+  &&  “ (par <= 1) ”
+  &&  “ (1 <= a) ”
+  &&  “ (a <= 1000000000) ”
+  &&  emp))
+  (fun '((_ as par), (_ as a)) retval =>
+  (“ (NextParity par a retval ) ”
+  &&  emp))
+  F.
+End next_parity.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module next_parity.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "next_parity" ) ) Specs.next_parity.default.
+End next_parity.
+End FnPtrSpec.
+
 (*----- Function next_parity -----*)
 
 Definition next_parity_safety_wit_1 :=
@@ -137,6 +185,21 @@ forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z))
 .
 
 Definition solver_safety_wit_6 :=
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (IntArray.full out (i + 1 ) ((@app Z) (written) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg out (i + 1 ) n )
+  **  (Int64Array.full added n added_values )
+  **  ((( &( "added" ) )) # Ptr  |-> added)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "par" ) )) # Int  |-> retval)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_7 :=
 forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
   (IntArray.full out (i + 1 ) ((@app Z) (written) (((@cons Z) (2) ((@nil Z))))) )
   **  (IntArray.undef_seg out (i + 1 ) n )
@@ -149,6 +212,21 @@ forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z))
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_8 :=
+forall (added_values: (@list Z)) (added: Z) (n: Z) (out: Z) (written: (@list Z)) (i: Z) (par: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (NextParity par (Znth i added_values 0) retval )) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Z) (added_values)))) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j added_values 0)) /\ ((Znth j added_values 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Z) (0) (i) (added_values)) written par )),
+  (IntArray.full out (i + 1 ) ((@app Z) (written) (((@cons Z) (2) ((@nil Z))))) )
+  **  (IntArray.undef_seg out (i + 1 ) n )
+  **  (Int64Array.full added n added_values )
+  **  ((( &( "added" ) )) # Ptr  |-> added)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "par" ) )) # Int  |-> retval)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -437,6 +515,8 @@ Axiom proof_of_solver_safety_wit_3 : solver_safety_wit_3.
 Axiom proof_of_solver_safety_wit_4 : solver_safety_wit_4.
 Axiom proof_of_solver_safety_wit_5 : solver_safety_wit_5.
 Axiom proof_of_solver_safety_wit_6 : solver_safety_wit_6.
+Axiom proof_of_solver_safety_wit_7 : solver_safety_wit_7.
+Axiom proof_of_solver_safety_wit_8 : solver_safety_wit_8.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

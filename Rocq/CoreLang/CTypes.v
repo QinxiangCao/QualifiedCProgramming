@@ -1,7 +1,4 @@
-Require Import Coq.Structures.Equalities.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Strings.String.
-Require Import Coq.ZArith.ZArith.
+From Stdlib Require Import Equalities Bool String ZArith.
 Require Import SimpleC.Common.CTypes.
 Require Import AUXLib.ListLib.
 From AUXLib Require Import EqDec.
@@ -125,6 +122,7 @@ Definition is_arith_type (t: SimpleCtype): bool :=
   match t with
   | CT_basic t =>
       match t with
+      | CT_float | CT_double | CT_long_double => true
       | CT_bool => true
       | CT_int _ _ => true
       | CT_void => false
@@ -143,6 +141,7 @@ Definition is_scalar_type (t: SimpleCtype): bool :=
   | CT_basic t =>
       match t with
       | CT_void => false
+      | CT_float | CT_double | CT_long_double => true
       | CT_bool => true
       | CT_int _ _ => true
       end

@@ -13,6 +13,9 @@ theorem proof_of_strcmp_safety_wit_2 : SimpleC.EE.LLM_bench.Engineering.string.s
 theorem proof_of_strcmp_safety_wit_3 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strcmp_safety_wit_3 := by
   sorry
 
+theorem proof_of_strcmp_safety_wit_4 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strcmp_safety_wit_4 := by
+  sorry
+
 theorem proof_of_strncmp_safety_wit_1 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strncmp_safety_wit_1 := by
   sorry
 
@@ -32,6 +35,9 @@ theorem proof_of_strncmp_safety_wit_6 : SimpleC.EE.LLM_bench.Engineering.string.
   sorry
 
 theorem proof_of_strncmp_safety_wit_7 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strncmp_safety_wit_7 := by
+  sorry
+
+theorem proof_of_strncmp_safety_wit_8 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strncmp_safety_wit_8 := by
   sorry
 
 

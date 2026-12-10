@@ -9,7 +9,7 @@
     Each example is checked both concretely (by computation) and as pure sugar
     (definitionally equal to the underlying combinator term). *)
 
-Require Import Coq.ZArith.ZArith.
+From Stdlib Require Import ZArith.
 From MonadLib Require Import Monad.
 From MonadLib.OptionMonad Require Import OptionBasic.
 Import MonadNotation OptionProgNotations.

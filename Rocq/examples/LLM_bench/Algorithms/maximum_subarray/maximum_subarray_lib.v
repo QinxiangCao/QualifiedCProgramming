@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib.
 From MaxMinLib Require Import MaxMin Interface.
 
@@ -28,7 +27,7 @@ Definition MaxSubarraySumPrefix (l : list Z) (i ans : Z) : Prop :=
        sum (sublist lo hi l))
     ans.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Require Import SetsClass.SetsClass.
 Import SetsNotation.
 

@@ -52,6 +52,12 @@ theorem proof_of_solver_safety_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
 theorem proof_of_solver_safety_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_goal.solver_safety_wit_9 := by
   sorry
 
+theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_goal.solver_safety_wit_10 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_goal.solver_safety_wit_11 := by
+  sorry
+
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_goal.solver_entail_wit_1 := by
   sorry
 

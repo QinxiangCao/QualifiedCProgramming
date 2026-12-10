@@ -24,7 +24,7 @@ private theorem terminated (s : List Int) (i : Int) (hi:0≤i ∧ i≤Zlength s)
   · exact Or.inl ⟨he,by rw[he,snoc_last]⟩
   · exact Or.inr ⟨by omega,snoc_old s 0 i ⟨hi.1,by omega⟩,hs i ⟨hi.1,by omega⟩⟩
 
-private noncomputable def canonical_solver_safety_wit_22 : Prop :=
+private noncomputable def canonical_solver_safety_wit_27 : Prop :=
 (
 forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 : Int)) <= 122)) (PreH3 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (source)))) (PreH16 : (i < ((@Zlength Int) (source)))) (PreH17 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH18 : (97 <= (Znth i source (0 : Int)))) (PreH19 : ((Znth i source (0 : Int)) <= 122)) (PreH20 : (CountState source pool target i (0 : Int) (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
@@ -62,16 +62,16 @@ forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 :
   “ ((INT_MIN) <= ((Znth ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) + 1)) ”
 )
 
-theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P031_1194C_from_s_to_t_goal.solver_safety_wit_22 := by
-  change canonical_solver_safety_wit_22
-  unfold canonical_solver_safety_wit_22
+theorem proof_of_solver_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P031_1194C_from_s_to_t_goal.solver_safety_wit_27 := by
+  change canonical_solver_safety_wit_27
+  unfold canonical_solver_safety_wit_27
   right
   intro source target pool s t p counts i H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
   have hb:=state_bound source pool target counts i 0 0 (Znth i source 0-97) H20 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
   intro state hh
   constructor <;> change _ ≤ _ <;> rw[H3] <;> simp only[INT_MAX,INT_MIN] <;> omega
 
-private noncomputable def canonical_solver_safety_wit_29 : Prop :=
+private noncomputable def canonical_solver_safety_wit_36 : Prop :=
 (
 forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int)) <= 122)) (PreH3 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (pool)))) (PreH16 : (i < ((@Zlength Int) (pool)))) (PreH17 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH18 : (97 <= (Znth i pool (0 : Int)))) (PreH19 : ((Znth i pool (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) i (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
@@ -109,16 +109,16 @@ forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int
   “ ((INT_MIN) <= ((Znth ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) + 1)) ”
 )
 
-theorem proof_of_solver_safety_wit_29 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P031_1194C_from_s_to_t_goal.solver_safety_wit_29 := by
-  change canonical_solver_safety_wit_29
-  unfold canonical_solver_safety_wit_29
+theorem proof_of_solver_safety_wit_36 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P031_1194C_from_s_to_t_goal.solver_safety_wit_36 := by
+  change canonical_solver_safety_wit_36
+  unfold canonical_solver_safety_wit_36
   right
   intro source target pool s t p counts i H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
   have hb:=state_bound source pool target counts (Zlength source) i 0 (Znth i pool 0-97) H20 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ ⟨by omega,by omega⟩
   intro state hh
   constructor <;> change _ ≤ _ <;> rw[H3] <;> simp only[INT_MAX,INT_MIN] <;> omega
 
-private noncomputable def canonical_solver_safety_wit_35 : Prop :=
+private noncomputable def canonical_solver_safety_wit_43 : Prop :=
 (
 forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 : Int)) <= 122)) (PreH3 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (target)))) (PreH16 : (i < ((@Zlength Int) (target)))) (PreH17 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH18 : (97 <= (Znth i target (0 : Int)))) (PreH19 : ((Znth i target (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
@@ -156,9 +156,9 @@ forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 :
   “ ((INT_MIN) <= ((Znth ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) - 1)) ”
 )
 
-theorem proof_of_solver_safety_wit_35 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P031_1194C_from_s_to_t_goal.solver_safety_wit_35 := by
-  change canonical_solver_safety_wit_35
-  unfold canonical_solver_safety_wit_35
+theorem proof_of_solver_safety_wit_43 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P031_1194C_from_s_to_t_goal.solver_safety_wit_43 := by
+  change canonical_solver_safety_wit_43
+  unfold canonical_solver_safety_wit_43
   right
   intro source target pool s t p counts i H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
   have hb:=state_bound source pool target counts (Zlength source) (Zlength pool) i (Znth i target 0-97) H20 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ ⟨by omega,by omega⟩

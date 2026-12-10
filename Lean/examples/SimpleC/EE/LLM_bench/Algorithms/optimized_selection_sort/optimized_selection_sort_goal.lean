@@ -156,6 +156,19 @@ forall (PreH1 : ((Znth j cur (0 : Int)) < (Znth min_index cur (0 : Int)))) (PreH
 
 noncomputable def optimized_selection_sort_safety_wit_7 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (cur : (List Int)) (i : Int) (min_index : Int) (j : Int) ,
+forall (PreH1 : ((Znth j cur (0 : Int)) < (Znth min_index cur (0 : Int)))) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Int) (input)) = n)) (PreH6 : (((@Zlength Int) (cur)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : ((i + 1) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur)) (PreH14 : (increasing ((@sublist Int) ((0 : Int)) (i) (cur)))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < i)) ∧ (i <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (cur) ((0 : Int))) <= ((@Znth Int) (q) (cur) ((0 : Int)))))) (PreH16 : (selection_minimum ((@sublist Int) (i) (j) (cur)) ((@Znth Int) (min_index) (cur) ((0 : Int))))) ,
+  (intArray.full a n cur)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "min_index" ) )) # Int |-> (j))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def optimized_selection_sort_safety_wit_8 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (cur : (List Int)) (i : Int) (min_index : Int) (j : Int) ,
 forall (PreH1 : ((Znth j cur (0 : Int)) >= (Znth min_index cur (0 : Int)))) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Int) (input)) = n)) (PreH6 : (((@Zlength Int) (cur)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : ((i + 1) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur)) (PreH14 : (increasing ((@sublist Int) ((0 : Int)) (i) (cur)))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < i)) ∧ (i <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (cur) ((0 : Int))) <= ((@Znth Int) (q) (cur) ((0 : Int)))))) (PreH16 : (selection_minimum ((@sublist Int) (i) (j) (cur)) ((@Znth Int) (min_index) (cur) ((0 : Int))))) ,
   (intArray.full a n cur)
   ** ((( &( "a" ) )) # Ptr |-> (a))
@@ -167,7 +180,20 @@ forall (PreH1 : ((Znth j cur (0 : Int)) >= (Znth min_index cur (0 : Int)))) (Pre
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def optimized_selection_sort_safety_wit_8 : Prop :=
+noncomputable def optimized_selection_sort_safety_wit_9 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (cur : (List Int)) (i : Int) (min_index : Int) (j : Int) ,
+forall (PreH1 : ((Znth j cur (0 : Int)) >= (Znth min_index cur (0 : Int)))) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Int) (input)) = n)) (PreH6 : (((@Zlength Int) (cur)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : ((i + 1) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur)) (PreH14 : (increasing ((@sublist Int) ((0 : Int)) (i) (cur)))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < i)) ∧ (i <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (cur) ((0 : Int))) <= ((@Znth Int) (q) (cur) ((0 : Int)))))) (PreH16 : (selection_minimum ((@sublist Int) (i) (j) (cur)) ((@Znth Int) (min_index) (cur) ((0 : Int))))) ,
+  (intArray.full a n cur)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "min_index" ) )) # Int |-> (min_index))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def optimized_selection_sort_safety_wit_10 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (cur : (List Int)) (i : Int) (min_index : Int) (j : Int) ,
 forall (PreH1 : (min_index ≠ i)) (PreH2 : (j >= n)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Int) (input)) = n)) (PreH6 : (((@Zlength Int) (cur)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : ((i + 1) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur)) (PreH14 : (increasing ((@sublist Int) ((0 : Int)) (i) (cur)))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < i)) ∧ (i <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (cur) ((0 : Int))) <= ((@Znth Int) (q) (cur) ((0 : Int)))))) (PreH16 : (selection_minimum ((@sublist Int) (i) (j) (cur)) ((@Znth Int) (min_index) (cur) ((0 : Int))))) ,
   (intArray.full a n ((@replace_Znth Int) (min_index) ((Znth i cur (0 : Int))) (((@replace_Znth Int) (i) ((Znth min_index cur (0 : Int))) (cur)))))
@@ -178,7 +204,18 @@ forall (PreH1 : (min_index ≠ i)) (PreH2 : (j >= n)) (PreH3 : ((0 : Int) <= n))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def optimized_selection_sort_safety_wit_9 : Prop :=
+noncomputable def optimized_selection_sort_safety_wit_11 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (cur : (List Int)) (i : Int) (min_index : Int) (j : Int) ,
+forall (PreH1 : (min_index ≠ i)) (PreH2 : (j >= n)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Int) (input)) = n)) (PreH6 : (((@Zlength Int) (cur)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : ((i + 1) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur)) (PreH14 : (increasing ((@sublist Int) ((0 : Int)) (i) (cur)))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < i)) ∧ (i <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (cur) ((0 : Int))) <= ((@Znth Int) (q) (cur) ((0 : Int)))))) (PreH16 : (selection_minimum ((@sublist Int) (i) (j) (cur)) ((@Znth Int) (min_index) (cur) ((0 : Int))))) ,
+  (intArray.full a n ((@replace_Znth Int) (min_index) ((Znth i cur (0 : Int))) (((@replace_Znth Int) (i) ((Znth min_index cur (0 : Int))) (cur)))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def optimized_selection_sort_safety_wit_12 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (cur : (List Int)) (i : Int) (min_index : Int) (j : Int) ,
 forall (PreH1 : (min_index = i)) (PreH2 : (j >= n)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Int) (input)) = n)) (PreH6 : (((@Zlength Int) (cur)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : ((i + 1) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur)) (PreH14 : (increasing ((@sublist Int) ((0 : Int)) (i) (cur)))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < i)) ∧ (i <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (cur) ((0 : Int))) <= ((@Znth Int) (q) (cur) ((0 : Int)))))) (PreH16 : (selection_minimum ((@sublist Int) (i) (j) (cur)) ((@Znth Int) (min_index) (cur) ((0 : Int))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -188,6 +225,17 @@ forall (PreH1 : (min_index = i)) (PreH2 : (j >= n)) (PreH3 : ((0 : Int) <= n)) (
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def optimized_selection_sort_safety_wit_13 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (cur : (List Int)) (i : Int) (min_index : Int) (j : Int) ,
+forall (PreH1 : (min_index = i)) (PreH2 : (j >= n)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : (((@Zlength Int) (input)) = n)) (PreH6 : (((@Zlength Int) (cur)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : ((i + 1) < n)) (PreH9 : (i <= min_index)) (PreH10 : (min_index < j)) (PreH11 : ((i + 1) <= j)) (PreH12 : (j <= n)) (PreH13 : (Permutation input cur)) (PreH14 : (increasing ((@sublist Int) ((0 : Int)) (i) (cur)))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < i)) ∧ (i <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (cur) ((0 : Int))) <= ((@Znth Int) (q) (cur) ((0 : Int)))))) (PreH16 : (selection_minimum ((@sublist Int) (i) (j) (cur)) ((@Znth Int) (min_index) (cur) ((0 : Int))))) ,
+  ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full a n cur)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def optimized_selection_sort_entail_wit_1 : Prop :=
   (
@@ -654,6 +702,10 @@ structure VC_Correct : Type where
   proof_of_optimized_selection_sort_safety_wit_7 : optimized_selection_sort_safety_wit_7
   proof_of_optimized_selection_sort_safety_wit_8 : optimized_selection_sort_safety_wit_8
   proof_of_optimized_selection_sort_safety_wit_9 : optimized_selection_sort_safety_wit_9
+  proof_of_optimized_selection_sort_safety_wit_10 : optimized_selection_sort_safety_wit_10
+  proof_of_optimized_selection_sort_safety_wit_11 : optimized_selection_sort_safety_wit_11
+  proof_of_optimized_selection_sort_safety_wit_12 : optimized_selection_sort_safety_wit_12
+  proof_of_optimized_selection_sort_safety_wit_13 : optimized_selection_sort_safety_wit_13
   proof_of_optimized_selection_sort_partial_solve_wit_1 : optimized_selection_sort_partial_solve_wit_1
   proof_of_optimized_selection_sort_partial_solve_wit_2 : optimized_selection_sort_partial_solve_wit_2
   proof_of_optimized_selection_sort_partial_solve_wit_3 : optimized_selection_sort_partial_solve_wit_3

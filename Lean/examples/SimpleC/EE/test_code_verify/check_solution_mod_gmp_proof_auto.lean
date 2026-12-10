@@ -70,6 +70,18 @@ theorem proof_of_check_solution_mod_gmp_safety_wit_21 : SimpleC.EE.test_code_ver
 theorem proof_of_check_solution_mod_gmp_safety_wit_22 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_22 := by
   sorry
 
+theorem proof_of_check_solution_mod_gmp_safety_wit_23 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_23 := by
+  sorry
+
+theorem proof_of_check_solution_mod_gmp_safety_wit_24 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_24 := by
+  sorry
+
+theorem proof_of_check_solution_mod_gmp_safety_wit_25 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_25 := by
+  sorry
+
+theorem proof_of_check_solution_mod_gmp_safety_wit_26 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_26 := by
+  sorry
+
 theorem proof_of_check_solution_mod_gmp_entail_wit_2_1 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_entail_wit_2_1 := by
   sorry
 

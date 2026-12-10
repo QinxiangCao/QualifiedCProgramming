@@ -37,6 +37,12 @@ theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P016_450A_jzzhu_and_children_goal.solver_safety_wit_11 := by
   sorry
 
+theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P016_450A_jzzhu_and_children_goal.solver_safety_wit_12 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P016_450A_jzzhu_and_children_goal.solver_safety_wit_13 := by
+  sorry
+
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P016_450A_jzzhu_and_children_goal.solver_partial_solve_wit_1 := by
   sorry
 

@@ -49,6 +49,15 @@ Proof. Admitted.
 Lemma proof_of_divide_safety_wit_15 : divide_safety_wit_15.
 Proof. Admitted.
 
+Lemma proof_of_divide_safety_wit_16 : divide_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_divide_safety_wit_17 : divide_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_divide_safety_wit_18 : divide_safety_wit_18.
+Proof. Admitted.
+
 Lemma proof_of_divide_entail_wit_2 : divide_entail_wit_2.
 Proof. Admitted.
 

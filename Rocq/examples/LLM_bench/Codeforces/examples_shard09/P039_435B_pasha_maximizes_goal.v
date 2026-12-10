@@ -3,6 +3,36 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P039_435B_pasha_maximizes_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i8; i32; i32], void)%ctype :=
+  fun F =>
+ALL (digits: (@list Z)),
+HoareFun ([ * i8; i32; i32], void)%ctype
+  (fun '((_ as d), ((_ as n), (_ as k))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 19) ”
+  &&  “ (0 <= k) ”
+  &&  “ (k <= 100) ”
+  &&  “ (n = ((@Zlength Z) (digits))) ”
+  &&  “ ((Znth 0 digits 0) <> 48) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((48 <= (Znth i digits 0)) /\ ((Znth i digits 0) <= 57))) ”
+  &&  (CharArray.full d (n + 1 ) ((@app Z) (digits) (((@cons Z) (0) ((@nil Z))))) )))
+  (fun '((_ as d), ((_ as n), (_ as k))) (_ : unit) =>
+  (EX (out: (@list Z)) ,
+  “ (Spec digits k out ) ”
+  &&  (CharArray.full d (n + 1 ) ((@app Z) (out) (((@cons Z) (0) ((@nil Z))))) )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -86,6 +116,20 @@ forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (cur: (@list Z)) (k_2: Z) (i: Z)
 .
 
 Definition solver_safety_wit_7 :=
+forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (cur: (@list Z)) (k_2: Z) (i: Z) (j: Z) (best: Z)  (PreH1 : ((Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0) > (Znth best ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : ((j - i ) <= k_2)) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 19)) (PreH6 : (0 < k_2)) (PreH7 : (k_2 <= k)) (PreH8 : (k <= 100)) (PreH9 : (n = ((@Zlength Z) (digits)))) (PreH10 : (((@Zlength Z) (cur)) = n)) (PreH11 : ((Znth 0 digits 0) <> 48)) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : ((i + 1 ) <= j)) (PreH17 : (j <= n)) (PreH18 : (j <= ((i + k_2 ) + 1 ))) (PreH19 : (i <= best)) (PreH20 : (best < j)) (PreH21 : (FirstMaximumPrefix cur i j best )) (PreH22 : (GreedyProgress digits k cur i k_2 )) (PreH23 : (GreedySelectionReady cur i k_2 )),
+  (CharArray.full d (n + 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k_2)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int  |-> j)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_8 :=
 forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (cur: (@list Z)) (k_2: Z) (i: Z) (j: Z) (best: Z)  (PreH1 : ((Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0) <= (Znth best ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : ((j - i ) <= k_2)) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 19)) (PreH6 : (0 < k_2)) (PreH7 : (k_2 <= k)) (PreH8 : (k <= 100)) (PreH9 : (n = ((@Zlength Z) (digits)))) (PreH10 : (((@Zlength Z) (cur)) = n)) (PreH11 : ((Znth 0 digits 0) <> 48)) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : ((i + 1 ) <= j)) (PreH17 : (j <= n)) (PreH18 : (j <= ((i + k_2 ) + 1 ))) (PreH19 : (i <= best)) (PreH20 : (best < j)) (PreH21 : (FirstMaximumPrefix cur i j best )) (PreH22 : (GreedyProgress digits k cur i k_2 )) (PreH23 : (GreedySelectionReady cur i k_2 )),
   (CharArray.full d (n + 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) )
   **  ((( &( "d" ) )) # Ptr  |-> d)
@@ -99,31 +143,15 @@ forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (cur: (@list Z)) (k_2: Z) (i: Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_8 :=
-forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (start_k: Z) (i: Z) (j: Z) (best: Z) (k_2: Z)  (PreH1 : (j > i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 19)) (PreH4 : (0 < start_k)) (PreH5 : (start_k <= k)) (PreH6 : (k <= 100)) (PreH7 : (n = ((@Zlength Z) (digits)))) (PreH8 : (((@Zlength Z) (before)) = n)) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p before 0)) /\ ((Znth p before 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= best)) (PreH18 : (best < n)) (PreH19 : ((best - i ) <= start_k)) (PreH20 : (k_2 = (start_k - (best - j ) ))) (PreH21 : (0 <= k_2)) (PreH22 : (k_2 <= start_k)) (PreH23 : (ReachableFirstMaximum before i start_k best )) (PreH24 : (GreedyProgress digits k before i start_k )) (PreH25 : (GreedySelectionReady before i start_k )) (PreH26 : (GreedyExchangeClosure before i start_k best )) (PreH27 : (cur = (move_left (before) (best) (j)))),
-  (CharArray.full d (n + 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) )
-  **  ((( &( "tmp" ) )) # Char  |-> (Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))
-  **  ((( &( "d" ) )) # Ptr  |-> d)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "best" ) )) # Int  |-> best)
-  **  ((( &( "k" ) )) # Int  |-> k_2)
-|--
-  “ ((j - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (j - 1 )) ”
-.
-
 Definition solver_safety_wit_9 :=
-forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (start_k: Z) (i: Z) (j: Z) (best: Z) (k_2: Z)  (PreH1 : (j > i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 19)) (PreH4 : (0 < start_k)) (PreH5 : (start_k <= k)) (PreH6 : (k <= 100)) (PreH7 : (n = ((@Zlength Z) (digits)))) (PreH8 : (((@Zlength Z) (before)) = n)) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p before 0)) /\ ((Znth p before 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= best)) (PreH18 : (best < n)) (PreH19 : ((best - i ) <= start_k)) (PreH20 : (k_2 = (start_k - (best - j ) ))) (PreH21 : (0 <= k_2)) (PreH22 : (k_2 <= start_k)) (PreH23 : (ReachableFirstMaximum before i start_k best )) (PreH24 : (GreedyProgress digits k before i start_k )) (PreH25 : (GreedySelectionReady before i start_k )) (PreH26 : (GreedyExchangeClosure before i start_k best )) (PreH27 : (cur = (move_left (before) (best) (j)))),
+forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (cur: (@list Z)) (k_2: Z) (i: Z) (j: Z) (best: Z)  (PreH1 : ((Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0) <= (Znth best ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : ((j - i ) <= k_2)) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 19)) (PreH6 : (0 < k_2)) (PreH7 : (k_2 <= k)) (PreH8 : (k <= 100)) (PreH9 : (n = ((@Zlength Z) (digits)))) (PreH10 : (((@Zlength Z) (cur)) = n)) (PreH11 : ((Znth 0 digits 0) <> 48)) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : ((i + 1 ) <= j)) (PreH17 : (j <= n)) (PreH18 : (j <= ((i + k_2 ) + 1 ))) (PreH19 : (i <= best)) (PreH20 : (best < j)) (PreH21 : (FirstMaximumPrefix cur i j best )) (PreH22 : (GreedyProgress digits k cur i k_2 )) (PreH23 : (GreedySelectionReady cur i k_2 )),
   (CharArray.full d (n + 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) )
-  **  ((( &( "tmp" ) )) # Char  |-> (Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))
   **  ((( &( "d" ) )) # Ptr  |-> d)
   **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k_2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "best" ) )) # Int  |-> best)
-  **  ((( &( "k" ) )) # Int  |-> k_2)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -131,7 +159,7 @@ forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list
 
 Definition solver_safety_wit_10 :=
 forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (start_k: Z) (i: Z) (j: Z) (best: Z) (k_2: Z)  (PreH1 : (j > i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 19)) (PreH4 : (0 < start_k)) (PreH5 : (start_k <= k)) (PreH6 : (k <= 100)) (PreH7 : (n = ((@Zlength Z) (digits)))) (PreH8 : (((@Zlength Z) (before)) = n)) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p before 0)) /\ ((Znth p before 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= best)) (PreH18 : (best < n)) (PreH19 : ((best - i ) <= start_k)) (PreH20 : (k_2 = (start_k - (best - j ) ))) (PreH21 : (0 <= k_2)) (PreH22 : (k_2 <= start_k)) (PreH23 : (ReachableFirstMaximum before i start_k best )) (PreH24 : (GreedyProgress digits k before i start_k )) (PreH25 : (GreedySelectionReady before i start_k )) (PreH26 : (GreedyExchangeClosure before i start_k best )) (PreH27 : (cur = (move_left (before) (best) (j)))),
-  (CharArray.full d (n + 1 ) ((@replace_Znth Z) (j) ((Znth (j - 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0)) (((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))))) )
+  (CharArray.full d (n + 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) )
   **  ((( &( "tmp" ) )) # Char  |-> (Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))
   **  ((( &( "d" ) )) # Ptr  |-> d)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -146,7 +174,7 @@ forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list
 
 Definition solver_safety_wit_11 :=
 forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (start_k: Z) (i: Z) (j: Z) (best: Z) (k_2: Z)  (PreH1 : (j > i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 19)) (PreH4 : (0 < start_k)) (PreH5 : (start_k <= k)) (PreH6 : (k <= 100)) (PreH7 : (n = ((@Zlength Z) (digits)))) (PreH8 : (((@Zlength Z) (before)) = n)) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p before 0)) /\ ((Znth p before 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= best)) (PreH18 : (best < n)) (PreH19 : ((best - i ) <= start_k)) (PreH20 : (k_2 = (start_k - (best - j ) ))) (PreH21 : (0 <= k_2)) (PreH22 : (k_2 <= start_k)) (PreH23 : (ReachableFirstMaximum before i start_k best )) (PreH24 : (GreedyProgress digits k before i start_k )) (PreH25 : (GreedySelectionReady before i start_k )) (PreH26 : (GreedyExchangeClosure before i start_k best )) (PreH27 : (cur = (move_left (before) (best) (j)))),
-  (CharArray.full d (n + 1 ) ((@replace_Znth Z) (j) ((Znth (j - 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0)) (((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))))) )
+  (CharArray.full d (n + 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) )
   **  ((( &( "tmp" ) )) # Char  |-> (Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))
   **  ((( &( "d" ) )) # Ptr  |-> d)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -161,6 +189,36 @@ forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list
 
 Definition solver_safety_wit_12 :=
 forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (start_k: Z) (i: Z) (j: Z) (best: Z) (k_2: Z)  (PreH1 : (j > i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 19)) (PreH4 : (0 < start_k)) (PreH5 : (start_k <= k)) (PreH6 : (k <= 100)) (PreH7 : (n = ((@Zlength Z) (digits)))) (PreH8 : (((@Zlength Z) (before)) = n)) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p before 0)) /\ ((Znth p before 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= best)) (PreH18 : (best < n)) (PreH19 : ((best - i ) <= start_k)) (PreH20 : (k_2 = (start_k - (best - j ) ))) (PreH21 : (0 <= k_2)) (PreH22 : (k_2 <= start_k)) (PreH23 : (ReachableFirstMaximum before i start_k best )) (PreH24 : (GreedyProgress digits k before i start_k )) (PreH25 : (GreedySelectionReady before i start_k )) (PreH26 : (GreedyExchangeClosure before i start_k best )) (PreH27 : (cur = (move_left (before) (best) (j)))),
+  (CharArray.full d (n + 1 ) ((@replace_Znth Z) (j) ((Znth (j - 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0)) (((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "tmp" ) )) # Char  |-> (Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  ((( &( "k" ) )) # Int  |-> k_2)
+|--
+  “ ((j - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (j - 1 )) ”
+.
+
+Definition solver_safety_wit_13 :=
+forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (start_k: Z) (i: Z) (j: Z) (best: Z) (k_2: Z)  (PreH1 : (j > i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 19)) (PreH4 : (0 < start_k)) (PreH5 : (start_k <= k)) (PreH6 : (k <= 100)) (PreH7 : (n = ((@Zlength Z) (digits)))) (PreH8 : (((@Zlength Z) (before)) = n)) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p before 0)) /\ ((Znth p before 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= best)) (PreH18 : (best < n)) (PreH19 : ((best - i ) <= start_k)) (PreH20 : (k_2 = (start_k - (best - j ) ))) (PreH21 : (0 <= k_2)) (PreH22 : (k_2 <= start_k)) (PreH23 : (ReachableFirstMaximum before i start_k best )) (PreH24 : (GreedyProgress digits k before i start_k )) (PreH25 : (GreedySelectionReady before i start_k )) (PreH26 : (GreedyExchangeClosure before i start_k best )) (PreH27 : (cur = (move_left (before) (best) (j)))),
+  (CharArray.full d (n + 1 ) ((@replace_Znth Z) (j) ((Znth (j - 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0)) (((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))))) )
+  **  ((( &( "tmp" ) )) # Char  |-> (Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  ((( &( "k" ) )) # Int  |-> k_2)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_14 :=
+forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (start_k: Z) (i: Z) (j: Z) (best: Z) (k_2: Z)  (PreH1 : (j > i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 19)) (PreH4 : (0 < start_k)) (PreH5 : (start_k <= k)) (PreH6 : (k <= 100)) (PreH7 : (n = ((@Zlength Z) (digits)))) (PreH8 : (((@Zlength Z) (before)) = n)) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p before 0)) /\ ((Znth p before 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= best)) (PreH18 : (best < n)) (PreH19 : ((best - i ) <= start_k)) (PreH20 : (k_2 = (start_k - (best - j ) ))) (PreH21 : (0 <= k_2)) (PreH22 : (k_2 <= start_k)) (PreH23 : (ReachableFirstMaximum before i start_k best )) (PreH24 : (GreedyProgress digits k before i start_k )) (PreH25 : (GreedySelectionReady before i start_k )) (PreH26 : (GreedyExchangeClosure before i start_k best )) (PreH27 : (cur = (move_left (before) (best) (j)))),
   (CharArray.full d (n + 1 ) ((@replace_Znth Z) ((j - 1 )) ((Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0)) (((@replace_Znth Z) (j) ((Znth (j - 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0)) (((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))))))) )
   **  ((( &( "tmp" ) )) # Char  |-> (Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))
   **  ((( &( "d" ) )) # Ptr  |-> d)
@@ -174,7 +232,22 @@ forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list
   &&  “ ((INT_MIN) <= (k_2 - 1 )) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_15 :=
+forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (start_k: Z) (i: Z) (j: Z) (best: Z) (k_2: Z)  (PreH1 : (j > i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 19)) (PreH4 : (0 < start_k)) (PreH5 : (start_k <= k)) (PreH6 : (k <= 100)) (PreH7 : (n = ((@Zlength Z) (digits)))) (PreH8 : (((@Zlength Z) (before)) = n)) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p before 0)) /\ ((Znth p before 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= best)) (PreH18 : (best < n)) (PreH19 : ((best - i ) <= start_k)) (PreH20 : (k_2 = (start_k - (best - j ) ))) (PreH21 : (0 <= k_2)) (PreH22 : (k_2 <= start_k)) (PreH23 : (ReachableFirstMaximum before i start_k best )) (PreH24 : (GreedyProgress digits k before i start_k )) (PreH25 : (GreedySelectionReady before i start_k )) (PreH26 : (GreedyExchangeClosure before i start_k best )) (PreH27 : (cur = (move_left (before) (best) (j)))),
+  (CharArray.full d (n + 1 ) ((@replace_Znth Z) ((j - 1 )) ((Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0)) (((@replace_Znth Z) (j) ((Znth (j - 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0)) (((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))))))) )
+  **  ((( &( "tmp" ) )) # Char  |-> (Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  ((( &( "k" ) )) # Int  |-> k_2)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_16 :=
 forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (start_k: Z) (i: Z) (j: Z) (best: Z) (k_2: Z)  (PreH1 : (j > i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 19)) (PreH4 : (0 < start_k)) (PreH5 : (start_k <= k)) (PreH6 : (k <= 100)) (PreH7 : (n = ((@Zlength Z) (digits)))) (PreH8 : (((@Zlength Z) (before)) = n)) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p before 0)) /\ ((Znth p before 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= best)) (PreH18 : (best < n)) (PreH19 : ((best - i ) <= start_k)) (PreH20 : (k_2 = (start_k - (best - j ) ))) (PreH21 : (0 <= k_2)) (PreH22 : (k_2 <= start_k)) (PreH23 : (ReachableFirstMaximum before i start_k best )) (PreH24 : (GreedyProgress digits k before i start_k )) (PreH25 : (GreedySelectionReady before i start_k )) (PreH26 : (GreedyExchangeClosure before i start_k best )) (PreH27 : (cur = (move_left (before) (best) (j)))),
   (CharArray.full d (n + 1 ) ((@replace_Znth Z) ((j - 1 )) ((Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0)) (((@replace_Znth Z) (j) ((Znth (j - 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0)) (((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))))))) )
   **  ((( &( "d" ) )) # Ptr  |-> d)
@@ -188,7 +261,21 @@ forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list
   &&  “ ((INT_MIN) <= (j - 1 )) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_17 :=
+forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (start_k: Z) (i: Z) (j: Z) (best: Z) (k_2: Z)  (PreH1 : (j > i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 19)) (PreH4 : (0 < start_k)) (PreH5 : (start_k <= k)) (PreH6 : (k <= 100)) (PreH7 : (n = ((@Zlength Z) (digits)))) (PreH8 : (((@Zlength Z) (before)) = n)) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p before 0)) /\ ((Znth p before 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= best)) (PreH18 : (best < n)) (PreH19 : ((best - i ) <= start_k)) (PreH20 : (k_2 = (start_k - (best - j ) ))) (PreH21 : (0 <= k_2)) (PreH22 : (k_2 <= start_k)) (PreH23 : (ReachableFirstMaximum before i start_k best )) (PreH24 : (GreedyProgress digits k before i start_k )) (PreH25 : (GreedySelectionReady before i start_k )) (PreH26 : (GreedyExchangeClosure before i start_k best )) (PreH27 : (cur = (move_left (before) (best) (j)))),
+  (CharArray.full d (n + 1 ) ((@replace_Znth Z) ((j - 1 )) ((Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0)) (((@replace_Znth Z) (j) ((Znth (j - 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0)) (((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))))))) )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  ((( &( "k" ) )) # Int  |-> (k_2 - 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_18 :=
 forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (start_k: Z) (i: Z) (j: Z) (best: Z) (k_2: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 19)) (PreH4 : (0 < start_k)) (PreH5 : (start_k <= k)) (PreH6 : (k <= 100)) (PreH7 : (n = ((@Zlength Z) (digits)))) (PreH8 : (((@Zlength Z) (before)) = n)) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p before 0)) /\ ((Znth p before 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= best)) (PreH18 : (best < n)) (PreH19 : ((best - i ) <= start_k)) (PreH20 : (k_2 = (start_k - (best - j ) ))) (PreH21 : (0 <= k_2)) (PreH22 : (k_2 <= start_k)) (PreH23 : (ReachableFirstMaximum before i start_k best )) (PreH24 : (GreedyProgress digits k before i start_k )) (PreH25 : (GreedySelectionReady before i start_k )) (PreH26 : (GreedyExchangeClosure before i start_k best )) (PreH27 : (cur = (move_left (before) (best) (j)))),
   ((( &( "d" ) )) # Ptr  |-> d)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -198,6 +285,18 @@ forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_19 :=
+forall (digits: (@list Z)) (d: Z) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (start_k: Z) (i: Z) (j: Z) (best: Z) (k_2: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 19)) (PreH4 : (0 < start_k)) (PreH5 : (start_k <= k)) (PreH6 : (k <= 100)) (PreH7 : (n = ((@Zlength Z) (digits)))) (PreH8 : (((@Zlength Z) (before)) = n)) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p before 0)) /\ ((Znth p before 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= best)) (PreH18 : (best < n)) (PreH19 : ((best - i ) <= start_k)) (PreH20 : (k_2 = (start_k - (best - j ) ))) (PreH21 : (0 <= k_2)) (PreH22 : (k_2 <= start_k)) (PreH23 : (ReachableFirstMaximum before i start_k best )) (PreH24 : (GreedyProgress digits k before i start_k )) (PreH25 : (GreedySelectionReady before i start_k )) (PreH26 : (GreedyExchangeClosure before i start_k best )) (PreH27 : (cur = (move_left (before) (best) (j)))),
+  ((( &( "d" ) )) # Ptr  |-> d)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "k" ) )) # Int  |-> k_2)
+  **  (CharArray.full d (n + 1 ) ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -228,7 +327,6 @@ forall (digits: (@list Z)) (n: Z) (k: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 19))
 |--
   “ (GreedySelectionReady digits 0 k ) ”
   &&  “ (GreedyProgress digits k digits 0 k ) ”
-  &&  “ forall (p : Z), (((0 <= p) /\ (p < ((@Zlength Z) (digits)))) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57))) ”
   &&  emp
 ).
 
@@ -240,11 +338,6 @@ forall (digits: (@list Z)) (n: Z) (k: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 19))
 Definition solver_entail_wit_1_split_goal_2 :=
 forall (digits: (@list Z)) (n: Z) (k: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 19)) (PreH3 : (0 <= k)) (PreH4 : (k <= 100)) (PreH5 : (n = ((@Zlength Z) (digits)))) (PreH6 : ((Znth 0 digits 0) <> 48)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((48 <= (Znth i digits 0)) /\ ((Znth i digits 0) <= 57)))),
   (GreedyProgress digits k digits 0 k )
-.
-
-Definition solver_entail_wit_1_split_goal_3 :=
-forall (digits: (@list Z)) (n: Z) (k: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 19)) (PreH3 : (0 <= k)) (PreH4 : (k <= 100)) (PreH5 : (n = ((@Zlength Z) (digits)))) (PreH6 : ((Znth 0 digits 0) <> 48)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((48 <= (Znth i digits 0)) /\ ((Znth i digits 0) <= 57)))),
-  forall (p : Z), (((0 <= p) /\ (p < ((@Zlength Z) (digits)))) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))
 .
 
 Definition solver_entail_wit_2 :=
@@ -280,18 +373,12 @@ forall (digits: (@list Z)) (n: Z) (k: Z) (cur: (@list Z)) (k_2: Z) (i: Z)  (PreH
   TT && emp 
 |--
   “ (FirstMaximumPrefix cur i (i + 1 ) i ) ”
-  &&  “ forall (p : Z), (((0 <= p) /\ (p < ((@Zlength Z) (digits)))) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_2_split_goal_1 :=
 forall (digits: (@list Z)) (n: Z) (k: Z) (cur: (@list Z)) (k_2: Z) (i: Z)  (PreH1 : (k_2 > 0)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 19)) (PreH5 : (0 <= k_2)) (PreH6 : (k_2 <= k)) (PreH7 : (k <= 100)) (PreH8 : (n = ((@Zlength Z) (digits)))) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (GreedyProgress digits k cur i k_2 )) (PreH16 : (GreedySelectionReady cur i k_2 )),
   (FirstMaximumPrefix cur i (i + 1 ) i )
-.
-
-Definition solver_entail_wit_2_split_goal_2 :=
-forall (digits: (@list Z)) (n: Z) (k: Z) (cur: (@list Z)) (k_2: Z) (i: Z)  (PreH1 : (k_2 > 0)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 19)) (PreH5 : (0 <= k_2)) (PreH6 : (k_2 <= k)) (PreH7 : (k <= 100)) (PreH8 : (n = ((@Zlength Z) (digits)))) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (GreedyProgress digits k cur i k_2 )) (PreH16 : (GreedySelectionReady cur i k_2 )),
-  forall (p : Z), (((0 <= p) /\ (p < ((@Zlength Z) (digits)))) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))
 .
 
 Definition solver_entail_wit_3_1 :=
@@ -327,18 +414,12 @@ forall (digits: (@list Z)) (n: Z) (k: Z) (cur: (@list Z)) (k_2: Z) (i: Z) (j: Z)
   TT && emp 
 |--
   “ (FirstMaximumPrefix cur i (j + 1 ) j ) ”
-  &&  “ forall (p : Z), (((0 <= p) /\ (p < ((@Zlength Z) (digits)))) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_3_1_split_goal_1 :=
 forall (digits: (@list Z)) (n: Z) (k: Z) (cur: (@list Z)) (k_2: Z) (i: Z) (j: Z) (best: Z)  (PreH1 : ((Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0) > (Znth best ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : ((j - i ) <= k_2)) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 19)) (PreH6 : (0 < k_2)) (PreH7 : (k_2 <= k)) (PreH8 : (k <= 100)) (PreH9 : (n = ((@Zlength Z) (digits)))) (PreH10 : (((@Zlength Z) (cur)) = n)) (PreH11 : ((Znth 0 digits 0) <> 48)) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : ((i + 1 ) <= j)) (PreH17 : (j <= n)) (PreH18 : (j <= ((i + k_2 ) + 1 ))) (PreH19 : (i <= best)) (PreH20 : (best < j)) (PreH21 : (FirstMaximumPrefix cur i j best )) (PreH22 : (GreedyProgress digits k cur i k_2 )) (PreH23 : (GreedySelectionReady cur i k_2 )),
   (FirstMaximumPrefix cur i (j + 1 ) j )
-.
-
-Definition solver_entail_wit_3_1_split_goal_2 :=
-forall (digits: (@list Z)) (n: Z) (k: Z) (cur: (@list Z)) (k_2: Z) (i: Z) (j: Z) (best: Z)  (PreH1 : ((Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0) > (Znth best ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : ((j - i ) <= k_2)) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 19)) (PreH6 : (0 < k_2)) (PreH7 : (k_2 <= k)) (PreH8 : (k <= 100)) (PreH9 : (n = ((@Zlength Z) (digits)))) (PreH10 : (((@Zlength Z) (cur)) = n)) (PreH11 : ((Znth 0 digits 0) <> 48)) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : ((i + 1 ) <= j)) (PreH17 : (j <= n)) (PreH18 : (j <= ((i + k_2 ) + 1 ))) (PreH19 : (i <= best)) (PreH20 : (best < j)) (PreH21 : (FirstMaximumPrefix cur i j best )) (PreH22 : (GreedyProgress digits k cur i k_2 )) (PreH23 : (GreedySelectionReady cur i k_2 )),
-  forall (p : Z), (((0 <= p) /\ (p < ((@Zlength Z) (digits)))) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))
 .
 
 Definition solver_entail_wit_3_2 :=
@@ -374,18 +455,12 @@ forall (digits: (@list Z)) (n: Z) (k: Z) (cur: (@list Z)) (k_2: Z) (i: Z) (j: Z)
   TT && emp 
 |--
   “ (FirstMaximumPrefix cur i (j + 1 ) best ) ”
-  &&  “ forall (p : Z), (((0 <= p) /\ (p < ((@Zlength Z) (digits)))) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_3_2_split_goal_1 :=
 forall (digits: (@list Z)) (n: Z) (k: Z) (cur: (@list Z)) (k_2: Z) (i: Z) (j: Z) (best: Z)  (PreH1 : ((Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0) <= (Znth best ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : ((j - i ) <= k_2)) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 19)) (PreH6 : (0 < k_2)) (PreH7 : (k_2 <= k)) (PreH8 : (k <= 100)) (PreH9 : (n = ((@Zlength Z) (digits)))) (PreH10 : (((@Zlength Z) (cur)) = n)) (PreH11 : ((Znth 0 digits 0) <> 48)) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : ((i + 1 ) <= j)) (PreH17 : (j <= n)) (PreH18 : (j <= ((i + k_2 ) + 1 ))) (PreH19 : (i <= best)) (PreH20 : (best < j)) (PreH21 : (FirstMaximumPrefix cur i j best )) (PreH22 : (GreedyProgress digits k cur i k_2 )) (PreH23 : (GreedySelectionReady cur i k_2 )),
   (FirstMaximumPrefix cur i (j + 1 ) best )
-.
-
-Definition solver_entail_wit_3_2_split_goal_2 :=
-forall (digits: (@list Z)) (n: Z) (k: Z) (cur: (@list Z)) (k_2: Z) (i: Z) (j: Z) (best: Z)  (PreH1 : ((Znth j ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0) <= (Znth best ((@app Z) (cur) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : ((j - i ) <= k_2)) (PreH3 : (j < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 19)) (PreH6 : (0 < k_2)) (PreH7 : (k_2 <= k)) (PreH8 : (k <= 100)) (PreH9 : (n = ((@Zlength Z) (digits)))) (PreH10 : (((@Zlength Z) (cur)) = n)) (PreH11 : ((Znth 0 digits 0) <> 48)) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : ((i + 1 ) <= j)) (PreH17 : (j <= n)) (PreH18 : (j <= ((i + k_2 ) + 1 ))) (PreH19 : (i <= best)) (PreH20 : (best < j)) (PreH21 : (FirstMaximumPrefix cur i j best )) (PreH22 : (GreedyProgress digits k cur i k_2 )) (PreH23 : (GreedySelectionReady cur i k_2 )),
-  forall (p : Z), (((0 <= p) /\ (p < ((@Zlength Z) (digits)))) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))
 .
 
 Definition solver_entail_wit_4_1 :=
@@ -590,7 +665,6 @@ forall (digits: (@list Z)) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (s
 |--
   “ (GreedySelectionReady cur (i + 1 ) (start_k - (best - j ) ) ) ”
   &&  “ (GreedyProgress digits k cur (i + 1 ) (start_k - (best - j ) ) ) ”
-  &&  “ forall (p : Z), (((0 <= p) /\ (p < ((@Zlength Z) (digits)))) -> ((48 <= (Znth p (move_left (before) (best) (j)) 0)) /\ ((Znth p (move_left (before) (best) (j)) 0) <= 57))) ”
   &&  “ (((@Zlength Z) (cur)) = n) ”
   &&  emp
 ).
@@ -606,11 +680,6 @@ forall (digits: (@list Z)) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (s
 .
 
 Definition solver_entail_wit_6_split_goal_3 :=
-forall (digits: (@list Z)) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (start_k: Z) (i: Z) (j: Z) (best: Z) (k_2: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 19)) (PreH4 : (0 < start_k)) (PreH5 : (start_k <= k)) (PreH6 : (k <= 100)) (PreH7 : (n = ((@Zlength Z) (digits)))) (PreH8 : (((@Zlength Z) (before)) = n)) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p before 0)) /\ ((Znth p before 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= best)) (PreH18 : (best < n)) (PreH19 : ((best - i ) <= start_k)) (PreH20 : (k_2 = (start_k - (best - j ) ))) (PreH21 : (0 <= k_2)) (PreH22 : (k_2 <= start_k)) (PreH23 : (ReachableFirstMaximum before i start_k best )) (PreH24 : (GreedyProgress digits k before i start_k )) (PreH25 : (GreedySelectionReady before i start_k )) (PreH26 : (GreedyExchangeClosure before i start_k best )) (PreH27 : (cur = (move_left (before) (best) (j)))),
-  forall (p : Z), (((0 <= p) /\ (p < ((@Zlength Z) (digits)))) -> ((48 <= (Znth p (move_left (before) (best) (j)) 0)) /\ ((Znth p (move_left (before) (best) (j)) 0) <= 57)))
-.
-
-Definition solver_entail_wit_6_split_goal_4 :=
 forall (digits: (@list Z)) (n: Z) (k: Z) (before: (@list Z)) (cur: (@list Z)) (start_k: Z) (i: Z) (j: Z) (best: Z) (k_2: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= n)) (PreH3 : (n <= 19)) (PreH4 : (0 < start_k)) (PreH5 : (start_k <= k)) (PreH6 : (k <= 100)) (PreH7 : (n = ((@Zlength Z) (digits)))) (PreH8 : (((@Zlength Z) (before)) = n)) (PreH9 : (((@Zlength Z) (cur)) = n)) (PreH10 : ((Znth 0 digits 0) <> 48)) (PreH11 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p digits 0)) /\ ((Znth p digits 0) <= 57)))) (PreH12 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p before 0)) /\ ((Znth p before 0) <= 57)))) (PreH13 : forall (p : Z), (((0 <= p) /\ (p < n)) -> ((48 <= (Znth p cur 0)) /\ ((Znth p cur 0) <= 57)))) (PreH14 : (0 <= i)) (PreH15 : (i < n)) (PreH16 : (i <= j)) (PreH17 : (j <= best)) (PreH18 : (best < n)) (PreH19 : ((best - i ) <= start_k)) (PreH20 : (k_2 = (start_k - (best - j ) ))) (PreH21 : (0 <= k_2)) (PreH22 : (k_2 <= start_k)) (PreH23 : (ReachableFirstMaximum before i start_k best )) (PreH24 : (GreedyProgress digits k before i start_k )) (PreH25 : (GreedySelectionReady before i start_k )) (PreH26 : (GreedyExchangeClosure before i start_k best )) (PreH27 : (cur = (move_left (before) (best) (j)))),
   (((@Zlength Z) (cur)) = n)
 .
@@ -876,6 +945,11 @@ Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
 Axiom proof_of_solver_safety_wit_12 : solver_safety_wit_12.
 Axiom proof_of_solver_safety_wit_13 : solver_safety_wit_13.
 Axiom proof_of_solver_safety_wit_14 : solver_safety_wit_14.
+Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
+Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
+Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
+Axiom proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Axiom proof_of_solver_safety_wit_19 : solver_safety_wit_19.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3_1 : solver_entail_wit_3_1.

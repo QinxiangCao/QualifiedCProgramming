@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Require Import GraphLib.graph_basic.
 Require Import GraphLib.reachable.vpath.
@@ -83,7 +82,7 @@ Definition Spec (n d h : Z) (out : option (list (Z * Z))) : Prop :=
   (exists e, out = Some e /\ ValidRememberedTree n d h e) \/
   (out = None /\ forall e, ~ ValidRememberedTree n d h e).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma last_in__constructive_returns : forall {A : Type} (l : list A) d,
   l <> nil -> In (last l d) l.
 Proof.

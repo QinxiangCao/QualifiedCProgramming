@@ -136,6 +136,19 @@ forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (
 
 noncomputable def sort_safety_wit_5 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (output_mixed : (List (Option Int))) (count_mixed : (List (Option Int))) (value : Int) ,
+forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH6 : (((@Zlength (Option Int)) (count_mixed)) = 100)) (PreH7 : ((0 : Int) <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH10 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH11 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH12 : (CountingZeroedPrefix count_mixed value)) ,
+  (intArray.mixed_full ( &( "count" ) ) 100 ((@replace_Znth (Option Int)) (value) (((@Option.some Int) ((0 : Int)))) (count_mixed)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "value" ) )) # Int |-> (value))
+  ** (intArray.full a n input)
+  ** (intArray.mixed_full ( &( "output" ) ) 100 output_mixed)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def sort_safety_wit_6 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (output_mixed : (List (Option Int))) (count_mixed : (List (Option Int))) (value : Int) ,
 forall (PreH1 : (value >= 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH6 : (((@Zlength (Option Int)) (count_mixed)) = 100)) (PreH7 : ((0 : Int) <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH10 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH11 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH12 : (CountingZeroedPrefix count_mixed value)) ,
   ((( &( "i" ) )) # Int |->_)
   ** ((( &( "a" ) )) # Ptr |-> (a))
@@ -147,7 +160,7 @@ forall (PreH1 : (value >= 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def sort_safety_wit_6 : Prop :=
+noncomputable def sort_safety_wit_7 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (output_mixed : (List (Option Int))) (i : Int) ,
 forall (PreH1 : ((0 : Int) <= (Znth i input (0 : Int)))) (PreH2 : ((Znth i input (0 : Int)) < 100)) (PreH3 : ((0 : Int) <= (Znth (Znth i input (0 : Int)) counts (0 : Int)))) (PreH4 : ((Znth (Znth i input (0 : Int)) counts (0 : Int)) < 100)) (PreH5 : (n <= INT_MAX)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= n)) (PreH9 : (n <= 100)) (PreH10 : (((@Zlength Int) (input)) = n)) (PreH11 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH12 : (((@Zlength Int) (counts)) = 100)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH16 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH19 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH20 : (CountingHistogramPrefix input counts i)) ,
   (intArray.full ( &( "count" ) ) 100 counts)
@@ -160,7 +173,20 @@ forall (PreH1 : ((0 : Int) <= (Znth i input (0 : Int)))) (PreH2 : ((Znth i input
   “ (((Znth (Znth i input (0 : Int)) counts (0 : Int)) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth (Znth i input (0 : Int)) counts (0 : Int)) + 1)) ”
 
-noncomputable def sort_safety_wit_7 : Prop :=
+noncomputable def sort_safety_wit_8 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (output_mixed : (List (Option Int))) (i : Int) ,
+forall (PreH1 : ((0 : Int) <= (Znth i input (0 : Int)))) (PreH2 : ((Znth i input (0 : Int)) < 100)) (PreH3 : ((0 : Int) <= (Znth (Znth i input (0 : Int)) counts (0 : Int)))) (PreH4 : ((Znth (Znth i input (0 : Int)) counts (0 : Int)) < 100)) (PreH5 : (n <= INT_MAX)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= n)) (PreH9 : (n <= 100)) (PreH10 : (((@Zlength Int) (input)) = n)) (PreH11 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH12 : (((@Zlength Int) (counts)) = 100)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH16 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH19 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH20 : (CountingHistogramPrefix input counts i)) ,
+  (intArray.full ( &( "count" ) ) 100 counts)
+  ** (intArray.full a n input)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.mixed_full ( &( "output" ) ) 100 output_mixed)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def sort_safety_wit_9 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (output_mixed : (List (Option Int))) (i : Int) ,
 forall (PreH1 : ((0 : Int) <= (Znth i input (0 : Int)))) (PreH2 : ((Znth i input (0 : Int)) < 100)) (PreH3 : ((0 : Int) <= (Znth (Znth i input (0 : Int)) counts (0 : Int)))) (PreH4 : ((Znth (Znth i input (0 : Int)) counts (0 : Int)) < 100)) (PreH5 : (n <= INT_MAX)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= n)) (PreH9 : (n <= 100)) (PreH10 : (((@Zlength Int) (input)) = n)) (PreH11 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH12 : (((@Zlength Int) (counts)) = 100)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH16 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH19 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH20 : (CountingHistogramPrefix input counts i)) ,
   (intArray.full ( &( "count" ) ) 100 ((@replace_Znth Int) ((Znth i input (0 : Int))) (((Znth (Znth i input (0 : Int)) counts (0 : Int)) + 1)) (counts)))
@@ -173,7 +199,20 @@ forall (PreH1 : ((0 : Int) <= (Znth i input (0 : Int)))) (PreH2 : ((Znth i input
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def sort_safety_wit_8 : Prop :=
+noncomputable def sort_safety_wit_10 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (counts : (List Int)) (output_mixed : (List (Option Int))) (i : Int) ,
+forall (PreH1 : ((0 : Int) <= (Znth i input (0 : Int)))) (PreH2 : ((Znth i input (0 : Int)) < 100)) (PreH3 : ((0 : Int) <= (Znth (Znth i input (0 : Int)) counts (0 : Int)))) (PreH4 : ((Znth (Znth i input (0 : Int)) counts (0 : Int)) < 100)) (PreH5 : (n <= INT_MAX)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= n)) (PreH9 : (n <= 100)) (PreH10 : (((@Zlength Int) (input)) = n)) (PreH11 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH12 : (((@Zlength Int) (counts)) = 100)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH16 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH19 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH20 : (CountingHistogramPrefix input counts i)) ,
+  (intArray.full ( &( "count" ) ) 100 ((@replace_Znth Int) ((Znth i input (0 : Int))) (((Znth (Znth i input (0 : Int)) counts (0 : Int)) + 1)) (counts)))
+  ** (intArray.full a n input)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.mixed_full ( &( "output" ) ) 100 output_mixed)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def sort_safety_wit_11 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (output_mixed : (List (Option Int))) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Int) (counts)) = 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH10 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH13 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH14 : (CountingHistogramPrefix input counts i)) ,
   ((( &( "value" ) )) # Int |->_)
@@ -186,7 +225,7 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def sort_safety_wit_9 : Prop :=
+noncomputable def sort_safety_wit_12 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (output_mixed : (List (Option Int))) (positions : (List Int)) (value : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= 100)) (PreH3 : (((@Zlength Int) (input)) = n)) (PreH4 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH5 : (((@Zlength Int) (positions)) = 100)) (PreH6 : (1 <= value)) (PreH7 : (value <= 100)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH9 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH12 : ((value < 100) -> (((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int))) <= n))) (PreH13 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH14 : (CountingCumulativeState input positions value)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -199,7 +238,7 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= 100)) (PreH3 : (((@Zlength Int)
   “ (100 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 100) ”
 
-noncomputable def sort_safety_wit_10 : Prop :=
+noncomputable def sort_safety_wit_13 : Prop :=
   (
 forall (input : (List Int)) (a : Int) (n : Int) (output_mixed : (List (Option Int))) (positions : (List Int)) (value : Int) ,
 forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Int) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH10 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH13 : ((value < 100) -> (((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int))) <= n))) (PreH14 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH15 : (CountingCumulativeState input positions value)) ,
@@ -227,7 +266,7 @@ forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (
   “ ((INT_MIN) <= ((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int)))) ”
 )
 
-noncomputable def sort_safety_wit_10_split_goal_1 : Prop :=
+noncomputable def sort_safety_wit_13_split_goal_1 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (output_mixed : (List (Option Int))) (positions : (List Int)) (value : Int) ,
 forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Int) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH10 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH13 : ((value < 100) -> (((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int))) <= n))) (PreH14 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH15 : (CountingCumulativeState input positions value)) ,
   (intArray.full ( &( "count" ) ) 100 positions)
@@ -239,7 +278,7 @@ forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (
 |--
   “ (((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int))) <= INT_MAX) ”
 
-noncomputable def sort_safety_wit_10_split_goal_2 : Prop :=
+noncomputable def sort_safety_wit_13_split_goal_2 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (output_mixed : (List (Option Int))) (positions : (List Int)) (value : Int) ,
 forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Int) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH10 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH13 : ((value < 100) -> (((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int))) <= n))) (PreH14 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH15 : (CountingCumulativeState input positions value)) ,
   (intArray.full ( &( "count" ) ) 100 positions)
@@ -251,7 +290,7 @@ forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (
 |--
   “ ((INT_MIN) <= ((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int)))) ”
 
-noncomputable def sort_safety_wit_11 : Prop :=
+noncomputable def sort_safety_wit_14 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (output_mixed : (List (Option Int))) (positions : (List Int)) (value : Int) ,
 forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Int) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH10 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH13 : ((value < 100) -> (((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int))) <= n))) (PreH14 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH15 : (CountingCumulativeState input positions value)) ,
   (intArray.full ( &( "count" ) ) 100 positions)
@@ -264,7 +303,7 @@ forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (
   “ ((value - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (value - 1)) ”
 
-noncomputable def sort_safety_wit_12 : Prop :=
+noncomputable def sort_safety_wit_15 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (output_mixed : (List (Option Int))) (positions : (List Int)) (value : Int) ,
 forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Int) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH10 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH13 : ((value < 100) -> (((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int))) <= n))) (PreH14 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH15 : (CountingCumulativeState input positions value)) ,
   (intArray.full ( &( "count" ) ) 100 positions)
@@ -277,7 +316,7 @@ forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def sort_safety_wit_13 : Prop :=
+noncomputable def sort_safety_wit_16 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (output_mixed : (List (Option Int))) (positions : (List Int)) (value : Int) ,
 forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Int) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH10 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH13 : ((value < 100) -> (((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int))) <= n))) (PreH14 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH15 : (CountingCumulativeState input positions value)) ,
   (intArray.full ( &( "count" ) ) 100 ((@replace_Znth Int) (value) (((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int)))) (positions)))
@@ -290,7 +329,20 @@ forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (
   “ ((value + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (value + 1)) ”
 
-noncomputable def sort_safety_wit_14 : Prop :=
+noncomputable def sort_safety_wit_17 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (output_mixed : (List (Option Int))) (positions : (List Int)) (value : Int) ,
+forall (PreH1 : (value < 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Int) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH10 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH13 : ((value < 100) -> (((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int))) <= n))) (PreH14 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH15 : (CountingCumulativeState input positions value)) ,
+  (intArray.full ( &( "count" ) ) 100 ((@replace_Znth Int) (value) (((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int)))) (positions)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "value" ) )) # Int |-> (value))
+  ** (intArray.full a n input)
+  ** (intArray.mixed_full ( &( "output" ) ) 100 output_mixed)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def sort_safety_wit_18 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (output_mixed : (List (Option Int))) (positions : (List Int)) (value : Int) ,
 forall (PreH1 : (value >= 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Int) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH10 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH13 : ((value < 100) -> (((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int))) <= n))) (PreH14 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH15 : (CountingCumulativeState input positions value)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -303,7 +355,7 @@ forall (PreH1 : (value >= 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) 
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def sort_safety_wit_15 : Prop :=
+noncomputable def sort_safety_wit_19 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (output_mixed : (List (Option Int))) (positions : (List Int)) (value : Int) ,
 forall (PreH1 : (value >= 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Int) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH10 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH13 : ((value < 100) -> (((Znth value positions (0 : Int)) + (Znth (value - 1) positions (0 : Int))) <= n))) (PreH14 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) output_mixed)) (PreH15 : (CountingCumulativeState input positions value)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -316,7 +368,7 @@ forall (PreH1 : (value >= 100)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def sort_safety_wit_16 : Prop :=
+noncomputable def sort_safety_wit_20 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (positions : (List Int)) (bucket_ends : (List Int)) (output_mixed : (List (Option Int))) (sorted : (List Int)) (i : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= 100)) (PreH3 : (((@Zlength Int) (input)) = n)) (PreH4 : (((@Zlength Int) (sorted)) = n)) (PreH5 : (((@Zlength Int) (positions)) = 100)) (PreH6 : (((@Zlength Int) (bucket_ends)) = 100)) (PreH7 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH8 : ((-1) <= i)) (PreH9 : (i < n)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH11 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) sorted)) (PreH13 : ((@Forall Int) ((GT.gt (α := Int)) (100)) sorted)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH16 : ((i >= (0 : Int)) -> (1 <= (Znth (Znth i input (0 : Int)) positions (0 : Int))))) (PreH17 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) ((@sublist (Option Int)) (n) (100) (output_mixed)))) (PreH18 : (CountingPlacementProgress input positions bucket_ends output_mixed sorted i)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -329,7 +381,7 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= 100)) (PreH3 : (((@Zlength Int)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def sort_safety_wit_17 : Prop :=
+noncomputable def sort_safety_wit_21 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (positions : (List Int)) (bucket_ends : (List Int)) (output_mixed : (List (Option Int))) (sorted : (List Int)) (i : Int) ,
 forall (PreH1 : ((0 : Int) <= ((@Znth Int) (i) (input) ((0 : Int))))) (PreH2 : (((@Znth Int) (i) (input) ((0 : Int))) < 100)) (PreH3 : (1 <= ((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (positions) ((0 : Int))))) (PreH4 : (((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (positions) ((0 : Int))) <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i >= (0 : Int))) (PreH8 : ((0 : Int) <= n)) (PreH9 : (n <= 100)) (PreH10 : (((@Zlength Int) (input)) = n)) (PreH11 : (((@Zlength Int) (sorted)) = n)) (PreH12 : (((@Zlength Int) (positions)) = 100)) (PreH13 : (((@Zlength Int) (bucket_ends)) = 100)) (PreH14 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH15 : ((-1) <= i)) (PreH16 : (i < n)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH18 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) sorted)) (PreH20 : ((@Forall Int) ((GT.gt (α := Int)) (100)) sorted)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH23 : ((i >= (0 : Int)) -> (1 <= (Znth (Znth i input (0 : Int)) positions (0 : Int))))) (PreH24 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) ((@sublist (Option Int)) (n) (100) (output_mixed)))) (PreH25 : (CountingPlacementProgress input positions bucket_ends output_mixed sorted i)) ,
   (intArray.full ( &( "count" ) ) 100 positions)
@@ -343,7 +395,21 @@ forall (PreH1 : ((0 : Int) <= ((@Znth Int) (i) (input) ((0 : Int))))) (PreH2 : (
   “ (((Znth ((@Znth Int) (i) (input) ((0 : Int))) positions (0 : Int)) - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth ((@Znth Int) (i) (input) ((0 : Int))) positions (0 : Int)) - 1)) ”
 
-noncomputable def sort_safety_wit_18 : Prop :=
+noncomputable def sort_safety_wit_22 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (positions : (List Int)) (bucket_ends : (List Int)) (output_mixed : (List (Option Int))) (sorted : (List Int)) (i : Int) ,
+forall (PreH1 : ((0 : Int) <= ((@Znth Int) (i) (input) ((0 : Int))))) (PreH2 : (((@Znth Int) (i) (input) ((0 : Int))) < 100)) (PreH3 : (1 <= ((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (positions) ((0 : Int))))) (PreH4 : (((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (positions) ((0 : Int))) <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i >= (0 : Int))) (PreH8 : ((0 : Int) <= n)) (PreH9 : (n <= 100)) (PreH10 : (((@Zlength Int) (input)) = n)) (PreH11 : (((@Zlength Int) (sorted)) = n)) (PreH12 : (((@Zlength Int) (positions)) = 100)) (PreH13 : (((@Zlength Int) (bucket_ends)) = 100)) (PreH14 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH15 : ((-1) <= i)) (PreH16 : (i < n)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH18 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) sorted)) (PreH20 : ((@Forall Int) ((GT.gt (α := Int)) (100)) sorted)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH23 : ((i >= (0 : Int)) -> (1 <= (Znth (Znth i input (0 : Int)) positions (0 : Int))))) (PreH24 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) ((@sublist (Option Int)) (n) (100) (output_mixed)))) (PreH25 : (CountingPlacementProgress input positions bucket_ends output_mixed sorted i)) ,
+  (intArray.full ( &( "count" ) ) 100 positions)
+  ** ((( &( "value" ) )) # Int |-> (((@Znth Int) (i) (input) ((0 : Int)))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (intArray.mixed_full ( &( "output" ) ) 100 output_mixed)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def sort_safety_wit_23 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (positions : (List Int)) (bucket_ends : (List Int)) (output_mixed : (List (Option Int))) (sorted : (List Int)) (i : Int) ,
 forall (PreH1 : ((0 : Int) <= ((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (((@replace_Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) ((((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (positions) ((0 : Int))) - 1)) (positions))) ((0 : Int))))) (PreH2 : (((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (((@replace_Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) ((((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (positions) ((0 : Int))) - 1)) (positions))) ((0 : Int))) < 100)) (PreH3 : (i <= INT_MAX)) (PreH4 : (i >= INT_MIN)) (PreH5 : ((0 : Int) <= ((@Znth Int) (i) (input) ((0 : Int))))) (PreH6 : (((@Znth Int) (i) (input) ((0 : Int))) < 100)) (PreH7 : (1 <= ((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (positions) ((0 : Int))))) (PreH8 : (((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (positions) ((0 : Int))) <= n)) (PreH9 : (n <= INT_MAX)) (PreH10 : (n >= INT_MIN)) (PreH11 : (i >= (0 : Int))) (PreH12 : ((0 : Int) <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@Zlength Int) (input)) = n)) (PreH15 : (((@Zlength Int) (sorted)) = n)) (PreH16 : (((@Zlength Int) (positions)) = 100)) (PreH17 : (((@Zlength Int) (bucket_ends)) = 100)) (PreH18 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH19 : ((-1) <= i)) (PreH20 : (i < n)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH22 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) sorted)) (PreH24 : ((@Forall Int) ((GT.gt (α := Int)) (100)) sorted)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH27 : ((i >= (0 : Int)) -> (1 <= (Znth (Znth i input (0 : Int)) positions (0 : Int))))) (PreH28 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) ((@sublist (Option Int)) (n) (100) (output_mixed)))) (PreH29 : (CountingPlacementProgress input positions bucket_ends output_mixed sorted i)) ,
   (intArray.mixed_full ( &( "output" ) ) 100 ((@replace_Znth (Option Int)) ((Znth ((@Znth Int) (i) (input) ((0 : Int))) ((@replace_Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (((Znth ((@Znth Int) (i) (input) ((0 : Int))) positions (0 : Int)) - 1)) (positions)) (0 : Int))) (((@Option.some Int) (((@Znth Int) (i) (input) ((0 : Int)))))) (output_mixed)))
@@ -356,7 +422,20 @@ forall (PreH1 : ((0 : Int) <= ((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int))
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def sort_safety_wit_19 : Prop :=
+noncomputable def sort_safety_wit_24 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (positions : (List Int)) (bucket_ends : (List Int)) (output_mixed : (List (Option Int))) (sorted : (List Int)) (i : Int) ,
+forall (PreH1 : ((0 : Int) <= ((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (((@replace_Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) ((((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (positions) ((0 : Int))) - 1)) (positions))) ((0 : Int))))) (PreH2 : (((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (((@replace_Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) ((((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (positions) ((0 : Int))) - 1)) (positions))) ((0 : Int))) < 100)) (PreH3 : (i <= INT_MAX)) (PreH4 : (i >= INT_MIN)) (PreH5 : ((0 : Int) <= ((@Znth Int) (i) (input) ((0 : Int))))) (PreH6 : (((@Znth Int) (i) (input) ((0 : Int))) < 100)) (PreH7 : (1 <= ((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (positions) ((0 : Int))))) (PreH8 : (((@Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (positions) ((0 : Int))) <= n)) (PreH9 : (n <= INT_MAX)) (PreH10 : (n >= INT_MIN)) (PreH11 : (i >= (0 : Int))) (PreH12 : ((0 : Int) <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@Zlength Int) (input)) = n)) (PreH15 : (((@Zlength Int) (sorted)) = n)) (PreH16 : (((@Zlength Int) (positions)) = 100)) (PreH17 : (((@Zlength Int) (bucket_ends)) = 100)) (PreH18 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH19 : ((-1) <= i)) (PreH20 : (i < n)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH22 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) sorted)) (PreH24 : ((@Forall Int) ((GT.gt (α := Int)) (100)) sorted)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH27 : ((i >= (0 : Int)) -> (1 <= (Znth (Znth i input (0 : Int)) positions (0 : Int))))) (PreH28 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) ((@sublist (Option Int)) (n) (100) (output_mixed)))) (PreH29 : (CountingPlacementProgress input positions bucket_ends output_mixed sorted i)) ,
+  (intArray.mixed_full ( &( "output" ) ) 100 ((@replace_Znth (Option Int)) ((Znth ((@Znth Int) (i) (input) ((0 : Int))) ((@replace_Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (((Znth ((@Znth Int) (i) (input) ((0 : Int))) positions (0 : Int)) - 1)) (positions)) (0 : Int))) (((@Option.some Int) (((@Znth Int) (i) (input) ((0 : Int)))))) (output_mixed)))
+  ** (intArray.full ( &( "count" ) ) 100 ((@replace_Znth Int) (((@Znth Int) (i) (input) ((0 : Int)))) (((Znth ((@Znth Int) (i) (input) ((0 : Int))) positions (0 : Int)) - 1)) (positions)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def sort_safety_wit_25 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (positions : (List Int)) (bucket_ends : (List Int)) (output_mixed : (List (Option Int))) (sorted : (List Int)) (i : Int) ,
 forall (PreH1 : (i < (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength Int) (sorted)) = n)) (PreH6 : (((@Zlength Int) (positions)) = 100)) (PreH7 : (((@Zlength Int) (bucket_ends)) = 100)) (PreH8 : (((@Zlength (Option Int)) (output_mixed)) = 100)) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) input)) (PreH12 : ((@Forall Int) ((GT.gt (α := Int)) (100)) input)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) sorted)) (PreH14 : ((@Forall Int) ((GT.gt (α := Int)) (100)) sorted)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) positions)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (n)) positions)) (PreH17 : ((i >= (0 : Int)) -> (1 <= (Znth (Znth i input (0 : Int)) positions (0 : Int))))) (PreH18 : ((@Forall (Option Int)) ((@Eq (Option Int)) ((@Option.none Int))) ((@sublist (Option Int)) (n) (100) (output_mixed)))) (PreH19 : (CountingPlacementProgress input positions bucket_ends output_mixed sorted i)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -369,7 +448,7 @@ forall (PreH1 : (i < (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def sort_safety_wit_20 : Prop :=
+noncomputable def sort_safety_wit_26 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (sorted : (List Int)) (live : (List Int)) (bucket_starts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength Int) (sorted)) = n)) (PreH6 : (((@Zlength Int) (live)) = n)) (PreH7 : (((@Zlength Int) (bucket_starts)) = 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) sorted)) (PreH11 : ((@Forall Int) ((GT.gt (α := Int)) (100)) sorted)) (PreH12 : (CountingSorted input sorted)) (PreH13 : (CountingCopyProgress input sorted live i)) ,
   (intArray.full a n ((@replace_Znth Int) (i) ((Znth (i - (0 : Int)) sorted (0 : Int))) (live)))
@@ -382,6 +461,20 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def sort_safety_wit_27 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (sorted : (List Int)) (live : (List Int)) (bucket_starts : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Int) (input)) = n)) (PreH5 : (((@Zlength Int) (sorted)) = n)) (PreH6 : (((@Zlength Int) (live)) = n)) (PreH7 : (((@Zlength Int) (bucket_starts)) = 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) sorted)) (PreH11 : ((@Forall Int) ((GT.gt (α := Int)) (100)) sorted)) (PreH12 : (CountingSorted input sorted)) (PreH13 : (CountingCopyProgress input sorted live i)) ,
+  (intArray.full a n ((@replace_Znth Int) (i) ((Znth (i - (0 : Int)) sorted (0 : Int))) (live)))
+  ** (intArray.seg ( &( "output" ) ) (0 : Int) n sorted)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.undef_seg ( &( "output" ) ) n 100)
+  ** (intArray.full ( &( "count" ) ) 100 bucket_starts)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def sort_entail_wit_1 : Prop :=
   (
@@ -1628,9 +1721,9 @@ structure VC_Correct : Type where
   proof_of_sort_safety_wit_7 : sort_safety_wit_7
   proof_of_sort_safety_wit_8 : sort_safety_wit_8
   proof_of_sort_safety_wit_9 : sort_safety_wit_9
+  proof_of_sort_safety_wit_10 : sort_safety_wit_10
   proof_of_sort_safety_wit_11 : sort_safety_wit_11
   proof_of_sort_safety_wit_12 : sort_safety_wit_12
-  proof_of_sort_safety_wit_13 : sort_safety_wit_13
   proof_of_sort_safety_wit_14 : sort_safety_wit_14
   proof_of_sort_safety_wit_15 : sort_safety_wit_15
   proof_of_sort_safety_wit_16 : sort_safety_wit_16
@@ -1638,6 +1731,13 @@ structure VC_Correct : Type where
   proof_of_sort_safety_wit_18 : sort_safety_wit_18
   proof_of_sort_safety_wit_19 : sort_safety_wit_19
   proof_of_sort_safety_wit_20 : sort_safety_wit_20
+  proof_of_sort_safety_wit_21 : sort_safety_wit_21
+  proof_of_sort_safety_wit_22 : sort_safety_wit_22
+  proof_of_sort_safety_wit_23 : sort_safety_wit_23
+  proof_of_sort_safety_wit_24 : sort_safety_wit_24
+  proof_of_sort_safety_wit_25 : sort_safety_wit_25
+  proof_of_sort_safety_wit_26 : sort_safety_wit_26
+  proof_of_sort_safety_wit_27 : sort_safety_wit_27
   proof_of_sort_partial_solve_wit_1 : sort_partial_solve_wit_1
   proof_of_sort_partial_solve_wit_2 : sort_partial_solve_wit_2
   proof_of_sort_partial_solve_wit_3 : sort_partial_solve_wit_3
@@ -1652,7 +1752,7 @@ structure VC_Correct : Type where
   proof_of_sort_partial_solve_wit_12 : sort_partial_solve_wit_12
   proof_of_sort_partial_solve_wit_13 : sort_partial_solve_wit_13
   proof_of_sort_partial_solve_wit_14 : sort_partial_solve_wit_14
-  proof_of_sort_safety_wit_10 : sort_safety_wit_10
+  proof_of_sort_safety_wit_13 : sort_safety_wit_13
   proof_of_sort_entail_wit_1 : sort_entail_wit_1
   proof_of_sort_entail_wit_2 : sort_entail_wit_2
   proof_of_sort_entail_wit_3 : sort_entail_wit_3

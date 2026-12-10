@@ -158,7 +158,7 @@ forall (PreH1 : (inside = (0 : Int))) (PreH2 : ((Znth i input (0 : Int)) ≠ (0 
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "runs" ) )) # Int |-> ((runs + 1)))
+  ** ((( &( "runs" ) )) # Int |-> (runs))
   ** ((( &( "inside" ) )) # Int |-> (inside))
   ** (intArray.undef_seg a n 200005)
 |--
@@ -173,13 +173,27 @@ forall (PreH1 : (inside = (0 : Int))) (PreH2 : ((Znth i input (0 : Int)) ≠ (0 
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "runs" ) )) # Int |-> ((runs + 1)))
+  ** ((( &( "inside" ) )) # Int |-> (inside))
+  ** (intArray.undef_seg a n 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_8 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
+forall (PreH1 : (inside = (0 : Int))) (PreH2 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (1 <= ((@Zlength Int) (input)))) (PreH6 : (((@Zlength Int) (input)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= runs)) (PreH11 : (runs <= i)) (PreH12 : ((0 : Int) <= inside)) (PreH13 : (inside <= 1)) (PreH14 : (ScanState input i runs inside)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "runs" ) )) # Int |-> ((runs + 1)))
   ** ((( &( "inside" ) )) # Int |-> (1))
   ** (intArray.undef_seg a n 200005)
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
 forall (PreH1 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (1 <= ((@Zlength Int) (input)))) (PreH5 : (((@Zlength Int) (input)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= runs)) (PreH10 : (runs <= i)) (PreH11 : ((0 : Int) <= inside)) (PreH12 : (inside <= 1)) (PreH13 : (ScanState input i runs inside)) ,
   (intArray.full a n input)
@@ -193,7 +207,7 @@ forall (PreH1 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH2 : (i < n)) (PreH3
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
 forall (PreH1 : (inside ≠ (0 : Int))) (PreH2 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (1 <= ((@Zlength Int) (input)))) (PreH6 : (((@Zlength Int) (input)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= runs)) (PreH11 : (runs <= i)) (PreH12 : ((0 : Int) <= inside)) (PreH13 : (inside <= 1)) (PreH14 : (ScanState input i runs inside)) ,
   (intArray.full a n input)
@@ -207,7 +221,7 @@ forall (PreH1 : (inside ≠ (0 : Int))) (PreH2 : ((Znth i input (0 : Int)) ≠ (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
 forall (PreH1 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH2 : (inside = (0 : Int))) (PreH3 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (1 <= ((@Zlength Int) (input)))) (PreH7 : (((@Zlength Int) (input)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : ((0 : Int) <= runs)) (PreH12 : (runs <= i)) (PreH13 : ((0 : Int) <= inside)) (PreH14 : (inside <= 1)) (PreH15 : (ScanState input i runs inside)) ,
   (intArray.full a n input)
@@ -220,7 +234,7 @@ forall (PreH1 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH2 : (inside = (0 : 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
 forall (PreH1 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (1 <= ((@Zlength Int) (input)))) (PreH6 : (((@Zlength Int) (input)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= runs)) (PreH11 : (runs <= i)) (PreH12 : ((0 : Int) <= inside)) (PreH13 : (inside <= 1)) (PreH14 : (ScanState input i runs inside)) ,
   (intArray.full a n input)
@@ -233,7 +247,7 @@ forall (PreH1 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth i inpu
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
 forall (PreH1 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH2 : (inside ≠ (0 : Int))) (PreH3 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (1 <= ((@Zlength Int) (input)))) (PreH7 : (((@Zlength Int) (input)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : ((0 : Int) <= runs)) (PreH12 : (runs <= i)) (PreH13 : ((0 : Int) <= inside)) (PreH14 : (inside <= 1)) (PreH15 : (ScanState input i runs inside)) ,
   (intArray.full a n input)
@@ -246,7 +260,7 @@ forall (PreH1 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH2 : (inside ≠ (0 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
 forall (PreH1 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH2 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (1 <= ((@Zlength Int) (input)))) (PreH6 : (((@Zlength Int) (input)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= runs)) (PreH11 : (runs <= i)) (PreH12 : ((0 : Int) <= inside)) (PreH13 : (inside <= 1)) (PreH14 : (ScanState input i runs inside)) ,
   (intArray.full a n input)
@@ -260,7 +274,7 @@ forall (PreH1 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH2 : ((Znth i input 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
 forall (PreH1 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH2 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (1 <= ((@Zlength Int) (input)))) (PreH6 : (((@Zlength Int) (input)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= runs)) (PreH11 : (runs <= i)) (PreH12 : ((0 : Int) <= inside)) (PreH13 : (inside <= 1)) (PreH14 : (ScanState input i runs inside)) ,
   (intArray.full a n input)
@@ -274,7 +288,21 @@ forall (PreH1 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH2 : ((Znth i input 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
+forall (PreH1 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH2 : ((Znth i input (0 : Int)) = (0 : Int))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (1 <= ((@Zlength Int) (input)))) (PreH6 : (((@Zlength Int) (input)) <= 100000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= runs)) (PreH11 : (runs <= i)) (PreH12 : ((0 : Int) <= inside)) (PreH13 : (inside <= 1)) (PreH14 : (ScanState input i runs inside)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "runs" ) )) # Int |-> (runs))
+  ** ((( &( "inside" ) )) # Int |-> ((0 : Int)))
+  ** (intArray.undef_seg a n 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
 forall (PreH1 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH2 : (inside = (0 : Int))) (PreH3 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (1 <= ((@Zlength Int) (input)))) (PreH7 : (((@Zlength Int) (input)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : ((0 : Int) <= runs)) (PreH12 : (runs <= i)) (PreH13 : ((0 : Int) <= inside)) (PreH14 : (inside <= 1)) (PreH15 : (ScanState input i runs inside)) ,
   (intArray.full a n input)
@@ -288,7 +316,21 @@ forall (PreH1 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH2 : (inside = (0 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
+forall (PreH1 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH2 : (inside = (0 : Int))) (PreH3 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (1 <= ((@Zlength Int) (input)))) (PreH7 : (((@Zlength Int) (input)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : ((0 : Int) <= runs)) (PreH12 : (runs <= i)) (PreH13 : ((0 : Int) <= inside)) (PreH14 : (inside <= 1)) (PreH15 : (ScanState input i runs inside)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "runs" ) )) # Int |-> ((runs + 1)))
+  ** ((( &( "inside" ) )) # Int |-> (1))
+  ** (intArray.undef_seg a n 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
 forall (PreH1 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH2 : (inside ≠ (0 : Int))) (PreH3 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (1 <= ((@Zlength Int) (input)))) (PreH7 : (((@Zlength Int) (input)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : ((0 : Int) <= runs)) (PreH12 : (runs <= i)) (PreH13 : ((0 : Int) <= inside)) (PreH14 : (inside <= 1)) (PreH15 : (ScanState input i runs inside)) ,
   (intArray.full a n input)
@@ -302,7 +344,21 @@ forall (PreH1 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH2 : (inside ≠ (
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
+forall (PreH1 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH2 : (inside ≠ (0 : Int))) (PreH3 : ((Znth i input (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (1 <= ((@Zlength Int) (input)))) (PreH7 : (((@Zlength Int) (input)) <= 100000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : ((0 : Int) <= runs)) (PreH12 : (runs <= i)) (PreH13 : ((0 : Int) <= inside)) (PreH14 : (inside <= 1)) (PreH15 : (ScanState input i runs inside)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "runs" ) )) # Int |-> (runs))
+  ** ((( &( "inside" ) )) # Int |-> (inside))
+  ** (intArray.undef_seg a n 200005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (input)))) (PreH3 : (1 <= ((@Zlength Int) (input)))) (PreH4 : (((@Zlength Int) (input)) <= 100000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= runs)) (PreH9 : (runs <= i)) (PreH10 : ((0 : Int) <= inside)) (PreH11 : (inside <= 1)) (PreH12 : (ScanState input i runs inside)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -315,7 +371,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (input)))) (PreH3 : (1 <
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (runs : Int) (inside : Int) ,
 forall (PreH1 : (runs > 2)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (1 <= ((@Zlength Int) (input)))) (PreH5 : (((@Zlength Int) (input)) <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000000000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= runs)) (PreH10 : (runs <= i)) (PreH11 : ((0 : Int) <= inside)) (PreH12 : (inside <= 1)) (PreH13 : (ScanState input i runs inside)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -631,6 +687,10 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_safety_wit_17 : solver_safety_wit_17
   proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

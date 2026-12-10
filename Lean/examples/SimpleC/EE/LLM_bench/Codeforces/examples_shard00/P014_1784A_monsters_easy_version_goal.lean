@@ -219,6 +219,19 @@ forall (PreH1 : ((kept + 1) > (Znth i sorted (0 : Int)))) (PreH2 : (i < n)) (Pre
 
 noncomputable def solver_safety_wit_11 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (sorted : (List Int)) (i : Int) (kept : Int) (spent : Int) ,
+forall (PreH1 : ((kept + 1) > (Znth i sorted (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Int) (sorted)) = n)) (PreH7 : (Permutation input sorted)) (PreH8 : (increasing sorted)) (PreH9 : (FullPreparationSpecBridge input sorted)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= n)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= kept)) (PreH14 : (kept <= i)) (PreH15 : ((0 : Int) <= spent)) (PreH16 : (spent <= (i * n))) (PreH17 : (PrefixGreedyState input sorted i kept spent)) ,
+  (intArray.full a n sorted)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "kept" ) )) # Int |-> ((Znth i sorted (0 : Int))))
+  ** ((( &( "spent" ) )) # Int64 |-> ((spent + ((Znth i sorted (0 : Int)) - (Znth i sorted (0 : Int))))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (sorted : (List Int)) (i : Int) (kept : Int) (spent : Int) ,
 forall (PreH1 : ((kept + 1) <= (Znth i sorted (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Int) (sorted)) = n)) (PreH7 : (Permutation input sorted)) (PreH8 : (increasing sorted)) (PreH9 : (FullPreparationSpecBridge input sorted)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= n)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= kept)) (PreH14 : (kept <= i)) (PreH15 : ((0 : Int) <= spent)) (PreH16 : (spent <= (i * n))) (PreH17 : (PrefixGreedyState input sorted i kept spent)) ,
   (intArray.full a n sorted)
   ** ((( &( "a" ) )) # Ptr |-> (a))
@@ -229,6 +242,19 @@ forall (PreH1 : ((kept + 1) <= (Znth i sorted (0 : Int)))) (PreH2 : (i < n)) (Pr
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_13 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (sorted : (List Int)) (i : Int) (kept : Int) (spent : Int) ,
+forall (PreH1 : ((kept + 1) <= (Znth i sorted (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Int) (sorted)) = n)) (PreH7 : (Permutation input sorted)) (PreH8 : (increasing sorted)) (PreH9 : (FullPreparationSpecBridge input sorted)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= n)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= kept)) (PreH14 : (kept <= i)) (PreH15 : ((0 : Int) <= spent)) (PreH16 : (spent <= (i * n))) (PreH17 : (PrefixGreedyState input sorted i kept spent)) ,
+  (intArray.full a n sorted)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "kept" ) )) # Int |-> ((kept + 1)))
+  ** ((( &( "spent" ) )) # Int64 |-> ((spent + ((Znth i sorted (0 : Int)) - (kept + 1)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -510,6 +536,8 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

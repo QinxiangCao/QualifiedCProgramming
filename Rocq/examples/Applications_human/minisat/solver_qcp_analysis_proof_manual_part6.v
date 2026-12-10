@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import Coq.Reals.Reals.
+From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -267,7 +267,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_43_learnt : solver_analyze_safety_wit_43_learnt.
+Lemma proof_of_solver_analyze_safety_wit_53_learnt : solver_analyze_safety_wit_53_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  split_pures.
@@ -489,7 +489,7 @@ Qed.
 
 
 
-Lemma proof_of_solver_lit_removable_safety_wit_29 : solver_lit_removable_safety_wit_29.
+Lemma proof_of_solver_lit_removable_safety_wit_30 : solver_lit_removable_safety_wit_30.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  match goal with |- context [Z.land ?z 31] => assert (Hmask : 0 <= Z.land z 31 <= 31) by (replace 31 with (Z.ones 5) by reflexivity; rewrite Z.land_ones by lia; pose proof (Z.mod_pos_bound z 32 ltac:(lia)); change (0 <= z mod 32 <= 31); lia) end. msat_manual_entailer_with ltac:(lia).

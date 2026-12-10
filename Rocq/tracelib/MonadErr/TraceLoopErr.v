@@ -1,8 +1,5 @@
 Require Import SetsClass.SetsClass.
-Require Import Coq.Lists.List.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Arith.Arith.
+From Stdlib Require Import List Classical_Prop Lia Arith.
 Require Import TraceLib.MonadErr.TraceBasicErr.
 Require Import TraceLib.TraceLogic.
 From MonadLib.MonadErr Require Import MonadErrBasic MonadErrHoare MonadErrHoarePartial MonadErrLoop.

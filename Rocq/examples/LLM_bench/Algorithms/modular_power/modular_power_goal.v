@@ -3,6 +3,32 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.modular_power.modular_power_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module modular_power.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32], i32)%ctype
+  (fun '((_ as a), ((_ as b), (_ as modulus))) =>
+  (“ (0 <= a) ”
+  &&  “ (a < modulus) ”
+  &&  “ (0 <= b) ”
+  &&  “ (2 <= modulus) ”
+  &&  “ (modulus <= 100000) ”
+  &&  emp))
+  (fun '((_ as a), ((_ as b), (_ as modulus))) retval =>
+  (“ (ModularPower a b modulus retval ) ”
+  &&  emp))
+  F.
+End modular_power.
+End Specs.
+
+Module FnPtrSpec.
+Module modular_power.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "modular_power" ) ) Specs.modular_power.default.
+End modular_power.
+End FnPtrSpec.
+
 (*----- Function modular_power -----*)
 
 Definition modular_power_safety_wit_1 :=

@@ -1,3 +1,4 @@
+/*@ Import Isabelle imports float_lib */
 
 float float_identity(float x)
 /*@ Require emp
@@ -39,7 +40,7 @@ double double_identity(double x)
 
 float float_literals()
 /*@ Require emp
-    Ensure emp
+    Ensure __return == fp32(20.0) && emp
   */
 {
   float f;
@@ -55,7 +56,7 @@ float float_literals()
 
 double double_literals()
 /*@ Require emp
-    Ensure emp
+    Ensure __return == fp64(20.0) && emp
   */
 {
   double d;
@@ -119,7 +120,10 @@ double double_add_literal(double x)
 
 float float_literal_arithmetic()
 /*@ Require emp
-    Ensure emp
+    Ensure __return ==
+             fp32_div(fp32_mul(fp32_add(fp32(1.0), fp32(2.0)),
+                               fp32_sub(fp32(3.0), fp32(4.0))),
+                      fp32(5.0)) && emp
   */
 {
   float f;
@@ -131,7 +135,10 @@ float float_literal_arithmetic()
 
 double double_literal_arithmetic()
 /*@ Require emp
-    Ensure emp
+    Ensure __return ==
+             fp64_div(fp64_mul(fp64_add(fp64(1.0), fp64(2.0)),
+                               fp64_sub(fp64(3.0), fp64(4.0))),
+                      fp64(5.0)) && emp
   */
 {
   double d;

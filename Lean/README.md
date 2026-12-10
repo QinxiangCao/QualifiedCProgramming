@@ -2,11 +2,6 @@
 
 本仓库是 Annotated SimpleC 及其所需 Coq 子模块的 Lean 迁移版本。
 
-本目录已同步到 QCP **2.2.0 正式版**，包括对应的库、生成文件和证明。
-迁移说明见 [V2.2.0 Proof Porting Guide](../Version_Log/V2-2-0.md)。
-从 2.2.0 开始，GitHub 不再提供 QCP binary；生成 `.lean` 文件前，请按
-[下载与校验说明](../docs/binaries.md) 安装匹配的 binary。
-
 在整个 QCP 仓库中，Lean 与 Rocq 是两种可选的证明后端。普通用户只需安装其中一种；
 只有需要同时生成并检查 `.lean` 与 `.v` 文件时，才需要同时安装 Lean 和 Rocq。
 
@@ -14,8 +9,7 @@
 仓库根目录，请先执行 `cd Lean`；或者使用 QCP 根目录下的
 `scripts/build-lean.*` 包装脚本。
 
-2.2.0 的同步来源见[正式版迁移指南](../Version_Log/V2-2-0.md)。此前的库迁移背景见
-[2026-09-06 库同步记录](docs/lean_library_update_2026_09_06.md)。
+本次同步版本、兼容性检查和待处理问题见 [新版库同步记录](docs/lean_library_update_2026_09_06.md)。
 
 ## 共用数学接口
 
@@ -71,7 +65,7 @@ PowerShell 用户执行：
 该脚本会自动使用 `setup-windows.ps1 -ManualFallback` 注册的本地 Lean toolchain，并对
 Windows 上偶发的 Lean 原生进程崩溃进行包级重试。
 
-该命令会按照依赖顺序构建全部正式库及各包的默认测试目标：
+该命令会按照依赖顺序构建全部正式库和已登记的测试目标：
 
 1. `compcert_lib`
 2. `unifysl`
@@ -80,16 +74,10 @@ Windows 上偶发的 Lean 原生进程崩溃进行包级重试。
 5. `listlib`
 6. `fixedpoints`
 7. `maxminlib`
-8. `sumlib`
-9. `graphlib`
-10. `flocq`（自动获取固定版本 Mathlib）
-11. `SeparationLogic`
-12. `MonadLib`
-13. `examples`
-
-`examples` 的默认目标是 `QCPDemosLLM` 和 `UpstreamVerificationExamples`。
-其他已登记的示例目标需要显式指定，例如在 `Lean/examples/` 中执行
-`lake build QCPDemosTutorial` 或 `lake build LLMBench`；它们不包含在上述默认构建中。
+8. `flocq`（自动获取固定版本 Mathlib）
+9. `SeparationLogic`
+10. `MonadLib`
+11. `examples`
 
 Lake 支持增量构建。再次执行 `make build` 时，只会重新编译受到源码变更影响的目标。
 
@@ -135,7 +123,7 @@ cd SeparationLogic
 lake build
 ```
 
-`unifysl` 已设置默认 Lake 构建目标；只检查库主体时也可显式指定 `Unifysl`：
+`unifysl` 当前没有设置默认 Lake 构建目标，因此需要显式指定 `Unifysl`：
 
 ```sh
 cd unifysl
@@ -147,7 +135,7 @@ lake build Unifysl
 
 ## Coq 源码版本
 
-QCP 2.2.0 同步提交和此前 Coq 迁移基线记录在
+本仓库对应的 Coq 主仓库提交以及全部 Coq 子模块版本记录在
 [`COQ_BASELINE.md`](COQ_BASELINE.md)。
 
 更详细的迁移基线和已知兼容性差异分别记录在：

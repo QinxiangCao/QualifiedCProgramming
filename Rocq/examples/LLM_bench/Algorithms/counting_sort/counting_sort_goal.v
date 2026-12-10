@@ -3,6 +3,35 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module sort.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
+  fun F =>
+ALL (input: (@list Z)),
+HoareFun ([ * i32; i32], void)%ctype
+  (fun '((_ as a), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (((@Zlength Z) (input)) = n) ”
+  &&  “ ((@Forall Z) (Z.le (0)) input ) ”
+  &&  “ ((@Forall Z) (Z.gt (100)) input ) ”
+  &&  (IntArray.full a n input )))
+  (fun '((_ as a), (_ as n)) (_ : unit) =>
+  (EX (output: (@list Z)) ,
+  “ (Permutation input output ) ”
+  &&  “ (increasing output ) ”
+  &&  (IntArray.full a n output )))
+  F.
+End sort.
+End Specs.
+
+Module FnPtrSpec.
+Module sort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sort" ) ) Specs.sort.default.
+End sort.
+End FnPtrSpec.
+
 (*----- Function sort -----*)
 
 Definition sort_safety_wit_1 :=
@@ -58,6 +87,19 @@ forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (cou
 .
 
 Definition sort_safety_wit_5 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (count_mixed: (@list (@option Z))) (value: Z)  (PreH1 : (value < 100)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH6 : (((@Zlength (@option Z)) (count_mixed)) = 100)) (PreH7 : (0 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.gt (100)) input )) (PreH11 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH12 : (CountingZeroedPrefix count_mixed value )),
+  (IntArray.mixed_full ( &( "count" ) ) 100 ((@replace_Znth (@option Z)) (value) (((@Some Z) (0))) (count_mixed)) )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "value" ) )) # Int  |-> value)
+  **  (IntArray.full a n input )
+  **  (IntArray.mixed_full ( &( "output" ) ) 100 output_mixed )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_6 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (count_mixed: (@list (@option Z))) (value: Z)  (PreH1 : (value >= 100)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH6 : (((@Zlength (@option Z)) (count_mixed)) = 100)) (PreH7 : (0 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.gt (100)) input )) (PreH11 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH12 : (CountingZeroedPrefix count_mixed value )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -70,7 +112,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (cou
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_safety_wit_6 :=
+Definition sort_safety_wit_7 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (counts: (@list Z)) (output_mixed: (@list (@option Z))) (i: Z)  (PreH1 : (0 <= (Znth i input 0))) (PreH2 : ((Znth i input 0) < 100)) (PreH3 : (0 <= (Znth (Znth i input 0) counts 0))) (PreH4 : ((Znth (Znth i input 0) counts 0) < 100)) (PreH5 : (n <= INT_MAX)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i < n)) (PreH8 : (0 <= n)) (PreH9 : (n <= 100)) (PreH10 : (((@Zlength Z) (input)) = n)) (PreH11 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH12 : (((@Zlength Z) (counts)) = 100)) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : ((@Forall Z) (Z.le (0)) input )) (PreH16 : ((@Forall Z) (Z.gt (100)) input )) (PreH17 : ((@Forall Z) (Z.le (0)) counts )) (PreH18 : ((@Forall Z) (Z.ge (i)) counts )) (PreH19 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH20 : (CountingHistogramPrefix input counts i )),
   (IntArray.full ( &( "count" ) ) 100 counts )
   **  (IntArray.full a n input )
@@ -83,7 +125,20 @@ forall (input: (@list Z)) (a: Z) (n: Z) (counts: (@list Z)) (output_mixed: (@lis
   &&  “ ((INT_MIN) <= ((Znth (Znth i input 0) counts 0) + 1 )) ”
 .
 
-Definition sort_safety_wit_7 :=
+Definition sort_safety_wit_8 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (counts: (@list Z)) (output_mixed: (@list (@option Z))) (i: Z)  (PreH1 : (0 <= (Znth i input 0))) (PreH2 : ((Znth i input 0) < 100)) (PreH3 : (0 <= (Znth (Znth i input 0) counts 0))) (PreH4 : ((Znth (Znth i input 0) counts 0) < 100)) (PreH5 : (n <= INT_MAX)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i < n)) (PreH8 : (0 <= n)) (PreH9 : (n <= 100)) (PreH10 : (((@Zlength Z) (input)) = n)) (PreH11 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH12 : (((@Zlength Z) (counts)) = 100)) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : ((@Forall Z) (Z.le (0)) input )) (PreH16 : ((@Forall Z) (Z.gt (100)) input )) (PreH17 : ((@Forall Z) (Z.le (0)) counts )) (PreH18 : ((@Forall Z) (Z.ge (i)) counts )) (PreH19 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH20 : (CountingHistogramPrefix input counts i )),
+  (IntArray.full ( &( "count" ) ) 100 counts )
+  **  (IntArray.full a n input )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.mixed_full ( &( "output" ) ) 100 output_mixed )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_9 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (counts: (@list Z)) (output_mixed: (@list (@option Z))) (i: Z)  (PreH1 : (0 <= (Znth i input 0))) (PreH2 : ((Znth i input 0) < 100)) (PreH3 : (0 <= (Znth (Znth i input 0) counts 0))) (PreH4 : ((Znth (Znth i input 0) counts 0) < 100)) (PreH5 : (n <= INT_MAX)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i < n)) (PreH8 : (0 <= n)) (PreH9 : (n <= 100)) (PreH10 : (((@Zlength Z) (input)) = n)) (PreH11 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH12 : (((@Zlength Z) (counts)) = 100)) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : ((@Forall Z) (Z.le (0)) input )) (PreH16 : ((@Forall Z) (Z.gt (100)) input )) (PreH17 : ((@Forall Z) (Z.le (0)) counts )) (PreH18 : ((@Forall Z) (Z.ge (i)) counts )) (PreH19 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH20 : (CountingHistogramPrefix input counts i )),
   (IntArray.full ( &( "count" ) ) 100 ((@replace_Znth Z) ((Znth i input 0)) (((Znth (Znth i input 0) counts 0) + 1 )) (counts)) )
   **  (IntArray.full a n input )
@@ -96,7 +151,20 @@ forall (input: (@list Z)) (a: Z) (n: Z) (counts: (@list Z)) (output_mixed: (@lis
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition sort_safety_wit_8 :=
+Definition sort_safety_wit_10 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (counts: (@list Z)) (output_mixed: (@list (@option Z))) (i: Z)  (PreH1 : (0 <= (Znth i input 0))) (PreH2 : ((Znth i input 0) < 100)) (PreH3 : (0 <= (Znth (Znth i input 0) counts 0))) (PreH4 : ((Znth (Znth i input 0) counts 0) < 100)) (PreH5 : (n <= INT_MAX)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i < n)) (PreH8 : (0 <= n)) (PreH9 : (n <= 100)) (PreH10 : (((@Zlength Z) (input)) = n)) (PreH11 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH12 : (((@Zlength Z) (counts)) = 100)) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : ((@Forall Z) (Z.le (0)) input )) (PreH16 : ((@Forall Z) (Z.gt (100)) input )) (PreH17 : ((@Forall Z) (Z.le (0)) counts )) (PreH18 : ((@Forall Z) (Z.ge (i)) counts )) (PreH19 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH20 : (CountingHistogramPrefix input counts i )),
+  (IntArray.full ( &( "count" ) ) 100 ((@replace_Znth Z) ((Znth i input 0)) (((Znth (Znth i input 0) counts 0) + 1 )) (counts)) )
+  **  (IntArray.full a n input )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.mixed_full ( &( "output" ) ) 100 output_mixed )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_11 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (counts: (@list Z)) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Z) (counts)) = 100)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.gt (100)) input )) (PreH11 : ((@Forall Z) (Z.le (0)) counts )) (PreH12 : ((@Forall Z) (Z.ge (i)) counts )) (PreH13 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH14 : (CountingHistogramPrefix input counts i )),
   ((( &( "value" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -109,7 +177,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (cou
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_safety_wit_9 :=
+Definition sort_safety_wit_12 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (positions: (@list Z)) (value: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= 100)) (PreH3 : (((@Zlength Z) (input)) = n)) (PreH4 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH5 : (((@Zlength Z) (positions)) = 100)) (PreH6 : (1 <= value)) (PreH7 : (value <= 100)) (PreH8 : ((@Forall Z) (Z.le (0)) input )) (PreH9 : ((@Forall Z) (Z.gt (100)) input )) (PreH10 : ((@Forall Z) (Z.le (0)) positions )) (PreH11 : ((@Forall Z) (Z.ge (n)) positions )) (PreH12 : ((value < 100) -> (((Znth value positions 0) + (Znth (value - 1 ) positions 0) ) <= n))) (PreH13 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH14 : (CountingCumulativeState input positions value )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -122,7 +190,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (pos
   &&  “ ((INT_MIN) <= 100) ”
 .
 
-Definition sort_safety_wit_10 :=
+Definition sort_safety_wit_13 :=
 (
 forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (positions: (@list Z)) (value: Z)  (PreH1 : (value < 100)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Z) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.gt (100)) input )) (PreH11 : ((@Forall Z) (Z.le (0)) positions )) (PreH12 : ((@Forall Z) (Z.ge (n)) positions )) (PreH13 : ((value < 100) -> (((Znth value positions 0) + (Znth (value - 1 ) positions 0) ) <= n))) (PreH14 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH15 : (CountingCumulativeState input positions value )),
   (IntArray.full ( &( "count" ) ) 100 positions )
@@ -148,7 +216,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (pos
   &&  “ ((INT_MIN) <= ((Znth value positions 0) + (Znth (value - 1 ) positions 0) )) ”
 ).
 
-Definition sort_safety_wit_10_split_goal_1 :=
+Definition sort_safety_wit_13_split_goal_1 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (positions: (@list Z)) (value: Z)  (PreH1 : (value < 100)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Z) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.gt (100)) input )) (PreH11 : ((@Forall Z) (Z.le (0)) positions )) (PreH12 : ((@Forall Z) (Z.ge (n)) positions )) (PreH13 : ((value < 100) -> (((Znth value positions 0) + (Znth (value - 1 ) positions 0) ) <= n))) (PreH14 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH15 : (CountingCumulativeState input positions value )),
   (IntArray.full ( &( "count" ) ) 100 positions )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -160,7 +228,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (pos
   “ (((Znth value positions 0) + (Znth (value - 1 ) positions 0) ) <= INT_MAX) ”
 .
 
-Definition sort_safety_wit_10_split_goal_2 :=
+Definition sort_safety_wit_13_split_goal_2 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (positions: (@list Z)) (value: Z)  (PreH1 : (value < 100)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Z) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.gt (100)) input )) (PreH11 : ((@Forall Z) (Z.le (0)) positions )) (PreH12 : ((@Forall Z) (Z.ge (n)) positions )) (PreH13 : ((value < 100) -> (((Znth value positions 0) + (Znth (value - 1 ) positions 0) ) <= n))) (PreH14 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH15 : (CountingCumulativeState input positions value )),
   (IntArray.full ( &( "count" ) ) 100 positions )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -172,7 +240,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (pos
   “ ((INT_MIN) <= ((Znth value positions 0) + (Znth (value - 1 ) positions 0) )) ”
 .
 
-Definition sort_safety_wit_11 :=
+Definition sort_safety_wit_14 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (positions: (@list Z)) (value: Z)  (PreH1 : (value < 100)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Z) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.gt (100)) input )) (PreH11 : ((@Forall Z) (Z.le (0)) positions )) (PreH12 : ((@Forall Z) (Z.ge (n)) positions )) (PreH13 : ((value < 100) -> (((Znth value positions 0) + (Znth (value - 1 ) positions 0) ) <= n))) (PreH14 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH15 : (CountingCumulativeState input positions value )),
   (IntArray.full ( &( "count" ) ) 100 positions )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -185,7 +253,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (pos
   &&  “ ((INT_MIN) <= (value - 1 )) ”
 .
 
-Definition sort_safety_wit_12 :=
+Definition sort_safety_wit_15 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (positions: (@list Z)) (value: Z)  (PreH1 : (value < 100)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Z) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.gt (100)) input )) (PreH11 : ((@Forall Z) (Z.le (0)) positions )) (PreH12 : ((@Forall Z) (Z.ge (n)) positions )) (PreH13 : ((value < 100) -> (((Znth value positions 0) + (Znth (value - 1 ) positions 0) ) <= n))) (PreH14 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH15 : (CountingCumulativeState input positions value )),
   (IntArray.full ( &( "count" ) ) 100 positions )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -198,7 +266,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (pos
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_safety_wit_13 :=
+Definition sort_safety_wit_16 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (positions: (@list Z)) (value: Z)  (PreH1 : (value < 100)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Z) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.gt (100)) input )) (PreH11 : ((@Forall Z) (Z.le (0)) positions )) (PreH12 : ((@Forall Z) (Z.ge (n)) positions )) (PreH13 : ((value < 100) -> (((Znth value positions 0) + (Znth (value - 1 ) positions 0) ) <= n))) (PreH14 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH15 : (CountingCumulativeState input positions value )),
   (IntArray.full ( &( "count" ) ) 100 ((@replace_Znth Z) (value) (((Znth value positions 0) + (Znth (value - 1 ) positions 0) )) (positions)) )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -211,7 +279,20 @@ forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (pos
   &&  “ ((INT_MIN) <= (value + 1 )) ”
 .
 
-Definition sort_safety_wit_14 :=
+Definition sort_safety_wit_17 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (positions: (@list Z)) (value: Z)  (PreH1 : (value < 100)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Z) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.gt (100)) input )) (PreH11 : ((@Forall Z) (Z.le (0)) positions )) (PreH12 : ((@Forall Z) (Z.ge (n)) positions )) (PreH13 : ((value < 100) -> (((Znth value positions 0) + (Znth (value - 1 ) positions 0) ) <= n))) (PreH14 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH15 : (CountingCumulativeState input positions value )),
+  (IntArray.full ( &( "count" ) ) 100 ((@replace_Znth Z) (value) (((Znth value positions 0) + (Znth (value - 1 ) positions 0) )) (positions)) )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "value" ) )) # Int  |-> value)
+  **  (IntArray.full a n input )
+  **  (IntArray.mixed_full ( &( "output" ) ) 100 output_mixed )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_18 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (positions: (@list Z)) (value: Z)  (PreH1 : (value >= 100)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Z) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.gt (100)) input )) (PreH11 : ((@Forall Z) (Z.le (0)) positions )) (PreH12 : ((@Forall Z) (Z.ge (n)) positions )) (PreH13 : ((value < 100) -> (((Znth value positions 0) + (Znth (value - 1 ) positions 0) ) <= n))) (PreH14 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH15 : (CountingCumulativeState input positions value )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -224,7 +305,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (pos
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition sort_safety_wit_15 :=
+Definition sort_safety_wit_19 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (positions: (@list Z)) (value: Z)  (PreH1 : (value >= 100)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH6 : (((@Zlength Z) (positions)) = 100)) (PreH7 : (1 <= value)) (PreH8 : (value <= 100)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.gt (100)) input )) (PreH11 : ((@Forall Z) (Z.le (0)) positions )) (PreH12 : ((@Forall Z) (Z.ge (n)) positions )) (PreH13 : ((value < 100) -> (((Znth value positions 0) + (Znth (value - 1 ) positions 0) ) <= n))) (PreH14 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) output_mixed )) (PreH15 : (CountingCumulativeState input positions value )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -237,7 +318,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (output_mixed: (@list (@option Z))) (pos
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_safety_wit_16 :=
+Definition sort_safety_wit_20 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (positions: (@list Z)) (bucket_ends: (@list Z)) (output_mixed: (@list (@option Z))) (sorted: (@list Z)) (i: Z)  (PreH1 : (0 <= n)) (PreH2 : (n <= 100)) (PreH3 : (((@Zlength Z) (input)) = n)) (PreH4 : (((@Zlength Z) (sorted)) = n)) (PreH5 : (((@Zlength Z) (positions)) = 100)) (PreH6 : (((@Zlength Z) (bucket_ends)) = 100)) (PreH7 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH8 : ((-1) <= i)) (PreH9 : (i < n)) (PreH10 : ((@Forall Z) (Z.le (0)) input )) (PreH11 : ((@Forall Z) (Z.gt (100)) input )) (PreH12 : ((@Forall Z) (Z.le (0)) sorted )) (PreH13 : ((@Forall Z) (Z.gt (100)) sorted )) (PreH14 : ((@Forall Z) (Z.le (0)) positions )) (PreH15 : ((@Forall Z) (Z.ge (n)) positions )) (PreH16 : ((i >= 0) -> (1 <= (Znth (Znth i input 0) positions 0)))) (PreH17 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) ((@sublist (@option Z)) (n) (100) (output_mixed)) )) (PreH18 : (CountingPlacementProgress input positions bucket_ends output_mixed sorted i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -250,7 +331,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (positions: (@list Z)) (bucket_ends: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_safety_wit_17 :=
+Definition sort_safety_wit_21 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (positions: (@list Z)) (bucket_ends: (@list Z)) (output_mixed: (@list (@option Z))) (sorted: (@list Z)) (i: Z)  (PreH1 : (0 <= ((@Znth Z) (i) (input) (0)))) (PreH2 : (((@Znth Z) (i) (input) (0)) < 100)) (PreH3 : (1 <= ((@Znth Z) (((@Znth Z) (i) (input) (0))) (positions) (0)))) (PreH4 : (((@Znth Z) (((@Znth Z) (i) (input) (0))) (positions) (0)) <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i >= 0)) (PreH8 : (0 <= n)) (PreH9 : (n <= 100)) (PreH10 : (((@Zlength Z) (input)) = n)) (PreH11 : (((@Zlength Z) (sorted)) = n)) (PreH12 : (((@Zlength Z) (positions)) = 100)) (PreH13 : (((@Zlength Z) (bucket_ends)) = 100)) (PreH14 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH15 : ((-1) <= i)) (PreH16 : (i < n)) (PreH17 : ((@Forall Z) (Z.le (0)) input )) (PreH18 : ((@Forall Z) (Z.gt (100)) input )) (PreH19 : ((@Forall Z) (Z.le (0)) sorted )) (PreH20 : ((@Forall Z) (Z.gt (100)) sorted )) (PreH21 : ((@Forall Z) (Z.le (0)) positions )) (PreH22 : ((@Forall Z) (Z.ge (n)) positions )) (PreH23 : ((i >= 0) -> (1 <= (Znth (Znth i input 0) positions 0)))) (PreH24 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) ((@sublist (@option Z)) (n) (100) (output_mixed)) )) (PreH25 : (CountingPlacementProgress input positions bucket_ends output_mixed sorted i )),
   (IntArray.full ( &( "count" ) ) 100 positions )
   **  ((( &( "value" ) )) # Int  |-> ((@Znth Z) (i) (input) (0)))
@@ -264,7 +345,21 @@ forall (input: (@list Z)) (a: Z) (n: Z) (positions: (@list Z)) (bucket_ends: (@l
   &&  “ ((INT_MIN) <= ((Znth ((@Znth Z) (i) (input) (0)) positions 0) - 1 )) ”
 .
 
-Definition sort_safety_wit_18 :=
+Definition sort_safety_wit_22 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (positions: (@list Z)) (bucket_ends: (@list Z)) (output_mixed: (@list (@option Z))) (sorted: (@list Z)) (i: Z)  (PreH1 : (0 <= ((@Znth Z) (i) (input) (0)))) (PreH2 : (((@Znth Z) (i) (input) (0)) < 100)) (PreH3 : (1 <= ((@Znth Z) (((@Znth Z) (i) (input) (0))) (positions) (0)))) (PreH4 : (((@Znth Z) (((@Znth Z) (i) (input) (0))) (positions) (0)) <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : (n >= INT_MIN)) (PreH7 : (i >= 0)) (PreH8 : (0 <= n)) (PreH9 : (n <= 100)) (PreH10 : (((@Zlength Z) (input)) = n)) (PreH11 : (((@Zlength Z) (sorted)) = n)) (PreH12 : (((@Zlength Z) (positions)) = 100)) (PreH13 : (((@Zlength Z) (bucket_ends)) = 100)) (PreH14 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH15 : ((-1) <= i)) (PreH16 : (i < n)) (PreH17 : ((@Forall Z) (Z.le (0)) input )) (PreH18 : ((@Forall Z) (Z.gt (100)) input )) (PreH19 : ((@Forall Z) (Z.le (0)) sorted )) (PreH20 : ((@Forall Z) (Z.gt (100)) sorted )) (PreH21 : ((@Forall Z) (Z.le (0)) positions )) (PreH22 : ((@Forall Z) (Z.ge (n)) positions )) (PreH23 : ((i >= 0) -> (1 <= (Znth (Znth i input 0) positions 0)))) (PreH24 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) ((@sublist (@option Z)) (n) (100) (output_mixed)) )) (PreH25 : (CountingPlacementProgress input positions bucket_ends output_mixed sorted i )),
+  (IntArray.full ( &( "count" ) ) 100 positions )
+  **  ((( &( "value" ) )) # Int  |-> ((@Znth Z) (i) (input) (0)))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.mixed_full ( &( "output" ) ) 100 output_mixed )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_23 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (positions: (@list Z)) (bucket_ends: (@list Z)) (output_mixed: (@list (@option Z))) (sorted: (@list Z)) (i: Z)  (PreH1 : (0 <= ((@Znth Z) (((@Znth Z) (i) (input) (0))) (((@replace_Znth Z) (((@Znth Z) (i) (input) (0))) ((((@Znth Z) (((@Znth Z) (i) (input) (0))) (positions) (0)) - 1 )) (positions))) (0)))) (PreH2 : (((@Znth Z) (((@Znth Z) (i) (input) (0))) (((@replace_Znth Z) (((@Znth Z) (i) (input) (0))) ((((@Znth Z) (((@Znth Z) (i) (input) (0))) (positions) (0)) - 1 )) (positions))) (0)) < 100)) (PreH3 : (i <= INT_MAX)) (PreH4 : (i >= INT_MIN)) (PreH5 : (0 <= ((@Znth Z) (i) (input) (0)))) (PreH6 : (((@Znth Z) (i) (input) (0)) < 100)) (PreH7 : (1 <= ((@Znth Z) (((@Znth Z) (i) (input) (0))) (positions) (0)))) (PreH8 : (((@Znth Z) (((@Znth Z) (i) (input) (0))) (positions) (0)) <= n)) (PreH9 : (n <= INT_MAX)) (PreH10 : (n >= INT_MIN)) (PreH11 : (i >= 0)) (PreH12 : (0 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@Zlength Z) (input)) = n)) (PreH15 : (((@Zlength Z) (sorted)) = n)) (PreH16 : (((@Zlength Z) (positions)) = 100)) (PreH17 : (((@Zlength Z) (bucket_ends)) = 100)) (PreH18 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH19 : ((-1) <= i)) (PreH20 : (i < n)) (PreH21 : ((@Forall Z) (Z.le (0)) input )) (PreH22 : ((@Forall Z) (Z.gt (100)) input )) (PreH23 : ((@Forall Z) (Z.le (0)) sorted )) (PreH24 : ((@Forall Z) (Z.gt (100)) sorted )) (PreH25 : ((@Forall Z) (Z.le (0)) positions )) (PreH26 : ((@Forall Z) (Z.ge (n)) positions )) (PreH27 : ((i >= 0) -> (1 <= (Znth (Znth i input 0) positions 0)))) (PreH28 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) ((@sublist (@option Z)) (n) (100) (output_mixed)) )) (PreH29 : (CountingPlacementProgress input positions bucket_ends output_mixed sorted i )),
   (IntArray.mixed_full ( &( "output" ) ) 100 ((@replace_Znth (@option Z)) ((Znth ((@Znth Z) (i) (input) (0)) ((@replace_Znth Z) (((@Znth Z) (i) (input) (0))) (((Znth ((@Znth Z) (i) (input) (0)) positions 0) - 1 )) (positions)) 0)) (((@Some Z) (((@Znth Z) (i) (input) (0))))) (output_mixed)) )
   **  (IntArray.full ( &( "count" ) ) 100 ((@replace_Znth Z) (((@Znth Z) (i) (input) (0))) (((Znth ((@Znth Z) (i) (input) (0)) positions 0) - 1 )) (positions)) )
@@ -277,7 +372,20 @@ forall (input: (@list Z)) (a: Z) (n: Z) (positions: (@list Z)) (bucket_ends: (@l
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition sort_safety_wit_19 :=
+Definition sort_safety_wit_24 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (positions: (@list Z)) (bucket_ends: (@list Z)) (output_mixed: (@list (@option Z))) (sorted: (@list Z)) (i: Z)  (PreH1 : (0 <= ((@Znth Z) (((@Znth Z) (i) (input) (0))) (((@replace_Znth Z) (((@Znth Z) (i) (input) (0))) ((((@Znth Z) (((@Znth Z) (i) (input) (0))) (positions) (0)) - 1 )) (positions))) (0)))) (PreH2 : (((@Znth Z) (((@Znth Z) (i) (input) (0))) (((@replace_Znth Z) (((@Znth Z) (i) (input) (0))) ((((@Znth Z) (((@Znth Z) (i) (input) (0))) (positions) (0)) - 1 )) (positions))) (0)) < 100)) (PreH3 : (i <= INT_MAX)) (PreH4 : (i >= INT_MIN)) (PreH5 : (0 <= ((@Znth Z) (i) (input) (0)))) (PreH6 : (((@Znth Z) (i) (input) (0)) < 100)) (PreH7 : (1 <= ((@Znth Z) (((@Znth Z) (i) (input) (0))) (positions) (0)))) (PreH8 : (((@Znth Z) (((@Znth Z) (i) (input) (0))) (positions) (0)) <= n)) (PreH9 : (n <= INT_MAX)) (PreH10 : (n >= INT_MIN)) (PreH11 : (i >= 0)) (PreH12 : (0 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@Zlength Z) (input)) = n)) (PreH15 : (((@Zlength Z) (sorted)) = n)) (PreH16 : (((@Zlength Z) (positions)) = 100)) (PreH17 : (((@Zlength Z) (bucket_ends)) = 100)) (PreH18 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH19 : ((-1) <= i)) (PreH20 : (i < n)) (PreH21 : ((@Forall Z) (Z.le (0)) input )) (PreH22 : ((@Forall Z) (Z.gt (100)) input )) (PreH23 : ((@Forall Z) (Z.le (0)) sorted )) (PreH24 : ((@Forall Z) (Z.gt (100)) sorted )) (PreH25 : ((@Forall Z) (Z.le (0)) positions )) (PreH26 : ((@Forall Z) (Z.ge (n)) positions )) (PreH27 : ((i >= 0) -> (1 <= (Znth (Znth i input 0) positions 0)))) (PreH28 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) ((@sublist (@option Z)) (n) (100) (output_mixed)) )) (PreH29 : (CountingPlacementProgress input positions bucket_ends output_mixed sorted i )),
+  (IntArray.mixed_full ( &( "output" ) ) 100 ((@replace_Znth (@option Z)) ((Znth ((@Znth Z) (i) (input) (0)) ((@replace_Znth Z) (((@Znth Z) (i) (input) (0))) (((Znth ((@Znth Z) (i) (input) (0)) positions 0) - 1 )) (positions)) 0)) (((@Some Z) (((@Znth Z) (i) (input) (0))))) (output_mixed)) )
+  **  (IntArray.full ( &( "count" ) ) 100 ((@replace_Znth Z) (((@Znth Z) (i) (input) (0))) (((Znth ((@Znth Z) (i) (input) (0)) positions 0) - 1 )) (positions)) )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_25 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (positions: (@list Z)) (bucket_ends: (@list Z)) (output_mixed: (@list (@option Z))) (sorted: (@list Z)) (i: Z)  (PreH1 : (i < 0)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength Z) (sorted)) = n)) (PreH6 : (((@Zlength Z) (positions)) = 100)) (PreH7 : (((@Zlength Z) (bucket_ends)) = 100)) (PreH8 : (((@Zlength (@option Z)) (output_mixed)) = 100)) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : ((@Forall Z) (Z.le (0)) input )) (PreH12 : ((@Forall Z) (Z.gt (100)) input )) (PreH13 : ((@Forall Z) (Z.le (0)) sorted )) (PreH14 : ((@Forall Z) (Z.gt (100)) sorted )) (PreH15 : ((@Forall Z) (Z.le (0)) positions )) (PreH16 : ((@Forall Z) (Z.ge (n)) positions )) (PreH17 : ((i >= 0) -> (1 <= (Znth (Znth i input 0) positions 0)))) (PreH18 : ((@Forall (@option Z)) ((@eq (@option Z)) ((@None Z))) ((@sublist (@option Z)) (n) (100) (output_mixed)) )) (PreH19 : (CountingPlacementProgress input positions bucket_ends output_mixed sorted i )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -290,7 +398,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (positions: (@list Z)) (bucket_ends: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_safety_wit_20 :=
+Definition sort_safety_wit_26 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (live: (@list Z)) (bucket_starts: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength Z) (sorted)) = n)) (PreH6 : (((@Zlength Z) (live)) = n)) (PreH7 : (((@Zlength Z) (bucket_starts)) = 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Z) (Z.le (0)) sorted )) (PreH11 : ((@Forall Z) (Z.gt (100)) sorted )) (PreH12 : (CountingSorted input sorted )) (PreH13 : (CountingCopyProgress input sorted live i )),
   (IntArray.full a n ((@replace_Znth Z) (i) ((Znth (i - 0 ) sorted 0)) (live)) )
   **  (IntArray.seg ( &( "output" ) ) 0 n sorted )
@@ -302,6 +410,20 @@ forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (live: (@list Z)) (b
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition sort_safety_wit_27 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (sorted: (@list Z)) (live: (@list Z)) (bucket_starts: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= n)) (PreH3 : (n <= 100)) (PreH4 : (((@Zlength Z) (input)) = n)) (PreH5 : (((@Zlength Z) (sorted)) = n)) (PreH6 : (((@Zlength Z) (live)) = n)) (PreH7 : (((@Zlength Z) (bucket_starts)) = 100)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Z) (Z.le (0)) sorted )) (PreH11 : ((@Forall Z) (Z.gt (100)) sorted )) (PreH12 : (CountingSorted input sorted )) (PreH13 : (CountingCopyProgress input sorted live i )),
+  (IntArray.full a n ((@replace_Znth Z) (i) ((Znth (i - 0 ) sorted 0)) (live)) )
+  **  (IntArray.seg ( &( "output" ) ) 0 n sorted )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg ( &( "output" ) ) n 100 )
+  **  (IntArray.full ( &( "count" ) ) 100 bucket_starts )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition sort_entail_wit_1 :=
@@ -1531,6 +1653,13 @@ Axiom proof_of_sort_safety_wit_17 : sort_safety_wit_17.
 Axiom proof_of_sort_safety_wit_18 : sort_safety_wit_18.
 Axiom proof_of_sort_safety_wit_19 : sort_safety_wit_19.
 Axiom proof_of_sort_safety_wit_20 : sort_safety_wit_20.
+Axiom proof_of_sort_safety_wit_21 : sort_safety_wit_21.
+Axiom proof_of_sort_safety_wit_22 : sort_safety_wit_22.
+Axiom proof_of_sort_safety_wit_23 : sort_safety_wit_23.
+Axiom proof_of_sort_safety_wit_24 : sort_safety_wit_24.
+Axiom proof_of_sort_safety_wit_25 : sort_safety_wit_25.
+Axiom proof_of_sort_safety_wit_26 : sort_safety_wit_26.
+Axiom proof_of_sort_safety_wit_27 : sort_safety_wit_27.
 Axiom proof_of_sort_entail_wit_1 : sort_entail_wit_1.
 Axiom proof_of_sort_entail_wit_2 : sort_entail_wit_2.
 Axiom proof_of_sort_entail_wit_3 : sort_entail_wit_3.

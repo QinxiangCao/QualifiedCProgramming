@@ -25,8 +25,8 @@ local instance : SacContext := ⟨naive_C_Rules⟩
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
 
-theorem proof_of_solve_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_6 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_6
+theorem proof_of_solve_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_7 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_7
   left
   intro dist times origins destinations n m k d t a b latest counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   change (naive_C_Rules.IntArray.full a m origins)
@@ -63,8 +63,8 @@ theorem proof_of_solve_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.sightseein
   entailer! <;> unfold INT_MAX INT_MIN <;> omega
 
 
-theorem proof_of_solve_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_8 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_8
+theorem proof_of_solve_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_9 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_9
   left
   intro dist times origins destinations n m k d t a b latest counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   change (naive_C_Rules.IntArray.full b m destinations)
@@ -102,8 +102,8 @@ theorem proof_of_solve_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.sightseein
   entailer! <;> unfold INT_MAX INT_MIN <;> omega
 
 
-theorem proof_of_solve_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_10 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_10
+theorem proof_of_solve_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_11 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_11
   left
   intro dist times origins destinations n m k d t a b latest counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
   change (naive_C_Rules.IntArray.full ( &( "off" ) ) n counts)
@@ -140,8 +140,8 @@ theorem proof_of_solve_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   entailer! <;> unfold INT_MAX INT_MIN <;> omega
 
 
-theorem proof_of_solve_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_12 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_12
+theorem proof_of_solve_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_13 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_13
   left
   intro dist times origins destinations n m k d t a b latest counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
   change (naive_C_Rules.IntArray.full ( &( "off" ) ) n counts)
@@ -178,8 +178,8 @@ theorem proof_of_solve_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   entailer! <;> unfold INT_MAX INT_MIN <;> omega
 
 
-theorem proof_of_solve_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_22 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_22
+theorem proof_of_solve_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_25 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_25
   left
   intro dist times origins destinations n m k d t a b latest counts arrivals_prefix i cur PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   change (naive_C_Rules.IntArray.full d (n - 1) dist)
@@ -218,8 +218,8 @@ theorem proof_of_solve_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   entailer! <;> unfold INT_MAX INT_MIN <;> omega
 
 
-theorem proof_of_solve_safety_wit_23 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_23 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_23
+theorem proof_of_solve_safety_wit_26 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_26 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_26
   left
   intro dist times origins destinations n m k d t a b latest counts arrivals_prefix i cur PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   change (naive_C_Rules.IntArray.full d (n - 1) dist)
@@ -255,8 +255,8 @@ theorem proof_of_solve_safety_wit_23 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   entailer! <;> unfold INT_MAX INT_MIN <;> omega
 
 
-theorem proof_of_solve_safety_wit_39 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_39 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_39
+theorem proof_of_solve_safety_wit_46 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_46 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_46
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 i j cnt best pos PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45
   change (naive_C_Rules.IntArray.full ( &( "off" ) ) n counts)
@@ -291,8 +291,8 @@ theorem proof_of_solve_safety_wit_39 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   entailer! <;> unfold INT_MAX INT_MIN <;> omega
 
 
-theorem proof_of_solve_safety_wit_46 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_46 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_46
+theorem proof_of_solve_safety_wit_57 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_57 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_57
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 i best pos PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   change (naive_C_Rules.IntArray.full d (n - 1) current_dist)
@@ -327,8 +327,8 @@ theorem proof_of_solve_safety_wit_46 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   entailer! <;> unfold INT_MAX INT_MIN <;> omega
 
 
-theorem proof_of_solve_safety_wit_50 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_50 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_50
+theorem proof_of_solve_safety_wit_61 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_61 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_61
   left
   intro dist times origins destinations n m k d t a b old_dist old_arrivals new_dist new_arrivals latest counts k_2 pos best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42
   change (naive_C_Rules.IntArray.full ( &( "arr" ) ) n new_arrivals)
@@ -363,8 +363,8 @@ theorem proof_of_solve_safety_wit_50 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   entailer! <;> unfold INT_MAX INT_MIN <;> omega
 
 
-theorem proof_of_solve_safety_wit_63 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_63 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_63
+theorem proof_of_solve_safety_wit_75 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_75 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_75
   left
   intro dist times origins destinations n m k d t a b final_dist latest counts arrivals k_2 i ans PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   change (naive_C_Rules.IntArray.full t m times)
@@ -401,8 +401,8 @@ theorem proof_of_solve_safety_wit_63 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   entailer! <;> unfold INT_MAX INT_MIN <;> omega
 
 
-theorem proof_of_solve_safety_wit_64 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_64 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_64
+theorem proof_of_solve_safety_wit_76 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_76 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_76
   left
   intro dist times origins destinations n m k d t a b final_dist latest counts arrivals k_2 i ans PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   change (naive_C_Rules.IntArray.full ( &( "arr" ) ) n arrivals)

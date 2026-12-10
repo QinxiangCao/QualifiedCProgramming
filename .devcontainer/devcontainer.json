@@ -1,6 +1,6 @@
 {
   "name": "QCP Dev Container",
-  "image": "qcp",
+  "image": "qcp:rocq-9.1.0",
   "workspaceFolder": "/home/coq/qcp",
   "customizations": {
     "vscode": {

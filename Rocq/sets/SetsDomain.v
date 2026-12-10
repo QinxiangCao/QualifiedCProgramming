@@ -1,7 +1,4 @@
-Require Import Coq.Classes.Equivalence.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Classes.Morphisms_Prop.
-Require Import Coq.Setoids.Setoid.
+From Corelib Require Import Equivalence Morphisms Morphisms_Prop Setoid.
 Require Import SetsClass.SetElement.
 
 Module Sets.

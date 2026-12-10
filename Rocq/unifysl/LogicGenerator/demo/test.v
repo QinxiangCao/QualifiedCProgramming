@@ -1,6 +1,4 @@
-Require Import Setoid.
-Require Import RelationClasses.
-Require Import Morphisms.
+From Corelib Require Import Setoid RelationClasses Morphisms.
 
 Module TEST1.
 

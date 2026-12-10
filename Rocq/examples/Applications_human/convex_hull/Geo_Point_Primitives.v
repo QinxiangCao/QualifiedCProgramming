@@ -1,7 +1,5 @@
 (* COQ-HEAD *)
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith Psatz List.
 From SimpleC.EE.Applications_human.convex_hull Require Export Geo_Vec.
 Local Open Scope Z.
 Import ListNotations.

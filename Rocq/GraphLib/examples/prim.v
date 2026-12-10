@@ -1,12 +1,8 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Arith.Wf_nat.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import Classical_Prop Wf_nat Psatz Permutation.
 Require Import SetsClass.SetsClass.
-Require Export Coq.Classes.EquivDec.
+From Stdlib Require Export EquivDec.
 Require Import GraphLib.graph_basic.
 Require Import GraphLib.reachable.reachable_basic.
 Require Import GraphLib.reachable.reachable_restricted.

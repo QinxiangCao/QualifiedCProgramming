@@ -1,3 +1,6 @@
+/*@ Import Isabelle imports rmq_lib */
+/*@ Printing Isabelle Name Forall := List.list_all */
+/*@ Printing Isabelle Name greater_eq := Orderings.greater_eq */
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_lib
 open SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_lib

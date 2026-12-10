@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib.
 From MaxMinLib Require Import MaxMin Interface.
 From SumLib Require Import Sum ZRange.
@@ -58,7 +58,7 @@ Definition MinimumSacrifice (c : Z) (a b : list Z)
           (fun i => Znth i b 0 - Znth i a 0 - c))
     (fun value => value) loss.
 
-From Coq Require Import Lia.
+From Stdlib Require Import Lia.
 Lemma magic_rt_invariant__maximum_revenue {A : Type}
     (R : A -> A -> Prop) (P : A -> Prop) :
   (forall x y, P x -> R x y -> P y) ->

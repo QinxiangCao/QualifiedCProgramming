@@ -1,0 +1,4 @@
+session QCP_P012_1139B_chocolates = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "SumLib" "MaxMinLib" "AUXLib" "HOL"
+  theories P012_1139B_chocolates_goal P012_1139B_chocolates_proof_auto P012_1139B_chocolates_proof_manual P012_1139B_chocolates_goal_check

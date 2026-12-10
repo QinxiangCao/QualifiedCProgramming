@@ -31,6 +31,9 @@ theorem proof_of_linear_modular_inverse_safety_wit_8 : SimpleC.EE.LLM_bench.Algo
 theorem proof_of_linear_modular_inverse_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.linear_modular_inverse.linear_modular_inverse_goal.linear_modular_inverse_safety_wit_9 := by
   sorry
 
+theorem proof_of_linear_modular_inverse_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.linear_modular_inverse.linear_modular_inverse_goal.linear_modular_inverse_safety_wit_10 := by
+  sorry
+
 theorem proof_of_linear_modular_inverse_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.linear_modular_inverse.linear_modular_inverse_goal.linear_modular_inverse_partial_solve_wit_1 := by
   sorry
 

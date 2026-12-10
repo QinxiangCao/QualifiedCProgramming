@@ -236,6 +236,19 @@ forall (PreH1 : (vote = (0 : Int))) (PreH2 : (i < numsSize)) (PreH3 : (l = (l1 +
 
 noncomputable def majorityElement_safety_wit_13 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (x : Int) (l1 : (List Int)) (l2 : (List Int)) (i : Int) (vote : Int) (candidate : Int) ,
+forall (PreH1 : (vote = (0 : Int))) (PreH2 : (i < numsSize)) (PreH3 : (l = (l1 ++ l2))) (PreH4 : (i = ((@Zlength Int) (l1)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= numsSize)) (PreH7 : (1 <= numsSize)) (PreH8 : (numsSize <= 50000)) (PreH9 : ((0 : Int) <= vote)) (PreH10 : (vote <= i)) (PreH11 : (IsMajorityElement x l)) (PreH12 : (MajorityOnReduced x candidate vote l2)) ,
+  (intArray.full nums numsSize l)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "vote" ) )) # Int |-> ((vote + 1)))
+  ** ((( &( "candidate" ) )) # Int |-> ((Znth i l (0 : Int))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def majorityElement_safety_wit_14 : Prop :=
+  forall (l : (List Int)) (nums : Int) (numsSize : Int) (x : Int) (l1 : (List Int)) (l2 : (List Int)) (i : Int) (vote : Int) (candidate : Int) ,
 forall (PreH1 : ((Znth i l (0 : Int)) = candidate)) (PreH2 : (vote ≠ (0 : Int))) (PreH3 : (i < numsSize)) (PreH4 : (l = (l1 ++ l2))) (PreH5 : (i = ((@Zlength Int) (l1)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= numsSize)) (PreH8 : (1 <= numsSize)) (PreH9 : (numsSize <= 50000)) (PreH10 : ((0 : Int) <= vote)) (PreH11 : (vote <= i)) (PreH12 : (IsMajorityElement x l)) (PreH13 : (MajorityOnReduced x candidate vote l2)) ,
   (intArray.full nums numsSize l)
   ** ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -247,7 +260,20 @@ forall (PreH1 : ((Znth i l (0 : Int)) = candidate)) (PreH2 : (vote ≠ (0 : Int)
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def majorityElement_safety_wit_14 : Prop :=
+noncomputable def majorityElement_safety_wit_15 : Prop :=
+  forall (l : (List Int)) (nums : Int) (numsSize : Int) (x : Int) (l1 : (List Int)) (l2 : (List Int)) (i : Int) (vote : Int) (candidate : Int) ,
+forall (PreH1 : ((Znth i l (0 : Int)) = candidate)) (PreH2 : (vote ≠ (0 : Int))) (PreH3 : (i < numsSize)) (PreH4 : (l = (l1 ++ l2))) (PreH5 : (i = ((@Zlength Int) (l1)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= numsSize)) (PreH8 : (1 <= numsSize)) (PreH9 : (numsSize <= 50000)) (PreH10 : ((0 : Int) <= vote)) (PreH11 : (vote <= i)) (PreH12 : (IsMajorityElement x l)) (PreH13 : (MajorityOnReduced x candidate vote l2)) ,
+  (intArray.full nums numsSize l)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "vote" ) )) # Int |-> ((vote + 1)))
+  ** ((( &( "candidate" ) )) # Int |-> (candidate))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def majorityElement_safety_wit_16 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (x : Int) (l1 : (List Int)) (l2 : (List Int)) (i : Int) (vote : Int) (candidate : Int) ,
 forall (PreH1 : ((Znth i l (0 : Int)) ≠ candidate)) (PreH2 : (vote ≠ (0 : Int))) (PreH3 : (i < numsSize)) (PreH4 : (l = (l1 ++ l2))) (PreH5 : (i = ((@Zlength Int) (l1)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= numsSize)) (PreH8 : (1 <= numsSize)) (PreH9 : (numsSize <= 50000)) (PreH10 : ((0 : Int) <= vote)) (PreH11 : (vote <= i)) (PreH12 : (IsMajorityElement x l)) (PreH13 : (MajorityOnReduced x candidate vote l2)) ,
   (intArray.full nums numsSize l)
@@ -259,6 +285,19 @@ forall (PreH1 : ((Znth i l (0 : Int)) ≠ candidate)) (PreH2 : (vote ≠ (0 : In
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def majorityElement_safety_wit_17 : Prop :=
+  forall (l : (List Int)) (nums : Int) (numsSize : Int) (x : Int) (l1 : (List Int)) (l2 : (List Int)) (i : Int) (vote : Int) (candidate : Int) ,
+forall (PreH1 : ((Znth i l (0 : Int)) ≠ candidate)) (PreH2 : (vote ≠ (0 : Int))) (PreH3 : (i < numsSize)) (PreH4 : (l = (l1 ++ l2))) (PreH5 : (i = ((@Zlength Int) (l1)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= numsSize)) (PreH8 : (1 <= numsSize)) (PreH9 : (numsSize <= 50000)) (PreH10 : ((0 : Int) <= vote)) (PreH11 : (vote <= i)) (PreH12 : (IsMajorityElement x l)) (PreH13 : (MajorityOnReduced x candidate vote l2)) ,
+  (intArray.full nums numsSize l)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "vote" ) )) # Int |-> ((vote + (-1))))
+  ** ((( &( "candidate" ) )) # Int |-> (candidate))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def majorityElement_entail_wit_1 : Prop :=
   (
@@ -500,6 +539,9 @@ structure VC_Correct : Type where
   proof_of_majorityElement_safety_wit_12 : majorityElement_safety_wit_12
   proof_of_majorityElement_safety_wit_13 : majorityElement_safety_wit_13
   proof_of_majorityElement_safety_wit_14 : majorityElement_safety_wit_14
+  proof_of_majorityElement_safety_wit_15 : majorityElement_safety_wit_15
+  proof_of_majorityElement_safety_wit_16 : majorityElement_safety_wit_16
+  proof_of_majorityElement_safety_wit_17 : majorityElement_safety_wit_17
   proof_of_majorityElement_partial_solve_wit_1 : majorityElement_partial_solve_wit_1
   proof_of_majorityElement_partial_solve_wit_2 : majorityElement_partial_solve_wit_2
   proof_of_majorityElement_partial_solve_wit_3 : majorityElement_partial_solve_wit_3

@@ -213,7 +213,7 @@ theorem proof_of_huffman_cost_entail_wit_10 : huffman_cost_entail_wit_10 := by
   simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
   entailer!
 
-theorem proof_of_huffman_cost_safety_wit_15 : huffman_cost_safety_wit_15 := by
+theorem proof_of_huffman_cost_safety_wit_22 : huffman_cost_safety_wit_22 := by
   pre_process
   have hlive := live_bounds work_l active (by omega) PreH22 PreH23
   have hy := hlive second (by omega)
@@ -224,7 +224,7 @@ theorem proof_of_huffman_cost_safety_wit_15 : huffman_cost_safety_wit_15 := by
   all_goals simp only [INT_MIN,INT_MAX] at *
   all_goals omega
 
-theorem proof_of_huffman_cost_safety_wit_16 : huffman_cost_safety_wit_16 := by
+theorem proof_of_huffman_cost_safety_wit_23 : huffman_cost_safety_wit_23 := by
   pre_process
   have hlive := live_bounds work_l active (by omega) PreH22 PreH23
   have hy := hlive second (by omega)

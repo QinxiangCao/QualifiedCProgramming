@@ -3,6 +3,51 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P035_288A_polo_the_penguin_and_strings_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32; i32;  * i8], i32)%ctype :=
+  fun F =>
+ALL (length: Z),
+ALL (alphabet_size: Z),
+HoareFun ([i32; i32;  * i8], i32)%ctype
+  (fun '((_ as n), ((_ as k), (_ as out))) =>
+  (“ (1 <= length) ”
+  &&  “ (length <= 1000000) ”
+  &&  “ (1 <= alphabet_size) ”
+  &&  “ (alphabet_size <= 26) ”
+  &&  “ (n = length) ”
+  &&  “ (k = alphabet_size) ”
+  &&  (CharArray.undef_full out (n + 1 ) )))
+  (fun '((_ as n), ((_ as k), (_ as out))) retval =>
+(orp
+  (EX (out_spec: (@option (@list Z)))  (xs: (@list Z)) ,
+  “ (Spec length alphabet_size out_spec ) ”
+  &&  “ (P035ReturnBridge out_spec retval ) ”
+  &&  “ (n = length) ”
+  &&  “ (k = alphabet_size) ”
+  &&  “ (out_spec = ((@Some (@list Z)) (xs))) ”
+  &&  “ (retval = 1) ”
+  &&  “ (((@Zlength Z) (xs)) = n) ”
+  &&  (CharArray.full out (n + 1 ) ((@app Z) (xs) (((@cons Z) (0) ((@nil Z))))) ))
+  (EX (out_spec_2: (@option (@list Z))) ,
+  “ (Spec length alphabet_size out_spec_2 ) ”
+  &&  “ (P035ReturnBridge out_spec_2 retval ) ”
+  &&  “ (n = length) ”
+  &&  “ (k = alphabet_size) ”
+  &&  “ (out_spec_2 = (@None (@list Z))) ”
+  &&  “ (retval = 0) ”
+  &&  (CharArray.undef_full out (n + 1 ) ))))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -212,6 +257,20 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
 .
 
 Definition solver_safety_wit_19 :=
+forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2 ) ))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : (0 <= i)) (PreH13 : (i <= alt)),
+  (CharArray.full out (i + 1 ) ((@app Z) ((AlternatingPrefix (i))) (((@cons Z) ((signed_last_nbits ((97 + (i % ( 2 ) ) )) (8))) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (i + 1 ) (n + 1 ) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "alt" ) )) # Int  |-> alt)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_20 :=
 (
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2 ) ))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : (0 <= i)) (PreH13 : (i <= alt)),
   ((( &( "n" ) )) # Int  |-> n)
@@ -239,7 +298,7 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
   &&  “ ((INT_MIN) <= (97 + (i % ( 2 ) ) )) ”
 ).
 
-Definition solver_safety_wit_19_split_goal_1 :=
+Definition solver_safety_wit_20_split_goal_1 :=
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2 ) ))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : (0 <= i)) (PreH13 : (i <= alt)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -252,7 +311,7 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
   “ ((97 + (i % ( 2 ) ) ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_19_split_goal_2 :=
+Definition solver_safety_wit_20_split_goal_2 :=
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2 ) ))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : (0 <= i)) (PreH13 : (i <= alt)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -265,7 +324,7 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
   “ ((INT_MIN) <= (97 + (i % ( 2 ) ) )) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_21 :=
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2 ) ))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : (0 <= i)) (PreH13 : (i <= alt)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -279,7 +338,7 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
   &&  “ (2 <> 0) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_22 :=
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2 ) ))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : (0 <= i)) (PreH13 : (i <= alt)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -293,7 +352,7 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
   &&  “ ((INT_MIN) <= 97) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_23 :=
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2 ) ))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : (0 <= i)) (PreH13 : (i <= alt)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -307,7 +366,7 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_24 :=
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (i >= alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2 ) ))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : (0 <= i)) (PreH13 : (i <= alt)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -321,7 +380,7 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_25 :=
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (n = length)) (PreH2 : (k = alphabet_size)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (2 <= k)) (PreH6 : (k <= 26)) (PreH7 : (k <= n)) (PreH8 : (alt = (n - (k - 2 ) ))) (PreH9 : (2 <= alt)) (PreH10 : (alt <= n)) (PreH11 : (0 <= i)) (PreH12 : (i <= (k - 2 ))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -335,7 +394,7 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
   &&  “ ((INT_MIN) <= (k - 2 )) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_26 :=
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (n = length)) (PreH2 : (k = alphabet_size)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (2 <= k)) (PreH6 : (k <= 26)) (PreH7 : (k <= n)) (PreH8 : (alt = (n - (k - 2 ) ))) (PreH9 : (2 <= alt)) (PreH10 : (alt <= n)) (PreH11 : (0 <= i)) (PreH12 : (i <= (k - 2 ))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -349,7 +408,7 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_27 :=
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (i < (k - 2 ))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2 ) ))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : (0 <= i)) (PreH13 : (i <= (k - 2 ))),
   (CharArray.full out ((alt + i ) + 1 ) ((@app Z) (((@app Z) ((AlternatingPrefix (alt))) ((IncreasingTail (i))))) (((@cons Z) ((99 + i )) ((@nil Z))))) )
   **  (CharArray.undef_seg out ((alt + i ) + 1 ) (n + 1 ) )
@@ -363,7 +422,21 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_28 :=
+forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (i < (k - 2 ))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2 ) ))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : (0 <= i)) (PreH13 : (i <= (k - 2 ))),
+  (CharArray.full out ((alt + i ) + 1 ) ((@app Z) (((@app Z) ((AlternatingPrefix (alt))) ((IncreasingTail (i))))) (((@cons Z) ((99 + i )) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((alt + i ) + 1 ) (n + 1 ) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "alt" ) )) # Int  |-> alt)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_29 :=
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (i < (k - 2 ))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2 ) ))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : (0 <= i)) (PreH13 : (i <= (k - 2 ))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -377,7 +450,7 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
   &&  “ ((INT_MIN) <= (alt + i )) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_30 :=
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (i < (k - 2 ))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2 ) ))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : (0 <= i)) (PreH13 : (i <= (k - 2 ))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -391,7 +464,7 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
   &&  “ ((INT_MIN) <= (99 + i )) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_31 :=
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (i < (k - 2 ))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2 ) ))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : (0 <= i)) (PreH13 : (i <= (k - 2 ))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -405,7 +478,7 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
   &&  “ ((INT_MIN) <= 99) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_32 :=
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (PreH1 : (i >= (k - 2 ))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2 ) ))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : (0 <= i)) (PreH13 : (i <= (k - 2 ))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -418,7 +491,7 @@ forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z) (i: Z)  (P
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_31 :=
+Definition solver_safety_wit_33 :=
 forall (length: Z) (alphabet_size: Z) (n: Z) (k: Z) (out: Z) (alt: Z)  (PreH1 : (n = length)) (PreH2 : (k = alphabet_size)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (2 <= k)) (PreH6 : (k <= 26)) (PreH7 : (k <= n)) (PreH8 : (alt = (n - (k - 2 ) ))) (PreH9 : (Spec n k ((@Some (@list Z)) ((PoloCandidate (n) (k)))) )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -924,6 +997,8 @@ Axiom proof_of_solver_safety_wit_28 : solver_safety_wit_28.
 Axiom proof_of_solver_safety_wit_29 : solver_safety_wit_29.
 Axiom proof_of_solver_safety_wit_30 : solver_safety_wit_30.
 Axiom proof_of_solver_safety_wit_31 : solver_safety_wit_31.
+Axiom proof_of_solver_safety_wit_32 : solver_safety_wit_32.
+Axiom proof_of_solver_safety_wit_33 : solver_safety_wit_33.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

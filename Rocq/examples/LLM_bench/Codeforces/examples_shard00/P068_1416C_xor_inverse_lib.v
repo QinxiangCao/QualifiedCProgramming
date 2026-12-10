@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 From SimpleC.SL Require Import Mem SeparationLogic ArrayLib Array2Lib.
 Local Open Scope Z_scope.
@@ -164,10 +162,7 @@ Definition XorChoicePrefix
                     CostAt costs bit 1 < CostAt costs bit 0)
     (fun bit => 2 ^ bit).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Logic.FunctionalExtensionality.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Lia FunctionalExtensionality Psatz Ring.
 Lemma Znth_default_irrelevant__solve_counting :
   forall (A : Type) (values : list A) i (d1 d2 : A),
     0 <= i < Zlength values ->

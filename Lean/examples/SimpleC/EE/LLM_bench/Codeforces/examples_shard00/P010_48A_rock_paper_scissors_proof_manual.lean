@@ -573,11 +573,8 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (
 )
 
 theorem proof_of_solver_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_goal.solver_entail_wit_2_1 := by
-  change canonical_solver_entail_wit_2_1
-  unfold canonical_solver_entail_wit_2_1
-  right
-  intro players game_mem i retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 state hh
-  refine ⟨?_,hh.2⟩
+  intro players game_mem g i retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 state hh
+  refine ⟨(by change 0 ≤ i + 1; omega), (by change i + 1 ≤ 3; omega), PreH9, PreH10, PreH11, PreH12, ?_, hh⟩
   intro k hk hwin
   by_cases hki : k=i
   · subst k
@@ -609,11 +606,8 @@ forall (PreH1 : (retval_2 = (0 : Int))) (PreH2 : ((0 : Int) <= retval_2)) (PreH3
 )
 
 theorem proof_of_solver_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_goal.solver_entail_wit_2_2 := by
-  change canonical_solver_entail_wit_2_2
-  unfold canonical_solver_entail_wit_2_2
-  right
-  intro players game_mem i retval retval_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 state hh
-  refine ⟨?_,hh.2⟩
+  intro players game_mem g i retval retval_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 state hh
+  refine ⟨(by change 0 ≤ i + 1; omega), (by change i + 1 ≤ 3; omega), PreH14, PreH15, PreH16, PreH17, ?_, hh⟩
   intro k hk hwin
   by_cases hki : k=i
   · subst k

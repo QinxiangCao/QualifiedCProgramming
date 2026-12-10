@@ -5,6 +5,102 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_human Require Import bst_fp_strategy_goal.
 From SimpleC.EE.QCP_demos_human Require Import bst_fp_strategy_proof.
 
+Module Specs.
+Module Delete.
+Definition low_level_spec : naive_C_Rules.Spec ([ *  * struct "tree"; i32], void)%ctype :=
+  fun F =>
+ALL (tr: tree),
+HoareFun ([ *  * struct "tree"; i32], void)%ctype
+  (fun '((_ as b), (_ as x)) =>
+  (EX (b_v: Z) ,
+  “ (INT_MIN <= x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  ((b) # Ptr  |-> b_v)
+  **  (store_tree b_v 0 tr )))
+  (fun '((_ as b), (_ as x)) (_ : unit) =>
+  (EX (b_v_2: Z) ,
+  ((b) # Ptr  |-> b_v_2)
+  **  (store_tree b_v_2 0 (tree_delete (x) (tr)) )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([ *  * struct "tree"; i32], void)%ctype :=
+  fun F =>
+ALL (m: mapping),
+HoareFun ([ *  * struct "tree"; i32], void)%ctype
+  (fun '((_ as b), (_ as x)) =>
+  (EX (b_v: Z) ,
+  “ (INT_MIN <= x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  ((b) # Ptr  |-> b_v)
+  **  (Bst.store_map b_v m )))
+  (fun '((_ as b), (_ as x)) (_ : unit) =>
+  (EX (b_v_2: Z) ,
+  ((b) # Ptr  |-> b_v_2)
+  **  (Bst.store_map b_v_2 (map_delete (x) (m)) )))
+  F.
+End Delete.
+Module replace_min.
+Definition default : naive_C_Rules.Spec ([ *  * struct "tree";  * struct "tree"], void)%ctype :=
+  fun F =>
+ALL (tr: tree),
+ALL (k: Z),
+ALL (v: Z),
+HoareFun ([ *  * struct "tree";  * struct "tree"], void)%ctype
+  (fun '((_ as b), (_ as ptr)) =>
+  (EX (b_v: Z) ,
+  “ (ptr <> 0) ”
+  &&  “ (INT_MIN <= k) ”
+  &&  “ (k <= INT_MAX) ”
+  &&  “ (b_v <> 0) ”
+  &&  ((&((ptr)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((ptr)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((b) # Ptr  |-> b_v)
+  **  (store_tree b_v ptr tr )))
+  (fun '((_ as b), (_ as ptr)) (_ : unit) =>
+  (EX (ptr_key: Z)  (ptr_value: Z)  (b_v_2: Z) ,
+  “ (ptr_key = (min_key (k) (tr))) ”
+  &&  “ (ptr_value = (min_value (v) (tr))) ”
+  &&  “ (INT_MIN <= ptr_key) ”
+  &&  “ (ptr_key <= INT_MAX) ”
+  &&  ((&((ptr)  # "tree" ->ₛ "key")) # Int  |-> ptr_key)
+  **  ((&((ptr)  # "tree" ->ₛ "value")) # Int  |-> ptr_value)
+  **  ((b) # Ptr  |-> b_v_2)
+  **  (store_tree b_v_2 ptr (delete_min (tr)) )))
+  F.
+End replace_min.
+Module free_tree_node.
+Definition default : naive_C_Rules.Spec ([ * struct "tree"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "tree"], void)%ctype
+  (fun b =>
+  (EX (k: Z)  (v: Z)  (f: Z)  (l: Z)  (r: Z) ,
+  ((&((b)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&((b)  # "tree" ->ₛ "value")) # Int  |-> v)
+  **  ((&((b)  # "tree" ->ₛ "father")) # Ptr  |-> f)
+  **  ((&((b)  # "tree" ->ₛ "left")) # Ptr  |-> l)
+  **  ((&((b)  # "tree" ->ₛ "right")) # Ptr  |-> r)))
+  (fun b (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_tree_node.
+End Specs.
+
+Module FnPtrSpec.
+Module Delete.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "Delete" ) ) Specs.Delete.low_level_spec.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "Delete" ) ) Specs.Delete.high_level_spec.
+End Delete.
+Module replace_min.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "replace_min" ) ) Specs.replace_min.default.
+End replace_min.
+Module free_tree_node.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_tree_node" ) ) Specs.free_tree_node.default.
+End free_tree_node.
+End FnPtrSpec.
+
 (*----- Function replace_min -----*)
 
 Definition replace_min_safety_wit_1 :=
@@ -1335,33 +1431,33 @@ forall (tr: tree) (tr0: tree) (b_v: Z) (b_v_right: Z)  (PreH1 : (b_v_right <> 0)
 (* Shallow FunAssertion specs for Delete. *)
 Definition Delete_sig : FuncSig := ([ *  * struct "tree"; i32], void)%ctype.
 
-Definition Delete_low_level_spec : Spec Delete_sig :=
+Definition Delete_low_level_spec : naive_C_Rules.Spec Delete_sig :=
   fun F =>
 ALL (tr: tree),
 HoareFun ([ *  * struct "tree"; i32], void)%ctype
-  (fun '(b, x) =>
+  (fun '((_ as b), (_ as x)) =>
   (EX (b_v: Z) ,
   “ (INT_MIN <= x) ”
   &&  “ (x <= INT_MAX) ”
   &&  ((b) # Ptr  |-> b_v)
   **  (store_tree b_v 0 tr )))
-  (fun '(b, x) (_ : unit) =>
+  (fun '((_ as b), (_ as x)) (_ : unit) =>
   (EX (b_v_2: Z) ,
   ((b) # Ptr  |-> b_v_2)
   **  (store_tree b_v_2 0 (tree_delete (x) (tr)) )))
   F.
 
-Definition Delete_high_level_spec : Spec Delete_sig :=
+Definition Delete_high_level_spec : naive_C_Rules.Spec Delete_sig :=
   fun F =>
 ALL (m: mapping),
 HoareFun ([ *  * struct "tree"; i32], void)%ctype
-  (fun '(b, x) =>
+  (fun '((_ as b), (_ as x)) =>
   (EX (b_v: Z) ,
   “ (INT_MIN <= x) ”
   &&  “ (x <= INT_MAX) ”
   &&  ((b) # Ptr  |-> b_v)
   **  (Bst.store_map b_v m )))
-  (fun '(b, x) (_ : unit) =>
+  (fun '((_ as b), (_ as x)) (_ : unit) =>
   (EX (b_v_2: Z) ,
   ((b) # Ptr  |-> b_v_2)
   **  (Bst.store_map b_v_2 (map_delete (x) (m)) )))

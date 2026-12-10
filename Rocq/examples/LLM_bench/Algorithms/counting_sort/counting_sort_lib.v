@@ -1,10 +1,10 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 Import ListNotations.
 Local Open Scope Z_scope.
-From Coq Require Import Sorting.Permutation.
+From Stdlib Require Import Permutation.
 Require Import SumLib.Sum SumLib.ZRange.
 From AUXLib Require Import ListLib MonotonicList.
-From Coq Require Import Lia.
+From Stdlib Require Import Lia.
 
 (** Mixed local storage has [Some 0] in every initialized histogram cell. *)
 Definition CountingZeroedPrefix
@@ -167,7 +167,7 @@ Definition CountingCopyProgress
       (sublist 0 copied target)
       (sublist copied (Zlength before) before).
 
-From Coq Require Import Lia.
+From Stdlib Require Import Lia.
 Lemma counting_zeroed_prefix_replace__initial_zeroing :
   forall mixed_counts upto,
     Zlength mixed_counts = 100 ->

@@ -1,3 +1,4 @@
+/*@ Import Isabelle imports P004_2008B_square_or_not_lib */
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_lib
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_lib

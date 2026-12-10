@@ -1,4 +1,4 @@
-Require Import Morphisms.
+From Corelib Require Import Morphisms.
 Require Import export_lib_7.
 Require Import SepApply_7.
 Require Import SepCancel_7.

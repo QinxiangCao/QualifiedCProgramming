@@ -9,6 +9,303 @@ From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_proof.
 From SimpleC.Verification Require Import safeexec_strategy_goal.
 From SimpleC.Verification Require Import safeexec_strategy_proof.
 
+Module Specs.
+Module merge_sort3.
+Definition low_level_spec : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (X: ((@list Z) -> (unit -> Prop))),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun x =>
+  (“ (((@Zlength Z) (l)) <= INT_MAX) ”
+  &&  “ ((@safeExec unit (@list Z)) (@ATrue unit) (gmergesortrec (l)) X ) ”
+  &&  (sll x l )))
+  (fun x retval =>
+  (EX (l0: (@list Z)) ,
+  “ ((@safeExec unit (@list Z)) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ (@list Z)) (l0)) X ) ”
+  &&  (sll retval l0 )))
+  F.
+Definition low_level_spec_aux : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL B : Type,
+ALL (l: (@list Z)),
+ALL (c: ((@list Z) -> (@ StateRelMonad.M  unit B))),
+ALL (X: (B -> (unit -> Prop))),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun x =>
+  (“ (((@Zlength Z) (l)) <= INT_MAX) ”
+  &&  “ ((@safeExec unit B) (@ATrue unit) ((@Monad.bind ( StateRelMonad.M  unit) _ (@list Z) B) ((gmergesortrec (l))) (c)) X ) ”
+  &&  (sll x l )))
+  (fun x retval =>
+  (EX (l0: (@list Z)) ,
+  “ ((@safeExec unit B) (@ATrue unit) ((@applyf (@list Z) (@ StateRelMonad.M  unit B)) (c) (l0)) X ) ”
+  &&  (sll retval l0 )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun x =>
+  (“ (((@Zlength Z) (l)) <= INT_MAX) ”
+  &&  (sll x l )))
+  (fun x retval =>
+  (EX (l0: (@list Z)) ,
+  “ (Permutation l l0 ) ”
+  &&  “ (incr l0 ) ”
+  &&  (sll retval l0 )))
+  F.
+End merge_sort3.
+Module merge_sort2.
+Definition low_level_spec : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (X: ((@list Z) -> (unit -> Prop))),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun x =>
+  (“ ((@safeExec unit (@list Z)) (@ATrue unit) (gmergesortrec (l)) X ) ”
+  &&  (sll x l )))
+  (fun x retval =>
+  (EX (l0: (@list Z)) ,
+  “ ((@safeExec unit (@list Z)) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ (@list Z)) (l0)) X ) ”
+  &&  (sll retval l0 )))
+  F.
+Definition low_level_spec_aux : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL B : Type,
+ALL (l: (@list Z)),
+ALL (c: ((@list Z) -> (@ StateRelMonad.M  unit B))),
+ALL (X: (B -> (unit -> Prop))),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun x =>
+  (“ ((@safeExec unit B) (@ATrue unit) ((@Monad.bind ( StateRelMonad.M  unit) _ (@list Z) B) ((gmergesortrec (l))) (c)) X ) ”
+  &&  (sll x l )))
+  (fun x retval =>
+  (EX (l0: (@list Z)) ,
+  “ ((@safeExec unit B) (@ATrue unit) ((@applyf (@list Z) (@ StateRelMonad.M  unit B)) (c) (l0)) X ) ”
+  &&  (sll retval l0 )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun x =>
+  ((sll x l )))
+  (fun x retval =>
+  (EX (l0: (@list Z)) ,
+  “ (Permutation l l0 ) ”
+  &&  “ (incr l0 ) ”
+  &&  (sll retval l0 )))
+  F.
+End merge_sort2.
+Module length.
+Definition default : naive_C_Rules.Spec ([ * struct "list"], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "list"], i32)%ctype
+  (fun x =>
+  (“ (((@Zlength Z) (l)) <= INT_MAX) ”
+  &&  (sll x l )))
+  (fun x retval =>
+  (“ (retval = ((@Zlength Z) (l))) ”
+  &&  (sll x l )))
+  F.
+End length.
+Module insertion_sort.
+Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun x =>
+  ((sll x l )))
+  (fun x retval =>
+  (EX (l0: (@list Z)) ,
+  “ (Permutation l l0 ) ”
+  &&  “ (incr l0 ) ”
+  &&  (sll retval l0 )))
+  F.
+End insertion_sort.
+Module merge_sort.
+Definition low_level_spec : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (X: ((@list Z) -> (unit -> Prop))),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun x =>
+  (“ ((@safeExec unit (@list Z)) (@ATrue unit) (mergesortrec (l)) X ) ”
+  &&  (sll x l )))
+  (fun x retval =>
+  (EX (l0: (@list Z)) ,
+  “ ((@safeExec unit (@list Z)) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ (@list Z)) (l0)) X ) ”
+  &&  (sll retval l0 )))
+  F.
+Definition low_level_spec_aux : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL B : Type,
+ALL (l: (@list Z)),
+ALL (c: ((@list Z) -> (@ StateRelMonad.M  unit B))),
+ALL (X: (B -> (unit -> Prop))),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun x =>
+  (“ ((@safeExec unit B) (@ATrue unit) ((@Monad.bind ( StateRelMonad.M  unit) _ (@list Z) B) ((mergesortrec (l))) (c)) X ) ”
+  &&  (sll x l )))
+  (fun x retval =>
+  (EX (l0: (@list Z)) ,
+  “ ((@safeExec unit B) (@ATrue unit) ((@applyf (@list Z) (@ StateRelMonad.M  unit B)) (c) (l0)) X ) ”
+  &&  (sll retval l0 )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun x =>
+  ((sll x l )))
+  (fun x retval =>
+  (EX (l0: (@list Z)) ,
+  “ (Permutation l l0 ) ”
+  &&  “ (incr l0 ) ”
+  &&  (sll retval l0 )))
+  F.
+End merge_sort.
+Module split_rec.
+Definition low_level_spec : naive_C_Rules.Spec ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (l1: (@list Z)),
+ALL (l2: (@list Z)),
+ALL (X: (((@list Z) * (@list Z)) -> (unit -> Prop))),
+ALL (pv: Z),
+ALL (qv: Z),
+HoareFun ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ctype
+  (fun '((_ as x), ((_ as p), (_ as q))) =>
+  (“ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) (split_rec_rel (l) (l1) (l2)) X ) ”
+  &&  ((p) # Ptr  |-> pv)
+  **  ((q) # Ptr  |-> qv)
+  **  (sll x l )
+  **  (sll pv l1 )
+  **  (sll qv l2 )))
+  (fun '((_ as x), ((_ as p), (_ as q))) (_ : unit) =>
+  (EX (s1: (@list Z))  (s2: (@list Z))  (pv': Z)  (qv': Z) ,
+  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ ((@list Z) * (@list Z))) ((maketuple (s1) (s2)))) X ) ”
+  &&  ((p) # Ptr  |-> pv')
+  **  ((q) # Ptr  |-> qv')
+  **  (sll pv' s1 )
+  **  (sll qv' s2 )))
+  F.
+Definition low_level_spec_aux : naive_C_Rules.Spec ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ctype :=
+  fun F =>
+ALL B : Type,
+ALL (l: (@list Z)),
+ALL (l1: (@list Z)),
+ALL (l2: (@list Z)),
+ALL (c: (((@list Z) * (@list Z)) -> (@ StateRelMonad.M  unit B))),
+ALL (X: (B -> (unit -> Prop))),
+ALL (pv: Z),
+ALL (qv: Z),
+HoareFun ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ctype
+  (fun '((_ as x), ((_ as p), (_ as q))) =>
+  (“ ((@safeExec unit B) (@ATrue unit) ((@Monad.bind ( StateRelMonad.M  unit) _ ((@list Z) * (@list Z)) B) ((split_rec_rel (l) (l1) (l2))) (c)) X ) ”
+  &&  ((p) # Ptr  |-> pv)
+  **  ((q) # Ptr  |-> qv)
+  **  (sll x l )
+  **  (sll pv l1 )
+  **  (sll qv l2 )))
+  (fun '((_ as x), ((_ as p), (_ as q))) (_ : unit) =>
+  (EX (s1: (@list Z))  (s2: (@list Z))  (pv': Z)  (qv': Z) ,
+  “ ((@safeExec unit B) (@ATrue unit) ((@applyf ((@list Z) * (@list Z)) (@ StateRelMonad.M  unit B)) (c) ((maketuple (s1) (s2)))) X ) ”
+  &&  ((p) # Ptr  |-> pv')
+  **  ((q) # Ptr  |-> qv')
+  **  (sll pv' s1 )
+  **  (sll qv' s2 )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (X: (((@list Z) * (@list Z)) -> (unit -> Prop))),
+ALL (pv: Z),
+ALL (qv: Z),
+HoareFun ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ctype
+  (fun '((_ as x), ((_ as p), (_ as q))) =>
+  (“ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) (split_rel (l)) X ) ”
+  &&  ((p) # Ptr  |-> pv)
+  **  ((q) # Ptr  |-> qv)
+  **  (sll x l )
+  **  (sll pv (@nil Z) )
+  **  (sll qv (@nil Z) )))
+  (fun '((_ as x), ((_ as p), (_ as q))) (_ : unit) =>
+  (EX (s1: (@list Z))  (s2: (@list Z))  (pv': Z)  (qv': Z) ,
+  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ ((@list Z) * (@list Z))) ((maketuple (s1) (s2)))) X ) ”
+  &&  ((p) # Ptr  |-> pv')
+  **  ((q) # Ptr  |-> qv')
+  **  (sll pv' s1 )
+  **  (sll qv' s2 )))
+  F.
+End split_rec.
+Module merge.
+Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (s1: (@list Z)),
+ALL (s2: (@list Z)),
+ALL (X: ((@list Z) -> (unit -> Prop))),
+HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
+  (fun '((_ as x), (_ as y)) =>
+  (“ ((@safeExec unit (@list Z)) (@ATrue unit) (merge_rel (s1) (s2)) X ) ”
+  &&  (sll x s1 )
+  **  (sll y s2 )))
+  (fun '((_ as x), (_ as y)) retval =>
+  (EX (s3: (@list Z)) ,
+  “ ((@safeExec unit (@list Z)) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ (@list Z)) (s3)) X ) ”
+  &&  (sll retval s3 )))
+  F.
+End merge.
+End Specs.
+
+Module FnPtrSpec.
+Module merge_sort3.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "merge_sort3" ) ) Specs.merge_sort3.low_level_spec.
+Definition low_level_spec_aux : Assertion :=
+  func_ptr_spec ( &( "merge_sort3" ) ) Specs.merge_sort3.low_level_spec_aux.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "merge_sort3" ) ) Specs.merge_sort3.high_level_spec.
+End merge_sort3.
+Module merge_sort2.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "merge_sort2" ) ) Specs.merge_sort2.low_level_spec.
+Definition low_level_spec_aux : Assertion :=
+  func_ptr_spec ( &( "merge_sort2" ) ) Specs.merge_sort2.low_level_spec_aux.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "merge_sort2" ) ) Specs.merge_sort2.high_level_spec.
+End merge_sort2.
+Module length.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "length" ) ) Specs.length.default.
+End length.
+Module insertion_sort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "insertion_sort" ) ) Specs.insertion_sort.default.
+End insertion_sort.
+Module merge_sort.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "merge_sort" ) ) Specs.merge_sort.low_level_spec.
+Definition low_level_spec_aux : Assertion :=
+  func_ptr_spec ( &( "merge_sort" ) ) Specs.merge_sort.low_level_spec_aux.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "merge_sort" ) ) Specs.merge_sort.high_level_spec.
+End merge_sort.
+Module split_rec.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "split_rec" ) ) Specs.split_rec.low_level_spec.
+Definition low_level_spec_aux : Assertion :=
+  func_ptr_spec ( &( "split_rec" ) ) Specs.split_rec.low_level_spec_aux.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "split_rec" ) ) Specs.split_rec.high_level_spec.
+End split_rec.
+Module merge.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "merge" ) ) Specs.merge.default.
+End merge.
+End FnPtrSpec.
+
 (*----- Function merge -----*)
 
 Definition merge_safety_wit_1 :=
@@ -976,7 +1273,7 @@ forall (X: ((@list Z) -> (unit -> Prop))) (l1: (@list Z)) (l2: (@list Z)) (p: Z)
 (* Shallow FunAssertion specs for merge_sort3. *)
 Definition merge_sort3_sig : FuncSig := ([ * struct "list"],  * struct "list")%ctype.
 
-Definition merge_sort3_low_level_spec : Spec merge_sort3_sig :=
+Definition merge_sort3_low_level_spec : naive_C_Rules.Spec merge_sort3_sig :=
   fun F =>
 ALL (l: (@list Z)),
 ALL (X: ((@list Z) -> (unit -> Prop))),
@@ -991,7 +1288,7 @@ HoareFun ([ * struct "list"],  * struct "list")%ctype
   &&  (sll retval l0 )))
   F.
 
-Definition merge_sort3_low_level_spec_aux : Spec merge_sort3_sig :=
+Definition merge_sort3_low_level_spec_aux : naive_C_Rules.Spec merge_sort3_sig :=
   fun F =>
 ALL B : Type,
 ALL (l: (@list Z)),
@@ -1008,7 +1305,7 @@ HoareFun ([ * struct "list"],  * struct "list")%ctype
   &&  (sll retval l0 )))
   F.
 
-Definition merge_sort3_high_level_spec : Spec merge_sort3_sig :=
+Definition merge_sort3_high_level_spec : naive_C_Rules.Spec merge_sort3_sig :=
   fun F =>
 ALL (l: (@list Z)),
 HoareFun ([ * struct "list"],  * struct "list")%ctype
@@ -1067,7 +1364,7 @@ EX (l_2: (@list Z)) (X: ((@list Z) -> (unit -> Prop))) ,
 (* Shallow FunAssertion specs for merge_sort2. *)
 Definition merge_sort2_sig : FuncSig := ([ * struct "list"],  * struct "list")%ctype.
 
-Definition merge_sort2_low_level_spec : Spec merge_sort2_sig :=
+Definition merge_sort2_low_level_spec : naive_C_Rules.Spec merge_sort2_sig :=
   fun F =>
 ALL (l: (@list Z)),
 ALL (X: ((@list Z) -> (unit -> Prop))),
@@ -1081,7 +1378,7 @@ HoareFun ([ * struct "list"],  * struct "list")%ctype
   &&  (sll retval l0 )))
   F.
 
-Definition merge_sort2_low_level_spec_aux : Spec merge_sort2_sig :=
+Definition merge_sort2_low_level_spec_aux : naive_C_Rules.Spec merge_sort2_sig :=
   fun F =>
 ALL B : Type,
 ALL (l: (@list Z)),
@@ -1097,7 +1394,7 @@ HoareFun ([ * struct "list"],  * struct "list")%ctype
   &&  (sll retval l0 )))
   F.
 
-Definition merge_sort2_high_level_spec : Spec merge_sort2_sig :=
+Definition merge_sort2_high_level_spec : naive_C_Rules.Spec merge_sort2_sig :=
   fun F =>
 ALL (l: (@list Z)),
 HoareFun ([ * struct "list"],  * struct "list")%ctype
@@ -1151,7 +1448,7 @@ EX (l_2: (@list Z)) (X: ((@list Z) -> (unit -> Prop))) ,
 (* Shallow FunAssertion specs for merge_sort. *)
 Definition merge_sort_sig : FuncSig := ([ * struct "list"],  * struct "list")%ctype.
 
-Definition merge_sort_low_level_spec : Spec merge_sort_sig :=
+Definition merge_sort_low_level_spec : naive_C_Rules.Spec merge_sort_sig :=
   fun F =>
 ALL (l: (@list Z)),
 ALL (X: ((@list Z) -> (unit -> Prop))),
@@ -1165,7 +1462,7 @@ HoareFun ([ * struct "list"],  * struct "list")%ctype
   &&  (sll retval l0 )))
   F.
 
-Definition merge_sort_low_level_spec_aux : Spec merge_sort_sig :=
+Definition merge_sort_low_level_spec_aux : naive_C_Rules.Spec merge_sort_sig :=
   fun F =>
 ALL B : Type,
 ALL (l: (@list Z)),
@@ -1181,7 +1478,7 @@ HoareFun ([ * struct "list"],  * struct "list")%ctype
   &&  (sll retval l0 )))
   F.
 
-Definition merge_sort_high_level_spec : Spec merge_sort_sig :=
+Definition merge_sort_high_level_spec : naive_C_Rules.Spec merge_sort_sig :=
   fun F =>
 ALL (l: (@list Z)),
 HoareFun ([ * struct "list"],  * struct "list")%ctype
@@ -1235,7 +1532,7 @@ EX (l_2: (@list Z)) (X: ((@list Z) -> (unit -> Prop))) ,
 (* Shallow FunAssertion specs for split_rec. *)
 Definition split_rec_sig : FuncSig := ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ctype.
 
-Definition split_rec_low_level_spec : Spec split_rec_sig :=
+Definition split_rec_low_level_spec : naive_C_Rules.Spec split_rec_sig :=
   fun F =>
 ALL (l: (@list Z)),
 ALL (l1: (@list Z)),
@@ -1244,14 +1541,14 @@ ALL (X: (((@list Z) * (@list Z)) -> (unit -> Prop))),
 ALL (pv: Z),
 ALL (qv: Z),
 HoareFun ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ctype
-  (fun '(x, (p, q)) =>
+  (fun '((_ as x), ((_ as p), (_ as q))) =>
   (“ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) (split_rec_rel (l) (l1) (l2)) X ) ”
   &&  ((p) # Ptr  |-> pv)
   **  ((q) # Ptr  |-> qv)
   **  (sll x l )
   **  (sll pv l1 )
   **  (sll qv l2 )))
-  (fun '(x, (p, q)) (_ : unit) =>
+  (fun '((_ as x), ((_ as p), (_ as q))) (_ : unit) =>
   (EX (s1: (@list Z))  (s2: (@list Z))  (pv': Z)  (qv': Z) ,
   “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ ((@list Z) * (@list Z))) ((maketuple (s1) (s2)))) X ) ”
   &&  ((p) # Ptr  |-> pv')
@@ -1260,7 +1557,7 @@ HoareFun ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ct
   **  (sll qv' s2 )))
   F.
 
-Definition split_rec_low_level_spec_aux : Spec split_rec_sig :=
+Definition split_rec_low_level_spec_aux : naive_C_Rules.Spec split_rec_sig :=
   fun F =>
 ALL B : Type,
 ALL (l: (@list Z)),
@@ -1271,14 +1568,14 @@ ALL (X: (B -> (unit -> Prop))),
 ALL (pv: Z),
 ALL (qv: Z),
 HoareFun ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ctype
-  (fun '(x, (p, q)) =>
+  (fun '((_ as x), ((_ as p), (_ as q))) =>
   (“ ((@safeExec unit B) (@ATrue unit) ((@Monad.bind ( StateRelMonad.M  unit) _ ((@list Z) * (@list Z)) B) ((split_rec_rel (l) (l1) (l2))) (c)) X ) ”
   &&  ((p) # Ptr  |-> pv)
   **  ((q) # Ptr  |-> qv)
   **  (sll x l )
   **  (sll pv l1 )
   **  (sll qv l2 )))
-  (fun '(x, (p, q)) (_ : unit) =>
+  (fun '((_ as x), ((_ as p), (_ as q))) (_ : unit) =>
   (EX (s1: (@list Z))  (s2: (@list Z))  (pv': Z)  (qv': Z) ,
   “ ((@safeExec unit B) (@ATrue unit) ((@applyf ((@list Z) * (@list Z)) (@ StateRelMonad.M  unit B)) (c) ((maketuple (s1) (s2)))) X ) ”
   &&  ((p) # Ptr  |-> pv')
@@ -1287,21 +1584,21 @@ HoareFun ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ct
   **  (sll qv' s2 )))
   F.
 
-Definition split_rec_high_level_spec : Spec split_rec_sig :=
+Definition split_rec_high_level_spec : naive_C_Rules.Spec split_rec_sig :=
   fun F =>
 ALL (l: (@list Z)),
 ALL (X: (((@list Z) * (@list Z)) -> (unit -> Prop))),
 ALL (pv: Z),
 ALL (qv: Z),
 HoareFun ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ctype
-  (fun '(x, (p, q)) =>
+  (fun '((_ as x), ((_ as p), (_ as q))) =>
   (“ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) (split_rel (l)) X ) ”
   &&  ((p) # Ptr  |-> pv)
   **  ((q) # Ptr  |-> qv)
   **  (sll x l )
   **  (sll pv (@nil Z) )
   **  (sll qv (@nil Z) )))
-  (fun '(x, (p, q)) (_ : unit) =>
+  (fun '((_ as x), ((_ as p), (_ as q))) (_ : unit) =>
   (EX (s1: (@list Z))  (s2: (@list Z))  (pv': Z)  (qv': Z) ,
   “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ ((@list Z) * (@list Z))) ((maketuple (s1) (s2)))) X ) ”
   &&  ((p) # Ptr  |-> pv')

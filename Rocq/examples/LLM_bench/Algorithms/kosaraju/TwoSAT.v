@@ -1,12 +1,5 @@
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Logic.ClassicalDescription.
-Require Import Coq.Logic.ClassicalEpsilon.
-Require Import Coq.Logic.IndefiniteDescription.
-Require Import Coq.Logic.FunctionalExtensionality.
-Require Import Coq.micromega.Lia.
-Require Import Recdef.
+From Stdlib Require Import List ZArith Classical_Prop ClassicalDescription ClassicalEpsilon
+  IndefiniteDescription FunctionalExtensionality Lia Recdef.
 Require Import SetsClass.SetsClass.
 Require Import GraphLib.graph_basic.
 Require Import GraphLib.reachable.reachable_basic.

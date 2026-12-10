@@ -124,6 +124,25 @@ forall (PreH1 : (j <= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1
 noncomputable def solver_safety_wit_3 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (initialized : (List Int)) (j : Int) ,
 forall (PreH1 : (j <= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= (k + 1))) (PreH13 : (((@Zlength Int) (initialized)) = j)) (PreH14 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < j)) -> ((Znth q initialized (0 : Int)) = 4557430888798830399))) ,
+  (int64Array.seg d (0 : Int) (j + 1) (initialized ++ (4557430888798830399 :: (@List.nil Int))))
+  ** (int64Array.undef_seg d (j + 1) (k + 1))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full a n prog)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_4 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (initialized : (List Int)) (j : Int) ,
+forall (PreH1 : (j <= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= (k + 1))) (PreH13 : (((@Zlength Int) (initialized)) = j)) (PreH14 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < j)) -> ((Znth q initialized (0 : Int)) = 4557430888798830399))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "k" ) )) # Int |-> (k))
@@ -139,24 +158,6 @@ forall (PreH1 : (j <= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1
 |--
   “ (4557430888798830399 <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= 4557430888798830399) ”
-
-noncomputable def solver_safety_wit_4 : Prop :=
-  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (initialized : (List Int)) (j : Int) ,
-forall (PreH1 : (j > k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= (k + 1))) (PreH13 : (((@Zlength Int) (initialized)) = j)) (PreH14 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < j)) -> ((Znth q initialized (0 : Int)) = 4557430888798830399))) ,
-  ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "cold" ) )) # Ptr |-> (cold))
-  ** ((( &( "hot" ) )) # Ptr |-> (hot))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** (intArray.full a n prog)
-  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
-  ** (int64Array.seg d (0 : Int) j initialized)
-  ** (int64Array.undef_seg d j (k + 1))
-|--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def solver_safety_wit_5 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (initialized : (List Int)) (j : Int) ,
@@ -179,6 +180,24 @@ forall (PreH1 : (j > k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 
 noncomputable def solver_safety_wit_6 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (initialized : (List Int)) (j : Int) ,
 forall (PreH1 : (j > k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= (k + 1))) (PreH13 : (((@Zlength Int) (initialized)) = j)) (PreH14 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < j)) -> ((Znth q initialized (0 : Int)) = 4557430888798830399))) ,
+  ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** (intArray.full a n prog)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+  ** (int64Array.seg d (0 : Int) j initialized)
+  ** (int64Array.undef_seg d j (k + 1))
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def solver_safety_wit_7 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (initialized : (List Int)) (j : Int) ,
+forall (PreH1 : (j > k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= (k + 1))) (PreH13 : (((@Zlength Int) (initialized)) = j)) (PreH14 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < j)) -> ((Znth q initialized (0 : Int)) = 4557430888798830399))) ,
   ((( &( "mind" ) )) # Int64 |->_)
   ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
   ** (intArray.full a n prog)
@@ -195,7 +214,7 @@ forall (PreH1 : (j > k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (initialized : (List Int)) (j : Int) ,
 forall (PreH1 : (j > k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= (k + 1))) (PreH13 : (((@Zlength Int) (initialized)) = j)) (PreH14 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < j)) -> ((Znth q initialized (0 : Int)) = 4557430888798830399))) ,
   ((( &( "off" ) )) # Int64 |->_)
@@ -213,7 +232,7 @@ forall (PreH1 : (j > k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (initialized : (List Int)) (j : Int) ,
 forall (PreH1 : (j > k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= (k + 1))) (PreH13 : (((@Zlength Int) (initialized)) = j)) (PreH14 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < j)) -> ((Znth q initialized (0 : Int)) = 4557430888798830399))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -233,7 +252,7 @@ forall (PreH1 : (j > k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (((@Zlength Int) (dp)) = (k + 1))) (PreH14 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH15 : (i <= off)) (PreH16 : (off <= (i * 1000000000))) (PreH17 : (((-i) * 1000000000) <= mind)) (PreH18 : (mind <= (0 : Int))) (PreH19 : (i <= (mind + off))) (PreH20 : ((mind + off) <= (i * 1000000000))) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH22 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   ((( &( "y" ) )) # Int |->_)
@@ -255,7 +274,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (((@Zlength Int) (dp)) = (k + 1))) (PreH14 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH15 : (i <= off)) (PreH16 : (off <= (i * 1000000000))) (PreH17 : (((-i) * 1000000000) <= mind)) (PreH18 : (mind <= (0 : Int))) (PreH19 : (i <= (mind + off))) (PreH20 : ((mind + off) <= (i * 1000000000))) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH22 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   ((( &( "y" ) )) # Int |->_)
@@ -277,7 +296,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   (
 forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i <= n)) (PreH14 : (((@Zlength Int) (dp)) = (k + 1))) (PreH15 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH16 : (i <= off)) (PreH17 : (off <= (i * 1000000000))) (PreH18 : (((-i) * 1000000000) <= mind)) (PreH19 : (mind <= (0 : Int))) (PreH20 : (i <= (mind + off))) (PreH21 : ((mind + off) <= (i * 1000000000))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH23 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
@@ -327,7 +346,7 @@ forall (PreH1 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH
   “ ((-9223372036854775808) <= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_11_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_12_split_goal_1 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i <= n)) (PreH14 : (((@Zlength Int) (dp)) = (k + 1))) (PreH15 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH16 : (i <= off)) (PreH17 : (off <= (i * 1000000000))) (PreH18 : (((-i) * 1000000000) <= mind)) (PreH19 : (mind <= (0 : Int))) (PreH20 : (i <= (mind + off))) (PreH21 : ((mind + off) <= (i * 1000000000))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH23 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
@@ -350,7 +369,7 @@ forall (PreH1 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH
 |--
   “ (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_11_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_12_split_goal_2 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i <= n)) (PreH14 : (((@Zlength Int) (dp)) = (k + 1))) (PreH15 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH16 : (i <= off)) (PreH17 : (off <= (i * 1000000000))) (PreH18 : (((-i) * 1000000000) <= mind)) (PreH19 : (mind <= (0 : Int))) (PreH20 : (i <= (mind + off))) (PreH21 : ((mind + off) <= (i * 1000000000))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH23 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
@@ -372,32 +391,32 @@ forall (PreH1 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH
   ** (int64Array.full d (k + 1) dp)
 |--
   “ ((-9223372036854775808) <= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) ”
-
-noncomputable def solver_safety_wit_12 : Prop :=
-  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i <= n)) (PreH14 : (((@Zlength Int) (dp)) = (k + 1))) (PreH15 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH16 : (i <= off)) (PreH17 : (off <= (i * 1000000000))) (PreH18 : (((-i) * 1000000000) <= mind)) (PreH19 : (mind <= (0 : Int))) (PreH20 : (i <= (mind + off))) (PreH21 : ((mind + off) <= (i * 1000000000))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH23 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
-  ((( &( "candB" ) )) # Int64 |->_)
-  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
-  ** (intArray.full a n prog)
-  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
-  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "cold" ) )) # Ptr |-> (cold))
-  ** ((( &( "hot" ) )) # Ptr |-> (hot))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "off" ) )) # Int64 |-> (off))
-  ** ((( &( "mind" ) )) # Int64 |-> (mind))
-  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** (int64Array.full d (k + 1) dp)
-|--
-  “ ((mind + off) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (mind + off)) ”
 
 noncomputable def solver_safety_wit_13 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
+forall (PreH1 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i <= n)) (PreH14 : (((@Zlength Int) (dp)) = (k + 1))) (PreH15 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH16 : (i <= off)) (PreH17 : (off <= (i * 1000000000))) (PreH18 : (((-i) * 1000000000) <= mind)) (PreH19 : (mind <= (0 : Int))) (PreH20 : (i <= (mind + off))) (PreH21 : ((mind + off) <= (i * 1000000000))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH23 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+  ((( &( "candB" ) )) # Int64 |->_)
+  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  ** (intArray.full a n prog)
+  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** (int64Array.full d (k + 1) dp)
+|--
+  “ ((mind + off) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (mind + off)) ”
+
+noncomputable def solver_safety_wit_14 : Prop :=
   (
 forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i <= n)) (PreH14 : (((@Zlength Int) (dp)) = (k + 1))) (PreH15 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH16 : (i <= off)) (PreH17 : (off <= (i * 1000000000))) (PreH18 : (((-i) * 1000000000) <= mind)) (PreH19 : (mind <= (0 : Int))) (PreH20 : (i <= (mind + off))) (PreH21 : ((mind + off) <= (i * 1000000000))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH23 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
@@ -447,7 +466,7 @@ forall (PreH1 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (Pr
   “ ((-9223372036854775808) <= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_13_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_14_split_goal_1 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i <= n)) (PreH14 : (((@Zlength Int) (dp)) = (k + 1))) (PreH15 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH16 : (i <= off)) (PreH17 : (off <= (i * 1000000000))) (PreH18 : (((-i) * 1000000000) <= mind)) (PreH19 : (mind <= (0 : Int))) (PreH20 : (i <= (mind + off))) (PreH21 : ((mind + off) <= (i * 1000000000))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH23 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
@@ -470,7 +489,7 @@ forall (PreH1 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (Pr
 |--
   “ (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_13_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_14_split_goal_2 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i <= n)) (PreH14 : (((@Zlength Int) (dp)) = (k + 1))) (PreH15 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH16 : (i <= off)) (PreH17 : (off <= (i * 1000000000))) (PreH18 : (((-i) * 1000000000) <= mind)) (PreH19 : (mind <= (0 : Int))) (PreH20 : (i <= (mind + off))) (PreH21 : ((mind + off) <= (i * 1000000000))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH23 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
@@ -492,33 +511,33 @@ forall (PreH1 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (Pr
   ** (int64Array.full d (k + 1) dp)
 |--
   “ ((-9223372036854775808) <= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) ”
-
-noncomputable def solver_safety_wit_14 : Prop :=
-  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i <= n)) (PreH14 : (((@Zlength Int) (dp)) = (k + 1))) (PreH15 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH16 : (i <= off)) (PreH17 : (off <= (i * 1000000000))) (PreH18 : (((-i) * 1000000000) <= mind)) (PreH19 : (mind <= (0 : Int))) (PreH20 : (i <= (mind + off))) (PreH21 : ((mind + off) <= (i * 1000000000))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH23 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
-  ((( &( "candB" ) )) # Int64 |->_)
-  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
-  ** (intArray.full a n prog)
-  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
-  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "cold" ) )) # Ptr |-> (cold))
-  ** ((( &( "hot" ) )) # Ptr |-> (hot))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "off" ) )) # Int64 |-> (off))
-  ** ((( &( "mind" ) )) # Int64 |-> (mind))
-  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
-  ** (int64Array.full d (k + 1) dp)
-|--
-  “ ((mind + off) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (mind + off)) ”
 
 noncomputable def solver_safety_wit_15 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
+forall (PreH1 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i <= n)) (PreH14 : (((@Zlength Int) (dp)) = (k + 1))) (PreH15 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH16 : (i <= off)) (PreH17 : (off <= (i * 1000000000))) (PreH18 : (((-i) * 1000000000) <= mind)) (PreH19 : (mind <= (0 : Int))) (PreH20 : (i <= (mind + off))) (PreH21 : ((mind + off) <= (i * 1000000000))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH23 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+  ((( &( "candB" ) )) # Int64 |->_)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
+  ** (intArray.full a n prog)
+  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+  ** (int64Array.full d (k + 1) dp)
+|--
+  “ ((mind + off) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (mind + off)) ”
+
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i <= n)) (PreH14 : (((@Zlength Int) (dp)) = (k + 1))) (PreH15 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH16 : (i <= off)) (PreH17 : (off <= (i * 1000000000))) (PreH18 : (((-i) * 1000000000) <= mind)) (PreH19 : (mind <= (0 : Int))) (PreH20 : (i <= (mind + off))) (PreH21 : ((mind + off) <= (i * 1000000000))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH23 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full d (k + 1) dp)
   ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
@@ -537,95 +556,17 @@ forall (PreH1 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "off" ) )) # Int64 |-> (off))
   ** ((( &( "mind" ) )) # Int64 |-> (mind))
-|--
-  “ (4557430888798830399 <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= 4557430888798830399) ”
-
-noncomputable def solver_safety_wit_16 : Prop :=
-  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i <= n)) (PreH14 : (((@Zlength Int) (dp)) = (k + 1))) (PreH15 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH16 : (i <= off)) (PreH17 : (off <= (i * 1000000000))) (PreH18 : (((-i) * 1000000000) <= mind)) (PreH19 : (mind <= (0 : Int))) (PreH20 : (i <= (mind + off))) (PreH21 : ((mind + off) <= (i * 1000000000))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH23 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
-  (int64Array.full d (k + 1) dp)
-  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
-  ** (intArray.full a n prog)
-  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
-  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "cold" ) )) # Ptr |-> (cold))
-  ** ((( &( "hot" ) )) # Ptr |-> (hot))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "off" ) )) # Int64 |-> (off))
-  ** ((( &( "mind" ) )) # Int64 |-> (mind))
-  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
 |--
   “ (4557430888798830399 <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= 4557430888798830399) ”
 
 noncomputable def solver_safety_wit_17 : Prop :=
-  (
-forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
-  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
-  ** (int64Array.full d (k + 1) dp)
-  ** ((( &( "viaHot" ) )) # Int64 |->_)
-  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
-  ** (intArray.full a n prog)
-  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
-  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "cold" ) )) # Ptr |-> (cold))
-  ** ((( &( "hot" ) )) # Ptr |-> (hot))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "off" ) )) # Int64 |-> (off))
-  ** ((( &( "mind" ) )) # Int64 |-> (mind))
-|--
-  “ ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
-) ∨
-(
-forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
-  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
-  ** (int64Array.full d (k + 1) dp)
-  ** ((( &( "viaHot" ) )) # Int64 |->_)
-  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
-  ** (intArray.full a n prog)
-  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
-  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "cold" ) )) # Ptr |-> (cold))
-  ** ((( &( "hot" ) )) # Ptr |-> (hot))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "off" ) )) # Int64 |-> (off))
-  ** ((( &( "mind" ) )) # Int64 |-> (mind))
-|--
-  “ ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
-)
-
-noncomputable def solver_safety_wit_17_split_goal_1 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
-  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
-  ** (int64Array.full d (k + 1) dp)
-  ** ((( &( "viaHot" ) )) # Int64 |->_)
+forall (PreH1 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i <= n)) (PreH14 : (((@Zlength Int) (dp)) = (k + 1))) (PreH15 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH16 : (i <= off)) (PreH17 : (off <= (i * 1000000000))) (PreH18 : (((-i) * 1000000000) <= mind)) (PreH19 : (mind <= (0 : Int))) (PreH20 : (i <= (mind + off))) (PreH21 : ((mind + off) <= (i * 1000000000))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH23 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+  (int64Array.full d (k + 1) dp)
   ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
   ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
   ** (intArray.full a n prog)
   ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
   ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
@@ -638,34 +579,112 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 45574308887988303
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "off" ) )) # Int64 |-> (off))
   ** ((( &( "mind" ) )) # Int64 |-> (mind))
+  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
 |--
-  “ ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ”
-
-noncomputable def solver_safety_wit_17_split_goal_2 : Prop :=
-  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
-  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
-  ** (int64Array.full d (k + 1) dp)
-  ** ((( &( "viaHot" ) )) # Int64 |->_)
-  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
-  ** (intArray.full a n prog)
-  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
-  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "cold" ) )) # Ptr |-> (cold))
-  ** ((( &( "hot" ) )) # Ptr |-> (hot))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "off" ) )) # Int64 |-> (off))
-  ** ((( &( "mind" ) )) # Int64 |-> (mind))
-|--
-  “ ((-9223372036854775808) <= (((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
+  “ (4557430888798830399 <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= 4557430888798830399) ”
 
 noncomputable def solver_safety_wit_18 : Prop :=
+  (
+forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
+forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+  ** (int64Array.full d (k + 1) dp)
+  ** ((( &( "viaHot" ) )) # Int64 |->_)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  ** (intArray.full a n prog)
+  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+|--
+  “ ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
+) ∨
+(
+forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
+forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+  ** (int64Array.full d (k + 1) dp)
+  ** ((( &( "viaHot" ) )) # Int64 |->_)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  ** (intArray.full a n prog)
+  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+|--
+  “ ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
+)
+
+noncomputable def solver_safety_wit_18_split_goal_1 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
+forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+  ** (int64Array.full d (k + 1) dp)
+  ** ((( &( "viaHot" ) )) # Int64 |->_)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  ** (intArray.full a n prog)
+  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+|--
+  “ ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ”
+
+noncomputable def solver_safety_wit_18_split_goal_2 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
+forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+  ** (int64Array.full d (k + 1) dp)
+  ** ((( &( "viaHot" ) )) # Int64 |->_)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  ** (intArray.full a n prog)
+  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+|--
+  “ ((-9223372036854775808) <= (((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
+
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full d (k + 1) dp)
@@ -690,7 +709,7 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 45574308887988303
   “ (((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   (
 forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
@@ -742,7 +761,7 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 45574308887988303
   “ ((-9223372036854775808) <= (((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_19_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_20_split_goal_1 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
@@ -766,7 +785,7 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 45574308887988303
 |--
   “ ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_19_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_20_split_goal_2 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
@@ -790,7 +809,7 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 45574308887988303
 |--
   “ ((-9223372036854775808) <= (((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full d (k + 1) dp)
@@ -814,112 +833,16 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 45574308887988303
 |--
   “ (((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off)) ”
-
-noncomputable def solver_safety_wit_21 : Prop :=
-  (
-forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
-  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
-  ** (int64Array.full d (k + 1) dp)
-  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** ((( &( "candB" ) )) # Int64 |-> ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
-  ** (intArray.full a n prog)
-  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
-  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "cold" ) )) # Ptr |-> (cold))
-  ** ((( &( "hot" ) )) # Ptr |-> (hot))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "off" ) )) # Int64 |-> (off))
-  ** ((( &( "mind" ) )) # Int64 |-> (mind))
-|--
-  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
-) ∨
-(
-forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
-  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
-  ** (int64Array.full d (k + 1) dp)
-  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** ((( &( "candB" ) )) # Int64 |-> ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
-  ** (intArray.full a n prog)
-  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
-  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "cold" ) )) # Ptr |-> (cold))
-  ** ((( &( "hot" ) )) # Ptr |-> (hot))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "off" ) )) # Int64 |-> (off))
-  ** ((( &( "mind" ) )) # Int64 |-> (mind))
-|--
-  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
-)
-
-noncomputable def solver_safety_wit_21_split_goal_1 : Prop :=
-  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
-  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
-  ** (int64Array.full d (k + 1) dp)
-  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** ((( &( "candB" ) )) # Int64 |-> ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
-  ** (intArray.full a n prog)
-  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
-  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "cold" ) )) # Ptr |-> (cold))
-  ** ((( &( "hot" ) )) # Ptr |-> (hot))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "off" ) )) # Int64 |-> (off))
-  ** ((( &( "mind" ) )) # Int64 |-> (mind))
-|--
-  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ”
-
-noncomputable def solver_safety_wit_21_split_goal_2 : Prop :=
-  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
-  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
-  ** (int64Array.full d (k + 1) dp)
-  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** ((( &( "candB" ) )) # Int64 |-> ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
-  ** (intArray.full a n prog)
-  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
-  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "cold" ) )) # Ptr |-> (cold))
-  ** ((( &( "hot" ) )) # Ptr |-> (hot))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "off" ) )) # Int64 |-> (off))
-  ** ((( &( "mind" ) )) # Int64 |-> (mind))
-|--
-  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
 
 noncomputable def solver_safety_wit_22 : Prop :=
   (
 forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
   ** (int64Array.full d (k + 1) dp)
   ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
   ** ((( &( "candB" ) )) # Int64 |-> ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
   ** (intArray.full a n prog)
   ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
   ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
@@ -933,17 +856,17 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
   ** ((( &( "off" ) )) # Int64 |-> (off))
   ** ((( &( "mind" ) )) # Int64 |-> (mind))
 |--
-  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) ”
+  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
 ) ∨
 (
 forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
   ** (int64Array.full d (k + 1) dp)
   ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
   ** ((( &( "candB" ) )) # Int64 |-> ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
   ** (intArray.full a n prog)
   ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
   ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
@@ -957,18 +880,18 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
   ** ((( &( "off" ) )) # Int64 |-> (off))
   ** ((( &( "mind" ) )) # Int64 |-> (mind))
 |--
-  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) ”
+  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
 )
 
 noncomputable def solver_safety_wit_22_split_goal_1 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
   ** (int64Array.full d (k + 1) dp)
   ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
   ** ((( &( "candB" ) )) # Int64 |-> ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
   ** (intArray.full a n prog)
   ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
   ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
@@ -982,16 +905,16 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
   ** ((( &( "off" ) )) # Int64 |-> (off))
   ** ((( &( "mind" ) )) # Int64 |-> (mind))
 |--
-  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807) ”
+  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ”
 
 noncomputable def solver_safety_wit_22_split_goal_2 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
   ** (int64Array.full d (k + 1) dp)
   ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
   ** ((( &( "candB" ) )) # Int64 |-> ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
   ** (intArray.full a n prog)
   ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
   ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
@@ -1005,17 +928,17 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
   ** ((( &( "off" ) )) # Int64 |-> (off))
   ** ((( &( "mind" ) )) # Int64 |-> (mind))
 |--
-  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) ”
+  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
 
 noncomputable def solver_safety_wit_23 : Prop :=
   (
 forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
   ** (int64Array.full d (k + 1) dp)
   ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  ** ((( &( "candB" ) )) # Int64 |-> ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
   ** (intArray.full a n prog)
   ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
   ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
@@ -1029,17 +952,17 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
   ** ((( &( "off" ) )) # Int64 |-> (off))
   ** ((( &( "mind" ) )) # Int64 |-> (mind))
 |--
-  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
+  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) ”
 ) ∨
 (
 forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
   ** (int64Array.full d (k + 1) dp)
   ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  ** ((( &( "candB" ) )) # Int64 |-> ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
   ** (intArray.full a n prog)
   ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
   ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
@@ -1053,18 +976,18 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
   ** ((( &( "off" ) )) # Int64 |-> (off))
   ** ((( &( "mind" ) )) # Int64 |-> (mind))
 |--
-  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
+  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) ”
 )
 
 noncomputable def solver_safety_wit_23_split_goal_1 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
   ** (int64Array.full d (k + 1) dp)
   ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  ** ((( &( "candB" ) )) # Int64 |-> ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
   ** (intArray.full a n prog)
   ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
   ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
@@ -1078,16 +1001,16 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
   ** ((( &( "off" ) )) # Int64 |-> (off))
   ** ((( &( "mind" ) )) # Int64 |-> (mind))
 |--
-  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ”
+  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807) ”
 
 noncomputable def solver_safety_wit_23_split_goal_2 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
-forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
   ** (int64Array.full d (k + 1) dp)
   ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
-  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
-  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  ** ((( &( "candB" ) )) # Int64 |-> ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
   ** (intArray.full a n prog)
   ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
   ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
@@ -1101,11 +1024,107 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
   ** ((( &( "off" ) )) # Int64 |-> (off))
   ** ((( &( "mind" ) )) # Int64 |-> (mind))
 |--
-  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
+  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) ”
 
 noncomputable def solver_safety_wit_24 : Prop :=
   (
 forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
+forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+  ** (int64Array.full d (k + 1) dp)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  ** (intArray.full a n prog)
+  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+|--
+  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
+) ∨
+(
+forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
+forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+  ** (int64Array.full d (k + 1) dp)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  ** (intArray.full a n prog)
+  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+|--
+  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
+)
+
+noncomputable def solver_safety_wit_24_split_goal_1 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
+forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+  ** (int64Array.full d (k + 1) dp)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  ** (intArray.full a n prog)
+  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+|--
+  “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ”
+
+noncomputable def solver_safety_wit_24_split_goal_2 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
+forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
+  (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+  ** (int64Array.full d (k + 1) dp)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** ((( &( "candB" ) )) # Int64 |-> (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
+  ** ((( &( "costA" ) )) # Int64 |-> ((Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  ** (intArray.full a n prog)
+  ** ((( &( "y" ) )) # Int |-> ((Znth (i - 1) prog (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> ((Znth i prog (0 : Int))))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+|--
+  “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
+
+noncomputable def solver_safety_wit_25 : Prop :=
+  (
+forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
   ** (int64Array.full d (k + 1) dp)
@@ -1153,7 +1172,7 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
   “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_24_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_25_split_goal_1 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
@@ -1176,7 +1195,7 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
 |--
   “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_24_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_25_split_goal_2 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
@@ -1199,7 +1218,7 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
 |--
   “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
   (
 forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
@@ -1249,7 +1268,7 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830
   “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_25_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_26_split_goal_1 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full d (k + 1) dp)
@@ -1272,7 +1291,7 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830
 |--
   “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_25_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_26_split_goal_2 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full d (k + 1) dp)
@@ -1295,7 +1314,7 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830
 |--
   “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_27 : Prop :=
   (
 forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
@@ -1345,7 +1364,7 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830
   “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_26_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_27_split_goal_1 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full d (k + 1) dp)
@@ -1368,7 +1387,7 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830
 |--
   “ ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_26_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_27_split_goal_2 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   (int64Array.full d (k + 1) dp)
@@ -1391,7 +1410,7 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830
 |--
   “ ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   ((( &( "ny" ) )) # Int64 |->_)
@@ -1416,7 +1435,7 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
   “ (((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_29 : Prop :=
   (
 forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
@@ -1468,7 +1487,7 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
   “ ((-9223372036854775808) <= ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) ”
 )
 
-noncomputable def solver_safety_wit_28_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_29_split_goal_1 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   ((( &( "ny" ) )) # Int64 |->_)
@@ -1492,7 +1511,7 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
 |--
   “ (((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_28_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_29_split_goal_2 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) < ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   ((( &( "ny" ) )) # Int64 |->_)
@@ -1516,7 +1535,7 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
 |--
   “ ((-9223372036854775808) <= ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_30 : Prop :=
   (
 forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
@@ -1568,7 +1587,7 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
   “ ((-9223372036854775808) <= (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))) ”
 )
 
-noncomputable def solver_safety_wit_29_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_30_split_goal_1 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   ((( &( "ny" ) )) # Int64 |->_)
@@ -1592,7 +1611,7 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
 |--
   “ ((((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_29_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_30_split_goal_2 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   ((( &( "ny" ) )) # Int64 |->_)
@@ -1616,7 +1635,7 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
 |--
   “ ((-9223372036854775808) <= (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) >= ((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) (PreH2 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) < 4557430888798830399)) (PreH3 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 300000)) (PreH9 : (n = ((@Zlength Int) (prog)))) (PreH10 : (k = ((@Zlength Int) (cold_costs)))) (PreH11 : (k = ((@Zlength Int) (hot_costs)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH14 : (1 <= i)) (PreH15 : (i <= n)) (PreH16 : (((@Zlength Int) (dp)) = (k + 1))) (PreH17 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH18 : (i <= off)) (PreH19 : (off <= (i * 1000000000))) (PreH20 : (((-i) * 1000000000) <= mind)) (PreH21 : (mind <= (0 : Int))) (PreH22 : (i <= (mind + off))) (PreH23 : ((mind + off) <= (i * 1000000000))) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH25 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   ((( &( "ny" ) )) # Int64 |->_)
@@ -1641,7 +1660,7 @@ forall (PreH1 : ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Z
   “ ((((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
   (
 forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
@@ -1693,7 +1712,7 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830
   “ ((-9223372036854775808) <= (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))) ”
 )
 
-noncomputable def solver_safety_wit_31_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_32_split_goal_1 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   ((( &( "ny" ) )) # Int64 |->_)
@@ -1717,7 +1736,7 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830
 |--
   “ ((((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_31_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_32_split_goal_2 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) = (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   ((( &( "ny" ) )) # Int64 |->_)
@@ -1741,7 +1760,7 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830
 |--
   “ ((-9223372036854775808) <= (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))) ”
 
-noncomputable def solver_safety_wit_32 : Prop :=
+noncomputable def solver_safety_wit_33 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830399)) (PreH2 : ((Znth i prog (0 : Int)) ≠ (Znth (i - 1) prog (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 300000)) (PreH8 : (n = ((@Zlength Int) (prog)))) (PreH9 : (k = ((@Zlength Int) (cold_costs)))) (PreH10 : (k = ((@Zlength Int) (hot_costs)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (dp)) = (k + 1))) (PreH16 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH17 : (i <= off)) (PreH18 : (off <= (i * 1000000000))) (PreH19 : (((-i) * 1000000000) <= mind)) (PreH20 : (mind <= (0 : Int))) (PreH21 : (i <= (mind + off))) (PreH22 : ((mind + off) <= (i * 1000000000))) (PreH23 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH24 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   ((( &( "ny" ) )) # Int64 |->_)
@@ -1766,7 +1785,7 @@ forall (PreH1 : ((Znth (Znth i prog (0 : Int)) dp (0 : Int)) >= 4557430888798830
   “ ((((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))) ”
 
-noncomputable def solver_safety_wit_33 : Prop :=
+noncomputable def solver_safety_wit_34 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
 forall (PreH1 : (ny < (Znth y dp (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i < n)) (PreH13 : (x = (Znth i prog (0 : Int)))) (PreH14 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH15 : (1 <= x)) (PreH16 : (x <= k)) (PreH17 : (1 <= y)) (PreH18 : (y <= k)) (PreH19 : (x = y)) (PreH20 : (costA = ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))) (PreH21 : (1 <= costA)) (PreH22 : (costA <= 1000000000)) (PreH23 : (((@Zlength Int) (dp)) = (k + 1))) (PreH24 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH25 : (i <= (off - costA))) (PreH26 : ((off - costA) <= (i * 1000000000))) (PreH27 : ((i + 1) <= off)) (PreH28 : (off <= ((i + 1) * 1000000000))) (PreH29 : (((-i) * 1000000000) <= mind)) (PreH30 : (mind <= (0 : Int))) (PreH31 : (i <= (mind + (off - costA)))) (PreH32 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH33 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH34 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH35 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH36 : ((Znth x dp (0 : Int)) < 4557430888798830399)) (PreH37 : (candB = (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int)))))) (PreH38 : (ny = (candB - off))) (PreH39 : (((-(i + 1)) * 1000000000) <= ny)) (PreH40 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH41 : ((i + 1) <= (ny + off))) (PreH42 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH45 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
   (int64Array.full d (k + 1) dp)
@@ -1790,7 +1809,7 @@ forall (PreH1 : (ny < (Znth y dp (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_34 : Prop :=
+noncomputable def solver_safety_wit_35 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
 forall (PreH1 : (ny < mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i < n)) (PreH14 : (x = (Znth i prog (0 : Int)))) (PreH15 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH16 : (1 <= x)) (PreH17 : (x <= k)) (PreH18 : (1 <= y)) (PreH19 : (y <= k)) (PreH20 : (x ≠ y)) (PreH21 : (costA = ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int))))) (PreH22 : (1 <= costA)) (PreH23 : (costA <= 1000000000)) (PreH24 : (((@Zlength Int) (dp)) = (k + 1))) (PreH25 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH26 : (i <= (off - costA))) (PreH27 : ((off - costA) <= (i * 1000000000))) (PreH28 : ((i + 1) <= off)) (PreH29 : (off <= ((i + 1) * 1000000000))) (PreH30 : (((-i) * 1000000000) <= mind)) (PreH31 : (mind <= (0 : Int))) (PreH32 : (i <= (mind + (off - costA)))) (PreH33 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH34 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH35 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH36 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH37 : (candB = ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH38 : (ny = (candB - off))) (PreH39 : (((-(i + 1)) * 1000000000) <= ny)) (PreH40 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH41 : ((i + 1) <= (ny + off))) (PreH42 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH45 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
   (int64Array.full d (k + 1) ((@replace_Znth Int) (y) (ny) (dp)))
@@ -1814,7 +1833,7 @@ forall (PreH1 : (ny < mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_35 : Prop :=
+noncomputable def solver_safety_wit_36 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
 forall (PreH1 : (ny < mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i < n)) (PreH14 : (x = (Znth i prog (0 : Int)))) (PreH15 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH16 : (1 <= x)) (PreH17 : (x <= k)) (PreH18 : (1 <= y)) (PreH19 : (y <= k)) (PreH20 : (x = y)) (PreH21 : (costA = ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))) (PreH22 : (1 <= costA)) (PreH23 : (costA <= 1000000000)) (PreH24 : (((@Zlength Int) (dp)) = (k + 1))) (PreH25 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH26 : (i <= (off - costA))) (PreH27 : ((off - costA) <= (i * 1000000000))) (PreH28 : ((i + 1) <= off)) (PreH29 : (off <= ((i + 1) * 1000000000))) (PreH30 : (((-i) * 1000000000) <= mind)) (PreH31 : (mind <= (0 : Int))) (PreH32 : (i <= (mind + (off - costA)))) (PreH33 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH34 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH35 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH36 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH37 : (candB = ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH38 : (ny = (candB - off))) (PreH39 : (((-(i + 1)) * 1000000000) <= ny)) (PreH40 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH41 : ((i + 1) <= (ny + off))) (PreH42 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH45 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
   (int64Array.full d (k + 1) ((@replace_Znth Int) (y) (ny) (dp)))
@@ -1834,7 +1853,27 @@ forall (PreH1 : (ny < mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_36 : Prop :=
+noncomputable def solver_safety_wit_37 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
+forall (PreH1 : (ny < mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i < n)) (PreH14 : (x = (Znth i prog (0 : Int)))) (PreH15 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH16 : (1 <= x)) (PreH17 : (x <= k)) (PreH18 : (1 <= y)) (PreH19 : (y <= k)) (PreH20 : (x = y)) (PreH21 : (costA = ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))) (PreH22 : (1 <= costA)) (PreH23 : (costA <= 1000000000)) (PreH24 : (((@Zlength Int) (dp)) = (k + 1))) (PreH25 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH26 : (i <= (off - costA))) (PreH27 : ((off - costA) <= (i * 1000000000))) (PreH28 : ((i + 1) <= off)) (PreH29 : (off <= ((i + 1) * 1000000000))) (PreH30 : (((-i) * 1000000000) <= mind)) (PreH31 : (mind <= (0 : Int))) (PreH32 : (i <= (mind + (off - costA)))) (PreH33 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH34 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH35 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH36 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH37 : (candB = ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH38 : (ny = (candB - off))) (PreH39 : (((-(i + 1)) * 1000000000) <= ny)) (PreH40 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH41 : ((i + 1) <= (ny + off))) (PreH42 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH45 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
+  (int64Array.full d (k + 1) ((@replace_Znth Int) (y) (ny) (dp)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (ny))
+  ** (intArray.full a n prog)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_38 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
 forall (PreH1 : (ny < mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i < n)) (PreH14 : (x = (Znth i prog (0 : Int)))) (PreH15 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH16 : (1 <= x)) (PreH17 : (x <= k)) (PreH18 : (1 <= y)) (PreH19 : (y <= k)) (PreH20 : (x ≠ y)) (PreH21 : (costA = ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int))))) (PreH22 : (1 <= costA)) (PreH23 : (costA <= 1000000000)) (PreH24 : (((@Zlength Int) (dp)) = (k + 1))) (PreH25 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH26 : (i <= (off - costA))) (PreH27 : ((off - costA) <= (i * 1000000000))) (PreH28 : ((i + 1) <= off)) (PreH29 : (off <= ((i + 1) * 1000000000))) (PreH30 : (((-i) * 1000000000) <= mind)) (PreH31 : (mind <= (0 : Int))) (PreH32 : (i <= (mind + (off - costA)))) (PreH33 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH34 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH35 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH36 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH37 : ((Znth x dp (0 : Int)) < 4557430888798830399)) (PreH38 : (candB = (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int)))))) (PreH39 : (ny = (candB - off))) (PreH40 : (((-(i + 1)) * 1000000000) <= ny)) (PreH41 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH42 : ((i + 1) <= (ny + off))) (PreH43 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH45 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH46 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
   (int64Array.full d (k + 1) ((@replace_Znth Int) (y) (ny) (dp)))
@@ -1854,7 +1893,27 @@ forall (PreH1 : (ny < mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_39 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
+forall (PreH1 : (ny < mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i < n)) (PreH14 : (x = (Znth i prog (0 : Int)))) (PreH15 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH16 : (1 <= x)) (PreH17 : (x <= k)) (PreH18 : (1 <= y)) (PreH19 : (y <= k)) (PreH20 : (x ≠ y)) (PreH21 : (costA = ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int))))) (PreH22 : (1 <= costA)) (PreH23 : (costA <= 1000000000)) (PreH24 : (((@Zlength Int) (dp)) = (k + 1))) (PreH25 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH26 : (i <= (off - costA))) (PreH27 : ((off - costA) <= (i * 1000000000))) (PreH28 : ((i + 1) <= off)) (PreH29 : (off <= ((i + 1) * 1000000000))) (PreH30 : (((-i) * 1000000000) <= mind)) (PreH31 : (mind <= (0 : Int))) (PreH32 : (i <= (mind + (off - costA)))) (PreH33 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH34 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH35 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH36 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH37 : ((Znth x dp (0 : Int)) < 4557430888798830399)) (PreH38 : (candB = (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int)))))) (PreH39 : (ny = (candB - off))) (PreH40 : (((-(i + 1)) * 1000000000) <= ny)) (PreH41 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH42 : ((i + 1) <= (ny + off))) (PreH43 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH45 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH46 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
+  (int64Array.full d (k + 1) ((@replace_Znth Int) (y) (ny) (dp)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (ny))
+  ** (intArray.full a n prog)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_40 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
 forall (PreH1 : (ny >= mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i < n)) (PreH14 : (x = (Znth i prog (0 : Int)))) (PreH15 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH16 : (1 <= x)) (PreH17 : (x <= k)) (PreH18 : (1 <= y)) (PreH19 : (y <= k)) (PreH20 : (x = y)) (PreH21 : (costA = ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))) (PreH22 : (1 <= costA)) (PreH23 : (costA <= 1000000000)) (PreH24 : (((@Zlength Int) (dp)) = (k + 1))) (PreH25 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH26 : (i <= (off - costA))) (PreH27 : ((off - costA) <= (i * 1000000000))) (PreH28 : ((i + 1) <= off)) (PreH29 : (off <= ((i + 1) * 1000000000))) (PreH30 : (((-i) * 1000000000) <= mind)) (PreH31 : (mind <= (0 : Int))) (PreH32 : (i <= (mind + (off - costA)))) (PreH33 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH34 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH35 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH36 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH37 : (candB = ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH38 : (ny = (candB - off))) (PreH39 : (((-(i + 1)) * 1000000000) <= ny)) (PreH40 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH41 : ((i + 1) <= (ny + off))) (PreH42 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH45 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
   (int64Array.full d (k + 1) ((@replace_Znth Int) (y) (ny) (dp)))
@@ -1874,7 +1933,27 @@ forall (PreH1 : (ny >= mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_38 : Prop :=
+noncomputable def solver_safety_wit_41 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
+forall (PreH1 : (ny >= mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i < n)) (PreH14 : (x = (Znth i prog (0 : Int)))) (PreH15 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH16 : (1 <= x)) (PreH17 : (x <= k)) (PreH18 : (1 <= y)) (PreH19 : (y <= k)) (PreH20 : (x = y)) (PreH21 : (costA = ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))) (PreH22 : (1 <= costA)) (PreH23 : (costA <= 1000000000)) (PreH24 : (((@Zlength Int) (dp)) = (k + 1))) (PreH25 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH26 : (i <= (off - costA))) (PreH27 : ((off - costA) <= (i * 1000000000))) (PreH28 : ((i + 1) <= off)) (PreH29 : (off <= ((i + 1) * 1000000000))) (PreH30 : (((-i) * 1000000000) <= mind)) (PreH31 : (mind <= (0 : Int))) (PreH32 : (i <= (mind + (off - costA)))) (PreH33 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH34 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH35 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH36 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH37 : (candB = ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH38 : (ny = (candB - off))) (PreH39 : (((-(i + 1)) * 1000000000) <= ny)) (PreH40 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH41 : ((i + 1) <= (ny + off))) (PreH42 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH45 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
+  (int64Array.full d (k + 1) ((@replace_Znth Int) (y) (ny) (dp)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+  ** (intArray.full a n prog)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_42 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
 forall (PreH1 : (ny >= mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i < n)) (PreH14 : (x = (Znth i prog (0 : Int)))) (PreH15 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH16 : (1 <= x)) (PreH17 : (x <= k)) (PreH18 : (1 <= y)) (PreH19 : (y <= k)) (PreH20 : (x ≠ y)) (PreH21 : (costA = ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int))))) (PreH22 : (1 <= costA)) (PreH23 : (costA <= 1000000000)) (PreH24 : (((@Zlength Int) (dp)) = (k + 1))) (PreH25 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH26 : (i <= (off - costA))) (PreH27 : ((off - costA) <= (i * 1000000000))) (PreH28 : ((i + 1) <= off)) (PreH29 : (off <= ((i + 1) * 1000000000))) (PreH30 : (((-i) * 1000000000) <= mind)) (PreH31 : (mind <= (0 : Int))) (PreH32 : (i <= (mind + (off - costA)))) (PreH33 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH34 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH35 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH36 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH37 : (candB = ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH38 : (ny = (candB - off))) (PreH39 : (((-(i + 1)) * 1000000000) <= ny)) (PreH40 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH41 : ((i + 1) <= (ny + off))) (PreH42 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH45 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
   (int64Array.full d (k + 1) ((@replace_Znth Int) (y) (ny) (dp)))
@@ -1894,7 +1973,27 @@ forall (PreH1 : (ny >= mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_39 : Prop :=
+noncomputable def solver_safety_wit_43 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
+forall (PreH1 : (ny >= mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i < n)) (PreH14 : (x = (Znth i prog (0 : Int)))) (PreH15 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH16 : (1 <= x)) (PreH17 : (x <= k)) (PreH18 : (1 <= y)) (PreH19 : (y <= k)) (PreH20 : (x ≠ y)) (PreH21 : (costA = ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int))))) (PreH22 : (1 <= costA)) (PreH23 : (costA <= 1000000000)) (PreH24 : (((@Zlength Int) (dp)) = (k + 1))) (PreH25 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH26 : (i <= (off - costA))) (PreH27 : ((off - costA) <= (i * 1000000000))) (PreH28 : ((i + 1) <= off)) (PreH29 : (off <= ((i + 1) * 1000000000))) (PreH30 : (((-i) * 1000000000) <= mind)) (PreH31 : (mind <= (0 : Int))) (PreH32 : (i <= (mind + (off - costA)))) (PreH33 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH34 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH35 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH36 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH37 : (candB = ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH38 : (ny = (candB - off))) (PreH39 : (((-(i + 1)) * 1000000000) <= ny)) (PreH40 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH41 : ((i + 1) <= (ny + off))) (PreH42 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH45 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
+  (int64Array.full d (k + 1) ((@replace_Znth Int) (y) (ny) (dp)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+  ** (intArray.full a n prog)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_44 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
 forall (PreH1 : (ny >= mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i < n)) (PreH14 : (x = (Znth i prog (0 : Int)))) (PreH15 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH16 : (1 <= x)) (PreH17 : (x <= k)) (PreH18 : (1 <= y)) (PreH19 : (y <= k)) (PreH20 : (x ≠ y)) (PreH21 : (costA = ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int))))) (PreH22 : (1 <= costA)) (PreH23 : (costA <= 1000000000)) (PreH24 : (((@Zlength Int) (dp)) = (k + 1))) (PreH25 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH26 : (i <= (off - costA))) (PreH27 : ((off - costA) <= (i * 1000000000))) (PreH28 : ((i + 1) <= off)) (PreH29 : (off <= ((i + 1) * 1000000000))) (PreH30 : (((-i) * 1000000000) <= mind)) (PreH31 : (mind <= (0 : Int))) (PreH32 : (i <= (mind + (off - costA)))) (PreH33 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH34 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH35 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH36 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH37 : ((Znth x dp (0 : Int)) < 4557430888798830399)) (PreH38 : (candB = (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int)))))) (PreH39 : (ny = (candB - off))) (PreH40 : (((-(i + 1)) * 1000000000) <= ny)) (PreH41 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH42 : ((i + 1) <= (ny + off))) (PreH43 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH45 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH46 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
   (int64Array.full d (k + 1) ((@replace_Znth Int) (y) (ny) (dp)))
@@ -1914,7 +2013,27 @@ forall (PreH1 : (ny >= mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_40 : Prop :=
+noncomputable def solver_safety_wit_45 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
+forall (PreH1 : (ny >= mind)) (PreH2 : (ny < (Znth y dp (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 300000)) (PreH7 : (n = ((@Zlength Int) (prog)))) (PreH8 : (k = ((@Zlength Int) (cold_costs)))) (PreH9 : (k = ((@Zlength Int) (hot_costs)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH12 : (1 <= i)) (PreH13 : (i < n)) (PreH14 : (x = (Znth i prog (0 : Int)))) (PreH15 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH16 : (1 <= x)) (PreH17 : (x <= k)) (PreH18 : (1 <= y)) (PreH19 : (y <= k)) (PreH20 : (x ≠ y)) (PreH21 : (costA = ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int))))) (PreH22 : (1 <= costA)) (PreH23 : (costA <= 1000000000)) (PreH24 : (((@Zlength Int) (dp)) = (k + 1))) (PreH25 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH26 : (i <= (off - costA))) (PreH27 : ((off - costA) <= (i * 1000000000))) (PreH28 : ((i + 1) <= off)) (PreH29 : (off <= ((i + 1) * 1000000000))) (PreH30 : (((-i) * 1000000000) <= mind)) (PreH31 : (mind <= (0 : Int))) (PreH32 : (i <= (mind + (off - costA)))) (PreH33 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH34 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH35 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH36 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH37 : ((Znth x dp (0 : Int)) < 4557430888798830399)) (PreH38 : (candB = (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int)))))) (PreH39 : (ny = (candB - off))) (PreH40 : (((-(i + 1)) * 1000000000) <= ny)) (PreH41 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH42 : ((i + 1) <= (ny + off))) (PreH43 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH45 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH46 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
+  (int64Array.full d (k + 1) ((@replace_Znth Int) (y) (ny) (dp)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+  ** (intArray.full a n prog)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_46 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
 forall (PreH1 : (ny >= (Znth y dp (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i < n)) (PreH13 : (x = (Znth i prog (0 : Int)))) (PreH14 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH15 : (1 <= x)) (PreH16 : (x <= k)) (PreH17 : (1 <= y)) (PreH18 : (y <= k)) (PreH19 : (x = y)) (PreH20 : (costA = ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))) (PreH21 : (1 <= costA)) (PreH22 : (costA <= 1000000000)) (PreH23 : (((@Zlength Int) (dp)) = (k + 1))) (PreH24 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH25 : (i <= (off - costA))) (PreH26 : ((off - costA) <= (i * 1000000000))) (PreH27 : ((i + 1) <= off)) (PreH28 : (off <= ((i + 1) * 1000000000))) (PreH29 : (((-i) * 1000000000) <= mind)) (PreH30 : (mind <= (0 : Int))) (PreH31 : (i <= (mind + (off - costA)))) (PreH32 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH33 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH34 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH35 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH36 : (candB = ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH37 : (ny = (candB - off))) (PreH38 : (((-(i + 1)) * 1000000000) <= ny)) (PreH39 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH40 : ((i + 1) <= (ny + off))) (PreH41 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH42 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH44 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
   (int64Array.full d (k + 1) dp)
@@ -1934,7 +2053,27 @@ forall (PreH1 : (ny >= (Znth y dp (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <=
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_41 : Prop :=
+noncomputable def solver_safety_wit_47 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
+forall (PreH1 : (ny >= (Znth y dp (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i < n)) (PreH13 : (x = (Znth i prog (0 : Int)))) (PreH14 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH15 : (1 <= x)) (PreH16 : (x <= k)) (PreH17 : (1 <= y)) (PreH18 : (y <= k)) (PreH19 : (x = y)) (PreH20 : (costA = ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))) (PreH21 : (1 <= costA)) (PreH22 : (costA <= 1000000000)) (PreH23 : (((@Zlength Int) (dp)) = (k + 1))) (PreH24 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH25 : (i <= (off - costA))) (PreH26 : ((off - costA) <= (i * 1000000000))) (PreH27 : ((i + 1) <= off)) (PreH28 : (off <= ((i + 1) * 1000000000))) (PreH29 : (((-i) * 1000000000) <= mind)) (PreH30 : (mind <= (0 : Int))) (PreH31 : (i <= (mind + (off - costA)))) (PreH32 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH33 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH34 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH35 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH36 : (candB = ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH37 : (ny = (candB - off))) (PreH38 : (((-(i + 1)) * 1000000000) <= ny)) (PreH39 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH40 : ((i + 1) <= (ny + off))) (PreH41 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH42 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH44 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
+  (int64Array.full d (k + 1) dp)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+  ** (intArray.full a n prog)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_48 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
 forall (PreH1 : (ny >= (Znth y dp (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i < n)) (PreH13 : (x = (Znth i prog (0 : Int)))) (PreH14 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH15 : (1 <= x)) (PreH16 : (x <= k)) (PreH17 : (1 <= y)) (PreH18 : (y <= k)) (PreH19 : (x = y)) (PreH20 : (costA = ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))) (PreH21 : (1 <= costA)) (PreH22 : (costA <= 1000000000)) (PreH23 : (((@Zlength Int) (dp)) = (k + 1))) (PreH24 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH25 : (i <= (off - costA))) (PreH26 : ((off - costA) <= (i * 1000000000))) (PreH27 : ((i + 1) <= off)) (PreH28 : (off <= ((i + 1) * 1000000000))) (PreH29 : (((-i) * 1000000000) <= mind)) (PreH30 : (mind <= (0 : Int))) (PreH31 : (i <= (mind + (off - costA)))) (PreH32 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH33 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH34 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH35 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH36 : ((Znth x dp (0 : Int)) < 4557430888798830399)) (PreH37 : (candB = (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int)))))) (PreH38 : (ny = (candB - off))) (PreH39 : (((-(i + 1)) * 1000000000) <= ny)) (PreH40 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH41 : ((i + 1) <= (ny + off))) (PreH42 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH45 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
   (int64Array.full d (k + 1) dp)
@@ -1954,7 +2093,27 @@ forall (PreH1 : (ny >= (Znth y dp (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <=
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_42 : Prop :=
+noncomputable def solver_safety_wit_49 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
+forall (PreH1 : (ny >= (Znth y dp (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i < n)) (PreH13 : (x = (Znth i prog (0 : Int)))) (PreH14 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH15 : (1 <= x)) (PreH16 : (x <= k)) (PreH17 : (1 <= y)) (PreH18 : (y <= k)) (PreH19 : (x = y)) (PreH20 : (costA = ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))) (PreH21 : (1 <= costA)) (PreH22 : (costA <= 1000000000)) (PreH23 : (((@Zlength Int) (dp)) = (k + 1))) (PreH24 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH25 : (i <= (off - costA))) (PreH26 : ((off - costA) <= (i * 1000000000))) (PreH27 : ((i + 1) <= off)) (PreH28 : (off <= ((i + 1) * 1000000000))) (PreH29 : (((-i) * 1000000000) <= mind)) (PreH30 : (mind <= (0 : Int))) (PreH31 : (i <= (mind + (off - costA)))) (PreH32 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH33 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH34 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH35 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH36 : ((Znth x dp (0 : Int)) < 4557430888798830399)) (PreH37 : (candB = (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int)))))) (PreH38 : (ny = (candB - off))) (PreH39 : (((-(i + 1)) * 1000000000) <= ny)) (PreH40 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH41 : ((i + 1) <= (ny + off))) (PreH42 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH45 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
+  (int64Array.full d (k + 1) dp)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+  ** (intArray.full a n prog)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_50 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
 forall (PreH1 : (ny >= (Znth y dp (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i < n)) (PreH13 : (x = (Znth i prog (0 : Int)))) (PreH14 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH15 : (1 <= x)) (PreH16 : (x <= k)) (PreH17 : (1 <= y)) (PreH18 : (y <= k)) (PreH19 : (x ≠ y)) (PreH20 : (costA = ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int))))) (PreH21 : (1 <= costA)) (PreH22 : (costA <= 1000000000)) (PreH23 : (((@Zlength Int) (dp)) = (k + 1))) (PreH24 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH25 : (i <= (off - costA))) (PreH26 : ((off - costA) <= (i * 1000000000))) (PreH27 : ((i + 1) <= off)) (PreH28 : (off <= ((i + 1) * 1000000000))) (PreH29 : (((-i) * 1000000000) <= mind)) (PreH30 : (mind <= (0 : Int))) (PreH31 : (i <= (mind + (off - costA)))) (PreH32 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH33 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH34 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH35 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH36 : (candB = ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH37 : (ny = (candB - off))) (PreH38 : (((-(i + 1)) * 1000000000) <= ny)) (PreH39 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH40 : ((i + 1) <= (ny + off))) (PreH41 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH42 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH44 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
   (int64Array.full d (k + 1) dp)
@@ -1974,7 +2133,27 @@ forall (PreH1 : (ny >= (Znth y dp (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <=
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_43 : Prop :=
+noncomputable def solver_safety_wit_51 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
+forall (PreH1 : (ny >= (Znth y dp (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i < n)) (PreH13 : (x = (Znth i prog (0 : Int)))) (PreH14 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH15 : (1 <= x)) (PreH16 : (x <= k)) (PreH17 : (1 <= y)) (PreH18 : (y <= k)) (PreH19 : (x ≠ y)) (PreH20 : (costA = ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int))))) (PreH21 : (1 <= costA)) (PreH22 : (costA <= 1000000000)) (PreH23 : (((@Zlength Int) (dp)) = (k + 1))) (PreH24 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH25 : (i <= (off - costA))) (PreH26 : ((off - costA) <= (i * 1000000000))) (PreH27 : ((i + 1) <= off)) (PreH28 : (off <= ((i + 1) * 1000000000))) (PreH29 : (((-i) * 1000000000) <= mind)) (PreH30 : (mind <= (0 : Int))) (PreH31 : (i <= (mind + (off - costA)))) (PreH32 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH33 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH34 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH35 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH36 : (candB = ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH37 : (ny = (candB - off))) (PreH38 : (((-(i + 1)) * 1000000000) <= ny)) (PreH39 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH40 : ((i + 1) <= (ny + off))) (PreH41 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH42 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH44 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
+  (int64Array.full d (k + 1) dp)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+  ** (intArray.full a n prog)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_52 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
 forall (PreH1 : (ny >= (Znth y dp (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i < n)) (PreH13 : (x = (Znth i prog (0 : Int)))) (PreH14 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH15 : (1 <= x)) (PreH16 : (x <= k)) (PreH17 : (1 <= y)) (PreH18 : (y <= k)) (PreH19 : (x ≠ y)) (PreH20 : (costA = ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int))))) (PreH21 : (1 <= costA)) (PreH22 : (costA <= 1000000000)) (PreH23 : (((@Zlength Int) (dp)) = (k + 1))) (PreH24 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH25 : (i <= (off - costA))) (PreH26 : ((off - costA) <= (i * 1000000000))) (PreH27 : ((i + 1) <= off)) (PreH28 : (off <= ((i + 1) * 1000000000))) (PreH29 : (((-i) * 1000000000) <= mind)) (PreH30 : (mind <= (0 : Int))) (PreH31 : (i <= (mind + (off - costA)))) (PreH32 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH33 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH34 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH35 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH36 : ((Znth x dp (0 : Int)) < 4557430888798830399)) (PreH37 : (candB = (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int)))))) (PreH38 : (ny = (candB - off))) (PreH39 : (((-(i + 1)) * 1000000000) <= ny)) (PreH40 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH41 : ((i + 1) <= (ny + off))) (PreH42 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH45 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
   (int64Array.full d (k + 1) dp)
@@ -1994,7 +2173,27 @@ forall (PreH1 : (ny >= (Znth y dp (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <=
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_44 : Prop :=
+noncomputable def solver_safety_wit_53 : Prop :=
+  forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (x : Int) (y : Int) (costA : Int) (off : Int) (mind : Int) (candB : Int) (ny : Int) ,
+forall (PreH1 : (ny >= (Znth y dp (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i < n)) (PreH13 : (x = (Znth i prog (0 : Int)))) (PreH14 : (y = (Znth (i - 1) prog (0 : Int)))) (PreH15 : (1 <= x)) (PreH16 : (x <= k)) (PreH17 : (1 <= y)) (PreH18 : (y <= k)) (PreH19 : (x ≠ y)) (PreH20 : (costA = ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int))))) (PreH21 : (1 <= costA)) (PreH22 : (costA <= 1000000000)) (PreH23 : (((@Zlength Int) (dp)) = (k + 1))) (PreH24 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH25 : (i <= (off - costA))) (PreH26 : ((off - costA) <= (i * 1000000000))) (PreH27 : ((i + 1) <= off)) (PreH28 : (off <= ((i + 1) * 1000000000))) (PreH29 : (((-i) * 1000000000) <= mind)) (PreH30 : (mind <= (0 : Int))) (PreH31 : (i <= (mind + (off - costA)))) (PreH32 : ((mind + (off - costA)) <= (i * 1000000000))) (PreH33 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH34 : (candB <= ((mind + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: cold_costs)) ((0 : Int)))))) (PreH35 : (((Znth x dp (0 : Int)) < 4557430888798830399) -> (candB <= (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int))))))) (PreH36 : ((Znth x dp (0 : Int)) < 4557430888798830399)) (PreH37 : (candB = (((Znth x dp (0 : Int)) + (off - costA)) + ((@Znth Int) (x) (((0 : Int) :: hot_costs)) ((0 : Int)))))) (PreH38 : (ny = (candB - off))) (PreH39 : (((-(i + 1)) * 1000000000) <= ny)) (PreH40 : ((ny + off) <= ((i + 1) * 1000000000))) (PreH41 : ((i + 1) <= (ny + off))) (PreH42 : (NormalizedScheduleState prog cold_costs hot_costs i dp (off - costA) mind)) (PreH43 : (((ny < (Znth y dp (0 : Int))) ∧ (ny < mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off ny))) (PreH44 : (((ny < (Znth y dp (0 : Int))) ∧ (ny >= mind)) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) ((@replace_Znth Int) (y) (ny) (dp)) off mind))) (PreH45 : ((ny >= (Znth y dp (0 : Int))) -> (NormalizedScheduleState prog cold_costs hot_costs (i + 1) dp off mind))) ,
+  (int64Array.full d (k + 1) dp)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cold" ) )) # Ptr |-> (cold))
+  ** ((( &( "hot" ) )) # Ptr |-> (hot))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "off" ) )) # Int64 |-> (off))
+  ** ((( &( "mind" ) )) # Int64 |-> (mind))
+  ** (intArray.full a n prog)
+  ** (int64Array.full cold (k + 1) ((0 : Int) :: cold_costs))
+  ** (int64Array.full hot (k + 1) ((0 : Int) :: hot_costs))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_54 : Prop :=
   forall (prog : (List Int)) (cold_costs : (List Int)) (hot_costs : (List Int)) (a : Int) (n : Int) (k : Int) (cold : Int) (hot : Int) (d : Int) (dp : (List Int)) (i : Int) (off : Int) (mind : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 300000)) (PreH6 : (n = ((@Zlength Int) (prog)))) (PreH7 : (k = ((@Zlength Int) (cold_costs)))) (PreH8 : (k = ((@Zlength Int) (hot_costs)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> ((1 <= (Znth q prog (0 : Int))) ∧ ((Znth q prog (0 : Int)) <= k)))) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < k)) -> (((1 <= (Znth q hot_costs (0 : Int))) ∧ ((Znth q hot_costs (0 : Int)) <= (Znth q cold_costs (0 : Int)))) ∧ ((Znth q cold_costs (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (((@Zlength Int) (dp)) = (k + 1))) (PreH14 : ((Znth (0 : Int) dp (0 : Int)) = (0 : Int))) (PreH15 : (i <= off)) (PreH16 : (off <= (i * 1000000000))) (PreH17 : (((-i) * 1000000000) <= mind)) (PreH18 : (mind <= (0 : Int))) (PreH19 : (i <= (mind + off))) (PreH20 : ((mind + off) <= (i * 1000000000))) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (((Znth q dp (0 : Int)) = 4557430888798830399) ∨ ((((-i) * 1000000000) <= (Znth q dp (0 : Int))) ∧ ((Znth q dp (0 : Int)) <= (i * 1000000000)))))) (PreH22 : (NormalizedScheduleState prog cold_costs hot_costs i dp off mind)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -4374,15 +4573,15 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
-  proof_of_solver_safety_wit_12 : solver_safety_wit_12
-  proof_of_solver_safety_wit_14 : solver_safety_wit_14
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
-  proof_of_solver_safety_wit_18 : solver_safety_wit_18
-  proof_of_solver_safety_wit_20 : solver_safety_wit_20
-  proof_of_solver_safety_wit_27 : solver_safety_wit_27
-  proof_of_solver_safety_wit_30 : solver_safety_wit_30
-  proof_of_solver_safety_wit_32 : solver_safety_wit_32
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_28 : solver_safety_wit_28
+  proof_of_solver_safety_wit_31 : solver_safety_wit_31
   proof_of_solver_safety_wit_33 : solver_safety_wit_33
   proof_of_solver_safety_wit_34 : solver_safety_wit_34
   proof_of_solver_safety_wit_35 : solver_safety_wit_35
@@ -4395,6 +4594,16 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_42 : solver_safety_wit_42
   proof_of_solver_safety_wit_43 : solver_safety_wit_43
   proof_of_solver_safety_wit_44 : solver_safety_wit_44
+  proof_of_solver_safety_wit_45 : solver_safety_wit_45
+  proof_of_solver_safety_wit_46 : solver_safety_wit_46
+  proof_of_solver_safety_wit_47 : solver_safety_wit_47
+  proof_of_solver_safety_wit_48 : solver_safety_wit_48
+  proof_of_solver_safety_wit_49 : solver_safety_wit_49
+  proof_of_solver_safety_wit_50 : solver_safety_wit_50
+  proof_of_solver_safety_wit_51 : solver_safety_wit_51
+  proof_of_solver_safety_wit_52 : solver_safety_wit_52
+  proof_of_solver_safety_wit_53 : solver_safety_wit_53
+  proof_of_solver_safety_wit_54 : solver_safety_wit_54
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -4418,19 +4627,19 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_21 : solver_partial_solve_wit_21
   proof_of_solver_partial_solve_wit_22 : solver_partial_solve_wit_22
   proof_of_solver_partial_solve_wit_23 : solver_partial_solve_wit_23
-  proof_of_solver_safety_wit_11 : solver_safety_wit_11
-  proof_of_solver_safety_wit_13 : solver_safety_wit_13
-  proof_of_solver_safety_wit_17 : solver_safety_wit_17
-  proof_of_solver_safety_wit_19 : solver_safety_wit_19
-  proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20
   proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
   proof_of_solver_safety_wit_24 : solver_safety_wit_24
   proof_of_solver_safety_wit_25 : solver_safety_wit_25
   proof_of_solver_safety_wit_26 : solver_safety_wit_26
-  proof_of_solver_safety_wit_28 : solver_safety_wit_28
+  proof_of_solver_safety_wit_27 : solver_safety_wit_27
   proof_of_solver_safety_wit_29 : solver_safety_wit_29
-  proof_of_solver_safety_wit_31 : solver_safety_wit_31
+  proof_of_solver_safety_wit_30 : solver_safety_wit_30
+  proof_of_solver_safety_wit_32 : solver_safety_wit_32
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

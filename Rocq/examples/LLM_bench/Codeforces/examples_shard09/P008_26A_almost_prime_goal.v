@@ -3,6 +3,29 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun n =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 3000) ”
+  &&  emp))
+  (fun n retval =>
+  (“ (Spec n retval ) ”
+  &&  emp))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -48,6 +71,17 @@ forall (n: Z) (counts: (@list Z)) (t: Z) (p: Z) (m: Z)  (PreH1 : (m <= n)) (PreH
 .
 
 Definition solver_safety_wit_5 :=
+forall (n: Z) (counts: (@list Z)) (t: Z) (p: Z) (m: Z)  (PreH1 : (m <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 3000)) (PreH4 : (2 <= p)) (PreH5 : (p <= n)) (PreH6 : forall (a : Z), forall (b : Z), (((2 <= a) /\ (p = (a * b ))) -> (p <= a))) (PreH7 : (p <= m)) (PreH8 : (m <= (n + p ))) (PreH9 : (1 <= t)) (PreH10 : (m = (p * t ))) (PreH11 : (((@Zlength Z) (counts)) = 3005)) (PreH12 : forall (x : Z), (((1 <= x) /\ (x <= n)) -> (((0 <= (Znth x counts 0)) /\ ((Znth x counts 0) <= (p - 1 ))) /\ exists (ps : (@list Z)), ((((((@Zlength Z) (ps)) = (Znth x counts 0)) /\ (NoDup ps )) /\ forall (q : Z), ((In q ps ) -> ((((2 <= q) /\ forall (a : Z), forall (b : Z), (((2 <= a) /\ (q = (a * b ))) -> (q <= a))) /\ exists (k : Z), ((1 <= k) /\ (x = (q * k )))) /\ ((q < p) \/ ((q = p) /\ (x < m)))))) /\ forall (q : Z), (((((2 <= q) /\ forall (a : Z), forall (b : Z), (((2 <= a) /\ (q = (a * b ))) -> (q <= a))) /\ exists (k : Z), ((1 <= k) /\ (x = (q * k )))) /\ ((q < p) \/ ((q = p) /\ (x < m)))) -> (In q ps )))))),
+  (IntArray.full ( &( "ndiv" ) ) 3005 counts )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "m" ) )) # Int  |-> m)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_6 :=
 forall (n: Z) (counts: (@list Z)) (t: Z) (p: Z) (m: Z)  (PreH1 : (m > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 3000)) (PreH4 : (2 <= p)) (PreH5 : (p <= n)) (PreH6 : forall (a : Z), forall (b : Z), (((2 <= a) /\ (p = (a * b ))) -> (p <= a))) (PreH7 : (p <= m)) (PreH8 : (m <= (n + p ))) (PreH9 : (1 <= t)) (PreH10 : (m = (p * t ))) (PreH11 : (((@Zlength Z) (counts)) = 3005)) (PreH12 : forall (x : Z), (((1 <= x) /\ (x <= n)) -> (((0 <= (Znth x counts 0)) /\ ((Znth x counts 0) <= (p - 1 ))) /\ exists (ps : (@list Z)), ((((((@Zlength Z) (ps)) = (Znth x counts 0)) /\ (NoDup ps )) /\ forall (q : Z), ((In q ps ) -> ((((2 <= q) /\ forall (a : Z), forall (b : Z), (((2 <= a) /\ (q = (a * b ))) -> (q <= a))) /\ exists (k : Z), ((1 <= k) /\ (x = (q * k )))) /\ ((q < p) \/ ((q = p) /\ (x < m)))))) /\ forall (q : Z), (((((2 <= q) /\ forall (a : Z), forall (b : Z), (((2 <= a) /\ (q = (a * b ))) -> (q <= a))) /\ exists (k : Z), ((1 <= k) /\ (x = (q * k )))) /\ ((q < p) \/ ((q = p) /\ (x < m)))) -> (In q ps )))))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "p" ) )) # Int  |-> p)
@@ -57,7 +91,17 @@ forall (n: Z) (counts: (@list Z)) (t: Z) (p: Z) (m: Z)  (PreH1 : (m > n)) (PreH2
   &&  “ ((INT_MIN) <= (p + 1 )) ”
 .
 
-Definition solver_safety_wit_6 :=
+Definition solver_safety_wit_7 :=
+forall (n: Z) (counts: (@list Z)) (t: Z) (p: Z) (m: Z)  (PreH1 : (m > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 3000)) (PreH4 : (2 <= p)) (PreH5 : (p <= n)) (PreH6 : forall (a : Z), forall (b : Z), (((2 <= a) /\ (p = (a * b ))) -> (p <= a))) (PreH7 : (p <= m)) (PreH8 : (m <= (n + p ))) (PreH9 : (1 <= t)) (PreH10 : (m = (p * t ))) (PreH11 : (((@Zlength Z) (counts)) = 3005)) (PreH12 : forall (x : Z), (((1 <= x) /\ (x <= n)) -> (((0 <= (Znth x counts 0)) /\ ((Znth x counts 0) <= (p - 1 ))) /\ exists (ps : (@list Z)), ((((((@Zlength Z) (ps)) = (Znth x counts 0)) /\ (NoDup ps )) /\ forall (q : Z), ((In q ps ) -> ((((2 <= q) /\ forall (a : Z), forall (b : Z), (((2 <= a) /\ (q = (a * b ))) -> (q <= a))) /\ exists (k : Z), ((1 <= k) /\ (x = (q * k )))) /\ ((q < p) \/ ((q = p) /\ (x < m)))))) /\ forall (q : Z), (((((2 <= q) /\ forall (a : Z), forall (b : Z), (((2 <= a) /\ (q = (a * b ))) -> (q <= a))) /\ exists (k : Z), ((1 <= k) /\ (x = (q * k )))) /\ ((q < p) \/ ((q = p) /\ (x < m)))) -> (In q ps )))))),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  (IntArray.full ( &( "ndiv" ) ) 3005 counts )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_8 :=
 forall (n: Z) (counts: (@list Z)) (p: Z)  (PreH1 : ((Znth p counts 0) <> 0)) (PreH2 : (p <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (2 <= p)) (PreH6 : (p <= (n + 1 ))) (PreH7 : (((@Zlength Z) (counts)) = 3005)) (PreH8 : forall (x : Z), (((1 <= x) /\ (x <= n)) -> (((0 <= (Znth x counts 0)) /\ ((Znth x counts 0) <= (p - 2 ))) /\ exists (ps : (@list Z)), ((((((@Zlength Z) (ps)) = (Znth x counts 0)) /\ (NoDup ps )) /\ forall (q : Z), ((In q ps ) -> ((((2 <= q) /\ (q < p)) /\ forall (a : Z), forall (b : Z), (((2 <= a) /\ (q = (a * b ))) -> (q <= a))) /\ exists (k : Z), ((1 <= k) /\ (x = (q * k )))))) /\ forall (q : Z), (((((2 <= q) /\ (q < p)) /\ forall (a : Z), forall (b : Z), (((2 <= a) /\ (q = (a * b ))) -> (q <= a))) /\ exists (k : Z), ((1 <= k) /\ (x = (q * k )))) -> (In q ps )))))),
   (IntArray.full ( &( "ndiv" ) ) 3005 counts )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -67,7 +111,17 @@ forall (n: Z) (counts: (@list Z)) (p: Z)  (PreH1 : ((Znth p counts 0) <> 0)) (Pr
   &&  “ ((INT_MIN) <= (p + 1 )) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_9 :=
+forall (n: Z) (counts: (@list Z)) (p: Z)  (PreH1 : ((Znth p counts 0) <> 0)) (PreH2 : (p <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (2 <= p)) (PreH6 : (p <= (n + 1 ))) (PreH7 : (((@Zlength Z) (counts)) = 3005)) (PreH8 : forall (x : Z), (((1 <= x) /\ (x <= n)) -> (((0 <= (Znth x counts 0)) /\ ((Znth x counts 0) <= (p - 2 ))) /\ exists (ps : (@list Z)), ((((((@Zlength Z) (ps)) = (Znth x counts 0)) /\ (NoDup ps )) /\ forall (q : Z), ((In q ps ) -> ((((2 <= q) /\ (q < p)) /\ forall (a : Z), forall (b : Z), (((2 <= a) /\ (q = (a * b ))) -> (q <= a))) /\ exists (k : Z), ((1 <= k) /\ (x = (q * k )))))) /\ forall (q : Z), (((((2 <= q) /\ (q < p)) /\ forall (a : Z), forall (b : Z), (((2 <= a) /\ (q = (a * b ))) -> (q <= a))) /\ exists (k : Z), ((1 <= k) /\ (x = (q * k )))) -> (In q ps )))))),
+  (IntArray.full ( &( "ndiv" ) ) 3005 counts )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "p" ) )) # Int  |-> p)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
 forall (n: Z) (counts: (@list Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= 3000)) (PreH3 : (((@Zlength Z) (counts)) = 3005)) (PreH4 : forall (x : Z), (((1 <= x) /\ (x <= n)) -> (((0 <= (Znth x counts 0)) /\ ((Znth x counts 0) <= (n - 1 ))) /\ ((((Znth x counts 0) = 2) /\ (AlmostPrime x )) \/ (((Znth x counts 0) <> 2) /\ ~((AlmostPrime x ))))))),
   ((( &( "cnt" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -77,7 +131,7 @@ forall (n: Z) (counts: (@list Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= 3000)) (Pre
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_11 :=
 forall (n: Z) (counts: (@list Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= 3000)) (PreH3 : (((@Zlength Z) (counts)) = 3005)) (PreH4 : forall (x : Z), (((1 <= x) /\ (x <= n)) -> (((0 <= (Znth x counts 0)) /\ ((Znth x counts 0) <= (n - 1 ))) /\ ((((Znth x counts 0) = 2) /\ (AlmostPrime x )) \/ (((Znth x counts 0) <> 2) /\ ~((AlmostPrime x ))))))),
   ((( &( "v" ) )) # Int  |->_)
   **  ((( &( "cnt" ) )) # Int  |-> 0)
@@ -88,7 +142,7 @@ forall (n: Z) (counts: (@list Z))  (PreH1 : (1 <= n)) (PreH2 : (n <= 3000)) (Pre
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_12 :=
 forall (n: Z) (counts: (@list Z)) (v: Z) (cnt: Z)  (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 3000)) (PreH4 : (1 <= v)) (PreH5 : (v <= (n + 1 ))) (PreH6 : (0 <= cnt)) (PreH7 : (cnt <= (v - 1 ))) (PreH8 : (Spec (v - 1 ) cnt )) (PreH9 : (((@Zlength Z) (counts)) = 3005)) (PreH10 : forall (x : Z), (((1 <= x) /\ (x <= n)) -> (((0 <= (Znth x counts 0)) /\ ((Znth x counts 0) <= (n - 1 ))) /\ ((((Znth x counts 0) = 2) /\ (AlmostPrime x )) \/ (((Znth x counts 0) <> 2) /\ ~((AlmostPrime x ))))))),
   (IntArray.full ( &( "ndiv" ) ) 3005 counts )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -99,7 +153,7 @@ forall (n: Z) (counts: (@list Z)) (v: Z) (cnt: Z)  (PreH1 : (v <= n)) (PreH2 : (
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_13 :=
 forall (n: Z) (counts: (@list Z)) (v: Z) (cnt: Z)  (PreH1 : ((Znth v counts 0) = 2)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (1 <= v)) (PreH6 : (v <= (n + 1 ))) (PreH7 : (0 <= cnt)) (PreH8 : (cnt <= (v - 1 ))) (PreH9 : (Spec (v - 1 ) cnt )) (PreH10 : (((@Zlength Z) (counts)) = 3005)) (PreH11 : forall (x : Z), (((1 <= x) /\ (x <= n)) -> (((0 <= (Znth x counts 0)) /\ ((Znth x counts 0) <= (n - 1 ))) /\ ((((Znth x counts 0) = 2) /\ (AlmostPrime x )) \/ (((Znth x counts 0) <> 2) /\ ~((AlmostPrime x ))))))),
   (IntArray.full ( &( "ndiv" ) ) 3005 counts )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -110,7 +164,18 @@ forall (n: Z) (counts: (@list Z)) (v: Z) (cnt: Z)  (PreH1 : ((Znth v counts 0) =
   &&  “ ((INT_MIN) <= (cnt + 1 )) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_14 :=
+forall (n: Z) (counts: (@list Z)) (v: Z) (cnt: Z)  (PreH1 : ((Znth v counts 0) = 2)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (1 <= v)) (PreH6 : (v <= (n + 1 ))) (PreH7 : (0 <= cnt)) (PreH8 : (cnt <= (v - 1 ))) (PreH9 : (Spec (v - 1 ) cnt )) (PreH10 : (((@Zlength Z) (counts)) = 3005)) (PreH11 : forall (x : Z), (((1 <= x) /\ (x <= n)) -> (((0 <= (Znth x counts 0)) /\ ((Znth x counts 0) <= (n - 1 ))) /\ ((((Znth x counts 0) = 2) /\ (AlmostPrime x )) \/ (((Znth x counts 0) <> 2) /\ ~((AlmostPrime x ))))))),
+  (IntArray.full ( &( "ndiv" ) ) 3005 counts )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_15 :=
 forall (n: Z) (counts: (@list Z)) (v: Z) (cnt: Z)  (PreH1 : ((Znth v counts 0) = 2)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (1 <= v)) (PreH6 : (v <= (n + 1 ))) (PreH7 : (0 <= cnt)) (PreH8 : (cnt <= (v - 1 ))) (PreH9 : (Spec (v - 1 ) cnt )) (PreH10 : (((@Zlength Z) (counts)) = 3005)) (PreH11 : forall (x : Z), (((1 <= x) /\ (x <= n)) -> (((0 <= (Znth x counts 0)) /\ ((Znth x counts 0) <= (n - 1 ))) /\ ((((Znth x counts 0) = 2) /\ (AlmostPrime x )) \/ (((Znth x counts 0) <> 2) /\ ~((AlmostPrime x ))))))),
   (IntArray.full ( &( "ndiv" ) ) 3005 counts )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -121,7 +186,18 @@ forall (n: Z) (counts: (@list Z)) (v: Z) (cnt: Z)  (PreH1 : ((Znth v counts 0) =
   &&  “ ((INT_MIN) <= (v + 1 )) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_16 :=
+forall (n: Z) (counts: (@list Z)) (v: Z) (cnt: Z)  (PreH1 : ((Znth v counts 0) = 2)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (1 <= v)) (PreH6 : (v <= (n + 1 ))) (PreH7 : (0 <= cnt)) (PreH8 : (cnt <= (v - 1 ))) (PreH9 : (Spec (v - 1 ) cnt )) (PreH10 : (((@Zlength Z) (counts)) = 3005)) (PreH11 : forall (x : Z), (((1 <= x) /\ (x <= n)) -> (((0 <= (Znth x counts 0)) /\ ((Znth x counts 0) <= (n - 1 ))) /\ ((((Znth x counts 0) = 2) /\ (AlmostPrime x )) \/ (((Znth x counts 0) <> 2) /\ ~((AlmostPrime x ))))))),
+  (IntArray.full ( &( "ndiv" ) ) 3005 counts )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "cnt" ) )) # Int  |-> (cnt + 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_17 :=
 forall (n: Z) (counts: (@list Z)) (v: Z) (cnt: Z)  (PreH1 : ((Znth v counts 0) <> 2)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (1 <= v)) (PreH6 : (v <= (n + 1 ))) (PreH7 : (0 <= cnt)) (PreH8 : (cnt <= (v - 1 ))) (PreH9 : (Spec (v - 1 ) cnt )) (PreH10 : (((@Zlength Z) (counts)) = 3005)) (PreH11 : forall (x : Z), (((1 <= x) /\ (x <= n)) -> (((0 <= (Znth x counts 0)) /\ ((Znth x counts 0) <= (n - 1 ))) /\ ((((Znth x counts 0) = 2) /\ (AlmostPrime x )) \/ (((Znth x counts 0) <> 2) /\ ~((AlmostPrime x ))))))),
   (IntArray.full ( &( "ndiv" ) ) 3005 counts )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -130,6 +206,17 @@ forall (n: Z) (counts: (@list Z)) (v: Z) (cnt: Z)  (PreH1 : ((Znth v counts 0) <
 |--
   “ ((v + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (v + 1 )) ”
+.
+
+Definition solver_safety_wit_18 :=
+forall (n: Z) (counts: (@list Z)) (v: Z) (cnt: Z)  (PreH1 : ((Znth v counts 0) <> 2)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (1 <= v)) (PreH6 : (v <= (n + 1 ))) (PreH7 : (0 <= cnt)) (PreH8 : (cnt <= (v - 1 ))) (PreH9 : (Spec (v - 1 ) cnt )) (PreH10 : (((@Zlength Z) (counts)) = 3005)) (PreH11 : forall (x : Z), (((1 <= x) /\ (x <= n)) -> (((0 <= (Znth x counts 0)) /\ ((Znth x counts 0) <= (n - 1 ))) /\ ((((Znth x counts 0) = 2) /\ (AlmostPrime x )) \/ (((Znth x counts 0) <> 2) /\ ~((AlmostPrime x ))))))),
+  (IntArray.full ( &( "ndiv" ) ) 3005 counts )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -509,6 +596,12 @@ Axiom proof_of_solver_safety_wit_9 : solver_safety_wit_9.
 Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
 Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
 Axiom proof_of_solver_safety_wit_12 : solver_safety_wit_12.
+Axiom proof_of_solver_safety_wit_13 : solver_safety_wit_13.
+Axiom proof_of_solver_safety_wit_14 : solver_safety_wit_14.
+Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
+Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
+Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
+Axiom proof_of_solver_safety_wit_18 : solver_safety_wit_18.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

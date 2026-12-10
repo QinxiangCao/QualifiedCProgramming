@@ -1,15 +1,8 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.Strings.String.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.setoid_ring.Field.
-Require Import Coq.Arith.PeanoNat.
-Require Import Coq.Arith.Wf_nat.
-Require Import Coq.Logic.FunctionalExtensionality.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith Bool List String Psatz Field PeanoNat Wf_nat
+  FunctionalExtensionality Permutation.
 
-From Coq Require Reals SpecFloat.
+From Stdlib Require Reals.
+From Corelib Require SpecFloat.
 From Flocq.Core Require Core.
 From Flocq.IEEE754 Require Import Binary.
 From CDCLLib Require Export cdcl_shared_lib.

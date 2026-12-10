@@ -100,7 +100,7 @@ theorem proof_of_strcat_safety_wit_3 : SimpleC.EE.LLM_bench.Engineering.string.s
   have hs' := string_length_nonneg src_str
   constructor <;> change _ ≤ _ <;> norm_num only [INT_MIN, INT_MAX] at * <;> omega
 
-theorem proof_of_strcat_safety_wit_7 : SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strcat_safety_wit_7 := by
+theorem proof_of_strcat_safety_wit_8 : SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strcat_safety_wit_8 := by
   right
   intro dst_str src_str dest src i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 state hs
   have hd := string_length_nonneg dst_str

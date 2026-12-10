@@ -1,7 +1,25 @@
+(* Generated with explicit manual field ownership in scripts/generation_tasks.py.
+   Automatic aliases exclude the configured, proved manual fields. *)
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P002_1382A_common_subsequence_goal P002_1382A_common_subsequence_proof_auto P002_1382A_common_subsequence_proof_manual.
 
 Module VC_Correctness : VC_Correct.
   Include string_strategy_proof.
-  Include P002_1382A_common_subsequence_proof_auto.
+  Definition proof_of_solver_safety_wit_1 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_safety_wit_1.
+  Definition proof_of_solver_safety_wit_2 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_safety_wit_2.
+  Definition proof_of_solver_safety_wit_3 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_safety_wit_3.
+  Definition proof_of_solver_safety_wit_4 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_safety_wit_4.
+  Definition proof_of_solver_safety_wit_5 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_safety_wit_5.
+  Definition proof_of_solver_safety_wit_6 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_safety_wit_6.
+  Definition proof_of_solver_safety_wit_7 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_safety_wit_7.
+  Definition proof_of_solver_safety_wit_8 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_safety_wit_8.
+  Definition proof_of_solver_safety_wit_9 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_safety_wit_9.
+  Definition proof_of_solver_safety_wit_10 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_safety_wit_10.
+  Definition proof_of_solver_partial_solve_wit_1 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_partial_solve_wit_1.
+  Definition proof_of_solver_partial_solve_wit_2 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_partial_solve_wit_2.
+  Definition proof_of_solver_partial_solve_wit_3 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_partial_solve_wit_3.
+  Definition proof_of_solver_partial_solve_wit_4 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_partial_solve_wit_4.
+  Definition proof_of_solver_partial_solve_wit_5 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_partial_solve_wit_5.
+  Definition proof_of_solver_partial_solve_wit_6 := P002_1382A_common_subsequence_proof_auto.proof_of_solver_partial_solve_wit_6.
+  Definition proof_of_solver_entail_wit_5 := P002_1382A_common_subsequence_proof_manual.verified_solver_entail_wit_5.
   Include P002_1382A_common_subsequence_proof_manual.
 End VC_Correctness.

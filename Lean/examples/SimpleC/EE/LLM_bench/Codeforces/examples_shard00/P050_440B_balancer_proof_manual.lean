@@ -45,16 +45,14 @@ forall (PreH1 : (1 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (val
   &&  emp
 )
 
-theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_goal.solver_entail_wit_1 := by
-  change canonical_solver_entail_wit_1
-  unfold canonical_solver_entail_wit_1
+theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_goal.solver_entail_wit_1  := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_goal.solver_entail_wit_1
   right
   intro values n H1 H2 H3 H4 H5 state hh
-  refine ⟨?_,?_,hh.2⟩
-  · change 0=AUXLib.sum (sublist 0 0 values)
-    rw[Zsublist_nil values 0 0 (by omega)]
-    rfl
-  · intro k hk;exact H3 k (by omega)
+  refine ⟨?_, hh.2⟩
+  change 0 = AUXLib.sum (sublist 0 0 values)
+  rw [Zsublist_nil values 0 0 (by omega)]
+  rfl
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
 (

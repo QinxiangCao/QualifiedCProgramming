@@ -1,0 +1,4 @@
+session QCP_P057_1355C_count_triangles = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "SumLib" "MaxMinLib" "AUXLib" "HOL"
+  theories P057_1355C_count_triangles_goal P057_1355C_count_triangles_proof_auto P057_1355C_count_triangles_proof_manual P057_1355C_count_triangles_goal_check

@@ -314,17 +314,14 @@ Proof.
   Goal_apply proof_of_solver_entail_wit_7_4_split_goal_1.
 Qed.
 
-Lemma proof_of_solver_entail_wit_7_5_split_goal_1 : solver_entail_wit_7_5_split_goal_1.
+Lemma verified_solver_entail_wit_7_5 : solver_entail_wit_7_5.
 Proof.
-  unfold solver_entail_wit_7_5_split_goal_1; intros.
-  destruct (Z.eq_dec y j) as [Heq | Hneq].
-  - subst y; tauto.
-  - match goal with
-    | Hprev : forall y : Z, 0 <= y /\ y < j -> _ |- _ => apply Hprev; lia
-    end.
-Qed.
-Lemma proof_of_solver_entail_wit_7_5 : solver_entail_wit_7_5.
-Proof.
-  aggressive_pre_process.
-  Goal_apply proof_of_solver_entail_wit_7_5_split_goal_1.
+  LLM_pre_process ltac:(lia || int_auto).
+  split_pure_spatial.
+  - cancel.
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    intros y Hy.
+    destruct (Z.eq_dec y j) as [Heq | Hneq].
+    + subst y. tauto.
+    + apply PreH24. lia.
 Qed.

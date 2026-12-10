@@ -191,6 +191,19 @@ forall (PreH1 : ((prev2 + (Znth i l (0 : Int))) > prev1)) (PreH2 : (i < n)) (Pre
 
 noncomputable def rob_safety_wit_6 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (i : Int) (prev1 : Int) (prev2 : Int) ,
+forall (PreH1 : ((prev2 + (Znth i l (0 : Int))) > prev1)) (PreH2 : (i < n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (HouseRobberDPState l i prev2 prev1)) ,
+  (intArray.full nums n l)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "prev1" ) )) # Int |-> ((prev2 + (Znth i l (0 : Int)))))
+  ** ((( &( "prev2" ) )) # Int |-> (prev1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def rob_safety_wit_7 : Prop :=
+  forall (l : (List Int)) (nums : Int) (n : Int) (i : Int) (prev1 : Int) (prev2 : Int) ,
 forall (PreH1 : ((prev2 + (Znth i l (0 : Int))) <= prev1)) (PreH2 : (i < n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (HouseRobberDPState l i prev2 prev1)) ,
   (intArray.full nums n l)
   ** ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -201,6 +214,19 @@ forall (PreH1 : ((prev2 + (Znth i l (0 : Int))) <= prev1)) (PreH2 : (i < n)) (Pr
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def rob_safety_wit_8 : Prop :=
+  forall (l : (List Int)) (nums : Int) (n : Int) (i : Int) (prev1 : Int) (prev2 : Int) ,
+forall (PreH1 : ((prev2 + (Znth i l (0 : Int))) <= prev1)) (PreH2 : (i < n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (HouseRobberDPState l i prev2 prev1)) ,
+  (intArray.full nums n l)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "prev1" ) )) # Int |-> (prev1))
+  ** ((( &( "prev2" ) )) # Int |-> (prev1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def rob_entail_wit_1 : Prop :=
   (
@@ -335,6 +361,8 @@ structure VC_Correct : Type where
   proof_of_rob_safety_wit_3 : rob_safety_wit_3
   proof_of_rob_safety_wit_5 : rob_safety_wit_5
   proof_of_rob_safety_wit_6 : rob_safety_wit_6
+  proof_of_rob_safety_wit_7 : rob_safety_wit_7
+  proof_of_rob_safety_wit_8 : rob_safety_wit_8
   proof_of_rob_partial_solve_wit_1 : rob_partial_solve_wit_1
   proof_of_rob_safety_wit_4 : rob_safety_wit_4
   proof_of_rob_entail_wit_1 : rob_entail_wit_1

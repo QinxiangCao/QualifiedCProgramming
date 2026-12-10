@@ -205,8 +205,8 @@ theorem proof_of_solver_entail_wit_16_13 : SimpleC.EE.LLM_bench.Codeforces.examp
       ((-1152921504606846976≤Znth q dp_values_3 0 ∧ Znth q dp_values_3 0≤100000000000000) ∧
       -1152921504606846976≤Znth q ndp_values_3 0) ∧ Znth q ndp_values_3 0≤100000000000000:=by assumption
   have hpow:=power_bounds (p:=j) (by omega)
-  have he:signed_last_nbits (Z.shiftl 1 j) 32=Z.pow 2 j:=by
-    rw [shift_one_pow j (by omega),signed_small _ ⟨by omega,hpow.2⟩]
+  have he:Z.shiftl 1 j=Z.pow 2 j:=by
+    exact shift_one_pow j (by omega)
   have hp0:BoundedTeamRoleUpdateProgress audience_sorted_3 order_sorted_3 skill p k i_2 dp_values_3 ndp_values_3 m_2 j:=by assumption
   have hbit:=land_pow_nonzero (by omega : 0≤j) (show Z.land m_2 (Z.pow 2 j)≠0 by rw [←he]; exact PreH1)
   have hp:=role_skip_used (by omega) hbit hfinite' hp0
@@ -385,8 +385,8 @@ theorem proof_of_solver_entail_wit_16_14 : SimpleC.EE.LLM_bench.Codeforces.examp
       ((-1152921504606846976≤Znth q dp_values_3 0 ∧ Znth q dp_values_3 0≤100000000000000) ∧
       -1152921504606846976≤Znth q ndp_values_3 0) ∧ Znth q ndp_values_3 0≤100000000000000:=by assumption
   have hpow:=power_bounds (p:=j) (by omega)
-  have he:signed_last_nbits (Z.shiftl 1 j) 32=Z.pow 2 j:=by
-    rw [shift_one_pow j (by omega),signed_small _ ⟨by omega,hpow.2⟩]
+  have he:Z.shiftl 1 j=Z.pow 2 j:=by
+    exact shift_one_pow j (by omega)
   have hp0:BoundedTeamRoleUpdateProgress audience_sorted_3 order_sorted_3 skill p k i_2 dp_values_3 ndp_values_3 m_2 j:=by assumption
   have hbit:=land_pow_nonzero (by omega : 0≤j) (show Z.land m_2 (Z.pow 2 j)≠0 by rw [←he]; exact PreH1)
   have hp:=role_skip_used (by omega) hbit hfinite' hp0
@@ -565,8 +565,8 @@ theorem proof_of_solver_entail_wit_16_15 : SimpleC.EE.LLM_bench.Codeforces.examp
       ((-1152921504606846976≤Znth q dp_values_3 0 ∧ Znth q dp_values_3 0≤100000000000000) ∧
       -1152921504606846976≤Znth q ndp_values_3 0) ∧ Znth q ndp_values_3 0≤100000000000000:=by assumption
   have hpow:=power_bounds (p:=j) (by omega)
-  have he:signed_last_nbits (Z.shiftl 1 j) 32=Z.pow 2 j:=by
-    rw [shift_one_pow j (by omega),signed_small _ ⟨by omega,hpow.2⟩]
+  have he:Z.shiftl 1 j=Z.pow 2 j:=by
+    exact shift_one_pow j (by omega)
   have hp0:BoundedTeamRoleUpdateProgress audience_sorted_3 order_sorted_3 skill p k i_2 dp_values_3 ndp_values_3 m_2 j:=by assumption
   have hbit:=land_pow_nonzero (by omega : 0≤j) (show Z.land m_2 (Z.pow 2 j)≠0 by rw [←he]; exact PreH1)
   have hp:=role_skip_used (by omega) hbit hfinite' hp0
@@ -745,8 +745,8 @@ theorem proof_of_solver_entail_wit_16_16 : SimpleC.EE.LLM_bench.Codeforces.examp
       ((-1152921504606846976≤Znth q dp_values_3 0 ∧ Znth q dp_values_3 0≤100000000000000) ∧
       -1152921504606846976≤Znth q ndp_values_3 0) ∧ Znth q ndp_values_3 0≤100000000000000:=by assumption
   have hpow:=power_bounds (p:=j) (by omega)
-  have he:signed_last_nbits (Z.shiftl 1 j) 32=Z.pow 2 j:=by
-    rw [shift_one_pow j (by omega),signed_small _ ⟨by omega,hpow.2⟩]
+  have he:Z.shiftl 1 j=Z.pow 2 j:=by
+    exact shift_one_pow j (by omega)
   have hp0:BoundedTeamRoleUpdateProgress audience_sorted_3 order_sorted_3 skill p k i_2 dp_values_3 ndp_values_3 m_2 j:=by assumption
   have hbit:=land_pow_nonzero (by omega : 0≤j) (show Z.land m_2 (Z.pow 2 j)≠0 by rw [←he]; exact PreH1)
   have hp:=role_skip_used (by omega) hbit hfinite' hp0
@@ -924,8 +924,8 @@ theorem proof_of_solver_entail_wit_16_17 : SimpleC.EE.LLM_bench.Codeforces.examp
       ((-1152921504606846976≤Znth q dp_values_3 0 ∧ Znth q dp_values_3 0≤100000000000000) ∧
       -1152921504606846976≤Znth q ndp_values_3 0) ∧ Znth q ndp_values_3 0≤100000000000000:=by assumption
   have hpow:=power_bounds (p:=j) (by omega)
-  have he:signed_last_nbits (Z.shiftl 1 j) 32=Z.pow 2 j:=by
-    rw [shift_one_pow j (by omega),signed_small _ ⟨by omega,hpow.2⟩]
+  have he:Z.shiftl 1 j=Z.pow 2 j:=by
+    exact shift_one_pow j (by omega)
   have hp0:BoundedTeamRoleUpdateProgress audience_sorted_3 order_sorted_3 skill p k i_2 dp_values_3 ndp_values_3 m_2 j:=by assumption
   have hbit:=land_pow_nonzero (by omega : 0≤j) (show Z.land m_2 (Z.pow 2 j)≠0 by rw [←he]; exact PreH1)
   have hp:=role_skip_used (by omega) hbit hfinite' hp0
@@ -1103,8 +1103,8 @@ theorem proof_of_solver_entail_wit_16_18 : SimpleC.EE.LLM_bench.Codeforces.examp
       ((-1152921504606846976≤Znth q dp_values_3 0 ∧ Znth q dp_values_3 0≤100000000000000) ∧
       -1152921504606846976≤Znth q ndp_values_3 0) ∧ Znth q ndp_values_3 0≤100000000000000:=by assumption
   have hpow:=power_bounds (p:=j) (by omega)
-  have he:signed_last_nbits (Z.shiftl 1 j) 32=Z.pow 2 j:=by
-    rw [shift_one_pow j (by omega),signed_small _ ⟨by omega,hpow.2⟩]
+  have he:Z.shiftl 1 j=Z.pow 2 j:=by
+    exact shift_one_pow j (by omega)
   have hp0:BoundedTeamRoleUpdateProgress audience_sorted_3 order_sorted_3 skill p k i_2 dp_values_3 ndp_values_3 m_2 j:=by assumption
   have hbit:=land_pow_nonzero (by omega : 0≤j) (show Z.land m_2 (Z.pow 2 j)≠0 by rw [←he]; exact PreH1)
   have hp:=role_skip_used (by omega) hbit hfinite' hp0

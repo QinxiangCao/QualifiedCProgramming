@@ -8,7 +8,7 @@ Require Import Logic.SeparationLogic.Syntax.
 Require Import Logic.SeparationLogic.ProofTheory.RewriteClass.
 Require Import Logic.ShallowQuantifierLogic.Syntax.
 Require Import Logic.MetaLogicInj.Syntax.
-Require Import Morphisms.
+From Corelib Require Import Morphisms.
 
 Local Open Scope logic_base.
 Local Open Scope syntax.

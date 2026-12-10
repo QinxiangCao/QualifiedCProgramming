@@ -9,6 +9,40 @@ From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_proof.
 From SimpleC.Verification Require Import safeexec_strategy_goal.
 From SimpleC.Verification Require Import safeexec_strategy_proof.
 
+Module Specs.
+Module split_while.
+Definition low_level_spec : naive_C_Rules.Spec ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (X: (((@list Z) * (@list Z)) -> (unit -> Prop))),
+ALL (pv: Z),
+ALL (qv: Z),
+HoareFun ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ctype
+  (fun '((_ as x), ((_ as p), (_ as q))) =>
+  (“ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) (split_rec_rel (l) ((@nil Z)) ((@nil Z))) X ) ”
+  &&  ((p) # Ptr  |-> pv)
+  **  ((q) # Ptr  |-> qv)
+  **  (sll x l )
+  **  (sll pv (@nil Z) )
+  **  (sll qv (@nil Z) )))
+  (fun '((_ as x), ((_ as p), (_ as q))) (_ : unit) =>
+  (EX (s1: (@list Z))  (s2: (@list Z))  (pv': Z)  (qv': Z) ,
+  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ ((@list Z) * (@list Z))) ((maketuple (s1) (s2)))) X ) ”
+  &&  ((p) # Ptr  |-> pv')
+  **  ((q) # Ptr  |-> qv')
+  **  (sll pv' s1 )
+  **  (sll qv' s2 )))
+  F.
+End split_while.
+End Specs.
+
+Module FnPtrSpec.
+Module split_while.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "split_while" ) ) Specs.split_while.low_level_spec.
+End split_while.
+End FnPtrSpec.
+
 (*----- Function split_while -----*)
 
 Definition split_while_safety_wit_1 :=

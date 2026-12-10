@@ -46,6 +46,9 @@ theorem proof_of_add1_1_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.add_go
 theorem proof_of_add1_2_safety_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.add_goal.add1_2_safety_wit_1 := by
   sorry
 
+theorem proof_of_add1_2_safety_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.add_goal.add1_2_safety_wit_2 := by
+  sorry
+
 theorem proof_of_add1_2_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.add_goal.add1_2_return_wit_1 := by
   sorry
 

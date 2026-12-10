@@ -1,3 +1,5 @@
+/*@ Import Isabelle imports rod_cutting_lib */
+/*@ Printing Isabelle Name Forall := List.list_all */
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_lib
 open SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_lib

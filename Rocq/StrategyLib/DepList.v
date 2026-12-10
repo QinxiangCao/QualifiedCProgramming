@@ -1,12 +1,5 @@
-From Coq Require Import Arith.Arith.
-From Coq Require Import Bool.Bool.
-From Coq Require Import Lists.List.
-From Coq Require Import Logic.FunctionalExtensionality.
-From Coq Require Import Sorting.Permutation.
-From Coq Require Import Lia.
-Require Import String.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Logic.ProofIrrelevance.
+From Stdlib Require Import Arith Bool List FunctionalExtensionality Permutation Lia String ZArith
+  ProofIrrelevance.
 
 Module Induct.
 

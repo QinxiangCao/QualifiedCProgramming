@@ -1,4 +1,4 @@
-From Coq Require Import ZArith.ZArith Lists.List Strings.String.
+From Stdlib Require Import ZArith List String.
 
 Class Inhabited A := inhabitant : A.
 

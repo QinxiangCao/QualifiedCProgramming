@@ -1,6 +1,6 @@
 (* The language and semantics in this file is mainly copied from software foundation. Benjamin C. Pierce, Arthur Azevedo de Amorim, Chris Casinghino, Marco Gaboardi, Michael Greenberg, Catalin Hritcu, Vilhelm Sjöberg, and Brent Yorgey. http://www.cis.upenn.edu/ bcpierce/sf. *)
 
-Require Import Coq.ZArith.ZArith.
+From Stdlib Require Import ZArith.
 
 Section Imp.
 
@@ -40,8 +40,8 @@ Fixpoint beval (st : state) (b : bexp) : bool :=
   match b with
   | BTrue       => true
   | BFalse      => false
-  | BEq a1 a2   => Zeq_bool (aeval st a1) (aeval st a2)
-  | BLe a1 a2   => Zle_bool (aeval st a1) (aeval st a2)
+  | BEq a1 a2   => Z.eqb (aeval st a1) (aeval st a2)
+  | BLe a1 a2   => Z.leb (aeval st a1) (aeval st a2)
   | BNot b1     => negb (beval st b1)
   | BAnd b1 b2  => andb (beval st b1) (beval st b2)
   end.

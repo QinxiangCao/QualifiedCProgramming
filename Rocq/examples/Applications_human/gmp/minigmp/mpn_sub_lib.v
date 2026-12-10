@@ -1,7 +1,7 @@
 Require Export SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 
 
-Require Import Coq.ZArith.ZArith Coq.Lists.List Coq.micromega.Psatz.
+From Stdlib Require Import ZArith List Psatz.
 Lemma mpd_partition__partition : forall p v n m,
   (0 <= n <= m)%Z ->
   SeparationLogic.naive_C_Rules.derivable1 (mpd_store_Z UINT_MOD p v m)

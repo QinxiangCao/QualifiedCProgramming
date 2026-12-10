@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -59,7 +58,7 @@ Proof.
   intros; reflexivity.
 Qed.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma digit_scan_state_initial__step_initialization :
   forall x, 1 <= x -> DigitScanState x x 9 0.
 Proof.

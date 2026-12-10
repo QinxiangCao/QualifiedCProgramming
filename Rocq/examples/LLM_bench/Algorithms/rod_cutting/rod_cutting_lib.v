@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib.
 From MaxMinLib Require Import MaxMin Interface.
 
@@ -36,7 +36,7 @@ Definition RodCutScanBest
          value = Znth piece price 0 + Znth (rod_len - piece) revenue 0)
     (fun value => value) best.
 
-From Coq Require Import Lia.
+From Stdlib Require Import Lia.
 
 (* The zero candidate covers the empty scan.  This equivalence lets the
    existing transition proofs keep using the library's default interface. *)

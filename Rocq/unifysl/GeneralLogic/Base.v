@@ -1,5 +1,4 @@
-Require Export Coq.Sets.Ensembles.
-Require Export Coq.Lists.List.
+From Stdlib Require Export Ensembles List.
 Require Import Logic.lib.Coqlib.
 
 Class Language: Type := {

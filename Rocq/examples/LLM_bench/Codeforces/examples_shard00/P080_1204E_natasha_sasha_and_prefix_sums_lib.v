@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -48,7 +46,7 @@ Definition Spec (n m out : Z) : Prop :=
       IsArrayMaximumCandidate n m candidate)
     snd mod 998244853.
 
-Require Import Coq.Arith.Factorial.
+From Stdlib Require Import Factorial.
 Definition P080Factorial (n : Z) : Z := Z.of_nat (fact (Z.to_nat n)).
 
 Definition P080Factorials (fl : list Z) (hi : Z) : Prop :=
@@ -75,7 +73,7 @@ Definition P080Tables (n m x y : Z) (kl dl : list Z) : Prop :=
        Znth (r * (m + 1) + c) kl 0 = 0 /\
        Znth (r * (m + 1) + c) dl 0 = 0).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 Lemma P080Factorial_zero : P080Factorial 0 = 1.
 Proof. reflexivity. Qed.
@@ -111,8 +109,7 @@ Proof.
   destruct H as [H _]. specialize (H ltac:(left; lia)). tauto.
 Qed.
 
-Require Import Coq.ZArith.Zpow_facts.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Zpow_facts Psatz.
 Lemma P080_map_constant__table_boundaries : forall (v n:Z),
  Zmap_range (fun _ => v) n = repeat v (Z.to_nat n).
 Proof.

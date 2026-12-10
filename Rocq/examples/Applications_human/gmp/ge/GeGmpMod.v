@@ -1,9 +1,6 @@
-Require Import Coq.ZArith.ZArith.
-Require Export Coq.ZArith.Znumtheory.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.Arith.PeanoNat.
-Require Import Lia.
+From Stdlib Require Import ZArith.
+From Stdlib Require Export Znumtheory.
+From Stdlib Require Import List Permutation PeanoNat Lia.
 From AUXLib Require Import ListLib.
 From SimpleC.EE.Applications_human.gmp.ge Require Import GeGmpMatrix.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import GmpMul.

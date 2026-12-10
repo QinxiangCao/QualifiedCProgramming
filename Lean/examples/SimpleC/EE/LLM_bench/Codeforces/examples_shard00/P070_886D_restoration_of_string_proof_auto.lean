@@ -37,7 +37,7 @@ theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_11 := by
   sorry
 
-theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_13 := by
+theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_12 := by
   sorry
 
 theorem proof_of_solver_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_14 := by
@@ -70,19 +70,19 @@ theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_23 := by
   sorry
 
-theorem proof_of_solver_safety_wit_29 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_29 := by
+theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_24 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_26 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_28 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_28 := by
   sorry
 
 theorem proof_of_solver_safety_wit_30 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_30 := by
   sorry
 
-theorem proof_of_solver_safety_wit_31 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_31 := by
-  sorry
-
 theorem proof_of_solver_safety_wit_32 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_32 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_33 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_33 := by
   sorry
 
 theorem proof_of_solver_safety_wit_34 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_34 := by
@@ -128,6 +128,45 @@ theorem proof_of_solver_safety_wit_47 : SimpleC.EE.LLM_bench.Codeforces.examples
   sorry
 
 theorem proof_of_solver_safety_wit_48 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_48 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_49 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_49 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_50 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_50 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_51 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_51 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_52 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_52 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_53 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_53 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_54 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_54 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_55 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_55 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_56 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_56 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_57 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_57 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_58 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_58 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_59 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_59 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_60 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_60 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_61 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_safety_wit_61 := by
   sorry
 
 theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P070_886D_restoration_of_string_goal.solver_entail_wit_9 := by

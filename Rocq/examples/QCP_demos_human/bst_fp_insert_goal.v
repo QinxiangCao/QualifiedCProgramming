@@ -5,6 +5,69 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_human Require Import bst_fp_strategy_goal.
 From SimpleC.EE.QCP_demos_human Require Import bst_fp_strategy_proof.
 
+Module Specs.
+Module insert.
+Definition low_level_spec : naive_C_Rules.Spec ([ *  * struct "tree"; i32; i32], void)%ctype :=
+  fun F =>
+ALL (tr: tree),
+HoareFun ([ *  * struct "tree"; i32; i32], void)%ctype
+  (fun '((_ as b), ((_ as x), (_ as value))) =>
+  (EX (b_v: Z) ,
+  “ (INT_MIN <= x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  ((b) # Ptr  |-> b_v)
+  **  (store_tree b_v 0 tr )))
+  (fun '((_ as b), ((_ as x), (_ as value))) (_ : unit) =>
+  (EX (b_v_2: Z) ,
+  ((b) # Ptr  |-> b_v_2)
+  **  (store_tree b_v_2 0 (tree_insert (x) (value) (tr)) )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([ *  * struct "tree"; i32; i32], void)%ctype :=
+  fun F =>
+ALL (m: mapping),
+HoareFun ([ *  * struct "tree"; i32; i32], void)%ctype
+  (fun '((_ as b), ((_ as x), (_ as value))) =>
+  (EX (b_v: Z) ,
+  “ (INT_MIN <= x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  ((b) # Ptr  |-> b_v)
+  **  (Bst.store_map b_v m )))
+  (fun '((_ as b), ((_ as x), (_ as value))) (_ : unit) =>
+  (EX (b_v_2: Z) ,
+  ((b) # Ptr  |-> b_v_2)
+  **  (Bst.store_map b_v_2 (map_insert (x) (value) (m)) )))
+  F.
+End insert.
+Module malloc_tree_node.
+Definition default : naive_C_Rules.Spec ([],  * struct "tree")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "tree")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  ((&((retval)  # "tree" ->ₛ "key")) # Int  |->_)
+  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |->_)
+  **  ((&((retval)  # "tree" ->ₛ "left")) # Ptr  |->_)
+  **  ((&((retval)  # "tree" ->ₛ "right")) # Ptr  |->_)
+  **  ((&((retval)  # "tree" ->ₛ "father")) # Ptr  |->_)))
+  F.
+End malloc_tree_node.
+End Specs.
+
+Module FnPtrSpec.
+Module insert.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "insert" ) ) Specs.insert.low_level_spec.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "insert" ) ) Specs.insert.high_level_spec.
+End insert.
+Module malloc_tree_node.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_tree_node" ) ) Specs.malloc_tree_node.default.
+End malloc_tree_node.
+End FnPtrSpec.
+
 (*----- Function insert -----*)
 
 Definition insert_safety_wit_1 :=
@@ -325,33 +388,33 @@ forall (tr: tree) (tr0: tree) (b_v: Z) (fa: Z)  (PreH1 : (b_v <> 0)),
 (* Shallow FunAssertion specs for insert. *)
 Definition insert_sig : FuncSig := ([ *  * struct "tree"; i32; i32], void)%ctype.
 
-Definition insert_low_level_spec : Spec insert_sig :=
+Definition insert_low_level_spec : naive_C_Rules.Spec insert_sig :=
   fun F =>
 ALL (tr: tree),
 HoareFun ([ *  * struct "tree"; i32; i32], void)%ctype
-  (fun '(b, (x, value)) =>
+  (fun '((_ as b), ((_ as x), (_ as value))) =>
   (EX (b_v: Z) ,
   “ (INT_MIN <= x) ”
   &&  “ (x <= INT_MAX) ”
   &&  ((b) # Ptr  |-> b_v)
   **  (store_tree b_v 0 tr )))
-  (fun '(b, (x, value)) (_ : unit) =>
+  (fun '((_ as b), ((_ as x), (_ as value))) (_ : unit) =>
   (EX (b_v_2: Z) ,
   ((b) # Ptr  |-> b_v_2)
   **  (store_tree b_v_2 0 (tree_insert (x) (value) (tr)) )))
   F.
 
-Definition insert_high_level_spec : Spec insert_sig :=
+Definition insert_high_level_spec : naive_C_Rules.Spec insert_sig :=
   fun F =>
 ALL (m: mapping),
 HoareFun ([ *  * struct "tree"; i32; i32], void)%ctype
-  (fun '(b, (x, value)) =>
+  (fun '((_ as b), ((_ as x), (_ as value))) =>
   (EX (b_v: Z) ,
   “ (INT_MIN <= x) ”
   &&  “ (x <= INT_MAX) ”
   &&  ((b) # Ptr  |-> b_v)
   **  (Bst.store_map b_v m )))
-  (fun '(b, (x, value)) (_ : unit) =>
+  (fun '((_ as b), ((_ as x), (_ as value))) (_ : unit) =>
   (EX (b_v_2: Z) ,
   ((b) # Ptr  |-> b_v_2)
   **  (Bst.store_map b_v_2 (map_insert (x) (value) (m)) )))

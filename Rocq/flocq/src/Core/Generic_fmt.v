@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * What is a real number belonging to a format, and many properties. *)
 
-From Coq Require Import ZArith Reals Lia.
+From Stdlib Require Import ZArith Reals Lia.
 
 Require Import Zaux Raux Defs Round_pred Float_prop.
 
@@ -1982,15 +1982,15 @@ End Znearest.
 
 Section rndNA.
 
-Global Instance valid_rnd_NA : Valid_rnd (Znearest (Zle_bool 0)) := valid_rnd_N _.
+Global Instance valid_rnd_NA : Valid_rnd (Znearest (Z.leb 0)) := valid_rnd_N _.
 
 Theorem round_NA_pt :
   forall x,
-  Rnd_NA_pt generic_format x (round (Znearest (Zle_bool 0)) x).
+  Rnd_NA_pt generic_format x (round (Znearest (Z.leb 0)) x).
 Proof.
 intros x.
-generalize (round_N_pt (Zle_bool 0) x).
-set (f := round (Znearest (Zle_bool 0)) x).
+generalize (round_N_pt (Z.leb 0) x).
+set (f := round (Znearest (Z.leb 0)) x).
 intros Rxf.
 destruct (Req_dec (x - round Zfloor x) (round Zceil x - x)) as [Hm|Hm].
 (* *)
@@ -2040,7 +2040,7 @@ Qed.
 
 End rndNA.
 
-Notation Znearest0 := (Znearest (fun x => (Zlt_bool x 0))).
+Notation Znearest0 := (Znearest (fun x => (Z.ltb x 0))).
 
 Section rndN0.
 
@@ -2051,8 +2051,8 @@ Theorem round_N0_pt :
   Rnd_N0_pt generic_format x (round Znearest0 x).
 Proof.
 intros x.
-generalize (round_N_pt (fun t => Zlt_bool t 0) x).
-set (f := round (Znearest (fun t => Zlt_bool t 0)) x).
+generalize (round_N_pt (fun t => Z.ltb t 0) x).
+set (f := round (Znearest (fun t => Z.ltb t 0)) x).
 intros Rxf.
 destruct (Req_dec (x - round Zfloor x) (round Zceil x - x)) as [Hm|Hm].
 (* *)
@@ -2383,7 +2383,7 @@ End Inclusion.
 
 End Generic.
 
-Notation ZnearestA := (Znearest (Zle_bool 0)).
+Notation ZnearestA := (Znearest (Z.leb 0)).
 
 Section rndNA_opp.
 

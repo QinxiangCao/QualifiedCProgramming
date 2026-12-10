@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 Definition Pre (a : list Z) : Prop := 2 <= Zlength a <= 100000 /\ Forall (fun x => 1 <= x <= 1000000000) a.
@@ -8,8 +7,7 @@ Definition Spec (a : list Z) (out : Z) : Prop :=
     exists i j x, 0 <= i < Zlength a /\ 0 <= j < Zlength a /\ i <> j /\ x >= 2 /\
       (x | Znth i a 0) /\ (x | Znth j a 0)).
 
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.ZArith.Znumtheory.
+From Stdlib Require Import Permutation Znumtheory.
 Require Import AUXLib.ListLib.
 
 Import ListNotations.
@@ -228,11 +226,7 @@ Proof.
   assumption.
 Qed.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Bool.Bool.
-Require Import Coq.ZArith.Zquot.
+From Stdlib Require Import Lia Psatz Classical_Prop Bool Zquot.
 Lemma complete_prime_table_index_bounds__safety_prime_bounds :
   forall primes j,
     CompletePrimeTable primes ->
@@ -1161,15 +1155,15 @@ Proof.
   inversion Hps7 as [|? ? Hp7 Hps8]; subst.
   inversion Hps8 as [|? ? Hp8 Hps9]; subst.
   inversion Hps9 as [|? ? Hp9 Hps]; subst.
-  assert (H01' : p0 < p1) by (simpl in Hn0; intuition).
-  assert (H12' : p1 < p2) by (simpl in Hn1; intuition).
-  assert (H23' : p2 < p3) by (simpl in Hn2; intuition).
-  assert (H34' : p3 < p4) by (simpl in Hn3; intuition).
-  assert (H45' : p4 < p5) by (simpl in Hn4; intuition).
-  assert (H56' : p5 < p6) by (simpl in Hn5; intuition).
-  assert (H67' : p6 < p7) by (simpl in Hn6; intuition).
-  assert (H78' : p7 < p8) by (simpl in Hn7; intuition).
-  assert (H89' : p8 < p9) by (simpl in Hn8; intuition).
+  assert (H01' : p0 < p1) by (simpl in Hn0; intuition (auto with *)).
+  assert (H12' : p1 < p2) by (simpl in Hn1; intuition (auto with *)).
+  assert (H23' : p2 < p3) by (simpl in Hn2; intuition (auto with *)).
+  assert (H34' : p3 < p4) by (simpl in Hn3; intuition (auto with *)).
+  assert (H45' : p4 < p5) by (simpl in Hn4; intuition (auto with *)).
+  assert (H56' : p5 < p6) by (simpl in Hn5; intuition (auto with *)).
+  assert (H67' : p6 < p7) by (simpl in Hn6; intuition (auto with *)).
+  assert (H78' : p7 < p8) by (simpl in Hn7; intuition (auto with *)).
+  assert (H89' : p8 < p9) by (simpl in Hn8; intuition (auto with *)).
   pose proof (prime_ge_2 p0 Hp0) as Hp0b.
   assert (Hp1b : 3 <= p1) by lia.
   assert (Hp2b : 5 <= p2).
@@ -1406,7 +1400,7 @@ Proof.
   { apply Nat2Z.inj_le.
     rewrite Z2Nat.id by lia. rewrite <- Zlength_correct. lia. }
   assert (Hvals_length : length vals = Z.to_nat index).
-  { unfold vals. rewrite firstn_length, Nat.min_l by exact Hindex_nat.
+  { unfold vals. rewrite length_firstn, Nat.min_l by exact Hindex_nat.
     reflexivity. }
   apply Nat2Z.inj_le in Hnat.
   rewrite Nat2Z.inj_mul in Hnat.

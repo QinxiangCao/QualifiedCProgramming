@@ -25,13 +25,13 @@ theorem proof_of_example_safety_wit_6_neq : SimpleC.EE.QCP_demos_tutorial.multii
 theorem proof_of_example_safety_wit_7_neq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_safety_wit_7_neq := by
   sorry
 
-theorem proof_of_example_safety_wit_8_eq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_safety_wit_8_eq := by
+theorem proof_of_example_safety_wit_8_neq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_safety_wit_8_neq := by
   sorry
 
-theorem proof_of_example_safety_wit_9_eq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_safety_wit_9_eq := by
+theorem proof_of_example_safety_wit_9_neq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_safety_wit_9_neq := by
   sorry
 
-theorem proof_of_example_safety_wit_10_eq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_safety_wit_10_eq := by
+theorem proof_of_example_safety_wit_10_neq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_safety_wit_10_neq := by
   sorry
 
 theorem proof_of_example_safety_wit_11_eq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_safety_wit_11_eq := by
@@ -41,6 +41,21 @@ theorem proof_of_example_safety_wit_12_eq : SimpleC.EE.QCP_demos_tutorial.multii
   sorry
 
 theorem proof_of_example_safety_wit_13_eq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_safety_wit_13_eq := by
+  sorry
+
+theorem proof_of_example_safety_wit_14_eq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_safety_wit_14_eq := by
+  sorry
+
+theorem proof_of_example_safety_wit_15_eq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_safety_wit_15_eq := by
+  sorry
+
+theorem proof_of_example_safety_wit_16_eq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_safety_wit_16_eq := by
+  sorry
+
+theorem proof_of_example_safety_wit_17_eq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_safety_wit_17_eq := by
+  sorry
+
+theorem proof_of_example_safety_wit_18_eq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_safety_wit_18_eq := by
   sorry
 
 theorem proof_of_example_entail_wit_1_neq : SimpleC.EE.QCP_demos_tutorial.multiinv_examples_goal.example_entail_wit_1_neq := by

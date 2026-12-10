@@ -32,6 +32,10 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_num
   proof_of_solve_safety_wit_19 := SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_proof_auto.proof_of_solve_safety_wit_19
   proof_of_solve_safety_wit_20 := SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_proof_auto.proof_of_solve_safety_wit_20
   proof_of_solve_safety_wit_21 := SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_proof_auto.proof_of_solve_safety_wit_21
+  proof_of_solve_safety_wit_22 := SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_proof_auto.proof_of_solve_safety_wit_22
+  proof_of_solve_safety_wit_23 := SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_proof_auto.proof_of_solve_safety_wit_23
+  proof_of_solve_safety_wit_24 := SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_proof_auto.proof_of_solve_safety_wit_24
+  proof_of_solve_safety_wit_25 := SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_proof_auto.proof_of_solve_safety_wit_25
   proof_of_solve_return_wit_1 := SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_proof_auto.proof_of_solve_return_wit_1
   proof_of_solve_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_proof_auto.proof_of_solve_partial_solve_wit_1
   proof_of_solve_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_proof_auto.proof_of_solve_partial_solve_wit_2

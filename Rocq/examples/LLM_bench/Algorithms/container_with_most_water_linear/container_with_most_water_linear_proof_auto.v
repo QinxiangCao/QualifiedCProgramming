@@ -37,6 +37,12 @@ Proof. Admitted.
 Lemma proof_of_maxAreaLinear_safety_wit_13 : maxAreaLinear_safety_wit_13.
 Proof. Admitted.
 
+Lemma proof_of_maxAreaLinear_safety_wit_14 : maxAreaLinear_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_maxAreaLinear_safety_wit_15 : maxAreaLinear_safety_wit_15.
+Proof. Admitted.
+
 Lemma proof_of_maxAreaLinear_partial_solve_wit_1 : maxAreaLinear_partial_solve_wit_1.
 Proof. Admitted.
 

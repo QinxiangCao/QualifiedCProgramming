@@ -4,7 +4,7 @@
 ; LLM_bench goals, for example:
 ;   From SimpleC.EE.QCP_demos_LLM Require Import int_array_strategy_proof.
 
-(coq.theory
+(rocq.theory
  (name SimpleC.EE.QCP_demos_LLM)
  (modules
   (:standard \
@@ -15,6 +15,7 @@
    dll_data_strategy_goal_check
    dll_data_strategy_proof))
  (theories
+  Stdlib
   AUXLib
   FP
   ListLib

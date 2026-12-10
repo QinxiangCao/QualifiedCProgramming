@@ -1,6 +1,6 @@
 From MonadLib.MonadErr Require Import MonadErrBasic MonadErrHoare.
 From FP Require Import BourbakiWitt.
-Require Import Coq.Lists.List.
+From Stdlib Require Import List.
 
 Import MonadNotation.
 Local Open Scope monad.

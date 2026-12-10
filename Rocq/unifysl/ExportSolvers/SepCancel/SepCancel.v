@@ -1,10 +1,8 @@
-Require Export Coq.Lists.List.
-Require Export Coq.Numbers.BinNums.
-Require Export Coq.PArith.BinPosDef.
+From Stdlib Require Export List.
+From Corelib Require Export BinNums.
+From Stdlib Require Export BinPosDef.
 
-Require Import Setoid.
-Require Import Morphisms.
-Require Import RelationClasses.
+From Corelib Require Import Setoid Morphisms RelationClasses.
 Require Import export_lib.
 Import EXPO.
 Import EXPO_TRANSPARENTS.

@@ -246,6 +246,21 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : (((@Znth Int) (i) (left_entries) 
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def matrix_equal_gmp_safety_wit_12 : Prop :=
+  forall (left_entries : (List Int)) (right_entries : (List Int)) (left_matrix : matrix) (right_matrix : matrix) (rows : Int) (cols : Int) (left : Int) (right : Int) (count : Int) (i : Int) (retval : Int) ,
+forall (PreH1 : (retval = (0 : Int))) (PreH2 : (((@Znth Int) (i) (left_entries) ((0 : Int))) = ((@Znth Int) (i) (right_entries) ((0 : Int))))) (PreH3 : (retval = (0 : Int))) (PreH4 : (i < count)) (PreH5 : (count = (rows * cols))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= count)) (PreH8 : (count <= INT_MAX)) (PreH9 : ((count * mpz_sizeof) <= UINT_MAX)) (PreH10 : ((count > (0 : Int)) -> (left ≠ (0 : Int)))) (PreH11 : ((count > (0 : Int)) -> (right ≠ (0 : Int)))) (PreH12 : (((@sublist Int) ((0 : Int)) (i) (left_entries)) = ((@sublist Int) ((0 : Int)) (i) (right_entries)))) (PreH13 : (rep_matrix left_entries rows cols left_matrix)) (PreH14 : (rep_matrix right_entries rows cols right_matrix)) ,
+  (mpz_array left count left_entries)
+  ** (mpz_array right count right_entries)
+  ** ((( &( "rows" ) )) # Int |-> (rows))
+  ** ((( &( "cols" ) )) # Int |-> (cols))
+  ** ((( &( "left" ) )) # Ptr |-> (left))
+  ** ((( &( "right" ) )) # Ptr |-> (right))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def matrix_equal_gmp_safety_wit_13 : Prop :=
   forall (left_entries : (List Int)) (right_entries : (List Int)) (left_matrix : matrix) (right_matrix : matrix) (rows : Int) (cols : Int) (left : Int) (right : Int) (count : Int) (i : Int) ,
 forall (PreH1 : (i >= count)) (PreH2 : (count = (rows * cols))) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= count)) (PreH5 : (count <= INT_MAX)) (PreH6 : ((count * mpz_sizeof) <= UINT_MAX)) (PreH7 : ((count > (0 : Int)) -> (left ≠ (0 : Int)))) (PreH8 : ((count > (0 : Int)) -> (right ≠ (0 : Int)))) (PreH9 : (((@sublist Int) ((0 : Int)) (i) (left_entries)) = ((@sublist Int) ((0 : Int)) (i) (right_entries)))) (PreH10 : (rep_matrix left_entries rows cols left_matrix)) (PreH11 : (rep_matrix right_entries rows cols right_matrix)) ,
   ((( &( "rows" ) )) # Int |-> (rows))
@@ -489,6 +504,7 @@ structure VC_Correct : Type where
   proof_of_matrix_equal_gmp_safety_wit_10 : matrix_equal_gmp_safety_wit_10
   proof_of_matrix_equal_gmp_safety_wit_11 : matrix_equal_gmp_safety_wit_11
   proof_of_matrix_equal_gmp_safety_wit_12 : matrix_equal_gmp_safety_wit_12
+  proof_of_matrix_equal_gmp_safety_wit_13 : matrix_equal_gmp_safety_wit_13
   proof_of_matrix_equal_gmp_partial_solve_wit_1 : matrix_equal_gmp_partial_solve_wit_1
   proof_of_matrix_equal_gmp_entail_wit_1 : matrix_equal_gmp_entail_wit_1
   proof_of_matrix_equal_gmp_entail_wit_2 : matrix_equal_gmp_entail_wit_2

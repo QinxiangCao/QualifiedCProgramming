@@ -1,7 +1,7 @@
-Require Import Coq.Relations.Relation_Operators.
+From Stdlib Require Import Relation_Operators.
 Require Import Logic.lib.Stream.SigStream.
 Require Import Logic.lib.Stream.StreamFunctions.
-Require Import Coq.Relations.Relation_Operators.
+From Stdlib Require Import Relation_Operators.
 Require Import Logic.GeneralLogic.KripkeModel.
 Require Import Logic.SeparationLogic.Model.SeparationAlgebra.
 Require Import Logic.SeparationLogic.Model.OSAGenerators.

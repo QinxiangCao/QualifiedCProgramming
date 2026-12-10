@@ -3,6 +3,8 @@ import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P006_38A_army_lib
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P006_38A_army_lib
 */
 
+/*@ Import Isabelle imports P006_38A_army_lib */
+
 /* Codeforces 38/A - Army */
 // #include <stdio.h>
 

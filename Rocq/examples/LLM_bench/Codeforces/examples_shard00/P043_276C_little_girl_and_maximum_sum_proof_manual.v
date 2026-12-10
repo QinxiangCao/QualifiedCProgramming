@@ -5,7 +5,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_lib.
 Local Open Scope sac.
 
-Lemma proof_of_solver_safety_wit_6_split_goal_1 : solver_safety_wit_6_split_goal_1.
+Lemma proof_of_solver_safety_wit_7_split_goal_1 : solver_safety_wit_7_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -20,7 +20,7 @@ Proof.
     int_auto.
 Qed.
 
-Lemma proof_of_solver_safety_wit_6_split_goal_2 : solver_safety_wit_6_split_goal_2.
+Lemma proof_of_solver_safety_wit_7_split_goal_2 : solver_safety_wit_7_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -35,14 +35,14 @@ Proof.
     int_auto.
 Qed.
 
-Lemma proof_of_solver_safety_wit_6 : solver_safety_wit_6.
+Lemma proof_of_solver_safety_wit_7 : solver_safety_wit_7.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_6_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_6_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_7_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_7_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_16_split_goal_1 : solver_safety_wit_16_split_goal_1.
+Lemma proof_of_solver_safety_wit_21_split_goal_1 : solver_safety_wit_21_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -54,7 +54,7 @@ Proof.
   int_auto.
 Qed.
 
-Lemma proof_of_solver_safety_wit_16_split_goal_2 : solver_safety_wit_16_split_goal_2.
+Lemma proof_of_solver_safety_wit_21_split_goal_2 : solver_safety_wit_21_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -66,14 +66,14 @@ Proof.
   int_auto.
 Qed.
 
-Lemma proof_of_solver_safety_wit_16 : solver_safety_wit_16.
+Lemma proof_of_solver_safety_wit_21 : solver_safety_wit_21.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_16_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_16_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_21_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_21_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_17_split_goal_1 : solver_safety_wit_17_split_goal_1.
+Lemma proof_of_solver_safety_wit_22_split_goal_1 : solver_safety_wit_22_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -85,7 +85,7 @@ Proof.
   int_auto.
 Qed.
 
-Lemma proof_of_solver_safety_wit_17_split_goal_2 : solver_safety_wit_17_split_goal_2.
+Lemma proof_of_solver_safety_wit_22_split_goal_2 : solver_safety_wit_22_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -97,11 +97,11 @@ Proof.
   int_auto.
 Qed.
 
-Lemma proof_of_solver_safety_wit_17 : solver_safety_wit_17.
+Lemma proof_of_solver_safety_wit_22 : solver_safety_wit_22.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_17_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_17_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_22_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_22_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
@@ -116,17 +116,9 @@ Proof.
   unfold repeat_Z. apply DifferencePrefix_zero__difference_initialization. lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  rewrite PreH8. apply PreH7; lia.
-Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_4 : solver_entail_wit_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: apply PreH6; lia.
-Qed.
+
+
 
 
 
@@ -141,8 +133,6 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_4.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.

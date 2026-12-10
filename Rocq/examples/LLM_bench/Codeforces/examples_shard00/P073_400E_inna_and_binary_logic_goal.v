@@ -4,6 +4,315 @@ Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_a
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32;  * i32; i32;  * i32;  * i32;  * i64], void)%ctype :=
+  fun F =>
+ALL (_ : Inhabited (Z * Z)),
+ALL (initial_a: (@list Z)),
+ALL (updates: (@list (Z * Z))),
+ALL (positions_data: (@list Z)),
+ALL (values_data: (@list Z)),
+HoareFun ([i32;  * i32; i32;  * i32;  * i32;  * i64], void)%ctype
+  (fun '((_ as size), ((_ as input), ((_ as m), ((_ as positions), ((_ as values), (_ as out)))))) =>
+  (“ (1 <= ((@Zlength Z) (initial_a))) ”
+  &&  “ (((@Zlength Z) (initial_a)) <= 100000) ”
+  &&  “ (1 <= ((@Zlength (Z * Z)) (updates))) ”
+  &&  “ (((@Zlength (Z * Z)) (updates)) <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (initial_a)))) -> ((0 <= (Znth i initial_a 0)) /\ ((Znth i initial_a 0) <= 100000))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (Z * Z)) (updates)))) -> (((0 <= ((@fst Z Z) ((Znth i updates inhabitant)))) /\ (((@fst Z Z) ((Znth i updates inhabitant))) < ((@Zlength Z) (initial_a)))) /\ ((0 <= ((@snd Z Z) ((Znth i updates inhabitant)))) /\ (((@snd Z Z) ((Znth i updates inhabitant))) <= 100000)))) ”
+  &&  “ (size = ((@Zlength Z) (initial_a))) ”
+  &&  “ (m = ((@Zlength (Z * Z)) (updates))) ”
+  &&  “ (((@Zlength Z) (positions_data)) = m) ”
+  &&  “ (((@Zlength Z) (values_data)) = m) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < m)) -> ((((@fst Z Z) ((Znth i updates inhabitant))) = (Znth i positions_data 0)) /\ (((@snd Z Z) ((Znth i updates inhabitant))) = (Znth i values_data 0)))) ”
+  &&  (IntArray.full input size initial_a )
+  **  (IntArray.full positions m positions_data )
+  **  (IntArray.full values m values_data )
+  **  (Int64Array.undef_full out m )
+  **  ((( &( "n" ) )) # Int  |->_)
+  **  ((( &( "pref" ) )) # Ptr  |->_)
+  **  ((( &( "suff" ) )) # Ptr  |->_)
+  **  ((( &( "cnt" ) )) # Ptr  |->_)
+  **  ((( &( "len" ) )) # Ptr  |->_)))
+  (fun '((_ as size), ((_ as input), ((_ as m), ((_ as positions), ((_ as values), (_ as out)))))) (_ : unit) =>
+  (EX (result: (@list Z)) ,
+  “ (Spec initial_a updates result ) ”
+  &&  (IntArray.full input size initial_a )
+  **  (IntArray.full positions m positions_data )
+  **  (IntArray.full values m values_data )
+  **  (Int64Array.full out m result )
+  **  ((( &( "n" ) )) # Int  |-> size)
+  **  ((( &( "pref" ) )) # Ptr  |-> 0)
+  **  ((( &( "suff" ) )) # Ptr  |-> 0)
+  **  ((( &( "cnt" ) )) # Ptr  |-> 0)
+  **  ((( &( "len" ) )) # Ptr  |-> 0)))
+  F.
+End solver.
+Module update.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (N: Z),
+ALL (PP: Z),
+ALL (SP: Z),
+ALL (CP: Z),
+ALL (LP: Z),
+ALL (xs: (@list Z)),
+ALL (pr: (@list Z)),
+ALL (su: (@list Z)),
+ALL (ct: (@list Z)),
+ALL (ln: (@list Z)),
+HoareFun ([i32; i32; i32; i32; i32], void)%ctype
+  (fun '((_ as v), ((_ as l), ((_ as r), ((_ as p), (_ as x))))) =>
+  (“ (1 <= N) ”
+  &&  “ (N <= 100000) ”
+  &&  “ (1 <= v) ”
+  &&  “ (v < (4 * N )) ”
+  &&  “ (0 <= l) ”
+  &&  “ (l <= p) ”
+  &&  “ (p < r) ”
+  &&  “ (r <= N) ”
+  &&  “ (0 <= x) ”
+  &&  “ (x <= 100000) ”
+  &&  “ (((@Zlength Z) (xs)) = N) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000))) ”
+  &&  “ (P073Layout N v l r ) ”
+  &&  “ (P073Tree N v l r xs pr su ct ln ) ”
+  &&  “ (P073BufferBounds N pr su ct ln ) ”
+  &&  ((( &( "n" ) )) # Int  |-> N)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * N ) pr )
+  **  (IntArray.full SP (68 * N ) su )
+  **  (Int64Array.full CP (68 * N ) ct )
+  **  (IntArray.full LP (4 * N ) ln )))
+  (fun '((_ as v), ((_ as l), ((_ as r), ((_ as p), (_ as x))))) (_ : unit) =>
+  (EX (pr1: (@list Z))  (su1: (@list Z))  (ct1: (@list Z)) ,
+  “ (P073Tree N v l r ((@replace_Znth Z) (p) (x) (xs)) pr1 su1 ct1 ln ) ”
+  &&  “ (P073OutsideTree N v l r pr su ct ln pr1 su1 ct1 ln ) ”
+  &&  “ (P073BufferBounds N pr1 su1 ct1 ln ) ”
+  &&  ((( &( "n" ) )) # Int  |-> N)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * N ) pr1 )
+  **  (IntArray.full SP (68 * N ) su1 )
+  **  (Int64Array.full CP (68 * N ) ct1 )
+  **  (IntArray.full LP (4 * N ) ln )))
+  F.
+End update.
+Module build.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (N: Z),
+ALL (PP: Z),
+ALL (SP: Z),
+ALL (CP: Z),
+ALL (LP: Z),
+ALL (xs: (@list Z)),
+ALL (pr: (@list Z)),
+ALL (su: (@list Z)),
+ALL (ct: (@list Z)),
+ALL (ln: (@list Z)),
+HoareFun ([i32; i32; i32;  * i32], void)%ctype
+  (fun '((_ as v), ((_ as l), ((_ as r), (_ as a)))) =>
+  (“ (1 <= N) ”
+  &&  “ (N <= 100000) ”
+  &&  “ (1 <= v) ”
+  &&  “ (v < (4 * N )) ”
+  &&  “ (0 <= l) ”
+  &&  “ (l < r) ”
+  &&  “ (r <= N) ”
+  &&  “ (((@Zlength Z) (xs)) = N) ”
+  &&  “ (((@Zlength Z) (ln)) = (4 * N )) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000))) ”
+  &&  “ (P073Layout N v l r ) ”
+  &&  “ (P073ZeroTree N v l r pr su ct ln ) ”
+  &&  “ (P073BufferBounds N pr su ct ln ) ”
+  &&  ((( &( "n" ) )) # Int  |-> N)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full a N xs )
+  **  (IntArray.full PP (68 * N ) pr )
+  **  (IntArray.full SP (68 * N ) su )
+  **  (Int64Array.full CP (68 * N ) ct )
+  **  (IntArray.full LP (4 * N ) ln )))
+  (fun '((_ as v), ((_ as l), ((_ as r), (_ as a)))) (_ : unit) =>
+  (EX (pr1: (@list Z))  (su1: (@list Z))  (ct1: (@list Z))  (ln1: (@list Z)) ,
+  “ (P073Tree N v l r xs pr1 su1 ct1 ln1 ) ”
+  &&  “ (P073OutsideTree N v l r pr su ct ln pr1 su1 ct1 ln1 ) ”
+  &&  “ (P073BufferBounds N pr1 su1 ct1 ln1 ) ”
+  &&  ((( &( "n" ) )) # Int  |-> N)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full a N xs )
+  **  (IntArray.full PP (68 * N ) pr1 )
+  **  (IntArray.full SP (68 * N ) su1 )
+  **  (Int64Array.full CP (68 * N ) ct1 )
+  **  (IntArray.full LP (4 * N ) ln1 )))
+  F.
+End build.
+Module pull.
+Definition default : naive_C_Rules.Spec ([i32], void)%ctype :=
+  fun F =>
+ALL (N: Z),
+ALL (PP: Z),
+ALL (SP: Z),
+ALL (CP: Z),
+ALL (LP: Z),
+ALL (pr: (@list Z)),
+ALL (su: (@list Z)),
+ALL (ct: (@list Z)),
+ALL (ln: (@list Z)),
+ALL (xs: (@list Z)),
+ALL (ys: (@list Z)),
+HoareFun ([i32], void)%ctype
+  (fun v =>
+  (“ (1 <= N) ”
+  &&  “ (N <= 100000) ”
+  &&  “ (1 <= v) ”
+  &&  “ (((2 * v ) + 1 ) < (4 * N )) ”
+  &&  “ (0 < ((@Zlength Z) (xs))) ”
+  &&  “ (0 < ((@Zlength Z) (ys))) ”
+  &&  “ ((((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ) <= N) ”
+  &&  “ (((@Znth Z) (v) (ln) (0)) = (((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) )) ”
+  &&  “ (((@Znth Z) ((2 * v )) (ln) (0)) = ((@Zlength Z) (xs))) ”
+  &&  “ (((@Znth Z) (((2 * v ) + 1 )) (ln) (0)) = ((@Zlength Z) (ys))) ”
+  &&  “ (P073NodePrefix N (2 * v ) 17 xs pr su ct ) ”
+  &&  “ (P073NodePrefix N ((2 * v ) + 1 ) 17 ys pr su ct ) ”
+  &&  “ (P073BufferBounds N pr su ct ln ) ”
+  &&  ((( &( "n" ) )) # Int  |-> N)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * N ) pr )
+  **  (IntArray.full SP (68 * N ) su )
+  **  (Int64Array.full CP (68 * N ) ct )
+  **  (IntArray.full LP (4 * N ) ln )))
+  (fun v (_ : unit) =>
+  (EX (pr1: (@list Z))  (su1: (@list Z))  (ct1: (@list Z)) ,
+  “ (P073NodePrefix N v 17 ((@app Z) (xs) (ys)) pr1 su1 ct1 ) ”
+  &&  “ (P073NodeFrame N v 17 pr su ct pr1 su1 ct1 ) ”
+  &&  “ (P073BufferBounds N pr1 su1 ct1 ln ) ”
+  &&  ((( &( "n" ) )) # Int  |-> N)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * N ) pr1 )
+  **  (IntArray.full SP (68 * N ) su1 )
+  **  (Int64Array.full CP (68 * N ) ct1 )
+  **  (IntArray.full LP (4 * N ) ln )))
+  F.
+End pull.
+Module free.
+Definition free_int : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+ALL (contents: (@list Z)),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  ((IntArray.full ptr cap contents )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+Definition free_int64 : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+ALL (contents: (@list Z)),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  ((Int64Array.full ptr cap contents )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+End free.
+Module calloc.
+Definition calloc_int : naive_C_Rules.Spec ([u32; u32],  * void)%ctype :=
+  fun F =>
+HoareFun ([u32; u32],  * void)%ctype
+  (fun '((_ as count), (_ as size)) =>
+  (“ (0 < count) ”
+  &&  “ ((count * size ) <= INT_MAX) ”
+  &&  “ (size = sizeof(INT)) ”
+  &&  emp))
+  (fun '((_ as count), (_ as size)) retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.full retval count ((@repeat_Z Z) (0) (count)) )))
+  F.
+Definition calloc_int64 : naive_C_Rules.Spec ([u32; u32],  * void)%ctype :=
+  fun F =>
+HoareFun ([u32; u32],  * void)%ctype
+  (fun '((_ as count), (_ as size)) =>
+  (“ (0 < count) ”
+  &&  “ ((count * size ) <= INT_MAX) ”
+  &&  “ (size = sizeof(INT64)) ”
+  &&  emp))
+  (fun '((_ as count), (_ as size)) retval =>
+  (“ (retval <> 0) ”
+  &&  (Int64Array.full retval count ((@repeat_Z Z) (0) (count)) )))
+  F.
+End calloc.
+Module malloc.
+Definition default : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 < cap) ”
+  &&  “ (size = (cap * sizeof(INT) )) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.undef_full retval cap )))
+  F.
+End malloc.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module update.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "update" ) ) Specs.update.default.
+End update.
+Module build.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "build" ) ) Specs.build.default.
+End build.
+Module pull.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pull" ) ) Specs.pull.default.
+End pull.
+Module free.
+Definition free_int : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_int.
+Definition free_int64 : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_int64.
+End free.
+Module calloc.
+Definition calloc_int : Assertion :=
+  func_ptr_spec ( &( "calloc" ) ) Specs.calloc.calloc_int.
+Definition calloc_int64 : Assertion :=
+  func_ptr_spec ( &( "calloc" ) ) Specs.calloc.calloc_int64.
+End calloc.
+Module malloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.default.
+End malloc.
+End FnPtrSpec.
+
 (*----- Function pull -----*)
 
 Definition pull_safety_wit_1 :=
@@ -2243,6 +2552,24 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (pr: (@list Z)) (su: (@list Z)) (c
 .
 
 Definition pull_safety_wit_61 :=
+forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (xs: (@list Z)) (ys: (@list Z)) (v: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (b: Z)  (PreH1 : ((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) = (Znth ((v * 2 ) + 1 ) ln 0))) (PreH2 : ((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) = (Znth (v * 2 ) ln 0))) (PreH3 : (0 <= (((b * 4 ) * N ) + v ))) (PreH4 : ((((b * 4 ) * N ) + v ) < (68 * N ))) (PreH5 : (0 <= (((b * 4 ) * N ) + (v * 2 ) ))) (PreH6 : ((((b * 4 ) * N ) + (v * 2 ) ) < (68 * N ))) (PreH7 : (0 <= (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ))) (PreH8 : ((((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) < (68 * N ))) (PreH9 : (0 <= (v * 2 ))) (PreH10 : ((v * 2 ) < (4 * N ))) (PreH11 : (0 <= ((v * 2 ) + 1 ))) (PreH12 : (((v * 2 ) + 1 ) < (4 * N ))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v ) + 1 ) < (4 * N ))) (PreH20 : (0 <= b)) (PreH21 : (b <= 17)) (PreH22 : (0 < ((@Zlength Z) (xs)))) (PreH23 : (0 < ((@Zlength Z) (ys)))) (PreH24 : ((((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ) <= N)) (PreH25 : (((@Znth Z) (v) (ln) (0)) = (((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ))) (PreH26 : (((@Znth Z) ((2 * v )) (ln) (0)) = ((@Zlength Z) (xs)))) (PreH27 : (((@Znth Z) (((2 * v ) + 1 )) (ln) (0)) = ((@Zlength Z) (ys)))) (PreH28 : (P073NodePrefix N (2 * v ) 17 xs pr1 su1 ct1 )) (PreH29 : (P073NodePrefix N ((2 * v ) + 1 ) 17 ys pr1 su1 ct1 )) (PreH30 : (P073NodePrefix N v b ((@app Z) (xs) (ys)) pr1 su1 ct1 )) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1 )) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln )),
+  (Int64Array.full CP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) ((((Znth (((b * 4 ) * N ) + (v * 2 ) ) ct1 0) + (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) ct1 0) ) + ((Znth (((b * 4 ) * N ) + (v * 2 ) ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) + (Znth (((b * 4 ) * N ) + (v * 2 ) ) su1 0) )) (su1)) 0) * (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) + (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) pr1 0) )) (pr1)) 0) ) )) (ct1)) )
+  **  (IntArray.full PP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) + (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) pr1 0) )) (pr1)) )
+  **  (IntArray.full SP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) + (Znth (((b * 4 ) * N ) + (v * 2 ) ) su1 0) )) (su1)) )
+  **  (IntArray.full LP (4 * N ) ln )
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> N)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition pull_safety_wit_62 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (xs: (@list Z)) (ys: (@list Z)) (v: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (b: Z)  (PreH1 : ((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) <> (Znth ((v * 2 ) + 1 ) ln 0))) (PreH2 : ((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) = (Znth (v * 2 ) ln 0))) (PreH3 : (0 <= (((b * 4 ) * N ) + v ))) (PreH4 : ((((b * 4 ) * N ) + v ) < (68 * N ))) (PreH5 : (0 <= (((b * 4 ) * N ) + (v * 2 ) ))) (PreH6 : ((((b * 4 ) * N ) + (v * 2 ) ) < (68 * N ))) (PreH7 : (0 <= (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ))) (PreH8 : ((((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) < (68 * N ))) (PreH9 : (0 <= (v * 2 ))) (PreH10 : ((v * 2 ) < (4 * N ))) (PreH11 : (0 <= ((v * 2 ) + 1 ))) (PreH12 : (((v * 2 ) + 1 ) < (4 * N ))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v ) + 1 ) < (4 * N ))) (PreH20 : (0 <= b)) (PreH21 : (b <= 17)) (PreH22 : (0 < ((@Zlength Z) (xs)))) (PreH23 : (0 < ((@Zlength Z) (ys)))) (PreH24 : ((((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ) <= N)) (PreH25 : (((@Znth Z) (v) (ln) (0)) = (((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ))) (PreH26 : (((@Znth Z) ((2 * v )) (ln) (0)) = ((@Zlength Z) (xs)))) (PreH27 : (((@Znth Z) (((2 * v ) + 1 )) (ln) (0)) = ((@Zlength Z) (ys)))) (PreH28 : (P073NodePrefix N (2 * v ) 17 xs pr1 su1 ct1 )) (PreH29 : (P073NodePrefix N ((2 * v ) + 1 ) 17 ys pr1 su1 ct1 )) (PreH30 : (P073NodePrefix N v b ((@app Z) (xs) (ys)) pr1 su1 ct1 )) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1 )) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln )),
   (Int64Array.full CP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) ((((Znth (((b * 4 ) * N ) + (v * 2 ) ) ct1 0) + (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) ct1 0) ) + ((Znth (((b * 4 ) * N ) + (v * 2 ) ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) + 0 )) (su1)) 0) * (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) + (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) pr1 0) )) (pr1)) 0) ) )) (ct1)) )
   **  (IntArray.full PP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) + (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) pr1 0) )) (pr1)) )
@@ -2260,7 +2587,25 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (pr: (@list Z)) (su: (@list Z)) (c
   &&  “ ((INT_MIN) <= (b + 1 )) ”
 .
 
-Definition pull_safety_wit_62 :=
+Definition pull_safety_wit_63 :=
+forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (xs: (@list Z)) (ys: (@list Z)) (v: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (b: Z)  (PreH1 : ((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) <> (Znth ((v * 2 ) + 1 ) ln 0))) (PreH2 : ((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) = (Znth (v * 2 ) ln 0))) (PreH3 : (0 <= (((b * 4 ) * N ) + v ))) (PreH4 : ((((b * 4 ) * N ) + v ) < (68 * N ))) (PreH5 : (0 <= (((b * 4 ) * N ) + (v * 2 ) ))) (PreH6 : ((((b * 4 ) * N ) + (v * 2 ) ) < (68 * N ))) (PreH7 : (0 <= (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ))) (PreH8 : ((((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) < (68 * N ))) (PreH9 : (0 <= (v * 2 ))) (PreH10 : ((v * 2 ) < (4 * N ))) (PreH11 : (0 <= ((v * 2 ) + 1 ))) (PreH12 : (((v * 2 ) + 1 ) < (4 * N ))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v ) + 1 ) < (4 * N ))) (PreH20 : (0 <= b)) (PreH21 : (b <= 17)) (PreH22 : (0 < ((@Zlength Z) (xs)))) (PreH23 : (0 < ((@Zlength Z) (ys)))) (PreH24 : ((((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ) <= N)) (PreH25 : (((@Znth Z) (v) (ln) (0)) = (((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ))) (PreH26 : (((@Znth Z) ((2 * v )) (ln) (0)) = ((@Zlength Z) (xs)))) (PreH27 : (((@Znth Z) (((2 * v ) + 1 )) (ln) (0)) = ((@Zlength Z) (ys)))) (PreH28 : (P073NodePrefix N (2 * v ) 17 xs pr1 su1 ct1 )) (PreH29 : (P073NodePrefix N ((2 * v ) + 1 ) 17 ys pr1 su1 ct1 )) (PreH30 : (P073NodePrefix N v b ((@app Z) (xs) (ys)) pr1 su1 ct1 )) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1 )) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln )),
+  (Int64Array.full CP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) ((((Znth (((b * 4 ) * N ) + (v * 2 ) ) ct1 0) + (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) ct1 0) ) + ((Znth (((b * 4 ) * N ) + (v * 2 ) ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) + 0 )) (su1)) 0) * (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) + (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) pr1 0) )) (pr1)) 0) ) )) (ct1)) )
+  **  (IntArray.full PP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) + (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) pr1 0) )) (pr1)) )
+  **  (IntArray.full SP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) + 0 )) (su1)) )
+  **  (IntArray.full LP (4 * N ) ln )
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> N)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition pull_safety_wit_64 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (xs: (@list Z)) (ys: (@list Z)) (v: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (b: Z)  (PreH1 : ((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) = (Znth ((v * 2 ) + 1 ) ln 0))) (PreH2 : ((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) <> (Znth (v * 2 ) ln 0))) (PreH3 : (0 <= (((b * 4 ) * N ) + v ))) (PreH4 : ((((b * 4 ) * N ) + v ) < (68 * N ))) (PreH5 : (0 <= (((b * 4 ) * N ) + (v * 2 ) ))) (PreH6 : ((((b * 4 ) * N ) + (v * 2 ) ) < (68 * N ))) (PreH7 : (0 <= (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ))) (PreH8 : ((((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) < (68 * N ))) (PreH9 : (0 <= (v * 2 ))) (PreH10 : ((v * 2 ) < (4 * N ))) (PreH11 : (0 <= ((v * 2 ) + 1 ))) (PreH12 : (((v * 2 ) + 1 ) < (4 * N ))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v ) + 1 ) < (4 * N ))) (PreH20 : (0 <= b)) (PreH21 : (b <= 17)) (PreH22 : (0 < ((@Zlength Z) (xs)))) (PreH23 : (0 < ((@Zlength Z) (ys)))) (PreH24 : ((((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ) <= N)) (PreH25 : (((@Znth Z) (v) (ln) (0)) = (((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ))) (PreH26 : (((@Znth Z) ((2 * v )) (ln) (0)) = ((@Zlength Z) (xs)))) (PreH27 : (((@Znth Z) (((2 * v ) + 1 )) (ln) (0)) = ((@Zlength Z) (ys)))) (PreH28 : (P073NodePrefix N (2 * v ) 17 xs pr1 su1 ct1 )) (PreH29 : (P073NodePrefix N ((2 * v ) + 1 ) 17 ys pr1 su1 ct1 )) (PreH30 : (P073NodePrefix N v b ((@app Z) (xs) (ys)) pr1 su1 ct1 )) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1 )) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln )),
   (Int64Array.full CP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) ((((Znth (((b * 4 ) * N ) + (v * 2 ) ) ct1 0) + (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) ct1 0) ) + ((Znth (((b * 4 ) * N ) + (v * 2 ) ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) + (Znth (((b * 4 ) * N ) + (v * 2 ) ) su1 0) )) (su1)) 0) * (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) + 0 )) (pr1)) 0) ) )) (ct1)) )
   **  (IntArray.full PP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) + 0 )) (pr1)) )
@@ -2278,7 +2623,25 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (pr: (@list Z)) (su: (@list Z)) (c
   &&  “ ((INT_MIN) <= (b + 1 )) ”
 .
 
-Definition pull_safety_wit_63 :=
+Definition pull_safety_wit_65 :=
+forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (xs: (@list Z)) (ys: (@list Z)) (v: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (b: Z)  (PreH1 : ((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) = (Znth ((v * 2 ) + 1 ) ln 0))) (PreH2 : ((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) <> (Znth (v * 2 ) ln 0))) (PreH3 : (0 <= (((b * 4 ) * N ) + v ))) (PreH4 : ((((b * 4 ) * N ) + v ) < (68 * N ))) (PreH5 : (0 <= (((b * 4 ) * N ) + (v * 2 ) ))) (PreH6 : ((((b * 4 ) * N ) + (v * 2 ) ) < (68 * N ))) (PreH7 : (0 <= (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ))) (PreH8 : ((((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) < (68 * N ))) (PreH9 : (0 <= (v * 2 ))) (PreH10 : ((v * 2 ) < (4 * N ))) (PreH11 : (0 <= ((v * 2 ) + 1 ))) (PreH12 : (((v * 2 ) + 1 ) < (4 * N ))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v ) + 1 ) < (4 * N ))) (PreH20 : (0 <= b)) (PreH21 : (b <= 17)) (PreH22 : (0 < ((@Zlength Z) (xs)))) (PreH23 : (0 < ((@Zlength Z) (ys)))) (PreH24 : ((((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ) <= N)) (PreH25 : (((@Znth Z) (v) (ln) (0)) = (((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ))) (PreH26 : (((@Znth Z) ((2 * v )) (ln) (0)) = ((@Zlength Z) (xs)))) (PreH27 : (((@Znth Z) (((2 * v ) + 1 )) (ln) (0)) = ((@Zlength Z) (ys)))) (PreH28 : (P073NodePrefix N (2 * v ) 17 xs pr1 su1 ct1 )) (PreH29 : (P073NodePrefix N ((2 * v ) + 1 ) 17 ys pr1 su1 ct1 )) (PreH30 : (P073NodePrefix N v b ((@app Z) (xs) (ys)) pr1 su1 ct1 )) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1 )) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln )),
+  (Int64Array.full CP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) ((((Znth (((b * 4 ) * N ) + (v * 2 ) ) ct1 0) + (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) ct1 0) ) + ((Znth (((b * 4 ) * N ) + (v * 2 ) ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) + (Znth (((b * 4 ) * N ) + (v * 2 ) ) su1 0) )) (su1)) 0) * (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) + 0 )) (pr1)) 0) ) )) (ct1)) )
+  **  (IntArray.full PP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) + 0 )) (pr1)) )
+  **  (IntArray.full SP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) + (Znth (((b * 4 ) * N ) + (v * 2 ) ) su1 0) )) (su1)) )
+  **  (IntArray.full LP (4 * N ) ln )
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> N)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition pull_safety_wit_66 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (xs: (@list Z)) (ys: (@list Z)) (v: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (b: Z)  (PreH1 : ((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) <> (Znth ((v * 2 ) + 1 ) ln 0))) (PreH2 : ((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) <> (Znth (v * 2 ) ln 0))) (PreH3 : (0 <= (((b * 4 ) * N ) + v ))) (PreH4 : ((((b * 4 ) * N ) + v ) < (68 * N ))) (PreH5 : (0 <= (((b * 4 ) * N ) + (v * 2 ) ))) (PreH6 : ((((b * 4 ) * N ) + (v * 2 ) ) < (68 * N ))) (PreH7 : (0 <= (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ))) (PreH8 : ((((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) < (68 * N ))) (PreH9 : (0 <= (v * 2 ))) (PreH10 : ((v * 2 ) < (4 * N ))) (PreH11 : (0 <= ((v * 2 ) + 1 ))) (PreH12 : (((v * 2 ) + 1 ) < (4 * N ))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v ) + 1 ) < (4 * N ))) (PreH20 : (0 <= b)) (PreH21 : (b <= 17)) (PreH22 : (0 < ((@Zlength Z) (xs)))) (PreH23 : (0 < ((@Zlength Z) (ys)))) (PreH24 : ((((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ) <= N)) (PreH25 : (((@Znth Z) (v) (ln) (0)) = (((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ))) (PreH26 : (((@Znth Z) ((2 * v )) (ln) (0)) = ((@Zlength Z) (xs)))) (PreH27 : (((@Znth Z) (((2 * v ) + 1 )) (ln) (0)) = ((@Zlength Z) (ys)))) (PreH28 : (P073NodePrefix N (2 * v ) 17 xs pr1 su1 ct1 )) (PreH29 : (P073NodePrefix N ((2 * v ) + 1 ) 17 ys pr1 su1 ct1 )) (PreH30 : (P073NodePrefix N v b ((@app Z) (xs) (ys)) pr1 su1 ct1 )) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1 )) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln )),
   (Int64Array.full CP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) ((((Znth (((b * 4 ) * N ) + (v * 2 ) ) ct1 0) + (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) ct1 0) ) + ((Znth (((b * 4 ) * N ) + (v * 2 ) ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) + 0 )) (su1)) 0) * (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) + 0 )) (pr1)) 0) ) )) (ct1)) )
   **  (IntArray.full PP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) + 0 )) (pr1)) )
@@ -2294,6 +2657,24 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (pr: (@list Z)) (su: (@list Z)) (c
 |--
   “ ((b + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (b + 1 )) ”
+.
+
+Definition pull_safety_wit_67 :=
+forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (xs: (@list Z)) (ys: (@list Z)) (v: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (b: Z)  (PreH1 : ((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) <> (Znth ((v * 2 ) + 1 ) ln 0))) (PreH2 : ((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) <> (Znth (v * 2 ) ln 0))) (PreH3 : (0 <= (((b * 4 ) * N ) + v ))) (PreH4 : ((((b * 4 ) * N ) + v ) < (68 * N ))) (PreH5 : (0 <= (((b * 4 ) * N ) + (v * 2 ) ))) (PreH6 : ((((b * 4 ) * N ) + (v * 2 ) ) < (68 * N ))) (PreH7 : (0 <= (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ))) (PreH8 : ((((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) < (68 * N ))) (PreH9 : (0 <= (v * 2 ))) (PreH10 : ((v * 2 ) < (4 * N ))) (PreH11 : (0 <= ((v * 2 ) + 1 ))) (PreH12 : (((v * 2 ) + 1 ) < (4 * N ))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v ) + 1 ) < (4 * N ))) (PreH20 : (0 <= b)) (PreH21 : (b <= 17)) (PreH22 : (0 < ((@Zlength Z) (xs)))) (PreH23 : (0 < ((@Zlength Z) (ys)))) (PreH24 : ((((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ) <= N)) (PreH25 : (((@Znth Z) (v) (ln) (0)) = (((@Zlength Z) (xs)) + ((@Zlength Z) (ys)) ))) (PreH26 : (((@Znth Z) ((2 * v )) (ln) (0)) = ((@Zlength Z) (xs)))) (PreH27 : (((@Znth Z) (((2 * v ) + 1 )) (ln) (0)) = ((@Zlength Z) (ys)))) (PreH28 : (P073NodePrefix N (2 * v ) 17 xs pr1 su1 ct1 )) (PreH29 : (P073NodePrefix N ((2 * v ) + 1 ) 17 ys pr1 su1 ct1 )) (PreH30 : (P073NodePrefix N v b ((@app Z) (xs) (ys)) pr1 su1 ct1 )) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1 )) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln )),
+  (Int64Array.full CP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) ((((Znth (((b * 4 ) * N ) + (v * 2 ) ) ct1 0) + (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) ct1 0) ) + ((Znth (((b * 4 ) * N ) + (v * 2 ) ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) + 0 )) (su1)) 0) * (Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) + 0 )) (pr1)) 0) ) )) (ct1)) )
+  **  (IntArray.full PP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + (v * 2 ) ) pr1 0) + 0 )) (pr1)) )
+  **  (IntArray.full SP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (((Znth (((b * 4 ) * N ) + ((v * 2 ) + 1 ) ) su1 0) + 0 )) (su1)) )
+  **  (IntArray.full LP (4 * N ) ln )
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> N)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition pull_entail_wit_1 :=
@@ -5222,6 +5603,28 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
 .
 
 Definition build_safety_wit_15 :=
+forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (a: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (b: Z)  (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N ))) (PreH6 : (0 <= l)) (PreH7 : (r = (l + 1 ))) (PreH8 : (r <= N)) (PreH9 : (0 <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> ((0 <= (((b * 4 ) * N ) + v )) /\ ((((b * 4 ) * N ) + v ) < (68 * N ))))) (PreH12 : (((@Zlength Z) (xs)) = N)) (PreH13 : (((@Zlength Z) (ln)) = (4 * N ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH15 : (P073Layout N v l r )) (PreH16 : (P073ZeroTree N v l r pr su ct ln )) (PreH17 : (P073NodePrefix N v b ((@sublist Z) (l) (r) (xs)) pr1 su1 ct1 )) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1 )) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Z) (v) ((r - l )) (ln)) )) (PreH20 : ((Z.land (Z.shiftr (Znth l xs 0) b) 1) <> 0)),
+  (IntArray.full PP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (1) (pr1)) )
+  **  (IntArray.full SP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (1) (su1)) )
+  **  (Int64Array.full CP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) (1) (ct1)) )
+  **  (IntArray.full a N xs )
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> N)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full LP (4 * N ) ((@replace_Znth Z) (v) ((r - l )) (ln)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_safety_wit_16 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (a: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (b: Z)  (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N ))) (PreH6 : (0 <= l)) (PreH7 : (r = (l + 1 ))) (PreH8 : (r <= N)) (PreH9 : (0 <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> ((0 <= (((b * 4 ) * N ) + v )) /\ ((((b * 4 ) * N ) + v ) < (68 * N ))))) (PreH12 : (((@Zlength Z) (xs)) = N)) (PreH13 : (((@Zlength Z) (ln)) = (4 * N ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH15 : (P073Layout N v l r )) (PreH16 : (P073ZeroTree N v l r pr su ct ln )) (PreH17 : (P073NodePrefix N v b ((@sublist Z) (l) (r) (xs)) pr1 su1 ct1 )) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1 )) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Z) (v) ((r - l )) (ln)) )) (PreH20 : ((Z.land (Z.shiftr (Znth l xs 0) b) 1) = 0)),
   (IntArray.full a N xs )
   **  ((( &( "v" ) )) # Int  |-> v)
@@ -5243,7 +5646,29 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= (b + 1 )) ”
 .
 
-Definition build_safety_wit_16 :=
+Definition build_safety_wit_17 :=
+forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (a: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (b: Z)  (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N ))) (PreH6 : (0 <= l)) (PreH7 : (r = (l + 1 ))) (PreH8 : (r <= N)) (PreH9 : (0 <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> ((0 <= (((b * 4 ) * N ) + v )) /\ ((((b * 4 ) * N ) + v ) < (68 * N ))))) (PreH12 : (((@Zlength Z) (xs)) = N)) (PreH13 : (((@Zlength Z) (ln)) = (4 * N ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH15 : (P073Layout N v l r )) (PreH16 : (P073ZeroTree N v l r pr su ct ln )) (PreH17 : (P073NodePrefix N v b ((@sublist Z) (l) (r) (xs)) pr1 su1 ct1 )) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1 )) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Z) (v) ((r - l )) (ln)) )) (PreH20 : ((Z.land (Z.shiftr (Znth l xs 0) b) 1) = 0)),
+  (IntArray.full a N xs )
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> N)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * N ) pr1 )
+  **  (IntArray.full SP (68 * N ) su1 )
+  **  (Int64Array.full CP (68 * N ) ct1 )
+  **  (IntArray.full LP (4 * N ) ((@replace_Znth Z) (v) ((r - l )) (ln)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_safety_wit_18 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (a: Z)  (PreH1 : ((r - l ) <> 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N ))) (PreH6 : (0 <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Z) (xs)) = N)) (PreH10 : (((@Zlength Z) (ln)) = (4 * N ))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH12 : (P073Layout N v l r )) (PreH13 : (P073ZeroTree N v l r pr su ct ln )) (PreH14 : (P073BufferBounds N pr su ct ln )),
   ((( &( "m" ) )) # Int  |->_)
   **  (IntArray.full LP (4 * N ) ((@replace_Znth Z) (v) ((r - l )) (ln)) )
@@ -5265,7 +5690,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ (2 <> 0) ”
 .
 
-Definition build_safety_wit_17 :=
+Definition build_safety_wit_19 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (a: Z)  (PreH1 : ((r - l ) <> 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N ))) (PreH6 : (0 <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Z) (xs)) = N)) (PreH10 : (((@Zlength Z) (ln)) = (4 * N ))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH12 : (P073Layout N v l r )) (PreH13 : (P073ZeroTree N v l r pr su ct ln )) (PreH14 : (P073BufferBounds N pr su ct ln )),
   ((( &( "m" ) )) # Int  |->_)
   **  (IntArray.full LP (4 * N ) ((@replace_Znth Z) (v) ((r - l )) (ln)) )
@@ -5287,7 +5712,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= (l + r )) ”
 .
 
-Definition build_safety_wit_18 :=
+Definition build_safety_wit_20 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (a: Z)  (PreH1 : ((r - l ) <> 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N ))) (PreH6 : (0 <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Z) (xs)) = N)) (PreH10 : (((@Zlength Z) (ln)) = (4 * N ))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH12 : (P073Layout N v l r )) (PreH13 : (P073ZeroTree N v l r pr su ct ln )) (PreH14 : (P073BufferBounds N pr su ct ln )),
   ((( &( "m" ) )) # Int  |->_)
   **  (IntArray.full LP (4 * N ) ((@replace_Znth Z) (v) ((r - l )) (ln)) )
@@ -5309,7 +5734,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition build_safety_wit_19 :=
+Definition build_safety_wit_21 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (a: Z)  (PreH1 : ((r - l ) <> 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N ))) (PreH6 : (0 <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Z) (xs)) = N)) (PreH10 : (((@Zlength Z) (ln)) = (4 * N ))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH12 : (P073Layout N v l r )) (PreH13 : (P073ZeroTree N v l r pr su ct ln )) (PreH14 : (P073BufferBounds N pr su ct ln )),
   ((( &( "m" ) )) # Int  |-> ((l + r ) ÷ 2 ))
   **  (IntArray.full LP (4 * N ) ((@replace_Znth Z) (v) ((r - l )) (ln)) )
@@ -5331,7 +5756,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= (v * 2 )) ”
 .
 
-Definition build_safety_wit_20 :=
+Definition build_safety_wit_22 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (a: Z)  (PreH1 : ((r - l ) <> 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N ))) (PreH6 : (0 <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Z) (xs)) = N)) (PreH10 : (((@Zlength Z) (ln)) = (4 * N ))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH12 : (P073Layout N v l r )) (PreH13 : (P073ZeroTree N v l r pr su ct ln )) (PreH14 : (P073BufferBounds N pr su ct ln )),
   ((( &( "m" ) )) # Int  |-> ((l + r ) ÷ 2 ))
   **  (IntArray.full LP (4 * N ) ((@replace_Znth Z) (v) ((r - l )) (ln)) )
@@ -5353,7 +5778,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition build_safety_wit_21 :=
+Definition build_safety_wit_23 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (a: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (ln1: (@list Z))  (PreH1 : (P073Tree N (v * 2 ) l ((l + r ) ÷ 2 ) xs pr1 su1 ct1 ln1 )) (PreH2 : (P073OutsideTree N (v * 2 ) l ((l + r ) ÷ 2 ) pr su ct ((@replace_Znth Z) (v) ((r - l )) (ln)) pr1 su1 ct1 ln1 )) (PreH3 : (P073BufferBounds N pr1 su1 ct1 ln1 )) (PreH4 : ((r - l ) <> 1)) (PreH5 : (1 <= N)) (PreH6 : (N <= 100000)) (PreH7 : (1 <= v)) (PreH8 : (v < (4 * N ))) (PreH9 : (0 <= l)) (PreH10 : (l < r)) (PreH11 : (r <= N)) (PreH12 : (((@Zlength Z) (xs)) = N)) (PreH13 : (((@Zlength Z) (ln)) = (4 * N ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH15 : (P073Layout N v l r )) (PreH16 : (P073ZeroTree N v l r pr su ct ln )) (PreH17 : (P073BufferBounds N pr su ct ln )),
   ((( &( "n" ) )) # Int  |-> N)
   **  ((( &( "pref" ) )) # Ptr  |-> PP)
@@ -5375,7 +5800,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= ((v * 2 ) + 1 )) ”
 .
 
-Definition build_safety_wit_22 :=
+Definition build_safety_wit_24 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (a: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (ln1: (@list Z))  (PreH1 : (P073Tree N (v * 2 ) l ((l + r ) ÷ 2 ) xs pr1 su1 ct1 ln1 )) (PreH2 : (P073OutsideTree N (v * 2 ) l ((l + r ) ÷ 2 ) pr su ct ((@replace_Znth Z) (v) ((r - l )) (ln)) pr1 su1 ct1 ln1 )) (PreH3 : (P073BufferBounds N pr1 su1 ct1 ln1 )) (PreH4 : ((r - l ) <> 1)) (PreH5 : (1 <= N)) (PreH6 : (N <= 100000)) (PreH7 : (1 <= v)) (PreH8 : (v < (4 * N ))) (PreH9 : (0 <= l)) (PreH10 : (l < r)) (PreH11 : (r <= N)) (PreH12 : (((@Zlength Z) (xs)) = N)) (PreH13 : (((@Zlength Z) (ln)) = (4 * N ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH15 : (P073Layout N v l r )) (PreH16 : (P073ZeroTree N v l r pr su ct ln )) (PreH17 : (P073BufferBounds N pr su ct ln )),
   ((( &( "n" ) )) # Int  |-> N)
   **  ((( &( "pref" ) )) # Ptr  |-> PP)
@@ -5397,7 +5822,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= (v * 2 )) ”
 .
 
-Definition build_safety_wit_23 :=
+Definition build_safety_wit_25 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (a: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (ln1: (@list Z))  (PreH1 : (P073Tree N (v * 2 ) l ((l + r ) ÷ 2 ) xs pr1 su1 ct1 ln1 )) (PreH2 : (P073OutsideTree N (v * 2 ) l ((l + r ) ÷ 2 ) pr su ct ((@replace_Znth Z) (v) ((r - l )) (ln)) pr1 su1 ct1 ln1 )) (PreH3 : (P073BufferBounds N pr1 su1 ct1 ln1 )) (PreH4 : ((r - l ) <> 1)) (PreH5 : (1 <= N)) (PreH6 : (N <= 100000)) (PreH7 : (1 <= v)) (PreH8 : (v < (4 * N ))) (PreH9 : (0 <= l)) (PreH10 : (l < r)) (PreH11 : (r <= N)) (PreH12 : (((@Zlength Z) (xs)) = N)) (PreH13 : (((@Zlength Z) (ln)) = (4 * N ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH15 : (P073Layout N v l r )) (PreH16 : (P073ZeroTree N v l r pr su ct ln )) (PreH17 : (P073BufferBounds N pr su ct ln )),
   ((( &( "n" ) )) # Int  |-> N)
   **  ((( &( "pref" ) )) # Ptr  |-> PP)
@@ -5419,7 +5844,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition build_safety_wit_24 :=
+Definition build_safety_wit_26 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (a: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (ln1: (@list Z))  (PreH1 : (P073Tree N (v * 2 ) l ((l + r ) ÷ 2 ) xs pr1 su1 ct1 ln1 )) (PreH2 : (P073OutsideTree N (v * 2 ) l ((l + r ) ÷ 2 ) pr su ct ((@replace_Znth Z) (v) ((r - l )) (ln)) pr1 su1 ct1 ln1 )) (PreH3 : (P073BufferBounds N pr1 su1 ct1 ln1 )) (PreH4 : ((r - l ) <> 1)) (PreH5 : (1 <= N)) (PreH6 : (N <= 100000)) (PreH7 : (1 <= v)) (PreH8 : (v < (4 * N ))) (PreH9 : (0 <= l)) (PreH10 : (l < r)) (PreH11 : (r <= N)) (PreH12 : (((@Zlength Z) (xs)) = N)) (PreH13 : (((@Zlength Z) (ln)) = (4 * N ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH15 : (P073Layout N v l r )) (PreH16 : (P073ZeroTree N v l r pr su ct ln )) (PreH17 : (P073BufferBounds N pr su ct ln )),
   ((( &( "n" ) )) # Int  |-> N)
   **  ((( &( "pref" ) )) # Ptr  |-> PP)
@@ -6996,6 +7421,28 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
 .
 
 Definition update_safety_wit_11 :=
+forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (p: Z) (x: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (b: Z)  (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N ))) (PreH6 : (0 <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1 ))) (PreH9 : (r <= N)) (PreH10 : (0 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (0 <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Z) (xs)) = N)) (PreH15 : ((b < 17) -> ((0 <= (((b * 4 ) * N ) + v )) /\ ((((b * 4 ) * N ) + v ) < (68 * N ))))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH17 : (P073Layout N v l r )) (PreH18 : (P073Tree N v l r xs pr su ct ln )) (PreH19 : (P073NodePrefix N v b ((@sublist Z) (l) (r) (((@replace_Znth Z) (p) (x) (xs)))) pr1 su1 ct1 )) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1 )) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln )),
+  (Int64Array.full CP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) ((Z.land (Z.shiftr x b) 1)) (ct1)) )
+  **  (IntArray.full PP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) ((Z.land (Z.shiftr x b) 1)) (pr1)) )
+  **  (IntArray.full SP (68 * N ) ((@replace_Znth Z) ((((b * 4 ) * N ) + v )) ((Z.land (Z.shiftr x b) 1)) (su1)) )
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "n" ) )) # Int  |-> N)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full LP (4 * N ) ln )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition update_safety_wit_12 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (p: Z) (x: Z)  (PreH1 : ((r - l ) <> 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N ))) (PreH6 : (0 <= l)) (PreH7 : (l <= p)) (PreH8 : (p < r)) (PreH9 : (r <= N)) (PreH10 : (0 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (((@Zlength Z) (xs)) = N)) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH14 : (P073Layout N v l r )) (PreH15 : (P073Tree N v l r xs pr su ct ln )) (PreH16 : (P073BufferBounds N pr su ct ln )),
   ((( &( "m" ) )) # Int  |->_)
   **  ((( &( "v" ) )) # Int  |-> v)
@@ -7017,7 +7464,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ (2 <> 0) ”
 .
 
-Definition update_safety_wit_12 :=
+Definition update_safety_wit_13 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (p: Z) (x: Z)  (PreH1 : ((r - l ) <> 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N ))) (PreH6 : (0 <= l)) (PreH7 : (l <= p)) (PreH8 : (p < r)) (PreH9 : (r <= N)) (PreH10 : (0 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (((@Zlength Z) (xs)) = N)) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH14 : (P073Layout N v l r )) (PreH15 : (P073Tree N v l r xs pr su ct ln )) (PreH16 : (P073BufferBounds N pr su ct ln )),
   ((( &( "m" ) )) # Int  |->_)
   **  ((( &( "v" ) )) # Int  |-> v)
@@ -7039,7 +7486,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= (l + r )) ”
 .
 
-Definition update_safety_wit_13 :=
+Definition update_safety_wit_14 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (p: Z) (x: Z)  (PreH1 : ((r - l ) <> 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N ))) (PreH6 : (0 <= l)) (PreH7 : (l <= p)) (PreH8 : (p < r)) (PreH9 : (r <= N)) (PreH10 : (0 <= x)) (PreH11 : (x <= 100000)) (PreH12 : (((@Zlength Z) (xs)) = N)) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH14 : (P073Layout N v l r )) (PreH15 : (P073Tree N v l r xs pr su ct ln )) (PreH16 : (P073BufferBounds N pr su ct ln )),
   ((( &( "m" ) )) # Int  |->_)
   **  ((( &( "v" ) )) # Int  |-> v)
@@ -7061,7 +7508,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition update_safety_wit_14 :=
+Definition update_safety_wit_15 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (p: Z) (x: Z)  (PreH1 : (p < ((l + r ) ÷ 2 ))) (PreH2 : ((r - l ) <> 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N ))) (PreH7 : (0 <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : (0 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Z) (xs)) = N)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH15 : (P073Layout N v l r )) (PreH16 : (P073Tree N v l r xs pr su ct ln )) (PreH17 : (P073BufferBounds N pr su ct ln )),
   ((( &( "m" ) )) # Int  |-> ((l + r ) ÷ 2 ))
   **  ((( &( "v" ) )) # Int  |-> v)
@@ -7083,7 +7530,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= (v * 2 )) ”
 .
 
-Definition update_safety_wit_15 :=
+Definition update_safety_wit_16 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (p: Z) (x: Z)  (PreH1 : (p < ((l + r ) ÷ 2 ))) (PreH2 : ((r - l ) <> 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N ))) (PreH7 : (0 <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : (0 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Z) (xs)) = N)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH15 : (P073Layout N v l r )) (PreH16 : (P073Tree N v l r xs pr su ct ln )) (PreH17 : (P073BufferBounds N pr su ct ln )),
   ((( &( "m" ) )) # Int  |-> ((l + r ) ÷ 2 ))
   **  ((( &( "v" ) )) # Int  |-> v)
@@ -7105,7 +7552,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition update_safety_wit_16 :=
+Definition update_safety_wit_17 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (p: Z) (x: Z)  (PreH1 : (p >= ((l + r ) ÷ 2 ))) (PreH2 : ((r - l ) <> 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N ))) (PreH7 : (0 <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : (0 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Z) (xs)) = N)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH15 : (P073Layout N v l r )) (PreH16 : (P073Tree N v l r xs pr su ct ln )) (PreH17 : (P073BufferBounds N pr su ct ln )),
   ((( &( "m" ) )) # Int  |-> ((l + r ) ÷ 2 ))
   **  ((( &( "v" ) )) # Int  |-> v)
@@ -7127,7 +7574,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= ((v * 2 ) + 1 )) ”
 .
 
-Definition update_safety_wit_17 :=
+Definition update_safety_wit_18 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (p: Z) (x: Z)  (PreH1 : (p >= ((l + r ) ÷ 2 ))) (PreH2 : ((r - l ) <> 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N ))) (PreH7 : (0 <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : (0 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Z) (xs)) = N)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH15 : (P073Layout N v l r )) (PreH16 : (P073Tree N v l r xs pr su ct ln )) (PreH17 : (P073BufferBounds N pr su ct ln )),
   ((( &( "m" ) )) # Int  |-> ((l + r ) ÷ 2 ))
   **  ((( &( "v" ) )) # Int  |-> v)
@@ -7149,7 +7596,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= (v * 2 )) ”
 .
 
-Definition update_safety_wit_18 :=
+Definition update_safety_wit_19 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (p: Z) (x: Z)  (PreH1 : (p >= ((l + r ) ÷ 2 ))) (PreH2 : ((r - l ) <> 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N ))) (PreH7 : (0 <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : (0 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Z) (xs)) = N)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH15 : (P073Layout N v l r )) (PreH16 : (P073Tree N v l r xs pr su ct ln )) (PreH17 : (P073BufferBounds N pr su ct ln )),
   ((( &( "m" ) )) # Int  |-> ((l + r ) ÷ 2 ))
   **  ((( &( "v" ) )) # Int  |-> v)
@@ -7171,7 +7618,7 @@ forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (s
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition update_safety_wit_19 :=
+Definition update_safety_wit_20 :=
 forall (N: Z) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (xs: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (v: Z) (l: Z) (r: Z) (p: Z) (x: Z)  (PreH1 : (p >= ((l + r ) ÷ 2 ))) (PreH2 : ((r - l ) <> 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N ))) (PreH7 : (0 <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : (0 <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Z) (xs)) = N)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < N)) -> ((0 <= (Znth k xs 0)) /\ ((Znth k xs 0) <= 100000)))) (PreH15 : (P073Layout N v l r )) (PreH16 : (P073Tree N v l r xs pr su ct ln )) (PreH17 : (P073BufferBounds N pr su ct ln )),
   ((( &( "m" ) )) # Int  |-> ((l + r ) ÷ 2 ))
   **  ((( &( "v" ) )) # Int  |-> v)
@@ -8646,6 +9093,32 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
 .
 
 Definition solver_safety_wit_3 :=
+forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (i: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < size)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= size)) (PreH9 : (((@Zlength Z) (original)) = size)) (PreH10 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH11 : (((@Zlength Z) (positions_data)) = m)) (PreH12 : (((@Zlength Z) (values_data)) = m)) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k original 0)) /\ ((Znth k original 0) <= 100000)))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))),
+  (IntArray.seg a 0 (i + 1 ) ((@app Z) (((@sublist Z) (0) (i) (original))) (((@cons Z) ((Znth i original 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg a (i + 1 ) size )
+  **  (IntArray.full input size original )
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "input" ) )) # Ptr  |-> input)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "positions" ) )) # Ptr  |-> positions)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full positions m positions_data )
+  **  (IntArray.full values m values_data )
+  **  (Int64Array.undef_full out m )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> size)
+  **  ((( &( "pref" ) )) # Ptr  |->_)
+  **  ((( &( "suff" ) )) # Ptr  |->_)
+  **  ((( &( "cnt" ) )) # Ptr  |->_)
+  **  ((( &( "len" ) )) # Ptr  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_4 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : (((@Zlength Z) (original)) = size)) (PreH7 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH8 : (((@Zlength Z) (positions_data)) = m)) (PreH9 : (((@Zlength Z) (values_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k original 0)) /\ ((Znth k original 0) <= 100000)))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))),
   ((( &( "all" ) )) # UInt  |->_)
   **  ((( &( "size" ) )) # Int  |-> size)
@@ -8670,7 +9143,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= 17) ”
 .
 
-Definition solver_safety_wit_4 :=
+Definition solver_safety_wit_5 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : (((@Zlength Z) (original)) = size)) (PreH7 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH8 : (((@Zlength Z) (positions_data)) = m)) (PreH9 : (((@Zlength Z) (values_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k original 0)) /\ ((Znth k original 0) <= 100000)))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))),
   ((( &( "all" ) )) # UInt  |->_)
   **  ((( &( "size" ) )) # Int  |-> size)
@@ -8695,7 +9168,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= 4) ”
 .
 
-Definition solver_safety_wit_5 :=
+Definition solver_safety_wit_6 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (a: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  `(Inhabited (Z * Z)) (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_2 <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (original = initial_a)) (PreH5 : (1 <= size)) (PreH6 : (size <= 100000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100000)) (PreH9 : (((@Zlength Z) (original)) = size)) (PreH10 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH11 : (((@Zlength Z) (positions_data)) = m)) (PreH12 : (((@Zlength Z) (values_data)) = m)) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k original 0)) /\ ((Znth k original 0) <= 100000)))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))),
   (Int64Array.full retval_3 ((17 * 4 ) * size ) ((@repeat_Z Z) (0) (((17 * 4 ) * size ))) )
   **  (IntArray.full retval_2 ((17 * 4 ) * size ) ((@repeat_Z Z) (0) (((17 * 4 ) * size ))) )
@@ -8723,7 +9196,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= 4) ”
 .
 
-Definition solver_safety_wit_6 :=
+Definition solver_safety_wit_7 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (all: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : (all = (68 * size ))) (PreH7 : (((@Zlength Z) (original)) = size)) (PreH8 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH9 : (((@Zlength Z) (positions_data)) = m)) (PreH10 : (((@Zlength Z) (values_data)) = m)) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k original 0)) /\ ((Znth k original 0) <= 100000)))) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH13 : (P073Layout size 1 0 size )) (PreH14 : (P073ZeroTree size 1 0 size ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((4 * size ))) )) (PreH15 : (P073BufferBounds size ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((4 * size ))) )),
   ((( &( "size" ) )) # Int  |-> size)
   **  ((( &( "input" ) )) # Ptr  |-> input)
@@ -8752,7 +9225,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_8 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (all: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : (all = (68 * size ))) (PreH7 : (((@Zlength Z) (original)) = size)) (PreH8 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH9 : (((@Zlength Z) (positions_data)) = m)) (PreH10 : (((@Zlength Z) (values_data)) = m)) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k original 0)) /\ ((Znth k original 0) <= 100000)))) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH13 : (P073Layout size 1 0 size )) (PreH14 : (P073ZeroTree size 1 0 size ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((4 * size ))) )) (PreH15 : (P073BufferBounds size ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((4 * size ))) )),
   ((( &( "size" ) )) # Int  |-> size)
   **  ((( &( "input" ) )) # Ptr  |-> input)
@@ -8781,7 +9254,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (all: Z) (a: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z)) (ln1: (@list Z))  `(Inhabited (Z * Z)) (PreH1 : (P073Tree size 1 0 size original pr1 su1 ct1 ln1 )) (PreH2 : (P073OutsideTree size 1 0 size ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((4 * size ))) pr1 su1 ct1 ln1 )) (PreH3 : (P073BufferBounds size pr1 su1 ct1 ln1 )) (PreH4 : (original = initial_a)) (PreH5 : (1 <= size)) (PreH6 : (size <= 100000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100000)) (PreH9 : (all = (68 * size ))) (PreH10 : (((@Zlength Z) (original)) = size)) (PreH11 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH12 : (((@Zlength Z) (positions_data)) = m)) (PreH13 : (((@Zlength Z) (values_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k original 0)) /\ ((Znth k original 0) <= 100000)))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH16 : (P073Layout size 1 0 size )) (PreH17 : (P073ZeroTree size 1 0 size ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((4 * size ))) )) (PreH18 : (P073BufferBounds size ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((68 * size ))) ((@repeat_Z Z) (0) ((4 * size ))) )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> size)
@@ -8809,39 +9282,6 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition solver_safety_wit_9 :=
-forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size ))) (PreH10 : (((@Zlength Z) (original)) = size)) (PreH11 : (((@Zlength Z) (current)) = size)) (PreH12 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH13 : (((@Zlength Z) (positions_data)) = m)) (PreH14 : (((@Zlength Z) (values_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH17 : (P073Layout size 1 0 size )) (PreH18 : (P073Tree size 1 0 size current pr su ct ln )) (PreH19 : (P073BufferBounds size pr su ct ln )) (PreH20 : (P073History original updates i current completed )),
-  (IntArray.full a size ((@replace_Znth Z) ((Znth i positions_data 0)) ((Znth i values_data 0)) (current)) )
-  **  (IntArray.full values m values_data )
-  **  ((( &( "v" ) )) # Int  |-> (Znth i values_data 0))
-  **  (IntArray.full positions m positions_data )
-  **  ((( &( "p" ) )) # Int  |-> (Znth i positions_data 0))
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((( &( "input" ) )) # Ptr  |-> input)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "positions" ) )) # Ptr  |-> positions)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "all" ) )) # UInt  |-> all)
-  **  (IntArray.full input size original )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  (Int64Array.seg out 0 i completed )
-  **  (Int64Array.undef_seg out i m )
-  **  ((( &( "n" ) )) # Int  |-> size)
-  **  ((( &( "pref" ) )) # Ptr  |-> PP)
-  **  ((( &( "suff" ) )) # Ptr  |-> SP)
-  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
-  **  ((( &( "len" ) )) # Ptr  |-> LP)
-  **  (IntArray.full PP (68 * size ) pr )
-  **  (IntArray.full SP (68 * size ) su )
-  **  (Int64Array.full CP (68 * size ) ct )
-  **  (IntArray.full LP (4 * size ) ln )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_10 :=
@@ -8873,11 +9313,44 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   **  (Int64Array.full CP (68 * size ) ct )
   **  (IntArray.full LP (4 * size ) ln )
 |--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_11 :=
+forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size ))) (PreH10 : (((@Zlength Z) (original)) = size)) (PreH11 : (((@Zlength Z) (current)) = size)) (PreH12 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH13 : (((@Zlength Z) (positions_data)) = m)) (PreH14 : (((@Zlength Z) (values_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH17 : (P073Layout size 1 0 size )) (PreH18 : (P073Tree size 1 0 size current pr su ct ln )) (PreH19 : (P073BufferBounds size pr su ct ln )) (PreH20 : (P073History original updates i current completed )),
+  (IntArray.full a size ((@replace_Znth Z) ((Znth i positions_data 0)) ((Znth i values_data 0)) (current)) )
+  **  (IntArray.full values m values_data )
+  **  ((( &( "v" ) )) # Int  |-> (Znth i values_data 0))
+  **  (IntArray.full positions m positions_data )
+  **  ((( &( "p" ) )) # Int  |-> (Znth i positions_data 0))
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "input" ) )) # Ptr  |-> input)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "positions" ) )) # Ptr  |-> positions)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "all" ) )) # UInt  |-> all)
+  **  (IntArray.full input size original )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (Int64Array.seg out 0 i completed )
+  **  (Int64Array.undef_seg out i m )
+  **  ((( &( "n" ) )) # Int  |-> size)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * size ) pr )
+  **  (IntArray.full SP (68 * size ) su )
+  **  (Int64Array.full CP (68 * size ) ct )
+  **  (IntArray.full LP (4 * size ) ln )
+|--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_12 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (a: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z))  `(Inhabited (Z * Z)) (PreH1 : (P073Tree size 1 0 size ((@replace_Znth Z) ((Znth i positions_data 0)) ((Znth i values_data 0)) (current)) pr1 su1 ct1 ln )) (PreH2 : (P073OutsideTree size 1 0 size pr su ct ln pr1 su1 ct1 ln )) (PreH3 : (P073BufferBounds size pr1 su1 ct1 ln )) (PreH4 : (i < m)) (PreH5 : (original = initial_a)) (PreH6 : (1 <= size)) (PreH7 : (size <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (all = (68 * size ))) (PreH13 : (((@Zlength Z) (original)) = size)) (PreH14 : (((@Zlength Z) (current)) = size)) (PreH15 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH16 : (((@Zlength Z) (positions_data)) = m)) (PreH17 : (((@Zlength Z) (values_data)) = m)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH20 : (P073Layout size 1 0 size )) (PreH21 : (P073Tree size 1 0 size current pr su ct ln )) (PreH22 : (P073BufferBounds size pr su ct ln )) (PreH23 : (P073History original updates i current completed )),
   ((( &( "ans" ) )) # Int64  |->_)
   **  ((( &( "n" ) )) # Int  |-> size)
@@ -8911,7 +9384,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (a: Z) (pr1: (@list Z)) (su1: (@list Z)) (ct1: (@list Z))  `(Inhabited (Z * Z)) (PreH1 : (P073Tree size 1 0 size ((@replace_Znth Z) ((Znth i positions_data 0)) ((Znth i values_data 0)) (current)) pr1 su1 ct1 ln )) (PreH2 : (P073OutsideTree size 1 0 size pr su ct ln pr1 su1 ct1 ln )) (PreH3 : (P073BufferBounds size pr1 su1 ct1 ln )) (PreH4 : (i < m)) (PreH5 : (original = initial_a)) (PreH6 : (1 <= size)) (PreH7 : (size <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (all = (68 * size ))) (PreH13 : (((@Zlength Z) (original)) = size)) (PreH14 : (((@Zlength Z) (current)) = size)) (PreH15 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH16 : (((@Zlength Z) (positions_data)) = m)) (PreH17 : (((@Zlength Z) (values_data)) = m)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH20 : (P073Layout size 1 0 size )) (PreH21 : (P073Tree size 1 0 size current pr su ct ln )) (PreH22 : (P073BufferBounds size pr su ct ln )) (PreH23 : (P073History original updates i current completed )),
   ((( &( "b" ) )) # Int  |->_)
   **  ((( &( "ans" ) )) # Int64  |-> 0)
@@ -8946,7 +9419,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_14 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : (0 <= i)) (PreH7 : (i < m)) (PreH8 : (all = (68 * size ))) (PreH9 : (0 <= b)) (PreH10 : (b <= 17)) (PreH11 : (0 <= p)) (PreH12 : (p < size)) (PreH13 : (0 <= v)) (PreH14 : (v <= 100000)) (PreH15 : (p = (Znth i positions_data 0))) (PreH16 : (v = (Znth i values_data 0))) (PreH17 : (((@Zlength Z) (original)) = size)) (PreH18 : (((@Zlength Z) (current)) = size)) (PreH19 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH20 : (((@Zlength Z) (positions_data)) = m)) (PreH21 : (((@Zlength Z) (values_data)) = m)) (PreH22 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH24 : (P073Layout size 1 0 size )) (PreH25 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH26 : (P073BufferBounds size pr su ct ln )) (PreH27 : (P073History original updates i current completed )) (PreH28 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH29 : (0 <= ans)) (PreH30 : (ans <= 655361553550000)) (PreH31 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
   ((( &( "size" ) )) # Int  |-> size)
   **  ((( &( "input" ) )) # Ptr  |-> input)
@@ -8981,7 +9454,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= 17) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_15 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
   (Int64Array.full CP (68 * size ) ct )
   **  ((( &( "size" ) )) # Int  |-> size)
@@ -8995,7 +9468,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   **  ((( &( "b" ) )) # Int  |-> b)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ans" ) )) # Int64  |-> (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) ))
+  **  ((( &( "ans" ) )) # Int64  |-> (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) ))
   **  (IntArray.full input size original )
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
@@ -9016,146 +9489,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= (b + 1 )) ”
 .
 
-Definition solver_safety_wit_15 :=
-(
-forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
-  (Int64Array.full CP (68 * size ) ct )
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((( &( "input" ) )) # Ptr  |-> input)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "positions" ) )) # Ptr  |-> positions)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "all" ) )) # UInt  |-> all)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "p" ) )) # Int  |-> p)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ans" ) )) # Int64  |-> ans)
-  **  (IntArray.full input size original )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
-  **  (IntArray.full positions m positions_data )
-  **  (IntArray.full values m values_data )
-  **  (Int64Array.seg out 0 i completed )
-  **  (Int64Array.undef_seg out i m )
-  **  ((( &( "n" ) )) # Int  |-> size)
-  **  ((( &( "pref" ) )) # Ptr  |-> PP)
-  **  ((( &( "suff" ) )) # Ptr  |-> SP)
-  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
-  **  ((( &( "len" ) )) # Ptr  |-> LP)
-  **  (IntArray.full PP (68 * size ) pr )
-  **  (IntArray.full SP (68 * size ) su )
-  **  (IntArray.full LP (4 * size ) ln )
-|--
-  “ ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) )) ”
-) \/
-(
-forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
-  (Int64Array.full CP (68 * size ) ct )
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((( &( "input" ) )) # Ptr  |-> input)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "positions" ) )) # Ptr  |-> positions)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "all" ) )) # UInt  |-> all)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "p" ) )) # Int  |-> p)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ans" ) )) # Int64  |-> ans)
-  **  (IntArray.full input size original )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
-  **  (IntArray.full positions m positions_data )
-  **  (IntArray.full values m values_data )
-  **  (Int64Array.seg out 0 i completed )
-  **  (Int64Array.undef_seg out i m )
-  **  ((( &( "n" ) )) # Int  |-> size)
-  **  ((( &( "pref" ) )) # Ptr  |-> PP)
-  **  ((( &( "suff" ) )) # Ptr  |-> SP)
-  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
-  **  ((( &( "len" ) )) # Ptr  |-> LP)
-  **  (IntArray.full PP (68 * size ) pr )
-  **  (IntArray.full SP (68 * size ) su )
-  **  (IntArray.full LP (4 * size ) ln )
-|--
-  “ ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) )) ”
-).
-
-Definition solver_safety_wit_15_split_goal_1 :=
-forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
-  (Int64Array.full CP (68 * size ) ct )
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((( &( "input" ) )) # Ptr  |-> input)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "positions" ) )) # Ptr  |-> positions)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "all" ) )) # UInt  |-> all)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "p" ) )) # Int  |-> p)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ans" ) )) # Int64  |-> ans)
-  **  (IntArray.full input size original )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
-  **  (IntArray.full positions m positions_data )
-  **  (IntArray.full values m values_data )
-  **  (Int64Array.seg out 0 i completed )
-  **  (Int64Array.undef_seg out i m )
-  **  ((( &( "n" ) )) # Int  |-> size)
-  **  ((( &( "pref" ) )) # Ptr  |-> PP)
-  **  ((( &( "suff" ) )) # Ptr  |-> SP)
-  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
-  **  ((( &( "len" ) )) # Ptr  |-> LP)
-  **  (IntArray.full PP (68 * size ) pr )
-  **  (IntArray.full SP (68 * size ) su )
-  **  (IntArray.full LP (4 * size ) ln )
-|--
-  “ ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) ) <= INT64_MAX) ”
-.
-
-Definition solver_safety_wit_15_split_goal_2 :=
-forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
-  (Int64Array.full CP (68 * size ) ct )
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((( &( "input" ) )) # Ptr  |-> input)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "positions" ) )) # Ptr  |-> positions)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "all" ) )) # UInt  |-> all)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "p" ) )) # Int  |-> p)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ans" ) )) # Int64  |-> ans)
-  **  (IntArray.full input size original )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
-  **  (IntArray.full positions m positions_data )
-  **  (IntArray.full values m values_data )
-  **  (Int64Array.seg out 0 i completed )
-  **  (Int64Array.undef_seg out i m )
-  **  ((( &( "n" ) )) # Int  |-> size)
-  **  ((( &( "pref" ) )) # Ptr  |-> PP)
-  **  ((( &( "suff" ) )) # Ptr  |-> SP)
-  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
-  **  ((( &( "len" ) )) # Ptr  |-> LP)
-  **  (IntArray.full PP (68 * size ) pr )
-  **  (IntArray.full SP (68 * size ) su )
-  **  (IntArray.full LP (4 * size ) ln )
-|--
-  “ ((INT64_MIN) <= (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) )) ”
-.
-
 Definition solver_safety_wit_16 :=
-(
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
   (Int64Array.full CP (68 * size ) ct )
   **  ((( &( "size" ) )) # Int  |-> size)
@@ -9169,7 +9503,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   **  ((( &( "b" ) )) # Int  |-> b)
   **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ans" ) )) # Int64  |-> ans)
+  **  ((( &( "ans" ) )) # Int64  |-> (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) ))
   **  (IntArray.full input size original )
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
@@ -9186,110 +9520,8 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   **  (IntArray.full SP (68 * size ) su )
   **  (IntArray.full LP (4 * size ) ln )
 |--
-  “ (((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) )) ”
-) \/
-(
-forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
-  (Int64Array.full CP (68 * size ) ct )
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((( &( "input" ) )) # Ptr  |-> input)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "positions" ) )) # Ptr  |-> positions)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "all" ) )) # UInt  |-> all)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "p" ) )) # Int  |-> p)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ans" ) )) # Int64  |-> ans)
-  **  (IntArray.full input size original )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
-  **  (IntArray.full positions m positions_data )
-  **  (IntArray.full values m values_data )
-  **  (Int64Array.seg out 0 i completed )
-  **  (Int64Array.undef_seg out i m )
-  **  ((( &( "n" ) )) # Int  |-> size)
-  **  ((( &( "pref" ) )) # Ptr  |-> PP)
-  **  ((( &( "suff" ) )) # Ptr  |-> SP)
-  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
-  **  ((( &( "len" ) )) # Ptr  |-> LP)
-  **  (IntArray.full PP (68 * size ) pr )
-  **  (IntArray.full SP (68 * size ) su )
-  **  (IntArray.full LP (4 * size ) ln )
-|--
-  “ (((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) )) ”
-).
-
-Definition solver_safety_wit_16_split_goal_1 :=
-forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
-  (Int64Array.full CP (68 * size ) ct )
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((( &( "input" ) )) # Ptr  |-> input)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "positions" ) )) # Ptr  |-> positions)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "all" ) )) # UInt  |-> all)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "p" ) )) # Int  |-> p)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ans" ) )) # Int64  |-> ans)
-  **  (IntArray.full input size original )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
-  **  (IntArray.full positions m positions_data )
-  **  (IntArray.full values m values_data )
-  **  (Int64Array.seg out 0 i completed )
-  **  (Int64Array.undef_seg out i m )
-  **  ((( &( "n" ) )) # Int  |-> size)
-  **  ((( &( "pref" ) )) # Ptr  |-> PP)
-  **  ((( &( "suff" ) )) # Ptr  |-> SP)
-  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
-  **  ((( &( "len" ) )) # Ptr  |-> LP)
-  **  (IntArray.full PP (68 * size ) pr )
-  **  (IntArray.full SP (68 * size ) su )
-  **  (IntArray.full LP (4 * size ) ln )
-|--
-  “ (((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) <= INT64_MAX) ”
-.
-
-Definition solver_safety_wit_16_split_goal_2 :=
-forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
-  (Int64Array.full CP (68 * size ) ct )
-  **  ((( &( "size" ) )) # Int  |-> size)
-  **  ((( &( "input" ) )) # Ptr  |-> input)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "positions" ) )) # Ptr  |-> positions)
-  **  ((( &( "values" ) )) # Ptr  |-> values)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "all" ) )) # UInt  |-> all)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "p" ) )) # Int  |-> p)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ans" ) )) # Int64  |-> ans)
-  **  (IntArray.full input size original )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
-  **  (IntArray.full positions m positions_data )
-  **  (IntArray.full values m values_data )
-  **  (Int64Array.seg out 0 i completed )
-  **  (Int64Array.undef_seg out i m )
-  **  ((( &( "n" ) )) # Int  |-> size)
-  **  ((( &( "pref" ) )) # Ptr  |-> PP)
-  **  ((( &( "suff" ) )) # Ptr  |-> SP)
-  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
-  **  ((( &( "len" ) )) # Ptr  |-> LP)
-  **  (IntArray.full PP (68 * size ) pr )
-  **  (IntArray.full SP (68 * size ) su )
-  **  (IntArray.full LP (4 * size ) ln )
-|--
-  “ ((INT64_MIN) <= ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) )) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_17 :=
@@ -9324,8 +9556,285 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   **  (IntArray.full SP (68 * size ) su )
   **  (IntArray.full LP (4 * size ) ln )
 |--
-  “ ((signed_last_nbits ((1 * (2^b) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^b) )) (32))) ”
+  “ ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) )) ”
+) \/
+(
+forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
+  (Int64Array.full CP (68 * size ) ct )
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "input" ) )) # Ptr  |-> input)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "positions" ) )) # Ptr  |-> positions)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "all" ) )) # UInt  |-> all)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ans" ) )) # Int64  |-> ans)
+  **  (IntArray.full input size original )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
+  **  (IntArray.full positions m positions_data )
+  **  (IntArray.full values m values_data )
+  **  (Int64Array.seg out 0 i completed )
+  **  (Int64Array.undef_seg out i m )
+  **  ((( &( "n" ) )) # Int  |-> size)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * size ) pr )
+  **  (IntArray.full SP (68 * size ) su )
+  **  (IntArray.full LP (4 * size ) ln )
+|--
+  “ ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) )) ”
+).
+
+Definition solver_safety_wit_17_split_goal_1 :=
+forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
+  (Int64Array.full CP (68 * size ) ct )
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "input" ) )) # Ptr  |-> input)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "positions" ) )) # Ptr  |-> positions)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "all" ) )) # UInt  |-> all)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ans" ) )) # Int64  |-> ans)
+  **  (IntArray.full input size original )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
+  **  (IntArray.full positions m positions_data )
+  **  (IntArray.full values m values_data )
+  **  (Int64Array.seg out 0 i completed )
+  **  (Int64Array.undef_seg out i m )
+  **  ((( &( "n" ) )) # Int  |-> size)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * size ) pr )
+  **  (IntArray.full SP (68 * size ) su )
+  **  (IntArray.full LP (4 * size ) ln )
+|--
+  “ ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) ) <= INT64_MAX) ”
+.
+
+Definition solver_safety_wit_17_split_goal_2 :=
+forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
+  (Int64Array.full CP (68 * size ) ct )
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "input" ) )) # Ptr  |-> input)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "positions" ) )) # Ptr  |-> positions)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "all" ) )) # UInt  |-> all)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ans" ) )) # Int64  |-> ans)
+  **  (IntArray.full input size original )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
+  **  (IntArray.full positions m positions_data )
+  **  (IntArray.full values m values_data )
+  **  (Int64Array.seg out 0 i completed )
+  **  (Int64Array.undef_seg out i m )
+  **  ((( &( "n" ) )) # Int  |-> size)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * size ) pr )
+  **  (IntArray.full SP (68 * size ) su )
+  **  (IntArray.full LP (4 * size ) ln )
+|--
+  “ ((INT64_MIN) <= (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) )) ”
+.
+
+Definition solver_safety_wit_18 :=
+(
+forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
+  (Int64Array.full CP (68 * size ) ct )
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "input" ) )) # Ptr  |-> input)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "positions" ) )) # Ptr  |-> positions)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "all" ) )) # UInt  |-> all)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ans" ) )) # Int64  |-> ans)
+  **  (IntArray.full input size original )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
+  **  (IntArray.full positions m positions_data )
+  **  (IntArray.full values m values_data )
+  **  (Int64Array.seg out 0 i completed )
+  **  (Int64Array.undef_seg out i m )
+  **  ((( &( "n" ) )) # Int  |-> size)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * size ) pr )
+  **  (IntArray.full SP (68 * size ) su )
+  **  (IntArray.full LP (4 * size ) ln )
+|--
+  “ (((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) )) ”
+) \/
+(
+forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
+  (Int64Array.full CP (68 * size ) ct )
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "input" ) )) # Ptr  |-> input)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "positions" ) )) # Ptr  |-> positions)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "all" ) )) # UInt  |-> all)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ans" ) )) # Int64  |-> ans)
+  **  (IntArray.full input size original )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
+  **  (IntArray.full positions m positions_data )
+  **  (IntArray.full values m values_data )
+  **  (Int64Array.seg out 0 i completed )
+  **  (Int64Array.undef_seg out i m )
+  **  ((( &( "n" ) )) # Int  |-> size)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * size ) pr )
+  **  (IntArray.full SP (68 * size ) su )
+  **  (IntArray.full LP (4 * size ) ln )
+|--
+  “ (((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) )) ”
+).
+
+Definition solver_safety_wit_18_split_goal_1 :=
+forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
+  (Int64Array.full CP (68 * size ) ct )
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "input" ) )) # Ptr  |-> input)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "positions" ) )) # Ptr  |-> positions)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "all" ) )) # UInt  |-> all)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ans" ) )) # Int64  |-> ans)
+  **  (IntArray.full input size original )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
+  **  (IntArray.full positions m positions_data )
+  **  (IntArray.full values m values_data )
+  **  (Int64Array.seg out 0 i completed )
+  **  (Int64Array.undef_seg out i m )
+  **  ((( &( "n" ) )) # Int  |-> size)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * size ) pr )
+  **  (IntArray.full SP (68 * size ) su )
+  **  (IntArray.full LP (4 * size ) ln )
+|--
+  “ (((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) <= INT64_MAX) ”
+.
+
+Definition solver_safety_wit_18_split_goal_2 :=
+forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
+  (Int64Array.full CP (68 * size ) ct )
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "input" ) )) # Ptr  |-> input)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "positions" ) )) # Ptr  |-> positions)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "all" ) )) # UInt  |-> all)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ans" ) )) # Int64  |-> ans)
+  **  (IntArray.full input size original )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
+  **  (IntArray.full positions m positions_data )
+  **  (IntArray.full values m values_data )
+  **  (Int64Array.seg out 0 i completed )
+  **  (Int64Array.undef_seg out i m )
+  **  ((( &( "n" ) )) # Int  |-> size)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * size ) pr )
+  **  (IntArray.full SP (68 * size ) su )
+  **  (IntArray.full LP (4 * size ) ln )
+|--
+  “ ((INT64_MIN) <= ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) )) ”
+.
+
+Definition solver_safety_wit_19 :=
+(
+forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
+  (Int64Array.full CP (68 * size ) ct )
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "input" ) )) # Ptr  |-> input)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "positions" ) )) # Ptr  |-> positions)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "all" ) )) # UInt  |-> all)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ans" ) )) # Int64  |-> ans)
+  **  (IntArray.full input size original )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
+  **  (IntArray.full positions m positions_data )
+  **  (IntArray.full values m values_data )
+  **  (Int64Array.seg out 0 i completed )
+  **  (Int64Array.undef_seg out i m )
+  **  ((( &( "n" ) )) # Int  |-> size)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * size ) pr )
+  **  (IntArray.full SP (68 * size ) su )
+  **  (IntArray.full LP (4 * size ) ln )
+|--
+  “ ((Z.shiftl 1 b) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 b)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (b <= 31) ”
   &&  “ (0 <= b) ”
 ) \/
@@ -9360,13 +9869,14 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   **  (IntArray.full SP (68 * size ) su )
   **  (IntArray.full LP (4 * size ) ln )
 |--
-  “ ((signed_last_nbits ((1 * (2^b) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^b) )) (32))) ”
+  “ ((Z.shiftl 1 b) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 b)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (b <= 31) ”
   &&  “ (0 <= b) ”
 ).
 
-Definition solver_safety_wit_17_split_goal_1 :=
+Definition solver_safety_wit_19_split_goal_1 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
   (Int64Array.full CP (68 * size ) ct )
   **  ((( &( "size" ) )) # Int  |-> size)
@@ -9397,10 +9907,10 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   **  (IntArray.full SP (68 * size ) su )
   **  (IntArray.full LP (4 * size ) ln )
 |--
-  “ ((signed_last_nbits ((1 * (2^b) )) (32)) <= INT_MAX) ”
+  “ ((Z.shiftl 1 b) <= ((2^31) - 1 )) ”
 .
 
-Definition solver_safety_wit_17_split_goal_2 :=
+Definition solver_safety_wit_19_split_goal_2 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
   (Int64Array.full CP (68 * size ) ct )
   **  ((( &( "size" ) )) # Int  |-> size)
@@ -9431,10 +9941,44 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   **  (IntArray.full SP (68 * size ) su )
   **  (IntArray.full LP (4 * size ) ln )
 |--
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^b) )) (32))) ”
+  “ ((-(2^31)) <= (Z.shiftl 1 b)) ”
 .
 
-Definition solver_safety_wit_17_split_goal_3 :=
+Definition solver_safety_wit_19_split_goal_3 :=
+forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
+  (Int64Array.full CP (68 * size ) ct )
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "input" ) )) # Ptr  |-> input)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "positions" ) )) # Ptr  |-> positions)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "all" ) )) # UInt  |-> all)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ans" ) )) # Int64  |-> ans)
+  **  (IntArray.full input size original )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
+  **  (IntArray.full positions m positions_data )
+  **  (IntArray.full values m values_data )
+  **  (Int64Array.seg out 0 i completed )
+  **  (Int64Array.undef_seg out i m )
+  **  ((( &( "n" ) )) # Int  |-> size)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * size ) pr )
+  **  (IntArray.full SP (68 * size ) su )
+  **  (IntArray.full LP (4 * size ) ln )
+|--
+  “ (0 <= 1) ”
+.
+
+Definition solver_safety_wit_19_split_goal_4 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
   (Int64Array.full CP (68 * size ) ct )
   **  ((( &( "size" ) )) # Int  |-> size)
@@ -9468,7 +10012,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   “ (b <= 31) ”
 .
 
-Definition solver_safety_wit_17_split_goal_4 :=
+Definition solver_safety_wit_19_split_goal_5 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
   (Int64Array.full CP (68 * size ) ct )
   **  ((( &( "size" ) )) # Int  |-> size)
@@ -9502,7 +10046,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   “ (0 <= b) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_20 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
   ((( &( "size" ) )) # Int  |-> size)
   **  ((( &( "input" ) )) # Ptr  |-> input)
@@ -9537,7 +10081,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= 4) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_21 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
   ((( &( "size" ) )) # Int  |-> size)
   **  ((( &( "input" ) )) # Ptr  |-> input)
@@ -9572,7 +10116,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_22 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
   (Int64Array.full CP (68 * size ) ct )
   **  ((( &( "size" ) )) # Int  |-> size)
@@ -9607,7 +10151,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_23 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b >= 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
   (Int64Array.seg out 0 (i + 1 ) ((@app Z) (completed) (((@cons Z) (ans) ((@nil Z))))) )
   **  (Int64Array.undef_seg out (i + 1 ) m )
@@ -9638,7 +10182,38 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_24 :=
+forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (b >= 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
+  (Int64Array.seg out 0 (i + 1 ) ((@app Z) (completed) (((@cons Z) (ans) ((@nil Z))))) )
+  **  (Int64Array.undef_seg out (i + 1 ) m )
+  **  ((( &( "size" ) )) # Int  |-> size)
+  **  ((( &( "input" ) )) # Ptr  |-> input)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "positions" ) )) # Ptr  |-> positions)
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "all" ) )) # UInt  |-> all)
+  **  (IntArray.full input size original )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
+  **  (IntArray.full positions m positions_data )
+  **  (IntArray.full values m values_data )
+  **  ((( &( "n" ) )) # Int  |-> size)
+  **  ((( &( "pref" ) )) # Ptr  |-> PP)
+  **  ((( &( "suff" ) )) # Ptr  |-> SP)
+  **  ((( &( "cnt" ) )) # Ptr  |-> CP)
+  **  ((( &( "len" ) )) # Ptr  |-> LP)
+  **  (IntArray.full PP (68 * size ) pr )
+  **  (IntArray.full SP (68 * size ) su )
+  **  (Int64Array.full CP (68 * size ) ct )
+  **  (IntArray.full LP (4 * size ) ln )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_25 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (final_values: (@list Z)) (final_prefix: (@list Z)) (final_suffix: (@list Z)) (final_counts: (@list Z)) (final_lengths: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (LP: Z) (result: (@list Z)) (i: Z) (all: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size ))) (PreH10 : (((@Zlength Z) (original)) = size)) (PreH11 : (((@Zlength Z) (final_values)) = size)) (PreH12 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH13 : (((@Zlength Z) (positions_data)) = m)) (PreH14 : (((@Zlength Z) (values_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k final_values 0)) /\ ((Znth k final_values 0) <= 100000)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH17 : (P073Layout size 1 0 size )) (PreH18 : (P073Tree size 1 0 size final_values final_prefix final_suffix final_counts final_lengths )) (PreH19 : (P073BufferBounds size final_prefix final_suffix final_counts final_lengths )) (PreH20 : (P073History original updates i final_values result )),
   ((( &( "size" ) )) # Int  |-> size)
   **  ((( &( "input" ) )) # Ptr  |-> input)
@@ -9662,7 +10237,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_26 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (final_values: (@list Z)) (final_prefix: (@list Z)) (final_suffix: (@list Z)) (final_counts: (@list Z)) (final_lengths: (@list Z)) (PP: Z) (SP: Z) (CP: Z) (result: (@list Z)) (i: Z) (all: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size ))) (PreH10 : (((@Zlength Z) (original)) = size)) (PreH11 : (((@Zlength Z) (final_values)) = size)) (PreH12 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH13 : (((@Zlength Z) (positions_data)) = m)) (PreH14 : (((@Zlength Z) (values_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k final_values 0)) /\ ((Znth k final_values 0) <= 100000)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH17 : (P073Layout size 1 0 size )) (PreH18 : (P073Tree size 1 0 size final_values final_prefix final_suffix final_counts final_lengths )) (PreH19 : (P073BufferBounds size final_prefix final_suffix final_counts final_lengths )) (PreH20 : (P073History original updates i final_values result )),
   ((( &( "size" ) )) # Int  |-> size)
   **  ((( &( "input" ) )) # Ptr  |-> input)
@@ -9686,7 +10261,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_27 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (final_values: (@list Z)) (final_prefix: (@list Z)) (final_suffix: (@list Z)) (final_counts: (@list Z)) (final_lengths: (@list Z)) (PP: Z) (CP: Z) (result: (@list Z)) (i: Z) (all: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size ))) (PreH10 : (((@Zlength Z) (original)) = size)) (PreH11 : (((@Zlength Z) (final_values)) = size)) (PreH12 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH13 : (((@Zlength Z) (positions_data)) = m)) (PreH14 : (((@Zlength Z) (values_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k final_values 0)) /\ ((Znth k final_values 0) <= 100000)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH17 : (P073Layout size 1 0 size )) (PreH18 : (P073Tree size 1 0 size final_values final_prefix final_suffix final_counts final_lengths )) (PreH19 : (P073BufferBounds size final_prefix final_suffix final_counts final_lengths )) (PreH20 : (P073History original updates i final_values result )),
   ((( &( "size" ) )) # Int  |-> size)
   **  ((( &( "input" ) )) # Ptr  |-> input)
@@ -9710,7 +10285,7 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_28 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (input: Z) (m: Z) (positions: Z) (values: Z) (out: Z) (original: (@list Z)) (final_values: (@list Z)) (final_prefix: (@list Z)) (final_suffix: (@list Z)) (final_counts: (@list Z)) (final_lengths: (@list Z)) (CP: Z) (result: (@list Z)) (i: Z) (all: Z) (a: Z)  `(Inhabited (Z * Z)) (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size ))) (PreH10 : (((@Zlength Z) (original)) = size)) (PreH11 : (((@Zlength Z) (final_values)) = size)) (PreH12 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH13 : (((@Zlength Z) (positions_data)) = m)) (PreH14 : (((@Zlength Z) (values_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k final_values 0)) /\ ((Znth k final_values 0) <= 100000)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH17 : (P073Layout size 1 0 size )) (PreH18 : (P073Tree size 1 0 size final_values final_prefix final_suffix final_counts final_lengths )) (PreH19 : (P073BufferBounds size final_prefix final_suffix final_counts final_lengths )) (PreH20 : (P073History original updates i final_values result )),
   ((( &( "size" ) )) # Int  |-> size)
   **  ((( &( "input" ) )) # Ptr  |-> input)
@@ -9774,18 +10349,12 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   TT && emp 
 |--
   “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0)))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k initial_a 0)) /\ ((Znth k initial_a 0) <= 100000))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (m: Z)  `(Inhabited (Z * Z)) (PreH1 : (1 <= ((@Zlength Z) (initial_a)))) (PreH2 : (((@Zlength Z) (initial_a)) <= 100000)) (PreH3 : (1 <= ((@Zlength (Z * Z)) (updates)))) (PreH4 : (((@Zlength (Z * Z)) (updates)) <= 100000)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (initial_a)))) -> ((0 <= (Znth i initial_a 0)) /\ ((Znth i initial_a 0) <= 100000)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (Z * Z)) (updates)))) -> (((0 <= ((@fst Z Z) ((Znth i updates inhabitant)))) /\ (((@fst Z Z) ((Znth i updates inhabitant))) < ((@Zlength Z) (initial_a)))) /\ ((0 <= ((@snd Z Z) ((Znth i updates inhabitant)))) /\ (((@snd Z Z) ((Znth i updates inhabitant))) <= 100000))))) (PreH7 : (size = ((@Zlength Z) (initial_a)))) (PreH8 : (m = ((@Zlength (Z * Z)) (updates)))) (PreH9 : (((@Zlength Z) (positions_data)) = m)) (PreH10 : (((@Zlength Z) (values_data)) = m)) (PreH11 : forall (i : Z), (((0 <= i) /\ (i < m)) -> ((((@fst Z Z) ((Znth i updates inhabitant))) = (Znth i positions_data 0)) /\ (((@snd Z Z) ((Znth i updates inhabitant))) = (Znth i values_data 0))))),
   forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))
-.
-
-Definition solver_entail_wit_1_split_goal_2 :=
-forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (m: Z)  `(Inhabited (Z * Z)) (PreH1 : (1 <= ((@Zlength Z) (initial_a)))) (PreH2 : (((@Zlength Z) (initial_a)) <= 100000)) (PreH3 : (1 <= ((@Zlength (Z * Z)) (updates)))) (PreH4 : (((@Zlength (Z * Z)) (updates)) <= 100000)) (PreH5 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (initial_a)))) -> ((0 <= (Znth i initial_a 0)) /\ ((Znth i initial_a 0) <= 100000)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (Z * Z)) (updates)))) -> (((0 <= ((@fst Z Z) ((Znth i updates inhabitant)))) /\ (((@fst Z Z) ((Znth i updates inhabitant))) < ((@Zlength Z) (initial_a)))) /\ ((0 <= ((@snd Z Z) ((Znth i updates inhabitant)))) /\ (((@snd Z Z) ((Znth i updates inhabitant))) <= 100000))))) (PreH7 : (size = ((@Zlength Z) (initial_a)))) (PreH8 : (m = ((@Zlength (Z * Z)) (updates)))) (PreH9 : (((@Zlength Z) (positions_data)) = m)) (PreH10 : (((@Zlength Z) (values_data)) = m)) (PreH11 : forall (i : Z), (((0 <= i) /\ (i < m)) -> ((((@fst Z Z) ((Znth i updates inhabitant))) = (Znth i positions_data 0)) /\ (((@snd Z Z) ((Znth i updates inhabitant))) = (Znth i values_data 0))))),
-  forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k initial_a 0)) /\ ((Znth k initial_a 0) <= 100000)))
 .
 
 Definition solver_entail_wit_2 :=
@@ -10238,9 +10807,9 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   &&  “ (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr_2 su_2 ct_2 ln_2 ) ”
   &&  “ (P073BufferBounds size pr_2 su_2 ct_2 ln_2 ) ”
   &&  “ (P073History original updates i current completed ) ”
-  &&  “ ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) ) = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) ((b + 1 )))) ”
-  &&  “ (0 <= (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) )) ”
-  &&  “ ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) ) <= 655361553550000) ”
+  &&  “ ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) ) = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) ((b + 1 )))) ”
+  &&  “ (0 <= (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) )) ”
+  &&  “ ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) ) <= 655361553550000) ”
   &&  “ (((b + 1 ) < 17) -> ((0 <= ((((b + 1 ) * 4 ) * size ) + 1 )) /\ (((((b + 1 ) * 4 ) * size ) + 1 ) < (68 * size )))) ”
   &&  (IntArray.full input size original )
   **  (IntArray.full a size ((@replace_Znth Z) (p) (v) (current)) )
@@ -10263,9 +10832,9 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
   TT && emp 
 |--
   “ (((b + 1 ) < 17) -> ((0 <= ((((b + 1 ) * 4 ) * size ) + 1 )) /\ (((((b + 1 ) * 4 ) * size ) + 1 ) < (68 * size )))) ”
-  &&  “ ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) ) <= 655361553550000) ”
-  &&  “ (0 <= (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) )) ”
-  &&  “ ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) ) = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) ((b + 1 )))) ”
+  &&  “ ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) ) <= 655361553550000) ”
+  &&  “ (0 <= (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) )) ”
+  &&  “ ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) ) = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) ((b + 1 )))) ”
   &&  emp
 ).
 
@@ -10276,17 +10845,17 @@ forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list
 
 Definition solver_entail_wit_8_split_goal_2 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (m: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
-  ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) ) <= 655361553550000)
+  ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) ) <= 655361553550000)
 .
 
 Definition solver_entail_wit_8_split_goal_3 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (m: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
-  (0 <= (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) ))
+  (0 <= (ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) ))
 .
 
 Definition solver_entail_wit_8_split_goal_4 :=
 forall (initial_a: (@list Z)) (updates: (@list (Z * Z))) (positions_data: (@list Z)) (values_data: (@list Z)) (size: Z) (m: Z) (original: (@list Z)) (current: (@list Z)) (completed: (@list Z)) (pr: (@list Z)) (su: (@list Z)) (ct: (@list Z)) (ln: (@list Z)) (i: Z) (all: Z) (b: Z) (p: Z) (v: Z) (ans: Z)  `(Inhabited (Z * Z)) (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (0 <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size ))) (PreH10 : (0 <= b)) (PreH11 : (b <= 17)) (PreH12 : (0 <= p)) (PreH13 : (p < size)) (PreH14 : (0 <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data 0))) (PreH17 : (v = (Znth i values_data 0))) (PreH18 : (((@Zlength Z) (original)) = size)) (PreH19 : (((@Zlength Z) (current)) = size)) (PreH20 : (((@Zlength (Z * Z)) (updates)) = m)) (PreH21 : (((@Zlength Z) (positions_data)) = m)) (PreH22 : (((@Zlength Z) (values_data)) = m)) (PreH23 : forall (k : Z), (((0 <= k) /\ (k < size)) -> ((0 <= (Znth k current 0)) /\ ((Znth k current 0) <= 100000)))) (PreH24 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((((((0 <= ((@fst Z Z) ((Znth k updates inhabitant)))) /\ (((@fst Z Z) ((Znth k updates inhabitant))) < size)) /\ (0 <= ((@snd Z Z) ((Znth k updates inhabitant))))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) <= 100000)) /\ (((@fst Z Z) ((Znth k updates inhabitant))) = (Znth k positions_data 0))) /\ (((@snd Z Z) ((Znth k updates inhabitant))) = (Znth k values_data 0))))) (PreH25 : (P073Layout size 1 0 size )) (PreH26 : (P073Tree size 1 0 size ((@replace_Znth Z) (p) (v) (current)) pr su ct ln )) (PreH27 : (P073BufferBounds size pr su ct ln )) (PreH28 : (P073History original updates i current completed )) (PreH29 : (ans = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) (b)))) (PreH30 : (0 <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> ((0 <= (((b * 4 ) * size ) + 1 )) /\ ((((b * 4 ) * size ) + 1 ) < (68 * size ))))),
-  ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (signed_last_nbits ((Z.shiftl 1 b)) (32)) ) ) = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) ((b + 1 ))))
+  ((ans + ((Znth (((b * 4 ) * size ) + 1 ) ct 0) * (Z.shiftl 1 b) ) ) = (P073Weighted (((@replace_Znth Z) (p) (v) (current))) ((b + 1 ))))
 .
 
 Definition solver_entail_wit_9 :=
@@ -11535,6 +12104,10 @@ Axiom proof_of_pull_safety_wit_60 : pull_safety_wit_60.
 Axiom proof_of_pull_safety_wit_61 : pull_safety_wit_61.
 Axiom proof_of_pull_safety_wit_62 : pull_safety_wit_62.
 Axiom proof_of_pull_safety_wit_63 : pull_safety_wit_63.
+Axiom proof_of_pull_safety_wit_64 : pull_safety_wit_64.
+Axiom proof_of_pull_safety_wit_65 : pull_safety_wit_65.
+Axiom proof_of_pull_safety_wit_66 : pull_safety_wit_66.
+Axiom proof_of_pull_safety_wit_67 : pull_safety_wit_67.
 Axiom proof_of_pull_entail_wit_1 : pull_entail_wit_1.
 Axiom proof_of_pull_entail_wit_2 : pull_entail_wit_2.
 Axiom proof_of_pull_entail_wit_3_1 : pull_entail_wit_3_1.
@@ -11604,6 +12177,8 @@ Axiom proof_of_build_safety_wit_21 : build_safety_wit_21.
 Axiom proof_of_build_safety_wit_22 : build_safety_wit_22.
 Axiom proof_of_build_safety_wit_23 : build_safety_wit_23.
 Axiom proof_of_build_safety_wit_24 : build_safety_wit_24.
+Axiom proof_of_build_safety_wit_25 : build_safety_wit_25.
+Axiom proof_of_build_safety_wit_26 : build_safety_wit_26.
 Axiom proof_of_build_entail_wit_1 : build_entail_wit_1.
 Axiom proof_of_build_entail_wit_2_1 : build_entail_wit_2_1.
 Axiom proof_of_build_entail_wit_2_2 : build_entail_wit_2_2.
@@ -11639,6 +12214,7 @@ Axiom proof_of_update_safety_wit_16 : update_safety_wit_16.
 Axiom proof_of_update_safety_wit_17 : update_safety_wit_17.
 Axiom proof_of_update_safety_wit_18 : update_safety_wit_18.
 Axiom proof_of_update_safety_wit_19 : update_safety_wit_19.
+Axiom proof_of_update_safety_wit_20 : update_safety_wit_20.
 Axiom proof_of_update_entail_wit_1 : update_entail_wit_1.
 Axiom proof_of_update_entail_wit_2 : update_entail_wit_2.
 Axiom proof_of_update_return_wit_1 : update_return_wit_1.
@@ -11680,6 +12256,9 @@ Axiom proof_of_solver_safety_wit_22 : solver_safety_wit_22.
 Axiom proof_of_solver_safety_wit_23 : solver_safety_wit_23.
 Axiom proof_of_solver_safety_wit_24 : solver_safety_wit_24.
 Axiom proof_of_solver_safety_wit_25 : solver_safety_wit_25.
+Axiom proof_of_solver_safety_wit_26 : solver_safety_wit_26.
+Axiom proof_of_solver_safety_wit_27 : solver_safety_wit_27.
+Axiom proof_of_solver_safety_wit_28 : solver_safety_wit_28.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

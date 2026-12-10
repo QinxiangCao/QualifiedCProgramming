@@ -6,10 +6,11 @@ part of that surface as an input rather than something to redesign.  This module
 extracts exactly that surface so the controller can compare it before and after
 an annotation attempt.
 
-One rule governs every artifact: **a baseline entry must survive token-identical;
-new entries are unconstrained.**  Adding an ``Extern Coq`` declaration, importing
-another module, or proving a new lemma in the case lib is always allowed; editing
-one that existed at baseline is not.
+Baseline entries must survive token-identical. Rocq declarations and imports
+are separate entries, so new entries may be added without editing old ones.
+Isabelle retains an ordered theory prefix to protect contexts and name binding;
+only a body-free theory seed may extend its imports while retaining every old
+import in order. A nonempty Isabelle library keeps the exact prefix rule.
 
 The user hard-input freeze extracts the following surface (frozen when
 ``--freeze-spec`` names the owning function, or always for the shared surface):
@@ -18,7 +19,7 @@ The user hard-input freeze extracts the following surface (frozen when
 ``import_coq``    one entry per module in ``/*@ Import Coq Require Import ... */``
 ``specs``         one entry per function spec block, keyed ``<function>::<spec>``;
                   covers named specs and the ``<= other_spec`` refinement clause
-``lib``           one entry per top-level declaration in the case lib
+``lib``           Rocq declaration/import entries, or an Isabelle theory prefix
 
 """
 
@@ -124,13 +125,16 @@ def extract_c(source: str) -> dict[str, Any]:
     return {"extern_coq": extern, "import_coq": imports, "specs": specs}
 
 
-def extract_lib(text: str) -> dict[str, Any]:
+def extract_lib(text: str, *, backend: str = "rocq") -> dict[str, Any]:
     """Freeze every import block by its tokens, retaining a readable command.
 
     Imports sharing a final module and repeated commands with different trailing
     scope settings remain distinct. Identical copies remain harmless.
     """
 
+    if backend == "isabelle":
+        from isabelle_backend.tooling import library_surface
+        return library_surface(text)
     declarations: dict[str, str] = {}
     imports: dict[str, str] = {}
     for declaration in parse_lib_declarations(text):
@@ -169,11 +173,45 @@ def spec_freeze_findings(
 
     if not record or record.get("baseline") is None:
         return []
-    return compare(
+    findings = compare(
         record["baseline"],
         extract(c_file, lib_file),
         list(record.get("functions") or []) or None,
     )
+    for filename, baseline in record.get("isabelle_annotations", {}).items():
+        path = Path(filename)
+        current = isabelle_annotation_entries(path) if path.is_file() else {}
+        for key, expected in baseline.items():
+            same = current.get(key) == expected
+            if key == '@commands' and key in current:
+                old_order, new_order = json.loads(expected), json.loads(current[key])
+                same = new_order[:len(old_order)] == old_order
+            if not same:
+                findings.append({"section":"isabelle_annotations","entry":filename+":"+key,"kind":"changed-or-removed"})
+    return findings
+
+
+def isabelle_annotation_entries(path):
+    # Quoted C text and ordinary comments cannot introduce an annotation.
+    pattern = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|/\*@(?P<block>.*?)\*/|//@(?P<line>[^\n]*)|/\*.*?\*/|//[^\n]*', re.S)
+    entries = {}
+    commands = []
+    for match in pattern.finditer(Path(path).read_text(encoding="utf-8")):
+        body = match.group('block') if match.group('block') is not None else match.group('line')
+        if body is None: continue
+        body = normalize(body)
+        if body.startswith('Printing Isabelle Name '):
+            name, sep, target = body[len('Printing Isabelle Name '):].partition(':=')
+            if not sep: raise ValueError('invalid Isabelle name annotation')
+            key, value = 'name:'+name.strip(), target.strip()
+        elif body.startswith(('Import Isabelle ', 'Extern Coq ', 'include strategies ')):
+            key, value = body, body
+            if body.startswith('Import Isabelle '): commands.append(body)
+        else: continue
+        if key in entries and entries[key] != value: raise ValueError('conflicting Isabelle annotation: '+key)
+        entries[key] = value
+    if commands: entries['@commands'] = json.dumps(commands,ensure_ascii=True)
+    return entries
 
 
 def extract(
@@ -182,7 +220,8 @@ def extract(
     surface = extract_c(c_file.read_text(encoding="utf-8"))
     surface["lib"] = (
         extract_lib(
-            lib_file.read_text(encoding="utf-8")
+            lib_file.read_text(encoding="utf-8"),
+            backend="isabelle" if lib_file.suffix == ".thy" else "rocq",
         )
         if lib_file is not None and lib_file.is_file()
         else {}
@@ -228,6 +267,14 @@ def compare(
                 findings.append(
                     {"section": section, "entry": entry, "kind": "removed"}
                 )
+            elif (section == "lib.declarations" and key == "theory_prefix"
+                  and isinstance(after, str)):
+                from isabelle_backend.tooling import library_prefix_preserved
+                if library_prefix_preserved(before, after):
+                    continue
+                if after != before:
+                    findings.append({"section": section, "entry": entry, "kind": "changed",
+                                     "baseline": before, "current": after})
             elif after != before:
                 findings.append(
                     {

@@ -1,7 +1,8 @@
 ; Keep coqdep below the Windows process command-line limit.
-(coq.theory
+(rocq.theory
  (name SimpleC.EE.LLM_bench.Codeforces.examples_shard00)
  (theories
+  Stdlib
   SimpleC.EE.LLM_bench.Codeforces
   Algorithms
   AUXLib

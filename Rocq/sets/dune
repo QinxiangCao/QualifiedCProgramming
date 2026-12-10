@@ -1,7 +1,8 @@
 ; Converted from:
 ; - _CoqProject: -R Rocq/sets SetsClass
-(coq.theory
+(rocq.theory
  (name SetsClass)
+ (theories Stdlib)
  (modules (:standard \ Test)))
 
 (include_subdirs qualified)

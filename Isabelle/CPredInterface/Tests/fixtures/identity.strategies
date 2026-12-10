@@ -1,0 +1,13 @@
+id : 1
+priority : core(1)
+left : (?x : Z == ?x : Z) at 0
+right : (x == x) at 1
+action : left_erase(0);
+         right_erase(1);
+
+id : 2
+priority : core(2)
+left : store(?p : Z, I32, ?v : Z) at 0
+right : store(p, I32, v) at 1
+action : left_erase(0);
+         right_erase(1);

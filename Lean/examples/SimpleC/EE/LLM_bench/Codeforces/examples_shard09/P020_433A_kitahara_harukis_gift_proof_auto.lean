@@ -13,7 +13,7 @@ theorem proof_of_solver_safety_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
 theorem proof_of_solver_safety_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_goal.solver_safety_wit_3 := by
   sorry
 
-theorem proof_of_solver_safety_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_goal.solver_safety_wit_5 := by
+theorem proof_of_solver_safety_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_goal.solver_safety_wit_4 := by
   sorry
 
 theorem proof_of_solver_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_goal.solver_safety_wit_6 := by
@@ -68,6 +68,18 @@ theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples
   sorry
 
 theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_goal.solver_safety_wit_23 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_goal.solver_safety_wit_24 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_goal.solver_safety_wit_25 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_goal.solver_safety_wit_26 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_goal.solver_safety_wit_27 := by
   sorry
 
 theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_goal.solver_entail_wit_7 := by

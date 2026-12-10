@@ -32,37 +32,15 @@ theorem proof_of_solver_safety_wit_7 : solver_safety_wit_7 := by
     | exact proof_of_solver_safety_wit_7_split_goal_1 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
     | exact proof_of_solver_safety_wit_7_split_goal_2 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
 
-theorem proof_of_solver_safety_wit_10_split_goal_1 : solver_safety_wit_10_split_goal_1 := by
-  intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
-  dump_pre_spatial
-  unfold PaintScanState at *
-  change ((cy + 1) <= 2147483647)
-  omega
-
-theorem proof_of_solver_safety_wit_10_split_goal_2 : solver_safety_wit_10_split_goal_2 := by
-  intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
-  dump_pre_spatial
-  unfold PaintScanState at *
-  change (((-2147483648)) <= (cy + 1))
-  omega
-
-theorem proof_of_solver_safety_wit_10 : solver_safety_wit_10 := by
-  right
-  intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
-  split_pures
-  all_goals first
-    | exact proof_of_solver_safety_wit_10_split_goal_1 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
-    | exact proof_of_solver_safety_wit_10_split_goal_2 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
-
 theorem proof_of_solver_safety_wit_11_split_goal_1 : solver_safety_wit_11_split_goal_1 := by
-  intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   dump_pre_spatial
   unfold PaintScanState at *
   change ((cy + 1) <= 2147483647)
   omega
 
 theorem proof_of_solver_safety_wit_11_split_goal_2 : solver_safety_wit_11_split_goal_2 := by
-  intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   dump_pre_spatial
   unfold PaintScanState at *
   change (((-2147483648)) <= (cy + 1))
@@ -70,64 +48,81 @@ theorem proof_of_solver_safety_wit_11_split_goal_2 : solver_safety_wit_11_split_
 
 theorem proof_of_solver_safety_wit_11 : solver_safety_wit_11 := by
   right
+  intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  split_pures
+  all_goals first
+    | exact proof_of_solver_safety_wit_11_split_goal_1 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+    | exact proof_of_solver_safety_wit_11_split_goal_2 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+
+theorem proof_of_solver_safety_wit_13_split_goal_1 : solver_safety_wit_13_split_goal_1 := by
+  intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  dump_pre_spatial
+  unfold PaintScanState at *
+  change ((cy + 1) <= 2147483647)
+  omega
+
+theorem proof_of_solver_safety_wit_13_split_goal_2 : solver_safety_wit_13_split_goal_2 := by
+  intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  dump_pre_spatial
+  unfold PaintScanState at *
+  change (((-2147483648)) <= (cy + 1))
+  omega
+
+theorem proof_of_solver_safety_wit_13 : solver_safety_wit_13 := by
+  right
   intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_11_split_goal_1 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
-    | exact proof_of_solver_safety_wit_11_split_goal_2 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+    | exact proof_of_solver_safety_wit_13_split_goal_1 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+    | exact proof_of_solver_safety_wit_13_split_goal_2 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
 
-theorem proof_of_solver_safety_wit_17_split_goal_1 : solver_safety_wit_17_split_goal_1 := by
+theorem proof_of_solver_safety_wit_23_split_goal_1 : solver_safety_wit_23_split_goal_1 := by
   intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   dump_pre_spatial
   unfold PaintScanState at *
   change ((cx - cy) <= 2147483647)
   omega
 
-theorem proof_of_solver_safety_wit_17_split_goal_2 : solver_safety_wit_17_split_goal_2 := by
+theorem proof_of_solver_safety_wit_23_split_goal_2 : solver_safety_wit_23_split_goal_2 := by
   intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   dump_pre_spatial
   unfold PaintScanState at *
   change (((-2147483648)) <= (cx - cy))
   omega
 
-theorem proof_of_solver_safety_wit_17 : solver_safety_wit_17 := by
+theorem proof_of_solver_safety_wit_23 : solver_safety_wit_23 := by
   right
   intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_17_split_goal_1 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
-    | exact proof_of_solver_safety_wit_17_split_goal_2 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+    | exact proof_of_solver_safety_wit_23_split_goal_1 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+    | exact proof_of_solver_safety_wit_23_split_goal_2 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
 
-theorem proof_of_solver_safety_wit_19_split_goal_1 : solver_safety_wit_19_split_goal_1 := by
+theorem proof_of_solver_safety_wit_25_split_goal_1 : solver_safety_wit_25_split_goal_1 := by
   intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   dump_pre_spatial
   unfold PaintScanState at *
   change ((cy - cx) <= 2147483647)
   omega
 
-theorem proof_of_solver_safety_wit_19_split_goal_2 : solver_safety_wit_19_split_goal_2 := by
+theorem proof_of_solver_safety_wit_25_split_goal_2 : solver_safety_wit_25_split_goal_2 := by
   intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   dump_pre_spatial
   unfold PaintScanState at *
   change (((-2147483648)) <= (cy - cx))
   omega
 
-theorem proof_of_solver_safety_wit_19 : solver_safety_wit_19 := by
+theorem proof_of_solver_safety_wit_25 : solver_safety_wit_25 := by
   right
   intro input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_19_split_goal_1 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
-    | exact proof_of_solver_safety_wit_19_split_goal_2 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+    | exact proof_of_solver_safety_wit_25_split_goal_1 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+    | exact proof_of_solver_safety_wit_25_split_goal_2 input a_pre n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
 
 theorem proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1 := by
   intro input n_pre PreH1 PreH2 PreH3 PreH4
   exact paint_scan_state_init__scan_transitions input
-
-theorem proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2 := by
-  intro input n_pre PreH1 PreH2 PreH3 PreH4
-  intro k hk
-  exact PreH4 k (by omega)
 
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   right
@@ -137,7 +132,6 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   · split_pures <;> dump_pre_spatial
     all_goals first
       | exact proof_of_solver_entail_wit_1_split_goal_1 input n_pre PreH1 PreH2 PreH3 PreH4
-      | exact proof_of_solver_entail_wit_1_split_goal_2 input n_pre PreH1 PreH2 PreH3 PreH4
 
 theorem proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1 := by
   intro input n_pre i cy cx y x PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9

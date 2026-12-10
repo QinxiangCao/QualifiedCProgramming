@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import Coq.Reals.Reals.
+From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -382,7 +382,7 @@ Qed.
 
 
 
-Lemma proof_of_solver_reducedb_safety_wit_13 : solver_reducedb_safety_wit_13.
+Lemma proof_of_solver_reducedb_safety_wit_19 : solver_reducedb_safety_wit_19.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   msat_reducedb_open_state.
@@ -569,7 +569,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_clause_simplify_safety_wit_11 : clause_simplify_safety_wit_11.
+Lemma proof_of_clause_simplify_safety_wit_12 : clause_simplify_safety_wit_12.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   msat_clause_simplify_hdr_word_safety.

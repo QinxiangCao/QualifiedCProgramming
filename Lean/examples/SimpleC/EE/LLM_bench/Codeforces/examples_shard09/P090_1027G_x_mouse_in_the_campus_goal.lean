@@ -1366,6 +1366,45 @@ forall (PreH1 : (retval = 1)) (PreH2 : (retval = (Z.rem (Z.pow (x) ((Z.quot ord 
 
 noncomputable def order_safety_wit_14 : Prop :=
   forall (x0 : Int) (modulus0 : Int) (phi0 : Int) (x : Int) (modulus : Int) (phi : Int) (q : Int) (t : Int) (ord : Int) ,
+forall (PreH1 : ((Z.rem ord q) ≠ (0 : Int))) (PreH2 : (x0 = x)) (PreH3 : (modulus0 = modulus)) (PreH4 : (phi0 = phi)) (PreH5 : (1 < modulus)) (PreH6 : (modulus <= 100000000000000)) (PreH7 : (2 <= q)) (PreH8 : (q <= 10000000)) (PreH9 : ((0 : Int) < t)) (PreH10 : (t <= phi)) (PreH11 : ((0 : Int) < ord)) (PreH12 : (ord <= phi)) (PreH13 : (OrderStripStateEx x modulus phi q t ord)) ,
+  ((( &( "x" ) )) # UInt64 |-> (x))
+  ** ((( &( "modulus" ) )) # UInt64 |-> (modulus))
+  ** ((( &( "phi" ) )) # UInt64 |-> (phi))
+  ** ((( &( "q" ) )) # UInt64 |-> (q))
+  ** ((( &( "t" ) )) # UInt64 |-> (t))
+  ** ((( &( "ord" ) )) # UInt64 |-> (ord))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def order_safety_wit_15 : Prop :=
+  forall (x0 : Int) (modulus0 : Int) (phi0 : Int) (x : Int) (modulus : Int) (phi : Int) (q : Int) (t : Int) (ord : Int) (retval : Int) ,
+forall (PreH1 : (retval ≠ 1)) (PreH2 : (retval = (Z.rem (Z.pow (x) ((Z.quot ord q))) modulus))) (PreH3 : ((0 : Int) <= retval)) (PreH4 : (retval < modulus)) (PreH5 : ((Z.rem ord q) = (0 : Int))) (PreH6 : (x0 = x)) (PreH7 : (modulus0 = modulus)) (PreH8 : (phi0 = phi)) (PreH9 : (1 < modulus)) (PreH10 : (modulus <= 100000000000000)) (PreH11 : (2 <= q)) (PreH12 : (q <= 10000000)) (PreH13 : ((0 : Int) < t)) (PreH14 : (t <= phi)) (PreH15 : ((0 : Int) < ord)) (PreH16 : (ord <= phi)) (PreH17 : (OrderStripStateEx x modulus phi q t ord)) ,
+  ((( &( "x" ) )) # UInt64 |-> (x))
+  ** ((( &( "modulus" ) )) # UInt64 |-> (modulus))
+  ** ((( &( "phi" ) )) # UInt64 |-> (phi))
+  ** ((( &( "q" ) )) # UInt64 |-> (q))
+  ** ((( &( "t" ) )) # UInt64 |-> (t))
+  ** ((( &( "ord" ) )) # UInt64 |-> (ord))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def order_safety_wit_16 : Prop :=
+  forall (x0 : Int) (modulus0 : Int) (phi0 : Int) (x : Int) (modulus : Int) (phi : Int) (q : Int) (t : Int) (ord : Int) ,
+forall (PreH1 : ((Z.rem t q) ≠ (0 : Int))) (PreH2 : ((q * q) <= t)) (PreH3 : (x0 = x)) (PreH4 : (modulus0 = modulus)) (PreH5 : (phi0 = phi)) (PreH6 : (1 < modulus)) (PreH7 : (modulus <= 100000000000000)) (PreH8 : (2 <= q)) (PreH9 : (q <= 10000001)) (PreH10 : ((0 : Int) < t)) (PreH11 : (t <= phi)) (PreH12 : ((0 : Int) < ord)) (PreH13 : (ord <= phi)) (PreH14 : (OrderTrialStateEx x modulus phi q t ord)) ,
+  ((( &( "x" ) )) # UInt64 |-> (x))
+  ** ((( &( "modulus" ) )) # UInt64 |-> (modulus))
+  ** ((( &( "phi" ) )) # UInt64 |-> (phi))
+  ** ((( &( "q" ) )) # UInt64 |-> (q))
+  ** ((( &( "t" ) )) # UInt64 |-> (t))
+  ** ((( &( "ord" ) )) # UInt64 |-> (ord))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def order_safety_wit_17 : Prop :=
+  forall (x0 : Int) (modulus0 : Int) (phi0 : Int) (x : Int) (modulus : Int) (phi : Int) (q : Int) (t : Int) (ord : Int) ,
 forall (PreH1 : ((q * q) > t)) (PreH2 : (x0 = x)) (PreH3 : (modulus0 = modulus)) (PreH4 : (phi0 = phi)) (PreH5 : (1 < modulus)) (PreH6 : (modulus <= 100000000000000)) (PreH7 : (2 <= q)) (PreH8 : (q <= 10000001)) (PreH9 : ((0 : Int) < t)) (PreH10 : (t <= phi)) (PreH11 : ((0 : Int) < ord)) (PreH12 : (ord <= phi)) (PreH13 : (OrderTrialStateEx x modulus phi q t ord)) ,
   ((( &( "x" ) )) # UInt64 |-> (x))
   ** ((( &( "modulus" ) )) # UInt64 |-> (modulus))
@@ -1376,7 +1415,7 @@ forall (PreH1 : ((q * q) > t)) (PreH2 : (x0 = x)) (PreH3 : (modulus0 = modulus))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def order_safety_wit_15 : Prop :=
+noncomputable def order_safety_wit_18 : Prop :=
   forall (x0 : Int) (modulus0 : Int) (phi0 : Int) (x : Int) (modulus : Int) (phi : Int) (t : Int) (ord : Int) ,
 forall (PreH1 : (x0 = x)) (PreH2 : (modulus0 = modulus)) (PreH3 : (phi0 = phi)) (PreH4 : (1 < modulus)) (PreH5 : (modulus <= 100000000000000)) (PreH6 : (1 < t)) (PreH7 : (t <= phi)) (PreH8 : ((0 : Int) < ord)) (PreH9 : (ord <= phi)) (PreH10 : (OrderFinalStateEx x modulus phi t ord)) ,
   ((( &( "x" ) )) # UInt64 |-> (x))
@@ -1387,7 +1426,7 @@ forall (PreH1 : (x0 = x)) (PreH2 : (modulus0 = modulus)) (PreH3 : (phi0 = phi)) 
 |--
   “ (t ≠ (0 : Int)) ”
 
-noncomputable def order_safety_wit_16 : Prop :=
+noncomputable def order_safety_wit_19 : Prop :=
   forall (x0 : Int) (modulus0 : Int) (phi0 : Int) (x : Int) (modulus : Int) (phi : Int) (t : Int) (ord : Int) ,
 forall (PreH1 : (x0 = x)) (PreH2 : (modulus0 = modulus)) (PreH3 : (phi0 = phi)) (PreH4 : (1 < modulus)) (PreH5 : (modulus <= 100000000000000)) (PreH6 : (1 < t)) (PreH7 : (t <= phi)) (PreH8 : ((0 : Int) < ord)) (PreH9 : (ord <= phi)) (PreH10 : (OrderFinalStateEx x modulus phi t ord)) ,
   ((( &( "x" ) )) # UInt64 |-> (x))
@@ -1399,7 +1438,7 @@ forall (PreH1 : (x0 = x)) (PreH2 : (modulus0 = modulus)) (PreH3 : (phi0 = phi)) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def order_safety_wit_17 : Prop :=
+noncomputable def order_safety_wit_20 : Prop :=
   forall (x0 : Int) (modulus0 : Int) (phi0 : Int) (x : Int) (modulus : Int) (phi : Int) (t : Int) (ord : Int) ,
 forall (PreH1 : ((Z.rem ord t) = (0 : Int))) (PreH2 : (x0 = x)) (PreH3 : (modulus0 = modulus)) (PreH4 : (phi0 = phi)) (PreH5 : (1 < modulus)) (PreH6 : (modulus <= 100000000000000)) (PreH7 : (1 < t)) (PreH8 : (t <= phi)) (PreH9 : ((0 : Int) < ord)) (PreH10 : (ord <= phi)) (PreH11 : (OrderFinalStateEx x modulus phi t ord)) ,
   ((( &( "x" ) )) # UInt64 |-> (x))
@@ -1410,7 +1449,7 @@ forall (PreH1 : ((Z.rem ord t) = (0 : Int))) (PreH2 : (x0 = x)) (PreH3 : (modulu
 |--
   “ (t ≠ (0 : Int)) ”
 
-noncomputable def order_safety_wit_18 : Prop :=
+noncomputable def order_safety_wit_21 : Prop :=
   forall (x0 : Int) (modulus0 : Int) (phi0 : Int) (x : Int) (modulus : Int) (phi : Int) (t : Int) (ord : Int) (retval : Int) ,
 forall (PreH1 : (retval = (Z.rem (Z.pow (x) ((Z.quot ord t))) modulus))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval < modulus)) (PreH4 : ((Z.rem ord t) = (0 : Int))) (PreH5 : (x0 = x)) (PreH6 : (modulus0 = modulus)) (PreH7 : (phi0 = phi)) (PreH8 : (1 < modulus)) (PreH9 : (modulus <= 100000000000000)) (PreH10 : (1 < t)) (PreH11 : (t <= phi)) (PreH12 : ((0 : Int) < ord)) (PreH13 : (ord <= phi)) (PreH14 : (OrderFinalStateEx x modulus phi t ord)) ,
   ((( &( "x" ) )) # UInt64 |-> (x))
@@ -1422,7 +1461,7 @@ forall (PreH1 : (retval = (Z.rem (Z.pow (x) ((Z.quot ord t))) modulus))) (PreH2 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def order_safety_wit_19 : Prop :=
+noncomputable def order_safety_wit_22 : Prop :=
   forall (x0 : Int) (modulus0 : Int) (phi0 : Int) (x : Int) (modulus : Int) (phi : Int) (t : Int) (ord : Int) (retval : Int) ,
 forall (PreH1 : (retval = 1)) (PreH2 : (retval = (Z.rem (Z.pow (x) ((Z.quot ord t))) modulus))) (PreH3 : ((0 : Int) <= retval)) (PreH4 : (retval < modulus)) (PreH5 : ((Z.rem ord t) = (0 : Int))) (PreH6 : (x0 = x)) (PreH7 : (modulus0 = modulus)) (PreH8 : (phi0 = phi)) (PreH9 : (1 < modulus)) (PreH10 : (modulus <= 100000000000000)) (PreH11 : (1 < t)) (PreH12 : (t <= phi)) (PreH13 : ((0 : Int) < ord)) (PreH14 : (ord <= phi)) (PreH15 : (OrderFinalStateEx x modulus phi t ord)) ,
   ((( &( "x" ) )) # UInt64 |-> (x))
@@ -2404,6 +2443,28 @@ forall (PreH1 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH2 : (((@Zlen
   ** ((( &( "nf" ) )) # Int |-> (factor_count))
   ** ((( &( "x_" ) )) # UInt64 |-> (x_value))
   ** ((( &( "total_" ) )) # UInt64 |-> (current))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def walk_safety_wit_14 : Prop :=
+  forall (m : Int) (x_value : Int) (factor_count : Int) (before : Int) (pr_values : (List Int)) (pe_values : (List Int)) (i : Int) (d : Int) (phi : Int) (ord : Int) (current : Int) (e : Int) (p : Int) (g : Int) (ph : Int) (pk : Int) (o : Int) ,
+forall (PreH1 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH2 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < factor_count)) (PreH5 : (1 <= e)) (PreH6 : (e <= (Znth i pe_values (0 : Int)))) (PreH7 : (p = (Znth i pr_values (0 : Int)))) (PreH8 : ((0 : Int) < g)) (PreH9 : (WalkGlobalBounds m x_value)) (PreH10 : (WalkMachineBounds m d phi ord)) (PreH11 : ((0 : Int) < ord)) (PreH12 : (ValidFactorTable m pr_values pe_values)) (PreH13 : (PrefixChoice pr_values pe_values x_value i d phi ord)) (PreH14 : (WalkExponentState m p (e + 1) (Znth i pe_values (0 : Int)) pk ph)) (PreH15 : (WalkMachineBounds m (d * pk) (phi * ph) ((Z.quot ord g) * o))) (PreH16 : (PrimePowerTransition x_value d phi ord p e pk ph o g (d * pk) (phi * ph) ((Z.quot ord g) * o))) (PreH17 : (PrefixChoice pr_values pe_values x_value (i + 1) (d * pk) (phi * ph) ((Z.quot ord g) * o))) (PreH18 : (WalkBudget m current (WalkSuffix (pr_values) (pe_values) (x_value) ((i + 1)) ((d * pk))))) (PreH19 : (WalkPendingState pr_values pe_values m x_value i d before current e)) ,
+  (uint64Array.seg ( &( "pr" ) ) (0 : Int) factor_count pr_values)
+  ** (uint64Array.undef_seg ( &( "pr" ) ) factor_count 64)
+  ** (uint64Array.seg ( &( "pe" ) ) (0 : Int) factor_count pe_values)
+  ** (uint64Array.undef_seg ( &( "pe" ) ) factor_count 64)
+  ** ((( &( "nf" ) )) # Int |-> (factor_count))
+  ** ((( &( "x_" ) )) # UInt64 |-> (x_value))
+  ** ((( &( "total_" ) )) # UInt64 |-> ((current + (WalkSuffix (pr_values) (pe_values) (x_value) ((i + 1)) ((unsigned_last_nbits ((d * pk)) (64)))))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "d" ) )) # UInt64 |-> (d))
+  ** ((( &( "phi" ) )) # UInt64 |-> (phi))
+  ** ((( &( "ord" ) )) # UInt64 |-> (ord))
+  ** ((( &( "e" ) )) # UInt64 |-> (e))
+  ** ((( &( "p" ) )) # UInt64 |-> (p))
+  ** ((( &( "ph" ) )) # UInt64 |-> (ph))
+  ** ((( &( "pk" ) )) # UInt64 |-> (pk))
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
@@ -3671,6 +3732,64 @@ forall (PreH1 : ((Z.rem remainder p) ≠ (0 : Int))) (PreH2 : (2 <= m)) (PreH3 :
   “ ((INT_MIN) <= (factor_count + 1)) ”
 
 noncomputable def solver_safety_wit_11 : Prop :=
+  forall (m : Int) (x : Int) (factor_count : Int) (original_remainder : Int) (remainder : Int) (exponent : Int) (pr_values : (List Int)) (pe_values : (List Int)) (p : Int) ,
+forall (PreH1 : ((Z.rem remainder p) ≠ (0 : Int))) (PreH2 : (2 <= m)) (PreH3 : (m <= 100000000000000)) (PreH4 : (1 <= x)) (PreH5 : (x < m)) (PreH6 : (Pre m x)) (PreH7 : (2 <= p)) (PreH8 : (p <= 10000000)) (PreH9 : ((0 : Int) <= factor_count)) (PreH10 : (factor_count < 64)) (PreH11 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH12 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH13 : ((0 : Int) <= exponent)) (PreH14 : (exponent <= 47)) (PreH15 : (FactorMachineAtPrime m p original_remainder remainder exponent pr_values pe_values)) ,
+  ((( &( "m" ) )) # UInt64 |-> (m))
+  ** ((( &( "x" ) )) # UInt64 |-> (x))
+  ** ((( &( "p" ) )) # UInt64 |-> (p))
+  ** (uint64Array.seg ( &( "pr" ) ) (0 : Int) factor_count pr_values)
+  ** (uint64Array.seg ( &( "pr" ) ) factor_count (factor_count + 1) (p :: (@List.nil Int)))
+  ** (uint64Array.undef_seg ( &( "pr" ) ) (factor_count + 1) 64)
+  ** (uint64Array.seg ( &( "pe" ) ) (0 : Int) factor_count pe_values)
+  ** (uint64Array.seg ( &( "pe" ) ) factor_count (factor_count + 1) (exponent :: (@List.nil Int)))
+  ** (uint64Array.undef_seg ( &( "pe" ) ) (factor_count + 1) 64)
+  ** ((( &( "nf" ) )) # Int |-> (factor_count))
+  ** ((( &( "t" ) )) # UInt64 |-> (remainder))
+  ** ((( &( "x_" ) )) # UInt64 |->_)
+  ** ((( &( "total_" ) )) # UInt64 |->_)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
+  forall (m : Int) (x : Int) (factor_count : Int) (original_remainder : Int) (remainder : Int) (exponent : Int) (pr_values : (List Int)) (pe_values : (List Int)) (p : Int) ,
+forall (PreH1 : ((Z.rem remainder p) ≠ (0 : Int))) (PreH2 : (2 <= m)) (PreH3 : (m <= 100000000000000)) (PreH4 : (1 <= x)) (PreH5 : (x < m)) (PreH6 : (Pre m x)) (PreH7 : (2 <= p)) (PreH8 : (p <= 10000000)) (PreH9 : ((0 : Int) <= factor_count)) (PreH10 : (factor_count < 64)) (PreH11 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH12 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH13 : ((0 : Int) <= exponent)) (PreH14 : (exponent <= 47)) (PreH15 : (FactorMachineAtPrime m p original_remainder remainder exponent pr_values pe_values)) ,
+  ((( &( "m" ) )) # UInt64 |-> (m))
+  ** ((( &( "x" ) )) # UInt64 |-> (x))
+  ** ((( &( "p" ) )) # UInt64 |-> (p))
+  ** (uint64Array.seg ( &( "pr" ) ) (0 : Int) factor_count pr_values)
+  ** (uint64Array.seg ( &( "pr" ) ) factor_count (factor_count + 1) (p :: (@List.nil Int)))
+  ** (uint64Array.undef_seg ( &( "pr" ) ) (factor_count + 1) 64)
+  ** (uint64Array.seg ( &( "pe" ) ) (0 : Int) factor_count pe_values)
+  ** (uint64Array.seg ( &( "pe" ) ) factor_count (factor_count + 1) (exponent :: (@List.nil Int)))
+  ** (uint64Array.undef_seg ( &( "pe" ) ) (factor_count + 1) 64)
+  ** ((( &( "nf" ) )) # Int |-> ((factor_count + 1)))
+  ** ((( &( "t" ) )) # UInt64 |-> (remainder))
+  ** ((( &( "x_" ) )) # UInt64 |->_)
+  ** ((( &( "total_" ) )) # UInt64 |->_)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_13 : Prop :=
+  forall (m : Int) (x : Int) (factor_count : Int) (remainder : Int) (pr_values : (List Int)) (pe_values : (List Int)) (p : Int) ,
+forall (PreH1 : ((Z.rem remainder p) ≠ (0 : Int))) (PreH2 : ((p * p) <= remainder)) (PreH3 : (2 <= m)) (PreH4 : (m <= 100000000000000)) (PreH5 : (1 <= x)) (PreH6 : (x < m)) (PreH7 : (Pre m x)) (PreH8 : (2 <= p)) (PreH9 : (p <= 10000001)) (PreH10 : ((0 : Int) <= factor_count)) (PreH11 : (factor_count < 64)) (PreH12 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH13 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH14 : ((0 : Int) < remainder)) (PreH15 : (remainder <= m)) (PreH16 : (FactorMachineTrialState m p remainder pr_values pe_values)) ,
+  ((( &( "m" ) )) # UInt64 |-> (m))
+  ** ((( &( "x" ) )) # UInt64 |-> (x))
+  ** ((( &( "p" ) )) # UInt64 |-> (p))
+  ** (uint64Array.seg ( &( "pr" ) ) (0 : Int) factor_count pr_values)
+  ** (uint64Array.undef_seg ( &( "pr" ) ) factor_count 64)
+  ** (uint64Array.seg ( &( "pe" ) ) (0 : Int) factor_count pe_values)
+  ** (uint64Array.undef_seg ( &( "pe" ) ) factor_count 64)
+  ** ((( &( "nf" ) )) # Int |-> (factor_count))
+  ** ((( &( "t" ) )) # UInt64 |-> (remainder))
+  ** ((( &( "x_" ) )) # UInt64 |->_)
+  ** ((( &( "total_" ) )) # UInt64 |->_)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (m : Int) (x : Int) (factor_count : Int) (remainder : Int) (pr_values : (List Int)) (pe_values : (List Int)) (p : Int) ,
 forall (PreH1 : ((p * p) > remainder)) (PreH2 : (2 <= m)) (PreH3 : (m <= 100000000000000)) (PreH4 : (1 <= x)) (PreH5 : (x < m)) (PreH6 : (Pre m x)) (PreH7 : (2 <= p)) (PreH8 : (p <= 10000001)) (PreH9 : ((0 : Int) <= factor_count)) (PreH10 : (factor_count < 64)) (PreH11 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH12 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH13 : ((0 : Int) < remainder)) (PreH14 : (remainder <= m)) (PreH15 : (FactorMachineTrialState m p remainder pr_values pe_values)) ,
   ((( &( "m" ) )) # UInt64 |-> (m))
@@ -3687,7 +3806,7 @@ forall (PreH1 : ((p * p) > remainder)) (PreH2 : (2 <= m)) (PreH3 : (m <= 1000000
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (m : Int) (x : Int) (factor_count : Int) (remainder : Int) (pr_values : (List Int)) (pe_values : (List Int)) (p : Int) ,
 forall (PreH1 : (remainder > 1)) (PreH2 : ((p * p) > remainder)) (PreH3 : (2 <= m)) (PreH4 : (m <= 100000000000000)) (PreH5 : (1 <= x)) (PreH6 : (x < m)) (PreH7 : (Pre m x)) (PreH8 : (2 <= p)) (PreH9 : (p <= 10000001)) (PreH10 : ((0 : Int) <= factor_count)) (PreH11 : (factor_count < 64)) (PreH12 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH13 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH14 : ((0 : Int) < remainder)) (PreH15 : (remainder <= m)) (PreH16 : (FactorMachineTrialState m p remainder pr_values pe_values)) ,
   (uint64Array.seg ( &( "pr" ) ) (0 : Int) (factor_count + 1) (pr_values ++ (remainder :: (@List.nil Int))))
@@ -3704,7 +3823,7 @@ forall (PreH1 : (remainder > 1)) (PreH2 : ((p * p) > remainder)) (PreH3 : (2 <= 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (m : Int) (x : Int) (factor_count : Int) (remainder : Int) (pr_values : (List Int)) (pe_values : (List Int)) (p : Int) ,
 forall (PreH1 : (remainder > 1)) (PreH2 : ((p * p) > remainder)) (PreH3 : (2 <= m)) (PreH4 : (m <= 100000000000000)) (PreH5 : (1 <= x)) (PreH6 : (x < m)) (PreH7 : (Pre m x)) (PreH8 : (2 <= p)) (PreH9 : (p <= 10000001)) (PreH10 : ((0 : Int) <= factor_count)) (PreH11 : (factor_count < 64)) (PreH12 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH13 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH14 : ((0 : Int) < remainder)) (PreH15 : (remainder <= m)) (PreH16 : (FactorMachineTrialState m p remainder pr_values pe_values)) ,
   (uint64Array.seg ( &( "pe" ) ) (0 : Int) (factor_count + 1) (pe_values ++ (1 :: (@List.nil Int))))
@@ -3721,70 +3840,19 @@ forall (PreH1 : (remainder > 1)) (PreH2 : ((p * p) > remainder)) (PreH3 : (2 <= 
   “ ((factor_count + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (factor_count + 1)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
-  forall (m : Int) (x : Int) (factor_count : Int) (remainder : Int) (pr_values : (List Int)) (pe_values : (List Int)) ,
-forall (PreH1 : (2 <= m)) (PreH2 : (m <= 100000000000000)) (PreH3 : (1 <= x)) (PreH4 : (x < m)) (PreH5 : (Pre m x)) (PreH6 : ((0 : Int) <= factor_count)) (PreH7 : (factor_count <= 64)) (PreH8 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH9 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH10 : (ValidFactorTable m pr_values pe_values)) (PreH11 : (PrefixChoice pr_values pe_values x (0 : Int) 1 1 1)) (PreH12 : ((0 : Int) <= (WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)))) (PreH13 : ((WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)) <= m)) ,
-  ((( &( "m" ) )) # UInt64 |-> (m))
-  ** ((( &( "x" ) )) # UInt64 |-> (x))
-  ** (uint64Array.seg ( &( "pr" ) ) (0 : Int) factor_count pr_values)
-  ** (uint64Array.undef_seg ( &( "pr" ) ) factor_count 64)
-  ** (uint64Array.seg ( &( "pe" ) ) (0 : Int) factor_count pe_values)
-  ** (uint64Array.undef_seg ( &( "pe" ) ) factor_count 64)
-  ** ((( &( "nf" ) )) # Int |-> (factor_count))
-  ** ((( &( "t" ) )) # UInt64 |-> (remainder))
-  ** ((( &( "x_" ) )) # UInt64 |-> (x))
-  ** ((( &( "total_" ) )) # UInt64 |->_)
-|--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
-
-noncomputable def solver_safety_wit_15 : Prop :=
-  forall (m : Int) (x : Int) (factor_count : Int) (remainder : Int) (pr_values : (List Int)) (pe_values : (List Int)) ,
-forall (PreH1 : (2 <= m)) (PreH2 : (m <= 100000000000000)) (PreH3 : (1 <= x)) (PreH4 : (x < m)) (PreH5 : (Pre m x)) (PreH6 : ((0 : Int) <= factor_count)) (PreH7 : (factor_count <= 64)) (PreH8 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH9 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH10 : (ValidFactorTable m pr_values pe_values)) (PreH11 : (PrefixChoice pr_values pe_values x (0 : Int) 1 1 1)) (PreH12 : ((0 : Int) <= (WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)))) (PreH13 : ((WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)) <= m)) ,
-  ((( &( "m" ) )) # UInt64 |-> (m))
-  ** ((( &( "x" ) )) # UInt64 |-> (x))
-  ** (uint64Array.seg ( &( "pr" ) ) (0 : Int) factor_count pr_values)
-  ** (uint64Array.undef_seg ( &( "pr" ) ) factor_count 64)
-  ** (uint64Array.seg ( &( "pe" ) ) (0 : Int) factor_count pe_values)
-  ** (uint64Array.undef_seg ( &( "pe" ) ) factor_count 64)
-  ** ((( &( "nf" ) )) # Int |-> (factor_count))
-  ** ((( &( "t" ) )) # UInt64 |-> (remainder))
-  ** ((( &( "x_" ) )) # UInt64 |-> (x))
-  ** ((( &( "total_" ) )) # UInt64 |-> ((0 : Int)))
-|--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
-
-noncomputable def solver_safety_wit_16 : Prop :=
-  forall (m : Int) (x : Int) (factor_count : Int) (remainder : Int) (pr_values : (List Int)) (pe_values : (List Int)) ,
-forall (PreH1 : (2 <= m)) (PreH2 : (m <= 100000000000000)) (PreH3 : (1 <= x)) (PreH4 : (x < m)) (PreH5 : (Pre m x)) (PreH6 : ((0 : Int) <= factor_count)) (PreH7 : (factor_count <= 64)) (PreH8 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH9 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH10 : (ValidFactorTable m pr_values pe_values)) (PreH11 : (PrefixChoice pr_values pe_values x (0 : Int) 1 1 1)) (PreH12 : ((0 : Int) <= (WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)))) (PreH13 : ((WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)) <= m)) ,
-  ((( &( "m" ) )) # UInt64 |-> (m))
-  ** ((( &( "x" ) )) # UInt64 |-> (x))
-  ** (uint64Array.seg ( &( "pr" ) ) (0 : Int) factor_count pr_values)
-  ** (uint64Array.undef_seg ( &( "pr" ) ) factor_count 64)
-  ** (uint64Array.seg ( &( "pe" ) ) (0 : Int) factor_count pe_values)
-  ** (uint64Array.undef_seg ( &( "pe" ) ) factor_count 64)
-  ** ((( &( "nf" ) )) # Int |-> (factor_count))
-  ** ((( &( "t" ) )) # UInt64 |-> (remainder))
-  ** ((( &( "x_" ) )) # UInt64 |-> (x))
-  ** ((( &( "total_" ) )) # UInt64 |-> ((0 : Int)))
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
-
 noncomputable def solver_safety_wit_17 : Prop :=
-  forall (m : Int) (x : Int) (factor_count : Int) (remainder : Int) (pr_values : (List Int)) (pe_values : (List Int)) ,
-forall (PreH1 : (2 <= m)) (PreH2 : (m <= 100000000000000)) (PreH3 : (1 <= x)) (PreH4 : (x < m)) (PreH5 : (Pre m x)) (PreH6 : ((0 : Int) <= factor_count)) (PreH7 : (factor_count <= 64)) (PreH8 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH9 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH10 : (ValidFactorTable m pr_values pe_values)) (PreH11 : (PrefixChoice pr_values pe_values x (0 : Int) 1 1 1)) (PreH12 : ((0 : Int) <= (WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)))) (PreH13 : ((WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)) <= m)) ,
-  ((( &( "m" ) )) # UInt64 |-> (m))
+  forall (m : Int) (x : Int) (factor_count : Int) (remainder : Int) (pr_values : (List Int)) (pe_values : (List Int)) (p : Int) ,
+forall (PreH1 : (remainder > 1)) (PreH2 : ((p * p) > remainder)) (PreH3 : (2 <= m)) (PreH4 : (m <= 100000000000000)) (PreH5 : (1 <= x)) (PreH6 : (x < m)) (PreH7 : (Pre m x)) (PreH8 : (2 <= p)) (PreH9 : (p <= 10000001)) (PreH10 : ((0 : Int) <= factor_count)) (PreH11 : (factor_count < 64)) (PreH12 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH13 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH14 : ((0 : Int) < remainder)) (PreH15 : (remainder <= m)) (PreH16 : (FactorMachineTrialState m p remainder pr_values pe_values)) ,
+  (uint64Array.seg ( &( "pe" ) ) (0 : Int) (factor_count + 1) (pe_values ++ (1 :: (@List.nil Int))))
+  ** (uint64Array.undef_seg ( &( "pe" ) ) (factor_count + 1) 64)
+  ** (uint64Array.seg ( &( "pr" ) ) (0 : Int) (factor_count + 1) (pr_values ++ (remainder :: (@List.nil Int))))
+  ** (uint64Array.undef_seg ( &( "pr" ) ) (factor_count + 1) 64)
+  ** ((( &( "m" ) )) # UInt64 |-> (m))
   ** ((( &( "x" ) )) # UInt64 |-> (x))
-  ** (uint64Array.seg ( &( "pr" ) ) (0 : Int) factor_count pr_values)
-  ** (uint64Array.undef_seg ( &( "pr" ) ) factor_count 64)
-  ** (uint64Array.seg ( &( "pe" ) ) (0 : Int) factor_count pe_values)
-  ** (uint64Array.undef_seg ( &( "pe" ) ) factor_count 64)
   ** ((( &( "nf" ) )) # Int |-> (factor_count))
   ** ((( &( "t" ) )) # UInt64 |-> (remainder))
-  ** ((( &( "x_" ) )) # UInt64 |-> (x))
-  ** ((( &( "total_" ) )) # UInt64 |-> ((0 : Int)))
+  ** ((( &( "x_" ) )) # UInt64 |->_)
+  ** ((( &( "total_" ) )) # UInt64 |->_)
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
@@ -3801,12 +3869,80 @@ forall (PreH1 : (2 <= m)) (PreH2 : (m <= 100000000000000)) (PreH3 : (1 <= x)) (P
   ** ((( &( "nf" ) )) # Int |-> (factor_count))
   ** ((( &( "t" ) )) # UInt64 |-> (remainder))
   ** ((( &( "x_" ) )) # UInt64 |-> (x))
+  ** ((( &( "total_" ) )) # UInt64 |->_)
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (m : Int) (x : Int) (factor_count : Int) (remainder : Int) (pr_values : (List Int)) (pe_values : (List Int)) ,
+forall (PreH1 : (2 <= m)) (PreH2 : (m <= 100000000000000)) (PreH3 : (1 <= x)) (PreH4 : (x < m)) (PreH5 : (Pre m x)) (PreH6 : ((0 : Int) <= factor_count)) (PreH7 : (factor_count <= 64)) (PreH8 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH9 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH10 : (ValidFactorTable m pr_values pe_values)) (PreH11 : (PrefixChoice pr_values pe_values x (0 : Int) 1 1 1)) (PreH12 : ((0 : Int) <= (WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)))) (PreH13 : ((WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)) <= m)) ,
+  ((( &( "m" ) )) # UInt64 |-> (m))
+  ** ((( &( "x" ) )) # UInt64 |-> (x))
+  ** (uint64Array.seg ( &( "pr" ) ) (0 : Int) factor_count pr_values)
+  ** (uint64Array.undef_seg ( &( "pr" ) ) factor_count 64)
+  ** (uint64Array.seg ( &( "pe" ) ) (0 : Int) factor_count pe_values)
+  ** (uint64Array.undef_seg ( &( "pe" ) ) factor_count 64)
+  ** ((( &( "nf" ) )) # Int |-> (factor_count))
+  ** ((( &( "t" ) )) # UInt64 |-> (remainder))
+  ** ((( &( "x_" ) )) # UInt64 |-> (x))
+  ** ((( &( "total_" ) )) # UInt64 |-> ((0 : Int)))
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
+  forall (m : Int) (x : Int) (factor_count : Int) (remainder : Int) (pr_values : (List Int)) (pe_values : (List Int)) ,
+forall (PreH1 : (2 <= m)) (PreH2 : (m <= 100000000000000)) (PreH3 : (1 <= x)) (PreH4 : (x < m)) (PreH5 : (Pre m x)) (PreH6 : ((0 : Int) <= factor_count)) (PreH7 : (factor_count <= 64)) (PreH8 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH9 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH10 : (ValidFactorTable m pr_values pe_values)) (PreH11 : (PrefixChoice pr_values pe_values x (0 : Int) 1 1 1)) (PreH12 : ((0 : Int) <= (WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)))) (PreH13 : ((WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)) <= m)) ,
+  ((( &( "m" ) )) # UInt64 |-> (m))
+  ** ((( &( "x" ) )) # UInt64 |-> (x))
+  ** (uint64Array.seg ( &( "pr" ) ) (0 : Int) factor_count pr_values)
+  ** (uint64Array.undef_seg ( &( "pr" ) ) factor_count 64)
+  ** (uint64Array.seg ( &( "pe" ) ) (0 : Int) factor_count pe_values)
+  ** (uint64Array.undef_seg ( &( "pe" ) ) factor_count 64)
+  ** ((( &( "nf" ) )) # Int |-> (factor_count))
+  ** ((( &( "t" ) )) # UInt64 |-> (remainder))
+  ** ((( &( "x_" ) )) # UInt64 |-> (x))
   ** ((( &( "total_" ) )) # UInt64 |-> ((0 : Int)))
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (m : Int) (x : Int) (factor_count : Int) (remainder : Int) (pr_values : (List Int)) (pe_values : (List Int)) ,
+forall (PreH1 : (2 <= m)) (PreH2 : (m <= 100000000000000)) (PreH3 : (1 <= x)) (PreH4 : (x < m)) (PreH5 : (Pre m x)) (PreH6 : ((0 : Int) <= factor_count)) (PreH7 : (factor_count <= 64)) (PreH8 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH9 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH10 : (ValidFactorTable m pr_values pe_values)) (PreH11 : (PrefixChoice pr_values pe_values x (0 : Int) 1 1 1)) (PreH12 : ((0 : Int) <= (WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)))) (PreH13 : ((WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)) <= m)) ,
+  ((( &( "m" ) )) # UInt64 |-> (m))
+  ** ((( &( "x" ) )) # UInt64 |-> (x))
+  ** (uint64Array.seg ( &( "pr" ) ) (0 : Int) factor_count pr_values)
+  ** (uint64Array.undef_seg ( &( "pr" ) ) factor_count 64)
+  ** (uint64Array.seg ( &( "pe" ) ) (0 : Int) factor_count pe_values)
+  ** (uint64Array.undef_seg ( &( "pe" ) ) factor_count 64)
+  ** ((( &( "nf" ) )) # Int |-> (factor_count))
+  ** ((( &( "t" ) )) # UInt64 |-> (remainder))
+  ** ((( &( "x_" ) )) # UInt64 |-> (x))
+  ** ((( &( "total_" ) )) # UInt64 |-> ((0 : Int)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_22 : Prop :=
+  forall (m : Int) (x : Int) (factor_count : Int) (remainder : Int) (pr_values : (List Int)) (pe_values : (List Int)) ,
+forall (PreH1 : (2 <= m)) (PreH2 : (m <= 100000000000000)) (PreH3 : (1 <= x)) (PreH4 : (x < m)) (PreH5 : (Pre m x)) (PreH6 : ((0 : Int) <= factor_count)) (PreH7 : (factor_count <= 64)) (PreH8 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH9 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH10 : (ValidFactorTable m pr_values pe_values)) (PreH11 : (PrefixChoice pr_values pe_values x (0 : Int) 1 1 1)) (PreH12 : ((0 : Int) <= (WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)))) (PreH13 : ((WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)) <= m)) ,
+  ((( &( "m" ) )) # UInt64 |-> (m))
+  ** ((( &( "x" ) )) # UInt64 |-> (x))
+  ** (uint64Array.seg ( &( "pr" ) ) (0 : Int) factor_count pr_values)
+  ** (uint64Array.undef_seg ( &( "pr" ) ) factor_count 64)
+  ** (uint64Array.seg ( &( "pe" ) ) (0 : Int) factor_count pe_values)
+  ** (uint64Array.undef_seg ( &( "pe" ) ) factor_count 64)
+  ** ((( &( "nf" ) )) # Int |-> (factor_count))
+  ** ((( &( "t" ) )) # UInt64 |-> (remainder))
+  ** ((( &( "x_" ) )) # UInt64 |-> (x))
+  ** ((( &( "total_" ) )) # UInt64 |-> ((0 : Int)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (m : Int) (x : Int) (factor_count : Int) (remainder : Int) (accumulator : Int) (pr_values : (List Int)) (pe_values : (List Int)) ,
 forall (PreH1 : (2 <= m)) (PreH2 : (m <= 100000000000000)) (PreH3 : (1 <= x)) (PreH4 : (x < m)) (PreH5 : (Pre m x)) (PreH6 : ((0 : Int) <= factor_count)) (PreH7 : (factor_count <= 64)) (PreH8 : (((@Zlength Int) (pr_values)) = factor_count)) (PreH9 : (((@Zlength Int) (pe_values)) = factor_count)) (PreH10 : (ValidFactorTable m pr_values pe_values)) (PreH11 : (accumulator = (WalkSuffix (pr_values) (pe_values) (x) ((0 : Int)) (1)))) (PreH12 : (CycleAnswer m x accumulator)) ,
   ((( &( "m" ) )) # UInt64 |-> (m))
@@ -4810,6 +4946,9 @@ structure VC_Correct : Type where
   proof_of_order_safety_wit_17 : order_safety_wit_17
   proof_of_order_safety_wit_18 : order_safety_wit_18
   proof_of_order_safety_wit_19 : order_safety_wit_19
+  proof_of_order_safety_wit_20 : order_safety_wit_20
+  proof_of_order_safety_wit_21 : order_safety_wit_21
+  proof_of_order_safety_wit_22 : order_safety_wit_22
   proof_of_order_partial_solve_wit_1 : order_partial_solve_wit_1
   proof_of_order_partial_solve_wit_2 : order_partial_solve_wit_2
   proof_of_walk_safety_wit_1 : walk_safety_wit_1
@@ -4824,6 +4963,7 @@ structure VC_Correct : Type where
   proof_of_walk_safety_wit_11 : walk_safety_wit_11
   proof_of_walk_safety_wit_12 : walk_safety_wit_12
   proof_of_walk_safety_wit_13 : walk_safety_wit_13
+  proof_of_walk_safety_wit_14 : walk_safety_wit_14
   proof_of_walk_partial_solve_wit_1 : walk_partial_solve_wit_1
   proof_of_walk_partial_solve_wit_2 : walk_partial_solve_wit_2
   proof_of_walk_partial_solve_wit_3 : walk_partial_solve_wit_3
@@ -4849,6 +4989,10 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_17 : solver_safety_wit_17
   proof_of_solver_safety_wit_18 : solver_safety_wit_18
   proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
+  proof_of_solver_safety_wit_23 : solver_safety_wit_23
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

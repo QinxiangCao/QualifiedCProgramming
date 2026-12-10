@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -36,7 +34,7 @@ Definition ChessCostPrefix
   even = sum (fun i : Z => 0 <= i < done)
              (fun i => Z.abs (Znth i sorted 0 - EvenTarget i)).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 Lemma ChessCostPrefix_zero :
   forall sorted, ChessCostPrefix sorted 0 0 0.

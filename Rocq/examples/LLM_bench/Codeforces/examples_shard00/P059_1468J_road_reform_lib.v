@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Relations.Relation_Operators.
+From Stdlib Require Import ZArith List Relation_Operators.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -43,7 +41,7 @@ Definition Spec (n k : Z) (roads : list (Z * Z * Z)) (out : Z) : Prop :=
         (snd (fst candidate)) (snd candidate))
     snd out.
 
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Permutation.
 Require AUXLib.ListLib.
 Import ListNotations.
 
@@ -222,7 +220,7 @@ Qed.
     It deliberately uses the same opaque structure-size and field-address
     operations as symbolic execution.  Consequently no numeric layout axiom
     (such as [sizeof Edge = 16]) is needed. *)
-Require Import Coq.Strings.String.
+From Stdlib Require Import String.
 From SimpleC.SL Require Import Mem SeparationLogic ArrayLib.
 
 Import naive_C_Rules.
@@ -308,8 +306,7 @@ Definition DSURootsPreserved (before after : list Z) : Prop :=
     Znth root after 0 = root.
 
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz Coq.Logic.PropExtensionality.
+From Stdlib Require Import Lia Psatz PropExtensionality.
 Lemma root_self__kruskal_transition : forall p x r,
   ParentRoot p x r -> ParentRoot p r r.
 Proof.

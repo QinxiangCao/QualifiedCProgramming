@@ -225,6 +225,19 @@ forall (PreH1 : (i = (0 : Int))) (PreH2 : (i >= (0 : Int))) (PreH3 : (n = ((@Zle
 
 noncomputable def solver_safety_wit_12 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (suffix : Int) (answer : Int) ,
+forall (PreH1 : (i = (0 : Int))) (PreH2 : (i >= (0 : Int))) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (1 <= ((@Zlength Int) (input)))) (PreH5 : (((@Zlength Int) (input)) <= 100000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (input)))) -> (((-100000000) <= (Znth j input (0 : Int))) ∧ ((Znth j input (0 : Int)) <= 100000000)))) (PreH7 : ((-1) <= i)) (PreH8 : (i < n)) (PreH9 : (((-100000000) * ((n - i) - 1)) <= suffix)) (PreH10 : (suffix <= (100000000 * ((n - i) - 1)))) (PreH11 : ((-10000000000000) <= answer)) (PreH12 : (((0 : Int) <= i) -> ((0 : Int) <= answer))) (PreH13 : (answer <= (((n - i) - 1) * 10000000000000))) (PreH14 : (suffix = (SuffixSum (input) ((i + 1))))) (PreH15 : (SuffixContributionSum input (i + 1) answer)) ,
+  (int64Array.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "suffix" ) )) # Int64 |-> ((suffix + (Znth i input (0 : Int)))))
+  ** ((( &( "answer" ) )) # Int64 |-> ((answer + (suffix + (Znth i input (0 : Int))))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_13 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (suffix : Int) (answer : Int) ,
 forall (PreH1 : ((suffix + (Znth i input (0 : Int))) > (0 : Int))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i >= (0 : Int))) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (1 <= ((@Zlength Int) (input)))) (PreH6 : (((@Zlength Int) (input)) <= 100000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (input)))) -> (((-100000000) <= (Znth j input (0 : Int))) ∧ ((Znth j input (0 : Int)) <= 100000000)))) (PreH8 : ((-1) <= i)) (PreH9 : (i < n)) (PreH10 : (((-100000000) * ((n - i) - 1)) <= suffix)) (PreH11 : (suffix <= (100000000 * ((n - i) - 1)))) (PreH12 : ((-10000000000000) <= answer)) (PreH13 : (((0 : Int) <= i) -> ((0 : Int) <= answer))) (PreH14 : (answer <= (((n - i) - 1) * 10000000000000))) (PreH15 : (suffix = (SuffixSum (input) ((i + 1))))) (PreH16 : (SuffixContributionSum input (i + 1) answer)) ,
   (int64Array.full a n input)
   ** ((( &( "a" ) )) # Ptr |-> (a))
@@ -236,7 +249,20 @@ forall (PreH1 : ((suffix + (Znth i input (0 : Int))) > (0 : Int))) (PreH2 : (i �
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (suffix : Int) (answer : Int) ,
+forall (PreH1 : ((suffix + (Znth i input (0 : Int))) > (0 : Int))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i >= (0 : Int))) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (1 <= ((@Zlength Int) (input)))) (PreH6 : (((@Zlength Int) (input)) <= 100000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (input)))) -> (((-100000000) <= (Znth j input (0 : Int))) ∧ ((Znth j input (0 : Int)) <= 100000000)))) (PreH8 : ((-1) <= i)) (PreH9 : (i < n)) (PreH10 : (((-100000000) * ((n - i) - 1)) <= suffix)) (PreH11 : (suffix <= (100000000 * ((n - i) - 1)))) (PreH12 : ((-10000000000000) <= answer)) (PreH13 : (((0 : Int) <= i) -> ((0 : Int) <= answer))) (PreH14 : (answer <= (((n - i) - 1) * 10000000000000))) (PreH15 : (suffix = (SuffixSum (input) ((i + 1))))) (PreH16 : (SuffixContributionSum input (i + 1) answer)) ,
+  (int64Array.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "suffix" ) )) # Int64 |-> ((suffix + (Znth i input (0 : Int)))))
+  ** ((( &( "answer" ) )) # Int64 |-> ((answer + (suffix + (Znth i input (0 : Int))))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (suffix : Int) (answer : Int) ,
 forall (PreH1 : ((suffix + (Znth i input (0 : Int))) <= (0 : Int))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i >= (0 : Int))) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (1 <= ((@Zlength Int) (input)))) (PreH6 : (((@Zlength Int) (input)) <= 100000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (input)))) -> (((-100000000) <= (Znth j input (0 : Int))) ∧ ((Znth j input (0 : Int)) <= 100000000)))) (PreH8 : ((-1) <= i)) (PreH9 : (i < n)) (PreH10 : (((-100000000) * ((n - i) - 1)) <= suffix)) (PreH11 : (suffix <= (100000000 * ((n - i) - 1)))) (PreH12 : ((-10000000000000) <= answer)) (PreH13 : (((0 : Int) <= i) -> ((0 : Int) <= answer))) (PreH14 : (answer <= (((n - i) - 1) * 10000000000000))) (PreH15 : (suffix = (SuffixSum (input) ((i + 1))))) (PreH16 : (SuffixContributionSum input (i + 1) answer)) ,
   (int64Array.full a n input)
@@ -248,6 +274,19 @@ forall (PreH1 : ((suffix + (Znth i input (0 : Int))) <= (0 : Int))) (PreH2 : (i 
 |--
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
+
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (suffix : Int) (answer : Int) ,
+forall (PreH1 : ((suffix + (Znth i input (0 : Int))) <= (0 : Int))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i >= (0 : Int))) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (1 <= ((@Zlength Int) (input)))) (PreH6 : (((@Zlength Int) (input)) <= 100000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (input)))) -> (((-100000000) <= (Znth j input (0 : Int))) ∧ ((Znth j input (0 : Int)) <= 100000000)))) (PreH8 : ((-1) <= i)) (PreH9 : (i < n)) (PreH10 : (((-100000000) * ((n - i) - 1)) <= suffix)) (PreH11 : (suffix <= (100000000 * ((n - i) - 1)))) (PreH12 : ((-10000000000000) <= answer)) (PreH13 : (((0 : Int) <= i) -> ((0 : Int) <= answer))) (PreH14 : (answer <= (((n - i) - 1) * 10000000000000))) (PreH15 : (suffix = (SuffixSum (input) ((i + 1))))) (PreH16 : (SuffixContributionSum input (i + 1) answer)) ,
+  (int64Array.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "suffix" ) )) # Int64 |-> ((suffix + (Znth i input (0 : Int)))))
+  ** ((( &( "answer" ) )) # Int64 |-> (answer))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -497,6 +536,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
   proof_of_solver_safety_wit_12 : solver_safety_wit_12
   proof_of_solver_safety_wit_13 : solver_safety_wit_13
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14
+  proof_of_solver_safety_wit_15 : solver_safety_wit_15
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1

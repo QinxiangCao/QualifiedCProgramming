@@ -172,13 +172,22 @@ theorem proof_of_solver_safety_wit_46 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_47 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_47 := by
   sorry
 
-theorem proof_of_solver_safety_wit_50 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_50 := by
+theorem proof_of_solver_safety_wit_48 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_48 := by
   sorry
 
-theorem proof_of_solver_safety_wit_55 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_55 := by
+theorem proof_of_solver_safety_wit_49 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_49 := by
   sorry
 
-theorem proof_of_solver_safety_wit_56 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_56 := by
+theorem proof_of_solver_safety_wit_52 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_52 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_57 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_57 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_58 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_58 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_59 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_safety_wit_59 := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal.solver_partial_solve_wit_1 := by

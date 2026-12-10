@@ -12,6 +12,249 @@ Local Open Scope sac.
 From SimpleC.Verification Require Import safeexec_strategy_goal.
 From SimpleC.Verification Require Import safeexec_strategy_proof.
 
+Module Specs.
+Module dijkstra_linked_forward_star_decrease_key.
+Definition low_level_spec : naive_C_Rules.Spec ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (g: G),
+ALL (head_values: (@list Z)),
+ALL (to_values: (@list Z)),
+ALL (weight_values: (@list Z)),
+ALL (next_values: (@list Z)),
+ALL (dist0: (@list Z)),
+ALL (X: (unit -> (state -> Prop))),
+HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) =>
+  (“ (graph_has_size g vertex_count ) ”
+  &&  “ (vertex_valid g source ) ”
+  &&  “ (nonnegative_edges g ) ”
+  &&  “ (0 < heap_capacity) ”
+  &&  “ (100000 <= heap_capacity) ”
+  &&  “ ((edge_count + 1 ) <= heap_capacity) ”
+  &&  “ (0 <= edge_count) ”
+  &&  “ (edge_count <= 100000) ”
+  &&  “ (dijkstra_dk_lfs_initial_refines g source head_values to_values weight_values next_values X ) ”
+  &&  “ (vector_shape dist0 ) ”
+  &&  “ (forward_star_model g edge_count head_values to_values weight_values next_values ) ”
+  &&  (IntArray.full head vertex_count head_values )
+  **  (IntArray.full to edge_count to_values )
+  **  (IntArray.full weight edge_count weight_values )
+  **  (IntArray.full next edge_count next_values )
+  **  (IntArray.full dist 10 dist0 )))
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) (_ : unit) =>
+  (EX (visited_out: (Z -> Prop))  (dist_out: (@list Z)) ,
+  “ ((@safeExec state unit) (graph_state_model (g) (visited_out) (dist_out)) ((@Monad.ret ( StateRelMonad.M  state) _ unit) (tt)) X ) ”
+  &&  (IntArray.full head vertex_count head_values )
+  **  (IntArray.full to edge_count to_values )
+  **  (IntArray.full weight edge_count weight_values )
+  **  (IntArray.full next edge_count next_values )
+  **  (IntArray.full dist 10 dist_out )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (g: G),
+ALL (dist0: (@list Z)),
+HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) =>
+  (“ (graph_has_size g vertex_count ) ”
+  &&  “ (vertex_valid g source ) ”
+  &&  “ (nonnegative_edges g ) ”
+  &&  “ (shortest_path_relaxation_bounded g source 1000000000 ) ”
+  &&  “ (0 < heap_capacity) ”
+  &&  “ (100000 <= heap_capacity) ”
+  &&  “ ((edge_count + 1 ) <= heap_capacity) ”
+  &&  “ (0 <= edge_count) ”
+  &&  “ (edge_count <= 100000) ”
+  &&  “ (vector_shape dist0 ) ”
+  &&  (GraphForwardStar.store_graph g edge_count head to weight next )
+  **  (IntArray.full dist 10 dist0 )))
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) (_ : unit) =>
+  (EX (dist_out: (@list Z)) ,
+  “ (dijkstra_shortest_dist g source dist_out ) ”
+  &&  (GraphForwardStar.store_graph g edge_count head to weight next )
+  **  (IntArray.full dist 10 dist_out )))
+  F.
+End dijkstra_linked_forward_star_decrease_key.
+Module dijkstra_linked_forward_star_init.
+Definition default : naive_C_Rules.Spec ([i32; i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (dist0: (@list Z)),
+HoareFun ([i32; i32;  * i32], void)%ctype
+  (fun '((_ as vertex_count), ((_ as source), (_ as dist))) =>
+  (“ (0 < vertex_count) ”
+  &&  “ (vertex_count <= 10) ”
+  &&  “ (0 <= source) ”
+  &&  “ (source < vertex_count) ”
+  &&  “ (vector_shape dist0 ) ”
+  &&  (IntArray.full dist 10 dist0 )))
+  (fun '((_ as vertex_count), ((_ as source), (_ as dist))) (_ : unit) =>
+  (EX (dist1: (@list Z)) ,
+  “ (dijkstra_init_dist vertex_count source dist1 ) ”
+  &&  (IntArray.full dist 10 dist1 )))
+  F.
+End dijkstra_linked_forward_star_init.
+Module pqdk_pop.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32; i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (M_before: partial_map),
+ALL (n: Z),
+ALL (capacity: Z),
+HoareFun ([ * i32;  * i32;  * i32;  * i32; i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_out), (_ as key_out))))))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= capacity) ”
+  &&  “ (capacity <= heap_capacity) ”
+  &&  ((size) # Int  |-> n)
+  **  (store_heap key data pos data_bound capacity M_before n )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)))
+  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_out), (_ as key_out))))))) (_ : unit) =>
+  (EX (popped: (Z * Z))  (key_out_v: Z)  (data_out_v: Z) ,
+  “ (key_out_v = (item_key (popped))) ”
+  &&  “ (data_out_v = (item_data (popped))) ”
+  &&  “ (partial_map_minimum M_before popped ) ”
+  &&  ((key_out) # Int  |-> key_out_v)
+  **  ((data_out) # Int  |-> data_out_v)
+  **  ((size) # Int  |-> (n - 1 ))
+  **  (store_heap key data pos data_bound capacity (partial_map_remove (M_before) ((item_data (popped)))) (n - 1 ) )))
+  F.
+End pqdk_pop.
+Module pqdk_update_or_push.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (M_before: partial_map),
+ALL (n: Z),
+ALL (capacity: Z),
+HoareFun ([ * i32;  * i32;  * i32;  * i32; i32; i32; i32], void)%ctype
+  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_x), (_ as key_x))))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < capacity) ”
+  &&  “ (capacity <= heap_capacity) ”
+  &&  “ (0 <= data_x) ”
+  &&  “ (data_x < data_bound) ”
+  &&  “ (partial_map_update_or_add_pre M_before data_x key_x ) ”
+  &&  ((size) # Int  |-> n)
+  **  (store_heap key data pos data_bound capacity M_before n )))
+  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_x), (_ as key_x))))))) (_ : unit) =>
+  (EX (n_after: Z) ,
+  “ (partial_map_update_or_add_size M_before n n_after data_x key_x ) ”
+  &&  ((size) # Int  |-> n_after)
+  **  (store_heap key data pos data_bound capacity (partial_map_update_or_add (M_before) (data_x) (key_x)) n_after )))
+  F.
+End pqdk_update_or_push.
+Module pqdk_decrease_key.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (M_before: partial_map),
+ALL (n: Z),
+ALL (capacity: Z),
+HoareFun ([ * i32;  * i32;  * i32;  * i32; i32; i32; i32], void)%ctype
+  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_x), (_ as key_x))))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= capacity) ”
+  &&  “ (capacity <= heap_capacity) ”
+  &&  “ (0 <= data_x) ”
+  &&  “ (data_x < data_bound) ”
+  &&  “ (partial_map_decrease_key_pre M_before data_x key_x ) ”
+  &&  ((size) # Int  |-> n)
+  **  (store_heap key data pos data_bound capacity M_before n )))
+  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_x), (_ as key_x))))))) (_ : unit) =>
+  (((size) # Int  |-> n)
+  **  (store_heap key data pos data_bound capacity (partial_map_update (M_before) (data_x) (key_x)) n )))
+  F.
+End pqdk_decrease_key.
+Module pqdk_push.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (M_before: partial_map),
+ALL (n: Z),
+ALL (capacity: Z),
+HoareFun ([ * i32;  * i32;  * i32;  * i32; i32; i32; i32], void)%ctype
+  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_x), (_ as key_x))))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < capacity) ”
+  &&  “ (capacity <= heap_capacity) ”
+  &&  “ (0 <= data_x) ”
+  &&  “ (data_x < data_bound) ”
+  &&  “ (partial_map_absent M_before data_x ) ”
+  &&  ((size) # Int  |-> n)
+  **  (store_heap key data pos data_bound capacity M_before n )))
+  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_x), (_ as key_x))))))) (_ : unit) =>
+  (((size) # Int  |-> (n + 1 ))
+  **  (store_heap key data pos data_bound capacity (partial_map_add (M_before) (data_x) (key_x)) (n + 1 ) )))
+  F.
+End pqdk_push.
+Module pqdk_sift_down.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (M_2: partial_map),
+ALL (capacity: Z),
+HoareFun ([ * i32;  * i32;  * i32; i32; i32; i32], void)%ctype
+  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as data_bound), ((_ as n), (_ as idx)))))) =>
+  (“ (0 <= idx) ”
+  &&  “ (idx < n) ”
+  &&  “ (n <= capacity) ”
+  &&  “ (capacity <= heap_capacity) ”
+  &&  (store_sift_down key data pos data_bound capacity M_2 n idx )))
+  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as data_bound), ((_ as n), (_ as idx)))))) (_ : unit) =>
+  ((store_heap key data pos data_bound capacity M_2 n )))
+  F.
+End pqdk_sift_down.
+Module pqdk_sift_up.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (M_2: partial_map),
+ALL (capacity: Z),
+HoareFun ([ * i32;  * i32;  * i32; i32; i32; i32], void)%ctype
+  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as data_bound), ((_ as n), (_ as idx)))))) =>
+  (“ (0 <= idx) ”
+  &&  “ (idx < n) ”
+  &&  “ (n <= capacity) ”
+  &&  “ (capacity <= heap_capacity) ”
+  &&  (store_sift_up key data pos data_bound capacity M_2 n idx )))
+  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as data_bound), ((_ as n), (_ as idx)))))) (_ : unit) =>
+  ((store_heap key data pos data_bound capacity M_2 n )))
+  F.
+End pqdk_sift_up.
+End Specs.
+
+Module FnPtrSpec.
+Module dijkstra_linked_forward_star_decrease_key.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "dijkstra_linked_forward_star_decrease_key" ) ) Specs.dijkstra_linked_forward_star_decrease_key.low_level_spec.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "dijkstra_linked_forward_star_decrease_key" ) ) Specs.dijkstra_linked_forward_star_decrease_key.high_level_spec.
+End dijkstra_linked_forward_star_decrease_key.
+Module dijkstra_linked_forward_star_init.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "dijkstra_linked_forward_star_init" ) ) Specs.dijkstra_linked_forward_star_init.default.
+End dijkstra_linked_forward_star_init.
+Module pqdk_pop.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pqdk_pop" ) ) Specs.pqdk_pop.default.
+End pqdk_pop.
+Module pqdk_update_or_push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pqdk_update_or_push" ) ) Specs.pqdk_update_or_push.default.
+End pqdk_update_or_push.
+Module pqdk_decrease_key.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pqdk_decrease_key" ) ) Specs.pqdk_decrease_key.default.
+End pqdk_decrease_key.
+Module pqdk_push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pqdk_push" ) ) Specs.pqdk_push.default.
+End pqdk_push.
+Module pqdk_sift_down.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pqdk_sift_down" ) ) Specs.pqdk_sift_down.default.
+End pqdk_sift_down.
+Module pqdk_sift_up.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pqdk_sift_up" ) ) Specs.pqdk_sift_up.default.
+End pqdk_sift_up.
+End FnPtrSpec.
+
 (*----- Function dijkstra_linked_forward_star_init -----*)
 
 Definition dijkstra_linked_forward_star_init_safety_wit_1 :=
@@ -63,6 +306,18 @@ forall (vertex_count: Z) (source: Z) (dist: Z) (dist_cur: (@list Z)) (i: Z)  (Pr
 .
 
 Definition dijkstra_linked_forward_star_init_safety_wit_5 :=
+forall (vertex_count: Z) (source: Z) (dist: Z) (dist_cur: (@list Z)) (i: Z)  (PreH1 : (i < 10)) (PreH2 : (0 < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : (0 <= source)) (PreH5 : (source < vertex_count)) (PreH6 : (0 <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur )),
+  (IntArray.full dist 10 ((@replace_Znth Z) (i) (1000000000) (dist_cur)) )
+  **  ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
+  **  ((( &( "source" ) )) # Int  |-> source)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition dijkstra_linked_forward_star_init_safety_wit_6 :=
 forall (vertex_count: Z) (source: Z) (dist: Z) (dist_cur: (@list Z)) (i: Z)  (PreH1 : (i >= 10)) (PreH2 : (0 < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : (0 <= source)) (PreH5 : (source < vertex_count)) (PreH6 : (0 <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur )),
   ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
   **  ((( &( "source" ) )) # Int  |-> source)
@@ -309,6 +564,31 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
 .
 
 Definition dijkstra_linked_forward_star_decrease_key_safety_wit_6 :=
+forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (dist_init: (@list Z)) (i: Z)  (PreH1 : (i < 10)) (PreH2 : (0 <= i)) (PreH3 : (i <= 10)) (PreH4 : (graph_has_size g vertex_count )) (PreH5 : (vertex_valid g source )) (PreH6 : (nonnegative_edges g )) (PreH7 : (0 < heap_capacity)) (PreH8 : (100000 <= heap_capacity)) (PreH9 : ((edge_count + 1 ) <= heap_capacity)) (PreH10 : (dijkstra_init_dist vertex_count source dist_init )) (PreH11 : (dijkstra_dk_lfs_initial_refines g source head_values to_values weight_values next_values X )) (PreH12 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
+  (IntArray.full ( &( "queue_pos" ) ) (i + 1 ) ((@app Z) (((@repeat_Z Z) ((-1)) (i))) (((@cons Z) ((-1)) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "queue_pos" ) ) (i + 1 ) 10 )
+  **  ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
+  **  ((( &( "source" ) )) # Int  |-> source)
+  **  ((( &( "edge_count" ) )) # Int  |-> edge_count)
+  **  ((( &( "head" ) )) # Ptr  |-> head)
+  **  ((( &( "to" ) )) # Ptr  |-> to)
+  **  ((( &( "weight" ) )) # Ptr  |-> weight)
+  **  ((( &( "next" ) )) # Ptr  |-> next)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full head vertex_count head_values )
+  **  (IntArray.full to edge_count to_values )
+  **  (IntArray.full weight edge_count weight_values )
+  **  (IntArray.full next edge_count next_values )
+  **  (IntArray.full dist 10 dist_init )
+  **  (IntArray.undef_seg (( &( "queue_key" ) ) + (0 * sizeof(INT))) 0 100000 )
+  **  (IntArray.undef_seg (( &( "queue_data" ) ) + (0 * sizeof(INT))) 0 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition dijkstra_linked_forward_star_decrease_key_safety_wit_7 :=
 forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (dist_init: (@list Z)) (i: Z)  (PreH1 : (i >= 10)) (PreH2 : (0 <= i)) (PreH3 : (i <= 10)) (PreH4 : (graph_has_size g vertex_count )) (PreH5 : (vertex_valid g source )) (PreH6 : (nonnegative_edges g )) (PreH7 : (0 < heap_capacity)) (PreH8 : (100000 <= heap_capacity)) (PreH9 : ((edge_count + 1 ) <= heap_capacity)) (PreH10 : (dijkstra_init_dist vertex_count source dist_init )) (PreH11 : (dijkstra_dk_lfs_initial_refines g source head_values to_values weight_values next_values X )) (PreH12 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
   ((( &( "queue_size" ) )) # Int  |->_)
   **  ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
@@ -328,28 +608,6 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
   **  (IntArray.undef_seg (( &( "queue_data" ) ) + (0 * sizeof(INT))) 0 100000 )
   **  (IntArray.full ( &( "queue_pos" ) ) i ((@repeat_Z Z) ((-1)) (i)) )
   **  (IntArray.undef_seg ( &( "queue_pos" ) ) i 10 )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition dijkstra_linked_forward_star_decrease_key_safety_wit_7 :=
-forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (visited_init: (Z -> Prop)) (dist_init: (@list Z)) (queue_map_initial_after: partial_map) (queue_size: Z)  (PreH1 : (queue_size = 0)) (PreH2 : (graph_has_size g vertex_count )) (PreH3 : (vertex_valid g source )) (PreH4 : (nonnegative_edges g )) (PreH5 : (0 < heap_capacity)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1 ) <= heap_capacity)) (PreH8 : (dijkstra_init_dist vertex_count source dist_init )) (PreH9 : (dijkstra_dk_lfs_initial_refines g source head_values to_values weight_values next_values X )) (PreH10 : (visited_set_empty visited_init )) (PreH11 : (queue_map_empty = partial_map_empty)) (PreH12 : (partial_map_absent queue_map_empty source )) (PreH13 : (dk_map_queue_push_result queue_map_empty queue_map_initial_after source 0 )) (PreH14 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
-  ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
-  **  ((( &( "source" ) )) # Int  |-> source)
-  **  ((( &( "edge_count" ) )) # Int  |-> edge_count)
-  **  ((( &( "head" ) )) # Ptr  |-> head)
-  **  ((( &( "to" ) )) # Ptr  |-> to)
-  **  ((( &( "weight" ) )) # Ptr  |-> weight)
-  **  ((( &( "next" ) )) # Ptr  |-> next)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist)
-  **  ((( &( "queue_size" ) )) # Int  |-> queue_size)
-  **  (IntArray.full head vertex_count head_values )
-  **  (IntArray.full to edge_count to_values )
-  **  (IntArray.full weight edge_count weight_values )
-  **  (IntArray.full next edge_count next_values )
-  **  (IntArray.full dist 10 dist_init )
-  **  (store_heap (( &( "queue_key" ) ) + (0 * sizeof(INT))) (( &( "queue_data" ) ) + (0 * sizeof(INT))) (( &( "queue_pos" ) ) + (0 * sizeof(INT))) 10 100000 queue_map_empty 0 )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -417,11 +675,33 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
   **  (IntArray.full dist 10 dist_init )
   **  (store_heap (( &( "queue_key" ) ) + (0 * sizeof(INT))) (( &( "queue_data" ) ) + (0 * sizeof(INT))) (( &( "queue_pos" ) ) + (0 * sizeof(INT))) 10 100000 queue_map_empty 0 )
 |--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition dijkstra_linked_forward_star_decrease_key_safety_wit_11 :=
+forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (visited_init: (Z -> Prop)) (dist_init: (@list Z)) (queue_map_initial_after: partial_map) (queue_size: Z)  (PreH1 : (queue_size = 0)) (PreH2 : (graph_has_size g vertex_count )) (PreH3 : (vertex_valid g source )) (PreH4 : (nonnegative_edges g )) (PreH5 : (0 < heap_capacity)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1 ) <= heap_capacity)) (PreH8 : (dijkstra_init_dist vertex_count source dist_init )) (PreH9 : (dijkstra_dk_lfs_initial_refines g source head_values to_values weight_values next_values X )) (PreH10 : (visited_set_empty visited_init )) (PreH11 : (queue_map_empty = partial_map_empty)) (PreH12 : (partial_map_absent queue_map_empty source )) (PreH13 : (dk_map_queue_push_result queue_map_empty queue_map_initial_after source 0 )) (PreH14 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
+  ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
+  **  ((( &( "source" ) )) # Int  |-> source)
+  **  ((( &( "edge_count" ) )) # Int  |-> edge_count)
+  **  ((( &( "head" ) )) # Ptr  |-> head)
+  **  ((( &( "to" ) )) # Ptr  |-> to)
+  **  ((( &( "weight" ) )) # Ptr  |-> weight)
+  **  ((( &( "next" ) )) # Ptr  |-> next)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
+  **  ((( &( "queue_size" ) )) # Int  |-> queue_size)
+  **  (IntArray.full head vertex_count head_values )
+  **  (IntArray.full to edge_count to_values )
+  **  (IntArray.full weight edge_count weight_values )
+  **  (IntArray.full next edge_count next_values )
+  **  (IntArray.full dist 10 dist_init )
+  **  (store_heap (( &( "queue_key" ) ) + (0 * sizeof(INT))) (( &( "queue_data" ) ) + (0 * sizeof(INT))) (( &( "queue_pos" ) ) + (0 * sizeof(INT))) 10 100000 queue_map_empty 0 )
+|--
   “ (10 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 10) ”
 .
 
-Definition dijkstra_linked_forward_star_decrease_key_safety_wit_11 :=
+Definition dijkstra_linked_forward_star_decrease_key_safety_wit_12 :=
 forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (visited_init: (Z -> Prop)) (dist_init: (@list Z)) (queue_map_initial_after: partial_map) (queue_size: Z)  (PreH1 : (queue_size = 0)) (PreH2 : (graph_has_size g vertex_count )) (PreH3 : (vertex_valid g source )) (PreH4 : (nonnegative_edges g )) (PreH5 : (0 < heap_capacity)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1 ) <= heap_capacity)) (PreH8 : (dijkstra_init_dist vertex_count source dist_init )) (PreH9 : (dijkstra_dk_lfs_initial_refines g source head_values to_values weight_values next_values X )) (PreH10 : (visited_set_empty visited_init )) (PreH11 : (queue_map_empty = partial_map_empty)) (PreH12 : (partial_map_absent queue_map_empty source )) (PreH13 : (dk_map_queue_push_result queue_map_empty queue_map_initial_after source 0 )) (PreH14 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
   ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
   **  ((( &( "source" ) )) # Int  |-> source)
@@ -443,33 +723,9 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition dijkstra_linked_forward_star_decrease_key_safety_wit_12 :=
+Definition dijkstra_linked_forward_star_decrease_key_safety_wit_13 :=
 forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (visited_cur: (Z -> Prop)) (dist_cur: (@list Z)) (queue_map: partial_map) (queue_size: Z)  (PreH1 : (0 <= queue_size)) (PreH2 : (queue_size <= 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1 ) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count )) (PreH6 : (vertex_valid g source )) (PreH7 : (nonnegative_edges g )) (PreH8 : (dijkstra_dk_map_loop_state g source visited_cur dist_cur queue_map )) (PreH9 : (dijkstra_dk_map_loop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_map X )) (PreH10 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
   ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
-  **  ((( &( "source" ) )) # Int  |-> source)
-  **  ((( &( "edge_count" ) )) # Int  |-> edge_count)
-  **  ((( &( "head" ) )) # Ptr  |-> head)
-  **  ((( &( "to" ) )) # Ptr  |-> to)
-  **  ((( &( "weight" ) )) # Ptr  |-> weight)
-  **  ((( &( "next" ) )) # Ptr  |-> next)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist)
-  **  ((( &( "queue_size" ) )) # Int  |-> queue_size)
-  **  (IntArray.full head vertex_count head_values )
-  **  (IntArray.full to edge_count to_values )
-  **  (IntArray.full weight edge_count weight_values )
-  **  (IntArray.full next edge_count next_values )
-  **  (IntArray.full dist 10 dist_cur )
-  **  (store_heap (( &( "queue_key" ) ) + (0 * sizeof(INT))) (( &( "queue_data" ) ) + (0 * sizeof(INT))) (( &( "queue_pos" ) ) + (0 * sizeof(INT))) 10 100000 queue_map queue_size )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition dijkstra_linked_forward_star_decrease_key_safety_wit_13 :=
-forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (dist_cur: (@list Z)) (queue_size: Z)  (PreH1 : (queue_size <> 0)) (PreH2 : (0 <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1 ) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count )) (PreH7 : (vertex_valid g source )) (PreH8 : (nonnegative_edges g )) (PreH9 : (dijkstra_dk_map_loop_state g source visited_cur dist_cur queue_map )) (PreH10 : (dijkstra_dk_map_loop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_map X )) (PreH11 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
-  ((( &( "cur_distance" ) )) # Int  |->_)
-  **  ((( &( "cur_vertex" ) )) # Int  |->_)
-  **  ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
   **  ((( &( "source" ) )) # Int  |-> source)
   **  ((( &( "edge_count" ) )) # Int  |-> edge_count)
   **  ((( &( "head" ) )) # Ptr  |-> head)
@@ -557,13 +813,15 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
   **  (IntArray.full dist 10 dist_cur )
   **  (store_heap (( &( "queue_key" ) ) + (0 * sizeof(INT))) (( &( "queue_data" ) ) + (0 * sizeof(INT))) (( &( "queue_pos" ) ) + (0 * sizeof(INT))) 10 100000 queue_map queue_size )
 |--
-  “ (10 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 10) ”
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition dijkstra_linked_forward_star_decrease_key_safety_wit_17 :=
-forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_edge: (@list Z)) (queue_map_2: partial_map) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z)  (PreH1 : (0 <= queue_size)) (PreH2 : (queue_size <= 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1 ) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count )) (PreH6 : (vertex_valid g source )) (PreH7 : (nonnegative_edges g )) (PreH8 : (0 <= cur_vertex)) (PreH9 : (cur_vertex < vertex_count)) (PreH10 : (0 <= cur_distance)) (PreH11 : (cur_distance <= 1000000000)) (PreH12 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH13 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_map_2 )) (PreH14 : (0 <= edge)) (PreH15 : (edge < edge_count)) (PreH16 : (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_map_2 X )) (PreH17 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
-  ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
+forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (dist_cur: (@list Z)) (queue_size: Z)  (PreH1 : (queue_size <> 0)) (PreH2 : (0 <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1 ) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count )) (PreH7 : (vertex_valid g source )) (PreH8 : (nonnegative_edges g )) (PreH9 : (dijkstra_dk_map_loop_state g source visited_cur dist_cur queue_map )) (PreH10 : (dijkstra_dk_map_loop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_map X )) (PreH11 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
+  ((( &( "cur_distance" ) )) # Int  |->_)
+  **  ((( &( "cur_vertex" ) )) # Int  |->_)
+  **  ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
   **  ((( &( "source" ) )) # Int  |-> source)
   **  ((( &( "edge_count" ) )) # Int  |-> edge_count)
   **  ((( &( "head" ) )) # Ptr  |-> head)
@@ -572,21 +830,19 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
   **  ((( &( "next" ) )) # Ptr  |-> next)
   **  ((( &( "dist" ) )) # Ptr  |-> dist)
   **  ((( &( "queue_size" ) )) # Int  |-> queue_size)
-  **  ((( &( "cur_vertex" ) )) # Int  |-> cur_vertex)
-  **  ((( &( "cur_distance" ) )) # Int  |-> cur_distance)
-  **  ((( &( "edge" ) )) # Int  |-> edge)
   **  (IntArray.full head vertex_count head_values )
   **  (IntArray.full to edge_count to_values )
   **  (IntArray.full weight edge_count weight_values )
   **  (IntArray.full next edge_count next_values )
-  **  (IntArray.full dist 10 dist_edge )
-  **  (store_heap (( &( "queue_key" ) ) + (0 * sizeof(INT))) (( &( "queue_data" ) ) + (0 * sizeof(INT))) (( &( "queue_pos" ) ) + (0 * sizeof(INT))) 10 100000 queue_map_2 queue_size )
+  **  (IntArray.full dist 10 dist_cur )
+  **  (store_heap (( &( "queue_key" ) ) + (0 * sizeof(INT))) (( &( "queue_data" ) ) + (0 * sizeof(INT))) (( &( "queue_pos" ) ) + (0 * sizeof(INT))) 10 100000 queue_map queue_size )
 |--
-  “ (1 <> (INT_MIN)) ”
+  “ (10 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 10) ”
 .
 
 Definition dijkstra_linked_forward_star_decrease_key_safety_wit_18 :=
-forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_edge: (@list Z)) (queue_map_2: partial_map) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z)  (PreH1 : (0 <= queue_size)) (PreH2 : (queue_size <= 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1 ) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count )) (PreH6 : (vertex_valid g source )) (PreH7 : (nonnegative_edges g )) (PreH8 : (0 <= cur_vertex)) (PreH9 : (cur_vertex < vertex_count)) (PreH10 : (0 <= cur_distance)) (PreH11 : (cur_distance <= 1000000000)) (PreH12 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH13 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_map_2 )) (PreH14 : (edge = (-1))) (PreH15 : (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_map_2 X )) (PreH16 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
+forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_edge: (@list Z)) (queue_map_2: partial_map) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z)  (PreH1 : (0 <= queue_size)) (PreH2 : (queue_size <= 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1 ) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count )) (PreH6 : (vertex_valid g source )) (PreH7 : (nonnegative_edges g )) (PreH8 : (0 <= cur_vertex)) (PreH9 : (cur_vertex < vertex_count)) (PreH10 : (0 <= cur_distance)) (PreH11 : (cur_distance <= 1000000000)) (PreH12 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH13 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_map_2 )) (PreH14 : (0 <= edge)) (PreH15 : (edge < edge_count)) (PreH16 : (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_map_2 X )) (PreH17 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
   ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
   **  ((( &( "source" ) )) # Int  |-> source)
   **  ((( &( "edge_count" ) )) # Int  |-> edge_count)
@@ -630,12 +886,11 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
   **  (IntArray.full dist 10 dist_edge )
   **  (store_heap (( &( "queue_key" ) ) + (0 * sizeof(INT))) (( &( "queue_data" ) ) + (0 * sizeof(INT))) (( &( "queue_pos" ) ) + (0 * sizeof(INT))) 10 100000 queue_map_2 queue_size )
 |--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
+  “ (1 <> (INT_MIN)) ”
 .
 
 Definition dijkstra_linked_forward_star_decrease_key_safety_wit_20 :=
-forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_edge: (@list Z)) (queue_map_2: partial_map) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z)  (PreH1 : (0 <= queue_size)) (PreH2 : (queue_size <= 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1 ) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count )) (PreH6 : (vertex_valid g source )) (PreH7 : (nonnegative_edges g )) (PreH8 : (0 <= cur_vertex)) (PreH9 : (cur_vertex < vertex_count)) (PreH10 : (0 <= cur_distance)) (PreH11 : (cur_distance <= 1000000000)) (PreH12 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH13 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_map_2 )) (PreH14 : (0 <= edge)) (PreH15 : (edge < edge_count)) (PreH16 : (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_map_2 X )) (PreH17 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
+forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_edge: (@list Z)) (queue_map_2: partial_map) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z)  (PreH1 : (0 <= queue_size)) (PreH2 : (queue_size <= 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1 ) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count )) (PreH6 : (vertex_valid g source )) (PreH7 : (nonnegative_edges g )) (PreH8 : (0 <= cur_vertex)) (PreH9 : (cur_vertex < vertex_count)) (PreH10 : (0 <= cur_distance)) (PreH11 : (cur_distance <= 1000000000)) (PreH12 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH13 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_map_2 )) (PreH14 : (edge = (-1))) (PreH15 : (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_map_2 X )) (PreH16 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
   ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
   **  ((( &( "source" ) )) # Int  |-> source)
   **  ((( &( "edge_count" ) )) # Int  |-> edge_count)
@@ -660,6 +915,31 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
 .
 
 Definition dijkstra_linked_forward_star_decrease_key_safety_wit_21 :=
+forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_edge: (@list Z)) (queue_map_2: partial_map) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z)  (PreH1 : (0 <= queue_size)) (PreH2 : (queue_size <= 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1 ) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count )) (PreH6 : (vertex_valid g source )) (PreH7 : (nonnegative_edges g )) (PreH8 : (0 <= cur_vertex)) (PreH9 : (cur_vertex < vertex_count)) (PreH10 : (0 <= cur_distance)) (PreH11 : (cur_distance <= 1000000000)) (PreH12 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH13 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_map_2 )) (PreH14 : (0 <= edge)) (PreH15 : (edge < edge_count)) (PreH16 : (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_map_2 X )) (PreH17 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
+  ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
+  **  ((( &( "source" ) )) # Int  |-> source)
+  **  ((( &( "edge_count" ) )) # Int  |-> edge_count)
+  **  ((( &( "head" ) )) # Ptr  |-> head)
+  **  ((( &( "to" ) )) # Ptr  |-> to)
+  **  ((( &( "weight" ) )) # Ptr  |-> weight)
+  **  ((( &( "next" ) )) # Ptr  |-> next)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
+  **  ((( &( "queue_size" ) )) # Int  |-> queue_size)
+  **  ((( &( "cur_vertex" ) )) # Int  |-> cur_vertex)
+  **  ((( &( "cur_distance" ) )) # Int  |-> cur_distance)
+  **  ((( &( "edge" ) )) # Int  |-> edge)
+  **  (IntArray.full head vertex_count head_values )
+  **  (IntArray.full to edge_count to_values )
+  **  (IntArray.full weight edge_count weight_values )
+  **  (IntArray.full next edge_count next_values )
+  **  (IntArray.full dist 10 dist_edge )
+  **  (store_heap (( &( "queue_key" ) ) + (0 * sizeof(INT))) (( &( "queue_data" ) ) + (0 * sizeof(INT))) (( &( "queue_pos" ) ) + (0 * sizeof(INT))) 10 100000 queue_map_2 queue_size )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition dijkstra_linked_forward_star_decrease_key_safety_wit_22 :=
 forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_edge: (@list Z)) (queue_map_2: partial_map) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z)  (PreH1 : (edge <> (-1))) (PreH2 : (0 <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1 ) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count )) (PreH7 : (vertex_valid g source )) (PreH8 : (nonnegative_edges g )) (PreH9 : (0 <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : (0 <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH14 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_map_2 )) (PreH15 : (edge = (-1))) (PreH16 : (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_map_2 X )) (PreH17 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
   ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
   **  ((( &( "source" ) )) # Int  |-> source)
@@ -683,7 +963,7 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
   “ False ”
 .
 
-Definition dijkstra_linked_forward_star_decrease_key_safety_wit_22 :=
+Definition dijkstra_linked_forward_star_decrease_key_safety_wit_23 :=
 forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_edge: (@list Z)) (queue_map_2: partial_map) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z)  (PreH1 : (edge = (-1))) (PreH2 : (0 <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1 ) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count )) (PreH7 : (vertex_valid g source )) (PreH8 : (nonnegative_edges g )) (PreH9 : (0 <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : (0 <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH14 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_map_2 )) (PreH15 : (0 <= edge)) (PreH16 : (edge < edge_count)) (PreH17 : (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_map_2 X )) (PreH18 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
   ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
   **  ((( &( "source" ) )) # Int  |-> source)
@@ -707,7 +987,7 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
   “ False ”
 .
 
-Definition dijkstra_linked_forward_star_decrease_key_safety_wit_23 :=
+Definition dijkstra_linked_forward_star_decrease_key_safety_wit_24 :=
 forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_edge: (@list Z)) (queue_map_2: partial_map) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z) (neighbor: Z) (edge_weight: Z)  (PreH1 : (0 <= queue_size)) (PreH2 : (queue_size <= 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1 ) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count )) (PreH6 : (vertex_valid g source )) (PreH7 : (nonnegative_edges g )) (PreH8 : (0 <= cur_vertex)) (PreH9 : (cur_vertex < vertex_count)) (PreH10 : (0 <= cur_distance)) (PreH11 : (cur_distance <= 1000000000)) (PreH12 : (0 <= edge)) (PreH13 : (edge < edge_count)) (PreH14 : (neighbor = ((@Znth Z) (edge) (to_values) (0)))) (PreH15 : (edge_weight = ((@Znth Z) (edge) (weight_values) (0)))) (PreH16 : (0 <= neighbor)) (PreH17 : (neighbor < vertex_count)) (PreH18 : (neighbor < 10)) (PreH19 : (0 <= edge_weight)) (PreH20 : (edge_weight <= 1000000000)) (PreH21 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH22 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_map_2 )) (PreH23 : (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_map_2 X )) (PreH24 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
   ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
   **  ((( &( "source" ) )) # Int  |-> source)
@@ -734,7 +1014,7 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition dijkstra_linked_forward_star_decrease_key_safety_wit_24 :=
+Definition dijkstra_linked_forward_star_decrease_key_safety_wit_25 :=
 forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_edge: (@list Z)) (queue_map_2: partial_map) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z) (neighbor: Z) (edge_weight: Z)  (PreH1 : (edge_weight < 0)) (PreH2 : (0 <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1 ) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count )) (PreH7 : (vertex_valid g source )) (PreH8 : (nonnegative_edges g )) (PreH9 : (0 <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : (0 <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : (0 <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Z) (edge) (to_values) (0)))) (PreH16 : (edge_weight = ((@Znth Z) (edge) (weight_values) (0)))) (PreH17 : (0 <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : (0 <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH23 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_map_2 )) (PreH24 : (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_map_2 X )) (PreH25 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
   ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
   **  ((( &( "source" ) )) # Int  |-> source)
@@ -760,7 +1040,7 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
   “ False ”
 .
 
-Definition dijkstra_linked_forward_star_decrease_key_safety_wit_25 :=
+Definition dijkstra_linked_forward_star_decrease_key_safety_wit_26 :=
 forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_edge: (@list Z)) (queue_map_2: partial_map) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z) (neighbor: Z) (edge_weight: Z)  (PreH1 : (edge_weight >= 0)) (PreH2 : (0 <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1 ) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count )) (PreH7 : (vertex_valid g source )) (PreH8 : (nonnegative_edges g )) (PreH9 : (0 <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : (0 <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : (0 <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Z) (edge) (to_values) (0)))) (PreH16 : (edge_weight = ((@Znth Z) (edge) (weight_values) (0)))) (PreH17 : (0 <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : (0 <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH23 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_map_2 )) (PreH24 : (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_map_2 X )) (PreH25 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
   ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
   **  ((( &( "source" ) )) # Int  |-> source)
@@ -787,7 +1067,7 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
   &&  “ ((INT_MIN) <= (1000000000 - edge_weight )) ”
 .
 
-Definition dijkstra_linked_forward_star_decrease_key_safety_wit_26 :=
+Definition dijkstra_linked_forward_star_decrease_key_safety_wit_27 :=
 forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_edge: (@list Z)) (queue_map_2: partial_map) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z) (neighbor: Z) (edge_weight: Z)  (PreH1 : (edge_weight >= 0)) (PreH2 : (0 <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1 ) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count )) (PreH7 : (vertex_valid g source )) (PreH8 : (nonnegative_edges g )) (PreH9 : (0 <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : (0 <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : (0 <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Z) (edge) (to_values) (0)))) (PreH16 : (edge_weight = ((@Znth Z) (edge) (weight_values) (0)))) (PreH17 : (0 <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : (0 <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH23 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_map_2 )) (PreH24 : (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_map_2 X )) (PreH25 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
   ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
   **  ((( &( "source" ) )) # Int  |-> source)
@@ -814,7 +1094,7 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
   &&  “ ((INT_MIN) <= 1000000000) ”
 .
 
-Definition dijkstra_linked_forward_star_decrease_key_safety_wit_27 :=
+Definition dijkstra_linked_forward_star_decrease_key_safety_wit_28 :=
 forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_edge: (@list Z)) (queue_map_2: partial_map) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z) (neighbor: Z) (edge_weight: Z)  (PreH1 : (cur_distance <= (1000000000 - edge_weight ))) (PreH2 : (edge_weight >= 0)) (PreH3 : (0 <= queue_size)) (PreH4 : (queue_size <= 100000)) (PreH5 : (100000 <= heap_capacity)) (PreH6 : ((edge_count + 1 ) <= heap_capacity)) (PreH7 : (graph_has_size g vertex_count )) (PreH8 : (vertex_valid g source )) (PreH9 : (nonnegative_edges g )) (PreH10 : (0 <= cur_vertex)) (PreH11 : (cur_vertex < vertex_count)) (PreH12 : (0 <= cur_distance)) (PreH13 : (cur_distance <= 1000000000)) (PreH14 : (0 <= edge)) (PreH15 : (edge < edge_count)) (PreH16 : (neighbor = ((@Znth Z) (edge) (to_values) (0)))) (PreH17 : (edge_weight = ((@Znth Z) (edge) (weight_values) (0)))) (PreH18 : (0 <= neighbor)) (PreH19 : (neighbor < vertex_count)) (PreH20 : (neighbor < 10)) (PreH21 : (0 <= edge_weight)) (PreH22 : (edge_weight <= 1000000000)) (PreH23 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH24 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_map_2 )) (PreH25 : (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_map_2 X )) (PreH26 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
   ((( &( "candidate" ) )) # Int  |->_)
   **  ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
@@ -840,34 +1120,6 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
 |--
   “ ((cur_distance + edge_weight ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (cur_distance + edge_weight )) ”
-.
-
-Definition dijkstra_linked_forward_star_decrease_key_safety_wit_28 :=
-forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (queue_map_before: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_after: (@list Z)) (queue_map_after: partial_map) (queue_size_after: Z) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z) (neighbor: Z) (edge_weight: Z) (candidate: Z)  (PreH1 : (0 <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH3 : (queue_size < heap_capacity)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1 ) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count )) (PreH7 : (vertex_valid g source )) (PreH8 : (nonnegative_edges g )) (PreH9 : (0 <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : (0 <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : (0 <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Z) (edge) (to_values) (0)))) (PreH16 : (edge_weight = ((@Znth Z) (edge) (weight_values) (0)))) (PreH17 : (0 <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : (0 <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (candidate = (cur_distance + edge_weight ))) (PreH23 : (0 <= candidate)) (PreH24 : (candidate <= 1000000000)) (PreH25 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH26 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_after queue_map_before )) (PreH27 : (dijkstra_dk_map_after_relax_refines g source cur_vertex cur_distance edge neighbor candidate head_values to_values weight_values next_values visited_edge dist_after queue_map_before X )) (PreH28 : (partial_map_update_or_add_pre queue_map_before neighbor candidate )) (PreH29 : (dk_map_queue_update_or_push_result queue_map_before queue_map_after queue_size queue_size_after neighbor candidate )) (PreH30 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
-  ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
-  **  ((( &( "source" ) )) # Int  |-> source)
-  **  ((( &( "edge_count" ) )) # Int  |-> edge_count)
-  **  ((( &( "head" ) )) # Ptr  |-> head)
-  **  ((( &( "to" ) )) # Ptr  |-> to)
-  **  ((( &( "weight" ) )) # Ptr  |-> weight)
-  **  ((( &( "next" ) )) # Ptr  |-> next)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist)
-  **  ((( &( "queue_size" ) )) # Int  |-> queue_size)
-  **  ((( &( "cur_vertex" ) )) # Int  |-> cur_vertex)
-  **  ((( &( "cur_distance" ) )) # Int  |-> cur_distance)
-  **  ((( &( "edge" ) )) # Int  |-> edge)
-  **  ((( &( "neighbor" ) )) # Int  |-> neighbor)
-  **  ((( &( "edge_weight" ) )) # Int  |-> edge_weight)
-  **  ((( &( "candidate" ) )) # Int  |-> candidate)
-  **  (IntArray.full head vertex_count head_values )
-  **  (IntArray.full to edge_count to_values )
-  **  (IntArray.full weight edge_count weight_values )
-  **  (IntArray.full next edge_count next_values )
-  **  (IntArray.full dist 10 dist_after )
-  **  (store_heap (( &( "queue_key" ) ) + (0 * sizeof(INT))) (( &( "queue_data" ) ) + (0 * sizeof(INT))) (( &( "queue_pos" ) ) + (0 * sizeof(INT))) 10 100000 queue_map_before queue_size )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition dijkstra_linked_forward_star_decrease_key_safety_wit_29 :=
@@ -927,6 +1179,34 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
 .
 
 Definition dijkstra_linked_forward_star_decrease_key_safety_wit_31 :=
+forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (queue_map_before: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_after: (@list Z)) (queue_map_after: partial_map) (queue_size_after: Z) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z) (neighbor: Z) (edge_weight: Z) (candidate: Z)  (PreH1 : (0 <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH3 : (queue_size < heap_capacity)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1 ) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count )) (PreH7 : (vertex_valid g source )) (PreH8 : (nonnegative_edges g )) (PreH9 : (0 <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : (0 <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : (0 <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Z) (edge) (to_values) (0)))) (PreH16 : (edge_weight = ((@Znth Z) (edge) (weight_values) (0)))) (PreH17 : (0 <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : (0 <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (candidate = (cur_distance + edge_weight ))) (PreH23 : (0 <= candidate)) (PreH24 : (candidate <= 1000000000)) (PreH25 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH26 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_after queue_map_before )) (PreH27 : (dijkstra_dk_map_after_relax_refines g source cur_vertex cur_distance edge neighbor candidate head_values to_values weight_values next_values visited_edge dist_after queue_map_before X )) (PreH28 : (partial_map_update_or_add_pre queue_map_before neighbor candidate )) (PreH29 : (dk_map_queue_update_or_push_result queue_map_before queue_map_after queue_size queue_size_after neighbor candidate )) (PreH30 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
+  ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
+  **  ((( &( "source" ) )) # Int  |-> source)
+  **  ((( &( "edge_count" ) )) # Int  |-> edge_count)
+  **  ((( &( "head" ) )) # Ptr  |-> head)
+  **  ((( &( "to" ) )) # Ptr  |-> to)
+  **  ((( &( "weight" ) )) # Ptr  |-> weight)
+  **  ((( &( "next" ) )) # Ptr  |-> next)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
+  **  ((( &( "queue_size" ) )) # Int  |-> queue_size)
+  **  ((( &( "cur_vertex" ) )) # Int  |-> cur_vertex)
+  **  ((( &( "cur_distance" ) )) # Int  |-> cur_distance)
+  **  ((( &( "edge" ) )) # Int  |-> edge)
+  **  ((( &( "neighbor" ) )) # Int  |-> neighbor)
+  **  ((( &( "edge_weight" ) )) # Int  |-> edge_weight)
+  **  ((( &( "candidate" ) )) # Int  |-> candidate)
+  **  (IntArray.full head vertex_count head_values )
+  **  (IntArray.full to edge_count to_values )
+  **  (IntArray.full weight edge_count weight_values )
+  **  (IntArray.full next edge_count next_values )
+  **  (IntArray.full dist 10 dist_after )
+  **  (store_heap (( &( "queue_key" ) ) + (0 * sizeof(INT))) (( &( "queue_data" ) ) + (0 * sizeof(INT))) (( &( "queue_pos" ) ) + (0 * sizeof(INT))) 10 100000 queue_map_before queue_size )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition dijkstra_linked_forward_star_decrease_key_safety_wit_32 :=
 forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@list Z)) (next_values: (@list Z)) (X: (unit -> (state -> Prop))) (vertex_count: Z) (source: Z) (edge_count: Z) (head: Z) (to: Z) (weight: Z) (next: Z) (dist: Z) (queue_map_empty: partial_map) (queue_map: partial_map) (queue_map_before: partial_map) (visited_cur: (Z -> Prop)) (visited_edge: (Z -> Prop)) (dist_after: (@list Z)) (queue_map_after: partial_map) (queue_size_after: Z) (queue_size: Z) (cur_vertex: Z) (cur_distance: Z) (edge: Z) (neighbor: Z) (edge_weight: Z) (candidate: Z)  (PreH1 : (0 <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH3 : (queue_size < heap_capacity)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1 ) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count )) (PreH7 : (vertex_valid g source )) (PreH8 : (nonnegative_edges g )) (PreH9 : (0 <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : (0 <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : (0 <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Z) (edge) (to_values) (0)))) (PreH16 : (edge_weight = ((@Znth Z) (edge) (weight_values) (0)))) (PreH17 : (0 <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : (0 <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (candidate = (cur_distance + edge_weight ))) (PreH23 : (0 <= candidate)) (PreH24 : (candidate <= 1000000000)) (PreH25 : (visited_set_add visited_cur cur_vertex visited_edge )) (PreH26 : (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_after queue_map_before )) (PreH27 : (dijkstra_dk_map_after_relax_refines g source cur_vertex cur_distance edge neighbor candidate head_values to_values weight_values next_values visited_edge dist_after queue_map_before X )) (PreH28 : (partial_map_update_or_add_pre queue_map_before neighbor candidate )) (PreH29 : (dk_map_queue_update_or_push_result queue_map_before queue_map_after queue_size queue_size_after neighbor candidate )) (PreH30 : (forward_star_model g edge_count head_values to_values weight_values next_values )),
   ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
   **  ((( &( "source" ) )) # Int  |-> source)
@@ -2415,7 +2695,7 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
 (* Shallow FunAssertion specs for dijkstra_linked_forward_star_decrease_key. *)
 Definition dijkstra_linked_forward_star_decrease_key_sig : FuncSig := ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype.
 
-Definition dijkstra_linked_forward_star_decrease_key_low_level_spec : Spec dijkstra_linked_forward_star_decrease_key_sig :=
+Definition dijkstra_linked_forward_star_decrease_key_low_level_spec : naive_C_Rules.Spec dijkstra_linked_forward_star_decrease_key_sig :=
   fun F =>
 ALL (g: G),
 ALL (head_values: (@list Z)),
@@ -2425,7 +2705,7 @@ ALL (next_values: (@list Z)),
 ALL (dist0: (@list Z)),
 ALL (X: (unit -> (state -> Prop))),
 HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(vertex_count, (source, (edge_count, (head, (to, (weight, (next, dist))))))) =>
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) =>
   (“ (graph_has_size g vertex_count ) ”
   &&  “ (vertex_valid g source ) ”
   &&  “ (nonnegative_edges g ) ”
@@ -2442,7 +2722,7 @@ HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full weight edge_count weight_values )
   **  (IntArray.full next edge_count next_values )
   **  (IntArray.full dist 10 dist0 )))
-  (fun '(vertex_count, (source, (edge_count, (head, (to, (weight, (next, dist))))))) (_ : unit) =>
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) (_ : unit) =>
   (EX (visited_out: (Z -> Prop))  (dist_out: (@list Z)) ,
   “ ((@safeExec state unit) (graph_state_model (g) (visited_out) (dist_out)) ((@Monad.ret ( StateRelMonad.M  state) _ unit) (tt)) X ) ”
   &&  (IntArray.full head vertex_count head_values )
@@ -2452,12 +2732,12 @@ HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full dist 10 dist_out )))
   F.
 
-Definition dijkstra_linked_forward_star_decrease_key_high_level_spec : Spec dijkstra_linked_forward_star_decrease_key_sig :=
+Definition dijkstra_linked_forward_star_decrease_key_high_level_spec : naive_C_Rules.Spec dijkstra_linked_forward_star_decrease_key_sig :=
   fun F =>
 ALL (g: G),
 ALL (dist0: (@list Z)),
 HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(vertex_count, (source, (edge_count, (head, (to, (weight, (next, dist))))))) =>
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) =>
   (“ (graph_has_size g vertex_count ) ”
   &&  “ (vertex_valid g source ) ”
   &&  “ (nonnegative_edges g ) ”
@@ -2470,7 +2750,7 @@ HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   &&  “ (vector_shape dist0 ) ”
   &&  (GraphForwardStar.store_graph g edge_count head to weight next )
   **  (IntArray.full dist 10 dist0 )))
-  (fun '(vertex_count, (source, (edge_count, (head, (to, (weight, (next, dist))))))) (_ : unit) =>
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) (_ : unit) =>
   (EX (dist_out: (@list Z)) ,
   “ (dijkstra_shortest_dist g source dist_out ) ”
   &&  (GraphForwardStar.store_graph g edge_count head to weight next )
@@ -2533,6 +2813,7 @@ Axiom proof_of_dijkstra_linked_forward_star_init_safety_wit_2 : dijkstra_linked_
 Axiom proof_of_dijkstra_linked_forward_star_init_safety_wit_3 : dijkstra_linked_forward_star_init_safety_wit_3.
 Axiom proof_of_dijkstra_linked_forward_star_init_safety_wit_4 : dijkstra_linked_forward_star_init_safety_wit_4.
 Axiom proof_of_dijkstra_linked_forward_star_init_safety_wit_5 : dijkstra_linked_forward_star_init_safety_wit_5.
+Axiom proof_of_dijkstra_linked_forward_star_init_safety_wit_6 : dijkstra_linked_forward_star_init_safety_wit_6.
 Axiom proof_of_dijkstra_linked_forward_star_init_entail_wit_1 : dijkstra_linked_forward_star_init_entail_wit_1.
 Axiom proof_of_dijkstra_linked_forward_star_init_entail_wit_2 : dijkstra_linked_forward_star_init_entail_wit_2.
 Axiom proof_of_dijkstra_linked_forward_star_init_return_wit_1 : dijkstra_linked_forward_star_init_return_wit_1.
@@ -2569,6 +2850,7 @@ Axiom proof_of_dijkstra_linked_forward_star_decrease_key_safety_wit_28 : dijkstr
 Axiom proof_of_dijkstra_linked_forward_star_decrease_key_safety_wit_29 : dijkstra_linked_forward_star_decrease_key_safety_wit_29.
 Axiom proof_of_dijkstra_linked_forward_star_decrease_key_safety_wit_30 : dijkstra_linked_forward_star_decrease_key_safety_wit_30.
 Axiom proof_of_dijkstra_linked_forward_star_decrease_key_safety_wit_31 : dijkstra_linked_forward_star_decrease_key_safety_wit_31.
+Axiom proof_of_dijkstra_linked_forward_star_decrease_key_safety_wit_32 : dijkstra_linked_forward_star_decrease_key_safety_wit_32.
 Axiom proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_1 : dijkstra_linked_forward_star_decrease_key_entail_wit_1.
 Axiom proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_2 : dijkstra_linked_forward_star_decrease_key_entail_wit_2.
 Axiom proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_3 : dijkstra_linked_forward_star_decrease_key_entail_wit_3.

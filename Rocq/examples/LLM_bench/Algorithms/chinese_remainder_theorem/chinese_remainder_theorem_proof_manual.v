@@ -91,13 +91,13 @@ Proof.
   - Goal_apply proof_of_chinese_remainder_theorem_safety_wit_3_split_goal_2.
 Qed.
 
-Lemma proof_of_chinese_remainder_theorem_safety_wit_7_split_goal_1 : chinese_remainder_theorem_safety_wit_7_split_goal_1.
+Lemma proof_of_chinese_remainder_theorem_safety_wit_8_split_goal_1 : chinese_remainder_theorem_safety_wit_8_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite crt_reduced_int_cast in * by lia).
 Qed.
 
-Lemma proof_of_chinese_remainder_theorem_safety_wit_7_split_goal_2 : chinese_remainder_theorem_safety_wit_7_split_goal_2.
+Lemma proof_of_chinese_remainder_theorem_safety_wit_8_split_goal_2 : chinese_remainder_theorem_safety_wit_8_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite crt_reduced_int_cast in * by lia).
@@ -143,14 +143,14 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_chinese_remainder_theorem_safety_wit_7 : chinese_remainder_theorem_safety_wit_7.
+Lemma proof_of_chinese_remainder_theorem_safety_wit_8 : chinese_remainder_theorem_safety_wit_8.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_chinese_remainder_theorem_safety_wit_7_split_goal_1.
-  - Goal_apply proof_of_chinese_remainder_theorem_safety_wit_7_split_goal_2.
+  - Goal_apply proof_of_chinese_remainder_theorem_safety_wit_8_split_goal_1.
+  - Goal_apply proof_of_chinese_remainder_theorem_safety_wit_8_split_goal_2.
 Qed.
 
-Lemma proof_of_chinese_remainder_theorem_safety_wit_11_split_goal_1 : chinese_remainder_theorem_safety_wit_11_split_goal_1.
+Lemma proof_of_chinese_remainder_theorem_safety_wit_12_split_goal_1 : chinese_remainder_theorem_safety_wit_12_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite crt_reduced_int_cast in * by lia).
@@ -209,7 +209,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_chinese_remainder_theorem_safety_wit_11_split_goal_2 : chinese_remainder_theorem_safety_wit_11_split_goal_2.
+Lemma proof_of_chinese_remainder_theorem_safety_wit_12_split_goal_2 : chinese_remainder_theorem_safety_wit_12_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite crt_reduced_int_cast in * by lia).
@@ -268,14 +268,14 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_chinese_remainder_theorem_safety_wit_11 : chinese_remainder_theorem_safety_wit_11.
+Lemma proof_of_chinese_remainder_theorem_safety_wit_12 : chinese_remainder_theorem_safety_wit_12.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_chinese_remainder_theorem_safety_wit_11_split_goal_1.
-  - Goal_apply proof_of_chinese_remainder_theorem_safety_wit_11_split_goal_2.
+  - Goal_apply proof_of_chinese_remainder_theorem_safety_wit_12_split_goal_1.
+  - Goal_apply proof_of_chinese_remainder_theorem_safety_wit_12_split_goal_2.
 Qed.
 
-Lemma proof_of_chinese_remainder_theorem_safety_wit_17_split_goal_1 : chinese_remainder_theorem_safety_wit_17_split_goal_1.
+Lemma proof_of_chinese_remainder_theorem_safety_wit_18_split_goal_1 : chinese_remainder_theorem_safety_wit_18_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite crt_reduced_int_cast in * by lia).
@@ -331,17 +331,17 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_chinese_remainder_theorem_safety_wit_17_split_goal_2 : chinese_remainder_theorem_safety_wit_17_split_goal_2.
+Lemma proof_of_chinese_remainder_theorem_safety_wit_18_split_goal_2 : chinese_remainder_theorem_safety_wit_18_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: try (rewrite crt_reduced_int_cast in * by lia).
 Qed.
 
-Lemma proof_of_chinese_remainder_theorem_safety_wit_17 : chinese_remainder_theorem_safety_wit_17.
+Lemma proof_of_chinese_remainder_theorem_safety_wit_18 : chinese_remainder_theorem_safety_wit_18.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_chinese_remainder_theorem_safety_wit_17_split_goal_1.
-  - Goal_apply proof_of_chinese_remainder_theorem_safety_wit_17_split_goal_2.
+  - Goal_apply proof_of_chinese_remainder_theorem_safety_wit_18_split_goal_1.
+  - Goal_apply proof_of_chinese_remainder_theorem_safety_wit_18_split_goal_2.
 Qed.
 
 Lemma proof_of_chinese_remainder_theorem_entail_wit_1_split_goal_1 : chinese_remainder_theorem_entail_wit_1_split_goal_1.

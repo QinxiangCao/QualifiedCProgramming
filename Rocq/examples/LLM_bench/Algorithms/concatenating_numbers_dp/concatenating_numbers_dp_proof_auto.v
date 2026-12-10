@@ -52,6 +52,9 @@ Proof. Admitted.
 Lemma proof_of_compare_concatenated_order_safety_wit_17 : compare_concatenated_order_safety_wit_17.
 Proof. Admitted.
 
+Lemma proof_of_compare_concatenated_order_safety_wit_18 : compare_concatenated_order_safety_wit_18.
+Proof. Admitted.
+
 Lemma proof_of_compare_concatenated_order_partial_solve_wit_1 : compare_concatenated_order_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -97,7 +100,7 @@ Proof. Admitted.
 Lemma proof_of_concatenating_numbers_dp_safety_wit_10 : concatenating_numbers_dp_safety_wit_10.
 Proof. Admitted.
 
-Lemma proof_of_concatenating_numbers_dp_safety_wit_12 : concatenating_numbers_dp_safety_wit_12.
+Lemma proof_of_concatenating_numbers_dp_safety_wit_11 : concatenating_numbers_dp_safety_wit_11.
 Proof. Admitted.
 
 Lemma proof_of_concatenating_numbers_dp_safety_wit_13 : concatenating_numbers_dp_safety_wit_13.
@@ -145,7 +148,19 @@ Proof. Admitted.
 Lemma proof_of_concatenating_numbers_dp_safety_wit_27 : concatenating_numbers_dp_safety_wit_27.
 Proof. Admitted.
 
+Lemma proof_of_concatenating_numbers_dp_safety_wit_28 : concatenating_numbers_dp_safety_wit_28.
+Proof. Admitted.
+
 Lemma proof_of_concatenating_numbers_dp_safety_wit_29 : concatenating_numbers_dp_safety_wit_29.
+Proof. Admitted.
+
+Lemma proof_of_concatenating_numbers_dp_safety_wit_30 : concatenating_numbers_dp_safety_wit_30.
+Proof. Admitted.
+
+Lemma proof_of_concatenating_numbers_dp_safety_wit_31 : concatenating_numbers_dp_safety_wit_31.
+Proof. Admitted.
+
+Lemma proof_of_concatenating_numbers_dp_safety_wit_33 : concatenating_numbers_dp_safety_wit_33.
 Proof. Admitted.
 
 Lemma proof_of_concatenating_numbers_dp_entail_wit_7 : concatenating_numbers_dp_entail_wit_7.

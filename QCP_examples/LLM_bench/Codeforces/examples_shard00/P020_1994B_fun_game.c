@@ -21,6 +21,7 @@
       (Spec : list Z -> list Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_lib */
+/*@ Import Isabelle imports P020_1994B_fun_game_lib */
 /* QCP_INSERT_END:P020_1994B_fun_game.support */
 static int solver(const char *s, const char *t, int n)/* QCP_INSERT_BEGIN:P020_1994B_fun_game.contract */
 

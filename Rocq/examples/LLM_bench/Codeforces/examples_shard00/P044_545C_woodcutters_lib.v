@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 Definition TreeOccupation (tree : Z*Z) (choice left right : Z) : Prop :=
@@ -52,9 +51,7 @@ Definition PrefixFellingState
       (FellingCount competitor = FellingCount choices ->
        occupied <= competitor_endpoint).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Bool.Bool.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Bool Psatz.
 Lemma Znth_app_left__prefix_transitions :
   forall {A : Type} (d : A) (l1 l2 : list A) i,
     0 <= i < Zlength l1 ->

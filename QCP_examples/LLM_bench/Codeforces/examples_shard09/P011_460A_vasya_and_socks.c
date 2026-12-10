@@ -1,3 +1,4 @@
+/*@ Import Isabelle imports P011_460A_vasya_and_socks_lib */
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P011_460A_vasya_and_socks_lib
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P011_460A_vasya_and_socks_lib

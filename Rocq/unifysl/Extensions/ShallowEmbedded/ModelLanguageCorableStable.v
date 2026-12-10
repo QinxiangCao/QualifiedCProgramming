@@ -1,4 +1,4 @@
-Require Import Coq.Classes.Morphisms.
+From Corelib Require Import Morphisms.
 Require Import Logic.GeneralLogic.Base.
 Require Import Logic.GeneralLogic.ShallowEmbedded.ModelLanguage.
 Require Import Logic.MinimumLogic.Syntax.

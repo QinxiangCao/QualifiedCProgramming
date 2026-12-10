@@ -37,6 +37,21 @@ Proof. Admitted.
 Lemma proof_of_lengthOfLIS_safety_wit_11 : lengthOfLIS_safety_wit_11.
 Proof. Admitted.
 
+Lemma proof_of_lengthOfLIS_safety_wit_12 : lengthOfLIS_safety_wit_12.
+Proof. Admitted.
+
+Lemma proof_of_lengthOfLIS_safety_wit_13 : lengthOfLIS_safety_wit_13.
+Proof. Admitted.
+
+Lemma proof_of_lengthOfLIS_safety_wit_14 : lengthOfLIS_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_lengthOfLIS_safety_wit_15 : lengthOfLIS_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_lengthOfLIS_safety_wit_16 : lengthOfLIS_safety_wit_16.
+Proof. Admitted.
+
 Lemma proof_of_lengthOfLIS_return_wit_1 : lengthOfLIS_return_wit_1.
 Proof. Admitted.
 

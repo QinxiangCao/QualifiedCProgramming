@@ -1,6 +1,5 @@
-Require Import Coq.Classes.Morphisms.
-Require Coq.Lists.List.
-Require Coq.Lists.Streams.
+From Corelib Require Import Morphisms.
+From Stdlib Require List Streams.
 Require Import SetsClass.SetElement.
 Require Import SetsClass.SetsDomain.
 Require Import SetsClass.SetProd.

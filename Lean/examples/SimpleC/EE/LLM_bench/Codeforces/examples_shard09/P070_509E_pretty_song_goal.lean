@@ -1115,7 +1115,7 @@ forall (PreH1 : ((Znth i text (0 : Int)) = 85)) (PreH2 : ((Znth i text (0 : Int)
 
 noncomputable def solver_safety_wit_32 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
-forall (PreH1 : ((Znth i text (0 : Int)) = 73)) (PreH2 : ((Znth i text (0 : Int)) ≠ 69)) (PreH3 : ((Znth i text (0 : Int)) ≠ 65)) (PreH4 : (1 <= n)) (PreH5 : (n <= 500000)) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH12 : (VowelPrefixCounts text pre_values)) ,
+forall (PreH1 : ((Znth i text (0 : Int)) = 85)) (PreH2 : ((Znth i text (0 : Int)) ≠ 79)) (PreH3 : ((Znth i text (0 : Int)) ≠ 73)) (PreH4 : ((Znth i text (0 : Int)) ≠ 69)) (PreH5 : ((Znth i text (0 : Int)) ≠ 65)) (PreH6 : (1 <= n)) (PreH7 : (n <= 500000)) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH14 : (VowelPrefixCounts text pre_values)) ,
   (int64Array.full pre ((i + 1) + 1) ((@replace_Znth Int) ((i + 1)) (((Znth (i - (0 : Int)) (pre_values ++ (old_next :: (@List.nil Int))) (0 : Int)) + 1)) ((pre_values ++ (old_next :: (@List.nil Int))))))
   ** (charArray.full s n text)
   ** ((( &( "s" ) )) # Ptr |-> (s))
@@ -1128,12 +1128,12 @@ forall (PreH1 : ((Znth i text (0 : Int)) = 73)) (PreH2 : ((Znth i text (0 : Int)
   ** (int64Array.missing_i_shape pre (i + 1) (i + 1) (n + 1))
   ** (int64Array.full_shape pp (n + 1))
 |--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_33 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
-forall (PreH1 : ((Znth i text (0 : Int)) = 65)) (PreH2 : (1 <= n)) (PreH3 : (n <= 500000)) (PreH4 : (n = ((@Zlength Int) (text)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : (VowelPrefixCounts text pre_values)) ,
+forall (PreH1 : ((Znth i text (0 : Int)) = 73)) (PreH2 : ((Znth i text (0 : Int)) ≠ 69)) (PreH3 : ((Znth i text (0 : Int)) ≠ 65)) (PreH4 : (1 <= n)) (PreH5 : (n <= 500000)) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH12 : (VowelPrefixCounts text pre_values)) ,
   (int64Array.full pre ((i + 1) + 1) ((@replace_Znth Int) ((i + 1)) (((Znth (i - (0 : Int)) (pre_values ++ (old_next :: (@List.nil Int))) (0 : Int)) + 1)) ((pre_values ++ (old_next :: (@List.nil Int))))))
   ** (charArray.full s n text)
   ** ((( &( "s" ) )) # Ptr |-> (s))
@@ -1151,7 +1151,7 @@ forall (PreH1 : ((Znth i text (0 : Int)) = 65)) (PreH2 : (1 <= n)) (PreH3 : (n <
 
 noncomputable def solver_safety_wit_34 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
-forall (PreH1 : ((Znth i text (0 : Int)) = 69)) (PreH2 : ((Znth i text (0 : Int)) ≠ 65)) (PreH3 : (1 <= n)) (PreH4 : (n <= 500000)) (PreH5 : (n = ((@Zlength Int) (text)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : (VowelPrefixCounts text pre_values)) ,
+forall (PreH1 : ((Znth i text (0 : Int)) = 73)) (PreH2 : ((Znth i text (0 : Int)) ≠ 69)) (PreH3 : ((Znth i text (0 : Int)) ≠ 65)) (PreH4 : (1 <= n)) (PreH5 : (n <= 500000)) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH12 : (VowelPrefixCounts text pre_values)) ,
   (int64Array.full pre ((i + 1) + 1) ((@replace_Znth Int) ((i + 1)) (((Znth (i - (0 : Int)) (pre_values ++ (old_next :: (@List.nil Int))) (0 : Int)) + 1)) ((pre_values ++ (old_next :: (@List.nil Int))))))
   ** (charArray.full s n text)
   ** ((( &( "s" ) )) # Ptr |-> (s))
@@ -1164,12 +1164,12 @@ forall (PreH1 : ((Znth i text (0 : Int)) = 69)) (PreH2 : ((Znth i text (0 : Int)
   ** (int64Array.missing_i_shape pre (i + 1) (i + 1) (n + 1))
   ** (int64Array.full_shape pp (n + 1))
 |--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_35 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
-forall (PreH1 : ((Znth i text (0 : Int)) = 79)) (PreH2 : ((Znth i text (0 : Int)) ≠ 73)) (PreH3 : ((Znth i text (0 : Int)) ≠ 69)) (PreH4 : ((Znth i text (0 : Int)) ≠ 65)) (PreH5 : (1 <= n)) (PreH6 : (n <= 500000)) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH13 : (VowelPrefixCounts text pre_values)) ,
+forall (PreH1 : ((Znth i text (0 : Int)) = 65)) (PreH2 : (1 <= n)) (PreH3 : (n <= 500000)) (PreH4 : (n = ((@Zlength Int) (text)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : (VowelPrefixCounts text pre_values)) ,
   (int64Array.full pre ((i + 1) + 1) ((@replace_Znth Int) ((i + 1)) (((Znth (i - (0 : Int)) (pre_values ++ (old_next :: (@List.nil Int))) (0 : Int)) + 1)) ((pre_values ++ (old_next :: (@List.nil Int))))))
   ** (charArray.full s n text)
   ** ((( &( "s" ) )) # Ptr |-> (s))
@@ -1187,6 +1187,96 @@ forall (PreH1 : ((Znth i text (0 : Int)) = 79)) (PreH2 : ((Znth i text (0 : Int)
 
 noncomputable def solver_safety_wit_36 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
+forall (PreH1 : ((Znth i text (0 : Int)) = 65)) (PreH2 : (1 <= n)) (PreH3 : (n <= 500000)) (PreH4 : (n = ((@Zlength Int) (text)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : (VowelPrefixCounts text pre_values)) ,
+  (int64Array.full pre ((i + 1) + 1) ((@replace_Znth Int) ((i + 1)) (((Znth (i - (0 : Int)) (pre_values ++ (old_next :: (@List.nil Int))) (0 : Int)) + 1)) ((pre_values ++ (old_next :: (@List.nil Int))))))
+  ** (charArray.full s n text)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "term" ) )) # Ptr |-> (term))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "pp" ) )) # Ptr |-> (pp))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full_shape term n)
+  ** (int64Array.missing_i_shape pre (i + 1) (i + 1) (n + 1))
+  ** (int64Array.full_shape pp (n + 1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_37 : Prop :=
+  forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
+forall (PreH1 : ((Znth i text (0 : Int)) = 69)) (PreH2 : ((Znth i text (0 : Int)) ≠ 65)) (PreH3 : (1 <= n)) (PreH4 : (n <= 500000)) (PreH5 : (n = ((@Zlength Int) (text)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : (VowelPrefixCounts text pre_values)) ,
+  (int64Array.full pre ((i + 1) + 1) ((@replace_Znth Int) ((i + 1)) (((Znth (i - (0 : Int)) (pre_values ++ (old_next :: (@List.nil Int))) (0 : Int)) + 1)) ((pre_values ++ (old_next :: (@List.nil Int))))))
+  ** (charArray.full s n text)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "term" ) )) # Ptr |-> (term))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "pp" ) )) # Ptr |-> (pp))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full_shape term n)
+  ** (int64Array.missing_i_shape pre (i + 1) (i + 1) (n + 1))
+  ** (int64Array.full_shape pp (n + 1))
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_38 : Prop :=
+  forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
+forall (PreH1 : ((Znth i text (0 : Int)) = 69)) (PreH2 : ((Znth i text (0 : Int)) ≠ 65)) (PreH3 : (1 <= n)) (PreH4 : (n <= 500000)) (PreH5 : (n = ((@Zlength Int) (text)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : (VowelPrefixCounts text pre_values)) ,
+  (int64Array.full pre ((i + 1) + 1) ((@replace_Znth Int) ((i + 1)) (((Znth (i - (0 : Int)) (pre_values ++ (old_next :: (@List.nil Int))) (0 : Int)) + 1)) ((pre_values ++ (old_next :: (@List.nil Int))))))
+  ** (charArray.full s n text)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "term" ) )) # Ptr |-> (term))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "pp" ) )) # Ptr |-> (pp))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full_shape term n)
+  ** (int64Array.missing_i_shape pre (i + 1) (i + 1) (n + 1))
+  ** (int64Array.full_shape pp (n + 1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_39 : Prop :=
+  forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
+forall (PreH1 : ((Znth i text (0 : Int)) = 79)) (PreH2 : ((Znth i text (0 : Int)) ≠ 73)) (PreH3 : ((Znth i text (0 : Int)) ≠ 69)) (PreH4 : ((Znth i text (0 : Int)) ≠ 65)) (PreH5 : (1 <= n)) (PreH6 : (n <= 500000)) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH13 : (VowelPrefixCounts text pre_values)) ,
+  (int64Array.full pre ((i + 1) + 1) ((@replace_Znth Int) ((i + 1)) (((Znth (i - (0 : Int)) (pre_values ++ (old_next :: (@List.nil Int))) (0 : Int)) + 1)) ((pre_values ++ (old_next :: (@List.nil Int))))))
+  ** (charArray.full s n text)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "term" ) )) # Ptr |-> (term))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "pp" ) )) # Ptr |-> (pp))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full_shape term n)
+  ** (int64Array.missing_i_shape pre (i + 1) (i + 1) (n + 1))
+  ** (int64Array.full_shape pp (n + 1))
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_40 : Prop :=
+  forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
+forall (PreH1 : ((Znth i text (0 : Int)) = 79)) (PreH2 : ((Znth i text (0 : Int)) ≠ 73)) (PreH3 : ((Znth i text (0 : Int)) ≠ 69)) (PreH4 : ((Znth i text (0 : Int)) ≠ 65)) (PreH5 : (1 <= n)) (PreH6 : (n <= 500000)) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH13 : (VowelPrefixCounts text pre_values)) ,
+  (int64Array.full pre ((i + 1) + 1) ((@replace_Znth Int) ((i + 1)) (((Znth (i - (0 : Int)) (pre_values ++ (old_next :: (@List.nil Int))) (0 : Int)) + 1)) ((pre_values ++ (old_next :: (@List.nil Int))))))
+  ** (charArray.full s n text)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "term" ) )) # Ptr |-> (term))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "pp" ) )) # Ptr |-> (pp))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full_shape term n)
+  ** (int64Array.missing_i_shape pre (i + 1) (i + 1) (n + 1))
+  ** (int64Array.full_shape pp (n + 1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_41 : Prop :=
+  forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) = 89)) (PreH2 : ((Znth i text (0 : Int)) ≠ 85)) (PreH3 : ((Znth i text (0 : Int)) ≠ 79)) (PreH4 : ((Znth i text (0 : Int)) ≠ 73)) (PreH5 : ((Znth i text (0 : Int)) ≠ 69)) (PreH6 : ((Znth i text (0 : Int)) ≠ 65)) (PreH7 : (1 <= n)) (PreH8 : (n <= 500000)) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH15 : (VowelPrefixCounts text pre_values)) ,
   (int64Array.full pre ((i + 1) + 1) ((@replace_Znth Int) ((i + 1)) (((Znth (i - (0 : Int)) (pre_values ++ (old_next :: (@List.nil Int))) (0 : Int)) + 1)) ((pre_values ++ (old_next :: (@List.nil Int))))))
   ** (charArray.full s n text)
@@ -1203,7 +1293,25 @@ forall (PreH1 : ((Znth i text (0 : Int)) = 89)) (PreH2 : ((Znth i text (0 : Int)
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_42 : Prop :=
+  forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
+forall (PreH1 : ((Znth i text (0 : Int)) = 89)) (PreH2 : ((Znth i text (0 : Int)) ≠ 85)) (PreH3 : ((Znth i text (0 : Int)) ≠ 79)) (PreH4 : ((Znth i text (0 : Int)) ≠ 73)) (PreH5 : ((Znth i text (0 : Int)) ≠ 69)) (PreH6 : ((Znth i text (0 : Int)) ≠ 65)) (PreH7 : (1 <= n)) (PreH8 : (n <= 500000)) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH15 : (VowelPrefixCounts text pre_values)) ,
+  (int64Array.full pre ((i + 1) + 1) ((@replace_Znth Int) ((i + 1)) (((Znth (i - (0 : Int)) (pre_values ++ (old_next :: (@List.nil Int))) (0 : Int)) + 1)) ((pre_values ++ (old_next :: (@List.nil Int))))))
+  ** (charArray.full s n text)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "term" ) )) # Ptr |-> (term))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "pp" ) )) # Ptr |-> (pp))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full_shape term n)
+  ** (int64Array.missing_i_shape pre (i + 1) (i + 1) (n + 1))
+  ** (int64Array.full_shape pp (n + 1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_43 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) ≠ 89)) (PreH2 : ((Znth i text (0 : Int)) ≠ 85)) (PreH3 : ((Znth i text (0 : Int)) ≠ 79)) (PreH4 : ((Znth i text (0 : Int)) ≠ 73)) (PreH5 : ((Znth i text (0 : Int)) ≠ 69)) (PreH6 : ((Znth i text (0 : Int)) ≠ 65)) (PreH7 : (1 <= n)) (PreH8 : (n <= 500000)) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH15 : (VowelPrefixCounts text pre_values)) ,
   (int64Array.full pre ((i + 1) + 1) ((@replace_Znth Int) ((i + 1)) (((Znth (i - (0 : Int)) (pre_values ++ (old_next :: (@List.nil Int))) (0 : Int)) + (0 : Int))) ((pre_values ++ (old_next :: (@List.nil Int))))))
@@ -1221,7 +1329,25 @@ forall (PreH1 : ((Znth i text (0 : Int)) ≠ 89)) (PreH2 : ((Znth i text (0 : In
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_38 : Prop :=
+noncomputable def solver_safety_wit_44 : Prop :=
+  forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
+forall (PreH1 : ((Znth i text (0 : Int)) ≠ 89)) (PreH2 : ((Znth i text (0 : Int)) ≠ 85)) (PreH3 : ((Znth i text (0 : Int)) ≠ 79)) (PreH4 : ((Znth i text (0 : Int)) ≠ 73)) (PreH5 : ((Znth i text (0 : Int)) ≠ 69)) (PreH6 : ((Znth i text (0 : Int)) ≠ 65)) (PreH7 : (1 <= n)) (PreH8 : (n <= 500000)) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH15 : (VowelPrefixCounts text pre_values)) ,
+  (int64Array.full pre ((i + 1) + 1) ((@replace_Znth Int) ((i + 1)) (((Znth (i - (0 : Int)) (pre_values ++ (old_next :: (@List.nil Int))) (0 : Int)) + (0 : Int))) ((pre_values ++ (old_next :: (@List.nil Int))))))
+  ** (charArray.full s n text)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "term" ) )) # Ptr |-> (term))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "pp" ) )) # Ptr |-> (pp))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full_shape term n)
+  ** (int64Array.missing_i_shape pre (i + 1) (i + 1) (n + 1))
+  ** (int64Array.full_shape pp (n + 1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_45 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_pp0 : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH7 : (VowelPrefixCounts text pre_values)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -1239,7 +1365,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_39 : Prop :=
+noncomputable def solver_safety_wit_46 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_pp0 : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH7 : (VowelPrefixCounts text pre_values)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -1257,7 +1383,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_40 : Prop :=
+noncomputable def solver_safety_wit_47 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH7 : (((@Zlength Int) (pp_values)) = 1)) (PreH8 : ((Znth (0 : Int) pp_values (0 : Int)) = (Znth (0 : Int) pre_values (0 : Int)))) (PreH9 : (VowelPrefixCounts text pre_values)) (PreH10 : (PrefixCountTotals pre_values pp_values)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -1275,7 +1401,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_41 : Prop :=
+noncomputable def solver_safety_wit_48 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (pp_values)) = i)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH11 : (VowelPrefixCounts text pre_values)) (PreH12 : (PrefixCountTotals pre_values pp_values)) ,
   (int64Array.full pp (i + 1) ((@replace_Znth Int) (i) (((Znth ((i - 1) - (0 : Int)) pp_values (0 : Int)) + (Znth i pre_values (0 : Int)))) ((pp_values ++ (old_next :: (@List.nil Int))))))
@@ -1293,7 +1419,25 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_42 : Prop :=
+noncomputable def solver_safety_wit_49 : Prop :=
+  forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (old_next : Int) (i : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (pp_values)) = i)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH11 : (VowelPrefixCounts text pre_values)) (PreH12 : (PrefixCountTotals pre_values pp_values)) ,
+  (int64Array.full pp (i + 1) ((@replace_Znth Int) (i) (((Znth ((i - 1) - (0 : Int)) pp_values (0 : Int)) + (Znth i pre_values (0 : Int)))) ((pp_values ++ (old_next :: (@List.nil Int))))))
+  ** (int64Array.full pre (n + 1) pre_values)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "term" ) )) # Ptr |-> (term))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "pp" ) )) # Ptr |-> (pp))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray.full s n text)
+  ** (int64Array.full_shape term n)
+  ** (int64Array.missing_i_shape pp i i (n + 1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_50 : Prop :=
   (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (pp_values)) = i)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH11 : (VowelPrefixCounts text pre_values)) (PreH12 : (PrefixCountTotals pre_values pp_values)) ,
@@ -1331,7 +1475,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((-9223372036854775808) <= ((Znth ((i - 1) - (0 : Int)) pp_values (0 : Int)) + (Znth i pre_values (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_42_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_50_split_goal_1 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (pp_values)) = i)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH11 : (VowelPrefixCounts text pre_values)) (PreH12 : (PrefixCountTotals pre_values pp_values)) ,
   (int64Array.full pre (n + 1) pre_values)
@@ -1348,7 +1492,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
 |--
   “ (((Znth ((i - 1) - (0 : Int)) pp_values (0 : Int)) + (Znth i pre_values (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_42_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_50_split_goal_2 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (pp_values)) = i)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH11 : (VowelPrefixCounts text pre_values)) (PreH12 : (PrefixCountTotals pre_values pp_values)) ,
   (int64Array.full pre (n + 1) pre_values)
@@ -1365,7 +1509,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
 |--
   “ ((-9223372036854775808) <= ((Znth ((i - 1) - (0 : Int)) pp_values (0 : Int)) + (Znth i pre_values (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_43 : Prop :=
+noncomputable def solver_safety_wit_51 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (pp_values)) = i)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH11 : (VowelPrefixCounts text pre_values)) (PreH12 : (PrefixCountTotals pre_values pp_values)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -1384,7 +1528,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_44 : Prop :=
+noncomputable def solver_safety_wit_52 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (pp_values)) = i)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH11 : (VowelPrefixCounts text pre_values)) (PreH12 : (PrefixCountTotals pre_values pp_values)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -1403,7 +1547,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_45 : Prop :=
+noncomputable def solver_safety_wit_53 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH6 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH9 : (VowelPrefixCounts text pre_values)) (PreH10 : (PrefixCountTotals pre_values pp_values)) ,
   ((( &( "L" ) )) # Int |->_)
@@ -1420,7 +1564,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_46 : Prop :=
+noncomputable def solver_safety_wit_54 : Prop :=
   (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
@@ -1460,7 +1604,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((-9223372036854775808) <= ((Znth n pp_values (0 : Int)) - (Znth (L - 1) pp_values (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_46_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_54_split_goal_1 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
   (int64Array.full pp (n + 1) pp_values)
@@ -1478,7 +1622,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
 |--
   “ (((Znth n pp_values (0 : Int)) - (Znth (L - 1) pp_values (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_46_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_54_split_goal_2 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
   (int64Array.full pp (n + 1) pp_values)
@@ -1496,7 +1640,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
 |--
   “ ((-9223372036854775808) <= ((Znth n pp_values (0 : Int)) - (Znth (L - 1) pp_values (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_47 : Prop :=
+noncomputable def solver_safety_wit_55 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
   (int64Array.seg term (0 : Int) ((L - 1) + 1) (terms ++ (old_next :: (@List.nil Int))))
@@ -1515,7 +1659,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((L - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (L - 1)) ”
 
-noncomputable def solver_safety_wit_48 : Prop :=
+noncomputable def solver_safety_wit_56 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
   (int64Array.seg term (0 : Int) ((L - 1) + 1) (terms ++ (old_next :: (@List.nil Int))))
@@ -1534,7 +1678,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_49 : Prop :=
+noncomputable def solver_safety_wit_57 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
   ((( &( "lo" ) )) # Int64 |->_)
@@ -1554,7 +1698,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((n - L) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - L)) ”
 
-noncomputable def solver_safety_wit_50 : Prop :=
+noncomputable def solver_safety_wit_58 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
   (int64Array.full pp (n + 1) pp_values)
@@ -1574,7 +1718,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((L - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (L - 1)) ”
 
-noncomputable def solver_safety_wit_51 : Prop :=
+noncomputable def solver_safety_wit_59 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
   (int64Array.full pp (n + 1) pp_values)
@@ -1594,7 +1738,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_52 : Prop :=
+noncomputable def solver_safety_wit_60 : Prop :=
   (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
@@ -1636,7 +1780,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((-9223372036854775808) <= (((Znth n pp_values (0 : Int)) - (Znth (L - 1) pp_values (0 : Int))) - (Znth (n - L) pp_values (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_52_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_60_split_goal_1 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
   (int64Array.full pp (n + 1) pp_values)
@@ -1655,7 +1799,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
 |--
   “ ((((Znth n pp_values (0 : Int)) - (Znth (L - 1) pp_values (0 : Int))) - (Znth (n - L) pp_values (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_52_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_60_split_goal_2 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
   (int64Array.full pp (n + 1) pp_values)
@@ -1674,7 +1818,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
 |--
   “ ((-9223372036854775808) <= (((Znth n pp_values (0 : Int)) - (Znth (L - 1) pp_values (0 : Int))) - (Znth (n - L) pp_values (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_53 : Prop :=
+noncomputable def solver_safety_wit_61 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
   (int64Array.full term ((L - 1) + 1) ((@replace_Znth Int) ((L - 1)) ((((Znth n pp_values (0 : Int)) - (Znth (L - 1) pp_values (0 : Int))) - (Znth (n - L) pp_values (0 : Int)))) ((terms ++ (old_next :: (@List.nil Int))))))
@@ -1691,6 +1835,24 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) 
 |--
   “ ((L + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (L + 1)) ”
+
+noncomputable def solver_safety_wit_62 : Prop :=
+  forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
+  (int64Array.full term ((L - 1) + 1) ((@replace_Znth Int) ((L - 1)) ((((Znth n pp_values (0 : Int)) - (Znth (L - 1) pp_values (0 : Int))) - (Znth (n - L) pp_values (0 : Int)))) ((terms ++ (old_next :: (@List.nil Int))))))
+  ** (int64Array.full pp (n + 1) pp_values)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "term" ) )) # Ptr |-> (term))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "pp" ) )) # Ptr |-> (pp))
+  ** ((( &( "L" ) )) # Int |-> (L))
+  ** (charArray.full s n text)
+  ** (int64Array.full pre (n + 1) pre_values)
+  ** (int64Array.missing_i_shape term (L - 1) (L - 1) n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) ,
@@ -3319,15 +3481,24 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_39 : solver_safety_wit_39
   proof_of_solver_safety_wit_40 : solver_safety_wit_40
   proof_of_solver_safety_wit_41 : solver_safety_wit_41
+  proof_of_solver_safety_wit_42 : solver_safety_wit_42
   proof_of_solver_safety_wit_43 : solver_safety_wit_43
   proof_of_solver_safety_wit_44 : solver_safety_wit_44
   proof_of_solver_safety_wit_45 : solver_safety_wit_45
+  proof_of_solver_safety_wit_46 : solver_safety_wit_46
   proof_of_solver_safety_wit_47 : solver_safety_wit_47
   proof_of_solver_safety_wit_48 : solver_safety_wit_48
   proof_of_solver_safety_wit_49 : solver_safety_wit_49
-  proof_of_solver_safety_wit_50 : solver_safety_wit_50
   proof_of_solver_safety_wit_51 : solver_safety_wit_51
+  proof_of_solver_safety_wit_52 : solver_safety_wit_52
   proof_of_solver_safety_wit_53 : solver_safety_wit_53
+  proof_of_solver_safety_wit_55 : solver_safety_wit_55
+  proof_of_solver_safety_wit_56 : solver_safety_wit_56
+  proof_of_solver_safety_wit_57 : solver_safety_wit_57
+  proof_of_solver_safety_wit_58 : solver_safety_wit_58
+  proof_of_solver_safety_wit_59 : solver_safety_wit_59
+  proof_of_solver_safety_wit_61 : solver_safety_wit_61
+  proof_of_solver_safety_wit_62 : solver_safety_wit_62
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
@@ -3358,9 +3529,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_28 : solver_safety_wit_28
   proof_of_solver_safety_wit_29 : solver_safety_wit_29
   proof_of_solver_safety_wit_30 : solver_safety_wit_30
-  proof_of_solver_safety_wit_42 : solver_safety_wit_42
-  proof_of_solver_safety_wit_46 : solver_safety_wit_46
-  proof_of_solver_safety_wit_52 : solver_safety_wit_52
+  proof_of_solver_safety_wit_50 : solver_safety_wit_50
+  proof_of_solver_safety_wit_54 : solver_safety_wit_54
+  proof_of_solver_safety_wit_60 : solver_safety_wit_60
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3
   proof_of_solver_entail_wit_4_1 : solver_entail_wit_4_1

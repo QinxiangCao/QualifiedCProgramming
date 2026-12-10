@@ -6,7 +6,7 @@ Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapp
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_lib.
 Local Open Scope sac.
 
-Lemma proof_of_overlap_safety_wit_23_split_goal_1 : overlap_safety_wit_23_split_goal_1.
+Lemma proof_of_overlap_safety_wit_26_split_goal_1 : overlap_safety_wit_26_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -18,7 +18,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_overlap_safety_wit_23_split_goal_2 : overlap_safety_wit_23_split_goal_2.
+Lemma proof_of_overlap_safety_wit_26_split_goal_2 : overlap_safety_wit_26_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -30,14 +30,14 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_overlap_safety_wit_23 : overlap_safety_wit_23.
+Lemma proof_of_overlap_safety_wit_26 : overlap_safety_wit_26.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_overlap_safety_wit_23_split_goal_1.
-  - Goal_apply proof_of_overlap_safety_wit_23_split_goal_2.
+  - Goal_apply proof_of_overlap_safety_wit_26_split_goal_1.
+  - Goal_apply proof_of_overlap_safety_wit_26_split_goal_2.
 Qed.
 
-Lemma proof_of_overlap_safety_wit_24_split_goal_1 : overlap_safety_wit_24_split_goal_1.
+Lemma proof_of_overlap_safety_wit_27_split_goal_1 : overlap_safety_wit_27_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -46,7 +46,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_overlap_safety_wit_24_split_goal_2 : overlap_safety_wit_24_split_goal_2.
+Lemma proof_of_overlap_safety_wit_27_split_goal_2 : overlap_safety_wit_27_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -55,11 +55,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_overlap_safety_wit_24 : overlap_safety_wit_24.
+Lemma proof_of_overlap_safety_wit_27 : overlap_safety_wit_27.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_overlap_safety_wit_24_split_goal_1.
-  - Goal_apply proof_of_overlap_safety_wit_24_split_goal_2.
+  - Goal_apply proof_of_overlap_safety_wit_27_split_goal_1.
+  - Goal_apply proof_of_overlap_safety_wit_27_split_goal_2.
 Qed.
 
 Lemma proof_of_overlap_entail_wit_1 : overlap_entail_wit_1.

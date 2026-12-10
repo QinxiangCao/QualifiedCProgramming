@@ -136,6 +136,27 @@ theorem proof_of_solver_safety_wit_43 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_44 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_safety_wit_44 := by
   sorry
 
+theorem proof_of_solver_safety_wit_45 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_safety_wit_45 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_46 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_safety_wit_46 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_47 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_safety_wit_47 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_48 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_safety_wit_48 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_49 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_safety_wit_49 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_50 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_safety_wit_50 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_51 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_safety_wit_51 := by
+  sorry
+
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_entail_wit_1 := by
   sorry
 
@@ -143,6 +164,9 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   sorry
 
 theorem proof_of_solver_entail_wit_5_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_entail_wit_5_2 := by
+  sorry
+
+theorem proof_of_solver_entail_wit_7_5 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_entail_wit_7_5 := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.solver_partial_solve_wit_1 := by

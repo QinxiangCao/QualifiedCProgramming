@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 From SimpleC.EE.LLM_bench.Algorithms.selection_sort Require Import selection_sort_goal.
 From SimpleC.EE.LLM_bench.Algorithms.optimized_selection_sort Require Import optimized_selection_sort_lib.
 From SimpleC.EE.QCP_demos_LLM Require Import bubble_sort_lib.

@@ -1,3 +1,4 @@
+From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.minisat Require Export
   solver_qcp_analysis_proof_manual_part7_analysis_entry
   solver_qcp_analysis_proof_manual_part7_analysis_followup.

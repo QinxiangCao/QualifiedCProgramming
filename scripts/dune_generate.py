@@ -19,7 +19,7 @@ def quote(path: Path | str) -> str:
 
 def rule_names(directories: list[Path]) -> dict[Path, str]:
     hashes = {directory: hashlib.sha256(directory.as_posix().encode()).hexdigest()
-              for directory in sorted(set(directories))}
+              for directory in sorted(set(directories), key=lambda path: path.parts)}
     if len(set(hashes.values())) != len(hashes):
         raise ValueError('Directory hash collision')
     return {directory: next(digest[:length] + '.inc' for length in range(1, 65)
@@ -35,7 +35,7 @@ def directory_closure(directories: list[Path]) -> list[Path]:
         while directory != Path('.'):
             closure.add(directory)
             directory = directory.parent
-    return sorted(closure)
+    return sorted(closure, key=lambda path: path.parts)
 
 
 def configure(root: Path) -> str:
@@ -45,6 +45,7 @@ def configure(root: Path) -> str:
 ; dune build @gen-dune-config --auto-promote
 ; @gen-vcs includes C programs and non-builtin strategies.
 
+(alias (name default) (deps (alias_rec Rocq/default)))
 (alias (name generate) (deps (alias gen-builtin) (alias_rec gen-vcs)))
 (alias (name gen-vcs) (deps (alias gen-dune-config) (alias gen-builtin)))
 (alias (name gen-builtin) (deps (alias gen-builtin/export)))
@@ -57,7 +58,7 @@ def configure(root: Path) -> str:
  (action
   (progn
    (with-stdout-to dune.gen
-    (run python3 %{dep:scripts/dune_generate.py} configure %{workspace_root}))
+    (run %{env:QCP_PYTHON=python3} %{dep:scripts/dune_generate.py} configure %{workspace_root}))
    (diff dune dune.gen))))
 
 (subdir gen-rules/builtin
@@ -66,7 +67,7 @@ def configure(root: Path) -> str:
         (glob_files_rec ../../bin/*))
   (action
    (with-stdout-to rules.inc
-    (run python3 %{dep:../../scripts/dune_generate.py} builtin-rules %{workspace_root})))))
+    (run %{env:QCP_PYTHON=python3} %{dep:../../scripts/dune_generate.py} builtin-rules %{workspace_root})))))
 (subdir gen-builtin (dynamic_include ../gen-rules/builtin/rules.inc))
 ''']
     if names:
@@ -76,7 +77,7 @@ def configure(root: Path) -> str:
   (deps (glob_files_rec ../QCP_examples/*.{{c,strategies}})
         ../scripts/generation_tasks.py ../scripts/binaries.py)
   (action
-   (run python3 %{{dep:../scripts/dune_generate.py}} rules %{{workspace_root}} %{{targets}}))))''')
+   (run %{{env:QCP_PYTHON=python3}} %{{dep:../scripts/dune_generate.py}} rules %{{workspace_root}} %{{targets}}))))''')
     for directory in directory_closure(list(names)):
         stanzas = ['(alias (name default) (deps (alias_rec gen-vcs)))']
         if directory in names:
@@ -112,7 +113,7 @@ def task_rule(task: tasks.GenerationTask, files: list[tasks.GeneratedFile]) -> s
  (deps {' '.join(deps)})
  (action
   (progn
-   (run python3 %{{dep:{prefix}/scripts/dune_generate.py}} generate %{{workspace_root}}
+   (run %{{env:QCP_PYTHON=python3}} %{{dep:{prefix}/scripts/dune_generate.py}} generate %{{workspace_root}}
         {kind} {quote(candidate)}{source_arg})
    (concurrent {' '.join(diffs)}))))
 '''
@@ -153,6 +154,7 @@ def generate(root: Path, task: tasks.GenerationTask, destination: Path,
     if result.returncode:
         sys.stderr.write(result.stdout)
         raise SystemExit(result.returncode)
+    tasks.apply_proof_assembly_policy(task, proof_dir)
     names = sorted(path.stem for path in export_dir.glob('*.strategies')) if builtin else ()
     if builtin and not names:
         raise RuntimeError('Builtin export produced no strategy snapshots')

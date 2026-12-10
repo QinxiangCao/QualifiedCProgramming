@@ -1,0 +1,9 @@
+interface_version	1
+import	StrategyIdentity.identity_strategy_goal
+import	StrategyOther.identity_other_strategy_goal
+session	StrategyIdentity
+session	StrategyOther
+strategy	identity	identity_strategy_goal.identity_Strategy_Correct
+strategy_proof	identity	StrategyIdentity.identity_strategy_proof
+strategy	identity_other	identity_other_strategy_goal.identity_other_Strategy_Correct
+strategy_proof	identity_other	StrategyOther.identity_other_strategy_proof

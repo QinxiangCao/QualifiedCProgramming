@@ -19,10 +19,7 @@
     [k = d + 1] at [k = 0].  That side condition reappears wherever the [nat]
     proof relied on [S d] being a pattern, or on [le] being inductive. *)
 
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import ZArith List Lia Classical_Prop.
 Require Import SetsClass.SetsClass.
 Require Import MaxMinLib.MaxMin.
 Require Import MaxMinLib.Interface.

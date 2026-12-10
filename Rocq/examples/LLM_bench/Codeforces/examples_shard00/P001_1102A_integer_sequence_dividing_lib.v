@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -18,7 +17,7 @@ Definition Spec (n out : Z) : Prop :=
       DivisionDifference n (fst candidate) (snd candidate))
     snd out.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma land_one_mod__partition_parity :
   forall z : Z, Z.land z 1 = z mod 2.
 Proof.

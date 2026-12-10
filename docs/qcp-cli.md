@@ -1,10 +1,11 @@
 # QCP Command-Line Tool
 
 QCP's command-line executable is `symexec`. It reads annotated C files and can
-generate Rocq/Coq proof artifacts, Lean proof artifacts, or both.
+generate Rocq/Coq, Lean, or Isabelle/HOL proof artifacts. The
+Isabelle backend is selected in a separate invocation; do not combine its
+output options with Rocq/Lean output options.
 
-First [download, verify, and extract the QCP 2.2.0 binaries](binaries.md);
-GitHub no longer includes them starting with 2.2.0. Use the binary for your platform:
+Use the binary for your platform:
 
 | Platform | Binary |
 | --- | --- |
@@ -13,8 +14,12 @@ GitHub no longer includes them starting with 2.2.0. Use the binary for your plat
 | macOS Apple Silicon | `bin/macos-arm64/symexec` |
 | macOS Intel | `bin/macos-x86_64/symexec` |
 
-To regenerate repository Rocq examples, run `python3 scripts/generate.py`;
-see [scripts/generate.py](../scripts/generate.py).
+To regenerate Rocq examples, follow the [generation guide](generation.md).
+
+For Isabelle, use `scripts/generate-isabelle.*`. That entry selects the
+Isabelle-enabled Windows/Linux binary and checks its capabilities; the common
+`bin/` executables listed above must not be assumed to contain this backend.
+See [the Isabelle quick start](../Isabelle/docs/QUICKSTART.md).
 
 ## Usage
 
@@ -86,9 +91,6 @@ source locations for diagnostics. Pass `--debug-preprocessor` when you need to
 inspect macro expansions.
 
 ## Rocq/Coq Generation
-
-The generated `.v` files must be used with Rocq/Coq 8.20.1. For build details,
-see [Rocq/README.md](../Rocq/README.md).
 
 For VS Code Rocq/Coq proof interaction, see
 [vsrocq-setup.md](vsrocq-setup.md).
@@ -174,3 +176,37 @@ bin/linux/symexec \
 Use `--no-lean-gen` when you want to force a Rocq/Coq-only run even if a
 wrapper or argument file would otherwise enable Lean generation. Generated Lean
 files are checked with the Lake packages under `Lean/`.
+
+## Isabelle Generation
+
+From the repository root, generate a registered case into a new directory:
+
+```powershell
+.\scripts\generate-isabelle.ps1 --case LLM_bench/Algorithms/bubble_sort --output .tmp/isabelle-start/bubble_sort
+.\scripts\check-isabelle-generated.ps1 .tmp/isabelle-start/bubble_sort --mode goals
+```
+
+```sh
+sh scripts/generate-isabelle.sh --case LLM_bench/Algorithms/bubble_sort --output .tmp/isabelle-start/bubble_sort
+sh scripts/check-isabelle-generated.sh .tmp/isabelle-start/bubble_sort --mode goals
+```
+
+The native backend accepts `--isabelle-output-dir`, `--isabelle-session`, and
+`--no-isabelle-gen`. The wrapper uses `--input`, `--output`, `--session`, repeated
+`--include`, and optional `--binary-dir` for custom inputs. Imports, bundles and
+name bindings come from C/header annotations. Use `--kind strategy` for an independent
+`.strategies` package. Architecture and byte order use `--arch` and `--endian`.
+
+Generation preserves existing edited proofs by default and emits `sorry`
+templates for both auto and manual obligations. Successful generation or
+template loading is not proof completion. The checker distinguishes `goals`,
+`templates`, `project`, and `strict`; see [the validation policy](../Isabelle/docs/VALIDATION.md).
+
+Strategies are independent packages. By default, correctness requirements cover
+all loaded external strategy libraries.
+`--no-strategy-gen` omits the corresponding generation and automatic interfaces,
+as in Rocq; solver execution continues to use the loaded rules. Their correctness
+requires separate proofs.
+
+Detailed symbols, generated file roles, source annotations, and representation limits
+are documented in [CPredInterface](../Isabelle/CPredInterface/README.md).

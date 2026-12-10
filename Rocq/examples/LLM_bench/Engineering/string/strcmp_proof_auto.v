@@ -13,6 +13,9 @@ Proof. Admitted.
 Lemma proof_of_strcmp_safety_wit_3 : strcmp_safety_wit_3.
 Proof. Admitted.
 
+Lemma proof_of_strcmp_safety_wit_4 : strcmp_safety_wit_4.
+Proof. Admitted.
+
 Lemma proof_of_strncmp_safety_wit_1 : strncmp_safety_wit_1.
 Proof. Admitted.
 
@@ -32,5 +35,8 @@ Lemma proof_of_strncmp_safety_wit_6 : strncmp_safety_wit_6.
 Proof. Admitted.
 
 Lemma proof_of_strncmp_safety_wit_7 : strncmp_safety_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_strncmp_safety_wit_8 : strncmp_safety_wit_8.
 Proof. Admitted.
 

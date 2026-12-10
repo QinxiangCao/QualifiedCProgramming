@@ -31,6 +31,15 @@ Proof. Admitted.
 Lemma proof_of_rod_cutting_safety_wit_10 : rod_cutting_safety_wit_10.
 Proof. Admitted.
 
+Lemma proof_of_rod_cutting_safety_wit_11 : rod_cutting_safety_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_rod_cutting_safety_wit_12 : rod_cutting_safety_wit_12.
+Proof. Admitted.
+
+Lemma proof_of_rod_cutting_safety_wit_13 : rod_cutting_safety_wit_13.
+Proof. Admitted.
+
 Lemma proof_of_rod_cutting_return_wit_1 : rod_cutting_return_wit_1.
 Proof. Admitted.
 

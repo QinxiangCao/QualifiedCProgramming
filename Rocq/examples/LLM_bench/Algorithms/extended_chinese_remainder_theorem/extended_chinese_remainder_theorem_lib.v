@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List Lia.
+From Stdlib Require Import ZArith List Lia.
 Require Import MaxMinLib.MaxMin AUXLib.MonotonicList.
 Require Import AUXLib.ListLib.
 Import ListNotations.
@@ -75,8 +75,7 @@ Proof.
     rewrite !Znth_sublist0 by lia. apply H. exact Hi.
 Qed.
 
-From Coq Require Import Lia.
-From Coq Require Import Lia Ring.
+From Stdlib Require Import Lia Ring.
 Lemma extended_crt_index_bounds__machine_bounds :
   forall residues moduli n index,
     (1 <= n /\ Zlength residues = n /\ Zlength moduli = n /\

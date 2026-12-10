@@ -1,0 +1,4 @@
+session Strategy_string = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "SimpleC_SL" "ListLib"
+  theories string_strategy_goal string_strategy_proof string_strategy_goal_check

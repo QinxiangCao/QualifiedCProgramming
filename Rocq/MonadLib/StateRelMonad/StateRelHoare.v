@@ -1,10 +1,9 @@
 Require Import SetsClass.SetsClass.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Classes.Morphisms.
+From Stdlib Require Import ZArith Psatz.
+From Corelib Require Import Morphisms.
 From MonadLib.StateRelMonad Require Import StateRelBasic FixpointLib.
 Require Import MonadLib.StateRelMonad.StateRelBasic.
-Require Import Coq.Lists.List.
+From Stdlib Require Import List.
 Import SetsNotation.
 From FP Require Import SetsFixedpoints.
 Import MonadNotation.

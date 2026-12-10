@@ -475,108 +475,30 @@ Qed.
 Lemma proof_of_concatenating_numbers_dp_safety_wit_1 : concatenating_numbers_dp_safety_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  pose proof (signed_Lastnbits_range (1 * 2 ^ count) 32 ltac:(lia)) as Hrange.
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ count) 32 < 2147483648) in Hrange.
-  entailer_with ltac:(lia || int_auto).
-Qed. 
+Qed.
 
-Lemma proof_of_concatenating_numbers_dp_safety_wit_11_split_goal_1 : concatenating_numbers_dp_safety_wit_11_split_goal_1.
+Lemma proof_of_concatenating_numbers_dp_safety_wit_12 : concatenating_numbers_dp_safety_wit_12.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  all: annotation_prepare.
-
-  split_pures; dump_pre_spatial.
-  rewrite signed_last_nbits_eq.
-  2: lia.
-  2: { eapply (signed_last_nbits_double_power__bit_scan
-         bit_value state_count count); eauto. }
-  change (bit_value * 2 <= 2147483647).
   pose proof (signed_last_nbits_double_power__bit_scan
-    bit_value state_count count ltac:(lia) ltac:(lia) ltac:(eauto)
-    ltac:(lia)) as Hrange.
-  change (-2147483648 <= bit_value * 2 < 2147483648) in Hrange.
-  lia.
-Qed.
-
-Lemma proof_of_concatenating_numbers_dp_safety_wit_11_split_goal_2 : concatenating_numbers_dp_safety_wit_11_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  all: annotation_prepare.
-
+    bit_value state_count count ltac:(lia) ltac:(lia)
+    ltac:(assumption) ltac:(lia)) as Hrange.
   split_pures; dump_pre_spatial.
-  rewrite signed_last_nbits_eq.
-  2: lia.
-  2: { eapply (signed_last_nbits_double_power__bit_scan
-         bit_value state_count count); eauto. }
-  change (-2147483648 <= bit_value * 2).
-  pose proof (signed_last_nbits_double_power__bit_scan
-    bit_value state_count count ltac:(lia) ltac:(lia) ltac:(eauto)
-    ltac:(lia)) as Hrange.
-  change (-2147483648 <= bit_value * 2 < 2147483648) in Hrange.
-  lia.
+  all: try (rewrite Z.shiftl_mul_pow2 by lia).
+  all: lia.
 Qed.
 
-Lemma proof_of_concatenating_numbers_dp_safety_wit_11_split_goal_3 : concatenating_numbers_dp_safety_wit_11_split_goal_3.
+Lemma proof_of_concatenating_numbers_dp_safety_wit_32 : concatenating_numbers_dp_safety_wit_32.
 Proof.
   LLM_pre_process ltac:(int_auto).
-Qed.
-
-Lemma proof_of_concatenating_numbers_dp_safety_wit_11_split_goal_4 : concatenating_numbers_dp_safety_wit_11_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-Qed.
-
-Lemma proof_of_concatenating_numbers_dp_safety_wit_11 : concatenating_numbers_dp_safety_wit_11.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_11_split_goal_1.
-  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_11_split_goal_2.
-  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_11_split_goal_3.
-  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_11_split_goal_4.
-Qed. 
-
-Lemma proof_of_concatenating_numbers_dp_safety_wit_28_split_goal_1 : concatenating_numbers_dp_safety_wit_28_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  all: annotation_prepare.
-
+  assert (Hpow : 0 <= 2 ^ first <= 1048576).
+  { split.
+    - apply Z.pow_nonneg. lia.
+    - change 1048576 with (2 ^ 20). apply Z.pow_le_mono_r; lia. }
   split_pures; dump_pre_spatial.
-  rewrite Z.mul_1_l.
-  pose proof (signed_Lastnbits_range (2 ^ first) 32 ltac:(lia)) as Hrange.
-  change (-2147483648 <= signed_last_nbits (2 ^ first) 32 < 2147483648) in Hrange.
-  lia.
+  all: try rewrite Z.shiftl_1_l.
+  all: lia.
 Qed.
-
-Lemma proof_of_concatenating_numbers_dp_safety_wit_28_split_goal_2 : concatenating_numbers_dp_safety_wit_28_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  all: annotation_prepare.
-
-  split_pures; dump_pre_spatial.
-  rewrite Z.mul_1_l.
-  pose proof (signed_Lastnbits_range (2 ^ first) 32 ltac:(lia)) as Hrange.
-  change (-2147483648 <= signed_last_nbits (2 ^ first) 32 < 2147483648) in Hrange.
-  lia.
-Qed.
-
-Lemma proof_of_concatenating_numbers_dp_safety_wit_28_split_goal_3 : concatenating_numbers_dp_safety_wit_28_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-Qed.
-
-Lemma proof_of_concatenating_numbers_dp_safety_wit_28_split_goal_4 : concatenating_numbers_dp_safety_wit_28_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-Qed.
-
-Lemma proof_of_concatenating_numbers_dp_safety_wit_28 : concatenating_numbers_dp_safety_wit_28.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_28_split_goal_1.
-  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_28_split_goal_2.
-  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_28_split_goal_3.
-  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_28_split_goal_4.
-Qed. 
 
 Lemma proof_of_concatenating_numbers_dp_entail_wit_1 : concatenating_numbers_dp_entail_wit_1.
 Proof.
@@ -589,9 +511,6 @@ Proof.
     - rewrite decimal_rows_flat_length with (width := number_width) by exact Hwidth. lia.
     - split; [assumption |]. intros k Hk.
       apply decimal_rows_flat_row; try assumption; lia. }
-  assert (Hshift : signed_last_nbits (Z.shiftl 1 count) 32 = Z.shiftl 1 count).
-  { rewrite signed_last_nbits_eq by lia. reflexivity. }
-  rewrite Hshift.
   sep_apply (IntArray.undef_seg_split_to_undef_seg (&("best_first")) 1 (Z.shiftl 1 count) 1048576 ltac:(lia)).
   sep_apply (decimal_rows_flatten rows numbers count number_width ltac:(lia) ltac:(lia)).
   sep_apply (IntArray.seg_single (&("best_first")) 0 (-1)).
@@ -634,10 +553,6 @@ Proof.
   unfold BitScanState in old_PreH19.
   destruct old_PreH19 as (Hvalue & Hlower_old).
   rewrite Z.shiftl_mul_pow2 by lia.
-  rewrite signed_last_nbits_eq.
-  2: lia.
-  2: { eapply (signed_last_nbits_double_power__bit_scan
-         bit_value state_count count); eauto. }
   unfold BitScanState.
   split.
   - change (bit_value * 2 = Z.shiftl 1 (bit + 1)).
@@ -657,10 +572,6 @@ Proof.
     ltac:(lia) ltac:(lia) old_PreH19 old_PreH1) as
     (Hbitlt & Hmaskbit & Hdouble & Hpositive & Hupper & Hlower_next).
   rewrite Z.shiftl_mul_pow2 by lia.
-  rewrite signed_last_nbits_eq.
-  2: lia.
-  2: { eapply (signed_last_nbits_double_power__bit_scan
-         bit_value state_count count); eauto. }
   change (bit_value * 2 <= state_count).
   rewrite old_PreH2.
   exact Hupper.
@@ -677,10 +588,6 @@ Proof.
     ltac:(lia) ltac:(lia) old_PreH19 old_PreH1) as
     (Hbitlt & Hmaskbit & Hdouble & Hpositive & Hupper & Hlower_next).
   rewrite Z.shiftl_mul_pow2 by lia.
-  rewrite signed_last_nbits_eq.
-  2: lia.
-  2: { eapply (signed_last_nbits_double_power__bit_scan
-         bit_value state_count count); eauto. }
   change (1 <= bit_value * 2).
   exact Hpositive.
 Qed.
@@ -1020,16 +927,6 @@ Proof.
   LLM_pre_process ltac:(auto).
   all: annotation_prepare.
 
-  assert (Hshift :
-      signed_last_nbits (Z.shiftl 1 first) 32 = Z.shiftl 1 first).
-  { apply signed_last_nbits_eq; [lia |].
-    rewrite Z.shiftl_mul_pow2 by lia.
-    rewrite Z.mul_1_l.
-    split.
-    - assert (0 < 2 ^ first) by (apply Z.pow_pos_nonneg; lia).
-      lia.
-    - apply Z.pow_lt_mono_r; lia. }
-  rewrite Hshift.
   eapply greedy_output_consume_best__output_finalization; eauto.
 Qed.
 
@@ -1039,16 +936,6 @@ Proof.
   all: annotation_prepare.
   assert (old_PreH2 : (state_count = (Z.shiftl (1) (count)))) by annotation_fact.
 
-  assert (Hshift :
-      signed_last_nbits (Z.shiftl 1 first) 32 = Z.shiftl 1 first).
-  { apply signed_last_nbits_eq; [lia |].
-    rewrite Z.shiftl_mul_pow2 by lia.
-    rewrite Z.mul_1_l.
-    split.
-    - assert (0 < 2 ^ first) by (apply Z.pow_pos_nonneg; lia).
-      lia.
-    - apply Z.pow_lt_mono_r; lia. }
-  rewrite Hshift.
   rewrite Z.shiftl_mul_pow2 in old_PreH2 by lia.
   rewrite Z.mul_1_l in old_PreH2.
   assert (Hbitbounds : 0 <= Z.shiftl 1 first < 2 ^ count).
@@ -1070,16 +957,6 @@ Proof.
   all: annotation_prepare.
   assert (old_PreH2 : (state_count = (Z.shiftl (1) (count)))) by annotation_fact.
 
-  assert (Hshift :
-      signed_last_nbits (Z.shiftl 1 first) 32 = Z.shiftl 1 first).
-  { apply signed_last_nbits_eq; [lia |].
-    rewrite Z.shiftl_mul_pow2 by lia.
-    rewrite Z.mul_1_l.
-    split.
-    - assert (0 < 2 ^ first) by (apply Z.pow_pos_nonneg; lia).
-      lia.
-    - apply Z.pow_lt_mono_r; lia. }
-  rewrite Hshift.
   rewrite Z.shiftl_mul_pow2 in old_PreH2 by lia.
   rewrite Z.mul_1_l in old_PreH2.
   assert (Hbitbounds : 0 <= Z.shiftl 1 first < 2 ^ count).

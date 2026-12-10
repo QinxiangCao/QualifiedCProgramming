@@ -46,7 +46,31 @@ theorem proof_of_huffman_cost_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.hu
 theorem proof_of_huffman_cost_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_goal.huffman_cost_safety_wit_14 := by
   sorry
 
+theorem proof_of_huffman_cost_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_goal.huffman_cost_safety_wit_15 := by
+  sorry
+
+theorem proof_of_huffman_cost_safety_wit_16 : SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_goal.huffman_cost_safety_wit_16 := by
+  sorry
+
 theorem proof_of_huffman_cost_safety_wit_17 : SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_goal.huffman_cost_safety_wit_17 := by
+  sorry
+
+theorem proof_of_huffman_cost_safety_wit_18 : SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_goal.huffman_cost_safety_wit_18 := by
+  sorry
+
+theorem proof_of_huffman_cost_safety_wit_19 : SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_goal.huffman_cost_safety_wit_19 := by
+  sorry
+
+theorem proof_of_huffman_cost_safety_wit_20 : SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_goal.huffman_cost_safety_wit_20 := by
+  sorry
+
+theorem proof_of_huffman_cost_safety_wit_21 : SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_goal.huffman_cost_safety_wit_21 := by
+  sorry
+
+theorem proof_of_huffman_cost_safety_wit_24 : SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_goal.huffman_cost_safety_wit_24 := by
+  sorry
+
+theorem proof_of_huffman_cost_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_goal.huffman_cost_safety_wit_25 := by
   sorry
 
 theorem proof_of_huffman_cost_entail_wit_5 : SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_goal.huffman_cost_entail_wit_5 := by

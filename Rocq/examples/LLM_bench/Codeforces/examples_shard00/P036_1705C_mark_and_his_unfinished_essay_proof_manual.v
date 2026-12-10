@@ -123,61 +123,6 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_4_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_11_split_goal_1 : solver_safety_wit_11_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (Hi : 0 <= i < Zlength ops) by lia.
-  pose proof (copy_paste_states_length_pow_bound__copy_state_transition
-    text ops states i PreH11 PreH4 ltac:(lia)) as Hbound.
-  assert (Hpow : 2 ^ i <= 2 ^ 40) by (apply Z.pow_le_mono_r; lia).
-  pose proof PreH11 as [Hstates_len [Hinitial Hstep]].
-  specialize (Hstep i Hi).
-  destruct Hstep as [[Hleft Hright] [Hright_bound Hnext]].
-  specialize (PreH16 i ltac:(lia)).
-  rewrite (Znth_default__copy_safety _ ops i inhabitant (0,0) Hi) in PreH16.
-  destruct PreH16 as [Hleft_eq Hright_eq].
-  unfold StateLengthsPrefix in PreH17.
-  destruct PreH17 as [Hbefore_len Hbefore].
-  specialize (Hbefore i ltac:(lia)).
-  pose proof (Zlength_nonneg (Znth i states nil)) as Hnonneg.
-  change (2 ^ i <= 1099511627776) in Hpow.
-  change (k <= 219902325555200000) in PreH26.
-  replace (i - 0) with i in * by lia.
-  nia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_11_split_goal_2 : solver_safety_wit_11_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (Hi : 0 <= i < Zlength ops) by lia.
-  pose proof (copy_paste_states_length_pow_bound__copy_state_transition
-    text ops states i PreH11 PreH4 ltac:(lia)) as Hbound.
-  assert (Hpow : 2 ^ i <= 2 ^ 40) by (apply Z.pow_le_mono_r; lia).
-  pose proof PreH11 as [Hstates_len [Hinitial Hstep]].
-  specialize (Hstep i Hi).
-  destruct Hstep as [[Hleft Hright] [Hright_bound Hnext]].
-  specialize (PreH16 i ltac:(lia)).
-  rewrite (Znth_default__copy_safety _ ops i inhabitant (0,0) Hi) in PreH16.
-  destruct PreH16 as [Hleft_eq Hright_eq].
-  unfold StateLengthsPrefix in PreH17.
-  destruct PreH17 as [Hbefore_len Hbefore].
-  specialize (Hbefore i ltac:(lia)).
-  pose proof (Zlength_nonneg (Znth i states nil)) as Hnonneg.
-  change (2 ^ i <= 1099511627776) in Hpow.
-  change (k <= 219902325555200000) in PreH26.
-  replace (i - 0) with i in * by lia.
-  nia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_11 : solver_safety_wit_11.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_11_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_11_split_goal_2.
-Qed.
-
 Lemma proof_of_solver_safety_wit_12_split_goal_1 : solver_safety_wit_12_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -286,6 +231,61 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_safety_wit_13_split_goal_1.
   - Goal_apply proof_of_solver_safety_wit_13_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_14_split_goal_1 : solver_safety_wit_14_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hi : 0 <= i < Zlength ops) by lia.
+  pose proof (copy_paste_states_length_pow_bound__copy_state_transition
+    text ops states i PreH11 PreH4 ltac:(lia)) as Hbound.
+  assert (Hpow : 2 ^ i <= 2 ^ 40) by (apply Z.pow_le_mono_r; lia).
+  pose proof PreH11 as [Hstates_len [Hinitial Hstep]].
+  specialize (Hstep i Hi).
+  destruct Hstep as [[Hleft Hright] [Hright_bound Hnext]].
+  specialize (PreH16 i ltac:(lia)).
+  rewrite (Znth_default__copy_safety _ ops i inhabitant (0,0) Hi) in PreH16.
+  destruct PreH16 as [Hleft_eq Hright_eq].
+  unfold StateLengthsPrefix in PreH17.
+  destruct PreH17 as [Hbefore_len Hbefore].
+  specialize (Hbefore i ltac:(lia)).
+  pose proof (Zlength_nonneg (Znth i states nil)) as Hnonneg.
+  change (2 ^ i <= 1099511627776) in Hpow.
+  change (k <= 219902325555200000) in PreH26.
+  replace (i - 0) with i in * by lia.
+  nia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_14_split_goal_2 : solver_safety_wit_14_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hi : 0 <= i < Zlength ops) by lia.
+  pose proof (copy_paste_states_length_pow_bound__copy_state_transition
+    text ops states i PreH11 PreH4 ltac:(lia)) as Hbound.
+  assert (Hpow : 2 ^ i <= 2 ^ 40) by (apply Z.pow_le_mono_r; lia).
+  pose proof PreH11 as [Hstates_len [Hinitial Hstep]].
+  specialize (Hstep i Hi).
+  destruct Hstep as [[Hleft Hright] [Hright_bound Hnext]].
+  specialize (PreH16 i ltac:(lia)).
+  rewrite (Znth_default__copy_safety _ ops i inhabitant (0,0) Hi) in PreH16.
+  destruct PreH16 as [Hleft_eq Hright_eq].
+  unfold StateLengthsPrefix in PreH17.
+  destruct PreH17 as [Hbefore_len Hbefore].
+  specialize (Hbefore i ltac:(lia)).
+  pose proof (Zlength_nonneg (Znth i states nil)) as Hnonneg.
+  change (2 ^ i <= 1099511627776) in Hpow.
+  change (k <= 219902325555200000) in PreH26.
+  replace (i - 0) with i in * by lia.
+  nia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_14 : solver_safety_wit_14.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_14_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_14_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.

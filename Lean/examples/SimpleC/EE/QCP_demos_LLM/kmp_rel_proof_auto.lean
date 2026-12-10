@@ -49,6 +49,9 @@ theorem proof_of_constr_safety_wit_4 : SimpleC.EE.QCP_demos_LLM.kmp_rel_goal.con
 theorem proof_of_constr_safety_wit_5 : SimpleC.EE.QCP_demos_LLM.kmp_rel_goal.constr_safety_wit_5 := by
   sorry
 
+theorem proof_of_constr_safety_wit_6 : SimpleC.EE.QCP_demos_LLM.kmp_rel_goal.constr_safety_wit_6 := by
+  sorry
+
 theorem proof_of_constr_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.kmp_rel_goal.constr_partial_solve_wit_1 := by
   sorry
 
@@ -89,6 +92,9 @@ theorem proof_of_match_safety_wit_7 : SimpleC.EE.QCP_demos_LLM.kmp_rel_goal.matc
   sorry
 
 theorem proof_of_match_safety_wit_8 : SimpleC.EE.QCP_demos_LLM.kmp_rel_goal.match_safety_wit_8 := by
+  sorry
+
+theorem proof_of_match_safety_wit_9 : SimpleC.EE.QCP_demos_LLM.kmp_rel_goal.match_safety_wit_9 := by
   sorry
 
 theorem proof_of_match_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.kmp_rel_goal.match_partial_solve_wit_1 := by

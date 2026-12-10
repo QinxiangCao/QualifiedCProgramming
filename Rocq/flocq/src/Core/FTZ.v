@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Floating-point format with abrupt underflow *)
 
-From Coq Require Import ZArith Reals Lia.
+From Stdlib Require Import ZArith Reals Lia.
 
 Require Import Zaux Raux Defs Round_pred Generic_fmt Float_prop Ulp FLX.
 
@@ -40,7 +40,7 @@ Inductive FTZ_format (x : R) : Prop :=
     (emin <= Fexp f)%Z ->
     FTZ_format x.
 
-Definition FTZ_exp e := if Zlt_bool (e - prec) emin then (emin + prec - 1)%Z else (e - prec)%Z.
+Definition FTZ_exp e := if Z.ltb (e - prec) emin then (emin + prec - 1)%Z else (e - prec)%Z.
 
 (** Properties of the FTZ format *)
 Global Instance FTZ_exp_valid : Valid_exp FTZ_exp.
@@ -48,22 +48,22 @@ Proof.
 intros k.
 unfold FTZ_exp.
 generalize (Zlt_cases (k - prec) emin).
-case (Zlt_bool (k - prec) emin) ; intros H1.
+case (Z.ltb (k - prec) emin) ; intros H1.
 split ; intros H2.
 lia.
 split.
 generalize (Zlt_cases (emin + prec + 1 - prec) emin).
-case (Zlt_bool (emin + prec + 1 - prec) emin) ; intros H3.
+case (Z.ltb (emin + prec + 1 - prec) emin) ; intros H3.
 lia.
 generalize (Zlt_cases (emin + prec - 1 + 1 - prec) emin).
 generalize (prec_gt_0 prec).
-case (Zlt_bool (emin + prec - 1 + 1 - prec) emin) ; lia.
+case (Z.ltb (emin + prec - 1 + 1 - prec) emin) ; lia.
 intros l H3.
 generalize (Zlt_cases (l - prec) emin).
-case (Zlt_bool (l - prec) emin) ; lia.
+case (Z.ltb (l - prec) emin) ; lia.
 split ; intros H2.
 generalize (Zlt_cases (k + 1 - prec) emin).
-case (Zlt_bool (k + 1 - prec) emin) ; lia.
+case (Z.ltb (k + 1 - prec) emin) ; lia.
 generalize (prec_gt_0 prec).
 split ; intros ; lia.
 Qed.
@@ -118,7 +118,7 @@ destruct (mag beta x) as (ex, Hx4).
 simpl in Hx.
 specialize (Hx4 Hx3).
 generalize (Zlt_cases (ex - prec) emin) Hx. clear Hx.
-case (Zlt_bool (ex - prec) emin) ; intros Hx5 Hx2.
+case (Z.ltb (ex - prec) emin) ; intros Hx5 Hx2.
 elim Rlt_not_ge with (1 := proj2 Hx4).
 apply Rle_ge.
 rewrite Hx2, <- F2R_Zabs.
@@ -326,7 +326,7 @@ apply Rlt_le_trans with (1 := Hx).
 apply bpow_le.
 unfold FTZ_exp.
 generalize (Zlt_cases (ex - prec) emin).
-case Zlt_bool.
+case Z.ltb.
 intros _.
 apply Z.le_refl.
 intros He'.

@@ -1,4 +1,4 @@
-Require Import Coq.Lists.List.
+From Stdlib Require Import List.
 
 Inductive sublistT {A: Type}: list A -> list A -> Type :=
   | sublistT_nil_nil: sublistT nil nil

@@ -1,13 +1,8 @@
-Require Import Coq.Strings.String.
-Require Import Coq.Init.Datatypes.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Sorting.Permutation.
-From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap ListLib.
+From Stdlib Require Import String.
+From Stdlib Require Import ZArith Bool List.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import Psatz Permutation.
+From AUXLib Require Import int_auto Axioms Feq Idents VMap ListLib.
 From compcert.lib Require Import Integers.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem CommonAssertion StoreAux.
@@ -209,6 +204,132 @@ Section GeneralArrayLib.
 
 End GeneralArrayLib.
 
+Section MissingArrayLib.
+  Variable (A : Type).
+  Variable (storeA : addr -> Z -> A -> Assertion).
+
+  Definition missing_cell (holes : list Z) (x : addr) (i : Z) (a : A) : Assertion :=
+    “ In i holes ” && emp || “ ~ In i holes ” && storeA x i a.
+
+  (* Holes designate absolute indices. They leave the underlying list intact. *)
+  Definition store_array_missing_rec (holes : list Z) (x : addr) (lo hi : Z)
+      (l : list A) : Assertion :=
+    store_array_rec (missing_cell holes) x lo hi l.
+
+  Local Lemma store_array_missing_rec_cons holes x lo hi a l :
+    store_array_missing_rec holes x lo hi (a :: l) --||--
+    missing_cell holes x lo a ** store_array_missing_rec holes x (lo + 1) hi l.
+  Proof. reflexivity. Qed.
+
+  Local Lemma missing_cell_hole holes x i a :
+    In i holes -> missing_cell holes x i a --||-- emp.
+  Proof. split; unfold missing_cell, derivable1, orp, andp, coq_prop; tauto. Qed.
+
+  Local Lemma missing_cell_present holes x i a :
+    ~ In i holes -> missing_cell holes x i a --||-- storeA x i a.
+  Proof. split; unfold missing_cell, derivable1, orp, andp, coq_prop; tauto. Qed.
+
+  Local Lemma missing_cell_congr holes holes' x i a :
+    (In i holes <-> In i holes') ->
+    missing_cell holes x i a --||-- missing_cell holes' x i a.
+  Proof. split; unfold missing_cell, derivable1, orp, andp, coq_prop; tauto. Qed.
+
+  Lemma store_array_missing_rec_empty x lo hi l :
+    store_array_missing_rec [] x lo hi l --||-- store_array_rec storeA x lo hi l.
+  Proof.
+    revert lo. induction l; intro lo.
+    - reflexivity.
+    - cbn [store_array_rec].
+      rewrite store_array_missing_rec_cons, missing_cell_present by (simpl; tauto).
+      now rewrite IHl.
+  Qed.
+
+  Lemma store_array_missing_rec_Zlength x holes lo hi l :
+    store_array_missing_rec holes x lo hi l |-- “ Zlength l = hi - lo ”.
+  Proof. apply (store_array_rec_Zlength A (missing_cell holes)). Qed.
+
+  Local Lemma store_array_missing_rec_ignore_past x holes i lo hi l :
+    i < lo ->
+    store_array_missing_rec (i :: holes) x lo hi l --||--
+    store_array_missing_rec holes x lo hi l.
+  Proof.
+    revert lo. induction l; intros lo Hi; [reflexivity|].
+    rewrite !store_array_missing_rec_cons.
+    rewrite (missing_cell_congr (i :: holes) holes) by (simpl; intuition lia).
+    now rewrite IHl by lia.
+  Qed.
+
+  Local Lemma store_array_missing_rec_replace x holes lo hi i a l :
+    lo <= i < hi -> ~ In i holes ->
+    store_array_missing_rec holes x lo hi (replace_Znth (i - lo) a l) --||--
+    storeA x i a ** store_array_missing_rec (i :: holes) x lo hi l.
+  Proof.
+    revert lo.
+    induction l as [|b l IH]; intros lo Hi Hfresh.
+    - unfold store_array_missing_rec. simpl. split; Intros; lia.
+    - destruct (Z.eq_dec lo i) as [-> | Hd].
+      + rewrite Z.sub_diag.
+        cbn [replace_Znth Z.to_nat replace_nth].
+        rewrite !store_array_missing_rec_cons.
+        rewrite (missing_cell_present holes) by exact Hfresh.
+        rewrite (missing_cell_hole (i :: holes)) by (left; reflexivity).
+        rewrite store_array_missing_rec_ignore_past by lia.
+        elim_emp. reflexivity.
+      + rewrite replace_Znth_cons by lia.
+        rewrite !store_array_missing_rec_cons.
+        rewrite (missing_cell_congr (i :: holes) holes)
+          by (simpl; intuition congruence).
+        replace (i - lo - 1) with (i - (lo + 1)) by lia.
+        rewrite IH by (assumption || lia).
+        apply logic_equiv_sepcon_swap.
+  Qed.
+
+  Lemma store_array_missing_rec_split x holes lo hi i l default :
+    lo <= i < hi -> ~ In i holes ->
+    store_array_missing_rec holes x lo hi l |--
+    storeA x i (Znth (i - lo) l default) **
+    store_array_missing_rec (i :: holes) x lo hi l.
+  Proof.
+    intros Hi Hfresh.
+    pose proof (store_array_missing_rec_replace x holes lo hi i
+      (Znth (i - lo) l default) l Hi Hfresh) as H.
+    rewrite replace_Znth_Znth in H. exact (proj1 H).
+  Qed.
+
+  Lemma store_array_missing_rec_merge x holes lo hi i a l :
+    lo <= i < hi -> ~ In i holes ->
+    storeA x i a ** store_array_missing_rec (i :: holes) x lo hi l |--
+    store_array_missing_rec holes x lo hi (replace_Znth (i - lo) a l).
+  Proof.
+    intros Hi Hfresh. exact (proj2 (store_array_missing_rec_replace x holes lo hi i a l Hi Hfresh)).
+  Qed.
+
+  Lemma store_array_missing_rec_singleton x lo hi i l :
+    lo <= i < hi ->
+    store_array_missing_rec [i] x lo hi l --||--
+    store_array_missing_i_rec storeA x i lo hi l.
+  Proof.
+    revert lo. induction l as [|a l IH]; intros lo Hi.
+    - unfold store_array_missing_rec. simpl. split.
+      + Intros. lia.
+      + apply derivable1s_coq_prop_l. contradiction.
+    - rewrite store_array_missing_rec_cons. cbn [store_array_missing_i_rec].
+      destruct (Z.eq_dec lo i) as [-> | Hd].
+      + rewrite missing_cell_hole by (left; reflexivity).
+        rewrite store_array_missing_rec_ignore_past by lia.
+        rewrite store_array_missing_rec_empty. elim_emp.
+        split.
+        * Left. entailer!.
+        * Split; Intros; [reflexivity | lia].
+      + rewrite missing_cell_present by (simpl; intuition congruence).
+        rewrite IH by lia.
+        split.
+        * Right. entailer!.
+        * Split; Intros; [lia | reflexivity].
+  Qed.
+
+End MissingArrayLib.
+
 Module ArrayLib (ES: ELEMENT_STORE).
 
 Import ES.
@@ -224,6 +345,28 @@ Definition seg x lo hi (l : list A): Assertion :=
 
 Definition missing_i x i lo hi (l : list A): Assertion :=
   store_array_missing_i_rec storeA x i lo hi l.
+
+Definition missing x holes lo hi (l : list A) : Assertion :=
+  store_array_missing_rec A storeA holes x lo hi l.
+
+Lemma missing_empty x lo hi l : missing x [] lo hi l --||-- seg x lo hi l.
+Proof. apply store_array_missing_rec_empty. Qed.
+
+Lemma missing_singleton x i lo hi l :
+  lo <= i < hi -> missing x [i] lo hi l --||-- missing_i x i lo hi l.
+Proof. apply store_array_missing_rec_singleton. Qed.
+
+Lemma missing_split x holes lo hi i l default :
+  lo <= i < hi -> ~ In i holes ->
+  missing x holes lo hi l |--
+  storeA x i (Znth (i - lo) l default) ** missing x (i :: holes) lo hi l.
+Proof. apply store_array_missing_rec_split. Qed.
+
+Lemma missing_merge x holes lo hi i a l :
+  lo <= i < hi -> ~ In i holes ->
+  storeA x i a ** missing x (i :: holes) lo hi l |--
+  missing x holes lo hi (replace_Znth (i - lo) a l).
+Proof. apply store_array_missing_rec_merge. Qed.
 
 Definition full x n (l : list A): Assertion :=
   store_array storeA x n l.

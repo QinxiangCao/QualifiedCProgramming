@@ -18,10 +18,10 @@ Proof. Admitted.
 Lemma proof_of_max_fill_safety_wit_5 : max_fill_safety_wit_5.
 Proof. Admitted.
 
-Lemma proof_of_max_fill_safety_wit_7 : max_fill_safety_wit_7.
+Lemma proof_of_max_fill_safety_wit_6 : max_fill_safety_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_max_fill_safety_wit_10 : max_fill_safety_wit_10.
+Lemma proof_of_max_fill_safety_wit_8 : max_fill_safety_wit_8.
 Proof. Admitted.
 
 Lemma proof_of_max_fill_safety_wit_11 : max_fill_safety_wit_11.
@@ -37,6 +37,15 @@ Lemma proof_of_max_fill_safety_wit_14 : max_fill_safety_wit_14.
 Proof. Admitted.
 
 Lemma proof_of_max_fill_safety_wit_15 : max_fill_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_max_fill_safety_wit_16 : max_fill_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_max_fill_safety_wit_17 : max_fill_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_max_fill_safety_wit_18 : max_fill_safety_wit_18.
 Proof. Admitted.
 
 Lemma proof_of_max_fill_entail_wit_1 : max_fill_entail_wit_1.

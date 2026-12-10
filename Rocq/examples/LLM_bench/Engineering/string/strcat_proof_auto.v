@@ -19,10 +19,16 @@ Proof. Admitted.
 Lemma proof_of_strcat_safety_wit_6 : strcat_safety_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_strcat_safety_wit_8 : strcat_safety_wit_8.
+Lemma proof_of_strcat_safety_wit_7 : strcat_safety_wit_7.
 Proof. Admitted.
 
 Lemma proof_of_strcat_safety_wit_9 : strcat_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_strcat_safety_wit_10 : strcat_safety_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_strcat_safety_wit_11 : strcat_safety_wit_11.
 Proof. Admitted.
 
 Lemma proof_of_strcat_partial_solve_wit_1 : strcat_partial_solve_wit_1.
@@ -56,6 +62,12 @@ Lemma proof_of_strncat_safety_wit_8 : strncat_safety_wit_8.
 Proof. Admitted.
 
 Lemma proof_of_strncat_safety_wit_9 : strncat_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_strncat_safety_wit_10 : strncat_safety_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_strncat_safety_wit_11 : strncat_safety_wit_11.
 Proof. Admitted.
 
 Lemma proof_of_strncat_partial_solve_wit_1 : strncat_partial_solve_wit_1.

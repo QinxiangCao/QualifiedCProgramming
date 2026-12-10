@@ -43,6 +43,12 @@ Proof. Admitted.
 Lemma proof_of_slow_sub_safety_wit_1 : slow_sub_safety_wit_1.
 Proof. Admitted.
 
+Lemma proof_of_slow_sub_safety_wit_3 : slow_sub_safety_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_slow_sub_safety_wit_5 : slow_sub_safety_wit_5.
+Proof. Admitted.
+
 Lemma proof_of_slow_sub_entail_wit_1 : slow_sub_entail_wit_1.
 Proof. Admitted.
 

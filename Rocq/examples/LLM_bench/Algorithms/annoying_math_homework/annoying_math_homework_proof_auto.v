@@ -106,19 +106,19 @@ Proof. Admitted.
 Lemma proof_of_digits_sum_init_safety_wit_35 : digits_sum_init_safety_wit_35.
 Proof. Admitted.
 
+Lemma proof_of_digits_sum_init_safety_wit_36 : digits_sum_init_safety_wit_36.
+Proof. Admitted.
+
 Lemma proof_of_digits_sum_init_safety_wit_37 : digits_sum_init_safety_wit_37.
+Proof. Admitted.
+
+Lemma proof_of_digits_sum_init_safety_wit_38 : digits_sum_init_safety_wit_38.
 Proof. Admitted.
 
 Lemma proof_of_digits_sum_init_safety_wit_39 : digits_sum_init_safety_wit_39.
 Proof. Admitted.
 
-Lemma proof_of_digits_sum_init_safety_wit_40 : digits_sum_init_safety_wit_40.
-Proof. Admitted.
-
 Lemma proof_of_digits_sum_init_safety_wit_41 : digits_sum_init_safety_wit_41.
-Proof. Admitted.
-
-Lemma proof_of_digits_sum_init_safety_wit_42 : digits_sum_init_safety_wit_42.
 Proof. Admitted.
 
 Lemma proof_of_digits_sum_init_safety_wit_43 : digits_sum_init_safety_wit_43.
@@ -133,6 +133,9 @@ Proof. Admitted.
 Lemma proof_of_digits_sum_init_safety_wit_46 : digits_sum_init_safety_wit_46.
 Proof. Admitted.
 
+Lemma proof_of_digits_sum_init_safety_wit_47 : digits_sum_init_safety_wit_47.
+Proof. Admitted.
+
 Lemma proof_of_digits_sum_init_safety_wit_48 : digits_sum_init_safety_wit_48.
 Proof. Admitted.
 
@@ -140,9 +143,6 @@ Lemma proof_of_digits_sum_init_safety_wit_49 : digits_sum_init_safety_wit_49.
 Proof. Admitted.
 
 Lemma proof_of_digits_sum_init_safety_wit_50 : digits_sum_init_safety_wit_50.
-Proof. Admitted.
-
-Lemma proof_of_digits_sum_init_safety_wit_51 : digits_sum_init_safety_wit_51.
 Proof. Admitted.
 
 Lemma proof_of_digits_sum_init_safety_wit_52 : digits_sum_init_safety_wit_52.
@@ -161,6 +161,27 @@ Lemma proof_of_digits_sum_init_safety_wit_56 : digits_sum_init_safety_wit_56.
 Proof. Admitted.
 
 Lemma proof_of_digits_sum_init_safety_wit_57 : digits_sum_init_safety_wit_57.
+Proof. Admitted.
+
+Lemma proof_of_digits_sum_init_safety_wit_58 : digits_sum_init_safety_wit_58.
+Proof. Admitted.
+
+Lemma proof_of_digits_sum_init_safety_wit_59 : digits_sum_init_safety_wit_59.
+Proof. Admitted.
+
+Lemma proof_of_digits_sum_init_safety_wit_60 : digits_sum_init_safety_wit_60.
+Proof. Admitted.
+
+Lemma proof_of_digits_sum_init_safety_wit_61 : digits_sum_init_safety_wit_61.
+Proof. Admitted.
+
+Lemma proof_of_digits_sum_init_safety_wit_62 : digits_sum_init_safety_wit_62.
+Proof. Admitted.
+
+Lemma proof_of_digits_sum_init_safety_wit_63 : digits_sum_init_safety_wit_63.
+Proof. Admitted.
+
+Lemma proof_of_digits_sum_init_safety_wit_64 : digits_sum_init_safety_wit_64.
 Proof. Admitted.
 
 Lemma proof_of_digits_sum_init_partial_solve_wit_1 : digits_sum_init_partial_solve_wit_1.
@@ -238,7 +259,7 @@ Proof. Admitted.
 Lemma proof_of_prefix_digits_sum_safety_wit_16 : prefix_digits_sum_safety_wit_16.
 Proof. Admitted.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_18 : prefix_digits_sum_safety_wit_18.
+Lemma proof_of_prefix_digits_sum_safety_wit_17 : prefix_digits_sum_safety_wit_17.
 Proof. Admitted.
 
 Lemma proof_of_prefix_digits_sum_safety_wit_19 : prefix_digits_sum_safety_wit_19.
@@ -253,10 +274,10 @@ Proof. Admitted.
 Lemma proof_of_prefix_digits_sum_safety_wit_22 : prefix_digits_sum_safety_wit_22.
 Proof. Admitted.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_24 : prefix_digits_sum_safety_wit_24.
+Lemma proof_of_prefix_digits_sum_safety_wit_23 : prefix_digits_sum_safety_wit_23.
 Proof. Admitted.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_25 : prefix_digits_sum_safety_wit_25.
+Lemma proof_of_prefix_digits_sum_safety_wit_24 : prefix_digits_sum_safety_wit_24.
 Proof. Admitted.
 
 Lemma proof_of_prefix_digits_sum_safety_wit_26 : prefix_digits_sum_safety_wit_26.
@@ -271,19 +292,22 @@ Proof. Admitted.
 Lemma proof_of_prefix_digits_sum_safety_wit_29 : prefix_digits_sum_safety_wit_29.
 Proof. Admitted.
 
+Lemma proof_of_prefix_digits_sum_safety_wit_30 : prefix_digits_sum_safety_wit_30.
+Proof. Admitted.
+
 Lemma proof_of_prefix_digits_sum_safety_wit_31 : prefix_digits_sum_safety_wit_31.
 Proof. Admitted.
 
 Lemma proof_of_prefix_digits_sum_safety_wit_32 : prefix_digits_sum_safety_wit_32.
 Proof. Admitted.
 
+Lemma proof_of_prefix_digits_sum_safety_wit_34 : prefix_digits_sum_safety_wit_34.
+Proof. Admitted.
+
 Lemma proof_of_prefix_digits_sum_safety_wit_35 : prefix_digits_sum_safety_wit_35.
 Proof. Admitted.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_36 : prefix_digits_sum_safety_wit_36.
-Proof. Admitted.
-
-Lemma proof_of_prefix_digits_sum_safety_wit_37 : prefix_digits_sum_safety_wit_37.
+Lemma proof_of_prefix_digits_sum_safety_wit_38 : prefix_digits_sum_safety_wit_38.
 Proof. Admitted.
 
 Lemma proof_of_prefix_digits_sum_safety_wit_39 : prefix_digits_sum_safety_wit_39.
@@ -298,10 +322,19 @@ Proof. Admitted.
 Lemma proof_of_prefix_digits_sum_safety_wit_43 : prefix_digits_sum_safety_wit_43.
 Proof. Admitted.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_44 : prefix_digits_sum_safety_wit_44.
+Lemma proof_of_prefix_digits_sum_safety_wit_45 : prefix_digits_sum_safety_wit_45.
 Proof. Admitted.
 
-Lemma proof_of_prefix_digits_sum_safety_wit_45 : prefix_digits_sum_safety_wit_45.
+Lemma proof_of_prefix_digits_sum_safety_wit_46 : prefix_digits_sum_safety_wit_46.
+Proof. Admitted.
+
+Lemma proof_of_prefix_digits_sum_safety_wit_47 : prefix_digits_sum_safety_wit_47.
+Proof. Admitted.
+
+Lemma proof_of_prefix_digits_sum_safety_wit_48 : prefix_digits_sum_safety_wit_48.
+Proof. Admitted.
+
+Lemma proof_of_prefix_digits_sum_safety_wit_49 : prefix_digits_sum_safety_wit_49.
 Proof. Admitted.
 
 Lemma proof_of_prefix_digits_sum_partial_solve_wit_1 : prefix_digits_sum_partial_solve_wit_1.

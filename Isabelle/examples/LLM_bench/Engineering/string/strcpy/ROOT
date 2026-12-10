@@ -1,0 +1,4 @@
+session QCP_strcpy = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "Strategy_string"
+  theories strcpy_goal strcpy_proof_auto strcpy_proof_manual strcpy_goal_check

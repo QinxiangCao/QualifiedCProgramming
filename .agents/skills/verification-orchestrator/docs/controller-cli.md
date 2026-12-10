@@ -19,6 +19,9 @@ init-run --case <formal-stem> --target-c-file <C-path>
 
 | 选项 | 含义 |
 |---|---|
+| `--backend rocq\|isabelle` | 后端，默认 Rocq；初始化后固定 |
+| `--isabelle-command-json <JSON>` | Isabelle 命令 argv 前缀，支持平台 wrapper；也可用 `QCP_ISABELLE_COMMAND` |
+| `--arch 32\|64`、`--endian big\|little` | Isabelle 生成 profile，默认32位大端 |
 | `--formal-case-lib-policy present\|create\|absent` | 已有库、创建 seed 或保持缺失；默认按当前文件选择 |
 | `--freeze-spec <function>` | 冻结用户提供的 spec；可重复或逗号分隔，省略表示由 annotation owner 编写 |
 | `--max-witnesses-per-group <n>` | 正整数，默认 12 |
@@ -29,25 +32,32 @@ init-run --case <formal-stem> --target-c-file <C-path>
 | `--spec-hint` / `--preferred-hidden-property` / `--forbidden-pattern` / `--reference-case-hint` | 可重复的 owner 提示 |
 | `--timestamp <YYYYMMDDhhmmss>` | 可选的 14 位 run 时间标识 |
 
-## 当前 19 个命令
+## 公共命令
 
 | 命令 | 除 `--run` 外的参数 | 作用 |
 |---|---|---|
-| `init-run` | 见上 | 创建 schema 4 run |
+| `init-run` | 见上 | 创建 schema 5 程序 run |
+| `init-strategy-run` | `--case --strategy-source`，可选 `--isabelle-session --include --dependency-file` 及 profile/命令选项 | 创建或按输入版本复用独立 Isabelle 策略 run；无 annotation 阶段 |
 | `step` | 无 | 读取当前事实并返回 actions、waiting 和 blockers |
 | `claim-attempt` | `--next-action --owner` | 领取当前 owner action，返回 handoff 与 finalize invocation |
 | `finalize-delivery` | `--attempt --owner` | 记录 owner 已停止，直接完成该角色全部接纳检查 |
 | `retry-round` | `--phase annotation\|vc-checking --reason --previous-attempt` | 执行当前 action 指定的重试 |
 | `retry-parent` | `--round --reason` | 基础设施问题修复后，显式恢复原 proving round 的整文件检查 |
+| `retry-final-apply` | `--reason` | Isabelle 发布前检查失败且无活动发布事务时，保留错误记录，重新派生完整 `final-apply`；不接纳或发布证明 |
 | `unfreeze` | `--round` | 用户批准后解除当前 annotation 的 spec baseline 约束 |
 | `dune-build` | 无 | 当前 native backend 准备依赖，再进入 VC checking 或空 proving |
+| `prepare-dependencies` | 无 | Isabelle 当前模板及依赖检查；策略未完成时派发独立策略任务 |
+| `prepare-strategy` | 无 | 独立策略生成和目标定型，不代表策略已证明 |
 | `vc-proving-preparing` | `--round` | 创建当前 group copies 和 handoffs |
 | `vc-proving-verify` | `--round` | 读取当前 groups、机械合并并执行 parent check |
 | `symexec` | `--round` | Annotation owner 在当前任务生成并发布输出 |
 | `coq-check` | `--round --target-kind`，group 类型另需 `--group` | 开发/精确检查 |
 | `coq-debug` | `--round`，group owner 另需 `--group` | 检查已授权的 debug script/copy |
+| `check-proof` | 与 `coq-check` 相同的参数 | 后端中性库／组检查；Isabelle 不调用 Coq |
+| `debug-proof` | `--round`，group owner 另需 `--group` | 后端对应的隔离调试检查 |
 | `final-apply` | 无 | 重查最新候选并可恢复地发布 |
 | `final-check` | 无 | 检查实际文件、独立 replay 与清理；通过后 done |
+| `cleanup-generated` | 无 | 仅限已完成的 Isabelle run；独立重验当前程序／策略包，再可恢复地归档并清理三个生成中间文件，不重写历史成功报告 |
 | `pause-run` | `--reason` | 暂停 run，保留任务事实 |
 | `cancel-action` | `--action --reason` | 验证当前/已领取 action id 后暂停 run |
 | `resume-run` | 无 | 明确恢复后重新派生动作 |
@@ -71,5 +81,17 @@ Owner action 先 claim；main 在 owner 停止写入后 finalize。`returned` �
 `already-claimed`；接纳返回 `accepted`、repair 或 blocker；`step` 返回 run 状态及当前 actions。
 不要把 exit code 0、owner 的 `completed` 或单个 `valid` 报告当作整个 run 已完成。
 
-当前接口没有独立 annotation/VC acceptance 命令。旧 schema run 不迁移，也不应手改 schema
-后继续；使用原代码恢复或初始化新 run。用户暂停后只有明确恢复授权才能执行 `resume-run`。
+当前接口没有独立 annotation/VC acceptance 命令。通过当前 CLI 初始化任务，不手改 state schema。
+用户暂停后只有明确恢复授权才能执行 `resume-run`。
+
+Isabelle 案例使用同目录、同 session 的可选 `_lib.thy`、goal、auto、manual、check 和 ROOT。
+导入、名称对应和已加载策略来自 C／头文件注解，不使用人工 TSV 或策略 registry。
+工作期间保存生成清单；终检通过后将两个 TSV 和 `GENERATION_TOOL.json` 归档到本 run 的
+`final-check/generated-metadata/`，再从正式目录删除。后续检查在临时目录从源输入重新生成清单。
+策略输入含源、显式库／头文件、profile、生成器及生产库摘要；同版本只归一个受控任务。
+
+新策略任务将正式文件放在源目录对应位置的 `Strategies/<策略名>/` 下，不在正式路径中加入版本摘要。
+verification、stdlib 和案例目录分别映射到 `Isabelle/Verification/`、`Isabelle/stdlib/`
+和 `Isabelle/examples/`；builtin 映射到 `Verification/BuiltIn/`。
+同一目录的未完成任务互斥；新版本不得自动覆盖改变了目标契约的已有证明。
+任务路径在初始化时固定，不通过目录整理改写状态或收据。

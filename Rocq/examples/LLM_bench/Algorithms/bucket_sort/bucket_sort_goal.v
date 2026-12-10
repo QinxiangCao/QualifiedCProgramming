@@ -3,6 +3,34 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module sort.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
+  fun F =>
+ALL (input: (@list Z)),
+HoareFun ([ * i32; i32], void)%ctype
+  (fun '((_ as a), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 1000) ”
+  &&  “ ((@Forall Z) (Z.le (0)) input ) ”
+  &&  “ ((@Forall Z) (Z.ge (999999999)) input ) ”
+  &&  (IntArray.full a n input )))
+  (fun '((_ as a), (_ as n)) (_ : unit) =>
+  (EX (output: (@list Z)) ,
+  “ (Permutation input output ) ”
+  &&  “ (increasing output ) ”
+  &&  (IntArray.full a n output )))
+  F.
+End sort.
+End Specs.
+
+Module FnPtrSpec.
+Module sort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sort" ) ) Specs.sort.default.
+End sort.
+End FnPtrSpec.
+
 (*----- Function sort -----*)
 
 Definition sort_safety_wit_1 :=
@@ -51,6 +79,18 @@ forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (max_value: Z)  (PreH1 : ((Znth i
 .
 
 Definition sort_safety_wit_5 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (max_value: Z)  (PreH1 : ((Znth i input 0) > max_value)) (PreH2 : (i < n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= max_value)) (PreH8 : (max_value <= 999999999)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.ge (999999999)) input )) (PreH11 : (PrefixMaximum input i max_value )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "max_value" ) )) # Int  |-> (Znth i input 0))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_6 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (max_value: Z)  (PreH1 : ((Znth i input 0) <= max_value)) (PreH2 : (i < n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= max_value)) (PreH8 : (max_value <= 999999999)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.ge (999999999)) input )) (PreH11 : (PrefixMaximum input i max_value )),
   (IntArray.full a n input )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -62,7 +102,19 @@ forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (max_value: Z)  (PreH1 : ((Znth i
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition sort_safety_wit_6 :=
+Definition sort_safety_wit_7 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (max_value: Z)  (PreH1 : ((Znth i input 0) <= max_value)) (PreH2 : (i < n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (0 <= max_value)) (PreH8 : (max_value <= 999999999)) (PreH9 : ((@Forall Z) (Z.le (0)) input )) (PreH10 : ((@Forall Z) (Z.ge (999999999)) input )) (PreH11 : (PrefixMaximum input i max_value )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "max_value" ) )) # Int  |-> max_value)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_8 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (max_value: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= max_value)) (PreH7 : (max_value <= 999999999)) (PreH8 : ((@Forall Z) (Z.le (0)) input )) (PreH9 : ((@Forall Z) (Z.ge (999999999)) input )) (PreH10 : (PrefixMaximum input i max_value )),
   ((( &( "exponent" ) )) # Int  |->_)
   **  (IntArray.undef_full ( &( "count" ) ) 10 )
@@ -76,7 +128,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (max_value: Z)  (PreH1 : (i >= n)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_safety_wit_7 :=
+Definition sort_safety_wit_9 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (max_value: Z) (exponent: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (0 <= max_value)) (PreH4 : (max_value <= 999999999)) (PreH5 : (1 <= exponent)) (PreH6 : (exponent <= 1000000000)) (PreH7 : ((@Forall Z) (Z.le (0)) current )) (PreH8 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH9 : (PrefixMaximum input n max_value )) (PreH10 : (DecimalExponent exponent )) (PreH11 : (RadixPassState input current exponent )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -90,7 +142,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (max_value: Z) (exp
   &&  “ (exponent <> 0) ”
 .
 
-Definition sort_safety_wit_8 :=
+Definition sort_safety_wit_10 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (max_value: Z) (exponent: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (0 <= max_value)) (PreH4 : (max_value <= 999999999)) (PreH5 : (1 <= exponent)) (PreH6 : (exponent <= 1000000000)) (PreH7 : ((@Forall Z) (Z.le (0)) current )) (PreH8 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH9 : (PrefixMaximum input n max_value )) (PreH10 : (DecimalExponent exponent )) (PreH11 : (RadixPassState input current exponent )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -104,7 +156,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (max_value: Z) (exp
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_safety_wit_9 :=
+Definition sort_safety_wit_11 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (max_value: Z) (exponent: Z)  (PreH1 : ((max_value ÷ exponent ) > 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 1000000000)) (PreH8 : ((@Forall Z) (Z.le (0)) current )) (PreH9 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH10 : (PrefixMaximum input n max_value )) (PreH11 : (DecimalExponent exponent )) (PreH12 : (RadixPassState input current exponent )),
   ((( &( "digit" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -119,7 +171,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (max_value: Z) (exp
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_safety_wit_10 :=
+Definition sort_safety_wit_12 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (zero_prefix: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (0 <= max_value)) (PreH4 : (max_value <= 999999999)) (PreH5 : (1 <= exponent)) (PreH6 : (exponent <= 100000000)) (PreH7 : (0 < (max_value ÷ exponent ))) (PreH8 : (0 <= digit)) (PreH9 : (digit <= 10)) (PreH10 : ((@Forall Z) (Z.le (0)) current )) (PreH11 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH12 : ((@Forall Z) ((@eq Z) (0)) zero_prefix )) (PreH13 : (PrefixMaximum input n max_value )) (PreH14 : (DecimalExponent exponent )) (PreH15 : (RadixPassState input current exponent )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -135,7 +187,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (zero_prefix: (@lis
   &&  “ ((INT_MIN) <= 10) ”
 .
 
-Definition sort_safety_wit_11 :=
+Definition sort_safety_wit_13 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (zero_prefix: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (digit < 10)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 100000000)) (PreH8 : (0 < (max_value ÷ exponent ))) (PreH9 : (0 <= digit)) (PreH10 : (digit <= 10)) (PreH11 : ((@Forall Z) (Z.le (0)) current )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH13 : ((@Forall Z) ((@eq Z) (0)) zero_prefix )) (PreH14 : (PrefixMaximum input n max_value )) (PreH15 : (DecimalExponent exponent )) (PreH16 : (RadixPassState input current exponent )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -151,7 +203,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (zero_prefix: (@lis
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_safety_wit_12 :=
+Definition sort_safety_wit_14 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (zero_prefix: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (digit < 10)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 100000000)) (PreH8 : (0 < (max_value ÷ exponent ))) (PreH9 : (0 <= digit)) (PreH10 : (digit <= 10)) (PreH11 : ((@Forall Z) (Z.le (0)) current )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH13 : ((@Forall Z) ((@eq Z) (0)) zero_prefix )) (PreH14 : (PrefixMaximum input n max_value )) (PreH15 : (DecimalExponent exponent )) (PreH16 : (RadixPassState input current exponent )),
   (IntArray.seg ( &( "count" ) ) 0 (digit + 1 ) ((@app Z) (zero_prefix) (((@cons Z) (0) ((@nil Z))))) )
   **  (IntArray.undef_seg ( &( "count" ) ) (digit + 1 ) 10 )
@@ -167,7 +219,23 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (zero_prefix: (@lis
   &&  “ ((INT_MIN) <= (digit + 1 )) ”
 .
 
-Definition sort_safety_wit_13 :=
+Definition sort_safety_wit_15 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (zero_prefix: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (digit < 10)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 100000000)) (PreH8 : (0 < (max_value ÷ exponent ))) (PreH9 : (0 <= digit)) (PreH10 : (digit <= 10)) (PreH11 : ((@Forall Z) (Z.le (0)) current )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH13 : ((@Forall Z) ((@eq Z) (0)) zero_prefix )) (PreH14 : (PrefixMaximum input n max_value )) (PreH15 : (DecimalExponent exponent )) (PreH16 : (RadixPassState input current exponent )),
+  (IntArray.seg ( &( "count" ) ) 0 (digit + 1 ) ((@app Z) (zero_prefix) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "count" ) ) (digit + 1 ) 10 )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "max_value" ) )) # Int  |-> max_value)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+  **  ((( &( "digit" ) )) # Int  |-> digit)
+  **  (IntArray.full a n current )
+  **  (IntArray.undef_full ( &( "output" ) ) 1000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_16 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (zero_prefix: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (digit >= 10)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 100000000)) (PreH8 : (0 < (max_value ÷ exponent ))) (PreH9 : (0 <= digit)) (PreH10 : (digit <= 10)) (PreH11 : ((@Forall Z) (Z.le (0)) current )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH13 : ((@Forall Z) ((@eq Z) (0)) zero_prefix )) (PreH14 : (PrefixMaximum input n max_value )) (PreH15 : (DecimalExponent exponent )) (PreH16 : (RadixPassState input current exponent )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -183,7 +251,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (zero_prefix: (@lis
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_safety_wit_14 :=
+Definition sort_safety_wit_17 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z)) (max_value: Z) (exponent: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 100000000)) (PreH8 : (0 < (max_value ÷ exponent ))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : ((@Forall Z) (Z.le (0)) current )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH13 : ((@Forall Z) (Z.le (0)) counts )) (PreH14 : ((@Forall Z) (Z.ge (i)) counts )) (PreH15 : (PrefixMaximum input n max_value )) (PreH16 : (DecimalExponent exponent )) (PreH17 : (RadixPassState input current exponent )) (PreH18 : (DigitHistogramPrefix current exponent i counts )),
   (IntArray.full a n current )
   **  ((( &( "digit" ) )) # Int  |->_)
@@ -199,7 +267,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z))
   &&  “ (10 <> 0) ”
 .
 
-Definition sort_safety_wit_15 :=
+Definition sort_safety_wit_18 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z)) (max_value: Z) (exponent: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 100000000)) (PreH8 : (0 < (max_value ÷ exponent ))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : ((@Forall Z) (Z.le (0)) current )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH13 : ((@Forall Z) (Z.le (0)) counts )) (PreH14 : ((@Forall Z) (Z.ge (i)) counts )) (PreH15 : (PrefixMaximum input n max_value )) (PreH16 : (DecimalExponent exponent )) (PreH17 : (RadixPassState input current exponent )) (PreH18 : (DigitHistogramPrefix current exponent i counts )),
   (IntArray.full a n current )
   **  ((( &( "digit" ) )) # Int  |->_)
@@ -215,7 +283,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z))
   &&  “ (exponent <> 0) ”
 .
 
-Definition sort_safety_wit_16 :=
+Definition sort_safety_wit_19 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z)) (max_value: Z) (exponent: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 100000000)) (PreH8 : (0 < (max_value ÷ exponent ))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : ((@Forall Z) (Z.le (0)) current )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH13 : ((@Forall Z) (Z.le (0)) counts )) (PreH14 : ((@Forall Z) (Z.ge (i)) counts )) (PreH15 : (PrefixMaximum input n max_value )) (PreH16 : (DecimalExponent exponent )) (PreH17 : (RadixPassState input current exponent )) (PreH18 : (DigitHistogramPrefix current exponent i counts )),
   (IntArray.full a n current )
   **  ((( &( "digit" ) )) # Int  |->_)
@@ -231,7 +299,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z))
   &&  “ ((INT_MIN) <= 10) ”
 .
 
-Definition sort_safety_wit_17 :=
+Definition sort_safety_wit_20 :=
 (
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z)) (max_value: Z) (exponent: Z) (i: Z) (digit: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (0 <= max_value)) (PreH4 : (max_value <= 999999999)) (PreH5 : (1 <= exponent)) (PreH6 : (exponent <= 100000000)) (PreH7 : (0 < (max_value ÷ exponent ))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : ((@Forall Z) (Z.le (0)) current )) (PreH11 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH12 : ((@Forall Z) (Z.le (0)) counts )) (PreH13 : ((@Forall Z) (Z.ge (i)) counts )) (PreH14 : (PrefixMaximum input n max_value )) (PreH15 : (DecimalExponent exponent )) (PreH16 : (RadixPassState input current exponent )) (PreH17 : (DigitHistogramPrefix current exponent i counts )) (PreH18 : (digit = ((((@Znth Z) (i) (current) (0)) ÷ exponent ) % ( 10 ) ))) (PreH19 : (0 <= digit)) (PreH20 : (digit < 10)),
   (IntArray.full ( &( "count" ) ) 10 counts )
@@ -263,7 +331,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z))
   &&  “ ((INT_MIN) <= ((Znth digit counts 0) + 1 )) ”
 ).
 
-Definition sort_safety_wit_17_split_goal_1 :=
+Definition sort_safety_wit_20_split_goal_1 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z)) (max_value: Z) (exponent: Z) (i: Z) (digit: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (0 <= max_value)) (PreH4 : (max_value <= 999999999)) (PreH5 : (1 <= exponent)) (PreH6 : (exponent <= 100000000)) (PreH7 : (0 < (max_value ÷ exponent ))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : ((@Forall Z) (Z.le (0)) current )) (PreH11 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH12 : ((@Forall Z) (Z.le (0)) counts )) (PreH13 : ((@Forall Z) (Z.ge (i)) counts )) (PreH14 : (PrefixMaximum input n max_value )) (PreH15 : (DecimalExponent exponent )) (PreH16 : (RadixPassState input current exponent )) (PreH17 : (DigitHistogramPrefix current exponent i counts )) (PreH18 : (digit = ((((@Znth Z) (i) (current) (0)) ÷ exponent ) % ( 10 ) ))) (PreH19 : (0 <= digit)) (PreH20 : (digit < 10)),
   (IntArray.full ( &( "count" ) ) 10 counts )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -278,7 +346,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z))
   “ (((Znth digit counts 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition sort_safety_wit_17_split_goal_2 :=
+Definition sort_safety_wit_20_split_goal_2 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z)) (max_value: Z) (exponent: Z) (i: Z) (digit: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (0 <= max_value)) (PreH4 : (max_value <= 999999999)) (PreH5 : (1 <= exponent)) (PreH6 : (exponent <= 100000000)) (PreH7 : (0 < (max_value ÷ exponent ))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : ((@Forall Z) (Z.le (0)) current )) (PreH11 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH12 : ((@Forall Z) (Z.le (0)) counts )) (PreH13 : ((@Forall Z) (Z.ge (i)) counts )) (PreH14 : (PrefixMaximum input n max_value )) (PreH15 : (DecimalExponent exponent )) (PreH16 : (RadixPassState input current exponent )) (PreH17 : (DigitHistogramPrefix current exponent i counts )) (PreH18 : (digit = ((((@Znth Z) (i) (current) (0)) ÷ exponent ) % ( 10 ) ))) (PreH19 : (0 <= digit)) (PreH20 : (digit < 10)),
   (IntArray.full ( &( "count" ) ) 10 counts )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -293,7 +361,23 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z))
   “ ((INT_MIN) <= ((Znth digit counts 0) + 1 )) ”
 .
 
-Definition sort_safety_wit_18 :=
+Definition sort_safety_wit_21 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z)) (max_value: Z) (exponent: Z) (i: Z) (digit: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (0 <= max_value)) (PreH4 : (max_value <= 999999999)) (PreH5 : (1 <= exponent)) (PreH6 : (exponent <= 100000000)) (PreH7 : (0 < (max_value ÷ exponent ))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : ((@Forall Z) (Z.le (0)) current )) (PreH11 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH12 : ((@Forall Z) (Z.le (0)) counts )) (PreH13 : ((@Forall Z) (Z.ge (i)) counts )) (PreH14 : (PrefixMaximum input n max_value )) (PreH15 : (DecimalExponent exponent )) (PreH16 : (RadixPassState input current exponent )) (PreH17 : (DigitHistogramPrefix current exponent i counts )) (PreH18 : (digit = ((((@Znth Z) (i) (current) (0)) ÷ exponent ) % ( 10 ) ))) (PreH19 : (0 <= digit)) (PreH20 : (digit < 10)),
+  (IntArray.full ( &( "count" ) ) 10 counts )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "max_value" ) )) # Int  |-> max_value)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "digit" ) )) # Int  |-> digit)
+  **  (IntArray.full a n current )
+  **  (IntArray.undef_full ( &( "output" ) ) 1000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_22 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z)) (max_value: Z) (exponent: Z) (i: Z) (digit: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (0 <= max_value)) (PreH4 : (max_value <= 999999999)) (PreH5 : (1 <= exponent)) (PreH6 : (exponent <= 100000000)) (PreH7 : (0 < (max_value ÷ exponent ))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : ((@Forall Z) (Z.le (0)) current )) (PreH11 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH12 : ((@Forall Z) (Z.le (0)) counts )) (PreH13 : ((@Forall Z) (Z.ge (i)) counts )) (PreH14 : (PrefixMaximum input n max_value )) (PreH15 : (DecimalExponent exponent )) (PreH16 : (RadixPassState input current exponent )) (PreH17 : (DigitHistogramPrefix current exponent i counts )) (PreH18 : (digit = ((((@Znth Z) (i) (current) (0)) ÷ exponent ) % ( 10 ) ))) (PreH19 : (0 <= digit)) (PreH20 : (digit < 10)),
   (IntArray.full ( &( "count" ) ) 10 ((@replace_Znth Z) (digit) (((Znth digit counts 0) + 1 )) (counts)) )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -308,7 +392,22 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z))
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition sort_safety_wit_19 :=
+Definition sort_safety_wit_23 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z)) (max_value: Z) (exponent: Z) (i: Z) (digit: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (0 <= max_value)) (PreH4 : (max_value <= 999999999)) (PreH5 : (1 <= exponent)) (PreH6 : (exponent <= 100000000)) (PreH7 : (0 < (max_value ÷ exponent ))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : ((@Forall Z) (Z.le (0)) current )) (PreH11 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH12 : ((@Forall Z) (Z.le (0)) counts )) (PreH13 : ((@Forall Z) (Z.ge (i)) counts )) (PreH14 : (PrefixMaximum input n max_value )) (PreH15 : (DecimalExponent exponent )) (PreH16 : (RadixPassState input current exponent )) (PreH17 : (DigitHistogramPrefix current exponent i counts )) (PreH18 : (digit = ((((@Znth Z) (i) (current) (0)) ÷ exponent ) % ( 10 ) ))) (PreH19 : (0 <= digit)) (PreH20 : (digit < 10)),
+  (IntArray.full ( &( "count" ) ) 10 ((@replace_Znth Z) (digit) (((Znth digit counts 0) + 1 )) (counts)) )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "max_value" ) )) # Int  |-> max_value)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full a n current )
+  **  (IntArray.undef_full ( &( "output" ) ) 1000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_24 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z)) (max_value: Z) (exponent: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 100000000)) (PreH8 : (0 < (max_value ÷ exponent ))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : ((@Forall Z) (Z.le (0)) current )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH13 : ((@Forall Z) (Z.le (0)) counts )) (PreH14 : ((@Forall Z) (Z.ge (i)) counts )) (PreH15 : (PrefixMaximum input n max_value )) (PreH16 : (DecimalExponent exponent )) (PreH17 : (RadixPassState input current exponent )) (PreH18 : (DigitHistogramPrefix current exponent i counts )),
   ((( &( "digit" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -323,7 +422,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (counts: (@list Z))
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_safety_wit_20 :=
+Definition sort_safety_wit_25 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (totals: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (((@Zlength Z) (histogram)) = 10)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 100000000)) (PreH8 : (0 < (max_value ÷ exponent ))) (PreH9 : (1 <= digit)) (PreH10 : (digit <= 10)) (PreH11 : ((@Forall Z) (Z.le (0)) current )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH13 : ((@Forall Z) (Z.le (0)) histogram )) (PreH14 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH15 : ((@Forall Z) (Z.le (0)) totals )) (PreH16 : ((@Forall Z) (Z.ge (n)) totals )) (PreH17 : (PrefixMaximum input n max_value )) (PreH18 : (DecimalExponent exponent )) (PreH19 : (RadixPassState input current exponent )) (PreH20 : (DigitHistogramPrefix current exponent n histogram )) (PreH21 : (DigitPrefixTotals histogram totals digit )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -338,7 +437,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   &&  “ ((INT_MIN) <= 10) ”
 .
 
-Definition sort_safety_wit_21 :=
+Definition sort_safety_wit_26 :=
 (
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (totals: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (digit < 10)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (histogram)) = 10)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 < (max_value ÷ exponent ))) (PreH10 : (1 <= digit)) (PreH11 : (digit <= 10)) (PreH12 : ((@Forall Z) (Z.le (0)) current )) (PreH13 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH14 : ((@Forall Z) (Z.le (0)) histogram )) (PreH15 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH16 : ((@Forall Z) (Z.le (0)) totals )) (PreH17 : ((@Forall Z) (Z.ge (n)) totals )) (PreH18 : (PrefixMaximum input n max_value )) (PreH19 : (DecimalExponent exponent )) (PreH20 : (RadixPassState input current exponent )) (PreH21 : (DigitHistogramPrefix current exponent n histogram )) (PreH22 : (DigitPrefixTotals histogram totals digit )),
   (IntArray.full ( &( "count" ) ) 10 totals )
@@ -368,7 +467,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   &&  “ ((INT_MIN) <= ((Znth digit totals 0) + (Znth (digit - 1 ) totals 0) )) ”
 ).
 
-Definition sort_safety_wit_21_split_goal_1 :=
+Definition sort_safety_wit_26_split_goal_1 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (totals: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (digit < 10)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (histogram)) = 10)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 < (max_value ÷ exponent ))) (PreH10 : (1 <= digit)) (PreH11 : (digit <= 10)) (PreH12 : ((@Forall Z) (Z.le (0)) current )) (PreH13 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH14 : ((@Forall Z) (Z.le (0)) histogram )) (PreH15 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH16 : ((@Forall Z) (Z.le (0)) totals )) (PreH17 : ((@Forall Z) (Z.ge (n)) totals )) (PreH18 : (PrefixMaximum input n max_value )) (PreH19 : (DecimalExponent exponent )) (PreH20 : (RadixPassState input current exponent )) (PreH21 : (DigitHistogramPrefix current exponent n histogram )) (PreH22 : (DigitPrefixTotals histogram totals digit )),
   (IntArray.full ( &( "count" ) ) 10 totals )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -382,7 +481,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   “ (((Znth digit totals 0) + (Znth (digit - 1 ) totals 0) ) <= INT_MAX) ”
 .
 
-Definition sort_safety_wit_21_split_goal_2 :=
+Definition sort_safety_wit_26_split_goal_2 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (totals: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (digit < 10)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (histogram)) = 10)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 < (max_value ÷ exponent ))) (PreH10 : (1 <= digit)) (PreH11 : (digit <= 10)) (PreH12 : ((@Forall Z) (Z.le (0)) current )) (PreH13 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH14 : ((@Forall Z) (Z.le (0)) histogram )) (PreH15 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH16 : ((@Forall Z) (Z.le (0)) totals )) (PreH17 : ((@Forall Z) (Z.ge (n)) totals )) (PreH18 : (PrefixMaximum input n max_value )) (PreH19 : (DecimalExponent exponent )) (PreH20 : (RadixPassState input current exponent )) (PreH21 : (DigitHistogramPrefix current exponent n histogram )) (PreH22 : (DigitPrefixTotals histogram totals digit )),
   (IntArray.full ( &( "count" ) ) 10 totals )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -396,7 +495,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   “ ((INT_MIN) <= ((Znth digit totals 0) + (Znth (digit - 1 ) totals 0) )) ”
 .
 
-Definition sort_safety_wit_22 :=
+Definition sort_safety_wit_27 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (totals: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (digit < 10)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (histogram)) = 10)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 < (max_value ÷ exponent ))) (PreH10 : (1 <= digit)) (PreH11 : (digit <= 10)) (PreH12 : ((@Forall Z) (Z.le (0)) current )) (PreH13 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH14 : ((@Forall Z) (Z.le (0)) histogram )) (PreH15 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH16 : ((@Forall Z) (Z.le (0)) totals )) (PreH17 : ((@Forall Z) (Z.ge (n)) totals )) (PreH18 : (PrefixMaximum input n max_value )) (PreH19 : (DecimalExponent exponent )) (PreH20 : (RadixPassState input current exponent )) (PreH21 : (DigitHistogramPrefix current exponent n histogram )) (PreH22 : (DigitPrefixTotals histogram totals digit )),
   (IntArray.full ( &( "count" ) ) 10 totals )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -411,7 +510,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   &&  “ ((INT_MIN) <= (digit - 1 )) ”
 .
 
-Definition sort_safety_wit_23 :=
+Definition sort_safety_wit_28 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (totals: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (digit < 10)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (histogram)) = 10)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 < (max_value ÷ exponent ))) (PreH10 : (1 <= digit)) (PreH11 : (digit <= 10)) (PreH12 : ((@Forall Z) (Z.le (0)) current )) (PreH13 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH14 : ((@Forall Z) (Z.le (0)) histogram )) (PreH15 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH16 : ((@Forall Z) (Z.le (0)) totals )) (PreH17 : ((@Forall Z) (Z.ge (n)) totals )) (PreH18 : (PrefixMaximum input n max_value )) (PreH19 : (DecimalExponent exponent )) (PreH20 : (RadixPassState input current exponent )) (PreH21 : (DigitHistogramPrefix current exponent n histogram )) (PreH22 : (DigitPrefixTotals histogram totals digit )),
   (IntArray.full ( &( "count" ) ) 10 totals )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -426,7 +525,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_safety_wit_24 :=
+Definition sort_safety_wit_29 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (totals: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (digit < 10)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (histogram)) = 10)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 < (max_value ÷ exponent ))) (PreH10 : (1 <= digit)) (PreH11 : (digit <= 10)) (PreH12 : ((@Forall Z) (Z.le (0)) current )) (PreH13 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH14 : ((@Forall Z) (Z.le (0)) histogram )) (PreH15 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH16 : ((@Forall Z) (Z.le (0)) totals )) (PreH17 : ((@Forall Z) (Z.ge (n)) totals )) (PreH18 : (PrefixMaximum input n max_value )) (PreH19 : (DecimalExponent exponent )) (PreH20 : (RadixPassState input current exponent )) (PreH21 : (DigitHistogramPrefix current exponent n histogram )) (PreH22 : (DigitPrefixTotals histogram totals digit )),
   (IntArray.full ( &( "count" ) ) 10 ((@replace_Znth Z) (digit) (((Znth digit totals 0) + (Znth (digit - 1 ) totals 0) )) (totals)) )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -441,7 +540,22 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   &&  “ ((INT_MIN) <= (digit + 1 )) ”
 .
 
-Definition sort_safety_wit_25 :=
+Definition sort_safety_wit_30 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (totals: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (digit < 10)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (histogram)) = 10)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 < (max_value ÷ exponent ))) (PreH10 : (1 <= digit)) (PreH11 : (digit <= 10)) (PreH12 : ((@Forall Z) (Z.le (0)) current )) (PreH13 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH14 : ((@Forall Z) (Z.le (0)) histogram )) (PreH15 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH16 : ((@Forall Z) (Z.le (0)) totals )) (PreH17 : ((@Forall Z) (Z.ge (n)) totals )) (PreH18 : (PrefixMaximum input n max_value )) (PreH19 : (DecimalExponent exponent )) (PreH20 : (RadixPassState input current exponent )) (PreH21 : (DigitHistogramPrefix current exponent n histogram )) (PreH22 : (DigitPrefixTotals histogram totals digit )),
+  (IntArray.full ( &( "count" ) ) 10 ((@replace_Znth Z) (digit) (((Znth digit totals 0) + (Znth (digit - 1 ) totals 0) )) (totals)) )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "max_value" ) )) # Int  |-> max_value)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+  **  ((( &( "digit" ) )) # Int  |-> digit)
+  **  (IntArray.full a n current )
+  **  (IntArray.undef_full ( &( "output" ) ) 1000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_31 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (totals: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (digit >= 10)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (histogram)) = 10)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 < (max_value ÷ exponent ))) (PreH10 : (1 <= digit)) (PreH11 : (digit <= 10)) (PreH12 : ((@Forall Z) (Z.le (0)) current )) (PreH13 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH14 : ((@Forall Z) (Z.le (0)) histogram )) (PreH15 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH16 : ((@Forall Z) (Z.le (0)) totals )) (PreH17 : ((@Forall Z) (Z.ge (n)) totals )) (PreH18 : (PrefixMaximum input n max_value )) (PreH19 : (DecimalExponent exponent )) (PreH20 : (RadixPassState input current exponent )) (PreH21 : (DigitHistogramPrefix current exponent n histogram )) (PreH22 : (DigitPrefixTotals histogram totals digit )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -456,7 +570,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition sort_safety_wit_26 :=
+Definition sort_safety_wit_32 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (totals: (@list Z)) (max_value: Z) (exponent: Z) (digit: Z)  (PreH1 : (digit >= 10)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (histogram)) = 10)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 < (max_value ÷ exponent ))) (PreH10 : (1 <= digit)) (PreH11 : (digit <= 10)) (PreH12 : ((@Forall Z) (Z.le (0)) current )) (PreH13 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH14 : ((@Forall Z) (Z.le (0)) histogram )) (PreH15 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH16 : ((@Forall Z) (Z.le (0)) totals )) (PreH17 : ((@Forall Z) (Z.ge (n)) totals )) (PreH18 : (PrefixMaximum input n max_value )) (PreH19 : (DecimalExponent exponent )) (PreH20 : (RadixPassState input current exponent )) (PreH21 : (DigitHistogramPrefix current exponent n histogram )) (PreH22 : (DigitPrefixTotals histogram totals digit )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -471,7 +585,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition sort_safety_wit_27 :=
+Definition sort_safety_wit_33 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (counters: (@list Z)) (mixed_output: (@list (@option Z))) (max_value: Z) (exponent: Z) (i: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (((@Zlength Z) (histogram)) = 10)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 100000000)) (PreH8 : (0 < (max_value ÷ exponent ))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : ((@Forall Z) (Z.le (0)) current )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH13 : ((@Forall Z) (Z.le (0)) histogram )) (PreH14 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH15 : ((@Forall Z) (Z.le (0)) counters )) (PreH16 : ((@Forall Z) (Z.ge (n)) counters )) (PreH17 : (PrefixMaximum input n max_value )) (PreH18 : (DecimalExponent exponent )) (PreH19 : (RadixPassState input current exponent )) (PreH20 : (DigitHistogramPrefix current exponent n histogram )) (PreH21 : (BucketPlacementProgress current exponent (i + 1 ) histogram counters mixed_output )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -486,7 +600,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_safety_wit_28 :=
+Definition sort_safety_wit_34 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (counters: (@list Z)) (mixed_output: (@list (@option Z))) (max_value: Z) (exponent: Z) (i: Z)  (PreH1 : (i >= 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (histogram)) = 10)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 < (max_value ÷ exponent ))) (PreH10 : ((-1) <= i)) (PreH11 : (i < n)) (PreH12 : ((@Forall Z) (Z.le (0)) current )) (PreH13 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH14 : ((@Forall Z) (Z.le (0)) histogram )) (PreH15 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH16 : ((@Forall Z) (Z.le (0)) counters )) (PreH17 : ((@Forall Z) (Z.ge (n)) counters )) (PreH18 : (PrefixMaximum input n max_value )) (PreH19 : (DecimalExponent exponent )) (PreH20 : (RadixPassState input current exponent )) (PreH21 : (DigitHistogramPrefix current exponent n histogram )) (PreH22 : (BucketPlacementProgress current exponent (i + 1 ) histogram counters mixed_output )),
   (IntArray.full a n current )
   **  ((( &( "digit" ) )) # Int  |->_)
@@ -502,7 +616,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   &&  “ (10 <> 0) ”
 .
 
-Definition sort_safety_wit_29 :=
+Definition sort_safety_wit_35 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (counters: (@list Z)) (mixed_output: (@list (@option Z))) (max_value: Z) (exponent: Z) (i: Z)  (PreH1 : (i >= 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (histogram)) = 10)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 < (max_value ÷ exponent ))) (PreH10 : ((-1) <= i)) (PreH11 : (i < n)) (PreH12 : ((@Forall Z) (Z.le (0)) current )) (PreH13 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH14 : ((@Forall Z) (Z.le (0)) histogram )) (PreH15 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH16 : ((@Forall Z) (Z.le (0)) counters )) (PreH17 : ((@Forall Z) (Z.ge (n)) counters )) (PreH18 : (PrefixMaximum input n max_value )) (PreH19 : (DecimalExponent exponent )) (PreH20 : (RadixPassState input current exponent )) (PreH21 : (DigitHistogramPrefix current exponent n histogram )) (PreH22 : (BucketPlacementProgress current exponent (i + 1 ) histogram counters mixed_output )),
   (IntArray.full a n current )
   **  ((( &( "digit" ) )) # Int  |->_)
@@ -518,7 +632,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   &&  “ (exponent <> 0) ”
 .
 
-Definition sort_safety_wit_30 :=
+Definition sort_safety_wit_36 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (counters: (@list Z)) (mixed_output: (@list (@option Z))) (max_value: Z) (exponent: Z) (i: Z)  (PreH1 : (i >= 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (histogram)) = 10)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 < (max_value ÷ exponent ))) (PreH10 : ((-1) <= i)) (PreH11 : (i < n)) (PreH12 : ((@Forall Z) (Z.le (0)) current )) (PreH13 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH14 : ((@Forall Z) (Z.le (0)) histogram )) (PreH15 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH16 : ((@Forall Z) (Z.le (0)) counters )) (PreH17 : ((@Forall Z) (Z.ge (n)) counters )) (PreH18 : (PrefixMaximum input n max_value )) (PreH19 : (DecimalExponent exponent )) (PreH20 : (RadixPassState input current exponent )) (PreH21 : (DigitHistogramPrefix current exponent n histogram )) (PreH22 : (BucketPlacementProgress current exponent (i + 1 ) histogram counters mixed_output )),
   (IntArray.full a n current )
   **  ((( &( "digit" ) )) # Int  |->_)
@@ -534,7 +648,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   &&  “ ((INT_MIN) <= 10) ”
 .
 
-Definition sort_safety_wit_31 :=
+Definition sort_safety_wit_37 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (counters: (@list Z)) (mixed_output: (@list (@option Z))) (max_value: Z) (exponent: Z) (i: Z) (digit: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (((@Zlength Z) (histogram)) = 10)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 100000000)) (PreH8 : (0 < (max_value ÷ exponent ))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : ((@Forall Z) (Z.le (0)) current )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH13 : ((@Forall Z) (Z.le (0)) histogram )) (PreH14 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH15 : ((@Forall Z) (Z.le (0)) counters )) (PreH16 : ((@Forall Z) (Z.ge (n)) counters )) (PreH17 : (PrefixMaximum input n max_value )) (PreH18 : (DecimalExponent exponent )) (PreH19 : (RadixPassState input current exponent )) (PreH20 : (DigitHistogramPrefix current exponent n histogram )) (PreH21 : (BucketPlacementProgress current exponent (i + 1 ) histogram counters mixed_output )) (PreH22 : (digit = ((((@Znth Z) (i) (current) (0)) ÷ exponent ) % ( 10 ) ))) (PreH23 : (0 <= digit)) (PreH24 : (digit < 10)) (PreH25 : (1 <= ((@Znth Z) (digit) (counters) (0)))) (PreH26 : (((@Znth Z) (digit) (counters) (0)) <= n)),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -551,7 +665,24 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   &&  “ ((INT_MIN) <= (((@Znth Z) (digit) (counters) (0)) - 1 )) ”
 .
 
-Definition sort_safety_wit_32 :=
+Definition sort_safety_wit_38 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (counters: (@list Z)) (mixed_output: (@list (@option Z))) (max_value: Z) (exponent: Z) (i: Z) (digit: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (((@Zlength Z) (histogram)) = 10)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 100000000)) (PreH8 : (0 < (max_value ÷ exponent ))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : ((@Forall Z) (Z.le (0)) current )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH13 : ((@Forall Z) (Z.le (0)) histogram )) (PreH14 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH15 : ((@Forall Z) (Z.le (0)) counters )) (PreH16 : ((@Forall Z) (Z.ge (n)) counters )) (PreH17 : (PrefixMaximum input n max_value )) (PreH18 : (DecimalExponent exponent )) (PreH19 : (RadixPassState input current exponent )) (PreH20 : (DigitHistogramPrefix current exponent n histogram )) (PreH21 : (BucketPlacementProgress current exponent (i + 1 ) histogram counters mixed_output )) (PreH22 : (digit = ((((@Znth Z) (i) (current) (0)) ÷ exponent ) % ( 10 ) ))) (PreH23 : (0 <= digit)) (PreH24 : (digit < 10)) (PreH25 : (1 <= ((@Znth Z) (digit) (counters) (0)))) (PreH26 : (((@Znth Z) (digit) (counters) (0)) <= n)),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "max_value" ) )) # Int  |-> max_value)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "digit" ) )) # Int  |-> digit)
+  **  (IntArray.full a n current )
+  **  (((( &( "count" ) ) + (digit * sizeof(INT)))) # Int  |-> ((@Znth Z) (digit) (counters) (0)))
+  **  (IntArray.missing_i ( &( "count" ) ) digit 0 10 counters )
+  **  (IntArray.mixed_full ( &( "output" ) ) 1000 mixed_output )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_39 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (counters: (@list Z)) (mixed_output: (@list (@option Z))) (max_value: Z) (exponent: Z) (i: Z) (digit: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (((@Zlength Z) (histogram)) = 10)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 100000000)) (PreH8 : (0 < (max_value ÷ exponent ))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : ((@Forall Z) (Z.le (0)) current )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH13 : ((@Forall Z) (Z.le (0)) histogram )) (PreH14 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH15 : ((@Forall Z) (Z.le (0)) counters )) (PreH16 : ((@Forall Z) (Z.ge (n)) counters )) (PreH17 : (PrefixMaximum input n max_value )) (PreH18 : (DecimalExponent exponent )) (PreH19 : (RadixPassState input current exponent )) (PreH20 : (DigitHistogramPrefix current exponent n histogram )) (PreH21 : (BucketPlacementProgress current exponent (i + 1 ) histogram counters mixed_output )) (PreH22 : (digit = ((((@Znth Z) (i) (current) (0)) ÷ exponent ) % ( 10 ) ))) (PreH23 : (0 <= digit)) (PreH24 : (digit < 10)) (PreH25 : (1 <= ((@Znth Z) (digit) (counters) (0)))) (PreH26 : (((@Znth Z) (digit) (counters) (0)) <= n)),
   (IntArray.mixed_full ( &( "output" ) ) 1000 ((@replace_Znth (@option Z)) ((((@Znth Z) (digit) (counters) (0)) - 1 )) (((@Some Z) ((Znth i current 0)))) (mixed_output)) )
   **  (IntArray.full ( &( "count" ) ) 10 ((@replace_Znth Z) (digit) ((((@Znth Z) (digit) (counters) (0)) - 1 )) (counters)) )
@@ -566,7 +697,22 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition sort_safety_wit_33 :=
+Definition sort_safety_wit_40 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (counters: (@list Z)) (mixed_output: (@list (@option Z))) (max_value: Z) (exponent: Z) (i: Z) (digit: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (((@Zlength Z) (histogram)) = 10)) (PreH4 : (0 <= max_value)) (PreH5 : (max_value <= 999999999)) (PreH6 : (1 <= exponent)) (PreH7 : (exponent <= 100000000)) (PreH8 : (0 < (max_value ÷ exponent ))) (PreH9 : (0 <= i)) (PreH10 : (i < n)) (PreH11 : ((@Forall Z) (Z.le (0)) current )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH13 : ((@Forall Z) (Z.le (0)) histogram )) (PreH14 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH15 : ((@Forall Z) (Z.le (0)) counters )) (PreH16 : ((@Forall Z) (Z.ge (n)) counters )) (PreH17 : (PrefixMaximum input n max_value )) (PreH18 : (DecimalExponent exponent )) (PreH19 : (RadixPassState input current exponent )) (PreH20 : (DigitHistogramPrefix current exponent n histogram )) (PreH21 : (BucketPlacementProgress current exponent (i + 1 ) histogram counters mixed_output )) (PreH22 : (digit = ((((@Znth Z) (i) (current) (0)) ÷ exponent ) % ( 10 ) ))) (PreH23 : (0 <= digit)) (PreH24 : (digit < 10)) (PreH25 : (1 <= ((@Znth Z) (digit) (counters) (0)))) (PreH26 : (((@Znth Z) (digit) (counters) (0)) <= n)),
+  (IntArray.mixed_full ( &( "output" ) ) 1000 ((@replace_Znth (@option Z)) ((((@Znth Z) (digit) (counters) (0)) - 1 )) (((@Some Z) ((Znth i current 0)))) (mixed_output)) )
+  **  (IntArray.full ( &( "count" ) ) 10 ((@replace_Znth Z) (digit) ((((@Znth Z) (digit) (counters) (0)) - 1 )) (counters)) )
+  **  (IntArray.full a n current )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "max_value" ) )) # Int  |-> max_value)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_41 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list Z)) (counters: (@list Z)) (mixed_output: (@list (@option Z))) (max_value: Z) (exponent: Z) (i: Z)  (PreH1 : (i < 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (histogram)) = 10)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 < (max_value ÷ exponent ))) (PreH10 : ((-1) <= i)) (PreH11 : (i < n)) (PreH12 : ((@Forall Z) (Z.le (0)) current )) (PreH13 : ((@Forall Z) (Z.ge (999999999)) current )) (PreH14 : ((@Forall Z) (Z.le (0)) histogram )) (PreH15 : ((@Forall Z) (Z.ge (n)) histogram )) (PreH16 : ((@Forall Z) (Z.le (0)) counters )) (PreH17 : ((@Forall Z) (Z.ge (n)) counters )) (PreH18 : (PrefixMaximum input n max_value )) (PreH19 : (DecimalExponent exponent )) (PreH20 : (RadixPassState input current exponent )) (PreH21 : (DigitHistogramPrefix current exponent n histogram )) (PreH22 : (BucketPlacementProgress current exponent (i + 1 ) histogram counters mixed_output )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -581,7 +727,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (histogram: (@list 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition sort_safety_wit_34 :=
+Definition sort_safety_wit_42 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (bucket_starts: (@list Z)) (pass_output: (@list Z)) (working: (@list Z)) (max_value: Z) (exponent: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (current)) = n)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : ((@Forall Z) (Z.le (0)) pass_output )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) pass_output )) (PreH13 : (PrefixMaximum input n max_value )) (PreH14 : (DecimalExponent exponent )) (PreH15 : (RadixPassState input current exponent )) (PreH16 : (StableDigitPass current pass_output exponent )) (PreH17 : (RadixCopyPrefix current pass_output working i )),
   (IntArray.full a n ((@replace_Znth Z) (i) ((Znth (i - 0 ) pass_output 0)) (working)) )
   **  (IntArray.seg ( &( "output" ) ) 0 n pass_output )
@@ -597,7 +743,23 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (bucket_starts: (@l
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition sort_safety_wit_35 :=
+Definition sort_safety_wit_43 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (bucket_starts: (@list Z)) (pass_output: (@list Z)) (working: (@list Z)) (max_value: Z) (exponent: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (current)) = n)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : ((@Forall Z) (Z.le (0)) pass_output )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) pass_output )) (PreH13 : (PrefixMaximum input n max_value )) (PreH14 : (DecimalExponent exponent )) (PreH15 : (RadixPassState input current exponent )) (PreH16 : (StableDigitPass current pass_output exponent )) (PreH17 : (RadixCopyPrefix current pass_output working i )),
+  (IntArray.full a n ((@replace_Znth Z) (i) ((Znth (i - 0 ) pass_output 0)) (working)) )
+  **  (IntArray.seg ( &( "output" ) ) 0 n pass_output )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "max_value" ) )) # Int  |-> max_value)
+  **  ((( &( "exponent" ) )) # Int  |-> exponent)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ( &( "count" ) ) 10 bucket_starts )
+  **  (IntArray.undef_seg ( &( "output" ) ) n 1000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sort_safety_wit_44 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (bucket_starts: (@list Z)) (pass_output: (@list Z)) (working: (@list Z)) (max_value: Z) (exponent: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (current)) = n)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : ((@Forall Z) (Z.le (0)) pass_output )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) pass_output )) (PreH13 : (PrefixMaximum input n max_value )) (PreH14 : (DecimalExponent exponent )) (PreH15 : (RadixPassState input current exponent )) (PreH16 : (StableDigitPass current pass_output exponent )) (PreH17 : (RadixCopyPrefix current pass_output working i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -612,7 +774,7 @@ forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (bucket_starts: (@l
   &&  “ ((INT_MIN) <= (exponent * 10 )) ”
 .
 
-Definition sort_safety_wit_36 :=
+Definition sort_safety_wit_45 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (current: (@list Z)) (bucket_starts: (@list Z)) (pass_output: (@list Z)) (working: (@list Z)) (max_value: Z) (exponent: Z) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Z) (current)) = n)) (PreH5 : (0 <= max_value)) (PreH6 : (max_value <= 999999999)) (PreH7 : (1 <= exponent)) (PreH8 : (exponent <= 100000000)) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : ((@Forall Z) (Z.le (0)) pass_output )) (PreH12 : ((@Forall Z) (Z.ge (999999999)) pass_output )) (PreH13 : (PrefixMaximum input n max_value )) (PreH14 : (DecimalExponent exponent )) (PreH15 : (RadixPassState input current exponent )) (PreH16 : (StableDigitPass current pass_output exponent )) (PreH17 : (RadixCopyPrefix current pass_output working i )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2034,6 +2196,15 @@ Axiom proof_of_sort_safety_wit_33 : sort_safety_wit_33.
 Axiom proof_of_sort_safety_wit_34 : sort_safety_wit_34.
 Axiom proof_of_sort_safety_wit_35 : sort_safety_wit_35.
 Axiom proof_of_sort_safety_wit_36 : sort_safety_wit_36.
+Axiom proof_of_sort_safety_wit_37 : sort_safety_wit_37.
+Axiom proof_of_sort_safety_wit_38 : sort_safety_wit_38.
+Axiom proof_of_sort_safety_wit_39 : sort_safety_wit_39.
+Axiom proof_of_sort_safety_wit_40 : sort_safety_wit_40.
+Axiom proof_of_sort_safety_wit_41 : sort_safety_wit_41.
+Axiom proof_of_sort_safety_wit_42 : sort_safety_wit_42.
+Axiom proof_of_sort_safety_wit_43 : sort_safety_wit_43.
+Axiom proof_of_sort_safety_wit_44 : sort_safety_wit_44.
+Axiom proof_of_sort_safety_wit_45 : sort_safety_wit_45.
 Axiom proof_of_sort_entail_wit_1 : sort_entail_wit_1.
 Axiom proof_of_sort_entail_wit_2_1 : sort_entail_wit_2_1.
 Axiom proof_of_sort_entail_wit_2_2 : sort_entail_wit_2_2.

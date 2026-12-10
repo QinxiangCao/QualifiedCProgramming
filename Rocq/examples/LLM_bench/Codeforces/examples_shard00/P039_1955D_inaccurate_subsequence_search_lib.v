@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -58,8 +56,7 @@ Definition ClearedByPrefix
   (forall i, 0 <= i < upto ->
      Znth (Znth i source 0) table 0 = 0).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Psatz.
 Lemma set_card_Z_as_sum__initial_safety :
   forall (low high : Z) (P : Z -> Prop),
     #(fun x : Z => low <= x < high /\ P x) =

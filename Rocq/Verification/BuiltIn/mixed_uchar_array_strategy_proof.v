@@ -3,14 +3,6 @@ From SimpleC.Verification.BuiltIn Require Import mixed_uchar_array_strategy_goal
 Import naive_C_Rules.
 Local Open Scope sac.
 
-Lemma mixed_uchar_array_strategy104_correctness : mixed_uchar_array_strategy104.
-Proof.
-  pre_process_default.
-  sep_apply (UCharArray.mixed_full_to_undef_full p n l).
-  cancel.
-Qed.
-
-
 Lemma mixed_uchar_array_strategy101_correctness : mixed_uchar_array_strategy101.
 Proof.
   pre_process_default.
@@ -236,5 +228,12 @@ Proof.
   1: dump_pre_spatial; lia.
 
   fold (repeat_Z (@None Z) (y - x)).
+  cancel.
+Qed.
+
+Lemma mixed_uchar_array_strategy104_correctness : mixed_uchar_array_strategy104.
+Proof.
+  pre_process_default.
+  sep_apply_l_atomic (UCharArray.mixed_full_to_undef_full p n l).
   cancel.
 Qed.

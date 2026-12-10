@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Helper function and theorem for computing the rounded quotient of two floating-point numbers. *)
 
-From Coq Require Import ZArith Reals Lia.
+From Stdlib Require Import ZArith Reals Lia.
 
 Require Import Zaux Raux Defs Generic_fmt Float_prop Digits Bracket.
 
@@ -61,7 +61,7 @@ Qed.
 
 Definition Fdiv_core m1 e1 m2 e2 e :=
   let (m1', m2') :=
-    if Zle_bool e (e1 - e2)%Z
+    if Z.leb e (e1 - e2)%Z
     then (m1 * Zpower beta (e1 - e2 - e), m2)%Z
     else (m1, m2 * Zpower beta (e - (e1 - e2)))%Z in
   let '(q, r) :=  Z.div_eucl m1' m2' in
@@ -79,7 +79,7 @@ match goal with |- context [if ?b then ?b1 else ?b2] => set (m12 := if b then b1
 case_eq m12 ; intros m1' m2' Hm.
 assert ((F2R (Float beta m1 e1) / F2R (Float beta m2 e2) = IZR m1' / IZR m2' * bpow e)%R /\ (0 < m2')%Z) as [Hf Hm2'].
 { unfold F2R, Zminus ; simpl.
-  destruct (Zle_bool e (e1 - e2)) eqn:He' ; injection Hm ; intros ; subst.
+  destruct (Z.leb e (e1 - e2)) eqn:He' ; injection Hm ; intros ; subst.
   - split ; try easy.
     apply Zle_bool_imp_le in He'.
     rewrite mult_IZR, IZR_Zpower by lia.

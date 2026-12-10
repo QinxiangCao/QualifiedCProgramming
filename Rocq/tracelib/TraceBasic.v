@@ -1,5 +1,5 @@
 Require Import SetsClass.SetsClass.
-Require Import Coq.Lists.List.
+From Stdlib Require Import List.
 From MonadLib.StateRelMonad Require Import StateRelBasic StateRelHoare.
 Require Export GhostCode.
 Import SetsNotation.

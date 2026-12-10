@@ -20,9 +20,7 @@ USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ***************************************************************************)
 
-Require Import Setoid.
-Require Import Morphisms.
-Require Import RelationClasses.
+From Corelib Require Import Setoid Morphisms RelationClasses.
 Require Import export_lib_6.
 Import EXPO.
 Import EXPO_TRANSPARENTS.

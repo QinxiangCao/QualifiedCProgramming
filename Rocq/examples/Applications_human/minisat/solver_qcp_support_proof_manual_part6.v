@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import Coq.Reals.Reals.
+From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -173,7 +173,12 @@ Qed.
 Lemma proof_of_clause_new_safety_wit_7 : clause_new_safety_wit_7.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-msat_clause_new_safety.
+rewrite PreH21.
+rewrite Z.shiftl_mul_pow2 by lia.
+change (2 ^ 1) with 2.
+change (2 ^ 31) with 2147483648.
+change (2 * Zlength cn_words + 1 <= 2147483647) in PreH9.
+split_pures; dump_pre_spatial; lia.
 Qed.
 
 

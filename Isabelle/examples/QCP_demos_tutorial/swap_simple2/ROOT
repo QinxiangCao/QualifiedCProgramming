@@ -1,0 +1,4 @@
+session QCP_swap_simple2 = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "Strategy_swap_simple2"
+  theories swap_simple2_goal swap_simple2_proof_auto swap_simple2_proof_manual swap_simple2_goal_check

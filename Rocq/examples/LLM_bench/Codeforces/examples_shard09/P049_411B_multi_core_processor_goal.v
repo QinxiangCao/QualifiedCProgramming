@@ -10,6 +10,63 @@ From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_proof.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_goal.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_proof.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32;  * i32.[105];  * i32], void)%ctype :=
+  fun F =>
+ALL (_ : Inhabited (@list Z)),
+ALL (ins: (@list (@list Z))),
+ALL (xrows: (@list (@list Z))),
+HoareFun ([i32; i32; i32;  * i32.[105];  * i32], void)%ctype
+  (fun '((_ as n), ((_ as m), ((_ as k), ((_ as x), (_ as lock))))) =>
+  (“ (1 <= k) ”
+  &&  “ (k <= 100) ”
+  &&  “ (Pre k ins ) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 100) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < (n * m ))) -> ((0 <= (Znth j ((@concat Z) (ins)) 0)) /\ ((Znth j ((@concat Z) (ins)) 0) <= k))) ”
+  &&  “ (n = ((@Zlength (@list Z)) (ins))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((@Zlength Z) ((Znth i ins inhabitant))) = m)) ”
+  &&  “ (((@Zlength (@list Z)) (xrows)) = n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((@Zlength Z) ((Znth i xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth i xrows inhabitant))) = (Znth i ins inhabitant)))) ”
+  &&  (IntArray2.full x n 105 xrows )
+  **  (IntArray.undef_full lock n )))
+  (fun '((_ as n), ((_ as m), ((_ as k), ((_ as x), (_ as lock))))) (_ : unit) =>
+  (EX (out: (@list Z)) ,
+  “ (Spec k ins out ) ”
+  &&  “ (((@Zlength Z) (out)) = n) ”
+  &&  (IntArray2.full x n 105 xrows )
+  **  (IntArray.full lock n out )))
+  F.
+End solver.
+Module memset.
+Definition default : naive_C_Rules.Spec ([ * void; i32; u32],  * void)%ctype :=
+  fun F =>
+HoareFun ([ * void; i32; u32],  * void)%ctype
+  (fun '((_ as dst), ((_ as c), (_ as n))) =>
+  (“ (0 <= n) ”
+  &&  “ (c = 0) ”
+  &&  (UCharArray.undef_full dst n )))
+  (fun '((_ as dst), ((_ as c), (_ as n))) retval =>
+  (“ (retval = dst) ”
+  &&  (UCharArray.full dst n ((@repeat_Z Z) (0) (n)) )))
+  F.
+End memset.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module memset.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memset" ) ) Specs.memset.default.
+End memset.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -51,6 +108,25 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
 
 Definition solver_safety_wit_3 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= 100)) (PreH4 : (Pre k ins )) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH10 : (n = ((@Zlength (@list Z)) (ins)))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH12 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n)),
+  (IntArray.seg lock 0 (i + 1 ) ((@app Z) (((@repeat_Z Z) (0) (i))) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg lock (i + 1 ) n )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "lock" ) )) # Ptr  |-> lock)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray2.full x n 105 xrows )
+  **  (IntArray.full ( &( "cell_locked" ) ) 105 ((@repeat_Z Z) (0) (105)) )
+  **  (IntArray.undef_full ( &( "writers" ) ) 105 )
+  **  (IntArray.undef_full ( &( "first" ) ) 105 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_4 :=
+forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= 100)) (PreH4 : (Pre k ins )) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH10 : (n = ((@Zlength (@list Z)) (ins)))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH12 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -68,7 +144,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_4 :=
+Definition solver_safety_wit_5 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= 100)) (PreH4 : (Pre k ins )) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH10 : (n = ((@Zlength (@list Z)) (ins)))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH12 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH14 : (0 <= i)) (PreH15 : (i <= n)),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -87,7 +163,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_5 :=
+Definition solver_safety_wit_6 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= 100)) (PreH3 : (Pre k ins )) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH9 : (n = ((@Zlength (@list Z)) (ins)))) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH11 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH13 : (0 <= j)) (PreH14 : (j < m)) (PreH15 : (LockTimesThrough ins locks j )) (PreH16 : (DeadCellsThrough ins locks k j dead )) (PreH17 : (aligned_4 (( &( "writers" ) ) + (0 * sizeof(INT))) )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -104,25 +180,6 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
 |--
   “ ((k + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (k + 1 )) ”
-.
-
-Definition solver_safety_wit_6 :=
-forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= 100)) (PreH3 : (Pre k ins )) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH9 : (n = ((@Zlength (@list Z)) (ins)))) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH11 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH13 : (0 <= j)) (PreH14 : (j < m)) (PreH15 : (LockTimesThrough ins locks j )) (PreH16 : (DeadCellsThrough ins locks k j dead )) (PreH17 : (aligned_4 (( &( "writers" ) ) + (0 * sizeof(INT))) )),
-  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "x" ) )) # Ptr  |-> x)
-  **  ((( &( "lock" ) )) # Ptr  |-> lock)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  (IntArray2.full x n 105 xrows )
-  **  (IntArray.full lock n locks )
-  **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
-  **  (UCharArray.undef_full (( &( "writers" ) ) + (0 * sizeof(INT))) (sizeof(INT) * (k + 1 ) ) )
-  **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
-  **  (IntArray.undef_full ( &( "first" ) ) 105 )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_7 :=
@@ -159,11 +216,30 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
   **  (IntArray.undef_full ( &( "first" ) ) 105 )
 |--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition solver_safety_wit_9 :=
+forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= 100)) (PreH3 : (Pre k ins )) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH9 : (n = ((@Zlength (@list Z)) (ins)))) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH11 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH13 : (0 <= j)) (PreH14 : (j < m)) (PreH15 : (LockTimesThrough ins locks j )) (PreH16 : (DeadCellsThrough ins locks k j dead )) (PreH17 : (aligned_4 (( &( "writers" ) ) + (0 * sizeof(INT))) )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "lock" ) )) # Ptr  |-> lock)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray2.full x n 105 xrows )
+  **  (IntArray.full lock n locks )
+  **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
+  **  (UCharArray.undef_full (( &( "writers" ) ) + (0 * sizeof(INT))) (sizeof(INT) * (k + 1 ) ) )
+  **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
+  **  (IntArray.undef_full ( &( "first" ) ) 105 )
+|--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_10 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= 100)) (PreH3 : (Pre k ins )) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH9 : (n = ((@Zlength (@list Z)) (ins)))) (PreH10 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH11 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH13 : (0 <= j)) (PreH14 : (j < m)) (PreH15 : (LockTimesThrough ins locks j )) (PreH16 : (DeadCellsThrough ins locks k j dead )),
   ((( &( "c" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -183,7 +259,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (j: Z) (c: Z)  `(Inhabited (@list Z)) (PreH1 : (c <= k)) (PreH2 : (1 <= k)) (PreH3 : (k <= 100)) (PreH4 : (Pre k ins )) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH10 : (n = ((@Zlength (@list Z)) (ins)))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH12 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH14 : (0 <= j)) (PreH15 : (j < m)) (PreH16 : (1 <= c)) (PreH17 : (c <= (k + 1 ))) (PreH18 : (LockTimesThrough ins locks j )) (PreH19 : (DeadCellsThrough ins locks k j dead )),
   (IntArray.seg ( &( "first" ) ) 1 (c + 1 ) ((@app Z) (((@repeat_Z Z) ((-1)) ((c - 1 )))) (((@cons Z) ((-1)) ((@nil Z))))) )
   **  (IntArray.undef_seg ( &( "first" ) ) (c + 1 ) 105 )
@@ -205,7 +281,29 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= (c + 1 )) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_12 :=
+forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (j: Z) (c: Z)  `(Inhabited (@list Z)) (PreH1 : (c <= k)) (PreH2 : (1 <= k)) (PreH3 : (k <= 100)) (PreH4 : (Pre k ins )) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH10 : (n = ((@Zlength (@list Z)) (ins)))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH12 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH14 : (0 <= j)) (PreH15 : (j < m)) (PreH16 : (1 <= c)) (PreH17 : (c <= (k + 1 ))) (PreH18 : (LockTimesThrough ins locks j )) (PreH19 : (DeadCellsThrough ins locks k j dead )),
+  (IntArray.seg ( &( "first" ) ) 1 (c + 1 ) ((@app Z) (((@repeat_Z Z) ((-1)) ((c - 1 )))) (((@cons Z) ((-1)) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "first" ) ) (c + 1 ) 105 )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "lock" ) )) # Ptr  |-> lock)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  (IntArray2.full x n 105 xrows )
+  **  (IntArray.full lock n locks )
+  **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
+  **  (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) ((@repeat_Z Z) (0) ((k + 1 ))) )
+  **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
+  **  (IntArray.undef_seg ( &( "first" ) ) 0 1 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_13 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (j: Z) (c: Z)  `(Inhabited (@list Z)) (PreH1 : (c <= k)) (PreH2 : (1 <= k)) (PreH3 : (k <= 100)) (PreH4 : (Pre k ins )) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH10 : (n = ((@Zlength (@list Z)) (ins)))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH12 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH14 : (0 <= j)) (PreH15 : (j < m)) (PreH16 : (1 <= c)) (PreH17 : (c <= (k + 1 ))) (PreH18 : (LockTimesThrough ins locks j )) (PreH19 : (DeadCellsThrough ins locks k j dead )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -226,7 +324,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_14 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (j: Z) (c: Z)  `(Inhabited (@list Z)) (PreH1 : (c <= k)) (PreH2 : (1 <= k)) (PreH3 : (k <= 100)) (PreH4 : (Pre k ins )) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH10 : (n = ((@Zlength (@list Z)) (ins)))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH12 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH14 : (0 <= j)) (PreH15 : (j < m)) (PreH16 : (1 <= c)) (PreH17 : (c <= (k + 1 ))) (PreH18 : (LockTimesThrough ins locks j )) (PreH19 : (DeadCellsThrough ins locks k j dead )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -248,7 +346,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_15 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (j: Z) (c: Z)  `(Inhabited (@list Z)) (PreH1 : (c > k)) (PreH2 : (1 <= k)) (PreH3 : (k <= 100)) (PreH4 : (Pre k ins )) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH10 : (n = ((@Zlength (@list Z)) (ins)))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH12 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH14 : (0 <= j)) (PreH15 : (j < m)) (PreH16 : (1 <= c)) (PreH17 : (c <= (k + 1 ))) (PreH18 : (LockTimesThrough ins locks j )) (PreH19 : (DeadCellsThrough ins locks k j dead )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -270,7 +368,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_16 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i locks 0) = 0)) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= 100)) (PreH5 : (Pre k ins )) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH11 : (n = ((@Zlength (@list Z)) (ins)))) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH13 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH15 : (0 <= j)) (PreH16 : (j < m)) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH20 : (DirectLockScan ins locks (j + 1 ) i )) (PreH21 : (WriterCounts ins locks (j + 1 ) i k counts )),
   (IntArray2.full x n 105 xrows )
   **  (IntArray.full lock n locks )
@@ -292,7 +390,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_17 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <= k)) (PreH3 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> 0)) (PreH4 : ((Znth i locks 0) = 0)) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= 100)) (PreH8 : (Pre k ins )) (PreH9 : (1 <= n)) (PreH10 : (n <= 100)) (PreH11 : (1 <= m)) (PreH12 : (m <= 100)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH14 : (n = ((@Zlength (@list Z)) (ins)))) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH16 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH18 : (0 <= j)) (PreH19 : (j < m)) (PreH20 : (0 <= i)) (PreH21 : (i <= n)) (PreH22 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH23 : (DirectLockScan ins locks (j + 1 ) i )) (PreH24 : (WriterCounts ins locks (j + 1 ) i k counts )) (PreH25 : ((Znth ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) dead 0) <> 0)),
   (IntArray.full ( &( "cell_locked" ) ) 105 dead )
   **  ((( &( "c" ) )) # Int  |-> ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))
@@ -315,7 +413,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_18 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <= k)) (PreH3 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> 0)) (PreH4 : ((Znth i locks 0) = 0)) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= 100)) (PreH8 : (Pre k ins )) (PreH9 : (1 <= n)) (PreH10 : (n <= 100)) (PreH11 : (1 <= m)) (PreH12 : (m <= 100)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH14 : (n = ((@Zlength (@list Z)) (ins)))) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH16 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH18 : (0 <= j)) (PreH19 : (j < m)) (PreH20 : (0 <= i)) (PreH21 : (i <= n)) (PreH22 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH23 : (DirectLockScan ins locks (j + 1 ) i )) (PreH24 : (WriterCounts ins locks (j + 1 ) i k counts )) (PreH25 : ((Znth ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) dead 0) <> 0)),
   (IntArray.full ( &( "cell_locked" ) ) 105 dead )
   **  ((( &( "c" ) )) # Int  |-> ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))
@@ -338,7 +436,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_19 :=
 (
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <= k)) (PreH3 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> 0)) (PreH4 : ((Znth i locks 0) = 0)) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= 100)) (PreH8 : (Pre k ins )) (PreH9 : (1 <= n)) (PreH10 : (n <= 100)) (PreH11 : (1 <= m)) (PreH12 : (m <= 100)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH14 : (n = ((@Zlength (@list Z)) (ins)))) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH16 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH18 : (0 <= j)) (PreH19 : (j < m)) (PreH20 : (0 <= i)) (PreH21 : (i <= n)) (PreH22 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH23 : (DirectLockScan ins locks (j + 1 ) i )) (PreH24 : (WriterCounts ins locks (j + 1 ) i k counts )) (PreH25 : ((Znth ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) dead 0) = 0)),
   (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
@@ -384,7 +482,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= ((Znth (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) - 0 ) counts 0) + 1 )) ”
 ).
 
-Definition solver_safety_wit_17_split_goal_1 :=
+Definition solver_safety_wit_19_split_goal_1 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <= k)) (PreH3 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> 0)) (PreH4 : ((Znth i locks 0) = 0)) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= 100)) (PreH8 : (Pre k ins )) (PreH9 : (1 <= n)) (PreH10 : (n <= 100)) (PreH11 : (1 <= m)) (PreH12 : (m <= 100)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH14 : (n = ((@Zlength (@list Z)) (ins)))) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH16 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH18 : (0 <= j)) (PreH19 : (j < m)) (PreH20 : (0 <= i)) (PreH21 : (i <= n)) (PreH22 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH23 : (DirectLockScan ins locks (j + 1 ) i )) (PreH24 : (WriterCounts ins locks (j + 1 ) i k counts )) (PreH25 : ((Znth ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) dead 0) = 0)),
   (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
   **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
@@ -406,7 +504,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   “ (((Znth (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) - 0 ) counts 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_17_split_goal_2 :=
+Definition solver_safety_wit_19_split_goal_2 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <= k)) (PreH3 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> 0)) (PreH4 : ((Znth i locks 0) = 0)) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= 100)) (PreH8 : (Pre k ins )) (PreH9 : (1 <= n)) (PreH10 : (n <= 100)) (PreH11 : (1 <= m)) (PreH12 : (m <= 100)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH14 : (n = ((@Zlength (@list Z)) (ins)))) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH16 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH18 : (0 <= j)) (PreH19 : (j < m)) (PreH20 : (0 <= i)) (PreH21 : (i <= n)) (PreH22 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH23 : (DirectLockScan ins locks (j + 1 ) i )) (PreH24 : (WriterCounts ins locks (j + 1 ) i k counts )) (PreH25 : ((Znth ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) dead 0) = 0)),
   (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
   **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
@@ -428,7 +526,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   “ ((INT_MIN) <= ((Znth (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) - 0 ) counts 0) + 1 )) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_20 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <= k)) (PreH3 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> 0)) (PreH4 : ((Znth i locks 0) = 0)) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= 100)) (PreH8 : (Pre k ins )) (PreH9 : (1 <= n)) (PreH10 : (n <= 100)) (PreH11 : (1 <= m)) (PreH12 : (m <= 100)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH14 : (n = ((@Zlength (@list Z)) (ins)))) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH16 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH18 : (0 <= j)) (PreH19 : (j < m)) (PreH20 : (0 <= i)) (PreH21 : (i <= n)) (PreH22 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH23 : (DirectLockScan ins locks (j + 1 ) i )) (PreH24 : (WriterCounts ins locks (j + 1 ) i k counts )) (PreH25 : ((Znth ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) dead 0) = 0)),
   (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
   **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
@@ -451,7 +549,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_21 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <= k)) (PreH3 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> 0)) (PreH4 : ((Znth i locks 0) = 0)) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= 100)) (PreH8 : (Pre k ins )) (PreH9 : (1 <= n)) (PreH10 : (n <= 100)) (PreH11 : (1 <= m)) (PreH12 : (m <= 100)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH14 : (n = ((@Zlength (@list Z)) (ins)))) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH16 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH18 : (0 <= j)) (PreH19 : (j < m)) (PreH20 : (0 <= i)) (PreH21 : (i <= n)) (PreH22 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH23 : (DirectLockScan ins locks (j + 1 ) i )) (PreH24 : (WriterCounts ins locks (j + 1 ) i k counts )) (PreH25 : ((Znth ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) dead 0) = 0)),
   (IntArray.seg ( &( "first" ) ) 1 (k + 1 ) firsts )
   **  (IntArray.full ( &( "writers" ) ) (k + 1 ) ((@replace_Znth Z) (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0))) (((Znth (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) - 0 ) counts 0) + 1 )) (counts)) )
@@ -474,7 +572,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_22 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) - 1 ) firsts 0) < 0)) (PreH2 : (1 <= ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))) (PreH3 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <= k)) (PreH4 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> 0)) (PreH5 : ((Znth i locks 0) = 0)) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= 100)) (PreH9 : (Pre k ins )) (PreH10 : (1 <= n)) (PreH11 : (n <= 100)) (PreH12 : (1 <= m)) (PreH13 : (m <= 100)) (PreH14 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH15 : (n = ((@Zlength (@list Z)) (ins)))) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH17 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH19 : (0 <= j)) (PreH20 : (j < m)) (PreH21 : (0 <= i)) (PreH22 : (i <= n)) (PreH23 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH24 : (DirectLockScan ins locks (j + 1 ) i )) (PreH25 : (WriterCounts ins locks (j + 1 ) i k counts )) (PreH26 : ((Znth ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) dead 0) = 0)),
   (IntArray.seg ( &( "first" ) ) 1 (k + 1 ) ((@replace_Znth Z) ((((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) - 1 )) (i) (firsts)) )
   **  (IntArray.full ( &( "writers" ) ) (k + 1 ) ((@replace_Znth Z) (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0))) (((Znth (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) - 0 ) counts 0) + 1 )) (counts)) )
@@ -496,7 +594,29 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_23 :=
+forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) - 1 ) firsts 0) < 0)) (PreH2 : (1 <= ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))) (PreH3 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <= k)) (PreH4 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> 0)) (PreH5 : ((Znth i locks 0) = 0)) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= 100)) (PreH9 : (Pre k ins )) (PreH10 : (1 <= n)) (PreH11 : (n <= 100)) (PreH12 : (1 <= m)) (PreH13 : (m <= 100)) (PreH14 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH15 : (n = ((@Zlength (@list Z)) (ins)))) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH17 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH19 : (0 <= j)) (PreH20 : (j < m)) (PreH21 : (0 <= i)) (PreH22 : (i <= n)) (PreH23 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH24 : (DirectLockScan ins locks (j + 1 ) i )) (PreH25 : (WriterCounts ins locks (j + 1 ) i k counts )) (PreH26 : ((Znth ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) dead 0) = 0)),
+  (IntArray.seg ( &( "first" ) ) 1 (k + 1 ) ((@replace_Znth Z) ((((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) - 1 )) (i) (firsts)) )
+  **  (IntArray.full ( &( "writers" ) ) (k + 1 ) ((@replace_Znth Z) (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0))) (((Znth (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) - 0 ) counts 0) + 1 )) (counts)) )
+  **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
+  **  (IntArray2.full x n 105 xrows )
+  **  (IntArray.full lock n locks )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "lock" ) )) # Ptr  |-> lock)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
+  **  (IntArray.undef_seg ( &( "first" ) ) 0 1 )
+  **  (IntArray.undef_seg ( &( "first" ) ) (k + 1 ) 105 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_24 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) - 1 ) firsts 0) >= 0)) (PreH2 : (1 <= ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))) (PreH3 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <= k)) (PreH4 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> 0)) (PreH5 : ((Znth i locks 0) = 0)) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= 100)) (PreH9 : (Pre k ins )) (PreH10 : (1 <= n)) (PreH11 : (n <= 100)) (PreH12 : (1 <= m)) (PreH13 : (m <= 100)) (PreH14 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH15 : (n = ((@Zlength (@list Z)) (ins)))) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH17 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH19 : (0 <= j)) (PreH20 : (j < m)) (PreH21 : (0 <= i)) (PreH22 : (i <= n)) (PreH23 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH24 : (DirectLockScan ins locks (j + 1 ) i )) (PreH25 : (WriterCounts ins locks (j + 1 ) i k counts )) (PreH26 : ((Znth ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) dead 0) = 0)),
   (IntArray.seg ( &( "first" ) ) 1 (k + 1 ) firsts )
   **  (IntArray.full ( &( "writers" ) ) (k + 1 ) ((@replace_Znth Z) (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0))) (((Znth (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) - 0 ) counts 0) + 1 )) (counts)) )
@@ -518,7 +638,29 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_25 :=
+forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) - 1 ) firsts 0) >= 0)) (PreH2 : (1 <= ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))) (PreH3 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <= k)) (PreH4 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> 0)) (PreH5 : ((Znth i locks 0) = 0)) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= 100)) (PreH9 : (Pre k ins )) (PreH10 : (1 <= n)) (PreH11 : (n <= 100)) (PreH12 : (1 <= m)) (PreH13 : (m <= 100)) (PreH14 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH15 : (n = ((@Zlength (@list Z)) (ins)))) (PreH16 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH17 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH18 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH19 : (0 <= j)) (PreH20 : (j < m)) (PreH21 : (0 <= i)) (PreH22 : (i <= n)) (PreH23 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH24 : (DirectLockScan ins locks (j + 1 ) i )) (PreH25 : (WriterCounts ins locks (j + 1 ) i k counts )) (PreH26 : ((Znth ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) dead 0) = 0)),
+  (IntArray.seg ( &( "first" ) ) 1 (k + 1 ) firsts )
+  **  (IntArray.full ( &( "writers" ) ) (k + 1 ) ((@replace_Znth Z) (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0))) (((Znth (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) - 0 ) counts 0) + 1 )) (counts)) )
+  **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
+  **  (IntArray2.full x n 105 xrows )
+  **  (IntArray.full lock n locks )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "lock" ) )) # Ptr  |-> lock)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
+  **  (IntArray.undef_seg ( &( "first" ) ) 0 1 )
+  **  (IntArray.undef_seg ( &( "first" ) ) (k + 1 ) 105 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_26 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i locks 0) <> 0)) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= 100)) (PreH5 : (Pre k ins )) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH11 : (n = ((@Zlength (@list Z)) (ins)))) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH13 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH15 : (0 <= j)) (PreH16 : (j < m)) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH20 : (DirectLockScan ins locks (j + 1 ) i )) (PreH21 : (WriterCounts ins locks (j + 1 ) i k counts )),
   (IntArray.full lock n locks )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -540,7 +682,29 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_27 :=
+forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i locks 0) <> 0)) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= 100)) (PreH5 : (Pre k ins )) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH11 : (n = ((@Zlength (@list Z)) (ins)))) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH13 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH15 : (0 <= j)) (PreH16 : (j < m)) (PreH17 : (0 <= i)) (PreH18 : (i <= n)) (PreH19 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH20 : (DirectLockScan ins locks (j + 1 ) i )) (PreH21 : (WriterCounts ins locks (j + 1 ) i k counts )),
+  (IntArray.full lock n locks )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "lock" ) )) # Ptr  |-> lock)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray2.full x n 105 xrows )
+  **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
+  **  (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
+  **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
+  **  (IntArray.undef_seg ( &( "first" ) ) 0 1 )
+  **  (IntArray.seg ( &( "first" ) ) 1 (k + 1 ) firsts )
+  **  (IntArray.undef_seg ( &( "first" ) ) (k + 1 ) 105 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_28 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) = 0)) (PreH2 : ((Znth i locks 0) = 0)) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= 100)) (PreH6 : (Pre k ins )) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : (1 <= m)) (PreH10 : (m <= 100)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH12 : (n = ((@Zlength (@list Z)) (ins)))) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH14 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH16 : (0 <= j)) (PreH17 : (j < m)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH21 : (DirectLockScan ins locks (j + 1 ) i )) (PreH22 : (WriterCounts ins locks (j + 1 ) i k counts )),
   (IntArray2.full x n 105 xrows )
   **  (IntArray.full lock n locks )
@@ -562,7 +726,29 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_29 :=
+forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) = 0)) (PreH2 : ((Znth i locks 0) = 0)) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= 100)) (PreH6 : (Pre k ins )) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : (1 <= m)) (PreH10 : (m <= 100)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH12 : (n = ((@Zlength (@list Z)) (ins)))) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH14 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH16 : (0 <= j)) (PreH17 : (j < m)) (PreH18 : (0 <= i)) (PreH19 : (i <= n)) (PreH20 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH21 : (DirectLockScan ins locks (j + 1 ) i )) (PreH22 : (WriterCounts ins locks (j + 1 ) i k counts )),
+  (IntArray2.full x n 105 xrows )
+  **  (IntArray.full lock n locks )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "lock" ) )) # Ptr  |-> lock)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
+  **  (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
+  **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
+  **  (IntArray.undef_seg ( &( "first" ) ) 0 1 )
+  **  (IntArray.seg ( &( "first" ) ) 1 (k + 1 ) firsts )
+  **  (IntArray.undef_seg ( &( "first" ) ) (k + 1 ) 105 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_30 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <= k)) (PreH3 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> 0)) (PreH4 : ((Znth i locks 0) = 0)) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= 100)) (PreH8 : (Pre k ins )) (PreH9 : (1 <= n)) (PreH10 : (n <= 100)) (PreH11 : (1 <= m)) (PreH12 : (m <= 100)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH14 : (n = ((@Zlength (@list Z)) (ins)))) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH16 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH18 : (0 <= j)) (PreH19 : (j < m)) (PreH20 : (0 <= i)) (PreH21 : (i <= n)) (PreH22 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH23 : (DirectLockScan ins locks (j + 1 ) i )) (PreH24 : (WriterCounts ins locks (j + 1 ) i k counts )) (PreH25 : ((Znth ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) dead 0) <> 0)),
   (IntArray.full lock n ((@replace_Znth Z) (i) ((j + 1 )) (locks)) )
   **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
@@ -584,7 +770,29 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_31 :=
+forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)))) (PreH2 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <= k)) (PreH3 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> 0)) (PreH4 : ((Znth i locks 0) = 0)) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= 100)) (PreH8 : (Pre k ins )) (PreH9 : (1 <= n)) (PreH10 : (n <= 100)) (PreH11 : (1 <= m)) (PreH12 : (m <= 100)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH14 : (n = ((@Zlength (@list Z)) (ins)))) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH16 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH18 : (0 <= j)) (PreH19 : (j < m)) (PreH20 : (0 <= i)) (PreH21 : (i <= n)) (PreH22 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH23 : (DirectLockScan ins locks (j + 1 ) i )) (PreH24 : (WriterCounts ins locks (j + 1 ) i k counts )) (PreH25 : ((Znth ((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) dead 0) <> 0)),
+  (IntArray.full lock n ((@replace_Znth Z) (i) ((j + 1 )) (locks)) )
+  **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
+  **  (IntArray2.full x n 105 xrows )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "lock" ) )) # Ptr  |-> lock)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
+  **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
+  **  (IntArray.undef_seg ( &( "first" ) ) 0 1 )
+  **  (IntArray.seg ( &( "first" ) ) 1 (k + 1 ) firsts )
+  **  (IntArray.undef_seg ( &( "first" ) ) (k + 1 ) 105 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_32 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= 100)) (PreH4 : (Pre k ins )) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH10 : (n = ((@Zlength (@list Z)) (ins)))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH12 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH14 : (0 <= j)) (PreH15 : (j < m)) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (DeadCellsBefore ins locks k (j + 1 ) dead )) (PreH19 : (DirectLockScan ins locks (j + 1 ) i )) (PreH20 : (WriterCounts ins locks (j + 1 ) i k counts )),
   ((( &( "c" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -606,7 +814,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_33 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z)  `(Inhabited (@list Z)) (PreH1 : (c <= k)) (PreH2 : (1 <= k)) (PreH3 : (k <= 100)) (PreH4 : (Pre k ins )) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH10 : (n = ((@Zlength (@list Z)) (ins)))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH12 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH14 : (0 <= j)) (PreH15 : (j < m)) (PreH16 : (1 <= c)) (PreH17 : (c <= (k + 1 ))) (PreH18 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH19 : (CellMarksPrefix ins locks counts k (j + 1 ) c dead )) (PreH20 : (CollisionClosurePrefix ins locks counts (j + 1 ) c 0 )),
   (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -628,7 +836,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_34 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth (c - 0 ) counts 0) >= 2)) (PreH2 : (c <= k)) (PreH3 : (1 <= k)) (PreH4 : (k <= 100)) (PreH5 : (Pre k ins )) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH11 : (n = ((@Zlength (@list Z)) (ins)))) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH13 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH15 : (0 <= j)) (PreH16 : (j < m)) (PreH17 : (1 <= c)) (PreH18 : (c <= (k + 1 ))) (PreH19 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH20 : (CellMarksPrefix ins locks counts k (j + 1 ) c dead )) (PreH21 : (CollisionClosurePrefix ins locks counts (j + 1 ) c 0 )),
   (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -650,7 +858,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_35 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth (c - 0 ) counts 0) >= 2)) (PreH2 : (c <= k)) (PreH3 : (1 <= k)) (PreH4 : (k <= 100)) (PreH5 : (Pre k ins )) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH11 : (n = ((@Zlength (@list Z)) (ins)))) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH13 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH15 : (0 <= j)) (PreH16 : (j < m)) (PreH17 : (1 <= c)) (PreH18 : (c <= (k + 1 ))) (PreH19 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH20 : (CellMarksPrefix ins locks counts k (j + 1 ) c dead )) (PreH21 : (CollisionClosurePrefix ins locks counts (j + 1 ) c 0 )),
   ((( &( "i" ) )) # Int  |->_)
   **  (IntArray.full ( &( "cell_locked" ) ) 105 ((@replace_Znth Z) (c) (1) (dead)) )
@@ -673,7 +881,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_36 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) = c)) (PreH2 : ((Znth i locks 0) = 0)) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= 100)) (PreH6 : (Pre k ins )) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : (1 <= m)) (PreH10 : (m <= 100)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH12 : (n = ((@Zlength (@list Z)) (ins)))) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH14 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH16 : (0 <= j)) (PreH17 : (j < m)) (PreH18 : (1 <= c)) (PreH19 : (c <= k)) (PreH20 : (2 <= (Znth c counts 0))) (PreH21 : (0 <= i)) (PreH22 : (i <= n)) (PreH23 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH24 : (CellMarksPrefix ins locks counts k (j + 1 ) (c + 1 ) dead )) (PreH25 : (CollisionClosurePrefix ins locks counts (j + 1 ) c i )),
   (IntArray2.full x n 105 xrows )
   **  (IntArray.full lock n locks )
@@ -696,7 +904,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_37 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) = c)) (PreH2 : ((Znth i locks 0) = 0)) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= 100)) (PreH6 : (Pre k ins )) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : (1 <= m)) (PreH10 : (m <= 100)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH12 : (n = ((@Zlength (@list Z)) (ins)))) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH14 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH16 : (0 <= j)) (PreH17 : (j < m)) (PreH18 : (1 <= c)) (PreH19 : (c <= k)) (PreH20 : (2 <= (Znth c counts 0))) (PreH21 : (0 <= i)) (PreH22 : (i <= n)) (PreH23 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH24 : (CellMarksPrefix ins locks counts k (j + 1 ) (c + 1 ) dead )) (PreH25 : (CollisionClosurePrefix ins locks counts (j + 1 ) c i )),
   (IntArray2.full x n 105 xrows )
   **  (IntArray.full lock n locks )
@@ -719,7 +927,7 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_31 :=
+Definition solver_safety_wit_38 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) = c)) (PreH2 : ((Znth i locks 0) = 0)) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= 100)) (PreH6 : (Pre k ins )) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : (1 <= m)) (PreH10 : (m <= 100)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH12 : (n = ((@Zlength (@list Z)) (ins)))) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH14 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH16 : (0 <= j)) (PreH17 : (j < m)) (PreH18 : (1 <= c)) (PreH19 : (c <= k)) (PreH20 : (2 <= (Znth c counts 0))) (PreH21 : (0 <= i)) (PreH22 : (i <= n)) (PreH23 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH24 : (CellMarksPrefix ins locks counts k (j + 1 ) (c + 1 ) dead )) (PreH25 : (CollisionClosurePrefix ins locks counts (j + 1 ) c i )),
   (IntArray.full lock n ((@replace_Znth Z) (i) ((j + 1 )) (locks)) )
   **  (IntArray2.full x n 105 xrows )
@@ -742,7 +950,30 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_32 :=
+Definition solver_safety_wit_39 :=
+forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) = c)) (PreH2 : ((Znth i locks 0) = 0)) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= 100)) (PreH6 : (Pre k ins )) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : (1 <= m)) (PreH10 : (m <= 100)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH12 : (n = ((@Zlength (@list Z)) (ins)))) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH14 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH16 : (0 <= j)) (PreH17 : (j < m)) (PreH18 : (1 <= c)) (PreH19 : (c <= k)) (PreH20 : (2 <= (Znth c counts 0))) (PreH21 : (0 <= i)) (PreH22 : (i <= n)) (PreH23 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH24 : (CellMarksPrefix ins locks counts k (j + 1 ) (c + 1 ) dead )) (PreH25 : (CollisionClosurePrefix ins locks counts (j + 1 ) c i )),
+  (IntArray.full lock n ((@replace_Znth Z) (i) ((j + 1 )) (locks)) )
+  **  (IntArray2.full x n 105 xrows )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "lock" ) )) # Ptr  |-> lock)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
+  **  (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
+  **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
+  **  (IntArray.undef_seg ( &( "first" ) ) 0 1 )
+  **  (IntArray.seg ( &( "first" ) ) 1 (k + 1 ) firsts )
+  **  (IntArray.undef_seg ( &( "first" ) ) (k + 1 ) 105 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_40 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i locks 0) <> 0)) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= 100)) (PreH5 : (Pre k ins )) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH11 : (n = ((@Zlength (@list Z)) (ins)))) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH13 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH15 : (0 <= j)) (PreH16 : (j < m)) (PreH17 : (1 <= c)) (PreH18 : (c <= k)) (PreH19 : (2 <= (Znth c counts 0))) (PreH20 : (0 <= i)) (PreH21 : (i <= n)) (PreH22 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH23 : (CellMarksPrefix ins locks counts k (j + 1 ) (c + 1 ) dead )) (PreH24 : (CollisionClosurePrefix ins locks counts (j + 1 ) c i )),
   (IntArray.full lock n locks )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -765,7 +996,30 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_33 :=
+Definition solver_safety_wit_41 :=
+forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth i locks 0) <> 0)) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= 100)) (PreH5 : (Pre k ins )) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH11 : (n = ((@Zlength (@list Z)) (ins)))) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH13 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH15 : (0 <= j)) (PreH16 : (j < m)) (PreH17 : (1 <= c)) (PreH18 : (c <= k)) (PreH19 : (2 <= (Znth c counts 0))) (PreH20 : (0 <= i)) (PreH21 : (i <= n)) (PreH22 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH23 : (CellMarksPrefix ins locks counts k (j + 1 ) (c + 1 ) dead )) (PreH24 : (CollisionClosurePrefix ins locks counts (j + 1 ) c i )),
+  (IntArray.full lock n locks )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "lock" ) )) # Ptr  |-> lock)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray2.full x n 105 xrows )
+  **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
+  **  (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
+  **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
+  **  (IntArray.undef_seg ( &( "first" ) ) 0 1 )
+  **  (IntArray.seg ( &( "first" ) ) 1 (k + 1 ) firsts )
+  **  (IntArray.undef_seg ( &( "first" ) ) (k + 1 ) 105 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_42 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> c)) (PreH2 : ((Znth i locks 0) = 0)) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= 100)) (PreH6 : (Pre k ins )) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : (1 <= m)) (PreH10 : (m <= 100)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH12 : (n = ((@Zlength (@list Z)) (ins)))) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH14 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH16 : (0 <= j)) (PreH17 : (j < m)) (PreH18 : (1 <= c)) (PreH19 : (c <= k)) (PreH20 : (2 <= (Znth c counts 0))) (PreH21 : (0 <= i)) (PreH22 : (i <= n)) (PreH23 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH24 : (CellMarksPrefix ins locks counts k (j + 1 ) (c + 1 ) dead )) (PreH25 : (CollisionClosurePrefix ins locks counts (j + 1 ) c i )),
   (IntArray2.full x n 105 xrows )
   **  (IntArray.full lock n locks )
@@ -788,7 +1042,30 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_34 :=
+Definition solver_safety_wit_43 :=
+forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i xrows inhabitant)) (0)) <> c)) (PreH2 : ((Znth i locks 0) = 0)) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= 100)) (PreH6 : (Pre k ins )) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : (1 <= m)) (PreH10 : (m <= 100)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH12 : (n = ((@Zlength (@list Z)) (ins)))) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH14 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH16 : (0 <= j)) (PreH17 : (j < m)) (PreH18 : (1 <= c)) (PreH19 : (c <= k)) (PreH20 : (2 <= (Znth c counts 0))) (PreH21 : (0 <= i)) (PreH22 : (i <= n)) (PreH23 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH24 : (CellMarksPrefix ins locks counts k (j + 1 ) (c + 1 ) dead )) (PreH25 : (CollisionClosurePrefix ins locks counts (j + 1 ) c i )),
+  (IntArray2.full x n 105 xrows )
+  **  (IntArray.full lock n locks )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "lock" ) )) # Ptr  |-> lock)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
+  **  (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
+  **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
+  **  (IntArray.undef_seg ( &( "first" ) ) 0 1 )
+  **  (IntArray.seg ( &( "first" ) ) 1 (k + 1 ) firsts )
+  **  (IntArray.undef_seg ( &( "first" ) ) (k + 1 ) 105 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_44 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z)  `(Inhabited (@list Z)) (PreH1 : (c > k)) (PreH2 : (1 <= k)) (PreH3 : (k <= 100)) (PreH4 : (Pre k ins )) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH10 : (n = ((@Zlength (@list Z)) (ins)))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH12 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH14 : (0 <= j)) (PreH15 : (j < m)) (PreH16 : (1 <= c)) (PreH17 : (c <= (k + 1 ))) (PreH18 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH19 : (CellMarksPrefix ins locks counts k (j + 1 ) c dead )) (PreH20 : (CollisionClosurePrefix ins locks counts (j + 1 ) c 0 )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -809,7 +1086,28 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_35 :=
+Definition solver_safety_wit_45 :=
+forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z)  `(Inhabited (@list Z)) (PreH1 : (c > k)) (PreH2 : (1 <= k)) (PreH3 : (k <= 100)) (PreH4 : (Pre k ins )) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH10 : (n = ((@Zlength (@list Z)) (ins)))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH12 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH14 : (0 <= j)) (PreH15 : (j < m)) (PreH16 : (1 <= c)) (PreH17 : (c <= (k + 1 ))) (PreH18 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH19 : (CellMarksPrefix ins locks counts k (j + 1 ) c dead )) (PreH20 : (CollisionClosurePrefix ins locks counts (j + 1 ) c 0 )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "lock" ) )) # Ptr  |-> lock)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray2.full x n 105 xrows )
+  **  (IntArray.full lock n locks )
+  **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
+  **  (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
+  **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
+  **  (IntArray.undef_seg ( &( "first" ) ) 0 1 )
+  **  (IntArray.seg ( &( "first" ) ) 1 (k + 1 ) firsts )
+  **  (IntArray.undef_seg ( &( "first" ) ) (k + 1 ) 105 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_46 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= 100)) (PreH4 : (Pre k ins )) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH10 : (n = ((@Zlength (@list Z)) (ins)))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH12 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH14 : (0 <= j)) (PreH15 : (j < m)) (PreH16 : (1 <= c)) (PreH17 : (c <= k)) (PreH18 : (2 <= (Znth c counts 0))) (PreH19 : (0 <= i)) (PreH20 : (i <= n)) (PreH21 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH22 : (CellMarksPrefix ins locks counts k (j + 1 ) (c + 1 ) dead )) (PreH23 : (CollisionClosurePrefix ins locks counts (j + 1 ) c i )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -831,7 +1129,29 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
   &&  “ ((INT_MIN) <= (c + 1 )) ”
 .
 
-Definition solver_safety_wit_36 :=
+Definition solver_safety_wit_47 :=
+forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= 100)) (PreH4 : (Pre k ins )) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH10 : (n = ((@Zlength (@list Z)) (ins)))) (PreH11 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH12 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH13 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH14 : (0 <= j)) (PreH15 : (j < m)) (PreH16 : (1 <= c)) (PreH17 : (c <= k)) (PreH18 : (2 <= (Znth c counts 0))) (PreH19 : (0 <= i)) (PreH20 : (i <= n)) (PreH21 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH22 : (CellMarksPrefix ins locks counts k (j + 1 ) (c + 1 ) dead )) (PreH23 : (CollisionClosurePrefix ins locks counts (j + 1 ) c i )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "lock" ) )) # Ptr  |-> lock)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  (IntArray2.full x n 105 xrows )
+  **  (IntArray.full lock n locks )
+  **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
+  **  (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
+  **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
+  **  (IntArray.undef_seg ( &( "first" ) ) 0 1 )
+  **  (IntArray.seg ( &( "first" ) ) 1 (k + 1 ) firsts )
+  **  (IntArray.undef_seg ( &( "first" ) ) (k + 1 ) 105 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_48 :=
 forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth (c - 0 ) counts 0) < 2)) (PreH2 : (c <= k)) (PreH3 : (1 <= k)) (PreH4 : (k <= 100)) (PreH5 : (Pre k ins )) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH11 : (n = ((@Zlength (@list Z)) (ins)))) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH13 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH15 : (0 <= j)) (PreH16 : (j < m)) (PreH17 : (1 <= c)) (PreH18 : (c <= (k + 1 ))) (PreH19 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH20 : (CellMarksPrefix ins locks counts k (j + 1 ) c dead )) (PreH21 : (CollisionClosurePrefix ins locks counts (j + 1 ) c 0 )),
   (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -851,6 +1171,28 @@ forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) 
 |--
   “ ((c + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (c + 1 )) ”
+.
+
+Definition solver_safety_wit_49 :=
+forall (ins: (@list (@list Z))) (xrows: (@list (@list Z))) (n: Z) (m: Z) (k: Z) (x: Z) (lock: Z) (locks: (@list Z)) (dead: (@list Z)) (counts: (@list Z)) (firsts: (@list Z)) (j: Z) (c: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth (c - 0 ) counts 0) < 2)) (PreH2 : (c <= k)) (PreH3 : (1 <= k)) (PreH4 : (k <= 100)) (PreH5 : (Pre k ins )) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < (n * m ))) -> ((0 <= (Znth q ((@concat Z) (ins)) 0)) /\ ((Znth q ((@concat Z) (ins)) 0) <= k)))) (PreH11 : (n = ((@Zlength (@list Z)) (ins)))) (PreH12 : forall (r : Z), (((0 <= r) /\ (r < n)) -> (((@Zlength Z) ((Znth r ins inhabitant))) = m))) (PreH13 : (((@Zlength (@list Z)) (xrows)) = n)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < n)) -> ((((@Zlength Z) ((Znth r xrows inhabitant))) = 105) /\ (((@sublist Z) (0) (m) ((Znth r xrows inhabitant))) = (Znth r ins inhabitant))))) (PreH15 : (0 <= j)) (PreH16 : (j < m)) (PreH17 : (1 <= c)) (PreH18 : (c <= (k + 1 ))) (PreH19 : (WriterCounts ins locks (j + 1 ) n k counts )) (PreH20 : (CellMarksPrefix ins locks counts k (j + 1 ) c dead )) (PreH21 : (CollisionClosurePrefix ins locks counts (j + 1 ) c 0 )),
+  (IntArray.seg ( &( "writers" ) ) 0 (k + 1 ) counts )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "lock" ) )) # Ptr  |-> lock)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  (IntArray2.full x n 105 xrows )
+  **  (IntArray.full lock n locks )
+  **  (IntArray.full ( &( "cell_locked" ) ) 105 dead )
+  **  (IntArray.undef_seg ( &( "writers" ) ) (k + 1 ) 105 )
+  **  (IntArray.undef_seg ( &( "first" ) ) 0 1 )
+  **  (IntArray.seg ( &( "first" ) ) 1 (k + 1 ) firsts )
+  **  (IntArray.undef_seg ( &( "first" ) ) (k + 1 ) 105 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -2996,6 +3338,19 @@ Axiom proof_of_solver_safety_wit_33 : solver_safety_wit_33.
 Axiom proof_of_solver_safety_wit_34 : solver_safety_wit_34.
 Axiom proof_of_solver_safety_wit_35 : solver_safety_wit_35.
 Axiom proof_of_solver_safety_wit_36 : solver_safety_wit_36.
+Axiom proof_of_solver_safety_wit_37 : solver_safety_wit_37.
+Axiom proof_of_solver_safety_wit_38 : solver_safety_wit_38.
+Axiom proof_of_solver_safety_wit_39 : solver_safety_wit_39.
+Axiom proof_of_solver_safety_wit_40 : solver_safety_wit_40.
+Axiom proof_of_solver_safety_wit_41 : solver_safety_wit_41.
+Axiom proof_of_solver_safety_wit_42 : solver_safety_wit_42.
+Axiom proof_of_solver_safety_wit_43 : solver_safety_wit_43.
+Axiom proof_of_solver_safety_wit_44 : solver_safety_wit_44.
+Axiom proof_of_solver_safety_wit_45 : solver_safety_wit_45.
+Axiom proof_of_solver_safety_wit_46 : solver_safety_wit_46.
+Axiom proof_of_solver_safety_wit_47 : solver_safety_wit_47.
+Axiom proof_of_solver_safety_wit_48 : solver_safety_wit_48.
+Axiom proof_of_solver_safety_wit_49 : solver_safety_wit_49.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import ZArith List Lia.
 From AUXLib Require Import ListLib.
 From AUXLib Require Import Axioms.
 From SumLib Require Import Sum.

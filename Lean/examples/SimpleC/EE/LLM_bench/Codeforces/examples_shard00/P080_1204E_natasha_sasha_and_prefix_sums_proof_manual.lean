@@ -152,8 +152,8 @@ theorem proof_of_modpow_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   exact ⟨hp0,hp1,hp2,hsp heap hh⟩
 
-theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_11 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_11
+theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_12 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_12
   left
   intro n m fl N i fac ifac H1 H2 H3 H4 H5 H6 H7 H8 H9 H10
   intro heap hh
@@ -165,8 +165,8 @@ theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_22 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_22
+theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_24 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_24
   left
   intro n m fl il N i fac ifac H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14
   intro heap hh
@@ -178,8 +178,8 @@ theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_38 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_38 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_38
+theorem proof_of_solver_safety_wit_41 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_41 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_41
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31
   intro heap hh
@@ -193,8 +193,8 @@ theorem proof_of_solver_safety_wit_38 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_44 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_44 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_44
+theorem proof_of_solver_safety_wit_47 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_47 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_47
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35
   intro heap hh
@@ -224,8 +224,8 @@ theorem proof_of_solver_safety_wit_44 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega) | (simp only[hleft];omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_46 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_46 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_46
+theorem proof_of_solver_safety_wit_49 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_49 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_49
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35
   intro heap hh
@@ -252,8 +252,8 @@ theorem proof_of_solver_safety_wit_46 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_47 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_47 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_47
+theorem proof_of_solver_safety_wit_50 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_50 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_50
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33
   intro heap hh
@@ -274,8 +274,8 @@ theorem proof_of_solver_safety_wit_47 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_49 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_49 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_49
+theorem proof_of_solver_safety_wit_52 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_52 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_52
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33
   intro heap hh
@@ -294,8 +294,8 @@ theorem proof_of_solver_safety_wit_49 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_58 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_58 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_58
+theorem proof_of_solver_safety_wit_61 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_61 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_61
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33
   intro heap hh
@@ -311,8 +311,8 @@ theorem proof_of_solver_safety_wit_58 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_63 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_63 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_63
+theorem proof_of_solver_safety_wit_66 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_66 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_66
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33
   intro heap hh
@@ -325,8 +325,8 @@ theorem proof_of_solver_safety_wit_63 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_79 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_79 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_79
+theorem proof_of_solver_safety_wit_82 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_82 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_82
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35
   intro heap hh
@@ -342,8 +342,8 @@ theorem proof_of_solver_safety_wit_79 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_84 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_84 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_84
+theorem proof_of_solver_safety_wit_87 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_87 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_87
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35
   intro heap hh
@@ -356,8 +356,8 @@ theorem proof_of_solver_safety_wit_84 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_92 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_92 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_92
+theorem proof_of_solver_safety_wit_95 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_95 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_95
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35
   intro heap hh
@@ -384,8 +384,8 @@ theorem proof_of_solver_safety_wit_92 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_94 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_94 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_94
+theorem proof_of_solver_safety_wit_97 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_97 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_97
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35
   intro heap hh
@@ -412,8 +412,8 @@ theorem proof_of_solver_safety_wit_94 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_95 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_95 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_95
+theorem proof_of_solver_safety_wit_98 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_98 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_98
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33
   intro heap hh
@@ -434,8 +434,8 @@ theorem proof_of_solver_safety_wit_95 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_97 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_97 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_97
+theorem proof_of_solver_safety_wit_100 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_100 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_100
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33
   intro heap hh
@@ -454,8 +454,8 @@ theorem proof_of_solver_safety_wit_97 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_106 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_106 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_106
+theorem proof_of_solver_safety_wit_109 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_109 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_109
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33
   intro heap hh
@@ -471,8 +471,8 @@ theorem proof_of_solver_safety_wit_106 : SimpleC.EE.LLM_bench.Codeforces.example
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_111 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_111 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_111
+theorem proof_of_solver_safety_wit_114 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_114 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_114
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33
   intro heap hh
@@ -485,8 +485,8 @@ theorem proof_of_solver_safety_wit_111 : SimpleC.EE.LLM_bench.Codeforces.example
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_127 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_127 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_127
+theorem proof_of_solver_safety_wit_130 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_130 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_130
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35
   intro heap hh
@@ -502,8 +502,8 @@ theorem proof_of_solver_safety_wit_127 : SimpleC.EE.LLM_bench.Codeforces.example
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_132 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_132 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_132
+theorem proof_of_solver_safety_wit_135 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_135 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_135
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35
   intro heap hh
@@ -516,8 +516,8 @@ theorem proof_of_solver_safety_wit_132 : SimpleC.EE.LLM_bench.Codeforces.example
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_141 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_141 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_141
+theorem proof_of_solver_safety_wit_144 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_144 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_144
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35
   intro heap hh
@@ -548,8 +548,8 @@ theorem proof_of_solver_safety_wit_141 : SimpleC.EE.LLM_bench.Codeforces.example
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj;omega) | (simp only[hleft];omega)
   repeat' (first | assumption | apply And.intro)
 
-theorem proof_of_solver_safety_wit_147 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_147 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_147
+theorem proof_of_solver_safety_wit_150 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_150 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_150
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35
   intro heap hh

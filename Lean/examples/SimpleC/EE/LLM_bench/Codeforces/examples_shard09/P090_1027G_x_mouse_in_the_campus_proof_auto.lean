@@ -163,6 +163,15 @@ theorem proof_of_order_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_
 theorem proof_of_order_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.order_safety_wit_19 := by
   sorry
 
+theorem proof_of_order_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.order_safety_wit_20 := by
+  sorry
+
+theorem proof_of_order_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.order_safety_wit_21 := by
+  sorry
+
+theorem proof_of_order_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.order_safety_wit_22 := by
+  sorry
+
 theorem proof_of_order_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.order_partial_solve_wit_1 := by
   sorry
 
@@ -203,6 +212,9 @@ theorem proof_of_walk_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   sorry
 
 theorem proof_of_walk_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.walk_safety_wit_13 := by
+  sorry
+
+theorem proof_of_walk_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.walk_safety_wit_14 := by
   sorry
 
 theorem proof_of_walk_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.walk_partial_solve_wit_1 := by
@@ -278,6 +290,18 @@ theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples
   sorry
 
 theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.solver_safety_wit_19 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.solver_safety_wit_20 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.solver_safety_wit_21 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.solver_safety_wit_22 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.solver_safety_wit_23 := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_goal.solver_partial_solve_wit_1 := by

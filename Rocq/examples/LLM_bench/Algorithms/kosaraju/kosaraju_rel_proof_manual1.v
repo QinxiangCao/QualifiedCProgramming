@@ -126,7 +126,7 @@ Ltac dfs2_solve_split :=
                      assumption | reflexivity | congruence | lia | eauto]).
 
 
-Lemma proof_of_transpose_safety_wit_5_split_goal_1 : transpose_safety_wit_5_split_goal_1.
+Lemma proof_of_transpose_safety_wit_6_split_goal_1 : transpose_safety_wit_6_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   apply derivable1s_coq_prop_r.
@@ -134,7 +134,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_transpose_safety_wit_5_split_goal_2 : transpose_safety_wit_5_split_goal_2.
+Lemma proof_of_transpose_safety_wit_6_split_goal_2 : transpose_safety_wit_6_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   apply derivable1s_coq_prop_r.
@@ -142,11 +142,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_transpose_safety_wit_5 : transpose_safety_wit_5.
+Lemma proof_of_transpose_safety_wit_6 : transpose_safety_wit_6.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_transpose_safety_wit_5_split_goal_1.
-  - Goal_apply proof_of_transpose_safety_wit_5_split_goal_2.
+  - Goal_apply proof_of_transpose_safety_wit_6_split_goal_1.
+  - Goal_apply proof_of_transpose_safety_wit_6_split_goal_2.
 Qed.
 
 Lemma proof_of_transpose_entail_wit_1_split_goal_1 : transpose_entail_wit_1_split_goal_1.

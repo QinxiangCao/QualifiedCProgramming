@@ -7,6 +7,122 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpz_make_odd.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], u64)%ctype :=
+  fun F =>
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct"], u64)%ctype
+  (fun r =>
+  (“ (z > 0) ”
+  &&  (store_Z r z )))
+  (fun r retval =>
+  (EX (odd: Z) ,
+  “ (0 <= retval) ”
+  &&  “ (odd > 0) ”
+  &&  “ ((odd % ( 2 ) ) = 1) ”
+  &&  “ (z = (odd * (Z.pow (2) (retval)) )) ”
+  &&  (store_Z r odd )))
+  F.
+End mpz_make_odd.
+Module mpn_scan1.
+Definition default : naive_C_Rules.Spec ([ * u32; u64], u64)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (n: Z),
+HoareFun ([ * u32; u64], u64)%ctype
+  (fun '((_ as ptr), (_ as bit)) =>
+  (“ (n > 0) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (bit >= 0) ”
+  &&  “ ((bit ÷ 32 ) < n) ”
+  &&  “ (((@Zlength Z) (l)) = n) ”
+  &&  “ (list_within_bound UINT_MOD l ) ”
+  &&  “ (mpn_scan1_target l bit ) ”
+  &&  (UIntArray.full ptr n l )))
+  (fun '((_ as ptr), (_ as bit)) retval =>
+  (“ (mpn_scan1_result l bit retval ) ”
+  &&  “ ((retval ÷ 32 ) < n) ”
+  &&  (UIntArray.full ptr n l )))
+  F.
+End mpn_scan1.
+Module mpn_common_scan.
+Definition found : naive_C_Rules.Spec ([u32; i32;  * u32; i32; u32], u64)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (n: Z),
+ALL (pos: Z),
+HoareFun ([u32; i32;  * u32; i32; u32], u64)%ctype
+  (fun '((_ as limb), ((_ as i), ((_ as up), ((_ as un), (_ as ux))))) =>
+  (“ (n >= 0) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (l)) = n) ”
+  &&  “ (list_within_bound UINT_MOD l ) ”
+  &&  “ (mpn_common_scan_target l limb i un ux pos ) ”
+  &&  (UIntArray.full up n l )))
+  (fun '((_ as limb), ((_ as i), ((_ as up), ((_ as un), (_ as ux))))) retval =>
+  (“ (mpn_common_scan_result l limb i un ux pos retval ) ”
+  &&  (UIntArray.full up n l )))
+  F.
+End mpn_common_scan.
+Module mpz_tdiv_q_2exp.
+Definition eq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"; u64], void)%ctype :=
+  fun F =>
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"; u64], void)%ctype
+  (fun '((_ as r), ((_ as u), (_ as cnt))) =>
+  (“ (r = u) ”
+  &&  “ (cnt >= 0) ”
+  &&  “ ((cnt ÷ 32 ) <= INT_MAX) ”
+  &&  (store_Z r z )))
+  (fun '((_ as r), ((_ as u), (_ as cnt))) (_ : unit) =>
+  (“ (r = u) ”
+  &&  (store_Z r (Z.quot (z) ((Z.pow (2) (cnt)))) )))
+  F.
+End mpz_tdiv_q_2exp.
+Module gmp_ctz.
+Definition default : naive_C_Rules.Spec ([u32], u32)%ctype :=
+  fun F =>
+HoareFun ([u32], u32)%ctype
+  (fun x =>
+  (“ (0 < x) ”
+  &&  “ (x <= UINT_MAX) ”
+  &&  emp))
+  (fun x retval =>
+  (EX (odd: Z) ,
+  “ (0 <= retval) ”
+  &&  “ (retval < 32) ”
+  &&  “ (odd > 0) ”
+  &&  “ ((odd % ( 2 ) ) = 1) ”
+  &&  “ (x = (odd * (Z.pow (2) (retval)) )) ”
+  &&  emp))
+  F.
+End gmp_ctz.
+End Specs.
+
+Module FnPtrSpec.
+Module mpz_make_odd.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_make_odd" ) ) Specs.mpz_make_odd.default.
+End mpz_make_odd.
+Module mpn_scan1.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_scan1" ) ) Specs.mpn_scan1.default.
+End mpn_scan1.
+Module mpn_common_scan.
+Definition found : Assertion :=
+  func_ptr_spec ( &( "mpn_common_scan" ) ) Specs.mpn_common_scan.found.
+End mpn_common_scan.
+Module mpz_tdiv_q_2exp.
+Definition eq : Assertion :=
+  func_ptr_spec ( &( "mpz_tdiv_q_2exp" ) ) Specs.mpz_tdiv_q_2exp.eq.
+End mpz_tdiv_q_2exp.
+Module gmp_ctz.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_ctz" ) ) Specs.gmp_ctz.default.
+End gmp_ctz.
+End FnPtrSpec.
+
 (*----- Function mpn_common_scan -----*)
 
 Definition mpn_common_scan_safety_wit_1 :=
@@ -92,6 +208,20 @@ forall (l: (@list Z)) (n: Z) (pos: Z) (limb: Z) (i: Z) (up: Z) (un: Z) (ux: Z)  
 .
 
 Definition mpn_common_scan_safety_wit_4 :=
+forall (l: (@list Z)) (n: Z) (pos: Z) (limb: Z) (i: Z) (up: Z) (un: Z) (ux: Z)  (PreH1 : (limb = 0)) (PreH2 : (((@Zlength Z) (l)) = n)) (PreH3 : (n >= 0)) (PreH4 : (n <= INT_MAX)) (PreH5 : (list_within_bound UINT_MOD l )) (PreH6 : (mpn_common_scan_target l limb i un ux pos )) (PreH7 : (mpn_common_scan_target l limb i un ux pos )),
+  ((( &( "up" ) )) # Ptr  |-> up)
+  **  ((( &( "un" ) )) # Int  |-> un)
+  **  ((( &( "ux" ) )) # UInt  |-> ux)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "limb" ) )) # UInt  |-> limb)
+  **  ((( &( "cnt" ) )) # UInt  |->_)
+  **  (UIntArray.full up n l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_common_scan_safety_wit_5 :=
 (
 forall (l: (@list Z)) (n: Z) (pos: Z) (limb: Z) (i: Z) (up: Z) (un: Z) (ux: Z) (i_2: Z) (limb_2: Z)  (PreH1 : (limb_2 = 0)) (PreH2 : (((@Zlength Z) (l)) = n)) (PreH3 : (n >= 0)) (PreH4 : (n <= INT_MAX)) (PreH5 : (list_within_bound UINT_MOD l )) (PreH6 : (mpn_common_scan_target l limb i un ux pos )) (PreH7 : (mpn_common_scan_target l limb_2 i_2 un ux pos )) (PreH8 : (i < i_2)) (PreH9 : (limb_2 = (gmp_scan_limb (ux) (((@Znth Z) (i_2) (l) (0)))))),
   ((( &( "up" ) )) # Ptr  |-> up)
@@ -119,7 +249,7 @@ forall (l: (@list Z)) (n: Z) (pos: Z) (limb: Z) (i: Z) (up: Z) (un: Z) (ux: Z) (
   &&  “ ((INT_MIN) <= (i_2 + 1 )) ”
 ).
 
-Definition mpn_common_scan_safety_wit_4_split_goal_1 :=
+Definition mpn_common_scan_safety_wit_5_split_goal_1 :=
 forall (l: (@list Z)) (n: Z) (pos: Z) (limb: Z) (i: Z) (up: Z) (un: Z) (ux: Z) (i_2: Z) (limb_2: Z)  (PreH1 : (limb_2 = 0)) (PreH2 : (((@Zlength Z) (l)) = n)) (PreH3 : (n >= 0)) (PreH4 : (n <= INT_MAX)) (PreH5 : (list_within_bound UINT_MOD l )) (PreH6 : (mpn_common_scan_target l limb i un ux pos )) (PreH7 : (mpn_common_scan_target l limb_2 i_2 un ux pos )) (PreH8 : (i < i_2)) (PreH9 : (limb_2 = (gmp_scan_limb (ux) (((@Znth Z) (i_2) (l) (0)))))),
   ((( &( "up" ) )) # Ptr  |-> up)
   **  ((( &( "un" ) )) # Int  |-> un)
@@ -132,7 +262,7 @@ forall (l: (@list Z)) (n: Z) (pos: Z) (limb: Z) (i: Z) (up: Z) (un: Z) (ux: Z) (
   “ ((i_2 + 1 ) <= INT_MAX) ”
 .
 
-Definition mpn_common_scan_safety_wit_4_split_goal_2 :=
+Definition mpn_common_scan_safety_wit_5_split_goal_2 :=
 forall (l: (@list Z)) (n: Z) (pos: Z) (limb: Z) (i: Z) (up: Z) (un: Z) (ux: Z) (i_2: Z) (limb_2: Z)  (PreH1 : (limb_2 = 0)) (PreH2 : (((@Zlength Z) (l)) = n)) (PreH3 : (n >= 0)) (PreH4 : (n <= INT_MAX)) (PreH5 : (list_within_bound UINT_MOD l )) (PreH6 : (mpn_common_scan_target l limb i un ux pos )) (PreH7 : (mpn_common_scan_target l limb_2 i_2 un ux pos )) (PreH8 : (i < i_2)) (PreH9 : (limb_2 = (gmp_scan_limb (ux) (((@Znth Z) (i_2) (l) (0)))))),
   ((( &( "up" ) )) # Ptr  |-> up)
   **  ((( &( "un" ) )) # Int  |-> un)
@@ -145,7 +275,21 @@ forall (l: (@list Z)) (n: Z) (pos: Z) (limb: Z) (i: Z) (up: Z) (un: Z) (ux: Z) (
   “ ((INT_MIN) <= (i_2 + 1 )) ”
 .
 
-Definition mpn_common_scan_safety_wit_5 :=
+Definition mpn_common_scan_safety_wit_6 :=
+forall (l: (@list Z)) (n: Z) (pos: Z) (limb: Z) (i: Z) (up: Z) (un: Z) (ux: Z) (i_2: Z) (limb_2: Z)  (PreH1 : (limb_2 = 0)) (PreH2 : (((@Zlength Z) (l)) = n)) (PreH3 : (n >= 0)) (PreH4 : (n <= INT_MAX)) (PreH5 : (list_within_bound UINT_MOD l )) (PreH6 : (mpn_common_scan_target l limb i un ux pos )) (PreH7 : (mpn_common_scan_target l limb_2 i_2 un ux pos )) (PreH8 : (i < i_2)) (PreH9 : (limb_2 = (gmp_scan_limb (ux) (((@Znth Z) (i_2) (l) (0)))))),
+  ((( &( "up" ) )) # Ptr  |-> up)
+  **  ((( &( "un" ) )) # Int  |-> un)
+  **  ((( &( "ux" ) )) # UInt  |-> ux)
+  **  ((( &( "i" ) )) # Int  |-> i_2)
+  **  ((( &( "limb" ) )) # UInt  |-> limb_2)
+  **  ((( &( "cnt" ) )) # UInt  |->_)
+  **  (UIntArray.full up n l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_common_scan_safety_wit_7 :=
 forall (l: (@list Z)) (n: Z) (pos: Z) (limb: Z) (i: Z) (up: Z) (un: Z) (ux: Z) (limb_2: Z) (i_2: Z)  (PreH1 : (i_2 = un)) (PreH2 : (limb_2 = 0)) (PreH3 : (i_2 <> un)) (PreH4 : (i < i_2)) (PreH5 : (0 <= i_2)) (PreH6 : (i_2 < n)) (PreH7 : (((@Zlength Z) (l)) = n)) (PreH8 : (n >= 0)) (PreH9 : (n <= INT_MAX)) (PreH10 : (list_within_bound UINT_MOD l )) (PreH11 : (mpn_common_scan_target l limb i un ux pos )) (PreH12 : (mpn_common_scan_target l limb_2 (i_2 - 1 ) un ux pos )),
   ((( &( "up" ) )) # Ptr  |-> up)
   **  ((( &( "un" ) )) # Int  |-> un)
@@ -158,7 +302,7 @@ forall (l: (@list Z)) (n: Z) (pos: Z) (limb: Z) (i: Z) (up: Z) (un: Z) (ux: Z) (
   “ False ”
 .
 
-Definition mpn_common_scan_safety_wit_6 :=
+Definition mpn_common_scan_safety_wit_8 :=
 forall (l: (@list Z)) (n: Z) (pos: Z) (limb: Z) (i: Z) (up: Z) (un: Z) (ux: Z) (odd: Z) (cnt: Z)  (PreH1 : (0 <= cnt)) (PreH2 : (cnt < 32)) (PreH3 : (odd > 0)) (PreH4 : ((odd % ( 2 ) ) = 1)) (PreH5 : (limb = (odd * (Z.pow (2) (cnt)) ))) (PreH6 : (((@Zlength Z) (l)) = n)) (PreH7 : (n >= 0)) (PreH8 : (n <= INT_MAX)) (PreH9 : (list_within_bound UINT_MOD l )) (PreH10 : (mpn_common_scan_target l limb i un ux pos )) (PreH11 : (mpn_common_scan_target l limb i un ux pos )),
   ((( &( "up" ) )) # Ptr  |-> up)
   **  ((( &( "un" ) )) # Int  |-> un)
@@ -172,7 +316,7 @@ forall (l: (@list Z)) (n: Z) (pos: Z) (limb: Z) (i: Z) (up: Z) (un: Z) (ux: Z) (
   &&  “ ((INT_MIN) <= 32) ”
 .
 
-Definition mpn_common_scan_safety_wit_7 :=
+Definition mpn_common_scan_safety_wit_9 :=
 forall (l: (@list Z)) (n: Z) (pos: Z) (limb: Z) (i: Z) (up: Z) (un: Z) (ux: Z) (odd: Z) (cnt: Z) (limb_2: Z) (i_2: Z)  (PreH1 : (0 <= cnt)) (PreH2 : (cnt < 32)) (PreH3 : (odd > 0)) (PreH4 : ((odd % ( 2 ) ) = 1)) (PreH5 : (limb_2 = (odd * (Z.pow (2) (cnt)) ))) (PreH6 : (((@Zlength Z) (l)) = n)) (PreH7 : (n >= 0)) (PreH8 : (n <= INT_MAX)) (PreH9 : (list_within_bound UINT_MOD l )) (PreH10 : (mpn_common_scan_target l limb i un ux pos )) (PreH11 : (mpn_common_scan_target l limb_2 i_2 un ux pos )) (PreH12 : (i < i_2)) (PreH13 : (limb_2 = (gmp_scan_limb (ux) (((@Znth Z) (i_2) (l) (0)))))),
   ((( &( "up" ) )) # Ptr  |-> up)
   **  ((( &( "un" ) )) # Int  |-> un)
@@ -1063,6 +1207,8 @@ Axiom proof_of_mpn_common_scan_safety_wit_4 : mpn_common_scan_safety_wit_4.
 Axiom proof_of_mpn_common_scan_safety_wit_5 : mpn_common_scan_safety_wit_5.
 Axiom proof_of_mpn_common_scan_safety_wit_6 : mpn_common_scan_safety_wit_6.
 Axiom proof_of_mpn_common_scan_safety_wit_7 : mpn_common_scan_safety_wit_7.
+Axiom proof_of_mpn_common_scan_safety_wit_8 : mpn_common_scan_safety_wit_8.
+Axiom proof_of_mpn_common_scan_safety_wit_9 : mpn_common_scan_safety_wit_9.
 Axiom proof_of_mpn_common_scan_entail_wit_1 : mpn_common_scan_entail_wit_1.
 Axiom proof_of_mpn_common_scan_entail_wit_2_1 : mpn_common_scan_entail_wit_2_1.
 Axiom proof_of_mpn_common_scan_entail_wit_2_2 : mpn_common_scan_entail_wit_2_2.

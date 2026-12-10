@@ -1,7 +1,7 @@
 ; Converted from:
 ; - _CoqProject: -R Rocq/tracelib TraceLib
-(coq.theory
+(rocq.theory
  (name TraceLib)
- (theories FP MonadLib SetsClass))
+ (theories Stdlib FP MonadLib SetsClass))
 
 (include_subdirs qualified)

@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -31,8 +30,7 @@ Definition EqualGapTwoCount (s : list Z) (upto : Z) : Z :=
     0 <= i < upto /\
     Znth i s 0 = Znth (i + 2) s 0).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Lia Permutation.
 Lemma set_card_Z_as_sum__gap_count_transitions :
   forall (low high : Z) (P : Z -> Prop),
     #(fun i : Z => low <= i < high /\ P i) =

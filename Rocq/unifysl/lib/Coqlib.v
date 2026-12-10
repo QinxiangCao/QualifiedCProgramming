@@ -1,7 +1,4 @@
-Require Import Coq.Sets.Ensembles.
-Require Import Coq.Lists.List.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Logic.ClassicalFacts.
+From Stdlib Require Import Ensembles List Psatz ClassicalFacts.
 
 Lemma prop_ext: prop_extensionality.
 Proof.

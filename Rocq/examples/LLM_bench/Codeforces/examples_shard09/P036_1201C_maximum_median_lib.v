@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -43,8 +41,7 @@ Definition MedianSearchBounds
   ReachMedian values k lo /\
   forall candidate, hi < candidate -> ~ ReachMedian values k candidate.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.ZArith.Zquot.
+From Stdlib Require Import Lia Zquot.
 Lemma quot_div_pos__cost_prefix :
   forall a b, 0 <= a -> 0 <= b -> a ÷ b = a / b.
 Proof.

@@ -111,6 +111,96 @@ def test_partial_success_cannot_publish(tmp_path, monkeypatch):
     assert not (tmp_path / "Lean/examples").exists()
 
 
+def manual_policy_fixture(tmp_path, monkeypatch):
+    monkeypatch.setattr(lean, "ROOT", tmp_path)
+    monkeypatch.setattr(lean, "PREFER_MANUAL_FIELDS", {
+        "QCP_examples/demo.c": {"proof_of_loop": "proved_loop"},
+    })
+    destination = tmp_path / "Lean/examples/SimpleC/EE"
+    destination.mkdir(parents=True)
+    manual = destination / "demo_proof_manual.lean"
+    manual.write_text("theorem proved_loop : True := by trivial\n", encoding="utf-8")
+    candidate = tmp_path / "candidate"
+    candidate.mkdir()
+    (candidate / "demo_goal.lean").write_text(
+        "structure VC_Correct where\n  proof_of_loop : True\n  proof_of_other : True\n", encoding="utf-8")
+    (candidate / "demo_goal_check.lean").write_text(
+        "import SimpleC.EE.demo_proof_manual\n"
+        "def VC_Correctness : VC_Correct where\n"
+        "  proof_of_loop := SimpleC.EE.demo_proof_auto.proof_of_loop\n"
+        "  proof_of_other := SimpleC.EE.demo_proof_auto.proof_of_other\n", encoding="utf-8")
+    return destination, candidate, manual
+
+
+def test_manual_policy_preserves_full_interface_and_other_owners(tmp_path, monkeypatch):
+    destination, candidate, manual = manual_policy_fixture(tmp_path, monkeypatch)
+    old_manual = manual.read_bytes()
+    old_goal = (candidate / "demo_goal.lean").read_bytes()
+    lean.publish(item(), candidate)
+    checker = (destination / "demo_goal_check.lean").read_text(encoding="utf-8")
+    assert "proof_of_loop := SimpleC.EE.demo_proof_manual.proved_loop\n" in checker
+    assert "  proof_of_other := SimpleC.EE.demo_proof_auto.proof_of_other\n" in checker
+    assert "def VC_Correctness : VC_Correct where" in checker
+    assert manual.read_bytes() == old_manual
+    assert (destination / "demo_goal.lean").read_bytes() == old_goal
+    lean.publish(item(), candidate)
+    assert (destination / "demo_goal_check.lean").read_text(encoding="utf-8") == checker
+
+
+def test_manual_policy_follows_imported_case_parts(tmp_path, monkeypatch):
+    destination, candidate, manual = manual_policy_fixture(tmp_path, monkeypatch)
+    manual.write_text("import SimpleC.EE.demo_manual_return\n", encoding="utf-8")
+    (destination / "demo_manual_return.lean").write_text(
+        "import SimpleC.EE.demo_manual_commit\n", encoding="utf-8")
+    (destination / "demo_manual_commit.lean").write_text(
+        "theorem proved_loop : True := by trivial\n", encoding="utf-8")
+    lean.publish(item(), candidate)
+    assert "demo_proof_manual.proved_loop" in (destination / "demo_goal_check.lean").read_text()
+
+
+def test_excluded_checker_refresh_preserves_goals_and_proofs(tmp_path, monkeypatch):
+    destination, candidate, manual = manual_policy_fixture(tmp_path, monkeypatch)
+    monkeypatch.setattr(lean, "MANUAL_CHECKER_INPUTS", {item().source: item()})
+    for suffix in ("goal", "goal_check"):
+        data = (candidate / f"demo_{suffix}.lean").read_text(encoding="utf-8")
+        data = data.replace("SimpleC.EE.demo_proof_auto.proof_of_loop", "proof_of_loop")
+        (destination / f"demo_{suffix}.lean").write_text(data, encoding="utf-8")
+    auto = destination / "demo_proof_auto.lean"
+    auto.write_bytes(b"existing automatic source")
+    protected = {p: p.read_bytes() for p in [manual, auto, destination / "demo_goal.lean"]}
+    checker = lean.refresh_manual_checker(item().source)
+    assert "proof_of_loop := SimpleC.EE.demo_proof_manual.proved_loop" in checker.read_text()
+    assert all(p.read_bytes() == value for p, value in protected.items())
+    with pytest.raises(KeyError):
+        lean.refresh_manual_checker("QCP_examples/not-configured.c")
+
+
+@pytest.mark.parametrize("other", ["demo_manual_unimported", "other_manual_part", "demo_proof_auto"])
+def test_manual_policy_cannot_use_unreachable_or_nonmanual_declarations(tmp_path, monkeypatch, other):
+    destination, candidate, manual = manual_policy_fixture(tmp_path, monkeypatch)
+    manual.write_text("" if other == "demo_manual_unimported" else f"import SimpleC.EE.{other}\n", encoding="utf-8")
+    (destination / (other + ".lean")).write_text("theorem proved_loop : True := by trivial\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Missing public manual proof"):
+        lean.publish(item(), candidate)
+    assert not (destination / "demo_goal_check.lean").exists()
+
+
+@pytest.mark.parametrize("missing", ["manual", "helper", "field", "assignment"])
+def test_manual_policy_rejects_stale_configuration_before_publication(tmp_path, monkeypatch, missing):
+    destination, candidate, manual = manual_policy_fixture(tmp_path, monkeypatch)
+    if missing == "manual":
+        manual.unlink()
+    elif missing == "helper":
+        manual.write_text("theorem other : True := by trivial\n", encoding="utf-8")
+    elif missing == "field":
+        (candidate / "demo_goal.lean").write_text("structure VC_Correct where\n", encoding="utf-8")
+    else:
+        (candidate / "demo_goal_check.lean").write_text("def VC_Correctness := 0\n", encoding="utf-8")
+    with pytest.raises(RuntimeError):
+        lean.publish(item(), candidate)
+    assert not (destination / "demo_goal_check.lean").exists()
+
+
 def test_failed_file_replacement_keeps_previous_contents(tmp_path, monkeypatch):
     source, target = tmp_path / "candidate.lean", tmp_path / "goal.lean"
     source.write_bytes(b"complete new contents")

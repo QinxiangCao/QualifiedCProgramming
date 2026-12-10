@@ -1,6 +1,7 @@
 ; Converted from:
 ; - _CoqProject: -R Rocq/Common SimpleC.Common
-(coq.theory
- (name SimpleC.Common))
+(rocq.theory
+ (name SimpleC.Common)
+ (theories Stdlib))
 
 (include_subdirs qualified)

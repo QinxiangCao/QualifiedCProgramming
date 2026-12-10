@@ -17,6 +17,7 @@
       (Z::mul : Z -> Z -> Z)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P001_1031A_golden_plate_lib */
+/*@ Import Isabelle imports P001_1031A_golden_plate_lib */
 
 
 /* solver: pure.  Number of gilded cells for a w x h plate with k rings. */

@@ -23,8 +23,8 @@ local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
 
 
 
-theorem proof_of_transpose_safety_wit_5 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_safety_wit_5 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_safety_wit_5
+theorem proof_of_transpose_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_safety_wit_6 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_safety_wit_6
   left
   intro g fadj_col_l fadj_row_l radj_col_l pos_l n fadj_col fadj_row radj_col radj_row pos rr_m m j v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   change (naive_C_Rules.IntArray.full radj_row (n + 1) rr_m)

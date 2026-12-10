@@ -290,6 +290,20 @@ forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) 
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solver_safety_wit_19 : Prop :=
+  forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
+forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= alt)) ,
+  (charArray.full out (i + 1) ((AlternatingPrefix (i)) ++ ((signed_last_nbits ((97 + (Z.rem i 2))) (8)) :: (@List.nil Int))))
+  ** (charArray.undef_seg out (i + 1) (n + 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "alt" ) )) # Int |-> (alt))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   (
 forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= alt)) ,
@@ -319,7 +333,7 @@ forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) 
   “ ((INT_MIN) <= (97 + (Z.rem i 2))) ”
 )
 
-noncomputable def solver_safety_wit_19_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_20_split_goal_1 : Prop :=
   forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= alt)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -332,7 +346,7 @@ forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) 
 |--
   “ ((97 + (Z.rem i 2)) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_19_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_20_split_goal_2 : Prop :=
   forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= alt)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -345,7 +359,7 @@ forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) 
 |--
   “ ((INT_MIN) <= (97 + (Z.rem i 2))) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= alt)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -359,7 +373,7 @@ forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) 
   “ ((i ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= alt)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -373,7 +387,7 @@ forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) 
   “ (97 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 97) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= alt)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -387,7 +401,7 @@ forall (PreH1 : (i < alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (i >= alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= alt)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -401,7 +415,7 @@ forall (PreH1 : (i >= alt)) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (n = length)) (PreH2 : (k = alphabet_size)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (2 <= k)) (PreH6 : (k <= 26)) (PreH7 : (k <= n)) (PreH8 : (alt = (n - (k - 2)))) (PreH9 : (2 <= alt)) (PreH10 : (alt <= n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= (k - 2))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -415,7 +429,7 @@ forall (PreH1 : (n = length)) (PreH2 : (k = alphabet_size)) (PreH3 : (1 <= n)) (
   “ ((k - 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k - 2)) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
   forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (n = length)) (PreH2 : (k = alphabet_size)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (2 <= k)) (PreH6 : (k <= 26)) (PreH7 : (k <= n)) (PreH8 : (alt = (n - (k - 2)))) (PreH9 : (2 <= alt)) (PreH10 : (alt <= n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= (k - 2))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -429,7 +443,7 @@ forall (PreH1 : (n = length)) (PreH2 : (k = alphabet_size)) (PreH3 : (1 <= n)) (
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (i < (k - 2))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (k - 2))) ,
   (charArray.full out ((alt + i) + 1) (((AlternatingPrefix (alt)) ++ (IncreasingTail (i))) ++ ((99 + i) :: (@List.nil Int))))
@@ -443,7 +457,21 @@ forall (PreH1 : (i < (k - 2))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_siz
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
+  forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
+forall (PreH1 : (i < (k - 2))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (k - 2))) ,
+  (charArray.full out ((alt + i) + 1) (((AlternatingPrefix (alt)) ++ (IncreasingTail (i))) ++ ((99 + i) :: (@List.nil Int))))
+  ** (charArray.undef_seg out ((alt + i) + 1) (n + 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "alt" ) )) # Int |-> (alt))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_29 : Prop :=
   forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (i < (k - 2))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (k - 2))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -457,7 +485,7 @@ forall (PreH1 : (i < (k - 2))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_siz
   “ ((alt + i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (alt + i)) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_30 : Prop :=
   forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (i < (k - 2))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (k - 2))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -471,7 +499,7 @@ forall (PreH1 : (i < (k - 2))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_siz
   “ ((99 + i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (99 + i)) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (i < (k - 2))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (k - 2))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -485,7 +513,7 @@ forall (PreH1 : (i < (k - 2))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_siz
   “ (99 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 99) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
   forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) (i : Int) ,
 forall (PreH1 : (i >= (k - 2))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_size)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000000)) (PreH6 : (2 <= k)) (PreH7 : (k <= 26)) (PreH8 : (k <= n)) (PreH9 : (alt = (n - (k - 2)))) (PreH10 : (2 <= alt)) (PreH11 : (alt <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (k - 2))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -498,7 +526,7 @@ forall (PreH1 : (i >= (k - 2))) (PreH2 : (n = length)) (PreH3 : (k = alphabet_si
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_33 : Prop :=
   forall (length : Int) (alphabet_size : Int) (n : Int) (k : Int) (out : Int) (alt : Int) ,
 forall (PreH1 : (n = length)) (PreH2 : (k = alphabet_size)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (2 <= k)) (PreH6 : (k <= 26)) (PreH7 : (k <= n)) (PreH8 : (alt = (n - (k - 2)))) (PreH9 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P035_288A_polo_the_penguin_and_strings_lib.Spec  n k ((@Option.some (List Int)) ((PoloCandidate (n) (k)))))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1010,7 +1038,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_safety_wit_17 : solver_safety_wit_17
   proof_of_solver_safety_wit_18 : solver_safety_wit_18
-  proof_of_solver_safety_wit_20 : solver_safety_wit_20
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19
   proof_of_solver_safety_wit_21 : solver_safety_wit_21
   proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
@@ -1022,12 +1050,14 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_29 : solver_safety_wit_29
   proof_of_solver_safety_wit_30 : solver_safety_wit_30
   proof_of_solver_safety_wit_31 : solver_safety_wit_31
+  proof_of_solver_safety_wit_32 : solver_safety_wit_32
+  proof_of_solver_safety_wit_33 : solver_safety_wit_33
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
   proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4
   proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5
-  proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

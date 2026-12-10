@@ -385,19 +385,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_partial_solve_wit_1_pure_split_goal_3 : solver_partial_solve_wit_1_pure_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  intros j Hj.
-  apply PreH27.
-  lia.
-Qed.
 
 Lemma proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_partial_solve_wit_1_pure_split_goal_1.
   - Goal_apply proof_of_solver_partial_solve_wit_1_pure_split_goal_2.
-  - Goal_apply proof_of_solver_partial_solve_wit_1_pure_split_goal_3.
+
 Qed.

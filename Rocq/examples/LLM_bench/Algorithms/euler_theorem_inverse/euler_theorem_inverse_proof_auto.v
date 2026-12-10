@@ -61,6 +61,12 @@ Proof. Admitted.
 Lemma proof_of_euler_phi_safety_wit_20 : euler_phi_safety_wit_20.
 Proof. Admitted.
 
+Lemma proof_of_euler_phi_safety_wit_21 : euler_phi_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_euler_phi_safety_wit_22 : euler_phi_safety_wit_22.
+Proof. Admitted.
+
 Lemma proof_of_modular_power_safety_wit_1 : modular_power_safety_wit_1.
 Proof. Admitted.
 

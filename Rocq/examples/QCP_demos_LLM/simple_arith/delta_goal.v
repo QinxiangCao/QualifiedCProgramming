@@ -2,6 +2,31 @@ From SimpleC.Verification Require Import VCPrelude.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Module Specs.
+Module delta.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as x), (_ as y)) =>
+  (“ (0 <= x) ”
+  &&  “ (x <= 100) ”
+  &&  “ (0 <= y) ”
+  &&  “ (y <= 100) ”
+  &&  emp))
+  (fun '((_ as x), (_ as y)) retval =>
+  (“ (retval = (Z.abs ((x - y )))) ”
+  &&  emp))
+  F.
+End delta.
+End Specs.
+
+Module FnPtrSpec.
+Module delta.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "delta" ) ) Specs.delta.default.
+End delta.
+End FnPtrSpec.
+
 (*----- Function delta -----*)
 
 Definition delta_safety_wit_1 :=

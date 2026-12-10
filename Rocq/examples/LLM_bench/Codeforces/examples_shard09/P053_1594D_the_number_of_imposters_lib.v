@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -252,8 +250,7 @@ Definition ComponentCompleteStrong (n : Z)
   ComponentComplete n comments before after vertices c0 c1 /\
   ComponentTwoChoicesLocal n comments after vertices.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Psatz.
 Lemma OnSet_fold_upper_bound__outer_loop_component_commit :
   forall n cs r,
     OnSet n cs r -> fold_right Z.add 0 r <= n.

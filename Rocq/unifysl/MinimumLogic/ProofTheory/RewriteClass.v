@@ -1,6 +1,5 @@
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Logic.Classical_Prop.
+From Corelib Require Import Morphisms RelationClasses.
+From Stdlib Require Import Classical_Prop.
 Require Import Logic.lib.Coqlib.
 Require Import Logic.GeneralLogic.Base.
 Require Import Logic.MinimumLogic.Syntax.

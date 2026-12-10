@@ -1,0 +1,4 @@
+session QCP_climbing_stairs = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "SumLib"
+  theories climbing_stairs_goal climbing_stairs_proof_auto climbing_stairs_proof_manual climbing_stairs_goal_check

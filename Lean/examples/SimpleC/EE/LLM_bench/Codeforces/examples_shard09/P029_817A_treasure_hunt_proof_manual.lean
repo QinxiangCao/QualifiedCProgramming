@@ -29,23 +29,22 @@ theorem proof_of_solver_entail_wit_1_2 : solver_entail_wit_1_2 := by
   · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
 
 theorem proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1 := by
-  left
-  intro x1 y1 x2 y2 x y h
-  intros
-  simp only [AbsDiff, if_neg (show ¬ y1 < y2 by omega)]
+  right
+  intro x1 y1 x2 y2 x y H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13
+  have hy : AbsDiff y1 y2 = y1-y2 := by simp only [AbsDiff,if_neg (show ¬ y1 < y2 by omega)]
+  rw [hy]
   split_pure_spatial
   · cancel
-  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
-
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl
 
 theorem proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2 := by
-  left
-  intro x1 y1 x2 y2 x y h
-  intros
-  simp only [AbsDiff, if_pos h]
+  right
+  intro x1 y1 x2 y2 x y H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13
+  have hy : AbsDiff y1 y2 = y2-y1 := by simp only [AbsDiff,if_pos H1]
+  rw [hy]
   split_pure_spatial
   · cancel
-  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl
 
 
 theorem proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_goal_1 := by

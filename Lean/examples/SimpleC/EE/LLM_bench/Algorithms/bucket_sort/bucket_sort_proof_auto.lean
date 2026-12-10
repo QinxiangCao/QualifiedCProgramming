@@ -52,13 +52,16 @@ theorem proof_of_sort_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.bucket_sor
 theorem proof_of_sort_safety_wit_16 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_16 := by
   sorry
 
+theorem proof_of_sort_safety_wit_17 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_17 := by
+  sorry
+
 theorem proof_of_sort_safety_wit_18 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_18 := by
   sorry
 
 theorem proof_of_sort_safety_wit_19 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_19 := by
   sorry
 
-theorem proof_of_sort_safety_wit_20 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_20 := by
+theorem proof_of_sort_safety_wit_21 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_21 := by
   sorry
 
 theorem proof_of_sort_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_22 := by
@@ -71,9 +74,6 @@ theorem proof_of_sort_safety_wit_24 : SimpleC.EE.LLM_bench.Algorithms.bucket_sor
   sorry
 
 theorem proof_of_sort_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_25 := by
-  sorry
-
-theorem proof_of_sort_safety_wit_26 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_26 := by
   sorry
 
 theorem proof_of_sort_safety_wit_27 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_27 := by
@@ -104,6 +104,33 @@ theorem proof_of_sort_safety_wit_35 : SimpleC.EE.LLM_bench.Algorithms.bucket_sor
   sorry
 
 theorem proof_of_sort_safety_wit_36 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_36 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_37 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_37 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_38 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_38 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_39 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_39 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_40 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_40 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_41 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_41 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_42 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_42 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_43 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_43 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_44 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_44 := by
+  sorry
+
+theorem proof_of_sort_safety_wit_45 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_safety_wit_45 := by
   sorry
 
 theorem proof_of_sort_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_goal.sort_partial_solve_wit_1 := by

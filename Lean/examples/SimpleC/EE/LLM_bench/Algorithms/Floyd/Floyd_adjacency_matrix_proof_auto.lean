@@ -37,6 +37,24 @@ theorem proof_of_floyd_adjacency_matrix_safety_wit_12 : SimpleC.EE.LLM_bench.Alg
 theorem proof_of_floyd_adjacency_matrix_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_goal.floyd_adjacency_matrix_safety_wit_13 := by
   sorry
 
+theorem proof_of_floyd_adjacency_matrix_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_goal.floyd_adjacency_matrix_safety_wit_14 := by
+  sorry
+
+theorem proof_of_floyd_adjacency_matrix_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_goal.floyd_adjacency_matrix_safety_wit_15 := by
+  sorry
+
+theorem proof_of_floyd_adjacency_matrix_safety_wit_16 : SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_goal.floyd_adjacency_matrix_safety_wit_16 := by
+  sorry
+
+theorem proof_of_floyd_adjacency_matrix_safety_wit_17 : SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_goal.floyd_adjacency_matrix_safety_wit_17 := by
+  sorry
+
+theorem proof_of_floyd_adjacency_matrix_safety_wit_18 : SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_goal.floyd_adjacency_matrix_safety_wit_18 := by
+  sorry
+
+theorem proof_of_floyd_adjacency_matrix_safety_wit_19 : SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_goal.floyd_adjacency_matrix_safety_wit_19 := by
+  sorry
+
 theorem proof_of_floyd_adjacency_matrix_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_goal.floyd_adjacency_matrix_partial_solve_wit_1 := by
   sorry
 

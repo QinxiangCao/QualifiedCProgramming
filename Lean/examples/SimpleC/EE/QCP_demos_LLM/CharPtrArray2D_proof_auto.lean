@@ -118,10 +118,19 @@ theorem proof_of_check_dict_case_safety_wit_37 : SimpleC.EE.QCP_demos_LLM.CharPt
 theorem proof_of_check_dict_case_safety_wit_38 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_38 := by
   sorry
 
-theorem proof_of_check_dict_case_safety_wit_41 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_41 := by
+theorem proof_of_check_dict_case_safety_wit_40 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_40 := by
   sorry
 
 theorem proof_of_check_dict_case_safety_wit_42 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_42 := by
+  sorry
+
+theorem proof_of_check_dict_case_safety_wit_43 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_43 := by
+  sorry
+
+theorem proof_of_check_dict_case_safety_wit_44 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_44 := by
+  sorry
+
+theorem proof_of_check_dict_case_safety_wit_45 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_45 := by
   sorry
 
 theorem proof_of_check_dict_case_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_entail_wit_1 := by

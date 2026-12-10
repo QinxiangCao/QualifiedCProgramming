@@ -7,6 +7,40 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpz_init.
+Definition abs : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "__mpz_struct"], void)%ctype
+  (fun x =>
+  (((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
+  (fun x (_ : unit) =>
+  ((store_Z x 0 )))
+  F.
+Definition dummy : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "__mpz_struct"], void)%ctype
+  (fun x =>
+  (((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
+  (fun x (_ : unit) =>
+  ((store_Z_dummy x ( &( "mpz_dummy_limb" ) ) )))
+  F.
+End mpz_init.
+End Specs.
+
+Module FnPtrSpec.
+Module mpz_init.
+Definition abs : Assertion :=
+  func_ptr_spec ( &( "mpz_init" ) ) Specs.mpz_init.abs.
+Definition dummy : Assertion :=
+  func_ptr_spec ( &( "mpz_init" ) ) Specs.mpz_init.dummy.
+End mpz_init.
+End FnPtrSpec.
+
 (*----- Function mpz_init -----*)
 
 Definition mpz_init_safety_wit_1 :=
@@ -61,7 +95,7 @@ forall (x: Z)  (PreH1 : (0 <= INT_MAX)) (PreH2 : (0 >= INT_MIN)),
 (* Shallow FunAssertion specs for mpz_init. *)
 Definition mpz_init_sig : FuncSig := ([ * struct "__mpz_struct"], void)%ctype.
 
-Definition mpz_init_abs : Spec mpz_init_sig :=
+Definition mpz_init_abs : naive_C_Rules.Spec mpz_init_sig :=
   fun F =>
 HoareFun ([ * struct "__mpz_struct"], void)%ctype
   (fun x =>
@@ -72,7 +106,7 @@ HoareFun ([ * struct "__mpz_struct"], void)%ctype
   ((store_Z x 0 )))
   F.
 
-Definition mpz_init_dummy : Spec mpz_init_sig :=
+Definition mpz_init_dummy : naive_C_Rules.Spec mpz_init_sig :=
   fun F =>
 HoareFun ([ * struct "__mpz_struct"], void)%ctype
   (fun x =>

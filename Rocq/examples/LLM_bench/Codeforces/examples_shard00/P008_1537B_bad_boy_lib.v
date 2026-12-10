@@ -1,4 +1,4 @@
-Require Import Coq.ZArith.ZArith.
+From Stdlib Require Import ZArith.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -30,7 +30,7 @@ Definition Spec (n m : Z) (start p q : Z * Z) : Prop :=
     (RoundTripThroughTwo start p q) /\
   InRoom n m p /\ InRoom n m q.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma cycle_span_bound__final_result :
   forall lo hi s p q,
     lo <= s <= hi ->

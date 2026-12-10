@@ -16,8 +16,7 @@ Class CategoryProperty (C : CategoryOperator) : Type := {
     composite h (composite g f) = composite (composite h g) f }. *)
 
 
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Setoids.Setoid.
+From Corelib Require Import Morphisms Setoid.
 
 
 Class CatOp : Type := {

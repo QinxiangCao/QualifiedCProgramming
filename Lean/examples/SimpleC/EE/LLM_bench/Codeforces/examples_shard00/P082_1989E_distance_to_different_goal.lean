@@ -408,6 +408,21 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + 1))) (PreH2 : (((i * W) + 1) < ((n + 1)
 
 noncomputable def solver_safety_wit_19 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (i : Int) (dp : Int) (pref : Int) ,
+forall (PreH1 : ((0 : Int) <= ((i * W) + 1))) (PreH2 : (((i * W) + 1) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((i - 1) * W) + 1))) (PreH4 : ((((i - 1) * W) + 1) < ((n + 1) * W))) (PreH5 : (k <= INT_MAX)) (PreH6 : (k >= INT_MIN)) (PreH7 : (i <= n)) (PreH8 : (W = (k + 1))) (PreH9 : (2 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (2 <= k)) (PreH12 : (k <= (Zmin (n) (10)))) (PreH13 : ((0 : Int) <= ((n + 1) * W))) (PreH14 : (((n + 1) * W) <= UINT_MAX)) (PreH15 : (1 <= i)) (PreH16 : (i <= (n + 1))) (PreH17 : (P082InitState n k i dl pl)) (PreH18 : (P082SemanticInit n k i dl pl)) ,
+  (int64Array.full pref ((n + 1) * W) ((@replace_Znth Int) (((i * W) + 1)) ((Z.rem ((Znth (((i - 1) * W) + 1) pl (0 : Int)) + 1) 998244353)) (pl)))
+  ** (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + 1)) (1) (dl)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "pref" ) )) # Ptr |-> (pref))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
+  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (W = (k + 1))) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (2 <= k)) (PreH6 : (k <= (Zmin (n) (10)))) (PreH7 : ((0 : Int) <= ((n + 1) * W))) (PreH8 : (((n + 1) * W) <= UINT_MAX)) (PreH9 : (1 <= i)) (PreH10 : (i <= (n + 1))) (PreH11 : (P082InitState n k i dl pl)) (PreH12 : (P082SemanticInit n k i dl pl)) ,
   ((( &( "j" ) )) # Int |->_)
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -421,7 +436,7 @@ forall (PreH1 : (i > n)) (PreH2 : (W = (k + 1))) (PreH3 : (2 <= n)) (PreH4 : (n 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : (j <= k)) (PreH2 : (W = (k + 1))) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (2 <= k)) (PreH6 : (k <= (Zmin (n) (10)))) (PreH7 : ((0 : Int) <= ((n + 1) * W))) (PreH8 : (((n + 1) * W) <= UINT_MAX)) (PreH9 : (2 <= j)) (PreH10 : (j <= (k + 1))) (PreH11 : (P082ColumnsState n k j dl pl)) (PreH12 : (P082SemanticColumns n k j dl pl)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -437,7 +452,7 @@ forall (PreH1 : (j <= k)) (PreH2 : (W = (k + 1))) (PreH3 : (2 <= n)) (PreH4 : (n
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH2 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH3 : (k <= INT_MAX)) (PreH4 : (k >= INT_MIN)) (PreH5 : (i <= n)) (PreH6 : (W = (k + 1))) (PreH7 : (2 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (2 <= k)) (PreH10 : (k <= (Zmin (n) (10)))) (PreH11 : ((0 : Int) <= ((n + 1) * W))) (PreH12 : (((n + 1) * W) <= UINT_MAX)) (PreH13 : (2 <= j)) (PreH14 : (j <= k)) (PreH15 : (1 <= i)) (PreH16 : (i <= (n + 1))) (PreH17 : (P082ColumnProgress n k j i dl pl)) (PreH18 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "val" ) )) # Int64 |->_)
@@ -454,7 +469,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH2 : ((((i - 1) * 
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH2 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH3 : (k <= INT_MAX)) (PreH4 : (k >= INT_MIN)) (PreH5 : (i <= n)) (PreH6 : (W = (k + 1))) (PreH7 : (2 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (2 <= k)) (PreH10 : (k <= (Zmin (n) (10)))) (PreH11 : ((0 : Int) <= ((n + 1) * W))) (PreH12 : (((n + 1) * W) <= UINT_MAX)) (PreH13 : (2 <= j)) (PreH14 : (j <= k)) (PreH15 : (1 <= i)) (PreH16 : (i <= (n + 1))) (PreH17 : (P082ColumnProgress n k j i dl pl)) (PreH18 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "val" ) )) # Int64 |->_)
@@ -470,23 +485,6 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH2 : ((((i - 1) * 
 |--
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
-
-noncomputable def solver_safety_wit_23 : Prop :=
-  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
-forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH2 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH3 : (k <= INT_MAX)) (PreH4 : (k >= INT_MIN)) (PreH5 : (i <= n)) (PreH6 : (W = (k + 1))) (PreH7 : (2 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (2 <= k)) (PreH10 : (k <= (Zmin (n) (10)))) (PreH11 : ((0 : Int) <= ((n + 1) * W))) (PreH12 : (((n + 1) * W) <= UINT_MAX)) (PreH13 : (2 <= j)) (PreH14 : (j <= k)) (PreH15 : (1 <= i)) (PreH16 : (i <= (n + 1))) (PreH17 : (P082ColumnProgress n k j i dl pl)) (PreH18 : (P082SemanticProgress n k j i dl pl)) ,
-  ((( &( "val" ) )) # Int64 |->_)
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "W" ) )) # Int |-> (W))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "dp" ) )) # Ptr |-> (dp))
-  ** (int64Array.full dp ((n + 1) * W) dl)
-  ** ((( &( "pref" ) )) # Ptr |-> (pref))
-  ** (int64Array.full pref ((n + 1) * W) pl)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_24 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
@@ -508,6 +506,23 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH2 : ((((i - 1) * 
 noncomputable def solver_safety_wit_25 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH2 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH3 : (k <= INT_MAX)) (PreH4 : (k >= INT_MIN)) (PreH5 : (i <= n)) (PreH6 : (W = (k + 1))) (PreH7 : (2 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (2 <= k)) (PreH10 : (k <= (Zmin (n) (10)))) (PreH11 : ((0 : Int) <= ((n + 1) * W))) (PreH12 : (((n + 1) * W) <= UINT_MAX)) (PreH13 : (2 <= j)) (PreH14 : (j <= k)) (PreH15 : (1 <= i)) (PreH16 : (i <= (n + 1))) (PreH17 : (P082ColumnProgress n k j i dl pl)) (PreH18 : (P082SemanticProgress n k j i dl pl)) ,
+  ((( &( "val" ) )) # Int64 |->_)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** (int64Array.full dp ((n + 1) * W) dl)
+  ** ((( &( "pref" ) )) # Ptr |-> (pref))
+  ** (int64Array.full pref ((n + 1) * W) pl)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_26 : Prop :=
+  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
+forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH2 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH3 : (k <= INT_MAX)) (PreH4 : (k >= INT_MIN)) (PreH5 : (i <= n)) (PreH6 : (W = (k + 1))) (PreH7 : (2 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (2 <= k)) (PreH10 : (k <= (Zmin (n) (10)))) (PreH11 : ((0 : Int) <= ((n + 1) * W))) (PreH12 : (((n + 1) * W) <= UINT_MAX)) (PreH13 : (2 <= j)) (PreH14 : (j <= k)) (PreH15 : (1 <= i)) (PreH16 : (i <= (n + 1))) (PreH17 : (P082ColumnProgress n k j i dl pl)) (PreH18 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full pref ((n + 1) * W) pl)
   ** ((( &( "val" ) )) # Int64 |-> ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int))))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -522,7 +537,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH2 : ((((i - 1) * 
   “ (3 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 3) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_27 : Prop :=
   (
 forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH2 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (i >= 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH7 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH8 : (k <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (i <= n)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= k)) (PreH20 : (1 <= i)) (PreH21 : (i <= (n + 1))) (PreH22 : (P082ColumnProgress n k j i dl pl)) (PreH23 : (P082SemanticProgress n k j i dl pl)) ,
@@ -558,7 +573,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH2 : ((((i - 2) * 
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_26_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_27_split_goal_1 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH2 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (i >= 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH7 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH8 : (k <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (i <= n)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= k)) (PreH20 : (1 <= i)) (PreH21 : (i <= (n + 1))) (PreH22 : (P082ColumnProgress n k j i dl pl)) (PreH23 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) dl)
@@ -574,7 +589,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH2 : ((((i - 2) * 
 |--
   “ (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_26_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_27_split_goal_2 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH2 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (i >= 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH7 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH8 : (k <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (i <= n)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= k)) (PreH20 : (1 <= i)) (PreH21 : (i <= (n + 1))) (PreH22 : (P082ColumnProgress n k j i dl pl)) (PreH23 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) dl)
@@ -590,7 +605,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH2 : ((((i - 2) * 
 |--
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH2 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (i >= 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH7 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH8 : (k <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (i <= n)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= k)) (PreH20 : (1 <= i)) (PreH21 : (i <= (n + 1))) (PreH22 : (P082ColumnProgress n k j i dl pl)) (PreH23 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -607,7 +622,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH2 : ((((i - 2) * 
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_29 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH2 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (i >= 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH7 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH8 : (k <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (i <= n)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= k)) (PreH20 : (1 <= i)) (PreH21 : (i <= (n + 1))) (PreH22 : (P082ColumnProgress n k j i dl pl)) (PreH23 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -623,23 +638,6 @@ forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH2 : ((((i - 2) * 
 |--
   “ ((i - 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 2)) ”
-
-noncomputable def solver_safety_wit_29 : Prop :=
-  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
-forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH2 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (i >= 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH7 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH8 : (k <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (i <= n)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= k)) (PreH20 : (1 <= i)) (PreH21 : (i <= (n + 1))) (PreH22 : (P082ColumnProgress n k j i dl pl)) (PreH23 : (P082SemanticProgress n k j i dl pl)) ,
-  ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "W" ) )) # Int |-> (W))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** (int64Array.full pref ((n + 1) * W) pl)
-  ** ((( &( "val" ) )) # Int64 |-> ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int))))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "dp" ) )) # Ptr |-> (dp))
-  ** (int64Array.full dp ((n + 1) * W) dl)
-  ** ((( &( "pref" ) )) # Ptr |-> (pref))
-|--
-  “ (2 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 2) ”
 
 noncomputable def solver_safety_wit_30 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
@@ -655,10 +653,27 @@ forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH2 : ((((i - 2) * 
   ** (int64Array.full dp ((n + 1) * W) dl)
   ** ((( &( "pref" ) )) # Ptr |-> (pref))
 |--
+  “ (2 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 2) ”
+
+noncomputable def solver_safety_wit_31 : Prop :=
+  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
+forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH2 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (i >= 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH7 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH8 : (k <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (i <= n)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= k)) (PreH20 : (1 <= i)) (PreH21 : (i <= (n + 1))) (PreH22 : (P082ColumnProgress n k j i dl pl)) (PreH23 : (P082SemanticProgress n k j i dl pl)) ,
+  ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (int64Array.full pref ((n + 1) * W) pl)
+  ** ((( &( "val" ) )) # Int64 |-> ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int))))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** (int64Array.full dp ((n + 1) * W) dl)
+  ** ((( &( "pref" ) )) # Ptr |-> (pref))
+|--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
   (
 forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (j <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (j = k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
@@ -694,7 +709,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k
   “ ((-9223372036854775808) <= (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_31_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_32_split_goal_1 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (j <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (j = k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full pref ((n + 1) * W) pl)
@@ -710,7 +725,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k
 |--
   “ ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_31_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_32_split_goal_2 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (j <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (j = k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full pref ((n + 1) * W) pl)
@@ -726,7 +741,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k
 |--
   “ ((-9223372036854775808) <= (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_32 : Prop :=
+noncomputable def solver_safety_wit_33 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (j <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (j = k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -743,7 +758,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_33 : Prop :=
+noncomputable def solver_safety_wit_34 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (j <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (j = k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -760,7 +775,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_34 : Prop :=
+noncomputable def solver_safety_wit_35 : Prop :=
   (
 forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (j <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (j = k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
@@ -796,7 +811,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_34_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_35_split_goal_1 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (j <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (j = k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full pref ((n + 1) * W) pl)
@@ -812,7 +827,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k
 |--
   “ (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_34_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_35_split_goal_2 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (j <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (j = k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full pref ((n + 1) * W) pl)
@@ -828,7 +843,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k
 |--
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_35 : Prop :=
+noncomputable def solver_safety_wit_36 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (j <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (j = k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -845,7 +860,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_36 : Prop :=
+noncomputable def solver_safety_wit_37 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (j <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (j = k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -862,7 +877,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_38 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (j <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (j = k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full pref ((n + 1) * W) pl)
@@ -879,7 +894,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k
   “ (3 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 3) ”
 
-noncomputable def solver_safety_wit_38 : Prop :=
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (j <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (j = k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full pref ((n + 1) * W) pl)
@@ -896,7 +911,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH2 : ((((i - 1) * W) + k
   “ (3 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 3) ”
 
-noncomputable def solver_safety_wit_39 : Prop :=
+noncomputable def solver_safety_wit_40 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : (i < 3)) (PreH2 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH3 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH6 : (j <= INT_MAX)) (PreH7 : (j >= INT_MIN)) (PreH8 : (j = k)) (PreH9 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH10 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH12 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH13 : (i >= 3)) (PreH14 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH15 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH16 : (k <= INT_MAX)) (PreH17 : (k >= INT_MIN)) (PreH18 : (i <= n)) (PreH19 : (W = (k + 1))) (PreH20 : (2 <= n)) (PreH21 : (n <= 200000)) (PreH22 : (2 <= k)) (PreH23 : (k <= (Zmin (n) (10)))) (PreH24 : ((0 : Int) <= ((n + 1) * W))) (PreH25 : (((n + 1) * W) <= UINT_MAX)) (PreH26 : (2 <= j)) (PreH27 : (j <= k)) (PreH28 : (1 <= i)) (PreH29 : (i <= (n + 1))) (PreH30 : (P082ColumnProgress n k j i dl pl)) (PreH31 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full pref ((n + 1) * W) pl)
@@ -912,7 +927,7 @@ forall (PreH1 : (i < 3)) (PreH2 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH3 : (
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_40 : Prop :=
+noncomputable def solver_safety_wit_41 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : (i >= 3)) (PreH2 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH3 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH5 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH6 : (j <= INT_MAX)) (PreH7 : (j >= INT_MIN)) (PreH8 : (j = k)) (PreH9 : (i < 3)) (PreH10 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH11 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH12 : (k <= INT_MAX)) (PreH13 : (k >= INT_MIN)) (PreH14 : (i <= n)) (PreH15 : (W = (k + 1))) (PreH16 : (2 <= n)) (PreH17 : (n <= 200000)) (PreH18 : (2 <= k)) (PreH19 : (k <= (Zmin (n) (10)))) (PreH20 : ((0 : Int) <= ((n + 1) * W))) (PreH21 : (((n + 1) * W) <= UINT_MAX)) (PreH22 : (2 <= j)) (PreH23 : (j <= k)) (PreH24 : (1 <= i)) (PreH25 : (i <= (n + 1))) (PreH26 : (P082ColumnProgress n k j i dl pl)) (PreH27 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full pref ((n + 1) * W) pl)
@@ -928,7 +943,7 @@ forall (PreH1 : (i >= 3)) (PreH2 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH3 : 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_41 : Prop :=
+noncomputable def solver_safety_wit_42 : Prop :=
   (
 forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH2 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH3 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH4 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (i >= 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH7 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH8 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH9 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH10 : (j <= INT_MAX)) (PreH11 : (j >= INT_MIN)) (PreH12 : (j = k)) (PreH13 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH14 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH16 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH17 : (i >= 3)) (PreH18 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH19 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH20 : (k <= INT_MAX)) (PreH21 : (k >= INT_MIN)) (PreH22 : (i <= n)) (PreH23 : (W = (k + 1))) (PreH24 : (2 <= n)) (PreH25 : (n <= 200000)) (PreH26 : (2 <= k)) (PreH27 : (k <= (Zmin (n) (10)))) (PreH28 : ((0 : Int) <= ((n + 1) * W))) (PreH29 : (((n + 1) * W) <= UINT_MAX)) (PreH30 : (2 <= j)) (PreH31 : (j <= k)) (PreH32 : (1 <= i)) (PreH33 : (i <= (n + 1))) (PreH34 : (P082ColumnProgress n k j i dl pl)) (PreH35 : (P082SemanticProgress n k j i dl pl)) ,
@@ -964,7 +979,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH2 : ((((i - 2) * W) + k
   “ ((-9223372036854775808) <= ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_41_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_42_split_goal_1 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH2 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH3 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH4 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (i >= 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH7 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH8 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH9 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH10 : (j <= INT_MAX)) (PreH11 : (j >= INT_MIN)) (PreH12 : (j = k)) (PreH13 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH14 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH16 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH17 : (i >= 3)) (PreH18 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH19 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH20 : (k <= INT_MAX)) (PreH21 : (k >= INT_MIN)) (PreH22 : (i <= n)) (PreH23 : (W = (k + 1))) (PreH24 : (2 <= n)) (PreH25 : (n <= 200000)) (PreH26 : (2 <= k)) (PreH27 : (k <= (Zmin (n) (10)))) (PreH28 : ((0 : Int) <= ((n + 1) * W))) (PreH29 : (((n + 1) * W) <= UINT_MAX)) (PreH30 : (2 <= j)) (PreH31 : (j <= k)) (PreH32 : (1 <= i)) (PreH33 : (i <= (n + 1))) (PreH34 : (P082ColumnProgress n k j i dl pl)) (PreH35 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) dl)
@@ -980,7 +995,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH2 : ((((i - 2) * W) + k
 |--
   “ (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_41_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_42_split_goal_2 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH2 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH3 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH4 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (i >= 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH7 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH8 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH9 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH10 : (j <= INT_MAX)) (PreH11 : (j >= INT_MIN)) (PreH12 : (j = k)) (PreH13 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH14 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH16 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH17 : (i >= 3)) (PreH18 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH19 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH20 : (k <= INT_MAX)) (PreH21 : (k >= INT_MIN)) (PreH22 : (i <= n)) (PreH23 : (W = (k + 1))) (PreH24 : (2 <= n)) (PreH25 : (n <= 200000)) (PreH26 : (2 <= k)) (PreH27 : (k <= (Zmin (n) (10)))) (PreH28 : ((0 : Int) <= ((n + 1) * W))) (PreH29 : (((n + 1) * W) <= UINT_MAX)) (PreH30 : (2 <= j)) (PreH31 : (j <= k)) (PreH32 : (1 <= i)) (PreH33 : (i <= (n + 1))) (PreH34 : (P082ColumnProgress n k j i dl pl)) (PreH35 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) dl)
@@ -996,7 +1011,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH2 : ((((i - 2) * W) + k
 |--
   “ ((-9223372036854775808) <= ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_42 : Prop :=
+noncomputable def solver_safety_wit_43 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH2 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH3 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH4 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (i >= 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH7 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH8 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH9 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH10 : (j <= INT_MAX)) (PreH11 : (j >= INT_MIN)) (PreH12 : (j = k)) (PreH13 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH14 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH16 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH17 : (i >= 3)) (PreH18 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH19 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH20 : (k <= INT_MAX)) (PreH21 : (k >= INT_MIN)) (PreH22 : (i <= n)) (PreH23 : (W = (k + 1))) (PreH24 : (2 <= n)) (PreH25 : (n <= 200000)) (PreH26 : (2 <= k)) (PreH27 : (k <= (Zmin (n) (10)))) (PreH28 : ((0 : Int) <= ((n + 1) * W))) (PreH29 : (((n + 1) * W) <= UINT_MAX)) (PreH30 : (2 <= j)) (PreH31 : (j <= k)) (PreH32 : (1 <= i)) (PreH33 : (i <= (n + 1))) (PreH34 : (P082ColumnProgress n k j i dl pl)) (PreH35 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1013,7 +1028,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH2 : ((((i - 2) * W) + k
   “ ((i - 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 2)) ”
 
-noncomputable def solver_safety_wit_43 : Prop :=
+noncomputable def solver_safety_wit_44 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH2 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH3 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH4 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (i >= 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH7 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH8 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH9 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH10 : (j <= INT_MAX)) (PreH11 : (j >= INT_MIN)) (PreH12 : (j = k)) (PreH13 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH14 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH16 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH17 : (i >= 3)) (PreH18 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH19 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH20 : (k <= INT_MAX)) (PreH21 : (k >= INT_MIN)) (PreH22 : (i <= n)) (PreH23 : (W = (k + 1))) (PreH24 : (2 <= n)) (PreH25 : (n <= 200000)) (PreH26 : (2 <= k)) (PreH27 : (k <= (Zmin (n) (10)))) (PreH28 : ((0 : Int) <= ((n + 1) * W))) (PreH29 : (((n + 1) * W) <= UINT_MAX)) (PreH30 : (2 <= j)) (PreH31 : (j <= k)) (PreH32 : (1 <= i)) (PreH33 : (i <= (n + 1))) (PreH34 : (P082ColumnProgress n k j i dl pl)) (PreH35 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1030,7 +1045,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH2 : ((((i - 2) * W) + k
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_44 : Prop :=
+noncomputable def solver_safety_wit_45 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH6 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH7 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH8 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH9 : (i >= 3)) (PreH10 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH11 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH12 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH13 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH14 : (j <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (j = k)) (PreH17 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH18 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH19 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH20 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH21 : (i >= 3)) (PreH22 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH23 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH24 : (k <= INT_MAX)) (PreH25 : (k >= INT_MIN)) (PreH26 : (i <= n)) (PreH27 : (W = (k + 1))) (PreH28 : (2 <= n)) (PreH29 : (n <= 200000)) (PreH30 : (2 <= k)) (PreH31 : (k <= (Zmin (n) (10)))) (PreH32 : ((0 : Int) <= ((n + 1) * W))) (PreH33 : (((n + 1) * W) <= UINT_MAX)) (PreH34 : (2 <= j)) (PreH35 : (j <= k)) (PreH36 : (1 <= i)) (PreH37 : (i <= (n + 1))) (PreH38 : (P082ColumnProgress n k j i dl pl)) (PreH39 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1047,7 +1062,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
   “ ((((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) ≠ (-9223372036854775808)) ∨ (998244353 ≠ (-1))) ” &&
   “ (998244353 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_45 : Prop :=
+noncomputable def solver_safety_wit_46 : Prop :=
   (
 forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH6 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH7 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH8 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH9 : (i >= 3)) (PreH10 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH11 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH12 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH13 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH14 : (j <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (j = k)) (PreH17 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH18 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH19 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH20 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH21 : (i >= 3)) (PreH22 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH23 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH24 : (k <= INT_MAX)) (PreH25 : (k >= INT_MIN)) (PreH26 : (i <= n)) (PreH27 : (W = (k + 1))) (PreH28 : (2 <= n)) (PreH29 : (n <= 200000)) (PreH30 : (2 <= k)) (PreH31 : (k <= (Zmin (n) (10)))) (PreH32 : ((0 : Int) <= ((n + 1) * W))) (PreH33 : (((n + 1) * W) <= UINT_MAX)) (PreH34 : (2 <= j)) (PreH35 : (j <= k)) (PreH36 : (1 <= i)) (PreH37 : (i <= (n + 1))) (PreH38 : (P082ColumnProgress n k j i dl pl)) (PreH39 : (P082SemanticProgress n k j i dl pl)) ,
@@ -1083,7 +1098,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
   “ ((-9223372036854775808) <= ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353)) ”
 )
 
-noncomputable def solver_safety_wit_45_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_46_split_goal_1 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH6 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH7 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH8 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH9 : (i >= 3)) (PreH10 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH11 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH12 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH13 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH14 : (j <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (j = k)) (PreH17 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH18 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH19 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH20 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH21 : (i >= 3)) (PreH22 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH23 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH24 : (k <= INT_MAX)) (PreH25 : (k >= INT_MIN)) (PreH26 : (i <= n)) (PreH27 : (W = (k + 1))) (PreH28 : (2 <= n)) (PreH29 : (n <= 200000)) (PreH30 : (2 <= k)) (PreH31 : (k <= (Zmin (n) (10)))) (PreH32 : ((0 : Int) <= ((n + 1) * W))) (PreH33 : (((n + 1) * W) <= UINT_MAX)) (PreH34 : (2 <= j)) (PreH35 : (j <= k)) (PreH36 : (1 <= i)) (PreH37 : (i <= (n + 1))) (PreH38 : (P082ColumnProgress n k j i dl pl)) (PreH39 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1099,7 +1114,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 |--
   “ (((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_45_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_46_split_goal_2 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH6 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH7 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH8 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH9 : (i >= 3)) (PreH10 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH11 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH12 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH13 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH14 : (j <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (j = k)) (PreH17 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH18 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH19 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH20 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH21 : (i >= 3)) (PreH22 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH23 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH24 : (k <= INT_MAX)) (PreH25 : (k >= INT_MIN)) (PreH26 : (i <= n)) (PreH27 : (W = (k + 1))) (PreH28 : (2 <= n)) (PreH29 : (n <= 200000)) (PreH30 : (2 <= k)) (PreH31 : (k <= (Zmin (n) (10)))) (PreH32 : ((0 : Int) <= ((n + 1) * W))) (PreH33 : (((n + 1) * W) <= UINT_MAX)) (PreH34 : (2 <= j)) (PreH35 : (j <= k)) (PreH36 : (1 <= i)) (PreH37 : (i <= (n + 1))) (PreH38 : (P082ColumnProgress n k j i dl pl)) (PreH39 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1115,7 +1130,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 |--
   “ ((-9223372036854775808) <= ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353)) ”
 
-noncomputable def solver_safety_wit_46 : Prop :=
+noncomputable def solver_safety_wit_47 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH6 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH7 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH8 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH9 : (i >= 3)) (PreH10 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH11 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH12 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH13 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH14 : (j <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (j = k)) (PreH17 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH18 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH19 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH20 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH21 : (i >= 3)) (PreH22 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH23 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH24 : (k <= INT_MAX)) (PreH25 : (k >= INT_MIN)) (PreH26 : (i <= n)) (PreH27 : (W = (k + 1))) (PreH28 : (2 <= n)) (PreH29 : (n <= 200000)) (PreH30 : (2 <= k)) (PreH31 : (k <= (Zmin (n) (10)))) (PreH32 : ((0 : Int) <= ((n + 1) * W))) (PreH33 : (((n + 1) * W) <= UINT_MAX)) (PreH34 : (2 <= j)) (PreH35 : (j <= k)) (PreH36 : (1 <= i)) (PreH37 : (i <= (n + 1))) (PreH38 : (P082ColumnProgress n k j i dl pl)) (PreH39 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1131,23 +1146,6 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 |--
   “ ((((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) ≠ (-9223372036854775808)) ∨ (998244353 ≠ (-1))) ” &&
   “ (998244353 ≠ (0 : Int)) ”
-
-noncomputable def solver_safety_wit_47 : Prop :=
-  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
-forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH6 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH7 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH8 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH9 : (i >= 3)) (PreH10 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH11 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH12 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH13 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH14 : (j <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (j = k)) (PreH17 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH18 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH19 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH20 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH21 : (i >= 3)) (PreH22 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH23 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH24 : (k <= INT_MAX)) (PreH25 : (k >= INT_MIN)) (PreH26 : (i <= n)) (PreH27 : (W = (k + 1))) (PreH28 : (2 <= n)) (PreH29 : (n <= 200000)) (PreH30 : (2 <= k)) (PreH31 : (k <= (Zmin (n) (10)))) (PreH32 : ((0 : Int) <= ((n + 1) * W))) (PreH33 : (((n + 1) * W) <= UINT_MAX)) (PreH34 : (2 <= j)) (PreH35 : (j <= k)) (PreH36 : (1 <= i)) (PreH37 : (i <= (n + 1))) (PreH38 : (P082ColumnProgress n k j i dl pl)) (PreH39 : (P082SemanticProgress n k j i dl pl)) ,
-  ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "W" ) )) # Int |-> (W))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** (int64Array.full dp ((n + 1) * W) dl)
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** (int64Array.full pref ((n + 1) * W) pl)
-  ** ((( &( "val" ) )) # Int64 |-> (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int)))))
-  ** ((( &( "dp" ) )) # Ptr |-> (dp))
-  ** ((( &( "pref" ) )) # Ptr |-> (pref))
-|--
-  “ (998244353 <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= 998244353) ”
 
 noncomputable def solver_safety_wit_48 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
@@ -1185,6 +1183,23 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 
 noncomputable def solver_safety_wit_50 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
+forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH6 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH7 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH8 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH9 : (i >= 3)) (PreH10 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH11 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH12 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH13 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH14 : (j <= INT_MAX)) (PreH15 : (j >= INT_MIN)) (PreH16 : (j = k)) (PreH17 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH18 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH19 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH20 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH21 : (i >= 3)) (PreH22 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH23 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH24 : (k <= INT_MAX)) (PreH25 : (k >= INT_MIN)) (PreH26 : (i <= n)) (PreH27 : (W = (k + 1))) (PreH28 : (2 <= n)) (PreH29 : (n <= 200000)) (PreH30 : (2 <= k)) (PreH31 : (k <= (Zmin (n) (10)))) (PreH32 : ((0 : Int) <= ((n + 1) * W))) (PreH33 : (((n + 1) * W) <= UINT_MAX)) (PreH34 : (2 <= j)) (PreH35 : (j <= k)) (PreH36 : (1 <= i)) (PreH37 : (i <= (n + 1))) (PreH38 : (P082ColumnProgress n k j i dl pl)) (PreH39 : (P082SemanticProgress n k j i dl pl)) ,
+  ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (int64Array.full dp ((n + 1) * W) dl)
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (int64Array.full pref ((n + 1) * W) pl)
+  ** ((( &( "val" ) )) # Int64 |-> (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int)))))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "pref" ) )) # Ptr |-> (pref))
+|--
+  “ (998244353 <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= 998244353) ”
+
+noncomputable def solver_safety_wit_51 : Prop :=
+  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (i < 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH7 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH8 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH9 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH10 : (j <= INT_MAX)) (PreH11 : (j >= INT_MIN)) (PreH12 : (j = k)) (PreH13 : (i < 3)) (PreH14 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH15 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH16 : (k <= INT_MAX)) (PreH17 : (k >= INT_MIN)) (PreH18 : (i <= n)) (PreH19 : (W = (k + 1))) (PreH20 : (2 <= n)) (PreH21 : (n <= 200000)) (PreH22 : (2 <= k)) (PreH23 : (k <= (Zmin (n) (10)))) (PreH24 : ((0 : Int) <= ((n + 1) * W))) (PreH25 : (((n + 1) * W) <= UINT_MAX)) (PreH26 : (2 <= j)) (PreH27 : (j <= k)) (PreH28 : (1 <= i)) (PreH29 : (i <= (n + 1))) (PreH30 : (P082ColumnProgress n k j i dl pl)) (PreH31 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -1200,7 +1215,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
   “ ((((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) ≠ (-9223372036854775808)) ∨ (998244353 ≠ (-1))) ” &&
   “ (998244353 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_51 : Prop :=
+noncomputable def solver_safety_wit_52 : Prop :=
   (
 forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (i < 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH7 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH8 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH9 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH10 : (j <= INT_MAX)) (PreH11 : (j >= INT_MIN)) (PreH12 : (j = k)) (PreH13 : (i < 3)) (PreH14 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH15 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH16 : (k <= INT_MAX)) (PreH17 : (k >= INT_MIN)) (PreH18 : (i <= n)) (PreH19 : (W = (k + 1))) (PreH20 : (2 <= n)) (PreH21 : (n <= 200000)) (PreH22 : (2 <= k)) (PreH23 : (k <= (Zmin (n) (10)))) (PreH24 : ((0 : Int) <= ((n + 1) * W))) (PreH25 : (((n + 1) * W) <= UINT_MAX)) (PreH26 : (2 <= j)) (PreH27 : (j <= k)) (PreH28 : (1 <= i)) (PreH29 : (i <= (n + 1))) (PreH30 : (P082ColumnProgress n k j i dl pl)) (PreH31 : (P082SemanticProgress n k j i dl pl)) ,
@@ -1236,7 +1251,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
   “ ((-9223372036854775808) <= ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353)) ”
 )
 
-noncomputable def solver_safety_wit_51_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_52_split_goal_1 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (i < 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH7 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH8 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH9 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH10 : (j <= INT_MAX)) (PreH11 : (j >= INT_MIN)) (PreH12 : (j = k)) (PreH13 : (i < 3)) (PreH14 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH15 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH16 : (k <= INT_MAX)) (PreH17 : (k >= INT_MIN)) (PreH18 : (i <= n)) (PreH19 : (W = (k + 1))) (PreH20 : (2 <= n)) (PreH21 : (n <= 200000)) (PreH22 : (2 <= k)) (PreH23 : (k <= (Zmin (n) (10)))) (PreH24 : ((0 : Int) <= ((n + 1) * W))) (PreH25 : (((n + 1) * W) <= UINT_MAX)) (PreH26 : (2 <= j)) (PreH27 : (j <= k)) (PreH28 : (1 <= i)) (PreH29 : (i <= (n + 1))) (PreH30 : (P082ColumnProgress n k j i dl pl)) (PreH31 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1252,7 +1267,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 |--
   “ (((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_51_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_52_split_goal_2 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (i < 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH7 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH8 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH9 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH10 : (j <= INT_MAX)) (PreH11 : (j >= INT_MIN)) (PreH12 : (j = k)) (PreH13 : (i < 3)) (PreH14 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH15 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH16 : (k <= INT_MAX)) (PreH17 : (k >= INT_MIN)) (PreH18 : (i <= n)) (PreH19 : (W = (k + 1))) (PreH20 : (2 <= n)) (PreH21 : (n <= 200000)) (PreH22 : (2 <= k)) (PreH23 : (k <= (Zmin (n) (10)))) (PreH24 : ((0 : Int) <= ((n + 1) * W))) (PreH25 : (((n + 1) * W) <= UINT_MAX)) (PreH26 : (2 <= j)) (PreH27 : (j <= k)) (PreH28 : (1 <= i)) (PreH29 : (i <= (n + 1))) (PreH30 : (P082ColumnProgress n k j i dl pl)) (PreH31 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1268,7 +1283,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 |--
   “ ((-9223372036854775808) <= ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353)) ”
 
-noncomputable def solver_safety_wit_52 : Prop :=
+noncomputable def solver_safety_wit_53 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (i < 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH7 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH8 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH9 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH10 : (j <= INT_MAX)) (PreH11 : (j >= INT_MIN)) (PreH12 : (j = k)) (PreH13 : (i < 3)) (PreH14 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH15 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH16 : (k <= INT_MAX)) (PreH17 : (k >= INT_MIN)) (PreH18 : (i <= n)) (PreH19 : (W = (k + 1))) (PreH20 : (2 <= n)) (PreH21 : (n <= 200000)) (PreH22 : (2 <= k)) (PreH23 : (k <= (Zmin (n) (10)))) (PreH24 : ((0 : Int) <= ((n + 1) * W))) (PreH25 : (((n + 1) * W) <= UINT_MAX)) (PreH26 : (2 <= j)) (PreH27 : (j <= k)) (PreH28 : (1 <= i)) (PreH29 : (i <= (n + 1))) (PreH30 : (P082ColumnProgress n k j i dl pl)) (PreH31 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1284,23 +1299,6 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 |--
   “ ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) ≠ (-9223372036854775808)) ∨ (998244353 ≠ (-1))) ” &&
   “ (998244353 ≠ (0 : Int)) ”
-
-noncomputable def solver_safety_wit_53 : Prop :=
-  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
-forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (i < 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH7 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH8 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH9 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH10 : (j <= INT_MAX)) (PreH11 : (j >= INT_MIN)) (PreH12 : (j = k)) (PreH13 : (i < 3)) (PreH14 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH15 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH16 : (k <= INT_MAX)) (PreH17 : (k >= INT_MIN)) (PreH18 : (i <= n)) (PreH19 : (W = (k + 1))) (PreH20 : (2 <= n)) (PreH21 : (n <= 200000)) (PreH22 : (2 <= k)) (PreH23 : (k <= (Zmin (n) (10)))) (PreH24 : ((0 : Int) <= ((n + 1) * W))) (PreH25 : (((n + 1) * W) <= UINT_MAX)) (PreH26 : (2 <= j)) (PreH27 : (j <= k)) (PreH28 : (1 <= i)) (PreH29 : (i <= (n + 1))) (PreH30 : (P082ColumnProgress n k j i dl pl)) (PreH31 : (P082SemanticProgress n k j i dl pl)) ,
-  ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "W" ) )) # Int |-> (W))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** (int64Array.full pref ((n + 1) * W) pl)
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "val" ) )) # Int64 |-> (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int)))))
-  ** ((( &( "dp" ) )) # Ptr |-> (dp))
-  ** (int64Array.full dp ((n + 1) * W) dl)
-  ** ((( &( "pref" ) )) # Ptr |-> (pref))
-|--
-  “ (998244353 <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= 998244353) ”
 
 noncomputable def solver_safety_wit_54 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
@@ -1338,6 +1336,23 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 
 noncomputable def solver_safety_wit_56 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
+forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (i < 3)) (PreH6 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH7 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH8 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH9 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH10 : (j <= INT_MAX)) (PreH11 : (j >= INT_MIN)) (PreH12 : (j = k)) (PreH13 : (i < 3)) (PreH14 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH15 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH16 : (k <= INT_MAX)) (PreH17 : (k >= INT_MIN)) (PreH18 : (i <= n)) (PreH19 : (W = (k + 1))) (PreH20 : (2 <= n)) (PreH21 : (n <= 200000)) (PreH22 : (2 <= k)) (PreH23 : (k <= (Zmin (n) (10)))) (PreH24 : ((0 : Int) <= ((n + 1) * W))) (PreH25 : (((n + 1) * W) <= UINT_MAX)) (PreH26 : (2 <= j)) (PreH27 : (j <= k)) (PreH28 : (1 <= i)) (PreH29 : (i <= (n + 1))) (PreH30 : (P082ColumnProgress n k j i dl pl)) (PreH31 : (P082SemanticProgress n k j i dl pl)) ,
+  ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (int64Array.full pref ((n + 1) * W) pl)
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "val" ) )) # Int64 |-> (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int)))))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** (int64Array.full dp ((n + 1) * W) dl)
+  ** ((( &( "pref" ) )) # Ptr |-> (pref))
+|--
+  “ (998244353 <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= 998244353) ”
+
+noncomputable def solver_safety_wit_57 : Prop :=
+  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (j ≠ k)) (PreH6 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH7 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH8 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH9 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH10 : (i >= 3)) (PreH11 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH12 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH13 : (k <= INT_MAX)) (PreH14 : (k >= INT_MIN)) (PreH15 : (i <= n)) (PreH16 : (W = (k + 1))) (PreH17 : (2 <= n)) (PreH18 : (n <= 200000)) (PreH19 : (2 <= k)) (PreH20 : (k <= (Zmin (n) (10)))) (PreH21 : ((0 : Int) <= ((n + 1) * W))) (PreH22 : (((n + 1) * W) <= UINT_MAX)) (PreH23 : (2 <= j)) (PreH24 : (j <= k)) (PreH25 : (1 <= i)) (PreH26 : (i <= (n + 1))) (PreH27 : (P082ColumnProgress n k j i dl pl)) (PreH28 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -1353,7 +1368,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
   “ ((((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) ≠ (-9223372036854775808)) ∨ (998244353 ≠ (-1))) ” &&
   “ (998244353 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_57 : Prop :=
+noncomputable def solver_safety_wit_58 : Prop :=
   (
 forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (j ≠ k)) (PreH6 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH7 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH8 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH9 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH10 : (i >= 3)) (PreH11 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH12 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH13 : (k <= INT_MAX)) (PreH14 : (k >= INT_MIN)) (PreH15 : (i <= n)) (PreH16 : (W = (k + 1))) (PreH17 : (2 <= n)) (PreH18 : (n <= 200000)) (PreH19 : (2 <= k)) (PreH20 : (k <= (Zmin (n) (10)))) (PreH21 : ((0 : Int) <= ((n + 1) * W))) (PreH22 : (((n + 1) * W) <= UINT_MAX)) (PreH23 : (2 <= j)) (PreH24 : (j <= k)) (PreH25 : (1 <= i)) (PreH26 : (i <= (n + 1))) (PreH27 : (P082ColumnProgress n k j i dl pl)) (PreH28 : (P082SemanticProgress n k j i dl pl)) ,
@@ -1389,7 +1404,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
   “ ((-9223372036854775808) <= ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353)) ”
 )
 
-noncomputable def solver_safety_wit_57_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_58_split_goal_1 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (j ≠ k)) (PreH6 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH7 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH8 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH9 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH10 : (i >= 3)) (PreH11 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH12 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH13 : (k <= INT_MAX)) (PreH14 : (k >= INT_MIN)) (PreH15 : (i <= n)) (PreH16 : (W = (k + 1))) (PreH17 : (2 <= n)) (PreH18 : (n <= 200000)) (PreH19 : (2 <= k)) (PreH20 : (k <= (Zmin (n) (10)))) (PreH21 : ((0 : Int) <= ((n + 1) * W))) (PreH22 : (((n + 1) * W) <= UINT_MAX)) (PreH23 : (2 <= j)) (PreH24 : (j <= k)) (PreH25 : (1 <= i)) (PreH26 : (i <= (n + 1))) (PreH27 : (P082ColumnProgress n k j i dl pl)) (PreH28 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1405,7 +1420,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 |--
   “ (((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_57_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_58_split_goal_2 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (j ≠ k)) (PreH6 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH7 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH8 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH9 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH10 : (i >= 3)) (PreH11 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH12 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH13 : (k <= INT_MAX)) (PreH14 : (k >= INT_MIN)) (PreH15 : (i <= n)) (PreH16 : (W = (k + 1))) (PreH17 : (2 <= n)) (PreH18 : (n <= 200000)) (PreH19 : (2 <= k)) (PreH20 : (k <= (Zmin (n) (10)))) (PreH21 : ((0 : Int) <= ((n + 1) * W))) (PreH22 : (((n + 1) * W) <= UINT_MAX)) (PreH23 : (2 <= j)) (PreH24 : (j <= k)) (PreH25 : (1 <= i)) (PreH26 : (i <= (n + 1))) (PreH27 : (P082ColumnProgress n k j i dl pl)) (PreH28 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1421,7 +1436,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 |--
   “ ((-9223372036854775808) <= ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353)) ”
 
-noncomputable def solver_safety_wit_58 : Prop :=
+noncomputable def solver_safety_wit_59 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (j ≠ k)) (PreH6 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH7 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH8 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH9 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH10 : (i >= 3)) (PreH11 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH12 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH13 : (k <= INT_MAX)) (PreH14 : (k >= INT_MIN)) (PreH15 : (i <= n)) (PreH16 : (W = (k + 1))) (PreH17 : (2 <= n)) (PreH18 : (n <= 200000)) (PreH19 : (2 <= k)) (PreH20 : (k <= (Zmin (n) (10)))) (PreH21 : ((0 : Int) <= ((n + 1) * W))) (PreH22 : (((n + 1) * W) <= UINT_MAX)) (PreH23 : (2 <= j)) (PreH24 : (j <= k)) (PreH25 : (1 <= i)) (PreH26 : (i <= (n + 1))) (PreH27 : (P082ColumnProgress n k j i dl pl)) (PreH28 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1437,23 +1452,6 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 |--
   “ ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) ≠ (-9223372036854775808)) ∨ (998244353 ≠ (-1))) ” &&
   “ (998244353 ≠ (0 : Int)) ”
-
-noncomputable def solver_safety_wit_59 : Prop :=
-  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
-forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (j ≠ k)) (PreH6 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH7 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH8 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH9 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH10 : (i >= 3)) (PreH11 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH12 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH13 : (k <= INT_MAX)) (PreH14 : (k >= INT_MIN)) (PreH15 : (i <= n)) (PreH16 : (W = (k + 1))) (PreH17 : (2 <= n)) (PreH18 : (n <= 200000)) (PreH19 : (2 <= k)) (PreH20 : (k <= (Zmin (n) (10)))) (PreH21 : ((0 : Int) <= ((n + 1) * W))) (PreH22 : (((n + 1) * W) <= UINT_MAX)) (PreH23 : (2 <= j)) (PreH24 : (j <= k)) (PreH25 : (1 <= i)) (PreH26 : (i <= (n + 1))) (PreH27 : (P082ColumnProgress n k j i dl pl)) (PreH28 : (P082SemanticProgress n k j i dl pl)) ,
-  ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "W" ) )) # Int |-> (W))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** (int64Array.full dp ((n + 1) * W) dl)
-  ** (int64Array.full pref ((n + 1) * W) pl)
-  ** ((( &( "val" ) )) # Int64 |-> (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int)))))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "dp" ) )) # Ptr |-> (dp))
-  ** ((( &( "pref" ) )) # Ptr |-> (pref))
-|--
-  “ (998244353 <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= 998244353) ”
 
 noncomputable def solver_safety_wit_60 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
@@ -1491,6 +1489,23 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 
 noncomputable def solver_safety_wit_62 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
+forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH4 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH5 : (j ≠ k)) (PreH6 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH7 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH8 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH9 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH10 : (i >= 3)) (PreH11 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH12 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH13 : (k <= INT_MAX)) (PreH14 : (k >= INT_MIN)) (PreH15 : (i <= n)) (PreH16 : (W = (k + 1))) (PreH17 : (2 <= n)) (PreH18 : (n <= 200000)) (PreH19 : (2 <= k)) (PreH20 : (k <= (Zmin (n) (10)))) (PreH21 : ((0 : Int) <= ((n + 1) * W))) (PreH22 : (((n + 1) * W) <= UINT_MAX)) (PreH23 : (2 <= j)) (PreH24 : (j <= k)) (PreH25 : (1 <= i)) (PreH26 : (i <= (n + 1))) (PreH27 : (P082ColumnProgress n k j i dl pl)) (PreH28 : (P082SemanticProgress n k j i dl pl)) ,
+  ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (int64Array.full dp ((n + 1) * W) dl)
+  ** (int64Array.full pref ((n + 1) * W) pl)
+  ** ((( &( "val" ) )) # Int64 |-> (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int)))))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "pref" ) )) # Ptr |-> (pref))
+|--
+  “ (998244353 <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= 998244353) ”
+
+noncomputable def solver_safety_wit_63 : Prop :=
+  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (j ≠ k)) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH8 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH9 : (k <= INT_MAX)) (PreH10 : (k >= INT_MIN)) (PreH11 : (i <= n)) (PreH12 : (W = (k + 1))) (PreH13 : (2 <= n)) (PreH14 : (n <= 200000)) (PreH15 : (2 <= k)) (PreH16 : (k <= (Zmin (n) (10)))) (PreH17 : ((0 : Int) <= ((n + 1) * W))) (PreH18 : (((n + 1) * W) <= UINT_MAX)) (PreH19 : (2 <= j)) (PreH20 : (j <= k)) (PreH21 : (1 <= i)) (PreH22 : (i <= (n + 1))) (PreH23 : (P082ColumnProgress n k j i dl pl)) (PreH24 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -1506,7 +1521,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
   “ ((((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) ≠ (-9223372036854775808)) ∨ (998244353 ≠ (-1))) ” &&
   “ (998244353 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_63 : Prop :=
+noncomputable def solver_safety_wit_64 : Prop :=
   (
 forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (j ≠ k)) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH8 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH9 : (k <= INT_MAX)) (PreH10 : (k >= INT_MIN)) (PreH11 : (i <= n)) (PreH12 : (W = (k + 1))) (PreH13 : (2 <= n)) (PreH14 : (n <= 200000)) (PreH15 : (2 <= k)) (PreH16 : (k <= (Zmin (n) (10)))) (PreH17 : ((0 : Int) <= ((n + 1) * W))) (PreH18 : (((n + 1) * W) <= UINT_MAX)) (PreH19 : (2 <= j)) (PreH20 : (j <= k)) (PreH21 : (1 <= i)) (PreH22 : (i <= (n + 1))) (PreH23 : (P082ColumnProgress n k j i dl pl)) (PreH24 : (P082SemanticProgress n k j i dl pl)) ,
@@ -1542,7 +1557,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
   “ ((-9223372036854775808) <= ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353)) ”
 )
 
-noncomputable def solver_safety_wit_63_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_64_split_goal_1 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (j ≠ k)) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH8 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH9 : (k <= INT_MAX)) (PreH10 : (k >= INT_MIN)) (PreH11 : (i <= n)) (PreH12 : (W = (k + 1))) (PreH13 : (2 <= n)) (PreH14 : (n <= 200000)) (PreH15 : (2 <= k)) (PreH16 : (k <= (Zmin (n) (10)))) (PreH17 : ((0 : Int) <= ((n + 1) * W))) (PreH18 : (((n + 1) * W) <= UINT_MAX)) (PreH19 : (2 <= j)) (PreH20 : (j <= k)) (PreH21 : (1 <= i)) (PreH22 : (i <= (n + 1))) (PreH23 : (P082ColumnProgress n k j i dl pl)) (PreH24 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1558,7 +1573,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 |--
   “ (((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_63_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_64_split_goal_2 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (j ≠ k)) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH8 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH9 : (k <= INT_MAX)) (PreH10 : (k >= INT_MIN)) (PreH11 : (i <= n)) (PreH12 : (W = (k + 1))) (PreH13 : (2 <= n)) (PreH14 : (n <= 200000)) (PreH15 : (2 <= k)) (PreH16 : (k <= (Zmin (n) (10)))) (PreH17 : ((0 : Int) <= ((n + 1) * W))) (PreH18 : (((n + 1) * W) <= UINT_MAX)) (PreH19 : (2 <= j)) (PreH20 : (j <= k)) (PreH21 : (1 <= i)) (PreH22 : (i <= (n + 1))) (PreH23 : (P082ColumnProgress n k j i dl pl)) (PreH24 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1574,7 +1589,7 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 |--
   “ ((-9223372036854775808) <= ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353)) ”
 
-noncomputable def solver_safety_wit_64 : Prop :=
+noncomputable def solver_safety_wit_65 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (j ≠ k)) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH8 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH9 : (k <= INT_MAX)) (PreH10 : (k >= INT_MIN)) (PreH11 : (i <= n)) (PreH12 : (W = (k + 1))) (PreH13 : (2 <= n)) (PreH14 : (n <= 200000)) (PreH15 : (2 <= k)) (PreH16 : (k <= (Zmin (n) (10)))) (PreH17 : ((0 : Int) <= ((n + 1) * W))) (PreH18 : (((n + 1) * W) <= UINT_MAX)) (PreH19 : (2 <= j)) (PreH20 : (j <= k)) (PreH21 : (1 <= i)) (PreH22 : (i <= (n + 1))) (PreH23 : (P082ColumnProgress n k j i dl pl)) (PreH24 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1590,23 +1605,6 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 |--
   “ (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) ≠ (-9223372036854775808)) ∨ (998244353 ≠ (-1))) ” &&
   “ (998244353 ≠ (0 : Int)) ”
-
-noncomputable def solver_safety_wit_65 : Prop :=
-  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
-forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (j ≠ k)) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH8 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH9 : (k <= INT_MAX)) (PreH10 : (k >= INT_MIN)) (PreH11 : (i <= n)) (PreH12 : (W = (k + 1))) (PreH13 : (2 <= n)) (PreH14 : (n <= 200000)) (PreH15 : (2 <= k)) (PreH16 : (k <= (Zmin (n) (10)))) (PreH17 : ((0 : Int) <= ((n + 1) * W))) (PreH18 : (((n + 1) * W) <= UINT_MAX)) (PreH19 : (2 <= j)) (PreH20 : (j <= k)) (PreH21 : (1 <= i)) (PreH22 : (i <= (n + 1))) (PreH23 : (P082ColumnProgress n k j i dl pl)) (PreH24 : (P082SemanticProgress n k j i dl pl)) ,
-  ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "W" ) )) # Int |-> (W))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** (int64Array.full pref ((n + 1) * W) pl)
-  ** ((( &( "val" ) )) # Int64 |-> ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int))))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "dp" ) )) # Ptr |-> (dp))
-  ** (int64Array.full dp ((n + 1) * W) dl)
-  ** ((( &( "pref" ) )) # Ptr |-> (pref))
-|--
-  “ (998244353 <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= 998244353) ”
 
 noncomputable def solver_safety_wit_66 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
@@ -1644,6 +1642,23 @@ forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1)
 
 noncomputable def solver_safety_wit_68 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
+forall (PreH1 : ((0 : Int) <= ((i * W) + j))) (PreH2 : (((i * W) + j) < ((n + 1) * W))) (PreH3 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH4 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH5 : (j ≠ k)) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH8 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH9 : (k <= INT_MAX)) (PreH10 : (k >= INT_MIN)) (PreH11 : (i <= n)) (PreH12 : (W = (k + 1))) (PreH13 : (2 <= n)) (PreH14 : (n <= 200000)) (PreH15 : (2 <= k)) (PreH16 : (k <= (Zmin (n) (10)))) (PreH17 : ((0 : Int) <= ((n + 1) * W))) (PreH18 : (((n + 1) * W) <= UINT_MAX)) (PreH19 : (2 <= j)) (PreH20 : (j <= k)) (PreH21 : (1 <= i)) (PreH22 : (i <= (n + 1))) (PreH23 : (P082ColumnProgress n k j i dl pl)) (PreH24 : (P082SemanticProgress n k j i dl pl)) ,
+  ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (int64Array.full pref ((n + 1) * W) pl)
+  ** ((( &( "val" ) )) # Int64 |-> ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int))))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** (int64Array.full dp ((n + 1) * W) dl)
+  ** ((( &( "pref" ) )) # Ptr |-> (pref))
+|--
+  “ (998244353 <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= 998244353) ”
+
+noncomputable def solver_safety_wit_69 : Prop :=
+  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH8 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH9 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH10 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH11 : (i >= 3)) (PreH12 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH13 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH14 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH15 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH16 : (j <= INT_MAX)) (PreH17 : (j >= INT_MIN)) (PreH18 : (j = k)) (PreH19 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH20 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH21 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH22 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH23 : (i >= 3)) (PreH24 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH25 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH26 : (k <= INT_MAX)) (PreH27 : (k >= INT_MIN)) (PreH28 : (i <= n)) (PreH29 : (W = (k + 1))) (PreH30 : (2 <= n)) (PreH31 : (n <= 200000)) (PreH32 : (2 <= k)) (PreH33 : (k <= (Zmin (n) (10)))) (PreH34 : ((0 : Int) <= ((n + 1) * W))) (PreH35 : (((n + 1) * W) <= UINT_MAX)) (PreH36 : (2 <= j)) (PreH37 : (j <= k)) (PreH38 : (1 <= i)) (PreH39 : (i <= (n + 1))) (PreH40 : (P082ColumnProgress n k j i dl pl)) (PreH41 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
   ** (int64Array.full pref ((n + 1) * W) pl)
@@ -1659,7 +1674,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) ≠ (-9223372036854775808)) ∨ (998244353 ≠ (-1))) ” &&
   “ (998244353 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_69 : Prop :=
+noncomputable def solver_safety_wit_70 : Prop :=
   (
 forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH8 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH9 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH10 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH11 : (i >= 3)) (PreH12 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH13 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH14 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH15 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH16 : (j <= INT_MAX)) (PreH17 : (j >= INT_MIN)) (PreH18 : (j = k)) (PreH19 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH20 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH21 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH22 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH23 : (i >= 3)) (PreH24 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH25 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH26 : (k <= INT_MAX)) (PreH27 : (k >= INT_MIN)) (PreH28 : (i <= n)) (PreH29 : (W = (k + 1))) (PreH30 : (2 <= n)) (PreH31 : (n <= 200000)) (PreH32 : (2 <= k)) (PreH33 : (k <= (Zmin (n) (10)))) (PreH34 : ((0 : Int) <= ((n + 1) * W))) (PreH35 : (((n + 1) * W) <= UINT_MAX)) (PreH36 : (2 <= j)) (PreH37 : (j <= k)) (PreH38 : (1 <= i)) (PreH39 : (i <= (n + 1))) (PreH40 : (P082ColumnProgress n k j i dl pl)) (PreH41 : (P082SemanticProgress n k j i dl pl)) ,
@@ -1695,7 +1710,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_69_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_70_split_goal_1 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH8 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH9 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH10 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH11 : (i >= 3)) (PreH12 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH13 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH14 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH15 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH16 : (j <= INT_MAX)) (PreH17 : (j >= INT_MIN)) (PreH18 : (j = k)) (PreH19 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH20 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH21 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH22 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH23 : (i >= 3)) (PreH24 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH25 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH26 : (k <= INT_MAX)) (PreH27 : (k >= INT_MIN)) (PreH28 : (i <= n)) (PreH29 : (W = (k + 1))) (PreH30 : (2 <= n)) (PreH31 : (n <= 200000)) (PreH32 : (2 <= k)) (PreH33 : (k <= (Zmin (n) (10)))) (PreH34 : ((0 : Int) <= ((n + 1) * W))) (PreH35 : (((n + 1) * W) <= UINT_MAX)) (PreH36 : (2 <= j)) (PreH37 : (j <= k)) (PreH38 : (1 <= i)) (PreH39 : (i <= (n + 1))) (PreH40 : (P082ColumnProgress n k j i dl pl)) (PreH41 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
@@ -1711,7 +1726,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
 |--
   “ (((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_69_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_70_split_goal_2 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH8 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH9 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH10 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH11 : (i >= 3)) (PreH12 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH13 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH14 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH15 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH16 : (j <= INT_MAX)) (PreH17 : (j >= INT_MIN)) (PreH18 : (j = k)) (PreH19 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH20 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH21 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH22 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH23 : (i >= 3)) (PreH24 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH25 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH26 : (k <= INT_MAX)) (PreH27 : (k >= INT_MIN)) (PreH28 : (i <= n)) (PreH29 : (W = (k + 1))) (PreH30 : (2 <= n)) (PreH31 : (n <= 200000)) (PreH32 : (2 <= k)) (PreH33 : (k <= (Zmin (n) (10)))) (PreH34 : ((0 : Int) <= ((n + 1) * W))) (PreH35 : (((n + 1) * W) <= UINT_MAX)) (PreH36 : (2 <= j)) (PreH37 : (j <= k)) (PreH38 : (1 <= i)) (PreH39 : (i <= (n + 1))) (PreH40 : (P082ColumnProgress n k j i dl pl)) (PreH41 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
@@ -1727,7 +1742,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
 |--
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_70 : Prop :=
+noncomputable def solver_safety_wit_71 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH8 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH9 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH10 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH11 : (i >= 3)) (PreH12 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH13 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH14 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH15 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH16 : (j <= INT_MAX)) (PreH17 : (j >= INT_MIN)) (PreH18 : (j = k)) (PreH19 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH20 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH21 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH22 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH23 : (i >= 3)) (PreH24 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH25 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH26 : (k <= INT_MAX)) (PreH27 : (k >= INT_MIN)) (PreH28 : (i <= n)) (PreH29 : (W = (k + 1))) (PreH30 : (2 <= n)) (PreH31 : (n <= 200000)) (PreH32 : (2 <= k)) (PreH33 : (k <= (Zmin (n) (10)))) (PreH34 : ((0 : Int) <= ((n + 1) * W))) (PreH35 : (((n + 1) * W) <= UINT_MAX)) (PreH36 : (2 <= j)) (PreH37 : (j <= k)) (PreH38 : (1 <= i)) (PreH39 : (i <= (n + 1))) (PreH40 : (P082ColumnProgress n k j i dl pl)) (PreH41 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1744,7 +1759,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_71 : Prop :=
+noncomputable def solver_safety_wit_72 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH8 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH9 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH10 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH11 : (i >= 3)) (PreH12 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH13 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH14 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH15 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH16 : (j <= INT_MAX)) (PreH17 : (j >= INT_MIN)) (PreH18 : (j = k)) (PreH19 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH20 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH21 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH22 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH23 : (i >= 3)) (PreH24 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH25 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH26 : (k <= INT_MAX)) (PreH27 : (k >= INT_MIN)) (PreH28 : (i <= n)) (PreH29 : (W = (k + 1))) (PreH30 : (2 <= n)) (PreH31 : (n <= 200000)) (PreH32 : (2 <= k)) (PreH33 : (k <= (Zmin (n) (10)))) (PreH34 : ((0 : Int) <= ((n + 1) * W))) (PreH35 : (((n + 1) * W) <= UINT_MAX)) (PreH36 : (2 <= j)) (PreH37 : (j <= k)) (PreH38 : (1 <= i)) (PreH39 : (i <= (n + 1))) (PreH40 : (P082ColumnProgress n k j i dl pl)) (PreH41 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1761,7 +1776,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_72 : Prop :=
+noncomputable def solver_safety_wit_73 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH8 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH9 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH10 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH11 : (i >= 3)) (PreH12 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH13 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH14 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH15 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH16 : (j <= INT_MAX)) (PreH17 : (j >= INT_MIN)) (PreH18 : (j = k)) (PreH19 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH20 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH21 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH22 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH23 : (i >= 3)) (PreH24 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH25 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH26 : (k <= INT_MAX)) (PreH27 : (k >= INT_MIN)) (PreH28 : (i <= n)) (PreH29 : (W = (k + 1))) (PreH30 : (2 <= n)) (PreH31 : (n <= 200000)) (PreH32 : (2 <= k)) (PreH33 : (k <= (Zmin (n) (10)))) (PreH34 : ((0 : Int) <= ((n + 1) * W))) (PreH35 : (((n + 1) * W) <= UINT_MAX)) (PreH36 : (2 <= j)) (PreH37 : (j <= k)) (PreH38 : (1 <= i)) (PreH39 : (i <= (n + 1))) (PreH40 : (P082ColumnProgress n k j i dl pl)) (PreH41 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
@@ -1778,7 +1793,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ (998244353 <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= 998244353) ”
 
-noncomputable def solver_safety_wit_73 : Prop :=
+noncomputable def solver_safety_wit_74 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (i < 3)) (PreH8 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH9 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (j <= INT_MAX)) (PreH13 : (j >= INT_MIN)) (PreH14 : (j = k)) (PreH15 : (i < 3)) (PreH16 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH17 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH18 : (k <= INT_MAX)) (PreH19 : (k >= INT_MIN)) (PreH20 : (i <= n)) (PreH21 : (W = (k + 1))) (PreH22 : (2 <= n)) (PreH23 : (n <= 200000)) (PreH24 : (2 <= k)) (PreH25 : (k <= (Zmin (n) (10)))) (PreH26 : ((0 : Int) <= ((n + 1) * W))) (PreH27 : (((n + 1) * W) <= UINT_MAX)) (PreH28 : (2 <= j)) (PreH29 : (j <= k)) (PreH30 : (1 <= i)) (PreH31 : (i <= (n + 1))) (PreH32 : (P082ColumnProgress n k j i dl pl)) (PreH33 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
@@ -1795,7 +1810,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) ≠ (-9223372036854775808)) ∨ (998244353 ≠ (-1))) ” &&
   “ (998244353 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_74 : Prop :=
+noncomputable def solver_safety_wit_75 : Prop :=
   (
 forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (i < 3)) (PreH8 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH9 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (j <= INT_MAX)) (PreH13 : (j >= INT_MIN)) (PreH14 : (j = k)) (PreH15 : (i < 3)) (PreH16 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH17 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH18 : (k <= INT_MAX)) (PreH19 : (k >= INT_MIN)) (PreH20 : (i <= n)) (PreH21 : (W = (k + 1))) (PreH22 : (2 <= n)) (PreH23 : (n <= 200000)) (PreH24 : (2 <= k)) (PreH25 : (k <= (Zmin (n) (10)))) (PreH26 : ((0 : Int) <= ((n + 1) * W))) (PreH27 : (((n + 1) * W) <= UINT_MAX)) (PreH28 : (2 <= j)) (PreH29 : (j <= k)) (PreH30 : (1 <= i)) (PreH31 : (i <= (n + 1))) (PreH32 : (P082ColumnProgress n k j i dl pl)) (PreH33 : (P082SemanticProgress n k j i dl pl)) ,
@@ -1831,7 +1846,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_74_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_75_split_goal_1 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (i < 3)) (PreH8 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH9 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (j <= INT_MAX)) (PreH13 : (j >= INT_MIN)) (PreH14 : (j = k)) (PreH15 : (i < 3)) (PreH16 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH17 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH18 : (k <= INT_MAX)) (PreH19 : (k >= INT_MIN)) (PreH20 : (i <= n)) (PreH21 : (W = (k + 1))) (PreH22 : (2 <= n)) (PreH23 : (n <= 200000)) (PreH24 : (2 <= k)) (PreH25 : (k <= (Zmin (n) (10)))) (PreH26 : ((0 : Int) <= ((n + 1) * W))) (PreH27 : (((n + 1) * W) <= UINT_MAX)) (PreH28 : (2 <= j)) (PreH29 : (j <= k)) (PreH30 : (1 <= i)) (PreH31 : (i <= (n + 1))) (PreH32 : (P082ColumnProgress n k j i dl pl)) (PreH33 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
@@ -1847,7 +1862,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
 |--
   “ (((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_74_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_75_split_goal_2 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (i < 3)) (PreH8 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH9 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (j <= INT_MAX)) (PreH13 : (j >= INT_MIN)) (PreH14 : (j = k)) (PreH15 : (i < 3)) (PreH16 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH17 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH18 : (k <= INT_MAX)) (PreH19 : (k >= INT_MIN)) (PreH20 : (i <= n)) (PreH21 : (W = (k + 1))) (PreH22 : (2 <= n)) (PreH23 : (n <= 200000)) (PreH24 : (2 <= k)) (PreH25 : (k <= (Zmin (n) (10)))) (PreH26 : ((0 : Int) <= ((n + 1) * W))) (PreH27 : (((n + 1) * W) <= UINT_MAX)) (PreH28 : (2 <= j)) (PreH29 : (j <= k)) (PreH30 : (1 <= i)) (PreH31 : (i <= (n + 1))) (PreH32 : (P082ColumnProgress n k j i dl pl)) (PreH33 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
@@ -1863,7 +1878,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
 |--
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_75 : Prop :=
+noncomputable def solver_safety_wit_76 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (i < 3)) (PreH8 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH9 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (j <= INT_MAX)) (PreH13 : (j >= INT_MIN)) (PreH14 : (j = k)) (PreH15 : (i < 3)) (PreH16 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH17 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH18 : (k <= INT_MAX)) (PreH19 : (k >= INT_MIN)) (PreH20 : (i <= n)) (PreH21 : (W = (k + 1))) (PreH22 : (2 <= n)) (PreH23 : (n <= 200000)) (PreH24 : (2 <= k)) (PreH25 : (k <= (Zmin (n) (10)))) (PreH26 : ((0 : Int) <= ((n + 1) * W))) (PreH27 : (((n + 1) * W) <= UINT_MAX)) (PreH28 : (2 <= j)) (PreH29 : (j <= k)) (PreH30 : (1 <= i)) (PreH31 : (i <= (n + 1))) (PreH32 : (P082ColumnProgress n k j i dl pl)) (PreH33 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1880,7 +1895,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_76 : Prop :=
+noncomputable def solver_safety_wit_77 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (i < 3)) (PreH8 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH9 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (j <= INT_MAX)) (PreH13 : (j >= INT_MIN)) (PreH14 : (j = k)) (PreH15 : (i < 3)) (PreH16 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH17 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH18 : (k <= INT_MAX)) (PreH19 : (k >= INT_MIN)) (PreH20 : (i <= n)) (PreH21 : (W = (k + 1))) (PreH22 : (2 <= n)) (PreH23 : (n <= 200000)) (PreH24 : (2 <= k)) (PreH25 : (k <= (Zmin (n) (10)))) (PreH26 : ((0 : Int) <= ((n + 1) * W))) (PreH27 : (((n + 1) * W) <= UINT_MAX)) (PreH28 : (2 <= j)) (PreH29 : (j <= k)) (PreH30 : (1 <= i)) (PreH31 : (i <= (n + 1))) (PreH32 : (P082ColumnProgress n k j i dl pl)) (PreH33 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1897,7 +1912,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_77 : Prop :=
+noncomputable def solver_safety_wit_78 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (i < 3)) (PreH8 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH9 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (j <= INT_MAX)) (PreH13 : (j >= INT_MIN)) (PreH14 : (j = k)) (PreH15 : (i < 3)) (PreH16 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH17 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH18 : (k <= INT_MAX)) (PreH19 : (k >= INT_MIN)) (PreH20 : (i <= n)) (PreH21 : (W = (k + 1))) (PreH22 : (2 <= n)) (PreH23 : (n <= 200000)) (PreH24 : (2 <= k)) (PreH25 : (k <= (Zmin (n) (10)))) (PreH26 : ((0 : Int) <= ((n + 1) * W))) (PreH27 : (((n + 1) * W) <= UINT_MAX)) (PreH28 : (2 <= j)) (PreH29 : (j <= k)) (PreH30 : (1 <= i)) (PreH31 : (i <= (n + 1))) (PreH32 : (P082ColumnProgress n k j i dl pl)) (PreH33 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
@@ -1914,7 +1929,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ (998244353 <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= 998244353) ”
 
-noncomputable def solver_safety_wit_78 : Prop :=
+noncomputable def solver_safety_wit_79 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
@@ -1931,7 +1946,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) ≠ (-9223372036854775808)) ∨ (998244353 ≠ (-1))) ” &&
   “ (998244353 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_79 : Prop :=
+noncomputable def solver_safety_wit_80 : Prop :=
   (
 forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
@@ -1967,7 +1982,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_79_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_80_split_goal_1 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
@@ -1983,7 +1998,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
 |--
   “ (((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_79_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_80_split_goal_2 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
@@ -1999,7 +2014,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
 |--
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_80 : Prop :=
+noncomputable def solver_safety_wit_81 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -2016,7 +2031,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_81 : Prop :=
+noncomputable def solver_safety_wit_82 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -2033,7 +2048,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_82 : Prop :=
+noncomputable def solver_safety_wit_83 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
@@ -2050,7 +2065,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ (998244353 <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= 998244353) ”
 
-noncomputable def solver_safety_wit_83 : Prop :=
+noncomputable def solver_safety_wit_84 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) 998244353)) (dl)))
@@ -2067,7 +2082,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) ≠ (-9223372036854775808)) ∨ (998244353 ≠ (-1))) ” &&
   “ (998244353 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_84 : Prop :=
+noncomputable def solver_safety_wit_85 : Prop :=
   (
 forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
@@ -2103,7 +2118,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) 998244353)) (dl)) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_84_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_85_split_goal_1 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) 998244353)) (dl)))
@@ -2119,7 +2134,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
 |--
   “ (((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_84_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_85_split_goal_2 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) 998244353)) (dl)))
@@ -2135,7 +2150,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
 |--
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) 998244353)) (dl)) (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_85 : Prop :=
+noncomputable def solver_safety_wit_86 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -2152,7 +2167,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_86 : Prop :=
+noncomputable def solver_safety_wit_87 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -2169,7 +2184,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_87 : Prop :=
+noncomputable def solver_safety_wit_88 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) 998244353)) (dl)))
@@ -2186,7 +2201,7 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ (998244353 <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= 998244353) ”
 
-noncomputable def solver_safety_wit_88 : Prop :=
+noncomputable def solver_safety_wit_89 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH8 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH9 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH10 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH11 : (i >= 3)) (PreH12 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH13 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH14 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH15 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH16 : (j <= INT_MAX)) (PreH17 : (j >= INT_MIN)) (PreH18 : (j = k)) (PreH19 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH20 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH21 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH22 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH23 : (i >= 3)) (PreH24 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH25 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH26 : (k <= INT_MAX)) (PreH27 : (k >= INT_MIN)) (PreH28 : (i <= n)) (PreH29 : (W = (k + 1))) (PreH30 : (2 <= n)) (PreH31 : (n <= 200000)) (PreH32 : (2 <= k)) (PreH33 : (k <= (Zmin (n) (10)))) (PreH34 : ((0 : Int) <= ((n + 1) * W))) (PreH35 : (((n + 1) * W) <= UINT_MAX)) (PreH36 : (2 <= j)) (PreH37 : (j <= k)) (PreH38 : (1 <= i)) (PreH39 : (i <= (n + 1))) (PreH40 : (P082ColumnProgress n k j i dl pl)) (PreH41 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full pref ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) 998244353)) (pl)))
@@ -2202,7 +2217,23 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_89 : Prop :=
+noncomputable def solver_safety_wit_90 : Prop :=
+  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
+forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : ((0 : Int) <= (((i - 2) * W) + k))) (PreH8 : ((((i - 2) * W) + k) < ((n + 1) * W))) (PreH9 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH10 : ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH11 : (i >= 3)) (PreH12 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH13 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH14 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH15 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH16 : (j <= INT_MAX)) (PreH17 : (j >= INT_MIN)) (PreH18 : (j = k)) (PreH19 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH20 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH21 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH22 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH23 : (i >= 3)) (PreH24 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH25 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH26 : (k <= INT_MAX)) (PreH27 : (k >= INT_MIN)) (PreH28 : (i <= n)) (PreH29 : (W = (k + 1))) (PreH30 : (2 <= n)) (PreH31 : (n <= 200000)) (PreH32 : (2 <= k)) (PreH33 : (k <= (Zmin (n) (10)))) (PreH34 : ((0 : Int) <= ((n + 1) * W))) (PreH35 : (((n + 1) * W) <= UINT_MAX)) (PreH36 : (2 <= j)) (PreH37 : (j <= k)) (PreH38 : (1 <= i)) (PreH39 : (i <= (n + 1))) (PreH40 : (P082ColumnProgress n k j i dl pl)) (PreH41 : (P082SemanticProgress n k j i dl pl)) ,
+  (int64Array.full pref ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) 998244353)) (pl)))
+  ** (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "pref" ) )) # Ptr |-> (pref))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_91 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (i < 3)) (PreH8 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH9 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (j <= INT_MAX)) (PreH13 : (j >= INT_MIN)) (PreH14 : (j = k)) (PreH15 : (i < 3)) (PreH16 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH17 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH18 : (k <= INT_MAX)) (PreH19 : (k >= INT_MIN)) (PreH20 : (i <= n)) (PreH21 : (W = (k + 1))) (PreH22 : (2 <= n)) (PreH23 : (n <= 200000)) (PreH24 : (2 <= k)) (PreH25 : (k <= (Zmin (n) (10)))) (PreH26 : ((0 : Int) <= ((n + 1) * W))) (PreH27 : (((n + 1) * W) <= UINT_MAX)) (PreH28 : (2 <= j)) (PreH29 : (j <= k)) (PreH30 : (1 <= i)) (PreH31 : (i <= (n + 1))) (PreH32 : (P082ColumnProgress n k j i dl pl)) (PreH33 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full pref ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) 998244353)) (pl)))
@@ -2218,7 +2249,23 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_90 : Prop :=
+noncomputable def solver_safety_wit_92 : Prop :=
+  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
+forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (i < 3)) (PreH8 : ((0 : Int) <= (((i - 1) * W) + k))) (PreH9 : ((((i - 1) * W) + k) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (j <= INT_MAX)) (PreH13 : (j >= INT_MIN)) (PreH14 : (j = k)) (PreH15 : (i < 3)) (PreH16 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH17 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH18 : (k <= INT_MAX)) (PreH19 : (k >= INT_MIN)) (PreH20 : (i <= n)) (PreH21 : (W = (k + 1))) (PreH22 : (2 <= n)) (PreH23 : (n <= 200000)) (PreH24 : (2 <= k)) (PreH25 : (k <= (Zmin (n) (10)))) (PreH26 : ((0 : Int) <= ((n + 1) * W))) (PreH27 : (((n + 1) * W) <= UINT_MAX)) (PreH28 : (2 <= j)) (PreH29 : (j <= k)) (PreH30 : (1 <= i)) (PreH31 : (i <= (n + 1))) (PreH32 : (P082ColumnProgress n k j i dl pl)) (PreH33 : (P082SemanticProgress n k j i dl pl)) ,
+  (int64Array.full pref ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) 998244353)) (pl)))
+  ** (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "pref" ) )) # Ptr |-> (pref))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_93 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full pref ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) 998244353)) (pl)))
@@ -2234,7 +2281,23 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_91 : Prop :=
+noncomputable def solver_safety_wit_94 : Prop :=
+  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
+forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) <= 9223372036854775807)) (PreH6 : (((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : ((0 : Int) <= (((i - 2) * W) + (j - 1)))) (PreH9 : ((((i - 2) * W) + (j - 1)) < ((n + 1) * W))) (PreH10 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH11 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH12 : (i >= 3)) (PreH13 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH14 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH15 : (k <= INT_MAX)) (PreH16 : (k >= INT_MIN)) (PreH17 : (i <= n)) (PreH18 : (W = (k + 1))) (PreH19 : (2 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (2 <= k)) (PreH22 : (k <= (Zmin (n) (10)))) (PreH23 : ((0 : Int) <= ((n + 1) * W))) (PreH24 : (((n + 1) * W) <= UINT_MAX)) (PreH25 : (2 <= j)) (PreH26 : (j <= k)) (PreH27 : (1 <= i)) (PreH28 : (i <= (n + 1))) (PreH29 : (P082ColumnProgress n k j i dl pl)) (PreH30 : (P082SemanticProgress n k j i dl pl)) ,
+  (int64Array.full pref ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) 998244353)) (pl)))
+  ** (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "pref" ) )) # Ptr |-> (pref))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_95 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
   (int64Array.full pref ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) 998244353)) (pl)))
@@ -2250,7 +2313,23 @@ forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_92 : Prop :=
+noncomputable def solver_safety_wit_96 : Prop :=
+  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
+forall (PreH1 : ((0 : Int) <= (((i - 1) * W) + j))) (PreH2 : ((((i - 1) * W) + j) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= ((i * W) + j))) (PreH4 : (((i * W) + j) < ((n + 1) * W))) (PreH5 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (j ≠ k)) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= (((i - 1) * W) + (j - 1)))) (PreH10 : ((((i - 1) * W) + (j - 1)) < ((n + 1) * W))) (PreH11 : (k <= INT_MAX)) (PreH12 : (k >= INT_MIN)) (PreH13 : (i <= n)) (PreH14 : (W = (k + 1))) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (2 <= k)) (PreH18 : (k <= (Zmin (n) (10)))) (PreH19 : ((0 : Int) <= ((n + 1) * W))) (PreH20 : (((n + 1) * W) <= UINT_MAX)) (PreH21 : (2 <= j)) (PreH22 : (j <= k)) (PreH23 : (1 <= i)) (PreH24 : (i <= (n + 1))) (PreH25 : (P082ColumnProgress n k j i dl pl)) (PreH26 : (P082SemanticProgress n k j i dl pl)) ,
+  (int64Array.full pref ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Znth (((i - 1) * W) + j) pl (0 : Int)) + (Znth ((i * W) + j) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) 998244353)) (dl)) (0 : Int))) 998244353)) (pl)))
+  ** (int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) 998244353)) (dl)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** ((( &( "pref" ) )) # Ptr |-> (pref))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_97 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (W = (k + 1))) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (2 <= k)) (PreH6 : (k <= (Zmin (n) (10)))) (PreH7 : ((0 : Int) <= ((n + 1) * W))) (PreH8 : (((n + 1) * W) <= UINT_MAX)) (PreH9 : (2 <= j)) (PreH10 : (j <= k)) (PreH11 : (1 <= i)) (PreH12 : (i <= (n + 1))) (PreH13 : (P082ColumnProgress n k j i dl pl)) (PreH14 : (P082SemanticProgress n k j i dl pl)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2265,7 +2344,22 @@ forall (PreH1 : (i > n)) (PreH2 : (W = (k + 1))) (PreH3 : (2 <= n)) (PreH4 : (n 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_93 : Prop :=
+noncomputable def solver_safety_wit_98 : Prop :=
+  forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (i : Int) (dp : Int) (pref : Int) ,
+forall (PreH1 : (i > n)) (PreH2 : (W = (k + 1))) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (2 <= k)) (PreH6 : (k <= (Zmin (n) (10)))) (PreH7 : ((0 : Int) <= ((n + 1) * W))) (PreH8 : (((n + 1) * W) <= UINT_MAX)) (PreH9 : (2 <= j)) (PreH10 : (j <= k)) (PreH11 : (1 <= i)) (PreH12 : (i <= (n + 1))) (PreH13 : (P082ColumnProgress n k j i dl pl)) (PreH14 : (P082SemanticProgress n k j i dl pl)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "W" ) )) # Int |-> (W))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "dp" ) )) # Ptr |-> (dp))
+  ** (int64Array.full dp ((n + 1) * W) dl)
+  ** ((( &( "pref" ) )) # Ptr |-> (pref))
+  ** (int64Array.full pref ((n + 1) * W) pl)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_99 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= ((n * W) + k))) (PreH2 : (((n * W) + k) < ((n + 1) * W))) (PreH3 : (j > k)) (PreH4 : (W = (k + 1))) (PreH5 : (2 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (2 <= k)) (PreH8 : (k <= (Zmin (n) (10)))) (PreH9 : ((0 : Int) <= ((n + 1) * W))) (PreH10 : (((n + 1) * W) <= UINT_MAX)) (PreH11 : (2 <= j)) (PreH12 : (j <= (k + 1))) (PreH13 : (P082ColumnsState n k j dl pl)) (PreH14 : (P082SemanticColumns n k j dl pl)) ,
   (int64Array.full dp ((n + 1) * W) dl)
@@ -2280,7 +2374,7 @@ forall (PreH1 : ((0 : Int) <= ((n * W) + k))) (PreH2 : (((n * W) + k) < ((n + 1)
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_94 : Prop :=
+noncomputable def solver_safety_wit_100 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : (n < 2)) (PreH2 : ((0 : Int) <= ((n * W) + k))) (PreH3 : (((n * W) + k) < ((n + 1) * W))) (PreH4 : (j > k)) (PreH5 : (W = (k + 1))) (PreH6 : (2 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (2 <= k)) (PreH9 : (k <= (Zmin (n) (10)))) (PreH10 : ((0 : Int) <= ((n + 1) * W))) (PreH11 : (((n + 1) * W) <= UINT_MAX)) (PreH12 : (2 <= j)) (PreH13 : (j <= (k + 1))) (PreH14 : (P082ColumnsState n k j dl pl)) (PreH15 : (P082SemanticColumns n k j dl pl)) ,
   (int64Array.full dp ((n + 1) * W) dl)
@@ -2294,7 +2388,7 @@ forall (PreH1 : (n < 2)) (PreH2 : ((0 : Int) <= ((n * W) + k))) (PreH3 : (((n * 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_95 : Prop :=
+noncomputable def solver_safety_wit_101 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * W) + (k - 1)) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((n - 2) * W) + k))) (PreH4 : ((((n - 2) * W) + k) < ((n + 1) * W))) (PreH5 : ((Znth ((n * W) + k) dl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth ((n * W) + k) dl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (n >= 2)) (PreH8 : ((0 : Int) <= ((n * W) + k))) (PreH9 : (((n * W) + k) < ((n + 1) * W))) (PreH10 : (j > k)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= (k + 1))) (PreH20 : (P082ColumnsState n k j dl pl)) (PreH21 : (P082SemanticColumns n k j dl pl)) ,
   (int64Array.full dp ((n + 1) * W) dl)
@@ -2309,7 +2403,7 @@ forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * 
   “ (((((Znth ((n * W) + k) dl (0 : Int)) + (Znth (((n - 2) * W) + (k - 1)) dl (0 : Int))) + (Znth (((n - 2) * W) + k) dl (0 : Int))) ≠ (-9223372036854775808)) ∨ (998244353 ≠ (-1))) ” &&
   “ (998244353 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_96 : Prop :=
+noncomputable def solver_safety_wit_102 : Prop :=
   (
 forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * W) + (k - 1)) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((n - 2) * W) + k))) (PreH4 : ((((n - 2) * W) + k) < ((n + 1) * W))) (PreH5 : ((Znth ((n * W) + k) dl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth ((n * W) + k) dl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (n >= 2)) (PreH8 : ((0 : Int) <= ((n * W) + k))) (PreH9 : (((n * W) + k) < ((n + 1) * W))) (PreH10 : (j > k)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= (k + 1))) (PreH20 : (P082ColumnsState n k j dl pl)) (PreH21 : (P082SemanticColumns n k j dl pl)) ,
@@ -2341,7 +2435,7 @@ forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * 
   “ ((-9223372036854775808) <= (((Znth ((n * W) + k) dl (0 : Int)) + (Znth (((n - 2) * W) + (k - 1)) dl (0 : Int))) + (Znth (((n - 2) * W) + k) dl (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_96_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_102_split_goal_1 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * W) + (k - 1)) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((n - 2) * W) + k))) (PreH4 : ((((n - 2) * W) + k) < ((n + 1) * W))) (PreH5 : ((Znth ((n * W) + k) dl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth ((n * W) + k) dl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (n >= 2)) (PreH8 : ((0 : Int) <= ((n * W) + k))) (PreH9 : (((n * W) + k) < ((n + 1) * W))) (PreH10 : (j > k)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= (k + 1))) (PreH20 : (P082ColumnsState n k j dl pl)) (PreH21 : (P082SemanticColumns n k j dl pl)) ,
   (int64Array.full dp ((n + 1) * W) dl)
@@ -2355,7 +2449,7 @@ forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * 
 |--
   “ ((((Znth ((n * W) + k) dl (0 : Int)) + (Znth (((n - 2) * W) + (k - 1)) dl (0 : Int))) + (Znth (((n - 2) * W) + k) dl (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_96_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_102_split_goal_2 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * W) + (k - 1)) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((n - 2) * W) + k))) (PreH4 : ((((n - 2) * W) + k) < ((n + 1) * W))) (PreH5 : ((Znth ((n * W) + k) dl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth ((n * W) + k) dl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (n >= 2)) (PreH8 : ((0 : Int) <= ((n * W) + k))) (PreH9 : (((n * W) + k) < ((n + 1) * W))) (PreH10 : (j > k)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= (k + 1))) (PreH20 : (P082ColumnsState n k j dl pl)) (PreH21 : (P082SemanticColumns n k j dl pl)) ,
   (int64Array.full dp ((n + 1) * W) dl)
@@ -2369,7 +2463,7 @@ forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * 
 |--
   “ ((-9223372036854775808) <= (((Znth ((n * W) + k) dl (0 : Int)) + (Znth (((n - 2) * W) + (k - 1)) dl (0 : Int))) + (Znth (((n - 2) * W) + k) dl (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_97 : Prop :=
+noncomputable def solver_safety_wit_103 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * W) + (k - 1)) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((n - 2) * W) + k))) (PreH4 : ((((n - 2) * W) + k) < ((n + 1) * W))) (PreH5 : ((Znth ((n * W) + k) dl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth ((n * W) + k) dl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (n >= 2)) (PreH8 : ((0 : Int) <= ((n * W) + k))) (PreH9 : (((n * W) + k) < ((n + 1) * W))) (PreH10 : (j > k)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= (k + 1))) (PreH20 : (P082ColumnsState n k j dl pl)) (PreH21 : (P082SemanticColumns n k j dl pl)) ,
   (int64Array.full dp ((n + 1) * W) dl)
@@ -2384,7 +2478,7 @@ forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * 
   “ ((n - 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 2)) ”
 
-noncomputable def solver_safety_wit_98 : Prop :=
+noncomputable def solver_safety_wit_104 : Prop :=
   (
 forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * W) + (k - 1)) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((n - 2) * W) + k))) (PreH4 : ((((n - 2) * W) + k) < ((n + 1) * W))) (PreH5 : ((Znth ((n * W) + k) dl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth ((n * W) + k) dl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (n >= 2)) (PreH8 : ((0 : Int) <= ((n * W) + k))) (PreH9 : (((n * W) + k) < ((n + 1) * W))) (PreH10 : (j > k)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= (k + 1))) (PreH20 : (P082ColumnsState n k j dl pl)) (PreH21 : (P082SemanticColumns n k j dl pl)) ,
@@ -2416,7 +2510,7 @@ forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * 
   “ ((-9223372036854775808) <= ((Znth ((n * W) + k) dl (0 : Int)) + (Znth (((n - 2) * W) + (k - 1)) dl (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_98_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_104_split_goal_1 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * W) + (k - 1)) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((n - 2) * W) + k))) (PreH4 : ((((n - 2) * W) + k) < ((n + 1) * W))) (PreH5 : ((Znth ((n * W) + k) dl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth ((n * W) + k) dl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (n >= 2)) (PreH8 : ((0 : Int) <= ((n * W) + k))) (PreH9 : (((n * W) + k) < ((n + 1) * W))) (PreH10 : (j > k)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= (k + 1))) (PreH20 : (P082ColumnsState n k j dl pl)) (PreH21 : (P082SemanticColumns n k j dl pl)) ,
   (int64Array.full dp ((n + 1) * W) dl)
@@ -2430,7 +2524,7 @@ forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * 
 |--
   “ (((Znth ((n * W) + k) dl (0 : Int)) + (Znth (((n - 2) * W) + (k - 1)) dl (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_98_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_104_split_goal_2 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * W) + (k - 1)) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((n - 2) * W) + k))) (PreH4 : ((((n - 2) * W) + k) < ((n + 1) * W))) (PreH5 : ((Znth ((n * W) + k) dl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth ((n * W) + k) dl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (n >= 2)) (PreH8 : ((0 : Int) <= ((n * W) + k))) (PreH9 : (((n * W) + k) < ((n + 1) * W))) (PreH10 : (j > k)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= (k + 1))) (PreH20 : (P082ColumnsState n k j dl pl)) (PreH21 : (P082SemanticColumns n k j dl pl)) ,
   (int64Array.full dp ((n + 1) * W) dl)
@@ -2444,7 +2538,7 @@ forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * 
 |--
   “ ((-9223372036854775808) <= ((Znth ((n * W) + k) dl (0 : Int)) + (Znth (((n - 2) * W) + (k - 1)) dl (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_99 : Prop :=
+noncomputable def solver_safety_wit_105 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * W) + (k - 1)) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((n - 2) * W) + k))) (PreH4 : ((((n - 2) * W) + k) < ((n + 1) * W))) (PreH5 : ((Znth ((n * W) + k) dl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth ((n * W) + k) dl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (n >= 2)) (PreH8 : ((0 : Int) <= ((n * W) + k))) (PreH9 : (((n * W) + k) < ((n + 1) * W))) (PreH10 : (j > k)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= (k + 1))) (PreH20 : (P082ColumnsState n k j dl pl)) (PreH21 : (P082SemanticColumns n k j dl pl)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2459,7 +2553,7 @@ forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * 
   “ ((k - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k - 1)) ”
 
-noncomputable def solver_safety_wit_100 : Prop :=
+noncomputable def solver_safety_wit_106 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * W) + (k - 1)) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((n - 2) * W) + k))) (PreH4 : ((((n - 2) * W) + k) < ((n + 1) * W))) (PreH5 : ((Znth ((n * W) + k) dl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth ((n * W) + k) dl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (n >= 2)) (PreH8 : ((0 : Int) <= ((n * W) + k))) (PreH9 : (((n * W) + k) < ((n + 1) * W))) (PreH10 : (j > k)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= (k + 1))) (PreH20 : (P082ColumnsState n k j dl pl)) (PreH21 : (P082SemanticColumns n k j dl pl)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2474,7 +2568,7 @@ forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * 
   “ ((n - 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 2)) ”
 
-noncomputable def solver_safety_wit_101 : Prop :=
+noncomputable def solver_safety_wit_107 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * W) + (k - 1)) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((n - 2) * W) + k))) (PreH4 : ((((n - 2) * W) + k) < ((n + 1) * W))) (PreH5 : ((Znth ((n * W) + k) dl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth ((n * W) + k) dl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (n >= 2)) (PreH8 : ((0 : Int) <= ((n * W) + k))) (PreH9 : (((n * W) + k) < ((n + 1) * W))) (PreH10 : (j > k)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= (k + 1))) (PreH20 : (P082ColumnsState n k j dl pl)) (PreH21 : (P082SemanticColumns n k j dl pl)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2489,7 +2583,7 @@ forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_102 : Prop :=
+noncomputable def solver_safety_wit_108 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * W) + (k - 1)) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((n - 2) * W) + k))) (PreH4 : ((((n - 2) * W) + k) < ((n + 1) * W))) (PreH5 : ((Znth ((n * W) + k) dl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth ((n * W) + k) dl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (n >= 2)) (PreH8 : ((0 : Int) <= ((n * W) + k))) (PreH9 : (((n * W) + k) < ((n + 1) * W))) (PreH10 : (j > k)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= (k + 1))) (PreH20 : (P082ColumnsState n k j dl pl)) (PreH21 : (P082SemanticColumns n k j dl pl)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2504,7 +2598,7 @@ forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_103 : Prop :=
+noncomputable def solver_safety_wit_109 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * W) + (k - 1)) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((n - 2) * W) + k))) (PreH4 : ((((n - 2) * W) + k) < ((n + 1) * W))) (PreH5 : ((Znth ((n * W) + k) dl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth ((n * W) + k) dl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (n >= 2)) (PreH8 : ((0 : Int) <= ((n * W) + k))) (PreH9 : (((n * W) + k) < ((n + 1) * W))) (PreH10 : (j > k)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= (k + 1))) (PreH20 : (P082ColumnsState n k j dl pl)) (PreH21 : (P082SemanticColumns n k j dl pl)) ,
   (int64Array.full dp ((n + 1) * W) dl)
@@ -2519,7 +2613,7 @@ forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_104 : Prop :=
+noncomputable def solver_safety_wit_110 : Prop :=
   forall (n : Int) (k : Int) (dl : (List Int)) (pl : (List Int)) (W : Int) (j : Int) (dp : Int) (pref : Int) ,
 forall (PreH1 : ((0 : Int) <= (((n - 2) * W) + (k - 1)))) (PreH2 : ((((n - 2) * W) + (k - 1)) < ((n + 1) * W))) (PreH3 : ((0 : Int) <= (((n - 2) * W) + k))) (PreH4 : ((((n - 2) * W) + k) < ((n + 1) * W))) (PreH5 : ((Znth ((n * W) + k) dl (0 : Int)) <= 9223372036854775807)) (PreH6 : ((Znth ((n * W) + k) dl (0 : Int)) >= (-9223372036854775808))) (PreH7 : (n >= 2)) (PreH8 : ((0 : Int) <= ((n * W) + k))) (PreH9 : (((n * W) + k) < ((n + 1) * W))) (PreH10 : (j > k)) (PreH11 : (W = (k + 1))) (PreH12 : (2 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (2 <= k)) (PreH15 : (k <= (Zmin (n) (10)))) (PreH16 : ((0 : Int) <= ((n + 1) * W))) (PreH17 : (((n + 1) * W) <= UINT_MAX)) (PreH18 : (2 <= j)) (PreH19 : (j <= (k + 1))) (PreH20 : (P082ColumnsState n k j dl pl)) (PreH21 : (P082SemanticColumns n k j dl pl)) ,
   (int64Array.full dp ((n + 1) * W) dl)
@@ -5186,54 +5280,54 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
   proof_of_solver_safety_wit_24 : solver_safety_wit_24
   proof_of_solver_safety_wit_25 : solver_safety_wit_25
-  proof_of_solver_safety_wit_27 : solver_safety_wit_27
+  proof_of_solver_safety_wit_26 : solver_safety_wit_26
   proof_of_solver_safety_wit_28 : solver_safety_wit_28
   proof_of_solver_safety_wit_29 : solver_safety_wit_29
   proof_of_solver_safety_wit_30 : solver_safety_wit_30
-  proof_of_solver_safety_wit_32 : solver_safety_wit_32
+  proof_of_solver_safety_wit_31 : solver_safety_wit_31
   proof_of_solver_safety_wit_33 : solver_safety_wit_33
-  proof_of_solver_safety_wit_35 : solver_safety_wit_35
+  proof_of_solver_safety_wit_34 : solver_safety_wit_34
   proof_of_solver_safety_wit_36 : solver_safety_wit_36
   proof_of_solver_safety_wit_37 : solver_safety_wit_37
   proof_of_solver_safety_wit_38 : solver_safety_wit_38
   proof_of_solver_safety_wit_39 : solver_safety_wit_39
   proof_of_solver_safety_wit_40 : solver_safety_wit_40
-  proof_of_solver_safety_wit_42 : solver_safety_wit_42
+  proof_of_solver_safety_wit_41 : solver_safety_wit_41
   proof_of_solver_safety_wit_43 : solver_safety_wit_43
   proof_of_solver_safety_wit_44 : solver_safety_wit_44
-  proof_of_solver_safety_wit_46 : solver_safety_wit_46
+  proof_of_solver_safety_wit_45 : solver_safety_wit_45
   proof_of_solver_safety_wit_47 : solver_safety_wit_47
   proof_of_solver_safety_wit_48 : solver_safety_wit_48
   proof_of_solver_safety_wit_49 : solver_safety_wit_49
   proof_of_solver_safety_wit_50 : solver_safety_wit_50
-  proof_of_solver_safety_wit_52 : solver_safety_wit_52
+  proof_of_solver_safety_wit_51 : solver_safety_wit_51
   proof_of_solver_safety_wit_53 : solver_safety_wit_53
   proof_of_solver_safety_wit_54 : solver_safety_wit_54
   proof_of_solver_safety_wit_55 : solver_safety_wit_55
   proof_of_solver_safety_wit_56 : solver_safety_wit_56
-  proof_of_solver_safety_wit_58 : solver_safety_wit_58
+  proof_of_solver_safety_wit_57 : solver_safety_wit_57
   proof_of_solver_safety_wit_59 : solver_safety_wit_59
   proof_of_solver_safety_wit_60 : solver_safety_wit_60
   proof_of_solver_safety_wit_61 : solver_safety_wit_61
   proof_of_solver_safety_wit_62 : solver_safety_wit_62
-  proof_of_solver_safety_wit_64 : solver_safety_wit_64
+  proof_of_solver_safety_wit_63 : solver_safety_wit_63
   proof_of_solver_safety_wit_65 : solver_safety_wit_65
   proof_of_solver_safety_wit_66 : solver_safety_wit_66
   proof_of_solver_safety_wit_67 : solver_safety_wit_67
   proof_of_solver_safety_wit_68 : solver_safety_wit_68
-  proof_of_solver_safety_wit_70 : solver_safety_wit_70
+  proof_of_solver_safety_wit_69 : solver_safety_wit_69
   proof_of_solver_safety_wit_71 : solver_safety_wit_71
   proof_of_solver_safety_wit_72 : solver_safety_wit_72
   proof_of_solver_safety_wit_73 : solver_safety_wit_73
-  proof_of_solver_safety_wit_75 : solver_safety_wit_75
+  proof_of_solver_safety_wit_74 : solver_safety_wit_74
   proof_of_solver_safety_wit_76 : solver_safety_wit_76
   proof_of_solver_safety_wit_77 : solver_safety_wit_77
   proof_of_solver_safety_wit_78 : solver_safety_wit_78
-  proof_of_solver_safety_wit_80 : solver_safety_wit_80
+  proof_of_solver_safety_wit_79 : solver_safety_wit_79
   proof_of_solver_safety_wit_81 : solver_safety_wit_81
   proof_of_solver_safety_wit_82 : solver_safety_wit_82
   proof_of_solver_safety_wit_83 : solver_safety_wit_83
-  proof_of_solver_safety_wit_85 : solver_safety_wit_85
+  proof_of_solver_safety_wit_84 : solver_safety_wit_84
   proof_of_solver_safety_wit_86 : solver_safety_wit_86
   proof_of_solver_safety_wit_87 : solver_safety_wit_87
   proof_of_solver_safety_wit_88 : solver_safety_wit_88
@@ -5244,13 +5338,19 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_93 : solver_safety_wit_93
   proof_of_solver_safety_wit_94 : solver_safety_wit_94
   proof_of_solver_safety_wit_95 : solver_safety_wit_95
+  proof_of_solver_safety_wit_96 : solver_safety_wit_96
   proof_of_solver_safety_wit_97 : solver_safety_wit_97
+  proof_of_solver_safety_wit_98 : solver_safety_wit_98
   proof_of_solver_safety_wit_99 : solver_safety_wit_99
   proof_of_solver_safety_wit_100 : solver_safety_wit_100
   proof_of_solver_safety_wit_101 : solver_safety_wit_101
-  proof_of_solver_safety_wit_102 : solver_safety_wit_102
   proof_of_solver_safety_wit_103 : solver_safety_wit_103
-  proof_of_solver_safety_wit_104 : solver_safety_wit_104
+  proof_of_solver_safety_wit_105 : solver_safety_wit_105
+  proof_of_solver_safety_wit_106 : solver_safety_wit_106
+  proof_of_solver_safety_wit_107 : solver_safety_wit_107
+  proof_of_solver_safety_wit_108 : solver_safety_wit_108
+  proof_of_solver_safety_wit_109 : solver_safety_wit_109
+  proof_of_solver_safety_wit_110 : solver_safety_wit_110
   proof_of_solver_entail_wit_11_1 : solver_entail_wit_11_1
   proof_of_solver_entail_wit_11_2 : solver_entail_wit_11_2
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
@@ -5286,20 +5386,20 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_31 : solver_partial_solve_wit_31
   proof_of_solver_safety_wit_1 : solver_safety_wit_1
   proof_of_solver_safety_wit_12 : solver_safety_wit_12
-  proof_of_solver_safety_wit_26 : solver_safety_wit_26
-  proof_of_solver_safety_wit_31 : solver_safety_wit_31
-  proof_of_solver_safety_wit_34 : solver_safety_wit_34
-  proof_of_solver_safety_wit_41 : solver_safety_wit_41
-  proof_of_solver_safety_wit_45 : solver_safety_wit_45
-  proof_of_solver_safety_wit_51 : solver_safety_wit_51
-  proof_of_solver_safety_wit_57 : solver_safety_wit_57
-  proof_of_solver_safety_wit_63 : solver_safety_wit_63
-  proof_of_solver_safety_wit_69 : solver_safety_wit_69
-  proof_of_solver_safety_wit_74 : solver_safety_wit_74
-  proof_of_solver_safety_wit_79 : solver_safety_wit_79
-  proof_of_solver_safety_wit_84 : solver_safety_wit_84
-  proof_of_solver_safety_wit_96 : solver_safety_wit_96
-  proof_of_solver_safety_wit_98 : solver_safety_wit_98
+  proof_of_solver_safety_wit_27 : solver_safety_wit_27
+  proof_of_solver_safety_wit_32 : solver_safety_wit_32
+  proof_of_solver_safety_wit_35 : solver_safety_wit_35
+  proof_of_solver_safety_wit_42 : solver_safety_wit_42
+  proof_of_solver_safety_wit_46 : solver_safety_wit_46
+  proof_of_solver_safety_wit_52 : solver_safety_wit_52
+  proof_of_solver_safety_wit_58 : solver_safety_wit_58
+  proof_of_solver_safety_wit_64 : solver_safety_wit_64
+  proof_of_solver_safety_wit_70 : solver_safety_wit_70
+  proof_of_solver_safety_wit_75 : solver_safety_wit_75
+  proof_of_solver_safety_wit_80 : solver_safety_wit_80
+  proof_of_solver_safety_wit_85 : solver_safety_wit_85
+  proof_of_solver_safety_wit_102 : solver_safety_wit_102
+  proof_of_solver_safety_wit_104 : solver_safety_wit_104
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

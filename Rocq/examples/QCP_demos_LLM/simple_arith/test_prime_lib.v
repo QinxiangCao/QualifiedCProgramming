@@ -1,7 +1,6 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.ZArith.Zquot.
-Require Export Coq.ZArith.Znumtheory.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import ZArith Zquot.
+From Stdlib Require Export Znumtheory.
+From Stdlib Require Import Lia.
 
 Local Open Scope Z_scope.
 

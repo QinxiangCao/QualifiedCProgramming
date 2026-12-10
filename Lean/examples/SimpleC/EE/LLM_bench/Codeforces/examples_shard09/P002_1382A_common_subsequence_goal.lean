@@ -146,6 +146,21 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
 noncomputable def solver_safety_wit_5 : Prop :=
   forall (left : (List Int)) (right : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (seen_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 1000)) (PreH6 : (n = ((@Zlength Int) (left)))) (PreH7 : (m = ((@Zlength Int) (right)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k left (0 : Int))) ∧ ((Znth k left (0 : Int)) <= 1000)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k right (0 : Int))) ∧ ((Znth k right (0 : Int)) <= 1000)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (((@Zlength Int) (seen_l)) = 1001)) (PreH13 : forall (v : Int), ((((0 : Int) <= v) ∧ (v < 1001)) -> (((Znth v seen_l (0 : Int)) = (0 : Int)) ∨ ((Znth v seen_l (0 : Int)) = 1)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((Znth (Znth k left (0 : Int)) seen_l (0 : Int)) = 1))) (PreH15 : forall (v : Int), (((((0 : Int) <= v) ∧ (v < 1001)) ∧ ((Znth v seen_l (0 : Int)) = 1)) -> exists (k : Int), ((((0 : Int) <= k) ∧ (k < i)) ∧ ((Znth k left (0 : Int)) = v)))) ,
+  (charArray.full ( &( "seen" ) ) 1001 ((@replace_Znth Int) ((Znth i left (0 : Int))) (1) (seen_l)))
+  ** (intArray.full a n left)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full b m right)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_6 : Prop :=
+  forall (left : (List Int)) (right : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (seen_l : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 1000)) (PreH6 : (n = ((@Zlength Int) (left)))) (PreH7 : (m = ((@Zlength Int) (right)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k left (0 : Int))) ∧ ((Znth k left (0 : Int)) <= 1000)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k right (0 : Int))) ∧ ((Znth k right (0 : Int)) <= 1000)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (((@Zlength Int) (seen_l)) = 1001)) (PreH13 : forall (v : Int), ((((0 : Int) <= v) ∧ (v < 1001)) -> (((Znth v seen_l (0 : Int)) = (0 : Int)) ∨ ((Znth v seen_l (0 : Int)) = 1)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((Znth (Znth k left (0 : Int)) seen_l (0 : Int)) = 1))) (PreH15 : forall (v : Int), (((((0 : Int) <= v) ∧ (v < 1001)) ∧ ((Znth v seen_l (0 : Int)) = 1)) -> exists (k : Int), ((((0 : Int) <= k) ∧ (k < i)) ∧ ((Znth k left (0 : Int)) = v)))) ,
   (intArray.full a n left)
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -158,7 +173,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (left : (List Int)) (right : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (seen_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 1000)) (PreH6 : (n = ((@Zlength Int) (left)))) (PreH7 : (m = ((@Zlength Int) (right)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k left (0 : Int))) ∧ ((Znth k left (0 : Int)) <= 1000)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k right (0 : Int))) ∧ ((Znth k right (0 : Int)) <= 1000)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (((@Zlength Int) (seen_l)) = 1001)) (PreH13 : forall (v : Int), ((((0 : Int) <= v) ∧ (v < 1001)) -> (((Znth v seen_l (0 : Int)) = (0 : Int)) ∨ ((Znth v seen_l (0 : Int)) = 1)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((Znth (Znth k left (0 : Int)) seen_l (0 : Int)) = 1))) (PreH15 : forall (v : Int), (((((0 : Int) <= v) ∧ (v < 1001)) ∧ ((Znth v seen_l (0 : Int)) = 1)) -> exists (k : Int), ((((0 : Int) <= k) ∧ (k < i)) ∧ ((Znth k left (0 : Int)) = v)))) ,
   ((( &( "j" ) )) # Int |->_)
@@ -173,7 +188,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (left : (List Int)) (right : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (seen_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j >= m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 1000)) (PreH6 : (n = ((@Zlength Int) (left)))) (PreH7 : (m = ((@Zlength Int) (right)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k left (0 : Int))) ∧ ((Znth k left (0 : Int)) <= 1000)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k right (0 : Int))) ∧ ((Znth k right (0 : Int)) <= 1000)))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= m)) (PreH12 : (((@Zlength Int) (seen_l)) = 1001)) (PreH13 : forall (v : Int), ((((0 : Int) <= v) ∧ (v < 1001)) -> (((Znth v seen_l (0 : Int)) = (0 : Int)) ∨ ((Znth v seen_l (0 : Int)) = 1)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((Znth (Znth k left (0 : Int)) seen_l (0 : Int)) = 1))) (PreH15 : forall (v : Int), (((((0 : Int) <= v) ∧ (v < 1001)) ∧ ((Znth v seen_l (0 : Int)) = 1)) -> exists (k : Int), ((((0 : Int) <= k) ∧ (k < n)) ∧ ((Znth k left (0 : Int)) = v)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < j)) -> ((Znth (Znth k right (0 : Int)) seen_l (0 : Int)) = (0 : Int)))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -187,7 +202,7 @@ forall (PreH1 : (j >= m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (left : (List Int)) (right : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (seen_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 1000)) (PreH6 : (n = ((@Zlength Int) (left)))) (PreH7 : (m = ((@Zlength Int) (right)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k left (0 : Int))) ∧ ((Znth k left (0 : Int)) <= 1000)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k right (0 : Int))) ∧ ((Znth k right (0 : Int)) <= 1000)))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= m)) (PreH12 : (((@Zlength Int) (seen_l)) = 1001)) (PreH13 : forall (v : Int), ((((0 : Int) <= v) ∧ (v < 1001)) -> (((Znth v seen_l (0 : Int)) = (0 : Int)) ∨ ((Znth v seen_l (0 : Int)) = 1)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((Znth (Znth k left (0 : Int)) seen_l (0 : Int)) = 1))) (PreH15 : forall (v : Int), (((((0 : Int) <= v) ∧ (v < 1001)) ∧ ((Znth v seen_l (0 : Int)) = 1)) -> exists (k : Int), ((((0 : Int) <= k) ∧ (k < n)) ∧ ((Znth k left (0 : Int)) = v)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < j)) -> ((Znth (Znth k right (0 : Int)) seen_l (0 : Int)) = (0 : Int)))) (PreH17 : ((Znth (Znth j right (0 : Int)) seen_l (0 : Int)) = (0 : Int))) ,
   (charArray.full ( &( "seen" ) ) 1001 seen_l)
@@ -201,6 +216,21 @@ forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
 |--
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
+
+noncomputable def solver_safety_wit_10 : Prop :=
+  forall (left : (List Int)) (right : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (seen_l : (List Int)) (j : Int) ,
+forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 1000)) (PreH6 : (n = ((@Zlength Int) (left)))) (PreH7 : (m = ((@Zlength Int) (right)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k left (0 : Int))) ∧ ((Znth k left (0 : Int)) <= 1000)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k right (0 : Int))) ∧ ((Znth k right (0 : Int)) <= 1000)))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= m)) (PreH12 : (((@Zlength Int) (seen_l)) = 1001)) (PreH13 : forall (v : Int), ((((0 : Int) <= v) ∧ (v < 1001)) -> (((Znth v seen_l (0 : Int)) = (0 : Int)) ∨ ((Znth v seen_l (0 : Int)) = 1)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((Znth (Znth k left (0 : Int)) seen_l (0 : Int)) = 1))) (PreH15 : forall (v : Int), (((((0 : Int) <= v) ∧ (v < 1001)) ∧ ((Znth v seen_l (0 : Int)) = 1)) -> exists (k : Int), ((((0 : Int) <= k) ∧ (k < n)) ∧ ((Znth k left (0 : Int)) = v)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < j)) -> ((Znth (Znth k right (0 : Int)) seen_l (0 : Int)) = (0 : Int)))) (PreH17 : ((Znth (Znth j right (0 : Int)) seen_l (0 : Int)) = (0 : Int))) ,
+  (charArray.full ( &( "seen" ) ) 1001 seen_l)
+  ** (intArray.full b m right)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full a n left)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -403,8 +433,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <
   forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((Znth (Znth k left (0 : Int)) seen_l (0 : Int)) = 1))
 
 noncomputable def solver_entail_wit_5 : Prop :=
-  (
-forall (left : (List Int)) (right : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (seen_l : (List Int)) (j : Int) ,
+  forall (left : (List Int)) (right : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (seen_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 1000)) (PreH6 : (n = ((@Zlength Int) (left)))) (PreH7 : (m = ((@Zlength Int) (right)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k left (0 : Int))) ∧ ((Znth k left (0 : Int)) <= 1000)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k right (0 : Int))) ∧ ((Znth k right (0 : Int)) <= 1000)))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= m)) (PreH12 : (((@Zlength Int) (seen_l)) = 1001)) (PreH13 : forall (v : Int), ((((0 : Int) <= v) ∧ (v < 1001)) -> (((Znth v seen_l (0 : Int)) = (0 : Int)) ∨ ((Znth v seen_l (0 : Int)) = 1)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((Znth (Znth k left (0 : Int)) seen_l (0 : Int)) = 1))) (PreH15 : forall (v : Int), (((((0 : Int) <= v) ∧ (v < 1001)) ∧ ((Znth v seen_l (0 : Int)) = 1)) -> exists (k : Int), ((((0 : Int) <= k) ∧ (k < n)) ∧ ((Znth k left (0 : Int)) = v)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < j)) -> ((Znth (Znth k right (0 : Int)) seen_l (0 : Int)) = (0 : Int)))) (PreH17 : ((Znth (Znth j right (0 : Int)) seen_l (0 : Int)) = (0 : Int))) ,
   (charArray.full ( &( "seen" ) ) 1001 seen_l)
   ** (intArray.full b m right)
@@ -429,20 +458,6 @@ forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
   &&  (intArray.full a n left)
   ** (intArray.full b m right)
   ** (charArray.full ( &( "seen" ) ) 1001 seen_l_2)
-) ∨
-(
-forall (left : (List Int)) (right : (List Int)) (n : Int) (m : Int) (seen_l : (List Int)) (j : Int) ,
-forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 1000)) (PreH6 : (n = ((@Zlength Int) (left)))) (PreH7 : (m = ((@Zlength Int) (right)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k left (0 : Int))) ∧ ((Znth k left (0 : Int)) <= 1000)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k right (0 : Int))) ∧ ((Znth k right (0 : Int)) <= 1000)))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= m)) (PreH12 : (((@Zlength Int) (seen_l)) = 1001)) (PreH13 : forall (v : Int), ((((0 : Int) <= v) ∧ (v < 1001)) -> (((Znth v seen_l (0 : Int)) = (0 : Int)) ∨ ((Znth v seen_l (0 : Int)) = 1)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((Znth (Znth k left (0 : Int)) seen_l (0 : Int)) = 1))) (PreH15 : forall (v : Int), (((((0 : Int) <= v) ∧ (v < 1001)) ∧ ((Znth v seen_l (0 : Int)) = 1)) -> exists (k : Int), ((((0 : Int) <= k) ∧ (k < n)) ∧ ((Znth k left (0 : Int)) = v)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < j)) -> ((Znth (Znth k right (0 : Int)) seen_l (0 : Int)) = (0 : Int)))) (PreH17 : ((Znth (Znth j right (0 : Int)) seen_l (0 : Int)) = (0 : Int))) ,
-  TT && emp 
-|--
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < (j + 1))) -> ((Znth (Znth k right (0 : Int)) seen_l (0 : Int)) = (0 : Int))) ”
-  &&  emp
-)
-
-noncomputable def solver_entail_wit_5_split_goal_1 : Prop :=
-  forall (left : (List Int)) (right : (List Int)) (n : Int) (m : Int) (seen_l : (List Int)) (j : Int) ,
-forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 1000)) (PreH6 : (n = ((@Zlength Int) (left)))) (PreH7 : (m = ((@Zlength Int) (right)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k left (0 : Int))) ∧ ((Znth k left (0 : Int)) <= 1000)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k right (0 : Int))) ∧ ((Znth k right (0 : Int)) <= 1000)))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= m)) (PreH12 : (((@Zlength Int) (seen_l)) = 1001)) (PreH13 : forall (v : Int), ((((0 : Int) <= v) ∧ (v < 1001)) -> (((Znth v seen_l (0 : Int)) = (0 : Int)) ∨ ((Znth v seen_l (0 : Int)) = 1)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((Znth (Znth k left (0 : Int)) seen_l (0 : Int)) = 1))) (PreH15 : forall (v : Int), (((((0 : Int) <= v) ∧ (v < 1001)) ∧ ((Znth v seen_l (0 : Int)) = 1)) -> exists (k : Int), ((((0 : Int) <= k) ∧ (k < n)) ∧ ((Znth k left (0 : Int)) = v)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < j)) -> ((Znth (Znth k right (0 : Int)) seen_l (0 : Int)) = (0 : Int)))) (PreH17 : ((Znth (Znth j right (0 : Int)) seen_l (0 : Int)) = (0 : Int))) ,
-  forall (k : Int), ((((0 : Int) <= k) ∧ (k < (j + 1))) -> ((Znth (Znth k right (0 : Int)) seen_l (0 : Int)) = (0 : Int)))
 
 noncomputable def solver_return_wit_1 : Prop :=
   forall (left : (List Int)) (right : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (seen_l : (List Int)) (j : Int) ,
@@ -656,6 +671,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_6 : solver_safety_wit_6
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
+  proof_of_solver_safety_wit_9 : solver_safety_wit_9
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10
+  proof_of_solver_entail_wit_5 : solver_entail_wit_5
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -666,7 +684,6 @@ structure VC_Correct : Type where
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3
   proof_of_solver_entail_wit_4 : solver_entail_wit_4
-  proof_of_solver_entail_wit_5 : solver_entail_wit_5
   proof_of_solver_return_wit_1 : solver_return_wit_1
   proof_of_solver_return_wit_2 : solver_return_wit_2
 

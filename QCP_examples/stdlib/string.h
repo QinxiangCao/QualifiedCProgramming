@@ -1,6 +1,9 @@
 #include "stddef.h"
 
 /*@ Import Coq Require Import SimpleC.StdLib.string_lib */
+/*@ Import Isabelle imports Strategy_string.Stdlib_StringLib */
+/*@ Printing Isabelle Name store_string := (Stdlib_StringLib.store_string CharArray.full) */
+/*@ Printing Isabelle Name valid_string := Stdlib_StringLib.valid_string */
 /*@ Import Lean import SimpleC.stdlib.string_lib */
 /*@ Printing Lean Name store_string := SimpleC.stdlib.string_lib.store_string */
 /*@ Printing Lean Name valid_string := SimpleC.stdlib.string_lib.valid_string */

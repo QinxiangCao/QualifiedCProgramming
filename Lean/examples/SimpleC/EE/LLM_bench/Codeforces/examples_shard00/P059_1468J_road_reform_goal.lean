@@ -584,8 +584,9 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000
   ** ((( &( "input" ) )) # Ptr |-> (input))
   ** (EdgeArray.full input m roads)
 |--
-  “ ((signed_last_nbits ((1 * (Z.pow (2) (62)))) (64)) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (signed_last_nbits ((1 * (Z.pow (2) (62)))) (64))) ” &&
+  “ ((Z.shiftl 1 62) <= ((Z.pow (2) (63)) - 1)) ” &&
+  “ ((-(Z.pow (2) (63))) <= (Z.shiftl 1 62)) ” &&
+  “ ((0 : Int) <= 1) ” &&
   “ (62 <= 63) ” &&
   “ ((0 : Int) <= 62) ”
 
@@ -865,6 +866,30 @@ forall (PreH1 : (((ztriple_3 ((Znth i roads __default))) - k) < closest)) (PreH2
 noncomputable def solver_safety_wit_8 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (i : Int) (closest : Int) (e : Int) ,
 forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : (((ztriple_3 ((Znth i roads __default))) - k) < closest)) (PreH2 : ((ztriple_3 ((Znth i roads __default))) > k)) (PreH3 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH4 : (Pre n k roads)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < m)) (PreH7 : (ClosestRoadPrefix k roads i closest)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "closest" ) )) # Int64 |-> (((ztriple_3 ((Znth i roads __default))) - k)))
+  ** (EdgeArray.missing_i input i (0 : Int) m roads)
+  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** ((( &( "e" ) )) # Ptr |-> (e))
+  ** (EdgeArray.full e i ((@sublist ((Int × Int) × Int)) ((0 : Int)) (i) (roads)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((m - i) - 1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_9 : Prop :=
+  forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (i : Int) (closest : Int) (e : Int) ,
+forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((k - (ztriple_3 ((Znth i roads __default)))) < closest)) (PreH2 : ((ztriple_3 ((Znth i roads __default))) <= k)) (PreH3 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH4 : (Pre n k roads)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < m)) (PreH7 : (ClosestRoadPrefix k roads i closest)) ,
   ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int |-> (m))
@@ -886,7 +911,31 @@ forall (PreH1 : ((k - (ztriple_3 ((Znth i roads __default)))) < closest)) (PreH2
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
+  forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (i : Int) (closest : Int) (e : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : ((k - (ztriple_3 ((Znth i roads __default)))) < closest)) (PreH2 : ((ztriple_3 ((Znth i roads __default))) <= k)) (PreH3 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH4 : (Pre n k roads)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < m)) (PreH7 : (ClosestRoadPrefix k roads i closest)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "closest" ) )) # Int64 |-> ((k - (ztriple_3 ((Znth i roads __default))))))
+  ** (EdgeArray.missing_i input i (0 : Int) m roads)
+  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** ((( &( "e" ) )) # Ptr |-> (e))
+  ** (EdgeArray.full e i ((@sublist ((Int × Int) × Int)) ((0 : Int)) (i) (roads)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((m - i) - 1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (i : Int) (closest : Int) (e : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (((ztriple_3 ((Znth i roads __default))) - k) >= closest)) (PreH2 : ((ztriple_3 ((Znth i roads __default))) > k)) (PreH3 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH4 : (Pre n k roads)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < m)) (PreH7 : (ClosestRoadPrefix k roads i closest)) ,
@@ -910,7 +959,31 @@ forall (PreH1 : (((ztriple_3 ((Znth i roads __default))) - k) >= closest)) (PreH
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
+  forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (i : Int) (closest : Int) (e : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : (((ztriple_3 ((Znth i roads __default))) - k) >= closest)) (PreH2 : ((ztriple_3 ((Znth i roads __default))) > k)) (PreH3 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH4 : (Pre n k roads)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < m)) (PreH7 : (ClosestRoadPrefix k roads i closest)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "closest" ) )) # Int64 |-> (closest))
+  ** (EdgeArray.missing_i input i (0 : Int) m roads)
+  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** ((( &( "e" ) )) # Ptr |-> (e))
+  ** (EdgeArray.full e i ((@sublist ((Int × Int) × Int)) ((0 : Int)) (i) (roads)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((m - i) - 1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (i : Int) (closest : Int) (e : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((k - (ztriple_3 ((Znth i roads __default)))) >= closest)) (PreH2 : ((ztriple_3 ((Znth i roads __default))) <= k)) (PreH3 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH4 : (Pre n k roads)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < m)) (PreH7 : (ClosestRoadPrefix k roads i closest)) ,
@@ -934,7 +1007,31 @@ forall (PreH1 : ((k - (ztriple_3 ((Znth i roads __default)))) >= closest)) (PreH
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (i : Int) (closest : Int) (e : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : ((k - (ztriple_3 ((Znth i roads __default)))) >= closest)) (PreH2 : ((ztriple_3 ((Znth i roads __default))) <= k)) (PreH3 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH4 : (Pre n k roads)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < m)) (PreH7 : (ClosestRoadPrefix k roads i closest)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "closest" ) )) # Int64 |-> (closest))
+  ** (EdgeArray.missing_i input i (0 : Int) m roads)
+  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** ((( &( "e" ) )) # Ptr |-> (e))
+  ** (EdgeArray.full e i ((@sublist ((Int × Int) × Int)) ((0 : Int)) (i) (roads)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((m - i) - 1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (closest : Int) (e : Int) (sorted : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (RoadSortResult roads sorted sorted_raw order)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 1000000000)) (PreH7 : (Pre n k roads)) (PreH8 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH9 : ((n - 1) <= m)) (PreH10 : ((0 : Int) <= closest)) (PreH11 : (closest <= 1000000000)) (PreH12 : (ClosestRoadPrefix k roads m closest)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -952,7 +1049,7 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (RoadSortResult roads sorted so
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (initialized_parents : (List Int)) (i : Int) (closest : Int) (e : Int) (p : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre n k roads)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH8 : ((n - 1) <= m)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : ((0 : Int) <= closest)) (PreH12 : (closest <= 1000000000)) (PreH13 : (ClosestRoadPrefix k roads m closest)) (PreH14 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH15 : (((@Zlength Int) (initialized_parents)) = i)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < i)) -> ((Znth j initialized_parents (0 : Int)) = j))) ,
   (intArray.full p (i + 1) (initialized_parents ++ (i :: (@List.nil Int))))
@@ -971,7 +1068,26 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
+  forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (initialized_parents : (List Int)) (i : Int) (closest : Int) (e : Int) (p : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre n k roads)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH8 : ((n - 1) <= m)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : ((0 : Int) <= closest)) (PreH12 : (closest <= 1000000000)) (PreH13 : (ClosestRoadPrefix k roads m closest)) (PreH14 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH15 : (((@Zlength Int) (initialized_parents)) = i)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < i)) -> ((Znth j initialized_parents (0 : Int)) = j))) ,
+  (intArray.full p (i + 1) (initialized_parents ++ (i :: (@List.nil Int))))
+  ** (intArray.undef_seg p (i + 1) n)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "closest" ) )) # Int64 |-> (closest))
+  ** (EdgeArray.full input m roads)
+  ** ((( &( "e" ) )) # Ptr |-> (e))
+  ** (EdgeArray.full e m sorted_roads)
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (initialized_parents : (List Int)) (closest : Int) (e : Int) (p : Int) ,
 forall (PreH1 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre n k roads)) (PreH7 : ((0 : Int) <= closest)) (PreH8 : (closest <= 1000000000)) (PreH9 : (ClosestRoadPrefix k roads m closest)) (PreH10 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH11 : (((@Zlength Int) (initialized_parents)) = n)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((Znth j initialized_parents (0 : Int)) = j) ∧ ((0 : Int) <= (Znth j initialized_parents (0 : Int)))) ∧ ((Znth j initialized_parents (0 : Int)) < n)))) (PreH13 : (DSUState n roads (@List.nil Int) initialized_parents)) ,
   ((( &( "sum" ) )) # Int64 |->_)
@@ -989,7 +1105,7 @@ forall (PreH1 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH2 : (2 <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (initialized_parents : (List Int)) (closest : Int) (e : Int) (p : Int) ,
 forall (PreH1 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre n k roads)) (PreH7 : ((0 : Int) <= closest)) (PreH8 : (closest <= 1000000000)) (PreH9 : (ClosestRoadPrefix k roads m closest)) (PreH10 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH11 : (((@Zlength Int) (initialized_parents)) = n)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((Znth j initialized_parents (0 : Int)) = j) ∧ ((0 : Int) <= (Znth j initialized_parents (0 : Int)))) ∧ ((Znth j initialized_parents (0 : Int)) < n)))) (PreH13 : (DSUState n roads (@List.nil Int) initialized_parents)) ,
   ((( &( "used" ) )) # Int |->_)
@@ -1008,7 +1124,7 @@ forall (PreH1 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH2 : (2 <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (initialized_parents : (List Int)) (closest : Int) (e : Int) (p : Int) ,
 forall (PreH1 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre n k roads)) (PreH7 : ((0 : Int) <= closest)) (PreH8 : (closest <= 1000000000)) (PreH9 : (ClosestRoadPrefix k roads m closest)) (PreH10 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH11 : (((@Zlength Int) (initialized_parents)) = n)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((((Znth j initialized_parents (0 : Int)) = j) ∧ ((0 : Int) <= (Znth j initialized_parents (0 : Int)))) ∧ ((Znth j initialized_parents (0 : Int)) < n)))) (PreH13 : (DSUState n roads (@List.nil Int) initialized_parents)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -1028,7 +1144,7 @@ forall (PreH1 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH2 : (2 <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (i : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre n k roads)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH8 : ((n - 1) <= m)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= m)) (PreH11 : ((0 : Int) <= used)) (PreH12 : (used <= (n - 1))) (PreH13 : ((0 : Int) <= sum)) (PreH14 : (sum <= (200000 * 1000000000))) (PreH15 : ((0 : Int) <= closest)) (PreH16 : (closest <= 1000000000)) (PreH17 : (((@Zlength Int) (parent)) = n)) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j parent (0 : Int))) ∧ ((Znth j parent (0 : Int)) < n)))) (PreH19 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH20 : (ClosestRoadPrefix k roads m closest)) (PreH21 : (DSUState n roads selected parent)) (PreH22 : (KruskalPrefixState n k roads sorted_roads order i selected used sum)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1048,7 +1164,7 @@ forall (PreH1 : (i < m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (i : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre n k roads)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH8 : ((n - 1) <= m)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= m)) (PreH11 : ((0 : Int) <= used)) (PreH12 : (used <= (n - 1))) (PreH13 : ((0 : Int) <= sum)) (PreH14 : (sum <= (200000 * 1000000000))) (PreH15 : ((0 : Int) <= closest)) (PreH16 : (closest <= 1000000000)) (PreH17 : (((@Zlength Int) (parent)) = n)) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j parent (0 : Int))) ∧ ((Znth j parent (0 : Int)) < n)))) (PreH19 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH20 : (ClosestRoadPrefix k roads m closest)) (PreH21 : (DSUState n roads selected parent)) (PreH22 : (KruskalPrefixState n k roads sorted_roads order i selected used sum)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1068,7 +1184,7 @@ forall (PreH1 : (i < m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (i : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) (retval : Int) (parents_after : (List Int)) (retval_2 : Int) (parents_after_2 : (List Int)) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (retval ≠ retval_2)) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 < n)) (PreH4 : (((@Zlength Int) (parents_after_2)) = n)) (PreH5 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after_2 (0 : Int))) ∧ ((Znth i_2 parents_after_2 (0 : Int)) < n)))) (PreH6 : (DSURootsPreserved parents_after parents_after_2)) (PreH7 : (DSUFindResult n roads selected parents_after parents_after_2 ((ztriple_2 ((Znth i sorted_roads __default))) - 1) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval < n)) (PreH10 : (((@Zlength Int) (parents_after)) = n)) (PreH11 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after (0 : Int))) ∧ ((Znth i_2 parents_after (0 : Int)) < n)))) (PreH12 : (DSURootsPreserved parent parents_after)) (PreH13 : (DSUFindResult n roads selected parent parents_after ((ztriple_1 ((Znth i sorted_roads __default))) - 1) retval)) (PreH14 : (2 <= n)) (PreH15 : (n <= 200000)) (PreH16 : (1 <= k)) (PreH17 : (k <= 1000000000)) (PreH18 : (Pre n k roads)) (PreH19 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH20 : ((n - 1) <= m)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < m)) (PreH23 : ((0 : Int) <= used)) (PreH24 : (used < (n - 1))) (PreH25 : ((0 : Int) <= sum)) (PreH26 : (sum <= (200000 * 1000000000))) (PreH27 : ((0 : Int) <= closest)) (PreH28 : (closest <= 1000000000)) (PreH29 : (((@Zlength Int) (parent)) = n)) (PreH30 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j parent (0 : Int))) ∧ ((Znth j parent (0 : Int)) < n)))) (PreH31 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH32 : (1 <= (ztriple_1 ((Znth i sorted_roads __default))))) (PreH33 : ((ztriple_1 ((Znth i sorted_roads __default))) <= n)) (PreH34 : (1 <= (ztriple_2 ((Znth i sorted_roads __default))))) (PreH35 : ((ztriple_2 ((Znth i sorted_roads __default))) <= n)) (PreH36 : (ClosestRoadPrefix k roads m closest)) (PreH37 : (DSUState n roads selected parent)) (PreH38 : (KruskalPrefixState n k roads sorted_roads order i selected used sum)) ,
@@ -1094,7 +1210,33 @@ forall (PreH1 : (retval ≠ retval_2)) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 
   “ ((used + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (used + 1)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
+  forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (i : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) (retval : Int) (parents_after : (List Int)) (retval_2 : Int) (parents_after_2 : (List Int)) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : (retval ≠ retval_2)) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 < n)) (PreH4 : (((@Zlength Int) (parents_after_2)) = n)) (PreH5 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after_2 (0 : Int))) ∧ ((Znth i_2 parents_after_2 (0 : Int)) < n)))) (PreH6 : (DSURootsPreserved parents_after parents_after_2)) (PreH7 : (DSUFindResult n roads selected parents_after parents_after_2 ((ztriple_2 ((Znth i sorted_roads __default))) - 1) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval < n)) (PreH10 : (((@Zlength Int) (parents_after)) = n)) (PreH11 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after (0 : Int))) ∧ ((Znth i_2 parents_after (0 : Int)) < n)))) (PreH12 : (DSURootsPreserved parent parents_after)) (PreH13 : (DSUFindResult n roads selected parent parents_after ((ztriple_1 ((Znth i sorted_roads __default))) - 1) retval)) (PreH14 : (2 <= n)) (PreH15 : (n <= 200000)) (PreH16 : (1 <= k)) (PreH17 : (k <= 1000000000)) (PreH18 : (Pre n k roads)) (PreH19 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH20 : ((n - 1) <= m)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < m)) (PreH23 : ((0 : Int) <= used)) (PreH24 : (used < (n - 1))) (PreH25 : ((0 : Int) <= sum)) (PreH26 : (sum <= (200000 * 1000000000))) (PreH27 : ((0 : Int) <= closest)) (PreH28 : (closest <= 1000000000)) (PreH29 : (((@Zlength Int) (parent)) = n)) (PreH30 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j parent (0 : Int))) ∧ ((Znth j parent (0 : Int)) < n)))) (PreH31 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH32 : (1 <= (ztriple_1 ((Znth i sorted_roads __default))))) (PreH33 : ((ztriple_1 ((Znth i sorted_roads __default))) <= n)) (PreH34 : (1 <= (ztriple_2 ((Znth i sorted_roads __default))))) (PreH35 : ((ztriple_2 ((Znth i sorted_roads __default))) <= n)) (PreH36 : (ClosestRoadPrefix k roads m closest)) (PreH37 : (DSUState n roads selected parent)) (PreH38 : (KruskalPrefixState n k roads sorted_roads order i selected used sum)) ,
+  (intArray.full p n ((@replace_Znth Int) (retval) (retval_2) (parents_after_2)))
+  ** ((( &( "b" ) )) # Int |-> (retval_2))
+  ** ((( &( "a" ) )) # Int |-> (retval))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "used" ) )) # Int |-> (used))
+  ** ((( &( "sum" ) )) # Int64 |-> (sum))
+  ** ((( &( "closest" ) )) # Int64 |-> (closest))
+  ** (EdgeArray.full input m roads)
+  ** ((( &( "e" ) )) # Ptr |-> (e))
+  ** (EdgeArray.missing_i e i (0 : Int) m sorted_roads)
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i sorted_roads __default)))))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_25 : Prop :=
   (
 forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (i : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) (retval : Int) (parents_after : (List Int)) (retval_2 : Int) (parents_after_2 : (List Int)) ,
 forall (__default : ((Int × Int) × Int)),
@@ -1148,7 +1290,7 @@ forall (PreH1 : ((ztriple_3 ((Znth i sorted_roads __default))) > k)) (PreH2 : (r
   “ ((-9223372036854775808) <= (sum + ((ztriple_3 ((Znth i sorted_roads __default))) - k))) ”
 )
 
-noncomputable def solver_safety_wit_19_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_25_split_goal_1 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (i : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) (retval : Int) (parents_after : (List Int)) (retval_2 : Int) (parents_after_2 : (List Int)) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((ztriple_3 ((Znth i sorted_roads __default))) > k)) (PreH2 : (retval ≠ retval_2)) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 < n)) (PreH5 : (((@Zlength Int) (parents_after_2)) = n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after_2 (0 : Int))) ∧ ((Znth i_2 parents_after_2 (0 : Int)) < n)))) (PreH7 : (DSURootsPreserved parents_after parents_after_2)) (PreH8 : (DSUFindResult n roads selected parents_after parents_after_2 ((ztriple_2 ((Znth i sorted_roads __default))) - 1) retval_2)) (PreH9 : ((0 : Int) <= retval)) (PreH10 : (retval < n)) (PreH11 : (((@Zlength Int) (parents_after)) = n)) (PreH12 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after (0 : Int))) ∧ ((Znth i_2 parents_after (0 : Int)) < n)))) (PreH13 : (DSURootsPreserved parent parents_after)) (PreH14 : (DSUFindResult n roads selected parent parents_after ((ztriple_1 ((Znth i sorted_roads __default))) - 1) retval)) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (1 <= k)) (PreH18 : (k <= 1000000000)) (PreH19 : (Pre n k roads)) (PreH20 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH21 : ((n - 1) <= m)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i < m)) (PreH24 : ((0 : Int) <= used)) (PreH25 : (used < (n - 1))) (PreH26 : ((0 : Int) <= sum)) (PreH27 : (sum <= (200000 * 1000000000))) (PreH28 : ((0 : Int) <= closest)) (PreH29 : (closest <= 1000000000)) (PreH30 : (((@Zlength Int) (parent)) = n)) (PreH31 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j parent (0 : Int))) ∧ ((Znth j parent (0 : Int)) < n)))) (PreH32 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH33 : (1 <= (ztriple_1 ((Znth i sorted_roads __default))))) (PreH34 : ((ztriple_1 ((Znth i sorted_roads __default))) <= n)) (PreH35 : (1 <= (ztriple_2 ((Znth i sorted_roads __default))))) (PreH36 : ((ztriple_2 ((Znth i sorted_roads __default))) <= n)) (PreH37 : (ClosestRoadPrefix k roads m closest)) (PreH38 : (DSUState n roads selected parent)) (PreH39 : (KruskalPrefixState n k roads sorted_roads order i selected used sum)) ,
@@ -1173,7 +1315,7 @@ forall (PreH1 : ((ztriple_3 ((Znth i sorted_roads __default))) > k)) (PreH2 : (r
 |--
   “ ((sum + ((ztriple_3 ((Znth i sorted_roads __default))) - k)) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_19_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_25_split_goal_2 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (i : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) (retval : Int) (parents_after : (List Int)) (retval_2 : Int) (parents_after_2 : (List Int)) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((ztriple_3 ((Znth i sorted_roads __default))) > k)) (PreH2 : (retval ≠ retval_2)) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 < n)) (PreH5 : (((@Zlength Int) (parents_after_2)) = n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after_2 (0 : Int))) ∧ ((Znth i_2 parents_after_2 (0 : Int)) < n)))) (PreH7 : (DSURootsPreserved parents_after parents_after_2)) (PreH8 : (DSUFindResult n roads selected parents_after parents_after_2 ((ztriple_2 ((Znth i sorted_roads __default))) - 1) retval_2)) (PreH9 : ((0 : Int) <= retval)) (PreH10 : (retval < n)) (PreH11 : (((@Zlength Int) (parents_after)) = n)) (PreH12 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after (0 : Int))) ∧ ((Znth i_2 parents_after (0 : Int)) < n)))) (PreH13 : (DSURootsPreserved parent parents_after)) (PreH14 : (DSUFindResult n roads selected parent parents_after ((ztriple_1 ((Znth i sorted_roads __default))) - 1) retval)) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (1 <= k)) (PreH18 : (k <= 1000000000)) (PreH19 : (Pre n k roads)) (PreH20 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH21 : ((n - 1) <= m)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i < m)) (PreH24 : ((0 : Int) <= used)) (PreH25 : (used < (n - 1))) (PreH26 : ((0 : Int) <= sum)) (PreH27 : (sum <= (200000 * 1000000000))) (PreH28 : ((0 : Int) <= closest)) (PreH29 : (closest <= 1000000000)) (PreH30 : (((@Zlength Int) (parent)) = n)) (PreH31 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j parent (0 : Int))) ∧ ((Znth j parent (0 : Int)) < n)))) (PreH32 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH33 : (1 <= (ztriple_1 ((Znth i sorted_roads __default))))) (PreH34 : ((ztriple_1 ((Znth i sorted_roads __default))) <= n)) (PreH35 : (1 <= (ztriple_2 ((Znth i sorted_roads __default))))) (PreH36 : ((ztriple_2 ((Znth i sorted_roads __default))) <= n)) (PreH37 : (ClosestRoadPrefix k roads m closest)) (PreH38 : (DSUState n roads selected parent)) (PreH39 : (KruskalPrefixState n k roads sorted_roads order i selected used sum)) ,
@@ -1198,7 +1340,7 @@ forall (PreH1 : ((ztriple_3 ((Znth i sorted_roads __default))) > k)) (PreH2 : (r
 |--
   “ ((-9223372036854775808) <= (sum + ((ztriple_3 ((Znth i sorted_roads __default))) - k))) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (i : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) (retval : Int) (parents_after : (List Int)) (retval_2 : Int) (parents_after_2 : (List Int)) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((ztriple_3 ((Znth i sorted_roads __default))) > k)) (PreH2 : (retval ≠ retval_2)) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 < n)) (PreH5 : (((@Zlength Int) (parents_after_2)) = n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after_2 (0 : Int))) ∧ ((Znth i_2 parents_after_2 (0 : Int)) < n)))) (PreH7 : (DSURootsPreserved parents_after parents_after_2)) (PreH8 : (DSUFindResult n roads selected parents_after parents_after_2 ((ztriple_2 ((Znth i sorted_roads __default))) - 1) retval_2)) (PreH9 : ((0 : Int) <= retval)) (PreH10 : (retval < n)) (PreH11 : (((@Zlength Int) (parents_after)) = n)) (PreH12 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after (0 : Int))) ∧ ((Znth i_2 parents_after (0 : Int)) < n)))) (PreH13 : (DSURootsPreserved parent parents_after)) (PreH14 : (DSUFindResult n roads selected parent parents_after ((ztriple_1 ((Znth i sorted_roads __default))) - 1) retval)) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (1 <= k)) (PreH18 : (k <= 1000000000)) (PreH19 : (Pre n k roads)) (PreH20 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH21 : ((n - 1) <= m)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i < m)) (PreH24 : ((0 : Int) <= used)) (PreH25 : (used < (n - 1))) (PreH26 : ((0 : Int) <= sum)) (PreH27 : (sum <= (200000 * 1000000000))) (PreH28 : ((0 : Int) <= closest)) (PreH29 : (closest <= 1000000000)) (PreH30 : (((@Zlength Int) (parent)) = n)) (PreH31 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j parent (0 : Int))) ∧ ((Znth j parent (0 : Int)) < n)))) (PreH32 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH33 : (1 <= (ztriple_1 ((Znth i sorted_roads __default))))) (PreH34 : ((ztriple_1 ((Znth i sorted_roads __default))) <= n)) (PreH35 : (1 <= (ztriple_2 ((Znth i sorted_roads __default))))) (PreH36 : ((ztriple_2 ((Znth i sorted_roads __default))) <= n)) (PreH37 : (ClosestRoadPrefix k roads m closest)) (PreH38 : (DSUState n roads selected parent)) (PreH39 : (KruskalPrefixState n k roads sorted_roads order i selected used sum)) ,
@@ -1224,7 +1366,7 @@ forall (PreH1 : ((ztriple_3 ((Znth i sorted_roads __default))) > k)) (PreH2 : (r
   “ (((ztriple_3 ((Znth i sorted_roads __default))) - k) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= ((ztriple_3 ((Znth i sorted_roads __default))) - k)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (i : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) (retval : Int) (parents_after : (List Int)) (retval_2 : Int) (parents_after_2 : (List Int)) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((ztriple_3 ((Znth i sorted_roads __default))) > k)) (PreH2 : (retval ≠ retval_2)) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 < n)) (PreH5 : (((@Zlength Int) (parents_after_2)) = n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after_2 (0 : Int))) ∧ ((Znth i_2 parents_after_2 (0 : Int)) < n)))) (PreH7 : (DSURootsPreserved parents_after parents_after_2)) (PreH8 : (DSUFindResult n roads selected parents_after parents_after_2 ((ztriple_2 ((Znth i sorted_roads __default))) - 1) retval_2)) (PreH9 : ((0 : Int) <= retval)) (PreH10 : (retval < n)) (PreH11 : (((@Zlength Int) (parents_after)) = n)) (PreH12 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after (0 : Int))) ∧ ((Znth i_2 parents_after (0 : Int)) < n)))) (PreH13 : (DSURootsPreserved parent parents_after)) (PreH14 : (DSUFindResult n roads selected parent parents_after ((ztriple_1 ((Znth i sorted_roads __default))) - 1) retval)) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (1 <= k)) (PreH18 : (k <= 1000000000)) (PreH19 : (Pre n k roads)) (PreH20 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH21 : ((n - 1) <= m)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i < m)) (PreH24 : ((0 : Int) <= used)) (PreH25 : (used < (n - 1))) (PreH26 : ((0 : Int) <= sum)) (PreH27 : (sum <= (200000 * 1000000000))) (PreH28 : ((0 : Int) <= closest)) (PreH29 : (closest <= 1000000000)) (PreH30 : (((@Zlength Int) (parent)) = n)) (PreH31 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j parent (0 : Int))) ∧ ((Znth j parent (0 : Int)) < n)))) (PreH32 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH33 : (1 <= (ztriple_1 ((Znth i sorted_roads __default))))) (PreH34 : ((ztriple_1 ((Znth i sorted_roads __default))) <= n)) (PreH35 : (1 <= (ztriple_2 ((Znth i sorted_roads __default))))) (PreH36 : ((ztriple_2 ((Znth i sorted_roads __default))) <= n)) (PreH37 : (ClosestRoadPrefix k roads m closest)) (PreH38 : (DSUState n roads selected parent)) (PreH39 : (KruskalPrefixState n k roads sorted_roads order i selected used sum)) ,
@@ -1248,7 +1390,31 @@ forall (PreH1 : ((ztriple_3 ((Znth i sorted_roads __default))) > k)) (PreH2 : (r
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
+  forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (i : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) (retval : Int) (parents_after : (List Int)) (retval_2 : Int) (parents_after_2 : (List Int)) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : ((ztriple_3 ((Znth i sorted_roads __default))) > k)) (PreH2 : (retval ≠ retval_2)) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 < n)) (PreH5 : (((@Zlength Int) (parents_after_2)) = n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after_2 (0 : Int))) ∧ ((Znth i_2 parents_after_2 (0 : Int)) < n)))) (PreH7 : (DSURootsPreserved parents_after parents_after_2)) (PreH8 : (DSUFindResult n roads selected parents_after parents_after_2 ((ztriple_2 ((Znth i sorted_roads __default))) - 1) retval_2)) (PreH9 : ((0 : Int) <= retval)) (PreH10 : (retval < n)) (PreH11 : (((@Zlength Int) (parents_after)) = n)) (PreH12 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after (0 : Int))) ∧ ((Znth i_2 parents_after (0 : Int)) < n)))) (PreH13 : (DSURootsPreserved parent parents_after)) (PreH14 : (DSUFindResult n roads selected parent parents_after ((ztriple_1 ((Znth i sorted_roads __default))) - 1) retval)) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (1 <= k)) (PreH18 : (k <= 1000000000)) (PreH19 : (Pre n k roads)) (PreH20 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH21 : ((n - 1) <= m)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i < m)) (PreH24 : ((0 : Int) <= used)) (PreH25 : (used < (n - 1))) (PreH26 : ((0 : Int) <= sum)) (PreH27 : (sum <= (200000 * 1000000000))) (PreH28 : ((0 : Int) <= closest)) (PreH29 : (closest <= 1000000000)) (PreH30 : (((@Zlength Int) (parent)) = n)) (PreH31 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j parent (0 : Int))) ∧ ((Znth j parent (0 : Int)) < n)))) (PreH32 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH33 : (1 <= (ztriple_1 ((Znth i sorted_roads __default))))) (PreH34 : ((ztriple_1 ((Znth i sorted_roads __default))) <= n)) (PreH35 : (1 <= (ztriple_2 ((Znth i sorted_roads __default))))) (PreH36 : ((ztriple_2 ((Znth i sorted_roads __default))) <= n)) (PreH37 : (ClosestRoadPrefix k roads m closest)) (PreH38 : (DSUState n roads selected parent)) (PreH39 : (KruskalPrefixState n k roads sorted_roads order i selected used sum)) ,
+  (intArray.full p n ((@replace_Znth Int) (retval) (retval_2) (parents_after_2)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "used" ) )) # Int |-> ((used + 1)))
+  ** ((( &( "sum" ) )) # Int64 |-> ((sum + ((ztriple_3 ((Znth i sorted_roads __default))) - k))))
+  ** ((( &( "closest" ) )) # Int64 |-> (closest))
+  ** (EdgeArray.full input m roads)
+  ** ((( &( "e" ) )) # Ptr |-> (e))
+  ** (EdgeArray.missing_i e i (0 : Int) m sorted_roads)
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i sorted_roads __default)))))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_29 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (i : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) (retval : Int) (parents_after : (List Int)) (retval_2 : Int) (parents_after_2 : (List Int)) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((ztriple_3 ((Znth i sorted_roads __default))) <= k)) (PreH2 : (retval ≠ retval_2)) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 < n)) (PreH5 : (((@Zlength Int) (parents_after_2)) = n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after_2 (0 : Int))) ∧ ((Znth i_2 parents_after_2 (0 : Int)) < n)))) (PreH7 : (DSURootsPreserved parents_after parents_after_2)) (PreH8 : (DSUFindResult n roads selected parents_after parents_after_2 ((ztriple_2 ((Znth i sorted_roads __default))) - 1) retval_2)) (PreH9 : ((0 : Int) <= retval)) (PreH10 : (retval < n)) (PreH11 : (((@Zlength Int) (parents_after)) = n)) (PreH12 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after (0 : Int))) ∧ ((Znth i_2 parents_after (0 : Int)) < n)))) (PreH13 : (DSURootsPreserved parent parents_after)) (PreH14 : (DSUFindResult n roads selected parent parents_after ((ztriple_1 ((Znth i sorted_roads __default))) - 1) retval)) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (1 <= k)) (PreH18 : (k <= 1000000000)) (PreH19 : (Pre n k roads)) (PreH20 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH21 : ((n - 1) <= m)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i < m)) (PreH24 : ((0 : Int) <= used)) (PreH25 : (used < (n - 1))) (PreH26 : ((0 : Int) <= sum)) (PreH27 : (sum <= (200000 * 1000000000))) (PreH28 : ((0 : Int) <= closest)) (PreH29 : (closest <= 1000000000)) (PreH30 : (((@Zlength Int) (parent)) = n)) (PreH31 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j parent (0 : Int))) ∧ ((Znth j parent (0 : Int)) < n)))) (PreH32 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH33 : (1 <= (ztriple_1 ((Znth i sorted_roads __default))))) (PreH34 : ((ztriple_1 ((Znth i sorted_roads __default))) <= n)) (PreH35 : (1 <= (ztriple_2 ((Znth i sorted_roads __default))))) (PreH36 : ((ztriple_2 ((Znth i sorted_roads __default))) <= n)) (PreH37 : (ClosestRoadPrefix k roads m closest)) (PreH38 : (DSUState n roads selected parent)) (PreH39 : (KruskalPrefixState n k roads sorted_roads order i selected used sum)) ,
@@ -1272,7 +1438,31 @@ forall (PreH1 : ((ztriple_3 ((Znth i sorted_roads __default))) <= k)) (PreH2 : (
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_30 : Prop :=
+  forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (i : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) (retval : Int) (parents_after : (List Int)) (retval_2 : Int) (parents_after_2 : (List Int)) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : ((ztriple_3 ((Znth i sorted_roads __default))) <= k)) (PreH2 : (retval ≠ retval_2)) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 < n)) (PreH5 : (((@Zlength Int) (parents_after_2)) = n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after_2 (0 : Int))) ∧ ((Znth i_2 parents_after_2 (0 : Int)) < n)))) (PreH7 : (DSURootsPreserved parents_after parents_after_2)) (PreH8 : (DSUFindResult n roads selected parents_after parents_after_2 ((ztriple_2 ((Znth i sorted_roads __default))) - 1) retval_2)) (PreH9 : ((0 : Int) <= retval)) (PreH10 : (retval < n)) (PreH11 : (((@Zlength Int) (parents_after)) = n)) (PreH12 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after (0 : Int))) ∧ ((Znth i_2 parents_after (0 : Int)) < n)))) (PreH13 : (DSURootsPreserved parent parents_after)) (PreH14 : (DSUFindResult n roads selected parent parents_after ((ztriple_1 ((Znth i sorted_roads __default))) - 1) retval)) (PreH15 : (2 <= n)) (PreH16 : (n <= 200000)) (PreH17 : (1 <= k)) (PreH18 : (k <= 1000000000)) (PreH19 : (Pre n k roads)) (PreH20 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH21 : ((n - 1) <= m)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i < m)) (PreH24 : ((0 : Int) <= used)) (PreH25 : (used < (n - 1))) (PreH26 : ((0 : Int) <= sum)) (PreH27 : (sum <= (200000 * 1000000000))) (PreH28 : ((0 : Int) <= closest)) (PreH29 : (closest <= 1000000000)) (PreH30 : (((@Zlength Int) (parent)) = n)) (PreH31 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j parent (0 : Int))) ∧ ((Znth j parent (0 : Int)) < n)))) (PreH32 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH33 : (1 <= (ztriple_1 ((Znth i sorted_roads __default))))) (PreH34 : ((ztriple_1 ((Znth i sorted_roads __default))) <= n)) (PreH35 : (1 <= (ztriple_2 ((Znth i sorted_roads __default))))) (PreH36 : ((ztriple_2 ((Znth i sorted_roads __default))) <= n)) (PreH37 : (ClosestRoadPrefix k roads m closest)) (PreH38 : (DSUState n roads selected parent)) (PreH39 : (KruskalPrefixState n k roads sorted_roads order i selected used sum)) ,
+  (intArray.full p n ((@replace_Znth Int) (retval) (retval_2) (parents_after_2)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "used" ) )) # Int |-> ((used + 1)))
+  ** ((( &( "sum" ) )) # Int64 |-> (sum))
+  ** ((( &( "closest" ) )) # Int64 |-> (closest))
+  ** (EdgeArray.full input m roads)
+  ** ((( &( "e" ) )) # Ptr |-> (e))
+  ** (EdgeArray.missing_i e i (0 : Int) m sorted_roads)
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i sorted_roads __default)))))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (i : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) (retval : Int) (parents_after : (List Int)) (retval_2 : Int) (parents_after_2 : (List Int)) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (retval = retval_2)) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 < n)) (PreH4 : (((@Zlength Int) (parents_after_2)) = n)) (PreH5 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after_2 (0 : Int))) ∧ ((Znth i_2 parents_after_2 (0 : Int)) < n)))) (PreH6 : (DSURootsPreserved parents_after parents_after_2)) (PreH7 : (DSUFindResult n roads selected parents_after parents_after_2 ((ztriple_2 ((Znth i sorted_roads __default))) - 1) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval < n)) (PreH10 : (((@Zlength Int) (parents_after)) = n)) (PreH11 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after (0 : Int))) ∧ ((Znth i_2 parents_after (0 : Int)) < n)))) (PreH12 : (DSURootsPreserved parent parents_after)) (PreH13 : (DSUFindResult n roads selected parent parents_after ((ztriple_1 ((Znth i sorted_roads __default))) - 1) retval)) (PreH14 : (2 <= n)) (PreH15 : (n <= 200000)) (PreH16 : (1 <= k)) (PreH17 : (k <= 1000000000)) (PreH18 : (Pre n k roads)) (PreH19 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH20 : ((n - 1) <= m)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < m)) (PreH23 : ((0 : Int) <= used)) (PreH24 : (used < (n - 1))) (PreH25 : ((0 : Int) <= sum)) (PreH26 : (sum <= (200000 * 1000000000))) (PreH27 : ((0 : Int) <= closest)) (PreH28 : (closest <= 1000000000)) (PreH29 : (((@Zlength Int) (parent)) = n)) (PreH30 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j parent (0 : Int))) ∧ ((Znth j parent (0 : Int)) < n)))) (PreH31 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH32 : (1 <= (ztriple_1 ((Znth i sorted_roads __default))))) (PreH33 : ((ztriple_1 ((Znth i sorted_roads __default))) <= n)) (PreH34 : (1 <= (ztriple_2 ((Znth i sorted_roads __default))))) (PreH35 : ((ztriple_2 ((Znth i sorted_roads __default))) <= n)) (PreH36 : (ClosestRoadPrefix k roads m closest)) (PreH37 : (DSUState n roads selected parent)) (PreH38 : (KruskalPrefixState n k roads sorted_roads order i selected used sum)) ,
@@ -1296,7 +1486,31 @@ forall (PreH1 : (retval = retval_2)) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
+  forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (i : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) (retval : Int) (parents_after : (List Int)) (retval_2 : Int) (parents_after_2 : (List Int)) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : (retval = retval_2)) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 < n)) (PreH4 : (((@Zlength Int) (parents_after_2)) = n)) (PreH5 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after_2 (0 : Int))) ∧ ((Znth i_2 parents_after_2 (0 : Int)) < n)))) (PreH6 : (DSURootsPreserved parents_after parents_after_2)) (PreH7 : (DSUFindResult n roads selected parents_after parents_after_2 ((ztriple_2 ((Znth i sorted_roads __default))) - 1) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval < n)) (PreH10 : (((@Zlength Int) (parents_after)) = n)) (PreH11 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 parents_after (0 : Int))) ∧ ((Znth i_2 parents_after (0 : Int)) < n)))) (PreH12 : (DSURootsPreserved parent parents_after)) (PreH13 : (DSUFindResult n roads selected parent parents_after ((ztriple_1 ((Znth i sorted_roads __default))) - 1) retval)) (PreH14 : (2 <= n)) (PreH15 : (n <= 200000)) (PreH16 : (1 <= k)) (PreH17 : (k <= 1000000000)) (PreH18 : (Pre n k roads)) (PreH19 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH20 : ((n - 1) <= m)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < m)) (PreH23 : ((0 : Int) <= used)) (PreH24 : (used < (n - 1))) (PreH25 : ((0 : Int) <= sum)) (PreH26 : (sum <= (200000 * 1000000000))) (PreH27 : ((0 : Int) <= closest)) (PreH28 : (closest <= 1000000000)) (PreH29 : (((@Zlength Int) (parent)) = n)) (PreH30 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j parent (0 : Int))) ∧ ((Znth j parent (0 : Int)) < n)))) (PreH31 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH32 : (1 <= (ztriple_1 ((Znth i sorted_roads __default))))) (PreH33 : ((ztriple_1 ((Znth i sorted_roads __default))) <= n)) (PreH34 : (1 <= (ztriple_2 ((Znth i sorted_roads __default))))) (PreH35 : ((ztriple_2 ((Znth i sorted_roads __default))) <= n)) (PreH36 : (ClosestRoadPrefix k roads m closest)) (PreH37 : (DSUState n roads selected parent)) (PreH38 : (KruskalPrefixState n k roads sorted_roads order i selected used sum)) ,
+  (intArray.full p n parents_after_2)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "used" ) )) # Int |-> (used))
+  ** ((( &( "sum" ) )) # Int64 |-> (sum))
+  ** ((( &( "closest" ) )) # Int64 |-> (closest))
+  ** (EdgeArray.full input m roads)
+  ** ((( &( "e" ) )) # Ptr |-> (e))
+  ** (EdgeArray.missing_i e i (0 : Int) m sorted_roads)
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i sorted_roads __default)))))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_33 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (processed : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) ,
 forall (PreH1 : (sum ≠ (0 : Int))) (PreH2 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH3 : (Pre n k roads)) (PreH4 : ((0 : Int) <= processed)) (PreH5 : (processed <= m)) (PreH6 : (used = (n - 1))) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (200000 * 1000000000))) (PreH9 : ((0 : Int) <= closest)) (PreH10 : (closest <= 1000000000)) (PreH11 : (((@Zlength Int) (parent)) = n)) (PreH12 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH13 : (RoadEncoding sorted_roads sorted_raw)) (PreH14 : (ClosestRoadPrefix k roads m closest)) (PreH15 : (DSUState n roads selected parent)) (PreH16 : (KruskalPrefixState n k roads sorted_roads order processed selected used sum)) (PreH17 : (sum = (0 : Int))) (PreH18 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_lib.Spec  n k roads closest)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1312,7 +1526,7 @@ forall (PreH1 : (sum ≠ (0 : Int))) (PreH2 : (m = ((@Zlength ((Int × Int) × I
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_34 : Prop :=
   forall (roads : (List ((Int × Int) × Int))) (n : Int) (m : Int) (k : Int) (input : Int) (sorted_roads : (List ((Int × Int) × Int))) (sorted_raw : (List Int)) (order : (List Int)) (parent : (List Int)) (selected : (List Int)) (processed : Int) (used : Int) (sum : Int) (closest : Int) (e : Int) (p : Int) ,
 forall (PreH1 : (sum = (0 : Int))) (PreH2 : (m = ((@Zlength ((Int × Int) × Int)) (roads)))) (PreH3 : (Pre n k roads)) (PreH4 : ((0 : Int) <= processed)) (PreH5 : (processed <= m)) (PreH6 : (used = (n - 1))) (PreH7 : ((0 : Int) <= sum)) (PreH8 : (sum <= (200000 * 1000000000))) (PreH9 : ((0 : Int) <= closest)) (PreH10 : (closest <= 1000000000)) (PreH11 : (((@Zlength Int) (parent)) = n)) (PreH12 : (RoadSortResult roads sorted_roads sorted_raw order)) (PreH13 : (RoadEncoding sorted_roads sorted_raw)) (PreH14 : (ClosestRoadPrefix k roads m closest)) (PreH15 : (DSUState n roads selected parent)) (PreH16 : (KruskalPrefixState n k roads sorted_roads order processed selected used sum)) (PreH17 : (sum ≠ (0 : Int))) (PreH18 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_lib.Spec  n k roads sum)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -3659,12 +3873,21 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_safety_wit_17 : solver_safety_wit_17
   proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19
   proof_of_solver_safety_wit_20 : solver_safety_wit_20
   proof_of_solver_safety_wit_21 : solver_safety_wit_21
   proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
   proof_of_solver_safety_wit_24 : solver_safety_wit_24
-  proof_of_solver_safety_wit_25 : solver_safety_wit_25
+  proof_of_solver_safety_wit_26 : solver_safety_wit_26
+  proof_of_solver_safety_wit_27 : solver_safety_wit_27
+  proof_of_solver_safety_wit_28 : solver_safety_wit_28
+  proof_of_solver_safety_wit_29 : solver_safety_wit_29
+  proof_of_solver_safety_wit_30 : solver_safety_wit_30
+  proof_of_solver_safety_wit_31 : solver_safety_wit_31
+  proof_of_solver_safety_wit_32 : solver_safety_wit_32
+  proof_of_solver_safety_wit_33 : solver_safety_wit_33
+  proof_of_solver_safety_wit_34 : solver_safety_wit_34
   proof_of_solver_return_wit_1 : solver_return_wit_1
   proof_of_solver_return_wit_2 : solver_return_wit_2
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
@@ -3687,7 +3910,7 @@ structure VC_Correct : Type where
   proof_of_find_return_wit_1 : find_return_wit_1
   proof_of_solver_safety_wit_5 : solver_safety_wit_5
   proof_of_solver_safety_wit_6 : solver_safety_wit_6
-  proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3_1 : solver_entail_wit_3_1

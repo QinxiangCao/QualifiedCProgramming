@@ -1,10 +1,7 @@
-Require Export Coq.Relations.Relation_Definitions.
-Require Export Coq.Relations.Relation_Operators.
-Require Export Coq.Relations.Relation_Definitions.
-Require Export Coq.Classes.RelationClasses.
-Require Import Coq.Arith.Arith.
-Require Import Coq.Arith.PeanoNat.
-Require Import Coq.micromega.Psatz.
+From Corelib Require Export Relation_Definitions.
+From Stdlib Require Export Relation_Operators.
+From Corelib Require Export Relation_Definitions RelationClasses.
+From Stdlib Require Import Arith PeanoNat Psatz.
 
 Definition image_defined {A B} (R: A -> B -> Prop): Prop :=
   forall a, exists b, R a b.

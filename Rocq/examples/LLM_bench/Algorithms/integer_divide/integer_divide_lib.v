@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List Znumtheory Sorting.Sorted.
+From Stdlib Require Import ZArith List Znumtheory Sorted.
 Import ListNotations.
 Local Open Scope Z_scope.
 
@@ -27,7 +27,7 @@ Definition FactorizationProgress
   (forall d : Z,
       2 <= d < candidate -> ~ Z.divide d remaining).
 
-From Coq Require Import Lia.
+From Stdlib Require Import Lia.
 Lemma prime_product_exceeds_length__progress_transitions :
   forall factors : list Z,
     Forall prime factors ->

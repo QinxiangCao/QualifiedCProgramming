@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -48,7 +46,7 @@ Definition PartialSpec
       (fold_right Z.add 0)
         (map (fun p => Count c (sublist 0 (Z.min p done) s)) tries).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma replace_nth_length__difference_updates :
   forall (i : nat) (value : Z) (xs : list Z),
     length (replace_nth i xs value) = length xs.

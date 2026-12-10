@@ -43,6 +43,15 @@ theorem proof_of_sortArray_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.inser
 theorem proof_of_sortArray_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.insertion_sort.insertion_sort_goal.sortArray_safety_wit_13 := by
   sorry
 
+theorem proof_of_sortArray_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.insertion_sort.insertion_sort_goal.sortArray_safety_wit_14 := by
+  sorry
+
+theorem proof_of_sortArray_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.insertion_sort.insertion_sort_goal.sortArray_safety_wit_15 := by
+  sorry
+
+theorem proof_of_sortArray_safety_wit_16 : SimpleC.EE.LLM_bench.Algorithms.insertion_sort.insertion_sort_goal.sortArray_safety_wit_16 := by
+  sorry
+
 theorem proof_of_sortArray_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.insertion_sort.insertion_sort_goal.sortArray_partial_solve_wit_1 := by
   sorry
 

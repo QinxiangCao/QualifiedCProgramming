@@ -125,12 +125,24 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + (Znth i values (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_5 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (total = (PrefixSum (values) (i)))) (PreH9 : (((-10000) * i) <= total)) (PreH10 : (total <= (10000 * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "total" ) )) # Int64 |-> (total))
 |--
   “ ((total + (Znth i values (0 : Int))) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (total + (Znth i values (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_6 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (total = (PrefixSum (values) (i)))) (PreH9 : (((-10000) * i) <= total)) (PreH10 : (total <= (10000 * i))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -141,7 +153,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((
   “ ((total ≠ (-9223372036854775808)) ∨ (3 ≠ (-1))) ” &&
   “ (3 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (total = (PrefixSum (values) (i)))) (PreH9 : (((-10000) * i) <= total)) (PreH10 : (total <= (10000 * i))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -152,7 +164,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((
   “ (3 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 3) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (total = (PrefixSum (values) (i)))) (PreH9 : (((-10000) * i) <= total)) (PreH10 : (total <= (10000 * i))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -163,7 +175,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (values)) = n)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH5 : (total = (PrefixSum (values) (n)))) (PreH6 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_lib.Spec  values (0 : Int))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -174,7 +186,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (val
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) ,
 forall (PreH1 : ((Z.rem total 3) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (total = (PrefixSum (values) (i)))) (PreH10 : (((-10000) * i) <= total)) (PreH11 : (total <= (10000 * i))) ,
   ((( &( "ways" ) )) # Int64 |->_)
@@ -189,7 +201,7 @@ forall (PreH1 : ((Z.rem total 3) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) ,
 forall (PreH1 : ((Z.rem total 3) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (total = (PrefixSum (values) (i)))) (PreH10 : (((-10000) * i) <= total)) (PreH11 : (total <= (10000 * i))) ,
   ((( &( "first" ) )) # Int64 |->_)
@@ -203,7 +215,7 @@ forall (PreH1 : ((Z.rem total 3) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) ,
 forall (PreH1 : ((Z.rem total 3) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (total = (PrefixSum (values) (i)))) (PreH10 : (((-10000) * i) <= total)) (PreH11 : (total <= (10000 * i))) ,
   ((( &( "run" ) )) # Int64 |->_)
@@ -216,7 +228,7 @@ forall (PreH1 : ((Z.rem total 3) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) ,
 forall (PreH1 : ((Z.rem total 3) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (total = (PrefixSum (values) (i)))) (PreH10 : (((-10000) * i) <= total)) (PreH11 : (total <= (10000 * i))) ,
   ((( &( "third" ) )) # Int64 |->_)
@@ -228,7 +240,7 @@ forall (PreH1 : ((Z.rem total 3) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <=
   “ ((total ≠ (-9223372036854775808)) ∨ (3 ≠ (-1))) ” &&
   “ (3 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) ,
 forall (PreH1 : ((Z.rem total 3) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (total = (PrefixSum (values) (i)))) (PreH10 : (((-10000) * i) <= total)) (PreH11 : (total <= (10000 * i))) ,
   ((( &( "third" ) )) # Int64 |->_)
@@ -240,7 +252,7 @@ forall (PreH1 : ((Z.rem total 3) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <=
   “ (3 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 3) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) ,
 forall (PreH1 : ((Z.rem total 3) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (total = (PrefixSum (values) (i)))) (PreH10 : (((-10000) * i) <= total)) (PreH11 : (total <= (10000 * i))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -256,7 +268,7 @@ forall (PreH1 : ((Z.rem total 3) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (values)) = n)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH5 : (total = (PrefixSum (values) (n)))) (PreH6 : (total = (3 * third))) (PreH7 : (((-10000) * n) <= total)) (PreH8 : (total <= (10000 * n))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= (n - 1))) (PreH11 : (run = (PrefixSum (values) (i)))) (PreH12 : (first = (FirstCutCount (values) (third) (i)))) (PreH13 : (ways = (ValidPairCount (values) (third) (i)))) (PreH14 : (((-10000) * i) <= run)) (PreH15 : (run <= (10000 * i))) (PreH16 : ((0 : Int) <= first)) (PreH17 : (first <= i)) (PreH18 : ((0 : Int) <= ways)) (PreH19 : (ways <= (100000 * i))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -272,7 +284,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (val
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (values)) = n)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH5 : (total = (PrefixSum (values) (n)))) (PreH6 : (total = (3 * third))) (PreH7 : (((-10000) * n) <= total)) (PreH8 : (total <= (10000 * n))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= (n - 1))) (PreH11 : (run = (PrefixSum (values) (i)))) (PreH12 : (first = (FirstCutCount (values) (third) (i)))) (PreH13 : (ways = (ValidPairCount (values) (third) (i)))) (PreH14 : (((-10000) * i) <= run)) (PreH15 : (run <= (10000 * i))) (PreH16 : ((0 : Int) <= first)) (PreH17 : (first <= i)) (PreH18 : ((0 : Int) <= ways)) (PreH19 : (ways <= (100000 * i))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -288,7 +300,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (val
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((i + 1) < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH6 : (total = (PrefixSum (values) (n)))) (PreH7 : (total = (3 * third))) (PreH8 : (((-10000) * n) <= total)) (PreH9 : (total <= (10000 * n))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= (n - 1))) (PreH12 : (run = (PrefixSum (values) (i)))) (PreH13 : (first = (FirstCutCount (values) (third) (i)))) (PreH14 : (ways = (ValidPairCount (values) (third) (i)))) (PreH15 : (((-10000) * i) <= run)) (PreH16 : (run <= (10000 * i))) (PreH17 : ((0 : Int) <= first)) (PreH18 : (first <= i)) (PreH19 : ((0 : Int) <= ways)) (PreH20 : (ways <= (100000 * i))) ,
   (int64Array.full a n values)
@@ -304,7 +316,7 @@ forall (PreH1 : ((i + 1) < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4
   “ ((run + (Znth i values (0 : Int))) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (run + (Znth i values (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((i + 1) < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH6 : (total = (PrefixSum (values) (n)))) (PreH7 : (total = (3 * third))) (PreH8 : (((-10000) * n) <= total)) (PreH9 : (total <= (10000 * n))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= (n - 1))) (PreH12 : (run = (PrefixSum (values) (i)))) (PreH13 : (first = (FirstCutCount (values) (third) (i)))) (PreH14 : (ways = (ValidPairCount (values) (third) (i)))) (PreH15 : (((-10000) * i) <= run)) (PreH16 : (run <= (10000 * i))) (PreH17 : ((0 : Int) <= first)) (PreH18 : (first <= i)) (PreH19 : ((0 : Int) <= ways)) (PreH20 : (ways <= (100000 * i))) ,
   (int64Array.full a n values)
@@ -320,7 +332,7 @@ forall (PreH1 : ((i + 1) < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : (i >= 1)) (PreH2 : ((i + 1) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH7 : (total = (PrefixSum (values) (n)))) (PreH8 : (total = (3 * third))) (PreH9 : (((-10000) * n) <= total)) (PreH10 : (total <= (10000 * n))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= (n - 1))) (PreH13 : (run = (PrefixSum (values) (i)))) (PreH14 : (first = (FirstCutCount (values) (third) (i)))) (PreH15 : (ways = (ValidPairCount (values) (third) (i)))) (PreH16 : (((-10000) * i) <= run)) (PreH17 : (run <= (10000 * i))) (PreH18 : ((0 : Int) <= first)) (PreH19 : (first <= i)) (PreH20 : ((0 : Int) <= ways)) (PreH21 : (ways <= (100000 * i))) ,
   (int64Array.full a n values)
@@ -336,7 +348,7 @@ forall (PreH1 : (i >= 1)) (PreH2 : ((i + 1) < n)) (PreH3 : (1 <= n)) (PreH4 : (n
   “ ((2 * third) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (2 * third)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : (i >= 1)) (PreH2 : ((i + 1) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH7 : (total = (PrefixSum (values) (n)))) (PreH8 : (total = (3 * third))) (PreH9 : (((-10000) * n) <= total)) (PreH10 : (total <= (10000 * n))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= (n - 1))) (PreH13 : (run = (PrefixSum (values) (i)))) (PreH14 : (first = (FirstCutCount (values) (third) (i)))) (PreH15 : (ways = (ValidPairCount (values) (third) (i)))) (PreH16 : (((-10000) * i) <= run)) (PreH17 : (run <= (10000 * i))) (PreH18 : ((0 : Int) <= first)) (PreH19 : (first <= i)) (PreH20 : ((0 : Int) <= ways)) (PreH21 : (ways <= (100000 * i))) ,
   (int64Array.full a n values)
@@ -352,7 +364,7 @@ forall (PreH1 : (i >= 1)) (PreH2 : ((i + 1) < n)) (PreH3 : (1 <= n)) (PreH4 : (n
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((run + (Znth i values (0 : Int))) = (2 * third))) (PreH2 : (i >= 1)) (PreH3 : ((i + 1) < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (values)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH8 : (total = (PrefixSum (values) (n)))) (PreH9 : (total = (3 * third))) (PreH10 : (((-10000) * n) <= total)) (PreH11 : (total <= (10000 * n))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (run = (PrefixSum (values) (i)))) (PreH15 : (first = (FirstCutCount (values) (third) (i)))) (PreH16 : (ways = (ValidPairCount (values) (third) (i)))) (PreH17 : (((-10000) * i) <= run)) (PreH18 : (run <= (10000 * i))) (PreH19 : ((0 : Int) <= first)) (PreH20 : (first <= i)) (PreH21 : ((0 : Int) <= ways)) (PreH22 : (ways <= (100000 * i))) ,
   (int64Array.full a n values)
@@ -368,7 +380,7 @@ forall (PreH1 : ((run + (Znth i values (0 : Int))) = (2 * third))) (PreH2 : (i >
   “ ((ways + first) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (ways + first)) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : ((run + (Znth i values (0 : Int))) = (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
   (int64Array.full a n values)
@@ -384,7 +396,23 @@ forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : ((run + (Z
   “ ((first + 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (first + 1)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
+forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : ((run + (Znth i values (0 : Int))) = (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "third" ) )) # Int64 |-> (third))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "run" ) )) # Int64 |-> ((run + (Znth i values (0 : Int)))))
+  ** ((( &( "first" ) )) # Int64 |-> (first))
+  ** ((( &( "ways" ) )) # Int64 |-> ((ways + first)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : (i < 1)) (PreH3 : ((i + 1) < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (values)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH8 : (total = (PrefixSum (values) (n)))) (PreH9 : (total = (3 * third))) (PreH10 : (((-10000) * n) <= total)) (PreH11 : (total <= (10000 * n))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (run = (PrefixSum (values) (i)))) (PreH15 : (first = (FirstCutCount (values) (third) (i)))) (PreH16 : (ways = (ValidPairCount (values) (third) (i)))) (PreH17 : (((-10000) * i) <= run)) (PreH18 : (run <= (10000 * i))) (PreH19 : ((0 : Int) <= first)) (PreH20 : (first <= i)) (PreH21 : ((0 : Int) <= ways)) (PreH22 : (ways <= (100000 * i))) ,
   (int64Array.full a n values)
@@ -399,38 +427,6 @@ forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : (i < 1)) (
 |--
   “ ((first + 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (first + 1)) ”
-
-noncomputable def solver_safety_wit_24 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
-forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : ((run + (Znth i values (0 : Int))) ≠ (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
-  (int64Array.full a n values)
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "total" ) )) # Int64 |-> (total))
-  ** ((( &( "third" ) )) # Int64 |-> (third))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "run" ) )) # Int64 |-> ((run + (Znth i values (0 : Int)))))
-  ** ((( &( "first" ) )) # Int64 |-> (first))
-  ** ((( &( "ways" ) )) # Int64 |-> (ways))
-|--
-  “ ((first + 1) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (first + 1)) ”
-
-noncomputable def solver_safety_wit_25 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
-forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : ((run + (Znth i values (0 : Int))) = (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
-  (int64Array.full a n values)
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "total" ) )) # Int64 |-> (total))
-  ** ((( &( "third" ) )) # Int64 |-> (third))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "run" ) )) # Int64 |-> ((run + (Znth i values (0 : Int)))))
-  ** ((( &( "first" ) )) # Int64 |-> ((first + 1)))
-  ** ((( &( "ways" ) )) # Int64 |-> ((ways + first)))
-|--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solver_safety_wit_26 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
@@ -442,13 +438,109 @@ forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : (i < 1)) (
   ** ((( &( "third" ) )) # Int64 |-> (third))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "run" ) )) # Int64 |-> ((run + (Znth i values (0 : Int)))))
+  ** ((( &( "first" ) )) # Int64 |-> (first))
+  ** ((( &( "ways" ) )) # Int64 |-> (ways))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_27 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
+forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : ((run + (Znth i values (0 : Int))) ≠ (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "third" ) )) # Int64 |-> (third))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "run" ) )) # Int64 |-> ((run + (Znth i values (0 : Int)))))
+  ** ((( &( "first" ) )) # Int64 |-> (first))
+  ** ((( &( "ways" ) )) # Int64 |-> (ways))
+|--
+  “ ((first + 1) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (first + 1)) ”
+
+noncomputable def solver_safety_wit_28 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
+forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : ((run + (Znth i values (0 : Int))) ≠ (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "third" ) )) # Int64 |-> (third))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "run" ) )) # Int64 |-> ((run + (Znth i values (0 : Int)))))
+  ** ((( &( "first" ) )) # Int64 |-> (first))
+  ** ((( &( "ways" ) )) # Int64 |-> (ways))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_29 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
+forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : ((run + (Znth i values (0 : Int))) = (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "third" ) )) # Int64 |-> (third))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "run" ) )) # Int64 |-> ((run + (Znth i values (0 : Int)))))
+  ** ((( &( "first" ) )) # Int64 |-> ((first + 1)))
+  ** ((( &( "ways" ) )) # Int64 |-> ((ways + first)))
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_30 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
+forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : ((run + (Znth i values (0 : Int))) = (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "third" ) )) # Int64 |-> (third))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "run" ) )) # Int64 |-> ((run + (Znth i values (0 : Int)))))
+  ** ((( &( "first" ) )) # Int64 |-> ((first + 1)))
+  ** ((( &( "ways" ) )) # Int64 |-> ((ways + first)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_31 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
+forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : (i < 1)) (PreH3 : ((i + 1) < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (values)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH8 : (total = (PrefixSum (values) (n)))) (PreH9 : (total = (3 * third))) (PreH10 : (((-10000) * n) <= total)) (PreH11 : (total <= (10000 * n))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (run = (PrefixSum (values) (i)))) (PreH15 : (first = (FirstCutCount (values) (third) (i)))) (PreH16 : (ways = (ValidPairCount (values) (third) (i)))) (PreH17 : (((-10000) * i) <= run)) (PreH18 : (run <= (10000 * i))) (PreH19 : ((0 : Int) <= first)) (PreH20 : (first <= i)) (PreH21 : ((0 : Int) <= ways)) (PreH22 : (ways <= (100000 * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "third" ) )) # Int64 |-> (third))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "run" ) )) # Int64 |-> ((run + (Znth i values (0 : Int)))))
   ** ((( &( "first" ) )) # Int64 |-> ((first + 1)))
   ** ((( &( "ways" ) )) # Int64 |-> (ways))
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
+forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : (i < 1)) (PreH3 : ((i + 1) < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (values)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH8 : (total = (PrefixSum (values) (n)))) (PreH9 : (total = (3 * third))) (PreH10 : (((-10000) * n) <= total)) (PreH11 : (total <= (10000 * n))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (run = (PrefixSum (values) (i)))) (PreH15 : (first = (FirstCutCount (values) (third) (i)))) (PreH16 : (ways = (ValidPairCount (values) (third) (i)))) (PreH17 : (((-10000) * i) <= run)) (PreH18 : (run <= (10000 * i))) (PreH19 : ((0 : Int) <= first)) (PreH20 : (first <= i)) (PreH21 : ((0 : Int) <= ways)) (PreH22 : (ways <= (100000 * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "third" ) )) # Int64 |-> (third))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "run" ) )) # Int64 |-> ((run + (Znth i values (0 : Int)))))
+  ** ((( &( "first" ) )) # Int64 |-> ((first + 1)))
+  ** ((( &( "ways" ) )) # Int64 |-> (ways))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_33 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : ((run + (Znth i values (0 : Int))) ≠ (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
   (int64Array.full a n values)
@@ -464,7 +556,23 @@ forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : ((run + (Z
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_34 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
+forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : ((run + (Znth i values (0 : Int))) ≠ (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "third" ) )) # Int64 |-> (third))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "run" ) )) # Int64 |-> ((run + (Znth i values (0 : Int)))))
+  ** ((( &( "first" ) )) # Int64 |-> ((first + 1)))
+  ** ((( &( "ways" ) )) # Int64 |-> (ways))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_35 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((run + (Znth i values (0 : Int))) ≠ third)) (PreH2 : ((run + (Znth i values (0 : Int))) = (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
   (int64Array.full a n values)
@@ -480,7 +588,23 @@ forall (PreH1 : ((run + (Znth i values (0 : Int))) ≠ third)) (PreH2 : ((run + 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_36 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
+forall (PreH1 : ((run + (Znth i values (0 : Int))) ≠ third)) (PreH2 : ((run + (Znth i values (0 : Int))) = (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "third" ) )) # Int64 |-> (third))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "run" ) )) # Int64 |-> ((run + (Znth i values (0 : Int)))))
+  ** ((( &( "first" ) )) # Int64 |-> (first))
+  ** ((( &( "ways" ) )) # Int64 |-> ((ways + first)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_37 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((run + (Znth i values (0 : Int))) ≠ third)) (PreH2 : (i < 1)) (PreH3 : ((i + 1) < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (values)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH8 : (total = (PrefixSum (values) (n)))) (PreH9 : (total = (3 * third))) (PreH10 : (((-10000) * n) <= total)) (PreH11 : (total <= (10000 * n))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (run = (PrefixSum (values) (i)))) (PreH15 : (first = (FirstCutCount (values) (third) (i)))) (PreH16 : (ways = (ValidPairCount (values) (third) (i)))) (PreH17 : (((-10000) * i) <= run)) (PreH18 : (run <= (10000 * i))) (PreH19 : ((0 : Int) <= first)) (PreH20 : (first <= i)) (PreH21 : ((0 : Int) <= ways)) (PreH22 : (ways <= (100000 * i))) ,
   (int64Array.full a n values)
@@ -496,7 +620,23 @@ forall (PreH1 : ((run + (Znth i values (0 : Int))) ≠ third)) (PreH2 : (i < 1))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_38 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
+forall (PreH1 : ((run + (Znth i values (0 : Int))) ≠ third)) (PreH2 : (i < 1)) (PreH3 : ((i + 1) < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (values)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH8 : (total = (PrefixSum (values) (n)))) (PreH9 : (total = (3 * third))) (PreH10 : (((-10000) * n) <= total)) (PreH11 : (total <= (10000 * n))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (run = (PrefixSum (values) (i)))) (PreH15 : (first = (FirstCutCount (values) (third) (i)))) (PreH16 : (ways = (ValidPairCount (values) (third) (i)))) (PreH17 : (((-10000) * i) <= run)) (PreH18 : (run <= (10000 * i))) (PreH19 : ((0 : Int) <= first)) (PreH20 : (first <= i)) (PreH21 : ((0 : Int) <= ways)) (PreH22 : (ways <= (100000 * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "third" ) )) # Int64 |-> (third))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "run" ) )) # Int64 |-> ((run + (Znth i values (0 : Int)))))
+  ** ((( &( "first" ) )) # Int64 |-> (first))
+  ** ((( &( "ways" ) )) # Int64 |-> (ways))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((run + (Znth i values (0 : Int))) ≠ third)) (PreH2 : ((run + (Znth i values (0 : Int))) ≠ (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
   (int64Array.full a n values)
@@ -511,6 +651,22 @@ forall (PreH1 : ((run + (Znth i values (0 : Int))) ≠ third)) (PreH2 : ((run + 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_40 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
+forall (PreH1 : ((run + (Znth i values (0 : Int))) ≠ third)) (PreH2 : ((run + (Znth i values (0 : Int))) ≠ (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
+  (int64Array.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "third" ) )) # Int64 |-> (third))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "run" ) )) # Int64 |-> ((run + (Znth i values (0 : Int)))))
+  ** ((( &( "first" ) )) # Int64 |-> (first))
+  ** ((( &( "ways" ) )) # Int64 |-> (ways))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -1154,6 +1310,16 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_28 : solver_safety_wit_28
   proof_of_solver_safety_wit_29 : solver_safety_wit_29
   proof_of_solver_safety_wit_30 : solver_safety_wit_30
+  proof_of_solver_safety_wit_31 : solver_safety_wit_31
+  proof_of_solver_safety_wit_32 : solver_safety_wit_32
+  proof_of_solver_safety_wit_33 : solver_safety_wit_33
+  proof_of_solver_safety_wit_34 : solver_safety_wit_34
+  proof_of_solver_safety_wit_35 : solver_safety_wit_35
+  proof_of_solver_safety_wit_36 : solver_safety_wit_36
+  proof_of_solver_safety_wit_37 : solver_safety_wit_37
+  proof_of_solver_safety_wit_38 : solver_safety_wit_38
+  proof_of_solver_safety_wit_39 : solver_safety_wit_39
+  proof_of_solver_safety_wit_40 : solver_safety_wit_40
   proof_of_solver_return_wit_2 : solver_return_wit_2
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2

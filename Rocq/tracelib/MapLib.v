@@ -2,7 +2,7 @@
 (** Inspired by `Maps` from Software Foundation Volumn 1, 
     https://softwarefoundations.cis.upenn.edu/lf-current/Maps.html
 *)
-Require Export Coq.Classes.EquivDec.
+From Stdlib Require Export EquivDec.
 
 Section total_map.
 Context {K V: Type} `{EqDec K eq}.

@@ -3,6 +3,50 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P037_1875C_jellyfish_and_green_apple_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i64; i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64; i64], i64)%ctype
+  (fun '((_ as n), (_ as m)) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 1000000000) ”
+  &&  emp))
+  (fun '((_ as n), (_ as m)) retval =>
+  (“ (Spec n m retval ) ”
+  &&  emp))
+  F.
+End solver.
+Module gcdll.
+Definition default : naive_C_Rules.Spec ([i64; i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64; i64], i64)%ctype
+  (fun '((_ as a), (_ as b)) =>
+  (“ (1 <= a) ”
+  &&  “ (a <= 1000000000) ”
+  &&  “ (1 <= b) ”
+  &&  “ (b <= 1000000000) ”
+  &&  emp))
+  (fun '((_ as a), (_ as b)) retval =>
+  (“ (retval = (GcdValue (a) (b))) ”
+  &&  emp))
+  F.
+End gcdll.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module gcdll.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gcdll" ) ) Specs.gcdll.default.
+End gcdll.
+End FnPtrSpec.
+
 (*----- Function gcdll -----*)
 
 Definition gcdll_safety_wit_1 :=

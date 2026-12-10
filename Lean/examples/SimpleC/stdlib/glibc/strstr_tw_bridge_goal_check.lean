@@ -1,0 +1,16 @@
+import SimpleC.stdlib.glibc.strstr_tw_bridge_proof_auto
+import SimpleC.stdlib.glibc.strstr_tw_bridge_proof_manual
+
+namespace SimpleC.stdlib.glibc.strstr_tw_bridge_goal_check
+
+open SimpleC.stdlib.glibc.strstr_tw_bridge_proof_auto
+open SimpleC.stdlib.glibc.strstr_tw_bridge_proof_manual
+
+def VC_Correctness : SimpleC.stdlib.glibc.strstr_tw_bridge_goal.VC_Correct where
+  proof_of_strstr_tw_bridge_return_wit_1 := SimpleC.stdlib.glibc.strstr_tw_bridge_proof_auto.proof_of_strstr_tw_bridge_return_wit_1
+  proof_of_strstr_tw_bridge_partial_solve_wit_1 := SimpleC.stdlib.glibc.strstr_tw_bridge_proof_auto.proof_of_strstr_tw_bridge_partial_solve_wit_1
+  proof_of_strstr_tw_bridge_entail_wit_1 := SimpleC.stdlib.glibc.strstr_tw_bridge_proof_manual.proof_of_strstr_tw_bridge_entail_wit_1
+  proof_of_strstr_tw_bridge_entail_wit_2 := SimpleC.stdlib.glibc.strstr_tw_bridge_proof_manual.proof_of_strstr_tw_bridge_entail_wit_2
+  proof_of_strstr_tw_bridge_partial_solve_wit_1_pure := SimpleC.stdlib.glibc.strstr_tw_bridge_proof_manual.proof_of_strstr_tw_bridge_partial_solve_wit_1_pure
+
+end SimpleC.stdlib.glibc.strstr_tw_bridge_goal_check

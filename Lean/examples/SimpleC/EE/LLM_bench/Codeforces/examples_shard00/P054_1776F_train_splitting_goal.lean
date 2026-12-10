@@ -122,6 +122,25 @@ forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4
   “ ((INT_MIN) <= ((Znth (Znth i u_data (0 : Int)) degrees (0 : Int)) + 1)) ”
 
 noncomputable def solver_safety_wit_3 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (i : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Int × Int)) (e)))) (PreH8 : (((@Zlength Int) (u_data)) = m)) (PreH9 : (((@Zlength Int) (v_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH11 : (Pre n e)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees)) (PreH15 : forall (x : Int), ((((0 : Int) <= x) ∧ (x < n)) -> (((0 : Int) <= (Znth x degrees (0 : Int))) ∧ ((Znth x degrees (0 : Int)) <= (2 * i))))) ,
+  (intArray.full deg n degrees)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full v m v_data)
+  ** (intArray.undef_full colors m)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_4 : Prop :=
   (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -161,7 +180,7 @@ forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4
   “ ((INT_MIN) <= ((Znth (Znth i v_data (0 : Int)) ((@replace_Znth Int) ((Znth i u_data (0 : Int))) (((Znth (Znth i u_data (0 : Int)) degrees (0 : Int)) + 1)) (degrees)) (0 : Int)) + 1)) ”
 )
 
-noncomputable def solver_safety_wit_3_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_4_split_goal_1 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Int × Int)) (e)))) (PreH8 : (((@Zlength Int) (u_data)) = m)) (PreH9 : (((@Zlength Int) (v_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH11 : (Pre n e)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees)) (PreH15 : forall (x : Int), ((((0 : Int) <= x) ∧ (x < n)) -> (((0 : Int) <= (Znth x degrees (0 : Int))) ∧ ((Znth x degrees (0 : Int)) <= (2 * i))))) ,
@@ -179,7 +198,7 @@ forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4
 |--
   “ (((Znth (Znth i v_data (0 : Int)) ((@replace_Znth Int) ((Znth i u_data (0 : Int))) (((Znth (Znth i u_data (0 : Int)) degrees (0 : Int)) + 1)) (degrees)) (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_3_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_4_split_goal_2 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Int × Int)) (e)))) (PreH8 : (((@Zlength Int) (u_data)) = m)) (PreH9 : (((@Zlength Int) (v_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH11 : (Pre n e)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees)) (PreH15 : forall (x : Int), ((((0 : Int) <= x) ∧ (x < n)) -> (((0 : Int) <= (Znth x degrees (0 : Int))) ∧ ((Znth x degrees (0 : Int)) <= (2 * i))))) ,
@@ -197,7 +216,26 @@ forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4
 |--
   “ ((INT_MIN) <= ((Znth (Znth i v_data (0 : Int)) ((@replace_Znth Int) ((Znth i u_data (0 : Int))) (((Znth (Znth i u_data (0 : Int)) degrees (0 : Int)) + 1)) (degrees)) (0 : Int)) + 1)) ”
 
-noncomputable def solver_safety_wit_4 : Prop :=
+noncomputable def solver_safety_wit_5 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (i : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Int × Int)) (e)))) (PreH8 : (((@Zlength Int) (u_data)) = m)) (PreH9 : (((@Zlength Int) (v_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH11 : (Pre n e)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees)) (PreH15 : forall (x : Int), ((((0 : Int) <= x) ∧ (x < n)) -> (((0 : Int) <= (Znth x degrees (0 : Int))) ∧ ((Znth x degrees (0 : Int)) <= (2 * i))))) ,
+  (intArray.full deg n ((@replace_Znth Int) ((Znth i u_data (0 : Int))) (((Znth (Znth i u_data (0 : Int)) degrees (0 : Int)) + 1)) (degrees)))
+  ** (intArray.full v m v_data)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.undef_full colors m)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_6 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Int × Int)) (e)))) (PreH8 : (((@Zlength Int) (u_data)) = m)) (PreH9 : (((@Zlength Int) (v_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH11 : (Pre n e)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees)) (PreH15 : forall (x : Int), ((((0 : Int) <= x) ∧ (x < n)) -> (((0 : Int) <= (Znth x degrees (0 : Int))) ∧ ((Znth x degrees (0 : Int)) <= (2 * i))))) ,
@@ -216,7 +254,26 @@ forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (i : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Int × Int)) (e)))) (PreH8 : (((@Zlength Int) (u_data)) = m)) (PreH9 : (((@Zlength Int) (v_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH11 : (Pre n e)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees)) (PreH15 : forall (x : Int), ((((0 : Int) <= x) ∧ (x < n)) -> (((0 : Int) <= (Znth x degrees (0 : Int))) ∧ ((Znth x degrees (0 : Int)) <= (2 * i))))) ,
+  (intArray.full deg n ((@replace_Znth Int) ((Znth i v_data (0 : Int))) (((Znth (Znth i v_data (0 : Int)) ((@replace_Znth Int) ((Znth i u_data (0 : Int))) (((Znth (Znth i u_data (0 : Int)) degrees (0 : Int)) + 1)) (degrees)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth i u_data (0 : Int))) (((Znth (Znth i u_data (0 : Int)) degrees (0 : Int)) + 1)) (degrees)))))
+  ** (intArray.full v m v_data)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.undef_full colors m)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Int × Int)) (e)))) (PreH8 : (((@Zlength Int) (u_data)) = m)) (PreH9 : (((@Zlength Int) (v_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH11 : (Pre n e)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees)) (PreH15 : forall (x : Int), ((((0 : Int) <= x) ∧ (x < n)) -> (((0 : Int) <= (Znth x degrees (0 : Int))) ∧ ((Znth x degrees (0 : Int)) <= (2 * i))))) ,
@@ -234,7 +291,7 @@ forall (PreH1 : (i >= m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Int × Int)) (e)))) (PreH8 : (((@Zlength Int) (u_data)) = m)) (PreH9 : (((@Zlength Int) (v_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH11 : (Pre n e)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees)) (PreH15 : forall (x : Int), ((((0 : Int) <= x) ∧ (x < n)) -> (((0 : Int) <= (Znth x degrees (0 : Int))) ∧ ((Znth x degrees (0 : Int)) <= (2 * i))))) ,
@@ -253,7 +310,7 @@ forall (PreH1 : (i >= m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Int × Int)) (e)))) (PreH8 : (((@Zlength Int) (u_data)) = m)) (PreH9 : (((@Zlength Int) (v_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH11 : (Pre n e)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees)) (PreH15 : forall (x : Int), ((((0 : Int) <= x) ∧ (x < n)) -> (((0 : Int) <= (Znth x degrees (0 : Int))) ∧ ((Znth x degrees (0 : Int)) <= (2 * i))))) ,
@@ -273,7 +330,7 @@ forall (PreH1 : (i >= m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < n)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (pivot = (-1))) (PreH4 : (3 <= n)) (PreH5 : (n <= 50)) (PreH6 : ((n - 1) <= m)) (PreH7 : (m <= 1225)) (PreH8 : (m = ((@Zlength (Int × Int)) (e)))) (PreH9 : (((@Zlength Int) (u_data)) = m)) (PreH10 : (((@Zlength Int) (v_data)) = m)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH12 : (Pre n e)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (DegreePrefix n e m degrees)) (PreH16 : (PivotPrefix n degrees i)) (PreH17 : forall (x : Int), ((((0 : Int) <= x) ∧ (x < n)) -> (((0 : Int) <= (Znth x degrees (0 : Int))) ∧ ((Znth x degrees (0 : Int)) <= (n - 1))))) ,
@@ -293,7 +350,7 @@ forall (PreH1 : (i < n)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (pivot = (-1))) 
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < n)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (pivot = (-1))) (PreH4 : (3 <= n)) (PreH5 : (n <= 50)) (PreH6 : ((n - 1) <= m)) (PreH7 : (m <= 1225)) (PreH8 : (m = ((@Zlength (Int × Int)) (e)))) (PreH9 : (((@Zlength Int) (u_data)) = m)) (PreH10 : (((@Zlength Int) (v_data)) = m)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH12 : (Pre n e)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (DegreePrefix n e m degrees)) (PreH16 : (PivotPrefix n degrees i)) (PreH17 : forall (x : Int), ((((0 : Int) <= x) ∧ (x < n)) -> (((0 : Int) <= (Znth x degrees (0 : Int))) ∧ ((Znth x degrees (0 : Int)) <= (n - 1))))) ,
@@ -313,7 +370,7 @@ forall (PreH1 : (i < n)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (pivot = (-1))) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((Znth i degrees (0 : Int)) >= (n - 1))) (PreH2 : (i < n)) (PreH3 : (deg ≠ (0 : Int))) (PreH4 : (pivot = (-1))) (PreH5 : (3 <= n)) (PreH6 : (n <= 50)) (PreH7 : ((n - 1) <= m)) (PreH8 : (m <= 1225)) (PreH9 : (m = ((@Zlength (Int × Int)) (e)))) (PreH10 : (((@Zlength Int) (u_data)) = m)) (PreH11 : (((@Zlength Int) (v_data)) = m)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH13 : (Pre n e)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= n)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotPrefix n degrees i)) (PreH18 : forall (x : Int), ((((0 : Int) <= x) ∧ (x < n)) -> (((0 : Int) <= (Znth x degrees (0 : Int))) ∧ ((Znth x degrees (0 : Int)) <= (n - 1))))) ,
@@ -333,7 +390,27 @@ forall (PreH1 : ((Znth i degrees (0 : Int)) >= (n - 1))) (PreH2 : (i < n)) (PreH
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) (i : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((Znth i degrees (0 : Int)) >= (n - 1))) (PreH2 : (i < n)) (PreH3 : (deg ≠ (0 : Int))) (PreH4 : (pivot = (-1))) (PreH5 : (3 <= n)) (PreH6 : (n <= 50)) (PreH7 : ((n - 1) <= m)) (PreH8 : (m <= 1225)) (PreH9 : (m = ((@Zlength (Int × Int)) (e)))) (PreH10 : (((@Zlength Int) (u_data)) = m)) (PreH11 : (((@Zlength Int) (v_data)) = m)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH13 : (Pre n e)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= n)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotPrefix n degrees i)) (PreH18 : forall (x : Int), ((((0 : Int) <= x) ∧ (x < n)) -> (((0 : Int) <= (Znth x degrees (0 : Int))) ∧ ((Znth x degrees (0 : Int)) <= (n - 1))))) ,
+  (intArray.full deg n degrees)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full u m u_data)
+  ** (intArray.full v m v_data)
+  ** (intArray.undef_full colors m)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (deg ≠ (0 : Int))) (PreH2 : (3 <= n)) (PreH3 : (n <= 50)) (PreH4 : ((n - 1) <= m)) (PreH5 : (m <= 1225)) (PreH6 : (m = ((@Zlength (Int × Int)) (e)))) (PreH7 : (((@Zlength Int) (u_data)) = m)) (PreH8 : (((@Zlength Int) (v_data)) = m)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH10 : (Pre n e)) (PreH11 : (DegreePrefix n e m degrees)) (PreH12 : (PivotChoice n degrees pivot)) ,
@@ -353,7 +430,7 @@ forall (PreH1 : (deg ≠ (0 : Int))) (PreH2 : (3 <= n)) (PreH3 : (n <= 50)) (Pre
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (pivot >= (0 : Int))) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Int × Int)) (e)))) (PreH8 : (((@Zlength Int) (u_data)) = m)) (PreH9 : (((@Zlength Int) (v_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH11 : (Pre n e)) (PreH12 : (DegreePrefix n e m degrees)) (PreH13 : (PivotChoice n degrees pivot)) ,
@@ -373,7 +450,7 @@ forall (PreH1 : (pivot >= (0 : Int))) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (pivot >= (0 : Int))) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Int × Int)) (e)))) (PreH8 : (((@Zlength Int) (u_data)) = m)) (PreH9 : (((@Zlength Int) (v_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH11 : (Pre n e)) (PreH12 : (DegreePrefix n e m degrees)) (PreH13 : (PivotChoice n degrees pivot)) ,
@@ -394,7 +471,7 @@ forall (PreH1 : (pivot >= (0 : Int))) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((Znth i v_data (0 : Int)) = pivot)) (PreH2 : ((Znth i u_data (0 : Int)) ≠ pivot)) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 2)) (PreH6 : ((0 : Int) <= pivot)) (PreH7 : (pivot < n)) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (PivotColorPrefix e pivot i labels)) ,
@@ -416,7 +493,7 @@ forall (PreH1 : ((Znth i v_data (0 : Int)) = pivot)) (PreH2 : ((Znth i u_data (0
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((Znth i u_data (0 : Int)) = pivot)) (PreH2 : (i < m)) (PreH3 : (deg ≠ (0 : Int))) (PreH4 : (kinds = 2)) (PreH5 : ((0 : Int) <= pivot)) (PreH6 : (pivot < n)) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (PivotColorPrefix e pivot i labels)) ,
@@ -438,7 +515,7 @@ forall (PreH1 : ((Znth i u_data (0 : Int)) = pivot)) (PreH2 : (i < m)) (PreH3 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ pivot)) (PreH2 : ((Znth i u_data (0 : Int)) ≠ pivot)) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 2)) (PreH6 : ((0 : Int) <= pivot)) (PreH7 : (pivot < n)) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (PivotColorPrefix e pivot i labels)) ,
@@ -460,7 +537,7 @@ forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ pivot)) (PreH2 : ((Znth i u_data 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((Znth i v_data (0 : Int)) = pivot)) (PreH2 : ((Znth i u_data (0 : Int)) ≠ pivot)) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 2)) (PreH6 : ((0 : Int) <= pivot)) (PreH7 : (pivot < n)) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (PivotColorPrefix e pivot i labels)) ,
@@ -482,7 +559,29 @@ forall (PreH1 : ((Znth i v_data (0 : Int)) = pivot)) (PreH2 : ((Znth i u_data (0
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((Znth i v_data (0 : Int)) = pivot)) (PreH2 : ((Znth i u_data (0 : Int)) ≠ pivot)) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 2)) (PreH6 : ((0 : Int) <= pivot)) (PreH7 : (pivot < n)) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (PivotColorPrefix e pivot i labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (1 :: (@List.nil Int))))
+  ** (intArray.undef_seg colors (i + 1) m)
+  ** (intArray.full v m v_data)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full deg n degrees)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((Znth i u_data (0 : Int)) = pivot)) (PreH2 : (i < m)) (PreH3 : (deg ≠ (0 : Int))) (PreH4 : (kinds = 2)) (PreH5 : ((0 : Int) <= pivot)) (PreH6 : (pivot < n)) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (PivotColorPrefix e pivot i labels)) ,
@@ -504,7 +603,29 @@ forall (PreH1 : ((Znth i u_data (0 : Int)) = pivot)) (PreH2 : (i < m)) (PreH3 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((Znth i u_data (0 : Int)) = pivot)) (PreH2 : (i < m)) (PreH3 : (deg ≠ (0 : Int))) (PreH4 : (kinds = 2)) (PreH5 : ((0 : Int) <= pivot)) (PreH6 : (pivot < n)) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (PivotColorPrefix e pivot i labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (1 :: (@List.nil Int))))
+  ** (intArray.undef_seg colors (i + 1) m)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full v m v_data)
+  ** (intArray.full deg n degrees)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ pivot)) (PreH2 : ((Znth i u_data (0 : Int)) ≠ pivot)) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 2)) (PreH6 : ((0 : Int) <= pivot)) (PreH7 : (pivot < n)) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (PivotColorPrefix e pivot i labels)) ,
@@ -526,7 +647,29 @@ forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ pivot)) (PreH2 : ((Znth i u_data 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ pivot)) (PreH2 : ((Znth i u_data (0 : Int)) ≠ pivot)) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 2)) (PreH6 : ((0 : Int) <= pivot)) (PreH7 : (pivot < n)) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (PivotColorPrefix e pivot i labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (2 :: (@List.nil Int))))
+  ** (intArray.undef_seg colors (i + 1) m)
+  ** (intArray.full v m v_data)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full deg n degrees)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (pivot < (0 : Int))) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Int × Int)) (e)))) (PreH8 : (((@Zlength Int) (u_data)) = m)) (PreH9 : (((@Zlength Int) (v_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH11 : (Pre n e)) (PreH12 : (DegreePrefix n e m degrees)) (PreH13 : (PivotChoice n degrees pivot)) ,
@@ -546,7 +689,7 @@ forall (PreH1 : (pivot < (0 : Int))) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <
   “ (3 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 3) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (pivot < (0 : Int))) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Int × Int)) (e)))) (PreH8 : (((@Zlength Int) (u_data)) = m)) (PreH9 : (((@Zlength Int) (v_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH11 : (Pre n e)) (PreH12 : (DegreePrefix n e m degrees)) (PreH13 : (PivotChoice n degrees pivot)) ,
@@ -567,7 +710,7 @@ forall (PreH1 : (pivot < (0 : Int))) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_29 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (pivot < (0 : Int))) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Int × Int)) (e)))) (PreH8 : (((@Zlength Int) (u_data)) = m)) (PreH9 : (((@Zlength Int) (v_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH11 : (Pre n e)) (PreH12 : (DegreePrefix n e m degrees)) (PreH13 : (PivotChoice n degrees pivot)) ,
@@ -589,7 +732,7 @@ forall (PreH1 : (pivot < (0 : Int))) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_30 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (kinds = 3)) (PreH4 : (pivot = (-1))) (PreH5 : (3 <= n)) (PreH6 : (n <= 50)) (PreH7 : ((n - 1) <= m)) (PreH8 : (m <= 1225)) (PreH9 : (m = ((@Zlength (Int × Int)) (e)))) (PreH10 : (((@Zlength Int) (u_data)) = m)) (PreH11 : (((@Zlength Int) (v_data)) = m)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH13 : (Pre n e)) (PreH14 : (DegreePrefix n e m degrees)) (PreH15 : (PivotChoice n degrees pivot)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= m)) (PreH18 : (first = 1)) (PreH19 : (CompleteColorPrefix e i first labels)) ,
@@ -612,7 +755,7 @@ forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (kinds = 3)) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (kinds = 3)) (PreH4 : (pivot = (-1))) (PreH5 : (3 <= n)) (PreH6 : (n <= 50)) (PreH7 : ((n - 1) <= m)) (PreH8 : (m <= 1225)) (PreH9 : (m = ((@Zlength (Int × Int)) (e)))) (PreH10 : (((@Zlength Int) (u_data)) = m)) (PreH11 : (((@Zlength Int) (v_data)) = m)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH13 : (Pre n e)) (PreH14 : (DegreePrefix n e m degrees)) (PreH15 : (PivotChoice n degrees pivot)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= m)) (PreH18 : (first = (0 : Int))) (PreH19 : (CompleteColorPrefix e i first labels)) ,
@@ -635,7 +778,7 @@ forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (kinds = 3)) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH2 : (i < m)) (PreH3 : (deg ≠ (0 : Int))) (PreH4 : (kinds = 3)) (PreH5 : (pivot = (-1))) (PreH6 : (3 <= n)) (PreH7 : (n <= 50)) (PreH8 : ((n - 1) <= m)) (PreH9 : (m <= 1225)) (PreH10 : (m = ((@Zlength (Int × Int)) (e)))) (PreH11 : (((@Zlength Int) (u_data)) = m)) (PreH12 : (((@Zlength Int) (v_data)) = m)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH14 : (Pre n e)) (PreH15 : (DegreePrefix n e m degrees)) (PreH16 : (PivotChoice n degrees pivot)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= m)) (PreH19 : (first = (0 : Int))) (PreH20 : (CompleteColorPrefix e i first labels)) ,
@@ -658,7 +801,7 @@ forall (PreH1 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH2 : (i < m)) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_33 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH2 : (i < m)) (PreH3 : (deg ≠ (0 : Int))) (PreH4 : (kinds = 3)) (PreH5 : (pivot = (-1))) (PreH6 : (3 <= n)) (PreH7 : (n <= 50)) (PreH8 : ((n - 1) <= m)) (PreH9 : (m <= 1225)) (PreH10 : (m = ((@Zlength (Int × Int)) (e)))) (PreH11 : (((@Zlength Int) (u_data)) = m)) (PreH12 : (((@Zlength Int) (v_data)) = m)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH14 : (Pre n e)) (PreH15 : (DegreePrefix n e m degrees)) (PreH16 : (PivotChoice n degrees pivot)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= m)) (PreH19 : (first = 1)) (PreH20 : (CompleteColorPrefix e i first labels)) ,
@@ -681,7 +824,7 @@ forall (PreH1 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH2 : (i < m)) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_34 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = (0 : Int))) (PreH21 : (CompleteColorPrefix e i first labels)) ,
@@ -703,7 +846,7 @@ forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_35 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = (0 : Int))) (PreH21 : (CompleteColorPrefix e i first labels)) ,
@@ -726,7 +869,7 @@ forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_36 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels)) ,
@@ -749,7 +892,7 @@ forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_37 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels)) ,
@@ -771,7 +914,7 @@ forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_38 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : Int))) (PreH3 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < m)) (PreH5 : (deg ≠ (0 : Int))) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 1)) (PreH22 : (CompleteColorPrefix e i first labels)) ,
@@ -794,7 +937,7 @@ forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_32 : Prop :=
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : Int))) (PreH3 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < m)) (PreH5 : (deg ≠ (0 : Int))) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 1)) (PreH22 : (CompleteColorPrefix e i first labels)) ,
@@ -816,7 +959,7 @@ forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_33 : Prop :=
+noncomputable def solver_safety_wit_40 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : Int))) (PreH3 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < m)) (PreH5 : (deg ≠ (0 : Int))) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (first = (0 : Int))) (PreH22 : (CompleteColorPrefix e i first labels)) ,
@@ -838,7 +981,7 @@ forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_34 : Prop :=
+noncomputable def solver_safety_wit_41 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : Int))) (PreH3 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < m)) (PreH5 : (deg ≠ (0 : Int))) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (first = (0 : Int))) (PreH22 : (CompleteColorPrefix e i first labels)) ,
@@ -861,172 +1004,11 @@ forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_35 : Prop :=
-  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = (0 : Int))) (PreH21 : (CompleteColorPrefix e i first labels)) ,
-  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (2 :: (@List.nil Int))))
-  ** (intArray.undef_seg colors (i + 1) m)
-  ** (intArray.full u m u_data)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "u" ) )) # Ptr |-> (u))
-  ** ((( &( "v" ) )) # Ptr |-> (v))
-  ** ((( &( "colors" ) )) # Ptr |-> (colors))
-  ** ((( &( "deg" ) )) # Ptr |-> (deg))
-  ** ((( &( "kinds" ) )) # Int |-> (kinds))
-  ** ((( &( "pivot" ) )) # Int |-> (pivot))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "first" ) )) # Int |-> (first))
-  ** (intArray.full v m v_data)
-  ** (intArray.full deg n degrees)
-|--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
-
-noncomputable def solver_safety_wit_36 : Prop :=
-  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels)) ,
-  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (1 :: (@List.nil Int))))
-  ** (intArray.undef_seg colors (i + 1) m)
-  ** (intArray.full u m u_data)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "u" ) )) # Ptr |-> (u))
-  ** ((( &( "v" ) )) # Ptr |-> (v))
-  ** ((( &( "colors" ) )) # Ptr |-> (colors))
-  ** ((( &( "deg" ) )) # Ptr |-> (deg))
-  ** ((( &( "kinds" ) )) # Int |-> (kinds))
-  ** ((( &( "pivot" ) )) # Int |-> (pivot))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "first" ) )) # Int |-> (first))
-  ** (intArray.full v m v_data)
-  ** (intArray.full deg n degrees)
-|--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
-
-noncomputable def solver_safety_wit_37 : Prop :=
-  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : Int))) (PreH3 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < m)) (PreH5 : (deg ≠ (0 : Int))) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 1)) (PreH22 : (CompleteColorPrefix e i first labels)) ,
-  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (1 :: (@List.nil Int))))
-  ** (intArray.undef_seg colors (i + 1) m)
-  ** (intArray.full v m v_data)
-  ** (intArray.full u m u_data)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "u" ) )) # Ptr |-> (u))
-  ** ((( &( "v" ) )) # Ptr |-> (v))
-  ** ((( &( "colors" ) )) # Ptr |-> (colors))
-  ** ((( &( "deg" ) )) # Ptr |-> (deg))
-  ** ((( &( "kinds" ) )) # Int |-> (kinds))
-  ** ((( &( "pivot" ) )) # Int |-> (pivot))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "first" ) )) # Int |-> (first))
-  ** (intArray.full deg n degrees)
-|--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
-
-noncomputable def solver_safety_wit_38 : Prop :=
-  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : Int))) (PreH3 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < m)) (PreH5 : (deg ≠ (0 : Int))) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (first = (0 : Int))) (PreH22 : (CompleteColorPrefix e i first labels)) ,
-  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (2 :: (@List.nil Int))))
-  ** (intArray.undef_seg colors (i + 1) m)
-  ** (intArray.full v m v_data)
-  ** (intArray.full u m u_data)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "u" ) )) # Ptr |-> (u))
-  ** ((( &( "v" ) )) # Ptr |-> (v))
-  ** ((( &( "colors" ) )) # Ptr |-> (colors))
-  ** ((( &( "deg" ) )) # Ptr |-> (deg))
-  ** ((( &( "kinds" ) )) # Int |-> (kinds))
-  ** ((( &( "pivot" ) )) # Int |-> (pivot))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "first" ) )) # Int |-> (first))
-  ** (intArray.full deg n degrees)
-|--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
-
-noncomputable def solver_safety_wit_39 : Prop :=
-  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels)) ,
-  (intArray.full v m v_data)
-  ** (intArray.full u m u_data)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "u" ) )) # Ptr |-> (u))
-  ** ((( &( "v" ) )) # Ptr |-> (v))
-  ** ((( &( "colors" ) )) # Ptr |-> (colors))
-  ** ((( &( "deg" ) )) # Ptr |-> (deg))
-  ** ((( &( "kinds" ) )) # Int |-> (kinds))
-  ** ((( &( "pivot" ) )) # Int |-> (pivot))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "first" ) )) # Int |-> (first))
-  ** (intArray.seg colors (0 : Int) i labels)
-  ** (intArray.undef_seg colors i m)
-  ** (intArray.full deg n degrees)
-|--
-  “ (3 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 3) ”
-
-noncomputable def solver_safety_wit_40 : Prop :=
-  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = (0 : Int))) (PreH21 : (CompleteColorPrefix e i first labels)) ,
-  (intArray.full v m v_data)
-  ** (intArray.full u m u_data)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "u" ) )) # Ptr |-> (u))
-  ** ((( &( "v" ) )) # Ptr |-> (v))
-  ** ((( &( "colors" ) )) # Ptr |-> (colors))
-  ** ((( &( "deg" ) )) # Ptr |-> (deg))
-  ** ((( &( "kinds" ) )) # Int |-> (kinds))
-  ** ((( &( "pivot" ) )) # Int |-> (pivot))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "first" ) )) # Int |-> (first))
-  ** (intArray.seg colors (0 : Int) i labels)
-  ** (intArray.undef_seg colors i m)
-  ** (intArray.full deg n degrees)
-|--
-  “ (3 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 3) ”
-
-noncomputable def solver_safety_wit_41 : Prop :=
-  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = (0 : Int))) (PreH21 : (CompleteColorPrefix e i first labels)) ,
-  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (2 :: (@List.nil Int))))
-  ** (intArray.undef_seg colors (i + 1) m)
-  ** (intArray.full u m u_data)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "u" ) )) # Ptr |-> (u))
-  ** ((( &( "v" ) )) # Ptr |-> (v))
-  ** ((( &( "colors" ) )) # Ptr |-> (colors))
-  ** ((( &( "deg" ) )) # Ptr |-> (deg))
-  ** ((( &( "kinds" ) )) # Int |-> (kinds))
-  ** ((( &( "pivot" ) )) # Int |-> (pivot))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "first" ) )) # Int |-> ((0 : Int)))
-  ** (intArray.full v m v_data)
-  ** (intArray.full deg n degrees)
-|--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
-
 noncomputable def solver_safety_wit_42 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
-forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels)) ,
-  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (1 :: (@List.nil Int))))
+forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = (0 : Int))) (PreH21 : (CompleteColorPrefix e i first labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (2 :: (@List.nil Int))))
   ** (intArray.undef_seg colors (i + 1) m)
   ** (intArray.full u m u_data)
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -1038,16 +1020,223 @@ forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 
   ** ((( &( "kinds" ) )) # Int |-> (kinds))
   ** ((( &( "pivot" ) )) # Int |-> (pivot))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "first" ) )) # Int |-> ((0 : Int)))
+  ** ((( &( "first" ) )) # Int |-> (first))
   ** (intArray.full v m v_data)
   ** (intArray.full deg n degrees)
 |--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def solver_safety_wit_43 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
+forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (1 :: (@List.nil Int))))
+  ** (intArray.undef_seg colors (i + 1) m)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "first" ) )) # Int |-> (first))
+  ** (intArray.full v m v_data)
+  ** (intArray.full deg n degrees)
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def solver_safety_wit_44 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : Int))) (PreH3 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < m)) (PreH5 : (deg ≠ (0 : Int))) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 1)) (PreH22 : (CompleteColorPrefix e i first labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (1 :: (@List.nil Int))))
+  ** (intArray.undef_seg colors (i + 1) m)
+  ** (intArray.full v m v_data)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "first" ) )) # Int |-> (first))
+  ** (intArray.full deg n degrees)
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def solver_safety_wit_45 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : Int))) (PreH3 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < m)) (PreH5 : (deg ≠ (0 : Int))) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (first = (0 : Int))) (PreH22 : (CompleteColorPrefix e i first labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (2 :: (@List.nil Int))))
+  ** (intArray.undef_seg colors (i + 1) m)
+  ** (intArray.full v m v_data)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "first" ) )) # Int |-> (first))
+  ** (intArray.full deg n degrees)
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def solver_safety_wit_46 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels)) ,
+  (intArray.full v m v_data)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "first" ) )) # Int |-> (first))
+  ** (intArray.seg colors (0 : Int) i labels)
+  ** (intArray.undef_seg colors i m)
+  ** (intArray.full deg n degrees)
+|--
+  “ (3 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 3) ”
+
+noncomputable def solver_safety_wit_47 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = (0 : Int))) (PreH21 : (CompleteColorPrefix e i first labels)) ,
+  (intArray.full v m v_data)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "first" ) )) # Int |-> (first))
+  ** (intArray.seg colors (0 : Int) i labels)
+  ** (intArray.undef_seg colors i m)
+  ** (intArray.full deg n degrees)
+|--
+  “ (3 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 3) ”
+
+noncomputable def solver_safety_wit_48 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = (0 : Int))) (PreH21 : (CompleteColorPrefix e i first labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (2 :: (@List.nil Int))))
+  ** (intArray.undef_seg colors (i + 1) m)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "first" ) )) # Int |-> ((0 : Int)))
+  ** (intArray.full v m v_data)
+  ** (intArray.full deg n degrees)
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_49 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = (0 : Int))) (PreH21 : (CompleteColorPrefix e i first labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (2 :: (@List.nil Int))))
+  ** (intArray.undef_seg colors (i + 1) m)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "first" ) )) # Int |-> ((0 : Int)))
+  ** (intArray.full v m v_data)
+  ** (intArray.full deg n degrees)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_50 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (1 :: (@List.nil Int))))
+  ** (intArray.undef_seg colors (i + 1) m)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "first" ) )) # Int |-> ((0 : Int)))
+  ** (intArray.full v m v_data)
+  ** (intArray.full deg n degrees)
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_51 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) = (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (1 :: (@List.nil Int))))
+  ** (intArray.undef_seg colors (i + 1) m)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "first" ) )) # Int |-> ((0 : Int)))
+  ** (intArray.full v m v_data)
+  ** (intArray.full deg n degrees)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_52 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
+forall (__default : (Int × Int)),
 forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : Int))) (PreH3 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < m)) (PreH5 : (deg ≠ (0 : Int))) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 1)) (PreH22 : (CompleteColorPrefix e i first labels)) ,
   (intArray.seg colors (0 : Int) (i + 1) (labels ++ (1 :: (@List.nil Int))))
   ** (intArray.undef_seg colors (i + 1) m)
@@ -1068,7 +1257,30 @@ forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_44 : Prop :=
+noncomputable def solver_safety_wit_53 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (first ≠ (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : Int))) (PreH3 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < m)) (PreH5 : (deg ≠ (0 : Int))) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 1)) (PreH22 : (CompleteColorPrefix e i first labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (1 :: (@List.nil Int))))
+  ** (intArray.undef_seg colors (i + 1) m)
+  ** (intArray.full v m v_data)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "first" ) )) # Int |-> ((0 : Int)))
+  ** (intArray.full deg n degrees)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_54 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : Int))) (PreH3 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < m)) (PreH5 : (deg ≠ (0 : Int))) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (first = (0 : Int))) (PreH22 : (CompleteColorPrefix e i first labels)) ,
@@ -1091,7 +1303,30 @@ forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_45 : Prop :=
+noncomputable def solver_safety_wit_55 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (first = (0 : Int))) (PreH2 : ((Znth i v_data (0 : Int)) = (0 : Int))) (PreH3 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < m)) (PreH5 : (deg ≠ (0 : Int))) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Int × Int)) (e)))) (PreH13 : (((@Zlength Int) (u_data)) = m)) (PreH14 : (((@Zlength Int) (v_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH16 : (Pre n e)) (PreH17 : (DegreePrefix n e m degrees)) (PreH18 : (PivotChoice n degrees pivot)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= m)) (PreH21 : (first = (0 : Int))) (PreH22 : (CompleteColorPrefix e i first labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (2 :: (@List.nil Int))))
+  ** (intArray.undef_seg colors (i + 1) m)
+  ** (intArray.full v m v_data)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "first" ) )) # Int |-> ((0 : Int)))
+  ** (intArray.full deg n degrees)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_56 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels)) ,
@@ -1114,7 +1349,30 @@ forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth i u_d
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_46 : Prop :=
+noncomputable def solver_safety_wit_57 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (3 :: (@List.nil Int))))
+  ** (intArray.undef_seg colors (i + 1) m)
+  ** (intArray.full v m v_data)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "first" ) )) # Int |-> (first))
+  ** (intArray.full deg n degrees)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_58 : Prop :=
   forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = (0 : Int))) (PreH21 : (CompleteColorPrefix e i first labels)) ,
@@ -1136,6 +1394,29 @@ forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth i u_d
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_59 : Prop :=
+  forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((Znth i v_data (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth i u_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < m)) (PreH4 : (deg ≠ (0 : Int))) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Int × Int)) (e)))) (PreH12 : (((@Zlength Int) (u_data)) = m)) (PreH13 : (((@Zlength Int) (v_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((((((0 : Int) <= (Znth k u_data (0 : Int))) ∧ ((Znth k u_data (0 : Int)) < n)) ∧ (((0 : Int) <= (Znth k v_data (0 : Int))) ∧ ((Znth k v_data (0 : Int)) < n))) ∧ ((Znth k u_data (0 : Int)) = ((@Prod.fst Int Int) ((Znth k e __default))))) ∧ ((Znth k v_data (0 : Int)) = ((@Prod.snd Int Int) ((Znth k e __default))))))) (PreH15 : (Pre n e)) (PreH16 : (DegreePrefix n e m degrees)) (PreH17 : (PivotChoice n degrees pivot)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : (first = (0 : Int))) (PreH21 : (CompleteColorPrefix e i first labels)) ,
+  (intArray.seg colors (0 : Int) (i + 1) (labels ++ (3 :: (@List.nil Int))))
+  ** (intArray.undef_seg colors (i + 1) m)
+  ** (intArray.full v m v_data)
+  ** (intArray.full u m u_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "u" ) )) # Ptr |-> (u))
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((( &( "colors" ) )) # Ptr |-> (colors))
+  ** ((( &( "deg" ) )) # Ptr |-> (deg))
+  ** ((( &( "kinds" ) )) # Int |-> (kinds))
+  ** ((( &( "pivot" ) )) # Int |-> (pivot))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "first" ) )) # Int |-> (first))
+  ** (intArray.full deg n degrees)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -3066,7 +3347,7 @@ forall (PreH1 : (deg ≠ (0 : Int))) (PreH2 : (3 <= n)) (PreH3 : (n <= 50)) (Pre
 structure VC_Correct : Type where
   proof_of_solver_safety_wit_1 : solver_safety_wit_1
   proof_of_solver_safety_wit_2 : solver_safety_wit_2
-  proof_of_solver_safety_wit_4 : solver_safety_wit_4
+  proof_of_solver_safety_wit_3 : solver_safety_wit_3
   proof_of_solver_safety_wit_5 : solver_safety_wit_5
   proof_of_solver_safety_wit_6 : solver_safety_wit_6
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
@@ -3109,6 +3390,19 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_44 : solver_safety_wit_44
   proof_of_solver_safety_wit_45 : solver_safety_wit_45
   proof_of_solver_safety_wit_46 : solver_safety_wit_46
+  proof_of_solver_safety_wit_47 : solver_safety_wit_47
+  proof_of_solver_safety_wit_48 : solver_safety_wit_48
+  proof_of_solver_safety_wit_49 : solver_safety_wit_49
+  proof_of_solver_safety_wit_50 : solver_safety_wit_50
+  proof_of_solver_safety_wit_51 : solver_safety_wit_51
+  proof_of_solver_safety_wit_52 : solver_safety_wit_52
+  proof_of_solver_safety_wit_53 : solver_safety_wit_53
+  proof_of_solver_safety_wit_54 : solver_safety_wit_54
+  proof_of_solver_safety_wit_55 : solver_safety_wit_55
+  proof_of_solver_safety_wit_56 : solver_safety_wit_56
+  proof_of_solver_safety_wit_57 : solver_safety_wit_57
+  proof_of_solver_safety_wit_58 : solver_safety_wit_58
+  proof_of_solver_safety_wit_59 : solver_safety_wit_59
   proof_of_solver_return_wit_1 : solver_return_wit_1
   proof_of_solver_return_wit_2 : solver_return_wit_2
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
@@ -3136,7 +3430,7 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_23 : solver_partial_solve_wit_23
   proof_of_solver_partial_solve_wit_24 : solver_partial_solve_wit_24
   proof_of_solver_partial_solve_wit_25 : solver_partial_solve_wit_25
-  proof_of_solver_safety_wit_3 : solver_safety_wit_3
+  proof_of_solver_safety_wit_4 : solver_safety_wit_4
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

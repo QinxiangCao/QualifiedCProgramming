@@ -5,25 +5,25 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_lib.
 Local Open Scope sac.
 
-Lemma proof_of_solver_safety_wit_7_split_goal_1 : solver_safety_wit_7_split_goal_1.
+Lemma proof_of_solver_safety_wit_8_split_goal_1 : solver_safety_wit_8_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (BoundedItem_Znth n active (depth-1) PreH18 ltac:(lia)).
   dump_pre_spatial. int_auto.
 Qed.
 
-Lemma proof_of_solver_safety_wit_7_split_goal_2 : solver_safety_wit_7_split_goal_2.
+Lemma proof_of_solver_safety_wit_8_split_goal_2 : solver_safety_wit_8_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (BoundedItem_Znth n active (depth-1) PreH18 ltac:(lia)).
   dump_pre_spatial. int_auto.
 Qed.
 
-Lemma proof_of_solver_safety_wit_7 : solver_safety_wit_7.
+Lemma proof_of_solver_safety_wit_8 : solver_safety_wit_8.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_7_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_7_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_8_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_8_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.

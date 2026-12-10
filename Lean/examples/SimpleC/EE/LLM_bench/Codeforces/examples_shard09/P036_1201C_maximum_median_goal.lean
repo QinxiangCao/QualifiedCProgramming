@@ -200,6 +200,19 @@ forall (PreH1 : ((Znth i sorted (0 : Int)) < m)) (PreH2 : (i < n)) (PreH3 : (1 <
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def cost_safety_wit_7 : Prop :=
+  forall (sorted : (List Int)) (a : Int) (n : Int) (m : Int) (i : Int) (need : Int) ,
+forall (PreH1 : ((Znth i sorted (0 : Int)) < m)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 2000000000)) (PreH7 : (((@Zlength Int) (sorted)) = n)) (PreH8 : ( AUXLib.mono_nondec  sorted)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted (0 : Int))) ∧ ((Znth j sorted (0 : Int)) <= 1000000000)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : ((Z.quot n 2) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= need)) (PreH14 : (need <= ((i - (Z.quot n 2)) * 2000000000))) (PreH15 : (MedianCostPrefix sorted m i need)) ,
+  (intArray.full a n sorted)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int64 |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "need" ) )) # Int64 |-> ((need + (m - (Znth i sorted (0 : Int))))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def cost_entail_wit_1 : Prop :=
   (
 forall (sorted : (List Int)) (a : Int) (n : Int) (m : Int) ,
@@ -971,6 +984,7 @@ structure VC_Correct : Type where
   proof_of_cost_safety_wit_3 : cost_safety_wit_3
   proof_of_cost_safety_wit_5 : cost_safety_wit_5
   proof_of_cost_safety_wit_6 : cost_safety_wit_6
+  proof_of_cost_safety_wit_7 : cost_safety_wit_7
   proof_of_cost_return_wit_1 : cost_return_wit_1
   proof_of_cost_partial_solve_wit_1 : cost_partial_solve_wit_1
   proof_of_cost_partial_solve_wit_2 : cost_partial_solve_wit_2

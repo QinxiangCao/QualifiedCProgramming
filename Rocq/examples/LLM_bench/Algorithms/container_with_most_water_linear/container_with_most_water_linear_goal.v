@@ -3,6 +3,34 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_linear.container_with_most_water_linear_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module maxAreaLinear.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as height), (_ as heightSize)) =>
+  (“ (2 <= heightSize) ”
+  &&  “ (heightSize <= 100000) ”
+  &&  “ (height <> 0) ”
+  &&  “ (((@Zlength Z) (l)) = heightSize) ”
+  &&  “ ((@Forall Z) (Z.le (0)) l ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) l ) ”
+  &&  (IntArray.full height heightSize l )))
+  (fun '((_ as height), (_ as heightSize)) retval =>
+  (“ (MaximumContainerArea l retval ) ”
+  &&  (IntArray.full height heightSize l )))
+  F.
+End maxAreaLinear.
+End Specs.
+
+Module FnPtrSpec.
+Module maxAreaLinear.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "maxAreaLinear" ) ) Specs.maxAreaLinear.default.
+End maxAreaLinear.
+End FnPtrSpec.
+
 (*----- Function maxAreaLinear -----*)
 
 Definition maxAreaLinear_safety_wit_1 :=
@@ -262,6 +290,22 @@ forall (l: (@list Z)) (height: Z) (heightSize: Z) (left: Z) (right: Z) (width: Z
 .
 
 Definition maxAreaLinear_safety_wit_13 :=
+forall (l: (@list Z)) (height: Z) (heightSize: Z) (left: Z) (right: Z) (width: Z) (shorterHeight: Z) (area: Z) (maximumArea: Z)  (PreH1 : ((Znth left l 0) < (Znth right l 0))) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = heightSize)) (PreH5 : (0 <= left)) (PreH6 : (left < right)) (PreH7 : (right < heightSize)) (PreH8 : (width = (right - left ))) (PreH9 : (1 <= width)) (PreH10 : (width <= 99999)) (PreH11 : (shorterHeight = (LinearContainerHeight (l) (left) (right)))) (PreH12 : (0 <= shorterHeight)) (PreH13 : (shorterHeight <= 10000)) (PreH14 : (area = (LinearContainerArea (l) (left) (right)))) (PreH15 : (0 <= area)) (PreH16 : (area <= maximumArea)) (PreH17 : (0 <= maximumArea)) (PreH18 : (maximumArea <= 999990000)) (PreH19 : (LinearContainerTwoPointerInvariant l left right maximumArea )) (PreH20 : ((@Forall Z) (Z.le (0)) l )) (PreH21 : ((@Forall Z) (Z.ge (10000)) l )),
+  (IntArray.full height heightSize l )
+  **  ((( &( "height" ) )) # Ptr  |-> height)
+  **  ((( &( "heightSize" ) )) # Int  |-> heightSize)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "shorterHeight" ) )) # Int  |-> shorterHeight)
+  **  ((( &( "area" ) )) # Int  |-> area)
+  **  ((( &( "maximumArea" ) )) # Int  |-> maximumArea)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maxAreaLinear_safety_wit_14 :=
 forall (l: (@list Z)) (height: Z) (heightSize: Z) (left: Z) (right: Z) (width: Z) (shorterHeight: Z) (area: Z) (maximumArea: Z)  (PreH1 : ((Znth left l 0) >= (Znth right l 0))) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = heightSize)) (PreH5 : (0 <= left)) (PreH6 : (left < right)) (PreH7 : (right < heightSize)) (PreH8 : (width = (right - left ))) (PreH9 : (1 <= width)) (PreH10 : (width <= 99999)) (PreH11 : (shorterHeight = (LinearContainerHeight (l) (left) (right)))) (PreH12 : (0 <= shorterHeight)) (PreH13 : (shorterHeight <= 10000)) (PreH14 : (area = (LinearContainerArea (l) (left) (right)))) (PreH15 : (0 <= area)) (PreH16 : (area <= maximumArea)) (PreH17 : (0 <= maximumArea)) (PreH18 : (maximumArea <= 999990000)) (PreH19 : (LinearContainerTwoPointerInvariant l left right maximumArea )) (PreH20 : ((@Forall Z) (Z.le (0)) l )) (PreH21 : ((@Forall Z) (Z.ge (10000)) l )),
   (IntArray.full height heightSize l )
   **  ((( &( "height" ) )) # Ptr  |-> height)
@@ -275,6 +319,22 @@ forall (l: (@list Z)) (height: Z) (heightSize: Z) (left: Z) (right: Z) (width: Z
 |--
   “ ((right - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (right - 1 )) ”
+.
+
+Definition maxAreaLinear_safety_wit_15 :=
+forall (l: (@list Z)) (height: Z) (heightSize: Z) (left: Z) (right: Z) (width: Z) (shorterHeight: Z) (area: Z) (maximumArea: Z)  (PreH1 : ((Znth left l 0) >= (Znth right l 0))) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = heightSize)) (PreH5 : (0 <= left)) (PreH6 : (left < right)) (PreH7 : (right < heightSize)) (PreH8 : (width = (right - left ))) (PreH9 : (1 <= width)) (PreH10 : (width <= 99999)) (PreH11 : (shorterHeight = (LinearContainerHeight (l) (left) (right)))) (PreH12 : (0 <= shorterHeight)) (PreH13 : (shorterHeight <= 10000)) (PreH14 : (area = (LinearContainerArea (l) (left) (right)))) (PreH15 : (0 <= area)) (PreH16 : (area <= maximumArea)) (PreH17 : (0 <= maximumArea)) (PreH18 : (maximumArea <= 999990000)) (PreH19 : (LinearContainerTwoPointerInvariant l left right maximumArea )) (PreH20 : ((@Forall Z) (Z.le (0)) l )) (PreH21 : ((@Forall Z) (Z.ge (10000)) l )),
+  (IntArray.full height heightSize l )
+  **  ((( &( "height" ) )) # Ptr  |-> height)
+  **  ((( &( "heightSize" ) )) # Int  |-> heightSize)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "shorterHeight" ) )) # Int  |-> shorterHeight)
+  **  ((( &( "area" ) )) # Int  |-> area)
+  **  ((( &( "maximumArea" ) )) # Int  |-> maximumArea)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition maxAreaLinear_entail_wit_1 :=
@@ -813,6 +873,8 @@ Axiom proof_of_maxAreaLinear_safety_wit_10 : maxAreaLinear_safety_wit_10.
 Axiom proof_of_maxAreaLinear_safety_wit_11 : maxAreaLinear_safety_wit_11.
 Axiom proof_of_maxAreaLinear_safety_wit_12 : maxAreaLinear_safety_wit_12.
 Axiom proof_of_maxAreaLinear_safety_wit_13 : maxAreaLinear_safety_wit_13.
+Axiom proof_of_maxAreaLinear_safety_wit_14 : maxAreaLinear_safety_wit_14.
+Axiom proof_of_maxAreaLinear_safety_wit_15 : maxAreaLinear_safety_wit_15.
 Axiom proof_of_maxAreaLinear_entail_wit_1 : maxAreaLinear_entail_wit_1.
 Axiom proof_of_maxAreaLinear_entail_wit_2_1 : maxAreaLinear_entail_wit_2_1.
 Axiom proof_of_maxAreaLinear_entail_wit_2_2 : maxAreaLinear_entail_wit_2_2.

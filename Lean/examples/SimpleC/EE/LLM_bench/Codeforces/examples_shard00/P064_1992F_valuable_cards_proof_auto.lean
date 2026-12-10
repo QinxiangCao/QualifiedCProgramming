@@ -175,6 +175,69 @@ theorem proof_of_solver_safety_wit_60 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_61 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_61 := by
   sorry
 
+theorem proof_of_solver_safety_wit_62 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_62 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_63 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_63 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_64 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_64 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_65 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_65 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_66 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_66 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_67 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_67 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_68 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_68 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_69 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_69 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_70 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_70 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_71 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_71 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_72 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_72 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_73 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_73 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_74 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_74 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_75 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_75 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_76 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_76 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_77 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_77 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_78 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_78 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_79 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_79 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_80 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_80 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_81 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_81 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_82 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_safety_wit_82 := by
+  sorry
+
 theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_goal.solver_entail_wit_4_1 := by
   sorry
 

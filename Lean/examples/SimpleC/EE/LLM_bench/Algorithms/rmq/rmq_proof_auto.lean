@@ -37,10 +37,10 @@ theorem proof_of_build_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_g
 theorem proof_of_build_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_safety_wit_11 := by
   sorry
 
-theorem proof_of_build_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_safety_wit_13 := by
+theorem proof_of_build_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_safety_wit_12 := by
   sorry
 
-theorem proof_of_build_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_safety_wit_14 := by
+theorem proof_of_build_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_safety_wit_13 := by
   sorry
 
 theorem proof_of_build_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_safety_wit_15 := by
@@ -82,10 +82,25 @@ theorem proof_of_build_safety_wit_26 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_g
 theorem proof_of_build_safety_wit_27 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_safety_wit_27 := by
   sorry
 
+theorem proof_of_build_safety_wit_28 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_safety_wit_28 := by
+  sorry
+
 theorem proof_of_build_safety_wit_29 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_safety_wit_29 := by
   sorry
 
 theorem proof_of_build_safety_wit_30 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_safety_wit_30 := by
+  sorry
+
+theorem proof_of_build_safety_wit_31 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_safety_wit_31 := by
+  sorry
+
+theorem proof_of_build_safety_wit_33 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_safety_wit_33 := by
+  sorry
+
+theorem proof_of_build_safety_wit_34 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_safety_wit_34 := by
+  sorry
+
+theorem proof_of_build_safety_wit_35 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_safety_wit_35 := by
   sorry
 
 theorem proof_of_build_entail_wit_1 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.build_entail_wit_1 := by
@@ -164,6 +179,9 @@ theorem proof_of_query_safety_wit_16 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_g
   sorry
 
 theorem proof_of_query_safety_wit_17 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.query_safety_wit_17 := by
+  sorry
+
+theorem proof_of_query_safety_wit_18 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.query_safety_wit_18 := by
   sorry
 
 theorem proof_of_query_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal.query_partial_solve_wit_1 := by

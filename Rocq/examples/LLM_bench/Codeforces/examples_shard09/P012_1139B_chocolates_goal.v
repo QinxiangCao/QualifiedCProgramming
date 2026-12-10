@@ -3,6 +3,32 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P012_1139B_chocolates_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i64)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+HoareFun ([ * i32; i32], i64)%ctype
+  (fun '((_ as a), (_ as n)) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000))) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  (IntArray.full a n values )))
+  (fun '((_ as a), (_ as n)) retval =>
+  (“ (Spec values retval ) ”
+  &&  (IntArray.full a n values )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -263,6 +289,19 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z) (prev: Z)  (PreH1 : (
 .
 
 Definition solver_safety_wit_20 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z) (prev: Z)  (PreH1 : (i = (n - 1 ))) (PreH2 : (i >= 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : ((-1) <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= total)) (PreH10 : (total <= (((n - i ) - 1 ) * 1000000000 ))) (PreH11 : (0 <= prev)) (PreH12 : (prev <= 1000000000)) (PreH13 : (SuffixDominantState values (i + 1 ) total prev )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int64  |-> (total + (Znth i values 0) ))
+  **  ((( &( "prev" ) )) # Int64  |-> (Znth i values 0))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_21 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z) (prev: Z)  (PreH1 : ((Znth i values 0) < 0)) (PreH2 : ((prev - 1 ) > (Znth i values 0))) (PreH3 : (i <> (n - 1 ))) (PreH4 : (i >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= total)) (PreH12 : (total <= (((n - i ) - 1 ) * 1000000000 ))) (PreH13 : (0 <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1 ) total prev )),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -275,7 +314,20 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z) (prev: Z)  (PreH1 : (
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_22 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z) (prev: Z)  (PreH1 : ((Znth i values 0) < 0)) (PreH2 : ((prev - 1 ) > (Znth i values 0))) (PreH3 : (i <> (n - 1 ))) (PreH4 : (i >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= total)) (PreH12 : (total <= (((n - i ) - 1 ) * 1000000000 ))) (PreH13 : (0 <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1 ) total prev )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int64  |-> (total + 0 ))
+  **  ((( &( "prev" ) )) # Int64  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_23 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z) (prev: Z)  (PreH1 : ((prev - 1 ) < 0)) (PreH2 : ((prev - 1 ) <= (Znth i values 0))) (PreH3 : (i <> (n - 1 ))) (PreH4 : (i >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= total)) (PreH12 : (total <= (((n - i ) - 1 ) * 1000000000 ))) (PreH13 : (0 <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1 ) total prev )),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -288,7 +340,20 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z) (prev: Z)  (PreH1 : (
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_24 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z) (prev: Z)  (PreH1 : ((prev - 1 ) < 0)) (PreH2 : ((prev - 1 ) <= (Znth i values 0))) (PreH3 : (i <> (n - 1 ))) (PreH4 : (i >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= total)) (PreH12 : (total <= (((n - i ) - 1 ) * 1000000000 ))) (PreH13 : (0 <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1 ) total prev )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int64  |-> (total + 0 ))
+  **  ((( &( "prev" ) )) # Int64  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_25 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z) (prev: Z)  (PreH1 : ((Znth i values 0) >= 0)) (PreH2 : ((prev - 1 ) > (Znth i values 0))) (PreH3 : (i <> (n - 1 ))) (PreH4 : (i >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= total)) (PreH12 : (total <= (((n - i ) - 1 ) * 1000000000 ))) (PreH13 : (0 <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1 ) total prev )),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -301,7 +366,20 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z) (prev: Z)  (PreH1 : (
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_26 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z) (prev: Z)  (PreH1 : ((Znth i values 0) >= 0)) (PreH2 : ((prev - 1 ) > (Znth i values 0))) (PreH3 : (i <> (n - 1 ))) (PreH4 : (i >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= total)) (PreH12 : (total <= (((n - i ) - 1 ) * 1000000000 ))) (PreH13 : (0 <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1 ) total prev )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int64  |-> (total + (Znth i values 0) ))
+  **  ((( &( "prev" ) )) # Int64  |-> (Znth i values 0))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_27 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z) (prev: Z)  (PreH1 : ((prev - 1 ) >= 0)) (PreH2 : ((prev - 1 ) <= (Znth i values 0))) (PreH3 : (i <> (n - 1 ))) (PreH4 : (i >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= total)) (PreH12 : (total <= (((n - i ) - 1 ) * 1000000000 ))) (PreH13 : (0 <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1 ) total prev )),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -312,6 +390,19 @@ forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z) (prev: Z)  (PreH1 : (
 |--
   “ ((i - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i - 1 )) ”
+.
+
+Definition solver_safety_wit_28 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (i: Z) (total: Z) (prev: Z)  (PreH1 : ((prev - 1 ) >= 0)) (PreH2 : ((prev - 1 ) <= (Znth i values 0))) (PreH3 : (i <> (n - 1 ))) (PreH4 : (i >= 0)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH9 : ((-1) <= i)) (PreH10 : (i < n)) (PreH11 : (0 <= total)) (PreH12 : (total <= (((n - i ) - 1 ) * 1000000000 ))) (PreH13 : (0 <= prev)) (PreH14 : (prev <= 1000000000)) (PreH15 : (SuffixDominantState values (i + 1 ) total prev )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int64  |-> (total + (prev - 1 ) ))
+  **  ((( &( "prev" ) )) # Int64  |-> (prev - 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -611,6 +702,11 @@ Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
 Axiom proof_of_solver_safety_wit_21 : solver_safety_wit_21.
 Axiom proof_of_solver_safety_wit_22 : solver_safety_wit_22.
 Axiom proof_of_solver_safety_wit_23 : solver_safety_wit_23.
+Axiom proof_of_solver_safety_wit_24 : solver_safety_wit_24.
+Axiom proof_of_solver_safety_wit_25 : solver_safety_wit_25.
+Axiom proof_of_solver_safety_wit_26 : solver_safety_wit_26.
+Axiom proof_of_solver_safety_wit_27 : solver_safety_wit_27.
+Axiom proof_of_solver_safety_wit_28 : solver_safety_wit_28.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

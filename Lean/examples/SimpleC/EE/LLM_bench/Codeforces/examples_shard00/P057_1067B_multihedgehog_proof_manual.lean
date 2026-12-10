@@ -56,7 +56,7 @@ private theorem shape_values (x n : Int) :
     naive_C_Rules.IntArray.full_shape x n |-- EX L : List Int,naive_C_Rules.IntArray.full x n L :=
   shape_values_rec naive_C_Rules.IntArray.elementStore.storeA n.toNat x 0 n
 
-private noncomputable def canonical_bfs_safety_wit_15 : Prop :=
+private noncomputable def canonical_bfs_safety_wit_18 : Prop :=
 (
 forall (nv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (src : Int) (parent : Int) (dist : Int) (queue_data : (List Int)) (parent_data : (List Int)) (dist_data : (List Int)) (l : Int) (r : Int) (v : Int) (far : Int) (e : Int) (q : Int) ,
 forall (PreH1 : ((Znth (Znth e to_data (0 : Int)) dist_data (0 : Int))  <  (0 : Int))) (PreH2 : (e ≠ (-1))) (PreH3 : (1 <= nv)) (PreH4 : (nv <= 100000)) (PreH5 : (GraphPre nv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : ((0 : Int)  <  l)) (PreH8 : (l <= r)) (PreH9 : (r = ((@Zlength Int) (queue_data)))) (PreH10 : (r <= nv)) (PreH11 : ((0 : Int) <= v)) (PreH12 : (v  <  nv)) (PreH13 : ((0 : Int) <= far)) (PreH14 : (far  <  nv)) (PreH15 : ((-1) <= e)) (PreH16 : (e  <  ((2 * nv) - 2))) (PreH17 : ((e ≠ (-1)) -> (((((0 : Int) <= (Znth e to_data (0 : Int))) ∧ ((Znth e to_data (0 : Int))  <  nv)) ∧ ((-1) <= (Znth e next_data (0 : Int)))) ∧ ((Znth e next_data (0 : Int))  <  ((2 * nv) - 2))))) (PreH18 : (((e ≠ (-1)) ∧ ((Znth (Znth e to_data (0 : Int)) dist_data (0 : Int))  <  (0 : Int))) -> (r  <  nv))) (PreH19 : (BFSAdjState nv edges src l far queue_data parent_data dist_data head_data to_data next_data v e)) ,
@@ -112,9 +112,9 @@ forall (PreH1 : ((Znth (Znth e to_data (0 : Int)) dist_data (0 : Int))  <  (0 : 
   “ ((INT_MIN) <= ((Znth v dist_data (0 : Int)) + 1)) ”
 )
 
-theorem proof_of_bfs_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_goal.bfs_safety_wit_15 := by
-  change canonical_bfs_safety_wit_15
-  unfold canonical_bfs_safety_wit_15
+theorem proof_of_bfs_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_goal.bfs_safety_wit_18 := by
+  change canonical_bfs_safety_wit_18
+  unfold canonical_bfs_safety_wit_18
   right
   intro nv edges head_p to_p next_p head_data to_data next_data src parent dist queue_data parent_data dist_data l r v far e q H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
   have hq:=H19.1
@@ -931,7 +931,7 @@ theorem proof_of_bfs_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_sha
   intro heap hh
   exact ⟨queue_data,hp0,hp1,hp2,hp3,hp4,hsp heap hh⟩
 
-private noncomputable def canonical_solver_safety_wit_19 : Prop :=
+private noncomputable def canonical_solver_safety_wit_22 : Prop :=
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (degree_data : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
@@ -991,9 +991,9 @@ forall (PreH1 : ((i + 1)  <  nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (
   “ ((INT_MIN) <= ((Znth (Znth i eu_data (0 : Int)) degree_data (0 : Int)) + 1)) ”
 )
 
-theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_goal.solver_safety_wit_19 := by
-  change canonical_solver_safety_wit_19
-  unfold canonical_solver_safety_wit_19
+theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_goal.solver_safety_wit_22 := by
+  change canonical_solver_safety_wit_22
+  unfold canonical_solver_safety_wit_22
   right
   intro nv edges eu_data ev_data k eu ev head_p to_p next_p deg_p head_data to_done next_done degree_data i ec __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
   have hi:0 ≤ i ∧ i < Zlength edges:=by rw[H6.2.1.2.1];omega
@@ -1010,7 +1010,7 @@ theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples
   intro heap hh
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_solver_safety_wit_20 : Prop :=
+private noncomputable def canonical_solver_safety_wit_24 : Prop :=
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (degree_data : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
@@ -1070,9 +1070,9 @@ forall (PreH1 : ((i + 1)  <  nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (
   “ ((INT_MIN) <= ((Znth (Znth i ev_data (0 : Int)) ((@replace_Znth Int) ((Znth i eu_data (0 : Int))) (((Znth (Znth i eu_data (0 : Int)) degree_data (0 : Int)) + 1)) (degree_data)) (0 : Int)) + 1)) ”
 )
 
-theorem proof_of_solver_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_goal.solver_safety_wit_20 := by
-  change canonical_solver_safety_wit_20
-  unfold canonical_solver_safety_wit_20
+theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_goal.solver_safety_wit_24 := by
+  change canonical_solver_safety_wit_24
+  unfold canonical_solver_safety_wit_24
   right
   intro nv edges eu_data ev_data k eu ev head_p to_p next_p deg_p head_data to_done next_done degree_data i ec __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
   have hi:0 ≤ i ∧ i < Zlength edges:=by rw[H6.2.1.2.1];omega

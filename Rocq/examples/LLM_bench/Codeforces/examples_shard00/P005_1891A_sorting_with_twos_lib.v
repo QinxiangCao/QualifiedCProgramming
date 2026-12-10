@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Relations.Relation_Operators.
+From Stdlib Require Import ZArith List Relation_Operators.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -32,7 +30,7 @@ Definition SortingWithTwosPrefix (a : list Z) (upto : Z) : Prop :=
     Znth (i - 1) a 0 <= Znth i a 0 \/
     PowerOfTwoPrefix i (Zlength a).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma pow_land_pred_zero__power_classification (m : Z) :
   0 <= m -> Z.land (Z.pow 2 m) (Z.pow 2 m - 1) = 0.
 Proof.

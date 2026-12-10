@@ -118,6 +118,18 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n < INT_MAX)) (Pre
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def arr_sum_safety_wit_4 : Prop :=
+  forall (n : Int) (a : Int) (v : Int) (i : Int) (x : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) ,
+  (uintArray.full_shape a n)
+  ** ((( &( "ret" ) )) # UInt |-> ((unsigned_last_nbits ((v + x)) (32))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def arr_sum_entail_wit_1 : Prop :=
   forall (n : Int) (a : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < INT_MAX)) ,
@@ -187,6 +199,20 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def array_copy1_safety_wit_3 : Prop :=
+  forall (dest : Int) (src : Int) (n : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n < INT_MAX)) ,
+  (intArray.seg_shape dest (0 : Int) (i + 1))
+  ** (intArray.undef_seg dest (i + 1) n)
+  ** (intArray.full_shape src n)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "dest" ) )) # Ptr |-> (dest))
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def array_copy1_entail_wit_1 : Prop :=
   forall (dest : Int) (src : Int) (n : Int) ,
@@ -297,6 +323,23 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
 
 noncomputable def array_concat_safety_wit_3 : Prop :=
   forall (ret : Int) (a : Int) (n : Int) (b : Int) (m : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : ((0 : Int) <= n)) (PreH5 : ((0 : Int) <= m)) (PreH6 : ((n + m) < INT_MAX)) ,
+  (intArray.seg_shape ret (0 : Int) (i + 1))
+  ** (intArray.undef_seg ret (i + 1) (n + m))
+  ** (intArray.full_shape a n)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ret" ) )) # Ptr |-> (ret))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** (intArray.full_shape b m)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def array_concat_safety_wit_4 : Prop :=
+  forall (ret : Int) (a : Int) (n : Int) (b : Int) (m : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : ((0 : Int) <= n)) (PreH5 : ((0 : Int) <= m)) (PreH6 : ((n + m) < INT_MAX)) ,
   ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "ret" ) )) # Ptr |-> (ret))
@@ -312,7 +355,7 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def array_concat_safety_wit_4 : Prop :=
+noncomputable def array_concat_safety_wit_5 : Prop :=
   forall (ret : Int) (a : Int) (n : Int) (b : Int) (m : Int) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : ((0 : Int) <= n)) (PreH5 : ((0 : Int) <= m)) (PreH6 : ((n + m) < INT_MAX)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -329,7 +372,7 @@ forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : 
   “ ((n + i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n + i)) ”
 
-noncomputable def array_concat_safety_wit_5 : Prop :=
+noncomputable def array_concat_safety_wit_6 : Prop :=
   forall (ret : Int) (a : Int) (n : Int) (b : Int) (m : Int) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : ((0 : Int) <= n)) (PreH5 : ((0 : Int) <= m)) (PreH6 : ((n + m) < INT_MAX)) ,
   (intArray.seg_shape ret (0 : Int) ((n + i) + 1))
@@ -345,6 +388,23 @@ forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def array_concat_safety_wit_7 : Prop :=
+  forall (ret : Int) (a : Int) (n : Int) (b : Int) (m : Int) (i : Int) ,
+forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : ((0 : Int) <= n)) (PreH5 : ((0 : Int) <= m)) (PreH6 : ((n + m) < INT_MAX)) ,
+  (intArray.seg_shape ret (0 : Int) ((n + i) + 1))
+  ** (intArray.undef_seg ret ((n + i) + 1) (n + m))
+  ** (intArray.full_shape b m)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ret" ) )) # Ptr |-> (ret))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** (intArray.full_shape a n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def array_concat_entail_wit_1 : Prop :=
   forall (ret : Int) (a : Int) (n : Int) (b : Int) (m : Int) ,
@@ -537,6 +597,19 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def array_swap_safety_wit_3 : Prop :=
+  forall (a : Int) (b : Int) (n : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n < INT_MAX)) ,
+  (intArray.full_shape b n)
+  ** (intArray.full_shape a n)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def array_swap_entail_wit_1 : Prop :=
   forall (a : Int) (b : Int) (n : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < INT_MAX)) ,
@@ -664,6 +737,22 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def array_vector_sum_safety_wit_3 : Prop :=
+  forall (ret : Int) (a : Int) (b : Int) (n : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n < INT_MAX)) ,
+  (uintArray.seg_shape ret (0 : Int) (i + 1))
+  ** (uintArray.undef_seg ret (i + 1) n)
+  ** (uintArray.full_shape b n)
+  ** (uintArray.full_shape a n)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ret" ) )) # Ptr |-> (ret))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def array_vector_sum_entail_wit_1 : Prop :=
   forall (ret : Int) (a : Int) (b : Int) (n : Int) ,
@@ -799,6 +888,22 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def pointwise_mul_safety_wit_3 : Prop :=
+  forall (a : Int) (b : Int) (c : Int) (n : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n < INT_MAX)) ,
+  (uintArray.seg_shape c (0 : Int) (i + 1))
+  ** (uintArray.undef_seg c (i + 1) n)
+  ** (uintArray.full_shape b n)
+  ** (uintArray.full_shape a n)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "c" ) )) # Ptr |-> (c))
+  ** ((( &( "n" ) )) # Int |-> (n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def pointwise_mul_entail_wit_1 : Prop :=
   forall (a : Int) (b : Int) (c : Int) (n : Int) ,
@@ -952,6 +1057,18 @@ forall (PreH1 : (x > v)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def array_max_safety_wit_5 : Prop :=
+  forall (a : Int) (n : Int) (v : Int) (i : Int) (x : Int) (x_2 : Int) ,
+forall (PreH1 : (x > v)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n)) (PreH5 : ((0 : Int) <= n)) (PreH6 : (n < INT_MAX)) ,
+  (intArray.full_shape a n)
+  ** ((( &( "max" ) )) # Int |-> (x_2))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def array_max_safety_wit_6 : Prop :=
   forall (a : Int) (n : Int) (v : Int) (i : Int) (x : Int) ,
 forall (PreH1 : (x <= v)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n)) (PreH5 : ((0 : Int) <= n)) (PreH6 : (n < INT_MAX)) ,
   (intArray.full_shape a n)
@@ -962,6 +1079,18 @@ forall (PreH1 : (x <= v)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def array_max_safety_wit_7 : Prop :=
+  forall (a : Int) (n : Int) (v : Int) (i : Int) (x : Int) ,
+forall (PreH1 : (x <= v)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n)) (PreH5 : ((0 : Int) <= n)) (PreH6 : (n < INT_MAX)) ,
+  (intArray.full_shape a n)
+  ** ((( &( "max" ) )) # Int |-> (v))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def array_max_entail_wit_1 : Prop :=
   forall (a : Int) (n : Int) ,
@@ -1057,6 +1186,19 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def memset_safety_wit_3 : Prop :=
+  forall (a : Int) (n : Int) (value : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n < INT_MAX)) ,
+  (intArray.seg_shape a (0 : Int) (i + 1))
+  ** (intArray.undef_seg a (i + 1) n)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "value" ) )) # Int |-> (value))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def memset_entail_wit_1 : Prop :=
   forall (a : Int) (n : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < INT_MAX)) ,
@@ -1148,6 +1290,24 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval_next = (0 : Int))) (Pre
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def array_to_list_safety_wit_4 : Prop :=
+  forall (a : Int) (n : Int) (v : Int) (i : Int) (head : Int) (tail : Int) (x : Int) (retval : Int) (retval_next : Int) ,
+forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval_next = (0 : Int))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : (head ≠ (0 : Int))) (PreH7 : (tail ≠ (0 : Int))) (PreH8 : ((0 : Int) <= n)) (PreH9 : (n < INT_MAX)) ,
+  ((&((retval # "list")  ->ₛ "data")) # Int |-> (x))
+  ** ((&((retval # "list")  ->ₛ "next")) # Ptr |-> (retval_next))
+  ** (intArray.full_shape a n)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "head" ) )) # Ptr |-> (head))
+  ** ((( &( "tail" ) )) # Ptr |-> (retval))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((&((tail # "list")  ->ₛ "data")) # Int |-> (v))
+  ** ((&((tail # "list")  ->ₛ "next")) # Ptr |-> (retval))
+  ** (lseg head tail)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def array_to_list_entail_wit_1 : Prop :=
   forall (a : Int) (n : Int) (retval : Int) (retval_next : Int) ,
@@ -1259,12 +1419,14 @@ structure VC_Correct : Type where
   proof_of_arr_sum_safety_wit_1 : arr_sum_safety_wit_1
   proof_of_arr_sum_safety_wit_2 : arr_sum_safety_wit_2
   proof_of_arr_sum_safety_wit_3 : arr_sum_safety_wit_3
+  proof_of_arr_sum_safety_wit_4 : arr_sum_safety_wit_4
   proof_of_arr_sum_entail_wit_1 : arr_sum_entail_wit_1
   proof_of_arr_sum_entail_wit_2 : arr_sum_entail_wit_2
   proof_of_arr_sum_return_wit_1 : arr_sum_return_wit_1
   proof_of_arr_sum_partial_solve_wit_1 : arr_sum_partial_solve_wit_1
   proof_of_array_copy1_safety_wit_1 : array_copy1_safety_wit_1
   proof_of_array_copy1_safety_wit_2 : array_copy1_safety_wit_2
+  proof_of_array_copy1_safety_wit_3 : array_copy1_safety_wit_3
   proof_of_array_copy1_entail_wit_1 : array_copy1_entail_wit_1
   proof_of_array_copy1_entail_wit_2 : array_copy1_entail_wit_2
   proof_of_array_copy1_return_wit_1 : array_copy1_return_wit_1
@@ -1275,6 +1437,8 @@ structure VC_Correct : Type where
   proof_of_array_concat_safety_wit_3 : array_concat_safety_wit_3
   proof_of_array_concat_safety_wit_4 : array_concat_safety_wit_4
   proof_of_array_concat_safety_wit_5 : array_concat_safety_wit_5
+  proof_of_array_concat_safety_wit_6 : array_concat_safety_wit_6
+  proof_of_array_concat_safety_wit_7 : array_concat_safety_wit_7
   proof_of_array_concat_entail_wit_1 : array_concat_entail_wit_1
   proof_of_array_concat_entail_wit_2 : array_concat_entail_wit_2
   proof_of_array_concat_entail_wit_3 : array_concat_entail_wit_3
@@ -1286,6 +1450,7 @@ structure VC_Correct : Type where
   proof_of_array_concat_partial_solve_wit_4 : array_concat_partial_solve_wit_4
   proof_of_array_swap_safety_wit_1 : array_swap_safety_wit_1
   proof_of_array_swap_safety_wit_2 : array_swap_safety_wit_2
+  proof_of_array_swap_safety_wit_3 : array_swap_safety_wit_3
   proof_of_array_swap_entail_wit_1 : array_swap_entail_wit_1
   proof_of_array_swap_entail_wit_2 : array_swap_entail_wit_2
   proof_of_array_swap_return_wit_1 : array_swap_return_wit_1
@@ -1295,6 +1460,7 @@ structure VC_Correct : Type where
   proof_of_array_swap_partial_solve_wit_4 : array_swap_partial_solve_wit_4
   proof_of_array_vector_sum_safety_wit_1 : array_vector_sum_safety_wit_1
   proof_of_array_vector_sum_safety_wit_2 : array_vector_sum_safety_wit_2
+  proof_of_array_vector_sum_safety_wit_3 : array_vector_sum_safety_wit_3
   proof_of_array_vector_sum_entail_wit_1 : array_vector_sum_entail_wit_1
   proof_of_array_vector_sum_entail_wit_2 : array_vector_sum_entail_wit_2
   proof_of_array_vector_sum_return_wit_1 : array_vector_sum_return_wit_1
@@ -1303,6 +1469,7 @@ structure VC_Correct : Type where
   proof_of_array_vector_sum_partial_solve_wit_3 : array_vector_sum_partial_solve_wit_3
   proof_of_pointwise_mul_safety_wit_1 : pointwise_mul_safety_wit_1
   proof_of_pointwise_mul_safety_wit_2 : pointwise_mul_safety_wit_2
+  proof_of_pointwise_mul_safety_wit_3 : pointwise_mul_safety_wit_3
   proof_of_pointwise_mul_entail_wit_1 : pointwise_mul_entail_wit_1
   proof_of_pointwise_mul_entail_wit_2 : pointwise_mul_entail_wit_2
   proof_of_pointwise_mul_return_wit_1 : pointwise_mul_return_wit_1
@@ -1314,6 +1481,8 @@ structure VC_Correct : Type where
   proof_of_array_max_safety_wit_3 : array_max_safety_wit_3
   proof_of_array_max_safety_wit_4 : array_max_safety_wit_4
   proof_of_array_max_safety_wit_5 : array_max_safety_wit_5
+  proof_of_array_max_safety_wit_6 : array_max_safety_wit_6
+  proof_of_array_max_safety_wit_7 : array_max_safety_wit_7
   proof_of_array_max_entail_wit_1 : array_max_entail_wit_1
   proof_of_array_max_entail_wit_2_1 : array_max_entail_wit_2_1
   proof_of_array_max_entail_wit_2_2 : array_max_entail_wit_2_2
@@ -1322,6 +1491,7 @@ structure VC_Correct : Type where
   proof_of_array_max_partial_solve_wit_2 : array_max_partial_solve_wit_2
   proof_of_memset_safety_wit_1 : memset_safety_wit_1
   proof_of_memset_safety_wit_2 : memset_safety_wit_2
+  proof_of_memset_safety_wit_3 : memset_safety_wit_3
   proof_of_memset_entail_wit_1 : memset_entail_wit_1
   proof_of_memset_entail_wit_2 : memset_entail_wit_2
   proof_of_memset_return_wit_1 : memset_return_wit_1
@@ -1329,6 +1499,7 @@ structure VC_Correct : Type where
   proof_of_array_to_list_safety_wit_1 : array_to_list_safety_wit_1
   proof_of_array_to_list_safety_wit_2 : array_to_list_safety_wit_2
   proof_of_array_to_list_safety_wit_3 : array_to_list_safety_wit_3
+  proof_of_array_to_list_safety_wit_4 : array_to_list_safety_wit_4
   proof_of_array_to_list_entail_wit_1 : array_to_list_entail_wit_1
   proof_of_array_to_list_entail_wit_2 : array_to_list_entail_wit_2
   proof_of_array_to_list_return_wit_1 : array_to_list_return_wit_1

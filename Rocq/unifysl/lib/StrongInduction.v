@@ -1,5 +1,4 @@
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Arith.Arith.
+From Stdlib Require Import Psatz Arith.
 
 Lemma strong_induction {P: nat -> Prop}:
   (forall n, (forall m, m < n -> P m) -> P n) ->

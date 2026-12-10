@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -74,7 +72,7 @@ Definition SupplyShortage
     LetterCount (source ++ pool) (97 + c) <
     LetterCount target (97 + c).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma letter_count_bounds__count_init_safety :
   forall text letter,
     0 <= LetterCount text letter <= Zlength text.

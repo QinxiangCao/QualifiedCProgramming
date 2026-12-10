@@ -1,0 +1,9 @@
+session Algorithms = TraceLib +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0, timeout=600]
+  sessions GraphLib
+  directories Floyd Dijkstra DFS Prim Kruskal
+  theories Algorithm_MapLib Floyd Dijkstra DFS Prim Kruskal
+
+session Algorithms_Tests in Tests = Algorithms +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0, timeout=600]
+  theories Algorithm_Tests 

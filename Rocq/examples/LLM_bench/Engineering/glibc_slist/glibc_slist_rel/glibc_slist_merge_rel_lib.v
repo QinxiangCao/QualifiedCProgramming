@@ -1,8 +1,5 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Strings.String.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
+From Stdlib Require Import ZArith Bool String List.
+From Corelib Require Import RelationClasses.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -97,7 +94,7 @@ Definition glibc_slist_clean_merge_M : list Z -> list Z -> MONAD (list Z) :=
 
 (* ---- Functional-correctness extension ---- *)
 
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Permutation.
 
 Lemma glibc_slist_clean_merge_insert_perm :
   forall (prefix cursor_tail y_tail target : list Z) (cursor node : Z),

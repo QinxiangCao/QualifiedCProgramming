@@ -1,6 +1,6 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Numbers.BinNums.
-Require Import Coq.PArith.BinPosDef.
+From Stdlib Require Import List.
+From Corelib Require Import BinNums.
+From Stdlib Require Import BinPosDef.
 
 Module PTree.
 

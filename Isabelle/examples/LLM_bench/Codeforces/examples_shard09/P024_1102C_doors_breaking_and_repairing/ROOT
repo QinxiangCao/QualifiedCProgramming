@@ -1,0 +1,4 @@
+session QCP_P024_1102C_doors_breaking_and_repairing = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "SumLib" "MaxMinLib" "AUXLib" "HOL"
+  theories P024_1102C_doors_breaking_and_repairing_goal P024_1102C_doors_breaking_and_repairing_proof_auto P024_1102C_doors_breaking_and_repairing_proof_manual P024_1102C_doors_breaking_and_repairing_goal_check

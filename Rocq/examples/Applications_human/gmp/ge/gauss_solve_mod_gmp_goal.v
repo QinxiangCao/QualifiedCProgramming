@@ -10,6 +10,313 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_proof.
 
+Module Specs.
+Module gauss_solve_mod_gmp.
+Definition low_level_spec : naive_C_Rules.Spec ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], i32)%ctype :=
+  fun F =>
+ALL (M0: matrix),
+ALL (l: (@list Z)),
+ALL (lx: (@list Z)),
+ALL (zp: Z),
+HoareFun ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], i32)%ctype
+  (fun '((_ as n), ((_ as p), ((_ as aug), (_ as x)))) =>
+  (“ (aug <> 0) ”
+  &&  “ (x <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (aug <> x) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (2 <= zp) ”
+  &&  “ (prime zp ) ”
+  &&  “ (0 <= (n * (n + 1 ) )) ”
+  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (lx)) = n) ”
+  &&  “ (rep_matrix l n (n + 1 ) M0 ) ”
+  &&  “ (mat_mod zp n (n + 1 ) M0 ) ”
+  &&  (store_Z p zp )
+  **  (mpz_array aug (n * (n + 1 ) ) l )
+  **  (mpz_array x n lx )))
+  (fun '((_ as n), ((_ as p), ((_ as aug), (_ as x)))) retval =>
+(orp
+  (EX (M2: matrix)  (l2: (@list Z))  (lx2: (@list Z))  (X: vector) ,
+  “ (rep_matrix l2 n (n + 1 ) M2 ) ”
+  &&  “ (retval = 0) ”
+  &&  (store_Z p zp )
+  **  (mpz_array aug (n * (n + 1 ) ) l2 )
+  **  (mpz_array x n lx2 ))
+  (EX (M2_2: matrix)  (l2_2: (@list Z))  (lx2_2: (@list Z))  (X_2: vector) ,
+  “ (rep_matrix l2_2 n (n + 1 ) M2_2 ) ”
+  &&  “ (retval = 1) ”
+  &&  “ (rep_vector lx2_2 n X_2 ) ”
+  &&  “ (gauss_success zp n M0 X_2 ) ”
+  &&  (store_Z p zp )
+  **  (mpz_array aug (n * (n + 1 ) ) l2_2 )
+  **  (mpz_array x n lx2_2 ))))
+  F.
+End gauss_solve_mod_gmp.
+Module row_elim_mod_gmp.
+Definition low_level_spec : naive_C_Rules.Spec ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32; i32;  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (M: matrix),
+ALL (l: (@list Z)),
+ALL (zp: Z),
+ALL (zfactor: Z),
+HoareFun ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32; i32;  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as pivot), ((_ as target), (_ as factor)))))) =>
+  (“ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (factor <> 0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * (n + 1 ) )) ”
+  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
+  &&  “ (0 <= pivot) ”
+  &&  “ (pivot < n) ”
+  &&  “ (0 <= target) ”
+  &&  “ (target < n) ”
+  &&  “ (pivot <> target) ”
+  &&  “ (0 <= zfactor) ”
+  &&  “ (zfactor < zp) ”
+  &&  “ (rep_matrix l n (n + 1 ) M ) ”
+  &&  “ (mat_mod zp n (n + 1 ) M ) ”
+  &&  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l )))
+  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as pivot), ((_ as target), (_ as factor)))))) (_ : unit) =>
+  (EX (l2: (@list Z)) ,
+  “ (rep_matrix l2 n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  “ (mat_mod zp n (n + 1 ) (matrix_row_elim_mod (zp) (M) (pivot) (target) (zfactor)) ) ”
+  &&  (store_Z p zp )
+  **  (store_Z factor zfactor )
+  **  (mpz_array aug (n * (n + 1 ) ) l2 )))
+  F.
+End row_elim_mod_gmp.
+Module row_scale_mod_gmp.
+Definition low_level_spec : naive_C_Rules.Spec ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32;  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (M: matrix),
+ALL (l: (@list Z)),
+ALL (zp: Z),
+ALL (zinv: Z),
+HoareFun ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32;  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as row), (_ as inv))))) =>
+  (“ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (inv <> 0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (zp > 0) ”
+  &&  “ (0 <= (n * (n + 1 ) )) ”
+  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
+  &&  “ (0 <= row) ”
+  &&  “ (row < n) ”
+  &&  “ (0 <= zinv) ”
+  &&  “ (zinv < zp) ”
+  &&  “ (rep_matrix l n (n + 1 ) M ) ”
+  &&  “ (mat_mod zp n (n + 1 ) M ) ”
+  &&  (store_Z p zp )
+  **  (store_Z inv zinv )
+  **  (mpz_array aug (n * (n + 1 ) ) l )))
+  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as row), (_ as inv))))) (_ : unit) =>
+  (EX (l2: (@list Z)) ,
+  “ (rep_matrix l2 n (n + 1 ) (matrix_row_scale_mod (zp) (M) (row) (zinv)) ) ”
+  &&  “ (mat_mod zp n (n + 1 ) (matrix_row_scale_mod (zp) (M) (row) (zinv)) ) ”
+  &&  (store_Z p zp )
+  **  (store_Z inv zinv )
+  **  (mpz_array aug (n * (n + 1 ) ) l2 )))
+  F.
+End row_scale_mod_gmp.
+Module row_swap_mod_gmp.
+Definition low_level_spec : naive_C_Rules.Spec ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32; i32], void)%ctype :=
+  fun F =>
+ALL (M: matrix),
+ALL (l: (@list Z)),
+ALL (zp: Z),
+HoareFun ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32; i32], void)%ctype
+  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as r1), (_ as r2))))) =>
+  (“ (aug <> 0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (0 <= (n * (n + 1 ) )) ”
+  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
+  &&  “ (0 <= r1) ”
+  &&  “ (r1 < n) ”
+  &&  “ (0 <= r2) ”
+  &&  “ (r2 < n) ”
+  &&  “ (rep_matrix l n (n + 1 ) M ) ”
+  &&  (store_Z p zp )
+  **  (mpz_array aug (n * (n + 1 ) ) l )))
+  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as r1), (_ as r2))))) (_ : unit) =>
+  (EX (l2: (@list Z)) ,
+  “ (rep_matrix l2 n (n + 1 ) (matrix_row_swap (M) (r1) (r2)) ) ”
+  &&  (store_Z p zp )
+  **  (mpz_array aug (n * (n + 1 ) ) l2 )))
+  F.
+End row_swap_mod_gmp.
+Module mod_inv_gmp.
+Definition low_level_spec : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (za: Z),
+ALL (zp: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as r), ((_ as a), (_ as p))) =>
+  (“ (r <> 0) ”
+  &&  “ (a <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (prime zp ) ”
+  &&  “ (0 < za) ”
+  &&  “ (za < zp) ”
+  &&  (store_Z r old )
+  **  (store_Z a za )
+  **  (store_Z p zp )))
+  (fun '((_ as r), ((_ as a), (_ as p))) (_ : unit) =>
+  (EX (inv: Z) ,
+  “ (mod_inverse_spec zp za inv ) ”
+  &&  (store_Z r inv )
+  **  (store_Z a za )
+  **  (store_Z p zp )))
+  F.
+End mod_inv_gmp.
+Module mpz_sgn.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], i32)%ctype :=
+  fun F =>
+ALL (n: Z),
+HoareFun ([ * struct "__mpz_struct"], i32)%ctype
+  (fun u =>
+  ((store_Z u n )))
+  (fun u retval =>
+(orp
+  (“ (n < 0) ”
+  &&  “ (retval = (-1)) ”
+  &&  (store_Z u n ))
+(orp
+  (“ (n = 0) ”
+  &&  “ (retval = 0) ”
+  &&  (store_Z u n ))
+  (“ (n > 0) ”
+  &&  “ (retval = 1) ”
+  &&  (store_Z u n )))))
+  F.
+End mpz_sgn.
+Module mpz_set.
+Definition neq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), (_ as op)) =>
+  ((store_Z rop old )
+  **  (store_Z op z )))
+  (fun '((_ as rop), (_ as op)) (_ : unit) =>
+  ((store_Z rop z )
+  **  (store_Z op z )))
+  F.
+End mpz_set.
+Module mpz_clear.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+HoareFun ([ * struct "__mpz_struct"], void)%ctype
+  (fun r =>
+  ((store_Z r n )))
+  (fun r (_ : unit) =>
+  (EX (size: Z)  (cap: Z)  (ptr: Z) ,
+  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
+  F.
+End mpz_clear.
+Module mpz_init.
+Definition abs : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "__mpz_struct"], void)%ctype
+  (fun x =>
+  (((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
+  (fun x (_ : unit) =>
+  ((store_Z x 0 )))
+  F.
+End mpz_init.
+Module free_mpz_struct.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (cap: Z),
+ALL (ptr: Z),
+HoareFun ([ * struct "__mpz_struct"], void)%ctype
+  (fun x =>
+  (((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
+  (fun x (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_mpz_struct.
+Module malloc_mpz_struct.
+Definition default : naive_C_Rules.Spec ([],  * struct "__mpz_struct")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "__mpz_struct")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
+  F.
+End malloc_mpz_struct.
+End Specs.
+
+Module FnPtrSpec.
+Module gauss_solve_mod_gmp.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "gauss_solve_mod_gmp" ) ) Specs.gauss_solve_mod_gmp.low_level_spec.
+End gauss_solve_mod_gmp.
+Module row_elim_mod_gmp.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "row_elim_mod_gmp" ) ) Specs.row_elim_mod_gmp.low_level_spec.
+End row_elim_mod_gmp.
+Module row_scale_mod_gmp.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "row_scale_mod_gmp" ) ) Specs.row_scale_mod_gmp.low_level_spec.
+End row_scale_mod_gmp.
+Module row_swap_mod_gmp.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "row_swap_mod_gmp" ) ) Specs.row_swap_mod_gmp.low_level_spec.
+End row_swap_mod_gmp.
+Module mod_inv_gmp.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "mod_inv_gmp" ) ) Specs.mod_inv_gmp.low_level_spec.
+End mod_inv_gmp.
+Module mpz_sgn.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_sgn" ) ) Specs.mpz_sgn.default.
+End mpz_sgn.
+Module mpz_set.
+Definition neq : Assertion :=
+  func_ptr_spec ( &( "mpz_set" ) ) Specs.mpz_set.neq.
+End mpz_set.
+Module mpz_clear.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_clear" ) ) Specs.mpz_clear.default.
+End mpz_clear.
+Module mpz_init.
+Definition abs : Assertion :=
+  func_ptr_spec ( &( "mpz_init" ) ) Specs.mpz_init.abs.
+End mpz_init.
+Module free_mpz_struct.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_mpz_struct" ) ) Specs.free_mpz_struct.default.
+End free_mpz_struct.
+Module malloc_mpz_struct.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_mpz_struct" ) ) Specs.malloc_mpz_struct.default.
+End malloc_mpz_struct.
+End FnPtrSpec.
+
 (*----- Function gauss_solve_mod_gmp -----*)
 
 Definition gauss_solve_mod_gmp_safety_wit_1 :=

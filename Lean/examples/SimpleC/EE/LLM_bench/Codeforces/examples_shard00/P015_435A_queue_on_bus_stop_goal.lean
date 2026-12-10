@@ -158,13 +158,27 @@ forall (PreH1 : ((used + (Znth i groups_data (0 : Int))) > capacity)) (PreH2 : (
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "capacity" ) )) # Int |-> (capacity))
   ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "buses" ) )) # Int |-> (buses))
+  ** ((( &( "used" ) )) # Int |-> (used))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_7 : Prop :=
+  forall (groups_data : (List Int)) (groups : Int) (n : Int) (capacity : Int) (i : Int) (buses : Int) (used : Int) ,
+forall (PreH1 : ((used + (Znth i groups_data (0 : Int))) > capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Int) (groups_data)))) (PreH4 : (((@Zlength Int) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (groups_data)))) -> ((1 <= (Znth k groups_data (0 : Int))) ∧ ((Znth k groups_data (0 : Int)) <= capacity)))) (PreH8 : (n = ((@Zlength Int) (groups_data)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1))) (PreH13 : ((0 : Int) <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Int) ((0 : Int)) (i) (groups_data)) capacity buses used)) ,
+  (intArray.full groups n groups_data)
+  ** ((( &( "groups" ) )) # Ptr |-> (groups))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "buses" ) )) # Int |-> ((buses + 1)))
   ** ((( &( "used" ) )) # Int |-> (used))
 |--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (groups_data : (List Int)) (groups : Int) (n : Int) (capacity : Int) (i : Int) (buses : Int) (used : Int) ,
 forall (PreH1 : ((used + (Znth i groups_data (0 : Int))) > capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Int) (groups_data)))) (PreH4 : (((@Zlength Int) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (groups_data)))) -> ((1 <= (Znth k groups_data (0 : Int))) ∧ ((Znth k groups_data (0 : Int)) <= capacity)))) (PreH8 : (n = ((@Zlength Int) (groups_data)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1))) (PreH13 : ((0 : Int) <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Int) ((0 : Int)) (i) (groups_data)) capacity buses used)) ,
   (intArray.full groups n groups_data)
@@ -178,7 +192,7 @@ forall (PreH1 : ((used + (Znth i groups_data (0 : Int))) > capacity)) (PreH2 : (
   “ (((0 : Int) + (Znth i groups_data (0 : Int))) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((0 : Int) + (Znth i groups_data (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (groups_data : (List Int)) (groups : Int) (n : Int) (capacity : Int) (i : Int) (buses : Int) (used : Int) ,
 forall (PreH1 : ((used + (Znth i groups_data (0 : Int))) <= capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Int) (groups_data)))) (PreH4 : (((@Zlength Int) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (groups_data)))) -> ((1 <= (Znth k groups_data (0 : Int))) ∧ ((Znth k groups_data (0 : Int)) <= capacity)))) (PreH8 : (n = ((@Zlength Int) (groups_data)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1))) (PreH13 : ((0 : Int) <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Int) ((0 : Int)) (i) (groups_data)) capacity buses used)) ,
   (intArray.full groups n groups_data)
@@ -192,7 +206,7 @@ forall (PreH1 : ((used + (Znth i groups_data (0 : Int))) <= capacity)) (PreH2 : 
   “ ((used + (Znth i groups_data (0 : Int))) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (used + (Znth i groups_data (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (groups_data : (List Int)) (groups : Int) (n : Int) (capacity : Int) (i : Int) (buses : Int) (used : Int) ,
 forall (PreH1 : ((used + (Znth i groups_data (0 : Int))) > capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Int) (groups_data)))) (PreH4 : (((@Zlength Int) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (groups_data)))) -> ((1 <= (Znth k groups_data (0 : Int))) ∧ ((Znth k groups_data (0 : Int)) <= capacity)))) (PreH8 : (n = ((@Zlength Int) (groups_data)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1))) (PreH13 : ((0 : Int) <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Int) ((0 : Int)) (i) (groups_data)) capacity buses used)) ,
   (intArray.full groups n groups_data)
@@ -206,7 +220,21 @@ forall (PreH1 : ((used + (Znth i groups_data (0 : Int))) > capacity)) (PreH2 : (
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (groups_data : (List Int)) (groups : Int) (n : Int) (capacity : Int) (i : Int) (buses : Int) (used : Int) ,
+forall (PreH1 : ((used + (Znth i groups_data (0 : Int))) > capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Int) (groups_data)))) (PreH4 : (((@Zlength Int) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (groups_data)))) -> ((1 <= (Znth k groups_data (0 : Int))) ∧ ((Znth k groups_data (0 : Int)) <= capacity)))) (PreH8 : (n = ((@Zlength Int) (groups_data)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1))) (PreH13 : ((0 : Int) <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Int) ((0 : Int)) (i) (groups_data)) capacity buses used)) ,
+  (intArray.full groups n groups_data)
+  ** ((( &( "groups" ) )) # Ptr |-> (groups))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "buses" ) )) # Int |-> ((buses + 1)))
+  ** ((( &( "used" ) )) # Int |-> (((0 : Int) + (Znth i groups_data (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (groups_data : (List Int)) (groups : Int) (n : Int) (capacity : Int) (i : Int) (buses : Int) (used : Int) ,
 forall (PreH1 : ((used + (Znth i groups_data (0 : Int))) <= capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Int) (groups_data)))) (PreH4 : (((@Zlength Int) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (groups_data)))) -> ((1 <= (Znth k groups_data (0 : Int))) ∧ ((Znth k groups_data (0 : Int)) <= capacity)))) (PreH8 : (n = ((@Zlength Int) (groups_data)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1))) (PreH13 : ((0 : Int) <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Int) ((0 : Int)) (i) (groups_data)) capacity buses used)) ,
   (intArray.full groups n groups_data)
@@ -219,6 +247,20 @@ forall (PreH1 : ((used + (Znth i groups_data (0 : Int))) <= capacity)) (PreH2 : 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_13 : Prop :=
+  forall (groups_data : (List Int)) (groups : Int) (n : Int) (capacity : Int) (i : Int) (buses : Int) (used : Int) ,
+forall (PreH1 : ((used + (Znth i groups_data (0 : Int))) <= capacity)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Int) (groups_data)))) (PreH4 : (((@Zlength Int) (groups_data)) <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (groups_data)))) -> ((1 <= (Znth k groups_data (0 : Int))) ∧ ((Znth k groups_data (0 : Int)) <= capacity)))) (PreH8 : (n = ((@Zlength Int) (groups_data)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (1 <= buses)) (PreH12 : (buses <= (i + 1))) (PreH13 : ((0 : Int) <= used)) (PreH14 : (used <= capacity)) (PreH15 : (GreedyPrefixState ((@sublist Int) ((0 : Int)) (i) (groups_data)) capacity buses used)) ,
+  (intArray.full groups n groups_data)
+  ** ((( &( "groups" ) )) # Ptr |-> (groups))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "buses" ) )) # Int |-> (buses))
+  ** ((( &( "used" ) )) # Int |-> ((used + (Znth i groups_data (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -428,6 +470,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

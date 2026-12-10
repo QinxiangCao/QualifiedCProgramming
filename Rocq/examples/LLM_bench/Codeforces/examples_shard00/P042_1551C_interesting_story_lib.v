@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 Definition InterestingWordSelection (words : list (list Z)) (chosen : Z -> Prop) : Prop :=
@@ -21,7 +20,7 @@ Definition Spec (words : list (list Z)) (out : Z) : Prop :=
         0 <= i < Zlength words /\ fst candidate i))
     snd out.
 
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Permutation.
 From AUXLib Require ListLib.
 
 (** The score used by the implementation for one word and one letter. *)
@@ -128,7 +127,7 @@ Definition AnswerState
   (answer = 0 \/
    exists d, 0 <= d < processed /\ LetterBest words (97 + d) answer).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma total_length_nonneg__count_safety :
   forall words, 0 <= TotalLength words.
 Proof.

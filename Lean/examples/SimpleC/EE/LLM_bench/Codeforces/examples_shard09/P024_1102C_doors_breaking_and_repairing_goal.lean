@@ -126,6 +126,20 @@ forall (PreH1 : ((Znth i durability (0 : Int)) <= x)) (PreH2 : (i < n)) (PreH3 :
 
 noncomputable def solver_safety_wit_4 : Prop :=
   forall (durability : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (i : Int) (cnt : Int) ,
+forall (PreH1 : ((Znth i durability (0 : Int)) <= x)) (PreH2 : (i < n)) (PreH3 : (1 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= y)) (PreH6 : (y <= 100000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j durability (0 : Int))) ∧ ((Znth j durability (0 : Int)) <= 100000)))) (PreH10 : (n = ((@Zlength Int) (durability)))) (PreH11 : (x <= y)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x) (((@sublist Int) ((0 : Int)) (i) (durability)))))) ,
+  (intArray.full a n durability)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_5 : Prop :=
+  forall (durability : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (i : Int) (cnt : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j durability (0 : Int))) ∧ ((Znth j durability (0 : Int)) <= 100000)))) (PreH9 : (n = ((@Zlength Int) (durability)))) (PreH10 : (x <= y)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x) (((@sublist Int) ((0 : Int)) (i) (durability)))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -137,7 +151,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1
   “ (((cnt + 1) ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_6 : Prop :=
   forall (durability : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (i : Int) (cnt : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j durability (0 : Int))) ∧ ((Znth j durability (0 : Int)) <= 100000)))) (PreH9 : (n = ((@Zlength Int) (durability)))) (PreH10 : (x <= y)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x) (((@sublist Int) ((0 : Int)) (i) (durability)))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -150,7 +164,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1
   “ ((cnt + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (cnt + 1)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (durability : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (i : Int) (cnt : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j durability (0 : Int))) ∧ ((Znth j durability (0 : Int)) <= 100000)))) (PreH9 : (n = ((@Zlength Int) (durability)))) (PreH10 : (x <= y)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x) (((@sublist Int) ((0 : Int)) (i) (durability)))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -163,7 +177,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (durability : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (i : Int) (cnt : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1 <= y)) (PreH5 : (y <= 100000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j durability (0 : Int))) ∧ ((Znth j durability (0 : Int)) <= 100000)))) (PreH9 : (n = ((@Zlength Int) (durability)))) (PreH10 : (x <= y)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= cnt)) (PreH14 : (cnt <= i)) (PreH15 : (cnt = (WeakDoorCount (x) (((@sublist Int) ((0 : Int)) (i) (durability)))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -176,7 +190,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000)) (PreH4 : (1
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (durability : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (i : Int) (cnt : Int) ,
 forall (PreH1 : ((Znth i durability (0 : Int)) <= x)) (PreH2 : (i < n)) (PreH3 : (1 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= y)) (PreH6 : (y <= 100000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j durability (0 : Int))) ∧ ((Znth j durability (0 : Int)) <= 100000)))) (PreH10 : (n = ((@Zlength Int) (durability)))) (PreH11 : (x <= y)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x) (((@sublist Int) ((0 : Int)) (i) (durability)))))) ,
   (intArray.full a n durability)
@@ -190,7 +204,21 @@ forall (PreH1 : ((Znth i durability (0 : Int)) <= x)) (PreH2 : (i < n)) (PreH3 :
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
+  forall (durability : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (i : Int) (cnt : Int) ,
+forall (PreH1 : ((Znth i durability (0 : Int)) <= x)) (PreH2 : (i < n)) (PreH3 : (1 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= y)) (PreH6 : (y <= 100000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j durability (0 : Int))) ∧ ((Znth j durability (0 : Int)) <= 100000)))) (PreH10 : (n = ((@Zlength Int) (durability)))) (PreH11 : (x <= y)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x) (((@sublist Int) ((0 : Int)) (i) (durability)))))) ,
+  (intArray.full a n durability)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cnt" ) )) # Int |-> ((cnt + 1)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (durability : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (i : Int) (cnt : Int) ,
 forall (PreH1 : ((Znth i durability (0 : Int)) > x)) (PreH2 : (i < n)) (PreH3 : (1 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= y)) (PreH6 : (y <= 100000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j durability (0 : Int))) ∧ ((Znth j durability (0 : Int)) <= 100000)))) (PreH10 : (n = ((@Zlength Int) (durability)))) (PreH11 : (x <= y)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x) (((@sublist Int) ((0 : Int)) (i) (durability)))))) ,
   (intArray.full a n durability)
@@ -203,6 +231,20 @@ forall (PreH1 : ((Znth i durability (0 : Int)) > x)) (PreH2 : (i < n)) (PreH3 : 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
+  forall (durability : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (i : Int) (cnt : Int) ,
+forall (PreH1 : ((Znth i durability (0 : Int)) > x)) (PreH2 : (i < n)) (PreH3 : (1 <= x)) (PreH4 : (x <= 100000)) (PreH5 : (1 <= y)) (PreH6 : (y <= 100000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 100)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j durability (0 : Int))) ∧ ((Znth j durability (0 : Int)) <= 100000)))) (PreH10 : (n = ((@Zlength Int) (durability)))) (PreH11 : (x <= y)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt <= i)) (PreH16 : (cnt = (WeakDoorCount (x) (((@sublist Int) ((0 : Int)) (i) (durability)))))) ,
+  (intArray.full a n durability)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -392,6 +434,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1

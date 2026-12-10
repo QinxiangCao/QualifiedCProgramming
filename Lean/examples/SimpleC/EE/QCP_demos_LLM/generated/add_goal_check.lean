@@ -21,6 +21,7 @@ def VC_Correctness : SimpleC.EE.QCP_demos_LLM.generated.add_goal.VC_Correct wher
   proof_of_add1_1_safety_wit_2 := SimpleC.EE.QCP_demos_LLM.generated.add_proof_auto.proof_of_add1_1_safety_wit_2
   proof_of_add1_1_return_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.add_proof_auto.proof_of_add1_1_return_wit_1
   proof_of_add1_2_safety_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.add_proof_auto.proof_of_add1_2_safety_wit_1
+  proof_of_add1_2_safety_wit_2 := SimpleC.EE.QCP_demos_LLM.generated.add_proof_auto.proof_of_add1_2_safety_wit_2
   proof_of_add1_2_return_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.add_proof_auto.proof_of_add1_2_return_wit_1
   proof_of_add1_3_safety_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.add_proof_auto.proof_of_add1_3_safety_wit_1
   proof_of_add1_3_safety_wit_2 := SimpleC.EE.QCP_demos_LLM.generated.add_proof_auto.proof_of_add1_3_safety_wit_2

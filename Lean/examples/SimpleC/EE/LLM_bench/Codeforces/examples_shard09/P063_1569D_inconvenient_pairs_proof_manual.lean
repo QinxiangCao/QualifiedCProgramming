@@ -1332,8 +1332,8 @@ theorem proof_of_sort_items_partial_solve_wit_10_pure : SimpleC.EE.LLM_bench.Cod
     simpa only [sub_add_cancel] using PreH12
   entailer!
 
-theorem proof_of_count_pairs_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_6 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_6
+theorem proof_of_count_pairs_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_7 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_7
   left
   intro groups keys cap grp key cnt groups_sorted keys_sorted i j total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
   change ((( &( "g" ) )) # Int64 |-> ((j - i)))
@@ -1356,8 +1356,8 @@ theorem proof_of_count_pairs_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.exam
   have hb := choose_two_cap (n:=j-i) ⟨by omega,by omega⟩
   entailer! <;> omega
 
-theorem proof_of_count_pairs_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_12 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_12
+theorem proof_of_count_pairs_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_13 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_13
   left
   intro groups keys cap grp key cnt groups_sorted keys_sorted i j total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
   change ((( &( "g" ) )) # Int64 |-> ((j - i)))
@@ -1380,8 +1380,8 @@ theorem proof_of_count_pairs_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.exa
   have hb := choose_two_cap (n:=j-i) ⟨by omega,by omega⟩
   entailer! <;> omega
 
-theorem proof_of_count_pairs_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_23 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_23
+theorem proof_of_count_pairs_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_25 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_25
   left
   intro groups keys cap grp key cnt groups_sorted keys_sorted i j p q g total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   change ((( &( "same" ) )) # Int64 |-> ((q - p)))
@@ -1407,8 +1407,8 @@ theorem proof_of_count_pairs_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.exa
   have hb := choose_two_cap (n:=q-p) ⟨by omega,by omega⟩
   entailer! <;> omega
 
-theorem proof_of_count_pairs_safety_wit_29 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_29 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_29
+theorem proof_of_count_pairs_safety_wit_31 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_31 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_31
   left
   intro groups keys cap grp key cnt groups_sorted keys_sorted i j p q g total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   change ((( &( "same" ) )) # Int64 |-> ((q - p)))
@@ -1994,8 +1994,8 @@ theorem proof_of_count_pairs_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.exam
   apply Automation.exp_right_rule (CRules := naive_C_Rules) (keys_sorted)
   entailer!
 
-theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.solver_safety_wit_11 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.solver_safety_wit_11
+theorem proof_of_solver_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.solver_safety_wit_16 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.solver_safety_wit_16
   left
   intro x_lines y_lines people person_x person_y xs n ys m px py k va_grp va_key ha_grp ha_key vg vk hg hk vg_tail vk_tail hg_tail hk_tail nv nh retval groups_after keys_after retval_2 groups_after_2 keys_after_2 __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34
   change (naive_C_Rules.IntArray.full ha_grp nh groups_after_2)

@@ -1,10 +1,8 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Import ListNotations.
 Local Open Scope list.
 Local Open Scope Z_scope.
-Require Import Lia.
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import Lia Classical_Prop.
 From SimpleC.EE.Applications_human.typeinfer Require Import type_infer_lib.
 
 Lemma repr_rel_id_rhs_var: forall s n m,

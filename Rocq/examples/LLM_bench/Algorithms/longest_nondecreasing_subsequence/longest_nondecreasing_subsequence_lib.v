@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib MonotonicList.
 From MaxMinLib Require Import MaxMin Interface.
 
@@ -102,7 +101,7 @@ Definition UpperBoundSearch
   increasing tails /\
   UpperBoundPartitionIndexed tails len x left right.
 
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Psatz.
 
 Lemma znth_app_singleton_last_Z :
   forall (A : Type) (dflt x : A) (xs : list A) i,

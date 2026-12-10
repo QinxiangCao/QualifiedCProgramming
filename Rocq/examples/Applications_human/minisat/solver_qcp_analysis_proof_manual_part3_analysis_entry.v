@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import Coq.Reals.Reals.
+From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -79,13 +79,6 @@ Qed.
 
 
 
-Lemma proof_of_solver_analyze_safety_wit_34_learnt : solver_analyze_safety_wit_34_learnt.
-Proof.
- LLM_pre_process ltac:(lia || int_auto).
- msat_analyze_scan_count_bound.
-Qed.
-
-
 Lemma proof_of_solver_analyze_safety_wit_35_learnt : solver_analyze_safety_wit_35_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
@@ -93,7 +86,14 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_58 : solver_analyze_safety_wit_58.
+Lemma proof_of_solver_analyze_safety_wit_37_learnt : solver_analyze_safety_wit_37_learnt.
+Proof.
+ LLM_pre_process ltac:(lia || int_auto).
+ msat_analyze_scan_count_bound.
+Qed.
+
+
+Lemma proof_of_solver_analyze_safety_wit_81 : solver_analyze_safety_wit_81.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   bind_fact ( analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mresolved anz_focus words_resolved cnt ind Sresolved
@@ -368,7 +368,7 @@ Qed.
 
 
 
-Lemma proof_of_solver_lit_removable_safety_wit_34 : solver_lit_removable_safety_wit_34.
+Lemma proof_of_solver_lit_removable_safety_wit_36 : solver_lit_removable_safety_wit_36.
 Proof.  LLM_pre_process ltac:(lia || int_auto).
   match goal with
   | H : clause_hdr_word _ _ <= _ |- _ => unfold clause_hdr_word in H

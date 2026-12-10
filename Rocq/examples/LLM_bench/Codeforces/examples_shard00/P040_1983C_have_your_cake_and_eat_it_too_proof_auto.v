@@ -60,13 +60,13 @@ Proof. Admitted.
 Lemma proof_of_try_order_safety_wit_19 : try_order_safety_wit_19.
 Proof. Admitted.
 
+Lemma proof_of_try_order_safety_wit_20 : try_order_safety_wit_20.
+Proof. Admitted.
+
 Lemma proof_of_try_order_safety_wit_21 : try_order_safety_wit_21.
 Proof. Admitted.
 
 Lemma proof_of_try_order_safety_wit_22 : try_order_safety_wit_22.
-Proof. Admitted.
-
-Lemma proof_of_try_order_safety_wit_23 : try_order_safety_wit_23.
 Proof. Admitted.
 
 Lemma proof_of_try_order_safety_wit_24 : try_order_safety_wit_24.
@@ -97,6 +97,18 @@ Lemma proof_of_try_order_safety_wit_32 : try_order_safety_wit_32.
 Proof. Admitted.
 
 Lemma proof_of_try_order_safety_wit_33 : try_order_safety_wit_33.
+Proof. Admitted.
+
+Lemma proof_of_try_order_safety_wit_34 : try_order_safety_wit_34.
+Proof. Admitted.
+
+Lemma proof_of_try_order_safety_wit_35 : try_order_safety_wit_35.
+Proof. Admitted.
+
+Lemma proof_of_try_order_safety_wit_36 : try_order_safety_wit_36.
+Proof. Admitted.
+
+Lemma proof_of_try_order_safety_wit_37 : try_order_safety_wit_37.
 Proof. Admitted.
 
 Lemma proof_of_try_order_return_wit_2 : try_order_return_wit_2.
@@ -207,7 +219,7 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_22 : solver_safety_wit_22.
 Proof. Admitted.
 
-Lemma proof_of_solver_safety_wit_24 : solver_safety_wit_24.
+Lemma proof_of_solver_safety_wit_23 : solver_safety_wit_23.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_25 : solver_safety_wit_25.
@@ -247,6 +259,12 @@ Lemma proof_of_solver_safety_wit_36 : solver_safety_wit_36.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_37 : solver_safety_wit_37.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_38 : solver_safety_wit_38.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_39 : solver_safety_wit_39.
 Proof. Admitted.
 
 Lemma proof_of_solver_entail_wit_7_1 : solver_entail_wit_7_1.

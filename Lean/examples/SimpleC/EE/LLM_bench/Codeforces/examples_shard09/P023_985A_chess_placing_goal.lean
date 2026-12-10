@@ -428,6 +428,19 @@ forall (PreH1 : (retval_2 = (Z.abs (((Znth i sorted (0 : Int)) - ((2 * i) + 2)))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def solver_safety_wit_17 : Prop :=
+  forall (positions : (List Int)) (p : Int) (half : Int) (sorted : (List Int)) (i : Int) (odd : Int) (even : Int) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 = (Z.abs (((Znth i sorted (0 : Int)) - ((2 * i) + 2)))))) (PreH2 : (retval = (Z.abs (((Znth i sorted (0 : Int)) - ((2 * i) + 1)))))) (PreH3 : (i < half)) (PreH4 : (2 <= (2 * half))) (PreH5 : ((2 * half) <= 100)) (PreH6 : (Pre (2 * half) positions)) (PreH7 : (half = ((@Zlength Int) (positions)))) (PreH8 : (((@Zlength Int) (sorted)) = half)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < half)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= (2 * half))))) (PreH10 : (Permutation positions sorted)) (PreH11 : ( AUXLib.mono_nondec  sorted)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= half)) (PreH14 : ((0 : Int) <= odd)) (PreH15 : (odd <= (100 * i))) (PreH16 : ((0 : Int) <= even)) (PreH17 : (even <= (100 * i))) (PreH18 : (ChessCostPrefix sorted i odd even)) ,
+  (intArray.full p half sorted)
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "half" ) )) # Int |-> (half))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "odd" ) )) # Int64 |-> ((odd + retval)))
+  ** ((( &( "even" ) )) # Int64 |-> ((even + retval_2)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def solver_entail_wit_1 : Prop :=
   (
 forall (positions : (List Int)) (p : Int) (half : Int) (l1 : (List Int)) ,
@@ -722,6 +735,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_14 : solver_safety_wit_14
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

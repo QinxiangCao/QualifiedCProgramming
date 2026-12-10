@@ -14,6 +14,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Data_structures.stack.stack_goal.VC_Co
   proof_of_build_safety_wit_1 := SimpleC.EE.LLM_bench.Data_structures.stack.stack_proof_auto.proof_of_build_safety_wit_1
   proof_of_build_safety_wit_2 := SimpleC.EE.LLM_bench.Data_structures.stack.stack_proof_auto.proof_of_build_safety_wit_2
   proof_of_build_safety_wit_3 := SimpleC.EE.LLM_bench.Data_structures.stack.stack_proof_auto.proof_of_build_safety_wit_3
+  proof_of_build_safety_wit_4 := SimpleC.EE.LLM_bench.Data_structures.stack.stack_proof_auto.proof_of_build_safety_wit_4
   proof_of_build_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Data_structures.stack.stack_proof_auto.proof_of_build_partial_solve_wit_1
   proof_of_build_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Data_structures.stack.stack_proof_auto.proof_of_build_partial_solve_wit_2
   proof_of_push_return_wit_1 := SimpleC.EE.LLM_bench.Data_structures.stack.stack_proof_manual.proof_of_push_return_wit_1

@@ -1,0 +1,4 @@
+session QCP_P019_1807G2_subsequence_addition_hard = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "SumLib" "MaxMinLib" "AUXLib" "HOL"
+  theories P019_1807G2_subsequence_addition_hard_goal P019_1807G2_subsequence_addition_hard_proof_auto P019_1807G2_subsequence_addition_hard_proof_manual P019_1807G2_subsequence_addition_hard_goal_check

@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Relative error of the roundings *)
 
-From Coq Require Import ZArith Reals Psatz.
+From Stdlib Require Import ZArith Reals Psatz.
 
 Require Import Core.
 

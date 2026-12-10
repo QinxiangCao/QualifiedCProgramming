@@ -1,18 +1,7 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Strings.String.
-Require Import Coq.Strings.Ascii.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Sorting.Permutation.
-From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
-Require Import SetsClass.SetsClass. Import SetsNotation.
-From SimpleC.SL Require Import Mem SeparationLogic.
+From SimpleC.Verification Require Import VCPrelude.
+From AUXLib Require Import Idents.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_make_odd_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_make_odd_proof_auto.
-Require Import Logic.LogicGenerator.demo932.Interface.
 Local Open Scope Z_scope.
 Local Open Scope sets.
 Local Open Scope string_scope.
@@ -47,7 +36,7 @@ Proof.
   - Goal_apply proof_of_mpn_common_scan_safety_wit_3_split_goal_2.
 Qed.
 
-Lemma proof_of_mpn_common_scan_safety_wit_4_split_goal_1 : mpn_common_scan_safety_wit_4_split_goal_1.
+Lemma proof_of_mpn_common_scan_safety_wit_5_split_goal_1 : mpn_common_scan_safety_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   unfold mpn_common_scan_target in PreH7.
@@ -58,7 +47,7 @@ Proof.
   - LLM_pre_process ltac:(int_auto).
 Qed.
 
-Lemma proof_of_mpn_common_scan_safety_wit_4_split_goal_2 : mpn_common_scan_safety_wit_4_split_goal_2.
+Lemma proof_of_mpn_common_scan_safety_wit_5_split_goal_2 : mpn_common_scan_safety_wit_5_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
   unfold mpn_common_scan_target in PreH7.
@@ -66,11 +55,11 @@ Proof.
   LLM_pre_process ltac:(int_auto).
 Qed.
 
-Lemma proof_of_mpn_common_scan_safety_wit_4 : mpn_common_scan_safety_wit_4.
+Lemma proof_of_mpn_common_scan_safety_wit_5 : mpn_common_scan_safety_wit_5.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mpn_common_scan_safety_wit_4_split_goal_1.
-  - Goal_apply proof_of_mpn_common_scan_safety_wit_4_split_goal_2.
+  - Goal_apply proof_of_mpn_common_scan_safety_wit_5_split_goal_1.
+  - Goal_apply proof_of_mpn_common_scan_safety_wit_5_split_goal_2.
 Qed.
 
 Lemma proof_of_mpn_common_scan_entail_wit_2_1_split_goal_1 : mpn_common_scan_entail_wit_2_1_split_goal_1.

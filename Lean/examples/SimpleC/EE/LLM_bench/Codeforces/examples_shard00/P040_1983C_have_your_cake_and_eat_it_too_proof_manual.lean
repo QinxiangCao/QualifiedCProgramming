@@ -122,27 +122,27 @@ theorem proof_of_try_order_safety_wit_11 : try_order_safety_wit_11 := by
   · exact proof_of_try_order_safety_wit_11_split_goal_1 a b c ord v_pre n_pre need_pre order_pre out_pre lefts rights row_ptr part who start pos acc PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   · exact proof_of_try_order_safety_wit_11_split_goal_2 a b c ord v_pre n_pre need_pre order_pre out_pre lefts rights row_ptr part who start pos acc PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
 
-theorem proof_of_try_order_safety_wit_20_split_goal_1 : try_order_safety_wit_20_split_goal_1 := by
-  unfold try_order_safety_wit_20_split_goal_1
+theorem proof_of_try_order_safety_wit_23_split_goal_1 : try_order_safety_wit_23_split_goal_1 := by
+  unfold try_order_safety_wit_23_split_goal_1
   intro a b c ord v_pre n_pre need_pre order_pre out_pre lefts rights row_ptr who pos i acc PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   dump_pre_spatial
   have hv := PreH6 who i ⟨⟨by omega,by omega⟩,by omega⟩
   omega
 
-theorem proof_of_try_order_safety_wit_20_split_goal_2 : try_order_safety_wit_20_split_goal_2 := by
-  unfold try_order_safety_wit_20_split_goal_2
+theorem proof_of_try_order_safety_wit_23_split_goal_2 : try_order_safety_wit_23_split_goal_2 := by
+  unfold try_order_safety_wit_23_split_goal_2
   intro a b c ord v_pre n_pre need_pre order_pre out_pre lefts rights row_ptr who pos i acc PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   dump_pre_spatial
   have hv := PreH6 who i ⟨⟨by omega,by omega⟩,by omega⟩
   omega
 
-theorem proof_of_try_order_safety_wit_20 : try_order_safety_wit_20 := by
-  unfold try_order_safety_wit_20
+theorem proof_of_try_order_safety_wit_23 : try_order_safety_wit_23 := by
+  unfold try_order_safety_wit_23
   right
   intro a b c ord v_pre n_pre need_pre order_pre out_pre lefts rights row_ptr who pos i acc PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   split_pures
-  · exact proof_of_try_order_safety_wit_20_split_goal_1 a b c ord v_pre n_pre need_pre order_pre out_pre lefts rights row_ptr who pos i acc PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-  · exact proof_of_try_order_safety_wit_20_split_goal_2 a b c ord v_pre n_pre need_pre order_pre out_pre lefts rights row_ptr who pos i acc PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  · exact proof_of_try_order_safety_wit_23_split_goal_1 a b c ord v_pre n_pre need_pre order_pre out_pre lefts rights row_ptr who pos i acc PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  · exact proof_of_try_order_safety_wit_23_split_goal_2 a b c ord v_pre n_pre need_pre order_pre out_pre lefts rights row_ptr who pos i acc PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
 
 theorem proof_of_try_order_entail_wit_1_split_goal_1 : try_order_entail_wit_1_split_goal_1 := by
   unfold try_order_entail_wit_1_split_goal_1
@@ -862,29 +862,29 @@ theorem proof_of_try_order_return_wit_1 : try_order_return_wit_1 := by
   · cancel
   · split_pures <;> dump_pre_spatial <;> assumption
 
-theorem proof_of_solver_safety_wit_23_split_goal_1 : solver_safety_wit_23_split_goal_1 := by
-  unfold solver_safety_wit_23_split_goal_1
+theorem proof_of_solver_safety_wit_24_split_goal_1 : solver_safety_wit_24_split_goal_1 := by
+  unfold solver_safety_wit_24_split_goal_1
   intro a b c v_pre n_pre out_pre row0_addr i total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   dump_pre_spatial
   have hv := PreH6 0 i ⟨⟨by omega,by omega⟩,by omega⟩
   change 1≤Znth i a 0 ∧ Znth i a 0≤1000000 at hv
   omega
 
-theorem proof_of_solver_safety_wit_23_split_goal_2 : solver_safety_wit_23_split_goal_2 := by
-  unfold solver_safety_wit_23_split_goal_2
+theorem proof_of_solver_safety_wit_24_split_goal_2 : solver_safety_wit_24_split_goal_2 := by
+  unfold solver_safety_wit_24_split_goal_2
   intro a b c v_pre n_pre out_pre row0_addr i total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   dump_pre_spatial
   have hv := PreH6 0 i ⟨⟨by omega,by omega⟩,by omega⟩
   change 1≤Znth i a 0 ∧ Znth i a 0≤1000000 at hv
   omega
 
-theorem proof_of_solver_safety_wit_23 : solver_safety_wit_23 := by
-  unfold solver_safety_wit_23
+theorem proof_of_solver_safety_wit_24 : solver_safety_wit_24 := by
+  unfold solver_safety_wit_24
   right
   intro a b c v_pre n_pre out_pre row0_addr i total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   split_pures
-  · exact proof_of_solver_safety_wit_23_split_goal_1 a b c v_pre n_pre out_pre row0_addr i total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
-  · exact proof_of_solver_safety_wit_23_split_goal_2 a b c v_pre n_pre out_pre row0_addr i total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  · exact proof_of_solver_safety_wit_24_split_goal_1 a b c v_pre n_pre out_pre row0_addr i total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  · exact proof_of_solver_safety_wit_24_split_goal_2 a b c v_pre n_pre out_pre row0_addr i total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
 
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   unfold solver_entail_wit_1

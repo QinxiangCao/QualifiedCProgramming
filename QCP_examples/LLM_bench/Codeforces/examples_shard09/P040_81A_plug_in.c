@@ -1,3 +1,5 @@
+/*@ Import Isabelle imports P040_81A_plug_in_lib */
+
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P040_81A_plug_in_lib
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P040_81A_plug_in_lib

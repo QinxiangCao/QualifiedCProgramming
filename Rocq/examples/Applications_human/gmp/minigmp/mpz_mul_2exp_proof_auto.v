@@ -10,10 +10,10 @@ Proof. Admitted.
 Lemma proof_of_mpn_copyd_safety_wit_2_off_zero : mpn_copyd_safety_wit_2_off_zero.
 Proof. Admitted.
 
-Lemma proof_of_mpn_copyd_safety_wit_3_off_pos : mpn_copyd_safety_wit_3_off_pos.
+Lemma proof_of_mpn_copyd_safety_wit_3_off_zero : mpn_copyd_safety_wit_3_off_zero.
 Proof. Admitted.
 
-Lemma proof_of_mpn_copyd_safety_wit_4_off_zero : mpn_copyd_safety_wit_4_off_zero.
+Lemma proof_of_mpn_copyd_safety_wit_4_off_pos : mpn_copyd_safety_wit_4_off_pos.
 Proof. Admitted.
 
 Lemma proof_of_mpn_copyd_safety_wit_5_off_pos : mpn_copyd_safety_wit_5_off_pos.
@@ -23,6 +23,18 @@ Lemma proof_of_mpn_copyd_safety_wit_6_off_zero : mpn_copyd_safety_wit_6_off_zero
 Proof. Admitted.
 
 Lemma proof_of_mpn_copyd_safety_wit_7_off_pos : mpn_copyd_safety_wit_7_off_pos.
+Proof. Admitted.
+
+Lemma proof_of_mpn_copyd_safety_wit_8_off_zero : mpn_copyd_safety_wit_8_off_zero.
+Proof. Admitted.
+
+Lemma proof_of_mpn_copyd_safety_wit_9_off_zero : mpn_copyd_safety_wit_9_off_zero.
+Proof. Admitted.
+
+Lemma proof_of_mpn_copyd_safety_wit_10_off_pos : mpn_copyd_safety_wit_10_off_pos.
+Proof. Admitted.
+
+Lemma proof_of_mpn_copyd_safety_wit_11_off_pos : mpn_copyd_safety_wit_11_off_pos.
 Proof. Admitted.
 
 Lemma proof_of_mpn_copyd_entail_wit_3_off_zero : mpn_copyd_entail_wit_3_off_zero.
@@ -62,6 +74,12 @@ Lemma proof_of_mpn_zero_safety_wit_3 : mpn_zero_safety_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_mpn_zero_safety_wit_4 : mpn_zero_safety_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_mpn_zero_safety_wit_5 : mpn_zero_safety_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_mpn_zero_safety_wit_6 : mpn_zero_safety_wit_6.
 Proof. Admitted.
 
 Lemma proof_of_mpn_zero_partial_solve_wit_1 : mpn_zero_partial_solve_wit_1.

@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List Lia Ring.
+From Stdlib Require Import ZArith List Lia Ring.
 From SimpleC.SL Require Import Mem SeparationLogic IntLib.
 Require Export SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib.
 Import naive_C_Rules.

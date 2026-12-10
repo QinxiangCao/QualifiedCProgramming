@@ -26,7 +26,7 @@ Proof.
   - Goal_apply proof_of_strcat_safety_wit_3_split_goal_2.
 Qed.
 
-Lemma proof_of_strcat_safety_wit_7_split_goal_1 : strcat_safety_wit_7_split_goal_1.
+Lemma proof_of_strcat_safety_wit_8_split_goal_1 : strcat_safety_wit_8_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: dump_pre_spatial.
@@ -34,17 +34,17 @@ Proof.
   all: pose proof (Zlength_nonneg dst_str); lia.
 Qed.
 
-Lemma proof_of_strcat_safety_wit_7_split_goal_2 : strcat_safety_wit_7_split_goal_2.
+Lemma proof_of_strcat_safety_wit_8_split_goal_2 : strcat_safety_wit_8_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: dump_pre_spatial; unfold INT_MIN; lia.
 Qed.
 
-Lemma proof_of_strcat_safety_wit_7 : strcat_safety_wit_7.
+Lemma proof_of_strcat_safety_wit_8 : strcat_safety_wit_8.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_strcat_safety_wit_7_split_goal_1.
-  - Goal_apply proof_of_strcat_safety_wit_7_split_goal_2.
+  - Goal_apply proof_of_strcat_safety_wit_8_split_goal_1.
+  - Goal_apply proof_of_strcat_safety_wit_8_split_goal_2.
 Qed.
 
 Lemma proof_of_strcat_entail_wit_1_split_goal_1 : strcat_entail_wit_1_split_goal_1.

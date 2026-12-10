@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -68,9 +66,7 @@ Definition FishingSearchResult
      0 <= count < out - 1 ->
      fold_right Z.add 0 (sublist 0 count gains) < k).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Ring Psatz.
 Lemma Zlength_map__gain_construction : forall {A B : Type}
     (g : A -> B) xs,
   Zlength (map g xs) = Zlength xs.

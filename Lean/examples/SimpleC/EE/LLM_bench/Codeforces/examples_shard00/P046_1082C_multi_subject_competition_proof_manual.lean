@@ -62,7 +62,7 @@ theorem proof_of_solver_safety_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   have hb:=H16 j (by omega)
   constructor <;> change _≤_ <;> omega
 
-private noncomputable def canonical_solver_safety_wit_16 : Prop :=
+private noncomputable def canonical_solver_safety_wit_17 : Prop :=
 (
 forall (students : (List (Int × Int))) (raw : (List Int)) (a : Int) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) (j : Int) («prefix» : Int) ,
 forall (__default : (Int × Int)),
@@ -98,9 +98,9 @@ forall (PreH1 : ((«prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))) > (0 :
   “ ((-9223372036854775808) <= ((Znth ((j + 1) - i) totals (0 : Int)) + («prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))))) ”
 )
 
-theorem proof_of_solver_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_safety_wit_16 := by
-  change canonical_solver_safety_wit_16
-  unfold canonical_solver_safety_wit_16
+theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_safety_wit_17 := by
+  change canonical_solver_safety_wit_17
+  unfold canonical_solver_safety_wit_17
   right
   intro students raw a n m sorted raw_sorted totals total i j «prefix» __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 state hh
   have hj:=H16 j (by omega)
@@ -153,8 +153,7 @@ forall (PreH1 : (Permutation students sorted)) (PreH2 : (CandidatesSorted sorted
 )
 
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_1 := by
-  change canonical_solver_entail_wit_1
-  unfold canonical_solver_entail_wit_1
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_1
   left
   intro students raw a n m retval sorted raw_sorted __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14
   have hb:=candidate_bounds_permutation students sorted m __default H1 H11
@@ -238,8 +237,7 @@ forall (PreH1 : (i < n)) (PreH2 : (total ≠ (0 : Int))) (PreH3 : (n = ((@Zlengt
 )
 
 theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_2 := by
-  change canonical_solver_entail_wit_2
-  unfold canonical_solver_entail_wit_2
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_2
   left
   intro students raw a n m sorted raw_sorted totals total i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
   have hPure :
@@ -319,8 +317,7 @@ forall (PreH1 : ((«prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))) > (0 :
 )
 
 theorem proof_of_solver_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_3_1 := by
-  change canonical_solver_entail_wit_3_1
-  unfold canonical_solver_entail_wit_3_1
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_3_1
   left
   intro students raw a n m sorted raw_sorted totals total i j «prefix» __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
   have hj:=H16 j (by omega)
@@ -426,8 +423,7 @@ forall (PreH1 : ((«prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))) <= (0 
 )
 
 theorem proof_of_solver_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_3_2 := by
-  change canonical_solver_entail_wit_3_2
-  unfold canonical_solver_entail_wit_3_2
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_3_2
   left
   intro students raw a n m sorted raw_sorted totals total i j «prefix» __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
   have hj:=H16 j (by omega)
@@ -515,8 +511,7 @@ forall (PreH1 : (j >= n)) (PreH2 : (total ≠ (0 : Int))) (PreH3 : (n = ((@Zleng
 )
 
 theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_4_1 := by
-  change canonical_solver_entail_wit_4_1
-  unfold canonical_solver_entail_wit_4_1
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_4_1
   left
   intro students raw a n m sorted raw_sorted totals total i j «prefix» __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
   have ho:=inner_finish sorted i j «prefix» totals H22 (Or.inl (by omega))
@@ -582,8 +577,7 @@ forall (PreH1 : ((Znth (2 * j) raw_sorted (0 : Int)) ≠ (Znth (2 * i) raw_sorte
 )
 
 theorem proof_of_solver_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_4_2 := by
-  change canonical_solver_entail_wit_4_2
-  unfold canonical_solver_entail_wit_4_2
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_4_2
   left
   intro students raw a n m sorted raw_sorted totals total i j «prefix» __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
   have hj:=H15 j (by omega)
@@ -659,8 +653,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (total ≠ (0 : Int))) (PreH3 : (n = ((@Zleng
 )
 
 theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_5 := by
-  change canonical_solver_entail_wit_5
-  unfold canonical_solver_entail_wit_5
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_5
   left
   intro students raw a n m sorted raw_sorted totals total i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
   have hi:i=n := by omega
@@ -747,8 +740,7 @@ forall (PreH1 : ((Znth k totals (0 : Int)) > answer)) (PreH2 : (k <= n)) (PreH3 
 )
 
 theorem proof_of_solver_entail_wit_6_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_6_1 := by
-  change canonical_solver_entail_wit_6_1
-  unfold canonical_solver_entail_wit_6_1
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_6_1
   left
   intro students raw a n m sorted raw_sorted totals total k answer __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
   have ha:=answer_step_take totals n (k-1) answer H22 (by omega) (by rw[show k-1+1=k by omega];exact H1)
@@ -832,8 +824,7 @@ forall (PreH1 : ((Znth k totals (0 : Int)) <= answer)) (PreH2 : (k <= n)) (PreH3
 )
 
 theorem proof_of_solver_entail_wit_6_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_6_2 := by
-  change canonical_solver_entail_wit_6_2
-  unfold canonical_solver_entail_wit_6_2
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_6_2
   left
   intro students raw a n m sorted raw_sorted totals total k answer __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
   have ha:=answer_step_keep totals n (k-1) answer H22 (by omega) (by rw[show k-1+1=k by omega];exact H1)

@@ -50,7 +50,7 @@ void add1_2(int * x)
             store(x, int, v)
     Ensure * x == v + 1 */
 {
-  * x ++;
+  (* x) ++;
 }
 
 void add1_3(int * * x)

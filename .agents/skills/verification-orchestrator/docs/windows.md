@@ -50,7 +50,7 @@ Pause 只改变 control/signal，任务与 owner 保持原样；用户明确 res
 uv run --frozen --python 3.12 python -m pytest .agents/scripts/tests -q
 ```
 
-**本次重构尚未完成原生 Windows 验收。** Linux 测试或 mock 不能替代原生结果。Sharing violation
+Windows 验收必须使用原生工具；Linux 测试或 mock 不能替代原生结果。Sharing violation
 和 junction fixture 仅在 Windows 执行；工具存在时还需运行真实 Coq/Dune/Make smoke。
 原生检查应覆盖中文/空格/括号/`&` root、分离 cwd、只读 source、r10 长路径、可选文件缺失、
 取消、returned 接纳续跑及 publication 恢复，并保留实际结果。

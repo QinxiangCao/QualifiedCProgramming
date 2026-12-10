@@ -1,9 +1,9 @@
 (* Copied from RamifyCoq project *)
 
-Require Export Coq.Relations.Relations.
-Require Import Coq.Classes.Morphisms.
-Require Export Coq.Classes.Equivalence.
-Require Coq.Setoids.Setoid.
+From Stdlib Require Export Relations.
+From Corelib Require Import Morphisms.
+From Corelib Require Export Equivalence.
+From Corelib Require Setoid.
 
 Definition full_relation {A} : relation A := fun _ _ => True.
 

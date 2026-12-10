@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -32,8 +30,7 @@ Definition TriangleContribution (a b c d s : Z) : Z :=
   Z.max 0 (Z.min b (s - b) - Z.max a (s - c) + 1) *
   Z.max 0 (Z.min d (s - 1) - c + 1).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Lia Ring.
 Lemma set_card_empty__prefix_initialization :
   forall {A : Type} (P : A -> Prop) (FP : Finite P),
     (forall x, ~ P x) -> @set_card A P FP = 0.

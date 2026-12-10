@@ -286,6 +286,15 @@ forall (PreH1 : (y0 ≠ (0 : Int))) (PreH2 : (x >= y)) (PreH3 : (x0 >= (0 : Int)
   “ ((INT_MIN) <= (x0 - 1)) ”
 
 noncomputable def slow_sub_safety_wit_3 : Prop :=
+  forall (x : Int) (y : Int) (p : Int) (x0 : Int) (y0 : Int) ,
+forall (PreH1 : (y0 ≠ (0 : Int))) (PreH2 : (x >= y)) (PreH3 : (x0 >= (0 : Int))) (PreH4 : (y0 >= (0 : Int))) (PreH5 : ((x - x0) = (y - y0))) (PreH6 : (x >= x0)) ,
+  (store_pos_int_pair p x0 y0)
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def slow_sub_safety_wit_4 : Prop :=
   (
 forall (x : Int) (y : Int) (p : Int) (x0 : Int) (y0 : Int) ,
 forall (PreH1 : (y0 ≠ (0 : Int))) (PreH2 : (x >= y)) (PreH3 : (x0 >= (0 : Int))) (PreH4 : (y0 >= (0 : Int))) (PreH5 : ((x - x0) = (y - y0))) (PreH6 : (x >= x0)) ,
@@ -305,7 +314,7 @@ forall (PreH1 : (y0 ≠ (0 : Int))) (PreH2 : (x >= y)) (PreH3 : (x0 >= (0 : Int)
   “ ((INT_MIN) <= (y0 - 1)) ”
 )
 
-noncomputable def slow_sub_safety_wit_3_split_goal_1 : Prop :=
+noncomputable def slow_sub_safety_wit_4_split_goal_1 : Prop :=
   forall (x : Int) (y : Int) (p : Int) (x0 : Int) (y0 : Int) ,
 forall (PreH1 : (y0 ≠ (0 : Int))) (PreH2 : (x >= y)) (PreH3 : (x0 >= (0 : Int))) (PreH4 : (y0 >= (0 : Int))) (PreH5 : ((x - x0) = (y - y0))) (PreH6 : (x >= x0)) ,
   (store_pos_int_pair p (x0 - 1) y0)
@@ -313,13 +322,22 @@ forall (PreH1 : (y0 ≠ (0 : Int))) (PreH2 : (x >= y)) (PreH3 : (x0 >= (0 : Int)
 |--
   “ ((y0 - 1) <= INT_MAX) ”
 
-noncomputable def slow_sub_safety_wit_3_split_goal_2 : Prop :=
+noncomputable def slow_sub_safety_wit_4_split_goal_2 : Prop :=
   forall (x : Int) (y : Int) (p : Int) (x0 : Int) (y0 : Int) ,
 forall (PreH1 : (y0 ≠ (0 : Int))) (PreH2 : (x >= y)) (PreH3 : (x0 >= (0 : Int))) (PreH4 : (y0 >= (0 : Int))) (PreH5 : ((x - x0) = (y - y0))) (PreH6 : (x >= x0)) ,
   (store_pos_int_pair p (x0 - 1) y0)
   ** ((( &( "p" ) )) # Ptr |-> (p))
 |--
   “ ((INT_MIN) <= (y0 - 1)) ”
+
+noncomputable def slow_sub_safety_wit_5 : Prop :=
+  forall (x : Int) (y : Int) (p : Int) (x0 : Int) (y0 : Int) ,
+forall (PreH1 : (y0 ≠ (0 : Int))) (PreH2 : (x >= y)) (PreH3 : (x0 >= (0 : Int))) (PreH4 : (y0 >= (0 : Int))) (PreH5 : ((x - x0) = (y - y0))) (PreH6 : (x >= x0)) ,
+  (store_pos_int_pair p (x0 - 1) y0)
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def slow_sub_entail_wit_1 : Prop :=
   forall (x : Int) (y : Int) (p : Int) ,
@@ -547,6 +565,8 @@ structure VC_Correct : Type where
   proof_of_getx_return_wit_1 : getx_return_wit_1
   proof_of_getx_partial_solve_wit_1 : getx_partial_solve_wit_1
   proof_of_slow_sub_safety_wit_1 : slow_sub_safety_wit_1
+  proof_of_slow_sub_safety_wit_3 : slow_sub_safety_wit_3
+  proof_of_slow_sub_safety_wit_5 : slow_sub_safety_wit_5
   proof_of_slow_sub_entail_wit_1 : slow_sub_entail_wit_1
   proof_of_slow_sub_entail_wit_2 : slow_sub_entail_wit_2
   proof_of_slow_sub_partial_solve_wit_1 : slow_sub_partial_solve_wit_1
@@ -564,7 +584,7 @@ structure VC_Correct : Type where
   proof_of_swap2_partial_solve_wit_3 : swap2_partial_solve_wit_3
   proof_of_swap2_partial_solve_wit_4 : swap2_partial_solve_wit_4
   proof_of_slow_sub_safety_wit_2 : slow_sub_safety_wit_2
-  proof_of_slow_sub_safety_wit_3 : slow_sub_safety_wit_3
+  proof_of_slow_sub_safety_wit_4 : slow_sub_safety_wit_4
   proof_of_slow_sub_return_wit_1 : slow_sub_return_wit_1
 
 end SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal

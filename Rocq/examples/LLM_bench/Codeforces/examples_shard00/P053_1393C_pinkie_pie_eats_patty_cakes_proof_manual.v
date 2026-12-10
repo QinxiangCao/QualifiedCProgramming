@@ -5,7 +5,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P053_1393C_pinkie_pie_eats_patty_cakes_lib.
 Local Open Scope sac.
 
-Lemma proof_of_solver_safety_wit_13_split_goal_1 : solver_safety_wit_13_split_goal_1.
+Lemma proof_of_solver_safety_wit_19_split_goal_1 : solver_safety_wit_19_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -22,7 +22,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_13_split_goal_2 : solver_safety_wit_13_split_goal_2.
+Lemma proof_of_solver_safety_wit_19_split_goal_2 : solver_safety_wit_19_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -39,14 +39,14 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_13 : solver_safety_wit_13.
+Lemma proof_of_solver_safety_wit_19 : solver_safety_wit_19.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_13_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_13_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_19_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_19_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_14_split_goal_1 : solver_safety_wit_14_split_goal_1.
+Lemma proof_of_solver_safety_wit_20_split_goal_1 : solver_safety_wit_20_split_goal_1.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -60,7 +60,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_14_split_goal_2 : solver_safety_wit_14_split_goal_2.
+Lemma proof_of_solver_safety_wit_20_split_goal_2 : solver_safety_wit_20_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -73,11 +73,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_14 : solver_safety_wit_14.
+Lemma proof_of_solver_safety_wit_20 : solver_safety_wit_20.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_14_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_14_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_20_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_20_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.

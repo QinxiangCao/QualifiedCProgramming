@@ -30,6 +30,9 @@ Proof. Admitted.
 Lemma proof_of_solver_setnvars_safety_wit_11 : solver_setnvars_safety_wit_11.
 Proof. Admitted.
 
+Lemma proof_of_solver_setnvars_safety_wit_12 : solver_setnvars_safety_wit_12.
+Proof. Admitted.
+
 Lemma proof_of_solver_setnvars_entail_wit_2 : solver_setnvars_entail_wit_2.
 Proof. Admitted.
 
@@ -138,6 +141,12 @@ Proof. Admitted.
 Lemma proof_of_enqueue_safety_wit_8 : enqueue_safety_wit_8.
 Proof. Admitted.
 
+Lemma proof_of_enqueue_safety_wit_9 : enqueue_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_enqueue_safety_wit_10 : enqueue_safety_wit_10.
+Proof. Admitted.
+
 Lemma proof_of_enqueue_entail_wit_2_1 : enqueue_entail_wit_2_1.
 Proof. Admitted.
 
@@ -243,10 +252,16 @@ Proof. Admitted.
 Lemma proof_of_solver_canceluntil_safety_wit_4 : solver_canceluntil_safety_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_solver_canceluntil_safety_wit_6 : solver_canceluntil_safety_wit_6.
+Lemma proof_of_solver_canceluntil_safety_wit_5 : solver_canceluntil_safety_wit_5.
 Proof. Admitted.
 
 Lemma proof_of_solver_canceluntil_safety_wit_7 : solver_canceluntil_safety_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_solver_canceluntil_safety_wit_8 : solver_canceluntil_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_solver_canceluntil_safety_wit_9 : solver_canceluntil_safety_wit_9.
 Proof. Admitted.
 
 Lemma proof_of_solver_canceluntil_partial_solve_wit_1 : solver_canceluntil_partial_solve_wit_1.
@@ -315,6 +330,9 @@ Proof. Admitted.
 Lemma proof_of_solver_record_safety_wit_6 : solver_record_safety_wit_6.
 Proof. Admitted.
 
+Lemma proof_of_solver_record_safety_wit_7 : solver_record_safety_wit_7.
+Proof. Admitted.
+
 Lemma proof_of_solver_record_entail_wit_4 : solver_record_entail_wit_4.
 Proof. Admitted.
 
@@ -376,6 +394,12 @@ Lemma proof_of_solver_progress_safety_wit_3 : solver_progress_safety_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_solver_progress_safety_wit_4 : solver_progress_safety_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_solver_progress_safety_wit_5 : solver_progress_safety_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_solver_progress_safety_wit_6 : solver_progress_safety_wit_6.
 Proof. Admitted.
 
 Lemma proof_of_solver_progress_entail_wit_1 : solver_progress_entail_wit_1.
@@ -450,10 +474,25 @@ Proof. Admitted.
 Lemma proof_of_solver_search_safety_wit_18 : solver_search_safety_wit_18.
 Proof. Admitted.
 
+Lemma proof_of_solver_search_safety_wit_19 : solver_search_safety_wit_19.
+Proof. Admitted.
+
 Lemma proof_of_solver_search_safety_wit_20 : solver_search_safety_wit_20.
 Proof. Admitted.
 
 Lemma proof_of_solver_search_safety_wit_21 : solver_search_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_solver_search_safety_wit_23 : solver_search_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_solver_search_safety_wit_24 : solver_search_safety_wit_24.
+Proof. Admitted.
+
+Lemma proof_of_solver_search_safety_wit_25 : solver_search_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_solver_search_safety_wit_26 : solver_search_safety_wit_26.
 Proof. Admitted.
 
 Lemma proof_of_solver_search_entail_wit_1 : solver_search_entail_wit_1.
@@ -972,13 +1011,13 @@ Proof. Admitted.
 Lemma proof_of_solver_addclause_safety_wit_3 : solver_addclause_safety_wit_3.
 Proof. Admitted.
 
+Lemma proof_of_solver_addclause_safety_wit_4 : solver_addclause_safety_wit_4.
+Proof. Admitted.
+
 Lemma proof_of_solver_addclause_safety_wit_5 : solver_addclause_safety_wit_5.
 Proof. Admitted.
 
 Lemma proof_of_solver_addclause_safety_wit_6 : solver_addclause_safety_wit_6.
-Proof. Admitted.
-
-Lemma proof_of_solver_addclause_safety_wit_7 : solver_addclause_safety_wit_7.
 Proof. Admitted.
 
 Lemma proof_of_solver_addclause_safety_wit_8 : solver_addclause_safety_wit_8.
@@ -1000,6 +1039,42 @@ Lemma proof_of_solver_addclause_safety_wit_13 : solver_addclause_safety_wit_13.
 Proof. Admitted.
 
 Lemma proof_of_solver_addclause_safety_wit_14 : solver_addclause_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_solver_addclause_safety_wit_15 : solver_addclause_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_solver_addclause_safety_wit_16 : solver_addclause_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_solver_addclause_safety_wit_17 : solver_addclause_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_solver_addclause_safety_wit_18 : solver_addclause_safety_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_solver_addclause_safety_wit_19 : solver_addclause_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_solver_addclause_safety_wit_20 : solver_addclause_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_solver_addclause_safety_wit_21 : solver_addclause_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_solver_addclause_safety_wit_22 : solver_addclause_safety_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_solver_addclause_safety_wit_23 : solver_addclause_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_solver_addclause_safety_wit_24 : solver_addclause_safety_wit_24.
+Proof. Admitted.
+
+Lemma proof_of_solver_addclause_safety_wit_25 : solver_addclause_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_solver_addclause_safety_wit_26 : solver_addclause_safety_wit_26.
 Proof. Admitted.
 
 Lemma proof_of_solver_addclause_partial_solve_wit_1 : solver_addclause_partial_solve_wit_1.
@@ -1212,6 +1287,18 @@ Proof. Admitted.
 Lemma proof_of_solver_simplify_safety_wit_17 : solver_simplify_safety_wit_17.
 Proof. Admitted.
 
+Lemma proof_of_solver_simplify_safety_wit_18 : solver_simplify_safety_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_solver_simplify_safety_wit_19 : solver_simplify_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_solver_simplify_safety_wit_21 : solver_simplify_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_solver_simplify_safety_wit_23 : solver_simplify_safety_wit_23.
+Proof. Admitted.
+
 Lemma proof_of_solver_simplify_entail_wit_4_2 : solver_simplify_entail_wit_4_2.
 Proof. Admitted.
 
@@ -1381,6 +1468,15 @@ Lemma proof_of_solver_solve_safety_wit_16 : solver_solve_safety_wit_16.
 Proof. Admitted.
 
 Lemma proof_of_solver_solve_safety_wit_17 : solver_solve_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_solver_solve_safety_wit_18 : solver_solve_safety_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_solver_solve_safety_wit_19 : solver_solve_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_solver_solve_safety_wit_20 : solver_solve_safety_wit_20.
 Proof. Admitted.
 
 Lemma proof_of_solver_solve_entail_wit_2 : solver_solve_entail_wit_2.

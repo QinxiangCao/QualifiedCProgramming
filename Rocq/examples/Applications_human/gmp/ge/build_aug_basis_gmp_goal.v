@@ -10,6 +10,88 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_proof.
 
+Module Specs.
+Module build_aug_basis_gmp.
+Definition low_level_spec : naive_C_Rules.Spec ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32;  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (A: matrix),
+ALL (la: (@list Z)),
+ALL (laug: (@list Z)),
+ALL (zp: Z),
+HoareFun ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32;  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as n), ((_ as p), ((_ as a), ((_ as col), (_ as aug))))) =>
+  (“ (a <> 0) ”
+  &&  “ (aug <> 0) ”
+  &&  “ (p <> 0) ”
+  &&  “ (a <> aug) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 256) ”
+  &&  “ (2 <= zp) ”
+  &&  “ (0 <= (n * n )) ”
+  &&  “ ((n * n ) <= INT_MAX) ”
+  &&  “ (0 <= (n * (n + 1 ) )) ”
+  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
+  &&  “ (0 <= col) ”
+  &&  “ (col < n) ”
+  &&  “ (rep_matrix la n n A ) ”
+  &&  “ (mat_mod zp n n A ) ”
+  &&  (store_Z p zp )
+  **  (mpz_array a (n * n ) la )
+  **  (mpz_array aug (n * (n + 1 ) ) laug )))
+  (fun '((_ as n), ((_ as p), ((_ as a), ((_ as col), (_ as aug))))) (_ : unit) =>
+  (EX (laug2: (@list Z)) ,
+  “ (rep_matrix laug2 n (n + 1 ) (matrix_aug_basis (n) (A) (col)) ) ”
+  &&  “ (mat_mod zp n (n + 1 ) (matrix_aug_basis (n) (A) (col)) ) ”
+  &&  (store_Z p zp )
+  **  (mpz_array a (n * n ) la )
+  **  (mpz_array aug (n * (n + 1 ) ) laug2 )))
+  F.
+End build_aug_basis_gmp.
+Module mpz_set_ui.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"; u32], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (x0: Z),
+HoareFun ([ * struct "__mpz_struct"; u32], void)%ctype
+  (fun '((_ as r), (_ as x)) =>
+  (“ (x = x0) ”
+  &&  “ (0 <= x0) ”
+  &&  (store_Z r old )))
+  (fun '((_ as r), (_ as x)) (_ : unit) =>
+  ((store_Z r x0 )))
+  F.
+End mpz_set_ui.
+Module mpz_set.
+Definition neq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), (_ as op)) =>
+  ((store_Z rop old )
+  **  (store_Z op z )))
+  (fun '((_ as rop), (_ as op)) (_ : unit) =>
+  ((store_Z rop z )
+  **  (store_Z op z )))
+  F.
+End mpz_set.
+End Specs.
+
+Module FnPtrSpec.
+Module build_aug_basis_gmp.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "build_aug_basis_gmp" ) ) Specs.build_aug_basis_gmp.low_level_spec.
+End build_aug_basis_gmp.
+Module mpz_set_ui.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_set_ui" ) ) Specs.mpz_set_ui.default.
+End mpz_set_ui.
+Module mpz_set.
+Definition neq : Assertion :=
+  func_ptr_spec ( &( "mpz_set" ) ) Specs.mpz_set.neq.
+End mpz_set.
+End FnPtrSpec.
+
 (*----- Function build_aug_basis_gmp -----*)
 
 Definition build_aug_basis_gmp_safety_wit_1 :=

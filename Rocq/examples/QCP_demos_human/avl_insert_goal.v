@@ -5,6 +5,225 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_human Require Import avl_strategy_goal.
 From SimpleC.EE.QCP_demos_human Require Import avl_strategy_proof.
 
+Module Specs.
+Module insert.
+Definition default : naive_C_Rules.Spec ([ *  * struct "tree"; i32; i32], void)%ctype :=
+  fun F =>
+HoareFun ([ *  * struct "tree"; i32; i32], void)%ctype
+  (fun '((_ as p), ((_ as key), (_ as value))) =>
+  (EX (p_v: Z) ,
+  ((p) # Ptr  |-> p_v)
+  **  (store_tree_shape p_v )))
+  (fun '((_ as p), ((_ as key), (_ as value))) (_ : unit) =>
+  (EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )))
+  F.
+End insert.
+Module balance.
+Definition default : naive_C_Rules.Spec ([ *  * struct "tree"], void)%ctype :=
+  fun F =>
+HoareFun ([ *  * struct "tree"], void)%ctype
+  (fun p =>
+  (EX (p_v: Z) ,
+  ((p) # Ptr  |-> p_v)
+  **  (store_tree_shape p_v )))
+  (fun p (_ : unit) =>
+  (EX (p_v_2: Z) ,
+  ((p) # Ptr  |-> p_v_2)
+  **  (store_tree_shape p_v_2 )))
+  F.
+End balance.
+Module balance_factor.
+Definition default : naive_C_Rules.Spec ([ * struct "tree"], i32)%ctype :=
+  fun F =>
+HoareFun ([ * struct "tree"], i32)%ctype
+  (fun root =>
+  ((store_tree_shape root )))
+  (fun root retval =>
+(orp
+  (“ (retval = 0) ”
+  &&  (store_tree_shape root ))
+(orp
+  (EX (k: Z)  (v: Z)  (h: Z)  (l: Z)  (r: Z) ,
+  “ (retval >= 0) ”
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k v h l r )
+  **  (store_non_empty_tree l )
+  **  (store_tree_shape r ))
+(orp
+  (EX (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z) ,
+  “ (retval <= 0) ”
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k_2 v_2 h_2 l_2 r_2 )
+  **  (store_tree_shape l_2 )
+  **  (store_non_empty_tree r_2 ))
+  (EX (k_3: Z)  (v_3: Z)  (h_3: Z)  (l_3: Z)  (r_3: Z)  (x: Z) ,
+  “ (retval = x) ”
+  &&  “ (root <> 0) ”
+  &&  (single_tree_node root k_3 v_3 h_3 l_3 r_3 )
+  **  (store_non_empty_tree l_3 )
+  **  (store_non_empty_tree r_3 ))))))
+  F.
+End balance_factor.
+Module rotateLR.
+Definition default : naive_C_Rules.Spec ([ * struct "tree"],  * struct "tree")%ctype :=
+  fun F =>
+ALL (k: Z),
+ALL (v: Z),
+ALL (h: Z),
+ALL (l: Z),
+ALL (r: Z),
+ALL (k1: Z),
+ALL (v1: Z),
+ALL (h1: Z),
+ALL (l1: Z),
+ALL (r1: Z),
+HoareFun ([ * struct "tree"],  * struct "tree")%ctype
+  (fun root =>
+  (“ (root <> 0) ”
+  &&  “ (l <> 0) ”
+  &&  (single_tree_node root k v h l r )
+  **  (single_tree_node l k1 v1 h1 l1 r1 )
+  **  (store_tree_shape r )
+  **  (store_tree_shape l1 )
+  **  (store_non_empty_tree r1 )))
+  (fun root retval =>
+  (“ (retval = r1) ”
+  &&  (store_non_empty_tree r1 )))
+  F.
+End rotateLR.
+Module rotateRL.
+Definition default : naive_C_Rules.Spec ([ * struct "tree"],  * struct "tree")%ctype :=
+  fun F =>
+ALL (k: Z),
+ALL (v: Z),
+ALL (h: Z),
+ALL (l: Z),
+ALL (r: Z),
+ALL (k1: Z),
+ALL (v1: Z),
+ALL (h1: Z),
+ALL (l1: Z),
+ALL (r1: Z),
+HoareFun ([ * struct "tree"],  * struct "tree")%ctype
+  (fun root =>
+  (“ (root <> 0) ”
+  &&  “ (r <> 0) ”
+  &&  (single_tree_node root k v h l r )
+  **  (single_tree_node r k1 v1 h1 l1 r1 )
+  **  (store_tree_shape l )
+  **  (store_non_empty_tree l1 )
+  **  (store_tree_shape r1 )))
+  (fun root retval =>
+  (“ (retval = l1) ”
+  &&  (store_non_empty_tree l1 )))
+  F.
+End rotateRL.
+Module rotateL.
+Definition default : naive_C_Rules.Spec ([ * struct "tree"],  * struct "tree")%ctype :=
+  fun F =>
+ALL (l: Z),
+ALL (r: Z),
+ALL (k: Z),
+ALL (v: Z),
+ALL (h: Z),
+HoareFun ([ * struct "tree"],  * struct "tree")%ctype
+  (fun root =>
+  (“ (root <> 0) ”
+  &&  (single_tree_node root k v h l r )
+  **  (store_tree_shape l )
+  **  (store_non_empty_tree r )))
+  (fun root retval =>
+  (“ (retval = r) ”
+  &&  (store_non_empty_tree r )))
+  F.
+End rotateL.
+Module rotateR.
+Definition default : naive_C_Rules.Spec ([ * struct "tree"],  * struct "tree")%ctype :=
+  fun F =>
+ALL (l: Z),
+ALL (r: Z),
+ALL (k: Z),
+ALL (v: Z),
+ALL (h: Z),
+HoareFun ([ * struct "tree"],  * struct "tree")%ctype
+  (fun root =>
+  (“ (root <> 0) ”
+  &&  (single_tree_node root k v h l r )
+  **  (store_non_empty_tree l )
+  **  (store_tree_shape r )))
+  (fun root retval =>
+  (“ (retval = l) ”
+  &&  (store_non_empty_tree l )))
+  F.
+End rotateR.
+Module update_height.
+Definition default : naive_C_Rules.Spec ([ * struct "tree"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "tree"], void)%ctype
+  (fun root =>
+  ((store_non_empty_tree root )))
+  (fun root (_ : unit) =>
+  ((store_non_empty_tree root )))
+  F.
+End update_height.
+Module malloc_tree_node.
+Definition default : naive_C_Rules.Spec ([],  * struct "tree")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "tree")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  ((&((retval)  # "tree" ->ₛ "key")) # Int  |->_)
+  **  ((&((retval)  # "tree" ->ₛ "height")) # UChar  |->_)
+  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |->_)
+  **  ((&((retval)  # "tree" ->ₛ "lchild")) # Ptr  |->_)
+  **  ((&((retval)  # "tree" ->ₛ "rchild")) # Ptr  |->_)))
+  F.
+End malloc_tree_node.
+End Specs.
+
+Module FnPtrSpec.
+Module insert.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "insert" ) ) Specs.insert.default.
+End insert.
+Module balance.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "balance" ) ) Specs.balance.default.
+End balance.
+Module balance_factor.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "balance_factor" ) ) Specs.balance_factor.default.
+End balance_factor.
+Module rotateLR.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "rotateLR" ) ) Specs.rotateLR.default.
+End rotateLR.
+Module rotateRL.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "rotateRL" ) ) Specs.rotateRL.default.
+End rotateRL.
+Module rotateL.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "rotateL" ) ) Specs.rotateL.default.
+End rotateL.
+Module rotateR.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "rotateR" ) ) Specs.rotateR.default.
+End rotateR.
+Module update_height.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "update_height" ) ) Specs.update_height.default.
+End update_height.
+Module malloc_tree_node.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_tree_node" ) ) Specs.malloc_tree_node.default.
+End malloc_tree_node.
+End FnPtrSpec.
+
 (*----- Function update_height -----*)
 
 Definition update_height_safety_wit_1 :=

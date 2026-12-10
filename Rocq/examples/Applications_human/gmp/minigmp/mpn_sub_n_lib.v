@@ -1,7 +1,7 @@
 Require Export SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 
 
-Require Import Coq.ZArith.ZArith Coq.Lists.List Coq.micromega.Psatz.
+From Stdlib Require Import ZArith List Psatz.
 Lemma limb_sub_step__alias_ap : (forall a b c u v,
   0 <= a < UINT_MOD -> 0 <= b < UINT_MOD -> 0 <= c <= 2 ->
   (u = 0 /\ c <= IntLib.unsigned_last_nbits (b+c) 32 \/

@@ -20,6 +20,8 @@ def VC_Correctness : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.VC_Correct 
   proof_of_getx_return_wit_1 := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_auto.proof_of_getx_return_wit_1
   proof_of_getx_partial_solve_wit_1 := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_auto.proof_of_getx_partial_solve_wit_1
   proof_of_slow_sub_safety_wit_1 := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_auto.proof_of_slow_sub_safety_wit_1
+  proof_of_slow_sub_safety_wit_3 := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_auto.proof_of_slow_sub_safety_wit_3
+  proof_of_slow_sub_safety_wit_5 := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_auto.proof_of_slow_sub_safety_wit_5
   proof_of_slow_sub_entail_wit_1 := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_auto.proof_of_slow_sub_entail_wit_1
   proof_of_slow_sub_entail_wit_2 := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_auto.proof_of_slow_sub_entail_wit_2
   proof_of_slow_sub_partial_solve_wit_1 := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_auto.proof_of_slow_sub_partial_solve_wit_1
@@ -37,7 +39,7 @@ def VC_Correctness : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.VC_Correct 
   proof_of_swap2_partial_solve_wit_3 := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_auto.proof_of_swap2_partial_solve_wit_3
   proof_of_swap2_partial_solve_wit_4 := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_auto.proof_of_swap2_partial_solve_wit_4
   proof_of_slow_sub_safety_wit_2 := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_manual.proof_of_slow_sub_safety_wit_2
-  proof_of_slow_sub_safety_wit_3 := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_manual.proof_of_slow_sub_safety_wit_3
+  proof_of_slow_sub_safety_wit_4 := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_manual.proof_of_slow_sub_safety_wit_4
   proof_of_slow_sub_return_wit_1 := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_manual.proof_of_slow_sub_return_wit_1
 
 end SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal_check

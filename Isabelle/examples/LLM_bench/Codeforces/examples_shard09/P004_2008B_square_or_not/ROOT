@@ -1,0 +1,4 @@
+session QCP_P004_2008B_square_or_not = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "ListLib"
+  theories P004_2008B_square_or_not_goal P004_2008B_square_or_not_proof_auto P004_2008B_square_or_not_proof_manual P004_2008B_square_or_not_goal_check

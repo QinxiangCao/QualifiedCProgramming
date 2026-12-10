@@ -4,8 +4,7 @@ Require Import GraphLib.reachable.reachable_restricted.
 Require Import GraphLib.directed.rootedtree.
 Require Import GraphLib.Syntax.
 Require Import SetsClass.SetsClass.
-Require Import Coq.Logic.Classical.
-Require Import Lia.
+From Stdlib Require Import Classical Lia.
 
 Definition dfn_valid {G V E: Type} {pg: Graph G V E} (dfstree: G) (dfn: V -> nat) := 
    forall x y, step dfstree x y -> dfn x < dfn y.

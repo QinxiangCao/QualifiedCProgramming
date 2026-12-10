@@ -894,7 +894,7 @@ Proof.
   Goal_apply proof_of_sort_items_partial_solve_wit_10_pure_split_goal_1.
 Qed.
 
-Lemma proof_of_count_pairs_safety_wit_6_split_goal_1 : count_pairs_safety_wit_6_split_goal_1.
+Lemma proof_of_count_pairs_safety_wit_7_split_goal_1 : count_pairs_safety_wit_7_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -910,7 +910,7 @@ Proof.
   int_auto; lia.
 Qed.
 
-Lemma proof_of_count_pairs_safety_wit_6_split_goal_2 : count_pairs_safety_wit_6_split_goal_2.
+Lemma proof_of_count_pairs_safety_wit_7_split_goal_2 : count_pairs_safety_wit_7_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -926,14 +926,14 @@ Proof.
   int_auto; lia.
 Qed.
 
-Lemma proof_of_count_pairs_safety_wit_6 : count_pairs_safety_wit_6.
+Lemma proof_of_count_pairs_safety_wit_7 : count_pairs_safety_wit_7.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_count_pairs_safety_wit_6_split_goal_1.
-  - Goal_apply proof_of_count_pairs_safety_wit_6_split_goal_2.
+  - Goal_apply proof_of_count_pairs_safety_wit_7_split_goal_1.
+  - Goal_apply proof_of_count_pairs_safety_wit_7_split_goal_2.
 Qed.
 
-Lemma proof_of_count_pairs_safety_wit_12_split_goal_1 : count_pairs_safety_wit_12_split_goal_1.
+Lemma proof_of_count_pairs_safety_wit_13_split_goal_1 : count_pairs_safety_wit_13_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -949,7 +949,7 @@ Proof.
   int_auto; lia.
 Qed.
 
-Lemma proof_of_count_pairs_safety_wit_12_split_goal_2 : count_pairs_safety_wit_12_split_goal_2.
+Lemma proof_of_count_pairs_safety_wit_13_split_goal_2 : count_pairs_safety_wit_13_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -965,14 +965,14 @@ Proof.
   int_auto; lia.
 Qed.
 
-Lemma proof_of_count_pairs_safety_wit_12 : count_pairs_safety_wit_12.
+Lemma proof_of_count_pairs_safety_wit_13 : count_pairs_safety_wit_13.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_count_pairs_safety_wit_12_split_goal_1.
-  - Goal_apply proof_of_count_pairs_safety_wit_12_split_goal_2.
+  - Goal_apply proof_of_count_pairs_safety_wit_13_split_goal_1.
+  - Goal_apply proof_of_count_pairs_safety_wit_13_split_goal_2.
 Qed.
 
-Lemma proof_of_count_pairs_safety_wit_23_split_goal_1 : count_pairs_safety_wit_23_split_goal_1.
+Lemma proof_of_count_pairs_safety_wit_25_split_goal_1 : count_pairs_safety_wit_25_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -988,7 +988,7 @@ Proof.
   int_auto; lia.
 Qed.
 
-Lemma proof_of_count_pairs_safety_wit_23_split_goal_2 : count_pairs_safety_wit_23_split_goal_2.
+Lemma proof_of_count_pairs_safety_wit_25_split_goal_2 : count_pairs_safety_wit_25_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -1004,14 +1004,14 @@ Proof.
   int_auto; lia.
 Qed.
 
-Lemma proof_of_count_pairs_safety_wit_23 : count_pairs_safety_wit_23.
+Lemma proof_of_count_pairs_safety_wit_25 : count_pairs_safety_wit_25.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_count_pairs_safety_wit_23_split_goal_1.
-  - Goal_apply proof_of_count_pairs_safety_wit_23_split_goal_2.
+  - Goal_apply proof_of_count_pairs_safety_wit_25_split_goal_1.
+  - Goal_apply proof_of_count_pairs_safety_wit_25_split_goal_2.
 Qed.
 
-Lemma proof_of_count_pairs_safety_wit_29_split_goal_1 : count_pairs_safety_wit_29_split_goal_1.
+Lemma proof_of_count_pairs_safety_wit_31_split_goal_1 : count_pairs_safety_wit_31_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -1027,7 +1027,7 @@ Proof.
   int_auto; lia.
 Qed.
 
-Lemma proof_of_count_pairs_safety_wit_29_split_goal_2 : count_pairs_safety_wit_29_split_goal_2.
+Lemma proof_of_count_pairs_safety_wit_31_split_goal_2 : count_pairs_safety_wit_31_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -1043,11 +1043,11 @@ Proof.
   int_auto; lia.
 Qed.
 
-Lemma proof_of_count_pairs_safety_wit_29 : count_pairs_safety_wit_29.
+Lemma proof_of_count_pairs_safety_wit_31 : count_pairs_safety_wit_31.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_count_pairs_safety_wit_29_split_goal_1.
-  - Goal_apply proof_of_count_pairs_safety_wit_29_split_goal_2.
+  - Goal_apply proof_of_count_pairs_safety_wit_31_split_goal_1.
+  - Goal_apply proof_of_count_pairs_safety_wit_31_split_goal_2.
 Qed.
 
 Lemma proof_of_count_pairs_entail_wit_1_split_goal_1 : count_pairs_entail_wit_1_split_goal_1.
@@ -1335,7 +1335,7 @@ Proof.
   Goal_apply proof_of_count_pairs_return_wit_1_split_goal_1.
 Qed.
 
-Lemma proof_of_solver_safety_wit_11_split_goal_1 : solver_safety_wit_11_split_goal_1.
+Lemma proof_of_solver_safety_wit_16_split_goal_1 : solver_safety_wit_16_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (Zlength_nonneg vg).
@@ -1348,7 +1348,7 @@ Proof.
   cbv [Int64.max_signed Int64.min_signed Int64.half_modulus Int64.modulus Int64.wordsize]; nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_11_split_goal_2 : solver_safety_wit_11_split_goal_2.
+Lemma proof_of_solver_safety_wit_16_split_goal_2 : solver_safety_wit_16_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (Zlength_nonneg vg).
@@ -1361,11 +1361,11 @@ Proof.
   cbv [Int64.max_signed Int64.min_signed Int64.half_modulus Int64.modulus Int64.wordsize]; nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_11 : solver_safety_wit_11.
+Lemma proof_of_solver_safety_wit_16 : solver_safety_wit_16.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_11_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_11_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_16_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_16_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.

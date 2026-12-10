@@ -11,6 +11,89 @@ From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_proof.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_goal.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_proof.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ *  * i64; i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (a: (@list Z)),
+ALL (b: (@list Z)),
+ALL (c: (@list Z)),
+HoareFun ([ *  * i64; i32;  * i32], i32)%ctype
+  (fun '((_ as v), ((_ as n), (_ as out))) =>
+  (“ (3 <= ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (a)) <= 200000) ”
+  &&  “ (((@Zlength Z) (b)) = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (c)) = ((@Zlength Z) (a))) ”
+  &&  “ forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000))) ”
+  &&  “ (Pre a b c ) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (IntArray.undef_full out 6 )))
+  (fun '((_ as v), ((_ as n), (_ as out))) retval =>
+(orp
+  (“ (retval = 0) ”
+  &&  “ (Spec a b c (@None (@list Z)) ) ”
+  &&  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (IntArray.undef_full out 6 ))
+  (EX (result: (@list Z))  (raw_result: (@list Z)) ,
+  “ (retval = 1) ”
+  &&  “ (Spec a b c ((@Some (@list Z)) (result)) ) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < 6)) -> ((Znth i raw_result 0) = ((Znth i result 0) + 1 ))) ”
+  &&  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (IntArray.full out 6 raw_result ))))
+  F.
+End solver.
+Module try_order.
+Definition default : naive_C_Rules.Spec ([ *  * i64; i32; i64;  * i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (a: (@list Z)),
+ALL (b: (@list Z)),
+ALL (c: (@list Z)),
+ALL (ord: (@list Z)),
+HoareFun ([ *  * i64; i32; i64;  * i32;  * i32], i32)%ctype
+  (fun '((_ as v), ((_ as n), ((_ as need), ((_ as order), (_ as out))))) =>
+  (“ (3 <= ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (a)) <= 200000) ”
+  &&  “ (((@Zlength Z) (b)) = ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (c)) = ((@Zlength Z) (a))) ”
+  &&  “ forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000))) ”
+  &&  “ (Pre a b c ) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  “ (need = (((sum (a)) + 2 ) ÷ 3 )) ”
+  &&  “ (CakeOrder ord ) ”
+  &&  “ (((@Zlength Z) (ord)) = 3) ”
+  &&  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (IntArray.full order 3 ord )
+  **  (IntArray.undef_full out 6 )))
+  (fun '((_ as v), ((_ as n), ((_ as need), ((_ as order), (_ as out))))) retval =>
+(orp
+  (“ (retval = 0) ”
+  &&  “ (TryOrderSpec a b c ord (@None (@list Z)) ) ”
+  &&  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (IntArray.full order 3 ord )
+  **  (IntArray.undef_full out 6 ))
+  (EX (result: (@list Z))  (raw_result: (@list Z)) ,
+  “ (retval = 1) ”
+  &&  “ (TryOrderSpec a b c ord ((@Some (@list Z)) (result)) ) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < 6)) -> ((Znth i raw_result 0) = ((Znth i result 0) + 1 ))) ”
+  &&  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (IntArray.full order 3 ord )
+  **  (IntArray.full out 6 raw_result ))))
+  F.
+End try_order.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module try_order.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "try_order" ) ) Specs.try_order.default.
+End try_order.
+End FnPtrSpec.
+
 (*----- Function try_order -----*)
 
 Definition try_order_safety_wit_1 :=
@@ -303,6 +386,30 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
 .
 
 Definition try_order_safety_wit_13 :=
+forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (row_ptr: Z) (part: Z) (who: Z) (start: Z) (pos: Z) (acc: Z)  (PreH1 : (acc < need)) (PreH2 : (pos < n)) (PreH3 : (3 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 200000)) (PreH5 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH7 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH8 : (Pre a b c )) (PreH9 : (n = ((@Zlength Z) (a)))) (PreH10 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH11 : (1 <= need)) (PreH12 : (need <= 200000000000)) (PreH13 : (CakeOrder ord )) (PreH14 : (((@Zlength Z) (ord)) = 3)) (PreH15 : (0 <= part)) (PreH16 : (part < 2)) (PreH17 : (who = ((@Znth Z) (part) (ord) (0)))) (PreH18 : (0 <= who)) (PreH19 : (who < 3)) (PreH20 : (start >= 0)) (PreH21 : (start <= n)) (PreH22 : (0 <= pos)) (PreH23 : (pos <= n)) (PreH24 : (0 <= acc)) (PreH25 : (acc <= 200000000000)) (PreH26 : (GreedyRawState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) ord need part start lefts rights )) (PreH27 : (SearchPrefixState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) who start pos need acc )),
+  (Int64Array.full row_ptr n ((@Znth (@list Z)) (who) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z))) )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "need" ) )) # Int64  |-> need)
+  **  ((( &( "order" ) )) # Ptr  |-> order)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "part" ) )) # Int  |-> part)
+  **  ((( &( "who" ) )) # Int  |-> who)
+  **  ((( &( "start" ) )) # Int  |-> start)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "acc" ) )) # Int64  |-> (acc + (Znth pos ((@Znth (@list Z)) (who) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z))) 0) ))
+  **  (Int64PtrArray2.missing_i v 3 who row_ptr ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (((v + (who * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.full order 3 ord )
+  **  (IntArray.full ( &( "left" ) ) 3 lefts )
+  **  (IntArray.full ( &( "right" ) ) 3 rights )
+  **  (IntArray.undef_full out 6 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition try_order_safety_wit_14 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (part: Z) (who: Z) (start: Z) (acc: Z)  (PreH1 : (0 <= part)) (PreH2 : (part < 2)) (PreH3 : (0 <= who)) (PreH4 : (who < 3)) (PreH5 : (0 <= start)) (PreH6 : (start <= n)) (PreH7 : (0 <= acc)) (PreH8 : (acc < need)) (PreH9 : (TryOrderSpec a b c ord (@None (@list Z)) )),
   ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -324,7 +431,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition try_order_safety_wit_14 :=
+Definition try_order_safety_wit_15 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (part: Z) (who: Z) (start: Z) (pos: Z) (acc: Z)  (PreH1 : (acc >= need)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH10 : (CakeOrder ord )) (PreH11 : (((@Zlength Z) (ord)) = 3)) (PreH12 : (0 <= part)) (PreH13 : (part < 2)) (PreH14 : (who = ((@Znth Z) (part) (ord) (0)))) (PreH15 : (0 <= who)) (PreH16 : (who < 3)) (PreH17 : (0 <= start)) (PreH18 : (start <= pos)) (PreH19 : (pos <= n)) (PreH20 : ((acc < need) -> (pos >= n))) (PreH21 : (GreedyRawState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) ord need part start lefts rights )) (PreH22 : (SearchPrefixState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) who start pos need acc )),
   ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -346,7 +453,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   &&  “ ((INT_MIN) <= (start + 1 )) ”
 .
 
-Definition try_order_safety_wit_15 :=
+Definition try_order_safety_wit_16 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (part: Z) (who: Z) (start: Z) (pos: Z) (acc: Z)  (PreH1 : (acc >= need)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH10 : (CakeOrder ord )) (PreH11 : (((@Zlength Z) (ord)) = 3)) (PreH12 : (0 <= part)) (PreH13 : (part < 2)) (PreH14 : (who = ((@Znth Z) (part) (ord) (0)))) (PreH15 : (0 <= who)) (PreH16 : (who < 3)) (PreH17 : (0 <= start)) (PreH18 : (start <= pos)) (PreH19 : (pos <= n)) (PreH20 : ((acc < need) -> (pos >= n))) (PreH21 : (GreedyRawState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) ord need part start lefts rights )) (PreH22 : (SearchPrefixState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) who start pos need acc )),
   ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -368,7 +475,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition try_order_safety_wit_16 :=
+Definition try_order_safety_wit_17 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (part: Z) (who: Z) (start: Z) (pos: Z) (acc: Z)  (PreH1 : (acc >= need)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH10 : (CakeOrder ord )) (PreH11 : (((@Zlength Z) (ord)) = 3)) (PreH12 : (0 <= part)) (PreH13 : (part < 2)) (PreH14 : (who = ((@Znth Z) (part) (ord) (0)))) (PreH15 : (0 <= who)) (PreH16 : (who < 3)) (PreH17 : (0 <= start)) (PreH18 : (start <= pos)) (PreH19 : (pos <= n)) (PreH20 : ((acc < need) -> (pos >= n))) (PreH21 : (GreedyRawState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) ord need part start lefts rights )) (PreH22 : (SearchPrefixState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) who start pos need acc )),
   (IntArray.full ( &( "right" ) ) 3 ((@replace_Znth Z) (who) (pos) (rights)) )
   **  (IntArray.full ( &( "left" ) ) 3 ((@replace_Znth Z) (who) ((start + 1 )) (lefts)) )
@@ -387,7 +494,26 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   &&  “ ((INT_MIN) <= (part + 1 )) ”
 .
 
-Definition try_order_safety_wit_17 :=
+Definition try_order_safety_wit_18 :=
+forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (part: Z) (who: Z) (start: Z) (pos: Z) (acc: Z)  (PreH1 : (acc >= need)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH10 : (CakeOrder ord )) (PreH11 : (((@Zlength Z) (ord)) = 3)) (PreH12 : (0 <= part)) (PreH13 : (part < 2)) (PreH14 : (who = ((@Znth Z) (part) (ord) (0)))) (PreH15 : (0 <= who)) (PreH16 : (who < 3)) (PreH17 : (0 <= start)) (PreH18 : (start <= pos)) (PreH19 : (pos <= n)) (PreH20 : ((acc < need) -> (pos >= n))) (PreH21 : (GreedyRawState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) ord need part start lefts rights )) (PreH22 : (SearchPrefixState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) who start pos need acc )),
+  (IntArray.full ( &( "right" ) ) 3 ((@replace_Znth Z) (who) (pos) (rights)) )
+  **  (IntArray.full ( &( "left" ) ) 3 ((@replace_Znth Z) (who) ((start + 1 )) (lefts)) )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "need" ) )) # Int64  |-> need)
+  **  ((( &( "order" ) )) # Ptr  |-> order)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "part" ) )) # Int  |-> part)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (IntArray.full order 3 ord )
+  **  (IntArray.undef_full out 6 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition try_order_safety_wit_19 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (part: Z) (pos: Z)  (PreH1 : (part >= 2)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH10 : (1 <= need)) (PreH11 : (need <= 200000000000)) (PreH12 : (CakeOrder ord )) (PreH13 : (((@Zlength Z) (ord)) = 3)) (PreH14 : (0 <= part)) (PreH15 : (part <= 2)) (PreH16 : (GreedyRawState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) ord need part pos lefts rights )),
   ((( &( "who" ) )) # Int  |->_)
   **  ((( &( "v" ) )) # Ptr  |-> v)
@@ -406,7 +532,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition try_order_safety_wit_18 :=
+Definition try_order_safety_wit_20 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (part: Z) (pos: Z)  (PreH1 : (part >= 2)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH10 : (1 <= need)) (PreH11 : (need <= 200000000000)) (PreH12 : (CakeOrder ord )) (PreH13 : (((@Zlength Z) (ord)) = 3)) (PreH14 : (0 <= part)) (PreH15 : (part <= 2)) (PreH16 : (GreedyRawState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) ord need part pos lefts rights )),
   ((( &( "acc" ) )) # Int64  |->_)
   **  (IntArray.full order 3 ord )
@@ -426,7 +552,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition try_order_safety_wit_19 :=
+Definition try_order_safety_wit_21 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (row_ptr: Z) (who: Z) (pos: Z) (i: Z) (acc: Z)  (PreH1 : (i < n)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH10 : (1 <= need)) (PreH11 : (need <= 200000000000)) (PreH12 : (CakeOrder ord )) (PreH13 : (((@Zlength Z) (ord)) = 3)) (PreH14 : (who = ((@Znth Z) (2) (ord) (0)))) (PreH15 : (0 <= who)) (PreH16 : (who < 3)) (PreH17 : (0 <= pos)) (PreH18 : (pos <= i)) (PreH19 : (i <= n)) (PreH20 : (0 <= acc)) (PreH21 : (acc <= 200000000000)) (PreH22 : (GreedyRawState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) ord need 2 pos lefts rights )) (PreH23 : (SuffixSumState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) who pos i acc )),
   (Int64Array.full row_ptr n ((@Znth (@list Z)) (who) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z))) )
   **  ((( &( "v" ) )) # Ptr  |-> v)
@@ -449,7 +575,30 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition try_order_safety_wit_20 :=
+Definition try_order_safety_wit_22 :=
+forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (row_ptr: Z) (who: Z) (pos: Z) (i: Z) (acc: Z)  (PreH1 : (i < n)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH10 : (1 <= need)) (PreH11 : (need <= 200000000000)) (PreH12 : (CakeOrder ord )) (PreH13 : (((@Zlength Z) (ord)) = 3)) (PreH14 : (who = ((@Znth Z) (2) (ord) (0)))) (PreH15 : (0 <= who)) (PreH16 : (who < 3)) (PreH17 : (0 <= pos)) (PreH18 : (pos <= i)) (PreH19 : (i <= n)) (PreH20 : (0 <= acc)) (PreH21 : (acc <= 200000000000)) (PreH22 : (GreedyRawState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) ord need 2 pos lefts rights )) (PreH23 : (SuffixSumState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) who pos i acc )),
+  (Int64Array.full row_ptr n ((@Znth (@list Z)) (who) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z))) )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "need" ) )) # Int64  |-> need)
+  **  ((( &( "order" ) )) # Ptr  |-> order)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "who" ) )) # Int  |-> who)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "acc" ) )) # Int64  |-> (acc + (Znth i ((@Znth (@list Z)) (who) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z))) 0) ))
+  **  (Int64PtrArray2.missing_i v 3 who row_ptr ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (((v + (who * sizeof(PTR)))) # Ptr  |-> row_ptr)
+  **  (IntArray.full order 3 ord )
+  **  (IntArray.full ( &( "left" ) ) 3 lefts )
+  **  (IntArray.full ( &( "right" ) ) 3 rights )
+  **  (IntArray.undef_full out 6 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition try_order_safety_wit_23 :=
 (
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (row_ptr: Z) (who: Z) (pos: Z) (i: Z) (acc: Z)  (PreH1 : (i < n)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH10 : (1 <= need)) (PreH11 : (need <= 200000000000)) (PreH12 : (CakeOrder ord )) (PreH13 : (((@Zlength Z) (ord)) = 3)) (PreH14 : (who = ((@Znth Z) (2) (ord) (0)))) (PreH15 : (0 <= who)) (PreH16 : (who < 3)) (PreH17 : (0 <= pos)) (PreH18 : (pos <= i)) (PreH19 : (i <= n)) (PreH20 : (0 <= acc)) (PreH21 : (acc <= 200000000000)) (PreH22 : (GreedyRawState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) ord need 2 pos lefts rights )) (PreH23 : (SuffixSumState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) who pos i acc )),
   (Int64Array.full row_ptr n ((@Znth (@list Z)) (who) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z))) )
@@ -495,7 +644,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   &&  “ ((INT64_MIN) <= (acc + (Znth i ((@Znth (@list Z)) (who) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z))) 0) )) ”
 ).
 
-Definition try_order_safety_wit_20_split_goal_1 :=
+Definition try_order_safety_wit_23_split_goal_1 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (row_ptr: Z) (who: Z) (pos: Z) (i: Z) (acc: Z)  (PreH1 : (i < n)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH10 : (1 <= need)) (PreH11 : (need <= 200000000000)) (PreH12 : (CakeOrder ord )) (PreH13 : (((@Zlength Z) (ord)) = 3)) (PreH14 : (who = ((@Znth Z) (2) (ord) (0)))) (PreH15 : (0 <= who)) (PreH16 : (who < 3)) (PreH17 : (0 <= pos)) (PreH18 : (pos <= i)) (PreH19 : (i <= n)) (PreH20 : (0 <= acc)) (PreH21 : (acc <= 200000000000)) (PreH22 : (GreedyRawState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) ord need 2 pos lefts rights )) (PreH23 : (SuffixSumState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) who pos i acc )),
   (Int64Array.full row_ptr n ((@Znth (@list Z)) (who) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z))) )
   **  ((( &( "v" ) )) # Ptr  |-> v)
@@ -517,7 +666,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   “ ((acc + (Znth i ((@Znth (@list Z)) (who) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z))) 0) ) <= INT64_MAX) ”
 .
 
-Definition try_order_safety_wit_20_split_goal_2 :=
+Definition try_order_safety_wit_23_split_goal_2 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (row_ptr: Z) (who: Z) (pos: Z) (i: Z) (acc: Z)  (PreH1 : (i < n)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH10 : (1 <= need)) (PreH11 : (need <= 200000000000)) (PreH12 : (CakeOrder ord )) (PreH13 : (((@Zlength Z) (ord)) = 3)) (PreH14 : (who = ((@Znth Z) (2) (ord) (0)))) (PreH15 : (0 <= who)) (PreH16 : (who < 3)) (PreH17 : (0 <= pos)) (PreH18 : (pos <= i)) (PreH19 : (i <= n)) (PreH20 : (0 <= acc)) (PreH21 : (acc <= 200000000000)) (PreH22 : (GreedyRawState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) ord need 2 pos lefts rights )) (PreH23 : (SuffixSumState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) who pos i acc )),
   (Int64Array.full row_ptr n ((@Znth (@list Z)) (who) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z))) )
   **  ((( &( "v" ) )) # Ptr  |-> v)
@@ -539,7 +688,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   “ ((INT64_MIN) <= (acc + (Znth i ((@Znth (@list Z)) (who) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z))) 0) )) ”
 .
 
-Definition try_order_safety_wit_21 :=
+Definition try_order_safety_wit_24 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (pos: Z) (who: Z) (acc: Z)  (PreH1 : (0 <= pos)) (PreH2 : (pos <= n)) (PreH3 : (0 <= who)) (PreH4 : (who < 3)) (PreH5 : (0 <= acc)) (PreH6 : (acc < need)) (PreH7 : (TryOrderSpec a b c ord (@None (@list Z)) )),
   ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -559,7 +708,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition try_order_safety_wit_22 :=
+Definition try_order_safety_wit_25 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (pos: Z) (who: Z) (acc: Z)  (PreH1 : (acc >= need)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH10 : (1 <= need)) (PreH11 : (need <= 200000000000)) (PreH12 : (CakeOrder ord )) (PreH13 : (((@Zlength Z) (ord)) = 3)) (PreH14 : (0 <= pos)) (PreH15 : (pos <= n)) (PreH16 : (who = ((@Znth Z) (2) (ord) (0)))) (PreH17 : (0 <= who)) (PreH18 : (who < 3)) (PreH19 : (0 <= acc)) (PreH20 : (acc <= 200000000000)) (PreH21 : (GreedyRawState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) ord need 2 pos lefts rights )) (PreH22 : (SuffixSumState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) who pos n acc )),
   ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -579,7 +728,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   &&  “ ((INT_MIN) <= (pos + 1 )) ”
 .
 
-Definition try_order_safety_wit_23 :=
+Definition try_order_safety_wit_26 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (pos: Z) (who: Z) (acc: Z)  (PreH1 : (acc >= need)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH10 : (1 <= need)) (PreH11 : (need <= 200000000000)) (PreH12 : (CakeOrder ord )) (PreH13 : (((@Zlength Z) (ord)) = 3)) (PreH14 : (0 <= pos)) (PreH15 : (pos <= n)) (PreH16 : (who = ((@Znth Z) (2) (ord) (0)))) (PreH17 : (0 <= who)) (PreH18 : (who < 3)) (PreH19 : (0 <= acc)) (PreH20 : (acc <= 200000000000)) (PreH21 : (GreedyRawState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) ord need 2 pos lefts rights )) (PreH22 : (SuffixSumState ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) who pos n acc )),
   ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -599,7 +748,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition try_order_safety_wit_24 :=
+Definition try_order_safety_wit_27 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (pos: Z) (who: Z) (acc: Z)  (PreH1 : (0 <= pos)) (PreH2 : (pos <= n)) (PreH3 : (0 <= who)) (PreH4 : (who < 3)) (PreH5 : (need <= acc)) (PreH6 : (acc <= 200000000000)) (PreH7 : (TryOrderSpec a b c ord ((@Some (@list Z)) ((OutputBounds (lefts) (rights)))) )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "v" ) )) # Ptr  |-> v)
@@ -620,7 +769,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition try_order_safety_wit_25 :=
+Definition try_order_safety_wit_28 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (raw_prefix: (@list Z)) (pos: Z) (who: Z) (acc: Z) (i: Z)  (PreH1 : (0 <= pos)) (PreH2 : (pos <= n)) (PreH3 : (0 <= who)) (PreH4 : (who < 3)) (PreH5 : (need <= acc)) (PreH6 : (acc <= 200000000000)) (PreH7 : (0 <= i)) (PreH8 : (i <= 3)) (PreH9 : (((@Zlength Z) (raw_prefix)) = (2 * i ))) (PreH10 : (TryOrderSpec a b c ord ((@Some (@list Z)) ((OutputBounds (lefts) (rights)))) )) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < (2 * i ))) -> ((Znth j raw_prefix 0) = ((Znth j (OutputBounds (lefts) (rights)) 0) + 1 )))),
   ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -642,78 +791,9 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   &&  “ ((INT_MIN) <= 3) ”
 .
 
-Definition try_order_safety_wit_26 :=
-forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (raw_prefix: (@list Z)) (pos: Z) (who: Z) (acc: Z) (i: Z)  (PreH1 : (i < 3)) (PreH2 : (0 <= pos)) (PreH3 : (pos <= n)) (PreH4 : (0 <= who)) (PreH5 : (who < 3)) (PreH6 : (need <= acc)) (PreH7 : (acc <= 200000000000)) (PreH8 : (0 <= i)) (PreH9 : (i <= 3)) (PreH10 : (((@Zlength Z) (raw_prefix)) = (2 * i ))) (PreH11 : (TryOrderSpec a b c ord ((@Some (@list Z)) ((OutputBounds (lefts) (rights)))) )) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (2 * i ))) -> ((Znth j raw_prefix 0) = ((Znth j (OutputBounds (lefts) (rights)) 0) + 1 )))),
-  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "need" ) )) # Int64  |-> need)
-  **  ((( &( "order" ) )) # Ptr  |-> order)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "pos" ) )) # Int  |-> pos)
-  **  ((( &( "who" ) )) # Int  |-> who)
-  **  ((( &( "acc" ) )) # Int64  |-> acc)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
-  **  (IntArray.full order 3 ord )
-  **  (IntArray.full ( &( "left" ) ) 3 lefts )
-  **  (IntArray.full ( &( "right" ) ) 3 rights )
-  **  (IntArray.seg out 0 (2 * i ) raw_prefix )
-  **  (IntArray.undef_seg out (2 * i ) 6 )
-|--
-  “ ((2 * i ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (2 * i )) ”
-.
-
-Definition try_order_safety_wit_27 :=
-forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (raw_prefix: (@list Z)) (pos: Z) (who: Z) (acc: Z) (i: Z)  (PreH1 : (i < 3)) (PreH2 : (0 <= pos)) (PreH3 : (pos <= n)) (PreH4 : (0 <= who)) (PreH5 : (who < 3)) (PreH6 : (need <= acc)) (PreH7 : (acc <= 200000000000)) (PreH8 : (0 <= i)) (PreH9 : (i <= 3)) (PreH10 : (((@Zlength Z) (raw_prefix)) = (2 * i ))) (PreH11 : (TryOrderSpec a b c ord ((@Some (@list Z)) ((OutputBounds (lefts) (rights)))) )) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (2 * i ))) -> ((Znth j raw_prefix 0) = ((Znth j (OutputBounds (lefts) (rights)) 0) + 1 )))),
-  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "need" ) )) # Int64  |-> need)
-  **  ((( &( "order" ) )) # Ptr  |-> order)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "pos" ) )) # Int  |-> pos)
-  **  ((( &( "who" ) )) # Int  |-> who)
-  **  ((( &( "acc" ) )) # Int64  |-> acc)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
-  **  (IntArray.full order 3 ord )
-  **  (IntArray.full ( &( "left" ) ) 3 lefts )
-  **  (IntArray.full ( &( "right" ) ) 3 rights )
-  **  (IntArray.seg out 0 (2 * i ) raw_prefix )
-  **  (IntArray.undef_seg out (2 * i ) 6 )
-|--
-  “ (2 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 2) ”
-.
-
-Definition try_order_safety_wit_28 :=
-forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (raw_prefix: (@list Z)) (pos: Z) (who: Z) (acc: Z) (i: Z)  (PreH1 : (i < 3)) (PreH2 : (0 <= pos)) (PreH3 : (pos <= n)) (PreH4 : (0 <= who)) (PreH5 : (who < 3)) (PreH6 : (need <= acc)) (PreH7 : (acc <= 200000000000)) (PreH8 : (0 <= i)) (PreH9 : (i <= 3)) (PreH10 : (((@Zlength Z) (raw_prefix)) = (2 * i ))) (PreH11 : (TryOrderSpec a b c ord ((@Some (@list Z)) ((OutputBounds (lefts) (rights)))) )) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (2 * i ))) -> ((Znth j raw_prefix 0) = ((Znth j (OutputBounds (lefts) (rights)) 0) + 1 )))),
-  (IntArray.seg out 0 ((2 * i ) + 1 ) ((@app Z) (raw_prefix) (((@cons Z) ((Znth i lefts 0)) ((@nil Z))))) )
-  **  (IntArray.undef_seg out ((2 * i ) + 1 ) 6 )
-  **  (IntArray.full ( &( "left" ) ) 3 lefts )
-  **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "need" ) )) # Int64  |-> need)
-  **  ((( &( "order" ) )) # Ptr  |-> order)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "pos" ) )) # Int  |-> pos)
-  **  ((( &( "who" ) )) # Int  |-> who)
-  **  ((( &( "acc" ) )) # Int64  |-> acc)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
-  **  (IntArray.full order 3 ord )
-  **  (IntArray.full ( &( "right" ) ) 3 rights )
-|--
-  “ (((2 * i ) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((2 * i ) + 1 )) ”
-.
-
 Definition try_order_safety_wit_29 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (raw_prefix: (@list Z)) (pos: Z) (who: Z) (acc: Z) (i: Z)  (PreH1 : (i < 3)) (PreH2 : (0 <= pos)) (PreH3 : (pos <= n)) (PreH4 : (0 <= who)) (PreH5 : (who < 3)) (PreH6 : (need <= acc)) (PreH7 : (acc <= 200000000000)) (PreH8 : (0 <= i)) (PreH9 : (i <= 3)) (PreH10 : (((@Zlength Z) (raw_prefix)) = (2 * i ))) (PreH11 : (TryOrderSpec a b c ord ((@Some (@list Z)) ((OutputBounds (lefts) (rights)))) )) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (2 * i ))) -> ((Znth j raw_prefix 0) = ((Znth j (OutputBounds (lefts) (rights)) 0) + 1 )))),
-  (IntArray.seg out 0 ((2 * i ) + 1 ) ((@app Z) (raw_prefix) (((@cons Z) ((Znth i lefts 0)) ((@nil Z))))) )
-  **  (IntArray.undef_seg out ((2 * i ) + 1 ) 6 )
-  **  (IntArray.full ( &( "left" ) ) 3 lefts )
-  **  ((( &( "v" ) )) # Ptr  |-> v)
+  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "need" ) )) # Int64  |-> need)
   **  ((( &( "order" ) )) # Ptr  |-> order)
@@ -724,7 +804,10 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
   **  (IntArray.full order 3 ord )
+  **  (IntArray.full ( &( "left" ) ) 3 lefts )
   **  (IntArray.full ( &( "right" ) ) 3 rights )
+  **  (IntArray.seg out 0 (2 * i ) raw_prefix )
+  **  (IntArray.undef_seg out (2 * i ) 6 )
 |--
   “ ((2 * i ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (2 * i )) ”
@@ -732,10 +815,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
 
 Definition try_order_safety_wit_30 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (raw_prefix: (@list Z)) (pos: Z) (who: Z) (acc: Z) (i: Z)  (PreH1 : (i < 3)) (PreH2 : (0 <= pos)) (PreH3 : (pos <= n)) (PreH4 : (0 <= who)) (PreH5 : (who < 3)) (PreH6 : (need <= acc)) (PreH7 : (acc <= 200000000000)) (PreH8 : (0 <= i)) (PreH9 : (i <= 3)) (PreH10 : (((@Zlength Z) (raw_prefix)) = (2 * i ))) (PreH11 : (TryOrderSpec a b c ord ((@Some (@list Z)) ((OutputBounds (lefts) (rights)))) )) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (2 * i ))) -> ((Znth j raw_prefix 0) = ((Znth j (OutputBounds (lefts) (rights)) 0) + 1 )))),
-  (IntArray.seg out 0 ((2 * i ) + 1 ) ((@app Z) (raw_prefix) (((@cons Z) ((Znth i lefts 0)) ((@nil Z))))) )
-  **  (IntArray.undef_seg out ((2 * i ) + 1 ) 6 )
-  **  (IntArray.full ( &( "left" ) ) 3 lefts )
-  **  ((( &( "v" ) )) # Ptr  |-> v)
+  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "need" ) )) # Int64  |-> need)
   **  ((( &( "order" ) )) # Ptr  |-> order)
@@ -746,7 +826,10 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
   **  (IntArray.full order 3 ord )
+  **  (IntArray.full ( &( "left" ) ) 3 lefts )
   **  (IntArray.full ( &( "right" ) ) 3 rights )
+  **  (IntArray.seg out 0 (2 * i ) raw_prefix )
+  **  (IntArray.undef_seg out (2 * i ) 6 )
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
@@ -770,11 +853,77 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   **  (IntArray.full order 3 ord )
   **  (IntArray.full ( &( "right" ) ) 3 rights )
 |--
+  “ (((2 * i ) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((2 * i ) + 1 )) ”
+.
+
+Definition try_order_safety_wit_32 :=
+forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (raw_prefix: (@list Z)) (pos: Z) (who: Z) (acc: Z) (i: Z)  (PreH1 : (i < 3)) (PreH2 : (0 <= pos)) (PreH3 : (pos <= n)) (PreH4 : (0 <= who)) (PreH5 : (who < 3)) (PreH6 : (need <= acc)) (PreH7 : (acc <= 200000000000)) (PreH8 : (0 <= i)) (PreH9 : (i <= 3)) (PreH10 : (((@Zlength Z) (raw_prefix)) = (2 * i ))) (PreH11 : (TryOrderSpec a b c ord ((@Some (@list Z)) ((OutputBounds (lefts) (rights)))) )) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (2 * i ))) -> ((Znth j raw_prefix 0) = ((Znth j (OutputBounds (lefts) (rights)) 0) + 1 )))),
+  (IntArray.seg out 0 ((2 * i ) + 1 ) ((@app Z) (raw_prefix) (((@cons Z) ((Znth i lefts 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg out ((2 * i ) + 1 ) 6 )
+  **  (IntArray.full ( &( "left" ) ) 3 lefts )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "need" ) )) # Int64  |-> need)
+  **  ((( &( "order" ) )) # Ptr  |-> order)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "who" ) )) # Int  |-> who)
+  **  ((( &( "acc" ) )) # Int64  |-> acc)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (IntArray.full order 3 ord )
+  **  (IntArray.full ( &( "right" ) ) 3 rights )
+|--
+  “ ((2 * i ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (2 * i )) ”
+.
+
+Definition try_order_safety_wit_33 :=
+forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (raw_prefix: (@list Z)) (pos: Z) (who: Z) (acc: Z) (i: Z)  (PreH1 : (i < 3)) (PreH2 : (0 <= pos)) (PreH3 : (pos <= n)) (PreH4 : (0 <= who)) (PreH5 : (who < 3)) (PreH6 : (need <= acc)) (PreH7 : (acc <= 200000000000)) (PreH8 : (0 <= i)) (PreH9 : (i <= 3)) (PreH10 : (((@Zlength Z) (raw_prefix)) = (2 * i ))) (PreH11 : (TryOrderSpec a b c ord ((@Some (@list Z)) ((OutputBounds (lefts) (rights)))) )) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (2 * i ))) -> ((Znth j raw_prefix 0) = ((Znth j (OutputBounds (lefts) (rights)) 0) + 1 )))),
+  (IntArray.seg out 0 ((2 * i ) + 1 ) ((@app Z) (raw_prefix) (((@cons Z) ((Znth i lefts 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg out ((2 * i ) + 1 ) 6 )
+  **  (IntArray.full ( &( "left" ) ) 3 lefts )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "need" ) )) # Int64  |-> need)
+  **  ((( &( "order" ) )) # Ptr  |-> order)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "who" ) )) # Int  |-> who)
+  **  ((( &( "acc" ) )) # Int64  |-> acc)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (IntArray.full order 3 ord )
+  **  (IntArray.full ( &( "right" ) ) 3 rights )
+|--
+  “ (2 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition try_order_safety_wit_34 :=
+forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (raw_prefix: (@list Z)) (pos: Z) (who: Z) (acc: Z) (i: Z)  (PreH1 : (i < 3)) (PreH2 : (0 <= pos)) (PreH3 : (pos <= n)) (PreH4 : (0 <= who)) (PreH5 : (who < 3)) (PreH6 : (need <= acc)) (PreH7 : (acc <= 200000000000)) (PreH8 : (0 <= i)) (PreH9 : (i <= 3)) (PreH10 : (((@Zlength Z) (raw_prefix)) = (2 * i ))) (PreH11 : (TryOrderSpec a b c ord ((@Some (@list Z)) ((OutputBounds (lefts) (rights)))) )) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (2 * i ))) -> ((Znth j raw_prefix 0) = ((Znth j (OutputBounds (lefts) (rights)) 0) + 1 )))),
+  (IntArray.seg out 0 ((2 * i ) + 1 ) ((@app Z) (raw_prefix) (((@cons Z) ((Znth i lefts 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg out ((2 * i ) + 1 ) 6 )
+  **  (IntArray.full ( &( "left" ) ) 3 lefts )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "need" ) )) # Int64  |-> need)
+  **  ((( &( "order" ) )) # Ptr  |-> order)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "who" ) )) # Int  |-> who)
+  **  ((( &( "acc" ) )) # Int64  |-> acc)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (IntArray.full order 3 ord )
+  **  (IntArray.full ( &( "right" ) ) 3 rights )
+|--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition try_order_safety_wit_32 :=
+Definition try_order_safety_wit_35 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (raw_prefix: (@list Z)) (pos: Z) (who: Z) (acc: Z) (i: Z)  (PreH1 : (i < 3)) (PreH2 : (0 <= pos)) (PreH3 : (pos <= n)) (PreH4 : (0 <= who)) (PreH5 : (who < 3)) (PreH6 : (need <= acc)) (PreH7 : (acc <= 200000000000)) (PreH8 : (0 <= i)) (PreH9 : (i <= 3)) (PreH10 : (((@Zlength Z) (raw_prefix)) = (2 * i ))) (PreH11 : (TryOrderSpec a b c ord ((@Some (@list Z)) ((OutputBounds (lefts) (rights)))) )) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (2 * i ))) -> ((Znth j raw_prefix 0) = ((Znth j (OutputBounds (lefts) (rights)) 0) + 1 )))),
   (IntArray.seg out 0 (((2 * i ) + 1 ) + 1 ) ((@app Z) (((@app Z) (raw_prefix) (((@cons Z) ((Znth i lefts 0)) ((@nil Z)))))) (((@cons Z) ((Znth i rights 0)) ((@nil Z))))) )
   **  (IntArray.undef_seg out (((2 * i ) + 1 ) + 1 ) 6 )
@@ -796,7 +945,29 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition try_order_safety_wit_33 :=
+Definition try_order_safety_wit_36 :=
+forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (raw_prefix: (@list Z)) (pos: Z) (who: Z) (acc: Z) (i: Z)  (PreH1 : (i < 3)) (PreH2 : (0 <= pos)) (PreH3 : (pos <= n)) (PreH4 : (0 <= who)) (PreH5 : (who < 3)) (PreH6 : (need <= acc)) (PreH7 : (acc <= 200000000000)) (PreH8 : (0 <= i)) (PreH9 : (i <= 3)) (PreH10 : (((@Zlength Z) (raw_prefix)) = (2 * i ))) (PreH11 : (TryOrderSpec a b c ord ((@Some (@list Z)) ((OutputBounds (lefts) (rights)))) )) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (2 * i ))) -> ((Znth j raw_prefix 0) = ((Znth j (OutputBounds (lefts) (rights)) 0) + 1 )))),
+  (IntArray.seg out 0 (((2 * i ) + 1 ) + 1 ) ((@app Z) (((@app Z) (raw_prefix) (((@cons Z) ((Znth i lefts 0)) ((@nil Z)))))) (((@cons Z) ((Znth i rights 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg out (((2 * i ) + 1 ) + 1 ) 6 )
+  **  (IntArray.full ( &( "right" ) ) 3 rights )
+  **  (IntArray.full ( &( "left" ) ) 3 lefts )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "need" ) )) # Int64  |-> need)
+  **  ((( &( "order" ) )) # Ptr  |-> order)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "who" ) )) # Int  |-> who)
+  **  ((( &( "acc" ) )) # Int64  |-> acc)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (IntArray.full order 3 ord )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition try_order_safety_wit_37 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (ord: (@list Z)) (v: Z) (n: Z) (need: Z) (order: Z) (out: Z) (lefts: (@list Z)) (rights: (@list Z)) (raw_result: (@list Z)) (pos: Z) (who: Z) (acc: Z)  (PreH1 : (0 <= pos)) (PreH2 : (pos <= n)) (PreH3 : (0 <= who)) (PreH4 : (who < 3)) (PreH5 : (need <= acc)) (PreH6 : (acc <= 200000000000)) (PreH7 : (TryOrderSpec a b c ord ((@Some (@list Z)) ((OutputBounds (lefts) (rights)))) )) (PreH8 : (((@Zlength Z) (raw_result)) = 6)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < 6)) -> ((Znth j raw_result 0) = ((Znth j (OutputBounds (lefts) (rights)) 0) + 1 )))),
   ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2544,6 +2715,24 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0
 .
 
 Definition solver_safety_wit_23 :=
+forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0_addr: Z) (i: Z) (total: Z)  (PreH1 : (i < n)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (total = (sum (((@sublist Z) (0) (i) (a)))))) (PreH12 : (0 <= total)) (PreH13 : (total <= 200000000000)),
+  (Int64Array.full row0_addr n a )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int64  |-> (total + (Znth i a 0) ))
+  **  ((( &( "row0" ) )) # Ptr  |-> row0_addr)
+  **  (Int64PtrArray2.missing_i v 3 0 row0_addr ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (((v + (0 * sizeof(PTR)))) # Ptr  |-> row0_addr)
+  **  (IntArray.undef_full out 6 )
+  **  (IntArray.full ( &( "orders" ) ) 18 ((@cons Z) (0) (((@cons Z) (1) (((@cons Z) (2) (((@cons Z) (0) (((@cons Z) (2) (((@cons Z) (1) (((@cons Z) (1) (((@cons Z) (0) (((@cons Z) (2) (((@cons Z) (1) (((@cons Z) (2) (((@cons Z) (0) (((@cons Z) (2) (((@cons Z) (0) (((@cons Z) (1) (((@cons Z) (2) (((@cons Z) (1) (((@cons Z) (0) ((@nil Z))))))))))))))))))))))))))))))))))))) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_24 :=
 (
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0_addr: Z) (i: Z) (total: Z)  (PreH1 : (i < n)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (total = (sum (((@sublist Z) (0) (i) (a)))))) (PreH12 : (0 <= total)) (PreH13 : (total <= 200000000000)),
   (Int64Array.full row0_addr n a )
@@ -2579,7 +2768,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0
   &&  “ ((INT64_MIN) <= (total + (Znth i a 0) )) ”
 ).
 
-Definition solver_safety_wit_23_split_goal_1 :=
+Definition solver_safety_wit_24_split_goal_1 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0_addr: Z) (i: Z) (total: Z)  (PreH1 : (i < n)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (total = (sum (((@sublist Z) (0) (i) (a)))))) (PreH12 : (0 <= total)) (PreH13 : (total <= 200000000000)),
   (Int64Array.full row0_addr n a )
   **  ((( &( "v" ) )) # Ptr  |-> v)
@@ -2596,7 +2785,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0
   “ ((total + (Znth i a 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_23_split_goal_2 :=
+Definition solver_safety_wit_24_split_goal_2 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0_addr: Z) (i: Z) (total: Z)  (PreH1 : (i < n)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (total = (sum (((@sublist Z) (0) (i) (a)))))) (PreH12 : (0 <= total)) (PreH13 : (total <= 200000000000)),
   (Int64Array.full row0_addr n a )
   **  ((( &( "v" ) )) # Ptr  |-> v)
@@ -2613,7 +2802,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0
   “ ((INT64_MIN) <= (total + (Znth i a 0) )) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_25 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0_addr: Z) (total: Z)  (PreH1 : (3 <= ((@Zlength Z) (a)))) (PreH2 : (((@Zlength Z) (a)) <= 200000)) (PreH3 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH5 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH6 : (Pre a b c )) (PreH7 : (n = ((@Zlength Z) (a)))) (PreH8 : (total = (sum (a)))) (PreH9 : (0 <= total)) (PreH10 : (total <= 200000000000)),
   ((( &( "need" ) )) # Int64  |->_)
   **  ((( &( "v" ) )) # Ptr  |-> v)
@@ -2629,7 +2818,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0
   &&  “ (3 <> 0) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_26 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0_addr: Z) (total: Z)  (PreH1 : (3 <= ((@Zlength Z) (a)))) (PreH2 : (((@Zlength Z) (a)) <= 200000)) (PreH3 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH5 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH6 : (Pre a b c )) (PreH7 : (n = ((@Zlength Z) (a)))) (PreH8 : (total = (sum (a)))) (PreH9 : (0 <= total)) (PreH10 : (total <= 200000000000)),
   ((( &( "need" ) )) # Int64  |->_)
   **  ((( &( "v" ) )) # Ptr  |-> v)
@@ -2645,7 +2834,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0
   &&  “ ((INT64_MIN) <= (total + 2 )) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_27 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0_addr: Z) (total: Z)  (PreH1 : (3 <= ((@Zlength Z) (a)))) (PreH2 : (((@Zlength Z) (a)) <= 200000)) (PreH3 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH5 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH6 : (Pre a b c )) (PreH7 : (n = ((@Zlength Z) (a)))) (PreH8 : (total = (sum (a)))) (PreH9 : (0 <= total)) (PreH10 : (total <= 200000000000)),
   ((( &( "need" ) )) # Int64  |->_)
   **  ((( &( "v" ) )) # Ptr  |-> v)
@@ -2661,7 +2850,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_28 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0_addr: Z) (total: Z)  (PreH1 : (3 <= ((@Zlength Z) (a)))) (PreH2 : (((@Zlength Z) (a)) <= 200000)) (PreH3 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH5 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH6 : (Pre a b c )) (PreH7 : (n = ((@Zlength Z) (a)))) (PreH8 : (total = (sum (a)))) (PreH9 : (0 <= total)) (PreH10 : (total <= 200000000000)),
   ((( &( "need" ) )) # Int64  |->_)
   **  ((( &( "v" ) )) # Ptr  |-> v)
@@ -2677,7 +2866,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0
   &&  “ ((INT_MIN) <= 3) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_29 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0_addr: Z) (total: Z)  (PreH1 : (3 <= ((@Zlength Z) (a)))) (PreH2 : (((@Zlength Z) (a)) <= 200000)) (PreH3 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH5 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH6 : (Pre a b c )) (PreH7 : (n = ((@Zlength Z) (a)))) (PreH8 : (total = (sum (a)))) (PreH9 : (0 <= total)) (PreH10 : (total <= 200000000000)),
   ((( &( "z" ) )) # Int  |->_)
   **  ((( &( "need" ) )) # Int64  |-> ((total + 2 ) ÷ 3 ))
@@ -2694,7 +2883,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (row0
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_30 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (table: (@list Z)) (row0_addr: Z) (total: Z) (need: Z) (z: Z)  (PreH1 : (3 <= ((@Zlength Z) (a)))) (PreH2 : (((@Zlength Z) (a)) <= 200000)) (PreH3 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH5 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH6 : (Pre a b c )) (PreH7 : (n = ((@Zlength Z) (a)))) (PreH8 : (total = (sum (a)))) (PreH9 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH10 : (1 <= need)) (PreH11 : (need <= 200000000000)) (PreH12 : (0 <= z)) (PreH13 : (z <= 6)) (PreH14 : (OrderTable table )) (PreH15 : (FailedOrders a b c z )),
   ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2711,7 +2900,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (tabl
   &&  “ ((INT_MIN) <= 6) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_31 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (table: (@list Z)) (row0_addr: Z) (total: Z) (need: Z) (z: Z)  (PreH1 : (z < 6)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (total = (sum (a)))) (PreH10 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH11 : (1 <= need)) (PreH12 : (need <= 200000000000)) (PreH13 : (0 <= z)) (PreH14 : (z <= 6)) (PreH15 : (OrderTable table )) (PreH16 : (FailedOrders a b c z )),
   ((( &( "ordp" ) )) # Ptr  |->_)
   **  ((( &( "v" ) )) # Ptr  |-> v)
@@ -2729,7 +2918,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (tabl
   &&  “ ((INT_MIN) <= (3 * z )) ”
 .
 
-Definition solver_safety_wit_31 :=
+Definition solver_safety_wit_32 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (table: (@list Z)) (row0_addr: Z) (total: Z) (need: Z) (z: Z)  (PreH1 : (z < 6)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (total = (sum (a)))) (PreH10 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH11 : (1 <= need)) (PreH12 : (need <= 200000000000)) (PreH13 : (0 <= z)) (PreH14 : (z <= 6)) (PreH15 : (OrderTable table )) (PreH16 : (FailedOrders a b c z )),
   ((( &( "ordp" ) )) # Ptr  |->_)
   **  ((( &( "v" ) )) # Ptr  |-> v)
@@ -2747,7 +2936,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (tabl
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_32 :=
+Definition solver_safety_wit_33 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (table: (@list Z)) (row0_addr: Z) (total: Z) (need: Z) (z: Z)  (PreH1 : (z < 6)) (PreH2 : (3 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 200000)) (PreH4 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH6 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH7 : (Pre a b c )) (PreH8 : (n = ((@Zlength Z) (a)))) (PreH9 : (total = (sum (a)))) (PreH10 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH11 : (1 <= need)) (PreH12 : (need <= 200000000000)) (PreH13 : (0 <= z)) (PreH14 : (z <= 6)) (PreH15 : (OrderTable table )) (PreH16 : (FailedOrders a b c z )),
   ((( &( "ordp" ) )) # Ptr  |->_)
   **  ((( &( "v" ) )) # Ptr  |-> v)
@@ -2765,7 +2954,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (tabl
   &&  “ ((INT_MIN) <= 3) ”
 .
 
-Definition solver_safety_wit_33 :=
+Definition solver_safety_wit_34 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (table: (@list Z)) (before: (@list Z)) (after: (@list Z)) (row0_addr: Z) (total: Z) (need: Z) (z: Z) (ordp: Z) (retval: Z) (result: (@list Z)) (raw_result: (@list Z))  (PreH1 : (retval = 1)) (PreH2 : (TryOrderSpec a b c (OrderFor (z)) ((@Some (@list Z)) (result)) )) (PreH3 : forall (i : Z), (((0 <= i) /\ (i < 6)) -> ((Znth i raw_result 0) = ((Znth i result 0) + 1 )))) (PreH4 : (3 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 200000)) (PreH6 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH8 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH9 : (Pre a b c )) (PreH10 : (n = ((@Zlength Z) (a)))) (PreH11 : (total = (sum (a)))) (PreH12 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH13 : (1 <= need)) (PreH14 : (need <= 200000000000)) (PreH15 : (0 <= z)) (PreH16 : (z < 6)) (PreH17 : (FailedOrders a b c z )) (PreH18 : (ordp = (( &( "orders" ) ) + ((3 * z ) * sizeof(INT) ) ))) (PreH19 : (OrderTable table )) (PreH20 : (table = ((@app Z) (before) (((@app Z) ((OrderFor (z))) (after)))))) (PreH21 : (((@Zlength Z) (before)) = (3 * z ))) (PreH22 : (((@Zlength Z) ((OrderFor (z)))) = 3)) (PreH23 : (((@Zlength Z) (after)) = (18 - (3 * (z + 1 ) ) ))) (PreH24 : (OrderAt z (OrderFor (z)) )) (PreH25 : (CakeOrder (OrderFor (z)) )) (PreH26 : (retval = 0)),
   (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
   **  (IntArray.full ordp 3 (OrderFor (z)) )
@@ -2785,7 +2974,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (tabl
   “ False ”
 .
 
-Definition solver_safety_wit_34 :=
+Definition solver_safety_wit_35 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (table: (@list Z)) (before: (@list Z)) (after: (@list Z)) (row0_addr: Z) (total: Z) (need: Z) (z: Z) (ordp: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (TryOrderSpec a b c (OrderFor (z)) (@None (@list Z)) )) (PreH3 : (3 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 200000)) (PreH5 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH7 : forall (row : Z), forall (col : Z), (((((0 <= row) /\ (row < 3)) /\ (0 <= col)) /\ (col < ((@Zlength Z) (a)))) -> ((1 <= ((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0))) /\ (((@Znth Z) (col) (((@Znth (@list Z)) (row) (((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z))))))))) ((@nil Z)))) (0)) <= 1000000)))) (PreH8 : (Pre a b c )) (PreH9 : (n = ((@Zlength Z) (a)))) (PreH10 : (total = (sum (a)))) (PreH11 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH12 : (1 <= need)) (PreH13 : (need <= 200000000000)) (PreH14 : (0 <= z)) (PreH15 : (z < 6)) (PreH16 : (FailedOrders a b c z )) (PreH17 : (ordp = (( &( "orders" ) ) + ((3 * z ) * sizeof(INT) ) ))) (PreH18 : (OrderTable table )) (PreH19 : (table = ((@app Z) (before) (((@app Z) ((OrderFor (z))) (after)))))) (PreH20 : (((@Zlength Z) (before)) = (3 * z ))) (PreH21 : (((@Zlength Z) ((OrderFor (z)))) = 3)) (PreH22 : (((@Zlength Z) (after)) = (18 - (3 * (z + 1 ) ) ))) (PreH23 : (OrderAt z (OrderFor (z)) )) (PreH24 : (CakeOrder (OrderFor (z)) )) (PreH25 : (retval <> 0)),
   (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
   **  (IntArray.full ordp 3 (OrderFor (z)) )
@@ -2805,7 +2994,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (tabl
   “ False ”
 .
 
-Definition solver_safety_wit_35 :=
+Definition solver_safety_wit_36 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (table: (@list Z)) (before: (@list Z)) (after: (@list Z)) (result: (@list Z)) (raw_result: (@list Z)) (row0_addr: Z) (total: Z) (need: Z) (z: Z) (ok: Z) (ordp: Z)  (PreH1 : (total = (sum (a)))) (PreH2 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH3 : (0 <= z)) (PreH4 : (z < 6)) (PreH5 : (ok = 1)) (PreH6 : (ordp = (( &( "orders" ) ) + ((3 * z ) * sizeof(INT) ) ))) (PreH7 : (Spec a b c ((@Some (@list Z)) (result)) )) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < 6)) -> ((Znth j raw_result 0) = ((Znth j result 0) + 1 )))) (PreH9 : (OrderTable table )) (PreH10 : (table = ((@app Z) (before) (((@app Z) ((OrderFor (z))) (after)))))) (PreH11 : (((@Zlength Z) (before)) = (3 * z ))) (PreH12 : (((@Zlength Z) ((OrderFor (z)))) = 3)) (PreH13 : (((@Zlength Z) (after)) = (18 - (3 * (z + 1 ) ) ))),
   ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2824,7 +3013,7 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (tabl
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_36 :=
+Definition solver_safety_wit_37 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (table: (@list Z)) (row0_addr: Z) (total: Z) (need: Z) (z: Z) (ok: Z) (ordp: Z)  (PreH1 : (3 <= ((@Zlength Z) (a)))) (PreH2 : (((@Zlength Z) (a)) <= 200000)) (PreH3 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH5 : (Pre a b c )) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (total = (sum (a)))) (PreH8 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH9 : (1 <= need)) (PreH10 : (need <= 200000000000)) (PreH11 : (0 <= z)) (PreH12 : (z < 6)) (PreH13 : (ok = 0)) (PreH14 : (OrderTable table )) (PreH15 : (ordp = (( &( "orders" ) ) + ((3 * z ) * sizeof(INT) ) ))) (PreH16 : (FailedOrders a b c (z + 1 ) )),
   ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2841,7 +3030,24 @@ forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (tabl
   &&  “ ((INT_MIN) <= (z + 1 )) ”
 .
 
-Definition solver_safety_wit_37 :=
+Definition solver_safety_wit_38 :=
+forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (table: (@list Z)) (row0_addr: Z) (total: Z) (need: Z) (z: Z) (ok: Z) (ordp: Z)  (PreH1 : (3 <= ((@Zlength Z) (a)))) (PreH2 : (((@Zlength Z) (a)) <= 200000)) (PreH3 : (((@Zlength Z) (b)) = ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (c)) = ((@Zlength Z) (a)))) (PreH5 : (Pre a b c )) (PreH6 : (n = ((@Zlength Z) (a)))) (PreH7 : (total = (sum (a)))) (PreH8 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH9 : (1 <= need)) (PreH10 : (need <= 200000000000)) (PreH11 : (0 <= z)) (PreH12 : (z < 6)) (PreH13 : (ok = 0)) (PreH14 : (OrderTable table )) (PreH15 : (ordp = (( &( "orders" ) ) + ((3 * z ) * sizeof(INT) ) ))) (PreH16 : (FailedOrders a b c (z + 1 ) )),
+  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "row0" ) )) # Ptr  |-> row0_addr)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  ((( &( "need" ) )) # Int64  |-> need)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  (Int64PtrArray2.full v 3 ((@cons (@list Z)) (a) (((@cons (@list Z)) (b) (((@cons (@list Z)) (c) ((@nil (@list Z)))))))) )
+  **  (IntArray.undef_full out 6 )
+  **  (IntArray.full ( &( "orders" ) ) 18 table )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_39 :=
 forall (a: (@list Z)) (b: (@list Z)) (c: (@list Z)) (v: Z) (n: Z) (out: Z) (table: (@list Z)) (row0_addr: Z) (total: Z) (need: Z)  (PreH1 : (total = (sum (a)))) (PreH2 : (need = (((sum (a)) + 2 ) ÷ 3 ))) (PreH3 : (FailedOrders a b c 6 )) (PreH4 : (Spec a b c (@None (@list Z)) )) (PreH5 : (OrderTable table )),
   ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -3664,6 +3870,10 @@ Axiom proof_of_try_order_safety_wit_30 : try_order_safety_wit_30.
 Axiom proof_of_try_order_safety_wit_31 : try_order_safety_wit_31.
 Axiom proof_of_try_order_safety_wit_32 : try_order_safety_wit_32.
 Axiom proof_of_try_order_safety_wit_33 : try_order_safety_wit_33.
+Axiom proof_of_try_order_safety_wit_34 : try_order_safety_wit_34.
+Axiom proof_of_try_order_safety_wit_35 : try_order_safety_wit_35.
+Axiom proof_of_try_order_safety_wit_36 : try_order_safety_wit_36.
+Axiom proof_of_try_order_safety_wit_37 : try_order_safety_wit_37.
 Axiom proof_of_try_order_entail_wit_1 : try_order_entail_wit_1.
 Axiom proof_of_try_order_entail_wit_2 : try_order_entail_wit_2.
 Axiom proof_of_try_order_entail_wit_3 : try_order_entail_wit_3.
@@ -3733,6 +3943,8 @@ Axiom proof_of_solver_safety_wit_34 : solver_safety_wit_34.
 Axiom proof_of_solver_safety_wit_35 : solver_safety_wit_35.
 Axiom proof_of_solver_safety_wit_36 : solver_safety_wit_36.
 Axiom proof_of_solver_safety_wit_37 : solver_safety_wit_37.
+Axiom proof_of_solver_safety_wit_38 : solver_safety_wit_38.
+Axiom proof_of_solver_safety_wit_39 : solver_safety_wit_39.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

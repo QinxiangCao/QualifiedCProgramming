@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Bool.Bool.
+From Stdlib Require Import ZArith List Bool.
 From AUXLib Require Import ListLib MonotonicList.
 From MaxMinLib Require Import MaxMin Interface.
 
@@ -141,12 +139,9 @@ Definition OutputCopyPrefix
   out = NonHashChars (sublist start cur s2) /\
   j = Zlength out.
 
-Require Import Coq.Strings.String.
-Require Import Coq.Strings.Ascii.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import String Ascii.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import Psatz Permutation.
 From AUXLib Require Import int_auto Axioms Feq Idents VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.

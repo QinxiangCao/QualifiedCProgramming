@@ -1,9 +1,5 @@
 Require Import SetsClass.SetsClass.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Logic.Classical.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
-Require Import Lia.
+From Stdlib Require Import ZArith Classical List Permutation Lia.
 From MaxMinLib Require Import MaxMin Interface. 
 From ListLib Require Import Base.Inductive General.NoDup General.Length.
 Require Import GraphLib.graph_basic.

@@ -200,6 +200,6 @@ theorem bool_array_strategy104_correctness : SimpleC.Verification.BuiltIn.bool_a
   unfold SimpleC.Verification.BuiltIn.bool_array_strategy_goal.bool_array_strategy104
   pre_process_default
   sep_apply (proofRules.BoolArray.full_to_undef_full p n l)
-  entailer!
+  cancel
 
 end SimpleC.Verification.BuiltIn.bool_array_strategy_proof

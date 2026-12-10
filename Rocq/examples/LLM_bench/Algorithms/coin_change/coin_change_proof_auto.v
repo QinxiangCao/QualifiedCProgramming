@@ -52,6 +52,24 @@ Proof. Admitted.
 Lemma proof_of_coinChange_safety_wit_16 : coinChange_safety_wit_16.
 Proof. Admitted.
 
+Lemma proof_of_coinChange_safety_wit_17 : coinChange_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_coinChange_safety_wit_18 : coinChange_safety_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_coinChange_safety_wit_19 : coinChange_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_coinChange_safety_wit_20 : coinChange_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_coinChange_safety_wit_21 : coinChange_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_coinChange_safety_wit_22 : coinChange_safety_wit_22.
+Proof. Admitted.
+
 Lemma proof_of_coinChange_return_wit_1 : coinChange_return_wit_1.
 Proof. Admitted.
 

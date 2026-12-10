@@ -244,6 +244,18 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (1 <= i)) (Pr
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def build_safety_wit_4 : Prop :=
+  forall (input : (List Int)) (stack : Int) (n : Int) («prefix» : sll) (i : Int) (x : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (x = (Znth i input (0 : Int)))) (PreH6 : (((@Zlength Int) (input)) = n)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
+  (store_stack stack (sll_cons (x) («prefix»)) (i + 1))
+  ** ((( &( "stack" ) )) # Ptr |-> (stack))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg stack (i + 1) n ((@sublist Int) ((i + 1)) (n) (input)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def build_entail_wit_1 : Prop :=
   forall (input : (List Int)) (stack : Int) (n : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= stack_capacity)) ,
@@ -425,6 +437,7 @@ structure VC_Correct : Type where
   proof_of_build_safety_wit_1 : build_safety_wit_1
   proof_of_build_safety_wit_2 : build_safety_wit_2
   proof_of_build_safety_wit_3 : build_safety_wit_3
+  proof_of_build_safety_wit_4 : build_safety_wit_4
   proof_of_build_partial_solve_wit_1 : build_partial_solve_wit_1
   proof_of_build_partial_solve_wit_2 : build_partial_solve_wit_2
   proof_of_push_return_wit_1 : push_return_wit_1

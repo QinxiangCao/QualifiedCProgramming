@@ -1,0 +1,3 @@
+[submodule "mcp/rocq-mcp"]
+	path = mcp/rocq-mcp
+	url = https://github.com/LLM4Rocq/rocq-mcp.git

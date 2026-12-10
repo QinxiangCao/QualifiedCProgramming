@@ -3,6 +3,35 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module sortArray.
+Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i32],  * i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32;  * i32],  * i32)%ctype
+  (fun '((_ as nums), ((_ as numsSize), (_ as returnSize))) =>
+  (“ (((@Zlength Z) (l)) = numsSize) ”
+  &&  “ (1 <= numsSize) ”
+  &&  “ (numsSize <= 50000) ”
+  &&  (IntArray.full nums numsSize l )
+  **  ((returnSize) # Int  |->_)))
+  (fun '((_ as nums), ((_ as numsSize), (_ as returnSize))) retval =>
+  (EX (l1: (@list Z)) ,
+  “ (Permutation l l1 ) ”
+  &&  “ (increasing l1 ) ”
+  &&  (IntArray.full retval numsSize l1 )
+  **  ((returnSize) # Int  |-> numsSize)))
+  F.
+End sortArray.
+End Specs.
+
+Module FnPtrSpec.
+Module sortArray.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sortArray" ) ) Specs.sortArray.default.
+End sortArray.
+End FnPtrSpec.
+
 (*----- Function sortArray -----*)
 
 Definition sortArray_safety_wit_1 :=
@@ -215,6 +244,20 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l
 .
 
 Definition sortArray_safety_wit_16 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) > (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize ((@replace_Znth Z) ((j + 1 )) ((Znth j l3 0)) (((@replace_Znth Z) (j) ((Znth (j + 1 ) l3 0)) (l3)))) )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((returnSize) # Int  |-> numsSize)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sortArray_safety_wit_17 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) <= (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
   (IntArray.full nums numsSize l3 )
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -228,7 +271,21 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition sortArray_safety_wit_17 :=
+Definition sortArray_safety_wit_18 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l3 0) <= (Znth (j + 1 ) l3 0))) (PreH2 : ((j + 1 ) < (numsSize - i ))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH6 : (numsSize = ((@Zlength Z) (l)))) (PreH7 : (i = ((@Zlength Z) (l4)))) (PreH8 : (0 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (i < (numsSize - 1 ))) (PreH11 : (j = ((@Zlength Z) (l1)))) (PreH12 : (0 <= j)) (PreH13 : ((j + 1 ) <= (numsSize - i ))) (PreH14 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH15 : (Permutation l l3 )) (PreH16 : (increasing l4 )) (PreH17 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH18 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  (IntArray.full nums numsSize l3 )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((returnSize) # Int  |-> numsSize)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition sortArray_safety_wit_19 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((j + 1 ) >= (numsSize - i ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (i < (numsSize - 1 ))) (PreH10 : (j = ((@Zlength Z) (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize - i ))) (PreH13 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
   ((( &( "nums" ) )) # Ptr  |-> nums)
   **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
@@ -239,6 +296,19 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition sortArray_safety_wit_20 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (returnSize: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (key: Z) (i: Z) (j: Z)  (PreH1 : ((j + 1 ) >= (numsSize - i ))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l3 = ((@app Z) (((@app Z) (l1) (((@cons Z) (key) (l2))))) (l4)))) (PreH5 : (numsSize = ((@Zlength Z) (l)))) (PreH6 : (i = ((@Zlength Z) (l4)))) (PreH7 : (0 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (i < (numsSize - 1 ))) (PreH10 : (j = ((@Zlength Z) (l1)))) (PreH11 : (0 <= j)) (PreH12 : ((j + 1 ) <= (numsSize - i ))) (PreH13 : ((numsSize - i ) = ((@Zlength Z) (((@app Z) (l1) (((@cons Z) (key) (l2)))))))) (PreH14 : (Permutation l l3 )) (PreH15 : (increasing l4 )) (PreH16 : (prefix_suffix_sorted ((@app Z) (l1) (((@cons Z) (key) (l2)))) l4 )) (PreH17 : (prefix_suffix_sorted l1 ((@cons Z) (key) ((@nil Z))) )),
+  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "returnSize" ) )) # Ptr  |-> returnSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((returnSize) # Int  |-> numsSize)
+  **  (IntArray.full nums numsSize l3 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition sortArray_entail_wit_1 :=
@@ -732,6 +802,9 @@ Axiom proof_of_sortArray_safety_wit_14 : sortArray_safety_wit_14.
 Axiom proof_of_sortArray_safety_wit_15 : sortArray_safety_wit_15.
 Axiom proof_of_sortArray_safety_wit_16 : sortArray_safety_wit_16.
 Axiom proof_of_sortArray_safety_wit_17 : sortArray_safety_wit_17.
+Axiom proof_of_sortArray_safety_wit_18 : sortArray_safety_wit_18.
+Axiom proof_of_sortArray_safety_wit_19 : sortArray_safety_wit_19.
+Axiom proof_of_sortArray_safety_wit_20 : sortArray_safety_wit_20.
 Axiom proof_of_sortArray_entail_wit_1 : sortArray_entail_wit_1.
 Axiom proof_of_sortArray_entail_wit_2 : sortArray_entail_wit_2.
 Axiom proof_of_sortArray_entail_wit_3_1 : sortArray_entail_wit_3_1.

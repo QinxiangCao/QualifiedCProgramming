@@ -46,6 +46,9 @@ theorem proof_of_veci_push_safety_wit_4 : SimpleC.EE.LLM_bench.Engineering.minis
 theorem proof_of_veci_push_safety_wit_5 : SimpleC.EE.LLM_bench.Engineering.minisat.vec_goal.veci_push_safety_wit_5 := by
   sorry
 
+theorem proof_of_veci_push_safety_wit_6 : SimpleC.EE.LLM_bench.Engineering.minisat.vec_goal.veci_push_safety_wit_6 := by
+  sorry
+
 theorem proof_of_veci_push_entail_wit_1_1 : SimpleC.EE.LLM_bench.Engineering.minisat.vec_goal.veci_push_entail_wit_1_1 := by
   sorry
 
@@ -104,6 +107,9 @@ theorem proof_of_vecp_push_safety_wit_4 : SimpleC.EE.LLM_bench.Engineering.minis
   sorry
 
 theorem proof_of_vecp_push_safety_wit_5 : SimpleC.EE.LLM_bench.Engineering.minisat.vec_goal.vecp_push_safety_wit_5 := by
+  sorry
+
+theorem proof_of_vecp_push_safety_wit_6 : SimpleC.EE.LLM_bench.Engineering.minisat.vec_goal.vecp_push_safety_wit_6 := by
   sorry
 
 theorem proof_of_vecp_push_entail_wit_1_1 : SimpleC.EE.LLM_bench.Engineering.minisat.vec_goal.vecp_push_entail_wit_1_1 := by

@@ -2,6 +2,151 @@ From SimpleC.Verification Require Import VCPrelude.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Module Specs.
+Module add_two_cell_framed.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (x: Z),
+ALL (y: Z),
+HoareFun ([ * i32;  * i32], void)%ctype
+  (fun '((_ as p), (_ as q)) =>
+((  “ (x <= (INT_MAX - 2 )) ”
+  &&  ((p) # Int  |-> x)
+  **  ((q) # Int  |-> y)
+&&
+(func_ptr_spec ( &( "inc_cell" ) ) (fun F_2 =>
+ALL (v: Z),
+HoareFun ([ * i32], void)%ctype
+  (fun cell =>
+  (“ (v < INT_MAX) ”
+  &&  ((cell) # Int  |-> v)))
+  (fun cell (_ : unit) =>
+  (((cell) # Int  |-> (v + 1 ))))
+  F_2)))))
+  (fun '((_ as p), (_ as q)) (_ : unit) =>
+  (((p) # Int  |-> (x + 2 ))
+  **  ((q) # Int  |-> y)))
+  F.
+End add_two_cell_framed.
+Module apply_twice_cell.
+Definition default : naive_C_Rules.Spec ([ * i32;  * (fn ( * i32) void)], void)%ctype :=
+  fun F =>
+ALL (x: Z),
+HoareFun ([ * i32;  * (fn ( * i32) void)], void)%ctype
+  (fun '((_ as p), (_ as step)) =>
+((  “ (x <= (INT_MAX - 2 )) ”
+  &&  ((p) # Int  |-> x)
+&&
+(func_ptr_spec step (fun F_2 =>
+ALL (v: Z),
+HoareFun ([ * i32], void)%ctype
+  (fun cell =>
+  (“ (v < INT_MAX) ”
+  &&  ((cell) # Int  |-> v)))
+  (fun cell (_ : unit) =>
+  (((cell) # Int  |-> (v + 1 ))))
+  F_2)))))
+  (fun '((_ as p), (_ as step)) (_ : unit) =>
+  (((p) # Int  |-> (x + 2 ))))
+  F.
+End apply_twice_cell.
+Module inc_cell.
+Definition default : naive_C_Rules.Spec ([ * i32], void)%ctype :=
+  fun F =>
+ALL (x: Z),
+HoareFun ([ * i32], void)%ctype
+  (fun p =>
+  (“ (x < INT_MAX) ”
+  &&  ((p) # Int  |-> x)))
+  (fun p (_ : unit) =>
+  (((p) # Int  |-> (x + 1 ))))
+  F.
+End inc_cell.
+Module add_two.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun x =>
+((  “ (x <= (INT_MAX - 2 )) ”
+  &&  emp
+&&
+(func_ptr_spec ( &( "inc" ) ) (fun F_2 =>
+HoareFun ([i32], i32)%ctype
+  (fun v =>
+  (“ (v < INT_MAX) ”
+  &&  emp))
+  (fun v retval_2 =>
+  (“ (retval_2 = (v + 1 )) ”
+  &&  emp))
+  F_2)))))
+  (fun x retval =>
+  (“ (retval = (x + 2 )) ”
+  &&  emp))
+  F.
+End add_two.
+Module apply_twice.
+Definition default : naive_C_Rules.Spec ([i32;  * (fn (i32) i32)], i32)%ctype :=
+  fun F =>
+HoareFun ([i32;  * (fn (i32) i32)], i32)%ctype
+  (fun '((_ as x), (_ as step)) =>
+((  “ (x <= (INT_MAX - 2 )) ”
+  &&  emp
+&&
+(func_ptr_spec step (fun F_2 =>
+HoareFun ([i32], i32)%ctype
+  (fun v =>
+  (“ (v < INT_MAX) ”
+  &&  emp))
+  (fun v retval_2 =>
+  (“ (retval_2 = (v + 1 )) ”
+  &&  emp))
+  F_2)))))
+  (fun '((_ as x), (_ as step)) retval =>
+  (“ (retval = (x + 2 )) ”
+  &&  emp))
+  F.
+End apply_twice.
+Module inc.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun x =>
+  (“ (x < INT_MAX) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (retval = (x + 1 )) ”
+  &&  emp))
+  F.
+End inc.
+End Specs.
+
+Module FnPtrSpec.
+Module add_two_cell_framed.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "add_two_cell_framed" ) ) Specs.add_two_cell_framed.default.
+End add_two_cell_framed.
+Module apply_twice_cell.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "apply_twice_cell" ) ) Specs.apply_twice_cell.default.
+End apply_twice_cell.
+Module inc_cell.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "inc_cell" ) ) Specs.inc_cell.default.
+End inc_cell.
+Module add_two.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "add_two" ) ) Specs.add_two.default.
+End add_two.
+Module apply_twice.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "apply_twice" ) ) Specs.apply_twice.default.
+End apply_twice.
+Module inc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "inc" ) ) Specs.inc.default.
+End inc.
+End FnPtrSpec.
+
 (*----- Function inc -----*)
 
 Definition inc_safety_wit_1 :=
@@ -113,6 +258,8 @@ Definition add_two_return_wit_1 :=
 forall (x: Z) (retval: Z)  (PreH1 : (retval = (x + 2 ))) (PreH2 : (x <= (INT_MAX - 2 ))),
 (  TT && emp 
 &&
+((FnPtrSpec.inc.default)
+&&
 (func_ptr_spec ( &( "inc" ) ) (fun F =>
 HoareFun ([i32], i32)%ctype
   (fun v =>
@@ -121,7 +268,7 @@ HoareFun ([i32], i32)%ctype
   (fun v retval_2 =>
   (“ (retval_2 = (v + 1 )) ”
   &&  emp))
-  F)))
+  F))))
 |--
   “ (retval = (x + 2 )) ”
   &&  emp
@@ -131,6 +278,8 @@ Definition add_two_partial_solve_wit_1 :=
 forall (x: Z)  (PreH1 : (x <= (INT_MAX - 2 ))),
 (  TT && emp 
 &&
+((FnPtrSpec.inc.default)
+&&
 (func_ptr_spec ( &( "inc" ) ) (fun F =>
 HoareFun ([i32], i32)%ctype
   (fun v =>
@@ -139,7 +288,7 @@ HoareFun ([i32], i32)%ctype
   (fun v retval =>
   (“ (retval = (v + 1 )) ”
   &&  emp))
-  F)))
+  F))))
 |--
 (  “ (x <= (INT_MAX - 2 )) ”
   &&  “ (x <= (INT_MAX - 2 )) ”
@@ -155,6 +304,8 @@ HoareFun ([i32], i32)%ctype
   &&  emp))
   F))
 &&
+((FnPtrSpec.inc.default)
+&&
 (func_ptr_spec ( &( "inc" ) ) (fun F =>
 HoareFun ([i32], i32)%ctype
   (fun v =>
@@ -163,7 +314,7 @@ HoareFun ([i32], i32)%ctype
   (fun v retval =>
   (“ (retval = (v + 1 )) ”
   &&  emp))
-  F))))
+  F)))))
 .
 
 (*----- Function inc_cell -----*)
@@ -277,6 +428,8 @@ forall (x: Z) (y: Z) (p: Z) (q: Z)  (PreH1 : (x <= (INT_MAX - 2 ))),
 (  ((p) # Int  |-> (x + 2 ))
   **  ((q) # Int  |-> y)
 &&
+((FnPtrSpec.inc_cell.default)
+&&
 (func_ptr_spec ( &( "inc_cell" ) ) (fun F =>
 ALL (v: Z),
 HoareFun ([ * i32], void)%ctype
@@ -285,7 +438,7 @@ HoareFun ([ * i32], void)%ctype
   &&  ((cell) # Int  |-> v)))
   (fun cell (_ : unit) =>
   (((cell) # Int  |-> (v + 1 ))))
-  F)))
+  F))))
 |--
   ((p) # Int  |-> (x + 2 ))
   **  ((q) # Int  |-> y)
@@ -296,6 +449,8 @@ forall (x: Z) (y: Z) (p: Z) (q: Z)  (PreH1 : (x <= (INT_MAX - 2 ))),
 (  ((p) # Int  |-> x)
   **  ((q) # Int  |-> y)
 &&
+((FnPtrSpec.inc_cell.default)
+&&
 (func_ptr_spec ( &( "inc_cell" ) ) (fun F =>
 ALL (v: Z),
 HoareFun ([ * i32], void)%ctype
@@ -304,7 +459,7 @@ HoareFun ([ * i32], void)%ctype
   &&  ((cell) # Int  |-> v)))
   (fun cell (_ : unit) =>
   (((cell) # Int  |-> (v + 1 ))))
-  F)))
+  F))))
 |--
 (  “ (x <= (INT_MAX - 2 )) ”
   &&  “ (x <= (INT_MAX - 2 )) ”
@@ -321,6 +476,8 @@ HoareFun ([ * i32], void)%ctype
   (((cell) # Int  |-> (v + 1 ))))
   F))
 &&
+((FnPtrSpec.inc_cell.default)
+&&
 (func_ptr_spec ( &( "inc_cell" ) ) (fun F =>
 ALL (v: Z),
 HoareFun ([ * i32], void)%ctype
@@ -329,7 +486,7 @@ HoareFun ([ * i32], void)%ctype
   &&  ((cell) # Int  |-> v)))
   (fun cell (_ : unit) =>
   (((cell) # Int  |-> (v + 1 ))))
-  F))))
+  F)))))
 .
 
 Module Type VC_Correct.

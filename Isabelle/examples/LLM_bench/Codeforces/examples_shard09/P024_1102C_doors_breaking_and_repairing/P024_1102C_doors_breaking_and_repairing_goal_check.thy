@@ -1,0 +1,12 @@
+theory P024_1102C_doors_breaking_and_repairing_goal_check
+  imports P024_1102C_doors_breaking_and_repairing_proof_auto P024_1102C_doors_breaking_and_repairing_proof_manual
+begin
+
+locale VC_Correctness = QCP32BE_Rules 
+begin
+sublocale verified: P024_1102C_doors_breaking_and_repairing_goal.VC_Correct 
+  by unfold_locales
+    (rule P024_1102C_doors_breaking_and_repairing_goal_vc_proofs)+
+end
+
+end

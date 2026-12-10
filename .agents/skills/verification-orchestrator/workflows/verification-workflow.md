@@ -23,9 +23,18 @@ init-run → step → annotation owner → finalize-delivery
 symexec profile 和 group 限额。当前映射为
 `QCP_examples/<collection>/.../<input>.c` → `Rocq/examples/<collection>/.../<case>_*.v`。
 
+`--backend isabelle` 使用 `Isabelle/examples/<collection>/.../<case>/` 中的同目录 theory family。
+依赖动作名为 `prepare-dependencies`；owner 使用 `check-proof`／`debug-proof`，不是 Coq 或 Dune。
+生成清单确定 manual/auto/split 关系。独立策略任务由 `init-strategy-run` 创建，先生成策略目标，
+再复用 VC checking、分组证明和最终发布流程，不创建程序 annotation。
+
 库策略为 `present`（已有）、`create`（创建 seed）或 `absent`（保持不存在）；未显式指定时依据
 当前 canonical lib 是否存在选择前两者。`--freeze-spec` 指定用户已提供的函数 spec；省略时由
 annotation owner 编写 spec。用户意图不清楚时，先澄清问题或 spec 权限，再初始化。
+
+Isabelle 案例若已确定无需案例专用数学定义或接口，显式传入 `absent`。
+证明阶段可能需要辅助引理不构成创建 `_lib` 的理由；真正需要 annotation owner 编写库时才选择 `create`。
+已有文件不按“没有定义”自动删除，导入入口和局部设置可能仍有作用。
 
 ## Annotation
 
@@ -89,6 +98,11 @@ Group owner 只修改 assigned proof spans 及允许的 suffixed helpers。`grou
 `retry-round` 必须匹配当前 action，且 running/returned owner 均已处理。新 annotation attempt 带上
 历史 `failed_vcs`，复制必要设计说明并重新填写 comparisons；所有实际旧缺口解决后才能交付。
 模型写的 spec 可直接修，冻结用户 spec 仍需上述确认。
+
+历史解析按后端选择；Isabelle 使用对应 annotation 快照的生成清单，保留 `TYPE`、实例和
+primary／split 身份。仅有可验证的旧成功收据时才能恢复缺失清单，不允许用当前同名义务
+冒充旧输入。重新生成后的 comparisons 可以关联当前 manual 或 auto 义务，但其 resolved
+状态不代表证明已完成；依赖版本、独立 VC 分析及最终证明检查仍按正常流程执行。
 
 ## 写回与终检
 

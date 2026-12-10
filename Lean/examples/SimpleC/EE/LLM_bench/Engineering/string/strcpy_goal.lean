@@ -122,6 +122,19 @@ forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : I
 
 noncomputable def strcpy_safety_wit_4 : Prop :=
   forall (src_str : (List Int)) (dest : Int) (src : Int) (i : Int) ,
+forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) ≠ (0 : Int))) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (src_str)) < INT_MAX)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
+  (charArray.full dest (i + 1) (((@sublist Int) ((0 : Int)) (i) (src_str)) ++ ((Znth i ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) :: (@List.nil Int))))
+  ** (charArray.undef_seg dest (i + 1) (( SimpleC.stdlib.string_lib.string_length  (src_str)) + 1))
+  ** (charArray.full src (( SimpleC.stdlib.string_lib.string_length  (src_str)) + 1) ( SimpleC.stdlib.string_lib.c_string  (src_str)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "dest" ) )) # Ptr |-> (dest))
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def strcpy_safety_wit_5 : Prop :=
+  forall (src_str : (List Int)) (dest : Int) (src : Int) (i : Int) ,
 forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) = (0 : Int))) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (src_str)) < INT_MAX)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
   ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "dest" ) )) # Ptr |-> (dest))
@@ -309,6 +322,20 @@ forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : I
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def strncpy_safety_wit_4 : Prop :=
+  forall (src_str : (List Int)) (dest : Int) (src : Int) (n : Int) (i : Int) ,
+forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) ≠ (0 : Int))) (PreH2 : (i < n)) (PreH3 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (i <= ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
+  (charArray.full dest (i + 1) (((@sublist Int) ((0 : Int)) (i) (src_str)) ++ ((Znth i ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) :: (@List.nil Int))))
+  ** (charArray.undef_seg dest (i + 1) n)
+  ** (charArray.full src (( SimpleC.stdlib.string_lib.string_length  (src_str)) + 1) ( SimpleC.stdlib.string_lib.c_string  (src_str)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "dest" ) )) # Ptr |-> (dest))
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+  ** ((( &( "n" ) )) # Int |-> (n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def strncpy_safety_wit_5 : Prop :=
   forall (src_str : (List Int)) (dest : Int) (src : Int) (n : Int) (out : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ( SimpleC.stdlib.string_lib.strncpy_content  src_str i out)) (PreH8 : ((i < n) -> (( SimpleC.stdlib.string_lib.string_length  (src_str)) <= i))) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -322,7 +349,7 @@ forall (PreH1 : (i < n)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def strncpy_safety_wit_5 : Prop :=
+noncomputable def strncpy_safety_wit_6 : Prop :=
   forall (src_str : (List Int)) (dest : Int) (src : Int) (n : Int) (out : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ( SimpleC.stdlib.string_lib.strncpy_content  src_str i out)) (PreH8 : ((i < n) -> (( SimpleC.stdlib.string_lib.string_length  (src_str)) <= i))) ,
   (charArray.full dest (i + 1) (out ++ ((0 : Int) :: (@List.nil Int))))
@@ -335,6 +362,20 @@ forall (PreH1 : (i < n)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def strncpy_safety_wit_7 : Prop :=
+  forall (src_str : (List Int)) (dest : Int) (src : Int) (n : Int) (out : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : ( SimpleC.stdlib.string_lib.strncpy_content  src_str i out)) (PreH8 : ((i < n) -> (( SimpleC.stdlib.string_lib.string_length  (src_str)) <= i))) ,
+  (charArray.full dest (i + 1) (out ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg dest (i + 1) n)
+  ** (charArray.full src (( SimpleC.stdlib.string_lib.string_length  (src_str)) + 1) ( SimpleC.stdlib.string_lib.c_string  (src_str)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "dest" ) )) # Ptr |-> (dest))
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+  ** ((( &( "n" ) )) # Int |-> (n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def strncpy_entail_wit_1 : Prop :=
   (
@@ -589,6 +630,7 @@ structure VC_Correct : Type where
   proof_of_strcpy_safety_wit_2 : strcpy_safety_wit_2
   proof_of_strcpy_safety_wit_3 : strcpy_safety_wit_3
   proof_of_strcpy_safety_wit_4 : strcpy_safety_wit_4
+  proof_of_strcpy_safety_wit_5 : strcpy_safety_wit_5
   proof_of_strcpy_partial_solve_wit_1 : strcpy_partial_solve_wit_1
   proof_of_strcpy_partial_solve_wit_2 : strcpy_partial_solve_wit_2
   proof_of_strncpy_safety_wit_1 : strncpy_safety_wit_1
@@ -596,6 +638,8 @@ structure VC_Correct : Type where
   proof_of_strncpy_safety_wit_3 : strncpy_safety_wit_3
   proof_of_strncpy_safety_wit_4 : strncpy_safety_wit_4
   proof_of_strncpy_safety_wit_5 : strncpy_safety_wit_5
+  proof_of_strncpy_safety_wit_6 : strncpy_safety_wit_6
+  proof_of_strncpy_safety_wit_7 : strncpy_safety_wit_7
   proof_of_strncpy_partial_solve_wit_1 : strncpy_partial_solve_wit_1
   proof_of_strncpy_partial_solve_wit_2 : strncpy_partial_solve_wit_2
   proof_of_strcpy_entail_wit_1 : strcpy_entail_wit_1

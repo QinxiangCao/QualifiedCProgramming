@@ -2,8 +2,7 @@
    binary STRING, so [s] carries its characters as decimal source character
    codes: '0' is 48 and '1' is 49. *)
 
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.

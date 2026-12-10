@@ -87,7 +87,7 @@ Ltac lnd_partition_view :=
 
 
 
-Lemma proof_of_lengthOfLNDS_safety_wit_7_split_goal_1 : lengthOfLNDS_safety_wit_7_split_goal_1.
+Lemma proof_of_lengthOfLNDS_safety_wit_8_split_goal_1 : lengthOfLNDS_safety_wit_8_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: lnd_partition_view.
@@ -99,7 +99,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_lengthOfLNDS_safety_wit_7_split_goal_2 : lengthOfLNDS_safety_wit_7_split_goal_2.
+Lemma proof_of_lengthOfLNDS_safety_wit_8_split_goal_2 : lengthOfLNDS_safety_wit_8_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: lnd_partition_view.
@@ -287,11 +287,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_lengthOfLNDS_safety_wit_7 : lengthOfLNDS_safety_wit_7.
+Lemma proof_of_lengthOfLNDS_safety_wit_8 : lengthOfLNDS_safety_wit_8.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_lengthOfLNDS_safety_wit_7_split_goal_1.
-  - Goal_apply proof_of_lengthOfLNDS_safety_wit_7_split_goal_2.
+  - Goal_apply proof_of_lengthOfLNDS_safety_wit_8_split_goal_1.
+  - Goal_apply proof_of_lengthOfLNDS_safety_wit_8_split_goal_2.
 Qed.
 
 Lemma proof_of_lengthOfLNDS_entail_wit_1 : lengthOfLNDS_entail_wit_1.

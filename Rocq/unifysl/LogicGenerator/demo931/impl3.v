@@ -1,13 +1,10 @@
-Require Import Coq.Numbers.BinNums.
-Require Import Coq.PArith.BinPosDef.
+From Corelib Require Import BinNums.
+From Stdlib Require Import BinPosDef.
 Require Import Logic.lib.PTree.
-Require Import Coq.Sets.Ensembles.
-Require Import Coq.Lists.List.
+From Stdlib Require Import Ensembles List.
 Require Import Logic.SeparationLogic.Model.OSAGenerators.
 Require Import Logic.SeparationLogic.Model.SeparationAlgebra.
-Require Import ZArith.
-Require Import QArith.
-Require Import Lqa.
+From Stdlib Require Import ZArith QArith Lqa.
 Import ListNotations.
 
 Definition Q_Join := fun q1 q2 q => 

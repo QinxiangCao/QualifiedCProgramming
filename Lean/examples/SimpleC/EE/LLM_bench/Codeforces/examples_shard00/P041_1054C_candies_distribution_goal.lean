@@ -117,6 +117,22 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <
 noncomputable def solver_safety_wit_3 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) («prefix» : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (r_data)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (CandyCandidatePrefix n l_data r_data i «prefix»)) ,
+  (intArray.seg a (0 : Int) (i + 1) («prefix» ++ (((n - (Znth i l_data (0 : Int))) - (Znth i r_data (0 : Int))) :: (@List.nil Int))))
+  ** (intArray.undef_seg a (i + 1) n)
+  ** (intArray.full r n r_data)
+  ** (intArray.full l n l_data)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "l" ) )) # Ptr |-> (l))
+  ** ((( &( "r" ) )) # Ptr |-> (r))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_4 : Prop :=
+  forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) («prefix» : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (r_data)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (CandyCandidatePrefix n l_data r_data i «prefix»)) ,
   (intArray.full r n r_data)
   ** (intArray.full l n l_data)
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -130,7 +146,7 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <
   “ (((n - (Znth i l_data (0 : Int))) - (Znth i r_data (0 : Int))) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((n - (Znth i l_data (0 : Int))) - (Znth i r_data (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_4 : Prop :=
+noncomputable def solver_safety_wit_5 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) («prefix» : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (r_data)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (CandyCandidatePrefix n l_data r_data i «prefix»)) ,
   (intArray.full l n l_data)
@@ -146,7 +162,7 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <
   “ ((n - (Znth i l_data (0 : Int))) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - (Znth i l_data (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_6 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) («prefix» : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (r_data)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (CandyCandidatePrefix n l_data r_data i «prefix»)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -162,7 +178,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (r_data)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH8 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (CandyCheckedPrefix l_data r_data candidate i)) ,
   ((( &( "cr" ) )) # Int |->_)
@@ -179,7 +195,7 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (r_data)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH8 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (CandyCheckedPrefix l_data r_data candidate i)) ,
   ((( &( "cl" ) )) # Int |->_)
@@ -195,7 +211,7 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (r_data)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH8 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (CandyCheckedPrefix l_data r_data candidate i)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -213,7 +229,7 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : ((Znth j candidate (0 : Int)) <= (Znth i candidate (0 : Int)))) (PreH2 : (j < i)) (PreH3 : (n = ((@Zlength Int) (l_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (r_data)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH9 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= i)) (PreH14 : ((0 : Int) <= cl)) (PreH15 : (cl <= j)) (PreH16 : (cr = (0 : Int))) (PreH17 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH18 : (CandyLeftCount candidate i j cl)) ,
   (intArray.full a n candidate)
@@ -231,7 +247,25 @@ forall (PreH1 : ((Znth j candidate (0 : Int)) <= (Znth i candidate (0 : Int)))) 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
+forall (PreH1 : ((Znth j candidate (0 : Int)) <= (Znth i candidate (0 : Int)))) (PreH2 : (j < i)) (PreH3 : (n = ((@Zlength Int) (l_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (r_data)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH9 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= i)) (PreH14 : ((0 : Int) <= cl)) (PreH15 : (cl <= j)) (PreH16 : (cr = (0 : Int))) (PreH17 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH18 : (CandyLeftCount candidate i j cl)) ,
+  (intArray.full a n candidate)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "l" ) )) # Ptr |-> (l))
+  ** ((( &( "r" ) )) # Ptr |-> (r))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "cl" ) )) # Int |-> ((cl + (0 : Int))))
+  ** ((( &( "cr" ) )) # Int |-> (cr))
+  ** (intArray.full l n l_data)
+  ** (intArray.full r n r_data)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : ((Znth j candidate (0 : Int)) > (Znth i candidate (0 : Int)))) (PreH2 : (j < i)) (PreH3 : (n = ((@Zlength Int) (l_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (r_data)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH9 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= i)) (PreH14 : ((0 : Int) <= cl)) (PreH15 : (cl <= j)) (PreH16 : (cr = (0 : Int))) (PreH17 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH18 : (CandyLeftCount candidate i j cl)) ,
   (intArray.full a n candidate)
@@ -249,7 +283,25 @@ forall (PreH1 : ((Znth j candidate (0 : Int)) > (Znth i candidate (0 : Int)))) (
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
+  forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
+forall (PreH1 : ((Znth j candidate (0 : Int)) > (Znth i candidate (0 : Int)))) (PreH2 : (j < i)) (PreH3 : (n = ((@Zlength Int) (l_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (r_data)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH9 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= i)) (PreH14 : ((0 : Int) <= cl)) (PreH15 : (cl <= j)) (PreH16 : (cr = (0 : Int))) (PreH17 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH18 : (CandyLeftCount candidate i j cl)) ,
+  (intArray.full a n candidate)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "l" ) )) # Ptr |-> (l))
+  ** ((( &( "r" ) )) # Ptr |-> (r))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "cl" ) )) # Int |-> ((cl + 1)))
+  ** ((( &( "cr" ) )) # Int |-> (cr))
+  ** (intArray.full l n l_data)
+  ** (intArray.full r n r_data)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : ((Znth j candidate (0 : Int)) > (Znth i candidate (0 : Int)))) (PreH2 : (j < i)) (PreH3 : (n = ((@Zlength Int) (l_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (r_data)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH9 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= i)) (PreH14 : ((0 : Int) <= cl)) (PreH15 : (cl <= j)) (PreH16 : (cr = (0 : Int))) (PreH17 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH18 : (CandyLeftCount candidate i j cl)) ,
   (intArray.full a n candidate)
@@ -267,7 +319,7 @@ forall (PreH1 : ((Znth j candidate (0 : Int)) > (Znth i candidate (0 : Int)))) (
   “ ((cl + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (cl + 1)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : ((Znth j candidate (0 : Int)) <= (Znth i candidate (0 : Int)))) (PreH2 : (j < i)) (PreH3 : (n = ((@Zlength Int) (l_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (r_data)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH9 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= i)) (PreH14 : ((0 : Int) <= cl)) (PreH15 : (cl <= j)) (PreH16 : (cr = (0 : Int))) (PreH17 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH18 : (CandyLeftCount candidate i j cl)) ,
   (intArray.full a n candidate)
@@ -285,7 +337,7 @@ forall (PreH1 : ((Znth j candidate (0 : Int)) <= (Znth i candidate (0 : Int)))) 
   “ ((cl + (0 : Int)) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (cl + (0 : Int))) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : (j >= i)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (r_data)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH8 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= i)) (PreH13 : ((0 : Int) <= cl)) (PreH14 : (cl <= j)) (PreH15 : (cr = (0 : Int))) (PreH16 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH17 : (CandyLeftCount candidate i j cl)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -303,7 +355,7 @@ forall (PreH1 : (j >= i)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : (j >= i)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (r_data)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH8 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= i)) (PreH13 : ((0 : Int) <= cl)) (PreH14 : (cl <= j)) (PreH15 : (cr = (0 : Int))) (PreH16 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH17 : (CandyLeftCount candidate i j cl)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -321,7 +373,7 @@ forall (PreH1 : (j >= i)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : ((Znth j candidate (0 : Int)) <= (Znth i candidate (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (n = ((@Zlength Int) (l_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (r_data)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH9 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((0 : Int) <= cl)) (PreH15 : (cl <= i)) (PreH16 : ((0 : Int) <= cr)) (PreH17 : (cr <= (j - (i + 1)))) (PreH18 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH19 : (CandyLeftCount candidate i i cl)) (PreH20 : (CandyRightCount candidate i j cr)) ,
   (intArray.full a n candidate)
@@ -339,7 +391,25 @@ forall (PreH1 : ((Znth j candidate (0 : Int)) <= (Znth i candidate (0 : Int)))) 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
+forall (PreH1 : ((Znth j candidate (0 : Int)) <= (Znth i candidate (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (n = ((@Zlength Int) (l_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (r_data)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH9 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((0 : Int) <= cl)) (PreH15 : (cl <= i)) (PreH16 : ((0 : Int) <= cr)) (PreH17 : (cr <= (j - (i + 1)))) (PreH18 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH19 : (CandyLeftCount candidate i i cl)) (PreH20 : (CandyRightCount candidate i j cr)) ,
+  (intArray.full a n candidate)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "l" ) )) # Ptr |-> (l))
+  ** ((( &( "r" ) )) # Ptr |-> (r))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "cl" ) )) # Int |-> (cl))
+  ** ((( &( "cr" ) )) # Int |-> ((cr + (0 : Int))))
+  ** (intArray.full l n l_data)
+  ** (intArray.full r n r_data)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : ((Znth j candidate (0 : Int)) > (Znth i candidate (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (n = ((@Zlength Int) (l_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (r_data)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH9 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((0 : Int) <= cl)) (PreH15 : (cl <= i)) (PreH16 : ((0 : Int) <= cr)) (PreH17 : (cr <= (j - (i + 1)))) (PreH18 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH19 : (CandyLeftCount candidate i i cl)) (PreH20 : (CandyRightCount candidate i j cr)) ,
   (intArray.full a n candidate)
@@ -357,7 +427,25 @@ forall (PreH1 : ((Znth j candidate (0 : Int)) > (Znth i candidate (0 : Int)))) (
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
+forall (PreH1 : ((Znth j candidate (0 : Int)) > (Znth i candidate (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (n = ((@Zlength Int) (l_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (r_data)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH9 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((0 : Int) <= cl)) (PreH15 : (cl <= i)) (PreH16 : ((0 : Int) <= cr)) (PreH17 : (cr <= (j - (i + 1)))) (PreH18 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH19 : (CandyLeftCount candidate i i cl)) (PreH20 : (CandyRightCount candidate i j cr)) ,
+  (intArray.full a n candidate)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "l" ) )) # Ptr |-> (l))
+  ** ((( &( "r" ) )) # Ptr |-> (r))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "cl" ) )) # Int |-> (cl))
+  ** ((( &( "cr" ) )) # Int |-> ((cr + 1)))
+  ** (intArray.full l n l_data)
+  ** (intArray.full r n r_data)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : ((Znth j candidate (0 : Int)) > (Znth i candidate (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (n = ((@Zlength Int) (l_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (r_data)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH9 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((0 : Int) <= cl)) (PreH15 : (cl <= i)) (PreH16 : ((0 : Int) <= cr)) (PreH17 : (cr <= (j - (i + 1)))) (PreH18 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH19 : (CandyLeftCount candidate i i cl)) (PreH20 : (CandyRightCount candidate i j cr)) ,
   (intArray.full a n candidate)
@@ -375,7 +463,7 @@ forall (PreH1 : ((Znth j candidate (0 : Int)) > (Znth i candidate (0 : Int)))) (
   “ ((cr + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (cr + 1)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : ((Znth j candidate (0 : Int)) <= (Znth i candidate (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (n = ((@Zlength Int) (l_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (r_data)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH9 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((0 : Int) <= cl)) (PreH15 : (cl <= i)) (PreH16 : ((0 : Int) <= cr)) (PreH17 : (cr <= (j - (i + 1)))) (PreH18 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH19 : (CandyLeftCount candidate i i cl)) (PreH20 : (CandyRightCount candidate i j cr)) ,
   (intArray.full a n candidate)
@@ -393,7 +481,7 @@ forall (PreH1 : ((Znth j candidate (0 : Int)) <= (Znth i candidate (0 : Int)))) 
   “ ((cr + (0 : Int)) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (cr + (0 : Int))) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (r_data)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH8 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((i + 1) <= j)) (PreH12 : (j <= n)) (PreH13 : ((0 : Int) <= cl)) (PreH14 : (cl <= i)) (PreH15 : ((0 : Int) <= cr)) (PreH16 : (cr <= (j - (i + 1)))) (PreH17 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH18 : (CandyLeftCount candidate i i cl)) (PreH19 : (CandyRightCount candidate i j cr)) ,
   (intArray.full a n candidate)
@@ -410,7 +498,7 @@ forall (PreH1 : (j >= n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : (cl ≠ (Znth i l_data (0 : Int)))) (PreH2 : ((Znth i candidate (0 : Int)) >= 1)) (PreH3 : (j >= n)) (PreH4 : (n = ((@Zlength Int) (l_data)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (((@Zlength Int) (r_data)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH10 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((0 : Int) <= cl)) (PreH16 : (cl <= i)) (PreH17 : ((0 : Int) <= cr)) (PreH18 : (cr <= (j - (i + 1)))) (PreH19 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH20 : (CandyLeftCount candidate i i cl)) (PreH21 : (CandyRightCount candidate i j cr)) ,
   (intArray.full l n l_data)
@@ -427,7 +515,7 @@ forall (PreH1 : (cl ≠ (Znth i l_data (0 : Int)))) (PreH2 : ((Znth i candidate 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : ((Znth i candidate (0 : Int)) < 1)) (PreH2 : (j >= n)) (PreH3 : (n = ((@Zlength Int) (l_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (r_data)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH9 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((0 : Int) <= cl)) (PreH15 : (cl <= i)) (PreH16 : ((0 : Int) <= cr)) (PreH17 : (cr <= (j - (i + 1)))) (PreH18 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH19 : (CandyLeftCount candidate i i cl)) (PreH20 : (CandyRightCount candidate i j cr)) ,
   (intArray.full a n candidate)
@@ -444,7 +532,7 @@ forall (PreH1 : ((Znth i candidate (0 : Int)) < 1)) (PreH2 : (j >= n)) (PreH3 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : (cr ≠ (Znth i r_data (0 : Int)))) (PreH2 : (cl = (Znth i l_data (0 : Int)))) (PreH3 : ((Znth i candidate (0 : Int)) >= 1)) (PreH4 : (j >= n)) (PreH5 : (n = ((@Zlength Int) (l_data)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (((@Zlength Int) (r_data)) = n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH11 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : ((i + 1) <= j)) (PreH15 : (j <= n)) (PreH16 : ((0 : Int) <= cl)) (PreH17 : (cl <= i)) (PreH18 : ((0 : Int) <= cr)) (PreH19 : (cr <= (j - (i + 1)))) (PreH20 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH21 : (CandyLeftCount candidate i i cl)) (PreH22 : (CandyRightCount candidate i j cr)) ,
   (intArray.full r n r_data)
@@ -461,7 +549,7 @@ forall (PreH1 : (cr ≠ (Znth i r_data (0 : Int)))) (PreH2 : (cl = (Znth i l_dat
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
 forall (PreH1 : (cr = (Znth i r_data (0 : Int)))) (PreH2 : (cl = (Znth i l_data (0 : Int)))) (PreH3 : ((Znth i candidate (0 : Int)) >= 1)) (PreH4 : (j >= n)) (PreH5 : (n = ((@Zlength Int) (l_data)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (((@Zlength Int) (r_data)) = n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH11 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : ((i + 1) <= j)) (PreH15 : (j <= n)) (PreH16 : ((0 : Int) <= cl)) (PreH17 : (cl <= i)) (PreH18 : ((0 : Int) <= cr)) (PreH19 : (cr <= (j - (i + 1)))) (PreH20 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH21 : (CandyLeftCount candidate i i cl)) (PreH22 : (CandyRightCount candidate i j cr)) ,
   (intArray.full r n r_data)
@@ -476,7 +564,22 @@ forall (PreH1 : (cr = (Znth i r_data (0 : Int)))) (PreH2 : (cl = (Znth i l_data 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_29 : Prop :=
+  forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) (j : Int) (cl : Int) (cr : Int) ,
+forall (PreH1 : (cr = (Znth i r_data (0 : Int)))) (PreH2 : (cl = (Znth i l_data (0 : Int)))) (PreH3 : ((Znth i candidate (0 : Int)) >= 1)) (PreH4 : (j >= n)) (PreH5 : (n = ((@Zlength Int) (l_data)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (((@Zlength Int) (r_data)) = n)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH11 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : ((i + 1) <= j)) (PreH15 : (j <= n)) (PreH16 : ((0 : Int) <= cl)) (PreH17 : (cl <= i)) (PreH18 : ((0 : Int) <= cr)) (PreH19 : (cr <= (j - (i + 1)))) (PreH20 : (CandyCheckedPrefix l_data r_data candidate i)) (PreH21 : (CandyLeftCount candidate i i cl)) (PreH22 : (CandyRightCount candidate i j cr)) ,
+  (intArray.full r n r_data)
+  ** (intArray.full l n l_data)
+  ** (intArray.full a n candidate)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "l" ) )) # Ptr |-> (l))
+  ** ((( &( "r" ) )) # Ptr |-> (r))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_30 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) (l : Int) (r : Int) (a : Int) (candidate : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (l_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (r_data)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))) (PreH8 : (CandyCandidatePrefix n l_data r_data n candidate)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (CandyCheckedPrefix l_data r_data candidate i)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -518,9 +621,7 @@ forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (l_data)))) (PreH2 : (((@Zlength Int) (l_data)) <= 1000)) (PreH3 : (((@Zlength Int) (r_data)) = ((@Zlength Int) (l_data)))) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (l_data)))) -> (((0 : Int) <= (Znth i l_data (0 : Int))) ∧ ((Znth i l_data (0 : Int)) <= ((@Zlength Int) (l_data)))))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (r_data)))) -> (((0 : Int) <= (Znth i r_data (0 : Int))) ∧ ((Znth i r_data (0 : Int)) <= ((@Zlength Int) (l_data)))))) (PreH6 : (n = ((@Zlength Int) (l_data)))) ,
   TT && emp 
 |--
-  “ (CandyCandidatePrefix n l_data r_data (0 : Int) (@List.nil Int)) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n))) ”
+  “ (CandyCandidatePrefix n l_data r_data (0 : Int) (@List.nil Int)) ”
   &&  emp
 )
 
@@ -528,16 +629,6 @@ noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
   forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (l_data)))) (PreH2 : (((@Zlength Int) (l_data)) <= 1000)) (PreH3 : (((@Zlength Int) (r_data)) = ((@Zlength Int) (l_data)))) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (l_data)))) -> (((0 : Int) <= (Znth i l_data (0 : Int))) ∧ ((Znth i l_data (0 : Int)) <= ((@Zlength Int) (l_data)))))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (r_data)))) -> (((0 : Int) <= (Znth i r_data (0 : Int))) ∧ ((Znth i r_data (0 : Int)) <= ((@Zlength Int) (l_data)))))) (PreH6 : (n = ((@Zlength Int) (l_data)))) ,
   (CandyCandidatePrefix n l_data r_data (0 : Int) (@List.nil Int))
-
-noncomputable def solver_entail_wit_1_split_goal_2 : Prop :=
-  forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) ,
-forall (PreH1 : (1 <= ((@Zlength Int) (l_data)))) (PreH2 : (((@Zlength Int) (l_data)) <= 1000)) (PreH3 : (((@Zlength Int) (r_data)) = ((@Zlength Int) (l_data)))) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (l_data)))) -> (((0 : Int) <= (Znth i l_data (0 : Int))) ∧ ((Znth i l_data (0 : Int)) <= ((@Zlength Int) (l_data)))))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (r_data)))) -> (((0 : Int) <= (Znth i r_data (0 : Int))) ∧ ((Znth i r_data (0 : Int)) <= ((@Zlength Int) (l_data)))))) (PreH6 : (n = ((@Zlength Int) (l_data)))) ,
-  forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k r_data (0 : Int))) ∧ ((Znth k r_data (0 : Int)) <= n)))
-
-noncomputable def solver_entail_wit_1_split_goal_3 : Prop :=
-  forall (l_data : (List Int)) (r_data : (List Int)) (n : Int) ,
-forall (PreH1 : (1 <= ((@Zlength Int) (l_data)))) (PreH2 : (((@Zlength Int) (l_data)) <= 1000)) (PreH3 : (((@Zlength Int) (r_data)) = ((@Zlength Int) (l_data)))) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (l_data)))) -> (((0 : Int) <= (Znth i l_data (0 : Int))) ∧ ((Znth i l_data (0 : Int)) <= ((@Zlength Int) (l_data)))))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (r_data)))) -> (((0 : Int) <= (Znth i r_data (0 : Int))) ∧ ((Znth i r_data (0 : Int)) <= ((@Zlength Int) (l_data)))))) (PreH6 : (n = ((@Zlength Int) (l_data)))) ,
-  forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k l_data (0 : Int))) ∧ ((Znth k l_data (0 : Int)) <= n)))
 
 noncomputable def solver_entail_wit_2 : Prop :=
   (
@@ -1358,6 +1449,12 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
   proof_of_solver_safety_wit_24 : solver_safety_wit_24
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25
+  proof_of_solver_safety_wit_26 : solver_safety_wit_26
+  proof_of_solver_safety_wit_27 : solver_safety_wit_27
+  proof_of_solver_safety_wit_28 : solver_safety_wit_28
+  proof_of_solver_safety_wit_29 : solver_safety_wit_29
+  proof_of_solver_safety_wit_30 : solver_safety_wit_30
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

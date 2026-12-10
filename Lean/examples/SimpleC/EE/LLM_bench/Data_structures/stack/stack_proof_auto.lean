@@ -25,6 +25,9 @@ theorem proof_of_build_safety_wit_2 : SimpleC.EE.LLM_bench.Data_structures.stack
 theorem proof_of_build_safety_wit_3 : SimpleC.EE.LLM_bench.Data_structures.stack.stack_goal.build_safety_wit_3 := by
   sorry
 
+theorem proof_of_build_safety_wit_4 : SimpleC.EE.LLM_bench.Data_structures.stack.stack_goal.build_safety_wit_4 := by
+  sorry
+
 theorem proof_of_build_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Data_structures.stack.stack_goal.build_partial_solve_wit_1 := by
   sorry
 

@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -81,7 +79,7 @@ Definition ReachInnerProgress
     (Znth k table 0 <> 0 <->
      UnitSelectableSum (sublist 0 i w) k).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma weight_at_from_pre__prefix_scan :
   forall weights i,
     WeightValues weights ->

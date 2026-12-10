@@ -223,6 +223,21 @@ forall (PreH1 : ((cur + (Znth i l (0 : Int))) > cap)) (PreH2 : ((Znth i l (0 : I
 
 noncomputable def check_safety_wit_10 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (m : Int) (cap : Int) (i : Int) (cnt : Int) (cur : Int) ,
+forall (PreH1 : ((cur + (Znth i l (0 : Int))) > cap)) (PreH2 : ((Znth i l (0 : Int)) <= cap)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= m)) (PreH7 : (m <= n)) (PreH8 : ((0 : Int) <= cap)) (PreH9 : (cap <= 1000000000)) (PreH10 : (((@Zlength Int) (l)) = n)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH12 : ((@Forall Int) ((GT.gt (α := Int)) (100000000)) l)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (1 <= cnt)) (PreH16 : (cnt <= (i + 1))) (PreH17 : ((0 : Int) <= cur)) (PreH18 : (cur <= cap)) (PreH19 : (SplitProgress ((@sublist Int) ((0 : Int)) (i) (l)) cap cnt cur)) ,
+  (intArray.full arr n l)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "cap" ) )) # Int |-> (cap))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cnt" ) )) # Int |-> ((cnt + 1)))
+  ** ((( &( "cur" ) )) # Int |-> ((Znth i l (0 : Int))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def check_safety_wit_11 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (m : Int) (cap : Int) (i : Int) (cnt : Int) (cur : Int) ,
 forall (PreH1 : ((cur + (Znth i l (0 : Int))) <= cap)) (PreH2 : ((Znth i l (0 : Int)) <= cap)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= m)) (PreH7 : (m <= n)) (PreH8 : ((0 : Int) <= cap)) (PreH9 : (cap <= 1000000000)) (PreH10 : (((@Zlength Int) (l)) = n)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH12 : ((@Forall Int) ((GT.gt (α := Int)) (100000000)) l)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (1 <= cnt)) (PreH16 : (cnt <= (i + 1))) (PreH17 : ((0 : Int) <= cur)) (PreH18 : (cur <= cap)) (PreH19 : (SplitProgress ((@sublist Int) ((0 : Int)) (i) (l)) cap cnt cur)) ,
   (intArray.full arr n l)
   ** ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -236,7 +251,22 @@ forall (PreH1 : ((cur + (Znth i l (0 : Int))) <= cap)) (PreH2 : ((Znth i l (0 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def check_safety_wit_11 : Prop :=
+noncomputable def check_safety_wit_12 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (m : Int) (cap : Int) (i : Int) (cnt : Int) (cur : Int) ,
+forall (PreH1 : ((cur + (Znth i l (0 : Int))) <= cap)) (PreH2 : ((Znth i l (0 : Int)) <= cap)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= m)) (PreH7 : (m <= n)) (PreH8 : ((0 : Int) <= cap)) (PreH9 : (cap <= 1000000000)) (PreH10 : (((@Zlength Int) (l)) = n)) (PreH11 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH12 : ((@Forall Int) ((GT.gt (α := Int)) (100000000)) l)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (1 <= cnt)) (PreH16 : (cnt <= (i + 1))) (PreH17 : ((0 : Int) <= cur)) (PreH18 : (cur <= cap)) (PreH19 : (SplitProgress ((@sublist Int) ((0 : Int)) (i) (l)) cap cnt cur)) ,
+  (intArray.full arr n l)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "cap" ) )) # Int |-> (cap))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "cur" ) )) # Int |-> ((cur + (Znth i l (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def check_safety_wit_13 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (m : Int) (cap : Int) (i : Int) (cnt : Int) (cur : Int) ,
 forall (PreH1 : (cnt <= m)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= n)) (PreH7 : ((0 : Int) <= cap)) (PreH8 : (cap <= 1000000000)) (PreH9 : (((@Zlength Int) (l)) = n)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH11 : ((@Forall Int) ((GT.gt (α := Int)) (100000000)) l)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= n)) (PreH14 : (1 <= cnt)) (PreH15 : (cnt <= (i + 1))) (PreH16 : ((0 : Int) <= cur)) (PreH17 : (cur <= cap)) (PreH18 : (SplitProgress ((@sublist Int) ((0 : Int)) (i) (l)) cap cnt cur)) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -250,7 +280,7 @@ forall (PreH1 : (cnt <= m)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def check_safety_wit_12 : Prop :=
+noncomputable def check_safety_wit_14 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (m : Int) (cap : Int) (i : Int) (cnt : Int) (cur : Int) ,
 forall (PreH1 : (cnt > m)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= n)) (PreH7 : ((0 : Int) <= cap)) (PreH8 : (cap <= 1000000000)) (PreH9 : (((@Zlength Int) (l)) = n)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH11 : ((@Forall Int) ((GT.gt (α := Int)) (100000000)) l)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= n)) (PreH14 : (1 <= cnt)) (PreH15 : (cnt <= (i + 1))) (PreH16 : ((0 : Int) <= cur)) (PreH17 : (cur <= cap)) (PreH18 : (SplitProgress ((@sublist Int) ((0 : Int)) (i) (l)) cap cnt cur)) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -923,6 +953,8 @@ structure VC_Correct : Type where
   proof_of_check_safety_wit_10 : check_safety_wit_10
   proof_of_check_safety_wit_11 : check_safety_wit_11
   proof_of_check_safety_wit_12 : check_safety_wit_12
+  proof_of_check_safety_wit_13 : check_safety_wit_13
+  proof_of_check_safety_wit_14 : check_safety_wit_14
   proof_of_check_partial_solve_wit_1 : check_partial_solve_wit_1
   proof_of_splitArrayLargestSum_safety_wit_1 : splitArrayLargestSum_safety_wit_1
   proof_of_splitArrayLargestSum_safety_wit_2 : splitArrayLargestSum_safety_wit_2

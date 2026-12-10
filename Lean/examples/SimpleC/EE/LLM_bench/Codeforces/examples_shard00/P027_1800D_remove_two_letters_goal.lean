@@ -184,12 +184,36 @@ forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (
   ** ((( &( "s" ) )) # Ptr |-> (s))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_10 : Prop :=
+  forall (text : (List Int)) (s : Int) (n : Int) (i : Int) (answer : Int) ,
+forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth (i + 2) (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH2 : ((i + 2) < n)) (PreH3 : (3 <= ((@Zlength Int) (text)))) (PreH4 : (((@Zlength Int) (text)) <= 200000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> ((97 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 122)))) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : ((i + 2) <= n)) (PreH9 : ((0 : Int) <= (EqualGapTwoCount (text) (i)))) (PreH10 : ((EqualGapTwoCount (text) (i)) <= i)) (PreH11 : (answer = ((n - 1) - (EqualGapTwoCount (text) (i))))) (PreH12 : (1 <= answer)) (PreH13 : (answer <= (n - 1))) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "answer" ) )) # Int |-> ((answer - 1)))
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (text : (List Int)) (s : Int) (n : Int) (i : Int) (answer : Int) ,
+forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth (i + 2) (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH2 : ((i + 2) < n)) (PreH3 : (3 <= ((@Zlength Int) (text)))) (PreH4 : (((@Zlength Int) (text)) <= 200000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> ((97 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 122)))) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : ((i + 2) <= n)) (PreH9 : ((0 : Int) <= (EqualGapTwoCount (text) (i)))) (PreH10 : ((EqualGapTwoCount (text) (i)) <= i)) (PreH11 : (answer = ((n - 1) - (EqualGapTwoCount (text) (i))))) (PreH12 : (1 <= answer)) (PreH13 : (answer <= (n - 1))) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "answer" ) )) # Int |-> ((answer - 1)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (text : (List Int)) (s : Int) (n : Int) (i : Int) (answer : Int) ,
 forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (Znth (i + 2) (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH2 : ((i + 2) < n)) (PreH3 : (3 <= ((@Zlength Int) (text)))) (PreH4 : (((@Zlength Int) (text)) <= 200000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> ((97 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 122)))) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : ((i + 2) <= n)) (PreH9 : ((0 : Int) <= (EqualGapTwoCount (text) (i)))) (PreH10 : ((EqualGapTwoCount (text) (i)) <= i)) (PreH11 : (answer = ((n - 1) - (EqualGapTwoCount (text) (i))))) (PreH12 : (1 <= answer)) (PreH13 : (answer <= (n - 1))) ,
   (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -200,6 +224,18 @@ forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_13 : Prop :=
+  forall (text : (List Int)) (s : Int) (n : Int) (i : Int) (answer : Int) ,
+forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (Znth (i + 2) (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH2 : ((i + 2) < n)) (PreH3 : (3 <= ((@Zlength Int) (text)))) (PreH4 : (((@Zlength Int) (text)) <= 200000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> ((97 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 122)))) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : ((i + 2) <= n)) (PreH9 : ((0 : Int) <= (EqualGapTwoCount (text) (i)))) (PreH10 : ((EqualGapTwoCount (text) (i)) <= i)) (PreH11 : (answer = ((n - 1) - (EqualGapTwoCount (text) (i))))) (PreH12 : (1 <= answer)) (PreH13 : (answer <= (n - 1))) ,
+  (charArray.full s (n + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -417,6 +453,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_entail_wit_1 : solver_entail_wit_1

@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -27,9 +25,7 @@ Definition OutputPrefix (a out : list Z) (budget : Z) : Prop :=
   (fold_right Z.add 0) (map Z.abs out) <=
     10000 * Zlength out + budget.
 
-Require Import Coq.micromega.Psatz.
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Psatz Lia Ring.
 Lemma gcd_abs_positive__pair_fill : forall a b : Z,
   a <> 0 -> b <> 0 -> 0 < Z.gcd (Z.abs a) (Z.abs b).
 Proof.

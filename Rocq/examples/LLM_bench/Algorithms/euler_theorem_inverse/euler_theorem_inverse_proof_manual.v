@@ -57,7 +57,7 @@ Proof.
   {
     apply
       (proj1
-         (Coq.ZArith.Zquot.Zrem_Zmod_zero value_2 factor ltac:(lia))).
+         (Stdlib.ZArith.Zquot.Zrem_Zmod_zero value_2 factor ltac:(lia))).
     exact PreH1.
   }
   exact
@@ -74,12 +74,12 @@ Qed.
 Lemma proof_of_euler_phi_entail_wit_3_split_goal_1 : euler_phi_entail_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rewrite Coq.ZArith.Zquot.Zquot_Zdiv_pos by lia.
+  rewrite Stdlib.ZArith.Zquot.Zquot_Zdiv_pos by lia.
   assert (Hmod : value_2 mod factor = 0).
   {
     apply
       (proj1
-         (Coq.ZArith.Zquot.Zrem_Zmod_zero value_2 factor ltac:(lia))).
+         (Stdlib.ZArith.Zquot.Zrem_Zmod_zero value_2 factor ltac:(lia))).
     exact PreH1.
   }
   unfold EulerPhiRemovalProgress in *.
@@ -109,19 +109,19 @@ Qed.
 Lemma proof_of_euler_phi_entail_wit_3_split_goal_2 : euler_phi_entail_wit_3_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rewrite Coq.ZArith.Zquot.Zquot_Zdiv_pos by lia.
+  rewrite Stdlib.ZArith.Zquot.Zquot_Zdiv_pos by lia.
   apply Z.div_le_upper_bound; nia.
 Qed.
 
 Lemma proof_of_euler_phi_entail_wit_3_split_goal_3 : euler_phi_entail_wit_3_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rewrite Coq.ZArith.Zquot.Zquot_Zdiv_pos by lia.
+  rewrite Stdlib.ZArith.Zquot.Zquot_Zdiv_pos by lia.
   assert (Hmod : value_2 mod factor = 0).
   {
     apply
       (proj1
-         (Coq.ZArith.Zquot.Zrem_Zmod_zero value_2 factor ltac:(lia))).
+         (Stdlib.ZArith.Zquot.Zrem_Zmod_zero value_2 factor ltac:(lia))).
     exact PreH1.
   }
   pose proof (Z.div_mod value_2 factor ltac:(lia)) as Hdivision.

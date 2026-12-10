@@ -532,72 +532,40 @@ theorem proof_of_andrew_build_from_sorted_safety_wit_15 : SimpleC.EE.LLM_bench.A
   entailer!
 
 
-theorem proof_of_andrew_build_from_sorted_safety_wit_32 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_32 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_32
-  right
-  intro sorted pts n hull lower before hull_all i lower_n k d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
-  have hmember:sublist 0 k hull_all ⊆ sorted := pointf_upper_pop_member sorted lower before _ i k lower_n PreH19
-  have ha:=hmember (pointf_Znth_mem_prefix hull_all (k-2) k d (by omega) (by omega))
-  have hb:=hmember (pointf_Znth_mem_prefix hull_all (k-1) k d (by omega) (by omega))
-  have hc:=pointf_Znth_mem sorted i d (by omega)
-  have hx:=PreH14 _ _ _ ⟨⟨ha,hb⟩,hc⟩
-  rcases hx with ⟨⟨⟨⟨⟨⟨h1,h2⟩,h3⟩,h4⟩,h5⟩,h6⟩,h7⟩
-  have hz:fp32_isFinite (fp32_of_real (0.0:Real)) := by
-    convert fp32_of_real_zero_finite using 1 <;> norm_num
-  simp only [pointf_cross,pointf_get_x,pointf_get_y] at h1 h2 h3 h4 h5 h6 h7 ⊢
-  entailer!
-
-
-theorem proof_of_andrew_build_from_sorted_safety_wit_33 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_33 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_33
-  right
-  intro sorted pts n hull lower before hull_all i lower_n k d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
-  have hmember:sublist 0 k hull_all ⊆ sorted := pointf_upper_pop_member sorted lower before _ i k lower_n PreH19
-  have ha:=hmember (pointf_Znth_mem_prefix hull_all (k-2) k d (by omega) (by omega))
-  have hb:=hmember (pointf_Znth_mem_prefix hull_all (k-1) k d (by omega) (by omega))
-  have hc:=pointf_Znth_mem sorted i d (by omega)
-  have hx:=PreH14 _ _ _ ⟨⟨ha,hb⟩,hc⟩
-  rcases hx with ⟨⟨⟨⟨⟨⟨h1,h2⟩,h3⟩,h4⟩,h5⟩,h6⟩,h7⟩
-  have hz:fp32_isFinite (fp32_of_real (0.0:Real)) := by
-    convert fp32_of_real_zero_finite using 1 <;> norm_num
-  simp only [pointf_cross,pointf_get_x,pointf_get_y] at h1 h2 h3 h4 h5 h6 h7 ⊢
-  entailer!
-
-
-theorem proof_of_andrew_build_from_sorted_safety_wit_34 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_34 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_34
-  right
-  intro sorted pts n hull lower before hull_all i lower_n k d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
-  have hmember:sublist 0 k hull_all ⊆ sorted := pointf_upper_pop_member sorted lower before _ i k lower_n PreH19
-  have ha:=hmember (pointf_Znth_mem_prefix hull_all (k-2) k d (by omega) (by omega))
-  have hb:=hmember (pointf_Znth_mem_prefix hull_all (k-1) k d (by omega) (by omega))
-  have hc:=pointf_Znth_mem sorted i d (by omega)
-  have hx:=PreH14 _ _ _ ⟨⟨ha,hb⟩,hc⟩
-  rcases hx with ⟨⟨⟨⟨⟨⟨h1,h2⟩,h3⟩,h4⟩,h5⟩,h6⟩,h7⟩
-  have hz:fp32_isFinite (fp32_of_real (0.0:Real)) := by
-    convert fp32_of_real_zero_finite using 1 <;> norm_num
-  simp only [pointf_cross,pointf_get_x,pointf_get_y] at h1 h2 h3 h4 h5 h6 h7 ⊢
-  entailer!
-
-
-theorem proof_of_andrew_build_from_sorted_safety_wit_35 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_35 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_35
-  right
-  intro sorted pts n hull lower before hull_all i lower_n k d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
-  have hmember:sublist 0 k hull_all ⊆ sorted := pointf_upper_pop_member sorted lower before _ i k lower_n PreH19
-  have ha:=hmember (pointf_Znth_mem_prefix hull_all (k-2) k d (by omega) (by omega))
-  have hb:=hmember (pointf_Znth_mem_prefix hull_all (k-1) k d (by omega) (by omega))
-  have hc:=pointf_Znth_mem sorted i d (by omega)
-  have hx:=PreH14 _ _ _ ⟨⟨ha,hb⟩,hc⟩
-  rcases hx with ⟨⟨⟨⟨⟨⟨h1,h2⟩,h3⟩,h4⟩,h5⟩,h6⟩,h7⟩
-  have hz:fp32_isFinite (fp32_of_real (0.0:Real)) := by
-    convert fp32_of_real_zero_finite using 1 <;> norm_num
-  simp only [pointf_cross,pointf_get_x,pointf_get_y] at h1 h2 h3 h4 h5 h6 h7 ⊢
-  entailer!
-
-
 theorem proof_of_andrew_build_from_sorted_safety_wit_37 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_37 := by
   unfold SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_37
+  right
+  intro sorted pts n hull lower before hull_all i lower_n k d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  have hmember:sublist 0 k hull_all ⊆ sorted := pointf_upper_pop_member sorted lower before _ i k lower_n PreH19
+  have ha:=hmember (pointf_Znth_mem_prefix hull_all (k-2) k d (by omega) (by omega))
+  have hb:=hmember (pointf_Znth_mem_prefix hull_all (k-1) k d (by omega) (by omega))
+  have hc:=pointf_Znth_mem sorted i d (by omega)
+  have hx:=PreH14 _ _ _ ⟨⟨ha,hb⟩,hc⟩
+  rcases hx with ⟨⟨⟨⟨⟨⟨h1,h2⟩,h3⟩,h4⟩,h5⟩,h6⟩,h7⟩
+  have hz:fp32_isFinite (fp32_of_real (0.0:Real)) := by
+    convert fp32_of_real_zero_finite using 1 <;> norm_num
+  simp only [pointf_cross,pointf_get_x,pointf_get_y] at h1 h2 h3 h4 h5 h6 h7 ⊢
+  entailer!
+
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_38 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_38 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_38
+  right
+  intro sorted pts n hull lower before hull_all i lower_n k d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  have hmember:sublist 0 k hull_all ⊆ sorted := pointf_upper_pop_member sorted lower before _ i k lower_n PreH19
+  have ha:=hmember (pointf_Znth_mem_prefix hull_all (k-2) k d (by omega) (by omega))
+  have hb:=hmember (pointf_Znth_mem_prefix hull_all (k-1) k d (by omega) (by omega))
+  have hc:=pointf_Znth_mem sorted i d (by omega)
+  have hx:=PreH14 _ _ _ ⟨⟨ha,hb⟩,hc⟩
+  rcases hx with ⟨⟨⟨⟨⟨⟨h1,h2⟩,h3⟩,h4⟩,h5⟩,h6⟩,h7⟩
+  have hz:fp32_isFinite (fp32_of_real (0.0:Real)) := by
+    convert fp32_of_real_zero_finite using 1 <;> norm_num
+  simp only [pointf_cross,pointf_get_x,pointf_get_y] at h1 h2 h3 h4 h5 h6 h7 ⊢
+  entailer!
+
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_39 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_39 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_39
   right
   intro sorted pts n hull lower before hull_all i lower_n k d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hmember:sublist 0 k hull_all ⊆ sorted := pointf_upper_pop_member sorted lower before _ i k lower_n PreH19
@@ -628,8 +596,8 @@ theorem proof_of_andrew_build_from_sorted_safety_wit_40 : SimpleC.EE.LLM_bench.A
   entailer!
 
 
-theorem proof_of_andrew_build_from_sorted_safety_wit_41 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_41 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_41
+theorem proof_of_andrew_build_from_sorted_safety_wit_42 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_42 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_42
   right
   intro sorted pts n hull lower before hull_all i lower_n k d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hmember:sublist 0 k hull_all ⊆ sorted := pointf_upper_pop_member sorted lower before _ i k lower_n PreH19
@@ -644,8 +612,40 @@ theorem proof_of_andrew_build_from_sorted_safety_wit_41 : SimpleC.EE.LLM_bench.A
   entailer!
 
 
-theorem proof_of_andrew_build_from_sorted_safety_wit_43 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_43 := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_43
+theorem proof_of_andrew_build_from_sorted_safety_wit_45 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_45 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_45
+  right
+  intro sorted pts n hull lower before hull_all i lower_n k d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  have hmember:sublist 0 k hull_all ⊆ sorted := pointf_upper_pop_member sorted lower before _ i k lower_n PreH19
+  have ha:=hmember (pointf_Znth_mem_prefix hull_all (k-2) k d (by omega) (by omega))
+  have hb:=hmember (pointf_Znth_mem_prefix hull_all (k-1) k d (by omega) (by omega))
+  have hc:=pointf_Znth_mem sorted i d (by omega)
+  have hx:=PreH14 _ _ _ ⟨⟨ha,hb⟩,hc⟩
+  rcases hx with ⟨⟨⟨⟨⟨⟨h1,h2⟩,h3⟩,h4⟩,h5⟩,h6⟩,h7⟩
+  have hz:fp32_isFinite (fp32_of_real (0.0:Real)) := by
+    convert fp32_of_real_zero_finite using 1 <;> norm_num
+  simp only [pointf_cross,pointf_get_x,pointf_get_y] at h1 h2 h3 h4 h5 h6 h7 ⊢
+  entailer!
+
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_46 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_46 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_46
+  right
+  intro sorted pts n hull lower before hull_all i lower_n k d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  have hmember:sublist 0 k hull_all ⊆ sorted := pointf_upper_pop_member sorted lower before _ i k lower_n PreH19
+  have ha:=hmember (pointf_Znth_mem_prefix hull_all (k-2) k d (by omega) (by omega))
+  have hb:=hmember (pointf_Znth_mem_prefix hull_all (k-1) k d (by omega) (by omega))
+  have hc:=pointf_Znth_mem sorted i d (by omega)
+  have hx:=PreH14 _ _ _ ⟨⟨ha,hb⟩,hc⟩
+  rcases hx with ⟨⟨⟨⟨⟨⟨h1,h2⟩,h3⟩,h4⟩,h5⟩,h6⟩,h7⟩
+  have hz:fp32_isFinite (fp32_of_real (0.0:Real)) := by
+    convert fp32_of_real_zero_finite using 1 <;> norm_num
+  simp only [pointf_cross,pointf_get_x,pointf_get_y] at h1 h2 h3 h4 h5 h6 h7 ⊢
+  entailer!
+
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_48 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_48 := by
+  unfold SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_48
   right
   intro sorted pts n hull lower before hull_all i lower_n k d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hmember:sublist 0 k hull_all ⊆ sorted := pointf_upper_pop_member sorted lower before _ i k lower_n PreH19

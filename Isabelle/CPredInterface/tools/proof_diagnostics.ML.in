@@ -1,0 +1,121 @@
+(* Read-only proof snapshots; instantiated as ML in isolated diagnostic sessions only. *)
+structure QCP_Proof_Diagnostics =
+struct
+
+val directory = Unsynchronized.ref Path.current;
+val witnesses = Unsynchronized.ref ([]: (string * (string * string * string)) list);
+fun node name attrs children = XML.Elem ((name, attrs), children);
+fun text name value = node name [] [XML.Text value];
+fun sort_xml sort = node "sort" [] (map (text "class") sort);
+fun typ_xml (Type (name, args)) = node "Type" [("name", name)] (map typ_xml args)
+  | typ_xml (TFree (name, sort)) = node "TFree" [("name", name)] [sort_xml sort]
+  | typ_xml (TVar ((name, index), sort)) =
+      node "TVar" [("name", name), ("index", string_of_int index)] [sort_xml sort];
+fun term_xml (Const (name, T)) = node "Const" [("name", name)] [typ_xml T]
+  | term_xml (Free (name, T)) = node "Free" [("name", name)] [typ_xml T]
+  | term_xml (Var ((name, index), T)) =
+      node "Var" [("name", name), ("index", string_of_int index)] [typ_xml T]
+  | term_xml (Bound index) = node "Bound" [("index", string_of_int index)] []
+  | term_xml (Abs (name, T, body)) = node "Abs" [("name", name)] [typ_xml T, term_xml body]
+  | term_xml (f $ x) = node "App" [] [term_xml f, term_xml x];
+fun clean value = XML.content_of (YXML.parse_body value);
+fun term_view ctxt name term = node name []
+  [text "pretty" (clean (Syntax.string_of_term ctxt term)), term_xml term];
+fun named_type tag (name, T) = node tag [("name", name)] [typ_xml T];
+fun approx_xml ctxt name =
+  let
+    val syn = Proof_Context.syntax_of ctxt;
+    val approx = (case Syntax.get_approx syn (Lexicon.mark_const name) of
+      NONE => Syntax.get_approx syn name | value => value);
+  in
+    (case approx of
+      SOME (Syntax.Prefix delim) => node "notation" [("kind", "prefix-or-binder"), ("text", delim)] []
+    | SOME (Syntax.Infix {assoc, delim, pri}) => node "notation"
+        [("kind", "infix"), ("text", delim), ("priority", string_of_int pri),
+         ("associativity", case assoc of Printer.No_Assoc => "none"
+           | Printer.Left_Assoc => "left" | Printer.Right_Assoc => "right")] []
+    | NONE => node "notation" [("kind", "not-available-as-simple-mixfix")] [])
+  end;
+fun subgoal_xml ctxt (index, goal) = node "subgoal" [("index", string_of_int index)]
+  [term_view ctxt "proposition" goal,
+   node "meta_parameters" [] (map (named_type "parameter") (Logic.strip_params goal)),
+   node "meta_premises" [] (map (term_view ctxt "premise") (Logic.strip_assums_hyp goal)),
+   term_view ctxt "meta_conclusion" (Logic.strip_assums_concl goal)];
+
+(* Use the kernel definition table, not a guessed "_def" fact name.
+   These are declaration schemas: no rewriting or proof-state change is performed. *)
+fun definition_schemas ctxt constants =
+  let
+    val thy = Proof_Context.theory_of ctxt;
+    val defs = Theory.defs_of thy;
+    fun schemas (name, T) =
+      Defs.specifications_of defs (Defs.Const, name)
+      |> map_filter (fn {def, lhs, ...} =>
+        Option.map (fn definition =>
+          (name, T, lhs, definition, Thm.axiom thy definition)) def);
+  in maps schemas constants end;
+
+fun definition_xml ctxt (name, T, args, definition, th) =
+  node "definition"
+    [("constant", name), ("name", definition), ("kind", "global-definition-schema")]
+    [node "observed_type" [] [typ_xml T],
+     node "declaration_type_arguments" [] (map typ_xml args),
+     term_view ctxt "proposition" (Thm.prop_of th),
+     node "hypotheses" [] (map (term_view ctxt "hypothesis") (Thm.hyps_of th))];
+
+fun capture (identity, source, line, offset) state =
+  let
+    val ctxt = Toplevel.context_of state;
+    val active = Toplevel.is_proof state;
+    val (facts, goals, raw) = if active then
+      let val {facts, goal, ...} = Proof.raw_goal (Toplevel.proof_of state)
+      in (facts, Thm.prems_of goal, [Thm.prop_of goal]) end
+      else ([], [], []);
+    val assumptions = map Thm.term_of (Assumption.all_assms_of ctxt);
+    val terms = raw @ assumptions @ map Thm.prop_of facts;
+    val constants = fold Term.add_consts terms [];
+    val frees = fold Term.add_frees terms [];
+    val vars = fold Term.add_vars terms [];
+    val tvars = fold Term.add_tvars terms [];
+    val fixes = Variable.dest_fixes ctxt |> map (fn (external, internal) =>
+      node "fix" [("external", external), ("internal", internal)]
+        (case Variable.default_type ctxt internal of NONE => [] | SOME T => [typ_xml T]));
+    val witness = (case AList.lookup (op =) (!witnesses) identity of
+      NONE => []
+    | SOME (declaration, name, statement) =>
+        let val schema = Syntax.read_term ctxt name
+            val proposition = Syntax.read_prop ctxt statement
+        in [node "witness" [("declaration", declaration), ("source_name", name)]
+          [text "source_statement" statement, node "unapplied_type" [] [typ_xml (fastype_of schema)],
+           term_view ctxt "expanded_proposition" proposition]] end);
+    val snapshot = node "snapshot"
+      [("identity", identity), ("source", source), ("line", string_of_int line),
+       ("offset", string_of_int offset), ("active_proof", Bool.toString active),
+       ("theory", Context.theory_long_name (Proof_Context.theory_of ctxt))]
+      (witness @ [node "raw_goal" [] (map (term_view ctxt "proposition") raw),
+       node "subgoals" [] (map_index (fn (i, goal) => subgoal_xml ctxt (i + 1, goal)) goals),
+       node "assumptions" [] (map (term_view ctxt "assumption") assumptions),
+       node "chained_facts" [] (map (fn th => node "fact" [("name", Thm_Name.print (Thm.get_name_hint th))]
+         [term_view ctxt "proposition" (Thm.prop_of th)]) facts),
+       node "fixes" [] fixes,
+       node "free_variables" [] (map (named_type "free") frees),
+       node "schematic_variables" [] (map (fn ((name, index), T) =>
+         node "variable" [("name", name), ("index", string_of_int index)] [typ_xml T]) vars),
+       node "schematic_types" [] (map (fn (xi, sort) => typ_xml (TVar (xi, sort))) tvars),
+       node "constants" [] (map (fn (name, T) => node "constant" [("name", name)]
+         [typ_xml T, approx_xml ctxt name]) constants),
+       node "constant_definitions" [("scope", "directly-observed-constants")]
+         (map (definition_xml ctxt) (definition_schemas ctxt constants))]);
+    val _ = File.write (!directory + Path.basic (identity ^ ".xml")) (XML.string_of snapshot);
+    val _ = writeln ("QCP_SYNTAX_BEGIN " ^ identity);
+    val _ = Proof_Context.print_syntax ctxt;
+    val _ = writeln ("QCP_SYNTAX_END " ^ identity);
+  in () end;
+
+end;
+
+val _ = Outer_Syntax.command \<^command_keyword>\<open>qcp_print_state\<close>
+  "export an isolated read-only proof snapshot"
+  ((Parse.string -- Parse.string -- Parse.nat -- Parse.nat) >>
+    (fn (((identity, source), line), offset) =>
+      Toplevel.keep (QCP_Proof_Diagnostics.capture (identity, source, line, offset))));

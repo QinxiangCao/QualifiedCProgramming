@@ -1,4 +1,4 @@
-Require Import String.
+From Stdlib Require Import String.
 Require Import Logic.LogicGenerator.Config.
 
 Local Open Scope string.

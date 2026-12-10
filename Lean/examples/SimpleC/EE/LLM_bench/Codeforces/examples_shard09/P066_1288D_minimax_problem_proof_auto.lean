@@ -37,7 +37,7 @@ theorem proof_of_feasible_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_feasible_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_13 := by
   sorry
 
-theorem proof_of_feasible_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_15 := by
+theorem proof_of_feasible_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_14 := by
   sorry
 
 theorem proof_of_feasible_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_16 := by
@@ -95,6 +95,33 @@ theorem proof_of_feasible_safety_wit_33 : SimpleC.EE.LLM_bench.Codeforces.exampl
   sorry
 
 theorem proof_of_feasible_safety_wit_34 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_34 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_35 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_35 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_36 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_36 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_37 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_37 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_38 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_38 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_39 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_39 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_40 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_40 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_41 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_41 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_42 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_42 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_43 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_43 := by
   sorry
 
 theorem proof_of_feasible_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_entail_wit_8 := by

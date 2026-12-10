@@ -20,6 +20,9 @@ Proof. Admitted.
 Lemma proof_of_create_matrix_gmp_safety_wit_5 : create_matrix_gmp_safety_wit_5.
 Proof. Admitted.
 
+Lemma proof_of_create_matrix_gmp_safety_wit_6 : create_matrix_gmp_safety_wit_6.
+Proof. Admitted.
+
 Lemma proof_of_create_matrix_gmp_partial_solve_wit_1 : create_matrix_gmp_partial_solve_wit_1.
 Proof. Admitted.
 

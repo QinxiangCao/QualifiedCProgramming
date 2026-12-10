@@ -1,0 +1,3 @@
+session QCP_P011_460A_vasya_and_socks = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  theories P011_460A_vasya_and_socks_goal P011_460A_vasya_and_socks_proof_auto P011_460A_vasya_and_socks_proof_manual P011_460A_vasya_and_socks_goal_check

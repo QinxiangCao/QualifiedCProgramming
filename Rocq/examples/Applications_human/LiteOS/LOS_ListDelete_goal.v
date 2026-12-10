@@ -11,6 +11,56 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_goal.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
 
+Module Specs.
+Module LOS_ListDelete.
+Definition low_level_spec : naive_C_Rules.Spec ([ * struct "LOS_DL_LIST"], void)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (storeA: (Z -> (A -> Assertion))),
+ALL (a: A),
+ALL (prev: Z),
+ALL (next: Z),
+HoareFun ([ * struct "LOS_DL_LIST"], void)%ctype
+  (fun node =>
+  (((&((node)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
+  **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> node)
+  **  ((@dllseg_shift A) storeA prev node ((@cons (@DL_Node A)) (((@Build_DL_Node A) (a) (node))) ((@nil (@DL_Node A)))) )))
+  (fun node (_ : unit) =>
+  (((&((node)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |->_)
+  **  ((&((node)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |->_)
+  **  (storeA node a )
+  **  ((&((prev)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> next)
+  **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)))
+  F.
+Definition mid_level_spec : naive_C_Rules.Spec ([ * struct "LOS_DL_LIST"], void)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (storeA1: (Z -> (A -> Assertion))),
+ALL (p: Z),
+ALL (a: A),
+ALL (l1: (@list (@DL_Node A))),
+ALL (l2: (@list (@DL_Node A))),
+HoareFun ([ * struct "LOS_DL_LIST"], void)%ctype
+  (fun node =>
+  (((@store_dll A) storeA1 p ((@app (@DL_Node A)) (l1) (((@cons (@DL_Node A)) (((@Build_DL_Node A) (a) (node))) (l2)))) )))
+  (fun node (_ : unit) =>
+  (((@store_dll A) storeA1 p ((@app (@DL_Node A)) (l1) (l2)) )
+  **  ((&((node)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |->_)
+  **  ((&((node)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |->_)
+  **  (storeA1 node a )))
+  F.
+End LOS_ListDelete.
+End Specs.
+
+Module FnPtrSpec.
+Module LOS_ListDelete.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "LOS_ListDelete" ) ) Specs.LOS_ListDelete.low_level_spec.
+Definition mid_level_spec : Assertion :=
+  func_ptr_spec ( &( "LOS_ListDelete" ) ) Specs.LOS_ListDelete.mid_level_spec.
+End LOS_ListDelete.
+End FnPtrSpec.
+
 (*----- Function LOS_ListDelete -----*)
 
 Definition LOS_ListDelete_safety_wit_1 :=
@@ -116,7 +166,7 @@ forall (A: Type) (storeA: (Z -> (A -> Assertion))) (a: A) (prev: Z) (next: Z) (n
 (* Shallow FunAssertion specs for LOS_ListDelete. *)
 Definition LOS_ListDelete_sig : FuncSig := ([ * struct "LOS_DL_LIST"], void)%ctype.
 
-Definition LOS_ListDelete_low_level_spec : Spec LOS_ListDelete_sig :=
+Definition LOS_ListDelete_low_level_spec : naive_C_Rules.Spec LOS_ListDelete_sig :=
   fun F =>
 ALL A : Type,
 ALL (storeA: (Z -> (A -> Assertion))),
@@ -136,7 +186,7 @@ HoareFun ([ * struct "LOS_DL_LIST"], void)%ctype
   **  ((&((next)  # "LOS_DL_LIST" ->ₛ "pstPrev")) # Ptr  |-> prev)))
   F.
 
-Definition LOS_ListDelete_mid_level_spec : Spec LOS_ListDelete_sig :=
+Definition LOS_ListDelete_mid_level_spec : naive_C_Rules.Spec LOS_ListDelete_sig :=
   fun F =>
 ALL A : Type,
 ALL (storeA1: (Z -> (A -> Assertion))),

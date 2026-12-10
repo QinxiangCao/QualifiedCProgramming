@@ -36,7 +36,7 @@ theorem proof_of_solver_safety_wit_4 : solver_safety_wit_4 := by
     | exact proof_of_solver_safety_wit_4_split_goal_1 source target s_pre t_pre n_pre oi_pre oj_pre counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
     | exact proof_of_solver_safety_wit_4_split_goal_2 source target s_pre t_pre n_pre oi_pre oj_pre counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
 
-theorem proof_of_solver_safety_wit_7_split_goal_1 : solver_safety_wit_7_split_goal_1 := by
+theorem proof_of_solver_safety_wit_8_split_goal_1 : solver_safety_wit_8_split_goal_1 := by
   intro source target s_pre t_pre n_pre oi_pre oj_pre counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   dump_pre_spatial
   simp only [INT_MAX,INT_MIN]
@@ -51,7 +51,7 @@ theorem proof_of_solver_safety_wit_7_split_goal_1 : solver_safety_wit_7_split_go
   · rw [Znth_replace_Znth_Diff 0 counts _ _ _ (by omega) (by omega) he]
     omega
 
-theorem proof_of_solver_safety_wit_7_split_goal_2 : solver_safety_wit_7_split_goal_2 := by
+theorem proof_of_solver_safety_wit_8_split_goal_2 : solver_safety_wit_8_split_goal_2 := by
   intro source target s_pre t_pre n_pre oi_pre oj_pre counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   dump_pre_spatial
   simp only [INT_MAX,INT_MIN]
@@ -66,13 +66,13 @@ theorem proof_of_solver_safety_wit_7_split_goal_2 : solver_safety_wit_7_split_go
   · rw [Znth_replace_Znth_Diff 0 counts _ _ _ (by omega) (by omega) he]
     omega
 
-theorem proof_of_solver_safety_wit_7 : solver_safety_wit_7 := by
+theorem proof_of_solver_safety_wit_8 : solver_safety_wit_8 := by
   right
   intro source target s_pre t_pre n_pre oi_pre oj_pre counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_7_split_goal_1 source target s_pre t_pre n_pre oi_pre oj_pre counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
-    | exact proof_of_solver_safety_wit_7_split_goal_2 source target s_pre t_pre n_pre oi_pre oj_pre counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+    | exact proof_of_solver_safety_wit_8_split_goal_1 source target s_pre t_pre n_pre oi_pre oj_pre counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+    | exact proof_of_solver_safety_wit_8_split_goal_2 source target s_pre t_pre n_pre oi_pre oj_pre counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
 
 theorem proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1 := by
   intro source target n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7

@@ -299,7 +299,7 @@ theorem proof_of_lower_bound_ll_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.e
   intro values n x l r H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 state hh
   exact ⟨⟨⟨H5,by omega⟩,H9,(fun j hj=>H10 j (by omega))⟩,hh.2⟩
 
-private noncomputable def canonical_solver_safety_wit_23 : Prop :=
+private noncomputable def canonical_solver_safety_wit_32 : Prop :=
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -357,9 +357,9 @@ forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values 
   “ ((-9223372036854775808) <= (ans + ((Znth retval left_data (0 : Int)) * (Znth retval_2 ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)) (0 : Int))))) ”
 )
 
-theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_goal.solver_safety_wit_23 := by
-  change canonical_solver_safety_wit_23
-  unfold canonical_solver_safety_wit_23
+theorem proof_of_solver_safety_wit_32 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_goal.solver_safety_wit_32 := by
+  change canonical_solver_safety_wit_32
+  unfold canonical_solver_safety_wit_32
   right
   intro values input n k sorted keys tail left_data right_data a vals left right un i ans ix retval retval_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 state hh
   simp only[Int.sub_zero] at H1 H3
@@ -370,7 +370,7 @@ theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hb:=answer_machine_bound k values (i+1) (by omega)
   constructor <;> change _≤_ <;> omega
 
-private noncomputable def canonical_solver_safety_wit_24 : Prop :=
+private noncomputable def canonical_solver_safety_wit_33 : Prop :=
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -428,9 +428,9 @@ forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values 
   “ ((-9223372036854775808) <= ((Znth retval left_data (0 : Int)) * (Znth retval_2 ((@replace_Znth Int) (ix) (((Znth ix right_data (0 : Int)) - 1)) (right_data)) (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_goal.solver_safety_wit_24 := by
-  change canonical_solver_safety_wit_24
-  unfold canonical_solver_safety_wit_24
+theorem proof_of_solver_safety_wit_33 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_goal.solver_safety_wit_33 := by
+  change canonical_solver_safety_wit_33
+  unfold canonical_solver_safety_wit_33
   right
   intro values input n k sorted keys tail left_data right_data a vals left right un i ans ix retval retval_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 state hh
   simp only[Int.sub_zero] at H1 H3
@@ -474,7 +474,6 @@ forall (values : (List Int)) (n : Int) (k : Int) (retval : Int) (retval_2 : Int)
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (1 <= k)) (PreH4 : (k <= 200000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> (((-1000000000) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) ,
   TT && emp 
 |--
-  “ forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000))) ” &&
   “ (((@sublist Int) ((0 : Int)) ((0 : Int)) (values)) = (@List.nil Int)) ” &&
   “ (((@sublist Int) ((0 : Int)) ((0 : Int)) (values)) = (@List.nil Int)) ”
   &&  emp
@@ -485,7 +484,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold canonical_solver_entail_wit_1
   right
   intro values n k retval retval_2 H1 H2 H3 H4 H5 H6 H7 H8 state hh
-  exact ⟨(fun j hj=>H7 j (by omega)),rfl,rfl,hh.2⟩
+  exact ⟨rfl,rfl,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
 (

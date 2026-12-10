@@ -22,6 +22,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Data_structures.priority_queue.priorit
   proof_of_build_safety_wit_1 := SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_auto.proof_of_build_safety_wit_1
   proof_of_build_safety_wit_2 := SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_auto.proof_of_build_safety_wit_2
   proof_of_build_safety_wit_3 := SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_auto.proof_of_build_safety_wit_3
+  proof_of_build_safety_wit_4 := SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_auto.proof_of_build_safety_wit_4
   proof_of_build_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_auto.proof_of_build_partial_solve_wit_1
   proof_of_build_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_auto.proof_of_build_partial_solve_wit_2
   proof_of_pop_safety_wit_1 := SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_auto.proof_of_pop_safety_wit_1
@@ -59,6 +60,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Data_structures.priority_queue.priorit
   proof_of_heap_sort_safety_wit_2 := SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_auto.proof_of_heap_sort_safety_wit_2
   proof_of_heap_sort_safety_wit_3 := SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_auto.proof_of_heap_sort_safety_wit_3
   proof_of_heap_sort_safety_wit_4 := SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_auto.proof_of_heap_sort_safety_wit_4
+  proof_of_heap_sort_safety_wit_5 := SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_auto.proof_of_heap_sort_safety_wit_5
   proof_of_heap_sort_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_auto.proof_of_heap_sort_partial_solve_wit_1
   proof_of_heap_sort_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_auto.proof_of_heap_sort_partial_solve_wit_2
   proof_of_heap_sort_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_auto.proof_of_heap_sort_partial_solve_wit_3

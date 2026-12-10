@@ -213,6 +213,24 @@ forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4
 noncomputable def solver_safety_wit_5 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH7 : (n = ((@Zlength Int) (source)))) (PreH8 : (((@Zlength Int) (target)) = n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (CountedPrefix source target i counts)) ,
+  (intArray.full ( &( "cnt" ) ) 26 counts)
+  ** (charArray.full s n source)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "oi" ) )) # Ptr |-> (oi))
+  ** ((( &( "oj" ) )) # Ptr |-> (oj))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray.full t n target)
+  ** (intArray.undef_full oi (2 * n))
+  ** (intArray.undef_full oj (2 * n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_6 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH7 : (n = ((@Zlength Int) (source)))) (PreH8 : (((@Zlength Int) (target)) = n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (CountedPrefix source target i counts)) ,
   (charArray.full t n target)
   ** (intArray.full ( &( "cnt" ) ) 26 ((@replace_Znth Int) (((Znth i source (0 : Int)) - 97)) (((Znth ((Znth i source (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)))
   ** (charArray.full s n source)
@@ -228,7 +246,7 @@ forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4
   “ (((Znth i target (0 : Int)) - 97) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth i target (0 : Int)) - 97)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH7 : (n = ((@Zlength Int) (source)))) (PreH8 : (((@Zlength Int) (target)) = n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (CountedPrefix source target i counts)) ,
   (charArray.full t n target)
@@ -246,7 +264,7 @@ forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4
   “ (97 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 97) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   (
 forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH7 : (n = ((@Zlength Int) (source)))) (PreH8 : (((@Zlength Int) (target)) = n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (CountedPrefix source target i counts)) ,
@@ -284,7 +302,7 @@ forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4
   “ ((INT_MIN) <= ((Znth ((Znth i target (0 : Int)) - 97) ((@replace_Znth Int) (((Znth i source (0 : Int)) - 97)) (((Znth ((Znth i source (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)) (0 : Int)) + 1)) ”
 )
 
-noncomputable def solver_safety_wit_7_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_8_split_goal_1 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH7 : (n = ((@Zlength Int) (source)))) (PreH8 : (((@Zlength Int) (target)) = n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (CountedPrefix source target i counts)) ,
   (intArray.full ( &( "cnt" ) ) 26 ((@replace_Znth Int) (((Znth i source (0 : Int)) - 97)) (((Znth ((Znth i source (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)))
@@ -301,7 +319,7 @@ forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4
 |--
   “ (((Znth ((Znth i target (0 : Int)) - 97) ((@replace_Znth Int) (((Znth i source (0 : Int)) - 97)) (((Znth ((Znth i source (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)) (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_7_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_8_split_goal_2 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH7 : (n = ((@Zlength Int) (source)))) (PreH8 : (((@Zlength Int) (target)) = n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (CountedPrefix source target i counts)) ,
   (intArray.full ( &( "cnt" ) ) 26 ((@replace_Znth Int) (((Znth i source (0 : Int)) - 97)) (((Znth ((Znth i source (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)))
@@ -318,7 +336,25 @@ forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4
 |--
   “ ((INT_MIN) <= ((Znth ((Znth i target (0 : Int)) - 97) ((@replace_Znth Int) (((Znth i source (0 : Int)) - 97)) (((Znth ((Znth i source (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)) (0 : Int)) + 1)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH7 : (n = ((@Zlength Int) (source)))) (PreH8 : (((@Zlength Int) (target)) = n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (CountedPrefix source target i counts)) ,
+  (intArray.full ( &( "cnt" ) ) 26 ((@replace_Znth Int) (((Znth i source (0 : Int)) - 97)) (((Znth ((Znth i source (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)))
+  ** (charArray.full t n target)
+  ** (charArray.full s n source)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "oi" ) )) # Ptr |-> (oi))
+  ** ((( &( "oj" ) )) # Ptr |-> (oj))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.undef_full oi (2 * n))
+  ** (intArray.undef_full oj (2 * n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH7 : (n = ((@Zlength Int) (source)))) (PreH8 : (((@Zlength Int) (target)) = n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (CountedPrefix source target i counts)) ,
   (intArray.full ( &( "cnt" ) ) 26 ((@replace_Znth Int) (((Znth i target (0 : Int)) - 97)) (((Znth ((Znth i target (0 : Int)) - 97) ((@replace_Znth Int) (((Znth i source (0 : Int)) - 97)) (((Znth ((Znth i source (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)) (0 : Int)) + 1)) (((@replace_Znth Int) (((Znth i source (0 : Int)) - 97)) (((Znth ((Znth i source (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)))))
@@ -336,7 +372,25 @@ forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH7 : (n = ((@Zlength Int) (source)))) (PreH8 : (((@Zlength Int) (target)) = n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (CountedPrefix source target i counts)) ,
+  (intArray.full ( &( "cnt" ) ) 26 ((@replace_Znth Int) (((Znth i target (0 : Int)) - 97)) (((Znth ((Znth i target (0 : Int)) - 97) ((@replace_Znth Int) (((Znth i source (0 : Int)) - 97)) (((Znth ((Znth i source (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)) (0 : Int)) + 1)) (((@replace_Znth Int) (((Znth i source (0 : Int)) - 97)) (((Znth ((Znth i source (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)))))
+  ** (charArray.full t n target)
+  ** (charArray.full s n source)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "oi" ) )) # Ptr |-> (oi))
+  ** ((( &( "oj" ) )) # Ptr |-> (oj))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.undef_full oi (2 * n))
+  ** (intArray.undef_full oj (2 * n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH7 : (n = ((@Zlength Int) (source)))) (PreH8 : (((@Zlength Int) (target)) = n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (CountedPrefix source target i counts)) ,
   ((( &( "c" ) )) # Int |->_)
@@ -354,7 +408,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (c : Int) ,
 forall (PreH1 : (Pre source target)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH6 : (n = ((@Zlength Int) (source)))) (PreH7 : (((@Zlength Int) (target)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c <= 26)) (PreH10 : (CountedPrefix source target n counts)) (PreH11 : (CountsEvenBefore counts c)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -372,7 +426,7 @@ forall (PreH1 : (Pre source target)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50)) (Pre
   “ (26 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 26) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (c : Int) ,
 forall (PreH1 : (c < 26)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH7 : (n = ((@Zlength Int) (source)))) (PreH8 : (((@Zlength Int) (target)) = n)) (PreH9 : ((0 : Int) <= c)) (PreH10 : (c <= 26)) (PreH11 : (CountedPrefix source target n counts)) (PreH12 : (CountsEvenBefore counts c)) ,
   (intArray.full ( &( "cnt" ) ) 26 counts)
@@ -390,7 +444,7 @@ forall (PreH1 : (c < 26)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH
   “ (((Znth c counts (0 : Int)) ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (c : Int) ,
 forall (PreH1 : (c < 26)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH7 : (n = ((@Zlength Int) (source)))) (PreH8 : (((@Zlength Int) (target)) = n)) (PreH9 : ((0 : Int) <= c)) (PreH10 : (c <= 26)) (PreH11 : (CountedPrefix source target n counts)) (PreH12 : (CountsEvenBefore counts c)) ,
   (intArray.full ( &( "cnt" ) ) 26 counts)
@@ -408,7 +462,7 @@ forall (PreH1 : (c < 26)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (c : Int) ,
 forall (PreH1 : (Pre source target)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50)) (PreH4 : (n = ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (target)) = n)) (PreH6 : ((0 : Int) <= c)) (PreH7 : (c < 26)) (PreH8 : (CountedPrefix source target n counts)) (PreH9 : (CombinedOddAt source target c)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -425,7 +479,7 @@ forall (PreH1 : (Pre source target)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50)) (Pre
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (c : Int) ,
 forall (PreH1 : (Pre source target)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50)) (PreH4 : (n = ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (target)) = n)) (PreH6 : ((0 : Int) <= c)) (PreH7 : (c < 26)) (PreH8 : (CountedPrefix source target n counts)) (PreH9 : (CombinedOddAt source target c)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -443,7 +497,7 @@ forall (PreH1 : (Pre source target)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50)) (Pre
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (c : Int) ,
 forall (PreH1 : (c < 26)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH7 : (n = ((@Zlength Int) (source)))) (PreH8 : (((@Zlength Int) (target)) = n)) (PreH9 : ((0 : Int) <= c)) (PreH10 : (c <= 26)) (PreH11 : (CountedPrefix source target n counts)) (PreH12 : (CountsEvenBefore counts c)) (PreH13 : ((Z.rem (Znth c counts (0 : Int)) 2) = (0 : Int))) ,
   (intArray.full ( &( "cnt" ) ) 26 counts)
@@ -461,7 +515,25 @@ forall (PreH1 : (c < 26)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH
   “ ((c + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) (c : Int) ,
+forall (PreH1 : (c < 26)) (PreH2 : (Pre source target)) (PreH3 : (2 <= n)) (PreH4 : (n <= 50)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH7 : (n = ((@Zlength Int) (source)))) (PreH8 : (((@Zlength Int) (target)) = n)) (PreH9 : ((0 : Int) <= c)) (PreH10 : (c <= 26)) (PreH11 : (CountedPrefix source target n counts)) (PreH12 : (CountsEvenBefore counts c)) (PreH13 : ((Z.rem (Znth c counts (0 : Int)) 2) = (0 : Int))) ,
+  (intArray.full ( &( "cnt" ) ) 26 counts)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "oi" ) )) # Ptr |-> (oi))
+  ** ((( &( "oj" ) )) # Ptr |-> (oj))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** (charArray.full s n source)
+  ** (charArray.full t n target)
+  ** (intArray.undef_full oi (2 * n))
+  ** (intArray.undef_full oj (2 * n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) ,
 forall (PreH1 : (Pre source target)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH6 : (n = ((@Zlength Int) (source)))) (PreH7 : (((@Zlength Int) (target)) = n)) (PreH8 : (CountedPrefix source target n counts)) (PreH9 : (CombinedEven source target)) ,
   ((( &( "m" ) )) # Int |->_)
@@ -479,7 +551,7 @@ forall (PreH1 : (Pre source target)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50)) (Pre
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (counts : (List Int)) ,
 forall (PreH1 : (Pre source target)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH6 : (n = ((@Zlength Int) (source)))) (PreH7 : (((@Zlength Int) (target)) = n)) (PreH8 : (CountedPrefix source target n counts)) (PreH9 : (CombinedEven source target)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -498,7 +570,7 @@ forall (PreH1 : (Pre source target)) (PreH2 : (2 <= n)) (PreH3 : (n <= 50)) (Pre
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (m : Int) ,
 forall (PreH1 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (Pre source target)) (PreH4 : (2 <= n)) (PreH5 : (n <= 50)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH8 : (n = ((@Zlength Int) (source)))) (PreH9 : (((@Zlength Int) (target)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= m)) (PreH13 : (m <= (2 * i))) (PreH14 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH15 : (OperationLists ops is js)) (PreH16 : (RepairState source target ss tt i ops)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -520,7 +592,7 @@ forall (PreH1 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH2 : (i <
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (m : Int) ,
 forall (PreH1 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (Pre source target)) (PreH4 : (2 <= n)) (PreH5 : (n <= 50)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH8 : (n = ((@Zlength Int) (source)))) (PreH9 : (((@Zlength Int) (target)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= m)) (PreH13 : (m <= (2 * i))) (PreH14 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH15 : (OperationLists ops is js)) (PreH16 : (RepairState source target ss tt i ops)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -542,7 +614,7 @@ forall (PreH1 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH2 : (i <
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : ((Znth j ss (0 : Int)) ≠ (Znth i ss (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (Pre source target)) (PreH4 : (2 <= n)) (PreH5 : (n <= 50)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH8 : (n = ((@Zlength Int) (source)))) (PreH9 : (((@Zlength Int) (target)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH15 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) j)) (PreH16 : ((0 : Int) <= m)) (PreH17 : (m <= (2 * i))) (PreH18 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH19 : (OperationLists ops is js)) (PreH20 : (RepairState source target ss tt i ops)) ,
   (charArray.full s n ss)
@@ -564,7 +636,29 @@ forall (PreH1 : ((Znth j ss (0 : Int)) ≠ (Znth i ss (0 : Int)))) (PreH2 : (j <
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
+forall (PreH1 : ((Znth j ss (0 : Int)) ≠ (Znth i ss (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (Pre source target)) (PreH4 : (2 <= n)) (PreH5 : (n <= 50)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH8 : (n = ((@Zlength Int) (source)))) (PreH9 : (((@Zlength Int) (target)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH15 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) j)) (PreH16 : ((0 : Int) <= m)) (PreH17 : (m <= (2 * i))) (PreH18 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH19 : (OperationLists ops is js)) (PreH20 : (RepairState source target ss tt i ops)) ,
+  (charArray.full s n ss)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "oi" ) )) # Ptr |-> (oi))
+  ** ((( &( "oj" ) )) # Ptr |-> (oj))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** (charArray.full t n tt)
+  ** (intArray.full oi m is)
+  ** (intArray.undef_seg oi m (2 * n))
+  ** (intArray.full oj m js)
+  ** (intArray.undef_seg oj m (2 * n))
+  ** (intArray.full ( &( "cnt" ) ) 26 counts)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_26 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : (j >= n)) (PreH3 : (Pre source target)) (PreH4 : (2 <= n)) (PreH5 : (n <= 50)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH8 : (n = ((@Zlength Int) (source)))) (PreH9 : (((@Zlength Int) (target)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH15 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) j)) (PreH16 : ((0 : Int) <= m)) (PreH17 : (m <= (2 * i))) (PreH18 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH19 : (OperationLists ops is js)) (PreH20 : (RepairState source target ss tt i ops)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -585,7 +679,7 @@ forall (PreH1 : (j < n)) (PreH2 : (j >= n)) (PreH3 : (Pre source target)) (PreH4
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) j)) (PreH17 : ((0 : Int) <= m)) (PreH18 : (m <= (2 * i))) (PreH19 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH20 : (OperationLists ops is js)) (PreH21 : (RepairState source target ss tt i ops)) ,
   (charArray.full s n ss)
@@ -606,7 +700,7 @@ forall (PreH1 : (j >= n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int)
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) j)) (PreH17 : ((0 : Int) <= m)) (PreH18 : (m <= (2 * i))) (PreH19 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH20 : (OperationLists ops is js)) (PreH21 : (RepairState source target ss tt i ops)) ,
   (charArray.full t n ((@replace_Znth Int) (i) ((Znth j ss (0 : Int))) (tt)))
@@ -629,7 +723,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int))
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_29 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) j)) (PreH17 : ((0 : Int) <= m)) (PreH18 : (m <= (2 * i))) (PreH19 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH20 : (OperationLists ops is js)) (PreH21 : (RepairState source target ss tt i ops)) ,
   (charArray.full t n ((@replace_Znth Int) (i) ((Znth j ss (0 : Int))) (tt)))
@@ -652,7 +746,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_30 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) j)) (PreH17 : ((0 : Int) <= m)) (PreH18 : (m <= (2 * i))) (PreH19 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH20 : (OperationLists ops is js)) (PreH21 : (RepairState source target ss tt i ops)) ,
   (intArray.full oi (m + 1) (is ++ ((j + 1) :: (@List.nil Int))))
@@ -675,7 +769,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) j)) (PreH17 : ((0 : Int) <= m)) (PreH18 : (m <= (2 * i))) (PreH19 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH20 : (OperationLists ops is js)) (PreH21 : (RepairState source target ss tt i ops)) ,
   (intArray.full oi (m + 1) (is ++ ((j + 1) :: (@List.nil Int))))
@@ -698,7 +792,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) j)) (PreH17 : ((0 : Int) <= m)) (PreH18 : (m <= (2 * i))) (PreH19 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH20 : (OperationLists ops is js)) (PreH21 : (RepairState source target ss tt i ops)) ,
   (intArray.full oj (m + 1) (js ++ ((i + 1) :: (@List.nil Int))))
@@ -721,7 +815,30 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int))
   “ ((m + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (m + 1)) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_33 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
+forall (PreH1 : (j < n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) j)) (PreH17 : ((0 : Int) <= m)) (PreH18 : (m <= (2 * i))) (PreH19 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH20 : (OperationLists ops is js)) (PreH21 : (RepairState source target ss tt i ops)) ,
+  (intArray.full oj (m + 1) (js ++ ((i + 1) :: (@List.nil Int))))
+  ** (intArray.undef_seg oj (m + 1) (2 * n))
+  ** (intArray.full oi (m + 1) (is ++ ((j + 1) :: (@List.nil Int))))
+  ** (intArray.undef_seg oi (m + 1) (2 * n))
+  ** (charArray.full t n ((@replace_Znth Int) (i) ((Znth j ss (0 : Int))) (tt)))
+  ** (charArray.full s n ((@replace_Znth Int) (j) ((Znth i tt (0 : Int))) (ss)))
+  ** ((( &( "tmp" ) )) # Char |-> ((Znth j ss (0 : Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "oi" ) )) # Ptr |-> (oi))
+  ** ((( &( "oj" ) )) # Ptr |-> (oj))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** (intArray.full ( &( "cnt" ) ) 26 counts)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_34 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (Pre source target)) (PreH4 : (2 <= n)) (PreH5 : (n <= 50)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH8 : (n = ((@Zlength Int) (source)))) (PreH9 : (((@Zlength Int) (target)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH15 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) j)) (PreH16 : ((0 : Int) <= m)) (PreH17 : (m <= (2 * i))) (PreH18 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH19 : (OperationLists ops is js)) (PreH20 : (RepairState source target ss tt i ops)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -743,7 +860,7 @@ forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (Pre source target)) (PreH
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_35 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (Pre source target)) (PreH4 : (2 <= n)) (PreH5 : (n <= 50)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH8 : (n = ((@Zlength Int) (source)))) (PreH9 : (((@Zlength Int) (target)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH15 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) j)) (PreH16 : ((0 : Int) <= m)) (PreH17 : (m <= (2 * i))) (PreH18 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH19 : (OperationLists ops is js)) (PreH20 : (RepairState source target ss tt i ops)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -765,7 +882,7 @@ forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (Pre source target)) (PreH
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_36 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : ((Znth j tt (0 : Int)) ≠ (Znth i ss (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (Pre source target)) (PreH4 : (2 <= n)) (PreH5 : (n <= 50)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH8 : (n = ((@Zlength Int) (source)))) (PreH9 : (((@Zlength Int) (target)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH15 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH16 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH17 : ((0 : Int) <= m)) (PreH18 : (m <= (2 * i))) (PreH19 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH20 : (OperationLists ops is js)) (PreH21 : (RepairState source target ss tt i ops)) ,
   (charArray.full s n ss)
@@ -787,7 +904,29 @@ forall (PreH1 : ((Znth j tt (0 : Int)) ≠ (Znth i ss (0 : Int)))) (PreH2 : (j <
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_37 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
+forall (PreH1 : ((Znth j tt (0 : Int)) ≠ (Znth i ss (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (Pre source target)) (PreH4 : (2 <= n)) (PreH5 : (n <= 50)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH8 : (n = ((@Zlength Int) (source)))) (PreH9 : (((@Zlength Int) (target)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH15 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH16 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH17 : ((0 : Int) <= m)) (PreH18 : (m <= (2 * i))) (PreH19 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH20 : (OperationLists ops is js)) (PreH21 : (RepairState source target ss tt i ops)) ,
+  (charArray.full s n ss)
+  ** (charArray.full t n tt)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "oi" ) )) # Ptr |-> (oi))
+  ** ((( &( "oj" ) )) # Ptr |-> (oj))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** (intArray.full oi m is)
+  ** (intArray.undef_seg oi m (2 * n))
+  ** (intArray.full oj m js)
+  ** (intArray.undef_seg oj m (2 * n))
+  ** (intArray.full ( &( "cnt" ) ) 26 counts)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_38 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : (j >= n)) (PreH3 : (Pre source target)) (PreH4 : (2 <= n)) (PreH5 : (n <= 50)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH8 : (n = ((@Zlength Int) (source)))) (PreH9 : (((@Zlength Int) (target)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH15 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH16 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH17 : ((0 : Int) <= m)) (PreH18 : (m <= (2 * i))) (PreH19 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH20 : (OperationLists ops is js)) (PreH21 : (RepairState source target ss tt i ops)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -808,7 +947,7 @@ forall (PreH1 : (j < n)) (PreH2 : (j >= n)) (PreH3 : (Pre source target)) (PreH4
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_32 : Prop :=
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
   (charArray.full s n ss)
@@ -829,7 +968,7 @@ forall (PreH1 : (j >= n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_33 : Prop :=
+noncomputable def solver_safety_wit_40 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (Pre source target)) (PreH4 : (2 <= n)) (PreH5 : (n <= 50)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH8 : (n = ((@Zlength Int) (source)))) (PreH9 : (((@Zlength Int) (target)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH15 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH16 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH17 : ((0 : Int) <= m)) (PreH18 : (m <= (2 * i))) (PreH19 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH20 : (OperationLists ops is js)) (PreH21 : (RepairState source target ss tt i ops)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -850,7 +989,7 @@ forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (Pre source target)) (PreH
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def solver_safety_wit_34 : Prop :=
+noncomputable def solver_safety_wit_41 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (Pre source target)) (PreH4 : (2 <= n)) (PreH5 : (n <= 50)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH8 : (n = ((@Zlength Int) (source)))) (PreH9 : (((@Zlength Int) (target)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= j)) (PreH13 : (j <= n)) (PreH14 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH15 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH16 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH17 : ((0 : Int) <= m)) (PreH18 : (m <= (2 * i))) (PreH19 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH20 : (OperationLists ops is js)) (PreH21 : (RepairState source target ss tt i ops)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -872,7 +1011,7 @@ forall (PreH1 : (j >= n)) (PreH2 : (j >= n)) (PreH3 : (Pre source target)) (PreH
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_35 : Prop :=
+noncomputable def solver_safety_wit_42 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
   (charArray.full t n ((@replace_Znth Int) (j) ((Znth j ss (0 : Int))) (tt)))
@@ -895,7 +1034,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int))
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_36 : Prop :=
+noncomputable def solver_safety_wit_43 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
   (charArray.full t n ((@replace_Znth Int) (j) ((Znth j ss (0 : Int))) (tt)))
@@ -918,7 +1057,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_44 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
   (intArray.full oi (m + 1) (is ++ ((j + 1) :: (@List.nil Int))))
@@ -941,7 +1080,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int))
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_38 : Prop :=
+noncomputable def solver_safety_wit_45 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
   (intArray.full oi (m + 1) (is ++ ((j + 1) :: (@List.nil Int))))
@@ -964,7 +1103,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_39 : Prop :=
+noncomputable def solver_safety_wit_46 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
   (intArray.full oj (m + 1) (js ++ ((j + 1) :: (@List.nil Int))))
@@ -987,7 +1126,30 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int))
   “ ((m + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (m + 1)) ”
 
-noncomputable def solver_safety_wit_40 : Prop :=
+noncomputable def solver_safety_wit_47 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
+forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
+  (intArray.full oj (m + 1) (js ++ ((j + 1) :: (@List.nil Int))))
+  ** (intArray.undef_seg oj (m + 1) (2 * n))
+  ** (intArray.full oi (m + 1) (is ++ ((j + 1) :: (@List.nil Int))))
+  ** (intArray.undef_seg oi (m + 1) (2 * n))
+  ** (charArray.full t n ((@replace_Znth Int) (j) ((Znth j ss (0 : Int))) (tt)))
+  ** (charArray.full s n ((@replace_Znth Int) (j) ((Znth j tt (0 : Int))) (ss)))
+  ** ((( &( "tmp" ) )) # Char |-> ((Znth j ss (0 : Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "oi" ) )) # Ptr |-> (oi))
+  ** ((( &( "oj" ) )) # Ptr |-> (oj))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** (intArray.full ( &( "cnt" ) ) 26 counts)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_48 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
   (charArray.full t n ((@replace_Znth Int) (i) ((Znth j ((@replace_Znth Int) (j) ((Znth j tt (0 : Int))) (ss)) (0 : Int))) (((@replace_Znth Int) (j) ((Znth j ss (0 : Int))) (tt)))))
@@ -1010,7 +1172,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int))
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_41 : Prop :=
+noncomputable def solver_safety_wit_49 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
   (charArray.full t n ((@replace_Znth Int) (i) ((Znth j ((@replace_Znth Int) (j) ((Znth j tt (0 : Int))) (ss)) (0 : Int))) (((@replace_Znth Int) (j) ((Znth j ss (0 : Int))) (tt)))))
@@ -1033,7 +1195,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_42 : Prop :=
+noncomputable def solver_safety_wit_50 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
   (intArray.full oi ((m + 1) + 1) ((is ++ ((j + 1) :: (@List.nil Int))) ++ ((j + 1) :: (@List.nil Int))))
@@ -1056,7 +1218,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_43 : Prop :=
+noncomputable def solver_safety_wit_51 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
   (intArray.full oi ((m + 1) + 1) ((is ++ ((j + 1) :: (@List.nil Int))) ++ ((j + 1) :: (@List.nil Int))))
@@ -1079,7 +1241,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_44 : Prop :=
+noncomputable def solver_safety_wit_52 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
   (intArray.full oj ((m + 1) + 1) ((js ++ ((j + 1) :: (@List.nil Int))) ++ ((i + 1) :: (@List.nil Int))))
@@ -1102,7 +1264,30 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int))
   “ (((m + 1) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((m + 1) + 1)) ”
 
-noncomputable def solver_safety_wit_45 : Prop :=
+noncomputable def solver_safety_wit_53 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
+forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
+  (intArray.full oj ((m + 1) + 1) ((js ++ ((j + 1) :: (@List.nil Int))) ++ ((i + 1) :: (@List.nil Int))))
+  ** (intArray.undef_seg oj ((m + 1) + 1) (2 * n))
+  ** (intArray.full oi ((m + 1) + 1) ((is ++ ((j + 1) :: (@List.nil Int))) ++ ((j + 1) :: (@List.nil Int))))
+  ** (intArray.undef_seg oi ((m + 1) + 1) (2 * n))
+  ** (charArray.full t n ((@replace_Znth Int) (i) ((Znth j ((@replace_Znth Int) (j) ((Znth j tt (0 : Int))) (ss)) (0 : Int))) (((@replace_Znth Int) (j) ((Znth j ss (0 : Int))) (tt)))))
+  ** (charArray.full s n ((@replace_Znth Int) (j) ((Znth i ((@replace_Znth Int) (j) ((Znth j ss (0 : Int))) (tt)) (0 : Int))) (((@replace_Znth Int) (j) ((Znth j tt (0 : Int))) (ss)))))
+  ** ((( &( "tmp" ) )) # Char |-> ((Znth j ((@replace_Znth Int) (j) ((Znth j tt (0 : Int))) (ss)) (0 : Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "oi" ) )) # Ptr |-> (oi))
+  ** ((( &( "oj" ) )) # Ptr |-> (oj))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "m" ) )) # Int |-> ((m + 1)))
+  ** (intArray.full ( &( "cnt" ) ) 26 counts)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_54 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
   (intArray.full oj ((m + 1) + 1) ((js ++ ((j + 1) :: (@List.nil Int))) ++ ((i + 1) :: (@List.nil Int))))
@@ -1123,7 +1308,28 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_46 : Prop :=
+noncomputable def solver_safety_wit_55 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
+forall (PreH1 : (j < n)) (PreH2 : ((Znth j tt (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) n)) (PreH17 : (NoValueInRange tt (Znth i ss (0 : Int)) (i + 1) j)) (PreH18 : ((0 : Int) <= m)) (PreH19 : (m <= (2 * i))) (PreH20 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH21 : (OperationLists ops is js)) (PreH22 : (RepairState source target ss tt i ops)) ,
+  (intArray.full oj ((m + 1) + 1) ((js ++ ((j + 1) :: (@List.nil Int))) ++ ((i + 1) :: (@List.nil Int))))
+  ** (intArray.undef_seg oj ((m + 1) + 1) (2 * n))
+  ** (intArray.full oi ((m + 1) + 1) ((is ++ ((j + 1) :: (@List.nil Int))) ++ ((j + 1) :: (@List.nil Int))))
+  ** (intArray.undef_seg oi ((m + 1) + 1) (2 * n))
+  ** (charArray.full t n ((@replace_Znth Int) (i) ((Znth j ((@replace_Znth Int) (j) ((Znth j tt (0 : Int))) (ss)) (0 : Int))) (((@replace_Znth Int) (j) ((Znth j ss (0 : Int))) (tt)))))
+  ** (charArray.full s n ((@replace_Znth Int) (j) ((Znth i ((@replace_Znth Int) (j) ((Znth j ss (0 : Int))) (tt)) (0 : Int))) (((@replace_Znth Int) (j) ((Znth j tt (0 : Int))) (ss)))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "oi" ) )) # Ptr |-> (oi))
+  ** ((( &( "oj" ) )) # Ptr |-> (oj))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "m" ) )) # Int |-> (((m + 1) + 1)))
+  ** (intArray.full ( &( "cnt" ) ) 26 counts)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_56 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (m : Int) ,
 forall (PreH1 : ((Znth i ss (0 : Int)) = (Znth i tt (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (Pre source target)) (PreH4 : (2 <= n)) (PreH5 : (n <= 50)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH8 : (n = ((@Zlength Int) (source)))) (PreH9 : (((@Zlength Int) (target)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= m)) (PreH13 : (m <= (2 * i))) (PreH14 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH15 : (OperationLists ops is js)) (PreH16 : (RepairState source target ss tt i ops)) ,
   (charArray.full t n tt)
@@ -1144,7 +1350,28 @@ forall (PreH1 : ((Znth i ss (0 : Int)) = (Znth i tt (0 : Int)))) (PreH2 : (i < n
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_47 : Prop :=
+noncomputable def solver_safety_wit_57 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (m : Int) ,
+forall (PreH1 : ((Znth i ss (0 : Int)) = (Znth i tt (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (Pre source target)) (PreH4 : (2 <= n)) (PreH5 : (n <= 50)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH8 : (n = ((@Zlength Int) (source)))) (PreH9 : (((@Zlength Int) (target)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= m)) (PreH13 : (m <= (2 * i))) (PreH14 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH15 : (OperationLists ops is js)) (PreH16 : (RepairState source target ss tt i ops)) ,
+  (charArray.full t n tt)
+  ** (charArray.full s n ss)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "oi" ) )) # Ptr |-> (oi))
+  ** ((( &( "oj" ) )) # Ptr |-> (oj))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** (intArray.full oi m is)
+  ** (intArray.undef_seg oi m (2 * n))
+  ** (intArray.full oj m js)
+  ** (intArray.undef_seg oj m (2 * n))
+  ** (intArray.full ( &( "cnt" ) ) 26 counts)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_58 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) j)) (PreH17 : ((0 : Int) <= m)) (PreH18 : (m <= (2 * i))) (PreH19 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH20 : (OperationLists ops is js)) (PreH21 : (RepairState source target ss tt i ops)) ,
   (intArray.full oj (m + 1) (js ++ ((i + 1) :: (@List.nil Int))))
@@ -1164,6 +1391,27 @@ forall (PreH1 : (j < n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int))
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_59 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (oi : Int) (oj : Int) (ss : (List Int)) (tt : (List Int)) (ops : (List (Int × Int))) (is : (List Int)) (js : (List Int)) (counts : (List Int)) (i : Int) (j : Int) (m : Int) ,
+forall (PreH1 : (j < n)) (PreH2 : ((Znth j ss (0 : Int)) = (Znth i ss (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (Pre source target)) (PreH5 : (2 <= n)) (PreH6 : (n <= 50)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k ss (0 : Int))) ∧ ((Znth k ss (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k tt (0 : Int))) ∧ ((Znth k tt (0 : Int)) <= 122)))) (PreH9 : (n = ((@Zlength Int) (source)))) (PreH10 : (((@Zlength Int) (target)) = n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((Znth i ss (0 : Int)) ≠ (Znth i tt (0 : Int)))) (PreH16 : (NoValueInRange ss (Znth i ss (0 : Int)) (i + 1) j)) (PreH17 : ((0 : Int) <= m)) (PreH18 : (m <= (2 * i))) (PreH19 : (m = ((@Zlength (Int × Int)) (ops)))) (PreH20 : (OperationLists ops is js)) (PreH21 : (RepairState source target ss tt i ops)) ,
+  (intArray.full oj (m + 1) (js ++ ((i + 1) :: (@List.nil Int))))
+  ** (intArray.undef_seg oj (m + 1) (2 * n))
+  ** (intArray.full oi (m + 1) (is ++ ((j + 1) :: (@List.nil Int))))
+  ** (intArray.undef_seg oi (m + 1) (2 * n))
+  ** (charArray.full t n ((@replace_Znth Int) (i) ((Znth j ss (0 : Int))) (tt)))
+  ** (charArray.full s n ((@replace_Znth Int) (j) ((Znth i tt (0 : Int))) (ss)))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "oi" ) )) # Ptr |-> (oi))
+  ** ((( &( "oj" ) )) # Ptr |-> (oj))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "m" ) )) # Int |-> ((m + 1)))
+  ** (intArray.full ( &( "cnt" ) ) 26 counts)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -3143,7 +3391,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_3 : solver_safety_wit_3
   proof_of_solver_safety_wit_5 : solver_safety_wit_5
   proof_of_solver_safety_wit_6 : solver_safety_wit_6
-  proof_of_solver_safety_wit_8 : solver_safety_wit_8
+  proof_of_solver_safety_wit_7 : solver_safety_wit_7
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
@@ -3183,6 +3431,18 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_45 : solver_safety_wit_45
   proof_of_solver_safety_wit_46 : solver_safety_wit_46
   proof_of_solver_safety_wit_47 : solver_safety_wit_47
+  proof_of_solver_safety_wit_48 : solver_safety_wit_48
+  proof_of_solver_safety_wit_49 : solver_safety_wit_49
+  proof_of_solver_safety_wit_50 : solver_safety_wit_50
+  proof_of_solver_safety_wit_51 : solver_safety_wit_51
+  proof_of_solver_safety_wit_52 : solver_safety_wit_52
+  proof_of_solver_safety_wit_53 : solver_safety_wit_53
+  proof_of_solver_safety_wit_54 : solver_safety_wit_54
+  proof_of_solver_safety_wit_55 : solver_safety_wit_55
+  proof_of_solver_safety_wit_56 : solver_safety_wit_56
+  proof_of_solver_safety_wit_57 : solver_safety_wit_57
+  proof_of_solver_safety_wit_58 : solver_safety_wit_58
+  proof_of_solver_safety_wit_59 : solver_safety_wit_59
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -3215,7 +3475,7 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_30 : solver_partial_solve_wit_30
   proof_of_solver_partial_solve_wit_31 : solver_partial_solve_wit_31
   proof_of_solver_safety_wit_4 : solver_safety_wit_4
-  proof_of_solver_safety_wit_7 : solver_safety_wit_7
+  proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

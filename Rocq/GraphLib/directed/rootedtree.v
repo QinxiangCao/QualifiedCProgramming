@@ -4,9 +4,7 @@ Require Import GraphLib.reachable.reachable_basic.
 Require Import GraphLib.reachable.reachable_restricted.
 Require Import GraphLib.Syntax.
 Require Import SetsClass.SetsClass.
-Require Import Coq.Logic.Classical.
-Require Import Coq.Lists.List.
-Require Import Lia.
+From Stdlib Require Import Classical List Lia.
 
 Class Forest (G V E : Type)
   {pg : Graph G V E} {gv : GValid G}

@@ -184,6 +184,9 @@ def load_proving_context(
 
 def prepare_groups(context: ProvingContext) -> list[dict[str, Any]]:
     """Copy current inputs, then write each owner's handoff. History stays read-only."""
+    if getattr(context, "backend", None) == "isabelle":
+        from isabelle_backend.proving import prepare
+        return prepare(context)
     context.directory.mkdir(parents=True, exist_ok=True)
     context.report_directory.mkdir(parents=True, exist_ok=True)
     for group in context.groups:
@@ -283,6 +286,9 @@ def _manual_errors(seed: Manual, candidate: Manual, group: dict[str, Any], compl
 
 def validate_group(context: ProvingContext, group_id: str, *, complete: bool = True) -> dict[str, Any]:
     """Use one ownership/safety check for development, exact delivery, and merge."""
+    if getattr(context, "backend", None) == "isabelle":
+        from isabelle_backend.proving import validate
+        return validate(context, group_id, complete=complete)
     group = next((item for item in context.groups if item["id"] == group_id), None)
     if group is None:
         return {"errors": [f"unknown current group: {group_id}"], "recoverable": False, "group": None}
@@ -325,6 +331,9 @@ def validate_group(context: ProvingContext, group_id: str, *, complete: bool = T
 
 def merge_groups(context: ProvingContext) -> dict[str, Any]:
     """Validate every current delivery once, then concatenate accepted spans."""
+    if getattr(context, "backend", None) == "isabelle":
+        from isabelle_backend.proving import merge
+        return merge(context)
     errors: list[str] = list(context.library_model.errors) if context.library_model else []
     group_errors: dict[str, list[str]] = {}
     replacements: dict[str, str] = {}

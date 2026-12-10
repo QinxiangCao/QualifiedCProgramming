@@ -832,7 +832,7 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_25_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_48_split_goal_1 : solver_safety_wit_48_split_goal_1.
+Lemma proof_of_solver_safety_wit_50_split_goal_1 : solver_safety_wit_50_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: (dump_pre_spatial;
@@ -845,7 +845,7 @@ Proof.
    nia).
 Qed.
 
-Lemma proof_of_solver_safety_wit_48_split_goal_2 : solver_safety_wit_48_split_goal_2.
+Lemma proof_of_solver_safety_wit_50_split_goal_2 : solver_safety_wit_50_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: (dump_pre_spatial;
@@ -858,44 +858,11 @@ Proof.
    nia).
 Qed.
 
-Lemma proof_of_solver_safety_wit_48 : solver_safety_wit_48.
+Lemma proof_of_solver_safety_wit_50 : solver_safety_wit_50.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_48_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_48_split_goal_2.
-Qed.
-
-Lemma proof_of_solver_safety_wit_49_split_goal_1 : solver_safety_wit_49_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: (dump_pre_spatial;
-   unfold QueryArithmeticSafe in *;
-   repeat match goal with
-   | H : ?v = RectLookup _ _ _ _ _ _ |- _ => rewrite <- H in *; clear H
-   end;
-   cbn beta zeta in *;
-   change (retval <= 4000000000000) in PreH9;
-   nia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_49_split_goal_2 : solver_safety_wit_49_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: (dump_pre_spatial;
-   unfold QueryArithmeticSafe in *;
-   repeat match goal with
-   | H : ?v = RectLookup _ _ _ _ _ _ |- _ => rewrite <- H in *; clear H
-   end;
-   cbn beta zeta in *;
-   change (retval <= 4000000000000) in PreH9;
-   nia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_49 : solver_safety_wit_49.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_49_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_49_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_50_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_50_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_safety_wit_51_split_goal_1 : solver_safety_wit_51_split_goal_1.
@@ -929,39 +896,6 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_safety_wit_51_split_goal_1.
   - Goal_apply proof_of_solver_safety_wit_51_split_goal_2.
-Qed.
-
-Lemma proof_of_solver_safety_wit_52_split_goal_1 : solver_safety_wit_52_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: (dump_pre_spatial;
-   unfold QueryArithmeticSafe in *;
-   repeat match goal with
-   | H : ?v = RectLookup _ _ _ _ _ _ |- _ => rewrite <- H in *; clear H
-   end;
-   cbn beta zeta in *;
-   change (retval <= 4000000000000) in PreH9;
-   nia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_52_split_goal_2 : solver_safety_wit_52_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: (dump_pre_spatial;
-   unfold QueryArithmeticSafe in *;
-   repeat match goal with
-   | H : ?v = RectLookup _ _ _ _ _ _ |- _ => rewrite <- H in *; clear H
-   end;
-   cbn beta zeta in *;
-   change (retval <= 4000000000000) in PreH9;
-   nia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_52 : solver_safety_wit_52.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_52_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_52_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_safety_wit_53_split_goal_1 : solver_safety_wit_53_split_goal_1.
@@ -1028,6 +962,72 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_safety_wit_54_split_goal_1.
   - Goal_apply proof_of_solver_safety_wit_54_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_55_split_goal_1 : solver_safety_wit_55_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: (dump_pre_spatial;
+   unfold QueryArithmeticSafe in *;
+   repeat match goal with
+   | H : ?v = RectLookup _ _ _ _ _ _ |- _ => rewrite <- H in *; clear H
+   end;
+   cbn beta zeta in *;
+   change (retval <= 4000000000000) in PreH9;
+   nia).
+Qed.
+
+Lemma proof_of_solver_safety_wit_55_split_goal_2 : solver_safety_wit_55_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: (dump_pre_spatial;
+   unfold QueryArithmeticSafe in *;
+   repeat match goal with
+   | H : ?v = RectLookup _ _ _ _ _ _ |- _ => rewrite <- H in *; clear H
+   end;
+   cbn beta zeta in *;
+   change (retval <= 4000000000000) in PreH9;
+   nia).
+Qed.
+
+Lemma proof_of_solver_safety_wit_55 : solver_safety_wit_55.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_55_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_55_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_56_split_goal_1 : solver_safety_wit_56_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: (dump_pre_spatial;
+   unfold QueryArithmeticSafe in *;
+   repeat match goal with
+   | H : ?v = RectLookup _ _ _ _ _ _ |- _ => rewrite <- H in *; clear H
+   end;
+   cbn beta zeta in *;
+   change (retval <= 4000000000000) in PreH9;
+   nia).
+Qed.
+
+Lemma proof_of_solver_safety_wit_56_split_goal_2 : solver_safety_wit_56_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: (dump_pre_spatial;
+   unfold QueryArithmeticSafe in *;
+   repeat match goal with
+   | H : ?v = RectLookup _ _ _ _ _ _ |- _ => rewrite <- H in *; clear H
+   end;
+   cbn beta zeta in *;
+   change (retval <= 4000000000000) in PreH9;
+   nia).
+Qed.
+
+Lemma proof_of_solver_safety_wit_56 : solver_safety_wit_56.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_56_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_56_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.

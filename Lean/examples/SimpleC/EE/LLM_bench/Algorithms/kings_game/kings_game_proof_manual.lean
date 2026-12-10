@@ -61,37 +61,12 @@ theorem proof_of_swap_ministers_return_wit_1 : swap_ministers_return_wit_1 := by
     (by rw [flat_ministers_Zlength__flat_bubble flat ps PreH8, PreH7]) ⟨PreH1, PreH2⟩ ⟨PreH3, PreH4⟩
   entailer!
 
-theorem proof_of_kings_game_safety_wit_28_split_goal_1 : kings_game_safety_wit_28_split_goal_1 := by
-  unfold kings_game_safety_wit_28_split_goal_1
-  intro input_flat input ministers_pre n_pre king_left_pre king_right_pre ans_pre flat_cur cur pass j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 fresh20 fresh21 fresh22 fresh23 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 fresh30 fresh31 fresh32 fresh33 PreH18 PreH19 PreH20
-  have PreH10 : (MinisterHandsBound input) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
-  have PreH17 : (MinisterHandsBound cur) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
-  have hb := flat_minister_product_bounds__flat_bubble flat_cur cur (j+1) PreH16 PreH17 ⟨by omega, by omega⟩
-  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
-
-theorem proof_of_kings_game_safety_wit_28_split_goal_2 : kings_game_safety_wit_28_split_goal_2 := by
-  unfold kings_game_safety_wit_28_split_goal_2
-  intro input_flat input ministers_pre n_pre king_left_pre king_right_pre ans_pre flat_cur cur pass j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 fresh20 fresh21 fresh22 fresh23 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 fresh30 fresh31 fresh32 fresh33 PreH18 PreH19 PreH20
-  have PreH10 : (MinisterHandsBound input) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
-  have PreH17 : (MinisterHandsBound cur) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
-  have hb := flat_minister_product_bounds__flat_bubble flat_cur cur (j+1) PreH16 PreH17 ⟨by omega, by omega⟩
-  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
-
-theorem proof_of_kings_game_safety_wit_28 : kings_game_safety_wit_28 := by
-  unfold kings_game_safety_wit_28
-  right
-  intro input_flat input ministers_pre n_pre king_left_pre king_right_pre ans_pre flat_cur cur pass j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 fresh20 fresh21 fresh22 fresh23 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 fresh30 fresh31 fresh32 fresh33 PreH18 PreH19 PreH20
-  have PreH10 : (MinisterHandsBound input) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
-  have PreH17 : (MinisterHandsBound cur) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
-  have hb := flat_minister_product_bounds__flat_bubble flat_cur cur (j+1) PreH16 PreH17 ⟨by omega, by omega⟩
-  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
-
 theorem proof_of_kings_game_safety_wit_29_split_goal_1 : kings_game_safety_wit_29_split_goal_1 := by
   unfold kings_game_safety_wit_29_split_goal_1
   intro input_flat input ministers_pre n_pre king_left_pre king_right_pre ans_pre flat_cur cur pass j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 fresh20 fresh21 fresh22 fresh23 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 fresh30 fresh31 fresh32 fresh33 PreH18 PreH19 PreH20
   have PreH10 : (MinisterHandsBound input) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
   have PreH17 : (MinisterHandsBound cur) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
-  have hb := flat_minister_product_bounds__flat_bubble flat_cur cur j PreH16 PreH17 ⟨by omega, by omega⟩
+  have hb := flat_minister_product_bounds__flat_bubble flat_cur cur (j+1) PreH16 PreH17 ⟨by omega, by omega⟩
   split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
 
 theorem proof_of_kings_game_safety_wit_29_split_goal_2 : kings_game_safety_wit_29_split_goal_2 := by
@@ -99,11 +74,36 @@ theorem proof_of_kings_game_safety_wit_29_split_goal_2 : kings_game_safety_wit_2
   intro input_flat input ministers_pre n_pre king_left_pre king_right_pre ans_pre flat_cur cur pass j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 fresh20 fresh21 fresh22 fresh23 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 fresh30 fresh31 fresh32 fresh33 PreH18 PreH19 PreH20
   have PreH10 : (MinisterHandsBound input) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
   have PreH17 : (MinisterHandsBound cur) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
-  have hb := flat_minister_product_bounds__flat_bubble flat_cur cur j PreH16 PreH17 ⟨by omega, by omega⟩
+  have hb := flat_minister_product_bounds__flat_bubble flat_cur cur (j+1) PreH16 PreH17 ⟨by omega, by omega⟩
   split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
 
 theorem proof_of_kings_game_safety_wit_29 : kings_game_safety_wit_29 := by
   unfold kings_game_safety_wit_29
+  right
+  intro input_flat input ministers_pre n_pre king_left_pre king_right_pre ans_pre flat_cur cur pass j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 fresh20 fresh21 fresh22 fresh23 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 fresh30 fresh31 fresh32 fresh33 PreH18 PreH19 PreH20
+  have PreH10 : (MinisterHandsBound input) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
+  have PreH17 : (MinisterHandsBound cur) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
+  have hb := flat_minister_product_bounds__flat_bubble flat_cur cur (j+1) PreH16 PreH17 ⟨by omega, by omega⟩
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_kings_game_safety_wit_30_split_goal_1 : kings_game_safety_wit_30_split_goal_1 := by
+  unfold kings_game_safety_wit_30_split_goal_1
+  intro input_flat input ministers_pre n_pre king_left_pre king_right_pre ans_pre flat_cur cur pass j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 fresh20 fresh21 fresh22 fresh23 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 fresh30 fresh31 fresh32 fresh33 PreH18 PreH19 PreH20
+  have PreH10 : (MinisterHandsBound input) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
+  have PreH17 : (MinisterHandsBound cur) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
+  have hb := flat_minister_product_bounds__flat_bubble flat_cur cur j PreH16 PreH17 ⟨by omega, by omega⟩
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_kings_game_safety_wit_30_split_goal_2 : kings_game_safety_wit_30_split_goal_2 := by
+  unfold kings_game_safety_wit_30_split_goal_2
+  intro input_flat input ministers_pre n_pre king_left_pre king_right_pre ans_pre flat_cur cur pass j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 fresh20 fresh21 fresh22 fresh23 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 fresh30 fresh31 fresh32 fresh33 PreH18 PreH19 PreH20
+  have PreH10 : (MinisterHandsBound input) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
+  have PreH17 : (MinisterHandsBound cur) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)
+  have hb := flat_minister_product_bounds__flat_bubble flat_cur cur j PreH16 PreH17 ⟨by omega, by omega⟩
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_kings_game_safety_wit_30 : kings_game_safety_wit_30 := by
+  unfold kings_game_safety_wit_30
   right
   intro input_flat input ministers_pre n_pre king_left_pre king_right_pre ans_pre flat_cur cur pass j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 fresh20 fresh21 fresh22 fresh23 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 fresh30 fresh31 fresh32 fresh33 PreH18 PreH19 PreH20
   have PreH10 : (MinisterHandsBound input) := hands_from_forall _ (by assumption) (by assumption) (by assumption) (by assumption)

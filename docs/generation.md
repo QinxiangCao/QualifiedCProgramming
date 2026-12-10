@@ -1,18 +1,21 @@
 # Generating Verification Files
 
 Generate Rocq verification files from `QCP_examples/` using Dune or the Python
-runner (Python 3.10 or later). Run commands from the repository root.
+runner. Run commands from the repository root.
 
-Before generating files, [download and install the QCP 2.2.0 binaries](binaries.md).
-Starting with 2.2.0, GitHub distributes the sources and proofs without the QCP
-executables. Keep the generator and Rocq/Lean files on the same release.
-
-Dune generation aliases invoke `python3`. On Windows, if Python is available
-only as `python`, use the Python runner below with `python scripts/generate.py`.
-To compile the checked-in Rocq files without invoking generation aliases, use
-`dune build -j4 Rocq/` (PowerShell: `.\dune.cmd build -j4 Rocq/`).
+This page describes the Rocq generation entry points. For Lean, see
+[the CLI guide](qcp-cli.md). For Isabelle program and independent
+strategy packages, see [the quick start](../Isabelle/docs/QUICKSTART.md) and
+[file generation rules](../Isabelle/docs/ISABELLE_PRINTER_FILE_GENERATION.md).
+The Rocq Dune aliases and `scripts/generate.py` do not generate Isabelle files.
 
 ## Dune
+
+[Install the QCP binaries](../README.md) and use Python 3.10 or newer.
+On Linux and macOS, make sure `python3` is on PATH. In Windows PowerShell,
+replace `dune` with `.\dune.cmd` in the commands below. It finds Python automatically.
+
+To check just the generated Dune configuration, run `dune build @gen-dune-config`.
 
 Generate files for all C programs and non-builtin strategies:
 
@@ -126,17 +129,38 @@ Lake files for later proof work.
 
 All Python generators also respect `QCP_BIN_DIR`. Setting it pins the exact
 tool directory; missing tools are errors rather than falling back to an older
-installed binary. Leave it unset to use the downloaded tools in `bin/`,
-with PATH as a fallback.
+local binary. Leave it unset to use the normal platform-tool selection. Install
+the tools into `bin/` using [the download instructions](../README.md)
+before generating examples; Git no longer includes the executables.
 
 ### Lean case verification
 
-For agent-driven verification, follow [AGENTS.md](../AGENTS.md) and the
-controller workflow included in this checkout. The generation commands above
-can also be used directly for Lean; see the [Lean build guide](../Lean/README.md)
-for proof checking. Generating a goal or compiling a proof template is not
-proof acceptance: complete the manual proofs and check the corresponding
-verification assembly with the repository-pinned Lean toolchain.
+The local verification controller also supports `--backend lean`, following the
+same owner/claim/finalize lifecycle as Rocq and the `feature/isabelle` design.
+The generator path can be pinned explicitly when testing a newly compiled SAC:
+
+```sh
+uv run --frozen --python 3.12 python .agents/scripts/verification-orchestrator/controller.py init-run --backend lean --case func_ptr --target-c-file QCP_examples/QCP_demos_tutorial/func_ptr.c --formal-case-lib-policy absent --freeze-spec inc,apply_twice,add_two,inc_cell,apply_twice_cell,add_two_cell_framed --lean-symexec /absolute/path/to/symexec
+```
+
+Then run `step --run <returned-run-id>` and follow the controller's structured
+actions. Lean uses `prepare-dependencies`, `check-proof` and `debug-proof`;
+run Lake from the repository root. The comparator quicksort input is
+`QCP_examples/LLM_bench/Algorithms/quicksort_func_ptr/quicksort.c`, with case
+stem `quicksort` and its Lean case library beside the generated files.
+
+Both cases are included in `scripts/lean-generation-inputs.txt`; ordinary bulk
+generation preserves existing proof files. Controller annotation generation
+creates a new recorded proof attempt. A generation success or template build
+is not proof acceptance. Group checks audit actual kernel axiom dependencies;
+final checking independently regenerates the VCs and checks the complete
+`VC_Correctness` assembly. QCP completion still trusts unchanged generated auto
+placeholders, as the Isabelle workflow does: the receipt lists those obligations
+and explicitly distinguishes QCP completion from full Lean kernel completion.
+The receipt also lists any dependency on the existing four named-type `sizeof`
+parameters and the `eval_addr_expr` address parameter in `SimpleC.SL.CNotation`.
+These are data parameters of the existing model; other CNotation law axioms,
+arbitrary axioms and manual proof placeholders remain rejected.
 
 ### Dune maintenance
 

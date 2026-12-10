@@ -1,5 +1,5 @@
 Require Export SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_lib.
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 Local Open Scope Z_scope.
 
 (* Comparison results encode the natural order by their sign. *)
@@ -23,8 +23,7 @@ Definition int_compare_spec (cmp : Z) : Assertion :=
       F).
 
 
-From Coq Require Import Lia.
-From Coq Require Import Lia Sorting.Permutation.
+From Stdlib Require Import Lia Permutation.
 Lemma forall_extend__partition_transition (P : Z -> Prop) (l : list Z) lo j :
   0 <= lo <= j -> Forall P (sublist lo j l) -> P (Znth j l 0) ->
   Forall P (sublist lo (j + 1) l).

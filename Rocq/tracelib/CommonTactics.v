@@ -1,7 +1,7 @@
 
 From MonadLib.StateRelMonad Require Import StateRelBasic StateRelHoare.
 Require Import TraceLib.MapLib.
-Require Import Coq.Lists.List.
+From Stdlib Require Import List.
 
 Ltac my_destruct H :=
   match type of H with

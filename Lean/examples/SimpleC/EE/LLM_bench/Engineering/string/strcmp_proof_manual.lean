@@ -9,7 +9,7 @@ open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic SimpleC.stdlib.string_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
 
-theorem proof_of_strcmp_safety_wit_4 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strcmp_safety_wit_4 := by
+theorem proof_of_strcmp_safety_wit_5 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strcmp_safety_wit_5 := by
   right
   intro str1 str2 s1 s2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 state hs
   have hb1 := c_string_char_bound str1 i (by assumption) ⟨by assumption, by assumption⟩
@@ -17,7 +17,7 @@ theorem proof_of_strcmp_safety_wit_4 : SimpleC.EE.LLM_bench.Engineering.string.s
   change (_ ≤ (2147483647 : Int)) ∧ ((-2147483648 : Int) ≤ _)
   constructor <;> omega
 
-theorem proof_of_strcmp_safety_wit_5 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strcmp_safety_wit_5 := by
+theorem proof_of_strcmp_safety_wit_6 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strcmp_safety_wit_6 := by
   right
   intro str1 str2 s1 s2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 state hs
   have hb1 := c_string_char_bound str1 i (by assumption) ⟨by assumption, by assumption⟩
@@ -47,7 +47,7 @@ theorem proof_of_strcmp_entail_wit_2 : SimpleC.EE.LLM_bench.Engineering.string.s
     · subst k; exact he
     · have hk' : 0 ≤ k ∧ k < i := by omega
       exact (by assumption : ∀ k : Int, 0 ≤ k ∧ k < i → Znth k (c_string str1) 0 = Znth k (c_string str2) 0) k hk'
-  exact ⟨hp, hle2, hle1, hs.2⟩
+  exact ⟨hle2, hle1, hs.2⟩
 
 theorem proof_of_strcmp_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strcmp_return_wit_1 := by
   right
@@ -65,7 +65,7 @@ theorem proof_of_strcmp_return_wit_2 : SimpleC.EE.LLM_bench.Engineering.string.s
   · first | rfl | omega
   · first | exact Or.inl (by assumption) | exact Or.inr (by assumption)
 
-theorem proof_of_strncmp_safety_wit_8 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strncmp_safety_wit_8 := by
+theorem proof_of_strncmp_safety_wit_9 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strncmp_safety_wit_9 := by
   right
   intro str1 str2 s1 s2 n i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 state hs
   have hb1 := c_string_char_bound str1 i (by assumption) ⟨by assumption, by assumption⟩
@@ -73,7 +73,7 @@ theorem proof_of_strncmp_safety_wit_8 : SimpleC.EE.LLM_bench.Engineering.string.
   change (_ ≤ (2147483647 : Int)) ∧ ((-2147483648 : Int) ≤ _)
   constructor <;> omega
 
-theorem proof_of_strncmp_safety_wit_9 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strncmp_safety_wit_9 := by
+theorem proof_of_strncmp_safety_wit_10 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strncmp_safety_wit_10 := by
   right
   intro str1 str2 s1 s2 n i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 state hs
   have hb1 := c_string_char_bound str1 i (by assumption) ⟨by assumption, by assumption⟩
@@ -103,7 +103,7 @@ theorem proof_of_strncmp_entail_wit_2 : SimpleC.EE.LLM_bench.Engineering.string.
     · subst k; exact he
     · have hk' : 0 ≤ k ∧ k < i := by omega
       exact (by assumption : ∀ k : Int, 0 ≤ k ∧ k < i → Znth k (c_string str1) 0 = Znth k (c_string str2) 0) k hk'
-  exact ⟨hp, hle2, hle1, hs.2⟩
+  exact ⟨hle2, hle1, hs.2⟩
 
 theorem proof_of_strncmp_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strncmp_return_wit_1 := by
   right

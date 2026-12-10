@@ -1,7 +1,5 @@
-Require Export Coq.Relations.Relations.
-Require Export Coq.Classes.RelationPairs.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Classes.Equivalence.
+From Stdlib Require Export Relations RelationPairs.
+From Corelib Require Import Morphisms Equivalence.
 Require Import Logic.lib.Relation_ext.
 Require Import Logic.lib.Bisimulation.
 

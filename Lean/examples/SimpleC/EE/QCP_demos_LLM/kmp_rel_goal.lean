@@ -401,6 +401,20 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def constr_safety_wit_6 : Prop :=
+  forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (vnext0 : (List Int)) (l0 : (List Int)) (l : (List Int)) (j : Int) (i : Int) (vnext : Int) ,
+forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop_from_after Int) ((0 : Int)) (str) (i) (vnext0) (j)) X)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (l = (vnext0 ++ l0))) (PreH6 : (((@Zlength Int) (vnext0)) = i)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < (i + 1))) ,
+  (intArray.full vnext n ((@replace_Znth Int) (i) (j) (l)))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "patn" ) )) # Ptr |-> (patn))
+  ** ((( &( "len" ) )) # Int |-> (n))
+  ** (charArray.full patn (n + 1) (str ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "vnext" ) )) # Ptr |-> (vnext))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def constr_entail_wit_1 : Prop :=
   (
 forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (retval : Int) (l : (List Int)) ,
@@ -768,6 +782,23 @@ forall (PreH1 : (retval ≠ n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int))
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def match_safety_wit_7 : Prop :=
+  forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (i : Int) (retval : Int) ,
+forall (PreH1 : (retval ≠ n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@applyf Int ( MonadLib.MonadErr.M  Unit (Option Int))) (((@match_loop_from_after Int) ((0 : Int)) (patn0) (text0) (vnext0) (i))) (retval)) X)) (PreH3 : ((0 : Int) <= retval)) (PreH4 : (retval < (n + 1))) (PreH5 : (i < m)) (PreH6 : (n < INT_MAX)) (PreH7 : (m < INT_MAX)) (PreH8 : (i >= (0 : Int))) ,
+  (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.full vnext n vnext0)
+  ** (charArray.full text (m + 1) (text0 ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "j" ) )) # Int |-> (retval))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "vnext" ) )) # Ptr |-> (vnext))
+  ** ((( &( "text" ) )) # Ptr |-> (text))
+  ** ((( &( "patn" ) )) # Ptr |-> (patn))
+  ** ((( &( "text_len" ) )) # Int |-> (m))
+  ** ((( &( "patn_len" ) )) # Int |-> (n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def match_safety_wit_8 : Prop :=
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (j : Int) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop_from Int) ((0 : Int)) (patn0) (text0) (vnext0) (i) (j)) X)) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) (PreH5 : (i >= (0 : Int))) ,
   ((( &( "j" ) )) # Int |-> (j))
@@ -783,7 +814,7 @@ forall (PreH1 : (i >= m)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@Mon
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def match_safety_wit_8 : Prop :=
+noncomputable def match_safety_wit_9 : Prop :=
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (j : Int) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop_from Int) ((0 : Int)) (patn0) (text0) (vnext0) (i) (j)) X)) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) (PreH5 : (i >= (0 : Int))) ,
   ((( &( "j" ) )) # Int |-> (j))
@@ -1253,6 +1284,7 @@ structure VC_Correct : Type where
   proof_of_constr_safety_wit_3 : constr_safety_wit_3
   proof_of_constr_safety_wit_4 : constr_safety_wit_4
   proof_of_constr_safety_wit_5 : constr_safety_wit_5
+  proof_of_constr_safety_wit_6 : constr_safety_wit_6
   proof_of_constr_partial_solve_wit_1 : constr_partial_solve_wit_1
   proof_of_constr_partial_solve_wit_2 : constr_partial_solve_wit_2
   proof_of_constr_partial_solve_wit_3 : constr_partial_solve_wit_3
@@ -1267,6 +1299,7 @@ structure VC_Correct : Type where
   proof_of_match_safety_wit_6 : match_safety_wit_6
   proof_of_match_safety_wit_7 : match_safety_wit_7
   proof_of_match_safety_wit_8 : match_safety_wit_8
+  proof_of_match_safety_wit_9 : match_safety_wit_9
   proof_of_match_partial_solve_wit_1 : match_partial_solve_wit_1
   proof_of_match_partial_solve_wit_2 : match_partial_solve_wit_2
   proof_of_match_partial_solve_wit_3 : match_partial_solve_wit_3

@@ -1,8 +1,5 @@
 Require Export SimpleC.EE.LLM_bench.Algorithms.decimal_digits.decimal_digits_lib.
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import List ZArith Lia Permutation.
 Require Import MaxMinLib.MaxMin.
 Require Import SumLib.ZRange.
 Require Import AUXLib.ListLib.
@@ -198,9 +195,7 @@ Proof.
   - intros [order [Hperm [Heq Hmax]]]. exists order. subst output. auto.
 Qed.
 
-Require Import Coq.ZArith.Zpow_facts.
-Require Import Coq.ZArith.Zbitwise.
-Require Import Coq.Logic.ClassicalDescription.
+From Stdlib Require Import Zpow_facts Zbitwise ClassicalDescription.
 Lemma ConcatComparePrefix_zero__compare_bounds :
   forall rows lens i j, ConcatComparePrefix rows lens i j 0.
 Proof. unfold ConcatComparePrefix; intros; lia. Qed.

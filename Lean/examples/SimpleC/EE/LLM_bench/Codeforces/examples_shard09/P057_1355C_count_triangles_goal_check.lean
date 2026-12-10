@@ -27,6 +27,8 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C
   proof_of_solver_safety_wit_22 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_proof_auto.proof_of_solver_safety_wit_22
   proof_of_solver_safety_wit_23 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_proof_auto.proof_of_solver_safety_wit_23
   proof_of_solver_safety_wit_24 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_proof_auto.proof_of_solver_safety_wit_24
+  proof_of_solver_safety_wit_25 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_proof_auto.proof_of_solver_safety_wit_25
+  proof_of_solver_safety_wit_26 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_proof_auto.proof_of_solver_safety_wit_26
   proof_of_solver_safety_wit_11 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_proof_manual.proof_of_solver_safety_wit_11
   proof_of_solver_safety_wit_12 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_proof_manual.proof_of_solver_safety_wit_12
   proof_of_solver_safety_wit_18 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_proof_manual.proof_of_solver_safety_wit_18

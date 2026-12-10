@@ -26,61 +26,66 @@ git --version
 Then, clone the repository:
 
 ```bash
-git clone https://github.com/QinxiangCao/QualifiedCProgramming.git
+git clone --recurse-submodules https://github.com/QinxiangCao/QualifiedCProgramming.git
 cd QualifiedCProgramming
 ```
 
-Starting with 2.2.0, GitHub no longer includes QCP binaries. Follow the
-[Linux download and SHA256 verification instructions](binaries.md#linux)
-to install the 2.2.0 tools under `bin/linux/`. Existing checkouts also need
-the matching binary update.
+To update an existing checkout, run:
+
+```bash
+git submodule sync --recursive
+git submodule update --init --recursive
+```
 
 ## Proof Backend Setup
+
+For QIDE or VC generation, [install the Linux binaries](../README.md).
+Skip this step when compiling existing proofs.
 
 Choose one proof backend to install and use. If you are unsure, choose Rocq/Coq.
 
 ### Rocq/Coq
 
-This repository requires **Coq 8.20.1**, which belongs to the Rocq project but
-still uses the `coq` package and `coqc` command names. Rocq 9.x is not currently
-supported. We recommend an isolated `opam` switch with OCaml 4.14.1:
+This repository requires **Rocq 9.1.0**. We recommend using opam to manage the Rocq installation. To install opam and dependencies on Ubuntu or Debian:
 
 ```bash
 sudo apt update
 sudo apt install -y opam build-essential bubblewrap libgmp-dev pkg-config
-opam init -y
-opam update
-opam switch create qcp-rocq ocaml-base-compiler.4.14.1
-eval $(opam env --switch=qcp-rocq)
-opam install coq.8.20.1
-coqc --version
-dune --version
 ```
 
-Run `opam init` and `opam switch create` only the first time. If the
-`qcp-rocq` switch already exists, skip those two commands and reactivate it
-with `eval $(opam env --switch=qcp-rocq)`.
+Create a `rocq-9.1.0` opam switch and install the exact toolchain versions:
 
-The final command must report version 8.20.1. See the official
-[Coq 8.20.1 release page](https://rocq-prover.org/releases/8.20.1) for the
-matching source and opam instructions. In a new terminal, reactivate the
-switch with `eval $(opam env --switch=qcp-rocq)`.
+```sh
+opam init -y
+opam update
+opam switch create rocq-9.1.0 --no-switch \
+  --packages=ocaml-base-compiler.4.14.2,rocq-core.9.1.0,coq-core.9.1.0,rocq-stdlib.9.0.0,dune.3.21.0
+```
 
-`dune --version` must report at least 3.16.1 for this repository.
+Link the repository once from its root:
 
-Editor extensions are optional and are not required for command-line builds.
+```sh
+opam switch link rocq-9.1.0 .
+```
+
+Activate the switch in each new terminal:
+
+```sh
+unset OPAMSWITCH
+eval $(opam env --switch=rocq-9.1.0)
+```
 
 #### Build Rocq Files
 
-Use Dune to build Rocq files with the opam setup above.
+From the repository root, build the core library first:
 
-```bash
-dune build -j4 Rocq/
+```sh
+dune build Rocq/Verification/VCPrelude.vo -j4
 ```
 
-Use a bounded job count. `-j4` means at most four concurrent jobs. Increase it
-only when the machine has enough CPU and memory, and reduce or omit it after an
-out-of-memory failure.
+To check one example, run
+`dune build Rocq/examples/QCP_demos_tutorial/branch_destruct_goal_check.vo -j4`.
+For all examples, run `dune build -j4`. Use `-j1` if memory is limited.
 
 ### Lean
 
@@ -100,28 +105,36 @@ make build
 make clean
 ```
 
+### Isabelle/HOL
+
+Use Isabelle2025-2 and the repository-locked AFP snapshot. Follow
+[`Isabelle/INSTALL.md`](../Isabelle/INSTALL.md) for the installation and PATH
+requirements, then run from the QCP repository root:
+
+```sh
+sh scripts/build-isabelle.sh build SimpleC_Printer_Interface_Tests
+```
+
+Rocq and Lean are not required for this backend. Program/strategy generation,
+proof templates, and checking modes are covered by
+[the Isabelle quick start](../Isabelle/docs/QUICKSTART.md).
+Generation, library builds, and proof checks run natively on Linux. Docker is
+optional for development and cross-platform testing, not a runtime prerequisite.
+The agent workflow has additional systemd requirements; see the
+[backend guide](../.agents/docs/isabelle-backend-en.md).
+
 ## VS Code Setup
 
 - Configure QIDE according to [qide.md](qide.md).
-- Configure VsRocq/VsCoq according to [vsrocq-setup.md](vsrocq-setup.md).
+- Configure VsRocq according to [vsrocq-setup.md](vsrocq-setup.md).
+
+QIDE is for annotated C and symbolic execution. VsRocq is specific to Rocq;
+Lean and Isabelle users should use their backend's proof editor instead.
 
 ## QCP Command-Line Tool
 
-Use `bin/linux/symexec` directly. The following script is Rocq-only and
-writes `.v` files under `Rocq/examples`:
-
-- `python3 scripts/generate.py`
-
-Use Python 3.10 or later. Lean-only users can run:
-
-```bash
-bash run-example-lean-linux.sh
-```
-
-See [generation.md](generation.md) for generation options and case selection.
-
-For command-line options, preprocessing, CRules imports, and Rocq/Lean
-generation examples, see [qcp-cli.md](qcp-cli.md).
+See the [CLI guide](qcp-cli.md) for your platform's `symexec` command and
+the [generation guide](generation.md) to regenerate Rocq examples.
 
 ## MCP Setup
 

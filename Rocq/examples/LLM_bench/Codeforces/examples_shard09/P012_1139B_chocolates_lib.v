@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -37,8 +35,7 @@ Definition SuffixDominantState
     (lo = Zlength a -> prev = 0) /\
     (lo < Zlength a -> prev = Znth 0 x 0).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Psatz.
 Lemma dominant_purchase_empty__initialization :
   forall a : list Z,
     DominantPurchase (sublist (Zlength a) (Zlength a) a) [].

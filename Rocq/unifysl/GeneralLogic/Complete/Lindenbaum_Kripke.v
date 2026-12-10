@@ -1,10 +1,8 @@
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Sets.Ensembles.
-Require Export Coq.Lists.List.
-Require Import Psatz.
+From Stdlib Require Import Classical_Prop Ensembles.
+From Stdlib Require Export List.
+From Stdlib Require Import Psatz.
 (* Require Import Coq.omega.Omega. *)
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Classes.RelationClasses.
+From Corelib Require Import Morphisms RelationClasses.
 Require Import Logic.lib.Bijection.
 Require Import Logic.lib.Countable.
 Require Import Logic.lib.Ensembles_ext.

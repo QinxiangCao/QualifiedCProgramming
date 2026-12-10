@@ -1,7 +1,4 @@
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Arith.Arith.
-Require Import Coq.Lists.List.
-Require Import Coq.Arith.Wf_nat.
+From Stdlib Require Import Psatz Arith List Wf_nat.
 Require Import Logic.lib.Coqlib.
 Require Import Logic.lib.Stream.SigStream.
 Require Import Logic.lib.Stream.SigStream.

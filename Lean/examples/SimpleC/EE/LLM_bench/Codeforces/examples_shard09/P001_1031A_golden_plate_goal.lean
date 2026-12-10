@@ -283,6 +283,18 @@ forall (PreH1 : (i < k)) (PreH2 : (3 <= w)) (PreH3 : (w <= 100)) (PreH4 : (3 <= 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (w : Int) (h : Int) (k : Int) (i : Int) (total : Int) ,
+forall (PreH1 : (i < k)) (PreH2 : (3 <= w)) (PreH3 : (w <= 100)) (PreH4 : (3 <= h)) (PreH5 : (h <= 100)) (PreH6 : (1 <= k)) (PreH7 : (k <= 25)) (PreH8 : ((Int.mul (4) (k)) <= (((min (α := Int)) (w) (h)) + 1))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= k)) (PreH11 : (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1))))) (PreH12 : ((0 : Int) <= total)) (PreH13 : (total <= 10000)) ,
+  ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "h" ) )) # Int |-> (h))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + ((2 * ((w - (4 * i)) + (h - (4 * i)))) - 4))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def solver_entail_wit_1 : Prop :=
   (
 forall (w : Int) (h : Int) (k : Int) ,
@@ -403,6 +415,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_13 : solver_safety_wit_13
   proof_of_solver_safety_wit_14 : solver_safety_wit_14
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_return_wit_1 : solver_return_wit_1

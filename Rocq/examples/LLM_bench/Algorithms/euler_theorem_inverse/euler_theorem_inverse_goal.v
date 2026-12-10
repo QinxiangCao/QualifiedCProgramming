@@ -3,6 +3,75 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.euler_theorem_inverse.euler_theorem_inverse_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module euler_theorem_inverse.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as value), (_ as modulus)) =>
+  (“ (0 < value) ”
+  &&  “ (value < modulus) ”
+  &&  “ (2 <= modulus) ”
+  &&  “ (modulus <= 46341) ”
+  &&  “ ((Zgcd (value) (modulus)) = 1) ”
+  &&  emp))
+  (fun '((_ as value), (_ as modulus)) retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval < modulus) ”
+  &&  “ (EulerTheoremInverse value modulus retval ) ”
+  &&  emp))
+  F.
+End euler_theorem_inverse.
+Module modular_power.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32], i32)%ctype
+  (fun '((_ as base), ((_ as exponent), (_ as modulus))) =>
+  (“ (0 <= base) ”
+  &&  “ (base < modulus) ”
+  &&  “ (0 <= exponent) ”
+  &&  “ (2 <= modulus) ”
+  &&  “ (modulus <= 46341) ”
+  &&  emp))
+  (fun '((_ as base), ((_ as exponent), (_ as modulus))) retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval < modulus) ”
+  &&  “ (ModularPower base exponent modulus retval ) ”
+  &&  emp))
+  F.
+End modular_power.
+Module euler_phi.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun value =>
+  (“ (2 <= value) ”
+  &&  “ (value <= 46341) ”
+  &&  emp))
+  (fun value retval =>
+  (“ (1 <= retval) ”
+  &&  “ (retval <= value) ”
+  &&  “ (EulerPhi value retval ) ”
+  &&  emp))
+  F.
+End euler_phi.
+End Specs.
+
+Module FnPtrSpec.
+Module euler_theorem_inverse.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "euler_theorem_inverse" ) ) Specs.euler_theorem_inverse.default.
+End euler_theorem_inverse.
+Module modular_power.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "modular_power" ) ) Specs.modular_power.default.
+End modular_power.
+Module euler_phi.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "euler_phi" ) ) Specs.euler_phi.default.
+End euler_phi.
+End FnPtrSpec.
+
 (*----- Function euler_phi -----*)
 
 Definition euler_phi_safety_wit_1 :=
@@ -154,6 +223,16 @@ forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( f
 .
 
 Definition euler_phi_safety_wit_13 :=
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
+  **  ((( &( "result" ) )) # Int  |-> ((result ÷ factor ) * (factor - 1 ) ))
+  **  ((( &( "factor" ) )) # Int  |-> factor)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition euler_phi_safety_wit_14 :=
 forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : ((factor * factor ) <= value_2)) (PreH3 : (2 <= value)) (PreH4 : (value <= 46341)) (PreH5 : (1 <= value_2)) (PreH6 : (value_2 <= value)) (PreH7 : (1 <= result)) (PreH8 : (result <= value)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value factor value_2 result )),
   ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
@@ -163,7 +242,17 @@ forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( f
   &&  “ ((INT_MIN) <= (factor + 1 )) ”
 .
 
-Definition euler_phi_safety_wit_14 :=
+Definition euler_phi_safety_wit_15 :=
+forall (value: Z) (value_2: Z) (result: Z) (factor: Z)  (PreH1 : ((value_2 % ( factor ) ) <> 0)) (PreH2 : ((factor * factor ) <= value_2)) (PreH3 : (2 <= value)) (PreH4 : (value <= 46341)) (PreH5 : (1 <= value_2)) (PreH6 : (value_2 <= value)) (PreH7 : (1 <= result)) (PreH8 : (result <= value)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value factor value_2 result )),
+  ((( &( "value" ) )) # Int  |-> value_2)
+  **  ((( &( "result" ) )) # Int  |-> result)
+  **  ((( &( "factor" ) )) # Int  |-> factor)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition euler_phi_safety_wit_16 :=
 forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)) (PreH3 : (1 <= value_2)) (PreH4 : (value_2 <= value)) (PreH5 : (1 <= result)) (PreH6 : (result <= value)) (PreH7 : (2 <= frontier)) (PreH8 : (frontier <= 216)) (PreH9 : ((frontier * frontier ) > value_2)) (PreH10 : ((result % ( value_2 ) ) = 0)) (PreH11 : (1 <= (result ÷ value_2 ))) (PreH12 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH13 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH14 : (EulerPhiProgress value frontier value_2 result )),
   ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
@@ -172,7 +261,7 @@ forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (2 <= value))
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition euler_phi_safety_wit_15 :=
+Definition euler_phi_safety_wit_17 :=
 forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)) (PreH3 : (1 <= value_2)) (PreH4 : (value_2 <= value)) (PreH5 : (1 <= result)) (PreH6 : (result <= value)) (PreH7 : (2 <= frontier)) (PreH8 : (frontier <= 216)) (PreH9 : ((frontier * frontier ) > value_2)) (PreH10 : (value_2 = 1)) (PreH11 : (EulerPhiProgress value frontier value_2 result )),
   ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
@@ -181,7 +270,7 @@ forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (2 <= value))
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition euler_phi_safety_wit_16 :=
+Definition euler_phi_safety_wit_18 :=
 forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : (value_2 = 1)) (PreH12 : (EulerPhiProgress value frontier value_2 result )),
   ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
@@ -189,7 +278,7 @@ forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1
   “ False ”
 .
 
-Definition euler_phi_safety_wit_17 :=
+Definition euler_phi_safety_wit_19 :=
 forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : ((result % ( value_2 ) ) = 0)) (PreH12 : (1 <= (result ÷ value_2 ))) (PreH13 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH14 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result )),
   ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
@@ -198,7 +287,7 @@ forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1
   &&  “ ((INT_MIN) <= ((result ÷ value_2 ) * (value_2 - 1 ) )) ”
 .
 
-Definition euler_phi_safety_wit_18 :=
+Definition euler_phi_safety_wit_20 :=
 forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : ((result % ( value_2 ) ) = 0)) (PreH12 : (1 <= (result ÷ value_2 ))) (PreH13 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH14 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result )),
   ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
@@ -207,7 +296,7 @@ forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1
   &&  “ ((INT_MIN) <= (value_2 - 1 )) ”
 .
 
-Definition euler_phi_safety_wit_19 :=
+Definition euler_phi_safety_wit_21 :=
 forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : ((result % ( value_2 ) ) = 0)) (PreH12 : (1 <= (result ÷ value_2 ))) (PreH13 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH14 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result )),
   ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
@@ -216,7 +305,7 @@ forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1
   &&  “ (value_2 <> 0) ”
 .
 
-Definition euler_phi_safety_wit_20 :=
+Definition euler_phi_safety_wit_22 :=
 forall (value: Z) (frontier: Z) (value_2: Z) (result: Z)  (PreH1 : (value_2 <> 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier ) > value_2)) (PreH11 : ((result % ( value_2 ) ) = 0)) (PreH12 : (1 <= (result ÷ value_2 ))) (PreH13 : (0 <= ((result ÷ value_2 ) * (value_2 - 1 ) ))) (PreH14 : (((result ÷ value_2 ) * (value_2 - 1 ) ) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result )),
   ((( &( "value" ) )) # Int  |-> value_2)
   **  ((( &( "result" ) )) # Int  |-> result)
@@ -929,6 +1018,8 @@ Axiom proof_of_euler_phi_safety_wit_17 : euler_phi_safety_wit_17.
 Axiom proof_of_euler_phi_safety_wit_18 : euler_phi_safety_wit_18.
 Axiom proof_of_euler_phi_safety_wit_19 : euler_phi_safety_wit_19.
 Axiom proof_of_euler_phi_safety_wit_20 : euler_phi_safety_wit_20.
+Axiom proof_of_euler_phi_safety_wit_21 : euler_phi_safety_wit_21.
+Axiom proof_of_euler_phi_safety_wit_22 : euler_phi_safety_wit_22.
 Axiom proof_of_euler_phi_entail_wit_1 : euler_phi_entail_wit_1.
 Axiom proof_of_euler_phi_entail_wit_2 : euler_phi_entail_wit_2.
 Axiom proof_of_euler_phi_entail_wit_3 : euler_phi_entail_wit_3.

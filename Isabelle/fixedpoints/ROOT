@@ -1,0 +1,26 @@
+session FP in "." = SetsClass +
+  options [quick_and_dirty = false, timeout = 120, threads = 1, parallel_proofs = 0]
+  sessions "HOL-Library" "HOL-Eisbach" "Proper_Support"
+  directories
+    "Support"
+  theories
+    FP_Coqlib
+    LiftConstructors
+    PartialOrder_Setoid
+    KnasterTarski
+    BourbakiWitt
+    AllFramework
+    SetsFixedpoints
+
+session FP_Tests in "Tests" = FP +
+  options [quick_and_dirty = false, timeout = 120, threads = 1, parallel_proofs = 0]
+  sessions "HOL-Library" "HOL-Eisbach"
+  theories
+    Coqlib_Test
+    PartialOrder_Setoid_Test
+    KnasterTarski_Test
+    BourbakiWitt_Test
+    SetsFixedpoints_Test
+    Cross_Carrier_Continuity_Test
+    Implicit_Instance_Test
+    Automation_Test

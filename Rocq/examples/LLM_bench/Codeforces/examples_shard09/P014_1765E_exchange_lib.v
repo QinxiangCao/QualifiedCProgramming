@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -24,7 +22,7 @@ Definition Pre (n a b : Z) : Prop :=
   True.
 Definition Spec (n a b out : Z) : Prop := min_value_of_subset Z.le (fun q=>q>=0 /\ ReachesSilver n a b q) (fun x => x) out.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma exchange_prepend_steps__exchange_minimum :
   forall a b (s1 s2 : Z * Z) states,
     states <> [] ->

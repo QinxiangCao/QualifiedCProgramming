@@ -24,7 +24,7 @@ Proof. Admitted.
 Lemma proof_of_transpose_safety_wit_4 : transpose_safety_wit_4.
 Proof. Admitted.
 
-Lemma proof_of_transpose_safety_wit_6 : transpose_safety_wit_6.
+Lemma proof_of_transpose_safety_wit_5 : transpose_safety_wit_5.
 Proof. Admitted.
 
 Lemma proof_of_transpose_safety_wit_7 : transpose_safety_wit_7.
@@ -64,6 +64,18 @@ Lemma proof_of_transpose_safety_wit_18 : transpose_safety_wit_18.
 Proof. Admitted.
 
 Lemma proof_of_transpose_safety_wit_19 : transpose_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_transpose_safety_wit_20 : transpose_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_transpose_safety_wit_21 : transpose_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_transpose_safety_wit_22 : transpose_safety_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_transpose_safety_wit_23 : transpose_safety_wit_23.
 Proof. Admitted.
 
 Lemma proof_of_transpose_partial_solve_wit_1 : transpose_partial_solve_wit_1.
@@ -166,6 +178,24 @@ Lemma proof_of_kosaraju_safety_wit_19 : kosaraju_safety_wit_19.
 Proof. Admitted.
 
 Lemma proof_of_kosaraju_safety_wit_20 : kosaraju_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_kosaraju_safety_wit_21 : kosaraju_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_kosaraju_safety_wit_22 : kosaraju_safety_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_kosaraju_safety_wit_23 : kosaraju_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_kosaraju_safety_wit_24 : kosaraju_safety_wit_24.
+Proof. Admitted.
+
+Lemma proof_of_kosaraju_safety_wit_25 : kosaraju_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_kosaraju_safety_wit_26 : kosaraju_safety_wit_26.
 Proof. Admitted.
 
 Lemma proof_of_kosaraju_entail_wit_14 : kosaraju_entail_wit_14.

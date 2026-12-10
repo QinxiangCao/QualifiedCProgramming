@@ -1,0 +1,3 @@
+session Strategy_ptr_array2 = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  theories ptr_array2_strategy_goal ptr_array2_strategy_proof ptr_array2_strategy_goal_check

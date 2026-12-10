@@ -1,6 +1,5 @@
 From compcert.lib Require Import Coqlib Integers.
-Require Import ZArith.
-Require Import Lia.
+From Stdlib Require Import ZArith Lia.
 
 Open Scope Z_scope.
 

@@ -5,6 +5,13 @@ description: Review QCP examples for agreement between problem semantics, backen
 
 # Annotation Design and Authoring
 
+When the handoff backend is `isabelle`, first read [Isabelle backend conventions](../../docs/isabelle-backend-en.md) completely. Its artifact, syntax and tool conventions replace Rocq-specific instructions; ownership and report contracts remain unchanged.
+
+For Isabelle, write `Import Isabelle` and necessary `Printing Isabelle Name`
+annotations in the assigned C/header files. Do not create TSV configurations or
+manual strategy registries. Preserve executable C, layouts, frozen declarations,
+and operation identity; supply actual definitions and proofs in the case library.
+
 For a standalone audit, read [read-only specification review](docs/spec-review.md) and the [checklist](docs/design-and-annotation-checklist.md), then consult the relevant design references. When the user requests review only, deliver findings and evidence. The workflow below applies to controller-assigned annotation attempts.
 
 One annotation owner handles the initial attempt and every retry in the main root.

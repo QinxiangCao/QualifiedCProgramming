@@ -237,17 +237,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_vecp_remove_safety_wit_4 : vecp_remove_safety_wit_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  sep_apply (Vecp.rep_ptr_bounds v ws words_now).
-  Intros.
-  split_pures.
-  - dump_pre_spatial. lia.
-  - dump_pre_spatial. lia.
-Qed.
-
-Lemma proof_of_vecp_remove_safety_wit_7 : vecp_remove_safety_wit_7.
+Lemma proof_of_vecp_remove_safety_wit_5 : vecp_remove_safety_wit_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply (Vecp.rep_ptr_bounds v ws words_now).
@@ -258,6 +248,16 @@ Proof.
 Qed.
 
 Lemma proof_of_vecp_remove_safety_wit_9 : vecp_remove_safety_wit_9.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply (Vecp.rep_ptr_bounds v ws words_now).
+  Intros.
+  split_pures.
+  - dump_pre_spatial. lia.
+  - dump_pre_spatial. lia.
+Qed.
+
+Lemma proof_of_vecp_remove_safety_wit_11 : vecp_remove_safety_wit_11.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply (Vecp.rep_ptr_bounds v ws words_now).

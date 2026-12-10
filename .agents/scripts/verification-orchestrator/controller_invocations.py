@@ -11,6 +11,8 @@ DELIVERY_ACTION_KINDS = frozenset({
 
 
 def invocation(state: dict, command: str, *arguments: str) -> dict:
+    if state.get("backend") == "isabelle":
+        command = {"coq-check": "check-proof", "coq-debug": "debug-proof"}.get(command, command)
     return {
         "argv": [sys.executable, str(Path(__file__).with_name("controller.py").resolve()),
                  "--main-root", state["main_root"], command, "--run", state["run_id"], *map(str, arguments)],
@@ -42,6 +44,8 @@ def delivery_action(state: dict, attempt: dict, paths: dict, group_id: str | Non
         role, kind, default_owner = "annotation-subagent", "annotation-agent", f"annotation/{state['run_id']}"
     else:
         role, kind, default_owner = "vc-checking-subagent", "attempt", f"vc-checking/{identifier}"
+    if state.get("backend") == "isabelle" and kind != "annotation-agent":
+        default_owner = f"{role}/{state['run_id']}/{identifier}"
     owner = task.get("owner") or (state.get("annotation_owner") if kind == "annotation-agent" else None) or default_owner
     continued = bool(task.get("owner") or (kind == "annotation-agent" and state.get("annotation_owner")))
     action_id = f"deliver:{identifier}:{task.get('repair_index', 0)}"

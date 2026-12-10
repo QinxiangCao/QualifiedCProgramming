@@ -13,6 +13,8 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D
   proof_of_feasible_safety_wit_4 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_auto.proof_of_feasible_safety_wit_4
   proof_of_feasible_safety_wit_5 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_auto.proof_of_feasible_safety_wit_5
   proof_of_feasible_safety_wit_6 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_auto.proof_of_feasible_safety_wit_6
+  proof_of_feasible_safety_wit_7 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_auto.proof_of_feasible_safety_wit_7
+  proof_of_feasible_safety_wit_8 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_auto.proof_of_feasible_safety_wit_8
   proof_of_feasible_entail_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_auto.proof_of_feasible_entail_wit_3
   proof_of_feasible_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_auto.proof_of_feasible_partial_solve_wit_1
   proof_of_feasible_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_auto.proof_of_feasible_partial_solve_wit_2
@@ -31,6 +33,8 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D
   proof_of_solver_safety_wit_7 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_auto.proof_of_solver_safety_wit_7
   proof_of_solver_safety_wit_8 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_auto.proof_of_solver_safety_wit_8
   proof_of_solver_safety_wit_9 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_auto.proof_of_solver_safety_wit_9
+  proof_of_solver_safety_wit_10 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_auto.proof_of_solver_safety_wit_10
+  proof_of_solver_safety_wit_11 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_auto.proof_of_solver_safety_wit_11
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_auto.proof_of_solver_partial_solve_wit_1
   proof_of_feasible_entail_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_manual.proof_of_feasible_entail_wit_1
   proof_of_feasible_entail_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_manual.proof_of_feasible_entail_wit_2

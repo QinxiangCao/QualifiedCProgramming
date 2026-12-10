@@ -1,6 +1,7 @@
 /*@ Import Lean import SimpleC.EE.QCP_demos_tutorial.branch_join_private_condition_lib */
 /*@ Printing Lean Name step := SimpleC.EE.QCP_demos_tutorial.branch_join_private_condition_lib.step */
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_tutorial.branch_join_private_condition_lib */
+/*@ Import Isabelle imports branch_join_private_condition_lib */
 
 /*@ Extern Coq (step: Z -> Z) */
 

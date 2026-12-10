@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Fixed-point format *)
 
-From Coq Require Import ZArith Reals Lia.
+From Stdlib Require Import ZArith Reals Lia.
 
 Require Import Zaux Raux Defs Round_pred Generic_fmt Ulp Round_NE.
 

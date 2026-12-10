@@ -226,6 +226,30 @@ forall (PreH1 : (j <= capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)
 
 noncomputable def multipleKnapsack_safety_wit_7 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old0 : (List Int)) (qidx0 : (List Int)) (qval0 : (List Int)) (j : Int) ,
+forall (PreH1 : (j <= capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = j)) (PreH10 : (((@Zlength Int) (old0)) = j)) (PreH11 : (((@Zlength Int) (qidx0)) = j)) (PreH12 : (((@Zlength Int) (qval0)) = j)) (PreH13 : ((0 : Int) <= j)) (PreH14 : (j <= (capacity + 1))) (PreH15 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.seg ( &( "q_val" ) ) (0 : Int) (j + 1) (qval0 ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "q_val" ) ) (j + 1) 1001)
+  ** (intArray.seg ( &( "q_idx" ) ) (0 : Int) (j + 1) (qidx0 ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (j + 1) 1001)
+  ** (intArray.seg ( &( "old" ) ) (0 : Int) (j + 1) (old0 ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "old" ) ) (j + 1) 1001)
+  ** (intArray.seg ( &( "dp" ) ) (0 : Int) (j + 1) (dp_l ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "dp" ) ) (j + 1) 1001)
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def multipleKnapsack_safety_wit_8 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old0 : (List Int)) (qidx0 : (List Int)) (qval0 : (List Int)) (j : Int) ,
 forall (PreH1 : (j > capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = j)) (PreH10 : (((@Zlength Int) (old0)) = j)) (PreH11 : (((@Zlength Int) (qidx0)) = j)) (PreH12 : (((@Zlength Int) (qval0)) = j)) (PreH13 : ((0 : Int) <= j)) (PreH14 : (j <= (capacity + 1))) (PreH15 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   ((( &( "i" ) )) # Int |->_)
   ** ((( &( "weights" ) )) # Ptr |-> (weights))
@@ -248,7 +272,7 @@ forall (PreH1 : (j > capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def multipleKnapsack_safety_wit_8 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_9 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (MKDPTableSemantics weights_l values_l counts_l i capacity dp_l)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -273,7 +297,7 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def multipleKnapsack_safety_wit_9 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_10 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= j)) (PreH16 : (j <= (capacity + 1))) (PreH17 : (MKDPTableSemantics weights_l values_l counts_l i capacity dp_l)) (PreH18 : (MKCopyPrefixSemantics dp_l old_l j)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   (intArray.full ( &( "old" ) ) (capacity + 1) ((@replace_Znth Int) (j) ((Znth j dp_l (0 : Int))) (old_l)))
@@ -298,7 +322,32 @@ forall (PreH1 : (j <= capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def multipleKnapsack_safety_wit_10 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_11 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : (j <= capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= j)) (PreH16 : (j <= (capacity + 1))) (PreH17 : (MKDPTableSemantics weights_l values_l counts_l i capacity dp_l)) (PreH18 : (MKCopyPrefixSemantics dp_l old_l j)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "old" ) ) (capacity + 1) ((@replace_Znth Int) (j) ((Znth j dp_l (0 : Int))) (old_l)))
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) qidx_l)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "q_val" ) ) (capacity + 1) qval_l)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def multipleKnapsack_safety_wit_12 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j > capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= j)) (PreH16 : (j <= (capacity + 1))) (PreH17 : (MKDPTableSemantics weights_l values_l counts_l i capacity dp_l)) (PreH18 : (MKCopyPrefixSemantics dp_l old_l j)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   ((( &( "r" ) )) # Int |->_)
@@ -326,7 +375,7 @@ forall (PreH1 : (j > capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def multipleKnapsack_safety_wit_11 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_13 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (w : Int) (v : Int) (cnt : Int) (r : Int) ,
 forall (PreH1 : (r > capacity)) (PreH2 : (r < w)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (w = (Znth i weights_l (0 : Int)))) (PreH17 : (v = (Znth i values_l (0 : Int)))) (PreH18 : (cnt = (Znth i counts_l (0 : Int)))) (PreH19 : (1 <= w)) (PreH20 : (w <= (capacity + 1))) (PreH21 : ((0 : Int) <= v)) (PreH22 : (v <= 1000)) (PreH23 : ((0 : Int) <= cnt)) (PreH24 : (cnt <= capacity)) (PreH25 : ((0 : Int) <= r)) (PreH26 : (r <= w)) (PreH27 : (r <= (capacity + 1))) (PreH28 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH31 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH32 : (MKItemResidueProgressSemantics old_l dp_l r w v cnt capacity)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   ((( &( "weights" ) )) # Ptr |-> (weights))
@@ -353,7 +402,7 @@ forall (PreH1 : (r > capacity)) (PreH2 : (r < w)) (PreH3 : ((0 : Int) <= n)) (Pr
 |--
   “ False ”
 
-noncomputable def multipleKnapsack_safety_wit_12 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_14 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (w : Int) (v : Int) (cnt : Int) (r : Int) ,
 forall (PreH1 : (r <= capacity)) (PreH2 : (r < w)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (w = (Znth i weights_l (0 : Int)))) (PreH17 : (v = (Znth i values_l (0 : Int)))) (PreH18 : (cnt = (Znth i counts_l (0 : Int)))) (PreH19 : (1 <= w)) (PreH20 : (w <= (capacity + 1))) (PreH21 : ((0 : Int) <= v)) (PreH22 : (v <= 1000)) (PreH23 : ((0 : Int) <= cnt)) (PreH24 : (cnt <= capacity)) (PreH25 : ((0 : Int) <= r)) (PreH26 : (r <= w)) (PreH27 : (r <= (capacity + 1))) (PreH28 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH31 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH32 : (MKItemResidueProgressSemantics old_l dp_l r w v cnt capacity)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   ((( &( "head" ) )) # Int |->_)
@@ -382,7 +431,7 @@ forall (PreH1 : (r <= capacity)) (PreH2 : (r < w)) (PreH3 : ((0 : Int) <= n)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def multipleKnapsack_safety_wit_13 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_15 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (w : Int) (v : Int) (cnt : Int) (r : Int) ,
 forall (PreH1 : (r <= capacity)) (PreH2 : (r < w)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (w = (Znth i weights_l (0 : Int)))) (PreH17 : (v = (Znth i values_l (0 : Int)))) (PreH18 : (cnt = (Znth i counts_l (0 : Int)))) (PreH19 : (1 <= w)) (PreH20 : (w <= (capacity + 1))) (PreH21 : ((0 : Int) <= v)) (PreH22 : (v <= 1000)) (PreH23 : ((0 : Int) <= cnt)) (PreH24 : (cnt <= capacity)) (PreH25 : ((0 : Int) <= r)) (PreH26 : (r <= w)) (PreH27 : (r <= (capacity + 1))) (PreH28 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH31 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH32 : (MKItemResidueProgressSemantics old_l dp_l r w v cnt capacity)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   ((( &( "tail" ) )) # Int |->_)
@@ -412,7 +461,7 @@ forall (PreH1 : (r <= capacity)) (PreH2 : (r < w)) (PreH3 : ((0 : Int) <= n)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def multipleKnapsack_safety_wit_14 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_16 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (w : Int) (v : Int) (cnt : Int) (r : Int) ,
 forall (PreH1 : (r <= capacity)) (PreH2 : (r < w)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : (w = (Znth i weights_l (0 : Int)))) (PreH17 : (v = (Znth i values_l (0 : Int)))) (PreH18 : (cnt = (Znth i counts_l (0 : Int)))) (PreH19 : (1 <= w)) (PreH20 : (w <= (capacity + 1))) (PreH21 : ((0 : Int) <= v)) (PreH22 : (v <= 1000)) (PreH23 : ((0 : Int) <= cnt)) (PreH24 : (cnt <= capacity)) (PreH25 : ((0 : Int) <= r)) (PreH26 : (r <= w)) (PreH27 : (r <= (capacity + 1))) (PreH28 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH31 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH32 : (MKItemResidueProgressSemantics old_l dp_l r w v cnt capacity)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   ((( &( "k" ) )) # Int |->_)
@@ -443,7 +492,7 @@ forall (PreH1 : (r <= capacity)) (PreH2 : (r < w)) (PreH3 : ((0 : Int) <= n)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def multipleKnapsack_safety_wit_15 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_17 : Prop :=
   (
 forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : (pos <= capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= (capacity + 1))) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= (capacity + w))) (PreH32 : ((0 : Int) <= head)) (PreH33 : (head <= tail)) (PreH34 : (tail <= k)) (PreH35 : (tail <= (capacity + 1))) (PreH36 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH39 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH40 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH41 : (MKQueueResultSemantics old_l qidx_l qval_l head tail r w v cnt k capacity)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((-((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - ((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH44 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH45 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH46 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH47 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
@@ -511,7 +560,7 @@ forall (PreH1 : (pos <= capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100
   “ ((INT_MIN) <= ((Znth pos old_l (0 : Int)) - (k * v))) ”
 )
 
-noncomputable def multipleKnapsack_safety_wit_15_split_goal_1 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_17_split_goal_1 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : (pos <= capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= (capacity + 1))) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= (capacity + w))) (PreH32 : ((0 : Int) <= head)) (PreH33 : (head <= tail)) (PreH34 : (tail <= k)) (PreH35 : (tail <= (capacity + 1))) (PreH36 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH39 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH40 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH41 : (MKQueueResultSemantics old_l qidx_l qval_l head tail r w v cnt k capacity)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((-((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - ((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH44 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH45 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH46 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH47 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
@@ -543,7 +592,7 @@ forall (PreH1 : (pos <= capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100
 |--
   “ (((Znth pos old_l (0 : Int)) - (k * v)) <= INT_MAX) ”
 
-noncomputable def multipleKnapsack_safety_wit_15_split_goal_2 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_17_split_goal_2 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : (pos <= capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= (capacity + 1))) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= (capacity + w))) (PreH32 : ((0 : Int) <= head)) (PreH33 : (head <= tail)) (PreH34 : (tail <= k)) (PreH35 : (tail <= (capacity + 1))) (PreH36 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH39 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH40 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH41 : (MKQueueResultSemantics old_l qidx_l qval_l head tail r w v cnt k capacity)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((-((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - ((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH44 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH45 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH46 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH47 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
@@ -575,7 +624,7 @@ forall (PreH1 : (pos <= capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100
 |--
   “ ((INT_MIN) <= ((Znth pos old_l (0 : Int)) - (k * v))) ”
 
-noncomputable def multipleKnapsack_safety_wit_16 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_18 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : (pos <= capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= (capacity + 1))) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= (capacity + w))) (PreH32 : ((0 : Int) <= head)) (PreH33 : (head <= tail)) (PreH34 : (tail <= k)) (PreH35 : (tail <= (capacity + 1))) (PreH36 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH39 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH40 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH41 : (MKQueueResultSemantics old_l qidx_l qval_l head tail r w v cnt k capacity)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((-((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - ((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH44 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH45 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH46 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH47 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
@@ -608,7 +657,7 @@ forall (PreH1 : (pos <= capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 100
   “ ((k * v) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k * v)) ”
 
-noncomputable def multipleKnapsack_safety_wit_17 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_19 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : (head < tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueueDropSemantics old_l qidx_l qval_l head tail r w v cnt k)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - ((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   (intArray.full ( &( "q_idx" ) ) (capacity + 1) qidx_l)
@@ -641,7 +690,7 @@ forall (PreH1 : (head < tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) 
   “ ((k - cnt) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k - cnt)) ”
 
-noncomputable def multipleKnapsack_safety_wit_18 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_20 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : ((Znth head qidx_l (0 : Int)) < (k - cnt))) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueueDropSemantics old_l qidx_l qval_l head tail r w v cnt k)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - ((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   (intArray.full ( &( "q_idx" ) ) (capacity + 1) qidx_l)
@@ -674,7 +723,40 @@ forall (PreH1 : ((Znth head qidx_l (0 : Int)) < (k - cnt))) (PreH2 : (head < tai
   “ ((head + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (head + 1)) ”
 
-noncomputable def multipleKnapsack_safety_wit_19 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_21 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : ((Znth head qidx_l (0 : Int)) < (k - cnt))) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueueDropSemantics old_l qidx_l qval_l head tail r w v cnt k)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - ((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "q_idx" ) ) (capacity + 1) qidx_l)
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> (tail))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "q_val" ) ) (capacity + 1) qval_l)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def multipleKnapsack_safety_wit_22 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : (head < tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   ((( &( "weights" ) )) # Ptr |-> (weights))
@@ -707,7 +789,7 @@ forall (PreH1 : (head < tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) 
   “ ((tail - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (tail - 1)) ”
 
-noncomputable def multipleKnapsack_safety_wit_20 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_23 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : (head < tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   ((( &( "weights" ) )) # Ptr |-> (weights))
@@ -740,7 +822,7 @@ forall (PreH1 : (head < tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def multipleKnapsack_safety_wit_21 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_24 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) <= current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   (intArray.full ( &( "q_val" ) ) (capacity + 1) qval_l)
@@ -773,206 +855,41 @@ forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) <= current)) (PreH2 : (head 
   “ ((tail - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (tail - 1)) ”
 
-noncomputable def multipleKnapsack_safety_wit_22 : Prop :=
-  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
-forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
-  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
-  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
-  ** ((( &( "weights" ) )) # Ptr |-> (weights))
-  ** ((( &( "values" ) )) # Ptr |-> (values))
-  ** ((( &( "counts" ) )) # Ptr |-> (counts))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "w" ) )) # Int |-> (w))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "cnt" ) )) # Int |-> (cnt))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "current" ) )) # Int |-> (current))
-  ** ((( &( "head" ) )) # Int |-> (head))
-  ** ((( &( "tail" ) )) # Int |-> (tail))
-  ** (intArray.full weights n weights_l)
-  ** (intArray.full values n values_l)
-  ** (intArray.full counts n counts_l)
-  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
-  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
-  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
-  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
-|--
-  “ ((tail + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (tail + 1)) ”
-
-noncomputable def multipleKnapsack_safety_wit_23 : Prop :=
-  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
-forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
-  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
-  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
-  ** ((( &( "weights" ) )) # Ptr |-> (weights))
-  ** ((( &( "values" ) )) # Ptr |-> (values))
-  ** ((( &( "counts" ) )) # Ptr |-> (counts))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "w" ) )) # Int |-> (w))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "cnt" ) )) # Int |-> (cnt))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "current" ) )) # Int |-> (current))
-  ** ((( &( "head" ) )) # Int |-> (head))
-  ** ((( &( "tail" ) )) # Int |-> (tail))
-  ** (intArray.full weights n weights_l)
-  ** (intArray.full values n values_l)
-  ** (intArray.full counts n counts_l)
-  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
-  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
-  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
-  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
-|--
-  “ ((tail + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (tail + 1)) ”
-
-noncomputable def multipleKnapsack_safety_wit_24 : Prop :=
-  (
-forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
-forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
-  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
-  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
-  ** ((( &( "weights" ) )) # Ptr |-> (weights))
-  ** ((( &( "values" ) )) # Ptr |-> (values))
-  ** ((( &( "counts" ) )) # Ptr |-> (counts))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "w" ) )) # Int |-> (w))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "cnt" ) )) # Int |-> (cnt))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "current" ) )) # Int |-> (current))
-  ** ((( &( "head" ) )) # Int |-> (head))
-  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
-  ** (intArray.full weights n weights_l)
-  ** (intArray.full values n values_l)
-  ** (intArray.full counts n counts_l)
-  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
-  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
-  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
-  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
-|--
-  “ (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v)) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) ”
-) ∨
-(
-forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
-forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
-  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
-  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
-  ** ((( &( "weights" ) )) # Ptr |-> (weights))
-  ** ((( &( "values" ) )) # Ptr |-> (values))
-  ** ((( &( "counts" ) )) # Ptr |-> (counts))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "w" ) )) # Int |-> (w))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "cnt" ) )) # Int |-> (cnt))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "current" ) )) # Int |-> (current))
-  ** ((( &( "head" ) )) # Int |-> (head))
-  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
-  ** (intArray.full weights n weights_l)
-  ** (intArray.full values n values_l)
-  ** (intArray.full counts n counts_l)
-  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
-  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
-  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
-  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
-|--
-  “ (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v)) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) ”
-)
-
-noncomputable def multipleKnapsack_safety_wit_24_split_goal_1 : Prop :=
-  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
-forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
-  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
-  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
-  ** ((( &( "weights" ) )) # Ptr |-> (weights))
-  ** ((( &( "values" ) )) # Ptr |-> (values))
-  ** ((( &( "counts" ) )) # Ptr |-> (counts))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "w" ) )) # Int |-> (w))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "cnt" ) )) # Int |-> (cnt))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "current" ) )) # Int |-> (current))
-  ** ((( &( "head" ) )) # Int |-> (head))
-  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
-  ** (intArray.full weights n weights_l)
-  ** (intArray.full values n values_l)
-  ** (intArray.full counts n counts_l)
-  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
-  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
-  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
-  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
-|--
-  “ (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v)) <= INT_MAX) ”
-
-noncomputable def multipleKnapsack_safety_wit_24_split_goal_2 : Prop :=
-  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
-forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
-  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
-  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
-  ** ((( &( "weights" ) )) # Ptr |-> (weights))
-  ** ((( &( "values" ) )) # Ptr |-> (values))
-  ** ((( &( "counts" ) )) # Ptr |-> (counts))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "w" ) )) # Int |-> (w))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "cnt" ) )) # Int |-> (cnt))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "current" ) )) # Int |-> (current))
-  ** ((( &( "head" ) )) # Int |-> (head))
-  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
-  ** (intArray.full weights n weights_l)
-  ** (intArray.full values n values_l)
-  ** (intArray.full counts n counts_l)
-  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
-  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
-  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
-  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
-|--
-  “ ((INT_MIN) <= ((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) ”
-
 noncomputable def multipleKnapsack_safety_wit_25 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) <= current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "q_val" ) ) (capacity + 1) qval_l)
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> (tail))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) qidx_l)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def multipleKnapsack_safety_wit_26 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
   ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
@@ -990,7 +907,7 @@ forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000))
   ** ((( &( "k" ) )) # Int |-> (k))
   ** ((( &( "current" ) )) # Int |-> (current))
   ** ((( &( "head" ) )) # Int |-> (head))
-  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** ((( &( "tail" ) )) # Int |-> (tail))
   ** (intArray.full weights n weights_l)
   ** (intArray.full values n values_l)
   ** (intArray.full counts n counts_l)
@@ -1001,143 +918,44 @@ forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000))
   ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
   ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
 |--
-  “ ((k * v) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (k * v)) ”
-
-noncomputable def multipleKnapsack_safety_wit_26 : Prop :=
-  (
-forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
-forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
-  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
-  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
-  ** ((( &( "weights" ) )) # Ptr |-> (weights))
-  ** ((( &( "values" ) )) # Ptr |-> (values))
-  ** ((( &( "counts" ) )) # Ptr |-> (counts))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "w" ) )) # Int |-> (w))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "cnt" ) )) # Int |-> (cnt))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "current" ) )) # Int |-> (current))
-  ** ((( &( "head" ) )) # Int |-> (head))
-  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
-  ** (intArray.full weights n weights_l)
-  ** (intArray.full values n values_l)
-  ** (intArray.full counts n counts_l)
-  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
-  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
-  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
-  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
-|--
-  “ (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v)) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) ”
-) ∨
-(
-forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
-forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
-  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
-  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
-  ** ((( &( "weights" ) )) # Ptr |-> (weights))
-  ** ((( &( "values" ) )) # Ptr |-> (values))
-  ** ((( &( "counts" ) )) # Ptr |-> (counts))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "w" ) )) # Int |-> (w))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "cnt" ) )) # Int |-> (cnt))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "current" ) )) # Int |-> (current))
-  ** ((( &( "head" ) )) # Int |-> (head))
-  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
-  ** (intArray.full weights n weights_l)
-  ** (intArray.full values n values_l)
-  ** (intArray.full counts n counts_l)
-  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
-  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
-  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
-  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
-|--
-  “ (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v)) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) ”
-)
-
-noncomputable def multipleKnapsack_safety_wit_26_split_goal_1 : Prop :=
-  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
-forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
-  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
-  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
-  ** ((( &( "weights" ) )) # Ptr |-> (weights))
-  ** ((( &( "values" ) )) # Ptr |-> (values))
-  ** ((( &( "counts" ) )) # Ptr |-> (counts))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "w" ) )) # Int |-> (w))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "cnt" ) )) # Int |-> (cnt))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "current" ) )) # Int |-> (current))
-  ** ((( &( "head" ) )) # Int |-> (head))
-  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
-  ** (intArray.full weights n weights_l)
-  ** (intArray.full values n values_l)
-  ** (intArray.full counts n counts_l)
-  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
-  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
-  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
-  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
-|--
-  “ (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v)) <= INT_MAX) ”
-
-noncomputable def multipleKnapsack_safety_wit_26_split_goal_2 : Prop :=
-  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
-forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
-  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
-  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
-  ** ((( &( "weights" ) )) # Ptr |-> (weights))
-  ** ((( &( "values" ) )) # Ptr |-> (values))
-  ** ((( &( "counts" ) )) # Ptr |-> (counts))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "w" ) )) # Int |-> (w))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "cnt" ) )) # Int |-> (cnt))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "current" ) )) # Int |-> (current))
-  ** ((( &( "head" ) )) # Int |-> (head))
-  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
-  ** (intArray.full weights n weights_l)
-  ** (intArray.full values n values_l)
-  ** (intArray.full counts n counts_l)
-  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
-  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
-  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
-  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
-|--
-  “ ((INT_MIN) <= ((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) ”
+  “ ((tail + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (tail + 1)) ”
 
 noncomputable def multipleKnapsack_safety_wit_27 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> (tail))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def multipleKnapsack_safety_wit_28 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
   ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
@@ -1155,7 +973,7 @@ forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head <
   ** ((( &( "k" ) )) # Int |-> (k))
   ** ((( &( "current" ) )) # Int |-> (current))
   ** ((( &( "head" ) )) # Int |-> (head))
-  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** ((( &( "tail" ) )) # Int |-> (tail))
   ** (intArray.full weights n weights_l)
   ** (intArray.full values n values_l)
   ** (intArray.full counts n counts_l)
@@ -1166,45 +984,375 @@ forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head <
   ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
   ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
 |--
-  “ ((k * v) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (k * v)) ”
-
-noncomputable def multipleKnapsack_safety_wit_28 : Prop :=
-  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
-forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
-  (intArray.full ( &( "dp" ) ) (capacity + 1) ((@replace_Znth Int) (pos) (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) (dp_l)))
-  ** (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
-  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
-  ** ((( &( "weights" ) )) # Ptr |-> (weights))
-  ** ((( &( "values" ) )) # Ptr |-> (values))
-  ** ((( &( "counts" ) )) # Ptr |-> (counts))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "w" ) )) # Int |-> (w))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "cnt" ) )) # Int |-> (cnt))
-  ** ((( &( "pos" ) )) # Int |-> (pos))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "current" ) )) # Int |-> (current))
-  ** ((( &( "head" ) )) # Int |-> (head))
-  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
-  ** (intArray.full weights n weights_l)
-  ** (intArray.full values n values_l)
-  ** (intArray.full counts n counts_l)
-  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
-  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
-  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
-  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
-|--
-  “ ((k + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (k + 1)) ”
+  “ ((tail + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (tail + 1)) ”
 
 noncomputable def multipleKnapsack_safety_wit_29 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> (tail))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def multipleKnapsack_safety_wit_30 : Prop :=
+  (
+forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v)) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) ”
+) ∨
+(
+forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v)) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) ”
+)
+
+noncomputable def multipleKnapsack_safety_wit_30_split_goal_1 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v)) <= INT_MAX) ”
+
+noncomputable def multipleKnapsack_safety_wit_30_split_goal_2 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ ((INT_MIN) <= ((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) ”
+
+noncomputable def multipleKnapsack_safety_wit_31 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ ((k * v) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (k * v)) ”
+
+noncomputable def multipleKnapsack_safety_wit_32 : Prop :=
+  (
+forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v)) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) ”
+) ∨
+(
+forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v)) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) ”
+)
+
+noncomputable def multipleKnapsack_safety_wit_32_split_goal_1 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v)) <= INT_MAX) ”
+
+noncomputable def multipleKnapsack_safety_wit_32_split_goal_2 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ ((INT_MIN) <= ((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) ”
+
+noncomputable def multipleKnapsack_safety_wit_33 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ ((k * v) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (k * v)) ”
+
+noncomputable def multipleKnapsack_safety_wit_34 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   (intArray.full ( &( "dp" ) ) (capacity + 1) ((@replace_Znth Int) (pos) (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) (dp_l)))
   ** (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
   ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
@@ -1235,7 +1383,106 @@ forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head <
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def multipleKnapsack_safety_wit_30 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_35 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "dp" ) ) (capacity + 1) ((@replace_Znth Int) (pos) (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) (dp_l)))
+  ** (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def multipleKnapsack_safety_wit_36 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "dp" ) ) (capacity + 1) ((@replace_Znth Int) (pos) (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) (dp_l)))
+  ** (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ ((k + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (k + 1)) ”
+
+noncomputable def multipleKnapsack_safety_wit_37 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  (intArray.full ( &( "dp" ) ) (capacity + 1) ((@replace_Znth Int) (pos) (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) (dp_l)))
+  ** (intArray.full ( &( "q_val" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (current) (qval_l)))
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) ((@replace_Znth Int) (tail) (k) (qidx_l)))
+  ** ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "current" ) )) # Int |-> (current))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> ((tail + 1)))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def multipleKnapsack_safety_wit_38 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= capacity)) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= capacity)) (PreH32 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH33 : ((-1000000) <= current)) (PreH34 : (current <= 1000000)) (PreH35 : ((0 : Int) <= (current + (k * v)))) (PreH36 : ((current + (k * v)) <= 1000000)) (PreH37 : ((0 : Int) <= head)) (PreH38 : (head <= tail)) (PreH39 : (tail <= k)) (PreH40 : (tail <= (capacity + 1))) (PreH41 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH44 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH45 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH46 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH53 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH54 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   (intArray.full ( &( "dp" ) ) (capacity + 1) ((@replace_Znth Int) (pos) (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) (dp_l)))
@@ -1267,7 +1514,7 @@ forall (PreH1 : (head >= tail)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000))
   “ ((pos + w) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (pos + w)) ”
 
-noncomputable def multipleKnapsack_safety_wit_31 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_39 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (current : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head < tail)) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 1000)) (PreH5 : ((0 : Int) <= capacity)) (PreH6 : (capacity <= 1000)) (PreH7 : (((@Zlength Int) (weights_l)) = n)) (PreH8 : (((@Zlength Int) (values_l)) = n)) (PreH9 : (((@Zlength Int) (counts_l)) = n)) (PreH10 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH13 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r < w)) (PreH18 : (r <= capacity)) (PreH19 : (w = (Znth i weights_l (0 : Int)))) (PreH20 : (v = (Znth i values_l (0 : Int)))) (PreH21 : (cnt = (Znth i counts_l (0 : Int)))) (PreH22 : (1 <= w)) (PreH23 : (w <= (capacity + 1))) (PreH24 : ((0 : Int) <= v)) (PreH25 : (v <= 1000)) (PreH26 : ((0 : Int) <= cnt)) (PreH27 : (cnt <= capacity)) (PreH28 : (pos = (r + (k * w)))) (PreH29 : ((0 : Int) <= k)) (PreH30 : (k <= capacity)) (PreH31 : ((0 : Int) <= pos)) (PreH32 : (pos <= capacity)) (PreH33 : (current = ((Znth pos old_l (0 : Int)) - (k * v)))) (PreH34 : ((-1000000) <= current)) (PreH35 : (current <= 1000000)) (PreH36 : ((0 : Int) <= (current + (k * v)))) (PreH37 : ((current + (k * v)) <= 1000000)) (PreH38 : ((0 : Int) <= head)) (PreH39 : (head <= tail)) (PreH40 : (tail <= k)) (PreH41 : (tail <= (capacity + 1))) (PreH42 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH43 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH44 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH45 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH46 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH47 : (MKQueuePendingSemantics old_l qidx_l qval_l head tail r w v cnt k current)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((-(k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - (k * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   (intArray.full ( &( "dp" ) ) (capacity + 1) ((@replace_Znth Int) (pos) (((Znth head ((@replace_Znth Int) (tail) (current) (qval_l)) (0 : Int)) + (k * v))) (dp_l)))
@@ -1299,7 +1546,7 @@ forall (PreH1 : ((Znth (tail - 1) qval_l (0 : Int)) > current)) (PreH2 : (head <
   “ ((pos + w) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (pos + w)) ”
 
-noncomputable def multipleKnapsack_safety_wit_32 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_40 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (head : Int) (tail : Int) ,
 forall (PreH1 : (pos > capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= (capacity + 1))) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= (capacity + w))) (PreH32 : ((0 : Int) <= head)) (PreH33 : (head <= tail)) (PreH34 : (tail <= k)) (PreH35 : (tail <= (capacity + 1))) (PreH36 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH39 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH40 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH41 : (MKQueueResultSemantics old_l qidx_l qval_l head tail r w v cnt k capacity)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((-((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - ((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH44 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH45 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH46 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH47 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   ((( &( "weights" ) )) # Ptr |-> (weights))
@@ -1327,7 +1574,35 @@ forall (PreH1 : (pos > capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000
   “ ((r + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r + 1)) ”
 
-noncomputable def multipleKnapsack_safety_wit_33 : Prop :=
+noncomputable def multipleKnapsack_safety_wit_41 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (r : Int) (w : Int) (v : Int) (cnt : Int) (pos : Int) (k : Int) (head : Int) (tail : Int) ,
+forall (PreH1 : (pos > capacity)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r < w)) (PreH17 : (r <= capacity)) (PreH18 : (w = (Znth i weights_l (0 : Int)))) (PreH19 : (v = (Znth i values_l (0 : Int)))) (PreH20 : (cnt = (Znth i counts_l (0 : Int)))) (PreH21 : (1 <= w)) (PreH22 : (w <= (capacity + 1))) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v <= 1000)) (PreH25 : ((0 : Int) <= cnt)) (PreH26 : (cnt <= capacity)) (PreH27 : (pos = (r + (k * w)))) (PreH28 : ((0 : Int) <= k)) (PreH29 : (k <= (capacity + 1))) (PreH30 : ((0 : Int) <= pos)) (PreH31 : (pos <= (capacity + w))) (PreH32 : ((0 : Int) <= head)) (PreH33 : (head <= tail)) (PreH34 : (tail <= k)) (PreH35 : (tail <= (capacity + 1))) (PreH36 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH39 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH40 : (MKItemResiduePrefixSemantics old_l dp_l r w v cnt k capacity)) (PreH41 : (MKQueueResultSemantics old_l qidx_l qval_l head tail r w v cnt k capacity)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((-((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) ((1000000 - ((k - 1) * v)))) ((@sublist Int) (head) (tail) (qval_l)))) (PreH44 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH45 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH46 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH47 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH48 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH49 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) qidx_l)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "q_val" ) ) (capacity + 1) qval_l)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def multipleKnapsack_safety_wit_42 : Prop :=
   forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (w : Int) (v : Int) (cnt : Int) (r : Int) ,
 forall (PreH1 : (r >= w)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (w = (Znth i weights_l (0 : Int)))) (PreH16 : (v = (Znth i values_l (0 : Int)))) (PreH17 : (cnt = (Znth i counts_l (0 : Int)))) (PreH18 : (1 <= w)) (PreH19 : (w <= (capacity + 1))) (PreH20 : ((0 : Int) <= v)) (PreH21 : (v <= 1000)) (PreH22 : ((0 : Int) <= cnt)) (PreH23 : (cnt <= capacity)) (PreH24 : ((0 : Int) <= r)) (PreH25 : (r <= w)) (PreH26 : (r <= (capacity + 1))) (PreH27 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH30 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH31 : (MKItemResidueProgressSemantics old_l dp_l r w v cnt capacity)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
   ((( &( "weights" ) )) # Ptr |-> (weights))
@@ -1350,6 +1625,30 @@ forall (PreH1 : (r >= w)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def multipleKnapsack_safety_wit_43 : Prop :=
+  forall (weights_l : (List Int)) (values_l : (List Int)) (counts_l : (List Int)) (weights : Int) (values : Int) (counts : Int) (n : Int) (capacity : Int) (dp_l : (List Int)) (old_l : (List Int)) (qidx_l : (List Int)) (qval_l : (List Int)) (i : Int) (w : Int) (v : Int) (cnt : Int) (r : Int) ,
+forall (PreH1 : (r >= w)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= capacity)) (PreH5 : (capacity <= 1000)) (PreH6 : (((@Zlength Int) (weights_l)) = n)) (PreH7 : (((@Zlength Int) (values_l)) = n)) (PreH8 : (((@Zlength Int) (counts_l)) = n)) (PreH9 : (((@Zlength Int) (dp_l)) = (capacity + 1))) (PreH10 : (((@Zlength Int) (old_l)) = (capacity + 1))) (PreH11 : (((@Zlength Int) (qidx_l)) = (capacity + 1))) (PreH12 : (((@Zlength Int) (qval_l)) = (capacity + 1))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (w = (Znth i weights_l (0 : Int)))) (PreH16 : (v = (Znth i values_l (0 : Int)))) (PreH17 : (cnt = (Znth i counts_l (0 : Int)))) (PreH18 : (1 <= w)) (PreH19 : (w <= (capacity + 1))) (PreH20 : ((0 : Int) <= v)) (PreH21 : (v <= 1000)) (PreH22 : ((0 : Int) <= cnt)) (PreH23 : (cnt <= capacity)) (PreH24 : ((0 : Int) <= r)) (PreH25 : (r <= w)) (PreH26 : (r <= (capacity + 1))) (PreH27 : (MKDPTableSemantics weights_l values_l counts_l i capacity old_l)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) old_l)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (1000000)) old_l)) (PreH30 : forall (p : Int), forall (a : Int), (((((0 : Int) <= p) ∧ (p <= capacity)) ∧ (MKTransitionSemantics old_l w v cnt capacity p a)) -> (((0 : Int) <= a) ∧ (a <= 1000000)))) (PreH31 : (MKItemResidueProgressSemantics old_l dp_l r w v cnt capacity)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) (1)) weights_l)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) ((capacity + 1))) weights_l)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) values_l)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (1000)) values_l)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts_l)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (capacity)) counts_l)) ,
+  ((( &( "weights" ) )) # Ptr |-> (weights))
+  ** ((( &( "values" ) )) # Ptr |-> (values))
+  ** ((( &( "counts" ) )) # Ptr |-> (counts))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full weights n weights_l)
+  ** (intArray.full values n values_l)
+  ** (intArray.full counts n counts_l)
+  ** (intArray.full ( &( "dp" ) ) (capacity + 1) dp_l)
+  ** (intArray.undef_seg ( &( "dp" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "old" ) ) (capacity + 1) old_l)
+  ** (intArray.undef_seg ( &( "old" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "q_idx" ) ) (capacity + 1) qidx_l)
+  ** (intArray.undef_seg ( &( "q_idx" ) ) (capacity + 1) 1001)
+  ** (intArray.full ( &( "q_val" ) ) (capacity + 1) qval_l)
+  ** (intArray.undef_seg ( &( "q_val" ) ) (capacity + 1) 1001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def multipleKnapsack_entail_wit_1 : Prop :=
   (
@@ -4445,22 +4744,32 @@ structure VC_Correct : Type where
   proof_of_multipleKnapsack_safety_wit_12 : multipleKnapsack_safety_wit_12
   proof_of_multipleKnapsack_safety_wit_13 : multipleKnapsack_safety_wit_13
   proof_of_multipleKnapsack_safety_wit_14 : multipleKnapsack_safety_wit_14
+  proof_of_multipleKnapsack_safety_wit_15 : multipleKnapsack_safety_wit_15
   proof_of_multipleKnapsack_safety_wit_16 : multipleKnapsack_safety_wit_16
-  proof_of_multipleKnapsack_safety_wit_17 : multipleKnapsack_safety_wit_17
   proof_of_multipleKnapsack_safety_wit_18 : multipleKnapsack_safety_wit_18
   proof_of_multipleKnapsack_safety_wit_19 : multipleKnapsack_safety_wit_19
   proof_of_multipleKnapsack_safety_wit_20 : multipleKnapsack_safety_wit_20
   proof_of_multipleKnapsack_safety_wit_21 : multipleKnapsack_safety_wit_21
   proof_of_multipleKnapsack_safety_wit_22 : multipleKnapsack_safety_wit_22
   proof_of_multipleKnapsack_safety_wit_23 : multipleKnapsack_safety_wit_23
+  proof_of_multipleKnapsack_safety_wit_24 : multipleKnapsack_safety_wit_24
   proof_of_multipleKnapsack_safety_wit_25 : multipleKnapsack_safety_wit_25
+  proof_of_multipleKnapsack_safety_wit_26 : multipleKnapsack_safety_wit_26
   proof_of_multipleKnapsack_safety_wit_27 : multipleKnapsack_safety_wit_27
   proof_of_multipleKnapsack_safety_wit_28 : multipleKnapsack_safety_wit_28
   proof_of_multipleKnapsack_safety_wit_29 : multipleKnapsack_safety_wit_29
-  proof_of_multipleKnapsack_safety_wit_30 : multipleKnapsack_safety_wit_30
   proof_of_multipleKnapsack_safety_wit_31 : multipleKnapsack_safety_wit_31
-  proof_of_multipleKnapsack_safety_wit_32 : multipleKnapsack_safety_wit_32
   proof_of_multipleKnapsack_safety_wit_33 : multipleKnapsack_safety_wit_33
+  proof_of_multipleKnapsack_safety_wit_34 : multipleKnapsack_safety_wit_34
+  proof_of_multipleKnapsack_safety_wit_35 : multipleKnapsack_safety_wit_35
+  proof_of_multipleKnapsack_safety_wit_36 : multipleKnapsack_safety_wit_36
+  proof_of_multipleKnapsack_safety_wit_37 : multipleKnapsack_safety_wit_37
+  proof_of_multipleKnapsack_safety_wit_38 : multipleKnapsack_safety_wit_38
+  proof_of_multipleKnapsack_safety_wit_39 : multipleKnapsack_safety_wit_39
+  proof_of_multipleKnapsack_safety_wit_40 : multipleKnapsack_safety_wit_40
+  proof_of_multipleKnapsack_safety_wit_41 : multipleKnapsack_safety_wit_41
+  proof_of_multipleKnapsack_safety_wit_42 : multipleKnapsack_safety_wit_42
+  proof_of_multipleKnapsack_safety_wit_43 : multipleKnapsack_safety_wit_43
   proof_of_multipleKnapsack_return_wit_1 : multipleKnapsack_return_wit_1
   proof_of_multipleKnapsack_partial_solve_wit_1 : multipleKnapsack_partial_solve_wit_1
   proof_of_multipleKnapsack_partial_solve_wit_2 : multipleKnapsack_partial_solve_wit_2
@@ -4483,9 +4792,9 @@ structure VC_Correct : Type where
   proof_of_multipleKnapsack_partial_solve_wit_19 : multipleKnapsack_partial_solve_wit_19
   proof_of_multipleKnapsack_partial_solve_wit_20 : multipleKnapsack_partial_solve_wit_20
   proof_of_multipleKnapsack_partial_solve_wit_21 : multipleKnapsack_partial_solve_wit_21
-  proof_of_multipleKnapsack_safety_wit_15 : multipleKnapsack_safety_wit_15
-  proof_of_multipleKnapsack_safety_wit_24 : multipleKnapsack_safety_wit_24
-  proof_of_multipleKnapsack_safety_wit_26 : multipleKnapsack_safety_wit_26
+  proof_of_multipleKnapsack_safety_wit_17 : multipleKnapsack_safety_wit_17
+  proof_of_multipleKnapsack_safety_wit_30 : multipleKnapsack_safety_wit_30
+  proof_of_multipleKnapsack_safety_wit_32 : multipleKnapsack_safety_wit_32
   proof_of_multipleKnapsack_entail_wit_1 : multipleKnapsack_entail_wit_1
   proof_of_multipleKnapsack_entail_wit_2 : multipleKnapsack_entail_wit_2
   proof_of_multipleKnapsack_entail_wit_3 : multipleKnapsack_entail_wit_3

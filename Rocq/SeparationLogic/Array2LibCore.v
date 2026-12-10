@@ -1,13 +1,8 @@
-Require Import Coq.Strings.String.
-Require Import Coq.Init.Datatypes.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Sorting.Permutation.
-From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap ListLib.
+From Stdlib Require Import String.
+From Stdlib Require Import ZArith Bool List.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import Psatz Permutation.
+From AUXLib Require Import int_auto Axioms Feq Idents VMap ListLib.
 From compcert.lib Require Import Integers.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem CommonAssertion StoreAux ArrayLib.
@@ -133,6 +128,31 @@ Definition full (x : addr) (n m : Z) (rows : list (list A)) : Assertion :=
 Definition missing_i
   (x : addr) (i lo hi m : Z) (rows : list (list A)) : Assertion :=
   store_array_missing_i_rec (row_store m) x i lo hi rows.
+
+Definition missing (x : addr) (holes : list Z) (lo hi m : Z)
+    (rows : list (list A)) : Assertion :=
+  store_array_missing_rec (list A) (row_store m) holes x lo hi rows.
+
+Lemma missing_empty x n m rows :
+  missing x [] 0 n m rows --||-- full x n m rows.
+Proof. apply store_array_missing_rec_empty. Qed.
+
+Lemma missing_singleton x i lo hi m rows :
+  lo <= i < hi -> missing x [i] lo hi m rows --||-- missing_i x i lo hi m rows.
+Proof. apply store_array_missing_rec_singleton. Qed.
+
+Lemma missing_split x holes lo hi m i rows :
+  lo <= i < hi -> ~ In i holes ->
+  missing x holes lo hi m rows |--
+  ElemArray.full (row_addr x m i) m (Znth (i - lo) rows []) **
+  missing x (i :: holes) lo hi m rows.
+Proof. apply (store_array_missing_rec_split (list A) (row_store m)). Qed.
+
+Lemma missing_merge x holes lo hi m i row rows :
+  lo <= i < hi -> ~ In i holes ->
+  ElemArray.full (row_addr x m i) m row ** missing x (i :: holes) lo hi m rows |--
+  missing x holes lo hi m (replace_Znth (i - lo) row rows).
+Proof. apply (store_array_missing_rec_merge (list A) (row_store m)). Qed.
 
 Definition mixed_full
   (x : addr) (n m : Z) (rows : list (list (option A))) : Assertion :=

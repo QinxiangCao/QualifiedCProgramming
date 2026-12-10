@@ -11,6 +11,162 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_LLM Require Import safeexecE_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import safeexecE_strategy_proof.
 
+Module Specs.
+Module dfs1.
+Definition low_level_spec : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (g: AdjGraph),
+ALL (radj_col_l: (@list Z)),
+ALL (radj_row_l: (@list Z)),
+ALL (vis1_l: (@list Z)),
+ALL (fin_l: (@list Z)),
+ALL (timer_v: Z),
+ALL (X: (unit -> (KSt -> Prop))),
+HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) =>
+  (“ (csr_wf1 g radj_col_l radj_row_l vis1_l fin_l ) ”
+  &&  “ (csr1_faithful g radj_col_l radj_row_l ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_l fin_l timer_v ) ”
+  &&  “ (dfs1_finish_prefix_marked fin_l vis1_l timer_v n ) ”
+  &&  “ ((@safeExec KSt unit) (pre_dfs1_sequence (g) (radj_col_l) (radj_row_l) (vis1_l) (fin_l) (timer_v)) (dfs_finish (g) (u)) X ) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u < n) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (((@Znth Z) (u) (vis1_l) (0)) = 0) ”
+  &&  “ (0 <= timer_v) ”
+  &&  “ (timer_v <= (count_nonzero (vis1_l))) ”
+  &&  “ (timer_v < n) ”
+  &&  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  (IntArray.full vis1 n vis1_l )
+  **  (IntArray.full fin n fin_l )
+  **  ((timer_p) # Int  |-> timer_v)))
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) (_ : unit) =>
+  (EX (vis1_l_: (@list Z))  (fin_l_: (@list Z))  (timer_v_: Z) ,
+  “ (csr_wf1 g radj_col_l radj_row_l vis1_l_ fin_l_ ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_l_ fin_l_ timer_v_ ) ”
+  &&  “ (dfs1_sequence_extension g vis1_l fin_l timer_v vis1_l_ fin_l_ timer_v_ u ) ”
+  &&  “ (dfs1_finish_prefix_marked fin_l_ vis1_l_ timer_v_ n ) ”
+  &&  “ ((@safeExec KSt unit) (pre_dfs1_sequence (g) (radj_col_l) (radj_row_l) (vis1_l_) (fin_l_) (timer_v_)) ((@Monad.ret ( MonadErr.M  KSt) _ unit) (tt)) X ) ”
+  &&  “ (0 <= timer_v_) ”
+  &&  “ (timer_v_ <= (count_nonzero (vis1_l_))) ”
+  &&  “ (timer_v <= timer_v_) ”
+  &&  “ (dfs1_timer_surplus_preserved vis1_l vis1_l_ timer_v timer_v_ ) ”
+  &&  “ forall (w : Z), ((((0 <= w) /\ (w < n)) /\ (((@Znth Z) (w) (vis1_l) (0)) <> 0)) -> (((@Znth Z) (w) (vis1_l_) (0)) <> 0)) ”
+  &&  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  (IntArray.full vis1 n vis1_l_ )
+  **  (IntArray.full fin n fin_l_ )
+  **  ((timer_p) # Int  |-> timer_v_)))
+  F.
+Definition bind_spec : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL B : Type,
+ALL (g: AdjGraph),
+ALL (radj_col_l: (@list Z)),
+ALL (radj_row_l: (@list Z)),
+ALL (vis1_l: (@list Z)),
+ALL (fin_l: (@list Z)),
+ALL (timer_v: Z),
+ALL (X: (B -> (KSt -> Prop))),
+ALL (f: (unit -> (@ MonadErr.M  KSt B))),
+HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) =>
+  (“ (csr_wf1 g radj_col_l radj_row_l vis1_l fin_l ) ”
+  &&  “ (csr1_faithful g radj_col_l radj_row_l ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_l fin_l timer_v ) ”
+  &&  “ (dfs1_finish_prefix_marked fin_l vis1_l timer_v n ) ”
+  &&  “ ((@safeExec KSt B) (pre_dfs1_sequence (g) (radj_col_l) (radj_row_l) (vis1_l) (fin_l) (timer_v)) ((@Monad.bind ( MonadErr.M  KSt) _ unit B) ((dfs_finish (g) (u))) (f)) X ) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u < n) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (((@Znth Z) (u) (vis1_l) (0)) = 0) ”
+  &&  “ (0 <= timer_v) ”
+  &&  “ (timer_v <= (count_nonzero (vis1_l))) ”
+  &&  “ (timer_v < n) ”
+  &&  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  (IntArray.full vis1 n vis1_l )
+  **  (IntArray.full fin n fin_l )
+  **  ((timer_p) # Int  |-> timer_v)))
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) (_ : unit) =>
+  (EX (vis1_l_: (@list Z))  (fin_l_: (@list Z))  (timer_v_: Z) ,
+  “ (csr_wf1 g radj_col_l radj_row_l vis1_l_ fin_l_ ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_l_ fin_l_ timer_v_ ) ”
+  &&  “ (dfs1_sequence_extension g vis1_l fin_l timer_v vis1_l_ fin_l_ timer_v_ u ) ”
+  &&  “ (dfs1_finish_prefix_marked fin_l_ vis1_l_ timer_v_ n ) ”
+  &&  “ ((@safeExec KSt B) (pre_dfs1_sequence (g) (radj_col_l) (radj_row_l) (vis1_l_) (fin_l_) (timer_v_)) ((@applyf unit (@ MonadErr.M  KSt B)) (f) (tt)) X ) ”
+  &&  “ (0 <= timer_v_) ”
+  &&  “ (timer_v_ <= (count_nonzero (vis1_l_))) ”
+  &&  “ (timer_v <= timer_v_) ”
+  &&  “ (dfs1_timer_surplus_preserved vis1_l vis1_l_ timer_v timer_v_ ) ”
+  &&  “ forall (w : Z), ((((0 <= w) /\ (w < n)) /\ (((@Znth Z) (w) (vis1_l) (0)) <> 0)) -> (((@Znth Z) (w) (vis1_l_) (0)) <> 0)) ”
+  &&  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  (IntArray.full vis1 n vis1_l_ )
+  **  (IntArray.full fin n fin_l_ )
+  **  ((timer_p) # Int  |-> timer_v_)))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (g: AdjGraph),
+ALL (radj_col_l: (@list Z)),
+ALL (radj_row_l: (@list Z)),
+ALL (vis1_l: (@list Z)),
+ALL (fin_l: (@list Z)),
+ALL (timer_v: Z),
+ALL (X: (unit -> (KSt -> Prop))),
+HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) =>
+  (“ (csr_wf1 g radj_col_l radj_row_l vis1_l fin_l ) ”
+  &&  “ (csr1_faithful g radj_col_l radj_row_l ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  “ (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_l fin_l timer_v ) ”
+  &&  “ (dfs1_finish_prefix_marked fin_l vis1_l timer_v n ) ”
+  &&  “ ((@safeExec KSt unit) (pre_dfs1_sequence (g) (radj_col_l) (radj_row_l) (vis1_l) (fin_l) (timer_v)) (dfs_finish (g) (u)) X ) ”
+  &&  “ (0 <= u) ”
+  &&  “ (u < n) ”
+  &&  “ (n <= 2147483646) ”
+  &&  “ (((@Znth Z) (u) (vis1_l) (0)) = 0) ”
+  &&  “ (0 <= timer_v) ”
+  &&  “ (timer_v <= (count_nonzero (vis1_l))) ”
+  &&  “ (timer_v < n) ”
+  &&  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  (IntArray.full vis1 n vis1_l )
+  **  (IntArray.full fin n fin_l )
+  **  ((timer_p) # Int  |-> timer_v)))
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) (_ : unit) =>
+  (EX (vis1_l_: (@list Z))  (fin_l_: (@list Z))  (timer_v_: Z) ,
+  “ (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_l_ fin_l_ timer_v_ ) ”
+  &&  “ (dfs1_sequence_extension g vis1_l fin_l timer_v vis1_l_ fin_l_ timer_v_ u ) ”
+  &&  “ (dfs1_finish_prefix_marked fin_l_ vis1_l_ timer_v_ n ) ”
+  &&  “ ((@safeExec KSt unit) (pre_dfs1_sequence (g) (radj_col_l) (radj_row_l) (vis1_l_) (fin_l_) (timer_v_)) ((@Monad.ret ( MonadErr.M  KSt) _ unit) (tt)) X ) ”
+  &&  “ ((adj_verts (g)) = n) ”
+  &&  (IntArray.full radj_col (m_of (radj_row_l)) radj_col_l )
+  **  (IntArray.full radj_row (n + 1 ) radj_row_l )
+  **  (IntArray.full vis1 n vis1_l_ )
+  **  (IntArray.full fin n fin_l_ )
+  **  ((timer_p) # Int  |-> timer_v_)))
+  F.
+End dfs1.
+End Specs.
+
+Module FnPtrSpec.
+Module dfs1.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "dfs1" ) ) Specs.dfs1.low_level_spec.
+Definition bind_spec : Assertion :=
+  func_ptr_spec ( &( "dfs1" ) ) Specs.dfs1.bind_spec.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "dfs1" ) ) Specs.dfs1.high_level_spec.
+End dfs1.
+End FnPtrSpec.
+
 (*----- Function dfs1 -----*)
 
 Definition dfs1_safety_wit_1 :=
@@ -990,7 +1146,7 @@ forall (g: AdjGraph) (radj_col_l: (@list Z)) (radj_row_l: (@list Z)) (vis1_l: (@
 (* Shallow FunAssertion specs for dfs1. *)
 Definition dfs1_sig : FuncSig := ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype.
 
-Definition dfs1_low_level_spec : Spec dfs1_sig :=
+Definition dfs1_low_level_spec : naive_C_Rules.Spec dfs1_sig :=
   fun F =>
 ALL (g: AdjGraph),
 ALL (radj_col_l: (@list Z)),
@@ -1000,7 +1156,7 @@ ALL (fin_l: (@list Z)),
 ALL (timer_v: Z),
 ALL (X: (unit -> (KSt -> Prop))),
 HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(u, (n, (radj_col, (radj_row, (vis1, (fin, timer_p)))))) =>
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) =>
   (“ (csr_wf1 g radj_col_l radj_row_l vis1_l fin_l ) ”
   &&  “ (csr1_faithful g radj_col_l radj_row_l ) ”
   &&  “ ((adj_verts (g)) = n) ”
@@ -1019,7 +1175,7 @@ HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full vis1 n vis1_l )
   **  (IntArray.full fin n fin_l )
   **  ((timer_p) # Int  |-> timer_v)))
-  (fun '(u, (n, (radj_col, (radj_row, (vis1, (fin, timer_p)))))) (_ : unit) =>
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) (_ : unit) =>
   (EX (vis1_l_: (@list Z))  (fin_l_: (@list Z))  (timer_v_: Z) ,
   “ (csr_wf1 g radj_col_l radj_row_l vis1_l_ fin_l_ ) ”
   &&  “ ((adj_verts (g)) = n) ”
@@ -1039,7 +1195,7 @@ HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  ((timer_p) # Int  |-> timer_v_)))
   F.
 
-Definition dfs1_bind_spec : Spec dfs1_sig :=
+Definition dfs1_bind_spec : naive_C_Rules.Spec dfs1_sig :=
   fun F =>
 ALL B : Type,
 ALL (g: AdjGraph),
@@ -1051,7 +1207,7 @@ ALL (timer_v: Z),
 ALL (X: (B -> (KSt -> Prop))),
 ALL (f: (unit -> (@ MonadErr.M  KSt B))),
 HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(u, (n, (radj_col, (radj_row, (vis1, (fin, timer_p)))))) =>
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) =>
   (“ (csr_wf1 g radj_col_l radj_row_l vis1_l fin_l ) ”
   &&  “ (csr1_faithful g radj_col_l radj_row_l ) ”
   &&  “ ((adj_verts (g)) = n) ”
@@ -1070,7 +1226,7 @@ HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full vis1 n vis1_l )
   **  (IntArray.full fin n fin_l )
   **  ((timer_p) # Int  |-> timer_v)))
-  (fun '(u, (n, (radj_col, (radj_row, (vis1, (fin, timer_p)))))) (_ : unit) =>
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) (_ : unit) =>
   (EX (vis1_l_: (@list Z))  (fin_l_: (@list Z))  (timer_v_: Z) ,
   “ (csr_wf1 g radj_col_l radj_row_l vis1_l_ fin_l_ ) ”
   &&  “ ((adj_verts (g)) = n) ”
@@ -1090,7 +1246,7 @@ HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  ((timer_p) # Int  |-> timer_v_)))
   F.
 
-Definition dfs1_high_level_spec : Spec dfs1_sig :=
+Definition dfs1_high_level_spec : naive_C_Rules.Spec dfs1_sig :=
   fun F =>
 ALL (g: AdjGraph),
 ALL (radj_col_l: (@list Z)),
@@ -1100,7 +1256,7 @@ ALL (fin_l: (@list Z)),
 ALL (timer_v: Z),
 ALL (X: (unit -> (KSt -> Prop))),
 HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(u, (n, (radj_col, (radj_row, (vis1, (fin, timer_p)))))) =>
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) =>
   (“ (csr_wf1 g radj_col_l radj_row_l vis1_l fin_l ) ”
   &&  “ (csr1_faithful g radj_col_l radj_row_l ) ”
   &&  “ ((adj_verts (g)) = n) ”
@@ -1119,7 +1275,7 @@ HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full vis1 n vis1_l )
   **  (IntArray.full fin n fin_l )
   **  ((timer_p) # Int  |-> timer_v)))
-  (fun '(u, (n, (radj_col, (radj_row, (vis1, (fin, timer_p)))))) (_ : unit) =>
+  (fun '((_ as u), ((_ as n), ((_ as radj_col), ((_ as radj_row), ((_ as vis1), ((_ as fin), (_ as timer_p))))))) (_ : unit) =>
   (EX (vis1_l_: (@list Z))  (fin_l_: (@list Z))  (timer_v_: Z) ,
   “ (dfs1_sequence_state_ready g radj_col_l radj_row_l vis1_l_ fin_l_ timer_v_ ) ”
   &&  “ (dfs1_sequence_extension g vis1_l fin_l timer_v vis1_l_ fin_l_ timer_v_ u ) ”

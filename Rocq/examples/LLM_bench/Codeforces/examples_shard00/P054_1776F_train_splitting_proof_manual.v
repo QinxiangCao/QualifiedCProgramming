@@ -5,7 +5,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_lib.
 Local Open Scope sac.
 
-Lemma proof_of_solver_safety_wit_3_split_goal_1 : solver_safety_wit_3_split_goal_1.
+Lemma proof_of_solver_safety_wit_4_split_goal_1 : solver_safety_wit_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   dump_pre_spatial.
@@ -22,7 +22,7 @@ Proof.
     int_auto.
 Qed.
 
-Lemma proof_of_solver_safety_wit_3_split_goal_2 : solver_safety_wit_3_split_goal_2.
+Lemma proof_of_solver_safety_wit_4_split_goal_2 : solver_safety_wit_4_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
   dump_pre_spatial.
@@ -39,11 +39,11 @@ Proof.
     int_auto.
 Qed.
 
-Lemma proof_of_solver_safety_wit_3 : solver_safety_wit_3.
+Lemma proof_of_solver_safety_wit_4 : solver_safety_wit_4.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_3_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_3_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_4_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_4_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.

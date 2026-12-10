@@ -1,3 +1,5 @@
+(* Generated with explicit manual field ownership in scripts/generation_tasks.py.
+   Automatic aliases exclude the configured, proved manual fields. *)
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P010_48A_rock_paper_scissors_goal P010_48A_rock_paper_scissors_proof_auto P010_48A_rock_paper_scissors_proof_manual.
 
 Module VC_Correctness : VC_Correct.
@@ -5,6 +7,45 @@ Module VC_Correctness : VC_Correct.
   Include array2_strategy_proof.
   Include array2_char_strategy_proof.
   Include array2_ext_strategy_proof.
-  Include P010_48A_rock_paper_scissors_proof_auto.
+  Definition proof_of_beats_safety_wit_1 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_1.
+  Definition proof_of_beats_safety_wit_2 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_2.
+  Definition proof_of_beats_safety_wit_3 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_3.
+  Definition proof_of_beats_safety_wit_4 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_4.
+  Definition proof_of_beats_safety_wit_5 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_5.
+  Definition proof_of_beats_safety_wit_6 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_6.
+  Definition proof_of_beats_safety_wit_7 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_7.
+  Definition proof_of_beats_safety_wit_8 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_8.
+  Definition proof_of_beats_safety_wit_9 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_9.
+  Definition proof_of_beats_safety_wit_10 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_10.
+  Definition proof_of_beats_safety_wit_11 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_11.
+  Definition proof_of_beats_safety_wit_12 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_12.
+  Definition proof_of_beats_safety_wit_13 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_13.
+  Definition proof_of_beats_safety_wit_14 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_14.
+  Definition proof_of_beats_partial_solve_wit_1 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_partial_solve_wit_1.
+  Definition proof_of_beats_partial_solve_wit_2 := P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_partial_solve_wit_2.
+  Definition proof_of_solver_safety_wit_1 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_1.
+  Definition proof_of_solver_safety_wit_2 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_2.
+  Definition proof_of_solver_safety_wit_3 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_3.
+  Definition proof_of_solver_safety_wit_4 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_4.
+  Definition proof_of_solver_safety_wit_5 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_5.
+  Definition proof_of_solver_safety_wit_6 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_6.
+  Definition proof_of_solver_safety_wit_7 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_7.
+  Definition proof_of_solver_safety_wit_8 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_8.
+  Definition proof_of_solver_safety_wit_9 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_9.
+  Definition proof_of_solver_safety_wit_10 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_10.
+  Definition proof_of_solver_safety_wit_11 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_11.
+  Definition proof_of_solver_safety_wit_12 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_12.
+  Definition proof_of_solver_safety_wit_13 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_13.
+  Definition proof_of_solver_safety_wit_14 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_14.
+  Definition proof_of_solver_safety_wit_15 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_15.
+  Definition proof_of_solver_safety_wit_16 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_16.
+  Definition proof_of_solver_safety_wit_17 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_17.
+  Definition proof_of_solver_safety_wit_18 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_18.
+  Definition proof_of_solver_safety_wit_19 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_19.
+  Definition proof_of_solver_safety_wit_20 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_20.
+  Definition proof_of_solver_partial_solve_wit_1 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_partial_solve_wit_1.
+  Definition proof_of_solver_partial_solve_wit_2 := P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_partial_solve_wit_2.
+  Definition proof_of_solver_entail_wit_2_1 := P010_48A_rock_paper_scissors_proof_manual.verified_solver_entail_wit_2_1.
+  Definition proof_of_solver_entail_wit_2_2 := P010_48A_rock_paper_scissors_proof_manual.verified_solver_entail_wit_2_2.
   Include P010_48A_rock_paper_scissors_proof_manual.
 End VC_Correctness.

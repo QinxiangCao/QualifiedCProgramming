@@ -2,6 +2,7 @@
 ; dune build @gen-dune-config --auto-promote
 ; @gen-vcs includes C programs and non-builtin strategies.
 
+(alias (name default) (deps (alias_rec Rocq/default)))
 (alias (name generate) (deps (alias gen-builtin) (alias_rec gen-vcs)))
 (alias (name gen-vcs) (deps (alias gen-dune-config) (alias gen-builtin)))
 (alias (name gen-builtin) (deps (alias gen-builtin/export)))
@@ -14,7 +15,7 @@
  (action
   (progn
    (with-stdout-to dune.gen
-    (run python3 %{dep:scripts/dune_generate.py} configure %{workspace_root}))
+    (run %{env:QCP_PYTHON=python3} %{dep:scripts/dune_generate.py} configure %{workspace_root}))
    (diff dune dune.gen))))
 
 (subdir gen-rules/builtin
@@ -23,16 +24,16 @@
         (glob_files_rec ../../bin/*))
   (action
    (with-stdout-to rules.inc
-    (run python3 %{dep:../../scripts/dune_generate.py} builtin-rules %{workspace_root})))))
+    (run %{env:QCP_PYTHON=python3} %{dep:../../scripts/dune_generate.py} builtin-rules %{workspace_root})))))
 (subdir gen-builtin (dynamic_include ../gen-rules/builtin/rules.inc))
 
 (subdir gen-rules
  (rule
-  (targets 471.inc 68.inc 78d.inc 932.inc 645.inc b4.inc 579.inc 0b.inc 53.inc 18.inc 7a.inc 98.inc e4b.inc f5.inc 5c.inc 200.inc 39.inc 7b4.inc 51.inc fc.inc e49.inc c2.inc ef7.inc 64f.inc b3.inc e00.inc 63.inc 260.inc 5d.inc fd.inc 5f5.inc 1f.inc a0.inc c6.inc ef4.inc a764.inc 36.inc 52.inc 74.inc 62.inc 00d.inc f1.inc 7b1.inc 29.inc 25.inc 23.inc 576.inc 86.inc e04.inc b7.inc 04b.inc f30.inc 1d.inc 54.inc 476.inc fa.inc 95.inc a768.inc ca.inc 090.inc 80.inc f34.inc 936.inc c9.inc c3.inc 045.inc 6c1.inc 14.inc e0e.inc e1.inc 6c3.inc 16.inc 3d.inc 35.inc 091.inc e7.inc 8c.inc 27.inc 61c.inc ac.inc 9db.inc 5a.inc 00c.inc 0c.inc f8.inc 20b.inc d1a.inc 48.inc 42.inc 6e.inc f3f.inc 784.inc dc.inc 73.inc c5.inc 9d3.inc c4.inc 5f2.inc aa.inc 612.inc 6a.inc 263.inc 10.inc 6c6.inc d12.inc 41.inc)
+  (targets 471.inc 68.inc 78d.inc 932.inc 645.inc b4.inc 579.inc 0b.inc 537.inc 18.inc 7a.inc 98.inc fd55.inc e4b.inc f5.inc 5c.inc 200.inc 39.inc 7b4.inc 51.inc fc.inc e49.inc c2.inc ef7.inc 64f.inc b3.inc e00.inc 63.inc 260.inc 5d.inc fd56.inc 5f5.inc 1f.inc a0.inc c6.inc ef4.inc a764.inc 36.inc 522.inc 74.inc 62.inc 00d.inc f1.inc 7b1.inc 29.inc 25.inc 23.inc 576.inc 86.inc e04.inc b7.inc 04b.inc f30.inc 1d.inc 54.inc 476.inc fa.inc 95.inc a768.inc ca.inc 090.inc 80.inc f34.inc 936.inc c9.inc c3.inc 045.inc 6c1.inc 14.inc e0e.inc e1.inc 6c3.inc 16.inc 3d.inc 358.inc 091.inc e7.inc 8c.inc 27.inc 61c.inc ac.inc 9db.inc 5a.inc 00c.inc 0c.inc f8.inc 20b.inc d1a.inc 48.inc 42.inc 6e.inc f3f.inc 784.inc dc.inc 73.inc c5.inc 9d3.inc c4.inc 5f2.inc ee.inc 7f.inc a8.inc b1.inc 35a.inc c1.inc 1ab9.inc 2c.inc 533.inc 524.inc f2.inc aa.inc 612.inc 6a.inc 263.inc 10.inc 6c6.inc 61e.inc 1aba.inc d12.inc 41.inc)
   (deps (glob_files_rec ../QCP_examples/*.{c,strategies})
         ../scripts/generation_tasks.py ../scripts/binaries.py)
   (action
-   (run python3 %{dep:../scripts/dune_generate.py} rules %{workspace_root} %{targets}))))
+   (run %{env:QCP_PYTHON=python3} %{dep:../scripts/dune_generate.py} rules %{workspace_root} %{targets}))))
 (subdir "gen-vcs"
  (alias (name default) (deps (alias_rec gen-vcs))))
 (subdir "gen-vcs/Applications_human"
@@ -63,7 +64,7 @@
  (dynamic_include "../../../../gen-rules/0b.inc"))
 (subdir "gen-vcs/Applications_human/gmp/ge"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../gen-rules/53.inc"))
+ (dynamic_include "../../../../gen-rules/537.inc"))
 (subdir "gen-vcs/Applications_human/gmp/minigmp"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../gen-rules/18.inc"))
@@ -73,6 +74,9 @@
 (subdir "gen-vcs/Applications_human/hashtable"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../gen-rules/98.inc"))
+(subdir "gen-vcs/Applications_human/klibc_qsort"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../gen-rules/fd55.inc"))
 (subdir "gen-vcs/Applications_human/mergeablelist"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../gen-rules/e4b.inc"))
@@ -130,7 +134,7 @@
  (dynamic_include "../../../../gen-rules/5d.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/climbing_stairs"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../gen-rules/fd.inc"))
+ (dynamic_include "../../../../gen-rules/fd56.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/coin_change"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../gen-rules/5f5.inc"))
@@ -154,7 +158,7 @@
  (dynamic_include "../../../../gen-rules/36.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/discretize"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../gen-rules/52.inc"))
+ (dynamic_include "../../../../gen-rules/522.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/edit_strings"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../gen-rules/74.inc"))
@@ -262,7 +266,7 @@
  (dynamic_include "../../../../gen-rules/3d.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/quicksort_lomuto_index"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../gen-rules/35.inc"))
+ (dynamic_include "../../../../gen-rules/358.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/rmq"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../gen-rules/091.inc"))
@@ -341,6 +345,53 @@
 (subdir "gen-vcs/LLM_bench/Engineering/string"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../gen-rules/5f2.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2000"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2000/P1004"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/ee.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2000/P1017"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/7f.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2000/P1018"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/a8.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2001"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2001/P1025"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/b1.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2001/P1026"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/35a.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2002"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2002/P1031"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/c1.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2002/P1034"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/1ab9.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2015"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2015/P2678"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/2c.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2016"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2016/P2822"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/533.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2018"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2018/P5019"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/524.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2018/P5020"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/f2.inc"))
 (subdir "gen-vcs/QCP_demos_LLM"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../gen-rules/aa.inc"))
@@ -359,6 +410,12 @@
 (subdir "gen-vcs/stdlib"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../gen-rules/6c6.inc"))
+(subdir "gen-vcs/stdlib/glibc"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../gen-rules/61e.inc"))
+(subdir "gen-vcs/stdlib/musl"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../gen-rules/1aba.inc"))
 (subdir "gen-vcs/test_code_verify"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../gen-rules/d12.inc"))

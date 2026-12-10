@@ -41,6 +41,9 @@ def new_attempt(state: dict, phase: str, *, failed_vcs=None, feedback_sources=No
         task["source_annotation"] = state["current"]["annotation"]
         if phase == "vc-proving":
             task.update(source_vc_checking=state["current"]["vc-checking"], groups={})
+            if state.get("backend") == "isabelle":
+                from isabelle_backend.proving import new_helper_theory
+                task["helper_theory"] = new_helper_theory(state)
     state["attempts"][identifier] = task
     state["current"][phase] = identifier
     state["phase"] = phase
@@ -91,6 +94,10 @@ def render_handoff(state: dict, task: dict, group_id: str | None = None, feedbac
         from path_utils import render_group_worker_input
         ctx = _context(state, task)
         group = next(item for item in ctx.groups if item["id"] == group_id)
+        if state.get("backend") == "isabelle":
+            from isabelle_backend.proving import render_handoff as render_isabelle
+            render_isabelle(ctx, group, feedback=task["groups"][group_id].get("feedback"))
+            return
         paths = group_paths(group)
         write_text(paths["input"], render_group_worker_input(
             group=group, commands=group["commands"],
@@ -105,6 +112,9 @@ def render_handoff(state: dict, task: dict, group_id: str | None = None, feedbac
     skill = "annotation-designing" if phase == "annotation" else "vc-checking"
     target = state["target_files"]
     assignment = {"attempt": task["attempt_id"], "round": task["attempt_id"],
+                  "backend": state.get("backend", "rocq"),
+                  "task_kind": state.get("task_kind", "program"),
+                  "backend_options": state.get("backend_options", {}),
                   "main_root": state["main_root"], "target_files": target,
                   "formal_case_lib_policy": state["formal_case_lib_policy"],
                   "report": str(paths["report"]), "notes": str(paths["output"]),
@@ -114,6 +124,11 @@ def render_handoff(state: dict, task: dict, group_id: str | None = None, feedbac
         assignment.update(plan=str(paths["plan"]), problem=state["problem_context"],
                           failed_vcs=task.get("failed_vcs", []), feedback_sources=task.get("feedback_sources", []),
                           writable_files=[target["c_file"]] + ([target["formal_case_lib"]] if _formal_case_lib_is_active(state) else []))
+        if state.get("backend") == "isabelle":
+            from isabelle_backend.tooling import annotation_paths
+            root = Path(state["main_root"])
+            assignment["writable_files"] = list(dict.fromkeys(assignment["writable_files"] +
+                [path.relative_to(root).as_posix() for path in annotation_paths(state)]))
         freeze = state.get("spec_freeze")
         assignment["user_spec"] = {"functions": freeze["functions"], "frozen": freeze["baseline"] is not None} if freeze else None
         commands = [invocation(state, "coq-check", "--round", task["attempt_id"], "--target-kind", "formal-case-lib-design"),
@@ -124,14 +139,18 @@ def render_handoff(state: dict, task: dict, group_id: str | None = None, feedbac
                 "A frozen user spec needs user approval and main's unfreeze before changes. "
                 "Keep correcting gaps in this attempt; every failed VC comparison must be resolved.")
     else:
-        annotation = state["attempts"][task["source_annotation"]]
-        plan = _json_load(attempt_paths(state, annotation)["plan"], {})
+        annotation = state["attempts"].get(task["source_annotation"])
+        plan = _json_load(attempt_paths(state, annotation)["plan"], {}) if annotation else {}
         assignment.update(group_plan=str(paths["group_plan"]), debug_manual=str(paths["debug_manual"]),
                           obligations=_manual_obligations(state), max_witnesses_per_group=state["max_witnesses_per_group"],
                           annotation_comparisons=plan.get("vc_comparisons", []))
         commands = [invocation(state, "coq-debug", "--round", task["attempt_id"])]
         rule = ("Canonical sources are read-only. Add Show only to the debug copy. "
                 "Follow the structural scan and split-first workflow. Plan array order defines dispatch order.")
+        if state.get("backend") == "isabelle":
+            assignment["reference_case_hints"] = list(state.get("problem_context", {}).get("reference_case_hints", []))
+            rule += (" Reference hints are read-only guidance, not proof evidence. For small cases with compatible old proofs and a shared context, "
+                     "prefer one group within the configured limit; do not split merely by VC kind. Explain substantive reasons for additional groups.")
     skill_path = Path(__file__).resolve().parents[2] / "skills" / skill / "SKILL.md"
     write_text(paths["input"], f"# {phase}\n\nRead {skill_path} and its required documents.\n\n"
                f"{rule}\n\n```json\n{json.dumps(assignment, indent=2, ensure_ascii=True)}\n```\n\n"
@@ -164,8 +183,8 @@ def _group_actions(state: dict, attempt: dict) -> list[dict]:
     gaps = [identifier for identifier, record in records.items()
             if record["status"] == "blocked" and record.get("blocker", {}).get("failure_class") == "annotation-gap"]
     terminal = [record for record in records.values() if record["status"] == "blocked" and record.get("blocker", {}).get("failure_class") != "annotation-gap"]
-    annotation = state["attempts"][attempt["source_annotation"]]
-    comparisons = _json_load(attempt_paths(state, annotation)["plan"], {}).get("vc_comparisons", [])
+    annotation = state["attempts"].get(attempt["source_annotation"])
+    comparisons = _json_load(attempt_paths(state, annotation)["plan"], {}).get("vc_comparisons", []) if annotation else []
     index = _manual_obligations(state)["by_name"]
     names = {index[name]["parent"] or name for comparison in comparisons for name in comparison["current"] if name in index}
     priority = {group["id"] for group in ctx.groups if any(witness["name"] in names for witness in group["witnesses"])}
@@ -200,6 +219,10 @@ def _group_actions(state: dict, attempt: dict) -> list[dict]:
 def derive_actions(state: dict) -> list[dict]:
     if state["run_control"]["status"] == "paused" or state["phase"] == "done":
         return []
+    if state.get("task_kind") == "strategy":
+        from isabelle_backend.strategies import strategy_input_errors
+        if strategy_input_errors(state):
+            return []
     retry = state.get("pending_retry")
     if retry:
         returned = []
@@ -217,9 +240,23 @@ def derive_actions(state: dict) -> list[dict]:
     phase = state["phase"]
     if phase in {"annotation", "vc-checking"}:
         task = current_attempt(state, phase)
+        if state.get("backend") == "isabelle" and phase == "annotation":
+            from isabelle_backend.generation import can_retry_library_import_freeze
+            if can_retry_library_import_freeze(state):
+                return [main_action(state, "retry-round", phase="annotation",
+                                    reason="isabelle-library-import-freeze-resolved",
+                                    previous_attempt=task["attempt_id"])]
         return _task_action(state, task, attempt_paths(state, task)) if task else []
     if phase == "dependencies":
-        return [] if state["current_blockers"] else [main_action(state, "dune-build")]
+        if state.get("backend") == "isabelle":
+            from isabelle_backend.strategies import dependency_actions
+            actions = dependency_actions(state)
+            if actions is not None:
+                return actions
+        command = "prepare-dependencies" if state.get("backend") == "isabelle" else "dune-build"
+        return [] if state["current_blockers"] else [main_action(state, command)]
+    if phase == "strategy-generation":
+        return [] if state["current_blockers"] else [main_action(state, "prepare-strategy")]
     if phase == "vc-proving":
         task = current_attempt(state, phase)
         if task["status"] == "prepared":
@@ -228,9 +265,14 @@ def derive_actions(state: dict) -> list[dict]:
             return _group_actions(state, task)
         return []
     if phase in {"final-apply", "final-check"}:
-        from controller_final import can_retry_unstarted_publication
-        if can_retry_unstarted_publication(state):
-            return [main_action(state, phase)]
+        if phase == "final-apply" and state.get("backend") == "isabelle":
+            from isabelle_backend.final import can_retry_final_apply
+            if can_retry_final_apply(state):
+                return [main_action(state, "retry-final-apply", reason="Repeat full publication validation after repairing the reported failure")]
+        if state.get("backend", "rocq") != "isabelle":
+            from controller_final import can_retry_unstarted_publication
+            if can_retry_unstarted_publication(state):
+                return [main_action(state, phase)]
         return [] if state["current_blockers"] else [main_action(state, phase)]
     return []
 
@@ -239,6 +281,9 @@ def waiting(state: dict) -> list[dict]:
     if state["run_control"]["status"] == "paused":
         return []
     result = []
+    if state.get("backend") == "isabelle" and state["phase"] == "dependencies":
+        from isabelle_backend.strategies import dependency_waiting
+        result.extend(dependency_waiting(state))
     for phase in ("annotation", "vc-checking", "vc-proving"):
         attempt = current_attempt(state, phase)
         if not attempt:
@@ -262,12 +307,21 @@ def require_action(state: dict, command: str, **values) -> dict:
 def step(args) -> int:
     state = load_run(args)
     if state["phase"] == "intake" and state["run_control"]["status"] == "active":
-        new_attempt(state, "annotation")
+        if state.get("task_kind") == "strategy":
+            state["phase"] = "strategy-generation"
+        else:
+            new_attempt(state, "annotation")
         _save_state(Path(state["run_root"]), state)
     try:
         actions = derive_actions(state)
         waits = waiting(state)
         blockers = list(state["current_blockers"])
+        if state.get("task_kind") == "strategy":
+            from isabelle_backend.strategies import strategy_input_errors
+            blockers.extend({"failure_class": "strategy-input", "message": message} for message in strategy_input_errors(state))
+        if state.get("backend") == "isabelle" and state["phase"] == "dependencies":
+            from isabelle_backend.strategies import dependency_blockers
+            blockers.extend(dependency_blockers(state))
         task = current_attempt(state, state["phase"])
         if task and task["status"] == "blocked" and task.get("blocker"):
             blockers.append(task["blocker"])

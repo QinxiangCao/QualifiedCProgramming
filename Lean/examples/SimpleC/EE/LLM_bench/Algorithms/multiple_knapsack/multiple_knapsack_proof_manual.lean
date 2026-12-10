@@ -39,7 +39,7 @@ private theorem nth_property (P : Int → Prop) (l : List Int) (i : Int)
     (h : Forall P l) (hi : 0 ≤ i ∧ i < Zlength l) : P (Znth i l 0) :=
   h.mem (nth_mem l 0 i hi)
 
-theorem proof_of_multipleKnapsack_safety_wit_15 : multipleKnapsack_safety_wit_15 := by
+theorem proof_of_multipleKnapsack_safety_wit_17 : multipleKnapsack_safety_wit_17 := by
   right
   intro weights_l values_l counts_l weights_pre values_pre counts_pre n_pre capacity_pre dp_l old_l qidx_l qval_l i r w v cnt pos k head tail PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49
   have hlo := nth_property _ old_l pos PreH37 (by omega)
@@ -47,7 +47,7 @@ theorem proof_of_multipleKnapsack_safety_wit_15 : multipleKnapsack_safety_wit_15
   split_pures <;> dump_pre_spatial
   all_goals simp only [INT_MAX, INT_MIN]; nlinarith [mul_nonneg (show 0 ≤ k by omega) (show 0 ≤ v by omega), mul_le_mul_of_nonneg_left (show v ≤ 1000 by omega) (show 0 ≤ k by omega)]
 
-theorem proof_of_multipleKnapsack_safety_wit_24 : multipleKnapsack_safety_wit_24 := by
+theorem proof_of_multipleKnapsack_safety_wit_30 : multipleKnapsack_safety_wit_30 := by
   right
   intro weights_l values_l counts_l weights_pre values_pre counts_pre n_pre capacity_pre dp_l old_l qidx_l qval_l i r w v cnt pos k current head tail PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54
   have he : head = tail := by omega
@@ -56,7 +56,7 @@ theorem proof_of_multipleKnapsack_safety_wit_24 : multipleKnapsack_safety_wit_24
   split_pures <;> dump_pre_spatial
   all_goals rw [heq]; simp only [INT_MAX, INT_MIN]; omega
 
-theorem proof_of_multipleKnapsack_safety_wit_26 : multipleKnapsack_safety_wit_26 := by
+theorem proof_of_multipleKnapsack_safety_wit_32 : multipleKnapsack_safety_wit_32 := by
   right
   intro weights_l values_l counts_l weights_pre values_pre counts_pre n_pre capacity_pre dp_l old_l qidx_l qval_l i r w v cnt pos k current head tail PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
   have hb := PreH47.2.2.2.2.1 head (show head ≤ head ∧ head < tail by omega)

@@ -21,6 +21,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Engineering.minisat.vec_goal.VC_Correc
   proof_of_veci_push_safety_wit_3 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_veci_push_safety_wit_3
   proof_of_veci_push_safety_wit_4 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_veci_push_safety_wit_4
   proof_of_veci_push_safety_wit_5 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_veci_push_safety_wit_5
+  proof_of_veci_push_safety_wit_6 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_veci_push_safety_wit_6
   proof_of_veci_push_entail_wit_1_1 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_veci_push_entail_wit_1_1
   proof_of_veci_push_return_wit_1 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_veci_push_return_wit_1
   proof_of_veci_push_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_veci_push_partial_solve_wit_1
@@ -41,6 +42,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Engineering.minisat.vec_goal.VC_Correc
   proof_of_vecp_push_safety_wit_3 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_vecp_push_safety_wit_3
   proof_of_vecp_push_safety_wit_4 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_vecp_push_safety_wit_4
   proof_of_vecp_push_safety_wit_5 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_vecp_push_safety_wit_5
+  proof_of_vecp_push_safety_wit_6 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_vecp_push_safety_wit_6
   proof_of_vecp_push_entail_wit_1_1 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_vecp_push_entail_wit_1_1
   proof_of_vecp_push_return_wit_1 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_vecp_push_return_wit_1
   proof_of_vecp_push_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_vecp_push_partial_solve_wit_1

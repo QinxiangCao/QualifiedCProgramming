@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -31,7 +29,7 @@ Definition Spec (A B : Z) (queries : list (Z * Z * Z)) (out : list Z) : Prop :=
   Zlength out = Zlength queries /\ forall i, 0 <= i < Zlength queries ->
   QueryAnswer A B (Znth i queries (0, 0, 0)) (Znth i out 0).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma count_true__query_semantic_core : list bool -> nat.
 Proof.
   exact (fix go bs :=

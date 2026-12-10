@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -209,11 +207,7 @@ Definition SweepBest
     (values : list Z) (k b c j : Z) (st sb : list Z) (W i best : Z) : Prop :=
   BestState (SweepSet values k b c j st sb W i) best.
 
-Require Import Coq.micromega.Psatz.
-Require Import Coq.micromega.Lia.
-Require Import Coq.ZArith.Zquot.
-Require Import Coq.Logic.Classical.
-Require Import Coq.ZArith.Zcomplements.
+From Stdlib Require Import Psatz Lia Zquot Classical Zcomplements.
 Lemma Zlength_replace_Znth__hpush_sift_up :
   forall {A : Type} (l : list A) (n : Z) (v : A),
     Zlength (replace_Znth n v l) = Zlength l.

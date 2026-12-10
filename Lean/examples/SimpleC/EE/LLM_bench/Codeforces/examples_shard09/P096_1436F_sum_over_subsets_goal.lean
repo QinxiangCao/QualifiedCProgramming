@@ -2202,6 +2202,23 @@ forall (PreH1 : (v > maxv)) (PreH2 : (Pre vals freq)) (PreH3 : (1 <= ((@Zlength 
   “ ((INT_MIN) <= (d - 1)) ”
 
 noncomputable def solver_safety_wit_24 : Prop :=
+  forall (vals : (List Int)) (freq : (List Int)) (cnt : Int) (sum : Int) (sqsum : Int) (ans : Int) (maxv : Int) (cnts : (List Int)) (sums : (List Int)) (squares : (List Int)) (anslist : (List Int)) (t : Int) (d : Int) (v : Int) (cur : Int) (k : Int) (S : Int) (S2 : Int) ,
+forall (PreH1 : (v > maxv)) (PreH2 : (Pre vals freq)) (PreH3 : (1 <= ((@Zlength Int) (vals)))) (PreH4 : (((@Zlength Int) (vals)) <= 100000)) (PreH5 : (((@Zlength Int) (freq)) = ((@Zlength Int) (vals)))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (vals)))) -> ((1 <= (Znth i vals (0 : Int))) ∧ ((Znth i vals (0 : Int)) <= 100000)))) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (freq)))) -> ((1 <= (Znth i freq (0 : Int))) ∧ ((Znth i freq (0 : Int)) <= 1000000000)))) (PreH8 : (maxv = (maximum_value (vals)))) (PreH9 : (1 <= maxv)) (PreH10 : (maxv <= 100000)) (PreH11 : (1 <= d)) (PreH12 : (d <= maxv)) (PreH13 : (2 <= t)) (PreH14 : (v = (t * d))) (PreH15 : ((2 * d) <= v)) (PreH16 : (v <= (maxv + d))) (PreH17 : ((0 : Int) <= cur)) (PreH18 : (cur < 998244353)) (PreH19 : ((0 : Int) <= k)) (PreH20 : (k <= 100000000000000)) (PreH21 : ((0 : Int) <= S)) (PreH22 : (S < 998244353)) (PreH23 : ((0 : Int) <= S2)) (PreH24 : (S2 < 998244353)) (PreH25 : (aggregate_arrays vals freq cnts sums squares maxv)) (PreH26 : (((@Zlength Int) (anslist)) = (maxv + 1))) (PreH27 : forall (w : Int), ((((0 : Int) <= w) ∧ (w <= maxv)) -> (((((((0 : Int) <= (Znth w cnts (0 : Int))) ∧ ((Znth w cnts (0 : Int)) <= 1000000000)) ∧ ((0 : Int) <= (Znth w sums (0 : Int)))) ∧ ((Znth w sums (0 : Int)) < 998244353)) ∧ ((0 : Int) <= (Znth w squares (0 : Int)))) ∧ ((Znth w squares (0 : Int)) < 998244353)))) (PreH28 : forall (w : Int), (((d < w) ∧ (w <= maxv)) -> (((0 : Int) <= (Znth w anslist (0 : Int))) ∧ ((Znth w anslist (0 : Int)) < 998244353)))) (PreH29 : (PeelState vals freq d (t - 1) cur)) (PreH30 : (AnsExactPrefix vals freq maxv anslist d)) ,
+  (int64Array.full ans (maxv + 1) ((@replace_Znth Int) (d) (cur) (anslist)))
+  ** ((( &( "cnt" ) )) # Ptr |-> (cnt))
+  ** ((( &( "sum" ) )) # Ptr |-> (sum))
+  ** ((( &( "sqsum" ) )) # Ptr |-> (sqsum))
+  ** ((( &( "ans" ) )) # Ptr |-> (ans))
+  ** ((( &( "maxv" ) )) # Int |-> (maxv))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** (int64Array.full cnt (maxv + 1) cnts)
+  ** (int64Array.full sum (maxv + 1) sums)
+  ** (int64Array.full sqsum (maxv + 1) squares)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (vals : (List Int)) (freq : (List Int)) (cnt : Int) (sum : Int) (sqsum : Int) (ans : Int) (maxv : Int) (cnts : (List Int)) (sums : (List Int)) (squares : (List Int)) (anslist : (List Int)) (d : Int) ,
 forall (PreH1 : (d < 1)) (PreH2 : (Pre vals freq)) (PreH3 : (1 <= ((@Zlength Int) (vals)))) (PreH4 : (((@Zlength Int) (vals)) <= 100000)) (PreH5 : (((@Zlength Int) (freq)) = ((@Zlength Int) (vals)))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (vals)))) -> ((1 <= (Znth i vals (0 : Int))) ∧ ((Znth i vals (0 : Int)) <= 100000)))) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (freq)))) -> ((1 <= (Znth i freq (0 : Int))) ∧ ((Znth i freq (0 : Int)) <= 1000000000)))) (PreH8 : (maxv = (maximum_value (vals)))) (PreH9 : (1 <= maxv)) (PreH10 : (maxv <= 100000)) (PreH11 : ((0 : Int) <= d)) (PreH12 : (d <= maxv)) (PreH13 : (aggregate_arrays vals freq cnts sums squares maxv)) (PreH14 : (((@Zlength Int) (anslist)) = (maxv + 1))) (PreH15 : forall (w : Int), ((((0 : Int) <= w) ∧ (w <= maxv)) -> (((((((0 : Int) <= (Znth w cnts (0 : Int))) ∧ ((Znth w cnts (0 : Int)) <= 1000000000)) ∧ ((0 : Int) <= (Znth w sums (0 : Int)))) ∧ ((Znth w sums (0 : Int)) < 998244353)) ∧ ((0 : Int) <= (Znth w squares (0 : Int)))) ∧ ((Znth w squares (0 : Int)) < 998244353)))) (PreH16 : forall (w : Int), (((d < w) ∧ (w <= maxv)) -> (((0 : Int) <= (Znth w anslist (0 : Int))) ∧ ((Znth w anslist (0 : Int)) < 998244353)))) (PreH17 : (AnsExactPrefix vals freq maxv anslist d)) ,
   ((( &( "cnt" ) )) # Ptr |-> (cnt))
@@ -3043,6 +3060,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
   proof_of_solver_safety_wit_24 : solver_safety_wit_24
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25
   proof_of_solver_entail_wit_5 : solver_entail_wit_5
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2

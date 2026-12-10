@@ -142,6 +142,20 @@ forall (PreH1 : (idx < (n * K))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (Pre
 
 noncomputable def build_safety_wit_5 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (idx : Int) ,
+forall (PreH1 : (idx < (n * K))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : ((0 : Int) <= idx)) (PreH8 : (idx <= (n * K))) ,
+  (intArray.full st (n * K) ((@replace_Znth Int) (idx) ((0 : Int)) (st_l)))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "K" ) )) # Int |-> (K))
+  ** ((( &( "st" ) )) # Ptr |-> (st))
+  ** ((( &( "idx" ) )) # Int |-> (idx))
+  ** (intArray.full arr n l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def build_safety_wit_6 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (idx : Int) ,
 forall (PreH1 : (idx >= (n * K))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : ((0 : Int) <= idx)) (PreH8 : (idx <= (n * K))) ,
   ((( &( "i" ) )) # Int |->_)
   ** ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -154,7 +168,7 @@ forall (PreH1 : (idx >= (n * K))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def build_safety_wit_6 : Prop :=
+noncomputable def build_safety_wit_7 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= (i * K))) (PreH9 : ((i * K) < (n * K))) (PreH10 : (STBasePrefix l st_l K n i)) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -168,7 +182,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K
   “ ((i * K) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * K)) ”
 
-noncomputable def build_safety_wit_7 : Prop :=
+noncomputable def build_safety_wit_8 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= (i * K))) (PreH9 : ((i * K) < (n * K))) (PreH10 : (STBasePrefix l st_l K n i)) ,
   (intArray.full st (n * K) ((@replace_Znth Int) ((i * K)) ((Znth i l (0 : Int))) (st_l)))
@@ -182,7 +196,21 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def build_safety_wit_8 : Prop :=
+noncomputable def build_safety_wit_9 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (i : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= (i * K))) (PreH9 : ((i * K) < (n * K))) (PreH10 : (STBasePrefix l st_l K n i)) ,
+  (intArray.full st (n * K) ((@replace_Znth Int) ((i * K)) ((Znth i l (0 : Int))) (st_l)))
+  ** (intArray.full arr n l)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "K" ) )) # Int |-> (K))
+  ** ((( &( "st" ) )) # Ptr |-> (st))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def build_safety_wit_10 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (STBasePrefix l st_l K n i)) ,
   ((( &( "half" ) )) # Int |->_)
@@ -196,7 +224,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def build_safety_wit_9 : Prop :=
+noncomputable def build_safety_wit_11 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (STBasePrefix l st_l K n i)) ,
   ((( &( "len" ) )) # Int |->_)
@@ -211,7 +239,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def build_safety_wit_10 : Prop :=
+noncomputable def build_safety_wit_12 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (STBasePrefix l st_l K n i)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -227,7 +255,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def build_safety_wit_11 : Prop :=
+noncomputable def build_safety_wit_13 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) ,
 forall (PreH1 : (j < K)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j <= K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : (STBuiltBeforeLevel l st_l K n j)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -244,7 +272,7 @@ forall (PreH1 : (j < K)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def build_safety_wit_12 : Prop :=
+noncomputable def build_safety_wit_14 : Prop :=
   (
 forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : (1 <= j)) (PreH7 : (j < K)) (PreH8 : (half = (Power2 ((j - 1))))) (PreH9 : (len = (Power2 (j)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (STBuiltBeforeLevel l st_l K n j)) (PreH13 : (STLevelPrefix l st_l K n j i)) ,
@@ -280,7 +308,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K
   “ ((INT_MIN) <= (i + len)) ”
 )
 
-noncomputable def build_safety_wit_12_split_goal_1 : Prop :=
+noncomputable def build_safety_wit_14_split_goal_1 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : (1 <= j)) (PreH7 : (j < K)) (PreH8 : (half = (Power2 ((j - 1))))) (PreH9 : (len = (Power2 (j)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (STBuiltBeforeLevel l st_l K n j)) (PreH13 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -296,7 +324,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K
 |--
   “ ((i + len) <= INT_MAX) ”
 
-noncomputable def build_safety_wit_12_split_goal_2 : Prop :=
+noncomputable def build_safety_wit_14_split_goal_2 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : (1 <= j)) (PreH7 : (j < K)) (PreH8 : (half = (Power2 ((j - 1))))) (PreH9 : (len = (Power2 (j)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (STBuiltBeforeLevel l st_l K n j)) (PreH13 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -312,7 +340,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K
 |--
   “ ((INT_MIN) <= (i + len)) ”
 
-noncomputable def build_safety_wit_13 : Prop :=
+noncomputable def build_safety_wit_15 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : (1 <= j)) (PreH7 : (j < K)) (PreH8 : (half = (Power2 ((j - 1))))) (PreH9 : (len = (Power2 (j)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : ((i + len) <= n)) (PreH12 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH13 : ((((i * K) + j) - 1) < (n * K))) (PreH14 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH15 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH16 : ((0 : Int) <= ((i * K) + j))) (PreH17 : (((i * K) + j) < (n * K))) (PreH18 : (STBuiltBeforeLevel l st_l K n j)) (PreH19 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "a" ) )) # Int |->_)
@@ -330,7 +358,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K
   “ ((((i * K) + j) - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((i * K) + j) - 1)) ”
 
-noncomputable def build_safety_wit_14 : Prop :=
+noncomputable def build_safety_wit_16 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : (1 <= j)) (PreH7 : (j < K)) (PreH8 : (half = (Power2 ((j - 1))))) (PreH9 : (len = (Power2 (j)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : ((i + len) <= n)) (PreH12 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH13 : ((((i * K) + j) - 1) < (n * K))) (PreH14 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH15 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH16 : ((0 : Int) <= ((i * K) + j))) (PreH17 : (((i * K) + j) < (n * K))) (PreH18 : (STBuiltBeforeLevel l st_l K n j)) (PreH19 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "a" ) )) # Int |->_)
@@ -348,7 +376,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K
   “ (((i * K) + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i * K) + j)) ”
 
-noncomputable def build_safety_wit_15 : Prop :=
+noncomputable def build_safety_wit_17 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : (1 <= j)) (PreH7 : (j < K)) (PreH8 : (half = (Power2 ((j - 1))))) (PreH9 : (len = (Power2 (j)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : ((i + len) <= n)) (PreH12 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH13 : ((((i * K) + j) - 1) < (n * K))) (PreH14 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH15 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH16 : ((0 : Int) <= ((i * K) + j))) (PreH17 : (((i * K) + j) < (n * K))) (PreH18 : (STBuiltBeforeLevel l st_l K n j)) (PreH19 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "a" ) )) # Int |->_)
@@ -366,7 +394,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K
   “ ((i * K) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * K)) ”
 
-noncomputable def build_safety_wit_16 : Prop :=
+noncomputable def build_safety_wit_18 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : (1 <= j)) (PreH7 : (j < K)) (PreH8 : (half = (Power2 ((j - 1))))) (PreH9 : (len = (Power2 (j)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : ((i + len) <= n)) (PreH12 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH13 : ((((i * K) + j) - 1) < (n * K))) (PreH14 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH15 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH16 : ((0 : Int) <= ((i * K) + j))) (PreH17 : (((i * K) + j) < (n * K))) (PreH18 : (STBuiltBeforeLevel l st_l K n j)) (PreH19 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "a" ) )) # Int |->_)
@@ -384,7 +412,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def build_safety_wit_17 : Prop :=
+noncomputable def build_safety_wit_19 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : (1 <= j)) (PreH7 : (j < K)) (PreH8 : (half = (Power2 ((j - 1))))) (PreH9 : (len = (Power2 (j)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : ((i + len) <= n)) (PreH12 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH13 : ((((i * K) + j) - 1) < (n * K))) (PreH14 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH15 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH16 : ((0 : Int) <= ((i * K) + j))) (PreH17 : (((i * K) + j) < (n * K))) (PreH18 : (STBuiltBeforeLevel l st_l K n j)) (PreH19 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "b" ) )) # Int |->_)
@@ -403,7 +431,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K
   “ (((((i + half) * K) + j) - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((((i + half) * K) + j) - 1)) ”
 
-noncomputable def build_safety_wit_18 : Prop :=
+noncomputable def build_safety_wit_20 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : (1 <= j)) (PreH7 : (j < K)) (PreH8 : (half = (Power2 ((j - 1))))) (PreH9 : (len = (Power2 (j)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : ((i + len) <= n)) (PreH12 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH13 : ((((i * K) + j) - 1) < (n * K))) (PreH14 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH15 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH16 : ((0 : Int) <= ((i * K) + j))) (PreH17 : (((i * K) + j) < (n * K))) (PreH18 : (STBuiltBeforeLevel l st_l K n j)) (PreH19 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "b" ) )) # Int |->_)
@@ -422,7 +450,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K
   “ ((((i + half) * K) + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((i + half) * K) + j)) ”
 
-noncomputable def build_safety_wit_19 : Prop :=
+noncomputable def build_safety_wit_21 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : (1 <= j)) (PreH7 : (j < K)) (PreH8 : (half = (Power2 ((j - 1))))) (PreH9 : (len = (Power2 (j)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : ((i + len) <= n)) (PreH12 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH13 : ((((i * K) + j) - 1) < (n * K))) (PreH14 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH15 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH16 : ((0 : Int) <= ((i * K) + j))) (PreH17 : (((i * K) + j) < (n * K))) (PreH18 : (STBuiltBeforeLevel l st_l K n j)) (PreH19 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "b" ) )) # Int |->_)
@@ -441,7 +469,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K
   “ (((i + half) * K) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i + half) * K)) ”
 
-noncomputable def build_safety_wit_20 : Prop :=
+noncomputable def build_safety_wit_22 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : (1 <= j)) (PreH7 : (j < K)) (PreH8 : (half = (Power2 ((j - 1))))) (PreH9 : (len = (Power2 (j)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : ((i + len) <= n)) (PreH12 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH13 : ((((i * K) + j) - 1) < (n * K))) (PreH14 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH15 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH16 : ((0 : Int) <= ((i * K) + j))) (PreH17 : (((i * K) + j) < (n * K))) (PreH18 : (STBuiltBeforeLevel l st_l K n j)) (PreH19 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "b" ) )) # Int |->_)
@@ -460,7 +488,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K
   “ ((i + half) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + half)) ”
 
-noncomputable def build_safety_wit_21 : Prop :=
+noncomputable def build_safety_wit_23 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : (1 <= j)) (PreH7 : (j < K)) (PreH8 : (half = (Power2 ((j - 1))))) (PreH9 : (len = (Power2 (j)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : ((i + len) <= n)) (PreH12 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH13 : ((((i * K) + j) - 1) < (n * K))) (PreH14 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH15 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH16 : ((0 : Int) <= ((i * K) + j))) (PreH17 : (((i * K) + j) < (n * K))) (PreH18 : (STBuiltBeforeLevel l st_l K n j)) (PreH19 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "b" ) )) # Int |->_)
@@ -479,47 +507,9 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def build_safety_wit_22 : Prop :=
-  forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
-forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) >= (Znth ((((i + half) * K) + j) - 1) st_l (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : ((i + len) <= n)) (PreH13 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH14 : ((((i * K) + j) - 1) < (n * K))) (PreH15 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH16 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH17 : ((0 : Int) <= ((i * K) + j))) (PreH18 : (((i * K) + j) < (n * K))) (PreH19 : (STBuiltBeforeLevel l st_l K n j)) (PreH20 : (STLevelPrefix l st_l K n j i)) ,
-  (intArray.full st (n * K) st_l)
-  ** ((( &( "b" ) )) # Int |-> ((Znth ((((i + half) * K) + j) - 1) st_l (0 : Int))))
-  ** ((( &( "a" ) )) # Int |-> ((Znth (((i * K) + j) - 1) st_l (0 : Int))))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "K" ) )) # Int |-> (K))
-  ** ((( &( "st" ) )) # Ptr |-> (st))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "half" ) )) # Int |-> (half))
-  ** ((( &( "len" ) )) # Int |-> (len))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (intArray.full arr n l)
-|--
-  “ (((i * K) + j) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((i * K) + j)) ”
-
-noncomputable def build_safety_wit_23 : Prop :=
-  forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
-forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) >= (Znth ((((i + half) * K) + j) - 1) st_l (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : ((i + len) <= n)) (PreH13 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH14 : ((((i * K) + j) - 1) < (n * K))) (PreH15 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH16 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH17 : ((0 : Int) <= ((i * K) + j))) (PreH18 : (((i * K) + j) < (n * K))) (PreH19 : (STBuiltBeforeLevel l st_l K n j)) (PreH20 : (STLevelPrefix l st_l K n j i)) ,
-  (intArray.full st (n * K) st_l)
-  ** ((( &( "b" ) )) # Int |-> ((Znth ((((i + half) * K) + j) - 1) st_l (0 : Int))))
-  ** ((( &( "a" ) )) # Int |-> ((Znth (((i * K) + j) - 1) st_l (0 : Int))))
-  ** ((( &( "arr" ) )) # Ptr |-> (arr))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "K" ) )) # Int |-> (K))
-  ** ((( &( "st" ) )) # Ptr |-> (st))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "half" ) )) # Int |-> (half))
-  ** ((( &( "len" ) )) # Int |-> (len))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (intArray.full arr n l)
-|--
-  “ ((i * K) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i * K)) ”
-
 noncomputable def build_safety_wit_24 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
-forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) < (Znth ((((i + half) * K) + j) - 1) st_l (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : ((i + len) <= n)) (PreH13 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH14 : ((((i * K) + j) - 1) < (n * K))) (PreH15 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH16 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH17 : ((0 : Int) <= ((i * K) + j))) (PreH18 : (((i * K) + j) < (n * K))) (PreH19 : (STBuiltBeforeLevel l st_l K n j)) (PreH20 : (STLevelPrefix l st_l K n j i)) ,
+forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) >= (Znth ((((i + half) * K) + j) - 1) st_l (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : ((i + len) <= n)) (PreH13 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH14 : ((((i * K) + j) - 1) < (n * K))) (PreH15 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH16 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH17 : ((0 : Int) <= ((i * K) + j))) (PreH18 : (((i * K) + j) < (n * K))) (PreH19 : (STBuiltBeforeLevel l st_l K n j)) (PreH20 : (STLevelPrefix l st_l K n j i)) ,
   (intArray.full st (n * K) st_l)
   ** ((( &( "b" ) )) # Int |-> ((Znth ((((i + half) * K) + j) - 1) st_l (0 : Int))))
   ** ((( &( "a" ) )) # Int |-> ((Znth (((i * K) + j) - 1) st_l (0 : Int))))
@@ -538,7 +528,7 @@ forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) < (Znth ((((i + half)
 
 noncomputable def build_safety_wit_25 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
-forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) < (Znth ((((i + half) * K) + j) - 1) st_l (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : ((i + len) <= n)) (PreH13 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH14 : ((((i * K) + j) - 1) < (n * K))) (PreH15 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH16 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH17 : ((0 : Int) <= ((i * K) + j))) (PreH18 : (((i * K) + j) < (n * K))) (PreH19 : (STBuiltBeforeLevel l st_l K n j)) (PreH20 : (STLevelPrefix l st_l K n j i)) ,
+forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) >= (Znth ((((i + half) * K) + j) - 1) st_l (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : ((i + len) <= n)) (PreH13 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH14 : ((((i * K) + j) - 1) < (n * K))) (PreH15 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH16 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH17 : ((0 : Int) <= ((i * K) + j))) (PreH18 : (((i * K) + j) < (n * K))) (PreH19 : (STBuiltBeforeLevel l st_l K n j)) (PreH20 : (STLevelPrefix l st_l K n j i)) ,
   (intArray.full st (n * K) st_l)
   ** ((( &( "b" ) )) # Int |-> ((Znth ((((i + half) * K) + j) - 1) st_l (0 : Int))))
   ** ((( &( "a" ) )) # Int |-> ((Znth (((i * K) + j) - 1) st_l (0 : Int))))
@@ -557,6 +547,44 @@ forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) < (Znth ((((i + half)
 
 noncomputable def build_safety_wit_26 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
+forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) < (Znth ((((i + half) * K) + j) - 1) st_l (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : ((i + len) <= n)) (PreH13 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH14 : ((((i * K) + j) - 1) < (n * K))) (PreH15 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH16 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH17 : ((0 : Int) <= ((i * K) + j))) (PreH18 : (((i * K) + j) < (n * K))) (PreH19 : (STBuiltBeforeLevel l st_l K n j)) (PreH20 : (STLevelPrefix l st_l K n j i)) ,
+  (intArray.full st (n * K) st_l)
+  ** ((( &( "b" ) )) # Int |-> ((Znth ((((i + half) * K) + j) - 1) st_l (0 : Int))))
+  ** ((( &( "a" ) )) # Int |-> ((Znth (((i * K) + j) - 1) st_l (0 : Int))))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "K" ) )) # Int |-> (K))
+  ** ((( &( "st" ) )) # Ptr |-> (st))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "half" ) )) # Int |-> (half))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full arr n l)
+|--
+  “ (((i * K) + j) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((i * K) + j)) ”
+
+noncomputable def build_safety_wit_27 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
+forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) < (Znth ((((i + half) * K) + j) - 1) st_l (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : ((i + len) <= n)) (PreH13 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH14 : ((((i * K) + j) - 1) < (n * K))) (PreH15 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH16 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH17 : ((0 : Int) <= ((i * K) + j))) (PreH18 : (((i * K) + j) < (n * K))) (PreH19 : (STBuiltBeforeLevel l st_l K n j)) (PreH20 : (STLevelPrefix l st_l K n j i)) ,
+  (intArray.full st (n * K) st_l)
+  ** ((( &( "b" ) )) # Int |-> ((Znth ((((i + half) * K) + j) - 1) st_l (0 : Int))))
+  ** ((( &( "a" ) )) # Int |-> ((Znth (((i * K) + j) - 1) st_l (0 : Int))))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "K" ) )) # Int |-> (K))
+  ** ((( &( "st" ) )) # Ptr |-> (st))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "half" ) )) # Int |-> (half))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full arr n l)
+|--
+  “ ((i * K) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i * K)) ”
+
+noncomputable def build_safety_wit_28 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) >= (Znth ((((i + half) * K) + j) - 1) st_l (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : ((i + len) <= n)) (PreH13 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH14 : ((((i * K) + j) - 1) < (n * K))) (PreH15 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH16 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH17 : ((0 : Int) <= ((i * K) + j))) (PreH18 : (((i * K) + j) < (n * K))) (PreH19 : (STBuiltBeforeLevel l st_l K n j)) (PreH20 : (STLevelPrefix l st_l K n j i)) ,
   (intArray.full st (n * K) ((@replace_Znth Int) (((i * K) + j)) ((Znth (((i * K) + j) - 1) st_l (0 : Int))) (st_l)))
   ** ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -572,7 +600,24 @@ forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) >= (Znth ((((i + half
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def build_safety_wit_27 : Prop :=
+noncomputable def build_safety_wit_29 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
+forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) >= (Znth ((((i + half) * K) + j) - 1) st_l (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : ((i + len) <= n)) (PreH13 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH14 : ((((i * K) + j) - 1) < (n * K))) (PreH15 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH16 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH17 : ((0 : Int) <= ((i * K) + j))) (PreH18 : (((i * K) + j) < (n * K))) (PreH19 : (STBuiltBeforeLevel l st_l K n j)) (PreH20 : (STLevelPrefix l st_l K n j i)) ,
+  (intArray.full st (n * K) ((@replace_Znth Int) (((i * K) + j)) ((Znth (((i * K) + j) - 1) st_l (0 : Int))) (st_l)))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "K" ) )) # Int |-> (K))
+  ** ((( &( "st" ) )) # Ptr |-> (st))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "half" ) )) # Int |-> (half))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full arr n l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def build_safety_wit_30 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) < (Znth ((((i + half) * K) + j) - 1) st_l (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : ((i + len) <= n)) (PreH13 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH14 : ((((i * K) + j) - 1) < (n * K))) (PreH15 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH16 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH17 : ((0 : Int) <= ((i * K) + j))) (PreH18 : (((i * K) + j) < (n * K))) (PreH19 : (STBuiltBeforeLevel l st_l K n j)) (PreH20 : (STLevelPrefix l st_l K n j i)) ,
   (intArray.full st (n * K) ((@replace_Znth Int) (((i * K) + j)) ((Znth ((((i + half) * K) + j) - 1) st_l (0 : Int))) (st_l)))
@@ -589,7 +634,24 @@ forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) < (Znth ((((i + half)
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def build_safety_wit_28 : Prop :=
+noncomputable def build_safety_wit_31 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
+forall (PreH1 : ((Znth (((i * K) + j) - 1) st_l (0 : Int)) < (Znth ((((i + half) * K) + j) - 1) st_l (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : ((i + len) <= n)) (PreH13 : ((0 : Int) <= (((i * K) + j) - 1))) (PreH14 : ((((i * K) + j) - 1) < (n * K))) (PreH15 : ((0 : Int) <= ((((i + half) * K) + j) - 1))) (PreH16 : (((((i + half) * K) + j) - 1) < (n * K))) (PreH17 : ((0 : Int) <= ((i * K) + j))) (PreH18 : (((i * K) + j) < (n * K))) (PreH19 : (STBuiltBeforeLevel l st_l K n j)) (PreH20 : (STLevelPrefix l st_l K n j i)) ,
+  (intArray.full st (n * K) ((@replace_Znth Int) (((i * K) + j)) ((Znth ((((i + half) * K) + j) - 1) st_l (0 : Int))) (st_l)))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "K" ) )) # Int |-> (K))
+  ** ((( &( "st" ) )) # Ptr |-> (st))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "half" ) )) # Int |-> (half))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full arr n l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def build_safety_wit_32 : Prop :=
   (
 forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : ((i + len) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (STBuiltBeforeLevel l st_l K n j)) (PreH14 : (STLevelPrefix l st_l K n j i)) ,
@@ -623,7 +685,7 @@ forall (PreH1 : ((i + len) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (Pre
   “ ((INT_MIN) <= (len * 2)) ”
 )
 
-noncomputable def build_safety_wit_28_split_goal_1 : Prop :=
+noncomputable def build_safety_wit_32_split_goal_1 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : ((i + len) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (STBuiltBeforeLevel l st_l K n j)) (PreH14 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -638,7 +700,7 @@ forall (PreH1 : ((i + len) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (Pre
 |--
   “ ((len * 2) <= INT_MAX) ”
 
-noncomputable def build_safety_wit_28_split_goal_2 : Prop :=
+noncomputable def build_safety_wit_32_split_goal_2 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : ((i + len) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (STBuiltBeforeLevel l st_l K n j)) (PreH14 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -653,7 +715,7 @@ forall (PreH1 : ((i + len) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (Pre
 |--
   “ ((INT_MIN) <= (len * 2)) ”
 
-noncomputable def build_safety_wit_29 : Prop :=
+noncomputable def build_safety_wit_33 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : ((i + len) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (STBuiltBeforeLevel l st_l K n j)) (PreH14 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -669,7 +731,7 @@ forall (PreH1 : ((i + len) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (Pre
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def build_safety_wit_30 : Prop :=
+noncomputable def build_safety_wit_34 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
 forall (PreH1 : ((i + len) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (STBuiltBeforeLevel l st_l K n j)) (PreH14 : (STLevelPrefix l st_l K n j i)) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -684,6 +746,22 @@ forall (PreH1 : ((i + len) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (Pre
 |--
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
+
+noncomputable def build_safety_wit_35 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) (st_l : (List Int)) (j : Int) (half : Int) (len : Int) (i : Int) ,
+forall (PreH1 : ((i + len) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= K)) (PreH5 : (K <= 30)) (PreH6 : ((n * K) <= 1000000)) (PreH7 : (1 <= j)) (PreH8 : (j < K)) (PreH9 : (half = (Power2 ((j - 1))))) (PreH10 : (len = (Power2 (j)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (STBuiltBeforeLevel l st_l K n j)) (PreH14 : (STLevelPrefix l st_l K n j i)) ,
+  ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "K" ) )) # Int |-> (K))
+  ** ((( &( "st" ) )) # Ptr |-> (st))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "half" ) )) # Int |-> (len))
+  ** ((( &( "len" ) )) # Int |-> ((len * 2)))
+  ** (intArray.full arr n l)
+  ** (intArray.full st (n * K) st_l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def build_entail_wit_1 : Prop :=
   forall (l : (List Int)) (st0 : (List Int)) (arr : Int) (n : Int) (K : Int) (st : Int) ,
@@ -1471,6 +1549,22 @@ forall (PreH1 : ((pow * 2) <= len)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (
 
 noncomputable def query_safety_wit_11 : Prop :=
   forall (l : (List Int)) (st_l : (List Int)) (st : Int) (n : Int) (K : Int) (left : Int) (right : Int) (len : Int) (k : Int) (pow : Int) ,
+forall (PreH1 : ((pow * 2) <= len)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= K)) (PreH4 : (K <= 30)) (PreH5 : ((n * K) <= 1000000)) (PreH6 : (n < (Power2 (K)))) (PreH7 : ((0 : Int) <= left)) (PreH8 : (left <= right)) (PreH9 : (right < n)) (PreH10 : (len = ((right - left) + 1))) (PreH11 : ((0 : Int) <= k)) (PreH12 : (k < K)) (PreH13 : (pow = (Power2 (k)))) (PreH14 : (1 <= pow)) (PreH15 : (pow <= len)) (PreH16 : (STBuilt l st_l K n)) ,
+  ((( &( "st" ) )) # Ptr |-> (st))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "K" ) )) # Int |-> (K))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "pow" ) )) # Int |-> ((pow * 2)))
+  ** (intArray.full st (n * K) st_l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def query_safety_wit_12 : Prop :=
+  forall (l : (List Int)) (st_l : (List Int)) (st : Int) (n : Int) (K : Int) (left : Int) (right : Int) (len : Int) (k : Int) (pow : Int) ,
 forall (PreH1 : (n <= 100000)) (PreH2 : (1 <= K)) (PreH3 : (K <= 30)) (PreH4 : ((n * K) <= 1000000)) (PreH5 : (n < (Power2 (K)))) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (len = ((right - left) + 1))) (PreH10 : ((0 : Int) <= k)) (PreH11 : (k < K)) (PreH12 : (pow = (Power2 (k)))) (PreH13 : (1 <= pow)) (PreH14 : (pow <= len)) (PreH15 : (len < (pow * 2))) (PreH16 : ((0 : Int) <= ((left * K) + k))) (PreH17 : (((left * K) + k) < (n * K))) (PreH18 : ((0 : Int) <= ((((right - pow) + 1) * K) + k))) (PreH19 : (((((right - pow) + 1) * K) + k) < (n * K))) (PreH20 : (STBuilt l st_l K n)) ,
   ((( &( "a" ) )) # Int |->_)
   ** ((( &( "st" ) )) # Ptr |-> (st))
@@ -1486,7 +1580,7 @@ forall (PreH1 : (n <= 100000)) (PreH2 : (1 <= K)) (PreH3 : (K <= 30)) (PreH4 : (
   “ (((left * K) + k) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((left * K) + k)) ”
 
-noncomputable def query_safety_wit_12 : Prop :=
+noncomputable def query_safety_wit_13 : Prop :=
   forall (l : (List Int)) (st_l : (List Int)) (st : Int) (n : Int) (K : Int) (left : Int) (right : Int) (len : Int) (k : Int) (pow : Int) ,
 forall (PreH1 : (n <= 100000)) (PreH2 : (1 <= K)) (PreH3 : (K <= 30)) (PreH4 : ((n * K) <= 1000000)) (PreH5 : (n < (Power2 (K)))) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (len = ((right - left) + 1))) (PreH10 : ((0 : Int) <= k)) (PreH11 : (k < K)) (PreH12 : (pow = (Power2 (k)))) (PreH13 : (1 <= pow)) (PreH14 : (pow <= len)) (PreH15 : (len < (pow * 2))) (PreH16 : ((0 : Int) <= ((left * K) + k))) (PreH17 : (((left * K) + k) < (n * K))) (PreH18 : ((0 : Int) <= ((((right - pow) + 1) * K) + k))) (PreH19 : (((((right - pow) + 1) * K) + k) < (n * K))) (PreH20 : (STBuilt l st_l K n)) ,
   ((( &( "a" ) )) # Int |->_)
@@ -1503,7 +1597,7 @@ forall (PreH1 : (n <= 100000)) (PreH2 : (1 <= K)) (PreH3 : (K <= 30)) (PreH4 : (
   “ ((left * K) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (left * K)) ”
 
-noncomputable def query_safety_wit_13 : Prop :=
+noncomputable def query_safety_wit_14 : Prop :=
   forall (l : (List Int)) (st_l : (List Int)) (st : Int) (n : Int) (K : Int) (left : Int) (right : Int) (len : Int) (k : Int) (pow : Int) ,
 forall (PreH1 : (n <= 100000)) (PreH2 : (1 <= K)) (PreH3 : (K <= 30)) (PreH4 : ((n * K) <= 1000000)) (PreH5 : (n < (Power2 (K)))) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (len = ((right - left) + 1))) (PreH10 : ((0 : Int) <= k)) (PreH11 : (k < K)) (PreH12 : (pow = (Power2 (k)))) (PreH13 : (1 <= pow)) (PreH14 : (pow <= len)) (PreH15 : (len < (pow * 2))) (PreH16 : ((0 : Int) <= ((left * K) + k))) (PreH17 : (((left * K) + k) < (n * K))) (PreH18 : ((0 : Int) <= ((((right - pow) + 1) * K) + k))) (PreH19 : (((((right - pow) + 1) * K) + k) < (n * K))) (PreH20 : (STBuilt l st_l K n)) ,
   ((( &( "b" ) )) # Int |->_)
@@ -1521,7 +1615,7 @@ forall (PreH1 : (n <= 100000)) (PreH2 : (1 <= K)) (PreH3 : (K <= 30)) (PreH4 : (
   “ (((((right - pow) + 1) * K) + k) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((((right - pow) + 1) * K) + k)) ”
 
-noncomputable def query_safety_wit_14 : Prop :=
+noncomputable def query_safety_wit_15 : Prop :=
   forall (l : (List Int)) (st_l : (List Int)) (st : Int) (n : Int) (K : Int) (left : Int) (right : Int) (len : Int) (k : Int) (pow : Int) ,
 forall (PreH1 : (n <= 100000)) (PreH2 : (1 <= K)) (PreH3 : (K <= 30)) (PreH4 : ((n * K) <= 1000000)) (PreH5 : (n < (Power2 (K)))) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (len = ((right - left) + 1))) (PreH10 : ((0 : Int) <= k)) (PreH11 : (k < K)) (PreH12 : (pow = (Power2 (k)))) (PreH13 : (1 <= pow)) (PreH14 : (pow <= len)) (PreH15 : (len < (pow * 2))) (PreH16 : ((0 : Int) <= ((left * K) + k))) (PreH17 : (((left * K) + k) < (n * K))) (PreH18 : ((0 : Int) <= ((((right - pow) + 1) * K) + k))) (PreH19 : (((((right - pow) + 1) * K) + k) < (n * K))) (PreH20 : (STBuilt l st_l K n)) ,
   ((( &( "b" ) )) # Int |->_)
@@ -1539,7 +1633,7 @@ forall (PreH1 : (n <= 100000)) (PreH2 : (1 <= K)) (PreH3 : (K <= 30)) (PreH4 : (
   “ ((((right - pow) + 1) * K) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((right - pow) + 1) * K)) ”
 
-noncomputable def query_safety_wit_15 : Prop :=
+noncomputable def query_safety_wit_16 : Prop :=
   forall (l : (List Int)) (st_l : (List Int)) (st : Int) (n : Int) (K : Int) (left : Int) (right : Int) (len : Int) (k : Int) (pow : Int) ,
 forall (PreH1 : (n <= 100000)) (PreH2 : (1 <= K)) (PreH3 : (K <= 30)) (PreH4 : ((n * K) <= 1000000)) (PreH5 : (n < (Power2 (K)))) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (len = ((right - left) + 1))) (PreH10 : ((0 : Int) <= k)) (PreH11 : (k < K)) (PreH12 : (pow = (Power2 (k)))) (PreH13 : (1 <= pow)) (PreH14 : (pow <= len)) (PreH15 : (len < (pow * 2))) (PreH16 : ((0 : Int) <= ((left * K) + k))) (PreH17 : (((left * K) + k) < (n * K))) (PreH18 : ((0 : Int) <= ((((right - pow) + 1) * K) + k))) (PreH19 : (((((right - pow) + 1) * K) + k) < (n * K))) (PreH20 : (STBuilt l st_l K n)) ,
   ((( &( "b" ) )) # Int |->_)
@@ -1557,7 +1651,7 @@ forall (PreH1 : (n <= 100000)) (PreH2 : (1 <= K)) (PreH3 : (K <= 30)) (PreH4 : (
   “ (((right - pow) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((right - pow) + 1)) ”
 
-noncomputable def query_safety_wit_16 : Prop :=
+noncomputable def query_safety_wit_17 : Prop :=
   forall (l : (List Int)) (st_l : (List Int)) (st : Int) (n : Int) (K : Int) (left : Int) (right : Int) (len : Int) (k : Int) (pow : Int) ,
 forall (PreH1 : (n <= 100000)) (PreH2 : (1 <= K)) (PreH3 : (K <= 30)) (PreH4 : ((n * K) <= 1000000)) (PreH5 : (n < (Power2 (K)))) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (len = ((right - left) + 1))) (PreH10 : ((0 : Int) <= k)) (PreH11 : (k < K)) (PreH12 : (pow = (Power2 (k)))) (PreH13 : (1 <= pow)) (PreH14 : (pow <= len)) (PreH15 : (len < (pow * 2))) (PreH16 : ((0 : Int) <= ((left * K) + k))) (PreH17 : (((left * K) + k) < (n * K))) (PreH18 : ((0 : Int) <= ((((right - pow) + 1) * K) + k))) (PreH19 : (((((right - pow) + 1) * K) + k) < (n * K))) (PreH20 : (STBuilt l st_l K n)) ,
   ((( &( "b" ) )) # Int |->_)
@@ -1575,7 +1669,7 @@ forall (PreH1 : (n <= 100000)) (PreH2 : (1 <= K)) (PreH3 : (K <= 30)) (PreH4 : (
   “ ((right - pow) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (right - pow)) ”
 
-noncomputable def query_safety_wit_17 : Prop :=
+noncomputable def query_safety_wit_18 : Prop :=
   forall (l : (List Int)) (st_l : (List Int)) (st : Int) (n : Int) (K : Int) (left : Int) (right : Int) (len : Int) (k : Int) (pow : Int) ,
 forall (PreH1 : (n <= 100000)) (PreH2 : (1 <= K)) (PreH3 : (K <= 30)) (PreH4 : ((n * K) <= 1000000)) (PreH5 : (n < (Power2 (K)))) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (len = ((right - left) + 1))) (PreH10 : ((0 : Int) <= k)) (PreH11 : (k < K)) (PreH12 : (pow = (Power2 (k)))) (PreH13 : (1 <= pow)) (PreH14 : (pow <= len)) (PreH15 : (len < (pow * 2))) (PreH16 : ((0 : Int) <= ((left * K) + k))) (PreH17 : (((left * K) + k) < (n * K))) (PreH18 : ((0 : Int) <= ((((right - pow) + 1) * K) + k))) (PreH19 : (((((right - pow) + 1) * K) + k) < (n * K))) (PreH20 : (STBuilt l st_l K n)) ,
   ((( &( "b" ) )) # Int |->_)
@@ -1842,8 +1936,8 @@ structure VC_Correct : Type where
   proof_of_build_safety_wit_9 : build_safety_wit_9
   proof_of_build_safety_wit_10 : build_safety_wit_10
   proof_of_build_safety_wit_11 : build_safety_wit_11
+  proof_of_build_safety_wit_12 : build_safety_wit_12
   proof_of_build_safety_wit_13 : build_safety_wit_13
-  proof_of_build_safety_wit_14 : build_safety_wit_14
   proof_of_build_safety_wit_15 : build_safety_wit_15
   proof_of_build_safety_wit_16 : build_safety_wit_16
   proof_of_build_safety_wit_17 : build_safety_wit_17
@@ -1857,8 +1951,13 @@ structure VC_Correct : Type where
   proof_of_build_safety_wit_25 : build_safety_wit_25
   proof_of_build_safety_wit_26 : build_safety_wit_26
   proof_of_build_safety_wit_27 : build_safety_wit_27
+  proof_of_build_safety_wit_28 : build_safety_wit_28
   proof_of_build_safety_wit_29 : build_safety_wit_29
   proof_of_build_safety_wit_30 : build_safety_wit_30
+  proof_of_build_safety_wit_31 : build_safety_wit_31
+  proof_of_build_safety_wit_33 : build_safety_wit_33
+  proof_of_build_safety_wit_34 : build_safety_wit_34
+  proof_of_build_safety_wit_35 : build_safety_wit_35
   proof_of_build_entail_wit_1 : build_entail_wit_1
   proof_of_build_entail_wit_2 : build_entail_wit_2
   proof_of_build_partial_solve_wit_1 : build_partial_solve_wit_1
@@ -1885,10 +1984,11 @@ structure VC_Correct : Type where
   proof_of_query_safety_wit_15 : query_safety_wit_15
   proof_of_query_safety_wit_16 : query_safety_wit_16
   proof_of_query_safety_wit_17 : query_safety_wit_17
+  proof_of_query_safety_wit_18 : query_safety_wit_18
   proof_of_query_partial_solve_wit_1 : query_partial_solve_wit_1
   proof_of_query_partial_solve_wit_2 : query_partial_solve_wit_2
-  proof_of_build_safety_wit_12 : build_safety_wit_12
-  proof_of_build_safety_wit_28 : build_safety_wit_28
+  proof_of_build_safety_wit_14 : build_safety_wit_14
+  proof_of_build_safety_wit_32 : build_safety_wit_32
   proof_of_build_entail_wit_3 : build_entail_wit_3
   proof_of_build_entail_wit_4 : build_entail_wit_4
   proof_of_build_entail_wit_5 : build_entail_wit_5

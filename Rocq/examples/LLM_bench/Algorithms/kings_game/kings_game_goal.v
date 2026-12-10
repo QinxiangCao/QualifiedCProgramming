@@ -3,6 +3,75 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module kings_game.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (input_flat: (@list Z)),
+ALL (input: (@list minister)),
+HoareFun ([ * i32; i32; i32; i32;  * i32], void)%ctype
+  (fun '((_ as ministers), ((_ as n), ((_ as king_left), ((_ as king_right), (_ as ans))))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 8) ”
+  &&  “ (1 <= king_left) ”
+  &&  “ (king_left <= 10) ”
+  &&  “ (1 <= king_right) ”
+  &&  “ (king_right <= 10) ”
+  &&  “ (((@Zlength minister) (input)) = n) ”
+  &&  “ (FlatMinisters input_flat input ) ”
+  &&  “ ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) ) ”
+  &&  “ ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) ) ”
+  &&  “ ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) ) ”
+  &&  “ ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) ) ”
+  &&  (IntArray.full ministers (2 * n ) input_flat )
+  **  (IntArray.undef_full ans (2 * n ) )))
+  (fun '((_ as ministers), ((_ as n), ((_ as king_left), ((_ as king_right), (_ as ans))))) (_ : unit) =>
+  (EX (output_flat: (@list Z))  (output: (@list minister)) ,
+  “ (FlatMinisters output_flat output ) ”
+  &&  “ (KingsGameResult input king_left output ) ”
+  &&  (IntArray.full ministers (2 * n ) input_flat )
+  **  (IntArray.full ans (2 * n ) output_flat )))
+  F.
+End kings_game.
+Module swap_ministers.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (flat: (@list Z)),
+ALL (ps: (@list minister)),
+HoareFun ([ * i32; i32; i32; i32], void)%ctype
+  (fun '((_ as a), ((_ as n), ((_ as i), (_ as j)))) =>
+  (“ (0 <= i) ”
+  &&  “ (i < n) ”
+  &&  “ (0 <= j) ”
+  &&  “ (j < n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 8) ”
+  &&  “ (((@Zlength minister) (ps)) = n) ”
+  &&  “ (FlatMinisters flat ps ) ”
+  &&  “ ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (ps)) ) ”
+  &&  “ ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (ps)) ) ”
+  &&  “ ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (ps)) ) ”
+  &&  “ ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (ps)) ) ”
+  &&  (IntArray.full a (2 * n ) flat )))
+  (fun '((_ as a), ((_ as n), ((_ as i), (_ as j)))) (_ : unit) =>
+  (“ (FlatMinisters (minister_swap_flat (flat) (i) (j)) (minister_swap (ps) (i) (j)) ) ”
+  &&  “ (MinisterPermutation ps (minister_swap (ps) (i) (j)) ) ”
+  &&  (IntArray.full a (2 * n ) (minister_swap_flat (flat) (i) (j)) )))
+  F.
+End swap_ministers.
+End Specs.
+
+Module FnPtrSpec.
+Module kings_game.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "kings_game" ) ) Specs.kings_game.default.
+End kings_game.
+Module swap_ministers.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "swap_ministers" ) ) Specs.swap_ministers.default.
+End swap_ministers.
+End FnPtrSpec.
+
 (*----- Function swap_ministers -----*)
 
 Definition swap_ministers_safety_wit_1 :=
@@ -599,6 +668,22 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
 .
 
 Definition kings_game_safety_wit_5 :=
+forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (k: Z)  (PreH1 : (k < (2 * n ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (((@Zlength Z) (input_flat)) = (2 * n ))) (PreH10 : (FlatMinisters input_flat input )) (PreH11 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH13 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH15 : (0 <= k)) (PreH16 : (k <= (2 * n ))),
+  (IntArray.seg ans 0 (k + 1 ) ((@app Z) (((@sublist Z) (0) (k) (input_flat))) (((@cons Z) ((Znth k input_flat 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg ans (k + 1 ) (2 * n ) )
+  **  (IntArray.full ministers (2 * n ) input_flat )
+  **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
+  **  ((( &( "ans" ) )) # Ptr  |-> ans)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "king_left" ) )) # Int  |-> king_left)
+  **  ((( &( "king_right" ) )) # Int  |-> king_right)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition kings_game_safety_wit_6 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (k: Z)  (PreH1 : (k >= (2 * n ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (((@Zlength Z) (input_flat)) = (2 * n ))) (PreH10 : (FlatMinisters input_flat input )) (PreH11 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH13 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH15 : (0 <= k)) (PreH16 : (k <= (2 * n ))),
   ((( &( "pass" ) )) # Int  |->_)
   **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
@@ -614,7 +699,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition kings_game_safety_wit_6 :=
+Definition kings_game_safety_wit_7 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : (1 <= king_left)) (PreH4 : (king_left <= 10)) (PreH5 : (1 <= king_right)) (PreH6 : (king_right <= 10)) (PreH7 : (((@Zlength minister) (input)) = n)) (PreH8 : (FlatMinisters input_flat input )) (PreH9 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH10 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH12 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : (0 <= pass)) (PreH14 : (pass <= (n - 1 ))) (PreH15 : (((@Zlength minister) (cur)) = n)) (PreH16 : (FlatMinisters flat_cur cur )) (PreH17 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH18 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH19 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH20 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH21 : (MinisterPermutation input cur )) (PreH22 : (BubbleOuterProperty cur n pass )),
   ((( &( "ministers" ) )) # Ptr  |-> ministers)
   **  ((( &( "ans" ) )) # Ptr  |-> ans)
@@ -629,7 +714,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition kings_game_safety_wit_7 :=
+Definition kings_game_safety_wit_8 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : (1 <= king_left)) (PreH4 : (king_left <= 10)) (PreH5 : (1 <= king_right)) (PreH6 : (king_right <= 10)) (PreH7 : (((@Zlength minister) (input)) = n)) (PreH8 : (FlatMinisters input_flat input )) (PreH9 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH10 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH12 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : (0 <= pass)) (PreH14 : (pass <= (n - 1 ))) (PreH15 : (((@Zlength minister) (cur)) = n)) (PreH16 : (FlatMinisters flat_cur cur )) (PreH17 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH18 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH19 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH20 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH21 : (MinisterPermutation input cur )) (PreH22 : (BubbleOuterProperty cur n pass )),
   ((( &( "ministers" ) )) # Ptr  |-> ministers)
   **  ((( &( "ans" ) )) # Ptr  |-> ans)
@@ -644,7 +729,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition kings_game_safety_wit_8 :=
+Definition kings_game_safety_wit_9 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z)  (PreH1 : (pass < (n - 1 ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass <= (n - 1 ))) (PreH16 : (((@Zlength minister) (cur)) = n)) (PreH17 : (FlatMinisters flat_cur cur )) (PreH18 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH19 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH22 : (MinisterPermutation input cur )) (PreH23 : (BubbleOuterProperty cur n pass )),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
@@ -660,7 +745,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition kings_game_safety_wit_9 :=
+Definition kings_game_safety_wit_10 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : (1 <= king_left)) (PreH4 : (king_left <= 10)) (PreH5 : (1 <= king_right)) (PreH6 : (king_right <= 10)) (PreH7 : (((@Zlength minister) (input)) = n)) (PreH8 : (FlatMinisters input_flat input )) (PreH9 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH10 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH12 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : (0 <= pass)) (PreH14 : (pass < (n - 1 ))) (PreH15 : (0 <= j)) (PreH16 : (j <= ((n - 1 ) - pass ))) (PreH17 : (((@Zlength minister) (cur)) = n)) (PreH18 : (FlatMinisters flat_cur cur )) (PreH19 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH20 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH22 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : (MinisterPermutation input cur )) (PreH24 : (BubbleOuterProperty cur n pass )) (PreH25 : (BubbleScanProperty cur n pass j )),
   ((( &( "ministers" ) )) # Ptr  |-> ministers)
   **  ((( &( "ans" ) )) # Ptr  |-> ans)
@@ -676,7 +761,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= ((n - 1 ) - pass )) ”
 .
 
-Definition kings_game_safety_wit_10 :=
+Definition kings_game_safety_wit_11 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : (1 <= king_left)) (PreH4 : (king_left <= 10)) (PreH5 : (1 <= king_right)) (PreH6 : (king_right <= 10)) (PreH7 : (((@Zlength minister) (input)) = n)) (PreH8 : (FlatMinisters input_flat input )) (PreH9 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH10 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH12 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : (0 <= pass)) (PreH14 : (pass < (n - 1 ))) (PreH15 : (0 <= j)) (PreH16 : (j <= ((n - 1 ) - pass ))) (PreH17 : (((@Zlength minister) (cur)) = n)) (PreH18 : (FlatMinisters flat_cur cur )) (PreH19 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH20 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH22 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : (MinisterPermutation input cur )) (PreH24 : (BubbleOuterProperty cur n pass )) (PreH25 : (BubbleScanProperty cur n pass j )),
   ((( &( "ministers" ) )) # Ptr  |-> ministers)
   **  ((( &( "ans" ) )) # Ptr  |-> ans)
@@ -692,7 +777,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition kings_game_safety_wit_11 :=
+Definition kings_game_safety_wit_12 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : (1 <= king_left)) (PreH4 : (king_left <= 10)) (PreH5 : (1 <= king_right)) (PreH6 : (king_right <= 10)) (PreH7 : (((@Zlength minister) (input)) = n)) (PreH8 : (FlatMinisters input_flat input )) (PreH9 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH10 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH12 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : (0 <= pass)) (PreH14 : (pass < (n - 1 ))) (PreH15 : (0 <= j)) (PreH16 : (j <= ((n - 1 ) - pass ))) (PreH17 : (((@Zlength minister) (cur)) = n)) (PreH18 : (FlatMinisters flat_cur cur )) (PreH19 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH20 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH22 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : (MinisterPermutation input cur )) (PreH24 : (BubbleOuterProperty cur n pass )) (PreH25 : (BubbleScanProperty cur n pass j )),
   ((( &( "ministers" ) )) # Ptr  |-> ministers)
   **  ((( &( "ans" ) )) # Ptr  |-> ans)
@@ -708,7 +793,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition kings_game_safety_wit_12 :=
+Definition kings_game_safety_wit_13 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "left1" ) )) # Int  |->_)
   **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
@@ -725,7 +810,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= (2 * j )) ”
 .
 
-Definition kings_game_safety_wit_13 :=
+Definition kings_game_safety_wit_14 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "left1" ) )) # Int  |->_)
   **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
@@ -742,7 +827,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition kings_game_safety_wit_14 :=
+Definition kings_game_safety_wit_15 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "right1" ) )) # Int  |->_)
   **  (IntArray.full ans (2 * n ) flat_cur )
@@ -760,7 +845,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= ((2 * j ) + 1 )) ”
 .
 
-Definition kings_game_safety_wit_15 :=
+Definition kings_game_safety_wit_16 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "right1" ) )) # Int  |->_)
   **  (IntArray.full ans (2 * n ) flat_cur )
@@ -778,7 +863,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= (2 * j )) ”
 .
 
-Definition kings_game_safety_wit_16 :=
+Definition kings_game_safety_wit_17 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "right1" ) )) # Int  |->_)
   **  (IntArray.full ans (2 * n ) flat_cur )
@@ -796,7 +881,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition kings_game_safety_wit_17 :=
+Definition kings_game_safety_wit_18 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "right1" ) )) # Int  |->_)
   **  (IntArray.full ans (2 * n ) flat_cur )
@@ -814,7 +899,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition kings_game_safety_wit_18 :=
+Definition kings_game_safety_wit_19 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "left2" ) )) # Int  |->_)
   **  (IntArray.full ans (2 * n ) flat_cur )
@@ -833,7 +918,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= (2 * (j + 1 ) )) ”
 .
 
-Definition kings_game_safety_wit_19 :=
+Definition kings_game_safety_wit_20 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "left2" ) )) # Int  |->_)
   **  (IntArray.full ans (2 * n ) flat_cur )
@@ -852,7 +937,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition kings_game_safety_wit_20 :=
+Definition kings_game_safety_wit_21 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "left2" ) )) # Int  |->_)
   **  (IntArray.full ans (2 * n ) flat_cur )
@@ -871,7 +956,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition kings_game_safety_wit_21 :=
+Definition kings_game_safety_wit_22 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "left2" ) )) # Int  |->_)
   **  (IntArray.full ans (2 * n ) flat_cur )
@@ -890,7 +975,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition kings_game_safety_wit_22 :=
+Definition kings_game_safety_wit_23 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "right2" ) )) # Int  |->_)
   **  (IntArray.full ans (2 * n ) flat_cur )
@@ -910,7 +995,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= ((2 * (j + 1 ) ) + 1 )) ”
 .
 
-Definition kings_game_safety_wit_23 :=
+Definition kings_game_safety_wit_24 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "right2" ) )) # Int  |->_)
   **  (IntArray.full ans (2 * n ) flat_cur )
@@ -930,7 +1015,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= (2 * (j + 1 ) )) ”
 .
 
-Definition kings_game_safety_wit_24 :=
+Definition kings_game_safety_wit_25 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "right2" ) )) # Int  |->_)
   **  (IntArray.full ans (2 * n ) flat_cur )
@@ -950,7 +1035,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition kings_game_safety_wit_25 :=
+Definition kings_game_safety_wit_26 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "right2" ) )) # Int  |->_)
   **  (IntArray.full ans (2 * n ) flat_cur )
@@ -968,26 +1053,6 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
-.
-
-Definition kings_game_safety_wit_26 :=
-forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
-  ((( &( "right2" ) )) # Int  |->_)
-  **  (IntArray.full ans (2 * n ) flat_cur )
-  **  ((( &( "left2" ) )) # Int  |-> (Znth (2 * (j + 1 ) ) flat_cur 0))
-  **  ((( &( "right1" ) )) # Int  |-> (Znth ((2 * j ) + 1 ) flat_cur 0))
-  **  ((( &( "left1" ) )) # Int  |-> (Znth (2 * j ) flat_cur 0))
-  **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
-  **  ((( &( "ans" ) )) # Ptr  |-> ans)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "king_left" ) )) # Int  |-> king_left)
-  **  ((( &( "king_right" ) )) # Int  |-> king_right)
-  **  ((( &( "pass" ) )) # Int  |-> pass)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  (IntArray.full ministers (2 * n ) input_flat )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition kings_game_safety_wit_27 :=
@@ -1011,10 +1076,9 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
 .
 
 Definition kings_game_safety_wit_28 :=
-(
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
-  (IntArray.full ans (2 * n ) flat_cur )
-  **  ((( &( "right2" ) )) # Int  |-> (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0))
+  ((( &( "right2" ) )) # Int  |->_)
+  **  (IntArray.full ans (2 * n ) flat_cur )
   **  ((( &( "left2" ) )) # Int  |-> (Znth (2 * (j + 1 ) ) flat_cur 0))
   **  ((( &( "right1" ) )) # Int  |-> (Znth ((2 * j ) + 1 ) flat_cur 0))
   **  ((( &( "left1" ) )) # Int  |-> (Znth (2 * j ) flat_cur 0))
@@ -1027,65 +1091,8 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   **  ((( &( "j" ) )) # Int  |-> j)
   **  (IntArray.full ministers (2 * n ) input_flat )
 |--
-  “ (((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) )) ”
-) \/
-(
-forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
-  (IntArray.full ans (2 * n ) flat_cur )
-  **  ((( &( "right2" ) )) # Int  |-> (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0))
-  **  ((( &( "left2" ) )) # Int  |-> (Znth (2 * (j + 1 ) ) flat_cur 0))
-  **  ((( &( "right1" ) )) # Int  |-> (Znth ((2 * j ) + 1 ) flat_cur 0))
-  **  ((( &( "left1" ) )) # Int  |-> (Znth (2 * j ) flat_cur 0))
-  **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
-  **  ((( &( "ans" ) )) # Ptr  |-> ans)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "king_left" ) )) # Int  |-> king_left)
-  **  ((( &( "king_right" ) )) # Int  |-> king_right)
-  **  ((( &( "pass" ) )) # Int  |-> pass)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  (IntArray.full ministers (2 * n ) input_flat )
-|--
-  “ (((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) )) ”
-).
-
-Definition kings_game_safety_wit_28_split_goal_1 :=
-forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
-  (IntArray.full ans (2 * n ) flat_cur )
-  **  ((( &( "right2" ) )) # Int  |-> (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0))
-  **  ((( &( "left2" ) )) # Int  |-> (Znth (2 * (j + 1 ) ) flat_cur 0))
-  **  ((( &( "right1" ) )) # Int  |-> (Znth ((2 * j ) + 1 ) flat_cur 0))
-  **  ((( &( "left1" ) )) # Int  |-> (Znth (2 * j ) flat_cur 0))
-  **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
-  **  ((( &( "ans" ) )) # Ptr  |-> ans)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "king_left" ) )) # Int  |-> king_left)
-  **  ((( &( "king_right" ) )) # Int  |-> king_right)
-  **  ((( &( "pass" ) )) # Int  |-> pass)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  (IntArray.full ministers (2 * n ) input_flat )
-|--
-  “ (((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) ) <= INT_MAX) ”
-.
-
-Definition kings_game_safety_wit_28_split_goal_2 :=
-forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
-  (IntArray.full ans (2 * n ) flat_cur )
-  **  ((( &( "right2" ) )) # Int  |-> (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0))
-  **  ((( &( "left2" ) )) # Int  |-> (Znth (2 * (j + 1 ) ) flat_cur 0))
-  **  ((( &( "right1" ) )) # Int  |-> (Znth ((2 * j ) + 1 ) flat_cur 0))
-  **  ((( &( "left1" ) )) # Int  |-> (Znth (2 * j ) flat_cur 0))
-  **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
-  **  ((( &( "ans" ) )) # Ptr  |-> ans)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "king_left" ) )) # Int  |-> king_left)
-  **  ((( &( "king_right" ) )) # Int  |-> king_right)
-  **  ((( &( "pass" ) )) # Int  |-> pass)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  (IntArray.full ministers (2 * n ) input_flat )
-|--
-  “ ((INT_MIN) <= ((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) )) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition kings_game_safety_wit_29 :=
@@ -1105,6 +1112,84 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   **  ((( &( "j" ) )) # Int  |-> j)
   **  (IntArray.full ministers (2 * n ) input_flat )
 |--
+  “ (((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) )) ”
+) \/
+(
+forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
+  (IntArray.full ans (2 * n ) flat_cur )
+  **  ((( &( "right2" ) )) # Int  |-> (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0))
+  **  ((( &( "left2" ) )) # Int  |-> (Znth (2 * (j + 1 ) ) flat_cur 0))
+  **  ((( &( "right1" ) )) # Int  |-> (Znth ((2 * j ) + 1 ) flat_cur 0))
+  **  ((( &( "left1" ) )) # Int  |-> (Znth (2 * j ) flat_cur 0))
+  **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
+  **  ((( &( "ans" ) )) # Ptr  |-> ans)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "king_left" ) )) # Int  |-> king_left)
+  **  ((( &( "king_right" ) )) # Int  |-> king_right)
+  **  ((( &( "pass" ) )) # Int  |-> pass)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.full ministers (2 * n ) input_flat )
+|--
+  “ (((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) )) ”
+).
+
+Definition kings_game_safety_wit_29_split_goal_1 :=
+forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
+  (IntArray.full ans (2 * n ) flat_cur )
+  **  ((( &( "right2" ) )) # Int  |-> (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0))
+  **  ((( &( "left2" ) )) # Int  |-> (Znth (2 * (j + 1 ) ) flat_cur 0))
+  **  ((( &( "right1" ) )) # Int  |-> (Znth ((2 * j ) + 1 ) flat_cur 0))
+  **  ((( &( "left1" ) )) # Int  |-> (Znth (2 * j ) flat_cur 0))
+  **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
+  **  ((( &( "ans" ) )) # Ptr  |-> ans)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "king_left" ) )) # Int  |-> king_left)
+  **  ((( &( "king_right" ) )) # Int  |-> king_right)
+  **  ((( &( "pass" ) )) # Int  |-> pass)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.full ministers (2 * n ) input_flat )
+|--
+  “ (((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) ) <= INT_MAX) ”
+.
+
+Definition kings_game_safety_wit_29_split_goal_2 :=
+forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
+  (IntArray.full ans (2 * n ) flat_cur )
+  **  ((( &( "right2" ) )) # Int  |-> (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0))
+  **  ((( &( "left2" ) )) # Int  |-> (Znth (2 * (j + 1 ) ) flat_cur 0))
+  **  ((( &( "right1" ) )) # Int  |-> (Znth ((2 * j ) + 1 ) flat_cur 0))
+  **  ((( &( "left1" ) )) # Int  |-> (Znth (2 * j ) flat_cur 0))
+  **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
+  **  ((( &( "ans" ) )) # Ptr  |-> ans)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "king_left" ) )) # Int  |-> king_left)
+  **  ((( &( "king_right" ) )) # Int  |-> king_right)
+  **  ((( &( "pass" ) )) # Int  |-> pass)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.full ministers (2 * n ) input_flat )
+|--
+  “ ((INT_MIN) <= ((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) )) ”
+.
+
+Definition kings_game_safety_wit_30 :=
+(
+forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
+  (IntArray.full ans (2 * n ) flat_cur )
+  **  ((( &( "right2" ) )) # Int  |-> (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0))
+  **  ((( &( "left2" ) )) # Int  |-> (Znth (2 * (j + 1 ) ) flat_cur 0))
+  **  ((( &( "right1" ) )) # Int  |-> (Znth ((2 * j ) + 1 ) flat_cur 0))
+  **  ((( &( "left1" ) )) # Int  |-> (Znth (2 * j ) flat_cur 0))
+  **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
+  **  ((( &( "ans" ) )) # Ptr  |-> ans)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "king_left" ) )) # Int  |-> king_left)
+  **  ((( &( "king_right" ) )) # Int  |-> king_right)
+  **  ((( &( "pass" ) )) # Int  |-> pass)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.full ministers (2 * n ) input_flat )
+|--
   “ (((Znth (2 * j ) flat_cur 0) * (Znth ((2 * j ) + 1 ) flat_cur 0) ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= ((Znth (2 * j ) flat_cur 0) * (Znth ((2 * j ) + 1 ) flat_cur 0) )) ”
 ) \/
@@ -1128,7 +1213,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= ((Znth (2 * j ) flat_cur 0) * (Znth ((2 * j ) + 1 ) flat_cur 0) )) ”
 ).
 
-Definition kings_game_safety_wit_29_split_goal_1 :=
+Definition kings_game_safety_wit_30_split_goal_1 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   (IntArray.full ans (2 * n ) flat_cur )
   **  ((( &( "right2" ) )) # Int  |-> (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0))
@@ -1147,7 +1232,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   “ (((Znth (2 * j ) flat_cur 0) * (Znth ((2 * j ) + 1 ) flat_cur 0) ) <= INT_MAX) ”
 .
 
-Definition kings_game_safety_wit_29_split_goal_2 :=
+Definition kings_game_safety_wit_30_split_goal_2 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j < ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   (IntArray.full ans (2 * n ) flat_cur )
   **  ((( &( "right2" ) )) # Int  |-> (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0))
@@ -1166,7 +1251,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   “ ((INT_MIN) <= ((Znth (2 * j ) flat_cur 0) * (Znth ((2 * j ) + 1 ) flat_cur 0) )) ”
 .
 
-Definition kings_game_safety_wit_30 :=
+Definition kings_game_safety_wit_31 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (((Znth (2 * j ) flat_cur 0) * (Znth ((2 * j ) + 1 ) flat_cur 0) ) > ((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) ))) (PreH2 : (j < ((n - 1 ) - pass ))) (PreH3 : (1 <= n)) (PreH4 : (n <= 8)) (PreH5 : (1 <= king_left)) (PreH6 : (king_left <= 10)) (PreH7 : (1 <= king_right)) (PreH8 : (king_right <= 10)) (PreH9 : (((@Zlength minister) (input)) = n)) (PreH10 : (FlatMinisters input_flat input )) (PreH11 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH13 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH15 : (0 <= pass)) (PreH16 : (pass < (n - 1 ))) (PreH17 : (0 <= j)) (PreH18 : (j <= ((n - 1 ) - pass ))) (PreH19 : (((@Zlength minister) (cur)) = n)) (PreH20 : (FlatMinisters flat_cur cur )) (PreH21 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH23 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH25 : (MinisterPermutation input cur )) (PreH26 : (BubbleOuterProperty cur n pass )) (PreH27 : (BubbleScanProperty cur n pass j )),
   (IntArray.full ans (2 * n ) flat_cur )
   **  ((( &( "right2" ) )) # Int  |-> (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0))
@@ -1186,7 +1271,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition kings_game_safety_wit_31 :=
+Definition kings_game_safety_wit_32 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (((Znth (2 * j ) flat_cur 0) * (Znth ((2 * j ) + 1 ) flat_cur 0) ) > ((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) ))) (PreH2 : (j < ((n - 1 ) - pass ))) (PreH3 : (1 <= n)) (PreH4 : (n <= 8)) (PreH5 : (1 <= king_left)) (PreH6 : (king_left <= 10)) (PreH7 : (1 <= king_right)) (PreH8 : (king_right <= 10)) (PreH9 : (((@Zlength minister) (input)) = n)) (PreH10 : (FlatMinisters input_flat input )) (PreH11 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH13 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH15 : (0 <= pass)) (PreH16 : (pass < (n - 1 ))) (PreH17 : (0 <= j)) (PreH18 : (j <= ((n - 1 ) - pass ))) (PreH19 : (((@Zlength minister) (cur)) = n)) (PreH20 : (FlatMinisters flat_cur cur )) (PreH21 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH23 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH25 : (MinisterPermutation input cur )) (PreH26 : (BubbleOuterProperty cur n pass )) (PreH27 : (BubbleScanProperty cur n pass j )),
   (IntArray.full ans (2 * n ) flat_cur )
   **  ((( &( "right2" ) )) # Int  |-> (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0))
@@ -1206,7 +1291,7 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition kings_game_safety_wit_32 :=
+Definition kings_game_safety_wit_33 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (FlatMinisters (minister_swap_flat (flat_cur) (j) ((j + 1 ))) (minister_swap (cur) (j) ((j + 1 ))) )) (PreH2 : (MinisterPermutation cur (minister_swap (cur) (j) ((j + 1 ))) )) (PreH3 : (((Znth (2 * j ) flat_cur 0) * (Znth ((2 * j ) + 1 ) flat_cur 0) ) > ((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) ))) (PreH4 : (j < ((n - 1 ) - pass ))) (PreH5 : (1 <= n)) (PreH6 : (n <= 8)) (PreH7 : (1 <= king_left)) (PreH8 : (king_left <= 10)) (PreH9 : (1 <= king_right)) (PreH10 : (king_right <= 10)) (PreH11 : (((@Zlength minister) (input)) = n)) (PreH12 : (FlatMinisters input_flat input )) (PreH13 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH14 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH15 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH16 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH17 : (0 <= pass)) (PreH18 : (pass < (n - 1 ))) (PreH19 : (0 <= j)) (PreH20 : (j <= ((n - 1 ) - pass ))) (PreH21 : (((@Zlength minister) (cur)) = n)) (PreH22 : (FlatMinisters flat_cur cur )) (PreH23 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH24 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH25 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH26 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH27 : (MinisterPermutation input cur )) (PreH28 : (BubbleOuterProperty cur n pass )) (PreH29 : (BubbleScanProperty cur n pass j )),
   (IntArray.full ans (2 * n ) (minister_swap_flat (flat_cur) (j) ((j + 1 ))) )
   **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
@@ -1222,7 +1307,23 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition kings_game_safety_wit_33 :=
+Definition kings_game_safety_wit_34 :=
+forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (FlatMinisters (minister_swap_flat (flat_cur) (j) ((j + 1 ))) (minister_swap (cur) (j) ((j + 1 ))) )) (PreH2 : (MinisterPermutation cur (minister_swap (cur) (j) ((j + 1 ))) )) (PreH3 : (((Znth (2 * j ) flat_cur 0) * (Znth ((2 * j ) + 1 ) flat_cur 0) ) > ((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) ))) (PreH4 : (j < ((n - 1 ) - pass ))) (PreH5 : (1 <= n)) (PreH6 : (n <= 8)) (PreH7 : (1 <= king_left)) (PreH8 : (king_left <= 10)) (PreH9 : (1 <= king_right)) (PreH10 : (king_right <= 10)) (PreH11 : (((@Zlength minister) (input)) = n)) (PreH12 : (FlatMinisters input_flat input )) (PreH13 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH14 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH15 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH16 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH17 : (0 <= pass)) (PreH18 : (pass < (n - 1 ))) (PreH19 : (0 <= j)) (PreH20 : (j <= ((n - 1 ) - pass ))) (PreH21 : (((@Zlength minister) (cur)) = n)) (PreH22 : (FlatMinisters flat_cur cur )) (PreH23 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH24 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH25 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH26 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH27 : (MinisterPermutation input cur )) (PreH28 : (BubbleOuterProperty cur n pass )) (PreH29 : (BubbleScanProperty cur n pass j )),
+  (IntArray.full ans (2 * n ) (minister_swap_flat (flat_cur) (j) ((j + 1 ))) )
+  **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
+  **  ((( &( "ans" ) )) # Ptr  |-> ans)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "king_left" ) )) # Int  |-> king_left)
+  **  ((( &( "king_right" ) )) # Int  |-> king_right)
+  **  ((( &( "pass" ) )) # Int  |-> pass)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.full ministers (2 * n ) input_flat )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition kings_game_safety_wit_35 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (((Znth (2 * j ) flat_cur 0) * (Znth ((2 * j ) + 1 ) flat_cur 0) ) <= ((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) ))) (PreH2 : (j < ((n - 1 ) - pass ))) (PreH3 : (1 <= n)) (PreH4 : (n <= 8)) (PreH5 : (1 <= king_left)) (PreH6 : (king_left <= 10)) (PreH7 : (1 <= king_right)) (PreH8 : (king_right <= 10)) (PreH9 : (((@Zlength minister) (input)) = n)) (PreH10 : (FlatMinisters input_flat input )) (PreH11 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH13 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH15 : (0 <= pass)) (PreH16 : (pass < (n - 1 ))) (PreH17 : (0 <= j)) (PreH18 : (j <= ((n - 1 ) - pass ))) (PreH19 : (((@Zlength minister) (cur)) = n)) (PreH20 : (FlatMinisters flat_cur cur )) (PreH21 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH23 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH25 : (MinisterPermutation input cur )) (PreH26 : (BubbleOuterProperty cur n pass )) (PreH27 : (BubbleScanProperty cur n pass j )),
   (IntArray.full ans (2 * n ) flat_cur )
   **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
@@ -1238,7 +1339,23 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition kings_game_safety_wit_34 :=
+Definition kings_game_safety_wit_36 :=
+forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (((Znth (2 * j ) flat_cur 0) * (Znth ((2 * j ) + 1 ) flat_cur 0) ) <= ((Znth (2 * (j + 1 ) ) flat_cur 0) * (Znth ((2 * (j + 1 ) ) + 1 ) flat_cur 0) ))) (PreH2 : (j < ((n - 1 ) - pass ))) (PreH3 : (1 <= n)) (PreH4 : (n <= 8)) (PreH5 : (1 <= king_left)) (PreH6 : (king_left <= 10)) (PreH7 : (1 <= king_right)) (PreH8 : (king_right <= 10)) (PreH9 : (((@Zlength minister) (input)) = n)) (PreH10 : (FlatMinisters input_flat input )) (PreH11 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH13 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH15 : (0 <= pass)) (PreH16 : (pass < (n - 1 ))) (PreH17 : (0 <= j)) (PreH18 : (j <= ((n - 1 ) - pass ))) (PreH19 : (((@Zlength minister) (cur)) = n)) (PreH20 : (FlatMinisters flat_cur cur )) (PreH21 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH23 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH25 : (MinisterPermutation input cur )) (PreH26 : (BubbleOuterProperty cur n pass )) (PreH27 : (BubbleScanProperty cur n pass j )),
+  (IntArray.full ans (2 * n ) flat_cur )
+  **  ((( &( "ministers" ) )) # Ptr  |-> ministers)
+  **  ((( &( "ans" ) )) # Ptr  |-> ans)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "king_left" ) )) # Int  |-> king_left)
+  **  ((( &( "king_right" ) )) # Int  |-> king_right)
+  **  ((( &( "pass" ) )) # Int  |-> pass)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.full ministers (2 * n ) input_flat )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition kings_game_safety_wit_37 :=
 forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j >= ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
   ((( &( "ministers" ) )) # Ptr  |-> ministers)
   **  ((( &( "ans" ) )) # Ptr  |-> ans)
@@ -1251,6 +1368,21 @@ forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (
 |--
   “ ((pass + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (pass + 1 )) ”
+.
+
+Definition kings_game_safety_wit_38 :=
+forall (input_flat: (@list Z)) (input: (@list minister)) (ministers: Z) (n: Z) (king_left: Z) (king_right: Z) (ans: Z) (flat_cur: (@list Z)) (cur: (@list minister)) (pass: Z) (j: Z)  (PreH1 : (j >= ((n - 1 ) - pass ))) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : (1 <= king_left)) (PreH5 : (king_left <= 10)) (PreH6 : (1 <= king_right)) (PreH7 : (king_right <= 10)) (PreH8 : (((@Zlength minister) (input)) = n)) (PreH9 : (FlatMinisters input_flat input )) (PreH10 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (input)) )) (PreH11 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (input)) )) (PreH12 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (input)) )) (PreH13 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (input)) )) (PreH14 : (0 <= pass)) (PreH15 : (pass < (n - 1 ))) (PreH16 : (0 <= j)) (PreH17 : (j <= ((n - 1 ) - pass ))) (PreH18 : (((@Zlength minister) (cur)) = n)) (PreH19 : (FlatMinisters flat_cur cur )) (PreH20 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_left) (cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_left) (cur)) )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map minister Z) (minister_right) (cur)) )) (PreH23 : ((@Forall Z) (Z.ge (10)) ((@map minister Z) (minister_right) (cur)) )) (PreH24 : (MinisterPermutation input cur )) (PreH25 : (BubbleOuterProperty cur n pass )) (PreH26 : (BubbleScanProperty cur n pass j )),
+  ((( &( "ministers" ) )) # Ptr  |-> ministers)
+  **  ((( &( "ans" ) )) # Ptr  |-> ans)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "king_left" ) )) # Int  |-> king_left)
+  **  ((( &( "king_right" ) )) # Int  |-> king_right)
+  **  ((( &( "pass" ) )) # Int  |-> pass)
+  **  (IntArray.full ministers (2 * n ) input_flat )
+  **  (IntArray.full ans (2 * n ) flat_cur )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition kings_game_entail_wit_1 :=
@@ -1989,6 +2121,10 @@ Axiom proof_of_kings_game_safety_wit_31 : kings_game_safety_wit_31.
 Axiom proof_of_kings_game_safety_wit_32 : kings_game_safety_wit_32.
 Axiom proof_of_kings_game_safety_wit_33 : kings_game_safety_wit_33.
 Axiom proof_of_kings_game_safety_wit_34 : kings_game_safety_wit_34.
+Axiom proof_of_kings_game_safety_wit_35 : kings_game_safety_wit_35.
+Axiom proof_of_kings_game_safety_wit_36 : kings_game_safety_wit_36.
+Axiom proof_of_kings_game_safety_wit_37 : kings_game_safety_wit_37.
+Axiom proof_of_kings_game_safety_wit_38 : kings_game_safety_wit_38.
 Axiom proof_of_kings_game_entail_wit_1 : kings_game_entail_wit_1.
 Axiom proof_of_kings_game_entail_wit_2 : kings_game_entail_wit_2.
 Axiom proof_of_kings_game_entail_wit_3 : kings_game_entail_wit_3.

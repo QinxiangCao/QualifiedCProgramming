@@ -227,6 +227,33 @@ Proof. Admitted.
 Lemma proof_of_longestPalindrom_safety_wit_74 : longestPalindrom_safety_wit_74.
 Proof. Admitted.
 
+Lemma proof_of_longestPalindrom_safety_wit_75 : longestPalindrom_safety_wit_75.
+Proof. Admitted.
+
+Lemma proof_of_longestPalindrom_safety_wit_76 : longestPalindrom_safety_wit_76.
+Proof. Admitted.
+
+Lemma proof_of_longestPalindrom_safety_wit_77 : longestPalindrom_safety_wit_77.
+Proof. Admitted.
+
+Lemma proof_of_longestPalindrom_safety_wit_78 : longestPalindrom_safety_wit_78.
+Proof. Admitted.
+
+Lemma proof_of_longestPalindrom_safety_wit_79 : longestPalindrom_safety_wit_79.
+Proof. Admitted.
+
+Lemma proof_of_longestPalindrom_safety_wit_80 : longestPalindrom_safety_wit_80.
+Proof. Admitted.
+
+Lemma proof_of_longestPalindrom_safety_wit_81 : longestPalindrom_safety_wit_81.
+Proof. Admitted.
+
+Lemma proof_of_longestPalindrom_safety_wit_82 : longestPalindrom_safety_wit_82.
+Proof. Admitted.
+
+Lemma proof_of_longestPalindrom_safety_wit_83 : longestPalindrom_safety_wit_83.
+Proof. Admitted.
+
 Lemma proof_of_longestPalindrom_partial_solve_wit_1 : longestPalindrom_partial_solve_wit_1.
 Proof. Admitted.
 

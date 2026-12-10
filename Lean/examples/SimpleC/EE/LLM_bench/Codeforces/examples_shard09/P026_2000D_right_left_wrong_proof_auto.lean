@@ -22,7 +22,7 @@ theorem proof_of_solver_safety_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
 theorem proof_of_solver_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_6 := by
   sorry
 
-theorem proof_of_solver_safety_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_8 := by
+theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_7 := by
   sorry
 
 theorem proof_of_solver_safety_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_9 := by
@@ -52,16 +52,31 @@ theorem proof_of_solver_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_17 := by
   sorry
 
+theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_18 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_19 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_20 := by
   sorry
 
-theorem proof_of_solver_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_21 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_22 := by
-  sorry
-
 theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_23 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_24 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_25 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_26 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_27 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_28 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_28 := by
   sorry
 
 theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_entail_wit_5 := by

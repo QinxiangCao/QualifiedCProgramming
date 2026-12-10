@@ -7,6 +7,70 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpn_div_qr_1_invert.
+Definition default : naive_C_Rules.Spec ([ * struct "gmp_div_inverse"; u32], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "gmp_div_inverse"; u32], void)%ctype
+  (fun '((_ as inv), (_ as d)) =>
+  (“ (0 < d) ”
+  &&  “ (d <= UINT_MAX) ”
+  &&  (div_inverse_slot inv )))
+  (fun '((_ as inv), (_ as d)) (_ : unit) =>
+  ((store_div_inverse inv 1 d )))
+  F.
+End mpn_div_qr_1_invert.
+Module mpn_invert_3by2.
+Definition default : naive_C_Rules.Spec ([u32; u32], u32)%ctype :=
+  fun F =>
+HoareFun ([u32; u32], u32)%ctype
+  (fun '((_ as u1), (_ as u0)) =>
+  (“ ((UINT_MOD ÷ 2 ) <= u1) ”
+  &&  “ (u1 <= UINT_MAX) ”
+  &&  “ (0 <= u0) ”
+  &&  “ (u0 <= UINT_MAX) ”
+  &&  emp))
+  (fun '((_ as u1), (_ as u0)) retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval <= UINT_MAX) ”
+  &&  “ (((retval + UINT_MOD ) * ((UINT_MOD * u1 ) + u0 ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 )) ”
+  &&  “ (((Z.pow (UINT_MOD) (3)) - 1 ) < (((retval + UINT_MOD ) + 1 ) * ((UINT_MOD * u1 ) + u0 ) )) ”
+  &&  emp))
+  F.
+End mpn_invert_3by2.
+Module gmp_clz.
+Definition default : naive_C_Rules.Spec ([u32], u32)%ctype :=
+  fun F =>
+HoareFun ([u32], u32)%ctype
+  (fun x =>
+  (“ (0 < x) ”
+  &&  “ (x <= UINT_MAX) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval < 32) ”
+  &&  “ ((Z.pow (2) (31)) <= (x * (Z.pow (2) (retval)) )) ”
+  &&  “ ((x * (Z.pow (2) (retval)) ) < (Z.pow (2) (32))) ”
+  &&  emp))
+  F.
+End gmp_clz.
+End Specs.
+
+Module FnPtrSpec.
+Module mpn_div_qr_1_invert.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_div_qr_1_invert" ) ) Specs.mpn_div_qr_1_invert.default.
+End mpn_div_qr_1_invert.
+Module mpn_invert_3by2.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_invert_3by2" ) ) Specs.mpn_invert_3by2.default.
+End mpn_invert_3by2.
+Module gmp_clz.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_clz" ) ) Specs.gmp_clz.default.
+End gmp_clz.
+End FnPtrSpec.
+
 (*----- Function mpn_div_qr_1_invert -----*)
 
 Definition mpn_div_qr_1_invert_safety_wit_1 :=

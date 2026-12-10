@@ -186,13 +186,19 @@ Proof.
     + dump_pre_spatial. exact Hbridge.
 Qed.
 
-Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
+(* The generated auto module owns the interface field.  Keep a checked proof
+   of the complete current entailment independently of that auto placeholder. *)
+Lemma verified_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
-  aggressive_pre_process.
-  intros k Hk.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hprefix : forall k : Z, 0 <= k < c + 1 -> Znth k piles 0 = 1).
+  {
+    intros k Hk.
     destruct (Z.eq_dec k c) as [Heq | Hneq].
-  - subst k.
-      try match goal with H : Znth _ (_ ++ _) _ = _ |- _ => rewrite Znth_app1 in H by lia end.
-      tauto.
-  - match goal with H : forall k : Z, 0 <= k < c -> _ |- _ => apply H; lia end.
+    - subst k. exact PreH1.
+    - apply PreH9. lia.
+  }
+  split_pure_spatial.
+  - cancel (IntArray.full a n piles).
+  - split_pures; dump_pre_spatial; try assumption; lia.
 Qed.

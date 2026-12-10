@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib.
 From MaxMinLib Require Import MaxMin Interface.
 
@@ -62,13 +61,9 @@ Definition KnapsackRowProgress
     (row * (capacity + 1) + col).
 
 (* Helper imports migrated from zero_one_knapsack__vc_proving_subagent_merged_proof_manual.v. *)
-Require Import Coq.Bool.Bool.
-Require Import Coq.Strings.String.
-Require Import Coq.Strings.Ascii.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Bool String Ascii.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import Psatz Permutation.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 From SimpleC.SL Require Import Mem SeparationLogic.
 Require Import Logic.LogicGenerator.demo932.Interface.

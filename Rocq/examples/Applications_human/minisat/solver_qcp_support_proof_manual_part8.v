@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import Coq.Reals.Reals.
+From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -257,13 +257,13 @@ Qed.
 
 
 
-Lemma proof_of_order_select_safety_wit_29 : order_select_safety_wit_29.
+Lemma proof_of_order_select_safety_wit_30 : order_select_safety_wit_30.
 Proof.
   msat_order_select_sift_child_bound size.
 Qed.
 
 
-Lemma proof_of_order_select_safety_wit_30 : order_select_safety_wit_30.
+Lemma proof_of_order_select_safety_wit_31 : order_select_safety_wit_31.
 Proof.
   msat_order_select_sift_child_bound size.
 Qed.

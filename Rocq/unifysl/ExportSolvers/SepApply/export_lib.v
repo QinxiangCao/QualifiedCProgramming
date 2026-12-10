@@ -1,6 +1,4 @@
-Require Import Setoid.
-Require Import Morphisms.
-Require Import RelationClasses.
+From Corelib Require Import Setoid Morphisms RelationClasses.
 
 Parameter __PARA__: Type.
   

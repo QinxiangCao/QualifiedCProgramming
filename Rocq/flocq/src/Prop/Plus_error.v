@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Error of the rounded-to-nearest addition is representable. *)
 
-From Coq Require Import ZArith Reals Psatz.
+From Stdlib Require Import ZArith Reals Psatz.
 
 Require Import Core Operations Relative.
 

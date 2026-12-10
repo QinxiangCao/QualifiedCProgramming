@@ -325,12 +325,18 @@ theorem proof_of_solver_entail_wit_7_4 : solver_entail_wit_7_4 := by
       tauto
 
 theorem proof_of_solver_entail_wit_7_5 : solver_entail_wit_7_5 := by
-  right
-  intro bits n r i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  unfold solver_entail_wit_7_5
+  intro bits s n r i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   split_pure_spatial
   · cancel
-  · dump_pre_spatial
+  · split_pures <;> dump_pre_spatial
+    all_goals first
+      | assumption
+      | (change 0 ≤ j + 1; omega)
+      | (change j + 1 ≤ r; omega)
+      | skip
     intro y hy
+    change 0 ≤ y ∧ y < j + 1 at hy
     by_cases hlt : y < j
     · exact PreH24 y ⟨hy.1, hlt⟩
     · have he : y = j := by omega

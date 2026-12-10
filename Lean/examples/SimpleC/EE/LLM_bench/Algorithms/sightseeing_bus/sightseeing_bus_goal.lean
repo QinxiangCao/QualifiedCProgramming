@@ -212,6 +212,39 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
 
 noncomputable def solve_safety_wit_5 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest_prefix : (List Int)) (counts_prefix : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (((@Zlength Int) (latest_prefix)) = i)) (PreH5 : (((@Zlength Int) (counts_prefix)) = i)) (PreH6 : (WorkspacesZeroPrefix latest_prefix counts_prefix i)) (PreH7 : (2 <= n)) (PreH8 : (n <= 1000)) (PreH9 : (1 <= m)) (PreH10 : (m <= 10000)) (PreH11 : (((@Zlength Int) (dist)) = (n - 1))) (PreH12 : (((@Zlength Int) (times)) = m)) (PreH13 : (((@Zlength Int) (origins)) = m)) (PreH14 : (((@Zlength Int) (destinations)) = m)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH21 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH22 : ((0 : Int) <= k)) (PreH23 : (k <= 100000)) ,
+  (intArray.seg ( &( "off" ) ) (0 : Int) (i + 1) (counts_prefix ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "off" ) ) (i + 1) n)
+  ** (intArray.seg ( &( "late" ) ) (0 : Int) (i + 1) (latest_prefix ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "late" ) ) (i + 1) n)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "cur" ) )) # Int |->_)
+  ** ((( &( "best" ) )) # Int |->_)
+  ** ((( &( "pos" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) dist)
+  ** (intArray.full t m times)
+  ** (intArray.full a m origins)
+  ** (intArray.full b m destinations)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_full ( &( "arr" ) ) n)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_6 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest_prefix : (List Int)) (counts_prefix : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (((@Zlength Int) (latest_prefix)) = i)) (PreH5 : (((@Zlength Int) (counts_prefix)) = i)) (PreH6 : (WorkspacesZeroPrefix latest_prefix counts_prefix i)) (PreH7 : (2 <= n)) (PreH8 : (n <= 1000)) (PreH9 : (1 <= m)) (PreH10 : (m <= 10000)) (PreH11 : (((@Zlength Int) (dist)) = (n - 1))) (PreH12 : (((@Zlength Int) (times)) = m)) (PreH13 : (((@Zlength Int) (origins)) = m)) (PreH14 : (((@Zlength Int) (destinations)) = m)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH21 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH22 : ((0 : Int) <= k)) (PreH23 : (k <= 100000)) ,
   ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int |-> (m))
@@ -243,7 +276,7 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_6 : Prop :=
+noncomputable def solve_safety_wit_7 : Prop :=
   (
 forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : (2 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 10000)) (PreH8 : (((@Zlength Int) (dist)) = (n - 1))) (PreH9 : (((@Zlength Int) (times)) = m)) (PreH10 : (((@Zlength Int) (origins)) = m)) (PreH11 : (((@Zlength Int) (destinations)) = m)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH18 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH19 : ((0 : Int) <= k)) (PreH20 : (k <= 100000)) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH27 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
@@ -309,7 +342,7 @@ forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : 
   “ ((INT_MIN) <= ((Znth i origins (0 : Int)) - 1)) ”
 )
 
-noncomputable def solve_safety_wit_6_split_goal_1 : Prop :=
+noncomputable def solve_safety_wit_7_split_goal_1 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : (2 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 10000)) (PreH8 : (((@Zlength Int) (dist)) = (n - 1))) (PreH9 : (((@Zlength Int) (times)) = m)) (PreH10 : (((@Zlength Int) (origins)) = m)) (PreH11 : (((@Zlength Int) (destinations)) = m)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH18 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH19 : ((0 : Int) <= k)) (PreH20 : (k <= 100000)) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH27 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
   (intArray.full a m origins)
@@ -340,7 +373,7 @@ forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : 
 |--
   “ (((Znth i origins (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def solve_safety_wit_6_split_goal_2 : Prop :=
+noncomputable def solve_safety_wit_7_split_goal_2 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : (2 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 10000)) (PreH8 : (((@Zlength Int) (dist)) = (n - 1))) (PreH9 : (((@Zlength Int) (times)) = m)) (PreH10 : (((@Zlength Int) (origins)) = m)) (PreH11 : (((@Zlength Int) (destinations)) = m)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH18 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH19 : ((0 : Int) <= k)) (PreH20 : (k <= 100000)) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH27 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
   (intArray.full a m origins)
@@ -371,7 +404,7 @@ forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : 
 |--
   “ ((INT_MIN) <= ((Znth i origins (0 : Int)) - 1)) ”
 
-noncomputable def solve_safety_wit_7 : Prop :=
+noncomputable def solve_safety_wit_8 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : (2 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 10000)) (PreH8 : (((@Zlength Int) (dist)) = (n - 1))) (PreH9 : (((@Zlength Int) (times)) = m)) (PreH10 : (((@Zlength Int) (origins)) = m)) (PreH11 : (((@Zlength Int) (destinations)) = m)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH18 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH19 : ((0 : Int) <= k)) (PreH20 : (k <= 100000)) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH27 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
   (intArray.full a m origins)
@@ -403,7 +436,7 @@ forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_8 : Prop :=
+noncomputable def solve_safety_wit_9 : Prop :=
   (
 forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : (2 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 10000)) (PreH8 : (((@Zlength Int) (dist)) = (n - 1))) (PreH9 : (((@Zlength Int) (times)) = m)) (PreH10 : (((@Zlength Int) (origins)) = m)) (PreH11 : (((@Zlength Int) (destinations)) = m)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH18 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH19 : ((0 : Int) <= k)) (PreH20 : (k <= 100000)) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH27 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
@@ -471,7 +504,7 @@ forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : 
   “ ((INT_MIN) <= ((Znth i destinations (0 : Int)) - 1)) ”
 )
 
-noncomputable def solve_safety_wit_8_split_goal_1 : Prop :=
+noncomputable def solve_safety_wit_9_split_goal_1 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : (2 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 10000)) (PreH8 : (((@Zlength Int) (dist)) = (n - 1))) (PreH9 : (((@Zlength Int) (times)) = m)) (PreH10 : (((@Zlength Int) (origins)) = m)) (PreH11 : (((@Zlength Int) (destinations)) = m)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH18 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH19 : ((0 : Int) <= k)) (PreH20 : (k <= 100000)) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH27 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
   (intArray.full b m destinations)
@@ -503,7 +536,7 @@ forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : 
 |--
   “ (((Znth i destinations (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def solve_safety_wit_8_split_goal_2 : Prop :=
+noncomputable def solve_safety_wit_9_split_goal_2 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : (2 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 10000)) (PreH8 : (((@Zlength Int) (dist)) = (n - 1))) (PreH9 : (((@Zlength Int) (times)) = m)) (PreH10 : (((@Zlength Int) (origins)) = m)) (PreH11 : (((@Zlength Int) (destinations)) = m)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH18 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH19 : ((0 : Int) <= k)) (PreH20 : (k <= 100000)) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH27 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
   (intArray.full b m destinations)
@@ -535,7 +568,7 @@ forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : 
 |--
   “ ((INT_MIN) <= ((Znth i destinations (0 : Int)) - 1)) ”
 
-noncomputable def solve_safety_wit_9 : Prop :=
+noncomputable def solve_safety_wit_10 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : (2 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 10000)) (PreH8 : (((@Zlength Int) (dist)) = (n - 1))) (PreH9 : (((@Zlength Int) (times)) = m)) (PreH10 : (((@Zlength Int) (origins)) = m)) (PreH11 : (((@Zlength Int) (destinations)) = m)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH18 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH19 : ((0 : Int) <= k)) (PreH20 : (k <= 100000)) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH27 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
   (intArray.full b m destinations)
@@ -568,7 +601,7 @@ forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_10 : Prop :=
+noncomputable def solve_safety_wit_11 : Prop :=
   (
 forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) < (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
@@ -636,7 +669,7 @@ forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 :
   “ ((INT_MIN) <= ((Znth (((@Znth Int) (i) (destinations) ((0 : Int))) - 1) counts (0 : Int)) + 1)) ”
 )
 
-noncomputable def solve_safety_wit_10_split_goal_1 : Prop :=
+noncomputable def solve_safety_wit_11_split_goal_1 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) < (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
   (intArray.full ( &( "off" ) ) n counts)
@@ -668,7 +701,7 @@ forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 :
 |--
   “ (((Znth (((@Znth Int) (i) (destinations) ((0 : Int))) - 1) counts (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def solve_safety_wit_10_split_goal_2 : Prop :=
+noncomputable def solve_safety_wit_11_split_goal_2 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) < (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
   (intArray.full ( &( "off" ) ) n counts)
@@ -699,41 +732,41 @@ forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 :
   ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
 |--
   “ ((INT_MIN) <= ((Znth (((@Znth Int) (i) (destinations) ((0 : Int))) - 1) counts (0 : Int)) + 1)) ”
-
-noncomputable def solve_safety_wit_11 : Prop :=
-  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
-forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) < (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
-  (intArray.full ( &( "off" ) ) n counts)
-  ** (intArray.full ( &( "late" ) ) n ((@replace_Znth Int) ((((@Znth Int) (i) (origins) ((0 : Int))) - 1)) ((Znth i times (0 : Int))) (latest)))
-  ** (intArray.full t m times)
-  ** ((( &( "x" ) )) # Int |-> ((((@Znth Int) (i) (origins) ((0 : Int))) - 1)))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "y" ) )) # Int |-> ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1)))
-  ** (intArray.full b m destinations)
-  ** (intArray.full a m origins)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "t" ) )) # Ptr |-> (t))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "b" ) )) # Ptr |-> (b))
-  ** ((( &( "j" ) )) # Int |->_)
-  ** ((( &( "cur" ) )) # Int |->_)
-  ** ((( &( "best" ) )) # Int |->_)
-  ** ((( &( "pos" ) )) # Int |->_)
-  ** ((( &( "cnt" ) )) # Int |->_)
-  ** ((( &( "ans" ) )) # Int |->_)
-  ** (intArray.full d (n - 1) dist)
-  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
-  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
-  ** (intArray.undef_full ( &( "arr" ) ) n)
-  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solve_safety_wit_12 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
+forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) < (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
+  (intArray.full ( &( "off" ) ) n counts)
+  ** (intArray.full ( &( "late" ) ) n ((@replace_Znth Int) ((((@Znth Int) (i) (origins) ((0 : Int))) - 1)) ((Znth i times (0 : Int))) (latest)))
+  ** (intArray.full t m times)
+  ** ((( &( "x" ) )) # Int |-> ((((@Znth Int) (i) (origins) ((0 : Int))) - 1)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "y" ) )) # Int |-> ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1)))
+  ** (intArray.full b m destinations)
+  ** (intArray.full a m origins)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "cur" ) )) # Int |->_)
+  ** ((( &( "best" ) )) # Int |->_)
+  ** ((( &( "pos" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) dist)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_full ( &( "arr" ) ) n)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_13 : Prop :=
   (
 forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) >= (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
@@ -801,7 +834,7 @@ forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 :
   “ ((INT_MIN) <= ((Znth (((@Znth Int) (i) (destinations) ((0 : Int))) - 1) counts (0 : Int)) + 1)) ”
 )
 
-noncomputable def solve_safety_wit_12_split_goal_1 : Prop :=
+noncomputable def solve_safety_wit_13_split_goal_1 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) >= (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
   (intArray.full ( &( "off" ) ) n counts)
@@ -833,7 +866,7 @@ forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 :
 |--
   “ (((Znth (((@Znth Int) (i) (destinations) ((0 : Int))) - 1) counts (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def solve_safety_wit_12_split_goal_2 : Prop :=
+noncomputable def solve_safety_wit_13_split_goal_2 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) >= (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
   (intArray.full ( &( "off" ) ) n counts)
@@ -864,47 +897,16 @@ forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 :
   ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
 |--
   “ ((INT_MIN) <= ((Znth (((@Znth Int) (i) (destinations) ((0 : Int))) - 1) counts (0 : Int)) + 1)) ”
-
-noncomputable def solve_safety_wit_13 : Prop :=
-  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
-forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) >= (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
-  (intArray.full ( &( "off" ) ) n counts)
-  ** (intArray.full t m times)
-  ** (intArray.full ( &( "late" ) ) n latest)
-  ** ((( &( "x" ) )) # Int |-> ((((@Znth Int) (i) (origins) ((0 : Int))) - 1)))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "y" ) )) # Int |-> ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1)))
-  ** (intArray.full b m destinations)
-  ** (intArray.full a m origins)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "t" ) )) # Ptr |-> (t))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "b" ) )) # Ptr |-> (b))
-  ** ((( &( "j" ) )) # Int |->_)
-  ** ((( &( "cur" ) )) # Int |->_)
-  ** ((( &( "best" ) )) # Int |->_)
-  ** ((( &( "pos" ) )) # Int |->_)
-  ** ((( &( "cnt" ) )) # Int |->_)
-  ** ((( &( "ans" ) )) # Int |->_)
-  ** (intArray.full d (n - 1) dist)
-  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
-  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
-  ** (intArray.undef_full ( &( "arr" ) ) n)
-  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solve_safety_wit_14 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
-forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) < (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
-  (intArray.full ( &( "off" ) ) n ((@replace_Znth Int) ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1)) (((Znth (((@Znth Int) (i) (destinations) ((0 : Int))) - 1) counts (0 : Int)) + 1)) (counts)))
-  ** (intArray.full ( &( "late" ) ) n ((@replace_Znth Int) ((((@Znth Int) (i) (origins) ((0 : Int))) - 1)) ((Znth i times (0 : Int))) (latest)))
+forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) >= (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
+  (intArray.full ( &( "off" ) ) n counts)
   ** (intArray.full t m times)
+  ** (intArray.full ( &( "late" ) ) n latest)
+  ** ((( &( "x" ) )) # Int |-> ((((@Znth Int) (i) (origins) ((0 : Int))) - 1)))
   ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "y" ) )) # Int |-> ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1)))
   ** (intArray.full b m destinations)
   ** (intArray.full a m origins)
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -926,15 +928,15 @@ forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 :
   ** (intArray.undef_full ( &( "arr" ) ) n)
   ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
 |--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solve_safety_wit_15 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
-forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) >= (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
+forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) < (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
   (intArray.full ( &( "off" ) ) n ((@replace_Znth Int) ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1)) (((Znth (((@Znth Int) (i) (destinations) ((0 : Int))) - 1) counts (0 : Int)) + 1)) (counts)))
+  ** (intArray.full ( &( "late" ) ) n ((@replace_Znth Int) ((((@Znth Int) (i) (origins) ((0 : Int))) - 1)) ((Znth i times (0 : Int))) (latest)))
   ** (intArray.full t m times)
-  ** (intArray.full ( &( "late" ) ) n latest)
   ** ((( &( "i" ) )) # Int |-> (i))
   ** (intArray.full b m destinations)
   ** (intArray.full a m origins)
@@ -961,6 +963,99 @@ forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 :
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solve_safety_wit_16 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
+forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) < (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
+  (intArray.full ( &( "off" ) ) n ((@replace_Znth Int) ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1)) (((Znth (((@Znth Int) (i) (destinations) ((0 : Int))) - 1) counts (0 : Int)) + 1)) (counts)))
+  ** (intArray.full ( &( "late" ) ) n ((@replace_Znth Int) ((((@Znth Int) (i) (origins) ((0 : Int))) - 1)) ((Znth i times (0 : Int))) (latest)))
+  ** (intArray.full t m times)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full b m destinations)
+  ** (intArray.full a m origins)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "cur" ) )) # Int |->_)
+  ** ((( &( "best" ) )) # Int |->_)
+  ** ((( &( "pos" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) dist)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_full ( &( "arr" ) ) n)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_17 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
+forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) >= (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
+  (intArray.full ( &( "off" ) ) n ((@replace_Znth Int) ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1)) (((Znth (((@Znth Int) (i) (destinations) ((0 : Int))) - 1) counts (0 : Int)) + 1)) (counts)))
+  ** (intArray.full t m times)
+  ** (intArray.full ( &( "late" ) ) n latest)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full b m destinations)
+  ** (intArray.full a m origins)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "cur" ) )) # Int |->_)
+  ** ((( &( "best" ) )) # Int |->_)
+  ** ((( &( "pos" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) dist)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_full ( &( "arr" ) ) n)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solve_safety_wit_18 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
+forall (PreH1 : ((Znth (((@Znth Int) (i) (origins) ((0 : Int))) - 1) latest (0 : Int)) >= (Znth i times (0 : Int)))) (PreH2 : ((0 : Int) <= (((@Znth Int) (i) (origins) ((0 : Int))) - 1))) (PreH3 : ((((@Znth Int) (i) (origins) ((0 : Int))) - 1) < n)) (PreH4 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH5 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH6 : (k <= INT_MAX)) (PreH7 : (m <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (k >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (i < m)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= m)) (PreH15 : (2 <= n)) (PreH16 : (n <= 1000)) (PreH17 : (1 <= m)) (PreH18 : (m <= 10000)) (PreH19 : (((@Zlength Int) (dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (times)) = m)) (PreH21 : (((@Zlength Int) (origins)) = m)) (PreH22 : (((@Zlength Int) (destinations)) = m)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH29 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH30 : ((0 : Int) <= k)) (PreH31 : (k <= 100000)) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH38 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
+  (intArray.full ( &( "off" ) ) n ((@replace_Znth Int) ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1)) (((Znth (((@Znth Int) (i) (destinations) ((0 : Int))) - 1) counts (0 : Int)) + 1)) (counts)))
+  ** (intArray.full t m times)
+  ** (intArray.full ( &( "late" ) ) n latest)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full b m destinations)
+  ** (intArray.full a m origins)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "cur" ) )) # Int |->_)
+  ** ((( &( "best" ) )) # Int |->_)
+  ** ((( &( "pos" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) dist)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_full ( &( "arr" ) ) n)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_19 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : (2 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 10000)) (PreH8 : (((@Zlength Int) (dist)) = (n - 1))) (PreH9 : (((@Zlength Int) (times)) = m)) (PreH10 : (((@Zlength Int) (origins)) = m)) (PreH11 : (((@Zlength Int) (destinations)) = m)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH18 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH19 : ((0 : Int) <= k)) (PreH20 : (k <= 100000)) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH27 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -991,7 +1086,7 @@ forall (PreH1 : (i >= m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_17 : Prop :=
+noncomputable def solve_safety_wit_20 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : (2 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 10000)) (PreH8 : (((@Zlength Int) (dist)) = (n - 1))) (PreH9 : (((@Zlength Int) (times)) = m)) (PreH10 : (((@Zlength Int) (origins)) = m)) (PreH11 : (((@Zlength Int) (destinations)) = m)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH18 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH19 : ((0 : Int) <= k)) (PreH20 : (k <= 100000)) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (i)) counts)) (PreH27 : (PassengerAggregationPrefix n m times origins destinations i latest counts)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1022,102 +1117,6 @@ forall (PreH1 : (i >= m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_18 : Prop :=
-  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
-forall (PreH1 : (cur >= (Znth i latest (0 : Int)))) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n)) (PreH5 : ((0 : Int) <= cur)) (PreH6 : (cur <= 200000)) (PreH7 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH8 : (2 <= n)) (PreH9 : (n <= 1000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 10000)) (PreH12 : (((@Zlength Int) (dist)) = (n - 1))) (PreH13 : (((@Zlength Int) (times)) = m)) (PreH14 : (((@Zlength Int) (origins)) = m)) (PreH15 : (((@Zlength Int) (destinations)) = m)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH22 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH23 : ((0 : Int) <= k)) (PreH24 : (k <= 100000)) (PreH25 : (StationSummaryState n m times origins destinations latest counts)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH30 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
-  (intArray.full ( &( "late" ) ) n latest)
-  ** (intArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
-  ** (intArray.undef_seg ( &( "arr" ) ) (i + 1) n)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "t" ) )) # Ptr |-> (t))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "b" ) )) # Ptr |-> (b))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "cur" ) )) # Int |-> (cur))
-  ** ((( &( "j" ) )) # Int |->_)
-  ** ((( &( "best" ) )) # Int |->_)
-  ** ((( &( "pos" ) )) # Int |->_)
-  ** ((( &( "cnt" ) )) # Int |->_)
-  ** ((( &( "ans" ) )) # Int |->_)
-  ** (intArray.full d (n - 1) dist)
-  ** (intArray.full t m times)
-  ** (intArray.full a m origins)
-  ** (intArray.full b m destinations)
-  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
-  ** (intArray.full ( &( "off" ) ) n counts)
-  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
-  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
-|--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
-
-noncomputable def solve_safety_wit_19 : Prop :=
-  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
-forall (PreH1 : (cur < (Znth i latest (0 : Int)))) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n)) (PreH5 : ((0 : Int) <= cur)) (PreH6 : (cur <= 200000)) (PreH7 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH8 : (2 <= n)) (PreH9 : (n <= 1000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 10000)) (PreH12 : (((@Zlength Int) (dist)) = (n - 1))) (PreH13 : (((@Zlength Int) (times)) = m)) (PreH14 : (((@Zlength Int) (origins)) = m)) (PreH15 : (((@Zlength Int) (destinations)) = m)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH22 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH23 : ((0 : Int) <= k)) (PreH24 : (k <= 100000)) (PreH25 : (StationSummaryState n m times origins destinations latest counts)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH30 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
-  (intArray.full ( &( "late" ) ) n latest)
-  ** (intArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
-  ** (intArray.undef_seg ( &( "arr" ) ) (i + 1) n)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "t" ) )) # Ptr |-> (t))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "b" ) )) # Ptr |-> (b))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "cur" ) )) # Int |-> ((Znth i latest (0 : Int))))
-  ** ((( &( "j" ) )) # Int |->_)
-  ** ((( &( "best" ) )) # Int |->_)
-  ** ((( &( "pos" ) )) # Int |->_)
-  ** ((( &( "cnt" ) )) # Int |->_)
-  ** ((( &( "ans" ) )) # Int |->_)
-  ** (intArray.full d (n - 1) dist)
-  ** (intArray.full t m times)
-  ** (intArray.full a m origins)
-  ** (intArray.full b m destinations)
-  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
-  ** (intArray.full ( &( "off" ) ) n counts)
-  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
-  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
-|--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
-
-noncomputable def solve_safety_wit_20 : Prop :=
-  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
-forall (PreH1 : (cur < (Znth i latest (0 : Int)))) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n)) (PreH5 : ((0 : Int) <= cur)) (PreH6 : (cur <= 200000)) (PreH7 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH8 : (2 <= n)) (PreH9 : (n <= 1000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 10000)) (PreH12 : (((@Zlength Int) (dist)) = (n - 1))) (PreH13 : (((@Zlength Int) (times)) = m)) (PreH14 : (((@Zlength Int) (origins)) = m)) (PreH15 : (((@Zlength Int) (destinations)) = m)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH22 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH23 : ((0 : Int) <= k)) (PreH24 : (k <= 100000)) (PreH25 : (StationSummaryState n m times origins destinations latest counts)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH30 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
-  (intArray.full ( &( "late" ) ) n latest)
-  ** (intArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
-  ** (intArray.undef_seg ( &( "arr" ) ) (i + 1) n)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** ((( &( "t" ) )) # Ptr |-> (t))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "b" ) )) # Ptr |-> (b))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "cur" ) )) # Int |-> ((Znth i latest (0 : Int))))
-  ** ((( &( "j" ) )) # Int |->_)
-  ** ((( &( "best" ) )) # Int |->_)
-  ** ((( &( "pos" ) )) # Int |->_)
-  ** ((( &( "cnt" ) )) # Int |->_)
-  ** ((( &( "ans" ) )) # Int |->_)
-  ** (intArray.full d (n - 1) dist)
-  ** (intArray.full t m times)
-  ** (intArray.full a m origins)
-  ** (intArray.full b m destinations)
-  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
-  ** (intArray.full ( &( "off" ) ) n counts)
-  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
-  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
-
 noncomputable def solve_safety_wit_21 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
 forall (PreH1 : (cur >= (Znth i latest (0 : Int)))) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n)) (PreH5 : ((0 : Int) <= cur)) (PreH6 : (cur <= 200000)) (PreH7 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH8 : (2 <= n)) (PreH9 : (n <= 1000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 10000)) (PreH12 : (((@Zlength Int) (dist)) = (n - 1))) (PreH13 : (((@Zlength Int) (times)) = m)) (PreH14 : (((@Zlength Int) (origins)) = m)) (PreH15 : (((@Zlength Int) (destinations)) = m)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH22 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH23 : ((0 : Int) <= k)) (PreH24 : (k <= 100000)) (PreH25 : (StationSummaryState n m times origins destinations latest counts)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH30 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
@@ -1147,10 +1146,106 @@ forall (PreH1 : (cur >= (Znth i latest (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (
   ** (intArray.undef_seg ( &( "off" ) ) n 1000)
   ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
 |--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solve_safety_wit_22 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
+forall (PreH1 : (cur < (Znth i latest (0 : Int)))) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n)) (PreH5 : ((0 : Int) <= cur)) (PreH6 : (cur <= 200000)) (PreH7 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH8 : (2 <= n)) (PreH9 : (n <= 1000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 10000)) (PreH12 : (((@Zlength Int) (dist)) = (n - 1))) (PreH13 : (((@Zlength Int) (times)) = m)) (PreH14 : (((@Zlength Int) (origins)) = m)) (PreH15 : (((@Zlength Int) (destinations)) = m)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH22 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH23 : ((0 : Int) <= k)) (PreH24 : (k <= 100000)) (PreH25 : (StationSummaryState n m times origins destinations latest counts)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH30 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
+  (intArray.full ( &( "late" ) ) n latest)
+  ** (intArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "arr" ) ) (i + 1) n)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cur" ) )) # Int |-> ((Znth i latest (0 : Int))))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "best" ) )) # Int |->_)
+  ** ((( &( "pos" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) dist)
+  ** (intArray.full t m times)
+  ** (intArray.full a m origins)
+  ** (intArray.full b m destinations)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.full ( &( "off" ) ) n counts)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solve_safety_wit_23 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
+forall (PreH1 : (cur < (Znth i latest (0 : Int)))) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n)) (PreH5 : ((0 : Int) <= cur)) (PreH6 : (cur <= 200000)) (PreH7 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH8 : (2 <= n)) (PreH9 : (n <= 1000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 10000)) (PreH12 : (((@Zlength Int) (dist)) = (n - 1))) (PreH13 : (((@Zlength Int) (times)) = m)) (PreH14 : (((@Zlength Int) (origins)) = m)) (PreH15 : (((@Zlength Int) (destinations)) = m)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH22 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH23 : ((0 : Int) <= k)) (PreH24 : (k <= 100000)) (PreH25 : (StationSummaryState n m times origins destinations latest counts)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH30 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
+  (intArray.full ( &( "late" ) ) n latest)
+  ** (intArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "arr" ) ) (i + 1) n)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cur" ) )) # Int |-> ((Znth i latest (0 : Int))))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "best" ) )) # Int |->_)
+  ** ((( &( "pos" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) dist)
+  ** (intArray.full t m times)
+  ** (intArray.full a m origins)
+  ** (intArray.full b m destinations)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.full ( &( "off" ) ) n counts)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_22 : Prop :=
+noncomputable def solve_safety_wit_24 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
+forall (PreH1 : (cur >= (Znth i latest (0 : Int)))) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n)) (PreH5 : ((0 : Int) <= cur)) (PreH6 : (cur <= 200000)) (PreH7 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH8 : (2 <= n)) (PreH9 : (n <= 1000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 10000)) (PreH12 : (((@Zlength Int) (dist)) = (n - 1))) (PreH13 : (((@Zlength Int) (times)) = m)) (PreH14 : (((@Zlength Int) (origins)) = m)) (PreH15 : (((@Zlength Int) (destinations)) = m)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH22 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH23 : ((0 : Int) <= k)) (PreH24 : (k <= 100000)) (PreH25 : (StationSummaryState n m times origins destinations latest counts)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH30 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
+  (intArray.full ( &( "late" ) ) n latest)
+  ** (intArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "arr" ) ) (i + 1) n)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cur" ) )) # Int |-> (cur))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "best" ) )) # Int |->_)
+  ** ((( &( "pos" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) dist)
+  ** (intArray.full t m times)
+  ** (intArray.full a m origins)
+  ** (intArray.full b m destinations)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.full ( &( "off" ) ) n counts)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_25 : Prop :=
   (
 forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
 forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur < (Znth i latest (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= cur)) (PreH7 : (cur <= 200000)) (PreH8 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH9 : (2 <= n)) (PreH10 : (n <= 1000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 10000)) (PreH13 : (((@Zlength Int) (dist)) = (n - 1))) (PreH14 : (((@Zlength Int) (times)) = m)) (PreH15 : (((@Zlength Int) (origins)) = m)) (PreH16 : (((@Zlength Int) (destinations)) = m)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH23 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH24 : ((0 : Int) <= k)) (PreH25 : (k <= 100000)) (PreH26 : (StationSummaryState n m times origins destinations latest counts)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH31 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
@@ -1216,7 +1311,7 @@ forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur < (Znth i latest (0 : Int)))) (PreH
   “ ((INT_MIN) <= ((Znth i latest (0 : Int)) + (Znth i dist (0 : Int)))) ”
 )
 
-noncomputable def solve_safety_wit_22_split_goal_1 : Prop :=
+noncomputable def solve_safety_wit_25_split_goal_1 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
 forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur < (Znth i latest (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= cur)) (PreH7 : (cur <= 200000)) (PreH8 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH9 : (2 <= n)) (PreH10 : (n <= 1000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 10000)) (PreH13 : (((@Zlength Int) (dist)) = (n - 1))) (PreH14 : (((@Zlength Int) (times)) = m)) (PreH15 : (((@Zlength Int) (origins)) = m)) (PreH16 : (((@Zlength Int) (destinations)) = m)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH23 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH24 : ((0 : Int) <= k)) (PreH25 : (k <= 100000)) (PreH26 : (StationSummaryState n m times origins destinations latest counts)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH31 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
   (intArray.full d (n - 1) dist)
@@ -1247,7 +1342,7 @@ forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur < (Znth i latest (0 : Int)))) (PreH
 |--
   “ (((Znth i latest (0 : Int)) + (Znth i dist (0 : Int))) <= INT_MAX) ”
 
-noncomputable def solve_safety_wit_22_split_goal_2 : Prop :=
+noncomputable def solve_safety_wit_25_split_goal_2 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
 forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur < (Znth i latest (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= cur)) (PreH7 : (cur <= 200000)) (PreH8 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH9 : (2 <= n)) (PreH10 : (n <= 1000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 10000)) (PreH13 : (((@Zlength Int) (dist)) = (n - 1))) (PreH14 : (((@Zlength Int) (times)) = m)) (PreH15 : (((@Zlength Int) (origins)) = m)) (PreH16 : (((@Zlength Int) (destinations)) = m)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH23 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH24 : ((0 : Int) <= k)) (PreH25 : (k <= 100000)) (PreH26 : (StationSummaryState n m times origins destinations latest counts)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH31 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
   (intArray.full d (n - 1) dist)
@@ -1278,7 +1373,7 @@ forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur < (Znth i latest (0 : Int)))) (PreH
 |--
   “ ((INT_MIN) <= ((Znth i latest (0 : Int)) + (Znth i dist (0 : Int)))) ”
 
-noncomputable def solve_safety_wit_23 : Prop :=
+noncomputable def solve_safety_wit_26 : Prop :=
   (
 forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
 forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur >= (Znth i latest (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= cur)) (PreH7 : (cur <= 200000)) (PreH8 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH9 : (2 <= n)) (PreH10 : (n <= 1000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 10000)) (PreH13 : (((@Zlength Int) (dist)) = (n - 1))) (PreH14 : (((@Zlength Int) (times)) = m)) (PreH15 : (((@Zlength Int) (origins)) = m)) (PreH16 : (((@Zlength Int) (destinations)) = m)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH23 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH24 : ((0 : Int) <= k)) (PreH25 : (k <= 100000)) (PreH26 : (StationSummaryState n m times origins destinations latest counts)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH31 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
@@ -1344,7 +1439,7 @@ forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur >= (Znth i latest (0 : Int)))) (Pre
   “ ((INT_MIN) <= (cur + (Znth i dist (0 : Int)))) ”
 )
 
-noncomputable def solve_safety_wit_23_split_goal_1 : Prop :=
+noncomputable def solve_safety_wit_26_split_goal_1 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
 forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur >= (Znth i latest (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= cur)) (PreH7 : (cur <= 200000)) (PreH8 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH9 : (2 <= n)) (PreH10 : (n <= 1000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 10000)) (PreH13 : (((@Zlength Int) (dist)) = (n - 1))) (PreH14 : (((@Zlength Int) (times)) = m)) (PreH15 : (((@Zlength Int) (origins)) = m)) (PreH16 : (((@Zlength Int) (destinations)) = m)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH23 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH24 : ((0 : Int) <= k)) (PreH25 : (k <= 100000)) (PreH26 : (StationSummaryState n m times origins destinations latest counts)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH31 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
   (intArray.full d (n - 1) dist)
@@ -1375,7 +1470,7 @@ forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur >= (Znth i latest (0 : Int)))) (Pre
 |--
   “ ((cur + (Znth i dist (0 : Int))) <= INT_MAX) ”
 
-noncomputable def solve_safety_wit_23_split_goal_2 : Prop :=
+noncomputable def solve_safety_wit_26_split_goal_2 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
 forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur >= (Znth i latest (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= cur)) (PreH7 : (cur <= 200000)) (PreH8 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH9 : (2 <= n)) (PreH10 : (n <= 1000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 10000)) (PreH13 : (((@Zlength Int) (dist)) = (n - 1))) (PreH14 : (((@Zlength Int) (times)) = m)) (PreH15 : (((@Zlength Int) (origins)) = m)) (PreH16 : (((@Zlength Int) (destinations)) = m)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH23 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH24 : ((0 : Int) <= k)) (PreH25 : (k <= 100000)) (PreH26 : (StationSummaryState n m times origins destinations latest counts)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH31 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
   (intArray.full d (n - 1) dist)
@@ -1406,7 +1501,7 @@ forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur >= (Znth i latest (0 : Int)))) (Pre
 |--
   “ ((INT_MIN) <= (cur + (Znth i dist (0 : Int)))) ”
 
-noncomputable def solve_safety_wit_24 : Prop :=
+noncomputable def solve_safety_wit_27 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
 forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur < (Znth i latest (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= cur)) (PreH7 : (cur <= 200000)) (PreH8 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH9 : (2 <= n)) (PreH10 : (n <= 1000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 10000)) (PreH13 : (((@Zlength Int) (dist)) = (n - 1))) (PreH14 : (((@Zlength Int) (times)) = m)) (PreH15 : (((@Zlength Int) (origins)) = m)) (PreH16 : (((@Zlength Int) (destinations)) = m)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH23 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH24 : ((0 : Int) <= k)) (PreH25 : (k <= 100000)) (PreH26 : (StationSummaryState n m times origins destinations latest counts)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH31 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
   (intArray.full d (n - 1) dist)
@@ -1438,7 +1533,39 @@ forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur < (Znth i latest (0 : Int)))) (PreH
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_25 : Prop :=
+noncomputable def solve_safety_wit_28 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
+forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur < (Znth i latest (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= cur)) (PreH7 : (cur <= 200000)) (PreH8 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH9 : (2 <= n)) (PreH10 : (n <= 1000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 10000)) (PreH13 : (((@Zlength Int) (dist)) = (n - 1))) (PreH14 : (((@Zlength Int) (times)) = m)) (PreH15 : (((@Zlength Int) (origins)) = m)) (PreH16 : (((@Zlength Int) (destinations)) = m)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH23 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH24 : ((0 : Int) <= k)) (PreH25 : (k <= 100000)) (PreH26 : (StationSummaryState n m times origins destinations latest counts)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH31 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
+  (intArray.full d (n - 1) dist)
+  ** (intArray.full ( &( "late" ) ) n latest)
+  ** (intArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "arr" ) ) (i + 1) n)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cur" ) )) # Int |-> (((Znth i latest (0 : Int)) + (Znth i dist (0 : Int)))))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "best" ) )) # Int |->_)
+  ** ((( &( "pos" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full t m times)
+  ** (intArray.full a m origins)
+  ** (intArray.full b m destinations)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.full ( &( "off" ) ) n counts)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_29 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
 forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur >= (Znth i latest (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= cur)) (PreH7 : (cur <= 200000)) (PreH8 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH9 : (2 <= n)) (PreH10 : (n <= 1000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 10000)) (PreH13 : (((@Zlength Int) (dist)) = (n - 1))) (PreH14 : (((@Zlength Int) (times)) = m)) (PreH15 : (((@Zlength Int) (origins)) = m)) (PreH16 : (((@Zlength Int) (destinations)) = m)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH23 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH24 : ((0 : Int) <= k)) (PreH25 : (k <= 100000)) (PreH26 : (StationSummaryState n m times origins destinations latest counts)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH31 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
   (intArray.full d (n - 1) dist)
@@ -1470,7 +1597,39 @@ forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur >= (Znth i latest (0 : Int)))) (Pre
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_26 : Prop :=
+noncomputable def solve_safety_wit_30 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
+forall (PreH1 : ((i + 1) < n)) (PreH2 : (cur >= (Znth i latest (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= cur)) (PreH7 : (cur <= 200000)) (PreH8 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH9 : (2 <= n)) (PreH10 : (n <= 1000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 10000)) (PreH13 : (((@Zlength Int) (dist)) = (n - 1))) (PreH14 : (((@Zlength Int) (times)) = m)) (PreH15 : (((@Zlength Int) (origins)) = m)) (PreH16 : (((@Zlength Int) (destinations)) = m)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH23 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH24 : ((0 : Int) <= k)) (PreH25 : (k <= 100000)) (PreH26 : (StationSummaryState n m times origins destinations latest counts)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH31 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
+  (intArray.full d (n - 1) dist)
+  ** (intArray.full ( &( "late" ) ) n latest)
+  ** (intArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "arr" ) ) (i + 1) n)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cur" ) )) # Int |-> ((cur + (Znth i dist (0 : Int)))))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "best" ) )) # Int |->_)
+  ** ((( &( "pos" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full t m times)
+  ** (intArray.full a m origins)
+  ** (intArray.full b m destinations)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.full ( &( "off" ) ) n counts)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_31 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
 forall (PreH1 : ((i + 1) >= n)) (PreH2 : (cur < (Znth i latest (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= cur)) (PreH7 : (cur <= 200000)) (PreH8 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH9 : (2 <= n)) (PreH10 : (n <= 1000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 10000)) (PreH13 : (((@Zlength Int) (dist)) = (n - 1))) (PreH14 : (((@Zlength Int) (times)) = m)) (PreH15 : (((@Zlength Int) (origins)) = m)) (PreH16 : (((@Zlength Int) (destinations)) = m)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH23 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH24 : ((0 : Int) <= k)) (PreH25 : (k <= 100000)) (PreH26 : (StationSummaryState n m times origins destinations latest counts)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH31 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
   (intArray.full ( &( "late" ) ) n latest)
@@ -1502,7 +1661,39 @@ forall (PreH1 : ((i + 1) >= n)) (PreH2 : (cur < (Znth i latest (0 : Int)))) (Pre
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_27 : Prop :=
+noncomputable def solve_safety_wit_32 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
+forall (PreH1 : ((i + 1) >= n)) (PreH2 : (cur < (Znth i latest (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= cur)) (PreH7 : (cur <= 200000)) (PreH8 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH9 : (2 <= n)) (PreH10 : (n <= 1000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 10000)) (PreH13 : (((@Zlength Int) (dist)) = (n - 1))) (PreH14 : (((@Zlength Int) (times)) = m)) (PreH15 : (((@Zlength Int) (origins)) = m)) (PreH16 : (((@Zlength Int) (destinations)) = m)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH23 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH24 : ((0 : Int) <= k)) (PreH25 : (k <= 100000)) (PreH26 : (StationSummaryState n m times origins destinations latest counts)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH31 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
+  (intArray.full ( &( "late" ) ) n latest)
+  ** (intArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "arr" ) ) (i + 1) n)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cur" ) )) # Int |-> ((Znth i latest (0 : Int))))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "best" ) )) # Int |->_)
+  ** ((( &( "pos" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) dist)
+  ** (intArray.full t m times)
+  ** (intArray.full a m origins)
+  ** (intArray.full b m destinations)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.full ( &( "off" ) ) n counts)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_33 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
 forall (PreH1 : ((i + 1) >= n)) (PreH2 : (cur >= (Znth i latest (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= cur)) (PreH7 : (cur <= 200000)) (PreH8 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH9 : (2 <= n)) (PreH10 : (n <= 1000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 10000)) (PreH13 : (((@Zlength Int) (dist)) = (n - 1))) (PreH14 : (((@Zlength Int) (times)) = m)) (PreH15 : (((@Zlength Int) (origins)) = m)) (PreH16 : (((@Zlength Int) (destinations)) = m)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH23 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH24 : ((0 : Int) <= k)) (PreH25 : (k <= 100000)) (PreH26 : (StationSummaryState n m times origins destinations latest counts)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH31 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
   (intArray.full ( &( "late" ) ) n latest)
@@ -1534,7 +1725,39 @@ forall (PreH1 : ((i + 1) >= n)) (PreH2 : (cur >= (Znth i latest (0 : Int)))) (Pr
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_28 : Prop :=
+noncomputable def solve_safety_wit_34 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (latest : (List Int)) (counts : (List Int)) (arrivals_prefix : (List Int)) (i : Int) (cur : Int) ,
+forall (PreH1 : ((i + 1) >= n)) (PreH2 : (cur >= (Znth i latest (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : ((0 : Int) <= cur)) (PreH7 : (cur <= 200000)) (PreH8 : (((@Zlength Int) (arrivals_prefix)) = i)) (PreH9 : (2 <= n)) (PreH10 : (n <= 1000)) (PreH11 : (1 <= m)) (PreH12 : (m <= 10000)) (PreH13 : (((@Zlength Int) (dist)) = (n - 1))) (PreH14 : (((@Zlength Int) (times)) = m)) (PreH15 : (((@Zlength Int) (origins)) = m)) (PreH16 : (((@Zlength Int) (destinations)) = m)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH23 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH24 : ((0 : Int) <= k)) (PreH25 : (k <= 100000)) (PreH26 : (StationSummaryState n m times origins destinations latest counts)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH31 : (ArrivalSimulationPrefix n dist latest arrivals_prefix i cur)) ,
+  (intArray.full ( &( "late" ) ) n latest)
+  ** (intArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "arr" ) ) (i + 1) n)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cur" ) )) # Int |-> (cur))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "best" ) )) # Int |->_)
+  ** ((( &( "pos" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) dist)
+  ** (intArray.full t m times)
+  ** (intArray.full a m origins)
+  ** (intArray.full b m destinations)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.full ( &( "off" ) ) n counts)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_35 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) ,
 forall (PreH1 : ((0 : Int) <= k_2)) (PreH2 : (k_2 <= k)) (PreH3 : (k <= 100000)) (PreH4 : (2 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 10000)) (PreH8 : (((@Zlength Int) (dist)) = (n - 1))) (PreH9 : (((@Zlength Int) (times)) = m)) (PreH10 : (((@Zlength Int) (origins)) = m)) (PreH11 : (((@Zlength Int) (destinations)) = m)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH18 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH19 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH20 : (((@Zlength Int) (latest)) = n)) (PreH21 : (((@Zlength Int) (counts)) = n)) (PreH22 : (((@Zlength Int) (arrivals)) = n)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH31 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1565,7 +1788,7 @@ forall (PreH1 : ((0 : Int) <= k_2)) (PreH2 : (k_2 <= k)) (PreH3 : (k <= 100000))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_29 : Prop :=
+noncomputable def solve_safety_wit_36 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) ,
 forall (PreH1 : (k_2 > (0 : Int))) (PreH2 : ((0 : Int) <= k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : (2 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 10000)) (PreH9 : (((@Zlength Int) (dist)) = (n - 1))) (PreH10 : (((@Zlength Int) (times)) = m)) (PreH11 : (((@Zlength Int) (origins)) = m)) (PreH12 : (((@Zlength Int) (destinations)) = m)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH19 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH20 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : (((@Zlength Int) (arrivals)) = n)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH32 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1596,7 +1819,7 @@ forall (PreH1 : (k_2 > (0 : Int))) (PreH2 : ((0 : Int) <= k_2)) (PreH3 : (k_2 <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_30 : Prop :=
+noncomputable def solve_safety_wit_37 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) ,
 forall (PreH1 : (k_2 > (0 : Int))) (PreH2 : ((0 : Int) <= k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : (2 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 10000)) (PreH9 : (((@Zlength Int) (dist)) = (n - 1))) (PreH10 : (((@Zlength Int) (times)) = m)) (PreH11 : (((@Zlength Int) (origins)) = m)) (PreH12 : (((@Zlength Int) (destinations)) = m)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH19 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH20 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : (((@Zlength Int) (arrivals)) = n)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH32 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1626,7 +1849,7 @@ forall (PreH1 : (k_2 > (0 : Int))) (PreH2 : ((0 : Int) <= k_2)) (PreH3 : (k_2 <=
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def solve_safety_wit_31 : Prop :=
+noncomputable def solve_safety_wit_38 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) ,
 forall (PreH1 : (k_2 > (0 : Int))) (PreH2 : ((0 : Int) <= k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : (2 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 10000)) (PreH9 : (((@Zlength Int) (dist)) = (n - 1))) (PreH10 : (((@Zlength Int) (times)) = m)) (PreH11 : (((@Zlength Int) (origins)) = m)) (PreH12 : (((@Zlength Int) (destinations)) = m)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH19 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH20 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : (((@Zlength Int) (arrivals)) = n)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH32 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1657,7 +1880,7 @@ forall (PreH1 : (k_2 > (0 : Int))) (PreH2 : ((0 : Int) <= k_2)) (PreH3 : (k_2 <=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_32 : Prop :=
+noncomputable def solve_safety_wit_39 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) ,
 forall (PreH1 : (k_2 > (0 : Int))) (PreH2 : ((0 : Int) <= k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : (2 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 10000)) (PreH9 : (((@Zlength Int) (dist)) = (n - 1))) (PreH10 : (((@Zlength Int) (times)) = m)) (PreH11 : (((@Zlength Int) (origins)) = m)) (PreH12 : (((@Zlength Int) (destinations)) = m)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH19 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH20 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : (((@Zlength Int) (arrivals)) = n)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH32 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1688,7 +1911,7 @@ forall (PreH1 : (k_2 > (0 : Int))) (PreH2 : ((0 : Int) <= k_2)) (PreH3 : (k_2 <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_33 : Prop :=
+noncomputable def solve_safety_wit_40 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : ((0 : Int) < k_2)) (PreH2 : (k_2 <= k)) (PreH3 : (k <= 100000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= (n - 1))) (PreH6 : ((0 : Int) <= best)) (PreH7 : (best <= m)) (PreH8 : ((-1) <= pos)) (PreH9 : (pos < i)) (PreH10 : (2 <= n)) (PreH11 : (n <= 1000)) (PreH12 : (1 <= m)) (PreH13 : (m <= 10000)) (PreH14 : (((@Zlength Int) (dist)) = (n - 1))) (PreH15 : (((@Zlength Int) (times)) = m)) (PreH16 : (((@Zlength Int) (origins)) = m)) (PreH17 : (((@Zlength Int) (destinations)) = m)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH24 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH25 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH26 : (((@Zlength Int) (latest)) = n)) (PreH27 : (((@Zlength Int) (counts)) = n)) (PreH28 : (((@Zlength Int) (arrivals)) = n)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH31 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH32 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH37 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH38 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1719,7 +1942,7 @@ forall (PreH1 : ((0 : Int) < k_2)) (PreH2 : (k_2 <= k)) (PreH3 : (k <= 100000)) 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_34 : Prop :=
+noncomputable def solve_safety_wit_41 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : ((0 : Int) < k_2)) (PreH2 : (k_2 <= k)) (PreH3 : (k <= 100000)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= (n - 1))) (PreH6 : ((0 : Int) <= best)) (PreH7 : (best <= m)) (PreH8 : ((-1) <= pos)) (PreH9 : (pos < i)) (PreH10 : (2 <= n)) (PreH11 : (n <= 1000)) (PreH12 : (1 <= m)) (PreH13 : (m <= 10000)) (PreH14 : (((@Zlength Int) (dist)) = (n - 1))) (PreH15 : (((@Zlength Int) (times)) = m)) (PreH16 : (((@Zlength Int) (origins)) = m)) (PreH17 : (((@Zlength Int) (destinations)) = m)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH24 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH25 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH26 : (((@Zlength Int) (latest)) = n)) (PreH27 : (((@Zlength Int) (counts)) = n)) (PreH28 : (((@Zlength Int) (arrivals)) = n)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH31 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH32 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH37 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH38 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1750,7 +1973,7 @@ forall (PreH1 : ((0 : Int) < k_2)) (PreH2 : (k_2 <= k)) (PreH3 : (k <= 100000)) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_35 : Prop :=
+noncomputable def solve_safety_wit_42 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : ((i + 1) < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= (n - 1))) (PreH7 : ((0 : Int) <= best)) (PreH8 : (best <= m)) (PreH9 : ((-1) <= pos)) (PreH10 : (pos < i)) (PreH11 : (2 <= n)) (PreH12 : (n <= 1000)) (PreH13 : (1 <= m)) (PreH14 : (m <= 10000)) (PreH15 : (((@Zlength Int) (dist)) = (n - 1))) (PreH16 : (((@Zlength Int) (times)) = m)) (PreH17 : (((@Zlength Int) (origins)) = m)) (PreH18 : (((@Zlength Int) (destinations)) = m)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH25 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH26 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH27 : (((@Zlength Int) (latest)) = n)) (PreH28 : (((@Zlength Int) (counts)) = n)) (PreH29 : (((@Zlength Int) (arrivals)) = n)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH38 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH39 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   (intArray.full d (n - 1) current_dist)
@@ -1781,7 +2004,7 @@ forall (PreH1 : ((i + 1) < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_36 : Prop :=
+noncomputable def solve_safety_wit_43 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : ((Znth i current_dist (0 : Int)) > (0 : Int))) (PreH2 : ((i + 1) < n)) (PreH3 : ((0 : Int) < k_2)) (PreH4 : (k_2 <= k)) (PreH5 : (k <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (n - 1))) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best <= m)) (PreH10 : ((-1) <= pos)) (PreH11 : (pos < i)) (PreH12 : (2 <= n)) (PreH13 : (n <= 1000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 10000)) (PreH16 : (((@Zlength Int) (dist)) = (n - 1))) (PreH17 : (((@Zlength Int) (times)) = m)) (PreH18 : (((@Zlength Int) (origins)) = m)) (PreH19 : (((@Zlength Int) (destinations)) = m)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH26 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH27 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (latest)) = n)) (PreH29 : (((@Zlength Int) (counts)) = n)) (PreH30 : (((@Zlength Int) (arrivals)) = n)) (PreH31 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH32 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH40 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   (intArray.full d (n - 1) current_dist)
@@ -1812,7 +2035,7 @@ forall (PreH1 : ((Znth i current_dist (0 : Int)) > (0 : Int))) (PreH2 : ((i + 1)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_37 : Prop :=
+noncomputable def solve_safety_wit_44 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : ((Znth i current_dist (0 : Int)) > (0 : Int))) (PreH2 : ((i + 1) < n)) (PreH3 : ((0 : Int) < k_2)) (PreH4 : (k_2 <= k)) (PreH5 : (k <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (n - 1))) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best <= m)) (PreH10 : ((-1) <= pos)) (PreH11 : (pos < i)) (PreH12 : (2 <= n)) (PreH13 : (n <= 1000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 10000)) (PreH16 : (((@Zlength Int) (dist)) = (n - 1))) (PreH17 : (((@Zlength Int) (times)) = m)) (PreH18 : (((@Zlength Int) (origins)) = m)) (PreH19 : (((@Zlength Int) (destinations)) = m)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH26 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH27 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (latest)) = n)) (PreH29 : (((@Zlength Int) (counts)) = n)) (PreH30 : (((@Zlength Int) (arrivals)) = n)) (PreH31 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH32 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH40 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   (intArray.full d (n - 1) current_dist)
@@ -1843,7 +2066,7 @@ forall (PreH1 : ((Znth i current_dist (0 : Int)) > (0 : Int))) (PreH2 : ((i + 1)
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_38 : Prop :=
+noncomputable def solve_safety_wit_45 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : ((Znth i current_dist (0 : Int)) > (0 : Int))) (PreH2 : ((i + 1) < n)) (PreH3 : ((0 : Int) < k_2)) (PreH4 : (k_2 <= k)) (PreH5 : (k <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (n - 1))) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best <= m)) (PreH10 : ((-1) <= pos)) (PreH11 : (pos < i)) (PreH12 : (2 <= n)) (PreH13 : (n <= 1000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 10000)) (PreH16 : (((@Zlength Int) (dist)) = (n - 1))) (PreH17 : (((@Zlength Int) (times)) = m)) (PreH18 : (((@Zlength Int) (origins)) = m)) (PreH19 : (((@Zlength Int) (destinations)) = m)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH26 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH27 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (latest)) = n)) (PreH29 : (((@Zlength Int) (counts)) = n)) (PreH30 : (((@Zlength Int) (arrivals)) = n)) (PreH31 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH32 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH40 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   (intArray.full d (n - 1) current_dist)
@@ -1874,7 +2097,7 @@ forall (PreH1 : ((Znth i current_dist (0 : Int)) > (0 : Int))) (PreH2 : ((i + 1)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_39 : Prop :=
+noncomputable def solve_safety_wit_46 : Prop :=
   (
 forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (j : Int) (cnt : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < (n - 1))) (PreH7 : ((i + 1) <= j)) (PreH8 : (j <= n)) (PreH9 : ((0 : Int) <= cnt)) (PreH10 : (cnt <= m)) (PreH11 : ((0 : Int) <= best)) (PreH12 : (best <= m)) (PreH13 : ((-1) <= pos)) (PreH14 : (pos < i)) (PreH15 : ((0 : Int) < ((@Znth Int) (i) (current_dist) ((0 : Int))))) (PreH16 : (2 <= n)) (PreH17 : (n <= 1000)) (PreH18 : (1 <= m)) (PreH19 : (m <= 10000)) (PreH20 : (((@Zlength Int) (dist)) = (n - 1))) (PreH21 : (((@Zlength Int) (times)) = m)) (PreH22 : (((@Zlength Int) (origins)) = m)) (PreH23 : (((@Zlength Int) (destinations)) = m)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH30 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH31 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : (((@Zlength Int) (arrivals)) = n)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH40 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH41 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH42 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH43 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH44 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) (PreH45 : (MarginalBenefitScan counts latest arrivals i j cnt)) ,
@@ -1938,7 +2161,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4
   “ ((INT_MIN) <= (cnt + (Znth j counts (0 : Int)))) ”
 )
 
-noncomputable def solve_safety_wit_39_split_goal_1 : Prop :=
+noncomputable def solve_safety_wit_46_split_goal_1 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (j : Int) (cnt : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < (n - 1))) (PreH7 : ((i + 1) <= j)) (PreH8 : (j <= n)) (PreH9 : ((0 : Int) <= cnt)) (PreH10 : (cnt <= m)) (PreH11 : ((0 : Int) <= best)) (PreH12 : (best <= m)) (PreH13 : ((-1) <= pos)) (PreH14 : (pos < i)) (PreH15 : ((0 : Int) < ((@Znth Int) (i) (current_dist) ((0 : Int))))) (PreH16 : (2 <= n)) (PreH17 : (n <= 1000)) (PreH18 : (1 <= m)) (PreH19 : (m <= 10000)) (PreH20 : (((@Zlength Int) (dist)) = (n - 1))) (PreH21 : (((@Zlength Int) (times)) = m)) (PreH22 : (((@Zlength Int) (origins)) = m)) (PreH23 : (((@Zlength Int) (destinations)) = m)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH30 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH31 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : (((@Zlength Int) (arrivals)) = n)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH40 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH41 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH42 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH43 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH44 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) (PreH45 : (MarginalBenefitScan counts latest arrivals i j cnt)) ,
   (intArray.full ( &( "off" ) ) n counts)
@@ -1968,7 +2191,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4
 |--
   “ ((cnt + (Znth j counts (0 : Int))) <= INT_MAX) ”
 
-noncomputable def solve_safety_wit_39_split_goal_2 : Prop :=
+noncomputable def solve_safety_wit_46_split_goal_2 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (j : Int) (cnt : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < (n - 1))) (PreH7 : ((i + 1) <= j)) (PreH8 : (j <= n)) (PreH9 : ((0 : Int) <= cnt)) (PreH10 : (cnt <= m)) (PreH11 : ((0 : Int) <= best)) (PreH12 : (best <= m)) (PreH13 : ((-1) <= pos)) (PreH14 : (pos < i)) (PreH15 : ((0 : Int) < ((@Znth Int) (i) (current_dist) ((0 : Int))))) (PreH16 : (2 <= n)) (PreH17 : (n <= 1000)) (PreH18 : (1 <= m)) (PreH19 : (m <= 10000)) (PreH20 : (((@Zlength Int) (dist)) = (n - 1))) (PreH21 : (((@Zlength Int) (times)) = m)) (PreH22 : (((@Zlength Int) (origins)) = m)) (PreH23 : (((@Zlength Int) (destinations)) = m)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH30 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH31 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH32 : (((@Zlength Int) (latest)) = n)) (PreH33 : (((@Zlength Int) (counts)) = n)) (PreH34 : (((@Zlength Int) (arrivals)) = n)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH40 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH41 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH42 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH43 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH44 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) (PreH45 : (MarginalBenefitScan counts latest arrivals i j cnt)) ,
   (intArray.full ( &( "off" ) ) n counts)
@@ -1998,7 +2221,7 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4
 |--
   “ ((INT_MIN) <= (cnt + (Znth j counts (0 : Int)))) ”
 
-noncomputable def solve_safety_wit_40 : Prop :=
+noncomputable def solve_safety_wit_47 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (j : Int) (cnt : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : ((Znth j arrivals (0 : Int)) > (Znth j latest (0 : Int)))) (PreH2 : (j < n)) (PreH3 : ((0 : Int) < k_2)) (PreH4 : (k_2 <= k)) (PreH5 : (k <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < (n - 1))) (PreH8 : ((i + 1) <= j)) (PreH9 : (j <= n)) (PreH10 : ((0 : Int) <= cnt)) (PreH11 : (cnt <= m)) (PreH12 : ((0 : Int) <= best)) (PreH13 : (best <= m)) (PreH14 : ((-1) <= pos)) (PreH15 : (pos < i)) (PreH16 : ((0 : Int) < ((@Znth Int) (i) (current_dist) ((0 : Int))))) (PreH17 : (2 <= n)) (PreH18 : (n <= 1000)) (PreH19 : (1 <= m)) (PreH20 : (m <= 10000)) (PreH21 : (((@Zlength Int) (dist)) = (n - 1))) (PreH22 : (((@Zlength Int) (times)) = m)) (PreH23 : (((@Zlength Int) (origins)) = m)) (PreH24 : (((@Zlength Int) (destinations)) = m)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH31 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH32 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH33 : (((@Zlength Int) (latest)) = n)) (PreH34 : (((@Zlength Int) (counts)) = n)) (PreH35 : (((@Zlength Int) (arrivals)) = n)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH40 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH41 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH44 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH45 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) (PreH46 : (MarginalBenefitScan counts latest arrivals i j cnt)) ,
   (intArray.full ( &( "late" ) ) n latest)
@@ -2029,7 +2252,38 @@ forall (PreH1 : ((Znth j arrivals (0 : Int)) > (Znth j latest (0 : Int)))) (PreH
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solve_safety_wit_41 : Prop :=
+noncomputable def solve_safety_wit_48 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (j : Int) (cnt : Int) (best : Int) (pos : Int) ,
+forall (PreH1 : ((Znth j arrivals (0 : Int)) > (Znth j latest (0 : Int)))) (PreH2 : (j < n)) (PreH3 : ((0 : Int) < k_2)) (PreH4 : (k_2 <= k)) (PreH5 : (k <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < (n - 1))) (PreH8 : ((i + 1) <= j)) (PreH9 : (j <= n)) (PreH10 : ((0 : Int) <= cnt)) (PreH11 : (cnt <= m)) (PreH12 : ((0 : Int) <= best)) (PreH13 : (best <= m)) (PreH14 : ((-1) <= pos)) (PreH15 : (pos < i)) (PreH16 : ((0 : Int) < ((@Znth Int) (i) (current_dist) ((0 : Int))))) (PreH17 : (2 <= n)) (PreH18 : (n <= 1000)) (PreH19 : (1 <= m)) (PreH20 : (m <= 10000)) (PreH21 : (((@Zlength Int) (dist)) = (n - 1))) (PreH22 : (((@Zlength Int) (times)) = m)) (PreH23 : (((@Zlength Int) (origins)) = m)) (PreH24 : (((@Zlength Int) (destinations)) = m)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH27 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH28 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH29 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH30 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH31 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH32 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH33 : (((@Zlength Int) (latest)) = n)) (PreH34 : (((@Zlength Int) (counts)) = n)) (PreH35 : (((@Zlength Int) (arrivals)) = n)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH40 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH41 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH44 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH45 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) (PreH46 : (MarginalBenefitScan counts latest arrivals i j cnt)) ,
+  (intArray.full ( &( "late" ) ) n latest)
+  ** (intArray.full ( &( "arr" ) ) n arrivals)
+  ** (intArray.full ( &( "off" ) ) n counts)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "k" ) )) # Int |-> (k_2))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "cnt" ) )) # Int |-> ((cnt + (Znth j counts (0 : Int)))))
+  ** ((( &( "best" ) )) # Int |-> (best))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "cur" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) current_dist)
+  ** (intArray.full t m times)
+  ** (intArray.full a m origins)
+  ** (intArray.full b m destinations)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_49 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (cnt : Int) (best : Int) (pos : Int) (j : Int) ,
 forall (PreH1 : (best < cnt)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < (n - 1))) (PreH7 : ((0 : Int) <= cnt)) (PreH8 : (cnt <= m)) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best <= m)) (PreH11 : ((-1) <= pos)) (PreH12 : (pos < i)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((0 : Int) < ((@Znth Int) (i) (current_dist) ((0 : Int))))) (PreH16 : (2 <= n)) (PreH17 : (n <= 1000)) (PreH18 : (1 <= m)) (PreH19 : (m <= 10000)) (PreH20 : (((@Zlength Int) (dist)) = (n - 1))) (PreH21 : (((@Zlength Int) (times)) = m)) (PreH22 : (((@Zlength Int) (origins)) = m)) (PreH23 : (((@Zlength Int) (destinations)) = m)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH30 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH31 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH32 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) (PreH33 : (EdgeMarginalBenefit n counts latest arrivals i cnt)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2060,7 +2314,38 @@ forall (PreH1 : (best < cnt)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_42 : Prop :=
+noncomputable def solve_safety_wit_50 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (cnt : Int) (best : Int) (pos : Int) (j : Int) ,
+forall (PreH1 : (best < cnt)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < (n - 1))) (PreH7 : ((0 : Int) <= cnt)) (PreH8 : (cnt <= m)) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best <= m)) (PreH11 : ((-1) <= pos)) (PreH12 : (pos < i)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((0 : Int) < ((@Znth Int) (i) (current_dist) ((0 : Int))))) (PreH16 : (2 <= n)) (PreH17 : (n <= 1000)) (PreH18 : (1 <= m)) (PreH19 : (m <= 10000)) (PreH20 : (((@Zlength Int) (dist)) = (n - 1))) (PreH21 : (((@Zlength Int) (times)) = m)) (PreH22 : (((@Zlength Int) (origins)) = m)) (PreH23 : (((@Zlength Int) (destinations)) = m)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH30 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH31 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH32 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) (PreH33 : (EdgeMarginalBenefit n counts latest arrivals i cnt)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "k" ) )) # Int |-> (k_2))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "best" ) )) # Int |-> (cnt))
+  ** ((( &( "pos" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "cur" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) current_dist)
+  ** (intArray.full t m times)
+  ** (intArray.full a m origins)
+  ** (intArray.full b m destinations)
+  ** (intArray.full ( &( "late" ) ) n latest)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.full ( &( "off" ) ) n counts)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.full ( &( "arr" ) ) n arrivals)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_51 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (cnt : Int) (best : Int) (pos : Int) (j : Int) ,
 forall (PreH1 : (best >= cnt)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < (n - 1))) (PreH7 : ((0 : Int) <= cnt)) (PreH8 : (cnt <= m)) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best <= m)) (PreH11 : ((-1) <= pos)) (PreH12 : (pos < i)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((0 : Int) < ((@Znth Int) (i) (current_dist) ((0 : Int))))) (PreH16 : (2 <= n)) (PreH17 : (n <= 1000)) (PreH18 : (1 <= m)) (PreH19 : (m <= 10000)) (PreH20 : (((@Zlength Int) (dist)) = (n - 1))) (PreH21 : (((@Zlength Int) (times)) = m)) (PreH22 : (((@Zlength Int) (origins)) = m)) (PreH23 : (((@Zlength Int) (destinations)) = m)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH30 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH31 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH32 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) (PreH33 : (EdgeMarginalBenefit n counts latest arrivals i cnt)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2091,7 +2376,38 @@ forall (PreH1 : (best >= cnt)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_43 : Prop :=
+noncomputable def solve_safety_wit_52 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (cnt : Int) (best : Int) (pos : Int) (j : Int) ,
+forall (PreH1 : (best >= cnt)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < (n - 1))) (PreH7 : ((0 : Int) <= cnt)) (PreH8 : (cnt <= m)) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best <= m)) (PreH11 : ((-1) <= pos)) (PreH12 : (pos < i)) (PreH13 : ((i + 1) <= j)) (PreH14 : (j <= n)) (PreH15 : ((0 : Int) < ((@Znth Int) (i) (current_dist) ((0 : Int))))) (PreH16 : (2 <= n)) (PreH17 : (n <= 1000)) (PreH18 : (1 <= m)) (PreH19 : (m <= 10000)) (PreH20 : (((@Zlength Int) (dist)) = (n - 1))) (PreH21 : (((@Zlength Int) (times)) = m)) (PreH22 : (((@Zlength Int) (origins)) = m)) (PreH23 : (((@Zlength Int) (destinations)) = m)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH30 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH31 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH32 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) (PreH33 : (EdgeMarginalBenefit n counts latest arrivals i cnt)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "k" ) )) # Int |-> (k_2))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "best" ) )) # Int |-> (best))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "cur" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) current_dist)
+  ** (intArray.full t m times)
+  ** (intArray.full a m origins)
+  ** (intArray.full b m destinations)
+  ** (intArray.full ( &( "late" ) ) n latest)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.full ( &( "off" ) ) n counts)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.full ( &( "arr" ) ) n arrivals)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_53 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : ((Znth i current_dist (0 : Int)) <= (0 : Int))) (PreH2 : ((i + 1) < n)) (PreH3 : ((0 : Int) < k_2)) (PreH4 : (k_2 <= k)) (PreH5 : (k <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (n - 1))) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best <= m)) (PreH10 : ((-1) <= pos)) (PreH11 : (pos < i)) (PreH12 : (2 <= n)) (PreH13 : (n <= 1000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 10000)) (PreH16 : (((@Zlength Int) (dist)) = (n - 1))) (PreH17 : (((@Zlength Int) (times)) = m)) (PreH18 : (((@Zlength Int) (origins)) = m)) (PreH19 : (((@Zlength Int) (destinations)) = m)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH26 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH27 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (latest)) = n)) (PreH29 : (((@Zlength Int) (counts)) = n)) (PreH30 : (((@Zlength Int) (arrivals)) = n)) (PreH31 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH32 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH40 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   (intArray.full d (n - 1) current_dist)
@@ -2122,7 +2438,38 @@ forall (PreH1 : ((Znth i current_dist (0 : Int)) <= (0 : Int))) (PreH2 : ((i + 1
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_44 : Prop :=
+noncomputable def solve_safety_wit_54 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
+forall (PreH1 : ((Znth i current_dist (0 : Int)) <= (0 : Int))) (PreH2 : ((i + 1) < n)) (PreH3 : ((0 : Int) < k_2)) (PreH4 : (k_2 <= k)) (PreH5 : (k <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (n - 1))) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best <= m)) (PreH10 : ((-1) <= pos)) (PreH11 : (pos < i)) (PreH12 : (2 <= n)) (PreH13 : (n <= 1000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 10000)) (PreH16 : (((@Zlength Int) (dist)) = (n - 1))) (PreH17 : (((@Zlength Int) (times)) = m)) (PreH18 : (((@Zlength Int) (origins)) = m)) (PreH19 : (((@Zlength Int) (destinations)) = m)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH26 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH27 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (latest)) = n)) (PreH29 : (((@Zlength Int) (counts)) = n)) (PreH30 : (((@Zlength Int) (arrivals)) = n)) (PreH31 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH32 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH40 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
+  (intArray.full d (n - 1) current_dist)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "k" ) )) # Int |-> (k_2))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "best" ) )) # Int |-> (best))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "cur" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full t m times)
+  ** (intArray.full a m origins)
+  ** (intArray.full b m destinations)
+  ** (intArray.full ( &( "late" ) ) n latest)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.full ( &( "off" ) ) n counts)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.full ( &( "arr" ) ) n arrivals)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_55 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : ((i + 1) >= n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= (n - 1))) (PreH7 : ((0 : Int) <= best)) (PreH8 : (best <= m)) (PreH9 : ((-1) <= pos)) (PreH10 : (pos < i)) (PreH11 : (2 <= n)) (PreH12 : (n <= 1000)) (PreH13 : (1 <= m)) (PreH14 : (m <= 10000)) (PreH15 : (((@Zlength Int) (dist)) = (n - 1))) (PreH16 : (((@Zlength Int) (times)) = m)) (PreH17 : (((@Zlength Int) (origins)) = m)) (PreH18 : (((@Zlength Int) (destinations)) = m)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH25 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH26 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH27 : (((@Zlength Int) (latest)) = n)) (PreH28 : (((@Zlength Int) (counts)) = n)) (PreH29 : (((@Zlength Int) (arrivals)) = n)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH38 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH39 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2153,7 +2500,7 @@ forall (PreH1 : ((i + 1) >= n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_45 : Prop :=
+noncomputable def solve_safety_wit_56 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : (pos >= (0 : Int))) (PreH2 : ((i + 1) >= n)) (PreH3 : ((0 : Int) < k_2)) (PreH4 : (k_2 <= k)) (PreH5 : (k <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (n - 1))) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best <= m)) (PreH10 : ((-1) <= pos)) (PreH11 : (pos < i)) (PreH12 : (2 <= n)) (PreH13 : (n <= 1000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 10000)) (PreH16 : (((@Zlength Int) (dist)) = (n - 1))) (PreH17 : (((@Zlength Int) (times)) = m)) (PreH18 : (((@Zlength Int) (origins)) = m)) (PreH19 : (((@Zlength Int) (destinations)) = m)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH26 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH27 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (latest)) = n)) (PreH29 : (((@Zlength Int) (counts)) = n)) (PreH30 : (((@Zlength Int) (arrivals)) = n)) (PreH31 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH32 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH40 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2184,7 +2531,7 @@ forall (PreH1 : (pos >= (0 : Int))) (PreH2 : ((i + 1) >= n)) (PreH3 : ((0 : Int)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_46 : Prop :=
+noncomputable def solve_safety_wit_57 : Prop :=
   (
 forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : (best ≠ (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i + 1) >= n)) (PreH4 : ((0 : Int) < k_2)) (PreH5 : (k_2 <= k)) (PreH6 : (k <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (n - 1))) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best <= m)) (PreH11 : ((-1) <= pos)) (PreH12 : (pos < i)) (PreH13 : (2 <= n)) (PreH14 : (n <= 1000)) (PreH15 : (1 <= m)) (PreH16 : (m <= 10000)) (PreH17 : (((@Zlength Int) (dist)) = (n - 1))) (PreH18 : (((@Zlength Int) (times)) = m)) (PreH19 : (((@Zlength Int) (origins)) = m)) (PreH20 : (((@Zlength Int) (destinations)) = m)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH27 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH28 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH29 : (((@Zlength Int) (latest)) = n)) (PreH30 : (((@Zlength Int) (counts)) = n)) (PreH31 : (((@Zlength Int) (arrivals)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH40 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH41 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
@@ -2248,7 +2595,7 @@ forall (PreH1 : (best ≠ (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i 
   “ ((INT_MIN) <= ((Znth pos current_dist (0 : Int)) - 1)) ”
 )
 
-noncomputable def solve_safety_wit_46_split_goal_1 : Prop :=
+noncomputable def solve_safety_wit_57_split_goal_1 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : (best ≠ (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i + 1) >= n)) (PreH4 : ((0 : Int) < k_2)) (PreH5 : (k_2 <= k)) (PreH6 : (k <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (n - 1))) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best <= m)) (PreH11 : ((-1) <= pos)) (PreH12 : (pos < i)) (PreH13 : (2 <= n)) (PreH14 : (n <= 1000)) (PreH15 : (1 <= m)) (PreH16 : (m <= 10000)) (PreH17 : (((@Zlength Int) (dist)) = (n - 1))) (PreH18 : (((@Zlength Int) (times)) = m)) (PreH19 : (((@Zlength Int) (origins)) = m)) (PreH20 : (((@Zlength Int) (destinations)) = m)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH27 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH28 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH29 : (((@Zlength Int) (latest)) = n)) (PreH30 : (((@Zlength Int) (counts)) = n)) (PreH31 : (((@Zlength Int) (arrivals)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH40 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH41 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   (intArray.full d (n - 1) current_dist)
@@ -2278,7 +2625,7 @@ forall (PreH1 : (best ≠ (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i 
 |--
   “ (((Znth pos current_dist (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def solve_safety_wit_46_split_goal_2 : Prop :=
+noncomputable def solve_safety_wit_57_split_goal_2 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : (best ≠ (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i + 1) >= n)) (PreH4 : ((0 : Int) < k_2)) (PreH5 : (k_2 <= k)) (PreH6 : (k <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (n - 1))) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best <= m)) (PreH11 : ((-1) <= pos)) (PreH12 : (pos < i)) (PreH13 : (2 <= n)) (PreH14 : (n <= 1000)) (PreH15 : (1 <= m)) (PreH16 : (m <= 10000)) (PreH17 : (((@Zlength Int) (dist)) = (n - 1))) (PreH18 : (((@Zlength Int) (times)) = m)) (PreH19 : (((@Zlength Int) (origins)) = m)) (PreH20 : (((@Zlength Int) (destinations)) = m)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH27 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH28 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH29 : (((@Zlength Int) (latest)) = n)) (PreH30 : (((@Zlength Int) (counts)) = n)) (PreH31 : (((@Zlength Int) (arrivals)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH40 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH41 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   (intArray.full d (n - 1) current_dist)
@@ -2308,7 +2655,7 @@ forall (PreH1 : (best ≠ (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i 
 |--
   “ ((INT_MIN) <= ((Znth pos current_dist (0 : Int)) - 1)) ”
 
-noncomputable def solve_safety_wit_47 : Prop :=
+noncomputable def solve_safety_wit_58 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : (best ≠ (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i + 1) >= n)) (PreH4 : ((0 : Int) < k_2)) (PreH5 : (k_2 <= k)) (PreH6 : (k <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (n - 1))) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best <= m)) (PreH11 : ((-1) <= pos)) (PreH12 : (pos < i)) (PreH13 : (2 <= n)) (PreH14 : (n <= 1000)) (PreH15 : (1 <= m)) (PreH16 : (m <= 10000)) (PreH17 : (((@Zlength Int) (dist)) = (n - 1))) (PreH18 : (((@Zlength Int) (times)) = m)) (PreH19 : (((@Zlength Int) (origins)) = m)) (PreH20 : (((@Zlength Int) (destinations)) = m)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH27 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH28 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH29 : (((@Zlength Int) (latest)) = n)) (PreH30 : (((@Zlength Int) (counts)) = n)) (PreH31 : (((@Zlength Int) (arrivals)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH40 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH41 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   (intArray.full d (n - 1) current_dist)
@@ -2339,7 +2686,7 @@ forall (PreH1 : (best ≠ (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_48 : Prop :=
+noncomputable def solve_safety_wit_59 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : (best ≠ (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i + 1) >= n)) (PreH4 : ((0 : Int) < k_2)) (PreH5 : (k_2 <= k)) (PreH6 : (k <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (n - 1))) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best <= m)) (PreH11 : ((-1) <= pos)) (PreH12 : (pos < i)) (PreH13 : (2 <= n)) (PreH14 : (n <= 1000)) (PreH15 : (1 <= m)) (PreH16 : (m <= 10000)) (PreH17 : (((@Zlength Int) (dist)) = (n - 1))) (PreH18 : (((@Zlength Int) (times)) = m)) (PreH19 : (((@Zlength Int) (origins)) = m)) (PreH20 : (((@Zlength Int) (destinations)) = m)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH27 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH28 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH29 : (((@Zlength Int) (latest)) = n)) (PreH30 : (((@Zlength Int) (counts)) = n)) (PreH31 : (((@Zlength Int) (arrivals)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH40 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH41 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   (intArray.full d (n - 1) ((@replace_Znth Int) (pos) (((Znth pos current_dist (0 : Int)) - 1)) (current_dist)))
@@ -2370,7 +2717,7 @@ forall (PreH1 : (best ≠ (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i 
   “ ((pos + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (pos + 1)) ”
 
-noncomputable def solve_safety_wit_49 : Prop :=
+noncomputable def solve_safety_wit_60 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : (best ≠ (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i + 1) >= n)) (PreH4 : ((0 : Int) < k_2)) (PreH5 : (k_2 <= k)) (PreH6 : (k <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (n - 1))) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best <= m)) (PreH11 : ((-1) <= pos)) (PreH12 : (pos < i)) (PreH13 : (2 <= n)) (PreH14 : (n <= 1000)) (PreH15 : (1 <= m)) (PreH16 : (m <= 10000)) (PreH17 : (((@Zlength Int) (dist)) = (n - 1))) (PreH18 : (((@Zlength Int) (times)) = m)) (PreH19 : (((@Zlength Int) (origins)) = m)) (PreH20 : (((@Zlength Int) (destinations)) = m)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH27 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH28 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH29 : (((@Zlength Int) (latest)) = n)) (PreH30 : (((@Zlength Int) (counts)) = n)) (PreH31 : (((@Zlength Int) (arrivals)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH40 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH41 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   (intArray.full d (n - 1) ((@replace_Znth Int) (pos) (((Znth pos current_dist (0 : Int)) - 1)) (current_dist)))
@@ -2401,7 +2748,7 @@ forall (PreH1 : (best ≠ (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_50 : Prop :=
+noncomputable def solve_safety_wit_61 : Prop :=
   (
 forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (old_dist : (List Int)) (old_arrivals : (List Int)) (new_dist : (List Int)) (new_arrivals : (List Int)) (latest : (List Int)) (counts : (List Int)) (k_2 : Int) (pos : Int) (best : Int) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos < (n - 1))) (PreH7 : ((0 : Int) < best)) (PreH8 : (best <= m)) (PreH9 : ((pos + 1) <= i)) (PreH10 : (i <= n)) (PreH11 : (2 <= n)) (PreH12 : (n <= 1000)) (PreH13 : (1 <= m)) (PreH14 : (m <= 10000)) (PreH15 : (((@Zlength Int) (dist)) = (n - 1))) (PreH16 : (((@Zlength Int) (times)) = m)) (PreH17 : (((@Zlength Int) (origins)) = m)) (PreH18 : (((@Zlength Int) (destinations)) = m)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH25 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH26 : (((@Zlength Int) (old_dist)) = (n - 1))) (PreH27 : (((@Zlength Int) (new_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (old_arrivals)) = n)) (PreH29 : (((@Zlength Int) (new_arrivals)) = n)) (PreH30 : (((@Zlength Int) (latest)) = n)) (PreH31 : (((@Zlength Int) (counts)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_dist)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100)) new_dist)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_arrivals)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) new_arrivals)) (PreH40 : (BoosterProgress n m k k_2 dist times origins destinations old_dist latest counts old_arrivals)) (PreH41 : (BestBoostChoice n old_dist counts latest old_arrivals best pos)) (PreH42 : (ArrivalRepairProgress n old_dist old_arrivals new_dist new_arrivals latest pos i)) ,
@@ -2465,7 +2812,7 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4
   “ ((INT_MIN) <= ((Znth i new_arrivals (0 : Int)) - 1)) ”
 )
 
-noncomputable def solve_safety_wit_50_split_goal_1 : Prop :=
+noncomputable def solve_safety_wit_61_split_goal_1 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (old_dist : (List Int)) (old_arrivals : (List Int)) (new_dist : (List Int)) (new_arrivals : (List Int)) (latest : (List Int)) (counts : (List Int)) (k_2 : Int) (pos : Int) (best : Int) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos < (n - 1))) (PreH7 : ((0 : Int) < best)) (PreH8 : (best <= m)) (PreH9 : ((pos + 1) <= i)) (PreH10 : (i <= n)) (PreH11 : (2 <= n)) (PreH12 : (n <= 1000)) (PreH13 : (1 <= m)) (PreH14 : (m <= 10000)) (PreH15 : (((@Zlength Int) (dist)) = (n - 1))) (PreH16 : (((@Zlength Int) (times)) = m)) (PreH17 : (((@Zlength Int) (origins)) = m)) (PreH18 : (((@Zlength Int) (destinations)) = m)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH25 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH26 : (((@Zlength Int) (old_dist)) = (n - 1))) (PreH27 : (((@Zlength Int) (new_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (old_arrivals)) = n)) (PreH29 : (((@Zlength Int) (new_arrivals)) = n)) (PreH30 : (((@Zlength Int) (latest)) = n)) (PreH31 : (((@Zlength Int) (counts)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_dist)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100)) new_dist)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_arrivals)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) new_arrivals)) (PreH40 : (BoosterProgress n m k k_2 dist times origins destinations old_dist latest counts old_arrivals)) (PreH41 : (BestBoostChoice n old_dist counts latest old_arrivals best pos)) (PreH42 : (ArrivalRepairProgress n old_dist old_arrivals new_dist new_arrivals latest pos i)) ,
   (intArray.full ( &( "arr" ) ) n new_arrivals)
@@ -2495,7 +2842,7 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4
 |--
   “ (((Znth i new_arrivals (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def solve_safety_wit_50_split_goal_2 : Prop :=
+noncomputable def solve_safety_wit_61_split_goal_2 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (old_dist : (List Int)) (old_arrivals : (List Int)) (new_dist : (List Int)) (new_arrivals : (List Int)) (latest : (List Int)) (counts : (List Int)) (k_2 : Int) (pos : Int) (best : Int) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos < (n - 1))) (PreH7 : ((0 : Int) < best)) (PreH8 : (best <= m)) (PreH9 : ((pos + 1) <= i)) (PreH10 : (i <= n)) (PreH11 : (2 <= n)) (PreH12 : (n <= 1000)) (PreH13 : (1 <= m)) (PreH14 : (m <= 10000)) (PreH15 : (((@Zlength Int) (dist)) = (n - 1))) (PreH16 : (((@Zlength Int) (times)) = m)) (PreH17 : (((@Zlength Int) (origins)) = m)) (PreH18 : (((@Zlength Int) (destinations)) = m)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH25 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH26 : (((@Zlength Int) (old_dist)) = (n - 1))) (PreH27 : (((@Zlength Int) (new_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (old_arrivals)) = n)) (PreH29 : (((@Zlength Int) (new_arrivals)) = n)) (PreH30 : (((@Zlength Int) (latest)) = n)) (PreH31 : (((@Zlength Int) (counts)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_dist)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100)) new_dist)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_arrivals)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) new_arrivals)) (PreH40 : (BoosterProgress n m k k_2 dist times origins destinations old_dist latest counts old_arrivals)) (PreH41 : (BestBoostChoice n old_dist counts latest old_arrivals best pos)) (PreH42 : (ArrivalRepairProgress n old_dist old_arrivals new_dist new_arrivals latest pos i)) ,
   (intArray.full ( &( "arr" ) ) n new_arrivals)
@@ -2525,7 +2872,7 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4
 |--
   “ ((INT_MIN) <= ((Znth i new_arrivals (0 : Int)) - 1)) ”
 
-noncomputable def solve_safety_wit_51 : Prop :=
+noncomputable def solve_safety_wit_62 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (old_dist : (List Int)) (old_arrivals : (List Int)) (new_dist : (List Int)) (new_arrivals : (List Int)) (latest : (List Int)) (counts : (List Int)) (k_2 : Int) (pos : Int) (best : Int) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos < (n - 1))) (PreH7 : ((0 : Int) < best)) (PreH8 : (best <= m)) (PreH9 : ((pos + 1) <= i)) (PreH10 : (i <= n)) (PreH11 : (2 <= n)) (PreH12 : (n <= 1000)) (PreH13 : (1 <= m)) (PreH14 : (m <= 10000)) (PreH15 : (((@Zlength Int) (dist)) = (n - 1))) (PreH16 : (((@Zlength Int) (times)) = m)) (PreH17 : (((@Zlength Int) (origins)) = m)) (PreH18 : (((@Zlength Int) (destinations)) = m)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH25 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH26 : (((@Zlength Int) (old_dist)) = (n - 1))) (PreH27 : (((@Zlength Int) (new_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (old_arrivals)) = n)) (PreH29 : (((@Zlength Int) (new_arrivals)) = n)) (PreH30 : (((@Zlength Int) (latest)) = n)) (PreH31 : (((@Zlength Int) (counts)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_dist)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100)) new_dist)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_arrivals)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) new_arrivals)) (PreH40 : (BoosterProgress n m k k_2 dist times origins destinations old_dist latest counts old_arrivals)) (PreH41 : (BestBoostChoice n old_dist counts latest old_arrivals best pos)) (PreH42 : (ArrivalRepairProgress n old_dist old_arrivals new_dist new_arrivals latest pos i)) ,
   (intArray.full ( &( "arr" ) ) n new_arrivals)
@@ -2556,7 +2903,7 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_52 : Prop :=
+noncomputable def solve_safety_wit_63 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (old_dist : (List Int)) (old_arrivals : (List Int)) (new_dist : (List Int)) (new_arrivals : (List Int)) (latest : (List Int)) (counts : (List Int)) (k_2 : Int) (pos : Int) (best : Int) (i : Int) ,
 forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (((Znth i new_arrivals (0 : Int)) - 1)) (new_arrivals)) (0 : Int)) >= (Znth i latest (0 : Int)))) (PreH2 : (i < n)) (PreH3 : ((0 : Int) < k_2)) (PreH4 : (k_2 <= k)) (PreH5 : (k <= 100000)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < (n - 1))) (PreH8 : ((0 : Int) < best)) (PreH9 : (best <= m)) (PreH10 : ((pos + 1) <= i)) (PreH11 : (i <= n)) (PreH12 : (2 <= n)) (PreH13 : (n <= 1000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 10000)) (PreH16 : (((@Zlength Int) (dist)) = (n - 1))) (PreH17 : (((@Zlength Int) (times)) = m)) (PreH18 : (((@Zlength Int) (origins)) = m)) (PreH19 : (((@Zlength Int) (destinations)) = m)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH26 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH27 : (((@Zlength Int) (old_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (new_dist)) = (n - 1))) (PreH29 : (((@Zlength Int) (old_arrivals)) = n)) (PreH30 : (((@Zlength Int) (new_arrivals)) = n)) (PreH31 : (((@Zlength Int) (latest)) = n)) (PreH32 : (((@Zlength Int) (counts)) = n)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_dist)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (100)) new_dist)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_arrivals)) (PreH40 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) new_arrivals)) (PreH41 : (BoosterProgress n m k k_2 dist times origins destinations old_dist latest counts old_arrivals)) (PreH42 : (BestBoostChoice n old_dist counts latest old_arrivals best pos)) (PreH43 : (ArrivalRepairProgress n old_dist old_arrivals new_dist new_arrivals latest pos i)) ,
   (intArray.full ( &( "late" ) ) n latest)
@@ -2587,7 +2934,38 @@ forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (((Znth i new_arrivals (0 : In
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_53 : Prop :=
+noncomputable def solve_safety_wit_64 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (old_dist : (List Int)) (old_arrivals : (List Int)) (new_dist : (List Int)) (new_arrivals : (List Int)) (latest : (List Int)) (counts : (List Int)) (k_2 : Int) (pos : Int) (best : Int) (i : Int) ,
+forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (((Znth i new_arrivals (0 : Int)) - 1)) (new_arrivals)) (0 : Int)) >= (Znth i latest (0 : Int)))) (PreH2 : (i < n)) (PreH3 : ((0 : Int) < k_2)) (PreH4 : (k_2 <= k)) (PreH5 : (k <= 100000)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < (n - 1))) (PreH8 : ((0 : Int) < best)) (PreH9 : (best <= m)) (PreH10 : ((pos + 1) <= i)) (PreH11 : (i <= n)) (PreH12 : (2 <= n)) (PreH13 : (n <= 1000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 10000)) (PreH16 : (((@Zlength Int) (dist)) = (n - 1))) (PreH17 : (((@Zlength Int) (times)) = m)) (PreH18 : (((@Zlength Int) (origins)) = m)) (PreH19 : (((@Zlength Int) (destinations)) = m)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH26 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH27 : (((@Zlength Int) (old_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (new_dist)) = (n - 1))) (PreH29 : (((@Zlength Int) (old_arrivals)) = n)) (PreH30 : (((@Zlength Int) (new_arrivals)) = n)) (PreH31 : (((@Zlength Int) (latest)) = n)) (PreH32 : (((@Zlength Int) (counts)) = n)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_dist)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (100)) new_dist)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_arrivals)) (PreH40 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) new_arrivals)) (PreH41 : (BoosterProgress n m k k_2 dist times origins destinations old_dist latest counts old_arrivals)) (PreH42 : (BestBoostChoice n old_dist counts latest old_arrivals best pos)) (PreH43 : (ArrivalRepairProgress n old_dist old_arrivals new_dist new_arrivals latest pos i)) ,
+  (intArray.full ( &( "late" ) ) n latest)
+  ** (intArray.full ( &( "arr" ) ) n ((@replace_Znth Int) (i) (((Znth i new_arrivals (0 : Int)) - 1)) (new_arrivals)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "k" ) )) # Int |-> (k_2))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "best" ) )) # Int |-> (best))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "cur" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** ((( &( "ans" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) new_dist)
+  ** (intArray.full t m times)
+  ** (intArray.full a m origins)
+  ** (intArray.full b m destinations)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.full ( &( "off" ) ) n counts)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solve_safety_wit_65 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (old_dist : (List Int)) (old_arrivals : (List Int)) (new_dist : (List Int)) (new_arrivals : (List Int)) (latest : (List Int)) (counts : (List Int)) (k_2 : Int) (pos : Int) (best : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos < (n - 1))) (PreH7 : ((0 : Int) < best)) (PreH8 : (best <= m)) (PreH9 : ((pos + 1) <= i)) (PreH10 : (i <= n)) (PreH11 : (2 <= n)) (PreH12 : (n <= 1000)) (PreH13 : (1 <= m)) (PreH14 : (m <= 10000)) (PreH15 : (((@Zlength Int) (dist)) = (n - 1))) (PreH16 : (((@Zlength Int) (times)) = m)) (PreH17 : (((@Zlength Int) (origins)) = m)) (PreH18 : (((@Zlength Int) (destinations)) = m)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH25 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH26 : (((@Zlength Int) (old_dist)) = (n - 1))) (PreH27 : (((@Zlength Int) (new_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (old_arrivals)) = n)) (PreH29 : (((@Zlength Int) (new_arrivals)) = n)) (PreH30 : (((@Zlength Int) (latest)) = n)) (PreH31 : (((@Zlength Int) (counts)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_dist)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100)) new_dist)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_arrivals)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) new_arrivals)) (PreH40 : (BoosterProgress n m k k_2 dist times origins destinations old_dist latest counts old_arrivals)) (PreH41 : (BestBoostChoice n old_dist counts latest old_arrivals best pos)) (PreH42 : (ArrivalRepairProgress n old_dist old_arrivals new_dist new_arrivals latest pos i)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2618,7 +2996,7 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH
   “ ((k_2 - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k_2 - 1)) ”
 
-noncomputable def solve_safety_wit_54 : Prop :=
+noncomputable def solve_safety_wit_66 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (old_dist : (List Int)) (old_arrivals : (List Int)) (new_dist : (List Int)) (new_arrivals : (List Int)) (latest : (List Int)) (counts : (List Int)) (k_2 : Int) (pos : Int) (best : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : ((0 : Int) <= pos)) (PreH6 : (pos < (n - 1))) (PreH7 : ((0 : Int) < best)) (PreH8 : (best <= m)) (PreH9 : ((pos + 1) <= i)) (PreH10 : (i <= n)) (PreH11 : (2 <= n)) (PreH12 : (n <= 1000)) (PreH13 : (1 <= m)) (PreH14 : (m <= 10000)) (PreH15 : (((@Zlength Int) (dist)) = (n - 1))) (PreH16 : (((@Zlength Int) (times)) = m)) (PreH17 : (((@Zlength Int) (origins)) = m)) (PreH18 : (((@Zlength Int) (destinations)) = m)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH25 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH26 : (((@Zlength Int) (old_dist)) = (n - 1))) (PreH27 : (((@Zlength Int) (new_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (old_arrivals)) = n)) (PreH29 : (((@Zlength Int) (new_arrivals)) = n)) (PreH30 : (((@Zlength Int) (latest)) = n)) (PreH31 : (((@Zlength Int) (counts)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_dist)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100)) new_dist)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_arrivals)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) new_arrivals)) (PreH40 : (BoosterProgress n m k k_2 dist times origins destinations old_dist latest counts old_arrivals)) (PreH41 : (BestBoostChoice n old_dist counts latest old_arrivals best pos)) (PreH42 : (ArrivalRepairProgress n old_dist old_arrivals new_dist new_arrivals latest pos i)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2649,7 +3027,7 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) < k_2)) (PreH3 : (k_2 <= k)) (PreH
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_55 : Prop :=
+noncomputable def solve_safety_wit_67 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (old_dist : (List Int)) (old_arrivals : (List Int)) (new_dist : (List Int)) (new_arrivals : (List Int)) (latest : (List Int)) (counts : (List Int)) (k_2 : Int) (pos : Int) (best : Int) (i : Int) ,
 forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (((Znth i new_arrivals (0 : Int)) - 1)) (new_arrivals)) (0 : Int)) < (Znth i latest (0 : Int)))) (PreH2 : (i < n)) (PreH3 : ((0 : Int) < k_2)) (PreH4 : (k_2 <= k)) (PreH5 : (k <= 100000)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < (n - 1))) (PreH8 : ((0 : Int) < best)) (PreH9 : (best <= m)) (PreH10 : ((pos + 1) <= i)) (PreH11 : (i <= n)) (PreH12 : (2 <= n)) (PreH13 : (n <= 1000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 10000)) (PreH16 : (((@Zlength Int) (dist)) = (n - 1))) (PreH17 : (((@Zlength Int) (times)) = m)) (PreH18 : (((@Zlength Int) (origins)) = m)) (PreH19 : (((@Zlength Int) (destinations)) = m)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH26 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH27 : (((@Zlength Int) (old_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (new_dist)) = (n - 1))) (PreH29 : (((@Zlength Int) (old_arrivals)) = n)) (PreH30 : (((@Zlength Int) (new_arrivals)) = n)) (PreH31 : (((@Zlength Int) (latest)) = n)) (PreH32 : (((@Zlength Int) (counts)) = n)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_dist)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (100)) new_dist)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_arrivals)) (PreH40 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) new_arrivals)) (PreH41 : (BoosterProgress n m k k_2 dist times origins destinations old_dist latest counts old_arrivals)) (PreH42 : (BestBoostChoice n old_dist counts latest old_arrivals best pos)) (PreH43 : (ArrivalRepairProgress n old_dist old_arrivals new_dist new_arrivals latest pos i)) ,
   (intArray.full ( &( "late" ) ) n latest)
@@ -2680,7 +3058,7 @@ forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (((Znth i new_arrivals (0 : In
   “ ((k_2 - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k_2 - 1)) ”
 
-noncomputable def solve_safety_wit_56 : Prop :=
+noncomputable def solve_safety_wit_68 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (old_dist : (List Int)) (old_arrivals : (List Int)) (new_dist : (List Int)) (new_arrivals : (List Int)) (latest : (List Int)) (counts : (List Int)) (k_2 : Int) (pos : Int) (best : Int) (i : Int) ,
 forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (((Znth i new_arrivals (0 : Int)) - 1)) (new_arrivals)) (0 : Int)) < (Znth i latest (0 : Int)))) (PreH2 : (i < n)) (PreH3 : ((0 : Int) < k_2)) (PreH4 : (k_2 <= k)) (PreH5 : (k <= 100000)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < (n - 1))) (PreH8 : ((0 : Int) < best)) (PreH9 : (best <= m)) (PreH10 : ((pos + 1) <= i)) (PreH11 : (i <= n)) (PreH12 : (2 <= n)) (PreH13 : (n <= 1000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 10000)) (PreH16 : (((@Zlength Int) (dist)) = (n - 1))) (PreH17 : (((@Zlength Int) (times)) = m)) (PreH18 : (((@Zlength Int) (origins)) = m)) (PreH19 : (((@Zlength Int) (destinations)) = m)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH26 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH27 : (((@Zlength Int) (old_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (new_dist)) = (n - 1))) (PreH29 : (((@Zlength Int) (old_arrivals)) = n)) (PreH30 : (((@Zlength Int) (new_arrivals)) = n)) (PreH31 : (((@Zlength Int) (latest)) = n)) (PreH32 : (((@Zlength Int) (counts)) = n)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_dist)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (100)) new_dist)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) new_arrivals)) (PreH40 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) new_arrivals)) (PreH41 : (BoosterProgress n m k k_2 dist times origins destinations old_dist latest counts old_arrivals)) (PreH42 : (BestBoostChoice n old_dist counts latest old_arrivals best pos)) (PreH43 : (ArrivalRepairProgress n old_dist old_arrivals new_dist new_arrivals latest pos i)) ,
   (intArray.full ( &( "late" ) ) n latest)
@@ -2711,7 +3089,7 @@ forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (((Znth i new_arrivals (0 : In
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_57 : Prop :=
+noncomputable def solve_safety_wit_69 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) ,
 forall (PreH1 : (k_2 <= (0 : Int))) (PreH2 : ((0 : Int) <= k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : (2 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 10000)) (PreH9 : (((@Zlength Int) (dist)) = (n - 1))) (PreH10 : (((@Zlength Int) (times)) = m)) (PreH11 : (((@Zlength Int) (origins)) = m)) (PreH12 : (((@Zlength Int) (destinations)) = m)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH19 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH20 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : (((@Zlength Int) (arrivals)) = n)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH32 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2742,7 +3120,7 @@ forall (PreH1 : (k_2 <= (0 : Int))) (PreH2 : ((0 : Int) <= k_2)) (PreH3 : (k_2 <
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_58 : Prop :=
+noncomputable def solve_safety_wit_70 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : (pos < (0 : Int))) (PreH2 : ((i + 1) >= n)) (PreH3 : ((0 : Int) < k_2)) (PreH4 : (k_2 <= k)) (PreH5 : (k <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (n - 1))) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best <= m)) (PreH10 : ((-1) <= pos)) (PreH11 : (pos < i)) (PreH12 : (2 <= n)) (PreH13 : (n <= 1000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 10000)) (PreH16 : (((@Zlength Int) (dist)) = (n - 1))) (PreH17 : (((@Zlength Int) (times)) = m)) (PreH18 : (((@Zlength Int) (origins)) = m)) (PreH19 : (((@Zlength Int) (destinations)) = m)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH26 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH27 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (latest)) = n)) (PreH29 : (((@Zlength Int) (counts)) = n)) (PreH30 : (((@Zlength Int) (arrivals)) = n)) (PreH31 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH32 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH40 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2773,7 +3151,7 @@ forall (PreH1 : (pos < (0 : Int))) (PreH2 : ((i + 1) >= n)) (PreH3 : ((0 : Int) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_59 : Prop :=
+noncomputable def solve_safety_wit_71 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : (best = (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i + 1) >= n)) (PreH4 : ((0 : Int) < k_2)) (PreH5 : (k_2 <= k)) (PreH6 : (k <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (n - 1))) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best <= m)) (PreH11 : ((-1) <= pos)) (PreH12 : (pos < i)) (PreH13 : (2 <= n)) (PreH14 : (n <= 1000)) (PreH15 : (1 <= m)) (PreH16 : (m <= 10000)) (PreH17 : (((@Zlength Int) (dist)) = (n - 1))) (PreH18 : (((@Zlength Int) (times)) = m)) (PreH19 : (((@Zlength Int) (origins)) = m)) (PreH20 : (((@Zlength Int) (destinations)) = m)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH27 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH28 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH29 : (((@Zlength Int) (latest)) = n)) (PreH30 : (((@Zlength Int) (counts)) = n)) (PreH31 : (((@Zlength Int) (arrivals)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH40 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH41 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2804,7 +3182,7 @@ forall (PreH1 : (best = (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i + 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_60 : Prop :=
+noncomputable def solve_safety_wit_72 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) ,
 forall (PreH1 : (k_2 <= (0 : Int))) (PreH2 : ((0 : Int) <= k_2)) (PreH3 : (k_2 <= k)) (PreH4 : (k <= 100000)) (PreH5 : (2 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 10000)) (PreH9 : (((@Zlength Int) (dist)) = (n - 1))) (PreH10 : (((@Zlength Int) (times)) = m)) (PreH11 : (((@Zlength Int) (origins)) = m)) (PreH12 : (((@Zlength Int) (destinations)) = m)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH19 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH20 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH21 : (((@Zlength Int) (latest)) = n)) (PreH22 : (((@Zlength Int) (counts)) = n)) (PreH23 : (((@Zlength Int) (arrivals)) = n)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH26 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH27 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH32 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2835,7 +3213,7 @@ forall (PreH1 : (k_2 <= (0 : Int))) (PreH2 : ((0 : Int) <= k_2)) (PreH3 : (k_2 <
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_61 : Prop :=
+noncomputable def solve_safety_wit_73 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : (pos < (0 : Int))) (PreH2 : ((i + 1) >= n)) (PreH3 : ((0 : Int) < k_2)) (PreH4 : (k_2 <= k)) (PreH5 : (k <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (n - 1))) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best <= m)) (PreH10 : ((-1) <= pos)) (PreH11 : (pos < i)) (PreH12 : (2 <= n)) (PreH13 : (n <= 1000)) (PreH14 : (1 <= m)) (PreH15 : (m <= 10000)) (PreH16 : (((@Zlength Int) (dist)) = (n - 1))) (PreH17 : (((@Zlength Int) (times)) = m)) (PreH18 : (((@Zlength Int) (origins)) = m)) (PreH19 : (((@Zlength Int) (destinations)) = m)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH26 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH27 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH28 : (((@Zlength Int) (latest)) = n)) (PreH29 : (((@Zlength Int) (counts)) = n)) (PreH30 : (((@Zlength Int) (arrivals)) = n)) (PreH31 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH32 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH40 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2866,7 +3244,7 @@ forall (PreH1 : (pos < (0 : Int))) (PreH2 : ((i + 1) >= n)) (PreH3 : ((0 : Int) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_62 : Prop :=
+noncomputable def solve_safety_wit_74 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (current_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (best : Int) (pos : Int) ,
 forall (PreH1 : (best = (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i + 1) >= n)) (PreH4 : ((0 : Int) < k_2)) (PreH5 : (k_2 <= k)) (PreH6 : (k <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= (n - 1))) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best <= m)) (PreH11 : ((-1) <= pos)) (PreH12 : (pos < i)) (PreH13 : (2 <= n)) (PreH14 : (n <= 1000)) (PreH15 : (1 <= m)) (PreH16 : (m <= 10000)) (PreH17 : (((@Zlength Int) (dist)) = (n - 1))) (PreH18 : (((@Zlength Int) (times)) = m)) (PreH19 : (((@Zlength Int) (origins)) = m)) (PreH20 : (((@Zlength Int) (destinations)) = m)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH27 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH28 : (((@Zlength Int) (current_dist)) = (n - 1))) (PreH29 : (((@Zlength Int) (latest)) = n)) (PreH30 : (((@Zlength Int) (counts)) = n)) (PreH31 : (((@Zlength Int) (arrivals)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) current_dist)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (100)) current_dist)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) latest)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) latest)) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) counts)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (m)) counts)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH40 : (BoosterProgress n m k k_2 dist times origins destinations current_dist latest counts arrivals)) (PreH41 : (EdgeChoicePrefix n current_dist counts latest arrivals i best pos)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -2897,7 +3275,7 @@ forall (PreH1 : (best = (0 : Int))) (PreH2 : (pos >= (0 : Int))) (PreH3 : ((i + 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_63 : Prop :=
+noncomputable def solve_safety_wit_75 : Prop :=
   (
 forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (final_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH2 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH3 : (ans <= INT_MAX)) (PreH4 : (k_2 <= INT_MAX)) (PreH5 : (m <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (ans >= INT_MIN)) (PreH8 : (k_2 >= INT_MIN)) (PreH9 : (m >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (i < m)) (PreH12 : ((0 : Int) <= k_2)) (PreH13 : (k_2 <= k)) (PreH14 : (k <= 100000)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : ((0 : Int) <= ans)) (PreH18 : (ans <= (i * 200000))) (PreH19 : (ans <= 2000000000)) (PreH20 : (2 <= n)) (PreH21 : (n <= 1000)) (PreH22 : (1 <= m)) (PreH23 : (m <= 10000)) (PreH24 : (((@Zlength Int) (dist)) = (n - 1))) (PreH25 : (((@Zlength Int) (times)) = m)) (PreH26 : (((@Zlength Int) (origins)) = m)) (PreH27 : (((@Zlength Int) (destinations)) = m)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH34 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH35 : (OptimizedBusState n m k dist times origins destinations final_dist latest counts arrivals)) (PreH36 : (((@Zlength Int) (arrivals)) = n)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) (1)) destinations)) (PreH40 : (TravelSumPrefix m times destinations arrivals i ans)) ,
@@ -2961,7 +3339,7 @@ forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1)
   “ ((INT_MIN) <= ((ans + (Znth ((Znth i destinations (0 : Int)) - 1) arrivals (0 : Int))) - (Znth i times (0 : Int)))) ”
 )
 
-noncomputable def solve_safety_wit_63_split_goal_1 : Prop :=
+noncomputable def solve_safety_wit_75_split_goal_1 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (final_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH2 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH3 : (ans <= INT_MAX)) (PreH4 : (k_2 <= INT_MAX)) (PreH5 : (m <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (ans >= INT_MIN)) (PreH8 : (k_2 >= INT_MIN)) (PreH9 : (m >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (i < m)) (PreH12 : ((0 : Int) <= k_2)) (PreH13 : (k_2 <= k)) (PreH14 : (k <= 100000)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : ((0 : Int) <= ans)) (PreH18 : (ans <= (i * 200000))) (PreH19 : (ans <= 2000000000)) (PreH20 : (2 <= n)) (PreH21 : (n <= 1000)) (PreH22 : (1 <= m)) (PreH23 : (m <= 10000)) (PreH24 : (((@Zlength Int) (dist)) = (n - 1))) (PreH25 : (((@Zlength Int) (times)) = m)) (PreH26 : (((@Zlength Int) (origins)) = m)) (PreH27 : (((@Zlength Int) (destinations)) = m)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH34 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH35 : (OptimizedBusState n m k dist times origins destinations final_dist latest counts arrivals)) (PreH36 : (((@Zlength Int) (arrivals)) = n)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) (1)) destinations)) (PreH40 : (TravelSumPrefix m times destinations arrivals i ans)) ,
   (intArray.full t m times)
@@ -2991,7 +3369,7 @@ forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1)
 |--
   “ (((ans + (Znth ((Znth i destinations (0 : Int)) - 1) arrivals (0 : Int))) - (Znth i times (0 : Int))) <= INT_MAX) ”
 
-noncomputable def solve_safety_wit_63_split_goal_2 : Prop :=
+noncomputable def solve_safety_wit_75_split_goal_2 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (final_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH2 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH3 : (ans <= INT_MAX)) (PreH4 : (k_2 <= INT_MAX)) (PreH5 : (m <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (ans >= INT_MIN)) (PreH8 : (k_2 >= INT_MIN)) (PreH9 : (m >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (i < m)) (PreH12 : ((0 : Int) <= k_2)) (PreH13 : (k_2 <= k)) (PreH14 : (k <= 100000)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : ((0 : Int) <= ans)) (PreH18 : (ans <= (i * 200000))) (PreH19 : (ans <= 2000000000)) (PreH20 : (2 <= n)) (PreH21 : (n <= 1000)) (PreH22 : (1 <= m)) (PreH23 : (m <= 10000)) (PreH24 : (((@Zlength Int) (dist)) = (n - 1))) (PreH25 : (((@Zlength Int) (times)) = m)) (PreH26 : (((@Zlength Int) (origins)) = m)) (PreH27 : (((@Zlength Int) (destinations)) = m)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH34 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH35 : (OptimizedBusState n m k dist times origins destinations final_dist latest counts arrivals)) (PreH36 : (((@Zlength Int) (arrivals)) = n)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) (1)) destinations)) (PreH40 : (TravelSumPrefix m times destinations arrivals i ans)) ,
   (intArray.full t m times)
@@ -3021,7 +3399,7 @@ forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1)
 |--
   “ ((INT_MIN) <= ((ans + (Znth ((Znth i destinations (0 : Int)) - 1) arrivals (0 : Int))) - (Znth i times (0 : Int)))) ”
 
-noncomputable def solve_safety_wit_64 : Prop :=
+noncomputable def solve_safety_wit_76 : Prop :=
   (
 forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (final_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH2 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH3 : (ans <= INT_MAX)) (PreH4 : (k_2 <= INT_MAX)) (PreH5 : (m <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (ans >= INT_MIN)) (PreH8 : (k_2 >= INT_MIN)) (PreH9 : (m >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (i < m)) (PreH12 : ((0 : Int) <= k_2)) (PreH13 : (k_2 <= k)) (PreH14 : (k <= 100000)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : ((0 : Int) <= ans)) (PreH18 : (ans <= (i * 200000))) (PreH19 : (ans <= 2000000000)) (PreH20 : (2 <= n)) (PreH21 : (n <= 1000)) (PreH22 : (1 <= m)) (PreH23 : (m <= 10000)) (PreH24 : (((@Zlength Int) (dist)) = (n - 1))) (PreH25 : (((@Zlength Int) (times)) = m)) (PreH26 : (((@Zlength Int) (origins)) = m)) (PreH27 : (((@Zlength Int) (destinations)) = m)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH34 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH35 : (OptimizedBusState n m k dist times origins destinations final_dist latest counts arrivals)) (PreH36 : (((@Zlength Int) (arrivals)) = n)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) (1)) destinations)) (PreH40 : (TravelSumPrefix m times destinations arrivals i ans)) ,
@@ -3085,7 +3463,7 @@ forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1)
   “ ((INT_MIN) <= (ans + (Znth ((Znth i destinations (0 : Int)) - 1) arrivals (0 : Int)))) ”
 )
 
-noncomputable def solve_safety_wit_64_split_goal_1 : Prop :=
+noncomputable def solve_safety_wit_76_split_goal_1 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (final_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH2 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH3 : (ans <= INT_MAX)) (PreH4 : (k_2 <= INT_MAX)) (PreH5 : (m <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (ans >= INT_MIN)) (PreH8 : (k_2 >= INT_MIN)) (PreH9 : (m >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (i < m)) (PreH12 : ((0 : Int) <= k_2)) (PreH13 : (k_2 <= k)) (PreH14 : (k <= 100000)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : ((0 : Int) <= ans)) (PreH18 : (ans <= (i * 200000))) (PreH19 : (ans <= 2000000000)) (PreH20 : (2 <= n)) (PreH21 : (n <= 1000)) (PreH22 : (1 <= m)) (PreH23 : (m <= 10000)) (PreH24 : (((@Zlength Int) (dist)) = (n - 1))) (PreH25 : (((@Zlength Int) (times)) = m)) (PreH26 : (((@Zlength Int) (origins)) = m)) (PreH27 : (((@Zlength Int) (destinations)) = m)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH34 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH35 : (OptimizedBusState n m k dist times origins destinations final_dist latest counts arrivals)) (PreH36 : (((@Zlength Int) (arrivals)) = n)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) (1)) destinations)) (PreH40 : (TravelSumPrefix m times destinations arrivals i ans)) ,
   (intArray.full ( &( "arr" ) ) n arrivals)
@@ -3115,7 +3493,7 @@ forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1)
 |--
   “ ((ans + (Znth ((Znth i destinations (0 : Int)) - 1) arrivals (0 : Int))) <= INT_MAX) ”
 
-noncomputable def solve_safety_wit_64_split_goal_2 : Prop :=
+noncomputable def solve_safety_wit_76_split_goal_2 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (final_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH2 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH3 : (ans <= INT_MAX)) (PreH4 : (k_2 <= INT_MAX)) (PreH5 : (m <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (ans >= INT_MIN)) (PreH8 : (k_2 >= INT_MIN)) (PreH9 : (m >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (i < m)) (PreH12 : ((0 : Int) <= k_2)) (PreH13 : (k_2 <= k)) (PreH14 : (k <= 100000)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : ((0 : Int) <= ans)) (PreH18 : (ans <= (i * 200000))) (PreH19 : (ans <= 2000000000)) (PreH20 : (2 <= n)) (PreH21 : (n <= 1000)) (PreH22 : (1 <= m)) (PreH23 : (m <= 10000)) (PreH24 : (((@Zlength Int) (dist)) = (n - 1))) (PreH25 : (((@Zlength Int) (times)) = m)) (PreH26 : (((@Zlength Int) (origins)) = m)) (PreH27 : (((@Zlength Int) (destinations)) = m)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH34 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH35 : (OptimizedBusState n m k dist times origins destinations final_dist latest counts arrivals)) (PreH36 : (((@Zlength Int) (arrivals)) = n)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) (1)) destinations)) (PreH40 : (TravelSumPrefix m times destinations arrivals i ans)) ,
   (intArray.full ( &( "arr" ) ) n arrivals)
@@ -3145,7 +3523,7 @@ forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1)
 |--
   “ ((INT_MIN) <= (ans + (Znth ((Znth i destinations (0 : Int)) - 1) arrivals (0 : Int)))) ”
 
-noncomputable def solve_safety_wit_65 : Prop :=
+noncomputable def solve_safety_wit_77 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (final_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH2 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH3 : (ans <= INT_MAX)) (PreH4 : (k_2 <= INT_MAX)) (PreH5 : (m <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (ans >= INT_MIN)) (PreH8 : (k_2 >= INT_MIN)) (PreH9 : (m >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (i < m)) (PreH12 : ((0 : Int) <= k_2)) (PreH13 : (k_2 <= k)) (PreH14 : (k <= 100000)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : ((0 : Int) <= ans)) (PreH18 : (ans <= (i * 200000))) (PreH19 : (ans <= 2000000000)) (PreH20 : (2 <= n)) (PreH21 : (n <= 1000)) (PreH22 : (1 <= m)) (PreH23 : (m <= 10000)) (PreH24 : (((@Zlength Int) (dist)) = (n - 1))) (PreH25 : (((@Zlength Int) (times)) = m)) (PreH26 : (((@Zlength Int) (origins)) = m)) (PreH27 : (((@Zlength Int) (destinations)) = m)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH34 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH35 : (OptimizedBusState n m k dist times origins destinations final_dist latest counts arrivals)) (PreH36 : (((@Zlength Int) (arrivals)) = n)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) (1)) destinations)) (PreH40 : (TravelSumPrefix m times destinations arrivals i ans)) ,
   (intArray.full b m destinations)
@@ -3176,7 +3554,7 @@ forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1)
   “ (((Znth i destinations (0 : Int)) - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth i destinations (0 : Int)) - 1)) ”
 
-noncomputable def solve_safety_wit_66 : Prop :=
+noncomputable def solve_safety_wit_78 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (final_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH2 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH3 : (ans <= INT_MAX)) (PreH4 : (k_2 <= INT_MAX)) (PreH5 : (m <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (ans >= INT_MIN)) (PreH8 : (k_2 >= INT_MIN)) (PreH9 : (m >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (i < m)) (PreH12 : ((0 : Int) <= k_2)) (PreH13 : (k_2 <= k)) (PreH14 : (k <= 100000)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : ((0 : Int) <= ans)) (PreH18 : (ans <= (i * 200000))) (PreH19 : (ans <= 2000000000)) (PreH20 : (2 <= n)) (PreH21 : (n <= 1000)) (PreH22 : (1 <= m)) (PreH23 : (m <= 10000)) (PreH24 : (((@Zlength Int) (dist)) = (n - 1))) (PreH25 : (((@Zlength Int) (times)) = m)) (PreH26 : (((@Zlength Int) (origins)) = m)) (PreH27 : (((@Zlength Int) (destinations)) = m)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH34 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH35 : (OptimizedBusState n m k dist times origins destinations final_dist latest counts arrivals)) (PreH36 : (((@Zlength Int) (arrivals)) = n)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) (1)) destinations)) (PreH40 : (TravelSumPrefix m times destinations arrivals i ans)) ,
   (intArray.full b m destinations)
@@ -3207,7 +3585,7 @@ forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_67 : Prop :=
+noncomputable def solve_safety_wit_79 : Prop :=
   forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (final_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH2 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH3 : (ans <= INT_MAX)) (PreH4 : (k_2 <= INT_MAX)) (PreH5 : (m <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (ans >= INT_MIN)) (PreH8 : (k_2 >= INT_MIN)) (PreH9 : (m >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (i < m)) (PreH12 : ((0 : Int) <= k_2)) (PreH13 : (k_2 <= k)) (PreH14 : (k <= 100000)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : ((0 : Int) <= ans)) (PreH18 : (ans <= (i * 200000))) (PreH19 : (ans <= 2000000000)) (PreH20 : (2 <= n)) (PreH21 : (n <= 1000)) (PreH22 : (1 <= m)) (PreH23 : (m <= 10000)) (PreH24 : (((@Zlength Int) (dist)) = (n - 1))) (PreH25 : (((@Zlength Int) (times)) = m)) (PreH26 : (((@Zlength Int) (origins)) = m)) (PreH27 : (((@Zlength Int) (destinations)) = m)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH34 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH35 : (OptimizedBusState n m k dist times origins destinations final_dist latest counts arrivals)) (PreH36 : (((@Zlength Int) (arrivals)) = n)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) (1)) destinations)) (PreH40 : (TravelSumPrefix m times destinations arrivals i ans)) ,
   (intArray.full t m times)
@@ -3237,6 +3615,37 @@ forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1)
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solve_safety_wit_80 : Prop :=
+  forall (dist : (List Int)) (times : (List Int)) (origins : (List Int)) (destinations : (List Int)) (n : Int) (m : Int) (k : Int) (d : Int) (t : Int) (a : Int) (b : Int) (final_dist : (List Int)) (latest : (List Int)) (counts : (List Int)) (arrivals : (List Int)) (k_2 : Int) (i : Int) (ans : Int) ,
+forall (PreH1 : ((0 : Int) <= (((@Znth Int) (i) (destinations) ((0 : Int))) - 1))) (PreH2 : ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1) < n)) (PreH3 : (ans <= INT_MAX)) (PreH4 : (k_2 <= INT_MAX)) (PreH5 : (m <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (ans >= INT_MIN)) (PreH8 : (k_2 >= INT_MIN)) (PreH9 : (m >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (i < m)) (PreH12 : ((0 : Int) <= k_2)) (PreH13 : (k_2 <= k)) (PreH14 : (k <= 100000)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : ((0 : Int) <= ans)) (PreH18 : (ans <= (i * 200000))) (PreH19 : (ans <= 2000000000)) (PreH20 : (2 <= n)) (PreH21 : (n <= 1000)) (PreH22 : (1 <= m)) (PreH23 : (m <= 10000)) (PreH24 : (((@Zlength Int) (dist)) = (n - 1))) (PreH25 : (((@Zlength Int) (times)) = m)) (PreH26 : (((@Zlength Int) (origins)) = m)) (PreH27 : (((@Zlength Int) (destinations)) = m)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dist)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (100)) dist)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) times)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (100000)) times)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) (1)) origins)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (n)) destinations)) (PreH34 : ((@Forall2 Int Int) (LT.lt (α := Int)) origins destinations)) (PreH35 : (OptimizedBusState n m k dist times origins destinations final_dist latest counts arrivals)) (PreH36 : (((@Zlength Int) (arrivals)) = n)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) arrivals)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (200000)) arrivals)) (PreH39 : ((@Forall Int) ((LE.le (α := Int)) (1)) destinations)) (PreH40 : (TravelSumPrefix m times destinations arrivals i ans)) ,
+  (intArray.full t m times)
+  ** (intArray.full ( &( "arr" ) ) n arrivals)
+  ** (intArray.full b m destinations)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "k" ) )) # Int |-> (k_2))
+  ** ((( &( "ans" ) )) # Int |-> (((ans + (Znth ((Znth i destinations (0 : Int)) - 1) arrivals (0 : Int))) - (Znth i times (0 : Int)))))
+  ** ((( &( "j" ) )) # Int |->_)
+  ** ((( &( "cur" ) )) # Int |->_)
+  ** ((( &( "best" ) )) # Int |->_)
+  ** ((( &( "pos" ) )) # Int |->_)
+  ** ((( &( "cnt" ) )) # Int |->_)
+  ** (intArray.full d (n - 1) final_dist)
+  ** (intArray.full a m origins)
+  ** (intArray.full ( &( "late" ) ) n latest)
+  ** (intArray.undef_seg ( &( "late" ) ) n 1000)
+  ** (intArray.full ( &( "off" ) ) n counts)
+  ** (intArray.undef_seg ( &( "off" ) ) n 1000)
+  ** (intArray.undef_seg ( &( "arr" ) ) n 1000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solve_entail_wit_1 : Prop :=
   (
@@ -7961,10 +8370,10 @@ structure VC_Correct : Type where
   proof_of_solve_safety_wit_3 : solve_safety_wit_3
   proof_of_solve_safety_wit_4 : solve_safety_wit_4
   proof_of_solve_safety_wit_5 : solve_safety_wit_5
-  proof_of_solve_safety_wit_7 : solve_safety_wit_7
-  proof_of_solve_safety_wit_9 : solve_safety_wit_9
-  proof_of_solve_safety_wit_11 : solve_safety_wit_11
-  proof_of_solve_safety_wit_13 : solve_safety_wit_13
+  proof_of_solve_safety_wit_6 : solve_safety_wit_6
+  proof_of_solve_safety_wit_8 : solve_safety_wit_8
+  proof_of_solve_safety_wit_10 : solve_safety_wit_10
+  proof_of_solve_safety_wit_12 : solve_safety_wit_12
   proof_of_solve_safety_wit_14 : solve_safety_wit_14
   proof_of_solve_safety_wit_15 : solve_safety_wit_15
   proof_of_solve_safety_wit_16 : solve_safety_wit_16
@@ -7973,9 +8382,9 @@ structure VC_Correct : Type where
   proof_of_solve_safety_wit_19 : solve_safety_wit_19
   proof_of_solve_safety_wit_20 : solve_safety_wit_20
   proof_of_solve_safety_wit_21 : solve_safety_wit_21
+  proof_of_solve_safety_wit_22 : solve_safety_wit_22
+  proof_of_solve_safety_wit_23 : solve_safety_wit_23
   proof_of_solve_safety_wit_24 : solve_safety_wit_24
-  proof_of_solve_safety_wit_25 : solve_safety_wit_25
-  proof_of_solve_safety_wit_26 : solve_safety_wit_26
   proof_of_solve_safety_wit_27 : solve_safety_wit_27
   proof_of_solve_safety_wit_28 : solve_safety_wit_28
   proof_of_solve_safety_wit_29 : solve_safety_wit_29
@@ -7988,6 +8397,7 @@ structure VC_Correct : Type where
   proof_of_solve_safety_wit_36 : solve_safety_wit_36
   proof_of_solve_safety_wit_37 : solve_safety_wit_37
   proof_of_solve_safety_wit_38 : solve_safety_wit_38
+  proof_of_solve_safety_wit_39 : solve_safety_wit_39
   proof_of_solve_safety_wit_40 : solve_safety_wit_40
   proof_of_solve_safety_wit_41 : solve_safety_wit_41
   proof_of_solve_safety_wit_42 : solve_safety_wit_42
@@ -7997,21 +8407,33 @@ structure VC_Correct : Type where
   proof_of_solve_safety_wit_47 : solve_safety_wit_47
   proof_of_solve_safety_wit_48 : solve_safety_wit_48
   proof_of_solve_safety_wit_49 : solve_safety_wit_49
+  proof_of_solve_safety_wit_50 : solve_safety_wit_50
   proof_of_solve_safety_wit_51 : solve_safety_wit_51
   proof_of_solve_safety_wit_52 : solve_safety_wit_52
   proof_of_solve_safety_wit_53 : solve_safety_wit_53
   proof_of_solve_safety_wit_54 : solve_safety_wit_54
   proof_of_solve_safety_wit_55 : solve_safety_wit_55
   proof_of_solve_safety_wit_56 : solve_safety_wit_56
-  proof_of_solve_safety_wit_57 : solve_safety_wit_57
   proof_of_solve_safety_wit_58 : solve_safety_wit_58
   proof_of_solve_safety_wit_59 : solve_safety_wit_59
   proof_of_solve_safety_wit_60 : solve_safety_wit_60
-  proof_of_solve_safety_wit_61 : solve_safety_wit_61
   proof_of_solve_safety_wit_62 : solve_safety_wit_62
+  proof_of_solve_safety_wit_63 : solve_safety_wit_63
+  proof_of_solve_safety_wit_64 : solve_safety_wit_64
   proof_of_solve_safety_wit_65 : solve_safety_wit_65
   proof_of_solve_safety_wit_66 : solve_safety_wit_66
   proof_of_solve_safety_wit_67 : solve_safety_wit_67
+  proof_of_solve_safety_wit_68 : solve_safety_wit_68
+  proof_of_solve_safety_wit_69 : solve_safety_wit_69
+  proof_of_solve_safety_wit_70 : solve_safety_wit_70
+  proof_of_solve_safety_wit_71 : solve_safety_wit_71
+  proof_of_solve_safety_wit_72 : solve_safety_wit_72
+  proof_of_solve_safety_wit_73 : solve_safety_wit_73
+  proof_of_solve_safety_wit_74 : solve_safety_wit_74
+  proof_of_solve_safety_wit_77 : solve_safety_wit_77
+  proof_of_solve_safety_wit_78 : solve_safety_wit_78
+  proof_of_solve_safety_wit_79 : solve_safety_wit_79
+  proof_of_solve_safety_wit_80 : solve_safety_wit_80
   proof_of_solve_return_wit_1 : solve_return_wit_1
   proof_of_solve_partial_solve_wit_1 : solve_partial_solve_wit_1
   proof_of_solve_partial_solve_wit_2 : solve_partial_solve_wit_2
@@ -8043,17 +8465,17 @@ structure VC_Correct : Type where
   proof_of_solve_partial_solve_wit_28 : solve_partial_solve_wit_28
   proof_of_solve_partial_solve_wit_29 : solve_partial_solve_wit_29
   proof_of_solve_partial_solve_wit_30 : solve_partial_solve_wit_30
-  proof_of_solve_safety_wit_6 : solve_safety_wit_6
-  proof_of_solve_safety_wit_8 : solve_safety_wit_8
-  proof_of_solve_safety_wit_10 : solve_safety_wit_10
-  proof_of_solve_safety_wit_12 : solve_safety_wit_12
-  proof_of_solve_safety_wit_22 : solve_safety_wit_22
-  proof_of_solve_safety_wit_23 : solve_safety_wit_23
-  proof_of_solve_safety_wit_39 : solve_safety_wit_39
+  proof_of_solve_safety_wit_7 : solve_safety_wit_7
+  proof_of_solve_safety_wit_9 : solve_safety_wit_9
+  proof_of_solve_safety_wit_11 : solve_safety_wit_11
+  proof_of_solve_safety_wit_13 : solve_safety_wit_13
+  proof_of_solve_safety_wit_25 : solve_safety_wit_25
+  proof_of_solve_safety_wit_26 : solve_safety_wit_26
   proof_of_solve_safety_wit_46 : solve_safety_wit_46
-  proof_of_solve_safety_wit_50 : solve_safety_wit_50
-  proof_of_solve_safety_wit_63 : solve_safety_wit_63
-  proof_of_solve_safety_wit_64 : solve_safety_wit_64
+  proof_of_solve_safety_wit_57 : solve_safety_wit_57
+  proof_of_solve_safety_wit_61 : solve_safety_wit_61
+  proof_of_solve_safety_wit_75 : solve_safety_wit_75
+  proof_of_solve_safety_wit_76 : solve_safety_wit_76
   proof_of_solve_entail_wit_1 : solve_entail_wit_1
   proof_of_solve_entail_wit_2 : solve_entail_wit_2
   proof_of_solve_entail_wit_3 : solve_entail_wit_3

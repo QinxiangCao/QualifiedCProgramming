@@ -232,6 +232,22 @@ forall (PreH1 : ((Znth i input (0 : Int)) = x)) (PreH2 : (i < n)) (PreH3 : (n = 
 
 noncomputable def solver_safety_wit_8 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
+forall (PreH1 : ((Znth i input (0 : Int)) = x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cy" ) )) # Int |-> (cy))
+  ** ((( &( "cx" ) )) # Int |-> (cx))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.undef_seg a n 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_9 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : ((Znth i input (0 : Int)) ≠ x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy)) ,
   (intArray.full a n input)
   ** ((( &( "a" ) )) # Ptr |-> (a))
@@ -245,7 +261,7 @@ forall (PreH1 : ((Znth i input (0 : Int)) ≠ x)) (PreH2 : (i < n)) (PreH3 : (n 
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : ((Znth i input (0 : Int)) ≠ x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy)) ,
   (intArray.full a n input)
@@ -261,74 +277,10 @@ forall (PreH1 : ((Znth i input (0 : Int)) ≠ x)) (PreH2 : (i < n)) (PreH3 : (n 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
-  (
-forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
-forall (PreH1 : (y = (-1))) (PreH2 : ((Znth i input (0 : Int)) ≠ x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
-  (intArray.full a n input)
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "cy" ) )) # Int |-> (cy))
-  ** ((( &( "cx" ) )) # Int |-> (cx))
-  ** ((( &( "y" ) )) # Int |-> ((Znth i input (0 : Int))))
-  ** ((( &( "x" ) )) # Int |-> (x))
-  ** (intArray.undef_seg a n 100)
-|--
-  “ ((cy + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (cy + 1)) ”
-) ∨
-(
-forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
-forall (PreH1 : (y = (-1))) (PreH2 : ((Znth i input (0 : Int)) ≠ x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
-  (intArray.full a n input)
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "cy" ) )) # Int |-> (cy))
-  ** ((( &( "cx" ) )) # Int |-> (cx))
-  ** ((( &( "y" ) )) # Int |-> ((Znth i input (0 : Int))))
-  ** ((( &( "x" ) )) # Int |-> (x))
-  ** (intArray.undef_seg a n 100)
-|--
-  “ ((cy + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (cy + 1)) ”
-)
-
-noncomputable def solver_safety_wit_10_split_goal_1 : Prop :=
-  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
-forall (PreH1 : (y = (-1))) (PreH2 : ((Znth i input (0 : Int)) ≠ x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
-  (intArray.full a n input)
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "cy" ) )) # Int |-> (cy))
-  ** ((( &( "cx" ) )) # Int |-> (cx))
-  ** ((( &( "y" ) )) # Int |-> ((Znth i input (0 : Int))))
-  ** ((( &( "x" ) )) # Int |-> (x))
-  ** (intArray.undef_seg a n 100)
-|--
-  “ ((cy + 1) <= INT_MAX) ”
-
-noncomputable def solver_safety_wit_10_split_goal_2 : Prop :=
-  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
-forall (PreH1 : (y = (-1))) (PreH2 : ((Znth i input (0 : Int)) ≠ x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
-  (intArray.full a n input)
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "cy" ) )) # Int |-> (cy))
-  ** ((( &( "cx" ) )) # Int |-> (cx))
-  ** ((( &( "y" ) )) # Int |-> ((Znth i input (0 : Int))))
-  ** ((( &( "x" ) )) # Int |-> (x))
-  ** (intArray.undef_seg a n 100)
-|--
-  “ ((INT_MIN) <= (cy + 1)) ”
-
 noncomputable def solver_safety_wit_11 : Prop :=
   (
 forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
-forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : ((Znth i input (0 : Int)) ≠ x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy)) ,
+forall (PreH1 : (y = (-1))) (PreH2 : ((Znth i input (0 : Int)) ≠ x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
   (intArray.full a n input)
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -344,7 +296,7 @@ forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : 
 ) ∨
 (
 forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
-forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : ((Znth i input (0 : Int)) ≠ x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy)) ,
+forall (PreH1 : (y = (-1))) (PreH2 : ((Znth i input (0 : Int)) ≠ x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
   (intArray.full a n input)
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -361,7 +313,7 @@ forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : 
 
 noncomputable def solver_safety_wit_11_split_goal_1 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
-forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : ((Znth i input (0 : Int)) ≠ x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy)) ,
+forall (PreH1 : (y = (-1))) (PreH2 : ((Znth i input (0 : Int)) ≠ x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
   (intArray.full a n input)
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -376,7 +328,7 @@ forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : 
 
 noncomputable def solver_safety_wit_11_split_goal_2 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
-forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : ((Znth i input (0 : Int)) ≠ x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy)) ,
+forall (PreH1 : (y = (-1))) (PreH2 : ((Znth i input (0 : Int)) ≠ x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
   (intArray.full a n input)
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -390,6 +342,102 @@ forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : 
   “ ((INT_MIN) <= (cy + 1)) ”
 
 noncomputable def solver_safety_wit_12 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
+forall (PreH1 : (y = (-1))) (PreH2 : ((Znth i input (0 : Int)) ≠ x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cy" ) )) # Int |-> (cy))
+  ** ((( &( "cx" ) )) # Int |-> (cx))
+  ** ((( &( "y" ) )) # Int |-> ((Znth i input (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.undef_seg a n 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_13 : Prop :=
+  (
+forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
+forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : ((Znth i input (0 : Int)) ≠ x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cy" ) )) # Int |-> (cy))
+  ** ((( &( "cx" ) )) # Int |-> (cx))
+  ** ((( &( "y" ) )) # Int |-> ((Znth i input (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.undef_seg a n 100)
+|--
+  “ ((cy + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (cy + 1)) ”
+) ∨
+(
+forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
+forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : ((Znth i input (0 : Int)) ≠ x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cy" ) )) # Int |-> (cy))
+  ** ((( &( "cx" ) )) # Int |-> (cx))
+  ** ((( &( "y" ) )) # Int |-> ((Znth i input (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.undef_seg a n 100)
+|--
+  “ ((cy + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (cy + 1)) ”
+)
+
+noncomputable def solver_safety_wit_13_split_goal_1 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
+forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : ((Znth i input (0 : Int)) ≠ x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cy" ) )) # Int |-> (cy))
+  ** ((( &( "cx" ) )) # Int |-> (cx))
+  ** ((( &( "y" ) )) # Int |-> ((Znth i input (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.undef_seg a n 100)
+|--
+  “ ((cy + 1) <= INT_MAX) ”
+
+noncomputable def solver_safety_wit_13_split_goal_2 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
+forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : ((Znth i input (0 : Int)) ≠ x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cy" ) )) # Int |-> (cy))
+  ** ((( &( "cx" ) )) # Int |-> (cx))
+  ** ((( &( "y" ) )) # Int |-> ((Znth i input (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.undef_seg a n 100)
+|--
+  “ ((INT_MIN) <= (cy + 1)) ”
+
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
+forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : ((Znth i input (0 : Int)) ≠ x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cy" ) )) # Int |-> (cy))
+  ** ((( &( "cx" ) )) # Int |-> (cx))
+  ** ((( &( "y" ) )) # Int |-> ((Znth i input (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.undef_seg a n 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : ((Znth i input (0 : Int)) ≠ y)) (PreH2 : (y ≠ (-1))) (PreH3 : ((Znth i input (0 : Int)) ≠ x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy)) ,
   (intArray.full a n input)
@@ -405,7 +453,7 @@ forall (PreH1 : ((Znth i input (0 : Int)) ≠ y)) (PreH2 : (y ≠ (-1))) (PreH3 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : ((Znth i input (0 : Int)) = x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy)) ,
   (intArray.full a n input)
@@ -421,7 +469,23 @@ forall (PreH1 : ((Znth i input (0 : Int)) = x)) (PreH2 : (i < n)) (PreH3 : (n = 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
+forall (PreH1 : ((Znth i input (0 : Int)) = x)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cy" ) )) # Int |-> (cy))
+  ** ((( &( "cx" ) )) # Int |-> ((cx + 1)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.undef_seg a n 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : (y = (-1))) (PreH2 : ((Znth i input (0 : Int)) ≠ x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
   (intArray.full a n input)
@@ -437,7 +501,23 @@ forall (PreH1 : (y = (-1))) (PreH2 : ((Znth i input (0 : Int)) ≠ x)) (PreH3 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
+forall (PreH1 : (y = (-1))) (PreH2 : ((Znth i input (0 : Int)) ≠ x)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cy" ) )) # Int |-> ((cy + 1)))
+  ** ((( &( "cx" ) )) # Int |-> (cx))
+  ** ((( &( "y" ) )) # Int |-> ((Znth i input (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.undef_seg a n 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : ((Znth i input (0 : Int)) ≠ x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy)) ,
   (intArray.full a n input)
@@ -453,7 +533,23 @@ forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
+forall (PreH1 : ((Znth i input (0 : Int)) = y)) (PreH2 : (y ≠ (-1))) (PreH3 : ((Znth i input (0 : Int)) ≠ x)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (input)))) (PreH6 : (2 <= n)) (PreH7 : (n <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH11 : (PaintScanState input i x y cx cy)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "cy" ) )) # Int |-> ((cy + 1)))
+  ** ((( &( "cx" ) )) # Int |-> (cx))
+  ** ((( &( "y" ) )) # Int |-> ((Znth i input (0 : Int))))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.undef_seg a n 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (input)))) (PreH3 : (2 <= n)) (PreH4 : (n <= 100)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH8 : (PaintScanState input i x y cx cy)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -468,7 +564,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (input)))) (PreH3 : (2 <
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   (
 forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : (cy ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy)) ,
@@ -500,7 +596,7 @@ forall (PreH1 : (cy ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength 
   “ ((INT_MIN) <= (cx - cy)) ”
 )
 
-noncomputable def solver_safety_wit_17_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_23_split_goal_1 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : (cy ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -514,7 +610,7 @@ forall (PreH1 : (cy ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength 
 |--
   “ ((cx - cy) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_17_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_23_split_goal_2 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : (cy ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -528,7 +624,7 @@ forall (PreH1 : (cy ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength 
 |--
   “ ((INT_MIN) <= (cx - cy)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : (cy ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (2 <= n)) (PreH5 : (n <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH9 : (PaintScanState input i x y cx cy)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -543,7 +639,7 @@ forall (PreH1 : (cy ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
   (
 forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : ((cx - cy) <= 1)) (PreH2 : (cy ≠ (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
@@ -575,7 +671,7 @@ forall (PreH1 : ((cx - cy) <= 1)) (PreH2 : (cy ≠ (0 : Int))) (PreH3 : (i >= n)
   “ ((INT_MIN) <= (cy - cx)) ”
 )
 
-noncomputable def solver_safety_wit_19_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_25_split_goal_1 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : ((cx - cy) <= 1)) (PreH2 : (cy ≠ (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -589,7 +685,7 @@ forall (PreH1 : ((cx - cy) <= 1)) (PreH2 : (cy ≠ (0 : Int))) (PreH3 : (i >= n)
 |--
   “ ((cy - cx) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_19_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_25_split_goal_2 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : ((cx - cy) <= 1)) (PreH2 : (cy ≠ (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -603,7 +699,7 @@ forall (PreH1 : ((cx - cy) <= 1)) (PreH2 : (cy ≠ (0 : Int))) (PreH3 : (i >= n)
 |--
   “ ((INT_MIN) <= (cy - cx)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (cy : Int) (cx : Int) (y : Int) (x : Int) ,
 forall (PreH1 : ((cx - cy) <= 1)) (PreH2 : (cy ≠ (0 : Int))) (PreH3 : (i >= n)) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (2 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) (PreH10 : (PaintScanState input i x y cx cy)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -640,8 +736,7 @@ forall (input : (List Int)) (n : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (input)))) (PreH2 : (2 <= ((@Zlength Int) (input)))) (PreH3 : (((@Zlength Int) (input)) <= 100)) (PreH4 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (input)))) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) ,
   TT && emp 
 |--
-  “ (PaintScanState input (0 : Int) (Znth (0 : Int) input (0 : Int)) (-1) (0 : Int) (0 : Int)) ” &&
-  “ forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000))) ”
+  “ (PaintScanState input (0 : Int) (Znth (0 : Int) input (0 : Int)) (-1) (0 : Int) (0 : Int)) ”
   &&  emp
 )
 
@@ -649,11 +744,6 @@ noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
   forall (input : (List Int)) (n : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (input)))) (PreH2 : (2 <= ((@Zlength Int) (input)))) (PreH3 : (((@Zlength Int) (input)) <= 100)) (PreH4 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (input)))) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) ,
   (PaintScanState input (0 : Int) (Znth (0 : Int) input (0 : Int)) (-1) (0 : Int) (0 : Int))
-
-noncomputable def solver_entail_wit_1_split_goal_2 : Prop :=
-  forall (input : (List Int)) (n : Int) ,
-forall (PreH1 : (n = ((@Zlength Int) (input)))) (PreH2 : (2 <= ((@Zlength Int) (input)))) (PreH3 : (((@Zlength Int) (input)) <= 100)) (PreH4 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (input)))) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))) ,
-  forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < n)) -> ((1 <= (Znth idx input (0 : Int))) ∧ ((Znth idx input (0 : Int)) <= 100000)))
 
 noncomputable def solver_entail_wit_2_1 : Prop :=
   (
@@ -976,23 +1066,29 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_6 : solver_safety_wit_6
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_safety_wit_12 : solver_safety_wit_12
-  proof_of_solver_safety_wit_13 : solver_safety_wit_13
   proof_of_solver_safety_wit_14 : solver_safety_wit_14
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17
   proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19
   proof_of_solver_safety_wit_20 : solver_safety_wit_20
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24
+  proof_of_solver_safety_wit_26 : solver_safety_wit_26
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
   proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4
   proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
-  proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
-  proof_of_solver_safety_wit_17 : solver_safety_wit_17
-  proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13
+  proof_of_solver_safety_wit_23 : solver_safety_wit_23
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1
   proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2

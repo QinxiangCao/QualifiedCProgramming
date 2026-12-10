@@ -17,7 +17,7 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 COPYING file for more details.
 *)
 
-Require Import Psatz.
+From Stdlib Require Import Psatz.
 
 Require Import Core Plus_error Mult_error Operations Sterbenz.
 Require Import Pff Pff2FlocqAux.

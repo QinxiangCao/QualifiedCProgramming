@@ -35,12 +35,7 @@ private theorem rows_split (x lo mid hi : Int) (left right : List (List Int))
     have he:mid=lo:=by simp only[Zlength_nil] at hlen;omega
     subst mid
     change Rows x lo hi right |-- (“ (lo=lo) ” && “ (([]:List (List Int))=[]) ” && emp) ** Rows x lo hi right
-    pureIntros
-    solve
-    | cancel
-    | split_pure_spatial
-      · cancel
-      · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
+    entailer!
   | cons v left ih =>
     have ht:Zlength left=mid-(lo+1):=by simp only[Zlength_cons] at hlen;omega
     change Row x lo v ** Rows x (lo+1) hi (left++right) |-- (Row x lo v ** Rows x (lo+1) mid left) ** Rows x mid hi right
@@ -55,12 +50,7 @@ private theorem rows_merge (x lo mid hi : Int) (left right : List (List Int))
     have he:mid=lo:=by simp only[Zlength_nil] at hlen;omega
     subst mid
     change (“ (lo=lo) ” && “ (([]:List (List Int))=[]) ” && emp) ** Rows x lo hi right |-- Rows x lo hi right
-    pureIntros
-    solve
-    | cancel
-    | split_pure_spatial
-      · cancel
-      · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
+    entailer!
   | cons v left ih =>
     have ht:Zlength left=mid-(lo+1):=by simp only[Zlength_cons] at hlen;omega
     change (Row x lo v ** Rows x (lo+1) mid left) ** Rows x mid hi right |-- Row x lo v ** Rows x (lo+1) hi (left++right)
@@ -108,12 +98,7 @@ private theorem row_two_split (p : Int) (row : List Int) (hlen:Zlength row=2) :
       change naive_C_Rules.store_int64 (p+0*8) a ** (naive_C_Rules.store_int64 (p+1*8) b ** (“ ((0:Int)+1+1=2) ” && “ (([]:List Int)=[]) ” && emp)) |--
         naive_C_Rules.store_int64 p a ** naive_C_Rules.store_int64 (p+8) b
       simp only[Int.zero_mul,Int.add_zero,Int.one_mul]
-      pureIntros
-      solve
-      | cancel
-      | split_pure_spatial
-        · cancel
-        · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
+      entailer!
 
 private theorem row_two_merge (p : Int) (row : List Int) (hlen:Zlength row=2) :
     naive_C_Rules.store_int64 p (Znth 0 row 0) ** naive_C_Rules.store_int64 (p+8) (Znth 1 row 0) |-- naive_C_Rules.Int64Array.full p 2 row := by
@@ -132,12 +117,7 @@ private theorem row_two_merge (p : Int) (row : List Int) (hlen:Zlength row=2) :
       change naive_C_Rules.store_int64 p a ** naive_C_Rules.store_int64 (p+8) b |--
         naive_C_Rules.store_int64 (p+0*8) a ** (naive_C_Rules.store_int64 (p+1*8) b ** (“ ((0:Int)+1+1=2) ” && “ (([]:List Int)=[]) ” && emp))
       simp only[Int.zero_mul,Int.add_zero,Int.one_mul]
-      pureIntros
-      solve
-      | cancel
-      | split_pure_spatial
-        · cancel
-        · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
+      entailer!
 
 private theorem rows_decompose (rows : List (List Int)) (bit n : Int) (hlen:Zlength rows=n) (hb:0 ≤ bit ∧ bit < n) :
     rows=sublist 0 bit rows++Znth bit rows []::sublist (bit+1) n rows := by
@@ -179,7 +159,7 @@ theorem cost_row_merge (x bit : Int) (costs : List (List Int)) (hlen:Zlength cos
   have he:=rows_decompose costs bit 30 hlen hb
   conv_rhs => rw[he]
   have hp:Zlength (sublist 0 bit costs)=bit-0:=ListLib.Zlength_sublist 0 bit costs (by omega) (show bit ≤ Zlength costs by omega)
-  sep_apply_right (rows_merge x 0 bit 30 (sublist 0 bit costs) (Znth bit costs []::sublist (bit+1) 30 costs) hp)
+  apply naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ (rows_merge x 0 bit 30 (sublist 0 bit costs) (Znth bit costs []::sublist (bit+1) 30 costs) hp)
   change _ |-- Rows x 0 bit (sublist 0 bit costs) ** (Row x bit (Znth bit costs []) ** Rows x (bit+1) 30 (sublist (bit+1) 30 costs))
   cancel
 
@@ -214,44 +194,24 @@ theorem cost_undef_head (x n : Int) (hn:0 < n) :
   simp only[Int.zero_mul,Int.add_zero,Int.one_mul,Int.sub_self]
   change (naive_C_Rules.undef_store_int64 (x+0*8) ** (naive_C_Rules.undef_store_int64 (x+1*8) ** (“ ((0:Int)+1+1=2) ” && emp))) ** _ |-- _
   simp only[Int.zero_mul,Int.add_zero,Int.one_mul]
-  pureIntros
-  solve
-  | cancel
-  | split_pure_spatial
-    · cancel
-    · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
+  entailer!
 
 theorem cost_full_empty (x : Int) : emp |-- naive_C_Rules.Int64Array2.full x 0 2 [] := by
   change emp |-- “ ((0:Int)=0) ” && “ (([]:List (List Int))=[]) ” && emp
-  pureIntros
-  solve
-  | cancel
-  | split_pure_spatial
-    · cancel
-    · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
+  entailer!
 
 theorem cost_undef_empty (x : Int) : naive_C_Rules.Int64Array2.undef_full x 0 2 |-- emp := by
   change (“ ((0:Int)=0) ” && emp) |-- emp
-  pureIntros
-  solve
-  | cancel
-  | split_pure_spatial
-    · cancel
-    · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
+  entailer!
 
 theorem cost_full_snoc (x n : Int) (rows : List (List Int)) (row : List Int) (hlen:Zlength rows=n) :
     naive_C_Rules.Int64Array2.full x n 2 rows ** naive_C_Rules.Int64Array.full (x+n*16) 2 row |--
       naive_C_Rules.Int64Array2.full x (n+1) 2 (rows++[row]) := by
   change Rows x 0 n rows ** naive_C_Rules.Int64Array.full (x+n*16) 2 row |-- Rows x 0 (n+1) (rows++[row])
   rw[←row_normalize]
-  sep_apply_right (rows_merge x 0 n (n+1) rows [row] (by omega))
+  apply naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ (rows_merge x 0 n (n+1) rows [row] (by omega))
   change _ |-- Rows x 0 n rows ** (Row x n row ** (“ (n+1=n+1) ” && “ (([]:List (List Int))=[]) ” && emp))
-  pureIntros
-  solve
-  | cancel
-  | split_pure_spatial
-    · cancel
-    · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
+  entailer!
 
 
 theorem cost_full_zero_eq (x : Int) : naive_C_Rules.Int64Array2.full x 0 2 []=naive_C_Rules.emp := by
@@ -2191,8 +2151,8 @@ theorem proof_of_solve_entail_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_
   ** (naive_C_Rules.Int64Array2.full ( &( "cost" ) ) 30 2 first_cost) := by
     intro heap hh
     exact ⟨before_2,partitioned,scratch,cost_before_2,after,scratch_after,cost_after,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hsp heap hh⟩
-  sep_apply_right hresult
-  cancel
+  apply naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ hresult
+  solve | cancel | entailer!
 
 private noncomputable def canonical_solve_return_wit_1 : Prop :=
 (
@@ -2481,8 +2441,7 @@ forall (PreH1 : (ones <= 9223372036854775807)) (PreH2 : (zeros <= 92233720368547
 )
 
 theorem proof_of_solve_partial_solve_wit_10_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solve_partial_solve_wit_10_pure := by
-  change canonical_solve_partial_solve_wit_10_pure
-  unfold canonical_solve_partial_solve_wit_10_pure
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solve_partial_solve_wit_10_pure
   right
   intro n_total a_p tmp_p capacity before cost_before l r bit partition_before partitioned partition_scratch counted_costs first_after first_scratch first_cost mid zeros p ones __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41
   have hbudget:=recursive_budget capacity bit (mid-l) (r-mid) (by omega) (by omega) (by omega)
@@ -2495,12 +2454,8 @@ theorem proof_of_solve_partial_solve_wit_10_pure : SimpleC.EE.LLM_bench.Codeforc
   have hp1 : ((((capacity + ((r - l) * (r - l))) + ((bit * ((l + zeros) - l)) * ((l + zeros) - l))) + ((((bit - 1) + 1) * (r - (l + zeros))) * (r - (l + zeros)))) <= 9223372036854775807) := by
     try rw[←H20]
     nlinarith only[hbudget,hleft,hright,hwhole,H20,H24,H25]
-  have hp2 : forall (i : Int), ((((0 : Int) <= i) ∧ (i  <  ((@Zlength Int) (first_after)))) -> (((0 : Int) <= (Znth i first_after (0 : Int))) ∧ ((Znth i first_after (0 : Int)) <= 1000000000))) := by
-    intro k hk;apply H35;omega
-
-
   intro heap hh
-  exact ⟨hp0,hp1,hp2⟩
+  exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solver_safety_wit_20 : Prop :=
 (
@@ -2634,22 +2589,19 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int))  <  (Znth (0 : Int)
 )
 
 theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_safety_wit_22 := by
-  change canonical_solver_safety_wit_22
-  unfold canonical_solver_safety_wit_22
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_safety_wit_22
   right
   intro input_values input n out_inv out_x a_p tmp_p current tmp_cells costs b inv x __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
-  have he:=signed_Lastnbits_range (1*Z.pow 2 b) 32 (by omega)
-  change -2147483648 ≤ signed_last_nbits (1*Z.pow 2 b) 32 ∧ signed_last_nbits (1*Z.pow 2 b) 32 < 2147483648 at he
-  have hp0 : ((signed_last_nbits ((1 * (Z.pow (2) (b)))) (32)) <= INT_MAX) := by
-    first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
-  have hp1 : ((INT_MIN) <= (signed_last_nbits ((1 * (Z.pow (2) (b)))) (32))) := by
-    first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
-  have hp2 : (b <= 31) := by
-    first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
-  have hp3 : ((0 : Int) <= b) := by
-    first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
+  have hl := pow_two_le 0 b (by omega) H5
+  have hu := pow_two_le b 30 H5 (by omega)
+  change 1 ≤ Z.pow 2 b at hl
+  change Z.pow 2 b ≤ 1073741824 at hu
   intro heap hh
-  exact ⟨hp0,hp1,hp2,hp3⟩
+  rw [shift_one b H5]
+  refine ⟨?_, ?_, (show (0 : Int) ≤ 1 from by decide), ?_, H5⟩
+  · change Z.pow 2 b ≤ 2147483647; omega
+  · change -2147483648 ≤ Z.pow 2 b; omega
+  · change b ≤ 31; omega
 
 private noncomputable def canonical_solver_safety_wit_24 : Prop :=
 (
@@ -2767,21 +2719,11 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (((@Zlength (Option Int)) (ce
 )
 
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_1 := by
-  change canonical_solver_entail_wit_1
-  unfold canonical_solver_entail_wit_1
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_1
   right
   intro input_values n retval cells retval_2 cells_2 H1 H2 H3 H4 H5 H6 H7 H8
-  have hi:=input_copy_init input_values cells_2
-  have hsp:
-    TT && emp
-    |-- emp := by
-    exact fun _ h=>h.2
-  have hp0 : (InputCopyPrefix input_values cells_2 (0 : Int)) := by
-    first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
-  have hp1 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  ((@Zlength (Option Int)) (cells_2)))) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000))) := by
-    intro k hk;apply H7;omega
   intro heap hh
-  exact ⟨hp0,hp1,hsp heap hh⟩
+  exact ⟨input_copy_init input_values cells, hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
 (
@@ -3041,8 +2983,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
     have he:( &( "cost" ) )+b*16+16=( &( "cost" ) )+(b+1)*16:=by omega
     simp only[Int.zero_mul,Int.add_zero,Int.one_mul,he]
     cancel
-    change _ |-- naive_C_Rules.Int64Array2.undef_full (( &( "cost" ) )+(b+1)*16) (30-b-1) 2
-    cancel
+    exact naive_C_Rules.toContext.derivable1_refl _
   have hp0 : (n = ((@Zlength Int) (input_values))) := by
     first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
   have hp1 : (1 <= n) := by
@@ -3346,9 +3287,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   ** ((out_x) # Int |->_)
     |-- “ Zlength scratch_after = Zlength input_values ” := by
     prop_apply (naive_C_Rules.IntArray.mixed_full_Zlength tmp_p (Zlength input_values) scratch_after)
-    pureIntros
-    dump_pre_spatial
-    assumption
+    entailer!
   intro heap hh
   have hscratch := hlen_resource heap hh
   change Zlength scratch_after = Zlength input_values at hscratch
@@ -3588,10 +3527,12 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) <= 9223372036854775
 )
 
 theorem proof_of_solver_entail_wit_9_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_9_1 := by
-  change canonical_solver_entail_wit_9_1
-  unfold canonical_solver_entail_wit_9_1
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_9_1
   right
   intro input_values n current tmp_cells costs b inv x __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
+  have hshift : signed_last_nbits (Z.shiftl 1 b) 32 = Z.shiftl 1 b :=
+    (signed_shift_one b ⟨H9, H10⟩).trans (shift_one b H9).symm
+  rw [← hshift]
   have h0:=cell_default costs b 0 __default H19.1.1 ⟨H9,H10⟩
   have h1:=cell_default costs b 1 __default H19.1.1 ⟨H9,H10⟩
   have hstep:=choice_step_one input_values costs b inv x ⟨H9,H10⟩ H19 (by rw[h0,h1];exact H5)
@@ -3803,12 +3744,10 @@ theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_10
   right
   intro input_values n current tmp_cells costs b inv x H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
-  have he : b = 30 := by omega
-  have hs := choice_complete_spec input_values costs inv x (by intro k hk; apply H13; omega) (he ▸ H15)
-  split_pure_spatial
-  · cancel
-  · dump_pre_spatial
-    exact hs
+  have he:b=30:=by omega
+  have hs:=choice_complete_spec input_values costs inv x (by intro k hk;apply H13;omega) (he ▸ H15)
+  intro heap hh
+  exact ⟨hs, hh.2⟩
 
 private noncomputable def canonical_solver_partial_solve_wit_5_pure : Prop :=
   (

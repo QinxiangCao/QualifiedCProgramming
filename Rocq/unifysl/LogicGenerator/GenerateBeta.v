@@ -1,6 +1,6 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Numbers.BinNums.
-Require Import Coq.PArith.BinPosDef.
+From Stdlib Require Import List.
+From Corelib Require Import BinNums.
+From Stdlib Require Import BinPosDef.
 Require Import Logic.lib.PTree.
 Require Import Logic.GeneralLogic.Base.
 Require Import Logic.GeneralLogic.ProofTheory.BasicSequentCalculus.

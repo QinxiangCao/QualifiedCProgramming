@@ -1,8 +1,6 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Strings.String.
+From Stdlib Require Import ZArith List String.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 From SimpleC.SL Require Import Mem SeparationLogic ArrayLib.
 Local Open Scope Z_scope.
 Import ListNotations.
@@ -173,7 +171,7 @@ Proof.
   intros s t. unfold IntervalOverlap. apply Z.le_max_l.
 Qed.
 
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Permutation.
 Lemma segments_bounded_znth_bounds__priority_overlap_safety_bounds :
   forall segments i default,
     SegmentsBounded segments ->

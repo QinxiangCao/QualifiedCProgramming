@@ -22,7 +22,7 @@ Proof. Admitted.
 Lemma proof_of_lengthOfLNDS_safety_wit_6 : lengthOfLNDS_safety_wit_6.
 Proof. Admitted.
 
-Lemma proof_of_lengthOfLNDS_safety_wit_8 : lengthOfLNDS_safety_wit_8.
+Lemma proof_of_lengthOfLNDS_safety_wit_7 : lengthOfLNDS_safety_wit_7.
 Proof. Admitted.
 
 Lemma proof_of_lengthOfLNDS_safety_wit_9 : lengthOfLNDS_safety_wit_9.
@@ -44,6 +44,12 @@ Lemma proof_of_lengthOfLNDS_safety_wit_14 : lengthOfLNDS_safety_wit_14.
 Proof. Admitted.
 
 Lemma proof_of_lengthOfLNDS_safety_wit_15 : lengthOfLNDS_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_lengthOfLNDS_safety_wit_16 : lengthOfLNDS_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_lengthOfLNDS_safety_wit_17 : lengthOfLNDS_safety_wit_17.
 Proof. Admitted.
 
 Lemma proof_of_lengthOfLNDS_entail_wit_9 : lengthOfLNDS_entail_wit_9.

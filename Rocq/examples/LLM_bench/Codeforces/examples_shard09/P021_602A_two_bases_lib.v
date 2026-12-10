@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -22,7 +20,7 @@ Definition Spec (bx basey : Z) (x y : list Z) (out : Z) : Prop :=
   (out=62 /\ numeral bx x > numeral basey y) \/
   (out=61 /\ numeral bx x = numeral basey y).
 
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Psatz.
 Lemma numeral_sublist_succ__numeral_arithmetic :
   forall (b i : Z) (digits : list Z),
     0 <= i < Zlength digits ->

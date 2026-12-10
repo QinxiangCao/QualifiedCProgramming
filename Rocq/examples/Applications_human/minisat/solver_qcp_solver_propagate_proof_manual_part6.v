@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import Coq.Reals.Reals.
+From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -26,7 +26,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_propagate_safety_wit_212_scan_same : solver_propagate_safety_wit_212_scan_same.
+Lemma proof_of_solver_propagate_safety_wit_248_scan_same : solver_propagate_safety_wit_248_scan_same.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  subst retval. pose proof (lit_sign_c_range candidate). rewrite signed_last_nbits_8_lit_sign. msat_manual_entailer_with ltac:(int_auto || lia).

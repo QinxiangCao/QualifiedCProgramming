@@ -344,22 +344,25 @@ Proof. Admitted.
 Lemma proof_of_order_select_safety_wit_28 : order_select_safety_wit_28.
 Proof. Admitted.
 
-Lemma proof_of_order_select_safety_wit_31 : order_select_safety_wit_31.
+Lemma proof_of_order_select_safety_wit_29 : order_select_safety_wit_29.
 Proof. Admitted.
 
 Lemma proof_of_order_select_safety_wit_32 : order_select_safety_wit_32.
 Proof. Admitted.
 
-Lemma proof_of_order_select_safety_wit_35 : order_select_safety_wit_35.
+Lemma proof_of_order_select_safety_wit_33 : order_select_safety_wit_33.
 Proof. Admitted.
 
 Lemma proof_of_order_select_safety_wit_36 : order_select_safety_wit_36.
 Proof. Admitted.
 
-Lemma proof_of_order_select_safety_wit_39 : order_select_safety_wit_39.
+Lemma proof_of_order_select_safety_wit_37 : order_select_safety_wit_37.
 Proof. Admitted.
 
 Lemma proof_of_order_select_safety_wit_40 : order_select_safety_wit_40.
+Proof. Admitted.
+
+Lemma proof_of_order_select_safety_wit_41 : order_select_safety_wit_41.
 Proof. Admitted.
 
 Lemma proof_of_order_select_entail_wit_1 : order_select_entail_wit_1.
@@ -545,6 +548,9 @@ Proof. Admitted.
 Lemma proof_of_act_var_rescale_safety_wit_4 : act_var_rescale_safety_wit_4.
 Proof. Admitted.
 
+Lemma proof_of_act_var_rescale_safety_wit_5 : act_var_rescale_safety_wit_5.
+Proof. Admitted.
+
 Lemma proof_of_act_var_rescale_return_wit_1 : act_var_rescale_return_wit_1.
 Proof. Admitted.
 
@@ -582,6 +588,9 @@ Lemma proof_of_act_clause_rescale_safety_wit_1 : act_clause_rescale_safety_wit_1
 Proof. Admitted.
 
 Lemma proof_of_act_clause_rescale_safety_wit_2 : act_clause_rescale_safety_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_act_clause_rescale_safety_wit_3 : act_clause_rescale_safety_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_act_clause_rescale_entail_wit_1 : act_clause_rescale_entail_wit_1.
@@ -765,6 +774,9 @@ Lemma proof_of_clause_new_safety_wit_44 : clause_new_safety_wit_44.
 Proof. Admitted.
 
 Lemma proof_of_clause_new_safety_wit_45 : clause_new_safety_wit_45.
+Proof. Admitted.
+
+Lemma proof_of_clause_new_safety_wit_46 : clause_new_safety_wit_46.
 Proof. Admitted.
 
 Lemma proof_of_clause_new_partial_solve_wit_1 : clause_new_partial_solve_wit_1.
@@ -971,6 +983,18 @@ Proof. Admitted.
 Lemma proof_of_clause_remove_safety_wit_22 : clause_remove_safety_wit_22.
 Proof. Admitted.
 
+Lemma proof_of_clause_remove_safety_wit_23 : clause_remove_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_clause_remove_safety_wit_24 : clause_remove_safety_wit_24.
+Proof. Admitted.
+
+Lemma proof_of_clause_remove_safety_wit_25 : clause_remove_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_clause_remove_safety_wit_26 : clause_remove_safety_wit_26.
+Proof. Admitted.
+
 Lemma proof_of_clause_remove_partial_solve_wit_1 : clause_remove_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -1109,6 +1133,12 @@ Proof. Admitted.
 Lemma proof_of_clause_simplify_safety_wit_9 : clause_simplify_safety_wit_9.
 Proof. Admitted.
 
+Lemma proof_of_clause_simplify_safety_wit_11 : clause_simplify_safety_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_clause_simplify_safety_wit_13 : clause_simplify_safety_wit_13.
+Proof. Admitted.
+
 Lemma proof_of_clause_simplify_entail_wit_2_1 : clause_simplify_entail_wit_2_1.
 Proof. Admitted.
 
@@ -1238,16 +1268,37 @@ Proof. Admitted.
 Lemma proof_of_solver_reducedb_safety_wit_7 : solver_reducedb_safety_wit_7.
 Proof. Admitted.
 
-Lemma proof_of_solver_reducedb_safety_wit_9 : solver_reducedb_safety_wit_9.
+Lemma proof_of_solver_reducedb_safety_wit_8 : solver_reducedb_safety_wit_8.
 Proof. Admitted.
 
-Lemma proof_of_solver_reducedb_safety_wit_10 : solver_reducedb_safety_wit_10.
+Lemma proof_of_solver_reducedb_safety_wit_9 : solver_reducedb_safety_wit_9.
 Proof. Admitted.
 
 Lemma proof_of_solver_reducedb_safety_wit_11 : solver_reducedb_safety_wit_11.
 Proof. Admitted.
 
 Lemma proof_of_solver_reducedb_safety_wit_12 : solver_reducedb_safety_wit_12.
+Proof. Admitted.
+
+Lemma proof_of_solver_reducedb_safety_wit_13 : solver_reducedb_safety_wit_13.
+Proof. Admitted.
+
+Lemma proof_of_solver_reducedb_safety_wit_14 : solver_reducedb_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_solver_reducedb_safety_wit_15 : solver_reducedb_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_solver_reducedb_safety_wit_16 : solver_reducedb_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_solver_reducedb_safety_wit_17 : solver_reducedb_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_solver_reducedb_safety_wit_18 : solver_reducedb_safety_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_solver_reducedb_safety_wit_20 : solver_reducedb_safety_wit_20.
 Proof. Admitted.
 
 Lemma proof_of_solver_reducedb_partial_solve_wit_1 : solver_reducedb_partial_solve_wit_1.
@@ -1430,6 +1481,15 @@ Proof. Admitted.
 Lemma proof_of_selectionsort_safety_wit_9 : selectionsort_safety_wit_9.
 Proof. Admitted.
 
+Lemma proof_of_selectionsort_safety_wit_10 : selectionsort_safety_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_selectionsort_safety_wit_11 : selectionsort_safety_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_selectionsort_safety_wit_12 : selectionsort_safety_wit_12.
+Proof. Admitted.
+
 Lemma proof_of_selectionsort_partial_solve_wit_1 : selectionsort_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -1482,6 +1542,18 @@ Lemma proof_of_sortrnd_safety_wit_10 : sortrnd_safety_wit_10.
 Proof. Admitted.
 
 Lemma proof_of_sortrnd_safety_wit_11 : sortrnd_safety_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_sortrnd_safety_wit_12 : sortrnd_safety_wit_12.
+Proof. Admitted.
+
+Lemma proof_of_sortrnd_safety_wit_13 : sortrnd_safety_wit_13.
+Proof. Admitted.
+
+Lemma proof_of_sortrnd_safety_wit_14 : sortrnd_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_sortrnd_safety_wit_15 : sortrnd_safety_wit_15.
 Proof. Admitted.
 
 Lemma proof_of_sortrnd_entail_wit_8 : sortrnd_entail_wit_8.

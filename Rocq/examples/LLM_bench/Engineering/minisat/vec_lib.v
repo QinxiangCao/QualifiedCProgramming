@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Strings.String.
+From Stdlib Require Import ZArith List String.
 From compcert.lib Require Import Integers.
 From AUXLib Require Import ListLib.
 From SimpleC.SL Require Import Mem SeparationLogic ArrayLib.
@@ -108,7 +106,7 @@ Definition vecp_shell (v : addr) : Assertion :=
    &(v # "vecp_t" ->ₛ "cap") # Int |->_ **
    &(v # "vecp_t" ->ₛ "ptr") # Ptr |->_).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma veci_buffer_truncate__resize_prefix :
   forall (buf : addr) (xs : list Z) (cap k : Z),
     0 <= k <= Zlength xs ->

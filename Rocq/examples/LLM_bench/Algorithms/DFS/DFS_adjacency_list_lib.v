@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Strings.String.
+From Stdlib Require Import ZArith List String.
 From AUXLib Require Import ListLib.
 From SimpleC.SL Require Import Mem SeparationLogic.
 From SimpleC.EE.LLM_bench.Algorithms.DFS Require Export concrete_graphs.
@@ -191,7 +189,7 @@ Definition visited
 
 End DFSAdjacencyList.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma visited_values_after_visit__execution_representation :
   forall g values before u,
     ZSimpleGraph.visited_values g values before ->

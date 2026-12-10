@@ -106,6 +106,9 @@ Proof. Admitted.
 Lemma proof_of_sll_length_safety_wit_1 : sll_length_safety_wit_1.
 Proof. Admitted.
 
+Lemma proof_of_sll_length_safety_wit_2 : sll_length_safety_wit_2.
+Proof. Admitted.
+
 Lemma proof_of_sll_length_partial_solve_wit_1 : sll_length_partial_solve_wit_1.
 Proof. Admitted.
 

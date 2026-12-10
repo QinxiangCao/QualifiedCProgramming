@@ -19,6 +19,9 @@ theorem proof_of_dfs_adjacency_matrix_safety_wit_6 : SimpleC.EE.LLM_bench.Algori
 theorem proof_of_dfs_adjacency_matrix_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_goal.dfs_adjacency_matrix_safety_wit_7 := by
   sorry
 
+theorem proof_of_dfs_adjacency_matrix_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_goal.dfs_adjacency_matrix_safety_wit_8 := by
+  sorry
+
 theorem proof_of_dfs_adjacency_matrix_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_goal.dfs_adjacency_matrix_partial_solve_wit_1 := by
   sorry
 

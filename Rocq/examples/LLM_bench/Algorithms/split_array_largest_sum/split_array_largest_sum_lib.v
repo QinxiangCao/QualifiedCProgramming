@@ -1,7 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import ZArith Bool List Lia.
 From AUXLib Require Import ListLib.
 From MaxMinLib Require Import MaxMin Interface.
 
@@ -1152,7 +1149,7 @@ Proof.
 Qed.
 
 
-Require Import Coq.Relations.Relation_Operators.
+From Stdlib Require Import Relation_Operators.
 Require Import AUXLib.MonotonicList.
 
 Definition SplitFeasible (l : list Z) (m cap : Z) : Prop :=

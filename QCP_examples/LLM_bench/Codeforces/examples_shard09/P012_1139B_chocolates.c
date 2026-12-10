@@ -1,3 +1,5 @@
+/*@ Import Isabelle imports P012_1139B_chocolates_lib */
+
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P012_1139B_chocolates_lib
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P012_1139B_chocolates_lib

@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SumLib.ZRect.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
@@ -251,10 +249,7 @@ Definition ExtractionFrameItems
    below deliberately expose the finite-cardinality argument in the case
    library: the generated VC can apply the final theorem directly instead of
    rebuilding the old-prefix/new-run partition. *)
-Require Import Coq.micromega.Lia.
-Require Import Coq.Logic.FunctionalExtensionality.
-Require Import Coq.Logic.PropExtensionality.
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Lia FunctionalExtensionality PropExtensionality Ring.
 
 Lemma set_card_Z_rect_filter_as_nested_sum__count_result :
   forall (xl xh yl yh : Z) (P : Z * Z -> Prop),
@@ -1561,7 +1556,7 @@ Proof.
   - rewrite SumLib.Sum.sum_add. reflexivity.
 Qed.
 
-Require Import Coq.Logic.ProofIrrelevance.
+From Stdlib Require Import ProofIrrelevance.
 
 Lemma set_card_bijection__classification :
   forall {A B : Type} (P : A -> Prop) (Q : B -> Prop)
@@ -1820,7 +1815,7 @@ Proof.
     unfold HorizontalEntry in Hq. destruct Hq as [_ [_ [_ ->]]]. exact Hneq.
 Qed.
 
-Require Import Coq.Logic.ClassicalEpsilon.
+From Stdlib Require Import ClassicalEpsilon.
 
 Lemma mono_inc_Znth_injective__classification :
   forall l i j,

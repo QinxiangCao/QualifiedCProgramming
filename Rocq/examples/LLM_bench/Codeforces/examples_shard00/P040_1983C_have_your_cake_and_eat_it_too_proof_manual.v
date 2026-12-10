@@ -30,7 +30,7 @@ Proof.
   - Goal_apply proof_of_try_order_safety_wit_11_split_goal_2.
 Qed.
 
-Lemma proof_of_try_order_safety_wit_20_split_goal_1 : try_order_safety_wit_20_split_goal_1.
+Lemma proof_of_try_order_safety_wit_23_split_goal_1 : try_order_safety_wit_23_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH6 who i ltac:(lia)).
@@ -38,7 +38,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_try_order_safety_wit_20_split_goal_2 : try_order_safety_wit_20_split_goal_2.
+Lemma proof_of_try_order_safety_wit_23_split_goal_2 : try_order_safety_wit_23_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH6 who i ltac:(lia)).
@@ -46,11 +46,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_try_order_safety_wit_20 : try_order_safety_wit_20.
+Lemma proof_of_try_order_safety_wit_23 : try_order_safety_wit_23.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_try_order_safety_wit_20_split_goal_1.
-  - Goal_apply proof_of_try_order_safety_wit_20_split_goal_2.
+  - Goal_apply proof_of_try_order_safety_wit_23_split_goal_1.
+  - Goal_apply proof_of_try_order_safety_wit_23_split_goal_2.
 Qed.
 
 Lemma proof_of_try_order_entail_wit_1_split_goal_1 : try_order_entail_wit_1_split_goal_1.
@@ -946,7 +946,7 @@ Proof.
   - split_pures; dump_pre_spatial; try lia; try assumption.
 Qed.
 
-Lemma proof_of_solver_safety_wit_23_split_goal_1 : solver_safety_wit_23_split_goal_1.
+Lemma proof_of_solver_safety_wit_24_split_goal_1 : solver_safety_wit_24_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH6 0 i ltac:(lia)).
@@ -955,7 +955,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_23_split_goal_2 : solver_safety_wit_23_split_goal_2.
+Lemma proof_of_solver_safety_wit_24_split_goal_2 : solver_safety_wit_24_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH6 0 i ltac:(lia)).
@@ -964,11 +964,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_23 : solver_safety_wit_23.
+Lemma proof_of_solver_safety_wit_24 : solver_safety_wit_24.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_23_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_23_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_24_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_24_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.

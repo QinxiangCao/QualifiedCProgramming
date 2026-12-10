@@ -1,6 +1,7 @@
-(coq.theory
+(rocq.theory
  (name SimpleC.EE.LLM_bench.Engineering)
  (theories
+  Stdlib
   Algorithms
   AUXLib
   FP

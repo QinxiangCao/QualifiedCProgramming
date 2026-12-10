@@ -18,8 +18,7 @@ COPYING file for more details.
 *)
 
 (** Helper for detecting the version of Flocq *)
-From Coq Require Import BinNat.
-From Coq Require Import Ascii String.
+From Stdlib Require Import BinNat Ascii String.
 
 Definition Flocq_version := Eval vm_compute in
   let fix parse s major minor :=

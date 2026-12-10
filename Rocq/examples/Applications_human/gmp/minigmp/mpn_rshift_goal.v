@@ -7,6 +7,65 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpn_rshift.
+Definition shifted : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32], u32)%ctype :=
+  fun F =>
+ALL (l_up: (@list Z)),
+ALL (off: Z),
+HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
+  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) =>
+  (“ (n > 0) ”
+  &&  “ ((n + off ) <= INT_MAX) ”
+  &&  “ (off >= 0) ”
+  &&  “ (1 <= cnt) ”
+  &&  “ (cnt < 32) ”
+  &&  “ (up = (rp + (off * sizeof(UINT)))) ”
+  &&  “ (((@Zlength Z) (l_up)) = (n + off )) ”
+  &&  “ (list_within_bound UINT_MOD l_up ) ”
+  &&  (UIntArray.full rp (n + off ) l_up )))
+  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) retval =>
+  (EX (l_out: (@list Z)) ,
+  “ (((@Zlength Z) (l_out)) = n) ”
+  &&  “ (list_within_bound UINT_MOD l_out ) ”
+  &&  “ (retval = (unsigned_last_nbits ((((@Znth Z) (off) (l_up) (0)) * (Z.pow (2) ((32 - cnt ))) )) (32))) ”
+  &&  “ ((list_to_Z (UINT_MOD) (((@sublist Z) (off) ((off + n )) (l_up)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) ((32 - cnt ))) ) )) ”
+  &&  (UIntArray.seg rp 0 n l_out )
+  **  (UIntArray.seg rp n (n + off ) ((@sublist Z) (n) ((n + off )) (l_up)) )))
+  F.
+Definition inplace : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32], u32)%ctype :=
+  fun F =>
+ALL (l_up: (@list Z)),
+HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
+  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) =>
+  (“ (rp = up) ”
+  &&  “ (n > 0) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (1 <= cnt) ”
+  &&  “ (cnt < 32) ”
+  &&  “ (((@Zlength Z) (l_up)) = n) ”
+  &&  “ (list_within_bound UINT_MOD l_up ) ”
+  &&  (UIntArray.full up n l_up )))
+  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) retval =>
+  (EX (l_out: (@list Z)) ,
+  “ (((@Zlength Z) (l_out)) = n) ”
+  &&  “ (list_within_bound UINT_MOD l_out ) ”
+  &&  “ (retval = (unsigned_last_nbits ((((@Znth Z) (0) (l_up) (0)) * (Z.pow (2) ((32 - cnt ))) )) (32))) ”
+  &&  “ ((list_to_Z (UINT_MOD) (l_up)) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) ((32 - cnt ))) ) )) ”
+  &&  (UIntArray.full rp n l_out )))
+  F.
+End mpn_rshift.
+End Specs.
+
+Module FnPtrSpec.
+Module mpn_rshift.
+Definition shifted : Assertion :=
+  func_ptr_spec ( &( "mpn_rshift" ) ) Specs.mpn_rshift.shifted.
+Definition inplace : Assertion :=
+  func_ptr_spec ( &( "mpn_rshift" ) ) Specs.mpn_rshift.inplace.
+End mpn_rshift.
+End FnPtrSpec.
+
 (*----- Function mpn_rshift -----*)
 
 Definition mpn_rshift_safety_wit_1 :=
@@ -47,6 +106,24 @@ Definition mpn_rshift_safety_wit_3 :=
 forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z)  (PreH1 : (up = (rp + (off * sizeof(UINT))))) (PreH2 : (n > 0)) (PreH3 : ((n + off ) <= INT_MAX)) (PreH4 : (off >= 0)) (PreH5 : (1 <= cnt)) (PreH6 : (cnt < 32)) (PreH7 : (up = (rp + (off * sizeof(UINT))))) (PreH8 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH9 : (list_within_bound UINT_MOD l_up )),
   (UIntArray.seg up 0 1 ((@sublist Z) (off) ((off + 1 )) (l_up)) )
   **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "up" ) )) # Ptr  |-> up)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # UInt  |-> cnt)
+  **  (UIntArray.seg rp 0 off ((@sublist Z) (0) (off) (l_up)) )
+  **  (UIntArray.seg rp (off + 1 ) (n + off ) ((@sublist Z) ((off + 1 )) ((n + off )) (l_up)) )
+  **  ((( &( "retval" ) )) # UInt  |->_)
+  **  ((( &( "tnc" ) )) # UInt  |-> (32 - cnt ))
+  **  ((( &( "low_limb" ) )) # UInt  |->_)
+  **  ((( &( "high_limb" ) )) # UInt  |-> (Znth (0 - 0 ) ((@sublist Z) (off) ((off + 1 )) (l_up)) 0))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_rshift_safety_wit_4 :=
+forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z)  (PreH1 : (up = (rp + (off * sizeof(UINT))))) (PreH2 : (n > 0)) (PreH3 : ((n + off ) <= INT_MAX)) (PreH4 : (off >= 0)) (PreH5 : (1 <= cnt)) (PreH6 : (cnt < 32)) (PreH7 : (up = (rp + (off * sizeof(UINT))))) (PreH8 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH9 : (list_within_bound UINT_MOD l_up )),
+  (UIntArray.seg up 0 1 ((@sublist Z) (off) ((off + 1 )) (l_up)) )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
   **  ((( &( "up" ) )) # Ptr  |-> (up + (1 * sizeof(UINT))))
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "cnt" ) )) # UInt  |-> cnt)
@@ -61,7 +138,7 @@ forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z)  (PreH1 : (up 
   &&  “ (0 <= (32 - cnt )) ”
 .
 
-Definition mpn_rshift_safety_wit_4 :=
+Definition mpn_rshift_safety_wit_5 :=
 forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z)  (PreH1 : (up = (rp + (off * sizeof(UINT))))) (PreH2 : (n > 0)) (PreH3 : ((n + off ) <= INT_MAX)) (PreH4 : (off >= 0)) (PreH5 : (1 <= cnt)) (PreH6 : (cnt < 32)) (PreH7 : (up = (rp + (off * sizeof(UINT))))) (PreH8 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH9 : (list_within_bound UINT_MOD l_up )),
   (UIntArray.seg up 0 1 ((@sublist Z) (off) ((off + 1 )) (l_up)) )
   **  ((( &( "rp" ) )) # Ptr  |-> rp)
@@ -79,7 +156,7 @@ forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z)  (PreH1 : (up 
   &&  “ (0 <= cnt) ”
 .
 
-Definition mpn_rshift_safety_wit_5 :=
+Definition mpn_rshift_safety_wit_6 :=
 forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z)  (PreH1 : (up = (rp + (off * sizeof(UINT))))) (PreH2 : (n > 0)) (PreH3 : ((n + off ) <= INT_MAX)) (PreH4 : (off >= 0)) (PreH5 : (1 <= cnt)) (PreH6 : (cnt < 32)) (PreH7 : (up = (rp + (off * sizeof(UINT))))) (PreH8 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH9 : (list_within_bound UINT_MOD l_up )),
   (UIntArray.seg up 0 1 ((@sublist Z) (off) ((off + 1 )) (l_up)) )
   **  ((( &( "rp" ) )) # Ptr  |-> rp)
@@ -97,7 +174,25 @@ forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z)  (PreH1 : (up 
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition mpn_rshift_safety_wit_6 :=
+Definition mpn_rshift_safety_wit_7 :=
+forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z)  (PreH1 : (up = (rp + (off * sizeof(UINT))))) (PreH2 : (n > 0)) (PreH3 : ((n + off ) <= INT_MAX)) (PreH4 : (off >= 0)) (PreH5 : (1 <= cnt)) (PreH6 : (cnt < 32)) (PreH7 : (up = (rp + (off * sizeof(UINT))))) (PreH8 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH9 : (list_within_bound UINT_MOD l_up )),
+  (UIntArray.seg up 0 1 ((@sublist Z) (off) ((off + 1 )) (l_up)) )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "up" ) )) # Ptr  |-> (up + (1 * sizeof(UINT))))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # UInt  |-> cnt)
+  **  (UIntArray.seg rp 0 off ((@sublist Z) (0) (off) (l_up)) )
+  **  (UIntArray.seg rp (off + 1 ) (n + off ) ((@sublist Z) ((off + 1 )) ((n + off )) (l_up)) )
+  **  ((( &( "retval" ) )) # UInt  |-> (unsigned_last_nbits ((Z.shiftl (Znth (0 - 0 ) ((@sublist Z) (off) ((off + 1 )) (l_up)) 0) (32 - cnt ))) (32)))
+  **  ((( &( "tnc" ) )) # UInt  |-> (32 - cnt ))
+  **  ((( &( "low_limb" ) )) # UInt  |-> (Z.shiftr (Znth (0 - 0 ) ((@sublist Z) (off) ((off + 1 )) (l_up)) 0) cnt))
+  **  ((( &( "high_limb" ) )) # UInt  |-> (Znth (0 - 0 ) ((@sublist Z) (off) ((off + 1 )) (l_up)) 0))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_rshift_safety_wit_8 :=
 forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done: (@list Z)) (rp_2: Z) (up_2: Z) (n_2: Z) (tnc: Z) (high_limb: Z) (low_limb: Z) (retval: Z)  (PreH1 : (rp_2 = (rp + (i * sizeof(UINT))))) (PreH2 : (up_2 = (up + ((i + 1 ) * sizeof(UINT))))) (PreH3 : (n_2 = ((n - i ) - 1 ))) (PreH4 : (off >= 0)) (PreH5 : (n > 0)) (PreH6 : ((n + off ) <= INT_MAX)) (PreH7 : (1 <= cnt)) (PreH8 : (cnt < 32)) (PreH9 : (tnc = (32 - cnt ))) (PreH10 : (up = (rp + (off * sizeof(UINT))))) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH14 : (((@Zlength Z) (l_done)) = i)) (PreH15 : (list_within_bound UINT_MOD l_up )) (PreH16 : (list_within_bound UINT_MOD l_done )) (PreH17 : (high_limb = ((@Znth Z) ((off + i )) (l_up) (0)))) (PreH18 : (low_limb = (((@Znth Z) ((off + i )) (l_up) (0)) ÷ (Z.pow (2) (cnt)) ))) (PreH19 : (retval = (unsigned_last_nbits ((((@Znth Z) (off) (l_up) (0)) * (Z.pow (2) (tnc)) )) (32)))) (PreH20 : ((list_to_Z (UINT_MOD) (((@sublist Z) (off) (((off + i ) + 1 )) (l_up)))) = ((((list_to_Z (UINT_MOD) (l_done)) + (low_limb * (Z.pow (UINT_MOD) (i)) ) ) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) (tnc)) ) ))),
   ((( &( "rp" ) )) # Ptr  |-> rp_2)
   **  ((( &( "up" ) )) # Ptr  |-> up_2)
@@ -114,7 +209,7 @@ forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition mpn_rshift_safety_wit_7 :=
+Definition mpn_rshift_safety_wit_9 :=
 forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done: (@list Z)) (rp_2: Z) (up_2: Z) (n_2: Z) (tnc: Z) (high_limb: Z) (low_limb: Z) (retval: Z)  (PreH1 : (rp_2 = (rp + (i * sizeof(UINT))))) (PreH2 : (up_2 = (up + ((i + 1 ) * sizeof(UINT))))) (PreH3 : (up = (rp + (off * sizeof(UINT))))) (PreH4 : (n_2 = ((n - i ) - 1 ))) (PreH5 : (n_2 <> 0)) (PreH6 : (off >= 0)) (PreH7 : (n > 0)) (PreH8 : ((n + off ) <= INT_MAX)) (PreH9 : (1 <= cnt)) (PreH10 : (cnt < 32)) (PreH11 : (tnc = (32 - cnt ))) (PreH12 : (0 <= i)) (PreH13 : ((i + 1 ) < n)) (PreH14 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH15 : (((@Zlength Z) (l_done)) = i)) (PreH16 : (list_within_bound UINT_MOD l_up )) (PreH17 : (list_within_bound UINT_MOD l_done )) (PreH18 : (high_limb = ((@Znth Z) ((off + i )) (l_up) (0)))) (PreH19 : (low_limb = (((@Znth Z) ((off + i )) (l_up) (0)) ÷ (Z.pow (2) (cnt)) ))) (PreH20 : (retval = (unsigned_last_nbits ((((@Znth Z) (off) (l_up) (0)) * (Z.pow (2) (tnc)) )) (32)))) (PreH21 : ((list_to_Z (UINT_MOD) (((@sublist Z) (off) (((off + i ) + 1 )) (l_up)))) = ((((list_to_Z (UINT_MOD) (l_done)) + (low_limb * (Z.pow (UINT_MOD) (i)) ) ) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) (tnc)) ) ))),
   ((( &( "rp" ) )) # Ptr  |-> rp_2)
   **  ((( &( "up" ) )) # Ptr  |-> up_2)
@@ -134,7 +229,27 @@ forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition mpn_rshift_safety_wit_8 :=
+Definition mpn_rshift_safety_wit_10 :=
+forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done: (@list Z)) (rp_2: Z) (up_2: Z) (n_2: Z) (tnc: Z) (high_limb: Z) (low_limb: Z) (retval: Z)  (PreH1 : (rp_2 = (rp + (i * sizeof(UINT))))) (PreH2 : (up_2 = (up + ((i + 1 ) * sizeof(UINT))))) (PreH3 : (up = (rp + (off * sizeof(UINT))))) (PreH4 : (n_2 = ((n - i ) - 1 ))) (PreH5 : (n_2 <> 0)) (PreH6 : (off >= 0)) (PreH7 : (n > 0)) (PreH8 : ((n + off ) <= INT_MAX)) (PreH9 : (1 <= cnt)) (PreH10 : (cnt < 32)) (PreH11 : (tnc = (32 - cnt ))) (PreH12 : (0 <= i)) (PreH13 : ((i + 1 ) < n)) (PreH14 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH15 : (((@Zlength Z) (l_done)) = i)) (PreH16 : (list_within_bound UINT_MOD l_up )) (PreH17 : (list_within_bound UINT_MOD l_done )) (PreH18 : (high_limb = ((@Znth Z) ((off + i )) (l_up) (0)))) (PreH19 : (low_limb = (((@Znth Z) ((off + i )) (l_up) (0)) ÷ (Z.pow (2) (cnt)) ))) (PreH20 : (retval = (unsigned_last_nbits ((((@Znth Z) (off) (l_up) (0)) * (Z.pow (2) (tnc)) )) (32)))) (PreH21 : ((list_to_Z (UINT_MOD) (((@sublist Z) (off) (((off + i ) + 1 )) (l_up)))) = ((((list_to_Z (UINT_MOD) (l_done)) + (low_limb * (Z.pow (UINT_MOD) (i)) ) ) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) (tnc)) ) ))),
+  (UIntArray.seg up_2 0 1 ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp_2)
+  **  ((( &( "up" ) )) # Ptr  |-> up_2)
+  **  ((( &( "n" ) )) # Int  |-> n_2)
+  **  ((( &( "cnt" ) )) # UInt  |-> cnt)
+  **  ((( &( "tnc" ) )) # UInt  |-> tnc)
+  **  ((( &( "high_limb" ) )) # UInt  |-> (Znth (0 - 0 ) ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) 0))
+  **  ((( &( "low_limb" ) )) # UInt  |-> low_limb)
+  **  ((( &( "retval" ) )) # UInt  |-> retval)
+  **  (UIntArray.seg rp 0 i l_done )
+  **  (UIntArray.seg rp_2 0 1 ((@sublist Z) (i) ((i + 1 )) (l_up)) )
+  **  (UIntArray.seg rp (i + 1 ) ((off + i ) + 1 ) ((@sublist Z) ((i + 1 )) (((off + i ) + 1 )) (l_up)) )
+  **  (UIntArray.seg rp ((off + i ) + 2 ) (n + off ) ((@sublist Z) (((off + i ) + 2 )) ((n + off )) (l_up)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_rshift_safety_wit_11 :=
 forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done: (@list Z)) (rp_2: Z) (up_2: Z) (n_2: Z) (tnc: Z) (high_limb: Z) (low_limb: Z) (retval: Z)  (PreH1 : (rp_2 = (rp + (i * sizeof(UINT))))) (PreH2 : (up_2 = (up + ((i + 1 ) * sizeof(UINT))))) (PreH3 : (up = (rp + (off * sizeof(UINT))))) (PreH4 : (n_2 = ((n - i ) - 1 ))) (PreH5 : (n_2 <> 0)) (PreH6 : (off >= 0)) (PreH7 : (n > 0)) (PreH8 : ((n + off ) <= INT_MAX)) (PreH9 : (1 <= cnt)) (PreH10 : (cnt < 32)) (PreH11 : (tnc = (32 - cnt ))) (PreH12 : (0 <= i)) (PreH13 : ((i + 1 ) < n)) (PreH14 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH15 : (((@Zlength Z) (l_done)) = i)) (PreH16 : (list_within_bound UINT_MOD l_up )) (PreH17 : (list_within_bound UINT_MOD l_done )) (PreH18 : (high_limb = ((@Znth Z) ((off + i )) (l_up) (0)))) (PreH19 : (low_limb = (((@Znth Z) ((off + i )) (l_up) (0)) ÷ (Z.pow (2) (cnt)) ))) (PreH20 : (retval = (unsigned_last_nbits ((((@Znth Z) (off) (l_up) (0)) * (Z.pow (2) (tnc)) )) (32)))) (PreH21 : ((list_to_Z (UINT_MOD) (((@sublist Z) (off) (((off + i ) + 1 )) (l_up)))) = ((((list_to_Z (UINT_MOD) (l_done)) + (low_limb * (Z.pow (UINT_MOD) (i)) ) ) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) (tnc)) ) ))),
   (UIntArray.seg up_2 0 1 ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) )
   **  ((( &( "rp" ) )) # Ptr  |-> rp_2)
@@ -154,7 +269,7 @@ forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition mpn_rshift_safety_wit_9 :=
+Definition mpn_rshift_safety_wit_12 :=
 forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done: (@list Z)) (rp_2: Z) (up_2: Z) (n_2: Z) (tnc: Z) (high_limb: Z) (low_limb: Z) (retval: Z)  (PreH1 : (rp_2 = (rp + (i * sizeof(UINT))))) (PreH2 : (up_2 = (up + ((i + 1 ) * sizeof(UINT))))) (PreH3 : (up = (rp + (off * sizeof(UINT))))) (PreH4 : (n_2 = ((n - i ) - 1 ))) (PreH5 : (n_2 <> 0)) (PreH6 : (off >= 0)) (PreH7 : (n > 0)) (PreH8 : ((n + off ) <= INT_MAX)) (PreH9 : (1 <= cnt)) (PreH10 : (cnt < 32)) (PreH11 : (tnc = (32 - cnt ))) (PreH12 : (0 <= i)) (PreH13 : ((i + 1 ) < n)) (PreH14 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH15 : (((@Zlength Z) (l_done)) = i)) (PreH16 : (list_within_bound UINT_MOD l_up )) (PreH17 : (list_within_bound UINT_MOD l_done )) (PreH18 : (high_limb = ((@Znth Z) ((off + i )) (l_up) (0)))) (PreH19 : (low_limb = (((@Znth Z) ((off + i )) (l_up) (0)) ÷ (Z.pow (2) (cnt)) ))) (PreH20 : (retval = (unsigned_last_nbits ((((@Znth Z) (off) (l_up) (0)) * (Z.pow (2) (tnc)) )) (32)))) (PreH21 : ((list_to_Z (UINT_MOD) (((@sublist Z) (off) (((off + i ) + 1 )) (l_up)))) = ((((list_to_Z (UINT_MOD) (l_done)) + (low_limb * (Z.pow (UINT_MOD) (i)) ) ) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) (tnc)) ) ))),
   (UIntArray.seg up_2 0 1 ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) )
   **  ((( &( "rp" ) )) # Ptr  |-> rp_2)
@@ -174,7 +289,27 @@ forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done
   &&  “ (0 <= tnc) ”
 .
 
-Definition mpn_rshift_safety_wit_10 :=
+Definition mpn_rshift_safety_wit_13 :=
+forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done: (@list Z)) (rp_2: Z) (up_2: Z) (n_2: Z) (tnc: Z) (high_limb: Z) (low_limb: Z) (retval: Z)  (PreH1 : (rp_2 = (rp + (i * sizeof(UINT))))) (PreH2 : (up_2 = (up + ((i + 1 ) * sizeof(UINT))))) (PreH3 : (up = (rp + (off * sizeof(UINT))))) (PreH4 : (n_2 = ((n - i ) - 1 ))) (PreH5 : (n_2 <> 0)) (PreH6 : (off >= 0)) (PreH7 : (n > 0)) (PreH8 : ((n + off ) <= INT_MAX)) (PreH9 : (1 <= cnt)) (PreH10 : (cnt < 32)) (PreH11 : (tnc = (32 - cnt ))) (PreH12 : (0 <= i)) (PreH13 : ((i + 1 ) < n)) (PreH14 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH15 : (((@Zlength Z) (l_done)) = i)) (PreH16 : (list_within_bound UINT_MOD l_up )) (PreH17 : (list_within_bound UINT_MOD l_done )) (PreH18 : (high_limb = ((@Znth Z) ((off + i )) (l_up) (0)))) (PreH19 : (low_limb = (((@Znth Z) ((off + i )) (l_up) (0)) ÷ (Z.pow (2) (cnt)) ))) (PreH20 : (retval = (unsigned_last_nbits ((((@Znth Z) (off) (l_up) (0)) * (Z.pow (2) (tnc)) )) (32)))) (PreH21 : ((list_to_Z (UINT_MOD) (((@sublist Z) (off) (((off + i ) + 1 )) (l_up)))) = ((((list_to_Z (UINT_MOD) (l_done)) + (low_limb * (Z.pow (UINT_MOD) (i)) ) ) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) (tnc)) ) ))),
+  (UIntArray.full rp_2 1 ((@replace_Znth Z) (0) ((Z.lor low_limb (unsigned_last_nbits ((Z.shiftl (Znth (0 - 0 ) ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) 0) tnc)) (32)))) (((@sublist Z) (i) ((i + 1 )) (l_up)))) )
+  **  (UIntArray.seg up_2 0 1 ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp_2)
+  **  ((( &( "up" ) )) # Ptr  |-> (up_2 + (1 * sizeof(UINT))))
+  **  ((( &( "n" ) )) # Int  |-> n_2)
+  **  ((( &( "cnt" ) )) # UInt  |-> cnt)
+  **  ((( &( "tnc" ) )) # UInt  |-> tnc)
+  **  ((( &( "high_limb" ) )) # UInt  |-> (Znth (0 - 0 ) ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) 0))
+  **  ((( &( "low_limb" ) )) # UInt  |-> low_limb)
+  **  ((( &( "retval" ) )) # UInt  |-> retval)
+  **  (UIntArray.seg rp 0 i l_done )
+  **  (UIntArray.seg rp (i + 1 ) ((off + i ) + 1 ) ((@sublist Z) ((i + 1 )) (((off + i ) + 1 )) (l_up)) )
+  **  (UIntArray.seg rp ((off + i ) + 2 ) (n + off ) ((@sublist Z) (((off + i ) + 2 )) ((n + off )) (l_up)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_rshift_safety_wit_14 :=
 forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done: (@list Z)) (rp_2: Z) (up_2: Z) (n_2: Z) (tnc: Z) (high_limb: Z) (low_limb: Z) (retval: Z)  (PreH1 : (rp_2 = (rp + (i * sizeof(UINT))))) (PreH2 : (up_2 = (up + ((i + 1 ) * sizeof(UINT))))) (PreH3 : (up = (rp + (off * sizeof(UINT))))) (PreH4 : (n_2 = ((n - i ) - 1 ))) (PreH5 : (n_2 <> 0)) (PreH6 : (off >= 0)) (PreH7 : (n > 0)) (PreH8 : ((n + off ) <= INT_MAX)) (PreH9 : (1 <= cnt)) (PreH10 : (cnt < 32)) (PreH11 : (tnc = (32 - cnt ))) (PreH12 : (0 <= i)) (PreH13 : ((i + 1 ) < n)) (PreH14 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH15 : (((@Zlength Z) (l_done)) = i)) (PreH16 : (list_within_bound UINT_MOD l_up )) (PreH17 : (list_within_bound UINT_MOD l_done )) (PreH18 : (high_limb = ((@Znth Z) ((off + i )) (l_up) (0)))) (PreH19 : (low_limb = (((@Znth Z) ((off + i )) (l_up) (0)) ÷ (Z.pow (2) (cnt)) ))) (PreH20 : (retval = (unsigned_last_nbits ((((@Znth Z) (off) (l_up) (0)) * (Z.pow (2) (tnc)) )) (32)))) (PreH21 : ((list_to_Z (UINT_MOD) (((@sublist Z) (off) (((off + i ) + 1 )) (l_up)))) = ((((list_to_Z (UINT_MOD) (l_done)) + (low_limb * (Z.pow (UINT_MOD) (i)) ) ) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) (tnc)) ) ))),
   (UIntArray.full rp_2 1 ((@replace_Znth Z) (0) ((Z.lor low_limb (unsigned_last_nbits ((Z.shiftl (Znth (0 - 0 ) ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) 0) tnc)) (32)))) (((@sublist Z) (i) ((i + 1 )) (l_up)))) )
   **  (UIntArray.seg up_2 0 1 ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) )
@@ -194,7 +329,7 @@ forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done
   &&  “ (0 <= cnt) ”
 .
 
-Definition mpn_rshift_safety_wit_11 :=
+Definition mpn_rshift_safety_wit_15 :=
 forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done: (@list Z)) (rp_2: Z) (up_2: Z) (n_2: Z) (tnc: Z) (high_limb: Z) (low_limb: Z) (retval: Z)  (PreH1 : (rp_2 = (rp + (i * sizeof(UINT))))) (PreH2 : (up_2 = (up + ((i + 1 ) * sizeof(UINT))))) (PreH3 : (up = (rp + (off * sizeof(UINT))))) (PreH4 : (n_2 = ((n - i ) - 1 ))) (PreH5 : (n_2 <> 0)) (PreH6 : (off >= 0)) (PreH7 : (n > 0)) (PreH8 : ((n + off ) <= INT_MAX)) (PreH9 : (1 <= cnt)) (PreH10 : (cnt < 32)) (PreH11 : (tnc = (32 - cnt ))) (PreH12 : (0 <= i)) (PreH13 : ((i + 1 ) < n)) (PreH14 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH15 : (((@Zlength Z) (l_done)) = i)) (PreH16 : (list_within_bound UINT_MOD l_up )) (PreH17 : (list_within_bound UINT_MOD l_done )) (PreH18 : (high_limb = ((@Znth Z) ((off + i )) (l_up) (0)))) (PreH19 : (low_limb = (((@Znth Z) ((off + i )) (l_up) (0)) ÷ (Z.pow (2) (cnt)) ))) (PreH20 : (retval = (unsigned_last_nbits ((((@Znth Z) (off) (l_up) (0)) * (Z.pow (2) (tnc)) )) (32)))) (PreH21 : ((list_to_Z (UINT_MOD) (((@sublist Z) (off) (((off + i ) + 1 )) (l_up)))) = ((((list_to_Z (UINT_MOD) (l_done)) + (low_limb * (Z.pow (UINT_MOD) (i)) ) ) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) (tnc)) ) ))),
   (UIntArray.full rp_2 1 ((@replace_Znth Z) (0) ((Z.lor low_limb (unsigned_last_nbits ((Z.shiftl (Znth (0 - 0 ) ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) 0) tnc)) (32)))) (((@sublist Z) (i) ((i + 1 )) (l_up)))) )
   **  (UIntArray.seg up_2 0 1 ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) )
@@ -214,7 +349,27 @@ forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done
   &&  “ ((INT_MIN) <= (n_2 - 1 )) ”
 .
 
-Definition mpn_rshift_safety_wit_12 :=
+Definition mpn_rshift_safety_wit_16 :=
+forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done: (@list Z)) (rp_2: Z) (up_2: Z) (n_2: Z) (tnc: Z) (high_limb: Z) (low_limb: Z) (retval: Z)  (PreH1 : (rp_2 = (rp + (i * sizeof(UINT))))) (PreH2 : (up_2 = (up + ((i + 1 ) * sizeof(UINT))))) (PreH3 : (up = (rp + (off * sizeof(UINT))))) (PreH4 : (n_2 = ((n - i ) - 1 ))) (PreH5 : (n_2 <> 0)) (PreH6 : (off >= 0)) (PreH7 : (n > 0)) (PreH8 : ((n + off ) <= INT_MAX)) (PreH9 : (1 <= cnt)) (PreH10 : (cnt < 32)) (PreH11 : (tnc = (32 - cnt ))) (PreH12 : (0 <= i)) (PreH13 : ((i + 1 ) < n)) (PreH14 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH15 : (((@Zlength Z) (l_done)) = i)) (PreH16 : (list_within_bound UINT_MOD l_up )) (PreH17 : (list_within_bound UINT_MOD l_done )) (PreH18 : (high_limb = ((@Znth Z) ((off + i )) (l_up) (0)))) (PreH19 : (low_limb = (((@Znth Z) ((off + i )) (l_up) (0)) ÷ (Z.pow (2) (cnt)) ))) (PreH20 : (retval = (unsigned_last_nbits ((((@Znth Z) (off) (l_up) (0)) * (Z.pow (2) (tnc)) )) (32)))) (PreH21 : ((list_to_Z (UINT_MOD) (((@sublist Z) (off) (((off + i ) + 1 )) (l_up)))) = ((((list_to_Z (UINT_MOD) (l_done)) + (low_limb * (Z.pow (UINT_MOD) (i)) ) ) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) (tnc)) ) ))),
+  (UIntArray.full rp_2 1 ((@replace_Znth Z) (0) ((Z.lor low_limb (unsigned_last_nbits ((Z.shiftl (Znth (0 - 0 ) ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) 0) tnc)) (32)))) (((@sublist Z) (i) ((i + 1 )) (l_up)))) )
+  **  (UIntArray.seg up_2 0 1 ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) )
+  **  ((( &( "rp" ) )) # Ptr  |-> (rp_2 + (1 * sizeof(UINT))))
+  **  ((( &( "up" ) )) # Ptr  |-> (up_2 + (1 * sizeof(UINT))))
+  **  ((( &( "n" ) )) # Int  |-> n_2)
+  **  ((( &( "cnt" ) )) # UInt  |-> cnt)
+  **  ((( &( "tnc" ) )) # UInt  |-> tnc)
+  **  ((( &( "high_limb" ) )) # UInt  |-> (Znth (0 - 0 ) ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) 0))
+  **  ((( &( "low_limb" ) )) # UInt  |-> (Z.shiftr (Znth (0 - 0 ) ((@sublist Z) (((off + i ) + 1 )) (((off + i ) + 2 )) (l_up)) 0) cnt))
+  **  ((( &( "retval" ) )) # UInt  |-> retval)
+  **  (UIntArray.seg rp 0 i l_done )
+  **  (UIntArray.seg rp (i + 1 ) ((off + i ) + 1 ) ((@sublist Z) ((i + 1 )) (((off + i ) + 1 )) (l_up)) )
+  **  (UIntArray.seg rp ((off + i ) + 2 ) (n + off ) ((@sublist Z) (((off + i ) + 2 )) ((n + off )) (l_up)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_rshift_safety_wit_17 :=
 forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z) (cnt: Z) (i: Z) (l_done: (@list Z)) (rp_2: Z) (up_2: Z) (n_2: Z) (tnc: Z) (high_limb: Z) (low_limb: Z) (retval: Z)  (PreH1 : (rp_2 = (rp + (i * sizeof(UINT))))) (PreH2 : (up_2 = (up + ((i + 1 ) * sizeof(UINT))))) (PreH3 : (n_2 = 0)) (PreH4 : (n_2 = ((n - i ) - 1 ))) (PreH5 : (off >= 0)) (PreH6 : (n > 0)) (PreH7 : ((n + off ) <= INT_MAX)) (PreH8 : (1 <= cnt)) (PreH9 : (cnt < 32)) (PreH10 : (tnc = (32 - cnt ))) (PreH11 : (up = (rp + (off * sizeof(UINT))))) (PreH12 : (0 <= i)) (PreH13 : (i < n)) (PreH14 : (((@Zlength Z) (l_up)) = (n + off ))) (PreH15 : (((@Zlength Z) (l_done)) = i)) (PreH16 : (list_within_bound UINT_MOD l_up )) (PreH17 : (list_within_bound UINT_MOD l_done )) (PreH18 : (high_limb = ((@Znth Z) ((off + i )) (l_up) (0)))) (PreH19 : (low_limb = (((@Znth Z) ((off + i )) (l_up) (0)) ÷ (Z.pow (2) (cnt)) ))) (PreH20 : (retval = (unsigned_last_nbits ((((@Znth Z) (off) (l_up) (0)) * (Z.pow (2) (tnc)) )) (32)))) (PreH21 : ((list_to_Z (UINT_MOD) (((@sublist Z) (off) (((off + i ) + 1 )) (l_up)))) = ((((list_to_Z (UINT_MOD) (l_done)) + (low_limb * (Z.pow (UINT_MOD) (i)) ) ) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) (tnc)) ) ))),
   ((( &( "rp" ) )) # Ptr  |-> rp_2)
   **  ((( &( "up" ) )) # Ptr  |-> up_2)
@@ -906,12 +1061,12 @@ forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z)  (PreH1 : (off >= 0)) (
 (* Shallow FunAssertion specs for mpn_rshift. *)
 Definition mpn_rshift_sig : FuncSig := ([ * u32;  * u32; i32; u32], u32)%ctype.
 
-Definition mpn_rshift_shifted : Spec mpn_rshift_sig :=
+Definition mpn_rshift_shifted : naive_C_Rules.Spec mpn_rshift_sig :=
   fun F =>
 ALL (l_up: (@list Z)),
 ALL (off: Z),
 HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '(rp, (up, (n, cnt))) =>
+  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) =>
   (“ (n > 0) ”
   &&  “ ((n + off ) <= INT_MAX) ”
   &&  “ (off >= 0) ”
@@ -921,7 +1076,7 @@ HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
   &&  “ (((@Zlength Z) (l_up)) = (n + off )) ”
   &&  “ (list_within_bound UINT_MOD l_up ) ”
   &&  (UIntArray.full rp (n + off ) l_up )))
-  (fun '(rp, (up, (n, cnt))) retval =>
+  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) retval =>
   (EX (l_out: (@list Z)) ,
   “ (((@Zlength Z) (l_out)) = n) ”
   &&  “ (list_within_bound UINT_MOD l_out ) ”
@@ -931,11 +1086,11 @@ HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
   **  (UIntArray.seg rp n (n + off ) ((@sublist Z) (n) ((n + off )) (l_up)) )))
   F.
 
-Definition mpn_rshift_inplace : Spec mpn_rshift_sig :=
+Definition mpn_rshift_inplace : naive_C_Rules.Spec mpn_rshift_sig :=
   fun F =>
 ALL (l_up: (@list Z)),
 HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '(rp, (up, (n, cnt))) =>
+  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) =>
   (“ (rp = up) ”
   &&  “ (n > 0) ”
   &&  “ (n <= INT_MAX) ”
@@ -944,7 +1099,7 @@ HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
   &&  “ (((@Zlength Z) (l_up)) = n) ”
   &&  “ (list_within_bound UINT_MOD l_up ) ”
   &&  (UIntArray.full up n l_up )))
-  (fun '(rp, (up, (n, cnt))) retval =>
+  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) retval =>
   (EX (l_out: (@list Z)) ,
   “ (((@Zlength Z) (l_out)) = n) ”
   &&  “ (list_within_bound UINT_MOD l_out ) ”
@@ -1009,6 +1164,11 @@ Axiom proof_of_mpn_rshift_safety_wit_9 : mpn_rshift_safety_wit_9.
 Axiom proof_of_mpn_rshift_safety_wit_10 : mpn_rshift_safety_wit_10.
 Axiom proof_of_mpn_rshift_safety_wit_11 : mpn_rshift_safety_wit_11.
 Axiom proof_of_mpn_rshift_safety_wit_12 : mpn_rshift_safety_wit_12.
+Axiom proof_of_mpn_rshift_safety_wit_13 : mpn_rshift_safety_wit_13.
+Axiom proof_of_mpn_rshift_safety_wit_14 : mpn_rshift_safety_wit_14.
+Axiom proof_of_mpn_rshift_safety_wit_15 : mpn_rshift_safety_wit_15.
+Axiom proof_of_mpn_rshift_safety_wit_16 : mpn_rshift_safety_wit_16.
+Axiom proof_of_mpn_rshift_safety_wit_17 : mpn_rshift_safety_wit_17.
 Axiom proof_of_mpn_rshift_entail_wit_1 : mpn_rshift_entail_wit_1.
 Axiom proof_of_mpn_rshift_entail_wit_2 : mpn_rshift_entail_wit_2.
 Axiom proof_of_mpn_rshift_entail_wit_3 : mpn_rshift_entail_wit_3.

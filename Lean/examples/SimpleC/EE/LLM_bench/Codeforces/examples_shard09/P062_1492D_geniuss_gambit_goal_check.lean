@@ -37,6 +37,8 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D
   proof_of_solver_safety_wit_28 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_proof_auto.proof_of_solver_safety_wit_28
   proof_of_solver_safety_wit_29 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_proof_auto.proof_of_solver_safety_wit_29
   proof_of_solver_safety_wit_30 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_proof_auto.proof_of_solver_safety_wit_30
+  proof_of_solver_safety_wit_31 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_proof_auto.proof_of_solver_safety_wit_31
+  proof_of_solver_safety_wit_32 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_proof_auto.proof_of_solver_safety_wit_32
   proof_of_solver_entail_wit_8_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_proof_auto.proof_of_solver_entail_wit_8_1
   proof_of_solver_entail_wit_8_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_proof_auto.proof_of_solver_entail_wit_8_2
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_proof_auto.proof_of_solver_partial_solve_wit_1

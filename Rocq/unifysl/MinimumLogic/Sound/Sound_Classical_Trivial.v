@@ -1,4 +1,4 @@
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import Classical_Prop.
 Require Import Logic.lib.Ensembles_ext.
 Require Import Logic.GeneralLogic.Base.
 Require Import Logic.MinimumLogic.Syntax.

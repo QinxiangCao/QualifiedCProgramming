@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -27,9 +26,7 @@ Definition Spec (n out : Z) : Prop :=
     (Zlength cars = 2 * n - 2 /\ Forall (fun c => 1 <= c < 5) cars) /\
     BeautifulParking n cars).
 
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Permutation Lia Psatz.
 Lemma ParkingColor__solver_result : Z -> Prop.
 Proof. exact (fun x => 1 <= x < 5). Defined.
 Lemma ParkingFilling__solver_result : Z -> list Z -> Prop.

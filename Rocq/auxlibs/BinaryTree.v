@@ -1,10 +1,4 @@
-Require Import Coq.micromega.Psatz.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Lists.List.
-Require Import Coq.Structures.Equalities.
-Require Import Coq.Structures.Orders.
-Require Import Coq.Structures.OrdersFacts.
+From Stdlib Require Import Psatz ZArith Classical_Prop List Equalities Orders OrdersFacts.
 Require Export SetsClass.SetsClass.
 Require Import AUXLib.ListLib.
 Require Import AUXLib.OrdersDecFact.

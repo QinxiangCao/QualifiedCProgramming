@@ -1,4 +1,4 @@
-Require Import Morphisms.
+From Corelib Require Import Morphisms.
 Require Import HypotheticalExternLib.
 Require Import export_lib_6.
 Require Import SepApply_6.

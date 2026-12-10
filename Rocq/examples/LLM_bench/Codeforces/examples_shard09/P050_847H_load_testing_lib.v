@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -107,8 +105,7 @@ Definition PartialSuffixCosts (a dec suf : list Z) : Prop :=
            Znth (Zlength dec - Zlength suf + k) dec 0 -
            Znth (Zlength a - Zlength suf + k) a 0).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Psatz.
 Lemma left_profile_singleton__left_profile :
   forall a,
     1 <= Zlength a ->

@@ -28,10 +28,10 @@ Proof. Admitted.
 Lemma proof_of_choir_singing_safety_wit_8 : choir_singing_safety_wit_8.
 Proof. Admitted.
 
-Lemma proof_of_choir_singing_safety_wit_10 : choir_singing_safety_wit_10.
+Lemma proof_of_choir_singing_safety_wit_9 : choir_singing_safety_wit_9.
 Proof. Admitted.
 
-Lemma proof_of_choir_singing_safety_wit_12 : choir_singing_safety_wit_12.
+Lemma proof_of_choir_singing_safety_wit_11 : choir_singing_safety_wit_11.
 Proof. Admitted.
 
 Lemma proof_of_choir_singing_safety_wit_13 : choir_singing_safety_wit_13.
@@ -61,7 +61,13 @@ Proof. Admitted.
 Lemma proof_of_choir_singing_safety_wit_21 : choir_singing_safety_wit_21.
 Proof. Admitted.
 
+Lemma proof_of_choir_singing_safety_wit_22 : choir_singing_safety_wit_22.
+Proof. Admitted.
+
 Lemma proof_of_choir_singing_safety_wit_23 : choir_singing_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_choir_singing_safety_wit_24 : choir_singing_safety_wit_24.
 Proof. Admitted.
 
 Lemma proof_of_choir_singing_safety_wit_25 : choir_singing_safety_wit_25.
@@ -70,19 +76,22 @@ Proof. Admitted.
 Lemma proof_of_choir_singing_safety_wit_26 : choir_singing_safety_wit_26.
 Proof. Admitted.
 
-Lemma proof_of_choir_singing_safety_wit_27 : choir_singing_safety_wit_27.
-Proof. Admitted.
-
 Lemma proof_of_choir_singing_safety_wit_28 : choir_singing_safety_wit_28.
-Proof. Admitted.
-
-Lemma proof_of_choir_singing_safety_wit_29 : choir_singing_safety_wit_29.
 Proof. Admitted.
 
 Lemma proof_of_choir_singing_safety_wit_30 : choir_singing_safety_wit_30.
 Proof. Admitted.
 
 Lemma proof_of_choir_singing_safety_wit_31 : choir_singing_safety_wit_31.
+Proof. Admitted.
+
+Lemma proof_of_choir_singing_safety_wit_32 : choir_singing_safety_wit_32.
+Proof. Admitted.
+
+Lemma proof_of_choir_singing_safety_wit_33 : choir_singing_safety_wit_33.
+Proof. Admitted.
+
+Lemma proof_of_choir_singing_safety_wit_34 : choir_singing_safety_wit_34.
 Proof. Admitted.
 
 Lemma proof_of_choir_singing_safety_wit_35 : choir_singing_safety_wit_35.
@@ -95,6 +104,30 @@ Lemma proof_of_choir_singing_safety_wit_37 : choir_singing_safety_wit_37.
 Proof. Admitted.
 
 Lemma proof_of_choir_singing_safety_wit_38 : choir_singing_safety_wit_38.
+Proof. Admitted.
+
+Lemma proof_of_choir_singing_safety_wit_39 : choir_singing_safety_wit_39.
+Proof. Admitted.
+
+Lemma proof_of_choir_singing_safety_wit_40 : choir_singing_safety_wit_40.
+Proof. Admitted.
+
+Lemma proof_of_choir_singing_safety_wit_44 : choir_singing_safety_wit_44.
+Proof. Admitted.
+
+Lemma proof_of_choir_singing_safety_wit_45 : choir_singing_safety_wit_45.
+Proof. Admitted.
+
+Lemma proof_of_choir_singing_safety_wit_46 : choir_singing_safety_wit_46.
+Proof. Admitted.
+
+Lemma proof_of_choir_singing_safety_wit_47 : choir_singing_safety_wit_47.
+Proof. Admitted.
+
+Lemma proof_of_choir_singing_safety_wit_48 : choir_singing_safety_wit_48.
+Proof. Admitted.
+
+Lemma proof_of_choir_singing_safety_wit_49 : choir_singing_safety_wit_49.
 Proof. Admitted.
 
 Lemma proof_of_choir_singing_return_wit_1 : choir_singing_return_wit_1.

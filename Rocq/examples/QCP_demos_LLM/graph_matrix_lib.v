@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import ZArith List Lia.
 From SimpleC.SL Require Import Mem SeparationLogic GraphLib.
 Require Import Logic.LogicGenerator.demo932.Interface.
 

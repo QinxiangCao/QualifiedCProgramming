@@ -1,0 +1,4 @@
+session QCP_sum = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "AUXLib"
+  theories sum_goal sum_proof_auto sum_proof_manual sum_goal_check

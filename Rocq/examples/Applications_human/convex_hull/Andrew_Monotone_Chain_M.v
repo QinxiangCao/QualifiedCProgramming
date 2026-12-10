@@ -1,6 +1,5 @@
 (* COQ-HEAD *)
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 From SimpleC.EE.Applications_human.convex_hull Require Import
   Geo_Point_Primitives Convexity Maximality Point_Order Graham_Scan
   Graham_Scan_M Andrew_Monotone_Chain.

@@ -43,6 +43,12 @@ Proof. Admitted.
 Lemma proof_of_paint_house_ii_safety_wit_13 : paint_house_ii_safety_wit_13.
 Proof. Admitted.
 
+Lemma proof_of_paint_house_ii_safety_wit_14 : paint_house_ii_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_paint_house_ii_safety_wit_15 : paint_house_ii_safety_wit_15.
+Proof. Admitted.
+
 Lemma proof_of_paint_house_ii_partial_solve_wit_1 : paint_house_ii_partial_solve_wit_1.
 Proof. Admitted.
 

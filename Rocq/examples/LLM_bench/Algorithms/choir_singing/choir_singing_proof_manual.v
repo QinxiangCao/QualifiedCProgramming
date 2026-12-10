@@ -8,35 +8,35 @@ Local Opaque IntArray.full IntArray.seg IntArray.undef_full IntArray.undef_seg.
 
 
 
-Lemma proof_of_choir_singing_safety_wit_9 : choir_singing_safety_wit_9.
+Lemma proof_of_choir_singing_safety_wit_10 : choir_singing_safety_wit_10.
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (choir_left_length_bounds _ _ _ (proj1 PreH10 j ltac:(lia))) as Hbounds.
   split_pures; dump_pre_spatial; try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
 Qed.
 
-Lemma proof_of_choir_singing_safety_wit_11 : choir_singing_safety_wit_11.
+Lemma proof_of_choir_singing_safety_wit_12 : choir_singing_safety_wit_12.
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (choir_left_length_bounds _ _ _ (proj1 PreH11 j ltac:(lia))) as Hbounds.
   split_pures; dump_pre_spatial; try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
 Qed.
 
-Lemma proof_of_choir_singing_safety_wit_22 : choir_singing_safety_wit_22.
+Lemma proof_of_choir_singing_safety_wit_27 : choir_singing_safety_wit_27.
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (choir_right_length_bounds _ _ _ (proj1 PreH11 j ltac:(lia))) as Hbounds.
   split_pures; dump_pre_spatial; try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
 Qed.
 
-Lemma proof_of_choir_singing_safety_wit_24 : choir_singing_safety_wit_24.
+Lemma proof_of_choir_singing_safety_wit_29 : choir_singing_safety_wit_29.
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (choir_right_length_bounds _ _ _ (proj1 PreH12 j ltac:(lia))) as Hbounds.
   split_pures; dump_pre_spatial; try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
 Qed.
 
-Lemma proof_of_choir_singing_safety_wit_32 : choir_singing_safety_wit_32.
+Lemma proof_of_choir_singing_safety_wit_41 : choir_singing_safety_wit_41.
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (choir_left_length_bounds _ _ _ (proj1 PreH9 k ltac:(lia))) as Hleft.
@@ -44,7 +44,7 @@ Proof.
   split_pures; dump_pre_spatial; try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
 Qed.
 
-Lemma proof_of_choir_singing_safety_wit_33 : choir_singing_safety_wit_33.
+Lemma proof_of_choir_singing_safety_wit_42 : choir_singing_safety_wit_42.
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (choir_left_length_bounds _ _ _ (proj1 PreH10 k ltac:(lia))) as Hleft.
@@ -52,7 +52,7 @@ Proof.
   split_pures; dump_pre_spatial; try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
 Qed.
 
-Lemma proof_of_choir_singing_safety_wit_34 : choir_singing_safety_wit_34.
+Lemma proof_of_choir_singing_safety_wit_43 : choir_singing_safety_wit_43.
 Proof.
   LLM_pre_process ltac:(int_auto).
   pose proof (choir_left_length_bounds _ _ _ (proj1 PreH10 k ltac:(lia))) as Hleft.

@@ -34,6 +34,15 @@ theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_matching_goal.solver_safety_wit_12 := by
   sorry
 
+theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_matching_goal.solver_safety_wit_13 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_matching_goal.solver_safety_wit_14 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_matching_goal.solver_safety_wit_15 := by
+  sorry
+
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_matching_goal.solver_partial_solve_wit_1 := by
   sorry
 

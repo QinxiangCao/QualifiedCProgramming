@@ -4,6 +4,37 @@ Local Open Scope sac.
 From SimpleC.Verification Require Import int_ptr_array2_strategy_goal.
 From SimpleC.Verification Require Import int_ptr_array2_strategy_proof.
 
+Module Specs.
+Module max_fill.
+Definition default : naive_C_Rules.Spec ([ *  * i32; i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (_ : Inhabited (@list Z)),
+ALL (rows: (@list (@list Z))),
+HoareFun ([ *  * i32; i32; i32; i32], i32)%ctype
+  (fun '((_ as grid), ((_ as grid_rows), ((_ as grid_cols), (_ as capacity)))) =>
+  (“ (0 <= grid_rows) ”
+  &&  “ (grid_rows <= 100) ”
+  &&  “ (0 <= grid_cols) ”
+  &&  “ (grid_cols <= 100) ”
+  &&  “ (1 <= capacity) ”
+  &&  “ (capacity <= 10) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = grid_rows) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < grid_rows)) -> (((@Zlength Z) ((Znth i rows inhabitant))) = grid_cols)) ”
+  &&  “ forall (i : Z), forall (j : Z), (((((0 <= i) /\ (i < grid_rows)) /\ (0 <= j)) /\ (j < grid_cols)) -> ((0 <= (Znth j (Znth i rows inhabitant) 0)) /\ ((Znth j (Znth i rows inhabitant) 0) <= 1))) ”
+  &&  (IntPtrArray2.full grid grid_rows rows )))
+  (fun '((_ as grid), ((_ as grid_rows), ((_ as grid_cols), (_ as capacity)))) retval =>
+  ((IntPtrArray2.full grid grid_rows rows )))
+  F.
+End max_fill.
+End Specs.
+
+Module FnPtrSpec.
+Module max_fill.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "max_fill" ) ) Specs.max_fill.default.
+End max_fill.
+End FnPtrSpec.
+
 (*----- Function max_fill -----*)
 
 Definition max_fill_safety_wit_1 :=
@@ -85,6 +116,24 @@ forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capaci
 .
 
 Definition max_fill_safety_wit_6 :=
+forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (row_ptr: Z) (j: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (j < grid_cols)) (PreH2 : (0 <= j)) (PreH3 : (j <= grid_cols)) (PreH4 : (0 <= grid_rows)) (PreH5 : (grid_rows <= 100)) (PreH6 : (0 <= grid_cols)) (PreH7 : (grid_cols <= 100)) (PreH8 : (1 <= capacity)) (PreH9 : (capacity <= 10)) (PreH10 : (0 <= i)) (PreH11 : (i < grid_rows)) (PreH12 : (0 <= sum)) (PreH13 : (sum <= grid_cols)) (PreH14 : (0 <= out)) (PreH15 : (out <= (i * grid_cols ))) (PreH16 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH18 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))) (PreH19 : (((@Zlength Z) (((@Znth (@list Z)) (i) (rows) ((@nil Z))))) = grid_cols)) (PreH20 : (0 <= i)) (PreH21 : (i < grid_rows)) (PreH22 : (0 <= sum)) (PreH23 : (sum <= j)) (PreH24 : (0 <= out)) (PreH25 : (out <= (i * grid_cols ))),
+  (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (i) (rows) ((@nil Z))))) ((@Znth (@list Z)) (i) (rows) ((@nil Z))) )
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "grid_rows" ) )) # Int  |-> grid_rows)
+  **  ((( &( "grid_cols" ) )) # Int  |-> grid_cols)
+  **  ((( &( "grid" ) )) # Ptr  |-> grid)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> (sum + (Znth j ((@Znth (@list Z)) (i) (rows) ((@nil Z))) 0) ))
+  **  ((( &( "out" ) )) # Int  |-> out)
+  **  (IntPtrArray2.missing_i grid grid_rows i row_ptr rows )
+  **  (((grid + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_fill_safety_wit_7 :=
 (
 forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (row_ptr: Z) (j: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (j < grid_cols)) (PreH2 : (0 <= j)) (PreH3 : (j <= grid_cols)) (PreH4 : (0 <= grid_rows)) (PreH5 : (grid_rows <= 100)) (PreH6 : (0 <= grid_cols)) (PreH7 : (grid_cols <= 100)) (PreH8 : (1 <= capacity)) (PreH9 : (capacity <= 10)) (PreH10 : (0 <= i)) (PreH11 : (i < grid_rows)) (PreH12 : (0 <= sum)) (PreH13 : (sum <= grid_cols)) (PreH14 : (0 <= out)) (PreH15 : (out <= (i * grid_cols ))) (PreH16 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH18 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))) (PreH19 : (((@Zlength Z) (((@Znth (@list Z)) (i) (rows) ((@nil Z))))) = grid_cols)) (PreH20 : (0 <= i)) (PreH21 : (i < grid_rows)) (PreH22 : (0 <= sum)) (PreH23 : (sum <= j)) (PreH24 : (0 <= out)) (PreH25 : (out <= (i * grid_cols ))),
   (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (i) (rows) ((@nil Z))))) ((@Znth (@list Z)) (i) (rows) ((@nil Z))) )
@@ -120,7 +169,7 @@ forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capaci
   &&  “ ((INT_MIN) <= (sum + (Znth j ((@Znth (@list Z)) (i) (rows) ((@nil Z))) 0) )) ”
 ).
 
-Definition max_fill_safety_wit_6_split_goal_1 :=
+Definition max_fill_safety_wit_7_split_goal_1 :=
 forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (row_ptr: Z) (j: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (j < grid_cols)) (PreH2 : (0 <= j)) (PreH3 : (j <= grid_cols)) (PreH4 : (0 <= grid_rows)) (PreH5 : (grid_rows <= 100)) (PreH6 : (0 <= grid_cols)) (PreH7 : (grid_cols <= 100)) (PreH8 : (1 <= capacity)) (PreH9 : (capacity <= 10)) (PreH10 : (0 <= i)) (PreH11 : (i < grid_rows)) (PreH12 : (0 <= sum)) (PreH13 : (sum <= grid_cols)) (PreH14 : (0 <= out)) (PreH15 : (out <= (i * grid_cols ))) (PreH16 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH18 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))) (PreH19 : (((@Zlength Z) (((@Znth (@list Z)) (i) (rows) ((@nil Z))))) = grid_cols)) (PreH20 : (0 <= i)) (PreH21 : (i < grid_rows)) (PreH22 : (0 <= sum)) (PreH23 : (sum <= j)) (PreH24 : (0 <= out)) (PreH25 : (out <= (i * grid_cols ))),
   (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (i) (rows) ((@nil Z))))) ((@Znth (@list Z)) (i) (rows) ((@nil Z))) )
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -137,7 +186,7 @@ forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capaci
   “ ((sum + (Znth j ((@Znth (@list Z)) (i) (rows) ((@nil Z))) 0) ) <= INT_MAX) ”
 .
 
-Definition max_fill_safety_wit_6_split_goal_2 :=
+Definition max_fill_safety_wit_7_split_goal_2 :=
 forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (row_ptr: Z) (j: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (j < grid_cols)) (PreH2 : (0 <= j)) (PreH3 : (j <= grid_cols)) (PreH4 : (0 <= grid_rows)) (PreH5 : (grid_rows <= 100)) (PreH6 : (0 <= grid_cols)) (PreH7 : (grid_cols <= 100)) (PreH8 : (1 <= capacity)) (PreH9 : (capacity <= 10)) (PreH10 : (0 <= i)) (PreH11 : (i < grid_rows)) (PreH12 : (0 <= sum)) (PreH13 : (sum <= grid_cols)) (PreH14 : (0 <= out)) (PreH15 : (out <= (i * grid_cols ))) (PreH16 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH17 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH18 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))) (PreH19 : (((@Zlength Z) (((@Znth (@list Z)) (i) (rows) ((@nil Z))))) = grid_cols)) (PreH20 : (0 <= i)) (PreH21 : (i < grid_rows)) (PreH22 : (0 <= sum)) (PreH23 : (sum <= j)) (PreH24 : (0 <= out)) (PreH25 : (out <= (i * grid_cols ))),
   (IntArray.full row_ptr ((@Zlength Z) (((@Znth (@list Z)) (i) (rows) ((@nil Z))))) ((@Znth (@list Z)) (i) (rows) ((@nil Z))) )
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -154,7 +203,7 @@ forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capaci
   “ ((INT_MIN) <= (sum + (Znth j ((@Znth (@list Z)) (i) (rows) ((@nil Z))) 0) )) ”
 .
 
-Definition max_fill_safety_wit_7 :=
+Definition max_fill_safety_wit_8 :=
 forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (0 <= grid_rows)) (PreH2 : (grid_rows <= 100)) (PreH3 : (0 <= grid_cols)) (PreH4 : (grid_cols <= 100)) (PreH5 : (1 <= capacity)) (PreH6 : (capacity <= 10)) (PreH7 : (0 <= i)) (PreH8 : (i < grid_rows)) (PreH9 : (0 <= sum)) (PreH10 : (sum <= grid_cols)) (PreH11 : (0 <= out)) (PreH12 : (out <= (i * grid_cols ))) (PreH13 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH14 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH15 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
   ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "sum" ) )) # Int  |-> sum)
@@ -169,64 +218,6 @@ forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capaci
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition max_fill_safety_wit_8 :=
-(
-forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
-  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "out" ) )) # Int  |-> out)
-  **  ((( &( "grid_rows" ) )) # Int  |-> grid_rows)
-  **  ((( &( "grid_cols" ) )) # Int  |-> grid_cols)
-  **  ((( &( "grid" ) )) # Ptr  |-> grid)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity)
-  **  (IntPtrArray2.full grid grid_rows rows )
-|--
-  “ ((out + (((sum - 1 ) ÷ capacity ) + 1 ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (out + (((sum - 1 ) ÷ capacity ) + 1 ) )) ”
-) \/
-(
-forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
-  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "out" ) )) # Int  |-> out)
-  **  ((( &( "grid_rows" ) )) # Int  |-> grid_rows)
-  **  ((( &( "grid_cols" ) )) # Int  |-> grid_cols)
-  **  ((( &( "grid" ) )) # Ptr  |-> grid)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity)
-  **  (IntPtrArray2.full grid grid_rows rows )
-|--
-  “ ((out + (((sum - 1 ) ÷ capacity ) + 1 ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (out + (((sum - 1 ) ÷ capacity ) + 1 ) )) ”
-).
-
-Definition max_fill_safety_wit_8_split_goal_1 :=
-forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
-  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "out" ) )) # Int  |-> out)
-  **  ((( &( "grid_rows" ) )) # Int  |-> grid_rows)
-  **  ((( &( "grid_cols" ) )) # Int  |-> grid_cols)
-  **  ((( &( "grid" ) )) # Ptr  |-> grid)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity)
-  **  (IntPtrArray2.full grid grid_rows rows )
-|--
-  “ ((out + (((sum - 1 ) ÷ capacity ) + 1 ) ) <= INT_MAX) ”
-.
-
-Definition max_fill_safety_wit_8_split_goal_2 :=
-forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
-  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "out" ) )) # Int  |-> out)
-  **  ((( &( "grid_rows" ) )) # Int  |-> grid_rows)
-  **  ((( &( "grid_cols" ) )) # Int  |-> grid_cols)
-  **  ((( &( "grid" ) )) # Ptr  |-> grid)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity)
-  **  (IntPtrArray2.full grid grid_rows rows )
-|--
-  “ ((INT_MIN) <= (out + (((sum - 1 ) ÷ capacity ) + 1 ) )) ”
-.
-
 Definition max_fill_safety_wit_9 :=
 (
 forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
@@ -239,8 +230,8 @@ forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capaci
   **  ((( &( "capacity" ) )) # Int  |-> capacity)
   **  (IntPtrArray2.full grid grid_rows rows )
 |--
-  “ ((((sum - 1 ) ÷ capacity ) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((sum - 1 ) ÷ capacity ) + 1 )) ”
+  “ ((out + (((sum - 1 ) ÷ capacity ) + 1 ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (out + (((sum - 1 ) ÷ capacity ) + 1 ) )) ”
 ) \/
 (
 forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
@@ -253,8 +244,8 @@ forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capaci
   **  ((( &( "capacity" ) )) # Int  |-> capacity)
   **  (IntPtrArray2.full grid grid_rows rows )
 |--
-  “ ((((sum - 1 ) ÷ capacity ) + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((sum - 1 ) ÷ capacity ) + 1 )) ”
+  “ ((out + (((sum - 1 ) ÷ capacity ) + 1 ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (out + (((sum - 1 ) ÷ capacity ) + 1 ) )) ”
 ).
 
 Definition max_fill_safety_wit_9_split_goal_1 :=
@@ -268,7 +259,7 @@ forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capaci
   **  ((( &( "capacity" ) )) # Int  |-> capacity)
   **  (IntPtrArray2.full grid grid_rows rows )
 |--
-  “ ((((sum - 1 ) ÷ capacity ) + 1 ) <= INT_MAX) ”
+  “ ((out + (((sum - 1 ) ÷ capacity ) + 1 ) ) <= INT_MAX) ”
 .
 
 Definition max_fill_safety_wit_9_split_goal_2 :=
@@ -282,10 +273,68 @@ forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capaci
   **  ((( &( "capacity" ) )) # Int  |-> capacity)
   **  (IntPtrArray2.full grid grid_rows rows )
 |--
-  “ ((INT_MIN) <= (((sum - 1 ) ÷ capacity ) + 1 )) ”
+  “ ((INT_MIN) <= (out + (((sum - 1 ) ÷ capacity ) + 1 ) )) ”
 .
 
 Definition max_fill_safety_wit_10 :=
+(
+forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
+  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "out" ) )) # Int  |-> out)
+  **  ((( &( "grid_rows" ) )) # Int  |-> grid_rows)
+  **  ((( &( "grid_cols" ) )) # Int  |-> grid_cols)
+  **  ((( &( "grid" ) )) # Ptr  |-> grid)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  (IntPtrArray2.full grid grid_rows rows )
+|--
+  “ ((((sum - 1 ) ÷ capacity ) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((sum - 1 ) ÷ capacity ) + 1 )) ”
+) \/
+(
+forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
+  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "out" ) )) # Int  |-> out)
+  **  ((( &( "grid_rows" ) )) # Int  |-> grid_rows)
+  **  ((( &( "grid_cols" ) )) # Int  |-> grid_cols)
+  **  ((( &( "grid" ) )) # Ptr  |-> grid)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  (IntPtrArray2.full grid grid_rows rows )
+|--
+  “ ((((sum - 1 ) ÷ capacity ) + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((sum - 1 ) ÷ capacity ) + 1 )) ”
+).
+
+Definition max_fill_safety_wit_10_split_goal_1 :=
+forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
+  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "out" ) )) # Int  |-> out)
+  **  ((( &( "grid_rows" ) )) # Int  |-> grid_rows)
+  **  ((( &( "grid_cols" ) )) # Int  |-> grid_cols)
+  **  ((( &( "grid" ) )) # Ptr  |-> grid)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  (IntPtrArray2.full grid grid_rows rows )
+|--
+  “ ((((sum - 1 ) ÷ capacity ) + 1 ) <= INT_MAX) ”
+.
+
+Definition max_fill_safety_wit_10_split_goal_2 :=
+forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
+  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "out" ) )) # Int  |-> out)
+  **  ((( &( "grid_rows" ) )) # Int  |-> grid_rows)
+  **  ((( &( "grid_cols" ) )) # Int  |-> grid_cols)
+  **  ((( &( "grid" ) )) # Ptr  |-> grid)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  (IntPtrArray2.full grid grid_rows rows )
+|--
+  “ ((INT_MIN) <= (((sum - 1 ) ÷ capacity ) + 1 )) ”
+.
+
+Definition max_fill_safety_wit_11 :=
 forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
   ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "sum" ) )) # Int  |-> sum)
@@ -300,7 +349,7 @@ forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capaci
   &&  “ (capacity <> 0) ”
 .
 
-Definition max_fill_safety_wit_11 :=
+Definition max_fill_safety_wit_12 :=
 forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
   ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "sum" ) )) # Int  |-> sum)
@@ -313,21 +362,6 @@ forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capaci
 |--
   “ ((sum - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (sum - 1 )) ”
-.
-
-Definition max_fill_safety_wit_12 :=
-forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
-  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "out" ) )) # Int  |-> out)
-  **  ((( &( "grid_rows" ) )) # Int  |-> grid_rows)
-  **  ((( &( "grid_cols" ) )) # Int  |-> grid_cols)
-  **  ((( &( "grid" ) )) # Ptr  |-> grid)
-  **  ((( &( "capacity" ) )) # Int  |-> capacity)
-  **  (IntPtrArray2.full grid grid_rows rows )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition max_fill_safety_wit_13 :=
@@ -348,6 +382,21 @@ forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capaci
 Definition max_fill_safety_wit_14 :=
 forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
   ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "out" ) )) # Int  |-> out)
+  **  ((( &( "grid_rows" ) )) # Int  |-> grid_rows)
+  **  ((( &( "grid_cols" ) )) # Int  |-> grid_cols)
+  **  ((( &( "grid" ) )) # Ptr  |-> grid)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  (IntPtrArray2.full grid grid_rows rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_fill_safety_wit_15 :=
+forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
+  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out" ) )) # Int  |-> (out + (((sum - 1 ) ÷ capacity ) + 1 ) ))
   **  ((( &( "grid_rows" ) )) # Int  |-> grid_rows)
   **  ((( &( "grid_cols" ) )) # Int  |-> grid_cols)
@@ -359,7 +408,21 @@ forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capaci
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition max_fill_safety_wit_15 :=
+Definition max_fill_safety_wit_16 :=
+forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum > 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
+  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out" ) )) # Int  |-> (out + (((sum - 1 ) ÷ capacity ) + 1 ) ))
+  **  ((( &( "grid_rows" ) )) # Int  |-> grid_rows)
+  **  ((( &( "grid_cols" ) )) # Int  |-> grid_cols)
+  **  ((( &( "grid" ) )) # Ptr  |-> grid)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  (IntPtrArray2.full grid grid_rows rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition max_fill_safety_wit_17 :=
 forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum <= 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
   ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out" ) )) # Int  |-> out)
@@ -371,6 +434,20 @@ forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capaci
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition max_fill_safety_wit_18 :=
+forall (rows: (@list (@list Z))) (grid: Z) (grid_rows: Z) (grid_cols: Z) (capacity: Z) (i: Z) (sum: Z) (out: Z)  `(Inhabited (@list Z)) (PreH1 : (sum <= 0)) (PreH2 : (0 <= grid_rows)) (PreH3 : (grid_rows <= 100)) (PreH4 : (0 <= grid_cols)) (PreH5 : (grid_cols <= 100)) (PreH6 : (1 <= capacity)) (PreH7 : (capacity <= 10)) (PreH8 : (0 <= i)) (PreH9 : (i < grid_rows)) (PreH10 : (0 <= sum)) (PreH11 : (sum <= grid_cols)) (PreH12 : (0 <= out)) (PreH13 : (out <= (i * grid_cols ))) (PreH14 : (((@Zlength (@list Z)) (rows)) = grid_rows)) (PreH15 : forall (r : Z), (((0 <= r) /\ (r < grid_rows)) -> (((@Zlength Z) ((Znth r rows inhabitant))) = grid_cols))) (PreH16 : forall (r : Z), forall (c : Z), (((((0 <= r) /\ (r < grid_rows)) /\ (0 <= c)) /\ (c < grid_cols)) -> ((0 <= (Znth c (Znth r rows inhabitant) 0)) /\ ((Znth c (Znth r rows inhabitant) 0) <= 1)))),
+  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out" ) )) # Int  |-> out)
+  **  ((( &( "grid_rows" ) )) # Int  |-> grid_rows)
+  **  ((( &( "grid_cols" ) )) # Int  |-> grid_cols)
+  **  ((( &( "grid" ) )) # Ptr  |-> grid)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  (IntPtrArray2.full grid grid_rows rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition max_fill_entail_wit_1 :=
@@ -731,6 +808,9 @@ Axiom proof_of_max_fill_safety_wit_12 : max_fill_safety_wit_12.
 Axiom proof_of_max_fill_safety_wit_13 : max_fill_safety_wit_13.
 Axiom proof_of_max_fill_safety_wit_14 : max_fill_safety_wit_14.
 Axiom proof_of_max_fill_safety_wit_15 : max_fill_safety_wit_15.
+Axiom proof_of_max_fill_safety_wit_16 : max_fill_safety_wit_16.
+Axiom proof_of_max_fill_safety_wit_17 : max_fill_safety_wit_17.
+Axiom proof_of_max_fill_safety_wit_18 : max_fill_safety_wit_18.
 Axiom proof_of_max_fill_entail_wit_1 : max_fill_entail_wit_1.
 Axiom proof_of_max_fill_entail_wit_2 : max_fill_entail_wit_2.
 Axiom proof_of_max_fill_entail_wit_3 : max_fill_entail_wit_3.

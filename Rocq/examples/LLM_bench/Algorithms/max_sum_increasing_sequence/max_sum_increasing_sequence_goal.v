@@ -3,6 +3,33 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.max_sum_increasing_sequence.max_sum_increasing_sequence_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module maxSumIncreasingSequence.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as nums), (_ as numsSize)) =>
+  (“ (1 <= numsSize) ”
+  &&  “ (numsSize <= 100000) ”
+  &&  “ (((@Zlength Z) (l)) = numsSize) ”
+  &&  “ ((@Forall Z) (Z.le (1)) l ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) l ) ”
+  &&  (IntArray.full nums numsSize l )))
+  (fun '((_ as nums), (_ as numsSize)) retval =>
+  (“ (MSISMaximum l retval ) ”
+  &&  (IntArray.full nums numsSize l )))
+  F.
+End maxSumIncreasingSequence.
+End Specs.
+
+Module FnPtrSpec.
+Module maxSumIncreasingSequence.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "maxSumIncreasingSequence" ) ) Specs.maxSumIncreasingSequence.default.
+End maxSumIncreasingSequence.
+End FnPtrSpec.
+
 (*----- Function maxSumIncreasingSequence -----*)
 
 Definition maxSumIncreasingSequence_safety_wit_1 :=
@@ -147,6 +174,21 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans:
 .
 
 Definition maxSumIncreasingSequence_safety_wit_8 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans: Z)  (PreH1 : (((Znth (j - 0 ) d 0) + (Znth i l 0) ) > (Znth (i - 0 ) d 0))) (PreH2 : ((Znth j l 0) < (Znth i l 0))) (PreH3 : (j < i)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100000)) (PreH6 : (((@Zlength Z) (l)) = numsSize)) (PreH7 : (1 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (0 <= j)) (PreH10 : (j <= i)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= (i * 10000 ))) (PreH13 : (MSISBestSoFar l i ans )) (PreH14 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= ((k + 1 ) * 10000 ))))) (PreH16 : (MSISInnerProgress l d i j )) (PreH17 : ((@Forall Z) (Z.le (1)) l )) (PreH18 : ((@Forall Z) (Z.ge (10000)) l )),
+  (IntArray.full ( &( "dp" ) ) (i + 1 ) ((@replace_Znth Z) (i) (((Znth (j - 0 ) d 0) + (Znth i l 0) )) (d)) )
+  **  (IntArray.full nums numsSize l )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.undef_seg ( &( "dp" ) ) (i + 1 ) 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maxSumIncreasingSequence_safety_wit_9 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans: Z)  (PreH1 : (((Znth (j - 0 ) d 0) + (Znth i l 0) ) <= (Znth (i - 0 ) d 0))) (PreH2 : ((Znth j l 0) < (Znth i l 0))) (PreH3 : (j < i)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100000)) (PreH6 : (((@Zlength Z) (l)) = numsSize)) (PreH7 : (1 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (0 <= j)) (PreH10 : (j <= i)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= (i * 10000 ))) (PreH13 : (MSISBestSoFar l i ans )) (PreH14 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= ((k + 1 ) * 10000 ))))) (PreH16 : (MSISInnerProgress l d i j )) (PreH17 : ((@Forall Z) (Z.le (1)) l )) (PreH18 : ((@Forall Z) (Z.ge (10000)) l )),
   (IntArray.seg ( &( "dp" ) ) 0 (i + 1 ) d )
   **  (IntArray.full nums numsSize l )
@@ -161,7 +203,22 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maxSumIncreasingSequence_safety_wit_9 :=
+Definition maxSumIncreasingSequence_safety_wit_10 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans: Z)  (PreH1 : (((Znth (j - 0 ) d 0) + (Znth i l 0) ) <= (Znth (i - 0 ) d 0))) (PreH2 : ((Znth j l 0) < (Znth i l 0))) (PreH3 : (j < i)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100000)) (PreH6 : (((@Zlength Z) (l)) = numsSize)) (PreH7 : (1 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (0 <= j)) (PreH10 : (j <= i)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= (i * 10000 ))) (PreH13 : (MSISBestSoFar l i ans )) (PreH14 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= ((k + 1 ) * 10000 ))))) (PreH16 : (MSISInnerProgress l d i j )) (PreH17 : ((@Forall Z) (Z.le (1)) l )) (PreH18 : ((@Forall Z) (Z.ge (10000)) l )),
+  (IntArray.seg ( &( "dp" ) ) 0 (i + 1 ) d )
+  **  (IntArray.full nums numsSize l )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.undef_seg ( &( "dp" ) ) (i + 1 ) 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maxSumIncreasingSequence_safety_wit_11 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans: Z)  (PreH1 : ((Znth j l 0) >= (Znth i l 0))) (PreH2 : (j < i)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100000)) (PreH5 : (((@Zlength Z) (l)) = numsSize)) (PreH6 : (1 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (0 <= j)) (PreH9 : (j <= i)) (PreH10 : (1 <= ans)) (PreH11 : (ans <= (i * 10000 ))) (PreH12 : (MSISBestSoFar l i ans )) (PreH13 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= ((k + 1 ) * 10000 ))))) (PreH15 : (MSISInnerProgress l d i j )) (PreH16 : ((@Forall Z) (Z.le (1)) l )) (PreH17 : ((@Forall Z) (Z.ge (10000)) l )),
   (IntArray.full nums numsSize l )
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -176,7 +233,22 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maxSumIncreasingSequence_safety_wit_10 :=
+Definition maxSumIncreasingSequence_safety_wit_12 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (j: Z) (ans: Z)  (PreH1 : ((Znth j l 0) >= (Znth i l 0))) (PreH2 : (j < i)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100000)) (PreH5 : (((@Zlength Z) (l)) = numsSize)) (PreH6 : (1 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (0 <= j)) (PreH9 : (j <= i)) (PreH10 : (1 <= ans)) (PreH11 : (ans <= (i * 10000 ))) (PreH12 : (MSISBestSoFar l i ans )) (PreH13 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= ((k + 1 ) * 10000 ))))) (PreH15 : (MSISInnerProgress l d i j )) (PreH16 : ((@Forall Z) (Z.le (1)) l )) (PreH17 : ((@Forall Z) (Z.ge (10000)) l )),
+  (IntArray.full nums numsSize l )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.seg ( &( "dp" ) ) 0 (i + 1 ) d )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (i + 1 ) 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maxSumIncreasingSequence_safety_wit_13 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (ans: Z)  (PreH1 : ((Znth (i - 0 ) d 0) > ans)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (1 <= i)) (PreH6 : (i < numsSize)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= (i * 10000 ))) (PreH9 : (MSISBestSoFar l i ans )) (PreH10 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= ((k + 1 ) * 10000 ))))) (PreH12 : (MSISDPTablePrefix l d (i + 1 ) )) (PreH13 : ((@Forall Z) (Z.le (1)) l )) (PreH14 : ((@Forall Z) (Z.ge (10000)) l )),
   (IntArray.seg ( &( "dp" ) ) 0 (i + 1 ) d )
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -190,7 +262,21 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (ans: Z)  (P
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition maxSumIncreasingSequence_safety_wit_11 :=
+Definition maxSumIncreasingSequence_safety_wit_14 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (ans: Z)  (PreH1 : ((Znth (i - 0 ) d 0) > ans)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (1 <= i)) (PreH6 : (i < numsSize)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= (i * 10000 ))) (PreH9 : (MSISBestSoFar l i ans )) (PreH10 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= ((k + 1 ) * 10000 ))))) (PreH12 : (MSISDPTablePrefix l d (i + 1 ) )) (PreH13 : ((@Forall Z) (Z.le (1)) l )) (PreH14 : ((@Forall Z) (Z.ge (10000)) l )),
+  (IntArray.seg ( &( "dp" ) ) 0 (i + 1 ) d )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> (Znth (i - 0 ) d 0))
+  **  (IntArray.full nums numsSize l )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (i + 1 ) 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maxSumIncreasingSequence_safety_wit_15 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (ans: Z)  (PreH1 : ((Znth (i - 0 ) d 0) <= ans)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (1 <= i)) (PreH6 : (i < numsSize)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= (i * 10000 ))) (PreH9 : (MSISBestSoFar l i ans )) (PreH10 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= ((k + 1 ) * 10000 ))))) (PreH12 : (MSISDPTablePrefix l d (i + 1 ) )) (PreH13 : ((@Forall Z) (Z.le (1)) l )) (PreH14 : ((@Forall Z) (Z.ge (10000)) l )),
   (IntArray.seg ( &( "dp" ) ) 0 (i + 1 ) d )
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -202,6 +288,20 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (ans: Z)  (P
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition maxSumIncreasingSequence_safety_wit_16 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (d: (@list Z)) (i: Z) (ans: Z)  (PreH1 : ((Znth (i - 0 ) d 0) <= ans)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (1 <= i)) (PreH6 : (i < numsSize)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= (i * 10000 ))) (PreH9 : (MSISBestSoFar l i ans )) (PreH10 : (((@Zlength Z) (d)) = (i + 1 ))) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < (i + 1 ))) -> ((1 <= (Znth k d 0)) /\ ((Znth k d 0) <= ((k + 1 ) * 10000 ))))) (PreH12 : (MSISDPTablePrefix l d (i + 1 ) )) (PreH13 : ((@Forall Z) (Z.le (1)) l )) (PreH14 : ((@Forall Z) (Z.ge (10000)) l )),
+  (IntArray.seg ( &( "dp" ) ) 0 (i + 1 ) d )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  (IntArray.full nums numsSize l )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (i + 1 ) 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition maxSumIncreasingSequence_entail_wit_1 :=
@@ -927,6 +1027,11 @@ Axiom proof_of_maxSumIncreasingSequence_safety_wit_8 : maxSumIncreasingSequence_
 Axiom proof_of_maxSumIncreasingSequence_safety_wit_9 : maxSumIncreasingSequence_safety_wit_9.
 Axiom proof_of_maxSumIncreasingSequence_safety_wit_10 : maxSumIncreasingSequence_safety_wit_10.
 Axiom proof_of_maxSumIncreasingSequence_safety_wit_11 : maxSumIncreasingSequence_safety_wit_11.
+Axiom proof_of_maxSumIncreasingSequence_safety_wit_12 : maxSumIncreasingSequence_safety_wit_12.
+Axiom proof_of_maxSumIncreasingSequence_safety_wit_13 : maxSumIncreasingSequence_safety_wit_13.
+Axiom proof_of_maxSumIncreasingSequence_safety_wit_14 : maxSumIncreasingSequence_safety_wit_14.
+Axiom proof_of_maxSumIncreasingSequence_safety_wit_15 : maxSumIncreasingSequence_safety_wit_15.
+Axiom proof_of_maxSumIncreasingSequence_safety_wit_16 : maxSumIncreasingSequence_safety_wit_16.
 Axiom proof_of_maxSumIncreasingSequence_entail_wit_1 : maxSumIncreasingSequence_entail_wit_1.
 Axiom proof_of_maxSumIncreasingSequence_entail_wit_2 : maxSumIncreasingSequence_entail_wit_2.
 Axiom proof_of_maxSumIncreasingSequence_entail_wit_3_1 : maxSumIncreasingSequence_entail_wit_3_1.

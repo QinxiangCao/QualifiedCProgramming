@@ -22,75 +22,6 @@ private theorem repeat_length (x n:Int) (hn:0 ≤ n):Zlength (repeat_Z x n)=n :=
   rw[List.length_replicate]
   exact Int.toNat_of_nonneg hn
 
-private noncomputable def canonical_solver_safety_wit_6 : Prop :=
-(
-forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
-forall (__default : ((Int × Int) × Int)),
-forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (text)))) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (text)) = ((@Zlength Int) (text)))) (PreH4 : (( SimpleC.stdlib.string_lib.c_string  (text)) = (text ++ ((0 : Int) :: (@List.nil Int))))) (PreH5 : (pre ≠ (0 : Int))) (PreH6 : (2 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Int) (text)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57)))) (PreH11 : (m = ((@Zlength ((Int × Int) × Int)) (qs)))) (PreH12 : (((@Zlength Int) (ql_data)) = m)) (PreH13 : (((@Zlength Int) (qr_data)) = m)) (PreH14 : (((@Zlength Int) (qk_data)) = m)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < m)) -> (((((((((Znth j ql_data (0 : Int)) = (ztriple_1 ((Znth j qs __default)))) ∧ ((Znth j qr_data (0 : Int)) = (ztriple_2 ((Znth j qs __default))))) ∧ ((Znth j qk_data (0 : Int)) = (ztriple_3 ((Znth j qs __default))))) ∧ (1 <= (Znth j ql_data (0 : Int)))) ∧ ((Znth j ql_data (0 : Int)) <= (Znth j qr_data (0 : Int)))) ∧ ((Znth j qr_data (0 : Int)) <= ((@Zlength Int) (text)))) ∧ ((0 : Int) <= (Znth j qk_data (0 : Int)))) ∧ ((Znth j qk_data (0 : Int)) < 9)))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Int) (prefix_values)) = (n + 1))) (PreH19 : (DigitPrefixSums text prefix_values i)) (PreH20 : forall (j : Int), ((((0 : Int) <= j) ∧ (j <= i)) -> (((0 : Int) <= (Znth j prefix_values (0 : Int))) ∧ ((Znth j prefix_values (0 : Int)) <= (9 * j))))) ,
-  (naive_C_Rules.CharArray.full s (( SimpleC.stdlib.string_lib.string_length  (text)) + 1) ( SimpleC.stdlib.string_lib.c_string  (text)))
-  ** (naive_C_Rules.IntArray.full pre (n + 1) prefix_values)
-  ** ((( &( "s" ) )) # Ptr |-> (s))
-  ** ((( &( "w" ) )) # Int |-> (w))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "ql" ) )) # Ptr |-> (ql))
-  ** ((( &( "qr" ) )) # Ptr |-> (qr))
-  ** ((( &( "qk" ) )) # Ptr |-> (qk))
-  ** ((( &( "out1" ) )) # Ptr |-> (out1))
-  ** ((( &( "out2" ) )) # Ptr |-> (out2))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "pre" ) )) # Ptr |-> (pre))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (naive_C_Rules.IntArray.full ql m ql_data)
-  ** (naive_C_Rules.IntArray.full qr m qr_data)
-  ** (naive_C_Rules.IntArray.full qk m qk_data)
-  ** (naive_C_Rules.IntArray.undef_full out1 m)
-  ** (naive_C_Rules.IntArray.undef_full out2 m)
-|--
-  “ ((((Znth i prefix_values (0 : Int)) + (Znth i ( SimpleC.stdlib.string_lib.c_string  (text)) (0 : Int))) - 48) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (((Znth i prefix_values (0 : Int)) + (Znth i ( SimpleC.stdlib.string_lib.c_string  (text)) (0 : Int))) - 48)) ”
-) ∨
-(
-forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
-forall (__default : ((Int × Int) × Int)),
-forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (text)))) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (text)) = ((@Zlength Int) (text)))) (PreH4 : (( SimpleC.stdlib.string_lib.c_string  (text)) = (text ++ ((0 : Int) :: (@List.nil Int))))) (PreH5 : (pre ≠ (0 : Int))) (PreH6 : (2 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Int) (text)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57)))) (PreH11 : (m = ((@Zlength ((Int × Int) × Int)) (qs)))) (PreH12 : (((@Zlength Int) (ql_data)) = m)) (PreH13 : (((@Zlength Int) (qr_data)) = m)) (PreH14 : (((@Zlength Int) (qk_data)) = m)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < m)) -> (((((((((Znth j ql_data (0 : Int)) = (ztriple_1 ((Znth j qs __default)))) ∧ ((Znth j qr_data (0 : Int)) = (ztriple_2 ((Znth j qs __default))))) ∧ ((Znth j qk_data (0 : Int)) = (ztriple_3 ((Znth j qs __default))))) ∧ (1 <= (Znth j ql_data (0 : Int)))) ∧ ((Znth j ql_data (0 : Int)) <= (Znth j qr_data (0 : Int)))) ∧ ((Znth j qr_data (0 : Int)) <= ((@Zlength Int) (text)))) ∧ ((0 : Int) <= (Znth j qk_data (0 : Int)))) ∧ ((Znth j qk_data (0 : Int)) < 9)))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Int) (prefix_values)) = (n + 1))) (PreH19 : (DigitPrefixSums text prefix_values i)) (PreH20 : forall (j : Int), ((((0 : Int) <= j) ∧ (j <= i)) -> (((0 : Int) <= (Znth j prefix_values (0 : Int))) ∧ ((Znth j prefix_values (0 : Int)) <= (9 * j))))) ,
-  (naive_C_Rules.CharArray.full s (( SimpleC.stdlib.string_lib.string_length  (text)) + 1) ( SimpleC.stdlib.string_lib.c_string  (text)))
-  ** (naive_C_Rules.IntArray.full pre (n + 1) prefix_values)
-  ** ((( &( "s" ) )) # Ptr |-> (s))
-  ** ((( &( "w" ) )) # Int |-> (w))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "ql" ) )) # Ptr |-> (ql))
-  ** ((( &( "qr" ) )) # Ptr |-> (qr))
-  ** ((( &( "qk" ) )) # Ptr |-> (qk))
-  ** ((( &( "out1" ) )) # Ptr |-> (out1))
-  ** ((( &( "out2" ) )) # Ptr |-> (out2))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "pre" ) )) # Ptr |-> (pre))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (naive_C_Rules.IntArray.full ql m ql_data)
-  ** (naive_C_Rules.IntArray.full qr m qr_data)
-  ** (naive_C_Rules.IntArray.full qk m qk_data)
-  ** (naive_C_Rules.IntArray.undef_full out1 m)
-  ** (naive_C_Rules.IntArray.undef_full out2 m)
-|--
-  “ ((((Znth i prefix_values (0 : Int)) + (Znth i ( SimpleC.stdlib.string_lib.c_string  (text)) (0 : Int))) - 48) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (((Znth i prefix_values (0 : Int)) + (Znth i ( SimpleC.stdlib.string_lib.c_string  (text)) (0 : Int))) - 48)) ”
-)
-
-theorem proof_of_solver_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_6 := by
-  change canonical_solver_safety_wit_6
-  unfold canonical_solver_safety_wit_6
-  right
-  intro text qs ql_data qr_data qk_data s w m ql qr qk out1 out2 prefix_values n pre i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
-  have hc:Znth i (SimpleC.stdlib.string_lib.c_string text) 0=Znth i text 48:=by
-    rw[SimpleC.stdlib.string_lib.c_string_Znth_inside text i 0 (by change 0 ≤ i ∧ i< Zlength text;omega)]
-    exact Znth_indep text i 0 48 (by omega)
-  have hc0:=H10 i (by omega)
-  rw[Znth_indep text i 0 48 (by omega)] at hc0
-  have hb:=H20 i (by omega)
-  rw[hc]
-  intro state hh
-  constructor <;> change _ ≤ _ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
-
 private noncomputable def canonical_solver_safety_wit_7 : Prop :=
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
@@ -115,6 +46,75 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (text)))) (PreH3 : (( Sim
   ** (naive_C_Rules.IntArray.undef_full out1 m)
   ** (naive_C_Rules.IntArray.undef_full out2 m)
 |--
+  “ ((((Znth i prefix_values (0 : Int)) + (Znth i ( SimpleC.stdlib.string_lib.c_string  (text)) (0 : Int))) - 48) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (((Znth i prefix_values (0 : Int)) + (Znth i ( SimpleC.stdlib.string_lib.c_string  (text)) (0 : Int))) - 48)) ”
+) ∨
+(
+forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (text)))) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (text)) = ((@Zlength Int) (text)))) (PreH4 : (( SimpleC.stdlib.string_lib.c_string  (text)) = (text ++ ((0 : Int) :: (@List.nil Int))))) (PreH5 : (pre ≠ (0 : Int))) (PreH6 : (2 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Int) (text)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57)))) (PreH11 : (m = ((@Zlength ((Int × Int) × Int)) (qs)))) (PreH12 : (((@Zlength Int) (ql_data)) = m)) (PreH13 : (((@Zlength Int) (qr_data)) = m)) (PreH14 : (((@Zlength Int) (qk_data)) = m)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < m)) -> (((((((((Znth j ql_data (0 : Int)) = (ztriple_1 ((Znth j qs __default)))) ∧ ((Znth j qr_data (0 : Int)) = (ztriple_2 ((Znth j qs __default))))) ∧ ((Znth j qk_data (0 : Int)) = (ztriple_3 ((Znth j qs __default))))) ∧ (1 <= (Znth j ql_data (0 : Int)))) ∧ ((Znth j ql_data (0 : Int)) <= (Znth j qr_data (0 : Int)))) ∧ ((Znth j qr_data (0 : Int)) <= ((@Zlength Int) (text)))) ∧ ((0 : Int) <= (Znth j qk_data (0 : Int)))) ∧ ((Znth j qk_data (0 : Int)) < 9)))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Int) (prefix_values)) = (n + 1))) (PreH19 : (DigitPrefixSums text prefix_values i)) (PreH20 : forall (j : Int), ((((0 : Int) <= j) ∧ (j <= i)) -> (((0 : Int) <= (Znth j prefix_values (0 : Int))) ∧ ((Znth j prefix_values (0 : Int)) <= (9 * j))))) ,
+  (naive_C_Rules.CharArray.full s (( SimpleC.stdlib.string_lib.string_length  (text)) + 1) ( SimpleC.stdlib.string_lib.c_string  (text)))
+  ** (naive_C_Rules.IntArray.full pre (n + 1) prefix_values)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "ql" ) )) # Ptr |-> (ql))
+  ** ((( &( "qr" ) )) # Ptr |-> (qr))
+  ** ((( &( "qk" ) )) # Ptr |-> (qk))
+  ** ((( &( "out1" ) )) # Ptr |-> (out1))
+  ** ((( &( "out2" ) )) # Ptr |-> (out2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (naive_C_Rules.IntArray.full ql m ql_data)
+  ** (naive_C_Rules.IntArray.full qr m qr_data)
+  ** (naive_C_Rules.IntArray.full qk m qk_data)
+  ** (naive_C_Rules.IntArray.undef_full out1 m)
+  ** (naive_C_Rules.IntArray.undef_full out2 m)
+|--
+  “ ((((Znth i prefix_values (0 : Int)) + (Znth i ( SimpleC.stdlib.string_lib.c_string  (text)) (0 : Int))) - 48) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (((Znth i prefix_values (0 : Int)) + (Znth i ( SimpleC.stdlib.string_lib.c_string  (text)) (0 : Int))) - 48)) ”
+)
+
+theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_7 := by
+  change canonical_solver_safety_wit_7
+  unfold canonical_solver_safety_wit_7
+  right
+  intro text qs ql_data qr_data qk_data s w m ql qr qk out1 out2 prefix_values n pre i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
+  have hc:Znth i (SimpleC.stdlib.string_lib.c_string text) 0=Znth i text 48:=by
+    rw[SimpleC.stdlib.string_lib.c_string_Znth_inside text i 0 (by change 0 ≤ i ∧ i< Zlength text;omega)]
+    exact Znth_indep text i 0 48 (by omega)
+  have hc0:=H10 i (by omega)
+  rw[Znth_indep text i 0 48 (by omega)] at hc0
+  have hb:=H20 i (by omega)
+  rw[hc]
+  intro state hh
+  constructor <;> change _ ≤ _ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
+
+private noncomputable def canonical_solver_safety_wit_8 : Prop :=
+(
+forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (text)))) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (text)) = ((@Zlength Int) (text)))) (PreH4 : (( SimpleC.stdlib.string_lib.c_string  (text)) = (text ++ ((0 : Int) :: (@List.nil Int))))) (PreH5 : (pre ≠ (0 : Int))) (PreH6 : (2 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : (1 <= w)) (PreH9 : (w < ((@Zlength Int) (text)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57)))) (PreH11 : (m = ((@Zlength ((Int × Int) × Int)) (qs)))) (PreH12 : (((@Zlength Int) (ql_data)) = m)) (PreH13 : (((@Zlength Int) (qr_data)) = m)) (PreH14 : (((@Zlength Int) (qk_data)) = m)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < m)) -> (((((((((Znth j ql_data (0 : Int)) = (ztriple_1 ((Znth j qs __default)))) ∧ ((Znth j qr_data (0 : Int)) = (ztriple_2 ((Znth j qs __default))))) ∧ ((Znth j qk_data (0 : Int)) = (ztriple_3 ((Znth j qs __default))))) ∧ (1 <= (Znth j ql_data (0 : Int)))) ∧ ((Znth j ql_data (0 : Int)) <= (Znth j qr_data (0 : Int)))) ∧ ((Znth j qr_data (0 : Int)) <= ((@Zlength Int) (text)))) ∧ ((0 : Int) <= (Znth j qk_data (0 : Int)))) ∧ ((Znth j qk_data (0 : Int)) < 9)))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Int) (prefix_values)) = (n + 1))) (PreH19 : (DigitPrefixSums text prefix_values i)) (PreH20 : forall (j : Int), ((((0 : Int) <= j) ∧ (j <= i)) -> (((0 : Int) <= (Znth j prefix_values (0 : Int))) ∧ ((Znth j prefix_values (0 : Int)) <= (9 * j))))) ,
+  (naive_C_Rules.CharArray.full s (( SimpleC.stdlib.string_lib.string_length  (text)) + 1) ( SimpleC.stdlib.string_lib.c_string  (text)))
+  ** (naive_C_Rules.IntArray.full pre (n + 1) prefix_values)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "w" ) )) # Int |-> (w))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "ql" ) )) # Ptr |-> (ql))
+  ** ((( &( "qr" ) )) # Ptr |-> (qr))
+  ** ((( &( "qk" ) )) # Ptr |-> (qk))
+  ** ((( &( "out1" ) )) # Ptr |-> (out1))
+  ** ((( &( "out2" ) )) # Ptr |-> (out2))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (naive_C_Rules.IntArray.full ql m ql_data)
+  ** (naive_C_Rules.IntArray.full qr m qr_data)
+  ** (naive_C_Rules.IntArray.full qk m qk_data)
+  ** (naive_C_Rules.IntArray.undef_full out1 m)
+  ** (naive_C_Rules.IntArray.undef_full out2 m)
+|--
   “ (((Znth i prefix_values (0 : Int)) + (Znth i ( SimpleC.stdlib.string_lib.c_string  (text)) (0 : Int))) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth i prefix_values (0 : Int)) + (Znth i ( SimpleC.stdlib.string_lib.c_string  (text)) (0 : Int)))) ”
 ) ∨
@@ -145,9 +145,9 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (text)))) (PreH3 : (( Sim
   “ ((INT_MIN) <= ((Znth i prefix_values (0 : Int)) + (Znth i ( SimpleC.stdlib.string_lib.c_string  (text)) (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_7 := by
-  change canonical_solver_safety_wit_7
-  unfold canonical_solver_safety_wit_7
+theorem proof_of_solver_safety_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_8 := by
+  change canonical_solver_safety_wit_8
+  unfold canonical_solver_safety_wit_8
   right
   intro text qs ql_data qr_data qk_data s w m ql qr qk out1 out2 prefix_values n pre i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
   have hc:Znth i (SimpleC.stdlib.string_lib.c_string text) 0=Znth i text 48:=by
@@ -160,7 +160,7 @@ theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   intro state hh
   constructor <;> change _ ≤ _ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
-private noncomputable def canonical_solver_safety_wit_25 : Prop :=
+private noncomputable def canonical_solver_safety_wit_27 : Prop :=
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -218,16 +218,16 @@ forall (PreH1 : ((i + w) <= n)) (PreH2 : (n = ((@Zlength Int) (text)))) (PreH3 :
   “ ((INT_MIN) <= ((Znth (i + w) prefix_values (0 : Int)) - (Znth i prefix_values (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_25 := by
-  change canonical_solver_safety_wit_25
-  unfold canonical_solver_safety_wit_25
+theorem proof_of_solver_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_27 := by
+  change canonical_solver_safety_wit_27
+  unfold canonical_solver_safety_wit_27
   right
   intro text qs ql_data qr_data qk_data s w m ql qr qk out1 out2 prefix_values position_values n pre i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
   have hb:=H21 i (i+w) (by omega)
   intro state hh
   constructor <;> change _ ≤ _ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
-private noncomputable def canonical_solver_safety_wit_57 : Prop :=
+private noncomputable def canonical_solver_safety_wit_62 : Prop :=
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -295,9 +295,9 @@ forall (PreH1 : (z < m)) (PreH2 : (n = ((@Zlength Int) (text)))) (PreH3 : (( Sim
   “ ((INT_MIN) <= ((Znth (Znth z qr_data (0 : Int)) prefix_values (0 : Int)) - (Znth ((Znth z ql_data (0 : Int)) - 1) prefix_values (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_57 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_57 := by
-  change canonical_solver_safety_wit_57
-  unfold canonical_solver_safety_wit_57
+theorem proof_of_solver_safety_wit_62 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_62 := by
+  change canonical_solver_safety_wit_62
+  unfold canonical_solver_safety_wit_62
   right
   intro text qs ql_data qr_data qk_data s w m ql qr qk out1 out2 prefix_values position_values out1_prefix out2_prefix n pre z __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
   have hq:=H15 z (by omega)

@@ -4,8 +4,9 @@
  ExportSolvers
  (dirs :standard \ SepApply SepCancel))
 
-(coq.theory
+(rocq.theory
  (name Logic)
+ (theories Stdlib)
  (modules
   (:standard
    \

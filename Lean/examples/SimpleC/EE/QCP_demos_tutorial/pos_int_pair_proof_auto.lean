@@ -43,6 +43,12 @@ theorem proof_of_getx_partial_solve_wit_1 : SimpleC.EE.QCP_demos_tutorial.pos_in
 theorem proof_of_slow_sub_safety_wit_1 : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_1 := by
   sorry
 
+theorem proof_of_slow_sub_safety_wit_3 : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_3 := by
+  sorry
+
+theorem proof_of_slow_sub_safety_wit_5 : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_5 := by
+  sorry
+
 theorem proof_of_slow_sub_entail_wit_1 : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_entail_wit_1 := by
   sorry
 

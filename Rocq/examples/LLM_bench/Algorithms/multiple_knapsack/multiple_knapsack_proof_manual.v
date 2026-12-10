@@ -313,12 +313,12 @@ Ltac mk_push cap :=
 
 
 
-Lemma proof_of_multipleKnapsack_safety_wit_15_split_goal_1 : multipleKnapsack_safety_wit_15_split_goal_1.
+Lemma proof_of_multipleKnapsack_safety_wit_17_split_goal_1 : multipleKnapsack_safety_wit_17_split_goal_1.
 Proof.
 LLM_pre_process ltac:(lia || int_auto). dump_pre_spatial. mk_numeric.
 Qed.
 
-Lemma proof_of_multipleKnapsack_safety_wit_15_split_goal_2 : multipleKnapsack_safety_wit_15_split_goal_2.
+Lemma proof_of_multipleKnapsack_safety_wit_17_split_goal_2 : multipleKnapsack_safety_wit_17_split_goal_2.
 Proof.
 LLM_pre_process ltac:(lia || int_auto). dump_pre_spatial. mk_numeric.
 Qed.
@@ -875,25 +875,25 @@ pose proof (MKItemResidueProgress_complete_implies_MKDPTable_next_item
 unfold MKDPTable, MKDPTableSemantics in *. tauto.
 Qed.
 
-Lemma proof_of_multipleKnapsack_safety_wit_15 : multipleKnapsack_safety_wit_15.
+Lemma proof_of_multipleKnapsack_safety_wit_17 : multipleKnapsack_safety_wit_17.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_multipleKnapsack_safety_wit_15_split_goal_1.
-  - Goal_apply proof_of_multipleKnapsack_safety_wit_15_split_goal_2.
+  - Goal_apply proof_of_multipleKnapsack_safety_wit_17_split_goal_1.
+  - Goal_apply proof_of_multipleKnapsack_safety_wit_17_split_goal_2.
 Qed.
 
-Lemma proof_of_multipleKnapsack_safety_wit_24 : multipleKnapsack_safety_wit_24.
+Lemma proof_of_multipleKnapsack_safety_wit_30 : multipleKnapsack_safety_wit_30.
 Proof.
-  unfold multipleKnapsack_safety_wit_24; left; intros.
+  unfold multipleKnapsack_safety_wit_30; left; intros.
   mk_push capacity.
   pose proof (MKQueueState_head_bound _ _ _ _ _ _ _ _ _ _ _ Hresult ltac:(lia)) as Hb.
   replace (k + 1 - 1) with k in Hb by lia.
   split_pures; dump_pre_spatial; try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
 Qed.
 
-Lemma proof_of_multipleKnapsack_safety_wit_26 : multipleKnapsack_safety_wit_26.
+Lemma proof_of_multipleKnapsack_safety_wit_32 : multipleKnapsack_safety_wit_32.
 Proof.
-  unfold multipleKnapsack_safety_wit_26; left; intros.
+  unfold multipleKnapsack_safety_wit_32; left; intros.
   mk_push capacity.
   pose proof (MKQueueState_head_bound _ _ _ _ _ _ _ _ _ _ _ Hresult ltac:(lia)) as Hb.
   replace (k + 1 - 1) with k in Hb by lia.

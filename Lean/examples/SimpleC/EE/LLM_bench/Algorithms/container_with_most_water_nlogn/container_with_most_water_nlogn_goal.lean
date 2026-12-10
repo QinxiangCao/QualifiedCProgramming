@@ -108,6 +108,28 @@ forall (PreH1 : ((Znth i source_h (0 : Int)) >= (Znth j source_h (0 : Int)))) (P
 
 noncomputable def mergeHeightIndexRunsNLogN_safety_wit_2 : Prop :=
   forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (i : Int) (j : Int) (output : Int) ,
+forall (PreH1 : ((Znth i source_h (0 : Int)) >= (Znth j source_h (0 : Int)))) (PreH2 : (j < right)) (PreH3 : (i < middle)) (PreH4 : (((@Zlength Int) (source_h)) = count)) (PreH5 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH6 : (((@Zlength Int) (dest0_h)) = count)) (PreH7 : (((@Zlength Int) (dest0_i)) = count)) (PreH8 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH9 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left <= i)) (PreH12 : (i <= middle)) (PreH13 : (middle <= j)) (PreH14 : (j <= right)) (PreH15 : (right <= count)) (PreH16 : (output = ((left + (i - left)) + (j - middle)))) (PreH17 : (left <= output)) (PreH18 : (output <= right)) (PreH19 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
+  (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth i source_i (0 : Int))) (dest_i)))
+  ** (intArray.full sourceIndex count source_i)
+  ** (intArray.full destinationHeight count ((@replace_Znth Int) (output) ((Znth i source_h (0 : Int))) (dest_h)))
+  ** (intArray.full sourceHeight count source_h)
+  ** ((( &( "sourceHeight" ) )) # Ptr |-> (sourceHeight))
+  ** ((( &( "sourceIndex" ) )) # Ptr |-> (sourceIndex))
+  ** ((( &( "destinationHeight" ) )) # Ptr |-> (destinationHeight))
+  ** ((( &( "destinationIndex" ) )) # Ptr |-> (destinationIndex))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "middle" ) )) # Int |-> (middle))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "output" ) )) # Int |-> (output))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_3 : Prop :=
+  forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (i : Int) (j : Int) (output : Int) ,
 forall (PreH1 : ((Znth i source_h (0 : Int)) < (Znth j source_h (0 : Int)))) (PreH2 : (j < right)) (PreH3 : (i < middle)) (PreH4 : (((@Zlength Int) (source_h)) = count)) (PreH5 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH6 : (((@Zlength Int) (dest0_h)) = count)) (PreH7 : (((@Zlength Int) (dest0_i)) = count)) (PreH8 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH9 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left <= i)) (PreH12 : (i <= middle)) (PreH13 : (middle <= j)) (PreH14 : (j <= right)) (PreH15 : (right <= count)) (PreH16 : (output = ((left + (i - left)) + (j - middle)))) (PreH17 : (left <= output)) (PreH18 : (output <= right)) (PreH19 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
   (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth j source_i (0 : Int))) (dest_i)))
   ** (intArray.full sourceIndex count source_i)
@@ -128,7 +150,29 @@ forall (PreH1 : ((Znth i source_h (0 : Int)) < (Znth j source_h (0 : Int)))) (Pr
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def mergeHeightIndexRunsNLogN_safety_wit_3 : Prop :=
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_4 : Prop :=
+  forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (i : Int) (j : Int) (output : Int) ,
+forall (PreH1 : ((Znth i source_h (0 : Int)) < (Znth j source_h (0 : Int)))) (PreH2 : (j < right)) (PreH3 : (i < middle)) (PreH4 : (((@Zlength Int) (source_h)) = count)) (PreH5 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH6 : (((@Zlength Int) (dest0_h)) = count)) (PreH7 : (((@Zlength Int) (dest0_i)) = count)) (PreH8 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH9 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left <= i)) (PreH12 : (i <= middle)) (PreH13 : (middle <= j)) (PreH14 : (j <= right)) (PreH15 : (right <= count)) (PreH16 : (output = ((left + (i - left)) + (j - middle)))) (PreH17 : (left <= output)) (PreH18 : (output <= right)) (PreH19 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
+  (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth j source_i (0 : Int))) (dest_i)))
+  ** (intArray.full sourceIndex count source_i)
+  ** (intArray.full destinationHeight count ((@replace_Znth Int) (output) ((Znth j source_h (0 : Int))) (dest_h)))
+  ** (intArray.full sourceHeight count source_h)
+  ** ((( &( "sourceHeight" ) )) # Ptr |-> (sourceHeight))
+  ** ((( &( "sourceIndex" ) )) # Ptr |-> (sourceIndex))
+  ** ((( &( "destinationHeight" ) )) # Ptr |-> (destinationHeight))
+  ** ((( &( "destinationIndex" ) )) # Ptr |-> (destinationIndex))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "middle" ) )) # Int |-> (middle))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "output" ) )) # Int |-> (output))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_5 : Prop :=
   forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (i : Int) (j : Int) (output : Int) ,
 forall (PreH1 : ((Znth i source_h (0 : Int)) >= (Znth j source_h (0 : Int)))) (PreH2 : (j < right)) (PreH3 : (i < middle)) (PreH4 : (((@Zlength Int) (source_h)) = count)) (PreH5 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH6 : (((@Zlength Int) (dest0_h)) = count)) (PreH7 : (((@Zlength Int) (dest0_i)) = count)) (PreH8 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH9 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left <= i)) (PreH12 : (i <= middle)) (PreH13 : (middle <= j)) (PreH14 : (j <= right)) (PreH15 : (right <= count)) (PreH16 : (output = ((left + (i - left)) + (j - middle)))) (PreH17 : (left <= output)) (PreH18 : (output <= right)) (PreH19 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
   (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth i source_i (0 : Int))) (dest_i)))
@@ -150,7 +194,29 @@ forall (PreH1 : ((Znth i source_h (0 : Int)) >= (Znth j source_h (0 : Int)))) (P
   “ ((output + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (output + 1)) ”
 
-noncomputable def mergeHeightIndexRunsNLogN_safety_wit_4 : Prop :=
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_6 : Prop :=
+  forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (i : Int) (j : Int) (output : Int) ,
+forall (PreH1 : ((Znth i source_h (0 : Int)) >= (Znth j source_h (0 : Int)))) (PreH2 : (j < right)) (PreH3 : (i < middle)) (PreH4 : (((@Zlength Int) (source_h)) = count)) (PreH5 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH6 : (((@Zlength Int) (dest0_h)) = count)) (PreH7 : (((@Zlength Int) (dest0_i)) = count)) (PreH8 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH9 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left <= i)) (PreH12 : (i <= middle)) (PreH13 : (middle <= j)) (PreH14 : (j <= right)) (PreH15 : (right <= count)) (PreH16 : (output = ((left + (i - left)) + (j - middle)))) (PreH17 : (left <= output)) (PreH18 : (output <= right)) (PreH19 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
+  (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth i source_i (0 : Int))) (dest_i)))
+  ** (intArray.full sourceIndex count source_i)
+  ** (intArray.full destinationHeight count ((@replace_Znth Int) (output) ((Znth i source_h (0 : Int))) (dest_h)))
+  ** (intArray.full sourceHeight count source_h)
+  ** ((( &( "sourceHeight" ) )) # Ptr |-> (sourceHeight))
+  ** ((( &( "sourceIndex" ) )) # Ptr |-> (sourceIndex))
+  ** ((( &( "destinationHeight" ) )) # Ptr |-> (destinationHeight))
+  ** ((( &( "destinationIndex" ) )) # Ptr |-> (destinationIndex))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "middle" ) )) # Int |-> (middle))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "i" ) )) # Int |-> ((i + 1)))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "output" ) )) # Int |-> (output))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_7 : Prop :=
   forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (i : Int) (j : Int) (output : Int) ,
 forall (PreH1 : ((Znth i source_h (0 : Int)) < (Znth j source_h (0 : Int)))) (PreH2 : (j < right)) (PreH3 : (i < middle)) (PreH4 : (((@Zlength Int) (source_h)) = count)) (PreH5 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH6 : (((@Zlength Int) (dest0_h)) = count)) (PreH7 : (((@Zlength Int) (dest0_i)) = count)) (PreH8 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH9 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left <= i)) (PreH12 : (i <= middle)) (PreH13 : (middle <= j)) (PreH14 : (j <= right)) (PreH15 : (right <= count)) (PreH16 : (output = ((left + (i - left)) + (j - middle)))) (PreH17 : (left <= output)) (PreH18 : (output <= right)) (PreH19 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
   (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth j source_i (0 : Int))) (dest_i)))
@@ -172,7 +238,29 @@ forall (PreH1 : ((Znth i source_h (0 : Int)) < (Znth j source_h (0 : Int)))) (Pr
   “ ((output + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (output + 1)) ”
 
-noncomputable def mergeHeightIndexRunsNLogN_safety_wit_5 : Prop :=
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_8 : Prop :=
+  forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (i : Int) (j : Int) (output : Int) ,
+forall (PreH1 : ((Znth i source_h (0 : Int)) < (Znth j source_h (0 : Int)))) (PreH2 : (j < right)) (PreH3 : (i < middle)) (PreH4 : (((@Zlength Int) (source_h)) = count)) (PreH5 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH6 : (((@Zlength Int) (dest0_h)) = count)) (PreH7 : (((@Zlength Int) (dest0_i)) = count)) (PreH8 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH9 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left <= i)) (PreH12 : (i <= middle)) (PreH13 : (middle <= j)) (PreH14 : (j <= right)) (PreH15 : (right <= count)) (PreH16 : (output = ((left + (i - left)) + (j - middle)))) (PreH17 : (left <= output)) (PreH18 : (output <= right)) (PreH19 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
+  (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth j source_i (0 : Int))) (dest_i)))
+  ** (intArray.full sourceIndex count source_i)
+  ** (intArray.full destinationHeight count ((@replace_Znth Int) (output) ((Znth j source_h (0 : Int))) (dest_h)))
+  ** (intArray.full sourceHeight count source_h)
+  ** ((( &( "sourceHeight" ) )) # Ptr |-> (sourceHeight))
+  ** ((( &( "sourceIndex" ) )) # Ptr |-> (sourceIndex))
+  ** ((( &( "destinationHeight" ) )) # Ptr |-> (destinationHeight))
+  ** ((( &( "destinationIndex" ) )) # Ptr |-> (destinationIndex))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "middle" ) )) # Int |-> (middle))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> ((j + 1)))
+  ** ((( &( "output" ) )) # Int |-> (output))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_9 : Prop :=
   forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (i : Int) (j : Int) (output : Int) ,
 forall (PreH1 : (i < middle)) (PreH2 : (((@Zlength Int) (source_h)) = count)) (PreH3 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH4 : (((@Zlength Int) (dest0_h)) = count)) (PreH5 : (((@Zlength Int) (dest0_i)) = count)) (PreH6 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH7 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH8 : (i = middle)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= i)) (PreH11 : (i <= middle)) (PreH12 : (middle <= j)) (PreH13 : (j <= right)) (PreH14 : (right <= count)) (PreH15 : (output = ((left + (i - left)) + (j - middle)))) (PreH16 : (left <= output)) (PreH17 : (output <= right)) (PreH18 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
   ((( &( "sourceHeight" ) )) # Ptr |-> (sourceHeight))
@@ -193,7 +281,7 @@ forall (PreH1 : (i < middle)) (PreH2 : (((@Zlength Int) (source_h)) = count)) (P
 |--
   “ False ”
 
-noncomputable def mergeHeightIndexRunsNLogN_safety_wit_6 : Prop :=
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_10 : Prop :=
   forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (j : Int) (i : Int) (output : Int) ,
 forall (PreH1 : (i < middle)) (PreH2 : (((@Zlength Int) (source_h)) = count)) (PreH3 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH4 : (((@Zlength Int) (dest0_h)) = count)) (PreH5 : (((@Zlength Int) (dest0_i)) = count)) (PreH6 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH7 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH8 : (j = right)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= i)) (PreH11 : (i <= middle)) (PreH12 : (middle <= j)) (PreH13 : (j <= right)) (PreH14 : (right <= count)) (PreH15 : (output = ((left + (i - left)) + (j - middle)))) (PreH16 : (left <= output)) (PreH17 : (output <= right)) (PreH18 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
   (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth i source_i (0 : Int))) (dest_i)))
@@ -215,7 +303,29 @@ forall (PreH1 : (i < middle)) (PreH2 : (((@Zlength Int) (source_h)) = count)) (P
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def mergeHeightIndexRunsNLogN_safety_wit_7 : Prop :=
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_11 : Prop :=
+  forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (j : Int) (i : Int) (output : Int) ,
+forall (PreH1 : (i < middle)) (PreH2 : (((@Zlength Int) (source_h)) = count)) (PreH3 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH4 : (((@Zlength Int) (dest0_h)) = count)) (PreH5 : (((@Zlength Int) (dest0_i)) = count)) (PreH6 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH7 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH8 : (j = right)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= i)) (PreH11 : (i <= middle)) (PreH12 : (middle <= j)) (PreH13 : (j <= right)) (PreH14 : (right <= count)) (PreH15 : (output = ((left + (i - left)) + (j - middle)))) (PreH16 : (left <= output)) (PreH17 : (output <= right)) (PreH18 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
+  (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth i source_i (0 : Int))) (dest_i)))
+  ** (intArray.full sourceIndex count source_i)
+  ** (intArray.full destinationHeight count ((@replace_Znth Int) (output) ((Znth i source_h (0 : Int))) (dest_h)))
+  ** (intArray.full sourceHeight count source_h)
+  ** ((( &( "sourceHeight" ) )) # Ptr |-> (sourceHeight))
+  ** ((( &( "sourceIndex" ) )) # Ptr |-> (sourceIndex))
+  ** ((( &( "destinationHeight" ) )) # Ptr |-> (destinationHeight))
+  ** ((( &( "destinationIndex" ) )) # Ptr |-> (destinationIndex))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "middle" ) )) # Int |-> (middle))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "output" ) )) # Int |-> (output))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_12 : Prop :=
   forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (j : Int) (i : Int) (output : Int) ,
 forall (PreH1 : (i < middle)) (PreH2 : (((@Zlength Int) (source_h)) = count)) (PreH3 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH4 : (((@Zlength Int) (dest0_h)) = count)) (PreH5 : (((@Zlength Int) (dest0_i)) = count)) (PreH6 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH7 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH8 : (j = right)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= i)) (PreH11 : (i <= middle)) (PreH12 : (middle <= j)) (PreH13 : (j <= right)) (PreH14 : (right <= count)) (PreH15 : (output = ((left + (i - left)) + (j - middle)))) (PreH16 : (left <= output)) (PreH17 : (output <= right)) (PreH18 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
   (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth i source_i (0 : Int))) (dest_i)))
@@ -237,7 +347,29 @@ forall (PreH1 : (i < middle)) (PreH2 : (((@Zlength Int) (source_h)) = count)) (P
   “ ((output + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (output + 1)) ”
 
-noncomputable def mergeHeightIndexRunsNLogN_safety_wit_8 : Prop :=
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_13 : Prop :=
+  forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (j : Int) (i : Int) (output : Int) ,
+forall (PreH1 : (i < middle)) (PreH2 : (((@Zlength Int) (source_h)) = count)) (PreH3 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH4 : (((@Zlength Int) (dest0_h)) = count)) (PreH5 : (((@Zlength Int) (dest0_i)) = count)) (PreH6 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH7 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH8 : (j = right)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= i)) (PreH11 : (i <= middle)) (PreH12 : (middle <= j)) (PreH13 : (j <= right)) (PreH14 : (right <= count)) (PreH15 : (output = ((left + (i - left)) + (j - middle)))) (PreH16 : (left <= output)) (PreH17 : (output <= right)) (PreH18 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
+  (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth i source_i (0 : Int))) (dest_i)))
+  ** (intArray.full sourceIndex count source_i)
+  ** (intArray.full destinationHeight count ((@replace_Znth Int) (output) ((Znth i source_h (0 : Int))) (dest_h)))
+  ** (intArray.full sourceHeight count source_h)
+  ** ((( &( "sourceHeight" ) )) # Ptr |-> (sourceHeight))
+  ** ((( &( "sourceIndex" ) )) # Ptr |-> (sourceIndex))
+  ** ((( &( "destinationHeight" ) )) # Ptr |-> (destinationHeight))
+  ** ((( &( "destinationIndex" ) )) # Ptr |-> (destinationIndex))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "middle" ) )) # Int |-> (middle))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "i" ) )) # Int |-> ((i + 1)))
+  ** ((( &( "output" ) )) # Int |-> (output))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_14 : Prop :=
   forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (i : Int) (j : Int) (output : Int) ,
 forall (PreH1 : (j < right)) (PreH2 : (((@Zlength Int) (source_h)) = count)) (PreH3 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH4 : (((@Zlength Int) (dest0_h)) = count)) (PreH5 : (((@Zlength Int) (dest0_i)) = count)) (PreH6 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH7 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH8 : (i = middle)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= i)) (PreH11 : (i <= middle)) (PreH12 : (middle <= j)) (PreH13 : (j <= right)) (PreH14 : (right <= count)) (PreH15 : (output = ((left + (i - left)) + (j - middle)))) (PreH16 : (left <= output)) (PreH17 : (output <= right)) (PreH18 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
   (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth j source_i (0 : Int))) (dest_i)))
@@ -259,7 +391,29 @@ forall (PreH1 : (j < right)) (PreH2 : (((@Zlength Int) (source_h)) = count)) (Pr
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def mergeHeightIndexRunsNLogN_safety_wit_9 : Prop :=
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_15 : Prop :=
+  forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (i : Int) (j : Int) (output : Int) ,
+forall (PreH1 : (j < right)) (PreH2 : (((@Zlength Int) (source_h)) = count)) (PreH3 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH4 : (((@Zlength Int) (dest0_h)) = count)) (PreH5 : (((@Zlength Int) (dest0_i)) = count)) (PreH6 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH7 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH8 : (i = middle)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= i)) (PreH11 : (i <= middle)) (PreH12 : (middle <= j)) (PreH13 : (j <= right)) (PreH14 : (right <= count)) (PreH15 : (output = ((left + (i - left)) + (j - middle)))) (PreH16 : (left <= output)) (PreH17 : (output <= right)) (PreH18 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
+  (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth j source_i (0 : Int))) (dest_i)))
+  ** (intArray.full sourceIndex count source_i)
+  ** (intArray.full destinationHeight count ((@replace_Znth Int) (output) ((Znth j source_h (0 : Int))) (dest_h)))
+  ** (intArray.full sourceHeight count source_h)
+  ** ((( &( "sourceHeight" ) )) # Ptr |-> (sourceHeight))
+  ** ((( &( "sourceIndex" ) )) # Ptr |-> (sourceIndex))
+  ** ((( &( "destinationHeight" ) )) # Ptr |-> (destinationHeight))
+  ** ((( &( "destinationIndex" ) )) # Ptr |-> (destinationIndex))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "middle" ) )) # Int |-> (middle))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "output" ) )) # Int |-> (output))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_16 : Prop :=
   forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (i : Int) (j : Int) (output : Int) ,
 forall (PreH1 : (j < right)) (PreH2 : (((@Zlength Int) (source_h)) = count)) (PreH3 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH4 : (((@Zlength Int) (dest0_h)) = count)) (PreH5 : (((@Zlength Int) (dest0_i)) = count)) (PreH6 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH7 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH8 : (i = middle)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= i)) (PreH11 : (i <= middle)) (PreH12 : (middle <= j)) (PreH13 : (j <= right)) (PreH14 : (right <= count)) (PreH15 : (output = ((left + (i - left)) + (j - middle)))) (PreH16 : (left <= output)) (PreH17 : (output <= right)) (PreH18 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
   (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth j source_i (0 : Int))) (dest_i)))
@@ -280,6 +434,28 @@ forall (PreH1 : (j < right)) (PreH2 : (((@Zlength Int) (source_h)) = count)) (Pr
 |--
   “ ((output + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (output + 1)) ”
+
+noncomputable def mergeHeightIndexRunsNLogN_safety_wit_17 : Prop :=
+  forall (source_h : (List Int)) (source_i : (List Int)) (dest0_h : (List Int)) (dest0_i : (List Int)) (sourceHeight : Int) (sourceIndex : Int) (destinationHeight : Int) (destinationIndex : Int) (count : Int) (left : Int) (middle : Int) (right : Int) (dest_h : (List Int)) (dest_i : (List Int)) (i : Int) (j : Int) (output : Int) ,
+forall (PreH1 : (j < right)) (PreH2 : (((@Zlength Int) (source_h)) = count)) (PreH3 : (((@Zlength Int) (source_i)) = ((@Zlength Int) (source_h)))) (PreH4 : (((@Zlength Int) (dest0_h)) = count)) (PreH5 : (((@Zlength Int) (dest0_i)) = count)) (PreH6 : (((@Zlength Int) (dest_h)) = ((@Zlength Int) (dest0_h)))) (PreH7 : (((@Zlength Int) (dest_i)) = ((@Zlength Int) (dest0_i)))) (PreH8 : (i = middle)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= i)) (PreH11 : (i <= middle)) (PreH12 : (middle <= j)) (PreH13 : (j <= right)) (PreH14 : (right <= count)) (PreH15 : (output = ((left + (i - left)) + (j - middle)))) (PreH16 : (left <= output)) (PreH17 : (output <= right)) (PreH18 : (MergePrefixStateNLogN source_h source_i dest0_h dest0_i dest_h dest_i left middle right i j output)) ,
+  (intArray.full destinationIndex count ((@replace_Znth Int) (output) ((Znth j source_i (0 : Int))) (dest_i)))
+  ** (intArray.full sourceIndex count source_i)
+  ** (intArray.full destinationHeight count ((@replace_Znth Int) (output) ((Znth j source_h (0 : Int))) (dest_h)))
+  ** (intArray.full sourceHeight count source_h)
+  ** ((( &( "sourceHeight" ) )) # Ptr |-> (sourceHeight))
+  ** ((( &( "sourceIndex" ) )) # Ptr |-> (sourceIndex))
+  ** ((( &( "destinationHeight" ) )) # Ptr |-> (destinationHeight))
+  ** ((( &( "destinationIndex" ) )) # Ptr |-> (destinationIndex))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "middle" ) )) # Int |-> (middle))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> ((j + 1)))
+  ** ((( &( "output" ) )) # Int |-> (output))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def mergeHeightIndexRunsNLogN_entail_wit_1 : Prop :=
   (
@@ -1502,6 +1678,26 @@ forall (PreH1 : (k < right)) (PreH2 : (count <= 100000)) (PreH3 : (left < middle
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
+noncomputable def sortHeightIndexRangeNLogN_safety_wit_8 : Prop :=
+  forall (work0_h : (List Int)) (work0_i : (List Int)) (workHeight : Int) (workIndex : Int) (bufferHeight : Int) (bufferIndex : Int) (count : Int) (left : Int) (right : Int) (work_mid_h : (List Int)) (work_mid_i : (List Int)) (work_h : (List Int)) (work_i : (List Int)) (buffer0_h : (List Int)) (buffer0_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (work_h1 : (List Int)) (work_i1 : (List Int)) (middle : Int) (k : Int) ,
+forall (PreH1 : (k < right)) (PreH2 : (count <= 100000)) (PreH3 : (left < middle)) (PreH4 : (middle < right)) (PreH5 : (((@Zlength Int) (work_mid_h)) = count)) (PreH6 : (((@Zlength Int) (work_mid_i)) = count)) (PreH7 : (((@Zlength Int) (work_h)) = count)) (PreH8 : (((@Zlength Int) (work_i)) = count)) (PreH9 : (((@Zlength Int) (work_h1)) = count)) (PreH10 : (((@Zlength Int) (work_i1)) = count)) (PreH11 : (((@Zlength Int) (buffer_h)) = count)) (PreH12 : (((@Zlength Int) (buffer_i)) = count)) (PreH13 : ((0 : Int) <= left)) (PreH14 : (left <= k)) (PreH15 : (k <= right)) (PreH16 : (right <= count)) (PreH17 : (HeightIndexRangeSortResultNLogN work0_h work0_i work_mid_h work_mid_i left middle)) (PreH18 : (HeightIndexRangeSortResultNLogN work_mid_h work_mid_i work_h work_i middle right)) (PreH19 : (HeightIndexRangeMergeResultNLogN work_h work_i buffer0_h buffer0_i buffer_h buffer_i left middle right)) (PreH20 : (CopyHeightIndexPrefixNLogN buffer_h buffer_i work_h work_i work_h1 work_i1 left right k)) ,
+  (intArray.full workIndex count ((@replace_Znth Int) (k) ((Znth k buffer_i (0 : Int))) (work_i1)))
+  ** (intArray.full bufferIndex count buffer_i)
+  ** (intArray.full workHeight count ((@replace_Znth Int) (k) ((Znth k buffer_h (0 : Int))) (work_h1)))
+  ** (intArray.full bufferHeight count buffer_h)
+  ** ((( &( "workHeight" ) )) # Ptr |-> (workHeight))
+  ** ((( &( "workIndex" ) )) # Ptr |-> (workIndex))
+  ** ((( &( "bufferHeight" ) )) # Ptr |-> (bufferHeight))
+  ** ((( &( "bufferIndex" ) )) # Ptr |-> (bufferIndex))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "middle" ) )) # Int |-> (middle))
+  ** ((( &( "k" ) )) # Int |-> (k))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def sortHeightIndexRangeNLogN_entail_wit_1 : Prop :=
   (
 forall (work0_h : (List Int)) (work0_i : (List Int)) (buffer0_h : (List Int)) (buffer0_i : (List Int)) (workHeight : Int) (workIndex : Int) (bufferHeight : Int) (bufferIndex : Int) (count : Int) (left : Int) (right : Int) (work_h : (List Int)) (work_i : (List Int)) (work_h_2 : (List Int)) (work_i_2 : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (dest_h : (List Int)) (dest_i : (List Int)) ,
@@ -2371,22 +2567,27 @@ forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSi
   “ ((INT_MIN) <= (k + 1)) ”
 
 noncomputable def maxAreaNLogN_safety_wit_3 : Prop :=
-  forall (l : (List Int)) (height : Int) (heightSize : Int) (work0_h : (List Int)) (work0_i : (List Int)) (buffer0_h : (List Int)) (buffer0_i : (List Int)) ,
-forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = heightSize)) (PreH4 : (((@Zlength Int) (work0_h)) = heightSize)) (PreH5 : (((@Zlength Int) (work0_i)) = heightSize)) (PreH6 : (((@Zlength Int) (buffer0_h)) = heightSize)) (PreH7 : (((@Zlength Int) (buffer0_i)) = heightSize)) (PreH8 : (WorkspacePrefixNLogN l work0_h work0_i heightSize)) (PreH9 : (WorkspacePrefixNLogN l buffer0_h buffer0_i heightSize)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
-  ((( &( "height" ) )) # Ptr |-> (height))
-  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (work_h : (List Int)) (work_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) ,
+forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = heightSize)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= heightSize)) (PreH7 : (((@Zlength Int) (work_h)) = k)) (PreH8 : (((@Zlength Int) (work_i)) = k)) (PreH9 : (((@Zlength Int) (buffer_h)) = k)) (PreH10 : (((@Zlength Int) (buffer_i)) = k)) (PreH11 : (WorkspacePrefixNLogN l work_h work_i k)) (PreH12 : (WorkspacePrefixNLogN l buffer_h buffer_i k)) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full ( &( "bufferIndex" ) ) (k + 1) (buffer_i ++ (k :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) (k + 1) heightSize)
+  ** (intArray.full ( &( "bufferHeight" ) ) (k + 1) (buffer_h ++ ((Znth k l (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) (k + 1) heightSize)
+  ** (intArray.full ( &( "workIndex" ) ) (k + 1) (work_i ++ (k :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "workIndex" ) ) (k + 1) heightSize)
+  ** (intArray.full ( &( "workHeight" ) ) (k + 1) (work_h ++ ((Znth k l (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "workHeight" ) ) (k + 1) heightSize)
   ** (intArray.full height heightSize l)
-  ** (intArray.full (( &( "workHeight" ) ) + ((0 : Int) * sizeof(INT))) heightSize work0_h)
+  ** ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
   ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
-  ** (intArray.full (( &( "workIndex" ) ) + ((0 : Int) * sizeof(INT))) heightSize work0_i)
   ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
-  ** (intArray.full (( &( "bufferHeight" ) ) + ((0 : Int) * sizeof(INT))) heightSize buffer0_h)
   ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
-  ** (intArray.full (( &( "bufferIndex" ) ) + ((0 : Int) * sizeof(INT))) heightSize buffer0_i)
   ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
 |--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def maxAreaNLogN_safety_wit_4 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (work0_h : (List Int)) (work0_i : (List Int)) (buffer0_h : (List Int)) (buffer0_i : (List Int)) ,
@@ -2461,6 +2662,24 @@ forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((
   “ ((INT_MIN) <= (0 : Int)) ”
 
 noncomputable def maxAreaNLogN_safety_wit_8 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (work0_h : (List Int)) (work0_i : (List Int)) (buffer0_h : (List Int)) (buffer0_i : (List Int)) ,
+forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = heightSize)) (PreH4 : (((@Zlength Int) (work0_h)) = heightSize)) (PreH5 : (((@Zlength Int) (work0_i)) = heightSize)) (PreH6 : (((@Zlength Int) (buffer0_h)) = heightSize)) (PreH7 : (((@Zlength Int) (buffer0_i)) = heightSize)) (PreH8 : (WorkspacePrefixNLogN l work0_h work0_i heightSize)) (PreH9 : (WorkspacePrefixNLogN l buffer0_h buffer0_i heightSize)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full (( &( "workHeight" ) ) + ((0 : Int) * sizeof(INT))) heightSize work0_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full (( &( "workIndex" ) ) + ((0 : Int) * sizeof(INT))) heightSize work0_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full (( &( "bufferHeight" ) ) + ((0 : Int) * sizeof(INT))) heightSize buffer0_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full (( &( "bufferIndex" ) ) + ((0 : Int) * sizeof(INT))) heightSize buffer0_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def maxAreaNLogN_safety_wit_9 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) ,
 forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = heightSize)) (PreH4 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "minimumIndex" ) )) # Int |->_)
@@ -2479,7 +2698,7 @@ forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_9 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_10 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) ,
 forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = heightSize)) (PreH4 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "maximumIndex" ) )) # Int |->_)
@@ -2499,7 +2718,7 @@ forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_10 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_11 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) ,
 forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = heightSize)) (PreH4 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "maximumArea" ) )) # Int |->_)
@@ -2520,7 +2739,7 @@ forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_11 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_12 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) ,
 forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = heightSize)) (PreH4 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "k" ) )) # Int |->_)
@@ -2542,7 +2761,7 @@ forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def maxAreaNLogN_safety_wit_12 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_13 : Prop :=
   (
 forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (minimumIndex : Int) (maximumIndex : Int) (maximumArea : Int) ,
 forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = heightSize)) (PreH5 : (1 <= k)) (PreH6 : (k <= heightSize)) (PreH7 : ((0 : Int) <= minimumIndex)) (PreH8 : (minimumIndex <= maximumIndex)) (PreH9 : (maximumIndex < heightSize)) (PreH10 : ((0 : Int) <= maximumArea)) (PreH11 : (maximumArea <= 999990000)) (PreH12 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH13 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH14 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
@@ -2594,7 +2813,7 @@ forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSi
   “ ((INT_MIN) <= ((Znth k sorted_i (0 : Int)) - minimumIndex)) ”
 )
 
-noncomputable def maxAreaNLogN_safety_wit_12_split_goal_1 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_13_split_goal_1 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (minimumIndex : Int) (maximumIndex : Int) (maximumArea : Int) ,
 forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = heightSize)) (PreH5 : (1 <= k)) (PreH6 : (k <= heightSize)) (PreH7 : ((0 : Int) <= minimumIndex)) (PreH8 : (minimumIndex <= maximumIndex)) (PreH9 : (maximumIndex < heightSize)) (PreH10 : ((0 : Int) <= maximumArea)) (PreH11 : (maximumArea <= 999990000)) (PreH12 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH13 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH14 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "distanceToMinimum" ) )) # Int |->_)
@@ -2618,7 +2837,7 @@ forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSi
 |--
   “ (((Znth k sorted_i (0 : Int)) - minimumIndex) <= INT_MAX) ”
 
-noncomputable def maxAreaNLogN_safety_wit_12_split_goal_2 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_13_split_goal_2 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (minimumIndex : Int) (maximumIndex : Int) (maximumArea : Int) ,
 forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = heightSize)) (PreH5 : (1 <= k)) (PreH6 : (k <= heightSize)) (PreH7 : ((0 : Int) <= minimumIndex)) (PreH8 : (minimumIndex <= maximumIndex)) (PreH9 : (maximumIndex < heightSize)) (PreH10 : ((0 : Int) <= maximumArea)) (PreH11 : (maximumArea <= 999990000)) (PreH12 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH13 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH14 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "distanceToMinimum" ) )) # Int |->_)
@@ -2642,7 +2861,7 @@ forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSi
 |--
   “ ((INT_MIN) <= ((Znth k sorted_i (0 : Int)) - minimumIndex)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_13 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_14 : Prop :=
   (
 forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (minimumIndex : Int) (maximumIndex : Int) (maximumArea : Int) ,
 forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = heightSize)) (PreH5 : (1 <= k)) (PreH6 : (k <= heightSize)) (PreH7 : ((0 : Int) <= minimumIndex)) (PreH8 : (minimumIndex <= maximumIndex)) (PreH9 : (maximumIndex < heightSize)) (PreH10 : ((0 : Int) <= maximumArea)) (PreH11 : (maximumArea <= 999990000)) (PreH12 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH13 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH14 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
@@ -2696,7 +2915,7 @@ forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSi
   “ ((INT_MIN) <= (maximumIndex - (Znth k sorted_i (0 : Int)))) ”
 )
 
-noncomputable def maxAreaNLogN_safety_wit_13_split_goal_1 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_14_split_goal_1 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (minimumIndex : Int) (maximumIndex : Int) (maximumArea : Int) ,
 forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = heightSize)) (PreH5 : (1 <= k)) (PreH6 : (k <= heightSize)) (PreH7 : ((0 : Int) <= minimumIndex)) (PreH8 : (minimumIndex <= maximumIndex)) (PreH9 : (maximumIndex < heightSize)) (PreH10 : ((0 : Int) <= maximumArea)) (PreH11 : (maximumArea <= 999990000)) (PreH12 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH13 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH14 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "distanceToMaximum" ) )) # Int |->_)
@@ -2721,7 +2940,7 @@ forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSi
 |--
   “ ((maximumIndex - (Znth k sorted_i (0 : Int))) <= INT_MAX) ”
 
-noncomputable def maxAreaNLogN_safety_wit_13_split_goal_2 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_14_split_goal_2 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (minimumIndex : Int) (maximumIndex : Int) (maximumArea : Int) ,
 forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = heightSize)) (PreH5 : (1 <= k)) (PreH6 : (k <= heightSize)) (PreH7 : ((0 : Int) <= minimumIndex)) (PreH8 : (minimumIndex <= maximumIndex)) (PreH9 : (maximumIndex < heightSize)) (PreH10 : ((0 : Int) <= maximumArea)) (PreH11 : (maximumArea <= 999990000)) (PreH12 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH13 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH14 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "distanceToMaximum" ) )) # Int |->_)
@@ -2746,7 +2965,7 @@ forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSi
 |--
   “ ((INT_MIN) <= (maximumIndex - (Znth k sorted_i (0 : Int)))) ”
 
-noncomputable def maxAreaNLogN_safety_wit_14 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_15 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (minimumIndex : Int) (maximumIndex : Int) (maximumArea : Int) ,
 forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = heightSize)) (PreH5 : (1 <= k)) (PreH6 : (k <= heightSize)) (PreH7 : ((0 : Int) <= minimumIndex)) (PreH8 : (minimumIndex <= maximumIndex)) (PreH9 : (maximumIndex < heightSize)) (PreH10 : ((0 : Int) <= maximumArea)) (PreH11 : (maximumArea <= 999990000)) (PreH12 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH13 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH14 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "distanceToMaximum" ) )) # Int |-> ((maximumIndex - (Znth k sorted_i (0 : Int)))))
@@ -2772,7 +2991,7 @@ forall (PreH1 : (k < heightSize)) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSi
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_15 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_16 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (minimumIndex : Int) (maximumIndex : Int) (maximumArea : Int) ,
 forall (PreH1 : (((Znth k sorted_i (0 : Int)) - minimumIndex) < (0 : Int))) (PreH2 : (k < heightSize)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k <= heightSize)) (PreH8 : ((0 : Int) <= minimumIndex)) (PreH9 : (minimumIndex <= maximumIndex)) (PreH10 : (maximumIndex < heightSize)) (PreH11 : ((0 : Int) <= maximumArea)) (PreH12 : (maximumArea <= 999990000)) (PreH13 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH14 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH15 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "distanceToMaximum" ) )) # Int |-> ((maximumIndex - (Znth k sorted_i (0 : Int)))))
@@ -2797,7 +3016,7 @@ forall (PreH1 : (((Znth k sorted_i (0 : Int)) - minimumIndex) < (0 : Int))) (Pre
 |--
   “ (((Znth k sorted_i (0 : Int)) - minimumIndex) ≠ (INT_MIN)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_16 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_17 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (minimumIndex : Int) (maximumIndex : Int) (maximumArea : Int) ,
 forall (PreH1 : (((Znth k sorted_i (0 : Int)) - minimumIndex) < (0 : Int))) (PreH2 : (k < heightSize)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k <= heightSize)) (PreH8 : ((0 : Int) <= minimumIndex)) (PreH9 : (minimumIndex <= maximumIndex)) (PreH10 : (maximumIndex < heightSize)) (PreH11 : ((0 : Int) <= maximumArea)) (PreH12 : (maximumArea <= 999990000)) (PreH13 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH14 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH15 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "distanceToMaximum" ) )) # Int |-> ((maximumIndex - (Znth k sorted_i (0 : Int)))))
@@ -2823,7 +3042,7 @@ forall (PreH1 : (((Znth k sorted_i (0 : Int)) - minimumIndex) < (0 : Int))) (Pre
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_17 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_18 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (minimumIndex : Int) (maximumIndex : Int) (maximumArea : Int) ,
 forall (PreH1 : (((Znth k sorted_i (0 : Int)) - minimumIndex) >= (0 : Int))) (PreH2 : (k < heightSize)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k <= heightSize)) (PreH8 : ((0 : Int) <= minimumIndex)) (PreH9 : (minimumIndex <= maximumIndex)) (PreH10 : (maximumIndex < heightSize)) (PreH11 : ((0 : Int) <= maximumArea)) (PreH12 : (maximumArea <= 999990000)) (PreH13 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH14 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH15 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "distanceToMaximum" ) )) # Int |-> ((maximumIndex - (Znth k sorted_i (0 : Int)))))
@@ -2849,7 +3068,7 @@ forall (PreH1 : (((Znth k sorted_i (0 : Int)) - minimumIndex) >= (0 : Int))) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_18 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_19 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (minimumIndex : Int) (maximumIndex : Int) (maximumArea : Int) ,
 forall (PreH1 : ((maximumIndex - (Znth k sorted_i (0 : Int))) < (0 : Int))) (PreH2 : (((Znth k sorted_i (0 : Int)) - minimumIndex) < (0 : Int))) (PreH3 : (k < heightSize)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k <= heightSize)) (PreH9 : ((0 : Int) <= minimumIndex)) (PreH10 : (minimumIndex <= maximumIndex)) (PreH11 : (maximumIndex < heightSize)) (PreH12 : ((0 : Int) <= maximumArea)) (PreH13 : (maximumArea <= 999990000)) (PreH14 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH15 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH16 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "distanceToMaximum" ) )) # Int |-> ((maximumIndex - (Znth k sorted_i (0 : Int)))))
@@ -2874,7 +3093,7 @@ forall (PreH1 : ((maximumIndex - (Znth k sorted_i (0 : Int))) < (0 : Int))) (Pre
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_19 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_20 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (minimumIndex : Int) (maximumIndex : Int) (maximumArea : Int) ,
 forall (PreH1 : ((maximumIndex - (Znth k sorted_i (0 : Int))) < (0 : Int))) (PreH2 : (((Znth k sorted_i (0 : Int)) - minimumIndex) >= (0 : Int))) (PreH3 : (k < heightSize)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k <= heightSize)) (PreH9 : ((0 : Int) <= minimumIndex)) (PreH10 : (minimumIndex <= maximumIndex)) (PreH11 : (maximumIndex < heightSize)) (PreH12 : ((0 : Int) <= maximumArea)) (PreH13 : (maximumArea <= 999990000)) (PreH14 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH15 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH16 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "distanceToMaximum" ) )) # Int |-> ((maximumIndex - (Znth k sorted_i (0 : Int)))))
@@ -2899,7 +3118,7 @@ forall (PreH1 : ((maximumIndex - (Znth k sorted_i (0 : Int))) < (0 : Int))) (Pre
 |--
   “ ((maximumIndex - (Znth k sorted_i (0 : Int))) ≠ (INT_MIN)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_20 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_21 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (minimumIndex : Int) (maximumIndex : Int) (maximumArea : Int) ,
 forall (PreH1 : ((-((Znth k sorted_i (0 : Int)) - minimumIndex)) > (maximumIndex - (Znth k sorted_i (0 : Int))))) (PreH2 : ((maximumIndex - (Znth k sorted_i (0 : Int))) >= (0 : Int))) (PreH3 : (((Znth k sorted_i (0 : Int)) - minimumIndex) < (0 : Int))) (PreH4 : (k < heightSize)) (PreH5 : (2 <= heightSize)) (PreH6 : (heightSize <= 100000)) (PreH7 : (((@Zlength Int) (l)) = heightSize)) (PreH8 : (1 <= k)) (PreH9 : (k <= heightSize)) (PreH10 : ((0 : Int) <= minimumIndex)) (PreH11 : (minimumIndex <= maximumIndex)) (PreH12 : (maximumIndex < heightSize)) (PreH13 : ((0 : Int) <= maximumArea)) (PreH14 : (maximumArea <= 999990000)) (PreH15 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH16 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH17 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "width" ) )) # Int |->_)
@@ -2925,7 +3144,7 @@ forall (PreH1 : ((-((Znth k sorted_i (0 : Int)) - minimumIndex)) > (maximumIndex
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_21 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_22 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = heightSize)) (PreH4 : (1 <= k)) (PreH5 : (k < heightSize)) (PreH6 : (index = (Znth k sorted_i (0 : Int)))) (PreH7 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH8 : (currentHeight = (Znth index l (0 : Int)))) (PreH9 : ((0 : Int) <= index)) (PreH10 : (index < heightSize)) (PreH11 : ((0 : Int) <= minimumIndex)) (PreH12 : (minimumIndex <= maximumIndex)) (PreH13 : (maximumIndex < heightSize)) (PreH14 : ((0 : Int) <= currentHeight)) (PreH15 : (currentHeight <= 10000)) (PreH16 : ((0 : Int) <= distanceToMinimum)) (PreH17 : (distanceToMinimum <= 99999)) (PreH18 : ((0 : Int) <= distanceToMaximum)) (PreH19 : (distanceToMaximum <= 99999)) (PreH20 : (distanceToMinimum = (minimumIndex - index))) (PreH21 : (distanceToMaximum = (maximumIndex - index))) (PreH22 : (distanceToMinimum <= width)) (PreH23 : (distanceToMaximum <= width)) (PreH24 : (width = distanceToMaximum)) (PreH25 : ((0 : Int) <= width)) (PreH26 : (width <= 99999)) (PreH27 : ((0 : Int) <= maximumArea)) (PreH28 : (maximumArea <= 999990000)) (PreH29 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH30 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH31 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |->_)
@@ -2953,7 +3172,7 @@ forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((
   “ ((width * currentHeight) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (width * currentHeight)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_22 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_23 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = heightSize)) (PreH4 : (1 <= k)) (PreH5 : (k < heightSize)) (PreH6 : (index = (Znth k sorted_i (0 : Int)))) (PreH7 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH8 : (currentHeight = (Znth index l (0 : Int)))) (PreH9 : ((0 : Int) <= index)) (PreH10 : (index < heightSize)) (PreH11 : ((0 : Int) <= minimumIndex)) (PreH12 : (minimumIndex <= maximumIndex)) (PreH13 : (maximumIndex < heightSize)) (PreH14 : ((0 : Int) <= currentHeight)) (PreH15 : (currentHeight <= 10000)) (PreH16 : ((0 : Int) <= distanceToMinimum)) (PreH17 : (distanceToMinimum <= 99999)) (PreH18 : ((0 : Int) <= distanceToMaximum)) (PreH19 : (distanceToMaximum <= 99999)) (PreH20 : (distanceToMinimum = (minimumIndex - index))) (PreH21 : (distanceToMaximum = (maximumIndex - index))) (PreH22 : (distanceToMinimum <= width)) (PreH23 : (distanceToMaximum <= width)) (PreH24 : (width = distanceToMinimum)) (PreH25 : ((0 : Int) <= width)) (PreH26 : (width <= 99999)) (PreH27 : ((0 : Int) <= maximumArea)) (PreH28 : (maximumArea <= 999990000)) (PreH29 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH30 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH31 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |->_)
@@ -2981,7 +3200,7 @@ forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((
   “ ((width * currentHeight) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (width * currentHeight)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_23 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_24 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = heightSize)) (PreH4 : (1 <= k)) (PreH5 : (k < heightSize)) (PreH6 : (index = (Znth k sorted_i (0 : Int)))) (PreH7 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH8 : (currentHeight = (Znth index l (0 : Int)))) (PreH9 : ((0 : Int) <= index)) (PreH10 : (index < heightSize)) (PreH11 : ((0 : Int) <= minimumIndex)) (PreH12 : (minimumIndex <= maximumIndex)) (PreH13 : (maximumIndex < heightSize)) (PreH14 : ((0 : Int) <= currentHeight)) (PreH15 : (currentHeight <= 10000)) (PreH16 : ((0 : Int) <= distanceToMinimum)) (PreH17 : (distanceToMinimum <= 99999)) (PreH18 : ((0 : Int) <= distanceToMaximum)) (PreH19 : (distanceToMaximum <= 99999)) (PreH20 : (distanceToMinimum = (minimumIndex - index))) (PreH21 : (distanceToMaximum = (index - maximumIndex))) (PreH22 : (distanceToMinimum <= width)) (PreH23 : (distanceToMaximum <= width)) (PreH24 : (width = distanceToMaximum)) (PreH25 : ((0 : Int) <= width)) (PreH26 : (width <= 99999)) (PreH27 : ((0 : Int) <= maximumArea)) (PreH28 : (maximumArea <= 999990000)) (PreH29 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH30 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH31 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |->_)
@@ -3009,7 +3228,7 @@ forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((
   “ ((width * currentHeight) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (width * currentHeight)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_24 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_25 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = heightSize)) (PreH4 : (1 <= k)) (PreH5 : (k < heightSize)) (PreH6 : (index = (Znth k sorted_i (0 : Int)))) (PreH7 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH8 : (currentHeight = (Znth index l (0 : Int)))) (PreH9 : ((0 : Int) <= index)) (PreH10 : (index < heightSize)) (PreH11 : ((0 : Int) <= minimumIndex)) (PreH12 : (minimumIndex <= maximumIndex)) (PreH13 : (maximumIndex < heightSize)) (PreH14 : ((0 : Int) <= currentHeight)) (PreH15 : (currentHeight <= 10000)) (PreH16 : ((0 : Int) <= distanceToMinimum)) (PreH17 : (distanceToMinimum <= 99999)) (PreH18 : ((0 : Int) <= distanceToMaximum)) (PreH19 : (distanceToMaximum <= 99999)) (PreH20 : (distanceToMinimum = (minimumIndex - index))) (PreH21 : (distanceToMaximum = (index - maximumIndex))) (PreH22 : (distanceToMinimum <= width)) (PreH23 : (distanceToMaximum <= width)) (PreH24 : (width = distanceToMinimum)) (PreH25 : ((0 : Int) <= width)) (PreH26 : (width <= 99999)) (PreH27 : ((0 : Int) <= maximumArea)) (PreH28 : (maximumArea <= 999990000)) (PreH29 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH30 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH31 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |->_)
@@ -3037,7 +3256,7 @@ forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((
   “ ((width * currentHeight) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (width * currentHeight)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_25 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_26 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = heightSize)) (PreH4 : (1 <= k)) (PreH5 : (k < heightSize)) (PreH6 : (index = (Znth k sorted_i (0 : Int)))) (PreH7 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH8 : (currentHeight = (Znth index l (0 : Int)))) (PreH9 : ((0 : Int) <= index)) (PreH10 : (index < heightSize)) (PreH11 : ((0 : Int) <= minimumIndex)) (PreH12 : (minimumIndex <= maximumIndex)) (PreH13 : (maximumIndex < heightSize)) (PreH14 : ((0 : Int) <= currentHeight)) (PreH15 : (currentHeight <= 10000)) (PreH16 : ((0 : Int) <= distanceToMinimum)) (PreH17 : (distanceToMinimum <= 99999)) (PreH18 : ((0 : Int) <= distanceToMaximum)) (PreH19 : (distanceToMaximum <= 99999)) (PreH20 : (distanceToMinimum = (index - minimumIndex))) (PreH21 : (distanceToMaximum = (maximumIndex - index))) (PreH22 : (distanceToMinimum <= width)) (PreH23 : (distanceToMaximum <= width)) (PreH24 : (width = distanceToMaximum)) (PreH25 : ((0 : Int) <= width)) (PreH26 : (width <= 99999)) (PreH27 : ((0 : Int) <= maximumArea)) (PreH28 : (maximumArea <= 999990000)) (PreH29 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH30 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH31 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |->_)
@@ -3065,7 +3284,7 @@ forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((
   “ ((width * currentHeight) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (width * currentHeight)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_26 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_27 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = heightSize)) (PreH4 : (1 <= k)) (PreH5 : (k < heightSize)) (PreH6 : (index = (Znth k sorted_i (0 : Int)))) (PreH7 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH8 : (currentHeight = (Znth index l (0 : Int)))) (PreH9 : ((0 : Int) <= index)) (PreH10 : (index < heightSize)) (PreH11 : ((0 : Int) <= minimumIndex)) (PreH12 : (minimumIndex <= maximumIndex)) (PreH13 : (maximumIndex < heightSize)) (PreH14 : ((0 : Int) <= currentHeight)) (PreH15 : (currentHeight <= 10000)) (PreH16 : ((0 : Int) <= distanceToMinimum)) (PreH17 : (distanceToMinimum <= 99999)) (PreH18 : ((0 : Int) <= distanceToMaximum)) (PreH19 : (distanceToMaximum <= 99999)) (PreH20 : (distanceToMinimum = (index - minimumIndex))) (PreH21 : (distanceToMaximum = (maximumIndex - index))) (PreH22 : (distanceToMinimum <= width)) (PreH23 : (distanceToMaximum <= width)) (PreH24 : (width = distanceToMinimum)) (PreH25 : ((0 : Int) <= width)) (PreH26 : (width <= 99999)) (PreH27 : ((0 : Int) <= maximumArea)) (PreH28 : (maximumArea <= 999990000)) (PreH29 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH30 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH31 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |->_)
@@ -3093,7 +3312,7 @@ forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((
   “ ((width * currentHeight) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (width * currentHeight)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_27 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_28 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = heightSize)) (PreH4 : (1 <= k)) (PreH5 : (k < heightSize)) (PreH6 : (index = (Znth k sorted_i (0 : Int)))) (PreH7 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH8 : (currentHeight = (Znth index l (0 : Int)))) (PreH9 : ((0 : Int) <= index)) (PreH10 : (index < heightSize)) (PreH11 : ((0 : Int) <= minimumIndex)) (PreH12 : (minimumIndex <= maximumIndex)) (PreH13 : (maximumIndex < heightSize)) (PreH14 : ((0 : Int) <= currentHeight)) (PreH15 : (currentHeight <= 10000)) (PreH16 : ((0 : Int) <= distanceToMinimum)) (PreH17 : (distanceToMinimum <= 99999)) (PreH18 : ((0 : Int) <= distanceToMaximum)) (PreH19 : (distanceToMaximum <= 99999)) (PreH20 : (distanceToMinimum = (index - minimumIndex))) (PreH21 : (distanceToMaximum = (index - maximumIndex))) (PreH22 : (distanceToMinimum <= width)) (PreH23 : (distanceToMaximum <= width)) (PreH24 : (width = distanceToMaximum)) (PreH25 : ((0 : Int) <= width)) (PreH26 : (width <= 99999)) (PreH27 : ((0 : Int) <= maximumArea)) (PreH28 : (maximumArea <= 999990000)) (PreH29 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH30 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH31 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |->_)
@@ -3121,7 +3340,7 @@ forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((
   “ ((width * currentHeight) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (width * currentHeight)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_28 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_29 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = heightSize)) (PreH4 : (1 <= k)) (PreH5 : (k < heightSize)) (PreH6 : (index = (Znth k sorted_i (0 : Int)))) (PreH7 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH8 : (currentHeight = (Znth index l (0 : Int)))) (PreH9 : ((0 : Int) <= index)) (PreH10 : (index < heightSize)) (PreH11 : ((0 : Int) <= minimumIndex)) (PreH12 : (minimumIndex <= maximumIndex)) (PreH13 : (maximumIndex < heightSize)) (PreH14 : ((0 : Int) <= currentHeight)) (PreH15 : (currentHeight <= 10000)) (PreH16 : ((0 : Int) <= distanceToMinimum)) (PreH17 : (distanceToMinimum <= 99999)) (PreH18 : ((0 : Int) <= distanceToMaximum)) (PreH19 : (distanceToMaximum <= 99999)) (PreH20 : (distanceToMinimum = (index - minimumIndex))) (PreH21 : (distanceToMaximum = (index - maximumIndex))) (PreH22 : (distanceToMinimum <= width)) (PreH23 : (distanceToMaximum <= width)) (PreH24 : (width = distanceToMinimum)) (PreH25 : ((0 : Int) <= width)) (PreH26 : (width <= 99999)) (PreH27 : ((0 : Int) <= maximumArea)) (PreH28 : (maximumArea <= 999990000)) (PreH29 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH30 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH31 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |->_)
@@ -3149,7 +3368,7 @@ forall (PreH1 : (2 <= heightSize)) (PreH2 : (heightSize <= 100000)) (PreH3 : (((
   “ ((width * currentHeight) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (width * currentHeight)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_29 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_30 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) > maximumArea)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k < heightSize)) (PreH8 : (index = (Znth k sorted_i (0 : Int)))) (PreH9 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH10 : (currentHeight = (Znth index l (0 : Int)))) (PreH11 : ((0 : Int) <= index)) (PreH12 : (index < heightSize)) (PreH13 : ((0 : Int) <= minimumIndex)) (PreH14 : (minimumIndex <= maximumIndex)) (PreH15 : (maximumIndex < heightSize)) (PreH16 : ((0 : Int) <= currentHeight)) (PreH17 : (currentHeight <= 10000)) (PreH18 : ((0 : Int) <= distanceToMinimum)) (PreH19 : (distanceToMinimum <= 99999)) (PreH20 : ((0 : Int) <= distanceToMaximum)) (PreH21 : (distanceToMaximum <= 99999)) (PreH22 : (distanceToMinimum = (minimumIndex - index))) (PreH23 : (distanceToMaximum = (index - maximumIndex))) (PreH24 : (distanceToMinimum <= width)) (PreH25 : (distanceToMaximum <= width)) (PreH26 : (width = distanceToMaximum)) (PreH27 : ((0 : Int) <= width)) (PreH28 : (width <= 99999)) (PreH29 : ((0 : Int) <= maximumArea)) (PreH30 : (maximumArea <= 999990000)) (PreH31 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH32 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH33 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3176,7 +3395,7 @@ forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) > maxi
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_30 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_31 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) > maximumArea)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k < heightSize)) (PreH8 : (index = (Znth k sorted_i (0 : Int)))) (PreH9 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH10 : (currentHeight = (Znth index l (0 : Int)))) (PreH11 : ((0 : Int) <= index)) (PreH12 : (index < heightSize)) (PreH13 : ((0 : Int) <= minimumIndex)) (PreH14 : (minimumIndex <= maximumIndex)) (PreH15 : (maximumIndex < heightSize)) (PreH16 : ((0 : Int) <= currentHeight)) (PreH17 : (currentHeight <= 10000)) (PreH18 : ((0 : Int) <= distanceToMinimum)) (PreH19 : (distanceToMinimum <= 99999)) (PreH20 : ((0 : Int) <= distanceToMaximum)) (PreH21 : (distanceToMaximum <= 99999)) (PreH22 : (distanceToMinimum = (minimumIndex - index))) (PreH23 : (distanceToMaximum = (index - maximumIndex))) (PreH24 : (distanceToMinimum <= width)) (PreH25 : (distanceToMaximum <= width)) (PreH26 : (width = distanceToMinimum)) (PreH27 : ((0 : Int) <= width)) (PreH28 : (width <= 99999)) (PreH29 : ((0 : Int) <= maximumArea)) (PreH30 : (maximumArea <= 999990000)) (PreH31 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH32 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH33 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3203,7 +3422,7 @@ forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) > maxi
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_31 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_32 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) > maximumArea)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k < heightSize)) (PreH8 : (index = (Znth k sorted_i (0 : Int)))) (PreH9 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH10 : (currentHeight = (Znth index l (0 : Int)))) (PreH11 : ((0 : Int) <= index)) (PreH12 : (index < heightSize)) (PreH13 : ((0 : Int) <= minimumIndex)) (PreH14 : (minimumIndex <= maximumIndex)) (PreH15 : (maximumIndex < heightSize)) (PreH16 : ((0 : Int) <= currentHeight)) (PreH17 : (currentHeight <= 10000)) (PreH18 : ((0 : Int) <= distanceToMinimum)) (PreH19 : (distanceToMinimum <= 99999)) (PreH20 : ((0 : Int) <= distanceToMaximum)) (PreH21 : (distanceToMaximum <= 99999)) (PreH22 : (distanceToMinimum = (index - minimumIndex))) (PreH23 : (distanceToMaximum = (maximumIndex - index))) (PreH24 : (distanceToMinimum <= width)) (PreH25 : (distanceToMaximum <= width)) (PreH26 : (width = distanceToMaximum)) (PreH27 : ((0 : Int) <= width)) (PreH28 : (width <= 99999)) (PreH29 : ((0 : Int) <= maximumArea)) (PreH30 : (maximumArea <= 999990000)) (PreH31 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH32 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH33 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3230,7 +3449,7 @@ forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) > maxi
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_32 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_33 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) > maximumArea)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k < heightSize)) (PreH8 : (index = (Znth k sorted_i (0 : Int)))) (PreH9 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH10 : (currentHeight = (Znth index l (0 : Int)))) (PreH11 : ((0 : Int) <= index)) (PreH12 : (index < heightSize)) (PreH13 : ((0 : Int) <= minimumIndex)) (PreH14 : (minimumIndex <= maximumIndex)) (PreH15 : (maximumIndex < heightSize)) (PreH16 : ((0 : Int) <= currentHeight)) (PreH17 : (currentHeight <= 10000)) (PreH18 : ((0 : Int) <= distanceToMinimum)) (PreH19 : (distanceToMinimum <= 99999)) (PreH20 : ((0 : Int) <= distanceToMaximum)) (PreH21 : (distanceToMaximum <= 99999)) (PreH22 : (distanceToMinimum = (index - minimumIndex))) (PreH23 : (distanceToMaximum = (maximumIndex - index))) (PreH24 : (distanceToMinimum <= width)) (PreH25 : (distanceToMaximum <= width)) (PreH26 : (width = distanceToMinimum)) (PreH27 : ((0 : Int) <= width)) (PreH28 : (width <= 99999)) (PreH29 : ((0 : Int) <= maximumArea)) (PreH30 : (maximumArea <= 999990000)) (PreH31 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH32 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH33 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3257,7 +3476,7 @@ forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) > maxi
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_33 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_34 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) > maximumArea)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k < heightSize)) (PreH8 : (index = (Znth k sorted_i (0 : Int)))) (PreH9 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH10 : (currentHeight = (Znth index l (0 : Int)))) (PreH11 : ((0 : Int) <= index)) (PreH12 : (index < heightSize)) (PreH13 : ((0 : Int) <= minimumIndex)) (PreH14 : (minimumIndex <= maximumIndex)) (PreH15 : (maximumIndex < heightSize)) (PreH16 : ((0 : Int) <= currentHeight)) (PreH17 : (currentHeight <= 10000)) (PreH18 : ((0 : Int) <= distanceToMinimum)) (PreH19 : (distanceToMinimum <= 99999)) (PreH20 : ((0 : Int) <= distanceToMaximum)) (PreH21 : (distanceToMaximum <= 99999)) (PreH22 : (distanceToMinimum = (index - minimumIndex))) (PreH23 : (distanceToMaximum = (index - maximumIndex))) (PreH24 : (distanceToMinimum <= width)) (PreH25 : (distanceToMaximum <= width)) (PreH26 : (width = distanceToMaximum)) (PreH27 : ((0 : Int) <= width)) (PreH28 : (width <= 99999)) (PreH29 : ((0 : Int) <= maximumArea)) (PreH30 : (maximumArea <= 999990000)) (PreH31 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH32 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH33 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3284,7 +3503,7 @@ forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) > maxi
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_34 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_35 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) > maximumArea)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k < heightSize)) (PreH8 : (index = (Znth k sorted_i (0 : Int)))) (PreH9 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH10 : (currentHeight = (Znth index l (0 : Int)))) (PreH11 : ((0 : Int) <= index)) (PreH12 : (index < heightSize)) (PreH13 : ((0 : Int) <= minimumIndex)) (PreH14 : (minimumIndex <= maximumIndex)) (PreH15 : (maximumIndex < heightSize)) (PreH16 : ((0 : Int) <= currentHeight)) (PreH17 : (currentHeight <= 10000)) (PreH18 : ((0 : Int) <= distanceToMinimum)) (PreH19 : (distanceToMinimum <= 99999)) (PreH20 : ((0 : Int) <= distanceToMaximum)) (PreH21 : (distanceToMaximum <= 99999)) (PreH22 : (distanceToMinimum = (index - minimumIndex))) (PreH23 : (distanceToMaximum = (index - maximumIndex))) (PreH24 : (distanceToMinimum <= width)) (PreH25 : (distanceToMaximum <= width)) (PreH26 : (width = distanceToMinimum)) (PreH27 : ((0 : Int) <= width)) (PreH28 : (width <= 99999)) (PreH29 : ((0 : Int) <= maximumArea)) (PreH30 : (maximumArea <= 999990000)) (PreH31 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH32 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH33 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3311,7 +3530,7 @@ forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) > maxi
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_35 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_36 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) <= maximumArea)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k < heightSize)) (PreH8 : (index = (Znth k sorted_i (0 : Int)))) (PreH9 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH10 : (currentHeight = (Znth index l (0 : Int)))) (PreH11 : ((0 : Int) <= index)) (PreH12 : (index < heightSize)) (PreH13 : ((0 : Int) <= minimumIndex)) (PreH14 : (minimumIndex <= maximumIndex)) (PreH15 : (maximumIndex < heightSize)) (PreH16 : ((0 : Int) <= currentHeight)) (PreH17 : (currentHeight <= 10000)) (PreH18 : ((0 : Int) <= distanceToMinimum)) (PreH19 : (distanceToMinimum <= 99999)) (PreH20 : ((0 : Int) <= distanceToMaximum)) (PreH21 : (distanceToMaximum <= 99999)) (PreH22 : (distanceToMinimum = (minimumIndex - index))) (PreH23 : (distanceToMaximum = (index - maximumIndex))) (PreH24 : (distanceToMinimum <= width)) (PreH25 : (distanceToMaximum <= width)) (PreH26 : (width = distanceToMaximum)) (PreH27 : ((0 : Int) <= width)) (PreH28 : (width <= 99999)) (PreH29 : ((0 : Int) <= maximumArea)) (PreH30 : (maximumArea <= 999990000)) (PreH31 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH32 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH33 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3338,7 +3557,7 @@ forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) <= max
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_36 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_37 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) <= maximumArea)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k < heightSize)) (PreH8 : (index = (Znth k sorted_i (0 : Int)))) (PreH9 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH10 : (currentHeight = (Znth index l (0 : Int)))) (PreH11 : ((0 : Int) <= index)) (PreH12 : (index < heightSize)) (PreH13 : ((0 : Int) <= minimumIndex)) (PreH14 : (minimumIndex <= maximumIndex)) (PreH15 : (maximumIndex < heightSize)) (PreH16 : ((0 : Int) <= currentHeight)) (PreH17 : (currentHeight <= 10000)) (PreH18 : ((0 : Int) <= distanceToMinimum)) (PreH19 : (distanceToMinimum <= 99999)) (PreH20 : ((0 : Int) <= distanceToMaximum)) (PreH21 : (distanceToMaximum <= 99999)) (PreH22 : (distanceToMinimum = (minimumIndex - index))) (PreH23 : (distanceToMaximum = (index - maximumIndex))) (PreH24 : (distanceToMinimum <= width)) (PreH25 : (distanceToMaximum <= width)) (PreH26 : (width = distanceToMinimum)) (PreH27 : ((0 : Int) <= width)) (PreH28 : (width <= 99999)) (PreH29 : ((0 : Int) <= maximumArea)) (PreH30 : (maximumArea <= 999990000)) (PreH31 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH32 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH33 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3365,7 +3584,7 @@ forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) <= max
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_37 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_38 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) <= maximumArea)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k < heightSize)) (PreH8 : (index = (Znth k sorted_i (0 : Int)))) (PreH9 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH10 : (currentHeight = (Znth index l (0 : Int)))) (PreH11 : ((0 : Int) <= index)) (PreH12 : (index < heightSize)) (PreH13 : ((0 : Int) <= minimumIndex)) (PreH14 : (minimumIndex <= maximumIndex)) (PreH15 : (maximumIndex < heightSize)) (PreH16 : ((0 : Int) <= currentHeight)) (PreH17 : (currentHeight <= 10000)) (PreH18 : ((0 : Int) <= distanceToMinimum)) (PreH19 : (distanceToMinimum <= 99999)) (PreH20 : ((0 : Int) <= distanceToMaximum)) (PreH21 : (distanceToMaximum <= 99999)) (PreH22 : (distanceToMinimum = (index - minimumIndex))) (PreH23 : (distanceToMaximum = (maximumIndex - index))) (PreH24 : (distanceToMinimum <= width)) (PreH25 : (distanceToMaximum <= width)) (PreH26 : (width = distanceToMaximum)) (PreH27 : ((0 : Int) <= width)) (PreH28 : (width <= 99999)) (PreH29 : ((0 : Int) <= maximumArea)) (PreH30 : (maximumArea <= 999990000)) (PreH31 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH32 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH33 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3392,7 +3611,7 @@ forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) <= max
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_38 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_39 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) <= maximumArea)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k < heightSize)) (PreH8 : (index = (Znth k sorted_i (0 : Int)))) (PreH9 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH10 : (currentHeight = (Znth index l (0 : Int)))) (PreH11 : ((0 : Int) <= index)) (PreH12 : (index < heightSize)) (PreH13 : ((0 : Int) <= minimumIndex)) (PreH14 : (minimumIndex <= maximumIndex)) (PreH15 : (maximumIndex < heightSize)) (PreH16 : ((0 : Int) <= currentHeight)) (PreH17 : (currentHeight <= 10000)) (PreH18 : ((0 : Int) <= distanceToMinimum)) (PreH19 : (distanceToMinimum <= 99999)) (PreH20 : ((0 : Int) <= distanceToMaximum)) (PreH21 : (distanceToMaximum <= 99999)) (PreH22 : (distanceToMinimum = (index - minimumIndex))) (PreH23 : (distanceToMaximum = (maximumIndex - index))) (PreH24 : (distanceToMinimum <= width)) (PreH25 : (distanceToMaximum <= width)) (PreH26 : (width = distanceToMinimum)) (PreH27 : ((0 : Int) <= width)) (PreH28 : (width <= 99999)) (PreH29 : ((0 : Int) <= maximumArea)) (PreH30 : (maximumArea <= 999990000)) (PreH31 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH32 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH33 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3419,7 +3638,7 @@ forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) <= max
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_39 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_40 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) <= maximumArea)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k < heightSize)) (PreH8 : (index = (Znth k sorted_i (0 : Int)))) (PreH9 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH10 : (currentHeight = (Znth index l (0 : Int)))) (PreH11 : ((0 : Int) <= index)) (PreH12 : (index < heightSize)) (PreH13 : ((0 : Int) <= minimumIndex)) (PreH14 : (minimumIndex <= maximumIndex)) (PreH15 : (maximumIndex < heightSize)) (PreH16 : ((0 : Int) <= currentHeight)) (PreH17 : (currentHeight <= 10000)) (PreH18 : ((0 : Int) <= distanceToMinimum)) (PreH19 : (distanceToMinimum <= 99999)) (PreH20 : ((0 : Int) <= distanceToMaximum)) (PreH21 : (distanceToMaximum <= 99999)) (PreH22 : (distanceToMinimum = (index - minimumIndex))) (PreH23 : (distanceToMaximum = (index - maximumIndex))) (PreH24 : (distanceToMinimum <= width)) (PreH25 : (distanceToMaximum <= width)) (PreH26 : (width = distanceToMaximum)) (PreH27 : ((0 : Int) <= width)) (PreH28 : (width <= 99999)) (PreH29 : ((0 : Int) <= maximumArea)) (PreH30 : (maximumArea <= 999990000)) (PreH31 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH32 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH33 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3446,7 +3665,7 @@ forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) <= max
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_40 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_41 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) <= maximumArea)) (PreH3 : (2 <= heightSize)) (PreH4 : (heightSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = heightSize)) (PreH6 : (1 <= k)) (PreH7 : (k < heightSize)) (PreH8 : (index = (Znth k sorted_i (0 : Int)))) (PreH9 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH10 : (currentHeight = (Znth index l (0 : Int)))) (PreH11 : ((0 : Int) <= index)) (PreH12 : (index < heightSize)) (PreH13 : ((0 : Int) <= minimumIndex)) (PreH14 : (minimumIndex <= maximumIndex)) (PreH15 : (maximumIndex < heightSize)) (PreH16 : ((0 : Int) <= currentHeight)) (PreH17 : (currentHeight <= 10000)) (PreH18 : ((0 : Int) <= distanceToMinimum)) (PreH19 : (distanceToMinimum <= 99999)) (PreH20 : ((0 : Int) <= distanceToMaximum)) (PreH21 : (distanceToMaximum <= 99999)) (PreH22 : (distanceToMinimum = (index - minimumIndex))) (PreH23 : (distanceToMaximum = (index - maximumIndex))) (PreH24 : (distanceToMinimum <= width)) (PreH25 : (distanceToMaximum <= width)) (PreH26 : (width = distanceToMinimum)) (PreH27 : ((0 : Int) <= width)) (PreH28 : (width <= 99999)) (PreH29 : ((0 : Int) <= maximumArea)) (PreH30 : (maximumArea <= 999990000)) (PreH31 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH32 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH33 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH34 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH35 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3473,7 +3692,7 @@ forall (PreH1 : (index < minimumIndex)) (PreH2 : ((width * currentHeight) <= max
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_41 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_42 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (distanceToMaximum = distanceToMaximum)) (PreH3 : (distanceToMinimum <= INT_MAX)) (PreH4 : (maximumIndex <= INT_MAX)) (PreH5 : (minimumIndex <= INT_MAX)) (PreH6 : (currentHeight <= INT_MAX)) (PreH7 : (index <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (heightSize <= INT_MAX)) (PreH10 : ((width * currentHeight) <= INT_MAX)) (PreH11 : (distanceToMinimum >= INT_MIN)) (PreH12 : (maximumIndex >= INT_MIN)) (PreH13 : (minimumIndex >= INT_MIN)) (PreH14 : (currentHeight >= INT_MIN)) (PreH15 : (index >= INT_MIN)) (PreH16 : (k >= INT_MIN)) (PreH17 : (heightSize >= INT_MIN)) (PreH18 : ((width * currentHeight) >= INT_MIN)) (PreH19 : (index < minimumIndex)) (PreH20 : ((width * currentHeight) > maximumArea)) (PreH21 : (2 <= heightSize)) (PreH22 : (heightSize <= 100000)) (PreH23 : (((@Zlength Int) (l)) = heightSize)) (PreH24 : (1 <= k)) (PreH25 : (k < heightSize)) (PreH26 : (index = (Znth k sorted_i (0 : Int)))) (PreH27 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH28 : (currentHeight = (Znth index l (0 : Int)))) (PreH29 : ((0 : Int) <= index)) (PreH30 : (index < heightSize)) (PreH31 : ((0 : Int) <= minimumIndex)) (PreH32 : (minimumIndex <= maximumIndex)) (PreH33 : (maximumIndex < heightSize)) (PreH34 : ((0 : Int) <= currentHeight)) (PreH35 : (currentHeight <= 10000)) (PreH36 : ((0 : Int) <= distanceToMinimum)) (PreH37 : (distanceToMinimum <= 99999)) (PreH38 : ((0 : Int) <= distanceToMaximum)) (PreH39 : (distanceToMaximum <= 99999)) (PreH40 : (distanceToMinimum = (minimumIndex - index))) (PreH41 : (distanceToMaximum = (maximumIndex - index))) (PreH42 : (distanceToMinimum <= width)) (PreH43 : (distanceToMaximum <= width)) (PreH44 : (width = distanceToMaximum)) (PreH45 : ((0 : Int) <= width)) (PreH46 : (width <= 99999)) (PreH47 : ((0 : Int) <= maximumArea)) (PreH48 : (maximumArea <= 999990000)) (PreH49 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH50 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH51 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "distanceToMaximum" ) )) # Int |-> (distanceToMaximum))
@@ -3500,7 +3719,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (distanceToMaximum = distanceTo
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_42 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_43 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (distanceToMaximum = distanceToMaximum)) (PreH3 : (distanceToMinimum <= INT_MAX)) (PreH4 : (maximumIndex <= INT_MAX)) (PreH5 : (minimumIndex <= INT_MAX)) (PreH6 : (currentHeight <= INT_MAX)) (PreH7 : (index <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (heightSize <= INT_MAX)) (PreH10 : ((width * currentHeight) <= INT_MAX)) (PreH11 : (distanceToMinimum >= INT_MIN)) (PreH12 : (maximumIndex >= INT_MIN)) (PreH13 : (minimumIndex >= INT_MIN)) (PreH14 : (currentHeight >= INT_MIN)) (PreH15 : (index >= INT_MIN)) (PreH16 : (k >= INT_MIN)) (PreH17 : (heightSize >= INT_MIN)) (PreH18 : ((width * currentHeight) >= INT_MIN)) (PreH19 : (index < minimumIndex)) (PreH20 : ((width * currentHeight) > maximumArea)) (PreH21 : (2 <= heightSize)) (PreH22 : (heightSize <= 100000)) (PreH23 : (((@Zlength Int) (l)) = heightSize)) (PreH24 : (1 <= k)) (PreH25 : (k < heightSize)) (PreH26 : (index = (Znth k sorted_i (0 : Int)))) (PreH27 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH28 : (currentHeight = (Znth index l (0 : Int)))) (PreH29 : ((0 : Int) <= index)) (PreH30 : (index < heightSize)) (PreH31 : ((0 : Int) <= minimumIndex)) (PreH32 : (minimumIndex <= maximumIndex)) (PreH33 : (maximumIndex < heightSize)) (PreH34 : ((0 : Int) <= currentHeight)) (PreH35 : (currentHeight <= 10000)) (PreH36 : ((0 : Int) <= distanceToMinimum)) (PreH37 : (distanceToMinimum <= 99999)) (PreH38 : ((0 : Int) <= distanceToMaximum)) (PreH39 : (distanceToMaximum <= 99999)) (PreH40 : (distanceToMinimum = (minimumIndex - index))) (PreH41 : (distanceToMaximum = (maximumIndex - index))) (PreH42 : (distanceToMinimum <= width)) (PreH43 : (distanceToMaximum <= width)) (PreH44 : (width = distanceToMinimum)) (PreH45 : ((0 : Int) <= width)) (PreH46 : (width <= 99999)) (PreH47 : ((0 : Int) <= maximumArea)) (PreH48 : (maximumArea <= 999990000)) (PreH49 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH50 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH51 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "distanceToMaximum" ) )) # Int |-> (distanceToMaximum))
@@ -3527,7 +3746,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (distanceToMaximum = distanceTo
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_43 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_44 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (distanceToMaximum = distanceToMaximum)) (PreH3 : (maximumArea <= INT_MAX)) (PreH4 : (distanceToMinimum <= INT_MAX)) (PreH5 : (maximumIndex <= INT_MAX)) (PreH6 : (minimumIndex <= INT_MAX)) (PreH7 : (currentHeight <= INT_MAX)) (PreH8 : (index <= INT_MAX)) (PreH9 : (k <= INT_MAX)) (PreH10 : (heightSize <= INT_MAX)) (PreH11 : ((width * currentHeight) <= INT_MAX)) (PreH12 : (maximumArea >= INT_MIN)) (PreH13 : (distanceToMinimum >= INT_MIN)) (PreH14 : (maximumIndex >= INT_MIN)) (PreH15 : (minimumIndex >= INT_MIN)) (PreH16 : (currentHeight >= INT_MIN)) (PreH17 : (index >= INT_MIN)) (PreH18 : (k >= INT_MIN)) (PreH19 : (heightSize >= INT_MIN)) (PreH20 : ((width * currentHeight) >= INT_MIN)) (PreH21 : (index < minimumIndex)) (PreH22 : ((width * currentHeight) <= maximumArea)) (PreH23 : (2 <= heightSize)) (PreH24 : (heightSize <= 100000)) (PreH25 : (((@Zlength Int) (l)) = heightSize)) (PreH26 : (1 <= k)) (PreH27 : (k < heightSize)) (PreH28 : (index = (Znth k sorted_i (0 : Int)))) (PreH29 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH30 : (currentHeight = (Znth index l (0 : Int)))) (PreH31 : ((0 : Int) <= index)) (PreH32 : (index < heightSize)) (PreH33 : ((0 : Int) <= minimumIndex)) (PreH34 : (minimumIndex <= maximumIndex)) (PreH35 : (maximumIndex < heightSize)) (PreH36 : ((0 : Int) <= currentHeight)) (PreH37 : (currentHeight <= 10000)) (PreH38 : ((0 : Int) <= distanceToMinimum)) (PreH39 : (distanceToMinimum <= 99999)) (PreH40 : ((0 : Int) <= distanceToMaximum)) (PreH41 : (distanceToMaximum <= 99999)) (PreH42 : (distanceToMinimum = (minimumIndex - index))) (PreH43 : (distanceToMaximum = (maximumIndex - index))) (PreH44 : (distanceToMinimum <= width)) (PreH45 : (distanceToMaximum <= width)) (PreH46 : (width = distanceToMaximum)) (PreH47 : ((0 : Int) <= width)) (PreH48 : (width <= 99999)) (PreH49 : ((0 : Int) <= maximumArea)) (PreH50 : (maximumArea <= 999990000)) (PreH51 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH52 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH53 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "distanceToMaximum" ) )) # Int |-> (distanceToMaximum))
@@ -3554,7 +3773,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (distanceToMaximum = distanceTo
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_44 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_45 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (distanceToMaximum = distanceToMaximum)) (PreH3 : (maximumArea <= INT_MAX)) (PreH4 : (distanceToMinimum <= INT_MAX)) (PreH5 : (maximumIndex <= INT_MAX)) (PreH6 : (minimumIndex <= INT_MAX)) (PreH7 : (currentHeight <= INT_MAX)) (PreH8 : (index <= INT_MAX)) (PreH9 : (k <= INT_MAX)) (PreH10 : (heightSize <= INT_MAX)) (PreH11 : ((width * currentHeight) <= INT_MAX)) (PreH12 : (maximumArea >= INT_MIN)) (PreH13 : (distanceToMinimum >= INT_MIN)) (PreH14 : (maximumIndex >= INT_MIN)) (PreH15 : (minimumIndex >= INT_MIN)) (PreH16 : (currentHeight >= INT_MIN)) (PreH17 : (index >= INT_MIN)) (PreH18 : (k >= INT_MIN)) (PreH19 : (heightSize >= INT_MIN)) (PreH20 : ((width * currentHeight) >= INT_MIN)) (PreH21 : (index < minimumIndex)) (PreH22 : ((width * currentHeight) <= maximumArea)) (PreH23 : (2 <= heightSize)) (PreH24 : (heightSize <= 100000)) (PreH25 : (((@Zlength Int) (l)) = heightSize)) (PreH26 : (1 <= k)) (PreH27 : (k < heightSize)) (PreH28 : (index = (Znth k sorted_i (0 : Int)))) (PreH29 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH30 : (currentHeight = (Znth index l (0 : Int)))) (PreH31 : ((0 : Int) <= index)) (PreH32 : (index < heightSize)) (PreH33 : ((0 : Int) <= minimumIndex)) (PreH34 : (minimumIndex <= maximumIndex)) (PreH35 : (maximumIndex < heightSize)) (PreH36 : ((0 : Int) <= currentHeight)) (PreH37 : (currentHeight <= 10000)) (PreH38 : ((0 : Int) <= distanceToMinimum)) (PreH39 : (distanceToMinimum <= 99999)) (PreH40 : ((0 : Int) <= distanceToMaximum)) (PreH41 : (distanceToMaximum <= 99999)) (PreH42 : (distanceToMinimum = (minimumIndex - index))) (PreH43 : (distanceToMaximum = (maximumIndex - index))) (PreH44 : (distanceToMinimum <= width)) (PreH45 : (distanceToMaximum <= width)) (PreH46 : (width = distanceToMinimum)) (PreH47 : ((0 : Int) <= width)) (PreH48 : (width <= 99999)) (PreH49 : ((0 : Int) <= maximumArea)) (PreH50 : (maximumArea <= 999990000)) (PreH51 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH52 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH53 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "distanceToMaximum" ) )) # Int |-> (distanceToMaximum))
@@ -3581,7 +3800,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (distanceToMaximum = distanceTo
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_45 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_46 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3608,7 +3827,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_46 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_47 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3635,7 +3854,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_47 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_48 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3662,7 +3881,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_48 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_49 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3689,7 +3908,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_49 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_50 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3716,7 +3935,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_50 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_51 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3743,7 +3962,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_51 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_52 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3770,7 +3989,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_52 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_53 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3797,7 +4016,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_53 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_54 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3824,7 +4043,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_54 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_55 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3851,7 +4070,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_55 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_56 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3878,7 +4097,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_56 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_57 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "area" ) )) # Int |-> ((width * currentHeight)))
@@ -3905,7 +4124,7 @@ forall (PreH1 : (index > maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3
 |--
   “ False ”
 
-noncomputable def maxAreaNLogN_safety_wit_57 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_58 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (distanceToMinimum = distanceToMinimum)) (PreH2 : (distanceToMaximum <= INT_MAX)) (PreH3 : (maximumIndex <= INT_MAX)) (PreH4 : (minimumIndex <= INT_MAX)) (PreH5 : (currentHeight <= INT_MAX)) (PreH6 : (index <= INT_MAX)) (PreH7 : (k <= INT_MAX)) (PreH8 : (heightSize <= INT_MAX)) (PreH9 : ((width * currentHeight) <= INT_MAX)) (PreH10 : (distanceToMaximum >= INT_MIN)) (PreH11 : (maximumIndex >= INT_MIN)) (PreH12 : (minimumIndex >= INT_MIN)) (PreH13 : (currentHeight >= INT_MIN)) (PreH14 : (index >= INT_MIN)) (PreH15 : (k >= INT_MIN)) (PreH16 : (heightSize >= INT_MIN)) (PreH17 : ((width * currentHeight) >= INT_MIN)) (PreH18 : (index > maximumIndex)) (PreH19 : (index >= minimumIndex)) (PreH20 : ((width * currentHeight) > maximumArea)) (PreH21 : (2 <= heightSize)) (PreH22 : (heightSize <= 100000)) (PreH23 : (((@Zlength Int) (l)) = heightSize)) (PreH24 : (1 <= k)) (PreH25 : (k < heightSize)) (PreH26 : (index = (Znth k sorted_i (0 : Int)))) (PreH27 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH28 : (currentHeight = (Znth index l (0 : Int)))) (PreH29 : ((0 : Int) <= index)) (PreH30 : (index < heightSize)) (PreH31 : ((0 : Int) <= minimumIndex)) (PreH32 : (minimumIndex <= maximumIndex)) (PreH33 : (maximumIndex < heightSize)) (PreH34 : ((0 : Int) <= currentHeight)) (PreH35 : (currentHeight <= 10000)) (PreH36 : ((0 : Int) <= distanceToMinimum)) (PreH37 : (distanceToMinimum <= 99999)) (PreH38 : ((0 : Int) <= distanceToMaximum)) (PreH39 : (distanceToMaximum <= 99999)) (PreH40 : (distanceToMinimum = (index - minimumIndex))) (PreH41 : (distanceToMaximum = (index - maximumIndex))) (PreH42 : (distanceToMinimum <= width)) (PreH43 : (distanceToMaximum <= width)) (PreH44 : (width = distanceToMaximum)) (PreH45 : ((0 : Int) <= width)) (PreH46 : (width <= 99999)) (PreH47 : ((0 : Int) <= maximumArea)) (PreH48 : (maximumArea <= 999990000)) (PreH49 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH50 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH51 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -3927,7 +4146,29 @@ forall (PreH1 : (distanceToMinimum = distanceToMinimum)) (PreH2 : (distanceToMax
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_58 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_59 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (distanceToMinimum = distanceToMinimum)) (PreH2 : (distanceToMaximum <= INT_MAX)) (PreH3 : (maximumIndex <= INT_MAX)) (PreH4 : (minimumIndex <= INT_MAX)) (PreH5 : (currentHeight <= INT_MAX)) (PreH6 : (index <= INT_MAX)) (PreH7 : (k <= INT_MAX)) (PreH8 : (heightSize <= INT_MAX)) (PreH9 : ((width * currentHeight) <= INT_MAX)) (PreH10 : (distanceToMaximum >= INT_MIN)) (PreH11 : (maximumIndex >= INT_MIN)) (PreH12 : (minimumIndex >= INT_MIN)) (PreH13 : (currentHeight >= INT_MIN)) (PreH14 : (index >= INT_MIN)) (PreH15 : (k >= INT_MIN)) (PreH16 : (heightSize >= INT_MIN)) (PreH17 : ((width * currentHeight) >= INT_MIN)) (PreH18 : (index > maximumIndex)) (PreH19 : (index >= minimumIndex)) (PreH20 : ((width * currentHeight) > maximumArea)) (PreH21 : (2 <= heightSize)) (PreH22 : (heightSize <= 100000)) (PreH23 : (((@Zlength Int) (l)) = heightSize)) (PreH24 : (1 <= k)) (PreH25 : (k < heightSize)) (PreH26 : (index = (Znth k sorted_i (0 : Int)))) (PreH27 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH28 : (currentHeight = (Znth index l (0 : Int)))) (PreH29 : ((0 : Int) <= index)) (PreH30 : (index < heightSize)) (PreH31 : ((0 : Int) <= minimumIndex)) (PreH32 : (minimumIndex <= maximumIndex)) (PreH33 : (maximumIndex < heightSize)) (PreH34 : ((0 : Int) <= currentHeight)) (PreH35 : (currentHeight <= 10000)) (PreH36 : ((0 : Int) <= distanceToMinimum)) (PreH37 : (distanceToMinimum <= 99999)) (PreH38 : ((0 : Int) <= distanceToMaximum)) (PreH39 : (distanceToMaximum <= 99999)) (PreH40 : (distanceToMinimum = (index - minimumIndex))) (PreH41 : (distanceToMaximum = (index - maximumIndex))) (PreH42 : (distanceToMinimum <= width)) (PreH43 : (distanceToMaximum <= width)) (PreH44 : (width = distanceToMaximum)) (PreH45 : ((0 : Int) <= width)) (PreH46 : (width <= 99999)) (PreH47 : ((0 : Int) <= maximumArea)) (PreH48 : (maximumArea <= 999990000)) (PreH49 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH50 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH51 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (index))
+  ** ((( &( "maximumArea" ) )) # Int |-> ((width * currentHeight)))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_60 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (distanceToMinimum = distanceToMinimum)) (PreH2 : (distanceToMaximum <= INT_MAX)) (PreH3 : (maximumIndex <= INT_MAX)) (PreH4 : (minimumIndex <= INT_MAX)) (PreH5 : (currentHeight <= INT_MAX)) (PreH6 : (index <= INT_MAX)) (PreH7 : (k <= INT_MAX)) (PreH8 : (heightSize <= INT_MAX)) (PreH9 : ((width * currentHeight) <= INT_MAX)) (PreH10 : (distanceToMaximum >= INT_MIN)) (PreH11 : (maximumIndex >= INT_MIN)) (PreH12 : (minimumIndex >= INT_MIN)) (PreH13 : (currentHeight >= INT_MIN)) (PreH14 : (index >= INT_MIN)) (PreH15 : (k >= INT_MIN)) (PreH16 : (heightSize >= INT_MIN)) (PreH17 : ((width * currentHeight) >= INT_MIN)) (PreH18 : (index > maximumIndex)) (PreH19 : (index >= minimumIndex)) (PreH20 : ((width * currentHeight) > maximumArea)) (PreH21 : (2 <= heightSize)) (PreH22 : (heightSize <= 100000)) (PreH23 : (((@Zlength Int) (l)) = heightSize)) (PreH24 : (1 <= k)) (PreH25 : (k < heightSize)) (PreH26 : (index = (Znth k sorted_i (0 : Int)))) (PreH27 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH28 : (currentHeight = (Znth index l (0 : Int)))) (PreH29 : ((0 : Int) <= index)) (PreH30 : (index < heightSize)) (PreH31 : ((0 : Int) <= minimumIndex)) (PreH32 : (minimumIndex <= maximumIndex)) (PreH33 : (maximumIndex < heightSize)) (PreH34 : ((0 : Int) <= currentHeight)) (PreH35 : (currentHeight <= 10000)) (PreH36 : ((0 : Int) <= distanceToMinimum)) (PreH37 : (distanceToMinimum <= 99999)) (PreH38 : ((0 : Int) <= distanceToMaximum)) (PreH39 : (distanceToMaximum <= 99999)) (PreH40 : (distanceToMinimum = (index - minimumIndex))) (PreH41 : (distanceToMaximum = (index - maximumIndex))) (PreH42 : (distanceToMinimum <= width)) (PreH43 : (distanceToMaximum <= width)) (PreH44 : (width = distanceToMinimum)) (PreH45 : ((0 : Int) <= width)) (PreH46 : (width <= 99999)) (PreH47 : ((0 : Int) <= maximumArea)) (PreH48 : (maximumArea <= 999990000)) (PreH49 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH50 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH51 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -3949,7 +4190,29 @@ forall (PreH1 : (distanceToMinimum = distanceToMinimum)) (PreH2 : (distanceToMax
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_59 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_61 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (distanceToMinimum = distanceToMinimum)) (PreH2 : (distanceToMaximum <= INT_MAX)) (PreH3 : (maximumIndex <= INT_MAX)) (PreH4 : (minimumIndex <= INT_MAX)) (PreH5 : (currentHeight <= INT_MAX)) (PreH6 : (index <= INT_MAX)) (PreH7 : (k <= INT_MAX)) (PreH8 : (heightSize <= INT_MAX)) (PreH9 : ((width * currentHeight) <= INT_MAX)) (PreH10 : (distanceToMaximum >= INT_MIN)) (PreH11 : (maximumIndex >= INT_MIN)) (PreH12 : (minimumIndex >= INT_MIN)) (PreH13 : (currentHeight >= INT_MIN)) (PreH14 : (index >= INT_MIN)) (PreH15 : (k >= INT_MIN)) (PreH16 : (heightSize >= INT_MIN)) (PreH17 : ((width * currentHeight) >= INT_MIN)) (PreH18 : (index > maximumIndex)) (PreH19 : (index >= minimumIndex)) (PreH20 : ((width * currentHeight) > maximumArea)) (PreH21 : (2 <= heightSize)) (PreH22 : (heightSize <= 100000)) (PreH23 : (((@Zlength Int) (l)) = heightSize)) (PreH24 : (1 <= k)) (PreH25 : (k < heightSize)) (PreH26 : (index = (Znth k sorted_i (0 : Int)))) (PreH27 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH28 : (currentHeight = (Znth index l (0 : Int)))) (PreH29 : ((0 : Int) <= index)) (PreH30 : (index < heightSize)) (PreH31 : ((0 : Int) <= minimumIndex)) (PreH32 : (minimumIndex <= maximumIndex)) (PreH33 : (maximumIndex < heightSize)) (PreH34 : ((0 : Int) <= currentHeight)) (PreH35 : (currentHeight <= 10000)) (PreH36 : ((0 : Int) <= distanceToMinimum)) (PreH37 : (distanceToMinimum <= 99999)) (PreH38 : ((0 : Int) <= distanceToMaximum)) (PreH39 : (distanceToMaximum <= 99999)) (PreH40 : (distanceToMinimum = (index - minimumIndex))) (PreH41 : (distanceToMaximum = (index - maximumIndex))) (PreH42 : (distanceToMinimum <= width)) (PreH43 : (distanceToMaximum <= width)) (PreH44 : (width = distanceToMinimum)) (PreH45 : ((0 : Int) <= width)) (PreH46 : (width <= 99999)) (PreH47 : ((0 : Int) <= maximumArea)) (PreH48 : (maximumArea <= 999990000)) (PreH49 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH50 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH51 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (index))
+  ** ((( &( "maximumArea" ) )) # Int |-> ((width * currentHeight)))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_62 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (distanceToMinimum = distanceToMinimum)) (PreH2 : (maximumArea <= INT_MAX)) (PreH3 : (distanceToMaximum <= INT_MAX)) (PreH4 : (maximumIndex <= INT_MAX)) (PreH5 : (minimumIndex <= INT_MAX)) (PreH6 : (currentHeight <= INT_MAX)) (PreH7 : (index <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (heightSize <= INT_MAX)) (PreH10 : ((width * currentHeight) <= INT_MAX)) (PreH11 : (maximumArea >= INT_MIN)) (PreH12 : (distanceToMaximum >= INT_MIN)) (PreH13 : (maximumIndex >= INT_MIN)) (PreH14 : (minimumIndex >= INT_MIN)) (PreH15 : (currentHeight >= INT_MIN)) (PreH16 : (index >= INT_MIN)) (PreH17 : (k >= INT_MIN)) (PreH18 : (heightSize >= INT_MIN)) (PreH19 : ((width * currentHeight) >= INT_MIN)) (PreH20 : (index > maximumIndex)) (PreH21 : (index >= minimumIndex)) (PreH22 : ((width * currentHeight) <= maximumArea)) (PreH23 : (2 <= heightSize)) (PreH24 : (heightSize <= 100000)) (PreH25 : (((@Zlength Int) (l)) = heightSize)) (PreH26 : (1 <= k)) (PreH27 : (k < heightSize)) (PreH28 : (index = (Znth k sorted_i (0 : Int)))) (PreH29 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH30 : (currentHeight = (Znth index l (0 : Int)))) (PreH31 : ((0 : Int) <= index)) (PreH32 : (index < heightSize)) (PreH33 : ((0 : Int) <= minimumIndex)) (PreH34 : (minimumIndex <= maximumIndex)) (PreH35 : (maximumIndex < heightSize)) (PreH36 : ((0 : Int) <= currentHeight)) (PreH37 : (currentHeight <= 10000)) (PreH38 : ((0 : Int) <= distanceToMinimum)) (PreH39 : (distanceToMinimum <= 99999)) (PreH40 : ((0 : Int) <= distanceToMaximum)) (PreH41 : (distanceToMaximum <= 99999)) (PreH42 : (distanceToMinimum = (index - minimumIndex))) (PreH43 : (distanceToMaximum = (index - maximumIndex))) (PreH44 : (distanceToMinimum <= width)) (PreH45 : (distanceToMaximum <= width)) (PreH46 : (width = distanceToMaximum)) (PreH47 : ((0 : Int) <= width)) (PreH48 : (width <= 99999)) (PreH49 : ((0 : Int) <= maximumArea)) (PreH50 : (maximumArea <= 999990000)) (PreH51 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH52 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH53 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -3971,7 +4234,29 @@ forall (PreH1 : (distanceToMinimum = distanceToMinimum)) (PreH2 : (maximumArea <
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_60 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_63 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (distanceToMinimum = distanceToMinimum)) (PreH2 : (maximumArea <= INT_MAX)) (PreH3 : (distanceToMaximum <= INT_MAX)) (PreH4 : (maximumIndex <= INT_MAX)) (PreH5 : (minimumIndex <= INT_MAX)) (PreH6 : (currentHeight <= INT_MAX)) (PreH7 : (index <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (heightSize <= INT_MAX)) (PreH10 : ((width * currentHeight) <= INT_MAX)) (PreH11 : (maximumArea >= INT_MIN)) (PreH12 : (distanceToMaximum >= INT_MIN)) (PreH13 : (maximumIndex >= INT_MIN)) (PreH14 : (minimumIndex >= INT_MIN)) (PreH15 : (currentHeight >= INT_MIN)) (PreH16 : (index >= INT_MIN)) (PreH17 : (k >= INT_MIN)) (PreH18 : (heightSize >= INT_MIN)) (PreH19 : ((width * currentHeight) >= INT_MIN)) (PreH20 : (index > maximumIndex)) (PreH21 : (index >= minimumIndex)) (PreH22 : ((width * currentHeight) <= maximumArea)) (PreH23 : (2 <= heightSize)) (PreH24 : (heightSize <= 100000)) (PreH25 : (((@Zlength Int) (l)) = heightSize)) (PreH26 : (1 <= k)) (PreH27 : (k < heightSize)) (PreH28 : (index = (Znth k sorted_i (0 : Int)))) (PreH29 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH30 : (currentHeight = (Znth index l (0 : Int)))) (PreH31 : ((0 : Int) <= index)) (PreH32 : (index < heightSize)) (PreH33 : ((0 : Int) <= minimumIndex)) (PreH34 : (minimumIndex <= maximumIndex)) (PreH35 : (maximumIndex < heightSize)) (PreH36 : ((0 : Int) <= currentHeight)) (PreH37 : (currentHeight <= 10000)) (PreH38 : ((0 : Int) <= distanceToMinimum)) (PreH39 : (distanceToMinimum <= 99999)) (PreH40 : ((0 : Int) <= distanceToMaximum)) (PreH41 : (distanceToMaximum <= 99999)) (PreH42 : (distanceToMinimum = (index - minimumIndex))) (PreH43 : (distanceToMaximum = (index - maximumIndex))) (PreH44 : (distanceToMinimum <= width)) (PreH45 : (distanceToMaximum <= width)) (PreH46 : (width = distanceToMaximum)) (PreH47 : ((0 : Int) <= width)) (PreH48 : (width <= 99999)) (PreH49 : ((0 : Int) <= maximumArea)) (PreH50 : (maximumArea <= 999990000)) (PreH51 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH52 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH53 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (index))
+  ** ((( &( "maximumArea" ) )) # Int |-> (maximumArea))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_64 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (distanceToMinimum = distanceToMinimum)) (PreH2 : (maximumArea <= INT_MAX)) (PreH3 : (distanceToMaximum <= INT_MAX)) (PreH4 : (maximumIndex <= INT_MAX)) (PreH5 : (minimumIndex <= INT_MAX)) (PreH6 : (currentHeight <= INT_MAX)) (PreH7 : (index <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (heightSize <= INT_MAX)) (PreH10 : ((width * currentHeight) <= INT_MAX)) (PreH11 : (maximumArea >= INT_MIN)) (PreH12 : (distanceToMaximum >= INT_MIN)) (PreH13 : (maximumIndex >= INT_MIN)) (PreH14 : (minimumIndex >= INT_MIN)) (PreH15 : (currentHeight >= INT_MIN)) (PreH16 : (index >= INT_MIN)) (PreH17 : (k >= INT_MIN)) (PreH18 : (heightSize >= INT_MIN)) (PreH19 : ((width * currentHeight) >= INT_MIN)) (PreH20 : (index > maximumIndex)) (PreH21 : (index >= minimumIndex)) (PreH22 : ((width * currentHeight) <= maximumArea)) (PreH23 : (2 <= heightSize)) (PreH24 : (heightSize <= 100000)) (PreH25 : (((@Zlength Int) (l)) = heightSize)) (PreH26 : (1 <= k)) (PreH27 : (k < heightSize)) (PreH28 : (index = (Znth k sorted_i (0 : Int)))) (PreH29 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH30 : (currentHeight = (Znth index l (0 : Int)))) (PreH31 : ((0 : Int) <= index)) (PreH32 : (index < heightSize)) (PreH33 : ((0 : Int) <= minimumIndex)) (PreH34 : (minimumIndex <= maximumIndex)) (PreH35 : (maximumIndex < heightSize)) (PreH36 : ((0 : Int) <= currentHeight)) (PreH37 : (currentHeight <= 10000)) (PreH38 : ((0 : Int) <= distanceToMinimum)) (PreH39 : (distanceToMinimum <= 99999)) (PreH40 : ((0 : Int) <= distanceToMaximum)) (PreH41 : (distanceToMaximum <= 99999)) (PreH42 : (distanceToMinimum = (index - minimumIndex))) (PreH43 : (distanceToMaximum = (index - maximumIndex))) (PreH44 : (distanceToMinimum <= width)) (PreH45 : (distanceToMaximum <= width)) (PreH46 : (width = distanceToMinimum)) (PreH47 : ((0 : Int) <= width)) (PreH48 : (width <= 99999)) (PreH49 : ((0 : Int) <= maximumArea)) (PreH50 : (maximumArea <= 999990000)) (PreH51 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH52 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH53 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -3993,7 +4278,29 @@ forall (PreH1 : (distanceToMinimum = distanceToMinimum)) (PreH2 : (maximumArea <
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_61 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_65 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (distanceToMinimum = distanceToMinimum)) (PreH2 : (maximumArea <= INT_MAX)) (PreH3 : (distanceToMaximum <= INT_MAX)) (PreH4 : (maximumIndex <= INT_MAX)) (PreH5 : (minimumIndex <= INT_MAX)) (PreH6 : (currentHeight <= INT_MAX)) (PreH7 : (index <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (heightSize <= INT_MAX)) (PreH10 : ((width * currentHeight) <= INT_MAX)) (PreH11 : (maximumArea >= INT_MIN)) (PreH12 : (distanceToMaximum >= INT_MIN)) (PreH13 : (maximumIndex >= INT_MIN)) (PreH14 : (minimumIndex >= INT_MIN)) (PreH15 : (currentHeight >= INT_MIN)) (PreH16 : (index >= INT_MIN)) (PreH17 : (k >= INT_MIN)) (PreH18 : (heightSize >= INT_MIN)) (PreH19 : ((width * currentHeight) >= INT_MIN)) (PreH20 : (index > maximumIndex)) (PreH21 : (index >= minimumIndex)) (PreH22 : ((width * currentHeight) <= maximumArea)) (PreH23 : (2 <= heightSize)) (PreH24 : (heightSize <= 100000)) (PreH25 : (((@Zlength Int) (l)) = heightSize)) (PreH26 : (1 <= k)) (PreH27 : (k < heightSize)) (PreH28 : (index = (Znth k sorted_i (0 : Int)))) (PreH29 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH30 : (currentHeight = (Znth index l (0 : Int)))) (PreH31 : ((0 : Int) <= index)) (PreH32 : (index < heightSize)) (PreH33 : ((0 : Int) <= minimumIndex)) (PreH34 : (minimumIndex <= maximumIndex)) (PreH35 : (maximumIndex < heightSize)) (PreH36 : ((0 : Int) <= currentHeight)) (PreH37 : (currentHeight <= 10000)) (PreH38 : ((0 : Int) <= distanceToMinimum)) (PreH39 : (distanceToMinimum <= 99999)) (PreH40 : ((0 : Int) <= distanceToMaximum)) (PreH41 : (distanceToMaximum <= 99999)) (PreH42 : (distanceToMinimum = (index - minimumIndex))) (PreH43 : (distanceToMaximum = (index - maximumIndex))) (PreH44 : (distanceToMinimum <= width)) (PreH45 : (distanceToMaximum <= width)) (PreH46 : (width = distanceToMinimum)) (PreH47 : ((0 : Int) <= width)) (PreH48 : (width <= 99999)) (PreH49 : ((0 : Int) <= maximumArea)) (PreH50 : (maximumArea <= 999990000)) (PreH51 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH52 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH53 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (index))
+  ** ((( &( "maximumArea" ) )) # Int |-> (maximumArea))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_66 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (distanceToMaximum = distanceToMaximum)) (PreH3 : (distanceToMinimum <= INT_MAX)) (PreH4 : (maximumIndex <= INT_MAX)) (PreH5 : (minimumIndex <= INT_MAX)) (PreH6 : (currentHeight <= INT_MAX)) (PreH7 : (index <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (heightSize <= INT_MAX)) (PreH10 : ((width * currentHeight) <= INT_MAX)) (PreH11 : (distanceToMinimum >= INT_MIN)) (PreH12 : (maximumIndex >= INT_MIN)) (PreH13 : (minimumIndex >= INT_MIN)) (PreH14 : (currentHeight >= INT_MIN)) (PreH15 : (index >= INT_MIN)) (PreH16 : (k >= INT_MIN)) (PreH17 : (heightSize >= INT_MIN)) (PreH18 : ((width * currentHeight) >= INT_MIN)) (PreH19 : (index < minimumIndex)) (PreH20 : ((width * currentHeight) > maximumArea)) (PreH21 : (2 <= heightSize)) (PreH22 : (heightSize <= 100000)) (PreH23 : (((@Zlength Int) (l)) = heightSize)) (PreH24 : (1 <= k)) (PreH25 : (k < heightSize)) (PreH26 : (index = (Znth k sorted_i (0 : Int)))) (PreH27 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH28 : (currentHeight = (Znth index l (0 : Int)))) (PreH29 : ((0 : Int) <= index)) (PreH30 : (index < heightSize)) (PreH31 : ((0 : Int) <= minimumIndex)) (PreH32 : (minimumIndex <= maximumIndex)) (PreH33 : (maximumIndex < heightSize)) (PreH34 : ((0 : Int) <= currentHeight)) (PreH35 : (currentHeight <= 10000)) (PreH36 : ((0 : Int) <= distanceToMinimum)) (PreH37 : (distanceToMinimum <= 99999)) (PreH38 : ((0 : Int) <= distanceToMaximum)) (PreH39 : (distanceToMaximum <= 99999)) (PreH40 : (distanceToMinimum = (minimumIndex - index))) (PreH41 : (distanceToMaximum = (maximumIndex - index))) (PreH42 : (distanceToMinimum <= width)) (PreH43 : (distanceToMaximum <= width)) (PreH44 : (width = distanceToMaximum)) (PreH45 : ((0 : Int) <= width)) (PreH46 : (width <= 99999)) (PreH47 : ((0 : Int) <= maximumArea)) (PreH48 : (maximumArea <= 999990000)) (PreH49 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH50 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH51 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4015,7 +4322,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (distanceToMaximum = distanceT
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_62 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_67 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (distanceToMaximum = distanceToMaximum)) (PreH3 : (distanceToMinimum <= INT_MAX)) (PreH4 : (maximumIndex <= INT_MAX)) (PreH5 : (minimumIndex <= INT_MAX)) (PreH6 : (currentHeight <= INT_MAX)) (PreH7 : (index <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (heightSize <= INT_MAX)) (PreH10 : ((width * currentHeight) <= INT_MAX)) (PreH11 : (distanceToMinimum >= INT_MIN)) (PreH12 : (maximumIndex >= INT_MIN)) (PreH13 : (minimumIndex >= INT_MIN)) (PreH14 : (currentHeight >= INT_MIN)) (PreH15 : (index >= INT_MIN)) (PreH16 : (k >= INT_MIN)) (PreH17 : (heightSize >= INT_MIN)) (PreH18 : ((width * currentHeight) >= INT_MIN)) (PreH19 : (index < minimumIndex)) (PreH20 : ((width * currentHeight) > maximumArea)) (PreH21 : (2 <= heightSize)) (PreH22 : (heightSize <= 100000)) (PreH23 : (((@Zlength Int) (l)) = heightSize)) (PreH24 : (1 <= k)) (PreH25 : (k < heightSize)) (PreH26 : (index = (Znth k sorted_i (0 : Int)))) (PreH27 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH28 : (currentHeight = (Znth index l (0 : Int)))) (PreH29 : ((0 : Int) <= index)) (PreH30 : (index < heightSize)) (PreH31 : ((0 : Int) <= minimumIndex)) (PreH32 : (minimumIndex <= maximumIndex)) (PreH33 : (maximumIndex < heightSize)) (PreH34 : ((0 : Int) <= currentHeight)) (PreH35 : (currentHeight <= 10000)) (PreH36 : ((0 : Int) <= distanceToMinimum)) (PreH37 : (distanceToMinimum <= 99999)) (PreH38 : ((0 : Int) <= distanceToMaximum)) (PreH39 : (distanceToMaximum <= 99999)) (PreH40 : (distanceToMinimum = (minimumIndex - index))) (PreH41 : (distanceToMaximum = (maximumIndex - index))) (PreH42 : (distanceToMinimum <= width)) (PreH43 : (distanceToMaximum <= width)) (PreH44 : (width = distanceToMaximum)) (PreH45 : ((0 : Int) <= width)) (PreH46 : (width <= 99999)) (PreH47 : ((0 : Int) <= maximumArea)) (PreH48 : (maximumArea <= 999990000)) (PreH49 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH50 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH51 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (index))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> ((width * currentHeight)))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_68 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (distanceToMaximum = distanceToMaximum)) (PreH3 : (distanceToMinimum <= INT_MAX)) (PreH4 : (maximumIndex <= INT_MAX)) (PreH5 : (minimumIndex <= INT_MAX)) (PreH6 : (currentHeight <= INT_MAX)) (PreH7 : (index <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (heightSize <= INT_MAX)) (PreH10 : ((width * currentHeight) <= INT_MAX)) (PreH11 : (distanceToMinimum >= INT_MIN)) (PreH12 : (maximumIndex >= INT_MIN)) (PreH13 : (minimumIndex >= INT_MIN)) (PreH14 : (currentHeight >= INT_MIN)) (PreH15 : (index >= INT_MIN)) (PreH16 : (k >= INT_MIN)) (PreH17 : (heightSize >= INT_MIN)) (PreH18 : ((width * currentHeight) >= INT_MIN)) (PreH19 : (index < minimumIndex)) (PreH20 : ((width * currentHeight) > maximumArea)) (PreH21 : (2 <= heightSize)) (PreH22 : (heightSize <= 100000)) (PreH23 : (((@Zlength Int) (l)) = heightSize)) (PreH24 : (1 <= k)) (PreH25 : (k < heightSize)) (PreH26 : (index = (Znth k sorted_i (0 : Int)))) (PreH27 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH28 : (currentHeight = (Znth index l (0 : Int)))) (PreH29 : ((0 : Int) <= index)) (PreH30 : (index < heightSize)) (PreH31 : ((0 : Int) <= minimumIndex)) (PreH32 : (minimumIndex <= maximumIndex)) (PreH33 : (maximumIndex < heightSize)) (PreH34 : ((0 : Int) <= currentHeight)) (PreH35 : (currentHeight <= 10000)) (PreH36 : ((0 : Int) <= distanceToMinimum)) (PreH37 : (distanceToMinimum <= 99999)) (PreH38 : ((0 : Int) <= distanceToMaximum)) (PreH39 : (distanceToMaximum <= 99999)) (PreH40 : (distanceToMinimum = (minimumIndex - index))) (PreH41 : (distanceToMaximum = (maximumIndex - index))) (PreH42 : (distanceToMinimum <= width)) (PreH43 : (distanceToMaximum <= width)) (PreH44 : (width = distanceToMinimum)) (PreH45 : ((0 : Int) <= width)) (PreH46 : (width <= 99999)) (PreH47 : ((0 : Int) <= maximumArea)) (PreH48 : (maximumArea <= 999990000)) (PreH49 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH50 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH51 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4037,7 +4366,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (distanceToMaximum = distanceT
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_63 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_69 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (distanceToMaximum = distanceToMaximum)) (PreH3 : (distanceToMinimum <= INT_MAX)) (PreH4 : (maximumIndex <= INT_MAX)) (PreH5 : (minimumIndex <= INT_MAX)) (PreH6 : (currentHeight <= INT_MAX)) (PreH7 : (index <= INT_MAX)) (PreH8 : (k <= INT_MAX)) (PreH9 : (heightSize <= INT_MAX)) (PreH10 : ((width * currentHeight) <= INT_MAX)) (PreH11 : (distanceToMinimum >= INT_MIN)) (PreH12 : (maximumIndex >= INT_MIN)) (PreH13 : (minimumIndex >= INT_MIN)) (PreH14 : (currentHeight >= INT_MIN)) (PreH15 : (index >= INT_MIN)) (PreH16 : (k >= INT_MIN)) (PreH17 : (heightSize >= INT_MIN)) (PreH18 : ((width * currentHeight) >= INT_MIN)) (PreH19 : (index < minimumIndex)) (PreH20 : ((width * currentHeight) > maximumArea)) (PreH21 : (2 <= heightSize)) (PreH22 : (heightSize <= 100000)) (PreH23 : (((@Zlength Int) (l)) = heightSize)) (PreH24 : (1 <= k)) (PreH25 : (k < heightSize)) (PreH26 : (index = (Znth k sorted_i (0 : Int)))) (PreH27 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH28 : (currentHeight = (Znth index l (0 : Int)))) (PreH29 : ((0 : Int) <= index)) (PreH30 : (index < heightSize)) (PreH31 : ((0 : Int) <= minimumIndex)) (PreH32 : (minimumIndex <= maximumIndex)) (PreH33 : (maximumIndex < heightSize)) (PreH34 : ((0 : Int) <= currentHeight)) (PreH35 : (currentHeight <= 10000)) (PreH36 : ((0 : Int) <= distanceToMinimum)) (PreH37 : (distanceToMinimum <= 99999)) (PreH38 : ((0 : Int) <= distanceToMaximum)) (PreH39 : (distanceToMaximum <= 99999)) (PreH40 : (distanceToMinimum = (minimumIndex - index))) (PreH41 : (distanceToMaximum = (maximumIndex - index))) (PreH42 : (distanceToMinimum <= width)) (PreH43 : (distanceToMaximum <= width)) (PreH44 : (width = distanceToMinimum)) (PreH45 : ((0 : Int) <= width)) (PreH46 : (width <= 99999)) (PreH47 : ((0 : Int) <= maximumArea)) (PreH48 : (maximumArea <= 999990000)) (PreH49 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH50 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH51 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (index))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> ((width * currentHeight)))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_70 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (distanceToMaximum = distanceToMaximum)) (PreH3 : (maximumArea <= INT_MAX)) (PreH4 : (distanceToMinimum <= INT_MAX)) (PreH5 : (maximumIndex <= INT_MAX)) (PreH6 : (minimumIndex <= INT_MAX)) (PreH7 : (currentHeight <= INT_MAX)) (PreH8 : (index <= INT_MAX)) (PreH9 : (k <= INT_MAX)) (PreH10 : (heightSize <= INT_MAX)) (PreH11 : ((width * currentHeight) <= INT_MAX)) (PreH12 : (maximumArea >= INT_MIN)) (PreH13 : (distanceToMinimum >= INT_MIN)) (PreH14 : (maximumIndex >= INT_MIN)) (PreH15 : (minimumIndex >= INT_MIN)) (PreH16 : (currentHeight >= INT_MIN)) (PreH17 : (index >= INT_MIN)) (PreH18 : (k >= INT_MIN)) (PreH19 : (heightSize >= INT_MIN)) (PreH20 : ((width * currentHeight) >= INT_MIN)) (PreH21 : (index < minimumIndex)) (PreH22 : ((width * currentHeight) <= maximumArea)) (PreH23 : (2 <= heightSize)) (PreH24 : (heightSize <= 100000)) (PreH25 : (((@Zlength Int) (l)) = heightSize)) (PreH26 : (1 <= k)) (PreH27 : (k < heightSize)) (PreH28 : (index = (Znth k sorted_i (0 : Int)))) (PreH29 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH30 : (currentHeight = (Znth index l (0 : Int)))) (PreH31 : ((0 : Int) <= index)) (PreH32 : (index < heightSize)) (PreH33 : ((0 : Int) <= minimumIndex)) (PreH34 : (minimumIndex <= maximumIndex)) (PreH35 : (maximumIndex < heightSize)) (PreH36 : ((0 : Int) <= currentHeight)) (PreH37 : (currentHeight <= 10000)) (PreH38 : ((0 : Int) <= distanceToMinimum)) (PreH39 : (distanceToMinimum <= 99999)) (PreH40 : ((0 : Int) <= distanceToMaximum)) (PreH41 : (distanceToMaximum <= 99999)) (PreH42 : (distanceToMinimum = (minimumIndex - index))) (PreH43 : (distanceToMaximum = (maximumIndex - index))) (PreH44 : (distanceToMinimum <= width)) (PreH45 : (distanceToMaximum <= width)) (PreH46 : (width = distanceToMaximum)) (PreH47 : ((0 : Int) <= width)) (PreH48 : (width <= 99999)) (PreH49 : ((0 : Int) <= maximumArea)) (PreH50 : (maximumArea <= 999990000)) (PreH51 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH52 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH53 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4059,7 +4410,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (distanceToMaximum = distanceT
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_64 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_71 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (distanceToMaximum = distanceToMaximum)) (PreH3 : (maximumArea <= INT_MAX)) (PreH4 : (distanceToMinimum <= INT_MAX)) (PreH5 : (maximumIndex <= INT_MAX)) (PreH6 : (minimumIndex <= INT_MAX)) (PreH7 : (currentHeight <= INT_MAX)) (PreH8 : (index <= INT_MAX)) (PreH9 : (k <= INT_MAX)) (PreH10 : (heightSize <= INT_MAX)) (PreH11 : ((width * currentHeight) <= INT_MAX)) (PreH12 : (maximumArea >= INT_MIN)) (PreH13 : (distanceToMinimum >= INT_MIN)) (PreH14 : (maximumIndex >= INT_MIN)) (PreH15 : (minimumIndex >= INT_MIN)) (PreH16 : (currentHeight >= INT_MIN)) (PreH17 : (index >= INT_MIN)) (PreH18 : (k >= INT_MIN)) (PreH19 : (heightSize >= INT_MIN)) (PreH20 : ((width * currentHeight) >= INT_MIN)) (PreH21 : (index < minimumIndex)) (PreH22 : ((width * currentHeight) <= maximumArea)) (PreH23 : (2 <= heightSize)) (PreH24 : (heightSize <= 100000)) (PreH25 : (((@Zlength Int) (l)) = heightSize)) (PreH26 : (1 <= k)) (PreH27 : (k < heightSize)) (PreH28 : (index = (Znth k sorted_i (0 : Int)))) (PreH29 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH30 : (currentHeight = (Znth index l (0 : Int)))) (PreH31 : ((0 : Int) <= index)) (PreH32 : (index < heightSize)) (PreH33 : ((0 : Int) <= minimumIndex)) (PreH34 : (minimumIndex <= maximumIndex)) (PreH35 : (maximumIndex < heightSize)) (PreH36 : ((0 : Int) <= currentHeight)) (PreH37 : (currentHeight <= 10000)) (PreH38 : ((0 : Int) <= distanceToMinimum)) (PreH39 : (distanceToMinimum <= 99999)) (PreH40 : ((0 : Int) <= distanceToMaximum)) (PreH41 : (distanceToMaximum <= 99999)) (PreH42 : (distanceToMinimum = (minimumIndex - index))) (PreH43 : (distanceToMaximum = (maximumIndex - index))) (PreH44 : (distanceToMinimum <= width)) (PreH45 : (distanceToMaximum <= width)) (PreH46 : (width = distanceToMaximum)) (PreH47 : ((0 : Int) <= width)) (PreH48 : (width <= 99999)) (PreH49 : ((0 : Int) <= maximumArea)) (PreH50 : (maximumArea <= 999990000)) (PreH51 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH52 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH53 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (index))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> (maximumArea))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_72 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (distanceToMaximum = distanceToMaximum)) (PreH3 : (maximumArea <= INT_MAX)) (PreH4 : (distanceToMinimum <= INT_MAX)) (PreH5 : (maximumIndex <= INT_MAX)) (PreH6 : (minimumIndex <= INT_MAX)) (PreH7 : (currentHeight <= INT_MAX)) (PreH8 : (index <= INT_MAX)) (PreH9 : (k <= INT_MAX)) (PreH10 : (heightSize <= INT_MAX)) (PreH11 : ((width * currentHeight) <= INT_MAX)) (PreH12 : (maximumArea >= INT_MIN)) (PreH13 : (distanceToMinimum >= INT_MIN)) (PreH14 : (maximumIndex >= INT_MIN)) (PreH15 : (minimumIndex >= INT_MIN)) (PreH16 : (currentHeight >= INT_MIN)) (PreH17 : (index >= INT_MIN)) (PreH18 : (k >= INT_MIN)) (PreH19 : (heightSize >= INT_MIN)) (PreH20 : ((width * currentHeight) >= INT_MIN)) (PreH21 : (index < minimumIndex)) (PreH22 : ((width * currentHeight) <= maximumArea)) (PreH23 : (2 <= heightSize)) (PreH24 : (heightSize <= 100000)) (PreH25 : (((@Zlength Int) (l)) = heightSize)) (PreH26 : (1 <= k)) (PreH27 : (k < heightSize)) (PreH28 : (index = (Znth k sorted_i (0 : Int)))) (PreH29 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH30 : (currentHeight = (Znth index l (0 : Int)))) (PreH31 : ((0 : Int) <= index)) (PreH32 : (index < heightSize)) (PreH33 : ((0 : Int) <= minimumIndex)) (PreH34 : (minimumIndex <= maximumIndex)) (PreH35 : (maximumIndex < heightSize)) (PreH36 : ((0 : Int) <= currentHeight)) (PreH37 : (currentHeight <= 10000)) (PreH38 : ((0 : Int) <= distanceToMinimum)) (PreH39 : (distanceToMinimum <= 99999)) (PreH40 : ((0 : Int) <= distanceToMaximum)) (PreH41 : (distanceToMaximum <= 99999)) (PreH42 : (distanceToMinimum = (minimumIndex - index))) (PreH43 : (distanceToMaximum = (maximumIndex - index))) (PreH44 : (distanceToMinimum <= width)) (PreH45 : (distanceToMaximum <= width)) (PreH46 : (width = distanceToMinimum)) (PreH47 : ((0 : Int) <= width)) (PreH48 : (width <= 99999)) (PreH49 : ((0 : Int) <= maximumArea)) (PreH50 : (maximumArea <= 999990000)) (PreH51 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH52 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH53 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4081,7 +4454,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (distanceToMaximum = distanceT
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_65 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_73 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (distanceToMaximum = distanceToMaximum)) (PreH3 : (maximumArea <= INT_MAX)) (PreH4 : (distanceToMinimum <= INT_MAX)) (PreH5 : (maximumIndex <= INT_MAX)) (PreH6 : (minimumIndex <= INT_MAX)) (PreH7 : (currentHeight <= INT_MAX)) (PreH8 : (index <= INT_MAX)) (PreH9 : (k <= INT_MAX)) (PreH10 : (heightSize <= INT_MAX)) (PreH11 : ((width * currentHeight) <= INT_MAX)) (PreH12 : (maximumArea >= INT_MIN)) (PreH13 : (distanceToMinimum >= INT_MIN)) (PreH14 : (maximumIndex >= INT_MIN)) (PreH15 : (minimumIndex >= INT_MIN)) (PreH16 : (currentHeight >= INT_MIN)) (PreH17 : (index >= INT_MIN)) (PreH18 : (k >= INT_MIN)) (PreH19 : (heightSize >= INT_MIN)) (PreH20 : ((width * currentHeight) >= INT_MIN)) (PreH21 : (index < minimumIndex)) (PreH22 : ((width * currentHeight) <= maximumArea)) (PreH23 : (2 <= heightSize)) (PreH24 : (heightSize <= 100000)) (PreH25 : (((@Zlength Int) (l)) = heightSize)) (PreH26 : (1 <= k)) (PreH27 : (k < heightSize)) (PreH28 : (index = (Znth k sorted_i (0 : Int)))) (PreH29 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH30 : (currentHeight = (Znth index l (0 : Int)))) (PreH31 : ((0 : Int) <= index)) (PreH32 : (index < heightSize)) (PreH33 : ((0 : Int) <= minimumIndex)) (PreH34 : (minimumIndex <= maximumIndex)) (PreH35 : (maximumIndex < heightSize)) (PreH36 : ((0 : Int) <= currentHeight)) (PreH37 : (currentHeight <= 10000)) (PreH38 : ((0 : Int) <= distanceToMinimum)) (PreH39 : (distanceToMinimum <= 99999)) (PreH40 : ((0 : Int) <= distanceToMaximum)) (PreH41 : (distanceToMaximum <= 99999)) (PreH42 : (distanceToMinimum = (minimumIndex - index))) (PreH43 : (distanceToMaximum = (maximumIndex - index))) (PreH44 : (distanceToMinimum <= width)) (PreH45 : (distanceToMaximum <= width)) (PreH46 : (width = distanceToMinimum)) (PreH47 : ((0 : Int) <= width)) (PreH48 : (width <= 99999)) (PreH49 : ((0 : Int) <= maximumArea)) (PreH50 : (maximumArea <= 999990000)) (PreH51 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH52 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH53 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (index))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> (maximumArea))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_74 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4103,7 +4498,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_66 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_75 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> ((width * currentHeight)))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_76 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4125,7 +4542,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_67 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_77 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> ((width * currentHeight)))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_78 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4147,7 +4586,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_68 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_79 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> ((width * currentHeight)))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_80 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4169,7 +4630,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_69 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_81 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> ((width * currentHeight)))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_82 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4191,7 +4674,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_70 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_83 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> ((width * currentHeight)))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_84 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4213,7 +4718,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_71 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_85 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> ((width * currentHeight)))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_86 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4235,7 +4762,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_72 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_87 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> ((width * currentHeight)))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_88 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4257,7 +4806,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_73 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_89 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) > maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> ((width * currentHeight)))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_90 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4279,7 +4850,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_74 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_91 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> (maximumArea))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_92 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4301,7 +4894,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_75 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_93 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> (maximumArea))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_94 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4323,7 +4938,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_76 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_95 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> (maximumArea))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_96 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4345,7 +4982,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_77 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_97 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (minimumIndex - index))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> (maximumArea))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_98 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4367,7 +5026,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_78 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_99 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> (maximumArea))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_100 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4389,7 +5070,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_79 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_101 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (maximumIndex - index))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> (maximumArea))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_102 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4411,7 +5114,29 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def maxAreaNLogN_safety_wit_80 : Prop :=
+noncomputable def maxAreaNLogN_safety_wit_103 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMaximum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> (maximumArea))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaNLogN_safety_wit_104 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
 forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   ((( &( "height" ) )) # Ptr |-> (height))
@@ -4432,6 +5157,28 @@ forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH
 |--
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
+
+noncomputable def maxAreaNLogN_safety_wit_105 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (sorted_h : (List Int)) (sorted_i : (List Int)) (buffer_h : (List Int)) (buffer_i : (List Int)) (k : Int) (index : Int) (currentHeight : Int) (minimumIndex : Int) (maximumIndex : Int) (distanceToMinimum : Int) (distanceToMaximum : Int) (width : Int) (maximumArea : Int) ,
+forall (PreH1 : (index <= maximumIndex)) (PreH2 : (index >= minimumIndex)) (PreH3 : ((width * currentHeight) <= maximumArea)) (PreH4 : (2 <= heightSize)) (PreH5 : (heightSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = heightSize)) (PreH7 : (1 <= k)) (PreH8 : (k < heightSize)) (PreH9 : (index = (Znth k sorted_i (0 : Int)))) (PreH10 : (currentHeight = (Znth k sorted_h (0 : Int)))) (PreH11 : (currentHeight = (Znth index l (0 : Int)))) (PreH12 : ((0 : Int) <= index)) (PreH13 : (index < heightSize)) (PreH14 : ((0 : Int) <= minimumIndex)) (PreH15 : (minimumIndex <= maximumIndex)) (PreH16 : (maximumIndex < heightSize)) (PreH17 : ((0 : Int) <= currentHeight)) (PreH18 : (currentHeight <= 10000)) (PreH19 : ((0 : Int) <= distanceToMinimum)) (PreH20 : (distanceToMinimum <= 99999)) (PreH21 : ((0 : Int) <= distanceToMaximum)) (PreH22 : (distanceToMaximum <= 99999)) (PreH23 : (distanceToMinimum = (index - minimumIndex))) (PreH24 : (distanceToMaximum = (index - maximumIndex))) (PreH25 : (distanceToMinimum <= width)) (PreH26 : (distanceToMaximum <= width)) (PreH27 : (width = distanceToMinimum)) (PreH28 : ((0 : Int) <= width)) (PreH29 : (width <= 99999)) (PreH30 : ((0 : Int) <= maximumArea)) (PreH31 : (maximumArea <= 999990000)) (PreH32 : (SortedHeightIndexWorkspaceNLogN l sorted_h sorted_i)) (PreH33 : (ProcessedIndexEndpointsNLogN sorted_i k minimumIndex maximumIndex)) (PreH34 : (ProcessedContainerMaximumNLogN l sorted_i k maximumArea)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "minimumIndex" ) )) # Int |-> (minimumIndex))
+  ** ((( &( "maximumIndex" ) )) # Int |-> (maximumIndex))
+  ** ((( &( "maximumArea" ) )) # Int |-> (maximumArea))
+  ** (intArray.full height heightSize l)
+  ** (intArray.full ( &( "workHeight" ) ) heightSize sorted_h)
+  ** (intArray.undef_seg ( &( "workHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "workIndex" ) ) heightSize sorted_i)
+  ** (intArray.undef_seg ( &( "workIndex" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferHeight" ) ) heightSize buffer_h)
+  ** (intArray.undef_seg ( &( "bufferHeight" ) ) heightSize 100000)
+  ** (intArray.full ( &( "bufferIndex" ) ) heightSize buffer_i)
+  ** (intArray.undef_seg ( &( "bufferIndex" ) ) heightSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def maxAreaNLogN_entail_wit_1 : Prop :=
   (
@@ -9602,6 +10349,14 @@ structure VC_Correct : Type where
   proof_of_mergeHeightIndexRunsNLogN_safety_wit_7 : mergeHeightIndexRunsNLogN_safety_wit_7
   proof_of_mergeHeightIndexRunsNLogN_safety_wit_8 : mergeHeightIndexRunsNLogN_safety_wit_8
   proof_of_mergeHeightIndexRunsNLogN_safety_wit_9 : mergeHeightIndexRunsNLogN_safety_wit_9
+  proof_of_mergeHeightIndexRunsNLogN_safety_wit_10 : mergeHeightIndexRunsNLogN_safety_wit_10
+  proof_of_mergeHeightIndexRunsNLogN_safety_wit_11 : mergeHeightIndexRunsNLogN_safety_wit_11
+  proof_of_mergeHeightIndexRunsNLogN_safety_wit_12 : mergeHeightIndexRunsNLogN_safety_wit_12
+  proof_of_mergeHeightIndexRunsNLogN_safety_wit_13 : mergeHeightIndexRunsNLogN_safety_wit_13
+  proof_of_mergeHeightIndexRunsNLogN_safety_wit_14 : mergeHeightIndexRunsNLogN_safety_wit_14
+  proof_of_mergeHeightIndexRunsNLogN_safety_wit_15 : mergeHeightIndexRunsNLogN_safety_wit_15
+  proof_of_mergeHeightIndexRunsNLogN_safety_wit_16 : mergeHeightIndexRunsNLogN_safety_wit_16
+  proof_of_mergeHeightIndexRunsNLogN_safety_wit_17 : mergeHeightIndexRunsNLogN_safety_wit_17
   proof_of_mergeHeightIndexRunsNLogN_entail_wit_3_1 : mergeHeightIndexRunsNLogN_entail_wit_3_1
   proof_of_mergeHeightIndexRunsNLogN_entail_wit_3_2 : mergeHeightIndexRunsNLogN_entail_wit_3_2
   proof_of_mergeHeightIndexRunsNLogN_entail_wit_5_1 : mergeHeightIndexRunsNLogN_entail_wit_5_1
@@ -9630,6 +10385,7 @@ structure VC_Correct : Type where
   proof_of_sortHeightIndexRangeNLogN_safety_wit_5 : sortHeightIndexRangeNLogN_safety_wit_5
   proof_of_sortHeightIndexRangeNLogN_safety_wit_6 : sortHeightIndexRangeNLogN_safety_wit_6
   proof_of_sortHeightIndexRangeNLogN_safety_wit_7 : sortHeightIndexRangeNLogN_safety_wit_7
+  proof_of_sortHeightIndexRangeNLogN_safety_wit_8 : sortHeightIndexRangeNLogN_safety_wit_8
   proof_of_sortHeightIndexRangeNLogN_partial_solve_wit_1 : sortHeightIndexRangeNLogN_partial_solve_wit_1
   proof_of_sortHeightIndexRangeNLogN_partial_solve_wit_2 : sortHeightIndexRangeNLogN_partial_solve_wit_2
   proof_of_sortHeightIndexRangeNLogN_partial_solve_wit_3 : sortHeightIndexRangeNLogN_partial_solve_wit_3
@@ -9648,7 +10404,7 @@ structure VC_Correct : Type where
   proof_of_maxAreaNLogN_safety_wit_9 : maxAreaNLogN_safety_wit_9
   proof_of_maxAreaNLogN_safety_wit_10 : maxAreaNLogN_safety_wit_10
   proof_of_maxAreaNLogN_safety_wit_11 : maxAreaNLogN_safety_wit_11
-  proof_of_maxAreaNLogN_safety_wit_14 : maxAreaNLogN_safety_wit_14
+  proof_of_maxAreaNLogN_safety_wit_12 : maxAreaNLogN_safety_wit_12
   proof_of_maxAreaNLogN_safety_wit_15 : maxAreaNLogN_safety_wit_15
   proof_of_maxAreaNLogN_safety_wit_16 : maxAreaNLogN_safety_wit_16
   proof_of_maxAreaNLogN_safety_wit_17 : maxAreaNLogN_safety_wit_17
@@ -9715,6 +10471,31 @@ structure VC_Correct : Type where
   proof_of_maxAreaNLogN_safety_wit_78 : maxAreaNLogN_safety_wit_78
   proof_of_maxAreaNLogN_safety_wit_79 : maxAreaNLogN_safety_wit_79
   proof_of_maxAreaNLogN_safety_wit_80 : maxAreaNLogN_safety_wit_80
+  proof_of_maxAreaNLogN_safety_wit_81 : maxAreaNLogN_safety_wit_81
+  proof_of_maxAreaNLogN_safety_wit_82 : maxAreaNLogN_safety_wit_82
+  proof_of_maxAreaNLogN_safety_wit_83 : maxAreaNLogN_safety_wit_83
+  proof_of_maxAreaNLogN_safety_wit_84 : maxAreaNLogN_safety_wit_84
+  proof_of_maxAreaNLogN_safety_wit_85 : maxAreaNLogN_safety_wit_85
+  proof_of_maxAreaNLogN_safety_wit_86 : maxAreaNLogN_safety_wit_86
+  proof_of_maxAreaNLogN_safety_wit_87 : maxAreaNLogN_safety_wit_87
+  proof_of_maxAreaNLogN_safety_wit_88 : maxAreaNLogN_safety_wit_88
+  proof_of_maxAreaNLogN_safety_wit_89 : maxAreaNLogN_safety_wit_89
+  proof_of_maxAreaNLogN_safety_wit_90 : maxAreaNLogN_safety_wit_90
+  proof_of_maxAreaNLogN_safety_wit_91 : maxAreaNLogN_safety_wit_91
+  proof_of_maxAreaNLogN_safety_wit_92 : maxAreaNLogN_safety_wit_92
+  proof_of_maxAreaNLogN_safety_wit_93 : maxAreaNLogN_safety_wit_93
+  proof_of_maxAreaNLogN_safety_wit_94 : maxAreaNLogN_safety_wit_94
+  proof_of_maxAreaNLogN_safety_wit_95 : maxAreaNLogN_safety_wit_95
+  proof_of_maxAreaNLogN_safety_wit_96 : maxAreaNLogN_safety_wit_96
+  proof_of_maxAreaNLogN_safety_wit_97 : maxAreaNLogN_safety_wit_97
+  proof_of_maxAreaNLogN_safety_wit_98 : maxAreaNLogN_safety_wit_98
+  proof_of_maxAreaNLogN_safety_wit_99 : maxAreaNLogN_safety_wit_99
+  proof_of_maxAreaNLogN_safety_wit_100 : maxAreaNLogN_safety_wit_100
+  proof_of_maxAreaNLogN_safety_wit_101 : maxAreaNLogN_safety_wit_101
+  proof_of_maxAreaNLogN_safety_wit_102 : maxAreaNLogN_safety_wit_102
+  proof_of_maxAreaNLogN_safety_wit_103 : maxAreaNLogN_safety_wit_103
+  proof_of_maxAreaNLogN_safety_wit_104 : maxAreaNLogN_safety_wit_104
+  proof_of_maxAreaNLogN_safety_wit_105 : maxAreaNLogN_safety_wit_105
   proof_of_maxAreaNLogN_return_wit_1 : maxAreaNLogN_return_wit_1
   proof_of_maxAreaNLogN_partial_solve_wit_1 : maxAreaNLogN_partial_solve_wit_1
   proof_of_maxAreaNLogN_partial_solve_wit_2 : maxAreaNLogN_partial_solve_wit_2
@@ -9740,8 +10521,8 @@ structure VC_Correct : Type where
   proof_of_sortHeightIndexRangeNLogN_partial_solve_wit_1_pure : sortHeightIndexRangeNLogN_partial_solve_wit_1_pure
   proof_of_sortHeightIndexRangeNLogN_partial_solve_wit_2_pure : sortHeightIndexRangeNLogN_partial_solve_wit_2_pure
   proof_of_sortHeightIndexRangeNLogN_partial_solve_wit_3_pure : sortHeightIndexRangeNLogN_partial_solve_wit_3_pure
-  proof_of_maxAreaNLogN_safety_wit_12 : maxAreaNLogN_safety_wit_12
   proof_of_maxAreaNLogN_safety_wit_13 : maxAreaNLogN_safety_wit_13
+  proof_of_maxAreaNLogN_safety_wit_14 : maxAreaNLogN_safety_wit_14
   proof_of_maxAreaNLogN_entail_wit_1 : maxAreaNLogN_entail_wit_1
   proof_of_maxAreaNLogN_entail_wit_2 : maxAreaNLogN_entail_wit_2
   proof_of_maxAreaNLogN_entail_wit_3 : maxAreaNLogN_entail_wit_3

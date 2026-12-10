@@ -3,6 +3,68 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i64; i32; i64;  * i64;  * i64], void)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+HoareFun ([ * i64; i32; i64;  * i64;  * i64], void)%ctype
+  (fun '((_ as a), ((_ as n), ((_ as k), ((_ as out), (_ as coef))))) =>
+  (“ (0 <= k) ”
+  &&  “ (k <= 1000000000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 2000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000))) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  (Int64Array.full a n values )
+  **  (Int64Array.undef_full out n )
+  **  (Int64Array.undef_full coef n )))
+  (fun '((_ as a), ((_ as n), ((_ as k), ((_ as out), (_ as coef))))) (_ : unit) =>
+(orp
+  (EX (out_spec: (@list Z)) ,
+  “ (Spec k values out_spec ) ”
+  &&  “ (k = 0) ”
+  &&  (Int64Array.full a n values )
+  **  (Int64Array.full out n out_spec )
+  **  (Int64Array.undef_full coef n ))
+  (EX (out_spec_2: (@list Z)) ,
+  “ (Spec k values out_spec_2 ) ”
+  &&  “ (k <> 0) ”
+  &&  (Int64Array.full a n values )
+  **  (Int64Array.full out n out_spec_2 )
+  **  (Int64Array.full_shape coef n ))))
+  F.
+End solver.
+Module power.
+Definition default : naive_C_Rules.Spec ([i64; i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64; i64], i64)%ctype
+  (fun '((_ as b), (_ as e)) =>
+  (“ (0 <= b) ”
+  &&  “ (b < 1000000007) ”
+  &&  “ (0 <= e) ”
+  &&  “ (e <= 1000000007) ”
+  &&  emp))
+  (fun '((_ as b), (_ as e)) retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval < 1000000007) ”
+  &&  “ (ModPower b e retval ) ”
+  &&  emp))
+  F.
+End power.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module power.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "power" ) ) Specs.power.default.
+End power.
+End FnPtrSpec.
+
 (*----- Function power -----*)
 
 Definition power_safety_wit_1 :=
@@ -417,6 +479,23 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (written: (@l
 
 Definition solver_safety_wit_4 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (k = 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Z) (written)) = i)) (PreH10 : (IdentityPrefix values written )),
+  (Int64Array.seg out 0 (i + 1 ) ((@app Z) (written) (((@cons Z) (((Znth i values 0) % ( 1000000007 ) )) ((@nil Z))))) )
+  **  (Int64Array.undef_seg out (i + 1 ) n )
+  **  (Int64Array.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "coef" ) )) # Ptr  |-> coef)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64Array.undef_full coef n )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_5 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (k = 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Z) (written)) = i)) (PreH10 : (IdentityPrefix values written )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -432,7 +511,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (written: (@l
   &&  “ (1000000007 <> 0) ”
 .
 
-Definition solver_safety_wit_5 :=
+Definition solver_safety_wit_6 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (k = 0)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Z) (written)) = i)) (PreH10 : (IdentityPrefix values written )),
   (Int64Array.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -449,7 +528,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (written: (@l
   &&  “ ((INT64_MIN) <= 1000000007) ”
 .
 
-Definition solver_safety_wit_6 :=
+Definition solver_safety_wit_7 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z)  (PreH1 : (k <> 0)) (PreH2 : (0 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000)))) (PreH7 : (n = ((@Zlength Z) (values)))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -464,7 +543,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z)  (PreH1 : (k 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_8 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z)  (PreH1 : (k <> 0)) (PreH2 : (0 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000)))) (PreH7 : (n = ((@Zlength Z) (values)))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -479,7 +558,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z)  (PreH1 : (k 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z)  (PreH1 : (k <> 0)) (PreH2 : (0 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000)))) (PreH7 : (n = ((@Zlength Z) (values)))),
   ((( &( "d" ) )) # Int  |->_)
   **  (((coef + (0 * sizeof(INT64)))) # Int64  |-> 1)
@@ -496,7 +575,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z)  (PreH1 : (k 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_10 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower d (1000000007 - 2 ) retval )) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 2000)) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH10 : (1 <= d)) (PreH11 : (d < n)) (PreH12 : (((@Zlength Z) (coefficients)) = d)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH14 : (CoefficientPrefix k coefficients )),
   (Int64Array.seg coef 0 (d + 1 ) ((@app Z) (coefficients) (((@cons Z) (((((((Znth ((d - 1 ) - 0 ) coefficients 0) % ( 1000000007 ) ) * (((k - 1 ) + d ) % ( 1000000007 ) ) ) % ( 1000000007 ) ) * retval ) % ( 1000000007 ) )) ((@nil Z))))) )
   **  (Int64Array.undef_seg coef (d + 1 ) n )
@@ -513,7 +592,24 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT_MIN) <= (d + 1 )) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower d (1000000007 - 2 ) retval )) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 2000)) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH10 : (1 <= d)) (PreH11 : (d < n)) (PreH12 : (((@Zlength Z) (coefficients)) = d)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH14 : (CoefficientPrefix k coefficients )),
+  (Int64Array.seg coef 0 (d + 1 ) ((@app Z) (coefficients) (((@cons Z) (((((((Znth ((d - 1 ) - 0 ) coefficients 0) % ( 1000000007 ) ) * (((k - 1 ) + d ) % ( 1000000007 ) ) ) % ( 1000000007 ) ) * retval ) % ( 1000000007 ) )) ((@nil Z))))) )
+  **  (Int64Array.undef_seg coef (d + 1 ) n )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "coef" ) )) # Ptr  |-> coef)
+  **  ((( &( "d" ) )) # Int  |-> d)
+  **  (Int64Array.full a n values )
+  **  (Int64Array.undef_full out n )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_12 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower d (1000000007 - 2 ) retval )) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 2000)) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH10 : (1 <= d)) (PreH11 : (d < n)) (PreH12 : (((@Zlength Z) (coefficients)) = d)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH14 : (CoefficientPrefix k coefficients )),
   (Int64Array.seg coef 0 d coefficients )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -530,7 +626,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ (1000000007 <> 0) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_13 :=
 (
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower d (1000000007 - 2 ) retval )) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 2000)) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH10 : (1 <= d)) (PreH11 : (d < n)) (PreH12 : (((@Zlength Z) (coefficients)) = d)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH14 : (CoefficientPrefix k coefficients )),
   (Int64Array.seg coef 0 d coefficients )
@@ -564,7 +660,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT64_MIN) <= (((((Znth ((d - 1 ) - 0 ) coefficients 0) % ( 1000000007 ) ) * (((k - 1 ) + d ) % ( 1000000007 ) ) ) % ( 1000000007 ) ) * retval )) ”
 ).
 
-Definition solver_safety_wit_11_split_goal_1 :=
+Definition solver_safety_wit_13_split_goal_1 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower d (1000000007 - 2 ) retval )) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 2000)) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH10 : (1 <= d)) (PreH11 : (d < n)) (PreH12 : (((@Zlength Z) (coefficients)) = d)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH14 : (CoefficientPrefix k coefficients )),
   (Int64Array.seg coef 0 d coefficients )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -580,7 +676,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   “ ((((((Znth ((d - 1 ) - 0 ) coefficients 0) % ( 1000000007 ) ) * (((k - 1 ) + d ) % ( 1000000007 ) ) ) % ( 1000000007 ) ) * retval ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_11_split_goal_2 :=
+Definition solver_safety_wit_13_split_goal_2 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower d (1000000007 - 2 ) retval )) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 2000)) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH10 : (1 <= d)) (PreH11 : (d < n)) (PreH12 : (((@Zlength Z) (coefficients)) = d)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH14 : (CoefficientPrefix k coefficients )),
   (Int64Array.seg coef 0 d coefficients )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -596,7 +692,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   “ ((INT64_MIN) <= (((((Znth ((d - 1 ) - 0 ) coefficients 0) % ( 1000000007 ) ) * (((k - 1 ) + d ) % ( 1000000007 ) ) ) % ( 1000000007 ) ) * retval )) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_14 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Z) (coefficients)) = d)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients )),
   (Int64Array.seg coef 0 d coefficients )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -613,7 +709,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ (1000000007 <> 0) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_15 :=
 (
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Z) (coefficients)) = d)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients )),
   (Int64Array.seg coef 0 d coefficients )
@@ -647,7 +743,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT64_MIN) <= (((Znth ((d - 1 ) - 0 ) coefficients 0) % ( 1000000007 ) ) * (((k - 1 ) + d ) % ( 1000000007 ) ) )) ”
 ).
 
-Definition solver_safety_wit_13_split_goal_1 :=
+Definition solver_safety_wit_15_split_goal_1 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Z) (coefficients)) = d)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients )),
   (Int64Array.seg coef 0 d coefficients )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -663,7 +759,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   “ ((((Znth ((d - 1 ) - 0 ) coefficients 0) % ( 1000000007 ) ) * (((k - 1 ) + d ) % ( 1000000007 ) ) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_13_split_goal_2 :=
+Definition solver_safety_wit_15_split_goal_2 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Z) (coefficients)) = d)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients )),
   (Int64Array.seg coef 0 d coefficients )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -679,7 +775,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   “ ((INT64_MIN) <= (((Znth ((d - 1 ) - 0 ) coefficients 0) % ( 1000000007 ) ) * (((k - 1 ) + d ) % ( 1000000007 ) ) )) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_16 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Z) (coefficients)) = d)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients )),
   (Int64Array.seg coef 0 d coefficients )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -696,7 +792,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ (1000000007 <> 0) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_17 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Z) (coefficients)) = d)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients )),
   (Int64Array.seg coef 0 d coefficients )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -713,7 +809,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT64_MIN) <= ((k - 1 ) + d )) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_18 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Z) (coefficients)) = d)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients )),
   (Int64Array.seg coef 0 d coefficients )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -730,7 +826,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT64_MIN) <= (k - 1 )) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_19 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Z) (coefficients)) = d)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients )),
   (Int64Array.seg coef 0 d coefficients )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -747,7 +843,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ (1000000007 <> 0) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_20 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Z) (coefficients)) = d)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -764,7 +860,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT_MIN) <= (d - 1 )) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_21 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Z) (coefficients)) = d)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -775,40 +871,6 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   **  (Int64Array.full a n values )
   **  (Int64Array.undef_full out n )
   **  (Int64Array.seg coef 0 d coefficients )
-  **  (Int64Array.undef_seg coef d n )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition solver_safety_wit_20 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Z) (coefficients)) = d)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients )),
-  (Int64Array.seg coef 0 d coefficients )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int64  |-> k)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "coef" ) )) # Ptr  |-> coef)
-  **  ((( &( "d" ) )) # Int  |-> d)
-  **  (Int64Array.full a n values )
-  **  (Int64Array.undef_full out n )
-  **  (Int64Array.undef_seg coef d n )
-|--
-  “ (1000000007 <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= 1000000007) ”
-.
-
-Definition solver_safety_wit_21 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Z) (coefficients)) = d)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients )),
-  (Int64Array.seg coef 0 d coefficients )
-  **  ((( &( "a" ) )) # Ptr  |-> a)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int64  |-> k)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "coef" ) )) # Ptr  |-> coef)
-  **  ((( &( "d" ) )) # Int  |-> d)
-  **  (Int64Array.full a n values )
-  **  (Int64Array.undef_full out n )
   **  (Int64Array.undef_seg coef d n )
 |--
   “ (1 <= INT_MAX) ”
@@ -845,8 +907,8 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   **  (Int64Array.undef_full out n )
   **  (Int64Array.undef_seg coef d n )
 |--
-  “ (1000000007 <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= 1000000007) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_24 :=
@@ -862,8 +924,8 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   **  (Int64Array.undef_full out n )
   **  (Int64Array.undef_seg coef d n )
 |--
-  “ ((1000000007 - 2 ) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (1000000007 - 2 )) ”
+  “ (1000000007 <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= 1000000007) ”
 .
 
 Definition solver_safety_wit_25 :=
@@ -896,12 +958,12 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   **  (Int64Array.undef_full out n )
   **  (Int64Array.undef_seg coef d n )
 |--
-  “ (2 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 2) ”
+  “ ((1000000007 - 2 ) <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= (1000000007 - 2 )) ”
 .
 
 Definition solver_safety_wit_27 :=
-forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower d (1000000007 - 2 ) retval )) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 2000)) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH10 : (1 <= d)) (PreH11 : (d < n)) (PreH12 : (((@Zlength Z) (coefficients)) = d)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH14 : (CoefficientPrefix k coefficients )),
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Z) (coefficients)) = d)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients )),
   (Int64Array.seg coef 0 d coefficients )
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -918,6 +980,40 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
 .
 
 Definition solver_safety_wit_28 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Z) (coefficients)) = d)) (PreH10 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients )),
+  (Int64Array.seg coef 0 d coefficients )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "coef" ) )) # Ptr  |-> coef)
+  **  ((( &( "d" ) )) # Int  |-> d)
+  **  (Int64Array.full a n values )
+  **  (Int64Array.undef_full out n )
+  **  (Int64Array.undef_seg coef d n )
+|--
+  “ (2 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition solver_safety_wit_29 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower d (1000000007 - 2 ) retval )) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 2000)) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH10 : (1 <= d)) (PreH11 : (d < n)) (PreH12 : (((@Zlength Z) (coefficients)) = d)) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH14 : (CoefficientPrefix k coefficients )),
+  (Int64Array.seg coef 0 d coefficients )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "coef" ) )) # Ptr  |-> coef)
+  **  ((( &( "d" ) )) # Int  |-> d)
+  **  (Int64Array.full a n values )
+  **  (Int64Array.undef_full out n )
+  **  (Int64Array.undef_seg coef d n )
+|--
+  “ (1000000007 <= INT64_MAX) ”
+  &&  “ ((INT64_MIN) <= 1000000007) ”
+.
+
+Definition solver_safety_wit_30 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (d: Z)  (PreH1 : (d >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (1 <= d)) (PreH9 : (d <= n)) (PreH10 : (((@Zlength Z) (coefficients)) = d)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < d)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH12 : (CoefficientPrefix k coefficients )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -934,7 +1030,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_31 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )),
   ((( &( "s" ) )) # Int64  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -952,7 +1048,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_32 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "s" ) )) # Int64  |-> 0)
@@ -971,7 +1067,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_31 :=
+Definition solver_safety_wit_33 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
   (Int64Array.full a n values )
   **  (Int64Array.full coef n coefficients )
@@ -990,7 +1086,26 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_32 :=
+Definition solver_safety_wit_34 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
+  (Int64Array.full a n values )
+  **  (Int64Array.full coef n coefficients )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "coef" ) )) # Ptr  |-> coef)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "s" ) )) # Int64  |-> ((s + ((Znth (i - j ) coefficients 0) * ((Znth j values 0) % ( 1000000007 ) ) ) ) % ( 1000000007 ) ))
+  **  (Int64Array.seg out 0 i written )
+  **  (Int64Array.undef_seg out i n )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_35 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
   (Int64Array.full a n values )
   **  (Int64Array.full coef n coefficients )
@@ -1009,7 +1124,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ (1000000007 <> 0) ”
 .
 
-Definition solver_safety_wit_33 :=
+Definition solver_safety_wit_36 :=
 (
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
   (Int64Array.full a n values )
@@ -1047,7 +1162,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT64_MIN) <= (s + ((Znth (i - j ) coefficients 0) * ((Znth j values 0) % ( 1000000007 ) ) ) )) ”
 ).
 
-Definition solver_safety_wit_33_split_goal_1 :=
+Definition solver_safety_wit_36_split_goal_1 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
   (Int64Array.full a n values )
   **  (Int64Array.full coef n coefficients )
@@ -1065,7 +1180,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   “ ((s + ((Znth (i - j ) coefficients 0) * ((Znth j values 0) % ( 1000000007 ) ) ) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_33_split_goal_2 :=
+Definition solver_safety_wit_36_split_goal_2 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
   (Int64Array.full a n values )
   **  (Int64Array.full coef n coefficients )
@@ -1083,7 +1198,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   “ ((INT64_MIN) <= (s + ((Znth (i - j ) coefficients 0) * ((Znth j values 0) % ( 1000000007 ) ) ) )) ”
 .
 
-Definition solver_safety_wit_34 :=
+Definition solver_safety_wit_37 :=
 (
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
   (Int64Array.full a n values )
@@ -1121,7 +1236,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT64_MIN) <= ((Znth (i - j ) coefficients 0) * ((Znth j values 0) % ( 1000000007 ) ) )) ”
 ).
 
-Definition solver_safety_wit_34_split_goal_1 :=
+Definition solver_safety_wit_37_split_goal_1 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
   (Int64Array.full a n values )
   **  (Int64Array.full coef n coefficients )
@@ -1139,7 +1254,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   “ (((Znth (i - j ) coefficients 0) * ((Znth j values 0) % ( 1000000007 ) ) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_34_split_goal_2 :=
+Definition solver_safety_wit_37_split_goal_2 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
   (Int64Array.full a n values )
   **  (Int64Array.full coef n coefficients )
@@ -1157,7 +1272,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   “ ((INT64_MIN) <= ((Znth (i - j ) coefficients 0) * ((Znth j values 0) % ( 1000000007 ) ) )) ”
 .
 
-Definition solver_safety_wit_35 :=
+Definition solver_safety_wit_38 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
   (Int64Array.full a n values )
   **  (Int64Array.full coef n coefficients )
@@ -1176,7 +1291,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ (1000000007 <> 0) ”
 .
 
-Definition solver_safety_wit_36 :=
+Definition solver_safety_wit_39 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1195,7 +1310,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT_MIN) <= (i - j )) ”
 .
 
-Definition solver_safety_wit_37 :=
+Definition solver_safety_wit_40 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
   (Int64Array.full a n values )
   **  (Int64Array.full coef n coefficients )
@@ -1214,7 +1329,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT64_MIN) <= 1000000007) ”
 .
 
-Definition solver_safety_wit_38 :=
+Definition solver_safety_wit_41 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
   (Int64Array.full a n values )
   **  (Int64Array.full coef n coefficients )
@@ -1233,7 +1348,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
   &&  “ ((INT64_MIN) <= 1000000007) ”
 .
 
-Definition solver_safety_wit_39 :=
+Definition solver_safety_wit_42 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j > i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
   (Int64Array.seg out 0 (i + 1 ) ((@app Z) (written) (((@cons Z) (s) ((@nil Z))))) )
   **  (Int64Array.undef_seg out (i + 1 ) n )
@@ -1248,6 +1363,23 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_43 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (out: Z) (coef: Z) (coefficients: (@list Z)) (written: (@list Z)) (i: Z) (j: Z) (s: Z)  (PreH1 : (j > i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q values 0)) /\ ((Znth q values 0) <= 1000000000)))) (PreH8 : (((@Zlength Z) (coefficients)) = n)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < n)) -> ((0 <= (Znth q coefficients 0)) /\ ((Znth q coefficients 0) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients )) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Z) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written )) (PreH15 : (0 <= j)) (PreH16 : (j <= (i + 1 ))) (PreH17 : (0 <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s )),
+  (Int64Array.seg out 0 (i + 1 ) ((@app Z) (written) (((@cons Z) (s) ((@nil Z))))) )
+  **  (Int64Array.undef_seg out (i + 1 ) n )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "coef" ) )) # Ptr  |-> coef)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (Int64Array.full a n values )
+  **  (Int64Array.full coef n coefficients )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -2027,6 +2159,10 @@ Axiom proof_of_solver_safety_wit_36 : solver_safety_wit_36.
 Axiom proof_of_solver_safety_wit_37 : solver_safety_wit_37.
 Axiom proof_of_solver_safety_wit_38 : solver_safety_wit_38.
 Axiom proof_of_solver_safety_wit_39 : solver_safety_wit_39.
+Axiom proof_of_solver_safety_wit_40 : solver_safety_wit_40.
+Axiom proof_of_solver_safety_wit_41 : solver_safety_wit_41.
+Axiom proof_of_solver_safety_wit_42 : solver_safety_wit_42.
+Axiom proof_of_solver_safety_wit_43 : solver_safety_wit_43.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

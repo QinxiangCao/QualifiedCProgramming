@@ -1,8 +1,8 @@
 Require Import TraceBasic TraceLogic.
 Require Import SetsClass.SetsClass.
-Require Import Coq.Lists.List.
+From Stdlib Require Import List.
 From MonadLib.StateRelMonad Require Import StateRelBasic StateRelHoare.
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import Classical_Prop.
 Import MonadNotation.
 Local Open Scope list.
 Local Open Scope monad.

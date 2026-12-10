@@ -1,7 +1,5 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Reals.Reals.
-Require Import Coq.micromega.Psatz.
-From Coq Require Import SpecFloat.
+From Stdlib Require Import ZArith Reals Psatz.
+From Corelib Require Import SpecFloat.
 
 From compcert.lib Require Import Integers.
 From Flocq.Core Require Import Core.

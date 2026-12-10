@@ -1,3 +1,4 @@
+/*@ Import Isabelle imports P021_602A_two_bases_lib */
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P021_602A_two_bases_lib
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P021_602A_two_bases_lib

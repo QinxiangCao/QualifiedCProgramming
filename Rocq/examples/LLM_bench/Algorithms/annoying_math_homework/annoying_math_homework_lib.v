@@ -1,7 +1,4 @@
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import List ZArith Lia Psatz.
 Require Import AUXLib.ListLib.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 From SimpleC.SL Require Import Mem SeparationLogic.

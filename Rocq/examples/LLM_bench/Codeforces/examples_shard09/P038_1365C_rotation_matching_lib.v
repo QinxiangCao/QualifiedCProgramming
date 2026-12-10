@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -45,9 +43,7 @@ Definition CountPrefixMaximum
   (upto = 0 -> best = 0) /\
   (0 < upto -> exists s, 0 <= s < upto /\ Znth s counts 0 = best).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.ZArith.Zquot.
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Lia Zquot Ring.
 Lemma In_Znth_Zlength__setup_layout {A : Type} :
   forall (l : list A) (x d : A),
     In x l ->

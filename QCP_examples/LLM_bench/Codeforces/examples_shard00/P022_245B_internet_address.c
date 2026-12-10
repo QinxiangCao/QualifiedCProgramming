@@ -15,6 +15,7 @@
 */
 /*@ Extern Coq (CharArray::seg : Z -> Z -> Z -> list Z -> Assertion) */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P022_245B_internet_address_lib */
+/*@ Import Isabelle imports P022_245B_internet_address_lib */
 /* QCP_INSERT_END:P022_245B_internet_address.support */
 static void solver(const char *s,
                    char *out) /* QCP_INSERT_BEGIN:P022_245B_internet_address.contract */

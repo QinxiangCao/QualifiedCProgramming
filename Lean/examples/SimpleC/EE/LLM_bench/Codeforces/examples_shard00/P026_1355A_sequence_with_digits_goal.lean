@@ -428,6 +428,16 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 :
   “ ((i + 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (i + 1)) ”
 
+noncomputable def solver_safety_wit_4 : Prop :=
+  forall (a1 : Int) (a : Int) (k : Int) (i : Int) (a_2 : Int) (retval : Int) ,
+forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= 81)) (PreH4 : (DigitRecurrenceStep a_2 (a_2 + retval))) (PreH5 : (i < k)) (PreH6 : (a = a1)) (PreH7 : (1 <= a1)) (PreH8 : (a1 <= 1000000000000000000)) (PreH9 : (1 <= k)) (PreH10 : (k <= 10000000000000000)) (PreH11 : (1 <= i)) (PreH12 : (i <= k)) (PreH13 : (a1 <= a_2)) (PreH14 : (a_2 <= (a1 + (81 * (i - 1))))) (PreH15 : (a_2 <= 1810000000000000000)) (PreH16 : (SequencePrefix a1 i a_2)) ,
+  ((( &( "k" ) )) # Int64 |-> (k))
+  ** ((( &( "i" ) )) # Int64 |-> (i))
+  ** ((( &( "a" ) )) # Int64 |-> ((a_2 + retval)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def solver_entail_wit_1 : Prop :=
   (
 forall (a1 : Int) (a : Int) (k : Int) ,
@@ -593,6 +603,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_1 : solver_safety_wit_1
   proof_of_solver_safety_wit_2 : solver_safety_wit_2
   proof_of_solver_safety_wit_3 : solver_safety_wit_3
+  proof_of_solver_safety_wit_4 : solver_safety_wit_4
   proof_of_solver_return_wit_2 : solver_return_wit_2
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_step_entail_wit_1 : step_entail_wit_1

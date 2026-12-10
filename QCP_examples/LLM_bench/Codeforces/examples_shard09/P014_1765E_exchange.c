@@ -18,6 +18,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P014_1765E_exchange_lib
       (Spec : Z -> Z -> Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P014_1765E_exchange_lib */
+/*@ Import Isabelle imports P014_1765E_exchange_lib */
 
 /* solver: pure.  Minimum number of quests to end up with >= n silver. */
 static long long solver(long long n, long long a, long long b)

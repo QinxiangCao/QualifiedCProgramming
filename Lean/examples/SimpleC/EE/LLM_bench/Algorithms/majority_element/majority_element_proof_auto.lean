@@ -46,6 +46,15 @@ theorem proof_of_majorityElement_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms
 theorem proof_of_majorityElement_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.majority_element.majority_element_goal.majorityElement_safety_wit_14 := by
   sorry
 
+theorem proof_of_majorityElement_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.majority_element.majority_element_goal.majorityElement_safety_wit_15 := by
+  sorry
+
+theorem proof_of_majorityElement_safety_wit_16 : SimpleC.EE.LLM_bench.Algorithms.majority_element.majority_element_goal.majorityElement_safety_wit_16 := by
+  sorry
+
+theorem proof_of_majorityElement_safety_wit_17 : SimpleC.EE.LLM_bench.Algorithms.majority_element.majority_element_goal.majorityElement_safety_wit_17 := by
+  sorry
+
 theorem proof_of_majorityElement_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.majority_element.majority_element_goal.majorityElement_partial_solve_wit_1 := by
   sorry
 

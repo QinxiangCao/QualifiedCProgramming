@@ -3,6 +3,39 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P029_817A_treasure_hunt_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i64; i64; i64; i64; i64; i64], i32)%ctype :=
+  fun F =>
+HoareFun ([i64; i64; i64; i64; i64; i64], i32)%ctype
+  (fun '((_ as x1), ((_ as y1), ((_ as x2), ((_ as y2), ((_ as x), (_ as y)))))) =>
+  (“ ((-100000) <= x1) ”
+  &&  “ (x1 <= 100000) ”
+  &&  “ ((-100000) <= y1) ”
+  &&  “ (y1 <= 100000) ”
+  &&  “ ((-100000) <= x2) ”
+  &&  “ (x2 <= 100000) ”
+  &&  “ ((-100000) <= y2) ”
+  &&  “ (y2 <= 100000) ”
+  &&  “ (1 <= x) ”
+  &&  “ (x <= 100000) ”
+  &&  “ (1 <= y) ”
+  &&  “ (y <= 100000) ”
+  &&  emp))
+  (fun '((_ as x1), ((_ as y1), ((_ as x2), ((_ as y2), ((_ as x), (_ as y)))))) retval =>
+  (“ (Spec x1 y1 x2 y2 x y retval ) ”
+  &&  emp))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=

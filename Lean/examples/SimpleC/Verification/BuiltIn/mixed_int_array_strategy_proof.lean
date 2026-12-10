@@ -255,6 +255,6 @@ theorem mixed_int_array_strategy104_correctness : SimpleC.Verification.BuiltIn.m
   unfold SimpleC.Verification.BuiltIn.mixed_int_array_strategy_goal.mixed_int_array_strategy104
   pre_process_default
   sep_apply (intArray.mixed_full_to_undef_full p n l)
-  entailer!
+  cancel
 
 end SimpleC.Verification.BuiltIn.mixed_int_array_strategy_proof

@@ -2141,7 +2141,7 @@ theorem proof_of_build_initial_frontier_partial_solve_wit_13_pure : build_initia
   split_pures <;> dump_pre_spatial
   all_goals first | assumption | omega
 
-theorem proof_of_build_initial_frontier_safety_wit_23 : build_initial_frontier_safety_wit_23 := by
+theorem proof_of_build_initial_frontier_safety_wit_24 : build_initial_frontier_safety_wit_24 := by
   left
   intro ps st_slots pre_pre n_pre L_pre R_pre st_pre cap_pre heap_value_pre heap_start_pre heap_lo_pre heap_hi_pre heap_best_pre slots vals starts los his bests size start retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hb := piano_nth_bounded ps retval PreH18 PreH19
@@ -2152,7 +2152,7 @@ theorem proof_of_build_initial_frontier_safety_wit_23 : build_initial_frontier_s
   · change (-2147483648 : Int) ≤ _
     omega
 
-theorem proof_of_build_initial_frontier_safety_wit_26 : build_initial_frontier_safety_wit_26 := by
+theorem proof_of_build_initial_frontier_safety_wit_27 : build_initial_frontier_safety_wit_27 := by
   left
   intro ps st_slots pre_pre n_pre L_pre R_pre st_pre cap_pre heap_value_pre heap_start_pre heap_lo_pre heap_hi_pre heap_best_pre slots vals starts los his bests size start retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hb := piano_nth_bounded ps retval PreH18 PreH19

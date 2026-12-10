@@ -3,6 +3,92 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module countChoosingInns.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32; i32], i64)%ctype :=
+  fun F =>
+ALL (colors_l: (@list Z)),
+ALL (costs_l: (@list Z)),
+HoareFun ([ * i32;  * i32; i32; i32; i32], i64)%ctype
+  (fun '((_ as colors), ((_ as costs), ((_ as n), ((_ as k), (_ as p))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (1 <= k) ”
+  &&  “ (k <= 50) ”
+  &&  “ (0 <= p) ”
+  &&  “ (p <= 100) ”
+  &&  “ (((@Zlength Z) (colors_l)) = n) ”
+  &&  “ (((@Zlength Z) (costs_l)) = n) ”
+  &&  “ ((@Forall Z) (Z.le (0)) colors_l ) ”
+  &&  “ ((@Forall Z) (Z.ge ((k - 1 ))) colors_l ) ”
+  &&  “ ((@Forall Z) (Z.le (0)) costs_l ) ”
+  &&  “ ((@Forall Z) (Z.ge (100)) costs_l ) ”
+  &&  (IntArray.full colors n colors_l )
+  **  (IntArray.full costs n costs_l )))
+  (fun '((_ as colors), ((_ as costs), ((_ as n), ((_ as k), (_ as p))))) retval =>
+  (“ (InnsPairAnswer colors_l costs_l n p retval ) ”
+  &&  (IntArray.full colors n colors_l )
+  **  (IntArray.full costs n costs_l )))
+  F.
+End countChoosingInns.
+Module copyCounts.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32], void)%ctype :=
+  fun F =>
+ALL (seen_l: (@list Z)),
+ALL (good_old: (@list Z)),
+HoareFun ([ * i32;  * i32; i32], void)%ctype
+  (fun '((_ as seen), ((_ as good), (_ as k))) =>
+  (“ (1 <= k) ”
+  &&  “ (k <= 50) ”
+  &&  “ (((@Zlength Z) (seen_l)) = k) ”
+  &&  “ ((@Forall Z) (Z.le (0)) seen_l ) ”
+  &&  “ ((@Forall Z) (Z.ge (200000)) seen_l ) ”
+  &&  “ (((@Zlength Z) (good_old)) = k) ”
+  &&  “ ((@Forall Z) (Z.le (0)) good_old ) ”
+  &&  “ ((@Forall Z) (Z.ge (200000)) good_old ) ”
+  &&  (IntArray.full seen k seen_l )
+  **  (IntArray.full good k good_old )))
+  (fun '((_ as seen), ((_ as good), (_ as k))) (_ : unit) =>
+  ((IntArray.full seen k seen_l )
+  **  (IntArray.full good k seen_l )))
+  F.
+End copyCounts.
+Module initCounts.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32], void)%ctype :=
+  fun F =>
+HoareFun ([ * i32;  * i32; i32], void)%ctype
+  (fun '((_ as seen), ((_ as good), (_ as k))) =>
+  (“ (1 <= k) ”
+  &&  “ (k <= 50) ”
+  &&  (IntArray.undef_full seen k )
+  **  (IntArray.undef_full good k )))
+  (fun '((_ as seen), ((_ as good), (_ as k))) (_ : unit) =>
+  (EX (seen_l: (@list Z))  (good_l: (@list Z)) ,
+  “ (((@Zlength Z) (seen_l)) = k) ”
+  &&  “ ((@Forall Z) ((@eq Z) (0)) seen_l ) ”
+  &&  “ (((@Zlength Z) (good_l)) = k) ”
+  &&  “ ((@Forall Z) ((@eq Z) (0)) good_l ) ”
+  &&  (IntArray.full seen k seen_l )
+  **  (IntArray.full good k good_l )))
+  F.
+End initCounts.
+End Specs.
+
+Module FnPtrSpec.
+Module countChoosingInns.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "countChoosingInns" ) ) Specs.countChoosingInns.default.
+End countChoosingInns.
+Module copyCounts.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "copyCounts" ) ) Specs.copyCounts.default.
+End copyCounts.
+Module initCounts.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "initCounts" ) ) Specs.initCounts.default.
+End initCounts.
+End FnPtrSpec.
+
 (*----- Function initCounts -----*)
 
 Definition initCounts_safety_wit_1 :=
@@ -61,6 +147,21 @@ forall (seen: Z) (good: Z) (k: Z) (seen_l: (@list Z)) (good_l: (@list Z)) (i: Z)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition initCounts_safety_wit_5 :=
+forall (seen: Z) (good: Z) (k: Z) (seen_l: (@list Z)) (good_l: (@list Z)) (i: Z)  (PreH1 : (i < k)) (PreH2 : (1 <= k)) (PreH3 : (k <= 50)) (PreH4 : (0 <= i)) (PreH5 : (i <= k)) (PreH6 : (((@Zlength Z) (seen_l)) = i)) (PreH7 : ((@Forall Z) ((@eq Z) (0)) seen_l )) (PreH8 : (((@Zlength Z) (good_l)) = i)) (PreH9 : ((@Forall Z) ((@eq Z) (0)) good_l )),
+  (IntArray.seg good 0 (i + 1 ) ((@app Z) (good_l) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg good (i + 1 ) k )
+  **  (IntArray.seg seen 0 (i + 1 ) ((@app Z) (seen_l) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg seen (i + 1 ) k )
+  **  ((( &( "seen" ) )) # Ptr  |-> seen)
+  **  ((( &( "good" ) )) # Ptr  |-> good)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition initCounts_entail_wit_1 :=
@@ -255,6 +356,19 @@ forall (seen_l: (@list Z)) (good_old: (@list Z)) (seen: Z) (good: Z) (k: Z) (goo
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition copyCounts_safety_wit_3 :=
+forall (seen_l: (@list Z)) (good_old: (@list Z)) (seen: Z) (good: Z) (k: Z) (good_cur: (@list Z)) (i: Z)  (PreH1 : (i < k)) (PreH2 : (1 <= k)) (PreH3 : (k <= 50)) (PreH4 : (0 <= i)) (PreH5 : (i <= k)) (PreH6 : (((@Zlength Z) (seen_l)) = k)) (PreH7 : ((@Forall Z) (Z.le (0)) seen_l )) (PreH8 : ((@Forall Z) (Z.ge (200000)) seen_l )) (PreH9 : (((@Zlength Z) (good_old)) = k)) (PreH10 : ((@Forall Z) (Z.le (0)) good_old )) (PreH11 : ((@Forall Z) (Z.ge (200000)) good_old )) (PreH12 : (((@Zlength Z) (good_cur)) = k)) (PreH13 : ((@Forall Z) (Z.le (0)) good_cur )) (PreH14 : ((@Forall Z) (Z.ge (200000)) good_cur )) (PreH15 : (InnsCopiedPrefix seen_l good_old good_cur i k )),
+  (IntArray.full good k ((@replace_Znth Z) (i) ((Znth i seen_l 0)) (good_cur)) )
+  **  (IntArray.full seen k seen_l )
+  **  ((( &( "seen" ) )) # Ptr  |-> seen)
+  **  ((( &( "good" ) )) # Ptr  |-> good)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition copyCounts_entail_wit_1 :=
@@ -695,6 +809,26 @@ forall (colors_l: (@list Z)) (costs_l: (@list Z)) (colors: Z) (costs: Z) (n: Z) 
 .
 
 Definition countChoosingInns_safety_wit_14 :=
+forall (colors_l: (@list Z)) (costs_l: (@list Z)) (colors: Z) (costs: Z) (n: Z) (k: Z) (p: Z) (seen_next: (@list Z)) (c: Z) (i: Z) (cost: Z) (answer: Z)  (PreH1 : (c = (Znth i colors_l 0))) (PreH2 : (cost = (Znth i costs_l 0))) (PreH3 : (0 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 50)) (PreH7 : (0 <= p)) (PreH8 : (p <= 100)) (PreH9 : (((@Zlength Z) (colors_l)) = n)) (PreH10 : (((@Zlength Z) (costs_l)) = n)) (PreH11 : ((@Forall Z) (Z.le (0)) colors_l )) (PreH12 : ((@Forall Z) (Z.ge ((k - 1 ))) colors_l )) (PreH13 : ((@Forall Z) (Z.le (0)) costs_l )) (PreH14 : ((@Forall Z) (Z.ge (100)) costs_l )) (PreH15 : (0 <= i)) (PreH16 : (i < n)) (PreH17 : (0 <= c)) (PreH18 : (c < k)) (PreH19 : (0 <= answer)) (PreH20 : (answer <= 19999900000)) (PreH21 : (0 <= (i + 1 ))) (PreH22 : ((i + 1 ) <= ((@Zlength Z) (colors_l)))) (PreH23 : (((@Zlength Z) (costs_l)) = ((@Zlength Z) (colors_l)))) (PreH24 : (((@Zlength Z) (seen_next)) = k)) (PreH25 : ((@Forall Z) (Z.le (0)) seen_next )) (PreH26 : ((@Forall Z) (Z.ge ((i + 1 ))) seen_next )) (PreH27 : (((@Zlength Z) (seen_next)) = k)) (PreH28 : ((@Forall Z) (Z.le (0)) seen_next )) (PreH29 : ((@Forall Z) (Z.ge ((i + 1 ))) seen_next )) (PreH30 : (InnsPrefixCounts colors_l costs_l (i + 1 ) k p answer seen_next seen_next )),
+  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "costs" ) )) # Ptr  |-> costs)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int64  |-> answer)
+  **  (IntArray.full colors n colors_l )
+  **  (IntArray.full costs n costs_l )
+  **  (IntArray.full ( &( "seen" ) ) k seen_next )
+  **  (IntArray.full ( &( "good" ) ) k seen_next )
+  **  (IntArray.undef_seg ( &( "seen" ) ) k 50 )
+  **  (IntArray.undef_seg ( &( "good" ) ) k 50 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition countChoosingInns_safety_wit_15 :=
 forall (colors_l: (@list Z)) (costs_l: (@list Z)) (colors: Z) (costs: Z) (n: Z) (k: Z) (p: Z) (seen_next: (@list Z)) (seen_l: (@list Z)) (good_l: (@list Z)) (c: Z) (i: Z) (cost: Z) (answer: Z)  (PreH1 : (c = (Znth i colors_l 0))) (PreH2 : (cost = (Znth i costs_l 0))) (PreH3 : (0 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 50)) (PreH7 : (0 <= p)) (PreH8 : (p <= 100)) (PreH9 : (((@Zlength Z) (colors_l)) = n)) (PreH10 : (((@Zlength Z) (costs_l)) = n)) (PreH11 : ((@Forall Z) (Z.le (0)) colors_l )) (PreH12 : ((@Forall Z) (Z.ge ((k - 1 ))) colors_l )) (PreH13 : ((@Forall Z) (Z.le (0)) costs_l )) (PreH14 : ((@Forall Z) (Z.ge (100)) costs_l )) (PreH15 : (p < cost)) (PreH16 : (cost <= 100)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= c)) (PreH20 : (c < k)) (PreH21 : (0 <= answer)) (PreH22 : (answer <= 19999900000)) (PreH23 : (seen_next = ((@replace_Znth Z) (c) (((Znth c seen_l 0) + 1 )) (seen_l)))) (PreH24 : (0 <= i)) (PreH25 : (i <= ((@Zlength Z) (colors_l)))) (PreH26 : (((@Zlength Z) (costs_l)) = ((@Zlength Z) (colors_l)))) (PreH27 : (((@Zlength Z) (seen_l)) = k)) (PreH28 : ((@Forall Z) (Z.le (0)) seen_l )) (PreH29 : ((@Forall Z) (Z.ge (i)) seen_l )) (PreH30 : (((@Zlength Z) (good_l)) = k)) (PreH31 : ((@Forall Z) (Z.le (0)) good_l )) (PreH32 : ((@Forall Z) (Z.ge (i)) good_l )) (PreH33 : (0 <= (i + 1 ))) (PreH34 : ((i + 1 ) <= ((@Zlength Z) (colors_l)))) (PreH35 : (((@Zlength Z) (costs_l)) = ((@Zlength Z) (colors_l)))) (PreH36 : (((@Zlength Z) (seen_next)) = k)) (PreH37 : ((@Forall Z) (Z.le (0)) seen_next )) (PreH38 : ((@Forall Z) (Z.ge ((i + 1 ))) seen_next )) (PreH39 : (((@Zlength Z) (good_l)) = k)) (PreH40 : ((@Forall Z) (Z.le (0)) good_l )) (PreH41 : ((@Forall Z) (Z.ge ((i + 1 ))) good_l )) (PreH42 : (InnsPrefixCounts colors_l costs_l i k p (answer - (Znth c good_l 0) ) seen_l good_l )) (PreH43 : (InnsPrefixCounts colors_l costs_l (i + 1 ) k p answer seen_next good_l )),
   ((( &( "colors" ) )) # Ptr  |-> colors)
   **  ((( &( "costs" ) )) # Ptr  |-> costs)
@@ -712,6 +846,26 @@ forall (colors_l: (@list Z)) (costs_l: (@list Z)) (colors: Z) (costs: Z) (n: Z) 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition countChoosingInns_safety_wit_16 :=
+forall (colors_l: (@list Z)) (costs_l: (@list Z)) (colors: Z) (costs: Z) (n: Z) (k: Z) (p: Z) (seen_next: (@list Z)) (seen_l: (@list Z)) (good_l: (@list Z)) (c: Z) (i: Z) (cost: Z) (answer: Z)  (PreH1 : (c = (Znth i colors_l 0))) (PreH2 : (cost = (Znth i costs_l 0))) (PreH3 : (0 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 50)) (PreH7 : (0 <= p)) (PreH8 : (p <= 100)) (PreH9 : (((@Zlength Z) (colors_l)) = n)) (PreH10 : (((@Zlength Z) (costs_l)) = n)) (PreH11 : ((@Forall Z) (Z.le (0)) colors_l )) (PreH12 : ((@Forall Z) (Z.ge ((k - 1 ))) colors_l )) (PreH13 : ((@Forall Z) (Z.le (0)) costs_l )) (PreH14 : ((@Forall Z) (Z.ge (100)) costs_l )) (PreH15 : (p < cost)) (PreH16 : (cost <= 100)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= c)) (PreH20 : (c < k)) (PreH21 : (0 <= answer)) (PreH22 : (answer <= 19999900000)) (PreH23 : (seen_next = ((@replace_Znth Z) (c) (((Znth c seen_l 0) + 1 )) (seen_l)))) (PreH24 : (0 <= i)) (PreH25 : (i <= ((@Zlength Z) (colors_l)))) (PreH26 : (((@Zlength Z) (costs_l)) = ((@Zlength Z) (colors_l)))) (PreH27 : (((@Zlength Z) (seen_l)) = k)) (PreH28 : ((@Forall Z) (Z.le (0)) seen_l )) (PreH29 : ((@Forall Z) (Z.ge (i)) seen_l )) (PreH30 : (((@Zlength Z) (good_l)) = k)) (PreH31 : ((@Forall Z) (Z.le (0)) good_l )) (PreH32 : ((@Forall Z) (Z.ge (i)) good_l )) (PreH33 : (0 <= (i + 1 ))) (PreH34 : ((i + 1 ) <= ((@Zlength Z) (colors_l)))) (PreH35 : (((@Zlength Z) (costs_l)) = ((@Zlength Z) (colors_l)))) (PreH36 : (((@Zlength Z) (seen_next)) = k)) (PreH37 : ((@Forall Z) (Z.le (0)) seen_next )) (PreH38 : ((@Forall Z) (Z.ge ((i + 1 ))) seen_next )) (PreH39 : (((@Zlength Z) (good_l)) = k)) (PreH40 : ((@Forall Z) (Z.le (0)) good_l )) (PreH41 : ((@Forall Z) (Z.ge ((i + 1 ))) good_l )) (PreH42 : (InnsPrefixCounts colors_l costs_l i k p (answer - (Znth c good_l 0) ) seen_l good_l )) (PreH43 : (InnsPrefixCounts colors_l costs_l (i + 1 ) k p answer seen_next good_l )),
+  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "costs" ) )) # Ptr  |-> costs)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int64  |-> answer)
+  **  (IntArray.full colors n colors_l )
+  **  (IntArray.full costs n costs_l )
+  **  (IntArray.full ( &( "seen" ) ) k seen_next )
+  **  (IntArray.full ( &( "good" ) ) k good_l )
+  **  (IntArray.undef_seg ( &( "seen" ) ) k 50 )
+  **  (IntArray.undef_seg ( &( "good" ) ) k 50 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition countChoosingInns_entail_wit_1 :=
@@ -1992,6 +2146,7 @@ Axiom proof_of_initCounts_safety_wit_1 : initCounts_safety_wit_1.
 Axiom proof_of_initCounts_safety_wit_2 : initCounts_safety_wit_2.
 Axiom proof_of_initCounts_safety_wit_3 : initCounts_safety_wit_3.
 Axiom proof_of_initCounts_safety_wit_4 : initCounts_safety_wit_4.
+Axiom proof_of_initCounts_safety_wit_5 : initCounts_safety_wit_5.
 Axiom proof_of_initCounts_entail_wit_1 : initCounts_entail_wit_1.
 Axiom proof_of_initCounts_entail_wit_2 : initCounts_entail_wit_2.
 Axiom proof_of_initCounts_return_wit_1 : initCounts_return_wit_1.
@@ -1999,6 +2154,7 @@ Axiom proof_of_initCounts_partial_solve_wit_1 : initCounts_partial_solve_wit_1.
 Axiom proof_of_initCounts_partial_solve_wit_2 : initCounts_partial_solve_wit_2.
 Axiom proof_of_copyCounts_safety_wit_1 : copyCounts_safety_wit_1.
 Axiom proof_of_copyCounts_safety_wit_2 : copyCounts_safety_wit_2.
+Axiom proof_of_copyCounts_safety_wit_3 : copyCounts_safety_wit_3.
 Axiom proof_of_copyCounts_entail_wit_1 : copyCounts_entail_wit_1.
 Axiom proof_of_copyCounts_entail_wit_2 : copyCounts_entail_wit_2.
 Axiom proof_of_copyCounts_return_wit_1 : copyCounts_return_wit_1.
@@ -2018,6 +2174,8 @@ Axiom proof_of_countChoosingInns_safety_wit_11 : countChoosingInns_safety_wit_11
 Axiom proof_of_countChoosingInns_safety_wit_12 : countChoosingInns_safety_wit_12.
 Axiom proof_of_countChoosingInns_safety_wit_13 : countChoosingInns_safety_wit_13.
 Axiom proof_of_countChoosingInns_safety_wit_14 : countChoosingInns_safety_wit_14.
+Axiom proof_of_countChoosingInns_safety_wit_15 : countChoosingInns_safety_wit_15.
+Axiom proof_of_countChoosingInns_safety_wit_16 : countChoosingInns_safety_wit_16.
 Axiom proof_of_countChoosingInns_entail_wit_1 : countChoosingInns_entail_wit_1.
 Axiom proof_of_countChoosingInns_entail_wit_2 : countChoosingInns_entail_wit_2.
 Axiom proof_of_countChoosingInns_entail_wit_3 : countChoosingInns_entail_wit_3.

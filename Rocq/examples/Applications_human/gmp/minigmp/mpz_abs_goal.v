@@ -7,6 +7,91 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpz_abs.
+Definition eq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), (_ as op)) =>
+  (“ (rop = op) ”
+  &&  (store_Z op z )))
+  (fun '((_ as rop), (_ as op)) (_ : unit) =>
+  (“ (rop = op) ”
+  &&  (store_Z op (Zabs (z)) )))
+  F.
+Definition neq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), (_ as op)) =>
+  ((store_Z rop old )
+  **  (store_Z op z )))
+  (fun '((_ as rop), (_ as op)) (_ : unit) =>
+  ((store_Z rop (Zabs (z)) )
+  **  (store_Z op z )))
+  F.
+End mpz_abs.
+Module mpz_set.
+Definition neq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), (_ as op)) =>
+  ((store_Z rop old )
+  **  (store_Z op z )))
+  (fun '((_ as rop), (_ as op)) (_ : unit) =>
+  ((store_Z rop z )
+  **  (store_Z op z )))
+  F.
+Definition eq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), (_ as op)) =>
+  (“ (rop = op) ”
+  &&  (store_Z op z )))
+  (fun '((_ as rop), (_ as op)) (_ : unit) =>
+  (“ (rop = op) ”
+  &&  (store_Z op z )))
+  F.
+End mpz_set.
+Module gmp_abs.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun x =>
+  (“ (INT_MIN < x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (retval = (Zabs (x))) ”
+  &&  emp))
+  F.
+End gmp_abs.
+End Specs.
+
+Module FnPtrSpec.
+Module mpz_abs.
+Definition eq : Assertion :=
+  func_ptr_spec ( &( "mpz_abs" ) ) Specs.mpz_abs.eq.
+Definition neq : Assertion :=
+  func_ptr_spec ( &( "mpz_abs" ) ) Specs.mpz_abs.neq.
+End mpz_abs.
+Module mpz_set.
+Definition neq : Assertion :=
+  func_ptr_spec ( &( "mpz_set" ) ) Specs.mpz_set.neq.
+Definition eq : Assertion :=
+  func_ptr_spec ( &( "mpz_set" ) ) Specs.mpz_set.eq.
+End mpz_set.
+Module gmp_abs.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_abs" ) ) Specs.gmp_abs.default.
+End gmp_abs.
+End FnPtrSpec.
+
 (*----- Function mpz_abs -----*)
 
 Definition mpz_abs_entail_wit_1_eq :=

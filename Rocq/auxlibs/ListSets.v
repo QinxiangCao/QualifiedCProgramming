@@ -1,7 +1,7 @@
 Require Import SetsClass.SetsClass. Import SetsNotation.
 Local Open Scope sets.
-Require Import Coq.Lists.List. Import ListNotations.
-Require Import Coq.Classes.RelationClasses.
+From Stdlib Require Import List. Import ListNotations.
+From Corelib Require Import RelationClasses.
 
 
 Section listset.

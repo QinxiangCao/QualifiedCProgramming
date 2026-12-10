@@ -156,6 +156,20 @@ forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0
   “ ((neighbor + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (neighbor + 1)) ”
 
+noncomputable def dfs_adjacency_matrix_2Darray_safety_wit_6 : Prop :=
+  forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set2 : (Int -> Prop)) (values2 : (List Int)) (neighbor : Int) (edge_exists : Int) ,
+forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0 : Int) < vertex_count_2)) (PreH3 : (vertex_count_2 < INT_MAX)) (PreH4 : ((0 : Int) <= vertex)) (PreH5 : (vertex < vertex_count_2)) (PreH6 : ((0 : Int) <= neighbor)) (PreH7 : (neighbor < vertex_count_2)) (PreH8 : (edge_exists = ((@Znth Int) (neighbor) (((@Znth (List Int)) (vertex) (rows) ((@List.nil Int)))) ((0 : Int))))) (PreH9 : (ZSimpleGraph.vertex_valid g vertex)) (PreH10 : (DFSAdjacencyMatrix2Darray.processed_neighbors g vertex (neighbor + 1) visited_set2)) (PreH11 : (DFSAdjacencyMatrix2Darray.visited_extension visited_set visited_set2)) (PreH12 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set2)) (DFSAdjacencyMatrix2Darray.dfs_loop (g) (vertex)) X)) (PreH13 : (DFSAdjacencyMatrix2Darray.adjacency_matrix_model g rows)) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (vertex) (rows) ((@List.nil Int))))) = vertex_count_2)) (PreH15 : (ZSimpleGraph.visited_values g values2 visited_set2)) ,
+  ((( &( "matrix" ) )) # Ptr |-> (matrix))
+  ** ((( &( "visited" ) )) # Ptr |-> (visited_2))
+  ** ((( &( "vertex_count" ) )) # Int |-> (vertex_count_2))
+  ** ((( &( "vertex" ) )) # Int |-> (vertex))
+  ** ((( &( "neighbor" ) )) # Int |-> (neighbor))
+  ** (intPtrArray2.full matrix vertex_count_2 rows)
+  ** (intArray.full visited_2 vertex_count_2 values2)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def dfs_adjacency_matrix_2Darray_entail_wit_1 : Prop :=
   (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) ,
@@ -782,6 +796,7 @@ structure VC_Correct : Type where
   proof_of_dfs_adjacency_matrix_2Darray_safety_wit_3 : dfs_adjacency_matrix_2Darray_safety_wit_3
   proof_of_dfs_adjacency_matrix_2Darray_safety_wit_4 : dfs_adjacency_matrix_2Darray_safety_wit_4
   proof_of_dfs_adjacency_matrix_2Darray_safety_wit_5 : dfs_adjacency_matrix_2Darray_safety_wit_5
+  proof_of_dfs_adjacency_matrix_2Darray_safety_wit_6 : dfs_adjacency_matrix_2Darray_safety_wit_6
   proof_of_dfs_adjacency_matrix_2Darray_partial_solve_wit_1 : dfs_adjacency_matrix_2Darray_partial_solve_wit_1
   proof_of_dfs_adjacency_matrix_2Darray_partial_solve_wit_2 : dfs_adjacency_matrix_2Darray_partial_solve_wit_2
   proof_of_dfs_adjacency_matrix_2Darray_partial_solve_wit_3 : dfs_adjacency_matrix_2Darray_partial_solve_wit_3

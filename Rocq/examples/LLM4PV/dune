@@ -1,6 +1,7 @@
-(coq.theory
+(rocq.theory
  (name SimpleC.EE.LLM4PV)
  (theories
+  Stdlib
   AUXLib
   FP
   ListLib

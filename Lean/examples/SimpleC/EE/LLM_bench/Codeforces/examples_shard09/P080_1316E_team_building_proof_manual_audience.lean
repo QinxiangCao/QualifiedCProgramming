@@ -1048,7 +1048,7 @@ theorem proof_of_solver_entail_wit_13_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ (m_2 >= INT_MIN) ” &&
   “ (i_2 >= INT_MIN) ” &&
   “ (full_3 >= INT_MIN) ” &&
-  “ ((Z.land m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) = (0 : Int)) ” &&
+  “ ((Z.land m_2 (Z.shiftl 1 j)) = (0 : Int)) ” &&
   “ (j < p) ” &&
   “ (2 <= n) ” &&
   “ (n <= 100000) ” &&
@@ -1256,7 +1256,7 @@ theorem proof_of_solver_entail_wit_13_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ (m_2 >= INT_MIN) ” &&
   “ (i_2 >= INT_MIN) ” &&
   “ (full_3 >= INT_MIN) ” &&
-  “ ((Z.land m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) = (0 : Int)) ” &&
+  “ ((Z.land m_2 (Z.shiftl 1 j)) = (0 : Int)) ” &&
   “ (j < p) ” &&
   “ (2 <= n) ” &&
   “ (n <= 100000) ” &&
@@ -1464,7 +1464,7 @@ theorem proof_of_solver_entail_wit_13_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ (m_2 >= INT_MIN) ” &&
   “ (i_2 >= INT_MIN) ” &&
   “ (full_3 >= INT_MIN) ” &&
-  “ ((Z.land m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) = (0 : Int)) ” &&
+  “ ((Z.land m_2 (Z.shiftl 1 j)) = (0 : Int)) ” &&
   “ (j < p) ” &&
   “ (2 <= n) ” &&
   “ (n <= 100000) ” &&
@@ -1672,7 +1672,7 @@ theorem proof_of_solver_entail_wit_13_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ (m_2 >= INT_MIN) ” &&
   “ (i_2 >= INT_MIN) ” &&
   “ (full_3 >= INT_MIN) ” &&
-  “ ((Z.land m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) = (0 : Int)) ” &&
+  “ ((Z.land m_2 (Z.shiftl 1 j)) = (0 : Int)) ” &&
   “ (j < p) ” &&
   “ (2 <= n) ” &&
   “ (n <= 100000) ” &&
@@ -1880,7 +1880,7 @@ theorem proof_of_solver_entail_wit_13_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ (m_2 >= INT_MIN) ” &&
   “ (i_2 >= INT_MIN) ” &&
   “ (full_3 >= INT_MIN) ” &&
-  “ ((Z.land m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) = (0 : Int)) ” &&
+  “ ((Z.land m_2 (Z.shiftl 1 j)) = (0 : Int)) ” &&
   “ (j < p) ” &&
   “ (2 <= n) ” &&
   “ (n <= 100000) ” &&
@@ -2087,7 +2087,7 @@ theorem proof_of_solver_entail_wit_13_6 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ (m_2 >= INT_MIN) ” &&
   “ (i_2 >= INT_MIN) ” &&
   “ (full_3 >= INT_MIN) ” &&
-  “ ((Z.land m_2 (signed_last_nbits ((Z.shiftl 1 j)) (32))) = (0 : Int)) ” &&
+  “ ((Z.land m_2 (Z.shiftl 1 j)) = (0 : Int)) ” &&
   “ (j < p) ” &&
   “ (2 <= n) ” &&
   “ (n <= 100000) ” &&

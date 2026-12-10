@@ -3,6 +3,51 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P056_630I_parking_lot_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32], i64)%ctype :=
+  fun F =>
+HoareFun ([i32], i64)%ctype
+  (fun n =>
+  (“ (3 <= n) ”
+  &&  “ (n <= 30) ”
+  &&  emp))
+  (fun n retval =>
+  (“ (Spec n retval ) ”
+  &&  emp))
+  F.
+End solver.
+Module power4.
+Definition default : naive_C_Rules.Spec ([i32], i64)%ctype :=
+  fun F =>
+HoareFun ([i32], i64)%ctype
+  (fun e =>
+  (“ ((-1) <= e) ”
+  &&  “ (e <= 27) ”
+  &&  emp))
+  (fun e retval =>
+(orp
+  (“ (0 <= e) ”
+  &&  “ (retval = (Z.pow (4) (e))) ”
+  &&  emp)
+  (“ (e = (-1)) ”
+  &&  “ (retval = 1) ”
+  &&  emp)))
+  F.
+End power4.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module power4.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "power4" ) ) Specs.power4.default.
+End power4.
+End FnPtrSpec.
+
 (*----- Function power4 -----*)
 
 Definition power4_safety_wit_1 :=

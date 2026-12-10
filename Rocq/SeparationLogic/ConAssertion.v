@@ -1,17 +1,13 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.micromega.Psatz.
-Require Import String.
-Require Import Permutation.
+From Stdlib Require Import ZArith Bool List.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import Psatz String Permutation.
 
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From compcert.lib Require Export Integers.
 
 From SimpleC.SL Require Import Mem.
+From SimpleC.SL Require FunctionSignature.
 From SimpleC.SL Require Export IntLib.
 From AUXLib Require Export ListLib.
 From SimpleC.SL Require Export CommonAssertion.
@@ -556,23 +552,10 @@ End Resource.
 Definition resource : Type := @Lstate sts.
 
 (* Modle Names: LanguageSig. *)
-  Definition ParamSig : Type := list SimpleCtype.
-  Definition FuncSig : Type := ParamSig * SimpleCtype.
+  Include FunctionSignature.
   Export SimpleC.Common.CTypes.
   Export SimpleC.CoreLang.CTypes.
 
-  Definition RetType (t : SimpleCtype) : Type :=
-    match t with
-    | CT_basic CT_void => unit
-    | _ => Z
-    end.
-
-  Fixpoint ParamTuple (ts : ParamSig) : Type :=
-    match ts with
-    | nil => unit
-    | t :: nil => Z
-    | t :: ts' => (Z * ParamTuple ts')%type
-    end.
   (*
     [FunSem] is scoped function semantics.
 

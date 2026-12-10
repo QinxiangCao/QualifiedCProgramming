@@ -73,6 +73,21 @@ Proof. Admitted.
 Lemma proof_of_partition_xy_points_safety_wit_8 : partition_xy_points_safety_wit_8.
 Proof. Admitted.
 
+Lemma proof_of_partition_xy_points_safety_wit_9 : partition_xy_points_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_partition_xy_points_safety_wit_10 : partition_xy_points_safety_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_partition_xy_points_safety_wit_11 : partition_xy_points_safety_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_partition_xy_points_safety_wit_12 : partition_xy_points_safety_wit_12.
+Proof. Admitted.
+
+Lemma proof_of_partition_xy_points_safety_wit_13 : partition_xy_points_safety_wit_13.
+Proof. Admitted.
+
 Lemma proof_of_partition_xy_points_partial_solve_wit_1 : partition_xy_points_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -196,31 +211,31 @@ Proof. Admitted.
 Lemma proof_of_andrew_build_from_sorted_safety_wit_31 : andrew_build_from_sorted_safety_wit_31.
 Proof. Admitted.
 
+Lemma proof_of_andrew_build_from_sorted_safety_wit_32 : andrew_build_from_sorted_safety_wit_32.
+Proof. Admitted.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_33 : andrew_build_from_sorted_safety_wit_33.
+Proof. Admitted.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_34 : andrew_build_from_sorted_safety_wit_34.
+Proof. Admitted.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_35 : andrew_build_from_sorted_safety_wit_35.
+Proof. Admitted.
+
 Lemma proof_of_andrew_build_from_sorted_safety_wit_36 : andrew_build_from_sorted_safety_wit_36.
 Proof. Admitted.
 
-Lemma proof_of_andrew_build_from_sorted_safety_wit_38 : andrew_build_from_sorted_safety_wit_38.
+Lemma proof_of_andrew_build_from_sorted_safety_wit_41 : andrew_build_from_sorted_safety_wit_41.
 Proof. Admitted.
 
-Lemma proof_of_andrew_build_from_sorted_safety_wit_39 : andrew_build_from_sorted_safety_wit_39.
-Proof. Admitted.
-
-Lemma proof_of_andrew_build_from_sorted_safety_wit_42 : andrew_build_from_sorted_safety_wit_42.
+Lemma proof_of_andrew_build_from_sorted_safety_wit_43 : andrew_build_from_sorted_safety_wit_43.
 Proof. Admitted.
 
 Lemma proof_of_andrew_build_from_sorted_safety_wit_44 : andrew_build_from_sorted_safety_wit_44.
 Proof. Admitted.
 
-Lemma proof_of_andrew_build_from_sorted_safety_wit_45 : andrew_build_from_sorted_safety_wit_45.
-Proof. Admitted.
-
-Lemma proof_of_andrew_build_from_sorted_safety_wit_46 : andrew_build_from_sorted_safety_wit_46.
-Proof. Admitted.
-
 Lemma proof_of_andrew_build_from_sorted_safety_wit_47 : andrew_build_from_sorted_safety_wit_47.
-Proof. Admitted.
-
-Lemma proof_of_andrew_build_from_sorted_safety_wit_48 : andrew_build_from_sorted_safety_wit_48.
 Proof. Admitted.
 
 Lemma proof_of_andrew_build_from_sorted_safety_wit_49 : andrew_build_from_sorted_safety_wit_49.
@@ -248,6 +263,39 @@ Lemma proof_of_andrew_build_from_sorted_safety_wit_56 : andrew_build_from_sorted
 Proof. Admitted.
 
 Lemma proof_of_andrew_build_from_sorted_safety_wit_57 : andrew_build_from_sorted_safety_wit_57.
+Proof. Admitted.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_58 : andrew_build_from_sorted_safety_wit_58.
+Proof. Admitted.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_59 : andrew_build_from_sorted_safety_wit_59.
+Proof. Admitted.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_60 : andrew_build_from_sorted_safety_wit_60.
+Proof. Admitted.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_61 : andrew_build_from_sorted_safety_wit_61.
+Proof. Admitted.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_62 : andrew_build_from_sorted_safety_wit_62.
+Proof. Admitted.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_63 : andrew_build_from_sorted_safety_wit_63.
+Proof. Admitted.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_64 : andrew_build_from_sorted_safety_wit_64.
+Proof. Admitted.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_65 : andrew_build_from_sorted_safety_wit_65.
+Proof. Admitted.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_66 : andrew_build_from_sorted_safety_wit_66.
+Proof. Admitted.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_67 : andrew_build_from_sorted_safety_wit_67.
+Proof. Admitted.
+
+Lemma proof_of_andrew_build_from_sorted_safety_wit_68 : andrew_build_from_sorted_safety_wit_68.
 Proof. Admitted.
 
 Lemma proof_of_andrew_build_from_sorted_partial_solve_wit_1 : andrew_build_from_sorted_partial_solve_wit_1.

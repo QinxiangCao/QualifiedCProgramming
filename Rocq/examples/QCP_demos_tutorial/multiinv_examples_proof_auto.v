@@ -24,13 +24,13 @@ Proof. Admitted.
 Lemma proof_of_example_safety_wit_7_neq : example_safety_wit_7_neq.
 Proof. Admitted.
 
-Lemma proof_of_example_safety_wit_8_eq : example_safety_wit_8_eq.
+Lemma proof_of_example_safety_wit_8_neq : example_safety_wit_8_neq.
 Proof. Admitted.
 
-Lemma proof_of_example_safety_wit_9_eq : example_safety_wit_9_eq.
+Lemma proof_of_example_safety_wit_9_neq : example_safety_wit_9_neq.
 Proof. Admitted.
 
-Lemma proof_of_example_safety_wit_10_eq : example_safety_wit_10_eq.
+Lemma proof_of_example_safety_wit_10_neq : example_safety_wit_10_neq.
 Proof. Admitted.
 
 Lemma proof_of_example_safety_wit_11_eq : example_safety_wit_11_eq.
@@ -40,6 +40,21 @@ Lemma proof_of_example_safety_wit_12_eq : example_safety_wit_12_eq.
 Proof. Admitted.
 
 Lemma proof_of_example_safety_wit_13_eq : example_safety_wit_13_eq.
+Proof. Admitted.
+
+Lemma proof_of_example_safety_wit_14_eq : example_safety_wit_14_eq.
+Proof. Admitted.
+
+Lemma proof_of_example_safety_wit_15_eq : example_safety_wit_15_eq.
+Proof. Admitted.
+
+Lemma proof_of_example_safety_wit_16_eq : example_safety_wit_16_eq.
+Proof. Admitted.
+
+Lemma proof_of_example_safety_wit_17_eq : example_safety_wit_17_eq.
+Proof. Admitted.
+
+Lemma proof_of_example_safety_wit_18_eq : example_safety_wit_18_eq.
 Proof. Admitted.
 
 Lemma proof_of_example_entail_wit_1_neq : example_entail_wit_1_neq.

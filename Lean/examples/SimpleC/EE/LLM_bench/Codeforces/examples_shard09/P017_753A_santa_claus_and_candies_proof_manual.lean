@@ -12,7 +12,7 @@ open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
 private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 
-theorem proof_of_solver_safety_wit_14_split_goal_1 : solver_safety_wit_14_split_goal_1 := by
+theorem proof_of_solver_safety_wit_16_split_goal_1 : solver_safety_wit_16_split_goal_1 := by
   intro n out written k used i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
   have hi : i=k := by omega
   subst i
@@ -21,7 +21,7 @@ theorem proof_of_solver_safety_wit_14_split_goal_1 : solver_safety_wit_14_split_
   change k+(n-used)≤2147483647
   omega
 
-theorem proof_of_solver_safety_wit_14_split_goal_2 : solver_safety_wit_14_split_goal_2 := by
+theorem proof_of_solver_safety_wit_16_split_goal_2 : solver_safety_wit_16_split_goal_2 := by
   intro n out written k used i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
   have hi : i=k := by omega
   subst i
@@ -30,13 +30,13 @@ theorem proof_of_solver_safety_wit_14_split_goal_2 : solver_safety_wit_14_split_
   change -2147483648≤k+(n-used)
   omega
 
-theorem proof_of_solver_safety_wit_14 : solver_safety_wit_14 := by
-  unfold solver_safety_wit_14
+theorem proof_of_solver_safety_wit_16 : solver_safety_wit_16 := by
+  unfold solver_safety_wit_16
   right
   intro n out written k used i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
   split_pures
-  · exact proof_of_solver_safety_wit_14_split_goal_1 n out written k used i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
-  · exact proof_of_solver_safety_wit_14_split_goal_2 n out written k used i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
+  · exact proof_of_solver_safety_wit_16_split_goal_1 n out written k used i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
+  · exact proof_of_solver_safety_wit_16_split_goal_2 n out written k used i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
 
 theorem proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1 := by
   intro n h1 h2

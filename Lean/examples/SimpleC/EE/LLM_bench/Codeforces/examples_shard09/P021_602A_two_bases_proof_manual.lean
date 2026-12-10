@@ -11,7 +11,7 @@ open P021_602A_two_bases_goal P021_602A_two_bases_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
 
-theorem proof_of_numeral_value_safety_wit_4_split_goal_1 : numeral_value_safety_wit_4_split_goal_1 := by
+theorem proof_of_numeral_value_safety_wit_5_split_goal_1 : numeral_value_safety_wit_5_split_goal_1 := by
   intro digits d_pre n_pre b_pre i v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   dump_pre_spatial
   have hd := PreH7 i ⟨PreH8, PreH1⟩
@@ -19,31 +19,10 @@ theorem proof_of_numeral_value_safety_wit_4_split_goal_1 : numeral_value_safety_
   have hm := pow40_int64_bound__numeral_arithmetic i ⟨PreH8, by omega⟩
   omega
 
-theorem proof_of_numeral_value_safety_wit_4_split_goal_2 : numeral_value_safety_wit_4_split_goal_2 := by
-  intro digits d_pre n_pre b_pre i v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  dump_pre_spatial
-  have hd := PreH7 i ⟨PreH8, PreH1⟩
-  have hm := mul_nonneg PreH11 (show 0 ≤ b_pre by omega)
-  omega
-
-theorem proof_of_numeral_value_safety_wit_4 : numeral_value_safety_wit_4 := by
-  unfold numeral_value_safety_wit_4
-  left
-  intro digits d_pre n_pre b_pre i v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  split_pures
-  · exact proof_of_numeral_value_safety_wit_4_split_goal_1 digits d_pre n_pre b_pre i v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  · exact proof_of_numeral_value_safety_wit_4_split_goal_2 digits d_pre n_pre b_pre i v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-
-theorem proof_of_numeral_value_safety_wit_5_split_goal_1 : numeral_value_safety_wit_5_split_goal_1 := by
-  intro digits d_pre n_pre b_pre i v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  dump_pre_spatial
-  have hn := pow40_successor_bound__numeral_arithmetic i v b_pre (0) PreH8 ⟨PreH11, PreH12⟩ ⟨PreH4, PreH5⟩ ⟨by omega, by omega⟩
-  have hm := pow40_int64_bound__numeral_arithmetic i ⟨PreH8, by omega⟩
-  omega
-
 theorem proof_of_numeral_value_safety_wit_5_split_goal_2 : numeral_value_safety_wit_5_split_goal_2 := by
   intro digits d_pre n_pre b_pre i v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   dump_pre_spatial
+  have hd := PreH7 i ⟨PreH8, PreH1⟩
   have hm := mul_nonneg PreH11 (show 0 ≤ b_pre by omega)
   omega
 
@@ -54,6 +33,27 @@ theorem proof_of_numeral_value_safety_wit_5 : numeral_value_safety_wit_5 := by
   split_pures
   · exact proof_of_numeral_value_safety_wit_5_split_goal_1 digits d_pre n_pre b_pre i v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   · exact proof_of_numeral_value_safety_wit_5_split_goal_2 digits d_pre n_pre b_pre i v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+
+theorem proof_of_numeral_value_safety_wit_6_split_goal_1 : numeral_value_safety_wit_6_split_goal_1 := by
+  intro digits d_pre n_pre b_pre i v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  dump_pre_spatial
+  have hn := pow40_successor_bound__numeral_arithmetic i v b_pre (0) PreH8 ⟨PreH11, PreH12⟩ ⟨PreH4, PreH5⟩ ⟨by omega, by omega⟩
+  have hm := pow40_int64_bound__numeral_arithmetic i ⟨PreH8, by omega⟩
+  omega
+
+theorem proof_of_numeral_value_safety_wit_6_split_goal_2 : numeral_value_safety_wit_6_split_goal_2 := by
+  intro digits d_pre n_pre b_pre i v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  dump_pre_spatial
+  have hm := mul_nonneg PreH11 (show 0 ≤ b_pre by omega)
+  omega
+
+theorem proof_of_numeral_value_safety_wit_6 : numeral_value_safety_wit_6 := by
+  unfold numeral_value_safety_wit_6
+  left
+  intro digits d_pre n_pre b_pre i v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  split_pures
+  · exact proof_of_numeral_value_safety_wit_6_split_goal_1 digits d_pre n_pre b_pre i v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  · exact proof_of_numeral_value_safety_wit_6_split_goal_2 digits d_pre n_pre b_pre i v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
 
 theorem proof_of_numeral_value_entail_wit_1_split_goal_1 : numeral_value_entail_wit_1_split_goal_1 := by
   intro digits n_pre b_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6

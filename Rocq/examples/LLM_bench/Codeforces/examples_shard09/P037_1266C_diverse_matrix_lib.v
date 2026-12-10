@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -81,8 +79,7 @@ Definition ConstructionPrefix
     (r c : Z) (rows : list (list (option Z))) (frontier : Z) : Prop :=
   rows = StagedConstruction r c frontier.
 
-Require Import Coq.micromega.Psatz.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Psatz Lia.
 Lemma staged_nat_values_before_start__initial_single_row :
   forall start n frontier,
     frontier <= Z.of_nat start ->

@@ -10,6 +10,7 @@
       (IntArray::full : Z -> Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P015_435A_queue_on_bus_stop_lib */
+/*@ Import Isabelle imports P015_435A_queue_on_bus_stop_lib */
 /*@ Extern Coq
       (GreedyPrefixState : list Z -> Z -> Z -> Z -> Prop)
 */

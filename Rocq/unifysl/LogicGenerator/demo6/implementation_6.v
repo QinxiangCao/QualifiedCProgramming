@@ -1,5 +1,5 @@
 Require Import HypotheticalExternLib.
-Require Import ZArith.
+From Stdlib Require Import ZArith.
 Require Import interface_6.
 
 Definition RealProvable `{para} (e: (nat -> option X) -> Prop) := forall st, e st.

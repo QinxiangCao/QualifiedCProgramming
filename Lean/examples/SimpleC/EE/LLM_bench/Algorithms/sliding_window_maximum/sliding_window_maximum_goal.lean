@@ -133,6 +133,23 @@ forall (PreH1 : (z < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 10
 
 noncomputable def maxSlidingWindow_safety_wit_4 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (q_init : (List Int)) (z : Int) ,
+forall (PreH1 : (z < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH8 : ((0 : Int) <= z)) (PreH9 : (z <= n)) (PreH10 : (((@Zlength Int) (q_init)) = z)) ,
+  (intArray.seg ( &( "q" ) ) (0 : Int) (z + 1) (q_init ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "q" ) ) (z + 1) n)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "z" ) )) # Int |-> (z))
+  ** (intArray.full nums n l)
+  ** (intArray.undef_full out ((n - k) + 1))
+  ** (intArray.undef_seg ( &( "q" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxSlidingWindow_safety_wit_5 : Prop :=
+  forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (q_init : (List Int)) (z : Int) ,
 forall (PreH1 : (z >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH8 : ((0 : Int) <= z)) (PreH9 : (z <= n)) (PreH10 : (((@Zlength Int) (q_init)) = z)) ,
   ((( &( "head" ) )) # Int |->_)
   ** ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -148,7 +165,7 @@ forall (PreH1 : (z >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def maxSlidingWindow_safety_wit_5 : Prop :=
+noncomputable def maxSlidingWindow_safety_wit_6 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (q_init : (List Int)) (z : Int) ,
 forall (PreH1 : (z >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH8 : ((0 : Int) <= z)) (PreH9 : (z <= n)) (PreH10 : (((@Zlength Int) (q_init)) = z)) ,
   ((( &( "tail" ) )) # Int |->_)
@@ -166,7 +183,7 @@ forall (PreH1 : (z >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def maxSlidingWindow_safety_wit_6 : Prop :=
+noncomputable def maxSlidingWindow_safety_wit_7 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (q_init : (List Int)) (z : Int) ,
 forall (PreH1 : (z >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH8 : ((0 : Int) <= z)) (PreH9 : (z <= n)) (PreH10 : (((@Zlength Int) (q_init)) = z)) ,
   ((( &( "out_idx" ) )) # Int |->_)
@@ -185,7 +202,7 @@ forall (PreH1 : (z >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def maxSlidingWindow_safety_wit_7 : Prop :=
+noncomputable def maxSlidingWindow_safety_wit_8 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (q_init : (List Int)) (z : Int) ,
 forall (PreH1 : (z >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH7 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH8 : ((0 : Int) <= z)) (PreH9 : (z <= n)) (PreH10 : (((@Zlength Int) (q_init)) = z)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -205,7 +222,7 @@ forall (PreH1 : (z >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def maxSlidingWindow_safety_wit_8 : Prop :=
+noncomputable def maxSlidingWindow_safety_wit_9 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
 forall (PreH1 : (head < tail)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : (((@Zlength Int) (q_l)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= head)) (PreH10 : (head <= tail)) (PreH11 : (tail <= i)) (PreH12 : ((0 : Int) <= out_idx)) (PreH13 : (out_idx <= ((n - k) + 1))) (PreH14 : ((i < k) -> (out_idx = (0 : Int)))) (PreH15 : ((k <= i) -> (out_idx = ((i - k) + 1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH18 : (((@Zlength Int) (out_l)) = out_idx)) (PreH19 : (SWMOutputPrefix l k out_idx out_l)) (PreH20 : (SWMQueueDropLoopState l q_l head tail i k)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH22 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) ,
   (intArray.full ( &( "q" ) ) n q_l)
@@ -225,7 +242,7 @@ forall (PreH1 : (head < tail)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n
   “ ((i - k) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - k)) ”
 
-noncomputable def maxSlidingWindow_safety_wit_9 : Prop :=
+noncomputable def maxSlidingWindow_safety_wit_10 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
 forall (PreH1 : ((Znth head q_l (0 : Int)) <= (i - k))) (PreH2 : (head < tail)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (((@Zlength Int) (q_l)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= head)) (PreH11 : (head <= tail)) (PreH12 : (tail <= i)) (PreH13 : ((0 : Int) <= out_idx)) (PreH14 : (out_idx <= ((n - k) + 1))) (PreH15 : ((i < k) -> (out_idx = (0 : Int)))) (PreH16 : ((k <= i) -> (out_idx = ((i - k) + 1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH19 : (((@Zlength Int) (out_l)) = out_idx)) (PreH20 : (SWMOutputPrefix l k out_idx out_l)) (PreH21 : (SWMQueueDropLoopState l q_l head tail i k)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH23 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) ,
   (intArray.full ( &( "q" ) ) n q_l)
@@ -245,7 +262,27 @@ forall (PreH1 : ((Znth head q_l (0 : Int)) <= (i - k))) (PreH2 : (head < tail)) 
   “ ((head + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (head + 1)) ”
 
-noncomputable def maxSlidingWindow_safety_wit_10 : Prop :=
+noncomputable def maxSlidingWindow_safety_wit_11 : Prop :=
+  forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
+forall (PreH1 : ((Znth head q_l (0 : Int)) <= (i - k))) (PreH2 : (head < tail)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (((@Zlength Int) (q_l)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= head)) (PreH11 : (head <= tail)) (PreH12 : (tail <= i)) (PreH13 : ((0 : Int) <= out_idx)) (PreH14 : (out_idx <= ((n - k) + 1))) (PreH15 : ((i < k) -> (out_idx = (0 : Int)))) (PreH16 : ((k <= i) -> (out_idx = ((i - k) + 1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH19 : (((@Zlength Int) (out_l)) = out_idx)) (PreH20 : (SWMOutputPrefix l k out_idx out_l)) (PreH21 : (SWMQueueDropLoopState l q_l head tail i k)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH23 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) ,
+  (intArray.full ( &( "q" ) ) n q_l)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> (tail))
+  ** ((( &( "out_idx" ) )) # Int |-> (out_idx))
+  ** (intArray.full nums n l)
+  ** (intArray.seg out (0 : Int) out_idx out_l)
+  ** (intArray.undef_seg out out_idx ((n - k) + 1))
+  ** (intArray.undef_seg ( &( "q" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxSlidingWindow_safety_wit_12 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
 forall (PreH1 : (head < tail)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : (((@Zlength Int) (q_l)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= head)) (PreH10 : (head <= tail)) (PreH11 : (tail <= i)) (PreH12 : ((0 : Int) <= out_idx)) (PreH13 : (out_idx <= ((n - k) + 1))) (PreH14 : ((i < k) -> (out_idx = (0 : Int)))) (PreH15 : ((k <= i) -> (out_idx = ((i - k) + 1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH18 : (((@Zlength Int) (out_l)) = out_idx)) (PreH19 : (SWMOutputPrefix l k out_idx out_l)) (PreH20 : (SWMQueuePendingState l q_l head tail i k)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH22 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) (PreH23 : ((head < tail) -> (((((0 : Int) <= (tail - 1)) ∧ ((tail - 1) < n)) ∧ ((0 : Int) <= (Znth (tail - 1) q_l (0 : Int)))) ∧ ((Znth (tail - 1) q_l (0 : Int)) < n)))) ,
   ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -265,7 +302,7 @@ forall (PreH1 : (head < tail)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n
   “ ((tail - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (tail - 1)) ”
 
-noncomputable def maxSlidingWindow_safety_wit_11 : Prop :=
+noncomputable def maxSlidingWindow_safety_wit_13 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
 forall (PreH1 : (head < tail)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : (((@Zlength Int) (q_l)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= head)) (PreH10 : (head <= tail)) (PreH11 : (tail <= i)) (PreH12 : ((0 : Int) <= out_idx)) (PreH13 : (out_idx <= ((n - k) + 1))) (PreH14 : ((i < k) -> (out_idx = (0 : Int)))) (PreH15 : ((k <= i) -> (out_idx = ((i - k) + 1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH18 : (((@Zlength Int) (out_l)) = out_idx)) (PreH19 : (SWMOutputPrefix l k out_idx out_l)) (PreH20 : (SWMQueuePendingState l q_l head tail i k)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH22 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) (PreH23 : ((head < tail) -> (((((0 : Int) <= (tail - 1)) ∧ ((tail - 1) < n)) ∧ ((0 : Int) <= (Znth (tail - 1) q_l (0 : Int)))) ∧ ((Znth (tail - 1) q_l (0 : Int)) < n)))) ,
   ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -285,7 +322,7 @@ forall (PreH1 : (head < tail)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def maxSlidingWindow_safety_wit_12 : Prop :=
+noncomputable def maxSlidingWindow_safety_wit_14 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
 forall (PreH1 : ((Znth (Znth (tail - 1) q_l (0 : Int)) l (0 : Int)) <= (Znth i l (0 : Int)))) (PreH2 : (head < tail)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (((@Zlength Int) (q_l)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= head)) (PreH11 : (head <= tail)) (PreH12 : (tail <= i)) (PreH13 : ((0 : Int) <= out_idx)) (PreH14 : (out_idx <= ((n - k) + 1))) (PreH15 : ((i < k) -> (out_idx = (0 : Int)))) (PreH16 : ((k <= i) -> (out_idx = ((i - k) + 1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH19 : (((@Zlength Int) (out_l)) = out_idx)) (PreH20 : (SWMOutputPrefix l k out_idx out_l)) (PreH21 : (SWMQueuePendingState l q_l head tail i k)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH23 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) (PreH24 : ((head < tail) -> (((((0 : Int) <= (tail - 1)) ∧ ((tail - 1) < n)) ∧ ((0 : Int) <= (Znth (tail - 1) q_l (0 : Int)))) ∧ ((Znth (tail - 1) q_l (0 : Int)) < n)))) ,
   (intArray.full nums n l)
@@ -305,7 +342,27 @@ forall (PreH1 : ((Znth (Znth (tail - 1) q_l (0 : Int)) l (0 : Int)) <= (Znth i l
   “ ((tail - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (tail - 1)) ”
 
-noncomputable def maxSlidingWindow_safety_wit_13 : Prop :=
+noncomputable def maxSlidingWindow_safety_wit_15 : Prop :=
+  forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
+forall (PreH1 : ((Znth (Znth (tail - 1) q_l (0 : Int)) l (0 : Int)) <= (Znth i l (0 : Int)))) (PreH2 : (head < tail)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (((@Zlength Int) (q_l)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= head)) (PreH11 : (head <= tail)) (PreH12 : (tail <= i)) (PreH13 : ((0 : Int) <= out_idx)) (PreH14 : (out_idx <= ((n - k) + 1))) (PreH15 : ((i < k) -> (out_idx = (0 : Int)))) (PreH16 : ((k <= i) -> (out_idx = ((i - k) + 1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH19 : (((@Zlength Int) (out_l)) = out_idx)) (PreH20 : (SWMOutputPrefix l k out_idx out_l)) (PreH21 : (SWMQueuePendingState l q_l head tail i k)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH23 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) (PreH24 : ((head < tail) -> (((((0 : Int) <= (tail - 1)) ∧ ((tail - 1) < n)) ∧ ((0 : Int) <= (Znth (tail - 1) q_l (0 : Int)))) ∧ ((Znth (tail - 1) q_l (0 : Int)) < n)))) ,
+  (intArray.full nums n l)
+  ** (intArray.full ( &( "q" ) ) n q_l)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> (tail))
+  ** ((( &( "out_idx" ) )) # Int |-> (out_idx))
+  ** (intArray.seg out (0 : Int) out_idx out_l)
+  ** (intArray.undef_seg out out_idx ((n - k) + 1))
+  ** (intArray.undef_seg ( &( "q" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxSlidingWindow_safety_wit_16 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
 forall (PreH1 : (head >= tail)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : (((@Zlength Int) (q_l)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= head)) (PreH10 : (head <= tail)) (PreH11 : (tail <= i)) (PreH12 : ((0 : Int) <= out_idx)) (PreH13 : (out_idx <= ((n - k) + 1))) (PreH14 : ((i < k) -> (out_idx = (0 : Int)))) (PreH15 : ((k <= i) -> (out_idx = ((i - k) + 1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH18 : (((@Zlength Int) (out_l)) = out_idx)) (PreH19 : (SWMOutputPrefix l k out_idx out_l)) (PreH20 : (SWMQueuePendingState l q_l head tail i k)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH22 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) (PreH23 : ((head < tail) -> (((((0 : Int) <= (tail - 1)) ∧ ((tail - 1) < n)) ∧ ((0 : Int) <= (Znth (tail - 1) q_l (0 : Int)))) ∧ ((Znth (tail - 1) q_l (0 : Int)) < n)))) ,
   (intArray.full ( &( "q" ) ) n ((@replace_Znth Int) (tail) (i) (q_l)))
@@ -325,7 +382,27 @@ forall (PreH1 : (head >= tail)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (
   “ ((tail + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (tail + 1)) ”
 
-noncomputable def maxSlidingWindow_safety_wit_14 : Prop :=
+noncomputable def maxSlidingWindow_safety_wit_17 : Prop :=
+  forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
+forall (PreH1 : (head >= tail)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : (((@Zlength Int) (q_l)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= head)) (PreH10 : (head <= tail)) (PreH11 : (tail <= i)) (PreH12 : ((0 : Int) <= out_idx)) (PreH13 : (out_idx <= ((n - k) + 1))) (PreH14 : ((i < k) -> (out_idx = (0 : Int)))) (PreH15 : ((k <= i) -> (out_idx = ((i - k) + 1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH18 : (((@Zlength Int) (out_l)) = out_idx)) (PreH19 : (SWMOutputPrefix l k out_idx out_l)) (PreH20 : (SWMQueuePendingState l q_l head tail i k)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH22 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) (PreH23 : ((head < tail) -> (((((0 : Int) <= (tail - 1)) ∧ ((tail - 1) < n)) ∧ ((0 : Int) <= (Znth (tail - 1) q_l (0 : Int)))) ∧ ((Znth (tail - 1) q_l (0 : Int)) < n)))) ,
+  (intArray.full ( &( "q" ) ) n ((@replace_Znth Int) (tail) (i) (q_l)))
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> (tail))
+  ** ((( &( "out_idx" ) )) # Int |-> (out_idx))
+  ** (intArray.full nums n l)
+  ** (intArray.seg out (0 : Int) out_idx out_l)
+  ** (intArray.undef_seg out out_idx ((n - k) + 1))
+  ** (intArray.undef_seg ( &( "q" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxSlidingWindow_safety_wit_18 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
 forall (PreH1 : ((Znth (Znth (tail - 1) q_l (0 : Int)) l (0 : Int)) > (Znth i l (0 : Int)))) (PreH2 : (head < tail)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (((@Zlength Int) (q_l)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= head)) (PreH11 : (head <= tail)) (PreH12 : (tail <= i)) (PreH13 : ((0 : Int) <= out_idx)) (PreH14 : (out_idx <= ((n - k) + 1))) (PreH15 : ((i < k) -> (out_idx = (0 : Int)))) (PreH16 : ((k <= i) -> (out_idx = ((i - k) + 1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH19 : (((@Zlength Int) (out_l)) = out_idx)) (PreH20 : (SWMOutputPrefix l k out_idx out_l)) (PreH21 : (SWMQueuePendingState l q_l head tail i k)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH23 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) (PreH24 : ((head < tail) -> (((((0 : Int) <= (tail - 1)) ∧ ((tail - 1) < n)) ∧ ((0 : Int) <= (Znth (tail - 1) q_l (0 : Int)))) ∧ ((Znth (tail - 1) q_l (0 : Int)) < n)))) ,
   (intArray.full ( &( "q" ) ) n ((@replace_Znth Int) (tail) (i) (q_l)))
@@ -345,7 +422,27 @@ forall (PreH1 : ((Znth (Znth (tail - 1) q_l (0 : Int)) l (0 : Int)) > (Znth i l 
   “ ((tail + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (tail + 1)) ”
 
-noncomputable def maxSlidingWindow_safety_wit_15 : Prop :=
+noncomputable def maxSlidingWindow_safety_wit_19 : Prop :=
+  forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
+forall (PreH1 : ((Znth (Znth (tail - 1) q_l (0 : Int)) l (0 : Int)) > (Znth i l (0 : Int)))) (PreH2 : (head < tail)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : (((@Zlength Int) (q_l)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= head)) (PreH11 : (head <= tail)) (PreH12 : (tail <= i)) (PreH13 : ((0 : Int) <= out_idx)) (PreH14 : (out_idx <= ((n - k) + 1))) (PreH15 : ((i < k) -> (out_idx = (0 : Int)))) (PreH16 : ((k <= i) -> (out_idx = ((i - k) + 1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH19 : (((@Zlength Int) (out_l)) = out_idx)) (PreH20 : (SWMOutputPrefix l k out_idx out_l)) (PreH21 : (SWMQueuePendingState l q_l head tail i k)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH23 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) (PreH24 : ((head < tail) -> (((((0 : Int) <= (tail - 1)) ∧ ((tail - 1) < n)) ∧ ((0 : Int) <= (Znth (tail - 1) q_l (0 : Int)))) ∧ ((Znth (tail - 1) q_l (0 : Int)) < n)))) ,
+  (intArray.full ( &( "q" ) ) n ((@replace_Znth Int) (tail) (i) (q_l)))
+  ** (intArray.full nums n l)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> (tail))
+  ** ((( &( "out_idx" ) )) # Int |-> (out_idx))
+  ** (intArray.seg out (0 : Int) out_idx out_l)
+  ** (intArray.undef_seg out out_idx ((n - k) + 1))
+  ** (intArray.undef_seg ( &( "q" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxSlidingWindow_safety_wit_20 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (((@Zlength Int) (q_l)) = n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= head)) (PreH9 : (head < tail)) (PreH10 : (tail <= (i + 1))) (PreH11 : ((0 : Int) <= out_idx)) (PreH12 : (out_idx <= ((n - k) + 1))) (PreH13 : ((i < k) -> (out_idx = (0 : Int)))) (PreH14 : ((k <= i) -> (out_idx = ((i - k) + 1)))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH17 : (((@Zlength Int) (out_l)) = out_idx)) (PreH18 : (SWMOutputPrefix l k out_idx out_l)) (PreH19 : (SWMQueueState l q_l head tail (i + 1) k)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH21 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) ,
   ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -365,7 +462,7 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((
   “ ((k - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k - 1)) ”
 
-noncomputable def maxSlidingWindow_safety_wit_16 : Prop :=
+noncomputable def maxSlidingWindow_safety_wit_21 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (((@Zlength Int) (q_l)) = n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= head)) (PreH9 : (head < tail)) (PreH10 : (tail <= (i + 1))) (PreH11 : ((0 : Int) <= out_idx)) (PreH12 : (out_idx <= ((n - k) + 1))) (PreH13 : ((i < k) -> (out_idx = (0 : Int)))) (PreH14 : ((k <= i) -> (out_idx = ((i - k) + 1)))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH17 : (((@Zlength Int) (out_l)) = out_idx)) (PreH18 : (SWMOutputPrefix l k out_idx out_l)) (PreH19 : (SWMQueueState l q_l head tail (i + 1) k)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH21 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) ,
   ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -385,7 +482,7 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def maxSlidingWindow_safety_wit_17 : Prop :=
+noncomputable def maxSlidingWindow_safety_wit_22 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (((@Zlength Int) (q_l)) = n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= head)) (PreH9 : (head < tail)) (PreH10 : (tail <= (i + 1))) (PreH11 : (head < n)) (PreH12 : ((0 : Int) <= (Znth head q_l (0 : Int)))) (PreH13 : ((Znth head q_l (0 : Int)) < n)) (PreH14 : (out_idx = ((i - k) + 1))) (PreH15 : ((0 : Int) <= out_idx)) (PreH16 : (out_idx < ((n - k) + 1))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH19 : (((@Zlength Int) (out_l)) = out_idx)) (PreH20 : (SWMOutputPrefix l k out_idx out_l)) (PreH21 : (SWMQueueState l q_l head tail (i + 1) k)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH23 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) (PreH24 : (WindowMaxValue l ((i - k) + 1) (i + 1) (Znth (Znth head q_l (0 : Int)) l (0 : Int)))) ,
   (intArray.seg out (0 : Int) (out_idx + 1) (out_l ++ ((Znth (Znth head q_l (0 : Int)) l (0 : Int)) :: (@List.nil Int))))
@@ -405,7 +502,27 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((
   “ ((out_idx + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (out_idx + 1)) ”
 
-noncomputable def maxSlidingWindow_safety_wit_18 : Prop :=
+noncomputable def maxSlidingWindow_safety_wit_23 : Prop :=
+  forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
+forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (((@Zlength Int) (q_l)) = n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= head)) (PreH9 : (head < tail)) (PreH10 : (tail <= (i + 1))) (PreH11 : (head < n)) (PreH12 : ((0 : Int) <= (Znth head q_l (0 : Int)))) (PreH13 : ((Znth head q_l (0 : Int)) < n)) (PreH14 : (out_idx = ((i - k) + 1))) (PreH15 : ((0 : Int) <= out_idx)) (PreH16 : (out_idx < ((n - k) + 1))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH19 : (((@Zlength Int) (out_l)) = out_idx)) (PreH20 : (SWMOutputPrefix l k out_idx out_l)) (PreH21 : (SWMQueueState l q_l head tail (i + 1) k)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH23 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) (PreH24 : (WindowMaxValue l ((i - k) + 1) (i + 1) (Znth (Znth head q_l (0 : Int)) l (0 : Int)))) ,
+  (intArray.seg out (0 : Int) (out_idx + 1) (out_l ++ ((Znth (Znth head q_l (0 : Int)) l (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg out (out_idx + 1) ((n - k) + 1))
+  ** (intArray.full nums n l)
+  ** (intArray.full ( &( "q" ) ) n q_l)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> (tail))
+  ** ((( &( "out_idx" ) )) # Int |-> (out_idx))
+  ** (intArray.undef_seg ( &( "q" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxSlidingWindow_safety_wit_24 : Prop :=
   forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (((@Zlength Int) (q_l)) = n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= head)) (PreH9 : (head <= tail)) (PreH10 : (tail <= (i + 1))) (PreH11 : ((0 : Int) <= out_idx)) (PreH12 : (out_idx <= ((n - k) + 1))) (PreH13 : (((i + 1) < k) -> (out_idx = (0 : Int)))) (PreH14 : ((k <= (i + 1)) -> (out_idx = (((i + 1) - k) + 1)))) (PreH15 : ((k <= (i + 1)) -> (head < tail))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH18 : (((@Zlength Int) (out_l)) = out_idx)) (PreH19 : (SWMOutputPrefix l k out_idx out_l)) (PreH20 : (SWMQueueState l q_l head tail (i + 1) k)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH22 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) ,
   ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -424,6 +541,26 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def maxSlidingWindow_safety_wit_25 : Prop :=
+  forall (l : (List Int)) (nums : Int) (n : Int) (k : Int) (out : Int) (out_l : (List Int)) (q_l : (List Int)) (i : Int) (head : Int) (tail : Int) (out_idx : Int) ,
+forall (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : (((@Zlength Int) (q_l)) = n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= head)) (PreH9 : (head <= tail)) (PreH10 : (tail <= (i + 1))) (PreH11 : ((0 : Int) <= out_idx)) (PreH12 : (out_idx <= ((n - k) + 1))) (PreH13 : (((i + 1) < k) -> (out_idx = (0 : Int)))) (PreH14 : ((k <= (i + 1)) -> (out_idx = (((i + 1) - k) + 1)))) (PreH15 : ((k <= (i + 1)) -> (head < tail))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) (PreH18 : (((@Zlength Int) (out_l)) = out_idx)) (PreH19 : (SWMOutputPrefix l k out_idx out_l)) (PreH20 : (SWMQueueState l q_l head tail (i + 1) k)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) ((@sublist Int) (head) (tail) (q_l)))) (PreH22 : ((@Forall Int) ((GT.gt (α := Int)) (n)) ((@sublist Int) (head) (tail) (q_l)))) ,
+  ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "head" ) )) # Int |-> (head))
+  ** ((( &( "tail" ) )) # Int |-> (tail))
+  ** ((( &( "out_idx" ) )) # Int |-> (out_idx))
+  ** (intArray.full nums n l)
+  ** (intArray.seg out (0 : Int) out_idx out_l)
+  ** (intArray.undef_seg out out_idx ((n - k) + 1))
+  ** (intArray.full ( &( "q" ) ) n q_l)
+  ** (intArray.undef_seg ( &( "q" ) ) n 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def maxSlidingWindow_entail_wit_1 : Prop :=
   (
@@ -1688,6 +1825,13 @@ structure VC_Correct : Type where
   proof_of_maxSlidingWindow_safety_wit_16 : maxSlidingWindow_safety_wit_16
   proof_of_maxSlidingWindow_safety_wit_17 : maxSlidingWindow_safety_wit_17
   proof_of_maxSlidingWindow_safety_wit_18 : maxSlidingWindow_safety_wit_18
+  proof_of_maxSlidingWindow_safety_wit_19 : maxSlidingWindow_safety_wit_19
+  proof_of_maxSlidingWindow_safety_wit_20 : maxSlidingWindow_safety_wit_20
+  proof_of_maxSlidingWindow_safety_wit_21 : maxSlidingWindow_safety_wit_21
+  proof_of_maxSlidingWindow_safety_wit_22 : maxSlidingWindow_safety_wit_22
+  proof_of_maxSlidingWindow_safety_wit_23 : maxSlidingWindow_safety_wit_23
+  proof_of_maxSlidingWindow_safety_wit_24 : maxSlidingWindow_safety_wit_24
+  proof_of_maxSlidingWindow_safety_wit_25 : maxSlidingWindow_safety_wit_25
   proof_of_maxSlidingWindow_entail_wit_10_2 : maxSlidingWindow_entail_wit_10_2
   proof_of_maxSlidingWindow_entail_wit_11 : maxSlidingWindow_entail_wit_11
   proof_of_maxSlidingWindow_return_wit_1 : maxSlidingWindow_return_wit_1

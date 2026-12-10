@@ -1,6 +1,7 @@
 ; Converted from:
 ; - _CoqProject: -R Rocq/compcert_lib compcert.lib
-(coq.theory
- (name compcert.lib))
+(rocq.theory
+ (name compcert.lib)
+ (theories Stdlib))
 
 (include_subdirs qualified)

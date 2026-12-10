@@ -9,6 +9,226 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_goal.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
 
+Module Specs.
+Module OsSortLinkGetNextExpireTime.
+Definition default : naive_C_Rules.Spec ([ * struct "SortLinkAttribute"], u64)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (storeA: (Z -> (A -> Assertion))),
+ALL (l: (@list (@DL_Node (@sortedLinkNode A)))),
+ALL (ts: tickState),
+ALL (att: archTickTimer),
+ALL (SysTick: Z),
+HoareFun ([ * struct "SortLinkAttribute"], u64)%ctype
+  (fun sortLinkHead =>
+  (“ (SysTick <> 0) ”
+  &&  “ (( &( "g_archTickTimer" ) ) <> 0) ”
+  &&  ((@store_sorted_dll A) storeA &((sortLinkHead)  # "SortLinkAttribute" ->ₛ "sortLink") l )
+  **  ((( &( "SysTick" ) )) # Ptr  |-> SysTick)
+  **  (storeTick ( &( "g_archTickTimer" ) ) SysTick ts att )))
+  (fun sortLinkHead retval =>
+(orp
+  (EX (SysTick_2: Z) ,
+  “ (SysTick_2 <> 0) ”
+  &&  “ (( &( "g_archTickTimer" ) ) <> 0) ”
+  &&  “ (l <> (@nil (@DL_Node (@sortedLinkNode A)))) ”
+  &&  “ (((@getFirstNodeResponseTime A) (l)) > (tick_getcycle_ret (ts))) ”
+  &&  “ (retval = (((@getFirstNodeResponseTime A) (l)) - (tick_getcycle_ret (ts)) )) ”
+  &&  ((( &( "SysTick" ) )) # Ptr  |-> SysTick_2)
+  **  ((@store_sorted_dll A) storeA &((sortLinkHead)  # "SortLinkAttribute" ->ₛ "sortLink") l )
+  **  (storeTick ( &( "g_archTickTimer" ) ) SysTick_2 (timebase_turnover (ts)) att ))
+(orp
+  (EX (SysTick_3: Z) ,
+  “ (SysTick_3 <> 0) ”
+  &&  “ (( &( "g_archTickTimer" ) ) <> 0) ”
+  &&  “ (l <> (@nil (@DL_Node (@sortedLinkNode A)))) ”
+  &&  “ (((@getFirstNodeResponseTime A) (l)) <= (tick_getcycle_ret (ts))) ”
+  &&  “ (retval = 0) ”
+  &&  ((( &( "SysTick" ) )) # Ptr  |-> SysTick_3)
+  **  ((@store_sorted_dll A) storeA &((sortLinkHead)  # "SortLinkAttribute" ->ₛ "sortLink") l )
+  **  (storeTick ( &( "g_archTickTimer" ) ) SysTick_3 (timebase_turnover (ts)) att ))
+  (EX (SysTick_4: Z) ,
+  “ (SysTick_4 <> 0) ”
+  &&  “ (( &( "g_archTickTimer" ) ) <> 0) ”
+  &&  “ (l = (@nil (@DL_Node (@sortedLinkNode A)))) ”
+  &&  “ (retval = 0) ”
+  &&  ((( &( "SysTick" ) )) # Ptr  |-> SysTick_4)
+  **  ((@store_sorted_dll A) storeA &((sortLinkHead)  # "SortLinkAttribute" ->ₛ "sortLink") l )
+  **  (storeTick ( &( "g_archTickTimer" ) ) SysTick_4 ts att )))))
+  F.
+End OsSortLinkGetNextExpireTime.
+Module OsSortLinkGetTargetExpireTime.
+Definition lSpec : naive_C_Rules.Spec ([u64;  * struct "SortLinkList"], u64)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (storeA: (Z -> (A -> Assertion))),
+ALL (x: Z),
+ALL (l: (@list (@DL_Node (@sortedLinkNode A)))),
+HoareFun ([u64;  * struct "SortLinkList"], u64)%ctype
+  (fun '((_ as currTime), (_ as targetSortList)) =>
+  (EX (x_pstNext: Z) ,
+  “ (x_pstNext = &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode")) ”
+  &&  “ (l <> (@nil (@DL_Node (@sortedLinkNode A)))) ”
+  &&  ((@dllseg_shift_rev (@sortedLinkNode A)) ((@storesortedLinkNode A) (storeA)) &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode") x l )
+  **  ((&((x)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> x_pstNext)))
+  (fun '((_ as currTime), (_ as targetSortList)) retval =>
+(orp
+  (EX (x_pstNext_2: Z) ,
+  “ (((@getFirstNodeResponseTime A) (l)) <= currTime) ”
+  &&  “ (retval = 0) ”
+  &&  “ (x_pstNext_2 = &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode")) ”
+  &&  ((@dllseg_shift_rev (@sortedLinkNode A)) ((@storesortedLinkNode A) (storeA)) &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode") x l )
+  **  ((&((x)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> x_pstNext_2))
+  (EX (x_pstNext_3: Z) ,
+  “ (((@getFirstNodeResponseTime A) (l)) > currTime) ”
+  &&  “ (retval = (((@getFirstNodeResponseTime A) (l)) - currTime )) ”
+  &&  “ (x_pstNext_3 = &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode")) ”
+  &&  ((@dllseg_shift_rev (@sortedLinkNode A)) ((@storesortedLinkNode A) (storeA)) &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode") x l )
+  **  ((&((x)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> x_pstNext_3))))
+  F.
+Definition highSpec : naive_C_Rules.Spec ([u64;  * struct "SortLinkList"], u64)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (storeA: (Z -> (A -> Assertion))),
+ALL (a: A),
+ALL (t: Z),
+HoareFun ([u64;  * struct "SortLinkList"], u64)%ctype
+  (fun '((_ as currTime), (_ as targetSortList)) =>
+  (((@storesortedLinkNode A) storeA &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )))
+  (fun '((_ as currTime), (_ as targetSortList)) retval =>
+(orp
+  (“ (currTime < t) ”
+  &&  “ (retval = (t - currTime )) ”
+  &&  ((@storesortedLinkNode A) storeA &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) ))
+  (“ (currTime >= t) ”
+  &&  “ (retval = 0) ”
+  &&  ((@storesortedLinkNode A) storeA &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) ))))
+  F.
+End OsSortLinkGetTargetExpireTime.
+Module LOS_SysCycleGet.
+Definition default : naive_C_Rules.Spec ([], u64)%ctype :=
+  fun F =>
+ALL (ts: tickState),
+ALL (att: archTickTimer),
+ALL (SysTick: Z),
+HoareFun ([], u64)%ctype
+  (fun _ =>
+  (“ (SysTick <> 0) ”
+  &&  “ (( &( "g_archTickTimer" ) ) <> 0) ”
+  &&  ((( &( "SysTick" ) )) # Ptr  |-> SysTick)
+  **  (storeTick ( &( "g_archTickTimer" ) ) SysTick ts att )))
+  (fun _ retval =>
+  (EX (SysTick_2: Z) ,
+  “ (SysTick_2 <> 0) ”
+  &&  “ (( &( "g_archTickTimer" ) ) <> 0) ”
+  &&  “ (retval = (tick_getcycle_ret (ts))) ”
+  &&  ((( &( "SysTick" ) )) # Ptr  |-> SysTick_2)
+  **  (storeTick ( &( "g_archTickTimer" ) ) SysTick_2 (timebase_turnover (ts)) att )))
+  F.
+End LOS_SysCycleGet.
+Module OsGetCurrSchedTimeCycle.
+Definition default : naive_C_Rules.Spec ([], u64)%ctype :=
+  fun F =>
+ALL (ts: tickState),
+ALL (att: archTickTimer),
+ALL (SysTick: Z),
+HoareFun ([], u64)%ctype
+  (fun _ =>
+  (“ (SysTick <> 0) ”
+  &&  “ (( &( "g_archTickTimer" ) ) <> 0) ”
+  &&  ((( &( "SysTick" ) )) # Ptr  |-> SysTick)
+  **  (storeTick ( &( "g_archTickTimer" ) ) SysTick ts att )))
+  (fun _ retval =>
+  (EX (SysTick_2: Z) ,
+  “ (SysTick_2 <> 0) ”
+  &&  “ (( &( "g_archTickTimer" ) ) <> 0) ”
+  &&  “ (retval = (tick_getcycle_ret (ts))) ”
+  &&  ((( &( "SysTick" ) )) # Ptr  |-> SysTick_2)
+  **  (storeTick ( &( "g_archTickTimer" ) ) SysTick_2 (timebase_turnover (ts)) att )))
+  F.
+End OsGetCurrSchedTimeCycle.
+Module LOS_ListEmpty.
+Definition getfirstSpec : naive_C_Rules.Spec ([ * struct "LOS_DL_LIST"], i32)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (storeA: (Z -> (A -> Assertion))),
+ALL (l: (@list (@DL_Node A))),
+HoareFun ([ * struct "LOS_DL_LIST"], i32)%ctype
+  (fun node =>
+  (((@store_dll A) storeA node l )))
+  (fun node retval =>
+(orp
+  (“ (l = (@nil (@DL_Node A))) ”
+  &&  “ (retval = 1) ”
+  &&  ((@store_dll A) storeA node l ))
+  (EX (a: (@DL_Node A))  (l1: (@list (@DL_Node A))) ,
+  “ (l <> (@nil (@DL_Node A))) ”
+  &&  “ (retval = 0) ”
+  &&  “ (l = ((@cons (@DL_Node A)) (a) (l1))) ”
+  &&  ((@store_dll A) storeA node ((@cons (@DL_Node A)) (a) (l1)) ))))
+  F.
+Definition highSpec : naive_C_Rules.Spec ([ * struct "LOS_DL_LIST"], i32)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (storeA: (Z -> (A -> Assertion))),
+ALL (l: (@list (@DL_Node A))),
+HoareFun ([ * struct "LOS_DL_LIST"], i32)%ctype
+  (fun node =>
+  (((@store_dll A) storeA node l )))
+  (fun node retval =>
+(orp
+  (“ (l <> (@nil (@DL_Node A))) ”
+  &&  “ (retval = 0) ”
+  &&  ((@store_dll A) storeA node l ))
+  (“ (l = (@nil (@DL_Node A))) ”
+  &&  “ (retval = 1) ”
+  &&  ((@store_dll A) storeA node l ))))
+  F.
+End LOS_ListEmpty.
+Module LOS_DL_LIST_ENTRY.
+Definition default : naive_C_Rules.Spec ([ * struct "LOS_DL_LIST"],  * struct "SortLinkList")%ctype :=
+  fun F =>
+HoareFun ([ * struct "LOS_DL_LIST"],  * struct "SortLinkList")%ctype
+  (fun item =>
+  (TT && emp ))
+  (fun item retval =>
+  (“ (&((retval)  # "SortLinkList" ->ₛ "sortLinkNode") = item) ”
+  &&  emp))
+  F.
+End LOS_DL_LIST_ENTRY.
+End Specs.
+
+Module FnPtrSpec.
+Module OsSortLinkGetNextExpireTime.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "OsSortLinkGetNextExpireTime" ) ) Specs.OsSortLinkGetNextExpireTime.default.
+End OsSortLinkGetNextExpireTime.
+Module OsSortLinkGetTargetExpireTime.
+Definition lSpec : Assertion :=
+  func_ptr_spec ( &( "OsSortLinkGetTargetExpireTime" ) ) Specs.OsSortLinkGetTargetExpireTime.lSpec.
+Definition highSpec : Assertion :=
+  func_ptr_spec ( &( "OsSortLinkGetTargetExpireTime" ) ) Specs.OsSortLinkGetTargetExpireTime.highSpec.
+End OsSortLinkGetTargetExpireTime.
+Module LOS_SysCycleGet.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "LOS_SysCycleGet" ) ) Specs.LOS_SysCycleGet.default.
+End LOS_SysCycleGet.
+Module OsGetCurrSchedTimeCycle.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "OsGetCurrSchedTimeCycle" ) ) Specs.OsGetCurrSchedTimeCycle.default.
+End OsGetCurrSchedTimeCycle.
+Module LOS_ListEmpty.
+Definition getfirstSpec : Assertion :=
+  func_ptr_spec ( &( "LOS_ListEmpty" ) ) Specs.LOS_ListEmpty.getfirstSpec.
+Definition highSpec : Assertion :=
+  func_ptr_spec ( &( "LOS_ListEmpty" ) ) Specs.LOS_ListEmpty.highSpec.
+End LOS_ListEmpty.
+Module LOS_DL_LIST_ENTRY.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "LOS_DL_LIST_ENTRY" ) ) Specs.LOS_DL_LIST_ENTRY.default.
+End LOS_DL_LIST_ENTRY.
+End FnPtrSpec.
+
 (*----- Function OsSortLinkGetNextExpireTime -----*)
 
 Definition OsSortLinkGetNextExpireTime_safety_wit_1 :=
@@ -473,20 +693,20 @@ forall (A: Type) (storeA: (Z -> (A -> Assertion))) (l: (@list (@DL_Node (@sorted
 (* Shallow FunAssertion specs for OsSortLinkGetTargetExpireTime. *)
 Definition OsSortLinkGetTargetExpireTime_sig : FuncSig := ([u64;  * struct "SortLinkList"], u64)%ctype.
 
-Definition OsSortLinkGetTargetExpireTime_lSpec : Spec OsSortLinkGetTargetExpireTime_sig :=
+Definition OsSortLinkGetTargetExpireTime_lSpec : naive_C_Rules.Spec OsSortLinkGetTargetExpireTime_sig :=
   fun F =>
 ALL A : Type,
 ALL (storeA: (Z -> (A -> Assertion))),
 ALL (x: Z),
 ALL (l: (@list (@DL_Node (@sortedLinkNode A)))),
 HoareFun ([u64;  * struct "SortLinkList"], u64)%ctype
-  (fun '(currTime, targetSortList) =>
+  (fun '((_ as currTime), (_ as targetSortList)) =>
   (EX (x_pstNext: Z) ,
   “ (x_pstNext = &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode")) ”
   &&  “ (l <> (@nil (@DL_Node (@sortedLinkNode A)))) ”
   &&  ((@dllseg_shift_rev (@sortedLinkNode A)) ((@storesortedLinkNode A) (storeA)) &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode") x l )
   **  ((&((x)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> x_pstNext)))
-  (fun '(currTime, targetSortList) retval =>
+  (fun '((_ as currTime), (_ as targetSortList)) retval =>
 (orp
   (EX (x_pstNext_2: Z) ,
   “ (((@getFirstNodeResponseTime A) (l)) <= currTime) ”
@@ -502,16 +722,16 @@ HoareFun ([u64;  * struct "SortLinkList"], u64)%ctype
   **  ((&((x)  # "LOS_DL_LIST" ->ₛ "pstNext")) # Ptr  |-> x_pstNext_3))))
   F.
 
-Definition OsSortLinkGetTargetExpireTime_highSpec : Spec OsSortLinkGetTargetExpireTime_sig :=
+Definition OsSortLinkGetTargetExpireTime_highSpec : naive_C_Rules.Spec OsSortLinkGetTargetExpireTime_sig :=
   fun F =>
 ALL A : Type,
 ALL (storeA: (Z -> (A -> Assertion))),
 ALL (a: A),
 ALL (t: Z),
 HoareFun ([u64;  * struct "SortLinkList"], u64)%ctype
-  (fun '(currTime, targetSortList) =>
+  (fun '((_ as currTime), (_ as targetSortList)) =>
   (((@storesortedLinkNode A) storeA &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )))
-  (fun '(currTime, targetSortList) retval =>
+  (fun '((_ as currTime), (_ as targetSortList)) retval =>
 (orp
   (“ (currTime < t) ”
   &&  “ (retval = (t - currTime )) ”
@@ -559,7 +779,7 @@ EX (A_2: Type) (storeA_2: (Z -> (A_2 -> Assertion))) (a: A_2) (t: Z) ,
 (* Shallow FunAssertion specs for LOS_ListEmpty. *)
 Definition LOS_ListEmpty_sig : FuncSig := ([ * struct "LOS_DL_LIST"], i32)%ctype.
 
-Definition LOS_ListEmpty_getfirstSpec : Spec LOS_ListEmpty_sig :=
+Definition LOS_ListEmpty_getfirstSpec : naive_C_Rules.Spec LOS_ListEmpty_sig :=
   fun F =>
 ALL A : Type,
 ALL (storeA: (Z -> (A -> Assertion))),
@@ -579,7 +799,7 @@ HoareFun ([ * struct "LOS_DL_LIST"], i32)%ctype
   &&  ((@store_dll A) storeA node ((@cons (@DL_Node A)) (a) (l1)) ))))
   F.
 
-Definition LOS_ListEmpty_highSpec : Spec LOS_ListEmpty_sig :=
+Definition LOS_ListEmpty_highSpec : naive_C_Rules.Spec LOS_ListEmpty_sig :=
   fun F =>
 ALL A : Type,
 ALL (storeA: (Z -> (A -> Assertion))),

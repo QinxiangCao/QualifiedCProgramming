@@ -42,45 +42,6 @@ Proof.
   - Goal_apply proof_of_swap_ministers_return_wit_1_split_goal_3.
 Qed. 
 
-Lemma proof_of_kings_game_safety_wit_28_split_goal_1 : kings_game_safety_wit_28_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (ReusePreH10 : (MinisterHandsBound input )).
-  { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  assert (ReusePreH17 : (MinisterHandsBound cur )).
-  { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  pose proof (proj1 (bubble_outer_facts cur n pass ltac:(lia)) PreH25) as ReusePreH19.
-  pose proof (proj1 (bubble_scan_facts cur n pass j ltac:(lia)) PreH26) as ReusePreH20.
-  dump_pre_spatial.
-  pose proof
-    (flat_minister_product_bounds__flat_bubble
-      flat_cur cur (j + 1) PreH19 ReusePreH17 ltac:(lia)) as Hproduct.
-  lia.
-Qed.
-
-Lemma proof_of_kings_game_safety_wit_28_split_goal_2 : kings_game_safety_wit_28_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (ReusePreH10 : (MinisterHandsBound input )).
-  { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  assert (ReusePreH17 : (MinisterHandsBound cur )).
-  { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
-  pose proof (proj1 (bubble_outer_facts cur n pass ltac:(lia)) PreH25) as ReusePreH19.
-  pose proof (proj1 (bubble_scan_facts cur n pass j ltac:(lia)) PreH26) as ReusePreH20.
-  dump_pre_spatial.
-  pose proof
-    (flat_minister_product_bounds__flat_bubble
-      flat_cur cur (j + 1) PreH19 ReusePreH17 ltac:(lia)) as Hproduct.
-  lia.
-Qed.
-
-Lemma proof_of_kings_game_safety_wit_28 : kings_game_safety_wit_28.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_kings_game_safety_wit_28_split_goal_1.
-  - Goal_apply proof_of_kings_game_safety_wit_28_split_goal_2.
-Qed. 
-
 Lemma proof_of_kings_game_safety_wit_29_split_goal_1 : kings_game_safety_wit_29_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
@@ -93,7 +54,7 @@ Proof.
   dump_pre_spatial.
   pose proof
     (flat_minister_product_bounds__flat_bubble
-      flat_cur cur j PreH19 ReusePreH17 ltac:(lia)) as Hproduct.
+      flat_cur cur (j + 1) PreH19 ReusePreH17 ltac:(lia)) as Hproduct.
   lia.
 Qed.
 
@@ -109,7 +70,7 @@ Proof.
   dump_pre_spatial.
   pose proof
     (flat_minister_product_bounds__flat_bubble
-      flat_cur cur j PreH19 ReusePreH17 ltac:(lia)) as Hproduct.
+      flat_cur cur (j + 1) PreH19 ReusePreH17 ltac:(lia)) as Hproduct.
   lia.
 Qed.
 
@@ -118,6 +79,45 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_kings_game_safety_wit_29_split_goal_1.
   - Goal_apply proof_of_kings_game_safety_wit_29_split_goal_2.
+Qed. 
+
+Lemma proof_of_kings_game_safety_wit_30_split_goal_1 : kings_game_safety_wit_30_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+  assert (ReusePreH10 : (MinisterHandsBound input )).
+  { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
+  assert (ReusePreH17 : (MinisterHandsBound cur )).
+  { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
+  pose proof (proj1 (bubble_outer_facts cur n pass ltac:(lia)) PreH25) as ReusePreH19.
+  pose proof (proj1 (bubble_scan_facts cur n pass j ltac:(lia)) PreH26) as ReusePreH20.
+  dump_pre_spatial.
+  pose proof
+    (flat_minister_product_bounds__flat_bubble
+      flat_cur cur j PreH19 ReusePreH17 ltac:(lia)) as Hproduct.
+  lia.
+Qed.
+
+Lemma proof_of_kings_game_safety_wit_30_split_goal_2 : kings_game_safety_wit_30_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+  assert (ReusePreH10 : (MinisterHandsBound input )).
+  { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
+  assert (ReusePreH17 : (MinisterHandsBound cur )).
+  { apply (proj2 (minister_hands_explicit _)); repeat split; assumption. }
+  pose proof (proj1 (bubble_outer_facts cur n pass ltac:(lia)) PreH25) as ReusePreH19.
+  pose proof (proj1 (bubble_scan_facts cur n pass j ltac:(lia)) PreH26) as ReusePreH20.
+  dump_pre_spatial.
+  pose proof
+    (flat_minister_product_bounds__flat_bubble
+      flat_cur cur j PreH19 ReusePreH17 ltac:(lia)) as Hproduct.
+  lia.
+Qed.
+
+Lemma proof_of_kings_game_safety_wit_30 : kings_game_safety_wit_30.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_kings_game_safety_wit_30_split_goal_1.
+  - Goal_apply proof_of_kings_game_safety_wit_30_split_goal_2.
 Qed. 
 
 Lemma proof_of_kings_game_entail_wit_1_split_goal_1 : kings_game_entail_wit_1_split_goal_1.

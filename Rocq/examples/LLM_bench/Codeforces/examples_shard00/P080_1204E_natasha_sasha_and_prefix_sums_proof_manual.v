@@ -125,7 +125,7 @@ Proof.
   - Goal_apply proof_of_modpow_return_wit_1_split_goal_1.
 Qed. 
 
-Lemma proof_of_solver_safety_wit_11_split_goal_1 : solver_safety_wit_11_split_goal_1.
+Lemma proof_of_solver_safety_wit_12_split_goal_1 : solver_safety_wit_12_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
@@ -134,7 +134,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_11_split_goal_2 : solver_safety_wit_11_split_goal_2.
+Lemma proof_of_solver_safety_wit_12_split_goal_2 : solver_safety_wit_12_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
@@ -143,14 +143,14 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_11 : solver_safety_wit_11.
+Lemma proof_of_solver_safety_wit_12 : solver_safety_wit_12.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_11_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_11_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_12_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_12_split_goal_2.
 Qed. 
 
-Lemma proof_of_solver_safety_wit_22_split_goal_1 : solver_safety_wit_22_split_goal_1.
+Lemma proof_of_solver_safety_wit_24_split_goal_1 : solver_safety_wit_24_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
@@ -158,7 +158,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_22_split_goal_2 : solver_safety_wit_22_split_goal_2.
+Lemma proof_of_solver_safety_wit_24_split_goal_2 : solver_safety_wit_24_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
@@ -166,14 +166,14 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_22 : solver_safety_wit_22.
+Lemma proof_of_solver_safety_wit_24 : solver_safety_wit_24.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_22_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_22_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_24_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_24_split_goal_2.
 Qed. 
 
-Lemma proof_of_solver_safety_wit_38_split_goal_1 : solver_safety_wit_38_split_goal_1.
+Lemma proof_of_solver_safety_wit_41_split_goal_1 : solver_safety_wit_41_split_goal_1.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -184,7 +184,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_38_split_goal_2 : solver_safety_wit_38_split_goal_2.
+Lemma proof_of_solver_safety_wit_41_split_goal_2 : solver_safety_wit_41_split_goal_2.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -195,79 +195,20 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_38 : solver_safety_wit_38.
+Lemma proof_of_solver_safety_wit_41 : solver_safety_wit_41.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_38_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_38_split_goal_2.
-Qed. 
-
-Lemma proof_of_solver_safety_wit_44_split_goal_1 : solver_safety_wit_44_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(idtac).
-  dump_pre_spatial.
-  pose proof (PreH30 ((x-1)*W+y) ltac:(lia)) as Hu.
-  pose proof (PreH30 (x*W+(y-1)) ltac:(lia)) as Hl.
-  rewrite Znth_replace_Znth_Diff by lia.
-  repeat match goal with |- context [Z.rem ?a 998244853] => let H := fresh "Hmod" in pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as H; let z := fresh "residue" in remember (Z.rem a 998244853) as z in * end.
-  repeat rewrite Z.abs_lt in *; cbn [Z.abs] in *.
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_44_split_goal_2 : solver_safety_wit_44_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(idtac).
-  dump_pre_spatial.
-  pose proof (PreH30 ((x-1)*W+y) ltac:(lia)) as Hu.
-  pose proof (PreH30 (x*W+(y-1)) ltac:(lia)) as Hl.
-  rewrite Znth_replace_Znth_Diff by lia.
-  repeat match goal with |- context [Z.rem ?a 998244853] => let H := fresh "Hmod" in pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as H; let z := fresh "residue" in remember (Z.rem a 998244853) as z in * end.
-  repeat rewrite Z.abs_lt in *; cbn [Z.abs] in *.
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_44 : solver_safety_wit_44.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_44_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_44_split_goal_2.
-Qed. 
-
-Lemma proof_of_solver_safety_wit_46_split_goal_1 : solver_safety_wit_46_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(idtac).
-  dump_pre_spatial.
-  pose proof (PreH30 ((x-1)*W+y) ltac:(lia)) as Hu.
-  pose proof (PreH30 (x*W+(y-1)) ltac:(lia)) as Hl.
-  repeat match goal with |- context [Z.rem ?a 998244853] => let H := fresh "Hmod" in pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as H; let z := fresh "residue" in remember (Z.rem a 998244853) as z in * end.
-  repeat rewrite Z.abs_lt in *; cbn [Z.abs] in *.
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_46_split_goal_2 : solver_safety_wit_46_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(idtac).
-  dump_pre_spatial.
-  pose proof (PreH30 ((x-1)*W+y) ltac:(lia)) as Hu.
-  pose proof (PreH30 (x*W+(y-1)) ltac:(lia)) as Hl.
-  repeat match goal with |- context [Z.rem ?a 998244853] => let H := fresh "Hmod" in pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as H; let z := fresh "residue" in remember (Z.rem a 998244853) as z in * end.
-  repeat rewrite Z.abs_lt in *; cbn [Z.abs] in *.
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_46 : solver_safety_wit_46.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_46_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_46_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_41_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_41_split_goal_2.
 Qed. 
 
 Lemma proof_of_solver_safety_wit_47_split_goal_1 : solver_safety_wit_47_split_goal_1.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
-  pose proof (PreH28 ((x-1)*W+y) ltac:(lia)) as Hu.
-  pose proof (PreH28 (x*W+(y-1)) ltac:(lia)) as Hl.
+  pose proof (PreH30 ((x-1)*W+y) ltac:(lia)) as Hu.
+  pose proof (PreH30 (x*W+(y-1)) ltac:(lia)) as Hl.
+  rewrite Znth_replace_Znth_Diff by lia.
   repeat match goal with |- context [Z.rem ?a 998244853] => let H := fresh "Hmod" in pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as H; let z := fresh "residue" in remember (Z.rem a 998244853) as z in * end.
   repeat rewrite Z.abs_lt in *; cbn [Z.abs] in *.
   lia.
@@ -277,8 +218,9 @@ Lemma proof_of_solver_safety_wit_47_split_goal_2 : solver_safety_wit_47_split_go
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
-  pose proof (PreH28 ((x-1)*W+y) ltac:(lia)) as Hu.
-  pose proof (PreH28 (x*W+(y-1)) ltac:(lia)) as Hl.
+  pose proof (PreH30 ((x-1)*W+y) ltac:(lia)) as Hu.
+  pose proof (PreH30 (x*W+(y-1)) ltac:(lia)) as Hl.
+  rewrite Znth_replace_Znth_Diff by lia.
   repeat match goal with |- context [Z.rem ?a 998244853] => let H := fresh "Hmod" in pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as H; let z := fresh "residue" in remember (Z.rem a 998244853) as z in * end.
   repeat rewrite Z.abs_lt in *; cbn [Z.abs] in *.
   lia.
@@ -295,8 +237,8 @@ Lemma proof_of_solver_safety_wit_49_split_goal_1 : solver_safety_wit_49_split_go
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
-  pose proof (PreH28 ((x-1)*W+y) ltac:(lia)) as Hu.
-  pose proof (PreH28 (x*W+(y-1)) ltac:(lia)) as Hl.
+  pose proof (PreH30 ((x-1)*W+y) ltac:(lia)) as Hu.
+  pose proof (PreH30 (x*W+(y-1)) ltac:(lia)) as Hl.
   repeat match goal with |- context [Z.rem ?a 998244853] => let H := fresh "Hmod" in pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as H; let z := fresh "residue" in remember (Z.rem a 998244853) as z in * end.
   repeat rewrite Z.abs_lt in *; cbn [Z.abs] in *.
   lia.
@@ -306,8 +248,8 @@ Lemma proof_of_solver_safety_wit_49_split_goal_2 : solver_safety_wit_49_split_go
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
-  pose proof (PreH28 ((x-1)*W+y) ltac:(lia)) as Hu.
-  pose proof (PreH28 (x*W+(y-1)) ltac:(lia)) as Hl.
+  pose proof (PreH30 ((x-1)*W+y) ltac:(lia)) as Hu.
+  pose proof (PreH30 (x*W+(y-1)) ltac:(lia)) as Hl.
   repeat match goal with |- context [Z.rem ?a 998244853] => let H := fresh "Hmod" in pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as H; let z := fresh "residue" in remember (Z.rem a 998244853) as z in * end.
   repeat rewrite Z.abs_lt in *; cbn [Z.abs] in *.
   lia.
@@ -320,7 +262,65 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_49_split_goal_2.
 Qed. 
 
-Lemma proof_of_solver_safety_wit_58_split_goal_1 : solver_safety_wit_58_split_goal_1.
+Lemma proof_of_solver_safety_wit_50_split_goal_1 : solver_safety_wit_50_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  dump_pre_spatial.
+  pose proof (PreH28 ((x-1)*W+y) ltac:(lia)) as Hu.
+  pose proof (PreH28 (x*W+(y-1)) ltac:(lia)) as Hl.
+  repeat match goal with |- context [Z.rem ?a 998244853] => let H := fresh "Hmod" in pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as H; let z := fresh "residue" in remember (Z.rem a 998244853) as z in * end.
+  repeat rewrite Z.abs_lt in *; cbn [Z.abs] in *.
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_50_split_goal_2 : solver_safety_wit_50_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  dump_pre_spatial.
+  pose proof (PreH28 ((x-1)*W+y) ltac:(lia)) as Hu.
+  pose proof (PreH28 (x*W+(y-1)) ltac:(lia)) as Hl.
+  repeat match goal with |- context [Z.rem ?a 998244853] => let H := fresh "Hmod" in pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as H; let z := fresh "residue" in remember (Z.rem a 998244853) as z in * end.
+  repeat rewrite Z.abs_lt in *; cbn [Z.abs] in *.
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_50 : solver_safety_wit_50.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_50_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_50_split_goal_2.
+Qed. 
+
+Lemma proof_of_solver_safety_wit_52_split_goal_1 : solver_safety_wit_52_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  dump_pre_spatial.
+  pose proof (PreH28 ((x-1)*W+y) ltac:(lia)) as Hu.
+  pose proof (PreH28 (x*W+(y-1)) ltac:(lia)) as Hl.
+  repeat match goal with |- context [Z.rem ?a 998244853] => let H := fresh "Hmod" in pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as H; let z := fresh "residue" in remember (Z.rem a 998244853) as z in * end.
+  repeat rewrite Z.abs_lt in *; cbn [Z.abs] in *.
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_52_split_goal_2 : solver_safety_wit_52_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  dump_pre_spatial.
+  pose proof (PreH28 ((x-1)*W+y) ltac:(lia)) as Hu.
+  pose proof (PreH28 (x*W+(y-1)) ltac:(lia)) as Hl.
+  repeat match goal with |- context [Z.rem ?a 998244853] => let H := fresh "Hmod" in pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as H; let z := fresh "residue" in remember (Z.rem a 998244853) as z in * end.
+  repeat rewrite Z.abs_lt in *; cbn [Z.abs] in *.
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_52 : solver_safety_wit_52.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_52_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_52_split_goal_2.
+Qed. 
+
+Lemma proof_of_solver_safety_wit_61_split_goal_1 : solver_safety_wit_61_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
@@ -337,7 +337,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_58_split_goal_2 : solver_safety_wit_58_split_goal_2.
+Lemma proof_of_solver_safety_wit_61_split_goal_2 : solver_safety_wit_61_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
@@ -354,14 +354,14 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_58 : solver_safety_wit_58.
+Lemma proof_of_solver_safety_wit_61 : solver_safety_wit_61.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_58_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_58_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_61_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_61_split_goal_2.
 Qed. 
 
-Lemma proof_of_solver_safety_wit_63_split_goal_1 : solver_safety_wit_63_split_goal_1.
+Lemma proof_of_solver_safety_wit_66_split_goal_1 : solver_safety_wit_66_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
@@ -377,7 +377,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_63_split_goal_2 : solver_safety_wit_63_split_goal_2.
+Lemma proof_of_solver_safety_wit_66_split_goal_2 : solver_safety_wit_66_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
@@ -393,14 +393,14 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_63 : solver_safety_wit_63.
+Lemma proof_of_solver_safety_wit_66 : solver_safety_wit_66.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_63_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_63_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_66_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_66_split_goal_2.
 Qed. 
 
-Lemma proof_of_solver_safety_wit_79_split_goal_1 : solver_safety_wit_79_split_goal_1.
+Lemma proof_of_solver_safety_wit_82_split_goal_1 : solver_safety_wit_82_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
@@ -417,7 +417,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_79_split_goal_2 : solver_safety_wit_79_split_goal_2.
+Lemma proof_of_solver_safety_wit_82_split_goal_2 : solver_safety_wit_82_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
@@ -434,14 +434,14 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_79 : solver_safety_wit_79.
+Lemma proof_of_solver_safety_wit_82 : solver_safety_wit_82.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_79_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_79_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_82_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_82_split_goal_2.
 Qed. 
 
-Lemma proof_of_solver_safety_wit_84_split_goal_1 : solver_safety_wit_84_split_goal_1.
+Lemma proof_of_solver_safety_wit_87_split_goal_1 : solver_safety_wit_87_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
@@ -457,7 +457,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_84_split_goal_2 : solver_safety_wit_84_split_goal_2.
+Lemma proof_of_solver_safety_wit_87_split_goal_2 : solver_safety_wit_87_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
@@ -473,93 +473,11 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_84 : solver_safety_wit_84.
+Lemma proof_of_solver_safety_wit_87 : solver_safety_wit_87.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_84_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_84_split_goal_2.
-Qed. 
-
-Lemma proof_of_solver_safety_wit_92_split_goal_1 : solver_safety_wit_92_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(idtac).
-  dump_pre_spatial.
-  repeat match goal with
-  | |- context [Z.rem ?a 998244853] =>
-    let Hr := fresh "Hr" in
-    pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as Hr;
-    change (Z.abs (Z.rem a 998244853) < 998244853) in Hr;
-    apply Z.abs_lt in Hr;
-    let r := fresh "r" in remember (Z.rem a 998244853) as r in |- *
-  end.
-  all: try (pose proof (PreH30 (((x - 1) * W) + y) ltac:(lia)) as Hu;
-            pose proof (PreH30 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_92_split_goal_2 : solver_safety_wit_92_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(idtac).
-  dump_pre_spatial.
-  repeat match goal with
-  | |- context [Z.rem ?a 998244853] =>
-    let Hr := fresh "Hr" in
-    pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as Hr;
-    change (Z.abs (Z.rem a 998244853) < 998244853) in Hr;
-    apply Z.abs_lt in Hr;
-    let r := fresh "r" in remember (Z.rem a 998244853) as r in |- *
-  end.
-  all: try (pose proof (PreH30 (((x - 1) * W) + y) ltac:(lia)) as Hu;
-            pose proof (PreH30 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_92 : solver_safety_wit_92.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_92_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_92_split_goal_2.
-Qed. 
-
-Lemma proof_of_solver_safety_wit_94_split_goal_1 : solver_safety_wit_94_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(idtac).
-  dump_pre_spatial.
-  repeat match goal with
-  | |- context [Z.rem ?a 998244853] =>
-    let Hr := fresh "Hr" in
-    pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as Hr;
-    change (Z.abs (Z.rem a 998244853) < 998244853) in Hr;
-    apply Z.abs_lt in Hr;
-    let r := fresh "r" in remember (Z.rem a 998244853) as r in |- *
-  end.
-  all: try (pose proof (PreH30 (((x - 1) * W) + y) ltac:(lia)) as Hu;
-            pose proof (PreH30 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_94_split_goal_2 : solver_safety_wit_94_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(idtac).
-  dump_pre_spatial.
-  repeat match goal with
-  | |- context [Z.rem ?a 998244853] =>
-    let Hr := fresh "Hr" in
-    pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as Hr;
-    change (Z.abs (Z.rem a 998244853) < 998244853) in Hr;
-    apply Z.abs_lt in Hr;
-    let r := fresh "r" in remember (Z.rem a 998244853) as r in |- *
-  end.
-  all: try (pose proof (PreH30 (((x - 1) * W) + y) ltac:(lia)) as Hu;
-            pose proof (PreH30 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_94 : solver_safety_wit_94.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_94_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_94_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_87_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_87_split_goal_2.
 Qed. 
 
 Lemma proof_of_solver_safety_wit_95_split_goal_1 : solver_safety_wit_95_split_goal_1.
@@ -574,8 +492,8 @@ Proof.
     apply Z.abs_lt in Hr;
     let r := fresh "r" in remember (Z.rem a 998244853) as r in |- *
   end.
-  all: try (pose proof (PreH28 (((x - 1) * W) + y) ltac:(lia)) as Hu;
-            pose proof (PreH28 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
+  all: try (pose proof (PreH30 (((x - 1) * W) + y) ltac:(lia)) as Hu;
+            pose proof (PreH30 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
   lia.
 Qed.
 
@@ -591,8 +509,8 @@ Proof.
     apply Z.abs_lt in Hr;
     let r := fresh "r" in remember (Z.rem a 998244853) as r in |- *
   end.
-  all: try (pose proof (PreH28 (((x - 1) * W) + y) ltac:(lia)) as Hu;
-            pose proof (PreH28 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
+  all: try (pose proof (PreH30 (((x - 1) * W) + y) ltac:(lia)) as Hu;
+            pose proof (PreH30 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
   lia.
 Qed.
 
@@ -615,8 +533,8 @@ Proof.
     apply Z.abs_lt in Hr;
     let r := fresh "r" in remember (Z.rem a 998244853) as r in |- *
   end.
-  all: try (pose proof (PreH28 (((x - 1) * W) + y) ltac:(lia)) as Hu;
-            pose proof (PreH28 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
+  all: try (pose proof (PreH30 (((x - 1) * W) + y) ltac:(lia)) as Hu;
+            pose proof (PreH30 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
   lia.
 Qed.
 
@@ -632,8 +550,8 @@ Proof.
     apply Z.abs_lt in Hr;
     let r := fresh "r" in remember (Z.rem a 998244853) as r in |- *
   end.
-  all: try (pose proof (PreH28 (((x - 1) * W) + y) ltac:(lia)) as Hu;
-            pose proof (PreH28 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
+  all: try (pose proof (PreH30 (((x - 1) * W) + y) ltac:(lia)) as Hu;
+            pose proof (PreH30 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
   lia.
 Qed.
 
@@ -644,7 +562,89 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_97_split_goal_2.
 Qed. 
 
-Lemma proof_of_solver_safety_wit_106_split_goal_1 : solver_safety_wit_106_split_goal_1.
+Lemma proof_of_solver_safety_wit_98_split_goal_1 : solver_safety_wit_98_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  dump_pre_spatial.
+  repeat match goal with
+  | |- context [Z.rem ?a 998244853] =>
+    let Hr := fresh "Hr" in
+    pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as Hr;
+    change (Z.abs (Z.rem a 998244853) < 998244853) in Hr;
+    apply Z.abs_lt in Hr;
+    let r := fresh "r" in remember (Z.rem a 998244853) as r in |- *
+  end.
+  all: try (pose proof (PreH28 (((x - 1) * W) + y) ltac:(lia)) as Hu;
+            pose proof (PreH28 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_98_split_goal_2 : solver_safety_wit_98_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  dump_pre_spatial.
+  repeat match goal with
+  | |- context [Z.rem ?a 998244853] =>
+    let Hr := fresh "Hr" in
+    pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as Hr;
+    change (Z.abs (Z.rem a 998244853) < 998244853) in Hr;
+    apply Z.abs_lt in Hr;
+    let r := fresh "r" in remember (Z.rem a 998244853) as r in |- *
+  end.
+  all: try (pose proof (PreH28 (((x - 1) * W) + y) ltac:(lia)) as Hu;
+            pose proof (PreH28 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_98 : solver_safety_wit_98.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_98_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_98_split_goal_2.
+Qed. 
+
+Lemma proof_of_solver_safety_wit_100_split_goal_1 : solver_safety_wit_100_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  dump_pre_spatial.
+  repeat match goal with
+  | |- context [Z.rem ?a 998244853] =>
+    let Hr := fresh "Hr" in
+    pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as Hr;
+    change (Z.abs (Z.rem a 998244853) < 998244853) in Hr;
+    apply Z.abs_lt in Hr;
+    let r := fresh "r" in remember (Z.rem a 998244853) as r in |- *
+  end.
+  all: try (pose proof (PreH28 (((x - 1) * W) + y) ltac:(lia)) as Hu;
+            pose proof (PreH28 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_100_split_goal_2 : solver_safety_wit_100_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(idtac).
+  dump_pre_spatial.
+  repeat match goal with
+  | |- context [Z.rem ?a 998244853] =>
+    let Hr := fresh "Hr" in
+    pose proof (Z.rem_bound_abs a 998244853 ltac:(lia)) as Hr;
+    change (Z.abs (Z.rem a 998244853) < 998244853) in Hr;
+    apply Z.abs_lt in Hr;
+    let r := fresh "r" in remember (Z.rem a 998244853) as r in |- *
+  end.
+  all: try (pose proof (PreH28 (((x - 1) * W) + y) ltac:(lia)) as Hu;
+            pose proof (PreH28 ((x * W) + (y - 1)) ltac:(lia)) as Hl).
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_100 : solver_safety_wit_100.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_100_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_100_split_goal_2.
+Qed. 
+
+Lemma proof_of_solver_safety_wit_109_split_goal_1 : solver_safety_wit_109_split_goal_1.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -656,7 +656,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_106_split_goal_2 : solver_safety_wit_106_split_goal_2.
+Lemma proof_of_solver_safety_wit_109_split_goal_2 : solver_safety_wit_109_split_goal_2.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -668,14 +668,14 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_106 : solver_safety_wit_106.
+Lemma proof_of_solver_safety_wit_109 : solver_safety_wit_109.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_106_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_106_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_109_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_109_split_goal_2.
 Qed. 
 
-Lemma proof_of_solver_safety_wit_111_split_goal_1 : solver_safety_wit_111_split_goal_1.
+Lemma proof_of_solver_safety_wit_114_split_goal_1 : solver_safety_wit_114_split_goal_1.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -684,7 +684,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_111_split_goal_2 : solver_safety_wit_111_split_goal_2.
+Lemma proof_of_solver_safety_wit_114_split_goal_2 : solver_safety_wit_114_split_goal_2.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -693,14 +693,14 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_111 : solver_safety_wit_111.
+Lemma proof_of_solver_safety_wit_114 : solver_safety_wit_114.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_111_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_111_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_114_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_114_split_goal_2.
 Qed. 
 
-Lemma proof_of_solver_safety_wit_127_split_goal_1 : solver_safety_wit_127_split_goal_1.
+Lemma proof_of_solver_safety_wit_130_split_goal_1 : solver_safety_wit_130_split_goal_1.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -712,7 +712,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_127_split_goal_2 : solver_safety_wit_127_split_goal_2.
+Lemma proof_of_solver_safety_wit_130_split_goal_2 : solver_safety_wit_130_split_goal_2.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -724,14 +724,14 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_127 : solver_safety_wit_127.
+Lemma proof_of_solver_safety_wit_130 : solver_safety_wit_130.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_127_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_127_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_130_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_130_split_goal_2.
 Qed. 
 
-Lemma proof_of_solver_safety_wit_132_split_goal_1 : solver_safety_wit_132_split_goal_1.
+Lemma proof_of_solver_safety_wit_135_split_goal_1 : solver_safety_wit_135_split_goal_1.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -740,7 +740,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_132_split_goal_2 : solver_safety_wit_132_split_goal_2.
+Lemma proof_of_solver_safety_wit_135_split_goal_2 : solver_safety_wit_135_split_goal_2.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -749,14 +749,14 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_132 : solver_safety_wit_132.
+Lemma proof_of_solver_safety_wit_135 : solver_safety_wit_135.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_132_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_132_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_135_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_135_split_goal_2.
 Qed. 
 
-Lemma proof_of_solver_safety_wit_141_split_goal_1 : solver_safety_wit_141_split_goal_1.
+Lemma proof_of_solver_safety_wit_144_split_goal_1 : solver_safety_wit_144_split_goal_1.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -765,7 +765,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_141_split_goal_2 : solver_safety_wit_141_split_goal_2.
+Lemma proof_of_solver_safety_wit_144_split_goal_2 : solver_safety_wit_144_split_goal_2.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -774,14 +774,14 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_141 : solver_safety_wit_141.
+Lemma proof_of_solver_safety_wit_144 : solver_safety_wit_144.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_141_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_141_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_144_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_144_split_goal_2.
 Qed. 
 
-Lemma proof_of_solver_safety_wit_147_split_goal_1 : solver_safety_wit_147_split_goal_1.
+Lemma proof_of_solver_safety_wit_150_split_goal_1 : solver_safety_wit_150_split_goal_1.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -798,7 +798,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_147_split_goal_2 : solver_safety_wit_147_split_goal_2.
+Lemma proof_of_solver_safety_wit_150_split_goal_2 : solver_safety_wit_150_split_goal_2.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
@@ -815,11 +815,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_147 : solver_safety_wit_147.
+Lemma proof_of_solver_safety_wit_150 : solver_safety_wit_150.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_147_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_147_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_150_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_150_split_goal_2.
 Qed. 
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.

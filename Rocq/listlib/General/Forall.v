@@ -1,6 +1,4 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Arith.Arith.
-Require Import Lia.
+From Stdlib Require Import List Arith Lia.
 Import ListNotations.
 Require Import ListLib.Base.Positional.
 

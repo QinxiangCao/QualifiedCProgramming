@@ -3472,64 +3472,6 @@ theorem proof_of_update_partial_solve_wit_7_pure : SimpleC.EE.LLM_bench.Codeforc
   repeat' (first | assumption | apply And.intro)
 
 
-theorem proof_of_solver_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_safety_wit_15 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_safety_wit_15
-  left
-  intro initial_a updates positions_data values_data size input m positions values out xs xs_2 completed pr su ct ln PP SP CP LP i all b p v ans a __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32
-  intro heap hh
-  have hpow:=power_bound b (by omega)
-  have hshift:Z.shiftl 1 b=Z.pow 2 b:=shift_one b (by omega)
-  have hcast:signed_last_nbits (Z.pow 2 b) 32=Z.pow 2 b:=(Int_signed_eq _ (by change -2147483648≤_ ∧ _≤2147483647;omega)).symm
-  have hshiftcast:signed_last_nbits (Z.shiftl 1 b) 32=Z.pow 2 b:=by rw[hshift,hcast]
-  have hlength:Zlength (replace_Znth p v xs_2)=size:=by rw[Zlength_replace_Znth];assumption
-  have hc:=root_count size b (replace_Znth p v xs_2) pr su ct ln hlength (by omega) H26
-  have hw:=tree_weighted_bound size (b+1) (replace_Znth p v xs_2) pr su ct ln (by omega) hlength (by omega) H26 H27
-  have hstep:ans+Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32=P073Weighted (replace_Znth p v xs_2) (b+1):=by
-    rw[weighted_step _ b (by omega),hc,hshiftcast,H29]
-  have hpositive:0≤Znth (b*4*size+1) ct 0:=(H27.1 (b*4*size+1) (by constructor <;> nlinarith)).2.2.1
-  have hprod:0≤Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32:=by rw[hshiftcast];exact mul_nonneg hpositive hpow.1
-  have hp0 : ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (signed_last_nbits ((Z.shiftl 1 b)) (32)))) <= 9223372036854775807) := by
-    try simp only[hquot,hmul]
-    try simp only[Int.one_mul,hcast]
-    try simp only[hreadL,hreadR]
-    first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  have hp1 : ((-9223372036854775808) <= (ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (signed_last_nbits ((Z.shiftl 1 b)) (32))))) := by
-    try simp only[hquot,hmul]
-    try simp only[Int.one_mul,hcast]
-    try simp only[hreadL,hreadR]
-    first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  repeat' (first | assumption | apply And.intro)
-
-
-theorem proof_of_solver_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_safety_wit_16 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_safety_wit_16
-  left
-  intro initial_a updates positions_data values_data size input m positions values out xs xs_2 completed pr su ct ln PP SP CP LP i all b p v ans a __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32
-  intro heap hh
-  have hpow:=power_bound b (by omega)
-  have hshift:Z.shiftl 1 b=Z.pow 2 b:=shift_one b (by omega)
-  have hcast:signed_last_nbits (Z.pow 2 b) 32=Z.pow 2 b:=(Int_signed_eq _ (by change -2147483648≤_ ∧ _≤2147483647;omega)).symm
-  have hshiftcast:signed_last_nbits (Z.shiftl 1 b) 32=Z.pow 2 b:=by rw[hshift,hcast]
-  have hlength:Zlength (replace_Znth p v xs_2)=size:=by rw[Zlength_replace_Znth];assumption
-  have hc:=root_count size b (replace_Znth p v xs_2) pr su ct ln hlength (by omega) H26
-  have hw:=tree_weighted_bound size (b+1) (replace_Znth p v xs_2) pr su ct ln (by omega) hlength (by omega) H26 H27
-  have hstep:ans+Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32=P073Weighted (replace_Znth p v xs_2) (b+1):=by
-    rw[weighted_step _ b (by omega),hc,hshiftcast,H29]
-  have hpositive:0≤Znth (b*4*size+1) ct 0:=(H27.1 (b*4*size+1) (by constructor <;> nlinarith)).2.2.1
-  have hprod:0≤Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32:=by rw[hshiftcast];exact mul_nonneg hpositive hpow.1
-  have hp0 : (((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (signed_last_nbits ((Z.shiftl 1 b)) (32))) <= 9223372036854775807) := by
-    try simp only[hquot,hmul]
-    try simp only[Int.one_mul,hcast]
-    try simp only[hreadL,hreadR]
-    first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  have hp1 : ((-9223372036854775808) <= ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (signed_last_nbits ((Z.shiftl 1 b)) (32)))) := by
-    try simp only[hquot,hmul]
-    try simp only[Int.one_mul,hcast]
-    try simp only[hreadL,hreadR]
-    first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  repeat' (first | assumption | apply And.intro)
-
-
 theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_safety_wit_17 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_safety_wit_17
   left
@@ -3538,35 +3480,66 @@ theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hpow:=power_bound b (by omega)
   have hshift:Z.shiftl 1 b=Z.pow 2 b:=shift_one b (by omega)
   have hcast:signed_last_nbits (Z.pow 2 b) 32=Z.pow 2 b:=(Int_signed_eq _ (by change -2147483648≤_ ∧ _≤2147483647;omega)).symm
-  have hshiftcast:signed_last_nbits (Z.shiftl 1 b) 32=Z.pow 2 b:=by rw[hshift,hcast]
+  have hshiftcast:(Z.shiftl 1 b)=Z.pow 2 b:=by rw[hshift]
   have hlength:Zlength (replace_Znth p v xs_2)=size:=by rw[Zlength_replace_Znth];assumption
   have hc:=root_count size b (replace_Znth p v xs_2) pr su ct ln hlength (by omega) H26
   have hw:=tree_weighted_bound size (b+1) (replace_Znth p v xs_2) pr su ct ln (by omega) hlength (by omega) H26 H27
-  have hstep:ans+Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32=P073Weighted (replace_Znth p v xs_2) (b+1):=by
+  have hstep:ans+Znth (b*4*size+1) ct 0*(Z.shiftl 1 b)=P073Weighted (replace_Znth p v xs_2) (b+1):=by
     rw[weighted_step _ b (by omega),hc,hshiftcast,H29]
   have hpositive:0≤Znth (b*4*size+1) ct 0:=(H27.1 (b*4*size+1) (by constructor <;> nlinarith)).2.2.1
-  have hprod:0≤Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32:=by rw[hshiftcast];exact mul_nonneg hpositive hpow.1
-  have hp0 : ((signed_last_nbits ((1 * (Z.pow (2) (b)))) (32)) <= INT_MAX) := by
+  have hprod:0≤Znth (b*4*size+1) ct 0*(Z.shiftl 1 b):=by rw[hshiftcast];exact mul_nonneg hpositive hpow.1
+  have hp0 : ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b))) <= 9223372036854775807) := by
     try simp only[hquot,hmul]
     try simp only[Int.one_mul,hcast]
     try simp only[hreadL,hreadR]
     first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  have hp1 : ((INT_MIN) <= (signed_last_nbits ((1 * (Z.pow (2) (b)))) (32))) := by
-    try simp only[hquot,hmul]
-    try simp only[Int.one_mul,hcast]
-    try simp only[hreadL,hreadR]
-    first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  have hp2 : (b <= 31) := by
-    try simp only[hquot,hmul]
-    try simp only[Int.one_mul,hcast]
-    try simp only[hreadL,hreadR]
-    first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  have hp3 : ((0 : Int) <= b) := by
+  have hp1 : ((-9223372036854775808) <= (ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b)))) := by
     try simp only[hquot,hmul]
     try simp only[Int.one_mul,hcast]
     try simp only[hreadL,hreadR]
     first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
   repeat' (first | assumption | apply And.intro)
+
+
+theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_safety_wit_18 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_safety_wit_18
+  left
+  intro initial_a updates positions_data values_data size input m positions values out xs xs_2 completed pr su ct ln PP SP CP LP i all b p v ans a __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32
+  intro heap hh
+  have hpow:=power_bound b (by omega)
+  have hshift:Z.shiftl 1 b=Z.pow 2 b:=shift_one b (by omega)
+  have hcast:signed_last_nbits (Z.pow 2 b) 32=Z.pow 2 b:=(Int_signed_eq _ (by change -2147483648≤_ ∧ _≤2147483647;omega)).symm
+  have hshiftcast:(Z.shiftl 1 b)=Z.pow 2 b:=by rw[hshift]
+  have hlength:Zlength (replace_Znth p v xs_2)=size:=by rw[Zlength_replace_Znth];assumption
+  have hc:=root_count size b (replace_Znth p v xs_2) pr su ct ln hlength (by omega) H26
+  have hw:=tree_weighted_bound size (b+1) (replace_Znth p v xs_2) pr su ct ln (by omega) hlength (by omega) H26 H27
+  have hstep:ans+Znth (b*4*size+1) ct 0*(Z.shiftl 1 b)=P073Weighted (replace_Znth p v xs_2) (b+1):=by
+    rw[weighted_step _ b (by omega),hc,hshiftcast,H29]
+  have hpositive:0≤Znth (b*4*size+1) ct 0:=(H27.1 (b*4*size+1) (by constructor <;> nlinarith)).2.2.1
+  have hprod:0≤Znth (b*4*size+1) ct 0*(Z.shiftl 1 b):=by rw[hshiftcast];exact mul_nonneg hpositive hpow.1
+  have hp0 : (((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b)) <= 9223372036854775807) := by
+    try simp only[hquot,hmul]
+    try simp only[Int.one_mul,hcast]
+    try simp only[hreadL,hreadR]
+    first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
+  have hp1 : ((-9223372036854775808) <= ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b))) := by
+    try simp only[hquot,hmul]
+    try simp only[Int.one_mul,hcast]
+    try simp only[hreadL,hreadR]
+    first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
+  repeat' (first | assumption | apply And.intro)
+
+
+theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_safety_wit_19 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_safety_wit_19
+  left
+  intro initial_a updates positions_data values_data size input m positions values out xs xs_2 completed pr su ct ln PP SP CP LP i all b p v ans a __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32
+  intro heap hh
+  have hpow := power_bound b (by omega)
+  have hshift : Z.shiftl 1 b = Z.pow 2 b := shift_one b (by omega)
+  change Z.shiftl 1 b ≤ 2147483647 ∧ -2147483648 ≤ Z.shiftl 1 b ∧ (0 : Int) ≤ 1 ∧ b ≤ 31 ∧ 0 ≤ b
+  rw [hshift]
+  omega
 
 
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_entail_wit_1 := by
@@ -4411,14 +4384,14 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   have hpow:=power_bound b (by omega)
   have hshift:Z.shiftl 1 b=Z.pow 2 b:=shift_one b (by omega)
   have hcast:signed_last_nbits (Z.pow 2 b) 32=Z.pow 2 b:=(Int_signed_eq _ (by change -2147483648≤_ ∧ _≤2147483647;omega)).symm
-  have hshiftcast:signed_last_nbits (Z.shiftl 1 b) 32=Z.pow 2 b:=by rw[hshift,hcast]
+  have hshiftcast:(Z.shiftl 1 b)=Z.pow 2 b:=by rw[hshift]
   have hlength:Zlength (replace_Znth p v xs_2)=size:=by rw[Zlength_replace_Znth];assumption
   have hc:=root_count size b (replace_Znth p v xs_2) pr su ct ln hlength (by omega) H26
   have hw:=tree_weighted_bound size (b+1) (replace_Znth p v xs_2) pr su ct ln (by omega) hlength (by omega) H26 H27
-  have hstep:ans+Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32=P073Weighted (replace_Znth p v xs_2) (b+1):=by
+  have hstep:ans+Znth (b*4*size+1) ct 0*(Z.shiftl 1 b)=P073Weighted (replace_Znth p v xs_2) (b+1):=by
     rw[weighted_step _ b (by omega),hc,hshiftcast,H29]
   have hpositive:0≤Znth (b*4*size+1) ct 0:=(H27.1 (b*4*size+1) (by constructor <;> nlinarith)).2.2.1
-  have hprod:0≤Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32:=by rw[hshiftcast];exact mul_nonneg hpositive hpow.1
+  have hprod:0≤Znth (b*4*size+1) ct 0*(Z.shiftl 1 b):=by rw[hshiftcast];exact mul_nonneg hpositive hpow.1
   have hsp:
     (naive_C_Rules.Int64Array.full CP (68 * size) ct)
   ** (naive_C_Rules.IntArray.full input size xs)
@@ -4587,17 +4560,17 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
     try simp only[Int.one_mul,hcast]
     try simp only[hreadL,hreadR]
     first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  have hp27 : ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (signed_last_nbits ((Z.shiftl 1 b)) (32)))) = (P073Weighted (((@replace_Znth Int) (p) (v) (xs_2))) ((b + 1)))) := by
+  have hp27 : ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b))) = (P073Weighted (((@replace_Znth Int) (p) (v) (xs_2))) ((b + 1)))) := by
     try simp only[hquot,hmul]
     try simp only[Int.one_mul,hcast]
     try simp only[hreadL,hreadR]
     first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  have hp28 : ((0 : Int) <= (ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (signed_last_nbits ((Z.shiftl 1 b)) (32))))) := by
+  have hp28 : ((0 : Int) <= (ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b)))) := by
     try simp only[hquot,hmul]
     try simp only[Int.one_mul,hcast]
     try simp only[hreadL,hreadR]
     first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  have hp29 : ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (signed_last_nbits ((Z.shiftl 1 b)) (32)))) <= 655361553550000) := by
+  have hp29 : ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b))) <= 655361553550000) := by
     try simp only[hquot,hmul]
     try simp only[Int.one_mul,hcast]
     try simp only[hreadL,hreadR]

@@ -22,23 +22,6 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_7_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_10_split_goal_1 : solver_safety_wit_10_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(unfold PaintScanState in *; lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_10_split_goal_2 : solver_safety_wit_10_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(unfold PaintScanState in *; lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_10 : solver_safety_wit_10.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_10_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_10_split_goal_2.
-Qed.
-
 Lemma proof_of_solver_safety_wit_11_split_goal_1 : solver_safety_wit_11_split_goal_1.
 Proof.
   LLM_pre_process ltac:(unfold PaintScanState in *; lia).
@@ -56,38 +39,55 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_11_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_17_split_goal_1 : solver_safety_wit_17_split_goal_1.
+Lemma proof_of_solver_safety_wit_13_split_goal_1 : solver_safety_wit_13_split_goal_1.
 Proof.
   LLM_pre_process ltac:(unfold PaintScanState in *; lia).
 Qed.
 
-Lemma proof_of_solver_safety_wit_17_split_goal_2 : solver_safety_wit_17_split_goal_2.
+Lemma proof_of_solver_safety_wit_13_split_goal_2 : solver_safety_wit_13_split_goal_2.
 Proof.
   LLM_pre_process ltac:(unfold PaintScanState in *; lia).
 Qed.
 
-Lemma proof_of_solver_safety_wit_17 : solver_safety_wit_17.
+Lemma proof_of_solver_safety_wit_13 : solver_safety_wit_13.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_17_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_17_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_13_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_13_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_19_split_goal_1 : solver_safety_wit_19_split_goal_1.
+Lemma proof_of_solver_safety_wit_23_split_goal_1 : solver_safety_wit_23_split_goal_1.
 Proof.
   LLM_pre_process ltac:(unfold PaintScanState in *; lia).
 Qed.
 
-Lemma proof_of_solver_safety_wit_19_split_goal_2 : solver_safety_wit_19_split_goal_2.
+Lemma proof_of_solver_safety_wit_23_split_goal_2 : solver_safety_wit_23_split_goal_2.
 Proof.
   LLM_pre_process ltac:(unfold PaintScanState in *; lia).
 Qed.
 
-Lemma proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Lemma proof_of_solver_safety_wit_23 : solver_safety_wit_23.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_19_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_19_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_23_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_23_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_25_split_goal_1 : solver_safety_wit_25_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(unfold PaintScanState in *; lia).
+Qed.
+
+Lemma proof_of_solver_safety_wit_25_split_goal_2 : solver_safety_wit_25_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(unfold PaintScanState in *; lia).
+Qed.
+
+Lemma proof_of_solver_safety_wit_25 : solver_safety_wit_25.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_25_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_25_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
@@ -96,18 +96,12 @@ Proof.
   apply paint_scan_state_init__scan_transitions.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH4.
-  lia.
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.

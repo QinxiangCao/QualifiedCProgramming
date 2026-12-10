@@ -17,8 +17,8 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 COPYING file for more details.
 *)
 
-From Coq Require Import ZArith Lia Zquot.
-From Coq Require SpecFloat.
+From Stdlib Require Import ZArith Lia Zquot.
+From Corelib Require SpecFloat.
 
 Notation cond_Zopp := SpecFloat.cond_Zopp (only parsing).
 Notation iter_pos := SpecFloat.iter_pos (only parsing).
@@ -144,7 +144,7 @@ now rewrite <- He'.
 Qed.
 
 (** The radix must be greater than 1 *)
-Record radix := { radix_val :> Z ; radix_prop : Zle_bool 2 radix_val = true }.
+Record radix := { radix_val :> Z ; radix_prop : Z.leb 2 radix_val = true }.
 
 Theorem radix_val_inj :
   forall r1 r2, radix_val r1 = radix_val r2 -> r1 = r2.
@@ -504,11 +504,11 @@ Inductive Zeq_bool_prop (x y : Z) : bool -> Prop :=
   | Zeq_bool_false_ : x <> y -> Zeq_bool_prop x y false.
 
 Theorem Zeq_bool_spec :
-  forall x y, Zeq_bool_prop x y (Zeq_bool x y).
+  forall x y, Zeq_bool_prop x y (Z.eqb x y).
 Proof.
 intros x y.
-generalize (Zeq_is_eq_bool x y).
-case (Zeq_bool x y) ; intros (H1, H2) ; constructor.
+generalize (iff_sym (Z.eqb_eq x y)).
+case (Z.eqb x y) ; intros (H1, H2) ; constructor.
 now apply H2.
 intros H.
 specialize (H1 H).
@@ -516,18 +516,18 @@ discriminate H1.
 Qed.
 
 Theorem Zeq_bool_true :
-  forall x y, x = y -> Zeq_bool x y = true.
+  forall x y, x = y -> Z.eqb x y = true.
 Proof.
 intros x y.
-apply -> Zeq_is_eq_bool.
+apply <- Z.eqb_eq.
 Qed.
 
 Theorem Zeq_bool_false :
-  forall x y, x <> y -> Zeq_bool x y = false.
+  forall x y, x <> y -> Z.eqb x y = false.
 Proof.
 intros x y.
-generalize (proj2 (Zeq_is_eq_bool x y)).
-case Zeq_bool.
+generalize (proj1 (Z.eqb_eq x y)).
+case Z.eqb.
 intros He Hn.
 elim Hn.
 now apply He.
@@ -535,7 +535,7 @@ now intros _ _.
 Qed.
 
 Theorem Zeq_bool_diag :
-  forall x, Zeq_bool x x = true.
+  forall x, Z.eqb x x = true.
 Proof.
 intros x.
 now apply Zeq_bool_true.
@@ -543,7 +543,7 @@ Qed.
 
 Theorem Zeq_bool_opp :
   forall x y,
-  Zeq_bool (Z.opp x) y = Zeq_bool x (Z.opp y).
+  Z.eqb (Z.opp x) y = Z.eqb x (Z.opp y).
 Proof.
 intros x y.
 case Zeq_bool_spec.
@@ -560,7 +560,7 @@ Qed.
 
 Theorem Zeq_bool_opp' :
   forall x y,
-  Zeq_bool (Z.opp x) (Z.opp y) = Zeq_bool x y.
+  Z.eqb (Z.opp x) (Z.opp y) = Z.eqb x y.
 Proof.
 intros x y.
 rewrite Zeq_bool_opp.
@@ -576,11 +576,11 @@ Inductive Zle_bool_prop (x y : Z) : bool -> Prop :=
   | Zle_bool_false_ : (y < x)%Z -> Zle_bool_prop x y false.
 
 Theorem Zle_bool_spec :
-  forall x y, Zle_bool_prop x y (Zle_bool x y).
+  forall x y, Zle_bool_prop x y (Z.leb x y).
 Proof.
 intros x y.
 generalize (Zle_is_le_bool x y).
-case Zle_bool ; intros (H1, H2) ; constructor.
+case Z.leb ; intros (H1, H2) ; constructor.
 now apply H2.
 destruct (Zle_or_lt x y) as [H|H].
 now specialize (H1 H).
@@ -589,7 +589,7 @@ Qed.
 
 Theorem Zle_bool_true :
   forall x y : Z,
-  (x <= y)%Z -> Zle_bool x y = true.
+  (x <= y)%Z -> Z.leb x y = true.
 Proof.
 intros x y.
 apply (proj1 (Zle_is_le_bool x y)).
@@ -597,11 +597,11 @@ Qed.
 
 Theorem Zle_bool_false :
   forall x y : Z,
-  (y < x)%Z -> Zle_bool x y = false.
+  (y < x)%Z -> Z.leb x y = false.
 Proof.
 intros x y Hxy.
 generalize (Zle_cases x y).
-case Zle_bool ; intros H.
+case Z.leb ; intros H.
 elim (Z.lt_irrefl x).
 now apply Z.le_lt_trans with y.
 apply refl_equal.
@@ -609,7 +609,7 @@ Qed.
 
 Theorem Zle_bool_opp_l :
   forall x y,
-  Zle_bool (Z.opp x) y = Zle_bool (Z.opp y) x.
+  Z.leb (Z.opp x) y = Z.leb (Z.opp y) x.
 Proof.
 intros x y.
 case Zle_bool_spec ; intros Hxy ;
@@ -618,7 +618,7 @@ Qed.
 
 Theorem Zle_bool_opp :
   forall x y,
-  Zle_bool (Z.opp x) (Z.opp y) = Zle_bool y x.
+  Z.leb (Z.opp x) (Z.opp y) = Z.leb y x.
 Proof.
 intros x y.
 now rewrite Zle_bool_opp_l, Z.opp_involutive.
@@ -626,7 +626,7 @@ Qed.
 
 Theorem Zle_bool_opp_r :
   forall x y,
-  Zle_bool x (Z.opp y) = Zle_bool y (Z.opp x).
+  Z.leb x (Z.opp y) = Z.leb y (Z.opp x).
 Proof.
 intros x y.
 rewrite <- (Z.opp_involutive x) at 1.
@@ -642,11 +642,11 @@ Inductive Zlt_bool_prop (x y : Z) : bool -> Prop :=
   | Zlt_bool_false_ : (y <= x)%Z -> Zlt_bool_prop x y false.
 
 Theorem Zlt_bool_spec :
-  forall x y, Zlt_bool_prop x y (Zlt_bool x y).
+  forall x y, Zlt_bool_prop x y (Z.ltb x y).
 Proof.
 intros x y.
 generalize (Zlt_is_lt_bool x y).
-case Zlt_bool ; intros (H1, H2) ; constructor.
+case Z.ltb ; intros (H1, H2) ; constructor.
 now apply H2.
 destruct (Zle_or_lt y x) as [H|H].
 exact H.
@@ -655,7 +655,7 @@ Qed.
 
 Theorem Zlt_bool_true :
   forall x y : Z,
-  (x < y)%Z -> Zlt_bool x y = true.
+  (x < y)%Z -> Z.ltb x y = true.
 Proof.
 intros x y.
 apply (proj1 (Zlt_is_lt_bool x y)).
@@ -663,11 +663,11 @@ Qed.
 
 Theorem Zlt_bool_false :
   forall x y : Z,
-  (y <= x)%Z -> Zlt_bool x y = false.
+  (y <= x)%Z -> Z.ltb x y = false.
 Proof.
 intros x y Hxy.
 generalize (Zlt_cases x y).
-case Zlt_bool ; intros H.
+case Z.ltb ; intros H.
 elim (Z.lt_irrefl x).
 now apply Z.lt_le_trans with y.
 apply refl_equal.
@@ -675,7 +675,7 @@ Qed.
 
 Theorem negb_Zle_bool :
   forall x y : Z,
-  negb (Zle_bool x y) = Zlt_bool y x.
+  negb (Z.leb x y) = Z.ltb y x.
 Proof.
 intros x y.
 case Zle_bool_spec ; intros H.
@@ -685,7 +685,7 @@ Qed.
 
 Theorem negb_Zlt_bool :
   forall x y : Z,
-  negb (Zlt_bool x y) = Zle_bool y x.
+  negb (Z.ltb x y) = Z.leb y x.
 Proof.
 intros x y.
 case Zlt_bool_spec ; intros H.
@@ -695,7 +695,7 @@ Qed.
 
 Theorem Zlt_bool_opp_l :
   forall x y,
-  Zlt_bool (Z.opp x) y = Zlt_bool (Z.opp y) x.
+  Z.ltb (Z.opp x) y = Z.ltb (Z.opp y) x.
 Proof.
 intros x y.
 rewrite <- 2! negb_Zle_bool.
@@ -704,7 +704,7 @@ Qed.
 
 Theorem Zlt_bool_opp_r :
   forall x y,
-  Zlt_bool x (Z.opp y) = Zlt_bool y (Z.opp x).
+  Z.ltb x (Z.opp y) = Z.ltb y (Z.opp x).
 Proof.
 intros x y.
 rewrite <- 2! negb_Zle_bool.
@@ -713,7 +713,7 @@ Qed.
 
 Theorem Zlt_bool_opp :
   forall x y,
-  Zlt_bool (Z.opp x) (Z.opp y) = Zlt_bool y x.
+  Z.ltb (Z.opp x) (Z.opp y) = Z.ltb y x.
 Proof.
 intros x y.
 rewrite <- 2! negb_Zle_bool.
@@ -798,7 +798,7 @@ Qed.
 
 Theorem cond_Zopp_Zlt_bool :
   forall m,
-  cond_Zopp (Zlt_bool m 0) m = Z.abs m.
+  cond_Zopp (Z.ltb m 0) m = Z.abs m.
 Proof.
 intros m.
 apply sym_eq.
@@ -810,7 +810,7 @@ Qed.
 
 Theorem Zeq_bool_cond_Zopp :
   forall s m n,
-  Zeq_bool (cond_Zopp s m) n = Zeq_bool m (cond_Zopp s n).
+  Z.eqb (cond_Zopp s m) n = Z.eqb m (cond_Zopp s n).
 Proof.
 intros [|] m n ; simpl.
 apply Zeq_bool_opp.

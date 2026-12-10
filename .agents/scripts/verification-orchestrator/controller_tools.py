@@ -37,6 +37,9 @@ def _running(state: dict, identifier: str, phase: str) -> dict:
 
 def refresh_annotation(state: dict, task: dict, *, progress_name="symexec-progress.json") -> dict:
     """One generation and one publication; both owner feedback and acceptance use it."""
+    if state.get("backend") == "isabelle":
+        from isabelle_backend.generation import refresh_annotation as generate
+        return generate(state, task, progress_name=progress_name)
     root, run = Path(state["main_root"]), Path(state["run_root"])
     target = state["target_files"]
     report = attempt_paths(state, task)["directory"]
@@ -77,6 +80,9 @@ def refresh_annotation(state: dict, task: dict, *, progress_name="symexec-progre
 
 
 def library_check(state: dict, task: dict, *, design: bool = False) -> dict:
+    if state.get("backend") == "isabelle":
+        from isabelle_backend.generation import library_check as check
+        return check(state, task, design=design)
     target = state["target_files"]
     snapshot = _formal_case_lib_snapshot(state)
     if not _formal_case_lib_is_active(state):
@@ -126,8 +132,45 @@ def symexec(args) -> int:
     return _result(args, refresh_annotation(state, _running(state, args.round, "annotation")))
 
 
+def check_proof(args) -> int:
+    """Check the current backend's library or assigned group."""
+    state = load_run(args)
+    if state.get("backend") != "isabelle":
+        return coq_check(args)
+    if args.target_kind in {"formal-case-lib-design", "formal-case-lib"}:
+        if args.group:
+            raise SystemExit("library checks do not take --group")
+        result = library_check(state, _running(state, args.round, "annotation"), design=args.target_kind.endswith("-design"))
+    else:
+        from controller_attempts import execute_group_check
+        task, group, context = _group(state, args.round, args.group)
+        start_group_tool_log(args, state, group, "check-proof")
+        result = execute_group_check(state, task, group, context=context, development=args.target_kind == "group-development")
+    return _result(args, result)
+
+
+def debug_proof(args) -> int:
+    """Load an isolated proof copy without changing canonical files."""
+    state = load_run(args)
+    if state.get("backend") != "isabelle":
+        return coq_debug(args)
+    if args.group:
+        task, group, context = _group(state, args.round, args.group)
+        from controller_attempts import execute_group_check
+        return _result(args, execute_group_check(state, task, group, context=context, development=True))
+    from controller_round_checks import debug_manual_errors
+    task = _running(state, args.round, "vc-checking")
+    errors = debug_manual_errors(state, task)
+    if errors:
+        return _result(args, failed(errors[0], "debug-manual"))
+    from isabelle_backend.generation import debug_check
+    return _result(args, debug_check(state, task))
+
+
 def coq_check(args) -> int:
     state = load_run(args)
+    if state.get("backend") != "rocq" and state.get("backend") is not None:
+        raise SystemExit("coq-check is a Rocq command; use check-proof for this backend")
     if args.target_kind in {"formal-case-lib-design", "formal-case-lib"}:
         if args.group:
             raise SystemExit("library checks do not take --group")
@@ -142,6 +185,8 @@ def coq_check(args) -> int:
 
 def coq_debug(args) -> int:
     state = load_run(args)
+    if state.get("backend") != "rocq" and state.get("backend") is not None:
+        raise SystemExit("coq-debug is a Rocq command; use debug-proof for this backend")
     if args.group:
         from controller_attempts import group_tooling
         from proving import validate_group

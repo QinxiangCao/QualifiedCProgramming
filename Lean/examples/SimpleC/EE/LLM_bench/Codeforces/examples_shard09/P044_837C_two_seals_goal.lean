@@ -2176,6 +2176,23 @@ forall (PreH1 : (j >= n)) (PreH2 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH3 
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solver_safety_wit_36 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (best : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (j >= n)) (PreH2 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH3 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH4 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH5 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (((@Prod.fst Int Int) (paper)) = a)) (PreH9 : (((@Prod.snd Int Int) (paper)) = b)) (PreH10 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH11 : (((@Zlength Int) (xs_spec)) = n)) (PreH12 : (((@Zlength Int) (ys_spec)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < n)) (PreH16 : ((i + 1) <= j)) (PreH17 : (j <= n)) (PreH18 : ((0 : Int) <= best)) (PreH19 : (best <= 20000)) (PreH20 : (BestBefore paper seals i j (0 : Int) (0 : Int) best)) ,
+  ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "best" ) )) # Int |-> (best))
+  ** (intArray.full x n xs_spec)
+  ** (intArray.full y n ys_spec)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_37 : Prop :=
   forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (best : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (ri >= 2)) (PreH2 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH3 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH4 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH5 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (((@Prod.fst Int Int) (paper)) = a)) (PreH9 : (((@Prod.snd Int Int) (paper)) = b)) (PreH10 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH11 : (((@Zlength Int) (xs_spec)) = n)) (PreH12 : (((@Zlength Int) (ys_spec)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < j)) (PreH16 : (j < n)) (PreH17 : ((0 : Int) <= ri)) (PreH18 : (ri <= 2)) (PreH19 : ((0 : Int) <= best)) (PreH20 : (best <= 20000)) (PreH21 : (BestBefore paper seals i j ri (0 : Int) best)) ,
@@ -2193,7 +2210,25 @@ forall (PreH1 : (ri >= 2)) (PreH2 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH3
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_38 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (best : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (ri >= 2)) (PreH2 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH3 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH4 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH5 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (((@Prod.fst Int Int) (paper)) = a)) (PreH9 : (((@Prod.snd Int Int) (paper)) = b)) (PreH10 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH11 : (((@Zlength Int) (xs_spec)) = n)) (PreH12 : (((@Zlength Int) (ys_spec)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < j)) (PreH16 : (j < n)) (PreH17 : ((0 : Int) <= ri)) (PreH18 : (ri <= 2)) (PreH19 : ((0 : Int) <= best)) (PreH20 : (best <= 20000)) (PreH21 : (BestBefore paper seals i j ri (0 : Int) best)) ,
+  ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "best" ) )) # Int |-> (best))
+  ** (intArray.full x n xs_spec)
+  ** (intArray.full y n ys_spec)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (rj >= 2)) (PreH2 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH3 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH4 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH5 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (((@Prod.fst Int Int) (paper)) = a)) (PreH9 : (((@Prod.snd Int Int) (paper)) = b)) (PreH10 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH11 : (((@Zlength Int) (xs_spec)) = n)) (PreH12 : (((@Zlength Int) (ys_spec)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < j)) (PreH16 : (j < n)) (PreH17 : ((0 : Int) <= ri)) (PreH18 : (ri < 2)) (PreH19 : ((0 : Int) <= rj)) (PreH20 : (rj <= 2)) (PreH21 : ((0 : Int) <= best)) (PreH22 : (best <= 20000)) (PreH23 : (BestBefore paper seals i j ri rj best)) ,
@@ -2212,7 +2247,26 @@ forall (PreH1 : (rj >= 2)) (PreH2 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH3
   “ ((ri + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (ri + 1)) ”
 
-noncomputable def solver_safety_wit_38 : Prop :=
+noncomputable def solver_safety_wit_40 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (rj >= 2)) (PreH2 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH3 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH4 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH5 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (((@Prod.fst Int Int) (paper)) = a)) (PreH9 : (((@Prod.snd Int Int) (paper)) = b)) (PreH10 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH11 : (((@Zlength Int) (xs_spec)) = n)) (PreH12 : (((@Zlength Int) (ys_spec)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < j)) (PreH16 : (j < n)) (PreH17 : ((0 : Int) <= ri)) (PreH18 : (ri < 2)) (PreH19 : ((0 : Int) <= rj)) (PreH20 : (rj <= 2)) (PreH21 : ((0 : Int) <= best)) (PreH22 : (best <= 20000)) (PreH23 : (BestBefore paper seals i j ri rj best)) ,
+  ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ri" ) )) # Int |-> (ri))
+  ** ((( &( "best" ) )) # Int |-> (best))
+  ** (intArray.full x n xs_spec)
+  ** (intArray.full y n ys_spec)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_41 : Prop :=
   forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((((Znth i ys_spec (0 : Int)) * (Znth i xs_spec (0 : Int))) + ((Znth j ys_spec (0 : Int)) * (Znth j xs_spec (0 : Int)))) > best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i ys_spec (0 : Int)) (Znth i xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) a b)) (PreH4 : (rj ≠ (0 : Int))) (PreH5 : (rj ≠ (0 : Int))) (PreH6 : (ri ≠ (0 : Int))) (PreH7 : (ri ≠ (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
@@ -2232,7 +2286,27 @@ forall (PreH1 : ((((Znth i ys_spec (0 : Int)) * (Znth i xs_spec (0 : Int))) + ((
   “ ((rj + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (rj + 1)) ”
 
-noncomputable def solver_safety_wit_39 : Prop :=
+noncomputable def solver_safety_wit_42 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((((Znth i ys_spec (0 : Int)) * (Znth i xs_spec (0 : Int))) + ((Znth j ys_spec (0 : Int)) * (Znth j xs_spec (0 : Int)))) > best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i ys_spec (0 : Int)) (Znth i xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) a b)) (PreH4 : (rj ≠ (0 : Int))) (PreH5 : (rj ≠ (0 : Int))) (PreH6 : (ri ≠ (0 : Int))) (PreH7 : (ri ≠ (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
+  (intArray.full x n xs_spec)
+  ** (intArray.full y n ys_spec)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ri" ) )) # Int |-> (ri))
+  ** ((( &( "rj" ) )) # Int |-> (rj))
+  ** ((( &( "best" ) )) # Int |-> ((((Znth i ys_spec (0 : Int)) * (Znth i xs_spec (0 : Int))) + ((Znth j ys_spec (0 : Int)) * (Znth j xs_spec (0 : Int))))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_43 : Prop :=
   forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((((Znth i ys_spec (0 : Int)) * (Znth i xs_spec (0 : Int))) + ((Znth j xs_spec (0 : Int)) * (Znth j ys_spec (0 : Int)))) > best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i ys_spec (0 : Int)) (Znth i xs_spec (0 : Int)) (Znth j xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) a b)) (PreH4 : (rj = (0 : Int))) (PreH5 : (rj = (0 : Int))) (PreH6 : (ri ≠ (0 : Int))) (PreH7 : (ri ≠ (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
@@ -2252,7 +2326,27 @@ forall (PreH1 : ((((Znth i ys_spec (0 : Int)) * (Znth i xs_spec (0 : Int))) + ((
   “ ((rj + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (rj + 1)) ”
 
-noncomputable def solver_safety_wit_40 : Prop :=
+noncomputable def solver_safety_wit_44 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((((Znth i ys_spec (0 : Int)) * (Znth i xs_spec (0 : Int))) + ((Znth j xs_spec (0 : Int)) * (Znth j ys_spec (0 : Int)))) > best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i ys_spec (0 : Int)) (Znth i xs_spec (0 : Int)) (Znth j xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) a b)) (PreH4 : (rj = (0 : Int))) (PreH5 : (rj = (0 : Int))) (PreH6 : (ri ≠ (0 : Int))) (PreH7 : (ri ≠ (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
+  (intArray.full y n ys_spec)
+  ** (intArray.full x n xs_spec)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ri" ) )) # Int |-> (ri))
+  ** ((( &( "rj" ) )) # Int |-> (rj))
+  ** ((( &( "best" ) )) # Int |-> ((((Znth i ys_spec (0 : Int)) * (Znth i xs_spec (0 : Int))) + ((Znth j xs_spec (0 : Int)) * (Znth j ys_spec (0 : Int))))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_45 : Prop :=
   forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((((Znth i xs_spec (0 : Int)) * (Znth i ys_spec (0 : Int))) + ((Znth j ys_spec (0 : Int)) * (Znth j xs_spec (0 : Int)))) > best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i xs_spec (0 : Int)) (Znth i ys_spec (0 : Int)) (Znth j ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) a b)) (PreH4 : (rj ≠ (0 : Int))) (PreH5 : (rj ≠ (0 : Int))) (PreH6 : (ri = (0 : Int))) (PreH7 : (ri = (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
@@ -2272,7 +2366,27 @@ forall (PreH1 : ((((Znth i xs_spec (0 : Int)) * (Znth i ys_spec (0 : Int))) + ((
   “ ((rj + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (rj + 1)) ”
 
-noncomputable def solver_safety_wit_41 : Prop :=
+noncomputable def solver_safety_wit_46 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((((Znth i xs_spec (0 : Int)) * (Znth i ys_spec (0 : Int))) + ((Znth j ys_spec (0 : Int)) * (Znth j xs_spec (0 : Int)))) > best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i xs_spec (0 : Int)) (Znth i ys_spec (0 : Int)) (Znth j ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) a b)) (PreH4 : (rj ≠ (0 : Int))) (PreH5 : (rj ≠ (0 : Int))) (PreH6 : (ri = (0 : Int))) (PreH7 : (ri = (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
+  (intArray.full x n xs_spec)
+  ** (intArray.full y n ys_spec)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ri" ) )) # Int |-> (ri))
+  ** ((( &( "rj" ) )) # Int |-> (rj))
+  ** ((( &( "best" ) )) # Int |-> ((((Znth i xs_spec (0 : Int)) * (Znth i ys_spec (0 : Int))) + ((Znth j ys_spec (0 : Int)) * (Znth j xs_spec (0 : Int))))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_47 : Prop :=
   forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((((Znth i xs_spec (0 : Int)) * (Znth i ys_spec (0 : Int))) + ((Znth j xs_spec (0 : Int)) * (Znth j ys_spec (0 : Int)))) > best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i xs_spec (0 : Int)) (Znth i ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) a b)) (PreH4 : (rj = (0 : Int))) (PreH5 : (rj = (0 : Int))) (PreH6 : (ri = (0 : Int))) (PreH7 : (ri = (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
@@ -2292,7 +2406,27 @@ forall (PreH1 : ((((Znth i xs_spec (0 : Int)) * (Znth i ys_spec (0 : Int))) + ((
   “ ((rj + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (rj + 1)) ”
 
-noncomputable def solver_safety_wit_42 : Prop :=
+noncomputable def solver_safety_wit_48 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((((Znth i xs_spec (0 : Int)) * (Znth i ys_spec (0 : Int))) + ((Znth j xs_spec (0 : Int)) * (Znth j ys_spec (0 : Int)))) > best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i xs_spec (0 : Int)) (Znth i ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) a b)) (PreH4 : (rj = (0 : Int))) (PreH5 : (rj = (0 : Int))) (PreH6 : (ri = (0 : Int))) (PreH7 : (ri = (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
+  (intArray.full y n ys_spec)
+  ** (intArray.full x n xs_spec)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ri" ) )) # Int |-> (ri))
+  ** ((( &( "rj" ) )) # Int |-> (rj))
+  ** ((( &( "best" ) )) # Int |-> ((((Znth i xs_spec (0 : Int)) * (Znth i ys_spec (0 : Int))) + ((Znth j xs_spec (0 : Int)) * (Znth j ys_spec (0 : Int))))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_49 : Prop :=
   forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((((Znth i ys_spec (0 : Int)) * (Znth i xs_spec (0 : Int))) + ((Znth j ys_spec (0 : Int)) * (Znth j xs_spec (0 : Int)))) <= best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i ys_spec (0 : Int)) (Znth i xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) a b)) (PreH4 : (rj ≠ (0 : Int))) (PreH5 : (rj ≠ (0 : Int))) (PreH6 : (ri ≠ (0 : Int))) (PreH7 : (ri ≠ (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
@@ -2312,7 +2446,27 @@ forall (PreH1 : ((((Znth i ys_spec (0 : Int)) * (Znth i xs_spec (0 : Int))) + ((
   “ ((rj + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (rj + 1)) ”
 
-noncomputable def solver_safety_wit_43 : Prop :=
+noncomputable def solver_safety_wit_50 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((((Znth i ys_spec (0 : Int)) * (Znth i xs_spec (0 : Int))) + ((Znth j ys_spec (0 : Int)) * (Znth j xs_spec (0 : Int)))) <= best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i ys_spec (0 : Int)) (Znth i xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) a b)) (PreH4 : (rj ≠ (0 : Int))) (PreH5 : (rj ≠ (0 : Int))) (PreH6 : (ri ≠ (0 : Int))) (PreH7 : (ri ≠ (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
+  (intArray.full x n xs_spec)
+  ** (intArray.full y n ys_spec)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ri" ) )) # Int |-> (ri))
+  ** ((( &( "rj" ) )) # Int |-> (rj))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_51 : Prop :=
   forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((((Znth i ys_spec (0 : Int)) * (Znth i xs_spec (0 : Int))) + ((Znth j xs_spec (0 : Int)) * (Znth j ys_spec (0 : Int)))) <= best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i ys_spec (0 : Int)) (Znth i xs_spec (0 : Int)) (Znth j xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) a b)) (PreH4 : (rj = (0 : Int))) (PreH5 : (rj = (0 : Int))) (PreH6 : (ri ≠ (0 : Int))) (PreH7 : (ri ≠ (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
@@ -2332,7 +2486,27 @@ forall (PreH1 : ((((Znth i ys_spec (0 : Int)) * (Znth i xs_spec (0 : Int))) + ((
   “ ((rj + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (rj + 1)) ”
 
-noncomputable def solver_safety_wit_44 : Prop :=
+noncomputable def solver_safety_wit_52 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((((Znth i ys_spec (0 : Int)) * (Znth i xs_spec (0 : Int))) + ((Znth j xs_spec (0 : Int)) * (Znth j ys_spec (0 : Int)))) <= best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i ys_spec (0 : Int)) (Znth i xs_spec (0 : Int)) (Znth j xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) a b)) (PreH4 : (rj = (0 : Int))) (PreH5 : (rj = (0 : Int))) (PreH6 : (ri ≠ (0 : Int))) (PreH7 : (ri ≠ (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
+  (intArray.full y n ys_spec)
+  ** (intArray.full x n xs_spec)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ri" ) )) # Int |-> (ri))
+  ** ((( &( "rj" ) )) # Int |-> (rj))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_53 : Prop :=
   forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((((Znth i xs_spec (0 : Int)) * (Znth i ys_spec (0 : Int))) + ((Znth j ys_spec (0 : Int)) * (Znth j xs_spec (0 : Int)))) <= best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i xs_spec (0 : Int)) (Znth i ys_spec (0 : Int)) (Znth j ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) a b)) (PreH4 : (rj ≠ (0 : Int))) (PreH5 : (rj ≠ (0 : Int))) (PreH6 : (ri = (0 : Int))) (PreH7 : (ri = (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
@@ -2352,7 +2526,27 @@ forall (PreH1 : ((((Znth i xs_spec (0 : Int)) * (Znth i ys_spec (0 : Int))) + ((
   “ ((rj + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (rj + 1)) ”
 
-noncomputable def solver_safety_wit_45 : Prop :=
+noncomputable def solver_safety_wit_54 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((((Znth i xs_spec (0 : Int)) * (Znth i ys_spec (0 : Int))) + ((Znth j ys_spec (0 : Int)) * (Znth j xs_spec (0 : Int)))) <= best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i xs_spec (0 : Int)) (Znth i ys_spec (0 : Int)) (Znth j ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) a b)) (PreH4 : (rj ≠ (0 : Int))) (PreH5 : (rj ≠ (0 : Int))) (PreH6 : (ri = (0 : Int))) (PreH7 : (ri = (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
+  (intArray.full x n xs_spec)
+  ** (intArray.full y n ys_spec)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ri" ) )) # Int |-> (ri))
+  ** ((( &( "rj" ) )) # Int |-> (rj))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_55 : Prop :=
   forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((((Znth i xs_spec (0 : Int)) * (Znth i ys_spec (0 : Int))) + ((Znth j xs_spec (0 : Int)) * (Znth j ys_spec (0 : Int)))) <= best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i xs_spec (0 : Int)) (Znth i ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) a b)) (PreH4 : (rj = (0 : Int))) (PreH5 : (rj = (0 : Int))) (PreH6 : (ri = (0 : Int))) (PreH7 : (ri = (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
@@ -2372,7 +2566,27 @@ forall (PreH1 : ((((Znth i xs_spec (0 : Int)) * (Znth i ys_spec (0 : Int))) + ((
   “ ((rj + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (rj + 1)) ”
 
-noncomputable def solver_safety_wit_46 : Prop :=
+noncomputable def solver_safety_wit_56 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : ((((Znth i xs_spec (0 : Int)) * (Znth i ys_spec (0 : Int))) + ((Znth j xs_spec (0 : Int)) * (Znth j ys_spec (0 : Int)))) <= best)) (PreH2 : (retval = 1)) (PreH3 : (FitsDims (Znth i xs_spec (0 : Int)) (Znth i ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) a b)) (PreH4 : (rj = (0 : Int))) (PreH5 : (rj = (0 : Int))) (PreH6 : (ri = (0 : Int))) (PreH7 : (ri = (0 : Int))) (PreH8 : (rj < 2)) (PreH9 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH10 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH11 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH12 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH13 : (1 <= n)) (PreH14 : (n <= 100)) (PreH15 : (((@Prod.fst Int Int) (paper)) = a)) (PreH16 : (((@Prod.snd Int Int) (paper)) = b)) (PreH17 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH18 : (((@Zlength Int) (xs_spec)) = n)) (PreH19 : (((@Zlength Int) (ys_spec)) = n)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < j)) (PreH23 : (j < n)) (PreH24 : ((0 : Int) <= ri)) (PreH25 : (ri < 2)) (PreH26 : ((0 : Int) <= rj)) (PreH27 : (rj <= 2)) (PreH28 : ((0 : Int) <= best)) (PreH29 : (best <= 20000)) (PreH30 : (BestBefore paper seals i j ri rj best)) (PreH31 : (retval ≠ (0 : Int))) ,
+  (intArray.full y n ys_spec)
+  ** (intArray.full x n xs_spec)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ri" ) )) # Int |-> (ri))
+  ** ((( &( "rj" ) )) # Int |-> (rj))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_57 : Prop :=
   forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((FitsDims (Znth i ys_spec (0 : Int)) (Znth i xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) a b))) (PreH3 : (rj ≠ (0 : Int))) (PreH4 : (rj ≠ (0 : Int))) (PreH5 : (ri ≠ (0 : Int))) (PreH6 : (ri ≠ (0 : Int))) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH9 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH10 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH11 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@Prod.fst Int Int) (paper)) = a)) (PreH15 : (((@Prod.snd Int Int) (paper)) = b)) (PreH16 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH17 : (((@Zlength Int) (xs_spec)) = n)) (PreH18 : (((@Zlength Int) (ys_spec)) = n)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : ((0 : Int) <= ri)) (PreH24 : (ri < 2)) (PreH25 : ((0 : Int) <= rj)) (PreH26 : (rj <= 2)) (PreH27 : ((0 : Int) <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best)) (PreH30 : (retval = (0 : Int))) ,
@@ -2392,7 +2606,27 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((FitsDims (Znth i ys_spec (0 :
   “ ((rj + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (rj + 1)) ”
 
-noncomputable def solver_safety_wit_47 : Prop :=
+noncomputable def solver_safety_wit_58 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((FitsDims (Znth i ys_spec (0 : Int)) (Znth i xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) a b))) (PreH3 : (rj ≠ (0 : Int))) (PreH4 : (rj ≠ (0 : Int))) (PreH5 : (ri ≠ (0 : Int))) (PreH6 : (ri ≠ (0 : Int))) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH9 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH10 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH11 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@Prod.fst Int Int) (paper)) = a)) (PreH15 : (((@Prod.snd Int Int) (paper)) = b)) (PreH16 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH17 : (((@Zlength Int) (xs_spec)) = n)) (PreH18 : (((@Zlength Int) (ys_spec)) = n)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : ((0 : Int) <= ri)) (PreH24 : (ri < 2)) (PreH25 : ((0 : Int) <= rj)) (PreH26 : (rj <= 2)) (PreH27 : ((0 : Int) <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best)) (PreH30 : (retval = (0 : Int))) ,
+  (intArray.full x n xs_spec)
+  ** (intArray.full y n ys_spec)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ri" ) )) # Int |-> (ri))
+  ** ((( &( "rj" ) )) # Int |-> (rj))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_59 : Prop :=
   forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((FitsDims (Znth i ys_spec (0 : Int)) (Znth i xs_spec (0 : Int)) (Znth j xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) a b))) (PreH3 : (rj = (0 : Int))) (PreH4 : (rj = (0 : Int))) (PreH5 : (ri ≠ (0 : Int))) (PreH6 : (ri ≠ (0 : Int))) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH9 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH10 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH11 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@Prod.fst Int Int) (paper)) = a)) (PreH15 : (((@Prod.snd Int Int) (paper)) = b)) (PreH16 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH17 : (((@Zlength Int) (xs_spec)) = n)) (PreH18 : (((@Zlength Int) (ys_spec)) = n)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : ((0 : Int) <= ri)) (PreH24 : (ri < 2)) (PreH25 : ((0 : Int) <= rj)) (PreH26 : (rj <= 2)) (PreH27 : ((0 : Int) <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best)) (PreH30 : (retval = (0 : Int))) ,
@@ -2412,7 +2646,27 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((FitsDims (Znth i ys_spec (0 :
   “ ((rj + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (rj + 1)) ”
 
-noncomputable def solver_safety_wit_48 : Prop :=
+noncomputable def solver_safety_wit_60 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((FitsDims (Znth i ys_spec (0 : Int)) (Znth i xs_spec (0 : Int)) (Znth j xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) a b))) (PreH3 : (rj = (0 : Int))) (PreH4 : (rj = (0 : Int))) (PreH5 : (ri ≠ (0 : Int))) (PreH6 : (ri ≠ (0 : Int))) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH9 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH10 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH11 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@Prod.fst Int Int) (paper)) = a)) (PreH15 : (((@Prod.snd Int Int) (paper)) = b)) (PreH16 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH17 : (((@Zlength Int) (xs_spec)) = n)) (PreH18 : (((@Zlength Int) (ys_spec)) = n)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : ((0 : Int) <= ri)) (PreH24 : (ri < 2)) (PreH25 : ((0 : Int) <= rj)) (PreH26 : (rj <= 2)) (PreH27 : ((0 : Int) <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best)) (PreH30 : (retval = (0 : Int))) ,
+  (intArray.full y n ys_spec)
+  ** (intArray.full x n xs_spec)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ri" ) )) # Int |-> (ri))
+  ** ((( &( "rj" ) )) # Int |-> (rj))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_61 : Prop :=
   forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((FitsDims (Znth i xs_spec (0 : Int)) (Znth i ys_spec (0 : Int)) (Znth j ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) a b))) (PreH3 : (rj ≠ (0 : Int))) (PreH4 : (rj ≠ (0 : Int))) (PreH5 : (ri = (0 : Int))) (PreH6 : (ri = (0 : Int))) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH9 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH10 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH11 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@Prod.fst Int Int) (paper)) = a)) (PreH15 : (((@Prod.snd Int Int) (paper)) = b)) (PreH16 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH17 : (((@Zlength Int) (xs_spec)) = n)) (PreH18 : (((@Zlength Int) (ys_spec)) = n)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : ((0 : Int) <= ri)) (PreH24 : (ri < 2)) (PreH25 : ((0 : Int) <= rj)) (PreH26 : (rj <= 2)) (PreH27 : ((0 : Int) <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best)) (PreH30 : (retval = (0 : Int))) ,
@@ -2432,7 +2686,27 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((FitsDims (Znth i xs_spec (0 :
   “ ((rj + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (rj + 1)) ”
 
-noncomputable def solver_safety_wit_49 : Prop :=
+noncomputable def solver_safety_wit_62 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((FitsDims (Znth i xs_spec (0 : Int)) (Znth i ys_spec (0 : Int)) (Znth j ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) a b))) (PreH3 : (rj ≠ (0 : Int))) (PreH4 : (rj ≠ (0 : Int))) (PreH5 : (ri = (0 : Int))) (PreH6 : (ri = (0 : Int))) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH9 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH10 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH11 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@Prod.fst Int Int) (paper)) = a)) (PreH15 : (((@Prod.snd Int Int) (paper)) = b)) (PreH16 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH17 : (((@Zlength Int) (xs_spec)) = n)) (PreH18 : (((@Zlength Int) (ys_spec)) = n)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : ((0 : Int) <= ri)) (PreH24 : (ri < 2)) (PreH25 : ((0 : Int) <= rj)) (PreH26 : (rj <= 2)) (PreH27 : ((0 : Int) <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best)) (PreH30 : (retval = (0 : Int))) ,
+  (intArray.full x n xs_spec)
+  ** (intArray.full y n ys_spec)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ri" ) )) # Int |-> (ri))
+  ** ((( &( "rj" ) )) # Int |-> (rj))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_63 : Prop :=
   forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((FitsDims (Znth i xs_spec (0 : Int)) (Znth i ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) a b))) (PreH3 : (rj = (0 : Int))) (PreH4 : (rj = (0 : Int))) (PreH5 : (ri = (0 : Int))) (PreH6 : (ri = (0 : Int))) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH9 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH10 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH11 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@Prod.fst Int Int) (paper)) = a)) (PreH15 : (((@Prod.snd Int Int) (paper)) = b)) (PreH16 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH17 : (((@Zlength Int) (xs_spec)) = n)) (PreH18 : (((@Zlength Int) (ys_spec)) = n)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : ((0 : Int) <= ri)) (PreH24 : (ri < 2)) (PreH25 : ((0 : Int) <= rj)) (PreH26 : (rj <= 2)) (PreH27 : ((0 : Int) <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best)) (PreH30 : (retval = (0 : Int))) ,
@@ -2451,6 +2725,26 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((FitsDims (Znth i xs_spec (0 :
 |--
   “ ((rj + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (rj + 1)) ”
+
+noncomputable def solver_safety_wit_64 : Prop :=
+  forall (paper : (Int × Int)) (seals : (List (Int × Int))) (x : Int) (y : Int) (n : Int) (a : Int) (b : Int) (xs_spec : (List Int)) (ys_spec : (List Int)) (i : Int) (j : Int) (ri : Int) (rj : Int) (best : Int) (retval : Int) ,
+forall (__default : (Int × Int)),
+forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((FitsDims (Znth i xs_spec (0 : Int)) (Znth i ys_spec (0 : Int)) (Znth j xs_spec (0 : Int)) (Znth j ys_spec (0 : Int)) a b))) (PreH3 : (rj = (0 : Int))) (PreH4 : (rj = (0 : Int))) (PreH5 : (ri = (0 : Int))) (PreH6 : (ri = (0 : Int))) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@Prod.fst Int Int) (paper)))) (PreH9 : (((@Prod.fst Int Int) (paper)) <= 100)) (PreH10 : (1 <= ((@Prod.snd Int Int) (paper)))) (PreH11 : (((@Prod.snd Int Int) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@Prod.fst Int Int) (paper)) = a)) (PreH15 : (((@Prod.snd Int Int) (paper)) = b)) (PreH16 : (n = ((@Zlength (Int × Int)) (seals)))) (PreH17 : (((@Zlength Int) (xs_spec)) = n)) (PreH18 : (((@Zlength Int) (ys_spec)) = n)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) ((Znth k seals __default)))) ∧ (((@Prod.fst Int Int) ((Znth k seals __default))) <= 100)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth k seals __default))))) ∧ (((@Prod.snd Int Int) ((Znth k seals __default))) <= 100)) ∧ ((Znth k xs_spec (0 : Int)) = ((@Prod.fst Int Int) ((Znth k seals __default))))) ∧ ((Znth k ys_spec (0 : Int)) = ((@Prod.snd Int Int) ((Znth k seals __default))))))) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : ((0 : Int) <= ri)) (PreH24 : (ri < 2)) (PreH25 : ((0 : Int) <= rj)) (PreH26 : (rj <= 2)) (PreH27 : ((0 : Int) <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best)) (PreH30 : (retval = (0 : Int))) ,
+  (intArray.full y n ys_spec)
+  ** (intArray.full x n xs_spec)
+  ** ((( &( "x" ) )) # Ptr |-> (x))
+  ** ((( &( "y" ) )) # Ptr |-> (y))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ri" ) )) # Int |-> (ri))
+  ** ((( &( "rj" ) )) # Int |-> (rj))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -5777,6 +6071,21 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_47 : solver_safety_wit_47
   proof_of_solver_safety_wit_48 : solver_safety_wit_48
   proof_of_solver_safety_wit_49 : solver_safety_wit_49
+  proof_of_solver_safety_wit_50 : solver_safety_wit_50
+  proof_of_solver_safety_wit_51 : solver_safety_wit_51
+  proof_of_solver_safety_wit_52 : solver_safety_wit_52
+  proof_of_solver_safety_wit_53 : solver_safety_wit_53
+  proof_of_solver_safety_wit_54 : solver_safety_wit_54
+  proof_of_solver_safety_wit_55 : solver_safety_wit_55
+  proof_of_solver_safety_wit_56 : solver_safety_wit_56
+  proof_of_solver_safety_wit_57 : solver_safety_wit_57
+  proof_of_solver_safety_wit_58 : solver_safety_wit_58
+  proof_of_solver_safety_wit_59 : solver_safety_wit_59
+  proof_of_solver_safety_wit_60 : solver_safety_wit_60
+  proof_of_solver_safety_wit_61 : solver_safety_wit_61
+  proof_of_solver_safety_wit_62 : solver_safety_wit_62
+  proof_of_solver_safety_wit_63 : solver_safety_wit_63
+  proof_of_solver_safety_wit_64 : solver_safety_wit_64
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3
   proof_of_solver_entail_wit_4 : solver_entail_wit_4

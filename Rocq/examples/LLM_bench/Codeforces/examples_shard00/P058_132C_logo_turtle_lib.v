@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -155,9 +154,7 @@ Definition TurtleAnswerPrefix
      TurtleCellIndex commands flips direction slot < done /\
      answer = Z.abs (slot - Zlength commands)).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Classical_Prop Psatz.
 Lemma prefix_reachable_zero_iff__init_layer :
   forall commands flips direction slot,
     PrefixReachable commands 0 flips direction slot <->

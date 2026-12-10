@@ -2,6 +2,61 @@ From SimpleC.Verification Require Import VCPrelude.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Module Specs.
+Module given_from_of_two_marked_calls.
+Definition default : naive_C_Rules.Spec ([], i32)%ctype :=
+  fun F =>
+HoareFun ([], i32)%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (TT && emp ))
+  F.
+End given_from_of_two_marked_calls.
+Module given_of_marked_call.
+Definition default : naive_C_Rules.Spec ([], i32)%ctype :=
+  fun F =>
+HoareFun ([], i32)%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (EX (u: Z) ,
+  “ (retval = (Z.shiftl 1 u)) ”
+  &&  “ (u >= 2) ”
+  &&  emp))
+  F.
+End given_of_marked_call.
+Module bounded_power_of_two.
+Definition default : naive_C_Rules.Spec ([], i32)%ctype :=
+  fun F =>
+HoareFun ([], i32)%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (EX (t: Z) ,
+  “ (0 < t) ”
+  &&  “ (t < 10) ”
+  &&  “ (retval = (Z.shiftl 1 (t + 2 ))) ”
+  &&  emp))
+  F.
+End bounded_power_of_two.
+End Specs.
+
+Module FnPtrSpec.
+Module given_from_of_two_marked_calls.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "given_from_of_two_marked_calls" ) ) Specs.given_from_of_two_marked_calls.default.
+End given_from_of_two_marked_calls.
+Module given_of_marked_call.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "given_of_marked_call" ) ) Specs.given_of_marked_call.default.
+End given_of_marked_call.
+Module bounded_power_of_two.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "bounded_power_of_two" ) ) Specs.bounded_power_of_two.default.
+End bounded_power_of_two.
+End FnPtrSpec.
+
 (*----- Function bounded_power_of_two -----*)
 
 Definition bounded_power_of_two_safety_wit_1 :=

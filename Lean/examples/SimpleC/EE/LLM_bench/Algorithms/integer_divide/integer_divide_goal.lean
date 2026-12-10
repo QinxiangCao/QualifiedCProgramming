@@ -177,6 +177,20 @@ forall (PreH1 : ((cnt + 1) < original)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= 
 
 noncomputable def divide_safety_wit_8 : Prop :=
   forall (original : Int) (p : Int) (factors : (List Int)) (n : Int) (i : Int) (cnt : Int) ,
+forall (PreH1 : ((cnt + 1) < original)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (i >= INT_MIN)) (PreH5 : (n >= INT_MIN)) (PreH6 : ((Z.rem n i) = (0 : Int))) (PreH7 : (1 <= original)) (PreH8 : (original <= INT_MAX)) (PreH9 : (1 <= n)) (PreH10 : (n <= original)) (PreH11 : (2 <= i)) (PreH12 : (i <= original)) (PreH13 : (n = 1)) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt < original)) (PreH16 : (((@Zlength Int) (factors)) = cnt)) (PreH17 : (FactorizationProgress original factors n i)) ,
+  ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.undef_seg p (0 : Int) 1)
+  ** (intArray.seg p 1 (1 + cnt) factors)
+  ** (intArray.undef_seg p (1 + cnt) original)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def divide_safety_wit_9 : Prop :=
+  forall (original : Int) (p : Int) (factors : (List Int)) (n : Int) (i : Int) (cnt : Int) ,
 forall (PreH1 : ((cnt + 1) < original)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (i >= INT_MIN)) (PreH5 : (n >= INT_MIN)) (PreH6 : ((Z.rem n i) = (0 : Int))) (PreH7 : (1 <= original)) (PreH8 : (original <= INT_MAX)) (PreH9 : (1 <= n)) (PreH10 : (n <= original)) (PreH11 : (2 <= i)) (PreH12 : (i <= original)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt < original)) (PreH16 : (((@Zlength Int) (factors)) = cnt)) (PreH17 : (FactorizationProgress original factors n i)) ,
   ((( &( "cnt" ) )) # Int |-> (cnt))
   ** ((( &( "p" ) )) # Ptr |-> (p))
@@ -189,7 +203,21 @@ forall (PreH1 : ((cnt + 1) < original)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= 
   “ ((cnt + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (cnt + 1)) ”
 
-noncomputable def divide_safety_wit_9 : Prop :=
+noncomputable def divide_safety_wit_10 : Prop :=
+  forall (original : Int) (p : Int) (factors : (List Int)) (n : Int) (i : Int) (cnt : Int) ,
+forall (PreH1 : ((cnt + 1) < original)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (i >= INT_MIN)) (PreH5 : (n >= INT_MIN)) (PreH6 : ((Z.rem n i) = (0 : Int))) (PreH7 : (1 <= original)) (PreH8 : (original <= INT_MAX)) (PreH9 : (1 <= n)) (PreH10 : (n <= original)) (PreH11 : (2 <= i)) (PreH12 : (i <= original)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt < original)) (PreH16 : (((@Zlength Int) (factors)) = cnt)) (PreH17 : (FactorizationProgress original factors n i)) ,
+  ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.undef_seg p (0 : Int) 1)
+  ** (intArray.seg p 1 (1 + cnt) factors)
+  ** (intArray.undef_seg p (1 + cnt) original)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def divide_safety_wit_11 : Prop :=
   forall (original : Int) (p : Int) (factors : (List Int)) (n : Int) (i : Int) (cnt : Int) ,
 forall (PreH1 : ((cnt + 1) < original)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (i >= INT_MIN)) (PreH5 : (n >= INT_MIN)) (PreH6 : ((Z.rem n i) = (0 : Int))) (PreH7 : (1 <= original)) (PreH8 : (original <= INT_MAX)) (PreH9 : (1 <= n)) (PreH10 : (n <= original)) (PreH11 : (2 <= i)) (PreH12 : (i <= original)) (PreH13 : (n = 1)) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt < original)) (PreH16 : (((@Zlength Int) (factors)) = cnt)) (PreH17 : (FactorizationProgress original factors n i)) ,
   (intArray.seg p 1 ((1 + cnt) + 1) (factors ++ (i :: (@List.nil Int))))
@@ -203,7 +231,7 @@ forall (PreH1 : ((cnt + 1) < original)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= 
   “ ((n ≠ (INT_MIN)) ∨ (i ≠ (-1))) ” &&
   “ (i ≠ (0 : Int)) ”
 
-noncomputable def divide_safety_wit_10 : Prop :=
+noncomputable def divide_safety_wit_12 : Prop :=
   forall (original : Int) (p : Int) (factors : (List Int)) (n : Int) (i : Int) (cnt : Int) ,
 forall (PreH1 : ((cnt + 1) < original)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (i >= INT_MIN)) (PreH5 : (n >= INT_MIN)) (PreH6 : ((Z.rem n i) = (0 : Int))) (PreH7 : (1 <= original)) (PreH8 : (original <= INT_MAX)) (PreH9 : (1 <= n)) (PreH10 : (n <= original)) (PreH11 : (2 <= i)) (PreH12 : (i <= original)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt < original)) (PreH16 : (((@Zlength Int) (factors)) = cnt)) (PreH17 : (FactorizationProgress original factors n i)) ,
   (intArray.seg p 1 ((1 + cnt) + 1) (factors ++ (i :: (@List.nil Int))))
@@ -217,7 +245,7 @@ forall (PreH1 : ((cnt + 1) < original)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= 
   “ ((n ≠ (INT_MIN)) ∨ (i ≠ (-1))) ” &&
   “ (i ≠ (0 : Int)) ”
 
-noncomputable def divide_safety_wit_11 : Prop :=
+noncomputable def divide_safety_wit_13 : Prop :=
   forall (original : Int) (p : Int) (factors : (List Int)) (n : Int) (i : Int) (cnt : Int) ,
 forall (PreH1 : ((Z.rem n i) ≠ (0 : Int))) (PreH2 : (1 <= original)) (PreH3 : (original <= INT_MAX)) (PreH4 : (1 <= n)) (PreH5 : (n <= original)) (PreH6 : (2 <= i)) (PreH7 : (i <= original)) (PreH8 : (n = 1)) (PreH9 : ((0 : Int) <= cnt)) (PreH10 : (cnt < original)) (PreH11 : (((@Zlength Int) (factors)) = cnt)) (PreH12 : (FactorizationProgress original factors n i)) ,
   ((( &( "p" ) )) # Ptr |-> (p))
@@ -231,7 +259,7 @@ forall (PreH1 : ((Z.rem n i) ≠ (0 : Int))) (PreH2 : (1 <= original)) (PreH3 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def divide_safety_wit_12 : Prop :=
+noncomputable def divide_safety_wit_14 : Prop :=
   forall (original : Int) (p : Int) (factors : (List Int)) (n : Int) (i : Int) (cnt : Int) ,
 forall (PreH1 : ((Z.rem n i) ≠ (0 : Int))) (PreH2 : (1 <= original)) (PreH3 : (original <= INT_MAX)) (PreH4 : (1 <= n)) (PreH5 : (n <= original)) (PreH6 : (2 <= i)) (PreH7 : (i <= original)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= cnt)) (PreH10 : (cnt < original)) (PreH11 : (((@Zlength Int) (factors)) = cnt)) (PreH12 : (FactorizationProgress original factors n i)) ,
   ((( &( "p" ) )) # Ptr |-> (p))
@@ -245,7 +273,7 @@ forall (PreH1 : ((Z.rem n i) ≠ (0 : Int))) (PreH2 : (1 <= original)) (PreH3 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def divide_safety_wit_13 : Prop :=
+noncomputable def divide_safety_wit_15 : Prop :=
   forall (original : Int) (p : Int) (factors : (List Int)) (n : Int) (i : Int) (cnt : Int) ,
 forall (PreH1 : (n ≠ 1)) (PreH2 : ((Z.rem n i) ≠ (0 : Int))) (PreH3 : (1 <= original)) (PreH4 : (original <= INT_MAX)) (PreH5 : (1 <= n)) (PreH6 : (n <= original)) (PreH7 : (2 <= i)) (PreH8 : (i <= original)) (PreH9 : (n = 1)) (PreH10 : ((0 : Int) <= cnt)) (PreH11 : (cnt < original)) (PreH12 : (((@Zlength Int) (factors)) = cnt)) (PreH13 : (FactorizationProgress original factors n i)) ,
   ((( &( "p" ) )) # Ptr |-> (p))
@@ -258,7 +286,7 @@ forall (PreH1 : (n ≠ 1)) (PreH2 : ((Z.rem n i) ≠ (0 : Int))) (PreH3 : (1 <= 
 |--
   “ False ”
 
-noncomputable def divide_safety_wit_14 : Prop :=
+noncomputable def divide_safety_wit_16 : Prop :=
   forall (original : Int) (p : Int) (factors : (List Int)) (n : Int) (i : Int) (cnt : Int) ,
 forall (PreH1 : (n = 1)) (PreH2 : ((Z.rem n i) ≠ (0 : Int))) (PreH3 : (1 <= original)) (PreH4 : (original <= INT_MAX)) (PreH5 : (1 <= n)) (PreH6 : (n <= original)) (PreH7 : (2 <= i)) (PreH8 : (i <= original)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= cnt)) (PreH11 : (cnt < original)) (PreH12 : (((@Zlength Int) (factors)) = cnt)) (PreH13 : (FactorizationProgress original factors n i)) ,
   ((( &( "p" ) )) # Ptr |-> (p))
@@ -271,7 +299,7 @@ forall (PreH1 : (n = 1)) (PreH2 : ((Z.rem n i) ≠ (0 : Int))) (PreH3 : (1 <= or
 |--
   “ False ”
 
-noncomputable def divide_safety_wit_15 : Prop :=
+noncomputable def divide_safety_wit_17 : Prop :=
   forall (original : Int) (p : Int) (factors : (List Int)) (n : Int) (i : Int) (cnt : Int) ,
 forall (PreH1 : (i < INT_MAX)) (PreH2 : (cnt <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (cnt >= INT_MIN)) (PreH5 : (n >= INT_MIN)) (PreH6 : (n ≠ 1)) (PreH7 : ((Z.rem n i) ≠ (0 : Int))) (PreH8 : (1 <= original)) (PreH9 : (original <= INT_MAX)) (PreH10 : (1 <= n)) (PreH11 : (n <= original)) (PreH12 : (2 <= i)) (PreH13 : (i <= original)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= cnt)) (PreH16 : (cnt < original)) (PreH17 : (((@Zlength Int) (factors)) = cnt)) (PreH18 : (FactorizationProgress original factors n i)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -284,6 +312,20 @@ forall (PreH1 : (i < INT_MAX)) (PreH2 : (cnt <= INT_MAX)) (PreH3 : (n <= INT_MAX
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def divide_safety_wit_18 : Prop :=
+  forall (original : Int) (p : Int) (factors : (List Int)) (n : Int) (i : Int) (cnt : Int) ,
+forall (PreH1 : (i < INT_MAX)) (PreH2 : (cnt <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (cnt >= INT_MIN)) (PreH5 : (n >= INT_MIN)) (PreH6 : (n ≠ 1)) (PreH7 : ((Z.rem n i) ≠ (0 : Int))) (PreH8 : (1 <= original)) (PreH9 : (original <= INT_MAX)) (PreH10 : (1 <= n)) (PreH11 : (n <= original)) (PreH12 : (2 <= i)) (PreH13 : (i <= original)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= cnt)) (PreH16 : (cnt < original)) (PreH17 : (((@Zlength Int) (factors)) = cnt)) (PreH18 : (FactorizationProgress original factors n i)) ,
+  ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "cnt" ) )) # Int |-> (cnt))
+  ** (intArray.undef_seg p (0 : Int) 1)
+  ** (intArray.seg p 1 (1 + cnt) factors)
+  ** (intArray.undef_seg p (1 + cnt) original)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def divide_entail_wit_1 : Prop :=
   (
@@ -771,6 +813,9 @@ structure VC_Correct : Type where
   proof_of_divide_safety_wit_13 : divide_safety_wit_13
   proof_of_divide_safety_wit_14 : divide_safety_wit_14
   proof_of_divide_safety_wit_15 : divide_safety_wit_15
+  proof_of_divide_safety_wit_16 : divide_safety_wit_16
+  proof_of_divide_safety_wit_17 : divide_safety_wit_17
+  proof_of_divide_safety_wit_18 : divide_safety_wit_18
   proof_of_divide_entail_wit_2 : divide_entail_wit_2
   proof_of_divide_partial_solve_wit_1 : divide_partial_solve_wit_1
   proof_of_divide_partial_solve_wit_2 : divide_partial_solve_wit_2

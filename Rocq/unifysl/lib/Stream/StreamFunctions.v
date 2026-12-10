@@ -1,6 +1,4 @@
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Arith.Arith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import Psatz Arith List.
 Require Import Logic.lib.Coqlib.
 Require Import Logic.lib.StrongInduction.
 Require Import Logic.lib.Stream.SigStream.

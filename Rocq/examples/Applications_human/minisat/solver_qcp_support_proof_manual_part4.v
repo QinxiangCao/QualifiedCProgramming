@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import Coq.Reals.Reals.
+From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -382,7 +382,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_order_select_safety_wit_34 : order_select_safety_wit_34.
+Lemma proof_of_order_select_safety_wit_35 : order_select_safety_wit_35.
 Proof.
   msat_order_select_sift_child_bound size.
 Qed.
@@ -463,7 +463,6 @@ Proof.
     with (Zlength cn_words) in * by lia.
   rewrite Z.shiftl_mul_pow2 by lia.
   change (2 ^ 1) with 2.
-  rewrite signed_last_nbits_eq by (try lia; cbn; lia).
   assert (Hland : Z.land (Zlength cn_words * 2) cn_sel = 0).
   { assert (cn_sel = 0 \/ cn_sel = 1) as [-> | ->] by lia.
     - apply Z.land_0_r.

@@ -17,6 +17,7 @@
       (VerdictCode : bool -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P006_867A_between_the_offices_lib */
+/*@ Import Isabelle imports P006_867A_between_the_offices_lib */
 
 
 /* solver: pure. Returns 1 (YES) if first=='S' and last=='F', else 0. */

@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import Coq.Reals.Reals.
+From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -414,14 +414,14 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_37_learnt : solver_analyze_safety_wit_37_learnt.
+Lemma proof_of_solver_analyze_safety_wit_41_learnt : solver_analyze_safety_wit_41_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  msat_analyze_scan_count_bound.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_51_learnt : solver_analyze_safety_wit_51_learnt.
+Lemma proof_of_solver_analyze_safety_wit_69_learnt : solver_analyze_safety_wit_69_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  split_pures.
@@ -430,7 +430,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_53_learnt : solver_analyze_safety_wit_53_learnt.
+Lemma proof_of_solver_analyze_safety_wit_73_learnt : solver_analyze_safety_wit_73_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  split_pures; dump_pre_spatial.

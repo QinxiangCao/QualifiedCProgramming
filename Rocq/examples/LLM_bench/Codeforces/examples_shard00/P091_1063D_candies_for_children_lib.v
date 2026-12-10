@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -75,9 +74,7 @@ Definition CandyFeasibleInterval
 Definition CandyArithmeticBest (n x k best : Z) : Prop :=
   CandySearchPrefix n x k (2 * n + 1) best.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Permutation Psatz.
 Lemma candy_bit_cases__solver_final_semantics :
   forall (sweet : Z -> Prop) p,
     (sweet p /\ (if prop_dec (sweet p) then 1 else 0) = 1) \/

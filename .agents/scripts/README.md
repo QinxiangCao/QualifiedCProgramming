@@ -9,15 +9,16 @@ uv run --frozen --python 3.12 python .agents/scripts/verification-orchestrator/c
 uv run --frozen --python 3.12 python -m pytest .agents/scripts/tests -q
 ```
 
-The current CLI has 18 commands. `finalize-delivery` records that an owner stopped
+`finalize-delivery` records that an owner stopped
 writing and directly runs the complete role acceptance. Main follows the returned
 `{argv, cwd}` invocations; a shell-only terminal quotes the same arguments for its
 actual shell. Script location, target workspace, and caller cwd may differ.
 
 ## Data and control flow
 
-State **schema 4** stores fixed run inputs, three `current` task pointers, and one
-`attempts` collection. Group owner records live inside their proving attempt.
+State **schema 5** records the proof backend and task kind, fixed run inputs,
+three `current` task pointers, and one `attempts` collection. Group owner records
+live inside their proving attempt.
 Tasks are `prepared`, `running`, `returned`, `accepted`, or `blocked`. A same-owner
 repair returns that task to `prepared` with feedback and an increased repair index.
 An interrupted acceptance resumes from `returned` through `finalize-delivery`.
@@ -28,8 +29,7 @@ retry reason and source; group-gap batch routing is derived from current group
 facts. Main serializes business-state writes. Pause changes control and its signal
 while retaining tasks; resume derives actions again.
 
-Schema 3 and older runs are not migrated. Finish or recover them with their original
-code, or initialize a new run from current formal files.
+Initialize runs through the current CLI; do not edit state schemas by hand.
 
 ## Code responsibilities
 
@@ -51,17 +51,22 @@ Owners decide historical proof reuse and helper conflict repair.
 
 ## Paths, builds and publication
 
-The mapping remains `QCP_examples/<collection>/.../<input>.c` to
+For Rocq, paths map `QCP_examples/<collection>/.../<input>.c` to
 `Rocq/examples/<collection>/.../<case>_*.v`. C and formal stems may differ; logical
 path components must be legal Rocq identifiers. Physical roots may contain Unicode
 and spaces. Links, reparse points and escapes are rejected before normalization.
 
-An `_build` directory selects Dune; otherwise Make is used. `dependency_plan.json`
+For Rocq, an `_build` directory selects Dune; otherwise Make is used. `dependency_plan.json`
 contains only `build_mode`, `target`, `case_anchor`, and `dependencies`. Current/base
 membership follows from the case family and graph. Both backends share current
 compilation, group-wrapper checks, debug and library auditing. Native base builds
 are incremental; current sources run coqc on each check. One Coq command shares a
-900-second budget across preparation, Dune lock waiting and compilation.
+budget across preparation, Dune lock waiting and compilation, configured by
+`QCP_COQ_TIMEOUT_SECONDS` (default 1800 seconds).
+
+Isabelle uses independent case and strategy sessions, private check outputs and
+protected shared parent heaps. Its commands, paths and resource requirements are
+documented in the [backend guide](../docs/isabelle-backend-en.md).
 
 Symbolic execution launches at most one driver per command. Missing/empty required
 output fails without an automatic second attempt. Generated files are published
@@ -71,7 +76,8 @@ refuses to overwrite an external edit during recovery.
 Timing/log output is diagnostic. `timing_summary.json` includes `run`, `commands`,
 `annotation_attempts`, and `rounds`; summed durations are not parallel wall time.
 
-Tests exercise real installed Coq/Dune/Make and controller lifecycles in temporary
-workspaces. Native Windows validation remains outstanding; Linux skips or mocked
-Windows branches are not a native pass. See the orchestrator's Windows guide and
-[refactor review](REFACTOR_REVIEW.md) for the recorded validation scope.
+Tests exercise controller lifecycles in temporary workspaces and use installed
+backend tools where required. Skips and mocked platform branches are not native
+validation. See the orchestrator's
+[Windows guide](../skills/verification-orchestrator/docs/windows.md) and the
+[Isabelle backend guide](../docs/isabelle-backend-en.md) for platform requirements.

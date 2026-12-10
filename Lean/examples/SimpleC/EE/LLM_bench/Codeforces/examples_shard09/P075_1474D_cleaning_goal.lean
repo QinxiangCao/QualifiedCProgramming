@@ -397,6 +397,27 @@ forall (PreH1 : ((Znth ((i - 1) - (0 : Int)) (okpre_values ++ (old_okpre_i :: (@
 
 noncomputable def solver_safety_wit_13 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (old_pre_i : Int) (old_okpre_i : Int) (i : Int) ,
+forall (PreH1 : ((Znth ((i - 1) - (0 : Int)) (okpre_values ++ (old_okpre_i :: (@List.nil Int))) (0 : Int)) = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Int) (pre_values)) = i)) (PreH9 : (((@Zlength Int) (okpre_values)) = i)) (PreH10 : (PrefixResidualState values pre_values okpre_values)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) ,
+  (charArray.full okpre (i + 1) ((@replace_Znth Int) (i) ((0 : Int)) ((okpre_values ++ (old_okpre_i :: (@List.nil Int))))))
+  ** (int64Array.full pre (i + 1) ((@replace_Znth Int) (i) (((Znth i ((0 : Int) :: values) (0 : Int)) - (Znth ((i - 1) - (0 : Int)) (pre_values ++ (old_pre_i :: (@List.nil Int))) (0 : Int)))) ((pre_values ++ (old_pre_i :: (@List.nil Int))))))
+  ** (int64Array.full a (n + 1) ((0 : Int) :: values))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "suf" ) )) # Ptr |-> (suf))
+  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
+  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.missing_i_shape pre i i (n + 1))
+  ** (int64Array.full_shape suf (n + 2))
+  ** (charArray.missing_i_shape okpre i i (n + 1))
+  ** (charArray.full_shape oksuf (n + 2))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (old_pre_i : Int) (old_okpre_i : Int) (i : Int) ,
 forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (((Znth i ((0 : Int) :: values) (0 : Int)) - (Znth ((i - 1) - (0 : Int)) (pre_values ++ (old_pre_i :: (@List.nil Int))) (0 : Int)))) ((pre_values ++ (old_pre_i :: (@List.nil Int))))) (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth ((i - 1) - (0 : Int)) (okpre_values ++ (old_okpre_i :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Int) (pre_values)) = i)) (PreH10 : (((@Zlength Int) (okpre_values)) = i)) (PreH11 : (PrefixResidualState values pre_values okpre_values)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) ,
   (charArray.full okpre (i + 1) ((@replace_Znth Int) (i) (1) ((okpre_values ++ (old_okpre_i :: (@List.nil Int))))))
   ** (int64Array.full pre (i + 1) ((@replace_Znth Int) (i) (((Znth i ((0 : Int) :: values) (0 : Int)) - (Znth ((i - 1) - (0 : Int)) (pre_values ++ (old_pre_i :: (@List.nil Int))) (0 : Int)))) ((pre_values ++ (old_pre_i :: (@List.nil Int))))))
@@ -416,7 +437,28 @@ forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (((Znth i ((0 : Int) :: values
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (old_pre_i : Int) (old_okpre_i : Int) (i : Int) ,
+forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (((Znth i ((0 : Int) :: values) (0 : Int)) - (Znth ((i - 1) - (0 : Int)) (pre_values ++ (old_pre_i :: (@List.nil Int))) (0 : Int)))) ((pre_values ++ (old_pre_i :: (@List.nil Int))))) (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth ((i - 1) - (0 : Int)) (okpre_values ++ (old_okpre_i :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Int) (pre_values)) = i)) (PreH10 : (((@Zlength Int) (okpre_values)) = i)) (PreH11 : (PrefixResidualState values pre_values okpre_values)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) ,
+  (charArray.full okpre (i + 1) ((@replace_Znth Int) (i) (1) ((okpre_values ++ (old_okpre_i :: (@List.nil Int))))))
+  ** (int64Array.full pre (i + 1) ((@replace_Znth Int) (i) (((Znth i ((0 : Int) :: values) (0 : Int)) - (Znth ((i - 1) - (0 : Int)) (pre_values ++ (old_pre_i :: (@List.nil Int))) (0 : Int)))) ((pre_values ++ (old_pre_i :: (@List.nil Int))))))
+  ** (int64Array.full a (n + 1) ((0 : Int) :: values))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "suf" ) )) # Ptr |-> (suf))
+  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
+  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.missing_i_shape pre i i (n + 1))
+  ** (int64Array.full_shape suf (n + 2))
+  ** (charArray.missing_i_shape okpre i i (n + 1))
+  ** (charArray.full_shape oksuf (n + 2))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (old_pre_i : Int) (old_okpre_i : Int) (i : Int) ,
 forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (((Znth i ((0 : Int) :: values) (0 : Int)) - (Znth ((i - 1) - (0 : Int)) (pre_values ++ (old_pre_i :: (@List.nil Int))) (0 : Int)))) ((pre_values ++ (old_pre_i :: (@List.nil Int))))) (0 : Int)) < (0 : Int))) (PreH2 : ((Znth ((i - 1) - (0 : Int)) (okpre_values ++ (old_okpre_i :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Int) (pre_values)) = i)) (PreH10 : (((@Zlength Int) (okpre_values)) = i)) (PreH11 : (PrefixResidualState values pre_values okpre_values)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) ,
   (charArray.full okpre (i + 1) ((@replace_Znth Int) (i) ((0 : Int)) ((okpre_values ++ (old_okpre_i :: (@List.nil Int))))))
@@ -437,7 +479,28 @@ forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (((Znth i ((0 : Int) :: values
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (old_pre_i : Int) (old_okpre_i : Int) (i : Int) ,
+forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (((Znth i ((0 : Int) :: values) (0 : Int)) - (Znth ((i - 1) - (0 : Int)) (pre_values ++ (old_pre_i :: (@List.nil Int))) (0 : Int)))) ((pre_values ++ (old_pre_i :: (@List.nil Int))))) (0 : Int)) < (0 : Int))) (PreH2 : ((Znth ((i - 1) - (0 : Int)) (okpre_values ++ (old_okpre_i :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Int) (pre_values)) = i)) (PreH10 : (((@Zlength Int) (okpre_values)) = i)) (PreH11 : (PrefixResidualState values pre_values okpre_values)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) ,
+  (charArray.full okpre (i + 1) ((@replace_Znth Int) (i) ((0 : Int)) ((okpre_values ++ (old_okpre_i :: (@List.nil Int))))))
+  ** (int64Array.full pre (i + 1) ((@replace_Znth Int) (i) (((Znth i ((0 : Int) :: values) (0 : Int)) - (Znth ((i - 1) - (0 : Int)) (pre_values ++ (old_pre_i :: (@List.nil Int))) (0 : Int)))) ((pre_values ++ (old_pre_i :: (@List.nil Int))))))
+  ** (int64Array.full a (n + 1) ((0 : Int) :: values))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "suf" ) )) # Ptr |-> (suf))
+  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
+  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.missing_i_shape pre i i (n + 1))
+  ** (int64Array.full_shape suf (n + 2))
+  ** (charArray.missing_i_shape okpre i i (n + 1))
+  ** (charArray.full_shape oksuf (n + 2))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (old_suf_terminal : Int) (old_oksuf_terminal : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH6 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH7 : (PrefixResidualState values pre_values okpre_values)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -457,7 +520,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((n + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (old_suf_terminal : Int) (old_oksuf_terminal : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH6 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH7 : (PrefixResidualState values pre_values okpre_values)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -477,7 +540,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (old_suf_terminal : Int) (old_oksuf_terminal : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH6 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH7 : (PrefixResidualState values pre_values okpre_values)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -497,7 +560,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (old_oksuf_terminal : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH6 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH7 : (PrefixResidualState values pre_values okpre_values)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -517,7 +580,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((n + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n + 1)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (old_oksuf_terminal : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH6 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH7 : (PrefixResidualState values pre_values okpre_values)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -537,7 +600,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (old_oksuf_terminal : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH6 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH7 : (PrefixResidualState values pre_values okpre_values)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -557,7 +620,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (PrefixResidualState values pre_values okpre_values)) (PreH12 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH14 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -578,7 +641,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
   (
 forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_prefix : (List Int)) (oksuf_prefix : (List Int)) (i : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_prefix)) = (i + 1))) (PreH12 : (((@Zlength Int) (oksuf_prefix)) = (i + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH16 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
@@ -622,7 +685,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((-9223372036854775808) <= ((Znth i ((0 : Int) :: values) (0 : Int)) - (Znth ((i + 1) - (i + 1)) suf_values (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_22_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_25_split_goal_1 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_prefix : (List Int)) (oksuf_prefix : (List Int)) (i : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_prefix)) = (i + 1))) (PreH12 : (((@Zlength Int) (oksuf_prefix)) = (i + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH16 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
   (int64Array.seg suf (i + 1) (n + 2) suf_values)
@@ -642,7 +705,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) 
 |--
   “ (((Znth i ((0 : Int) :: values) (0 : Int)) - (Znth ((i + 1) - (i + 1)) suf_values (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_22_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_25_split_goal_2 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_prefix : (List Int)) (oksuf_prefix : (List Int)) (i : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_prefix)) = (i + 1))) (PreH12 : (((@Zlength Int) (oksuf_prefix)) = (i + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH16 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
   (int64Array.seg suf (i + 1) (n + 2) suf_values)
@@ -662,93 +725,93 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) 
 |--
   “ ((-9223372036854775808) <= ((Znth i ((0 : Int) :: values) (0 : Int)) - (Znth ((i + 1) - (i + 1)) suf_values (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_prefix : (List Int)) (oksuf_prefix : (List Int)) (i : Int) ,
-forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_prefix)) = (i + 1))) (PreH12 : (((@Zlength Int) (oksuf_prefix)) = (i + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH16 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
-  (int64Array.full a (n + 1) ((0 : Int) :: values))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "pre" ) )) # Ptr |-> (pre))
-  ** ((( &( "suf" ) )) # Ptr |-> (suf))
-  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
-  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (int64Array.full pre (n + 1) pre_values)
-  ** (int64Array.seg suf (0 : Int) (i + 1) suf_prefix)
-  ** (int64Array.seg suf (i + 1) (n + 2) suf_values)
-  ** (charArray.full okpre (n + 1) okpre_values)
-  ** (charArray.seg oksuf (0 : Int) (i + 1) oksuf_prefix)
-  ** (charArray.seg oksuf (i + 1) (n + 2) oksuf_values)
-|--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
-
-noncomputable def solver_safety_wit_24 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_prefix : (List Int)) (oksuf_prefix : (List Int)) (i : Int) ,
-forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_prefix)) = (i + 1))) (PreH12 : (((@Zlength Int) (oksuf_prefix)) = (i + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH16 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
-  (int64Array.full a (n + 1) ((0 : Int) :: values))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "pre" ) )) # Ptr |-> (pre))
-  ** ((( &( "suf" ) )) # Ptr |-> (suf))
-  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
-  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (int64Array.full pre (n + 1) pre_values)
-  ** (int64Array.seg suf (0 : Int) (i + 1) suf_prefix)
-  ** (int64Array.seg suf (i + 1) (n + 2) suf_values)
-  ** (charArray.full okpre (n + 1) okpre_values)
-  ** (charArray.seg oksuf (0 : Int) (i + 1) oksuf_prefix)
-  ** (charArray.seg oksuf (i + 1) (n + 2) oksuf_values)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
-
-noncomputable def solver_safety_wit_25 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_leading : (List Int)) (oksuf_prefix : (List Int)) (new_suf_i : Int) (i : Int) ,
-forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_leading)) = i)) (PreH12 : (((@Zlength Int) (oksuf_prefix)) = (i + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : (new_suf_i = ((Znth (i - 1) values (0 : Int)) - (Znth (0 : Int) suf_values (0 : Int))))) (PreH16 : (((-1000000000) * ((n - i) + 1)) <= new_suf_i)) (PreH17 : (new_suf_i <= (1000000000 * ((n - i) + 1)))) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
-  ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "pre" ) )) # Ptr |-> (pre))
-  ** ((( &( "suf" ) )) # Ptr |-> (suf))
-  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
-  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (int64Array.full a (n + 1) ((0 : Int) :: values))
-  ** (int64Array.full pre (n + 1) pre_values)
-  ** (int64Array.seg suf (0 : Int) i suf_leading)
-  ** (((suf + (i * sizeof(INT64)))) # Int64 |-> (new_suf_i))
-  ** (int64Array.seg suf (i + 1) (n + 2) suf_values)
-  ** (charArray.full okpre (n + 1) okpre_values)
-  ** (charArray.seg oksuf (0 : Int) (i + 1) oksuf_prefix)
-  ** (charArray.seg oksuf (i + 1) (n + 2) oksuf_values)
-|--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
-
 noncomputable def solver_safety_wit_26 : Prop :=
-  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_leading : (List Int)) (oksuf_prefix : (List Int)) (new_suf_i : Int) (i : Int) ,
-forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_leading)) = i)) (PreH12 : (((@Zlength Int) (oksuf_prefix)) = (i + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : (new_suf_i = ((Znth (i - 1) values (0 : Int)) - (Znth (0 : Int) suf_values (0 : Int))))) (PreH16 : (((-1000000000) * ((n - i) + 1)) <= new_suf_i)) (PreH17 : (new_suf_i <= (1000000000 * ((n - i) + 1)))) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
-  ((( &( "a" ) )) # Ptr |-> (a))
+  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_prefix : (List Int)) (oksuf_prefix : (List Int)) (i : Int) ,
+forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_prefix)) = (i + 1))) (PreH12 : (((@Zlength Int) (oksuf_prefix)) = (i + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH16 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
+  (int64Array.full a (n + 1) ((0 : Int) :: values))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "pre" ) )) # Ptr |-> (pre))
   ** ((( &( "suf" ) )) # Ptr |-> (suf))
   ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
   ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** (int64Array.full a (n + 1) ((0 : Int) :: values))
   ** (int64Array.full pre (n + 1) pre_values)
-  ** (int64Array.seg suf (0 : Int) i suf_leading)
-  ** (((suf + (i * sizeof(INT64)))) # Int64 |-> (new_suf_i))
+  ** (int64Array.seg suf (0 : Int) (i + 1) suf_prefix)
   ** (int64Array.seg suf (i + 1) (n + 2) suf_values)
   ** (charArray.full okpre (n + 1) okpre_values)
   ** (charArray.seg oksuf (0 : Int) (i + 1) oksuf_prefix)
   ** (charArray.seg oksuf (i + 1) (n + 2) oksuf_values)
 |--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solver_safety_wit_27 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_prefix : (List Int)) (oksuf_prefix : (List Int)) (i : Int) ,
+forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_prefix)) = (i + 1))) (PreH12 : (((@Zlength Int) (oksuf_prefix)) = (i + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH16 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
+  (int64Array.full a (n + 1) ((0 : Int) :: values))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "suf" ) )) # Ptr |-> (suf))
+  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
+  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full pre (n + 1) pre_values)
+  ** (int64Array.seg suf (0 : Int) (i + 1) suf_prefix)
+  ** (int64Array.seg suf (i + 1) (n + 2) suf_values)
+  ** (charArray.full okpre (n + 1) okpre_values)
+  ** (charArray.seg oksuf (0 : Int) (i + 1) oksuf_prefix)
+  ** (charArray.seg oksuf (i + 1) (n + 2) oksuf_values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_28 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_leading : (List Int)) (oksuf_prefix : (List Int)) (new_suf_i : Int) (i : Int) ,
+forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_leading)) = i)) (PreH12 : (((@Zlength Int) (oksuf_prefix)) = (i + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : (new_suf_i = ((Znth (i - 1) values (0 : Int)) - (Znth (0 : Int) suf_values (0 : Int))))) (PreH16 : (((-1000000000) * ((n - i) + 1)) <= new_suf_i)) (PreH17 : (new_suf_i <= (1000000000 * ((n - i) + 1)))) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
+  ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "suf" ) )) # Ptr |-> (suf))
+  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
+  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full a (n + 1) ((0 : Int) :: values))
+  ** (int64Array.full pre (n + 1) pre_values)
+  ** (int64Array.seg suf (0 : Int) i suf_leading)
+  ** (((suf + (i * sizeof(INT64)))) # Int64 |-> (new_suf_i))
+  ** (int64Array.seg suf (i + 1) (n + 2) suf_values)
+  ** (charArray.full okpre (n + 1) okpre_values)
+  ** (charArray.seg oksuf (0 : Int) (i + 1) oksuf_prefix)
+  ** (charArray.seg oksuf (i + 1) (n + 2) oksuf_values)
+|--
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_29 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_leading : (List Int)) (oksuf_prefix : (List Int)) (new_suf_i : Int) (i : Int) ,
+forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_leading)) = i)) (PreH12 : (((@Zlength Int) (oksuf_prefix)) = (i + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : (new_suf_i = ((Znth (i - 1) values (0 : Int)) - (Znth (0 : Int) suf_values (0 : Int))))) (PreH16 : (((-1000000000) * ((n - i) + 1)) <= new_suf_i)) (PreH17 : (new_suf_i <= (1000000000 * ((n - i) + 1)))) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
+  ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "suf" ) )) # Ptr |-> (suf))
+  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
+  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full a (n + 1) ((0 : Int) :: values))
+  ** (int64Array.full pre (n + 1) pre_values)
+  ** (int64Array.seg suf (0 : Int) i suf_leading)
+  ** (((suf + (i * sizeof(INT64)))) # Int64 |-> (new_suf_i))
+  ** (int64Array.seg suf (i + 1) (n + 2) suf_values)
+  ** (charArray.full okpre (n + 1) okpre_values)
+  ** (charArray.seg oksuf (0 : Int) (i + 1) oksuf_prefix)
+  ** (charArray.seg oksuf (i + 1) (n + 2) oksuf_values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_30 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_leading : (List Int)) (oksuf_prefix : (List Int)) (new_suf_i : Int) (i : Int) ,
 forall (PreH1 : ((Znth ((i + 1) - (i + 1)) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH10 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH12 : (((@Zlength Int) (suf_leading)) = i)) (PreH13 : (((@Zlength Int) (oksuf_prefix)) = (i + 1))) (PreH14 : (PrefixResidualState values pre_values okpre_values)) (PreH15 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH16 : (new_suf_i = ((Znth (i - 1) values (0 : Int)) - (Znth (0 : Int) suf_values (0 : Int))))) (PreH17 : (((-1000000000) * ((n - i) + 1)) <= new_suf_i)) (PreH18 : (new_suf_i <= (1000000000 * ((n - i) + 1)))) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
   (int64Array.seg suf (0 : Int) (i + 1) (suf_leading ++ (new_suf_i :: (@List.nil Int))))
@@ -769,7 +832,7 @@ forall (PreH1 : ((Znth ((i + 1) - (i + 1)) oksuf_values (0 : Int)) ≠ (0 : Int)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_leading : (List Int)) (oksuf_leading : (List Int)) (new_suf_i : Int) (new_oksuf_i : Int) (i : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_leading)) = i)) (PreH12 : (((@Zlength Int) (oksuf_leading)) = i)) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : (new_suf_i = ((Znth (i - 1) values (0 : Int)) - (Znth (0 : Int) suf_values (0 : Int))))) (PreH16 : (new_oksuf_i = (0 : Int))) (PreH17 : ((new_oksuf_i = 1) -> (((Znth (0 : Int) oksuf_values (0 : Int)) = 1) ∧ ((0 : Int) <= new_suf_i)))) (PreH18 : ((((Znth (0 : Int) oksuf_values (0 : Int)) = 1) ∧ ((0 : Int) <= new_suf_i)) -> (new_oksuf_i = 1))) (PreH19 : (((-1000000000) * ((n - i) + 1)) <= new_suf_i)) (PreH20 : (new_suf_i <= (1000000000 * ((n - i) + 1)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -792,7 +855,30 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_leading : (List Int)) (oksuf_leading : (List Int)) (new_suf_i : Int) (new_oksuf_i : Int) (i : Int) ,
+forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_leading)) = i)) (PreH12 : (((@Zlength Int) (oksuf_leading)) = i)) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : (new_suf_i = ((Znth (i - 1) values (0 : Int)) - (Znth (0 : Int) suf_values (0 : Int))))) (PreH16 : (new_oksuf_i = (0 : Int))) (PreH17 : ((new_oksuf_i = 1) -> (((Znth (0 : Int) oksuf_values (0 : Int)) = 1) ∧ ((0 : Int) <= new_suf_i)))) (PreH18 : ((((Znth (0 : Int) oksuf_values (0 : Int)) = 1) ∧ ((0 : Int) <= new_suf_i)) -> (new_oksuf_i = 1))) (PreH19 : (((-1000000000) * ((n - i) + 1)) <= new_suf_i)) (PreH20 : (new_suf_i <= (1000000000 * ((n - i) + 1)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
+  ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "suf" ) )) # Ptr |-> (suf))
+  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
+  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full a (n + 1) ((0 : Int) :: values))
+  ** (int64Array.full pre (n + 1) pre_values)
+  ** (int64Array.seg suf (0 : Int) i suf_leading)
+  ** (((suf + (i * sizeof(INT64)))) # Int64 |-> (new_suf_i))
+  ** (int64Array.seg suf (i + 1) (n + 2) suf_values)
+  ** (charArray.full okpre (n + 1) okpre_values)
+  ** (charArray.seg oksuf (0 : Int) i oksuf_leading)
+  ** (((oksuf + (i * sizeof(CHAR)))) # Char |-> (new_oksuf_i))
+  ** (charArray.seg oksuf (i + 1) (n + 2) oksuf_values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_33 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_leading : (List Int)) (oksuf_leading : (List Int)) (new_suf_i : Int) (new_oksuf_i : Int) (i : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_leading)) = i)) (PreH12 : (((@Zlength Int) (oksuf_leading)) = i)) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : (new_suf_i = ((Znth (i - 1) values (0 : Int)) - (Znth (0 : Int) suf_values (0 : Int))))) (PreH16 : (new_oksuf_i = 1)) (PreH17 : ((new_oksuf_i = 1) -> (((Znth (0 : Int) oksuf_values (0 : Int)) = 1) ∧ ((0 : Int) <= new_suf_i)))) (PreH18 : ((((Znth (0 : Int) oksuf_values (0 : Int)) = 1) ∧ ((0 : Int) <= new_suf_i)) -> (new_oksuf_i = 1))) (PreH19 : (((-1000000000) * ((n - i) + 1)) <= new_suf_i)) (PreH20 : (new_suf_i <= (1000000000 * ((n - i) + 1)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -815,7 +901,30 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_34 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (suf_leading : (List Int)) (oksuf_leading : (List Int)) (new_suf_i : Int) (new_oksuf_i : Int) (i : Int) ,
+forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH10 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH11 : (((@Zlength Int) (suf_leading)) = i)) (PreH12 : (((@Zlength Int) (oksuf_leading)) = i)) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : (new_suf_i = ((Znth (i - 1) values (0 : Int)) - (Znth (0 : Int) suf_values (0 : Int))))) (PreH16 : (new_oksuf_i = 1)) (PreH17 : ((new_oksuf_i = 1) -> (((Znth (0 : Int) oksuf_values (0 : Int)) = 1) ∧ ((0 : Int) <= new_suf_i)))) (PreH18 : ((((Znth (0 : Int) oksuf_values (0 : Int)) = 1) ∧ ((0 : Int) <= new_suf_i)) -> (new_oksuf_i = 1))) (PreH19 : (((-1000000000) * ((n - i) + 1)) <= new_suf_i)) (PreH20 : (new_suf_i <= (1000000000 * ((n - i) + 1)))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
+  ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "suf" ) )) # Ptr |-> (suf))
+  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
+  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full a (n + 1) ((0 : Int) :: values))
+  ** (int64Array.full pre (n + 1) pre_values)
+  ** (int64Array.seg suf (0 : Int) i suf_leading)
+  ** (((suf + (i * sizeof(INT64)))) # Int64 |-> (new_suf_i))
+  ** (int64Array.seg suf (i + 1) (n + 2) suf_values)
+  ** (charArray.full okpre (n + 1) okpre_values)
+  ** (charArray.seg oksuf (0 : Int) i oksuf_leading)
+  ** (((oksuf + (i * sizeof(CHAR)))) # Char |-> (new_oksuf_i))
+  ** (charArray.seg oksuf (i + 1) (n + 2) oksuf_values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_35 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth n okpre_values (0 : Int)) ≠ (0 : Int))) (PreH2 : (i < 1)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH10 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH12 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH16 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
   (int64Array.full pre (n + 1) pre_values)
@@ -835,7 +944,7 @@ forall (PreH1 : ((Znth n okpre_values (0 : Int)) ≠ (0 : Int))) (PreH2 : (i < 1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_36 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth n pre_values (0 : Int)) = (0 : Int))) (PreH2 : ((Znth n okpre_values (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < 1)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH13 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH14 : (PrefixResidualState values pre_values okpre_values)) (PreH15 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH17 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
   (int64Array.full pre (n + 1) pre_values)
@@ -855,7 +964,7 @@ forall (PreH1 : ((Znth n pre_values (0 : Int)) = (0 : Int))) (PreH2 : ((Znth n o
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_32 : Prop :=
+noncomputable def solver_safety_wit_37 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth n okpre_values (0 : Int)) = (0 : Int))) (PreH2 : (i < 1)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH10 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH12 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH16 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -876,7 +985,7 @@ forall (PreH1 : ((Znth n okpre_values (0 : Int)) = (0 : Int))) (PreH2 : (i < 1))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_33 : Prop :=
+noncomputable def solver_safety_wit_38 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth n pre_values (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth n okpre_values (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < 1)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (suf_values)) = ((n + 1) - i))) (PreH13 : (((@Zlength Int) (oksuf_values)) = ((n + 1) - i))) (PreH14 : (PrefixResidualState values pre_values okpre_values)) (PreH15 : (SuffixResidualState values (i + 1) suf_values oksuf_values)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH17 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((@Zlength Int) (suf_values)))) -> ((((-1000000000) * ((n - i) - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * ((n - i) - q)))))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -897,7 +1006,7 @@ forall (PreH1 : ((Znth n pre_values (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth n
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_34 : Prop :=
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH10 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH12 : (PrefixResidualState values pre_values okpre_values)) (PreH13 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH14 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH16 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -918,7 +1027,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_35 : Prop :=
+noncomputable def solver_safety_wit_40 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH10 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH12 : (PrefixResidualState values pre_values okpre_values)) (PreH13 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH14 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH16 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -939,7 +1048,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_36 : Prop :=
+noncomputable def solver_safety_wit_41 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH2 : (i < n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH10 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH15 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH17 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (charArray.full okpre (n + 1) okpre_values)
@@ -960,7 +1069,7 @@ forall (PreH1 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH2 : 
   “ ((i + 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 2)) ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_42 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH2 : (i < n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH10 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH15 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH17 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (charArray.full okpre (n + 1) okpre_values)
@@ -981,7 +1090,7 @@ forall (PreH1 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH2 : 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_38 : Prop :=
+noncomputable def solver_safety_wit_43 : Prop :=
   (
 forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH14 : (PrefixResidualState values pre_values okpre_values)) (PreH15 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH16 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
@@ -1027,7 +1136,7 @@ forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (Pr
   “ ((-9223372036854775808) <= ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_38_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_43_split_goal_1 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH14 : (PrefixResidualState values pre_values okpre_values)) (PreH15 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH16 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (int64Array.full pre (n + 1) pre_values)
@@ -1048,7 +1157,7 @@ forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (Pr
 |--
   “ (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_38_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_43_split_goal_2 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH14 : (PrefixResidualState values pre_values okpre_values)) (PreH15 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH16 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (int64Array.full pre (n + 1) pre_values)
@@ -1069,7 +1178,7 @@ forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (Pr
 |--
   “ ((-9223372036854775808) <= ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_39 : Prop :=
+noncomputable def solver_safety_wit_44 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH14 : (PrefixResidualState values pre_values okpre_values)) (PreH15 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH16 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (int64Array.full a (n + 1) ((0 : Int) :: values))
@@ -1091,7 +1200,7 @@ forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (Pr
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def solver_safety_wit_40 : Prop :=
+noncomputable def solver_safety_wit_45 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH14 : (PrefixResidualState values pre_values okpre_values)) (PreH15 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH16 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   ((( &( "x" ) )) # Int64 |->_)
@@ -1113,7 +1222,7 @@ forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (Pr
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_41 : Prop :=
+noncomputable def solver_safety_wit_46 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH14 : (PrefixResidualState values pre_values okpre_values)) (PreH15 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH16 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   ((( &( "x" ) )) # Int64 |->_)
@@ -1135,7 +1244,7 @@ forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (Pr
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_42 : Prop :=
+noncomputable def solver_safety_wit_47 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH14 : (PrefixResidualState values pre_values okpre_values)) (PreH15 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH16 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (int64Array.full a (n + 1) ((0 : Int) :: values))
@@ -1157,7 +1266,7 @@ forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (Pr
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_43 : Prop :=
+noncomputable def solver_safety_wit_48 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH2 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH14 : (PrefixResidualState values pre_values okpre_values)) (PreH15 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH16 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (int64Array.full pre (n + 1) pre_values)
@@ -1179,7 +1288,7 @@ forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_44 : Prop :=
+noncomputable def solver_safety_wit_49 : Prop :=
   (
 forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))) >= (0 : Int))) (PreH2 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH3 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < n)) (PreH5 : (2 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : (1 <= i)) (PreH10 : (i <= n)) (PreH11 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH14 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH15 : (PrefixResidualState values pre_values okpre_values)) (PreH16 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH17 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
@@ -1227,7 +1336,7 @@ forall (PreH1 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1)
   “ ((-9223372036854775808) <= ((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))))) ”
 )
 
-noncomputable def solver_safety_wit_44_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_49_split_goal_1 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))) >= (0 : Int))) (PreH2 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH3 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < n)) (PreH5 : (2 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : (1 <= i)) (PreH10 : (i <= n)) (PreH11 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH14 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH15 : (PrefixResidualState values pre_values okpre_values)) (PreH16 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH17 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (int64Array.full a (n + 1) ((0 : Int) :: values))
@@ -1249,7 +1358,7 @@ forall (PreH1 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1)
 |--
   “ (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int)))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_44_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_49_split_goal_2 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))) >= (0 : Int))) (PreH2 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH3 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < n)) (PreH5 : (2 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : (1 <= i)) (PreH10 : (i <= n)) (PreH11 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH14 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH15 : (PrefixResidualState values pre_values okpre_values)) (PreH16 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH17 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (int64Array.full a (n + 1) ((0 : Int) :: values))
@@ -1271,7 +1380,7 @@ forall (PreH1 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1)
 |--
   “ ((-9223372036854775808) <= ((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))))) ”
 
-noncomputable def solver_safety_wit_45 : Prop :=
+noncomputable def solver_safety_wit_50 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))) >= (0 : Int))) (PreH2 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH3 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < n)) (PreH5 : (2 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : (1 <= i)) (PreH10 : (i <= n)) (PreH11 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH14 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH15 : (PrefixResidualState values pre_values okpre_values)) (PreH16 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH17 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (int64Array.full a (n + 1) ((0 : Int) :: values))
@@ -1294,7 +1403,7 @@ forall (PreH1 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_46 : Prop :=
+noncomputable def solver_safety_wit_51 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int)))) >= (0 : Int))) (PreH2 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))) >= (0 : Int))) (PreH3 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH4 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (2 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH14 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH15 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH16 : (PrefixResidualState values pre_values okpre_values)) (PreH17 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH18 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (int64Array.full a (n + 1) ((0 : Int) :: values))
@@ -1317,7 +1426,7 @@ forall (PreH1 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 
   “ ((i + 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 2)) ”
 
-noncomputable def solver_safety_wit_47 : Prop :=
+noncomputable def solver_safety_wit_52 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int)))) >= (0 : Int))) (PreH2 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))) >= (0 : Int))) (PreH3 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH4 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (2 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH14 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH15 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH16 : (PrefixResidualState values pre_values okpre_values)) (PreH17 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH18 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (int64Array.full a (n + 1) ((0 : Int) :: values))
@@ -1340,7 +1449,7 @@ forall (PreH1 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_48 : Prop :=
+noncomputable def solver_safety_wit_53 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int)))) = (Znth ((i + 2) - 1) suf_values (0 : Int)))) (PreH2 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int)))) >= (0 : Int))) (PreH3 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))) >= (0 : Int))) (PreH4 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH5 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH6 : (i < n)) (PreH7 : (2 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH14 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH15 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH16 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH17 : (PrefixResidualState values pre_values okpre_values)) (PreH18 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH19 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (int64Array.seg suf 1 (n + 2) suf_values)
@@ -1363,7 +1472,7 @@ forall (PreH1 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_49 : Prop :=
+noncomputable def solver_safety_wit_54 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int)))) ≠ (Znth ((i + 2) - 1) suf_values (0 : Int)))) (PreH2 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int)))) >= (0 : Int))) (PreH3 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))) >= (0 : Int))) (PreH4 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH5 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH6 : (i < n)) (PreH7 : (2 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH14 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH15 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH16 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH17 : (PrefixResidualState values pre_values okpre_values)) (PreH18 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH19 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (int64Array.seg suf 1 (n + 2) suf_values)
@@ -1384,7 +1493,28 @@ forall (PreH1 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_50 : Prop :=
+noncomputable def solver_safety_wit_55 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
+forall (PreH1 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int)))) ≠ (Znth ((i + 2) - 1) suf_values (0 : Int)))) (PreH2 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int)))) >= (0 : Int))) (PreH3 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))) >= (0 : Int))) (PreH4 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH5 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH6 : (i < n)) (PreH7 : (2 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH14 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH15 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH16 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH17 : (PrefixResidualState values pre_values okpre_values)) (PreH18 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH19 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
+  (int64Array.seg suf 1 (n + 2) suf_values)
+  ** (int64Array.full a (n + 1) ((0 : Int) :: values))
+  ** (int64Array.full pre (n + 1) pre_values)
+  ** (charArray.seg oksuf 1 (n + 2) oksuf_values)
+  ** (charArray.full okpre (n + 1) okpre_values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "suf" ) )) # Ptr |-> (suf))
+  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
+  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.seg_shape suf (0 : Int) 1)
+  ** (charArray.seg_shape oksuf (0 : Int) 1)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_56 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth (i - 1) okpre_values (0 : Int)) = (0 : Int))) (PreH2 : (i < n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH10 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH15 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH17 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (charArray.full okpre (n + 1) okpre_values)
@@ -1405,7 +1535,28 @@ forall (PreH1 : ((Znth (i - 1) okpre_values (0 : Int)) = (0 : Int))) (PreH2 : (i
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_51 : Prop :=
+noncomputable def solver_safety_wit_57 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
+forall (PreH1 : ((Znth (i - 1) okpre_values (0 : Int)) = (0 : Int))) (PreH2 : (i < n)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH10 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH13 : (PrefixResidualState values pre_values okpre_values)) (PreH14 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH15 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH17 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
+  (charArray.full okpre (n + 1) okpre_values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "suf" ) )) # Ptr |-> (suf))
+  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
+  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full a (n + 1) ((0 : Int) :: values))
+  ** (int64Array.full pre (n + 1) pre_values)
+  ** (int64Array.seg_shape suf (0 : Int) 1)
+  ** (int64Array.seg suf 1 (n + 2) suf_values)
+  ** (charArray.seg_shape oksuf (0 : Int) 1)
+  ** (charArray.seg oksuf 1 (n + 2) oksuf_values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_58 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) = (0 : Int))) (PreH2 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH14 : (PrefixResidualState values pre_values okpre_values)) (PreH15 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH16 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (charArray.seg oksuf 1 (n + 2) oksuf_values)
@@ -1426,7 +1577,28 @@ forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) = (0 : Int))) (PreH
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_52 : Prop :=
+noncomputable def solver_safety_wit_59 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
+forall (PreH1 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) = (0 : Int))) (PreH2 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH14 : (PrefixResidualState values pre_values okpre_values)) (PreH15 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH16 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
+  (charArray.seg oksuf 1 (n + 2) oksuf_values)
+  ** (charArray.full okpre (n + 1) okpre_values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "suf" ) )) # Ptr |-> (suf))
+  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
+  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.full a (n + 1) ((0 : Int) :: values))
+  ** (int64Array.full pre (n + 1) pre_values)
+  ** (int64Array.seg_shape suf (0 : Int) 1)
+  ** (int64Array.seg suf 1 (n + 2) suf_values)
+  ** (charArray.seg_shape oksuf (0 : Int) 1)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_60 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))) < (0 : Int))) (PreH2 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH3 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < n)) (PreH5 : (2 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : (1 <= i)) (PreH10 : (i <= n)) (PreH11 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH14 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH15 : (PrefixResidualState values pre_values okpre_values)) (PreH16 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH17 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (int64Array.full pre (n + 1) pre_values)
@@ -1447,7 +1619,28 @@ forall (PreH1 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1)
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_53 : Prop :=
+noncomputable def solver_safety_wit_61 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
+forall (PreH1 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))) < (0 : Int))) (PreH2 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH3 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH4 : (i < n)) (PreH5 : (2 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : (1 <= i)) (PreH10 : (i <= n)) (PreH11 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH12 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH14 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH15 : (PrefixResidualState values pre_values okpre_values)) (PreH16 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH17 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
+  (int64Array.full pre (n + 1) pre_values)
+  ** (int64Array.full a (n + 1) ((0 : Int) :: values))
+  ** (charArray.seg oksuf 1 (n + 2) oksuf_values)
+  ** (charArray.full okpre (n + 1) okpre_values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "suf" ) )) # Ptr |-> (suf))
+  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
+  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.seg_shape suf (0 : Int) 1)
+  ** (int64Array.seg suf 1 (n + 2) suf_values)
+  ** (charArray.seg_shape oksuf (0 : Int) 1)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_62 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int)))) < (0 : Int))) (PreH2 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))) >= (0 : Int))) (PreH3 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH4 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (2 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH14 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH15 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH16 : (PrefixResidualState values pre_values okpre_values)) (PreH17 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH18 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   (int64Array.full a (n + 1) ((0 : Int) :: values))
@@ -1468,7 +1661,28 @@ forall (PreH1 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_54 : Prop :=
+noncomputable def solver_safety_wit_63 : Prop :=
+  forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
+forall (PreH1 : (((Znth i ((0 : Int) :: values) (0 : Int)) - ((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int)))) < (0 : Int))) (PreH2 : (((Znth (i + 1) ((0 : Int) :: values) (0 : Int)) - (Znth (i - 1) pre_values (0 : Int))) >= (0 : Int))) (PreH3 : ((Znth ((i + 2) - 1) oksuf_values (0 : Int)) ≠ (0 : Int))) (PreH4 : ((Znth (i - 1) okpre_values (0 : Int)) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (2 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH13 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH14 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH15 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH16 : (PrefixResidualState values pre_values okpre_values)) (PreH17 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH18 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
+  (int64Array.full a (n + 1) ((0 : Int) :: values))
+  ** (int64Array.full pre (n + 1) pre_values)
+  ** (charArray.seg oksuf 1 (n + 2) oksuf_values)
+  ** (charArray.full okpre (n + 1) okpre_values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "suf" ) )) # Ptr |-> (suf))
+  ** ((( &( "okpre" ) )) # Ptr |-> (okpre))
+  ** ((( &( "oksuf" ) )) # Ptr |-> (oksuf))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (int64Array.seg_shape suf (0 : Int) 1)
+  ** (int64Array.seg suf 1 (n + 2) suf_values)
+  ** (charArray.seg_shape oksuf (0 : Int) 1)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_64 : Prop :=
   forall (values : (List Int)) (a : Int) (n : Int) (pre : Int) (suf : Int) (okpre : Int) (oksuf : Int) (pre_values : (List Int)) (okpre_values : (List Int)) (suf_values : (List Int)) (oksuf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (okpre_values)) = (n + 1))) (PreH10 : (((@Zlength Int) (suf_values)) = (n + 1))) (PreH11 : (((@Zlength Int) (oksuf_values)) = (n + 1))) (PreH12 : (PrefixResidualState values pre_values okpre_values)) (PreH13 : (SuffixResidualState values 1 suf_values oksuf_values)) (PreH14 : (CheckedSwapPrefix values pre_values suf_values okpre_values oksuf_values i)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> ((((-1000000000) * k) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= (1000000000 * k))))) (PreH16 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= n)) -> ((((-1000000000) * (n - q)) <= (Znth q suf_values (0 : Int))) ∧ ((Znth q suf_values (0 : Int)) <= (1000000000 * (n - q)))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -3862,9 +4076,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_19 : solver_safety_wit_19
   proof_of_solver_safety_wit_20 : solver_safety_wit_20
   proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
   proof_of_solver_safety_wit_24 : solver_safety_wit_24
-  proof_of_solver_safety_wit_25 : solver_safety_wit_25
   proof_of_solver_safety_wit_26 : solver_safety_wit_26
   proof_of_solver_safety_wit_27 : solver_safety_wit_27
   proof_of_solver_safety_wit_28 : solver_safety_wit_28
@@ -3877,21 +4091,31 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_35 : solver_safety_wit_35
   proof_of_solver_safety_wit_36 : solver_safety_wit_36
   proof_of_solver_safety_wit_37 : solver_safety_wit_37
+  proof_of_solver_safety_wit_38 : solver_safety_wit_38
   proof_of_solver_safety_wit_39 : solver_safety_wit_39
   proof_of_solver_safety_wit_40 : solver_safety_wit_40
   proof_of_solver_safety_wit_41 : solver_safety_wit_41
   proof_of_solver_safety_wit_42 : solver_safety_wit_42
-  proof_of_solver_safety_wit_43 : solver_safety_wit_43
+  proof_of_solver_safety_wit_44 : solver_safety_wit_44
   proof_of_solver_safety_wit_45 : solver_safety_wit_45
   proof_of_solver_safety_wit_46 : solver_safety_wit_46
   proof_of_solver_safety_wit_47 : solver_safety_wit_47
   proof_of_solver_safety_wit_48 : solver_safety_wit_48
-  proof_of_solver_safety_wit_49 : solver_safety_wit_49
   proof_of_solver_safety_wit_50 : solver_safety_wit_50
   proof_of_solver_safety_wit_51 : solver_safety_wit_51
   proof_of_solver_safety_wit_52 : solver_safety_wit_52
   proof_of_solver_safety_wit_53 : solver_safety_wit_53
   proof_of_solver_safety_wit_54 : solver_safety_wit_54
+  proof_of_solver_safety_wit_55 : solver_safety_wit_55
+  proof_of_solver_safety_wit_56 : solver_safety_wit_56
+  proof_of_solver_safety_wit_57 : solver_safety_wit_57
+  proof_of_solver_safety_wit_58 : solver_safety_wit_58
+  proof_of_solver_safety_wit_59 : solver_safety_wit_59
+  proof_of_solver_safety_wit_60 : solver_safety_wit_60
+  proof_of_solver_safety_wit_61 : solver_safety_wit_61
+  proof_of_solver_safety_wit_62 : solver_safety_wit_62
+  proof_of_solver_safety_wit_63 : solver_safety_wit_63
+  proof_of_solver_safety_wit_64 : solver_safety_wit_64
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
@@ -3918,9 +4142,9 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_23 : solver_partial_solve_wit_23
   proof_of_solver_partial_solve_wit_24 : solver_partial_solve_wit_24
   proof_of_solver_safety_wit_6 : solver_safety_wit_6
-  proof_of_solver_safety_wit_22 : solver_safety_wit_22
-  proof_of_solver_safety_wit_38 : solver_safety_wit_38
-  proof_of_solver_safety_wit_44 : solver_safety_wit_44
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25
+  proof_of_solver_safety_wit_43 : solver_safety_wit_43
+  proof_of_solver_safety_wit_49 : solver_safety_wit_49
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3
   proof_of_solver_entail_wit_4_1 : solver_entail_wit_4_1

@@ -21,7 +21,7 @@ private theorem read_char (xs : List Int) (i : Int) (hi:0≤i ∧ i<Zlength xs) 
   have h : Znth i (xs++[0]) 0=Znth i xs 0 := ListLib.app_Znth1 0 xs [0] i hi
   exact h.trans (Znth_indep xs i 0 48 hi)
 
-private noncomputable def canonical_solver_safety_wit_15 : Prop :=
+private noncomputable def canonical_solver_safety_wit_17 : Prop :=
 (
 forall (seats : (List Int)) (s : Int) (n : Int) (k : Int) (next_values : (List Int)) (i : Int) (answer : Int) (last : Int) (nearest : Int) (next : Int) ,
 forall (PreH1 : ((i - last) > k)) (PreH2 : ((Znth i (seats ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (seats)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j seats (0 : Int)) = 48) ∨ ((Znth j seats (0 : Int)) = 49)))) (PreH9 : (Pre k seats)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= answer)) (PreH13 : (answer <= i)) (PreH14 : (((-k) - 1) <= last)) (PreH15 : (last < i)) (PreH16 : ((0 : Int) <= nearest)) (PreH17 : (nearest <= (n + k))) (PreH18 : (RightNearest seats k (0 : Int) nearest)) (PreH19 : (PrefixPlacementState seats k i last answer)) (PreH20 : (RightNearestSuffix seats k (0 : Int) next_values)) ,
@@ -57,9 +57,9 @@ forall (PreH1 : ((i - last) > k)) (PreH2 : ((Znth i (seats ++ ((0 : Int) :: (@Li
   “ ((INT_MIN) <= ((Znth i next_values (0 : Int)) - i)) ”
 )
 
-theorem proof_of_solver_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_goal.solver_safety_wit_15 := by
-  change canonical_solver_safety_wit_15
-  unfold canonical_solver_safety_wit_15
+theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_goal.solver_safety_wit_17 := by
+  change canonical_solver_safety_wit_17
+  unfold canonical_solver_safety_wit_17
   right
   intro seats s n k next_values i answer last nearest next H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 state hh
   have hn:=H20.2 i (by rw[H20.1];omega)

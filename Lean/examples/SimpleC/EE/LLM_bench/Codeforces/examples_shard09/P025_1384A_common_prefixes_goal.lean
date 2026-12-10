@@ -126,6 +126,20 @@ forall (PreH1 : (j < 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n =
 
 noncomputable def solver_safety_wit_4 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (j : Int) ,
+forall (__default : (List (Option Int))),
+forall (PreH1 : (j < 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i prefix_lengths (0 : Int))) ∧ ((Znth i prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= 200)) (PreH8 : (InitialRowProgress n j rows)) ,
+  (charArray2.mixed_full out (n + 1) 201 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  ((0 : Int)) (((@replace_Znth (Option Int)) (j) (((@Option.some Int) (97))) ((Znth (0 : Int) rows __default)))) (rows)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full a n prefix_lengths)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_5 : Prop :=
+  forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (PreH1 : (j < 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i prefix_lengths (0 : Int))) ∧ ((Znth i prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= 200)) (PreH8 : (InitialRowProgress n j rows)) ,
   ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "a" ) )) # Ptr |-> (a))
@@ -137,7 +151,7 @@ forall (PreH1 : (j < 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n =
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_6 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (PreH1 : (j < 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i prefix_lengths (0 : Int))) ∧ ((Znth i prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= 200)) (PreH8 : (InitialRowProgress n j rows)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -150,7 +164,7 @@ forall (PreH1 : (j < 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n =
   “ (97 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 97) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (PreH1 : (j >= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i prefix_lengths (0 : Int))) ∧ ((Znth i prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= 200)) (PreH8 : (InitialRowProgress n j rows)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -162,7 +176,7 @@ forall (PreH1 : (j >= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (PreH1 : (j >= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i prefix_lengths (0 : Int))) ∧ ((Znth i prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= 200)) (PreH8 : (InitialRowProgress n j rows)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -174,7 +188,7 @@ forall (PreH1 : (j >= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n 
   “ (200 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 200) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (PreH1 : (j >= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i prefix_lengths (0 : Int))) ∧ ((Znth i prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= 200)) (PreH8 : (InitialRowProgress n j rows)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -186,7 +200,7 @@ forall (PreH1 : (j >= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (j >= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i prefix_lengths (0 : Int))) ∧ ((Znth i prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= 200)) (PreH8 : (InitialRowProgress n j rows)) ,
@@ -200,7 +214,7 @@ forall (PreH1 : (j >= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (ProducedRows prefix_lengths (i + 1) rows)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -214,7 +228,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH4 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= 201)) (PreH9 : (CopyProgress prefix_lengths i j rows)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -228,7 +242,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Int) (pr
   “ (200 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 200) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (j <= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= 201)) (PreH10 : (CopyProgress prefix_lengths i j rows)) ,
@@ -243,42 +257,29 @@ forall (PreH1 : (j <= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
-  forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
-forall (PreH1 : (j <= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= 201)) (PreH10 : (CopyProgress prefix_lengths i j rows)) ,
-  ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "out" ) )) # Ptr |-> (out))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** (intArray.full a n prefix_lengths)
-  ** (charArray2.mixed_full out (n + 1) 201 rows)
-|--
-  “ ((i + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + 1)) ”
-
 noncomputable def solver_safety_wit_14 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
+forall (__default : (List (Option Int))),
 forall (PreH1 : (j <= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= 201)) (PreH10 : (CopyProgress prefix_lengths i j rows)) ,
-  ((( &( "n" ) )) # Int |-> (n))
+  (charArray2.mixed_full out (n + 1) 201 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  ((i + 1)) (((@replace_Znth (Option Int)) (j) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (j))))) ((Znth (i + 1) ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (j) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (j))))) ((Znth i rows __default)))) (rows)) __default)))) (( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (j) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (j))))) ((Znth i rows __default)))) (rows)))))
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "out" ) )) # Ptr |-> (out))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "j" ) )) # Int |-> (j))
   ** (intArray.full a n prefix_lengths)
-  ** (charArray2.mixed_full out (n + 1) 201 rows)
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_15 : Prop :=
-  forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (k : Int) ,
-forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH4 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : (k = (Znth i prefix_lengths (0 : Int)))) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= 50)) (PreH10 : (CopyProgress prefix_lengths i 201 rows)) ,
+  forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
+forall (PreH1 : (j <= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= 201)) (PreH10 : (CopyProgress prefix_lengths i j rows)) ,
   ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "out" ) )) # Ptr |-> (out))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "j" ) )) # Int |-> (j))
   ** (intArray.full a n prefix_lengths)
   ** (charArray2.mixed_full out (n + 1) 201 rows)
 |--
@@ -286,13 +287,13 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Int) (pr
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solver_safety_wit_16 : Prop :=
-  forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (k : Int) ,
-forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH4 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : (k = (Znth i prefix_lengths (0 : Int)))) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= 50)) (PreH10 : (CopyProgress prefix_lengths i 201 rows)) ,
+  forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
+forall (PreH1 : (j <= 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= 201)) (PreH10 : (CopyProgress prefix_lengths i j rows)) ,
   ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "out" ) )) # Ptr |-> (out))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "j" ) )) # Int |-> (j))
   ** (intArray.full a n prefix_lengths)
   ** (charArray2.mixed_full out (n + 1) 201 rows)
 |--
@@ -301,38 +302,36 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Int) (pr
 
 noncomputable def solver_safety_wit_17 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (k : Int) ,
-forall (__default : (List (Option Int))),
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH4 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : (k = (Znth i prefix_lengths (0 : Int)))) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= 50)) (PreH10 : (CopyProgress prefix_lengths i 201 rows)) ,
-  (charArray2.mixed_full out (n + 1) 201 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (k) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k))))) ((Znth i rows __default)))) (rows)))
-  ** ((( &( "n" ) )) # Int |-> (n))
+  ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "out" ) )) # Ptr |-> (out))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "k" ) )) # Int |-> (k))
   ** (intArray.full a n prefix_lengths)
+  ** (charArray2.mixed_full out (n + 1) 201 rows)
 |--
-  “ (97 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 97) ”
+  “ ((i + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solver_safety_wit_18 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (k : Int) ,
-forall (__default : (List (Option Int))),
-forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k)) = 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths (0 : Int)))) (PreH9 : ((0 : Int) <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows)) ,
-  (charArray2.mixed_full out (n + 1) 201 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (k) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k))))) ((Znth i rows __default)))) (rows)))
-  ** ((( &( "n" ) )) # Int |-> (n))
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH4 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : (k = (Znth i prefix_lengths (0 : Int)))) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= 50)) (PreH10 : (CopyProgress prefix_lengths i 201 rows)) ,
+  ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "out" ) )) # Ptr |-> (out))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "k" ) )) # Int |-> (k))
   ** (intArray.full a n prefix_lengths)
+  ** (charArray2.mixed_full out (n + 1) 201 rows)
 |--
-  “ (98 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 98) ”
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_19 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (k : Int) ,
 forall (__default : (List (Option Int))),
-forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k)) ≠ 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths (0 : Int)))) (PreH9 : ((0 : Int) <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows)) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH4 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : (k = (Znth i prefix_lengths (0 : Int)))) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= 50)) (PreH10 : (CopyProgress prefix_lengths i 201 rows)) ,
   (charArray2.mixed_full out (n + 1) 201 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (k) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k))))) ((Znth i rows __default)))) (rows)))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "a" ) )) # Ptr |-> (a))
@@ -348,6 +347,36 @@ noncomputable def solver_safety_wit_20 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (k : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k)) = 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths (0 : Int)))) (PreH9 : ((0 : Int) <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows)) ,
+  (charArray2.mixed_full out (n + 1) 201 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (k) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k))))) ((Znth i rows __default)))) (rows)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.full a n prefix_lengths)
+|--
+  “ (98 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 98) ”
+
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (k : Int) ,
+forall (__default : (List (Option Int))),
+forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k)) ≠ 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths (0 : Int)))) (PreH9 : ((0 : Int) <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows)) ,
+  (charArray2.mixed_full out (n + 1) 201 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (k) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k))))) ((Znth i rows __default)))) (rows)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.full a n prefix_lengths)
+|--
+  “ (97 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 97) ”
+
+noncomputable def solver_safety_wit_22 : Prop :=
+  forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (k : Int) ,
+forall (__default : (List (Option Int))),
+forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k)) = 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths (0 : Int)))) (PreH9 : ((0 : Int) <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows)) ,
   (charArray2.mixed_full out (n + 1) 201 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  ((i + 1)) (((@replace_Znth (Option Int)) (k) (((@Option.some Int) (98))) ((Znth (i + 1) ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (k) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k))))) ((Znth i rows __default)))) (rows)) __default)))) (( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (k) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k))))) ((Znth i rows __default)))) (rows)))))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "a" ) )) # Ptr |-> (a))
@@ -358,7 +387,21 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i ro
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
+  forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (k : Int) ,
+forall (__default : (List (Option Int))),
+forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k)) = 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths (0 : Int)))) (PreH9 : ((0 : Int) <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows)) ,
+  (charArray2.mixed_full out (n + 1) 201 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  ((i + 1)) (((@replace_Znth (Option Int)) (k) (((@Option.some Int) (98))) ((Znth (i + 1) ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (k) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k))))) ((Znth i rows __default)))) (rows)) __default)))) (( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (k) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k))))) ((Znth i rows __default)))) (rows)))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full a n prefix_lengths)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (k : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k)) ≠ 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths (0 : Int)))) (PreH9 : ((0 : Int) <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows)) ,
@@ -371,6 +414,20 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i ro
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_25 : Prop :=
+  forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (k : Int) ,
+forall (__default : (List (Option Int))),
+forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k)) ≠ 97)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (k = (Znth i prefix_lengths (0 : Int)))) (PreH9 : ((0 : Int) <= k)) (PreH10 : (k <= 50)) (PreH11 : (CopyProgress prefix_lengths i 201 rows)) ,
+  (charArray2.mixed_full out (n + 1) 201 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  ((i + 1)) (((@replace_Znth (Option Int)) (k) (((@Option.some Int) (97))) ((Znth (i + 1) ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (k) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k))))) ((Znth i rows __default)))) (rows)) __default)))) (( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (i) (((@replace_Znth (Option Int)) (k) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth i rows __default)) (k))))) ((Znth i rows __default)))) (rows)))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full a n prefix_lengths)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -972,6 +1029,10 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_19 : solver_safety_wit_19
   proof_of_solver_safety_wit_20 : solver_safety_wit_20
   proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
+  proof_of_solver_safety_wit_23 : solver_safety_wit_23
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

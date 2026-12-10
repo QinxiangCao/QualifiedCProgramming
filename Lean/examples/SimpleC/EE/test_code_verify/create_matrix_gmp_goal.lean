@@ -141,6 +141,21 @@ forall (PreH1 : (i < count)) (PreH2 : (count = (row_count * column_count))) (Pre
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def create_matrix_gmp_safety_wit_6 : Prop :=
+  forall (row_count : Int) (column_count : Int) (entries : (List Int)) (count : Int) (matrix : Int) (i : Int) ,
+forall (PreH1 : (i < count)) (PreH2 : (count = (row_count * column_count))) (PreH3 : ((0 : Int) < count)) (PreH4 : (count <= INT_MAX)) (PreH5 : ((count * mpz_sizeof) <= UINT_MAX)) (PreH6 : (matrix ≠ (0 : Int))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= count)) (PreH9 : (((@Zlength Int) (entries)) = i)) (PreH10 : forall (index : Int), ((((0 : Int) <= index) ∧ (index < i)) -> (((@Znth Int) (index) (entries) ((0 : Int))) = (0 : Int)))) ,
+  (store_Z (matrix + (i * sizeof(struct "__mpz_struct"))) (0 : Int))
+  ** ((( &( "matrix" ) )) # Ptr |-> (matrix))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** (mpz_raw_range matrix (i + 1) count)
+  ** ((( &( "rows" ) )) # Int |-> (row_count))
+  ** ((( &( "cols" ) )) # Int |-> (column_count))
+  ** (mpz_array matrix i entries)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def create_matrix_gmp_entail_wit_1 : Prop :=
   (
 forall (row_count : Int) (column_count : Int) (rows : Int) (cols : Int) (retval : Int) ,
@@ -446,6 +461,7 @@ structure VC_Correct : Type where
   proof_of_create_matrix_gmp_safety_wit_3 : create_matrix_gmp_safety_wit_3
   proof_of_create_matrix_gmp_safety_wit_4 : create_matrix_gmp_safety_wit_4
   proof_of_create_matrix_gmp_safety_wit_5 : create_matrix_gmp_safety_wit_5
+  proof_of_create_matrix_gmp_safety_wit_6 : create_matrix_gmp_safety_wit_6
   proof_of_create_matrix_gmp_partial_solve_wit_1 : create_matrix_gmp_partial_solve_wit_1
   proof_of_create_matrix_gmp_partial_solve_wit_2 : create_matrix_gmp_partial_solve_wit_2
   proof_of_create_matrix_gmp_partial_solve_wit_3 : create_matrix_gmp_partial_solve_wit_3

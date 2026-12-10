@@ -20,9 +20,7 @@
     (which, despite its name, is the non-decreasing predicate). *)
 
 From AUXLib Require Import ListLib.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import ZArith List Lia.
 Import ListNotations.
 
 Local Open Scope Z_scope.

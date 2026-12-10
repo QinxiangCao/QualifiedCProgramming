@@ -13,6 +13,7 @@
       (CharArray::undef_seg : Z -> Z -> Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_lib */
+/*@ Import Isabelle imports P018_1146B_hate_a_lib */
 /* QCP_INSERT_END:P018_1146B_hate_a.support */
 /*@ Extern Coq
       (FilteredPrefix : list Z -> Z -> list Z -> Prop)

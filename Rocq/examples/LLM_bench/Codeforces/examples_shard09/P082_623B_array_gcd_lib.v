@@ -1,7 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.ZArith.Znumtheory.
+From Stdlib Require Import ZArith List Permutation Znumtheory.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -156,11 +153,7 @@ Definition BestPrefixCost
     (a : list Z) (del change : Z) (ps : list Z) (i best : Z) : Prop :=
   DPValue (fun c => exists j, 0 <= j < i /\ CostForPrime a del change (Znth j ps 0) c) best.
 
-Require Import Coq.ZArith.Zquot.
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Bool.Bool.
-Require Import Coq.ZArith.Wf_Z.
+From Stdlib Require Import Zquot Lia Psatz Bool Wf_Z.
 Lemma rem_zero_iff_divide__addfac_scan_invariant :
   forall (v d : Z), 0 <= v -> 0 < d -> (Z.rem v d = 0 <-> Z.divide d v).
 Proof.

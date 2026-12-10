@@ -1,8 +1,7 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib MonotonicList.
 Require Import MaxMinLib.MaxMin.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 Import ListNotations.
 Local Open Scope Z_scope.
@@ -154,7 +153,7 @@ Definition SWMQueueState
     WindowMaxValue l (processed - k) processed
       (Znth (Znth head q_l 0) l 0)).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma replace_Znth_append_bounds__value_loop_exit_and_append :
   forall q_l head tail i n,
     Zlength q_l = n ->

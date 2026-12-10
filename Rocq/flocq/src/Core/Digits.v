@@ -17,8 +17,8 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 COPYING file for more details.
 *)
 
-From Coq Require Import Lia ZArith Zquot.
-From Coq Require SpecFloat.
+From Stdlib Require Import Lia ZArith Zquot.
+From Corelib Require SpecFloat.
 
 Require Import Zaux.
 
@@ -443,7 +443,7 @@ Qed.
 (** Left and right shifts *)
 
 Definition Zscale n k :=
-  if Zle_bool 0 k then (n * Zpower beta k)%Z else Z.quot n (Zpower beta (-k)).
+  if Z.leb 0 k then (n * Zpower beta k)%Z else Z.quot n (Zpower beta (-k)).
 
 Theorem Zdigit_scale :
   forall n k k', (0 <= k')%Z ->
@@ -463,7 +463,7 @@ Theorem Zscale_0 :
 Proof.
 intros k.
 unfold Zscale.
-case Zle_bool.
+case Z.leb.
 apply Zmult_0_l.
 apply Zquot_0_l.
 Qed.
@@ -524,7 +524,7 @@ Qed.
 (** Slice of an integer *)
 
 Definition Zslice n k1 k2 :=
-  if Zle_bool 0 k2 then Z.rem (Zscale n (-k1)) (Zpower beta k2) else Z0.
+  if Z.leb 0 k2 then Z.rem (Zscale n (-k1)) (Zpower beta k2) else Z0.
 
 Theorem Zdigit_slice :
   forall n k1 k2 k, (0 <= k < k2)%Z ->
@@ -558,7 +558,7 @@ Theorem Zslice_0 :
 Proof.
 intros k k'.
 unfold Zslice.
-case Zle_bool.
+case Z.leb.
 rewrite Zscale_0.
 apply Zrem_0_l.
 apply refl_equal.
@@ -570,7 +570,7 @@ Theorem Zsame_sign_slice :
 Proof.
 intros n k k'.
 unfold Zslice.
-case Zle_bool.
+case Z.leb.
 apply Zsame_sign_trans_weak with (Zscale n (-k)).
 intros H ; rewrite H.
 apply Zrem_0_l.
@@ -728,7 +728,7 @@ Variable p : Z.
 Fixpoint Zdigits_aux (nb pow : Z) (n : nat) { struct n } : Z :=
   match n with
   | O => nb
-  | S n => if Zlt_bool p pow then nb else Zdigits_aux (nb + 1) (Zmult beta pow) n
+  | S n => if Z.ltb p pow then nb else Zdigits_aux (nb + 1) (Zmult beta pow) n
   end.
 
 End digits_aux.
@@ -848,7 +848,7 @@ induction (digits2_Pnat p).
 easy.
 simpl.
 intros.
-case Zlt_bool.
+case Z.ltb.
 exact H.
 apply IHn.
 now apply Zlt_lt_succ.

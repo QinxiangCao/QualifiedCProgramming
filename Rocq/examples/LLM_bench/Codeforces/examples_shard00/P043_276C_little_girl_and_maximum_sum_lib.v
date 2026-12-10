@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 Definition QueryReplyTotal (arr : list Z) (queries : list (Z*Z)) : Z :=
@@ -65,8 +63,7 @@ Definition DotProductPrefix
   Zlength xs = Zlength ys /\
   total = DotProduct (sublist 0 done xs) (sublist 0 done ys).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Psatz.
 Lemma set_card_empty__difference_initialization :
   forall {A : Type} (P : A -> Prop) (FP : Finite P),
     (forall x, ~ P x) -> @set_card A P FP = 0.

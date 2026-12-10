@@ -1,5 +1,4 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Logic.ClassicalChoice.
+From Stdlib Require Import List ClassicalChoice.
 
 Module Type NAT_CHOICE.
 

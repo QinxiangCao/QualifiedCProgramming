@@ -5,6 +5,33 @@ Local Open Scope sac.
 From SimpleC.Verification Require Import array2_strategy_goal.
 From SimpleC.Verification Require Import array2_strategy_proof.
 
+Module Specs.
+Module mergingStones.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (stones_l: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as stones), (_ as n)) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 8) ”
+  &&  “ (((@Zlength Z) (stones_l)) = n) ”
+  &&  “ ((@Forall Z) (Z.le (1)) stones_l ) ”
+  &&  “ ((@Forall Z) (Z.ge (1000)) stones_l ) ”
+  &&  (IntArray.full stones n stones_l )))
+  (fun '((_ as stones), (_ as n)) retval =>
+  (“ (StoneMinimumCost stones_l retval ) ”
+  &&  (IntArray.full stones n stones_l )))
+  F.
+End mergingStones.
+End Specs.
+
+Module FnPtrSpec.
+Module mergingStones.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mergingStones" ) ) Specs.mergingStones.default.
+End mergingStones.
+End FnPtrSpec.
+
 (*----- Function mergingStones -----*)
 
 Definition mergingStones_safety_wit_1 :=
@@ -63,17 +90,17 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (dp_flat: (@list Z)) (k: Z)  (Pr
 .
 
 Definition mergingStones_safety_wit_5 :=
-forall (stones_l: (@list Z)) (stones: Z) (n: Z) (dp_flat: (@list Z)) (k: Z)  (PreH1 : (k >= (n * n ))) (PreH2 : (0 <= k)) (PreH3 : (k <= (n * n ))) (PreH4 : (1 <= n)) (PreH5 : (n <= 8)) (PreH6 : (((@Zlength Z) (stones_l)) = n)) (PreH7 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH8 : ((@Forall Z) (Z.ge (1000)) stones_l )),
-  ((( &( "width" ) )) # Int  |-> n)
+forall (stones_l: (@list Z)) (stones: Z) (n: Z) (dp_flat: (@list Z)) (k: Z)  (PreH1 : (k < (n * n ))) (PreH2 : (0 <= k)) (PreH3 : (k <= (n * n ))) (PreH4 : (1 <= n)) (PreH5 : (n <= 8)) (PreH6 : (((@Zlength Z) (stones_l)) = n)) (PreH7 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH8 : ((@Forall Z) (Z.ge (1000)) stones_l )),
+  (IntArray.seg ( &( "dp" ) ) 0 (k + 1 ) ((@app Z) (dp_flat) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (k + 1 ) 64 )
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
   **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
   **  (IntArray.full stones n stones_l )
   **  (IntArray.undef_full ( &( "prefix" ) ) 9 )
-  **  (IntArray.seg ( &( "dp" ) ) 0 k dp_flat )
-  **  (IntArray.undef_seg ( &( "dp" ) ) k 64 )
 |--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mergingStones_safety_wit_6 :=
@@ -92,6 +119,20 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (dp_flat: (@list Z)) (k: Z)  (Pr
 
 Definition mergingStones_safety_wit_7 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (dp_flat: (@list Z)) (k: Z)  (PreH1 : (k >= (n * n ))) (PreH2 : (0 <= k)) (PreH3 : (k <= (n * n ))) (PreH4 : (1 <= n)) (PreH5 : (n <= 8)) (PreH6 : (((@Zlength Z) (stones_l)) = n)) (PreH7 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH8 : ((@Forall Z) (Z.ge (1000)) stones_l )),
+  ((( &( "width" ) )) # Int  |-> n)
+  **  ((( &( "stones" ) )) # Ptr  |-> stones)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  (IntArray.full stones n stones_l )
+  **  (IntArray.undef_full ( &( "prefix" ) ) 9 )
+  **  (IntArray.seg ( &( "dp" ) ) 0 k dp_flat )
+  **  (IntArray.undef_seg ( &( "dp" ) ) k 64 )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition mergingStones_safety_wit_8 :=
+forall (stones_l: (@list Z)) (stones: Z) (n: Z) (dp_flat: (@list Z)) (k: Z)  (PreH1 : (k >= (n * n ))) (PreH2 : (0 <= k)) (PreH3 : (k <= (n * n ))) (PreH4 : (1 <= n)) (PreH5 : (n <= 8)) (PreH6 : (((@Zlength Z) (stones_l)) = n)) (PreH7 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH8 : ((@Forall Z) (Z.ge (1000)) stones_l )),
   ((( &( "i" ) )) # Int  |->_)
   **  (((( &( "prefix" ) ) + (0 * sizeof(INT)))) # Int  |-> 0)
   **  (IntArray.undef_seg ( &( "prefix" ) ) 1 9 )
@@ -106,7 +147,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (dp_flat: (@list Z)) (k: Z)  (Pr
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition mergingStones_safety_wit_8 :=
+Definition mergingStones_safety_wit_9 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: (@list (@list Z))) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_init)) )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (StonePrefixProgress stones_l prefix_l i )),
   ((( &( "stones" ) )) # Ptr  |-> stones)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -123,7 +164,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition mergingStones_safety_wit_9 :=
+Definition mergingStones_safety_wit_10 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: (@list (@list Z))) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_init)) )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (StonePrefixProgress stones_l prefix_l i )),
   ((( &( "stones" ) )) # Ptr  |-> stones)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -140,7 +181,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition mergingStones_safety_wit_10 :=
+Definition mergingStones_safety_wit_11 :=
 (
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: (@list (@list Z))) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_init)) )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (StonePrefixProgress stones_l prefix_l i )),
   (IntArray.full stones n stones_l )
@@ -174,7 +215,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: 
   &&  “ ((INT_MIN) <= ((Znth (i - 0 ) prefix_l 0) + (Znth i stones_l 0) )) ”
 ).
 
-Definition mergingStones_safety_wit_10_split_goal_1 :=
+Definition mergingStones_safety_wit_11_split_goal_1 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: (@list (@list Z))) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_init)) )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (StonePrefixProgress stones_l prefix_l i )),
   (IntArray.full stones n stones_l )
   **  (IntArray.seg ( &( "prefix" ) ) 0 (i + 1 ) prefix_l )
@@ -190,7 +231,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: 
   “ (((Znth (i - 0 ) prefix_l 0) + (Znth i stones_l 0) ) <= INT_MAX) ”
 .
 
-Definition mergingStones_safety_wit_10_split_goal_2 :=
+Definition mergingStones_safety_wit_11_split_goal_2 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: (@list (@list Z))) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_init)) )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (StonePrefixProgress stones_l prefix_l i )),
   (IntArray.full stones n stones_l )
   **  (IntArray.seg ( &( "prefix" ) ) 0 (i + 1 ) prefix_l )
@@ -206,7 +247,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: 
   “ ((INT_MIN) <= ((Znth (i - 0 ) prefix_l 0) + (Znth i stones_l 0) )) ”
 .
 
-Definition mergingStones_safety_wit_11 :=
+Definition mergingStones_safety_wit_12 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: (@list (@list Z))) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_init)) )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (StonePrefixProgress stones_l prefix_l i )),
   (IntArray.seg ( &( "prefix" ) ) 0 ((i + 1 ) + 1 ) ((@app Z) (prefix_l) (((@cons Z) (((Znth (i - 0 ) prefix_l 0) + (Znth i stones_l 0) )) ((@nil Z))))) )
   **  (IntArray.undef_seg ( &( "prefix" ) ) ((i + 1 ) + 1 ) (n + 1 ) )
@@ -223,7 +264,24 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition mergingStones_safety_wit_12 :=
+Definition mergingStones_safety_wit_13 :=
+forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: (@list (@list Z))) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_init)) )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (StonePrefixProgress stones_l prefix_l i )),
+  (IntArray.seg ( &( "prefix" ) ) 0 ((i + 1 ) + 1 ) ((@app Z) (prefix_l) (((@cons Z) (((Znth (i - 0 ) prefix_l 0) + (Znth i stones_l 0) )) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "prefix" ) ) ((i + 1 ) + 1 ) (n + 1 ) )
+  **  (IntArray.full stones n stones_l )
+  **  ((( &( "stones" ) )) # Ptr  |-> stones)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "width" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray2.full ( &( "dp" ) ) n n dp_init )
+  **  (IntArray.undef_seg ( &( "prefix" ) ) (n + 1 ) 9 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (n * n ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mergingStones_safety_wit_14 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: (@list (@list Z))) (i: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_init)) )) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (StonePrefixProgress stones_l prefix_l i )),
   ((( &( "row" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -240,47 +298,13 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_init: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition mergingStones_safety_wit_13 :=
+Definition mergingStones_safety_wit_15 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (row: Z)  (PreH1 : (row < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (0 <= row)) (PreH9 : (row <= n)) (PreH10 : (StoneZeroRows dp_l row )),
   ((( &( "col" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "width" ) )) # Int  |-> n)
   **  ((( &( "row" ) )) # Int  |-> row)
-  **  (IntArray.full stones n stones_l )
-  **  (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
-  **  (IntArray2.full ( &( "dp" ) ) n n dp_l )
-  **  (IntArray.undef_seg ( &( "prefix" ) ) (n + 1 ) 9 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) (n * n ) 64 )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition mergingStones_safety_wit_14 :=
-forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (row: Z) (col: Z)  (PreH1 : (col < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (0 <= row)) (PreH9 : (row < n)) (PreH10 : (0 <= col)) (PreH11 : (col <= n)) (PreH12 : (StoneZeroProgress dp_l row col )),
-  ((( &( "stones" ) )) # Ptr  |-> stones)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "width" ) )) # Int  |-> n)
-  **  ((( &( "row" ) )) # Int  |-> row)
-  **  ((( &( "col" ) )) # Int  |-> col)
-  **  (IntArray.full stones n stones_l )
-  **  (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
-  **  (IntArray2.full ( &( "dp" ) ) n n dp_l )
-  **  (IntArray.undef_seg ( &( "prefix" ) ) (n + 1 ) 9 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) (n * n ) 64 )
-|--
-  “ ((row * n ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (row * n )) ”
-.
-
-Definition mergingStones_safety_wit_15 :=
-forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (row: Z) (col: Z)  (PreH1 : (col < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (0 <= row)) (PreH9 : (row < n)) (PreH10 : (0 <= col)) (PreH11 : (col <= n)) (PreH12 : (StoneZeroProgress dp_l row col )),
-  ((( &( "stones" ) )) # Ptr  |-> stones)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "width" ) )) # Int  |-> n)
-  **  ((( &( "row" ) )) # Int  |-> row)
-  **  ((( &( "col" ) )) # Int  |-> col)
   **  (IntArray.full stones n stones_l )
   **  (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
   **  (IntArray2.full ( &( "dp" ) ) n n dp_l )
@@ -304,11 +328,45 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   **  (IntArray.undef_seg ( &( "prefix" ) ) (n + 1 ) 9 )
   **  (IntArray.undef_seg ( &( "dp" ) ) (n * n ) 64 )
 |--
+  “ ((row * n ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (row * n )) ”
+.
+
+Definition mergingStones_safety_wit_17 :=
+forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (row: Z) (col: Z)  (PreH1 : (col < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (0 <= row)) (PreH9 : (row < n)) (PreH10 : (0 <= col)) (PreH11 : (col <= n)) (PreH12 : (StoneZeroProgress dp_l row col )),
+  ((( &( "stones" ) )) # Ptr  |-> stones)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "width" ) )) # Int  |-> n)
+  **  ((( &( "row" ) )) # Int  |-> row)
+  **  ((( &( "col" ) )) # Int  |-> col)
+  **  (IntArray.full stones n stones_l )
+  **  (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
+  **  (IntArray2.full ( &( "dp" ) ) n n dp_l )
+  **  (IntArray.undef_seg ( &( "prefix" ) ) (n + 1 ) 9 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (n * n ) 64 )
+|--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition mergingStones_safety_wit_17 :=
+Definition mergingStones_safety_wit_18 :=
+forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (row: Z) (col: Z)  (PreH1 : (col < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (0 <= row)) (PreH9 : (row < n)) (PreH10 : (0 <= col)) (PreH11 : (col <= n)) (PreH12 : (StoneZeroProgress dp_l row col )),
+  ((( &( "stones" ) )) # Ptr  |-> stones)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "width" ) )) # Int  |-> n)
+  **  ((( &( "row" ) )) # Int  |-> row)
+  **  ((( &( "col" ) )) # Int  |-> col)
+  **  (IntArray.full stones n stones_l )
+  **  (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
+  **  (IntArray2.full ( &( "dp" ) ) n n dp_l )
+  **  (IntArray.undef_seg ( &( "prefix" ) ) (n + 1 ) 9 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (n * n ) 64 )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition mergingStones_safety_wit_19 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (row: Z) (col: Z)  `(Inhabited (@list Z)) (PreH1 : (col < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (0 <= row)) (PreH9 : (row < n)) (PreH10 : (0 <= col)) (PreH11 : (col <= n)) (PreH12 : (StoneZeroProgress dp_l row col )),
   (((( &( "dp" ) ) + (((row * n ) + col ) * sizeof(INT)))) # Int  |-> 0)
   **  (IntArray.missing_i (( &( "dp" ) ) + ((row * n ) * sizeof(INT))) col 0 n (Znth row dp_l inhabitant) )
@@ -327,7 +385,26 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (col + 1 )) ”
 .
 
-Definition mergingStones_safety_wit_18 :=
+Definition mergingStones_safety_wit_20 :=
+forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (row: Z) (col: Z)  `(Inhabited (@list Z)) (PreH1 : (col < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (0 <= row)) (PreH9 : (row < n)) (PreH10 : (0 <= col)) (PreH11 : (col <= n)) (PreH12 : (StoneZeroProgress dp_l row col )),
+  (((( &( "dp" ) ) + (((row * n ) + col ) * sizeof(INT)))) # Int  |-> 0)
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((row * n ) * sizeof(INT))) col 0 n (Znth row dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) row 0 n n dp_l )
+  **  ((( &( "stones" ) )) # Ptr  |-> stones)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "width" ) )) # Int  |-> n)
+  **  ((( &( "row" ) )) # Int  |-> row)
+  **  ((( &( "col" ) )) # Int  |-> col)
+  **  (IntArray.full stones n stones_l )
+  **  (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
+  **  (IntArray.undef_seg ( &( "prefix" ) ) (n + 1 ) 9 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (n * n ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mergingStones_safety_wit_21 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (row: Z) (col: Z)  (PreH1 : (col >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (0 <= row)) (PreH9 : (row < n)) (PreH10 : (0 <= col)) (PreH11 : (col <= n)) (PreH12 : (StoneZeroProgress dp_l row col )),
   ((( &( "stones" ) )) # Ptr  |-> stones)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -343,7 +420,23 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (row + 1 )) ”
 .
 
-Definition mergingStones_safety_wit_19 :=
+Definition mergingStones_safety_wit_22 :=
+forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (row: Z) (col: Z)  (PreH1 : (col >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (0 <= row)) (PreH9 : (row < n)) (PreH10 : (0 <= col)) (PreH11 : (col <= n)) (PreH12 : (StoneZeroProgress dp_l row col )),
+  ((( &( "stones" ) )) # Ptr  |-> stones)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "width" ) )) # Int  |-> n)
+  **  ((( &( "row" ) )) # Int  |-> row)
+  **  (IntArray.full stones n stones_l )
+  **  (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
+  **  (IntArray2.full ( &( "dp" ) ) n n dp_l )
+  **  (IntArray.undef_seg ( &( "prefix" ) ) (n + 1 ) 9 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (n * n ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mergingStones_safety_wit_23 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (row: Z)  (PreH1 : (row >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (0 <= row)) (PreH9 : (row <= n)) (PreH10 : (StoneZeroRows dp_l row )),
   ((( &( "len" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -359,7 +452,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition mergingStones_safety_wit_20 :=
+Definition mergingStones_safety_wit_24 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z)  (PreH1 : (len <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= (n + 1 ))) (PreH10 : (StoneLenDone stones_l dp_l n len )),
   ((( &( "left" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -376,7 +469,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition mergingStones_safety_wit_21 :=
+Definition mergingStones_safety_wit_25 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH4 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH5 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH6 : (StonePrefixDone stones_l prefix_l n )) (PreH7 : (2 <= len)) (PreH8 : (len <= n)) (PreH9 : (0 <= left)) (PreH10 : (left <= ((n - len ) + 1 ))) (PreH11 : (StoneLeftProgress stones_l dp_l n len left )),
   ((( &( "stones" ) )) # Ptr  |-> stones)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -393,7 +486,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (left + len )) ”
 .
 
-Definition mergingStones_safety_wit_22 :=
+Definition mergingStones_safety_wit_26 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z)  (PreH1 : ((left + len ) <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : (left <= ((n - len ) + 1 ))) (PreH12 : (StoneLeftProgress stones_l dp_l n len left )),
   ((( &( "right" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -411,7 +504,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= ((left + len ) - 1 )) ”
 .
 
-Definition mergingStones_safety_wit_23 :=
+Definition mergingStones_safety_wit_27 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z)  (PreH1 : ((left + len ) <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : (left <= ((n - len ) + 1 ))) (PreH12 : (StoneLeftProgress stones_l dp_l n len left )),
   ((( &( "right" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -429,7 +522,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (left + len )) ”
 .
 
-Definition mergingStones_safety_wit_24 :=
+Definition mergingStones_safety_wit_28 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z)  (PreH1 : ((left + len ) <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : (left <= ((n - len ) + 1 ))) (PreH12 : (StoneLeftProgress stones_l dp_l n len left )),
   ((( &( "right" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -447,7 +540,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition mergingStones_safety_wit_25 :=
+Definition mergingStones_safety_wit_29 :=
 (
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z)  (PreH1 : ((left + len ) <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : (left <= ((n - len ) + 1 ))) (PreH12 : (StoneLeftProgress stones_l dp_l n len left )),
   (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
@@ -485,7 +578,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth left prefix_l 0) )) ”
 ).
 
-Definition mergingStones_safety_wit_25_split_goal_1 :=
+Definition mergingStones_safety_wit_29_split_goal_1 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z)  (PreH1 : ((left + len ) <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : (left <= ((n - len ) + 1 ))) (PreH12 : (StoneLeftProgress stones_l dp_l n len left )),
   (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
   **  ((( &( "interval_sum" ) )) # Int  |->_)
@@ -503,7 +596,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   “ (((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth left prefix_l 0) ) <= INT_MAX) ”
 .
 
-Definition mergingStones_safety_wit_25_split_goal_2 :=
+Definition mergingStones_safety_wit_29_split_goal_2 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z)  (PreH1 : ((left + len ) <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : (left <= ((n - len ) + 1 ))) (PreH12 : (StoneLeftProgress stones_l dp_l n len left )),
   (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
   **  ((( &( "interval_sum" ) )) # Int  |->_)
@@ -521,7 +614,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   “ ((INT_MIN) <= ((Znth (((left + len ) - 1 ) + 1 ) prefix_l 0) - (Znth left prefix_l 0) )) ”
 .
 
-Definition mergingStones_safety_wit_26 :=
+Definition mergingStones_safety_wit_30 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z)  (PreH1 : ((left + len ) <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : (left <= ((n - len ) + 1 ))) (PreH12 : (StoneLeftProgress stones_l dp_l n len left )),
   ((( &( "interval_sum" ) )) # Int  |->_)
   **  ((( &( "right" ) )) # Int  |-> ((left + len ) - 1 ))
@@ -540,7 +633,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (((left + len ) - 1 ) + 1 )) ”
 .
 
-Definition mergingStones_safety_wit_27 :=
+Definition mergingStones_safety_wit_31 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z)  (PreH1 : ((left + len ) <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : (left <= ((n - len ) + 1 ))) (PreH12 : (StoneLeftProgress stones_l dp_l n len left )),
   ((( &( "interval_sum" ) )) # Int  |->_)
   **  ((( &( "right" ) )) # Int  |-> ((left + len ) - 1 ))
@@ -559,7 +652,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition mergingStones_safety_wit_28 :=
+Definition mergingStones_safety_wit_32 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z)  (PreH1 : ((left + len ) <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : (left <= ((n - len ) + 1 ))) (PreH12 : (StoneLeftProgress stones_l dp_l n len left )),
   ((( &( "best" ) )) # Int  |->_)
   **  (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
@@ -579,7 +672,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= 1000000) ”
 .
 
-Definition mergingStones_safety_wit_29 :=
+Definition mergingStones_safety_wit_33 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z)  (PreH1 : (split < right)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : ((left + len ) <= n)) (PreH12 : (right = ((left + len ) - 1 ))) (PreH13 : (left <= split)) (PreH14 : (split <= right)) (PreH15 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH16 : (2 <= interval_sum)) (PreH17 : (interval_sum <= 8000)) (PreH18 : (0 <= best)) (PreH19 : (best <= 1000000)) (PreH20 : (StoneSplitProgress stones_l dp_l n len left split best )),
   ((( &( "left_value" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -601,7 +694,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (left * n )) ”
 .
 
-Definition mergingStones_safety_wit_30 :=
+Definition mergingStones_safety_wit_34 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z)  (PreH1 : (split < right)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : ((left + len ) <= n)) (PreH12 : (right = ((left + len ) - 1 ))) (PreH13 : (left <= split)) (PreH14 : (split <= right)) (PreH15 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH16 : (2 <= interval_sum)) (PreH17 : (interval_sum <= 8000)) (PreH18 : (0 <= best)) (PreH19 : (best <= 1000000)) (PreH20 : (StoneSplitProgress stones_l dp_l n len left split best )),
   ((( &( "left_value" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -623,7 +716,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition mergingStones_safety_wit_31 :=
+Definition mergingStones_safety_wit_35 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z) (left_value: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH4 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH5 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH6 : (StonePrefixDone stones_l prefix_l n )) (PreH7 : (2 <= len)) (PreH8 : (len <= n)) (PreH9 : (0 <= left)) (PreH10 : ((left + len ) <= n)) (PreH11 : (right = ((left + len ) - 1 ))) (PreH12 : (left <= split)) (PreH13 : (split <= right)) (PreH14 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH15 : (2 <= interval_sum)) (PreH16 : (interval_sum <= 8000)) (PreH17 : (0 <= best)) (PreH18 : (best <= 1000000)) (PreH19 : (StoneSplitProgress stones_l dp_l n len left split best )) (PreH20 : (split < right)) (PreH21 : (left_value = (Znth split (Znth left dp_l inhabitant) 0))),
   ((( &( "right_value" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -646,7 +739,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= ((split + 1 ) * n )) ”
 .
 
-Definition mergingStones_safety_wit_32 :=
+Definition mergingStones_safety_wit_36 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z) (left_value: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH4 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH5 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH6 : (StonePrefixDone stones_l prefix_l n )) (PreH7 : (2 <= len)) (PreH8 : (len <= n)) (PreH9 : (0 <= left)) (PreH10 : ((left + len ) <= n)) (PreH11 : (right = ((left + len ) - 1 ))) (PreH12 : (left <= split)) (PreH13 : (split <= right)) (PreH14 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH15 : (2 <= interval_sum)) (PreH16 : (interval_sum <= 8000)) (PreH17 : (0 <= best)) (PreH18 : (best <= 1000000)) (PreH19 : (StoneSplitProgress stones_l dp_l n len left split best )) (PreH20 : (split < right)) (PreH21 : (left_value = (Znth split (Znth left dp_l inhabitant) 0))),
   ((( &( "right_value" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -669,7 +762,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (split + 1 )) ”
 .
 
-Definition mergingStones_safety_wit_33 :=
+Definition mergingStones_safety_wit_37 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z) (left_value: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH4 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH5 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH6 : (StonePrefixDone stones_l prefix_l n )) (PreH7 : (2 <= len)) (PreH8 : (len <= n)) (PreH9 : (0 <= left)) (PreH10 : ((left + len ) <= n)) (PreH11 : (right = ((left + len ) - 1 ))) (PreH12 : (left <= split)) (PreH13 : (split <= right)) (PreH14 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH15 : (2 <= interval_sum)) (PreH16 : (interval_sum <= 8000)) (PreH17 : (0 <= best)) (PreH18 : (best <= 1000000)) (PreH19 : (StoneSplitProgress stones_l dp_l n len left split best )) (PreH20 : (split < right)) (PreH21 : (left_value = (Znth split (Znth left dp_l inhabitant) 0))),
   ((( &( "right_value" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -692,7 +785,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition mergingStones_safety_wit_34 :=
+Definition mergingStones_safety_wit_38 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z) (left_value: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH4 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH5 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH6 : (StonePrefixDone stones_l prefix_l n )) (PreH7 : (2 <= len)) (PreH8 : (len <= n)) (PreH9 : (0 <= left)) (PreH10 : ((left + len ) <= n)) (PreH11 : (right = ((left + len ) - 1 ))) (PreH12 : (left <= split)) (PreH13 : (split <= right)) (PreH14 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH15 : (2 <= interval_sum)) (PreH16 : (interval_sum <= 8000)) (PreH17 : (0 <= best)) (PreH18 : (best <= 1000000)) (PreH19 : (StoneSplitProgress stones_l dp_l n len left split best )) (PreH20 : (split < right)) (PreH21 : (left_value = (Znth split (Znth left dp_l inhabitant) 0))),
   ((( &( "right_value" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -715,7 +808,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition mergingStones_safety_wit_35 :=
+Definition mergingStones_safety_wit_39 :=
 (
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z) (left_value: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH4 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH5 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH6 : (StonePrefixDone stones_l prefix_l n )) (PreH7 : (2 <= len)) (PreH8 : (len <= n)) (PreH9 : (0 <= left)) (PreH10 : ((left + len ) <= n)) (PreH11 : (right = ((left + len ) - 1 ))) (PreH12 : (left <= split)) (PreH13 : (split <= right)) (PreH14 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH15 : (2 <= interval_sum)) (PreH16 : (interval_sum <= 8000)) (PreH17 : (0 <= best)) (PreH18 : (best <= 1000000)) (PreH19 : (StoneSplitProgress stones_l dp_l n len left split best )) (PreH20 : (split < right)) (PreH21 : (left_value = (Znth split (Znth left dp_l inhabitant) 0))),
   ((( &( "candidate" ) )) # Int  |->_)
@@ -767,7 +860,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= ((left_value + ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)) ) + interval_sum )) ”
 ).
 
-Definition mergingStones_safety_wit_35_split_goal_1 :=
+Definition mergingStones_safety_wit_39_split_goal_1 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z) (left_value: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH4 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH5 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH6 : (StonePrefixDone stones_l prefix_l n )) (PreH7 : (2 <= len)) (PreH8 : (len <= n)) (PreH9 : (0 <= left)) (PreH10 : ((left + len ) <= n)) (PreH11 : (right = ((left + len ) - 1 ))) (PreH12 : (left <= split)) (PreH13 : (split <= right)) (PreH14 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH15 : (2 <= interval_sum)) (PreH16 : (interval_sum <= 8000)) (PreH17 : (0 <= best)) (PreH18 : (best <= 1000000)) (PreH19 : (StoneSplitProgress stones_l dp_l n len left split best )) (PreH20 : (split < right)) (PreH21 : (left_value = (Znth split (Znth left dp_l inhabitant) 0))),
   ((( &( "candidate" ) )) # Int  |->_)
   **  (((( &( "dp" ) ) + ((((split + 1 ) * n ) + right ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)))
@@ -792,7 +885,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   “ (((left_value + ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)) ) + interval_sum ) <= INT_MAX) ”
 .
 
-Definition mergingStones_safety_wit_35_split_goal_2 :=
+Definition mergingStones_safety_wit_39_split_goal_2 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z) (left_value: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH4 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH5 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH6 : (StonePrefixDone stones_l prefix_l n )) (PreH7 : (2 <= len)) (PreH8 : (len <= n)) (PreH9 : (0 <= left)) (PreH10 : ((left + len ) <= n)) (PreH11 : (right = ((left + len ) - 1 ))) (PreH12 : (left <= split)) (PreH13 : (split <= right)) (PreH14 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH15 : (2 <= interval_sum)) (PreH16 : (interval_sum <= 8000)) (PreH17 : (0 <= best)) (PreH18 : (best <= 1000000)) (PreH19 : (StoneSplitProgress stones_l dp_l n len left split best )) (PreH20 : (split < right)) (PreH21 : (left_value = (Znth split (Znth left dp_l inhabitant) 0))),
   ((( &( "candidate" ) )) # Int  |->_)
   **  (((( &( "dp" ) ) + ((((split + 1 ) * n ) + right ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)))
@@ -817,7 +910,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   “ ((INT_MIN) <= ((left_value + ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)) ) + interval_sum )) ”
 .
 
-Definition mergingStones_safety_wit_36 :=
+Definition mergingStones_safety_wit_40 :=
 (
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z) (left_value: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH4 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH5 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH6 : (StonePrefixDone stones_l prefix_l n )) (PreH7 : (2 <= len)) (PreH8 : (len <= n)) (PreH9 : (0 <= left)) (PreH10 : ((left + len ) <= n)) (PreH11 : (right = ((left + len ) - 1 ))) (PreH12 : (left <= split)) (PreH13 : (split <= right)) (PreH14 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH15 : (2 <= interval_sum)) (PreH16 : (interval_sum <= 8000)) (PreH17 : (0 <= best)) (PreH18 : (best <= 1000000)) (PreH19 : (StoneSplitProgress stones_l dp_l n len left split best )) (PreH20 : (split < right)) (PreH21 : (left_value = (Znth split (Znth left dp_l inhabitant) 0))),
   ((( &( "candidate" ) )) # Int  |->_)
@@ -869,7 +962,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (left_value + ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)) )) ”
 ).
 
-Definition mergingStones_safety_wit_36_split_goal_1 :=
+Definition mergingStones_safety_wit_40_split_goal_1 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z) (left_value: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH4 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH5 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH6 : (StonePrefixDone stones_l prefix_l n )) (PreH7 : (2 <= len)) (PreH8 : (len <= n)) (PreH9 : (0 <= left)) (PreH10 : ((left + len ) <= n)) (PreH11 : (right = ((left + len ) - 1 ))) (PreH12 : (left <= split)) (PreH13 : (split <= right)) (PreH14 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH15 : (2 <= interval_sum)) (PreH16 : (interval_sum <= 8000)) (PreH17 : (0 <= best)) (PreH18 : (best <= 1000000)) (PreH19 : (StoneSplitProgress stones_l dp_l n len left split best )) (PreH20 : (split < right)) (PreH21 : (left_value = (Znth split (Znth left dp_l inhabitant) 0))),
   ((( &( "candidate" ) )) # Int  |->_)
   **  (((( &( "dp" ) ) + ((((split + 1 ) * n ) + right ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)))
@@ -894,7 +987,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   “ ((left_value + ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)) ) <= INT_MAX) ”
 .
 
-Definition mergingStones_safety_wit_36_split_goal_2 :=
+Definition mergingStones_safety_wit_40_split_goal_2 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z) (left_value: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= n)) (PreH2 : (n <= 8)) (PreH3 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH4 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH5 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH6 : (StonePrefixDone stones_l prefix_l n )) (PreH7 : (2 <= len)) (PreH8 : (len <= n)) (PreH9 : (0 <= left)) (PreH10 : ((left + len ) <= n)) (PreH11 : (right = ((left + len ) - 1 ))) (PreH12 : (left <= split)) (PreH13 : (split <= right)) (PreH14 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH15 : (2 <= interval_sum)) (PreH16 : (interval_sum <= 8000)) (PreH17 : (0 <= best)) (PreH18 : (best <= 1000000)) (PreH19 : (StoneSplitProgress stones_l dp_l n len left split best )) (PreH20 : (split < right)) (PreH21 : (left_value = (Znth split (Znth left dp_l inhabitant) 0))),
   ((( &( "candidate" ) )) # Int  |->_)
   **  (((( &( "dp" ) ) + ((((split + 1 ) * n ) + right ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)))
@@ -919,7 +1012,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   “ ((INT_MIN) <= (left_value + ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)) )) ”
 .
 
-Definition mergingStones_safety_wit_37 :=
+Definition mergingStones_safety_wit_41 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z) (left_value: Z)  `(Inhabited (@list Z)) (PreH1 : (((left_value + ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)) ) + interval_sum ) < best)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : ((left + len ) <= n)) (PreH12 : (right = ((left + len ) - 1 ))) (PreH13 : (left <= split)) (PreH14 : (split <= right)) (PreH15 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH16 : (2 <= interval_sum)) (PreH17 : (interval_sum <= 8000)) (PreH18 : (0 <= best)) (PreH19 : (best <= 1000000)) (PreH20 : (StoneSplitProgress stones_l dp_l n len left split best )) (PreH21 : (split < right)) (PreH22 : (left_value = (Znth split (Znth left dp_l inhabitant) 0))),
   (((( &( "dp" ) ) + ((((split + 1 ) * n ) + right ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + (((split + 1 ) * n ) * sizeof(INT))) right 0 n (Znth (split + 1 ) dp_l inhabitant) )
@@ -942,7 +1035,30 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (split + 1 )) ”
 .
 
-Definition mergingStones_safety_wit_38 :=
+Definition mergingStones_safety_wit_42 :=
+forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z) (left_value: Z)  `(Inhabited (@list Z)) (PreH1 : (((left_value + ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)) ) + interval_sum ) < best)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : ((left + len ) <= n)) (PreH12 : (right = ((left + len ) - 1 ))) (PreH13 : (left <= split)) (PreH14 : (split <= right)) (PreH15 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH16 : (2 <= interval_sum)) (PreH17 : (interval_sum <= 8000)) (PreH18 : (0 <= best)) (PreH19 : (best <= 1000000)) (PreH20 : (StoneSplitProgress stones_l dp_l n len left split best )) (PreH21 : (split < right)) (PreH22 : (left_value = (Znth split (Znth left dp_l inhabitant) 0))),
+  (((( &( "dp" ) ) + ((((split + 1 ) * n ) + right ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + (((split + 1 ) * n ) * sizeof(INT))) right 0 n (Znth (split + 1 ) dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) (split + 1 ) 0 n n dp_l )
+  **  ((( &( "stones" ) )) # Ptr  |-> stones)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "width" ) )) # Int  |-> n)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
+  **  ((( &( "split" ) )) # Int  |-> split)
+  **  ((( &( "interval_sum" ) )) # Int  |-> interval_sum)
+  **  ((( &( "best" ) )) # Int  |-> ((left_value + ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)) ) + interval_sum ))
+  **  (IntArray.full stones n stones_l )
+  **  (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
+  **  (IntArray.undef_seg ( &( "prefix" ) ) (n + 1 ) 9 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (n * n ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mergingStones_safety_wit_43 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z) (left_value: Z)  `(Inhabited (@list Z)) (PreH1 : (((left_value + ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)) ) + interval_sum ) >= best)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : ((left + len ) <= n)) (PreH12 : (right = ((left + len ) - 1 ))) (PreH13 : (left <= split)) (PreH14 : (split <= right)) (PreH15 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH16 : (2 <= interval_sum)) (PreH17 : (interval_sum <= 8000)) (PreH18 : (0 <= best)) (PreH19 : (best <= 1000000)) (PreH20 : (StoneSplitProgress stones_l dp_l n len left split best )) (PreH21 : (split < right)) (PreH22 : (left_value = (Znth split (Znth left dp_l inhabitant) 0))),
   (((( &( "dp" ) ) + ((((split + 1 ) * n ) + right ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + (((split + 1 ) * n ) * sizeof(INT))) right 0 n (Znth (split + 1 ) dp_l inhabitant) )
@@ -965,7 +1081,30 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (split + 1 )) ”
 .
 
-Definition mergingStones_safety_wit_39 :=
+Definition mergingStones_safety_wit_44 :=
+forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z) (left_value: Z)  `(Inhabited (@list Z)) (PreH1 : (((left_value + ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)) ) + interval_sum ) >= best)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : ((left + len ) <= n)) (PreH12 : (right = ((left + len ) - 1 ))) (PreH13 : (left <= split)) (PreH14 : (split <= right)) (PreH15 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH16 : (2 <= interval_sum)) (PreH17 : (interval_sum <= 8000)) (PreH18 : (0 <= best)) (PreH19 : (best <= 1000000)) (PreH20 : (StoneSplitProgress stones_l dp_l n len left split best )) (PreH21 : (split < right)) (PreH22 : (left_value = (Znth split (Znth left dp_l inhabitant) 0))),
+  (((( &( "dp" ) ) + ((((split + 1 ) * n ) + right ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (right) ((Znth (split + 1 ) dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + (((split + 1 ) * n ) * sizeof(INT))) right 0 n (Znth (split + 1 ) dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) (split + 1 ) 0 n n dp_l )
+  **  ((( &( "stones" ) )) # Ptr  |-> stones)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "width" ) )) # Int  |-> n)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
+  **  ((( &( "split" ) )) # Int  |-> split)
+  **  ((( &( "interval_sum" ) )) # Int  |-> interval_sum)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  (IntArray.full stones n stones_l )
+  **  (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
+  **  (IntArray.undef_seg ( &( "prefix" ) ) (n + 1 ) 9 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (n * n ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mergingStones_safety_wit_45 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z)  (PreH1 : (split >= right)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : ((left + len ) <= n)) (PreH12 : (right = ((left + len ) - 1 ))) (PreH13 : (left <= split)) (PreH14 : (split <= right)) (PreH15 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH16 : (2 <= interval_sum)) (PreH17 : (interval_sum <= 8000)) (PreH18 : (0 <= best)) (PreH19 : (best <= 1000000)) (PreH20 : (StoneSplitProgress stones_l dp_l n len left split best )),
   ((( &( "stones" ) )) # Ptr  |-> stones)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -985,7 +1124,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (left * n )) ”
 .
 
-Definition mergingStones_safety_wit_40 :=
+Definition mergingStones_safety_wit_46 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z)  (PreH1 : (split >= right)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : ((left + len ) <= n)) (PreH12 : (right = ((left + len ) - 1 ))) (PreH13 : (left <= split)) (PreH14 : (split <= right)) (PreH15 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH16 : (2 <= interval_sum)) (PreH17 : (interval_sum <= 8000)) (PreH18 : (0 <= best)) (PreH19 : (best <= 1000000)) (PreH20 : (StoneSplitProgress stones_l dp_l n len left split best )),
   ((( &( "stones" ) )) # Ptr  |-> stones)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1005,7 +1144,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition mergingStones_safety_wit_41 :=
+Definition mergingStones_safety_wit_47 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z)  `(Inhabited (@list Z)) (PreH1 : (split >= right)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : ((left + len ) <= n)) (PreH12 : (right = ((left + len ) - 1 ))) (PreH13 : (left <= split)) (PreH14 : (split <= right)) (PreH15 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH16 : (2 <= interval_sum)) (PreH17 : (interval_sum <= 8000)) (PreH18 : (0 <= best)) (PreH19 : (best <= 1000000)) (PreH20 : (StoneSplitProgress stones_l dp_l n len left split best )),
   (((( &( "dp" ) ) + (((left * n ) + right ) * sizeof(INT)))) # Int  |-> best)
   **  (IntArray.missing_i (( &( "dp" ) ) + ((left * n ) * sizeof(INT))) right 0 n (Znth left dp_l inhabitant) )
@@ -1024,7 +1163,26 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (left + 1 )) ”
 .
 
-Definition mergingStones_safety_wit_42 :=
+Definition mergingStones_safety_wit_48 :=
+forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z) (right: Z) (split: Z) (interval_sum: Z) (best: Z)  `(Inhabited (@list Z)) (PreH1 : (split >= right)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : ((left + len ) <= n)) (PreH12 : (right = ((left + len ) - 1 ))) (PreH13 : (left <= split)) (PreH14 : (split <= right)) (PreH15 : (interval_sum = (sum (((@sublist Z) (left) ((right + 1 )) (stones_l)))))) (PreH16 : (2 <= interval_sum)) (PreH17 : (interval_sum <= 8000)) (PreH18 : (0 <= best)) (PreH19 : (best <= 1000000)) (PreH20 : (StoneSplitProgress stones_l dp_l n len left split best )),
+  (((( &( "dp" ) ) + (((left * n ) + right ) * sizeof(INT)))) # Int  |-> best)
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((left * n ) * sizeof(INT))) right 0 n (Znth left dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) left 0 n n dp_l )
+  **  ((( &( "stones" ) )) # Ptr  |-> stones)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "width" ) )) # Int  |-> n)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  (IntArray.full stones n stones_l )
+  **  (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
+  **  (IntArray.undef_seg ( &( "prefix" ) ) (n + 1 ) 9 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (n * n ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mergingStones_safety_wit_49 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z)  (PreH1 : ((left + len ) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : (left <= ((n - len ) + 1 ))) (PreH12 : (StoneLeftProgress stones_l dp_l n len left )),
   ((( &( "stones" ) )) # Ptr  |-> stones)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1040,7 +1198,23 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (len + 1 )) ”
 .
 
-Definition mergingStones_safety_wit_43 :=
+Definition mergingStones_safety_wit_50 :=
+forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z) (left: Z)  (PreH1 : ((left + len ) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= n)) (PreH10 : (0 <= left)) (PreH11 : (left <= ((n - len ) + 1 ))) (PreH12 : (StoneLeftProgress stones_l dp_l n len left )),
+  ((( &( "stones" ) )) # Ptr  |-> stones)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "width" ) )) # Int  |-> n)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  (IntArray.full stones n stones_l )
+  **  (IntArray.full ( &( "prefix" ) ) (n + 1 ) prefix_l )
+  **  (IntArray2.full ( &( "dp" ) ) n n dp_l )
+  **  (IntArray.undef_seg ( &( "prefix" ) ) (n + 1 ) 9 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) (n * n ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mergingStones_safety_wit_51 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z)  (PreH1 : (len > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= (n + 1 ))) (PreH10 : (StoneLenDone stones_l dp_l n len )),
   ((( &( "result" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -1056,7 +1230,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition mergingStones_safety_wit_44 :=
+Definition mergingStones_safety_wit_52 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z)  (PreH1 : (len > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= (n + 1 ))) (PreH10 : (StoneLenDone stones_l dp_l n len )),
   ((( &( "result" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -1072,7 +1246,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= (0 * n )) ”
 .
 
-Definition mergingStones_safety_wit_45 :=
+Definition mergingStones_safety_wit_53 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z)  (PreH1 : (len > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= (n + 1 ))) (PreH10 : (StoneLenDone stones_l dp_l n len )),
   ((( &( "result" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -1088,7 +1262,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition mergingStones_safety_wit_46 :=
+Definition mergingStones_safety_wit_54 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z)  (PreH1 : (len > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= (n + 1 ))) (PreH10 : (StoneLenDone stones_l dp_l n len )),
   ((( &( "result" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -1104,7 +1278,7 @@ forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition mergingStones_safety_wit_47 :=
+Definition mergingStones_safety_wit_55 :=
 forall (stones_l: (@list Z)) (stones: Z) (n: Z) (prefix_l: (@list Z)) (dp_l: (@list (@list Z))) (len: Z)  (PreH1 : (len > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 8)) (PreH4 : ((@Forall Z) (Z.le (1)) stones_l )) (PreH5 : ((@Forall Z) (Z.ge (1000)) stones_l )) (PreH6 : ((@Forall Z) ((@eq Z) (n)) ((@map (@list Z) Z) ((@Zlength Z)) (dp_l)) )) (PreH7 : (StonePrefixDone stones_l prefix_l n )) (PreH8 : (2 <= len)) (PreH9 : (len <= (n + 1 ))) (PreH10 : (StoneLenDone stones_l dp_l n len )),
   ((( &( "result" ) )) # Int  |->_)
   **  ((( &( "stones" ) )) # Ptr  |-> stones)
@@ -2318,6 +2492,14 @@ Axiom proof_of_mergingStones_safety_wit_44 : mergingStones_safety_wit_44.
 Axiom proof_of_mergingStones_safety_wit_45 : mergingStones_safety_wit_45.
 Axiom proof_of_mergingStones_safety_wit_46 : mergingStones_safety_wit_46.
 Axiom proof_of_mergingStones_safety_wit_47 : mergingStones_safety_wit_47.
+Axiom proof_of_mergingStones_safety_wit_48 : mergingStones_safety_wit_48.
+Axiom proof_of_mergingStones_safety_wit_49 : mergingStones_safety_wit_49.
+Axiom proof_of_mergingStones_safety_wit_50 : mergingStones_safety_wit_50.
+Axiom proof_of_mergingStones_safety_wit_51 : mergingStones_safety_wit_51.
+Axiom proof_of_mergingStones_safety_wit_52 : mergingStones_safety_wit_52.
+Axiom proof_of_mergingStones_safety_wit_53 : mergingStones_safety_wit_53.
+Axiom proof_of_mergingStones_safety_wit_54 : mergingStones_safety_wit_54.
+Axiom proof_of_mergingStones_safety_wit_55 : mergingStones_safety_wit_55.
 Axiom proof_of_mergingStones_entail_wit_1 : mergingStones_entail_wit_1.
 Axiom proof_of_mergingStones_entail_wit_2 : mergingStones_entail_wit_2.
 Axiom proof_of_mergingStones_entail_wit_3 : mergingStones_entail_wit_3.

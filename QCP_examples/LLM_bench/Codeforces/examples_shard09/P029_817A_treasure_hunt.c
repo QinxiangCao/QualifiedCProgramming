@@ -1,3 +1,5 @@
+/*@ Import Isabelle imports P029_817A_treasure_hunt_lib */
+
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P029_817A_treasure_hunt_lib
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P029_817A_treasure_hunt_lib

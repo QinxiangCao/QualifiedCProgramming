@@ -369,13 +369,19 @@ forall (PreH1 : (1 <= ((@Zlength Int) (input_values)))) (PreH2 : (((@Zlength Int
 )
 
 
-theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_goal.solver_entail_wit_1 := by
-  change canonical_solver_entail_wit_1
-  unfold canonical_solver_entail_wit_1
-  right
-  intro input_values n H1 H2 H3 H4
-  intro state hh
-  exact ⟨fun i hi=>H3 i (by omega),hh.2⟩
+theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_goal.solver_entail_wit_1  := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_goal.solver_entail_wit_1
+  intro input_values input n H1 H2 H3 H4
+  Exists input_values
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial
+    all_goals first
+      | rfl
+      | assumption
+      | (change 1 ≤ n; omega)
+      | (change n ≤ 2000; omega)
+      | exact (fun k hk => H3 k (by omega))
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
   (

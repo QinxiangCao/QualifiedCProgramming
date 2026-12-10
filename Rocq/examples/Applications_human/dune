@@ -1,8 +1,9 @@
-(coq.theory
+(rocq.theory
  (name SimpleC.EE.Applications_human)
  ; Keep the nested shared library bound to its own CDCLLib namespace.
  (flags :standard -exclude-dir cdcllib)
  (theories
+  Stdlib
   AUXLib
   Algorithms
   CDCLLib

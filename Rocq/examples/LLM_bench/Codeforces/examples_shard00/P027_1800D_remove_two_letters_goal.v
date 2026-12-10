@@ -3,6 +3,32 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P027_1800D_remove_two_letters_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i8; i32], i32)%ctype :=
+  fun F =>
+ALL (text: (@list Z)),
+HoareFun ([ * i8; i32], i32)%ctype
+  (fun '((_ as s), (_ as n)) =>
+  (“ (3 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122))) ”
+  &&  “ (n = ((@Zlength Z) (text))) ”
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )))
+  (fun '((_ as s), (_ as n)) retval =>
+  (“ (Spec text retval ) ”
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -105,13 +131,37 @@ forall (text: (@list Z)) (s: Z) (n: Z) (i: Z) (answer: Z)  (PreH1 : ((Znth i ((@
   **  ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
+forall (text: (@list Z)) (s: Z) (n: Z) (i: Z) (answer: Z)  (PreH1 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) = (Znth (i + 2 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : ((i + 2 ) < n)) (PreH3 : (3 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (text)))) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (0 <= i)) (PreH8 : ((i + 2 ) <= n)) (PreH9 : (0 <= (EqualGapTwoCount (text) (i)))) (PreH10 : ((EqualGapTwoCount (text) (i)) <= i)) (PreH11 : (answer = ((n - 1 ) - (EqualGapTwoCount (text) (i)) ))) (PreH12 : (1 <= answer)) (PreH13 : (answer <= (n - 1 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "answer" ) )) # Int  |-> (answer - 1 ))
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
+forall (text: (@list Z)) (s: Z) (n: Z) (i: Z) (answer: Z)  (PreH1 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) = (Znth (i + 2 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : ((i + 2 ) < n)) (PreH3 : (3 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (text)))) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (0 <= i)) (PreH8 : ((i + 2 ) <= n)) (PreH9 : (0 <= (EqualGapTwoCount (text) (i)))) (PreH10 : ((EqualGapTwoCount (text) (i)) <= i)) (PreH11 : (answer = ((n - 1 ) - (EqualGapTwoCount (text) (i)) ))) (PreH12 : (1 <= answer)) (PreH13 : (answer <= (n - 1 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> (answer - 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_12 :=
 forall (text: (@list Z)) (s: Z) (n: Z) (i: Z) (answer: Z)  (PreH1 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> (Znth (i + 2 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : ((i + 2 ) < n)) (PreH3 : (3 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (text)))) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (0 <= i)) (PreH8 : ((i + 2 ) <= n)) (PreH9 : (0 <= (EqualGapTwoCount (text) (i)))) (PreH10 : ((EqualGapTwoCount (text) (i)) <= i)) (PreH11 : (answer = ((n - 1 ) - (EqualGapTwoCount (text) (i)) ))) (PreH12 : (1 <= answer)) (PreH13 : (answer <= (n - 1 ))),
   (CharArray.full s (n + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -121,6 +171,18 @@ forall (text: (@list Z)) (s: Z) (n: Z) (i: Z) (answer: Z)  (PreH1 : ((Znth i ((@
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_13 :=
+forall (text: (@list Z)) (s: Z) (n: Z) (i: Z) (answer: Z)  (PreH1 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> (Znth (i + 2 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0))) (PreH2 : ((i + 2 ) < n)) (PreH3 : (3 <= ((@Zlength Z) (text)))) (PreH4 : (((@Zlength Z) (text)) <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (text)))) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (0 <= i)) (PreH8 : ((i + 2 ) <= n)) (PreH9 : (0 <= (EqualGapTwoCount (text) (i)))) (PreH10 : ((EqualGapTwoCount (text) (i)) <= i)) (PreH11 : (answer = ((n - 1 ) - (EqualGapTwoCount (text) (i)) ))) (PreH12 : (1 <= answer)) (PreH13 : (answer <= (n - 1 ))),
+  (CharArray.full s (n + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -332,6 +394,9 @@ Axiom proof_of_solver_safety_wit_7 : solver_safety_wit_7.
 Axiom proof_of_solver_safety_wit_8 : solver_safety_wit_8.
 Axiom proof_of_solver_safety_wit_9 : solver_safety_wit_9.
 Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
+Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
+Axiom proof_of_solver_safety_wit_12 : solver_safety_wit_12.
+Axiom proof_of_solver_safety_wit_13 : solver_safety_wit_13.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

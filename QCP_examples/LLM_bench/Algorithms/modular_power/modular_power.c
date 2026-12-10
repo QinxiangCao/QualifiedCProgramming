@@ -4,6 +4,7 @@
       (ModularPowerProgress : Z -> Z -> Z -> Z -> Z -> Z -> Prop)
  */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.modular_power.modular_power_lib */
+/*@ Import Isabelle imports modular_power_lib */
 
 int modular_power(int a, int b, int modulus)
 /*@ Require

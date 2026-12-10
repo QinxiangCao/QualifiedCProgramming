@@ -5,7 +5,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_lib.
 Local Open Scope sac.
 
-Lemma proof_of_solve_safety_wit_14_split_goal_1 : solve_safety_wit_14_split_goal_1.
+Lemma proof_of_solve_safety_wit_15_split_goal_1 : solve_safety_wit_15_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -16,7 +16,7 @@ Proof.
   rewrite Z.sub_0_r. int_auto.
 Qed.
 
-Lemma proof_of_solve_safety_wit_14_split_goal_2 : solve_safety_wit_14_split_goal_2.
+Lemma proof_of_solve_safety_wit_15_split_goal_2 : solve_safety_wit_15_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -27,112 +27,21 @@ Proof.
   rewrite Z.sub_0_r. int_auto.
 Qed.
 
-Lemma proof_of_solve_safety_wit_14 : solve_safety_wit_14.
+Lemma proof_of_solve_safety_wit_15 : solve_safety_wit_15.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_14_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_14_split_goal_2.
-Qed.
-
-Lemma proof_of_solve_safety_wit_40_split_goal_1 : solve_safety_wit_40_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solve_safety_wit_40_split_goal_2 : solve_safety_wit_40_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solve_safety_wit_40 : solve_safety_wit_40.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_40_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_40_split_goal_2.
-Qed.
-
-Lemma proof_of_solve_safety_wit_41_split_goal_1 : solve_safety_wit_41_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solve_safety_wit_41_split_goal_2 : solve_safety_wit_41_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solve_safety_wit_41 : solve_safety_wit_41.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_41_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_41_split_goal_2.
-Qed.
-
-Lemma proof_of_solve_safety_wit_43_split_goal_1 : solve_safety_wit_43_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
-  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
-  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
-  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
-  nia.
-Qed.
-
-Lemma proof_of_solve_safety_wit_43_split_goal_2 : solve_safety_wit_43_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
-  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
-  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
-  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
-  nia.
-Qed.
-
-Lemma proof_of_solve_safety_wit_43 : solve_safety_wit_43.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_43_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_43_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_15_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_15_split_goal_2.
 Qed.
 
 Lemma proof_of_solve_safety_wit_44_split_goal_1 : solve_safety_wit_44_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
-  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
-  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
-  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
-  nia.
 Qed.
 
 Lemma proof_of_solve_safety_wit_44_split_goal_2 : solve_safety_wit_44_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
-  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
-  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
-  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
-    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
-  nia.
 Qed.
 
 Lemma proof_of_solve_safety_wit_44 : solve_safety_wit_44.
@@ -142,7 +51,98 @@ Proof.
   - Goal_apply proof_of_solve_safety_wit_44_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_53_split_goal_1 : solve_safety_wit_53_split_goal_1.
+Lemma proof_of_solve_safety_wit_45_split_goal_1 : solve_safety_wit_45_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_solve_safety_wit_45_split_goal_2 : solve_safety_wit_45_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_solve_safety_wit_45 : solve_safety_wit_45.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_45_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_45_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_47_split_goal_1 : solve_safety_wit_47_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_47_split_goal_2 : solve_safety_wit_47_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_47 : solve_safety_wit_47.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_47_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_47_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_48_split_goal_1 : solve_safety_wit_48_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_48_split_goal_2 : solve_safety_wit_48_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound ((left + len - 1) + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.le 0) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  lazymatch goal with Hbound : Forall (Z.ge 5000) prefix_l |- _ =>
+    pose proof (proj1 (MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hbound (left + 1) ltac:(lia)) end.
+  nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_48 : solve_safety_wit_48.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_48_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_48_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_57_split_goal_1 : solve_safety_wit_57_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -165,7 +165,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_53_split_goal_2 : solve_safety_wit_53_split_goal_2.
+Lemma proof_of_solve_safety_wit_57_split_goal_2 : solve_safety_wit_57_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -188,14 +188,14 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_53 : solve_safety_wit_53.
+Lemma proof_of_solve_safety_wit_57 : solve_safety_wit_57.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_53_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_53_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_57_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_57_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_54_split_goal_1 : solve_safety_wit_54_split_goal_1.
+Lemma proof_of_solve_safety_wit_58_split_goal_1 : solve_safety_wit_58_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -218,7 +218,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_54_split_goal_2 : solve_safety_wit_54_split_goal_2.
+Lemma proof_of_solve_safety_wit_58_split_goal_2 : solve_safety_wit_58_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -241,14 +241,14 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_54 : solve_safety_wit_54.
+Lemma proof_of_solve_safety_wit_58 : solve_safety_wit_58.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_54_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_54_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_58_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_58_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_55_split_goal_1 : solve_safety_wit_55_split_goal_1.
+Lemma proof_of_solve_safety_wit_59_split_goal_1 : solve_safety_wit_59_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -263,7 +263,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_55_split_goal_2 : solve_safety_wit_55_split_goal_2.
+Lemma proof_of_solve_safety_wit_59_split_goal_2 : solve_safety_wit_59_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -278,231 +278,11 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_55 : solve_safety_wit_55.
+Lemma proof_of_solve_safety_wit_59 : solve_safety_wit_59.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_55_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_55_split_goal_2.
-Qed.
-
-Lemma proof_of_solve_safety_wit_66_split_goal_1 : solve_safety_wit_66_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  pose proof (Hpos left ltac:(lia)) as Hlpos.
-  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
-  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
-  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
-  assert (Hlen : len <= 50) by lia.
-  assert (Htotal : 1 <= total <= 5000) by lia.
-  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
-  timeout 15 nia.
-Qed.
-
-Lemma proof_of_solve_safety_wit_66_split_goal_2 : solve_safety_wit_66_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  pose proof (Hpos left ltac:(lia)) as Hlpos.
-  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
-  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
-  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
-  assert (Hlen : len <= 50) by lia.
-  assert (Htotal : 1 <= total <= 5000) by lia.
-  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
-  timeout 15 nia.
-Qed.
-
-Lemma proof_of_solve_safety_wit_66 : solve_safety_wit_66.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_66_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_66_split_goal_2.
-Qed.
-
-Lemma proof_of_solve_safety_wit_67_split_goal_1 : solve_safety_wit_67_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  pose proof (Hpos left ltac:(lia)) as Hlpos.
-  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
-  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
-  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
-  assert (Hlen : len <= 50) by lia.
-  assert (Htotal : 1 <= total <= 5000) by lia.
-  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
-  timeout 15 nia.
-Qed.
-
-Lemma proof_of_solve_safety_wit_67_split_goal_2 : solve_safety_wit_67_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  pose proof (Hpos left ltac:(lia)) as Hlpos.
-  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
-  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
-  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
-  assert (Hlen : len <= 50) by lia.
-  assert (Htotal : 1 <= total <= 5000) by lia.
-  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
-  timeout 15 nia.
-Qed.
-
-Lemma proof_of_solve_safety_wit_67 : solve_safety_wit_67.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_67_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_67_split_goal_2.
-Qed.
-
-Lemma proof_of_solve_safety_wit_68_split_goal_1 : solve_safety_wit_68_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  pose proof (Hpos left ltac:(lia)) as Hlpos.
-  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
-  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
-  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
-  assert (Hlen : len <= 50) by lia.
-  assert (Htotal : 1 <= total <= 5000) by lia.
-  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
-  timeout 15 nia.
-Qed.
-
-Lemma proof_of_solve_safety_wit_68_split_goal_2 : solve_safety_wit_68_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  pose proof (Hpos left ltac:(lia)) as Hlpos.
-  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
-  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
-  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
-  assert (Hlen : len <= 50) by lia.
-  assert (Htotal : 1 <= total <= 5000) by lia.
-  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
-  timeout 15 nia.
-Qed.
-
-Lemma proof_of_solve_safety_wit_68 : solve_safety_wit_68.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_68_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_68_split_goal_2.
-Qed.
-
-Lemma proof_of_solve_safety_wit_69_split_goal_1 : solve_safety_wit_69_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  pose proof (Hpos left ltac:(lia)) as Hlpos.
-  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
-  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
-  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
-  assert (Hlen : len <= 50) by lia.
-  assert (Htotal : 1 <= total <= 5000) by lia.
-  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
-  timeout 15 nia.
-Qed.
-
-Lemma proof_of_solve_safety_wit_69_split_goal_2 : solve_safety_wit_69_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
-  { intros k Hk.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
-    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
-    lia. }
-  pose proof (Hpos left ltac:(lia)) as Hlpos.
-  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
-  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
-  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
-  assert (Hlen : len <= 50) by lia.
-  assert (Htotal : 1 <= total <= 5000) by lia.
-  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
-  timeout 15 nia.
-Qed.
-
-Lemma proof_of_solve_safety_wit_69 : solve_safety_wit_69.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_69_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_69_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_59_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_59_split_goal_2.
 Qed.
 
 Lemma proof_of_solve_safety_wit_70_split_goal_1 : solve_safety_wit_70_split_goal_1.
@@ -615,220 +395,440 @@ Proof.
   - Goal_apply proof_of_solve_safety_wit_71_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_83_split_goal_1 : solve_safety_wit_83_split_goal_1.
+Lemma proof_of_solve_safety_wit_72_split_goal_1 : solve_safety_wit_72_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  try dump_pre_spatial.
-  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
-  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
-  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
-  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
-  try int_auto.
-  all: nia.
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_83_split_goal_2 : solve_safety_wit_83_split_goal_2.
+Lemma proof_of_solve_safety_wit_72_split_goal_2 : solve_safety_wit_72_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  try dump_pre_spatial.
-  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
-  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
-  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
-  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
-  try int_auto.
-  all: nia.
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_83 : solve_safety_wit_83.
+Lemma proof_of_solve_safety_wit_72 : solve_safety_wit_72.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_83_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_83_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_72_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_72_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_84_split_goal_1 : solve_safety_wit_84_split_goal_1.
+Lemma proof_of_solve_safety_wit_73_split_goal_1 : solve_safety_wit_73_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  try dump_pre_spatial.
-  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
-  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
-  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
-  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
-  try int_auto.
-  all: nia.
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_84_split_goal_2 : solve_safety_wit_84_split_goal_2.
+Lemma proof_of_solve_safety_wit_73_split_goal_2 : solve_safety_wit_73_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  try dump_pre_spatial.
-  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
-  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
-  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
-  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
-  try int_auto.
-  all: nia.
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_84 : solve_safety_wit_84.
+Lemma proof_of_solve_safety_wit_73 : solve_safety_wit_73.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_84_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_84_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_73_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_73_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_89_split_goal_1 : solve_safety_wit_89_split_goal_1.
+Lemma proof_of_solve_safety_wit_74_split_goal_1 : solve_safety_wit_74_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  try dump_pre_spatial.
-  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
-  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
-  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
-  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
-  try int_auto.
-  all: nia.
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_89_split_goal_2 : solve_safety_wit_89_split_goal_2.
+Lemma proof_of_solve_safety_wit_74_split_goal_2 : solve_safety_wit_74_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  try dump_pre_spatial.
-  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
-  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
-  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
-  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
-  { split.
-    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
-        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
-    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
-  try int_auto.
-  all: nia.
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_89 : solve_safety_wit_89.
+Lemma proof_of_solve_safety_wit_74 : solve_safety_wit_74.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_89_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_89_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_74_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_74_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_90_split_goal_1 : solve_safety_wit_90_split_goal_1.
+Lemma proof_of_solve_safety_wit_75_split_goal_1 : solve_safety_wit_75_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_75_split_goal_2 : solve_safety_wit_75_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Hpos : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  assert (Hprefix : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hlo.
+    pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) ltac:(assumption) k ltac:(lia)) as Hhi.
+    lia. }
+  pose proof (Hpos left ltac:(lia)) as Hlpos.
+  pose proof (Hpos (left + len - 1) ltac:(lia)) as Hrpos.
+  pose proof (Hprefix (left + len - 1 + 1) ltac:(lia)) as Hrprefix.
+  pose proof (Hprefix (left + 1) ltac:(lia)) as Hlprefix.
+  assert (Hlen : len <= 50) by lia.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - PreH1 PreH2 Hlen Htotal Hlpos Hrpos Hlprefix Hrprefix.
+  timeout 15 nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_75 : solve_safety_wit_75.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_75_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_75_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_87_split_goal_1 : solve_safety_wit_87_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_87_split_goal_2 : solve_safety_wit_87_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_87 : solve_safety_wit_87.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_87_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_87_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_88_split_goal_1 : solve_safety_wit_88_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_88_split_goal_2 : solve_safety_wit_88_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_88 : solve_safety_wit_88.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_88_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_88_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_93_split_goal_1 : solve_safety_wit_93_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_93_split_goal_2 : solve_safety_wit_93_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  try dump_pre_spatial.
+  assert (Hpr : 0 <= Znth right prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hpl : 0 <= Znth left prefix_l 0 <= 5000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) prefix_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi left ltac:(lia)); lia end. }
+  assert (Hxr : 0 <= Znth right pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi right ltac:(lia)); lia end. }
+  assert (Hxl : 0 <= Znth left pos_l 0 <= 8000).
+  { split.
+    - match goal with Hlo : Forall (Z.le 0) pos_l |- _ =>
+        apply (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo); lia end.
+    - match goal with Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+        pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi left ltac:(lia)); lia end. }
+  try int_auto.
+  all: nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_93 : solve_safety_wit_93.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_93_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_93_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_94_split_goal_1 : solve_safety_wit_94_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   try dump_pre_spatial.
@@ -860,7 +860,7 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_90_split_goal_2 : solve_safety_wit_90_split_goal_2.
+Lemma proof_of_solve_safety_wit_94_split_goal_2 : solve_safety_wit_94_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   try dump_pre_spatial.
@@ -892,14 +892,14 @@ Proof.
   all: nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_90 : solve_safety_wit_90.
+Lemma proof_of_solve_safety_wit_94 : solve_safety_wit_94.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_90_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_90_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_94_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_94_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_91_split_goal_1 : solve_safety_wit_91_split_goal_1.
+Lemma proof_of_solve_safety_wit_95_split_goal_1 : solve_safety_wit_95_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   try dump_pre_spatial.
@@ -931,7 +931,7 @@ Proof.
   all: nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_91_split_goal_2 : solve_safety_wit_91_split_goal_2.
+Lemma proof_of_solve_safety_wit_95_split_goal_2 : solve_safety_wit_95_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   try dump_pre_spatial.
@@ -963,14 +963,14 @@ Proof.
   all: nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_91 : solve_safety_wit_91.
+Lemma proof_of_solve_safety_wit_95 : solve_safety_wit_95.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_91_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_91_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_95_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_95_split_goal_2.
 Qed.
 
-Lemma proof_of_solve_safety_wit_100_split_goal_1 : solve_safety_wit_100_split_goal_1.
+Lemma proof_of_solve_safety_wit_104_split_goal_1 : solve_safety_wit_104_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -998,7 +998,7 @@ Proof.
   int_auto; nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_100_split_goal_2 : solve_safety_wit_100_split_goal_2.
+Lemma proof_of_solve_safety_wit_104_split_goal_2 : solve_safety_wit_104_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -1026,113 +1026,11 @@ Proof.
   int_auto; nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_100 : solve_safety_wit_100.
+Lemma proof_of_solve_safety_wit_104 : solve_safety_wit_104.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_100_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_100_split_goal_2.
-Qed.
-
-Lemma proof_of_solve_safety_wit_101_split_goal_1 : solve_safety_wit_101_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
-  { intros k Hk.
-    match goal with
-    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
-      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
-    end. lia. }
-  pose proof (HP right ltac:(lia)) as Hright.
-  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
-  assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
-  { intros k Hk.
-    match goal with
-    | Hlo : Forall (Z.le 0) prefix_l, Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo k ltac:(lia));
-      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi k ltac:(lia))
-    end. lia. }
-  pose proof (HS right ltac:(lia)) as Hprefix_right.
-  pose proof (HS left ltac:(lia)) as Hprefix_left.
-  assert (Htotal : 1 <= total <= 5000) by lia.
-  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal.
-  int_auto; nia.
-Qed.
-
-Lemma proof_of_solve_safety_wit_101_split_goal_2 : solve_safety_wit_101_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
-  { intros k Hk.
-    match goal with
-    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
-      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
-    end. lia. }
-  pose proof (HP right ltac:(lia)) as Hright.
-  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
-  assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
-  { intros k Hk.
-    match goal with
-    | Hlo : Forall (Z.le 0) prefix_l, Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo k ltac:(lia));
-      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi k ltac:(lia))
-    end. lia. }
-  pose proof (HS right ltac:(lia)) as Hprefix_right.
-  pose proof (HS left ltac:(lia)) as Hprefix_left.
-  assert (Htotal : 1 <= total <= 5000) by lia.
-  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal.
-  int_auto; nia.
-Qed.
-
-Lemma proof_of_solve_safety_wit_101 : solve_safety_wit_101.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_101_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_101_split_goal_2.
-Qed.
-
-Lemma proof_of_solve_safety_wit_102_split_goal_1 : solve_safety_wit_102_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
-  { intros k Hk.
-    match goal with
-    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
-      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
-    end. lia. }
-  pose proof (HP right ltac:(lia)) as Hright.
-  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
-  clear - Hright Hprevious.
-  int_auto; nia.
-Qed.
-
-Lemma proof_of_solve_safety_wit_102_split_goal_2 : solve_safety_wit_102_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
-  { intros k Hk.
-    match goal with
-    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
-      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
-      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
-    end. lia. }
-  pose proof (HP right ltac:(lia)) as Hright.
-  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
-  clear - Hright Hprevious.
-  int_auto; nia.
-Qed.
-
-Lemma proof_of_solve_safety_wit_102 : solve_safety_wit_102.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_102_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_102_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_104_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_104_split_goal_2.
 Qed.
 
 Lemma proof_of_solve_safety_wit_105_split_goal_1 : solve_safety_wit_105_split_goal_1.
@@ -1158,8 +1056,7 @@ Proof.
   pose proof (HS right ltac:(lia)) as Hprefix_right.
   pose proof (HS left ltac:(lia)) as Hprefix_left.
   assert (Htotal : 1 <= total <= 5000) by lia.
-  assert (Hprev : 0 <= Znth (right - 1) (Znth left right_table inhabitant) 0 <= 1920000000) by lia.
-  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal Hprev.
+  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal.
   int_auto; nia.
 Qed.
 
@@ -1186,8 +1083,7 @@ Proof.
   pose proof (HS right ltac:(lia)) as Hprefix_right.
   pose proof (HS left ltac:(lia)) as Hprefix_left.
   assert (Htotal : 1 <= total <= 5000) by lia.
-  assert (Hprev : 0 <= Znth (right - 1) (Znth left right_table inhabitant) 0 <= 1920000000) by lia.
-  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal Hprev.
+  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal.
   int_auto; nia.
 Qed.
 
@@ -1211,17 +1107,7 @@ Proof.
     end. lia. }
   pose proof (HP right ltac:(lia)) as Hright.
   pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
-  assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
-  { intros k Hk.
-    match goal with
-    | Hlo : Forall (Z.le 0) prefix_l, Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
-      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo k ltac:(lia));
-      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi k ltac:(lia))
-    end. lia. }
-  pose proof (HS right ltac:(lia)) as Hprefix_right.
-  pose proof (HS left ltac:(lia)) as Hprefix_left.
-  assert (Htotal : 1 <= total <= 5000) by lia.
-  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal.
+  clear - Hright Hprevious.
   int_auto; nia.
 Qed.
 
@@ -1238,6 +1124,93 @@ Proof.
     end. lia. }
   pose proof (HP right ltac:(lia)) as Hright.
   pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  clear - Hright Hprevious.
+  int_auto; nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_106 : solve_safety_wit_106.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_106_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_106_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_109_split_goal_1 : solve_safety_wit_109_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) prefix_l, Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HS right ltac:(lia)) as Hprefix_right.
+  pose proof (HS left ltac:(lia)) as Hprefix_left.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  assert (Hprev : 0 <= Znth (right - 1) (Znth left right_table inhabitant) 0 <= 1920000000) by lia.
+  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal Hprev.
+  int_auto; nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_109_split_goal_2 : solve_safety_wit_109_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) prefix_l, Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HS right ltac:(lia)) as Hprefix_right.
+  pose proof (HS left ltac:(lia)) as Hprefix_left.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  assert (Hprev : 0 <= Znth (right - 1) (Znth left right_table inhabitant) 0 <= 1920000000) by lia.
+  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal Hprev.
+  int_auto; nia.
+Qed.
+
+Lemma proof_of_solve_safety_wit_109 : solve_safety_wit_109.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_109_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_109_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_110_split_goal_1 : solve_safety_wit_110_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
   assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
   { intros k Hk.
     match goal with
@@ -1252,14 +1225,41 @@ Proof.
   int_auto; nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_106 : solve_safety_wit_106.
+Lemma proof_of_solve_safety_wit_110_split_goal_2 : solve_safety_wit_110_split_goal_2.
 Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_106_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_106_split_goal_2.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (HP : forall k, 0 <= k < n -> 0 <= Znth k pos_l 0 <= 8000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) pos_l, Hhi : Forall (Z.ge 8000) pos_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 pos_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 8000) 0 pos_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HP right ltac:(lia)) as Hright.
+  pose proof (HP (right - 1) ltac:(lia)) as Hprevious.
+  assert (HS : forall k, 0 <= k <= n -> 0 <= Znth k prefix_l 0 <= 5000).
+  { intros k Hk.
+    match goal with
+    | Hlo : Forall (Z.le 0) prefix_l, Hhi : Forall (Z.ge 5000) prefix_l |- _ =>
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.le 0) 0 prefix_l) Hlo k ltac:(lia));
+      pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth (Z.ge 5000) 0 prefix_l) Hhi k ltac:(lia))
+    end. lia. }
+  pose proof (HS right ltac:(lia)) as Hprefix_right.
+  pose proof (HS left ltac:(lia)) as Hprefix_left.
+  assert (Htotal : 1 <= total <= 5000) by lia.
+  clear - Hright Hprevious Hprefix_right Hprefix_left Htotal.
+  int_auto; nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_107_split_goal_1 : solve_safety_wit_107_split_goal_1.
+Lemma proof_of_solve_safety_wit_110 : solve_safety_wit_110.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solve_safety_wit_110_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_110_split_goal_2.
+Qed.
+
+Lemma proof_of_solve_safety_wit_111_split_goal_1 : solve_safety_wit_111_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -1276,7 +1276,7 @@ Proof.
   int_auto; nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_107_split_goal_2 : solve_safety_wit_107_split_goal_2.
+Lemma proof_of_solve_safety_wit_111_split_goal_2 : solve_safety_wit_111_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -1293,11 +1293,11 @@ Proof.
   int_auto; nia.
 Qed.
 
-Lemma proof_of_solve_safety_wit_107 : solve_safety_wit_107.
+Lemma proof_of_solve_safety_wit_111 : solve_safety_wit_111.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solve_safety_wit_107_split_goal_1.
-  - Goal_apply proof_of_solve_safety_wit_107_split_goal_2.
+  - Goal_apply proof_of_solve_safety_wit_111_split_goal_1.
+  - Goal_apply proof_of_solve_safety_wit_111_split_goal_2.
 Qed.
 
 

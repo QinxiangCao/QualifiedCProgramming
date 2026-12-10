@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -146,7 +144,7 @@ Definition SelectedDishPrefixByBits
   SelectedByMask mask kind /\
   DishPrefixByBits mask kind ingredient cnt need_a need_b need_c.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma best_before_mask_by_bits_zero__prefix_initialization :
   forall a b c, BestBeforeMaskByBits a b c 0 0.
 Proof.

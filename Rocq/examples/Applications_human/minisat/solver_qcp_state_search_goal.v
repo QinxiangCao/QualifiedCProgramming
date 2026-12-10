@@ -1,4 +1,4 @@
-Require Import Coq.Reals.Reals.
+From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_state_search_def.
@@ -10,6 +10,2150 @@ From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_strategy_go
 From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_strategy_proof.
 From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_strategy_goal.
 From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_strategy_proof.
+
+Module Specs.
+Module solver_search.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32; i32], i8)%ctype :=
+  fun F_2 =>
+ALL (search_wl: Z),
+ALL (n: Z),
+ALL (F: cnf),
+ALL (A_arr: (@list literal)),
+ALL (A_inst: (@list literal)),
+ALL (M: msolver),
+HoareFun ([ * struct "solver_t"; i32; i32], i8)%ctype
+  (fun '((_ as s), ((_ as nof_conflicts), (_ as nof_learnts))) =>
+  ((solver_search_pre s n F A_arr A_inst M search_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun '((_ as s), ((_ as nof_conflicts), (_ as nof_learnts))) retval =>
+  (“ ((-1) <= retval) ”
+  &&  “ (retval <= 1) ”
+  &&  (solver_search_result s n F A_arr A_inst retval search_wl M )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  F_2.
+End solver_search.
+Module solver_progress.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], (CT_basic (CT_double)))%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (assigns0: (@list Z)),
+ALL (levels0: (@list Z)),
+ALL (assigns_ptr: Z),
+ALL (levels_ptr: Z),
+HoareFun ([ * struct "solver_t"], (CT_basic (CT_double)))%ctype
+  (fun s =>
+  (“ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (assigns0)) = n) ”
+  &&  “ (((@Zlength Z) (levels0)) = n) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  (IntArray.seg levels_ptr 0 n levels0 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
+  (fun s retval =>
+  (“ (msat_fp64_value retval ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  (IntArray.seg levels_ptr 0 n levels0 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
+  F.
+End solver_progress.
+Module solver_record.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t";  * struct "veci_t"], void)%ctype :=
+  fun F =>
+ALL (levels_ptr: Z),
+ALL (rec_wl: Z),
+ALL (rec_n: Z),
+ALL (rec_F: cnf),
+ALL (rec_A_arr: (@list literal)),
+ALL (rec_A_inst: (@list literal)),
+ALL (M: msolver),
+ALL (rec_words: (@list Z)),
+HoareFun ([ * struct "solver_t";  * struct "veci_t"], void)%ctype
+  (fun '((_ as s), (_ as cls)) =>
+  ((solver_record_pre_at s cls levels_ptr rec_n rec_F rec_A_arr rec_A_inst M rec_words rec_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)))
+  (fun '((_ as s), (_ as cls)) (_ : unit) =>
+  ((solver_record_post_at s cls levels_ptr rec_n rec_F rec_A_arr rec_A_inst M rec_words 1 rec_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)))
+  F.
+End solver_record.
+Module solver_canceluntil.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+ALL (M: msolver),
+ALL (wl: Z),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as level)) =>
+  ((solver_cancel_pre s level M wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
+  (fun '((_ as s), (_ as level)) (_ : unit) =>
+  ((solver_cancel_post s level M wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
+  F.
+End solver_canceluntil.
+Module assume.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+ALL (asg: Z),
+ALL (lvl: Z),
+ALL (n: Z),
+ALL (cap: Z),
+ALL (qtail: Z),
+ALL (s0: Z),
+ALL (l0: Z),
+ALL (assigns: (@list Z)),
+ALL (levels: (@list Z)),
+ALL (reasons: (@list Z)),
+ALL (trail: (@list Z)),
+ALL (lim: (@list Z)),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as l)) =>
+  (“ (s = s0) ”
+  &&  “ (l = l0) ”
+  &&  “ (((@Znth Z) ((lit_var_c (l0))) (assigns) (0)) = 0) ”
+  &&  “ (((@Zlength Z) (lim)) < n) ”
+  &&  “ (enqueue_input n l0 qtail assigns levels reasons trail ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "qhead")) # Int  |-> qtail)
+  **  (enqueue_state_at s asg lvl n cap qtail assigns levels reasons trail lim )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)))
+  (fun '((_ as s), (_ as l)) (_ : unit) =>
+  ((assume_post_at s asg lvl l0 n cap qtail assigns levels reasons trail lim )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)))
+  F.
+End assume.
+Module solver_reducedb.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], void)%ctype :=
+  fun F_2 =>
+ALL (levels_ptr: Z),
+ALL (wl: Z),
+ALL (n: Z),
+ALL (F: cnf),
+ALL (A_arr: (@list literal)),
+ALL (A_inst: (@list literal)),
+ALL (M: msolver),
+HoareFun ([ * struct "solver_t"], void)%ctype
+  (fun s =>
+  ((solver_reducedb_pre_at s levels_ptr n F A_arr A_inst M wl )))
+  (fun s (_ : unit) =>
+  ((solver_reducedb_post_at s levels_ptr n F A_arr A_inst M wl )))
+  F_2.
+End solver_reducedb.
+Module solver_propagate.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"],  * struct "clause_t")%ctype :=
+  fun F_2 =>
+ALL (n: Z),
+ALL (F: cnf),
+ALL (A_arr: (@list literal)),
+ALL (K: solver_propagation_context),
+ALL (M0: msolver),
+ALL (assigns_entry: Z),
+ALL (levels_entry: Z),
+ALL (wlists_entry: Z),
+HoareFun ([ * struct "solver_t"],  * struct "clause_t")%ctype
+  (fun s =>
+  (“ (solver_propagation_inv n F A_arr K M0 ) ”
+  &&  “ (msolver_seed_shadow M0 ) ”
+  &&  (solver_rep_assigns_levels_at s M0 assigns_entry levels_entry wlists_entry )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)))
+  (fun s retval =>
+(orp
+  (EX (propagation_result: msolver) ,
+  “ (retval = 0) ”
+  &&  “ (solver_propagation_inv n F A_arr K propagation_result ) ”
+  &&  “ (propagation_caller_frame M0 propagation_result ) ”
+  &&  “ (minisat_propagation_reuse_live M0 propagation_result ) ”
+  &&  “ (msolver_seed_shadow propagation_result ) ”
+  &&  “ ((mt_qhead ((ms_core (propagation_result)))) = (ms_qtail (propagation_result))) ”
+  &&  (solver_rep_assigns_levels_at s propagation_result assigns_entry levels_entry wlists_entry )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1))
+  (EX (propagation_result_2: msolver)  (result_focus: Z)  (result_clause: clause) ,
+  “ (retval <> 0) ”
+  &&  “ ((mt_qhead ((ms_core (M0)))) < (ms_qtail (M0))) ”
+  &&  “ (propagation_cancel_ready n F A_arr K propagation_result_2 result_focus ) ”
+  &&  “ (propagation_caller_frame M0 propagation_result_2 ) ”
+  &&  “ ((minisat_base_watch_completed M0 ) -> (minisat_watch_conflict_ready n propagation_result_2 )) ”
+  &&  “ (minisat_resident_false_clause propagation_result_2 ) ”
+  &&  “ (msolver_seed_shadow propagation_result_2 ) ”
+  &&  “ (propagation_conflict_cert n F propagation_result_2 result_clause ) ”
+  &&  “ (conflict_ptr_denotes propagation_result_2 retval result_clause ) ”
+  &&  (solver_rep_assigns_levels_at s propagation_result_2 assigns_entry levels_entry wlists_entry )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1))))
+  F_2.
+End solver_propagate.
+Module solver_analyze.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t";  * struct "clause_t";  * struct "veci_t"], void)%ctype :=
+  fun F =>
+ALL (anz_n: Z),
+ALL (anz_F: cnf),
+ALL (anz_A_arr: (@list literal)),
+ALL (K: solver_propagation_context),
+ALL (M: msolver),
+ALL (anz_focus: Z),
+ALL (C: clause),
+ALL (levels_ptr: Z),
+ALL (anz_wl: Z),
+HoareFun ([ * struct "solver_t";  * struct "clause_t";  * struct "veci_t"], void)%ctype
+  (fun '((_ as s), ((_ as c), (_ as learnt))) =>
+  ((solver_analyze_pre s c learnt levels_ptr anz_n anz_F anz_A_arr K M anz_focus C anz_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun '((_ as s), ((_ as c), (_ as learnt))) (_ : unit) =>
+  ((solver_analyze_post s learnt levels_ptr anz_n anz_F anz_A_arr K M anz_focus anz_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  F.
+End solver_analyze.
+Module enqueue.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32;  * struct "clause_t"], i32)%ctype :=
+  fun F =>
+ALL (asg: Z),
+ALL (lvl: Z),
+ALL (n: Z),
+ALL (cap: Z),
+ALL (qtail: Z),
+ALL (l0: Z),
+ALL (assigns: (@list Z)),
+ALL (levels0: (@list Z)),
+ALL (reasons0: (@list Z)),
+ALL (trail: (@list Z)),
+ALL (lim: (@list Z)),
+HoareFun ([ * struct "solver_t"; i32;  * struct "clause_t"], i32)%ctype
+  (fun '((_ as s), ((_ as l), (_ as reason))) =>
+  (“ (l = l0) ”
+  &&  “ (enqueue_input n l0 qtail assigns levels0 reasons0 trail ) ”
+  &&  (enqueue_state_at s asg lvl n cap qtail assigns levels0 reasons0 trail lim )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)))
+  (fun '((_ as s), ((_ as l), (_ as reason))) retval =>
+  ((enqueue_post_at s asg lvl l0 reason n cap qtail retval assigns levels0 reasons0 trail lim )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)))
+  F.
+End enqueue.
+Module clause_simplify.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t";  * struct "clause_t"], i8)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (clause_words: (@list Z)),
+ALL (assigns0: (@list Z)),
+ALL (is_learnt: bool),
+ALL (assigns_ptr: Z),
+HoareFun ([ * struct "solver_t";  * struct "clause_t"], i8)%ctype
+  (fun '((_ as s), (_ as c)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ ((2 * n ) <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (assigns0)) = n) ”
+  &&  “ ((@Forall Z) lbool_cell assigns0 ) ”
+  &&  “ ((@Forall Z) (lit_wf_c (n)) clause_words ) ”
+  &&  “ (0 < c) ”
+  &&  “ ((c % ( 2 ) ) = 0) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))))
+  **  (activity_state c is_learnt ((@Zlength Z) (clause_words)) )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") z_nil )
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))))
+  (fun '((_ as s), (_ as c)) retval =>
+  (“ (clause_simplify_result clause_words assigns0 retval ) ”
+  &&  “ (0 < c) ”
+  &&  “ ((c % ( 2 ) ) = 0) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))))
+  **  (activity_state c is_learnt ((@Zlength Z) (clause_words)) )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") z_nil )
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))))
+  F.
+End clause_simplify.
+Module clause_remove.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t";  * struct "clause_t"], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (cap: Z),
+ALL (wl: Z),
+ALL (reasons_ptr: Z),
+ALL (wm: (@list (@list Z))),
+ALL (is_learnt: bool),
+ALL (clause_words: (@list Z)),
+ALL (stats0: (@list Z)),
+ALL (reasons0: (@list Z)),
+HoareFun ([ * struct "solver_t";  * struct "clause_t"], void)%ctype
+  (fun '((_ as s), (_ as c)) =>
+  ((clause_remove_pre s c n cap wl reasons_ptr wm is_learnt clause_words stats0 reasons0 )))
+  (fun '((_ as s), (_ as c)) (_ : unit) =>
+  ((clause_remove_post s c n cap wl reasons_ptr wm clause_words stats0 reasons0 )))
+  F.
+End clause_remove.
+Module clause_new.
+Definition clause_new_spec : naive_C_Rules.Spec ([ * struct "solver_t";  * i32;  * i32; i32],  * struct "clause_t")%ctype :=
+  fun F =>
+ALL (lvl: Z),
+ALL (cn_n: Z),
+ALL (cn_F: cnf),
+ALL (cn_A_arr: (@list literal)),
+ALL (cn_A_inst: (@list literal)),
+ALL (cn_M: msolver),
+ALL (cn_words: (@list Z)),
+ALL (cn_sel: Z),
+ALL (cn_wl: Z),
+ALL (cn_root: Z),
+HoareFun ([ * struct "solver_t";  * i32;  * i32; i32],  * struct "clause_t")%ctype
+  (fun '((_ as s), ((_ as begin), ((_ as endvar), (_ as learnt)))) =>
+  (“ (learnt = cn_sel) ”
+  &&  “ (0 <= cn_sel) ”
+  &&  “ (cn_sel <= 1) ”
+  &&  “ (endvar = (begin + (((@Zlength Z) (cn_words)) * sizeof(INT)))) ”
+  &&  “ (2 <= ((@Zlength Z) (cn_words))) ”
+  &&  “ (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX) ”
+  &&  “ ((@Forall Z) (lit_wf_c (cn_n)) cn_words ) ”
+  &&  “ ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) ) ”
+  &&  “ (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) ) ”
+  &&  “ (solver_shape cn_M ) ”
+  &&  “ (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (cn_M)) = 0) ”
+  &&  “ (msolver_seed_shadow cn_M ) ”
+  &&  (solver_rep_levels_wl_at s cn_M cn_wl lvl )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )))
+  (fun '((_ as s), ((_ as begin), ((_ as endvar), (_ as learnt)))) retval =>
+  ((clause_new_pending_at_root s begin lvl cn_n cn_F cn_A_arr cn_A_inst cn_M cn_words retval cn_sel cn_wl cn_root )))
+  F.
+End clause_new.
+Module act_clause_decay.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], void)%ctype :=
+  fun F =>
+ALL (cla_inc0: fp32),
+ALL (cla_decay0: fp32),
+HoareFun ([ * struct "solver_t"], void)%ctype
+  (fun s =>
+  (“ (msat_fp32_nonnegative cla_inc0 ) ”
+  &&  “ (msat_fp32_positive_finite cla_decay0 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc0)
+  **  ((&((s)  # "solver_t" ->ₛ "cla_decay")) # Float  |-> cla_decay0)))
+  (fun s (_ : unit) =>
+  (EX (cla_inc1: fp32) ,
+  “ (msat_fp32_nonnegative cla_inc1 ) ”
+  &&  “ (msat_fp32_positive_finite cla_decay0 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc1)
+  **  ((&((s)  # "solver_t" ->ₛ "cla_decay")) # Float  |-> cla_decay0)))
+  F.
+End act_clause_decay.
+Module act_clause_bump.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t";  * struct "clause_t"], void)%ctype :=
+  fun F =>
+ALL (db: dbmap),
+ALL (cla_inc0: fp32),
+HoareFun ([ * struct "solver_t";  * struct "clause_t"], void)%ctype
+  (fun '((_ as s), (_ as c)) =>
+  (“ (learnt_db db ) ”
+  &&  “ ((@In Z) c (db_words (db)) ) ”
+  &&  “ (msat_fp32_nonnegative cla_inc0 ) ”
+  &&  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words (db)) )
+  **  (clause_db_rep db )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc0)))
+  (fun '((_ as s), (_ as c)) (_ : unit) =>
+  (EX (cla_inc1: fp32) ,
+  “ (msat_fp32_nonnegative cla_inc1 ) ”
+  &&  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words (db)) )
+  **  (clause_db_rep db )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc1)))
+  F.
+End act_clause_bump.
+Module act_var_decay.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], void)%ctype :=
+  fun F =>
+ALL (var_inc0: fp64),
+ALL (var_decay0: fp64),
+HoareFun ([ * struct "solver_t"], void)%ctype
+  (fun s =>
+  (((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc0)
+  **  ((&((s)  # "solver_t" ->ₛ "var_decay")) # Double  |-> var_decay0)))
+  (fun s (_ : unit) =>
+  (EX (var_inc1: fp64) ,
+  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  ((&((s)  # "solver_t" ->ₛ "var_decay")) # Double  |-> var_decay0)))
+  F.
+End act_var_decay.
+Module act_var_bump.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (heap0: (@list Z)),
+ALL (orderpos0: (@list Z)),
+ALL (activity0: (@list fp64)),
+ALL (orderpos_ptr: Z),
+ALL (activity_ptr: Z),
+ALL (var_inc0: fp64),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as v)) =>
+  (“ (order_heap_wf n heap0 orderpos0 ) ”
+  &&  “ (0 <= v) ”
+  &&  “ (v < n) ”
+  &&  “ (((@Zlength fp64) (activity0)) = n) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap0 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc0)))
+  (fun '((_ as s), (_ as v)) (_ : unit) =>
+  (EX (heap1: (@list Z))  (orderpos1: (@list Z))  (activity1: (@list fp64))  (var_inc1: fp64) ,
+  “ (order_heap_wf n heap1 orderpos1 ) ”
+  &&  “ ((@Permutation Z) heap0 heap1 ) ”
+  &&  “ forall (u : Z), (((0 <= u) /\ (u < n)) -> ((((@Znth Z) (u) (orderpos0) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1)))) ”
+  &&  “ forall (u : Z), (((0 <= u) /\ (u < n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos0) ((-1))) = (-1)))) ”
+  &&  “ (((@Zlength fp64) (activity1)) = n) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos1 )
+  **  (DoubleArray.seg activity_ptr 0 n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)))
+  F.
+End act_var_bump.
+Module order_select.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; (CT_basic (CT_float))], i32)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (heap0: (@list Z)),
+ALL (orderpos0: (@list Z)),
+ALL (assigns0: (@list Z)),
+ALL (trail0: (@list Z)),
+ALL (activity0: (@list fp64)),
+ALL (qhead: Z),
+ALL (orderpos_ptr: Z),
+ALL (assigns_ptr: Z),
+ALL (activity_ptr: Z),
+ALL (seed_value: fp64),
+ALL (seed_shadow: Z),
+HoareFun ([ * struct "solver_t"; (CT_basic (CT_float))], i32)%ctype
+  (fun '((_ as s), (_ as random_var_freq)) =>
+  (“ (order_select_pre n heap0 orderpos0 assigns0 trail0 qhead ) ”
+  &&  “ (((@Zlength fp64) (activity0)) = n) ”
+  &&  “ (fp64_eq seed_value (Z_to_fp64 (seed_shadow))) ”
+  &&  “ (1 <= seed_shadow) ”
+  &&  “ (seed_shadow <= 2147483646) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> seed_value)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos0 )
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap0 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))))
+  (fun '((_ as s), (_ as random_var_freq)) retval =>
+  (EX (heap1: (@list Z))  (orderpos1: (@list Z))  (seed_value1: fp64)  (seed_shadow1: Z) ,
+  “ (order_select_post n retval heap0 heap1 orderpos1 assigns0 trail0 qhead ) ”
+  &&  “ (fp64_eq seed_value1 (Z_to_fp64 (seed_shadow1))) ”
+  &&  “ (1 <= seed_shadow1) ”
+  &&  “ (seed_shadow1 <= 2147483646) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> seed_value1)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos1 )
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))))
+  F.
+End order_select.
+Module order_unassigned.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (heap0: (@list Z)),
+ALL (orderpos0: (@list Z)),
+ALL (activity0: (@list fp64)),
+ALL (orderpos_ptr: Z),
+ALL (activity_ptr: Z),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as v)) =>
+  (“ (order_unassigned_pre n v heap0 orderpos0 ) ”
+  &&  “ (((@Zlength fp64) (activity0)) = n) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap0 )))
+  (fun '((_ as s), (_ as v)) (_ : unit) =>
+  (EX (heap1: (@list Z))  (orderpos1: (@list Z)) ,
+  “ (order_unassigned_post n v heap0 orderpos0 heap1 orderpos1 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos1 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )))
+  F.
+End order_unassigned.
+Module order_assigned.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as v)) =>
+  (TT && emp ))
+  (fun '((_ as s), (_ as v)) (_ : unit) =>
+  (TT && emp ))
+  F.
+End order_assigned.
+Module order_update.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (heap0: (@list Z)),
+ALL (orderpos0: (@list Z)),
+ALL (activity0: (@list fp64)),
+ALL (orderpos_ptr: Z),
+ALL (activity_ptr: Z),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as v)) =>
+  (“ (order_update_pre n v heap0 orderpos0 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap0 )))
+  (fun '((_ as s), (_ as v)) (_ : unit) =>
+  (EX (heap1: (@list Z))  (orderpos1: (@list Z)) ,
+  “ (order_update_post n v heap0 orderpos0 heap1 orderpos1 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos1 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )))
+  F.
+End order_update.
+Module solver_read_wlist.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32],  * struct "vecp_t")%ctype :=
+  fun F =>
+ALL (rdw_wl: Z),
+HoareFun ([ * struct "solver_t"; i32],  * struct "vecp_t")%ctype
+  (fun '((_ as s), (_ as l)) =>
+  (“ (0 <= l) ”
+  &&  (solver_wlists_handle s rdw_wl )))
+  (fun '((_ as s), (_ as l)) retval =>
+  (“ (retval = (Vecp.slot (rdw_wl) (l))) ”
+  &&  (solver_wlists_handle s rdw_wl )))
+  F.
+End solver_read_wlist.
+Module solver_dlevel.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (lim: (@list Z)),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") lim )))
+  (fun s retval =>
+  (“ (retval = ((@Zlength Z) (lim))) ”
+  &&  “ ((lim = z_nil) -> (retval = 0)) ”
+  &&  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") lim )))
+  F.
+End solver_dlevel.
+Module clause_read_lit.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], i32)%ctype :=
+  fun F =>
+HoareFun ([ * struct "clause_t"], i32)%ctype
+  (fun c =>
+  (“ (0 <= c) ”
+  &&  “ (tagged_word c ) ”
+  &&  “ (0 <= (tag_lit (c))) ”
+  &&  “ ((tag_lit (c)) <= INT_MAX) ”
+  &&  emp))
+  (fun c retval =>
+  (“ (retval = (tag_lit (c))) ”
+  &&  emp))
+  F.
+End clause_read_lit.
+Module clause_is_lit.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], i32)%ctype :=
+  fun F =>
+HoareFun ([ * struct "clause_t"], i32)%ctype
+  (fun c =>
+  (“ (0 <= c) ”
+  &&  emp))
+  (fun c retval =>
+(orp
+  (“ (clause_is_lit_result c retval ) ”
+  &&  “ (retval = 1) ”
+  &&  “ ((is_tag (c)) = msat_true) ”
+  &&  emp)
+  (“ (clause_is_lit_result c retval ) ”
+  &&  “ (retval = 0) ”
+  &&  “ ((is_tag (c)) = msat_false) ”
+  &&  emp)))
+  F.
+End clause_is_lit.
+Module clause_from_lit.
+Definition default : naive_C_Rules.Spec ([i32],  * struct "clause_t")%ctype :=
+  fun F =>
+HoareFun ([i32],  * struct "clause_t")%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (tag_of_lit (l))) ”
+  &&  emp))
+  F.
+End clause_from_lit.
+Module clause_learnt.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], i32)%ctype :=
+  fun F =>
+ALL (header_2: Z),
+HoareFun ([ * struct "clause_t"], i32)%ctype
+  (fun c =>
+  (“ (0 <= header_2) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> header_2)))
+  (fun c retval =>
+  (“ (retval = (header_2 % ( 2 ) )) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> header_2)))
+  F.
+End clause_learnt.
+Module clause_begin.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"],  * i32)%ctype :=
+  fun F =>
+HoareFun ([ * struct "clause_t"],  * i32)%ctype
+  (fun c =>
+  (TT && emp ))
+  (fun c retval =>
+  (“ (retval = (clause_lits_addr (c))) ”
+  &&  emp))
+  F.
+End clause_begin.
+Module clause_size.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], i32)%ctype :=
+  fun F =>
+ALL (header_2: Z),
+HoareFun ([ * struct "clause_t"], i32)%ctype
+  (fun c =>
+  (“ (0 <= header_2) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> header_2)))
+  (fun c retval =>
+  (“ (retval = (header_2 ÷ 2 )) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> header_2)))
+  F.
+End clause_size.
+Module minisat_simpdb_props_after_propagation.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun value =>
+  (TT && emp ))
+  (fun value retval =>
+(orp
+  (“ (value <> INT_MIN) ”
+  &&  “ (retval = (value - 1 )) ”
+  &&  emp)
+  (“ (value = INT_MIN) ”
+  &&  “ (retval = value) ”
+  &&  emp)))
+  F.
+End minisat_simpdb_props_after_propagation.
+Module solver_setnvars.
+Definition solver_setnvars_incremental_spec : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F_2 =>
+ALL (nv: Z),
+ALL (F: cnf),
+ALL (M: msolver),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as n)) =>
+  (“ (solver_update_ready nv F (@nil literal) M ) ”
+  &&  “ (solver_query_watch_ready M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (M)) = 0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= (Z.max ((ms_cap (M))) ((INT_MAX ÷ 4 )))) ”
+  &&  (solver_incremental_ownership_at s M )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
+  (fun '((_ as s), (_ as n)) (_ : unit) =>
+  (EX (Mnew: msolver) ,
+  “ (nv <= (ms_size (Mnew))) ”
+  &&  “ (solver_update_ready (ms_size (Mnew)) F (@nil literal) Mnew ) ”
+  &&  “ (solver_query_watch_ready Mnew ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (Mnew)) = 0) ”
+  &&  “ ((ms_size (Mnew)) = (Z.max (nv) (n))) ”
+  &&  (solver_incremental_ownership_at s Mnew )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
+  F_2.
+Definition setnvars_spec : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+ALL (sn_F: cnf),
+ALL (sn_A_arr: (@list literal)),
+ALL (sn_A_inst: (@list literal)),
+ALL (sn_M: msolver),
+ALL (sn_root: Z),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= (Z.max ((ms_cap (sn_M))) ((INT_MAX ÷ 4 )))) ”
+  &&  “ ((2 * (ms_cap (sn_M)) ) <= INT_MAX) ”
+  &&  “ (solver_support_inv (ms_size (sn_M)) sn_F sn_A_arr sn_A_inst sn_root sn_M ) ”
+  &&  (solver_rep_growable s sn_M )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
+  (fun '((_ as s), (_ as n)) (_ : unit) =>
+  (EX (Mnew: msolver) ,
+  “ ((ms_size (sn_M)) <= (ms_size (Mnew))) ”
+  &&  “ ((ms_cap (sn_M)) <= (ms_cap (Mnew))) ”
+  &&  “ ((2 * (ms_cap (Mnew)) ) <= INT_MAX) ”
+  &&  “ ((ms_root_level (Mnew)) = (ms_root_level (sn_M))) ”
+  &&  “ (solver_support_inv (ms_size (Mnew)) sn_F sn_A_arr sn_A_inst sn_root Mnew ) ”
+  &&  “ (((((@Zlength Z) ((mt_lim ((ms_core (sn_M)))))) = 0) /\ (((ms_capacity_root_propagation_pending (sn_M)) = 0) /\ (msolver_seed_shadow sn_M ))) -> ((((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0) /\ (((ms_capacity_root_propagation_pending (Mnew)) = 0) /\ (msolver_seed_shadow Mnew )))) ”
+  &&  “ ((minisat_watch_completed sn_M ) -> (minisat_watch_completed Mnew )) ”
+  &&  “ ((ms_size (Mnew)) = (Z.max ((ms_size (sn_M))) (n))) ”
+  &&  (solver_rep_growable s Mnew )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
+  F.
+End solver_setnvars.
+Module solver_nconflicts.
+Definition solver_nconflicts_incremental_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (M: msolver),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_incremental_ownership_at s M )))
+  (fun s retval =>
+  (“ (retval = (MiniSatTarget.signed_low32 ((stats_conflicts ((ms_stats (M))))))) ”
+  &&  (solver_incremental_ownership_at s M )))
+  F.
+Definition solver_nconflicts_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (conflicts: Z),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_conflict_count_cell s conflicts )))
+  (fun s retval =>
+  (“ (retval = (MiniSatTarget.signed_low32 (conflicts))) ”
+  &&  (solver_conflict_count_cell s conflicts )))
+  F.
+End solver_nconflicts.
+Module solver_nclauses.
+Definition solver_nclauses_incremental_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (M: msolver),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_incremental_ownership_at s M )))
+  (fun s retval =>
+  (“ (retval = ((@Zlength Z) ((db_words ((ms_prob (M))))))) ”
+  &&  (solver_incremental_ownership_at s M )))
+  F.
+Definition solver_nclauses_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_clauses_rep s l )))
+  (fun s retval =>
+  (“ (retval = ((@Zlength Z) (l))) ”
+  &&  (solver_clauses_rep s l )))
+  F.
+End solver_nclauses.
+Module solver_nvars.
+Definition solver_nvars_incremental_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (M: msolver),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_incremental_ownership_at s M )))
+  (fun s retval =>
+  (“ (retval = (ms_size (M))) ”
+  &&  (solver_incremental_ownership_at s M )))
+  F.
+Definition solver_nvars_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (n: Z),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_size_cell s n )))
+  (fun s retval =>
+  (“ (retval = n) ”
+  &&  (solver_size_cell s n )))
+  F.
+End solver_nvars.
+Module solver_solve.
+Definition solver_solve_incremental_spec : naive_C_Rules.Spec ([ * struct "solver_t";  * i32;  * i32], i32)%ctype :=
+  fun F_2 =>
+ALL (n: Z),
+ALL (F: cnf),
+ALL (A_arr: (@list literal)),
+ALL (M: msolver),
+HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) =>
+  (“ (solver_update_ready n F (@nil literal) M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (M)) = 0) ”
+  &&  “ (solver_query_watch_ready M ) ”
+  &&  “ (solver_assumptions_entry_ready A_arr M ) ”
+  &&  (solver_incremental_ownership_at s M )
+  **  (assumptions_array n begin endvar A_arr )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) retval =>
+(orp
+  (EX (Mout: msolver) ,
+  “ (solver_public_query_entry n F Mout ) ”
+  &&  “ (solver_query_reuse_guard Mout ) ”
+  &&  “ (solver_update_ready n F (@nil literal) Mout ) ”
+  &&  “ (retval = 1) ”
+  &&  “ (solver_query_ready n F Mout ) ”
+  &&  “ (((@Zlength Z) ((ms_model (Mout)))) = n) ”
+  &&  “ (model_is_total (ms_model (Mout)) ) ”
+  &&  “ (models (rho_of_model ((ms_model (Mout)))) F ) ”
+  &&  “ (assumptions_true_under (rho_of_model ((ms_model (Mout)))) A_arr ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (Mout)) = 0) ”
+  &&  “ (solver_query_watch_ready Mout ) ”
+  &&  (assumptions_array n begin endvar A_arr )
+  **  (solver_incremental_ownership_at s Mout )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))
+(orp
+  (EX (Mout_2: msolver) ,
+  “ (solver_public_query_entry n F Mout_2 ) ”
+  &&  “ (solver_query_reuse_guard Mout_2 ) ”
+  &&  “ (solver_update_ready n F (@nil literal) Mout_2 ) ”
+  &&  “ (retval = 0) ”
+  &&  “ (cnf_unsat n (cnf_with_units (F) (A_arr)) ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (Mout_2)) = 0) ”
+  &&  “ (cnf_unsat n F ) ”
+  &&  (assumptions_array n begin endvar A_arr )
+  **  (solver_incremental_ownership_at s Mout_2 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))
+  (EX (Mout_3: msolver) ,
+  “ (solver_public_query_entry n F Mout_3 ) ”
+  &&  “ (solver_query_reuse_guard Mout_3 ) ”
+  &&  “ (solver_update_ready n F (@nil literal) Mout_3 ) ”
+  &&  “ (retval = 0) ”
+  &&  “ (cnf_unsat n (cnf_with_units (F) (A_arr)) ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (Mout_3)) = 0) ”
+  &&  “ (solver_query_watch_ready Mout_3 ) ”
+  &&  (assumptions_array n begin endvar A_arr )
+  **  (solver_incremental_ownership_at s Mout_3 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))))
+  F_2.
+Definition solver_solve_spec : naive_C_Rules.Spec ([ * struct "solver_t";  * i32;  * i32], i32)%ctype :=
+  fun F_2 =>
+ALL (solve_wl: Z),
+ALL (n: Z),
+ALL (F: cnf),
+ALL (A_arr: (@list literal)),
+ALL (M: msolver),
+HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) =>
+  (“ (solver_update_ready n F (@nil literal) M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (M)) = 0) ”
+  &&  “ (solver_query_watch_ready M ) ”
+  &&  “ (solver_assumptions_entry_ready A_arr M ) ”
+  &&  “ (msolver_seed_shadow M ) ”
+  &&  (solver_rep_wl s M solve_wl )
+  **  (assumptions_array n begin endvar A_arr )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) retval =>
+(orp
+  (EX (Msat: msolver) ,
+  “ (retval = 1) ”
+  &&  “ ((ms_size (Msat)) = n) ”
+  &&  “ (((@Zlength Z) ((ms_model (Msat)))) = n) ”
+  &&  “ (model_is_total (ms_model (Msat)) ) ”
+  &&  “ (models (rho_of_model ((ms_model (Msat)))) F ) ”
+  &&  “ (assumptions_true_under (rho_of_model ((ms_model (Msat)))) A_arr ) ”
+  &&  “ (solver_query_ready n F Msat ) ”
+  &&  “ (msolver_seed_shadow Msat ) ”
+  &&  “ ((ms_cap (Msat)) = (ms_cap (M))) ”
+  &&  “ ((solver_query_reuse_guard M ) -> (minisat_watch_completed Msat )) ”
+  &&  (assumptions_array n begin endvar A_arr )
+  **  (solver_rep_wl s Msat solve_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))
+  (EX (Munsat: msolver) ,
+  “ (retval = 0) ”
+  &&  “ ((ms_size (Munsat)) = n) ”
+  &&  “ (cnf_unsat n (cnf_with_units (F) (A_arr)) ) ”
+  &&  “ ((ms_cap (Munsat)) = (ms_cap (M))) ”
+  &&  “ ((solver_query_reuse_guard M ) -> (((solver_base_recovery n F Munsat ) /\ (solver_query_reentry n F Munsat )) /\ (msolver_seed_shadow Munsat ))) ”
+  &&  (assumptions_array n begin endvar A_arr )
+  **  (solver_rep_wl s Munsat solve_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))))
+  F_2.
+End solver_solve.
+Module solver_simplify.
+Definition solver_simplify_incremental_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F_2 =>
+ALL (n: Z),
+ALL (F: cnf),
+ALL (M: msolver),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  (“ (solver_update_ready n F (@nil literal) M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (M)) = 0) ”
+  &&  “ (solver_query_watch_ready M ) ”
+  &&  (solver_incremental_ownership_at s M )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun s retval =>
+(orp
+  (EX (Mout: msolver) ,
+  “ (solver_update_ready n F (@nil literal) Mout ) ”
+  &&  “ (retval = 0) ”
+  &&  “ (cnf_unsat n F ) ”
+  &&  “ (solver_public_query_entry n F Mout ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (Mout)) = 0) ”
+  &&  “ (solver_query_reuse_guard Mout ) ”
+  &&  (solver_incremental_ownership_at s Mout )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))
+  (EX (Mout_2: msolver) ,
+  “ (solver_update_ready n F (@nil literal) Mout_2 ) ”
+  &&  “ (retval = 1) ”
+  &&  “ (solver_query_ready n F Mout_2 ) ”
+  &&  “ (solver_query_reuse_guard Mout_2 ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (Mout_2)) = 0) ”
+  &&  “ (solver_query_watch_ready Mout_2 ) ”
+  &&  (solver_incremental_ownership_at s Mout_2 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))))
+  F_2.
+Definition solver_simplify_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (smp_n: Z),
+ALL (smp_F: cnf),
+ALL (smp_A_arr: (@list literal)),
+ALL (M: msolver),
+ALL (levels_ptr: Z),
+ALL (smp_wl: Z),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_simplify_pre_at s smp_n smp_F smp_A_arr M levels_ptr smp_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun s retval =>
+(orp
+  (“ (retval = 0) ”
+  &&  (solver_simplify_post_at s smp_n smp_F smp_A_arr M levels_ptr retval smp_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))
+  (“ (retval = 1) ”
+  &&  (solver_simplify_post_at s smp_n smp_F smp_A_arr M levels_ptr retval smp_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))))
+  F.
+End solver_simplify.
+Module solver_addclause.
+Definition solver_addclause_incremental_spec : naive_C_Rules.Spec ([ * struct "solver_t";  * i32;  * i32], i32)%ctype :=
+  fun F_2 =>
+ALL (n: Z),
+ALL (input_bound: Z),
+ALL (F: cnf),
+ALL (M: msolver),
+ALL (input: (@list Z)),
+HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) =>
+  (“ (solver_update_ready n F (@nil literal) M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (M)) = 0) ”
+  &&  “ (solver_query_watch_ready M ) ”
+  &&  “ (0 <= input_bound) ”
+  &&  “ (input_bound <= (Z.max ((ms_cap (M))) ((INT_MAX ÷ 4 )))) ”
+  &&  “ (endvar = (begin + (((@Zlength Z) (input)) * sizeof(INT)))) ”
+  &&  “ (((2 * ((@Zlength Z) (input)) ) + 1 ) <= INT_MAX) ”
+  &&  “ ((@Forall Z) (lit_wf_c (input_bound)) input ) ”
+  &&  (solver_incremental_ownership_at s M )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (input)) input )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) retval =>
+(orp
+  (EX (Mout: msolver)  (current: (@list Z))  (Fnew: cnf) ,
+  “ (((@Zlength Z) (current)) = ((@Zlength Z) (input))) ”
+  &&  “ (n <= (ms_size (Mout))) ”
+  &&  “ (solver_query_watch_ready Mout ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (Mout)) = 0) ”
+  &&  “ (retval = 1) ”
+  &&  “ (solver_update_ready (ms_size (Mout)) Fnew (@nil literal) Mout ) ”
+  &&  “ forall (rho : valuation), (((models rho Fnew ) -> (models rho (cnf_add_clause (F) (input)) )) /\ ((models rho (cnf_add_clause (F) (input)) ) -> (models rho Fnew ))) ”
+  &&  (solver_incremental_ownership_at s Mout )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (input)) current )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))
+  (EX (Mout_2: msolver)  (current_2: (@list Z)) ,
+  “ (((@Zlength Z) (current_2)) = ((@Zlength Z) (input))) ”
+  &&  “ (n <= (ms_size (Mout_2))) ”
+  &&  “ (solver_query_watch_ready Mout_2 ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (Mout_2)) = 0) ”
+  &&  “ (retval = 0) ”
+  &&  “ (cnf_unsat (Z.max (n) (input_bound)) (cnf_add_clause (F) (input)) ) ”
+  &&  “ (solver_update_ready (ms_size (Mout_2)) F (@nil literal) Mout_2 ) ”
+  &&  (solver_incremental_ownership_at s Mout_2 )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (input)) current_2 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))))
+  F_2.
+Definition addclause_spec : naive_C_Rules.Spec ([ * struct "solver_t";  * i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (ac_F: cnf),
+ALL (ac_A_arr: (@list literal)),
+ALL (ac_A_inst: (@list literal)),
+ALL (ac_M: msolver),
+ALL (ac_n: Z),
+ALL (ac_input: (@list Z)),
+HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) =>
+  (“ (0 <= ac_n) ”
+  &&  “ (ac_n <= (Z.max ((ms_cap (ac_M))) ((INT_MAX ÷ 4 )))) ”
+  &&  “ ((2 * (ms_cap (ac_M)) ) <= INT_MAX) ”
+  &&  “ (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT)))) ”
+  &&  “ (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX) ”
+  &&  “ ((@Forall Z) (lit_wf_c (ac_n)) ac_input ) ”
+  &&  “ (solver_shape ac_M ) ”
+  &&  “ (solver_support_inv (ms_size (ac_M)) ac_F ac_A_arr ac_A_inst 0 ac_M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (ac_M)) = 0) ”
+  &&  “ (((@Zlength Z) ((mt_lim ((ms_core (ac_M)))))) = 0) ”
+  &&  “ (msolver_seed_shadow ac_M ) ”
+  &&  (solver_rep_growable s ac_M )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (ac_input)) ac_input )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) retval =>
+(orp
+  (“ (retval = 1) ”
+  &&  (addclause_support_post_at s begin ac_n ac_F ac_A_arr ac_A_inst ac_M ac_input retval )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))
+  (“ (retval = 0) ”
+  &&  (addclause_support_post_at s begin ac_n ac_F ac_A_arr ac_A_inst ac_M ac_input retval )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))))
+  F.
+End solver_addclause.
+Module solver_new.
+Definition solver_new_spec : naive_C_Rules.Spec ([],  * struct "solver_t")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "solver_t")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (EX (M: msolver) ,
+  “ (retval <> 0) ”
+  &&  “ ((ms_size (M)) = 0) ”
+  &&  “ ((ms_cap (M)) = 0) ”
+  &&  “ (solver_update_ready 0 cnf_nil (@nil literal) M ) ”
+  &&  “ (solver_query_watch_ready M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (M)) = 0) ”
+  &&  “ (solver_normal_root 0 cnf_nil M ) ”
+  &&  (solver_incremental_ownership_at retval M )))
+  F.
+End solver_new.
+Module lit_sign.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_sign_c (l))) ”
+  &&  emp))
+  F.
+End lit_sign.
+Module lit_var.
+Definition bounded_index : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+ALL (lv_bound_n: Z),
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l < (2 * lv_bound_n )) ”
+  &&  “ (0 <= lv_bound_n) ”
+  &&  “ ((2 * lv_bound_n ) <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_var_c (l))) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval < lv_bound_n) ”
+  &&  emp))
+  F.
+Definition zero_index : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+ALL (lv_asg: Z),
+ALL (lv_assigns: (@list Z)),
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l < (2 * ((@Zlength Z) (lv_assigns)) )) ”
+  &&  “ ((2 * ((@Zlength Z) (lv_assigns)) ) <= INT_MAX) ”
+  &&  “ (((@Znth Z) ((lit_var_c (l))) (lv_assigns) (0)) = 0) ”
+  &&  (((lv_asg + ((lit_var_c (l)) * sizeof(CHAR)))) # Char  |-> ((@Znth Z) ((lit_var_c (l))) (lv_assigns) (0)))
+  **  (CharArray.missing_i lv_asg (lit_var_c (l)) 0 ((@Zlength Z) (lv_assigns)) lv_assigns )))
+  (fun l retval =>
+  (“ (retval = (lit_var_c (l))) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval < ((@Zlength Z) (lv_assigns))) ”
+  &&  “ ((Znth (retval - 0 ) lv_assigns 0) = 0) ”
+  &&  (((lv_asg + (retval * sizeof(CHAR)))) # Char  |-> (Znth (retval - 0 ) lv_assigns 0))
+  **  (CharArray.missing_i lv_asg retval 0 ((@Zlength Z) (lv_assigns)) lv_assigns )))
+  F.
+Definition original : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_var_c (l))) ”
+  &&  emp))
+  F.
+End lit_var.
+Module lit_neg.
+Definition bounded : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+ALL (lit_bound_n: Z),
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l < (2 * lit_bound_n )) ”
+  &&  “ (0 <= lit_bound_n) ”
+  &&  “ ((2 * lit_bound_n ) <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_neg_c (l))) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval < (2 * lit_bound_n )) ”
+  &&  emp))
+  F.
+Definition original : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_neg_c (l))) ”
+  &&  emp))
+  F.
+Definition sentinel : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ ((0 - 2 ) <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_neg_c (l))) ”
+  &&  emp))
+  F.
+End lit_neg.
+Module toLit.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun v =>
+  (“ (0 <= v) ”
+  &&  “ ((v + v ) <= INT_MAX) ”
+  &&  emp))
+  (fun v retval =>
+  (“ (retval = (v + v )) ”
+  &&  emp))
+  F.
+End toLit.
+Module vecp_remove.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t";  * void], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t";  * void], void)%ctype
+  (fun '((_ as v), (_ as e)) =>
+  (“ ((@In Z) e l ) ”
+  &&  (Vecp.rep v l )))
+  (fun '((_ as v), (_ as e)) (_ : unit) =>
+  (EX (k: Z) ,
+  “ ((@first_occurrence Z) e l k ) ”
+  &&  (Vecp.rep v ((@remove_nth Z) (k) (l)) )))
+  F.
+End vecp_remove.
+Module vecp_push.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t";  * void], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t";  * void], void)%ctype
+  (fun '((_ as v), (_ as e)) =>
+  ((Vecp.rep v l )))
+  (fun '((_ as v), (_ as e)) (_ : unit) =>
+  ((Vecp.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )))
+  F.
+End vecp_push.
+Module vecp_resize.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"; i32], void)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"; i32], void)%ctype
+  (fun '((_ as v), (_ as k)) =>
+  (“ (0 <= k) ”
+  &&  “ (k <= ((@Zlength Z) (l))) ”
+  &&  (Vecp.rep_ptr v p l )))
+  (fun '((_ as v), (_ as k)) (_ : unit) =>
+  (“ (((@Zlength Z) (((@sublist Z) (0) (k) (l)))) = k) ”
+  &&  (Vecp.rep_ptr v p ((@sublist Z) (0) (k) (l)) )))
+  F.
+End vecp_resize.
+Module vecp_size.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], i32)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"], i32)%ctype
+  (fun v =>
+  ((Vecp.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = ((@Zlength Z) (l))) ”
+  &&  (Vecp.rep_ptr v p l )))
+  F.
+End vecp_size.
+Module vecp_begin.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"],  *  * void)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"],  *  * void)%ctype
+  (fun v =>
+  ((Vecp.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = p) ”
+  &&  (Vecp.rep_ptr v p l )))
+  F.
+End vecp_begin.
+Module vecp_delete.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"], void)%ctype
+  (fun v =>
+  ((Vecp.rep v l )))
+  (fun v (_ : unit) =>
+  ((Vecp.shell v )))
+  F.
+End vecp_delete.
+Module vecp_new.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "vecp_t"], void)%ctype
+  (fun v =>
+  ((Vecp.shell v )))
+  (fun v (_ : unit) =>
+  ((Vecp.rep v (@nil Z) )))
+  F.
+End vecp_new.
+Module veci_push.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"; i32], void)%ctype
+  (fun '((_ as v), (_ as e)) =>
+  ((Veci.rep v l )))
+  (fun '((_ as v), (_ as e)) (_ : unit) =>
+  ((Veci.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )))
+  F.
+End veci_push.
+Module vec_next_capacity.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun cap =>
+  (“ (0 <= cap) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  emp))
+  (fun cap retval =>
+(orp
+  (“ (cap < retval) ”
+  &&  “ (retval <= INT_MAX) ”
+  &&  “ (retval = ((cap * 2 ) + 1 )) ”
+  &&  “ (cap <= 1073741823) ”
+  &&  emp)
+  (“ (cap < retval) ”
+  &&  “ (retval <= INT_MAX) ”
+  &&  “ (retval = (cap + 1 )) ”
+  &&  “ (cap > 1073741823) ”
+  &&  emp)))
+  F.
+End vec_next_capacity.
+Module veci_resize.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"; i32], void)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"; i32], void)%ctype
+  (fun '((_ as v), (_ as k)) =>
+  (“ (0 <= k) ”
+  &&  “ (k <= ((@Zlength Z) (l))) ”
+  &&  (Veci.rep_ptr v p l )))
+  (fun '((_ as v), (_ as k)) (_ : unit) =>
+  (“ (((@Zlength Z) (((@sublist Z) (0) (k) (l)))) = k) ”
+  &&  (Veci.rep_ptr v p ((@sublist Z) (0) (k) (l)) )))
+  F.
+End veci_resize.
+Module veci_size.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], i32)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"], i32)%ctype
+  (fun v =>
+  ((Veci.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = ((@Zlength Z) (l))) ”
+  &&  (Veci.rep_ptr v p l )))
+  F.
+End veci_size.
+Module veci_begin.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"],  * i32)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"],  * i32)%ctype
+  (fun v =>
+  ((Veci.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = p) ”
+  &&  (Veci.rep_ptr v p l )))
+  F.
+End veci_begin.
+Module veci_delete.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"], void)%ctype
+  (fun v =>
+  ((Veci.rep v l )))
+  (fun v (_ : unit) =>
+  ((Veci.shell v )))
+  F.
+End veci_delete.
+Module veci_new.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "veci_t"], void)%ctype
+  (fun v =>
+  ((Veci.shell v )))
+  (fun v (_ : unit) =>
+  ((Veci.rep v (@nil Z) )))
+  F.
+End veci_new.
+Module minisat_budget_to_int.
+Definition default : naive_C_Rules.Spec ([(CT_basic (CT_double))], i32)%ctype :=
+  fun F =>
+HoareFun ([(CT_basic (CT_double))], i32)%ctype
+  (fun x =>
+  (TT && emp ))
+  (fun x retval =>
+  (TT && emp ))
+  F.
+End minisat_budget_to_int.
+Module irand.
+Definition default : naive_C_Rules.Spec ([ * (CT_basic (CT_double)); i32], i32)%ctype :=
+  fun F =>
+ALL (v: fp64),
+ALL (z: Z),
+HoareFun ([ * (CT_basic (CT_double)); i32], i32)%ctype
+  (fun '((_ as seed), (_ as size)) =>
+  (“ (size >= 1) ”
+  &&  “ (fp64_eq v (Z_to_fp64 (z))) ”
+  &&  “ (1 <= z) ”
+  &&  “ (z <= 2147483646) ”
+  &&  ((seed) # Double  |-> v)))
+  (fun '((_ as seed), (_ as size)) retval =>
+  (EX (v2: fp64)  (z2: Z) ,
+  “ (fp64_eq v2 (Z_to_fp64 (z2))) ”
+  &&  “ (1 <= z2) ”
+  &&  “ (z2 <= 2147483646) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval < size) ”
+  &&  ((seed) # Double  |-> v2)))
+  F.
+End irand.
+Module drand.
+Definition default : naive_C_Rules.Spec ([ * (CT_basic (CT_double))], (CT_basic (CT_double)))%ctype :=
+  fun F =>
+ALL (v: fp64),
+ALL (z: Z),
+HoareFun ([ * (CT_basic (CT_double))], (CT_basic (CT_double)))%ctype
+  (fun seed =>
+  (“ (fp64_eq v (Z_to_fp64 (z))) ”
+  &&  “ (1 <= z) ”
+  &&  “ (z <= 2147483646) ”
+  &&  ((seed) # Double  |-> v)))
+  (fun seed retval =>
+  (EX (v2: fp64)  (z2: Z) ,
+  “ (fp64_eq v2 (Z_to_fp64 (z2))) ”
+  &&  “ (1 <= z2) ”
+  &&  “ (z2 <= 2147483646) ”
+  &&  “ (fp64_ge retval (fp64_of_real ((0.0)%R)) ) ”
+  &&  “ (fp64_lt retval (fp64_of_real ((1.0)%R)) ) ”
+  &&  ((seed) # Double  |-> v2)))
+  F.
+End drand.
+Module minisat_vecp_array_grow.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"; i32; i32; i32;  * i32],  * struct "vecp_t")%ctype :=
+  fun F =>
+ALL (wm: (@list (@list Z))),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ * struct "vecp_t"; i32; i32; i32;  * i32],  * struct "vecp_t")%ctype
+  (fun '((_ as p), ((_ as n), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= old_cap) ”
+  &&  “ ((2 * old_cap ) <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ ((2 * preferred ) <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (wlists_rep p n wm )
+  **  (VecpArray.undef_seg p (2 * n ) physical )))
+  (fun '((_ as p), ((_ as n), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (wlists_rep retval n wm )
+  **  (VecpArray.undef_seg retval (2 * n ) (2 * actual ) )))
+  F.
+End minisat_vecp_array_grow.
+Module minisat_double_array_grow.
+Definition default : naive_C_Rules.Spec ([ * (CT_basic (CT_double)); i32; i32; i32;  * i32],  * (CT_basic (CT_double)))%ctype :=
+  fun F =>
+ALL (l: (@list fp64)),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ * (CT_basic (CT_double)); i32; i32; i32;  * i32],  * (CT_basic (CT_double)))%ctype
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= old_cap) ”
+  &&  “ (old_cap <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ (preferred <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (DoubleArray.seg p 0 size l )
+  **  (DoubleArray.undef_seg p size physical )))
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (DoubleArray.seg retval 0 size l )
+  **  (DoubleArray.undef_seg retval size actual )))
+  F.
+End minisat_double_array_grow.
+Module minisat_char_array_grow.
+Definition default : naive_C_Rules.Spec ([ * i8; i32; i32; i32;  * i32],  * i8)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ * i8; i32; i32; i32;  * i32],  * i8)%ctype
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= old_cap) ”
+  &&  “ (old_cap <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ (preferred <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (CharArray.seg p 0 size l )
+  **  (CharArray.undef_seg p size physical )))
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (CharArray.seg retval 0 size l )
+  **  (CharArray.undef_seg retval size actual )))
+  F.
+End minisat_char_array_grow.
+Module minisat_ptr_array_grow.
+Definition default : naive_C_Rules.Spec ([ *  * void; i32; i32; i32;  * i32],  *  * void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ *  * void; i32; i32; i32;  * i32],  *  * void)%ctype
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= old_cap) ”
+  &&  “ (old_cap <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ (preferred <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (PtrArray.seg p 0 size l )
+  **  (PtrArray.undef_seg p size physical )))
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (PtrArray.seg retval 0 size l )
+  **  (PtrArray.undef_seg retval size actual )))
+  F.
+End minisat_ptr_array_grow.
+Module minisat_int_array_grow.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32;  * i32],  * i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ * i32; i32; i32; i32;  * i32],  * i32)%ctype
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= old_cap) ”
+  &&  “ (old_cap <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ (preferred <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (IntArray.seg p 0 size l )
+  **  (IntArray.undef_seg p size physical )))
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (IntArray.seg retval 0 size l )
+  **  (IntArray.undef_seg retval size actual )))
+  F.
+End minisat_int_array_grow.
+Module minisat_clause_free.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (is_learnt: bool),
+HoareFun ([ * struct "clause_t"], void)%ctype
+  (fun c =>
+  ((MiniSatClause.owned c is_learnt size )))
+  (fun c (_ : unit) =>
+  (TT && emp ))
+  F.
+End minisat_clause_free.
+Module minisat_clause_alloc.
+Definition default : naive_C_Rules.Spec ([i32; i32],  * struct "clause_t")%ctype :=
+  fun F =>
+HoareFun ([i32; i32],  * struct "clause_t")%ctype
+  (fun '((_ as size), (_ as learnt)) =>
+  (“ (size > 1) ”
+  &&  “ (0 <= learnt) ”
+  &&  “ (learnt <= 1) ”
+  &&  emp))
+  (fun '((_ as size), (_ as learnt)) retval =>
+  (“ (retval <> 0) ”
+  &&  “ ((retval % ( 2 ) ) = 0) ”
+  &&  “ ((Z.land retval 1) = 0) ”
+  &&  (MiniSatClause.undef retval (solver_selected_is_learnt (learnt)) size )))
+  F.
+End minisat_clause_alloc.
+Module minisat_solver_alloc.
+Definition default : naive_C_Rules.Spec ([],  * struct "solver_t")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "solver_t")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  (solver_storage_undef retval )))
+  F.
+End minisat_solver_alloc.
+Module pow.
+Definition default : naive_C_Rules.Spec ([(CT_basic (CT_double)); (CT_basic (CT_double))], (CT_basic (CT_double)))%ctype :=
+  fun F =>
+HoareFun ([(CT_basic (CT_double)); (CT_basic (CT_double))], (CT_basic (CT_double)))%ctype
+  (fun '((_ as base), (_ as exponent)) =>
+  (TT && emp ))
+  (fun '((_ as base), (_ as exponent)) retval =>
+  (“ (msat_fp64_value retval ) ”
+  &&  emp))
+  F.
+End pow.
+Module qcp_qcp_assert.
+Definition default : naive_C_Rules.Spec ([i32], void)%ctype :=
+  fun F =>
+HoareFun ([i32], void)%ctype
+  (fun expr =>
+  (“ (expr <> 0) ”
+  &&  emp))
+  (fun expr (_ : unit) =>
+  (TT && emp ))
+  F.
+End qcp_qcp_assert.
+Module vec_ptr_array_free.
+Definition default : naive_C_Rules.Spec ([ *  * void], void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (cap: Z),
+ALL (l: (@list Z)),
+HoareFun ([ *  * void], void)%ctype
+  (fun p =>
+  (“ (0 <= size) ”
+  &&  “ (size <= cap) ”
+  &&  “ ((cap = 0) -> (p = 0)) ”
+  &&  (PtrArray.seg p 0 size l )
+  **  (PtrArray.undef_seg p size cap )))
+  (fun p (_ : unit) =>
+  (TT && emp ))
+  F.
+End vec_ptr_array_free.
+Module vec_ptr_array_realloc.
+Definition default : naive_C_Rules.Spec ([ *  * void; i32;  * i32],  *  * void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (l: (@list Z)),
+ALL (preferred: Z),
+HoareFun ([ *  * void; i32;  * i32],  *  * void)%ctype
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) =>
+  (“ (0 <= size) ”
+  &&  “ (size = old_cap) ”
+  &&  “ (old_cap < preferred) ”
+  &&  “ ((old_cap = 0) -> (p = 0)) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (PtrArray.seg p 0 size l )))
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) retval =>
+(orp
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  “ (actual = preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (PtrArray.seg retval 0 size l )
+  **  (PtrArray.undef_seg retval size actual ))
+  (EX (actual_2: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual_2) ”
+  &&  “ (actual_2 <= preferred) ”
+  &&  “ (actual_2 = (old_cap + 1 )) ”
+  &&  ((new_cap) # Int  |-> actual_2)
+  **  (PtrArray.seg retval 0 size l )
+  **  (PtrArray.undef_seg retval size actual_2 ))))
+  F.
+End vec_ptr_array_realloc.
+Module vec_ptr_array_alloc.
+Definition default : naive_C_Rules.Spec ([i32],  *  * void)%ctype :=
+  fun F =>
+HoareFun ([i32],  *  * void)%ctype
+  (fun cap =>
+  (“ (cap > 0) ”
+  &&  emp))
+  (fun cap retval =>
+  (“ (retval <> 0) ”
+  &&  (PtrArray.undef_full retval cap )))
+  F.
+End vec_ptr_array_alloc.
+Module vec_int_array_free.
+Definition default : naive_C_Rules.Spec ([ * i32], void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (cap: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * i32], void)%ctype
+  (fun p =>
+  (“ (0 <= size) ”
+  &&  “ (size <= cap) ”
+  &&  “ ((cap = 0) -> (p = 0)) ”
+  &&  (IntArray.seg p 0 size l )
+  **  (IntArray.undef_seg p size cap )))
+  (fun p (_ : unit) =>
+  (TT && emp ))
+  F.
+End vec_int_array_free.
+Module vec_int_array_realloc.
+Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i32],  * i32)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (l: (@list Z)),
+ALL (preferred: Z),
+HoareFun ([ * i32; i32;  * i32],  * i32)%ctype
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) =>
+  (“ (0 <= size) ”
+  &&  “ (size = old_cap) ”
+  &&  “ (old_cap < preferred) ”
+  &&  “ ((old_cap = 0) -> (p = 0)) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (IntArray.seg p 0 size l )))
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) retval =>
+(orp
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  “ (actual = preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (IntArray.seg retval 0 size l )
+  **  (IntArray.undef_seg retval size actual ))
+  (EX (actual_2: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual_2) ”
+  &&  “ (actual_2 <= preferred) ”
+  &&  “ (actual_2 = (old_cap + 1 )) ”
+  &&  ((new_cap) # Int  |-> actual_2)
+  **  (IntArray.seg retval 0 size l )
+  **  (IntArray.undef_seg retval size actual_2 ))))
+  F.
+End vec_int_array_realloc.
+Module vec_resource_stop.
+Definition default : naive_C_Rules.Spec ([], void)%ctype :=
+  fun F =>
+HoareFun ([], void)%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ (_ : unit) =>
+  (“ (0 = 1) ”
+  &&  emp))
+  F.
+End vec_resource_stop.
+End Specs.
+
+Module FnPtrSpec.
+Module solver_search.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_search" ) ) Specs.solver_search.default.
+End solver_search.
+Module solver_progress.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_progress" ) ) Specs.solver_progress.default.
+End solver_progress.
+Module solver_record.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_record" ) ) Specs.solver_record.default.
+End solver_record.
+Module solver_canceluntil.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_canceluntil" ) ) Specs.solver_canceluntil.default.
+End solver_canceluntil.
+Module assume.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "assume" ) ) Specs.assume.default.
+End assume.
+Module solver_reducedb.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_reducedb" ) ) Specs.solver_reducedb.default.
+End solver_reducedb.
+Module solver_propagate.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_propagate" ) ) Specs.solver_propagate.default.
+End solver_propagate.
+Module solver_analyze.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_analyze" ) ) Specs.solver_analyze.default.
+End solver_analyze.
+Module enqueue.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "enqueue" ) ) Specs.enqueue.default.
+End enqueue.
+Module clause_simplify.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_simplify" ) ) Specs.clause_simplify.default.
+End clause_simplify.
+Module clause_remove.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_remove" ) ) Specs.clause_remove.default.
+End clause_remove.
+Module clause_new.
+Definition clause_new_spec : Assertion :=
+  func_ptr_spec ( &( "clause_new" ) ) Specs.clause_new.clause_new_spec.
+End clause_new.
+Module act_clause_decay.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "act_clause_decay" ) ) Specs.act_clause_decay.default.
+End act_clause_decay.
+Module act_clause_bump.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "act_clause_bump" ) ) Specs.act_clause_bump.default.
+End act_clause_bump.
+Module act_var_decay.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "act_var_decay" ) ) Specs.act_var_decay.default.
+End act_var_decay.
+Module act_var_bump.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "act_var_bump" ) ) Specs.act_var_bump.default.
+End act_var_bump.
+Module order_select.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "order_select" ) ) Specs.order_select.default.
+End order_select.
+Module order_unassigned.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "order_unassigned" ) ) Specs.order_unassigned.default.
+End order_unassigned.
+Module order_assigned.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "order_assigned" ) ) Specs.order_assigned.default.
+End order_assigned.
+Module order_update.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "order_update" ) ) Specs.order_update.default.
+End order_update.
+Module solver_read_wlist.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_read_wlist" ) ) Specs.solver_read_wlist.default.
+End solver_read_wlist.
+Module solver_dlevel.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_dlevel" ) ) Specs.solver_dlevel.default.
+End solver_dlevel.
+Module clause_read_lit.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_read_lit" ) ) Specs.clause_read_lit.default.
+End clause_read_lit.
+Module clause_is_lit.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_is_lit" ) ) Specs.clause_is_lit.default.
+End clause_is_lit.
+Module clause_from_lit.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_from_lit" ) ) Specs.clause_from_lit.default.
+End clause_from_lit.
+Module clause_learnt.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_learnt" ) ) Specs.clause_learnt.default.
+End clause_learnt.
+Module clause_begin.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_begin" ) ) Specs.clause_begin.default.
+End clause_begin.
+Module clause_size.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_size" ) ) Specs.clause_size.default.
+End clause_size.
+Module minisat_simpdb_props_after_propagation.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_simpdb_props_after_propagation" ) ) Specs.minisat_simpdb_props_after_propagation.default.
+End minisat_simpdb_props_after_propagation.
+Module solver_setnvars.
+Definition solver_setnvars_incremental_spec : Assertion :=
+  func_ptr_spec ( &( "solver_setnvars" ) ) Specs.solver_setnvars.solver_setnvars_incremental_spec.
+Definition setnvars_spec : Assertion :=
+  func_ptr_spec ( &( "solver_setnvars" ) ) Specs.solver_setnvars.setnvars_spec.
+End solver_setnvars.
+Module solver_nconflicts.
+Definition solver_nconflicts_incremental_spec : Assertion :=
+  func_ptr_spec ( &( "solver_nconflicts" ) ) Specs.solver_nconflicts.solver_nconflicts_incremental_spec.
+Definition solver_nconflicts_spec : Assertion :=
+  func_ptr_spec ( &( "solver_nconflicts" ) ) Specs.solver_nconflicts.solver_nconflicts_spec.
+End solver_nconflicts.
+Module solver_nclauses.
+Definition solver_nclauses_incremental_spec : Assertion :=
+  func_ptr_spec ( &( "solver_nclauses" ) ) Specs.solver_nclauses.solver_nclauses_incremental_spec.
+Definition solver_nclauses_spec : Assertion :=
+  func_ptr_spec ( &( "solver_nclauses" ) ) Specs.solver_nclauses.solver_nclauses_spec.
+End solver_nclauses.
+Module solver_nvars.
+Definition solver_nvars_incremental_spec : Assertion :=
+  func_ptr_spec ( &( "solver_nvars" ) ) Specs.solver_nvars.solver_nvars_incremental_spec.
+Definition solver_nvars_spec : Assertion :=
+  func_ptr_spec ( &( "solver_nvars" ) ) Specs.solver_nvars.solver_nvars_spec.
+End solver_nvars.
+Module solver_solve.
+Definition solver_solve_incremental_spec : Assertion :=
+  func_ptr_spec ( &( "solver_solve" ) ) Specs.solver_solve.solver_solve_incremental_spec.
+Definition solver_solve_spec : Assertion :=
+  func_ptr_spec ( &( "solver_solve" ) ) Specs.solver_solve.solver_solve_spec.
+End solver_solve.
+Module solver_simplify.
+Definition solver_simplify_incremental_spec : Assertion :=
+  func_ptr_spec ( &( "solver_simplify" ) ) Specs.solver_simplify.solver_simplify_incremental_spec.
+Definition solver_simplify_spec : Assertion :=
+  func_ptr_spec ( &( "solver_simplify" ) ) Specs.solver_simplify.solver_simplify_spec.
+End solver_simplify.
+Module solver_addclause.
+Definition solver_addclause_incremental_spec : Assertion :=
+  func_ptr_spec ( &( "solver_addclause" ) ) Specs.solver_addclause.solver_addclause_incremental_spec.
+Definition addclause_spec : Assertion :=
+  func_ptr_spec ( &( "solver_addclause" ) ) Specs.solver_addclause.addclause_spec.
+End solver_addclause.
+Module solver_new.
+Definition solver_new_spec : Assertion :=
+  func_ptr_spec ( &( "solver_new" ) ) Specs.solver_new.solver_new_spec.
+End solver_new.
+Module lit_sign.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "lit_sign" ) ) Specs.lit_sign.default.
+End lit_sign.
+Module lit_var.
+Definition bounded_index : Assertion :=
+  func_ptr_spec ( &( "lit_var" ) ) Specs.lit_var.bounded_index.
+Definition zero_index : Assertion :=
+  func_ptr_spec ( &( "lit_var" ) ) Specs.lit_var.zero_index.
+Definition original : Assertion :=
+  func_ptr_spec ( &( "lit_var" ) ) Specs.lit_var.original.
+End lit_var.
+Module lit_neg.
+Definition bounded : Assertion :=
+  func_ptr_spec ( &( "lit_neg" ) ) Specs.lit_neg.bounded.
+Definition original : Assertion :=
+  func_ptr_spec ( &( "lit_neg" ) ) Specs.lit_neg.original.
+Definition sentinel : Assertion :=
+  func_ptr_spec ( &( "lit_neg" ) ) Specs.lit_neg.sentinel.
+End lit_neg.
+Module toLit.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "toLit" ) ) Specs.toLit.default.
+End toLit.
+Module vecp_remove.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_remove" ) ) Specs.vecp_remove.default.
+End vecp_remove.
+Module vecp_push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_push" ) ) Specs.vecp_push.default.
+End vecp_push.
+Module vecp_resize.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_resize" ) ) Specs.vecp_resize.default.
+End vecp_resize.
+Module vecp_size.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_size" ) ) Specs.vecp_size.default.
+End vecp_size.
+Module vecp_begin.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_begin" ) ) Specs.vecp_begin.default.
+End vecp_begin.
+Module vecp_delete.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_delete" ) ) Specs.vecp_delete.default.
+End vecp_delete.
+Module vecp_new.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_new" ) ) Specs.vecp_new.default.
+End vecp_new.
+Module veci_push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_push" ) ) Specs.veci_push.default.
+End veci_push.
+Module vec_next_capacity.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_next_capacity" ) ) Specs.vec_next_capacity.default.
+End vec_next_capacity.
+Module veci_resize.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_resize" ) ) Specs.veci_resize.default.
+End veci_resize.
+Module veci_size.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_size" ) ) Specs.veci_size.default.
+End veci_size.
+Module veci_begin.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_begin" ) ) Specs.veci_begin.default.
+End veci_begin.
+Module veci_delete.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_delete" ) ) Specs.veci_delete.default.
+End veci_delete.
+Module veci_new.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_new" ) ) Specs.veci_new.default.
+End veci_new.
+Module minisat_budget_to_int.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_budget_to_int" ) ) Specs.minisat_budget_to_int.default.
+End minisat_budget_to_int.
+Module irand.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "irand" ) ) Specs.irand.default.
+End irand.
+Module drand.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "drand" ) ) Specs.drand.default.
+End drand.
+Module minisat_vecp_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_vecp_array_grow" ) ) Specs.minisat_vecp_array_grow.default.
+End minisat_vecp_array_grow.
+Module minisat_double_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_double_array_grow" ) ) Specs.minisat_double_array_grow.default.
+End minisat_double_array_grow.
+Module minisat_char_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_char_array_grow" ) ) Specs.minisat_char_array_grow.default.
+End minisat_char_array_grow.
+Module minisat_ptr_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_ptr_array_grow" ) ) Specs.minisat_ptr_array_grow.default.
+End minisat_ptr_array_grow.
+Module minisat_int_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_int_array_grow" ) ) Specs.minisat_int_array_grow.default.
+End minisat_int_array_grow.
+Module minisat_clause_free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_clause_free" ) ) Specs.minisat_clause_free.default.
+End minisat_clause_free.
+Module minisat_clause_alloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_clause_alloc" ) ) Specs.minisat_clause_alloc.default.
+End minisat_clause_alloc.
+Module minisat_solver_alloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_solver_alloc" ) ) Specs.minisat_solver_alloc.default.
+End minisat_solver_alloc.
+Module pow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pow" ) ) Specs.pow.default.
+End pow.
+Module qcp_qcp_assert.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "qcp_assert" ) ) Specs.qcp_qcp_assert.default.
+End qcp_qcp_assert.
+Module vec_ptr_array_free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_ptr_array_free" ) ) Specs.vec_ptr_array_free.default.
+End vec_ptr_array_free.
+Module vec_ptr_array_realloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_ptr_array_realloc" ) ) Specs.vec_ptr_array_realloc.default.
+End vec_ptr_array_realloc.
+Module vec_ptr_array_alloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_ptr_array_alloc" ) ) Specs.vec_ptr_array_alloc.default.
+End vec_ptr_array_alloc.
+Module vec_int_array_free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_int_array_free" ) ) Specs.vec_int_array_free.default.
+End vec_int_array_free.
+Module vec_int_array_realloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_int_array_realloc" ) ) Specs.vec_int_array_realloc.default.
+End vec_int_array_realloc.
+Module vec_resource_stop.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_resource_stop" ) ) Specs.vec_resource_stop.default.
+End vec_resource_stop.
+End FnPtrSpec.
 
 (*----- Function solver_setnvars -----*)
 
@@ -834,6 +2978,49 @@ forall (sn_F: cnf) (sn_A_arr: (@list literal)) (sn_A_inst: (@list literal)) (sn_
 |--
   “ ((var + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (var + 1 )) ”
+.
+
+Definition solver_setnvars_safety_wit_12 :=
+forall (sn_F: cnf) (sn_A_arr: (@list literal)) (sn_A_inst: (@list literal)) (sn_M: msolver) (sn_root: Z) (s: Z) (n: Z) (Mcur: msolver) (wlc: Z) (actc: Z) (asgc: Z) (oposc: Z) (rsnc: Z) (lvlc: Z) (trlc: Z) (tgsc: Z) (var: Z) (physical: Z) (retval: Z) (physical_2: Z) (physical_3: Z) (physical_4: Z) (physical_5: Z) (heap1: (@list Z)) (orderpos1: (@list Z))  (PreH1 : (order_update_post ((ms_size (Mcur)) + 1 ) var ((@app Z) ((ms_order (Mcur))) (((@cons Z) ((ms_size (Mcur))) ((@nil Z))))) ((@app Z) ((ms_orderpos (Mcur))) (((@cons Z) (((@Zlength Z) ((ms_order (Mcur))))) ((@nil Z))))) heap1 orderpos1 )) (PreH2 : ((ms_size (Mcur)) = var)) (PreH3 : (var < (ms_cap (Mcur)))) (PreH4 : ((2 * ((ms_size (Mcur)) + 1 ) ) <= INT_MAX)) (PreH5 : (solver_support_inv (ms_size (Mcur)) sn_F sn_A_arr sn_A_inst sn_root Mcur )) (PreH6 : ((minisat_watch_completed sn_M ) -> (minisat_watch_completed Mcur ))) (PreH7 : (order_update_pre ((ms_size (Mcur)) + 1 ) (ms_size (Mcur)) ((@app Z) ((ms_order (Mcur))) (((@cons Z) ((ms_size (Mcur))) ((@nil Z))))) ((@app Z) ((ms_orderpos (Mcur))) (((@cons Z) (((@Zlength Z) ((ms_order (Mcur))))) ((@nil Z))))) )) (PreH8 : (vec_buf_ok physical_5 tgsc )) (PreH9 : (physical_5 <= INT_MAX)) (PreH10 : ((ms_cap (Mcur)) <= physical_5)) (PreH11 : (vec_buf_ok physical_4 lvlc )) (PreH12 : (physical_4 <= INT_MAX)) (PreH13 : ((ms_cap (Mcur)) <= physical_4)) (PreH14 : (vec_buf_ok physical_3 rsnc )) (PreH15 : (physical_3 <= INT_MAX)) (PreH16 : ((ms_cap (Mcur)) <= physical_3)) (PreH17 : (vec_buf_ok physical_2 oposc )) (PreH18 : (physical_2 <= INT_MAX)) (PreH19 : ((ms_cap (Mcur)) <= physical_2)) (PreH20 : (retval = ((@Zlength Z) ((ms_order (Mcur)))))) (PreH21 : (vec_buf_ok physical asgc )) (PreH22 : (physical <= INT_MAX)) (PreH23 : ((ms_cap (Mcur)) <= physical)) (PreH24 : ((ms_size (Mcur)) = var)) (PreH25 : (solver_shape Mcur )) (PreH26 : (var < n)) (PreH27 : ((ms_size (Mcur)) = var)) (PreH28 : ((ms_size (sn_M)) <= var)) (PreH29 : (setnvars_bound (ms_size (sn_M)) var n )) (PreH30 : ((ms_cap (sn_M)) <= (ms_cap (Mcur)))) (PreH31 : (n <= (ms_cap (Mcur)))) (PreH32 : ((2 * (ms_cap (Mcur)) ) <= INT_MAX)) (PreH33 : (0 <= n)) (PreH34 : (setnvars_core_equiv sn_M Mcur )) (PreH35 : (solver_support_inv var sn_F sn_A_arr sn_A_inst sn_root Mcur )) (PreH36 : ((minisat_watch_completed sn_M ) -> (minisat_watch_completed Mcur ))) (PreH37 : (solver_shape Mcur )),
+  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> oposc)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> actc)
+  **  (IntArray.seg oposc 0 ((ms_size (Mcur)) + 1 ) orderpos1 )
+  **  (DoubleArray.seg actc 0 ((ms_size (Mcur)) + 1 ) ((@app fp64) ((ms_activity (Mcur))) (((@cons fp64) ((Z_to_fp64 (0))) ((@nil fp64))))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((( &( "var" ) )) # Int  |-> var)
+  **  (CharArray.seg tgsc 0 (var + 1 ) ((@app Z) ((ms_tags (Mcur))) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg tgsc (var + 1 ) physical_5 )
+  **  (IntArray.seg lvlc 0 (var + 1 ) ((@app Z) ((mt_levels ((ms_core (Mcur))))) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg lvlc (var + 1 ) physical_4 )
+  **  (PtrArray.seg rsnc 0 (var + 1 ) ((@app Z) ((ms_reason_words (Mcur))) (((@cons Z) (0) ((@nil Z))))) )
+  **  (PtrArray.undef_seg rsnc (var + 1 ) physical_3 )
+  **  (IntArray.undef_seg oposc (var + 1 ) physical_2 )
+  **  (CharArray.seg asgc 0 (var + 1 ) ((@app Z) ((mt_assigns ((ms_core (Mcur))))) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg asgc (var + 1 ) physical )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  (solver_double_tail actc (var + 1 ) (ms_cap (Mcur)) )
+  **  (Vecp.rep (wlc + (((2 * var ) + 1 ) * sizeof( "vecp_t" ))) (@nil Z) )
+  **  ((&((s)  # "solver_t" ->ₛ "wlists")) # Ptr  |-> wlc)
+  **  (solver_wlists_tail wlc ((2 * var ) + 2 ) (2 * (ms_cap (Mcur)) ) )
+  **  (Vecp.rep (wlc + ((2 * var ) * sizeof( "vecp_t" ))) (@nil Z) )
+  **  (wlists_rep wlc var (ms_wm (Mcur)) )
+  **  (solver_int_tail trlc (ms_qtail (Mcur)) (ms_cap (Mcur)) )
+  **  (IntArray.seg trlc 0 (ms_qtail (Mcur)) (mt_trail ((ms_core (Mcur)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tgsc)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trlc)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> lvlc)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> rsnc)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> asgc)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mcur)))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "new_cap" ) )) # Int  |->_)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> (ms_size (sn_M)))
+  **  ((&((s)  # "solver_t" ->ₛ "cap")) # Int  |-> (ms_cap (Mcur)))
+  **  (setnvars_frame_at s Mcur )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_setnvars_entail_wit_1 :=
@@ -5442,8 +7629,8 @@ forall (asg: Z) (lvl: Z) (n: Z) (cap: Z) (qtail: Z) (l0: Z) (assigns: (@list Z))
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
   **  ((( &( "true" ) )) # Int  |-> 1)
 |--
-  “ ((0 + (0 - 1 ) ) <= 127) ”
-  &&  “ ((-128) <= (0 + (0 - 1 ) )) ”
+  “ ((0 + (0 - 1 ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (0 + (0 - 1 ) )) ”
 .
 
 Definition enqueue_safety_wit_2 :=
@@ -5532,8 +7719,8 @@ forall (asg: Z) (lvl: Z) (n: Z) (cap: Z) (qtail: Z) (l0: Z) (assigns: (@list Z))
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
   **  ((( &( "true" ) )) # Int  |-> 1)
 |--
-  “ ((1 + (1 - 1 ) ) <= 127) ”
-  &&  “ ((-128) <= (1 + (1 - 1 ) )) ”
+  “ ((1 + (1 - 1 ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (1 + (1 - 1 ) )) ”
 .
 
 Definition enqueue_safety_wit_5 :=
@@ -5630,6 +7817,39 @@ forall (asg: Z) (lvl: Z) (n: Z) (cap: Z) (qtail: Z) (l0: Z) (assigns: (@list Z))
 .
 
 Definition enqueue_safety_wit_8 :=
+forall (asg: Z) (lvl: Z) (n: Z) (cap: Z) (qtail: Z) (l0: Z) (assigns: (@list Z)) (levels0: (@list Z)) (reasons0: (@list Z)) (trail: (@list Z)) (lim: (@list Z)) (s: Z) (l: Z) (reason: Z) (rsn: Z) (trl: Z) (retval: Z) (retval_2: Z) (old_level: Z) (old_reason: Z) (retval_3: Z)  (PreH1 : (retval_3 = ((@Zlength Z) (lim)))) (PreH2 : ((lim = z_nil) -> (retval_3 = 0))) (PreH3 : (0 <= (lit_var_c (l0)))) (PreH4 : ((lit_var_c (l0)) < n)) (PreH5 : (qtail < n)) (PreH6 : (old_level = ((@Znth Z) ((lit_var_c (l0))) (levels0) (0)))) (PreH7 : (old_reason = ((@Znth Z) ((lit_var_c (l0))) (reasons0) (0)))) (PreH8 : ((Znth (lit_var_c (l0)) assigns 0) = 0)) (PreH9 : (0 <= 0)) (PreH10 : (0 <= 1)) (PreH11 : ((lit_var_c (l0)) <= INT_MAX)) (PreH12 : ((lit_var_c (l0)) >= INT_MIN)) (PreH13 : (retval_2 <> 0)) (PreH14 : (retval_2 = (lit_sign_c (l)))) (PreH15 : (enqueue_input n l0 qtail assigns levels0 reasons0 trail )) (PreH16 : (0 <= (lit_var_c (l0)))) (PreH17 : ((lit_var_c (l0)) < n)) (PreH18 : (1 <= INT_MAX)) (PreH19 : (l <= INT_MAX)) (PreH20 : (qtail <= INT_MAX)) (PreH21 : (1 >= INT_MIN)) (PreH22 : (l >= INT_MIN)) (PreH23 : (qtail >= INT_MIN)) (PreH24 : (retval = (lit_var_c (l)))) (PreH25 : (0 <= n)) (PreH26 : (n <= cap)) (PreH27 : (cap <= INT_MAX)) (PreH28 : (((@Zlength Z) (assigns)) = n)) (PreH29 : (((@Zlength Z) (levels0)) = n)) (PreH30 : (((@Zlength Z) (reasons0)) = n)) (PreH31 : (((@Zlength Z) (trail)) = qtail)) (PreH32 : (0 <= qtail)) (PreH33 : (qtail <= cap)) (PreH34 : (l = l0)) (PreH35 : (enqueue_input n l0 qtail assigns levels0 reasons0 trail )),
+  (PtrArray.full rsn n ((@replace_Znth Z) ((lit_var_c (l0))) (reason) (((@replace_Znth Z) ((lit_var_c (l0))) (old_reason) (reasons0)))) )
+  **  (IntArray.full lvl n ((@replace_Znth Z) ((lit_var_c (l0))) (retval_3) (((@replace_Znth Z) ((lit_var_c (l0))) (old_level) (levels0)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") lim )
+  **  (CharArray.full asg n ((@replace_Znth Z) ((lit_var_c (l0))) ((0 + (0 - 1 ) )) (assigns)) )
+  **  (((trl + (qtail * sizeof(INT)))) # Int  |-> l)
+  **  (solver_int_tail trl (qtail + 1 ) cap )
+  **  ((( &( "reasons" ) )) # Ptr  |-> rsn)
+  **  ((( &( "levels" ) )) # Ptr  |-> lvl)
+  **  ((( &( "sig" ) )) # Char  |-> (0 + (0 - 1 ) ))
+  **  ((( &( "val" ) )) # Char  |-> (Znth (lit_var_c (l0)) assigns 0))
+  **  ((( &( "v" ) )) # Int  |-> (lit_var_c (l0)))
+  **  ((( &( "values" ) )) # Ptr  |-> asg)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> qtail)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> asg)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> lvl)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> rsn)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trl)
+  **  (solver_char_tail asg n cap )
+  **  (solver_int_tail lvl n cap )
+  **  (solver_ptr_tail rsn n cap )
+  **  (IntArray.seg trl 0 qtail trail )
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "reason" ) )) # Ptr  |-> reason)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition enqueue_safety_wit_9 :=
 forall (asg: Z) (lvl: Z) (n: Z) (cap: Z) (qtail: Z) (l0: Z) (assigns: (@list Z)) (levels0: (@list Z)) (reasons0: (@list Z)) (trail: (@list Z)) (lim: (@list Z)) (s: Z) (l: Z) (reason: Z) (rsn: Z) (trl: Z) (retval: Z) (retval_2: Z) (old_level: Z) (old_reason: Z) (retval_3: Z)  (PreH1 : (retval_3 = ((@Zlength Z) (lim)))) (PreH2 : ((lim = z_nil) -> (retval_3 = 0))) (PreH3 : (0 <= (lit_var_c (l0)))) (PreH4 : ((lit_var_c (l0)) < n)) (PreH5 : (qtail < n)) (PreH6 : (old_level = ((@Znth Z) ((lit_var_c (l0))) (levels0) (0)))) (PreH7 : (old_reason = ((@Znth Z) ((lit_var_c (l0))) (reasons0) (0)))) (PreH8 : ((Znth (lit_var_c (l0)) assigns 0) = 0)) (PreH9 : (0 <= 1)) (PreH10 : (1 <= 1)) (PreH11 : ((lit_var_c (l0)) <= INT_MAX)) (PreH12 : ((lit_var_c (l0)) >= INT_MIN)) (PreH13 : (retval_2 = 0)) (PreH14 : (retval_2 = (lit_sign_c (l)))) (PreH15 : (enqueue_input n l0 qtail assigns levels0 reasons0 trail )) (PreH16 : (0 <= (lit_var_c (l0)))) (PreH17 : ((lit_var_c (l0)) < n)) (PreH18 : (1 <= INT_MAX)) (PreH19 : (l <= INT_MAX)) (PreH20 : (qtail <= INT_MAX)) (PreH21 : (1 >= INT_MIN)) (PreH22 : (l >= INT_MIN)) (PreH23 : (qtail >= INT_MIN)) (PreH24 : (retval = (lit_var_c (l)))) (PreH25 : (0 <= n)) (PreH26 : (n <= cap)) (PreH27 : (cap <= INT_MAX)) (PreH28 : (((@Zlength Z) (assigns)) = n)) (PreH29 : (((@Zlength Z) (levels0)) = n)) (PreH30 : (((@Zlength Z) (reasons0)) = n)) (PreH31 : (((@Zlength Z) (trail)) = qtail)) (PreH32 : (0 <= qtail)) (PreH33 : (qtail <= cap)) (PreH34 : (l = l0)) (PreH35 : (enqueue_input n l0 qtail assigns levels0 reasons0 trail )),
   (PtrArray.full rsn n ((@replace_Znth Z) ((lit_var_c (l0))) (reason) (((@replace_Znth Z) ((lit_var_c (l0))) (old_reason) (reasons0)))) )
   **  (IntArray.full lvl n ((@replace_Znth Z) ((lit_var_c (l0))) (retval_3) (((@replace_Znth Z) ((lit_var_c (l0))) (old_level) (levels0)))) )
@@ -5660,6 +7880,39 @@ forall (asg: Z) (lvl: Z) (n: Z) (cap: Z) (qtail: Z) (l0: Z) (assigns: (@list Z))
 |--
   “ ((qtail + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (qtail + 1 )) ”
+.
+
+Definition enqueue_safety_wit_10 :=
+forall (asg: Z) (lvl: Z) (n: Z) (cap: Z) (qtail: Z) (l0: Z) (assigns: (@list Z)) (levels0: (@list Z)) (reasons0: (@list Z)) (trail: (@list Z)) (lim: (@list Z)) (s: Z) (l: Z) (reason: Z) (rsn: Z) (trl: Z) (retval: Z) (retval_2: Z) (old_level: Z) (old_reason: Z) (retval_3: Z)  (PreH1 : (retval_3 = ((@Zlength Z) (lim)))) (PreH2 : ((lim = z_nil) -> (retval_3 = 0))) (PreH3 : (0 <= (lit_var_c (l0)))) (PreH4 : ((lit_var_c (l0)) < n)) (PreH5 : (qtail < n)) (PreH6 : (old_level = ((@Znth Z) ((lit_var_c (l0))) (levels0) (0)))) (PreH7 : (old_reason = ((@Znth Z) ((lit_var_c (l0))) (reasons0) (0)))) (PreH8 : ((Znth (lit_var_c (l0)) assigns 0) = 0)) (PreH9 : (0 <= 1)) (PreH10 : (1 <= 1)) (PreH11 : ((lit_var_c (l0)) <= INT_MAX)) (PreH12 : ((lit_var_c (l0)) >= INT_MIN)) (PreH13 : (retval_2 = 0)) (PreH14 : (retval_2 = (lit_sign_c (l)))) (PreH15 : (enqueue_input n l0 qtail assigns levels0 reasons0 trail )) (PreH16 : (0 <= (lit_var_c (l0)))) (PreH17 : ((lit_var_c (l0)) < n)) (PreH18 : (1 <= INT_MAX)) (PreH19 : (l <= INT_MAX)) (PreH20 : (qtail <= INT_MAX)) (PreH21 : (1 >= INT_MIN)) (PreH22 : (l >= INT_MIN)) (PreH23 : (qtail >= INT_MIN)) (PreH24 : (retval = (lit_var_c (l)))) (PreH25 : (0 <= n)) (PreH26 : (n <= cap)) (PreH27 : (cap <= INT_MAX)) (PreH28 : (((@Zlength Z) (assigns)) = n)) (PreH29 : (((@Zlength Z) (levels0)) = n)) (PreH30 : (((@Zlength Z) (reasons0)) = n)) (PreH31 : (((@Zlength Z) (trail)) = qtail)) (PreH32 : (0 <= qtail)) (PreH33 : (qtail <= cap)) (PreH34 : (l = l0)) (PreH35 : (enqueue_input n l0 qtail assigns levels0 reasons0 trail )),
+  (PtrArray.full rsn n ((@replace_Znth Z) ((lit_var_c (l0))) (reason) (((@replace_Znth Z) ((lit_var_c (l0))) (old_reason) (reasons0)))) )
+  **  (IntArray.full lvl n ((@replace_Znth Z) ((lit_var_c (l0))) (retval_3) (((@replace_Znth Z) ((lit_var_c (l0))) (old_level) (levels0)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") lim )
+  **  (CharArray.full asg n ((@replace_Znth Z) ((lit_var_c (l0))) ((1 + (1 - 1 ) )) (assigns)) )
+  **  (((trl + (qtail * sizeof(INT)))) # Int  |-> l)
+  **  (solver_int_tail trl (qtail + 1 ) cap )
+  **  ((( &( "reasons" ) )) # Ptr  |-> rsn)
+  **  ((( &( "levels" ) )) # Ptr  |-> lvl)
+  **  ((( &( "sig" ) )) # Char  |-> (1 + (1 - 1 ) ))
+  **  ((( &( "val" ) )) # Char  |-> (Znth (lit_var_c (l0)) assigns 0))
+  **  ((( &( "v" ) )) # Int  |-> (lit_var_c (l0)))
+  **  ((( &( "values" ) )) # Ptr  |-> asg)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> qtail)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> asg)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> lvl)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> rsn)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trl)
+  **  (solver_char_tail asg n cap )
+  **  (solver_int_tail lvl n cap )
+  **  (solver_ptr_tail rsn n cap )
+  **  (IntArray.seg trl 0 qtail trail )
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "reason" ) )) # Ptr  |-> reason)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition enqueue_entail_wit_1 :=
@@ -9274,6 +11527,40 @@ forall (M: msolver) (wl: Z) (s: Z) (level: Z) (activity_ptr: Z) (assigns_ptr: Z)
 .
 
 Definition solver_canceluntil_safety_wit_5 :=
+forall (M: msolver) (wl: Z) (s: Z) (level: Z) (activity_ptr: Z) (assigns_ptr: Z) (orderpos_ptr: Z) (reasons_ptr: Z) (trail_ptr: Z) (assigns_now: (@list Z)) (reasons_now: (@list Z)) (bound: Z) (c: Z) (retval: Z)  (PreH1 : (retval = (lit_var_c ((Znth (c - 0 ) (mt_trail ((ms_core (M)))) 0))))) (PreH2 : (mtrail_wf (ms_size (M)) (ms_core (M)) )) (PreH3 : (cancel_clear_loop_inv M level c assigns_now reasons_now )) (PreH4 : (c >= ((@Znth Z) (level) ((mt_lim ((ms_core (M))))) (0)))) (PreH5 : (0 <= c)) (PreH6 : (c < (ms_qtail (M)))) (PreH7 : (0 <= ((@Znth Z) (c) ((mt_trail ((ms_core (M))))) (0)))) (PreH8 : (((@Znth Z) (c) ((mt_trail ((ms_core (M))))) (0)) <= INT_MAX)) (PreH9 : (0 <= (lit_var_c (((@Znth Z) (c) ((mt_trail ((ms_core (M))))) (0)))))) (PreH10 : ((lit_var_c (((@Znth Z) (c) ((mt_trail ((ms_core (M))))) (0)))) < (ms_size (M)))) (PreH11 : (c >= bound)) (PreH12 : (solver_shape M )) (PreH13 : (mtrail_wf (ms_size (M)) (ms_core (M)) )) (PreH14 : (heap_wf (ms_size (M)) (msolver_heap (M)) )) (PreH15 : (cancel_bound_ready M level )) (PreH16 : (bound = ((@Znth Z) (level) ((mt_lim ((ms_core (M))))) (0)))) (PreH17 : (cancel_clear_loop_inv M level c assigns_now reasons_now )),
+  (((reasons_ptr + (retval * sizeof(PTR)))) # Ptr  |-> 0)
+  **  (PtrArray.missing_i reasons_ptr retval 0 (ms_size (M)) reasons_now )
+  **  (((assigns_ptr + (retval * sizeof(CHAR)))) # Char  |-> 0)
+  **  (CharArray.missing_i assigns_ptr retval 0 (ms_size (M)) assigns_now )
+  **  (IntArray.seg trail_ptr 0 (ms_qtail (M)) (mt_trail ((ms_core (M)))) )
+  **  (solver_cancel_frame s M wl )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (M)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") (ms_order (M)) )
+  **  (solver_cancel_undef_tail M activity_ptr assigns_ptr orderpos_ptr reasons_ptr trail_ptr )
+  **  (IntArray.seg orderpos_ptr 0 (ms_size (M)) (ms_orderpos (M)) )
+  **  (DoubleArray.seg activity_ptr 0 (ms_size (M)) (ms_activity (M)) )
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (M)))
+  **  ((&((s)  # "solver_t" ->ₛ "qhead")) # Int  |-> (mt_qhead ((ms_core (M)))))
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> (ms_size (M)))
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "level" ) )) # Int  |-> level)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((( &( "bound" ) )) # Int  |-> bound)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_canceluntil_safety_wit_6 :=
 (
 forall (M: msolver) (wl: Z) (s: Z) (level: Z) (activity_ptr: Z) (assigns_ptr: Z) (orderpos_ptr: Z) (reasons_ptr: Z) (trail_ptr: Z) (assigns_now: (@list Z)) (reasons_now: (@list Z)) (bound: Z) (c: Z)  (PreH1 : (c < bound)) (PreH2 : (solver_shape M )) (PreH3 : (mtrail_wf (ms_size (M)) (ms_core (M)) )) (PreH4 : (heap_wf (ms_size (M)) (msolver_heap (M)) )) (PreH5 : (cancel_bound_ready M level )) (PreH6 : (bound = ((@Znth Z) (level) ((mt_lim ((ms_core (M))))) (0)))) (PreH7 : (cancel_clear_loop_inv M level c assigns_now reasons_now )),
   ((&((s)  # "solver_t" ->ₛ "qhead")) # Int  |-> (mt_qhead ((ms_core (M)))))
@@ -9337,7 +11624,7 @@ forall (M: msolver) (wl: Z) (s: Z) (level: Z) (activity_ptr: Z) (assigns_ptr: Z)
   &&  “ ((INT_MIN) <= ((mt_qhead ((ms_core (M)))) - 1 )) ”
 ).
 
-Definition solver_canceluntil_safety_wit_5_split_goal_1 :=
+Definition solver_canceluntil_safety_wit_6_split_goal_1 :=
 forall (M: msolver) (wl: Z) (s: Z) (level: Z) (activity_ptr: Z) (assigns_ptr: Z) (orderpos_ptr: Z) (reasons_ptr: Z) (trail_ptr: Z) (assigns_now: (@list Z)) (reasons_now: (@list Z)) (bound: Z) (c: Z)  (PreH1 : (c < bound)) (PreH2 : (solver_shape M )) (PreH3 : (mtrail_wf (ms_size (M)) (ms_core (M)) )) (PreH4 : (heap_wf (ms_size (M)) (msolver_heap (M)) )) (PreH5 : (cancel_bound_ready M level )) (PreH6 : (bound = ((@Znth Z) (level) ((mt_lim ((ms_core (M))))) (0)))) (PreH7 : (cancel_clear_loop_inv M level c assigns_now reasons_now )),
   ((&((s)  # "solver_t" ->ₛ "qhead")) # Int  |-> (mt_qhead ((ms_core (M)))))
   **  (solver_cancel_frame s M wl )
@@ -9368,7 +11655,7 @@ forall (M: msolver) (wl: Z) (s: Z) (level: Z) (activity_ptr: Z) (assigns_ptr: Z)
   “ (((mt_qhead ((ms_core (M)))) - 1 ) <= INT_MAX) ”
 .
 
-Definition solver_canceluntil_safety_wit_5_split_goal_2 :=
+Definition solver_canceluntil_safety_wit_6_split_goal_2 :=
 forall (M: msolver) (wl: Z) (s: Z) (level: Z) (activity_ptr: Z) (assigns_ptr: Z) (orderpos_ptr: Z) (reasons_ptr: Z) (trail_ptr: Z) (assigns_now: (@list Z)) (reasons_now: (@list Z)) (bound: Z) (c: Z)  (PreH1 : (c < bound)) (PreH2 : (solver_shape M )) (PreH3 : (mtrail_wf (ms_size (M)) (ms_core (M)) )) (PreH4 : (heap_wf (ms_size (M)) (msolver_heap (M)) )) (PreH5 : (cancel_bound_ready M level )) (PreH6 : (bound = ((@Znth Z) (level) ((mt_lim ((ms_core (M))))) (0)))) (PreH7 : (cancel_clear_loop_inv M level c assigns_now reasons_now )),
   ((&((s)  # "solver_t" ->ₛ "qhead")) # Int  |-> (mt_qhead ((ms_core (M)))))
   **  (solver_cancel_frame s M wl )
@@ -9399,7 +11686,7 @@ forall (M: msolver) (wl: Z) (s: Z) (level: Z) (activity_ptr: Z) (assigns_ptr: Z)
   “ ((INT_MIN) <= ((mt_qhead ((ms_core (M)))) - 1 )) ”
 .
 
-Definition solver_canceluntil_safety_wit_6 :=
+Definition solver_canceluntil_safety_wit_7 :=
 forall (M: msolver) (wl: Z) (s: Z) (level: Z) (activity_ptr: Z) (assigns_ptr: Z) (orderpos_ptr: Z) (reasons_ptr: Z) (trail_ptr: Z) (assigns_now: (@list Z)) (reasons_now: (@list Z)) (bound: Z) (c: Z)  (PreH1 : (c < bound)) (PreH2 : (solver_shape M )) (PreH3 : (mtrail_wf (ms_size (M)) (ms_core (M)) )) (PreH4 : (heap_wf (ms_size (M)) (msolver_heap (M)) )) (PreH5 : (cancel_bound_ready M level )) (PreH6 : (bound = ((@Znth Z) (level) ((mt_lim ((ms_core (M))))) (0)))) (PreH7 : (cancel_clear_loop_inv M level c assigns_now reasons_now )),
   ((&((s)  # "solver_t" ->ₛ "qhead")) # Int  |-> (mt_qhead ((ms_core (M)))))
   **  (solver_cancel_frame s M wl )
@@ -9431,7 +11718,7 @@ forall (M: msolver) (wl: Z) (s: Z) (level: Z) (activity_ptr: Z) (assigns_ptr: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_canceluntil_safety_wit_7 :=
+Definition solver_canceluntil_safety_wit_8 :=
 forall (M: msolver) (wl: Z) (s: Z) (level: Z) (activity_ptr: Z) (assigns_ptr: Z) (orderpos_ptr: Z) (reasons_ptr: Z) (trail_ptr: Z) (assigns_now: (@list Z)) (reasons_now: (@list Z)) (order_now: (@list Z)) (orderpos_now: (@list Z)) (bound: Z) (c: Z) (retval: Z) (heap1: (@list Z)) (orderpos1: (@list Z))  (PreH1 : (order_unassigned_post (ms_size (M)) retval order_now orderpos_now heap1 orderpos1 )) (PreH2 : (retval = (lit_var_c ((Znth (c - 0 ) (mt_trail ((ms_core (M)))) 0))))) (PreH3 : (solver_shape M )) (PreH4 : (mtrail_wf (ms_size (M)) (ms_core (M)) )) (PreH5 : (cancel_reinsert_loop_inv M level c assigns_now reasons_now order_now orderpos_now )) (PreH6 : (c >= ((@Znth Z) (level) ((mt_lim ((ms_core (M))))) (0)))) (PreH7 : (0 <= c)) (PreH8 : (c < (ms_qtail (M)))) (PreH9 : (0 <= ((@Znth Z) (c) ((mt_trail ((ms_core (M))))) (0)))) (PreH10 : (((@Znth Z) (c) ((mt_trail ((ms_core (M))))) (0)) <= INT_MAX)) (PreH11 : (0 <= (lit_var_c (((@Znth Z) (c) ((mt_trail ((ms_core (M))))) (0)))))) (PreH12 : ((lit_var_c (((@Znth Z) (c) ((mt_trail ((ms_core (M))))) (0)))) < (ms_size (M)))) (PreH13 : (((@Zlength fp64) ((ms_activity (M)))) = (ms_size (M)))) (PreH14 : (order_unassigned_pre (ms_size (M)) (lit_var_c (((@Znth Z) (c) ((mt_trail ((ms_core (M))))) (0)))) order_now orderpos_now )) (PreH15 : (c >= bound)) (PreH16 : (solver_shape M )) (PreH17 : (mtrail_wf (ms_size (M)) (ms_core (M)) )) (PreH18 : (cancel_bound_ready M level )) (PreH19 : (bound = ((@Znth Z) (level) ((mt_lim ((ms_core (M))))) (0)))) (PreH20 : (cancel_reinsert_loop_inv M level c assigns_now reasons_now order_now orderpos_now )),
   ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> (ms_size (M)))
   **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
@@ -9461,6 +11748,38 @@ forall (M: msolver) (wl: Z) (s: Z) (level: Z) (activity_ptr: Z) (assigns_ptr: Z)
 |--
   “ ((c - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (c - 1 )) ”
+.
+
+Definition solver_canceluntil_safety_wit_9 :=
+forall (M: msolver) (wl: Z) (s: Z) (level: Z) (activity_ptr: Z) (assigns_ptr: Z) (orderpos_ptr: Z) (reasons_ptr: Z) (trail_ptr: Z) (assigns_now: (@list Z)) (reasons_now: (@list Z)) (order_now: (@list Z)) (orderpos_now: (@list Z)) (bound: Z) (c: Z) (retval: Z) (heap1: (@list Z)) (orderpos1: (@list Z))  (PreH1 : (order_unassigned_post (ms_size (M)) retval order_now orderpos_now heap1 orderpos1 )) (PreH2 : (retval = (lit_var_c ((Znth (c - 0 ) (mt_trail ((ms_core (M)))) 0))))) (PreH3 : (solver_shape M )) (PreH4 : (mtrail_wf (ms_size (M)) (ms_core (M)) )) (PreH5 : (cancel_reinsert_loop_inv M level c assigns_now reasons_now order_now orderpos_now )) (PreH6 : (c >= ((@Znth Z) (level) ((mt_lim ((ms_core (M))))) (0)))) (PreH7 : (0 <= c)) (PreH8 : (c < (ms_qtail (M)))) (PreH9 : (0 <= ((@Znth Z) (c) ((mt_trail ((ms_core (M))))) (0)))) (PreH10 : (((@Znth Z) (c) ((mt_trail ((ms_core (M))))) (0)) <= INT_MAX)) (PreH11 : (0 <= (lit_var_c (((@Znth Z) (c) ((mt_trail ((ms_core (M))))) (0)))))) (PreH12 : ((lit_var_c (((@Znth Z) (c) ((mt_trail ((ms_core (M))))) (0)))) < (ms_size (M)))) (PreH13 : (((@Zlength fp64) ((ms_activity (M)))) = (ms_size (M)))) (PreH14 : (order_unassigned_pre (ms_size (M)) (lit_var_c (((@Znth Z) (c) ((mt_trail ((ms_core (M))))) (0)))) order_now orderpos_now )) (PreH15 : (c >= bound)) (PreH16 : (solver_shape M )) (PreH17 : (mtrail_wf (ms_size (M)) (ms_core (M)) )) (PreH18 : (cancel_bound_ready M level )) (PreH19 : (bound = ((@Znth Z) (level) ((mt_lim ((ms_core (M))))) (0)))) (PreH20 : (cancel_reinsert_loop_inv M level c assigns_now reasons_now order_now orderpos_now )),
+  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> (ms_size (M)))
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 (ms_size (M)) orderpos1 )
+  **  (DoubleArray.seg activity_ptr 0 (ms_size (M)) (ms_activity (M)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  (IntArray.seg trail_ptr 0 (ms_qtail (M)) (mt_trail ((ms_core (M)))) )
+  **  (solver_cancel_frame s M wl )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (M)))) )
+  **  (solver_cancel_undef_tail M activity_ptr assigns_ptr orderpos_ptr reasons_ptr trail_ptr )
+  **  (PtrArray.seg reasons_ptr 0 (ms_size (M)) reasons_now )
+  **  (CharArray.seg assigns_ptr 0 (ms_size (M)) assigns_now )
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (M)))
+  **  ((&((s)  # "solver_t" ->ₛ "qhead")) # Int  |-> (mt_qhead ((ms_core (M)))))
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "level" ) )) # Int  |-> level)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail_ptr)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((( &( "bound" ) )) # Int  |-> bound)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_canceluntil_entail_wit_1 :=
@@ -11544,6 +13863,27 @@ forall (levels_ptr: Z) (rec_wl: Z) (rec_n: Z) (rec_F: cnf) (rec_A_arr: (@list li
   &&  “ ((INT_MIN) <= 0) ”
 .
 
+Definition solver_record_safety_wit_7 :=
+forall (levels_ptr: Z) (rec_wl: Z) (rec_n: Z) (rec_F: cnf) (rec_A_arr: (@list literal)) (rec_A_inst: (@list literal)) (M: msolver) (rec_words: (@list Z)) (s: Z) (cls: Z) (learnt_ptr: Z) (Mstage: msolver) (Menq: msolver) (cla_inc1: fp32) (c: Z)  (PreH1 : (c <> 0)) (PreH2 : (msat_fp32_nonnegative cla_inc1 )) (PreH3 : (record_enqueue_success rec_n rec_F rec_A_arr rec_A_inst M Mstage rec_words c Menq )),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "cls" ) )) # Ptr  |-> cls)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "begin" ) )) # Ptr  |-> learnt_ptr)
+  **  ((( &( "endvar" ) )) # Ptr  |->_)
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Menq)))) )
+  **  (clause_db_rep (ms_learnt (Menq)) )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc1)
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "learnts")) # UInt64  |-> (stats_learnts ((ms_stats (Menq)))))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "learnts_literals")) # UInt64  |-> (stats_learnts_literals ((ms_stats (Menq)))))
+  **  (solver_record_finish_frame_at s Menq levels_ptr rec_wl )
+  **  (Veci.rep_ptr cls learnt_ptr rec_words )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition solver_record_entail_wit_1_1 :=
 (
 forall (levels_ptr: Z) (rec_wl: Z) (rec_n: Z) (rec_F: cnf) (rec_A_arr: (@list literal)) (rec_A_inst: (@list literal)) (M: msolver) (rec_words: (@list Z)) (s: Z) (cls: Z) (learnt_ptr: Z) (retval: Z) (retval_2: Z) (cap: Z) (retval_3: Z)  (PreH1 : (vec_buf_ok cap learnt_ptr )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (rec_words)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (rec_words)))) (PreH5 : (retval_2 > 1)) (PreH6 : (retval_2 = ((@Zlength Z) (rec_words)))) (PreH7 : (retval = ((@Zlength Z) (rec_words)))) (PreH8 : (1 <= ((@Zlength Z) (rec_words)))) (PreH9 : (record_clause_cert rec_n rec_F M rec_words )) (PreH10 : (msolver_inv rec_n rec_F rec_A_arr rec_A_inst M )) (PreH11 : ((mt_qhead ((ms_core (M)))) = (ms_qtail (M)))) (PreH12 : ((ms_capacity_root_propagation_pending (M)) = 0)) (PreH13 : (msolver_seed_shadow M )),
@@ -12617,6 +14957,25 @@ forall (n: Z) (assigns0: (@list Z)) (levels0: (@list Z)) (assigns_ptr: Z) (level
 .
 
 Definition solver_progress_safety_wit_4 :=
+forall (n: Z) (assigns0: (@list Z)) (levels0: (@list Z)) (assigns_ptr: Z) (levels_ptr: Z) (s: Z) (progress_now: fp64) (F_now: fp64) (i: Z) (retval: fp64)  (PreH1 : (msat_fp64_value retval )) (PreH2 : ((Znth (i - 0 ) assigns0 0) <> 0)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)),
+  (IntArray.seg levels_ptr 0 n levels0 )
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((( &( "progress" ) )) # Double  |-> (fp64_add (progress_now) (retval)))
+  **  ((( &( "F" ) )) # Double  |-> F_now)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_progress_safety_wit_5 :=
 forall (n: Z) (assigns0: (@list Z)) (levels0: (@list Z)) (assigns_ptr: Z) (levels_ptr: Z) (s: Z) (progress_now: fp64) (F_now: fp64) (i: Z)  (PreH1 : ((Znth (i - 0 ) assigns0 0) = 0)) (PreH2 : (i < n)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)),
   (CharArray.seg assigns_ptr 0 n assigns0 )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -12633,6 +14992,25 @@ forall (n: Z) (assigns0: (@list Z)) (levels0: (@list Z)) (assigns_ptr: Z) (level
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_progress_safety_wit_6 :=
+forall (n: Z) (assigns0: (@list Z)) (levels0: (@list Z)) (assigns_ptr: Z) (levels_ptr: Z) (s: Z) (progress_now: fp64) (F_now: fp64) (i: Z)  (PreH1 : ((Znth (i - 0 ) assigns0 0) = 0)) (PreH2 : (i < n)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)),
+  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "values" ) )) # Ptr  |-> assigns_ptr)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  (IntArray.seg levels_ptr 0 n levels0 )
+  **  ((( &( "progress" ) )) # Double  |-> progress_now)
+  **  ((( &( "F" ) )) # Double  |-> F_now)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_progress_entail_wit_1 :=
@@ -12843,7 +15221,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
 Definition solver_search_safety_wit_3 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (nof_conflicts: Z) (nof_learnts: Z) (levels_entry: Z) (retval: Z)  (PreH1 : ((ms_root_level (M)) = retval)) (PreH2 : (retval = ((@Zlength Z) ((mt_lim ((ms_core (M)))))))) (PreH3 : (((mt_lim ((ms_core (M)))) = z_nil) -> (retval = 0))) (PreH4 : ((ms_root_level (M)) = ((@Zlength Z) ((mt_lim ((ms_core (M)))))))) (PreH5 : (msolver_inv n F A_arr A_inst M )) (PreH6 : (solver_at_root M )) (PreH7 : ((ms_capacity_root_propagation_pending (M)) = 0)) (PreH8 : (msolver_seed_shadow M )),
   ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "starts")) # UInt64  |-> (unsigned_last_nbits (((stats_starts ((ms_stats (M)))) + 1 )) (64)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "starts")) # UInt64  |-> (stats_starts ((ms_stats (M)))))
   **  ((&((s)  # "solver_t" ->ₛ "var_decay")) # Double  |-> (ms_var_decay (M)))
   **  ((&((s)  # "solver_t" ->ₛ "cla_decay")) # Float  |-> (ms_cla_decay (M)))
   **  (Veci.rep &((s)  # "solver_t" ->ₛ "model") (ms_model (M)) )
@@ -12872,7 +15250,7 @@ Definition solver_search_safety_wit_4 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (nof_conflicts: Z) (nof_learnts: Z) (levels_entry: Z) (retval: Z)  (PreH1 : ((ms_root_level (M)) = retval)) (PreH2 : (retval = ((@Zlength Z) ((mt_lim ((ms_core (M)))))))) (PreH3 : (((mt_lim ((ms_core (M)))) = z_nil) -> (retval = 0))) (PreH4 : ((ms_root_level (M)) = ((@Zlength Z) ((mt_lim ((ms_core (M)))))))) (PreH5 : (msolver_inv n F A_arr A_inst M )) (PreH6 : (solver_at_root M )) (PreH7 : ((ms_capacity_root_propagation_pending (M)) = 0)) (PreH8 : (msolver_seed_shadow M )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "starts")) # UInt64  |-> (unsigned_last_nbits (((stats_starts ((ms_stats (M)))) + 1 )) (64)))
-  **  ((&((s)  # "solver_t" ->ₛ "var_decay")) # Double  |-> (fp32_to_fp64 ((fp64_to_fp32 ((fp64_div ((Z_to_fp64 (1))) ((fp64_of_real ((0.95)%R)))))))))
+  **  ((&((s)  # "solver_t" ->ₛ "var_decay")) # Double  |-> (ms_var_decay (M)))
   **  ((&((s)  # "solver_t" ->ₛ "cla_decay")) # Float  |-> (ms_cla_decay (M)))
   **  (Veci.rep &((s)  # "solver_t" ->ₛ "model") (ms_model (M)) )
   **  ((( &( "levels" ) )) # Ptr  |-> levels_entry)
@@ -12901,6 +15279,34 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "starts")) # UInt64  |-> (unsigned_last_nbits (((stats_starts ((ms_stats (M)))) + 1 )) (64)))
   **  ((&((s)  # "solver_t" ->ₛ "var_decay")) # Double  |-> (fp32_to_fp64 ((fp64_to_fp32 ((fp64_div ((Z_to_fp64 (1))) ((fp64_of_real ((0.95)%R)))))))))
+  **  ((&((s)  # "solver_t" ->ₛ "cla_decay")) # Float  |-> (ms_cla_decay (M)))
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "model") (ms_model (M)) )
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_entry)
+  **  (solver_search_init_frame_at s M levels_entry search_wl )
+  **  (UndefStructPredveci_t ( &( "learnt_clause" ) ) )
+  **  ((( &( "conflictC" ) )) # UInt64  |-> 0)
+  **  ((( &( "random_var_freq" ) )) # Double  |-> (fp64_of_real ((0.02)%R)))
+  **  ((( &( "clause_decay" ) )) # Double  |-> (fp64_of_real ((0.999)%R)))
+  **  ((( &( "var_decay" ) )) # Double  |-> (fp64_of_real ((0.95)%R)))
+  **  ((( &( "nof_conflicts" ) )) # Int  |-> nof_conflicts)
+  **  ((( &( "nof_learnts" ) )) # Int  |-> nof_learnts)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_search_safety_wit_6 :=
+forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (nof_conflicts: Z) (nof_learnts: Z) (levels_entry: Z) (retval: Z)  (PreH1 : ((ms_root_level (M)) = retval)) (PreH2 : (retval = ((@Zlength Z) ((mt_lim ((ms_core (M)))))))) (PreH3 : (((mt_lim ((ms_core (M)))) = z_nil) -> (retval = 0))) (PreH4 : ((ms_root_level (M)) = ((@Zlength Z) ((mt_lim ((ms_core (M)))))))) (PreH5 : (msolver_inv n F A_arr A_inst M )) (PreH6 : (solver_at_root M )) (PreH7 : ((ms_capacity_root_propagation_pending (M)) = 0)) (PreH8 : (msolver_seed_shadow M )),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "starts")) # UInt64  |-> (unsigned_last_nbits (((stats_starts ((ms_stats (M)))) + 1 )) (64)))
+  **  ((&((s)  # "solver_t" ->ₛ "var_decay")) # Double  |-> (fp32_to_fp64 ((fp64_to_fp32 ((fp64_div ((Z_to_fp64 (1))) ((fp64_of_real ((0.95)%R)))))))))
   **  ((&((s)  # "solver_t" ->ₛ "cla_decay")) # Float  |-> (fp64_to_fp32 ((fp64_div ((Z_to_fp64 (1))) ((fp64_of_real ((0.999)%R)))))))
   **  (Veci.rep &((s)  # "solver_t" ->ₛ "model") (ms_model (M)) )
   **  ((( &( "levels" ) )) # Ptr  |-> levels_entry)
@@ -12924,7 +15330,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_search_safety_wit_6 :=
+Definition solver_search_safety_wit_7 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (conflict_budget_value: Z) (learnt_budget_value: Z) (conflict_count_value: Z) (random_value: fp64) (levels: Z)  (PreH1 : (0 <= conflict_count_value)),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "levels" ) )) # Ptr  |-> levels)
@@ -12947,7 +15353,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_search_safety_wit_7 :=
+Definition solver_search_safety_wit_8 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (assigns_ptr: Z) (learnt_words: (@list Z)) (conflict_budget_value: Z) (learnt_budget_value: Z) (conflict_count_value: Z) (random_value: fp64) (levels: Z) (retval: Z) (propagation_result: msolver)  (PreH1 : (retval = 0)) (PreH2 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) propagation_result )) (PreH3 : (propagation_caller_frame Mcur propagation_result )) (PreH4 : (minisat_propagation_reuse_live Mcur propagation_result )) (PreH5 : (msolver_seed_shadow propagation_result )) (PreH6 : ((mt_qhead ((ms_core (propagation_result)))) = (ms_qtail (propagation_result)))) (PreH7 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH8 : (solver_search_reuse M Mcur )) (PreH9 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) Mcur )) (PreH10 : (msolver_seed_shadow Mcur )) (PreH11 : ((ms_model (Mcur)) = (@nil Z))) (PreH12 : (msat_fp32_positive_finite (ms_cla_decay (Mcur)) )) (PreH13 : (0 <= conflict_count_value)),
   (solver_rep_assigns_levels_at s propagation_result assigns_ptr levels search_wl )
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
@@ -12972,7 +15378,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_search_safety_wit_8 :=
+Definition solver_search_safety_wit_9 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (assigns_ptr: Z) (learnt_words: (@list Z)) (conflict_budget_value: Z) (learnt_budget_value: Z) (conflict_count_value: Z) (random_value: fp64) (levels: Z) (retval: Z) (propagation_result: msolver) (result_focus: Z) (result_clause: clause)  (PreH1 : (retval <> 0)) (PreH2 : ((mt_qhead ((ms_core (Mcur)))) < (ms_qtail (Mcur)))) (PreH3 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) propagation_result result_focus )) (PreH4 : (propagation_caller_frame Mcur propagation_result )) (PreH5 : ((minisat_base_watch_completed Mcur ) -> (minisat_watch_conflict_ready n propagation_result ))) (PreH6 : (minisat_resident_false_clause propagation_result )) (PreH7 : (msolver_seed_shadow propagation_result )) (PreH8 : (propagation_conflict_cert n F propagation_result result_clause )) (PreH9 : (conflict_ptr_denotes propagation_result retval result_clause )) (PreH10 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH11 : (solver_search_reuse M Mcur )) (PreH12 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) Mcur )) (PreH13 : (msolver_seed_shadow Mcur )) (PreH14 : ((ms_model (Mcur)) = (@nil Z))) (PreH15 : (msat_fp32_positive_finite (ms_cla_decay (Mcur)) )) (PreH16 : (0 <= conflict_count_value)),
   (solver_rep_assigns_levels_at s propagation_result assigns_ptr levels search_wl )
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
@@ -12997,7 +15403,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_search_safety_wit_9 :=
+Definition solver_search_safety_wit_10 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (assigns_ptr: Z) (learnt_words: (@list Z)) (conflict_budget_value: Z) (learnt_budget_value: Z) (conflict_count_value: Z) (random_value: fp64) (levels: Z) (retval: Z) (propagation_result: msolver)  (PreH1 : (retval <> 0)) (PreH2 : (retval = 0)) (PreH3 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) propagation_result )) (PreH4 : (propagation_caller_frame Mcur propagation_result )) (PreH5 : (minisat_propagation_reuse_live Mcur propagation_result )) (PreH6 : (msolver_seed_shadow propagation_result )) (PreH7 : ((mt_qhead ((ms_core (propagation_result)))) = (ms_qtail (propagation_result)))) (PreH8 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH9 : (solver_search_reuse M Mcur )) (PreH10 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) Mcur )) (PreH11 : (msolver_seed_shadow Mcur )) (PreH12 : ((ms_model (Mcur)) = (@nil Z))) (PreH13 : (msat_fp32_positive_finite (ms_cla_decay (Mcur)) )) (PreH14 : (0 <= conflict_count_value)),
   (solver_rep_assigns_levels_at s propagation_result assigns_ptr levels search_wl )
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
@@ -13021,7 +15427,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   “ False ”
 .
 
-Definition solver_search_safety_wit_10 :=
+Definition solver_search_safety_wit_11 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (assigns_ptr: Z) (learnt_words: (@list Z)) (conflict_budget_value: Z) (learnt_budget_value: Z) (conflict_count_value: Z) (random_value: fp64) (levels: Z) (retval: Z) (propagation_result: msolver) (result_focus: Z) (result_clause: clause)  (PreH1 : (retval = 0)) (PreH2 : (retval <> 0)) (PreH3 : ((mt_qhead ((ms_core (Mcur)))) < (ms_qtail (Mcur)))) (PreH4 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) propagation_result result_focus )) (PreH5 : (propagation_caller_frame Mcur propagation_result )) (PreH6 : ((minisat_base_watch_completed Mcur ) -> (minisat_watch_conflict_ready n propagation_result ))) (PreH7 : (minisat_resident_false_clause propagation_result )) (PreH8 : (msolver_seed_shadow propagation_result )) (PreH9 : (propagation_conflict_cert n F propagation_result result_clause )) (PreH10 : (conflict_ptr_denotes propagation_result retval result_clause )) (PreH11 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH12 : (solver_search_reuse M Mcur )) (PreH13 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) Mcur )) (PreH14 : (msolver_seed_shadow Mcur )) (PreH15 : ((ms_model (Mcur)) = (@nil Z))) (PreH16 : (msat_fp32_positive_finite (ms_cla_decay (Mcur)) )) (PreH17 : (0 <= conflict_count_value)),
   (solver_rep_assigns_levels_at s propagation_result assigns_ptr levels search_wl )
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
@@ -13045,7 +15451,65 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   “ False ”
 .
 
-Definition solver_search_safety_wit_11 :=
+Definition solver_search_safety_wit_12 :=
+forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (result_focus: Z) (result_clause: clause) (Mconf: msolver) (p: Z) (focus: Z) (Cconf: clause) (conflict_budget_value: Z) (learnt_budget_value: Z) (conflict_count_value: Z) (random_value: fp64) (levels: Z) (retval: Z)  (PreH1 : ((ms_cap (Mconf)) = (ms_cap (M)))) (PreH2 : ((minisat_base_watch_completed M ) -> (minisat_watch_conflict_ready n Mconf ))) (PreH3 : (minisat_resident_false_clause Mconf )) (PreH4 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) Mconf focus )) (PreH5 : (propagation_conflict_cert n F Mconf Cconf )) (PreH6 : (conflict_ptr_denotes Mconf p Cconf )) (PreH7 : ((ms_model (Mconf)) = (@nil Z))) (PreH8 : (msolver_seed_shadow Mconf )) (PreH9 : (msat_fp32_positive_finite (ms_cla_decay (Mconf)) )) (PreH10 : (msat_fp32_same (ms_cla_decay (Mconf)) (ms_cla_decay (Mcur)) )) (PreH11 : (retval <> 0)) (PreH12 : (retval <> 0)) (PreH13 : ((mt_qhead ((ms_core (Mcur)))) < (ms_qtail (Mcur)))) (PreH14 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) propagation_result result_focus )) (PreH15 : (propagation_caller_frame Mcur propagation_result )) (PreH16 : ((minisat_base_watch_completed Mcur ) -> (minisat_watch_conflict_ready n propagation_result ))) (PreH17 : (minisat_resident_false_clause propagation_result )) (PreH18 : (msolver_seed_shadow propagation_result )) (PreH19 : (propagation_conflict_cert n F propagation_result result_clause )) (PreH20 : (conflict_ptr_denotes propagation_result retval result_clause )) (PreH21 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH22 : (solver_search_reuse M Mcur )) (PreH23 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) Mcur )) (PreH24 : (msolver_seed_shadow Mcur )) (PreH25 : ((ms_model (Mcur)) = (@nil Z))) (PreH26 : (msat_fp32_positive_finite (ms_cla_decay (Mcur)) )) (PreH27 : (0 <= conflict_count_value)),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "conflicts")) # UInt64  |-> (stats_conflicts ((ms_stats (Mconf)))))
+  **  ((&((s)  # "solver_t" ->ₛ "root_level")) # Int  |-> (ms_root_level (Mconf)))
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mconf)))) )
+  **  ((( &( "levels" ) )) # Ptr  |-> levels)
+  **  (solver_search_conflict_frame_at s Mconf levels search_wl )
+  **  ((( &( "confl" ) )) # Ptr  |-> p)
+  **  ((( &( "blevel" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  (Veci.rep ( &( "learnt_clause" ) ) learnt_words )
+  **  ((( &( "nof_conflicts" ) )) # Int  |-> conflict_budget_value)
+  **  ((( &( "nof_learnts" ) )) # Int  |-> learnt_budget_value)
+  **  ((( &( "random_var_freq" ) )) # Double  |-> random_value)
+  **  ((( &( "var_decay" ) )) # Double  |->_)
+  **  ((( &( "clause_decay" ) )) # Double  |->_)
+  **  ((( &( "conflictC" ) )) # UInt64  |-> conflict_count_value)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_search_safety_wit_13 :=
+forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (result_focus: Z) (result_clause: clause) (Mconf: msolver) (p: Z) (focus: Z) (Cconf: clause) (conflict_budget_value: Z) (learnt_budget_value: Z) (conflict_count_value: Z) (random_value: fp64) (levels: Z) (retval: Z)  (PreH1 : ((ms_cap (Mconf)) = (ms_cap (M)))) (PreH2 : ((minisat_base_watch_completed M ) -> (minisat_watch_conflict_ready n Mconf ))) (PreH3 : (minisat_resident_false_clause Mconf )) (PreH4 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) Mconf focus )) (PreH5 : (propagation_conflict_cert n F Mconf Cconf )) (PreH6 : (conflict_ptr_denotes Mconf p Cconf )) (PreH7 : ((ms_model (Mconf)) = (@nil Z))) (PreH8 : (msolver_seed_shadow Mconf )) (PreH9 : (msat_fp32_positive_finite (ms_cla_decay (Mconf)) )) (PreH10 : (msat_fp32_same (ms_cla_decay (Mconf)) (ms_cla_decay (Mcur)) )) (PreH11 : (retval <> 0)) (PreH12 : (retval <> 0)) (PreH13 : ((mt_qhead ((ms_core (Mcur)))) < (ms_qtail (Mcur)))) (PreH14 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) propagation_result result_focus )) (PreH15 : (propagation_caller_frame Mcur propagation_result )) (PreH16 : ((minisat_base_watch_completed Mcur ) -> (minisat_watch_conflict_ready n propagation_result ))) (PreH17 : (minisat_resident_false_clause propagation_result )) (PreH18 : (msolver_seed_shadow propagation_result )) (PreH19 : (propagation_conflict_cert n F propagation_result result_clause )) (PreH20 : (conflict_ptr_denotes propagation_result retval result_clause )) (PreH21 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH22 : (solver_search_reuse M Mcur )) (PreH23 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) Mcur )) (PreH24 : (msolver_seed_shadow Mcur )) (PreH25 : ((ms_model (Mcur)) = (@nil Z))) (PreH26 : (msat_fp32_positive_finite (ms_cla_decay (Mcur)) )) (PreH27 : (0 <= conflict_count_value)),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "conflicts")) # UInt64  |-> (unsigned_last_nbits (((stats_conflicts ((ms_stats (Mconf)))) + 1 )) (64)))
+  **  ((&((s)  # "solver_t" ->ₛ "root_level")) # Int  |-> (ms_root_level (Mconf)))
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mconf)))) )
+  **  ((( &( "levels" ) )) # Ptr  |-> levels)
+  **  (solver_search_conflict_frame_at s Mconf levels search_wl )
+  **  ((( &( "confl" ) )) # Ptr  |-> p)
+  **  ((( &( "blevel" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  (Veci.rep ( &( "learnt_clause" ) ) learnt_words )
+  **  ((( &( "nof_conflicts" ) )) # Int  |-> conflict_budget_value)
+  **  ((( &( "nof_learnts" ) )) # Int  |-> learnt_budget_value)
+  **  ((( &( "random_var_freq" ) )) # Double  |-> random_value)
+  **  ((( &( "var_decay" ) )) # Double  |->_)
+  **  ((( &( "clause_decay" ) )) # Double  |->_)
+  **  ((( &( "conflictC" ) )) # UInt64  |-> conflict_count_value)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_search_safety_wit_14 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (result_focus: Z) (result_clause: clause) (Mconf: msolver) (p: Z) (focus: Z) (Cconf: clause) (conflict_budget_value: Z) (learnt_budget_value: Z) (conflict_count_value: Z) (random_value: fp64) (levels: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> (ms_root_level (Mconf)))) (PreH2 : (retval_2 = ((@Zlength Z) ((mt_lim ((ms_core (Mconf)))))))) (PreH3 : (((mt_lim ((ms_core (Mconf)))) = z_nil) -> (retval_2 = 0))) (PreH4 : ((ms_cap (Mconf)) = (ms_cap (M)))) (PreH5 : ((minisat_base_watch_completed M ) -> (minisat_watch_conflict_ready n Mconf ))) (PreH6 : (minisat_resident_false_clause Mconf )) (PreH7 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) Mconf focus )) (PreH8 : (propagation_conflict_cert n F Mconf Cconf )) (PreH9 : (conflict_ptr_denotes Mconf p Cconf )) (PreH10 : ((ms_model (Mconf)) = (@nil Z))) (PreH11 : (msolver_seed_shadow Mconf )) (PreH12 : (msat_fp32_positive_finite (ms_cla_decay (Mconf)) )) (PreH13 : (msat_fp32_same (ms_cla_decay (Mconf)) (ms_cla_decay (Mcur)) )) (PreH14 : (retval <> 0)) (PreH15 : (retval <> 0)) (PreH16 : ((mt_qhead ((ms_core (Mcur)))) < (ms_qtail (Mcur)))) (PreH17 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) propagation_result result_focus )) (PreH18 : (propagation_caller_frame Mcur propagation_result )) (PreH19 : ((minisat_base_watch_completed Mcur ) -> (minisat_watch_conflict_ready n propagation_result ))) (PreH20 : (minisat_resident_false_clause propagation_result )) (PreH21 : (msolver_seed_shadow propagation_result )) (PreH22 : (propagation_conflict_cert n F propagation_result result_clause )) (PreH23 : (conflict_ptr_denotes propagation_result retval result_clause )) (PreH24 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH25 : (solver_search_reuse M Mcur )) (PreH26 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) Mcur )) (PreH27 : (msolver_seed_shadow Mcur )) (PreH28 : ((ms_model (Mcur)) = (@nil Z))) (PreH29 : (msat_fp32_positive_finite (ms_cla_decay (Mcur)) )) (PreH30 : (0 <= conflict_count_value)),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mconf)))) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13074,7 +15538,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_search_safety_wit_12 :=
+Definition solver_search_safety_wit_15 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (result_focus: Z) (result_clause: clause) (Mconf: msolver) (p: Z) (focus: Z) (Cconf: clause) (Manalyze: msolver) (Manalyzed: msolver) (words: (@list Z)) (backjump: Z) (conflict_budget_value: Z) (learnt_budget_value: Z) (conflict_count_value: Z) (random_value: fp64) (levels: Z) (retval: Z) (retval_2: Z) (p_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = ((@Zlength Z) (words)))) (PreH2 : ((ms_cap (Manalyzed)) = (ms_cap (M)))) (PreH3 : (solver_search_reuse M Manalyzed )) (PreH4 : (analysis_cancel_ready n F A_arr (PropagationStable (A_inst)) Manalyzed focus )) (PreH5 : ((ms_tags (Manalyzed)) = ((@repeat_Z Z) (0) (n)))) (PreH6 : ((ms_tagged (Manalyzed)) = (@nil Z))) (PreH7 : (msat_fp32_nonnegative (ms_cla_inc (Manalyzed)) )) (PreH8 : (analyze_clause_cert n F Manalyzed words )) (PreH9 : (analyze_backjump_cert n Manalyzed words backjump )) (PreH10 : (msolver_seed_shadow Manalyzed )) (PreH11 : ((ms_model (Manalyzed)) = (@nil Z))) (PreH12 : (msat_fp32_positive_finite (ms_cla_decay (Manalyzed)) )) (PreH13 : (msat_fp32_same (ms_cla_decay (Manalyzed)) (ms_cla_decay (Mcur)) )) (PreH14 : (1 <= ((@Zlength Z) (words)))) (PreH15 : (((@Zlength Z) (words)) <= n)) (PreH16 : ((@Forall Z) (lit_wf_c (n)) words )) (PreH17 : (0 <= (lit_var_c ((Znth (1 - 0 ) words 0))))) (PreH18 : ((lit_var_c ((Znth (1 - 0 ) words 0))) < (ms_size (Manalyzed)))) (PreH19 : ((ms_cap (Manalyze)) = (ms_cap (M)))) (PreH20 : (solver_search_reuse M Manalyze )) (PreH21 : (Manalyze = (msolver_with_cla_inc_stats (Mconf) ((ms_cla_inc (Mconf))) ((stats_set_conflicts ((unsigned_last_nbits (((stats_conflicts ((ms_stats (Mconf)))) + 1 )) (64))) ((ms_stats (Mconf)))))))) (PreH22 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) Manalyze focus )) (PreH23 : (propagation_conflict_cert n F Manalyze Cconf )) (PreH24 : (conflict_ptr_denotes Manalyze p Cconf )) (PreH25 : (msolver_seed_shadow Manalyze )) (PreH26 : ((ms_model (Manalyze)) = (@nil Z))) (PreH27 : (msat_fp32_positive_finite (ms_cla_decay (Manalyze)) )) (PreH28 : (msat_fp32_same (ms_cla_decay (Manalyze)) (ms_cla_decay (Mcur)) )) (PreH29 : (((@Zlength Z) (((@sublist Z) (0) (0) (learnt_words)))) = 0)) (PreH30 : (retval_2 <> (ms_root_level (Mconf)))) (PreH31 : (retval_2 = ((@Zlength Z) ((mt_lim ((ms_core (Mconf)))))))) (PreH32 : (((mt_lim ((ms_core (Mconf)))) = z_nil) -> (retval_2 = 0))) (PreH33 : ((ms_cap (Mconf)) = (ms_cap (M)))) (PreH34 : ((minisat_base_watch_completed M ) -> (minisat_watch_conflict_ready n Mconf ))) (PreH35 : (minisat_resident_false_clause Mconf )) (PreH36 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) Mconf focus )) (PreH37 : (propagation_conflict_cert n F Mconf Cconf )) (PreH38 : (conflict_ptr_denotes Mconf p Cconf )) (PreH39 : ((ms_model (Mconf)) = (@nil Z))) (PreH40 : (msolver_seed_shadow Mconf )) (PreH41 : (msat_fp32_positive_finite (ms_cla_decay (Mconf)) )) (PreH42 : (msat_fp32_same (ms_cla_decay (Mconf)) (ms_cla_decay (Mcur)) )) (PreH43 : (retval <> 0)) (PreH44 : (retval <> 0)) (PreH45 : ((mt_qhead ((ms_core (Mcur)))) < (ms_qtail (Mcur)))) (PreH46 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) propagation_result result_focus )) (PreH47 : (propagation_caller_frame Mcur propagation_result )) (PreH48 : ((minisat_base_watch_completed Mcur ) -> (minisat_watch_conflict_ready n propagation_result ))) (PreH49 : (minisat_resident_false_clause propagation_result )) (PreH50 : (msolver_seed_shadow propagation_result )) (PreH51 : (propagation_conflict_cert n F propagation_result result_clause )) (PreH52 : (conflict_ptr_denotes propagation_result retval result_clause )) (PreH53 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH54 : (solver_search_reuse M Mcur )) (PreH55 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) Mcur )) (PreH56 : (msolver_seed_shadow Mcur )) (PreH57 : ((ms_model (Mcur)) = (@nil Z))) (PreH58 : (msat_fp32_positive_finite (ms_cla_decay (Mcur)) )) (PreH59 : (0 <= conflict_count_value)),
   (Veci.rep_ptr ( &( "learnt_clause" ) ) p_2 words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13105,7 +15569,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_search_safety_wit_13 :=
+Definition solver_search_safety_wit_16 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (result_focus: Z) (result_clause: clause) (Mconf: msolver) (p: Z) (focus: Z) (Cconf: clause) (Manalyze: msolver) (Manalyzed: msolver) (words: (@list Z)) (backjump: Z) (conflict_budget_value: Z) (learnt_budget_value: Z) (conflict_count_value: Z) (random_value: fp64) (levels: Z) (retval: Z) (retval_2: Z) (p_2: Z) (retval_3: Z)  (PreH1 : (retval_3 > 1)) (PreH2 : (retval_3 = ((@Zlength Z) (words)))) (PreH3 : ((ms_cap (Manalyzed)) = (ms_cap (M)))) (PreH4 : (solver_search_reuse M Manalyzed )) (PreH5 : (analysis_cancel_ready n F A_arr (PropagationStable (A_inst)) Manalyzed focus )) (PreH6 : ((ms_tags (Manalyzed)) = ((@repeat_Z Z) (0) (n)))) (PreH7 : ((ms_tagged (Manalyzed)) = (@nil Z))) (PreH8 : (msat_fp32_nonnegative (ms_cla_inc (Manalyzed)) )) (PreH9 : (analyze_clause_cert n F Manalyzed words )) (PreH10 : (analyze_backjump_cert n Manalyzed words backjump )) (PreH11 : (msolver_seed_shadow Manalyzed )) (PreH12 : ((ms_model (Manalyzed)) = (@nil Z))) (PreH13 : (msat_fp32_positive_finite (ms_cla_decay (Manalyzed)) )) (PreH14 : (msat_fp32_same (ms_cla_decay (Manalyzed)) (ms_cla_decay (Mcur)) )) (PreH15 : (1 <= ((@Zlength Z) (words)))) (PreH16 : (((@Zlength Z) (words)) <= n)) (PreH17 : ((@Forall Z) (lit_wf_c (n)) words )) (PreH18 : (0 <= (lit_var_c ((Znth (1 - 0 ) words 0))))) (PreH19 : ((lit_var_c ((Znth (1 - 0 ) words 0))) < (ms_size (Manalyzed)))) (PreH20 : ((ms_cap (Manalyze)) = (ms_cap (M)))) (PreH21 : (solver_search_reuse M Manalyze )) (PreH22 : (Manalyze = (msolver_with_cla_inc_stats (Mconf) ((ms_cla_inc (Mconf))) ((stats_set_conflicts ((unsigned_last_nbits (((stats_conflicts ((ms_stats (Mconf)))) + 1 )) (64))) ((ms_stats (Mconf)))))))) (PreH23 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) Manalyze focus )) (PreH24 : (propagation_conflict_cert n F Manalyze Cconf )) (PreH25 : (conflict_ptr_denotes Manalyze p Cconf )) (PreH26 : (msolver_seed_shadow Manalyze )) (PreH27 : ((ms_model (Manalyze)) = (@nil Z))) (PreH28 : (msat_fp32_positive_finite (ms_cla_decay (Manalyze)) )) (PreH29 : (msat_fp32_same (ms_cla_decay (Manalyze)) (ms_cla_decay (Mcur)) )) (PreH30 : (((@Zlength Z) (((@sublist Z) (0) (0) (learnt_words)))) = 0)) (PreH31 : (retval_2 <> (ms_root_level (Mconf)))) (PreH32 : (retval_2 = ((@Zlength Z) ((mt_lim ((ms_core (Mconf)))))))) (PreH33 : (((mt_lim ((ms_core (Mconf)))) = z_nil) -> (retval_2 = 0))) (PreH34 : ((ms_cap (Mconf)) = (ms_cap (M)))) (PreH35 : ((minisat_base_watch_completed M ) -> (minisat_watch_conflict_ready n Mconf ))) (PreH36 : (minisat_resident_false_clause Mconf )) (PreH37 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) Mconf focus )) (PreH38 : (propagation_conflict_cert n F Mconf Cconf )) (PreH39 : (conflict_ptr_denotes Mconf p Cconf )) (PreH40 : ((ms_model (Mconf)) = (@nil Z))) (PreH41 : (msolver_seed_shadow Mconf )) (PreH42 : (msat_fp32_positive_finite (ms_cla_decay (Mconf)) )) (PreH43 : (msat_fp32_same (ms_cla_decay (Mconf)) (ms_cla_decay (Mcur)) )) (PreH44 : (retval <> 0)) (PreH45 : (retval <> 0)) (PreH46 : ((mt_qhead ((ms_core (Mcur)))) < (ms_qtail (Mcur)))) (PreH47 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) propagation_result result_focus )) (PreH48 : (propagation_caller_frame Mcur propagation_result )) (PreH49 : ((minisat_base_watch_completed Mcur ) -> (minisat_watch_conflict_ready n propagation_result ))) (PreH50 : (minisat_resident_false_clause propagation_result )) (PreH51 : (msolver_seed_shadow propagation_result )) (PreH52 : (propagation_conflict_cert n F propagation_result result_clause )) (PreH53 : (conflict_ptr_denotes propagation_result retval result_clause )) (PreH54 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH55 : (solver_search_reuse M Mcur )) (PreH56 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) Mcur )) (PreH57 : (msolver_seed_shadow Mcur )) (PreH58 : ((ms_model (Mcur)) = (@nil Z))) (PreH59 : (msat_fp32_positive_finite (ms_cla_decay (Mcur)) )) (PreH60 : (0 <= conflict_count_value)),
   (Veci.rep_ptr ( &( "learnt_clause" ) ) p_2 words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13136,7 +15600,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_search_safety_wit_14 :=
+Definition solver_search_safety_wit_17 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (result_focus: Z) (result_clause: clause) (Mconf: msolver) (p: Z) (focus: Z) (Cconf: clause) (Manalyze: msolver) (Manalyzed: msolver) (words: (@list Z)) (backjump: Z) (conflict_budget_value: Z) (learnt_budget_value: Z) (conflict_count_value: Z) (random_value: fp64) (levels: Z) (retval: Z) (retval_2: Z) (p_2: Z) (retval_3: Z)  (PreH1 : ((ms_root_level (Manalyzed)) > (ms_root_level (Manalyzed)))) (PreH2 : (retval_3 <= 1)) (PreH3 : (retval_3 = ((@Zlength Z) (words)))) (PreH4 : ((ms_cap (Manalyzed)) = (ms_cap (M)))) (PreH5 : (solver_search_reuse M Manalyzed )) (PreH6 : (analysis_cancel_ready n F A_arr (PropagationStable (A_inst)) Manalyzed focus )) (PreH7 : ((ms_tags (Manalyzed)) = ((@repeat_Z Z) (0) (n)))) (PreH8 : ((ms_tagged (Manalyzed)) = (@nil Z))) (PreH9 : (msat_fp32_nonnegative (ms_cla_inc (Manalyzed)) )) (PreH10 : (analyze_clause_cert n F Manalyzed words )) (PreH11 : (analyze_backjump_cert n Manalyzed words backjump )) (PreH12 : (msolver_seed_shadow Manalyzed )) (PreH13 : ((ms_model (Manalyzed)) = (@nil Z))) (PreH14 : (msat_fp32_positive_finite (ms_cla_decay (Manalyzed)) )) (PreH15 : (msat_fp32_same (ms_cla_decay (Manalyzed)) (ms_cla_decay (Mcur)) )) (PreH16 : (1 <= ((@Zlength Z) (words)))) (PreH17 : (((@Zlength Z) (words)) <= n)) (PreH18 : ((@Forall Z) (lit_wf_c (n)) words )) (PreH19 : (0 <= (lit_var_c ((Znth (1 - 0 ) words 0))))) (PreH20 : ((lit_var_c ((Znth (1 - 0 ) words 0))) < (ms_size (Manalyzed)))) (PreH21 : ((ms_cap (Manalyze)) = (ms_cap (M)))) (PreH22 : (solver_search_reuse M Manalyze )) (PreH23 : (Manalyze = (msolver_with_cla_inc_stats (Mconf) ((ms_cla_inc (Mconf))) ((stats_set_conflicts ((unsigned_last_nbits (((stats_conflicts ((ms_stats (Mconf)))) + 1 )) (64))) ((ms_stats (Mconf)))))))) (PreH24 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) Manalyze focus )) (PreH25 : (propagation_conflict_cert n F Manalyze Cconf )) (PreH26 : (conflict_ptr_denotes Manalyze p Cconf )) (PreH27 : (msolver_seed_shadow Manalyze )) (PreH28 : ((ms_model (Manalyze)) = (@nil Z))) (PreH29 : (msat_fp32_positive_finite (ms_cla_decay (Manalyze)) )) (PreH30 : (msat_fp32_same (ms_cla_decay (Manalyze)) (ms_cla_decay (Mcur)) )) (PreH31 : (((@Zlength Z) (((@sublist Z) (0) (0) (learnt_words)))) = 0)) (PreH32 : (retval_2 <> (ms_root_level (Mconf)))) (PreH33 : (retval_2 = ((@Zlength Z) ((mt_lim ((ms_core (Mconf)))))))) (PreH34 : (((mt_lim ((ms_core (Mconf)))) = z_nil) -> (retval_2 = 0))) (PreH35 : ((ms_cap (Mconf)) = (ms_cap (M)))) (PreH36 : ((minisat_base_watch_completed M ) -> (minisat_watch_conflict_ready n Mconf ))) (PreH37 : (minisat_resident_false_clause Mconf )) (PreH38 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) Mconf focus )) (PreH39 : (propagation_conflict_cert n F Mconf Cconf )) (PreH40 : (conflict_ptr_denotes Mconf p Cconf )) (PreH41 : ((ms_model (Mconf)) = (@nil Z))) (PreH42 : (msolver_seed_shadow Mconf )) (PreH43 : (msat_fp32_positive_finite (ms_cla_decay (Mconf)) )) (PreH44 : (msat_fp32_same (ms_cla_decay (Mconf)) (ms_cla_decay (Mcur)) )) (PreH45 : (retval <> 0)) (PreH46 : (retval <> 0)) (PreH47 : ((mt_qhead ((ms_core (Mcur)))) < (ms_qtail (Mcur)))) (PreH48 : (propagation_cancel_ready n F A_arr (PropagationStable (A_inst)) propagation_result result_focus )) (PreH49 : (propagation_caller_frame Mcur propagation_result )) (PreH50 : ((minisat_base_watch_completed Mcur ) -> (minisat_watch_conflict_ready n propagation_result ))) (PreH51 : (minisat_resident_false_clause propagation_result )) (PreH52 : (msolver_seed_shadow propagation_result )) (PreH53 : (propagation_conflict_cert n F propagation_result result_clause )) (PreH54 : (conflict_ptr_denotes propagation_result retval result_clause )) (PreH55 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH56 : (solver_search_reuse M Mcur )) (PreH57 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) Mcur )) (PreH58 : (msolver_seed_shadow Mcur )) (PreH59 : ((ms_model (Mcur)) = (@nil Z))) (PreH60 : (msat_fp32_positive_finite (ms_cla_decay (Mcur)) )) (PreH61 : (0 <= conflict_count_value)),
   (Veci.rep_ptr ( &( "learnt_clause" ) ) p_2 words )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13166,7 +15630,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   “ False ”
 .
 
-Definition solver_search_safety_wit_15 :=
+Definition solver_search_safety_wit_18 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (assigns_ptr: Z) (learnt_words: (@list Z)) (propagation_result: msolver) (Mstable: msolver) (conflict_budget_value: Z) (learnt_budget_value: Z) (conflict_count_value: Z) (random_value: fp64) (levels: Z) (retval: Z)  (PreH1 : ((ms_cap (Mstable)) = (ms_cap (M)))) (PreH2 : (solver_search_reuse M Mstable )) (PreH3 : (msolver_inv n F A_arr A_inst Mstable )) (PreH4 : ((mt_qhead ((ms_core (Mstable)))) = (ms_qtail (Mstable)))) (PreH5 : ((ms_capacity_root_propagation_pending (Mstable)) = 0)) (PreH6 : (msolver_seed_shadow Mstable )) (PreH7 : ((ms_model (Mstable)) = (@nil Z))) (PreH8 : (msat_fp32_positive_finite (ms_cla_decay (Mstable)) )) (PreH9 : (retval = 0)) (PreH10 : (retval = 0)) (PreH11 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) propagation_result )) (PreH12 : (propagation_caller_frame Mcur propagation_result )) (PreH13 : (minisat_propagation_reuse_live Mcur propagation_result )) (PreH14 : (msolver_seed_shadow propagation_result )) (PreH15 : ((mt_qhead ((ms_core (propagation_result)))) = (ms_qtail (propagation_result)))) (PreH16 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH17 : (solver_search_reuse M Mcur )) (PreH18 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) Mcur )) (PreH19 : (msolver_seed_shadow Mcur )) (PreH20 : ((ms_model (Mcur)) = (@nil Z))) (PreH21 : (msat_fp32_positive_finite (ms_cla_decay (Mcur)) )) (PreH22 : (0 <= conflict_count_value)),
   ((( &( "levels" ) )) # Ptr  |-> levels)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13192,7 +15656,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_search_safety_wit_16 :=
+Definition solver_search_safety_wit_19 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (Mstable: msolver) (conflict_budget_value: Z) (learnt_budget_value: Z) (conflict_count_value: Z) (random_value: fp64) (levels: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = ((@Zlength Z) ((mt_lim ((ms_core (Mstable)))))))) (PreH2 : (((mt_lim ((ms_core (Mstable)))) = z_nil) -> (retval_2 = 0))) (PreH3 : (conflict_budget_value < 0)) (PreH4 : ((ms_cap (Mstable)) = (ms_cap (M)))) (PreH5 : (solver_search_reuse M Mstable )) (PreH6 : (msolver_inv n F A_arr A_inst Mstable )) (PreH7 : ((mt_qhead ((ms_core (Mstable)))) = (ms_qtail (Mstable)))) (PreH8 : ((ms_capacity_root_propagation_pending (Mstable)) = 0)) (PreH9 : (msolver_seed_shadow Mstable )) (PreH10 : ((ms_model (Mstable)) = (@nil Z))) (PreH11 : (msat_fp32_positive_finite (ms_cla_decay (Mstable)) )) (PreH12 : (retval = 0)) (PreH13 : (retval = 0)) (PreH14 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) propagation_result )) (PreH15 : (propagation_caller_frame Mcur propagation_result )) (PreH16 : (minisat_propagation_reuse_live Mcur propagation_result )) (PreH17 : (msolver_seed_shadow propagation_result )) (PreH18 : ((mt_qhead ((ms_core (propagation_result)))) = (ms_qtail (propagation_result)))) (PreH19 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH20 : (solver_search_reuse M Mcur )) (PreH21 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) Mcur )) (PreH22 : (msolver_seed_shadow Mcur )) (PreH23 : ((ms_model (Mcur)) = (@nil Z))) (PreH24 : (msat_fp32_positive_finite (ms_cla_decay (Mcur)) )) (PreH25 : (0 <= conflict_count_value)),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mstable)))) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13220,7 +15684,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_search_safety_wit_17 :=
+Definition solver_search_safety_wit_20 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (Mstable: msolver) (conflict_budget_value: Z) (learnt_budget_value: Z) (conflict_count_value: Z) (random_value: fp64) (levels: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = ((@Zlength Z) ((mt_lim ((ms_core (Mstable)))))))) (PreH2 : (((mt_lim ((ms_core (Mstable)))) = z_nil) -> (retval_2 = 0))) (PreH3 : (conflict_count_value < conflict_budget_value)) (PreH4 : (conflict_budget_value >= 0)) (PreH5 : ((ms_cap (Mstable)) = (ms_cap (M)))) (PreH6 : (solver_search_reuse M Mstable )) (PreH7 : (msolver_inv n F A_arr A_inst Mstable )) (PreH8 : ((mt_qhead ((ms_core (Mstable)))) = (ms_qtail (Mstable)))) (PreH9 : ((ms_capacity_root_propagation_pending (Mstable)) = 0)) (PreH10 : (msolver_seed_shadow Mstable )) (PreH11 : ((ms_model (Mstable)) = (@nil Z))) (PreH12 : (msat_fp32_positive_finite (ms_cla_decay (Mstable)) )) (PreH13 : (retval = 0)) (PreH14 : (retval = 0)) (PreH15 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) propagation_result )) (PreH16 : (propagation_caller_frame Mcur propagation_result )) (PreH17 : (minisat_propagation_reuse_live Mcur propagation_result )) (PreH18 : (msolver_seed_shadow propagation_result )) (PreH19 : ((mt_qhead ((ms_core (propagation_result)))) = (ms_qtail (propagation_result)))) (PreH20 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH21 : (solver_search_reuse M Mcur )) (PreH22 : (solver_propagation_inv n F A_arr (PropagationStable (A_inst)) Mcur )) (PreH23 : (msolver_seed_shadow Mcur )) (PreH24 : ((ms_model (Mcur)) = (@nil Z))) (PreH25 : (msat_fp32_positive_finite (ms_cla_decay (Mcur)) )) (PreH26 : (0 <= conflict_count_value)),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mstable)))) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13248,7 +15712,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_search_safety_wit_18 :=
+Definition solver_search_safety_wit_21 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (Mstable: msolver) (Mclean: msolver) (search_levels: Z) (conflictC: Z) (nof_conflicts_p_v: Z) (nof_learnts_p_v: Z) (random_var_freq_p_v: fp64)  (PreH1 : (0 <= conflictC)) (PreH2 : ((ms_cap (Mclean)) = (ms_cap (M)))) (PreH3 : (solver_search_reuse M Mclean )) (PreH4 : (msolver_inv n F A_arr A_inst Mclean )) (PreH5 : ((mt_qhead ((ms_core (Mclean)))) = (ms_qtail (Mclean)))) (PreH6 : ((ms_capacity_root_propagation_pending (Mclean)) = 0)) (PreH7 : (msolver_seed_shadow Mclean )) (PreH8 : ((ms_model (Mclean)) = (@nil Z))) (PreH9 : (msat_fp32_positive_finite (ms_cla_decay (Mclean)) )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mclean)))
@@ -13276,7 +15740,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_search_safety_wit_19 :=
+Definition solver_search_safety_wit_22 :=
 (
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (Mstable: msolver) (Mclean: msolver) (search_levels: Z) (conflictC: Z) (nof_conflicts_p_v: Z) (nof_learnts_p_v: Z) (random_var_freq_p_v: fp64) (p: Z) (retval: Z)  (PreH1 : (retval = ((@Zlength Z) ((db_words ((ms_learnt (Mclean)))))))) (PreH2 : (nof_learnts_p_v >= 0)) (PreH3 : (0 <= conflictC)) (PreH4 : ((ms_cap (Mclean)) = (ms_cap (M)))) (PreH5 : (solver_search_reuse M Mclean )) (PreH6 : (msolver_inv n F A_arr A_inst Mclean )) (PreH7 : ((mt_qhead ((ms_core (Mclean)))) = (ms_qtail (Mclean)))) (PreH8 : ((ms_capacity_root_propagation_pending (Mclean)) = 0)) (PreH9 : (msolver_seed_shadow Mclean )) (PreH10 : ((ms_model (Mclean)) = (@nil Z))) (PreH11 : (msat_fp32_positive_finite (ms_cla_decay (Mclean)) )),
   (Vecp.rep_ptr &((s)  # "solver_t" ->ₛ "learnts") p (db_words ((ms_learnt (Mclean)))) )
@@ -13332,7 +15796,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   &&  “ ((INT_MIN) <= (retval - (ms_qtail (Mclean)) )) ”
 ).
 
-Definition solver_search_safety_wit_19_split_goal_1 :=
+Definition solver_search_safety_wit_22_split_goal_1 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (Mstable: msolver) (Mclean: msolver) (search_levels: Z) (conflictC: Z) (nof_conflicts_p_v: Z) (nof_learnts_p_v: Z) (random_var_freq_p_v: fp64) (p: Z) (retval: Z)  (PreH1 : (retval = ((@Zlength Z) ((db_words ((ms_learnt (Mclean)))))))) (PreH2 : (nof_learnts_p_v >= 0)) (PreH3 : (0 <= conflictC)) (PreH4 : ((ms_cap (Mclean)) = (ms_cap (M)))) (PreH5 : (solver_search_reuse M Mclean )) (PreH6 : (msolver_inv n F A_arr A_inst Mclean )) (PreH7 : ((mt_qhead ((ms_core (Mclean)))) = (ms_qtail (Mclean)))) (PreH8 : ((ms_capacity_root_propagation_pending (Mclean)) = 0)) (PreH9 : (msolver_seed_shadow Mclean )) (PreH10 : ((ms_model (Mclean)) = (@nil Z))) (PreH11 : (msat_fp32_positive_finite (ms_cla_decay (Mclean)) )),
   (Vecp.rep_ptr &((s)  # "solver_t" ->ₛ "learnts") p (db_words ((ms_learnt (Mclean)))) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13359,7 +15823,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   “ ((retval - (ms_qtail (Mclean)) ) <= INT_MAX) ”
 .
 
-Definition solver_search_safety_wit_19_split_goal_2 :=
+Definition solver_search_safety_wit_22_split_goal_2 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (Mstable: msolver) (Mclean: msolver) (search_levels: Z) (conflictC: Z) (nof_conflicts_p_v: Z) (nof_learnts_p_v: Z) (random_var_freq_p_v: fp64) (p: Z) (retval: Z)  (PreH1 : (retval = ((@Zlength Z) ((db_words ((ms_learnt (Mclean)))))))) (PreH2 : (nof_learnts_p_v >= 0)) (PreH3 : (0 <= conflictC)) (PreH4 : ((ms_cap (Mclean)) = (ms_cap (M)))) (PreH5 : (solver_search_reuse M Mclean )) (PreH6 : (msolver_inv n F A_arr A_inst Mclean )) (PreH7 : ((mt_qhead ((ms_core (Mclean)))) = (ms_qtail (Mclean)))) (PreH8 : ((ms_capacity_root_propagation_pending (Mclean)) = 0)) (PreH9 : (msolver_seed_shadow Mclean )) (PreH10 : ((ms_model (Mclean)) = (@nil Z))) (PreH11 : (msat_fp32_positive_finite (ms_cla_decay (Mclean)) )),
   (Vecp.rep_ptr &((s)  # "solver_t" ->ₛ "learnts") p (db_words ((ms_learnt (Mclean)))) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -13386,7 +15850,43 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   “ ((INT_MIN) <= (retval - (ms_qtail (Mclean)) )) ”
 .
 
-Definition solver_search_safety_wit_20 :=
+Definition solver_search_safety_wit_23 :=
+forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (Mstable: msolver) (Mclean: msolver) (search_levels: Z) (Mdb: msolver) (activity_ptr: Z) (assigns_select: Z) (orderpos_ptr: Z) (conflictC: Z) (nof_conflicts_p_v: Z) (nof_learnts_p_v: Z) (random_var_freq_p_v: fp64) (seed_shadow: Z)  (PreH1 : (1 <= seed_shadow)) (PreH2 : (seed_shadow <= 2147483646)) (PreH3 : (fp64_eq (ms_random_seed (Mdb)) (Z_to_fp64 (seed_shadow)))) (PreH4 : (msolver_inv n F A_arr A_inst Mdb )) (PreH5 : ((mt_qhead ((ms_core (Mdb)))) = (ms_qtail (Mdb)))) (PreH6 : (order_select_pre (ms_size (Mdb)) (ms_order (Mdb)) (ms_orderpos (Mdb)) (mt_assigns ((ms_core (Mdb)))) (mt_trail ((ms_core (Mdb)))) (mt_qhead ((ms_core (Mdb)))) )) (PreH7 : (0 <= conflictC)) (PreH8 : ((ms_cap (Mdb)) = (ms_cap (M)))) (PreH9 : (solver_search_reuse M Mdb )) (PreH10 : (msolver_inv n F A_arr A_inst Mdb )) (PreH11 : ((mt_qhead ((ms_core (Mdb)))) = (ms_qtail (Mdb)))) (PreH12 : ((ms_capacity_root_propagation_pending (Mdb)) = 0)) (PreH13 : (msolver_seed_shadow Mdb )) (PreH14 : ((ms_model (Mdb)) = (@nil Z))) (PreH15 : (msat_fp32_positive_finite (ms_cla_decay (Mdb)) )),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> (ms_size (Mdb)))
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> (ms_random_seed (Mdb)))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "decisions")) # UInt64  |-> (stats_decisions ((ms_stats (Mdb)))))
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (DoubleArray.seg activity_ptr 0 (ms_size (Mdb)) (ms_activity (Mdb)) )
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_select)
+  **  (CharArray.seg assigns_select 0 (ms_size (Mdb)) (mt_assigns ((ms_core (Mdb)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  (IntArray.seg orderpos_ptr 0 (ms_size (Mdb)) (ms_orderpos (Mdb)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") (ms_order (Mdb)) )
+  **  ((( &( "levels" ) )) # Ptr  |-> search_levels)
+  **  (solver_search_order_frame_at s Mdb search_levels activity_ptr assigns_select orderpos_ptr search_wl )
+  **  ((( &( "conflictC" ) )) # UInt64  |-> conflictC)
+  **  (Veci.rep ( &( "learnt_clause" ) ) learnt_words )
+  **  ((( &( "nof_conflicts" ) )) # Int  |-> nof_conflicts_p_v)
+  **  ((( &( "nof_learnts" ) )) # Int  |-> nof_learnts_p_v)
+  **  ((( &( "random_var_freq" ) )) # Double  |-> random_var_freq_p_v)
+  **  ((( &( "var_decay" ) )) # Double  |->_)
+  **  ((( &( "clause_decay" ) )) # Double  |->_)
+  **  ((( &( "confl" ) )) # Ptr  |->_)
+  **  ((( &( "next" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_search_safety_wit_24 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (Mstable: msolver) (Mclean: msolver) (search_levels: Z) (Mdb: msolver) (select_seed_shadow: Z) (order_now: (@list Z)) (orderpos_now: (@list Z)) (seed_now: fp64) (seed_shadow_now: Z) (Mselected: msolver) (orderpos_after: (@list Z)) (order_after: (@list Z)) (stats_after: (@list Z)) (seed_after: fp64) (values_ptr: Z) (conflictC: Z) (nof_conflicts_p_v: Z) (nof_learnts_p_v: Z) (random_var_freq_p_v: fp64) (retval: Z)  (PreH1 : (solver_search_model_ready n F A_arr A_inst Mselected )) (PreH2 : (retval = (-1))) (PreH3 : ((ms_cap (Mselected)) = (ms_cap (M)))) (PreH4 : (solver_search_reuse M Mselected )) (PreH5 : (solver_search_select_transition n F A_arr A_inst Mdb retval orderpos_after order_after seed_after stats_after Mselected )) (PreH6 : (msat_fp32_positive_finite (ms_cla_decay (Mselected)) )) (PreH7 : (order_select_post (ms_size (Mdb)) retval (ms_order (Mdb)) order_now orderpos_now (mt_assigns ((ms_core (Mdb)))) (mt_trail ((ms_core (Mdb)))) (mt_qhead ((ms_core (Mdb)))) )) (PreH8 : (fp64_eq seed_now (Z_to_fp64 (seed_shadow_now)))) (PreH9 : (1 <= seed_shadow_now)) (PreH10 : (seed_shadow_now <= 2147483646)) (PreH11 : (1 <= select_seed_shadow)) (PreH12 : (select_seed_shadow <= 2147483646)) (PreH13 : (fp64_eq (ms_random_seed (Mdb)) (Z_to_fp64 (select_seed_shadow)))) (PreH14 : (msolver_inv n F A_arr A_inst Mdb )) (PreH15 : ((mt_qhead ((ms_core (Mdb)))) = (ms_qtail (Mdb)))) (PreH16 : (order_select_pre (ms_size (Mdb)) (ms_order (Mdb)) (ms_orderpos (Mdb)) (mt_assigns ((ms_core (Mdb)))) (mt_trail ((ms_core (Mdb)))) (mt_qhead ((ms_core (Mdb)))) )) (PreH17 : (0 <= conflictC)) (PreH18 : ((ms_cap (Mdb)) = (ms_cap (M)))) (PreH19 : (solver_search_reuse M Mdb )) (PreH20 : (msolver_inv n F A_arr A_inst Mdb )) (PreH21 : ((mt_qhead ((ms_core (Mdb)))) = (ms_qtail (Mdb)))) (PreH22 : ((ms_capacity_root_propagation_pending (Mdb)) = 0)) (PreH23 : (msolver_seed_shadow Mdb )) (PreH24 : ((ms_model (Mdb)) = (@nil Z))) (PreH25 : (msat_fp32_positive_finite (ms_cla_decay (Mdb)) )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "values" ) )) # Ptr  |-> values_ptr)
@@ -13419,7 +15919,7 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_search_safety_wit_21 :=
+Definition solver_search_safety_wit_25 :=
 forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (Mstable: msolver) (Mclean: msolver) (Mdb: msolver) (Mselected: msolver) (values_ptr: Z) (model_words: (@list Z)) (i: Z) (levels: Z) (nof_conflicts_p_v: Z) (nof_learnts_p_v: Z)  (PreH1 : (i < n)) (PreH2 : ((ms_cap (Mselected)) = (ms_cap (M)))) (PreH3 : (solver_search_reuse M Mselected )) (PreH4 : (solver_search_model_ready n F A_arr A_inst Mselected )) (PreH5 : ((ms_size (Mselected)) = n)) (PreH6 : (0 <= n)) (PreH7 : ((2 * n ) <= INT_MAX)) (PreH8 : (model_copy_progress n Mselected model_words i )) (PreH9 : (((@Zlength Z) (model_words)) = i)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)),
   (Veci.rep &((s)  # "solver_t" ->ₛ "model") ((@app Z) (model_words) (((@cons Z) ((Znth i (mt_assigns ((ms_core (Mselected)))) 0)) ((@nil Z))))) )
   **  (CharArray.full values_ptr n (mt_assigns ((ms_core (Mselected)))) )
@@ -13450,6 +15950,39 @@ forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list l
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_search_safety_wit_26 :=
+forall (search_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (A_inst: (@list literal)) (M: msolver) (s: Z) (Mcur: msolver) (learnt_words: (@list Z)) (propagation_result: msolver) (Mstable: msolver) (Mclean: msolver) (Mdb: msolver) (Mselected: msolver) (values_ptr: Z) (model_words: (@list Z)) (i: Z) (levels: Z) (nof_conflicts_p_v: Z) (nof_learnts_p_v: Z)  (PreH1 : (i < n)) (PreH2 : ((ms_cap (Mselected)) = (ms_cap (M)))) (PreH3 : (solver_search_reuse M Mselected )) (PreH4 : (solver_search_model_ready n F A_arr A_inst Mselected )) (PreH5 : ((ms_size (Mselected)) = n)) (PreH6 : (0 <= n)) (PreH7 : ((2 * n ) <= INT_MAX)) (PreH8 : (model_copy_progress n Mselected model_words i )) (PreH9 : (((@Zlength Z) (model_words)) = i)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "model") ((@app Z) (model_words) (((@cons Z) ((Znth i (mt_assigns ((ms_core (Mselected)))) 0)) ((@nil Z))))) )
+  **  (CharArray.full values_ptr n (mt_assigns ((ms_core (Mselected)))) )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "values" ) )) # Ptr  |-> values_ptr)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> values_ptr)
+  **  (solver_char_tail values_ptr n (ms_cap (Mselected)) )
+  **  (Veci.rep ( &( "learnt_clause" ) ) learnt_words )
+  **  ((( &( "levels" ) )) # Ptr  |-> levels)
+  **  (solver_model_copy_frame_at s Mselected levels search_wl )
+  **  ((( &( "nof_conflicts" ) )) # Int  |-> nof_conflicts_p_v)
+  **  ((( &( "nof_learnts" ) )) # Int  |-> nof_learnts_p_v)
+  **  ((( &( "random_var_freq" ) )) # Double  |->_)
+  **  ((( &( "var_decay" ) )) # Double  |->_)
+  **  ((( &( "clause_decay" ) )) # Double  |->_)
+  **  ((( &( "conflictC" ) )) # UInt64  |->_)
+  **  ((( &( "confl" ) )) # Ptr  |->_)
+  **  ((( &( "next" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_search_entail_wit_1 :=
@@ -26246,8 +28779,9 @@ forall (retval: Z) (retval_2: Z)  (PreH1 : (0 < retval_2)) (PreH2 : ((retval_2 %
   **  ((&((retval)  # "solver_t" ->ₛ "stats" .ₛ "max_literals")) # UInt64  |->_)
   **  ((&((retval)  # "solver_t" ->ₛ "stats" .ₛ "tot_literals")) # UInt64  |->_)
 |--
-  “ ((signed_last_nbits ((2 * (2^1) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((2 * (2^1) )) (32))) ”
+  “ ((Z.shiftl 2 1) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 2 1)) ”
+  &&  “ (0 <= 2) ”
   &&  “ (1 <= 31) ”
   &&  “ (0 <= 1) ”
 .
@@ -28169,8 +30703,6 @@ forall (initial_binary: Z) (s: Z) ,
   &&  (solver_rep_growable s M )
 ).
 
-(*----- Function solver_delete -----*)
-
 (*----- Function solver_addclause -----*)
 
 Definition solver_addclause_safety_wit_1 :=
@@ -28219,7 +30751,7 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
 
 Definition solver_addclause_safety_wit_3 :=
 forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (k: Z) (pre: (@list Z)) (suf: (@list Z)) (rest2: (@list Z)) (arr: (@list Z)) (p: Z) (junk: Z) (i: Z) (j: Z) (l: Z) (maxvar: Z)  (PreH1 : (0 <= p)) (PreH2 : (p < ((@Zlength Z) (ac_input)))) (PreH3 : (((@Zlength Z) (arr)) = ((@Zlength Z) (ac_input)))) (PreH4 : (1 <= p)) (PreH5 : (p <= k)) (PreH6 : (((@Zlength Z) (pre)) = p)) (PreH7 : (((@Zlength Z) (((@app Z) (pre) (((@cons Z) (junk) (((@app Z) (suf) (rest2)))))))) = ((@Zlength Z) (ac_input)))) (PreH8 : (0 <= (p - 1 ))) (PreH9 : ((p - 1 ) < ((@Zlength Z) (ac_input)))) (PreH10 : (p < ((@Zlength Z) (ac_input)))) (PreH11 : (((@Zlength Z) (arr)) = ((@Zlength Z) (ac_input)))) (PreH12 : ((Znth (p - 1 ) arr 0) > l)) (PreH13 : (0 < p)) (PreH14 : (j > begin)) (PreH15 : (((@Zlength Z) ((mt_lim ((ms_core (ac_M)))))) = 0)) (PreH16 : (0 <= p)) (PreH17 : (p <= k)) (PreH18 : (p < ((@Zlength Z) (ac_input)))) (PreH19 : (((@Zlength Z) (pre)) = p)) (PreH20 : (((@Zlength Z) (((@app Z) (pre) (suf)))) = k)) (PreH21 : (((@Zlength Z) (((@app Z) (pre) (((@cons Z) (junk) (((@app Z) (suf) (rest2)))))))) = ((@Zlength Z) (ac_input)))) (PreH22 : (((@Zlength Z) (arr)) = ((@Zlength Z) (ac_input)))) (PreH23 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH24 : (i = (begin + (k * sizeof(INT))))) (PreH25 : (j = (begin + (p * sizeof(INT))))) (PreH26 : (addclause_sort_inner_inv l ((@app Z) (pre) (suf)) pre suf )) (PreH27 : (addclause_sort_outer_inv ac_n maxvar ac_input ((@app Z) (pre) (suf)) ((@cons Z) (l) (rest2)) )) (PreH28 : ((lit_var_c (l)) <= maxvar)) (PreH29 : (0 <= maxvar)) (PreH30 : (maxvar < ac_n)) (PreH31 : (0 <= ac_n)) (PreH32 : (ac_n <= (Z.max ((ms_cap (ac_M))) ((INT_MAX ÷ 4 ))))) (PreH33 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)) (PreH34 : ((2 * (ms_cap (ac_M)) ) <= INT_MAX)) (PreH35 : (solver_shape ac_M )) (PreH36 : (solver_support_inv (ms_size (ac_M)) ac_F ac_A_arr ac_A_inst 0 ac_M )) (PreH37 : ((ms_capacity_root_propagation_pending (ac_M)) = 0)) (PreH38 : (msolver_seed_shadow ac_M )) (PreH39 : (arr = ((@app Z) (pre) (((@cons Z) (junk) (((@app Z) (suf) (rest2)))))))),
-  (IntArray.full begin ((@Zlength Z) (ac_input)) arr )
+  (IntArray.full begin ((@Zlength Z) (ac_input)) ((@replace_Znth Z) (p) ((Znth (p + (-1) ) arr 0)) (arr)) )
   **  ((( &( "begin" ) )) # Ptr  |-> begin)
   **  ((( &( "j" ) )) # Ptr  |-> (begin + (p * sizeof(INT))))
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -28240,6 +30772,70 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
 .
 
 Definition solver_addclause_safety_wit_4 :=
+forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (k: Z) (pre: (@list Z)) (suf: (@list Z)) (rest2: (@list Z)) (arr: (@list Z)) (p: Z) (junk: Z) (i: Z) (j: Z) (l: Z) (maxvar: Z)  (PreH1 : (0 <= p)) (PreH2 : (p < ((@Zlength Z) (ac_input)))) (PreH3 : (((@Zlength Z) (arr)) = ((@Zlength Z) (ac_input)))) (PreH4 : (1 <= p)) (PreH5 : (p <= k)) (PreH6 : (((@Zlength Z) (pre)) = p)) (PreH7 : (((@Zlength Z) (((@app Z) (pre) (((@cons Z) (junk) (((@app Z) (suf) (rest2)))))))) = ((@Zlength Z) (ac_input)))) (PreH8 : (0 <= (p - 1 ))) (PreH9 : ((p - 1 ) < ((@Zlength Z) (ac_input)))) (PreH10 : (p < ((@Zlength Z) (ac_input)))) (PreH11 : (((@Zlength Z) (arr)) = ((@Zlength Z) (ac_input)))) (PreH12 : ((Znth (p - 1 ) arr 0) > l)) (PreH13 : (0 < p)) (PreH14 : (j > begin)) (PreH15 : (((@Zlength Z) ((mt_lim ((ms_core (ac_M)))))) = 0)) (PreH16 : (0 <= p)) (PreH17 : (p <= k)) (PreH18 : (p < ((@Zlength Z) (ac_input)))) (PreH19 : (((@Zlength Z) (pre)) = p)) (PreH20 : (((@Zlength Z) (((@app Z) (pre) (suf)))) = k)) (PreH21 : (((@Zlength Z) (((@app Z) (pre) (((@cons Z) (junk) (((@app Z) (suf) (rest2)))))))) = ((@Zlength Z) (ac_input)))) (PreH22 : (((@Zlength Z) (arr)) = ((@Zlength Z) (ac_input)))) (PreH23 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH24 : (i = (begin + (k * sizeof(INT))))) (PreH25 : (j = (begin + (p * sizeof(INT))))) (PreH26 : (addclause_sort_inner_inv l ((@app Z) (pre) (suf)) pre suf )) (PreH27 : (addclause_sort_outer_inv ac_n maxvar ac_input ((@app Z) (pre) (suf)) ((@cons Z) (l) (rest2)) )) (PreH28 : ((lit_var_c (l)) <= maxvar)) (PreH29 : (0 <= maxvar)) (PreH30 : (maxvar < ac_n)) (PreH31 : (0 <= ac_n)) (PreH32 : (ac_n <= (Z.max ((ms_cap (ac_M))) ((INT_MAX ÷ 4 ))))) (PreH33 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)) (PreH34 : ((2 * (ms_cap (ac_M)) ) <= INT_MAX)) (PreH35 : (solver_shape ac_M )) (PreH36 : (solver_support_inv (ms_size (ac_M)) ac_F ac_A_arr ac_A_inst 0 ac_M )) (PreH37 : ((ms_capacity_root_propagation_pending (ac_M)) = 0)) (PreH38 : (msolver_seed_shadow ac_M )) (PreH39 : (arr = ((@app Z) (pre) (((@cons Z) (junk) (((@app Z) (suf) (rest2)))))))),
+  (IntArray.full begin ((@Zlength Z) (ac_input)) arr )
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  ((( &( "j" ) )) # Ptr  |-> (begin + (p * sizeof(INT))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "endvar" ) )) # Ptr  |-> endvar)
+  **  ((( &( "i" ) )) # Ptr  |-> i)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "maxvar" ) )) # Int  |-> maxvar)
+  **  (solver_rep_growable s ac_M )
+  **  ((( &( "values" ) )) # Ptr  |->_)
+  **  ((( &( "last" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_addclause_safety_wit_5 :=
+forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (k: Z) (pre: (@list Z)) (suf: (@list Z)) (rest2: (@list Z)) (arr: (@list Z)) (p: Z) (junk: Z) (i: Z) (j: Z) (l: Z) (maxvar: Z)  (PreH1 : (0 <= p)) (PreH2 : (p < ((@Zlength Z) (ac_input)))) (PreH3 : (((@Zlength Z) (arr)) = ((@Zlength Z) (ac_input)))) (PreH4 : (j <= begin)) (PreH5 : (((@Zlength Z) ((mt_lim ((ms_core (ac_M)))))) = 0)) (PreH6 : (0 <= p)) (PreH7 : (p <= k)) (PreH8 : (p < ((@Zlength Z) (ac_input)))) (PreH9 : (((@Zlength Z) (pre)) = p)) (PreH10 : (((@Zlength Z) (((@app Z) (pre) (suf)))) = k)) (PreH11 : (((@Zlength Z) (((@app Z) (pre) (((@cons Z) (junk) (((@app Z) (suf) (rest2)))))))) = ((@Zlength Z) (ac_input)))) (PreH12 : (((@Zlength Z) (arr)) = ((@Zlength Z) (ac_input)))) (PreH13 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH14 : (i = (begin + (k * sizeof(INT))))) (PreH15 : (j = (begin + (p * sizeof(INT))))) (PreH16 : (addclause_sort_inner_inv l ((@app Z) (pre) (suf)) pre suf )) (PreH17 : (addclause_sort_outer_inv ac_n maxvar ac_input ((@app Z) (pre) (suf)) ((@cons Z) (l) (rest2)) )) (PreH18 : ((lit_var_c (l)) <= maxvar)) (PreH19 : (0 <= maxvar)) (PreH20 : (maxvar < ac_n)) (PreH21 : (0 <= ac_n)) (PreH22 : (ac_n <= (Z.max ((ms_cap (ac_M))) ((INT_MAX ÷ 4 ))))) (PreH23 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)) (PreH24 : ((2 * (ms_cap (ac_M)) ) <= INT_MAX)) (PreH25 : (solver_shape ac_M )) (PreH26 : (solver_support_inv (ms_size (ac_M)) ac_F ac_A_arr ac_A_inst 0 ac_M )) (PreH27 : ((ms_capacity_root_propagation_pending (ac_M)) = 0)) (PreH28 : (msolver_seed_shadow ac_M )) (PreH29 : (arr = ((@app Z) (pre) (((@cons Z) (junk) (((@app Z) (suf) (rest2)))))))),
+  (IntArray.full begin ((@Zlength Z) (ac_input)) ((@replace_Znth Z) (p) (l) (arr)) )
+  **  ((( &( "j" ) )) # Ptr  |-> (begin + (p * sizeof(INT))))
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "endvar" ) )) # Ptr  |-> endvar)
+  **  ((( &( "i" ) )) # Ptr  |-> i)
+  **  ((( &( "maxvar" ) )) # Int  |-> maxvar)
+  **  (solver_rep_growable s ac_M )
+  **  ((( &( "values" ) )) # Ptr  |->_)
+  **  ((( &( "last" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_addclause_safety_wit_6 :=
+forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (k: Z) (pre: (@list Z)) (suf: (@list Z)) (rest2: (@list Z)) (arr: (@list Z)) (p: Z) (junk: Z) (i: Z) (j: Z) (l: Z) (maxvar: Z)  (PreH1 : (0 <= p)) (PreH2 : (p < ((@Zlength Z) (ac_input)))) (PreH3 : (((@Zlength Z) (arr)) = ((@Zlength Z) (ac_input)))) (PreH4 : ((Znth (p - 1 ) arr 0) <= l)) (PreH5 : (0 < p)) (PreH6 : (j > begin)) (PreH7 : (((@Zlength Z) ((mt_lim ((ms_core (ac_M)))))) = 0)) (PreH8 : (0 <= p)) (PreH9 : (p <= k)) (PreH10 : (p < ((@Zlength Z) (ac_input)))) (PreH11 : (((@Zlength Z) (pre)) = p)) (PreH12 : (((@Zlength Z) (((@app Z) (pre) (suf)))) = k)) (PreH13 : (((@Zlength Z) (((@app Z) (pre) (((@cons Z) (junk) (((@app Z) (suf) (rest2)))))))) = ((@Zlength Z) (ac_input)))) (PreH14 : (((@Zlength Z) (arr)) = ((@Zlength Z) (ac_input)))) (PreH15 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH16 : (i = (begin + (k * sizeof(INT))))) (PreH17 : (j = (begin + (p * sizeof(INT))))) (PreH18 : (addclause_sort_inner_inv l ((@app Z) (pre) (suf)) pre suf )) (PreH19 : (addclause_sort_outer_inv ac_n maxvar ac_input ((@app Z) (pre) (suf)) ((@cons Z) (l) (rest2)) )) (PreH20 : ((lit_var_c (l)) <= maxvar)) (PreH21 : (0 <= maxvar)) (PreH22 : (maxvar < ac_n)) (PreH23 : (0 <= ac_n)) (PreH24 : (ac_n <= (Z.max ((ms_cap (ac_M))) ((INT_MAX ÷ 4 ))))) (PreH25 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)) (PreH26 : ((2 * (ms_cap (ac_M)) ) <= INT_MAX)) (PreH27 : (solver_shape ac_M )) (PreH28 : (solver_support_inv (ms_size (ac_M)) ac_F ac_A_arr ac_A_inst 0 ac_M )) (PreH29 : ((ms_capacity_root_propagation_pending (ac_M)) = 0)) (PreH30 : (msolver_seed_shadow ac_M )) (PreH31 : (arr = ((@app Z) (pre) (((@cons Z) (junk) (((@app Z) (suf) (rest2)))))))),
+  (IntArray.full begin ((@Zlength Z) (ac_input)) ((@replace_Znth Z) (p) (l) (arr)) )
+  **  ((( &( "j" ) )) # Ptr  |-> (begin + (p * sizeof(INT))))
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "endvar" ) )) # Ptr  |-> endvar)
+  **  ((( &( "i" ) )) # Ptr  |-> i)
+  **  ((( &( "maxvar" ) )) # Int  |-> maxvar)
+  **  (solver_rep_growable s ac_M )
+  **  ((( &( "values" ) )) # Ptr  |->_)
+  **  ((( &( "last" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_addclause_safety_wit_7 :=
 (
 forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (sorted: (@list Z)) (rest: (@list Z)) (k: Z) (i: Z) (maxvar: Z)  (PreH1 : (i >= endvar)) (PreH2 : (((@Zlength Z) ((mt_lim ((ms_core (ac_M)))))) = 0)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (ac_input)))) (PreH5 : (1 <= ((@Zlength Z) (ac_input)))) (PreH6 : (((@Zlength Z) (sorted)) = k)) (PreH7 : (((@Zlength Z) (((@app Z) (sorted) (rest)))) = ((@Zlength Z) (ac_input)))) (PreH8 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH9 : (i = (begin + (k * sizeof(INT))))) (PreH10 : (addclause_sort_outer_inv ac_n maxvar ac_input sorted rest )) (PreH11 : (0 <= ac_n)) (PreH12 : (ac_n <= (Z.max ((ms_cap (ac_M))) ((INT_MAX ÷ 4 ))))) (PreH13 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)) (PreH14 : ((2 * (ms_cap (ac_M)) ) <= INT_MAX)) (PreH15 : (solver_shape ac_M )) (PreH16 : (solver_support_inv (ms_size (ac_M)) ac_F ac_A_arr ac_A_inst 0 ac_M )) (PreH17 : ((ms_capacity_root_propagation_pending (ac_M)) = 0)) (PreH18 : (msolver_seed_shadow ac_M )),
   ((( &( "s" ) )) # Ptr  |-> s)
@@ -28281,7 +30877,7 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
   &&  “ ((INT_MIN) <= (maxvar + 1 )) ”
 ).
 
-Definition solver_addclause_safety_wit_4_split_goal_1 :=
+Definition solver_addclause_safety_wit_7_split_goal_1 :=
 forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (sorted: (@list Z)) (rest: (@list Z)) (k: Z) (i: Z) (maxvar: Z)  (PreH1 : (i >= endvar)) (PreH2 : (((@Zlength Z) ((mt_lim ((ms_core (ac_M)))))) = 0)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (ac_input)))) (PreH5 : (1 <= ((@Zlength Z) (ac_input)))) (PreH6 : (((@Zlength Z) (sorted)) = k)) (PreH7 : (((@Zlength Z) (((@app Z) (sorted) (rest)))) = ((@Zlength Z) (ac_input)))) (PreH8 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH9 : (i = (begin + (k * sizeof(INT))))) (PreH10 : (addclause_sort_outer_inv ac_n maxvar ac_input sorted rest )) (PreH11 : (0 <= ac_n)) (PreH12 : (ac_n <= (Z.max ((ms_cap (ac_M))) ((INT_MAX ÷ 4 ))))) (PreH13 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)) (PreH14 : ((2 * (ms_cap (ac_M)) ) <= INT_MAX)) (PreH15 : (solver_shape ac_M )) (PreH16 : (solver_support_inv (ms_size (ac_M)) ac_F ac_A_arr ac_A_inst 0 ac_M )) (PreH17 : ((ms_capacity_root_propagation_pending (ac_M)) = 0)) (PreH18 : (msolver_seed_shadow ac_M )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "begin" ) )) # Ptr  |-> begin)
@@ -28301,7 +30897,7 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
   “ ((maxvar + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_addclause_safety_wit_4_split_goal_2 :=
+Definition solver_addclause_safety_wit_7_split_goal_2 :=
 forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (sorted: (@list Z)) (rest: (@list Z)) (k: Z) (i: Z) (maxvar: Z)  (PreH1 : (i >= endvar)) (PreH2 : (((@Zlength Z) ((mt_lim ((ms_core (ac_M)))))) = 0)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (ac_input)))) (PreH5 : (1 <= ((@Zlength Z) (ac_input)))) (PreH6 : (((@Zlength Z) (sorted)) = k)) (PreH7 : (((@Zlength Z) (((@app Z) (sorted) (rest)))) = ((@Zlength Z) (ac_input)))) (PreH8 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH9 : (i = (begin + (k * sizeof(INT))))) (PreH10 : (addclause_sort_outer_inv ac_n maxvar ac_input sorted rest )) (PreH11 : (0 <= ac_n)) (PreH12 : (ac_n <= (Z.max ((ms_cap (ac_M))) ((INT_MAX ÷ 4 ))))) (PreH13 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)) (PreH14 : ((2 * (ms_cap (ac_M)) ) <= INT_MAX)) (PreH15 : (solver_shape ac_M )) (PreH16 : (solver_support_inv (ms_size (ac_M)) ac_F ac_A_arr ac_A_inst 0 ac_M )) (PreH17 : ((ms_capacity_root_propagation_pending (ac_M)) = 0)) (PreH18 : (msolver_seed_shadow ac_M )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "begin" ) )) # Ptr  |-> begin)
@@ -28321,7 +30917,7 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
   “ ((INT_MIN) <= (maxvar + 1 )) ”
 .
 
-Definition solver_addclause_safety_wit_5 :=
+Definition solver_addclause_safety_wit_8 :=
 forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (sorted: (@list Z)) (rest: (@list Z)) (k: Z) (i: Z) (maxvar: Z)  (PreH1 : (i >= endvar)) (PreH2 : (((@Zlength Z) ((mt_lim ((ms_core (ac_M)))))) = 0)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Z) (ac_input)))) (PreH5 : (1 <= ((@Zlength Z) (ac_input)))) (PreH6 : (((@Zlength Z) (sorted)) = k)) (PreH7 : (((@Zlength Z) (((@app Z) (sorted) (rest)))) = ((@Zlength Z) (ac_input)))) (PreH8 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH9 : (i = (begin + (k * sizeof(INT))))) (PreH10 : (addclause_sort_outer_inv ac_n maxvar ac_input sorted rest )) (PreH11 : (0 <= ac_n)) (PreH12 : (ac_n <= (Z.max ((ms_cap (ac_M))) ((INT_MAX ÷ 4 ))))) (PreH13 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)) (PreH14 : ((2 * (ms_cap (ac_M)) ) <= INT_MAX)) (PreH15 : (solver_shape ac_M )) (PreH16 : (solver_support_inv (ms_size (ac_M)) ac_F ac_A_arr ac_A_inst 0 ac_M )) (PreH17 : ((ms_capacity_root_propagation_pending (ac_M)) = 0)) (PreH18 : (msolver_seed_shadow ac_M )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "begin" ) )) # Ptr  |-> begin)
@@ -28342,7 +30938,7 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_addclause_safety_wit_6 :=
+Definition solver_addclause_safety_wit_9 :=
 forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (sortedf: (@list Z)) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (k: Z) (q: Z) (last: Z) (i: Z) (j: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval = (lit_sign_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH3 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH4 : (0 <= k)) (PreH5 : (k < ((@Zlength Z) (ac_input)))) (PreH6 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH7 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH8 : (lit_wf_c (ms_size (Mnew)) ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) )) (PreH9 : (0 <= ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) (PreH10 : (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) <= INT_MAX)) (PreH11 : (0 <= (lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))))) (PreH12 : ((lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) < (ms_size (Mnew)))) (PreH13 : (i < endvar)) (PreH14 : (1 <= ((@Zlength Z) (ac_input)))) (PreH15 : (0 <= k)) (PreH16 : (k <= ((@Zlength Z) (ac_input)))) (PreH17 : (0 <= q)) (PreH18 : (q <= k)) (PreH19 : (((@Zlength Z) (kept)) = q)) (PreH20 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH21 : ((@Permutation Z) sortedf ac_input )) (PreH22 : (sorted_le sortedf )) (PreH23 : (addclause_prefix_equiv ac_F ((@sublist Z) (0) (k) (sortedf)) kept )) (PreH24 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH25 : (tail = ((@sublist Z) (q) (((@Zlength Z) (ac_input))) (sortedf)))) (PreH26 : (all_ge last ((@sublist Z) (k) (((@Zlength Z) (ac_input))) (sortedf)) )) (PreH27 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH28 : (i = (begin + (k * sizeof(INT))))) (PreH29 : (j = (begin + (q * sizeof(INT))))) (PreH30 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH31 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH32 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH33 : (solver_shape Mnew )) (PreH34 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH35 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH36 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH37 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH38 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH39 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH40 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH41 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH42 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH43 : (msolver_seed_shadow Mnew )) (PreH44 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
   (IntArray.seg begin 0 ((@Zlength Z) (ac_input)) ((@app Z) (kept) (tail)) )
   **  ((( &( "sig" ) )) # Char  |-> 0)
@@ -28364,11 +30960,11 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
   **  ((( &( "true" ) )) # Int  |-> 1)
   **  ((( &( "false" ) )) # Int  |-> 0)
 |--
-  “ ((0 + (0 - 1 ) ) <= 127) ”
-  &&  “ ((-128) <= (0 + (0 - 1 ) )) ”
+  “ ((0 + (0 - 1 ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (0 + (0 - 1 ) )) ”
 .
 
-Definition solver_addclause_safety_wit_7 :=
+Definition solver_addclause_safety_wit_10 :=
 forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (sortedf: (@list Z)) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (k: Z) (q: Z) (last: Z) (i: Z) (j: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval = (lit_sign_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH3 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH4 : (0 <= k)) (PreH5 : (k < ((@Zlength Z) (ac_input)))) (PreH6 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH7 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH8 : (lit_wf_c (ms_size (Mnew)) ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) )) (PreH9 : (0 <= ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) (PreH10 : (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) <= INT_MAX)) (PreH11 : (0 <= (lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))))) (PreH12 : ((lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) < (ms_size (Mnew)))) (PreH13 : (i < endvar)) (PreH14 : (1 <= ((@Zlength Z) (ac_input)))) (PreH15 : (0 <= k)) (PreH16 : (k <= ((@Zlength Z) (ac_input)))) (PreH17 : (0 <= q)) (PreH18 : (q <= k)) (PreH19 : (((@Zlength Z) (kept)) = q)) (PreH20 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH21 : ((@Permutation Z) sortedf ac_input )) (PreH22 : (sorted_le sortedf )) (PreH23 : (addclause_prefix_equiv ac_F ((@sublist Z) (0) (k) (sortedf)) kept )) (PreH24 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH25 : (tail = ((@sublist Z) (q) (((@Zlength Z) (ac_input))) (sortedf)))) (PreH26 : (all_ge last ((@sublist Z) (k) (((@Zlength Z) (ac_input))) (sortedf)) )) (PreH27 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH28 : (i = (begin + (k * sizeof(INT))))) (PreH29 : (j = (begin + (q * sizeof(INT))))) (PreH30 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH31 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH32 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH33 : (solver_shape Mnew )) (PreH34 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH35 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH36 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH37 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH38 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH39 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH40 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH41 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH42 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH43 : (msolver_seed_shadow Mnew )) (PreH44 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
   (IntArray.seg begin 0 ((@Zlength Z) (ac_input)) ((@app Z) (kept) (tail)) )
   **  ((( &( "sig" ) )) # Char  |-> 0)
@@ -28394,7 +30990,7 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
   &&  “ ((INT_MIN) <= (0 - 1 )) ”
 .
 
-Definition solver_addclause_safety_wit_8 :=
+Definition solver_addclause_safety_wit_11 :=
 forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (sortedf: (@list Z)) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (k: Z) (q: Z) (last: Z) (i: Z) (j: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval = (lit_sign_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH3 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH4 : (0 <= k)) (PreH5 : (k < ((@Zlength Z) (ac_input)))) (PreH6 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH7 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH8 : (lit_wf_c (ms_size (Mnew)) ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) )) (PreH9 : (0 <= ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) (PreH10 : (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) <= INT_MAX)) (PreH11 : (0 <= (lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))))) (PreH12 : ((lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) < (ms_size (Mnew)))) (PreH13 : (i < endvar)) (PreH14 : (1 <= ((@Zlength Z) (ac_input)))) (PreH15 : (0 <= k)) (PreH16 : (k <= ((@Zlength Z) (ac_input)))) (PreH17 : (0 <= q)) (PreH18 : (q <= k)) (PreH19 : (((@Zlength Z) (kept)) = q)) (PreH20 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH21 : ((@Permutation Z) sortedf ac_input )) (PreH22 : (sorted_le sortedf )) (PreH23 : (addclause_prefix_equiv ac_F ((@sublist Z) (0) (k) (sortedf)) kept )) (PreH24 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH25 : (tail = ((@sublist Z) (q) (((@Zlength Z) (ac_input))) (sortedf)))) (PreH26 : (all_ge last ((@sublist Z) (k) (((@Zlength Z) (ac_input))) (sortedf)) )) (PreH27 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH28 : (i = (begin + (k * sizeof(INT))))) (PreH29 : (j = (begin + (q * sizeof(INT))))) (PreH30 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH31 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH32 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH33 : (solver_shape Mnew )) (PreH34 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH35 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH36 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH37 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH38 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH39 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH40 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH41 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH42 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH43 : (msolver_seed_shadow Mnew )) (PreH44 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
   (IntArray.seg begin 0 ((@Zlength Z) (ac_input)) ((@app Z) (kept) (tail)) )
   **  ((( &( "sig" ) )) # Char  |-> 0)
@@ -28420,7 +31016,7 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_addclause_safety_wit_9 :=
+Definition solver_addclause_safety_wit_12 :=
 forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (sortedf: (@list Z)) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (k: Z) (q: Z) (last: Z) (i: Z) (j: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = (lit_sign_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH3 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH4 : (0 <= k)) (PreH5 : (k < ((@Zlength Z) (ac_input)))) (PreH6 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH7 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH8 : (lit_wf_c (ms_size (Mnew)) ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) )) (PreH9 : (0 <= ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) (PreH10 : (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) <= INT_MAX)) (PreH11 : (0 <= (lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))))) (PreH12 : ((lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) < (ms_size (Mnew)))) (PreH13 : (i < endvar)) (PreH14 : (1 <= ((@Zlength Z) (ac_input)))) (PreH15 : (0 <= k)) (PreH16 : (k <= ((@Zlength Z) (ac_input)))) (PreH17 : (0 <= q)) (PreH18 : (q <= k)) (PreH19 : (((@Zlength Z) (kept)) = q)) (PreH20 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH21 : ((@Permutation Z) sortedf ac_input )) (PreH22 : (sorted_le sortedf )) (PreH23 : (addclause_prefix_equiv ac_F ((@sublist Z) (0) (k) (sortedf)) kept )) (PreH24 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH25 : (tail = ((@sublist Z) (q) (((@Zlength Z) (ac_input))) (sortedf)))) (PreH26 : (all_ge last ((@sublist Z) (k) (((@Zlength Z) (ac_input))) (sortedf)) )) (PreH27 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH28 : (i = (begin + (k * sizeof(INT))))) (PreH29 : (j = (begin + (q * sizeof(INT))))) (PreH30 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH31 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH32 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH33 : (solver_shape Mnew )) (PreH34 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH35 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH36 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH37 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH38 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH39 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH40 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH41 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH42 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH43 : (msolver_seed_shadow Mnew )) (PreH44 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
   (IntArray.seg begin 0 ((@Zlength Z) (ac_input)) ((@app Z) (kept) (tail)) )
   **  ((( &( "sig" ) )) # Char  |-> 1)
@@ -28442,11 +31038,11 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
   **  ((( &( "true" ) )) # Int  |-> 1)
   **  ((( &( "false" ) )) # Int  |-> 0)
 |--
-  “ ((1 + (1 - 1 ) ) <= 127) ”
-  &&  “ ((-128) <= (1 + (1 - 1 ) )) ”
+  “ ((1 + (1 - 1 ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (1 + (1 - 1 ) )) ”
 .
 
-Definition solver_addclause_safety_wit_10 :=
+Definition solver_addclause_safety_wit_13 :=
 forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (sortedf: (@list Z)) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (k: Z) (q: Z) (last: Z) (i: Z) (j: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = (lit_sign_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH3 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH4 : (0 <= k)) (PreH5 : (k < ((@Zlength Z) (ac_input)))) (PreH6 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH7 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH8 : (lit_wf_c (ms_size (Mnew)) ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) )) (PreH9 : (0 <= ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) (PreH10 : (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) <= INT_MAX)) (PreH11 : (0 <= (lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))))) (PreH12 : ((lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) < (ms_size (Mnew)))) (PreH13 : (i < endvar)) (PreH14 : (1 <= ((@Zlength Z) (ac_input)))) (PreH15 : (0 <= k)) (PreH16 : (k <= ((@Zlength Z) (ac_input)))) (PreH17 : (0 <= q)) (PreH18 : (q <= k)) (PreH19 : (((@Zlength Z) (kept)) = q)) (PreH20 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH21 : ((@Permutation Z) sortedf ac_input )) (PreH22 : (sorted_le sortedf )) (PreH23 : (addclause_prefix_equiv ac_F ((@sublist Z) (0) (k) (sortedf)) kept )) (PreH24 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH25 : (tail = ((@sublist Z) (q) (((@Zlength Z) (ac_input))) (sortedf)))) (PreH26 : (all_ge last ((@sublist Z) (k) (((@Zlength Z) (ac_input))) (sortedf)) )) (PreH27 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH28 : (i = (begin + (k * sizeof(INT))))) (PreH29 : (j = (begin + (q * sizeof(INT))))) (PreH30 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH31 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH32 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH33 : (solver_shape Mnew )) (PreH34 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH35 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH36 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH37 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH38 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH39 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH40 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH41 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH42 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH43 : (msolver_seed_shadow Mnew )) (PreH44 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
   (IntArray.seg begin 0 ((@Zlength Z) (ac_input)) ((@app Z) (kept) (tail)) )
   **  ((( &( "sig" ) )) # Char  |-> 1)
@@ -28472,7 +31068,7 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
   &&  “ ((INT_MIN) <= (1 - 1 )) ”
 .
 
-Definition solver_addclause_safety_wit_11 :=
+Definition solver_addclause_safety_wit_14 :=
 forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (sortedf: (@list Z)) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (k: Z) (q: Z) (last: Z) (i: Z) (j: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = (lit_sign_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH3 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH4 : (0 <= k)) (PreH5 : (k < ((@Zlength Z) (ac_input)))) (PreH6 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH7 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH8 : (lit_wf_c (ms_size (Mnew)) ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) )) (PreH9 : (0 <= ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) (PreH10 : (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) <= INT_MAX)) (PreH11 : (0 <= (lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))))) (PreH12 : ((lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) < (ms_size (Mnew)))) (PreH13 : (i < endvar)) (PreH14 : (1 <= ((@Zlength Z) (ac_input)))) (PreH15 : (0 <= k)) (PreH16 : (k <= ((@Zlength Z) (ac_input)))) (PreH17 : (0 <= q)) (PreH18 : (q <= k)) (PreH19 : (((@Zlength Z) (kept)) = q)) (PreH20 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH21 : ((@Permutation Z) sortedf ac_input )) (PreH22 : (sorted_le sortedf )) (PreH23 : (addclause_prefix_equiv ac_F ((@sublist Z) (0) (k) (sortedf)) kept )) (PreH24 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH25 : (tail = ((@sublist Z) (q) (((@Zlength Z) (ac_input))) (sortedf)))) (PreH26 : (all_ge last ((@sublist Z) (k) (((@Zlength Z) (ac_input))) (sortedf)) )) (PreH27 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH28 : (i = (begin + (k * sizeof(INT))))) (PreH29 : (j = (begin + (q * sizeof(INT))))) (PreH30 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH31 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH32 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH33 : (solver_shape Mnew )) (PreH34 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH35 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH36 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH37 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH38 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH39 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH40 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH41 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH42 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH43 : (msolver_seed_shadow Mnew )) (PreH44 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
   (IntArray.seg begin 0 ((@Zlength Z) (ac_input)) ((@app Z) (kept) (tail)) )
   **  ((( &( "sig" ) )) # Char  |-> 1)
@@ -28498,7 +31094,209 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_addclause_safety_wit_12 :=
+Definition solver_addclause_safety_wit_15 :=
+forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (sortedf: (@list Z)) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (k: Z) (q: Z) (last: Z) (i: Z) (j: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (0 <= q)) (PreH2 : (q < ((@Zlength Z) (ac_input)))) (PreH3 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH4 : ((Znth retval_4 (mt_assigns ((ms_core (Mnew)))) 0) = 0)) (PreH5 : (retval_4 = (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH6 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) <> last)) (PreH7 : ((0 + (0 - 1 ) ) <> (Znth retval_3 (mt_assigns ((ms_core (Mnew)))) 0))) (PreH8 : (retval_3 = (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH9 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) <> retval_2)) (PreH10 : (retval_2 = (lit_neg_c (last)))) (PreH11 : (0 <= (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH12 : ((lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))) < (ms_size (Mnew)))) (PreH13 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH14 : (retval <> 0)) (PreH15 : (retval = (lit_sign_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH16 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH17 : (0 <= k)) (PreH18 : (k < ((@Zlength Z) (ac_input)))) (PreH19 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH20 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH21 : (lit_wf_c (ms_size (Mnew)) ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) )) (PreH22 : (0 <= ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) (PreH23 : (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) <= INT_MAX)) (PreH24 : (0 <= (lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))))) (PreH25 : ((lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) < (ms_size (Mnew)))) (PreH26 : (i < endvar)) (PreH27 : (1 <= ((@Zlength Z) (ac_input)))) (PreH28 : (0 <= k)) (PreH29 : (k <= ((@Zlength Z) (ac_input)))) (PreH30 : (0 <= q)) (PreH31 : (q <= k)) (PreH32 : (((@Zlength Z) (kept)) = q)) (PreH33 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH34 : ((@Permutation Z) sortedf ac_input )) (PreH35 : (sorted_le sortedf )) (PreH36 : (addclause_prefix_equiv ac_F ((@sublist Z) (0) (k) (sortedf)) kept )) (PreH37 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH38 : (tail = ((@sublist Z) (q) (((@Zlength Z) (ac_input))) (sortedf)))) (PreH39 : (all_ge last ((@sublist Z) (k) (((@Zlength Z) (ac_input))) (sortedf)) )) (PreH40 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH41 : (i = (begin + (k * sizeof(INT))))) (PreH42 : (j = (begin + (q * sizeof(INT))))) (PreH43 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH44 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH45 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH46 : (solver_shape Mnew )) (PreH47 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH48 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH49 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH50 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH51 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH52 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH53 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH54 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH55 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH56 : (msolver_seed_shadow Mnew )) (PreH57 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
+  (IntArray.full begin ((@Zlength Z) (ac_input)) ((@replace_Znth Z) (q) ((Znth k ((@app Z) (kept) (tail)) 0)) (((@app Z) (kept) (tail)))) )
+  **  ((( &( "j" ) )) # Ptr  |-> (begin + (q * sizeof(INT))))
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  (CharArray.full asg (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) )
+  **  ((( &( "sig" ) )) # Char  |-> (0 + (0 - 1 ) ))
+  **  ((( &( "i" ) )) # Ptr  |-> (begin + (k * sizeof(INT))))
+  **  ((( &( "endvar" ) )) # Ptr  |-> (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))
+  **  ((( &( "last" ) )) # Int  |-> (Znth k ((@app Z) (kept) (tail)) 0))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "values" ) )) # Ptr  |-> asg)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> asg)
+  **  (solver_char_tail asg (ms_size (Mnew)) (ms_cap (Mnew)) )
+  **  (solver_assigns_focus_frame_wl_at s Mnew wlg lvlp )
+  **  (solver_wlists_tail wlg (2 * (ms_size (Mnew)) ) (2 * (ms_cap (Mnew)) ) )
+  **  ((( &( "maxvar" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_addclause_safety_wit_16 :=
+forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (sortedf: (@list Z)) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (k: Z) (q: Z) (last: Z) (i: Z) (j: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (0 <= q)) (PreH2 : (q < ((@Zlength Z) (ac_input)))) (PreH3 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH4 : ((Znth retval_4 (mt_assigns ((ms_core (Mnew)))) 0) = 0)) (PreH5 : (retval_4 = (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH6 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) <> last)) (PreH7 : ((1 + (1 - 1 ) ) <> (Znth retval_3 (mt_assigns ((ms_core (Mnew)))) 0))) (PreH8 : (retval_3 = (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH9 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) <> retval_2)) (PreH10 : (retval_2 = (lit_neg_c (last)))) (PreH11 : (0 <= (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH12 : ((lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))) < (ms_size (Mnew)))) (PreH13 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH14 : (retval = 0)) (PreH15 : (retval = (lit_sign_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH16 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH17 : (0 <= k)) (PreH18 : (k < ((@Zlength Z) (ac_input)))) (PreH19 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH20 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH21 : (lit_wf_c (ms_size (Mnew)) ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) )) (PreH22 : (0 <= ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) (PreH23 : (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) <= INT_MAX)) (PreH24 : (0 <= (lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))))) (PreH25 : ((lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) < (ms_size (Mnew)))) (PreH26 : (i < endvar)) (PreH27 : (1 <= ((@Zlength Z) (ac_input)))) (PreH28 : (0 <= k)) (PreH29 : (k <= ((@Zlength Z) (ac_input)))) (PreH30 : (0 <= q)) (PreH31 : (q <= k)) (PreH32 : (((@Zlength Z) (kept)) = q)) (PreH33 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH34 : ((@Permutation Z) sortedf ac_input )) (PreH35 : (sorted_le sortedf )) (PreH36 : (addclause_prefix_equiv ac_F ((@sublist Z) (0) (k) (sortedf)) kept )) (PreH37 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH38 : (tail = ((@sublist Z) (q) (((@Zlength Z) (ac_input))) (sortedf)))) (PreH39 : (all_ge last ((@sublist Z) (k) (((@Zlength Z) (ac_input))) (sortedf)) )) (PreH40 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH41 : (i = (begin + (k * sizeof(INT))))) (PreH42 : (j = (begin + (q * sizeof(INT))))) (PreH43 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH44 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH45 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH46 : (solver_shape Mnew )) (PreH47 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH48 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH49 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH50 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH51 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH52 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH53 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH54 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH55 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH56 : (msolver_seed_shadow Mnew )) (PreH57 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
+  (IntArray.full begin ((@Zlength Z) (ac_input)) ((@replace_Znth Z) (q) ((Znth k ((@app Z) (kept) (tail)) 0)) (((@app Z) (kept) (tail)))) )
+  **  ((( &( "j" ) )) # Ptr  |-> (begin + (q * sizeof(INT))))
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  (CharArray.full asg (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) )
+  **  ((( &( "sig" ) )) # Char  |-> (1 + (1 - 1 ) ))
+  **  ((( &( "i" ) )) # Ptr  |-> (begin + (k * sizeof(INT))))
+  **  ((( &( "endvar" ) )) # Ptr  |-> (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))
+  **  ((( &( "last" ) )) # Int  |-> (Znth k ((@app Z) (kept) (tail)) 0))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "values" ) )) # Ptr  |-> asg)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> asg)
+  **  (solver_char_tail asg (ms_size (Mnew)) (ms_cap (Mnew)) )
+  **  (solver_assigns_focus_frame_wl_at s Mnew wlg lvlp )
+  **  (solver_wlists_tail wlg (2 * (ms_size (Mnew)) ) (2 * (ms_cap (Mnew)) ) )
+  **  ((( &( "maxvar" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_addclause_safety_wit_17 :=
+forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (sortedf: (@list Z)) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (k: Z) (q: Z) (last: Z) (i: Z) (j: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (0 <= q)) (PreH2 : (q < ((@Zlength Z) (ac_input)))) (PreH3 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH4 : ((Znth retval_4 (mt_assigns ((ms_core (Mnew)))) 0) = 0)) (PreH5 : (retval_4 = (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH6 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) <> last)) (PreH7 : ((0 + (0 - 1 ) ) <> (Znth retval_3 (mt_assigns ((ms_core (Mnew)))) 0))) (PreH8 : (retval_3 = (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH9 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) <> retval_2)) (PreH10 : (retval_2 = (lit_neg_c (last)))) (PreH11 : (0 <= (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH12 : ((lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))) < (ms_size (Mnew)))) (PreH13 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH14 : (retval <> 0)) (PreH15 : (retval = (lit_sign_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH16 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH17 : (0 <= k)) (PreH18 : (k < ((@Zlength Z) (ac_input)))) (PreH19 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH20 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH21 : (lit_wf_c (ms_size (Mnew)) ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) )) (PreH22 : (0 <= ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) (PreH23 : (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) <= INT_MAX)) (PreH24 : (0 <= (lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))))) (PreH25 : ((lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) < (ms_size (Mnew)))) (PreH26 : (i < endvar)) (PreH27 : (1 <= ((@Zlength Z) (ac_input)))) (PreH28 : (0 <= k)) (PreH29 : (k <= ((@Zlength Z) (ac_input)))) (PreH30 : (0 <= q)) (PreH31 : (q <= k)) (PreH32 : (((@Zlength Z) (kept)) = q)) (PreH33 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH34 : ((@Permutation Z) sortedf ac_input )) (PreH35 : (sorted_le sortedf )) (PreH36 : (addclause_prefix_equiv ac_F ((@sublist Z) (0) (k) (sortedf)) kept )) (PreH37 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH38 : (tail = ((@sublist Z) (q) (((@Zlength Z) (ac_input))) (sortedf)))) (PreH39 : (all_ge last ((@sublist Z) (k) (((@Zlength Z) (ac_input))) (sortedf)) )) (PreH40 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH41 : (i = (begin + (k * sizeof(INT))))) (PreH42 : (j = (begin + (q * sizeof(INT))))) (PreH43 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH44 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH45 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH46 : (solver_shape Mnew )) (PreH47 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH48 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH49 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH50 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH51 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH52 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH53 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH54 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH55 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH56 : (msolver_seed_shadow Mnew )) (PreH57 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
+  (IntArray.full begin ((@Zlength Z) (ac_input)) ((@replace_Znth Z) (q) ((Znth k ((@app Z) (kept) (tail)) 0)) (((@app Z) (kept) (tail)))) )
+  **  ((( &( "j" ) )) # Ptr  |-> (begin + ((q + 1 ) * sizeof(INT))))
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  (CharArray.full asg (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) )
+  **  ((( &( "i" ) )) # Ptr  |-> (begin + (k * sizeof(INT))))
+  **  ((( &( "endvar" ) )) # Ptr  |-> (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))
+  **  ((( &( "last" ) )) # Int  |-> (Znth k ((@app Z) (kept) (tail)) 0))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "values" ) )) # Ptr  |-> asg)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> asg)
+  **  (solver_char_tail asg (ms_size (Mnew)) (ms_cap (Mnew)) )
+  **  (solver_assigns_focus_frame_wl_at s Mnew wlg lvlp )
+  **  (solver_wlists_tail wlg (2 * (ms_size (Mnew)) ) (2 * (ms_cap (Mnew)) ) )
+  **  ((( &( "maxvar" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_addclause_safety_wit_18 :=
+forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (sortedf: (@list Z)) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (k: Z) (q: Z) (last: Z) (i: Z) (j: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (0 <= q)) (PreH2 : (q < ((@Zlength Z) (ac_input)))) (PreH3 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH4 : ((Znth retval_4 (mt_assigns ((ms_core (Mnew)))) 0) = 0)) (PreH5 : (retval_4 = (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH6 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) <> last)) (PreH7 : ((1 + (1 - 1 ) ) <> (Znth retval_3 (mt_assigns ((ms_core (Mnew)))) 0))) (PreH8 : (retval_3 = (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH9 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) <> retval_2)) (PreH10 : (retval_2 = (lit_neg_c (last)))) (PreH11 : (0 <= (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH12 : ((lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))) < (ms_size (Mnew)))) (PreH13 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH14 : (retval = 0)) (PreH15 : (retval = (lit_sign_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH16 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH17 : (0 <= k)) (PreH18 : (k < ((@Zlength Z) (ac_input)))) (PreH19 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH20 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH21 : (lit_wf_c (ms_size (Mnew)) ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) )) (PreH22 : (0 <= ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) (PreH23 : (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) <= INT_MAX)) (PreH24 : (0 <= (lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))))) (PreH25 : ((lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) < (ms_size (Mnew)))) (PreH26 : (i < endvar)) (PreH27 : (1 <= ((@Zlength Z) (ac_input)))) (PreH28 : (0 <= k)) (PreH29 : (k <= ((@Zlength Z) (ac_input)))) (PreH30 : (0 <= q)) (PreH31 : (q <= k)) (PreH32 : (((@Zlength Z) (kept)) = q)) (PreH33 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH34 : ((@Permutation Z) sortedf ac_input )) (PreH35 : (sorted_le sortedf )) (PreH36 : (addclause_prefix_equiv ac_F ((@sublist Z) (0) (k) (sortedf)) kept )) (PreH37 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH38 : (tail = ((@sublist Z) (q) (((@Zlength Z) (ac_input))) (sortedf)))) (PreH39 : (all_ge last ((@sublist Z) (k) (((@Zlength Z) (ac_input))) (sortedf)) )) (PreH40 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH41 : (i = (begin + (k * sizeof(INT))))) (PreH42 : (j = (begin + (q * sizeof(INT))))) (PreH43 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH44 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH45 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH46 : (solver_shape Mnew )) (PreH47 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH48 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH49 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH50 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH51 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH52 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH53 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH54 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH55 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH56 : (msolver_seed_shadow Mnew )) (PreH57 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
+  (IntArray.full begin ((@Zlength Z) (ac_input)) ((@replace_Znth Z) (q) ((Znth k ((@app Z) (kept) (tail)) 0)) (((@app Z) (kept) (tail)))) )
+  **  ((( &( "j" ) )) # Ptr  |-> (begin + ((q + 1 ) * sizeof(INT))))
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  (CharArray.full asg (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) )
+  **  ((( &( "i" ) )) # Ptr  |-> (begin + (k * sizeof(INT))))
+  **  ((( &( "endvar" ) )) # Ptr  |-> (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))
+  **  ((( &( "last" ) )) # Int  |-> (Znth k ((@app Z) (kept) (tail)) 0))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "values" ) )) # Ptr  |-> asg)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> asg)
+  **  (solver_char_tail asg (ms_size (Mnew)) (ms_cap (Mnew)) )
+  **  (solver_assigns_focus_frame_wl_at s Mnew wlg lvlp )
+  **  (solver_wlists_tail wlg (2 * (ms_size (Mnew)) ) (2 * (ms_cap (Mnew)) ) )
+  **  ((( &( "maxvar" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_addclause_safety_wit_19 :=
+forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (sortedf: (@list Z)) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (k: Z) (q: Z) (last: Z) (i: Z) (j: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) = last)) (PreH2 : ((1 + (1 - 1 ) ) <> (Znth retval_3 (mt_assigns ((ms_core (Mnew)))) 0))) (PreH3 : (retval_3 = (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH4 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) <> retval_2)) (PreH5 : (retval_2 = (lit_neg_c (last)))) (PreH6 : (0 <= (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH7 : ((lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))) < (ms_size (Mnew)))) (PreH8 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH9 : (retval = 0)) (PreH10 : (retval = (lit_sign_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH11 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH12 : (0 <= k)) (PreH13 : (k < ((@Zlength Z) (ac_input)))) (PreH14 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH15 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH16 : (lit_wf_c (ms_size (Mnew)) ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) )) (PreH17 : (0 <= ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) (PreH18 : (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) <= INT_MAX)) (PreH19 : (0 <= (lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))))) (PreH20 : ((lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) < (ms_size (Mnew)))) (PreH21 : (i < endvar)) (PreH22 : (1 <= ((@Zlength Z) (ac_input)))) (PreH23 : (0 <= k)) (PreH24 : (k <= ((@Zlength Z) (ac_input)))) (PreH25 : (0 <= q)) (PreH26 : (q <= k)) (PreH27 : (((@Zlength Z) (kept)) = q)) (PreH28 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH29 : ((@Permutation Z) sortedf ac_input )) (PreH30 : (sorted_le sortedf )) (PreH31 : (addclause_prefix_equiv ac_F ((@sublist Z) (0) (k) (sortedf)) kept )) (PreH32 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH33 : (tail = ((@sublist Z) (q) (((@Zlength Z) (ac_input))) (sortedf)))) (PreH34 : (all_ge last ((@sublist Z) (k) (((@Zlength Z) (ac_input))) (sortedf)) )) (PreH35 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH36 : (i = (begin + (k * sizeof(INT))))) (PreH37 : (j = (begin + (q * sizeof(INT))))) (PreH38 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH39 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH40 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH41 : (solver_shape Mnew )) (PreH42 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH43 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH44 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH45 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH46 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH47 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH48 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH49 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH50 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH51 : (msolver_seed_shadow Mnew )) (PreH52 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
+  (IntArray.seg begin 0 ((@Zlength Z) (ac_input)) ((@app Z) (kept) (tail)) )
+  **  (CharArray.full asg (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) )
+  **  ((( &( "i" ) )) # Ptr  |-> (begin + (k * sizeof(INT))))
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  ((( &( "endvar" ) )) # Ptr  |-> (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))
+  **  ((( &( "last" ) )) # Int  |-> last)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Ptr  |-> j)
+  **  ((( &( "values" ) )) # Ptr  |-> asg)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> asg)
+  **  (solver_char_tail asg (ms_size (Mnew)) (ms_cap (Mnew)) )
+  **  (solver_assigns_focus_frame_wl_at s Mnew wlg lvlp )
+  **  (solver_wlists_tail wlg (2 * (ms_size (Mnew)) ) (2 * (ms_cap (Mnew)) ) )
+  **  ((( &( "maxvar" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_addclause_safety_wit_20 :=
+forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (sortedf: (@list Z)) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (k: Z) (q: Z) (last: Z) (i: Z) (j: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) = last)) (PreH2 : ((0 + (0 - 1 ) ) <> (Znth retval_3 (mt_assigns ((ms_core (Mnew)))) 0))) (PreH3 : (retval_3 = (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH4 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) <> retval_2)) (PreH5 : (retval_2 = (lit_neg_c (last)))) (PreH6 : (0 <= (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH7 : ((lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))) < (ms_size (Mnew)))) (PreH8 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH9 : (retval <> 0)) (PreH10 : (retval = (lit_sign_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH11 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH12 : (0 <= k)) (PreH13 : (k < ((@Zlength Z) (ac_input)))) (PreH14 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH15 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH16 : (lit_wf_c (ms_size (Mnew)) ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) )) (PreH17 : (0 <= ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) (PreH18 : (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) <= INT_MAX)) (PreH19 : (0 <= (lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))))) (PreH20 : ((lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) < (ms_size (Mnew)))) (PreH21 : (i < endvar)) (PreH22 : (1 <= ((@Zlength Z) (ac_input)))) (PreH23 : (0 <= k)) (PreH24 : (k <= ((@Zlength Z) (ac_input)))) (PreH25 : (0 <= q)) (PreH26 : (q <= k)) (PreH27 : (((@Zlength Z) (kept)) = q)) (PreH28 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH29 : ((@Permutation Z) sortedf ac_input )) (PreH30 : (sorted_le sortedf )) (PreH31 : (addclause_prefix_equiv ac_F ((@sublist Z) (0) (k) (sortedf)) kept )) (PreH32 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH33 : (tail = ((@sublist Z) (q) (((@Zlength Z) (ac_input))) (sortedf)))) (PreH34 : (all_ge last ((@sublist Z) (k) (((@Zlength Z) (ac_input))) (sortedf)) )) (PreH35 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH36 : (i = (begin + (k * sizeof(INT))))) (PreH37 : (j = (begin + (q * sizeof(INT))))) (PreH38 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH39 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH40 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH41 : (solver_shape Mnew )) (PreH42 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH43 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH44 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH45 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH46 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH47 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH48 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH49 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH50 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH51 : (msolver_seed_shadow Mnew )) (PreH52 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
+  (IntArray.seg begin 0 ((@Zlength Z) (ac_input)) ((@app Z) (kept) (tail)) )
+  **  (CharArray.full asg (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) )
+  **  ((( &( "i" ) )) # Ptr  |-> (begin + (k * sizeof(INT))))
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  ((( &( "endvar" ) )) # Ptr  |-> (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))
+  **  ((( &( "last" ) )) # Int  |-> last)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Ptr  |-> j)
+  **  ((( &( "values" ) )) # Ptr  |-> asg)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> asg)
+  **  (solver_char_tail asg (ms_size (Mnew)) (ms_cap (Mnew)) )
+  **  (solver_assigns_focus_frame_wl_at s Mnew wlg lvlp )
+  **  (solver_wlists_tail wlg (2 * (ms_size (Mnew)) ) (2 * (ms_cap (Mnew)) ) )
+  **  ((( &( "maxvar" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_addclause_safety_wit_21 :=
+forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (sortedf: (@list Z)) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (k: Z) (q: Z) (last: Z) (i: Z) (j: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : ((Znth retval_4 (mt_assigns ((ms_core (Mnew)))) 0) <> 0)) (PreH2 : (retval_4 = (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH3 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) <> last)) (PreH4 : ((0 + (0 - 1 ) ) <> (Znth retval_3 (mt_assigns ((ms_core (Mnew)))) 0))) (PreH5 : (retval_3 = (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH6 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) <> retval_2)) (PreH7 : (retval_2 = (lit_neg_c (last)))) (PreH8 : (0 <= (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH9 : ((lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))) < (ms_size (Mnew)))) (PreH10 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH11 : (retval <> 0)) (PreH12 : (retval = (lit_sign_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH13 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH14 : (0 <= k)) (PreH15 : (k < ((@Zlength Z) (ac_input)))) (PreH16 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH17 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH18 : (lit_wf_c (ms_size (Mnew)) ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) )) (PreH19 : (0 <= ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) (PreH20 : (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) <= INT_MAX)) (PreH21 : (0 <= (lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))))) (PreH22 : ((lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) < (ms_size (Mnew)))) (PreH23 : (i < endvar)) (PreH24 : (1 <= ((@Zlength Z) (ac_input)))) (PreH25 : (0 <= k)) (PreH26 : (k <= ((@Zlength Z) (ac_input)))) (PreH27 : (0 <= q)) (PreH28 : (q <= k)) (PreH29 : (((@Zlength Z) (kept)) = q)) (PreH30 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH31 : ((@Permutation Z) sortedf ac_input )) (PreH32 : (sorted_le sortedf )) (PreH33 : (addclause_prefix_equiv ac_F ((@sublist Z) (0) (k) (sortedf)) kept )) (PreH34 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH35 : (tail = ((@sublist Z) (q) (((@Zlength Z) (ac_input))) (sortedf)))) (PreH36 : (all_ge last ((@sublist Z) (k) (((@Zlength Z) (ac_input))) (sortedf)) )) (PreH37 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH38 : (i = (begin + (k * sizeof(INT))))) (PreH39 : (j = (begin + (q * sizeof(INT))))) (PreH40 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH41 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH42 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH43 : (solver_shape Mnew )) (PreH44 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH45 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH46 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH47 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH48 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH49 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH50 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH51 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH52 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH53 : (msolver_seed_shadow Mnew )) (PreH54 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
+  (CharArray.full asg (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (ac_input)) ((@app Z) (kept) (tail)) )
+  **  ((( &( "i" ) )) # Ptr  |-> (begin + (k * sizeof(INT))))
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  ((( &( "endvar" ) )) # Ptr  |-> (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))
+  **  ((( &( "last" ) )) # Int  |-> last)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Ptr  |-> j)
+  **  ((( &( "values" ) )) # Ptr  |-> asg)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> asg)
+  **  (solver_char_tail asg (ms_size (Mnew)) (ms_cap (Mnew)) )
+  **  (solver_assigns_focus_frame_wl_at s Mnew wlg lvlp )
+  **  (solver_wlists_tail wlg (2 * (ms_size (Mnew)) ) (2 * (ms_cap (Mnew)) ) )
+  **  ((( &( "maxvar" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_addclause_safety_wit_22 :=
+forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (sortedf: (@list Z)) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (k: Z) (q: Z) (last: Z) (i: Z) (j: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : ((Znth retval_4 (mt_assigns ((ms_core (Mnew)))) 0) <> 0)) (PreH2 : (retval_4 = (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH3 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) <> last)) (PreH4 : ((1 + (1 - 1 ) ) <> (Znth retval_3 (mt_assigns ((ms_core (Mnew)))) 0))) (PreH5 : (retval_3 = (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH6 : ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0) <> retval_2)) (PreH7 : (retval_2 = (lit_neg_c (last)))) (PreH8 : (0 <= (lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH9 : ((lit_var_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))) < (ms_size (Mnew)))) (PreH10 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH11 : (retval = 0)) (PreH12 : (retval = (lit_sign_c ((Znth (k - 0 ) ((@app Z) (kept) (tail)) 0))))) (PreH13 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH14 : (0 <= k)) (PreH15 : (k < ((@Zlength Z) (ac_input)))) (PreH16 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH17 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH18 : (lit_wf_c (ms_size (Mnew)) ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) )) (PreH19 : (0 <= ((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) (PreH20 : (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)) <= INT_MAX)) (PreH21 : (0 <= (lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))))) (PreH22 : ((lit_var_c (((@Znth Z) ((k - 0 )) (((@app Z) (kept) (tail))) (0)))) < (ms_size (Mnew)))) (PreH23 : (i < endvar)) (PreH24 : (1 <= ((@Zlength Z) (ac_input)))) (PreH25 : (0 <= k)) (PreH26 : (k <= ((@Zlength Z) (ac_input)))) (PreH27 : (0 <= q)) (PreH28 : (q <= k)) (PreH29 : (((@Zlength Z) (kept)) = q)) (PreH30 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH31 : ((@Permutation Z) sortedf ac_input )) (PreH32 : (sorted_le sortedf )) (PreH33 : (addclause_prefix_equiv ac_F ((@sublist Z) (0) (k) (sortedf)) kept )) (PreH34 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH35 : (tail = ((@sublist Z) (q) (((@Zlength Z) (ac_input))) (sortedf)))) (PreH36 : (all_ge last ((@sublist Z) (k) (((@Zlength Z) (ac_input))) (sortedf)) )) (PreH37 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH38 : (i = (begin + (k * sizeof(INT))))) (PreH39 : (j = (begin + (q * sizeof(INT))))) (PreH40 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH41 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH42 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH43 : (solver_shape Mnew )) (PreH44 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH45 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH46 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH47 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH48 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH49 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH50 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) ((@app Z) (kept) (tail)) )) (PreH51 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH52 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH53 : (msolver_seed_shadow Mnew )) (PreH54 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
+  (CharArray.full asg (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (ac_input)) ((@app Z) (kept) (tail)) )
+  **  ((( &( "i" ) )) # Ptr  |-> (begin + (k * sizeof(INT))))
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  ((( &( "endvar" ) )) # Ptr  |-> (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))
+  **  ((( &( "last" ) )) # Int  |-> last)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "j" ) )) # Ptr  |-> j)
+  **  ((( &( "values" ) )) # Ptr  |-> asg)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> asg)
+  **  (solver_char_tail asg (ms_size (Mnew)) (ms_cap (Mnew)) )
+  **  (solver_assigns_focus_frame_wl_at s Mnew wlg lvlp )
+  **  (solver_wlists_tail wlg (2 * (ms_size (Mnew)) ) (2 * (ms_cap (Mnew)) ) )
+  **  ((( &( "maxvar" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_addclause_safety_wit_23 :=
 forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (q: Z) (j: Z) (last: Z)  (PreH1 : (j <> begin)) (PreH2 : (1 <= ((@Zlength Z) (ac_input)))) (PreH3 : (0 <= q)) (PreH4 : (q <= ((@Zlength Z) (ac_input)))) (PreH5 : (((@Zlength Z) (kept)) = q)) (PreH6 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH7 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH8 : (addclause_prefix_equiv ac_F ac_input kept )) (PreH9 : (j = (begin + (q * sizeof(INT))))) (PreH10 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH11 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH12 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH13 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH14 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH15 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH16 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH17 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH18 : (solver_shape Mnew )) (PreH19 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH20 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH21 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH22 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH23 : (msolver_seed_shadow Mnew )) (PreH24 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "begin" ) )) # Ptr  |-> begin)
@@ -28523,7 +31321,7 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_addclause_safety_wit_13 :=
+Definition solver_addclause_safety_wit_24 :=
 forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (q: Z) (j: Z) (last: Z)  (PreH1 : ((-2) <= last)) (PreH2 : (enqueue_input (ms_size (Mnew)) ((@Znth Z) ((0 - 0 )) (((@app Z) (kept) (tail))) (0)) (ms_qtail (Mnew)) (mt_assigns ((ms_core (Mnew)))) (mt_levels ((ms_core (Mnew)))) (ms_reason_words (Mnew)) (mt_trail ((ms_core (Mnew)))) )) (PreH3 : (((j - begin ) ÷ sizeof(INT) ) = 1)) (PreH4 : (j <> begin)) (PreH5 : (1 <= ((@Zlength Z) (ac_input)))) (PreH6 : (0 <= q)) (PreH7 : (q <= ((@Zlength Z) (ac_input)))) (PreH8 : (((@Zlength Z) (kept)) = q)) (PreH9 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH10 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH11 : (addclause_prefix_equiv ac_F ac_input kept )) (PreH12 : (j = (begin + (q * sizeof(INT))))) (PreH13 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH14 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH15 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH16 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH17 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH18 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH19 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH20 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH21 : (solver_shape Mnew )) (PreH22 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH23 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH24 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH25 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH26 : (msolver_seed_shadow Mnew )) (PreH27 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
   ((begin) # Int  |-> (Znth (0 - 0 ) ((@app Z) (kept) (tail)) 0))
   **  (IntArray.missing_i begin 0 0 ((@Zlength Z) (ac_input)) ((@app Z) (kept) (tail)) )
@@ -28547,7 +31345,7 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_addclause_safety_wit_14 :=
+Definition solver_addclause_safety_wit_25 :=
 forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_n: Z) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (asg: Z) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (q: Z) (j: Z) (last: Z)  (PreH1 : ((-2) <= last)) (PreH2 : (2 <= ((@Zlength Z) (kept)))) (PreH3 : (((2 * ((@Zlength Z) (kept)) ) + 1 ) <= INT_MAX)) (PreH4 : ((@Forall Z) (lit_wf_c ((ms_size (Mnew)))) kept )) (PreH5 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (kept)) )) (PreH6 : (clause_install_pending_cert (ms_size (Mnew)) ac_F (msolver_set_root (Mnew) (0)) kept (solver_selected_is_learnt (0)) )) (PreH7 : (solver_shape Mnew )) (PreH8 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH9 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH10 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH11 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH12 : (msolver_seed_shadow Mnew )) (PreH13 : (&((s)  # "solver_t" ->ₛ "clauses") = (solver_selected_vec (s) (0)))) (PreH14 : (((j - begin ) ÷ sizeof(INT) ) <> 1)) (PreH15 : (j <> begin)) (PreH16 : (1 <= ((@Zlength Z) (ac_input)))) (PreH17 : (0 <= q)) (PreH18 : (q <= ((@Zlength Z) (ac_input)))) (PreH19 : (((@Zlength Z) (kept)) = q)) (PreH20 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))) (PreH21 : (all_from ac_input ((@app Z) (kept) (tail)) )) (PreH22 : (addclause_prefix_equiv ac_F ac_input kept )) (PreH23 : (j = (begin + (q * sizeof(INT))))) (PreH24 : (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT))))) (PreH25 : (addclause_dedup_inv (ms_size (Mnew)) (mt_assigns ((ms_core (Mnew)))) ac_input kept last )) (PreH26 : (((@Zlength Z) ((mt_assigns ((ms_core (Mnew)))))) = (ms_size (Mnew)))) (PreH27 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH28 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH29 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH30 : (cnf_wf (ms_size (ac_M)) ac_F )) (PreH31 : ((@Forall Z) (lit_wf_c (ac_n)) ac_input )) (PreH32 : (solver_shape Mnew )) (PreH33 : (solver_support_inv (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst 0 Mnew )) (PreH34 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mnew ))) (PreH35 : ((ms_capacity_root_propagation_pending (Mnew)) = 0)) (PreH36 : (((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0)) (PreH37 : (msolver_seed_shadow Mnew )) (PreH38 : (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX)),
   ((( &( "last" ) )) # Int  |-> last)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -28568,6 +31366,40 @@ forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition solver_addclause_safety_wit_26 :=
+forall (ac_F: cnf) (ac_A_arr: (@list literal)) (ac_A_inst: (@list literal)) (ac_M: msolver) (ac_input: (@list Z)) (s: Z) (begin: Z) (endvar: Z) (Mnew: msolver) (lvlp: Z) (wlg: Z) (kept: (@list Z)) (tail: (@list Z)) (q: Z) (Mclause: msolver) (c_new: Z) (j: Z)  (PreH1 : (1 <= ((@Zlength Z) (ac_input)))) (PreH2 : (j = (begin + (q * sizeof(INT))))) (PreH3 : (clause_new_success_transition_root (ms_size (Mnew)) ac_F ac_A_arr ac_A_inst Mnew kept c_new 0 0 Mclause )) (PreH4 : (solver_shape Mclause )) (PreH5 : ((minisat_watch_completed ac_M ) -> (minisat_watch_completed Mclause ))) (PreH6 : (((@Zlength Z) ((mt_lim ((ms_core (Mclause)))))) = 0)) (PreH7 : (addclause_prefix_equiv ac_F ac_input kept )) (PreH8 : ((ms_size (ac_M)) <= (ms_size (Mnew)))) (PreH9 : ((ms_cap (ac_M)) <= (ms_cap (Mnew)))) (PreH10 : ((2 * (ms_cap (Mnew)) ) <= INT_MAX)) (PreH11 : (((@Zlength Z) (kept)) = q)) (PreH12 : (2 <= q)) (PreH13 : (((@Zlength Z) (((@app Z) (kept) (tail)))) = ((@Zlength Z) (ac_input)))),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  (addclause_stats_open_frame_wl_at s Mclause wlg lvlp )
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "starts")) # UInt64  |-> (stats_starts ((ms_stats (Mclause)))))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "decisions")) # UInt64  |-> (stats_decisions ((ms_stats (Mclause)))))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "propagations")) # UInt64  |-> (stats_propagations ((ms_stats (Mclause)))))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "inspects")) # UInt64  |-> (stats_inspects ((ms_stats (Mclause)))))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "conflicts")) # UInt64  |-> (stats_conflicts ((ms_stats (Mclause)))))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "clauses")) # UInt64  |-> (stats_clauses ((ms_stats (Mclause)))))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "clauses_literals")) # UInt64  |-> (stats_clauses_literals ((ms_stats (Mclause)))))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "learnts")) # UInt64  |-> (stats_learnts ((ms_stats (Mclause)))))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "learnts_literals")) # UInt64  |-> (stats_learnts_literals ((ms_stats (Mclause)))))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "max_literals")) # UInt64  |-> (stats_max_literals ((ms_stats (Mclause)))))
+  **  ((&((s)  # "solver_t" ->ₛ "stats" .ₛ "tot_literals")) # UInt64  |-> (stats_tot_literals ((ms_stats (Mclause)))))
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  ((( &( "endvar" ) )) # Ptr  |-> endvar)
+  **  ((( &( "j" ) )) # Ptr  |-> j)
+  **  (solver_wlists_tail wlg (2 * (ms_size (Mnew)) ) (2 * (ms_cap (Mnew)) ) )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (kept)) kept )
+  **  (IntArray.seg begin ((@Zlength Z) (kept)) ((@Zlength Z) (ac_input)) tail )
+  **  ((( &( "i" ) )) # Ptr  |->_)
+  **  ((( &( "maxvar" ) )) # Int  |->_)
+  **  ((( &( "values" ) )) # Ptr  |->_)
+  **  ((( &( "last" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_addclause_entail_wit_1 :=
@@ -35118,6 +37950,31 @@ forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels
 .
 
 Definition solver_simplify_safety_wit_17 :=
+forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels_ptr: Z) (smp_wl: Z) (s: Z) (propagation_result: msolver) (Mprop: msolver) (Mcur: msolver) (words: (@list Z)) (asg: Z) (co: clause_obj) (jcur: Z) (cs: Z) (type: Z) (j: Z) (i: Z) (cls: Z) (reasons: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (solver_simplify_compaction_step smp_n smp_F smp_A_arr type Mcur words i j Mcur (solver_simplify_keep_words (words) (i) (j)) (j + 1 ) )) (PreH2 : (0 <= j)) (PreH3 : (j <= i)) (PreH4 : (i < ((@Zlength Z) (words)))) (PreH5 : ((Znth (retval_3 - 0 ) (ms_reason_words (Mcur)) 0) = (Znth (i - 0 ) words 0))) (PreH6 : (retval_3 = (lit_var_c ((Znth (0 - 0 ) (co_lits (co)) 0))))) (PreH7 : (retval_2 = (clause_lits_addr ((Znth (i - 0 ) words 0))))) (PreH8 : (vec_buf_ok cap cls )) (PreH9 : (cap <= INT_MAX)) (PreH10 : (((@Zlength Z) (words)) <= cap)) (PreH11 : (0 <= ((@Zlength Z) (words)))) (PreH12 : (jcur = j)) (PreH13 : (0 <= j)) (PreH14 : (j <= i)) (PreH15 : (i < ((@Zlength Z) (words)))) (PreH16 : (2 <= ((@Zlength Z) ((co_lits (co)))))) (PreH17 : (0 <= (ms_size (Mcur)))) (PreH18 : ((ms_size (Mcur)) <= INT_MAX)) (PreH19 : ((2 * (ms_size (Mcur)) ) <= INT_MAX)) (PreH20 : (((@Zlength Z) ((mt_assigns ((ms_core (Mcur)))))) = (ms_size (Mcur)))) (PreH21 : ((@Forall Z) lbool_cell (mt_assigns ((ms_core (Mcur)))) )) (PreH22 : ((@Forall Z) (lit_wf_c ((ms_size (Mcur)))) (co_lits (co)) )) (PreH23 : (0 <= (lit_var_c ((Znth (0 - 0 ) (co_lits (co)) 0))))) (PreH24 : ((lit_var_c ((Znth (0 - 0 ) (co_lits (co)) 0))) < (ms_size (Mcur)))) (PreH25 : (db_lookup (solver_selected_db (type) (Mcur)) (Znth (i - 0 ) words 0) co )) (PreH26 : (i < retval)) (PreH27 : (retval = ((@Zlength Z) (words)))) (PreH28 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH29 : ((ms_root_level (Mcur)) = (ms_root_level (M)))) (PreH30 : (solver_simplify_reuse M Mcur )) (PreH31 : (msolver_inv_assuming_strong smp_n smp_F smp_A_arr smp_A_arr Mcur )) (PreH32 : (((@Zlength Z) ((mt_lim ((ms_core (Mcur)))))) = 0)) (PreH33 : ((mt_qhead ((ms_core (Mcur)))) = (ms_qtail (Mcur)))) (PreH34 : ((ms_capacity_root_propagation_pending (Mcur)) = 0)) (PreH35 : (msolver_seed_shadow Mcur )) (PreH36 : (((ms_model (M)) = (@nil Z)) -> ((ms_model (Mcur)) = (@nil Z)))) (PreH37 : ((msat_fp32_positive_finite (ms_cla_decay (M)) ) -> (msat_fp32_positive_finite (ms_cla_decay (Mcur)) ))) (PreH38 : (cs = (solver_selected_vec (s) (type)))) (PreH39 : (solver_simplify_db_compaction_inv type Mcur words i j )),
+  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "type" ) )) # Int  |-> type)
+  **  ((( &( "cls" ) )) # Ptr  |-> cls)
+  **  ((( &( "cs" ) )) # Ptr  |-> cs)
+  **  (Vecp.rep_ptr cs cls (solver_simplify_keep_words (words) (i) (j)) )
+  **  (clause_db_rep (solver_selected_db (type) (Mcur)) )
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  (solver_simplify_db_rest_at s type Mcur reasons levels_ptr smp_wl asg )
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> asg)
+  **  (CharArray.seg asg 0 (ms_size (Mcur)) (mt_assigns ((ms_core (Mcur)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") z_nil )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_simplify_safety_wit_18 :=
 forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels_ptr: Z) (smp_wl: Z) (s: Z) (propagation_result: msolver) (Mprop: msolver) (Mcur: msolver) (words: (@list Z)) (asg: Z) (co: clause_obj) (jcur: Z) (cs: Z) (type: Z) (j: Z) (i: Z) (cls: Z) (reasons: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (solver_simplify_compaction_step smp_n smp_F smp_A_arr type Mcur words i j Mcur (solver_simplify_keep_words (words) (i) (j)) (j + 1 ) )) (PreH2 : (0 <= j)) (PreH3 : (j <= i)) (PreH4 : (i < ((@Zlength Z) (words)))) (PreH5 : (retval_4 <> 1)) (PreH6 : (clause_simplify_result (co_lits (co)) (mt_assigns ((ms_core (Mcur)))) retval_4 )) (PreH7 : (0 < (Znth (i - 0 ) words 0))) (PreH8 : (((Znth (i - 0 ) words 0) % ( 2 ) ) = 0)) (PreH9 : ((Znth (retval_3 - 0 ) (ms_reason_words (Mcur)) 0) <> (Znth (i - 0 ) words 0))) (PreH10 : (retval_3 = (lit_var_c ((Znth (0 - 0 ) (co_lits (co)) 0))))) (PreH11 : (retval_2 = (clause_lits_addr ((Znth (i - 0 ) words 0))))) (PreH12 : (vec_buf_ok cap cls )) (PreH13 : (cap <= INT_MAX)) (PreH14 : (((@Zlength Z) (words)) <= cap)) (PreH15 : (0 <= ((@Zlength Z) (words)))) (PreH16 : (jcur = j)) (PreH17 : (0 <= j)) (PreH18 : (j <= i)) (PreH19 : (i < ((@Zlength Z) (words)))) (PreH20 : (2 <= ((@Zlength Z) ((co_lits (co)))))) (PreH21 : (0 <= (ms_size (Mcur)))) (PreH22 : ((ms_size (Mcur)) <= INT_MAX)) (PreH23 : ((2 * (ms_size (Mcur)) ) <= INT_MAX)) (PreH24 : (((@Zlength Z) ((mt_assigns ((ms_core (Mcur)))))) = (ms_size (Mcur)))) (PreH25 : ((@Forall Z) lbool_cell (mt_assigns ((ms_core (Mcur)))) )) (PreH26 : ((@Forall Z) (lit_wf_c ((ms_size (Mcur)))) (co_lits (co)) )) (PreH27 : (0 <= (lit_var_c ((Znth (0 - 0 ) (co_lits (co)) 0))))) (PreH28 : ((lit_var_c ((Znth (0 - 0 ) (co_lits (co)) 0))) < (ms_size (Mcur)))) (PreH29 : (db_lookup (solver_selected_db (type) (Mcur)) (Znth (i - 0 ) words 0) co )) (PreH30 : (i < retval)) (PreH31 : (retval = ((@Zlength Z) (words)))) (PreH32 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH33 : ((ms_root_level (Mcur)) = (ms_root_level (M)))) (PreH34 : (solver_simplify_reuse M Mcur )) (PreH35 : (msolver_inv_assuming_strong smp_n smp_F smp_A_arr smp_A_arr Mcur )) (PreH36 : (((@Zlength Z) ((mt_lim ((ms_core (Mcur)))))) = 0)) (PreH37 : ((mt_qhead ((ms_core (Mcur)))) = (ms_qtail (Mcur)))) (PreH38 : ((ms_capacity_root_propagation_pending (Mcur)) = 0)) (PreH39 : (msolver_seed_shadow Mcur )) (PreH40 : (((ms_model (M)) = (@nil Z)) -> ((ms_model (Mcur)) = (@nil Z)))) (PreH41 : ((msat_fp32_positive_finite (ms_cla_decay (M)) ) -> (msat_fp32_positive_finite (ms_cla_decay (Mcur)) ))) (PreH42 : (cs = (solver_selected_vec (s) (type)))) (PreH43 : (solver_simplify_db_compaction_inv type Mcur words i j )),
   ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -35142,7 +37999,32 @@ forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_simplify_safety_wit_18 :=
+Definition solver_simplify_safety_wit_19 :=
+forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels_ptr: Z) (smp_wl: Z) (s: Z) (propagation_result: msolver) (Mprop: msolver) (Mcur: msolver) (words: (@list Z)) (asg: Z) (co: clause_obj) (jcur: Z) (cs: Z) (type: Z) (j: Z) (i: Z) (cls: Z) (reasons: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : (solver_simplify_compaction_step smp_n smp_F smp_A_arr type Mcur words i j Mcur (solver_simplify_keep_words (words) (i) (j)) (j + 1 ) )) (PreH2 : (0 <= j)) (PreH3 : (j <= i)) (PreH4 : (i < ((@Zlength Z) (words)))) (PreH5 : (retval_4 <> 1)) (PreH6 : (clause_simplify_result (co_lits (co)) (mt_assigns ((ms_core (Mcur)))) retval_4 )) (PreH7 : (0 < (Znth (i - 0 ) words 0))) (PreH8 : (((Znth (i - 0 ) words 0) % ( 2 ) ) = 0)) (PreH9 : ((Znth (retval_3 - 0 ) (ms_reason_words (Mcur)) 0) <> (Znth (i - 0 ) words 0))) (PreH10 : (retval_3 = (lit_var_c ((Znth (0 - 0 ) (co_lits (co)) 0))))) (PreH11 : (retval_2 = (clause_lits_addr ((Znth (i - 0 ) words 0))))) (PreH12 : (vec_buf_ok cap cls )) (PreH13 : (cap <= INT_MAX)) (PreH14 : (((@Zlength Z) (words)) <= cap)) (PreH15 : (0 <= ((@Zlength Z) (words)))) (PreH16 : (jcur = j)) (PreH17 : (0 <= j)) (PreH18 : (j <= i)) (PreH19 : (i < ((@Zlength Z) (words)))) (PreH20 : (2 <= ((@Zlength Z) ((co_lits (co)))))) (PreH21 : (0 <= (ms_size (Mcur)))) (PreH22 : ((ms_size (Mcur)) <= INT_MAX)) (PreH23 : ((2 * (ms_size (Mcur)) ) <= INT_MAX)) (PreH24 : (((@Zlength Z) ((mt_assigns ((ms_core (Mcur)))))) = (ms_size (Mcur)))) (PreH25 : ((@Forall Z) lbool_cell (mt_assigns ((ms_core (Mcur)))) )) (PreH26 : ((@Forall Z) (lit_wf_c ((ms_size (Mcur)))) (co_lits (co)) )) (PreH27 : (0 <= (lit_var_c ((Znth (0 - 0 ) (co_lits (co)) 0))))) (PreH28 : ((lit_var_c ((Znth (0 - 0 ) (co_lits (co)) 0))) < (ms_size (Mcur)))) (PreH29 : (db_lookup (solver_selected_db (type) (Mcur)) (Znth (i - 0 ) words 0) co )) (PreH30 : (i < retval)) (PreH31 : (retval = ((@Zlength Z) (words)))) (PreH32 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH33 : ((ms_root_level (Mcur)) = (ms_root_level (M)))) (PreH34 : (solver_simplify_reuse M Mcur )) (PreH35 : (msolver_inv_assuming_strong smp_n smp_F smp_A_arr smp_A_arr Mcur )) (PreH36 : (((@Zlength Z) ((mt_lim ((ms_core (Mcur)))))) = 0)) (PreH37 : ((mt_qhead ((ms_core (Mcur)))) = (ms_qtail (Mcur)))) (PreH38 : ((ms_capacity_root_propagation_pending (Mcur)) = 0)) (PreH39 : (msolver_seed_shadow Mcur )) (PreH40 : (((ms_model (M)) = (@nil Z)) -> ((ms_model (Mcur)) = (@nil Z)))) (PreH41 : ((msat_fp32_positive_finite (ms_cla_decay (M)) ) -> (msat_fp32_positive_finite (ms_cla_decay (Mcur)) ))) (PreH42 : (cs = (solver_selected_vec (s) (type)))) (PreH43 : (solver_simplify_db_compaction_inv type Mcur words i j )),
+  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "type" ) )) # Int  |-> type)
+  **  ((( &( "cls" ) )) # Ptr  |-> cls)
+  **  ((( &( "cs" ) )) # Ptr  |-> cs)
+  **  (Vecp.rep_ptr cs cls (solver_simplify_keep_words (words) (i) (j)) )
+  **  (clause_db_rep (solver_selected_db (type) (Mcur)) )
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  (solver_simplify_db_rest_at s type Mcur reasons levels_ptr smp_wl asg )
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> asg)
+  **  (CharArray.seg asg 0 (ms_size (Mcur)) (mt_assigns ((ms_core (Mcur)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") z_nil )
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_simplify_safety_wit_20 :=
 (
 forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels_ptr: Z) (smp_wl: Z) (s: Z) (propagation_result: msolver) (Mprop: msolver) (Mcur: msolver) (words: (@list Z)) (asg: Z) (co: clause_obj) (jcur: Z) (Mnext: msolver) (words_next: (@list Z)) (cs: Z) (type: Z) (j: Z) (i: Z) (cls: Z) (reasons: Z)  (PreH1 : ((ms_cap (Mnext)) = (ms_cap (M)))) (PreH2 : ((ms_root_level (Mnext)) = (ms_root_level (M)))) (PreH3 : (solver_simplify_reuse M Mnext )) (PreH4 : (((ms_model (M)) = (@nil Z)) -> ((ms_model (Mnext)) = (@nil Z)))) (PreH5 : ((msat_fp32_positive_finite (ms_cla_decay (M)) ) -> (msat_fp32_positive_finite (ms_cla_decay (Mnext)) ))) (PreH6 : (cs = (solver_selected_vec (s) (type)))) (PreH7 : (solver_simplify_compaction_step smp_n smp_F smp_A_arr type Mcur words i jcur Mnext words_next j )),
   ((( &( "s" ) )) # Ptr  |-> s)
@@ -35192,7 +38074,7 @@ forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 ).
 
-Definition solver_simplify_safety_wit_18_split_goal_1 :=
+Definition solver_simplify_safety_wit_20_split_goal_1 :=
 forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels_ptr: Z) (smp_wl: Z) (s: Z) (propagation_result: msolver) (Mprop: msolver) (Mcur: msolver) (words: (@list Z)) (asg: Z) (co: clause_obj) (jcur: Z) (Mnext: msolver) (words_next: (@list Z)) (cs: Z) (type: Z) (j: Z) (i: Z) (cls: Z) (reasons: Z)  (PreH1 : ((ms_cap (Mnext)) = (ms_cap (M)))) (PreH2 : ((ms_root_level (Mnext)) = (ms_root_level (M)))) (PreH3 : (solver_simplify_reuse M Mnext )) (PreH4 : (((ms_model (M)) = (@nil Z)) -> ((ms_model (Mnext)) = (@nil Z)))) (PreH5 : ((msat_fp32_positive_finite (ms_cla_decay (M)) ) -> (msat_fp32_positive_finite (ms_cla_decay (Mnext)) ))) (PreH6 : (cs = (solver_selected_vec (s) (type)))) (PreH7 : (solver_simplify_compaction_step smp_n smp_F smp_A_arr type Mcur words i jcur Mnext words_next j )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "cs" ) )) # Ptr  |-> cs)
@@ -35216,7 +38098,7 @@ forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels
   “ ((i + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_simplify_safety_wit_18_split_goal_2 :=
+Definition solver_simplify_safety_wit_20_split_goal_2 :=
 forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels_ptr: Z) (smp_wl: Z) (s: Z) (propagation_result: msolver) (Mprop: msolver) (Mcur: msolver) (words: (@list Z)) (asg: Z) (co: clause_obj) (jcur: Z) (Mnext: msolver) (words_next: (@list Z)) (cs: Z) (type: Z) (j: Z) (i: Z) (cls: Z) (reasons: Z)  (PreH1 : ((ms_cap (Mnext)) = (ms_cap (M)))) (PreH2 : ((ms_root_level (Mnext)) = (ms_root_level (M)))) (PreH3 : (solver_simplify_reuse M Mnext )) (PreH4 : (((ms_model (M)) = (@nil Z)) -> ((ms_model (Mnext)) = (@nil Z)))) (PreH5 : ((msat_fp32_positive_finite (ms_cla_decay (M)) ) -> (msat_fp32_positive_finite (ms_cla_decay (Mnext)) ))) (PreH6 : (cs = (solver_selected_vec (s) (type)))) (PreH7 : (solver_simplify_compaction_step smp_n smp_F smp_A_arr type Mcur words i jcur Mnext words_next j )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "cs" ) )) # Ptr  |-> cs)
@@ -35240,7 +38122,32 @@ forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels
   “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_simplify_safety_wit_19 :=
+Definition solver_simplify_safety_wit_21 :=
+forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels_ptr: Z) (smp_wl: Z) (s: Z) (propagation_result: msolver) (Mprop: msolver) (Mcur: msolver) (words: (@list Z)) (asg: Z) (co: clause_obj) (jcur: Z) (Mnext: msolver) (words_next: (@list Z)) (cs: Z) (type: Z) (j: Z) (i: Z) (cls: Z) (reasons: Z)  (PreH1 : ((ms_cap (Mnext)) = (ms_cap (M)))) (PreH2 : ((ms_root_level (Mnext)) = (ms_root_level (M)))) (PreH3 : (solver_simplify_reuse M Mnext )) (PreH4 : (((ms_model (M)) = (@nil Z)) -> ((ms_model (Mnext)) = (@nil Z)))) (PreH5 : ((msat_fp32_positive_finite (ms_cla_decay (M)) ) -> (msat_fp32_positive_finite (ms_cla_decay (Mnext)) ))) (PreH6 : (cs = (solver_selected_vec (s) (type)))) (PreH7 : (solver_simplify_compaction_step smp_n smp_F smp_A_arr type Mcur words i jcur Mnext words_next j )),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "cs" ) )) # Ptr  |-> cs)
+  **  ((( &( "type" ) )) # Int  |-> type)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "cls" ) )) # Ptr  |-> cls)
+  **  (Vecp.rep_ptr cs cls words_next )
+  **  (clause_db_rep (solver_selected_db (type) (Mnext)) )
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> asg)
+  **  (CharArray.seg asg 0 (ms_size (Mnext)) (mt_assigns ((ms_core (Mnext)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") z_nil )
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (solver_simplify_db_rest_at s type Mnext reasons levels_ptr smp_wl asg )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_simplify_safety_wit_22 :=
 (
 forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels_ptr: Z) (smp_wl: Z) (s: Z) (propagation_result: msolver) (Mprop: msolver) (type: Z) (reasons: Z) ,
   ((( &( "s" ) )) # Ptr  |-> s)
@@ -35272,7 +38179,7 @@ forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels
   &&  “ ((INT_MIN) <= (type + 1 )) ”
 ).
 
-Definition solver_simplify_safety_wit_19_split_goal_1 :=
+Definition solver_simplify_safety_wit_22_split_goal_1 :=
 forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels_ptr: Z) (smp_wl: Z) (s: Z) (propagation_result: msolver) (Mprop: msolver) (type: Z) (reasons: Z) ,
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "type" ) )) # Int  |-> type)
@@ -35287,7 +38194,7 @@ forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels
   “ ((type + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_simplify_safety_wit_19_split_goal_2 :=
+Definition solver_simplify_safety_wit_22_split_goal_2 :=
 forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels_ptr: Z) (smp_wl: Z) (s: Z) (propagation_result: msolver) (Mprop: msolver) (type: Z) (reasons: Z) ,
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "type" ) )) # Int  |-> type)
@@ -35300,6 +38207,22 @@ forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels
   **  ((( &( "false" ) )) # Int  |-> 0)
 |--
   “ ((INT_MIN) <= (type + 1 )) ”
+.
+
+Definition solver_simplify_safety_wit_23 :=
+forall (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M: msolver) (levels_ptr: Z) (smp_wl: Z) (s: Z) (propagation_result: msolver) (Mprop: msolver) (type: Z) (reasons: Z) ,
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "type" ) )) # Int  |-> type)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (solver_simplify_outer_loop s smp_n smp_F smp_A_arr reasons levels_ptr (type + 1 ) M smp_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_simplify_entail_wit_1 :=
@@ -39963,6 +42886,87 @@ forall (solve_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (M: msolver) (s: Z
 .
 
 Definition solver_solve_safety_wit_15 :=
+forall (solve_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (M: msolver) (s: Z) (begin: Z) (endvar: Z) (Mdrained: msolver) (Mready: msolver) (levels_ptr: Z) (raw: (@list Z)) (Mcur: msolver) (k: Z) (values_p_v: Z) (nof_conflicts_p_v: fp64) (nof_learnts_p_v: fp64)  (PreH1 : (A_arr = (assumption_prefix (raw) (((@Zlength Z) (raw)))))) (PreH2 : (0 <= k)) (PreH3 : (k < ((@Zlength Z) (raw)))) (PreH4 : (assumption_true_advance n F A_arr raw k Mcur )) (PreH5 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH6 : (solver_query_reuse M Mcur )) (PreH7 : (0 <= k)) (PreH8 : (k < ((@Zlength Z) (raw)))) (PreH9 : (endvar = (begin + (((@Zlength Z) (raw)) * sizeof(INT))))) (PreH10 : (A_arr = (assumption_prefix (raw) (((@Zlength Z) (raw)))))) (PreH11 : ((@Forall Z) (lit_wf_c (n)) raw )) (PreH12 : (raw <> (@nil Z))) (PreH13 : ((ms_size (Mcur)) = n)) (PreH14 : (0 <= n)) (PreH15 : ((2 * n ) <= INT_MAX)) (PreH16 : (((@Zlength Z) ((mt_assigns ((ms_core (Mcur)))))) = n)) (PreH17 : (msolver_inv_assuming_strong n F A_arr (assumption_prefix (raw) (k)) Mcur )) (PreH18 : ((mt_qhead ((ms_core (Mcur)))) = (ms_qtail (Mcur)))) (PreH19 : ((ms_capacity_root_propagation_pending (Mcur)) = 0)) (PreH20 : (msolver_seed_shadow Mcur )) (PreH21 : (1 = ((1 - (2 * (lit_sign_c (((@Znth Z) (k) (raw) (0)))) ) ) * ((@Znth Z) ((lit_var_c (((@Znth Z) (k) (raw) (0))))) ((mt_assigns ((ms_core (Mcur))))) (0)) ))),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  ((( &( "endvar" ) )) # Ptr  |-> endvar)
+  **  ((( &( "i" ) )) # Ptr  |-> (begin + (k * sizeof(INT))))
+  **  ((( &( "values" ) )) # Ptr  |-> values_p_v)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> values_p_v)
+  **  (CharArray.seg values_p_v 0 n (mt_assigns ((ms_core (Mcur)))) )
+  **  (solver_char_tail values_p_v n (ms_cap (Mcur)) )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (raw)) raw )
+  **  (solver_assigns_focus_frame_wl_at s Mcur solve_wl levels_ptr )
+  **  ((( &( "nof_conflicts" ) )) # Double  |-> nof_conflicts_p_v)
+  **  ((( &( "nof_learnts" ) )) # Double  |-> nof_learnts_p_v)
+  **  ((( &( "status" ) )) # Char  |-> 0)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_solve_safety_wit_16 :=
+forall (solve_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (M: msolver) (s: Z) (begin: Z) (endvar: Z) (Mdrained: msolver) (Mready: msolver) (levels_ptr: Z) (raw: (@list Z)) (Mcur: msolver) (k: Z) (Mdecide: msolver) (propagation_result: msolver) (Mprop: msolver) (values_p_v: Z) (nof_conflicts_p_v: fp64) (nof_learnts_p_v: fp64) (retval: Z)  (PreH1 : ((ms_size (Mprop)) = n)) (PreH2 : (0 <= n)) (PreH3 : ((2 * n ) <= INT_MAX)) (PreH4 : (((@Zlength Z) ((mt_assigns ((ms_core (Mprop)))))) = n)) (PreH5 : ((ms_cap (Mprop)) = (ms_cap (M)))) (PreH6 : (solver_query_reuse M Mprop )) (PreH7 : (assumption_propagation_success n F A_arr raw (k + 1 ) Mprop )) (PreH8 : (retval = 0)) (PreH9 : (retval = 0)) (PreH10 : (solver_propagation_inv n F A_arr (PropagationAssuming ((assumption_prefix (raw) ((k + 1 ))))) propagation_result )) (PreH11 : (propagation_caller_frame Mdecide propagation_result )) (PreH12 : (minisat_propagation_reuse_live Mdecide propagation_result )) (PreH13 : (msolver_seed_shadow propagation_result )) (PreH14 : ((mt_qhead ((ms_core (propagation_result)))) = (ms_qtail (propagation_result)))) (PreH15 : (solver_propagation_inv n F A_arr (PropagationAssuming ((assumption_prefix (raw) ((k + 1 ))))) Mdecide )) (PreH16 : (msolver_seed_shadow Mdecide )) (PreH17 : ((ms_cap (Mdecide)) = (ms_cap (M)))) (PreH18 : (solver_query_reuse M Mdecide )) (PreH19 : (assumption_fresh_transition n F A_arr raw k Mcur Mdecide )) (PreH20 : (assumption_fresh_ready n raw k Mcur )) (PreH21 : (0 <= k)) (PreH22 : (k < ((@Zlength Z) (raw)))) (PreH23 : (assumption_fresh_ready n raw k Mcur )) (PreH24 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH25 : (solver_query_reuse M Mcur )) (PreH26 : (0 <= k)) (PreH27 : (k < ((@Zlength Z) (raw)))) (PreH28 : (endvar = (begin + (((@Zlength Z) (raw)) * sizeof(INT))))) (PreH29 : (A_arr = (assumption_prefix (raw) (((@Zlength Z) (raw)))))) (PreH30 : ((@Forall Z) (lit_wf_c (n)) raw )) (PreH31 : (raw <> (@nil Z))) (PreH32 : ((ms_size (Mcur)) = n)) (PreH33 : (0 <= n)) (PreH34 : ((2 * n ) <= INT_MAX)) (PreH35 : (((@Zlength Z) ((mt_assigns ((ms_core (Mcur)))))) = n)) (PreH36 : (msolver_inv_assuming_strong n F A_arr (assumption_prefix (raw) (k)) Mcur )) (PreH37 : ((mt_qhead ((ms_core (Mcur)))) = (ms_qtail (Mcur)))) (PreH38 : ((ms_capacity_root_propagation_pending (Mcur)) = 0)) (PreH39 : (msolver_seed_shadow Mcur )) (PreH40 : (1 <> ((1 - (2 * (lit_sign_c (((@Znth Z) (k) (raw) (0)))) ) ) * ((@Znth Z) ((lit_var_c (((@Znth Z) (k) (raw) (0))))) ((mt_assigns ((ms_core (Mcur))))) (0)) ))) (PreH41 : (0 = ((1 - (2 * (lit_sign_c (((@Znth Z) (k) (raw) (0)))) ) ) * ((@Znth Z) ((lit_var_c (((@Znth Z) (k) (raw) (0))))) ((mt_assigns ((ms_core (Mcur))))) (0)) ))),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "values" ) )) # Ptr  |-> values_p_v)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> values_p_v)
+  **  (CharArray.seg values_p_v 0 n (mt_assigns ((ms_core (Mprop)))) )
+  **  (solver_char_tail values_p_v n (ms_cap (Mprop)) )
+  **  (solver_assigns_focus_frame_wl_at s Mprop solve_wl levels_ptr )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  (IntArray.seg begin 0 ((@Zlength Z) (raw)) raw )
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  ((( &( "endvar" ) )) # Ptr  |-> endvar)
+  **  ((( &( "i" ) )) # Ptr  |-> (begin + (k * sizeof(INT))))
+  **  ((( &( "nof_conflicts" ) )) # Double  |-> nof_conflicts_p_v)
+  **  ((( &( "nof_learnts" ) )) # Double  |-> nof_learnts_p_v)
+  **  ((( &( "status" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_solve_safety_wit_17 :=
+forall (solve_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (M: msolver) (s: Z) (begin: Z) (endvar: Z) (Mdrained: msolver) (Mready: msolver) (levels_ptr: Z) (raw: (@list Z)) (Mcur: msolver) (k: Z) (values_p_v: Z) (nof_conflicts_p_v: fp64) (nof_learnts_p_v: fp64)  (PreH1 : ((ms_cap (Mcur)) = (ms_cap (M)))) (PreH2 : (solver_query_reuse M Mcur )) (PreH3 : (0 <= k)) (PreH4 : (k < ((@Zlength Z) (raw)))) (PreH5 : (endvar = (begin + (((@Zlength Z) (raw)) * sizeof(INT))))) (PreH6 : (A_arr = (assumption_prefix (raw) (((@Zlength Z) (raw)))))) (PreH7 : ((@Forall Z) (lit_wf_c (n)) raw )) (PreH8 : (raw <> (@nil Z))) (PreH9 : ((ms_size (Mcur)) = n)) (PreH10 : (0 <= n)) (PreH11 : ((2 * n ) <= INT_MAX)) (PreH12 : (((@Zlength Z) ((mt_assigns ((ms_core (Mcur)))))) = n)) (PreH13 : (msolver_inv_assuming_strong n F A_arr (assumption_prefix (raw) (k)) Mcur )) (PreH14 : ((mt_qhead ((ms_core (Mcur)))) = (ms_qtail (Mcur)))) (PreH15 : ((ms_capacity_root_propagation_pending (Mcur)) = 0)) (PreH16 : (msolver_seed_shadow Mcur )) (PreH17 : (1 <> ((1 - (2 * (lit_sign_c (((@Znth Z) (k) (raw) (0)))) ) ) * ((@Znth Z) ((lit_var_c (((@Znth Z) (k) (raw) (0))))) ((mt_assigns ((ms_core (Mcur))))) (0)) ))) (PreH18 : (0 <> ((1 - (2 * (lit_sign_c (((@Znth Z) (k) (raw) (0)))) ) ) * ((@Znth Z) ((lit_var_c (((@Znth Z) (k) (raw) (0))))) ((mt_assigns ((ms_core (Mcur))))) (0)) ))) (PreH19 : ((-1) <> ((1 - (2 * (lit_sign_c (((@Znth Z) (k) (raw) (0)))) ) ) * ((@Znth Z) ((lit_var_c (((@Znth Z) (k) (raw) (0))))) ((mt_assigns ((ms_core (Mcur))))) (0)) ))),
+  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "begin" ) )) # Ptr  |-> begin)
+  **  ((( &( "endvar" ) )) # Ptr  |-> endvar)
+  **  ((( &( "i" ) )) # Ptr  |-> (begin + (k * sizeof(INT))))
+  **  ((( &( "values" ) )) # Ptr  |-> values_p_v)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> values_p_v)
+  **  (CharArray.seg values_p_v 0 n (mt_assigns ((ms_core (Mcur)))) )
+  **  (solver_char_tail values_p_v n (ms_cap (Mcur)) )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (raw)) raw )
+  **  (solver_assigns_focus_frame_wl_at s Mcur solve_wl levels_ptr )
+  **  ((( &( "nof_conflicts" ) )) # Double  |-> nof_conflicts_p_v)
+  **  ((( &( "nof_learnts" ) )) # Double  |-> nof_learnts_p_v)
+  **  ((( &( "status" ) )) # Char  |-> 0)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_solve_safety_wit_18 :=
 forall (solve_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (M: msolver) (s: Z) (begin: Z) (endvar: Z) (Mdrained: msolver) (Mready: msolver) (Mcur: msolver) (Mterminal: msolver) (terminal_levels: Z) (status: Z) (nof_conflicts_p_v: fp64) (nof_learnts_p_v: fp64)  (PreH1 : ((ms_cap (Mterminal)) = (ms_cap (M)))) (PreH2 : (solver_terminal_reuse n F A_arr M Mterminal status )) (PreH3 : ((ms_size (Mterminal)) = n)) (PreH4 : ((-1) <= status)) (PreH5 : (status <= 1)) (PreH6 : (status <> 0)) (PreH7 : ((status = 1) -> ((model_saved n F A_arr Mterminal ) /\ (solver_sat_cancel_ready n F A_arr Mterminal )))) (PreH8 : ((status = (-1)) -> (cnf_unsat n (cnf_with_units (F) (A_arr)) ))) (PreH9 : (status <> 0)) (PreH10 : ((-1) <= status)) (PreH11 : (status <= 1)),
   ((( &( "status" ) )) # Char  |-> status)
   **  ((( &( "endvar" ) )) # Ptr  |-> endvar)
@@ -39987,7 +42991,7 @@ forall (solve_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (M: msolver) (s: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_solve_safety_wit_16 :=
+Definition solver_solve_safety_wit_19 :=
 forall (solve_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (M: msolver) (s: Z) (begin: Z) (endvar: Z) (Mdrained: msolver) (Mready: msolver) (Mcur: msolver) (Mterminal: msolver) (status: Z) (nof_conflicts_p_v: fp64) (nof_learnts_p_v: fp64) (Msat: msolver)  (PreH1 : (status = (-1))) (PreH2 : (status = 1)) (PreH3 : ((ms_cap (Msat)) = (ms_cap (M)))) (PreH4 : ((ms_cap (Mterminal)) = (ms_cap (M)))) (PreH5 : (solver_terminal_reuse n F A_arr M Mterminal status )) (PreH6 : ((ms_size (Mterminal)) = n)) (PreH7 : ((-1) <= status)) (PreH8 : (status <= 1)) (PreH9 : (status <> 0)) (PreH10 : ((status = 1) -> ((model_saved n F A_arr Mterminal ) /\ (solver_sat_cancel_ready n F A_arr Mterminal )))) (PreH11 : ((status = (-1)) -> (cnf_unsat n (cnf_with_units (F) (A_arr)) ))) (PreH12 : (status <> 0)) (PreH13 : ((-1) <= status)) (PreH14 : (status <= 1)),
   ((( &( "status" ) )) # Char  |-> status)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -40010,7 +43014,7 @@ forall (solve_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (M: msolver) (s: Z
   “ False ”
 .
 
-Definition solver_solve_safety_wit_17 :=
+Definition solver_solve_safety_wit_20 :=
 forall (solve_wl: Z) (n: Z) (F: cnf) (A_arr: (@list literal)) (M: msolver) (s: Z) (begin: Z) (endvar: Z) (Mdrained: msolver) (Mready: msolver) (Mcur: msolver) (Mterminal: msolver) (status: Z) (nof_conflicts_p_v: fp64) (nof_learnts_p_v: fp64) (Munsat: msolver)  (PreH1 : (status <> (-1))) (PreH2 : (status = (-1))) (PreH3 : ((ms_cap (Munsat)) = (ms_cap (M)))) (PreH4 : ((ms_cap (Mterminal)) = (ms_cap (M)))) (PreH5 : (solver_terminal_reuse n F A_arr M Mterminal status )) (PreH6 : ((ms_size (Mterminal)) = n)) (PreH7 : ((-1) <= status)) (PreH8 : (status <= 1)) (PreH9 : (status <> 0)) (PreH10 : ((status = 1) -> ((model_saved n F A_arr Mterminal ) /\ (solver_sat_cancel_ready n F A_arr Mterminal )))) (PreH11 : ((status = (-1)) -> (cnf_unsat n (cnf_with_units (F) (A_arr)) ))) (PreH12 : (status <> 0)) (PreH13 : ((-1) <= status)) (PreH14 : (status <= 1)),
   ((( &( "status" ) )) # Char  |-> status)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -45822,13 +48826,13 @@ forall (conflicts: Z) (s: Z) ,
 (* Shallow FunAssertion specs for solver_setnvars. *)
 Definition solver_setnvars_sig : FuncSig := ([ * struct "solver_t"; i32], void)%ctype.
 
-Definition solver_setnvars_solver_setnvars_incremental_spec : Spec solver_setnvars_sig :=
+Definition solver_setnvars_solver_setnvars_incremental_spec : naive_C_Rules.Spec solver_setnvars_sig :=
   fun F_2 =>
 ALL (nv: Z),
 ALL (F: cnf),
 ALL (M: msolver),
 HoareFun ([ * struct "solver_t"; i32], void)%ctype
-  (fun '(s, n) =>
+  (fun '((_ as s), (_ as n)) =>
   (“ (solver_update_ready nv F (@nil literal) M ) ”
   &&  “ (solver_query_watch_ready M ) ”
   &&  “ ((ms_capacity_root_propagation_pending (M)) = 0) ”
@@ -45836,7 +48840,7 @@ HoareFun ([ * struct "solver_t"; i32], void)%ctype
   &&  “ (n <= (Z.max ((ms_cap (M))) ((INT_MAX ÷ 4 )))) ”
   &&  (solver_incremental_ownership_at s M )
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
-  (fun '(s, n) (_ : unit) =>
+  (fun '((_ as s), (_ as n)) (_ : unit) =>
   (EX (Mnew: msolver) ,
   “ (nv <= (ms_size (Mnew))) ”
   &&  “ (solver_update_ready (ms_size (Mnew)) F (@nil literal) Mnew ) ”
@@ -45847,7 +48851,7 @@ HoareFun ([ * struct "solver_t"; i32], void)%ctype
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
   F_2.
 
-Definition solver_setnvars_setnvars_spec : Spec solver_setnvars_sig :=
+Definition solver_setnvars_setnvars_spec : naive_C_Rules.Spec solver_setnvars_sig :=
   fun F =>
 ALL (sn_F: cnf),
 ALL (sn_A_arr: (@list literal)),
@@ -45855,14 +48859,14 @@ ALL (sn_A_inst: (@list literal)),
 ALL (sn_M: msolver),
 ALL (sn_root: Z),
 HoareFun ([ * struct "solver_t"; i32], void)%ctype
-  (fun '(s, n) =>
+  (fun '((_ as s), (_ as n)) =>
   (“ (0 <= n) ”
   &&  “ (n <= (Z.max ((ms_cap (sn_M))) ((INT_MAX ÷ 4 )))) ”
   &&  “ ((2 * (ms_cap (sn_M)) ) <= INT_MAX) ”
   &&  “ (solver_support_inv (ms_size (sn_M)) sn_F sn_A_arr sn_A_inst sn_root sn_M ) ”
   &&  (solver_rep_growable s sn_M )
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
-  (fun '(s, n) (_ : unit) =>
+  (fun '((_ as s), (_ as n)) (_ : unit) =>
   (EX (Mnew: msolver) ,
   “ ((ms_size (sn_M)) <= (ms_size (Mnew))) ”
   &&  “ ((ms_cap (sn_M)) <= (ms_cap (Mnew))) ”
@@ -45919,7 +48923,7 @@ EX (sn_F: cnf) (sn_A_arr: (@list literal)) (sn_A_inst: (@list literal)) (sn_M: m
 (* Shallow FunAssertion specs for solver_nconflicts. *)
 Definition solver_nconflicts_sig : FuncSig := ([ * struct "solver_t"], i32)%ctype.
 
-Definition solver_nconflicts_solver_nconflicts_incremental_spec : Spec solver_nconflicts_sig :=
+Definition solver_nconflicts_solver_nconflicts_incremental_spec : naive_C_Rules.Spec solver_nconflicts_sig :=
   fun F =>
 ALL (M: msolver),
 HoareFun ([ * struct "solver_t"], i32)%ctype
@@ -45930,7 +48934,7 @@ HoareFun ([ * struct "solver_t"], i32)%ctype
   &&  (solver_incremental_ownership_at s M )))
   F.
 
-Definition solver_nconflicts_solver_nconflicts_spec : Spec solver_nconflicts_sig :=
+Definition solver_nconflicts_solver_nconflicts_spec : naive_C_Rules.Spec solver_nconflicts_sig :=
   fun F =>
 ALL (conflicts: Z),
 HoareFun ([ * struct "solver_t"], i32)%ctype
@@ -45959,7 +48963,7 @@ EX (conflicts: Z) ,
 (* Shallow FunAssertion specs for solver_nclauses. *)
 Definition solver_nclauses_sig : FuncSig := ([ * struct "solver_t"], i32)%ctype.
 
-Definition solver_nclauses_solver_nclauses_incremental_spec : Spec solver_nclauses_sig :=
+Definition solver_nclauses_solver_nclauses_incremental_spec : naive_C_Rules.Spec solver_nclauses_sig :=
   fun F =>
 ALL (M: msolver),
 HoareFun ([ * struct "solver_t"], i32)%ctype
@@ -45970,7 +48974,7 @@ HoareFun ([ * struct "solver_t"], i32)%ctype
   &&  (solver_incremental_ownership_at s M )))
   F.
 
-Definition solver_nclauses_solver_nclauses_spec : Spec solver_nclauses_sig :=
+Definition solver_nclauses_solver_nclauses_spec : naive_C_Rules.Spec solver_nclauses_sig :=
   fun F =>
 ALL (l: (@list Z)),
 HoareFun ([ * struct "solver_t"], i32)%ctype
@@ -45999,7 +49003,7 @@ EX (l: (@list Z)) ,
 (* Shallow FunAssertion specs for solver_nvars. *)
 Definition solver_nvars_sig : FuncSig := ([ * struct "solver_t"], i32)%ctype.
 
-Definition solver_nvars_solver_nvars_incremental_spec : Spec solver_nvars_sig :=
+Definition solver_nvars_solver_nvars_incremental_spec : naive_C_Rules.Spec solver_nvars_sig :=
   fun F =>
 ALL (M: msolver),
 HoareFun ([ * struct "solver_t"], i32)%ctype
@@ -46010,7 +49014,7 @@ HoareFun ([ * struct "solver_t"], i32)%ctype
   &&  (solver_incremental_ownership_at s M )))
   F.
 
-Definition solver_nvars_solver_nvars_spec : Spec solver_nvars_sig :=
+Definition solver_nvars_solver_nvars_spec : naive_C_Rules.Spec solver_nvars_sig :=
   fun F =>
 ALL (n: Z),
 HoareFun ([ * struct "solver_t"], i32)%ctype
@@ -46039,14 +49043,14 @@ EX (n: Z) ,
 (* Shallow FunAssertion specs for solver_solve. *)
 Definition solver_solve_sig : FuncSig := ([ * struct "solver_t";  * i32;  * i32], i32)%ctype.
 
-Definition solver_solve_solver_solve_incremental_spec : Spec solver_solve_sig :=
+Definition solver_solve_solver_solve_incremental_spec : naive_C_Rules.Spec solver_solve_sig :=
   fun F_2 =>
 ALL (n: Z),
 ALL (F: cnf),
 ALL (A_arr: (@list literal)),
 ALL (M: msolver),
 HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
-  (fun '(s, (begin, endvar)) =>
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) =>
   (“ (solver_update_ready n F (@nil literal) M ) ”
   &&  “ ((ms_capacity_root_propagation_pending (M)) = 0) ”
   &&  “ (solver_query_watch_ready M ) ”
@@ -46060,7 +49064,7 @@ HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
   **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
   **  ((( &( "true" ) )) # Int  |-> 1)
   **  ((( &( "false" ) )) # Int  |-> 0)))
-  (fun '(s, (begin, endvar)) retval =>
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) retval =>
 (orp
   (EX (Mout: msolver) ,
   “ (solver_public_query_entry n F Mout ) ”
@@ -46120,7 +49124,7 @@ HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
   **  ((( &( "false" ) )) # Int  |-> 0)))))
   F_2.
 
-Definition solver_solve_solver_solve_spec : Spec solver_solve_sig :=
+Definition solver_solve_solver_solve_spec : naive_C_Rules.Spec solver_solve_sig :=
   fun F_2 =>
 ALL (solve_wl: Z),
 ALL (n: Z),
@@ -46128,7 +49132,7 @@ ALL (F: cnf),
 ALL (A_arr: (@list literal)),
 ALL (M: msolver),
 HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
-  (fun '(s, (begin, endvar)) =>
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) =>
   (“ (solver_update_ready n F (@nil literal) M ) ”
   &&  “ ((ms_capacity_root_propagation_pending (M)) = 0) ”
   &&  “ (solver_query_watch_ready M ) ”
@@ -46143,7 +49147,7 @@ HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
   **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
   **  ((( &( "true" ) )) # Int  |-> 1)
   **  ((( &( "false" ) )) # Int  |-> 0)))
-  (fun '(s, (begin, endvar)) retval =>
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) retval =>
 (orp
   (EX (Msat: msolver) ,
   “ (retval = 1) ”
@@ -46314,7 +49318,7 @@ EX (solve_wl: Z) (n_2: Z) (F_2: cnf) (A_arr_2: (@list literal)) (M_2: msolver) ,
 (* Shallow FunAssertion specs for solver_simplify. *)
 Definition solver_simplify_sig : FuncSig := ([ * struct "solver_t"], i32)%ctype.
 
-Definition solver_simplify_solver_simplify_incremental_spec : Spec solver_simplify_sig :=
+Definition solver_simplify_solver_simplify_incremental_spec : naive_C_Rules.Spec solver_simplify_sig :=
   fun F_2 =>
 ALL (n: Z),
 ALL (F: cnf),
@@ -46360,7 +49364,7 @@ HoareFun ([ * struct "solver_t"], i32)%ctype
   **  ((( &( "false" ) )) # Int  |-> 0))))
   F_2.
 
-Definition solver_simplify_solver_simplify_spec : Spec solver_simplify_sig :=
+Definition solver_simplify_solver_simplify_spec : naive_C_Rules.Spec solver_simplify_sig :=
   fun F =>
 ALL (smp_n: Z),
 ALL (smp_F: cnf),
@@ -46463,7 +49467,7 @@ EX (smp_n: Z) (smp_F: cnf) (smp_A_arr: (@list literal)) (M_2: msolver) (levels_p
 (* Shallow FunAssertion specs for solver_addclause. *)
 Definition solver_addclause_sig : FuncSig := ([ * struct "solver_t";  * i32;  * i32], i32)%ctype.
 
-Definition solver_addclause_solver_addclause_incremental_spec : Spec solver_addclause_sig :=
+Definition solver_addclause_solver_addclause_incremental_spec : naive_C_Rules.Spec solver_addclause_sig :=
   fun F_2 =>
 ALL (n: Z),
 ALL (input_bound: Z),
@@ -46471,7 +49475,7 @@ ALL (F: cnf),
 ALL (M: msolver),
 ALL (input: (@list Z)),
 HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
-  (fun '(s, (begin, endvar)) =>
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) =>
   (“ (solver_update_ready n F (@nil literal) M ) ”
   &&  “ ((ms_capacity_root_propagation_pending (M)) = 0) ”
   &&  “ (solver_query_watch_ready M ) ”
@@ -46486,7 +49490,7 @@ HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
   **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
   **  ((( &( "true" ) )) # Int  |-> 1)
   **  ((( &( "false" ) )) # Int  |-> 0)))
-  (fun '(s, (begin, endvar)) retval =>
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) retval =>
 (orp
   (EX (Mout: msolver)  (current: (@list Z))  (Fnew: cnf) ,
   “ (((@Zlength Z) (current)) = ((@Zlength Z) (input))) ”
@@ -46518,7 +49522,7 @@ HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
   **  ((( &( "false" ) )) # Int  |-> 0))))
   F_2.
 
-Definition solver_addclause_addclause_spec : Spec solver_addclause_sig :=
+Definition solver_addclause_addclause_spec : naive_C_Rules.Spec solver_addclause_sig :=
   fun F =>
 ALL (ac_F: cnf),
 ALL (ac_A_arr: (@list literal)),
@@ -46527,7 +49531,7 @@ ALL (ac_M: msolver),
 ALL (ac_n: Z),
 ALL (ac_input: (@list Z)),
 HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
-  (fun '(s, (begin, endvar)) =>
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) =>
   (“ (0 <= ac_n) ”
   &&  “ (ac_n <= (Z.max ((ms_cap (ac_M))) ((INT_MAX ÷ 4 )))) ”
   &&  “ ((2 * (ms_cap (ac_M)) ) <= INT_MAX) ”
@@ -46545,7 +49549,7 @@ HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
   **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
   **  ((( &( "true" ) )) # Int  |-> 1)
   **  ((( &( "false" ) )) # Int  |-> 0)))
-  (fun '(s, (begin, endvar)) retval =>
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) retval =>
 (orp
   (“ (retval = 1) ”
   &&  (addclause_support_post_at s begin ac_n ac_F ac_A_arr ac_A_inst ac_M ac_input retval )
@@ -46659,6 +49663,7 @@ Axiom proof_of_solver_setnvars_safety_wit_8 : solver_setnvars_safety_wit_8.
 Axiom proof_of_solver_setnvars_safety_wit_9 : solver_setnvars_safety_wit_9.
 Axiom proof_of_solver_setnvars_safety_wit_10 : solver_setnvars_safety_wit_10.
 Axiom proof_of_solver_setnvars_safety_wit_11 : solver_setnvars_safety_wit_11.
+Axiom proof_of_solver_setnvars_safety_wit_12 : solver_setnvars_safety_wit_12.
 Axiom proof_of_solver_setnvars_entail_wit_1 : solver_setnvars_entail_wit_1.
 Axiom proof_of_solver_setnvars_entail_wit_2 : solver_setnvars_entail_wit_2.
 Axiom proof_of_solver_setnvars_entail_wit_3_1 : solver_setnvars_entail_wit_3_1.
@@ -46718,6 +49723,8 @@ Axiom proof_of_enqueue_safety_wit_5 : enqueue_safety_wit_5.
 Axiom proof_of_enqueue_safety_wit_6 : enqueue_safety_wit_6.
 Axiom proof_of_enqueue_safety_wit_7 : enqueue_safety_wit_7.
 Axiom proof_of_enqueue_safety_wit_8 : enqueue_safety_wit_8.
+Axiom proof_of_enqueue_safety_wit_9 : enqueue_safety_wit_9.
+Axiom proof_of_enqueue_safety_wit_10 : enqueue_safety_wit_10.
 Axiom proof_of_enqueue_entail_wit_1 : enqueue_entail_wit_1.
 Axiom proof_of_enqueue_entail_wit_2_1 : enqueue_entail_wit_2_1.
 Axiom proof_of_enqueue_entail_wit_2_2 : enqueue_entail_wit_2_2.
@@ -46778,6 +49785,8 @@ Axiom proof_of_solver_canceluntil_safety_wit_4 : solver_canceluntil_safety_wit_4
 Axiom proof_of_solver_canceluntil_safety_wit_5 : solver_canceluntil_safety_wit_5.
 Axiom proof_of_solver_canceluntil_safety_wit_6 : solver_canceluntil_safety_wit_6.
 Axiom proof_of_solver_canceluntil_safety_wit_7 : solver_canceluntil_safety_wit_7.
+Axiom proof_of_solver_canceluntil_safety_wit_8 : solver_canceluntil_safety_wit_8.
+Axiom proof_of_solver_canceluntil_safety_wit_9 : solver_canceluntil_safety_wit_9.
 Axiom proof_of_solver_canceluntil_entail_wit_1 : solver_canceluntil_entail_wit_1.
 Axiom proof_of_solver_canceluntil_entail_wit_2 : solver_canceluntil_entail_wit_2.
 Axiom proof_of_solver_canceluntil_entail_wit_3 : solver_canceluntil_entail_wit_3.
@@ -46817,6 +49826,7 @@ Axiom proof_of_solver_record_safety_wit_3 : solver_record_safety_wit_3.
 Axiom proof_of_solver_record_safety_wit_4 : solver_record_safety_wit_4.
 Axiom proof_of_solver_record_safety_wit_5 : solver_record_safety_wit_5.
 Axiom proof_of_solver_record_safety_wit_6 : solver_record_safety_wit_6.
+Axiom proof_of_solver_record_safety_wit_7 : solver_record_safety_wit_7.
 Axiom proof_of_solver_record_entail_wit_1_1 : solver_record_entail_wit_1_1.
 Axiom proof_of_solver_record_entail_wit_1_2 : solver_record_entail_wit_1_2.
 Axiom proof_of_solver_record_entail_wit_2 : solver_record_entail_wit_2.
@@ -46853,6 +49863,8 @@ Axiom proof_of_solver_progress_safety_wit_1 : solver_progress_safety_wit_1.
 Axiom proof_of_solver_progress_safety_wit_2 : solver_progress_safety_wit_2.
 Axiom proof_of_solver_progress_safety_wit_3 : solver_progress_safety_wit_3.
 Axiom proof_of_solver_progress_safety_wit_4 : solver_progress_safety_wit_4.
+Axiom proof_of_solver_progress_safety_wit_5 : solver_progress_safety_wit_5.
+Axiom proof_of_solver_progress_safety_wit_6 : solver_progress_safety_wit_6.
 Axiom proof_of_solver_progress_entail_wit_1 : solver_progress_entail_wit_1.
 Axiom proof_of_solver_progress_entail_wit_2_1 : solver_progress_entail_wit_2_1.
 Axiom proof_of_solver_progress_entail_wit_2_2 : solver_progress_entail_wit_2_2.
@@ -46881,6 +49893,11 @@ Axiom proof_of_solver_search_safety_wit_18 : solver_search_safety_wit_18.
 Axiom proof_of_solver_search_safety_wit_19 : solver_search_safety_wit_19.
 Axiom proof_of_solver_search_safety_wit_20 : solver_search_safety_wit_20.
 Axiom proof_of_solver_search_safety_wit_21 : solver_search_safety_wit_21.
+Axiom proof_of_solver_search_safety_wit_22 : solver_search_safety_wit_22.
+Axiom proof_of_solver_search_safety_wit_23 : solver_search_safety_wit_23.
+Axiom proof_of_solver_search_safety_wit_24 : solver_search_safety_wit_24.
+Axiom proof_of_solver_search_safety_wit_25 : solver_search_safety_wit_25.
+Axiom proof_of_solver_search_safety_wit_26 : solver_search_safety_wit_26.
 Axiom proof_of_solver_search_entail_wit_1 : solver_search_entail_wit_1.
 Axiom proof_of_solver_search_entail_wit_2_1 : solver_search_entail_wit_2_1.
 Axiom proof_of_solver_search_entail_wit_2_2 : solver_search_entail_wit_2_2.
@@ -47139,6 +50156,18 @@ Axiom proof_of_solver_addclause_safety_wit_11 : solver_addclause_safety_wit_11.
 Axiom proof_of_solver_addclause_safety_wit_12 : solver_addclause_safety_wit_12.
 Axiom proof_of_solver_addclause_safety_wit_13 : solver_addclause_safety_wit_13.
 Axiom proof_of_solver_addclause_safety_wit_14 : solver_addclause_safety_wit_14.
+Axiom proof_of_solver_addclause_safety_wit_15 : solver_addclause_safety_wit_15.
+Axiom proof_of_solver_addclause_safety_wit_16 : solver_addclause_safety_wit_16.
+Axiom proof_of_solver_addclause_safety_wit_17 : solver_addclause_safety_wit_17.
+Axiom proof_of_solver_addclause_safety_wit_18 : solver_addclause_safety_wit_18.
+Axiom proof_of_solver_addclause_safety_wit_19 : solver_addclause_safety_wit_19.
+Axiom proof_of_solver_addclause_safety_wit_20 : solver_addclause_safety_wit_20.
+Axiom proof_of_solver_addclause_safety_wit_21 : solver_addclause_safety_wit_21.
+Axiom proof_of_solver_addclause_safety_wit_22 : solver_addclause_safety_wit_22.
+Axiom proof_of_solver_addclause_safety_wit_23 : solver_addclause_safety_wit_23.
+Axiom proof_of_solver_addclause_safety_wit_24 : solver_addclause_safety_wit_24.
+Axiom proof_of_solver_addclause_safety_wit_25 : solver_addclause_safety_wit_25.
+Axiom proof_of_solver_addclause_safety_wit_26 : solver_addclause_safety_wit_26.
 Axiom proof_of_solver_addclause_entail_wit_1 : solver_addclause_entail_wit_1.
 Axiom proof_of_solver_addclause_entail_wit_2_1 : solver_addclause_entail_wit_2_1.
 Axiom proof_of_solver_addclause_entail_wit_2_2 : solver_addclause_entail_wit_2_2.
@@ -47254,6 +50283,10 @@ Axiom proof_of_solver_simplify_safety_wit_16 : solver_simplify_safety_wit_16.
 Axiom proof_of_solver_simplify_safety_wit_17 : solver_simplify_safety_wit_17.
 Axiom proof_of_solver_simplify_safety_wit_18 : solver_simplify_safety_wit_18.
 Axiom proof_of_solver_simplify_safety_wit_19 : solver_simplify_safety_wit_19.
+Axiom proof_of_solver_simplify_safety_wit_20 : solver_simplify_safety_wit_20.
+Axiom proof_of_solver_simplify_safety_wit_21 : solver_simplify_safety_wit_21.
+Axiom proof_of_solver_simplify_safety_wit_22 : solver_simplify_safety_wit_22.
+Axiom proof_of_solver_simplify_safety_wit_23 : solver_simplify_safety_wit_23.
 Axiom proof_of_solver_simplify_entail_wit_1 : solver_simplify_entail_wit_1.
 Axiom proof_of_solver_simplify_entail_wit_2_1 : solver_simplify_entail_wit_2_1.
 Axiom proof_of_solver_simplify_entail_wit_2_2 : solver_simplify_entail_wit_2_2.
@@ -47346,6 +50379,9 @@ Axiom proof_of_solver_solve_safety_wit_14 : solver_solve_safety_wit_14.
 Axiom proof_of_solver_solve_safety_wit_15 : solver_solve_safety_wit_15.
 Axiom proof_of_solver_solve_safety_wit_16 : solver_solve_safety_wit_16.
 Axiom proof_of_solver_solve_safety_wit_17 : solver_solve_safety_wit_17.
+Axiom proof_of_solver_solve_safety_wit_18 : solver_solve_safety_wit_18.
+Axiom proof_of_solver_solve_safety_wit_19 : solver_solve_safety_wit_19.
+Axiom proof_of_solver_solve_safety_wit_20 : solver_solve_safety_wit_20.
 Axiom proof_of_solver_solve_entail_wit_1 : solver_solve_entail_wit_1.
 Axiom proof_of_solver_solve_entail_wit_2 : solver_solve_entail_wit_2.
 Axiom proof_of_solver_solve_entail_wit_3_1 : solver_solve_entail_wit_3_1.

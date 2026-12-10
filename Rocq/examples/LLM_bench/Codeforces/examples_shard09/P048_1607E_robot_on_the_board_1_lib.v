@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -69,8 +67,7 @@ Definition OptimalPrefixWindow
          Executes n m s st q')
       (fun x => x) q.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Psatz.
 Lemma prefix_window_zero__initialization :
   forall s, PrefixWindow s 0 0 0 0 0 0 0.
 Proof.

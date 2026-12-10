@@ -1,7 +1,7 @@
 ; Converted from:
 ; - _CoqProject: -R Rocq/SumLib SumLib
-(coq.theory
+(rocq.theory
  (name SumLib)
- (theories AUXLib))
+ (theories Stdlib AUXLib))
 
 (include_subdirs qualified)

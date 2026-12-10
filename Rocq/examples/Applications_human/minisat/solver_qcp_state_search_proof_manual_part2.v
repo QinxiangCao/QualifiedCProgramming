@@ -739,7 +739,7 @@ Proof.
     destruct (Z.odd (Znth k (kept ++ tail) 0)); simpl in *; lia. }
   msat_addclause_entailed_return Mnew kept tail Hent.
 Qed.
-Lemma proof_of_solver_addclause_safety_wit_4 : solver_addclause_safety_wit_4.
+Lemma proof_of_solver_addclause_safety_wit_7 : solver_addclause_safety_wit_7.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   msat_split_after_llm;

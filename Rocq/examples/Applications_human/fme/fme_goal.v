@@ -5,6 +5,390 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human.fme Require Import fme_strategy_goal.
 From SimpleC.EE.Applications_human.fme Require Import fme_strategy_proof.
 
+Module Specs.
+Module lia_deduction.
+Definition default : naive_C_Rules.Spec ([ *  * struct "InequList"; i32], i32)%ctype :=
+  fun F =>
+ALL (p1: Z),
+ALL (l1: (@list Constraint)),
+ALL (BP0: Z),
+HoareFun ([ *  * struct "InequList"; i32], i32)%ctype
+  (fun '((_ as pr), (_ as n)) =>
+  (EX (BP0_upper: Z)  (BP0_lower: Z)  (BP0_remain: Z) ,
+  “ (BP0 <> 0) ”
+  &&  “ (pr <> 0) ”
+  &&  “ (n >= 1) ”
+  &&  “ (n <= (INT_MAX - 1 )) ”
+  &&  “ (BP0_upper = 0) ”
+  &&  “ (BP0_lower = 0) ”
+  &&  “ (BP0_remain = 0) ”
+  &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
+  &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain)
+  **  ((pr) # Ptr  |-> p1)
+  **  (InequList p1 (n + 1 ) l1 )))
+  (fun '((_ as pr), (_ as n)) retval =>
+(orp
+  (EX (BP0_2: Z) ,
+  “ (retval = (-1)) ”
+  &&  ((pr) # Ptr  |-> p1)
+  **  ((( &( "BP0" ) )) # Ptr  |-> BP0_2)
+  **  ((&((BP0_2)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
+  **  ((&((BP0_2)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
+  **  ((&((BP0_2)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_))
+(orp
+  (EX (p2: Z)  (BP0_3: Z) ,
+  “ (retval = 1) ”
+  &&  “ (UNSAT l1 ) ”
+  &&  ((pr) # Ptr  |-> p2)
+  **  ((( &( "BP0" ) )) # Ptr  |-> BP0_3)
+  **  ((&((BP0_3)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
+  **  ((&((BP0_3)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
+  **  ((&((BP0_3)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_))
+  (EX (p2_2: Z)  (l2: (@list Constraint))  (BP0_4: Z) ,
+  “ (retval = 0) ”
+  &&  “ (LP_implies l1 l2 ) ”
+  &&  “ (InequList_Zeros l2 1 (n + 1 ) ) ”
+  &&  ((pr) # Ptr  |-> p2_2)
+  **  (InequList p2_2 (n + 1 ) l2 )
+  **  ((( &( "BP0" ) )) # Ptr  |-> BP0_4)
+  **  ((&((BP0_4)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
+  **  ((&((BP0_4)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
+  **  ((&((BP0_4)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)))))
+  F.
+End lia_deduction.
+Module real_shadow.
+Definition default : naive_C_Rules.Spec ([ *  * struct "InequList"; i32], i32)%ctype :=
+  fun F =>
+ALL (p1: Z),
+ALL (l1: (@list Constraint)),
+ALL (BP0: Z),
+HoareFun ([ *  * struct "InequList"; i32], i32)%ctype
+  (fun '((_ as pr), (_ as n)) =>
+  (EX (BP0_upper: Z)  (BP0_lower: Z)  (BP0_remain: Z) ,
+  “ (BP0 <> 0) ”
+  &&  “ (pr <> 0) ”
+  &&  “ (n >= 1) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (n <= (INT_MAX - 1 )) ”
+  &&  “ (BP0_upper = 0) ”
+  &&  “ (BP0_lower = 0) ”
+  &&  “ (BP0_remain = 0) ”
+  &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
+  &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain)
+  **  ((pr) # Ptr  |-> p1)
+  **  (InequList p1 (n + 1 ) l1 )))
+  (fun '((_ as pr), (_ as n)) retval =>
+(orp
+  (“ (retval = 1) ”
+  &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
+  **  ((pr) # Ptr  |-> p1)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_))
+  (EX (p2: Z)  (l2: (@list Constraint)) ,
+  “ (retval = 0) ”
+  &&  “ (LP_implies l1 l2 ) ”
+  &&  “ (InequList_Zeros l2 1 (n + 1 ) ) ”
+  &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
+  **  ((pr) # Ptr  |-> p2)
+  **  (InequList p2 (n + 1 ) l2 )
+  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_))))
+  F.
+End real_shadow.
+Module generate_new_constraint_list.
+Definition default : naive_C_Rules.Spec ([ * struct "InequList";  * struct "InequList"; i32; i32;  * struct "InequList"],  * struct "InequList")%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (l1: (@list Constraint)),
+ALL (l2: (@list Constraint)),
+ALL (l_init: (@list Constraint)),
+HoareFun ([ * struct "InequList";  * struct "InequList"; i32; i32;  * struct "InequList"],  * struct "InequList")%ctype
+  (fun '((_ as r1), ((_ as r2), ((_ as num), ((_ as cur_num), (_ as init))))) =>
+  (“ (n = (num + 1 )) ”
+  &&  “ (1 <= cur_num) ”
+  &&  “ (cur_num < n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (InequList_nth_pos cur_num l1 ) ”
+  &&  “ (InequList_nth_neg cur_num l2 ) ”
+  &&  “ (LP_abs_in_int_range n l1 ) ”
+  &&  “ (LP_abs_in_int_range n l2 ) ”
+  &&  “ (LP_abs_in_int_range n l_init ) ”
+  &&  (InequList r1 n l1 )
+  **  (InequList r2 n l2 )
+  **  (InequList init n l_init )))
+  (fun '((_ as r1), ((_ as r2), ((_ as num), ((_ as cur_num), (_ as init))))) retval =>
+(orp
+  (“ (retval = 0) ”
+  &&  (InequList r1 n l1 )
+  **  (InequList r2 n l2 ))
+  (EX (l3: (@list Constraint))  (l4: (@list Constraint)) ,
+  “ (generate_new_constraints cur_num l1 l2 l4 ) ”
+  &&  “ (l3 = ((@app Constraint) (l4) (l_init))) ”
+  &&  “ (LP_abs_in_int_range n l3 ) ”
+  &&  (InequList r1 n l1 )
+  **  (InequList r2 n l2 )
+  **  (InequList retval n l3 ))))
+  F.
+End generate_new_constraint_list.
+Module generate_new_constr.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32],  * i32)%ctype :=
+  fun F =>
+ALL (c1: Constraint),
+ALL (c2: Constraint),
+HoareFun ([ * i32;  * i32; i32; i32],  * i32)%ctype
+  (fun '((_ as r1), ((_ as r2), ((_ as num), (_ as cur_num)))) =>
+  (“ (1 <= cur_num) ”
+  &&  “ (cur_num < (num + 1 )) ”
+  &&  “ ((num + 1 ) <= INT_MAX) ”
+  &&  “ (r1 <> 0) ”
+  &&  “ (r2 <> 0) ”
+  &&  “ ((coef_Znth (cur_num) (c1) (0)) > 0) ”
+  &&  “ ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX) ”
+  &&  “ ((coef_Znth (cur_num) (c2) (0)) < 0) ”
+  &&  “ ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX) ”
+  &&  (coef_array r1 (num + 1 ) c1 )
+  **  (coef_array r2 (num + 1 ) c2 )))
+  (fun '((_ as r1), ((_ as r2), ((_ as num), (_ as cur_num)))) retval =>
+(orp
+  (EX (c3: Constraint) ,
+  “ (retval <> 0) ”
+  &&  “ (generate_new_constraint cur_num c1 c2 c3 ) ”
+  &&  “ (abs_in_int_range (num + 1 ) c3 ) ”
+  &&  (coef_array r1 (num + 1 ) c1 )
+  **  (coef_array r2 (num + 1 ) c2 )
+  **  (coef_array retval (num + 1 ) c3 ))
+  (“ (retval = 0) ”
+  &&  (coef_array r1 (num + 1 ) c1 )
+  **  (coef_array r2 (num + 1 ) c2 ))))
+  F.
+End generate_new_constr.
+Module eliminate.
+Definition default : naive_C_Rules.Spec ([ * struct "InequList"; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (l: (@list Constraint)),
+ALL (BP0: Z),
+HoareFun ([ * struct "InequList"; i32], void)%ctype
+  (fun '((_ as r), (_ as num)) =>
+  (“ (1 <= num) ”
+  &&  “ (num < n) ”
+  &&  “ (BP0 <> 0) ”
+  &&  “ (LP_abs_in_int_range n l ) ”
+  &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  (InequList r n l )))
+  (fun '((_ as r), (_ as num)) (_ : unit) =>
+  (EX (b: BP)  (up: (@list Constraint))  (lo: (@list Constraint))  (re: (@list Constraint))  (BP0_upper: Z)  (BP0_lower: Z)  (BP0_remain: Z) ,
+  “ (eliminate_xn num l b ) ”
+  &&  “ (form_BP up lo re b ) ”
+  &&  “ (InequList_nth_pos num up ) ”
+  &&  “ (InequList_nth_neg num lo ) ”
+  &&  “ (LP_abs_in_int_range n up ) ”
+  &&  “ (LP_abs_in_int_range n lo ) ”
+  &&  “ (LP_abs_in_int_range n re ) ”
+  &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper)
+  **  (InequList BP0_upper n up )
+  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower)
+  **  (InequList BP0_lower n lo )
+  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain)
+  **  (InequList BP0_remain n re )))
+  F.
+End eliminate.
+Module free_InequList.
+Definition default : naive_C_Rules.Spec ([ * struct "InequList"], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (l: (@list Constraint)),
+HoareFun ([ * struct "InequList"], void)%ctype
+  (fun p =>
+  ((InequList p n l )))
+  (fun p (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_InequList.
+Module ConsInequList.
+Definition default : naive_C_Rules.Spec ([ * i32;  * struct "InequList"],  * struct "InequList")%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (c0: Constraint),
+ALL (l0: (@list Constraint)),
+HoareFun ([ * i32;  * struct "InequList"],  * struct "InequList")%ctype
+  (fun '((_ as c), (_ as l)) =>
+  (“ (c <> 0) ”
+  &&  (coef_array c n c0 )
+  **  (InequList l n l0 )))
+  (fun '((_ as c), (_ as l)) retval =>
+  ((InequList retval n ((@cons Constraint) (c0) (l0)) )))
+  F.
+End ConsInequList.
+Module NilInequList.
+Definition default : naive_C_Rules.Spec ([],  * struct "InequList")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "InequList")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval = 0) ”
+  &&  emp))
+  F.
+End NilInequList.
+Module check_add_safe.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as x), (_ as y)) =>
+  (“ ((-INT_MAX) <= x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  “ ((-INT_MAX) <= y) ”
+  &&  “ (y <= INT_MAX) ”
+  &&  emp))
+  (fun '((_ as x), (_ as y)) retval =>
+(orp
+  (“ (retval = 0) ”
+  &&  emp)
+  (“ (retval = 1) ”
+  &&  “ ((-INT_MAX) <= (x + y )) ”
+  &&  “ ((x + y ) <= INT_MAX) ”
+  &&  emp)))
+  F.
+End check_add_safe.
+Module gcd.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as a), (_ as b)) =>
+  (“ (0 < a) ”
+  &&  “ (a <= INT_MAX) ”
+  &&  “ (0 <= b) ”
+  &&  “ (b <= INT_MAX) ”
+  &&  emp))
+  (fun '((_ as a), (_ as b)) retval =>
+  (“ (retval = (Zgcd (a) (b))) ”
+  &&  emp))
+  F.
+End gcd.
+Module free_coef_array.
+Definition default : naive_C_Rules.Spec ([ * i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (c0: Constraint),
+HoareFun ([ * i32], void)%ctype
+  (fun c =>
+  ((coef_array c n c0 )))
+  (fun c (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_coef_array.
+Module free_list_cell.
+Definition default : naive_C_Rules.Spec ([ * struct "InequList"], void)%ctype :=
+  fun F =>
+ALL (p_coef: Z),
+ALL (p_next: Z),
+HoareFun ([ * struct "InequList"], void)%ctype
+  (fun p =>
+  (((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> p_coef)
+  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> p_next)))
+  (fun p (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_list_cell.
+Module malloc_coef_array.
+Definition default : naive_C_Rules.Spec ([i32],  * i32)%ctype :=
+  fun F =>
+HoareFun ([i32],  * i32)%ctype
+  (fun len =>
+  (TT && emp ))
+  (fun len retval =>
+  (EX (l: Constraint) ,
+  “ (retval <> 0) ”
+  &&  “ (abs_in_int_range len l ) ”
+  &&  (coef_array retval len l )))
+  F.
+End malloc_coef_array.
+Module malloc_InequList.
+Definition default : naive_C_Rules.Spec ([],  * struct "InequList")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "InequList")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  ((&((retval)  # "InequList" ->ₛ "coef")) # Ptr  |->_)
+  **  ((&((retval)  # "InequList" ->ₛ "next")) # Ptr  |->_)))
+  F.
+End malloc_InequList.
+End Specs.
+
+Module FnPtrSpec.
+Module lia_deduction.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "lia_deduction" ) ) Specs.lia_deduction.default.
+End lia_deduction.
+Module real_shadow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "real_shadow" ) ) Specs.real_shadow.default.
+End real_shadow.
+Module generate_new_constraint_list.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "generate_new_constraint_list" ) ) Specs.generate_new_constraint_list.default.
+End generate_new_constraint_list.
+Module generate_new_constr.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "generate_new_constr" ) ) Specs.generate_new_constr.default.
+End generate_new_constr.
+Module eliminate.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "eliminate" ) ) Specs.eliminate.default.
+End eliminate.
+Module free_InequList.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_InequList" ) ) Specs.free_InequList.default.
+End free_InequList.
+Module ConsInequList.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "ConsInequList" ) ) Specs.ConsInequList.default.
+End ConsInequList.
+Module NilInequList.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "NilInequList" ) ) Specs.NilInequList.default.
+End NilInequList.
+Module check_add_safe.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "check_add_safe" ) ) Specs.check_add_safe.default.
+End check_add_safe.
+Module gcd.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gcd" ) ) Specs.gcd.default.
+End gcd.
+Module free_coef_array.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_coef_array" ) ) Specs.free_coef_array.default.
+End free_coef_array.
+Module free_list_cell.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_list_cell" ) ) Specs.free_list_cell.default.
+End free_list_cell.
+Module malloc_coef_array.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_coef_array" ) ) Specs.malloc_coef_array.default.
+End malloc_coef_array.
+Module malloc_InequList.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_InequList" ) ) Specs.malloc_InequList.default.
+End malloc_InequList.
+End FnPtrSpec.
+
 (*----- Function gcd -----*)
 
 Definition gcd_safety_wit_1 :=
@@ -1749,6 +2133,29 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
 .
 
 Definition generate_new_constr_safety_wit_21 :=
+forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z)  (PreH1 : ((coef_Znth (i) (c2) (0)) <= ub2)) (PreH2 : ((coef_Znth (i) (c2) (0)) >= lb2)) (PreH3 : ((coef_Znth (i) (c1) (0)) <= ub1)) (PreH4 : ((coef_Znth (i) (c1) (0)) >= lb1)) (PreH5 : (i <= num)) (PreH6 : (m1v > 0)) (PreH7 : (m2v > 0)) (PreH8 : (0 <= i)) (PreH9 : (i <= (num + 1 ))) (PreH10 : (ub1 = (INT_MAX ÷ m1v ))) (PreH11 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH12 : (ub2 = (INT_MAX ÷ m2v ))) (PreH13 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH14 : (in_int_range i m1v c1 )) (PreH15 : (in_int_range i m2v c2 )) (PreH16 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH17 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH18 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH19 : (1 <= cur_num)) (PreH20 : (cur_num < (num + 1 ))) (PreH21 : ((num + 1 ) <= INT_MAX)) (PreH22 : (r1 <> 0)) (PreH23 : (r2 <> 0)) (PreH24 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH25 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH26 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH27 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
+  (coef_array r2 (num + 1 ) c2 )
+  **  (coef_array r1 (num + 1 ) c1 )
+  **  ((( &( "m1" ) )) # Int  |-> m1v)
+  **  ((( &( "m2" ) )) # Int  |-> m2v)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "ub1" ) )) # Int  |-> ub1)
+  **  ((( &( "lb1" ) )) # Int  |-> lb1)
+  **  ((( &( "ub2" ) )) # Int  |-> ub2)
+  **  ((( &( "lb2" ) )) # Int  |-> lb2)
+  **  ((( &( "r1" ) )) # Ptr  |-> r1)
+  **  ((( &( "r2" ) )) # Ptr  |-> r2)
+  **  ((( &( "cur_num" ) )) # Int  |-> cur_num)
+  **  ((( &( "bn" ) )) # Int  |-> (-(coef_Znth (cur_num) (c2) (0))))
+  **  ((( &( "g" ) )) # Int  |-> retval)
+  **  ((( &( "an" ) )) # Int  |-> (coef_Znth (cur_num) (c1) (0)))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition generate_new_constr_safety_wit_22 :=
 forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z)  (PreH1 : (i > num)) (PreH2 : (m1v > 0)) (PreH3 : (m2v > 0)) (PreH4 : (0 <= i)) (PreH5 : (i <= (num + 1 ))) (PreH6 : (ub1 = (INT_MAX ÷ m1v ))) (PreH7 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH8 : (ub2 = (INT_MAX ÷ m2v ))) (PreH9 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH10 : (in_int_range i m1v c1 )) (PreH11 : (in_int_range i m2v c2 )) (PreH12 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH13 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH14 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH15 : (1 <= cur_num)) (PreH16 : (cur_num < (num + 1 ))) (PreH17 : ((num + 1 ) <= INT_MAX)) (PreH18 : (r1 <> 0)) (PreH19 : (r2 <> 0)) (PreH20 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH21 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH22 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH23 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
   ((( &( "res" ) )) # Ptr  |->_)
   **  ((( &( "m1" ) )) # Int  |-> m1v)
@@ -1772,7 +2179,7 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
   &&  “ ((INT_MIN) <= (num + 1 )) ”
 .
 
-Definition generate_new_constr_safety_wit_22 :=
+Definition generate_new_constr_safety_wit_23 :=
 forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z)  (PreH1 : (i > num)) (PreH2 : (m1v > 0)) (PreH3 : (m2v > 0)) (PreH4 : (0 <= i)) (PreH5 : (i <= (num + 1 ))) (PreH6 : (ub1 = (INT_MAX ÷ m1v ))) (PreH7 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH8 : (ub2 = (INT_MAX ÷ m2v ))) (PreH9 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH10 : (in_int_range i m1v c1 )) (PreH11 : (in_int_range i m2v c2 )) (PreH12 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH13 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH14 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH15 : (1 <= cur_num)) (PreH16 : (cur_num < (num + 1 ))) (PreH17 : ((num + 1 ) <= INT_MAX)) (PreH18 : (r1 <> 0)) (PreH19 : (r2 <> 0)) (PreH20 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH21 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH22 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH23 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
   ((( &( "res" ) )) # Ptr  |->_)
   **  ((( &( "m1" ) )) # Int  |-> m1v)
@@ -1796,7 +2203,7 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition generate_new_constr_safety_wit_23 :=
+Definition generate_new_constr_safety_wit_24 :=
 forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z) (retval_2: Z) (l: Constraint)  (PreH1 : (retval_2 <> 0)) (PreH2 : (abs_in_int_range (num + 1 ) l )) (PreH3 : (i > num)) (PreH4 : (m1v > 0)) (PreH5 : (m2v > 0)) (PreH6 : (0 <= i)) (PreH7 : (i <= (num + 1 ))) (PreH8 : (ub1 = (INT_MAX ÷ m1v ))) (PreH9 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH10 : (ub2 = (INT_MAX ÷ m2v ))) (PreH11 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH12 : (in_int_range i m1v c1 )) (PreH13 : (in_int_range i m2v c2 )) (PreH14 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH15 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH16 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH17 : (1 <= cur_num)) (PreH18 : (cur_num < (num + 1 ))) (PreH19 : ((num + 1 ) <= INT_MAX)) (PreH20 : (r1 <> 0)) (PreH21 : (r2 <> 0)) (PreH22 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH23 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH24 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH25 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
   (coef_array retval_2 (num + 1 ) l )
   **  ((( &( "res" ) )) # Ptr  |-> retval_2)
@@ -1821,7 +2228,7 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition generate_new_constr_safety_wit_24 :=
+Definition generate_new_constr_safety_wit_25 :=
 (
 forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z) (retval_2: Z) (l: Constraint) (c3: Constraint) (i_2: Z) (res: Z)  (PreH1 : (i_2 <= num)) (PreH2 : (m1v > 0)) (PreH3 : (m2v > 0)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= (num + 1 ))) (PreH6 : (in_int_range (num + 1 ) m1v c1 )) (PreH7 : (in_int_range (num + 1 ) m2v c2 )) (PreH8 : (generate_new_constraint_partial cur_num i_2 m1v m2v c1 c2 c3 )) (PreH9 : (res <> 0)) (PreH10 : (abs_in_int_range (num + 1 ) c3 )) (PreH11 : (retval_2 <> 0)) (PreH12 : (abs_in_int_range (num + 1 ) l )) (PreH13 : (i > num)) (PreH14 : (m1v > 0)) (PreH15 : (m2v > 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= (num + 1 ))) (PreH18 : (ub1 = (INT_MAX ÷ m1v ))) (PreH19 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH20 : (ub2 = (INT_MAX ÷ m2v ))) (PreH21 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH22 : (in_int_range i m1v c1 )) (PreH23 : (in_int_range i m2v c2 )) (PreH24 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH25 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH26 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH27 : (1 <= cur_num)) (PreH28 : (cur_num < (num + 1 ))) (PreH29 : ((num + 1 ) <= INT_MAX)) (PreH30 : (r1 <> 0)) (PreH31 : (r2 <> 0)) (PreH32 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH33 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH34 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH35 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
   (coef_array r2 (num + 1 ) c2 )
@@ -1873,7 +2280,7 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
   &&  “ ((INT_MIN) <= (m2v * (coef_Znth (i_2) (c2) (0)) )) ”
 ).
 
-Definition generate_new_constr_safety_wit_24_split_goal_1 :=
+Definition generate_new_constr_safety_wit_25_split_goal_1 :=
 forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z) (retval_2: Z) (l: Constraint) (c3: Constraint) (i_2: Z) (res: Z)  (PreH1 : (i_2 <= num)) (PreH2 : (m1v > 0)) (PreH3 : (m2v > 0)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= (num + 1 ))) (PreH6 : (in_int_range (num + 1 ) m1v c1 )) (PreH7 : (in_int_range (num + 1 ) m2v c2 )) (PreH8 : (generate_new_constraint_partial cur_num i_2 m1v m2v c1 c2 c3 )) (PreH9 : (res <> 0)) (PreH10 : (abs_in_int_range (num + 1 ) c3 )) (PreH11 : (retval_2 <> 0)) (PreH12 : (abs_in_int_range (num + 1 ) l )) (PreH13 : (i > num)) (PreH14 : (m1v > 0)) (PreH15 : (m2v > 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= (num + 1 ))) (PreH18 : (ub1 = (INT_MAX ÷ m1v ))) (PreH19 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH20 : (ub2 = (INT_MAX ÷ m2v ))) (PreH21 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH22 : (in_int_range i m1v c1 )) (PreH23 : (in_int_range i m2v c2 )) (PreH24 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH25 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH26 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH27 : (1 <= cur_num)) (PreH28 : (cur_num < (num + 1 ))) (PreH29 : ((num + 1 ) <= INT_MAX)) (PreH30 : (r1 <> 0)) (PreH31 : (r2 <> 0)) (PreH32 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH33 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH34 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH35 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
   (coef_array r2 (num + 1 ) c2 )
   **  ((( &( "x" ) )) # Int  |->_)
@@ -1898,7 +2305,7 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
   “ ((m2v * (coef_Znth (i_2) (c2) (0)) ) <= INT_MAX) ”
 .
 
-Definition generate_new_constr_safety_wit_24_split_goal_2 :=
+Definition generate_new_constr_safety_wit_25_split_goal_2 :=
 forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z) (retval_2: Z) (l: Constraint) (c3: Constraint) (i_2: Z) (res: Z)  (PreH1 : (i_2 <= num)) (PreH2 : (m1v > 0)) (PreH3 : (m2v > 0)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= (num + 1 ))) (PreH6 : (in_int_range (num + 1 ) m1v c1 )) (PreH7 : (in_int_range (num + 1 ) m2v c2 )) (PreH8 : (generate_new_constraint_partial cur_num i_2 m1v m2v c1 c2 c3 )) (PreH9 : (res <> 0)) (PreH10 : (abs_in_int_range (num + 1 ) c3 )) (PreH11 : (retval_2 <> 0)) (PreH12 : (abs_in_int_range (num + 1 ) l )) (PreH13 : (i > num)) (PreH14 : (m1v > 0)) (PreH15 : (m2v > 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= (num + 1 ))) (PreH18 : (ub1 = (INT_MAX ÷ m1v ))) (PreH19 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH20 : (ub2 = (INT_MAX ÷ m2v ))) (PreH21 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH22 : (in_int_range i m1v c1 )) (PreH23 : (in_int_range i m2v c2 )) (PreH24 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH25 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH26 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH27 : (1 <= cur_num)) (PreH28 : (cur_num < (num + 1 ))) (PreH29 : ((num + 1 ) <= INT_MAX)) (PreH30 : (r1 <> 0)) (PreH31 : (r2 <> 0)) (PreH32 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH33 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH34 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH35 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
   (coef_array r2 (num + 1 ) c2 )
   **  ((( &( "x" ) )) # Int  |->_)
@@ -1923,7 +2330,7 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
   “ ((INT_MIN) <= (m2v * (coef_Znth (i_2) (c2) (0)) )) ”
 .
 
-Definition generate_new_constr_safety_wit_25 :=
+Definition generate_new_constr_safety_wit_26 :=
 (
 forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z) (retval_2: Z) (l: Constraint) (c3: Constraint) (i_2: Z) (res: Z)  (PreH1 : (i_2 <= num)) (PreH2 : (m1v > 0)) (PreH3 : (m2v > 0)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= (num + 1 ))) (PreH6 : (in_int_range (num + 1 ) m1v c1 )) (PreH7 : (in_int_range (num + 1 ) m2v c2 )) (PreH8 : (generate_new_constraint_partial cur_num i_2 m1v m2v c1 c2 c3 )) (PreH9 : (res <> 0)) (PreH10 : (abs_in_int_range (num + 1 ) c3 )) (PreH11 : (retval_2 <> 0)) (PreH12 : (abs_in_int_range (num + 1 ) l )) (PreH13 : (i > num)) (PreH14 : (m1v > 0)) (PreH15 : (m2v > 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= (num + 1 ))) (PreH18 : (ub1 = (INT_MAX ÷ m1v ))) (PreH19 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH20 : (ub2 = (INT_MAX ÷ m2v ))) (PreH21 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH22 : (in_int_range i m1v c1 )) (PreH23 : (in_int_range i m2v c2 )) (PreH24 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH25 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH26 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH27 : (1 <= cur_num)) (PreH28 : (cur_num < (num + 1 ))) (PreH29 : ((num + 1 ) <= INT_MAX)) (PreH30 : (r1 <> 0)) (PreH31 : (r2 <> 0)) (PreH32 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH33 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH34 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH35 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
   (coef_array r1 (num + 1 ) c1 )
@@ -1977,7 +2384,7 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
   &&  “ ((INT_MIN) <= (m1v * (coef_Znth (i_2) (c1) (0)) )) ”
 ).
 
-Definition generate_new_constr_safety_wit_25_split_goal_1 :=
+Definition generate_new_constr_safety_wit_26_split_goal_1 :=
 forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z) (retval_2: Z) (l: Constraint) (c3: Constraint) (i_2: Z) (res: Z)  (PreH1 : (i_2 <= num)) (PreH2 : (m1v > 0)) (PreH3 : (m2v > 0)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= (num + 1 ))) (PreH6 : (in_int_range (num + 1 ) m1v c1 )) (PreH7 : (in_int_range (num + 1 ) m2v c2 )) (PreH8 : (generate_new_constraint_partial cur_num i_2 m1v m2v c1 c2 c3 )) (PreH9 : (res <> 0)) (PreH10 : (abs_in_int_range (num + 1 ) c3 )) (PreH11 : (retval_2 <> 0)) (PreH12 : (abs_in_int_range (num + 1 ) l )) (PreH13 : (i > num)) (PreH14 : (m1v > 0)) (PreH15 : (m2v > 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= (num + 1 ))) (PreH18 : (ub1 = (INT_MAX ÷ m1v ))) (PreH19 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH20 : (ub2 = (INT_MAX ÷ m2v ))) (PreH21 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH22 : (in_int_range i m1v c1 )) (PreH23 : (in_int_range i m2v c2 )) (PreH24 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH25 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH26 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH27 : (1 <= cur_num)) (PreH28 : (cur_num < (num + 1 ))) (PreH29 : ((num + 1 ) <= INT_MAX)) (PreH30 : (r1 <> 0)) (PreH31 : (r2 <> 0)) (PreH32 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH33 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH34 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH35 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
   (coef_array r1 (num + 1 ) c1 )
   **  ((( &( "y" ) )) # Int  |->_)
@@ -2003,7 +2410,7 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
   “ ((m1v * (coef_Znth (i_2) (c1) (0)) ) <= INT_MAX) ”
 .
 
-Definition generate_new_constr_safety_wit_25_split_goal_2 :=
+Definition generate_new_constr_safety_wit_26_split_goal_2 :=
 forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z) (retval_2: Z) (l: Constraint) (c3: Constraint) (i_2: Z) (res: Z)  (PreH1 : (i_2 <= num)) (PreH2 : (m1v > 0)) (PreH3 : (m2v > 0)) (PreH4 : (0 <= i_2)) (PreH5 : (i_2 <= (num + 1 ))) (PreH6 : (in_int_range (num + 1 ) m1v c1 )) (PreH7 : (in_int_range (num + 1 ) m2v c2 )) (PreH8 : (generate_new_constraint_partial cur_num i_2 m1v m2v c1 c2 c3 )) (PreH9 : (res <> 0)) (PreH10 : (abs_in_int_range (num + 1 ) c3 )) (PreH11 : (retval_2 <> 0)) (PreH12 : (abs_in_int_range (num + 1 ) l )) (PreH13 : (i > num)) (PreH14 : (m1v > 0)) (PreH15 : (m2v > 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= (num + 1 ))) (PreH18 : (ub1 = (INT_MAX ÷ m1v ))) (PreH19 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH20 : (ub2 = (INT_MAX ÷ m2v ))) (PreH21 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH22 : (in_int_range i m1v c1 )) (PreH23 : (in_int_range i m2v c2 )) (PreH24 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH25 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH26 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH27 : (1 <= cur_num)) (PreH28 : (cur_num < (num + 1 ))) (PreH29 : ((num + 1 ) <= INT_MAX)) (PreH30 : (r1 <> 0)) (PreH31 : (r2 <> 0)) (PreH32 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH33 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH34 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH35 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
   (coef_array r1 (num + 1 ) c1 )
   **  ((( &( "y" ) )) # Int  |->_)
@@ -2029,7 +2436,7 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
   “ ((INT_MIN) <= (m1v * (coef_Znth (i_2) (c1) (0)) )) ”
 .
 
-Definition generate_new_constr_safety_wit_26 :=
+Definition generate_new_constr_safety_wit_27 :=
 forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z) (retval_2: Z) (l: Constraint) (c3: Constraint) (i_2: Z) (res: Z) (retval_3: Z)  (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_3 = 0)) (PreH3 : (i_2 <= num)) (PreH4 : (m1v > 0)) (PreH5 : (m2v > 0)) (PreH6 : (0 <= i_2)) (PreH7 : (i_2 <= (num + 1 ))) (PreH8 : (in_int_range (num + 1 ) m1v c1 )) (PreH9 : (in_int_range (num + 1 ) m2v c2 )) (PreH10 : (generate_new_constraint_partial cur_num i_2 m1v m2v c1 c2 c3 )) (PreH11 : (res <> 0)) (PreH12 : (abs_in_int_range (num + 1 ) c3 )) (PreH13 : (retval_2 <> 0)) (PreH14 : (abs_in_int_range (num + 1 ) l )) (PreH15 : (i > num)) (PreH16 : (m1v > 0)) (PreH17 : (m2v > 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= (num + 1 ))) (PreH20 : (ub1 = (INT_MAX ÷ m1v ))) (PreH21 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH22 : (ub2 = (INT_MAX ÷ m2v ))) (PreH23 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH24 : (in_int_range i m1v c1 )) (PreH25 : (in_int_range i m2v c2 )) (PreH26 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH27 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH28 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH29 : (1 <= cur_num)) (PreH30 : (cur_num < (num + 1 ))) (PreH31 : ((num + 1 ) <= INT_MAX)) (PreH32 : (r1 <> 0)) (PreH33 : (r2 <> 0)) (PreH34 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH35 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH36 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH37 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
   (coef_array r1 (num + 1 ) c1 )
   **  ((( &( "y" ) )) # Int  |-> (m1v * (coef_Znth (i_2) (c1) (0)) ))
@@ -2055,7 +2462,7 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
   “ False ”
 .
 
-Definition generate_new_constr_safety_wit_27 :=
+Definition generate_new_constr_safety_wit_28 :=
 forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z) (retval_2: Z) (l: Constraint) (c3: Constraint) (i_2: Z) (res: Z) (retval_3: Z)  (PreH1 : (retval_3 = 0)) (PreH2 : (retval_3 = 1)) (PreH3 : ((-INT_MAX) <= ((m2v * (coef_Znth (i_2) (c2) (0)) ) + (m1v * (coef_Znth (i_2) (c1) (0)) ) ))) (PreH4 : (((m2v * (coef_Znth (i_2) (c2) (0)) ) + (m1v * (coef_Znth (i_2) (c1) (0)) ) ) <= INT_MAX)) (PreH5 : (i_2 <= num)) (PreH6 : (m1v > 0)) (PreH7 : (m2v > 0)) (PreH8 : (0 <= i_2)) (PreH9 : (i_2 <= (num + 1 ))) (PreH10 : (in_int_range (num + 1 ) m1v c1 )) (PreH11 : (in_int_range (num + 1 ) m2v c2 )) (PreH12 : (generate_new_constraint_partial cur_num i_2 m1v m2v c1 c2 c3 )) (PreH13 : (res <> 0)) (PreH14 : (abs_in_int_range (num + 1 ) c3 )) (PreH15 : (retval_2 <> 0)) (PreH16 : (abs_in_int_range (num + 1 ) l )) (PreH17 : (i > num)) (PreH18 : (m1v > 0)) (PreH19 : (m2v > 0)) (PreH20 : (0 <= i)) (PreH21 : (i <= (num + 1 ))) (PreH22 : (ub1 = (INT_MAX ÷ m1v ))) (PreH23 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH24 : (ub2 = (INT_MAX ÷ m2v ))) (PreH25 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH26 : (in_int_range i m1v c1 )) (PreH27 : (in_int_range i m2v c2 )) (PreH28 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH29 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH30 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH31 : (1 <= cur_num)) (PreH32 : (cur_num < (num + 1 ))) (PreH33 : ((num + 1 ) <= INT_MAX)) (PreH34 : (r1 <> 0)) (PreH35 : (r2 <> 0)) (PreH36 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH37 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH38 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH39 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
   (coef_array r1 (num + 1 ) c1 )
   **  ((( &( "y" ) )) # Int  |-> (m1v * (coef_Znth (i_2) (c1) (0)) ))
@@ -2081,7 +2488,7 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
   “ False ”
 .
 
-Definition generate_new_constr_safety_wit_28 :=
+Definition generate_new_constr_safety_wit_29 :=
 forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z) (retval_2: Z) (l: Constraint) (c3: Constraint) (i_2: Z) (res: Z) (retval_3: Z)  (PreH1 : (retval_3 = 0)) (PreH2 : (retval_3 = 0)) (PreH3 : (i_2 <= num)) (PreH4 : (m1v > 0)) (PreH5 : (m2v > 0)) (PreH6 : (0 <= i_2)) (PreH7 : (i_2 <= (num + 1 ))) (PreH8 : (in_int_range (num + 1 ) m1v c1 )) (PreH9 : (in_int_range (num + 1 ) m2v c2 )) (PreH10 : (generate_new_constraint_partial cur_num i_2 m1v m2v c1 c2 c3 )) (PreH11 : (res <> 0)) (PreH12 : (abs_in_int_range (num + 1 ) c3 )) (PreH13 : (retval_2 <> 0)) (PreH14 : (abs_in_int_range (num + 1 ) l )) (PreH15 : (i > num)) (PreH16 : (m1v > 0)) (PreH17 : (m2v > 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= (num + 1 ))) (PreH20 : (ub1 = (INT_MAX ÷ m1v ))) (PreH21 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH22 : (ub2 = (INT_MAX ÷ m2v ))) (PreH23 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH24 : (in_int_range i m1v c1 )) (PreH25 : (in_int_range i m2v c2 )) (PreH26 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH27 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH28 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH29 : (1 <= cur_num)) (PreH30 : (cur_num < (num + 1 ))) (PreH31 : ((num + 1 ) <= INT_MAX)) (PreH32 : (r1 <> 0)) (PreH33 : (r2 <> 0)) (PreH34 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH35 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH36 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH37 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
   (coef_array r1 (num + 1 ) c1 )
   **  ((( &( "y" ) )) # Int  |-> (m1v * (coef_Znth (i_2) (c1) (0)) ))
@@ -2107,7 +2514,7 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition generate_new_constr_safety_wit_29 :=
+Definition generate_new_constr_safety_wit_30 :=
 forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z) (retval_2: Z) (l: Constraint) (c3: Constraint) (i_2: Z) (res: Z) (retval_3: Z)  (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_3 = 1)) (PreH3 : ((-INT_MAX) <= ((m2v * (coef_Znth (i_2) (c2) (0)) ) + (m1v * (coef_Znth (i_2) (c1) (0)) ) ))) (PreH4 : (((m2v * (coef_Znth (i_2) (c2) (0)) ) + (m1v * (coef_Znth (i_2) (c1) (0)) ) ) <= INT_MAX)) (PreH5 : (i_2 <= num)) (PreH6 : (m1v > 0)) (PreH7 : (m2v > 0)) (PreH8 : (0 <= i_2)) (PreH9 : (i_2 <= (num + 1 ))) (PreH10 : (in_int_range (num + 1 ) m1v c1 )) (PreH11 : (in_int_range (num + 1 ) m2v c2 )) (PreH12 : (generate_new_constraint_partial cur_num i_2 m1v m2v c1 c2 c3 )) (PreH13 : (res <> 0)) (PreH14 : (abs_in_int_range (num + 1 ) c3 )) (PreH15 : (retval_2 <> 0)) (PreH16 : (abs_in_int_range (num + 1 ) l )) (PreH17 : (i > num)) (PreH18 : (m1v > 0)) (PreH19 : (m2v > 0)) (PreH20 : (0 <= i)) (PreH21 : (i <= (num + 1 ))) (PreH22 : (ub1 = (INT_MAX ÷ m1v ))) (PreH23 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH24 : (ub2 = (INT_MAX ÷ m2v ))) (PreH25 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH26 : (in_int_range i m1v c1 )) (PreH27 : (in_int_range i m2v c2 )) (PreH28 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH29 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH30 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH31 : (1 <= cur_num)) (PreH32 : (cur_num < (num + 1 ))) (PreH33 : ((num + 1 ) <= INT_MAX)) (PreH34 : (r1 <> 0)) (PreH35 : (r2 <> 0)) (PreH36 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH37 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH38 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH39 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
   (coef_array r1 (num + 1 ) c1 )
   **  ((( &( "y" ) )) # Int  |-> (m1v * (coef_Znth (i_2) (c1) (0)) ))
@@ -2134,7 +2541,7 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
   &&  “ ((INT_MIN) <= ((m2v * (coef_Znth (i_2) (c2) (0)) ) + (m1v * (coef_Znth (i_2) (c1) (0)) ) )) ”
 .
 
-Definition generate_new_constr_safety_wit_30 :=
+Definition generate_new_constr_safety_wit_31 :=
 forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z) (retval_2: Z) (l: Constraint) (c3: Constraint) (i_2: Z) (res: Z) (retval_3: Z)  (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_3 = 1)) (PreH3 : ((-INT_MAX) <= ((m2v * (coef_Znth (i_2) (c2) (0)) ) + (m1v * (coef_Znth (i_2) (c1) (0)) ) ))) (PreH4 : (((m2v * (coef_Znth (i_2) (c2) (0)) ) + (m1v * (coef_Znth (i_2) (c1) (0)) ) ) <= INT_MAX)) (PreH5 : (i_2 <= num)) (PreH6 : (m1v > 0)) (PreH7 : (m2v > 0)) (PreH8 : (0 <= i_2)) (PreH9 : (i_2 <= (num + 1 ))) (PreH10 : (in_int_range (num + 1 ) m1v c1 )) (PreH11 : (in_int_range (num + 1 ) m2v c2 )) (PreH12 : (generate_new_constraint_partial cur_num i_2 m1v m2v c1 c2 c3 )) (PreH13 : (res <> 0)) (PreH14 : (abs_in_int_range (num + 1 ) c3 )) (PreH15 : (retval_2 <> 0)) (PreH16 : (abs_in_int_range (num + 1 ) l )) (PreH17 : (i > num)) (PreH18 : (m1v > 0)) (PreH19 : (m2v > 0)) (PreH20 : (0 <= i)) (PreH21 : (i <= (num + 1 ))) (PreH22 : (ub1 = (INT_MAX ÷ m1v ))) (PreH23 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH24 : (ub2 = (INT_MAX ÷ m2v ))) (PreH25 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH26 : (in_int_range i m1v c1 )) (PreH27 : (in_int_range i m2v c2 )) (PreH28 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH29 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH30 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH31 : (1 <= cur_num)) (PreH32 : (cur_num < (num + 1 ))) (PreH33 : ((num + 1 ) <= INT_MAX)) (PreH34 : (r1 <> 0)) (PreH35 : (r2 <> 0)) (PreH36 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH37 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH38 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH39 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
   (((res + (i_2 * sizeof(INT)))) # Int  |-> ((m2v * (coef_Znth (i_2) (c2) (0)) ) + (m1v * (coef_Znth (i_2) (c1) (0)) ) ))
   **  (coef_array_missing_i_rec res i_2 0 (num + 1 ) c3 )
@@ -2158,6 +2565,32 @@ forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (
 |--
   “ ((i_2 + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i_2 + 1 )) ”
+.
+
+Definition generate_new_constr_safety_wit_32 :=
+forall (c1: Constraint) (c2: Constraint) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (m1v: Z) (m2v: Z) (retval: Z) (i: Z) (ub1: Z) (lb1: Z) (ub2: Z) (lb2: Z) (retval_2: Z) (l: Constraint) (c3: Constraint) (i_2: Z) (res: Z) (retval_3: Z)  (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_3 = 1)) (PreH3 : ((-INT_MAX) <= ((m2v * (coef_Znth (i_2) (c2) (0)) ) + (m1v * (coef_Znth (i_2) (c1) (0)) ) ))) (PreH4 : (((m2v * (coef_Znth (i_2) (c2) (0)) ) + (m1v * (coef_Znth (i_2) (c1) (0)) ) ) <= INT_MAX)) (PreH5 : (i_2 <= num)) (PreH6 : (m1v > 0)) (PreH7 : (m2v > 0)) (PreH8 : (0 <= i_2)) (PreH9 : (i_2 <= (num + 1 ))) (PreH10 : (in_int_range (num + 1 ) m1v c1 )) (PreH11 : (in_int_range (num + 1 ) m2v c2 )) (PreH12 : (generate_new_constraint_partial cur_num i_2 m1v m2v c1 c2 c3 )) (PreH13 : (res <> 0)) (PreH14 : (abs_in_int_range (num + 1 ) c3 )) (PreH15 : (retval_2 <> 0)) (PreH16 : (abs_in_int_range (num + 1 ) l )) (PreH17 : (i > num)) (PreH18 : (m1v > 0)) (PreH19 : (m2v > 0)) (PreH20 : (0 <= i)) (PreH21 : (i <= (num + 1 ))) (PreH22 : (ub1 = (INT_MAX ÷ m1v ))) (PreH23 : (lb1 = ((-INT_MAX) ÷ m1v ))) (PreH24 : (ub2 = (INT_MAX ÷ m2v ))) (PreH25 : (lb2 = ((-INT_MAX) ÷ m2v ))) (PreH26 : (in_int_range i m1v c1 )) (PreH27 : (in_int_range i m2v c2 )) (PreH28 : (m1v = ((-(coef_Znth (cur_num) (c2) (0))) ÷ retval ))) (PreH29 : (m2v = ((coef_Znth (cur_num) (c1) (0)) ÷ retval ))) (PreH30 : (retval = (Zgcd ((coef_Znth (cur_num) (c1) (0))) ((-(coef_Znth (cur_num) (c2) (0))))))) (PreH31 : (1 <= cur_num)) (PreH32 : (cur_num < (num + 1 ))) (PreH33 : ((num + 1 ) <= INT_MAX)) (PreH34 : (r1 <> 0)) (PreH35 : (r2 <> 0)) (PreH36 : ((coef_Znth (cur_num) (c1) (0)) > 0)) (PreH37 : ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX)) (PreH38 : ((coef_Znth (cur_num) (c2) (0)) < 0)) (PreH39 : ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX)),
+  (((res + (i_2 * sizeof(INT)))) # Int  |-> ((m2v * (coef_Znth (i_2) (c2) (0)) ) + (m1v * (coef_Znth (i_2) (c1) (0)) ) ))
+  **  (coef_array_missing_i_rec res i_2 0 (num + 1 ) c3 )
+  **  (coef_array r1 (num + 1 ) c1 )
+  **  (coef_array r2 (num + 1 ) c2 )
+  **  ((( &( "m1" ) )) # Int  |-> m1v)
+  **  ((( &( "m2" ) )) # Int  |-> m2v)
+  **  ((( &( "i" ) )) # Int  |-> i_2)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "cur_num" ) )) # Int  |-> cur_num)
+  **  ((( &( "res" ) )) # Ptr  |-> res)
+  **  ((( &( "r1" ) )) # Ptr  |-> r1)
+  **  ((( &( "r2" ) )) # Ptr  |-> r2)
+  **  ((( &( "ub1" ) )) # Int  |-> ub1)
+  **  ((( &( "lb1" ) )) # Int  |-> lb1)
+  **  ((( &( "ub2" ) )) # Int  |-> ub2)
+  **  ((( &( "lb2" ) )) # Int  |-> lb2)
+  **  ((( &( "bn" ) )) # Int  |-> (-(coef_Znth (cur_num) (c2) (0))))
+  **  ((( &( "g" ) )) # Int  |-> retval)
+  **  ((( &( "an" ) )) # Int  |-> (coef_Znth (cur_num) (c1) (0)))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition generate_new_constr_entail_wit_1 :=
@@ -4518,6 +4951,23 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 .
 
 Definition real_shadow_safety_wit_24 :=
+forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval <> 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_remain_2 <> 0)) (PreH6 : (BP0_remain_2 <> 0)) (PreH7 : (eliminate_xn cnt l2 b )) (PreH8 : (form_BP up lo re b )) (PreH9 : (InequList_nth_pos cnt up )) (PreH10 : (InequList_nth_neg cnt lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) up )) (PreH12 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) re )) (PreH14 : (cnt >= 1)) (PreH15 : (BP0 <> 0)) (PreH16 : (pr <> 0)) (PreH17 : (0 <= cnt)) (PreH18 : (cnt <= n)) (PreH19 : (LP_implies l1 l2 )) (PreH20 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH21 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH22 : (BP0 <> 0)) (PreH23 : (pr <> 0)) (PreH24 : (n >= 1)) (PreH25 : (n <= INT_MAX)) (PreH26 : (n <= (INT_MAX - 1 ))) (PreH27 : (BP0_upper = 0)) (PreH28 : (BP0_lower = 0)) (PreH29 : (BP0_remain = 0)) (PreH30 : (LP_abs_in_int_range (n + 1 ) l1 )),
+  (InequList retval (n + 1 ) l3 )
+  **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((( &( "pr" ) )) # Ptr  |-> pr)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((pr) # Ptr  |-> p1)
+  **  ((( &( "r" ) )) # Ptr  |-> retval)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition real_shadow_safety_wit_25 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval <> 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_lower_2 <> 0)) (PreH6 : (BP0_remain_2 = 0)) (PreH7 : (BP0_upper_2 <> 0)) (PreH8 : (BP0_remain_2 = 0)) (PreH9 : (eliminate_xn cnt l2 b )) (PreH10 : (form_BP up lo re b )) (PreH11 : (InequList_nth_pos cnt up )) (PreH12 : (InequList_nth_neg cnt lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) up )) (PreH14 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH15 : (LP_abs_in_int_range (n + 1 ) re )) (PreH16 : (cnt >= 1)) (PreH17 : (BP0 <> 0)) (PreH18 : (pr <> 0)) (PreH19 : (0 <= cnt)) (PreH20 : (cnt <= n)) (PreH21 : (LP_implies l1 l2 )) (PreH22 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH23 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH24 : (BP0 <> 0)) (PreH25 : (pr <> 0)) (PreH26 : (n >= 1)) (PreH27 : (n <= INT_MAX)) (PreH28 : (n <= (INT_MAX - 1 ))) (PreH29 : (BP0_upper = 0)) (PreH30 : (BP0_lower = 0)) (PreH31 : (BP0_remain = 0)) (PreH32 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
@@ -4534,7 +4984,24 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   &&  “ ((INT_MIN) <= (cnt - 1 )) ”
 .
 
-Definition real_shadow_safety_wit_25 :=
+Definition real_shadow_safety_wit_26 :=
+forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval <> 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_lower_2 <> 0)) (PreH6 : (BP0_remain_2 = 0)) (PreH7 : (BP0_upper_2 <> 0)) (PreH8 : (BP0_remain_2 = 0)) (PreH9 : (eliminate_xn cnt l2 b )) (PreH10 : (form_BP up lo re b )) (PreH11 : (InequList_nth_pos cnt up )) (PreH12 : (InequList_nth_neg cnt lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) up )) (PreH14 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH15 : (LP_abs_in_int_range (n + 1 ) re )) (PreH16 : (cnt >= 1)) (PreH17 : (BP0 <> 0)) (PreH18 : (pr <> 0)) (PreH19 : (0 <= cnt)) (PreH20 : (cnt <= n)) (PreH21 : (LP_implies l1 l2 )) (PreH22 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH23 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH24 : (BP0 <> 0)) (PreH25 : (pr <> 0)) (PreH26 : (n >= 1)) (PreH27 : (n <= INT_MAX)) (PreH28 : (n <= (INT_MAX - 1 ))) (PreH29 : (BP0_upper = 0)) (PreH30 : (BP0_lower = 0)) (PreH31 : (BP0_remain = 0)) (PreH32 : (LP_abs_in_int_range (n + 1 ) l1 )),
+  (InequList retval (n + 1 ) l3 )
+  **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((( &( "pr" ) )) # Ptr  |-> pr)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((pr) # Ptr  |-> p1)
+  **  ((( &( "r" ) )) # Ptr  |-> retval)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition real_shadow_safety_wit_27 :=
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (r: Z)  (PreH1 : (cnt < 1)) (PreH2 : (BP0 <> 0)) (PreH3 : (pr <> 0)) (PreH4 : (0 <= cnt)) (PreH5 : (cnt <= n)) (PreH6 : (LP_implies l1 l2 )) (PreH7 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH8 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH9 : (BP0 <> 0)) (PreH10 : (pr <> 0)) (PreH11 : (n >= 1)) (PreH12 : (n <= INT_MAX)) (PreH13 : (n <= (INT_MAX - 1 ))) (PreH14 : (BP0_upper = 0)) (PreH15 : (BP0_lower = 0)) (PreH16 : (BP0_remain = 0)) (PreH17 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
@@ -6363,6 +6830,8 @@ Axiom proof_of_generate_new_constr_safety_wit_27 : generate_new_constr_safety_wi
 Axiom proof_of_generate_new_constr_safety_wit_28 : generate_new_constr_safety_wit_28.
 Axiom proof_of_generate_new_constr_safety_wit_29 : generate_new_constr_safety_wit_29.
 Axiom proof_of_generate_new_constr_safety_wit_30 : generate_new_constr_safety_wit_30.
+Axiom proof_of_generate_new_constr_safety_wit_31 : generate_new_constr_safety_wit_31.
+Axiom proof_of_generate_new_constr_safety_wit_32 : generate_new_constr_safety_wit_32.
 Axiom proof_of_generate_new_constr_entail_wit_1 : generate_new_constr_entail_wit_1.
 Axiom proof_of_generate_new_constr_entail_wit_2 : generate_new_constr_entail_wit_2.
 Axiom proof_of_generate_new_constr_entail_wit_3 : generate_new_constr_entail_wit_3.
@@ -6434,6 +6903,8 @@ Axiom proof_of_real_shadow_safety_wit_22 : real_shadow_safety_wit_22.
 Axiom proof_of_real_shadow_safety_wit_23 : real_shadow_safety_wit_23.
 Axiom proof_of_real_shadow_safety_wit_24 : real_shadow_safety_wit_24.
 Axiom proof_of_real_shadow_safety_wit_25 : real_shadow_safety_wit_25.
+Axiom proof_of_real_shadow_safety_wit_26 : real_shadow_safety_wit_26.
+Axiom proof_of_real_shadow_safety_wit_27 : real_shadow_safety_wit_27.
 Axiom proof_of_real_shadow_entail_wit_1 : real_shadow_entail_wit_1.
 Axiom proof_of_real_shadow_entail_wit_2_1 : real_shadow_entail_wit_2_1.
 Axiom proof_of_real_shadow_entail_wit_2_2 : real_shadow_entail_wit_2_2.

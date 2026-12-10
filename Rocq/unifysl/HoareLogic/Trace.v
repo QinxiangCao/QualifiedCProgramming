@@ -1,5 +1,4 @@
-Require Import Coq.Relations.Relation_Operators.
-Require Import Coq.Sets.Ensembles.
+From Stdlib Require Import Relation_Operators Ensembles.
 Require Import Logic.lib.Stream.SigStream.
 Require Import Logic.lib.Stream.StreamFunctions.
 Require Import Logic.GeneralLogic.KripkeModel.

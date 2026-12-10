@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Floating-point format without underflow *)
 
-From Coq Require Import ZArith Reals Psatz.
+From Stdlib Require Import ZArith Reals Psatz.
 
 Require Import Zaux Raux Defs Round_pred Generic_fmt Float_prop FIX Ulp Round_NE.
 

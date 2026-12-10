@@ -3,6 +3,29 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_tutorial.branch_join_private_condition_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module f.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun x =>
+  (“ (x > 0) ”
+  &&  “ (x <= 715827882) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (retval = 0) ”
+  &&  emp))
+  F.
+End f.
+End Specs.
+
+Module FnPtrSpec.
+Module f.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "f" ) ) Specs.f.default.
+End f.
+End FnPtrSpec.
+
 (*----- Function f -----*)
 
 Definition f_safety_wit_1 :=

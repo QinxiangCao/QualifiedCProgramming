@@ -5,6 +5,414 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_strategy_goal.
 From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_strategy_proof.
 
+Module Specs.
+Module vecp_remove.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t";  * void], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t";  * void], void)%ctype
+  (fun '((_ as v), (_ as e)) =>
+  (“ ((@In Z) e l ) ”
+  &&  (Vecp.rep v l )))
+  (fun '((_ as v), (_ as e)) (_ : unit) =>
+  (EX (k: Z) ,
+  “ ((@first_occurrence Z) e l k ) ”
+  &&  (Vecp.rep v ((@remove_nth Z) (k) (l)) )))
+  F.
+End vecp_remove.
+Module vecp_push.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t";  * void], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t";  * void], void)%ctype
+  (fun '((_ as v), (_ as e)) =>
+  ((Vecp.rep v l )))
+  (fun '((_ as v), (_ as e)) (_ : unit) =>
+  ((Vecp.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )))
+  F.
+End vecp_push.
+Module vecp_resize.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"; i32], void)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"; i32], void)%ctype
+  (fun '((_ as v), (_ as k)) =>
+  (“ (0 <= k) ”
+  &&  “ (k <= ((@Zlength Z) (l))) ”
+  &&  (Vecp.rep_ptr v p l )))
+  (fun '((_ as v), (_ as k)) (_ : unit) =>
+  (“ (((@Zlength Z) (((@sublist Z) (0) (k) (l)))) = k) ”
+  &&  (Vecp.rep_ptr v p ((@sublist Z) (0) (k) (l)) )))
+  F.
+End vecp_resize.
+Module vecp_size.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], i32)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"], i32)%ctype
+  (fun v =>
+  ((Vecp.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = ((@Zlength Z) (l))) ”
+  &&  (Vecp.rep_ptr v p l )))
+  F.
+End vecp_size.
+Module vecp_begin.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"],  *  * void)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"],  *  * void)%ctype
+  (fun v =>
+  ((Vecp.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = p) ”
+  &&  (Vecp.rep_ptr v p l )))
+  F.
+End vecp_begin.
+Module vecp_delete.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"], void)%ctype
+  (fun v =>
+  ((Vecp.rep v l )))
+  (fun v (_ : unit) =>
+  ((Vecp.shell v )))
+  F.
+End vecp_delete.
+Module vecp_new.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "vecp_t"], void)%ctype
+  (fun v =>
+  ((Vecp.shell v )))
+  (fun v (_ : unit) =>
+  ((Vecp.rep v (@nil Z) )))
+  F.
+End vecp_new.
+Module veci_push.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"; i32], void)%ctype
+  (fun '((_ as v), (_ as e)) =>
+  ((Veci.rep v l )))
+  (fun '((_ as v), (_ as e)) (_ : unit) =>
+  ((Veci.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )))
+  F.
+End veci_push.
+Module vec_next_capacity.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun cap =>
+  (“ (0 <= cap) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  emp))
+  (fun cap retval =>
+(orp
+  (“ (cap < retval) ”
+  &&  “ (retval <= INT_MAX) ”
+  &&  “ (retval = ((cap * 2 ) + 1 )) ”
+  &&  “ (cap <= 1073741823) ”
+  &&  emp)
+  (“ (cap < retval) ”
+  &&  “ (retval <= INT_MAX) ”
+  &&  “ (retval = (cap + 1 )) ”
+  &&  “ (cap > 1073741823) ”
+  &&  emp)))
+  F.
+End vec_next_capacity.
+Module veci_resize.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"; i32], void)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"; i32], void)%ctype
+  (fun '((_ as v), (_ as k)) =>
+  (“ (0 <= k) ”
+  &&  “ (k <= ((@Zlength Z) (l))) ”
+  &&  (Veci.rep_ptr v p l )))
+  (fun '((_ as v), (_ as k)) (_ : unit) =>
+  (“ (((@Zlength Z) (((@sublist Z) (0) (k) (l)))) = k) ”
+  &&  (Veci.rep_ptr v p ((@sublist Z) (0) (k) (l)) )))
+  F.
+End veci_resize.
+Module veci_size.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], i32)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"], i32)%ctype
+  (fun v =>
+  ((Veci.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = ((@Zlength Z) (l))) ”
+  &&  (Veci.rep_ptr v p l )))
+  F.
+End veci_size.
+Module veci_begin.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"],  * i32)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"],  * i32)%ctype
+  (fun v =>
+  ((Veci.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = p) ”
+  &&  (Veci.rep_ptr v p l )))
+  F.
+End veci_begin.
+Module veci_delete.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"], void)%ctype
+  (fun v =>
+  ((Veci.rep v l )))
+  (fun v (_ : unit) =>
+  ((Veci.shell v )))
+  F.
+End veci_delete.
+Module veci_new.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "veci_t"], void)%ctype
+  (fun v =>
+  ((Veci.shell v )))
+  (fun v (_ : unit) =>
+  ((Veci.rep v (@nil Z) )))
+  F.
+End veci_new.
+Module qcp_qcp_assert.
+Definition default : naive_C_Rules.Spec ([i32], void)%ctype :=
+  fun F =>
+HoareFun ([i32], void)%ctype
+  (fun expr =>
+  (“ (expr <> 0) ”
+  &&  emp))
+  (fun expr (_ : unit) =>
+  (TT && emp ))
+  F.
+End qcp_qcp_assert.
+Module vec_ptr_array_free.
+Definition default : naive_C_Rules.Spec ([ *  * void], void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (cap: Z),
+ALL (l: (@list Z)),
+HoareFun ([ *  * void], void)%ctype
+  (fun p =>
+  (“ (0 <= size) ”
+  &&  “ (size <= cap) ”
+  &&  “ ((cap = 0) -> (p = 0)) ”
+  &&  (PtrArray.seg p 0 size l )
+  **  (PtrArray.undef_seg p size cap )))
+  (fun p (_ : unit) =>
+  (TT && emp ))
+  F.
+End vec_ptr_array_free.
+Module vec_ptr_array_realloc.
+Definition default : naive_C_Rules.Spec ([ *  * void; i32;  * i32],  *  * void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (l: (@list Z)),
+ALL (preferred: Z),
+HoareFun ([ *  * void; i32;  * i32],  *  * void)%ctype
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) =>
+  (“ (0 <= size) ”
+  &&  “ (size = old_cap) ”
+  &&  “ (old_cap < preferred) ”
+  &&  “ ((old_cap = 0) -> (p = 0)) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (PtrArray.seg p 0 size l )))
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) retval =>
+(orp
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  “ (actual = preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (PtrArray.seg retval 0 size l )
+  **  (PtrArray.undef_seg retval size actual ))
+  (EX (actual_2: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual_2) ”
+  &&  “ (actual_2 <= preferred) ”
+  &&  “ (actual_2 = (old_cap + 1 )) ”
+  &&  ((new_cap) # Int  |-> actual_2)
+  **  (PtrArray.seg retval 0 size l )
+  **  (PtrArray.undef_seg retval size actual_2 ))))
+  F.
+End vec_ptr_array_realloc.
+Module vec_ptr_array_alloc.
+Definition default : naive_C_Rules.Spec ([i32],  *  * void)%ctype :=
+  fun F =>
+HoareFun ([i32],  *  * void)%ctype
+  (fun cap =>
+  (“ (cap > 0) ”
+  &&  emp))
+  (fun cap retval =>
+  (“ (retval <> 0) ”
+  &&  (PtrArray.undef_full retval cap )))
+  F.
+End vec_ptr_array_alloc.
+Module vec_int_array_free.
+Definition default : naive_C_Rules.Spec ([ * i32], void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (cap: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * i32], void)%ctype
+  (fun p =>
+  (“ (0 <= size) ”
+  &&  “ (size <= cap) ”
+  &&  “ ((cap = 0) -> (p = 0)) ”
+  &&  (IntArray.seg p 0 size l )
+  **  (IntArray.undef_seg p size cap )))
+  (fun p (_ : unit) =>
+  (TT && emp ))
+  F.
+End vec_int_array_free.
+Module vec_int_array_realloc.
+Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i32],  * i32)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (l: (@list Z)),
+ALL (preferred: Z),
+HoareFun ([ * i32; i32;  * i32],  * i32)%ctype
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) =>
+  (“ (0 <= size) ”
+  &&  “ (size = old_cap) ”
+  &&  “ (old_cap < preferred) ”
+  &&  “ ((old_cap = 0) -> (p = 0)) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (IntArray.seg p 0 size l )))
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) retval =>
+(orp
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  “ (actual = preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (IntArray.seg retval 0 size l )
+  **  (IntArray.undef_seg retval size actual ))
+  (EX (actual_2: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual_2) ”
+  &&  “ (actual_2 <= preferred) ”
+  &&  “ (actual_2 = (old_cap + 1 )) ”
+  &&  ((new_cap) # Int  |-> actual_2)
+  **  (IntArray.seg retval 0 size l )
+  **  (IntArray.undef_seg retval size actual_2 ))))
+  F.
+End vec_int_array_realloc.
+Module vec_resource_stop.
+Definition default : naive_C_Rules.Spec ([], void)%ctype :=
+  fun F =>
+HoareFun ([], void)%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ (_ : unit) =>
+  (“ (0 = 1) ”
+  &&  emp))
+  F.
+End vec_resource_stop.
+End Specs.
+
+Module FnPtrSpec.
+Module vecp_remove.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_remove" ) ) Specs.vecp_remove.default.
+End vecp_remove.
+Module vecp_push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_push" ) ) Specs.vecp_push.default.
+End vecp_push.
+Module vecp_resize.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_resize" ) ) Specs.vecp_resize.default.
+End vecp_resize.
+Module vecp_size.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_size" ) ) Specs.vecp_size.default.
+End vecp_size.
+Module vecp_begin.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_begin" ) ) Specs.vecp_begin.default.
+End vecp_begin.
+Module vecp_delete.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_delete" ) ) Specs.vecp_delete.default.
+End vecp_delete.
+Module vecp_new.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_new" ) ) Specs.vecp_new.default.
+End vecp_new.
+Module veci_push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_push" ) ) Specs.veci_push.default.
+End veci_push.
+Module vec_next_capacity.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_next_capacity" ) ) Specs.vec_next_capacity.default.
+End vec_next_capacity.
+Module veci_resize.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_resize" ) ) Specs.veci_resize.default.
+End veci_resize.
+Module veci_size.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_size" ) ) Specs.veci_size.default.
+End veci_size.
+Module veci_begin.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_begin" ) ) Specs.veci_begin.default.
+End veci_begin.
+Module veci_delete.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_delete" ) ) Specs.veci_delete.default.
+End veci_delete.
+Module veci_new.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_new" ) ) Specs.veci_new.default.
+End veci_new.
+Module qcp_qcp_assert.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "qcp_assert" ) ) Specs.qcp_qcp_assert.default.
+End qcp_qcp_assert.
+Module vec_ptr_array_free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_ptr_array_free" ) ) Specs.vec_ptr_array_free.default.
+End vec_ptr_array_free.
+Module vec_ptr_array_realloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_ptr_array_realloc" ) ) Specs.vec_ptr_array_realloc.default.
+End vec_ptr_array_realloc.
+Module vec_ptr_array_alloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_ptr_array_alloc" ) ) Specs.vec_ptr_array_alloc.default.
+End vec_ptr_array_alloc.
+Module vec_int_array_free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_int_array_free" ) ) Specs.vec_int_array_free.default.
+End vec_int_array_free.
+Module vec_int_array_realloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_int_array_realloc" ) ) Specs.vec_int_array_realloc.default.
+End vec_int_array_realloc.
+Module vec_resource_stop.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_resource_stop" ) ) Specs.vec_resource_stop.default.
+End vec_resource_stop.
+End FnPtrSpec.
+
 (*----- Function veci_new -----*)
 
 Definition veci_new_safety_wit_1 :=
@@ -445,6 +853,20 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
 .
 
 Definition veci_push_safety_wit_2 :=
+forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = retval)) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = ((cap * 2 ) + 1 ))) (PreH11 : (cap <= 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
+  (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
+  **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((( &( "e" ) )) # Int  |-> e)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition veci_push_safety_wit_3 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = (cap + 1 ))) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = ((cap * 2 ) + 1 ))) (PreH11 : (cap <= 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
@@ -458,7 +880,21 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ ((INT_MIN) <= (((@Zlength Z) (l)) + 1 )) ”
 .
 
-Definition veci_push_safety_wit_3 :=
+Definition veci_push_safety_wit_4 :=
+forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = (cap + 1 ))) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = ((cap * 2 ) + 1 ))) (PreH11 : (cap <= 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
+  (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
+  **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((( &( "e" ) )) # Int  |-> e)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition veci_push_safety_wit_5 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = retval)) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = (cap + 1 ))) (PreH11 : (cap > 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
@@ -472,7 +908,21 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ ((INT_MIN) <= (((@Zlength Z) (l)) + 1 )) ”
 .
 
-Definition veci_push_safety_wit_4 :=
+Definition veci_push_safety_wit_6 :=
+forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = retval)) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = (cap + 1 ))) (PreH11 : (cap > 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
+  (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
+  **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((( &( "e" ) )) # Int  |-> e)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition veci_push_safety_wit_7 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = (cap + 1 ))) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = (cap + 1 ))) (PreH11 : (cap > 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
@@ -486,7 +936,21 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ ((INT_MIN) <= (((@Zlength Z) (l)) + 1 )) ”
 .
 
-Definition veci_push_safety_wit_5 :=
+Definition veci_push_safety_wit_8 :=
+forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = (cap + 1 ))) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = (cap + 1 ))) (PreH11 : (cap > 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
+  (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
+  **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((( &( "e" ) )) # Int  |-> e)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition veci_push_safety_wit_9 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) < cap)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (((@Zlength Z) (l)) <> cap)) (PreH5 : (vec_buf_ok cap p )) (PreH6 : (cap <= INT_MAX)) (PreH7 : (((@Zlength Z) (l)) <= cap)) (PreH8 : (0 <= ((@Zlength Z) (l)))),
   (IntArray.seg p 0 (((@Zlength Z) (l)) + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg p (((@Zlength Z) (l)) + 1 ) cap )
@@ -498,6 +962,20 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)
 |--
   “ ((((@Zlength Z) (l)) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (((@Zlength Z) (l)) + 1 )) ”
+.
+
+Definition veci_push_safety_wit_10 :=
+forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) < cap)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (((@Zlength Z) (l)) <> cap)) (PreH5 : (vec_buf_ok cap p )) (PreH6 : (cap <= INT_MAX)) (PreH7 : (((@Zlength Z) (l)) <= cap)) (PreH8 : (0 <= ((@Zlength Z) (l)))),
+  (IntArray.seg p 0 (((@Zlength Z) (l)) + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
+  **  (IntArray.undef_seg p (((@Zlength Z) (l)) + 1 ) cap )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((( &( "e" ) )) # Int  |-> e)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition veci_push_entail_wit_1_1 :=
@@ -1711,6 +2189,20 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
 .
 
 Definition vecp_push_safety_wit_2 :=
+forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = retval)) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = ((cap * 2 ) + 1 ))) (PreH9 : (cap <= 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
+  (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
+  **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((( &( "e" ) )) # Ptr  |-> e)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition vecp_push_safety_wit_3 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = (cap + 1 ))) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = ((cap * 2 ) + 1 ))) (PreH9 : (cap <= 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
@@ -1724,7 +2216,21 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ ((INT_MIN) <= (((@Zlength Z) (l)) + 1 )) ”
 .
 
-Definition vecp_push_safety_wit_3 :=
+Definition vecp_push_safety_wit_4 :=
+forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = (cap + 1 ))) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = ((cap * 2 ) + 1 ))) (PreH9 : (cap <= 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
+  (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
+  **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((( &( "e" ) )) # Ptr  |-> e)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition vecp_push_safety_wit_5 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = retval)) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = (cap + 1 ))) (PreH9 : (cap > 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
@@ -1738,7 +2244,21 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ ((INT_MIN) <= (((@Zlength Z) (l)) + 1 )) ”
 .
 
-Definition vecp_push_safety_wit_4 :=
+Definition vecp_push_safety_wit_6 :=
+forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = retval)) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = (cap + 1 ))) (PreH9 : (cap > 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
+  (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
+  **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((( &( "e" ) )) # Ptr  |-> e)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition vecp_push_safety_wit_7 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = (cap + 1 ))) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = (cap + 1 ))) (PreH9 : (cap > 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
@@ -1752,7 +2272,21 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ ((INT_MIN) <= (((@Zlength Z) (l)) + 1 )) ”
 .
 
-Definition vecp_push_safety_wit_5 :=
+Definition vecp_push_safety_wit_8 :=
+forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = (cap + 1 ))) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = (cap + 1 ))) (PreH9 : (cap > 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
+  (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
+  **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((( &( "e" ) )) # Ptr  |-> e)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition vecp_push_safety_wit_9 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) < cap)) (PreH2 : (((@Zlength Z) (l)) <> cap)) (PreH3 : (vec_buf_ok cap p )) (PreH4 : (cap <= INT_MAX)) (PreH5 : (((@Zlength Z) (l)) <= cap)) (PreH6 : (0 <= ((@Zlength Z) (l)))),
   (PtrArray.seg p 0 (((@Zlength Z) (l)) + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg p (((@Zlength Z) (l)) + 1 ) cap )
@@ -1764,6 +2298,20 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)
 |--
   “ ((((@Zlength Z) (l)) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (((@Zlength Z) (l)) + 1 )) ”
+.
+
+Definition vecp_push_safety_wit_10 :=
+forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) < cap)) (PreH2 : (((@Zlength Z) (l)) <> cap)) (PreH3 : (vec_buf_ok cap p )) (PreH4 : (cap <= INT_MAX)) (PreH5 : (((@Zlength Z) (l)) <= cap)) (PreH6 : (0 <= ((@Zlength Z) (l)))),
+  (PtrArray.seg p 0 (((@Zlength Z) (l)) + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
+  **  (PtrArray.undef_seg p (((@Zlength Z) (l)) + 1 ) cap )
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((( &( "e" ) )) # Ptr  |-> e)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition vecp_push_entail_wit_1_1 :=
@@ -2627,6 +3175,20 @@ forall (l: (@list Z)) (v: Z) (e: Z) (j: Z) (ws: Z) (cap: Z)  (PreH1 : ((Znth (j 
 .
 
 Definition vecp_remove_safety_wit_3 :=
+forall (l: (@list Z)) (v: Z) (e: Z) (j: Z) (ws: Z) (cap: Z)  (PreH1 : ((Znth (j - 0 ) l 0) <> e)) (PreH2 : (vec_buf_ok cap ws )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (l)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (l)))) (PreH6 : (vecp_remove_scan_inv e l j )) (PreH7 : (0 <= j)) (PreH8 : (j < ((@Zlength Z) (l)))),
+  (PtrArray.seg ws 0 ((@Zlength Z) (l)) l )
+  **  (PtrArray.undef_seg ws ((@Zlength Z) (l)) cap )
+  **  (Vecp.header v ws ((@Zlength Z) (l)) cap )
+  **  ((( &( "e" ) )) # Ptr  |-> e)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ws" ) )) # Ptr  |-> ws)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition vecp_remove_safety_wit_4 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (j: Z) (ws: Z) (cap: Z) (retval: Z)  (PreH1 : (j >= retval)) (PreH2 : (retval = ((@Zlength Z) (l)))) (PreH3 : ((Znth (j - 0 ) l 0) = e)) (PreH4 : (vec_buf_ok cap ws )) (PreH5 : (cap <= INT_MAX)) (PreH6 : (((@Zlength Z) (l)) <= cap)) (PreH7 : (0 <= ((@Zlength Z) (l)))) (PreH8 : (vecp_remove_scan_inv e l j )) (PreH9 : (0 <= j)) (PreH10 : (j < ((@Zlength Z) (l)))),
   (Vecp.rep_ptr v ws l )
   **  ((( &( "e" ) )) # Ptr  |-> e)
@@ -2637,7 +3199,7 @@ forall (l: (@list Z)) (v: Z) (e: Z) (j: Z) (ws: Z) (cap: Z) (retval: Z)  (PreH1 
   “ False ”
 .
 
-Definition vecp_remove_safety_wit_4 :=
+Definition vecp_remove_safety_wit_5 :=
 (
 forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z)  (PreH1 : (retval = ((@Zlength Z) (words_now)))) (PreH2 : (vecp_remove_shift_inv e l found j words_now )) (PreH3 : (0 <= j)) (PreH4 : (j < ((@Zlength Z) (words_now)))),
   (Vecp.rep_ptr v ws words_now )
@@ -2661,7 +3223,7 @@ forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws
   &&  “ ((INT_MIN) <= (retval - 1 )) ”
 ).
 
-Definition vecp_remove_safety_wit_4_split_goal_1 :=
+Definition vecp_remove_safety_wit_5_split_goal_1 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z)  (PreH1 : (retval = ((@Zlength Z) (words_now)))) (PreH2 : (vecp_remove_shift_inv e l found j words_now )) (PreH3 : (0 <= j)) (PreH4 : (j < ((@Zlength Z) (words_now)))),
   (Vecp.rep_ptr v ws words_now )
   **  ((( &( "e" ) )) # Ptr  |-> e)
@@ -2672,7 +3234,7 @@ forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws
   “ ((retval - 1 ) <= INT_MAX) ”
 .
 
-Definition vecp_remove_safety_wit_4_split_goal_2 :=
+Definition vecp_remove_safety_wit_5_split_goal_2 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z)  (PreH1 : (retval = ((@Zlength Z) (words_now)))) (PreH2 : (vecp_remove_shift_inv e l found j words_now )) (PreH3 : (0 <= j)) (PreH4 : (j < ((@Zlength Z) (words_now)))),
   (Vecp.rep_ptr v ws words_now )
   **  ((( &( "e" ) )) # Ptr  |-> e)
@@ -2683,7 +3245,7 @@ forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws
   “ ((INT_MIN) <= (retval - 1 )) ”
 .
 
-Definition vecp_remove_safety_wit_5 :=
+Definition vecp_remove_safety_wit_6 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z)  (PreH1 : (retval = ((@Zlength Z) (words_now)))) (PreH2 : (vecp_remove_shift_inv e l found j words_now )) (PreH3 : (0 <= j)) (PreH4 : (j < ((@Zlength Z) (words_now)))),
   (Vecp.rep_ptr v ws words_now )
   **  ((( &( "e" ) )) # Ptr  |-> e)
@@ -2695,7 +3257,7 @@ forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition vecp_remove_safety_wit_6 :=
+Definition vecp_remove_safety_wit_7 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap ws )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (words_now)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (words_now)))) (PreH5 : (j < (retval - 1 ))) (PreH6 : (retval = ((@Zlength Z) (words_now)))) (PreH7 : (vecp_remove_shift_inv e l found j words_now )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (words_now)))),
   (PtrArray.full ws ((@Zlength Z) (words_now)) ((@replace_Znth Z) (j) ((Znth ((j + 1 ) - 0 ) words_now 0)) (words_now)) )
   **  (PtrArray.undef_seg ws ((@Zlength Z) (words_now)) cap )
@@ -2709,55 +3271,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition vecp_remove_safety_wit_7 :=
-(
-forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z)  (PreH1 : (j < (retval - 1 ))) (PreH2 : (retval = ((@Zlength Z) (words_now)))) (PreH3 : (vecp_remove_shift_inv e l found j words_now )) (PreH4 : (0 <= j)) (PreH5 : (j < ((@Zlength Z) (words_now)))),
-  (Vecp.rep_ptr v ws words_now )
-  **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "ws" ) )) # Ptr  |-> ws)
-|--
-  “ ((j + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (j + 1 )) ”
-) \/
-(
-forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z)  (PreH1 : (j < (retval - 1 ))) (PreH2 : (retval = ((@Zlength Z) (words_now)))) (PreH3 : (vecp_remove_shift_inv e l found j words_now )) (PreH4 : (0 <= j)) (PreH5 : (j < ((@Zlength Z) (words_now)))),
-  (Vecp.rep_ptr v ws words_now )
-  **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "ws" ) )) # Ptr  |-> ws)
-|--
-  “ ((j + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (j + 1 )) ”
-).
-
-Definition vecp_remove_safety_wit_7_split_goal_1 :=
-forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z)  (PreH1 : (j < (retval - 1 ))) (PreH2 : (retval = ((@Zlength Z) (words_now)))) (PreH3 : (vecp_remove_shift_inv e l found j words_now )) (PreH4 : (0 <= j)) (PreH5 : (j < ((@Zlength Z) (words_now)))),
-  (Vecp.rep_ptr v ws words_now )
-  **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "ws" ) )) # Ptr  |-> ws)
-|--
-  “ ((j + 1 ) <= INT_MAX) ”
-.
-
-Definition vecp_remove_safety_wit_7_split_goal_2 :=
-forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z)  (PreH1 : (j < (retval - 1 ))) (PreH2 : (retval = ((@Zlength Z) (words_now)))) (PreH3 : (vecp_remove_shift_inv e l found j words_now )) (PreH4 : (0 <= j)) (PreH5 : (j < ((@Zlength Z) (words_now)))),
-  (Vecp.rep_ptr v ws words_now )
-  **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "ws" ) )) # Ptr  |-> ws)
-|--
-  “ ((INT_MIN) <= (j + 1 )) ”
-.
-
 Definition vecp_remove_safety_wit_8 :=
-forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z)  (PreH1 : (j < (retval - 1 ))) (PreH2 : (retval = ((@Zlength Z) (words_now)))) (PreH3 : (vecp_remove_shift_inv e l found j words_now )) (PreH4 : (0 <= j)) (PreH5 : (j < ((@Zlength Z) (words_now)))),
-  (Vecp.rep_ptr v ws words_now )
+forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap ws )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (words_now)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (words_now)))) (PreH5 : (j < (retval - 1 ))) (PreH6 : (retval = ((@Zlength Z) (words_now)))) (PreH7 : (vecp_remove_shift_inv e l found j words_now )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (words_now)))),
+  (PtrArray.full ws ((@Zlength Z) (words_now)) ((@replace_Znth Z) (j) ((Znth ((j + 1 ) - 0 ) words_now 0)) (words_now)) )
+  **  (PtrArray.undef_seg ws ((@Zlength Z) (words_now)) cap )
+  **  (Vecp.header v ws ((@Zlength Z) (words_now)) cap )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -2769,6 +3287,64 @@ forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws
 
 Definition vecp_remove_safety_wit_9 :=
 (
+forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z)  (PreH1 : (j < (retval - 1 ))) (PreH2 : (retval = ((@Zlength Z) (words_now)))) (PreH3 : (vecp_remove_shift_inv e l found j words_now )) (PreH4 : (0 <= j)) (PreH5 : (j < ((@Zlength Z) (words_now)))),
+  (Vecp.rep_ptr v ws words_now )
+  **  ((( &( "e" ) )) # Ptr  |-> e)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ws" ) )) # Ptr  |-> ws)
+|--
+  “ ((j + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (j + 1 )) ”
+) \/
+(
+forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z)  (PreH1 : (j < (retval - 1 ))) (PreH2 : (retval = ((@Zlength Z) (words_now)))) (PreH3 : (vecp_remove_shift_inv e l found j words_now )) (PreH4 : (0 <= j)) (PreH5 : (j < ((@Zlength Z) (words_now)))),
+  (Vecp.rep_ptr v ws words_now )
+  **  ((( &( "e" ) )) # Ptr  |-> e)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ws" ) )) # Ptr  |-> ws)
+|--
+  “ ((j + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (j + 1 )) ”
+).
+
+Definition vecp_remove_safety_wit_9_split_goal_1 :=
+forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z)  (PreH1 : (j < (retval - 1 ))) (PreH2 : (retval = ((@Zlength Z) (words_now)))) (PreH3 : (vecp_remove_shift_inv e l found j words_now )) (PreH4 : (0 <= j)) (PreH5 : (j < ((@Zlength Z) (words_now)))),
+  (Vecp.rep_ptr v ws words_now )
+  **  ((( &( "e" ) )) # Ptr  |-> e)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ws" ) )) # Ptr  |-> ws)
+|--
+  “ ((j + 1 ) <= INT_MAX) ”
+.
+
+Definition vecp_remove_safety_wit_9_split_goal_2 :=
+forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z)  (PreH1 : (j < (retval - 1 ))) (PreH2 : (retval = ((@Zlength Z) (words_now)))) (PreH3 : (vecp_remove_shift_inv e l found j words_now )) (PreH4 : (0 <= j)) (PreH5 : (j < ((@Zlength Z) (words_now)))),
+  (Vecp.rep_ptr v ws words_now )
+  **  ((( &( "e" ) )) # Ptr  |-> e)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ws" ) )) # Ptr  |-> ws)
+|--
+  “ ((INT_MIN) <= (j + 1 )) ”
+.
+
+Definition vecp_remove_safety_wit_10 :=
+forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z)  (PreH1 : (j < (retval - 1 ))) (PreH2 : (retval = ((@Zlength Z) (words_now)))) (PreH3 : (vecp_remove_shift_inv e l found j words_now )) (PreH4 : (0 <= j)) (PreH5 : (j < ((@Zlength Z) (words_now)))),
+  (Vecp.rep_ptr v ws words_now )
+  **  ((( &( "e" ) )) # Ptr  |-> e)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ws" ) )) # Ptr  |-> ws)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition vecp_remove_safety_wit_11 :=
+(
 forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = ((@Zlength Z) (words_now)))) (PreH2 : ((@first_occurrence Z) e l found )) (PreH3 : (1 <= ((@Zlength Z) (words_now)))) (PreH4 : (((@sublist Z) (0) ((((@Zlength Z) (words_now)) - 1 )) (words_now)) = ((@remove_nth Z) (found) (l)))) (PreH5 : (j >= (retval - 1 ))) (PreH6 : (retval = ((@Zlength Z) (words_now)))) (PreH7 : (vecp_remove_shift_inv e l found j words_now )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (words_now)))),
   (Vecp.rep_ptr v ws words_now )
   **  ((( &( "e" ) )) # Ptr  |-> e)
@@ -2791,7 +3367,7 @@ forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws
   &&  “ ((INT_MIN) <= (retval_2 - 1 )) ”
 ).
 
-Definition vecp_remove_safety_wit_9_split_goal_1 :=
+Definition vecp_remove_safety_wit_11_split_goal_1 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = ((@Zlength Z) (words_now)))) (PreH2 : ((@first_occurrence Z) e l found )) (PreH3 : (1 <= ((@Zlength Z) (words_now)))) (PreH4 : (((@sublist Z) (0) ((((@Zlength Z) (words_now)) - 1 )) (words_now)) = ((@remove_nth Z) (found) (l)))) (PreH5 : (j >= (retval - 1 ))) (PreH6 : (retval = ((@Zlength Z) (words_now)))) (PreH7 : (vecp_remove_shift_inv e l found j words_now )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (words_now)))),
   (Vecp.rep_ptr v ws words_now )
   **  ((( &( "e" ) )) # Ptr  |-> e)
@@ -2802,7 +3378,7 @@ forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws
   “ ((retval_2 - 1 ) <= INT_MAX) ”
 .
 
-Definition vecp_remove_safety_wit_9_split_goal_2 :=
+Definition vecp_remove_safety_wit_11_split_goal_2 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = ((@Zlength Z) (words_now)))) (PreH2 : ((@first_occurrence Z) e l found )) (PreH3 : (1 <= ((@Zlength Z) (words_now)))) (PreH4 : (((@sublist Z) (0) ((((@Zlength Z) (words_now)) - 1 )) (words_now)) = ((@remove_nth Z) (found) (l)))) (PreH5 : (j >= (retval - 1 ))) (PreH6 : (retval = ((@Zlength Z) (words_now)))) (PreH7 : (vecp_remove_shift_inv e l found j words_now )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (words_now)))),
   (Vecp.rep_ptr v ws words_now )
   **  ((( &( "e" ) )) # Ptr  |-> e)
@@ -2813,7 +3389,7 @@ forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws
   “ ((INT_MIN) <= (retval_2 - 1 )) ”
 .
 
-Definition vecp_remove_safety_wit_10 :=
+Definition vecp_remove_safety_wit_12 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (found: Z) (words_now: (@list Z)) (j: Z) (ws: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = ((@Zlength Z) (words_now)))) (PreH2 : ((@first_occurrence Z) e l found )) (PreH3 : (1 <= ((@Zlength Z) (words_now)))) (PreH4 : (((@sublist Z) (0) ((((@Zlength Z) (words_now)) - 1 )) (words_now)) = ((@remove_nth Z) (found) (l)))) (PreH5 : (j >= (retval - 1 ))) (PreH6 : (retval = ((@Zlength Z) (words_now)))) (PreH7 : (vecp_remove_shift_inv e l found j words_now )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (words_now)))),
   (Vecp.rep_ptr v ws words_now )
   **  ((( &( "e" ) )) # Ptr  |-> e)
@@ -3181,6 +3757,11 @@ Axiom proof_of_veci_push_safety_wit_2 : veci_push_safety_wit_2.
 Axiom proof_of_veci_push_safety_wit_3 : veci_push_safety_wit_3.
 Axiom proof_of_veci_push_safety_wit_4 : veci_push_safety_wit_4.
 Axiom proof_of_veci_push_safety_wit_5 : veci_push_safety_wit_5.
+Axiom proof_of_veci_push_safety_wit_6 : veci_push_safety_wit_6.
+Axiom proof_of_veci_push_safety_wit_7 : veci_push_safety_wit_7.
+Axiom proof_of_veci_push_safety_wit_8 : veci_push_safety_wit_8.
+Axiom proof_of_veci_push_safety_wit_9 : veci_push_safety_wit_9.
+Axiom proof_of_veci_push_safety_wit_10 : veci_push_safety_wit_10.
 Axiom proof_of_veci_push_entail_wit_1_1 : veci_push_entail_wit_1_1.
 Axiom proof_of_veci_push_entail_wit_1_2 : veci_push_entail_wit_1_2.
 Axiom proof_of_veci_push_entail_wit_1_3 : veci_push_entail_wit_1_3.
@@ -3221,6 +3802,11 @@ Axiom proof_of_vecp_push_safety_wit_2 : vecp_push_safety_wit_2.
 Axiom proof_of_vecp_push_safety_wit_3 : vecp_push_safety_wit_3.
 Axiom proof_of_vecp_push_safety_wit_4 : vecp_push_safety_wit_4.
 Axiom proof_of_vecp_push_safety_wit_5 : vecp_push_safety_wit_5.
+Axiom proof_of_vecp_push_safety_wit_6 : vecp_push_safety_wit_6.
+Axiom proof_of_vecp_push_safety_wit_7 : vecp_push_safety_wit_7.
+Axiom proof_of_vecp_push_safety_wit_8 : vecp_push_safety_wit_8.
+Axiom proof_of_vecp_push_safety_wit_9 : vecp_push_safety_wit_9.
+Axiom proof_of_vecp_push_safety_wit_10 : vecp_push_safety_wit_10.
 Axiom proof_of_vecp_push_entail_wit_1_1 : vecp_push_entail_wit_1_1.
 Axiom proof_of_vecp_push_entail_wit_1_2 : vecp_push_entail_wit_1_2.
 Axiom proof_of_vecp_push_entail_wit_1_3 : vecp_push_entail_wit_1_3.
@@ -3251,6 +3837,8 @@ Axiom proof_of_vecp_remove_safety_wit_7 : vecp_remove_safety_wit_7.
 Axiom proof_of_vecp_remove_safety_wit_8 : vecp_remove_safety_wit_8.
 Axiom proof_of_vecp_remove_safety_wit_9 : vecp_remove_safety_wit_9.
 Axiom proof_of_vecp_remove_safety_wit_10 : vecp_remove_safety_wit_10.
+Axiom proof_of_vecp_remove_safety_wit_11 : vecp_remove_safety_wit_11.
+Axiom proof_of_vecp_remove_safety_wit_12 : vecp_remove_safety_wit_12.
 Axiom proof_of_vecp_remove_entail_wit_1 : vecp_remove_entail_wit_1.
 Axiom proof_of_vecp_remove_entail_wit_2 : vecp_remove_entail_wit_2.
 Axiom proof_of_vecp_remove_entail_wit_3 : vecp_remove_entail_wit_3.

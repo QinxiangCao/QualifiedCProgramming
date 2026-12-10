@@ -1,8 +1,4 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Logic.Classical.
-Require Import Coq.Logic.ClassicalDescription.
-Require Import Coq.Logic.IndefiniteDescription.
-Require Import Coq.ZArith.ZArith.
+From Stdlib Require Import List Classical ClassicalDescription IndefiniteDescription ZArith.
 Import ListNotations.
 Section graph_basic.
 

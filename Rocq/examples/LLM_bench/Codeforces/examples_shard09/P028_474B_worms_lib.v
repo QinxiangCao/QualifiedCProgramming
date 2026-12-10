@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -36,8 +34,7 @@ Definition PileIndex (piles : list Z) (q r : Z) : Prop :=
   sum_range 0 (r - 2) (fun i => Znth i piles 0) < q <=
   sum_range 0 (r - 1) (fun i => Znth i piles 0).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Psatz.
 Lemma sum_range_upper_bound__prefix_step :
   forall (piles : list Z) n i,
     n = Zlength piles ->

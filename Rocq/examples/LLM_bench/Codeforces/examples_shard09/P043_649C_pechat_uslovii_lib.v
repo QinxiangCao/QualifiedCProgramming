@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -36,8 +34,7 @@ Definition PrefixResourceState
       initial_doubles initial_singles <->
     CanPrintAll suffix remaining_doubles remaining_singles.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.ZArith.Zquot.
+From Stdlib Require Import Lia Zquot.
 Lemma forall_znth__initialization {A : Type}
     (P : A -> Prop) (d : A) (l : list A) :
   Forall P l <->

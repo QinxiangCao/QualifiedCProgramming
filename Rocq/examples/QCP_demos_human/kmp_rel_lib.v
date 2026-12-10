@@ -1,9 +1,6 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Strings.String.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import ZArith Bool String List.
+From Corelib Require Import RelationClasses.
+From Stdlib Require Import Psatz.
 From SetsClass Require Import SetsClass.
 From AUXLib Require Import ListLib VMap relations.
 From SimpleC.SL Require Import Mem SeparationLogic.

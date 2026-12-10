@@ -10,6 +10,69 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strat
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_proof.
 
+Module Specs.
+Module mpz_clear.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct"], void)%ctype
+  (fun x =>
+  ((store_Z x z )))
+  (fun x (_ : unit) =>
+  (EX (size: Z)  (cap: Z)  (ptr: Z) ,
+  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
+  F.
+End mpz_clear.
+Module free.
+Definition mpz_headers : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (count: Z),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (“ (ptr <> 0) ”
+  &&  “ (0 < count) ”
+  &&  (mpz_raw_range ptr 0 count )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+End free.
+Module free_matrix_gmp.
+Definition default : naive_C_Rules.Spec ([i32; i32;  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([i32; i32;  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rows), ((_ as cols), (_ as matrix))) =>
+  (“ (0 <= rows) ”
+  &&  “ (rows <= INT_MAX) ”
+  &&  “ (0 <= cols) ”
+  &&  “ (cols <= INT_MAX) ”
+  &&  “ ((rows * cols ) <= INT_MAX) ”
+  &&  “ (((rows * cols ) * mpz_sizeof ) <= UINT_MAX) ”
+  &&  “ (((rows * cols ) > 0) -> (matrix <> 0)) ”
+  &&  (mpz_array matrix (rows * cols ) l )))
+  (fun '((_ as rows), ((_ as cols), (_ as matrix))) (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_matrix_gmp.
+End Specs.
+
+Module FnPtrSpec.
+Module mpz_clear.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_clear" ) ) Specs.mpz_clear.default.
+End mpz_clear.
+Module free.
+Definition mpz_headers : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.mpz_headers.
+End free.
+Module free_matrix_gmp.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_matrix_gmp" ) ) Specs.free_matrix_gmp.default.
+End free_matrix_gmp.
+End FnPtrSpec.
+
 (*----- Function free_matrix_gmp -----*)
 
 Definition free_matrix_gmp_safety_wit_1 :=
@@ -64,6 +127,23 @@ forall (rows: Z) (cols: Z) (matrix: Z) (w: (@list Z)) (count: Z) (i: Z) (size: Z
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition free_matrix_gmp_safety_wit_5 :=
+forall (rows: Z) (cols: Z) (matrix: Z) (w: (@list Z)) (count: Z) (i: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (i < count)) (PreH2 : (0 < count)) (PreH3 : (count <= INT_MAX)) (PreH4 : (matrix <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i <= count)),
+  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "matrix" ) )) # Ptr  |-> matrix)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  (store_array_rec mpz_store matrix (i + 1 ) count ((@sublist Z) (1) ((count - i )) (w)) )
+  **  ((( &( "rows" ) )) # Int  |-> rows)
+  **  ((( &( "cols" ) )) # Int  |-> cols)
+  **  (mpz_raw_range matrix 0 i )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition free_matrix_gmp_entail_wit_1 :=
@@ -257,6 +337,7 @@ Axiom proof_of_free_matrix_gmp_safety_wit_1 : free_matrix_gmp_safety_wit_1.
 Axiom proof_of_free_matrix_gmp_safety_wit_2 : free_matrix_gmp_safety_wit_2.
 Axiom proof_of_free_matrix_gmp_safety_wit_3 : free_matrix_gmp_safety_wit_3.
 Axiom proof_of_free_matrix_gmp_safety_wit_4 : free_matrix_gmp_safety_wit_4.
+Axiom proof_of_free_matrix_gmp_safety_wit_5 : free_matrix_gmp_safety_wit_5.
 Axiom proof_of_free_matrix_gmp_entail_wit_1 : free_matrix_gmp_entail_wit_1.
 Axiom proof_of_free_matrix_gmp_entail_wit_2 : free_matrix_gmp_entail_wit_2.
 Axiom proof_of_free_matrix_gmp_return_wit_1 : free_matrix_gmp_return_wit_1.

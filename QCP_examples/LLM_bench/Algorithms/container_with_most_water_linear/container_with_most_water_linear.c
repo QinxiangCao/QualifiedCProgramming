@@ -1,3 +1,5 @@
+/*@ Import Isabelle imports container_with_most_water_linear_lib */
+/*@ Printing Isabelle Name Forall := List.list_all */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_linear.container_with_most_water_linear_lib */
 #include "verification_stdlib.h"
 #include "verification_list.h"

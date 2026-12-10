@@ -13,3 +13,6 @@ Proof. Admitted.
 Lemma proof_of_strlen_safety_wit_3 : strlen_safety_wit_3.
 Proof. Admitted.
 
+Lemma proof_of_strlen_safety_wit_4 : strlen_safety_wit_4.
+Proof. Admitted.
+

@@ -1,5 +1,5 @@
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Lists.List.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import List.
 Require Export Logic.lib.Relation_ext.
 
 #[export] Instance list_Reflexive {A R} {EqA: @Equivalence A R}: Reflexive (Forall2 (@equiv A _ _)).

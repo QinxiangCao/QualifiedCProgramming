@@ -763,6 +763,23 @@ forall (PreH1 : ((isupper + 1) ≠ 2)) (PreH2 : ((Znth i ((@Znth (List Int)) (k)
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def check_dict_case_safety_wit_40 : Prop :=
+  forall (rows : (List (List Int))) (keys : Int) (dict_size : Int) (row_ptr : Int) (i : Int) (k : Int) (islower : Int) (isupper : Int) ,
+forall (PreH1 : ((isupper + 1) ≠ 2)) (PreH2 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) <= 122)) (PreH3 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) >= 97)) (PreH4 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) > 90)) (PreH5 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) >= 65)) (PreH6 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) <= 122)) (PreH7 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) >= 97)) (PreH8 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) > 90)) (PreH9 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) >= 65)) (PreH10 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < ((@Zlength Int) (((@Znth (List Int)) (k) (rows) ((@List.nil Int))))))) (PreH13 : ((0 : Int) <= k)) (PreH14 : (k < dict_size)) (PreH15 : ((0 : Int) <= dict_size)) (PreH16 : (dict_size <= 100)) (PreH17 : (((@Zlength (List Int)) (rows)) = dict_size)) (PreH18 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < dict_size)) -> ((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) <= 100)) ∧ (((@Znth Int) ((((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1)) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) = (0 : Int))))) (PreH19 : forall (r : Int), forall (i0 : Int), ((((((0 : Int) <= r) ∧ (r < dict_size)) ∧ ((0 : Int) <= i0)) ∧ (i0 < (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1))) -> (((@Znth Int) (i0) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) ≠ (0 : Int)))) (PreH20 : ((0 : Int) <= islower)) (PreH21 : (islower <= 1)) (PreH22 : ((0 : Int) <= isupper)) (PreH23 : (isupper <= 1)) ,
+  (charArray.full row_ptr ((@Zlength Int) (((@Znth (List Int)) (k) (rows) ((@List.nil Int))))) ((@Znth (List Int)) (k) (rows) ((@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "dict_size" ) )) # Int |-> (dict_size))
+  ** ((( &( "keys" ) )) # Ptr |-> (keys))
+  ** ((( &( "key" ) )) # Ptr |-> (row_ptr))
+  ** ((( &( "islower" ) )) # Int |-> (1))
+  ** ((( &( "isupper" ) )) # Int |-> (isupper))
+  ** (charPtrArray2.missing_i keys dict_size k row_ptr rows)
+  ** (((keys + (k * sizeof(PTR)))) # Ptr |-> (row_ptr))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def check_dict_case_safety_wit_41 : Prop :=
   (
 forall (rows : (List (List Int))) (keys : Int) (dict_size : Int) (row_ptr : Int) (i : Int) (k : Int) (islower : Int) (isupper : Int) ,
 forall (PreH1 : ((1 + islower) ≠ 2)) (PreH2 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) < 97)) (PreH3 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) <= 90)) (PreH4 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) >= 65)) (PreH5 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) <= 122)) (PreH6 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) <= 90)) (PreH7 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) >= 65)) (PreH8 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < ((@Zlength Int) (((@Znth (List Int)) (k) (rows) ((@List.nil Int))))))) (PreH11 : ((0 : Int) <= k)) (PreH12 : (k < dict_size)) (PreH13 : ((0 : Int) <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (List Int)) (rows)) = dict_size)) (PreH16 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < dict_size)) -> ((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) <= 100)) ∧ (((@Znth Int) ((((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1)) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) = (0 : Int))))) (PreH17 : forall (r : Int), forall (i0 : Int), ((((((0 : Int) <= r) ∧ (r < dict_size)) ∧ ((0 : Int) <= i0)) ∧ (i0 < (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1))) -> (((@Znth Int) (i0) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) ≠ (0 : Int)))) (PreH18 : ((0 : Int) <= islower)) (PreH19 : (islower <= 1)) (PreH20 : ((0 : Int) <= isupper)) (PreH21 : (isupper <= 1)) ,
@@ -798,7 +815,7 @@ forall (PreH1 : ((1 + islower) ≠ 2)) (PreH2 : ((Znth i ((@Znth (List Int)) (k)
   “ ((INT_MIN) <= (i + 1)) ”
 )
 
-noncomputable def check_dict_case_safety_wit_40_split_goal_1 : Prop :=
+noncomputable def check_dict_case_safety_wit_41_split_goal_1 : Prop :=
   forall (rows : (List (List Int))) (keys : Int) (dict_size : Int) (row_ptr : Int) (i : Int) (k : Int) (islower : Int) (isupper : Int) ,
 forall (PreH1 : ((1 + islower) ≠ 2)) (PreH2 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) < 97)) (PreH3 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) <= 90)) (PreH4 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) >= 65)) (PreH5 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) <= 122)) (PreH6 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) <= 90)) (PreH7 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) >= 65)) (PreH8 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < ((@Zlength Int) (((@Znth (List Int)) (k) (rows) ((@List.nil Int))))))) (PreH11 : ((0 : Int) <= k)) (PreH12 : (k < dict_size)) (PreH13 : ((0 : Int) <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (List Int)) (rows)) = dict_size)) (PreH16 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < dict_size)) -> ((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) <= 100)) ∧ (((@Znth Int) ((((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1)) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) = (0 : Int))))) (PreH17 : forall (r : Int), forall (i0 : Int), ((((((0 : Int) <= r) ∧ (r < dict_size)) ∧ ((0 : Int) <= i0)) ∧ (i0 < (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1))) -> (((@Znth Int) (i0) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) ≠ (0 : Int)))) (PreH18 : ((0 : Int) <= islower)) (PreH19 : (islower <= 1)) (PreH20 : ((0 : Int) <= isupper)) (PreH21 : (isupper <= 1)) ,
   (charArray.full row_ptr ((@Zlength Int) (((@Znth (List Int)) (k) (rows) ((@List.nil Int))))) ((@Znth (List Int)) (k) (rows) ((@List.nil Int))))
@@ -814,7 +831,7 @@ forall (PreH1 : ((1 + islower) ≠ 2)) (PreH2 : ((Znth i ((@Znth (List Int)) (k)
 |--
   “ ((i + 1) <= INT_MAX) ”
 
-noncomputable def check_dict_case_safety_wit_40_split_goal_2 : Prop :=
+noncomputable def check_dict_case_safety_wit_41_split_goal_2 : Prop :=
   forall (rows : (List (List Int))) (keys : Int) (dict_size : Int) (row_ptr : Int) (i : Int) (k : Int) (islower : Int) (isupper : Int) ,
 forall (PreH1 : ((1 + islower) ≠ 2)) (PreH2 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) < 97)) (PreH3 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) <= 90)) (PreH4 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) >= 65)) (PreH5 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) <= 122)) (PreH6 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) <= 90)) (PreH7 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) >= 65)) (PreH8 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < ((@Zlength Int) (((@Znth (List Int)) (k) (rows) ((@List.nil Int))))))) (PreH11 : ((0 : Int) <= k)) (PreH12 : (k < dict_size)) (PreH13 : ((0 : Int) <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (List Int)) (rows)) = dict_size)) (PreH16 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < dict_size)) -> ((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) <= 100)) ∧ (((@Znth Int) ((((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1)) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) = (0 : Int))))) (PreH17 : forall (r : Int), forall (i0 : Int), ((((((0 : Int) <= r) ∧ (r < dict_size)) ∧ ((0 : Int) <= i0)) ∧ (i0 < (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1))) -> (((@Znth Int) (i0) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) ≠ (0 : Int)))) (PreH18 : ((0 : Int) <= islower)) (PreH19 : (islower <= 1)) (PreH20 : ((0 : Int) <= isupper)) (PreH21 : (isupper <= 1)) ,
   (charArray.full row_ptr ((@Zlength Int) (((@Znth (List Int)) (k) (rows) ((@List.nil Int))))) ((@Znth (List Int)) (k) (rows) ((@List.nil Int))))
@@ -830,7 +847,24 @@ forall (PreH1 : ((1 + islower) ≠ 2)) (PreH2 : ((Znth i ((@Znth (List Int)) (k)
 |--
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def check_dict_case_safety_wit_41 : Prop :=
+noncomputable def check_dict_case_safety_wit_42 : Prop :=
+  forall (rows : (List (List Int))) (keys : Int) (dict_size : Int) (row_ptr : Int) (i : Int) (k : Int) (islower : Int) (isupper : Int) ,
+forall (PreH1 : ((1 + islower) ≠ 2)) (PreH2 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) < 97)) (PreH3 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) <= 90)) (PreH4 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) >= 65)) (PreH5 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) <= 122)) (PreH6 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) <= 90)) (PreH7 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) >= 65)) (PreH8 : ((Znth i ((@Znth (List Int)) (k) (rows) ((@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < ((@Zlength Int) (((@Znth (List Int)) (k) (rows) ((@List.nil Int))))))) (PreH11 : ((0 : Int) <= k)) (PreH12 : (k < dict_size)) (PreH13 : ((0 : Int) <= dict_size)) (PreH14 : (dict_size <= 100)) (PreH15 : (((@Zlength (List Int)) (rows)) = dict_size)) (PreH16 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < dict_size)) -> ((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) <= 100)) ∧ (((@Znth Int) ((((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1)) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) = (0 : Int))))) (PreH17 : forall (r : Int), forall (i0 : Int), ((((((0 : Int) <= r) ∧ (r < dict_size)) ∧ ((0 : Int) <= i0)) ∧ (i0 < (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1))) -> (((@Znth Int) (i0) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) ≠ (0 : Int)))) (PreH18 : ((0 : Int) <= islower)) (PreH19 : (islower <= 1)) (PreH20 : ((0 : Int) <= isupper)) (PreH21 : (isupper <= 1)) ,
+  (charArray.full row_ptr ((@Zlength Int) (((@Znth (List Int)) (k) (rows) ((@List.nil Int))))) ((@Znth (List Int)) (k) (rows) ((@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "dict_size" ) )) # Int |-> (dict_size))
+  ** ((( &( "keys" ) )) # Ptr |-> (keys))
+  ** ((( &( "key" ) )) # Ptr |-> (row_ptr))
+  ** ((( &( "islower" ) )) # Int |-> (islower))
+  ** ((( &( "isupper" ) )) # Int |-> (1))
+  ** (charPtrArray2.missing_i keys dict_size k row_ptr rows)
+  ** (((keys + (k * sizeof(PTR)))) # Ptr |-> (row_ptr))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def check_dict_case_safety_wit_43 : Prop :=
   forall (rows : (List (List Int))) (keys : Int) (dict_size : Int) (k : Int) (islower : Int) (isupper : Int) ,
 forall (PreH1 : ((0 : Int) <= k)) (PreH2 : (k < dict_size)) (PreH3 : ((0 : Int) <= islower)) (PreH4 : (islower <= 1)) (PreH5 : ((0 : Int) <= isupper)) (PreH6 : (isupper <= 1)) (PreH7 : ((0 : Int) <= dict_size)) (PreH8 : (dict_size <= 100)) (PreH9 : (((@Zlength (List Int)) (rows)) = dict_size)) (PreH10 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < dict_size)) -> ((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) <= 100)) ∧ (((@Znth Int) ((((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1)) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) = (0 : Int))))) (PreH11 : forall (r : Int), forall (i0 : Int), ((((((0 : Int) <= r) ∧ (r < dict_size)) ∧ ((0 : Int) <= i0)) ∧ (i0 < (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1))) -> (((@Znth Int) (i0) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) ≠ (0 : Int)))) ,
   ((( &( "k" ) )) # Int |-> (k))
@@ -843,7 +877,20 @@ forall (PreH1 : ((0 : Int) <= k)) (PreH2 : (k < dict_size)) (PreH3 : ((0 : Int) 
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def check_dict_case_safety_wit_42 : Prop :=
+noncomputable def check_dict_case_safety_wit_44 : Prop :=
+  forall (rows : (List (List Int))) (keys : Int) (dict_size : Int) (k : Int) (islower : Int) (isupper : Int) ,
+forall (PreH1 : ((0 : Int) <= k)) (PreH2 : (k < dict_size)) (PreH3 : ((0 : Int) <= islower)) (PreH4 : (islower <= 1)) (PreH5 : ((0 : Int) <= isupper)) (PreH6 : (isupper <= 1)) (PreH7 : ((0 : Int) <= dict_size)) (PreH8 : (dict_size <= 100)) (PreH9 : (((@Zlength (List Int)) (rows)) = dict_size)) (PreH10 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < dict_size)) -> ((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) <= 100)) ∧ (((@Znth Int) ((((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1)) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) = (0 : Int))))) (PreH11 : forall (r : Int), forall (i0 : Int), ((((((0 : Int) <= r) ∧ (r < dict_size)) ∧ ((0 : Int) <= i0)) ∧ (i0 < (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1))) -> (((@Znth Int) (i0) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) ≠ (0 : Int)))) ,
+  ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "islower" ) )) # Int |-> (islower))
+  ** ((( &( "isupper" ) )) # Int |-> (isupper))
+  ** ((( &( "keys" ) )) # Ptr |-> (keys))
+  ** ((( &( "dict_size" ) )) # Int |-> (dict_size))
+  ** (charPtrArray2.full keys dict_size rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def check_dict_case_safety_wit_45 : Prop :=
   forall (rows : (List (List Int))) (keys : Int) (dict_size : Int) (k : Int) (islower : Int) (isupper : Int) ,
 forall (PreH1 : (k >= dict_size)) (PreH2 : ((0 : Int) <= k)) (PreH3 : (k <= dict_size)) (PreH4 : ((0 : Int) <= dict_size)) (PreH5 : (dict_size <= 100)) (PreH6 : (((@Zlength (List Int)) (rows)) = dict_size)) (PreH7 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < dict_size)) -> ((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) <= 100)) ∧ (((@Znth Int) ((((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1)) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) = (0 : Int))))) (PreH8 : forall (r : Int), forall (i : Int), ((((((0 : Int) <= r) ∧ (r < dict_size)) ∧ ((0 : Int) <= i)) ∧ (i < (((@Zlength Int) (((@Znth (List Int)) (r) (rows) ((@List.nil Int))))) - 1))) -> (((@Znth Int) (i) (((@Znth (List Int)) (r) (rows) ((@List.nil Int)))) ((0 : Int))) ≠ (0 : Int)))) (PreH9 : ((0 : Int) <= islower)) (PreH10 : (islower <= 1)) (PreH11 : ((0 : Int) <= isupper)) (PreH12 : (isupper <= 1)) ,
   ((( &( "dict_size" ) )) # Int |-> (dict_size))
@@ -1687,8 +1734,11 @@ structure VC_Correct : Type where
   proof_of_check_dict_case_safety_wit_36 : check_dict_case_safety_wit_36
   proof_of_check_dict_case_safety_wit_37 : check_dict_case_safety_wit_37
   proof_of_check_dict_case_safety_wit_38 : check_dict_case_safety_wit_38
-  proof_of_check_dict_case_safety_wit_41 : check_dict_case_safety_wit_41
+  proof_of_check_dict_case_safety_wit_40 : check_dict_case_safety_wit_40
   proof_of_check_dict_case_safety_wit_42 : check_dict_case_safety_wit_42
+  proof_of_check_dict_case_safety_wit_43 : check_dict_case_safety_wit_43
+  proof_of_check_dict_case_safety_wit_44 : check_dict_case_safety_wit_44
+  proof_of_check_dict_case_safety_wit_45 : check_dict_case_safety_wit_45
   proof_of_check_dict_case_entail_wit_1 : check_dict_case_entail_wit_1
   proof_of_check_dict_case_entail_wit_3 : check_dict_case_entail_wit_3
   proof_of_check_dict_case_entail_wit_7 : check_dict_case_entail_wit_7
@@ -1708,7 +1758,7 @@ structure VC_Correct : Type where
   proof_of_check_dict_case_partial_solve_wit_12 : check_dict_case_partial_solve_wit_12
   proof_of_check_dict_case_partial_solve_wit_13 : check_dict_case_partial_solve_wit_13
   proof_of_check_dict_case_safety_wit_39 : check_dict_case_safety_wit_39
-  proof_of_check_dict_case_safety_wit_40 : check_dict_case_safety_wit_40
+  proof_of_check_dict_case_safety_wit_41 : check_dict_case_safety_wit_41
   proof_of_check_dict_case_entail_wit_2 : check_dict_case_entail_wit_2
   proof_of_check_dict_case_entail_wit_4 : check_dict_case_entail_wit_4
   proof_of_check_dict_case_entail_wit_5_1 : check_dict_case_entail_wit_5_1

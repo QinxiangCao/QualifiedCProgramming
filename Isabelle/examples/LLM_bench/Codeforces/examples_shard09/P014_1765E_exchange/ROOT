@@ -1,0 +1,4 @@
+session QCP_P014_1765E_exchange = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "SumLib" "MaxMinLib" "AUXLib" "HOL"
+  theories P014_1765E_exchange_goal P014_1765E_exchange_proof_auto P014_1765E_exchange_proof_manual P014_1765E_exchange_goal_check

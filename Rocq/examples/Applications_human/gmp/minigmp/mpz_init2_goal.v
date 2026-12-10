@@ -7,6 +7,65 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpz_init2.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"; u64], void)%ctype :=
+  fun F =>
+ALL (alloc: Z),
+HoareFun ([ * struct "__mpz_struct"; u64], void)%ctype
+  (fun '((_ as x), (_ as bits)) =>
+  (“ (bits = (alloc * 32 )) ”
+  &&  “ (alloc > 0) ”
+  &&  “ (alloc <= INT_MAX) ”
+  &&  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
+  (fun '((_ as x), (_ as bits)) (_ : unit) =>
+  (EX (ptr: Z)  (x__mp_size: Z) ,
+  “ (ptr <> 0) ”
+  &&  “ (x__mp_size = 0) ”
+  &&  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> alloc)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> x__mp_size)
+  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (UIntArray.undef_full ptr alloc )))
+  F.
+End mpz_init2.
+Module gmp_alloc_limbs.
+Definition pos : naive_C_Rules.Spec ([i32],  * u32)%ctype :=
+  fun F =>
+HoareFun ([i32],  * u32)%ctype
+  (fun size =>
+  (“ (size > 0) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (UIntArray.undef_full retval size )))
+  F.
+Definition nonneg : naive_C_Rules.Spec ([i32],  * u32)%ctype :=
+  fun F =>
+HoareFun ([i32],  * u32)%ctype
+  (fun size =>
+  (“ (size >= 0) ”
+  &&  emp))
+  (fun size retval =>
+  ((UIntArray.undef_full retval size )))
+  F.
+End gmp_alloc_limbs.
+End Specs.
+
+Module FnPtrSpec.
+Module mpz_init2.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_init2" ) ) Specs.mpz_init2.default.
+End mpz_init2.
+Module gmp_alloc_limbs.
+Definition pos : Assertion :=
+  func_ptr_spec ( &( "gmp_alloc_limbs" ) ) Specs.gmp_alloc_limbs.pos.
+Definition nonneg : Assertion :=
+  func_ptr_spec ( &( "gmp_alloc_limbs" ) ) Specs.gmp_alloc_limbs.nonneg.
+End gmp_alloc_limbs.
+End FnPtrSpec.
+
 (*----- Function mpz_init2 -----*)
 
 Definition mpz_init2_safety_wit_1 :=

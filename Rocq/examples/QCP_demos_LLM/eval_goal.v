@@ -5,6 +5,32 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_LLM Require Import eval_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import eval_strategy_proof.
 
+Module Specs.
+Module eval.
+Definition default : naive_C_Rules.Spec ([ * struct "expr";  * i32], i32)%ctype :=
+  fun F =>
+ALL (e0: expr),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "expr";  * i32], i32)%ctype
+  (fun '((_ as e), (_ as var_value)) =>
+  (“ (safe_eval e0 l ) ”
+  &&  (store_expr e e0 )
+  **  (IntArray.full var_value 100 l )))
+  (fun '((_ as e), (_ as var_value)) retval =>
+  (“ (retval = (expr_eval (e0) (l))) ”
+  &&  (store_expr e e0 )
+  **  (IntArray.full var_value 100 l )))
+  F.
+End eval.
+End Specs.
+
+Module FnPtrSpec.
+Module eval.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "eval" ) ) Specs.eval.default.
+End eval.
+End FnPtrSpec.
+
 (*----- Function eval -----*)
 
 Definition eval_safety_wit_1 :=

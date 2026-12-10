@@ -5,6 +5,8 @@ description: Use from main after final-apply publishes the current proving_merge
 
 # Final Check
 
+For Isabelle runs also follow [Isabelle backend conventions](../../docs/isabelle-backend-en.md). Use the current action, not Rocq tools as a substitute. Report QCP completion separately from full kernel completion.
+
 Only main uses this skill after the controller completes `final-apply`; do not create a subagent. Execute the current action's complete argv/cwd. Actions derive from current task status, so do not reuse commands from old reports.
 
 Read [the workflow](workflows/final-check.md) in full and follow the orchestrator's [paths and commands](../verification-orchestrator/workflows/paths-and-commands.md) and [public interface](../verification-orchestrator/docs/controller-cli.md). Do not edit proofs, clean directories manually, or invoke raw Coq/Dune/Make.

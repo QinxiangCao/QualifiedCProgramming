@@ -1,0 +1,47 @@
+theory given_mark_strong_proof_auto
+  imports given_mark_strong_goal
+begin
+
+context
+begin
+interpretation rules?: QCP32BE_Rules by unfold_locales
+interpretation vc: given_mark_strong_goal.given_mark_strong_goal_Operations by unfold_locales
+unbundle qcp_sac
+
+unbundle qcp_integer_notation
+unbundle qcp_c_notation
+unbundle qcp_typed_store
+
+lemma proof_of_bounded_power_of_two_safety_wit_1 [given_mark_strong_goal_vc_proofs]: "vc.bounded_power_of_two_safety_wit_1"
+  sorry
+
+lemma proof_of_given_of_marked_call_entail_wit_1 [given_mark_strong_goal_vc_proofs]: "vc.given_of_marked_call_entail_wit_1"
+  sorry
+
+lemma proof_of_given_of_marked_call_entail_wit_2 [given_mark_strong_goal_vc_proofs]: "vc.given_of_marked_call_entail_wit_2"
+  sorry
+
+lemma proof_of_given_of_marked_call_return_wit_1 [given_mark_strong_goal_vc_proofs]: "vc.given_of_marked_call_return_wit_1"
+  sorry
+
+lemma proof_of_given_of_marked_call_partial_solve_wit_1 [given_mark_strong_goal_vc_proofs]: "vc.given_of_marked_call_partial_solve_wit_1"
+  sorry
+
+lemma proof_of_given_from_of_two_marked_calls_entail_wit_1 [given_mark_strong_goal_vc_proofs]: "vc.given_from_of_two_marked_calls_entail_wit_1"
+  sorry
+
+lemma proof_of_given_from_of_two_marked_calls_entail_wit_2 [given_mark_strong_goal_vc_proofs]: "vc.given_from_of_two_marked_calls_entail_wit_2"
+  sorry
+
+lemma proof_of_given_from_of_two_marked_calls_return_wit_1 [given_mark_strong_goal_vc_proofs]: "vc.given_from_of_two_marked_calls_return_wit_1"
+  sorry
+
+lemma proof_of_given_from_of_two_marked_calls_partial_solve_wit_1 [given_mark_strong_goal_vc_proofs]: "vc.given_from_of_two_marked_calls_partial_solve_wit_1"
+  sorry
+
+lemma proof_of_given_from_of_two_marked_calls_partial_solve_wit_2 [given_mark_strong_goal_vc_proofs]: "vc.given_from_of_two_marked_calls_partial_solve_wit_2"
+  sorry
+
+end
+
+end

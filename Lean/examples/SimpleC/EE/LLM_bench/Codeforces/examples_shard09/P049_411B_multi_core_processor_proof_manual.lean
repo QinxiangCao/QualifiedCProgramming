@@ -181,7 +181,7 @@ private theorem clear_first (p n:Int) (xs:List Int) (hn:1≤n ∧ n≤105):
     exact naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _
       (naive_C_Rules.IntArray.seg_to_undef_seg p 1 n xs) (fun _ hh=>hh)
 
-private noncomputable def canonical_solver_safety_wit_17 : Prop :=
+private noncomputable def canonical_solver_safety_wit_19 : Prop :=
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -231,9 +231,9 @@ forall (PreH1 : (1 <= ((@Znth Int) (j) ((Znth i xrows __default)) ((0 : Int)))))
   “ ((INT_MIN) <= ((Znth (((@Znth Int) (j) ((Znth i xrows __default)) ((0 : Int))) - (0 : Int)) counts (0 : Int)) + 1)) ”
 )
 
-theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_goal.solver_safety_wit_17 := by
-  change canonical_solver_safety_wit_17
-  unfold canonical_solver_safety_wit_17
+theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_goal.solver_safety_wit_19 := by
+  change canonical_solver_safety_wit_19
+  unfold canonical_solver_safety_wit_19
   left
   intro ins xrows n m k x lock locks dead counts firsts j i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25

@@ -112,6 +112,20 @@ forall (PreH1 : (i < b)) (PreH2 : (2 <= (((@Zlength Int) (years)) + 1))) (PreH3 
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solver_safety_wit_3 : Prop :=
+  forall (years : (List Int)) (d : Int) (a : Int) (b : Int) (i : Int) (ans : Int) ,
+forall (PreH1 : (i < b)) (PreH2 : (2 <= (((@Zlength Int) (years)) + 1))) (PreH3 : ((((@Zlength Int) (years)) + 1) <= 100)) (PreH4 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (years)))) -> ((1 <= (Znth idx years (0 : Int))) ∧ ((Znth idx years (0 : Int)) <= 100)))) (PreH5 : (1 <= a)) (PreH6 : (a <= i)) (PreH7 : (i <= b)) (PreH8 : (b <= (((@Zlength Int) (years)) + 1))) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= (100 * (i - a)))) (PreH11 : (Spec (((@Zlength Int) (years)) + 1) years a i ans)) ,
+  (intArray.full d (((@Zlength Int) (years)) + 1) ((0 : Int) :: years))
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "a" ) )) # Int |-> (a))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> ((ans + (Znth i ((0 : Int) :: years) (0 : Int)))))
+  ** (intArray.undef_seg d (((@Zlength Int) (years)) + 1) 101)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_4 : Prop :=
   (
 forall (years : (List Int)) (d : Int) (a : Int) (b : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i < b)) (PreH2 : (2 <= (((@Zlength Int) (years)) + 1))) (PreH3 : ((((@Zlength Int) (years)) + 1) <= 100)) (PreH4 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (years)))) -> ((1 <= (Znth idx years (0 : Int))) ∧ ((Znth idx years (0 : Int)) <= 100)))) (PreH5 : (1 <= a)) (PreH6 : (a <= i)) (PreH7 : (i <= b)) (PreH8 : (b <= (((@Zlength Int) (years)) + 1))) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= (100 * (i - a)))) (PreH11 : (Spec (((@Zlength Int) (years)) + 1) years a i ans)) ,
@@ -141,7 +155,7 @@ forall (PreH1 : (i < b)) (PreH2 : (2 <= (((@Zlength Int) (years)) + 1))) (PreH3 
   “ ((INT_MIN) <= (ans + (Znth i ((0 : Int) :: years) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_3_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_4_split_goal_1 : Prop :=
   forall (years : (List Int)) (d : Int) (a : Int) (b : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i < b)) (PreH2 : (2 <= (((@Zlength Int) (years)) + 1))) (PreH3 : ((((@Zlength Int) (years)) + 1) <= 100)) (PreH4 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (years)))) -> ((1 <= (Znth idx years (0 : Int))) ∧ ((Znth idx years (0 : Int)) <= 100)))) (PreH5 : (1 <= a)) (PreH6 : (a <= i)) (PreH7 : (i <= b)) (PreH8 : (b <= (((@Zlength Int) (years)) + 1))) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= (100 * (i - a)))) (PreH11 : (Spec (((@Zlength Int) (years)) + 1) years a i ans)) ,
   (intArray.full d (((@Zlength Int) (years)) + 1) ((0 : Int) :: years))
@@ -154,7 +168,7 @@ forall (PreH1 : (i < b)) (PreH2 : (2 <= (((@Zlength Int) (years)) + 1))) (PreH3 
 |--
   “ ((ans + (Znth i ((0 : Int) :: years) (0 : Int))) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_3_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_4_split_goal_2 : Prop :=
   forall (years : (List Int)) (d : Int) (a : Int) (b : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i < b)) (PreH2 : (2 <= (((@Zlength Int) (years)) + 1))) (PreH3 : ((((@Zlength Int) (years)) + 1) <= 100)) (PreH4 : forall (idx : Int), ((((0 : Int) <= idx) ∧ (idx < ((@Zlength Int) (years)))) -> ((1 <= (Znth idx years (0 : Int))) ∧ ((Znth idx years (0 : Int)) <= 100)))) (PreH5 : (1 <= a)) (PreH6 : (a <= i)) (PreH7 : (i <= b)) (PreH8 : (b <= (((@Zlength Int) (years)) + 1))) (PreH9 : ((0 : Int) <= ans)) (PreH10 : (ans <= (100 * (i - a)))) (PreH11 : (Spec (((@Zlength Int) (years)) + 1) years a i ans)) ,
   (intArray.full d (((@Zlength Int) (years)) + 1) ((0 : Int) :: years))
@@ -297,8 +311,9 @@ forall (PreH1 : (i < b)) (PreH2 : (2 <= (((@Zlength Int) (years)) + 1))) (PreH3 
 structure VC_Correct : Type where
   proof_of_solver_safety_wit_1 : solver_safety_wit_1
   proof_of_solver_safety_wit_2 : solver_safety_wit_2
-  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_safety_wit_3 : solver_safety_wit_3
+  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
+  proof_of_solver_safety_wit_4 : solver_safety_wit_4
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_return_wit_1 : solver_return_wit_1

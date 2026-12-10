@@ -1,6 +1,70 @@
+(* Generated with explicit manual field ownership in scripts/generation_tasks.py.
+   Automatic aliases exclude the configured, proved manual fields. *)
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P083_938E_max_history_goal P083_938E_max_history_proof_auto P083_938E_max_history_proof_manual.
 
 Module VC_Correctness : VC_Correct.
-  Include P083_938E_max_history_proof_auto.
+  Definition proof_of_power_safety_wit_1 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_1.
+  Definition proof_of_power_safety_wit_2 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_2.
+  Definition proof_of_power_safety_wit_3 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_3.
+  Definition proof_of_power_safety_wit_4 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_4.
+  Definition proof_of_power_safety_wit_5 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_5.
+  Definition proof_of_power_safety_wit_6 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_6.
+  Definition proof_of_power_safety_wit_7 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_7.
+  Definition proof_of_power_safety_wit_8 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_8.
+  Definition proof_of_power_safety_wit_9 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_9.
+  Definition proof_of_power_safety_wit_10 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_10.
+  Definition proof_of_power_safety_wit_11 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_11.
+  Definition proof_of_power_safety_wit_12 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_12.
+  Definition proof_of_power_safety_wit_13 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_13.
+  Definition proof_of_power_safety_wit_14 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_14.
+  Definition proof_of_power_safety_wit_15 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_15.
+  Definition proof_of_power_safety_wit_16 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_16.
+  Definition proof_of_power_safety_wit_17 := P083_938E_max_history_proof_auto.proof_of_power_safety_wit_17.
+  Definition proof_of_solver_safety_wit_1 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_1.
+  Definition proof_of_solver_safety_wit_2 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_2.
+  Definition proof_of_solver_safety_wit_3 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_3.
+  Definition proof_of_solver_safety_wit_4 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_4.
+  Definition proof_of_solver_safety_wit_5 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_5.
+  Definition proof_of_solver_safety_wit_6 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_6.
+  Definition proof_of_solver_safety_wit_7 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_7.
+  Definition proof_of_solver_safety_wit_8 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_8.
+  Definition proof_of_solver_safety_wit_9 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_9.
+  Definition proof_of_solver_safety_wit_10 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_10.
+  Definition proof_of_solver_safety_wit_11 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_11.
+  Definition proof_of_solver_safety_wit_12 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_12.
+  Definition proof_of_solver_safety_wit_13 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_13.
+  Definition proof_of_solver_safety_wit_14 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_14.
+  Definition proof_of_solver_safety_wit_15 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_15.
+  Definition proof_of_solver_safety_wit_17 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_17.
+  Definition proof_of_solver_safety_wit_18 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_18.
+  Definition proof_of_solver_safety_wit_19 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_19.
+  Definition proof_of_solver_safety_wit_20 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_20.
+  Definition proof_of_solver_safety_wit_21 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_21.
+  Definition proof_of_solver_safety_wit_22 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_22.
+  Definition proof_of_solver_safety_wit_23 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_23.
+  Definition proof_of_solver_safety_wit_24 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_24.
+  Definition proof_of_solver_safety_wit_25 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_25.
+  Definition proof_of_solver_safety_wit_26 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_26.
+  Definition proof_of_solver_safety_wit_29 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_29.
+  Definition proof_of_solver_safety_wit_31 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_31.
+  Definition proof_of_solver_safety_wit_32 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_32.
+  Definition proof_of_solver_safety_wit_33 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_33.
+  Definition proof_of_solver_safety_wit_34 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_34.
+  Definition proof_of_solver_safety_wit_35 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_35.
+  Definition proof_of_solver_safety_wit_36 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_36.
+  Definition proof_of_solver_safety_wit_37 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_37.
+  Definition proof_of_solver_safety_wit_38 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_38.
+  Definition proof_of_solver_safety_wit_39 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_39.
+  Definition proof_of_solver_safety_wit_40 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_40.
+  Definition proof_of_solver_safety_wit_41 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_41.
+  Definition proof_of_solver_safety_wit_42 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_42.
+  Definition proof_of_solver_safety_wit_43 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_43.
+  Definition proof_of_solver_safety_wit_44 := P083_938E_max_history_proof_auto.proof_of_solver_safety_wit_44.
+  Definition proof_of_solver_partial_solve_wit_1 := P083_938E_max_history_proof_auto.proof_of_solver_partial_solve_wit_1.
+  Definition proof_of_solver_partial_solve_wit_2 := P083_938E_max_history_proof_auto.proof_of_solver_partial_solve_wit_2.
+  Definition proof_of_solver_partial_solve_wit_3 := P083_938E_max_history_proof_auto.proof_of_solver_partial_solve_wit_3.
+  Definition proof_of_solver_partial_solve_wit_4 := P083_938E_max_history_proof_auto.proof_of_solver_partial_solve_wit_4.
+  Definition proof_of_solver_partial_solve_wit_5 := P083_938E_max_history_proof_auto.proof_of_solver_partial_solve_wit_5.
+  Definition proof_of_solver_entail_wit_6 := P083_938E_max_history_proof_manual.verified_solver_entail_wit_6.
   Include P083_938E_max_history_proof_manual.
 End VC_Correctness.

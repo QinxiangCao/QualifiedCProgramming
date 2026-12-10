@@ -3,6 +3,34 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P016_371A_k_periodic_array_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+HoareFun ([ * i32; i32; i32], i32)%ctype
+  (fun '((_ as a), ((_ as n), (_ as k))) =>
+  (“ (Pre k values ) ”
+  &&  “ (1 <= k) ”
+  &&  “ (k <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i values 0) = 1) \/ ((Znth i values 0) = 2))) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  (IntArray.full a n values )))
+  (fun '((_ as a), ((_ as n), (_ as k))) retval =>
+  (“ (Spec k values retval ) ”
+  &&  (IntArray.full a n values )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -92,6 +120,22 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z
 .
 
 Definition solver_safety_wit_7 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "changes" ) )) # Int  |-> changes)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ones" ) )) # Int  |-> ones)
+  **  ((( &( "twos" ) )) # Int  |-> twos)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_8 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -107,7 +151,23 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z
   &&  “ ((INT_MIN) <= (twos + 1 )) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "changes" ) )) # Int  |-> changes)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ones" ) )) # Int  |-> ones)
+  **  ((( &( "twos" ) )) # Int  |-> twos)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : ((Znth i values 0) = 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -123,7 +183,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z
   &&  “ ((INT_MIN) <= (i + k )) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_11 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : ((Znth i values 0) <> 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
   (IntArray.full a n values )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -139,7 +199,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z
   &&  “ ((INT_MIN) <= (i + k )) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_12 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones >= twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -154,7 +214,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z
   &&  “ ((INT_MIN) <= (changes + twos )) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_13 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones < twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -169,7 +229,7 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z
   &&  “ ((INT_MIN) <= (changes + ones )) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_14 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones < twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -182,7 +242,20 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z
   &&  “ ((INT_MIN) <= (r + 1 )) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_15 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones < twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "changes" ) )) # Int  |-> (changes + ones ))
+  **  (IntArray.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_16 :=
 forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones >= twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -193,6 +266,19 @@ forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z
 |--
   “ ((r + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (r + 1 )) ”
+.
+
+Definition solver_safety_wit_17 :=
+forall (values: (@list Z)) (a: Z) (n: Z) (k: Z) (q: Z) (r: Z) (changes: Z) (i: Z) (ones: Z) (twos: Z)  (PreH1 : (ones >= twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j values 0) = 1) \/ ((Znth j values 0) = 2)))) (PreH9 : (0 <= r)) (PreH10 : (r < k)) (PreH11 : (0 <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes )) (PreH14 : (0 <= q)) (PreH15 : (i = (r + (q * k ) ))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r ))) (PreH18 : (0 <= ones)) (PreH19 : (0 <= twos)) (PreH20 : ((ones + twos ) <= n)) (PreH21 : (ResidueScan k r i values ones twos )),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "changes" ) )) # Int  |-> (changes + twos ))
+  **  (IntArray.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -492,6 +578,10 @@ Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
 Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
 Axiom proof_of_solver_safety_wit_12 : solver_safety_wit_12.
 Axiom proof_of_solver_safety_wit_13 : solver_safety_wit_13.
+Axiom proof_of_solver_safety_wit_14 : solver_safety_wit_14.
+Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
+Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
+Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3_1 : solver_entail_wit_3_1.

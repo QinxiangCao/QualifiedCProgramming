@@ -623,6 +623,20 @@ forall (PreH1 : (v ≠ (0 : Int))) (PreH2 : (curbuf ≠ (0 : Int))) (PreH3 : (4 
   “ ((((@Zlength Int) (xs)) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((@Zlength Int) (xs)) + 1)) ”
 
+noncomputable def veci_push_safety_wit_6 : Prop :=
+  forall (xs : (List Int)) (buf : Int) (cap : Int) (v : Int) (e : Int) (curbuf : Int) (curcap : Int) ,
+forall (PreH1 : (v ≠ (0 : Int))) (PreH2 : (curbuf ≠ (0 : Int))) (PreH3 : (4 <= curcap)) (PreH4 : (curcap <= INT_MAX)) (PreH5 : (vec_alloc_ok sizeof(INT) curcap)) (PreH6 : (((@Zlength Int) (xs)) <= cap)) (PreH7 : (((@Zlength Int) (xs)) < curcap)) (PreH8 : ((((@Zlength Int) (xs)) < cap) -> ((curbuf = buf) ∧ (curcap = cap)))) (PreH9 : ((((@Zlength Int) (xs)) = cap) -> (curcap = ((2 * cap) + 1)))) ,
+  (intArray.full curbuf (((@Zlength Int) (xs)) + 1) (xs ++ (e :: (@List.nil Int))))
+  ** (intArray.undef_seg curbuf (((@Zlength Int) (xs)) + 1) curcap)
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((&((v # "veci_t")  ->ₛ "size")) # Int |-> (((@Zlength Int) (xs))))
+  ** ((&((v # "veci_t")  ->ₛ "cap")) # Int |-> (curcap))
+  ** ((&((v # "veci_t")  ->ₛ "ptr")) # Ptr |-> (curbuf))
+  ** ((( &( "e" ) )) # Int |-> (e))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def veci_push_entail_wit_1_1 : Prop :=
   forall (xs : (List Int)) (buf : Int) (cap : Int) (v : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (vec_alloc_ok sizeof(INT) ((cap * 2) + 1))) (PreH3 : (((@Zlength Int) (xs)) = cap)) (PreH4 : (v ≠ (0 : Int))) (PreH5 : (buf ≠ (0 : Int))) (PreH6 : ((0 : Int) <= ((@Zlength Int) (xs)))) (PreH7 : (((@Zlength Int) (xs)) <= cap)) (PreH8 : (4 <= cap)) (PreH9 : (cap <= INT_MAX)) (PreH10 : (vec_alloc_ok sizeof(INT) cap)) (PreH11 : (((@Zlength Int) (xs)) <= cap)) (PreH12 : ((((@Zlength Int) (xs)) = cap) -> (((vec_growth_ok sizeof(INT) cap) ∧ (cap <= 1073741823)) ∧ ((((2 * cap) + 1) * sizeof(INT)) <= UINT_MAX)))) ,
@@ -1502,6 +1516,20 @@ forall (PreH1 : (v ≠ (0 : Int))) (PreH2 : (curbuf ≠ (0 : Int))) (PreH3 : (4 
   “ ((((@Zlength Int) (xs)) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((@Zlength Int) (xs)) + 1)) ”
 
+noncomputable def vecp_push_safety_wit_6 : Prop :=
+  forall (xs : (List Int)) (buf : Int) (cap : Int) (v : Int) (e : Int) (curbuf : Int) (curcap : Int) ,
+forall (PreH1 : (v ≠ (0 : Int))) (PreH2 : (curbuf ≠ (0 : Int))) (PreH3 : (4 <= curcap)) (PreH4 : (curcap <= INT_MAX)) (PreH5 : (vec_alloc_ok sizeof(PTR) curcap)) (PreH6 : (((@Zlength Int) (xs)) <= cap)) (PreH7 : (((@Zlength Int) (xs)) < curcap)) (PreH8 : ((((@Zlength Int) (xs)) < cap) -> ((curbuf = buf) ∧ (curcap = cap)))) (PreH9 : ((((@Zlength Int) (xs)) = cap) -> (curcap = ((2 * cap) + 1)))) ,
+  (ptrArray.full curbuf (((@Zlength Int) (xs)) + 1) (xs ++ (e :: (@List.nil Int))))
+  ** (ptrArray.undef_seg curbuf (((@Zlength Int) (xs)) + 1) curcap)
+  ** ((( &( "v" ) )) # Ptr |-> (v))
+  ** ((&((v # "vecp_t")  ->ₛ "size")) # Int |-> (((@Zlength Int) (xs))))
+  ** ((&((v # "vecp_t")  ->ₛ "cap")) # Int |-> (curcap))
+  ** ((&((v # "vecp_t")  ->ₛ "ptr")) # Ptr |-> (curbuf))
+  ** ((( &( "e" ) )) # Ptr |-> (e))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def vecp_push_entail_wit_1_1 : Prop :=
   forall (xs : (List Int)) (buf : Int) (cap : Int) (v : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (vec_alloc_ok sizeof(PTR) ((cap * 2) + 1))) (PreH3 : (((@Zlength Int) (xs)) = cap)) (PreH4 : (v ≠ (0 : Int))) (PreH5 : (buf ≠ (0 : Int))) (PreH6 : ((0 : Int) <= ((@Zlength Int) (xs)))) (PreH7 : (((@Zlength Int) (xs)) <= cap)) (PreH8 : (4 <= cap)) (PreH9 : (cap <= INT_MAX)) (PreH10 : (vec_alloc_ok sizeof(PTR) cap)) (PreH11 : (((@Zlength Int) (xs)) <= cap)) (PreH12 : ((((@Zlength Int) (xs)) = cap) -> (((vec_growth_ok sizeof(PTR) cap) ∧ (cap <= 1073741823)) ∧ ((((2 * cap) + 1) * sizeof(PTR)) <= UINT_MAX)))) ,
@@ -1856,6 +1884,7 @@ structure VC_Correct : Type where
   proof_of_veci_push_safety_wit_3 : veci_push_safety_wit_3
   proof_of_veci_push_safety_wit_4 : veci_push_safety_wit_4
   proof_of_veci_push_safety_wit_5 : veci_push_safety_wit_5
+  proof_of_veci_push_safety_wit_6 : veci_push_safety_wit_6
   proof_of_veci_push_entail_wit_1_1 : veci_push_entail_wit_1_1
   proof_of_veci_push_return_wit_1 : veci_push_return_wit_1
   proof_of_veci_push_partial_solve_wit_1 : veci_push_partial_solve_wit_1
@@ -1876,6 +1905,7 @@ structure VC_Correct : Type where
   proof_of_vecp_push_safety_wit_3 : vecp_push_safety_wit_3
   proof_of_vecp_push_safety_wit_4 : vecp_push_safety_wit_4
   proof_of_vecp_push_safety_wit_5 : vecp_push_safety_wit_5
+  proof_of_vecp_push_safety_wit_6 : vecp_push_safety_wit_6
   proof_of_vecp_push_entail_wit_1_1 : vecp_push_entail_wit_1_1
   proof_of_vecp_push_return_wit_1 : vecp_push_return_wit_1
   proof_of_vecp_push_partial_solve_wit_1 : vecp_push_partial_solve_wit_1

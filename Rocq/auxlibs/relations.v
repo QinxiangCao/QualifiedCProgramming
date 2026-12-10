@@ -1,8 +1,5 @@
-Require Import Coq.Init.Nat.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Psatz.
+From Corelib Require Import Nat RelationClasses Morphisms.
+From Stdlib Require Import ZArith Psatz.
 
 From SetsClass Require Import SetsClass.
 

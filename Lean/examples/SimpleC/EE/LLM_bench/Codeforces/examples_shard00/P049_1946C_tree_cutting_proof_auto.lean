@@ -37,10 +37,10 @@ theorem proof_of_feasible_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_feasible_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_safety_wit_11 := by
   sorry
 
-theorem proof_of_feasible_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_safety_wit_13 := by
+theorem proof_of_feasible_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_safety_wit_12 := by
   sorry
 
-theorem proof_of_feasible_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_safety_wit_14 := by
+theorem proof_of_feasible_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_safety_wit_13 := by
   sorry
 
 theorem proof_of_feasible_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_safety_wit_15 := by
@@ -52,7 +52,25 @@ theorem proof_of_feasible_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_feasible_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_safety_wit_17 := by
   sorry
 
+theorem proof_of_feasible_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_safety_wit_18 := by
+  sorry
+
 theorem proof_of_feasible_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_safety_wit_19 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_safety_wit_20 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_safety_wit_21 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_safety_wit_22 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_safety_wit_23 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_safety_wit_25 := by
   sorry
 
 theorem proof_of_feasible_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.feasible_partial_solve_wit_1 := by
@@ -190,6 +208,12 @@ theorem proof_of_solver_safety_wit_30 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_31 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.solver_safety_wit_31 := by
   sorry
 
+theorem proof_of_solver_safety_wit_32 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.solver_safety_wit_32 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_33 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.solver_safety_wit_33 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_34 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.solver_safety_wit_34 := by
   sorry
 
@@ -199,13 +223,25 @@ theorem proof_of_solver_safety_wit_35 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_36 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.solver_safety_wit_36 := by
   sorry
 
-theorem proof_of_solver_safety_wit_38 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.solver_safety_wit_38 := by
+theorem proof_of_solver_safety_wit_37 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.solver_safety_wit_37 := by
   sorry
 
 theorem proof_of_solver_safety_wit_40 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.solver_safety_wit_40 := by
   sorry
 
+theorem proof_of_solver_safety_wit_41 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.solver_safety_wit_41 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_42 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.solver_safety_wit_42 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_44 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.solver_safety_wit_44 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_46 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.solver_safety_wit_46 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_48 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.solver_safety_wit_48 := by
   sorry
 
 theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal.solver_entail_wit_9 := by

@@ -61,6 +61,12 @@ theorem proof_of_euler_phi_safety_wit_19 : SimpleC.EE.LLM_bench.Algorithms.euler
 theorem proof_of_euler_phi_safety_wit_20 : SimpleC.EE.LLM_bench.Algorithms.euler_theorem_inverse.euler_theorem_inverse_goal.euler_phi_safety_wit_20 := by
   sorry
 
+theorem proof_of_euler_phi_safety_wit_21 : SimpleC.EE.LLM_bench.Algorithms.euler_theorem_inverse.euler_theorem_inverse_goal.euler_phi_safety_wit_21 := by
+  sorry
+
+theorem proof_of_euler_phi_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.euler_theorem_inverse.euler_theorem_inverse_goal.euler_phi_safety_wit_22 := by
+  sorry
+
 theorem proof_of_modular_power_safety_wit_1 : SimpleC.EE.LLM_bench.Algorithms.euler_theorem_inverse.euler_theorem_inverse_goal.modular_power_safety_wit_1 := by
   sorry
 

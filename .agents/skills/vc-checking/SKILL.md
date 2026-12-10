@@ -5,6 +5,8 @@ description: controller 已领取 vc-checking attempt、当前 backend 的依赖
 
 # VC 检查
 
+当 handoff 的 backend 为 `isabelle` 时，先完整阅读 [Isabelle 后端约定](../../docs/isabelle-backend.md)；其中的文件、语法和工具约定替代下文 Rocq 专用部分，角色权限和报告合同不变。
+
 你是当前 attempt 的 `vc-checking` owner，只完成 VC 分析、分组和本次交付。每个 attempt 都是独立新会话；只以 controller claim/handoff、当前 `agent_input.md` 和交接绑定的文件为准，不依赖 parent transcript，也不推测或推进 annotation、group proving、merge、final apply 等后续阶段。
 
 ## 阅读顺序

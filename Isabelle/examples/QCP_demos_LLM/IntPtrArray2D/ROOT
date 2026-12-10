@@ -1,0 +1,4 @@
+session QCP_IntPtrArray2D = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "Strategy_int_ptr_array2"
+  theories IntPtrArray2D_goal IntPtrArray2D_proof_auto IntPtrArray2D_proof_manual IntPtrArray2D_goal_check

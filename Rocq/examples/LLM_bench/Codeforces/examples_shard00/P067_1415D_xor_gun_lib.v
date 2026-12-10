@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -66,10 +65,7 @@ Definition BruteSearchState
     (WindowMoveCandidate a next_l next_mid next_r)
     (fun moves => moves) best.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Arith.Wf_nat.
+From Stdlib Require Import Lia Ring Psatz Wf_nat.
 Lemma bitscan_zero__scan_setup :
   forall v, BitScanState v v 0.
 Proof.

@@ -56,6 +56,18 @@ Proof. Admitted.
 Lemma proof_of_extended_chinese_remainder_theorem_safety_wit_29 : extended_chinese_remainder_theorem_safety_wit_29.
 Proof. Admitted.
 
+Lemma proof_of_extended_chinese_remainder_theorem_safety_wit_30 : extended_chinese_remainder_theorem_safety_wit_30.
+Proof. Admitted.
+
+Lemma proof_of_extended_chinese_remainder_theorem_safety_wit_31 : extended_chinese_remainder_theorem_safety_wit_31.
+Proof. Admitted.
+
+Lemma proof_of_extended_chinese_remainder_theorem_safety_wit_32 : extended_chinese_remainder_theorem_safety_wit_32.
+Proof. Admitted.
+
+Lemma proof_of_extended_chinese_remainder_theorem_safety_wit_33 : extended_chinese_remainder_theorem_safety_wit_33.
+Proof. Admitted.
+
 Lemma proof_of_extended_chinese_remainder_theorem_partial_solve_wit_1 : extended_chinese_remainder_theorem_partial_solve_wit_1.
 Proof. Admitted.
 

@@ -133,6 +133,9 @@ theorem proof_of_solver_safety_wit_39 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_40 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_40 := by
   sorry
 
+theorem proof_of_solver_safety_wit_41 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_41 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_42 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_42 := by
   sorry
 
@@ -146,6 +149,9 @@ theorem proof_of_solver_safety_wit_45 : SimpleC.EE.LLM_bench.Codeforces.examples
   sorry
 
 theorem proof_of_solver_safety_wit_46 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_46 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_47 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_47 := by
   sorry
 
 theorem proof_of_solver_safety_wit_48 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_48 := by
@@ -175,16 +181,10 @@ theorem proof_of_solver_safety_wit_56 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_57 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_57 := by
   sorry
 
-theorem proof_of_solver_safety_wit_58 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_58 := by
-  sorry
-
 theorem proof_of_solver_safety_wit_59 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_59 := by
   sorry
 
 theorem proof_of_solver_safety_wit_60 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_60 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_61 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_61 := by
   sorry
 
 theorem proof_of_solver_safety_wit_62 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_62 := by
@@ -268,6 +268,12 @@ theorem proof_of_solver_safety_wit_87 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_88 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_88 := by
   sorry
 
+theorem proof_of_solver_safety_wit_89 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_89 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_90 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_90 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_91 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_91 := by
   sorry
 
@@ -311,6 +317,60 @@ theorem proof_of_solver_safety_wit_104 : SimpleC.EE.LLM_bench.Codeforces.example
   sorry
 
 theorem proof_of_solver_safety_wit_105 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_105 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_106 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_106 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_107 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_107 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_110 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_110 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_111 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_111 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_112 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_112 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_113 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_113 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_114 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_114 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_115 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_115 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_116 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_116 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_117 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_117 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_118 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_118 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_119 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_119 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_120 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_120 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_121 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_121 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_122 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_122 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_123 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_123 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_124 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_124 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_125 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_125 := by
   sorry
 
 theorem proof_of_solver_entail_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_15 := by

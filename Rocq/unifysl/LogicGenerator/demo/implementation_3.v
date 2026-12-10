@@ -1,5 +1,4 @@
-Require Import ZArith.
-Require Import Ensembles.
+From Stdlib Require Import ZArith Ensembles.
 
 Module NaiveLang.
   Definition expr := (nat -> Z) -> Prop.

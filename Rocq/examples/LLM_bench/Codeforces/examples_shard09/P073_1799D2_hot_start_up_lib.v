@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -134,7 +132,7 @@ Proof.
   - symmetry. apply sublist_self. reflexivity.
 Qed.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 Lemma sublist_0_succ__normalized_step :
   forall (A : Type) (d : A) (xs : list A) i,

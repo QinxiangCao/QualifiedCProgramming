@@ -91,6 +91,24 @@ Proof. Admitted.
 Lemma proof_of_zeroOneKnapsack_safety_wit_30 : zeroOneKnapsack_safety_wit_30.
 Proof. Admitted.
 
+Lemma proof_of_zeroOneKnapsack_safety_wit_31 : zeroOneKnapsack_safety_wit_31.
+Proof. Admitted.
+
+Lemma proof_of_zeroOneKnapsack_safety_wit_32 : zeroOneKnapsack_safety_wit_32.
+Proof. Admitted.
+
+Lemma proof_of_zeroOneKnapsack_safety_wit_33 : zeroOneKnapsack_safety_wit_33.
+Proof. Admitted.
+
+Lemma proof_of_zeroOneKnapsack_safety_wit_34 : zeroOneKnapsack_safety_wit_34.
+Proof. Admitted.
+
+Lemma proof_of_zeroOneKnapsack_safety_wit_35 : zeroOneKnapsack_safety_wit_35.
+Proof. Admitted.
+
+Lemma proof_of_zeroOneKnapsack_safety_wit_36 : zeroOneKnapsack_safety_wit_36.
+Proof. Admitted.
+
 Lemma proof_of_zeroOneKnapsack_return_wit_1 : zeroOneKnapsack_return_wit_1.
 Proof. Admitted.
 

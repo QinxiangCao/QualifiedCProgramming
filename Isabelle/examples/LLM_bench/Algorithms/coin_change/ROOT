@@ -1,0 +1,4 @@
+session QCP_coin_change = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "MaxMinLib" "AUXLib"
+  theories coin_change_goal coin_change_proof_auto coin_change_proof_manual coin_change_goal_check

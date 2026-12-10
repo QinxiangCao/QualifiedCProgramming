@@ -1,3 +1,5 @@
+/*@ Import Isabelle imports P005_707A_brains_photos_lib */
+
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P005_707A_brains_photos_lib
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P005_707A_brains_photos_lib

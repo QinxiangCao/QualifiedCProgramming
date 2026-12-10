@@ -40,7 +40,7 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_10_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_25_split_goal_1 : solver_safety_wit_25_split_goal_1.
+Lemma proof_of_solver_safety_wit_32_split_goal_1 : solver_safety_wit_32_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (i - 0) with i in PreH1 by lia.
@@ -53,7 +53,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_25_split_goal_2 : solver_safety_wit_25_split_goal_2.
+Lemma proof_of_solver_safety_wit_32_split_goal_2 : solver_safety_wit_32_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold LayerProductPrefix in PreH20.
@@ -76,14 +76,14 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_25 : solver_safety_wit_25.
+Lemma proof_of_solver_safety_wit_32 : solver_safety_wit_32.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_25_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_25_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_32_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_32_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_26_split_goal_1 : solver_safety_wit_26_split_goal_1.
+Lemma proof_of_solver_safety_wit_33_split_goal_1 : solver_safety_wit_33_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (i = m) by lia.
@@ -100,7 +100,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_26_split_goal_2 : solver_safety_wit_26_split_goal_2.
+Lemma proof_of_solver_safety_wit_33_split_goal_2 : solver_safety_wit_33_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold LayerSumPrefix in PreH18.
@@ -111,11 +111,11 @@ Proof.
   nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_26 : solver_safety_wit_26.
+Lemma proof_of_solver_safety_wit_33 : solver_safety_wit_33.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_26_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_26_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_33_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_33_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.

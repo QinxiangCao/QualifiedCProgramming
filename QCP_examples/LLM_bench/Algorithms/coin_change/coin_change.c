@@ -1,3 +1,6 @@
+/*@ Import Isabelle imports coin_change_lib */
+/*@ Printing Isabelle Name Forall := List.list_all */
+/*@ Printing Isabelle Name greater_eq := Orderings.greater_eq */
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_lib
 open SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_lib

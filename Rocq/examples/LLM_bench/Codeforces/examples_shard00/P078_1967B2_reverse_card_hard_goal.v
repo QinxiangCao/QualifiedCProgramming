@@ -4,6 +4,50 @@ Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reve
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32; i32], i64)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i64)%ctype
+  (fun '((_ as n), (_ as m)) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 2000000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 2000000) ”
+  &&  emp))
+  (fun '((_ as n), (_ as m)) retval =>
+  (“ (Spec n m retval ) ”
+  &&  emp))
+  F.
+End solver.
+Module gcd_int.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as a), (_ as b)) =>
+  (“ (1 <= a) ”
+  &&  “ (a <= 2000000) ”
+  &&  “ (1 <= b) ”
+  &&  “ (b <= 2000000) ”
+  &&  emp))
+  (fun '((_ as a), (_ as b)) retval =>
+  (“ (retval = (RCgcd (a) (b))) ”
+  &&  emp))
+  F.
+End gcd_int.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module gcd_int.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gcd_int" ) ) Specs.gcd_int.default.
+End gcd_int.
+End FnPtrSpec.
+
 (*----- Function gcd_int -----*)
 
 Definition gcd_int_safety_wit_1 :=
@@ -372,6 +416,17 @@ forall (n: Z) (m: Z) (p: Z) (q: Z) (ans: Z)  (PreH1 : ((q * q ) >= m)) (PreH2 : 
 .
 
 Definition solver_safety_wit_18 :=
+forall (n: Z) (m: Z) (p: Z) (q: Z) (ans: Z)  (PreH1 : ((q * q ) >= m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 2000000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 2000000)) (PreH6 : (1 <= p)) (PreH7 : (p <= 1415)) (PreH8 : ((p * p ) < n)) (PreH9 : (1 <= q)) (PreH10 : (q <= 1415)) (PreH11 : (0 <= ans)) (PreH12 : (ans <= (2000000 * (((p - 1 ) * 1415 ) + (q - 1 ) ) ))) (PreH13 : (RCProgress n m p q ans )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "ans" ) )) # Int64  |-> ans)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_19 :=
 forall (n: Z) (m: Z) (p: Z) (q: Z) (ans: Z) (retval: Z)  (PreH1 : ((n ÷ p ) < (m ÷ q ))) (PreH2 : (retval = 1)) (PreH3 : (retval = (RCgcd (p) (q)))) (PreH4 : ((q * q ) < m)) (PreH5 : (1 <= n)) (PreH6 : (n <= 2000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 2000000)) (PreH9 : (1 <= p)) (PreH10 : (p <= 1415)) (PreH11 : ((p * p ) < n)) (PreH12 : (1 <= q)) (PreH13 : (q <= 1415)) (PreH14 : (0 <= ans)) (PreH15 : (ans <= (2000000 * (((p - 1 ) * 1415 ) + (q - 1 ) ) ))) (PreH16 : (RCProgress n m p q ans )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -383,7 +438,19 @@ forall (n: Z) (m: Z) (p: Z) (q: Z) (ans: Z) (retval: Z)  (PreH1 : ((n ÷ p ) < (
   &&  “ ((INT_MIN) <= (q + 1 )) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_20 :=
+forall (n: Z) (m: Z) (p: Z) (q: Z) (ans: Z) (retval: Z)  (PreH1 : ((n ÷ p ) < (m ÷ q ))) (PreH2 : (retval = 1)) (PreH3 : (retval = (RCgcd (p) (q)))) (PreH4 : ((q * q ) < m)) (PreH5 : (1 <= n)) (PreH6 : (n <= 2000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 2000000)) (PreH9 : (1 <= p)) (PreH10 : (p <= 1415)) (PreH11 : ((p * p ) < n)) (PreH12 : (1 <= q)) (PreH13 : (q <= 1415)) (PreH14 : (0 <= ans)) (PreH15 : (ans <= (2000000 * (((p - 1 ) * 1415 ) + (q - 1 ) ) ))) (PreH16 : (RCProgress n m p q ans )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "ans" ) )) # Int64  |-> (ans + ((n ÷ p ) ÷ (p + q ) ) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_21 :=
 forall (n: Z) (m: Z) (p: Z) (q: Z) (ans: Z) (retval: Z)  (PreH1 : ((n ÷ p ) >= (m ÷ q ))) (PreH2 : (retval = 1)) (PreH3 : (retval = (RCgcd (p) (q)))) (PreH4 : ((q * q ) < m)) (PreH5 : (1 <= n)) (PreH6 : (n <= 2000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 2000000)) (PreH9 : (1 <= p)) (PreH10 : (p <= 1415)) (PreH11 : ((p * p ) < n)) (PreH12 : (1 <= q)) (PreH13 : (q <= 1415)) (PreH14 : (0 <= ans)) (PreH15 : (ans <= (2000000 * (((p - 1 ) * 1415 ) + (q - 1 ) ) ))) (PreH16 : (RCProgress n m p q ans )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -395,7 +462,19 @@ forall (n: Z) (m: Z) (p: Z) (q: Z) (ans: Z) (retval: Z)  (PreH1 : ((n ÷ p ) >= 
   &&  “ ((INT_MIN) <= (q + 1 )) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_22 :=
+forall (n: Z) (m: Z) (p: Z) (q: Z) (ans: Z) (retval: Z)  (PreH1 : ((n ÷ p ) >= (m ÷ q ))) (PreH2 : (retval = 1)) (PreH3 : (retval = (RCgcd (p) (q)))) (PreH4 : ((q * q ) < m)) (PreH5 : (1 <= n)) (PreH6 : (n <= 2000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 2000000)) (PreH9 : (1 <= p)) (PreH10 : (p <= 1415)) (PreH11 : ((p * p ) < n)) (PreH12 : (1 <= q)) (PreH13 : (q <= 1415)) (PreH14 : (0 <= ans)) (PreH15 : (ans <= (2000000 * (((p - 1 ) * 1415 ) + (q - 1 ) ) ))) (PreH16 : (RCProgress n m p q ans )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "ans" ) )) # Int64  |-> (ans + ((m ÷ q ) ÷ (p + q ) ) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_23 :=
 forall (n: Z) (m: Z) (p: Z) (q: Z) (ans: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (retval = (RCgcd (p) (q)))) (PreH3 : ((q * q ) < m)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 2000000)) (PreH8 : (1 <= p)) (PreH9 : (p <= 1415)) (PreH10 : ((p * p ) < n)) (PreH11 : (1 <= q)) (PreH12 : (q <= 1415)) (PreH13 : (0 <= ans)) (PreH14 : (ans <= (2000000 * (((p - 1 ) * 1415 ) + (q - 1 ) ) ))) (PreH15 : (RCProgress n m p q ans )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -405,6 +484,18 @@ forall (n: Z) (m: Z) (p: Z) (q: Z) (ans: Z) (retval: Z)  (PreH1 : (retval <> 1))
 |--
   “ ((q + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (q + 1 )) ”
+.
+
+Definition solver_safety_wit_24 :=
+forall (n: Z) (m: Z) (p: Z) (q: Z) (ans: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (retval = (RCgcd (p) (q)))) (PreH3 : ((q * q ) < m)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 2000000)) (PreH8 : (1 <= p)) (PreH9 : (p <= 1415)) (PreH10 : ((p * p ) < n)) (PreH11 : (1 <= q)) (PreH12 : (q <= 1415)) (PreH13 : (0 <= ans)) (PreH14 : (ans <= (2000000 * (((p - 1 ) * 1415 ) + (q - 1 ) ) ))) (PreH15 : (RCProgress n m p q ans )),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "ans" ) )) # Int64  |-> ans)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -676,6 +767,10 @@ Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
 Axiom proof_of_solver_safety_wit_18 : solver_safety_wit_18.
 Axiom proof_of_solver_safety_wit_19 : solver_safety_wit_19.
 Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
+Axiom proof_of_solver_safety_wit_21 : solver_safety_wit_21.
+Axiom proof_of_solver_safety_wit_22 : solver_safety_wit_22.
+Axiom proof_of_solver_safety_wit_23 : solver_safety_wit_23.
+Axiom proof_of_solver_safety_wit_24 : solver_safety_wit_24.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

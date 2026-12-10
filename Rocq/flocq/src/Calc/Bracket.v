@@ -19,8 +19,8 @@ COPYING file for more details.
 
 (** * Locations: where a real number is positioned with respect to its rounded-down value in an arbitrary format. *)
 
-From Coq Require Import ZArith Reals Lia.
-From Coq Require SpecFloat.
+From Stdlib Require Import ZArith Reals Lia.
+From Corelib Require SpecFloat.
 
 Require Import Zaux Raux Defs Float_prop.
 
@@ -404,7 +404,7 @@ Qed.
     in the k-th one. (Even radix.) *)
 
 Definition new_location_even k l :=
-  if Zeq_bool k 0 then
+  if Z.eqb k 0 then
     match l with loc_Exact => l | _ => loc_Inexact Lt end
   else
     loc_Inexact
@@ -461,7 +461,7 @@ Qed.
     in the k-th one. (Odd radix.) *)
 
 Definition new_location_odd k l :=
-  if Zeq_bool k 0 then
+  if Z.eqb k 0 then
     match l with loc_Exact => l | _ => loc_Inexact Lt end
   else
     loc_Inexact

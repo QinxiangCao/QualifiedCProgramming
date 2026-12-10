@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -140,11 +138,7 @@ Definition PeelState (vals freq : list Z) (d u cur : Z) : Prop :=
          - sum_range 2 u (fun i => exact_gcd_weight vals freq (i * d)))
         mod 998244353.
 
-Require Import Coq.ZArith.Zquot.
-Require Import Coq.ZArith.Zpow_facts.
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Bool.Bool.
+From Stdlib Require Import Zquot Zpow_facts Lia Psatz Bool.
 Lemma land_one_shiftr_bridge__powmod_modexp : forall e : Z,
   0 <= e ->
   Z.land e 1 = e mod 2 /\ Z.shiftr e 1 = e / 2 /\ 0 <= e / 2 <= e.

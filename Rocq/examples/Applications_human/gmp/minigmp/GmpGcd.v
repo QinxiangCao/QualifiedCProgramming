@@ -1,13 +1,6 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.ZArith.Znumtheory.
-Require Import Coq.ZArith.Zpow_facts.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.micromega.Psatz.
-Require Import Permutation.
-Require Import String.
+From Stdlib Require Import ZArith Znumtheory Zpow_facts Bool List.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import Psatz Permutation String.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap relations.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import CommonAssertion Mem SeparationLogic IntLib.
@@ -126,7 +119,7 @@ Proof.
     change (Znth 0 (a :: l) 0) with a in Hland.
     pose proof (gmp_land_1_odd a ltac:(lia) Hland) as Hodd.
     rewrite Zodd_mod in Hodd.
-    apply Zeq_bool_eq in Hodd.
+    apply Z.eqb_eq in Hodd.
     rewrite <- Hval.
     rewrite list_to_Z_cons.
     rewrite Z.add_mod by lia.

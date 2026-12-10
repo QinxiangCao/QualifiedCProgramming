@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -25,9 +23,7 @@ Definition TwiceModRange (n len : Z) (xs : list Z) : Prop :=
   Zlength xs = len /\
   forall i, 0 <= i < len -> Znth i xs 0 = (2 * i) mod n.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.ZArith.Zquot.
-Require Import Coq.Logic.FinFun.
+From Stdlib Require Import Lia Zquot FinFun.
 Lemma identity_range_nil__identity_prefix :
   IdentityRange 0 (@nil Z).
 Proof.

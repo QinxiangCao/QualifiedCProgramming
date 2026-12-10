@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 Definition DownloadedAt (s q time : Z) : Z := s + (time * (q-1)) / q.
@@ -22,9 +21,7 @@ Definition MusicLoopInvariant
     0 <= i < count ->
     initial * Z.pow q i < t.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Lia Psatz Ring.
 Lemma Zlength_map__final_result : forall {A B : Type} (f : A -> B) xs,
   Zlength (map f xs) = Zlength xs.
 Proof.

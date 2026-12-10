@@ -3,6 +3,80 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P052_1168A_increasing_by_modulo_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32; i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (modulus: Z),
+ALL (values: (@list Z)),
+ALL (n_before: Z),
+ALL (m_before: Z),
+ALL (a_before: Z),
+HoareFun ([i32; i32;  * i32], i32)%ctype
+  (fun '((_ as nn), ((_ as mm), (_ as input))) =>
+  (“ (1 <= modulus) ”
+  &&  “ (modulus <= 300000) ”
+  &&  “ (1 <= ((@Zlength Z) (values))) ”
+  &&  “ (((@Zlength Z) (values)) <= 300000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((0 <= (Znth i values 0)) /\ ((Znth i values 0) < modulus))) ”
+  &&  “ (nn = ((@Zlength Z) (values))) ”
+  &&  “ (mm = modulus) ”
+  &&  (IntArray.full input nn values )
+  **  ((( &( "n" ) )) # Int  |-> n_before)
+  **  ((( &( "m" ) )) # Int  |-> m_before)
+  **  ((( &( "a" ) )) # Ptr  |-> a_before)))
+  (fun '((_ as nn), ((_ as mm), (_ as input))) retval =>
+  (“ (Spec modulus values retval ) ”
+  &&  (IntArray.full input nn values )
+  **  ((( &( "n" ) )) # Int  |-> nn)
+  **  ((( &( "m" ) )) # Int  |-> mm)
+  **  ((( &( "a" ) )) # Ptr  |-> 0)))
+  F.
+End solver.
+Module feasible.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+ALL (nv: Z),
+ALL (mv: Z),
+ALL (arr: Z),
+ALL (values: (@list Z)),
+HoareFun ([i32], i32)%ctype
+  (fun x =>
+  (“ (1 <= mv) ”
+  &&  “ (mv <= 300000) ”
+  &&  “ (1 <= nv) ”
+  &&  “ (nv <= 300000) ”
+  &&  “ (0 <= x) ”
+  &&  “ (x < mv) ”
+  &&  “ (((@Zlength Z) (values)) = nv) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) < mv))) ”
+  &&  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "m" ) )) # Int  |-> mv)
+  **  ((( &( "a" ) )) # Ptr  |-> arr)
+  **  (IntArray.full arr nv values )))
+  (fun x retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval <= 1) ”
+  &&  “ ((retval <> 0) <-> (Feasible mv values x )) ”
+  &&  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "m" ) )) # Int  |-> mv)
+  **  ((( &( "a" ) )) # Ptr  |-> arr)
+  **  (IntArray.full arr nv values )))
+  F.
+End feasible.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module feasible.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "feasible" ) ) Specs.feasible.default.
+End feasible.
+End FnPtrSpec.
+
 (*----- Function feasible -----*)
 
 Definition feasible_safety_wit_1 :=
@@ -119,6 +193,20 @@ forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (Pr
 .
 
 Definition feasible_safety_wit_9 :=
+forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (PreH1 : ((Znth i values 0) > last)) (PreH2 : (((Znth i values 0) + x ) >= last)) (PreH3 : (((Znth i values 0) + x ) < mv)) (PreH4 : (i < nv)) (PreH5 : (1 <= mv)) (PreH6 : (mv <= 300000)) (PreH7 : (1 <= nv)) (PreH8 : (nv <= 300000)) (PreH9 : (0 <= x)) (PreH10 : (x < mv)) (PreH11 : (((@Zlength Z) (values)) = nv)) (PreH12 : (0 <= i)) (PreH13 : (i <= nv)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) < mv)))) (PreH15 : (GreedyPrefixState mv values x i last )),
+  (IntArray.full arr nv values )
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> (Znth i values 0))
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "m" ) )) # Int  |-> mv)
+  **  ((( &( "a" ) )) # Ptr  |-> arr)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_10 :=
 forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (PreH1 : ((Znth i values 0) <= last)) (PreH2 : (((Znth i values 0) + x ) >= last)) (PreH3 : (((Znth i values 0) + x ) < mv)) (PreH4 : (i < nv)) (PreH5 : (1 <= mv)) (PreH6 : (mv <= 300000)) (PreH7 : (1 <= nv)) (PreH8 : (nv <= 300000)) (PreH9 : (0 <= x)) (PreH10 : (x < mv)) (PreH11 : (((@Zlength Z) (values)) = nv)) (PreH12 : (0 <= i)) (PreH13 : (i <= nv)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) < mv)))) (PreH15 : (GreedyPrefixState mv values x i last )),
   (IntArray.full arr nv values )
   **  ((( &( "x" ) )) # Int  |-> x)
@@ -132,7 +220,21 @@ forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (Pr
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition feasible_safety_wit_10 :=
+Definition feasible_safety_wit_11 :=
+forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (PreH1 : ((Znth i values 0) <= last)) (PreH2 : (((Znth i values 0) + x ) >= last)) (PreH3 : (((Znth i values 0) + x ) < mv)) (PreH4 : (i < nv)) (PreH5 : (1 <= mv)) (PreH6 : (mv <= 300000)) (PreH7 : (1 <= nv)) (PreH8 : (nv <= 300000)) (PreH9 : (0 <= x)) (PreH10 : (x < mv)) (PreH11 : (((@Zlength Z) (values)) = nv)) (PreH12 : (0 <= i)) (PreH13 : (i <= nv)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) < mv)))) (PreH15 : (GreedyPrefixState mv values x i last )),
+  (IntArray.full arr nv values )
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> last)
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "m" ) )) # Int  |-> mv)
+  **  ((( &( "a" ) )) # Ptr  |-> arr)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_12 :=
 forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (PreH1 : ((((Znth i values 0) + x ) % ( mv ) ) < last)) (PreH2 : ((Znth i values 0) > last)) (PreH3 : (((Znth i values 0) + x ) >= mv)) (PreH4 : (i < nv)) (PreH5 : (1 <= mv)) (PreH6 : (mv <= 300000)) (PreH7 : (1 <= nv)) (PreH8 : (nv <= 300000)) (PreH9 : (0 <= x)) (PreH10 : (x < mv)) (PreH11 : (((@Zlength Z) (values)) = nv)) (PreH12 : (0 <= i)) (PreH13 : (i <= nv)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) < mv)))) (PreH15 : (GreedyPrefixState mv values x i last )),
   (IntArray.full arr nv values )
   **  ((( &( "x" ) )) # Int  |-> x)
@@ -146,7 +248,21 @@ forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (Pr
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition feasible_safety_wit_11 :=
+Definition feasible_safety_wit_13 :=
+forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (PreH1 : ((((Znth i values 0) + x ) % ( mv ) ) < last)) (PreH2 : ((Znth i values 0) > last)) (PreH3 : (((Znth i values 0) + x ) >= mv)) (PreH4 : (i < nv)) (PreH5 : (1 <= mv)) (PreH6 : (mv <= 300000)) (PreH7 : (1 <= nv)) (PreH8 : (nv <= 300000)) (PreH9 : (0 <= x)) (PreH10 : (x < mv)) (PreH11 : (((@Zlength Z) (values)) = nv)) (PreH12 : (0 <= i)) (PreH13 : (i <= nv)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) < mv)))) (PreH15 : (GreedyPrefixState mv values x i last )),
+  (IntArray.full arr nv values )
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> (Znth i values 0))
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "m" ) )) # Int  |-> mv)
+  **  ((( &( "a" ) )) # Ptr  |-> arr)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_14 :=
 forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (PreH1 : ((Znth i values 0) <= last)) (PreH2 : (((Znth i values 0) + x ) >= mv)) (PreH3 : (i < nv)) (PreH4 : (1 <= mv)) (PreH5 : (mv <= 300000)) (PreH6 : (1 <= nv)) (PreH7 : (nv <= 300000)) (PreH8 : (0 <= x)) (PreH9 : (x < mv)) (PreH10 : (((@Zlength Z) (values)) = nv)) (PreH11 : (0 <= i)) (PreH12 : (i <= nv)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) < mv)))) (PreH14 : (GreedyPrefixState mv values x i last )),
   (IntArray.full arr nv values )
   **  ((( &( "x" ) )) # Int  |-> x)
@@ -160,7 +276,21 @@ forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (Pr
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition feasible_safety_wit_12 :=
+Definition feasible_safety_wit_15 :=
+forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (PreH1 : ((Znth i values 0) <= last)) (PreH2 : (((Znth i values 0) + x ) >= mv)) (PreH3 : (i < nv)) (PreH4 : (1 <= mv)) (PreH5 : (mv <= 300000)) (PreH6 : (1 <= nv)) (PreH7 : (nv <= 300000)) (PreH8 : (0 <= x)) (PreH9 : (x < mv)) (PreH10 : (((@Zlength Z) (values)) = nv)) (PreH11 : (0 <= i)) (PreH12 : (i <= nv)) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) < mv)))) (PreH14 : (GreedyPrefixState mv values x i last )),
+  (IntArray.full arr nv values )
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> last)
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "m" ) )) # Int  |-> mv)
+  **  ((( &( "a" ) )) # Ptr  |-> arr)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_16 :=
 forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (PreH1 : ((((Znth i values 0) + x ) % ( mv ) ) >= last)) (PreH2 : ((Znth i values 0) > last)) (PreH3 : (((Znth i values 0) + x ) >= mv)) (PreH4 : (i < nv)) (PreH5 : (1 <= mv)) (PreH6 : (mv <= 300000)) (PreH7 : (1 <= nv)) (PreH8 : (nv <= 300000)) (PreH9 : (0 <= x)) (PreH10 : (x < mv)) (PreH11 : (((@Zlength Z) (values)) = nv)) (PreH12 : (0 <= i)) (PreH13 : (i <= nv)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) < mv)))) (PreH15 : (GreedyPrefixState mv values x i last )),
   (IntArray.full arr nv values )
   **  ((( &( "x" ) )) # Int  |-> x)
@@ -174,7 +304,21 @@ forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (Pr
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition feasible_safety_wit_13 :=
+Definition feasible_safety_wit_17 :=
+forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (PreH1 : ((((Znth i values 0) + x ) % ( mv ) ) >= last)) (PreH2 : ((Znth i values 0) > last)) (PreH3 : (((Znth i values 0) + x ) >= mv)) (PreH4 : (i < nv)) (PreH5 : (1 <= mv)) (PreH6 : (mv <= 300000)) (PreH7 : (1 <= nv)) (PreH8 : (nv <= 300000)) (PreH9 : (0 <= x)) (PreH10 : (x < mv)) (PreH11 : (((@Zlength Z) (values)) = nv)) (PreH12 : (0 <= i)) (PreH13 : (i <= nv)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) < mv)))) (PreH15 : (GreedyPrefixState mv values x i last )),
+  (IntArray.full arr nv values )
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> last)
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "m" ) )) # Int  |-> mv)
+  **  ((( &( "a" ) )) # Ptr  |-> arr)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_18 :=
 forall (nv: Z) (mv: Z) (arr: Z) (values: (@list Z)) (x: Z) (i: Z) (last: Z)  (PreH1 : (i >= nv)) (PreH2 : (1 <= mv)) (PreH3 : (mv <= 300000)) (PreH4 : (1 <= nv)) (PreH5 : (nv <= 300000)) (PreH6 : (0 <= x)) (PreH7 : (x < mv)) (PreH8 : (((@Zlength Z) (values)) = nv)) (PreH9 : (0 <= i)) (PreH10 : (i <= nv)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) < mv)))) (PreH12 : (GreedyPrefixState mv values x i last )),
   ((( &( "x" ) )) # Int  |-> x)
   **  ((( &( "last" ) )) # Int  |-> last)
@@ -1169,8 +1313,7 @@ forall (modulus: Z) (values: (@list Z)) (nn: Z) (mm: Z) (input: Z) (lo: Z) (hi: 
   **  ((( &( "m" ) )) # Int  |-> mm)
   **  ((( &( "a" ) )) # Ptr  |-> input)
 |--
-  “ forall (j : Z), (((0 <= j) /\ (j < nn)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) < modulus))) ”
-  &&  “ (((lo + hi ) ÷ 2 ) < modulus) ”
+  “ (((lo + hi ) ÷ 2 ) < modulus) ”
   &&  “ (0 <= ((lo + hi ) ÷ 2 )) ”
 ) \/
 (
@@ -1189,7 +1332,6 @@ forall (modulus: Z) (values: (@list Z)) (nn: Z) (mm: Z) (input: Z) (lo: Z) (hi: 
 |--
   “ (0 <= ((lo + hi ) ÷ 2 )) ”
   &&  “ (((lo + hi ) ÷ 2 ) < modulus) ”
-  &&  “ forall (j : Z), (((0 <= j) /\ (j < nn)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) < modulus))) ”
 ).
 
 Definition solver_partial_solve_wit_1_pure_split_goal_1 :=
@@ -1224,23 +1366,6 @@ forall (modulus: Z) (values: (@list Z)) (nn: Z) (mm: Z) (input: Z) (lo: Z) (hi: 
   **  ((( &( "a" ) )) # Ptr  |-> input)
 |--
   “ (((lo + hi ) ÷ 2 ) < modulus) ”
-.
-
-Definition solver_partial_solve_wit_1_pure_split_goal_3 :=
-forall (modulus: Z) (values: (@list Z)) (nn: Z) (mm: Z) (input: Z) (lo: Z) (hi: Z) (ans: Z)  (PreH1 : (ans <= INT_MAX)) (PreH2 : (hi <= INT_MAX)) (PreH3 : (lo <= INT_MAX)) (PreH4 : (mm <= INT_MAX)) (PreH5 : (nn <= INT_MAX)) (PreH6 : (((lo + hi ) ÷ 2 ) <= INT_MAX)) (PreH7 : (ans >= INT_MIN)) (PreH8 : (hi >= INT_MIN)) (PreH9 : (lo >= INT_MIN)) (PreH10 : (mm >= INT_MIN)) (PreH11 : (nn >= INT_MIN)) (PreH12 : (((lo + hi ) ÷ 2 ) >= INT_MIN)) (PreH13 : (lo <= hi)) (PreH14 : (nn = ((@Zlength Z) (values)))) (PreH15 : (mm = modulus)) (PreH16 : (1 <= modulus)) (PreH17 : (modulus <= 300000)) (PreH18 : (1 <= ((@Zlength Z) (values)))) (PreH19 : (((@Zlength Z) (values)) <= 300000)) (PreH20 : (0 <= lo)) (PreH21 : (lo <= modulus)) (PreH22 : ((-1) <= hi)) (PreH23 : (hi < modulus)) (PreH24 : (lo <= (hi + 1 ))) (PreH25 : (0 <= ans)) (PreH26 : (ans < modulus)) (PreH27 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((0 <= (Znth i values 0)) /\ ((Znth i values 0) < modulus)))) (PreH28 : (SearchState modulus values lo hi ans )),
-  ((( &( "mid" ) )) # Int  |-> ((lo + hi ) ÷ 2 ))
-  **  ((( &( "nn" ) )) # Int  |-> nn)
-  **  ((( &( "mm" ) )) # Int  |-> mm)
-  **  ((( &( "input" ) )) # Ptr  |-> input)
-  **  ((( &( "lo" ) )) # Int  |-> lo)
-  **  ((( &( "hi" ) )) # Int  |-> hi)
-  **  ((( &( "ans" ) )) # Int  |-> ans)
-  **  (IntArray.full input nn values )
-  **  ((( &( "n" ) )) # Int  |-> nn)
-  **  ((( &( "m" ) )) # Int  |-> mm)
-  **  ((( &( "a" ) )) # Ptr  |-> input)
-|--
-  “ forall (j : Z), (((0 <= j) /\ (j < nn)) -> ((0 <= (Znth j values 0)) /\ ((Znth j values 0) < modulus))) ”
 .
 
 Definition solver_partial_solve_wit_1_aux :=
@@ -1298,6 +1423,11 @@ Axiom proof_of_feasible_safety_wit_10 : feasible_safety_wit_10.
 Axiom proof_of_feasible_safety_wit_11 : feasible_safety_wit_11.
 Axiom proof_of_feasible_safety_wit_12 : feasible_safety_wit_12.
 Axiom proof_of_feasible_safety_wit_13 : feasible_safety_wit_13.
+Axiom proof_of_feasible_safety_wit_14 : feasible_safety_wit_14.
+Axiom proof_of_feasible_safety_wit_15 : feasible_safety_wit_15.
+Axiom proof_of_feasible_safety_wit_16 : feasible_safety_wit_16.
+Axiom proof_of_feasible_safety_wit_17 : feasible_safety_wit_17.
+Axiom proof_of_feasible_safety_wit_18 : feasible_safety_wit_18.
 Axiom proof_of_feasible_entail_wit_1 : feasible_entail_wit_1.
 Axiom proof_of_feasible_entail_wit_2_1 : feasible_entail_wit_2_1.
 Axiom proof_of_feasible_entail_wit_2_2 : feasible_entail_wit_2_2.

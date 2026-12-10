@@ -226,6 +226,33 @@ theorem proof_of_longestPalindrom_safety_wit_73 : SimpleC.EE.LLM_bench.Algorithm
 theorem proof_of_longestPalindrom_safety_wit_74 : SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_goal.longestPalindrom_safety_wit_74 := by
   sorry
 
+theorem proof_of_longestPalindrom_safety_wit_75 : SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_goal.longestPalindrom_safety_wit_75 := by
+  sorry
+
+theorem proof_of_longestPalindrom_safety_wit_76 : SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_goal.longestPalindrom_safety_wit_76 := by
+  sorry
+
+theorem proof_of_longestPalindrom_safety_wit_77 : SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_goal.longestPalindrom_safety_wit_77 := by
+  sorry
+
+theorem proof_of_longestPalindrom_safety_wit_78 : SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_goal.longestPalindrom_safety_wit_78 := by
+  sorry
+
+theorem proof_of_longestPalindrom_safety_wit_79 : SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_goal.longestPalindrom_safety_wit_79 := by
+  sorry
+
+theorem proof_of_longestPalindrom_safety_wit_80 : SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_goal.longestPalindrom_safety_wit_80 := by
+  sorry
+
+theorem proof_of_longestPalindrom_safety_wit_81 : SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_goal.longestPalindrom_safety_wit_81 := by
+  sorry
+
+theorem proof_of_longestPalindrom_safety_wit_82 : SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_goal.longestPalindrom_safety_wit_82 := by
+  sorry
+
+theorem proof_of_longestPalindrom_safety_wit_83 : SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_goal.longestPalindrom_safety_wit_83 := by
+  sorry
+
 theorem proof_of_longestPalindrom_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_goal.longestPalindrom_partial_solve_wit_1 := by
   sorry
 

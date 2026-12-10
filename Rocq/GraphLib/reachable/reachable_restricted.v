@@ -2,7 +2,7 @@ Require Import GraphLib.graph_basic.
 Require Import GraphLib.reachable.reachable_basic.
 Require Import GraphLib.Syntax.
 Require Import SetsClass.SetsClass.
-Require Import Lia.
+From Stdlib Require Import Lia.
 
 Section reachableWITHOUT.
 

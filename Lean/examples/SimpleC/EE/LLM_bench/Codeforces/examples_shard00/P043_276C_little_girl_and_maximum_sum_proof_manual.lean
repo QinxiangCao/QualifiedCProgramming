@@ -17,7 +17,7 @@ set_option linter.unusedVariables false
 
 
 
-private noncomputable def canonical_solver_safety_wit_6 : Prop :=
+private noncomputable def canonical_solver_safety_wit_7 : Prop :=
 (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -57,9 +57,9 @@ forall (PreH1 : ((0 : Int) <= ((Znth i lefts (0 : Int)) - 1))) (PreH2 : (((Znth 
   “ ((-9223372036854775808) <= ((Znth (Znth i rights (0 : Int)) ((@replace_Znth Int) (((Znth i lefts (0 : Int)) - 1)) (((Znth ((Znth i lefts (0 : Int)) - 1) diff_data (0 : Int)) + 1)) (diff_data)) (0 : Int)) - 1)) ”
 )
 
-theorem proof_of_solver_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_safety_wit_6 := by
-  change canonical_solver_safety_wit_6
-  unfold canonical_solver_safety_wit_6
+theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_safety_wit_7 := by
+  change canonical_solver_safety_wit_7
+  unfold canonical_solver_safety_wit_7
   right
   intro values queries lefts rights a n left right q diff_data diff i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 state hh
   have hqi:=H20 i ⟨H22,H9⟩
@@ -73,7 +73,7 @@ theorem proof_of_solver_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   have hl:(-9223372036854775808)≤Znth (Znth i rights 0) diff_data 0-1 := by omega
   exact ⟨hu,hl⟩
 
-private noncomputable def canonical_solver_safety_wit_16 : Prop :=
+private noncomputable def canonical_solver_safety_wit_21 : Prop :=
 (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
 forall (__default : (Int × Int)),
@@ -115,9 +115,9 @@ forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength
   “ ((-9223372036854775808) <= (answer + ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int))))) ”
 )
 
-theorem proof_of_solver_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_safety_wit_16 := by
-  change canonical_solver_safety_wit_16
-  unfold canonical_solver_safety_wit_16
+theorem proof_of_solver_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_safety_wit_21 := by
+  change canonical_solver_safety_wit_21
+  unfold canonical_solver_safety_wit_21
   right
   intro values queries lefts rights a n left right q values_sorted frequencies frequencies_sorted tail diff i answer __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 state hh
   have ha:=H24 i ⟨H13,H1⟩
@@ -132,7 +132,7 @@ theorem proof_of_solver_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hl:(-9223372036854775808)≤answer+Znth i values_sorted 0*Znth i frequencies_sorted 0 := by omega
   exact ⟨hu,hl⟩
 
-private noncomputable def canonical_solver_safety_wit_17 : Prop :=
+private noncomputable def canonical_solver_safety_wit_22 : Prop :=
 (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
 forall (__default : (Int × Int)),
@@ -174,9 +174,9 @@ forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength
   “ ((-9223372036854775808) <= ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_safety_wit_17 := by
-  change canonical_solver_safety_wit_17
-  unfold canonical_solver_safety_wit_17
+theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_safety_wit_22 := by
+  change canonical_solver_safety_wit_22
+  unfold canonical_solver_safety_wit_22
   right
   intro values queries lefts rights a n left right q values_sorted frequencies frequencies_sorted tail diff i answer __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 state hh
   have ha:=H24 i ⟨H13,H1⟩
@@ -237,8 +237,7 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= ((@Zlength Int) (values))
 )
 
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_entail_wit_1 := by
-  change canonical_solver_entail_wit_1
-  unfold canonical_solver_entail_wit_1
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_entail_wit_1
   right
   intro values queries lefts rights n q retval __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 state hh
   have hp:DifferencePrefix queries n 0 (repeat_Z (0:Int) (n+1)) := difference_initial queries n (by omega)
@@ -247,7 +246,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
     unfold repeat_Z
     rw[Znth_repeat]
     omega
-  exact ⟨hb,hp,by simpa only[H8,H9] using H7,by simpa only[H8] using H6,hh.2⟩
+  exact ⟨hb,hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
 (
@@ -783,8 +782,7 @@ forall (PreH1 : (diff ≠ (0 : Int))) (PreH2 : (n = ((@Zlength Int) (values)))) 
 )
 
 theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_entail_wit_9 := by
-  change canonical_solver_entail_wit_9
-  unfold canonical_solver_entail_wit_9
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_entail_wit_9
   left
   intro values queries lefts rights a n left right q values_sorted frequencies frequencies_sorted tail diff __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
   have hp:=dot_initial values_sorted frequencies_sorted (by omega)
@@ -850,8 +848,7 @@ forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength
 )
 
 theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_entail_wit_10 := by
-  change canonical_solver_entail_wit_10
-  unfold canonical_solver_entail_wit_10
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_entail_wit_10
   left
   intro values queries lefts rights a n left right q values_sorted frequencies frequencies_sorted tail diff i answer __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28
   have ha:=H24 i ⟨H13,H1⟩

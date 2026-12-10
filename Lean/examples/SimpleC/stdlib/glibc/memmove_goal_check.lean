@@ -1,0 +1,28 @@
+import SimpleC.stdlib.glibc.memmove_proof_auto
+import SimpleC.stdlib.glibc.memmove_proof_manual
+
+namespace SimpleC.stdlib.glibc.memmove_goal_check
+
+open SimpleC.stdlib.glibc.memmove_proof_auto
+open SimpleC.stdlib.glibc.memmove_proof_manual
+
+def VC_Correctness : SimpleC.stdlib.glibc.memmove_goal.VC_Correct where
+  proof_of_memmove_safety_wit_1 := SimpleC.stdlib.glibc.memmove_proof_auto.proof_of_memmove_safety_wit_1
+  proof_of_memmove_safety_wit_2 := SimpleC.stdlib.glibc.memmove_proof_auto.proof_of_memmove_safety_wit_2
+  proof_of_memmove_safety_wit_3 := SimpleC.stdlib.glibc.memmove_proof_auto.proof_of_memmove_safety_wit_3
+  proof_of_memmove_return_wit_1 := SimpleC.stdlib.glibc.memmove_proof_auto.proof_of_memmove_return_wit_1
+  proof_of_memmove_return_wit_2 := SimpleC.stdlib.glibc.memmove_proof_auto.proof_of_memmove_return_wit_2
+  proof_of_memmove_partial_solve_wit_1 := SimpleC.stdlib.glibc.memmove_proof_auto.proof_of_memmove_partial_solve_wit_1
+  proof_of_memmove_partial_solve_wit_2 := SimpleC.stdlib.glibc.memmove_proof_auto.proof_of_memmove_partial_solve_wit_2
+  proof_of_memmove_return_wit_3 := SimpleC.stdlib.glibc.memmove_proof_manual.proof_of_memmove_return_wit_3
+  proof_of_memmove_return_wit_4 := SimpleC.stdlib.glibc.memmove_proof_manual.proof_of_memmove_return_wit_4
+  proof_of_memmove_partial_solve_wit_1_pure := SimpleC.stdlib.glibc.memmove_proof_manual.proof_of_memmove_partial_solve_wit_1_pure
+  proof_of_memmove_partial_solve_wit_2_pure := SimpleC.stdlib.glibc.memmove_proof_manual.proof_of_memmove_partial_solve_wit_2_pure
+  proof_of_memmove_byte_memory_spec_entail_empty_copy := SimpleC.stdlib.glibc.memmove_proof_manual.proof_of_memmove_byte_memory_spec_entail_empty_copy
+  proof_of_memmove_byte_memory_spec_entail_same_range := SimpleC.stdlib.glibc.memmove_proof_manual.proof_of_memmove_byte_memory_spec_entail_same_range
+  proof_of_memmove_byte_memory_spec_entail_right_overlap := SimpleC.stdlib.glibc.memmove_proof_manual.proof_of_memmove_byte_memory_spec_entail_right_overlap
+  proof_of_memmove_byte_memory_spec_entail_left_overlap := SimpleC.stdlib.glibc.memmove_proof_manual.proof_of_memmove_byte_memory_spec_entail_left_overlap
+  proof_of_memmove_byte_memory_spec_entail_separated := SimpleC.stdlib.glibc.memmove_proof_manual.proof_of_memmove_byte_memory_spec_entail_separated
+  proof_of_mm_copy_forward_default_entail_direction_spec := SimpleC.stdlib.glibc.memmove_proof_manual.proof_of_mm_copy_forward_default_entail_direction_spec
+
+end SimpleC.stdlib.glibc.memmove_goal_check

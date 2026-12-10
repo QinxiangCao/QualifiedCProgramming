@@ -61,7 +61,7 @@ theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   rw[hv.1,hv.2] at hb
   constructor <;> change _≤_ <;> omega
 
-private noncomputable def canonical_solver_safety_wit_10 : Prop :=
+private noncomputable def canonical_solver_safety_wit_11 : Prop :=
 (
 forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
 forall (__default : (Int × Int)),
@@ -95,9 +95,9 @@ forall (PreH1 : (((Znth i positions (0 : Int)) - (Znth i heights (0 : Int))) <= 
   “ ((-9223372036854775808) <= ((Znth i positions (0 : Int)) + (Znth i heights (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P044_545C_woodcutters_goal.solver_safety_wit_10 := by
-  change canonical_solver_safety_wit_10
-  unfold canonical_solver_safety_wit_10
+theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P044_545C_woodcutters_goal.solver_safety_wit_11 := by
+  change canonical_solver_safety_wit_11
+  unfold canonical_solver_safety_wit_11
   right
   intro trees positions heights x h n i answer occupied __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 state hh
   have hb:=H8 i (by omega)
@@ -105,7 +105,7 @@ theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   rw[hv.1,hv.2] at hb
   constructor <;> change _≤_ <;> omega
 
-private noncomputable def canonical_solver_safety_wit_13 : Prop :=
+private noncomputable def canonical_solver_safety_wit_15 : Prop :=
 (
 forall (trees : (List (Int × Int))) (positions : (List Int)) (heights : (List Int)) (x : Int) (h : Int) (n : Int) (i : Int) (answer : Int) (occupied : Int) ,
 forall (__default : (Int × Int)),
@@ -139,9 +139,9 @@ forall (PreH1 : (((Znth i positions (0 : Int)) + (Znth i heights (0 : Int))) < (
   “ ((-9223372036854775808) <= ((Znth i positions (0 : Int)) + (Znth i heights (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P044_545C_woodcutters_goal.solver_safety_wit_13 := by
-  change canonical_solver_safety_wit_13
-  unfold canonical_solver_safety_wit_13
+theorem proof_of_solver_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P044_545C_woodcutters_goal.solver_safety_wit_15 := by
+  change canonical_solver_safety_wit_15
+  unfold canonical_solver_safety_wit_15
   right
   intro trees positions heights x h n i answer occupied __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 state hh
   have hb:=H9 i (by omega)
@@ -185,15 +185,14 @@ forall (PreH1 : (n > 2)) (PreH2 : (1 <= ((@Zlength (Int × Int)) (trees)))) (Pre
 )
 
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P044_545C_woodcutters_goal.solver_entail_wit_1 := by
-  change canonical_solver_entail_wit_1
-  unfold canonical_solver_entail_wit_1
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P044_545C_woodcutters_goal.solver_entail_wit_1
   right
   intro trees positions heights n __default H1 H2 H3 H4 H5 H6 H7 H8 H9 state hh
   have hv:=H9 0 (by omega)
   rw[Znth_indep trees 0 __default (0,0) (by omega)] at hv
   have hs:=initial trees H5 (by omega)
   rw[hv.1] at hs
-  exact ⟨hs,(fun j hj=>H4 j (by omega)),hh.2⟩
+  exact ⟨hs,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2_1 : Prop :=
 (

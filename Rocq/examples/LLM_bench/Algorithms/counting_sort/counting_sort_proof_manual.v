@@ -56,23 +56,23 @@ Ltac counting_bounds :=
   end;
   simpl in *; try lia; try congruence.
 
-Lemma proof_of_sort_safety_wit_10_split_goal_1 : sort_safety_wit_10_split_goal_1.
+Lemma proof_of_sort_safety_wit_13_split_goal_1 : sort_safety_wit_13_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: counting_bounds.
 Qed.
 
-Lemma proof_of_sort_safety_wit_10_split_goal_2 : sort_safety_wit_10_split_goal_2.
+Lemma proof_of_sort_safety_wit_13_split_goal_2 : sort_safety_wit_13_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: counting_bounds.
 Qed.
 
-Lemma proof_of_sort_safety_wit_10 : sort_safety_wit_10.
+Lemma proof_of_sort_safety_wit_13 : sort_safety_wit_13.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_sort_safety_wit_10_split_goal_1.
-  - Goal_apply proof_of_sort_safety_wit_10_split_goal_2.
+  - Goal_apply proof_of_sort_safety_wit_13_split_goal_1.
+  - Goal_apply proof_of_sort_safety_wit_13_split_goal_2.
 Qed.
 
 Lemma proof_of_sort_entail_wit_1 : sort_entail_wit_1.

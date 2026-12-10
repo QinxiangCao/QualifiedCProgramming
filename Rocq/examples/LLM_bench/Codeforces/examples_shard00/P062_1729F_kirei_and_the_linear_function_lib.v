@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -146,11 +145,7 @@ Definition ztriple_1 (p : Z * Z * Z) : Z := fst (fst p).
 Definition ztriple_2 (p : Z * Z * Z) : Z := snd (fst p).
 Definition ztriple_3 (p : Z * Z * Z) : Z := snd p.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.setoid_ring.Ring.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.ZArith.Zquot.
+From Stdlib Require Import Lia Psatz Ring Classical_Prop Zquot.
 Lemma Znth_app_left__arithmetic_safety :
   forall (l1 l2 : list Z) (d i : Z),
     0 <= i < Zlength l1 ->

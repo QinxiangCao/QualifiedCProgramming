@@ -35,6 +35,9 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_3 : solver_safety_wit_3.
 Proof. Admitted.
 
+Lemma proof_of_solver_safety_wit_4 : solver_safety_wit_4.
+Proof. Admitted.
+
 Lemma proof_of_solver_return_wit_2 : solver_return_wit_2.
 Proof. Admitted.
 

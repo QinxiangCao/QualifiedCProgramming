@@ -455,6 +455,25 @@ forall (PreH1 : ((0 : Int) <= (Z.quot i 3))) (PreH2 : ((Z.quot i 3) < i)) (PreH3
 
 noncomputable def solver_safety_wit_15 : Prop :=
   forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (i : Int) ,
+forall (PreH1 : ((0 : Int) <= (Z.quot i 3))) (PreH2 : ((Z.quot i 3) < i)) (PreH3 : (q <= INT_MAX)) (PreH4 : (q >= INT_MIN)) (PreH5 : (i < 200005)) (PreH6 : (1 <= q)) (PreH7 : (q <= 10000)) (PreH8 : (((@Zlength Int) (ls)) = q)) (PreH9 : (((@Zlength Int) (rs)) = q)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= 200005)) (PreH13 : (TripleTablesPrefix fvs pres i)) ,
+  (int64Array.seg ( &( "pre" ) ) (0 : Int) (i + 1) (pres ++ (((Znth ((i - 1) - (0 : Int)) pres (0 : Int)) + (Znth (i - (0 : Int)) (fvs ++ (((Znth ((Z.quot i 3) - (0 : Int)) fvs (0 : Int)) + 1) :: (@List.nil Int))) (0 : Int))) :: (@List.nil Int))))
+  ** (int64Array.undef_seg ( &( "pre" ) ) (i + 1) 200005)
+  ** (intArray.seg ( &( "fv" ) ) (0 : Int) (i + 1) (fvs ++ (((Znth ((Z.quot i 3) - (0 : Int)) fvs (0 : Int)) + 1) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "fv" ) ) (i + 1) 200005)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "l" ) )) # Ptr |-> (l))
+  ** ((( &( "r" ) )) # Ptr |-> (r))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** (intArray.full l q ls)
+  ** (intArray.full r q rs)
+  ** (int64Array.undef_full out q)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 200005)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= 200005)) (PreH9 : (TripleTablesPrefix fvs pres i)) ,
   ((( &( "i" ) )) # Int |->_)
   ** ((( &( "q" ) )) # Int |-> (q))
@@ -472,7 +491,7 @@ forall (PreH1 : (i >= 200005)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
   (int64Array.seg out (0 : Int) (i + 1) (outs ++ (((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) + ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int)))) :: (@List.nil Int))))
@@ -490,7 +509,25 @@ forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
+  forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
+forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
+  (int64Array.seg out (0 : Int) (i + 1) (outs ++ (((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) + ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int)))) :: (@List.nil Int))))
+  ** (int64Array.undef_seg out (i + 1) q)
+  ** (int64Array.full ( &( "pre" ) ) 200005 pres)
+  ** (intArray.full l q ls)
+  ** (intArray.full r q rs)
+  ** (intArray.full ( &( "fv" ) ) 200005 fvs)
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "l" ) )) # Ptr |-> (l))
+  ** ((( &( "r" ) )) # Ptr |-> (r))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_19 : Prop :=
   (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
@@ -528,7 +565,7 @@ forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@
   “ ((-9223372036854775808) <= ((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) + ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int))))) ”
 )
 
-noncomputable def solver_safety_wit_17_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_19_split_goal_1 : Prop :=
   forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
   (int64Array.full ( &( "pre" ) ) 200005 pres)
@@ -545,7 +582,7 @@ forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@
 |--
   “ (((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) + ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int)))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_17_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_19_split_goal_2 : Prop :=
   forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
   (int64Array.full ( &( "pre" ) ) 200005 pres)
@@ -562,7 +599,7 @@ forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@
 |--
   “ ((-9223372036854775808) <= ((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) + ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int))))) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
@@ -600,7 +637,7 @@ forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@
   “ ((-9223372036854775808) <= ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_18_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_20_split_goal_1 : Prop :=
   forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
   (int64Array.full ( &( "pre" ) ) 200005 pres)
@@ -617,7 +654,7 @@ forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@
 |--
   “ (((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_18_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_20_split_goal_2 : Prop :=
   forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
   (int64Array.full ( &( "pre" ) ) 200005 pres)
@@ -634,7 +671,7 @@ forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@
 |--
   “ ((-9223372036854775808) <= ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
@@ -672,7 +709,7 @@ forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@
   “ ((-9223372036854775808) <= (2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_19_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_21_split_goal_1 : Prop :=
   forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
   (intArray.full ( &( "fv" ) ) 200005 fvs)
@@ -689,7 +726,7 @@ forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@
 |--
   “ ((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_19_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_21_split_goal_2 : Prop :=
   forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
   (intArray.full ( &( "fv" ) ) 200005 fvs)
@@ -706,7 +743,7 @@ forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@
 |--
   “ ((-9223372036854775808) <= (2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
   ((( &( "q" ) )) # Int |-> (q))
@@ -1461,7 +1498,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_14 : solver_safety_wit_14
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
-  proof_of_solver_safety_wit_20 : solver_safety_wit_20
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -1478,9 +1517,9 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_14 : solver_partial_solve_wit_14
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
-  proof_of_solver_safety_wit_17 : solver_safety_wit_17
-  proof_of_solver_safety_wit_18 : solver_safety_wit_18
   proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

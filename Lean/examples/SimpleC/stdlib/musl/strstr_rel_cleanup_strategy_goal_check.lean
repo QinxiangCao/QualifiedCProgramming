@@ -1,0 +1,9 @@
+import SimpleC.stdlib.musl.strstr_rel_cleanup_strategy_proof
+
+namespace SimpleC.stdlib.musl.strstr_rel_cleanup_strategy_goal_check
+
+def strstr_rel_cleanup_Strategy_Correctness : SimpleC.stdlib.musl.strstr_rel_cleanup_strategy_goal.strstr_rel_cleanup_Strategy_Correct where
+  strstr_rel_cleanup_strategy1_correctness := SimpleC.stdlib.musl.strstr_rel_cleanup_strategy_proof.strstr_rel_cleanup_strategy1_correctness
+  strstr_rel_cleanup_strategy2_correctness := SimpleC.stdlib.musl.strstr_rel_cleanup_strategy_proof.strstr_rel_cleanup_strategy2_correctness
+
+end SimpleC.stdlib.musl.strstr_rel_cleanup_strategy_goal_check

@@ -1342,7 +1342,7 @@ forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0
 
 noncomputable def next_year_safety_wit_55 : Prop :=
   forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
-forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH5 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH6 : (v <= 9)) (PreH7 : (1000 <= y)) (PreH8 : (y <= 9999)) (PreH9 : (1000 <= prev)) (PreH10 : (prev <= 2011)) (PreH11 : ((0 : Int) <= pos)) (PreH12 : (pos < 4)) (PreH13 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH14 : ((DigitLower (pos)) <= v)) (PreH15 : (v <= 10)) (PreH16 : ((-1) <= best)) (PreH17 : (best <= 2011)) (PreH18 : (BestScanned y prev pos v best)) (PreH19 : ((DigitLower (pos)) < v)) (PreH20 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH21 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH22 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH24 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH26 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH27 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH28 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH5 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH6 : (v <= 9)) (PreH7 : (1000 <= y)) (PreH8 : (y <= 9999)) (PreH9 : (1000 <= prev)) (PreH10 : (prev <= 2011)) (PreH11 : ((0 : Int) <= pos)) (PreH12 : (pos < 4)) (PreH13 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH14 : ((DigitLower (pos)) <= v)) (PreH15 : (v <= 10)) (PreH16 : ((-1) <= best)) (PreH17 : (best <= 2011)) (PreH18 : (BestScanned y prev pos v best)) (PreH19 : (v = (DigitLower (pos)))) (PreH20 : (digits = (YearDigits (y)))) (PreH21 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH22 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH24 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH26 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH27 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH28 : ((Znth 3 digits (0 : Int)) <= 9)) ,
   (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
   ** ((( &( "y" ) )) # Int |-> (y))
   ** ((( &( "prev" ) )) # Int |-> (prev))
@@ -1351,12 +1351,12 @@ forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0
   ** ((( &( "v" ) )) # Int |-> (v))
   ** ((( &( "best" ) )) # Int |-> ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)))))
 |--
-  “ ((v + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (v + 1)) ”
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def next_year_safety_wit_56 : Prop :=
   forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
-forall (PreH1 : (best < (0 : Int))) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH5 : (v <= 9)) (PreH6 : (1000 <= y)) (PreH7 : (y <= 9999)) (PreH8 : (1000 <= prev)) (PreH9 : (prev <= 2011)) (PreH10 : ((0 : Int) <= pos)) (PreH11 : (pos < 4)) (PreH12 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH13 : ((DigitLower (pos)) <= v)) (PreH14 : (v <= 10)) (PreH15 : ((-1) <= best)) (PreH16 : (best <= 2011)) (PreH17 : (BestScanned y prev pos v best)) (PreH18 : ((DigitLower (pos)) < v)) (PreH19 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH20 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH21 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH23 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH24 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH25 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH26 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH27 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH5 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH6 : (v <= 9)) (PreH7 : (1000 <= y)) (PreH8 : (y <= 9999)) (PreH9 : (1000 <= prev)) (PreH10 : (prev <= 2011)) (PreH11 : ((0 : Int) <= pos)) (PreH12 : (pos < 4)) (PreH13 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH14 : ((DigitLower (pos)) <= v)) (PreH15 : (v <= 10)) (PreH16 : ((-1) <= best)) (PreH17 : (best <= 2011)) (PreH18 : (BestScanned y prev pos v best)) (PreH19 : ((DigitLower (pos)) < v)) (PreH20 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH21 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH22 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH24 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH26 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH27 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH28 : ((Znth 3 digits (0 : Int)) <= 9)) ,
   (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
   ** ((( &( "y" ) )) # Int |-> (y))
   ** ((( &( "prev" ) )) # Int |-> (prev))
@@ -1370,6 +1370,48 @@ forall (PreH1 : (best < (0 : Int))) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znt
 
 noncomputable def next_year_safety_wit_57 : Prop :=
   forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
+forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH5 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH6 : (v <= 9)) (PreH7 : (1000 <= y)) (PreH8 : (y <= 9999)) (PreH9 : (1000 <= prev)) (PreH10 : (prev <= 2011)) (PreH11 : ((0 : Int) <= pos)) (PreH12 : (pos < 4)) (PreH13 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH14 : ((DigitLower (pos)) <= v)) (PreH15 : (v <= 10)) (PreH16 : ((-1) <= best)) (PreH17 : (best <= 2011)) (PreH18 : (BestScanned y prev pos v best)) (PreH19 : ((DigitLower (pos)) < v)) (PreH20 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH21 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH22 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH24 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH26 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH27 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH28 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+  (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "prev" ) )) # Int |-> (prev))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "best" ) )) # Int |-> ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def next_year_safety_wit_58 : Prop :=
+  forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
+forall (PreH1 : (best < (0 : Int))) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH5 : (v <= 9)) (PreH6 : (1000 <= y)) (PreH7 : (y <= 9999)) (PreH8 : (1000 <= prev)) (PreH9 : (prev <= 2011)) (PreH10 : ((0 : Int) <= pos)) (PreH11 : (pos < 4)) (PreH12 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH13 : ((DigitLower (pos)) <= v)) (PreH14 : (v <= 10)) (PreH15 : ((-1) <= best)) (PreH16 : (best <= 2011)) (PreH17 : (BestScanned y prev pos v best)) (PreH18 : ((DigitLower (pos)) < v)) (PreH19 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH20 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH21 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH23 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH24 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH25 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH26 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH27 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+  (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "prev" ) )) # Int |-> (prev))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "best" ) )) # Int |-> ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)))))
+|--
+  “ ((v + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (v + 1)) ”
+
+noncomputable def next_year_safety_wit_59 : Prop :=
+  forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
+forall (PreH1 : (best < (0 : Int))) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH5 : (v <= 9)) (PreH6 : (1000 <= y)) (PreH7 : (y <= 9999)) (PreH8 : (1000 <= prev)) (PreH9 : (prev <= 2011)) (PreH10 : ((0 : Int) <= pos)) (PreH11 : (pos < 4)) (PreH12 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH13 : ((DigitLower (pos)) <= v)) (PreH14 : (v <= 10)) (PreH15 : ((-1) <= best)) (PreH16 : (best <= 2011)) (PreH17 : (BestScanned y prev pos v best)) (PreH18 : ((DigitLower (pos)) < v)) (PreH19 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH20 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH21 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH23 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH24 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH25 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH26 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH27 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+  (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "prev" ) )) # Int |-> (prev))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "best" ) )) # Int |-> ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def next_year_safety_wit_60 : Prop :=
+  forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (best < (0 : Int))) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH5 : (v <= 9)) (PreH6 : (1000 <= y)) (PreH7 : (y <= 9999)) (PreH8 : (1000 <= prev)) (PreH9 : (prev <= 2011)) (PreH10 : ((0 : Int) <= pos)) (PreH11 : (pos < 4)) (PreH12 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH13 : ((DigitLower (pos)) <= v)) (PreH14 : (v <= 10)) (PreH15 : ((-1) <= best)) (PreH16 : (best <= 2011)) (PreH17 : (BestScanned y prev pos v best)) (PreH18 : (v = (DigitLower (pos)))) (PreH19 : (digits = (YearDigits (y)))) (PreH20 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH21 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH23 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH24 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH25 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH26 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH27 : ((Znth 3 digits (0 : Int)) <= 9)) ,
   (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
   ** ((( &( "y" ) )) # Int |-> (y))
@@ -1382,7 +1424,21 @@ forall (PreH1 : (best < (0 : Int))) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znt
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
-noncomputable def next_year_safety_wit_58 : Prop :=
+noncomputable def next_year_safety_wit_61 : Prop :=
+  forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
+forall (PreH1 : (best < (0 : Int))) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH5 : (v <= 9)) (PreH6 : (1000 <= y)) (PreH7 : (y <= 9999)) (PreH8 : (1000 <= prev)) (PreH9 : (prev <= 2011)) (PreH10 : ((0 : Int) <= pos)) (PreH11 : (pos < 4)) (PreH12 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH13 : ((DigitLower (pos)) <= v)) (PreH14 : (v <= 10)) (PreH15 : ((-1) <= best)) (PreH16 : (best <= 2011)) (PreH17 : (BestScanned y prev pos v best)) (PreH18 : (v = (DigitLower (pos)))) (PreH19 : (digits = (YearDigits (y)))) (PreH20 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH21 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH23 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH24 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH25 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH26 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH27 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+  (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "prev" ) )) # Int |-> (prev))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "best" ) )) # Int |-> ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def next_year_safety_wit_62 : Prop :=
   forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < prev)) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH4 : (v <= 9)) (PreH5 : (1000 <= y)) (PreH6 : (y <= 9999)) (PreH7 : (1000 <= prev)) (PreH8 : (prev <= 2011)) (PreH9 : ((0 : Int) <= pos)) (PreH10 : (pos < 4)) (PreH11 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH12 : ((DigitLower (pos)) <= v)) (PreH13 : (v <= 10)) (PreH14 : ((-1) <= best)) (PreH15 : (best <= 2011)) (PreH16 : (BestScanned y prev pos v best)) (PreH17 : ((DigitLower (pos)) < v)) (PreH18 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH19 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH20 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH21 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH22 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH24 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH26 : ((Znth 3 digits (0 : Int)) <= 9)) ,
   (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
@@ -1396,7 +1452,21 @@ forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
-noncomputable def next_year_safety_wit_59 : Prop :=
+noncomputable def next_year_safety_wit_63 : Prop :=
+  forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
+forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < prev)) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH4 : (v <= 9)) (PreH5 : (1000 <= y)) (PreH6 : (y <= 9999)) (PreH7 : (1000 <= prev)) (PreH8 : (prev <= 2011)) (PreH9 : ((0 : Int) <= pos)) (PreH10 : (pos < 4)) (PreH11 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH12 : ((DigitLower (pos)) <= v)) (PreH13 : (v <= 10)) (PreH14 : ((-1) <= best)) (PreH15 : (best <= 2011)) (PreH16 : (BestScanned y prev pos v best)) (PreH17 : ((DigitLower (pos)) < v)) (PreH18 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH19 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH20 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH21 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH22 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH24 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH26 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+  (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "prev" ) )) # Int |-> (prev))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def next_year_safety_wit_64 : Prop :=
   forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < prev)) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH4 : (v <= 9)) (PreH5 : (1000 <= y)) (PreH6 : (y <= 9999)) (PreH7 : (1000 <= prev)) (PreH8 : (prev <= 2011)) (PreH9 : ((0 : Int) <= pos)) (PreH10 : (pos < 4)) (PreH11 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH12 : ((DigitLower (pos)) <= v)) (PreH13 : (v <= 10)) (PreH14 : ((-1) <= best)) (PreH15 : (best <= 2011)) (PreH16 : (BestScanned y prev pos v best)) (PreH17 : (v = (DigitLower (pos)))) (PreH18 : (digits = (YearDigits (y)))) (PreH19 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH20 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH21 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH22 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH24 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH26 : ((Znth 3 digits (0 : Int)) <= 9)) ,
   (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
@@ -1410,7 +1480,21 @@ forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
-noncomputable def next_year_safety_wit_60 : Prop :=
+noncomputable def next_year_safety_wit_65 : Prop :=
+  forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
+forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < prev)) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH4 : (v <= 9)) (PreH5 : (1000 <= y)) (PreH6 : (y <= 9999)) (PreH7 : (1000 <= prev)) (PreH8 : (prev <= 2011)) (PreH9 : ((0 : Int) <= pos)) (PreH10 : (pos < 4)) (PreH11 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH12 : ((DigitLower (pos)) <= v)) (PreH13 : (v <= 10)) (PreH14 : ((-1) <= best)) (PreH15 : (best <= 2011)) (PreH16 : (BestScanned y prev pos v best)) (PreH17 : (v = (DigitLower (pos)))) (PreH18 : (digits = (YearDigits (y)))) (PreH19 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH20 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH21 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH22 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH24 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH26 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+  (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "prev" ) )) # Int |-> (prev))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def next_year_safety_wit_66 : Prop :=
   forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < 1000)) (PreH2 : (v <= 9)) (PreH3 : (1000 <= y)) (PreH4 : (y <= 9999)) (PreH5 : (1000 <= prev)) (PreH6 : (prev <= 2011)) (PreH7 : ((0 : Int) <= pos)) (PreH8 : (pos < 4)) (PreH9 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH10 : ((DigitLower (pos)) <= v)) (PreH11 : (v <= 10)) (PreH12 : ((-1) <= best)) (PreH13 : (best <= 2011)) (PreH14 : (BestScanned y prev pos v best)) (PreH15 : ((DigitLower (pos)) < v)) (PreH16 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH17 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH18 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH19 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH20 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH21 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH22 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH24 : ((Znth 3 digits (0 : Int)) <= 9)) ,
   (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
@@ -1424,7 +1508,21 @@ forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
-noncomputable def next_year_safety_wit_61 : Prop :=
+noncomputable def next_year_safety_wit_67 : Prop :=
+  forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
+forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < 1000)) (PreH2 : (v <= 9)) (PreH3 : (1000 <= y)) (PreH4 : (y <= 9999)) (PreH5 : (1000 <= prev)) (PreH6 : (prev <= 2011)) (PreH7 : ((0 : Int) <= pos)) (PreH8 : (pos < 4)) (PreH9 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH10 : ((DigitLower (pos)) <= v)) (PreH11 : (v <= 10)) (PreH12 : ((-1) <= best)) (PreH13 : (best <= 2011)) (PreH14 : (BestScanned y prev pos v best)) (PreH15 : ((DigitLower (pos)) < v)) (PreH16 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH17 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH18 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH19 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH20 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH21 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH22 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH24 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+  (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "prev" ) )) # Int |-> (prev))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def next_year_safety_wit_68 : Prop :=
   forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < 1000)) (PreH2 : (v <= 9)) (PreH3 : (1000 <= y)) (PreH4 : (y <= 9999)) (PreH5 : (1000 <= prev)) (PreH6 : (prev <= 2011)) (PreH7 : ((0 : Int) <= pos)) (PreH8 : (pos < 4)) (PreH9 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH10 : ((DigitLower (pos)) <= v)) (PreH11 : (v <= 10)) (PreH12 : ((-1) <= best)) (PreH13 : (best <= 2011)) (PreH14 : (BestScanned y prev pos v best)) (PreH15 : (v = (DigitLower (pos)))) (PreH16 : (digits = (YearDigits (y)))) (PreH17 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH18 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH19 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH20 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH21 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH22 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH24 : ((Znth 3 digits (0 : Int)) <= 9)) ,
   (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
@@ -1438,7 +1536,21 @@ forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
-noncomputable def next_year_safety_wit_62 : Prop :=
+noncomputable def next_year_safety_wit_69 : Prop :=
+  forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
+forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < 1000)) (PreH2 : (v <= 9)) (PreH3 : (1000 <= y)) (PreH4 : (y <= 9999)) (PreH5 : (1000 <= prev)) (PreH6 : (prev <= 2011)) (PreH7 : ((0 : Int) <= pos)) (PreH8 : (pos < 4)) (PreH9 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH10 : ((DigitLower (pos)) <= v)) (PreH11 : (v <= 10)) (PreH12 : ((-1) <= best)) (PreH13 : (best <= 2011)) (PreH14 : (BestScanned y prev pos v best)) (PreH15 : (v = (DigitLower (pos)))) (PreH16 : (digits = (YearDigits (y)))) (PreH17 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH18 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH19 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH20 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH21 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH22 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH24 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+  (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "prev" ) )) # Int |-> (prev))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def next_year_safety_wit_70 : Prop :=
   forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) > 2011)) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH3 : (v <= 9)) (PreH4 : (1000 <= y)) (PreH5 : (y <= 9999)) (PreH6 : (1000 <= prev)) (PreH7 : (prev <= 2011)) (PreH8 : ((0 : Int) <= pos)) (PreH9 : (pos < 4)) (PreH10 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH11 : ((DigitLower (pos)) <= v)) (PreH12 : (v <= 10)) (PreH13 : ((-1) <= best)) (PreH14 : (best <= 2011)) (PreH15 : (BestScanned y prev pos v best)) (PreH16 : (v = (DigitLower (pos)))) (PreH17 : (digits = (YearDigits (y)))) (PreH18 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH19 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH21 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH23 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH24 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH25 : ((Znth 3 digits (0 : Int)) <= 9)) ,
   (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
@@ -1452,7 +1564,21 @@ forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
-noncomputable def next_year_safety_wit_63 : Prop :=
+noncomputable def next_year_safety_wit_71 : Prop :=
+  forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
+forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) > 2011)) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH3 : (v <= 9)) (PreH4 : (1000 <= y)) (PreH5 : (y <= 9999)) (PreH6 : (1000 <= prev)) (PreH7 : (prev <= 2011)) (PreH8 : ((0 : Int) <= pos)) (PreH9 : (pos < 4)) (PreH10 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH11 : ((DigitLower (pos)) <= v)) (PreH12 : (v <= 10)) (PreH13 : ((-1) <= best)) (PreH14 : (best <= 2011)) (PreH15 : (BestScanned y prev pos v best)) (PreH16 : (v = (DigitLower (pos)))) (PreH17 : (digits = (YearDigits (y)))) (PreH18 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH19 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH21 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH23 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH24 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH25 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+  (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "prev" ) )) # Int |-> (prev))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def next_year_safety_wit_72 : Prop :=
   forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) > 2011)) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH3 : (v <= 9)) (PreH4 : (1000 <= y)) (PreH5 : (y <= 9999)) (PreH6 : (1000 <= prev)) (PreH7 : (prev <= 2011)) (PreH8 : ((0 : Int) <= pos)) (PreH9 : (pos < 4)) (PreH10 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH11 : ((DigitLower (pos)) <= v)) (PreH12 : (v <= 10)) (PreH13 : ((-1) <= best)) (PreH14 : (best <= 2011)) (PreH15 : (BestScanned y prev pos v best)) (PreH16 : ((DigitLower (pos)) < v)) (PreH17 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH18 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH19 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH21 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH23 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH24 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH25 : ((Znth 3 digits (0 : Int)) <= 9)) ,
   (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
@@ -1466,7 +1592,21 @@ forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
-noncomputable def next_year_safety_wit_64 : Prop :=
+noncomputable def next_year_safety_wit_73 : Prop :=
+  forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
+forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) > 2011)) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH3 : (v <= 9)) (PreH4 : (1000 <= y)) (PreH5 : (y <= 9999)) (PreH6 : (1000 <= prev)) (PreH7 : (prev <= 2011)) (PreH8 : ((0 : Int) <= pos)) (PreH9 : (pos < 4)) (PreH10 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH11 : ((DigitLower (pos)) <= v)) (PreH12 : (v <= 10)) (PreH13 : ((-1) <= best)) (PreH14 : (best <= 2011)) (PreH15 : (BestScanned y prev pos v best)) (PreH16 : ((DigitLower (pos)) < v)) (PreH17 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH18 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH19 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH21 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH23 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH24 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH25 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+  (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "prev" ) )) # Int |-> (prev))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def next_year_safety_wit_74 : Prop :=
   forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH5 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH6 : (v <= 9)) (PreH7 : (1000 <= y)) (PreH8 : (y <= 9999)) (PreH9 : (1000 <= prev)) (PreH10 : (prev <= 2011)) (PreH11 : ((0 : Int) <= pos)) (PreH12 : (pos < 4)) (PreH13 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH14 : ((DigitLower (pos)) <= v)) (PreH15 : (v <= 10)) (PreH16 : ((-1) <= best)) (PreH17 : (best <= 2011)) (PreH18 : (BestScanned y prev pos v best)) (PreH19 : (v = (DigitLower (pos)))) (PreH20 : (digits = (YearDigits (y)))) (PreH21 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH22 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH24 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH26 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH27 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH28 : ((Znth 3 digits (0 : Int)) <= 9)) ,
   (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
@@ -1480,7 +1620,21 @@ forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
-noncomputable def next_year_safety_wit_65 : Prop :=
+noncomputable def next_year_safety_wit_75 : Prop :=
+  forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
+forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH5 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH6 : (v <= 9)) (PreH7 : (1000 <= y)) (PreH8 : (y <= 9999)) (PreH9 : (1000 <= prev)) (PreH10 : (prev <= 2011)) (PreH11 : ((0 : Int) <= pos)) (PreH12 : (pos < 4)) (PreH13 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH14 : ((DigitLower (pos)) <= v)) (PreH15 : (v <= 10)) (PreH16 : ((-1) <= best)) (PreH17 : (best <= 2011)) (PreH18 : (BestScanned y prev pos v best)) (PreH19 : (v = (DigitLower (pos)))) (PreH20 : (digits = (YearDigits (y)))) (PreH21 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH22 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH24 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH26 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH27 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH28 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+  (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "prev" ) )) # Int |-> (prev))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def next_year_safety_wit_76 : Prop :=
   forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH5 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH6 : (v <= 9)) (PreH7 : (1000 <= y)) (PreH8 : (y <= 9999)) (PreH9 : (1000 <= prev)) (PreH10 : (prev <= 2011)) (PreH11 : ((0 : Int) <= pos)) (PreH12 : (pos < 4)) (PreH13 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH14 : ((DigitLower (pos)) <= v)) (PreH15 : (v <= 10)) (PreH16 : ((-1) <= best)) (PreH17 : (best <= 2011)) (PreH18 : (BestScanned y prev pos v best)) (PreH19 : ((DigitLower (pos)) < v)) (PreH20 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH21 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH22 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH24 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH26 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH27 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH28 : ((Znth 3 digits (0 : Int)) <= 9)) ,
   (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
@@ -1494,7 +1648,21 @@ forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
-noncomputable def next_year_safety_wit_66 : Prop :=
+noncomputable def next_year_safety_wit_77 : Prop :=
+  forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
+forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH5 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH6 : (v <= 9)) (PreH7 : (1000 <= y)) (PreH8 : (y <= 9999)) (PreH9 : (1000 <= prev)) (PreH10 : (prev <= 2011)) (PreH11 : ((0 : Int) <= pos)) (PreH12 : (pos < 4)) (PreH13 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH14 : ((DigitLower (pos)) <= v)) (PreH15 : (v <= 10)) (PreH16 : ((-1) <= best)) (PreH17 : (best <= 2011)) (PreH18 : (BestScanned y prev pos v best)) (PreH19 : ((DigitLower (pos)) < v)) (PreH20 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH21 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH22 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH24 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH26 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH27 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH28 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+  (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (v) (digits)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "prev" ) )) # Int |-> (prev))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "old" ) )) # Int |-> (old))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def next_year_safety_wit_78 : Prop :=
   forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v > 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : (v = (DigitLower (pos)))) (PreH15 : (digits = (YearDigits (y)))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
   (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (old) (digits)))
@@ -1506,7 +1674,19 @@ forall (PreH1 : (v > 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1
   “ ((pos + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (pos + 1)) ”
 
-noncomputable def next_year_safety_wit_67 : Prop :=
+noncomputable def next_year_safety_wit_79 : Prop :=
+  forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
+forall (PreH1 : (v > 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : (v = (DigitLower (pos)))) (PreH15 : (digits = (YearDigits (y)))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+  (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (old) (digits)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "prev" ) )) # Int |-> (prev))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def next_year_safety_wit_80 : Prop :=
   forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v > 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : ((DigitLower (pos)) < v)) (PreH15 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
   (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (old) (digits)))
@@ -1517,6 +1697,18 @@ forall (PreH1 : (v > 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1
 |--
   “ ((pos + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (pos + 1)) ”
+
+noncomputable def next_year_safety_wit_81 : Prop :=
+  forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
+forall (PreH1 : (v > 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : ((DigitLower (pos)) < v)) (PreH15 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
+  (intArray.full ( &( "d" ) ) 4 ((@replace_Znth Int) (pos) (old) (digits)))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "prev" ) )) # Int |-> (prev))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def next_year_entail_wit_1 : Prop :=
   (
@@ -3541,6 +3733,21 @@ forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (retval) ((done ++ (old_out ::
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solver_safety_wit_6 : Prop :=
+  forall (input_years : (List Int)) (years : Int) (n : Int) (out : Int) (done : (List Int)) (old_out : Int) (i : Int) (prev : Int) (retval : Int) ,
+forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (retval) ((done ++ (old_out :: (@List.nil Int))))) (0 : Int)) >= (0 : Int))) (PreH2 : (NextYearResult (Znth i input_years (0 : Int)) prev retval)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (n = ((@Zlength Int) (input_years)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1000 <= (Znth k input_years (0 : Int))) ∧ ((Znth k input_years (0 : Int)) <= 9999)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : (i = ((@Zlength Int) (done)))) (PreH10 : (prev = (PreviousYear (done)))) (PreH11 : (GreedyPrefix input_years done)) ,
+  (intArray.full out (i + 1) ((@replace_Znth Int) (i) (retval) ((done ++ (old_out :: (@List.nil Int))))))
+  ** (intArray.full years n input_years)
+  ** ((( &( "years" ) )) # Ptr |-> (years))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "prev" ) )) # Int |-> ((Znth i ((@replace_Znth Int) (i) (retval) ((done ++ (old_out :: (@List.nil Int))))) (0 : Int))))
+  ** (intArray.missing_i_shape out i i n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (input_years : (List Int)) (years : Int) (n : Int) (out : Int) (done : (List Int)) (i : Int) (prev : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (n = ((@Zlength Int) (input_years)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1000 <= (Znth k input_years (0 : Int))) ∧ ((Znth k input_years (0 : Int)) <= 9999)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (i = ((@Zlength Int) (done)))) (PreH9 : (prev = (PreviousYear (done)))) (PreH10 : (GreedyPrefix input_years done)) ,
   ((( &( "years" ) )) # Ptr |-> (years))
@@ -3994,6 +4201,20 @@ structure VC_Correct : Type where
   proof_of_next_year_safety_wit_65 : next_year_safety_wit_65
   proof_of_next_year_safety_wit_66 : next_year_safety_wit_66
   proof_of_next_year_safety_wit_67 : next_year_safety_wit_67
+  proof_of_next_year_safety_wit_68 : next_year_safety_wit_68
+  proof_of_next_year_safety_wit_69 : next_year_safety_wit_69
+  proof_of_next_year_safety_wit_70 : next_year_safety_wit_70
+  proof_of_next_year_safety_wit_71 : next_year_safety_wit_71
+  proof_of_next_year_safety_wit_72 : next_year_safety_wit_72
+  proof_of_next_year_safety_wit_73 : next_year_safety_wit_73
+  proof_of_next_year_safety_wit_74 : next_year_safety_wit_74
+  proof_of_next_year_safety_wit_75 : next_year_safety_wit_75
+  proof_of_next_year_safety_wit_76 : next_year_safety_wit_76
+  proof_of_next_year_safety_wit_77 : next_year_safety_wit_77
+  proof_of_next_year_safety_wit_78 : next_year_safety_wit_78
+  proof_of_next_year_safety_wit_79 : next_year_safety_wit_79
+  proof_of_next_year_safety_wit_80 : next_year_safety_wit_80
+  proof_of_next_year_safety_wit_81 : next_year_safety_wit_81
   proof_of_next_year_partial_solve_wit_1 : next_year_partial_solve_wit_1
   proof_of_next_year_partial_solve_wit_2 : next_year_partial_solve_wit_2
   proof_of_next_year_partial_solve_wit_3 : next_year_partial_solve_wit_3
@@ -4013,6 +4234,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_4 : solver_safety_wit_4
   proof_of_solver_safety_wit_5 : solver_safety_wit_5
   proof_of_solver_safety_wit_6 : solver_safety_wit_6
+  proof_of_solver_safety_wit_7 : solver_safety_wit_7
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

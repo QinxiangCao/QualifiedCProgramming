@@ -1,8 +1,8 @@
 ; Converted from:
 ; - _CoqProject: -R Rocq/GraphLib GraphLib
-(coq.theory
+(rocq.theory
  (name GraphLib)
- (theories ListLib MaxMinLib SetsClass)
+ (theories Stdlib ListLib MaxMinLib SetsClass)
  (modules (:standard \ directed.dfstree_dfn undirected.bigraph)))
 
 (include_subdirs qualified)

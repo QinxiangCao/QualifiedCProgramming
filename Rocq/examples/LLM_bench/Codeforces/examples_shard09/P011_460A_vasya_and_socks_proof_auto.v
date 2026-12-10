@@ -25,3 +25,12 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_7 : solver_safety_wit_7.
 Proof. Admitted.
 
+Lemma proof_of_solver_safety_wit_8 : solver_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_9 : solver_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_10 : solver_safety_wit_10.
+Proof. Admitted.
+

@@ -16,7 +16,7 @@ theorem proof_of_transpose_safety_wit_3 : SimpleC.EE.LLM_bench.Algorithms.kosara
 theorem proof_of_transpose_safety_wit_4 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_safety_wit_4 := by
   sorry
 
-theorem proof_of_transpose_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_safety_wit_6 := by
+theorem proof_of_transpose_safety_wit_5 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_safety_wit_5 := by
   sorry
 
 theorem proof_of_transpose_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_safety_wit_7 := by
@@ -56,6 +56,18 @@ theorem proof_of_transpose_safety_wit_18 : SimpleC.EE.LLM_bench.Algorithms.kosar
   sorry
 
 theorem proof_of_transpose_safety_wit_19 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_safety_wit_19 := by
+  sorry
+
+theorem proof_of_transpose_safety_wit_20 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_safety_wit_20 := by
+  sorry
+
+theorem proof_of_transpose_safety_wit_21 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_safety_wit_21 := by
+  sorry
+
+theorem proof_of_transpose_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_safety_wit_22 := by
+  sorry
+
+theorem proof_of_transpose_safety_wit_23 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_safety_wit_23 := by
   sorry
 
 theorem proof_of_transpose_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_partial_solve_wit_1 := by
@@ -158,6 +170,24 @@ theorem proof_of_kosaraju_safety_wit_19 : SimpleC.EE.LLM_bench.Algorithms.kosara
   sorry
 
 theorem proof_of_kosaraju_safety_wit_20 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.kosaraju_safety_wit_20 := by
+  sorry
+
+theorem proof_of_kosaraju_safety_wit_21 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.kosaraju_safety_wit_21 := by
+  sorry
+
+theorem proof_of_kosaraju_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.kosaraju_safety_wit_22 := by
+  sorry
+
+theorem proof_of_kosaraju_safety_wit_23 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.kosaraju_safety_wit_23 := by
+  sorry
+
+theorem proof_of_kosaraju_safety_wit_24 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.kosaraju_safety_wit_24 := by
+  sorry
+
+theorem proof_of_kosaraju_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.kosaraju_safety_wit_25 := by
+  sorry
+
+theorem proof_of_kosaraju_safety_wit_26 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.kosaraju_safety_wit_26 := by
   sorry
 
 theorem proof_of_kosaraju_entail_wit_14 : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.kosaraju_entail_wit_14 := by

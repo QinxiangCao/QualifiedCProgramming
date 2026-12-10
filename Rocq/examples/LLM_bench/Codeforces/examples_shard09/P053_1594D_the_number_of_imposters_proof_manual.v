@@ -1175,7 +1175,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_entail_wit_14_3 : solver_entail_wit_14_3.
+Lemma verified_solver_entail_wit_14_3 : solver_entail_wit_14_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists hs ns ts ws cs ks.

@@ -852,6 +852,23 @@ forall (PreH1 : (child <= (0 : Int))) (PreH2 : (data_x = (Znth i data_input (0 :
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def build_safety_wit_9 : Prop :=
+  forall (key_input : (List Int)) (data_input : (List Int)) (key : Int) (data : Int) (n : Int) (S_prefix : (multiset (Int × Int))) (key_written : (List Int)) (data_written : (List Int)) (key_current : (List Int)) (data_current : (List Int)) (data_x : Int) (i : Int) (key_x : Int) (child : Int) ,
+forall (PreH1 : (child <= (0 : Int))) (PreH2 : (data_x = (Znth i data_input (0 : Int)))) (PreH3 : (key_x = (Znth i key_input (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= child)) (PreH9 : (child <= i)) (PreH10 : (((@Zlength Int) (key_input)) = n)) (PreH11 : (((@Zlength Int) (data_input)) = n)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i)) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x)) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x)) ,
+  ((( &( "key" ) )) # Ptr |-> (key))
+  ** ((( &( "data" ) )) # Ptr |-> (data))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full key (i + 1) key_current)
+  ** (intArray.seg key (i + 1) n ((@sublist Int) ((i + 1)) (n) (key_input)))
+  ** (intArray.undef_seg key n heap_capacity)
+  ** (intArray.full data (i + 1) data_current)
+  ** (intArray.seg data (i + 1) n ((@sublist Int) ((i + 1)) (n) (data_input)))
+  ** (intArray.undef_seg data n heap_capacity)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def build_safety_wit_10 : Prop :=
   forall (key_input : (List Int)) (data_input : (List Int)) (key : Int) (data : Int) (n : Int) (S_prefix : (multiset (Int × Int))) (key_written : (List Int)) (data_written : (List Int)) (key_current : (List Int)) (data_current : (List Int)) (data_x : Int) (i : Int) (key_x : Int) (child : Int) (parent : Int) ,
 forall (PreH1 : (data_x = (Znth i data_input (0 : Int)))) (PreH2 : (key_x = (Znth i key_input (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) < child)) (PreH8 : (child <= i)) (PreH9 : ((0 : Int) <= parent)) (PreH10 : (parent < child)) (PreH11 : (parent <= i)) (PreH12 : (parent = (heap_parent (child)))) (PreH13 : ((Znth parent key_current (0 : Int)) <= (Znth child key_current (0 : Int)))) (PreH14 : (((@Zlength Int) (key_input)) = n)) (PreH15 : (((@Zlength Int) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i)) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x)) (PreH18 : (PushResult S_prefix key_current data_current i data_x key_x)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -867,6 +884,23 @@ forall (PreH1 : (data_x = (Znth i data_input (0 : Int)))) (PreH2 : (key_x = (Znt
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def build_safety_wit_11 : Prop :=
+  forall (key_input : (List Int)) (data_input : (List Int)) (key : Int) (data : Int) (n : Int) (S_prefix : (multiset (Int × Int))) (key_written : (List Int)) (data_written : (List Int)) (key_current : (List Int)) (data_current : (List Int)) (data_x : Int) (i : Int) (key_x : Int) (child : Int) (parent : Int) ,
+forall (PreH1 : (data_x = (Znth i data_input (0 : Int)))) (PreH2 : (key_x = (Znth i key_input (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) < child)) (PreH8 : (child <= i)) (PreH9 : ((0 : Int) <= parent)) (PreH10 : (parent < child)) (PreH11 : (parent <= i)) (PreH12 : (parent = (heap_parent (child)))) (PreH13 : ((Znth parent key_current (0 : Int)) <= (Znth child key_current (0 : Int)))) (PreH14 : (((@Zlength Int) (key_input)) = n)) (PreH15 : (((@Zlength Int) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i)) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x)) (PreH18 : (PushResult S_prefix key_current data_current i data_x key_x)) ,
+  ((( &( "key" ) )) # Ptr |-> (key))
+  ** ((( &( "data" ) )) # Ptr |-> (data))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full key (i + 1) key_current)
+  ** (intArray.seg key (i + 1) n ((@sublist Int) ((i + 1)) (n) (key_input)))
+  ** (intArray.undef_seg key n heap_capacity)
+  ** (intArray.full data (i + 1) data_current)
+  ** (intArray.seg data (i + 1) n ((@sublist Int) ((i + 1)) (n) (data_input)))
+  ** (intArray.undef_seg data n heap_capacity)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def build_entail_wit_1 : Prop :=
   forall (key_input : (List Int)) (data_input : (List Int)) (key : Int) (data : Int) (n : Int) ,
@@ -3376,6 +3410,8 @@ structure VC_Correct : Type where
   proof_of_build_safety_wit_7 : build_safety_wit_7
   proof_of_build_safety_wit_8 : build_safety_wit_8
   proof_of_build_safety_wit_9 : build_safety_wit_9
+  proof_of_build_safety_wit_10 : build_safety_wit_10
+  proof_of_build_safety_wit_11 : build_safety_wit_11
   proof_of_build_partial_solve_wit_1 : build_partial_solve_wit_1
   proof_of_build_partial_solve_wit_2 : build_partial_solve_wit_2
   proof_of_build_partial_solve_wit_3 : build_partial_solve_wit_3

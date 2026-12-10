@@ -441,6 +441,18 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= heap_capacity)) (PreH3 : (1 <= i)) (Pre
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def build_safety_wit_4 : Prop :=
+  forall (input : (List Int)) (heap : Int) (n : Int) (S_prefix : (multiset Int)) (i : Int) (x : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= heap_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (x = (Znth i input (0 : Int)))) (PreH6 : (((@Zlength Int) (input)) = n)) (PreH7 : (BuildPrefixState S_prefix input i)) ,
+  (store_heap heap ((@multiset_insert Int) (S_prefix) (x)) (i + 1))
+  ** ((( &( "heap" ) )) # Ptr |-> (heap))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg heap (i + 1) n ((@sublist Int) ((i + 1)) (n) (input)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def build_entail_wit_1 : Prop :=
   forall (input : (List Int)) (heap : Int) (n : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= heap_capacity)) (PreH3 : (((@Zlength Int) (input)) = n)) ,
@@ -1448,6 +1460,20 @@ forall (PreH1 : (multiset_maximum active retval)) (PreH2 : (i > (0 : Int))) (Pre
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
+noncomputable def heap_sort_safety_wit_5 : Prop :=
+  forall (input : (List Int)) (heap : Int) (n : Int) (active : (multiset Int)) (suffix : (List Int)) (i : Int) (retval : Int) ,
+forall (PreH1 : (multiset_maximum active retval)) (PreH2 : (i > (0 : Int))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (((@Zlength Int) (input)) = n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (((@multiset_size Int) (active)) = i)) (PreH9 : (((@Zlength Int) (suffix)) = (n - i))) (PreH10 : (HeapSortState input active suffix)) ,
+  (((heap + ((i - 1) * sizeof(INT)))) # Int |-> (retval))
+  ** (store_heap heap ((@multiset_remove Int) (active) (retval)) (i - 1))
+  ** ((( &( "extracted" ) )) # Int |-> (retval))
+  ** ((( &( "heap" ) )) # Ptr |-> (heap))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg heap i n suffix)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def heap_sort_entail_wit_1 : Prop :=
   (
 forall (input : (List Int)) (heap : Int) (n : Int) ,
@@ -1614,6 +1640,7 @@ structure VC_Correct : Type where
   proof_of_build_safety_wit_1 : build_safety_wit_1
   proof_of_build_safety_wit_2 : build_safety_wit_2
   proof_of_build_safety_wit_3 : build_safety_wit_3
+  proof_of_build_safety_wit_4 : build_safety_wit_4
   proof_of_build_partial_solve_wit_1 : build_partial_solve_wit_1
   proof_of_build_partial_solve_wit_2 : build_partial_solve_wit_2
   proof_of_pop_safety_wit_1 : pop_safety_wit_1
@@ -1651,6 +1678,7 @@ structure VC_Correct : Type where
   proof_of_heap_sort_safety_wit_2 : heap_sort_safety_wit_2
   proof_of_heap_sort_safety_wit_3 : heap_sort_safety_wit_3
   proof_of_heap_sort_safety_wit_4 : heap_sort_safety_wit_4
+  proof_of_heap_sort_safety_wit_5 : heap_sort_safety_wit_5
   proof_of_heap_sort_partial_solve_wit_1 : heap_sort_partial_solve_wit_1
   proof_of_heap_sort_partial_solve_wit_2 : heap_sort_partial_solve_wit_2
   proof_of_heap_sort_partial_solve_wit_3 : heap_sort_partial_solve_wit_3

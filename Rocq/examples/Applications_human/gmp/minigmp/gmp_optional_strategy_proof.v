@@ -1,8 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.Strings.String.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import ZArith Bool List String Psatz.
 From SimpleC.SL Require Import SeparationLogic.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 Import naive_C_Rules.

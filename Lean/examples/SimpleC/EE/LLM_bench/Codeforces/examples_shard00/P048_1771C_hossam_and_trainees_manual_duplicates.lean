@@ -84,8 +84,9 @@ theorem proof_of_solver_entail_wit_14_split_goal_spatial : solver_entail_wit_14_
   intro a n_pre prime_data composite_data sorted count pc ok PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   sep_apply (intArray.full_to_undef_full (&("primes")) pc prime_data)
   sep_apply (intArray.undef_full_to_undef_seg (&("primes")) pc)
-  simpa only [Int.zero_mul, Int.add_zero, Int.sub_zero] using
-    intArray.undef_seg_merge_to_undef_full (&("primes")) 0 pc 4000 ⟨PreH7, by omega⟩
+  sep_apply (intArray.undef_seg_merge_to_undef_full (&("primes")) 0 pc 4000 ⟨by omega,by omega⟩)
+  simp only [zero_mul,add_zero,sub_zero]
+  exact fun _ h => h
 
 theorem proof_of_solver_entail_wit_14 : solver_entail_wit_14 := by
   unfold solver_entail_wit_14

@@ -31,7 +31,7 @@ Proof.
   - Goal_apply proof_of_slow_sub_safety_wit_2_split_goal_2.
 Qed.
 
-Lemma proof_of_slow_sub_safety_wit_3_split_goal_1 : slow_sub_safety_wit_3_split_goal_1.
+Lemma proof_of_slow_sub_safety_wit_4_split_goal_1 : slow_sub_safety_wit_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold store_pos_int_pair.
@@ -45,16 +45,16 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_slow_sub_safety_wit_3_split_goal_2 : slow_sub_safety_wit_3_split_goal_2.
+Lemma proof_of_slow_sub_safety_wit_4_split_goal_2 : slow_sub_safety_wit_4_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_slow_sub_safety_wit_3 : slow_sub_safety_wit_3.
+Lemma proof_of_slow_sub_safety_wit_4 : slow_sub_safety_wit_4.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_slow_sub_safety_wit_3_split_goal_1.
-  - Goal_apply proof_of_slow_sub_safety_wit_3_split_goal_2.
+  - Goal_apply proof_of_slow_sub_safety_wit_4_split_goal_1.
+  - Goal_apply proof_of_slow_sub_safety_wit_4_split_goal_2.
 Qed.
 
 Lemma proof_of_slow_sub_return_wit_1_split_goal_spatial : slow_sub_return_wit_1_split_goal_spatial.

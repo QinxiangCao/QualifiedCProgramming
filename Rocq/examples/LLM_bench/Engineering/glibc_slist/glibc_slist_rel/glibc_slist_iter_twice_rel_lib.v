@@ -1,9 +1,6 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Strings.String.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import ZArith Bool String List.
+From Corelib Require Import RelationClasses.
+From Stdlib Require Import Lia.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 Local Open Scope Z_scope.
 Local Open Scope sets.

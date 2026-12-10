@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -38,7 +36,7 @@ Definition PaintScanState
   (forall j, 0 <= j < i ->
     Znth j a 0 = x \/ (y <> -1 /\ Znth j a 0 = y)).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma sublist_snoc_at_index__scan_transitions :
   forall (a : list Z) i,
     0 <= i < Zlength a ->

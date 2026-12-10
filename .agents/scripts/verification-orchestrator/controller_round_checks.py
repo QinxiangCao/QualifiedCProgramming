@@ -41,6 +41,12 @@ def debug_manual_errors(state: dict, task: dict) -> list[str]:
     debug = attempt_paths(state, task)["debug_manual"]
     raw = _snapshot_text(_lexical_regular_file_snapshot(root=root, relative=source, label="canonical manual"), label="canonical manual")
     copied = _snapshot_text(_lexical_regular_file_snapshot(root=root, relative=debug.relative_to(root).as_posix(), label="debug manual"), label="debug manual")
+    if state.get("backend") == "isabelle":
+        from isabelle_backend.tooling import source_parser
+        parser = source_parser()
+        if [t[0] for t in parser.tokens(raw)] != [t[0] for t in parser.tokens(copied) if t[0] != "print_state"]:
+            return ["Isabelle debug manual may only add print_state commands"]
+        return []
     if _manual_signature(raw) != _manual_signature(copied):
         return ["VC debug manual may only add Show commands inside proof bodies"]
     return []
@@ -60,7 +66,11 @@ def _annotation_obligations(state: dict) -> dict:
     )
     if snapshot.get("state") == "missing":
         return manual
-    automatic = manual_vc_index(_snapshot_text(snapshot, label="current generated auto proof"))
+    if state.get("backend") == "isabelle":
+        from isabelle_backend.tooling import manual_index
+        automatic = manual_index(Path(state["main_root"]) / state["target_files"]["proof_auto_file"], role="primary-auto")
+    else:
+        automatic = manual_vc_index(_snapshot_text(snapshot, label="current generated auto proof"))
     return {**manual, "by_name": {**automatic["by_name"], **manual["by_name"]}}
 
 
@@ -82,6 +92,12 @@ def annotation_accept(state: dict, task: dict) -> dict:
     if errors:
         return _failure(errors)
     files = {role: target[role] for role in ("c_file", "formal_case_lib", *GENERATED_KEYS)}
+    if state.get("backend") == "isabelle":
+        from isabelle_backend.generation import publication_targets
+        files.update(publication_targets(state))
+        from isabelle_backend.tooling import annotation_paths
+        files.update({f"annotation_source_{i}":path.relative_to(root).as_posix()
+                      for i,path in enumerate(annotation_paths(state))})
     checked_inputs = file_contents(root, files)
     library = library_check(state, task)
     if library["status"] != "passed":
@@ -92,8 +108,13 @@ def annotation_accept(state: dict, task: dict) -> dict:
     if file_contents(root, files) != checked_inputs:
         return _failure(["annotation inputs changed before acceptance"])
     record = state.get("spec_freeze")
-    if record and record["baseline"] is None:
+    if record and (record["baseline"] is None or state.get("backend") == "isabelle"):
         record["baseline"] = extract_spec_surface(root / target["c_file"], root / target["formal_case_lib"])
+        if state.get("backend") == "isabelle":
+            from spec_freeze import isabelle_annotation_entries
+            from isabelle_backend.tooling import annotation_paths
+            record["isabelle_annotations"] = {str(path):isabelle_annotation_entries(path)
+                                               for path in annotation_paths(state)}
     return {"status": "passed"}
 
 
@@ -106,6 +127,15 @@ def vc_accept(state: dict, task: dict) -> dict:
     for group in groups:
         if len(group["witnesses"]) > state["max_witnesses_per_group"]:
             errors.append(f"group {group['id']} exceeds the witness limit")
-        if group["helpers"] and not _formal_case_lib_is_active(state):
-            errors.append("helpers require an active case library")
+        if group["helpers"]:
+            if state.get("backend") == "isabelle":
+                # Isabelle helpers have a separate controller-created theory.
+                # validate_group enforces its seed imports, lemma-only surface,
+                # owner suffix and completed proofs; kernel acceptance audits
+                # all its facts. The case library remains read-only.
+                suffix = group["helper_namespace"]["suffix"]
+                if any(not helper["name"].endswith(suffix) for helper in group["helpers"]):
+                    errors.append("Isabelle helper is outside its controlled group namespace")
+            elif not _formal_case_lib_is_active(state):
+                errors.append("helpers require an active case library")
     return _failure(errors) if errors else {"status": "passed"}

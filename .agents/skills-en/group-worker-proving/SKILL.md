@@ -5,6 +5,8 @@ description: Use after a group-worker receives a controller-claimed group_worker
 
 # Group Worker Proving
 
+When the handoff backend is `isabelle`, first read [Isabelle backend conventions](../../docs/isabelle-backend-en.md) completely. Its artifact, syntax and tool conventions replace Rocq-specific instructions; ownership and report contracts remain unchanged.
+
 ## Role boundary
 
 Use only the current claim/handoff, this skill, and its linked documents. Do not read the orchestrator or another role's skill, rely on a parent transcript, read or wait for a sibling group, dispatch another group, or perform merge, parent verify, or annotation retry.

@@ -188,16 +188,17 @@ Proof.
 Qed.
 
 
-Lemma proof_of_decide_entail_wit_5_split_goal_1 : decide_entail_wit_5_split_goal_1.
+Lemma verified_decide_entail_wit_5 : decide_entail_wit_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (Z.eq_dec x i) as [Heq | Hne].
-  - subst x. assumption.
-  - apply PreH5. lia.
-Qed.
-
-Lemma proof_of_decide_entail_wit_5 : decide_entail_wit_5.
-Proof.
-  aggressive_pre_process.
-  pose proof (@proof_of_decide_entail_wit_5_split_goal_1 F original_count snap ranks logical_dl n live cap i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16) as Hinstantiated. Goal_apply Hinstantiated.
+  split_pure_spatial.
+  - unfold solver_state, sat_header_rep, var_header_rep, clause_header_rep,
+      unconstrained_Assignment, solver_arrays_rep, variable_arrays_rep.
+    Exists v_data cl_data.
+    pre_process_default.
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    intros x Hx.
+    destruct (Z.eq_dec x i) as [Heq | Hne].
+    + subst x. assumption.
+    + apply PreH5. lia.
 Qed.

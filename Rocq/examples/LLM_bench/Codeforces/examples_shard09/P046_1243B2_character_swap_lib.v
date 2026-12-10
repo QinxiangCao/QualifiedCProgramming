@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -86,7 +84,7 @@ Definition RepairState
   SwapTrace source target s t ops /\
   0 <= Zlength ops <= 2 * i.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma zlength_replace_znth__count_invariants :
   forall {A : Type} (l : list A) (n : Z) (v : A),
     Zlength (replace_Znth n v l) = Zlength l.

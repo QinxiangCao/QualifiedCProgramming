@@ -43,6 +43,21 @@ Proof. Admitted.
 Lemma proof_of_feasible_safety_wit_13 : feasible_safety_wit_13.
 Proof. Admitted.
 
+Lemma proof_of_feasible_safety_wit_14 : feasible_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_feasible_safety_wit_15 : feasible_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_feasible_safety_wit_16 : feasible_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_feasible_safety_wit_17 : feasible_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_feasible_safety_wit_18 : feasible_safety_wit_18.
+Proof. Admitted.
+
 Lemma proof_of_feasible_partial_solve_wit_1 : feasible_partial_solve_wit_1.
 Proof. Admitted.
 

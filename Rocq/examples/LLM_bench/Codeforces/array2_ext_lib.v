@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import ZArith List Psatz.
 From AUXLib Require Import ListLib.
 From SimpleC.SL Require Import SeparationLogic.
 

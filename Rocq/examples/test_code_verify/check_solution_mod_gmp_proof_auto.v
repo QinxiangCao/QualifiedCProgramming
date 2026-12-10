@@ -72,6 +72,18 @@ Proof. Admitted.
 Lemma proof_of_check_solution_mod_gmp_safety_wit_22 : check_solution_mod_gmp_safety_wit_22.
 Proof. Admitted.
 
+Lemma proof_of_check_solution_mod_gmp_safety_wit_23 : check_solution_mod_gmp_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_check_solution_mod_gmp_safety_wit_24 : check_solution_mod_gmp_safety_wit_24.
+Proof. Admitted.
+
+Lemma proof_of_check_solution_mod_gmp_safety_wit_25 : check_solution_mod_gmp_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_check_solution_mod_gmp_safety_wit_26 : check_solution_mod_gmp_safety_wit_26.
+Proof. Admitted.
+
 Lemma proof_of_check_solution_mod_gmp_entail_wit_2_1 : check_solution_mod_gmp_entail_wit_2_1.
 Proof. Admitted.
 

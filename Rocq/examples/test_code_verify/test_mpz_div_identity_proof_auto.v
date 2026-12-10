@@ -1,0 +1,118 @@
+From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.test_code_verify Require Import test_mpz_div_identity_goal.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Require Import SimpleC.EE.test_code_verify.di_lib.
+Local Open Scope sac.
+
+Lemma proof_of_check_mpz_div_identity_safety_wit_1 : check_mpz_div_identity_safety_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_safety_wit_2 : check_mpz_div_identity_safety_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_safety_wit_3 : check_mpz_div_identity_safety_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_safety_wit_4 : check_mpz_div_identity_safety_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_safety_wit_5 : check_mpz_div_identity_safety_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_safety_wit_6 : check_mpz_div_identity_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_partial_solve_wit_1 : check_mpz_div_identity_partial_solve_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_partial_solve_wit_2 : check_mpz_div_identity_partial_solve_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_partial_solve_wit_3 : check_mpz_div_identity_partial_solve_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_partial_solve_wit_4 : check_mpz_div_identity_partial_solve_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_partial_solve_wit_5 : check_mpz_div_identity_partial_solve_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_partial_solve_wit_6 : check_mpz_div_identity_partial_solve_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_partial_solve_wit_7 : check_mpz_div_identity_partial_solve_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_partial_solve_wit_8 : check_mpz_div_identity_partial_solve_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_partial_solve_wit_9 : check_mpz_div_identity_partial_solve_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_partial_solve_wit_10 : check_mpz_div_identity_partial_solve_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_partial_solve_wit_11 : check_mpz_div_identity_partial_solve_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_safety_wit_1 : test_mpz_div_identity_safety_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_safety_wit_2 : test_mpz_div_identity_safety_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_1 : test_mpz_div_identity_partial_solve_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_2 : test_mpz_div_identity_partial_solve_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_3 : test_mpz_div_identity_partial_solve_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_4 : test_mpz_div_identity_partial_solve_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_5 : test_mpz_div_identity_partial_solve_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_6 : test_mpz_div_identity_partial_solve_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_7 : test_mpz_div_identity_partial_solve_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_8 : test_mpz_div_identity_partial_solve_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_9 : test_mpz_div_identity_partial_solve_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_10 : test_mpz_div_identity_partial_solve_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_11 : test_mpz_div_identity_partial_solve_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_12 : test_mpz_div_identity_partial_solve_wit_12.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_13 : test_mpz_div_identity_partial_solve_wit_13.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_14 : test_mpz_div_identity_partial_solve_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_15 : test_mpz_div_identity_partial_solve_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_16 : test_mpz_div_identity_partial_solve_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_17 : test_mpz_div_identity_partial_solve_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_partial_solve_wit_18 : test_mpz_div_identity_partial_solve_wit_18.
+Proof. Admitted.
+

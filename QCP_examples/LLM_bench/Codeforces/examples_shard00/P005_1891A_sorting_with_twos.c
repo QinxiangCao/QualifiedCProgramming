@@ -14,6 +14,7 @@
       (SortingWithTwosPrefix : list Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P005_1891A_sorting_with_twos_lib */
+/*@ Import Isabelle imports P005_1891A_sorting_with_twos_lib */
 /* QCP_INSERT_END:P005_1891A_sorting_with_twos.support */
 
 static int is_power_of_two(int x)

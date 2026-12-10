@@ -29,7 +29,7 @@ Proof.
   Goal_apply proof_of_stock_init_storage_entail_wit_2_split_goal_1.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_70_split_goal_1 : maximum_profit_safety_wit_70_split_goal_1.
+Lemma proof_of_maximum_profit_safety_wit_78_split_goal_1 : maximum_profit_safety_wit_78_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hqueue : Legacy.StockSellQueueExpiring dp_l queue_l source_day
@@ -45,7 +45,7 @@ Proof.
     dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_70_split_goal_2 : maximum_profit_safety_wit_70_split_goal_2.
+Lemma proof_of_maximum_profit_safety_wit_78_split_goal_2 : maximum_profit_safety_wit_78_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hqueue : Legacy.StockSellQueueExpiring dp_l queue_l source_day
@@ -61,14 +61,14 @@ Proof.
     dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_70 : maximum_profit_safety_wit_70.
+Lemma proof_of_maximum_profit_safety_wit_78 : maximum_profit_safety_wit_78.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_maximum_profit_safety_wit_70_split_goal_1.
-  - Goal_apply proof_of_maximum_profit_safety_wit_70_split_goal_2.
+  - Goal_apply proof_of_maximum_profit_safety_wit_78_split_goal_1.
+  - Goal_apply proof_of_maximum_profit_safety_wit_78_split_goal_2.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_80_split_goal_1 : maximum_profit_safety_wit_80_split_goal_1.
+Lemma proof_of_maximum_profit_safety_wit_89_split_goal_1 : maximum_profit_safety_wit_89_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hshape : Legacy.StockTableShape dp_l days max_stock).
@@ -79,7 +79,7 @@ Proof.
   dump_pre_spatial; nia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_80_split_goal_2 : maximum_profit_safety_wit_80_split_goal_2.
+Lemma proof_of_maximum_profit_safety_wit_89_split_goal_2 : maximum_profit_safety_wit_89_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hshape : Legacy.StockTableShape dp_l days max_stock).
@@ -90,14 +90,14 @@ Proof.
   dump_pre_spatial; nia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_80 : maximum_profit_safety_wit_80.
+Lemma proof_of_maximum_profit_safety_wit_89 : maximum_profit_safety_wit_89.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_maximum_profit_safety_wit_80_split_goal_1.
-  - Goal_apply proof_of_maximum_profit_safety_wit_80_split_goal_2.
+  - Goal_apply proof_of_maximum_profit_safety_wit_89_split_goal_1.
+  - Goal_apply proof_of_maximum_profit_safety_wit_89_split_goal_2.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_88_split_goal_1 : maximum_profit_safety_wit_88_split_goal_1.
+Lemma proof_of_maximum_profit_safety_wit_97_split_goal_1 : maximum_profit_safety_wit_97_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hshape : Legacy.StockTableShape dp_l days max_stock).
@@ -108,7 +108,7 @@ Proof.
   dump_pre_spatial; nia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_88_split_goal_2 : maximum_profit_safety_wit_88_split_goal_2.
+Lemma proof_of_maximum_profit_safety_wit_97_split_goal_2 : maximum_profit_safety_wit_97_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hshape : Legacy.StockTableShape dp_l days max_stock).
@@ -119,14 +119,14 @@ Proof.
   dump_pre_spatial; nia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_88 : maximum_profit_safety_wit_88.
+Lemma proof_of_maximum_profit_safety_wit_97 : maximum_profit_safety_wit_97.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_maximum_profit_safety_wit_88_split_goal_1.
-  - Goal_apply proof_of_maximum_profit_safety_wit_88_split_goal_2.
+  - Goal_apply proof_of_maximum_profit_safety_wit_97_split_goal_1.
+  - Goal_apply proof_of_maximum_profit_safety_wit_97_split_goal_2.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_96_split_goal_1 : maximum_profit_safety_wit_96_split_goal_1.
+Lemma proof_of_maximum_profit_safety_wit_105_split_goal_1 : maximum_profit_safety_wit_105_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hshape : Legacy.StockTableShape dp_l days max_stock).
@@ -137,7 +137,7 @@ Proof.
   dump_pre_spatial; nia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_96_split_goal_2 : maximum_profit_safety_wit_96_split_goal_2.
+Lemma proof_of_maximum_profit_safety_wit_105_split_goal_2 : maximum_profit_safety_wit_105_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hshape : Legacy.StockTableShape dp_l days max_stock).
@@ -148,14 +148,14 @@ Proof.
   dump_pre_spatial; nia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_96 : maximum_profit_safety_wit_96.
+Lemma proof_of_maximum_profit_safety_wit_105 : maximum_profit_safety_wit_105.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_maximum_profit_safety_wit_96_split_goal_1.
-  - Goal_apply proof_of_maximum_profit_safety_wit_96_split_goal_2.
+  - Goal_apply proof_of_maximum_profit_safety_wit_105_split_goal_1.
+  - Goal_apply proof_of_maximum_profit_safety_wit_105_split_goal_2.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_109_split_goal_1 : maximum_profit_safety_wit_109_split_goal_1.
+Lemma proof_of_maximum_profit_safety_wit_121_split_goal_1 : maximum_profit_safety_wit_121_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hshape : Legacy.StockTableShape dp_l days max_stock).
@@ -166,7 +166,7 @@ Proof.
   dump_pre_spatial; nia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_109_split_goal_2 : maximum_profit_safety_wit_109_split_goal_2.
+Lemma proof_of_maximum_profit_safety_wit_121_split_goal_2 : maximum_profit_safety_wit_121_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hshape : Legacy.StockTableShape dp_l days max_stock).
@@ -177,14 +177,14 @@ Proof.
   dump_pre_spatial; nia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_109 : maximum_profit_safety_wit_109.
+Lemma proof_of_maximum_profit_safety_wit_121 : maximum_profit_safety_wit_121.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_maximum_profit_safety_wit_109_split_goal_1.
-  - Goal_apply proof_of_maximum_profit_safety_wit_109_split_goal_2.
+  - Goal_apply proof_of_maximum_profit_safety_wit_121_split_goal_1.
+  - Goal_apply proof_of_maximum_profit_safety_wit_121_split_goal_2.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_111_split_goal_1 : maximum_profit_safety_wit_111_split_goal_1.
+Lemma proof_of_maximum_profit_safety_wit_123_split_goal_1 : maximum_profit_safety_wit_123_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hshape : Legacy.StockTableShape dp_l days max_stock).
@@ -195,7 +195,7 @@ Proof.
   dump_pre_spatial; nia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_111_split_goal_2 : maximum_profit_safety_wit_111_split_goal_2.
+Lemma proof_of_maximum_profit_safety_wit_123_split_goal_2 : maximum_profit_safety_wit_123_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hshape : Legacy.StockTableShape dp_l days max_stock).
@@ -206,14 +206,14 @@ Proof.
   dump_pre_spatial; nia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_111 : maximum_profit_safety_wit_111.
+Lemma proof_of_maximum_profit_safety_wit_123 : maximum_profit_safety_wit_123.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_maximum_profit_safety_wit_111_split_goal_1.
-  - Goal_apply proof_of_maximum_profit_safety_wit_111_split_goal_2.
+  - Goal_apply proof_of_maximum_profit_safety_wit_123_split_goal_1.
+  - Goal_apply proof_of_maximum_profit_safety_wit_123_split_goal_2.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_129_split_goal_1 : maximum_profit_safety_wit_129_split_goal_1.
+Lemma proof_of_maximum_profit_safety_wit_144_split_goal_1 : maximum_profit_safety_wit_144_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hqueue : Legacy.StockBuyQueueExpiring dp_l queue_l source_day ask_price
@@ -229,7 +229,7 @@ Proof.
     dump_pre_spatial; int_auto; lia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_129_split_goal_2 : maximum_profit_safety_wit_129_split_goal_2.
+Lemma proof_of_maximum_profit_safety_wit_144_split_goal_2 : maximum_profit_safety_wit_144_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hqueue : Legacy.StockBuyQueueExpiring dp_l queue_l source_day ask_price
@@ -245,68 +245,18 @@ Proof.
     dump_pre_spatial; int_auto; lia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_129 : maximum_profit_safety_wit_129.
+Lemma proof_of_maximum_profit_safety_wit_144 : maximum_profit_safety_wit_144.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_maximum_profit_safety_wit_129_split_goal_1.
-  - Goal_apply proof_of_maximum_profit_safety_wit_129_split_goal_2.
-Qed.
-
-Lemma proof_of_maximum_profit_safety_wit_139_split_goal_1 : maximum_profit_safety_wit_139_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (stock_cell_bounded__buy_safety dp_l days max_stock source_day
-    (j - 1) inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
-    ltac:(assumption) ltac:(lia) ltac:(lia)) as Hcell.
-  dump_pre_spatial; int_auto; nia.
-Qed.
-
-Lemma proof_of_maximum_profit_safety_wit_139_split_goal_2 : maximum_profit_safety_wit_139_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (stock_cell_bounded__buy_safety dp_l days max_stock source_day
-    (j - 1) inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
-    ltac:(assumption) ltac:(lia) ltac:(lia)) as Hcell.
-  dump_pre_spatial; int_auto; nia.
-Qed.
-
-Lemma proof_of_maximum_profit_safety_wit_139 : maximum_profit_safety_wit_139.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_maximum_profit_safety_wit_139_split_goal_1.
-  - Goal_apply proof_of_maximum_profit_safety_wit_139_split_goal_2.
-Qed.
-
-Lemma proof_of_maximum_profit_safety_wit_147_split_goal_1 : maximum_profit_safety_wit_147_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (stock_cell_bounded__buy_safety dp_l days max_stock source_day
-    (j - 1) inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
-    ltac:(assumption) ltac:(lia) ltac:(lia)) as Hcell.
-  dump_pre_spatial; int_auto; nia.
-Qed.
-
-Lemma proof_of_maximum_profit_safety_wit_147_split_goal_2 : maximum_profit_safety_wit_147_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (stock_cell_bounded__buy_safety dp_l days max_stock source_day
-    (j - 1) inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
-    ltac:(assumption) ltac:(lia) ltac:(lia)) as Hcell.
-  dump_pre_spatial; int_auto; nia.
-Qed.
-
-Lemma proof_of_maximum_profit_safety_wit_147 : maximum_profit_safety_wit_147.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_maximum_profit_safety_wit_147_split_goal_1.
-  - Goal_apply proof_of_maximum_profit_safety_wit_147_split_goal_2.
+  - Goal_apply proof_of_maximum_profit_safety_wit_144_split_goal_1.
+  - Goal_apply proof_of_maximum_profit_safety_wit_144_split_goal_2.
 Qed.
 
 Lemma proof_of_maximum_profit_safety_wit_155_split_goal_1 : maximum_profit_safety_wit_155_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (stock_cell_bounded__buy_safety dp_l days max_stock source_day
-    last_index inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    (j - 1) inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
     ltac:(assumption) ltac:(lia) ltac:(lia)) as Hcell.
   dump_pre_spatial; int_auto; nia.
 Qed.
@@ -315,7 +265,7 @@ Lemma proof_of_maximum_profit_safety_wit_155_split_goal_2 : maximum_profit_safet
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (stock_cell_bounded__buy_safety dp_l days max_stock source_day
-    last_index inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    (j - 1) inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
     ltac:(assumption) ltac:(lia) ltac:(lia)) as Hcell.
   dump_pre_spatial; int_auto; nia.
 Qed.
@@ -327,54 +277,104 @@ Proof.
   - Goal_apply proof_of_maximum_profit_safety_wit_155_split_goal_2.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_168_split_goal_1 : maximum_profit_safety_wit_168_split_goal_1.
+Lemma proof_of_maximum_profit_safety_wit_163_split_goal_1 : maximum_profit_safety_wit_163_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (stock_cell_bounded__buy_safety dp_l days max_stock source_day
-    best_index inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    (j - 1) inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
     ltac:(assumption) ltac:(lia) ltac:(lia)) as Hcell.
   dump_pre_spatial; int_auto; nia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_168_split_goal_2 : maximum_profit_safety_wit_168_split_goal_2.
+Lemma proof_of_maximum_profit_safety_wit_163_split_goal_2 : maximum_profit_safety_wit_163_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (stock_cell_bounded__buy_safety dp_l days max_stock source_day
-    best_index inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    (j - 1) inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
     ltac:(assumption) ltac:(lia) ltac:(lia)) as Hcell.
   dump_pre_spatial; int_auto; nia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_168 : maximum_profit_safety_wit_168.
+Lemma proof_of_maximum_profit_safety_wit_163 : maximum_profit_safety_wit_163.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_maximum_profit_safety_wit_168_split_goal_1.
-  - Goal_apply proof_of_maximum_profit_safety_wit_168_split_goal_2.
+  - Goal_apply proof_of_maximum_profit_safety_wit_163_split_goal_1.
+  - Goal_apply proof_of_maximum_profit_safety_wit_163_split_goal_2.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_170_split_goal_1 : maximum_profit_safety_wit_170_split_goal_1.
+Lemma proof_of_maximum_profit_safety_wit_171_split_goal_1 : maximum_profit_safety_wit_171_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (stock_cell_bounded__buy_safety dp_l days max_stock source_day
-    best_index inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    last_index inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
     ltac:(assumption) ltac:(lia) ltac:(lia)) as Hcell.
   dump_pre_spatial; int_auto; nia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_170_split_goal_2 : maximum_profit_safety_wit_170_split_goal_2.
+Lemma proof_of_maximum_profit_safety_wit_171_split_goal_2 : maximum_profit_safety_wit_171_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (stock_cell_bounded__buy_safety dp_l days max_stock source_day
-    best_index inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    last_index inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
     ltac:(assumption) ltac:(lia) ltac:(lia)) as Hcell.
   dump_pre_spatial; int_auto; nia.
 Qed.
 
-Lemma proof_of_maximum_profit_safety_wit_170 : maximum_profit_safety_wit_170.
+Lemma proof_of_maximum_profit_safety_wit_171 : maximum_profit_safety_wit_171.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_maximum_profit_safety_wit_170_split_goal_1.
-  - Goal_apply proof_of_maximum_profit_safety_wit_170_split_goal_2.
+  - Goal_apply proof_of_maximum_profit_safety_wit_171_split_goal_1.
+  - Goal_apply proof_of_maximum_profit_safety_wit_171_split_goal_2.
+Qed.
+
+Lemma proof_of_maximum_profit_safety_wit_187_split_goal_1 : maximum_profit_safety_wit_187_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (stock_cell_bounded__buy_safety dp_l days max_stock source_day
+    best_index inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(lia) ltac:(lia)) as Hcell.
+  dump_pre_spatial; int_auto; nia.
+Qed.
+
+Lemma proof_of_maximum_profit_safety_wit_187_split_goal_2 : maximum_profit_safety_wit_187_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (stock_cell_bounded__buy_safety dp_l days max_stock source_day
+    best_index inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(lia) ltac:(lia)) as Hcell.
+  dump_pre_spatial; int_auto; nia.
+Qed.
+
+Lemma proof_of_maximum_profit_safety_wit_187 : maximum_profit_safety_wit_187.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_maximum_profit_safety_wit_187_split_goal_1.
+  - Goal_apply proof_of_maximum_profit_safety_wit_187_split_goal_2.
+Qed.
+
+Lemma proof_of_maximum_profit_safety_wit_189_split_goal_1 : maximum_profit_safety_wit_189_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (stock_cell_bounded__buy_safety dp_l days max_stock source_day
+    best_index inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(lia) ltac:(lia)) as Hcell.
+  dump_pre_spatial; int_auto; nia.
+Qed.
+
+Lemma proof_of_maximum_profit_safety_wit_189_split_goal_2 : maximum_profit_safety_wit_189_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (stock_cell_bounded__buy_safety dp_l days max_stock source_day
+    best_index inhabitant ltac:(assumption) ltac:(assumption) ltac:(assumption)
+    ltac:(assumption) ltac:(lia) ltac:(lia)) as Hcell.
+  dump_pre_spatial; int_auto; nia.
+Qed.
+
+Lemma proof_of_maximum_profit_safety_wit_189 : maximum_profit_safety_wit_189.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_maximum_profit_safety_wit_189_split_goal_1.
+  - Goal_apply proof_of_maximum_profit_safety_wit_189_split_goal_2.
 Qed.
 
 Lemma proof_of_maximum_profit_entail_wit_1_split_goal_spatial : maximum_profit_entail_wit_1_split_goal_spatial.

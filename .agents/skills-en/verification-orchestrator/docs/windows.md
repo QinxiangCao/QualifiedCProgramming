@@ -61,7 +61,7 @@ actions again. Logs and timing are diagnostic and do not change acceptance resul
 uv run --frozen --python 3.12 python -m pytest .agents/scripts/tests -q
 ```
 
-**Native Windows validation of this refactor is not complete.** Linux tests and mocks do not replace
+Windows validation requires native tools. Linux tests and mocks do not replace
 native results. Sharing-violation and junction fixtures run only on Windows; run real Coq/Dune/Make
 smokes when the tools are available.
 

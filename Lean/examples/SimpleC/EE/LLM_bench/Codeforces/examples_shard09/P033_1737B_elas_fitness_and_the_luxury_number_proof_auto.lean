@@ -61,6 +61,15 @@ theorem proof_of_count_upto_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.exam
 theorem proof_of_count_upto_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_goal.count_upto_safety_wit_14 := by
   sorry
 
+theorem proof_of_count_upto_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_goal.count_upto_safety_wit_15 := by
+  sorry
+
+theorem proof_of_count_upto_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_goal.count_upto_safety_wit_16 := by
+  sorry
+
+theorem proof_of_count_upto_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_goal.count_upto_safety_wit_17 := by
+  sorry
+
 theorem proof_of_count_upto_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_goal.count_upto_partial_solve_wit_1 := by
   sorry
 

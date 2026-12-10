@@ -19,16 +19,16 @@ theorem proof_of_solve_safety_wit_4 : SimpleC.EE.LLM_bench.Algorithms.sightseein
 theorem proof_of_solve_safety_wit_5 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_5 := by
   sorry
 
-theorem proof_of_solve_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_7 := by
+theorem proof_of_solve_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_6 := by
   sorry
 
-theorem proof_of_solve_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_9 := by
+theorem proof_of_solve_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_8 := by
   sorry
 
-theorem proof_of_solve_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_11 := by
+theorem proof_of_solve_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_10 := by
   sorry
 
-theorem proof_of_solve_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_13 := by
+theorem proof_of_solve_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_12 := by
   sorry
 
 theorem proof_of_solve_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_14 := by
@@ -55,13 +55,13 @@ theorem proof_of_solve_safety_wit_20 : SimpleC.EE.LLM_bench.Algorithms.sightseei
 theorem proof_of_solve_safety_wit_21 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_21 := by
   sorry
 
+theorem proof_of_solve_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_22 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_23 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_23 := by
+  sorry
+
 theorem proof_of_solve_safety_wit_24 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_24 := by
-  sorry
-
-theorem proof_of_solve_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_25 := by
-  sorry
-
-theorem proof_of_solve_safety_wit_26 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_26 := by
   sorry
 
 theorem proof_of_solve_safety_wit_27 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_27 := by
@@ -100,6 +100,9 @@ theorem proof_of_solve_safety_wit_37 : SimpleC.EE.LLM_bench.Algorithms.sightseei
 theorem proof_of_solve_safety_wit_38 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_38 := by
   sorry
 
+theorem proof_of_solve_safety_wit_39 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_39 := by
+  sorry
+
 theorem proof_of_solve_safety_wit_40 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_40 := by
   sorry
 
@@ -127,6 +130,9 @@ theorem proof_of_solve_safety_wit_48 : SimpleC.EE.LLM_bench.Algorithms.sightseei
 theorem proof_of_solve_safety_wit_49 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_49 := by
   sorry
 
+theorem proof_of_solve_safety_wit_50 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_50 := by
+  sorry
+
 theorem proof_of_solve_safety_wit_51 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_51 := by
   sorry
 
@@ -145,9 +151,6 @@ theorem proof_of_solve_safety_wit_55 : SimpleC.EE.LLM_bench.Algorithms.sightseei
 theorem proof_of_solve_safety_wit_56 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_56 := by
   sorry
 
-theorem proof_of_solve_safety_wit_57 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_57 := by
-  sorry
-
 theorem proof_of_solve_safety_wit_58 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_58 := by
   sorry
 
@@ -157,10 +160,13 @@ theorem proof_of_solve_safety_wit_59 : SimpleC.EE.LLM_bench.Algorithms.sightseei
 theorem proof_of_solve_safety_wit_60 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_60 := by
   sorry
 
-theorem proof_of_solve_safety_wit_61 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_61 := by
+theorem proof_of_solve_safety_wit_62 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_62 := by
   sorry
 
-theorem proof_of_solve_safety_wit_62 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_62 := by
+theorem proof_of_solve_safety_wit_63 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_63 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_64 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_64 := by
   sorry
 
 theorem proof_of_solve_safety_wit_65 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_65 := by
@@ -170,6 +176,39 @@ theorem proof_of_solve_safety_wit_66 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   sorry
 
 theorem proof_of_solve_safety_wit_67 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_67 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_68 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_68 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_69 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_69 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_70 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_70 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_71 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_71 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_72 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_72 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_73 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_73 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_74 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_74 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_77 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_77 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_78 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_78 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_79 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_79 := by
+  sorry
+
+theorem proof_of_solve_safety_wit_80 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_80 := by
   sorry
 
 theorem proof_of_solve_return_wit_1 : SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_return_wit_1 := by

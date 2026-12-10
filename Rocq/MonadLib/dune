@@ -1,8 +1,8 @@
 ; Converted from:
 ; - _CoqProject: -R Rocq/MonadLib MonadLib
-(coq.theory
+(rocq.theory
  (name MonadLib)
  (modules (:standard \ MonadTest))
- (theories AUXLib FP SetsClass))
+ (theories Stdlib AUXLib FP SetsClass))
 
 (include_subdirs qualified)

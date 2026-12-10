@@ -89,74 +89,6 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_11_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_17_split_goal_1 : solver_safety_wit_17_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (PreH6 i ltac:(lia)) as Hquery.
-  destruct Hquery as [[Hl Hlr] Hr].
-  unfold TripleTablesPrefix in PreH9.
-  destruct PreH9 as (_ & _ & _ & _ & _ & Hfvs & Hpres & _ & _).
-  pose proof (Hfvs (Znth i ls 0) ltac:(lia)) as Hfvsl.
-  pose proof (Hpres (Znth i ls 0) ltac:(lia)) as Hpresl.
-  pose proof (Hpres (Znth i rs 0) ltac:(lia)) as Hpresr.
-  dump_pre_spatial.
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_17_split_goal_2 : solver_safety_wit_17_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (PreH6 i ltac:(lia)) as Hquery.
-  destruct Hquery as [[Hl Hlr] Hr].
-  unfold TripleTablesPrefix in PreH9.
-  destruct PreH9 as (_ & _ & _ & _ & _ & Hfvs & Hpres & _ & _).
-  pose proof (Hfvs (Znth i ls 0) ltac:(lia)) as Hfvsl.
-  pose proof (Hpres (Znth i ls 0) ltac:(lia)) as Hpresl.
-  pose proof (Hpres (Znth i rs 0) ltac:(lia)) as Hpresr.
-  dump_pre_spatial.
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_17 : solver_safety_wit_17.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_17_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_17_split_goal_2.
-Qed.
-
-Lemma proof_of_solver_safety_wit_18_split_goal_1 : solver_safety_wit_18_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (PreH6 i ltac:(lia)) as Hquery.
-  destruct Hquery as [[Hl Hlr] Hr].
-  unfold TripleTablesPrefix in PreH9.
-  destruct PreH9 as (_ & _ & _ & _ & _ & Hfvs & Hpres & _ & _).
-  pose proof (Hpres (Znth i ls 0) ltac:(lia)) as Hpresl.
-  pose proof (Hpres (Znth i rs 0) ltac:(lia)) as Hpresr.
-  dump_pre_spatial.
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_18_split_goal_2 : solver_safety_wit_18_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (PreH6 i ltac:(lia)) as Hquery.
-  destruct Hquery as [[Hl Hlr] Hr].
-  unfold TripleTablesPrefix in PreH9.
-  destruct PreH9 as (_ & _ & _ & _ & _ & Hfvs & Hpres & _ & _).
-  pose proof (Hpres (Znth i ls 0) ltac:(lia)) as Hpresl.
-  pose proof (Hpres (Znth i rs 0) ltac:(lia)) as Hpresr.
-  dump_pre_spatial.
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_18 : solver_safety_wit_18.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_18_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_18_split_goal_2.
-Qed.
-
 Lemma proof_of_solver_safety_wit_19_split_goal_1 : solver_safety_wit_19_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -165,6 +97,8 @@ Proof.
   unfold TripleTablesPrefix in PreH9.
   destruct PreH9 as (_ & _ & _ & _ & _ & Hfvs & Hpres & _ & _).
   pose proof (Hfvs (Znth i ls 0) ltac:(lia)) as Hfvsl.
+  pose proof (Hpres (Znth i ls 0) ltac:(lia)) as Hpresl.
+  pose proof (Hpres (Znth i rs 0) ltac:(lia)) as Hpresr.
   dump_pre_spatial.
   lia.
 Qed.
@@ -177,6 +111,8 @@ Proof.
   unfold TripleTablesPrefix in PreH9.
   destruct PreH9 as (_ & _ & _ & _ & _ & Hfvs & Hpres & _ & _).
   pose proof (Hfvs (Znth i ls 0) ltac:(lia)) as Hfvsl.
+  pose proof (Hpres (Znth i ls 0) ltac:(lia)) as Hpresl.
+  pose proof (Hpres (Znth i rs 0) ltac:(lia)) as Hpresr.
   dump_pre_spatial.
   lia.
 Qed.
@@ -186,6 +122,70 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_safety_wit_19_split_goal_1.
   - Goal_apply proof_of_solver_safety_wit_19_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_20_split_goal_1 : solver_safety_wit_20_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (PreH6 i ltac:(lia)) as Hquery.
+  destruct Hquery as [[Hl Hlr] Hr].
+  unfold TripleTablesPrefix in PreH9.
+  destruct PreH9 as (_ & _ & _ & _ & _ & Hfvs & Hpres & _ & _).
+  pose proof (Hpres (Znth i ls 0) ltac:(lia)) as Hpresl.
+  pose proof (Hpres (Znth i rs 0) ltac:(lia)) as Hpresr.
+  dump_pre_spatial.
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_20_split_goal_2 : solver_safety_wit_20_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (PreH6 i ltac:(lia)) as Hquery.
+  destruct Hquery as [[Hl Hlr] Hr].
+  unfold TripleTablesPrefix in PreH9.
+  destruct PreH9 as (_ & _ & _ & _ & _ & Hfvs & Hpres & _ & _).
+  pose proof (Hpres (Znth i ls 0) ltac:(lia)) as Hpresl.
+  pose proof (Hpres (Znth i rs 0) ltac:(lia)) as Hpresr.
+  dump_pre_spatial.
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_20 : solver_safety_wit_20.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_20_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_20_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_21_split_goal_1 : solver_safety_wit_21_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (PreH6 i ltac:(lia)) as Hquery.
+  destruct Hquery as [[Hl Hlr] Hr].
+  unfold TripleTablesPrefix in PreH9.
+  destruct PreH9 as (_ & _ & _ & _ & _ & Hfvs & Hpres & _ & _).
+  pose proof (Hfvs (Znth i ls 0) ltac:(lia)) as Hfvsl.
+  dump_pre_spatial.
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_21_split_goal_2 : solver_safety_wit_21_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (PreH6 i ltac:(lia)) as Hquery.
+  destruct Hquery as [[Hl Hlr] Hr].
+  unfold TripleTablesPrefix in PreH9.
+  destruct PreH9 as (_ & _ & _ & _ & _ & Hfvs & Hpres & _ & _).
+  pose proof (Hfvs (Znth i ls 0) ltac:(lia)) as Hfvsl.
+  dump_pre_spatial.
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_21 : solver_safety_wit_21.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_21_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_21_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.

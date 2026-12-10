@@ -3,6 +3,100 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P082_623B_array_gcd_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i64; i64;  * i64], i64)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+HoareFun ([ * i32; i32; i64; i64;  * i64], i64)%ctype
+  (fun '((_ as arr), ((_ as n), ((_ as a), ((_ as b), (_ as primes))))) =>
+  (“ (0 <= a) ”
+  &&  “ (a <= 1000000000) ”
+  &&  “ (0 <= b) ”
+  &&  “ (b <= 1000000000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 1000000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((2 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000))) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  (IntArray.full arr n values )
+  **  (Int64Array.full_shape primes 256 )))
+  (fun '((_ as arr), ((_ as n), ((_ as a), ((_ as b), (_ as primes))))) retval =>
+  (“ (Spec a b values retval ) ”
+  &&  (IntArray.full arr n values )
+  **  (Int64Array.full_shape primes 256 )))
+  F.
+End solver.
+Module cost_for_prime.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i64; i64; i64], i64)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+HoareFun ([ * i32; i32; i64; i64; i64], i64)%ctype
+  (fun '((_ as arr), ((_ as n), ((_ as a), ((_ as b), (_ as p))))) =>
+  (“ (0 <= a) ”
+  &&  “ (a <= 1000000000) ”
+  &&  “ (0 <= b) ”
+  &&  “ (b <= 1000000000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 1000000) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((2 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000))) ”
+  &&  “ (2 <= p) ”
+  &&  (IntArray.full arr n values )))
+  (fun '((_ as arr), ((_ as n), ((_ as a), ((_ as b), (_ as p))))) retval =>
+(orp
+  (“ (CostForPrime values a b p retval ) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval <= 2000000000000000) ”
+  &&  (IntArray.full arr n values ))
+  (“ (CostForPrime values a b p retval ) ”
+  &&  “ (retval = 4611686018427387904) ”
+  &&  (IntArray.full arr n values ))))
+  F.
+End cost_for_prime.
+Module add_factors.
+Definition default : naive_C_Rules.Spec ([i64;  * i64;  * i32], void)%ctype :=
+  fun F =>
+ALL (v0: Z),
+ALL (k0: Z),
+ALL (pre: (@list Z)),
+HoareFun ([i64;  * i64;  * i32], void)%ctype
+  (fun '((_ as v), ((_ as primes), (_ as nprime))) =>
+  (“ (v = v0) ”
+  &&  “ (1 <= v0) ”
+  &&  “ (v0 <= 1000000001) ”
+  &&  “ (0 <= k0) ”
+  &&  “ (k0 <= 200) ”
+  &&  “ (((@Zlength Z) (pre)) = k0) ”
+  &&  ((nprime) # Int  |-> k0)
+  **  (Int64Array.seg primes 0 k0 pre )
+  **  (Int64Array.seg_shape primes k0 256 )))
+  (fun '((_ as v), ((_ as primes), (_ as nprime))) (_ : unit) =>
+  (EX (fs: (@list Z)) ,
+  “ (AddFactorsResult v0 fs ) ”
+  &&  “ (0 <= ((@Zlength Z) (fs))) ”
+  &&  “ (((@Zlength Z) (fs)) <= 30) ”
+  &&  ((nprime) # Int  |-> (k0 + ((@Zlength Z) (fs)) ))
+  **  (Int64Array.seg primes 0 (k0 + ((@Zlength Z) (fs)) ) ((@app Z) (pre) (fs)) )
+  **  (Int64Array.seg_shape primes (k0 + ((@Zlength Z) (fs)) ) 256 )))
+  F.
+End add_factors.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module cost_for_prime.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "cost_for_prime" ) ) Specs.cost_for_prime.default.
+End cost_for_prime.
+Module add_factors.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "add_factors" ) ) Specs.add_factors.default.
+End add_factors.
+End FnPtrSpec.
+
 (*----- Function add_factors -----*)
 
 Definition add_factors_safety_wit_1 :=
@@ -71,20 +165,20 @@ forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) 
 .
 
 Definition add_factors_safety_wit_6 :=
-forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z) (d: Z)  (PreH1 : (1 <= v0)) (PreH2 : (v0 <= 1000000001)) (PreH3 : (1 <= v)) (PreH4 : (v <= v0)) (PreH5 : (2 <= d)) (PreH6 : (d <= 31624)) (PreH7 : ((d * d ) <= v0)) (PreH8 : (0 <= k0)) (PreH9 : (k0 <= 200)) (PreH10 : (((@Zlength Z) (pre)) = k0)) (PreH11 : (1 <= ((@Zlength Z) (fs)))) (PreH12 : (((@Zlength Z) (fs)) <= 30)) (PreH13 : (((@Zlength Z) (all)) = 256)) (PreH14 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH15 : (AddFactorsExtract v0 v d fs )) (PreH16 : (AddFactorsScan v0 v d fs )),
-  ((( &( "primes" ) )) # Ptr  |-> primes)
+forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z) (d: Z)  (PreH1 : ((v % ( d ) ) = 0)) (PreH2 : ((d * d ) <= v)) (PreH3 : (1 <= v0)) (PreH4 : (v0 <= 1000000001)) (PreH5 : (1 <= v)) (PreH6 : (v <= v0)) (PreH7 : (2 <= d)) (PreH8 : (d <= 31624)) (PreH9 : (0 <= k0)) (PreH10 : (k0 <= 200)) (PreH11 : (((@Zlength Z) (pre)) = k0)) (PreH12 : (0 <= ((@Zlength Z) (fs)))) (PreH13 : (((@Zlength Z) (fs)) <= 29)) (PreH14 : (((@Zlength Z) (all)) = 256)) (PreH15 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH16 : (AddFactorsScan v0 v d fs )),
+  (Int64Array.full primes 256 ((@replace_Znth Z) ((k0 + ((@Zlength Z) (fs)) )) (d) (all)) )
+  **  ((( &( "primes" ) )) # Ptr  |-> primes)
   **  ((( &( "nprime" ) )) # Ptr  |-> nprime)
   **  ((( &( "v" ) )) # Int64  |-> v)
   **  ((( &( "d" ) )) # Int64  |-> d)
   **  ((nprime) # Int  |-> (k0 + ((@Zlength Z) (fs)) ))
-  **  (Int64Array.full primes 256 all )
 |--
-  “ ((v <> (INT64_MIN)) \/ (d <> (-1))) ”
-  &&  “ (d <> 0) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition add_factors_safety_wit_7 :=
-forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z) (d: Z)  (PreH1 : (1 <= v0)) (PreH2 : (v0 <= 1000000001)) (PreH3 : (1 <= v)) (PreH4 : (v <= v0)) (PreH5 : (2 <= d)) (PreH6 : (d <= 31624)) (PreH7 : ((d * d ) <= v0)) (PreH8 : (0 <= k0)) (PreH9 : (k0 <= 200)) (PreH10 : (((@Zlength Z) (pre)) = k0)) (PreH11 : (1 <= ((@Zlength Z) (fs)))) (PreH12 : (((@Zlength Z) (fs)) <= 30)) (PreH13 : (((@Zlength Z) (all)) = 256)) (PreH14 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH15 : (AddFactorsExtract v0 v d fs )) (PreH16 : ((v % ( d ) ) = 0)),
+forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z) (d: Z)  (PreH1 : (1 <= v0)) (PreH2 : (v0 <= 1000000001)) (PreH3 : (1 <= v)) (PreH4 : (v <= v0)) (PreH5 : (2 <= d)) (PreH6 : (d <= 31624)) (PreH7 : ((d * d ) <= v0)) (PreH8 : (0 <= k0)) (PreH9 : (k0 <= 200)) (PreH10 : (((@Zlength Z) (pre)) = k0)) (PreH11 : (1 <= ((@Zlength Z) (fs)))) (PreH12 : (((@Zlength Z) (fs)) <= 30)) (PreH13 : (((@Zlength Z) (all)) = 256)) (PreH14 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH15 : (AddFactorsExtract v0 v d fs )) (PreH16 : (AddFactorsScan v0 v d fs )),
   ((( &( "primes" ) )) # Ptr  |-> primes)
   **  ((( &( "nprime" ) )) # Ptr  |-> nprime)
   **  ((( &( "v" ) )) # Int64  |-> v)
@@ -105,12 +199,12 @@ forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) 
   **  ((nprime) # Int  |-> (k0 + ((@Zlength Z) (fs)) ))
   **  (Int64Array.full primes 256 all )
 |--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
+  “ ((v <> (INT64_MIN)) \/ (d <> (-1))) ”
+  &&  “ (d <> 0) ”
 .
 
 Definition add_factors_safety_wit_9 :=
-forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z) (d: Z)  (PreH1 : (1 <= v0)) (PreH2 : (v0 <= 1000000001)) (PreH3 : (1 <= v)) (PreH4 : (v <= v0)) (PreH5 : (2 <= d)) (PreH6 : (d <= 31624)) (PreH7 : ((d * d ) <= v0)) (PreH8 : (0 <= k0)) (PreH9 : (k0 <= 200)) (PreH10 : (((@Zlength Z) (pre)) = k0)) (PreH11 : (1 <= ((@Zlength Z) (fs)))) (PreH12 : (((@Zlength Z) (fs)) <= 30)) (PreH13 : (((@Zlength Z) (all)) = 256)) (PreH14 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH15 : (AddFactorsExtract v0 v d fs )) (PreH16 : (AddFactorsScan v0 v d fs )),
+forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z) (d: Z)  (PreH1 : (1 <= v0)) (PreH2 : (v0 <= 1000000001)) (PreH3 : (1 <= v)) (PreH4 : (v <= v0)) (PreH5 : (2 <= d)) (PreH6 : (d <= 31624)) (PreH7 : ((d * d ) <= v0)) (PreH8 : (0 <= k0)) (PreH9 : (k0 <= 200)) (PreH10 : (((@Zlength Z) (pre)) = k0)) (PreH11 : (1 <= ((@Zlength Z) (fs)))) (PreH12 : (((@Zlength Z) (fs)) <= 30)) (PreH13 : (((@Zlength Z) (all)) = 256)) (PreH14 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH15 : (AddFactorsExtract v0 v d fs )) (PreH16 : ((v % ( d ) ) = 0)),
   ((( &( "primes" ) )) # Ptr  |-> primes)
   **  ((( &( "nprime" ) )) # Ptr  |-> nprime)
   **  ((( &( "v" ) )) # Int64  |-> v)
@@ -123,6 +217,19 @@ forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) 
 .
 
 Definition add_factors_safety_wit_10 :=
+forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z) (d: Z)  (PreH1 : (1 <= v0)) (PreH2 : (v0 <= 1000000001)) (PreH3 : (1 <= v)) (PreH4 : (v <= v0)) (PreH5 : (2 <= d)) (PreH6 : (d <= 31624)) (PreH7 : ((d * d ) <= v0)) (PreH8 : (0 <= k0)) (PreH9 : (k0 <= 200)) (PreH10 : (((@Zlength Z) (pre)) = k0)) (PreH11 : (1 <= ((@Zlength Z) (fs)))) (PreH12 : (((@Zlength Z) (fs)) <= 30)) (PreH13 : (((@Zlength Z) (all)) = 256)) (PreH14 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH15 : (AddFactorsExtract v0 v d fs )) (PreH16 : (AddFactorsScan v0 v d fs )),
+  ((( &( "primes" ) )) # Ptr  |-> primes)
+  **  ((( &( "nprime" ) )) # Ptr  |-> nprime)
+  **  ((( &( "v" ) )) # Int64  |-> v)
+  **  ((( &( "d" ) )) # Int64  |-> d)
+  **  ((nprime) # Int  |-> (k0 + ((@Zlength Z) (fs)) ))
+  **  (Int64Array.full primes 256 all )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition add_factors_safety_wit_11 :=
 forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z) (d: Z)  (PreH1 : ((v % ( d ) ) <> 0)) (PreH2 : (1 <= v0)) (PreH3 : (v0 <= 1000000001)) (PreH4 : (1 <= v)) (PreH5 : (v <= v0)) (PreH6 : (2 <= d)) (PreH7 : (d <= 31624)) (PreH8 : ((d * d ) <= v0)) (PreH9 : (0 <= k0)) (PreH10 : (k0 <= 200)) (PreH11 : (((@Zlength Z) (pre)) = k0)) (PreH12 : (1 <= ((@Zlength Z) (fs)))) (PreH13 : (((@Zlength Z) (fs)) <= 30)) (PreH14 : (((@Zlength Z) (all)) = 256)) (PreH15 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH16 : (AddFactorsExtract v0 v d fs )) (PreH17 : ((v % ( d ) ) = 0)),
   ((( &( "primes" ) )) # Ptr  |-> primes)
   **  ((( &( "nprime" ) )) # Ptr  |-> nprime)
@@ -134,7 +241,7 @@ forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) 
   “ False ”
 .
 
-Definition add_factors_safety_wit_11 :=
+Definition add_factors_safety_wit_12 :=
 forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z) (d: Z)  (PreH1 : ((v % ( d ) ) = 0)) (PreH2 : (1 <= v0)) (PreH3 : (v0 <= 1000000001)) (PreH4 : (1 <= v)) (PreH5 : (v <= v0)) (PreH6 : (2 <= d)) (PreH7 : (d <= 31624)) (PreH8 : ((d * d ) <= v0)) (PreH9 : (0 <= k0)) (PreH10 : (k0 <= 200)) (PreH11 : (((@Zlength Z) (pre)) = k0)) (PreH12 : (1 <= ((@Zlength Z) (fs)))) (PreH13 : (((@Zlength Z) (fs)) <= 30)) (PreH14 : (((@Zlength Z) (all)) = 256)) (PreH15 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH16 : (AddFactorsExtract v0 v d fs )) (PreH17 : ((v % ( d ) ) = 0)),
   ((( &( "primes" ) )) # Ptr  |-> primes)
   **  ((( &( "nprime" ) )) # Ptr  |-> nprime)
@@ -147,7 +254,7 @@ forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) 
   &&  “ (d <> 0) ”
 .
 
-Definition add_factors_safety_wit_12 :=
+Definition add_factors_safety_wit_13 :=
 forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z) (d: Z)  (PreH1 : ((v % ( d ) ) = 0)) (PreH2 : (1 <= v0)) (PreH3 : (v0 <= 1000000001)) (PreH4 : (1 <= v)) (PreH5 : (v <= v0)) (PreH6 : (2 <= d)) (PreH7 : (d <= 31624)) (PreH8 : ((d * d ) <= v0)) (PreH9 : (0 <= k0)) (PreH10 : (k0 <= 200)) (PreH11 : (((@Zlength Z) (pre)) = k0)) (PreH12 : (1 <= ((@Zlength Z) (fs)))) (PreH13 : (((@Zlength Z) (fs)) <= 30)) (PreH14 : (((@Zlength Z) (all)) = 256)) (PreH15 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH16 : (AddFactorsExtract v0 v d fs )) (PreH17 : (AddFactorsScan v0 v d fs )),
   ((( &( "primes" ) )) # Ptr  |-> primes)
   **  ((( &( "nprime" ) )) # Ptr  |-> nprime)
@@ -160,7 +267,7 @@ forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) 
   &&  “ (d <> 0) ”
 .
 
-Definition add_factors_safety_wit_13 :=
+Definition add_factors_safety_wit_14 :=
 forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z) (d: Z)  (PreH1 : ((v % ( d ) ) <> 0)) (PreH2 : (1 <= v0)) (PreH3 : (v0 <= 1000000001)) (PreH4 : (1 <= v)) (PreH5 : (v <= v0)) (PreH6 : (2 <= d)) (PreH7 : (d <= 31624)) (PreH8 : ((d * d ) <= v0)) (PreH9 : (0 <= k0)) (PreH10 : (k0 <= 200)) (PreH11 : (((@Zlength Z) (pre)) = k0)) (PreH12 : (1 <= ((@Zlength Z) (fs)))) (PreH13 : (((@Zlength Z) (fs)) <= 30)) (PreH14 : (((@Zlength Z) (all)) = 256)) (PreH15 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH16 : (AddFactorsExtract v0 v d fs )) (PreH17 : (AddFactorsScan v0 v d fs )),
   ((( &( "primes" ) )) # Ptr  |-> primes)
   **  ((( &( "nprime" ) )) # Ptr  |-> nprime)
@@ -173,7 +280,20 @@ forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) 
   &&  “ ((INT64_MIN) <= (d + 1 )) ”
 .
 
-Definition add_factors_safety_wit_14 :=
+Definition add_factors_safety_wit_15 :=
+forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z) (d: Z)  (PreH1 : ((v % ( d ) ) <> 0)) (PreH2 : (1 <= v0)) (PreH3 : (v0 <= 1000000001)) (PreH4 : (1 <= v)) (PreH5 : (v <= v0)) (PreH6 : (2 <= d)) (PreH7 : (d <= 31624)) (PreH8 : ((d * d ) <= v0)) (PreH9 : (0 <= k0)) (PreH10 : (k0 <= 200)) (PreH11 : (((@Zlength Z) (pre)) = k0)) (PreH12 : (1 <= ((@Zlength Z) (fs)))) (PreH13 : (((@Zlength Z) (fs)) <= 30)) (PreH14 : (((@Zlength Z) (all)) = 256)) (PreH15 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH16 : (AddFactorsExtract v0 v d fs )) (PreH17 : (AddFactorsScan v0 v d fs )),
+  ((( &( "primes" ) )) # Ptr  |-> primes)
+  **  ((( &( "nprime" ) )) # Ptr  |-> nprime)
+  **  ((( &( "v" ) )) # Int64  |-> v)
+  **  ((( &( "d" ) )) # Int64  |-> d)
+  **  ((nprime) # Int  |-> (k0 + ((@Zlength Z) (fs)) ))
+  **  (Int64Array.full primes 256 all )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition add_factors_safety_wit_16 :=
 forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z) (d: Z)  (PreH1 : ((v % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= v)) (PreH3 : (1 <= v0)) (PreH4 : (v0 <= 1000000001)) (PreH5 : (1 <= v)) (PreH6 : (v <= v0)) (PreH7 : (2 <= d)) (PreH8 : (d <= 31624)) (PreH9 : (0 <= k0)) (PreH10 : (k0 <= 200)) (PreH11 : (((@Zlength Z) (pre)) = k0)) (PreH12 : (0 <= ((@Zlength Z) (fs)))) (PreH13 : (((@Zlength Z) (fs)) <= 29)) (PreH14 : (((@Zlength Z) (all)) = 256)) (PreH15 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH16 : (AddFactorsScan v0 v d fs )),
   ((( &( "primes" ) )) # Ptr  |-> primes)
   **  ((( &( "nprime" ) )) # Ptr  |-> nprime)
@@ -186,7 +306,20 @@ forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) 
   &&  “ ((INT64_MIN) <= (d + 1 )) ”
 .
 
-Definition add_factors_safety_wit_15 :=
+Definition add_factors_safety_wit_17 :=
+forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z) (d: Z)  (PreH1 : ((v % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= v)) (PreH3 : (1 <= v0)) (PreH4 : (v0 <= 1000000001)) (PreH5 : (1 <= v)) (PreH6 : (v <= v0)) (PreH7 : (2 <= d)) (PreH8 : (d <= 31624)) (PreH9 : (0 <= k0)) (PreH10 : (k0 <= 200)) (PreH11 : (((@Zlength Z) (pre)) = k0)) (PreH12 : (0 <= ((@Zlength Z) (fs)))) (PreH13 : (((@Zlength Z) (fs)) <= 29)) (PreH14 : (((@Zlength Z) (all)) = 256)) (PreH15 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH16 : (AddFactorsScan v0 v d fs )),
+  ((( &( "primes" ) )) # Ptr  |-> primes)
+  **  ((( &( "nprime" ) )) # Ptr  |-> nprime)
+  **  ((( &( "v" ) )) # Int64  |-> v)
+  **  ((( &( "d" ) )) # Int64  |-> d)
+  **  ((nprime) # Int  |-> (k0 + ((@Zlength Z) (fs)) ))
+  **  (Int64Array.full primes 256 all )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition add_factors_safety_wit_18 :=
 forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z)  (PreH1 : (1 <= v0)) (PreH2 : (v0 <= 1000000001)) (PreH3 : (1 <= v)) (PreH4 : (v <= v0)) (PreH5 : (0 <= k0)) (PreH6 : (k0 <= 200)) (PreH7 : (((@Zlength Z) (pre)) = k0)) (PreH8 : (0 <= ((@Zlength Z) (fs)))) (PreH9 : (((@Zlength Z) (fs)) <= 29)) (PreH10 : (((@Zlength Z) (all)) = 256)) (PreH11 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH12 : (AddFactorsResidual v0 v fs )),
   ((( &( "primes" ) )) # Ptr  |-> primes)
   **  ((( &( "nprime" ) )) # Ptr  |-> nprime)
@@ -198,7 +331,7 @@ forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition add_factors_safety_wit_16 :=
+Definition add_factors_safety_wit_19 :=
 forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z)  (PreH1 : (v > 1)) (PreH2 : (1 <= v0)) (PreH3 : (v0 <= 1000000001)) (PreH4 : (1 <= v)) (PreH5 : (v <= v0)) (PreH6 : (0 <= k0)) (PreH7 : (k0 <= 200)) (PreH8 : (((@Zlength Z) (pre)) = k0)) (PreH9 : (0 <= ((@Zlength Z) (fs)))) (PreH10 : (((@Zlength Z) (fs)) <= 29)) (PreH11 : (((@Zlength Z) (all)) = 256)) (PreH12 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH13 : (AddFactorsResidual v0 v fs )),
   (Int64Array.full primes 256 ((@replace_Znth Z) ((k0 + ((@Zlength Z) (fs)) )) (v) (all)) )
   **  ((( &( "primes" ) )) # Ptr  |-> primes)
@@ -208,6 +341,18 @@ forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) 
 |--
   “ (((k0 + ((@Zlength Z) (fs)) ) + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= ((k0 + ((@Zlength Z) (fs)) ) + 1 )) ”
+.
+
+Definition add_factors_safety_wit_20 :=
+forall (v0: Z) (k0: Z) (pre: (@list Z)) (primes: Z) (nprime: Z) (fs: (@list Z)) (all: (@list Z)) (v: Z)  (PreH1 : (v > 1)) (PreH2 : (1 <= v0)) (PreH3 : (v0 <= 1000000001)) (PreH4 : (1 <= v)) (PreH5 : (v <= v0)) (PreH6 : (0 <= k0)) (PreH7 : (k0 <= 200)) (PreH8 : (((@Zlength Z) (pre)) = k0)) (PreH9 : (0 <= ((@Zlength Z) (fs)))) (PreH10 : (((@Zlength Z) (fs)) <= 29)) (PreH11 : (((@Zlength Z) (all)) = 256)) (PreH12 : (((@sublist Z) (0) ((k0 + ((@Zlength Z) (fs)) )) (all)) = ((@app Z) (pre) (fs)))) (PreH13 : (AddFactorsResidual v0 v fs )),
+  (Int64Array.full primes 256 ((@replace_Znth Z) ((k0 + ((@Zlength Z) (fs)) )) (v) (all)) )
+  **  ((( &( "primes" ) )) # Ptr  |-> primes)
+  **  ((( &( "nprime" ) )) # Ptr  |-> nprime)
+  **  ((( &( "v" ) )) # Int64  |-> v)
+  **  ((nprime) # Int  |-> (k0 + ((@Zlength Z) (fs)) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition add_factors_entail_wit_1 :=
@@ -778,8 +923,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z)  (PreH1 : (0 <= 
   **  ((( &( "p" ) )) # Int64  |-> p)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -830,8 +976,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z)  (PreH1 : (0 <= 
   **  ((( &( "p" ) )) # Int64  |-> p)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -1151,8 +1298,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (keep: Z)
   **  ((( &( "cutAfterKeep" ) )) # Int64  |-> cutAfterKeep)
   **  ((( &( "after" ) )) # Int64  |-> after)
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -1214,8 +1362,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -1279,8 +1428,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -1344,8 +1494,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -1409,8 +1560,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -1496,8 +1648,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -1564,8 +1717,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -1656,8 +1810,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -1754,8 +1909,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -1852,8 +2008,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -1878,8 +2035,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -1904,8 +2062,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -2220,8 +2379,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -2300,8 +2460,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -2380,8 +2541,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -2562,8 +2724,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -2590,8 +2753,9 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
   **  ((( &( "after" ) )) # Int64  |-> after)
   **  (IntArray.full arr n values )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
@@ -2820,6 +2984,24 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (c
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition cost_for_prime_safety_wit_88 :=
+forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (p: Z) (i: Z) (v: Z) (cost: Z) (keep: Z) (cutFresh: Z) (cutAfterKeep: Z) (after: Z)  (PreH1 : ((Z.min ((Z.shiftl 1 62)) ((Z.min (((Z.min (cutFresh) (cutAfterKeep)) + cost )) ((after + cost ))))) = (Z.min ((Z.shiftl 1 62)) ((Z.min (((Z.min (cutFresh) (cutAfterKeep)) + cost )) ((after + cost ))))))) (PreH2 : (0 <= a)) (PreH3 : (a <= 1000000000)) (PreH4 : (0 <= b)) (PreH5 : (b <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000000)) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((2 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : (2 <= p)) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (v = (Znth i values 0))) (PreH14 : (2 <= v)) (PreH15 : (v <= 1000000000)) (PreH16 : (cost = (ElemCost (b) (p) (v)))) (PreH17 : (0 <= cost)) (PreH18 : (cost <= 4611686018427387904)) (PreH19 : (0 <= keep)) (PreH20 : (keep <= 4611686018427387904)) (PreH21 : (0 <= cutFresh)) (PreH22 : (cutFresh <= 4611686018427387904)) (PreH23 : (0 <= cutAfterKeep)) (PreH24 : (cutAfterKeep <= 4611686018427387904)) (PreH25 : (0 <= after)) (PreH26 : (after <= 4611686018427387904)) (PreH27 : (CostForPrimeState values a b p i keep cutFresh cutAfterKeep after )),
+  ((( &( "after" ) )) # Int64  |-> (Z.min ((Z.shiftl 1 62)) ((Z.min (((Z.min (cutFresh) (cutAfterKeep)) + cost )) ((after + cost ))))))
+  **  ((( &( "cutAfterKeep" ) )) # Int64  |-> (Z.min ((Z.shiftl 1 62)) ((Z.min ((cutAfterKeep + a )) ((Z.max ((keep + a )) (((Z.shiftl 1 62) - (i * (Z.shiftl 1 62) ) ))))))))
+  **  ((( &( "cutFresh" ) )) # Int64  |-> (Z.min ((Z.shiftl 1 62)) ((cutFresh + a ))))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "keep" ) )) # Int64  |-> (Z.min ((Z.shiftl 1 62)) ((keep + cost ))))
+  **  ((( &( "a" ) )) # Int64  |-> a)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "p" ) )) # Int64  |-> p)
+  **  (IntArray.full arr n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition cost_for_prime_entail_wit_1 :=
@@ -4701,6 +4883,23 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list
 .
 
 Definition solver_safety_wit_11 :=
+forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list Z)) (d: Z) (nprime: Z) (fs: (@list Z)) (fs_2: (@list Z))  (PreH1 : (AddFactorsResult ((Znth (n - 1 ) values 0) + d ) fs_2 )) (PreH2 : (0 <= ((@Zlength Z) (fs_2)))) (PreH3 : (((@Zlength Z) (fs_2)) <= 30)) (PreH4 : (AddFactorsResult ((Znth 0 values 0) + d ) fs )) (PreH5 : (0 <= ((@Zlength Z) (fs)))) (PreH6 : (((@Zlength Z) (fs)) <= 30)) (PreH7 : (d <= 1)) (PreH8 : (0 <= a)) (PreH9 : (a <= 1000000000)) (PreH10 : (0 <= b)) (PreH11 : (b <= 1000000000)) (PreH12 : (1 <= n)) (PreH13 : (n <= 1000000)) (PreH14 : (n = ((@Zlength Z) (values)))) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((2 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH16 : ((-1) <= d)) (PreH17 : (d <= 2)) (PreH18 : (0 <= nprime)) (PreH19 : (nprime <= (60 * (d + 1 ) ))) (PreH20 : (((@Zlength Z) (ps)) = nprime)) (PreH21 : (CandidateCoverage (Znth 0 values 0) (Znth (n - 1 ) values 0) d ps )),
+  ((( &( "nprime" ) )) # Int  |-> ((nprime + ((@Zlength Z) (fs)) ) + ((@Zlength Z) (fs_2)) ))
+  **  (Int64Array.seg primes 0 ((nprime + ((@Zlength Z) (fs)) ) + ((@Zlength Z) (fs_2)) ) ((@app Z) (((@app Z) (ps) (fs))) (fs_2)) )
+  **  (Int64Array.seg_shape primes ((nprime + ((@Zlength Z) (fs)) ) + ((@Zlength Z) (fs_2)) ) 256 )
+  **  (IntArray.full arr n values )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Int64  |-> a)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "primes" ) )) # Ptr  |-> primes)
+  **  ((( &( "d" ) )) # Int  |-> d)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_12 :=
 forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list Z)) (d: Z) (nprime: Z)  (PreH1 : (d > 1)) (PreH2 : (0 <= a)) (PreH3 : (a <= 1000000000)) (PreH4 : (0 <= b)) (PreH5 : (b <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000000)) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((2 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : ((-1) <= d)) (PreH11 : (d <= 2)) (PreH12 : (0 <= nprime)) (PreH13 : (nprime <= (60 * (d + 1 ) ))) (PreH14 : (((@Zlength Z) (ps)) = nprime)) (PreH15 : (CandidateCoverage (Znth 0 values 0) (Znth (n - 1 ) values 0) d ps )),
   ((( &( "best" ) )) # Int64  |->_)
   **  ((( &( "arr" ) )) # Ptr  |-> arr)
@@ -4713,13 +4912,14 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list
   **  (Int64Array.seg primes 0 nprime ps )
   **  (Int64Array.seg_shape primes nprime 256 )
 |--
-  “ ((signed_last_nbits ((1 * (2^62) )) (64)) <= INT64_MAX) ”
-  &&  “ ((INT64_MIN) <= (signed_last_nbits ((1 * (2^62) )) (64))) ”
+  “ ((Z.shiftl 1 62) <= ((2^63) - 1 )) ”
+  &&  “ ((-(2^63)) <= (Z.shiftl 1 62)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (62 <= 63) ”
   &&  “ (0 <= 62) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
 forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list Z)) (d: Z) (nprime: Z)  (PreH1 : (d > 1)) (PreH2 : (0 <= a)) (PreH3 : (a <= 1000000000)) (PreH4 : (0 <= b)) (PreH5 : (b <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000000)) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((2 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : ((-1) <= d)) (PreH11 : (d <= 2)) (PreH12 : (0 <= nprime)) (PreH13 : (nprime <= (60 * (d + 1 ) ))) (PreH14 : (((@Zlength Z) (ps)) = nprime)) (PreH15 : (CandidateCoverage (Znth 0 values 0) (Znth (n - 1 ) values 0) d ps )),
   ((( &( "best" ) )) # Int64  |->_)
   **  ((( &( "arr" ) )) # Ptr  |-> arr)
@@ -4736,7 +4936,7 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list
   &&  “ ((INT64_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_14 :=
 forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list Z)) (d: Z) (nprime: Z)  (PreH1 : (d > 1)) (PreH2 : (0 <= a)) (PreH3 : (a <= 1000000000)) (PreH4 : (0 <= b)) (PreH5 : (b <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000000)) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((2 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : ((-1) <= d)) (PreH11 : (d <= 2)) (PreH12 : (0 <= nprime)) (PreH13 : (nprime <= (60 * (d + 1 ) ))) (PreH14 : (((@Zlength Z) (ps)) = nprime)) (PreH15 : (CandidateCoverage (Znth 0 values 0) (Znth (n - 1 ) values 0) d ps )),
   ((( &( "best" ) )) # Int64  |->_)
   **  ((( &( "arr" ) )) # Ptr  |-> arr)
@@ -4753,7 +4953,7 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list
   &&  “ ((INT_MIN) <= 62) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_15 :=
 forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list Z)) (d: Z) (nprime: Z)  (PreH1 : (d > 1)) (PreH2 : (0 <= a)) (PreH3 : (a <= 1000000000)) (PreH4 : (0 <= b)) (PreH5 : (b <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000000)) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((2 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH10 : ((-1) <= d)) (PreH11 : (d <= 2)) (PreH12 : (0 <= nprime)) (PreH13 : (nprime <= (60 * (d + 1 ) ))) (PreH14 : (((@Zlength Z) (ps)) = nprime)) (PreH15 : (CandidateCoverage (Znth 0 values 0) (Znth (n - 1 ) values 0) d ps )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "best" ) )) # Int64  |-> (Z.shiftl 1 62))
@@ -4771,7 +4971,7 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_16 :=
 forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list Z)) (i: Z) (nprime: Z) (best: Z) (retval: Z)  (PreH1 : (retval < best)) (PreH2 : (CostForPrime values a b (Znth (i - 0 ) ps 0) retval )) (PreH3 : (retval = 4611686018427387904)) (PreH4 : (i < nprime)) (PreH5 : (0 <= a)) (PreH6 : (a <= 1000000000)) (PreH7 : (0 <= b)) (PreH8 : (b <= 1000000000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 1000000)) (PreH11 : (n = ((@Zlength Z) (values)))) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((2 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH13 : (0 <= i)) (PreH14 : (i <= nprime)) (PreH15 : (0 <= nprime)) (PreH16 : (nprime <= 180)) (PreH17 : (((@Zlength Z) (ps)) = nprime)) (PreH18 : forall (j : Z), (((0 <= j) /\ (j < nprime)) -> (2 <= (Znth j ps 0)))) (PreH19 : (CandidateCoverage (Znth 0 values 0) (Znth (n - 1 ) values 0) 2 ps )) (PreH20 : (0 <= best)) (PreH21 : (best <= 4611686018427387904)) (PreH22 : (BestPrefixCost values a b ps i best )),
   (IntArray.full arr n values )
   **  (Int64Array.seg primes 0 nprime ps )
@@ -4789,7 +4989,7 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list
   “ False ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_17 :=
 forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list Z)) (i: Z) (nprime: Z) (best: Z) (retval: Z)  (PreH1 : (retval < best)) (PreH2 : (CostForPrime values a b (Znth (i - 0 ) ps 0) retval )) (PreH3 : (0 <= retval)) (PreH4 : (retval <= 2000000000000000)) (PreH5 : (i < nprime)) (PreH6 : (0 <= a)) (PreH7 : (a <= 1000000000)) (PreH8 : (0 <= b)) (PreH9 : (b <= 1000000000)) (PreH10 : (1 <= n)) (PreH11 : (n <= 1000000)) (PreH12 : (n = ((@Zlength Z) (values)))) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((2 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH14 : (0 <= i)) (PreH15 : (i <= nprime)) (PreH16 : (0 <= nprime)) (PreH17 : (nprime <= 180)) (PreH18 : (((@Zlength Z) (ps)) = nprime)) (PreH19 : forall (j : Z), (((0 <= j) /\ (j < nprime)) -> (2 <= (Znth j ps 0)))) (PreH20 : (CandidateCoverage (Znth 0 values 0) (Znth (n - 1 ) values 0) 2 ps )) (PreH21 : (0 <= best)) (PreH22 : (best <= 4611686018427387904)) (PreH23 : (BestPrefixCost values a b ps i best )),
   (IntArray.full arr n values )
   **  (Int64Array.seg primes 0 nprime ps )
@@ -4807,7 +5007,25 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_18 :=
+forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list Z)) (i: Z) (nprime: Z) (best: Z) (retval: Z)  (PreH1 : (retval < best)) (PreH2 : (CostForPrime values a b (Znth (i - 0 ) ps 0) retval )) (PreH3 : (0 <= retval)) (PreH4 : (retval <= 2000000000000000)) (PreH5 : (i < nprime)) (PreH6 : (0 <= a)) (PreH7 : (a <= 1000000000)) (PreH8 : (0 <= b)) (PreH9 : (b <= 1000000000)) (PreH10 : (1 <= n)) (PreH11 : (n <= 1000000)) (PreH12 : (n = ((@Zlength Z) (values)))) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((2 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH14 : (0 <= i)) (PreH15 : (i <= nprime)) (PreH16 : (0 <= nprime)) (PreH17 : (nprime <= 180)) (PreH18 : (((@Zlength Z) (ps)) = nprime)) (PreH19 : forall (j : Z), (((0 <= j) /\ (j < nprime)) -> (2 <= (Znth j ps 0)))) (PreH20 : (CandidateCoverage (Znth 0 values 0) (Znth (n - 1 ) values 0) 2 ps )) (PreH21 : (0 <= best)) (PreH22 : (best <= 4611686018427387904)) (PreH23 : (BestPrefixCost values a b ps i best )),
+  (IntArray.full arr n values )
+  **  (Int64Array.seg primes 0 nprime ps )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Int64  |-> a)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "primes" ) )) # Ptr  |-> primes)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "nprime" ) )) # Int  |-> nprime)
+  **  ((( &( "best" ) )) # Int64  |-> retval)
+  **  (Int64Array.seg_shape primes nprime 256 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_19 :=
 forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list Z)) (i: Z) (nprime: Z) (best: Z) (retval: Z)  (PreH1 : (retval >= best)) (PreH2 : (CostForPrime values a b (Znth (i - 0 ) ps 0) retval )) (PreH3 : (0 <= retval)) (PreH4 : (retval <= 2000000000000000)) (PreH5 : (i < nprime)) (PreH6 : (0 <= a)) (PreH7 : (a <= 1000000000)) (PreH8 : (0 <= b)) (PreH9 : (b <= 1000000000)) (PreH10 : (1 <= n)) (PreH11 : (n <= 1000000)) (PreH12 : (n = ((@Zlength Z) (values)))) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((2 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH14 : (0 <= i)) (PreH15 : (i <= nprime)) (PreH16 : (0 <= nprime)) (PreH17 : (nprime <= 180)) (PreH18 : (((@Zlength Z) (ps)) = nprime)) (PreH19 : forall (j : Z), (((0 <= j) /\ (j < nprime)) -> (2 <= (Znth j ps 0)))) (PreH20 : (CandidateCoverage (Znth 0 values 0) (Znth (n - 1 ) values 0) 2 ps )) (PreH21 : (0 <= best)) (PreH22 : (best <= 4611686018427387904)) (PreH23 : (BestPrefixCost values a b ps i best )),
   (IntArray.full arr n values )
   **  (Int64Array.seg primes 0 nprime ps )
@@ -4825,7 +5043,25 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_20 :=
+forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list Z)) (i: Z) (nprime: Z) (best: Z) (retval: Z)  (PreH1 : (retval >= best)) (PreH2 : (CostForPrime values a b (Znth (i - 0 ) ps 0) retval )) (PreH3 : (0 <= retval)) (PreH4 : (retval <= 2000000000000000)) (PreH5 : (i < nprime)) (PreH6 : (0 <= a)) (PreH7 : (a <= 1000000000)) (PreH8 : (0 <= b)) (PreH9 : (b <= 1000000000)) (PreH10 : (1 <= n)) (PreH11 : (n <= 1000000)) (PreH12 : (n = ((@Zlength Z) (values)))) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((2 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH14 : (0 <= i)) (PreH15 : (i <= nprime)) (PreH16 : (0 <= nprime)) (PreH17 : (nprime <= 180)) (PreH18 : (((@Zlength Z) (ps)) = nprime)) (PreH19 : forall (j : Z), (((0 <= j) /\ (j < nprime)) -> (2 <= (Znth j ps 0)))) (PreH20 : (CandidateCoverage (Znth 0 values 0) (Znth (n - 1 ) values 0) 2 ps )) (PreH21 : (0 <= best)) (PreH22 : (best <= 4611686018427387904)) (PreH23 : (BestPrefixCost values a b ps i best )),
+  (IntArray.full arr n values )
+  **  (Int64Array.seg primes 0 nprime ps )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Int64  |-> a)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "primes" ) )) # Ptr  |-> primes)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "nprime" ) )) # Int  |-> nprime)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  (Int64Array.seg_shape primes nprime 256 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_21 :=
 forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list Z)) (i: Z) (nprime: Z) (best: Z) (retval: Z)  (PreH1 : (retval >= best)) (PreH2 : (CostForPrime values a b (Znth (i - 0 ) ps 0) retval )) (PreH3 : (retval = 4611686018427387904)) (PreH4 : (i < nprime)) (PreH5 : (0 <= a)) (PreH6 : (a <= 1000000000)) (PreH7 : (0 <= b)) (PreH8 : (b <= 1000000000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 1000000)) (PreH11 : (n = ((@Zlength Z) (values)))) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((2 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH13 : (0 <= i)) (PreH14 : (i <= nprime)) (PreH15 : (0 <= nprime)) (PreH16 : (nprime <= 180)) (PreH17 : (((@Zlength Z) (ps)) = nprime)) (PreH18 : forall (j : Z), (((0 <= j) /\ (j < nprime)) -> (2 <= (Znth j ps 0)))) (PreH19 : (CandidateCoverage (Znth 0 values 0) (Znth (n - 1 ) values 0) 2 ps )) (PreH20 : (0 <= best)) (PreH21 : (best <= 4611686018427387904)) (PreH22 : (BestPrefixCost values a b ps i best )),
   (IntArray.full arr n values )
   **  (Int64Array.seg primes 0 nprime ps )
@@ -4841,6 +5077,24 @@ forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_22 :=
+forall (values: (@list Z)) (arr: Z) (n: Z) (a: Z) (b: Z) (primes: Z) (ps: (@list Z)) (i: Z) (nprime: Z) (best: Z) (retval: Z)  (PreH1 : (retval >= best)) (PreH2 : (CostForPrime values a b (Znth (i - 0 ) ps 0) retval )) (PreH3 : (retval = 4611686018427387904)) (PreH4 : (i < nprime)) (PreH5 : (0 <= a)) (PreH6 : (a <= 1000000000)) (PreH7 : (0 <= b)) (PreH8 : (b <= 1000000000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 1000000)) (PreH11 : (n = ((@Zlength Z) (values)))) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((2 <= (Znth j values 0)) /\ ((Znth j values 0) <= 1000000000)))) (PreH13 : (0 <= i)) (PreH14 : (i <= nprime)) (PreH15 : (0 <= nprime)) (PreH16 : (nprime <= 180)) (PreH17 : (((@Zlength Z) (ps)) = nprime)) (PreH18 : forall (j : Z), (((0 <= j) /\ (j < nprime)) -> (2 <= (Znth j ps 0)))) (PreH19 : (CandidateCoverage (Znth 0 values 0) (Znth (n - 1 ) values 0) 2 ps )) (PreH20 : (0 <= best)) (PreH21 : (best <= 4611686018427387904)) (PreH22 : (BestPrefixCost values a b ps i best )),
+  (IntArray.full arr n values )
+  **  (Int64Array.seg primes 0 nprime ps )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Int64  |-> a)
+  **  ((( &( "b" ) )) # Int64  |-> b)
+  **  ((( &( "primes" ) )) # Ptr  |-> primes)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "nprime" ) )) # Int  |-> nprime)
+  **  ((( &( "best" ) )) # Int64  |-> best)
+  **  (Int64Array.seg_shape primes nprime 256 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -5486,6 +5740,10 @@ Axiom proof_of_add_factors_safety_wit_13 : add_factors_safety_wit_13.
 Axiom proof_of_add_factors_safety_wit_14 : add_factors_safety_wit_14.
 Axiom proof_of_add_factors_safety_wit_15 : add_factors_safety_wit_15.
 Axiom proof_of_add_factors_safety_wit_16 : add_factors_safety_wit_16.
+Axiom proof_of_add_factors_safety_wit_17 : add_factors_safety_wit_17.
+Axiom proof_of_add_factors_safety_wit_18 : add_factors_safety_wit_18.
+Axiom proof_of_add_factors_safety_wit_19 : add_factors_safety_wit_19.
+Axiom proof_of_add_factors_safety_wit_20 : add_factors_safety_wit_20.
 Axiom proof_of_add_factors_entail_wit_1 : add_factors_entail_wit_1.
 Axiom proof_of_add_factors_entail_wit_2 : add_factors_entail_wit_2.
 Axiom proof_of_add_factors_entail_wit_3_1 : add_factors_entail_wit_3_1.
@@ -5590,6 +5848,7 @@ Axiom proof_of_cost_for_prime_safety_wit_84 : cost_for_prime_safety_wit_84.
 Axiom proof_of_cost_for_prime_safety_wit_85 : cost_for_prime_safety_wit_85.
 Axiom proof_of_cost_for_prime_safety_wit_86 : cost_for_prime_safety_wit_86.
 Axiom proof_of_cost_for_prime_safety_wit_87 : cost_for_prime_safety_wit_87.
+Axiom proof_of_cost_for_prime_safety_wit_88 : cost_for_prime_safety_wit_88.
 Axiom proof_of_cost_for_prime_entail_wit_1 : cost_for_prime_entail_wit_1.
 Axiom proof_of_cost_for_prime_entail_wit_2_1 : cost_for_prime_entail_wit_2_1.
 Axiom proof_of_cost_for_prime_entail_wit_2_2 : cost_for_prime_entail_wit_2_2.
@@ -5644,6 +5903,10 @@ Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
 Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
 Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
 Axiom proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Axiom proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
+Axiom proof_of_solver_safety_wit_21 : solver_safety_wit_21.
+Axiom proof_of_solver_safety_wit_22 : solver_safety_wit_22.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

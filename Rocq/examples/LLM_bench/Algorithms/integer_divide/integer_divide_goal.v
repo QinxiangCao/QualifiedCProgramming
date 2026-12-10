@@ -3,6 +3,34 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module divide.
+Definition default : naive_C_Rules.Spec ([i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (original: Z),
+HoareFun ([i32;  * i32], void)%ctype
+  (fun '((_ as n), (_ as p)) =>
+  (“ (n = original) ”
+  &&  “ (1 <= original) ”
+  &&  “ (original <= INT_MAX) ”
+  &&  (IntArray.undef_full p original )))
+  (fun '((_ as n), (_ as p)) (_ : unit) =>
+  (EX (factors: (@list Z)) ,
+  “ (PrimeFactorization original factors ) ”
+  &&  (IntArray.undef_seg p 0 1 )
+  **  (IntArray.seg p 1 (1 + ((@Zlength Z) (factors)) ) factors )
+  **  (IntArray.undef_seg p (1 + ((@Zlength Z) (factors)) ) original )))
+  F.
+End divide.
+End Specs.
+
+Module FnPtrSpec.
+Module divide.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "divide" ) ) Specs.divide.default.
+End divide.
+End FnPtrSpec.
+
 (*----- Function divide -----*)
 
 Definition divide_safety_wit_1 :=
@@ -99,6 +127,20 @@ forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 
 .
 
 Definition divide_safety_wit_8 :=
+forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 : ((cnt + 1 ) < original)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (i >= INT_MIN)) (PreH5 : (n >= INT_MIN)) (PreH6 : ((n % ( i ) ) = 0)) (PreH7 : (1 <= original)) (PreH8 : (original <= INT_MAX)) (PreH9 : (1 <= n)) (PreH10 : (n <= original)) (PreH11 : (2 <= i)) (PreH12 : (i <= original)) (PreH13 : (n = 1)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt < original)) (PreH16 : (((@Zlength Z) (factors)) = cnt)) (PreH17 : (FactorizationProgress original factors n i )),
+  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg p 0 1 )
+  **  (IntArray.seg p 1 (1 + cnt ) factors )
+  **  (IntArray.undef_seg p (1 + cnt ) original )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition divide_safety_wit_9 :=
 forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 : ((cnt + 1 ) < original)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (i >= INT_MIN)) (PreH5 : (n >= INT_MIN)) (PreH6 : ((n % ( i ) ) = 0)) (PreH7 : (1 <= original)) (PreH8 : (original <= INT_MAX)) (PreH9 : (1 <= n)) (PreH10 : (n <= original)) (PreH11 : (2 <= i)) (PreH12 : (i <= original)) (PreH13 : (i <= n)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt < original)) (PreH16 : (((@Zlength Z) (factors)) = cnt)) (PreH17 : (FactorizationProgress original factors n i )),
   ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "p" ) )) # Ptr  |-> p)
@@ -112,7 +154,21 @@ forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 
   &&  “ ((INT_MIN) <= (cnt + 1 )) ”
 .
 
-Definition divide_safety_wit_9 :=
+Definition divide_safety_wit_10 :=
+forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 : ((cnt + 1 ) < original)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (i >= INT_MIN)) (PreH5 : (n >= INT_MIN)) (PreH6 : ((n % ( i ) ) = 0)) (PreH7 : (1 <= original)) (PreH8 : (original <= INT_MAX)) (PreH9 : (1 <= n)) (PreH10 : (n <= original)) (PreH11 : (2 <= i)) (PreH12 : (i <= original)) (PreH13 : (i <= n)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt < original)) (PreH16 : (((@Zlength Z) (factors)) = cnt)) (PreH17 : (FactorizationProgress original factors n i )),
+  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg p 0 1 )
+  **  (IntArray.seg p 1 (1 + cnt ) factors )
+  **  (IntArray.undef_seg p (1 + cnt ) original )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition divide_safety_wit_11 :=
 forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 : ((cnt + 1 ) < original)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (i >= INT_MIN)) (PreH5 : (n >= INT_MIN)) (PreH6 : ((n % ( i ) ) = 0)) (PreH7 : (1 <= original)) (PreH8 : (original <= INT_MAX)) (PreH9 : (1 <= n)) (PreH10 : (n <= original)) (PreH11 : (2 <= i)) (PreH12 : (i <= original)) (PreH13 : (n = 1)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt < original)) (PreH16 : (((@Zlength Z) (factors)) = cnt)) (PreH17 : (FactorizationProgress original factors n i )),
   (IntArray.seg p 1 ((1 + cnt ) + 1 ) ((@app Z) (factors) (((@cons Z) (i) ((@nil Z))))) )
   **  (IntArray.undef_seg p ((1 + cnt ) + 1 ) original )
@@ -126,7 +182,7 @@ forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 
   &&  “ (i <> 0) ”
 .
 
-Definition divide_safety_wit_10 :=
+Definition divide_safety_wit_12 :=
 forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 : ((cnt + 1 ) < original)) (PreH2 : (i <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (i >= INT_MIN)) (PreH5 : (n >= INT_MIN)) (PreH6 : ((n % ( i ) ) = 0)) (PreH7 : (1 <= original)) (PreH8 : (original <= INT_MAX)) (PreH9 : (1 <= n)) (PreH10 : (n <= original)) (PreH11 : (2 <= i)) (PreH12 : (i <= original)) (PreH13 : (i <= n)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt < original)) (PreH16 : (((@Zlength Z) (factors)) = cnt)) (PreH17 : (FactorizationProgress original factors n i )),
   (IntArray.seg p 1 ((1 + cnt ) + 1 ) ((@app Z) (factors) (((@cons Z) (i) ((@nil Z))))) )
   **  (IntArray.undef_seg p ((1 + cnt ) + 1 ) original )
@@ -140,7 +196,7 @@ forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 
   &&  “ (i <> 0) ”
 .
 
-Definition divide_safety_wit_11 :=
+Definition divide_safety_wit_13 :=
 forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 : ((n % ( i ) ) <> 0)) (PreH2 : (1 <= original)) (PreH3 : (original <= INT_MAX)) (PreH4 : (1 <= n)) (PreH5 : (n <= original)) (PreH6 : (2 <= i)) (PreH7 : (i <= original)) (PreH8 : (n = 1)) (PreH9 : (0 <= cnt)) (PreH10 : (cnt < original)) (PreH11 : (((@Zlength Z) (factors)) = cnt)) (PreH12 : (FactorizationProgress original factors n i )),
   ((( &( "p" ) )) # Ptr  |-> p)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -154,7 +210,7 @@ forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition divide_safety_wit_12 :=
+Definition divide_safety_wit_14 :=
 forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 : ((n % ( i ) ) <> 0)) (PreH2 : (1 <= original)) (PreH3 : (original <= INT_MAX)) (PreH4 : (1 <= n)) (PreH5 : (n <= original)) (PreH6 : (2 <= i)) (PreH7 : (i <= original)) (PreH8 : (i <= n)) (PreH9 : (0 <= cnt)) (PreH10 : (cnt < original)) (PreH11 : (((@Zlength Z) (factors)) = cnt)) (PreH12 : (FactorizationProgress original factors n i )),
   ((( &( "p" ) )) # Ptr  |-> p)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -168,7 +224,7 @@ forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition divide_safety_wit_13 :=
+Definition divide_safety_wit_15 :=
 forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 : (n <> 1)) (PreH2 : ((n % ( i ) ) <> 0)) (PreH3 : (1 <= original)) (PreH4 : (original <= INT_MAX)) (PreH5 : (1 <= n)) (PreH6 : (n <= original)) (PreH7 : (2 <= i)) (PreH8 : (i <= original)) (PreH9 : (n = 1)) (PreH10 : (0 <= cnt)) (PreH11 : (cnt < original)) (PreH12 : (((@Zlength Z) (factors)) = cnt)) (PreH13 : (FactorizationProgress original factors n i )),
   ((( &( "p" ) )) # Ptr  |-> p)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -181,7 +237,7 @@ forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 
   “ False ”
 .
 
-Definition divide_safety_wit_14 :=
+Definition divide_safety_wit_16 :=
 forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 : (n = 1)) (PreH2 : ((n % ( i ) ) <> 0)) (PreH3 : (1 <= original)) (PreH4 : (original <= INT_MAX)) (PreH5 : (1 <= n)) (PreH6 : (n <= original)) (PreH7 : (2 <= i)) (PreH8 : (i <= original)) (PreH9 : (i <= n)) (PreH10 : (0 <= cnt)) (PreH11 : (cnt < original)) (PreH12 : (((@Zlength Z) (factors)) = cnt)) (PreH13 : (FactorizationProgress original factors n i )),
   ((( &( "p" ) )) # Ptr  |-> p)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -194,7 +250,7 @@ forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 
   “ False ”
 .
 
-Definition divide_safety_wit_15 :=
+Definition divide_safety_wit_17 :=
 forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 : (i < INT_MAX)) (PreH2 : (cnt <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (cnt >= INT_MIN)) (PreH5 : (n >= INT_MIN)) (PreH6 : (n <> 1)) (PreH7 : ((n % ( i ) ) <> 0)) (PreH8 : (1 <= original)) (PreH9 : (original <= INT_MAX)) (PreH10 : (1 <= n)) (PreH11 : (n <= original)) (PreH12 : (2 <= i)) (PreH13 : (i <= original)) (PreH14 : (i <= n)) (PreH15 : (0 <= cnt)) (PreH16 : (cnt < original)) (PreH17 : (((@Zlength Z) (factors)) = cnt)) (PreH18 : (FactorizationProgress original factors n i )),
   ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "p" ) )) # Ptr  |-> p)
@@ -206,6 +262,20 @@ forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition divide_safety_wit_18 :=
+forall (original: Z) (p: Z) (factors: (@list Z)) (n: Z) (i: Z) (cnt: Z)  (PreH1 : (i < INT_MAX)) (PreH2 : (cnt <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (cnt >= INT_MIN)) (PreH5 : (n >= INT_MIN)) (PreH6 : (n <> 1)) (PreH7 : ((n % ( i ) ) <> 0)) (PreH8 : (1 <= original)) (PreH9 : (original <= INT_MAX)) (PreH10 : (1 <= n)) (PreH11 : (n <= original)) (PreH12 : (2 <= i)) (PreH13 : (i <= original)) (PreH14 : (i <= n)) (PreH15 : (0 <= cnt)) (PreH16 : (cnt < original)) (PreH17 : (((@Zlength Z) (factors)) = cnt)) (PreH18 : (FactorizationProgress original factors n i )),
+  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  (IntArray.undef_seg p 0 1 )
+  **  (IntArray.seg p 1 (1 + cnt ) factors )
+  **  (IntArray.undef_seg p (1 + cnt ) original )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition divide_entail_wit_1 :=
@@ -685,6 +755,9 @@ Axiom proof_of_divide_safety_wit_12 : divide_safety_wit_12.
 Axiom proof_of_divide_safety_wit_13 : divide_safety_wit_13.
 Axiom proof_of_divide_safety_wit_14 : divide_safety_wit_14.
 Axiom proof_of_divide_safety_wit_15 : divide_safety_wit_15.
+Axiom proof_of_divide_safety_wit_16 : divide_safety_wit_16.
+Axiom proof_of_divide_safety_wit_17 : divide_safety_wit_17.
+Axiom proof_of_divide_safety_wit_18 : divide_safety_wit_18.
 Axiom proof_of_divide_entail_wit_1 : divide_entail_wit_1.
 Axiom proof_of_divide_entail_wit_2 : divide_entail_wit_2.
 Axiom proof_of_divide_entail_wit_3_1 : divide_entail_wit_3_1.

@@ -16,22 +16,46 @@ Proof. Admitted.
 Lemma proof_of_mpn_add_1_safety_wit_4_rp_eq_ap : mpn_add_1_safety_wit_4_rp_eq_ap.
 Proof. Admitted.
 
-Lemma proof_of_mpn_add_1_safety_wit_5_non_alias : mpn_add_1_safety_wit_5_non_alias.
+Lemma proof_of_mpn_add_1_safety_wit_5_rp_eq_ap : mpn_add_1_safety_wit_5_rp_eq_ap.
 Proof. Admitted.
 
-Lemma proof_of_mpn_add_1_safety_wit_6_non_alias : mpn_add_1_safety_wit_6_non_alias.
+Lemma proof_of_mpn_add_1_safety_wit_6_rp_eq_ap : mpn_add_1_safety_wit_6_rp_eq_ap.
 Proof. Admitted.
 
-Lemma proof_of_mpn_add_1_safety_wit_7_rp_eq_ap : mpn_add_1_safety_wit_7_rp_eq_ap.
+Lemma proof_of_mpn_add_1_safety_wit_7_non_alias : mpn_add_1_safety_wit_7_non_alias.
 Proof. Admitted.
 
-Lemma proof_of_mpn_add_1_safety_wit_8_rp_eq_ap : mpn_add_1_safety_wit_8_rp_eq_ap.
+Lemma proof_of_mpn_add_1_safety_wit_8_non_alias : mpn_add_1_safety_wit_8_non_alias.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_1_safety_wit_9_non_alias : mpn_add_1_safety_wit_9_non_alias.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_1_safety_wit_10_non_alias : mpn_add_1_safety_wit_10_non_alias.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_1_safety_wit_11_rp_eq_ap : mpn_add_1_safety_wit_11_rp_eq_ap.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_1_safety_wit_12_rp_eq_ap : mpn_add_1_safety_wit_12_rp_eq_ap.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_1_safety_wit_13_rp_eq_ap : mpn_add_1_safety_wit_13_rp_eq_ap.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_1_safety_wit_14_rp_eq_ap : mpn_add_1_safety_wit_14_rp_eq_ap.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_1_safety_wit_15_non_alias : mpn_add_1_safety_wit_15_non_alias.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_1_safety_wit_16_non_alias : mpn_add_1_safety_wit_16_non_alias.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_1_safety_wit_17_non_alias : mpn_add_1_safety_wit_17_non_alias.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_1_safety_wit_18_non_alias : mpn_add_1_safety_wit_18_non_alias.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_1_entail_wit_1_rp_eq_ap : mpn_add_1_entail_wit_1_rp_eq_ap.

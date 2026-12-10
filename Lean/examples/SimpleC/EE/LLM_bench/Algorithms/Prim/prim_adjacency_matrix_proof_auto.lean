@@ -31,10 +31,10 @@ theorem proof_of_prim_adjacency_matrix_safety_wit_8 : SimpleC.EE.LLM_bench.Algor
 theorem proof_of_prim_adjacency_matrix_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_9 := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_10_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_10_boot := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_10 := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_11_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_11_boot := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_11 := by
   sorry
 
 theorem proof_of_prim_adjacency_matrix_safety_wit_12_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_12_boot := by
@@ -136,28 +136,28 @@ theorem proof_of_prim_adjacency_matrix_safety_wit_43_boot : SimpleC.EE.LLM_bench
 theorem proof_of_prim_adjacency_matrix_safety_wit_44_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_44_boot := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_45_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_45_running := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_45_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_45_boot := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_46_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_46_running := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_46_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_46_boot := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_47_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_47_running := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_47_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_47_boot := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_48_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_48_running := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_48_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_48_boot := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_49_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_49_running := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_49_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_49_boot := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_50_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_50_running := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_50_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_50_boot := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_51_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_51_running := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_51_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_51_boot := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_52_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_52_running := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_52_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_52_boot := by
   sorry
 
 theorem proof_of_prim_adjacency_matrix_safety_wit_53_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_53_boot := by
@@ -166,19 +166,76 @@ theorem proof_of_prim_adjacency_matrix_safety_wit_53_boot : SimpleC.EE.LLM_bench
 theorem proof_of_prim_adjacency_matrix_safety_wit_54_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_54_boot := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_55_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_55_running := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_55_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_55_boot := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_56_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_56_running := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_56_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_56_boot := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_57_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_57_running := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_57_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_57_boot := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_58_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_58_running := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_58_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_58_boot := by
   sorry
 
-theorem proof_of_prim_adjacency_matrix_safety_wit_60_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_60_running := by
+theorem proof_of_prim_adjacency_matrix_safety_wit_59_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_59_boot := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_60_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_60_boot := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_61_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_61_running := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_62_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_62_running := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_63_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_63_running := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_64_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_64_running := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_65_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_65_running := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_66_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_66_running := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_67_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_67_running := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_68_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_68_running := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_69_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_69_boot := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_70_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_70_boot := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_71_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_71_boot := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_72_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_72_boot := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_73_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_73_running := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_74_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_74_running := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_75_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_75_running := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_76_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_76_running := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_78_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_78_running := by
+  sorry
+
+theorem proof_of_prim_adjacency_matrix_safety_wit_79_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_safety_wit_79_running := by
   sorry
 
 theorem proof_of_prim_adjacency_matrix_entail_wit_6_boot : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_goal.prim_adjacency_matrix_entail_wit_6_boot := by

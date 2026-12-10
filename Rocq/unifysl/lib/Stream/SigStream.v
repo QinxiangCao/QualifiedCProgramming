@@ -1,11 +1,6 @@
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Arith.Arith.
-Require Import Coq.Lists.List.
-Require Export Coq.Logic.Classical.
-Require Export Coq.Logic.Classical_Prop.
-Require Export Coq.Logic.FunctionalExtensionality.
-Require Export Coq.Classes.Equivalence.
-Require Export Coq.Classes.Morphisms.
+From Stdlib Require Import Psatz Arith List.
+From Stdlib Require Export Classical Classical_Prop FunctionalExtensionality.
+From Corelib Require Export Equivalence Morphisms.
 Require Import Logic.lib.Coqlib.
 Require Import Logic.lib.NatChoice.
 

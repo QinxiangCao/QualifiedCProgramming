@@ -195,6 +195,18 @@ forall (PreH1 : (PrimeForLinearInverse p)) (PreH2 : (2 <= p)) (PreH3 : (p <= 463
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def linear_modular_inverse_safety_wit_10 : Prop :=
+  forall (p : Int) (inverse : Int) (values : (List Int)) (i : Int) (quotient : Int) (remainder : Int) ,
+forall (PreH1 : (PrimeForLinearInverse p)) (PreH2 : (2 <= p)) (PreH3 : (p <= 46340)) (PreH4 : (2 <= i)) (PreH5 : (i < p)) (PreH6 : (quotient = (Z.quot p i))) (PreH7 : (remainder = (Z.rem p i))) (PreH8 : (1 <= remainder)) (PreH9 : (remainder < i)) (PreH10 : ((0 : Int) < (p - quotient))) (PreH11 : ((p - quotient) < p)) (PreH12 : ((0 : Int) < (Znth (remainder - 1) values (0 : Int)))) (PreH13 : ((Znth (remainder - 1) values (0 : Int)) < p)) (PreH14 : (((@Zlength Int) (values)) = (i - 1))) (PreH15 : (ModularInversePrefix p i values)) ,
+  (intArray.seg inverse 1 (i + 1) (values ++ ((Z.rem ((p - quotient) * (Znth (remainder - 1) values (0 : Int))) p) :: (@List.nil Int))))
+  ** (intArray.undef_seg inverse (i + 1) p)
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "inverse" ) )) # Ptr |-> (inverse))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def linear_modular_inverse_entail_wit_1 : Prop :=
   (
 forall (p : Int) (inverse : Int) ,
@@ -430,6 +442,7 @@ structure VC_Correct : Type where
   proof_of_linear_modular_inverse_safety_wit_7 : linear_modular_inverse_safety_wit_7
   proof_of_linear_modular_inverse_safety_wit_8 : linear_modular_inverse_safety_wit_8
   proof_of_linear_modular_inverse_safety_wit_9 : linear_modular_inverse_safety_wit_9
+  proof_of_linear_modular_inverse_safety_wit_10 : linear_modular_inverse_safety_wit_10
   proof_of_linear_modular_inverse_partial_solve_wit_1 : linear_modular_inverse_partial_solve_wit_1
   proof_of_linear_modular_inverse_partial_solve_wit_2 : linear_modular_inverse_partial_solve_wit_2
   proof_of_linear_modular_inverse_partial_solve_wit_3 : linear_modular_inverse_partial_solve_wit_3

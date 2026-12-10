@@ -28,6 +28,9 @@ Proof. Admitted.
 Lemma proof_of_test_prime_safety_wit_8 : test_prime_safety_wit_8.
 Proof. Admitted.
 
+Lemma proof_of_test_prime_safety_wit_9 : test_prime_safety_wit_9.
+Proof. Admitted.
+
 Lemma proof_of_test_prime_sqrt_safety_wit_1 : test_prime_sqrt_safety_wit_1.
 Proof. Admitted.
 
@@ -53,5 +56,8 @@ Lemma proof_of_test_prime_sqrt_safety_wit_8 : test_prime_sqrt_safety_wit_8.
 Proof. Admitted.
 
 Lemma proof_of_test_prime_sqrt_safety_wit_9 : test_prime_sqrt_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_test_prime_sqrt_safety_wit_10 : test_prime_sqrt_safety_wit_10.
 Proof. Admitted.
 

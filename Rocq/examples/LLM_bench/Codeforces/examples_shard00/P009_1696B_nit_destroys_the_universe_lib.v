@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -58,9 +57,7 @@ Definition PrefixTailState (a : list Z) (upto inside : Z) : Prop :=
 Definition ScanState (a : list Z) (upto runs inside : Z) : Prop :=
   PrefixRunCount a upto runs /\ PrefixTailState a upto inside.
 
-Require Import Coq.micromega.Psatz.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Bool.Bool.
+From Stdlib Require Import Psatz Lia Bool.
 Lemma scan_state_step_zero__scan_state_transitions :
   forall (a : list Z) i runs inside,
     0 <= i < Zlength a ->

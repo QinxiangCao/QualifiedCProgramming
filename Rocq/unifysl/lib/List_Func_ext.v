@@ -1,11 +1,11 @@
 (* Copied from RamifyCoq project *)
 
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Sorting.Permutation.
-Require Export Coq.Relations.Relation_Definitions.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import Permutation.
+From Corelib Require Export Relation_Definitions.
 Require Import Logic.lib.Relation_ext.
 Require Import Logic.lib.Equivalence_ext.
-Require Export Coq.Lists.List.
+From Stdlib Require Export List.
 
 
 Local Open Scope equiv_scope.

@@ -1,4 +1,6 @@
-Require Import ZArith Bool List Morphisms String.
+From Stdlib Require Import ZArith Bool List.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import String.
 
 From AUXLib Require Import int_auto Axioms Feq ListLib.
 Require Import SetsClass.SetsClass. Import SetsNotation.
@@ -8,6 +10,7 @@ From compcert.lib Require Export Integers.
 Require Import SimpleC.Common.CTypes.
 From SimpleC.CoreLang Require Import CTypes.
 From SimpleC.SL Require Import Mem.
+From SimpleC.SL Require FunctionSignature.
 From SimpleC.SL Require Export IntLib.
 From AUXLib Require Export ListLib.
 From SimpleC.SL Require Export CommonAssertion.
@@ -22,23 +25,10 @@ Local Open Scope sets.
 Module Type SL <: SeparationLogicSig.
 
 (* Modle Names: LanguageSig. *)
-  Definition ParamSig : Type := list SimpleCtype.
-  Definition FuncSig : Type := ParamSig * SimpleCtype.
+  Include FunctionSignature.
   Export SimpleC.Common.CTypes.
   Export SimpleC.CoreLang.CTypes.
 
-  Definition RetType (t : SimpleCtype) : Type :=
-    match t with
-    | CT_basic CT_void => unit
-    | _ => Z
-    end.
-
-  Fixpoint ParamTuple (ts : ParamSig) : Type :=
-    match ts with
-    | nil => unit
-    | t :: nil => Z
-    | t :: ts' => (Z * ParamTuple ts')%type
-    end.
   (*
     [FunSem] is scoped function semantics.
 

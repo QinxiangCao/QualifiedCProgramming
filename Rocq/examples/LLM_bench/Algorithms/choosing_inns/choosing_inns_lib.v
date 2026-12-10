@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Bool.Bool.
+From Stdlib Require Import ZArith List Bool.
 From AUXLib Require Import ListLib MonotonicList.
 From SumLib Require Import ZRange.
 
@@ -46,7 +44,7 @@ Definition InnsPrefixCounts (colors costs : list Z) (limit k p answer : Z)
 Definition InnsPairAnswer (colors costs : list Z) (n p answer : Z) : Prop :=
   answer = InnsPairCount colors costs p n.
 
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Psatz.
 
 Lemma CountsZeroPrefix_nil : (Zlength (@nil Z) = 0 /\ Forall (eq 0) (@nil Z)).
 Proof.
@@ -212,7 +210,7 @@ Proof.
   - now apply CountArraySafe_increment_at.
   - eapply CountArraySafe_weaken_limit; eauto; lia.
 Qed.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma choosing_pair_count_zero :
   forall (colors costs : list Z) p,
     InnsPairCount colors costs p 0 = 0.

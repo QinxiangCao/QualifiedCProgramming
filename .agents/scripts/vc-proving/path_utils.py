@@ -49,6 +49,42 @@ TARGET_FILE_FIELDS = frozenset(
 )
 
 
+def target_files_for_strategy(source: str, case: str, version: str = "", *, layout="source-tree-v1") -> dict[str, str]:
+    relative = Path(source)
+    if relative.is_absolute() or ".." in relative.parts or relative.suffix != ".strategies":
+        raise ValueError("strategy source must be a repository-relative .strategies file")
+    if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", case) is None or relative.stem != case:
+        raise ValueError("strategy identity must match its legal source filename stem")
+    if version:
+        if re.fullmatch(r"[0-9a-f]{64}", version) is None:
+            raise ValueError("strategy version must be a SHA-256 digest")
+    if layout == "versioned-v1":
+        directory = Path("Isabelle/examples/StrategyTasks") / relative.with_suffix("")
+        if version:
+            directory /= version[:16]
+    elif layout == "source-tree-v1":
+        if len(relative.parts) < 3 or relative.parts[0] != "QCP_examples":
+            raise ValueError("strategy source must be under QCP_examples/<owner>/")
+        owner = relative.parts[1:-1]
+        if owner[:2] == ("verification", "builtin"):
+            parent = Path("Isabelle/Verification/BuiltIn").joinpath(*owner[2:])
+        elif owner[0] == "verification":
+            parent = Path("Isabelle/Verification").joinpath(*owner[1:])
+        elif owner[0] == "stdlib":
+            parent = Path("Isabelle/stdlib").joinpath(*owner[1:])
+        else:
+            parent = Path("Isabelle/examples").joinpath(*owner)
+        directory = parent / "Strategies" / case
+    else:
+        raise ValueError("unknown strategy output layout: " + str(layout))
+    return {"source_file": relative.as_posix(), "formal_directory": directory.as_posix(),
+            "formal_case_lib": (directory / (case + "_lib.thy")).as_posix(),
+            "goal_file": (directory / (case + "_strategy_goal.thy")).as_posix(),
+            "proof_manual_file": (directory / (case + "_strategy_proof.thy")).as_posix(),
+            "goal_check_file": (directory / (case + "_strategy_goal_check.thy")).as_posix(),
+            "case_name": case, "active_case_theory": case}
+
+
 def group_worker_spawn_message(input_path: Path | str, report_path: Path | str) -> str:
     return (
         f"Read {input_path} completely and follow it as the source of truth. "
@@ -251,6 +287,8 @@ def fixed_path_under(path: Path, root: Path, *, label: str) -> Path:
 def target_files_for_c(
     target_c_relative: str | Path,
     formal_case_name: str,
+    *, backend: str = "rocq", main_root: Path | None = None,
+    isabelle_case_subdirectory: bool | None = None,
 ) -> dict[str, str]:
     """Return the canonical formal paths for one repository C target.
 
@@ -291,7 +329,33 @@ def target_files_for_c(
             "target C directory cannot form a Rocq logical path; invalid "
             f"component: {invalid_directory_parts[0]!r}"
         )
+    if backend not in {"rocq", "isabelle"}:
+        raise ValueError(f"unsupported verification backend: {backend}")
     formal_dir = Path("Rocq") / "examples" / Path(*logical_parts)
+    if backend == "isabelle":
+        if isabelle_case_subdirectory is None:
+            root = Path(main_root) if main_root is not None else Path(__file__).resolve().parents[3]
+            source = root / target_path
+            single_case = (source.is_file() and source.parent.name == resolved_case_name
+                           and sum(p.is_file() and p.suffix.lower() == ".c"
+                                   for p in source.parent.iterdir()) == 1)
+            isabelle_case_subdirectory = not single_case
+        if type(isabelle_case_subdirectory) is not bool:
+            raise ValueError("Isabelle case directory choice must be boolean")
+        formal_dir = Path("Isabelle") / "examples" / Path(*logical_parts)
+        if isabelle_case_subdirectory:
+            formal_dir /= resolved_case_name
+        return {
+            "c_file": target_path.as_posix(),
+            "formal_directory": formal_dir.as_posix(),
+            "formal_case_lib": (formal_dir / f"{resolved_case_name}_lib.thy").as_posix(),
+            "goal_file": (formal_dir / f"{resolved_case_name}_goal.thy").as_posix(),
+            "proof_auto_file": (formal_dir / f"{resolved_case_name}_proof_auto.thy").as_posix(),
+            "proof_manual_file": (formal_dir / f"{resolved_case_name}_proof_manual.thy").as_posix(),
+            "goal_check_file": (formal_dir / f"{resolved_case_name}_goal_check.thy").as_posix(),
+            "case_name": resolved_case_name,
+            "active_case_theory": resolved_case_name,
+        }
     active_case_theory = "SimpleC.EE." + ".".join(logical_parts)
     return {
         "c_file": target_path.as_posix(),

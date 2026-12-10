@@ -1,10 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.Strings.String.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Arith.PeanoNat.
-Require Import Coq.Logic.FunctionalExtensionality.
+From Stdlib Require Import ZArith Bool List String Psatz PeanoNat FunctionalExtensionality.
 From AUXLib Require Import int_auto ListLib.
 From SimpleC.SL Require Import SeparationLogic.
 From CDCLLib Require Export cdcl_shared_lib.

@@ -304,6 +304,21 @@ forall (PreH1 : (Pre a b)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (
   “ ((INT_MIN) <= (v + 1)) ”
 
 noncomputable def solver_safety_wit_9 : Prop :=
+  forall (a : (List Int)) (b : (List Int)) (pa : Int) (pb : Int) (n : Int) (cnt : Int) (pa_spec : (List Int)) (pb_spec : (List Int)) (counts : (List Int)) (v : Int) (shift : Int) ,
+forall (PreH1 : (Pre a b)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (n = ((@Zlength Int) (a)))) (PreH5 : (((@Zlength Int) (b)) = n)) (PreH6 : (1 <= v)) (PreH7 : (v <= n)) (PreH8 : ((0 : Int) <= shift)) (PreH9 : (shift < n)) (PreH10 : (shift = (Z.rem (((Znth v pa_spec (0 : Int)) - (Znth v pb_spec (0 : Int))) + n) n))) (PreH11 : (PositionTable a pa_spec n)) (PreH12 : (PositionTable b pb_spec n)) (PreH13 : (RotationTallyPrefix pa_spec pb_spec n v counts)) ,
+  (intArray.full cnt n ((@replace_Znth Int) (shift) (((Znth shift counts (0 : Int)) + 1)) (counts)))
+  ** ((( &( "pa" ) )) # Ptr |-> (pa))
+  ** ((( &( "pb" ) )) # Ptr |-> (pb))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "cnt" ) )) # Ptr |-> (cnt))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** (intArray.full pa (n + 1) pa_spec)
+  ** (intArray.full pb (n + 1) pb_spec)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (a : (List Int)) (b : (List Int)) (pa : Int) (pb : Int) (n : Int) (cnt : Int) (pa_spec : (List Int)) (pb_spec : (List Int)) (counts : (List Int)) (v : Int) ,
 forall (PreH1 : (v > n)) (PreH2 : (Pre a b)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Int) (a)))) (PreH6 : (((@Zlength Int) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1))) (PreH9 : (PositionTable a pa_spec n)) (PreH10 : (PositionTable b pb_spec n)) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts)) ,
   ((( &( "best" ) )) # Int |->_)
@@ -318,7 +333,7 @@ forall (PreH1 : (v > n)) (PreH2 : (Pre a b)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (a : (List Int)) (b : (List Int)) (pa : Int) (pb : Int) (n : Int) (cnt : Int) (pa_spec : (List Int)) (pb_spec : (List Int)) (counts : (List Int)) (v : Int) ,
 forall (PreH1 : (v > n)) (PreH2 : (Pre a b)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (n = ((@Zlength Int) (a)))) (PreH6 : (((@Zlength Int) (b)) = n)) (PreH7 : (1 <= v)) (PreH8 : (v <= (n + 1))) (PreH9 : (PositionTable a pa_spec n)) (PreH10 : (PositionTable b pb_spec n)) (PreH11 : (RotationTallyPrefix pa_spec pb_spec n v counts)) ,
   ((( &( "s" ) )) # Int |->_)
@@ -334,7 +349,7 @@ forall (PreH1 : (v > n)) (PreH2 : (Pre a b)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (a : (List Int)) (b : (List Int)) (pa : Int) (pb : Int) (n : Int) (cnt : Int) (pa_spec : (List Int)) (pb_spec : (List Int)) (counts : (List Int)) (s : Int) (best : Int) ,
 forall (PreH1 : ((Znth s counts (0 : Int)) > best)) (PreH2 : (s < n)) (PreH3 : (Pre a b)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (a)))) (PreH7 : (((@Zlength Int) (b)) = n)) (PreH8 : ((0 : Int) <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n)) (PreH11 : (PositionTable b pb_spec n)) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1) counts)) (PreH13 : (CountPrefixMaximum counts s best)) ,
   (intArray.full cnt n counts)
@@ -350,7 +365,23 @@ forall (PreH1 : ((Znth s counts (0 : Int)) > best)) (PreH2 : (s < n)) (PreH3 : (
   “ ((s + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (s + 1)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
+  forall (a : (List Int)) (b : (List Int)) (pa : Int) (pb : Int) (n : Int) (cnt : Int) (pa_spec : (List Int)) (pb_spec : (List Int)) (counts : (List Int)) (s : Int) (best : Int) ,
+forall (PreH1 : ((Znth s counts (0 : Int)) > best)) (PreH2 : (s < n)) (PreH3 : (Pre a b)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (a)))) (PreH7 : (((@Zlength Int) (b)) = n)) (PreH8 : ((0 : Int) <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n)) (PreH11 : (PositionTable b pb_spec n)) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1) counts)) (PreH13 : (CountPrefixMaximum counts s best)) ,
+  (intArray.full cnt n counts)
+  ** ((( &( "pa" ) )) # Ptr |-> (pa))
+  ** ((( &( "pb" ) )) # Ptr |-> (pb))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "cnt" ) )) # Ptr |-> (cnt))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "best" ) )) # Int |-> ((Znth s counts (0 : Int))))
+  ** (intArray.full pa (n + 1) pa_spec)
+  ** (intArray.full pb (n + 1) pb_spec)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (a : (List Int)) (b : (List Int)) (pa : Int) (pb : Int) (n : Int) (cnt : Int) (pa_spec : (List Int)) (pb_spec : (List Int)) (counts : (List Int)) (s : Int) (best : Int) ,
 forall (PreH1 : ((Znth s counts (0 : Int)) <= best)) (PreH2 : (s < n)) (PreH3 : (Pre a b)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (a)))) (PreH7 : (((@Zlength Int) (b)) = n)) (PreH8 : ((0 : Int) <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n)) (PreH11 : (PositionTable b pb_spec n)) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1) counts)) (PreH13 : (CountPrefixMaximum counts s best)) ,
   (intArray.full cnt n counts)
@@ -365,6 +396,22 @@ forall (PreH1 : ((Znth s counts (0 : Int)) <= best)) (PreH2 : (s < n)) (PreH3 : 
 |--
   “ ((s + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (s + 1)) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
+  forall (a : (List Int)) (b : (List Int)) (pa : Int) (pb : Int) (n : Int) (cnt : Int) (pa_spec : (List Int)) (pb_spec : (List Int)) (counts : (List Int)) (s : Int) (best : Int) ,
+forall (PreH1 : ((Znth s counts (0 : Int)) <= best)) (PreH2 : (s < n)) (PreH3 : (Pre a b)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (a)))) (PreH7 : (((@Zlength Int) (b)) = n)) (PreH8 : ((0 : Int) <= s)) (PreH9 : (s <= n)) (PreH10 : (PositionTable a pa_spec n)) (PreH11 : (PositionTable b pb_spec n)) (PreH12 : (RotationTallyPrefix pa_spec pb_spec n (n + 1) counts)) (PreH13 : (CountPrefixMaximum counts s best)) ,
+  (intArray.full cnt n counts)
+  ** ((( &( "pa" ) )) # Ptr |-> (pa))
+  ** ((( &( "pb" ) )) # Ptr |-> (pb))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "cnt" ) )) # Ptr |-> (cnt))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "best" ) )) # Int |-> (best))
+  ** (intArray.full pa (n + 1) pa_spec)
+  ** (intArray.full pb (n + 1) pb_spec)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -998,6 +1045,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
   proof_of_solver_safety_wit_12 : solver_safety_wit_12
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14
+  proof_of_solver_safety_wit_15 : solver_safety_wit_15
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

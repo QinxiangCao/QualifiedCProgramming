@@ -406,6 +406,30 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (
 
 noncomputable def solver_safety_wit_16 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000)) (PreH5 : (1 <= ((@Zlength Int) (moves)))) (PreH6 : (((@Zlength Int) (moves)) <= 1000000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= ((@Zlength Int) (moves)))) (PreH10 : ((-i) <= r)) (PreH11 : (r <= i)) (PreH12 : ((-i) <= c)) (PreH13 : (c <= i)) (PreH14 : ((-i) <= minr)) (PreH15 : (minr <= (0 : Int))) (PreH16 : ((0 : Int) <= maxr)) (PreH17 : (maxr <= i)) (PreH18 : ((-i) <= minc)) (PreH19 : (minc <= (0 : Int))) (PreH20 : ((0 : Int) <= maxc)) (PreH21 : (maxc <= i)) (PreH22 : (br = (0 : Int))) (PreH23 : (bc = (0 : Int))) (PreH24 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH25 : (WindowFits n m minr maxr minc maxc)) (PreH26 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH27 : (85 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
+  (charArray.full s (((@Zlength Int) (moves)) + 1) (moves ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "row" ) )) # Ptr |-> (row))
+  ** ((( &( "col" ) )) # Ptr |-> (col))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "minr" ) )) # Int |-> (minr))
+  ** ((( &( "maxr" ) )) # Int |-> (maxr))
+  ** ((( &( "minc" ) )) # Int |-> (minc))
+  ** ((( &( "maxc" ) )) # Int |-> (maxc))
+  ** ((( &( "br" ) )) # Int |-> (br))
+  ** ((( &( "bc" ) )) # Int |-> (bc))
+  ** (intArray.full row 1 (1 :: (@List.nil Int)))
+  ** (intArray.full col 1 (1 :: (@List.nil Int)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_17 : Prop :=
+  forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000)) (PreH5 : (1 <= ((@Zlength Int) (moves)))) (PreH6 : (((@Zlength Int) (moves)) <= 1000000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= ((@Zlength Int) (moves)))) (PreH10 : ((-i) <= r)) (PreH11 : (r <= i)) (PreH12 : ((-i) <= c)) (PreH13 : (c <= i)) (PreH14 : ((-i) <= minr)) (PreH15 : (minr <= (0 : Int))) (PreH16 : ((0 : Int) <= maxr)) (PreH17 : (maxr <= i)) (PreH18 : ((-i) <= minc)) (PreH19 : (minc <= (0 : Int))) (PreH20 : ((0 : Int) <= maxc)) (PreH21 : (maxc <= i)) (PreH22 : (br = (0 : Int))) (PreH23 : (bc = (0 : Int))) (PreH24 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH25 : (WindowFits n m minr maxr minc maxc)) (PreH26 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH27 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   (charArray.full s (((@Zlength Int) (moves)) + 1) (moves ++ ((0 : Int) :: (@List.nil Int))))
   ** ((( &( "s" ) )) # Ptr |-> (s))
@@ -428,7 +452,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (
   “ (68 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 68) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000)) (PreH5 : (1 <= ((@Zlength Int) (moves)))) (PreH6 : (((@Zlength Int) (moves)) <= 1000000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= ((@Zlength Int) (moves)))) (PreH10 : ((-i) <= r)) (PreH11 : (r <= i)) (PreH12 : ((-i) <= c)) (PreH13 : (c <= i)) (PreH14 : ((-i) <= minr)) (PreH15 : (minr <= (0 : Int))) (PreH16 : ((0 : Int) <= maxr)) (PreH17 : (maxr <= i)) (PreH18 : ((-i) <= minc)) (PreH19 : (minc <= (0 : Int))) (PreH20 : ((0 : Int) <= maxc)) (PreH21 : (maxc <= i)) (PreH22 : (br = (0 : Int))) (PreH23 : (bc = (0 : Int))) (PreH24 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH25 : (WindowFits n m minr maxr minc maxc)) (PreH26 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH27 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH28 : (68 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   (charArray.full s (((@Zlength Int) (moves)) + 1) (moves ++ ((0 : Int) :: (@List.nil Int))))
@@ -452,7 +476,31 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (
   “ ((r + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r + 1)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000)) (PreH5 : (1 <= ((@Zlength Int) (moves)))) (PreH6 : (((@Zlength Int) (moves)) <= 1000000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= ((@Zlength Int) (moves)))) (PreH10 : ((-i) <= r)) (PreH11 : (r <= i)) (PreH12 : ((-i) <= c)) (PreH13 : (c <= i)) (PreH14 : ((-i) <= minr)) (PreH15 : (minr <= (0 : Int))) (PreH16 : ((0 : Int) <= maxr)) (PreH17 : (maxr <= i)) (PreH18 : ((-i) <= minc)) (PreH19 : (minc <= (0 : Int))) (PreH20 : ((0 : Int) <= maxc)) (PreH21 : (maxc <= i)) (PreH22 : (br = (0 : Int))) (PreH23 : (bc = (0 : Int))) (PreH24 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH25 : (WindowFits n m minr maxr minc maxc)) (PreH26 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH27 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH28 : (68 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
+  (charArray.full s (((@Zlength Int) (moves)) + 1) (moves ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "row" ) )) # Ptr |-> (row))
+  ** ((( &( "col" ) )) # Ptr |-> (col))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "minr" ) )) # Int |-> (minr))
+  ** ((( &( "maxr" ) )) # Int |-> (maxr))
+  ** ((( &( "minc" ) )) # Int |-> (minc))
+  ** ((( &( "maxc" ) )) # Int |-> (maxc))
+  ** ((( &( "br" ) )) # Int |-> (br))
+  ** ((( &( "bc" ) )) # Int |-> (bc))
+  ** (intArray.full row 1 (1 :: (@List.nil Int)))
+  ** (intArray.full col 1 (1 :: (@List.nil Int)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000)) (PreH5 : (1 <= ((@Zlength Int) (moves)))) (PreH6 : (((@Zlength Int) (moves)) <= 1000000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= ((@Zlength Int) (moves)))) (PreH10 : ((-i) <= r)) (PreH11 : (r <= i)) (PreH12 : ((-i) <= c)) (PreH13 : (c <= i)) (PreH14 : ((-i) <= minr)) (PreH15 : (minr <= (0 : Int))) (PreH16 : ((0 : Int) <= maxr)) (PreH17 : (maxr <= i)) (PreH18 : ((-i) <= minc)) (PreH19 : (minc <= (0 : Int))) (PreH20 : ((0 : Int) <= maxc)) (PreH21 : (maxc <= i)) (PreH22 : (br = (0 : Int))) (PreH23 : (bc = (0 : Int))) (PreH24 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH25 : (WindowFits n m minr maxr minc maxc)) (PreH26 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH27 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH28 : (68 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   (charArray.full s (((@Zlength Int) (moves)) + 1) (moves ++ ((0 : Int) :: (@List.nil Int))))
@@ -476,7 +524,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (
   “ (76 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 76) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000)) (PreH5 : (1 <= ((@Zlength Int) (moves)))) (PreH6 : (((@Zlength Int) (moves)) <= 1000000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= ((@Zlength Int) (moves)))) (PreH10 : ((-i) <= r)) (PreH11 : (r <= i)) (PreH12 : ((-i) <= c)) (PreH13 : (c <= i)) (PreH14 : ((-i) <= minr)) (PreH15 : (minr <= (0 : Int))) (PreH16 : ((0 : Int) <= maxr)) (PreH17 : (maxr <= i)) (PreH18 : ((-i) <= minc)) (PreH19 : (minc <= (0 : Int))) (PreH20 : ((0 : Int) <= maxc)) (PreH21 : (maxc <= i)) (PreH22 : (br = (0 : Int))) (PreH23 : (bc = (0 : Int))) (PreH24 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH25 : (WindowFits n m minr maxr minc maxc)) (PreH26 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH27 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH28 : (68 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH29 : (76 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   (charArray.full s (((@Zlength Int) (moves)) + 1) (moves ++ ((0 : Int) :: (@List.nil Int))))
@@ -500,7 +548,31 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (
   “ ((c - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c - 1)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
+  forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000)) (PreH5 : (1 <= ((@Zlength Int) (moves)))) (PreH6 : (((@Zlength Int) (moves)) <= 1000000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= ((@Zlength Int) (moves)))) (PreH10 : ((-i) <= r)) (PreH11 : (r <= i)) (PreH12 : ((-i) <= c)) (PreH13 : (c <= i)) (PreH14 : ((-i) <= minr)) (PreH15 : (minr <= (0 : Int))) (PreH16 : ((0 : Int) <= maxr)) (PreH17 : (maxr <= i)) (PreH18 : ((-i) <= minc)) (PreH19 : (minc <= (0 : Int))) (PreH20 : ((0 : Int) <= maxc)) (PreH21 : (maxc <= i)) (PreH22 : (br = (0 : Int))) (PreH23 : (bc = (0 : Int))) (PreH24 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH25 : (WindowFits n m minr maxr minc maxc)) (PreH26 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH27 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH28 : (68 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH29 : (76 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
+  (charArray.full s (((@Zlength Int) (moves)) + 1) (moves ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "row" ) )) # Ptr |-> (row))
+  ** ((( &( "col" ) )) # Ptr |-> (col))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "minr" ) )) # Int |-> (minr))
+  ** ((( &( "maxr" ) )) # Int |-> (maxr))
+  ** ((( &( "minc" ) )) # Int |-> (minc))
+  ** ((( &( "maxc" ) )) # Int |-> (maxc))
+  ** ((( &( "br" ) )) # Int |-> (br))
+  ** ((( &( "bc" ) )) # Int |-> (bc))
+  ** (intArray.full row 1 (1 :: (@List.nil Int)))
+  ** (intArray.full col 1 (1 :: (@List.nil Int)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000)) (PreH5 : (1 <= ((@Zlength Int) (moves)))) (PreH6 : (((@Zlength Int) (moves)) <= 1000000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= ((@Zlength Int) (moves)))) (PreH10 : ((-i) <= r)) (PreH11 : (r <= i)) (PreH12 : ((-i) <= c)) (PreH13 : (c <= i)) (PreH14 : ((-i) <= minr)) (PreH15 : (minr <= (0 : Int))) (PreH16 : ((0 : Int) <= maxr)) (PreH17 : (maxr <= i)) (PreH18 : ((-i) <= minc)) (PreH19 : (minc <= (0 : Int))) (PreH20 : ((0 : Int) <= maxc)) (PreH21 : (maxc <= i)) (PreH22 : (br = (0 : Int))) (PreH23 : (bc = (0 : Int))) (PreH24 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH25 : (WindowFits n m minr maxr minc maxc)) (PreH26 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH27 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH28 : (68 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH29 : (76 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   (charArray.full s (((@Zlength Int) (moves)) + 1) (moves ++ ((0 : Int) :: (@List.nil Int))))
@@ -524,7 +596,31 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (
   “ ((c + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c + 1)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
+  forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000)) (PreH5 : (1 <= ((@Zlength Int) (moves)))) (PreH6 : (((@Zlength Int) (moves)) <= 1000000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= ((@Zlength Int) (moves)))) (PreH10 : ((-i) <= r)) (PreH11 : (r <= i)) (PreH12 : ((-i) <= c)) (PreH13 : (c <= i)) (PreH14 : ((-i) <= minr)) (PreH15 : (minr <= (0 : Int))) (PreH16 : ((0 : Int) <= maxr)) (PreH17 : (maxr <= i)) (PreH18 : ((-i) <= minc)) (PreH19 : (minc <= (0 : Int))) (PreH20 : ((0 : Int) <= maxc)) (PreH21 : (maxc <= i)) (PreH22 : (br = (0 : Int))) (PreH23 : (bc = (0 : Int))) (PreH24 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH25 : (WindowFits n m minr maxr minc maxc)) (PreH26 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH27 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH28 : (68 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH29 : (76 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
+  (charArray.full s (((@Zlength Int) (moves)) + 1) (moves ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "row" ) )) # Ptr |-> (row))
+  ** ((( &( "col" ) )) # Ptr |-> (col))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "minr" ) )) # Int |-> (minr))
+  ** ((( &( "maxr" ) )) # Int |-> (maxr))
+  ** ((( &( "minc" ) )) # Int |-> (minc))
+  ** ((( &( "maxc" ) )) # Int |-> (maxc))
+  ** ((( &( "br" ) )) # Int |-> (br))
+  ** ((( &( "bc" ) )) # Int |-> (bc))
+  ** (intArray.full row 1 (1 :: (@List.nil Int)))
+  ** (intArray.full col 1 (1 :: (@List.nil Int)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : ((r - 1) > maxr)) (PreH2 : ((r - 1) < minr)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 1000000)) (PreH7 : (1 <= ((@Zlength Int) (moves)))) (PreH8 : (((@Zlength Int) (moves)) <= 1000000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= ((@Zlength Int) (moves)))) (PreH12 : ((-i) <= r)) (PreH13 : (r <= i)) (PreH14 : ((-i) <= c)) (PreH15 : (c <= i)) (PreH16 : ((-i) <= minr)) (PreH17 : (minr <= (0 : Int))) (PreH18 : ((0 : Int) <= maxr)) (PreH19 : (maxr <= i)) (PreH20 : ((-i) <= minc)) (PreH21 : (minc <= (0 : Int))) (PreH22 : ((0 : Int) <= maxc)) (PreH23 : (maxc <= i)) (PreH24 : (br = (0 : Int))) (PreH25 : (bc = (0 : Int))) (PreH26 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH27 : (WindowFits n m minr maxr minc maxc)) (PreH28 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH29 : (85 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxr" ) )) # Int |->_)
@@ -549,7 +645,7 @@ forall (PreH1 : ((r - 1) > maxr)) (PreH2 : ((r - 1) < minr)) (PreH3 : (1 <= n)) 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : ((r + 1) > maxr)) (PreH2 : ((r + 1) < minr)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 1000000)) (PreH7 : (1 <= ((@Zlength Int) (moves)))) (PreH8 : (((@Zlength Int) (moves)) <= 1000000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= ((@Zlength Int) (moves)))) (PreH12 : ((-i) <= r)) (PreH13 : (r <= i)) (PreH14 : ((-i) <= c)) (PreH15 : (c <= i)) (PreH16 : ((-i) <= minr)) (PreH17 : (minr <= (0 : Int))) (PreH18 : ((0 : Int) <= maxr)) (PreH19 : (maxr <= i)) (PreH20 : ((-i) <= minc)) (PreH21 : (minc <= (0 : Int))) (PreH22 : ((0 : Int) <= maxc)) (PreH23 : (maxc <= i)) (PreH24 : (br = (0 : Int))) (PreH25 : (bc = (0 : Int))) (PreH26 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH27 : (WindowFits n m minr maxr minc maxc)) (PreH28 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH29 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH30 : (68 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxr" ) )) # Int |->_)
@@ -574,7 +670,7 @@ forall (PreH1 : ((r + 1) > maxr)) (PreH2 : ((r + 1) < minr)) (PreH3 : (1 <= n)) 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (r > maxr)) (PreH2 : (r < minr)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 1000000)) (PreH7 : (1 <= ((@Zlength Int) (moves)))) (PreH8 : (((@Zlength Int) (moves)) <= 1000000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= ((@Zlength Int) (moves)))) (PreH12 : ((-i) <= r)) (PreH13 : (r <= i)) (PreH14 : ((-i) <= c)) (PreH15 : (c <= i)) (PreH16 : ((-i) <= minr)) (PreH17 : (minr <= (0 : Int))) (PreH18 : ((0 : Int) <= maxr)) (PreH19 : (maxr <= i)) (PreH20 : ((-i) <= minc)) (PreH21 : (minc <= (0 : Int))) (PreH22 : ((0 : Int) <= maxc)) (PreH23 : (maxc <= i)) (PreH24 : (br = (0 : Int))) (PreH25 : (bc = (0 : Int))) (PreH26 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH27 : (WindowFits n m minr maxr minc maxc)) (PreH28 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH29 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH30 : (68 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH31 : (76 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxr" ) )) # Int |->_)
@@ -599,7 +695,7 @@ forall (PreH1 : (r > maxr)) (PreH2 : (r < minr)) (PreH3 : (1 <= n)) (PreH4 : (n 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (r > maxr)) (PreH2 : (r < minr)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 1000000)) (PreH7 : (1 <= ((@Zlength Int) (moves)))) (PreH8 : (((@Zlength Int) (moves)) <= 1000000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= ((@Zlength Int) (moves)))) (PreH12 : ((-i) <= r)) (PreH13 : (r <= i)) (PreH14 : ((-i) <= c)) (PreH15 : (c <= i)) (PreH16 : ((-i) <= minr)) (PreH17 : (minr <= (0 : Int))) (PreH18 : ((0 : Int) <= maxr)) (PreH19 : (maxr <= i)) (PreH20 : ((-i) <= minc)) (PreH21 : (minc <= (0 : Int))) (PreH22 : ((0 : Int) <= maxc)) (PreH23 : (maxc <= i)) (PreH24 : (br = (0 : Int))) (PreH25 : (bc = (0 : Int))) (PreH26 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH27 : (WindowFits n m minr maxr minc maxc)) (PreH28 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH29 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH30 : (68 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH31 : (76 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxr" ) )) # Int |->_)
@@ -624,7 +720,7 @@ forall (PreH1 : (r > maxr)) (PreH2 : (r < minr)) (PreH3 : (1 <= n)) (PreH4 : (n 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_29 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (c > maxc)) (PreH2 : (c < minc)) (PreH3 : ((r - 1) <= maxr)) (PreH4 : ((r - 1) < minr)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 1000000)) (PreH9 : (1 <= ((@Zlength Int) (moves)))) (PreH10 : (((@Zlength Int) (moves)) <= 1000000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (moves)))) (PreH14 : ((-i) <= r)) (PreH15 : (r <= i)) (PreH16 : ((-i) <= c)) (PreH17 : (c <= i)) (PreH18 : ((-i) <= minr)) (PreH19 : (minr <= (0 : Int))) (PreH20 : ((0 : Int) <= maxr)) (PreH21 : (maxr <= i)) (PreH22 : ((-i) <= minc)) (PreH23 : (minc <= (0 : Int))) (PreH24 : ((0 : Int) <= maxc)) (PreH25 : (maxc <= i)) (PreH26 : (br = (0 : Int))) (PreH27 : (bc = (0 : Int))) (PreH28 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH29 : (WindowFits n m minr maxr minc maxc)) (PreH30 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH31 : (85 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxc" ) )) # Int |->_)
@@ -651,7 +747,7 @@ forall (PreH1 : (c > maxc)) (PreH2 : (c < minc)) (PreH3 : ((r - 1) <= maxr)) (Pr
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_30 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (c > maxc)) (PreH2 : (c < minc)) (PreH3 : ((r - 1) > maxr)) (PreH4 : ((r - 1) >= minr)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 1000000)) (PreH9 : (1 <= ((@Zlength Int) (moves)))) (PreH10 : (((@Zlength Int) (moves)) <= 1000000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (moves)))) (PreH14 : ((-i) <= r)) (PreH15 : (r <= i)) (PreH16 : ((-i) <= c)) (PreH17 : (c <= i)) (PreH18 : ((-i) <= minr)) (PreH19 : (minr <= (0 : Int))) (PreH20 : ((0 : Int) <= maxr)) (PreH21 : (maxr <= i)) (PreH22 : ((-i) <= minc)) (PreH23 : (minc <= (0 : Int))) (PreH24 : ((0 : Int) <= maxc)) (PreH25 : (maxc <= i)) (PreH26 : (br = (0 : Int))) (PreH27 : (bc = (0 : Int))) (PreH28 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH29 : (WindowFits n m minr maxr minc maxc)) (PreH30 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH31 : (85 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxc" ) )) # Int |->_)
@@ -678,7 +774,7 @@ forall (PreH1 : (c > maxc)) (PreH2 : (c < minc)) (PreH3 : ((r - 1) > maxr)) (Pre
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (c > maxc)) (PreH2 : (c < minc)) (PreH3 : ((r - 1) <= maxr)) (PreH4 : ((r - 1) >= minr)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 1000000)) (PreH9 : (1 <= ((@Zlength Int) (moves)))) (PreH10 : (((@Zlength Int) (moves)) <= 1000000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (moves)))) (PreH14 : ((-i) <= r)) (PreH15 : (r <= i)) (PreH16 : ((-i) <= c)) (PreH17 : (c <= i)) (PreH18 : ((-i) <= minr)) (PreH19 : (minr <= (0 : Int))) (PreH20 : ((0 : Int) <= maxr)) (PreH21 : (maxr <= i)) (PreH22 : ((-i) <= minc)) (PreH23 : (minc <= (0 : Int))) (PreH24 : ((0 : Int) <= maxc)) (PreH25 : (maxc <= i)) (PreH26 : (br = (0 : Int))) (PreH27 : (bc = (0 : Int))) (PreH28 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH29 : (WindowFits n m minr maxr minc maxc)) (PreH30 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH31 : (85 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxc" ) )) # Int |->_)
@@ -705,7 +801,7 @@ forall (PreH1 : (c > maxc)) (PreH2 : (c < minc)) (PreH3 : ((r - 1) <= maxr)) (Pr
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (c > maxc)) (PreH2 : (c < minc)) (PreH3 : ((r + 1) <= maxr)) (PreH4 : ((r + 1) < minr)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 1000000)) (PreH9 : (1 <= ((@Zlength Int) (moves)))) (PreH10 : (((@Zlength Int) (moves)) <= 1000000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (moves)))) (PreH14 : ((-i) <= r)) (PreH15 : (r <= i)) (PreH16 : ((-i) <= c)) (PreH17 : (c <= i)) (PreH18 : ((-i) <= minr)) (PreH19 : (minr <= (0 : Int))) (PreH20 : ((0 : Int) <= maxr)) (PreH21 : (maxr <= i)) (PreH22 : ((-i) <= minc)) (PreH23 : (minc <= (0 : Int))) (PreH24 : ((0 : Int) <= maxc)) (PreH25 : (maxc <= i)) (PreH26 : (br = (0 : Int))) (PreH27 : (bc = (0 : Int))) (PreH28 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH29 : (WindowFits n m minr maxr minc maxc)) (PreH30 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH31 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH32 : (68 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxc" ) )) # Int |->_)
@@ -732,7 +828,7 @@ forall (PreH1 : (c > maxc)) (PreH2 : (c < minc)) (PreH3 : ((r + 1) <= maxr)) (Pr
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_33 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (c > maxc)) (PreH2 : (c < minc)) (PreH3 : ((r + 1) > maxr)) (PreH4 : ((r + 1) >= minr)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 1000000)) (PreH9 : (1 <= ((@Zlength Int) (moves)))) (PreH10 : (((@Zlength Int) (moves)) <= 1000000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (moves)))) (PreH14 : ((-i) <= r)) (PreH15 : (r <= i)) (PreH16 : ((-i) <= c)) (PreH17 : (c <= i)) (PreH18 : ((-i) <= minr)) (PreH19 : (minr <= (0 : Int))) (PreH20 : ((0 : Int) <= maxr)) (PreH21 : (maxr <= i)) (PreH22 : ((-i) <= minc)) (PreH23 : (minc <= (0 : Int))) (PreH24 : ((0 : Int) <= maxc)) (PreH25 : (maxc <= i)) (PreH26 : (br = (0 : Int))) (PreH27 : (bc = (0 : Int))) (PreH28 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH29 : (WindowFits n m minr maxr minc maxc)) (PreH30 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH31 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH32 : (68 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxc" ) )) # Int |->_)
@@ -759,7 +855,7 @@ forall (PreH1 : (c > maxc)) (PreH2 : (c < minc)) (PreH3 : ((r + 1) > maxr)) (Pre
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_34 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (c > maxc)) (PreH2 : (c < minc)) (PreH3 : ((r + 1) <= maxr)) (PreH4 : ((r + 1) >= minr)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 1000000)) (PreH9 : (1 <= ((@Zlength Int) (moves)))) (PreH10 : (((@Zlength Int) (moves)) <= 1000000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (moves)))) (PreH14 : ((-i) <= r)) (PreH15 : (r <= i)) (PreH16 : ((-i) <= c)) (PreH17 : (c <= i)) (PreH18 : ((-i) <= minr)) (PreH19 : (minr <= (0 : Int))) (PreH20 : ((0 : Int) <= maxr)) (PreH21 : (maxr <= i)) (PreH22 : ((-i) <= minc)) (PreH23 : (minc <= (0 : Int))) (PreH24 : ((0 : Int) <= maxc)) (PreH25 : (maxc <= i)) (PreH26 : (br = (0 : Int))) (PreH27 : (bc = (0 : Int))) (PreH28 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH29 : (WindowFits n m minr maxr minc maxc)) (PreH30 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH31 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH32 : (68 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxc" ) )) # Int |->_)
@@ -786,7 +882,7 @@ forall (PreH1 : (c > maxc)) (PreH2 : (c < minc)) (PreH3 : ((r + 1) <= maxr)) (Pr
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_35 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : ((c - 1) > maxc)) (PreH2 : ((c - 1) < minc)) (PreH3 : (r <= maxr)) (PreH4 : (r < minr)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 1000000)) (PreH9 : (1 <= ((@Zlength Int) (moves)))) (PreH10 : (((@Zlength Int) (moves)) <= 1000000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (moves)))) (PreH14 : ((-i) <= r)) (PreH15 : (r <= i)) (PreH16 : ((-i) <= c)) (PreH17 : (c <= i)) (PreH18 : ((-i) <= minr)) (PreH19 : (minr <= (0 : Int))) (PreH20 : ((0 : Int) <= maxr)) (PreH21 : (maxr <= i)) (PreH22 : ((-i) <= minc)) (PreH23 : (minc <= (0 : Int))) (PreH24 : ((0 : Int) <= maxc)) (PreH25 : (maxc <= i)) (PreH26 : (br = (0 : Int))) (PreH27 : (bc = (0 : Int))) (PreH28 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH29 : (WindowFits n m minr maxr minc maxc)) (PreH30 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH31 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH32 : (68 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH33 : (76 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxc" ) )) # Int |->_)
@@ -813,7 +909,7 @@ forall (PreH1 : ((c - 1) > maxc)) (PreH2 : ((c - 1) < minc)) (PreH3 : (r <= maxr
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_32 : Prop :=
+noncomputable def solver_safety_wit_36 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : ((c - 1) > maxc)) (PreH2 : ((c - 1) < minc)) (PreH3 : (r > maxr)) (PreH4 : (r >= minr)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 1000000)) (PreH9 : (1 <= ((@Zlength Int) (moves)))) (PreH10 : (((@Zlength Int) (moves)) <= 1000000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (moves)))) (PreH14 : ((-i) <= r)) (PreH15 : (r <= i)) (PreH16 : ((-i) <= c)) (PreH17 : (c <= i)) (PreH18 : ((-i) <= minr)) (PreH19 : (minr <= (0 : Int))) (PreH20 : ((0 : Int) <= maxr)) (PreH21 : (maxr <= i)) (PreH22 : ((-i) <= minc)) (PreH23 : (minc <= (0 : Int))) (PreH24 : ((0 : Int) <= maxc)) (PreH25 : (maxc <= i)) (PreH26 : (br = (0 : Int))) (PreH27 : (bc = (0 : Int))) (PreH28 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH29 : (WindowFits n m minr maxr minc maxc)) (PreH30 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH31 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH32 : (68 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH33 : (76 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxc" ) )) # Int |->_)
@@ -840,7 +936,7 @@ forall (PreH1 : ((c - 1) > maxc)) (PreH2 : ((c - 1) < minc)) (PreH3 : (r > maxr)
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_33 : Prop :=
+noncomputable def solver_safety_wit_37 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : ((c - 1) > maxc)) (PreH2 : ((c - 1) < minc)) (PreH3 : (r <= maxr)) (PreH4 : (r >= minr)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 1000000)) (PreH9 : (1 <= ((@Zlength Int) (moves)))) (PreH10 : (((@Zlength Int) (moves)) <= 1000000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (moves)))) (PreH14 : ((-i) <= r)) (PreH15 : (r <= i)) (PreH16 : ((-i) <= c)) (PreH17 : (c <= i)) (PreH18 : ((-i) <= minr)) (PreH19 : (minr <= (0 : Int))) (PreH20 : ((0 : Int) <= maxr)) (PreH21 : (maxr <= i)) (PreH22 : ((-i) <= minc)) (PreH23 : (minc <= (0 : Int))) (PreH24 : ((0 : Int) <= maxc)) (PreH25 : (maxc <= i)) (PreH26 : (br = (0 : Int))) (PreH27 : (bc = (0 : Int))) (PreH28 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH29 : (WindowFits n m minr maxr minc maxc)) (PreH30 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH31 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH32 : (68 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH33 : (76 = (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxc" ) )) # Int |->_)
@@ -867,7 +963,7 @@ forall (PreH1 : ((c - 1) > maxc)) (PreH2 : ((c - 1) < minc)) (PreH3 : (r <= maxr
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_34 : Prop :=
+noncomputable def solver_safety_wit_38 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : ((c + 1) > maxc)) (PreH2 : ((c + 1) < minc)) (PreH3 : (r <= maxr)) (PreH4 : (r < minr)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 1000000)) (PreH9 : (1 <= ((@Zlength Int) (moves)))) (PreH10 : (((@Zlength Int) (moves)) <= 1000000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (moves)))) (PreH14 : ((-i) <= r)) (PreH15 : (r <= i)) (PreH16 : ((-i) <= c)) (PreH17 : (c <= i)) (PreH18 : ((-i) <= minr)) (PreH19 : (minr <= (0 : Int))) (PreH20 : ((0 : Int) <= maxr)) (PreH21 : (maxr <= i)) (PreH22 : ((-i) <= minc)) (PreH23 : (minc <= (0 : Int))) (PreH24 : ((0 : Int) <= maxc)) (PreH25 : (maxc <= i)) (PreH26 : (br = (0 : Int))) (PreH27 : (bc = (0 : Int))) (PreH28 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH29 : (WindowFits n m minr maxr minc maxc)) (PreH30 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH31 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH32 : (68 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH33 : (76 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxc" ) )) # Int |->_)
@@ -894,7 +990,7 @@ forall (PreH1 : ((c + 1) > maxc)) (PreH2 : ((c + 1) < minc)) (PreH3 : (r <= maxr
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_35 : Prop :=
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : ((c + 1) > maxc)) (PreH2 : ((c + 1) < minc)) (PreH3 : (r > maxr)) (PreH4 : (r >= minr)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 1000000)) (PreH9 : (1 <= ((@Zlength Int) (moves)))) (PreH10 : (((@Zlength Int) (moves)) <= 1000000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (moves)))) (PreH14 : ((-i) <= r)) (PreH15 : (r <= i)) (PreH16 : ((-i) <= c)) (PreH17 : (c <= i)) (PreH18 : ((-i) <= minr)) (PreH19 : (minr <= (0 : Int))) (PreH20 : ((0 : Int) <= maxr)) (PreH21 : (maxr <= i)) (PreH22 : ((-i) <= minc)) (PreH23 : (minc <= (0 : Int))) (PreH24 : ((0 : Int) <= maxc)) (PreH25 : (maxc <= i)) (PreH26 : (br = (0 : Int))) (PreH27 : (bc = (0 : Int))) (PreH28 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH29 : (WindowFits n m minr maxr minc maxc)) (PreH30 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH31 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH32 : (68 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH33 : (76 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxc" ) )) # Int |->_)
@@ -921,7 +1017,7 @@ forall (PreH1 : ((c + 1) > maxc)) (PreH2 : ((c + 1) < minc)) (PreH3 : (r > maxr)
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_36 : Prop :=
+noncomputable def solver_safety_wit_40 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : ((c + 1) > maxc)) (PreH2 : ((c + 1) < minc)) (PreH3 : (r <= maxr)) (PreH4 : (r >= minr)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 1000000)) (PreH9 : (1 <= ((@Zlength Int) (moves)))) (PreH10 : (((@Zlength Int) (moves)) <= 1000000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (moves)))) (PreH14 : ((-i) <= r)) (PreH15 : (r <= i)) (PreH16 : ((-i) <= c)) (PreH17 : (c <= i)) (PreH18 : ((-i) <= minr)) (PreH19 : (minr <= (0 : Int))) (PreH20 : ((0 : Int) <= maxr)) (PreH21 : (maxr <= i)) (PreH22 : ((-i) <= minc)) (PreH23 : (minc <= (0 : Int))) (PreH24 : ((0 : Int) <= maxc)) (PreH25 : (maxc <= i)) (PreH26 : (br = (0 : Int))) (PreH27 : (bc = (0 : Int))) (PreH28 : (PrefixWindow moves i r c minr maxr minc maxc)) (PreH29 : (WindowFits n m minr maxr minc maxc)) (PreH30 : ((Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH31 : (85 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH32 : (68 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH33 : (76 ≠ (Znth i (moves ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) ,
   ((( &( "nmaxc" ) )) # Int |->_)
@@ -948,7 +1044,7 @@ forall (PreH1 : ((c + 1) > maxc)) (PreH2 : ((c + 1) < minc)) (PreH3 : (r <= maxr
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_41 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (oldr : Int) (oldc : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (nminr : Int) (nmaxr : Int) (nminc : Int) (nmaxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000)) (PreH5 : (1 <= ((@Zlength Int) (moves)))) (PreH6 : (((@Zlength Int) (moves)) <= 1000000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < ((@Zlength Int) (moves)))) (PreH10 : ((-(i + 1)) <= r)) (PreH11 : (r <= (i + 1))) (PreH12 : ((-(i + 1)) <= c)) (PreH13 : (c <= (i + 1))) (PreH14 : ((-i) <= minr)) (PreH15 : (minr <= (0 : Int))) (PreH16 : ((0 : Int) <= maxr)) (PreH17 : (maxr <= i)) (PreH18 : ((-i) <= minc)) (PreH19 : (minc <= (0 : Int))) (PreH20 : ((0 : Int) <= maxc)) (PreH21 : (maxc <= i)) (PreH22 : ((-(i + 1)) <= nminr)) (PreH23 : (nminr <= (0 : Int))) (PreH24 : ((0 : Int) <= nmaxr)) (PreH25 : (nmaxr <= (i + 1))) (PreH26 : ((-(i + 1)) <= nminc)) (PreH27 : (nminc <= (0 : Int))) (PreH28 : ((0 : Int) <= nmaxc)) (PreH29 : (nmaxc <= (i + 1))) (PreH30 : (br = (0 : Int))) (PreH31 : (bc = (0 : Int))) (PreH32 : (PrefixWindow moves i oldr oldc minr maxr minc maxc)) (PreH33 : (WindowFits n m minr maxr minc maxc)) (PreH34 : (PrefixWindow moves (i + 1) r c nminr nmaxr nminc nmaxc)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -976,7 +1072,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (
   “ ((nmaxr - nminr) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (nmaxr - nminr)) ”
 
-noncomputable def solver_safety_wit_38 : Prop :=
+noncomputable def solver_safety_wit_42 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (oldr : Int) (oldc : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (nminr : Int) (nmaxr : Int) (nminc : Int) (nmaxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : ((nmaxr - nminr) < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 1000000)) (PreH6 : (1 <= ((@Zlength Int) (moves)))) (PreH7 : (((@Zlength Int) (moves)) <= 1000000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < ((@Zlength Int) (moves)))) (PreH11 : ((-(i + 1)) <= r)) (PreH12 : (r <= (i + 1))) (PreH13 : ((-(i + 1)) <= c)) (PreH14 : (c <= (i + 1))) (PreH15 : ((-i) <= minr)) (PreH16 : (minr <= (0 : Int))) (PreH17 : ((0 : Int) <= maxr)) (PreH18 : (maxr <= i)) (PreH19 : ((-i) <= minc)) (PreH20 : (minc <= (0 : Int))) (PreH21 : ((0 : Int) <= maxc)) (PreH22 : (maxc <= i)) (PreH23 : ((-(i + 1)) <= nminr)) (PreH24 : (nminr <= (0 : Int))) (PreH25 : ((0 : Int) <= nmaxr)) (PreH26 : (nmaxr <= (i + 1))) (PreH27 : ((-(i + 1)) <= nminc)) (PreH28 : (nminc <= (0 : Int))) (PreH29 : ((0 : Int) <= nmaxc)) (PreH30 : (nmaxc <= (i + 1))) (PreH31 : (br = (0 : Int))) (PreH32 : (bc = (0 : Int))) (PreH33 : (PrefixWindow moves i oldr oldc minr maxr minc maxc)) (PreH34 : (WindowFits n m minr maxr minc maxc)) (PreH35 : (PrefixWindow moves (i + 1) r c nminr nmaxr nminc nmaxc)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -1004,7 +1100,7 @@ forall (PreH1 : ((nmaxr - nminr) < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000
   “ ((nmaxc - nminc) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (nmaxc - nminc)) ”
 
-noncomputable def solver_safety_wit_39 : Prop :=
+noncomputable def solver_safety_wit_43 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (oldr : Int) (oldc : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (nminr : Int) (nmaxr : Int) (nminc : Int) (nmaxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : ((nmaxc - nminc) < m)) (PreH2 : ((nmaxr - nminr) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 1000000)) (PreH7 : (1 <= ((@Zlength Int) (moves)))) (PreH8 : (((@Zlength Int) (moves)) <= 1000000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < ((@Zlength Int) (moves)))) (PreH12 : ((-(i + 1)) <= r)) (PreH13 : (r <= (i + 1))) (PreH14 : ((-(i + 1)) <= c)) (PreH15 : (c <= (i + 1))) (PreH16 : ((-i) <= minr)) (PreH17 : (minr <= (0 : Int))) (PreH18 : ((0 : Int) <= maxr)) (PreH19 : (maxr <= i)) (PreH20 : ((-i) <= minc)) (PreH21 : (minc <= (0 : Int))) (PreH22 : ((0 : Int) <= maxc)) (PreH23 : (maxc <= i)) (PreH24 : ((-(i + 1)) <= nminr)) (PreH25 : (nminr <= (0 : Int))) (PreH26 : ((0 : Int) <= nmaxr)) (PreH27 : (nmaxr <= (i + 1))) (PreH28 : ((-(i + 1)) <= nminc)) (PreH29 : (nminc <= (0 : Int))) (PreH30 : ((0 : Int) <= nmaxc)) (PreH31 : (nmaxc <= (i + 1))) (PreH32 : (br = (0 : Int))) (PreH33 : (bc = (0 : Int))) (PreH34 : (PrefixWindow moves i oldr oldc minr maxr minc maxc)) (PreH35 : (WindowFits n m minr maxr minc maxc)) (PreH36 : (PrefixWindow moves (i + 1) r c nminr nmaxr nminc nmaxc)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -1028,7 +1124,31 @@ forall (PreH1 : ((nmaxc - nminc) < m)) (PreH2 : ((nmaxr - nminr) < n)) (PreH3 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_40 : Prop :=
+noncomputable def solver_safety_wit_44 : Prop :=
+  forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (oldr : Int) (oldc : Int) (i : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (nminr : Int) (nmaxr : Int) (nminc : Int) (nmaxc : Int) (br : Int) (bc : Int) ,
+forall (PreH1 : ((nmaxc - nminc) < m)) (PreH2 : ((nmaxr - nminr) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 1000000)) (PreH7 : (1 <= ((@Zlength Int) (moves)))) (PreH8 : (((@Zlength Int) (moves)) <= 1000000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < ((@Zlength Int) (moves)))) (PreH12 : ((-(i + 1)) <= r)) (PreH13 : (r <= (i + 1))) (PreH14 : ((-(i + 1)) <= c)) (PreH15 : (c <= (i + 1))) (PreH16 : ((-i) <= minr)) (PreH17 : (minr <= (0 : Int))) (PreH18 : ((0 : Int) <= maxr)) (PreH19 : (maxr <= i)) (PreH20 : ((-i) <= minc)) (PreH21 : (minc <= (0 : Int))) (PreH22 : ((0 : Int) <= maxc)) (PreH23 : (maxc <= i)) (PreH24 : ((-(i + 1)) <= nminr)) (PreH25 : (nminr <= (0 : Int))) (PreH26 : ((0 : Int) <= nmaxr)) (PreH27 : (nmaxr <= (i + 1))) (PreH28 : ((-(i + 1)) <= nminc)) (PreH29 : (nminc <= (0 : Int))) (PreH30 : ((0 : Int) <= nmaxc)) (PreH31 : (nmaxc <= (i + 1))) (PreH32 : (br = (0 : Int))) (PreH33 : (bc = (0 : Int))) (PreH34 : (PrefixWindow moves i oldr oldc minr maxr minc maxc)) (PreH35 : (WindowFits n m minr maxr minc maxc)) (PreH36 : (PrefixWindow moves (i + 1) r c nminr nmaxr nminc nmaxc)) ,
+  ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "row" ) )) # Ptr |-> (row))
+  ** ((( &( "col" ) )) # Ptr |-> (col))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "minr" ) )) # Int |-> (nminr))
+  ** ((( &( "maxr" ) )) # Int |-> (nmaxr))
+  ** ((( &( "minc" ) )) # Int |-> (nminc))
+  ** ((( &( "maxc" ) )) # Int |-> (nmaxc))
+  ** ((( &( "br" ) )) # Int |-> (br))
+  ** ((( &( "bc" ) )) # Int |-> (bc))
+  ** (charArray.full s (((@Zlength Int) (moves)) + 1) (moves ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.full row 1 (1 :: (@List.nil Int)))
+  ** (intArray.full col 1 (1 :: (@List.nil Int)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_45 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000)) (PreH5 : (1 <= ((@Zlength Int) (moves)))) (PreH6 : (((@Zlength Int) (moves)) <= 1000000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH8 : ((-((@Zlength Int) (moves))) <= r)) (PreH9 : (r <= ((@Zlength Int) (moves)))) (PreH10 : ((-((@Zlength Int) (moves))) <= c)) (PreH11 : (c <= ((@Zlength Int) (moves)))) (PreH12 : ((-((@Zlength Int) (moves))) <= minr)) (PreH13 : (minr <= (0 : Int))) (PreH14 : ((0 : Int) <= maxr)) (PreH15 : (maxr <= ((@Zlength Int) (moves)))) (PreH16 : ((-((@Zlength Int) (moves))) <= minc)) (PreH17 : (minc <= (0 : Int))) (PreH18 : ((0 : Int) <= maxc)) (PreH19 : (maxc <= ((@Zlength Int) (moves)))) (PreH20 : (br = (0 : Int))) (PreH21 : (bc = (0 : Int))) (PreH22 : (OptimalPrefixWindow n m moves minr maxr minc maxc)) ,
   ((( &( "row" ) )) # Ptr |-> (row))
@@ -1051,7 +1171,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (
   “ ((1 - minr) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (1 - minr)) ”
 
-noncomputable def solver_safety_wit_41 : Prop :=
+noncomputable def solver_safety_wit_46 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000)) (PreH5 : (1 <= ((@Zlength Int) (moves)))) (PreH6 : (((@Zlength Int) (moves)) <= 1000000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH8 : ((-((@Zlength Int) (moves))) <= r)) (PreH9 : (r <= ((@Zlength Int) (moves)))) (PreH10 : ((-((@Zlength Int) (moves))) <= c)) (PreH11 : (c <= ((@Zlength Int) (moves)))) (PreH12 : ((-((@Zlength Int) (moves))) <= minr)) (PreH13 : (minr <= (0 : Int))) (PreH14 : ((0 : Int) <= maxr)) (PreH15 : (maxr <= ((@Zlength Int) (moves)))) (PreH16 : ((-((@Zlength Int) (moves))) <= minc)) (PreH17 : (minc <= (0 : Int))) (PreH18 : ((0 : Int) <= maxc)) (PreH19 : (maxc <= ((@Zlength Int) (moves)))) (PreH20 : (br = (0 : Int))) (PreH21 : (bc = (0 : Int))) (PreH22 : (OptimalPrefixWindow n m moves minr maxr minc maxc)) ,
   ((( &( "row" ) )) # Ptr |-> (row))
@@ -1074,7 +1194,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_42 : Prop :=
+noncomputable def solver_safety_wit_47 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000)) (PreH5 : (1 <= ((@Zlength Int) (moves)))) (PreH6 : (((@Zlength Int) (moves)) <= 1000000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH8 : ((-((@Zlength Int) (moves))) <= r)) (PreH9 : (r <= ((@Zlength Int) (moves)))) (PreH10 : ((-((@Zlength Int) (moves))) <= c)) (PreH11 : (c <= ((@Zlength Int) (moves)))) (PreH12 : ((-((@Zlength Int) (moves))) <= minr)) (PreH13 : (minr <= (0 : Int))) (PreH14 : ((0 : Int) <= maxr)) (PreH15 : (maxr <= ((@Zlength Int) (moves)))) (PreH16 : ((-((@Zlength Int) (moves))) <= minc)) (PreH17 : (minc <= (0 : Int))) (PreH18 : ((0 : Int) <= maxc)) (PreH19 : (maxc <= ((@Zlength Int) (moves)))) (PreH20 : (br = (0 : Int))) (PreH21 : (bc = (0 : Int))) (PreH22 : (OptimalPrefixWindow n m moves minr maxr minc maxc)) ,
   ((( &( "row" ) )) # Ptr |-> (row))
@@ -1097,7 +1217,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (
   “ ((1 - minc) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (1 - minc)) ”
 
-noncomputable def solver_safety_wit_43 : Prop :=
+noncomputable def solver_safety_wit_48 : Prop :=
   forall (moves : (List Int)) (s : Int) (n : Int) (m : Int) (row : Int) (col : Int) (r : Int) (c : Int) (minr : Int) (maxr : Int) (minc : Int) (maxc : Int) (br : Int) (bc : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 1000000)) (PreH5 : (1 <= ((@Zlength Int) (moves)))) (PreH6 : (((@Zlength Int) (moves)) <= 1000000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (moves)))) -> (((((Znth k moves (0 : Int)) = 76) ∨ ((Znth k moves (0 : Int)) = 82)) ∨ ((Znth k moves (0 : Int)) = 68)) ∨ ((Znth k moves (0 : Int)) = 85)))) (PreH8 : ((-((@Zlength Int) (moves))) <= r)) (PreH9 : (r <= ((@Zlength Int) (moves)))) (PreH10 : ((-((@Zlength Int) (moves))) <= c)) (PreH11 : (c <= ((@Zlength Int) (moves)))) (PreH12 : ((-((@Zlength Int) (moves))) <= minr)) (PreH13 : (minr <= (0 : Int))) (PreH14 : ((0 : Int) <= maxr)) (PreH15 : (maxr <= ((@Zlength Int) (moves)))) (PreH16 : ((-((@Zlength Int) (moves))) <= minc)) (PreH17 : (minc <= (0 : Int))) (PreH18 : ((0 : Int) <= maxc)) (PreH19 : (maxc <= ((@Zlength Int) (moves)))) (PreH20 : (br = (0 : Int))) (PreH21 : (bc = (0 : Int))) (PreH22 : (OptimalPrefixWindow n m moves minr maxr minc maxc)) ,
   ((( &( "row" ) )) # Ptr |-> (row))
@@ -4043,6 +4163,11 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_41 : solver_safety_wit_41
   proof_of_solver_safety_wit_42 : solver_safety_wit_42
   proof_of_solver_safety_wit_43 : solver_safety_wit_43
+  proof_of_solver_safety_wit_44 : solver_safety_wit_44
+  proof_of_solver_safety_wit_45 : solver_safety_wit_45
+  proof_of_solver_safety_wit_46 : solver_safety_wit_46
+  proof_of_solver_safety_wit_47 : solver_safety_wit_47
+  proof_of_solver_safety_wit_48 : solver_safety_wit_48
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List Lia.
+From Stdlib Require Import ZArith List Lia.
 From AUXLib Require Import ListLib.
 Import ListNotations.
 Local Open Scope Z_scope.

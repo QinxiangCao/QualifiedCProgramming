@@ -46,7 +46,6 @@ $buildPlan = @(
     @{ Path = "listlib"; Target = @() },
     @{ Path = "fixedpoints"; Target = @() },
     @{ Path = "maxminlib"; Target = @() },
-    @{ Path = "sumlib"; Target = @() },
     @{ Path = "graphlib"; Target = @() },
     @{ Path = "flocq"; Target = @() },
     @{ Path = "SeparationLogic"; Target = @() },

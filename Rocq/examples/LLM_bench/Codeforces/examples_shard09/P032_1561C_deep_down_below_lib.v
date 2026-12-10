@@ -1,8 +1,6 @@
 From AUXLib Require Import ListLib.
 
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -122,7 +120,7 @@ Definition CaveSummaryBounds (requirements gains : list Z) : Prop :=
      1 <= Znth i requirements 0 <= 1000000001 /\
      1 <= Znth i gains 0 <= 100000).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma double_replace_suffix__sift_swap :
   forall {A : Type} (l : list A) (vi vj : A) i j lo hi,
     0 <= i < lo ->

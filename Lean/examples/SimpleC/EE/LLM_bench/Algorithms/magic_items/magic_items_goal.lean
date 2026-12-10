@@ -644,6 +644,24 @@ forall (PreH1 : ((((Znth i bl (0 : Int)) - (Znth i al (0 : Int))) - c) > (0 : In
 
 noncomputable def magic_items_safety_wit_13 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (i : Int) (t : Int) (s : Int) (ans : Int) ,
+forall (PreH1 : ((((Znth i bl (0 : Int)) - (Znth i al (0 : Int))) - c) > (0 : Int))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH10 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH12 : (t = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (al)))))) (PreH13 : (s = (FreeCash (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH14 : (ans = (UnconstrainedRevenue (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH15 : ((0 : Int) <= t)) (PreH16 : (t <= (10000 * i))) (PreH17 : ((0 : Int) <= s)) (PreH18 : (s <= (10000 * i))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= (10000 * i))) ,
+  (intArray.full a n al)
+  ** (intArray.full b n bl)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "t" ) )) # Int |-> ((t + (Znth i al (0 : Int)))))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "ans" ) )) # Int |-> (((ans + (Znth i al (0 : Int))) + (((Znth i bl (0 : Int)) - (Znth i al (0 : Int))) - c))))
+  ** (intArray.undef_full ( &( "dp" ) ) 5001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def magic_items_safety_wit_14 : Prop :=
+  forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (i : Int) (t : Int) (s : Int) (ans : Int) ,
 forall (PreH1 : ((((Znth i bl (0 : Int)) - (Znth i al (0 : Int))) - c) <= (0 : Int))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH10 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH12 : (t = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (al)))))) (PreH13 : (s = (FreeCash (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH14 : (ans = (UnconstrainedRevenue (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH15 : ((0 : Int) <= t)) (PreH16 : (t <= (10000 * i))) (PreH17 : ((0 : Int) <= s)) (PreH18 : (s <= (10000 * i))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= (10000 * i))) ,
   (intArray.full a n al)
   ** (intArray.full b n bl)
@@ -660,7 +678,25 @@ forall (PreH1 : ((((Znth i bl (0 : Int)) - (Znth i al (0 : Int))) - c) <= (0 : I
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def magic_items_safety_wit_14 : Prop :=
+noncomputable def magic_items_safety_wit_15 : Prop :=
+  forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (i : Int) (t : Int) (s : Int) (ans : Int) ,
+forall (PreH1 : ((((Znth i bl (0 : Int)) - (Znth i al (0 : Int))) - c) <= (0 : Int))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH10 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH12 : (t = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (al)))))) (PreH13 : (s = (FreeCash (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH14 : (ans = (UnconstrainedRevenue (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH15 : ((0 : Int) <= t)) (PreH16 : (t <= (10000 * i))) (PreH17 : ((0 : Int) <= s)) (PreH18 : (s <= (10000 * i))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= (10000 * i))) ,
+  (intArray.full a n al)
+  ** (intArray.full b n bl)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "t" ) )) # Int |-> ((t + (Znth i al (0 : Int)))))
+  ** ((( &( "s" ) )) # Int |-> ((s + (Znth i al (0 : Int)))))
+  ** ((( &( "ans" ) )) # Int |-> ((ans + (Znth i al (0 : Int)))))
+  ** (intArray.undef_full ( &( "dp" ) ) 5001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def magic_items_safety_wit_16 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (i : Int) (t : Int) (s : Int) (ans : Int) ,
 forall (PreH1 : (s < c)) (PreH2 : (t >= c)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH11 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH13 : (t = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (al)))))) (PreH14 : (s = (FreeCash (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH15 : (ans = (UnconstrainedRevenue (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH16 : ((0 : Int) <= t)) (PreH17 : (t <= (10000 * i))) (PreH18 : ((0 : Int) <= s)) (PreH19 : (s <= (10000 * i))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= (10000 * i))) ,
   ((( &( "k" ) )) # Int |->_)
@@ -678,43 +714,43 @@ forall (PreH1 : (s < c)) (PreH2 : (t >= c)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)
   “ ((c - s) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c - s)) ”
 
-noncomputable def magic_items_safety_wit_15 : Prop :=
-  forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (i : Int) (t : Int) (s : Int) (ans : Int) ,
-forall (PreH1 : (s < c)) (PreH2 : (t >= c)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH11 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH13 : (t = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (al)))))) (PreH14 : (s = (FreeCash (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH15 : (ans = (UnconstrainedRevenue (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH16 : ((0 : Int) <= t)) (PreH17 : (t <= (10000 * i))) (PreH18 : ((0 : Int) <= s)) (PreH19 : (s <= (10000 * i))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= (10000 * i))) ,
-  ((( &( "k" ) )) # Int |-> ((c - s)))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "b" ) )) # Ptr |-> (b))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "t" ) )) # Int |-> (t))
-  ** ((( &( "s" ) )) # Int |-> (s))
-  ** ((( &( "ans" ) )) # Int |-> (ans))
-  ** (intArray.full a n al)
-  ** (intArray.full b n bl)
-  ** (intArray.undef_full ( &( "dp" ) ) 5001)
-|--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
-
-noncomputable def magic_items_safety_wit_16 : Prop :=
-  forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (i : Int) (t : Int) (s : Int) (ans : Int) ,
-forall (PreH1 : (s < c)) (PreH2 : (t >= c)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH11 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH13 : (t = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (al)))))) (PreH14 : (s = (FreeCash (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH15 : (ans = (UnconstrainedRevenue (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH16 : ((0 : Int) <= t)) (PreH17 : (t <= (10000 * i))) (PreH18 : ((0 : Int) <= s)) (PreH19 : (s <= (10000 * i))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= (10000 * i))) ,
-  ((( &( "k" ) )) # Int |-> ((c - s)))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "b" ) )) # Ptr |-> (b))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "t" ) )) # Int |-> (t))
-  ** ((( &( "s" ) )) # Int |-> (s))
-  ** ((( &( "ans" ) )) # Int |-> (ans))
-  ** (intArray.full a n al)
-  ** (intArray.full b n bl)
-  ** (intArray.undef_full ( &( "dp" ) ) 5001)
-|--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
-
 noncomputable def magic_items_safety_wit_17 : Prop :=
+  forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (i : Int) (t : Int) (s : Int) (ans : Int) ,
+forall (PreH1 : (s < c)) (PreH2 : (t >= c)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH11 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH13 : (t = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (al)))))) (PreH14 : (s = (FreeCash (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH15 : (ans = (UnconstrainedRevenue (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH16 : ((0 : Int) <= t)) (PreH17 : (t <= (10000 * i))) (PreH18 : ((0 : Int) <= s)) (PreH19 : (s <= (10000 * i))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= (10000 * i))) ,
+  ((( &( "k" ) )) # Int |-> ((c - s)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "t" ) )) # Int |-> (t))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full a n al)
+  ** (intArray.full b n bl)
+  ** (intArray.undef_full ( &( "dp" ) ) 5001)
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def magic_items_safety_wit_18 : Prop :=
+  forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (i : Int) (t : Int) (s : Int) (ans : Int) ,
+forall (PreH1 : (s < c)) (PreH2 : (t >= c)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH11 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH13 : (t = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (al)))))) (PreH14 : (s = (FreeCash (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH15 : (ans = (UnconstrainedRevenue (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH16 : ((0 : Int) <= t)) (PreH17 : (t <= (10000 * i))) (PreH18 : ((0 : Int) <= s)) (PreH19 : (s <= (10000 * i))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= (10000 * i))) ,
+  ((( &( "k" ) )) # Int |-> ((c - s)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "t" ) )) # Int |-> (t))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full a n al)
+  ** (intArray.full b n bl)
+  ** (intArray.undef_full ( &( "dp" ) ) 5001)
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def magic_items_safety_wit_19 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (i : Int) (t : Int) (s : Int) (ans : Int) ,
 forall (PreH1 : (s < c)) (PreH2 : (t >= c)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH11 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH12 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH13 : (t = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (al)))))) (PreH14 : (s = (FreeCash (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH15 : (ans = (UnconstrainedRevenue (c) (((@sublist Int) ((0 : Int)) (i) (al))) (((@sublist Int) ((0 : Int)) (i) (bl)))))) (PreH16 : ((0 : Int) <= t)) (PreH17 : (t <= (10000 * i))) (PreH18 : ((0 : Int) <= s)) (PreH19 : (s <= (10000 * i))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= (10000 * i))) ,
   ((( &( "j" ) )) # Int |->_)
@@ -734,7 +770,7 @@ forall (PreH1 : (s < c)) (PreH2 : (t >= c)) (PreH3 : (i >= n)) (PreH4 : (1 <= n)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def magic_items_safety_wit_18 : Prop :=
+noncomputable def magic_items_safety_wit_20 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (j : Int) (ans : Int) ,
 forall (PreH1 : (j <= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (1 <= j)) (PreH9 : (j <= (k + 1))) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : (((@Znth Int) ((0 : Int)) (dl) ((0 : Int))) = (0 : Int))) (PreH19 : ((@Forall Int) ((@Eq Int) (10000001)) ((@sublist Int) (1) (j) (dl)))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -754,7 +790,7 @@ forall (PreH1 : (j <= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <
   “ (10000001 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10000001) ”
 
-noncomputable def magic_items_safety_wit_19 : Prop :=
+noncomputable def magic_items_safety_wit_21 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (j : Int) (ans : Int) ,
 forall (PreH1 : (j <= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (1 <= j)) (PreH9 : (j <= (k + 1))) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : (((@Znth Int) ((0 : Int)) (dl) ((0 : Int))) = (0 : Int))) (PreH19 : ((@Forall Int) ((@Eq Int) (10000001)) ((@sublist Int) (1) (j) (dl)))) ,
   (intArray.seg ( &( "dp" ) ) (0 : Int) (j + 1) (dl ++ (10000001 :: (@List.nil Int))))
@@ -774,7 +810,27 @@ forall (PreH1 : (j <= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def magic_items_safety_wit_20 : Prop :=
+noncomputable def magic_items_safety_wit_22 : Prop :=
+  forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (j : Int) (ans : Int) ,
+forall (PreH1 : (j <= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (1 <= j)) (PreH9 : (j <= (k + 1))) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : (((@Znth Int) ((0 : Int)) (dl) ((0 : Int))) = (0 : Int))) (PreH19 : ((@Forall Int) ((@Eq Int) (10000001)) ((@sublist Int) (1) (j) (dl)))) ,
+  (intArray.seg ( &( "dp" ) ) (0 : Int) (j + 1) (dl ++ (10000001 :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "dp" ) ) (j + 1) 5001)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full a n al)
+  ** (intArray.full b n bl)
+  ** ((( &( "s" ) )) # Int |->_)
+  ** ((( &( "t" ) )) # Int |->_)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def magic_items_safety_wit_23 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (j : Int) (ans : Int) ,
 forall (PreH1 : (j > k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : (1 <= j)) (PreH9 : (j <= (k + 1))) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : (((@Znth Int) ((0 : Int)) (dl) ((0 : Int))) = (0 : Int))) (PreH19 : ((@Forall Int) ((@Eq Int) (10000001)) ((@sublist Int) (1) (j) (dl)))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -794,7 +850,7 @@ forall (PreH1 : (j > k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def magic_items_safety_wit_21 : Prop :=
+noncomputable def magic_items_safety_wit_24 : Prop :=
   (
 forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
@@ -838,7 +894,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
   “ ((INT_MIN) <= (((Znth i bl (0 : Int)) - (Znth i al (0 : Int))) - c)) ”
 )
 
-noncomputable def magic_items_safety_wit_21_split_goal_1 : Prop :=
+noncomputable def magic_items_safety_wit_24_split_goal_1 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full a n al)
@@ -858,7 +914,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
 |--
   “ ((((Znth i bl (0 : Int)) - (Znth i al (0 : Int))) - c) <= INT_MAX) ”
 
-noncomputable def magic_items_safety_wit_21_split_goal_2 : Prop :=
+noncomputable def magic_items_safety_wit_24_split_goal_2 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full a n al)
@@ -878,7 +934,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
 |--
   “ ((INT_MIN) <= (((Znth i bl (0 : Int)) - (Znth i al (0 : Int))) - c)) ”
 
-noncomputable def magic_items_safety_wit_22 : Prop :=
+noncomputable def magic_items_safety_wit_25 : Prop :=
   (
 forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
@@ -922,7 +978,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
   “ ((INT_MIN) <= ((Znth i bl (0 : Int)) - (Znth i al (0 : Int)))) ”
 )
 
-noncomputable def magic_items_safety_wit_22_split_goal_1 : Prop :=
+noncomputable def magic_items_safety_wit_25_split_goal_1 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full a n al)
@@ -942,7 +998,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
 |--
   “ (((Znth i bl (0 : Int)) - (Znth i al (0 : Int))) <= INT_MAX) ”
 
-noncomputable def magic_items_safety_wit_22_split_goal_2 : Prop :=
+noncomputable def magic_items_safety_wit_25_split_goal_2 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full a n al)
@@ -962,7 +1018,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
 |--
   “ ((INT_MIN) <= ((Znth i bl (0 : Int)) - (Znth i al (0 : Int)))) ”
 
-noncomputable def magic_items_safety_wit_23 : Prop :=
+noncomputable def magic_items_safety_wit_26 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full a n al)
@@ -983,7 +1039,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def magic_items_safety_wit_24 : Prop :=
+noncomputable def magic_items_safety_wit_27 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (1 <= c)) (PreH4 : (c <= 5000)) (PreH5 : (1 <= k)) (PreH6 : (k <= c)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= k)) (PreH11 : (1 <= (Znth i al (0 : Int)))) (PreH12 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH13 : ((0 : Int) < d)) (PreH14 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH15 : (c <= (ListLib.sum (al)))) (PreH16 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH17 : ((0 : Int) <= ans)) (PreH18 : (ans <= 10000000)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH20 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH24 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH25 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -1005,7 +1061,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (1 <= c)) (PreH4 : (c <
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def magic_items_safety_wit_25 : Prop :=
+noncomputable def magic_items_safety_wit_28 : Prop :=
   (
 forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= k)) (PreH12 : (1 <= (Znth i al (0 : Int)))) (PreH13 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH14 : ((0 : Int) < d)) (PreH15 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH16 : (c <= (ListLib.sum (al)))) (PreH17 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= 10000000)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH21 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH25 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH26 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
@@ -1053,7 +1109,7 @@ forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4
   “ ((INT_MIN) <= (j - (Znth i al (0 : Int)))) ”
 )
 
-noncomputable def magic_items_safety_wit_25_split_goal_1 : Prop :=
+noncomputable def magic_items_safety_wit_28_split_goal_1 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= k)) (PreH12 : (1 <= (Znth i al (0 : Int)))) (PreH13 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH14 : ((0 : Int) < d)) (PreH15 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH16 : (c <= (ListLib.sum (al)))) (PreH17 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= 10000000)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH21 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH25 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH26 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full a n al)
@@ -1075,7 +1131,7 @@ forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4
 |--
   “ ((j - (Znth i al (0 : Int))) <= INT_MAX) ”
 
-noncomputable def magic_items_safety_wit_25_split_goal_2 : Prop :=
+noncomputable def magic_items_safety_wit_28_split_goal_2 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= k)) (PreH12 : (1 <= (Znth i al (0 : Int)))) (PreH13 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH14 : ((0 : Int) < d)) (PreH15 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH16 : (c <= (ListLib.sum (al)))) (PreH17 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= 10000000)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH21 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH25 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH26 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full a n al)
@@ -1097,7 +1153,7 @@ forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4
 |--
   “ ((INT_MIN) <= (j - (Znth i al (0 : Int)))) ”
 
-noncomputable def magic_items_safety_wit_26 : Prop :=
+noncomputable def magic_items_safety_wit_29 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= k)) (PreH12 : (1 <= (Znth i al (0 : Int)))) (PreH13 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH14 : ((0 : Int) < d)) (PreH15 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH16 : (c <= (ListLib.sum (al)))) (PreH17 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= 10000000)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH21 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH25 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH26 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full a n al)
@@ -1120,7 +1176,7 @@ forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def magic_items_safety_wit_27 : Prop :=
+noncomputable def magic_items_safety_wit_30 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : ((j - (Znth i al (0 : Int))) < (0 : Int))) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al (0 : Int)))) (PreH14 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH15 : ((0 : Int) < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH17 : (c <= (ListLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH22 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH26 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH27 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full a n al)
@@ -1143,7 +1199,7 @@ forall (PreH1 : ((j - (Znth i al (0 : Int))) < (0 : Int))) (PreH2 : (j > (0 : In
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def magic_items_safety_wit_28 : Prop :=
+noncomputable def magic_items_safety_wit_31 : Prop :=
   (
 forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : ((j - (Znth i al (0 : Int))) < (0 : Int))) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al (0 : Int)))) (PreH14 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH15 : ((0 : Int) < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH17 : (c <= (ListLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH22 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH26 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH27 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
@@ -1193,7 +1249,7 @@ forall (PreH1 : ((j - (Znth i al (0 : Int))) < (0 : Int))) (PreH2 : (j > (0 : In
   “ ((INT_MIN) <= ((Znth (0 : Int) dl (0 : Int)) + d)) ”
 )
 
-noncomputable def magic_items_safety_wit_28_split_goal_1 : Prop :=
+noncomputable def magic_items_safety_wit_31_split_goal_1 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : ((j - (Znth i al (0 : Int))) < (0 : Int))) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al (0 : Int)))) (PreH14 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH15 : ((0 : Int) < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH17 : (c <= (ListLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH22 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH26 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH27 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full ( &( "dp" ) ) (k + 1) dl)
@@ -1216,7 +1272,7 @@ forall (PreH1 : ((j - (Znth i al (0 : Int))) < (0 : Int))) (PreH2 : (j > (0 : In
 |--
   “ (((Znth (0 : Int) dl (0 : Int)) + d) <= INT_MAX) ”
 
-noncomputable def magic_items_safety_wit_28_split_goal_2 : Prop :=
+noncomputable def magic_items_safety_wit_31_split_goal_2 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : ((j - (Znth i al (0 : Int))) < (0 : Int))) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al (0 : Int)))) (PreH14 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH15 : ((0 : Int) < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH17 : (c <= (ListLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH22 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH26 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH27 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full ( &( "dp" ) ) (k + 1) dl)
@@ -1239,7 +1295,7 @@ forall (PreH1 : ((j - (Znth i al (0 : Int))) < (0 : Int))) (PreH2 : (j > (0 : In
 |--
   “ ((INT_MIN) <= ((Znth (0 : Int) dl (0 : Int)) + d)) ”
 
-noncomputable def magic_items_safety_wit_29 : Prop :=
+noncomputable def magic_items_safety_wit_32 : Prop :=
   (
 forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : ((j - (Znth i al (0 : Int))) >= (0 : Int))) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al (0 : Int)))) (PreH14 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH15 : ((0 : Int) < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH17 : (c <= (ListLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH22 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH26 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH27 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
@@ -1289,7 +1345,7 @@ forall (PreH1 : ((j - (Znth i al (0 : Int))) >= (0 : Int))) (PreH2 : (j > (0 : I
   “ ((INT_MIN) <= ((Znth (j - (Znth i al (0 : Int))) dl (0 : Int)) + d)) ”
 )
 
-noncomputable def magic_items_safety_wit_29_split_goal_1 : Prop :=
+noncomputable def magic_items_safety_wit_32_split_goal_1 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : ((j - (Znth i al (0 : Int))) >= (0 : Int))) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al (0 : Int)))) (PreH14 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH15 : ((0 : Int) < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH17 : (c <= (ListLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH22 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH26 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH27 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full ( &( "dp" ) ) (k + 1) dl)
@@ -1312,7 +1368,7 @@ forall (PreH1 : ((j - (Znth i al (0 : Int))) >= (0 : Int))) (PreH2 : (j > (0 : I
 |--
   “ (((Znth (j - (Znth i al (0 : Int))) dl (0 : Int)) + d) <= INT_MAX) ”
 
-noncomputable def magic_items_safety_wit_29_split_goal_2 : Prop :=
+noncomputable def magic_items_safety_wit_32_split_goal_2 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : ((j - (Znth i al (0 : Int))) >= (0 : Int))) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= k)) (PreH13 : (1 <= (Znth i al (0 : Int)))) (PreH14 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH15 : ((0 : Int) < d)) (PreH16 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH17 : (c <= (ListLib.sum (al)))) (PreH18 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH19 : ((0 : Int) <= ans)) (PreH20 : (ans <= 10000000)) (PreH21 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH22 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH24 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH25 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH26 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH27 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full ( &( "dp" ) ) (k + 1) dl)
@@ -1335,7 +1391,7 @@ forall (PreH1 : ((j - (Znth i al (0 : Int))) >= (0 : Int))) (PreH2 : (j > (0 : I
 |--
   “ ((INT_MIN) <= ((Znth (j - (Znth i al (0 : Int))) dl (0 : Int)) + d)) ”
 
-noncomputable def magic_items_safety_wit_30 : Prop :=
+noncomputable def magic_items_safety_wit_33 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : (((Znth (0 : Int) dl (0 : Int)) + d) < (Znth j dl (0 : Int)))) (PreH2 : ((j - (Znth i al (0 : Int))) < (0 : Int))) (PreH3 : (j > (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al (0 : Int)))) (PreH15 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH16 : ((0 : Int) < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH23 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH28 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full ( &( "dp" ) ) (k + 1) ((@replace_Znth Int) (j) (((Znth (0 : Int) dl (0 : Int)) + d)) (dl)))
@@ -1357,7 +1413,29 @@ forall (PreH1 : (((Znth (0 : Int) dl (0 : Int)) + d) < (Znth j dl (0 : Int)))) (
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def magic_items_safety_wit_31 : Prop :=
+noncomputable def magic_items_safety_wit_34 : Prop :=
+  forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
+forall (PreH1 : (((Znth (0 : Int) dl (0 : Int)) + d) < (Znth j dl (0 : Int)))) (PreH2 : ((j - (Znth i al (0 : Int))) < (0 : Int))) (PreH3 : (j > (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al (0 : Int)))) (PreH15 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH16 : ((0 : Int) < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH23 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH28 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
+  (intArray.full ( &( "dp" ) ) (k + 1) ((@replace_Znth Int) (j) (((Znth (0 : Int) dl (0 : Int)) + d)) (dl)))
+  ** (intArray.full a n al)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full b n bl)
+  ** ((( &( "s" ) )) # Int |->_)
+  ** ((( &( "t" ) )) # Int |->_)
+  ** (intArray.undef_seg ( &( "dp" ) ) (k + 1) 5001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def magic_items_safety_wit_35 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : (((Znth (j - (Znth i al (0 : Int))) dl (0 : Int)) + d) < (Znth j dl (0 : Int)))) (PreH2 : ((j - (Znth i al (0 : Int))) >= (0 : Int))) (PreH3 : (j > (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al (0 : Int)))) (PreH15 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH16 : ((0 : Int) < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH23 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH28 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full ( &( "dp" ) ) (k + 1) ((@replace_Znth Int) (j) (((Znth (j - (Znth i al (0 : Int))) dl (0 : Int)) + d)) (dl)))
@@ -1379,7 +1457,29 @@ forall (PreH1 : (((Znth (j - (Znth i al (0 : Int))) dl (0 : Int)) + d) < (Znth j
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def magic_items_safety_wit_32 : Prop :=
+noncomputable def magic_items_safety_wit_36 : Prop :=
+  forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
+forall (PreH1 : (((Znth (j - (Znth i al (0 : Int))) dl (0 : Int)) + d) < (Znth j dl (0 : Int)))) (PreH2 : ((j - (Znth i al (0 : Int))) >= (0 : Int))) (PreH3 : (j > (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al (0 : Int)))) (PreH15 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH16 : ((0 : Int) < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH23 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH28 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
+  (intArray.full ( &( "dp" ) ) (k + 1) ((@replace_Znth Int) (j) (((Znth (j - (Znth i al (0 : Int))) dl (0 : Int)) + d)) (dl)))
+  ** (intArray.full a n al)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full b n bl)
+  ** ((( &( "s" ) )) # Int |->_)
+  ** ((( &( "t" ) )) # Int |->_)
+  ** (intArray.undef_seg ( &( "dp" ) ) (k + 1) 5001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def magic_items_safety_wit_37 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : (((Znth (0 : Int) dl (0 : Int)) + d) >= (Znth j dl (0 : Int)))) (PreH2 : ((j - (Znth i al (0 : Int))) < (0 : Int))) (PreH3 : (j > (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al (0 : Int)))) (PreH15 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH16 : ((0 : Int) < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH23 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH28 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full ( &( "dp" ) ) (k + 1) dl)
@@ -1401,7 +1501,29 @@ forall (PreH1 : (((Znth (0 : Int) dl (0 : Int)) + d) >= (Znth j dl (0 : Int)))) 
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def magic_items_safety_wit_33 : Prop :=
+noncomputable def magic_items_safety_wit_38 : Prop :=
+  forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
+forall (PreH1 : (((Znth (0 : Int) dl (0 : Int)) + d) >= (Znth j dl (0 : Int)))) (PreH2 : ((j - (Znth i al (0 : Int))) < (0 : Int))) (PreH3 : (j > (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al (0 : Int)))) (PreH15 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH16 : ((0 : Int) < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH23 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH28 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
+  (intArray.full ( &( "dp" ) ) (k + 1) dl)
+  ** (intArray.full a n al)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full b n bl)
+  ** ((( &( "s" ) )) # Int |->_)
+  ** ((( &( "t" ) )) # Int |->_)
+  ** (intArray.undef_seg ( &( "dp" ) ) (k + 1) 5001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def magic_items_safety_wit_39 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : (((Znth (j - (Znth i al (0 : Int))) dl (0 : Int)) + d) >= (Znth j dl (0 : Int)))) (PreH2 : ((j - (Znth i al (0 : Int))) >= (0 : Int))) (PreH3 : (j > (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al (0 : Int)))) (PreH15 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH16 : ((0 : Int) < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH23 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH28 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full ( &( "dp" ) ) (k + 1) dl)
@@ -1423,7 +1545,29 @@ forall (PreH1 : (((Znth (j - (Znth i al (0 : Int))) dl (0 : Int)) + d) >= (Znth 
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def magic_items_safety_wit_34 : Prop :=
+noncomputable def magic_items_safety_wit_40 : Prop :=
+  forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
+forall (PreH1 : (((Znth (j - (Znth i al (0 : Int))) dl (0 : Int)) + d) >= (Znth j dl (0 : Int)))) (PreH2 : ((j - (Znth i al (0 : Int))) >= (0 : Int))) (PreH3 : (j > (0 : Int))) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 5000)) (PreH8 : (1 <= k)) (PreH9 : (k <= c)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= k)) (PreH14 : (1 <= (Znth i al (0 : Int)))) (PreH15 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH16 : ((0 : Int) < d)) (PreH17 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH18 : (c <= (ListLib.sum (al)))) (PreH19 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH20 : ((0 : Int) <= ans)) (PreH21 : (ans <= 10000000)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH23 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH25 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH26 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH27 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH28 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
+  (intArray.full ( &( "dp" ) ) (k + 1) dl)
+  ** (intArray.full a n al)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "d" ) )) # Int |-> (d))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full b n bl)
+  ** ((( &( "s" ) )) # Int |->_)
+  ** ((( &( "t" ) )) # Int |->_)
+  ** (intArray.undef_seg ( &( "dp" ) ) (k + 1) 5001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def magic_items_safety_wit_41 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
 forall (PreH1 : (j <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= k)) (PreH12 : (1 <= (Znth i al (0 : Int)))) (PreH13 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH14 : ((0 : Int) < d)) (PreH15 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH16 : (c <= (ListLib.sum (al)))) (PreH17 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= 10000000)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH21 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH25 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH26 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -1443,7 +1587,27 @@ forall (PreH1 : (j <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def magic_items_safety_wit_35 : Prop :=
+noncomputable def magic_items_safety_wit_42 : Prop :=
+  forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (j : Int) (d : Int) (ans : Int) ,
+forall (PreH1 : (j <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= k)) (PreH12 : (1 <= (Znth i al (0 : Int)))) (PreH13 : (d = ((((@Znth Int) (i) (bl) ((0 : Int))) - ((@Znth Int) (i) (al) ((0 : Int)))) - c))) (PreH14 : ((0 : Int) < d)) (PreH15 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH16 : (c <= (ListLib.sum (al)))) (PreH17 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= 10000000)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH21 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH22 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH23 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH24 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH25 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= j)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) (PreH26 : forall (q : Int), (((j < q) ∧ (q <= k)) -> (MinimumSacrifice c al bl (i + 1) q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
+  ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** (intArray.full a n al)
+  ** (intArray.full b n bl)
+  ** ((( &( "s" ) )) # Int |->_)
+  ** ((( &( "t" ) )) # Int |->_)
+  ** (intArray.full ( &( "dp" ) ) (k + 1) dl)
+  ** (intArray.undef_seg ( &( "dp" ) ) (k + 1) 5001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def magic_items_safety_wit_43 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : ((((Znth i bl (0 : Int)) - (Znth i al (0 : Int))) - c) <= (0 : Int))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH12 : (c <= (ListLib.sum (al)))) (PreH13 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= 10000000)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH17 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full a n al)
@@ -1463,7 +1627,27 @@ forall (PreH1 : ((((Znth i bl (0 : Int)) - (Znth i al (0 : Int))) - c) <= (0 : I
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def magic_items_safety_wit_36 : Prop :=
+noncomputable def magic_items_safety_wit_44 : Prop :=
+  forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
+forall (PreH1 : ((((Znth i bl (0 : Int)) - (Znth i al (0 : Int))) - c) <= (0 : Int))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 5000)) (PreH7 : (1 <= k)) (PreH8 : (k <= c)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH12 : (c <= (ListLib.sum (al)))) (PreH13 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= 10000000)) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH17 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH19 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH20 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
+  (intArray.full a n al)
+  ** (intArray.full b n bl)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "b" ) )) # Ptr |-> (b))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ans" ) )) # Int |-> (ans))
+  ** ((( &( "s" ) )) # Int |->_)
+  ** ((( &( "t" ) )) # Int |->_)
+  ** (intArray.full ( &( "dp" ) ) (k + 1) dl)
+  ** (intArray.undef_seg ( &( "dp" ) ) (k + 1) 5001)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def magic_items_safety_wit_45 : Prop :=
   (
 forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
@@ -1505,7 +1689,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <
   “ ((INT_MIN) <= (ans - (Znth k dl (0 : Int)))) ”
 )
 
-noncomputable def magic_items_safety_wit_36_split_goal_1 : Prop :=
+noncomputable def magic_items_safety_wit_45_split_goal_1 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full ( &( "dp" ) ) (k + 1) dl)
@@ -1524,7 +1708,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <
 |--
   “ ((ans - (Znth k dl (0 : Int))) <= INT_MAX) ”
 
-noncomputable def magic_items_safety_wit_36_split_goal_2 : Prop :=
+noncomputable def magic_items_safety_wit_45_split_goal_2 : Prop :=
   forall (al : (List Int)) (bl : (List Int)) (n : Int) (c : Int) (a : Int) (b : Int) (dl : (List Int)) (k : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= c)) (PreH5 : (c <= 5000)) (PreH6 : (1 <= k)) (PreH7 : (k <= c)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (k = (c - (FreeCash (c) (al) (bl))))) (PreH11 : (c <= (ListLib.sum (al)))) (PreH12 : (ans = (UnconstrainedRevenue (c) (al) (bl)))) (PreH13 : ((0 : Int) <= ans)) (PreH14 : (ans <= 10000000)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) al)) (PreH16 : ((@Forall2 Int Int) (LE.le (α := Int)) al bl)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) bl)) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) dl)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (10000001)) dl)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q <= k)) -> (MinimumSacrifice c al bl i q ((@Znth Int) (q) (dl) ((0 : Int)))))) ,
   (intArray.full ( &( "dp" ) ) (k + 1) dl)
@@ -3100,16 +3284,25 @@ structure VC_Correct : Type where
   proof_of_magic_items_safety_wit_18 : magic_items_safety_wit_18
   proof_of_magic_items_safety_wit_19 : magic_items_safety_wit_19
   proof_of_magic_items_safety_wit_20 : magic_items_safety_wit_20
+  proof_of_magic_items_safety_wit_21 : magic_items_safety_wit_21
+  proof_of_magic_items_safety_wit_22 : magic_items_safety_wit_22
   proof_of_magic_items_safety_wit_23 : magic_items_safety_wit_23
-  proof_of_magic_items_safety_wit_24 : magic_items_safety_wit_24
   proof_of_magic_items_safety_wit_26 : magic_items_safety_wit_26
   proof_of_magic_items_safety_wit_27 : magic_items_safety_wit_27
+  proof_of_magic_items_safety_wit_29 : magic_items_safety_wit_29
   proof_of_magic_items_safety_wit_30 : magic_items_safety_wit_30
-  proof_of_magic_items_safety_wit_31 : magic_items_safety_wit_31
-  proof_of_magic_items_safety_wit_32 : magic_items_safety_wit_32
   proof_of_magic_items_safety_wit_33 : magic_items_safety_wit_33
   proof_of_magic_items_safety_wit_34 : magic_items_safety_wit_34
   proof_of_magic_items_safety_wit_35 : magic_items_safety_wit_35
+  proof_of_magic_items_safety_wit_36 : magic_items_safety_wit_36
+  proof_of_magic_items_safety_wit_37 : magic_items_safety_wit_37
+  proof_of_magic_items_safety_wit_38 : magic_items_safety_wit_38
+  proof_of_magic_items_safety_wit_39 : magic_items_safety_wit_39
+  proof_of_magic_items_safety_wit_40 : magic_items_safety_wit_40
+  proof_of_magic_items_safety_wit_41 : magic_items_safety_wit_41
+  proof_of_magic_items_safety_wit_42 : magic_items_safety_wit_42
+  proof_of_magic_items_safety_wit_43 : magic_items_safety_wit_43
+  proof_of_magic_items_safety_wit_44 : magic_items_safety_wit_44
   proof_of_magic_items_return_wit_1 : magic_items_return_wit_1
   proof_of_magic_items_partial_solve_wit_1 : magic_items_partial_solve_wit_1
   proof_of_magic_items_partial_solve_wit_2 : magic_items_partial_solve_wit_2
@@ -3134,12 +3327,12 @@ structure VC_Correct : Type where
   proof_of_magic_items_safety_wit_8 : magic_items_safety_wit_8
   proof_of_magic_items_safety_wit_10 : magic_items_safety_wit_10
   proof_of_magic_items_safety_wit_11 : magic_items_safety_wit_11
-  proof_of_magic_items_safety_wit_21 : magic_items_safety_wit_21
-  proof_of_magic_items_safety_wit_22 : magic_items_safety_wit_22
+  proof_of_magic_items_safety_wit_24 : magic_items_safety_wit_24
   proof_of_magic_items_safety_wit_25 : magic_items_safety_wit_25
   proof_of_magic_items_safety_wit_28 : magic_items_safety_wit_28
-  proof_of_magic_items_safety_wit_29 : magic_items_safety_wit_29
-  proof_of_magic_items_safety_wit_36 : magic_items_safety_wit_36
+  proof_of_magic_items_safety_wit_31 : magic_items_safety_wit_31
+  proof_of_magic_items_safety_wit_32 : magic_items_safety_wit_32
+  proof_of_magic_items_safety_wit_45 : magic_items_safety_wit_45
   proof_of_magic_items_entail_wit_1 : magic_items_entail_wit_1
   proof_of_magic_items_entail_wit_2_1 : magic_items_entail_wit_2_1
   proof_of_magic_items_entail_wit_2_2 : magic_items_entail_wit_2_2

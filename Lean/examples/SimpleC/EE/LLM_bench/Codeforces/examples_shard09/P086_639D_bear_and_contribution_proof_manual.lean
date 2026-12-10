@@ -1230,7 +1230,7 @@ theorem proof_of_sort_candidates_return_wit_1 : sort_candidates_return_wit_1 := 
 
 
 
-theorem proof_of_solver_safety_wit_20_split_goal_1 : solver_safety_wit_20_split_goal_1 := by
+theorem proof_of_solver_safety_wit_21_split_goal_1 : solver_safety_wit_21_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   dump_pre_spatial
   change (((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) <= 9223372036854775807)
@@ -1238,7 +1238,7 @@ theorem proof_of_solver_safety_wit_20_split_goal_1 : solver_safety_wit_20_split_
   have hr := (rem5_quot5_spec__solver_safety_cand_a (j-Znth i sh 0)).2
   omega
 
-theorem proof_of_solver_safety_wit_20_split_goal_2 : solver_safety_wit_20_split_goal_2 := by
+theorem proof_of_solver_safety_wit_21_split_goal_2 : solver_safety_wit_21_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   dump_pre_spatial
   change ((-9223372036854775808) <= ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5))
@@ -1246,16 +1246,16 @@ theorem proof_of_solver_safety_wit_20_split_goal_2 : solver_safety_wit_20_split_
   have hr := (rem5_quot5_spec__solver_safety_cand_a (j-Znth i sh 0)).2
   omega
 
-theorem proof_of_solver_safety_wit_20 : solver_safety_wit_20 := by
-  unfold solver_safety_wit_20
+theorem proof_of_solver_safety_wit_21 : solver_safety_wit_21 := by
+  unfold solver_safety_wit_21
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_20_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-    | exact proof_of_solver_safety_wit_20_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+    | exact proof_of_solver_safety_wit_21_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+    | exact proof_of_solver_safety_wit_21_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
 
-theorem proof_of_solver_safety_wit_27_split_goal_1 : solver_safety_wit_27_split_goal_1 := by
+theorem proof_of_solver_safety_wit_28_split_goal_1 : solver_safety_wit_28_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   dump_pre_spatial
   change (((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) <= 9223372036854775807)
@@ -1263,7 +1263,7 @@ theorem proof_of_solver_safety_wit_27_split_goal_1 : solver_safety_wit_27_split_
   have hr := (rem5_quot5_spec__solver_safety_cand_a (j-Znth i sh 0)).2
   omega
 
-theorem proof_of_solver_safety_wit_27_split_goal_2 : solver_safety_wit_27_split_goal_2 := by
+theorem proof_of_solver_safety_wit_28_split_goal_2 : solver_safety_wit_28_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   dump_pre_spatial
   change ((-9223372036854775808) <= ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5))
@@ -1271,66 +1271,66 @@ theorem proof_of_solver_safety_wit_27_split_goal_2 : solver_safety_wit_27_split_
   have hr := (rem5_quot5_spec__solver_safety_cand_a (j-Znth i sh 0)).2
   omega
 
-theorem proof_of_solver_safety_wit_27 : solver_safety_wit_27 := by
-  unfold solver_safety_wit_27
+theorem proof_of_solver_safety_wit_28 : solver_safety_wit_28 := by
+  unfold solver_safety_wit_28
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_27_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-    | exact proof_of_solver_safety_wit_27_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-
-theorem proof_of_solver_safety_wit_33_split_goal_1 : solver_safety_wit_33_split_goal_1 := by
-  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-  dump_pre_spatial
-  change (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) <= 9223372036854775807)
-  have hsh := PreH25 i (by omega)
-  have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
-  omega
-
-theorem proof_of_solver_safety_wit_33_split_goal_2 : solver_safety_wit_33_split_goal_2 := by
-  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-  dump_pre_spatial
-  change ((-9223372036854775808) <= ((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)))
-  have hsh := PreH25 i (by omega)
-  have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
-  omega
-
-theorem proof_of_solver_safety_wit_33 : solver_safety_wit_33 := by
-  unfold solver_safety_wit_33
-  right
-  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-  split_pures
-  all_goals first
-    | exact proof_of_solver_safety_wit_33_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-    | exact proof_of_solver_safety_wit_33_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+    | exact proof_of_solver_safety_wit_28_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+    | exact proof_of_solver_safety_wit_28_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
 
 theorem proof_of_solver_safety_wit_34_split_goal_1 : solver_safety_wit_34_split_goal_1 := by
-  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   dump_pre_spatial
   change (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) <= 9223372036854775807)
-  have hsh := PreH24 i (by omega)
+  have hsh := PreH25 i (by omega)
   have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
   omega
 
 theorem proof_of_solver_safety_wit_34_split_goal_2 : solver_safety_wit_34_split_goal_2 := by
-  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   dump_pre_spatial
   change ((-9223372036854775808) <= ((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)))
-  have hsh := PreH24 i (by omega)
+  have hsh := PreH25 i (by omega)
   have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
   omega
 
 theorem proof_of_solver_safety_wit_34 : solver_safety_wit_34 := by
   unfold solver_safety_wit_34
   right
+  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  split_pures
+  all_goals first
+    | exact proof_of_solver_safety_wit_34_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+    | exact proof_of_solver_safety_wit_34_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+
+theorem proof_of_solver_safety_wit_35_split_goal_1 : solver_safety_wit_35_split_goal_1 := by
+  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  dump_pre_spatial
+  change (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) <= 9223372036854775807)
+  have hsh := PreH24 i (by omega)
+  have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
+  omega
+
+theorem proof_of_solver_safety_wit_35_split_goal_2 : solver_safety_wit_35_split_goal_2 := by
+  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  dump_pre_spatial
+  change ((-9223372036854775808) <= ((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)))
+  have hsh := PreH24 i (by omega)
+  have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
+  omega
+
+theorem proof_of_solver_safety_wit_35 : solver_safety_wit_35 := by
+  unfold solver_safety_wit_35
+  right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_34_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-    | exact proof_of_solver_safety_wit_34_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+    | exact proof_of_solver_safety_wit_35_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+    | exact proof_of_solver_safety_wit_35_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
 
-theorem proof_of_solver_safety_wit_35_split_goal_1 : solver_safety_wit_35_split_goal_1 := by
+theorem proof_of_solver_safety_wit_36_split_goal_1 : solver_safety_wit_36_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   dump_pre_spatial
   change ((((Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5) * c_pre) - ((Z.quot (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) - j) 5) * W)) <= 9223372036854775807)
@@ -1339,37 +1339,10 @@ theorem proof_of_solver_safety_wit_35_split_goal_1 : solver_safety_wit_35_split_
   have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
   nlinarith
 
-theorem proof_of_solver_safety_wit_35_split_goal_2 : solver_safety_wit_35_split_goal_2 := by
-  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-  dump_pre_spatial
-  change ((-9223372036854775808) <= (((Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5) * c_pre) - ((Z.quot (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) - j) 5) * W)))
-  have hsh := PreH25 i (by omega)
-  have hq := target_quot_bounds__solver_safety_cand_b (Znth i sh 0) j hsh (by omega)
-  have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
-  nlinarith
-
-theorem proof_of_solver_safety_wit_35 : solver_safety_wit_35 := by
-  unfold solver_safety_wit_35
-  right
-  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-  split_pures
-  all_goals first
-    | exact proof_of_solver_safety_wit_35_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-    | exact proof_of_solver_safety_wit_35_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-
-theorem proof_of_solver_safety_wit_36_split_goal_1 : solver_safety_wit_36_split_goal_1 := by
-  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-  dump_pre_spatial
-  change (((Z.quot (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) - j) 5) * W) <= 9223372036854775807)
-  have hsh := PreH25 i (by omega)
-  have hq := target_quot_bounds__solver_safety_cand_b (Znth i sh 0) j hsh (by omega)
-  have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
-  nlinarith
-
 theorem proof_of_solver_safety_wit_36_split_goal_2 : solver_safety_wit_36_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   dump_pre_spatial
-  change ((-9223372036854775808) <= ((Z.quot (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) - j) 5) * W))
+  change ((-9223372036854775808) <= (((Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5) * c_pre) - ((Z.quot (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) - j) 5) * W)))
   have hsh := PreH25 i (by omega)
   have hq := target_quot_bounds__solver_safety_cand_b (Znth i sh 0) j hsh (by omega)
   have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
@@ -1384,30 +1357,57 @@ theorem proof_of_solver_safety_wit_36 : solver_safety_wit_36 := by
     | exact proof_of_solver_safety_wit_36_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
     | exact proof_of_solver_safety_wit_36_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
 
-theorem proof_of_solver_safety_wit_39_split_goal_1 : solver_safety_wit_39_split_goal_1 := by
+theorem proof_of_solver_safety_wit_37_split_goal_1 : solver_safety_wit_37_split_goal_1 := by
+  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  dump_pre_spatial
+  change (((Z.quot (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) - j) 5) * W) <= 9223372036854775807)
+  have hsh := PreH25 i (by omega)
+  have hq := target_quot_bounds__solver_safety_cand_b (Znth i sh 0) j hsh (by omega)
+  have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
+  nlinarith
+
+theorem proof_of_solver_safety_wit_37_split_goal_2 : solver_safety_wit_37_split_goal_2 := by
+  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  dump_pre_spatial
+  change ((-9223372036854775808) <= ((Z.quot (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) - j) 5) * W))
+  have hsh := PreH25 i (by omega)
+  have hq := target_quot_bounds__solver_safety_cand_b (Znth i sh 0) j hsh (by omega)
+  have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
+  nlinarith
+
+theorem proof_of_solver_safety_wit_37 : solver_safety_wit_37 := by
+  unfold solver_safety_wit_37
+  right
+  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  split_pures
+  all_goals first
+    | exact proof_of_solver_safety_wit_37_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+    | exact proof_of_solver_safety_wit_37_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+
+theorem proof_of_solver_safety_wit_40_split_goal_1 : solver_safety_wit_40_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   dump_pre_spatial
   change (((Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5) * c_pre) <= 9223372036854775807)
   have hr := rem5_shift_bounds__solver_safety_cand_b (j-Znth i sh 0)
   nlinarith
 
-theorem proof_of_solver_safety_wit_39_split_goal_2 : solver_safety_wit_39_split_goal_2 := by
+theorem proof_of_solver_safety_wit_40_split_goal_2 : solver_safety_wit_40_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   dump_pre_spatial
   change ((-9223372036854775808) <= ((Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5) * c_pre))
   have hr := rem5_shift_bounds__solver_safety_cand_b (j-Znth i sh 0)
   nlinarith
 
-theorem proof_of_solver_safety_wit_39 : solver_safety_wit_39 := by
-  unfold solver_safety_wit_39
+theorem proof_of_solver_safety_wit_40 : solver_safety_wit_40 := by
+  unfold solver_safety_wit_40
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_39_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-    | exact proof_of_solver_safety_wit_39_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+    | exact proof_of_solver_safety_wit_40_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+    | exact proof_of_solver_safety_wit_40_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
 
-theorem proof_of_solver_safety_wit_41_split_goal_1 : solver_safety_wit_41_split_goal_1 := by
+theorem proof_of_solver_safety_wit_42_split_goal_1 : solver_safety_wit_42_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   dump_pre_spatial
   change ((((Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5) * c_pre) - ((Z.quot (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) - j) 5) * W)) <= 9223372036854775807)
@@ -1416,37 +1416,10 @@ theorem proof_of_solver_safety_wit_41_split_goal_1 : solver_safety_wit_41_split_
   have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
   nlinarith
 
-theorem proof_of_solver_safety_wit_41_split_goal_2 : solver_safety_wit_41_split_goal_2 := by
-  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-  dump_pre_spatial
-  change ((-9223372036854775808) <= (((Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5) * c_pre) - ((Z.quot (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) - j) 5) * W)))
-  have hsh := PreH24 i (by omega)
-  have hq := target_quot_bounds__solver_safety_cand_b (Znth i sh 0) j hsh (by omega)
-  have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
-  nlinarith
-
-theorem proof_of_solver_safety_wit_41 : solver_safety_wit_41 := by
-  unfold solver_safety_wit_41
-  right
-  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-  split_pures
-  all_goals first
-    | exact proof_of_solver_safety_wit_41_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-    | exact proof_of_solver_safety_wit_41_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-
-theorem proof_of_solver_safety_wit_42_split_goal_1 : solver_safety_wit_42_split_goal_1 := by
-  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-  dump_pre_spatial
-  change (((Z.quot (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) - j) 5) * W) <= 9223372036854775807)
-  have hsh := PreH24 i (by omega)
-  have hq := target_quot_bounds__solver_safety_cand_b (Znth i sh 0) j hsh (by omega)
-  have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
-  nlinarith
-
 theorem proof_of_solver_safety_wit_42_split_goal_2 : solver_safety_wit_42_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   dump_pre_spatial
-  change ((-9223372036854775808) <= ((Z.quot (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) - j) 5) * W))
+  change ((-9223372036854775808) <= (((Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5) * c_pre) - ((Z.quot (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) - j) 5) * W)))
   have hsh := PreH24 i (by omega)
   have hq := target_quot_bounds__solver_safety_cand_b (Znth i sh 0) j hsh (by omega)
   have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
@@ -1461,30 +1434,57 @@ theorem proof_of_solver_safety_wit_42 : solver_safety_wit_42 := by
     | exact proof_of_solver_safety_wit_42_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
     | exact proof_of_solver_safety_wit_42_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
 
-theorem proof_of_solver_safety_wit_45_split_goal_1 : solver_safety_wit_45_split_goal_1 := by
+theorem proof_of_solver_safety_wit_43_split_goal_1 : solver_safety_wit_43_split_goal_1 := by
+  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  dump_pre_spatial
+  change (((Z.quot (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) - j) 5) * W) <= 9223372036854775807)
+  have hsh := PreH24 i (by omega)
+  have hq := target_quot_bounds__solver_safety_cand_b (Znth i sh 0) j hsh (by omega)
+  have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
+  nlinarith
+
+theorem proof_of_solver_safety_wit_43_split_goal_2 : solver_safety_wit_43_split_goal_2 := by
+  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  dump_pre_spatial
+  change ((-9223372036854775808) <= ((Z.quot (((Znth i sh (0 : Int)) + (Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5)) - j) 5) * W))
+  have hsh := PreH24 i (by omega)
+  have hq := target_quot_bounds__solver_safety_cand_b (Znth i sh 0) j hsh (by omega)
+  have hr := rem5_shift_bound__solver_safety_cand_a (j-Znth i sh 0)
+  nlinarith
+
+theorem proof_of_solver_safety_wit_43 : solver_safety_wit_43 := by
+  unfold solver_safety_wit_43
+  right
+  intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  split_pures
+  all_goals first
+    | exact proof_of_solver_safety_wit_43_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+    | exact proof_of_solver_safety_wit_43_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+
+theorem proof_of_solver_safety_wit_46_split_goal_1 : solver_safety_wit_46_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   dump_pre_spatial
   change (((Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5) * c_pre) <= 9223372036854775807)
   have hr := rem5_shift_bounds__solver_safety_cand_b (j-Znth i sh 0)
   nlinarith
 
-theorem proof_of_solver_safety_wit_45_split_goal_2 : solver_safety_wit_45_split_goal_2 := by
+theorem proof_of_solver_safety_wit_46_split_goal_2 : solver_safety_wit_46_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   dump_pre_spatial
   change ((-9223372036854775808) <= ((Z.rem ((Z.rem (j - (Znth i sh (0 : Int))) 5) + 5) 5) * c_pre))
   have hr := rem5_shift_bounds__solver_safety_cand_b (j-Znth i sh 0)
   nlinarith
 
-theorem proof_of_solver_safety_wit_45 : solver_safety_wit_45 := by
-  unfold solver_safety_wit_45
+theorem proof_of_solver_safety_wit_46 : solver_safety_wit_46 := by
+  unfold solver_safety_wit_46
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_45_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-    | exact proof_of_solver_safety_wit_45_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+    | exact proof_of_solver_safety_wit_46_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+    | exact proof_of_solver_safety_wit_46_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb hl W j best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
 
-theorem proof_of_solver_safety_wit_57_split_goal_1 : solver_safety_wit_57_split_goal_1 := by
+theorem proof_of_solver_safety_wit_60_split_goal_1 : solver_safety_wit_60_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   dump_pre_spatial
   change ((hsum + ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W)) <= 9223372036854775807)
@@ -1492,7 +1492,7 @@ theorem proof_of_solver_safety_wit_57_split_goal_1 : solver_safety_wit_57_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_a k_pre W j (Znth i st 0) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_57_split_goal_2 : solver_safety_wit_57_split_goal_2 := by
+theorem proof_of_solver_safety_wit_60_split_goal_2 : solver_safety_wit_60_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   dump_pre_spatial
   change ((-9223372036854775808) <= (hsum + ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W)))
@@ -1500,16 +1500,16 @@ theorem proof_of_solver_safety_wit_57_split_goal_2 : solver_safety_wit_57_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_a k_pre W j (Znth i st 0) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_57 : solver_safety_wit_57 := by
-  unfold solver_safety_wit_57
+theorem proof_of_solver_safety_wit_60 : solver_safety_wit_60 := by
+  unfold solver_safety_wit_60
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_57_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
-    | exact proof_of_solver_safety_wit_57_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+    | exact proof_of_solver_safety_wit_60_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+    | exact proof_of_solver_safety_wit_60_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
 
-theorem proof_of_solver_safety_wit_58_split_goal_1 : solver_safety_wit_58_split_goal_1 := by
+theorem proof_of_solver_safety_wit_61_split_goal_1 : solver_safety_wit_61_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   dump_pre_spatial
   change (((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W) <= 9223372036854775807)
@@ -1517,7 +1517,7 @@ theorem proof_of_solver_safety_wit_58_split_goal_1 : solver_safety_wit_58_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_a k_pre W j (Znth i st 0) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_58_split_goal_2 : solver_safety_wit_58_split_goal_2 := by
+theorem proof_of_solver_safety_wit_61_split_goal_2 : solver_safety_wit_61_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   dump_pre_spatial
   change ((-9223372036854775808) <= ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W))
@@ -1525,16 +1525,16 @@ theorem proof_of_solver_safety_wit_58_split_goal_2 : solver_safety_wit_58_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_a k_pre W j (Znth i st 0) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_58 : solver_safety_wit_58 := by
-  unfold solver_safety_wit_58
+theorem proof_of_solver_safety_wit_61 : solver_safety_wit_61 := by
+  unfold solver_safety_wit_61
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_58_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
-    | exact proof_of_solver_safety_wit_58_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+    | exact proof_of_solver_safety_wit_61_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+    | exact proof_of_solver_safety_wit_61_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
 
-theorem proof_of_solver_safety_wit_59_split_goal_1 : solver_safety_wit_59_split_goal_1 := by
+theorem proof_of_solver_safety_wit_62_split_goal_1 : solver_safety_wit_62_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   dump_pre_spatial
   change ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) <= 9223372036854775807)
@@ -1542,7 +1542,7 @@ theorem proof_of_solver_safety_wit_59_split_goal_1 : solver_safety_wit_59_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_a k_pre W j (Znth i st 0) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_59_split_goal_2 : solver_safety_wit_59_split_goal_2 := by
+theorem proof_of_solver_safety_wit_62_split_goal_2 : solver_safety_wit_62_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   dump_pre_spatial
   change ((-9223372036854775808) <= (k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)))
@@ -1550,16 +1550,16 @@ theorem proof_of_solver_safety_wit_59_split_goal_2 : solver_safety_wit_59_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_a k_pre W j (Znth i st 0) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_59 : solver_safety_wit_59 := by
-  unfold solver_safety_wit_59
+theorem proof_of_solver_safety_wit_62 : solver_safety_wit_62 := by
+  unfold solver_safety_wit_62
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_59_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
-    | exact proof_of_solver_safety_wit_59_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+    | exact proof_of_solver_safety_wit_62_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+    | exact proof_of_solver_safety_wit_62_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
 
-theorem proof_of_solver_safety_wit_63_split_goal_1 : solver_safety_wit_63_split_goal_1 := by
+theorem proof_of_solver_safety_wit_66_split_goal_1 : solver_safety_wit_66_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   dump_pre_spatial
   change ((hsum + ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W)) <= 9223372036854775807)
@@ -1567,7 +1567,7 @@ theorem proof_of_solver_safety_wit_63_split_goal_1 : solver_safety_wit_63_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_a k_pre W j (Znth i st 0) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_63_split_goal_2 : solver_safety_wit_63_split_goal_2 := by
+theorem proof_of_solver_safety_wit_66_split_goal_2 : solver_safety_wit_66_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   dump_pre_spatial
   change ((-9223372036854775808) <= (hsum + ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W)))
@@ -1575,16 +1575,16 @@ theorem proof_of_solver_safety_wit_63_split_goal_2 : solver_safety_wit_63_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_a k_pre W j (Znth i st 0) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_63 : solver_safety_wit_63 := by
-  unfold solver_safety_wit_63
+theorem proof_of_solver_safety_wit_66 : solver_safety_wit_66 := by
+  unfold solver_safety_wit_66
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_63_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
-    | exact proof_of_solver_safety_wit_63_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+    | exact proof_of_solver_safety_wit_66_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+    | exact proof_of_solver_safety_wit_66_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
 
-theorem proof_of_solver_safety_wit_64_split_goal_1 : solver_safety_wit_64_split_goal_1 := by
+theorem proof_of_solver_safety_wit_67_split_goal_1 : solver_safety_wit_67_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   dump_pre_spatial
   change (((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W) <= 9223372036854775807)
@@ -1592,7 +1592,7 @@ theorem proof_of_solver_safety_wit_64_split_goal_1 : solver_safety_wit_64_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_a k_pre W j (Znth i st 0) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_64_split_goal_2 : solver_safety_wit_64_split_goal_2 := by
+theorem proof_of_solver_safety_wit_67_split_goal_2 : solver_safety_wit_67_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   dump_pre_spatial
   change ((-9223372036854775808) <= ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W))
@@ -1600,16 +1600,16 @@ theorem proof_of_solver_safety_wit_64_split_goal_2 : solver_safety_wit_64_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_a k_pre W j (Znth i st 0) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_64 : solver_safety_wit_64 := by
-  unfold solver_safety_wit_64
+theorem proof_of_solver_safety_wit_67 : solver_safety_wit_67 := by
+  unfold solver_safety_wit_67
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_64_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
-    | exact proof_of_solver_safety_wit_64_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+    | exact proof_of_solver_safety_wit_67_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+    | exact proof_of_solver_safety_wit_67_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
 
-theorem proof_of_solver_safety_wit_65_split_goal_1 : solver_safety_wit_65_split_goal_1 := by
+theorem proof_of_solver_safety_wit_68_split_goal_1 : solver_safety_wit_68_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   dump_pre_spatial
   change ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) <= 9223372036854775807)
@@ -1617,7 +1617,7 @@ theorem proof_of_solver_safety_wit_65_split_goal_1 : solver_safety_wit_65_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_a k_pre W j (Znth i st 0) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_65_split_goal_2 : solver_safety_wit_65_split_goal_2 := by
+theorem proof_of_solver_safety_wit_68_split_goal_2 : solver_safety_wit_68_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   dump_pre_spatial
   change ((-9223372036854775808) <= (k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)))
@@ -1625,16 +1625,16 @@ theorem proof_of_solver_safety_wit_65_split_goal_2 : solver_safety_wit_65_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_a k_pre W j (Znth i st 0) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_65 : solver_safety_wit_65 := by
-  unfold solver_safety_wit_65
+theorem proof_of_solver_safety_wit_68 : solver_safety_wit_68 := by
+  unfold solver_safety_wit_68
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_65_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
-    | exact proof_of_solver_safety_wit_65_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+    | exact proof_of_solver_safety_wit_68_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+    | exact proof_of_solver_safety_wit_68_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
 
-theorem proof_of_solver_safety_wit_69_split_goal_1 : solver_safety_wit_69_split_goal_1 := by
+theorem proof_of_solver_safety_wit_72_split_goal_1 : solver_safety_wit_72_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
   dump_pre_spatial
   change ((hsum + ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W)) <= 9223372036854775807)
@@ -1642,7 +1642,7 @@ theorem proof_of_solver_safety_wit_69_split_goal_1 : solver_safety_wit_69_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_b k_pre W j (Znth i st 0) hsum (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_69_split_goal_2 : solver_safety_wit_69_split_goal_2 := by
+theorem proof_of_solver_safety_wit_72_split_goal_2 : solver_safety_wit_72_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
   dump_pre_spatial
   change ((-9223372036854775808) <= (hsum + ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W)))
@@ -1650,16 +1650,16 @@ theorem proof_of_solver_safety_wit_69_split_goal_2 : solver_safety_wit_69_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_b k_pre W j (Znth i st 0) hsum (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_69 : solver_safety_wit_69 := by
-  unfold solver_safety_wit_69
+theorem proof_of_solver_safety_wit_72 : solver_safety_wit_72 := by
+  unfold solver_safety_wit_72
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_69_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
-    | exact proof_of_solver_safety_wit_69_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
+    | exact proof_of_solver_safety_wit_72_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
+    | exact proof_of_solver_safety_wit_72_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
 
-theorem proof_of_solver_safety_wit_70_split_goal_1 : solver_safety_wit_70_split_goal_1 := by
+theorem proof_of_solver_safety_wit_73_split_goal_1 : solver_safety_wit_73_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
   dump_pre_spatial
   change (((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W) <= 9223372036854775807)
@@ -1667,7 +1667,7 @@ theorem proof_of_solver_safety_wit_70_split_goal_1 : solver_safety_wit_70_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_b k_pre W j (Znth i st 0) hsum (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_70_split_goal_2 : solver_safety_wit_70_split_goal_2 := by
+theorem proof_of_solver_safety_wit_73_split_goal_2 : solver_safety_wit_73_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
   dump_pre_spatial
   change ((-9223372036854775808) <= ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W))
@@ -1675,16 +1675,16 @@ theorem proof_of_solver_safety_wit_70_split_goal_2 : solver_safety_wit_70_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_b k_pre W j (Znth i st 0) hsum (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_70 : solver_safety_wit_70 := by
-  unfold solver_safety_wit_70
+theorem proof_of_solver_safety_wit_73 : solver_safety_wit_73 := by
+  unfold solver_safety_wit_73
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_70_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
-    | exact proof_of_solver_safety_wit_70_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
+    | exact proof_of_solver_safety_wit_73_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
+    | exact proof_of_solver_safety_wit_73_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
 
-theorem proof_of_solver_safety_wit_71_split_goal_1 : solver_safety_wit_71_split_goal_1 := by
+theorem proof_of_solver_safety_wit_74_split_goal_1 : solver_safety_wit_74_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
   dump_pre_spatial
   change ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) <= 9223372036854775807)
@@ -1692,7 +1692,7 @@ theorem proof_of_solver_safety_wit_71_split_goal_1 : solver_safety_wit_71_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_b k_pre W j (Znth i st 0) hsum (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_71_split_goal_2 : solver_safety_wit_71_split_goal_2 := by
+theorem proof_of_solver_safety_wit_74_split_goal_2 : solver_safety_wit_74_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
   dump_pre_spatial
   change ((-9223372036854775808) <= (k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)))
@@ -1700,16 +1700,16 @@ theorem proof_of_solver_safety_wit_71_split_goal_2 : solver_safety_wit_71_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_b k_pre W j (Znth i st 0) hsum (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_71 : solver_safety_wit_71 := by
-  unfold solver_safety_wit_71
+theorem proof_of_solver_safety_wit_74 : solver_safety_wit_74 := by
+  unfold solver_safety_wit_74
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_71_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
-    | exact proof_of_solver_safety_wit_71_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
+    | exact proof_of_solver_safety_wit_74_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
+    | exact proof_of_solver_safety_wit_74_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
 
-theorem proof_of_solver_safety_wit_75_split_goal_1 : solver_safety_wit_75_split_goal_1 := by
+theorem proof_of_solver_safety_wit_78_split_goal_1 : solver_safety_wit_78_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   dump_pre_spatial
   change ((hsum + ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W)) <= 9223372036854775807)
@@ -1717,7 +1717,7 @@ theorem proof_of_solver_safety_wit_75_split_goal_1 : solver_safety_wit_75_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_b k_pre W j (Znth i st 0) hsum (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_75_split_goal_2 : solver_safety_wit_75_split_goal_2 := by
+theorem proof_of_solver_safety_wit_78_split_goal_2 : solver_safety_wit_78_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   dump_pre_spatial
   change ((-9223372036854775808) <= (hsum + ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W)))
@@ -1725,16 +1725,16 @@ theorem proof_of_solver_safety_wit_75_split_goal_2 : solver_safety_wit_75_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_b k_pre W j (Znth i st 0) hsum (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_75 : solver_safety_wit_75 := by
-  unfold solver_safety_wit_75
+theorem proof_of_solver_safety_wit_78 : solver_safety_wit_78 := by
+  unfold solver_safety_wit_78
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_75_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
-    | exact proof_of_solver_safety_wit_75_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+    | exact proof_of_solver_safety_wit_78_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+    | exact proof_of_solver_safety_wit_78_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
 
-theorem proof_of_solver_safety_wit_76_split_goal_1 : solver_safety_wit_76_split_goal_1 := by
+theorem proof_of_solver_safety_wit_79_split_goal_1 : solver_safety_wit_79_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   dump_pre_spatial
   change (((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W) <= 9223372036854775807)
@@ -1742,7 +1742,7 @@ theorem proof_of_solver_safety_wit_76_split_goal_1 : solver_safety_wit_76_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_b k_pre W j (Znth i st 0) hsum (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_76_split_goal_2 : solver_safety_wit_76_split_goal_2 := by
+theorem proof_of_solver_safety_wit_79_split_goal_2 : solver_safety_wit_79_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   dump_pre_spatial
   change ((-9223372036854775808) <= ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) * W))
@@ -1750,16 +1750,16 @@ theorem proof_of_solver_safety_wit_76_split_goal_2 : solver_safety_wit_76_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_b k_pre W j (Znth i st 0) hsum (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_76 : solver_safety_wit_76 := by
-  unfold solver_safety_wit_76
+theorem proof_of_solver_safety_wit_79 : solver_safety_wit_79 := by
+  unfold solver_safety_wit_79
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_76_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
-    | exact proof_of_solver_safety_wit_76_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+    | exact proof_of_solver_safety_wit_79_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+    | exact proof_of_solver_safety_wit_79_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
 
-theorem proof_of_solver_safety_wit_77_split_goal_1 : solver_safety_wit_77_split_goal_1 := by
+theorem proof_of_solver_safety_wit_80_split_goal_1 : solver_safety_wit_80_split_goal_1 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   dump_pre_spatial
   change ((k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)) <= 9223372036854775807)
@@ -1767,7 +1767,7 @@ theorem proof_of_solver_safety_wit_77_split_goal_1 : solver_safety_wit_77_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_b k_pre W j (Znth i st 0) hsum (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_77_split_goal_2 : solver_safety_wit_77_split_goal_2 := by
+theorem proof_of_solver_safety_wit_80_split_goal_2 : solver_safety_wit_80_split_goal_2 := by
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   dump_pre_spatial
   change ((-9223372036854775808) <= (k_pre * (Z.quot ((Znth i st (0 : Int)) - j) 5)))
@@ -1775,14 +1775,14 @@ theorem proof_of_solver_safety_wit_77_split_goal_2 : solver_safety_wit_77_split_
   have hb := sweep_total_int64_bounds__solver_safety_sweep_b k_pre W j (Znth i st 0) hsum (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   omega
 
-theorem proof_of_solver_safety_wit_77 : solver_safety_wit_77 := by
-  unfold solver_safety_wit_77
+theorem proof_of_solver_safety_wit_80 : solver_safety_wit_80 := by
+  unfold solver_safety_wit_80
   right
   intro contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_77_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
-    | exact proof_of_solver_safety_wit_77_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+    | exact proof_of_solver_safety_wit_80_split_goal_1 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+    | exact proof_of_solver_safety_wit_80_split_goal_2 contributions values_pre n_pre k_pre b_pre c_pre shifted_pre cand_t_pre cand_base_pre heap_pre sh ct cb st sb hl W j best i hsize hsum PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
 
 theorem proof_of_solver_entail_wit_1_1 : solver_entail_wit_1_1 := by
   left

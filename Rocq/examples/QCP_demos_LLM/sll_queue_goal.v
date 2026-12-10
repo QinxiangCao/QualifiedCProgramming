@@ -8,6 +8,128 @@ From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_proof.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_queue_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_queue_strategy_proof.
 
+Module Specs.
+Module init_empty_queue.
+Definition default : naive_C_Rules.Spec ([],  * struct "queue")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "queue")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  ((store_queue retval (@nil Z) )))
+  F.
+End init_empty_queue.
+Module dequeue.
+Definition default : naive_C_Rules.Spec ([ * struct "queue"], i32)%ctype :=
+  fun F =>
+ALL (x: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "queue"], i32)%ctype
+  (fun q =>
+  ((store_queue q ((@cons Z) (x) (l)) )))
+  (fun q retval =>
+  (“ (retval = x) ”
+  &&  (store_queue q l )))
+  F.
+End dequeue.
+Module enqueue.
+Definition default : naive_C_Rules.Spec ([ * struct "queue"; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "queue"; i32], void)%ctype
+  (fun '((_ as q), (_ as x)) =>
+  ((store_queue q l )))
+  (fun '((_ as q), (_ as x)) (_ : unit) =>
+  ((store_queue q ((@app Z) (l) (((@cons Z) (x) ((@nil Z))))) )))
+  F.
+End enqueue.
+Module free_queue_cell.
+Definition default : naive_C_Rules.Spec ([ * struct "queue"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "queue"], void)%ctype
+  (fun p =>
+  (EX (x: Z)  (y: Z) ,
+  ((&((p)  # "queue" ->ₛ "head")) # Ptr  |-> x)
+  **  ((&((p)  # "queue" ->ₛ "tail")) # Ptr  |-> y)))
+  (fun p (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_queue_cell.
+Module malloc_queue_cell.
+Definition default : naive_C_Rules.Spec ([],  * struct "queue")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "queue")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (EX (retval_head: Z)  (retval_tail: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (retval_head = 0) ”
+  &&  “ (retval_tail = 0) ”
+  &&  ((&((retval)  # "queue" ->ₛ "head")) # Ptr  |-> retval_head)
+  **  ((&((retval)  # "queue" ->ₛ "tail")) # Ptr  |-> retval_tail)))
+  F.
+End malloc_queue_cell.
+Module free_list_cell.
+Definition default : naive_C_Rules.Spec ([ * struct "list"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "list"], void)%ctype
+  (fun p =>
+  (EX (x: Z)  (y: Z) ,
+  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> x)
+  **  ((&((p)  # "list" ->ₛ "data")) # Int  |-> y)))
+  (fun p (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_list_cell.
+Module malloc_list_cell.
+Definition default : naive_C_Rules.Spec ([],  * struct "list")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "list")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (EX (retval_next: Z)  (retval_data: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (retval_next = 0) ”
+  &&  “ (retval_data = 0) ”
+  &&  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
+  **  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> retval_data)))
+  F.
+End malloc_list_cell.
+End Specs.
+
+Module FnPtrSpec.
+Module init_empty_queue.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "init_empty_queue" ) ) Specs.init_empty_queue.default.
+End init_empty_queue.
+Module dequeue.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "dequeue" ) ) Specs.dequeue.default.
+End dequeue.
+Module enqueue.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "enqueue" ) ) Specs.enqueue.default.
+End enqueue.
+Module free_queue_cell.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_queue_cell" ) ) Specs.free_queue_cell.default.
+End free_queue_cell.
+Module malloc_queue_cell.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_queue_cell" ) ) Specs.malloc_queue_cell.default.
+End malloc_queue_cell.
+Module free_list_cell.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_list_cell" ) ) Specs.free_list_cell.default.
+End free_list_cell.
+Module malloc_list_cell.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_list_cell" ) ) Specs.malloc_list_cell.default.
+End malloc_list_cell.
+End FnPtrSpec.
+
 (*----- Function enqueue -----*)
 
 Definition enqueue_entail_wit_1 :=

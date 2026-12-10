@@ -30,7 +30,7 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_7_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_10_split_goal_1 : solver_safety_wit_10_split_goal_1.
+Lemma proof_of_solver_safety_wit_11_split_goal_1 : solver_safety_wit_11_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH8 i ltac:(lia)) as [[Hxlo Hxhi] [Hhlo Hhhi]].
@@ -39,7 +39,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_10_split_goal_2 : solver_safety_wit_10_split_goal_2.
+Lemma proof_of_solver_safety_wit_11_split_goal_2 : solver_safety_wit_11_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH8 i ltac:(lia)) as [[Hxlo Hxhi] [Hhlo Hhhi]].
@@ -48,14 +48,14 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_10 : solver_safety_wit_10.
+Lemma proof_of_solver_safety_wit_11 : solver_safety_wit_11.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_10_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_10_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_11_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_11_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_13_split_goal_1 : solver_safety_wit_13_split_goal_1.
+Lemma proof_of_solver_safety_wit_15_split_goal_1 : solver_safety_wit_15_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH9 i ltac:(lia)) as [[Hxlo Hxhi] [Hhlo Hhhi]].
@@ -64,7 +64,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_13_split_goal_2 : solver_safety_wit_13_split_goal_2.
+Lemma proof_of_solver_safety_wit_15_split_goal_2 : solver_safety_wit_15_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH9 i ltac:(lia)) as [[Hxlo Hxhi] [Hhlo Hhhi]].
@@ -73,11 +73,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_13 : solver_safety_wit_13.
+Lemma proof_of_solver_safety_wit_15 : solver_safety_wit_15.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_13_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_13_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_15_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_15_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
@@ -92,11 +92,7 @@ Proof.
   apply PrefixFellingState_init__prefix_transitions; auto; lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  apply PreH4; lia.
-Qed.
+
 
 
 
@@ -106,7 +102,6 @@ Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.

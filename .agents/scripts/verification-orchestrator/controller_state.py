@@ -17,17 +17,17 @@ from path_utils import (
     ANNOTATION_ATTEMPTS_DIR_NAME, ANNOTATION_HISTORY_DIR_NAME,
     annotation_attempt_directory_name, controller_state_path, ensure_run_root,
     fixed_path_under, group_build_workspace, is_run_root_name, main_root_from_run_root,
-    reports_root, run_logs_path, slug, target_files_for_c, write_bytes, write_json,
+    reports_root, run_logs_path, slug, target_files_for_c, target_files_for_strategy, write_bytes, write_json,
 )
 from proof_manual_utils import generated_artifact_module_spellings, manual_vc_index
 from spec_freeze import extract_lib, extract_spec_surface
 from symexec_tooling import symexec_profile_record, symexec_profile_for_state
 
 GENERATED_KEYS = ("goal_file", "proof_auto_file", "proof_manual_file", "goal_check_file")
-CONTROLLER_STATE_SCHEMA_VERSION = 4
+CONTROLLER_STATE_SCHEMA_VERSION = 5
 WINDOWS_LEGACY_DIRECTORY_PATH_LIMIT = 248
 WINDOWS_LEGACY_FILE_PATH_LIMIT = 260
-PHASES = {"intake", "annotation", "dependencies", "vc-checking", "vc-proving", "final-apply", "final-check", "done"}
+PHASES = {"intake", "annotation", "strategy-generation", "dependencies", "vc-checking", "vc-proving", "final-apply", "final-check", "done"}
 TASK_PHASES = ("annotation", "vc-checking", "vc-proving")
 TASK_STATUSES = {"prepared", "running", "returned", "accepted", "blocked"}
 FAILED_VC_FIELDS = {"source_attempt", "name", "parent", "annotation_location", "manual", "message"}
@@ -329,13 +329,21 @@ def validate_state(state: Any, run_root: Path | None = None) -> list[str]:
     if not isinstance(state, dict) or state.get("schema_version") != CONTROLLER_STATE_SCHEMA_VERSION:
         return ["This run uses an older controller contract; use its original code or initialize a new run."]
     try:
-        fields = {"schema_version", "generation", "run_id", "case", "phase", "main_root", "run_root", "report_root",
+        fields = {"schema_version", "backend", "backend_options", "task_kind", "generation", "run_id", "case", "phase", "main_root", "run_root", "report_root",
                   "target_files", "problem_context", "formal_case_lib_policy", "spec_freeze", "run_control",
                   "symexec_profile", "max_witnesses_per_group", "max_parallel_group_workers", "dune_preparation",
                   "attempts", "current", "annotation_owner", "pending_retry", "current_blockers", "final_candidate",
                   "final_apply", "final_check", "created_at"}
-        if fields - state.keys() or state.keys() - fields - {"updated_at", "finished_at", "final_apply_transaction"}:
+        if fields - state.keys() or state.keys() - fields - {"updated_at", "finished_at", "final_apply_transaction", "strategy_dependencies"}:
             raise ValueError("unsupported or missing state fields")
+        if state["backend"] not in {"rocq", "isabelle"} or state["task_kind"] not in {"program", "strategy"}:
+            raise ValueError("invalid backend or task kind")
+        if state["task_kind"] == "strategy" and state["backend"] != "isabelle":
+            raise ValueError("independent strategy tasks require the Isabelle backend")
+        if not isinstance(state["backend_options"], dict):
+            raise ValueError("backend_options must be an object")
+        if state["backend"] == "isabelle" and state["backend_options"].get("input_mode") != "source-annotations":
+            raise ValueError("old Isabelle run requires its original controller; initialize a source-annotation run")
         if not isinstance(state["current_blockers"], list) or not all(isinstance(item, dict) for item in state["current_blockers"]):
             raise ValueError("current_blockers must be a list of objects")
         retry = state["pending_retry"]
@@ -355,9 +363,19 @@ def validate_state(state: Any, run_root: Path | None = None) -> list[str]:
             raise ValueError("state belongs to a different run")
         if state["run_root"] != str(expected_run) or state["report_root"] != str(root / "reports" / state["run_id"]):
             raise ValueError("run/report paths must match run identity")
-        if state["target_files"] != target_files_for_c(state["target_files"]["c_file"], state["case"]):
+        case_layout = state["backend_options"].get("case_directory_layout", "case-subdirectory")
+        if state["backend"] == "isabelle" and case_layout not in {"source-directory", "case-subdirectory"}:
+            raise ValueError("invalid Isabelle case directory layout")
+        expected_targets = (target_files_for_strategy(state["target_files"]["source_file"], state["case"], state["backend_options"].get("strategy_version", ""),
+                               layout=state["backend_options"].get("strategy_layout", "versioned-v1"))
+                            if state["task_kind"] == "strategy" else
+                            target_files_for_c(state["target_files"]["c_file"], state["case"], backend=state["backend"],
+                                               isabelle_case_subdirectory=case_layout != "source-directory"))
+        if state["target_files"] != expected_targets:
             raise ValueError("target_files differs from canonical C/case mapping")
-        for key in ("c_file", "formal_directory", "formal_case_lib", *GENERATED_KEYS):
+        for key in ("c_file", "source_file", "formal_directory", "formal_case_lib", *GENERATED_KEYS):
+            if key not in state["target_files"]:
+                continue
             fixed_path_under(root / state["target_files"][key], root, label=key)
         if state["phase"] not in PHASES or set(state["current"]) != set(TASK_PHASES):
             raise ValueError("invalid phase/current tasks")
@@ -402,6 +420,9 @@ def _load_state(run_root: Path) -> dict:
     errors = validate_state(state, run_root)
     if errors:
         raise SystemExit(errors[0])
+    if state.get('backend') == 'isabelle':
+        from isabelle_backend.tooling import register_replay
+        register_replay(state)
     return state
 
 
@@ -411,6 +432,8 @@ def _save_state(run_root: Path, state: dict) -> None:
         raise SystemExit(errors[0])
     path = fixed_path_under(controller_state_path(run_root), Path(state["main_root"]), label="controller state")
     current = _json_load(path)
+    if current is not None and any(current.get(key) != state.get(key) for key in ("backend", "task_kind", "backend_options")):
+        raise SystemExit("backend, task kind and backend configuration are fixed at initialization")
     if current is not None and current["generation"] != state["generation"]:
         raise SystemExit("controller state changed during this command; reload before writing")
     # ponytail: main is the single business-state writer; this is not an interprocess CAS.
@@ -459,6 +482,8 @@ def _generated_artifact_module_spellings_for_state(
     main_root = Path(str(state["main_root"]))
     present_roles: set[str] = set()
     for role in GENERATED_KEYS:
+        if role not in target:
+            continue
         snapshot = _lexical_regular_file_snapshot(
             root=main_root,
             relative=str(target[role]),
@@ -475,6 +500,8 @@ def _generated_artifact_module_spellings_for_state(
                 f"generated module boundary cannot classify {role}: {detail}"
             )
         present_roles.add(role)
+    if state.get("backend") == "isabelle":
+        return frozenset(Path(target[role]).stem for role in present_roles)
     return generated_artifact_module_spellings(target, roles=present_roles)
 
 def _manual_obligations(state: dict[str, Any]) -> dict[str, Any]:
@@ -491,6 +518,9 @@ def _manual_obligations(state: dict[str, Any]) -> dict[str, Any]:
             "top_level": [],
             "split_goals": {},
         }
+    if state.get("backend") == "isabelle":
+        from isabelle_backend.tooling import manual_index
+        return manual_index(Path(state["main_root"]) / state["target_files"]["proof_manual_file"])
     text = _snapshot_text(snapshot, label="current proof manual")
     return manual_vc_index(text)
 
@@ -498,14 +528,26 @@ def _current_files_errors(state: dict[str, Any]) -> list[str]:
     """Validate readable current inputs, without comparing earlier revisions."""
 
     errors: list[str] = []
-    for role in ("c_file", "formal_case_lib", *GENERATED_KEYS):
+    strategy_support = set()
+    if state.get("task_kind") == "strategy":
+        from isabelle_backend.strategies import strategy_input_errors, strategy_support_files
+        errors.extend(strategy_input_errors(state))
+        try:
+            strategy_support = {(Path(state["target_files"]["formal_directory"]) / source.name).as_posix()
+                                for source in strategy_support_files(state)}
+        except (ValueError, OSError) as exc:
+            errors.append(str(exc))
+    for role in ("c_file", "source_file", "formal_case_lib", *GENERATED_KEYS):
+        if role not in state["target_files"]:
+            continue
         snapshot = _lexical_regular_file_snapshot(
             root=Path(state["main_root"]), relative=state["target_files"][role], label=f"current {role}"
         )
-        if role == "formal_case_lib" and not _formal_case_lib_is_active(state) and snapshot["state"] != "missing":
+        registered_support = state["target_files"][role] in strategy_support
+        if role == "formal_case_lib" and not registered_support and not _formal_case_lib_is_active(state) and snapshot["state"] != "missing":
             errors.append("formal_case_lib must remain absent under the current run policy")
             continue
-        optional = role == "proof_manual_file" or (role == "formal_case_lib" and not _formal_case_lib_is_active(state))
+        optional = role == "proof_manual_file" or (role == "formal_case_lib" and not registered_support and not _formal_case_lib_is_active(state))
         if snapshot["state"] == "missing" and optional:
             continue
         try:
@@ -518,6 +560,10 @@ def _archive_annotation_stage(state: dict, attempt: dict, stage: str) -> None:
     if stage not in {"before", "after"}:
         raise ValueError("unknown annotation history stage")
     destination = attempt_paths(state, attempt)[stage]
+    if state.get("backend") == "isabelle":
+        from isabelle_backend.history import archive_annotation
+        archive_annotation(state, attempt, stage, destination)
+        return
     if destination.exists():
         shutil.rmtree(destination)
     destination.mkdir(parents=True)
@@ -703,11 +749,16 @@ def _resolve_formal_case_lib_policy(
         )
     return policy
 
+def formal_case_lib_seed(path: Path) -> str:
+    return (f'theory {path.stem}\n  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude"\nbegin\n\nend\n'
+            if path.suffix == ".thy" else FORMAL_CASE_LIB_SEED)
+
+
 def _create_formal_case_lib_seed(path: Path) -> None:
     """Create the canonical editable seed exactly once without following links."""
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    payload = FORMAL_CASE_LIB_SEED.encode("utf-8")
+    payload = formal_case_lib_seed(path).encode("utf-8")
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
     for name in ("O_BINARY", "O_CLOEXEC", "O_NOFOLLOW"):
         flags |= int(getattr(os, name, 0) or 0)
@@ -762,6 +813,8 @@ def init_run(args: argparse.Namespace) -> int:
         target_files = target_files_for_c(
             target_rel,
             formal_case_name=formal_case_name,
+            backend=getattr(args, "backend", "rocq"),
+            main_root=main_root,
         )
     except ValueError as exc:
         raise SystemExit(str(exc)) from exc
@@ -799,21 +852,51 @@ def init_run(args: argparse.Namespace) -> int:
         functions=_freeze_spec_functions(args),
     )
     if spec_freeze is not None and formal_case_lib_policy == "create":
-        spec_freeze["baseline"]["lib"] = extract_lib(FORMAL_CASE_LIB_SEED)
+        spec_freeze["baseline"]["lib"] = extract_lib(formal_case_lib_seed(formal_case_lib_path), backend=getattr(args, "backend", "rocq"))
     profile = symexec_profile_record(getattr(args, "symexec_profile", None))
-    if detect_build_mode(main_root) == "dune":
+    backend = getattr(args, "backend", "rocq")
+    backend_options = {}
+    if backend == "isabelle":
+        raw_command = getattr(args, "isabelle_command_json", None) or os.environ.get("QCP_ISABELLE_COMMAND", '["isabelle"]')
+        command = json.loads(raw_command)
+        if not isinstance(command, list) or not command or not all(isinstance(arg, str) and arg for arg in command):
+            raise SystemExit("Isabelle command must be a nonempty JSON array of argument strings")
+        if spec_freeze is not None:
+            from isabelle_backend.tooling import annotation_tools
+            from symexec_tooling import _symexec_search_paths
+            from spec_freeze import isabelle_annotation_entries
+            includes, _ = _symexec_search_paths(main_root, Path(target_files["c_file"]))
+            paths = annotation_tools().source_dependencies(main_root / target_files["c_file"], [main_root / p for p in includes])
+            spec_freeze["isabelle_annotations"] = {str(path):isabelle_annotation_entries(path) for path in paths}
+        backend_options = {"input_mode": "source-annotations", "command": command,
+                           "session": "QCP_" + formal_case_name,
+                           "case_directory_layout": ("source-directory" if Path(target_files["formal_directory"]).parts[2:]
+                               == Path(target_rel).parts[1:-1] else "case-subdirectory"),
+                           "arch": getattr(args, "arch", "32"), "endian": getattr(args, "endian", "big")}
+    if getattr(args, "backend", "rocq") == "rocq" and detect_build_mode(main_root) == "dune":
         from coq_tooling_dune import clean_legacy_source_side_products
 
         cleanup = clean_legacy_source_side_products(main_root)
         if cleanup["status"] != "passed":
             raise SystemExit(f"Dune source artifact cleanup failed: {cleanup.get('first_error')}")
+    return initialize_run(args, main_root=main_root, target_files=target_files,
+        run_timestamp=run_timestamp, formal_case_lib_policy=formal_case_lib_policy,
+        problem_context=problem_context, spec_freeze=spec_freeze, profile=profile,
+        backend_options=backend_options, task_kind="program")
+
+
+def initialize_run(args, *, main_root, target_files, run_timestamp, formal_case_lib_policy,
+                   problem_context, spec_freeze, profile, backend_options, task_kind):
     run_root = ensure_run_root(main_root, args.case, timestamp=run_timestamp)
     report_root = reports_root(run_root)
     run_id = run_root.name
     if formal_case_lib_policy == "create":
-        _create_formal_case_lib_seed(formal_case_lib_path)
+        _create_formal_case_lib_seed(main_root / target_files["formal_case_lib"])
     state: dict[str, Any] = {
         "schema_version": CONTROLLER_STATE_SCHEMA_VERSION,
+        "backend": getattr(args, "backend", "rocq"),
+        "backend_options": backend_options,
+        "task_kind": task_kind,
         "generation": 0,
         "run_id": run_id,
         "case": args.case,
@@ -834,6 +917,7 @@ def init_run(args: argparse.Namespace) -> int:
         "max_witnesses_per_group": args.max_witnesses_per_group,
         "max_parallel_group_workers": args.max_parallel_group_workers,
         "dune_preparation": None,
+        "strategy_dependencies": [],
         "attempts": {},
         "current": {phase: None for phase in TASK_PHASES},
         "annotation_owner": None,

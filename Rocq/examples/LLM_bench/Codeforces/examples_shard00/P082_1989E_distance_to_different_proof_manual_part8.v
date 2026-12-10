@@ -7,7 +7,7 @@ Local Open Scope sac.
 
 (* Part 8: one expensive safety subproof. *)
 
-Lemma proof_of_solver_safety_wit_34_split_goal_2 : solver_safety_wit_34_split_goal_2.
+Lemma proof_of_solver_safety_wit_35_split_goal_2 : solver_safety_wit_35_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct PreH25 as [[[Hdl [Hpl [Hrange _]]] _] _].

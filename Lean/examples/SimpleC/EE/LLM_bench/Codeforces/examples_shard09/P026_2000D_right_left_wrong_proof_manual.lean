@@ -17,7 +17,7 @@ set_option linter.unusedVariables false
 
 
 
-private noncomputable def canonical_solver_safety_wit_7 : Prop :=
+private noncomputable def canonical_solver_safety_wit_8 : Prop :=
 (
 forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (directions)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) («prefix»)) = (i + 1))) (PreH11 : (PrefixSumsPrefix values «prefix»)) ,
@@ -51,9 +51,9 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : for
   “ ((-9223372036854775808) <= ((Znth (i - (0 : Int)) «prefix» (0 : Int)) + (Znth i values (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_7 := by
-  change canonical_solver_safety_wit_7
-  unfold canonical_solver_safety_wit_7
+theorem proof_of_solver_safety_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_8 := by
+  change canonical_solver_safety_wit_8
+  unfold canonical_solver_safety_wit_8
   right
   intro values directions a s n pre «prefix» i H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
   have hp:=prefix_value_bounds values «prefix» i (by omega) H11 (fun j hj=>H4 j (by omega))
@@ -62,7 +62,7 @@ theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   intro state hh
   constructor <;> change _ ≤ _ <;> omega
 
-private noncomputable def canonical_solver_safety_wit_18 : Prop :=
+private noncomputable def canonical_solver_safety_wit_21 : Prop :=
 (
 forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
@@ -98,9 +98,9 @@ forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 :
   “ ((-9223372036854775808) <= (score + ((Znth (r + 1) «prefix» (0 : Int)) - (Znth l «prefix» (0 : Int))))) ”
 )
 
-theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_18 := by
-  change canonical_solver_safety_wit_18
-  unfold canonical_solver_safety_wit_18
+theorem proof_of_solver_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_21 := by
+  change canonical_solver_safety_wit_21
+  unfold canonical_solver_safety_wit_21
   right
   intro values directions a s n pre «prefix» l r score H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
   rw[prefix_difference values «prefix» l r (by omega) H10]
@@ -108,7 +108,7 @@ theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples
   intro state hh
   constructor <;> change _ ≤ _ <;> omega
 
-private noncomputable def canonical_solver_safety_wit_19 : Prop :=
+private noncomputable def canonical_solver_safety_wit_22 : Prop :=
 (
 forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
@@ -144,9 +144,9 @@ forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 :
   “ ((-9223372036854775808) <= ((Znth (r + 1) «prefix» (0 : Int)) - (Znth l «prefix» (0 : Int)))) ”
 )
 
-theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_19 := by
-  change canonical_solver_safety_wit_19
-  unfold canonical_solver_safety_wit_19
+theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_goal.solver_safety_wit_22 := by
+  change canonical_solver_safety_wit_22
+  unfold canonical_solver_safety_wit_22
   right
   intro values directions a s n pre «prefix» l r score H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
   rw[prefix_difference values «prefix» l r (by omega) H10]

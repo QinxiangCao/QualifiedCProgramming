@@ -1,5 +1,4 @@
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
+From Corelib Require Import RelationClasses Morphisms.
 
 (* Dependent functions *)
 Definition f_eq_dep {A: Type} {B: A -> Type} (f g: forall x: A, B x) : Prop :=

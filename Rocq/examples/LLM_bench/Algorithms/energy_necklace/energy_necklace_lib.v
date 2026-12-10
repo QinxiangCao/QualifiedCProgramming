@@ -1,6 +1,4 @@
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import List ZArith Lia.
 Require Import AUXLib.ListLib AUXLib.MonotonicList.
 From MaxMinLib Require Import MaxMin Interface.
 
@@ -146,7 +144,7 @@ Definition EnergyComputationBounded
        EnergyLengthsComplete vals dp width (n + 1)) ->
      0 <= Znth (EnergyCellIndex width start (start + n - 1)) dp 0 <= bound).
 
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Psatz.
 Lemma EnergyValsDuplicated_label_bound__arithmetic_safety_bounds :
   forall beads vals n i,
     EnergyValsDuplicated beads vals n ->

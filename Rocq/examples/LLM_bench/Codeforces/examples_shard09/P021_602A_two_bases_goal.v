@@ -3,6 +3,66 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P021_602A_two_bases_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32; i32;  * i32; i32;  * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (x_digits: (@list Z)),
+ALL (y_digits: (@list Z)),
+HoareFun ([i32; i32;  * i32; i32;  * i32; i32], i32)%ctype
+  (fun '((_ as bx), ((_ as basey), ((_ as x), ((_ as n), ((_ as y), (_ as m)))))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 10) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 10) ”
+  &&  “ (2 <= bx) ”
+  &&  “ (bx <= 40) ”
+  &&  “ (2 <= basey) ”
+  &&  “ (basey <= 40) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i x_digits 0)) /\ ((Znth i x_digits 0) < bx))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < m)) -> ((0 <= (Znth i y_digits 0)) /\ ((Znth i y_digits 0) < basey))) ”
+  &&  “ (Pre bx basey x_digits y_digits ) ”
+  &&  “ (n = ((@Zlength Z) (x_digits))) ”
+  &&  “ (m = ((@Zlength Z) (y_digits))) ”
+  &&  (IntArray.full x n x_digits )
+  **  (IntArray.full y m y_digits )))
+  (fun '((_ as bx), ((_ as basey), ((_ as x), ((_ as n), ((_ as y), (_ as m)))))) retval =>
+  (“ (Spec bx basey x_digits y_digits retval ) ”
+  &&  (IntArray.full x n x_digits )
+  **  (IntArray.full y m y_digits )))
+  F.
+End solver.
+Module numeral_value.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], i64)%ctype :=
+  fun F =>
+ALL (digits: (@list Z)),
+HoareFun ([ * i32; i32; i32], i64)%ctype
+  (fun '((_ as d), ((_ as n), (_ as b))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 10) ”
+  &&  “ (2 <= b) ”
+  &&  “ (b <= 40) ”
+  &&  “ (n = ((@Zlength Z) (digits))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k digits 0)) /\ ((Znth k digits 0) < b))) ”
+  &&  (IntArray.full d n digits )))
+  (fun '((_ as d), ((_ as n), (_ as b))) retval =>
+  (“ (retval = (numeral (b) (digits))) ”
+  &&  (IntArray.full d n digits )))
+  F.
+End numeral_value.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module numeral_value.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "numeral_value" ) ) Specs.numeral_value.default.
+End numeral_value.
+End FnPtrSpec.
+
 (*----- Function numeral_value -----*)
 
 Definition numeral_value_safety_wit_1 :=
@@ -44,6 +104,19 @@ forall (digits: (@list Z)) (d: Z) (n: Z) (b: Z) (i: Z) (v: Z)  (PreH1 : (i < n))
 .
 
 Definition numeral_value_safety_wit_4 :=
+forall (digits: (@list Z)) (d: Z) (n: Z) (b: Z) (i: Z) (v: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b)) (PreH5 : (b <= 40)) (PreH6 : (n = ((@Zlength Z) (digits)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k digits 0)) /\ ((Znth k digits 0) < b)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (v = (numeral (b) (((@sublist Z) (0) (i) (digits)))))) (PreH11 : (0 <= v)) (PreH12 : (v <= ((Z.pow (40) (i)) - 1 ))),
+  (IntArray.full d n digits )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "v" ) )) # Int64  |-> ((v * b ) + (Znth i digits 0) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition numeral_value_safety_wit_5 :=
 (
 forall (digits: (@list Z)) (d: Z) (n: Z) (b: Z) (i: Z) (v: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b)) (PreH5 : (b <= 40)) (PreH6 : (n = ((@Zlength Z) (digits)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k digits 0)) /\ ((Znth k digits 0) < b)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (v = (numeral (b) (((@sublist Z) (0) (i) (digits)))))) (PreH11 : (0 <= v)) (PreH12 : (v <= ((Z.pow (40) (i)) - 1 ))),
   (IntArray.full d n digits )
@@ -69,7 +142,7 @@ forall (digits: (@list Z)) (d: Z) (n: Z) (b: Z) (i: Z) (v: Z)  (PreH1 : (i < n))
   &&  “ ((INT64_MIN) <= ((v * b ) + (Znth i digits 0) )) ”
 ).
 
-Definition numeral_value_safety_wit_4_split_goal_1 :=
+Definition numeral_value_safety_wit_5_split_goal_1 :=
 forall (digits: (@list Z)) (d: Z) (n: Z) (b: Z) (i: Z) (v: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b)) (PreH5 : (b <= 40)) (PreH6 : (n = ((@Zlength Z) (digits)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k digits 0)) /\ ((Znth k digits 0) < b)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (v = (numeral (b) (((@sublist Z) (0) (i) (digits)))))) (PreH11 : (0 <= v)) (PreH12 : (v <= ((Z.pow (40) (i)) - 1 ))),
   (IntArray.full d n digits )
   **  ((( &( "d" ) )) # Ptr  |-> d)
@@ -81,7 +154,7 @@ forall (digits: (@list Z)) (d: Z) (n: Z) (b: Z) (i: Z) (v: Z)  (PreH1 : (i < n))
   “ (((v * b ) + (Znth i digits 0) ) <= INT64_MAX) ”
 .
 
-Definition numeral_value_safety_wit_4_split_goal_2 :=
+Definition numeral_value_safety_wit_5_split_goal_2 :=
 forall (digits: (@list Z)) (d: Z) (n: Z) (b: Z) (i: Z) (v: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b)) (PreH5 : (b <= 40)) (PreH6 : (n = ((@Zlength Z) (digits)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k digits 0)) /\ ((Znth k digits 0) < b)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (v = (numeral (b) (((@sublist Z) (0) (i) (digits)))))) (PreH11 : (0 <= v)) (PreH12 : (v <= ((Z.pow (40) (i)) - 1 ))),
   (IntArray.full d n digits )
   **  ((( &( "d" ) )) # Ptr  |-> d)
@@ -93,7 +166,7 @@ forall (digits: (@list Z)) (d: Z) (n: Z) (b: Z) (i: Z) (v: Z)  (PreH1 : (i < n))
   “ ((INT64_MIN) <= ((v * b ) + (Znth i digits 0) )) ”
 .
 
-Definition numeral_value_safety_wit_5 :=
+Definition numeral_value_safety_wit_6 :=
 (
 forall (digits: (@list Z)) (d: Z) (n: Z) (b: Z) (i: Z) (v: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b)) (PreH5 : (b <= 40)) (PreH6 : (n = ((@Zlength Z) (digits)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k digits 0)) /\ ((Znth k digits 0) < b)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (v = (numeral (b) (((@sublist Z) (0) (i) (digits)))))) (PreH11 : (0 <= v)) (PreH12 : (v <= ((Z.pow (40) (i)) - 1 ))),
   ((( &( "d" ) )) # Ptr  |-> d)
@@ -119,7 +192,7 @@ forall (digits: (@list Z)) (d: Z) (n: Z) (b: Z) (i: Z) (v: Z)  (PreH1 : (i < n))
   &&  “ ((INT64_MIN) <= (v * b )) ”
 ).
 
-Definition numeral_value_safety_wit_5_split_goal_1 :=
+Definition numeral_value_safety_wit_6_split_goal_1 :=
 forall (digits: (@list Z)) (d: Z) (n: Z) (b: Z) (i: Z) (v: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b)) (PreH5 : (b <= 40)) (PreH6 : (n = ((@Zlength Z) (digits)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k digits 0)) /\ ((Znth k digits 0) < b)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (v = (numeral (b) (((@sublist Z) (0) (i) (digits)))))) (PreH11 : (0 <= v)) (PreH12 : (v <= ((Z.pow (40) (i)) - 1 ))),
   ((( &( "d" ) )) # Ptr  |-> d)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -131,7 +204,7 @@ forall (digits: (@list Z)) (d: Z) (n: Z) (b: Z) (i: Z) (v: Z)  (PreH1 : (i < n))
   “ ((v * b ) <= INT64_MAX) ”
 .
 
-Definition numeral_value_safety_wit_5_split_goal_2 :=
+Definition numeral_value_safety_wit_6_split_goal_2 :=
 forall (digits: (@list Z)) (d: Z) (n: Z) (b: Z) (i: Z) (v: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b)) (PreH5 : (b <= 40)) (PreH6 : (n = ((@Zlength Z) (digits)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k digits 0)) /\ ((Znth k digits 0) < b)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (v = (numeral (b) (((@sublist Z) (0) (i) (digits)))))) (PreH11 : (0 <= v)) (PreH12 : (v <= ((Z.pow (40) (i)) - 1 ))),
   ((( &( "d" ) )) # Ptr  |-> d)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -445,6 +518,7 @@ Axiom proof_of_numeral_value_safety_wit_2 : numeral_value_safety_wit_2.
 Axiom proof_of_numeral_value_safety_wit_3 : numeral_value_safety_wit_3.
 Axiom proof_of_numeral_value_safety_wit_4 : numeral_value_safety_wit_4.
 Axiom proof_of_numeral_value_safety_wit_5 : numeral_value_safety_wit_5.
+Axiom proof_of_numeral_value_safety_wit_6 : numeral_value_safety_wit_6.
 Axiom proof_of_numeral_value_entail_wit_1 : numeral_value_entail_wit_1.
 Axiom proof_of_numeral_value_entail_wit_2 : numeral_value_entail_wit_2.
 Axiom proof_of_numeral_value_return_wit_1 : numeral_value_return_wit_1.

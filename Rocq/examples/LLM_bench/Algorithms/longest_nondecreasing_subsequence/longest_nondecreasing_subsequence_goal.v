@@ -3,6 +3,31 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module lengthOfLNDS.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as nums), (_ as numsSize)) =>
+  (“ (0 <= numsSize) ”
+  &&  “ (numsSize <= 100000) ”
+  &&  “ (((@Zlength Z) (l)) = numsSize) ”
+  &&  (IntArray.full nums numsSize l )))
+  (fun '((_ as nums), (_ as numsSize)) retval =>
+  (“ (LNDSLength l retval ) ”
+  &&  (IntArray.full nums numsSize l )))
+  F.
+End lengthOfLNDS.
+End Specs.
+
+Module FnPtrSpec.
+Module lengthOfLNDS.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "lengthOfLNDS" ) ) Specs.lengthOfLNDS.default.
+End lengthOfLNDS.
+End FnPtrSpec.
+
 (*----- Function lengthOfLNDS -----*)
 
 Definition lengthOfLNDS_safety_wit_1 :=
@@ -44,6 +69,19 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (initialized: (@list Z)) (fill: Z)
 .
 
 Definition lengthOfLNDS_safety_wit_4 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (initialized: (@list Z)) (fill: Z)  (PreH1 : (fill < numsSize)) (PreH2 : (0 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (0 <= fill)) (PreH6 : (fill <= numsSize)) (PreH7 : (((@Zlength Z) (initialized)) = fill)),
+  (IntArray.seg ( &( "tails" ) ) 0 (fill + 1 ) ((@app Z) (initialized) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "tails" ) ) (fill + 1 ) 100000 )
+  **  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "fill" ) )) # Int  |-> fill)
+  **  (IntArray.full nums numsSize l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition lengthOfLNDS_safety_wit_5 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (initialized: (@list Z)) (fill: Z)  (PreH1 : (fill >= numsSize)) (PreH2 : (0 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (0 <= fill)) (PreH6 : (fill <= numsSize)) (PreH7 : (((@Zlength Z) (initialized)) = fill)),
   ((( &( "len" ) )) # Int  |->_)
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -56,7 +94,7 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (initialized: (@list Z)) (fill: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition lengthOfLNDS_safety_wit_5 :=
+Definition lengthOfLNDS_safety_wit_6 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (initialized: (@list Z)) (fill: Z)  (PreH1 : (fill >= numsSize)) (PreH2 : (0 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (0 <= fill)) (PreH6 : (fill <= numsSize)) (PreH7 : (((@Zlength Z) (initialized)) = fill)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "len" ) )) # Int  |-> 0)
@@ -70,7 +108,7 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (initialized: (@list Z)) (fill: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition lengthOfLNDS_safety_wit_6 :=
+Definition lengthOfLNDS_safety_wit_7 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len: Z)  (PreH1 : (i < numsSize)) (PreH2 : (0 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (((@Zlength Z) (tails_cur)) = numsSize)) (PreH6 : (0 <= i)) (PreH7 : (i <= numsSize)) (PreH8 : (0 <= len)) (PreH9 : (len <= i)) (PreH10 : (LNDTailsRepresentation ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH11 : (LNDTailsRealizability l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH12 : (LNDSOptimalLength l i len )) (PreH13 : (LNDTailsMinimality l i ((@sublist Z) (0) (len) (tails_cur)) len )),
   ((( &( "left" ) )) # Int  |->_)
   **  (IntArray.full nums numsSize l )
@@ -86,7 +124,7 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition lengthOfLNDS_safety_wit_7 :=
+Definition lengthOfLNDS_safety_wit_8 :=
 (
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len: Z) (x: Z) (left: Z) (right: Z)  (PreH1 : (left < right)) (PreH2 : (0 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (((@Zlength Z) (tails_cur)) = numsSize)) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (0 <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l 0))) (PreH11 : (0 <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH15 : (LNDTailsRealizability l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH16 : (LNDSOptimalLength l i len )) (PreH17 : (LNDTailsMinimality l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH18 : (UpperBoundPartition ((@sublist Z) (0) (len) (tails_cur)) len x left right )),
   ((( &( "mid" ) )) # Int  |->_)
@@ -122,7 +160,7 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len
   &&  “ ((INT_MIN) <= (left + ((right - left ) ÷ 2 ) )) ”
 ).
 
-Definition lengthOfLNDS_safety_wit_7_split_goal_1 :=
+Definition lengthOfLNDS_safety_wit_8_split_goal_1 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len: Z) (x: Z) (left: Z) (right: Z)  (PreH1 : (left < right)) (PreH2 : (0 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (((@Zlength Z) (tails_cur)) = numsSize)) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (0 <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l 0))) (PreH11 : (0 <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH15 : (LNDTailsRealizability l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH16 : (LNDSOptimalLength l i len )) (PreH17 : (LNDTailsMinimality l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH18 : (UpperBoundPartition ((@sublist Z) (0) (len) (tails_cur)) len x left right )),
   ((( &( "mid" ) )) # Int  |->_)
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -139,7 +177,7 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len
   “ ((left + ((right - left ) ÷ 2 ) ) <= INT_MAX) ”
 .
 
-Definition lengthOfLNDS_safety_wit_7_split_goal_2 :=
+Definition lengthOfLNDS_safety_wit_8_split_goal_2 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len: Z) (x: Z) (left: Z) (right: Z)  (PreH1 : (left < right)) (PreH2 : (0 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (((@Zlength Z) (tails_cur)) = numsSize)) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (0 <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l 0))) (PreH11 : (0 <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH15 : (LNDTailsRealizability l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH16 : (LNDSOptimalLength l i len )) (PreH17 : (LNDTailsMinimality l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH18 : (UpperBoundPartition ((@sublist Z) (0) (len) (tails_cur)) len x left right )),
   ((( &( "mid" ) )) # Int  |->_)
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -156,7 +194,7 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len
   “ ((INT_MIN) <= (left + ((right - left ) ÷ 2 ) )) ”
 .
 
-Definition lengthOfLNDS_safety_wit_8 :=
+Definition lengthOfLNDS_safety_wit_9 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len: Z) (x: Z) (left: Z) (right: Z)  (PreH1 : (left < right)) (PreH2 : (0 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (((@Zlength Z) (tails_cur)) = numsSize)) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (0 <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l 0))) (PreH11 : (0 <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH15 : (LNDTailsRealizability l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH16 : (LNDSOptimalLength l i len )) (PreH17 : (LNDTailsMinimality l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH18 : (UpperBoundPartition ((@sublist Z) (0) (len) (tails_cur)) len x left right )),
   ((( &( "mid" ) )) # Int  |->_)
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -174,7 +212,7 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len
   &&  “ (2 <> 0) ”
 .
 
-Definition lengthOfLNDS_safety_wit_9 :=
+Definition lengthOfLNDS_safety_wit_10 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len: Z) (x: Z) (left: Z) (right: Z)  (PreH1 : (left < right)) (PreH2 : (0 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (((@Zlength Z) (tails_cur)) = numsSize)) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (0 <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l 0))) (PreH11 : (0 <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH15 : (LNDTailsRealizability l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH16 : (LNDSOptimalLength l i len )) (PreH17 : (LNDTailsMinimality l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH18 : (UpperBoundPartition ((@sublist Z) (0) (len) (tails_cur)) len x left right )),
   ((( &( "mid" ) )) # Int  |->_)
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -192,7 +230,7 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len
   &&  “ ((INT_MIN) <= (right - left )) ”
 .
 
-Definition lengthOfLNDS_safety_wit_10 :=
+Definition lengthOfLNDS_safety_wit_11 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len: Z) (x: Z) (left: Z) (right: Z)  (PreH1 : (left < right)) (PreH2 : (0 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (((@Zlength Z) (tails_cur)) = numsSize)) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (0 <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l 0))) (PreH11 : (0 <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH15 : (LNDTailsRealizability l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH16 : (LNDSOptimalLength l i len )) (PreH17 : (LNDTailsMinimality l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH18 : (UpperBoundPartition ((@sublist Z) (0) (len) (tails_cur)) len x left right )),
   ((( &( "mid" ) )) # Int  |->_)
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -210,7 +248,7 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition lengthOfLNDS_safety_wit_11 :=
+Definition lengthOfLNDS_safety_wit_12 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len: Z) (x: Z) (left: Z) (right: Z) (mid: Z)  (PreH1 : ((Znth mid tails_cur 0) <= x)) (PreH2 : (0 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (((@Zlength Z) (tails_cur)) = numsSize)) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (0 <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l 0))) (PreH11 : (0 <= left)) (PreH12 : (left < right)) (PreH13 : (right <= len)) (PreH14 : (left <= mid)) (PreH15 : (mid < right)) (PreH16 : (LNDTailsRepresentation ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH17 : (LNDTailsRealizability l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH18 : (LNDSOptimalLength l i len )) (PreH19 : (LNDTailsMinimality l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH20 : (UpperBoundPartition ((@sublist Z) (0) (len) (tails_cur)) len x left right )),
   (IntArray.full ( &( "tails" ) ) numsSize tails_cur )
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -228,7 +266,7 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len
   &&  “ ((INT_MIN) <= (mid + 1 )) ”
 .
 
-Definition lengthOfLNDS_safety_wit_12 :=
+Definition lengthOfLNDS_safety_wit_13 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len: Z) (x: Z) (left: Z) (right: Z) (mid: Z)  (PreH1 : ((Znth mid tails_cur 0) <= x)) (PreH2 : (0 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (((@Zlength Z) (tails_cur)) = numsSize)) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (0 <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l 0))) (PreH11 : (0 <= left)) (PreH12 : (left < right)) (PreH13 : (right <= len)) (PreH14 : (left <= mid)) (PreH15 : (mid < right)) (PreH16 : (LNDTailsRepresentation ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH17 : (LNDTailsRealizability l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH18 : (LNDSOptimalLength l i len )) (PreH19 : (LNDTailsMinimality l i ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH20 : (UpperBoundPartition ((@sublist Z) (0) (len) (tails_cur)) len x left right )),
   (IntArray.full ( &( "tails" ) ) numsSize tails_cur )
   **  ((( &( "nums" ) )) # Ptr  |-> nums)
@@ -246,7 +284,7 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition lengthOfLNDS_safety_wit_13 :=
+Definition lengthOfLNDS_safety_wit_14 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_old: (@list Z)) (i: Z) (len: Z) (x: Z) (left: Z) (right: Z)  (PreH1 : (left = len)) (PreH2 : (0 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (((@Zlength Z) (tails_old)) = numsSize)) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (0 <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l 0))) (PreH11 : (0 <= left)) (PreH12 : (left <= len)) (PreH13 : (right = left)) (PreH14 : (LNDTailsRepresentation ((@sublist Z) (0) (len) (tails_old)) len )) (PreH15 : (LNDTailsRealizability l i ((@sublist Z) (0) (len) (tails_old)) len )) (PreH16 : (LNDSOptimalLength l i len )) (PreH17 : (LNDTailsMinimality l i ((@sublist Z) (0) (len) (tails_old)) len )) (PreH18 : (UpperBoundPartition ((@sublist Z) (0) (len) (tails_old)) len x left left )),
   ((( &( "nums" ) )) # Ptr  |-> nums)
   **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
@@ -263,7 +301,7 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_old: (@list Z)) (i: Z) (len
   &&  “ ((INT_MIN) <= (len + 1 )) ”
 .
 
-Definition lengthOfLNDS_safety_wit_14 :=
+Definition lengthOfLNDS_safety_wit_15 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_old: (@list Z)) (i: Z) (len: Z) (x: Z) (left: Z) (right: Z)  (PreH1 : (left = len)) (PreH2 : (0 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Z) (l)) = numsSize)) (PreH5 : (((@Zlength Z) (tails_old)) = numsSize)) (PreH6 : (0 <= i)) (PreH7 : (i < numsSize)) (PreH8 : (0 <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l 0))) (PreH11 : (0 <= left)) (PreH12 : (left <= len)) (PreH13 : (right = left)) (PreH14 : (LNDTailsRepresentation ((@sublist Z) (0) (len) (tails_old)) len )) (PreH15 : (LNDTailsRealizability l i ((@sublist Z) (0) (len) (tails_old)) len )) (PreH16 : (LNDSOptimalLength l i len )) (PreH17 : (LNDTailsMinimality l i ((@sublist Z) (0) (len) (tails_old)) len )) (PreH18 : (UpperBoundPartition ((@sublist Z) (0) (len) (tails_old)) len x left left )),
   ((( &( "nums" ) )) # Ptr  |-> nums)
   **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
@@ -280,7 +318,7 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_old: (@list Z)) (i: Z) (len
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition lengthOfLNDS_safety_wit_15 :=
+Definition lengthOfLNDS_safety_wit_16 :=
 forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len: Z) (x: Z) (left: Z) (right: Z)  (PreH1 : (0 <= numsSize)) (PreH2 : (numsSize <= 100000)) (PreH3 : (((@Zlength Z) (l)) = numsSize)) (PreH4 : (((@Zlength Z) (tails_cur)) = numsSize)) (PreH5 : (0 <= i)) (PreH6 : (i < numsSize)) (PreH7 : (0 <= len)) (PreH8 : (len <= (i + 1 ))) (PreH9 : (x = (Znth i l 0))) (PreH10 : (0 <= left)) (PreH11 : (left <= len)) (PreH12 : (right = left)) (PreH13 : (LNDTailsRepresentation ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH14 : (LNDTailsRealizability l (i + 1 ) ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH15 : (LNDSOptimalLength l (i + 1 ) len )) (PreH16 : (LNDTailsMinimality l (i + 1 ) ((@sublist Z) (0) (len) (tails_cur)) len )),
   ((( &( "nums" ) )) # Ptr  |-> nums)
   **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
@@ -292,6 +330,20 @@ forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition lengthOfLNDS_safety_wit_17 :=
+forall (l: (@list Z)) (nums: Z) (numsSize: Z) (tails_cur: (@list Z)) (i: Z) (len: Z) (x: Z) (left: Z) (right: Z)  (PreH1 : (0 <= numsSize)) (PreH2 : (numsSize <= 100000)) (PreH3 : (((@Zlength Z) (l)) = numsSize)) (PreH4 : (((@Zlength Z) (tails_cur)) = numsSize)) (PreH5 : (0 <= i)) (PreH6 : (i < numsSize)) (PreH7 : (0 <= len)) (PreH8 : (len <= (i + 1 ))) (PreH9 : (x = (Znth i l 0))) (PreH10 : (0 <= left)) (PreH11 : (left <= len)) (PreH12 : (right = left)) (PreH13 : (LNDTailsRepresentation ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH14 : (LNDTailsRealizability l (i + 1 ) ((@sublist Z) (0) (len) (tails_cur)) len )) (PreH15 : (LNDSOptimalLength l (i + 1 ) len )) (PreH16 : (LNDTailsMinimality l (i + 1 ) ((@sublist Z) (0) (len) (tails_cur)) len )),
+  ((( &( "nums" ) )) # Ptr  |-> nums)
+  **  ((( &( "numsSize" ) )) # Int  |-> numsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  (IntArray.full nums numsSize l )
+  **  (IntArray.full ( &( "tails" ) ) numsSize tails_cur )
+  **  (IntArray.undef_seg ( &( "tails" ) ) numsSize 100000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition lengthOfLNDS_entail_wit_1 :=
@@ -973,6 +1025,8 @@ Axiom proof_of_lengthOfLNDS_safety_wit_12 : lengthOfLNDS_safety_wit_12.
 Axiom proof_of_lengthOfLNDS_safety_wit_13 : lengthOfLNDS_safety_wit_13.
 Axiom proof_of_lengthOfLNDS_safety_wit_14 : lengthOfLNDS_safety_wit_14.
 Axiom proof_of_lengthOfLNDS_safety_wit_15 : lengthOfLNDS_safety_wit_15.
+Axiom proof_of_lengthOfLNDS_safety_wit_16 : lengthOfLNDS_safety_wit_16.
+Axiom proof_of_lengthOfLNDS_safety_wit_17 : lengthOfLNDS_safety_wit_17.
 Axiom proof_of_lengthOfLNDS_entail_wit_1 : lengthOfLNDS_entail_wit_1.
 Axiom proof_of_lengthOfLNDS_entail_wit_2 : lengthOfLNDS_entail_wit_2.
 Axiom proof_of_lengthOfLNDS_entail_wit_3 : lengthOfLNDS_entail_wit_3.

@@ -1,0 +1,4 @@
+session QCP_container_with_most_water_linear = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "MaxMinLib"
+  theories container_with_most_water_linear_goal container_with_most_water_linear_proof_auto container_with_most_water_linear_proof_manual container_with_most_water_linear_goal_check

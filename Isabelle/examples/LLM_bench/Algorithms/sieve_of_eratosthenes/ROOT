@@ -1,0 +1,4 @@
+session QCP_sieve_of_eratosthenes = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "AUXLib"
+  theories sieve_of_eratosthenes_goal sieve_of_eratosthenes_proof_auto sieve_of_eratosthenes_proof_manual sieve_of_eratosthenes_goal_check

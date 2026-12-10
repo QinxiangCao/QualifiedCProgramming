@@ -1,5 +1,5 @@
 
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import Classical_Prop.
 Require Import SetsClass.SetsClass.
 From TraceLib Require Import CommonTactics MapLib.
 From GraphLib Require Import GraphLib subgraph rootedtree tarjan.

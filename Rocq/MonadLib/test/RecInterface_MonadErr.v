@@ -1,4 +1,4 @@
-Require Import Coq.Classes.RelationClasses.
+From Corelib Require Import RelationClasses.
 From SetsClass Require Import SetsClass.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
 From MonadLib.MonadErr Require Import StateRelMonadErr.

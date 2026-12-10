@@ -6,6 +6,86 @@ Local Open Scope sac.
 From SimpleC.Verification Require Import safeexec_strategy_goal.
 From SimpleC.Verification Require Import safeexec_strategy_proof.
 
+Module Specs.
+Module mergeSort.
+Definition low_level_spec : naive_C_Rules.Spec ([ * i32; i32; i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (s1: (@list Z)),
+ALL (X: ((@list Z) -> (unit -> Prop))),
+HoareFun ([ * i32; i32; i32;  * i32], void)%ctype
+  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) =>
+  (“ ((@safeExec unit (@list Z)) (@ATrue unit) (gmergesortrec (s1)) X ) ”
+  &&  “ (0 <= l) ”
+  &&  “ (l <= r) ”
+  &&  “ ((r + 1 ) <= INT_MAX) ”
+  &&  (IntArray.seg arr l (r + 1 ) s1 )
+  **  (IntArray.seg ret l (r + 1 ) s1 )))
+  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) (_ : unit) =>
+  (EX (s2: (@list Z))  (s3: (@list Z)) ,
+  “ ((@safeExec unit (@list Z)) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ (@list Z)) (s2)) X ) ”
+  &&  (IntArray.seg arr l (r + 1 ) s3 )
+  **  (IntArray.seg ret l (r + 1 ) s2 )))
+  F.
+Definition low_level_spec_aux : naive_C_Rules.Spec ([ * i32; i32; i32;  * i32], void)%ctype :=
+  fun F =>
+ALL B : Type,
+ALL (l0: (@list Z)),
+ALL (c: ((@list Z) -> (@ StateRelMonad.M  unit B))),
+ALL (X: (B -> (unit -> Prop))),
+HoareFun ([ * i32; i32; i32;  * i32], void)%ctype
+  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) =>
+  (“ ((@safeExec unit B) (@ATrue unit) ((@Monad.bind ( StateRelMonad.M  unit) _ (@list Z) B) ((gmergesortrec (l0))) (c)) X ) ”
+  &&  “ (0 <= l) ”
+  &&  “ (l <= r) ”
+  &&  “ ((r + 1 ) <= INT_MAX) ”
+  &&  (IntArray.seg arr l (r + 1 ) l0 )
+  **  (IntArray.seg ret l (r + 1 ) l0 )))
+  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) (_ : unit) =>
+  (EX (l1: (@list Z))  (l2: (@list Z)) ,
+  “ ((@safeExec unit B) (@ATrue unit) ((@applyf (@list Z) (@ StateRelMonad.M  unit B)) (c) (l1)) X ) ”
+  &&  (IntArray.seg arr l (r + 1 ) l2 )
+  **  (IntArray.seg ret l (r + 1 ) l1 )))
+  F.
+End mergeSort.
+Module merge.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (s1: (@list Z)),
+ALL (s2: (@list Z)),
+ALL (l0: (@list Z)),
+ALL (X: ((@list Z) -> (unit -> Prop))),
+HoareFun ([ * i32; i32; i32; i32;  * i32], void)%ctype
+  (fun '((_ as arr), ((_ as p), ((_ as q), ((_ as r), (_ as ret))))) =>
+  (“ ((@safeExec unit (@list Z)) (@ATrue unit) (merge_rel (s1) (s2)) X ) ”
+  &&  “ (0 <= p) ”
+  &&  “ (p <= q) ”
+  &&  “ (q < r) ”
+  &&  “ ((r + 1 ) <= INT_MAX) ”
+  &&  (IntArray.seg arr p (q + 1 ) s1 )
+  **  (IntArray.seg arr (q + 1 ) (r + 1 ) s2 )
+  **  (IntArray.seg ret p (r + 1 ) l0 )))
+  (fun '((_ as arr), ((_ as p), ((_ as q), ((_ as r), (_ as ret))))) (_ : unit) =>
+  (EX (s3: (@list Z))  (l1: (@list Z)) ,
+  “ ((@safeExec unit (@list Z)) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ (@list Z)) (s3)) X ) ”
+  &&  (IntArray.seg arr p (r + 1 ) l1 )
+  **  (IntArray.seg ret p (r + 1 ) s3 )))
+  F.
+End merge.
+End Specs.
+
+Module FnPtrSpec.
+Module mergeSort.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "mergeSort" ) ) Specs.mergeSort.low_level_spec.
+Definition low_level_spec_aux : Assertion :=
+  func_ptr_spec ( &( "mergeSort" ) ) Specs.mergeSort.low_level_spec_aux.
+End mergeSort.
+Module merge.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "merge" ) ) Specs.merge.default.
+End merge.
+End FnPtrSpec.
+
 (*----- Function merge -----*)
 
 Definition merge_safety_wit_1 :=
@@ -148,6 +228,27 @@ forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z)
 .
 
 Definition merge_safety_wit_8 :=
+forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((Znth (i - i ) l1 0) <= (Znth (j - j ) l2 0))) (PreH2 : (j < (r + 1 ))) (PreH3 : (i < (q + 1 ))) (PreH4 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH5 : (p <= i)) (PreH6 : ((q + 1 ) <= j)) (PreH7 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH8 : (0 <= p)) (PreH9 : (p <= q)) (PreH10 : (q < r)) (PreH11 : ((r + 1 ) <= INT_MAX)),
+  (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (i - i ) l1 0)) (l6)) )
+  **  (IntArray.seg arr i (q + 1 ) l1 )
+  **  (IntArray.seg arr j (r + 1 ) l2 )
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.seg arr p i l4 )
+  **  (IntArray.seg arr (q + 1 ) j l5 )
+  **  (IntArray.seg ret p k l3 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition merge_safety_wit_9 :=
 forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((Znth (i - i ) l1 0) > (Znth (j - j ) l2 0))) (PreH2 : (j < (r + 1 ))) (PreH3 : (i < (q + 1 ))) (PreH4 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH5 : (p <= i)) (PreH6 : ((q + 1 ) <= j)) (PreH7 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH8 : (0 <= p)) (PreH9 : (p <= q)) (PreH10 : (q < r)) (PreH11 : ((r + 1 ) <= INT_MAX)),
   (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (j - j ) l2 0)) (l6)) )
   **  (IntArray.seg arr j (r + 1 ) l2 )
@@ -168,7 +269,28 @@ forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition merge_safety_wit_9 :=
+Definition merge_safety_wit_10 :=
+forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((Znth (i - i ) l1 0) > (Znth (j - j ) l2 0))) (PreH2 : (j < (r + 1 ))) (PreH3 : (i < (q + 1 ))) (PreH4 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH5 : (p <= i)) (PreH6 : ((q + 1 ) <= j)) (PreH7 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH8 : (0 <= p)) (PreH9 : (p <= q)) (PreH10 : (q < r)) (PreH11 : ((r + 1 ) <= INT_MAX)),
+  (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (j - j ) l2 0)) (l6)) )
+  **  (IntArray.seg arr j (r + 1 ) l2 )
+  **  (IntArray.seg arr i (q + 1 ) l1 )
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.seg arr p i l4 )
+  **  (IntArray.seg arr (q + 1 ) j l5 )
+  **  (IntArray.seg ret p k l3 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition merge_safety_wit_11 :=
 forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((Znth (i - i ) l1 0) <= (Znth (j - j ) l2 0))) (PreH2 : (j < (r + 1 ))) (PreH3 : (i < (q + 1 ))) (PreH4 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH5 : (p <= i)) (PreH6 : ((q + 1 ) <= j)) (PreH7 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH8 : (0 <= p)) (PreH9 : (p <= q)) (PreH10 : (q < r)) (PreH11 : ((r + 1 ) <= INT_MAX)),
   (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (i - i ) l1 0)) (l6)) )
   **  (IntArray.seg arr i (q + 1 ) l1 )
@@ -189,7 +311,28 @@ forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z)
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
-Definition merge_safety_wit_10 :=
+Definition merge_safety_wit_12 :=
+forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((Znth (i - i ) l1 0) <= (Znth (j - j ) l2 0))) (PreH2 : (j < (r + 1 ))) (PreH3 : (i < (q + 1 ))) (PreH4 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH5 : (p <= i)) (PreH6 : ((q + 1 ) <= j)) (PreH7 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH8 : (0 <= p)) (PreH9 : (p <= q)) (PreH10 : (q < r)) (PreH11 : ((r + 1 ) <= INT_MAX)),
+  (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (i - i ) l1 0)) (l6)) )
+  **  (IntArray.seg arr i (q + 1 ) l1 )
+  **  (IntArray.seg arr j (r + 1 ) l2 )
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.seg arr p i l4 )
+  **  (IntArray.seg arr (q + 1 ) j l5 )
+  **  (IntArray.seg ret p k l3 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition merge_safety_wit_13 :=
 forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((Znth (i - i ) l1 0) > (Znth (j - j ) l2 0))) (PreH2 : (j < (r + 1 ))) (PreH3 : (i < (q + 1 ))) (PreH4 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH5 : (p <= i)) (PreH6 : ((q + 1 ) <= j)) (PreH7 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH8 : (0 <= p)) (PreH9 : (p <= q)) (PreH10 : (q < r)) (PreH11 : ((r + 1 ) <= INT_MAX)),
   (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (j - j ) l2 0)) (l6)) )
   **  (IntArray.seg arr j (r + 1 ) l2 )
@@ -210,91 +353,112 @@ forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z)
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
-Definition merge_safety_wit_11 :=
-forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH2 : (0 <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1 ) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1 ) <= j)) (PreH8 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH9 : (j = (r + 1 ))),
-  ((( &( "p" ) )) # Int  |-> p)
-  **  ((( &( "q" ) )) # Int  |-> q)
-  **  ((( &( "r" ) )) # Int  |-> r)
-  **  ((( &( "arr" ) )) # Ptr  |-> arr)
-  **  ((( &( "ret" ) )) # Ptr  |-> ret)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  (IntArray.seg arr p i l4 )
-  **  (IntArray.seg arr i (q + 1 ) l1 )
-  **  (IntArray.seg arr (q + 1 ) j l5 )
-  **  (IntArray.seg arr j (r + 1 ) l2 )
-  **  (IntArray.seg ret p k l3 )
-  **  (IntArray.seg ret k (r + 1 ) l6 )
-|--
-  “ ((q + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (q + 1 )) ”
-.
-
-Definition merge_safety_wit_12 :=
-forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH2 : (0 <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1 ) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1 ) <= j)) (PreH8 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH9 : (i = (q + 1 ))),
-  ((( &( "p" ) )) # Int  |-> p)
-  **  ((( &( "q" ) )) # Int  |-> q)
-  **  ((( &( "r" ) )) # Int  |-> r)
-  **  ((( &( "arr" ) )) # Ptr  |-> arr)
-  **  ((( &( "ret" ) )) # Ptr  |-> ret)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  (IntArray.seg arr p i l4 )
-  **  (IntArray.seg arr i (q + 1 ) l1 )
-  **  (IntArray.seg arr (q + 1 ) j l5 )
-  **  (IntArray.seg arr j (r + 1 ) l2 )
-  **  (IntArray.seg ret p k l3 )
-  **  (IntArray.seg ret k (r + 1 ) l6 )
-|--
-  “ ((q + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (q + 1 )) ”
-.
-
-Definition merge_safety_wit_13 :=
-forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH2 : (0 <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1 ) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1 ) <= j)) (PreH8 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH9 : (i = (q + 1 ))),
-  ((( &( "p" ) )) # Int  |-> p)
-  **  ((( &( "q" ) )) # Int  |-> q)
-  **  ((( &( "r" ) )) # Int  |-> r)
-  **  ((( &( "arr" ) )) # Ptr  |-> arr)
-  **  ((( &( "ret" ) )) # Ptr  |-> ret)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  (IntArray.seg arr p i l4 )
-  **  (IntArray.seg arr i (q + 1 ) l1 )
-  **  (IntArray.seg arr (q + 1 ) j l5 )
-  **  (IntArray.seg arr j (r + 1 ) l2 )
-  **  (IntArray.seg ret p k l3 )
-  **  (IntArray.seg ret k (r + 1 ) l6 )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
 Definition merge_safety_wit_14 :=
-forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH2 : (0 <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1 ) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1 ) <= j)) (PreH8 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH9 : (j = (r + 1 ))),
-  ((( &( "p" ) )) # Int  |-> p)
+forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((Znth (i - i ) l1 0) > (Znth (j - j ) l2 0))) (PreH2 : (j < (r + 1 ))) (PreH3 : (i < (q + 1 ))) (PreH4 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH5 : (p <= i)) (PreH6 : ((q + 1 ) <= j)) (PreH7 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH8 : (0 <= p)) (PreH9 : (p <= q)) (PreH10 : (q < r)) (PreH11 : ((r + 1 ) <= INT_MAX)),
+  (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (j - j ) l2 0)) (l6)) )
+  **  (IntArray.seg arr j (r + 1 ) l2 )
+  **  (IntArray.seg arr i (q + 1 ) l1 )
+  **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "q" ) )) # Int  |-> q)
   **  ((( &( "r" ) )) # Int  |-> r)
   **  ((( &( "arr" ) )) # Ptr  |-> arr)
   **  ((( &( "ret" ) )) # Ptr  |-> ret)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "j" ) )) # Int  |-> (j + 1 ))
   **  ((( &( "k" ) )) # Int  |-> k)
   **  (IntArray.seg arr p i l4 )
-  **  (IntArray.seg arr i (q + 1 ) l1 )
   **  (IntArray.seg arr (q + 1 ) j l5 )
-  **  (IntArray.seg arr j (r + 1 ) l2 )
   **  (IntArray.seg ret p k l3 )
-  **  (IntArray.seg ret k (r + 1 ) l6 )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition merge_safety_wit_15 :=
+forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH2 : (0 <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1 ) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1 ) <= j)) (PreH8 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH9 : (j = (r + 1 ))),
+  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.seg arr p i l4 )
+  **  (IntArray.seg arr i (q + 1 ) l1 )
+  **  (IntArray.seg arr (q + 1 ) j l5 )
+  **  (IntArray.seg arr j (r + 1 ) l2 )
+  **  (IntArray.seg ret p k l3 )
+  **  (IntArray.seg ret k (r + 1 ) l6 )
+|--
+  “ ((q + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (q + 1 )) ”
+.
+
+Definition merge_safety_wit_16 :=
+forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH2 : (0 <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1 ) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1 ) <= j)) (PreH8 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH9 : (i = (q + 1 ))),
+  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.seg arr p i l4 )
+  **  (IntArray.seg arr i (q + 1 ) l1 )
+  **  (IntArray.seg arr (q + 1 ) j l5 )
+  **  (IntArray.seg arr j (r + 1 ) l2 )
+  **  (IntArray.seg ret p k l3 )
+  **  (IntArray.seg ret k (r + 1 ) l6 )
+|--
+  “ ((q + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (q + 1 )) ”
+.
+
+Definition merge_safety_wit_17 :=
+forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH2 : (0 <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1 ) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1 ) <= j)) (PreH8 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH9 : (i = (q + 1 ))),
+  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.seg arr p i l4 )
+  **  (IntArray.seg arr i (q + 1 ) l1 )
+  **  (IntArray.seg arr (q + 1 ) j l5 )
+  **  (IntArray.seg arr j (r + 1 ) l2 )
+  **  (IntArray.seg ret p k l3 )
+  **  (IntArray.seg ret k (r + 1 ) l6 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition merge_safety_wit_18 :=
+forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH2 : (0 <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1 ) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1 ) <= j)) (PreH8 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH9 : (j = (r + 1 ))),
+  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.seg arr p i l4 )
+  **  (IntArray.seg arr i (q + 1 ) l1 )
+  **  (IntArray.seg arr (q + 1 ) j l5 )
+  **  (IntArray.seg arr j (r + 1 ) l2 )
+  **  (IntArray.seg ret p k l3 )
+  **  (IntArray.seg ret k (r + 1 ) l6 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition merge_safety_wit_19 :=
 forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : (i < (q + 1 ))) (PreH2 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH3 : (0 <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1 ) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1 ) <= j)) (PreH9 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH10 : (i = (q + 1 ))),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "q" ) )) # Int  |-> q)
@@ -314,7 +478,7 @@ forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z)
   “ False ”
 .
 
-Definition merge_safety_wit_16 :=
+Definition merge_safety_wit_20 :=
 forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : (i < (q + 1 ))) (PreH2 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH3 : (0 <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1 ) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1 ) <= j)) (PreH9 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH10 : (j = (r + 1 ))),
   (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (i - i ) l1 0)) (l6)) )
   **  (IntArray.seg arr i (q + 1 ) l1 )
@@ -335,7 +499,28 @@ forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z)
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition merge_safety_wit_17 :=
+Definition merge_safety_wit_21 :=
+forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : (i < (q + 1 ))) (PreH2 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH3 : (0 <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1 ) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1 ) <= j)) (PreH9 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH10 : (j = (r + 1 ))),
+  (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (i - i ) l1 0)) (l6)) )
+  **  (IntArray.seg arr i (q + 1 ) l1 )
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.seg arr p i l4 )
+  **  (IntArray.seg arr (q + 1 ) j l5 )
+  **  (IntArray.seg arr j (r + 1 ) l2 )
+  **  (IntArray.seg ret p k l3 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition merge_safety_wit_22 :=
 forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : (i < (q + 1 ))) (PreH2 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH3 : (0 <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1 ) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1 ) <= j)) (PreH9 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH10 : (j = (r + 1 ))),
   (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (i - i ) l1 0)) (l6)) )
   **  (IntArray.seg arr i (q + 1 ) l1 )
@@ -356,7 +541,28 @@ forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z)
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
-Definition merge_safety_wit_18 :=
+Definition merge_safety_wit_23 :=
+forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l1: (@list Z)) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : (i < (q + 1 ))) (PreH2 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel (l1) (l2) (l3)) X )) (PreH3 : (0 <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1 ) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1 ) <= j)) (PreH9 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH10 : (j = (r + 1 ))),
+  (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (i - i ) l1 0)) (l6)) )
+  **  (IntArray.seg arr i (q + 1 ) l1 )
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.seg arr p i l4 )
+  **  (IntArray.seg arr (q + 1 ) j l5 )
+  **  (IntArray.seg arr j (r + 1 ) l2 )
+  **  (IntArray.seg ret p k l3 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition merge_safety_wit_24 :=
 forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel ((@nil Z)) (l2) (l3)) X )) (PreH2 : (0 <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1 ) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1 ) <= j)) (PreH8 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH9 : (i = (q + 1 ))),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "q" ) )) # Int  |-> q)
@@ -376,7 +582,7 @@ forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z)
   &&  “ ((INT_MIN) <= (r + 1 )) ”
 .
 
-Definition merge_safety_wit_19 :=
+Definition merge_safety_wit_25 :=
 forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel ((@nil Z)) (l2) (l3)) X )) (PreH2 : (0 <= p)) (PreH3 : (p <= q)) (PreH4 : (q < r)) (PreH5 : ((r + 1 ) <= INT_MAX)) (PreH6 : (p <= i)) (PreH7 : ((q + 1 ) <= j)) (PreH8 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH9 : (i = (q + 1 ))),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "q" ) )) # Int  |-> q)
@@ -396,7 +602,7 @@ forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition merge_safety_wit_20 :=
+Definition merge_safety_wit_26 :=
 forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : (j < (r + 1 ))) (PreH2 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel ((@nil Z)) (l2) (l3)) X )) (PreH3 : (0 <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1 ) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1 ) <= j)) (PreH9 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH10 : (i = (q + 1 ))),
   (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (j - j ) l2 0)) (l6)) )
   **  (IntArray.seg arr j (r + 1 ) l2 )
@@ -416,7 +622,27 @@ forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition merge_safety_wit_21 :=
+Definition merge_safety_wit_27 :=
+forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : (j < (r + 1 ))) (PreH2 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel ((@nil Z)) (l2) (l3)) X )) (PreH3 : (0 <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1 ) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1 ) <= j)) (PreH9 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH10 : (i = (q + 1 ))),
+  (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (j - j ) l2 0)) (l6)) )
+  **  (IntArray.seg arr j (r + 1 ) l2 )
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.seg arr p i l4 )
+  **  (IntArray.seg arr (q + 1 ) j l5 )
+  **  (IntArray.seg ret p k l3 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition merge_safety_wit_28 :=
 forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : (j < (r + 1 ))) (PreH2 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel ((@nil Z)) (l2) (l3)) X )) (PreH3 : (0 <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1 ) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1 ) <= j)) (PreH9 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH10 : (i = (q + 1 ))),
   (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (j - j ) l2 0)) (l6)) )
   **  (IntArray.seg arr j (r + 1 ) l2 )
@@ -434,6 +660,26 @@ forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z)
 |--
   “ ((k + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (k + 1 )) ”
+.
+
+Definition merge_safety_wit_29 :=
+forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (p: Z) (q: Z) (r: Z) (ret: Z) (l2: (@list Z)) (l3: (@list Z)) (l4: (@list Z)) (l5: (@list Z)) (l6: (@list Z)) (i: Z) (j: Z) (k: Z)  (PreH1 : (j < (r + 1 ))) (PreH2 : ((@safeExec unit (@list Z)) (@ATrue unit) (merge_from_mid_rel ((@nil Z)) (l2) (l3)) X )) (PreH3 : (0 <= p)) (PreH4 : (p <= q)) (PreH5 : (q < r)) (PreH6 : ((r + 1 ) <= INT_MAX)) (PreH7 : (p <= i)) (PreH8 : ((q + 1 ) <= j)) (PreH9 : (k = ((p + (i - p ) ) + (j - (q + 1 ) ) ))) (PreH10 : (i = (q + 1 ))),
+  (IntArray.seg ret k (r + 1 ) ((@replace_Znth Z) ((k - k )) ((Znth (j - j ) l2 0)) (l6)) )
+  **  (IntArray.seg arr j (r + 1 ) l2 )
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "ret" ) )) # Ptr  |-> ret)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> (j + 1 ))
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  (IntArray.seg arr p i l4 )
+  **  (IntArray.seg arr (q + 1 ) j l5 )
+  **  (IntArray.seg ret p k l3 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition merge_entail_wit_1 :=
@@ -1500,40 +1746,40 @@ forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (l: Z) (r: Z) (ret: Z) (m: Z)
 (* Shallow FunAssertion specs for mergeSort. *)
 Definition mergeSort_sig : FuncSig := ([ * i32; i32; i32;  * i32], void)%ctype.
 
-Definition mergeSort_low_level_spec : Spec mergeSort_sig :=
+Definition mergeSort_low_level_spec : naive_C_Rules.Spec mergeSort_sig :=
   fun F =>
 ALL (s1: (@list Z)),
 ALL (X: ((@list Z) -> (unit -> Prop))),
 HoareFun ([ * i32; i32; i32;  * i32], void)%ctype
-  (fun '(arr, (l, (r, ret))) =>
+  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) =>
   (“ ((@safeExec unit (@list Z)) (@ATrue unit) (gmergesortrec (s1)) X ) ”
   &&  “ (0 <= l) ”
   &&  “ (l <= r) ”
   &&  “ ((r + 1 ) <= INT_MAX) ”
   &&  (IntArray.seg arr l (r + 1 ) s1 )
   **  (IntArray.seg ret l (r + 1 ) s1 )))
-  (fun '(arr, (l, (r, ret))) (_ : unit) =>
+  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) (_ : unit) =>
   (EX (s2: (@list Z))  (s3: (@list Z)) ,
   “ ((@safeExec unit (@list Z)) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ (@list Z)) (s2)) X ) ”
   &&  (IntArray.seg arr l (r + 1 ) s3 )
   **  (IntArray.seg ret l (r + 1 ) s2 )))
   F.
 
-Definition mergeSort_low_level_spec_aux : Spec mergeSort_sig :=
+Definition mergeSort_low_level_spec_aux : naive_C_Rules.Spec mergeSort_sig :=
   fun F =>
 ALL B : Type,
 ALL (l0: (@list Z)),
 ALL (c: ((@list Z) -> (@ StateRelMonad.M  unit B))),
 ALL (X: (B -> (unit -> Prop))),
 HoareFun ([ * i32; i32; i32;  * i32], void)%ctype
-  (fun '(arr, (l, (r, ret))) =>
+  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) =>
   (“ ((@safeExec unit B) (@ATrue unit) ((@Monad.bind ( StateRelMonad.M  unit) _ (@list Z) B) ((gmergesortrec (l0))) (c)) X ) ”
   &&  “ (0 <= l) ”
   &&  “ (l <= r) ”
   &&  “ ((r + 1 ) <= INT_MAX) ”
   &&  (IntArray.seg arr l (r + 1 ) l0 )
   **  (IntArray.seg ret l (r + 1 ) l0 )))
-  (fun '(arr, (l, (r, ret))) (_ : unit) =>
+  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) (_ : unit) =>
   (EX (l1: (@list Z))  (l2: (@list Z)) ,
   “ ((@safeExec unit B) (@ATrue unit) ((@applyf (@list Z) (@ StateRelMonad.M  unit B)) (c) (l1)) X ) ”
   &&  (IntArray.seg arr l (r + 1 ) l2 )
@@ -1593,6 +1839,14 @@ Axiom proof_of_merge_safety_wit_18 : merge_safety_wit_18.
 Axiom proof_of_merge_safety_wit_19 : merge_safety_wit_19.
 Axiom proof_of_merge_safety_wit_20 : merge_safety_wit_20.
 Axiom proof_of_merge_safety_wit_21 : merge_safety_wit_21.
+Axiom proof_of_merge_safety_wit_22 : merge_safety_wit_22.
+Axiom proof_of_merge_safety_wit_23 : merge_safety_wit_23.
+Axiom proof_of_merge_safety_wit_24 : merge_safety_wit_24.
+Axiom proof_of_merge_safety_wit_25 : merge_safety_wit_25.
+Axiom proof_of_merge_safety_wit_26 : merge_safety_wit_26.
+Axiom proof_of_merge_safety_wit_27 : merge_safety_wit_27.
+Axiom proof_of_merge_safety_wit_28 : merge_safety_wit_28.
+Axiom proof_of_merge_safety_wit_29 : merge_safety_wit_29.
 Axiom proof_of_merge_entail_wit_1 : merge_entail_wit_1.
 Axiom proof_of_merge_entail_wit_2_1 : merge_entail_wit_2_1.
 Axiom proof_of_merge_entail_wit_2_2 : merge_entail_wit_2_2.

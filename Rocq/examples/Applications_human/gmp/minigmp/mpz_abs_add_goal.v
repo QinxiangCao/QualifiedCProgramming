@@ -7,6 +7,204 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpz_abs_add.
+Definition r_eq_a : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], i32)%ctype :=
+  fun F =>
+ALL (za: Z),
+ALL (zb: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], i32)%ctype
+  (fun '((_ as r), ((_ as a), (_ as b))) =>
+  (“ (r = a) ”
+  &&  (store_Z a za )
+  **  (store_Z b zb )))
+  (fun '((_ as r), ((_ as a), (_ as b))) retval =>
+  ((store_Z_with_old_size a za ((Zabs (za)) + (Zabs (zb)) ) retval )
+  **  (store_Z b zb )))
+  F.
+Definition non_alias : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], i32)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (m: Z),
+ALL (l: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], i32)%ctype
+  (fun '((_ as r), ((_ as a), (_ as b))) =>
+  ((store_Z a n )
+  **  (store_Z b m )
+  **  (store_Z r l )))
+  (fun '((_ as r), ((_ as a), (_ as b))) retval =>
+  ((store_Z a n )
+  **  (store_Z b m )
+  **  (store_Z_remain_size r ((Zabs (n)) + (Zabs (m)) ) retval )))
+  F.
+End mpz_abs_add.
+Module mpn_add.
+Definition non_alias : naive_C_Rules.Spec ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype :=
+  fun F =>
+ALL (val_a: Z),
+ALL (val_b: Z),
+HoareFun ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) =>
+  (“ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (UIntArray.undef_full rp an )))
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) retval =>
+  (EX (val_r_out: Z) ,
+  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out an )))
+  F.
+Definition rp_eq_ap : naive_C_Rules.Spec ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype :=
+  fun F =>
+ALL (val_a: Z),
+ALL (val_b: Z),
+HoareFun ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) =>
+  (“ (rp = ap) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )))
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) retval =>
+  (EX (val_r_out: Z) ,
+  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  “ (rp = ap) ”
+  &&  (mpd_store_Z UINT_MOD ap val_r_out an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )))
+  F.
+Definition rp_eq_bp : naive_C_Rules.Spec ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype :=
+  fun F =>
+ALL (val_a: Z),
+ALL (val_b: Z),
+HoareFun ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) =>
+  (“ (rp = bp) ”
+  &&  “ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (UIntArray.undef_seg rp bn an )))
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) retval =>
+  (EX (val_r_out: Z) ,
+  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  “ (rp = bp) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD rp val_r_out an )))
+  F.
+End mpn_add.
+Module mrz_realloc_if.
+Definition preserving : naive_C_Rules.Spec ([ * struct "__mpz_struct"; i32],  * u32)%ctype :=
+  fun F =>
+ALL (ptr: Z),
+ALL (old: Z),
+ALL (cap: Z),
+ALL (m: Z),
+HoareFun ([ * struct "__mpz_struct"; i32],  * u32)%ctype
+  (fun '((_ as z), (_ as n)) =>
+  (“ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ (n >= 0) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ ((Zabs (old)) <= cap) ”
+  &&  “ (same_sign m old ) ”
+  &&  (mpd_store_Z_compact UINT_MOD ptr (Zabs (m)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
+  (fun '((_ as z), (_ as n)) retval =>
+  (EX (z__mp_alloc: Z) ,
+  “ (same_sign m old ) ”
+  &&  “ (z__mp_alloc = (Z.max (n) (cap))) ”
+  &&  (mpd_store_Z_compact UINT_MOD retval (Zabs (m)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval (Zabs (old)) (Z.max (n) (cap)) )
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> z__mp_alloc)
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)))
+  F.
+End mrz_realloc_if.
+Module mpz_srcptr_swap.
+Definition default : naive_C_Rules.Spec ([ *  * struct "__mpz_struct";  *  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (px: Z),
+ALL (py: Z),
+HoareFun ([ *  * struct "__mpz_struct";  *  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as x), (_ as y)) =>
+  (((x) # Ptr  |-> px)
+  **  ((y) # Ptr  |-> py)))
+  (fun '((_ as x), (_ as y)) (_ : unit) =>
+  (((x) # Ptr  |-> py)
+  **  ((y) # Ptr  |-> px)))
+  F.
+End mpz_srcptr_swap.
+Module int_swap.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (px: Z),
+ALL (py: Z),
+HoareFun ([ * i32;  * i32], void)%ctype
+  (fun '((_ as x), (_ as y)) =>
+  (((x) # Int  |-> px)
+  **  ((y) # Int  |-> py)))
+  (fun '((_ as x), (_ as y)) (_ : unit) =>
+  (((x) # Int  |-> py)
+  **  ((y) # Int  |-> px)))
+  F.
+End int_swap.
+Module gmp_abs.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun x =>
+  (“ (INT_MIN < x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (retval = (Zabs (x))) ”
+  &&  emp))
+  F.
+End gmp_abs.
+End Specs.
+
+Module FnPtrSpec.
+Module mpz_abs_add.
+Definition r_eq_a : Assertion :=
+  func_ptr_spec ( &( "mpz_abs_add" ) ) Specs.mpz_abs_add.r_eq_a.
+Definition non_alias : Assertion :=
+  func_ptr_spec ( &( "mpz_abs_add" ) ) Specs.mpz_abs_add.non_alias.
+End mpz_abs_add.
+Module mpn_add.
+Definition non_alias : Assertion :=
+  func_ptr_spec ( &( "mpn_add" ) ) Specs.mpn_add.non_alias.
+Definition rp_eq_ap : Assertion :=
+  func_ptr_spec ( &( "mpn_add" ) ) Specs.mpn_add.rp_eq_ap.
+Definition rp_eq_bp : Assertion :=
+  func_ptr_spec ( &( "mpn_add" ) ) Specs.mpn_add.rp_eq_bp.
+End mpn_add.
+Module mrz_realloc_if.
+Definition preserving : Assertion :=
+  func_ptr_spec ( &( "mrz_realloc_if" ) ) Specs.mrz_realloc_if.preserving.
+End mrz_realloc_if.
+Module mpz_srcptr_swap.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_srcptr_swap" ) ) Specs.mpz_srcptr_swap.default.
+End mpz_srcptr_swap.
+Module int_swap.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "int_swap" ) ) Specs.int_swap.default.
+End int_swap.
+Module gmp_abs.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_abs" ) ) Specs.gmp_abs.default.
+End gmp_abs.
+End FnPtrSpec.
+
 (*----- Function mpz_abs_add -----*)
 
 Definition mpz_abs_add_safety_wit_1_r_eq_a :=

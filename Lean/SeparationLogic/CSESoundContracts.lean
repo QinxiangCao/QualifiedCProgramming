@@ -24,10 +24,13 @@ example (J : type_asgn) (s : SimpleC.ASRT.PolyExpr_eq_rect.asgn J) (key : ConstK
 
 example : builtin_cJ_list.map (fun entry => entry.1.1.1) =
     ["true","false","nil","cons","Some","None","pair","O","S","Z0","Zpos","Zneg","xH","xI","xO",
-     "Z.add","Z.sub","Z.mul","Z.div","Z.modulo","Z.opp","Z.lnot","Z.pow","unsigned_last_nbits",
+     "Z.add","Z.sub","Z.mul","Z.div","Z.modulo","Z.opp","Z.lnot","ZNotBool","Z.pow","unsigned_last_nbits",
      "Z.le","Z.lt","Z.ge","Z.gt","Zneq","Z.eq"] := rfl
 
 private def zeroE : expr_Z := EConst "Z0" [] Z_type
+private def notE := EConst "ZNotBool" [] (TArrow Z_type Z_type)
+example : SimpleC.ASRT.ExprDef.eeval empty_expr_asgn (EApp notE zeroE) = some (1 : Int) := rfl
+example : SimpleC.ASRT.ExprDef.eeval empty_expr_asgn (EApp notE (EApp notE zeroE)) = some (0 : Int) := rfl
 private def plusE := EConst "Z.add" [] (TArrow Z_type (TArrow Z_type Z_type))
 private def nilE := EConst "nil" [("A", Z_type)] (TCtor "list" [TVar "A"])
 private def boolTy := CT_basic CT_bool

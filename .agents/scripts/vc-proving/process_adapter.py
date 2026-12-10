@@ -59,7 +59,11 @@ def control_signal_requests_stop(path: Path) -> bool:
 
 
 def _terminate_process_group(proc: subprocess.Popen[str]) -> bool:
-    """Terminate a complete tool process group and bound the final pipe drain."""
+    """Terminate the tracked process tree and bound the final pipe drain.
+
+    Windows taskkill cannot contain descendants detached through Cygwin.
+    Pipe completion does not prove that every detached worker has exited.
+    """
 
     if os.name == "nt":
         try:
@@ -91,7 +95,7 @@ def _terminate_process_group(proc: subprocess.Popen[str]) -> bool:
     try:
         proc.communicate(timeout=1)
     except subprocess.TimeoutExpired:
-        # ponytail: detached Windows pipes stay with daemon readers until EOF;
+        # Detached Windows pipes stay with daemon readers until EOF;
         # closing here blocks on their read locks. Stronger tree cleanup would
         # be needed to reclaim those handles before detached descendants exit.
         if os.name != "nt":
@@ -132,8 +136,9 @@ def run_bounded_process(
     ``communicate`` is polled rather than left blocked for the full tool budget.
     This preserves its deadlock-safe pipe handling while giving controller
     pause/cancel requests and low-frequency progress reporting a cooperative
-    boundary.  Once ``Popen`` succeeds, *every* exceptional exit first tears
-    down the complete process group and then preserves the original exception.
+    boundary. Once ``Popen`` succeeds, every exceptional exit attempts bounded
+    process-tree cleanup before preserving the original exception. Detached
+    Windows descendants are not guaranteed to remain in that tree.
     """
 
     if not math.isfinite(timeout_seconds) or timeout_seconds < 0:
@@ -199,8 +204,7 @@ def run_bounded_process(
                 )
             remaining = deadline - time.monotonic()
             if remaining <= 0:
-                # A timeout is not just reported: explicitly terminate the
-                # complete process group, including any coqc descendants.
+                # A timeout also requests bounded process-tree termination.
                 cleanup_incomplete = _terminate_process_group(proc)
                 if not cleanup_incomplete:
                     # Windows only exposes captured output once reader threads finish.

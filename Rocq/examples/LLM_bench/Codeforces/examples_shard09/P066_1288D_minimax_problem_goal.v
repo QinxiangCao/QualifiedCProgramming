@@ -10,6 +10,92 @@ From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_proof.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_goal.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_proof.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (_ : Inhabited (@list Z)),
+ALL (rows: (@list (@list Z))),
+HoareFun ([ * i32; i32; i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as a), ((_ as n), ((_ as m), ((_ as rep), ((_ as bi), (_ as bj)))))) =>
+  (“ (Pre rows ) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 300000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= m) /\ (m <= 8))) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < (n * m ))) -> ((0 <= (Znth k ((@concat Z) (rows)) 0)) /\ ((Znth k ((@concat Z) (rows)) 0) <= 1000000000))) ”
+  &&  “ (n = ((@Zlength (@list Z)) (rows))) ”
+  &&  “ (m = ((@Zlength Z) ((Znth 0 rows inhabitant)))) ”
+  &&  (IntArray2.full a n m rows )
+  **  (IntArray.full_shape rep 256 )
+  **  (IntArray.undef_full bi 1 )
+  **  (IntArray.undef_full bj 1 )))
+  (fun '((_ as a), ((_ as n), ((_ as m), ((_ as rep), ((_ as bi), (_ as bj)))))) (_ : unit) =>
+  (EX (out: (Z * Z)) ,
+  “ (Spec rows out ) ”
+  &&  (IntArray2.full a n m rows )
+  **  (IntArray.full_shape rep 256 )
+  **  (IntArray.full bi 1 ((@cons Z) (((@fst Z Z) (out))) ((@nil Z))) )
+  **  (IntArray.full bj 1 ((@cons Z) (((@snd Z Z) (out))) ((@nil Z))) )))
+  F.
+End solver.
+Module feasible.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32;  * i32;  * i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (_ : Inhabited (@list Z)),
+ALL (rows: (@list (@list Z))),
+ALL (old_bi: (@list (@option Z))),
+ALL (old_bj: (@list (@option Z))),
+HoareFun ([ * i32; i32; i32; i32;  * i32;  * i32;  * i32], i32)%ctype
+  (fun '((_ as a), ((_ as n), ((_ as m), ((_ as x), ((_ as rep), ((_ as bi), (_ as bj))))))) =>
+  (“ (Pre rows ) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 300000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 8) ”
+  &&  “ (0 <= x) ”
+  &&  “ (x <= 1000000000) ”
+  &&  “ forall (k : Z), (((0 <= k) /\ (k < (n * m ))) -> ((0 <= (Znth k ((@concat Z) (rows)) 0)) /\ ((Znth k ((@concat Z) (rows)) 0) <= 1000000000))) ”
+  &&  “ (n = ((@Zlength (@list Z)) (rows))) ”
+  &&  “ (m = ((@Zlength Z) ((Znth 0 rows inhabitant)))) ”
+  &&  “ (((@Zlength (@option Z)) (old_bi)) = 1) ”
+  &&  “ (((@Zlength (@option Z)) (old_bj)) = 1) ”
+  &&  (IntArray2.full a n m rows )
+  **  (IntArray.full_shape rep 256 )
+  **  (IntArray.mixed_full bi 1 old_bi )
+  **  (IntArray.mixed_full bj 1 old_bj )))
+  (fun '((_ as a), ((_ as n), ((_ as m), ((_ as x), ((_ as rep), ((_ as bi), (_ as bj))))))) retval =>
+(orp
+  (EX (reps: (@list Z))  (i: Z)  (j: Z) ,
+  “ (((@Zlength Z) (reps)) = 256) ”
+  &&  “ (retval = 1) ”
+  &&  “ (PairAtLeast rows x i j ) ”
+  &&  (IntArray.full bi 1 ((@cons Z) ((i + 1 )) ((@nil Z))) )
+  **  (IntArray.full bj 1 ((@cons Z) ((j + 1 )) ((@nil Z))) )
+  **  (IntArray2.full a n m rows )
+  **  (IntArray.full rep 256 reps ))
+  (EX (reps_2: (@list Z)) ,
+  “ (((@Zlength Z) (reps_2)) = 256) ”
+  &&  “ (retval = 0) ”
+  &&  “ ~((FeasibleAtThreshold rows x )) ”
+  &&  (IntArray.mixed_full bi 1 old_bi )
+  **  (IntArray.mixed_full bj 1 old_bj )
+  **  (IntArray2.full a n m rows )
+  **  (IntArray.full rep 256 reps_2 ))))
+  F.
+End feasible.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module feasible.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "feasible" ) ) Specs.feasible.default.
+End feasible.
+End FnPtrSpec.
+
 (*----- Function feasible -----*)
 
 Definition feasible_safety_wit_1 :=
@@ -28,8 +114,8 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.mixed_full bi 1 old_bi )
   **  (IntArray.mixed_full bj 1 old_bj )
 |--
-  “ (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 )) ”
+  “ (((Z.shiftl 1 m) - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Z.shiftl 1 m) - 1 )) ”
 ) \/
 (
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z)  `(Inhabited (@list Z)) (PreH1 : (Pre rows )) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 8)) (PreH6 : (0 <= x)) (PreH7 : (x <= 1000000000)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < (n * m ))) -> ((0 <= (Znth k ((@concat Z) (rows)) 0)) /\ ((Znth k ((@concat Z) (rows)) 0) <= 1000000000)))) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)),
@@ -46,8 +132,8 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.mixed_full bi 1 old_bi )
   **  (IntArray.mixed_full bj 1 old_bj )
 |--
-  “ (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 )) ”
+  “ (((Z.shiftl 1 m) - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((Z.shiftl 1 m) - 1 )) ”
 ).
 
 Definition feasible_safety_wit_1_split_goal_1 :=
@@ -65,7 +151,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.mixed_full bi 1 old_bi )
   **  (IntArray.mixed_full bj 1 old_bj )
 |--
-  “ (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 ) <= INT_MAX) ”
+  “ (((Z.shiftl 1 m) - 1 ) <= INT_MAX) ”
 .
 
 Definition feasible_safety_wit_1_split_goal_2 :=
@@ -83,7 +169,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.mixed_full bi 1 old_bi )
   **  (IntArray.mixed_full bj 1 old_bj )
 |--
-  “ ((INT_MIN) <= ((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 )) ”
+  “ ((INT_MIN) <= ((Z.shiftl 1 m) - 1 )) ”
 .
 
 Definition feasible_safety_wit_2 :=
@@ -102,8 +188,9 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.mixed_full bi 1 old_bi )
   **  (IntArray.mixed_full bj 1 old_bj )
 |--
-  “ ((signed_last_nbits ((1 * (2^m) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^m) )) (32))) ”
+  “ ((Z.shiftl 1 m) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 m)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (m <= 31) ”
   &&  “ (0 <= m) ”
 ) \/
@@ -122,8 +209,9 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.mixed_full bi 1 old_bi )
   **  (IntArray.mixed_full bj 1 old_bj )
 |--
-  “ ((signed_last_nbits ((1 * (2^m) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^m) )) (32))) ”
+  “ ((Z.shiftl 1 m) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 m)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (m <= 31) ”
   &&  “ (0 <= m) ”
 ).
@@ -143,7 +231,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.mixed_full bi 1 old_bi )
   **  (IntArray.mixed_full bj 1 old_bj )
 |--
-  “ ((signed_last_nbits ((1 * (2^m) )) (32)) <= INT_MAX) ”
+  “ ((Z.shiftl 1 m) <= ((2^31) - 1 )) ”
 .
 
 Definition feasible_safety_wit_2_split_goal_2 :=
@@ -161,7 +249,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.mixed_full bi 1 old_bi )
   **  (IntArray.mixed_full bj 1 old_bj )
 |--
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^m) )) (32))) ”
+  “ ((-(2^31)) <= (Z.shiftl 1 m)) ”
 .
 
 Definition feasible_safety_wit_2_split_goal_3 :=
@@ -179,10 +267,28 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.mixed_full bi 1 old_bi )
   **  (IntArray.mixed_full bj 1 old_bj )
 |--
-  “ (m <= 31) ”
+  “ (0 <= 1) ”
 .
 
 Definition feasible_safety_wit_2_split_goal_4 :=
+forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z)  `(Inhabited (@list Z)) (PreH1 : (Pre rows )) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 8)) (PreH6 : (0 <= x)) (PreH7 : (x <= 1000000000)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < (n * m ))) -> ((0 <= (Znth k ((@concat Z) (rows)) 0)) /\ ((Znth k ((@concat Z) (rows)) 0) <= 1000000000)))) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)),
+  ((( &( "full" ) )) # Int  |->_)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "rep" ) )) # Ptr  |-> rep)
+  **  ((( &( "bi" ) )) # Ptr  |-> bi)
+  **  ((( &( "bj" ) )) # Ptr  |-> bj)
+  **  (IntArray2.full a n m rows )
+  **  (IntArray.full_shape rep 256 )
+  **  (IntArray.mixed_full bi 1 old_bi )
+  **  (IntArray.mixed_full bj 1 old_bj )
+|--
+  “ (m <= 31) ”
+.
+
+Definition feasible_safety_wit_2_split_goal_5 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z)  `(Inhabited (@list Z)) (PreH1 : (Pre rows )) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 8)) (PreH6 : (0 <= x)) (PreH7 : (x <= 1000000000)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < (n * m ))) -> ((0 <= (Znth k ((@concat Z) (rows)) 0)) /\ ((Znth k ((@concat Z) (rows)) 0) <= 1000000000)))) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)),
   ((( &( "full" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -241,7 +347,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
 Definition feasible_safety_wit_5 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z)  `(Inhabited (@list Z)) (PreH1 : (Pre rows )) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 8)) (PreH6 : (0 <= x)) (PreH7 : (x <= 1000000000)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < (n * m ))) -> ((0 <= (Znth k ((@concat Z) (rows)) 0)) /\ ((Znth k ((@concat Z) (rows)) 0) <= 1000000000)))) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)),
   ((( &( "s" ) )) # Int  |->_)
-  **  ((( &( "full" ) )) # Int  |-> ((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 ))
+  **  ((( &( "full" ) )) # Int  |-> ((Z.shiftl 1 m) - 1 ))
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -280,6 +386,26 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
 
 Definition feasible_safety_wit_7 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z)  `(Inhabited (@list Z)) (PreH1 : (s <= full_2)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= s)) (PreH17 : (s <= (full_2 + 1 ))) (PreH18 : (((@Zlength Z) (reps)) = 256)) (PreH19 : forall (q : Z), (((0 <= q) /\ (q < s)) -> ((Znth q reps 0) = (-1)))),
+  (IntArray.full rep 256 ((@replace_Znth Z) (s) ((-1)) (reps)) )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "rep" ) )) # Ptr  |-> rep)
+  **  ((( &( "bi" ) )) # Ptr  |-> bi)
+  **  ((( &( "bj" ) )) # Ptr  |-> bj)
+  **  ((( &( "full" ) )) # Int  |-> full_2)
+  **  ((( &( "s" ) )) # Int  |-> s)
+  **  (IntArray2.full a n m rows )
+  **  (IntArray.mixed_full bi 1 old_bi )
+  **  (IntArray.mixed_full bj 1 old_bj )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_8 :=
+forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z)  `(Inhabited (@list Z)) (PreH1 : (s <= full_2)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= s)) (PreH17 : (s <= (full_2 + 1 ))) (PreH18 : (((@Zlength Z) (reps)) = 256)) (PreH19 : forall (q : Z), (((0 <= q) /\ (q < s)) -> ((Znth q reps 0) = (-1)))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -297,7 +423,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition feasible_safety_wit_8 :=
+Definition feasible_safety_wit_9 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z)  `(Inhabited (@list Z)) (PreH1 : (s <= full_2)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= s)) (PreH17 : (s <= (full_2 + 1 ))) (PreH18 : (((@Zlength Z) (reps)) = 256)) (PreH19 : forall (q : Z), (((0 <= q) /\ (q < s)) -> ((Znth q reps 0) = (-1)))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -317,7 +443,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition feasible_safety_wit_9 :=
+Definition feasible_safety_wit_10 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z)  `(Inhabited (@list Z)) (PreH1 : (s > full_2)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= s)) (PreH17 : (s <= (full_2 + 1 ))) (PreH18 : (((@Zlength Z) (reps)) = 256)) (PreH19 : forall (q : Z), (((0 <= q) /\ (q < s)) -> ((Znth q reps 0) = (-1)))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -337,7 +463,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_10 :=
+Definition feasible_safety_wit_11 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i < n)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (reps)) = 256)) (PreH19 : (RepresentativePrefix rows x m i reps )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   ((( &( "mask" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -358,7 +484,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_11 :=
+Definition feasible_safety_wit_12 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i < n)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (reps)) = 256)) (PreH19 : (RepresentativePrefix rows x m i reps )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "mask" ) )) # Int  |-> 0)
@@ -380,7 +506,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_12 :=
+Definition feasible_safety_wit_13 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : (j < m)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (0 <= ((i * m ) + j ))) (PreH21 : (((i * m ) + j ) <= (n * m ))) (PreH22 : (0 <= mask)) (PreH23 : (mask <= full_2)) (PreH24 : (((@Zlength Z) (reps)) = 256)) (PreH25 : (RepresentativePrefix rows x m i reps )) (PreH26 : (RowMaskPrefix rows x i j mask )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -402,7 +528,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= ((i * m ) + j )) ”
 .
 
-Definition feasible_safety_wit_13 :=
+Definition feasible_safety_wit_14 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : (j < m)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (0 <= ((i * m ) + j ))) (PreH21 : (((i * m ) + j ) <= (n * m ))) (PreH22 : (0 <= mask)) (PreH23 : (mask <= full_2)) (PreH24 : (((@Zlength Z) (reps)) = 256)) (PreH25 : (RepresentativePrefix rows x m i reps )) (PreH26 : (RowMaskPrefix rows x i j mask )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -424,7 +550,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= (i * m )) ”
 .
 
-Definition feasible_safety_wit_14 :=
+Definition feasible_safety_wit_15 :=
 (
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i rows inhabitant)) (0)) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   (((a + (((i * m ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i rows inhabitant)) (0)))
@@ -445,8 +571,9 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.mixed_full bi 1 old_bi )
   **  (IntArray.mixed_full bj 1 old_bj )
 |--
-  “ ((signed_last_nbits ((1 * (2^j) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^j) )) (32))) ”
+  “ ((Z.shiftl 1 j) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 j)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (j <= 31) ”
   &&  “ (0 <= j) ”
 ) \/
@@ -470,13 +597,14 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.mixed_full bi 1 old_bi )
   **  (IntArray.mixed_full bj 1 old_bj )
 |--
-  “ ((signed_last_nbits ((1 * (2^j) )) (32)) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^j) )) (32))) ”
+  “ ((Z.shiftl 1 j) <= ((2^31) - 1 )) ”
+  &&  “ ((-(2^31)) <= (Z.shiftl 1 j)) ”
+  &&  “ (0 <= 1) ”
   &&  “ (j <= 31) ”
   &&  “ (0 <= j) ”
 ).
 
-Definition feasible_safety_wit_14_split_goal_1 :=
+Definition feasible_safety_wit_15_split_goal_1 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i rows inhabitant)) (0)) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   (((a + (((i * m ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i rows inhabitant)) (0)))
   **  (IntArray.missing_i (a + ((i * m ) * sizeof(INT))) j 0 m (Znth i rows inhabitant) )
@@ -496,10 +624,10 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.mixed_full bi 1 old_bi )
   **  (IntArray.mixed_full bj 1 old_bj )
 |--
-  “ ((signed_last_nbits ((1 * (2^j) )) (32)) <= INT_MAX) ”
+  “ ((Z.shiftl 1 j) <= ((2^31) - 1 )) ”
 .
 
-Definition feasible_safety_wit_14_split_goal_2 :=
+Definition feasible_safety_wit_15_split_goal_2 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i rows inhabitant)) (0)) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   (((a + (((i * m ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i rows inhabitant)) (0)))
   **  (IntArray.missing_i (a + ((i * m ) * sizeof(INT))) j 0 m (Znth i rows inhabitant) )
@@ -519,10 +647,33 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.mixed_full bi 1 old_bi )
   **  (IntArray.mixed_full bj 1 old_bj )
 |--
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (2^j) )) (32))) ”
+  “ ((-(2^31)) <= (Z.shiftl 1 j)) ”
 .
 
-Definition feasible_safety_wit_14_split_goal_3 :=
+Definition feasible_safety_wit_15_split_goal_3 :=
+forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i rows inhabitant)) (0)) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
+  (((a + (((i * m ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i rows inhabitant)) (0)))
+  **  (IntArray.missing_i (a + ((i * m ) * sizeof(INT))) j 0 m (Znth i rows inhabitant) )
+  **  (IntArray2.missing_i a i 0 n m rows )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "rep" ) )) # Ptr  |-> rep)
+  **  ((( &( "bi" ) )) # Ptr  |-> bi)
+  **  ((( &( "bj" ) )) # Ptr  |-> bj)
+  **  ((( &( "full" ) )) # Int  |-> full_2)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "mask" ) )) # Int  |-> mask)
+  **  (IntArray.full rep 256 reps )
+  **  (IntArray.mixed_full bi 1 old_bi )
+  **  (IntArray.mixed_full bj 1 old_bj )
+|--
+  “ (0 <= 1) ”
+.
+
+Definition feasible_safety_wit_15_split_goal_4 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i rows inhabitant)) (0)) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   (((a + (((i * m ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i rows inhabitant)) (0)))
   **  (IntArray.missing_i (a + ((i * m ) * sizeof(INT))) j 0 m (Znth i rows inhabitant) )
@@ -545,7 +696,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   “ (j <= 31) ”
 .
 
-Definition feasible_safety_wit_14_split_goal_4 :=
+Definition feasible_safety_wit_15_split_goal_5 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i rows inhabitant)) (0)) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   (((a + (((i * m ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i rows inhabitant)) (0)))
   **  (IntArray.missing_i (a + ((i * m ) * sizeof(INT))) j 0 m (Znth i rows inhabitant) )
@@ -568,7 +719,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   “ (0 <= j) ”
 .
 
-Definition feasible_safety_wit_15 :=
+Definition feasible_safety_wit_16 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i rows inhabitant)) (0)) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   (((a + (((i * m ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i rows inhabitant)) (0)))
   **  (IntArray.missing_i (a + ((i * m ) * sizeof(INT))) j 0 m (Znth i rows inhabitant) )
@@ -592,7 +743,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition feasible_safety_wit_16 :=
+Definition feasible_safety_wit_17 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i rows inhabitant)) (0)) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   (((a + (((i * m ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i rows inhabitant)) (0)))
   **  (IntArray.missing_i (a + ((i * m ) * sizeof(INT))) j 0 m (Znth i rows inhabitant) )
@@ -607,7 +758,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  ((( &( "full" ) )) # Int  |-> full_2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "mask" ) )) # Int  |-> (Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32))))
+  **  ((( &( "mask" ) )) # Int  |-> (Z.lor mask (Z.shiftl 1 j)))
   **  (IntArray.full rep 256 reps )
   **  (IntArray.mixed_full bi 1 old_bi )
   **  (IntArray.mixed_full bj 1 old_bj )
@@ -616,7 +767,31 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition feasible_safety_wit_17 :=
+Definition feasible_safety_wit_18 :=
+forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i rows inhabitant)) (0)) >= x)) (PreH2 : (j < m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
+  (((a + (((i * m ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i rows inhabitant)) (0)))
+  **  (IntArray.missing_i (a + ((i * m ) * sizeof(INT))) j 0 m (Znth i rows inhabitant) )
+  **  (IntArray2.missing_i a i 0 n m rows )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "rep" ) )) # Ptr  |-> rep)
+  **  ((( &( "bi" ) )) # Ptr  |-> bi)
+  **  ((( &( "bj" ) )) # Ptr  |-> bj)
+  **  ((( &( "full" ) )) # Int  |-> full_2)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "mask" ) )) # Int  |-> (Z.lor mask (Z.shiftl 1 j)))
+  **  (IntArray.full rep 256 reps )
+  **  (IntArray.mixed_full bi 1 old_bi )
+  **  (IntArray.mixed_full bj 1 old_bj )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_19 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i rows inhabitant)) (0)) < x)) (PreH2 : (j < m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   (((a + (((i * m ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i rows inhabitant)) (0)))
   **  (IntArray.missing_i (a + ((i * m ) * sizeof(INT))) j 0 m (Znth i rows inhabitant) )
@@ -640,7 +815,31 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition feasible_safety_wit_18 :=
+Definition feasible_safety_wit_20 :=
+forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth i rows inhabitant)) (0)) < x)) (PreH2 : (j < m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
+  (((a + (((i * m ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i rows inhabitant)) (0)))
+  **  (IntArray.missing_i (a + ((i * m ) * sizeof(INT))) j 0 m (Znth i rows inhabitant) )
+  **  (IntArray2.missing_i a i 0 n m rows )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "rep" ) )) # Ptr  |-> rep)
+  **  ((( &( "bi" ) )) # Ptr  |-> bi)
+  **  ((( &( "bj" ) )) # Ptr  |-> bj)
+  **  ((( &( "full" ) )) # Int  |-> full_2)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "mask" ) )) # Int  |-> mask)
+  **  (IntArray.full rep 256 reps )
+  **  (IntArray.mixed_full bi 1 old_bi )
+  **  (IntArray.mixed_full bj 1 old_bj )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_21 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : (j >= m)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= i)) (PreH17 : (i < n)) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (0 <= ((i * m ) + j ))) (PreH21 : (((i * m ) + j ) <= (n * m ))) (PreH22 : (0 <= mask)) (PreH23 : (mask <= full_2)) (PreH24 : (((@Zlength Z) (reps)) = 256)) (PreH25 : (RepresentativePrefix rows x m i reps )) (PreH26 : (RowMaskPrefix rows x i j mask )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   (IntArray.full rep 256 reps )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -661,7 +860,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_19 :=
+Definition feasible_safety_wit_22 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth mask reps 0) < 0)) (PreH2 : (j >= m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   (IntArray.full rep 256 ((@replace_Znth Z) (mask) (i) (reps)) )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -681,7 +880,27 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition feasible_safety_wit_20 :=
+Definition feasible_safety_wit_23 :=
+forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth mask reps 0) < 0)) (PreH2 : (j >= m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
+  (IntArray.full rep 256 ((@replace_Znth Z) (mask) (i) (reps)) )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "rep" ) )) # Ptr  |-> rep)
+  **  ((( &( "bi" ) )) # Ptr  |-> bi)
+  **  ((( &( "bj" ) )) # Ptr  |-> bj)
+  **  ((( &( "full" ) )) # Int  |-> full_2)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray2.full a n m rows )
+  **  (IntArray.mixed_full bi 1 old_bi )
+  **  (IntArray.mixed_full bj 1 old_bj )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_24 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth mask reps 0) >= 0)) (PreH2 : (j >= m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   (IntArray.full rep 256 reps )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -701,7 +920,27 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition feasible_safety_wit_21 :=
+Definition feasible_safety_wit_25 :=
+forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z) (j: Z) (mask: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth mask reps 0) >= 0)) (PreH2 : (j >= m)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= i)) (PreH18 : (i < n)) (PreH19 : (0 <= j)) (PreH20 : (j <= m)) (PreH21 : (0 <= ((i * m ) + j ))) (PreH22 : (((i * m ) + j ) <= (n * m ))) (PreH23 : (0 <= mask)) (PreH24 : (mask <= full_2)) (PreH25 : (((@Zlength Z) (reps)) = 256)) (PreH26 : (RepresentativePrefix rows x m i reps )) (PreH27 : (RowMaskPrefix rows x i j mask )) (PreH28 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
+  (IntArray.full rep 256 reps )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "rep" ) )) # Ptr  |-> rep)
+  **  ((( &( "bi" ) )) # Ptr  |-> bi)
+  **  ((( &( "bj" ) )) # Ptr  |-> bj)
+  **  ((( &( "full" ) )) # Int  |-> full_2)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray2.full a n m rows )
+  **  (IntArray.mixed_full bi 1 old_bi )
+  **  (IntArray.mixed_full bj 1 old_bj )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_26 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (i: Z)  `(Inhabited (@list Z)) (PreH1 : (i >= n)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= i)) (PreH17 : (i <= n)) (PreH18 : (((@Zlength Z) (reps)) = 256)) (PreH19 : (RepresentativePrefix rows x m i reps )) (PreH20 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < i)))),
   ((( &( "s" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -721,7 +960,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_22 :=
+Definition feasible_safety_wit_27 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z)  `(Inhabited (@list Z)) (PreH1 : (s <= full_2)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= s)) (PreH17 : (s <= (full_2 + 1 ))) (PreH18 : (((@Zlength Z) (reps)) = 256)) (PreH19 : (RepresentativePrefix rows x m n reps )) (PreH20 : (NoCoverPrefix reps full_2 s 0 )) (PreH21 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
   (IntArray.full rep 256 reps )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -741,7 +980,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_23 :=
+Definition feasible_safety_wit_28 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth s reps 0) >= 0)) (PreH2 : (s <= full_2)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= s)) (PreH18 : (s <= (full_2 + 1 ))) (PreH19 : (((@Zlength Z) (reps)) = 256)) (PreH20 : (RepresentativePrefix rows x m n reps )) (PreH21 : (NoCoverPrefix reps full_2 s 0 )) (PreH22 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
   ((( &( "u" ) )) # Int  |->_)
   **  (IntArray.full rep 256 reps )
@@ -762,7 +1001,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_24 :=
+Definition feasible_safety_wit_29 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z) (u: Z)  `(Inhabited (@list Z)) (PreH1 : (u <= full_2)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= s)) (PreH17 : (s <= full_2)) (PreH18 : (0 <= u)) (PreH19 : (u <= (full_2 + 1 ))) (PreH20 : (((@Zlength Z) (reps)) = 256)) (PreH21 : (0 <= (Znth s reps 0))) (PreH22 : ((Znth s reps 0) < n)) (PreH23 : (RepresentativePrefix rows x m n reps )) (PreH24 : (NoCoverPrefix reps full_2 s u )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
   (IntArray.full rep 256 reps )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -783,7 +1022,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_25 :=
+Definition feasible_safety_wit_30 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z) (u: Z)  `(Inhabited (@list Z)) (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps 0) >= 0)) (PreH3 : (u <= full_2)) (PreH4 : (Pre rows )) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 8)) (PreH9 : (0 <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (n = ((@Zlength (@list Z)) (rows)))) (PreH12 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH13 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH14 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH15 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH16 : (0 <= full_2)) (PreH17 : (full_2 <= 255)) (PreH18 : (0 <= s)) (PreH19 : (s <= full_2)) (PreH20 : (0 <= u)) (PreH21 : (u <= (full_2 + 1 ))) (PreH22 : (((@Zlength Z) (reps)) = 256)) (PreH23 : (0 <= (Znth s reps 0))) (PreH24 : ((Znth s reps 0) < n)) (PreH25 : (RepresentativePrefix rows x m n reps )) (PreH26 : (NoCoverPrefix reps full_2 s u )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
   (IntArray.full rep 256 reps )
   **  ((bi) # Int  |->_)
@@ -804,7 +1043,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= ((Znth s reps 0) + 1 )) ”
 .
 
-Definition feasible_safety_wit_26 :=
+Definition feasible_safety_wit_31 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z) (u: Z)  `(Inhabited (@list Z)) (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps 0) >= 0)) (PreH3 : (u <= full_2)) (PreH4 : (Pre rows )) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 8)) (PreH9 : (0 <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (n = ((@Zlength (@list Z)) (rows)))) (PreH12 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH13 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH14 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH15 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH16 : (0 <= full_2)) (PreH17 : (full_2 <= 255)) (PreH18 : (0 <= s)) (PreH19 : (s <= full_2)) (PreH20 : (0 <= u)) (PreH21 : (u <= (full_2 + 1 ))) (PreH22 : (((@Zlength Z) (reps)) = 256)) (PreH23 : (0 <= (Znth s reps 0))) (PreH24 : ((Znth s reps 0) < n)) (PreH25 : (RepresentativePrefix rows x m n reps )) (PreH26 : (NoCoverPrefix reps full_2 s u )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
   (IntArray.full rep 256 reps )
   **  ((bi) # Int  |->_)
@@ -825,7 +1064,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition feasible_safety_wit_27 :=
+Definition feasible_safety_wit_32 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z) (u: Z)  `(Inhabited (@list Z)) (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps 0) >= 0)) (PreH3 : (u <= full_2)) (PreH4 : (Pre rows )) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 8)) (PreH9 : (0 <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (n = ((@Zlength (@list Z)) (rows)))) (PreH12 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH13 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH14 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH15 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH16 : (0 <= full_2)) (PreH17 : (full_2 <= 255)) (PreH18 : (0 <= s)) (PreH19 : (s <= full_2)) (PreH20 : (0 <= u)) (PreH21 : (u <= (full_2 + 1 ))) (PreH22 : (((@Zlength Z) (reps)) = 256)) (PreH23 : (0 <= (Znth s reps 0))) (PreH24 : ((Znth s reps 0) < n)) (PreH25 : (RepresentativePrefix rows x m n reps )) (PreH26 : (NoCoverPrefix reps full_2 s u )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
   (IntArray.full rep 256 reps )
   **  ((bi) # Int  |-> ((Znth s reps 0) + 1 ))
@@ -846,7 +1085,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= ((Znth u reps 0) + 1 )) ”
 .
 
-Definition feasible_safety_wit_28 :=
+Definition feasible_safety_wit_33 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z) (u: Z)  `(Inhabited (@list Z)) (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps 0) >= 0)) (PreH3 : (u <= full_2)) (PreH4 : (Pre rows )) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 8)) (PreH9 : (0 <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (n = ((@Zlength (@list Z)) (rows)))) (PreH12 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH13 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH14 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH15 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH16 : (0 <= full_2)) (PreH17 : (full_2 <= 255)) (PreH18 : (0 <= s)) (PreH19 : (s <= full_2)) (PreH20 : (0 <= u)) (PreH21 : (u <= (full_2 + 1 ))) (PreH22 : (((@Zlength Z) (reps)) = 256)) (PreH23 : (0 <= (Znth s reps 0))) (PreH24 : ((Znth s reps 0) < n)) (PreH25 : (RepresentativePrefix rows x m n reps )) (PreH26 : (NoCoverPrefix reps full_2 s u )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
   (IntArray.full rep 256 reps )
   **  ((bi) # Int  |-> ((Znth s reps 0) + 1 ))
@@ -867,7 +1106,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition feasible_safety_wit_29 :=
+Definition feasible_safety_wit_34 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z) (u: Z)  `(Inhabited (@list Z)) (PreH1 : ((Z.lor s u) = full_2)) (PreH2 : ((Znth u reps 0) >= 0)) (PreH3 : (u <= full_2)) (PreH4 : (Pre rows )) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 8)) (PreH9 : (0 <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (n = ((@Zlength (@list Z)) (rows)))) (PreH12 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH13 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH14 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH15 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH16 : (0 <= full_2)) (PreH17 : (full_2 <= 255)) (PreH18 : (0 <= s)) (PreH19 : (s <= full_2)) (PreH20 : (0 <= u)) (PreH21 : (u <= (full_2 + 1 ))) (PreH22 : (((@Zlength Z) (reps)) = 256)) (PreH23 : (0 <= (Znth s reps 0))) (PreH24 : ((Znth s reps 0) < n)) (PreH25 : (RepresentativePrefix rows x m n reps )) (PreH26 : (NoCoverPrefix reps full_2 s u )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
   (IntArray.full rep 256 reps )
   **  ((bi) # Int  |-> ((Znth s reps 0) + 1 ))
@@ -888,7 +1127,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition feasible_safety_wit_30 :=
+Definition feasible_safety_wit_35 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z) (u: Z)  `(Inhabited (@list Z)) (PreH1 : (u > full_2)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= s)) (PreH17 : (s <= full_2)) (PreH18 : (0 <= u)) (PreH19 : (u <= (full_2 + 1 ))) (PreH20 : (((@Zlength Z) (reps)) = 256)) (PreH21 : (0 <= (Znth s reps 0))) (PreH22 : ((Znth s reps 0) < n)) (PreH23 : (RepresentativePrefix rows x m n reps )) (PreH24 : (NoCoverPrefix reps full_2 s u )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -908,7 +1147,27 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= (s + 1 )) ”
 .
 
-Definition feasible_safety_wit_31 :=
+Definition feasible_safety_wit_36 :=
+forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z) (u: Z)  `(Inhabited (@list Z)) (PreH1 : (u > full_2)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= s)) (PreH17 : (s <= full_2)) (PreH18 : (0 <= u)) (PreH19 : (u <= (full_2 + 1 ))) (PreH20 : (((@Zlength Z) (reps)) = 256)) (PreH21 : (0 <= (Znth s reps 0))) (PreH22 : ((Znth s reps 0) < n)) (PreH23 : (RepresentativePrefix rows x m n reps )) (PreH24 : (NoCoverPrefix reps full_2 s u )) (PreH25 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
+  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "rep" ) )) # Ptr  |-> rep)
+  **  ((( &( "bi" ) )) # Ptr  |-> bi)
+  **  ((( &( "bj" ) )) # Ptr  |-> bj)
+  **  ((( &( "full" ) )) # Int  |-> full_2)
+  **  ((( &( "s" ) )) # Int  |-> s)
+  **  (IntArray2.full a n m rows )
+  **  (IntArray.full rep 256 reps )
+  **  (IntArray.mixed_full bi 1 old_bi )
+  **  (IntArray.mixed_full bj 1 old_bj )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_37 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth s reps 0) < 0)) (PreH2 : (s <= full_2)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= s)) (PreH18 : (s <= (full_2 + 1 ))) (PreH19 : (((@Zlength Z) (reps)) = 256)) (PreH20 : (RepresentativePrefix rows x m n reps )) (PreH21 : (NoCoverPrefix reps full_2 s 0 )) (PreH22 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
   (IntArray.full rep 256 reps )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -928,7 +1187,27 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= (s + 1 )) ”
 .
 
-Definition feasible_safety_wit_32 :=
+Definition feasible_safety_wit_38 :=
+forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth s reps 0) < 0)) (PreH2 : (s <= full_2)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= s)) (PreH18 : (s <= (full_2 + 1 ))) (PreH19 : (((@Zlength Z) (reps)) = 256)) (PreH20 : (RepresentativePrefix rows x m n reps )) (PreH21 : (NoCoverPrefix reps full_2 s 0 )) (PreH22 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
+  (IntArray.full rep 256 reps )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "rep" ) )) # Ptr  |-> rep)
+  **  ((( &( "bi" ) )) # Ptr  |-> bi)
+  **  ((( &( "bj" ) )) # Ptr  |-> bj)
+  **  ((( &( "full" ) )) # Int  |-> full_2)
+  **  ((( &( "s" ) )) # Int  |-> s)
+  **  (IntArray2.full a n m rows )
+  **  (IntArray.mixed_full bi 1 old_bi )
+  **  (IntArray.mixed_full bj 1 old_bj )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_39 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z) (u: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth u reps 0) < 0)) (PreH2 : (u <= full_2)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= s)) (PreH18 : (s <= full_2)) (PreH19 : (0 <= u)) (PreH20 : (u <= (full_2 + 1 ))) (PreH21 : (((@Zlength Z) (reps)) = 256)) (PreH22 : (0 <= (Znth s reps 0))) (PreH23 : ((Znth s reps 0) < n)) (PreH24 : (RepresentativePrefix rows x m n reps )) (PreH25 : (NoCoverPrefix reps full_2 s u )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
   (IntArray.full rep 256 reps )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -949,7 +1228,28 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= (u + 1 )) ”
 .
 
-Definition feasible_safety_wit_33 :=
+Definition feasible_safety_wit_40 :=
+forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z) (u: Z)  `(Inhabited (@list Z)) (PreH1 : ((Znth u reps 0) < 0)) (PreH2 : (u <= full_2)) (PreH3 : (Pre rows )) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 8)) (PreH8 : (0 <= x)) (PreH9 : (x <= 1000000000)) (PreH10 : (n = ((@Zlength (@list Z)) (rows)))) (PreH11 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH12 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH13 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH14 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH15 : (0 <= full_2)) (PreH16 : (full_2 <= 255)) (PreH17 : (0 <= s)) (PreH18 : (s <= full_2)) (PreH19 : (0 <= u)) (PreH20 : (u <= (full_2 + 1 ))) (PreH21 : (((@Zlength Z) (reps)) = 256)) (PreH22 : (0 <= (Znth s reps 0))) (PreH23 : ((Znth s reps 0) < n)) (PreH24 : (RepresentativePrefix rows x m n reps )) (PreH25 : (NoCoverPrefix reps full_2 s u )) (PreH26 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
+  (IntArray.full rep 256 reps )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "rep" ) )) # Ptr  |-> rep)
+  **  ((( &( "bi" ) )) # Ptr  |-> bi)
+  **  ((( &( "bj" ) )) # Ptr  |-> bj)
+  **  ((( &( "full" ) )) # Int  |-> full_2)
+  **  ((( &( "s" ) )) # Int  |-> s)
+  **  ((( &( "u" ) )) # Int  |-> u)
+  **  (IntArray2.full a n m rows )
+  **  (IntArray.mixed_full bi 1 old_bi )
+  **  (IntArray.mixed_full bj 1 old_bj )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_41 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z) (u: Z)  `(Inhabited (@list Z)) (PreH1 : ((Z.lor s u) <> full_2)) (PreH2 : ((Znth u reps 0) >= 0)) (PreH3 : (u <= full_2)) (PreH4 : (Pre rows )) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 8)) (PreH9 : (0 <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (n = ((@Zlength (@list Z)) (rows)))) (PreH12 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH13 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH14 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH15 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH16 : (0 <= full_2)) (PreH17 : (full_2 <= 255)) (PreH18 : (0 <= s)) (PreH19 : (s <= full_2)) (PreH20 : (0 <= u)) (PreH21 : (u <= (full_2 + 1 ))) (PreH22 : (((@Zlength Z) (reps)) = 256)) (PreH23 : (0 <= (Znth s reps 0))) (PreH24 : ((Znth s reps 0) < n)) (PreH25 : (RepresentativePrefix rows x m n reps )) (PreH26 : (NoCoverPrefix reps full_2 s u )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
   (IntArray.full rep 256 reps )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -970,7 +1270,28 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((INT_MIN) <= (u + 1 )) ”
 .
 
-Definition feasible_safety_wit_34 :=
+Definition feasible_safety_wit_42 :=
+forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z) (u: Z)  `(Inhabited (@list Z)) (PreH1 : ((Z.lor s u) <> full_2)) (PreH2 : ((Znth u reps 0) >= 0)) (PreH3 : (u <= full_2)) (PreH4 : (Pre rows )) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 8)) (PreH9 : (0 <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (n = ((@Zlength (@list Z)) (rows)))) (PreH12 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH13 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH14 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH15 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH16 : (0 <= full_2)) (PreH17 : (full_2 <= 255)) (PreH18 : (0 <= s)) (PreH19 : (s <= full_2)) (PreH20 : (0 <= u)) (PreH21 : (u <= (full_2 + 1 ))) (PreH22 : (((@Zlength Z) (reps)) = 256)) (PreH23 : (0 <= (Znth s reps 0))) (PreH24 : ((Znth s reps 0) < n)) (PreH25 : (RepresentativePrefix rows x m n reps )) (PreH26 : (NoCoverPrefix reps full_2 s u )) (PreH27 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
+  (IntArray.full rep 256 reps )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "rep" ) )) # Ptr  |-> rep)
+  **  ((( &( "bi" ) )) # Ptr  |-> bi)
+  **  ((( &( "bj" ) )) # Ptr  |-> bj)
+  **  ((( &( "full" ) )) # Int  |-> full_2)
+  **  ((( &( "s" ) )) # Int  |-> s)
+  **  ((( &( "u" ) )) # Int  |-> u)
+  **  (IntArray2.full a n m rows )
+  **  (IntArray.mixed_full bi 1 old_bi )
+  **  (IntArray.mixed_full bj 1 old_bj )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_43 :=
 forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (@option Z))) (a: Z) (n: Z) (m: Z) (x: Z) (rep: Z) (bi: Z) (bj: Z) (reps: (@list Z)) (full_2: Z) (s: Z)  `(Inhabited (@list Z)) (PreH1 : (s > full_2)) (PreH2 : (Pre rows )) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 8)) (PreH7 : (0 <= x)) (PreH8 : (x <= 1000000000)) (PreH9 : (n = ((@Zlength (@list Z)) (rows)))) (PreH10 : (m = ((@Zlength Z) ((Znth 0 rows inhabitant))))) (PreH11 : (((@Zlength (@option Z)) (old_bi)) = 1)) (PreH12 : (((@Zlength (@option Z)) (old_bj)) = 1)) (PreH13 : (full_2 = ((Z.shiftl 1 m) - 1 ))) (PreH14 : (0 <= full_2)) (PreH15 : (full_2 <= 255)) (PreH16 : (0 <= s)) (PreH17 : (s <= (full_2 + 1 ))) (PreH18 : (((@Zlength Z) (reps)) = 256)) (PreH19 : (RepresentativePrefix rows x m n reps )) (PreH20 : (NoCoverPrefix reps full_2 s 0 )) (PreH21 : forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps 0)) /\ ((Znth q reps 0) < n)))),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1009,11 +1330,11 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ (m = ((@Zlength Z) ((Znth 0 rows inhabitant)))) ”
   &&  “ (((@Zlength (@option Z)) (old_bi)) = 1) ”
   &&  “ (((@Zlength (@option Z)) (old_bj)) = 1) ”
-  &&  “ (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 ) = ((Z.shiftl 1 m) - 1 )) ”
-  &&  “ (0 <= ((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 )) ”
-  &&  “ (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 ) <= 255) ”
+  &&  “ (((Z.shiftl 1 m) - 1 ) = ((Z.shiftl 1 m) - 1 )) ”
+  &&  “ (0 <= ((Z.shiftl 1 m) - 1 )) ”
+  &&  “ (((Z.shiftl 1 m) - 1 ) <= 255) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 ) + 1 )) ”
+  &&  “ (0 <= (((Z.shiftl 1 m) - 1 ) + 1 )) ”
   &&  “ (((@Zlength Z) (reps)) = 256) ”
   &&  “ forall (q : Z), (((0 <= q) /\ (q < 0)) -> ((Znth q reps 0) = (-1))) ”
   &&  (IntArray2.full a n m rows )
@@ -1037,11 +1358,10 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ (m = ((@Zlength Z) ((Znth 0 rows inhabitant)))) ”
   &&  “ (((@Zlength (@option Z)) (old_bi)) = 1) ”
   &&  “ (((@Zlength (@option Z)) (old_bj)) = 1) ”
-  &&  “ (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 ) = ((Z.shiftl 1 m) - 1 )) ”
-  &&  “ (0 <= ((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 )) ”
-  &&  “ (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 ) <= 255) ”
+  &&  “ (0 <= ((Z.shiftl 1 m) - 1 )) ”
+  &&  “ (((Z.shiftl 1 m) - 1 ) <= 255) ”
   &&  “ (0 <= 0) ”
-  &&  “ (0 <= (((signed_last_nbits ((Z.shiftl 1 m)) (32)) - 1 ) + 1 )) ”
+  &&  “ (0 <= (((Z.shiftl 1 m) - 1 ) + 1 )) ”
   &&  “ (((@Zlength Z) (reps)) = 256) ”
   &&  “ forall (q : Z), (((0 <= q) /\ (q < 0)) -> ((Znth q reps 0) = (-1))) ”
   &&  (IntArray.full rep 256 reps )
@@ -1240,11 +1560,11 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   &&  “ ((j + 1 ) <= m) ”
   &&  “ (0 <= ((i * m ) + (j + 1 ) )) ”
   &&  “ (((i * m ) + (j + 1 ) ) <= (n * m )) ”
-  &&  “ (0 <= (Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ”
-  &&  “ ((Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32))) <= full_2) ”
+  &&  “ (0 <= (Z.lor mask (Z.shiftl 1 j))) ”
+  &&  “ ((Z.lor mask (Z.shiftl 1 j)) <= full_2) ”
   &&  “ (((@Zlength Z) (reps_2)) = 256) ”
   &&  “ (RepresentativePrefix rows x m i reps_2 ) ”
-  &&  “ (RowMaskPrefix rows x i (j + 1 ) (Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32))) ) ”
+  &&  “ (RowMaskPrefix rows x i (j + 1 ) (Z.lor mask (Z.shiftl 1 j)) ) ”
   &&  “ forall (q : Z), (((0 <= q) /\ (q <= full_2)) -> (((-1) <= (Znth q reps_2 0)) /\ ((Znth q reps_2 0) < i))) ”
   &&  (IntArray2.full a n m rows )
   **  (IntArray.full rep 256 reps_2 )
@@ -1257,9 +1577,9 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.missing_i (a + ((i * m ) * sizeof(INT))) j 0 m (Znth i rows inhabitant) )
   **  (IntArray2.missing_i a i 0 n m rows )
 |--
-  “ (RowMaskPrefix rows x i (j + 1 ) (Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32))) ) ”
-  &&  “ ((Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32))) <= ((Z.shiftl 1 m) - 1 )) ”
-  &&  “ (0 <= (Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ”
+  “ (RowMaskPrefix rows x i (j + 1 ) (Z.lor mask (Z.shiftl 1 j)) ) ”
+  &&  “ ((Z.lor mask (Z.shiftl 1 j)) <= ((Z.shiftl 1 m) - 1 )) ”
+  &&  “ (0 <= (Z.lor mask (Z.shiftl 1 j))) ”
   &&  “ (((i * m ) + (j + 1 ) ) <= (n * m )) ”
   &&  (IntArray2.full a n m rows )
 ).
@@ -1270,7 +1590,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.missing_i (a + ((i * m ) * sizeof(INT))) j 0 m (Znth i rows inhabitant) )
   **  (IntArray2.missing_i a i 0 n m rows )
 |--
-  “ (RowMaskPrefix rows x i (j + 1 ) (Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32))) ) ”
+  “ (RowMaskPrefix rows x i (j + 1 ) (Z.lor mask (Z.shiftl 1 j)) ) ”
 .
 
 Definition feasible_entail_wit_5_1_split_goal_2 :=
@@ -1279,7 +1599,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.missing_i (a + ((i * m ) * sizeof(INT))) j 0 m (Znth i rows inhabitant) )
   **  (IntArray2.missing_i a i 0 n m rows )
 |--
-  “ ((Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32))) <= ((Z.shiftl 1 m) - 1 )) ”
+  “ ((Z.lor mask (Z.shiftl 1 j)) <= ((Z.shiftl 1 m) - 1 )) ”
 .
 
 Definition feasible_entail_wit_5_1_split_goal_3 :=
@@ -1288,7 +1608,7 @@ forall (rows: (@list (@list Z))) (old_bi: (@list (@option Z))) (old_bj: (@list (
   **  (IntArray.missing_i (a + ((i * m ) * sizeof(INT))) j 0 m (Znth i rows inhabitant) )
   **  (IntArray2.missing_i a i 0 n m rows )
 |--
-  “ (0 <= (Z.lor mask (signed_last_nbits ((Z.shiftl 1 j)) (32)))) ”
+  “ (0 <= (Z.lor mask (Z.shiftl 1 j))) ”
 .
 
 Definition feasible_entail_wit_5_1_split_goal_4 :=
@@ -3705,6 +4025,15 @@ Axiom proof_of_feasible_safety_wit_31 : feasible_safety_wit_31.
 Axiom proof_of_feasible_safety_wit_32 : feasible_safety_wit_32.
 Axiom proof_of_feasible_safety_wit_33 : feasible_safety_wit_33.
 Axiom proof_of_feasible_safety_wit_34 : feasible_safety_wit_34.
+Axiom proof_of_feasible_safety_wit_35 : feasible_safety_wit_35.
+Axiom proof_of_feasible_safety_wit_36 : feasible_safety_wit_36.
+Axiom proof_of_feasible_safety_wit_37 : feasible_safety_wit_37.
+Axiom proof_of_feasible_safety_wit_38 : feasible_safety_wit_38.
+Axiom proof_of_feasible_safety_wit_39 : feasible_safety_wit_39.
+Axiom proof_of_feasible_safety_wit_40 : feasible_safety_wit_40.
+Axiom proof_of_feasible_safety_wit_41 : feasible_safety_wit_41.
+Axiom proof_of_feasible_safety_wit_42 : feasible_safety_wit_42.
+Axiom proof_of_feasible_safety_wit_43 : feasible_safety_wit_43.
 Axiom proof_of_feasible_entail_wit_1 : feasible_entail_wit_1.
 Axiom proof_of_feasible_entail_wit_2 : feasible_entail_wit_2.
 Axiom proof_of_feasible_entail_wit_3 : feasible_entail_wit_3.

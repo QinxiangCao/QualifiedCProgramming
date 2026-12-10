@@ -3,6 +3,31 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P017_887A_div_64_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i8], i32)%ctype :=
+  fun F =>
+ALL (text: (@list Z)),
+HoareFun ([ * i8], i32)%ctype
+  (fun s =>
+  (“ (1 <= ((@Zlength Z) (text))) ”
+  &&  “ (((@Zlength Z) (text)) <= 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> (((Znth i text 0) = 48) \/ ((Znth i text 0) = 49))) ”
+  &&  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )))
+  (fun s retval =>
+  (“ (Spec text retval ) ”
+  &&  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -75,6 +100,18 @@ forall (text: (@list Z)) (s: Z) (i: Z) (seen_one: Z) (zeros: Z)  (PreH1 : ((Znth
 .
 
 Definition solver_safety_wit_7 :=
+forall (text: (@list Z)) (s: Z) (i: Z) (seen_one: Z) (zeros: Z)  (PreH1 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 49)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 100)) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> (((Znth j text 0) = 48) \/ ((Znth j text 0) = 49)))) (PreH5 : (0 <= i)) (PreH6 : (i <= ((@Zlength Z) (text)))) (PreH7 : (0 <= seen_one)) (PreH8 : (seen_one <= 1)) (PreH9 : (0 <= zeros)) (PreH10 : (zeros <= i)) (PreH11 : (PrefixScan ((@sublist Z) (0) (i) (text)) seen_one zeros )) (PreH12 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)) (PreH13 : (seen_one <> 0)),
+  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "seen_one" ) )) # Int  |-> seen_one)
+  **  ((( &( "zeros" ) )) # Int  |-> zeros)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_8 :=
 forall (text: (@list Z)) (s: Z) (i: Z) (seen_one: Z) (zeros: Z)  (PreH1 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) = 49)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 100)) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> (((Znth j text 0) = 48) \/ ((Znth j text 0) = 49)))) (PreH5 : (0 <= i)) (PreH6 : (i <= ((@Zlength Z) (text)))) (PreH7 : (0 <= seen_one)) (PreH8 : (seen_one <= 1)) (PreH9 : (0 <= zeros)) (PreH10 : (zeros <= i)) (PreH11 : (PrefixScan ((@sublist Z) (0) (i) (text)) seen_one zeros )) (PreH12 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)),
   (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -86,7 +123,19 @@ forall (text: (@list Z)) (s: Z) (i: Z) (seen_one: Z) (zeros: Z)  (PreH1 : ((Znth
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
+forall (text: (@list Z)) (s: Z) (i: Z) (seen_one: Z) (zeros: Z)  (PreH1 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) = 49)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 100)) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> (((Znth j text 0) = 48) \/ ((Znth j text 0) = 49)))) (PreH5 : (0 <= i)) (PreH6 : (i <= ((@Zlength Z) (text)))) (PreH7 : (0 <= seen_one)) (PreH8 : (seen_one <= 1)) (PreH9 : (0 <= zeros)) (PreH10 : (zeros <= i)) (PreH11 : (PrefixScan ((@sublist Z) (0) (i) (text)) seen_one zeros )) (PreH12 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)),
+  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "seen_one" ) )) # Int  |-> 1)
+  **  ((( &( "zeros" ) )) # Int  |-> zeros)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
 forall (text: (@list Z)) (s: Z) (i: Z) (seen_one: Z) (zeros: Z)  (PreH1 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 49)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 100)) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> (((Znth j text 0) = 48) \/ ((Znth j text 0) = 49)))) (PreH5 : (0 <= i)) (PreH6 : (i <= ((@Zlength Z) (text)))) (PreH7 : (0 <= seen_one)) (PreH8 : (seen_one <= 1)) (PreH9 : (0 <= zeros)) (PreH10 : (zeros <= i)) (PreH11 : (PrefixScan ((@sublist Z) (0) (i) (text)) seen_one zeros )) (PreH12 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)) (PreH13 : (seen_one <> 0)),
   (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -98,7 +147,19 @@ forall (text: (@list Z)) (s: Z) (i: Z) (seen_one: Z) (zeros: Z)  (PreH1 : ((Znth
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_11 :=
+forall (text: (@list Z)) (s: Z) (i: Z) (seen_one: Z) (zeros: Z)  (PreH1 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 49)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 100)) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> (((Znth j text 0) = 48) \/ ((Znth j text 0) = 49)))) (PreH5 : (0 <= i)) (PreH6 : (i <= ((@Zlength Z) (text)))) (PreH7 : (0 <= seen_one)) (PreH8 : (seen_one <= 1)) (PreH9 : (0 <= zeros)) (PreH10 : (zeros <= i)) (PreH11 : (PrefixScan ((@sublist Z) (0) (i) (text)) seen_one zeros )) (PreH12 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)) (PreH13 : (seen_one <> 0)),
+  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "seen_one" ) )) # Int  |-> seen_one)
+  **  ((( &( "zeros" ) )) # Int  |-> (zeros + 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_12 :=
 forall (text: (@list Z)) (s: Z) (i: Z) (seen_one: Z) (zeros: Z)  (PreH1 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 49)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 100)) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> (((Znth j text 0) = 48) \/ ((Znth j text 0) = 49)))) (PreH5 : (0 <= i)) (PreH6 : (i <= ((@Zlength Z) (text)))) (PreH7 : (0 <= seen_one)) (PreH8 : (seen_one <= 1)) (PreH9 : (0 <= zeros)) (PreH10 : (zeros <= i)) (PreH11 : (PrefixScan ((@sublist Z) (0) (i) (text)) seen_one zeros )) (PreH12 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)) (PreH13 : (seen_one = 0)),
   (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -110,7 +171,19 @@ forall (text: (@list Z)) (s: Z) (i: Z) (seen_one: Z) (zeros: Z)  (PreH1 : ((Znth
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_13 :=
+forall (text: (@list Z)) (s: Z) (i: Z) (seen_one: Z) (zeros: Z)  (PreH1 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 49)) (PreH2 : (1 <= ((@Zlength Z) (text)))) (PreH3 : (((@Zlength Z) (text)) <= 100)) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> (((Znth j text 0) = 48) \/ ((Znth j text 0) = 49)))) (PreH5 : (0 <= i)) (PreH6 : (i <= ((@Zlength Z) (text)))) (PreH7 : (0 <= seen_one)) (PreH8 : (seen_one <= 1)) (PreH9 : (0 <= zeros)) (PreH10 : (zeros <= i)) (PreH11 : (PrefixScan ((@sublist Z) (0) (i) (text)) seen_one zeros )) (PreH12 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) <> 0)) (PreH13 : (seen_one = 0)),
+  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "seen_one" ) )) # Int  |-> seen_one)
+  **  ((( &( "zeros" ) )) # Int  |-> zeros)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_14 :=
 forall (text: (@list Z)) (s: Z) (i: Z) (seen_one: Z) (zeros: Z)  (PreH1 : (1 <= ((@Zlength Z) (text)))) (PreH2 : (((@Zlength Z) (text)) <= 100)) (PreH3 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (text)))) -> (((Znth j text 0) = 48) \/ ((Znth j text 0) = 49)))) (PreH4 : (0 <= i)) (PreH5 : (i <= ((@Zlength Z) (text)))) (PreH6 : (0 <= seen_one)) (PreH7 : (seen_one <= 1)) (PreH8 : (0 <= zeros)) (PreH9 : (zeros <= i)) (PreH10 : (PrefixScan ((@sublist Z) (0) (i) (text)) seen_one zeros )) (PreH11 : ((Znth i ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) 0) = 0)),
   (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -351,6 +424,10 @@ Axiom proof_of_solver_safety_wit_7 : solver_safety_wit_7.
 Axiom proof_of_solver_safety_wit_8 : solver_safety_wit_8.
 Axiom proof_of_solver_safety_wit_9 : solver_safety_wit_9.
 Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
+Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
+Axiom proof_of_solver_safety_wit_12 : solver_safety_wit_12.
+Axiom proof_of_solver_safety_wit_13 : solver_safety_wit_13.
+Axiom proof_of_solver_safety_wit_14 : solver_safety_wit_14.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

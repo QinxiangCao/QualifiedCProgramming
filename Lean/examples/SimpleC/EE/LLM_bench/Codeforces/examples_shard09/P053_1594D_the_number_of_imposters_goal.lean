@@ -146,6 +146,35 @@ noncomputable def solver_safety_wit_3 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (v : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((((((1 <= ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default)))))) ∧ (((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ (((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))) <= n)) ∧ (((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))) ≠ ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ ((((@Prod.snd (Int × Int) Int) ((Znth i comments __default))) = (0 : Int)) ∨ (((@Prod.snd (Int × Int) Int) ((Znth i comments __default))) = 1))) ∧ ((Znth i comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ ((Znth i comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ ((Znth i comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth i comments __default))))))) (PreH11 : (1 <= v)) (PreH12 : (v <= (n + 1))) (PreH13 : (((@Zlength Int) (hs)) = (n + 1))) (PreH14 : (((@Zlength Int) (ns)) = (2 * m))) (PreH15 : (((@Zlength Int) (ts)) = (2 * m))) (PreH16 : (((@Zlength Int) (ws)) = (2 * m))) (PreH17 : (((@Zlength Int) (cs)) = (n + 1))) (PreH18 : (((@Zlength Int) (ks)) = (n + 1))) (PreH19 : (HeadsInitialised hs v)) ,
+  (intArray.full head (n + 1) ((@replace_Znth Int) (v) ((-1)) (hs)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
+  ** ((( &( "comment_v" ) )) # Ptr |-> (comment_v))
+  ** ((( &( "comment_diff" ) )) # Ptr |-> (comment_diff))
+  ** ((( &( "head" ) )) # Ptr |-> (head))
+  ** ((( &( "nxt" ) )) # Ptr |-> (nxt))
+  ** ((( &( "to" ) )) # Ptr |-> («to»))
+  ** ((( &( "wt" ) )) # Ptr |-> (wt))
+  ** ((( &( "color" ) )) # Ptr |-> (color))
+  ** ((( &( "stack_" ) )) # Ptr |-> (stack_))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** (intArray.full comment_u m comment_sources)
+  ** (intArray.full comment_v m comment_targets)
+  ** (intArray.full comment_diff m comment_kinds)
+  ** (intArray.full nxt (2 * m) ns)
+  ** (intArray.full «to» (2 * m) ts)
+  ** (intArray.full wt (2 * m) ws)
+  ** (intArray.full color (n + 1) cs)
+  ** (intArray.full stack_ (n + 1) ks)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_4 : Prop :=
+  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (v : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((((((1 <= ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default)))))) ∧ (((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ (((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))) <= n)) ∧ (((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))) ≠ ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ ((((@Prod.snd (Int × Int) Int) ((Znth i comments __default))) = (0 : Int)) ∨ (((@Prod.snd (Int × Int) Int) ((Znth i comments __default))) = 1))) ∧ ((Znth i comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ ((Znth i comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ ((Znth i comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth i comments __default))))))) (PreH11 : (1 <= v)) (PreH12 : (v <= (n + 1))) (PreH13 : (((@Zlength Int) (hs)) = (n + 1))) (PreH14 : (((@Zlength Int) (ns)) = (2 * m))) (PreH15 : (((@Zlength Int) (ts)) = (2 * m))) (PreH16 : (((@Zlength Int) (ws)) = (2 * m))) (PreH17 : (((@Zlength Int) (cs)) = (n + 1))) (PreH18 : (((@Zlength Int) (ks)) = (n + 1))) (PreH19 : (HeadsInitialised hs v)) ,
   ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int |-> (m))
   ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
@@ -170,7 +199,7 @@ forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def solver_safety_wit_4 : Prop :=
+noncomputable def solver_safety_wit_5 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (v : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((((((1 <= ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default)))))) ∧ (((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ (((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))) <= n)) ∧ (((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))) ≠ ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ ((((@Prod.snd (Int × Int) Int) ((Znth i comments __default))) = (0 : Int)) ∨ (((@Prod.snd (Int × Int) Int) ((Znth i comments __default))) = 1))) ∧ ((Znth i comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ ((Znth i comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ ((Znth i comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth i comments __default))))))) (PreH11 : (1 <= v)) (PreH12 : (v <= (n + 1))) (PreH13 : (((@Zlength Int) (hs)) = (n + 1))) (PreH14 : (((@Zlength Int) (ns)) = (2 * m))) (PreH15 : (((@Zlength Int) (ts)) = (2 * m))) (PreH16 : (((@Zlength Int) (ws)) = (2 * m))) (PreH17 : (((@Zlength Int) (cs)) = (n + 1))) (PreH18 : (((@Zlength Int) (ks)) = (n + 1))) (PreH19 : (HeadsInitialised hs v)) ,
@@ -199,7 +228,7 @@ forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_6 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (v : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (v > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((((((1 <= ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default)))))) ∧ (((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ (((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))) <= n)) ∧ (((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))) ≠ ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ ((((@Prod.snd (Int × Int) Int) ((Znth i comments __default))) = (0 : Int)) ∨ (((@Prod.snd (Int × Int) Int) ((Znth i comments __default))) = 1))) ∧ ((Znth i comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ ((Znth i comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth i comments __default))))))) ∧ ((Znth i comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth i comments __default))))))) (PreH11 : (1 <= v)) (PreH12 : (v <= (n + 1))) (PreH13 : (((@Zlength Int) (hs)) = (n + 1))) (PreH14 : (((@Zlength Int) (ns)) = (2 * m))) (PreH15 : (((@Zlength Int) (ts)) = (2 * m))) (PreH16 : (((@Zlength Int) (ws)) = (2 * m))) (PreH17 : (((@Zlength Int) (cs)) = (n + 1))) (PreH18 : (((@Zlength Int) (ks)) = (n + 1))) (PreH19 : (HeadsInitialised hs v)) ,
@@ -228,7 +257,7 @@ forall (PreH1 : (v > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((i < m) -> (((((1 <= (Znth i comment_sources (0 : Int))) ∧ ((Znth i comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth i comment_targets (0 : Int)))) ∧ ((Znth i comment_targets (0 : Int)) <= n)) ∧ (((Znth i comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth i comment_kinds (0 : Int)) = 1))))) (PreH14 : (ForwardStar n m i hs ns ts ws comments)) (PreH15 : (ForwardStarRanges n i hs ns ts ws)) (PreH16 : (((@Zlength Int) (cs)) = (n + 1))) (PreH17 : (((@Zlength Int) (ks)) = (n + 1))) ,
@@ -258,7 +287,7 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0
   “ ((2 * i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * i)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((i < m) -> (((((1 <= (Znth i comment_sources (0 : Int))) ∧ ((Znth i comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth i comment_targets (0 : Int)))) ∧ ((Znth i comment_targets (0 : Int)) <= n)) ∧ (((Znth i comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth i comment_kinds (0 : Int)) = 1))))) (PreH14 : (ForwardStar n m i hs ns ts ws comments)) (PreH15 : (ForwardStarRanges n i hs ns ts ws)) (PreH16 : (((@Zlength Int) (cs)) = (n + 1))) (PreH17 : (((@Zlength Int) (ks)) = (n + 1))) ,
@@ -287,38 +316,6 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0
 |--
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
-
-noncomputable def solver_safety_wit_8 : Prop :=
-  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (i : Int) ,
-forall (__default : ((Int × Int) × Int)),
-forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((i < m) -> (((((1 <= (Znth i comment_sources (0 : Int))) ∧ ((Znth i comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth i comment_targets (0 : Int)))) ∧ ((Znth i comment_targets (0 : Int)) <= n)) ∧ (((Znth i comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth i comment_kinds (0 : Int)) = 1))))) (PreH14 : (ForwardStar n m i hs ns ts ws comments)) (PreH15 : (ForwardStarRanges n i hs ns ts ws)) (PreH16 : (((@Zlength Int) (cs)) = (n + 1))) (PreH17 : (((@Zlength Int) (ks)) = (n + 1))) ,
-  (intArray.full head (n + 1) ((@replace_Znth Int) ((Znth i comment_sources (0 : Int))) ((2 * i)) (hs)))
-  ** (intArray.full nxt (2 * m) ((@replace_Znth Int) ((2 * i)) ((Znth (Znth i comment_sources (0 : Int)) hs (0 : Int))) (ns)))
-  ** (intArray.full wt (2 * m) ((@replace_Znth Int) ((2 * i)) ((Znth i comment_kinds (0 : Int))) (ws)))
-  ** (intArray.full comment_diff m comment_kinds)
-  ** (intArray.full «to» (2 * m) ((@replace_Znth Int) ((2 * i)) ((Znth i comment_targets (0 : Int))) (ts)))
-  ** (intArray.full comment_v m comment_targets)
-  ** ((( &( "v" ) )) # Int |-> ((Znth i comment_targets (0 : Int))))
-  ** (intArray.full comment_u m comment_sources)
-  ** ((( &( "u" ) )) # Int |-> ((Znth i comment_sources (0 : Int))))
-  ** ((( &( "e" ) )) # Int |-> ((2 * i)))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
-  ** ((( &( "comment_v" ) )) # Ptr |-> (comment_v))
-  ** ((( &( "comment_diff" ) )) # Ptr |-> (comment_diff))
-  ** ((( &( "head" ) )) # Ptr |-> (head))
-  ** ((( &( "nxt" ) )) # Ptr |-> (nxt))
-  ** ((( &( "to" ) )) # Ptr |-> («to»))
-  ** ((( &( "wt" ) )) # Ptr |-> (wt))
-  ** ((( &( "color" ) )) # Ptr |-> (color))
-  ** ((( &( "stack_" ) )) # Ptr |-> (stack_))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (intArray.full color (n + 1) cs)
-  ** (intArray.full stack_ (n + 1) ks)
-|--
-  “ (((2 * i) + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((2 * i) + 1)) ”
 
 noncomputable def solver_safety_wit_9 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (i : Int) ,
@@ -349,18 +346,18 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0
   ** (intArray.full color (n + 1) cs)
   ** (intArray.full stack_ (n + 1) ks)
 |--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
+  “ (((2 * i) + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((2 * i) + 1)) ”
 
 noncomputable def solver_safety_wit_10 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((i < m) -> (((((1 <= (Znth i comment_sources (0 : Int))) ∧ ((Znth i comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth i comment_targets (0 : Int)))) ∧ ((Znth i comment_targets (0 : Int)) <= n)) ∧ (((Znth i comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth i comment_kinds (0 : Int)) = 1))))) (PreH14 : (ForwardStar n m i hs ns ts ws comments)) (PreH15 : (ForwardStarRanges n i hs ns ts ws)) (PreH16 : (((@Zlength Int) (cs)) = (n + 1))) (PreH17 : (((@Zlength Int) (ks)) = (n + 1))) ,
-  (intArray.full «to» (2 * m) ((@replace_Znth Int) (((2 * i) + 1)) ((Znth i comment_sources (0 : Int))) (((@replace_Znth Int) ((2 * i)) ((Znth i comment_targets (0 : Int))) (ts)))))
-  ** (intArray.full head (n + 1) ((@replace_Znth Int) ((Znth i comment_sources (0 : Int))) ((2 * i)) (hs)))
+  (intArray.full head (n + 1) ((@replace_Znth Int) ((Znth i comment_sources (0 : Int))) ((2 * i)) (hs)))
   ** (intArray.full nxt (2 * m) ((@replace_Znth Int) ((2 * i)) ((Znth (Znth i comment_sources (0 : Int)) hs (0 : Int))) (ns)))
   ** (intArray.full wt (2 * m) ((@replace_Znth Int) ((2 * i)) ((Znth i comment_kinds (0 : Int))) (ws)))
   ** (intArray.full comment_diff m comment_kinds)
+  ** (intArray.full «to» (2 * m) ((@replace_Znth Int) ((2 * i)) ((Znth i comment_targets (0 : Int))) (ts)))
   ** (intArray.full comment_v m comment_targets)
   ** ((( &( "v" ) )) # Int |-> ((Znth i comment_targets (0 : Int))))
   ** (intArray.full comment_u m comment_sources)
@@ -381,8 +378,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0
   ** (intArray.full color (n + 1) cs)
   ** (intArray.full stack_ (n + 1) ks)
 |--
-  “ (((2 * i) + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((2 * i) + 1)) ”
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_11 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (i : Int) ,
@@ -413,18 +410,18 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0
   ** (intArray.full color (n + 1) cs)
   ** (intArray.full stack_ (n + 1) ks)
 |--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
+  “ (((2 * i) + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((2 * i) + 1)) ”
 
 noncomputable def solver_safety_wit_12 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((i < m) -> (((((1 <= (Znth i comment_sources (0 : Int))) ∧ ((Znth i comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth i comment_targets (0 : Int)))) ∧ ((Znth i comment_targets (0 : Int)) <= n)) ∧ (((Znth i comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth i comment_kinds (0 : Int)) = 1))))) (PreH14 : (ForwardStar n m i hs ns ts ws comments)) (PreH15 : (ForwardStarRanges n i hs ns ts ws)) (PreH16 : (((@Zlength Int) (cs)) = (n + 1))) (PreH17 : (((@Zlength Int) (ks)) = (n + 1))) ,
-  (intArray.full wt (2 * m) ((@replace_Znth Int) (((2 * i) + 1)) ((Znth i comment_kinds (0 : Int))) (((@replace_Znth Int) ((2 * i)) ((Znth i comment_kinds (0 : Int))) (ws)))))
-  ** (intArray.full comment_diff m comment_kinds)
-  ** (intArray.full «to» (2 * m) ((@replace_Znth Int) (((2 * i) + 1)) ((Znth i comment_sources (0 : Int))) (((@replace_Znth Int) ((2 * i)) ((Znth i comment_targets (0 : Int))) (ts)))))
+  (intArray.full «to» (2 * m) ((@replace_Znth Int) (((2 * i) + 1)) ((Znth i comment_sources (0 : Int))) (((@replace_Znth Int) ((2 * i)) ((Znth i comment_targets (0 : Int))) (ts)))))
   ** (intArray.full head (n + 1) ((@replace_Znth Int) ((Znth i comment_sources (0 : Int))) ((2 * i)) (hs)))
   ** (intArray.full nxt (2 * m) ((@replace_Znth Int) ((2 * i)) ((Znth (Znth i comment_sources (0 : Int)) hs (0 : Int))) (ns)))
+  ** (intArray.full wt (2 * m) ((@replace_Znth Int) ((2 * i)) ((Znth i comment_kinds (0 : Int))) (ws)))
+  ** (intArray.full comment_diff m comment_kinds)
   ** (intArray.full comment_v m comment_targets)
   ** ((( &( "v" ) )) # Int |-> ((Znth i comment_targets (0 : Int))))
   ** (intArray.full comment_u m comment_sources)
@@ -445,8 +442,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0
   ** (intArray.full color (n + 1) cs)
   ** (intArray.full stack_ (n + 1) ks)
 |--
-  “ (((2 * i) + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((2 * i) + 1)) ”
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_13 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (i : Int) ,
@@ -477,10 +474,42 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0
   ** (intArray.full color (n + 1) cs)
   ** (intArray.full stack_ (n + 1) ks)
 |--
+  “ (((2 * i) + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((2 * i) + 1)) ”
+
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (i : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((i < m) -> (((((1 <= (Znth i comment_sources (0 : Int))) ∧ ((Znth i comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth i comment_targets (0 : Int)))) ∧ ((Znth i comment_targets (0 : Int)) <= n)) ∧ (((Znth i comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth i comment_kinds (0 : Int)) = 1))))) (PreH14 : (ForwardStar n m i hs ns ts ws comments)) (PreH15 : (ForwardStarRanges n i hs ns ts ws)) (PreH16 : (((@Zlength Int) (cs)) = (n + 1))) (PreH17 : (((@Zlength Int) (ks)) = (n + 1))) ,
+  (intArray.full wt (2 * m) ((@replace_Znth Int) (((2 * i) + 1)) ((Znth i comment_kinds (0 : Int))) (((@replace_Znth Int) ((2 * i)) ((Znth i comment_kinds (0 : Int))) (ws)))))
+  ** (intArray.full comment_diff m comment_kinds)
+  ** (intArray.full «to» (2 * m) ((@replace_Znth Int) (((2 * i) + 1)) ((Znth i comment_sources (0 : Int))) (((@replace_Znth Int) ((2 * i)) ((Znth i comment_targets (0 : Int))) (ts)))))
+  ** (intArray.full head (n + 1) ((@replace_Znth Int) ((Znth i comment_sources (0 : Int))) ((2 * i)) (hs)))
+  ** (intArray.full nxt (2 * m) ((@replace_Znth Int) ((2 * i)) ((Znth (Znth i comment_sources (0 : Int)) hs (0 : Int))) (ns)))
+  ** (intArray.full comment_v m comment_targets)
+  ** ((( &( "v" ) )) # Int |-> ((Znth i comment_targets (0 : Int))))
+  ** (intArray.full comment_u m comment_sources)
+  ** ((( &( "u" ) )) # Int |-> ((Znth i comment_sources (0 : Int))))
+  ** ((( &( "e" ) )) # Int |-> ((2 * i)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
+  ** ((( &( "comment_v" ) )) # Ptr |-> (comment_v))
+  ** ((( &( "comment_diff" ) )) # Ptr |-> (comment_diff))
+  ** ((( &( "head" ) )) # Ptr |-> (head))
+  ** ((( &( "nxt" ) )) # Ptr |-> (nxt))
+  ** ((( &( "to" ) )) # Ptr |-> («to»))
+  ** ((( &( "wt" ) )) # Ptr |-> (wt))
+  ** ((( &( "color" ) )) # Ptr |-> (color))
+  ** ((( &( "stack_" ) )) # Ptr |-> (stack_))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full color (n + 1) cs)
+  ** (intArray.full stack_ (n + 1) ks)
+|--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((i < m) -> (((((1 <= (Znth i comment_sources (0 : Int))) ∧ ((Znth i comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth i comment_targets (0 : Int)))) ∧ ((Znth i comment_targets (0 : Int)) <= n)) ∧ (((Znth i comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth i comment_kinds (0 : Int)) = 1))))) (PreH14 : (ForwardStar n m i hs ns ts ws comments)) (PreH15 : (ForwardStarRanges n i hs ns ts ws)) (PreH16 : (((@Zlength Int) (cs)) = (n + 1))) (PreH17 : (((@Zlength Int) (ks)) = (n + 1))) ,
@@ -512,7 +541,7 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0
   “ (((2 * i) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((2 * i) + 1)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((i < m) -> (((((1 <= (Znth i comment_sources (0 : Int))) ∧ ((Znth i comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth i comment_targets (0 : Int)))) ∧ ((Znth i comment_targets (0 : Int)) <= n)) ∧ (((Znth i comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth i comment_kinds (0 : Int)) = 1))))) (PreH14 : (ForwardStar n m i hs ns ts ws comments)) (PreH15 : (ForwardStarRanges n i hs ns ts ws)) (PreH16 : (((@Zlength Int) (cs)) = (n + 1))) (PreH17 : (((@Zlength Int) (ks)) = (n + 1))) ,
@@ -544,7 +573,7 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((i < m) -> (((((1 <= (Znth i comment_sources (0 : Int))) ∧ ((Znth i comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth i comment_targets (0 : Int)))) ∧ ((Znth i comment_targets (0 : Int)) <= n)) ∧ (((Znth i comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth i comment_kinds (0 : Int)) = 1))))) (PreH14 : (ForwardStar n m i hs ns ts ws comments)) (PreH15 : (ForwardStarRanges n i hs ns ts ws)) (PreH16 : (((@Zlength Int) (cs)) = (n + 1))) (PreH17 : (((@Zlength Int) (ks)) = (n + 1))) ,
@@ -573,7 +602,36 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
+  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (i : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((i < m) -> (((((1 <= (Znth i comment_sources (0 : Int))) ∧ ((Znth i comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth i comment_targets (0 : Int)))) ∧ ((Znth i comment_targets (0 : Int)) <= n)) ∧ (((Znth i comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth i comment_kinds (0 : Int)) = 1))))) (PreH14 : (ForwardStar n m i hs ns ts ws comments)) (PreH15 : (ForwardStarRanges n i hs ns ts ws)) (PreH16 : (((@Zlength Int) (cs)) = (n + 1))) (PreH17 : (((@Zlength Int) (ks)) = (n + 1))) ,
+  (intArray.full head (n + 1) ((@replace_Znth Int) ((Znth i comment_targets (0 : Int))) (((2 * i) + 1)) (((@replace_Znth Int) ((Znth i comment_sources (0 : Int))) ((2 * i)) (hs)))))
+  ** (intArray.full nxt (2 * m) ((@replace_Znth Int) (((2 * i) + 1)) ((Znth (Znth i comment_targets (0 : Int)) ((@replace_Znth Int) ((Znth i comment_sources (0 : Int))) ((2 * i)) (hs)) (0 : Int))) (((@replace_Znth Int) ((2 * i)) ((Znth (Znth i comment_sources (0 : Int)) hs (0 : Int))) (ns)))))
+  ** (intArray.full wt (2 * m) ((@replace_Znth Int) (((2 * i) + 1)) ((Znth i comment_kinds (0 : Int))) (((@replace_Znth Int) ((2 * i)) ((Znth i comment_kinds (0 : Int))) (ws)))))
+  ** (intArray.full comment_diff m comment_kinds)
+  ** (intArray.full «to» (2 * m) ((@replace_Znth Int) (((2 * i) + 1)) ((Znth i comment_sources (0 : Int))) (((@replace_Znth Int) ((2 * i)) ((Znth i comment_targets (0 : Int))) (ts)))))
+  ** (intArray.full comment_v m comment_targets)
+  ** (intArray.full comment_u m comment_sources)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
+  ** ((( &( "comment_v" ) )) # Ptr |-> (comment_v))
+  ** ((( &( "comment_diff" ) )) # Ptr |-> (comment_diff))
+  ** ((( &( "head" ) )) # Ptr |-> (head))
+  ** ((( &( "nxt" ) )) # Ptr |-> (nxt))
+  ** ((( &( "to" ) )) # Ptr |-> («to»))
+  ** ((( &( "wt" ) )) # Ptr |-> (wt))
+  ** ((( &( "color" ) )) # Ptr |-> (color))
+  ** ((( &( "stack_" ) )) # Ptr |-> (stack_))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full color (n + 1) cs)
+  ** (intArray.full stack_ (n + 1) ks)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (i >= m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((i < m) -> (((((1 <= (Znth i comment_sources (0 : Int))) ∧ ((Znth i comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth i comment_targets (0 : Int)))) ∧ ((Znth i comment_targets (0 : Int)) <= n)) ∧ (((Znth i comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth i comment_kinds (0 : Int)) = 1))))) (PreH14 : (ForwardStar n m i hs ns ts ws comments)) (PreH15 : (ForwardStarRanges n i hs ns ts ws)) (PreH16 : (((@Zlength Int) (cs)) = (n + 1))) (PreH17 : (((@Zlength Int) (ks)) = (n + 1))) ,
@@ -602,7 +660,7 @@ forall (PreH1 : (i >= m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (v : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= v)) (PreH12 : (v <= (n + 1))) (PreH13 : (ForwardStar n m m hs ns ts ws comments)) (PreH14 : (ForwardStarRanges n m hs ns ts ws)) (PreH15 : (((@Zlength Int) (cs)) = (n + 1))) (PreH16 : (((@Zlength Int) (ks)) = (n + 1))) (PreH17 : (ColoursInitialised cs v)) ,
@@ -631,7 +689,36 @@ forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (v : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= v)) (PreH12 : (v <= (n + 1))) (PreH13 : (ForwardStar n m m hs ns ts ws comments)) (PreH14 : (ForwardStarRanges n m hs ns ts ws)) (PreH15 : (((@Zlength Int) (cs)) = (n + 1))) (PreH16 : (((@Zlength Int) (ks)) = (n + 1))) (PreH17 : (ColoursInitialised cs v)) ,
+  (intArray.full color (n + 1) ((@replace_Znth Int) (v) ((-1)) (cs)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
+  ** ((( &( "comment_v" ) )) # Ptr |-> (comment_v))
+  ** ((( &( "comment_diff" ) )) # Ptr |-> (comment_diff))
+  ** ((( &( "head" ) )) # Ptr |-> (head))
+  ** ((( &( "nxt" ) )) # Ptr |-> (nxt))
+  ** ((( &( "to" ) )) # Ptr |-> («to»))
+  ** ((( &( "wt" ) )) # Ptr |-> (wt))
+  ** ((( &( "color" ) )) # Ptr |-> (color))
+  ** ((( &( "stack_" ) )) # Ptr |-> (stack_))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** (intArray.full comment_u m comment_sources)
+  ** (intArray.full comment_v m comment_targets)
+  ** (intArray.full comment_diff m comment_kinds)
+  ** (intArray.full head (n + 1) hs)
+  ** (intArray.full nxt (2 * m) ns)
+  ** (intArray.full «to» (2 * m) ts)
+  ** (intArray.full wt (2 * m) ws)
+  ** (intArray.full stack_ (n + 1) ks)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (v : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= v)) (PreH12 : (v <= (n + 1))) (PreH13 : (ForwardStar n m m hs ns ts ws comments)) (PreH14 : (ForwardStarRanges n m hs ns ts ws)) (PreH15 : (((@Zlength Int) (cs)) = (n + 1))) (PreH16 : (((@Zlength Int) (ks)) = (n + 1))) (PreH17 : (ColoursInitialised cs v)) ,
@@ -659,7 +746,7 @@ forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (v : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= v)) (PreH12 : (v <= (n + 1))) (PreH13 : (ForwardStar n m m hs ns ts ws comments)) (PreH14 : (ForwardStarRanges n m hs ns ts ws)) (PreH15 : (((@Zlength Int) (cs)) = (n + 1))) (PreH16 : (((@Zlength Int) (ks)) = (n + 1))) (PreH17 : (ColoursInitialised cs v)) ,
@@ -688,7 +775,7 @@ forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (v : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (v > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= v)) (PreH12 : (v <= (n + 1))) (PreH13 : (ForwardStar n m m hs ns ts ws comments)) (PreH14 : (ForwardStarRanges n m hs ns ts ws)) (PreH15 : (((@Zlength Int) (cs)) = (n + 1))) (PreH16 : (((@Zlength Int) (ks)) = (n + 1))) (PreH17 : (ColoursInitialised cs v)) ,
@@ -717,7 +804,7 @@ forall (PreH1 : (v > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (v : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (v > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= v)) (PreH12 : (v <= (n + 1))) (PreH13 : (ForwardStar n m m hs ns ts ws comments)) (PreH14 : (ForwardStarRanges n m hs ns ts ws)) (PreH15 : (((@Zlength Int) (cs)) = (n + 1))) (PreH16 : (((@Zlength Int) (ks)) = (n + 1))) (PreH17 : (ColoursInitialised cs v)) ,
@@ -747,7 +834,7 @@ forall (PreH1 : (v > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (s <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= s)) (PreH12 : (s <= (n + 1))) (PreH13 : ((0 : Int) <= total)) (PreH14 : (total <= n)) (PreH15 : (ForwardStar n m m hs ns ts ws comments)) (PreH16 : (ForwardStarRanges n m hs ns ts ws)) (PreH17 : (ColourValues n cs)) (PreH18 : (ParityRespected comments cs)) (PreH19 : (ColouredClosed comments cs)) (PreH20 : (MaxImpostersOn n comments cs total)) (PreH21 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v cs (0 : Int)) ≠ (-1)))) (PreH22 : (((@Zlength Int) (ks)) = (n + 1))) ,
@@ -777,7 +864,7 @@ forall (PreH1 : (s <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((Znth s cs (0 : Int)) < (0 : Int))) (PreH2 : (s <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= (n + 1))) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (ForwardStar n m m hs ns ts ws comments)) (PreH17 : (ForwardStarRanges n m hs ns ts ws)) (PreH18 : (ColourValues n cs)) (PreH19 : (ParityRespected comments cs)) (PreH20 : (ColouredClosed comments cs)) (PreH21 : (MaxImpostersOn n comments cs total)) (PreH22 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v cs (0 : Int)) ≠ (-1)))) (PreH23 : (((@Zlength Int) (ks)) = (n + 1))) ,
@@ -808,7 +895,7 @@ forall (PreH1 : ((Znth s cs (0 : Int)) < (0 : Int))) (PreH2 : (s <= n)) (PreH3 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((Znth s cs (0 : Int)) < (0 : Int))) (PreH2 : (s <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= (n + 1))) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (ForwardStar n m m hs ns ts ws comments)) (PreH17 : (ForwardStarRanges n m hs ns ts ws)) (PreH18 : (ColourValues n cs)) (PreH19 : (ParityRespected comments cs)) (PreH20 : (ColouredClosed comments cs)) (PreH21 : (MaxImpostersOn n comments cs total)) (PreH22 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v cs (0 : Int)) ≠ (-1)))) (PreH23 : (((@Zlength Int) (ks)) = (n + 1))) ,
@@ -839,7 +926,7 @@ forall (PreH1 : ((Znth s cs (0 : Int)) < (0 : Int))) (PreH2 : (s <= n)) (PreH3 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_29 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((Znth s cs (0 : Int)) < (0 : Int))) (PreH2 : (s <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= (n + 1))) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (ForwardStar n m m hs ns ts ws comments)) (PreH17 : (ForwardStarRanges n m hs ns ts ws)) (PreH18 : (ColourValues n cs)) (PreH19 : (ParityRespected comments cs)) (PreH20 : (ColouredClosed comments cs)) (PreH21 : (MaxImpostersOn n comments cs total)) (PreH22 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v cs (0 : Int)) ≠ (-1)))) (PreH23 : (((@Zlength Int) (ks)) = (n + 1))) ,
@@ -870,7 +957,38 @@ forall (PreH1 : ((Znth s cs (0 : Int)) < (0 : Int))) (PreH2 : (s <= n)) (PreH3 :
   “ (((0 : Int) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((0 : Int) + 1)) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_30 : Prop :=
+  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : ((Znth s cs (0 : Int)) < (0 : Int))) (PreH2 : (s <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= (n + 1))) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (ForwardStar n m m hs ns ts ws comments)) (PreH17 : (ForwardStarRanges n m hs ns ts ws)) (PreH18 : (ColourValues n cs)) (PreH19 : (ParityRespected comments cs)) (PreH20 : (ColouredClosed comments cs)) (PreH21 : (MaxImpostersOn n comments cs total)) (PreH22 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v cs (0 : Int)) ≠ (-1)))) (PreH23 : (((@Zlength Int) (ks)) = (n + 1))) ,
+  (intArray.full stack_ (n + 1) ((@replace_Znth Int) ((0 : Int)) (s) (ks)))
+  ** (intArray.full color (n + 1) ((@replace_Znth Int) (s) ((0 : Int)) (cs)))
+  ** ((( &( "top" ) )) # Int |-> ((0 : Int)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
+  ** ((( &( "comment_v" ) )) # Ptr |-> (comment_v))
+  ** ((( &( "comment_diff" ) )) # Ptr |-> (comment_diff))
+  ** ((( &( "head" ) )) # Ptr |-> (head))
+  ** ((( &( "nxt" ) )) # Ptr |-> (nxt))
+  ** ((( &( "to" ) )) # Ptr |-> («to»))
+  ** ((( &( "wt" ) )) # Ptr |-> (wt))
+  ** ((( &( "color" ) )) # Ptr |-> (color))
+  ** ((( &( "stack_" ) )) # Ptr |-> (stack_))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** (intArray.full comment_u m comment_sources)
+  ** (intArray.full comment_v m comment_targets)
+  ** (intArray.full comment_diff m comment_kinds)
+  ** (intArray.full head (n + 1) hs)
+  ** (intArray.full nxt (2 * m) ns)
+  ** (intArray.full «to» (2 * m) ts)
+  ** (intArray.full wt (2 * m) ws)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((Znth s cs (0 : Int)) < (0 : Int))) (PreH2 : (s <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= (n + 1))) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (ForwardStar n m m hs ns ts ws comments)) (PreH17 : (ForwardStarRanges n m hs ns ts ws)) (PreH18 : (ColourValues n cs)) (PreH19 : (ParityRespected comments cs)) (PreH20 : (ColouredClosed comments cs)) (PreH21 : (MaxImpostersOn n comments cs total)) (PreH22 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v cs (0 : Int)) ≠ (-1)))) (PreH23 : (((@Zlength Int) (ks)) = (n + 1))) ,
@@ -903,7 +1021,7 @@ forall (PreH1 : ((Znth s cs (0 : Int)) < (0 : Int))) (PreH2 : (s <= n)) (PreH3 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((Znth s cs (0 : Int)) < (0 : Int))) (PreH2 : (s <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= (n + 1))) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (ForwardStar n m m hs ns ts ws comments)) (PreH17 : (ForwardStarRanges n m hs ns ts ws)) (PreH18 : (ColourValues n cs)) (PreH19 : (ParityRespected comments cs)) (PreH20 : (ColouredClosed comments cs)) (PreH21 : (MaxImpostersOn n comments cs total)) (PreH22 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v cs (0 : Int)) ≠ (-1)))) (PreH23 : (((@Zlength Int) (ks)) = (n + 1))) ,
@@ -935,7 +1053,7 @@ forall (PreH1 : ((Znth s cs (0 : Int)) < (0 : Int))) (PreH2 : (s <= n)) (PreH3 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_33 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= 500000)) (PreH5 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH6 : (((@Zlength Int) (comment_sources)) = m)) (PreH7 : (((@Zlength Int) (comment_targets)) = m)) (PreH8 : (((@Zlength Int) (comment_kinds)) = m)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH10 : (1 <= s)) (PreH11 : (s <= n)) (PreH12 : ((0 : Int) <= total)) (PreH13 : (total <= n)) (PreH14 : ((0 : Int) <= top)) (PreH15 : (top <= n)) (PreH16 : ((0 : Int) <= c0)) (PreH17 : ((0 : Int) <= c1)) (PreH18 : ((c0 + c1) <= n)) (PreH19 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH20 : (((@Zlength Int) (before)) = (n + 1))) (PreH21 : (((@Zlength Int) (ks)) = (n + 1))) (PreH22 : (ColourValues n before)) (PreH23 : (ParityRespected comments before)) (PreH24 : (ColouredClosed comments before)) (PreH25 : (MaxImpostersOn n comments before total)) (PreH26 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v before (0 : Int)) ≠ (-1)))) (PreH27 : ((Znth s before (0 : Int)) = (-1))) (PreH28 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH29 : (ComponentFrontierStrong n comments before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) c0 c1)) (PreH30 : (ForwardStar n m m hs ns ts ws comments)) (PreH31 : (ForwardStarRanges n m hs ns ts ws)) (PreH32 : (top ≠ (0 : Int))) ,
@@ -968,7 +1086,40 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (Pr
   “ ((top - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (top - 1)) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_34 : Prop :=
+  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= 500000)) (PreH5 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH6 : (((@Zlength Int) (comment_sources)) = m)) (PreH7 : (((@Zlength Int) (comment_targets)) = m)) (PreH8 : (((@Zlength Int) (comment_kinds)) = m)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH10 : (1 <= s)) (PreH11 : (s <= n)) (PreH12 : ((0 : Int) <= total)) (PreH13 : (total <= n)) (PreH14 : ((0 : Int) <= top)) (PreH15 : (top <= n)) (PreH16 : ((0 : Int) <= c0)) (PreH17 : ((0 : Int) <= c1)) (PreH18 : ((c0 + c1) <= n)) (PreH19 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH20 : (((@Zlength Int) (before)) = (n + 1))) (PreH21 : (((@Zlength Int) (ks)) = (n + 1))) (PreH22 : (ColourValues n before)) (PreH23 : (ParityRespected comments before)) (PreH24 : (ColouredClosed comments before)) (PreH25 : (MaxImpostersOn n comments before total)) (PreH26 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v before (0 : Int)) ≠ (-1)))) (PreH27 : ((Znth s before (0 : Int)) = (-1))) (PreH28 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH29 : (ComponentFrontierStrong n comments before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) c0 c1)) (PreH30 : (ForwardStar n m m hs ns ts ws comments)) (PreH31 : (ForwardStarRanges n m hs ns ts ws)) (PreH32 : (top ≠ (0 : Int))) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
+  ** ((( &( "comment_v" ) )) # Ptr |-> (comment_v))
+  ** ((( &( "comment_diff" ) )) # Ptr |-> (comment_diff))
+  ** ((( &( "head" ) )) # Ptr |-> (head))
+  ** ((( &( "nxt" ) )) # Ptr |-> (nxt))
+  ** ((( &( "to" ) )) # Ptr |-> («to»))
+  ** ((( &( "wt" ) )) # Ptr |-> (wt))
+  ** ((( &( "color" ) )) # Ptr |-> (color))
+  ** ((( &( "stack_" ) )) # Ptr |-> (stack_))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "top" ) )) # Int |-> (top))
+  ** ((( &( "c0" ) )) # Int |-> (c0))
+  ** ((( &( "c1" ) )) # Int |-> (c1))
+  ** (intArray.full comment_u m comment_sources)
+  ** (intArray.full comment_v m comment_targets)
+  ** (intArray.full comment_diff m comment_kinds)
+  ** (intArray.full head (n + 1) hs)
+  ** (intArray.full nxt (2 * m) ns)
+  ** (intArray.full «to» (2 * m) ts)
+  ** (intArray.full wt (2 * m) ws)
+  ** (intArray.full color (n + 1) cs)
+  ** (intArray.full stack_ (n + 1) ks)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_35 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= 500000)) (PreH5 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH6 : (((@Zlength Int) (comment_sources)) = m)) (PreH7 : (((@Zlength Int) (comment_targets)) = m)) (PreH8 : (((@Zlength Int) (comment_kinds)) = m)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH10 : (1 <= s)) (PreH11 : (s <= n)) (PreH12 : ((0 : Int) <= total)) (PreH13 : (total <= n)) (PreH14 : ((0 : Int) <= top)) (PreH15 : (top <= n)) (PreH16 : ((0 : Int) <= c0)) (PreH17 : ((0 : Int) <= c1)) (PreH18 : ((c0 + c1) <= n)) (PreH19 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH20 : (((@Zlength Int) (before)) = (n + 1))) (PreH21 : (((@Zlength Int) (ks)) = (n + 1))) (PreH22 : (ColourValues n before)) (PreH23 : (ParityRespected comments before)) (PreH24 : (ColouredClosed comments before)) (PreH25 : (MaxImpostersOn n comments before total)) (PreH26 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v before (0 : Int)) ≠ (-1)))) (PreH27 : ((Znth s before (0 : Int)) = (-1))) (PreH28 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH29 : (ComponentFrontierStrong n comments before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) c0 c1)) (PreH30 : (ForwardStar n m m hs ns ts ws comments)) (PreH31 : (ForwardStarRanges n m hs ns ts ws)) (PreH32 : (top ≠ (0 : Int))) ,
@@ -1002,7 +1153,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_36 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((Znth (Znth (top - 1) ks (0 : Int)) cs (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= s)) (PreH12 : (s <= n)) (PreH13 : ((0 : Int) <= total)) (PreH14 : (total <= n)) (PreH15 : ((0 : Int) <= top)) (PreH16 : (top <= n)) (PreH17 : ((0 : Int) <= c0)) (PreH18 : ((0 : Int) <= c1)) (PreH19 : ((c0 + c1) <= n)) (PreH20 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH21 : (((@Zlength Int) (before)) = (n + 1))) (PreH22 : (((@Zlength Int) (ks)) = (n + 1))) (PreH23 : (ColourValues n before)) (PreH24 : (ParityRespected comments before)) (PreH25 : (ColouredClosed comments before)) (PreH26 : (MaxImpostersOn n comments before total)) (PreH27 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v before (0 : Int)) ≠ (-1)))) (PreH28 : ((Znth s before (0 : Int)) = (-1))) (PreH29 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH30 : (ComponentFrontierStrong n comments before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) c0 c1)) (PreH31 : (ForwardStar n m m hs ns ts ws comments)) (PreH32 : (ForwardStarRanges n m hs ns ts ws)) (PreH33 : (top ≠ (0 : Int))) ,
@@ -1036,7 +1187,41 @@ forall (PreH1 : ((Znth (Znth (top - 1) ks (0 : Int)) cs (0 : Int)) = (0 : Int)))
   “ ((c0 + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c0 + 1)) ”
 
-noncomputable def solver_safety_wit_32 : Prop :=
+noncomputable def solver_safety_wit_37 : Prop :=
+  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : ((Znth (Znth (top - 1) ks (0 : Int)) cs (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= s)) (PreH12 : (s <= n)) (PreH13 : ((0 : Int) <= total)) (PreH14 : (total <= n)) (PreH15 : ((0 : Int) <= top)) (PreH16 : (top <= n)) (PreH17 : ((0 : Int) <= c0)) (PreH18 : ((0 : Int) <= c1)) (PreH19 : ((c0 + c1) <= n)) (PreH20 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH21 : (((@Zlength Int) (before)) = (n + 1))) (PreH22 : (((@Zlength Int) (ks)) = (n + 1))) (PreH23 : (ColourValues n before)) (PreH24 : (ParityRespected comments before)) (PreH25 : (ColouredClosed comments before)) (PreH26 : (MaxImpostersOn n comments before total)) (PreH27 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v before (0 : Int)) ≠ (-1)))) (PreH28 : ((Znth s before (0 : Int)) = (-1))) (PreH29 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH30 : (ComponentFrontierStrong n comments before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) c0 c1)) (PreH31 : (ForwardStar n m m hs ns ts ws comments)) (PreH32 : (ForwardStarRanges n m hs ns ts ws)) (PreH33 : (top ≠ (0 : Int))) ,
+  (intArray.full color (n + 1) cs)
+  ** (intArray.full stack_ (n + 1) ks)
+  ** ((( &( "u" ) )) # Int |-> ((Znth (top - 1) ks (0 : Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
+  ** ((( &( "comment_v" ) )) # Ptr |-> (comment_v))
+  ** ((( &( "comment_diff" ) )) # Ptr |-> (comment_diff))
+  ** ((( &( "head" ) )) # Ptr |-> (head))
+  ** ((( &( "nxt" ) )) # Ptr |-> (nxt))
+  ** ((( &( "to" ) )) # Ptr |-> («to»))
+  ** ((( &( "wt" ) )) # Ptr |-> (wt))
+  ** ((( &( "color" ) )) # Ptr |-> (color))
+  ** ((( &( "stack_" ) )) # Ptr |-> (stack_))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "top" ) )) # Int |-> ((top - 1)))
+  ** ((( &( "c0" ) )) # Int |-> (c0))
+  ** ((( &( "c1" ) )) # Int |-> (c1))
+  ** (intArray.full comment_u m comment_sources)
+  ** (intArray.full comment_v m comment_targets)
+  ** (intArray.full comment_diff m comment_kinds)
+  ** (intArray.full head (n + 1) hs)
+  ** (intArray.full nxt (2 * m) ns)
+  ** (intArray.full «to» (2 * m) ts)
+  ** (intArray.full wt (2 * m) ws)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_38 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((Znth (Znth (top - 1) ks (0 : Int)) cs (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= s)) (PreH12 : (s <= n)) (PreH13 : ((0 : Int) <= total)) (PreH14 : (total <= n)) (PreH15 : ((0 : Int) <= top)) (PreH16 : (top <= n)) (PreH17 : ((0 : Int) <= c0)) (PreH18 : ((0 : Int) <= c1)) (PreH19 : ((c0 + c1) <= n)) (PreH20 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH21 : (((@Zlength Int) (before)) = (n + 1))) (PreH22 : (((@Zlength Int) (ks)) = (n + 1))) (PreH23 : (ColourValues n before)) (PreH24 : (ParityRespected comments before)) (PreH25 : (ColouredClosed comments before)) (PreH26 : (MaxImpostersOn n comments before total)) (PreH27 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v before (0 : Int)) ≠ (-1)))) (PreH28 : ((Znth s before (0 : Int)) = (-1))) (PreH29 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH30 : (ComponentFrontierStrong n comments before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) c0 c1)) (PreH31 : (ForwardStar n m m hs ns ts ws comments)) (PreH32 : (ForwardStarRanges n m hs ns ts ws)) (PreH33 : (top ≠ (0 : Int))) ,
@@ -1070,7 +1255,41 @@ forall (PreH1 : ((Znth (Znth (top - 1) ks (0 : Int)) cs (0 : Int)) ≠ (0 : Int)
   “ ((c1 + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c1 + 1)) ”
 
-noncomputable def solver_safety_wit_33 : Prop :=
+noncomputable def solver_safety_wit_39 : Prop :=
+  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : ((Znth (Znth (top - 1) ks (0 : Int)) cs (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= s)) (PreH12 : (s <= n)) (PreH13 : ((0 : Int) <= total)) (PreH14 : (total <= n)) (PreH15 : ((0 : Int) <= top)) (PreH16 : (top <= n)) (PreH17 : ((0 : Int) <= c0)) (PreH18 : ((0 : Int) <= c1)) (PreH19 : ((c0 + c1) <= n)) (PreH20 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH21 : (((@Zlength Int) (before)) = (n + 1))) (PreH22 : (((@Zlength Int) (ks)) = (n + 1))) (PreH23 : (ColourValues n before)) (PreH24 : (ParityRespected comments before)) (PreH25 : (ColouredClosed comments before)) (PreH26 : (MaxImpostersOn n comments before total)) (PreH27 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v before (0 : Int)) ≠ (-1)))) (PreH28 : ((Znth s before (0 : Int)) = (-1))) (PreH29 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH30 : (ComponentFrontierStrong n comments before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) c0 c1)) (PreH31 : (ForwardStar n m m hs ns ts ws comments)) (PreH32 : (ForwardStarRanges n m hs ns ts ws)) (PreH33 : (top ≠ (0 : Int))) ,
+  (intArray.full color (n + 1) cs)
+  ** (intArray.full stack_ (n + 1) ks)
+  ** ((( &( "u" ) )) # Int |-> ((Znth (top - 1) ks (0 : Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
+  ** ((( &( "comment_v" ) )) # Ptr |-> (comment_v))
+  ** ((( &( "comment_diff" ) )) # Ptr |-> (comment_diff))
+  ** ((( &( "head" ) )) # Ptr |-> (head))
+  ** ((( &( "nxt" ) )) # Ptr |-> (nxt))
+  ** ((( &( "to" ) )) # Ptr |-> («to»))
+  ** ((( &( "wt" ) )) # Ptr |-> (wt))
+  ** ((( &( "color" ) )) # Ptr |-> (color))
+  ** ((( &( "stack_" ) )) # Ptr |-> (stack_))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "top" ) )) # Int |-> ((top - 1)))
+  ** ((( &( "c0" ) )) # Int |-> (c0))
+  ** ((( &( "c1" ) )) # Int |-> (c1))
+  ** (intArray.full comment_u m comment_sources)
+  ** (intArray.full comment_v m comment_targets)
+  ** (intArray.full comment_diff m comment_kinds)
+  ** (intArray.full head (n + 1) hs)
+  ** (intArray.full nxt (2 * m) ns)
+  ** (intArray.full «to» (2 * m) ts)
+  ** (intArray.full wt (2 * m) ws)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_40 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (u : Int) (top : Int) (c0 : Int) (c1 : Int) (e : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= 500000)) (PreH5 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH6 : (((@Zlength Int) (comment_sources)) = m)) (PreH7 : (((@Zlength Int) (comment_targets)) = m)) (PreH8 : (((@Zlength Int) (comment_kinds)) = m)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH10 : (1 <= s)) (PreH11 : (s <= n)) (PreH12 : ((0 : Int) <= total)) (PreH13 : (total <= n)) (PreH14 : (1 <= u)) (PreH15 : (u <= n)) (PreH16 : ((Znth u cs (0 : Int)) = 1)) (PreH17 : ((0 : Int) <= top)) (PreH18 : (top <= n)) (PreH19 : ((0 : Int) <= c0)) (PreH20 : ((0 : Int) <= c1)) (PreH21 : ((c0 + c1) <= n)) (PreH22 : ((-1) <= e)) (PreH23 : (e < (2 * m))) (PreH24 : ((e ≠ (-1)) -> (((((1 <= (Znth e ts (0 : Int))) ∧ ((Znth e ts (0 : Int)) <= n)) ∧ (((Znth e ws (0 : Int)) = (0 : Int)) ∨ ((Znth e ws (0 : Int)) = 1))) ∧ ((-1) <= (Znth e ns (0 : Int)))) ∧ ((Znth e ns (0 : Int)) < (2 * m))))) (PreH25 : (((e ≠ (-1)) ∧ ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) -> (top < n))) (PreH26 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH27 : (((@Zlength Int) (before)) = (n + 1))) (PreH28 : (((@Zlength Int) (ks)) = (n + 1))) (PreH29 : (ColourValues n before)) (PreH30 : (ParityRespected comments before)) (PreH31 : (ColouredClosed comments before)) (PreH32 : (MaxImpostersOn n comments before total)) (PreH33 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH34 : ((Znth s before (0 : Int)) = (-1))) (PreH35 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH36 : (ComponentScanStrong n comments ns before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) u e c0 c1)) (PreH37 : (ForwardStar n m m hs ns ts ws comments)) (PreH38 : (ForwardStarRanges n m hs ns ts ws)) ,
@@ -1104,7 +1323,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (Pr
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def solver_safety_wit_34 : Prop :=
+noncomputable def solver_safety_wit_41 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (u : Int) (top : Int) (c0 : Int) (c1 : Int) (e : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= 500000)) (PreH5 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH6 : (((@Zlength Int) (comment_sources)) = m)) (PreH7 : (((@Zlength Int) (comment_targets)) = m)) (PreH8 : (((@Zlength Int) (comment_kinds)) = m)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH10 : (1 <= s)) (PreH11 : (s <= n)) (PreH12 : ((0 : Int) <= total)) (PreH13 : (total <= n)) (PreH14 : (1 <= u)) (PreH15 : (u <= n)) (PreH16 : ((Znth u cs (0 : Int)) = (0 : Int))) (PreH17 : ((0 : Int) <= top)) (PreH18 : (top <= n)) (PreH19 : ((0 : Int) <= c0)) (PreH20 : ((0 : Int) <= c1)) (PreH21 : ((c0 + c1) <= n)) (PreH22 : ((-1) <= e)) (PreH23 : (e < (2 * m))) (PreH24 : ((e ≠ (-1)) -> (((((1 <= (Znth e ts (0 : Int))) ∧ ((Znth e ts (0 : Int)) <= n)) ∧ (((Znth e ws (0 : Int)) = (0 : Int)) ∨ ((Znth e ws (0 : Int)) = 1))) ∧ ((-1) <= (Znth e ns (0 : Int)))) ∧ ((Znth e ns (0 : Int)) < (2 * m))))) (PreH25 : (((e ≠ (-1)) ∧ ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) -> (top < n))) (PreH26 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH27 : (((@Zlength Int) (before)) = (n + 1))) (PreH28 : (((@Zlength Int) (ks)) = (n + 1))) (PreH29 : (ColourValues n before)) (PreH30 : (ParityRespected comments before)) (PreH31 : (ColouredClosed comments before)) (PreH32 : (MaxImpostersOn n comments before total)) (PreH33 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH34 : ((Znth s before (0 : Int)) = (-1))) (PreH35 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH36 : (ComponentScanStrong n comments ns before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) u e c0 c1)) (PreH37 : (ForwardStar n m m hs ns ts ws comments)) (PreH38 : (ForwardStarRanges n m hs ns ts ws)) ,
@@ -1138,7 +1357,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (Pr
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def solver_safety_wit_35 : Prop :=
+noncomputable def solver_safety_wit_42 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (u : Int) (top : Int) (c0 : Int) (c1 : Int) (e : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= 500000)) (PreH5 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH6 : (((@Zlength Int) (comment_sources)) = m)) (PreH7 : (((@Zlength Int) (comment_targets)) = m)) (PreH8 : (((@Zlength Int) (comment_kinds)) = m)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH10 : (1 <= s)) (PreH11 : (s <= n)) (PreH12 : ((0 : Int) <= total)) (PreH13 : (total <= n)) (PreH14 : (1 <= u)) (PreH15 : (u <= n)) (PreH16 : ((Znth u cs (0 : Int)) = (0 : Int))) (PreH17 : ((0 : Int) <= top)) (PreH18 : (top <= n)) (PreH19 : ((0 : Int) <= c0)) (PreH20 : ((0 : Int) <= c1)) (PreH21 : ((c0 + c1) <= n)) (PreH22 : ((-1) <= e)) (PreH23 : (e < (2 * m))) (PreH24 : ((e ≠ (-1)) -> (((((1 <= (Znth e ts (0 : Int))) ∧ ((Znth e ts (0 : Int)) <= n)) ∧ (((Znth e ws (0 : Int)) = (0 : Int)) ∨ ((Znth e ws (0 : Int)) = 1))) ∧ ((-1) <= (Znth e ns (0 : Int)))) ∧ ((Znth e ns (0 : Int)) < (2 * m))))) (PreH25 : (((e ≠ (-1)) ∧ ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) -> (top < n))) (PreH26 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH27 : (((@Zlength Int) (before)) = (n + 1))) (PreH28 : (((@Zlength Int) (ks)) = (n + 1))) (PreH29 : (ColourValues n before)) (PreH30 : (ParityRespected comments before)) (PreH31 : (ColouredClosed comments before)) (PreH32 : (MaxImpostersOn n comments before total)) (PreH33 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH34 : ((Znth s before (0 : Int)) = (-1))) (PreH35 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH36 : (ComponentScanStrong n comments ns before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) u e c0 c1)) (PreH37 : (ForwardStar n m m hs ns ts ws comments)) (PreH38 : (ForwardStarRanges n m hs ns ts ws)) ,
@@ -1173,7 +1392,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (Pr
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_36 : Prop :=
+noncomputable def solver_safety_wit_43 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (u : Int) (top : Int) (c0 : Int) (c1 : Int) (e : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= 500000)) (PreH5 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH6 : (((@Zlength Int) (comment_sources)) = m)) (PreH7 : (((@Zlength Int) (comment_targets)) = m)) (PreH8 : (((@Zlength Int) (comment_kinds)) = m)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH10 : (1 <= s)) (PreH11 : (s <= n)) (PreH12 : ((0 : Int) <= total)) (PreH13 : (total <= n)) (PreH14 : (1 <= u)) (PreH15 : (u <= n)) (PreH16 : ((Znth u cs (0 : Int)) = 1)) (PreH17 : ((0 : Int) <= top)) (PreH18 : (top <= n)) (PreH19 : ((0 : Int) <= c0)) (PreH20 : ((0 : Int) <= c1)) (PreH21 : ((c0 + c1) <= n)) (PreH22 : ((-1) <= e)) (PreH23 : (e < (2 * m))) (PreH24 : ((e ≠ (-1)) -> (((((1 <= (Znth e ts (0 : Int))) ∧ ((Znth e ts (0 : Int)) <= n)) ∧ (((Znth e ws (0 : Int)) = (0 : Int)) ∨ ((Znth e ws (0 : Int)) = 1))) ∧ ((-1) <= (Znth e ns (0 : Int)))) ∧ ((Znth e ns (0 : Int)) < (2 * m))))) (PreH25 : (((e ≠ (-1)) ∧ ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) -> (top < n))) (PreH26 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH27 : (((@Zlength Int) (before)) = (n + 1))) (PreH28 : (((@Zlength Int) (ks)) = (n + 1))) (PreH29 : (ColourValues n before)) (PreH30 : (ParityRespected comments before)) (PreH31 : (ColouredClosed comments before)) (PreH32 : (MaxImpostersOn n comments before total)) (PreH33 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH34 : ((Znth s before (0 : Int)) = (-1))) (PreH35 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH36 : (ComponentScanStrong n comments ns before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) u e c0 c1)) (PreH37 : (ForwardStar n m m hs ns ts ws comments)) (PreH38 : (ForwardStarRanges n m hs ns ts ws)) ,
@@ -1208,7 +1427,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (Pr
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_44 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (u : Int) (top : Int) (c0 : Int) (c1 : Int) (e : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (e ≠ (-1))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= s)) (PreH12 : (s <= n)) (PreH13 : ((0 : Int) <= total)) (PreH14 : (total <= n)) (PreH15 : (1 <= u)) (PreH16 : (u <= n)) (PreH17 : ((Znth u cs (0 : Int)) = (0 : Int))) (PreH18 : ((0 : Int) <= top)) (PreH19 : (top <= n)) (PreH20 : ((0 : Int) <= c0)) (PreH21 : ((0 : Int) <= c1)) (PreH22 : ((c0 + c1) <= n)) (PreH23 : ((-1) <= e)) (PreH24 : (e < (2 * m))) (PreH25 : ((e ≠ (-1)) -> (((((1 <= (Znth e ts (0 : Int))) ∧ ((Znth e ts (0 : Int)) <= n)) ∧ (((Znth e ws (0 : Int)) = (0 : Int)) ∨ ((Znth e ws (0 : Int)) = 1))) ∧ ((-1) <= (Znth e ns (0 : Int)))) ∧ ((Znth e ns (0 : Int)) < (2 * m))))) (PreH26 : (((e ≠ (-1)) ∧ ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) -> (top < n))) (PreH27 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH28 : (((@Zlength Int) (before)) = (n + 1))) (PreH29 : (((@Zlength Int) (ks)) = (n + 1))) (PreH30 : (ColourValues n before)) (PreH31 : (ParityRespected comments before)) (PreH32 : (ColouredClosed comments before)) (PreH33 : (MaxImpostersOn n comments before total)) (PreH34 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH35 : ((Znth s before (0 : Int)) = (-1))) (PreH36 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH37 : (ComponentScanStrong n comments ns before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) u e c0 c1)) (PreH38 : (ForwardStar n m m hs ns ts ws comments)) (PreH39 : (ForwardStarRanges n m hs ns ts ws)) ,
@@ -1245,7 +1464,7 @@ forall (PreH1 : (e ≠ (-1))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_38 : Prop :=
+noncomputable def solver_safety_wit_45 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (u : Int) (top : Int) (c0 : Int) (c1 : Int) (e : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (e ≠ (-1))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= s)) (PreH12 : (s <= n)) (PreH13 : ((0 : Int) <= total)) (PreH14 : (total <= n)) (PreH15 : (1 <= u)) (PreH16 : (u <= n)) (PreH17 : ((Znth u cs (0 : Int)) = 1)) (PreH18 : ((0 : Int) <= top)) (PreH19 : (top <= n)) (PreH20 : ((0 : Int) <= c0)) (PreH21 : ((0 : Int) <= c1)) (PreH22 : ((c0 + c1) <= n)) (PreH23 : ((-1) <= e)) (PreH24 : (e < (2 * m))) (PreH25 : ((e ≠ (-1)) -> (((((1 <= (Znth e ts (0 : Int))) ∧ ((Znth e ts (0 : Int)) <= n)) ∧ (((Znth e ws (0 : Int)) = (0 : Int)) ∨ ((Znth e ws (0 : Int)) = 1))) ∧ ((-1) <= (Znth e ns (0 : Int)))) ∧ ((Znth e ns (0 : Int)) < (2 * m))))) (PreH26 : (((e ≠ (-1)) ∧ ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) -> (top < n))) (PreH27 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH28 : (((@Zlength Int) (before)) = (n + 1))) (PreH29 : (((@Zlength Int) (ks)) = (n + 1))) (PreH30 : (ColourValues n before)) (PreH31 : (ParityRespected comments before)) (PreH32 : (ColouredClosed comments before)) (PreH33 : (MaxImpostersOn n comments before total)) (PreH34 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH35 : ((Znth s before (0 : Int)) = (-1))) (PreH36 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH37 : (ComponentScanStrong n comments ns before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) u e c0 c1)) (PreH38 : (ForwardStar n m m hs ns ts ws comments)) (PreH39 : (ForwardStarRanges n m hs ns ts ws)) ,
@@ -1282,7 +1501,7 @@ forall (PreH1 : (e ≠ (-1))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_39 : Prop :=
+noncomputable def solver_safety_wit_46 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (u : Int) (top : Int) (c0 : Int) (c1 : Int) (e : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) (PreH2 : (e ≠ (-1))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= n)) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (1 <= u)) (PreH17 : (u <= n)) (PreH18 : ((Znth u cs (0 : Int)) = (0 : Int))) (PreH19 : ((0 : Int) <= top)) (PreH20 : (top <= n)) (PreH21 : ((0 : Int) <= c0)) (PreH22 : ((0 : Int) <= c1)) (PreH23 : ((c0 + c1) <= n)) (PreH24 : ((-1) <= e)) (PreH25 : (e < (2 * m))) (PreH26 : ((e ≠ (-1)) -> (((((1 <= (Znth e ts (0 : Int))) ∧ ((Znth e ts (0 : Int)) <= n)) ∧ (((Znth e ws (0 : Int)) = (0 : Int)) ∨ ((Znth e ws (0 : Int)) = 1))) ∧ ((-1) <= (Znth e ns (0 : Int)))) ∧ ((Znth e ns (0 : Int)) < (2 * m))))) (PreH27 : (((e ≠ (-1)) ∧ ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) -> (top < n))) (PreH28 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH29 : (((@Zlength Int) (before)) = (n + 1))) (PreH30 : (((@Zlength Int) (ks)) = (n + 1))) (PreH31 : (ColourValues n before)) (PreH32 : (ParityRespected comments before)) (PreH33 : (ColouredClosed comments before)) (PreH34 : (MaxImpostersOn n comments before total)) (PreH35 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH36 : ((Znth s before (0 : Int)) = (-1))) (PreH37 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH38 : (ComponentScanStrong n comments ns before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) u e c0 c1)) (PreH39 : (ForwardStar n m m hs ns ts ws comments)) (PreH40 : (ForwardStarRanges n m hs ns ts ws)) ,
@@ -1319,7 +1538,44 @@ forall (PreH1 : ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) (PreH2 
   “ ((top + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (top + 1)) ”
 
-noncomputable def solver_safety_wit_40 : Prop :=
+noncomputable def solver_safety_wit_47 : Prop :=
+  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (u : Int) (top : Int) (c0 : Int) (c1 : Int) (e : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) (PreH2 : (e ≠ (-1))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= n)) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (1 <= u)) (PreH17 : (u <= n)) (PreH18 : ((Znth u cs (0 : Int)) = (0 : Int))) (PreH19 : ((0 : Int) <= top)) (PreH20 : (top <= n)) (PreH21 : ((0 : Int) <= c0)) (PreH22 : ((0 : Int) <= c1)) (PreH23 : ((c0 + c1) <= n)) (PreH24 : ((-1) <= e)) (PreH25 : (e < (2 * m))) (PreH26 : ((e ≠ (-1)) -> (((((1 <= (Znth e ts (0 : Int))) ∧ ((Znth e ts (0 : Int)) <= n)) ∧ (((Znth e ws (0 : Int)) = (0 : Int)) ∨ ((Znth e ws (0 : Int)) = 1))) ∧ ((-1) <= (Znth e ns (0 : Int)))) ∧ ((Znth e ns (0 : Int)) < (2 * m))))) (PreH27 : (((e ≠ (-1)) ∧ ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) -> (top < n))) (PreH28 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH29 : (((@Zlength Int) (before)) = (n + 1))) (PreH30 : (((@Zlength Int) (ks)) = (n + 1))) (PreH31 : (ColourValues n before)) (PreH32 : (ParityRespected comments before)) (PreH33 : (ColouredClosed comments before)) (PreH34 : (MaxImpostersOn n comments before total)) (PreH35 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH36 : ((Znth s before (0 : Int)) = (-1))) (PreH37 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH38 : (ComponentScanStrong n comments ns before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) u e c0 c1)) (PreH39 : (ForwardStar n m m hs ns ts ws comments)) (PreH40 : (ForwardStarRanges n m hs ns ts ws)) ,
+  (intArray.full stack_ (n + 1) ((@replace_Znth Int) (top) ((Znth e ts (0 : Int))) (ks)))
+  ** (intArray.full color (n + 1) ((@replace_Znth Int) ((Znth e ts (0 : Int))) ((Z.lxor (Znth u cs (0 : Int)) (Znth e ws (0 : Int)))) (cs)))
+  ** (intArray.full wt (2 * m) ws)
+  ** ((( &( "want" ) )) # Int |-> ((Z.lxor (Znth u cs (0 : Int)) (Znth e ws (0 : Int)))))
+  ** (intArray.full «to» (2 * m) ts)
+  ** ((( &( "v" ) )) # Int |-> ((Znth e ts (0 : Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
+  ** ((( &( "comment_v" ) )) # Ptr |-> (comment_v))
+  ** ((( &( "comment_diff" ) )) # Ptr |-> (comment_diff))
+  ** ((( &( "head" ) )) # Ptr |-> (head))
+  ** ((( &( "nxt" ) )) # Ptr |-> (nxt))
+  ** ((( &( "to" ) )) # Ptr |-> («to»))
+  ** ((( &( "wt" ) )) # Ptr |-> (wt))
+  ** ((( &( "color" ) )) # Ptr |-> (color))
+  ** ((( &( "stack_" ) )) # Ptr |-> (stack_))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "u" ) )) # Int |-> (u))
+  ** ((( &( "top" ) )) # Int |-> (top))
+  ** ((( &( "c0" ) )) # Int |-> (c0))
+  ** ((( &( "c1" ) )) # Int |-> (c1))
+  ** ((( &( "e" ) )) # Int |-> (e))
+  ** (intArray.full comment_u m comment_sources)
+  ** (intArray.full comment_v m comment_targets)
+  ** (intArray.full comment_diff m comment_kinds)
+  ** (intArray.full head (n + 1) hs)
+  ** (intArray.full nxt (2 * m) ns)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_48 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (u : Int) (top : Int) (c0 : Int) (c1 : Int) (e : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) (PreH2 : (e ≠ (-1))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= n)) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (1 <= u)) (PreH17 : (u <= n)) (PreH18 : ((Znth u cs (0 : Int)) = 1)) (PreH19 : ((0 : Int) <= top)) (PreH20 : (top <= n)) (PreH21 : ((0 : Int) <= c0)) (PreH22 : ((0 : Int) <= c1)) (PreH23 : ((c0 + c1) <= n)) (PreH24 : ((-1) <= e)) (PreH25 : (e < (2 * m))) (PreH26 : ((e ≠ (-1)) -> (((((1 <= (Znth e ts (0 : Int))) ∧ ((Znth e ts (0 : Int)) <= n)) ∧ (((Znth e ws (0 : Int)) = (0 : Int)) ∨ ((Znth e ws (0 : Int)) = 1))) ∧ ((-1) <= (Znth e ns (0 : Int)))) ∧ ((Znth e ns (0 : Int)) < (2 * m))))) (PreH27 : (((e ≠ (-1)) ∧ ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) -> (top < n))) (PreH28 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH29 : (((@Zlength Int) (before)) = (n + 1))) (PreH30 : (((@Zlength Int) (ks)) = (n + 1))) (PreH31 : (ColourValues n before)) (PreH32 : (ParityRespected comments before)) (PreH33 : (ColouredClosed comments before)) (PreH34 : (MaxImpostersOn n comments before total)) (PreH35 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH36 : ((Znth s before (0 : Int)) = (-1))) (PreH37 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH38 : (ComponentScanStrong n comments ns before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) u e c0 c1)) (PreH39 : (ForwardStar n m m hs ns ts ws comments)) (PreH40 : (ForwardStarRanges n m hs ns ts ws)) ,
@@ -1356,7 +1612,44 @@ forall (PreH1 : ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) (PreH2 
   “ ((top + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (top + 1)) ”
 
-noncomputable def solver_safety_wit_41 : Prop :=
+noncomputable def solver_safety_wit_49 : Prop :=
+  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (finished : (List Int)) (s : Int) (total : Int) (u : Int) (top : Int) (c0 : Int) (c1 : Int) (e : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) (PreH2 : (e ≠ (-1))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= n)) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (1 <= u)) (PreH17 : (u <= n)) (PreH18 : ((Znth u cs (0 : Int)) = 1)) (PreH19 : ((0 : Int) <= top)) (PreH20 : (top <= n)) (PreH21 : ((0 : Int) <= c0)) (PreH22 : ((0 : Int) <= c1)) (PreH23 : ((c0 + c1) <= n)) (PreH24 : ((-1) <= e)) (PreH25 : (e < (2 * m))) (PreH26 : ((e ≠ (-1)) -> (((((1 <= (Znth e ts (0 : Int))) ∧ ((Znth e ts (0 : Int)) <= n)) ∧ (((Znth e ws (0 : Int)) = (0 : Int)) ∨ ((Znth e ws (0 : Int)) = 1))) ∧ ((-1) <= (Znth e ns (0 : Int)))) ∧ ((Znth e ns (0 : Int)) < (2 * m))))) (PreH27 : (((e ≠ (-1)) ∧ ((Znth (Znth e ts (0 : Int)) cs (0 : Int)) < (0 : Int))) -> (top < n))) (PreH28 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < top)) -> ((1 <= (Znth j ks (0 : Int))) ∧ ((Znth j ks (0 : Int)) <= n)))) (PreH29 : (((@Zlength Int) (before)) = (n + 1))) (PreH30 : (((@Zlength Int) (ks)) = (n + 1))) (PreH31 : (ColourValues n before)) (PreH32 : (ParityRespected comments before)) (PreH33 : (ColouredClosed comments before)) (PreH34 : (MaxImpostersOn n comments before total)) (PreH35 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH36 : ((Znth s before (0 : Int)) = (-1))) (PreH37 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH38 : (ComponentScanStrong n comments ns before cs finished ((@sublist Int) ((0 : Int)) (top) (ks)) u e c0 c1)) (PreH39 : (ForwardStar n m m hs ns ts ws comments)) (PreH40 : (ForwardStarRanges n m hs ns ts ws)) ,
+  (intArray.full stack_ (n + 1) ((@replace_Znth Int) (top) ((Znth e ts (0 : Int))) (ks)))
+  ** (intArray.full color (n + 1) ((@replace_Znth Int) ((Znth e ts (0 : Int))) ((Z.lxor (Znth u cs (0 : Int)) (Znth e ws (0 : Int)))) (cs)))
+  ** (intArray.full wt (2 * m) ws)
+  ** ((( &( "want" ) )) # Int |-> ((Z.lxor (Znth u cs (0 : Int)) (Znth e ws (0 : Int)))))
+  ** (intArray.full «to» (2 * m) ts)
+  ** ((( &( "v" ) )) # Int |-> ((Znth e ts (0 : Int))))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
+  ** ((( &( "comment_v" ) )) # Ptr |-> (comment_v))
+  ** ((( &( "comment_diff" ) )) # Ptr |-> (comment_diff))
+  ** ((( &( "head" ) )) # Ptr |-> (head))
+  ** ((( &( "nxt" ) )) # Ptr |-> (nxt))
+  ** ((( &( "to" ) )) # Ptr |-> («to»))
+  ** ((( &( "wt" ) )) # Ptr |-> (wt))
+  ** ((( &( "color" ) )) # Ptr |-> (color))
+  ** ((( &( "stack_" ) )) # Ptr |-> (stack_))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** ((( &( "u" ) )) # Int |-> (u))
+  ** ((( &( "top" ) )) # Int |-> (top))
+  ** ((( &( "c0" ) )) # Int |-> (c0))
+  ** ((( &( "c1" ) )) # Int |-> (c1))
+  ** ((( &( "e" ) )) # Int |-> (e))
+  ** (intArray.full comment_u m comment_sources)
+  ** (intArray.full comment_v m comment_targets)
+  ** (intArray.full comment_diff m comment_kinds)
+  ** (intArray.full head (n + 1) hs)
+  ** (intArray.full nxt (2 * m) ns)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_50 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) (e : Int) (u : Int) (v : Int) (want : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= 500000)) (PreH5 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH6 : (1 <= s)) (PreH7 : (s <= n)) (PreH8 : ((0 : Int) <= total)) (PreH9 : (total <= n)) (PreH10 : ((0 : Int) <= top)) (PreH11 : (top <= n)) (PreH12 : ((0 : Int) <= c0)) (PreH13 : ((0 : Int) <= c1)) (PreH14 : ((c0 + c1) <= n)) (PreH15 : ((0 : Int) <= e)) (PreH16 : (e < (2 * m))) (PreH17 : (1 <= u)) (PreH18 : (u <= n)) (PreH19 : (1 <= v)) (PreH20 : (v <= n)) (PreH21 : ((0 : Int) <= want)) (PreH22 : (want <= 1)) (PreH23 : (Spec n comments (-1))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1391,7 +1684,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (Pr
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def solver_safety_wit_42 : Prop :=
+noncomputable def solver_safety_wit_51 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) (e : Int) (u : Int) (v : Int) (want : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= 500000)) (PreH5 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH6 : (1 <= s)) (PreH7 : (s <= n)) (PreH8 : ((0 : Int) <= total)) (PreH9 : (total <= n)) (PreH10 : ((0 : Int) <= top)) (PreH11 : (top <= n)) (PreH12 : ((0 : Int) <= c0)) (PreH13 : ((0 : Int) <= c1)) (PreH14 : ((c0 + c1) <= n)) (PreH15 : ((0 : Int) <= e)) (PreH16 : (e < (2 * m))) (PreH17 : (1 <= u)) (PreH18 : (u <= n)) (PreH19 : (1 <= v)) (PreH20 : (v <= n)) (PreH21 : ((0 : Int) <= want)) (PreH22 : (want <= 1)) (PreH23 : (Spec n comments (-1))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -1427,7 +1720,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (Pr
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_43 : Prop :=
+noncomputable def solver_safety_wit_52 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (vertices : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (c0 <= c1)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= s)) (PreH12 : (s <= n)) (PreH13 : ((0 : Int) <= total)) (PreH14 : (total <= n)) (PreH15 : (top = (0 : Int))) (PreH16 : ((0 : Int) <= c0)) (PreH17 : ((0 : Int) <= c1)) (PreH18 : ((c0 + c1) <= n)) (PreH19 : (((@Zlength Int) (before)) = (n + 1))) (PreH20 : (((@Zlength Int) (ks)) = (n + 1))) (PreH21 : (ColourValues n before)) (PreH22 : (ParityRespected comments before)) (PreH23 : (ColouredClosed comments before)) (PreH24 : (MaxImpostersOn n comments before total)) (PreH25 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH26 : ((Znth s before (0 : Int)) = (-1))) (PreH27 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH28 : (ComponentCompleteStrong n comments before cs vertices c0 c1)) (PreH29 : (ForwardStar n m m hs ns ts ws comments)) (PreH30 : (ForwardStarRanges n m hs ns ts ws)) ,
@@ -1460,7 +1753,7 @@ forall (PreH1 : (c0 <= c1)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : 
   “ ((total + c1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (total + c1)) ”
 
-noncomputable def solver_safety_wit_44 : Prop :=
+noncomputable def solver_safety_wit_53 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (vertices : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (c0 > c1)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= s)) (PreH12 : (s <= n)) (PreH13 : ((0 : Int) <= total)) (PreH14 : (total <= n)) (PreH15 : (top = (0 : Int))) (PreH16 : ((0 : Int) <= c0)) (PreH17 : ((0 : Int) <= c1)) (PreH18 : ((c0 + c1) <= n)) (PreH19 : (((@Zlength Int) (before)) = (n + 1))) (PreH20 : (((@Zlength Int) (ks)) = (n + 1))) (PreH21 : (ColourValues n before)) (PreH22 : (ParityRespected comments before)) (PreH23 : (ColouredClosed comments before)) (PreH24 : (MaxImpostersOn n comments before total)) (PreH25 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH26 : ((Znth s before (0 : Int)) = (-1))) (PreH27 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH28 : (ComponentCompleteStrong n comments before cs vertices c0 c1)) (PreH29 : (ForwardStar n m m hs ns ts ws comments)) (PreH30 : (ForwardStarRanges n m hs ns ts ws)) ,
@@ -1493,7 +1786,7 @@ forall (PreH1 : (c0 > c1)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (
   “ ((total + c0) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (total + c0)) ”
 
-noncomputable def solver_safety_wit_45 : Prop :=
+noncomputable def solver_safety_wit_54 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (vertices : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (c0 > c1)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= s)) (PreH12 : (s <= n)) (PreH13 : ((0 : Int) <= total)) (PreH14 : (total <= n)) (PreH15 : (top = (0 : Int))) (PreH16 : ((0 : Int) <= c0)) (PreH17 : ((0 : Int) <= c1)) (PreH18 : ((c0 + c1) <= n)) (PreH19 : (((@Zlength Int) (before)) = (n + 1))) (PreH20 : (((@Zlength Int) (ks)) = (n + 1))) (PreH21 : (ColourValues n before)) (PreH22 : (ParityRespected comments before)) (PreH23 : (ColouredClosed comments before)) (PreH24 : (MaxImpostersOn n comments before total)) (PreH25 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH26 : ((Znth s before (0 : Int)) = (-1))) (PreH27 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH28 : (ComponentCompleteStrong n comments before cs vertices c0 c1)) (PreH29 : (ForwardStar n m m hs ns ts ws comments)) (PreH30 : (ForwardStarRanges n m hs ns ts ws)) ,
@@ -1523,7 +1816,37 @@ forall (PreH1 : (c0 > c1)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (
   “ ((s + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (s + 1)) ”
 
-noncomputable def solver_safety_wit_46 : Prop :=
+noncomputable def solver_safety_wit_55 : Prop :=
+  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (vertices : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : (c0 > c1)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= s)) (PreH12 : (s <= n)) (PreH13 : ((0 : Int) <= total)) (PreH14 : (total <= n)) (PreH15 : (top = (0 : Int))) (PreH16 : ((0 : Int) <= c0)) (PreH17 : ((0 : Int) <= c1)) (PreH18 : ((c0 + c1) <= n)) (PreH19 : (((@Zlength Int) (before)) = (n + 1))) (PreH20 : (((@Zlength Int) (ks)) = (n + 1))) (PreH21 : (ColourValues n before)) (PreH22 : (ParityRespected comments before)) (PreH23 : (ColouredClosed comments before)) (PreH24 : (MaxImpostersOn n comments before total)) (PreH25 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH26 : ((Znth s before (0 : Int)) = (-1))) (PreH27 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH28 : (ComponentCompleteStrong n comments before cs vertices c0 c1)) (PreH29 : (ForwardStar n m m hs ns ts ws comments)) (PreH30 : (ForwardStarRanges n m hs ns ts ws)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
+  ** ((( &( "comment_v" ) )) # Ptr |-> (comment_v))
+  ** ((( &( "comment_diff" ) )) # Ptr |-> (comment_diff))
+  ** ((( &( "head" ) )) # Ptr |-> (head))
+  ** ((( &( "nxt" ) )) # Ptr |-> (nxt))
+  ** ((( &( "to" ) )) # Ptr |-> («to»))
+  ** ((( &( "wt" ) )) # Ptr |-> (wt))
+  ** ((( &( "color" ) )) # Ptr |-> (color))
+  ** ((( &( "stack_" ) )) # Ptr |-> (stack_))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + c0)))
+  ** (intArray.full comment_u m comment_sources)
+  ** (intArray.full comment_v m comment_targets)
+  ** (intArray.full comment_diff m comment_kinds)
+  ** (intArray.full head (n + 1) hs)
+  ** (intArray.full nxt (2 * m) ns)
+  ** (intArray.full «to» (2 * m) ts)
+  ** (intArray.full wt (2 * m) ws)
+  ** (intArray.full color (n + 1) cs)
+  ** (intArray.full stack_ (n + 1) ks)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_56 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (vertices : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : (c0 <= c1)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= s)) (PreH12 : (s <= n)) (PreH13 : ((0 : Int) <= total)) (PreH14 : (total <= n)) (PreH15 : (top = (0 : Int))) (PreH16 : ((0 : Int) <= c0)) (PreH17 : ((0 : Int) <= c1)) (PreH18 : ((c0 + c1) <= n)) (PreH19 : (((@Zlength Int) (before)) = (n + 1))) (PreH20 : (((@Zlength Int) (ks)) = (n + 1))) (PreH21 : (ColourValues n before)) (PreH22 : (ParityRespected comments before)) (PreH23 : (ColouredClosed comments before)) (PreH24 : (MaxImpostersOn n comments before total)) (PreH25 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH26 : ((Znth s before (0 : Int)) = (-1))) (PreH27 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH28 : (ComponentCompleteStrong n comments before cs vertices c0 c1)) (PreH29 : (ForwardStar n m m hs ns ts ws comments)) (PreH30 : (ForwardStarRanges n m hs ns ts ws)) ,
@@ -1553,7 +1876,37 @@ forall (PreH1 : (c0 <= c1)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : 
   “ ((s + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (s + 1)) ”
 
-noncomputable def solver_safety_wit_47 : Prop :=
+noncomputable def solver_safety_wit_57 : Prop :=
+  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (before : (List Int)) (cs : (List Int)) (ks : (List Int)) (vertices : (List Int)) (s : Int) (total : Int) (top : Int) (c0 : Int) (c1 : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : (c0 <= c1)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 500000)) (PreH6 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH7 : (((@Zlength Int) (comment_sources)) = m)) (PreH8 : (((@Zlength Int) (comment_targets)) = m)) (PreH9 : (((@Zlength Int) (comment_kinds)) = m)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH11 : (1 <= s)) (PreH12 : (s <= n)) (PreH13 : ((0 : Int) <= total)) (PreH14 : (total <= n)) (PreH15 : (top = (0 : Int))) (PreH16 : ((0 : Int) <= c0)) (PreH17 : ((0 : Int) <= c1)) (PreH18 : ((c0 + c1) <= n)) (PreH19 : (((@Zlength Int) (before)) = (n + 1))) (PreH20 : (((@Zlength Int) (ks)) = (n + 1))) (PreH21 : (ColourValues n before)) (PreH22 : (ParityRespected comments before)) (PreH23 : (ColouredClosed comments before)) (PreH24 : (MaxImpostersOn n comments before total)) (PreH25 : forall (v0 : Int), (((1 <= v0) ∧ (v0 < s)) -> ((Znth v0 before (0 : Int)) ≠ (-1)))) (PreH26 : ((Znth s before (0 : Int)) = (-1))) (PreH27 : ((Znth s cs (0 : Int)) ≠ (-1))) (PreH28 : (ComponentCompleteStrong n comments before cs vertices c0 c1)) (PreH29 : (ForwardStar n m m hs ns ts ws comments)) (PreH30 : (ForwardStarRanges n m hs ns ts ws)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
+  ** ((( &( "comment_v" ) )) # Ptr |-> (comment_v))
+  ** ((( &( "comment_diff" ) )) # Ptr |-> (comment_diff))
+  ** ((( &( "head" ) )) # Ptr |-> (head))
+  ** ((( &( "nxt" ) )) # Ptr |-> (nxt))
+  ** ((( &( "to" ) )) # Ptr |-> («to»))
+  ** ((( &( "wt" ) )) # Ptr |-> (wt))
+  ** ((( &( "color" ) )) # Ptr |-> (color))
+  ** ((( &( "stack_" ) )) # Ptr |-> (stack_))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + c1)))
+  ** (intArray.full comment_u m comment_sources)
+  ** (intArray.full comment_v m comment_targets)
+  ** (intArray.full comment_diff m comment_kinds)
+  ** (intArray.full head (n + 1) hs)
+  ** (intArray.full nxt (2 * m) ns)
+  ** (intArray.full «to» (2 * m) ts)
+  ** (intArray.full wt (2 * m) ws)
+  ** (intArray.full color (n + 1) cs)
+  ** (intArray.full stack_ (n + 1) ks)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_58 : Prop :=
   forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((Znth s cs (0 : Int)) >= (0 : Int))) (PreH2 : (s <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= (n + 1))) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (ForwardStar n m m hs ns ts ws comments)) (PreH17 : (ForwardStarRanges n m hs ns ts ws)) (PreH18 : (ColourValues n cs)) (PreH19 : (ParityRespected comments cs)) (PreH20 : (ColouredClosed comments cs)) (PreH21 : (MaxImpostersOn n comments cs total)) (PreH22 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v cs (0 : Int)) ≠ (-1)))) (PreH23 : (((@Zlength Int) (ks)) = (n + 1))) ,
@@ -1582,6 +1935,36 @@ forall (PreH1 : ((Znth s cs (0 : Int)) >= (0 : Int))) (PreH2 : (s <= n)) (PreH3 
 |--
   “ ((s + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (s + 1)) ”
+
+noncomputable def solver_safety_wit_59 : Prop :=
+  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : ((Znth s cs (0 : Int)) >= (0 : Int))) (PreH2 : (s <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= (n + 1))) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (ForwardStar n m m hs ns ts ws comments)) (PreH17 : (ForwardStarRanges n m hs ns ts ws)) (PreH18 : (ColourValues n cs)) (PreH19 : (ParityRespected comments cs)) (PreH20 : (ColouredClosed comments cs)) (PreH21 : (MaxImpostersOn n comments cs total)) (PreH22 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v cs (0 : Int)) ≠ (-1)))) (PreH23 : (((@Zlength Int) (ks)) = (n + 1))) ,
+  (intArray.full color (n + 1) cs)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "comment_u" ) )) # Ptr |-> (comment_u))
+  ** ((( &( "comment_v" ) )) # Ptr |-> (comment_v))
+  ** ((( &( "comment_diff" ) )) # Ptr |-> (comment_diff))
+  ** ((( &( "head" ) )) # Ptr |-> (head))
+  ** ((( &( "nxt" ) )) # Ptr |-> (nxt))
+  ** ((( &( "to" ) )) # Ptr |-> («to»))
+  ** ((( &( "wt" ) )) # Ptr |-> (wt))
+  ** ((( &( "color" ) )) # Ptr |-> (color))
+  ** ((( &( "stack_" ) )) # Ptr |-> (stack_))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** (intArray.full comment_u m comment_sources)
+  ** (intArray.full comment_v m comment_targets)
+  ** (intArray.full comment_diff m comment_kinds)
+  ** (intArray.full head (n + 1) hs)
+  ** (intArray.full nxt (2 * m) ns)
+  ** (intArray.full «to» (2 * m) ts)
+  ** (intArray.full wt (2 * m) ws)
+  ** (intArray.full stack_ (n + 1) ks)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -3430,8 +3813,7 @@ forall (PreH1 : (c0 <= c1)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : 
   ((total + c1) <= n)
 
 noncomputable def solver_entail_wit_14_3 : Prop :=
-  (
-forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) ,
+  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (comment_u : Int) (comment_v : Int) (comment_diff : Int) (head : Int) (nxt : Int) («to» : Int) (wt : Int) (color : Int) (stack_ : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) ,
 forall (__default : ((Int × Int) × Int)),
 forall (PreH1 : ((Znth s cs (0 : Int)) >= (0 : Int))) (PreH2 : (s <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= (n + 1))) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (ForwardStar n m m hs ns ts ws comments)) (PreH17 : (ForwardStarRanges n m hs ns ts ws)) (PreH18 : (ColourValues n cs)) (PreH19 : (ParityRespected comments cs)) (PreH20 : (ColouredClosed comments cs)) (PreH21 : (MaxImpostersOn n comments cs total)) (PreH22 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v cs (0 : Int)) ≠ (-1)))) (PreH23 : (((@Zlength Int) (ks)) = (n + 1))) ,
   (intArray.full color (n + 1) cs)
@@ -3475,22 +3857,6 @@ forall (PreH1 : ((Znth s cs (0 : Int)) >= (0 : Int))) (PreH2 : (s <= n)) (PreH3 
   ** (intArray.full wt (2 * m) ws_2)
   ** (intArray.full color (n + 1) cs_2)
   ** (intArray.full stack_ (n + 1) ks_2)
-) ∨
-(
-forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) ,
-forall (__default : ((Int × Int) × Int)),
-forall (PreH1 : ((Znth s cs (0 : Int)) >= (0 : Int))) (PreH2 : (s <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= (n + 1))) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (ForwardStar n m m hs ns ts ws comments)) (PreH17 : (ForwardStarRanges n m hs ns ts ws)) (PreH18 : (ColourValues n cs)) (PreH19 : (ParityRespected comments cs)) (PreH20 : (ColouredClosed comments cs)) (PreH21 : (MaxImpostersOn n comments cs total)) (PreH22 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v cs (0 : Int)) ≠ (-1)))) (PreH23 : (((@Zlength Int) (ks)) = (n + 1))) ,
-  TT && emp 
-|--
-  “ forall (v : Int), (((1 <= v) ∧ (v < (s + 1))) -> ((Znth v cs (0 : Int)) ≠ (-1))) ”
-  &&  emp
-)
-
-noncomputable def solver_entail_wit_14_3_split_goal_1 : Prop :=
-  forall (comments : (List ((Int × Int) × Int))) (comment_sources : (List Int)) (comment_targets : (List Int)) (comment_kinds : (List Int)) (n : Int) (m : Int) (hs : (List Int)) (ns : (List Int)) (ts : (List Int)) (ws : (List Int)) (cs : (List Int)) (ks : (List Int)) (s : Int) (total : Int) ,
-forall (__default : ((Int × Int) × Int)),
-forall (PreH1 : ((Znth s cs (0 : Int)) >= (0 : Int))) (PreH2 : (s <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 500000)) (PreH7 : (m = ((@Zlength ((Int × Int) × Int)) (comments)))) (PreH8 : (((@Zlength Int) (comment_sources)) = m)) (PreH9 : (((@Zlength Int) (comment_targets)) = m)) (PreH10 : (((@Zlength Int) (comment_kinds)) = m)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < m)) -> (((((((((1 <= (Znth q comment_sources (0 : Int))) ∧ ((Znth q comment_sources (0 : Int)) <= n)) ∧ (1 <= (Znth q comment_targets (0 : Int)))) ∧ ((Znth q comment_targets (0 : Int)) <= n)) ∧ ((Znth q comment_sources (0 : Int)) ≠ (Znth q comment_targets (0 : Int)))) ∧ (((Znth q comment_kinds (0 : Int)) = (0 : Int)) ∨ ((Znth q comment_kinds (0 : Int)) = 1))) ∧ ((Znth q comment_sources (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_targets (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth q comments __default))))))) ∧ ((Znth q comment_kinds (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth q comments __default))))))) (PreH12 : (1 <= s)) (PreH13 : (s <= (n + 1))) (PreH14 : ((0 : Int) <= total)) (PreH15 : (total <= n)) (PreH16 : (ForwardStar n m m hs ns ts ws comments)) (PreH17 : (ForwardStarRanges n m hs ns ts ws)) (PreH18 : (ColourValues n cs)) (PreH19 : (ParityRespected comments cs)) (PreH20 : (ColouredClosed comments cs)) (PreH21 : (MaxImpostersOn n comments cs total)) (PreH22 : forall (v : Int), (((1 <= v) ∧ (v < s)) -> ((Znth v cs (0 : Int)) ≠ (-1)))) (PreH23 : (((@Zlength Int) (ks)) = (n + 1))) ,
-  forall (v : Int), (((1 <= v) ∧ (v < (s + 1))) -> ((Znth v cs (0 : Int)) ≠ (-1)))
 
 noncomputable def solver_entail_wit_15 : Prop :=
   (
@@ -5946,6 +6312,19 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_45 : solver_safety_wit_45
   proof_of_solver_safety_wit_46 : solver_safety_wit_46
   proof_of_solver_safety_wit_47 : solver_safety_wit_47
+  proof_of_solver_safety_wit_48 : solver_safety_wit_48
+  proof_of_solver_safety_wit_49 : solver_safety_wit_49
+  proof_of_solver_safety_wit_50 : solver_safety_wit_50
+  proof_of_solver_safety_wit_51 : solver_safety_wit_51
+  proof_of_solver_safety_wit_52 : solver_safety_wit_52
+  proof_of_solver_safety_wit_53 : solver_safety_wit_53
+  proof_of_solver_safety_wit_54 : solver_safety_wit_54
+  proof_of_solver_safety_wit_55 : solver_safety_wit_55
+  proof_of_solver_safety_wit_56 : solver_safety_wit_56
+  proof_of_solver_safety_wit_57 : solver_safety_wit_57
+  proof_of_solver_safety_wit_58 : solver_safety_wit_58
+  proof_of_solver_safety_wit_59 : solver_safety_wit_59
+  proof_of_solver_entail_wit_14_3 : solver_entail_wit_14_3
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -6008,7 +6387,6 @@ structure VC_Correct : Type where
   proof_of_solver_entail_wit_13 : solver_entail_wit_13
   proof_of_solver_entail_wit_14_1 : solver_entail_wit_14_1
   proof_of_solver_entail_wit_14_2 : solver_entail_wit_14_2
-  proof_of_solver_entail_wit_14_3 : solver_entail_wit_14_3
   proof_of_solver_entail_wit_15 : solver_entail_wit_15
   proof_of_solver_return_wit_1 : solver_return_wit_1
   proof_of_solver_return_wit_2 : solver_return_wit_2

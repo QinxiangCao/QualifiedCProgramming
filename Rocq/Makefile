@@ -19,7 +19,7 @@ RECURSIVE_ROOTS = Common auxlibs compcert_lib sets unifysl \
   StrategyLib fixedpoints MonadLib MaxMinLib GraphLib SumLib listlib stdlib Verification \
   tracelib algorithms
 FLAT_ROOTS = CoreLang SeparationLogic coq-record-update/src
-EXAMPLE_ROOTS = examples/Applications_human examples/LLM_bench \
+EXAMPLE_ROOTS = examples/Applications_human examples/LLM_bench examples/stdlib \
   examples/QCP_demos_LLM examples/QCP_demos_human examples/QCP_demos_tutorial \
   examples/test_code_verify
 CORE_ROOTS = $(RECURSIVE_ROOTS) $(FLAT_ROOTS) flocq/src

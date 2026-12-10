@@ -53,6 +53,12 @@ Proof. Admitted.
 Lemma proof_of_mpn_cmp_safety_wit_7 : mpn_cmp_safety_wit_7.
 Proof. Admitted.
 
+Lemma proof_of_mpn_cmp_safety_wit_8 : mpn_cmp_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_mpn_cmp_safety_wit_9 : mpn_cmp_safety_wit_9.
+Proof. Admitted.
+
 Lemma proof_of_mpn_cmp_partial_solve_wit_1 : mpn_cmp_partial_solve_wit_1.
 Proof. Admitted.
 

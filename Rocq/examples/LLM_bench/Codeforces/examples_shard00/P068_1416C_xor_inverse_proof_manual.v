@@ -865,19 +865,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solve_partial_solve_wit_10_pure_split_goal_3 : solve_partial_solve_wit_10_pure_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || auto).
-  all: dump_pre_spatial.
-  all: intros i Hi; apply PreH35; rewrite <- PreH31; exact Hi.
-Qed.
-
 Lemma proof_of_solve_partial_solve_wit_10_pure : solve_partial_solve_wit_10_pure.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solve_partial_solve_wit_10_pure_split_goal_1.
   - Goal_apply proof_of_solve_partial_solve_wit_10_pure_split_goal_2.
-  - Goal_apply proof_of_solve_partial_solve_wit_10_pure_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_safety_wit_20_split_goal_1 : solver_safety_wit_20_split_goal_1.
@@ -916,17 +908,27 @@ Qed.
 Lemma proof_of_solver_safety_wit_22_split_goal_1 : solver_safety_wit_22_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (signed_Lastnbits_range (1 * 2 ^ b) 32 ltac:(lia)) as HB.
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ b) 32 < 2147483648) in HB.
-  dump_pre_spatial. lia.
+  dump_pre_spatial.
+  rewrite Z.shiftl_mul_pow2 by lia.
+  rewrite Z.mul_1_l.
+  pose proof (Z.pow_pos_nonneg 2 b ltac:(lia) ltac:(lia)) as Hpositive.
+  pose proof (Z.pow_le_mono_r 2 b 29 ltac:(lia) ltac:(lia)) as Hupper.
+  change (2 ^ b <= 536870912) in Hupper.
+  change (-2147483648 <= 2 ^ b) || change (2 ^ b <= 2147483647).
+  lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_22_split_goal_2 : solver_safety_wit_22_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (signed_Lastnbits_range (1 * 2 ^ b) 32 ltac:(lia)) as HB.
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ b) 32 < 2147483648) in HB.
-  dump_pre_spatial. lia.
+  dump_pre_spatial.
+  rewrite Z.shiftl_mul_pow2 by lia.
+  rewrite Z.mul_1_l.
+  pose proof (Z.pow_pos_nonneg 2 b ltac:(lia) ltac:(lia)) as Hpositive.
+  pose proof (Z.pow_le_mono_r 2 b 29 ltac:(lia) ltac:(lia)) as Hupper.
+  change (2 ^ b <= 536870912) in Hupper.
+  change (-2147483648 <= 2 ^ b) || change (2 ^ b <= 2147483647).
+  lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_22_split_goal_3 : solver_safety_wit_22_split_goal_3.
@@ -939,6 +941,11 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
+Lemma proof_of_solver_safety_wit_22_split_goal_5 : solver_safety_wit_22_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
 Lemma proof_of_solver_safety_wit_22 : solver_safety_wit_22.
 Proof.
   aggressive_pre_process.
@@ -946,6 +953,7 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_22_split_goal_2.
   - Goal_apply proof_of_solver_safety_wit_22_split_goal_3.
   - Goal_apply proof_of_solver_safety_wit_22_split_goal_4.
+  - Goal_apply proof_of_solver_safety_wit_22_split_goal_5.
 Qed.
 
 Lemma proof_of_solver_safety_wit_24_split_goal_1 : solver_safety_wit_24_split_goal_1.
@@ -987,17 +995,10 @@ Proof.
 
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  try (match goal with H : forall k : Z, _ |- _ => apply H; lia end).
-Qed.
-
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
@@ -1198,7 +1199,10 @@ Proof.
   Exists a_p tmp_p current tmp_cells costs.
   pose proof (xor_choice_prefix_bounds__solver_choice_loop _ _ _ _ _ Hprefix ltac:(lia)) as [Hinv Hx].
   pose proof (bit_mask_singleton_bounds__solver_choice_loop x b ltac:(lia) Hx) as [Hshift [Hlor Hlorbound]].
-  rewrite Hlor.
+  rewrite Hshift in Hlor, Hlorbound.
+  assert (Hraw : Z.shiftl 1 b = 2 ^ b).
+  { rewrite Z.shiftl_mul_pow2 by lia. apply Z.mul_1_l. }
+  rewrite Hraw, Hlor.
   pose proof (xor_choice_prefix_step_one__solver_choice_loop _ _ _ _ _ Hprefix ltac:(lia) ltac:(unfold CostAt; lia)) as Hnext.
   pose proof (xor_choice_prefix_bounds__solver_choice_loop _ _ _ _ _ Hnext ltac:(lia)) as [Hnewinv Hnewx].
   unfold CostAt in Hnext, Hnewinv.

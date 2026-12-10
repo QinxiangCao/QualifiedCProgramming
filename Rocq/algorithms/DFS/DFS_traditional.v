@@ -1,9 +1,7 @@
 
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith Psatz.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import Classical_Prop List.
 Require Import SetsClass.SetsClass.
 From MonadLib.StateRelMonad Require Import StateRelMonad StateRelHoare.
 Import SetsNotation.

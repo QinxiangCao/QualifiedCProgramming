@@ -5,6 +5,8 @@ description: group-worker 领取 controller 已 claim 的 group_worker_input.md 
 
 # Group Worker 证明
 
+当 handoff 的 backend 为 `isabelle` 时，先完整阅读 [Isabelle 后端约定](../../docs/isabelle-backend.md)；其中的文件、语法和工具约定替代下文 Rocq 专用部分，角色权限和报告合同不变。
+
 ## 角色边界
 
 只以当前 claim/handoff、本 skill 及其链接文档为依据。不读根 `AGENTS.md`、orchestrator 或其他角色 skill，不依赖 parent transcript，不读取或等待 sibling group，不调度其他 group，不执行 merge、parent verify 或 annotation retry。

@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 From ListLib.Base Require Import Positional.
 From SimpleC.EE.Applications_human.convex_hull Require Import Geo_Point_Primitives Point_Order.
 

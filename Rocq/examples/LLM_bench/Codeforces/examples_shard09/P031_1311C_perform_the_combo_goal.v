@@ -3,6 +3,64 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i8; i32;  * i32; i32;  * i64], void)%ctype :=
+  fun F =>
+ALL (text: (@list Z)),
+ALL (tries: (@list Z)),
+HoareFun ([ * i8; i32;  * i32; i32;  * i64], void)%ctype
+  (fun '((_ as s), ((_ as n), ((_ as p), ((_ as m), (_ as cnt))))) =>
+  (“ (2 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < m)) -> ((1 <= (Znth i tries 0)) /\ ((Znth i tries 0) < n))) ”
+  &&  “ (n = ((@Zlength Z) (text))) ”
+  &&  “ (m = ((@Zlength Z) (tries))) ”
+  &&  (CharArray.full s n text )
+  **  (IntArray.full p m tries )
+  **  (Int64Array.undef_full cnt 26 )
+  **  (Int64Array.undef_full ( &( "diff" ) ) (n + 1 ) )))
+  (fun '((_ as s), ((_ as n), ((_ as p), ((_ as m), (_ as cnt))))) (_ : unit) =>
+  (EX (out: (@list Z))  (diff_after: (@list Z)) ,
+  “ (Spec text tries out ) ”
+  &&  “ (((@Zlength Z) (diff_after)) = (n + 1 )) ”
+  &&  (CharArray.full s n text )
+  **  (IntArray.full p m tries )
+  **  (Int64Array.full cnt 26 out )
+  **  (Int64Array.full ( &( "diff" ) ) (n + 1 ) diff_after )))
+  F.
+End solver.
+Module memset.
+Definition default : naive_C_Rules.Spec ([ * void; i32; u32],  * void)%ctype :=
+  fun F =>
+HoareFun ([ * void; i32; u32],  * void)%ctype
+  (fun '((_ as dst), ((_ as c), (_ as n))) =>
+  (“ (0 <= n) ”
+  &&  “ (c = 0) ”
+  &&  “ (aligned_4 dst ) ”
+  &&  (UCharArray.undef_full dst n )))
+  (fun '((_ as dst), ((_ as c), (_ as n))) retval =>
+  (“ (retval = dst) ”
+  &&  “ (aligned_4 dst ) ”
+  &&  (UCharArray.full dst n ((@repeat_Z Z) (0) (n)) )))
+  F.
+End memset.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module memset.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memset" ) ) Specs.memset.default.
+End memset.
+End FnPtrSpec.
+
 (*----- Function memset -----*)
 
 Definition memset_safety_wit_1 :=
@@ -16,6 +74,20 @@ forall (dst: Z) (c: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (c = 0)) (PreH3 : (al
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition memset_safety_wit_2 :=
+forall (dst: Z) (c: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= n)) (PreH3 : (c = 0)) (PreH4 : (aligned_4 dst )) (PreH5 : (0 <= i)) (PreH6 : (i <= n)),
+  (UCharArray.full dst (i + 1 ) ((@app Z) (((@repeat_Z Z) (0) (i))) (((@cons Z) (c) ((@nil Z))))) )
+  **  (UCharArray.undef_seg dst (i + 1 ) n )
+  **  ((( &( "dst" ) )) # Ptr  |-> dst)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "n" ) )) # UInt  |-> n)
+  **  ((( &( "p" ) )) # Ptr  |-> dst)
+  **  ((( &( "i" ) )) # UInt  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition memset_entail_wit_1 :=
@@ -363,6 +435,23 @@ forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z)
 .
 
 Definition solver_safety_wit_13 :=
+forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z)) (i: Z)  (PreH1 : (i < m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (m = ((@Zlength Z) (tries)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (DifferencePrefix tries n i diff_l )) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-i) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= i)))),
+  (Int64Array.full ( &( "diff" ) ) (n + 1 ) ((@replace_Znth Z) ((Znth i tries 0)) (((Znth (Znth i tries 0) ((@replace_Znth Z) (0) (((Znth 0 diff_l 0) + 1 )) (diff_l)) 0) - 1 )) (((@replace_Znth Z) (0) (((Znth 0 diff_l 0) + 1 )) (diff_l)))) )
+  **  (IntArray.full p m tries )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (CharArray.full s n text )
+  **  (Int64Array.undef_full cnt 26 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_14 :=
 forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z)) (i: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (m = ((@Zlength Z) (tries)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (DifferencePrefix tries n i diff_l )) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-i) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= i)))),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -378,7 +467,7 @@ forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_15 :=
 forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z)) (i: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (m = ((@Zlength Z) (tries)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (DifferencePrefix tries n i diff_l )) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-i) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= i)))),
   (Int64Array.full ( &( "diff" ) ) (n + 1 ) diff_l )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -394,7 +483,7 @@ forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z)
   &&  “ ((INT64_MIN) <= ((Znth 0 diff_l 0) + 1 )) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_16 :=
 forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z)) (i: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (m = ((@Zlength Z) (tries)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (DifferencePrefix tries n i diff_l )) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-i) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= i)))),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -410,7 +499,7 @@ forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_17 :=
 forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z)) (i: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (m = ((@Zlength Z) (tries)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (DifferencePrefix tries n i diff_l )) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-i) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= i)))),
   (Int64Array.full ( &( "diff" ) ) (n + 1 ) diff_l )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -426,7 +515,7 @@ forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_18 :=
 forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z))  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (m = ((@Zlength Z) (tries)))) (PreH9 : (DifferenceReady tries n diff_l )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-m) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= (m + 1 ))))) (PreH11 : (aligned_4 cnt )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -442,7 +531,7 @@ forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_19 :=
 forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z))  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (m = ((@Zlength Z) (tries)))) (PreH9 : (DifferenceReady tries n diff_l )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-m) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= (m + 1 ))))) (PreH11 : (aligned_4 cnt )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -458,7 +547,7 @@ forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 26) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_20 :=
 forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z))  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (m = ((@Zlength Z) (tries)))) (PreH9 : (DifferenceReady tries n diff_l )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-m) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= (m + 1 ))))) (PreH11 : (aligned_4 cnt )),
   ((( &( "cover" ) )) # Int64  |->_)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -475,7 +564,7 @@ forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_21 :=
 forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z))  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (m = ((@Zlength Z) (tries)))) (PreH9 : (DifferenceReady tries n diff_l )) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-m) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= (m + 1 ))))) (PreH11 : (aligned_4 cnt )),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "cover" ) )) # Int64  |-> 0)
@@ -493,7 +582,7 @@ forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_22 :=
 forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z)) (out: (@list Z)) (j: Z) (cover: Z)  (PreH1 : (j < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (m = ((@Zlength Z) (tries)))) (PreH10 : (0 <= j)) (PreH11 : (j <= n)) (PreH12 : (DifferenceReady tries n diff_l )) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-m) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= (m + 1 ))))) (PreH14 : (cover = (sum (((@sublist Z) (0) (j) (diff_l)))))) (PreH15 : (0 <= cover)) (PreH16 : (cover <= (m + 1 ))) (PreH17 : (PartialSpec text tries j out )) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> ((0 <= (Znth k out 0)) /\ ((Znth k out 0) <= (j * (m + 1 ) ))))),
   (Int64Array.full ( &( "diff" ) ) (n + 1 ) diff_l )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -511,7 +600,7 @@ forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z)
   &&  “ ((INT64_MIN) <= (cover + (Znth j diff_l 0) )) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_23 :=
 forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z)) (out: (@list Z)) (j: Z) (cover: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (m = ((@Zlength Z) (tries)))) (PreH9 : (0 <= j)) (PreH10 : (j < n)) (PreH11 : (DifferenceReady tries n diff_l )) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-m) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= (m + 1 ))))) (PreH13 : (cover = (sum (((@sublist Z) (0) ((j + 1 )) (diff_l)))))) (PreH14 : (0 <= cover)) (PreH15 : (cover <= (m + 1 ))) (PreH16 : (PartialSpec text tries j out )) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> ((0 <= (Znth k out 0)) /\ ((Znth k out 0) <= (j * (m + 1 ) ))))),
   (CharArray.full s n text )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -529,7 +618,7 @@ forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= ((Znth j text 0) - 97 )) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_24 :=
 forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z)) (out: (@list Z)) (j: Z) (cover: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (m = ((@Zlength Z) (tries)))) (PreH9 : (0 <= j)) (PreH10 : (j < n)) (PreH11 : (DifferenceReady tries n diff_l )) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-m) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= (m + 1 ))))) (PreH13 : (cover = (sum (((@sublist Z) (0) ((j + 1 )) (diff_l)))))) (PreH14 : (0 <= cover)) (PreH15 : (cover <= (m + 1 ))) (PreH16 : (PartialSpec text tries j out )) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> ((0 <= (Znth k out 0)) /\ ((Znth k out 0) <= (j * (m + 1 ) ))))),
   (CharArray.full s n text )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -547,7 +636,7 @@ forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z)
   &&  “ ((INT_MIN) <= 97) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_25 :=
 forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z)) (out: (@list Z)) (j: Z) (cover: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (m = ((@Zlength Z) (tries)))) (PreH9 : (0 <= j)) (PreH10 : (j < n)) (PreH11 : (DifferenceReady tries n diff_l )) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-m) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= (m + 1 ))))) (PreH13 : (cover = (sum (((@sublist Z) (0) ((j + 1 )) (diff_l)))))) (PreH14 : (0 <= cover)) (PreH15 : (cover <= (m + 1 ))) (PreH16 : (PartialSpec text tries j out )) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> ((0 <= (Znth k out 0)) /\ ((Znth k out 0) <= (j * (m + 1 ) ))))),
   (Int64Array.full cnt 26 out )
   **  (CharArray.full s n text )
@@ -565,7 +654,7 @@ forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z)
   &&  “ ((INT64_MIN) <= ((Znth ((Znth j text 0) - 97 ) out 0) + cover )) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_26 :=
 forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z)) (out: (@list Z)) (j: Z) (cover: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (m = ((@Zlength Z) (tries)))) (PreH9 : (0 <= j)) (PreH10 : (j < n)) (PreH11 : (DifferenceReady tries n diff_l )) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-m) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= (m + 1 ))))) (PreH13 : (cover = (sum (((@sublist Z) (0) ((j + 1 )) (diff_l)))))) (PreH14 : (0 <= cover)) (PreH15 : (cover <= (m + 1 ))) (PreH16 : (PartialSpec text tries j out )) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> ((0 <= (Znth k out 0)) /\ ((Znth k out 0) <= (j * (m + 1 ) ))))),
   (Int64Array.full cnt 26 ((@replace_Znth Z) (((Znth j text 0) - 97 )) (((Znth ((Znth j text 0) - 97 ) out 0) + cover )) (out)) )
   **  (CharArray.full s n text )
@@ -581,6 +670,24 @@ forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z)
 |--
   “ ((j + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (j + 1 )) ”
+.
+
+Definition solver_safety_wit_27 :=
+forall (text: (@list Z)) (tries: (@list Z)) (s: Z) (n: Z) (p: Z) (m: Z) (cnt: Z) (diff_l: (@list Z)) (out: (@list Z)) (j: Z) (cover: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((97 <= (Znth k text 0)) /\ ((Znth k text 0) <= 122)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < m)) -> ((1 <= (Znth k tries 0)) /\ ((Znth k tries 0) < n)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (m = ((@Zlength Z) (tries)))) (PreH9 : (0 <= j)) (PreH10 : (j < n)) (PreH11 : (DifferenceReady tries n diff_l )) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < (n + 1 ))) -> (((-m) <= (Znth k diff_l 0)) /\ ((Znth k diff_l 0) <= (m + 1 ))))) (PreH13 : (cover = (sum (((@sublist Z) (0) ((j + 1 )) (diff_l)))))) (PreH14 : (0 <= cover)) (PreH15 : (cover <= (m + 1 ))) (PreH16 : (PartialSpec text tries j out )) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> ((0 <= (Znth k out 0)) /\ ((Znth k out 0) <= (j * (m + 1 ) ))))),
+  (Int64Array.full cnt 26 ((@replace_Znth Z) (((Znth j text 0) - 97 )) (((Znth ((Znth j text 0) - 97 ) out 0) + cover )) (out)) )
+  **  (CharArray.full s n text )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "cnt" ) )) # Ptr  |-> cnt)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "cover" ) )) # Int64  |-> cover)
+  **  (IntArray.full p m tries )
+  **  (Int64Array.full ( &( "diff" ) ) (n + 1 ) diff_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -1449,6 +1556,7 @@ Module Type VC_Correct.
 
 
 Axiom proof_of_memset_safety_wit_1 : memset_safety_wit_1.
+Axiom proof_of_memset_safety_wit_2 : memset_safety_wit_2.
 Axiom proof_of_memset_entail_wit_1 : memset_entail_wit_1.
 Axiom proof_of_memset_entail_wit_2 : memset_entail_wit_2.
 Axiom proof_of_memset_return_wit_1 : memset_return_wit_1.
@@ -1478,6 +1586,8 @@ Axiom proof_of_solver_safety_wit_22 : solver_safety_wit_22.
 Axiom proof_of_solver_safety_wit_23 : solver_safety_wit_23.
 Axiom proof_of_solver_safety_wit_24 : solver_safety_wit_24.
 Axiom proof_of_solver_safety_wit_25 : solver_safety_wit_25.
+Axiom proof_of_solver_safety_wit_26 : solver_safety_wit_26.
+Axiom proof_of_solver_safety_wit_27 : solver_safety_wit_27.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

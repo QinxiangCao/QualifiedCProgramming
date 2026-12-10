@@ -5,7 +5,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_lib.
 Local Open Scope sac.
 
-Lemma proof_of_mergingStones_safety_wit_10_split_goal_1 : mergingStones_safety_wit_10_split_goal_1.
+Lemma proof_of_mergingStones_safety_wit_11_split_goal_1 : mergingStones_safety_wit_11_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
   prop_apply (IntArray.full_Zlength stones n stones_l). Intros_p Hstones.
@@ -18,7 +18,7 @@ Proof.
     replace (i - 0) with i by lia; lia.
 Qed.
 
-Lemma proof_of_mergingStones_safety_wit_10_split_goal_2 : mergingStones_safety_wit_10_split_goal_2.
+Lemma proof_of_mergingStones_safety_wit_11_split_goal_2 : mergingStones_safety_wit_11_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   prop_apply (IntArray.full_Zlength stones n stones_l). Intros_p Hstones.
@@ -31,14 +31,14 @@ Proof.
     replace (i - 0) with i by lia; lia.
 Qed.
 
-Lemma proof_of_mergingStones_safety_wit_10 : mergingStones_safety_wit_10.
+Lemma proof_of_mergingStones_safety_wit_11 : mergingStones_safety_wit_11.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mergingStones_safety_wit_10_split_goal_1.
-  - Goal_apply proof_of_mergingStones_safety_wit_10_split_goal_2.
+  - Goal_apply proof_of_mergingStones_safety_wit_11_split_goal_1.
+  - Goal_apply proof_of_mergingStones_safety_wit_11_split_goal_2.
 Qed.
 
-Lemma proof_of_mergingStones_safety_wit_25_split_goal_1 : mergingStones_safety_wit_25_split_goal_1.
+Lemma proof_of_mergingStones_safety_wit_29_split_goal_1 : mergingStones_safety_wit_29_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
   prop_apply (IntArray.full_Zlength stones n stones_l).
@@ -51,7 +51,7 @@ Proof.
   dump_pre_spatial. try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
 Qed.
 
-Lemma proof_of_mergingStones_safety_wit_25_split_goal_2 : mergingStones_safety_wit_25_split_goal_2.
+Lemma proof_of_mergingStones_safety_wit_29_split_goal_2 : mergingStones_safety_wit_29_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   prop_apply (IntArray.full_Zlength stones n stones_l).
@@ -64,14 +64,14 @@ Proof.
   dump_pre_spatial. try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
 Qed.
 
-Lemma proof_of_mergingStones_safety_wit_25 : mergingStones_safety_wit_25.
+Lemma proof_of_mergingStones_safety_wit_29 : mergingStones_safety_wit_29.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mergingStones_safety_wit_25_split_goal_1.
-  - Goal_apply proof_of_mergingStones_safety_wit_25_split_goal_2.
+  - Goal_apply proof_of_mergingStones_safety_wit_29_split_goal_1.
+  - Goal_apply proof_of_mergingStones_safety_wit_29_split_goal_2.
 Qed.
 
-Lemma proof_of_mergingStones_safety_wit_35_split_goal_1 : mergingStones_safety_wit_35_split_goal_1.
+Lemma proof_of_mergingStones_safety_wit_39_split_goal_1 : mergingStones_safety_wit_39_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
   prop_apply (IntArray.full_Zlength stones n stones_l). Intros_p Hstones.
@@ -85,7 +85,7 @@ Proof.
   dump_pre_spatial; try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
 Qed.
 
-Lemma proof_of_mergingStones_safety_wit_35_split_goal_2 : mergingStones_safety_wit_35_split_goal_2.
+Lemma proof_of_mergingStones_safety_wit_39_split_goal_2 : mergingStones_safety_wit_39_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   prop_apply (IntArray.full_Zlength stones n stones_l). Intros_p Hstones.
@@ -99,14 +99,14 @@ Proof.
   dump_pre_spatial; try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
 Qed.
 
-Lemma proof_of_mergingStones_safety_wit_35 : mergingStones_safety_wit_35.
+Lemma proof_of_mergingStones_safety_wit_39 : mergingStones_safety_wit_39.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mergingStones_safety_wit_35_split_goal_1.
-  - Goal_apply proof_of_mergingStones_safety_wit_35_split_goal_2.
+  - Goal_apply proof_of_mergingStones_safety_wit_39_split_goal_1.
+  - Goal_apply proof_of_mergingStones_safety_wit_39_split_goal_2.
 Qed.
 
-Lemma proof_of_mergingStones_safety_wit_36_split_goal_1 : mergingStones_safety_wit_36_split_goal_1.
+Lemma proof_of_mergingStones_safety_wit_40_split_goal_1 : mergingStones_safety_wit_40_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
   prop_apply (IntArray.full_Zlength stones n stones_l). Intros_p Hstones.
@@ -120,7 +120,7 @@ Proof.
   dump_pre_spatial; try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
 Qed.
 
-Lemma proof_of_mergingStones_safety_wit_36_split_goal_2 : mergingStones_safety_wit_36_split_goal_2.
+Lemma proof_of_mergingStones_safety_wit_40_split_goal_2 : mergingStones_safety_wit_40_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   prop_apply (IntArray.full_Zlength stones n stones_l). Intros_p Hstones.
@@ -134,11 +134,11 @@ Proof.
   dump_pre_spatial; try change INT_MAX with 2147483647; try change INT_MIN with (-2147483648); lia.
 Qed.
 
-Lemma proof_of_mergingStones_safety_wit_36 : mergingStones_safety_wit_36.
+Lemma proof_of_mergingStones_safety_wit_40 : mergingStones_safety_wit_40.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_mergingStones_safety_wit_36_split_goal_1.
-  - Goal_apply proof_of_mergingStones_safety_wit_36_split_goal_2.
+  - Goal_apply proof_of_mergingStones_safety_wit_40_split_goal_1.
+  - Goal_apply proof_of_mergingStones_safety_wit_40_split_goal_2.
 Qed.
 
 Lemma proof_of_mergingStones_entail_wit_3 : mergingStones_entail_wit_3.

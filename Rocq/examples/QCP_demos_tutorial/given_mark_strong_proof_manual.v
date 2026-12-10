@@ -1,0 +1,18 @@
+From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_tutorial Require Import given_mark_strong_goal.
+From SimpleC.EE.QCP_demos_tutorial Require Import given_mark_strong_proof_auto.
+Import naive_C_Rules.
+Local Open Scope sac.
+
+Lemma proof_of_bounded_power_of_two_return_wit_1 : bounded_power_of_two_return_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_given_from_of_two_marked_calls_safety_wit_1_split_goal_1 : given_from_of_two_marked_calls_safety_wit_1_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_given_from_of_two_marked_calls_safety_wit_1_split_goal_2 : given_from_of_two_marked_calls_safety_wit_1_split_goal_2.
+Proof. Abort.
+
+Lemma proof_of_given_from_of_two_marked_calls_safety_wit_1 : given_from_of_two_marked_calls_safety_wit_1.
+Proof. Admitted.
+

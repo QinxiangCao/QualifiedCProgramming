@@ -746,24 +746,26 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
+Lemma verified_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Proof.
-  aggressive_pre_process.
-  intros k Hk.
+  LLM_pre_process ltac:(lia || int_auto).
+  split_pure_spatial.
+  - cancel.
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    intros k Hk.
     destruct (Z.eq_dec k i) as [Heq | Hneq].
-  - subst k.
-      try match goal with H : Znth _ (_ ++ _) _ = _ |- _ => rewrite Znth_app1 in H by lia end.
-      tauto.
-  - match goal with H : forall k : Z, 0 <= k < i -> _ |- _ => apply H; lia end.
+    + subst k. tauto.
+    + match goal with H : forall k : Z, 0 <= k < i -> _ |- _ => apply H; lia end.
 Qed.
 
-Lemma proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.
+Lemma verified_solver_entail_wit_2_2 : solver_entail_wit_2_2.
 Proof.
-  aggressive_pre_process.
-  intros k Hk.
+  LLM_pre_process ltac:(lia || int_auto).
+  split_pure_spatial.
+  - cancel.
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    intros k Hk.
     destruct (Z.eq_dec k i) as [Heq | Hneq].
-  - subst k.
-      try match goal with H : Znth _ (_ ++ _) _ = _ |- _ => rewrite Znth_app1 in H by lia end.
-      tauto.
-  - match goal with H : forall k : Z, 0 <= k < i -> _ |- _ => apply H; lia end.
+    + subst k. tauto.
+    + match goal with H : forall k : Z, 0 <= k < i -> _ |- _ => apply H; lia end.
 Qed.

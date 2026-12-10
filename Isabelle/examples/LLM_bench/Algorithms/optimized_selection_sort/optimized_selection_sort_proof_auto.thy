@@ -1,0 +1,74 @@
+theory optimized_selection_sort_proof_auto
+  imports optimized_selection_sort_goal
+begin
+
+context
+begin
+interpretation rules?: QCP32BE_Rules by unfold_locales
+interpretation vc: optimized_selection_sort_goal.optimized_selection_sort_goal_Operations by unfold_locales
+unbundle qcp_sac
+
+unbundle qcp_integer_notation
+unbundle qcp_c_notation
+unbundle qcp_typed_store
+
+lemma proof_of_optimized_selection_sort_safety_wit_1 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_safety_wit_1"
+  sorry
+
+lemma proof_of_optimized_selection_sort_safety_wit_2 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_safety_wit_2"
+  sorry
+
+lemma proof_of_optimized_selection_sort_safety_wit_3 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_safety_wit_3"
+  sorry
+
+lemma proof_of_optimized_selection_sort_safety_wit_4 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_safety_wit_4"
+  sorry
+
+lemma proof_of_optimized_selection_sort_safety_wit_5 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_safety_wit_5"
+  sorry
+
+lemma proof_of_optimized_selection_sort_safety_wit_6 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_safety_wit_6"
+  sorry
+
+lemma proof_of_optimized_selection_sort_safety_wit_7 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_safety_wit_7"
+  sorry
+
+lemma proof_of_optimized_selection_sort_safety_wit_8 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_safety_wit_8"
+  sorry
+
+lemma proof_of_optimized_selection_sort_safety_wit_9 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_safety_wit_9"
+  sorry
+
+lemma proof_of_optimized_selection_sort_safety_wit_10 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_safety_wit_10"
+  sorry
+
+lemma proof_of_optimized_selection_sort_safety_wit_11 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_safety_wit_11"
+  sorry
+
+lemma proof_of_optimized_selection_sort_safety_wit_12 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_safety_wit_12"
+  sorry
+
+lemma proof_of_optimized_selection_sort_safety_wit_13 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_safety_wit_13"
+  sorry
+
+lemma proof_of_optimized_selection_sort_partial_solve_wit_1 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_partial_solve_wit_1"
+  sorry
+
+lemma proof_of_optimized_selection_sort_partial_solve_wit_2 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_partial_solve_wit_2"
+  sorry
+
+lemma proof_of_optimized_selection_sort_partial_solve_wit_3 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_partial_solve_wit_3"
+  sorry
+
+lemma proof_of_optimized_selection_sort_partial_solve_wit_4 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_partial_solve_wit_4"
+  sorry
+
+lemma proof_of_optimized_selection_sort_partial_solve_wit_5 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_partial_solve_wit_5"
+  sorry
+
+lemma proof_of_optimized_selection_sort_partial_solve_wit_6 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_partial_solve_wit_6"
+  sorry
+
+end
+
+end

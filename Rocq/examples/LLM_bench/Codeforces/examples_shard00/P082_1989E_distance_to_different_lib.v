@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -123,7 +122,7 @@ Definition P082CombinatorialBridge (n k : Z) : Prop :=
     P082ColumnsState n k (k + 1) dp pref ->
     Spec n k (P082FinalExpression k n dp).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 Lemma P082Norm_range : forall x,
   0 <= P082Norm x < P082Modulus.
@@ -4249,7 +4248,7 @@ Proof.
       intros y Hy. apply Hall. right. exact Hy.
 Qed.
 
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Permutation.
 
 Lemma P082Ones_Zlength : forall (A : Type) (xs : list A),
   P082Ones xs = Zlength xs.

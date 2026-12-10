@@ -67,6 +67,30 @@ theorem proof_of_merge_safety_wit_20 : SimpleC.EE.QCP_demos_LLM.int_array_merge_
 theorem proof_of_merge_safety_wit_21 : SimpleC.EE.QCP_demos_LLM.int_array_merge_rel_goal.merge_safety_wit_21 := by
   sorry
 
+theorem proof_of_merge_safety_wit_22 : SimpleC.EE.QCP_demos_LLM.int_array_merge_rel_goal.merge_safety_wit_22 := by
+  sorry
+
+theorem proof_of_merge_safety_wit_23 : SimpleC.EE.QCP_demos_LLM.int_array_merge_rel_goal.merge_safety_wit_23 := by
+  sorry
+
+theorem proof_of_merge_safety_wit_24 : SimpleC.EE.QCP_demos_LLM.int_array_merge_rel_goal.merge_safety_wit_24 := by
+  sorry
+
+theorem proof_of_merge_safety_wit_25 : SimpleC.EE.QCP_demos_LLM.int_array_merge_rel_goal.merge_safety_wit_25 := by
+  sorry
+
+theorem proof_of_merge_safety_wit_26 : SimpleC.EE.QCP_demos_LLM.int_array_merge_rel_goal.merge_safety_wit_26 := by
+  sorry
+
+theorem proof_of_merge_safety_wit_27 : SimpleC.EE.QCP_demos_LLM.int_array_merge_rel_goal.merge_safety_wit_27 := by
+  sorry
+
+theorem proof_of_merge_safety_wit_28 : SimpleC.EE.QCP_demos_LLM.int_array_merge_rel_goal.merge_safety_wit_28 := by
+  sorry
+
+theorem proof_of_merge_safety_wit_29 : SimpleC.EE.QCP_demos_LLM.int_array_merge_rel_goal.merge_safety_wit_29 := by
+  sorry
+
 theorem proof_of_merge_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.int_array_merge_rel_goal.merge_partial_solve_wit_1 := by
   sorry
 

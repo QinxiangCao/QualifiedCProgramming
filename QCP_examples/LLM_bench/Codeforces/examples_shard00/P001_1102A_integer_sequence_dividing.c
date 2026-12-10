@@ -9,6 +9,7 @@
       (Spec : Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P001_1102A_integer_sequence_dividing_lib */
+/*@ Import Isabelle imports P001_1102A_integer_sequence_dividing_lib */
 /* QCP_INSERT_END:P001_1102A_integer_sequence_dividing.support */
 static long long solver(long long n)/* QCP_INSERT_BEGIN:P001_1102A_integer_sequence_dividing.contract */
 

@@ -44,7 +44,7 @@ attribute [local irreducible]
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.undef_full
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.undef_seg
 
-theorem proof_of_sort_safety_wit_17 : sort_safety_wit_17 := by
+theorem proof_of_sort_safety_wit_20 : sort_safety_wit_20 := by
   left
   intro input a_pre n_pre current counts max_value exponent i digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
   prop_apply (intArray.full_Zlength (&("count")) 10 counts)
@@ -54,7 +54,7 @@ theorem proof_of_sort_safety_wit_17 : sort_safety_wit_17 := by
   split_pures <;> dump_pre_spatial
   all_goals simp only [INT_MAX, INT_MIN]; omega
 
-theorem proof_of_sort_safety_wit_21 : sort_safety_wit_21 := by
+theorem proof_of_sort_safety_wit_26 : sort_safety_wit_26 := by
   left
   intro input a_pre n_pre current histogram totals max_value exponent digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   prop_apply (intArray.full_Zlength (&("count")) 10 totals)

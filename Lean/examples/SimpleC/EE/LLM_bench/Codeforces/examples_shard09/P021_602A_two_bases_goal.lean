@@ -123,6 +123,19 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def numeral_value_safety_wit_4 : Prop :=
+  forall (digits : (List Int)) (d : Int) (n : Int) (b : Int) (i : Int) (v : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b)) (PreH5 : (b <= 40)) (PreH6 : (n = ((@Zlength Int) (digits)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k digits (0 : Int))) ∧ ((Znth k digits (0 : Int)) < b)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (v = (numeral (b) (((@sublist Int) ((0 : Int)) (i) (digits)))))) (PreH11 : ((0 : Int) <= v)) (PreH12 : (v <= ((Z.pow (40) (i)) - 1))) ,
+  (intArray.full d n digits)
+  ** ((( &( "d" ) )) # Ptr |-> (d))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "v" ) )) # Int64 |-> (((v * b) + (Znth i digits (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def numeral_value_safety_wit_5 : Prop :=
   (
 forall (digits : (List Int)) (d : Int) (n : Int) (b : Int) (i : Int) (v : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b)) (PreH5 : (b <= 40)) (PreH6 : (n = ((@Zlength Int) (digits)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k digits (0 : Int))) ∧ ((Znth k digits (0 : Int)) < b)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (v = (numeral (b) (((@sublist Int) ((0 : Int)) (i) (digits)))))) (PreH11 : ((0 : Int) <= v)) (PreH12 : (v <= ((Z.pow (40) (i)) - 1))) ,
@@ -150,7 +163,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b
   “ ((-9223372036854775808) <= ((v * b) + (Znth i digits (0 : Int)))) ”
 )
 
-noncomputable def numeral_value_safety_wit_4_split_goal_1 : Prop :=
+noncomputable def numeral_value_safety_wit_5_split_goal_1 : Prop :=
   forall (digits : (List Int)) (d : Int) (n : Int) (b : Int) (i : Int) (v : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b)) (PreH5 : (b <= 40)) (PreH6 : (n = ((@Zlength Int) (digits)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k digits (0 : Int))) ∧ ((Znth k digits (0 : Int)) < b)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (v = (numeral (b) (((@sublist Int) ((0 : Int)) (i) (digits)))))) (PreH11 : ((0 : Int) <= v)) (PreH12 : (v <= ((Z.pow (40) (i)) - 1))) ,
   (intArray.full d n digits)
@@ -162,7 +175,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b
 |--
   “ (((v * b) + (Znth i digits (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def numeral_value_safety_wit_4_split_goal_2 : Prop :=
+noncomputable def numeral_value_safety_wit_5_split_goal_2 : Prop :=
   forall (digits : (List Int)) (d : Int) (n : Int) (b : Int) (i : Int) (v : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b)) (PreH5 : (b <= 40)) (PreH6 : (n = ((@Zlength Int) (digits)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k digits (0 : Int))) ∧ ((Znth k digits (0 : Int)) < b)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (v = (numeral (b) (((@sublist Int) ((0 : Int)) (i) (digits)))))) (PreH11 : ((0 : Int) <= v)) (PreH12 : (v <= ((Z.pow (40) (i)) - 1))) ,
   (intArray.full d n digits)
@@ -174,7 +187,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b
 |--
   “ ((-9223372036854775808) <= ((v * b) + (Znth i digits (0 : Int)))) ”
 
-noncomputable def numeral_value_safety_wit_5 : Prop :=
+noncomputable def numeral_value_safety_wit_6 : Prop :=
   (
 forall (digits : (List Int)) (d : Int) (n : Int) (b : Int) (i : Int) (v : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b)) (PreH5 : (b <= 40)) (PreH6 : (n = ((@Zlength Int) (digits)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k digits (0 : Int))) ∧ ((Znth k digits (0 : Int)) < b)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (v = (numeral (b) (((@sublist Int) ((0 : Int)) (i) (digits)))))) (PreH11 : ((0 : Int) <= v)) (PreH12 : (v <= ((Z.pow (40) (i)) - 1))) ,
@@ -202,7 +215,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b
   “ ((-9223372036854775808) <= (v * b)) ”
 )
 
-noncomputable def numeral_value_safety_wit_5_split_goal_1 : Prop :=
+noncomputable def numeral_value_safety_wit_6_split_goal_1 : Prop :=
   forall (digits : (List Int)) (d : Int) (n : Int) (b : Int) (i : Int) (v : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b)) (PreH5 : (b <= 40)) (PreH6 : (n = ((@Zlength Int) (digits)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k digits (0 : Int))) ∧ ((Znth k digits (0 : Int)) < b)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (v = (numeral (b) (((@sublist Int) ((0 : Int)) (i) (digits)))))) (PreH11 : ((0 : Int) <= v)) (PreH12 : (v <= ((Z.pow (40) (i)) - 1))) ,
   ((( &( "d" ) )) # Ptr |-> (d))
@@ -214,7 +227,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b
 |--
   “ ((v * b) <= 9223372036854775807) ”
 
-noncomputable def numeral_value_safety_wit_5_split_goal_2 : Prop :=
+noncomputable def numeral_value_safety_wit_6_split_goal_2 : Prop :=
   forall (digits : (List Int)) (d : Int) (n : Int) (b : Int) (i : Int) (v : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10)) (PreH4 : (2 <= b)) (PreH5 : (b <= 40)) (PreH6 : (n = ((@Zlength Int) (digits)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k digits (0 : Int))) ∧ ((Znth k digits (0 : Int)) < b)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (v = (numeral (b) (((@sublist Int) ((0 : Int)) (i) (digits)))))) (PreH11 : ((0 : Int) <= v)) (PreH12 : (v <= ((Z.pow (40) (i)) - 1))) ,
   ((( &( "d" ) )) # Ptr |-> (d))
@@ -535,14 +548,15 @@ structure VC_Correct : Type where
   proof_of_numeral_value_safety_wit_1 : numeral_value_safety_wit_1
   proof_of_numeral_value_safety_wit_2 : numeral_value_safety_wit_2
   proof_of_numeral_value_safety_wit_3 : numeral_value_safety_wit_3
+  proof_of_numeral_value_safety_wit_4 : numeral_value_safety_wit_4
   proof_of_numeral_value_partial_solve_wit_1 : numeral_value_partial_solve_wit_1
   proof_of_solver_safety_wit_1 : solver_safety_wit_1
   proof_of_solver_safety_wit_2 : solver_safety_wit_2
   proof_of_solver_safety_wit_3 : solver_safety_wit_3
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
-  proof_of_numeral_value_safety_wit_4 : numeral_value_safety_wit_4
   proof_of_numeral_value_safety_wit_5 : numeral_value_safety_wit_5
+  proof_of_numeral_value_safety_wit_6 : numeral_value_safety_wit_6
   proof_of_numeral_value_entail_wit_1 : numeral_value_entail_wit_1
   proof_of_numeral_value_entail_wit_2 : numeral_value_entail_wit_2
   proof_of_numeral_value_return_wit_1 : numeral_value_return_wit_1

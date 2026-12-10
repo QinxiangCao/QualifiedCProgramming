@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 Definition NextNestedItem (previous next : list Z) : Prop :=
@@ -105,7 +104,7 @@ Proof.
   constructor; [rewrite <- Hx_eq; exact Hx | constructor].
 Qed.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma Forall_Znth__semantic_transitions :
   forall (A : Type) (P : A -> Prop) (values : list A) default i,
     Forall P values ->

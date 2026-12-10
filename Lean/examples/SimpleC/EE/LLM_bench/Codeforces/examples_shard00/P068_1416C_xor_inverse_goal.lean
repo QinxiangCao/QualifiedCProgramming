@@ -2790,7 +2790,6 @@ forall (PreH1 : ((0 : Int) <= l)) (PreH2 : (l <= mid)) (PreH3 : (mid <= r)) (Pre
   ** (intArray.mixed_full tmp_p ((@Zlength Int) (first_after)) first_scratch)
   ** (int64Array2.full ( &( "cost" ) ) 30 2 first_cost)
 |--
-  “ forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (first_after)))) -> (((0 : Int) <= (Znth i first_after (0 : Int))) ∧ ((Znth i first_after (0 : Int)) <= 1000000000))) ” &&
   “ ((((capacity + ((r - l) * (r - l))) + ((bit * ((l + zeros) - l)) * ((l + zeros) - l))) + ((((bit - 1) + 1) * (r - (l + zeros))) * (r - (l + zeros)))) <= 9223372036854775807) ” &&
   “ ((0 : Int) <= ((capacity + ((r - l) * (r - l))) + ((bit * ((l + zeros) - l)) * ((l + zeros) - l)))) ”
 ) ∨
@@ -2813,8 +2812,7 @@ forall (PreH1 : (ones <= 9223372036854775807)) (PreH2 : (zeros <= 92233720368547
   ** (int64Array2.full ( &( "cost" ) ) 30 2 first_cost)
 |--
   “ ((0 : Int) <= ((capacity + ((r - l) * (r - l))) + ((bit * ((l + zeros) - l)) * ((l + zeros) - l)))) ” &&
-  “ ((((capacity + ((r - l) * (r - l))) + ((bit * ((l + zeros) - l)) * ((l + zeros) - l))) + ((((bit - 1) + 1) * (r - (l + zeros))) * (r - (l + zeros)))) <= 9223372036854775807) ” &&
-  “ forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (first_after)))) -> (((0 : Int) <= (Znth i first_after (0 : Int))) ∧ ((Znth i first_after (0 : Int)) <= 1000000000))) ”
+  “ ((((capacity + ((r - l) * (r - l))) + ((bit * ((l + zeros) - l)) * ((l + zeros) - l))) + ((((bit - 1) + 1) * (r - (l + zeros))) * (r - (l + zeros)))) <= 9223372036854775807) ”
 )
 
 noncomputable def solve_partial_solve_wit_10_pure_split_goal_1 : Prop :=
@@ -2856,26 +2854,6 @@ forall (PreH1 : (ones <= 9223372036854775807)) (PreH2 : (zeros <= 92233720368547
   ** (int64Array2.full ( &( "cost" ) ) 30 2 first_cost)
 |--
   “ ((((capacity + ((r - l) * (r - l))) + ((bit * ((l + zeros) - l)) * ((l + zeros) - l))) + ((((bit - 1) + 1) * (r - (l + zeros))) * (r - (l + zeros)))) <= 9223372036854775807) ”
-
-noncomputable def solve_partial_solve_wit_10_pure_split_goal_3 : Prop :=
-  forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (partition_before : (List Int)) (partitioned : (List Int)) (partition_scratch : (List (Option Int))) (counted_costs : (List (List Int))) (first_after : (List Int)) (first_scratch : (List (Option Int))) (first_cost : (List (List Int))) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
-forall (__default : (List Int)),
-forall (__default_2 : (Option Int)),
-forall (PreH1 : (ones <= 9223372036854775807)) (PreH2 : (zeros <= 9223372036854775807)) (PreH3 : (ones >= (-9223372036854775808))) (PreH4 : (zeros >= (-9223372036854775808))) (PreH5 : (p <= INT_MAX)) (PreH6 : (mid <= INT_MAX)) (PreH7 : (bit <= INT_MAX)) (PreH8 : (r <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (p >= INT_MIN)) (PreH11 : (mid >= INT_MIN)) (PreH12 : (bit >= INT_MIN)) (PreH13 : (r >= INT_MIN)) (PreH14 : (l >= INT_MIN)) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l <= mid)) (PreH17 : (mid <= r)) (PreH18 : (r <= n_total)) (PreH19 : (n_total <= 300000)) (PreH20 : (mid = (l + zeros))) (PreH21 : (p = r)) (PreH22 : ((0 : Int) <= bit)) (PreH23 : (bit < 30)) (PreH24 : ((0 : Int) <= capacity)) (PreH25 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH26 : ((-1) <= (bit - 1))) (PreH27 : ((bit - 1) < 30)) (PreH28 : (((@Zlength Int) (partition_before)) = n_total)) (PreH29 : (((@Zlength Int) (partitioned)) = (r - l))) (PreH30 : (((@Zlength (Option Int)) (partition_scratch)) = n_total)) (PreH31 : (((@Zlength Int) (first_after)) = n_total)) (PreH32 : (((@Zlength (Option Int)) (first_scratch)) = n_total)) (PreH33 : (((@Zlength (List Int)) (first_cost)) = 30)) (PreH34 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b first_cost __default))) = 2) ∧ ((0 : Int) <= (Znth (0 : Int) (Znth b first_cost __default) (0 : Int)))) ∧ ((0 : Int) <= (Znth 1 (Znth b first_cost __default) (0 : Int)))))) (PreH35 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k first_after (0 : Int))) ∧ ((Znth k first_after (0 : Int)) <= 1000000000)))) (PreH36 : forall (k : Int), (((l <= k) ∧ (k < r)) -> ((Znth k partition_scratch __default_2) = ((@Option.some Int) ((Znth (k - l) partitioned (0 : Int))))))) (PreH37 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH38 : (StablePartitionPrefix before partition_scratch l r bit r p 1)) (PreH39 : (PartitionCopyBack before partition_before partitioned l r r)) (PreH40 : (SolveEffect partition_before first_after counted_costs first_cost l mid (bit - 1))) (PreH41 : (CostBound first_cost ((capacity + ((r - l) * (r - l))) + ((bit * (mid - l)) * (mid - l))))) ,
-  ((( &( "l" ) )) # Int |-> (l))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "bit" ) )) # Int |-> (bit))
-  ** ((( &( "mid" ) )) # Int |-> (mid))
-  ** ((( &( "zeros" ) )) # Int64 |-> (zeros))
-  ** ((( &( "p" ) )) # Int |-> (p))
-  ** ((( &( "ones" ) )) # Int64 |-> (ones))
-  ** ((( &( "a" ) )) # Ptr |-> (a_p))
-  ** ((( &( "tmp" ) )) # Ptr |-> (tmp_p))
-  ** (intArray.full a_p ((@Zlength Int) (first_after)) first_after)
-  ** (intArray.mixed_full tmp_p ((@Zlength Int) (first_after)) first_scratch)
-  ** (int64Array2.full ( &( "cost" ) ) 30 2 first_cost)
-|--
-  “ forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (first_after)))) -> (((0 : Int) <= (Znth i first_after (0 : Int))) ∧ ((Znth i first_after (0 : Int)) <= 1000000000))) ”
 
 noncomputable def solve_partial_solve_wit_10_aux : Prop :=
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (partition_before : (List Int)) (partitioned : (List Int)) (partition_scratch : (List (Option Int))) (counted_costs : (List (List Int))) (first_after : (List Int)) (first_scratch : (List (Option Int))) (first_cost : (List (List Int))) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
@@ -3517,8 +3495,9 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
   ** ((out_inv) # Int64 |->_)
   ** ((out_x) # Int |->_)
 |--
-  “ ((signed_last_nbits ((1 * (Z.pow (2) (b)))) (32)) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (Z.pow (2) (b)))) (32))) ” &&
+  “ ((Z.shiftl 1 b) <= ((Z.pow (2) (31)) - 1)) ” &&
+  “ ((-(Z.pow (2) (31))) <= (Z.shiftl 1 b)) ” &&
+  “ ((0 : Int) <= 1) ” &&
   “ (b <= 31) ” &&
   “ ((0 : Int) <= b) ”
 ) ∨
@@ -3545,8 +3524,9 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
   ** ((out_inv) # Int64 |->_)
   ** ((out_x) # Int |->_)
 |--
-  “ ((signed_last_nbits ((1 * (Z.pow (2) (b)))) (32)) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (Z.pow (2) (b)))) (32))) ” &&
+  “ ((Z.shiftl 1 b) <= ((Z.pow (2) (31)) - 1)) ” &&
+  “ ((-(Z.pow (2) (31))) <= (Z.shiftl 1 b)) ” &&
+  “ ((0 : Int) <= 1) ” &&
   “ (b <= 31) ” &&
   “ ((0 : Int) <= b) ”
 )
@@ -3574,7 +3554,7 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
   ** ((out_inv) # Int64 |->_)
   ** ((out_x) # Int |->_)
 |--
-  “ ((signed_last_nbits ((1 * (Z.pow (2) (b)))) (32)) <= INT_MAX) ”
+  “ ((Z.shiftl 1 b) <= ((Z.pow (2) (31)) - 1)) ”
 
 noncomputable def solver_safety_wit_22_split_goal_2 : Prop :=
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
@@ -3599,7 +3579,7 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
   ** ((out_inv) # Int64 |->_)
   ** ((out_x) # Int |->_)
 |--
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (Z.pow (2) (b)))) (32))) ”
+  “ ((-(Z.pow (2) (31))) <= (Z.shiftl 1 b)) ”
 
 noncomputable def solver_safety_wit_22_split_goal_3 : Prop :=
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
@@ -3624,9 +3604,34 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
   ** ((out_inv) # Int64 |->_)
   ** ((out_x) # Int |->_)
 |--
-  “ (b <= 31) ”
+  “ ((0 : Int) <= 1) ”
 
 noncomputable def solver_safety_wit_22_split_goal_4 : Prop :=
+  forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
+  ((( &( "input" ) )) # Ptr |-> (input))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out_inv" ) )) # Ptr |-> (out_inv))
+  ** ((( &( "out_x" ) )) # Ptr |-> (out_x))
+  ** ((( &( "b" ) )) # Int |-> (b))
+  ** ((( &( "inv" ) )) # Int64 |-> ((inv + (Znth 1 (Znth b costs __default) (0 : Int)))))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** (intArray.full input n input_values)
+  ** (intArray.full a_p n current)
+  ** (intArray.mixed_full tmp_p n tmp_cells)
+  ** (int64Array2.full ( &( "cost" ) ) b 2 ((@sublist (List Int)) ((0 : Int)) (b) (costs)))
+  ** ((((( &( "cost" ) ) + (b * (sizeof(INT64) * 2))) + ((0 : Int) * sizeof(INT64)))) # Int64 |-> ((Znth (0 : Int) (Znth b costs __default) (0 : Int))))
+  ** ((((( &( "cost" ) ) + (b * (sizeof(INT64) * 2))) + (1 * sizeof(INT64)))) # Int64 |-> ((Znth 1 (Znth b costs __default) (0 : Int))))
+  ** (int64Array2.full (( &( "cost" ) ) + ((b + 1) * (sizeof(INT64) * 2))) ((30 - b) - 1) 2 ((@sublist (List Int)) ((b + 1)) (30) (costs)))
+  ** ((( &( "a" ) )) # Ptr |-> (a_p))
+  ** ((( &( "tmp" ) )) # Ptr |-> (tmp_p))
+  ** ((out_inv) # Int64 |->_)
+  ** ((out_x) # Int |->_)
+|--
+  “ (b <= 31) ”
+
+noncomputable def solver_safety_wit_22_split_goal_5 : Prop :=
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3817,7 +3822,7 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
   ** ((( &( "out_x" ) )) # Ptr |-> (out_x))
   ** ((( &( "b" ) )) # Int |-> (b))
   ** ((( &( "inv" ) )) # Int64 |-> ((inv + (Znth 1 (Znth b costs __default) (0 : Int)))))
-  ** ((( &( "x" ) )) # Int |-> ((Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))))
+  ** ((( &( "x" ) )) # Int |-> ((Z.lor x (Z.shiftl 1 b))))
   ** (intArray.full input n input_values)
   ** (intArray.full a_p n current)
   ** (intArray.mixed_full tmp_p n tmp_cells)
@@ -3843,7 +3848,7 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
   ** ((( &( "out_x" ) )) # Ptr |-> (out_x))
   ** ((( &( "b" ) )) # Int |-> (b))
   ** ((( &( "inv" ) )) # Int64 |-> ((inv + (Znth 1 (Znth b costs __default) (0 : Int)))))
-  ** ((( &( "x" ) )) # Int |-> ((Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))))
+  ** ((( &( "x" ) )) # Int |-> ((Z.lor x (Z.shiftl 1 b))))
   ** (intArray.full input n input_values)
   ** (intArray.full a_p n current)
   ** (intArray.mixed_full tmp_p n tmp_cells)
@@ -3986,8 +3991,7 @@ forall (input_values : (List Int)) (n : Int) (retval : Int) (cells : (List (Opti
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (((@Zlength (Option Int)) (cells_2)) = n)) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (((@Zlength (Option Int)) (cells)) = n)) (PreH5 : (1 <= ((@Zlength Int) (input_values)))) (PreH6 : (((@Zlength Int) (input_values)) <= 300000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i input_values (0 : Int))) ∧ ((Znth i input_values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (input_values)))) ,
   TT && emp 
 |--
-  “ (InputCopyPrefix input_values cells (0 : Int)) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Option Int)) (cells_2)))) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000))) ”
+  “ (InputCopyPrefix input_values cells (0 : Int)) ”
   &&  emp
 )
 
@@ -3995,11 +3999,6 @@ noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
   forall (input_values : (List Int)) (n : Int) (retval : Int) (cells : (List (Option Int))) (retval_2 : Int) (cells_2 : (List (Option Int))) ,
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (((@Zlength (Option Int)) (cells_2)) = n)) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (((@Zlength (Option Int)) (cells)) = n)) (PreH5 : (1 <= ((@Zlength Int) (input_values)))) (PreH6 : (((@Zlength Int) (input_values)) <= 300000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i input_values (0 : Int))) ∧ ((Znth i input_values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (input_values)))) ,
   (InputCopyPrefix input_values cells (0 : Int))
-
-noncomputable def solver_entail_wit_1_split_goal_2 : Prop :=
-  forall (input_values : (List Int)) (n : Int) (retval : Int) (cells : (List (Option Int))) (retval_2 : Int) (cells_2 : (List (Option Int))) ,
-forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (((@Zlength (Option Int)) (cells_2)) = n)) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (((@Zlength (Option Int)) (cells)) = n)) (PreH5 : (1 <= ((@Zlength Int) (input_values)))) (PreH6 : (((@Zlength Int) (input_values)) <= 300000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i input_values (0 : Int))) ∧ ((Znth i input_values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (input_values)))) ,
-  forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Option Int)) (cells_2)))) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))
 
 noncomputable def solver_entail_wit_2 : Prop :=
   (
@@ -4454,13 +4453,13 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
   “ ((b + 1) <= 30) ” &&
   “ ((0 : Int) <= (inv + (Znth 1 (Znth b costs __default) (0 : Int)))) ” &&
   “ ((inv + (Znth 1 (Znth b costs __default) (0 : Int))) <= 90000000000) ” &&
-  “ ((0 : Int) <= (Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))) ” &&
-  “ ((Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32))) < 1073741824) ” &&
+  “ ((0 : Int) <= (Z.lor x (Z.shiftl 1 b))) ” &&
+  “ ((Z.lor x (Z.shiftl 1 b)) < 1073741824) ” &&
   “ (((@Zlength Int) (current_2)) = n) ” &&
   “ (((@Zlength (Option Int)) (tmp_cells_2)) = n) ” &&
   “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000))) ” &&
   “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current_2 (0 : Int))) ∧ ((Znth k current_2 (0 : Int)) <= 1000000000))) ” &&
-  “ (XorChoicePrefix input_values costs_2 (b + 1) (inv + (Znth 1 (Znth b costs __default) (0 : Int))) (Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))) ”
+  “ (XorChoicePrefix input_values costs_2 (b + 1) (inv + (Znth 1 (Znth b costs __default) (0 : Int))) (Z.lor x (Z.shiftl 1 b))) ”
   &&  (intArray.full input n input_values)
   ** (intArray.full a_p_2 n current_2)
   ** (intArray.mixed_full tmp_p_2 n tmp_cells_2)
@@ -4487,13 +4486,13 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) <= 9223372036854775
   “ ((b + 1) <= 30) ” &&
   “ ((0 : Int) <= (inv + (Znth 1 (Znth b costs __default) (0 : Int)))) ” &&
   “ ((inv + (Znth 1 (Znth b costs __default) (0 : Int))) <= 90000000000) ” &&
-  “ ((0 : Int) <= (Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))) ” &&
-  “ ((Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32))) < 1073741824) ” &&
+  “ ((0 : Int) <= (Z.lor x (Z.shiftl 1 b))) ” &&
+  “ ((Z.lor x (Z.shiftl 1 b)) < 1073741824) ” &&
   “ (((@Zlength Int) (current)) = n) ” &&
   “ (((@Zlength (Option Int)) (tmp_cells)) = n) ” &&
   “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000))) ” &&
   “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000))) ” &&
-  “ (XorChoicePrefix input_values costs_2 (b + 1) (inv + (Znth 1 (Znth b costs __default) (0 : Int))) (Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))) ”
+  “ (XorChoicePrefix input_values costs_2 (b + 1) (inv + (Znth 1 (Znth b costs __default) (0 : Int))) (Z.lor x (Z.shiftl 1 b))) ”
   &&  (int64Array2.full ( &( "cost" ) ) 30 2 costs_2)
 )
 

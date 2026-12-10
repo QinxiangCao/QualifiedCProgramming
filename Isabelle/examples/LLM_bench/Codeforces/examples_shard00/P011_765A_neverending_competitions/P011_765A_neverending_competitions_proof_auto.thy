@@ -1,0 +1,23 @@
+theory P011_765A_neverending_competitions_proof_auto
+  imports P011_765A_neverending_competitions_goal "Strategy_array2.array2_strategy_proof" "Strategy_array2_char.array2_char_strategy_proof" "Strategy_array2_ext.array2_ext_strategy_proof"
+begin
+
+context
+begin
+interpretation rules?: QCP32BE_Rules by unfold_locales
+interpretation vc: P011_765A_neverending_competitions_goal.P011_765A_neverending_competitions_goal_Operations by unfold_locales
+unbundle qcp_sac
+
+unbundle qcp_integer_notation
+unbundle qcp_c_notation
+unbundle qcp_typed_store
+
+lemma proof_of_solver_safety_wit_1 [P011_765A_neverending_competitions_goal_vc_proofs]: "vc.solver_safety_wit_1"
+  sorry
+
+lemma proof_of_solver_safety_wit_2 [P011_765A_neverending_competitions_goal_vc_proofs]: "vc.solver_safety_wit_2"
+  sorry
+
+end
+
+end

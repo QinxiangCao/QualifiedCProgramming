@@ -1,0 +1,4 @@
+session QCP_P015_2051C_preparing_for_the_exam = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "SumLib" "MaxMinLib" "AUXLib" "HOL"
+  theories P015_2051C_preparing_for_the_exam_goal P015_2051C_preparing_for_the_exam_proof_auto P015_2051C_preparing_for_the_exam_proof_manual P015_2051C_preparing_for_the_exam_goal_check

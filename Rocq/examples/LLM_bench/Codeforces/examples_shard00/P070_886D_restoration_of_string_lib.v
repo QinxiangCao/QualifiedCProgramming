@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 Import ListNotations.
@@ -195,9 +193,8 @@ Definition SuccessfulTraversal
   CoverageScanState used visited 26 /\
   GoodRestoration given output.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
-From Coq Require Import Lia.
+From Stdlib Require Import Lia Psatz.
+From Stdlib Require Import Lia.
 Lemma repeat_zero_state__initialization_and_row_frame :
   BooleanArray (repeat 0 (Z.to_nat 26)) /\
   AllZero (repeat 0 (Z.to_nat 26)).

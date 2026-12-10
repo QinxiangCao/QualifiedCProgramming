@@ -6,6 +6,751 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.minigmp Require Import gmp_strategy_proof.
 
+Module Specs.
+Module mpz_abs_sub.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], i32)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (m: Z),
+ALL (l: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], i32)%ctype
+  (fun '((_ as r), ((_ as a), (_ as b))) =>
+  ((store_Z a n )
+  **  (store_Z b m )
+  **  (store_Z r l )))
+  (fun '((_ as r), ((_ as a), (_ as b))) retval =>
+  ((store_Z a n )
+  **  (store_Z b m )
+  **  (store_Z_remain_size r ((Zabs (n)) - (Zabs (m)) ) retval )))
+  F.
+End mpz_abs_sub.
+Module mpz_abs_add.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], i32)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (m: Z),
+ALL (l: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], i32)%ctype
+  (fun '((_ as r), ((_ as a), (_ as b))) =>
+  ((store_Z a n )
+  **  (store_Z b m )
+  **  (store_Z r l )))
+  (fun '((_ as r), ((_ as a), (_ as b))) retval =>
+  ((store_Z a n )
+  **  (store_Z b m )
+  **  (store_Z_remain_size r ((Zabs (n)) + (Zabs (m)) ) retval )))
+  F.
+End mpz_abs_add.
+Module mpn_mul_1.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32], u32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
+  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as vl)))) =>
+  (“ (n > 0) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (0 <= vl) ”
+  &&  “ (vl <= UINT_MAX) ”
+  &&  “ (((@Zlength Z) (l)) = n) ”
+  &&  “ (list_within_bound UINT_MOD l ) ”
+  &&  (UIntArray.full up n l )
+  **  (UIntArray.undef_full rp n )))
+  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as vl)))) retval =>
+  (EX (l': (@list Z))  (val': Z) ,
+  “ (((@Zlength Z) (l')) = n) ”
+  &&  “ (list_within_bound UINT_MOD l' ) ”
+  &&  “ ((list_to_Z (UINT_MOD) (l')) = val') ”
+  &&  “ ((val' + (retval * (Z.pow (UINT_MOD) (n)) ) ) = ((list_to_Z (UINT_MOD) (l)) * vl )) ”
+  &&  (UIntArray.full up n l )
+  **  (UIntArray.full rp n l' )))
+  F.
+End mpn_mul_1.
+Module gmp_umul_ppmm.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32; u32; u32], void)%ctype :=
+  fun F =>
+HoareFun ([ * u32;  * u32; u32; u32], void)%ctype
+  (fun '((_ as w0), ((_ as w1), ((_ as u), (_ as v)))) =>
+  (((w0) # UInt  |->_)
+  **  ((w1) # UInt  |->_)))
+  (fun '((_ as w0), ((_ as w1), ((_ as u), (_ as v)))) (_ : unit) =>
+  (EX (w0_value: Z)  (w1_value: Z) ,
+  “ (((w1_value * UINT_MOD ) + w0_value ) = (u * v )) ”
+  &&  ((w0) # UInt  |-> w0_value)
+  **  ((w1) # UInt  |-> w1_value)))
+  F.
+End gmp_umul_ppmm.
+Module mrz_realloc_if.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"; i32],  * u32)%ctype :=
+  fun F =>
+ALL (ptr: Z),
+ALL (old: Z),
+ALL (cap: Z),
+ALL (m: Z),
+HoareFun ([ * struct "__mpz_struct"; i32],  * u32)%ctype
+  (fun '((_ as z), (_ as n)) =>
+  (“ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ (n >= 0) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ ((Zabs (old)) <= cap) ”
+  &&  “ (same_sign m old ) ”
+  &&  (mpd_store_Z_compact UINT_MOD ptr (Zabs (m)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
+  (fun '((_ as z), (_ as n)) retval =>
+  (EX (z__mp_alloc: Z) ,
+  “ (same_sign m old ) ”
+  &&  “ (z__mp_alloc = (Z.max (n) (cap))) ”
+  &&  (mpd_store_Z_compact UINT_MOD retval (Zabs (m)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval (Zabs (old)) (Z.max (n) (cap)) )
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> z__mp_alloc)
+  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)))
+  F.
+End mrz_realloc_if.
+Module mpz_realloc.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"; i32],  * u32)%ctype :=
+  fun F =>
+ALL (ptr: Z),
+ALL (old: Z),
+ALL (cap: Z),
+ALL (n: Z),
+HoareFun ([ * struct "__mpz_struct"; i32],  * u32)%ctype
+  (fun '((_ as r), (_ as size)) =>
+  (“ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (old)) <= cap) ”
+  &&  “ (same_sign n old ) ”
+  &&  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
+  (fun '((_ as r), (_ as size)) retval =>
+  (EX (r__mp_alloc: Z) ,
+  “ (same_sign n old ) ”
+  &&  “ (r__mp_alloc = (Z.max (size) (1))) ”
+  &&  (mpd_store_Z_compact UINT_MOD retval (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval (Zabs (old)) (Z.max (size) (1)) )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)))
+  F.
+End mpz_realloc.
+Module mpz_sub.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (m: Z),
+ALL (l: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as r), ((_ as a), (_ as b))) =>
+  ((store_Z a n )
+  **  (store_Z b m )
+  **  (store_Z r l )))
+  (fun '((_ as r), ((_ as a), (_ as b))) (_ : unit) =>
+  ((store_Z a n )
+  **  (store_Z b m )
+  **  (store_Z r (n - m ) )))
+  F.
+End mpz_sub.
+Module mpz_add.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (m: Z),
+ALL (l: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as r), ((_ as a), (_ as b))) =>
+  ((store_Z a n )
+  **  (store_Z b m )
+  **  (store_Z r l )))
+  (fun '((_ as r), ((_ as a), (_ as b))) (_ : unit) =>
+  ((store_Z a n )
+  **  (store_Z b m )
+  **  (store_Z r (n + m ) )))
+  F.
+End mpz_add.
+Module mpz_swap.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (m: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as u), (_ as v)) =>
+  ((store_Z u n )
+  **  (store_Z v m )))
+  (fun '((_ as u), (_ as v)) (_ : unit) =>
+  ((store_Z u m )
+  **  (store_Z v n )))
+  F.
+End mpz_swap.
+Module mpz_neg.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (m: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as u), (_ as v)) =>
+  ((store_Z u n )
+  **  (store_Z v m )))
+  (fun '((_ as u), (_ as v)) (_ : unit) =>
+  ((store_Z u (-m) )
+  **  (store_Z v m )))
+  F.
+End mpz_neg.
+Module mpz_sgn.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], i32)%ctype :=
+  fun F =>
+ALL (n: Z),
+HoareFun ([ * struct "__mpz_struct"], i32)%ctype
+  (fun u =>
+  ((store_Z u n )))
+  (fun u retval =>
+(orp
+  (“ (n < 0) ”
+  &&  “ (retval = (-1)) ”
+  &&  (store_Z u n ))
+(orp
+  (“ (n = 0) ”
+  &&  “ (retval = 0) ”
+  &&  (store_Z u n ))
+  (“ (n > 0) ”
+  &&  “ (retval = 1) ”
+  &&  (store_Z u n )))))
+  F.
+End mpz_sgn.
+Module mpz_clear.
+Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+HoareFun ([ * struct "__mpz_struct"], void)%ctype
+  (fun r =>
+  ((store_Z r n )))
+  (fun r (_ : unit) =>
+  (EX (size: Z)  (cap: Z)  (ptr: Z) ,
+  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
+  F.
+End mpz_clear.
+Module mpn_sub.
+Definition implementation : naive_C_Rules.Spec ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype :=
+  fun F =>
+ALL (val_a: Z),
+ALL (val_b: Z),
+HoareFun ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) =>
+  (“ (an >= bn) ”
+  &&  “ (an > 0) ”
+  &&  “ (bn >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (UIntArray.undef_full rp an )))
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) retval =>
+  (EX (val_r_out: Z) ,
+  “ ((val_r_out - (retval * (Z.pow (UINT_MOD) (an)) ) ) = (val_a - val_b )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out an )))
+  F.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype :=
+  fun F =>
+ALL (val_a: Z),
+ALL (val_b: Z),
+HoareFun ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) =>
+  (“ (an >= bn) ”
+  &&  “ (an > 0) ”
+  &&  “ (bn >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (UIntArray.undef_full rp an )))
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) retval =>
+  (EX (val_r_out: Z) ,
+  “ ((val_r_out - (retval * (Z.pow (UINT_MOD) (an)) ) ) = (val_a - val_b )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out an )))
+  F.
+End mpn_sub.
+Module mpn_sub_n.
+Definition implementation : naive_C_Rules.Spec ([ * u32;  * u32;  * u32; i32], u32)%ctype :=
+  fun F =>
+ALL (val_a: Z),
+ALL (val_b: Z),
+HoareFun ([ * u32;  * u32;  * u32; i32], u32)%ctype
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) =>
+  (“ (n >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a n )
+  **  (mpd_store_Z UINT_MOD bp val_b n )
+  **  (UIntArray.undef_full rp n )))
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) retval =>
+  (EX (val_r: Z) ,
+  “ ((val_r - (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val_a - val_b )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a n )
+  **  (mpd_store_Z UINT_MOD bp val_b n )
+  **  (mpd_store_Z UINT_MOD rp val_r n )))
+  F.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32;  * u32; i32], u32)%ctype :=
+  fun F =>
+ALL (val_a: Z),
+ALL (val_b: Z),
+HoareFun ([ * u32;  * u32;  * u32; i32], u32)%ctype
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) =>
+  (“ (n >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a n )
+  **  (mpd_store_Z UINT_MOD bp val_b n )
+  **  (UIntArray.undef_full rp n )))
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) retval =>
+  (EX (val_r: Z) ,
+  “ ((val_r - (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val_a - val_b )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a n )
+  **  (mpd_store_Z UINT_MOD bp val_b n )
+  **  (mpd_store_Z UINT_MOD rp val_r n )))
+  F.
+End mpn_sub_n.
+Module mpn_sub_1.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32], u32)%ctype :=
+  fun F =>
+ALL (val: Z),
+HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
+  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) =>
+  (“ (n > 0) ”
+  &&  “ (0 <= b) ”
+  &&  “ (b <= UINT_MAX) ”
+  &&  (mpd_store_Z UINT_MOD ap val n )
+  **  (UIntArray.undef_full rp n )))
+  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) retval =>
+  (EX (val': Z) ,
+  “ ((val' - (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val - b )) ”
+  &&  (mpd_store_Z UINT_MOD ap val n )
+  **  (mpd_store_Z UINT_MOD rp val' n )))
+  F.
+End mpn_sub_1.
+Module mpn_add.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype :=
+  fun F =>
+ALL (val_a: Z),
+ALL (val_b: Z),
+HoareFun ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) =>
+  (“ (an >= bn) ”
+  &&  “ (an >= 0) ”
+  &&  “ (bn >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (UIntArray.undef_full rp an )))
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) retval =>
+  (EX (val_r_out: Z) ,
+  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (an)) ) ) = (val_a + val_b )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a an )
+  **  (mpd_store_Z UINT_MOD bp val_b bn )
+  **  (mpd_store_Z UINT_MOD rp val_r_out an )))
+  F.
+End mpn_add.
+Module mpn_add_n.
+Definition implementation : naive_C_Rules.Spec ([ * u32;  * u32;  * u32; i32], u32)%ctype :=
+  fun F =>
+ALL (val_a: Z),
+ALL (val_b: Z),
+HoareFun ([ * u32;  * u32;  * u32; i32], u32)%ctype
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) =>
+  (“ (n >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a n )
+  **  (mpd_store_Z UINT_MOD bp val_b n )
+  **  (UIntArray.undef_full rp n )))
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) retval =>
+  (EX (val_r_out: Z) ,
+  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val_a + val_b )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a n )
+  **  (mpd_store_Z UINT_MOD bp val_b n )
+  **  (mpd_store_Z UINT_MOD rp val_r_out n )))
+  F.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32;  * u32; i32], u32)%ctype :=
+  fun F =>
+ALL (val_a: Z),
+ALL (val_b: Z),
+HoareFun ([ * u32;  * u32;  * u32; i32], u32)%ctype
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) =>
+  (“ (n >= 0) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a n )
+  **  (mpd_store_Z UINT_MOD bp val_b n )
+  **  (UIntArray.undef_full rp n )))
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) retval =>
+  (EX (val_r_out: Z) ,
+  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val_a + val_b )) ”
+  &&  (mpd_store_Z UINT_MOD ap val_a n )
+  **  (mpd_store_Z UINT_MOD bp val_b n )
+  **  (mpd_store_Z UINT_MOD rp val_r_out n )))
+  F.
+End mpn_add_n.
+Module mpn_add_1.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32], u32)%ctype :=
+  fun F =>
+ALL (val: Z),
+HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
+  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) =>
+  (“ (n > 0) ”
+  &&  “ (0 <= b) ”
+  &&  “ (b <= UINT_MAX) ”
+  &&  (mpd_store_Z UINT_MOD ap val n )
+  **  (UIntArray.undef_full rp n )))
+  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) retval =>
+  (EX (val': Z) ,
+  “ ((val' + (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val + b )) ”
+  &&  (mpd_store_Z UINT_MOD ap val n )
+  **  (mpd_store_Z UINT_MOD rp val' n )))
+  F.
+End mpn_add_1.
+Module mpn_normalized_size.
+Definition default : naive_C_Rules.Spec ([ * u32; i32], i32)%ctype :=
+  fun F =>
+ALL (val: Z),
+HoareFun ([ * u32; i32], i32)%ctype
+  (fun '((_ as xp), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  (mpd_store_Z UINT_MOD xp val n )))
+  (fun '((_ as xp), (_ as n)) retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval <= n) ”
+  &&  (mpd_store_Z_compact UINT_MOD xp val retval )
+  **  (UIntArray.undef_seg xp retval n )))
+  F.
+End mpn_normalized_size.
+Module mpn_cmp4.
+Definition default : naive_C_Rules.Spec ([ * u32; i32;  * u32; i32], i32)%ctype :=
+  fun F =>
+ALL (val1: Z),
+ALL (val2: Z),
+HoareFun ([ * u32; i32;  * u32; i32], i32)%ctype
+  (fun '((_ as ap), ((_ as an), ((_ as bp), (_ as bn)))) =>
+  (“ (an >= 0) ”
+  &&  “ (bn >= 0) ”
+  &&  (mpd_store_Z_compact UINT_MOD ap val1 an )
+  **  (mpd_store_Z_compact UINT_MOD bp val2 bn )))
+  (fun '((_ as ap), ((_ as an), ((_ as bp), (_ as bn)))) retval =>
+(orp
+  (“ (val1 < val2) ”
+  &&  “ (retval = (-1)) ”
+  &&  (mpd_store_Z_compact UINT_MOD ap val1 an )
+  **  (mpd_store_Z_compact UINT_MOD bp val2 bn ))
+(orp
+  (“ (val1 = val2) ”
+  &&  “ (retval = 0) ”
+  &&  (mpd_store_Z_compact UINT_MOD ap val1 an )
+  **  (mpd_store_Z_compact UINT_MOD bp val2 bn ))
+  (“ (val1 > val2) ”
+  &&  “ (retval = 1) ”
+  &&  (mpd_store_Z_compact UINT_MOD ap val1 an )
+  **  (mpd_store_Z_compact UINT_MOD bp val2 bn )))))
+  F.
+End mpn_cmp4.
+Module mpn_cmp.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32; i32], i32)%ctype :=
+  fun F =>
+ALL (val1: Z),
+ALL (val2: Z),
+HoareFun ([ * u32;  * u32; i32], i32)%ctype
+  (fun '((_ as ap), ((_ as bp), (_ as n))) =>
+  (“ (0 <= n) ”
+  &&  (mpd_store_Z_compact UINT_MOD ap val1 n )
+  **  (mpd_store_Z_compact UINT_MOD bp val2 n )))
+  (fun '((_ as ap), ((_ as bp), (_ as n))) retval =>
+(orp
+  (“ (val1 < val2) ”
+  &&  “ (retval = (-1)) ”
+  &&  (mpd_store_Z_compact UINT_MOD ap val1 n )
+  **  (mpd_store_Z_compact UINT_MOD bp val2 n ))
+(orp
+  (“ (val1 = val2) ”
+  &&  “ (retval = 0) ”
+  &&  (mpd_store_Z_compact UINT_MOD ap val1 n )
+  **  (mpd_store_Z_compact UINT_MOD bp val2 n ))
+  (“ (val1 > val2) ”
+  &&  “ (retval = 1) ”
+  &&  (mpd_store_Z_compact UINT_MOD ap val1 n )
+  **  (mpd_store_Z_compact UINT_MOD bp val2 n )))))
+  F.
+End mpn_cmp.
+Module mpn_copyi.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32; i32], void)%ctype :=
+  fun F =>
+ALL (val: Z),
+HoareFun ([ * u32;  * u32; i32], void)%ctype
+  (fun '((_ as d), ((_ as s), (_ as n))) =>
+  ((mpd_store_Z UINT_MOD s val n )
+  **  (UIntArray.undef_full d n )))
+  (fun '((_ as d), ((_ as s), (_ as n))) (_ : unit) =>
+  ((mpd_store_Z UINT_MOD s val n )
+  **  (mpd_store_Z UINT_MOD d val n )))
+  F.
+End mpn_copyi.
+Module gmp_free_limbs.
+Definition default : naive_C_Rules.Spec ([ * u32; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (len: Z),
+HoareFun ([ * u32; i32], void)%ctype
+  (fun '((_ as old), (_ as size)) =>
+  ((mpd_store_Z_compact UINT_MOD old n len )
+  **  (UIntArray.undef_seg old len size )))
+  (fun '((_ as old), (_ as size)) (_ : unit) =>
+  (TT && emp ))
+  F.
+End gmp_free_limbs.
+Module gmp_realloc_limbs.
+Definition default : naive_C_Rules.Spec ([ * u32; i32; i32],  * u32)%ctype :=
+  fun F =>
+ALL (len: Z),
+ALL (n: Z),
+HoareFun ([ * u32; i32; i32],  * u32)%ctype
+  (fun '((_ as old), ((_ as old_size), (_ as size))) =>
+  (“ (old_size >= 0) ”
+  &&  “ (size >= old_size) ”
+  &&  (mpd_store_Z_compact UINT_MOD old n len )
+  **  (UIntArray.undef_seg old len old_size )))
+  (fun '((_ as old), ((_ as old_size), (_ as size))) retval =>
+  ((mpd_store_Z_compact UINT_MOD retval n len )
+  **  (UIntArray.undef_seg retval len size )))
+  F.
+End gmp_realloc_limbs.
+Module gmp_alloc_limbs.
+Definition default : naive_C_Rules.Spec ([i32],  * u32)%ctype :=
+  fun F =>
+HoareFun ([i32],  * u32)%ctype
+  (fun size =>
+  (“ (size >= 0) ”
+  &&  emp))
+  (fun size retval =>
+  ((UIntArray.undef_full retval size )))
+  F.
+End gmp_alloc_limbs.
+Module mpz_srcptr_swap.
+Definition default : naive_C_Rules.Spec ([ *  * struct "__mpz_struct";  *  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (px: Z),
+ALL (py: Z),
+HoareFun ([ *  * struct "__mpz_struct";  *  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as x), (_ as y)) =>
+  (((x) # Ptr  |-> px)
+  **  ((y) # Ptr  |-> py)))
+  (fun '((_ as x), (_ as y)) (_ : unit) =>
+  (((x) # Ptr  |-> py)
+  **  ((y) # Ptr  |-> px)))
+  F.
+End mpz_srcptr_swap.
+Module mp_ptr_swap.
+Definition default : naive_C_Rules.Spec ([ *  * u32;  *  * u32], void)%ctype :=
+  fun F =>
+ALL (px: Z),
+ALL (py: Z),
+HoareFun ([ *  * u32;  *  * u32], void)%ctype
+  (fun '((_ as x), (_ as y)) =>
+  (((x) # Ptr  |-> px)
+  **  ((y) # Ptr  |-> py)))
+  (fun '((_ as x), (_ as y)) (_ : unit) =>
+  (((x) # Ptr  |-> py)
+  **  ((y) # Ptr  |-> px)))
+  F.
+End mp_ptr_swap.
+Module int_swap.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (px: Z),
+ALL (py: Z),
+HoareFun ([ * i32;  * i32], void)%ctype
+  (fun '((_ as x), (_ as y)) =>
+  (((x) # Int  |-> px)
+  **  ((y) # Int  |-> py)))
+  (fun '((_ as x), (_ as y)) (_ : unit) =>
+  (((x) # Int  |-> py)
+  **  ((y) # Int  |-> px)))
+  F.
+End int_swap.
+Module gmp_cmp.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as a), (_ as b)) =>
+  (TT && emp ))
+  (fun '((_ as a), (_ as b)) retval =>
+(orp
+  (“ (a < b) ”
+  &&  “ (retval = (-1)) ”
+  &&  emp)
+(orp
+  (“ (a = b) ”
+  &&  “ (retval = 0) ”
+  &&  emp)
+  (“ (a > b) ”
+  &&  “ (retval = 1) ”
+  &&  emp))))
+  F.
+End gmp_cmp.
+Module gmp_max.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as a), (_ as b)) =>
+  (TT && emp ))
+  (fun '((_ as a), (_ as b)) retval =>
+  (“ (retval = (Z.max (a) (b))) ”
+  &&  emp))
+  F.
+End gmp_max.
+Module gmp_abs.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun x =>
+  (“ (INT_MIN < x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (retval = (Zabs (x))) ”
+  &&  emp))
+  F.
+End gmp_abs.
+End Specs.
+
+Module FnPtrSpec.
+Module mpz_abs_sub.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_abs_sub" ) ) Specs.mpz_abs_sub.default.
+End mpz_abs_sub.
+Module mpz_abs_add.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_abs_add" ) ) Specs.mpz_abs_add.default.
+End mpz_abs_add.
+Module mpn_mul_1.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_mul_1" ) ) Specs.mpn_mul_1.default.
+End mpn_mul_1.
+Module gmp_umul_ppmm.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_umul_ppmm" ) ) Specs.gmp_umul_ppmm.default.
+End gmp_umul_ppmm.
+Module mrz_realloc_if.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mrz_realloc_if" ) ) Specs.mrz_realloc_if.default.
+End mrz_realloc_if.
+Module mpz_realloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_realloc" ) ) Specs.mpz_realloc.default.
+End mpz_realloc.
+Module mpz_sub.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_sub" ) ) Specs.mpz_sub.default.
+End mpz_sub.
+Module mpz_add.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_add" ) ) Specs.mpz_add.default.
+End mpz_add.
+Module mpz_swap.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_swap" ) ) Specs.mpz_swap.default.
+End mpz_swap.
+Module mpz_neg.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_neg" ) ) Specs.mpz_neg.default.
+End mpz_neg.
+Module mpz_sgn.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_sgn" ) ) Specs.mpz_sgn.default.
+End mpz_sgn.
+Module mpz_clear.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_clear" ) ) Specs.mpz_clear.default.
+End mpz_clear.
+Module mpn_sub.
+Definition implementation : Assertion :=
+  func_ptr_spec ( &( "mpn_sub" ) ) Specs.mpn_sub.implementation.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_sub" ) ) Specs.mpn_sub.default.
+End mpn_sub.
+Module mpn_sub_n.
+Definition implementation : Assertion :=
+  func_ptr_spec ( &( "mpn_sub_n" ) ) Specs.mpn_sub_n.implementation.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_sub_n" ) ) Specs.mpn_sub_n.default.
+End mpn_sub_n.
+Module mpn_sub_1.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_sub_1" ) ) Specs.mpn_sub_1.default.
+End mpn_sub_1.
+Module mpn_add.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_add" ) ) Specs.mpn_add.default.
+End mpn_add.
+Module mpn_add_n.
+Definition implementation : Assertion :=
+  func_ptr_spec ( &( "mpn_add_n" ) ) Specs.mpn_add_n.implementation.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_add_n" ) ) Specs.mpn_add_n.default.
+End mpn_add_n.
+Module mpn_add_1.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_add_1" ) ) Specs.mpn_add_1.default.
+End mpn_add_1.
+Module mpn_normalized_size.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_normalized_size" ) ) Specs.mpn_normalized_size.default.
+End mpn_normalized_size.
+Module mpn_cmp4.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_cmp4" ) ) Specs.mpn_cmp4.default.
+End mpn_cmp4.
+Module mpn_cmp.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_cmp" ) ) Specs.mpn_cmp.default.
+End mpn_cmp.
+Module mpn_copyi.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_copyi" ) ) Specs.mpn_copyi.default.
+End mpn_copyi.
+Module gmp_free_limbs.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_free_limbs" ) ) Specs.gmp_free_limbs.default.
+End gmp_free_limbs.
+Module gmp_realloc_limbs.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_realloc_limbs" ) ) Specs.gmp_realloc_limbs.default.
+End gmp_realloc_limbs.
+Module gmp_alloc_limbs.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_alloc_limbs" ) ) Specs.gmp_alloc_limbs.default.
+End gmp_alloc_limbs.
+Module mpz_srcptr_swap.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpz_srcptr_swap" ) ) Specs.mpz_srcptr_swap.default.
+End mpz_srcptr_swap.
+Module mp_ptr_swap.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mp_ptr_swap" ) ) Specs.mp_ptr_swap.default.
+End mp_ptr_swap.
+Module int_swap.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "int_swap" ) ) Specs.int_swap.default.
+End int_swap.
+Module gmp_cmp.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_cmp" ) ) Specs.gmp_cmp.default.
+End gmp_cmp.
+Module gmp_max.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_max" ) ) Specs.gmp_max.default.
+End gmp_max.
+Module gmp_abs.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_abs" ) ) Specs.gmp_abs.default.
+End gmp_abs.
+End FnPtrSpec.
+
 (*----- Function gmp_abs -----*)
 
 Definition gmp_abs_safety_wit_1 :=
@@ -202,6 +947,20 @@ forall (val: Z) (d: Z) (s: Z) (n: Z) (l: (@list Z)) (i: Z)  (PreH1 : (i < n)) (P
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
+Definition mpn_copyi_safety_wit_3 :=
+forall (val: Z) (d: Z) (s: Z) (n: Z) (l: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (((@Zlength Z) (l)) = n)) (PreH5 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH6 : (list_within_bound UINT_MOD l )),
+  (UIntArray.full d (i + 1 ) ((@app Z) (((@sublist Z) (0) (i) (l))) (((@cons Z) ((Znth i l 0)) ((@nil Z))))) )
+  **  (UIntArray.undef_seg d (i + 1 ) n )
+  **  (UIntArray.full s n l )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition mpn_copyi_entail_wit_1 :=
 (
 forall (val: Z) (d: Z) (s: Z) (n: Z) (l: (@list Z))  (PreH1 : (((@Zlength Z) (l)) = n)) (PreH2 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH3 : (list_within_bound UINT_MOD l )),
@@ -375,6 +1134,18 @@ forall (val1: Z) (val2: Z) (ap: Z) (bp: Z) (n: Z) (l1: (@list Z)) (l2: (@list Z)
 .
 
 Definition mpn_cmp_safety_wit_2 :=
+forall (val1: Z) (val2: Z) (ap: Z) (bp: Z) (n: Z) (l1: (@list Z)) (l2: (@list Z))  (PreH1 : ((list_to_Z (UINT_MOD) (l1)) = val1)) (PreH2 : ((last (l1) (1)) >= 1)) (PreH3 : (list_within_bound UINT_MOD l1 )) (PreH4 : ((list_to_Z (UINT_MOD) (l2)) = val2)) (PreH5 : ((last (l2) (1)) >= 1)) (PreH6 : (list_within_bound UINT_MOD l2 )) (PreH7 : (n = ((@Zlength Z) (l1)))) (PreH8 : (n = ((@Zlength Z) (l2)))) (PreH9 : (0 <= n)),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  (UIntArray.full ap n l1 )
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  (UIntArray.full bp n l2 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_cmp_safety_wit_3 :=
 forall (val1: Z) (val2: Z) (ap: Z) (bp: Z) (n: Z) (l1: (@list Z)) (l2: (@list Z)) (n_2: Z)  (PreH1 : ((-1) <= n_2)) (PreH2 : (n_2 < n)) (PreH3 : (((@sublist Z) ((n_2 + 1 )) (n) (l1)) = ((@sublist Z) ((n_2 + 1 )) (n) (l2)))) (PreH4 : ((list_to_Z (UINT_MOD) (l1)) = val1)) (PreH5 : ((last (l1) (1)) >= 1)) (PreH6 : (list_within_bound UINT_MOD l1 )) (PreH7 : ((list_to_Z (UINT_MOD) (l2)) = val2)) (PreH8 : ((last (l2) (1)) >= 1)) (PreH9 : (list_within_bound UINT_MOD l2 )) (PreH10 : (n = ((@Zlength Z) (l1)))) (PreH11 : (n = ((@Zlength Z) (l2)))) (PreH12 : (0 <= n)),
   ((( &( "n" ) )) # Int  |-> n_2)
   **  ((( &( "ap" ) )) # Ptr  |-> ap)
@@ -386,7 +1157,7 @@ forall (val1: Z) (val2: Z) (ap: Z) (bp: Z) (n: Z) (l1: (@list Z)) (l2: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition mpn_cmp_safety_wit_3 :=
+Definition mpn_cmp_safety_wit_4 :=
 forall (val1: Z) (val2: Z) (ap: Z) (bp: Z) (n: Z) (l1: (@list Z)) (l2: (@list Z)) (n_2: Z)  (PreH1 : ((Znth n_2 l1 0) > (Znth n_2 l2 0))) (PreH2 : ((Znth n_2 l1 0) <> (Znth n_2 l2 0))) (PreH3 : (n_2 >= 0)) (PreH4 : ((-1) <= n_2)) (PreH5 : (n_2 < n)) (PreH6 : (((@sublist Z) ((n_2 + 1 )) (n) (l1)) = ((@sublist Z) ((n_2 + 1 )) (n) (l2)))) (PreH7 : ((list_to_Z (UINT_MOD) (l1)) = val1)) (PreH8 : ((last (l1) (1)) >= 1)) (PreH9 : (list_within_bound UINT_MOD l1 )) (PreH10 : ((list_to_Z (UINT_MOD) (l2)) = val2)) (PreH11 : ((last (l2) (1)) >= 1)) (PreH12 : (list_within_bound UINT_MOD l2 )) (PreH13 : (n = ((@Zlength Z) (l1)))) (PreH14 : (n = ((@Zlength Z) (l2)))) (PreH15 : (0 <= n)),
   (UIntArray.full bp n l2 )
   **  (UIntArray.full ap n l1 )
@@ -398,7 +1169,7 @@ forall (val1: Z) (val2: Z) (ap: Z) (bp: Z) (n: Z) (l1: (@list Z)) (l2: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition mpn_cmp_safety_wit_4 :=
+Definition mpn_cmp_safety_wit_5 :=
 forall (val1: Z) (val2: Z) (ap: Z) (bp: Z) (n: Z) (l1: (@list Z)) (l2: (@list Z)) (n_2: Z)  (PreH1 : ((Znth n_2 l1 0) <= (Znth n_2 l2 0))) (PreH2 : ((Znth n_2 l1 0) <> (Znth n_2 l2 0))) (PreH3 : (n_2 >= 0)) (PreH4 : ((-1) <= n_2)) (PreH5 : (n_2 < n)) (PreH6 : (((@sublist Z) ((n_2 + 1 )) (n) (l1)) = ((@sublist Z) ((n_2 + 1 )) (n) (l2)))) (PreH7 : ((list_to_Z (UINT_MOD) (l1)) = val1)) (PreH8 : ((last (l1) (1)) >= 1)) (PreH9 : (list_within_bound UINT_MOD l1 )) (PreH10 : ((list_to_Z (UINT_MOD) (l2)) = val2)) (PreH11 : ((last (l2) (1)) >= 1)) (PreH12 : (list_within_bound UINT_MOD l2 )) (PreH13 : (n = ((@Zlength Z) (l1)))) (PreH14 : (n = ((@Zlength Z) (l2)))) (PreH15 : (0 <= n)),
   (UIntArray.full bp n l2 )
   **  (UIntArray.full ap n l1 )
@@ -409,7 +1180,7 @@ forall (val1: Z) (val2: Z) (ap: Z) (bp: Z) (n: Z) (l1: (@list Z)) (l2: (@list Z)
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition mpn_cmp_safety_wit_5 :=
+Definition mpn_cmp_safety_wit_6 :=
 forall (val1: Z) (val2: Z) (ap: Z) (bp: Z) (n: Z) (l1: (@list Z)) (l2: (@list Z)) (n_2: Z)  (PreH1 : ((Znth n_2 l1 0) <= (Znth n_2 l2 0))) (PreH2 : ((Znth n_2 l1 0) <> (Znth n_2 l2 0))) (PreH3 : (n_2 >= 0)) (PreH4 : ((-1) <= n_2)) (PreH5 : (n_2 < n)) (PreH6 : (((@sublist Z) ((n_2 + 1 )) (n) (l1)) = ((@sublist Z) ((n_2 + 1 )) (n) (l2)))) (PreH7 : ((list_to_Z (UINT_MOD) (l1)) = val1)) (PreH8 : ((last (l1) (1)) >= 1)) (PreH9 : (list_within_bound UINT_MOD l1 )) (PreH10 : ((list_to_Z (UINT_MOD) (l2)) = val2)) (PreH11 : ((last (l2) (1)) >= 1)) (PreH12 : (list_within_bound UINT_MOD l2 )) (PreH13 : (n = ((@Zlength Z) (l1)))) (PreH14 : (n = ((@Zlength Z) (l2)))) (PreH15 : (0 <= n)),
   (UIntArray.full bp n l2 )
   **  (UIntArray.full ap n l1 )
@@ -421,7 +1192,7 @@ forall (val1: Z) (val2: Z) (ap: Z) (bp: Z) (n: Z) (l1: (@list Z)) (l2: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition mpn_cmp_safety_wit_6 :=
+Definition mpn_cmp_safety_wit_7 :=
 forall (val1: Z) (val2: Z) (ap: Z) (bp: Z) (n: Z) (l1: (@list Z)) (l2: (@list Z)) (n_2: Z)  (PreH1 : ((Znth n_2 l1 0) = (Znth n_2 l2 0))) (PreH2 : (n_2 >= 0)) (PreH3 : ((-1) <= n_2)) (PreH4 : (n_2 < n)) (PreH5 : (((@sublist Z) ((n_2 + 1 )) (n) (l1)) = ((@sublist Z) ((n_2 + 1 )) (n) (l2)))) (PreH6 : ((list_to_Z (UINT_MOD) (l1)) = val1)) (PreH7 : ((last (l1) (1)) >= 1)) (PreH8 : (list_within_bound UINT_MOD l1 )) (PreH9 : ((list_to_Z (UINT_MOD) (l2)) = val2)) (PreH10 : ((last (l2) (1)) >= 1)) (PreH11 : (list_within_bound UINT_MOD l2 )) (PreH12 : (n = ((@Zlength Z) (l1)))) (PreH13 : (n = ((@Zlength Z) (l2)))) (PreH14 : (0 <= n)),
   (UIntArray.full bp n l2 )
   **  (UIntArray.full ap n l1 )
@@ -433,7 +1204,19 @@ forall (val1: Z) (val2: Z) (ap: Z) (bp: Z) (n: Z) (l1: (@list Z)) (l2: (@list Z)
   &&  “ ((INT_MIN) <= (n_2 - 1 )) ”
 .
 
-Definition mpn_cmp_safety_wit_7 :=
+Definition mpn_cmp_safety_wit_8 :=
+forall (val1: Z) (val2: Z) (ap: Z) (bp: Z) (n: Z) (l1: (@list Z)) (l2: (@list Z)) (n_2: Z)  (PreH1 : ((Znth n_2 l1 0) = (Znth n_2 l2 0))) (PreH2 : (n_2 >= 0)) (PreH3 : ((-1) <= n_2)) (PreH4 : (n_2 < n)) (PreH5 : (((@sublist Z) ((n_2 + 1 )) (n) (l1)) = ((@sublist Z) ((n_2 + 1 )) (n) (l2)))) (PreH6 : ((list_to_Z (UINT_MOD) (l1)) = val1)) (PreH7 : ((last (l1) (1)) >= 1)) (PreH8 : (list_within_bound UINT_MOD l1 )) (PreH9 : ((list_to_Z (UINT_MOD) (l2)) = val2)) (PreH10 : ((last (l2) (1)) >= 1)) (PreH11 : (list_within_bound UINT_MOD l2 )) (PreH12 : (n = ((@Zlength Z) (l1)))) (PreH13 : (n = ((@Zlength Z) (l2)))) (PreH14 : (0 <= n)),
+  (UIntArray.full bp n l2 )
+  **  (UIntArray.full ap n l1 )
+  **  ((( &( "n" ) )) # Int  |-> n_2)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_cmp_safety_wit_9 :=
 forall (val1: Z) (val2: Z) (ap: Z) (bp: Z) (n: Z) (l1: (@list Z)) (l2: (@list Z)) (n_2: Z)  (PreH1 : (n_2 < 0)) (PreH2 : ((-1) <= n_2)) (PreH3 : (n_2 < n)) (PreH4 : (((@sublist Z) ((n_2 + 1 )) (n) (l1)) = ((@sublist Z) ((n_2 + 1 )) (n) (l2)))) (PreH5 : ((list_to_Z (UINT_MOD) (l1)) = val1)) (PreH6 : ((last (l1) (1)) >= 1)) (PreH7 : (list_within_bound UINT_MOD l1 )) (PreH8 : ((list_to_Z (UINT_MOD) (l2)) = val2)) (PreH9 : ((last (l2) (1)) >= 1)) (PreH10 : (list_within_bound UINT_MOD l2 )) (PreH11 : (n = ((@Zlength Z) (l1)))) (PreH12 : (n = ((@Zlength Z) (l2)))) (PreH13 : (0 <= n)),
   ((( &( "n" ) )) # Int  |-> n_2)
   **  ((( &( "ap" ) )) # Ptr  |-> ap)
@@ -1012,6 +1795,17 @@ forall (val: Z) (xp: Z) (n: Z) (l: (@list Z)) (n_2: Z)  (PreH1 : ((Znth (n_2 - 1
   &&  “ ((INT_MIN) <= (n_2 - 1 )) ”
 .
 
+Definition mpn_normalized_size_safety_wit_6 :=
+forall (val: Z) (xp: Z) (n: Z) (l: (@list Z)) (n_2: Z)  (PreH1 : ((Znth (n_2 - 1 ) ((@sublist Z) (0) (n_2) (l)) 0) = 0)) (PreH2 : (n_2 > 0)) (PreH3 : (n_2 >= 0)) (PreH4 : (n_2 <= n)) (PreH5 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (n_2) (l)))) = val)) (PreH6 : (n <= INT_MAX)) (PreH7 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH8 : (list_within_bound UINT_MOD l )) (PreH9 : (((@Zlength Z) (l)) = n)) (PreH10 : (0 <= n)),
+  (UIntArray.full xp n_2 ((@sublist Z) (0) (n_2) (l)) )
+  **  ((( &( "n" ) )) # Int  |-> n_2)
+  **  (UIntArray.undef_seg xp n_2 n )
+  **  ((( &( "xp" ) )) # Ptr  |-> xp)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition mpn_normalized_size_entail_wit_1 :=
 forall (val: Z) (xp: Z) (n: Z) (l: (@list Z))  (PreH1 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH2 : (list_within_bound UINT_MOD l )) (PreH3 : (((@Zlength Z) (l)) = n)) (PreH4 : (0 <= n)),
   ((( &( "n" ) )) # Int  |-> n)
@@ -1239,6 +2033,22 @@ forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z))  (PreH1 : ((unsigne
 .
 
 Definition mpn_add_1_safety_wit_3 :=
+forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z))  (PreH1 : ((unsigned_last_nbits (((Znth 0 l 0) + b )) (32)) >= b)) (PreH2 : (((@Zlength Z) (l)) = n)) (PreH3 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH4 : (list_within_bound UINT_MOD l )) (PreH5 : (n > 0)) (PreH6 : (0 <= b)) (PreH7 : (b <= UINT_MAX)),
+  (((rp + (0 * sizeof(UINT)))) # UInt  |-> (unsigned_last_nbits (((Znth 0 l 0) + b )) (32)))
+  **  (UIntArray.undef_seg rp 1 n )
+  **  (UIntArray.full ap n l )
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((Znth 0 l 0) + b )) (32)))
+  **  ((( &( "i" ) )) # Int  |-> 0)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "b" ) )) # UInt  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_add_1_safety_wit_4 :=
 forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z))  (PreH1 : ((unsigned_last_nbits (((Znth 0 l 0) + b )) (32)) < b)) (PreH2 : (((@Zlength Z) (l)) = n)) (PreH3 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH4 : (list_within_bound UINT_MOD l )) (PreH5 : (n > 0)) (PreH6 : (0 <= b)) (PreH7 : (b <= UINT_MAX)),
   (((rp + (0 * sizeof(UINT)))) # UInt  |-> (unsigned_last_nbits (((Znth 0 l 0) + b )) (32)))
   **  (UIntArray.undef_seg rp 1 n )
@@ -1254,7 +2064,23 @@ forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z))  (PreH1 : ((unsigne
   &&  “ ((INT_MIN) <= (0 + 1 )) ”
 .
 
-Definition mpn_add_1_safety_wit_4 :=
+Definition mpn_add_1_safety_wit_5 :=
+forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z))  (PreH1 : ((unsigned_last_nbits (((Znth 0 l 0) + b )) (32)) < b)) (PreH2 : (((@Zlength Z) (l)) = n)) (PreH3 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH4 : (list_within_bound UINT_MOD l )) (PreH5 : (n > 0)) (PreH6 : (0 <= b)) (PreH7 : (b <= UINT_MAX)),
+  (((rp + (0 * sizeof(UINT)))) # UInt  |-> (unsigned_last_nbits (((Znth 0 l 0) + b )) (32)))
+  **  (UIntArray.undef_seg rp 1 n )
+  **  (UIntArray.full ap n l )
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((Znth 0 l 0) + b )) (32)))
+  **  ((( &( "i" ) )) # Int  |-> 0)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "b" ) )) # UInt  |-> 1)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_add_1_safety_wit_6 :=
 forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z)) (l': (@list Z)) (val1: Z) (val2: Z) (i: Z) (b_2: Z)  (PreH1 : ((unsigned_last_nbits (((Znth i l 0) + b_2 )) (32)) >= b_2)) (PreH2 : (i < n)) (PreH3 : (1 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 < UINT_MOD)) (PreH7 : ((val2 + (b_2 * (Z.pow (UINT_MOD) (i)) ) ) = (val1 + b ))) (PreH8 : (((@Zlength Z) (l')) = i)) (PreH9 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l)))) = val1)) (PreH10 : ((list_to_Z (UINT_MOD) (l')) = val2)) (PreH11 : (list_within_bound UINT_MOD l' )) (PreH12 : (((@Zlength Z) (l)) = n)) (PreH13 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH14 : (list_within_bound UINT_MOD l )),
   (UIntArray.full rp (i + 1 ) ((@app Z) (l') (((@cons Z) ((unsigned_last_nbits (((Znth i l 0) + b_2 )) (32))) ((@nil Z))))) )
   **  (UIntArray.undef_seg rp (i + 1 ) n )
@@ -1270,7 +2096,23 @@ forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z)) (l': (@list Z)) (va
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition mpn_add_1_safety_wit_5 :=
+Definition mpn_add_1_safety_wit_7 :=
+forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z)) (l': (@list Z)) (val1: Z) (val2: Z) (i: Z) (b_2: Z)  (PreH1 : ((unsigned_last_nbits (((Znth i l 0) + b_2 )) (32)) >= b_2)) (PreH2 : (i < n)) (PreH3 : (1 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 < UINT_MOD)) (PreH7 : ((val2 + (b_2 * (Z.pow (UINT_MOD) (i)) ) ) = (val1 + b ))) (PreH8 : (((@Zlength Z) (l')) = i)) (PreH9 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l)))) = val1)) (PreH10 : ((list_to_Z (UINT_MOD) (l')) = val2)) (PreH11 : (list_within_bound UINT_MOD l' )) (PreH12 : (((@Zlength Z) (l)) = n)) (PreH13 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH14 : (list_within_bound UINT_MOD l )),
+  (UIntArray.full rp (i + 1 ) ((@app Z) (l') (((@cons Z) ((unsigned_last_nbits (((Znth i l 0) + b_2 )) (32))) ((@nil Z))))) )
+  **  (UIntArray.undef_seg rp (i + 1 ) n )
+  **  (UIntArray.full ap n l )
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((Znth i l 0) + b_2 )) (32)))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "b" ) )) # UInt  |-> 0)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_add_1_safety_wit_8 :=
 forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z)) (l': (@list Z)) (val1: Z) (val2: Z) (i: Z) (b_2: Z)  (PreH1 : ((unsigned_last_nbits (((Znth i l 0) + b_2 )) (32)) < b_2)) (PreH2 : (i < n)) (PreH3 : (1 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 < UINT_MOD)) (PreH7 : ((val2 + (b_2 * (Z.pow (UINT_MOD) (i)) ) ) = (val1 + b ))) (PreH8 : (((@Zlength Z) (l')) = i)) (PreH9 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l)))) = val1)) (PreH10 : ((list_to_Z (UINT_MOD) (l')) = val2)) (PreH11 : (list_within_bound UINT_MOD l' )) (PreH12 : (((@Zlength Z) (l)) = n)) (PreH13 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH14 : (list_within_bound UINT_MOD l )),
   (UIntArray.full rp (i + 1 ) ((@app Z) (l') (((@cons Z) ((unsigned_last_nbits (((Znth i l 0) + b_2 )) (32))) ((@nil Z))))) )
   **  (UIntArray.undef_seg rp (i + 1 ) n )
@@ -1284,6 +2126,22 @@ forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z)) (l': (@list Z)) (va
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition mpn_add_1_safety_wit_9 :=
+forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z)) (l': (@list Z)) (val1: Z) (val2: Z) (i: Z) (b_2: Z)  (PreH1 : ((unsigned_last_nbits (((Znth i l 0) + b_2 )) (32)) < b_2)) (PreH2 : (i < n)) (PreH3 : (1 <= i)) (PreH4 : (i <= n)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 < UINT_MOD)) (PreH7 : ((val2 + (b_2 * (Z.pow (UINT_MOD) (i)) ) ) = (val1 + b ))) (PreH8 : (((@Zlength Z) (l')) = i)) (PreH9 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l)))) = val1)) (PreH10 : ((list_to_Z (UINT_MOD) (l')) = val2)) (PreH11 : (list_within_bound UINT_MOD l' )) (PreH12 : (((@Zlength Z) (l)) = n)) (PreH13 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH14 : (list_within_bound UINT_MOD l )),
+  (UIntArray.full rp (i + 1 ) ((@app Z) (l') (((@cons Z) ((unsigned_last_nbits (((Znth i l 0) + b_2 )) (32))) ((@nil Z))))) )
+  **  (UIntArray.undef_seg rp (i + 1 ) n )
+  **  (UIntArray.full ap n l )
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((Znth i l 0) + b_2 )) (32)))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "b" ) )) # UInt  |-> 1)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_add_1_entail_wit_1_1 :=
@@ -1713,6 +2571,26 @@ forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_
 .
 
 Definition mpn_add_n_safety_wit_4 :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_b: (@list Z)) (l_r: (@list Z)) (val_a_prefix: Z) (val_b_prefix: Z) (val_r: Z) (i: Z) (cy: Z)  (PreH1 : ((unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32)) >= (Znth i l_b 0))) (PreH2 : ((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) >= cy)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_a)))) = val_a_prefix)) (PreH9 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_b)))) = val_b_prefix)) (PreH10 : ((list_to_Z (UINT_MOD) (l_r)) = val_r)) (PreH11 : (list_within_bound UINT_MOD l_r )) (PreH12 : (((@Zlength Z) (l_r)) = i)) (PreH13 : ((val_r + (cy * (Z.pow (UINT_MOD) (i)) ) ) = (val_a_prefix + val_b_prefix ))) (PreH14 : (((@Zlength Z) (l_a)) = n)) (PreH15 : (((@Zlength Z) (l_b)) = n)) (PreH16 : ((list_to_Z (UINT_MOD) (l_a)) = val_a)) (PreH17 : (list_within_bound UINT_MOD l_a )) (PreH18 : ((list_to_Z (UINT_MOD) (l_b)) = val_b)) (PreH19 : (list_within_bound UINT_MOD l_b )) (PreH20 : (n >= 0)),
+  (UIntArray.full rp (i + 1 ) ((@app Z) (l_r) (((@cons Z) ((unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32))) ((@nil Z))))) )
+  **  (UIntArray.undef_seg rp (i + 1 ) n )
+  **  (UIntArray.full bp n l_b )
+  **  (UIntArray.full ap n l_a )
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32)))
+  **  ((( &( "b" ) )) # UInt  |-> (Znth i l_b 0))
+  **  ((( &( "a" ) )) # UInt  |-> (Znth i l_a 0))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "cy" ) )) # UInt  |-> (0 + 0 ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_add_n_safety_wit_5 :=
 forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_b: (@list Z)) (l_r: (@list Z)) (val_a_prefix: Z) (val_b_prefix: Z) (val_r: Z) (i: Z) (cy: Z)  (PreH1 : ((unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32)) < (Znth i l_b 0))) (PreH2 : ((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) >= cy)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_a)))) = val_a_prefix)) (PreH9 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_b)))) = val_b_prefix)) (PreH10 : ((list_to_Z (UINT_MOD) (l_r)) = val_r)) (PreH11 : (list_within_bound UINT_MOD l_r )) (PreH12 : (((@Zlength Z) (l_r)) = i)) (PreH13 : ((val_r + (cy * (Z.pow (UINT_MOD) (i)) ) ) = (val_a_prefix + val_b_prefix ))) (PreH14 : (((@Zlength Z) (l_a)) = n)) (PreH15 : (((@Zlength Z) (l_b)) = n)) (PreH16 : ((list_to_Z (UINT_MOD) (l_a)) = val_a)) (PreH17 : (list_within_bound UINT_MOD l_a )) (PreH18 : ((list_to_Z (UINT_MOD) (l_b)) = val_b)) (PreH19 : (list_within_bound UINT_MOD l_b )) (PreH20 : (n >= 0)),
   (UIntArray.full rp (i + 1 ) ((@app Z) (l_r) (((@cons Z) ((unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32))) ((@nil Z))))) )
   **  (UIntArray.undef_seg rp (i + 1 ) n )
@@ -1732,7 +2610,27 @@ forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition mpn_add_n_safety_wit_5 :=
+Definition mpn_add_n_safety_wit_6 :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_b: (@list Z)) (l_r: (@list Z)) (val_a_prefix: Z) (val_b_prefix: Z) (val_r: Z) (i: Z) (cy: Z)  (PreH1 : ((unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32)) < (Znth i l_b 0))) (PreH2 : ((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) >= cy)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_a)))) = val_a_prefix)) (PreH9 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_b)))) = val_b_prefix)) (PreH10 : ((list_to_Z (UINT_MOD) (l_r)) = val_r)) (PreH11 : (list_within_bound UINT_MOD l_r )) (PreH12 : (((@Zlength Z) (l_r)) = i)) (PreH13 : ((val_r + (cy * (Z.pow (UINT_MOD) (i)) ) ) = (val_a_prefix + val_b_prefix ))) (PreH14 : (((@Zlength Z) (l_a)) = n)) (PreH15 : (((@Zlength Z) (l_b)) = n)) (PreH16 : ((list_to_Z (UINT_MOD) (l_a)) = val_a)) (PreH17 : (list_within_bound UINT_MOD l_a )) (PreH18 : ((list_to_Z (UINT_MOD) (l_b)) = val_b)) (PreH19 : (list_within_bound UINT_MOD l_b )) (PreH20 : (n >= 0)),
+  (UIntArray.full rp (i + 1 ) ((@app Z) (l_r) (((@cons Z) ((unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32))) ((@nil Z))))) )
+  **  (UIntArray.undef_seg rp (i + 1 ) n )
+  **  (UIntArray.full bp n l_b )
+  **  (UIntArray.full ap n l_a )
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32)))
+  **  ((( &( "b" ) )) # UInt  |-> (Znth i l_b 0))
+  **  ((( &( "a" ) )) # UInt  |-> (Znth i l_a 0))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "cy" ) )) # UInt  |-> (0 + 1 ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_add_n_safety_wit_7 :=
 forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_b: (@list Z)) (l_r: (@list Z)) (val_a_prefix: Z) (val_b_prefix: Z) (val_r: Z) (i: Z) (cy: Z)  (PreH1 : ((unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32)) >= (Znth i l_b 0))) (PreH2 : ((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) < cy)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_a)))) = val_a_prefix)) (PreH9 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_b)))) = val_b_prefix)) (PreH10 : ((list_to_Z (UINT_MOD) (l_r)) = val_r)) (PreH11 : (list_within_bound UINT_MOD l_r )) (PreH12 : (((@Zlength Z) (l_r)) = i)) (PreH13 : ((val_r + (cy * (Z.pow (UINT_MOD) (i)) ) ) = (val_a_prefix + val_b_prefix ))) (PreH14 : (((@Zlength Z) (l_a)) = n)) (PreH15 : (((@Zlength Z) (l_b)) = n)) (PreH16 : ((list_to_Z (UINT_MOD) (l_a)) = val_a)) (PreH17 : (list_within_bound UINT_MOD l_a )) (PreH18 : ((list_to_Z (UINT_MOD) (l_b)) = val_b)) (PreH19 : (list_within_bound UINT_MOD l_b )) (PreH20 : (n >= 0)),
   (UIntArray.full rp (i + 1 ) ((@app Z) (l_r) (((@cons Z) ((unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32))) ((@nil Z))))) )
   **  (UIntArray.undef_seg rp (i + 1 ) n )
@@ -1752,7 +2650,27 @@ forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition mpn_add_n_safety_wit_6 :=
+Definition mpn_add_n_safety_wit_8 :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_b: (@list Z)) (l_r: (@list Z)) (val_a_prefix: Z) (val_b_prefix: Z) (val_r: Z) (i: Z) (cy: Z)  (PreH1 : ((unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32)) >= (Znth i l_b 0))) (PreH2 : ((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) < cy)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_a)))) = val_a_prefix)) (PreH9 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_b)))) = val_b_prefix)) (PreH10 : ((list_to_Z (UINT_MOD) (l_r)) = val_r)) (PreH11 : (list_within_bound UINT_MOD l_r )) (PreH12 : (((@Zlength Z) (l_r)) = i)) (PreH13 : ((val_r + (cy * (Z.pow (UINT_MOD) (i)) ) ) = (val_a_prefix + val_b_prefix ))) (PreH14 : (((@Zlength Z) (l_a)) = n)) (PreH15 : (((@Zlength Z) (l_b)) = n)) (PreH16 : ((list_to_Z (UINT_MOD) (l_a)) = val_a)) (PreH17 : (list_within_bound UINT_MOD l_a )) (PreH18 : ((list_to_Z (UINT_MOD) (l_b)) = val_b)) (PreH19 : (list_within_bound UINT_MOD l_b )) (PreH20 : (n >= 0)),
+  (UIntArray.full rp (i + 1 ) ((@app Z) (l_r) (((@cons Z) ((unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32))) ((@nil Z))))) )
+  **  (UIntArray.undef_seg rp (i + 1 ) n )
+  **  (UIntArray.full bp n l_b )
+  **  (UIntArray.full ap n l_a )
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32)))
+  **  ((( &( "b" ) )) # UInt  |-> (Znth i l_b 0))
+  **  ((( &( "a" ) )) # UInt  |-> (Znth i l_a 0))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "cy" ) )) # UInt  |-> (1 + 0 ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_add_n_safety_wit_9 :=
 forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_b: (@list Z)) (l_r: (@list Z)) (val_a_prefix: Z) (val_b_prefix: Z) (val_r: Z) (i: Z) (cy: Z)  (PreH1 : ((unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32)) < (Znth i l_b 0))) (PreH2 : ((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) < cy)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_a)))) = val_a_prefix)) (PreH9 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_b)))) = val_b_prefix)) (PreH10 : ((list_to_Z (UINT_MOD) (l_r)) = val_r)) (PreH11 : (list_within_bound UINT_MOD l_r )) (PreH12 : (((@Zlength Z) (l_r)) = i)) (PreH13 : ((val_r + (cy * (Z.pow (UINT_MOD) (i)) ) ) = (val_a_prefix + val_b_prefix ))) (PreH14 : (((@Zlength Z) (l_a)) = n)) (PreH15 : (((@Zlength Z) (l_b)) = n)) (PreH16 : ((list_to_Z (UINT_MOD) (l_a)) = val_a)) (PreH17 : (list_within_bound UINT_MOD l_a )) (PreH18 : ((list_to_Z (UINT_MOD) (l_b)) = val_b)) (PreH19 : (list_within_bound UINT_MOD l_b )) (PreH20 : (n >= 0)),
   (UIntArray.full rp (i + 1 ) ((@app Z) (l_r) (((@cons Z) ((unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32))) ((@nil Z))))) )
   **  (UIntArray.undef_seg rp (i + 1 ) n )
@@ -1770,6 +2688,26 @@ forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition mpn_add_n_safety_wit_10 :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_b: (@list Z)) (l_r: (@list Z)) (val_a_prefix: Z) (val_b_prefix: Z) (val_r: Z) (i: Z) (cy: Z)  (PreH1 : ((unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32)) < (Znth i l_b 0))) (PreH2 : ((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) < cy)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= UINT_MAX)) (PreH8 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_a)))) = val_a_prefix)) (PreH9 : ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_b)))) = val_b_prefix)) (PreH10 : ((list_to_Z (UINT_MOD) (l_r)) = val_r)) (PreH11 : (list_within_bound UINT_MOD l_r )) (PreH12 : (((@Zlength Z) (l_r)) = i)) (PreH13 : ((val_r + (cy * (Z.pow (UINT_MOD) (i)) ) ) = (val_a_prefix + val_b_prefix ))) (PreH14 : (((@Zlength Z) (l_a)) = n)) (PreH15 : (((@Zlength Z) (l_b)) = n)) (PreH16 : ((list_to_Z (UINT_MOD) (l_a)) = val_a)) (PreH17 : (list_within_bound UINT_MOD l_a )) (PreH18 : ((list_to_Z (UINT_MOD) (l_b)) = val_b)) (PreH19 : (list_within_bound UINT_MOD l_b )) (PreH20 : (n >= 0)),
+  (UIntArray.full rp (i + 1 ) ((@app Z) (l_r) (((@cons Z) ((unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32))) ((@nil Z))))) )
+  **  (UIntArray.undef_seg rp (i + 1 ) n )
+  **  (UIntArray.full bp n l_b )
+  **  (UIntArray.full ap n l_a )
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits (((Znth i l_a 0) + cy )) (32)) + (Znth i l_b 0) )) (32)))
+  **  ((( &( "b" ) )) # UInt  |-> (Znth i l_b 0))
+  **  ((( &( "a" ) )) # UInt  |-> (Znth i l_a 0))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "cy" ) )) # UInt  |-> (1 + 1 ))
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_add_n_entail_wit_1 :=
@@ -3765,6 +4703,23 @@ forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z))  (PreH1 : ((Znth 0 
 .
 
 Definition mpn_sub_1_safety_wit_3 :=
+forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z))  (PreH1 : ((Znth 0 l 0) >= b)) (PreH2 : (((@Zlength Z) (l)) = n)) (PreH3 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH4 : (list_within_bound UINT_MOD l )) (PreH5 : (n > 0)) (PreH6 : (0 <= b)) (PreH7 : (b <= UINT_MAX)),
+  (((rp + (0 * sizeof(UINT)))) # UInt  |-> ((Znth 0 l 0) - b ))
+  **  (UIntArray.undef_seg rp 1 n )
+  **  ((( &( "cy" ) )) # UInt  |-> 0)
+  **  (UIntArray.full ap n l )
+  **  ((( &( "a" ) )) # UInt  |-> (Znth 0 l 0))
+  **  ((( &( "i" ) )) # Int  |-> 0)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "b" ) )) # UInt  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_sub_1_safety_wit_4 :=
 forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z))  (PreH1 : ((Znth 0 l 0) < b)) (PreH2 : (((@Zlength Z) (l)) = n)) (PreH3 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH4 : (list_within_bound UINT_MOD l )) (PreH5 : (n > 0)) (PreH6 : (0 <= b)) (PreH7 : (b <= UINT_MAX)),
   (((rp + (0 * sizeof(UINT)))) # UInt  |-> (unsigned_last_nbits (((Znth 0 l 0) - b )) (32)))
   **  (UIntArray.undef_seg rp 1 n )
@@ -3781,7 +4736,24 @@ forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z))  (PreH1 : ((Znth 0 
   &&  “ ((INT_MIN) <= (0 + 1 )) ”
 .
 
-Definition mpn_sub_1_safety_wit_4 :=
+Definition mpn_sub_1_safety_wit_5 :=
+forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z))  (PreH1 : ((Znth 0 l 0) < b)) (PreH2 : (((@Zlength Z) (l)) = n)) (PreH3 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH4 : (list_within_bound UINT_MOD l )) (PreH5 : (n > 0)) (PreH6 : (0 <= b)) (PreH7 : (b <= UINT_MAX)),
+  (((rp + (0 * sizeof(UINT)))) # UInt  |-> (unsigned_last_nbits (((Znth 0 l 0) - b )) (32)))
+  **  (UIntArray.undef_seg rp 1 n )
+  **  ((( &( "cy" ) )) # UInt  |-> 1)
+  **  (UIntArray.full ap n l )
+  **  ((( &( "a" ) )) # UInt  |-> (Znth 0 l 0))
+  **  ((( &( "i" ) )) # Int  |-> 0)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "b" ) )) # UInt  |-> 1)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_sub_1_safety_wit_6 :=
 forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z)) (data_rp_partial: (@list Z)) (i: Z) (b_2: Z)  (PreH1 : ((Znth i l 0) >= b_2)) (PreH2 : (i < n)) (PreH3 : (0 < i)) (PreH4 : (i <= n)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= 1)) (PreH7 : (((@Zlength Z) (l)) = n)) (PreH8 : (((@Zlength Z) (data_rp_partial)) = i)) (PreH9 : (list_within_bound UINT_MOD l )) (PreH10 : (list_within_bound UINT_MOD data_rp_partial )) (PreH11 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH12 : (((list_to_Z (UINT_MOD) (data_rp_partial)) - (b_2 * (Z.pow (UINT_MOD) (i)) ) ) = ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l)))) - b ))),
   (UIntArray.seg rp 0 (i + 1 ) ((@app Z) (data_rp_partial) (((@cons Z) (((Znth i l 0) - b_2 )) ((@nil Z))))) )
   **  (UIntArray.undef_seg rp (i + 1 ) n )
@@ -3798,7 +4770,24 @@ forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z)) (data_rp_partial: (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition mpn_sub_1_safety_wit_5 :=
+Definition mpn_sub_1_safety_wit_7 :=
+forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z)) (data_rp_partial: (@list Z)) (i: Z) (b_2: Z)  (PreH1 : ((Znth i l 0) >= b_2)) (PreH2 : (i < n)) (PreH3 : (0 < i)) (PreH4 : (i <= n)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= 1)) (PreH7 : (((@Zlength Z) (l)) = n)) (PreH8 : (((@Zlength Z) (data_rp_partial)) = i)) (PreH9 : (list_within_bound UINT_MOD l )) (PreH10 : (list_within_bound UINT_MOD data_rp_partial )) (PreH11 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH12 : (((list_to_Z (UINT_MOD) (data_rp_partial)) - (b_2 * (Z.pow (UINT_MOD) (i)) ) ) = ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l)))) - b ))),
+  (UIntArray.seg rp 0 (i + 1 ) ((@app Z) (data_rp_partial) (((@cons Z) (((Znth i l 0) - b_2 )) ((@nil Z))))) )
+  **  (UIntArray.undef_seg rp (i + 1 ) n )
+  **  ((( &( "cy" ) )) # UInt  |-> 0)
+  **  (UIntArray.full ap n l )
+  **  ((( &( "a" ) )) # UInt  |-> (Znth i l 0))
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "b" ) )) # UInt  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_sub_1_safety_wit_8 :=
 forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z)) (data_rp_partial: (@list Z)) (i: Z) (b_2: Z)  (PreH1 : ((Znth i l 0) < b_2)) (PreH2 : (i < n)) (PreH3 : (0 < i)) (PreH4 : (i <= n)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= 1)) (PreH7 : (((@Zlength Z) (l)) = n)) (PreH8 : (((@Zlength Z) (data_rp_partial)) = i)) (PreH9 : (list_within_bound UINT_MOD l )) (PreH10 : (list_within_bound UINT_MOD data_rp_partial )) (PreH11 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH12 : (((list_to_Z (UINT_MOD) (data_rp_partial)) - (b_2 * (Z.pow (UINT_MOD) (i)) ) ) = ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l)))) - b ))),
   (UIntArray.seg rp 0 (i + 1 ) ((@app Z) (data_rp_partial) (((@cons Z) ((unsigned_last_nbits (((Znth i l 0) - b_2 )) (32))) ((@nil Z))))) )
   **  (UIntArray.undef_seg rp (i + 1 ) n )
@@ -3813,6 +4802,23 @@ forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z)) (data_rp_partial: (
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition mpn_sub_1_safety_wit_9 :=
+forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) (l: (@list Z)) (data_rp_partial: (@list Z)) (i: Z) (b_2: Z)  (PreH1 : ((Znth i l 0) < b_2)) (PreH2 : (i < n)) (PreH3 : (0 < i)) (PreH4 : (i <= n)) (PreH5 : (0 <= b_2)) (PreH6 : (b_2 <= 1)) (PreH7 : (((@Zlength Z) (l)) = n)) (PreH8 : (((@Zlength Z) (data_rp_partial)) = i)) (PreH9 : (list_within_bound UINT_MOD l )) (PreH10 : (list_within_bound UINT_MOD data_rp_partial )) (PreH11 : ((list_to_Z (UINT_MOD) (l)) = val)) (PreH12 : (((list_to_Z (UINT_MOD) (data_rp_partial)) - (b_2 * (Z.pow (UINT_MOD) (i)) ) ) = ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l)))) - b ))),
+  (UIntArray.seg rp 0 (i + 1 ) ((@app Z) (data_rp_partial) (((@cons Z) ((unsigned_last_nbits (((Znth i l 0) - b_2 )) (32))) ((@nil Z))))) )
+  **  (UIntArray.undef_seg rp (i + 1 ) n )
+  **  ((( &( "cy" ) )) # UInt  |-> 1)
+  **  (UIntArray.full ap n l )
+  **  ((( &( "a" ) )) # UInt  |-> (Znth i l 0))
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "b" ) )) # UInt  |-> 1)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_sub_1_entail_wit_1_1 :=
@@ -4219,6 +5225,23 @@ forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_
 .
 
 Definition mpn_sub_n_safety_wit_4 :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_b: (@list Z)) (data_rp_partial: (@list Z)) (i: Z) (cy: Z)  (PreH1 : ((Znth i l_a 0) >= (unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)))) (PreH2 : ((unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)) >= cy)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= 2)) (PreH8 : (((@Zlength Z) (l_a)) = n)) (PreH9 : (((@Zlength Z) (l_b)) = n)) (PreH10 : (((@Zlength Z) (data_rp_partial)) = i)) (PreH11 : (list_within_bound UINT_MOD l_a )) (PreH12 : (list_within_bound UINT_MOD l_b )) (PreH13 : (list_within_bound UINT_MOD data_rp_partial )) (PreH14 : ((list_to_Z (UINT_MOD) (l_a)) = val_a)) (PreH15 : ((list_to_Z (UINT_MOD) (l_b)) = val_b)) (PreH16 : (((list_to_Z (UINT_MOD) (data_rp_partial)) - (cy * (Z.pow (UINT_MOD) (i)) ) ) = ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_a)))) - (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_b)))) ))),
+  (UIntArray.seg rp 0 (i + 1 ) ((@app Z) (data_rp_partial) (((@cons Z) (((Znth i l_a 0) - (unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)) )) ((@nil Z))))) )
+  **  (UIntArray.undef_seg rp (i + 1 ) n )
+  **  (UIntArray.full bp n l_b )
+  **  (UIntArray.full ap n l_a )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "cy" ) )) # UInt  |-> (0 + 0 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_sub_n_safety_wit_5 :=
 forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_b: (@list Z)) (data_rp_partial: (@list Z)) (i: Z) (cy: Z)  (PreH1 : ((Znth i l_a 0) < (unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)))) (PreH2 : ((unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)) >= cy)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= 2)) (PreH8 : (((@Zlength Z) (l_a)) = n)) (PreH9 : (((@Zlength Z) (l_b)) = n)) (PreH10 : (((@Zlength Z) (data_rp_partial)) = i)) (PreH11 : (list_within_bound UINT_MOD l_a )) (PreH12 : (list_within_bound UINT_MOD l_b )) (PreH13 : (list_within_bound UINT_MOD data_rp_partial )) (PreH14 : ((list_to_Z (UINT_MOD) (l_a)) = val_a)) (PreH15 : ((list_to_Z (UINT_MOD) (l_b)) = val_b)) (PreH16 : (((list_to_Z (UINT_MOD) (data_rp_partial)) - (cy * (Z.pow (UINT_MOD) (i)) ) ) = ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_a)))) - (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_b)))) ))),
   (UIntArray.seg rp 0 (i + 1 ) ((@app Z) (data_rp_partial) (((@cons Z) ((unsigned_last_nbits (((Znth i l_a 0) - (unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)) )) (32))) ((@nil Z))))) )
   **  (UIntArray.undef_seg rp (i + 1 ) n )
@@ -4235,7 +5258,24 @@ forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition mpn_sub_n_safety_wit_5 :=
+Definition mpn_sub_n_safety_wit_6 :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_b: (@list Z)) (data_rp_partial: (@list Z)) (i: Z) (cy: Z)  (PreH1 : ((Znth i l_a 0) < (unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)))) (PreH2 : ((unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)) >= cy)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= 2)) (PreH8 : (((@Zlength Z) (l_a)) = n)) (PreH9 : (((@Zlength Z) (l_b)) = n)) (PreH10 : (((@Zlength Z) (data_rp_partial)) = i)) (PreH11 : (list_within_bound UINT_MOD l_a )) (PreH12 : (list_within_bound UINT_MOD l_b )) (PreH13 : (list_within_bound UINT_MOD data_rp_partial )) (PreH14 : ((list_to_Z (UINT_MOD) (l_a)) = val_a)) (PreH15 : ((list_to_Z (UINT_MOD) (l_b)) = val_b)) (PreH16 : (((list_to_Z (UINT_MOD) (data_rp_partial)) - (cy * (Z.pow (UINT_MOD) (i)) ) ) = ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_a)))) - (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_b)))) ))),
+  (UIntArray.seg rp 0 (i + 1 ) ((@app Z) (data_rp_partial) (((@cons Z) ((unsigned_last_nbits (((Znth i l_a 0) - (unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)) )) (32))) ((@nil Z))))) )
+  **  (UIntArray.undef_seg rp (i + 1 ) n )
+  **  (UIntArray.full bp n l_b )
+  **  (UIntArray.full ap n l_a )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "cy" ) )) # UInt  |-> (0 + 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_sub_n_safety_wit_7 :=
 forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_b: (@list Z)) (data_rp_partial: (@list Z)) (i: Z) (cy: Z)  (PreH1 : ((Znth i l_a 0) >= (unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)))) (PreH2 : ((unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)) < cy)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= 2)) (PreH8 : (((@Zlength Z) (l_a)) = n)) (PreH9 : (((@Zlength Z) (l_b)) = n)) (PreH10 : (((@Zlength Z) (data_rp_partial)) = i)) (PreH11 : (list_within_bound UINT_MOD l_a )) (PreH12 : (list_within_bound UINT_MOD l_b )) (PreH13 : (list_within_bound UINT_MOD data_rp_partial )) (PreH14 : ((list_to_Z (UINT_MOD) (l_a)) = val_a)) (PreH15 : ((list_to_Z (UINT_MOD) (l_b)) = val_b)) (PreH16 : (((list_to_Z (UINT_MOD) (data_rp_partial)) - (cy * (Z.pow (UINT_MOD) (i)) ) ) = ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_a)))) - (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_b)))) ))),
   (UIntArray.seg rp 0 (i + 1 ) ((@app Z) (data_rp_partial) (((@cons Z) (((Znth i l_a 0) - (unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)) )) ((@nil Z))))) )
   **  (UIntArray.undef_seg rp (i + 1 ) n )
@@ -4252,7 +5292,24 @@ forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition mpn_sub_n_safety_wit_6 :=
+Definition mpn_sub_n_safety_wit_8 :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_b: (@list Z)) (data_rp_partial: (@list Z)) (i: Z) (cy: Z)  (PreH1 : ((Znth i l_a 0) >= (unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)))) (PreH2 : ((unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)) < cy)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= 2)) (PreH8 : (((@Zlength Z) (l_a)) = n)) (PreH9 : (((@Zlength Z) (l_b)) = n)) (PreH10 : (((@Zlength Z) (data_rp_partial)) = i)) (PreH11 : (list_within_bound UINT_MOD l_a )) (PreH12 : (list_within_bound UINT_MOD l_b )) (PreH13 : (list_within_bound UINT_MOD data_rp_partial )) (PreH14 : ((list_to_Z (UINT_MOD) (l_a)) = val_a)) (PreH15 : ((list_to_Z (UINT_MOD) (l_b)) = val_b)) (PreH16 : (((list_to_Z (UINT_MOD) (data_rp_partial)) - (cy * (Z.pow (UINT_MOD) (i)) ) ) = ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_a)))) - (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_b)))) ))),
+  (UIntArray.seg rp 0 (i + 1 ) ((@app Z) (data_rp_partial) (((@cons Z) (((Znth i l_a 0) - (unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)) )) ((@nil Z))))) )
+  **  (UIntArray.undef_seg rp (i + 1 ) n )
+  **  (UIntArray.full bp n l_b )
+  **  (UIntArray.full ap n l_a )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "cy" ) )) # UInt  |-> (1 + 0 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_sub_n_safety_wit_9 :=
 forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_b: (@list Z)) (data_rp_partial: (@list Z)) (i: Z) (cy: Z)  (PreH1 : ((Znth i l_a 0) < (unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)))) (PreH2 : ((unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)) < cy)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= 2)) (PreH8 : (((@Zlength Z) (l_a)) = n)) (PreH9 : (((@Zlength Z) (l_b)) = n)) (PreH10 : (((@Zlength Z) (data_rp_partial)) = i)) (PreH11 : (list_within_bound UINT_MOD l_a )) (PreH12 : (list_within_bound UINT_MOD l_b )) (PreH13 : (list_within_bound UINT_MOD data_rp_partial )) (PreH14 : ((list_to_Z (UINT_MOD) (l_a)) = val_a)) (PreH15 : ((list_to_Z (UINT_MOD) (l_b)) = val_b)) (PreH16 : (((list_to_Z (UINT_MOD) (data_rp_partial)) - (cy * (Z.pow (UINT_MOD) (i)) ) ) = ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_a)))) - (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_b)))) ))),
   (UIntArray.seg rp 0 (i + 1 ) ((@app Z) (data_rp_partial) (((@cons Z) ((unsigned_last_nbits (((Znth i l_a 0) - (unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)) )) (32))) ((@nil Z))))) )
   **  (UIntArray.undef_seg rp (i + 1 ) n )
@@ -4267,6 +5324,23 @@ forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition mpn_sub_n_safety_wit_10 :=
+forall (val_a: Z) (val_b: Z) (rp: Z) (ap: Z) (bp: Z) (n: Z) (l_a: (@list Z)) (l_b: (@list Z)) (data_rp_partial: (@list Z)) (i: Z) (cy: Z)  (PreH1 : ((Znth i l_a 0) < (unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)))) (PreH2 : ((unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)) < cy)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= cy)) (PreH7 : (cy <= 2)) (PreH8 : (((@Zlength Z) (l_a)) = n)) (PreH9 : (((@Zlength Z) (l_b)) = n)) (PreH10 : (((@Zlength Z) (data_rp_partial)) = i)) (PreH11 : (list_within_bound UINT_MOD l_a )) (PreH12 : (list_within_bound UINT_MOD l_b )) (PreH13 : (list_within_bound UINT_MOD data_rp_partial )) (PreH14 : ((list_to_Z (UINT_MOD) (l_a)) = val_a)) (PreH15 : ((list_to_Z (UINT_MOD) (l_b)) = val_b)) (PreH16 : (((list_to_Z (UINT_MOD) (data_rp_partial)) - (cy * (Z.pow (UINT_MOD) (i)) ) ) = ((list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_a)))) - (list_to_Z (UINT_MOD) (((@sublist Z) (0) (i) (l_b)))) ))),
+  (UIntArray.seg rp 0 (i + 1 ) ((@app Z) (data_rp_partial) (((@cons Z) ((unsigned_last_nbits (((Znth i l_a 0) - (unsigned_last_nbits (((Znth i l_b 0) + cy )) (32)) )) (32))) ((@nil Z))))) )
+  **  (UIntArray.undef_seg rp (i + 1 ) n )
+  **  (UIntArray.full bp n l_b )
+  **  (UIntArray.full ap n l_a )
+  **  ((( &( "rp" ) )) # Ptr  |-> rp)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "cy" ) )) # UInt  |-> (1 + 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_sub_n_entail_wit_1 :=
@@ -10544,19 +11618,19 @@ forall (n: Z) (m: Z) (r: Z) (a: Z) (b: Z) (size: Z) (cap: Z) (size_2: Z) (cap_2:
 (* Shallow FunAssertion specs for mpn_sub. *)
 Definition mpn_sub_sig : FuncSig := ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype.
 
-Definition mpn_sub_implementation : Spec mpn_sub_sig :=
+Definition mpn_sub_implementation : naive_C_Rules.Spec mpn_sub_sig :=
   fun F =>
 ALL (val_a: Z),
 ALL (val_b: Z),
 HoareFun ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype
-  (fun '(rp, (ap, (an, (bp, bn)))) =>
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) =>
   (“ (an >= bn) ”
   &&  “ (an > 0) ”
   &&  “ (bn >= 0) ”
   &&  (mpd_store_Z UINT_MOD ap val_a an )
   **  (mpd_store_Z UINT_MOD bp val_b bn )
   **  (UIntArray.undef_full rp an )))
-  (fun '(rp, (ap, (an, (bp, bn)))) retval =>
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) retval =>
   (EX (val_r_out: Z) ,
   “ ((val_r_out - (retval * (Z.pow (UINT_MOD) (an)) ) ) = (val_a - val_b )) ”
   &&  (mpd_store_Z UINT_MOD ap val_a an )
@@ -10564,19 +11638,19 @@ HoareFun ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype
   **  (mpd_store_Z UINT_MOD rp val_r_out an )))
   F.
 
-Definition mpn_sub_default : Spec mpn_sub_sig :=
+Definition mpn_sub_default : naive_C_Rules.Spec mpn_sub_sig :=
   fun F =>
 ALL (val_a: Z),
 ALL (val_b: Z),
 HoareFun ([ * u32;  * u32; i32;  * u32; i32], u32)%ctype
-  (fun '(rp, (ap, (an, (bp, bn)))) =>
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) =>
   (“ (an >= bn) ”
   &&  “ (an > 0) ”
   &&  “ (bn >= 0) ”
   &&  (mpd_store_Z UINT_MOD ap val_a an )
   **  (mpd_store_Z UINT_MOD bp val_b bn )
   **  (UIntArray.undef_full rp an )))
-  (fun '(rp, (ap, (an, (bp, bn)))) retval =>
+  (fun '((_ as rp), ((_ as ap), ((_ as an), ((_ as bp), (_ as bn))))) retval =>
   (EX (val_r_out: Z) ,
   “ ((val_r_out - (retval * (Z.pow (UINT_MOD) (an)) ) ) = (val_a - val_b )) ”
   &&  (mpd_store_Z UINT_MOD ap val_a an )
@@ -10618,17 +11692,17 @@ EX (val_a_2: Z) (val_b_2: Z) ,
 (* Shallow FunAssertion specs for mpn_sub_n. *)
 Definition mpn_sub_n_sig : FuncSig := ([ * u32;  * u32;  * u32; i32], u32)%ctype.
 
-Definition mpn_sub_n_implementation : Spec mpn_sub_n_sig :=
+Definition mpn_sub_n_implementation : naive_C_Rules.Spec mpn_sub_n_sig :=
   fun F =>
 ALL (val_a: Z),
 ALL (val_b: Z),
 HoareFun ([ * u32;  * u32;  * u32; i32], u32)%ctype
-  (fun '(rp, (ap, (bp, n))) =>
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) =>
   (“ (n >= 0) ”
   &&  (mpd_store_Z UINT_MOD ap val_a n )
   **  (mpd_store_Z UINT_MOD bp val_b n )
   **  (UIntArray.undef_full rp n )))
-  (fun '(rp, (ap, (bp, n))) retval =>
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) retval =>
   (EX (val_r: Z) ,
   “ ((val_r - (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val_a - val_b )) ”
   &&  (mpd_store_Z UINT_MOD ap val_a n )
@@ -10636,17 +11710,17 @@ HoareFun ([ * u32;  * u32;  * u32; i32], u32)%ctype
   **  (mpd_store_Z UINT_MOD rp val_r n )))
   F.
 
-Definition mpn_sub_n_default : Spec mpn_sub_n_sig :=
+Definition mpn_sub_n_default : naive_C_Rules.Spec mpn_sub_n_sig :=
   fun F =>
 ALL (val_a: Z),
 ALL (val_b: Z),
 HoareFun ([ * u32;  * u32;  * u32; i32], u32)%ctype
-  (fun '(rp, (ap, (bp, n))) =>
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) =>
   (“ (n >= 0) ”
   &&  (mpd_store_Z UINT_MOD ap val_a n )
   **  (mpd_store_Z UINT_MOD bp val_b n )
   **  (UIntArray.undef_full rp n )))
-  (fun '(rp, (ap, (bp, n))) retval =>
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) retval =>
   (EX (val_r: Z) ,
   “ ((val_r - (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val_a - val_b )) ”
   &&  (mpd_store_Z UINT_MOD ap val_a n )
@@ -10684,17 +11758,17 @@ EX (val_a_2: Z) (val_b_2: Z) ,
 (* Shallow FunAssertion specs for mpn_add_n. *)
 Definition mpn_add_n_sig : FuncSig := ([ * u32;  * u32;  * u32; i32], u32)%ctype.
 
-Definition mpn_add_n_implementation : Spec mpn_add_n_sig :=
+Definition mpn_add_n_implementation : naive_C_Rules.Spec mpn_add_n_sig :=
   fun F =>
 ALL (val_a: Z),
 ALL (val_b: Z),
 HoareFun ([ * u32;  * u32;  * u32; i32], u32)%ctype
-  (fun '(rp, (ap, (bp, n))) =>
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) =>
   (“ (n >= 0) ”
   &&  (mpd_store_Z UINT_MOD ap val_a n )
   **  (mpd_store_Z UINT_MOD bp val_b n )
   **  (UIntArray.undef_full rp n )))
-  (fun '(rp, (ap, (bp, n))) retval =>
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) retval =>
   (EX (val_r_out: Z) ,
   “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val_a + val_b )) ”
   &&  (mpd_store_Z UINT_MOD ap val_a n )
@@ -10702,17 +11776,17 @@ HoareFun ([ * u32;  * u32;  * u32; i32], u32)%ctype
   **  (mpd_store_Z UINT_MOD rp val_r_out n )))
   F.
 
-Definition mpn_add_n_default : Spec mpn_add_n_sig :=
+Definition mpn_add_n_default : naive_C_Rules.Spec mpn_add_n_sig :=
   fun F =>
 ALL (val_a: Z),
 ALL (val_b: Z),
 HoareFun ([ * u32;  * u32;  * u32; i32], u32)%ctype
-  (fun '(rp, (ap, (bp, n))) =>
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) =>
   (“ (n >= 0) ”
   &&  (mpd_store_Z UINT_MOD ap val_a n )
   **  (mpd_store_Z UINT_MOD bp val_b n )
   **  (UIntArray.undef_full rp n )))
-  (fun '(rp, (ap, (bp, n))) retval =>
+  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) retval =>
   (EX (val_r_out: Z) ,
   “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val_a + val_b )) ”
   &&  (mpd_store_Z UINT_MOD ap val_a n )
@@ -10766,6 +11840,7 @@ Axiom proof_of_gmp_cmp_return_wit_2 : gmp_cmp_return_wit_2.
 Axiom proof_of_gmp_cmp_return_wit_3 : gmp_cmp_return_wit_3.
 Axiom proof_of_mpn_copyi_safety_wit_1 : mpn_copyi_safety_wit_1.
 Axiom proof_of_mpn_copyi_safety_wit_2 : mpn_copyi_safety_wit_2.
+Axiom proof_of_mpn_copyi_safety_wit_3 : mpn_copyi_safety_wit_3.
 Axiom proof_of_mpn_copyi_entail_wit_1 : mpn_copyi_entail_wit_1.
 Axiom proof_of_mpn_copyi_entail_wit_2 : mpn_copyi_entail_wit_2.
 Axiom proof_of_mpn_copyi_return_wit_1 : mpn_copyi_return_wit_1.
@@ -10780,6 +11855,8 @@ Axiom proof_of_mpn_cmp_safety_wit_4 : mpn_cmp_safety_wit_4.
 Axiom proof_of_mpn_cmp_safety_wit_5 : mpn_cmp_safety_wit_5.
 Axiom proof_of_mpn_cmp_safety_wit_6 : mpn_cmp_safety_wit_6.
 Axiom proof_of_mpn_cmp_safety_wit_7 : mpn_cmp_safety_wit_7.
+Axiom proof_of_mpn_cmp_safety_wit_8 : mpn_cmp_safety_wit_8.
+Axiom proof_of_mpn_cmp_safety_wit_9 : mpn_cmp_safety_wit_9.
 Axiom proof_of_mpn_cmp_entail_wit_1 : mpn_cmp_entail_wit_1.
 Axiom proof_of_mpn_cmp_entail_wit_2 : mpn_cmp_entail_wit_2.
 Axiom proof_of_mpn_cmp_return_wit_1 : mpn_cmp_return_wit_1.
@@ -10805,6 +11882,7 @@ Axiom proof_of_mpn_normalized_size_safety_wit_2 : mpn_normalized_size_safety_wit
 Axiom proof_of_mpn_normalized_size_safety_wit_3 : mpn_normalized_size_safety_wit_3.
 Axiom proof_of_mpn_normalized_size_safety_wit_4 : mpn_normalized_size_safety_wit_4.
 Axiom proof_of_mpn_normalized_size_safety_wit_5 : mpn_normalized_size_safety_wit_5.
+Axiom proof_of_mpn_normalized_size_safety_wit_6 : mpn_normalized_size_safety_wit_6.
 Axiom proof_of_mpn_normalized_size_entail_wit_1 : mpn_normalized_size_entail_wit_1.
 Axiom proof_of_mpn_normalized_size_entail_wit_2 : mpn_normalized_size_entail_wit_2.
 Axiom proof_of_mpn_normalized_size_entail_wit_3 : mpn_normalized_size_entail_wit_3.
@@ -10818,6 +11896,10 @@ Axiom proof_of_mpn_add_1_safety_wit_2 : mpn_add_1_safety_wit_2.
 Axiom proof_of_mpn_add_1_safety_wit_3 : mpn_add_1_safety_wit_3.
 Axiom proof_of_mpn_add_1_safety_wit_4 : mpn_add_1_safety_wit_4.
 Axiom proof_of_mpn_add_1_safety_wit_5 : mpn_add_1_safety_wit_5.
+Axiom proof_of_mpn_add_1_safety_wit_6 : mpn_add_1_safety_wit_6.
+Axiom proof_of_mpn_add_1_safety_wit_7 : mpn_add_1_safety_wit_7.
+Axiom proof_of_mpn_add_1_safety_wit_8 : mpn_add_1_safety_wit_8.
+Axiom proof_of_mpn_add_1_safety_wit_9 : mpn_add_1_safety_wit_9.
 Axiom proof_of_mpn_add_1_entail_wit_1_1 : mpn_add_1_entail_wit_1_1.
 Axiom proof_of_mpn_add_1_entail_wit_1_2 : mpn_add_1_entail_wit_1_2.
 Axiom proof_of_mpn_add_1_entail_wit_2_1 : mpn_add_1_entail_wit_2_1.
@@ -10837,6 +11919,10 @@ Axiom proof_of_mpn_add_n_safety_wit_3 : mpn_add_n_safety_wit_3.
 Axiom proof_of_mpn_add_n_safety_wit_4 : mpn_add_n_safety_wit_4.
 Axiom proof_of_mpn_add_n_safety_wit_5 : mpn_add_n_safety_wit_5.
 Axiom proof_of_mpn_add_n_safety_wit_6 : mpn_add_n_safety_wit_6.
+Axiom proof_of_mpn_add_n_safety_wit_7 : mpn_add_n_safety_wit_7.
+Axiom proof_of_mpn_add_n_safety_wit_8 : mpn_add_n_safety_wit_8.
+Axiom proof_of_mpn_add_n_safety_wit_9 : mpn_add_n_safety_wit_9.
+Axiom proof_of_mpn_add_n_safety_wit_10 : mpn_add_n_safety_wit_10.
 Axiom proof_of_mpn_add_n_entail_wit_1 : mpn_add_n_entail_wit_1.
 Axiom proof_of_mpn_add_n_entail_wit_2_1 : mpn_add_n_entail_wit_2_1.
 Axiom proof_of_mpn_add_n_entail_wit_2_2 : mpn_add_n_entail_wit_2_2.
@@ -10908,6 +11994,10 @@ Axiom proof_of_mpn_sub_1_safety_wit_2 : mpn_sub_1_safety_wit_2.
 Axiom proof_of_mpn_sub_1_safety_wit_3 : mpn_sub_1_safety_wit_3.
 Axiom proof_of_mpn_sub_1_safety_wit_4 : mpn_sub_1_safety_wit_4.
 Axiom proof_of_mpn_sub_1_safety_wit_5 : mpn_sub_1_safety_wit_5.
+Axiom proof_of_mpn_sub_1_safety_wit_6 : mpn_sub_1_safety_wit_6.
+Axiom proof_of_mpn_sub_1_safety_wit_7 : mpn_sub_1_safety_wit_7.
+Axiom proof_of_mpn_sub_1_safety_wit_8 : mpn_sub_1_safety_wit_8.
+Axiom proof_of_mpn_sub_1_safety_wit_9 : mpn_sub_1_safety_wit_9.
 Axiom proof_of_mpn_sub_1_entail_wit_1_1 : mpn_sub_1_entail_wit_1_1.
 Axiom proof_of_mpn_sub_1_entail_wit_1_2 : mpn_sub_1_entail_wit_1_2.
 Axiom proof_of_mpn_sub_1_entail_wit_2_1 : mpn_sub_1_entail_wit_2_1.
@@ -10927,6 +12017,10 @@ Axiom proof_of_mpn_sub_n_safety_wit_3 : mpn_sub_n_safety_wit_3.
 Axiom proof_of_mpn_sub_n_safety_wit_4 : mpn_sub_n_safety_wit_4.
 Axiom proof_of_mpn_sub_n_safety_wit_5 : mpn_sub_n_safety_wit_5.
 Axiom proof_of_mpn_sub_n_safety_wit_6 : mpn_sub_n_safety_wit_6.
+Axiom proof_of_mpn_sub_n_safety_wit_7 : mpn_sub_n_safety_wit_7.
+Axiom proof_of_mpn_sub_n_safety_wit_8 : mpn_sub_n_safety_wit_8.
+Axiom proof_of_mpn_sub_n_safety_wit_9 : mpn_sub_n_safety_wit_9.
+Axiom proof_of_mpn_sub_n_safety_wit_10 : mpn_sub_n_safety_wit_10.
 Axiom proof_of_mpn_sub_n_entail_wit_1 : mpn_sub_n_entail_wit_1.
 Axiom proof_of_mpn_sub_n_entail_wit_2_1 : mpn_sub_n_entail_wit_2_1.
 Axiom proof_of_mpn_sub_n_entail_wit_2_2 : mpn_sub_n_entail_wit_2_2.

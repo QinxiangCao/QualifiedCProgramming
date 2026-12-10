@@ -3,14 +3,6 @@ From SimpleC.Verification.BuiltIn Require Import uint_array_strategy_goal.
 Import naive_C_Rules.
 Local Open Scope sac.
 
-Lemma uint_array_strategy104_correctness : uint_array_strategy104.
-Proof.
-  pre_process_default.
-  sep_apply (UIntArray.full_to_undef_full p n l).
-  cancel.
-Qed.
-
-
 Lemma uint_array_strategy101_correctness : uint_array_strategy101.
 Proof.
   pre_process_default.
@@ -240,4 +232,11 @@ Proof.
   2: lia.
   replace (i + n - (i - 1)) with (n + 1) by lia.
   cbn [app]. cancel.
+Qed.
+
+Lemma uint_array_strategy104_correctness : uint_array_strategy104.
+Proof.
+  pre_process_default.
+  sep_apply_l_atomic (UIntArray.full_to_undef_full p n l).
+  cancel.
 Qed.

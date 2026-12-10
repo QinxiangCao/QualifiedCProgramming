@@ -3,6 +3,149 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module eraseOverlapIntervals.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (st_l: (@list Z)),
+ALL (ed_l: (@list Z)),
+ALL (ps: (@list interval)),
+HoareFun ([ * i32;  * i32; i32], i32)%ctype
+  (fun '((_ as st), ((_ as ed), (_ as intervalsSize))) =>
+  (“ (0 <= intervalsSize) ”
+  &&  “ (intervalsSize <= 1000) ”
+  &&  “ (PairIntervals st_l ed_l ps ) ”
+  &&  “ ((@Forall Z) (Z.le ((-10000))) st_l ) ”
+  &&  “ ((@Forall2 Z Z) Z.lt st_l ed_l ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) ed_l ) ”
+  &&  (IntArray.full st intervalsSize st_l )
+  **  (IntArray.full ed intervalsSize ed_l )))
+  (fun '((_ as st), ((_ as ed), (_ as intervalsSize))) retval =>
+  (EX (st1: (@list Z))  (ed1: (@list Z)) ,
+  “ (MinimumRemovals ps retval ) ”
+  &&  (IntArray.full st intervalsSize st1 )
+  **  (IntArray.full ed intervalsSize ed1 )))
+  F.
+End eraseOverlapIntervals.
+Module quicksort_intervals.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32], void)%ctype :=
+  fun F =>
+ALL (st_l: (@list Z)),
+ALL (ed_l: (@list Z)),
+ALL (ps: (@list interval)),
+HoareFun ([ * i32;  * i32; i32], void)%ctype
+  (fun '((_ as st), ((_ as ed), (_ as intervalsSize))) =>
+  (“ (0 <= intervalsSize) ”
+  &&  “ (PairIntervals st_l ed_l ps ) ”
+  &&  (IntArray.full st intervalsSize st_l )
+  **  (IntArray.full ed intervalsSize ed_l )))
+  (fun '((_ as st), ((_ as ed), (_ as intervalsSize))) (_ : unit) =>
+  (EX (st1: (@list Z))  (ed1: (@list Z))  (ps1: (@list interval)) ,
+  “ (PairIntervals st1 ed1 ps1 ) ”
+  &&  “ (IntervalPermutation ps ps1 ) ”
+  &&  “ (IntervalsEndSorted ps1 ) ”
+  &&  (IntArray.full st intervalsSize st1 )
+  **  (IntArray.full ed intervalsSize ed1 )))
+  F.
+End quicksort_intervals.
+Module quicksort_intervals_range.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (st_l: (@list Z)),
+ALL (ed_l: (@list Z)),
+ALL (ps: (@list interval)),
+HoareFun ([ * i32;  * i32; i32; i32; i32], void)%ctype
+  (fun '((_ as st), ((_ as ed), ((_ as intervalsSize), ((_ as left), (_ as right))))) =>
+  (“ (0 <= intervalsSize) ”
+  &&  “ (0 <= left) ”
+  &&  “ ((-1) <= right) ”
+  &&  “ (right < intervalsSize) ”
+  &&  “ (PairIntervals st_l ed_l ps ) ”
+  &&  (IntArray.full st intervalsSize st_l )
+  **  (IntArray.full ed intervalsSize ed_l )))
+  (fun '((_ as st), ((_ as ed), ((_ as intervalsSize), ((_ as left), (_ as right))))) (_ : unit) =>
+  (EX (st1: (@list Z))  (ed1: (@list Z))  (ps1: (@list interval)) ,
+  “ (PairIntervals st1 ed1 ps1 ) ”
+  &&  “ (IntervalPermutation ps ps1 ) ”
+  &&  “ (IntervalSameOutsideRange ps ps1 left right ) ”
+  &&  “ (IntervalsEndSortedRange ps1 left right ) ”
+  &&  (IntArray.full st intervalsSize st1 )
+  **  (IntArray.full ed intervalsSize ed1 )))
+  F.
+End quicksort_intervals_range.
+Module partition_intervals.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (st_l: (@list Z)),
+ALL (ed_l: (@list Z)),
+ALL (ps: (@list interval)),
+HoareFun ([ * i32;  * i32; i32; i32; i32], i32)%ctype
+  (fun '((_ as st), ((_ as ed), ((_ as intervalsSize), ((_ as low), (_ as high))))) =>
+  (“ (0 <= low) ”
+  &&  “ (low <= high) ”
+  &&  “ (high < intervalsSize) ”
+  &&  “ (PairIntervals st_l ed_l ps ) ”
+  &&  (IntArray.full st intervalsSize st_l )
+  **  (IntArray.full ed intervalsSize ed_l )))
+  (fun '((_ as st), ((_ as ed), ((_ as intervalsSize), ((_ as low), (_ as high))))) retval =>
+  (EX (st1: (@list Z))  (ed1: (@list Z))  (ps1: (@list interval)) ,
+  “ (PairIntervals st1 ed1 ps1 ) ”
+  &&  “ (IntervalPermutation ps ps1 ) ”
+  &&  “ (IntervalSameOutsideRange ps ps1 low high ) ”
+  &&  “ (IntervalPartitionedAt ps1 low high retval ) ”
+  &&  (IntArray.full st intervalsSize st1 )
+  **  (IntArray.full ed intervalsSize ed1 )))
+  F.
+End partition_intervals.
+Module swap_intervals.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (st_l: (@list Z)),
+ALL (ed_l: (@list Z)),
+ALL (ps: (@list interval)),
+HoareFun ([ * i32;  * i32; i32; i32], void)%ctype
+  (fun '((_ as st), ((_ as ed), ((_ as i), (_ as j)))) =>
+  (“ (0 <= i) ”
+  &&  “ (i < n) ”
+  &&  “ (0 <= j) ”
+  &&  “ (j < n) ”
+  &&  “ (PairIntervals st_l ed_l ps ) ”
+  &&  (IntArray.full st n st_l )
+  **  (IntArray.full ed n ed_l )))
+  (fun '((_ as st), ((_ as ed), ((_ as i), (_ as j)))) (_ : unit) =>
+  (EX (st1: (@list Z))  (ed1: (@list Z))  (ps1: (@list interval)) ,
+  “ (PairIntervals st1 ed1 ps1 ) ”
+  &&  “ (IntervalSwappedAt ps ps1 i j ) ”
+  &&  (IntArray.full st n st1 )
+  **  (IntArray.full ed n ed1 )))
+  F.
+End swap_intervals.
+End Specs.
+
+Module FnPtrSpec.
+Module eraseOverlapIntervals.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "eraseOverlapIntervals" ) ) Specs.eraseOverlapIntervals.default.
+End eraseOverlapIntervals.
+Module quicksort_intervals.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quicksort_intervals" ) ) Specs.quicksort_intervals.default.
+End quicksort_intervals.
+Module quicksort_intervals_range.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quicksort_intervals_range" ) ) Specs.quicksort_intervals_range.default.
+End quicksort_intervals_range.
+Module partition_intervals.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "partition_intervals" ) ) Specs.partition_intervals.default.
+End partition_intervals.
+Module swap_intervals.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "swap_intervals" ) ) Specs.swap_intervals.default.
+End swap_intervals.
+End FnPtrSpec.
+
 (*----- Function swap_intervals -----*)
 
 Definition swap_intervals_return_wit_1 :=
@@ -199,6 +342,23 @@ forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high:
 .
 
 Definition partition_intervals_safety_wit_4 :=
+forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high: Z) (st1: (@list Z)) (ed1: (@list Z)) (ps1: (@list interval)) (i: Z) (j: Z) (pivot_end: Z)  (PreH1 : ((Znth j ed1 0) <= pivot_end)) (PreH2 : (j < high)) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < intervalsSize)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (pivot_end = (Znth high ed1 0))) (PreH10 : (PairIntervals st1 ed1 ps1 )) (PreH11 : (LomutoScanState ps ps1 low high i j pivot_end )),
+  (IntArray.full ed intervalsSize ed1 )
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "ed" ) )) # Ptr  |-> ed)
+  **  ((( &( "intervalsSize" ) )) # Int  |-> intervalsSize)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pivot_end" ) )) # Int  |-> pivot_end)
+  **  (IntArray.full st intervalsSize st1 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_intervals_safety_wit_5 :=
 forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high: Z) (st1: (@list Z)) (ed1: (@list Z)) (ps1: (@list interval)) (i: Z) (j: Z) (pivot_end: Z) (st1_2: (@list Z)) (ed1_2: (@list Z)) (ps1_2: (@list interval))  (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2 )) (PreH2 : (IntervalSwappedAt ps1 ps1_2 (i + 1 ) j )) (PreH3 : ((Znth j ed1 0) <= pivot_end)) (PreH4 : (j < high)) (PreH5 : (0 <= low)) (PreH6 : (low <= high)) (PreH7 : (high < intervalsSize)) (PreH8 : ((low - 1 ) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (pivot_end = (Znth high ed1 0))) (PreH12 : (PairIntervals st1 ed1 ps1 )) (PreH13 : (LomutoScanState ps ps1 low high i j pivot_end )),
   (IntArray.full st intervalsSize st1_2 )
   **  (IntArray.full ed intervalsSize ed1_2 )
@@ -215,7 +375,24 @@ forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition partition_intervals_safety_wit_5 :=
+Definition partition_intervals_safety_wit_6 :=
+forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high: Z) (st1: (@list Z)) (ed1: (@list Z)) (ps1: (@list interval)) (i: Z) (j: Z) (pivot_end: Z) (st1_2: (@list Z)) (ed1_2: (@list Z)) (ps1_2: (@list interval))  (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2 )) (PreH2 : (IntervalSwappedAt ps1 ps1_2 (i + 1 ) j )) (PreH3 : ((Znth j ed1 0) <= pivot_end)) (PreH4 : (j < high)) (PreH5 : (0 <= low)) (PreH6 : (low <= high)) (PreH7 : (high < intervalsSize)) (PreH8 : ((low - 1 ) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (pivot_end = (Znth high ed1 0))) (PreH12 : (PairIntervals st1 ed1 ps1 )) (PreH13 : (LomutoScanState ps ps1 low high i j pivot_end )),
+  (IntArray.full st intervalsSize st1_2 )
+  **  (IntArray.full ed intervalsSize ed1_2 )
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "ed" ) )) # Ptr  |-> ed)
+  **  ((( &( "intervalsSize" ) )) # Int  |-> intervalsSize)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pivot_end" ) )) # Int  |-> pivot_end)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_intervals_safety_wit_7 :=
 forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high: Z) (st1: (@list Z)) (ed1: (@list Z)) (ps1: (@list interval)) (i: Z) (j: Z) (pivot_end: Z)  (PreH1 : ((Znth j ed1 0) > pivot_end)) (PreH2 : (j < high)) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < intervalsSize)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (pivot_end = (Znth high ed1 0))) (PreH10 : (PairIntervals st1 ed1 ps1 )) (PreH11 : (LomutoScanState ps ps1 low high i j pivot_end )),
   (IntArray.full ed intervalsSize ed1 )
   **  ((( &( "st" ) )) # Ptr  |-> st)
@@ -232,7 +409,24 @@ forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition partition_intervals_safety_wit_6 :=
+Definition partition_intervals_safety_wit_8 :=
+forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high: Z) (st1: (@list Z)) (ed1: (@list Z)) (ps1: (@list interval)) (i: Z) (j: Z) (pivot_end: Z)  (PreH1 : ((Znth j ed1 0) > pivot_end)) (PreH2 : (j < high)) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < intervalsSize)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (pivot_end = (Znth high ed1 0))) (PreH10 : (PairIntervals st1 ed1 ps1 )) (PreH11 : (LomutoScanState ps ps1 low high i j pivot_end )),
+  (IntArray.full ed intervalsSize ed1 )
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "ed" ) )) # Ptr  |-> ed)
+  **  ((( &( "intervalsSize" ) )) # Int  |-> intervalsSize)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pivot_end" ) )) # Int  |-> pivot_end)
+  **  (IntArray.full st intervalsSize st1 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_intervals_safety_wit_9 :=
 forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high: Z) (st1: (@list Z)) (ed1: (@list Z)) (ps1: (@list interval)) (i: Z) (j: Z) (pivot_end: Z)  (PreH1 : (j >= high)) (PreH2 : (0 <= low)) (PreH3 : (low <= high)) (PreH4 : (high < intervalsSize)) (PreH5 : ((low - 1 ) <= i)) (PreH6 : (i < j)) (PreH7 : (j <= high)) (PreH8 : (pivot_end = (Znth high ed1 0))) (PreH9 : (PairIntervals st1 ed1 ps1 )) (PreH10 : (LomutoScanState ps ps1 low high i j pivot_end )),
   ((( &( "st" ) )) # Ptr  |-> st)
   **  ((( &( "ed" ) )) # Ptr  |-> ed)
@@ -248,7 +442,7 @@ forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition partition_intervals_safety_wit_7 :=
+Definition partition_intervals_safety_wit_10 :=
 forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high: Z) (st1: (@list Z)) (ed1: (@list Z)) (ps1: (@list interval)) (i: Z) (j: Z) (pivot_end: Z)  (PreH1 : (j >= high)) (PreH2 : (0 <= low)) (PreH3 : (low <= high)) (PreH4 : (high < intervalsSize)) (PreH5 : ((low - 1 ) <= i)) (PreH6 : (i < j)) (PreH7 : (j <= high)) (PreH8 : (pivot_end = (Znth high ed1 0))) (PreH9 : (PairIntervals st1 ed1 ps1 )) (PreH10 : (LomutoScanState ps ps1 low high i j pivot_end )),
   ((( &( "st" ) )) # Ptr  |-> st)
   **  ((( &( "ed" ) )) # Ptr  |-> ed)
@@ -264,7 +458,7 @@ forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high:
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition partition_intervals_safety_wit_8 :=
+Definition partition_intervals_safety_wit_11 :=
 forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high: Z) (st1: (@list Z)) (ed1: (@list Z)) (ps1: (@list interval)) (i: Z) (j: Z) (pivot_end: Z) (st1_2: (@list Z)) (ed1_2: (@list Z)) (ps1_2: (@list interval))  (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2 )) (PreH2 : (IntervalSwappedAt ps1 ps1_2 (i + 1 ) high )) (PreH3 : (j >= high)) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < intervalsSize)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (pivot_end = (Znth high ed1 0))) (PreH11 : (PairIntervals st1 ed1 ps1 )) (PreH12 : (LomutoScanState ps ps1 low high i j pivot_end )),
   (IntArray.full st intervalsSize st1_2 )
   **  (IntArray.full ed intervalsSize ed1_2 )
@@ -280,7 +474,7 @@ forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition partition_intervals_safety_wit_9 :=
+Definition partition_intervals_safety_wit_12 :=
 forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (low: Z) (high: Z) (st1: (@list Z)) (ed1: (@list Z)) (ps1: (@list interval)) (i: Z) (j: Z) (pivot_end: Z) (st1_2: (@list Z)) (ed1_2: (@list Z)) (ps1_2: (@list interval))  (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2 )) (PreH2 : (IntervalSwappedAt ps1 ps1_2 (i + 1 ) high )) (PreH3 : (j >= high)) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < intervalsSize)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (pivot_end = (Znth high ed1 0))) (PreH11 : (PairIntervals st1 ed1 ps1 )) (PreH12 : (LomutoScanState ps ps1 low high i j pivot_end )),
   (IntArray.full st intervalsSize st1_2 )
   **  (IntArray.full ed intervalsSize ed1_2 )
@@ -989,6 +1183,21 @@ forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (sorted_st: (@l
 
 Definition eraseOverlapIntervals_safety_wit_7 :=
 forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (sorted_st: (@list Z)) (sorted_ed: (@list Z)) (sorted_ps: (@list interval)) (i: Z) (kept: Z) (last_end: Z)  (PreH1 : ((Znth i sorted_st 0) >= last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps )) (PreH8 : ((@Forall Z) (Z.le ((-10000))) sorted_st )) (PreH9 : ((@Forall2 Z Z) Z.lt sorted_st sorted_ed )) (PreH10 : ((@Forall Z) (Z.ge (10000)) sorted_ed )) (PreH11 : (IntervalPermutation ps sorted_ps )) (PreH12 : (IntervalsEndSorted sorted_ps )) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end )),
+  (IntArray.full st intervalsSize sorted_st )
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "ed" ) )) # Ptr  |-> ed)
+  **  ((( &( "intervalsSize" ) )) # Int  |-> intervalsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "kept" ) )) # Int  |-> kept)
+  **  ((( &( "last_end" ) )) # Int  |-> last_end)
+  **  (IntArray.full ed intervalsSize sorted_ed )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition eraseOverlapIntervals_safety_wit_8 :=
+forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (sorted_st: (@list Z)) (sorted_ed: (@list Z)) (sorted_ps: (@list interval)) (i: Z) (kept: Z) (last_end: Z)  (PreH1 : ((Znth i sorted_st 0) >= last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps )) (PreH8 : ((@Forall Z) (Z.le ((-10000))) sorted_st )) (PreH9 : ((@Forall2 Z Z) Z.lt sorted_st sorted_ed )) (PreH10 : ((@Forall Z) (Z.ge (10000)) sorted_ed )) (PreH11 : (IntervalPermutation ps sorted_ps )) (PreH12 : (IntervalsEndSorted sorted_ps )) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end )),
   (IntArray.full ed intervalsSize sorted_ed )
   **  (IntArray.full st intervalsSize sorted_st )
   **  ((( &( "st" ) )) # Ptr  |-> st)
@@ -1002,7 +1211,22 @@ forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (sorted_st: (@l
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition eraseOverlapIntervals_safety_wit_8 :=
+Definition eraseOverlapIntervals_safety_wit_9 :=
+forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (sorted_st: (@list Z)) (sorted_ed: (@list Z)) (sorted_ps: (@list interval)) (i: Z) (kept: Z) (last_end: Z)  (PreH1 : ((Znth i sorted_st 0) >= last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps )) (PreH8 : ((@Forall Z) (Z.le ((-10000))) sorted_st )) (PreH9 : ((@Forall2 Z Z) Z.lt sorted_st sorted_ed )) (PreH10 : ((@Forall Z) (Z.ge (10000)) sorted_ed )) (PreH11 : (IntervalPermutation ps sorted_ps )) (PreH12 : (IntervalsEndSorted sorted_ps )) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end )),
+  (IntArray.full ed intervalsSize sorted_ed )
+  **  (IntArray.full st intervalsSize sorted_st )
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "ed" ) )) # Ptr  |-> ed)
+  **  ((( &( "intervalsSize" ) )) # Int  |-> intervalsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "kept" ) )) # Int  |-> (kept + 1 ))
+  **  ((( &( "last_end" ) )) # Int  |-> (Znth i sorted_ed 0))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition eraseOverlapIntervals_safety_wit_10 :=
 forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (sorted_st: (@list Z)) (sorted_ed: (@list Z)) (sorted_ps: (@list interval)) (i: Z) (kept: Z) (last_end: Z)  (PreH1 : ((Znth i sorted_st 0) < last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps )) (PreH8 : ((@Forall Z) (Z.le ((-10000))) sorted_st )) (PreH9 : ((@Forall2 Z Z) Z.lt sorted_st sorted_ed )) (PreH10 : ((@Forall Z) (Z.ge (10000)) sorted_ed )) (PreH11 : (IntervalPermutation ps sorted_ps )) (PreH12 : (IntervalsEndSorted sorted_ps )) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end )),
   (IntArray.full st intervalsSize sorted_st )
   **  ((( &( "st" ) )) # Ptr  |-> st)
@@ -1017,7 +1241,22 @@ forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (sorted_st: (@l
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition eraseOverlapIntervals_safety_wit_9 :=
+Definition eraseOverlapIntervals_safety_wit_11 :=
+forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (sorted_st: (@list Z)) (sorted_ed: (@list Z)) (sorted_ps: (@list interval)) (i: Z) (kept: Z) (last_end: Z)  (PreH1 : ((Znth i sorted_st 0) < last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps )) (PreH8 : ((@Forall Z) (Z.le ((-10000))) sorted_st )) (PreH9 : ((@Forall2 Z Z) Z.lt sorted_st sorted_ed )) (PreH10 : ((@Forall Z) (Z.ge (10000)) sorted_ed )) (PreH11 : (IntervalPermutation ps sorted_ps )) (PreH12 : (IntervalsEndSorted sorted_ps )) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end )),
+  (IntArray.full st intervalsSize sorted_st )
+  **  ((( &( "st" ) )) # Ptr  |-> st)
+  **  ((( &( "ed" ) )) # Ptr  |-> ed)
+  **  ((( &( "intervalsSize" ) )) # Int  |-> intervalsSize)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "kept" ) )) # Int  |-> kept)
+  **  ((( &( "last_end" ) )) # Int  |-> last_end)
+  **  (IntArray.full ed intervalsSize sorted_ed )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition eraseOverlapIntervals_safety_wit_12 :=
 forall (ps: (@list interval)) (st: Z) (ed: Z) (intervalsSize: Z) (sorted_st: (@list Z)) (sorted_ed: (@list Z)) (sorted_ps: (@list interval)) (i: Z) (kept: Z) (last_end: Z)  (PreH1 : (i >= intervalsSize)) (PreH2 : (1 <= i)) (PreH3 : (i <= intervalsSize)) (PreH4 : (1 <= kept)) (PreH5 : (kept <= i)) (PreH6 : (PairIntervals sorted_st sorted_ed sorted_ps )) (PreH7 : ((@Forall Z) (Z.le ((-10000))) sorted_st )) (PreH8 : ((@Forall2 Z Z) Z.lt sorted_st sorted_ed )) (PreH9 : ((@Forall Z) (Z.ge (10000)) sorted_ed )) (PreH10 : (IntervalPermutation ps sorted_ps )) (PreH11 : (IntervalsEndSorted sorted_ps )) (PreH12 : (GreedyPrefixState sorted_ps i kept last_end )),
   ((( &( "st" ) )) # Ptr  |-> st)
   **  ((( &( "ed" ) )) # Ptr  |-> ed)
@@ -1295,6 +1534,9 @@ Axiom proof_of_partition_intervals_safety_wit_6 : partition_intervals_safety_wit
 Axiom proof_of_partition_intervals_safety_wit_7 : partition_intervals_safety_wit_7.
 Axiom proof_of_partition_intervals_safety_wit_8 : partition_intervals_safety_wit_8.
 Axiom proof_of_partition_intervals_safety_wit_9 : partition_intervals_safety_wit_9.
+Axiom proof_of_partition_intervals_safety_wit_10 : partition_intervals_safety_wit_10.
+Axiom proof_of_partition_intervals_safety_wit_11 : partition_intervals_safety_wit_11.
+Axiom proof_of_partition_intervals_safety_wit_12 : partition_intervals_safety_wit_12.
 Axiom proof_of_partition_intervals_entail_wit_1 : partition_intervals_entail_wit_1.
 Axiom proof_of_partition_intervals_entail_wit_2_1 : partition_intervals_entail_wit_2_1.
 Axiom proof_of_partition_intervals_entail_wit_2_2 : partition_intervals_entail_wit_2_2.
@@ -1330,6 +1572,9 @@ Axiom proof_of_eraseOverlapIntervals_safety_wit_6 : eraseOverlapIntervals_safety
 Axiom proof_of_eraseOverlapIntervals_safety_wit_7 : eraseOverlapIntervals_safety_wit_7.
 Axiom proof_of_eraseOverlapIntervals_safety_wit_8 : eraseOverlapIntervals_safety_wit_8.
 Axiom proof_of_eraseOverlapIntervals_safety_wit_9 : eraseOverlapIntervals_safety_wit_9.
+Axiom proof_of_eraseOverlapIntervals_safety_wit_10 : eraseOverlapIntervals_safety_wit_10.
+Axiom proof_of_eraseOverlapIntervals_safety_wit_11 : eraseOverlapIntervals_safety_wit_11.
+Axiom proof_of_eraseOverlapIntervals_safety_wit_12 : eraseOverlapIntervals_safety_wit_12.
 Axiom proof_of_eraseOverlapIntervals_entail_wit_1 : eraseOverlapIntervals_entail_wit_1.
 Axiom proof_of_eraseOverlapIntervals_entail_wit_2_1 : eraseOverlapIntervals_entail_wit_2_1.
 Axiom proof_of_eraseOverlapIntervals_entail_wit_2_2 : eraseOverlapIntervals_entail_wit_2_2.

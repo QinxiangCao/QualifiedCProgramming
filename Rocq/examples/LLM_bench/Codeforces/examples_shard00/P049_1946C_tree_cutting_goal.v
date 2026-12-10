@@ -3,6 +3,320 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (_ : Inhabited (Z * Z)),
+ALL (nv: Z),
+ALL (kv: Z),
+ALL (edges: (@list (Z * Z))),
+ALL (eu_data: (@list Z)),
+ALL (ev_data: (@list Z)),
+ALL (n_before: Z),
+ALL (k_before: Z),
+ALL (head_before: Z),
+ALL (to_before: Z),
+ALL (next_before: Z),
+ALL (parent_before: Z),
+ALL (order_before: Z),
+ALL (size_before: Z),
+HoareFun ([i32; i32;  * i32;  * i32], i32)%ctype
+  (fun '((_ as nn), ((_ as kk), ((_ as eu), (_ as ev)))) =>
+  (“ (1 <= kv) ”
+  &&  “ (kv < nv) ”
+  &&  “ (nv <= 100000) ”
+  &&  “ (((@Zlength (Z * Z)) (edges)) = (nv - 1 )) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (Z * Z)) (edges)))) -> (((1 <= ((@fst Z Z) ((Znth i edges inhabitant)))) /\ (((@fst Z Z) ((Znth i edges inhabitant))) <= nv)) /\ ((1 <= ((@snd Z Z) ((Znth i edges inhabitant)))) /\ (((@snd Z Z) ((Znth i edges inhabitant))) <= nv)))) ”
+  &&  “ (Pre nv kv edges ) ”
+  &&  “ (nn = nv) ”
+  &&  “ (kk = kv) ”
+  &&  “ (((@Zlength Z) (eu_data)) = ((@Zlength (Z * Z)) (edges))) ”
+  &&  “ (((@Zlength Z) (ev_data)) = ((@Zlength (Z * Z)) (edges))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (Z * Z)) (edges)))) -> (((Znth i eu_data 0) = (((@fst Z Z) ((Znth i edges inhabitant))) - 1 )) /\ ((Znth i ev_data 0) = (((@snd Z Z) ((Znth i edges inhabitant))) - 1 )))) ”
+  &&  (IntArray.full eu ((@Zlength (Z * Z)) (edges)) eu_data )
+  **  (IntArray.full ev ((@Zlength (Z * Z)) (edges)) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> n_before)
+  **  ((( &( "k" ) )) # Int  |-> k_before)
+  **  ((( &( "head" ) )) # Ptr  |-> head_before)
+  **  ((( &( "to" ) )) # Ptr  |-> to_before)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_before)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_before)
+  **  ((( &( "order" ) )) # Ptr  |-> order_before)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_before)))
+  (fun '((_ as nn), ((_ as kk), ((_ as eu), (_ as ev)))) retval =>
+  (EX (head_after: Z)  (to_after: Z)  (next_after: Z)  (parent_after: Z)  (order_after: Z)  (size_after: Z) ,
+  “ (Spec nv kv edges retval ) ”
+  &&  (IntArray.full eu ((@Zlength (Z * Z)) (edges)) eu_data )
+  **  (IntArray.full ev ((@Zlength (Z * Z)) (edges)) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_after)
+  **  ((( &( "to" ) )) # Ptr  |-> to_after)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_after)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_after)
+  **  ((( &( "order" ) )) # Ptr  |-> order_after)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_after)))
+  F.
+End solver.
+Module feasible.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+ALL (nv: Z),
+ALL (kv: Z),
+ALL (edges: (@list (Z * Z))),
+ALL (head_p: Z),
+ALL (to_p: Z),
+ALL (next_p: Z),
+ALL (parent_p: Z),
+ALL (order_p: Z),
+ALL (size_p: Z),
+ALL (head_data: (@list Z)),
+ALL (to_data: (@list Z)),
+ALL (next_data: (@list Z)),
+ALL (parent_data: (@list Z)),
+ALL (order_data: (@list Z)),
+HoareFun ([i32], i32)%ctype
+  (fun minimum =>
+  (“ (1 <= minimum) ”
+  &&  “ (minimum <= nv) ”
+  &&  “ (1 <= kv) ”
+  &&  “ (kv < nv) ”
+  &&  “ (nv <= 100000) ”
+  &&  “ (Pre nv kv edges ) ”
+  &&  “ (AdjacencyModel nv edges head_data to_data next_data ) ”
+  &&  “ (RootedOrderModel nv edges parent_data order_data ) ”
+  &&  “ (((@Zlength Z) (head_data)) = nv) ”
+  &&  “ (((@Zlength Z) (parent_data)) = nv) ”
+  &&  “ (((@Zlength Z) (order_data)) = nv) ”
+  &&  “ (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 )) ”
+  &&  “ (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 )) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv))) ”
+  &&  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_p)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_p)
+  **  ((( &( "order" ) )) # Ptr  |-> order_p)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  (IntArray.full parent_p nv parent_data )
+  **  (IntArray.full order_p nv order_data )
+  **  (IntArray.undef_full size_p nv )))
+  (fun minimum retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval <= 1) ”
+  &&  “ ((retval <> 0) <-> (ThresholdFeasible nv kv edges minimum )) ”
+  &&  “ forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv))) ”
+  &&  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_p)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_p)
+  **  ((( &( "order" ) )) # Ptr  |-> order_p)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  (IntArray.full parent_p nv parent_data )
+  **  (IntArray.full order_p nv order_data )
+  **  (IntArray.undef_full size_p nv )))
+  F.
+End feasible.
+Module free.
+Definition free_head : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+ALL (values: (@list Z)),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (“ (0 <= cap) ”
+  &&  “ (((@Zlength Z) (values)) = cap) ”
+  &&  (IntArray.full ptr cap values )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+Definition free_to : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+ALL (values: (@list Z)),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (“ (0 <= cap) ”
+  &&  “ (((@Zlength Z) (values)) = cap) ”
+  &&  (IntArray.full ptr cap values )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+Definition free_next_edge : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+ALL (values: (@list Z)),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (“ (0 <= cap) ”
+  &&  “ (((@Zlength Z) (values)) = cap) ”
+  &&  (IntArray.full ptr cap values )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+Definition free_parent : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+ALL (values: (@list Z)),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (“ (0 <= cap) ”
+  &&  “ (((@Zlength Z) (values)) = cap) ”
+  &&  (IntArray.full ptr cap values )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+Definition free_order : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+ALL (values: (@list Z)),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (“ (0 <= cap) ”
+  &&  “ (((@Zlength Z) (values)) = cap) ”
+  &&  (IntArray.full ptr cap values )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+Definition free_size_sub : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (“ (0 <= cap) ”
+  &&  (IntArray.undef_full ptr cap )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+End free.
+Module malloc.
+Definition malloc_head : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 <= cap) ”
+  &&  “ (size = (cap * sizeof(INT) )) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.undef_full retval cap )))
+  F.
+Definition malloc_to : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 <= cap) ”
+  &&  “ (size = (cap * sizeof(INT) )) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.undef_full retval cap )))
+  F.
+Definition malloc_next_edge : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 <= cap) ”
+  &&  “ (size = (cap * sizeof(INT) )) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.undef_full retval cap )))
+  F.
+Definition malloc_parent : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 <= cap) ”
+  &&  “ (size = (cap * sizeof(INT) )) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.undef_full retval cap )))
+  F.
+Definition malloc_order : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 <= cap) ”
+  &&  “ (size = (cap * sizeof(INT) )) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.undef_full retval cap )))
+  F.
+Definition malloc_size_sub : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 <= cap) ”
+  &&  “ (size = (cap * sizeof(INT) )) ”
+  &&  emp))
+  (fun size retval =>
+  (EX (cells: (@list (@option Z))) ,
+  “ (retval <> 0) ”
+  &&  “ (FreshSizeCells cap cells ) ”
+  &&  “ (((@Zlength (@option Z)) (cells)) = cap) ”
+  &&  (IntArray.mixed_full retval cap cells )))
+  F.
+End malloc.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module feasible.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "feasible" ) ) Specs.feasible.default.
+End feasible.
+Module free.
+Definition free_head : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_head.
+Definition free_to : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_to.
+Definition free_next_edge : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_next_edge.
+Definition free_parent : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_parent.
+Definition free_order : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_order.
+Definition free_size_sub : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_size_sub.
+End free.
+Module malloc.
+Definition malloc_head : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_head.
+Definition malloc_to : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_to.
+Definition malloc_next_edge : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_next_edge.
+Definition malloc_parent : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_parent.
+Definition malloc_order : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_order.
+Definition malloc_size_sub : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_size_sub.
+End malloc.
+End FnPtrSpec.
+
 (*----- Function feasible -----*)
 
 Definition feasible_safety_wit_1 :=
@@ -54,6 +368,30 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
 
 Definition feasible_safety_wit_3 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (initialized: (@list Z)) (i: Z)  (PreH1 : (i < nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized )) (PreH5 : (Pre nv kv edges )) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH7 : (RootedOrderModel nv edges parent_data order_data )) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))),
+  (IntArray.seg size_p 0 (i + 1 ) ((@app Z) (initialized) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg size_p (i + 1 ) nv )
+  **  ((( &( "minimum" ) )) # Int  |-> minimum)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_p)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_p)
+  **  ((( &( "order" ) )) # Ptr  |-> order_p)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  (IntArray.full parent_p nv parent_data )
+  **  (IntArray.full order_p nv order_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_4 :=
+forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (initialized: (@list Z)) (i: Z)  (PreH1 : (i < nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized )) (PreH5 : (Pre nv kv edges )) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH7 : (RootedOrderModel nv edges parent_data order_data )) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))),
   ((( &( "minimum" ) )) # Int  |-> minimum)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> nv)
@@ -76,7 +414,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition feasible_safety_wit_4 :=
+Definition feasible_safety_wit_5 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (initialized: (@list Z)) (i: Z)  (PreH1 : (i >= nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized )) (PreH5 : (Pre nv kv edges )) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH7 : (RootedOrderModel nv edges parent_data order_data )) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))),
   ((( &( "components" ) )) # Int  |->_)
   **  ((( &( "minimum" ) )) # Int  |-> minimum)
@@ -100,7 +438,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_5 :=
+Definition feasible_safety_wit_6 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (initialized: (@list Z)) (i: Z)  (PreH1 : (i >= nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized )) (PreH5 : (Pre nv kv edges )) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH7 : (RootedOrderModel nv edges parent_data order_data )) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))),
   ((( &( "oi" ) )) # Int  |->_)
   **  ((( &( "components" ) )) # Int  |-> 0)
@@ -125,7 +463,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= (nv - 1 )) ”
 .
 
-Definition feasible_safety_wit_6 :=
+Definition feasible_safety_wit_7 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (initialized: (@list Z)) (i: Z)  (PreH1 : (i >= nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized )) (PreH5 : (Pre nv kv edges )) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH7 : (RootedOrderModel nv edges parent_data order_data )) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))),
   ((( &( "oi" ) )) # Int  |->_)
   **  ((( &( "components" ) )) # Int  |-> 0)
@@ -150,7 +488,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition feasible_safety_wit_7 :=
+Definition feasible_safety_wit_8 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : (1 <= minimum)) (PreH2 : (minimum <= nv)) (PreH3 : ((-1) <= oi)) (PreH4 : (oi < nv)) (PreH5 : (0 <= components)) (PreH6 : (components <= ((nv - 1 ) - oi ))) (PreH7 : (((@Zlength Z) (sizes)) = nv)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH9 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH10 : (Pre nv kv edges )) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH12 : (RootedOrderModel nv edges parent_data order_data )) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH14 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   ((( &( "minimum" ) )) # Int  |-> minimum)
   **  ((( &( "oi" ) )) # Int  |-> oi)
@@ -174,7 +512,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_8 :=
+Definition feasible_safety_wit_9 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) sizes 0) >= minimum)) (PreH2 : (oi >= 0)) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : (0 <= components)) (PreH8 : (components <= ((nv - 1 ) - oi ))) (PreH9 : (((@Zlength Z) (sizes)) = nv)) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH11 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH12 : (Pre nv kv edges )) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH14 : (RootedOrderModel nv edges parent_data order_data )) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   (IntArray.full size_p nv sizes )
   **  (IntArray.full order_p nv order_data )
@@ -199,7 +537,32 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= (components + 1 )) ”
 .
 
-Definition feasible_safety_wit_9 :=
+Definition feasible_safety_wit_10 :=
+forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) sizes 0) >= minimum)) (PreH2 : (oi >= 0)) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : (0 <= components)) (PreH8 : (components <= ((nv - 1 ) - oi ))) (PreH9 : (((@Zlength Z) (sizes)) = nv)) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH11 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH12 : (Pre nv kv edges )) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH14 : (RootedOrderModel nv edges parent_data order_data )) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
+  (IntArray.full size_p nv sizes )
+  **  (IntArray.full order_p nv order_data )
+  **  ((( &( "v" ) )) # Int  |-> (Znth oi order_data 0))
+  **  ((( &( "minimum" ) )) # Int  |-> minimum)
+  **  ((( &( "oi" ) )) # Int  |-> oi)
+  **  ((( &( "components" ) )) # Int  |-> components)
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_p)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_p)
+  **  ((( &( "order" ) )) # Ptr  |-> order_p)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  (IntArray.full parent_p nv parent_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_11 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) sizes 0) >= minimum)) (PreH2 : (oi >= 0)) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : (0 <= components)) (PreH8 : (components <= ((nv - 1 ) - oi ))) (PreH9 : (((@Zlength Z) (sizes)) = nv)) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH11 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH12 : (Pre nv kv edges )) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH14 : (RootedOrderModel nv edges parent_data order_data )) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   (IntArray.full size_p nv sizes )
   **  (IntArray.full order_p nv order_data )
@@ -224,7 +587,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_10 :=
+Definition feasible_safety_wit_12 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) sizes 0) >= minimum)) (PreH2 : (oi >= 0)) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : (0 <= components)) (PreH8 : (components <= ((nv - 1 ) - oi ))) (PreH9 : (((@Zlength Z) (sizes)) = nv)) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH11 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH12 : (Pre nv kv edges )) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH14 : (RootedOrderModel nv edges parent_data order_data )) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   (IntArray.full parent_p nv parent_data )
   **  (IntArray.full size_p nv ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) )
@@ -249,7 +612,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_11 :=
+Definition feasible_safety_wit_13 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) sizes 0) < minimum)) (PreH2 : (oi >= 0)) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : (0 <= components)) (PreH8 : (components <= ((nv - 1 ) - oi ))) (PreH9 : (((@Zlength Z) (sizes)) = nv)) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH11 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH12 : (Pre nv kv edges )) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH14 : (RootedOrderModel nv edges parent_data order_data )) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   (IntArray.full parent_p nv parent_data )
   **  (IntArray.full size_p nv sizes )
@@ -274,7 +637,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition feasible_safety_wit_12 :=
+Definition feasible_safety_wit_14 :=
 (
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) (PreH2 : ((Znth (Znth oi order_data 0) sizes 0) >= minimum)) (PreH3 : (oi >= 0)) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : (0 <= components)) (PreH9 : (components <= ((nv - 1 ) - oi ))) (PreH10 : (((@Zlength Z) (sizes)) = nv)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH12 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH13 : (Pre nv kv edges )) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (RootedOrderModel nv edges parent_data order_data )) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   (IntArray.full size_p nv ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) )
@@ -324,7 +687,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= ((Znth (Znth (Znth oi order_data 0) parent_data 0) ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) 0) + (Znth (Znth oi order_data 0) ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) 0) )) ”
 ).
 
-Definition feasible_safety_wit_12_split_goal_1 :=
+Definition feasible_safety_wit_14_split_goal_1 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) (PreH2 : ((Znth (Znth oi order_data 0) sizes 0) >= minimum)) (PreH3 : (oi >= 0)) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : (0 <= components)) (PreH9 : (components <= ((nv - 1 ) - oi ))) (PreH10 : (((@Zlength Z) (sizes)) = nv)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH12 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH13 : (Pre nv kv edges )) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (RootedOrderModel nv edges parent_data order_data )) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   (IntArray.full size_p nv ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) )
   **  (IntArray.full parent_p nv parent_data )
@@ -348,7 +711,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   “ (((Znth (Znth (Znth oi order_data 0) parent_data 0) ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) 0) + (Znth (Znth oi order_data 0) ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) 0) ) <= INT_MAX) ”
 .
 
-Definition feasible_safety_wit_12_split_goal_2 :=
+Definition feasible_safety_wit_14_split_goal_2 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) (PreH2 : ((Znth (Znth oi order_data 0) sizes 0) >= minimum)) (PreH3 : (oi >= 0)) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : (0 <= components)) (PreH9 : (components <= ((nv - 1 ) - oi ))) (PreH10 : (((@Zlength Z) (sizes)) = nv)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH12 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH13 : (Pre nv kv edges )) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (RootedOrderModel nv edges parent_data order_data )) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   (IntArray.full size_p nv ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) )
   **  (IntArray.full parent_p nv parent_data )
@@ -372,7 +735,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   “ ((INT_MIN) <= ((Znth (Znth (Znth oi order_data 0) parent_data 0) ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) 0) + (Znth (Znth oi order_data 0) ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) 0) )) ”
 .
 
-Definition feasible_safety_wit_13 :=
+Definition feasible_safety_wit_15 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) (PreH2 : ((Znth (Znth oi order_data 0) sizes 0) < minimum)) (PreH3 : (oi >= 0)) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : (0 <= components)) (PreH9 : (components <= ((nv - 1 ) - oi ))) (PreH10 : (((@Zlength Z) (sizes)) = nv)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH12 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH13 : (Pre nv kv edges )) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (RootedOrderModel nv edges parent_data order_data )) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   (IntArray.full size_p nv sizes )
   **  (IntArray.full parent_p nv parent_data )
@@ -397,7 +760,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= ((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) )) ”
 .
 
-Definition feasible_safety_wit_14 :=
+Definition feasible_safety_wit_16 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) (PreH2 : ((Znth (Znth oi order_data 0) sizes 0) >= minimum)) (PreH3 : (oi >= 0)) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : (0 <= components)) (PreH9 : (components <= ((nv - 1 ) - oi ))) (PreH10 : (((@Zlength Z) (sizes)) = nv)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH12 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH13 : (Pre nv kv edges )) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (RootedOrderModel nv edges parent_data order_data )) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   (IntArray.full size_p nv ((@replace_Znth Z) ((Znth (Znth oi order_data 0) parent_data 0)) (((Znth (Znth (Znth oi order_data 0) parent_data 0) ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) 0) + (Znth (Znth oi order_data 0) ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) 0) )) (((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)))) )
   **  (IntArray.full parent_p nv parent_data )
@@ -421,7 +784,31 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= (oi - 1 )) ”
 .
 
-Definition feasible_safety_wit_15 :=
+Definition feasible_safety_wit_17 :=
+forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) (PreH2 : ((Znth (Znth oi order_data 0) sizes 0) >= minimum)) (PreH3 : (oi >= 0)) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : (0 <= components)) (PreH9 : (components <= ((nv - 1 ) - oi ))) (PreH10 : (((@Zlength Z) (sizes)) = nv)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH12 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH13 : (Pre nv kv edges )) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (RootedOrderModel nv edges parent_data order_data )) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
+  (IntArray.full size_p nv ((@replace_Znth Z) ((Znth (Znth oi order_data 0) parent_data 0)) (((Znth (Znth (Znth oi order_data 0) parent_data 0) ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) 0) + (Znth (Znth oi order_data 0) ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) 0) )) (((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)))) )
+  **  (IntArray.full parent_p nv parent_data )
+  **  (IntArray.full order_p nv order_data )
+  **  ((( &( "minimum" ) )) # Int  |-> minimum)
+  **  ((( &( "oi" ) )) # Int  |-> oi)
+  **  ((( &( "components" ) )) # Int  |-> (components + 1 ))
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_p)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_p)
+  **  ((( &( "order" ) )) # Ptr  |-> order_p)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_18 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) (PreH2 : ((Znth (Znth oi order_data 0) sizes 0) < minimum)) (PreH3 : (oi >= 0)) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : (0 <= components)) (PreH9 : (components <= ((nv - 1 ) - oi ))) (PreH10 : (((@Zlength Z) (sizes)) = nv)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH12 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH13 : (Pre nv kv edges )) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (RootedOrderModel nv edges parent_data order_data )) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   (IntArray.full size_p nv ((@replace_Znth Z) ((Znth (Znth oi order_data 0) parent_data 0)) (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) )) (sizes)) )
   **  (IntArray.full parent_p nv parent_data )
@@ -445,7 +832,31 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= (oi - 1 )) ”
 .
 
-Definition feasible_safety_wit_16 :=
+Definition feasible_safety_wit_19 :=
+forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) (PreH2 : ((Znth (Znth oi order_data 0) sizes 0) < minimum)) (PreH3 : (oi >= 0)) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : (0 <= components)) (PreH9 : (components <= ((nv - 1 ) - oi ))) (PreH10 : (((@Zlength Z) (sizes)) = nv)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH12 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH13 : (Pre nv kv edges )) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (RootedOrderModel nv edges parent_data order_data )) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
+  (IntArray.full size_p nv ((@replace_Znth Z) ((Znth (Znth oi order_data 0) parent_data 0)) (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) )) (sizes)) )
+  **  (IntArray.full parent_p nv parent_data )
+  **  (IntArray.full order_p nv order_data )
+  **  ((( &( "minimum" ) )) # Int  |-> minimum)
+  **  ((( &( "oi" ) )) # Int  |-> oi)
+  **  ((( &( "components" ) )) # Int  |-> components)
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_p)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_p)
+  **  ((( &( "order" ) )) # Ptr  |-> order_p)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_20 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) parent_data 0) < 0)) (PreH2 : ((Znth (Znth oi order_data 0) sizes 0) >= minimum)) (PreH3 : (oi >= 0)) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : (0 <= components)) (PreH9 : (components <= ((nv - 1 ) - oi ))) (PreH10 : (((@Zlength Z) (sizes)) = nv)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH12 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH13 : (Pre nv kv edges )) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (RootedOrderModel nv edges parent_data order_data )) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   (IntArray.full parent_p nv parent_data )
   **  (IntArray.full size_p nv ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) )
@@ -469,7 +880,31 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= (oi - 1 )) ”
 .
 
-Definition feasible_safety_wit_17 :=
+Definition feasible_safety_wit_21 :=
+forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) parent_data 0) < 0)) (PreH2 : ((Znth (Znth oi order_data 0) sizes 0) >= minimum)) (PreH3 : (oi >= 0)) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : (0 <= components)) (PreH9 : (components <= ((nv - 1 ) - oi ))) (PreH10 : (((@Zlength Z) (sizes)) = nv)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH12 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH13 : (Pre nv kv edges )) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (RootedOrderModel nv edges parent_data order_data )) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
+  (IntArray.full parent_p nv parent_data )
+  **  (IntArray.full size_p nv ((@replace_Znth Z) ((Znth oi order_data 0)) (0) (sizes)) )
+  **  (IntArray.full order_p nv order_data )
+  **  ((( &( "minimum" ) )) # Int  |-> minimum)
+  **  ((( &( "oi" ) )) # Int  |-> oi)
+  **  ((( &( "components" ) )) # Int  |-> (components + 1 ))
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_p)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_p)
+  **  ((( &( "order" ) )) # Ptr  |-> order_p)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_22 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) parent_data 0) < 0)) (PreH2 : ((Znth (Znth oi order_data 0) sizes 0) < minimum)) (PreH3 : (oi >= 0)) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : (0 <= components)) (PreH9 : (components <= ((nv - 1 ) - oi ))) (PreH10 : (((@Zlength Z) (sizes)) = nv)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH12 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH13 : (Pre nv kv edges )) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (RootedOrderModel nv edges parent_data order_data )) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   (IntArray.full parent_p nv parent_data )
   **  (IntArray.full size_p nv sizes )
@@ -493,7 +928,31 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= (oi - 1 )) ”
 .
 
-Definition feasible_safety_wit_18 :=
+Definition feasible_safety_wit_23 :=
+forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : ((Znth (Znth oi order_data 0) parent_data 0) < 0)) (PreH2 : ((Znth (Znth oi order_data 0) sizes 0) < minimum)) (PreH3 : (oi >= 0)) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : (0 <= components)) (PreH9 : (components <= ((nv - 1 ) - oi ))) (PreH10 : (((@Zlength Z) (sizes)) = nv)) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH12 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH13 : (Pre nv kv edges )) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (RootedOrderModel nv edges parent_data order_data )) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
+  (IntArray.full parent_p nv parent_data )
+  **  (IntArray.full size_p nv sizes )
+  **  (IntArray.full order_p nv order_data )
+  **  ((( &( "minimum" ) )) # Int  |-> minimum)
+  **  ((( &( "oi" ) )) # Int  |-> oi)
+  **  ((( &( "components" ) )) # Int  |-> components)
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_p)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_p)
+  **  ((( &( "order" ) )) # Ptr  |-> order_p)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition feasible_safety_wit_24 :=
 (
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : (oi < 0)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : ((-1) <= oi)) (PreH5 : (oi < nv)) (PreH6 : (0 <= components)) (PreH7 : (components <= ((nv - 1 ) - oi ))) (PreH8 : (((@Zlength Z) (sizes)) = nv)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH10 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH11 : (Pre nv kv edges )) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH13 : (RootedOrderModel nv edges parent_data order_data )) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH15 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   ((( &( "minimum" ) )) # Int  |-> minimum)
@@ -539,7 +998,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   &&  “ ((INT_MIN) <= (kv + 1 )) ”
 ).
 
-Definition feasible_safety_wit_18_split_goal_1 :=
+Definition feasible_safety_wit_24_split_goal_1 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : (oi < 0)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : ((-1) <= oi)) (PreH5 : (oi < nv)) (PreH6 : (0 <= components)) (PreH7 : (components <= ((nv - 1 ) - oi ))) (PreH8 : (((@Zlength Z) (sizes)) = nv)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH10 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH11 : (Pre nv kv edges )) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH13 : (RootedOrderModel nv edges parent_data order_data )) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH15 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   ((( &( "minimum" ) )) # Int  |-> minimum)
   **  ((( &( "components" ) )) # Int  |-> components)
@@ -561,7 +1020,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   “ ((kv + 1 ) <= INT_MAX) ”
 .
 
-Definition feasible_safety_wit_18_split_goal_2 :=
+Definition feasible_safety_wit_24_split_goal_2 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : (oi < 0)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : ((-1) <= oi)) (PreH5 : (oi < nv)) (PreH6 : (0 <= components)) (PreH7 : (components <= ((nv - 1 ) - oi ))) (PreH8 : (((@Zlength Z) (sizes)) = nv)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH10 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH11 : (Pre nv kv edges )) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH13 : (RootedOrderModel nv edges parent_data order_data )) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH15 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   ((( &( "minimum" ) )) # Int  |-> minimum)
   **  ((( &( "components" ) )) # Int  |-> components)
@@ -583,7 +1042,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z
   “ ((INT_MIN) <= (kv + 1 )) ”
 .
 
-Definition feasible_safety_wit_19 :=
+Definition feasible_safety_wit_25 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (minimum: Z) (sizes: (@list Z)) (oi: Z) (components: Z)  (PreH1 : (oi < 0)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : ((-1) <= oi)) (PreH5 : (oi < nv)) (PreH6 : (0 <= components)) (PreH7 : (components <= ((nv - 1 ) - oi ))) (PreH8 : (((@Zlength Z) (sizes)) = nv)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((0 <= (Znth j sizes 0)) /\ ((Znth j sizes 0) <= nv)))) (PreH10 : (((oi >= 0) /\ ((Znth (Znth oi order_data 0) parent_data 0) >= 0)) -> (((Znth (Znth (Znth oi order_data 0) parent_data 0) sizes 0) + (Znth (Znth oi order_data 0) sizes 0) ) <= nv))) (PreH11 : (Pre nv kv edges )) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH13 : (RootedOrderModel nv edges parent_data order_data )) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH15 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes )),
   ((( &( "minimum" ) )) # Int  |-> minimum)
   **  ((( &( "components" ) )) # Int  |-> components)
@@ -2128,6 +2587,32 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
 
 Definition solver_safety_wit_11 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (parent_before: Z) (order_before: Z) (size_before: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_init: (@list Z)) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges )) (PreH6 : (0 <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Z) (head_init)) = i)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((Znth q head_init 0) = (-1)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
+  (IntArray.seg head_p 0 (i + 1 ) ((@app Z) (head_init) (((@cons Z) ((-1)) ((@nil Z))))) )
+  **  (IntArray.undef_seg head_p (i + 1 ) nv )
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "kk" ) )) # Int  |-> kv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_p)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_before)
+  **  ((( &( "order" ) )) # Ptr  |-> order_before)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_before)
+  **  (IntArray.undef_full to_p ((2 * nv ) - 2 ) )
+  **  (IntArray.undef_full next_p ((2 * nv ) - 2 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_12 :=
+forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (parent_before: Z) (order_before: Z) (size_before: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_init: (@list Z)) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges )) (PreH6 : (0 <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Z) (head_init)) = i)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((Znth q head_init 0) = (-1)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   ((( &( "nn" ) )) # Int  |-> nv)
   **  ((( &( "kk" ) )) # Int  |-> kv)
   **  ((( &( "eu" ) )) # Ptr  |-> eu)
@@ -2151,7 +2636,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (parent_before: Z) (order_before: Z) (size_before: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_init: (@list Z)) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges )) (PreH6 : (0 <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Z) (head_init)) = i)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((Znth q head_init 0) = (-1)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   ((( &( "nn" ) )) # Int  |-> nv)
   **  ((( &( "kk" ) )) # Int  |-> kv)
@@ -2177,7 +2662,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_14 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (parent_before: Z) (order_before: Z) (size_before: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_init: (@list Z)) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i >= nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges )) (PreH6 : (0 <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Z) (head_init)) = i)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((Znth q head_init 0) = (-1)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   ((( &( "ec" ) )) # Int  |->_)
   **  ((( &( "nn" ) )) # Int  |-> nv)
@@ -2203,7 +2688,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_15 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (parent_before: Z) (order_before: Z) (size_before: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_init: (@list Z)) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i >= nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges )) (PreH6 : (0 <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Z) (head_init)) = i)) (PreH9 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((Znth q head_init 0) = (-1)))) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "ec" ) )) # Int  |-> 0)
@@ -2230,7 +2715,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_16 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (parent_before: Z) (order_before: Z) (size_before: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : (1 <= kv)) (PreH2 : (kv < nv)) (PreH3 : (nv <= 100000)) (PreH4 : (Pre nv kv edges )) (PreH5 : (0 <= i)) (PreH6 : (i <= (nv - 1 ))) (PreH7 : (ec = (2 * i ))) (PreH8 : (((@Zlength Z) (head_data)) = nv)) (PreH9 : (((@Zlength Z) (to_done)) = ec)) (PreH10 : (((@Zlength Z) (next_done)) = ec)) (PreH11 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH12 : (CurrentEdgeFresh edges i )) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   ((( &( "nn" ) )) # Int  |-> nv)
   **  ((( &( "kk" ) )) # Int  |-> kv)
@@ -2258,7 +2743,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_17 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (parent_before: Z) (order_before: Z) (size_before: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : (1 <= kv)) (PreH2 : (kv < nv)) (PreH3 : (nv <= 100000)) (PreH4 : (Pre nv kv edges )) (PreH5 : (0 <= i)) (PreH6 : (i <= (nv - 1 ))) (PreH7 : (ec = (2 * i ))) (PreH8 : (((@Zlength Z) (head_data)) = nv)) (PreH9 : (((@Zlength Z) (to_done)) = ec)) (PreH10 : (((@Zlength Z) (next_done)) = ec)) (PreH11 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH12 : (CurrentEdgeFresh edges i )) (PreH13 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   ((( &( "nn" ) )) # Int  |-> nv)
   **  ((( &( "kk" ) )) # Int  |-> kv)
@@ -2286,7 +2771,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_18 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (parent_before: Z) (order_before: Z) (size_before: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges )) (PreH6 : (0 <= i)) (PreH7 : (i <= (nv - 1 ))) (PreH8 : (ec = (2 * i ))) (PreH9 : (((@Zlength Z) (head_data)) = nv)) (PreH10 : (((@Zlength Z) (to_done)) = ec)) (PreH11 : (((@Zlength Z) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH13 : (CurrentEdgeFresh edges i )) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)) )
   **  (IntArray.seg next_p 0 (ec + 1 ) ((@app Z) (next_done) (((@cons Z) ((Znth (Znth i eu_data 0) head_data 0)) ((@nil Z))))) )
@@ -2316,7 +2801,37 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= (ec + 1 )) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_19 :=
+forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (parent_before: Z) (order_before: Z) (size_before: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges )) (PreH6 : (0 <= i)) (PreH7 : (i <= (nv - 1 ))) (PreH8 : (ec = (2 * i ))) (PreH9 : (((@Zlength Z) (head_data)) = nv)) (PreH10 : (((@Zlength Z) (to_done)) = ec)) (PreH11 : (((@Zlength Z) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH13 : (CurrentEdgeFresh edges i )) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
+  (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)) )
+  **  (IntArray.seg next_p 0 (ec + 1 ) ((@app Z) (next_done) (((@cons Z) ((Znth (Znth i eu_data 0) head_data 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg next_p (ec + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.seg to_p 0 (ec + 1 ) ((@app Z) (to_done) (((@cons Z) ((Znth i ev_data 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg to_p (ec + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "v" ) )) # Int  |-> (Znth i ev_data 0))
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  ((( &( "u" ) )) # Int  |-> (Znth i eu_data 0))
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "kk" ) )) # Int  |-> kv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_p)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_before)
+  **  ((( &( "order" ) )) # Ptr  |-> order_before)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_before)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_20 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (parent_before: Z) (order_before: Z) (size_before: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges )) (PreH6 : (0 <= i)) (PreH7 : (i <= (nv - 1 ))) (PreH8 : (ec = (2 * i ))) (PreH9 : (((@Zlength Z) (head_data)) = nv)) (PreH10 : (((@Zlength Z) (to_done)) = ec)) (PreH11 : (((@Zlength Z) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH13 : (CurrentEdgeFresh edges i )) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) ((ec + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)))) )
   **  (IntArray.seg next_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (next_done) (((@cons Z) ((Znth (Znth i eu_data 0) head_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth (Znth i ev_data 0) ((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)) 0)) ((@nil Z))))) )
@@ -2346,7 +2861,37 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= ((ec + 1 ) + 1 )) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_21 :=
+forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (parent_before: Z) (order_before: Z) (size_before: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges )) (PreH6 : (0 <= i)) (PreH7 : (i <= (nv - 1 ))) (PreH8 : (ec = (2 * i ))) (PreH9 : (((@Zlength Z) (head_data)) = nv)) (PreH10 : (((@Zlength Z) (to_done)) = ec)) (PreH11 : (((@Zlength Z) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH13 : (CurrentEdgeFresh edges i )) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
+  (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) ((ec + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)))) )
+  **  (IntArray.seg next_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (next_done) (((@cons Z) ((Znth (Znth i eu_data 0) head_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth (Znth i ev_data 0) ((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)) 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg next_p ((ec + 1 ) + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.seg to_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (to_done) (((@cons Z) ((Znth i ev_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth i eu_data 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg to_p ((ec + 1 ) + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "v" ) )) # Int  |-> (Znth i ev_data 0))
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  ((( &( "u" ) )) # Int  |-> (Znth i eu_data 0))
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "kk" ) )) # Int  |-> kv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ec" ) )) # Int  |-> (ec + 1 ))
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_p)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_before)
+  **  ((( &( "order" ) )) # Ptr  |-> order_before)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_before)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_22 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (parent_before: Z) (order_before: Z) (size_before: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges )) (PreH6 : (0 <= i)) (PreH7 : (i <= (nv - 1 ))) (PreH8 : (ec = (2 * i ))) (PreH9 : (((@Zlength Z) (head_data)) = nv)) (PreH10 : (((@Zlength Z) (to_done)) = ec)) (PreH11 : (((@Zlength Z) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH13 : (CurrentEdgeFresh edges i )) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) ((ec + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)))) )
   **  (IntArray.seg next_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (next_done) (((@cons Z) ((Znth (Znth i eu_data 0) head_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth (Znth i ev_data 0) ((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)) 0)) ((@nil Z))))) )
@@ -2374,7 +2919,35 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_23 :=
+forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (parent_before: Z) (order_before: Z) (size_before: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges )) (PreH6 : (0 <= i)) (PreH7 : (i <= (nv - 1 ))) (PreH8 : (ec = (2 * i ))) (PreH9 : (((@Zlength Z) (head_data)) = nv)) (PreH10 : (((@Zlength Z) (to_done)) = ec)) (PreH11 : (((@Zlength Z) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH13 : (CurrentEdgeFresh edges i )) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
+  (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) ((ec + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)))) )
+  **  (IntArray.seg next_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (next_done) (((@cons Z) ((Znth (Znth i eu_data 0) head_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth (Znth i ev_data 0) ((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)) 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg next_p ((ec + 1 ) + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.seg to_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (to_done) (((@cons Z) ((Znth i ev_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth i eu_data 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg to_p ((ec + 1 ) + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "kk" ) )) # Int  |-> kv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ec" ) )) # Int  |-> ((ec + 1 ) + 1 ))
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_p)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_before)
+  **  ((( &( "order" ) )) # Ptr  |-> order_before)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_before)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_24 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (ec: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (cells: (@list (@option Z)))  (PreH1 : (retval_3 <> 0)) (PreH2 : (FreshSizeCells nv cells )) (PreH3 : (((@Zlength (@option Z)) (cells)) = nv)) (PreH4 : (retval_2 <> 0)) (PreH5 : (retval <> 0)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges )) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH12 : (((@Zlength Z) (head_data)) = nv)) (PreH13 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH14 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))),
   ((( &( "top" ) )) # Int  |->_)
   **  (IntArray.mixed_full retval_3 nv cells )
@@ -2403,7 +2976,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_25 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (ec: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (cells: (@list (@option Z)))  (PreH1 : (retval_3 <> 0)) (PreH2 : (FreshSizeCells nv cells )) (PreH3 : (((@Zlength (@option Z)) (cells)) = nv)) (PreH4 : (retval_2 <> 0)) (PreH5 : (retval <> 0)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges )) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH12 : (((@Zlength Z) (head_data)) = nv)) (PreH13 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH14 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))),
   ((( &( "top" ) )) # Int  |-> 1)
   **  (IntArray.mixed_full retval_3 nv cells )
@@ -2432,7 +3005,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_26 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (ec: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (cells: (@list (@option Z)))  (PreH1 : (retval_3 <> 0)) (PreH2 : (FreshSizeCells nv cells )) (PreH3 : (((@Zlength (@option Z)) (cells)) = nv)) (PreH4 : (retval_2 <> 0)) (PreH5 : (retval <> 0)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges )) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH12 : (((@Zlength Z) (head_data)) = nv)) (PreH13 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH14 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))),
   ((( &( "top" ) )) # Int  |-> 1)
   **  (IntArray.mixed_full retval_3 nv cells )
@@ -2461,7 +3034,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_27 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (ec: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (cells: (@list (@option Z)))  (PreH1 : (retval_3 <> 0)) (PreH2 : (FreshSizeCells nv cells )) (PreH3 : (((@Zlength (@option Z)) (cells)) = nv)) (PreH4 : (retval_2 <> 0)) (PreH5 : (retval <> 0)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges )) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH12 : (((@Zlength Z) (head_data)) = nv)) (PreH13 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH14 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))),
   (((retval_2 + (0 * sizeof(INT)))) # Int  |-> 0)
   **  (IntArray.undef_seg retval_2 1 nv )
@@ -2491,7 +3064,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_28 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (ec: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (cells: (@list (@option Z)))  (PreH1 : (retval_3 <> 0)) (PreH2 : (FreshSizeCells nv cells )) (PreH3 : (((@Zlength (@option Z)) (cells)) = nv)) (PreH4 : (retval_2 <> 0)) (PreH5 : (retval <> 0)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges )) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH12 : (((@Zlength Z) (head_data)) = nv)) (PreH13 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH14 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))),
   (((retval_2 + (0 * sizeof(INT)))) # Int  |-> 0)
   **  (IntArray.undef_seg retval_2 1 nv )
@@ -2520,7 +3093,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_29 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (ec: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (cells: (@list (@option Z)))  (PreH1 : (retval_3 <> 0)) (PreH2 : (FreshSizeCells nv cells )) (PreH3 : (((@Zlength (@option Z)) (cells)) = nv)) (PreH4 : (retval_2 <> 0)) (PreH5 : (retval <> 0)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges )) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH12 : (((@Zlength Z) (head_data)) = nv)) (PreH13 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH14 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))),
   (((retval_2 + (0 * sizeof(INT)))) # Int  |-> 0)
   **  (IntArray.undef_seg retval_2 1 nv )
@@ -2550,7 +3123,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_30 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (ec: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (cells: (@list (@option Z)))  (PreH1 : (retval_3 <> 0)) (PreH2 : (FreshSizeCells nv cells )) (PreH3 : (((@Zlength (@option Z)) (cells)) = nv)) (PreH4 : (retval_2 <> 0)) (PreH5 : (retval <> 0)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges )) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH12 : (((@Zlength Z) (head_data)) = nv)) (PreH13 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH14 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))),
   ((( &( "i" ) )) # Int  |->_)
   **  (((retval + (0 * sizeof(INT)))) # Int  |-> (-1))
@@ -2582,7 +3155,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_31 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (parent_v: Z) (ec: Z) (i: Z) (top: Z) (v: Z) (e: Z)  `(Inhabited (@option Z)) (PreH1 : (ec = ((2 * nv ) - 2 ))) (PreH2 : (0 <= i)) (PreH3 : (i < top)) (PreH4 : (1 <= top)) (PreH5 : (top <= nv)) (PreH6 : (0 <= v)) (PreH7 : (v < nv)) (PreH8 : ((-1) <= parent_v)) (PreH9 : (parent_v < nv)) (PreH10 : (v = (Znth i order_data 0))) (PreH11 : ((Znth v parent_cells inhabitant) = ((@Some Z) (parent_v)))) (PreH12 : ((-1) <= e)) (PreH13 : (e < ((2 * nv ) - 2 ))) (PreH14 : (((@Zlength Z) (head_data)) = nv)) (PreH15 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH16 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH17 : (((@Zlength Z) (order_data)) = top)) (PreH18 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH19 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH20 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH21 : (Pre nv kv edges )) (PreH22 : (TreeAttachmentCut edges )) (PreH23 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH24 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e )) (PreH25 : (((e <> (-1)) /\ ((Znth e to_data 0) <> parent_v)) -> (top < nv))),
   ((( &( "eu" ) )) # Ptr  |-> eu)
   **  ((( &( "ev" ) )) # Ptr  |-> ev)
@@ -2615,7 +3188,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_32 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (parent_v: Z) (ec: Z) (i: Z) (top: Z) (v: Z) (e: Z)  `(Inhabited (@option Z)) (PreH1 : (ec = ((2 * nv ) - 2 ))) (PreH2 : (0 <= i)) (PreH3 : (i < top)) (PreH4 : (1 <= top)) (PreH5 : (top <= nv)) (PreH6 : (0 <= v)) (PreH7 : (v < nv)) (PreH8 : ((-1) <= parent_v)) (PreH9 : (parent_v < nv)) (PreH10 : (v = (Znth i order_data 0))) (PreH11 : ((Znth v parent_cells inhabitant) = ((@Some Z) (parent_v)))) (PreH12 : ((-1) <= e)) (PreH13 : (e < ((2 * nv ) - 2 ))) (PreH14 : (((@Zlength Z) (head_data)) = nv)) (PreH15 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH16 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH17 : (((@Zlength Z) (order_data)) = top)) (PreH18 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH19 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH20 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH21 : (Pre nv kv edges )) (PreH22 : (TreeAttachmentCut edges )) (PreH23 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH24 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e )) (PreH25 : (((e <> (-1)) /\ ((Znth e to_data 0) <> parent_v)) -> (top < nv))),
   ((( &( "eu" ) )) # Ptr  |-> eu)
   **  ((( &( "ev" ) )) # Ptr  |-> ev)
@@ -2649,7 +3222,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_33 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (parent_v: Z) (ec: Z) (i: Z) (top: Z) (v: Z) (e: Z)  `(Inhabited (@option Z)) (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data 0) <> parent_v)) (PreH17 : (e <> (-1))) (PreH18 : (ec = ((2 * nv ) - 2 ))) (PreH19 : (0 <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : (0 <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data 0))) (PreH28 : ((Znth v parent_cells inhabitant) = ((@Some Z) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv ) - 2 ))) (PreH31 : (((@Zlength Z) (head_data)) = nv)) (PreH32 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH33 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH34 : (((@Zlength Z) (order_data)) = top)) (PreH35 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH38 : (Pre nv kv edges )) (PreH39 : (TreeAttachmentCut edges )) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e )) (PreH42 : (((e <> (-1)) /\ ((Znth e to_data 0) <> parent_v)) -> (top < nv))),
   (IntArray.seg order_p 0 (top + 1 ) ((@app Z) (order_data) (((@cons Z) ((Znth e to_data 0)) ((@nil Z))))) )
   **  (IntArray.undef_seg order_p (top + 1 ) nv )
@@ -2683,7 +3256,41 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= (top + 1 )) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_34 :=
+forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (parent_v: Z) (ec: Z) (i: Z) (top: Z) (v: Z) (e: Z)  `(Inhabited (@option Z)) (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data 0) <> parent_v)) (PreH17 : (e <> (-1))) (PreH18 : (ec = ((2 * nv ) - 2 ))) (PreH19 : (0 <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : (0 <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data 0))) (PreH28 : ((Znth v parent_cells inhabitant) = ((@Some Z) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv ) - 2 ))) (PreH31 : (((@Zlength Z) (head_data)) = nv)) (PreH32 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH33 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH34 : (((@Zlength Z) (order_data)) = top)) (PreH35 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH36 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH37 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH38 : (Pre nv kv edges )) (PreH39 : (TreeAttachmentCut edges )) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e )) (PreH42 : (((e <> (-1)) /\ ((Znth e to_data 0) <> parent_v)) -> (top < nv))),
+  (IntArray.seg order_p 0 (top + 1 ) ((@app Z) (order_data) (((@cons Z) ((Znth e to_data 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg order_p (top + 1 ) nv )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.mixed_full parent_p nv ((@replace_Znth (@option Z)) ((Znth e to_data 0)) (((@Some Z) (v))) (parent_cells)) )
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "kk" ) )) # Int  |-> kv)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "traversal_parent" ) )) # Int  |-> parent_v)
+  **  ((( &( "e" ) )) # Int  |-> e)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_p)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_p)
+  **  ((( &( "order" ) )) # Ptr  |-> order_p)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  (IntArray.undef_full size_p nv )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_35 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (parent_v: Z) (ec: Z) (i: Z) (top: Z) (v: Z) (e: Z)  `(Inhabited (@option Z)) (PreH1 : (e = (-1))) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (0 <= i)) (PreH4 : (i < top)) (PreH5 : (1 <= top)) (PreH6 : (top <= nv)) (PreH7 : (0 <= v)) (PreH8 : (v < nv)) (PreH9 : ((-1) <= parent_v)) (PreH10 : (parent_v < nv)) (PreH11 : (v = (Znth i order_data 0))) (PreH12 : ((Znth v parent_cells inhabitant) = ((@Some Z) (parent_v)))) (PreH13 : ((-1) <= e)) (PreH14 : (e < ((2 * nv ) - 2 ))) (PreH15 : (((@Zlength Z) (head_data)) = nv)) (PreH16 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH17 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH18 : (((@Zlength Z) (order_data)) = top)) (PreH19 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH20 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH21 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH22 : (Pre nv kv edges )) (PreH23 : (TreeAttachmentCut edges )) (PreH24 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH25 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e )) (PreH26 : (((e <> (-1)) /\ ((Znth e to_data 0) <> parent_v)) -> (top < nv))),
   ((( &( "eu" ) )) # Ptr  |-> eu)
   **  ((( &( "ev" ) )) # Ptr  |-> ev)
@@ -2714,7 +3321,38 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_31 :=
+Definition solver_safety_wit_36 :=
+forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (parent_v: Z) (ec: Z) (i: Z) (top: Z) (v: Z) (e: Z)  `(Inhabited (@option Z)) (PreH1 : (e = (-1))) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (0 <= i)) (PreH4 : (i < top)) (PreH5 : (1 <= top)) (PreH6 : (top <= nv)) (PreH7 : (0 <= v)) (PreH8 : (v < nv)) (PreH9 : ((-1) <= parent_v)) (PreH10 : (parent_v < nv)) (PreH11 : (v = (Znth i order_data 0))) (PreH12 : ((Znth v parent_cells inhabitant) = ((@Some Z) (parent_v)))) (PreH13 : ((-1) <= e)) (PreH14 : (e < ((2 * nv ) - 2 ))) (PreH15 : (((@Zlength Z) (head_data)) = nv)) (PreH16 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH17 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH18 : (((@Zlength Z) (order_data)) = top)) (PreH19 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH20 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH21 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH22 : (Pre nv kv edges )) (PreH23 : (TreeAttachmentCut edges )) (PreH24 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH25 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e )) (PreH26 : (((e <> (-1)) /\ ((Znth e to_data 0) <> parent_v)) -> (top < nv))),
+  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "kk" ) )) # Int  |-> kv)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "k" ) )) # Int  |-> kv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "next_edge" ) )) # Ptr  |-> next_p)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent_p)
+  **  ((( &( "order" ) )) # Ptr  |-> order_p)
+  **  ((( &( "size_sub" ) )) # Ptr  |-> size_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  (IntArray.mixed_full parent_p nv parent_cells )
+  **  (IntArray.seg order_p 0 top order_data )
+  **  (IntArray.undef_seg order_p top nv )
+  **  (IntArray.undef_full size_p nv )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_37 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (ec: Z) (top: Z) (i: Z)  `(Inhabited (@option Z)) (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : (0 <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Z) (head_data)) = nv)) (PreH8 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH9 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH10 : (((@Zlength Z) (order_data)) = top)) (PreH11 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH12 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH14 : (Pre nv kv edges )) (PreH15 : (TreeAttachmentCut edges )) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells )),
   ((( &( "lo" ) )) # Int  |->_)
   **  ((( &( "eu" ) )) # Ptr  |-> eu)
@@ -2745,7 +3383,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_32 :=
+Definition solver_safety_wit_38 :=
 (
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (ec: Z) (top: Z) (i: Z)  `(Inhabited (@option Z)) (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : (0 <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Z) (head_data)) = nv)) (PreH8 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH9 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH10 : (((@Zlength Z) (order_data)) = top)) (PreH11 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH12 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH14 : (Pre nv kv edges )) (PreH15 : (TreeAttachmentCut edges )) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells )),
   ((( &( "hi" ) )) # Int  |->_)
@@ -2809,7 +3447,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((kv + 1 ) <> 0) ”
 ).
 
-Definition solver_safety_wit_32_split_goal_1 :=
+Definition solver_safety_wit_38_split_goal_1 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (ec: Z) (top: Z) (i: Z)  `(Inhabited (@option Z)) (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : (0 <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Z) (head_data)) = nv)) (PreH8 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH9 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH10 : (((@Zlength Z) (order_data)) = top)) (PreH11 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH12 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH14 : (Pre nv kv edges )) (PreH15 : (TreeAttachmentCut edges )) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells )),
   ((( &( "hi" ) )) # Int  |->_)
   **  ((( &( "lo" ) )) # Int  |-> 1)
@@ -2840,7 +3478,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   “ ((nv <> (INT_MIN)) \/ ((kv + 1 ) <> (-1))) ”
 .
 
-Definition solver_safety_wit_32_split_goal_2 :=
+Definition solver_safety_wit_38_split_goal_2 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (ec: Z) (top: Z) (i: Z)  `(Inhabited (@option Z)) (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : (0 <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Z) (head_data)) = nv)) (PreH8 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH9 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH10 : (((@Zlength Z) (order_data)) = top)) (PreH11 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH12 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH14 : (Pre nv kv edges )) (PreH15 : (TreeAttachmentCut edges )) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells )),
   ((( &( "hi" ) )) # Int  |->_)
   **  ((( &( "lo" ) )) # Int  |-> 1)
@@ -2871,7 +3509,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   “ ((kv + 1 ) <> 0) ”
 .
 
-Definition solver_safety_wit_33 :=
+Definition solver_safety_wit_39 :=
 (
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (ec: Z) (top: Z) (i: Z)  `(Inhabited (@option Z)) (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : (0 <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Z) (head_data)) = nv)) (PreH8 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH9 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH10 : (((@Zlength Z) (order_data)) = top)) (PreH11 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH12 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH14 : (Pre nv kv edges )) (PreH15 : (TreeAttachmentCut edges )) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells )),
   ((( &( "hi" ) )) # Int  |->_)
@@ -2935,7 +3573,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= (kv + 1 )) ”
 ).
 
-Definition solver_safety_wit_33_split_goal_1 :=
+Definition solver_safety_wit_39_split_goal_1 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (ec: Z) (top: Z) (i: Z)  `(Inhabited (@option Z)) (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : (0 <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Z) (head_data)) = nv)) (PreH8 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH9 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH10 : (((@Zlength Z) (order_data)) = top)) (PreH11 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH12 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH14 : (Pre nv kv edges )) (PreH15 : (TreeAttachmentCut edges )) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells )),
   ((( &( "hi" ) )) # Int  |->_)
   **  ((( &( "lo" ) )) # Int  |-> 1)
@@ -2966,7 +3604,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   “ ((kv + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_33_split_goal_2 :=
+Definition solver_safety_wit_39_split_goal_2 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (ec: Z) (top: Z) (i: Z)  `(Inhabited (@option Z)) (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : (0 <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Z) (head_data)) = nv)) (PreH8 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH9 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH10 : (((@Zlength Z) (order_data)) = top)) (PreH11 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH12 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH14 : (Pre nv kv edges )) (PreH15 : (TreeAttachmentCut edges )) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells )),
   ((( &( "hi" ) )) # Int  |->_)
   **  ((( &( "lo" ) )) # Int  |-> 1)
@@ -2997,7 +3635,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   “ ((INT_MIN) <= (kv + 1 )) ”
 .
 
-Definition solver_safety_wit_34 :=
+Definition solver_safety_wit_40 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (ec: Z) (top: Z) (i: Z)  `(Inhabited (@option Z)) (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : (0 <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Z) (head_data)) = nv)) (PreH8 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH9 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH10 : (((@Zlength Z) (order_data)) = top)) (PreH11 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH12 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH14 : (Pre nv kv edges )) (PreH15 : (TreeAttachmentCut edges )) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells )),
   ((( &( "hi" ) )) # Int  |->_)
   **  ((( &( "lo" ) )) # Int  |-> 1)
@@ -3029,7 +3667,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_35 :=
+Definition solver_safety_wit_41 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (order_data: (@list Z)) (parent_cells: (@list (@option Z))) (ec: Z) (top: Z) (i: Z)  `(Inhabited (@option Z)) (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : (0 <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Z) (head_data)) = nv)) (PreH8 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH9 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH10 : (((@Zlength Z) (order_data)) = top)) (PreH11 : (((@Zlength (@option Z)) (parent_cells)) = nv)) (PreH12 : forall (q : Z), (((0 <= q) /\ (q < top)) -> (((0 <= (Znth q order_data 0)) /\ ((Znth q order_data 0) < nv)) /\ exists (pv : Z), ((((Znth (Znth q order_data 0) parent_cells inhabitant) = ((@Some Z) (pv))) /\ ((-1) <= pv)) /\ (pv < nv))))) (PreH13 : forall (q : Z), (((0 <= q) /\ (q < ((2 * nv ) - 2 ))) -> ((((0 <= (Znth q to_data 0)) /\ ((Znth q to_data 0) < nv)) /\ ((-1) <= (Znth q next_data 0))) /\ ((Znth q next_data 0) < ((2 * nv ) - 2 ))))) (PreH14 : (Pre nv kv edges )) (PreH15 : (TreeAttachmentCut edges )) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells )),
   ((( &( "ans" ) )) # Int  |->_)
   **  ((( &( "hi" ) )) # Int  |-> (nv ÷ (kv + 1 ) ))
@@ -3062,7 +3700,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_36 :=
+Definition solver_safety_wit_42 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (ec: Z) (lo: Z) (hi: Z) (ans: Z)  (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (1 <= lo)) (PreH4 : (lo <= (nv + 1 ))) (PreH5 : (0 <= hi)) (PreH6 : (hi <= nv)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= nv)) (PreH9 : (((@Zlength Z) (head_data)) = nv)) (PreH10 : (((@Zlength Z) (parent_data)) = nv)) (PreH11 : (((@Zlength Z) (order_data)) = nv)) (PreH12 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH13 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH15 : (Pre nv kv edges )) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH17 : (RootedOrderModel nv edges parent_data order_data )) (PreH18 : (SearchState nv kv edges lo hi ans )),
   ((( &( "mid" ) )) # Int  |->_)
   **  ((( &( "eu" ) )) # Ptr  |-> eu)
@@ -3095,7 +3733,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ (2 <> 0) ”
 .
 
-Definition solver_safety_wit_37 :=
+Definition solver_safety_wit_43 :=
 (
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (ec: Z) (lo: Z) (hi: Z) (ans: Z)  (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (1 <= lo)) (PreH4 : (lo <= (nv + 1 ))) (PreH5 : (0 <= hi)) (PreH6 : (hi <= nv)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= nv)) (PreH9 : (((@Zlength Z) (head_data)) = nv)) (PreH10 : (((@Zlength Z) (parent_data)) = nv)) (PreH11 : (((@Zlength Z) (order_data)) = nv)) (PreH12 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH13 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH15 : (Pre nv kv edges )) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH17 : (RootedOrderModel nv edges parent_data order_data )) (PreH18 : (SearchState nv kv edges lo hi ans )),
   ((( &( "mid" ) )) # Int  |->_)
@@ -3161,7 +3799,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= (lo + hi )) ”
 ).
 
-Definition solver_safety_wit_37_split_goal_1 :=
+Definition solver_safety_wit_43_split_goal_1 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (ec: Z) (lo: Z) (hi: Z) (ans: Z)  (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (1 <= lo)) (PreH4 : (lo <= (nv + 1 ))) (PreH5 : (0 <= hi)) (PreH6 : (hi <= nv)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= nv)) (PreH9 : (((@Zlength Z) (head_data)) = nv)) (PreH10 : (((@Zlength Z) (parent_data)) = nv)) (PreH11 : (((@Zlength Z) (order_data)) = nv)) (PreH12 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH13 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH15 : (Pre nv kv edges )) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH17 : (RootedOrderModel nv edges parent_data order_data )) (PreH18 : (SearchState nv kv edges lo hi ans )),
   ((( &( "mid" ) )) # Int  |->_)
   **  ((( &( "eu" ) )) # Ptr  |-> eu)
@@ -3193,7 +3831,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   “ ((lo + hi ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_37_split_goal_2 :=
+Definition solver_safety_wit_43_split_goal_2 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (ec: Z) (lo: Z) (hi: Z) (ans: Z)  (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (1 <= lo)) (PreH4 : (lo <= (nv + 1 ))) (PreH5 : (0 <= hi)) (PreH6 : (hi <= nv)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= nv)) (PreH9 : (((@Zlength Z) (head_data)) = nv)) (PreH10 : (((@Zlength Z) (parent_data)) = nv)) (PreH11 : (((@Zlength Z) (order_data)) = nv)) (PreH12 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH13 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH15 : (Pre nv kv edges )) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH17 : (RootedOrderModel nv edges parent_data order_data )) (PreH18 : (SearchState nv kv edges lo hi ans )),
   ((( &( "mid" ) )) # Int  |->_)
   **  ((( &( "eu" ) )) # Ptr  |-> eu)
@@ -3225,7 +3863,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   “ ((INT_MIN) <= (lo + hi )) ”
 .
 
-Definition solver_safety_wit_38 :=
+Definition solver_safety_wit_44 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (ec: Z) (lo: Z) (hi: Z) (ans: Z)  (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv ) - 2 ))) (PreH3 : (1 <= lo)) (PreH4 : (lo <= (nv + 1 ))) (PreH5 : (0 <= hi)) (PreH6 : (hi <= nv)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= nv)) (PreH9 : (((@Zlength Z) (head_data)) = nv)) (PreH10 : (((@Zlength Z) (parent_data)) = nv)) (PreH11 : (((@Zlength Z) (order_data)) = nv)) (PreH12 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH13 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH15 : (Pre nv kv edges )) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH17 : (RootedOrderModel nv edges parent_data order_data )) (PreH18 : (SearchState nv kv edges lo hi ans )),
   ((( &( "mid" ) )) # Int  |->_)
   **  ((( &( "eu" ) )) # Ptr  |-> eu)
@@ -3258,7 +3896,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_39 :=
+Definition solver_safety_wit_45 :=
 (
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (ec: Z) (lo: Z) (hi: Z) (ans: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval <> 0) <-> (ThresholdFeasible nv kv edges ((lo + hi ) ÷ 2 ) ))) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1 ))) (PreH9 : (0 <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Z) (head_data)) = nv)) (PreH14 : (((@Zlength Z) (parent_data)) = nv)) (PreH15 : (((@Zlength Z) (order_data)) = nv)) (PreH16 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH17 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH18 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH19 : (Pre nv kv edges )) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH21 : (RootedOrderModel nv edges parent_data order_data )) (PreH22 : (SearchState nv kv edges lo hi ans )) (PreH23 : (retval <> 0)),
   ((( &( "n" ) )) # Int  |-> nv)
@@ -3324,7 +3962,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= (((lo + hi ) ÷ 2 ) + 1 )) ”
 ).
 
-Definition solver_safety_wit_39_split_goal_1 :=
+Definition solver_safety_wit_45_split_goal_1 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (ec: Z) (lo: Z) (hi: Z) (ans: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval <> 0) <-> (ThresholdFeasible nv kv edges ((lo + hi ) ÷ 2 ) ))) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1 ))) (PreH9 : (0 <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Z) (head_data)) = nv)) (PreH14 : (((@Zlength Z) (parent_data)) = nv)) (PreH15 : (((@Zlength Z) (order_data)) = nv)) (PreH16 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH17 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH18 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH19 : (Pre nv kv edges )) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH21 : (RootedOrderModel nv edges parent_data order_data )) (PreH22 : (SearchState nv kv edges lo hi ans )) (PreH23 : (retval <> 0)),
   ((( &( "n" ) )) # Int  |-> nv)
   **  ((( &( "k" ) )) # Int  |-> kv)
@@ -3356,7 +3994,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   “ ((((lo + hi ) ÷ 2 ) + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_39_split_goal_2 :=
+Definition solver_safety_wit_45_split_goal_2 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (ec: Z) (lo: Z) (hi: Z) (ans: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval <> 0) <-> (ThresholdFeasible nv kv edges ((lo + hi ) ÷ 2 ) ))) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1 ))) (PreH9 : (0 <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Z) (head_data)) = nv)) (PreH14 : (((@Zlength Z) (parent_data)) = nv)) (PreH15 : (((@Zlength Z) (order_data)) = nv)) (PreH16 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH17 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH18 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH19 : (Pre nv kv edges )) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH21 : (RootedOrderModel nv edges parent_data order_data )) (PreH22 : (SearchState nv kv edges lo hi ans )) (PreH23 : (retval <> 0)),
   ((( &( "n" ) )) # Int  |-> nv)
   **  ((( &( "k" ) )) # Int  |-> kv)
@@ -3388,7 +4026,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   “ ((INT_MIN) <= (((lo + hi ) ÷ 2 ) + 1 )) ”
 .
 
-Definition solver_safety_wit_40 :=
+Definition solver_safety_wit_46 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (ec: Z) (lo: Z) (hi: Z) (ans: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval <> 0) <-> (ThresholdFeasible nv kv edges ((lo + hi ) ÷ 2 ) ))) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1 ))) (PreH9 : (0 <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Z) (head_data)) = nv)) (PreH14 : (((@Zlength Z) (parent_data)) = nv)) (PreH15 : (((@Zlength Z) (order_data)) = nv)) (PreH16 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH17 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH18 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH19 : (Pre nv kv edges )) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH21 : (RootedOrderModel nv edges parent_data order_data )) (PreH22 : (SearchState nv kv edges lo hi ans )) (PreH23 : (retval <> 0)),
   ((( &( "n" ) )) # Int  |-> nv)
   **  ((( &( "k" ) )) # Int  |-> kv)
@@ -3421,7 +4059,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_41 :=
+Definition solver_safety_wit_47 :=
 (
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (ec: Z) (lo: Z) (hi: Z) (ans: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval <> 0) <-> (ThresholdFeasible nv kv edges ((lo + hi ) ÷ 2 ) ))) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1 ))) (PreH9 : (0 <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Z) (head_data)) = nv)) (PreH14 : (((@Zlength Z) (parent_data)) = nv)) (PreH15 : (((@Zlength Z) (order_data)) = nv)) (PreH16 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH17 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH18 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH19 : (Pre nv kv edges )) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH21 : (RootedOrderModel nv edges parent_data order_data )) (PreH22 : (SearchState nv kv edges lo hi ans )) (PreH23 : (retval = 0)),
   ((( &( "n" ) )) # Int  |-> nv)
@@ -3487,7 +4125,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   &&  “ ((INT_MIN) <= (((lo + hi ) ÷ 2 ) - 1 )) ”
 ).
 
-Definition solver_safety_wit_41_split_goal_1 :=
+Definition solver_safety_wit_47_split_goal_1 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (ec: Z) (lo: Z) (hi: Z) (ans: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval <> 0) <-> (ThresholdFeasible nv kv edges ((lo + hi ) ÷ 2 ) ))) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1 ))) (PreH9 : (0 <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Z) (head_data)) = nv)) (PreH14 : (((@Zlength Z) (parent_data)) = nv)) (PreH15 : (((@Zlength Z) (order_data)) = nv)) (PreH16 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH17 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH18 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH19 : (Pre nv kv edges )) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH21 : (RootedOrderModel nv edges parent_data order_data )) (PreH22 : (SearchState nv kv edges lo hi ans )) (PreH23 : (retval = 0)),
   ((( &( "n" ) )) # Int  |-> nv)
   **  ((( &( "k" ) )) # Int  |-> kv)
@@ -3519,7 +4157,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   “ ((((lo + hi ) ÷ 2 ) - 1 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_41_split_goal_2 :=
+Definition solver_safety_wit_47_split_goal_2 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (ec: Z) (lo: Z) (hi: Z) (ans: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval <> 0) <-> (ThresholdFeasible nv kv edges ((lo + hi ) ÷ 2 ) ))) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1 ))) (PreH9 : (0 <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Z) (head_data)) = nv)) (PreH14 : (((@Zlength Z) (parent_data)) = nv)) (PreH15 : (((@Zlength Z) (order_data)) = nv)) (PreH16 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH17 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH18 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH19 : (Pre nv kv edges )) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH21 : (RootedOrderModel nv edges parent_data order_data )) (PreH22 : (SearchState nv kv edges lo hi ans )) (PreH23 : (retval = 0)),
   ((( &( "n" ) )) # Int  |-> nv)
   **  ((( &( "k" ) )) # Int  |-> kv)
@@ -3551,7 +4189,7 @@ forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (
   “ ((INT_MIN) <= (((lo + hi ) ÷ 2 ) - 1 )) ”
 .
 
-Definition solver_safety_wit_42 :=
+Definition solver_safety_wit_48 :=
 forall (nv: Z) (kv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (parent_p: Z) (order_p: Z) (size_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (parent_data: (@list Z)) (order_data: (@list Z)) (ec: Z) (lo: Z) (hi: Z) (ans: Z) (retval: Z)  (PreH1 : (0 <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval <> 0) <-> (ThresholdFeasible nv kv edges ((lo + hi ) ÷ 2 ) ))) (PreH4 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv ) - 2 ))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1 ))) (PreH9 : (0 <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Z) (head_data)) = nv)) (PreH14 : (((@Zlength Z) (parent_data)) = nv)) (PreH15 : (((@Zlength Z) (order_data)) = nv)) (PreH16 : (((@Zlength Z) (to_data)) = ((2 * nv ) - 2 ))) (PreH17 : (((@Zlength Z) (next_data)) = ((2 * nv ) - 2 ))) (PreH18 : forall (j : Z), (((0 <= j) /\ (j < nv)) -> ((((0 <= (Znth j order_data 0)) /\ ((Znth j order_data 0) < nv)) /\ ((-1) <= (Znth j parent_data 0))) /\ ((Znth j parent_data 0) < nv)))) (PreH19 : (Pre nv kv edges )) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH21 : (RootedOrderModel nv edges parent_data order_data )) (PreH22 : (SearchState nv kv edges lo hi ans )) (PreH23 : (retval = 0)),
   ((( &( "n" ) )) # Int  |-> nv)
   **  ((( &( "k" ) )) # Int  |-> kv)
@@ -7424,6 +8062,12 @@ Axiom proof_of_feasible_safety_wit_16 : feasible_safety_wit_16.
 Axiom proof_of_feasible_safety_wit_17 : feasible_safety_wit_17.
 Axiom proof_of_feasible_safety_wit_18 : feasible_safety_wit_18.
 Axiom proof_of_feasible_safety_wit_19 : feasible_safety_wit_19.
+Axiom proof_of_feasible_safety_wit_20 : feasible_safety_wit_20.
+Axiom proof_of_feasible_safety_wit_21 : feasible_safety_wit_21.
+Axiom proof_of_feasible_safety_wit_22 : feasible_safety_wit_22.
+Axiom proof_of_feasible_safety_wit_23 : feasible_safety_wit_23.
+Axiom proof_of_feasible_safety_wit_24 : feasible_safety_wit_24.
+Axiom proof_of_feasible_safety_wit_25 : feasible_safety_wit_25.
 Axiom proof_of_feasible_entail_wit_1 : feasible_entail_wit_1.
 Axiom proof_of_feasible_entail_wit_2 : feasible_entail_wit_2.
 Axiom proof_of_feasible_entail_wit_3 : feasible_entail_wit_3.
@@ -7489,6 +8133,12 @@ Axiom proof_of_solver_safety_wit_39 : solver_safety_wit_39.
 Axiom proof_of_solver_safety_wit_40 : solver_safety_wit_40.
 Axiom proof_of_solver_safety_wit_41 : solver_safety_wit_41.
 Axiom proof_of_solver_safety_wit_42 : solver_safety_wit_42.
+Axiom proof_of_solver_safety_wit_43 : solver_safety_wit_43.
+Axiom proof_of_solver_safety_wit_44 : solver_safety_wit_44.
+Axiom proof_of_solver_safety_wit_45 : solver_safety_wit_45.
+Axiom proof_of_solver_safety_wit_46 : solver_safety_wit_46.
+Axiom proof_of_solver_safety_wit_47 : solver_safety_wit_47.
+Axiom proof_of_solver_safety_wit_48 : solver_safety_wit_48.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

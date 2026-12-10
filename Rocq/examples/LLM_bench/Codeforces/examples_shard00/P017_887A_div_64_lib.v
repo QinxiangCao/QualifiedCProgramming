@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -34,7 +33,7 @@ Definition PrefixScan (prefix : list Z) (seen_one zeros : Z) : Prop :=
     ~ In 49 before /\
     zeros = Z.of_nat (count_occ Z.eq_dec after 48)).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma terminator_nonzero_index__prefix_scan_transitions :
   forall (text : list Z) i,
     0 <= i <= Zlength text ->

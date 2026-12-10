@@ -907,8 +907,8 @@ theorem proof_of_bfs_type_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.example
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel] <;> first | assumption | rfl | omega) | (intro j hj;omega)
   exact ⟨dl,hp0,hp1,hsp heap hh⟩
 
-theorem proof_of_solver_safety_wit_29 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_safety_wit_29 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_safety_wit_29
+theorem proof_of_solver_safety_wit_34 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_safety_wit_34 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_safety_wit_34
   left
   intro tree_edges goods edge_u edge_v n m k s a eu ev cost hd nx tlst rows out l1 v i tp0 sum __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36
   intro heap hh

@@ -19,6 +19,12 @@ Proof. Admitted.
 Lemma proof_of_rob_safety_wit_6 : rob_safety_wit_6.
 Proof. Admitted.
 
+Lemma proof_of_rob_safety_wit_7 : rob_safety_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_rob_safety_wit_8 : rob_safety_wit_8.
+Proof. Admitted.
+
 Lemma proof_of_rob_partial_solve_wit_1 : rob_partial_solve_wit_1.
 Proof. Admitted.
 

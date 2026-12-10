@@ -3,6 +3,66 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i64; i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64; i64], i64)%ctype
+  (fun '((_ as l), (_ as r)) =>
+  (“ (1 <= l) ”
+  &&  “ (l <= r) ”
+  &&  “ (r <= 1000000000000000000) ”
+  &&  emp))
+  (fun '((_ as l), (_ as r)) retval =>
+  (“ (Spec l r retval ) ”
+  &&  emp))
+  F.
+End solver.
+Module count_upto.
+Definition default : naive_C_Rules.Spec ([i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64], i64)%ctype
+  (fun x =>
+  (“ (0 <= x) ”
+  &&  “ (x <= 1000000000000000000) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval <= 3000000000) ”
+  &&  “ (LuxuryCountUpto x retval ) ”
+  &&  emp))
+  F.
+End count_upto.
+Module isqrt.
+Definition default : naive_C_Rules.Spec ([i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64], i64)%ctype
+  (fun v =>
+  (“ (0 <= v) ”
+  &&  “ (v <= 1000000000000000000) ”
+  &&  emp))
+  (fun v retval =>
+  (“ (ISqrtSpec v retval ) ”
+  &&  emp))
+  F.
+End isqrt.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module count_upto.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "count_upto" ) ) Specs.count_upto.default.
+End count_upto.
+Module isqrt.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "isqrt" ) ) Specs.isqrt.default.
+End isqrt.
+End FnPtrSpec.
+
 (*----- Function isqrt -----*)
 
 Definition isqrt_safety_wit_1 :=
@@ -561,13 +621,37 @@ forall (x: Z) (s: Z) (base: Z) (m: Z) (cnt: Z)  (PreH1 : ((base + (m * s ) ) <= 
   **  ((( &( "s" ) )) # Int64  |-> s)
   **  ((( &( "base" ) )) # Int64  |-> base)
   **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "cnt" ) )) # Int64  |-> cnt)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition count_upto_safety_wit_14 :=
+forall (x: Z) (s: Z) (base: Z) (m: Z) (cnt: Z)  (PreH1 : ((base + (m * s ) ) <= x)) (PreH2 : (m < 3)) (PreH3 : (1 <= x)) (PreH4 : (x <= 1000000000000000000)) (PreH5 : (1 <= s)) (PreH6 : (s <= 1000000000)) (PreH7 : (ISqrtSpec x s )) (PreH8 : (base = (s * s ))) (PreH9 : (0 <= m)) (PreH10 : (m <= 3)) (PreH11 : (0 <= cnt)) (PreH12 : (cnt <= (3 * s ))) (PreH13 : (cnt <= 3000000000)) (PreH14 : (LuxuryBlockPrefix x s m cnt )),
+  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "s" ) )) # Int64  |-> s)
+  **  ((( &( "base" ) )) # Int64  |-> base)
+  **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "cnt" ) )) # Int64  |-> (cnt + 1 ))
 |--
   “ ((m + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (m + 1 )) ”
 .
 
-Definition count_upto_safety_wit_14 :=
+Definition count_upto_safety_wit_15 :=
+forall (x: Z) (s: Z) (base: Z) (m: Z) (cnt: Z)  (PreH1 : ((base + (m * s ) ) <= x)) (PreH2 : (m < 3)) (PreH3 : (1 <= x)) (PreH4 : (x <= 1000000000000000000)) (PreH5 : (1 <= s)) (PreH6 : (s <= 1000000000)) (PreH7 : (ISqrtSpec x s )) (PreH8 : (base = (s * s ))) (PreH9 : (0 <= m)) (PreH10 : (m <= 3)) (PreH11 : (0 <= cnt)) (PreH12 : (cnt <= (3 * s ))) (PreH13 : (cnt <= 3000000000)) (PreH14 : (LuxuryBlockPrefix x s m cnt )),
+  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "s" ) )) # Int64  |-> s)
+  **  ((( &( "base" ) )) # Int64  |-> base)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "cnt" ) )) # Int64  |-> (cnt + 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition count_upto_safety_wit_16 :=
 forall (x: Z) (s: Z) (base: Z) (m: Z) (cnt: Z)  (PreH1 : ((base + (m * s ) ) > x)) (PreH2 : (m < 3)) (PreH3 : (1 <= x)) (PreH4 : (x <= 1000000000000000000)) (PreH5 : (1 <= s)) (PreH6 : (s <= 1000000000)) (PreH7 : (ISqrtSpec x s )) (PreH8 : (base = (s * s ))) (PreH9 : (0 <= m)) (PreH10 : (m <= 3)) (PreH11 : (0 <= cnt)) (PreH12 : (cnt <= (3 * s ))) (PreH13 : (cnt <= 3000000000)) (PreH14 : (LuxuryBlockPrefix x s m cnt )),
   ((( &( "x" ) )) # Int64  |-> x)
   **  ((( &( "s" ) )) # Int64  |-> s)
@@ -577,6 +661,18 @@ forall (x: Z) (s: Z) (base: Z) (m: Z) (cnt: Z)  (PreH1 : ((base + (m * s ) ) > x
 |--
   “ ((m + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (m + 1 )) ”
+.
+
+Definition count_upto_safety_wit_17 :=
+forall (x: Z) (s: Z) (base: Z) (m: Z) (cnt: Z)  (PreH1 : ((base + (m * s ) ) > x)) (PreH2 : (m < 3)) (PreH3 : (1 <= x)) (PreH4 : (x <= 1000000000000000000)) (PreH5 : (1 <= s)) (PreH6 : (s <= 1000000000)) (PreH7 : (ISqrtSpec x s )) (PreH8 : (base = (s * s ))) (PreH9 : (0 <= m)) (PreH10 : (m <= 3)) (PreH11 : (0 <= cnt)) (PreH12 : (cnt <= (3 * s ))) (PreH13 : (cnt <= 3000000000)) (PreH14 : (LuxuryBlockPrefix x s m cnt )),
+  ((( &( "x" ) )) # Int64  |-> x)
+  **  ((( &( "s" ) )) # Int64  |-> s)
+  **  ((( &( "base" ) )) # Int64  |-> base)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "cnt" ) )) # Int64  |-> cnt)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition count_upto_entail_wit_1 :=
@@ -878,6 +974,9 @@ Axiom proof_of_count_upto_safety_wit_11 : count_upto_safety_wit_11.
 Axiom proof_of_count_upto_safety_wit_12 : count_upto_safety_wit_12.
 Axiom proof_of_count_upto_safety_wit_13 : count_upto_safety_wit_13.
 Axiom proof_of_count_upto_safety_wit_14 : count_upto_safety_wit_14.
+Axiom proof_of_count_upto_safety_wit_15 : count_upto_safety_wit_15.
+Axiom proof_of_count_upto_safety_wit_16 : count_upto_safety_wit_16.
+Axiom proof_of_count_upto_safety_wit_17 : count_upto_safety_wit_17.
 Axiom proof_of_count_upto_entail_wit_1 : count_upto_entail_wit_1.
 Axiom proof_of_count_upto_entail_wit_2_1 : count_upto_entail_wit_2_1.
 Axiom proof_of_count_upto_entail_wit_2_2 : count_upto_entail_wit_2_2.

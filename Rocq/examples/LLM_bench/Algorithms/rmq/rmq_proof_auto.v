@@ -37,10 +37,10 @@ Proof. Admitted.
 Lemma proof_of_build_safety_wit_11 : build_safety_wit_11.
 Proof. Admitted.
 
-Lemma proof_of_build_safety_wit_13 : build_safety_wit_13.
+Lemma proof_of_build_safety_wit_12 : build_safety_wit_12.
 Proof. Admitted.
 
-Lemma proof_of_build_safety_wit_14 : build_safety_wit_14.
+Lemma proof_of_build_safety_wit_13 : build_safety_wit_13.
 Proof. Admitted.
 
 Lemma proof_of_build_safety_wit_15 : build_safety_wit_15.
@@ -82,10 +82,25 @@ Proof. Admitted.
 Lemma proof_of_build_safety_wit_27 : build_safety_wit_27.
 Proof. Admitted.
 
+Lemma proof_of_build_safety_wit_28 : build_safety_wit_28.
+Proof. Admitted.
+
 Lemma proof_of_build_safety_wit_29 : build_safety_wit_29.
 Proof. Admitted.
 
 Lemma proof_of_build_safety_wit_30 : build_safety_wit_30.
+Proof. Admitted.
+
+Lemma proof_of_build_safety_wit_31 : build_safety_wit_31.
+Proof. Admitted.
+
+Lemma proof_of_build_safety_wit_33 : build_safety_wit_33.
+Proof. Admitted.
+
+Lemma proof_of_build_safety_wit_34 : build_safety_wit_34.
+Proof. Admitted.
+
+Lemma proof_of_build_safety_wit_35 : build_safety_wit_35.
 Proof. Admitted.
 
 Lemma proof_of_build_entail_wit_1 : build_entail_wit_1.
@@ -164,6 +179,9 @@ Lemma proof_of_query_safety_wit_16 : query_safety_wit_16.
 Proof. Admitted.
 
 Lemma proof_of_query_safety_wit_17 : query_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_query_safety_wit_18 : query_safety_wit_18.
 Proof. Admitted.
 
 Lemma proof_of_query_partial_solve_wit_1 : query_partial_solve_wit_1.

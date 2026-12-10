@@ -3,6 +3,35 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.longest_common_sequence.longest_common_sequence_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module longest_common_sequence.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (xs: (@list Z)),
+ALL (ys: (@list Z)),
+HoareFun ([ * i32;  * i32; i32], i32)%ctype
+  (fun '((_ as x), ((_ as y), (_ as n))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 1000) ”
+  &&  “ (((@Zlength Z) (xs)) = n) ”
+  &&  “ (((@Zlength Z) (ys)) = n) ”
+  &&  (IntArray.full x n xs )
+  **  (IntArray.full y n ys )))
+  (fun '((_ as x), ((_ as y), (_ as n))) retval =>
+  (“ (LCSNLength xs ys retval ) ”
+  &&  (IntArray.full x n xs )
+  **  (IntArray.full y n ys )))
+  F.
+End longest_common_sequence.
+End Specs.
+
+Module FnPtrSpec.
+Module longest_common_sequence.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "longest_common_sequence" ) ) Specs.longest_common_sequence.default.
+End longest_common_sequence.
+End FnPtrSpec.
+
 (*----- Function longest_common_sequence -----*)
 
 Definition longest_common_sequence_safety_wit_1 :=

@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** Translation from Flocq to Pff *)
 
-From Coq Require Import Lia.
+From Stdlib Require Import Lia.
 Require Import Pff Core.
 
 Section RND_Closest_c.

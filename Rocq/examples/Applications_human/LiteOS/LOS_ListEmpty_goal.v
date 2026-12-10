@@ -9,6 +9,35 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_goal.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
 
+Module Specs.
+Module LOS_ListEmpty.
+Definition default : naive_C_Rules.Spec ([ * struct "LOS_DL_LIST"], i32)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (storeA: (Z -> (A -> Assertion))),
+ALL (l: (@list (@DL_Node A))),
+HoareFun ([ * struct "LOS_DL_LIST"], i32)%ctype
+  (fun node =>
+  (((@store_dll A) storeA node l )))
+  (fun node retval =>
+(orp
+  (“ (l <> (@nil (@DL_Node A))) ”
+  &&  “ (retval = 0) ”
+  &&  ((@store_dll A) storeA node l ))
+  (“ (l = (@nil (@DL_Node A))) ”
+  &&  “ (retval = 1) ”
+  &&  ((@store_dll A) storeA node l ))))
+  F.
+End LOS_ListEmpty.
+End Specs.
+
+Module FnPtrSpec.
+Module LOS_ListEmpty.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "LOS_ListEmpty" ) ) Specs.LOS_ListEmpty.default.
+End LOS_ListEmpty.
+End FnPtrSpec.
+
 (*----- Function LOS_ListEmpty -----*)
 
 Definition LOS_ListEmpty_return_wit_1 :=

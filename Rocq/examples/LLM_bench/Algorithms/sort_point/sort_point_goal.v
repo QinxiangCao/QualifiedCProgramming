@@ -3,6 +3,168 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.sort_point.sort_point_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module sort.
+Definition default : naive_C_Rules.Spec ([ * struct "Point"; i32], void)%ctype :=
+  fun F =>
+ALL (flat: (@list Z)),
+ALL (pts_l: (@list point)),
+ALL (gx: Z),
+ALL (gy: Z),
+HoareFun ([ * struct "Point"; i32], void)%ctype
+  (fun '((_ as pts), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  “ (((@Zlength point) (pts_l)) = n) ”
+  &&  “ (FlatPoints flat pts_l ) ”
+  &&  “ ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_l)))) ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_l)))) ) ”
+  &&  “ ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_l)))) ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_l)))) ) ”
+  &&  ((&(( &( "gp" ) )->ₛ "x")) # Int  |-> gx)
+  **  ((&(( &( "gp" ) )->ₛ "y")) # Int  |-> gy)
+  **  (IntArray.full pts (2 * n ) flat )))
+  (fun '((_ as pts), (_ as n)) (_ : unit) =>
+  (EX (flat_out: (@list Z))  (pts_out: (@list point)) ,
+  “ (FlatPoints flat_out pts_out ) ”
+  &&  “ (PointPermutation pts_l pts_out ) ”
+  &&  “ (PolarSorted (mk_point (gx) (gy)) pts_out ) ”
+  &&  ((&(( &( "gp" ) )->ₛ "x")) # Int  |-> gx)
+  **  ((&(( &( "gp" ) )->ₛ "y")) # Int  |-> gy)
+  **  (IntArray.full pts (2 * n ) flat_out )))
+  F.
+End sort.
+Module quicksort_points_range.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (flat: (@list Z)),
+HoareFun ([ * i32; i32; i32; i32; i32; i32], void)%ctype
+  (fun '((_ as coords), ((_ as n), ((_ as left), ((_ as right), ((_ as gx), (_ as gy)))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  “ (0 <= left) ”
+  &&  “ ((-1) <= right) ”
+  &&  “ (right < n) ”
+  &&  “ (PointFlatModel flat ) ”
+  &&  “ (((@Zlength Z) (flat)) = (2 * n )) ”
+  &&  “ ((-10000) <= gx) ”
+  &&  “ (gx <= 10000) ”
+  &&  “ ((-10000) <= gy) ”
+  &&  “ (gy <= 10000) ”
+  &&  “ ((@Forall Z) (Z.le ((-10000))) flat ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) flat ) ”
+  &&  (IntArray.full coords (2 * n ) flat )))
+  (fun '((_ as coords), ((_ as n), ((_ as left), ((_ as right), ((_ as gx), (_ as gy)))))) (_ : unit) =>
+  (EX (flat_out: (@list Z))  (pts_out: (@list point)) ,
+  “ (FlatPoints flat_out pts_out ) ”
+  &&  “ (PointRangeSortResult (mk_point (gx) (gy)) flat pts_out left right ) ”
+  &&  (IntArray.full coords (2 * n ) flat_out )))
+  F.
+End quicksort_points_range.
+Module partition_points.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (flat: (@list Z)),
+ALL (pts_l: (@list point)),
+HoareFun ([ * i32; i32; i32; i32; i32; i32], i32)%ctype
+  (fun '((_ as coords), ((_ as n), ((_ as low), ((_ as high), ((_ as gx), (_ as gy)))))) =>
+  (“ (0 <= low) ”
+  &&  “ (low <= high) ”
+  &&  “ (high < n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  “ (((@Zlength point) (pts_l)) = n) ”
+  &&  “ (FlatPoints flat pts_l ) ”
+  &&  “ ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_l)))) ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_l)))) ) ”
+  &&  “ ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_l)))) ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_l)))) ) ”
+  &&  (IntArray.full coords (2 * n ) flat )))
+  (fun '((_ as coords), ((_ as n), ((_ as low), ((_ as high), ((_ as gx), (_ as gy)))))) retval =>
+  (EX (flat_out: (@list Z))  (pts_out: (@list point)) ,
+  “ (low <= retval) ”
+  &&  “ (retval <= high) ”
+  &&  “ (FlatPoints flat_out pts_out ) ”
+  &&  “ (PointPermutation pts_l pts_out ) ”
+  &&  “ (PointSameOutsideRange pts_l pts_out low high ) ”
+  &&  “ (PointPartitionedAt (mk_point (gx) (gy)) pts_out low high retval ) ”
+  &&  (IntArray.full coords (2 * n ) flat_out )))
+  F.
+End partition_points.
+Module swap_points.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (flat: (@list Z)),
+ALL (pts_l: (@list point)),
+HoareFun ([ * i32; i32; i32; i32], void)%ctype
+  (fun '((_ as coords), ((_ as n), ((_ as i), (_ as j)))) =>
+  (“ (0 <= i) ”
+  &&  “ (i < n) ”
+  &&  “ (0 <= j) ”
+  &&  “ (j < n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  “ (((@Zlength point) (pts_l)) = n) ”
+  &&  “ (FlatPoints flat pts_l ) ”
+  &&  “ ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (pts_l)) ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (pts_l)) ) ”
+  &&  “ ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (pts_l)) ) ”
+  &&  “ ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (pts_l)) ) ”
+  &&  (IntArray.full coords (2 * n ) flat )))
+  (fun '((_ as coords), ((_ as n), ((_ as i), (_ as j)))) (_ : unit) =>
+  (“ (FlatPoints (point_swap_flat (flat) (i) (j)) (point_swap_points (pts_l) (i) (j)) ) ”
+  &&  “ (PointPermutation pts_l (point_swap_points (pts_l) (i) (j)) ) ”
+  &&  (IntArray.full coords (2 * n ) (point_swap_flat (flat) (i) (j)) )))
+  F.
+End swap_points.
+Module cmp_polar_values.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32; i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32; i32; i32; i32], i32)%ctype
+  (fun '((_ as gx), ((_ as gy), ((_ as a_x), ((_ as a_y), ((_ as b_x), (_ as b_y)))))) =>
+  (“ ((-10000) <= gx) ”
+  &&  “ (gx <= 10000) ”
+  &&  “ ((-10000) <= gy) ”
+  &&  “ (gy <= 10000) ”
+  &&  “ ((-10000) <= a_x) ”
+  &&  “ (a_x <= 10000) ”
+  &&  “ ((-10000) <= a_y) ”
+  &&  “ (a_y <= 10000) ”
+  &&  “ ((-10000) <= b_x) ”
+  &&  “ (b_x <= 10000) ”
+  &&  “ ((-10000) <= b_y) ”
+  &&  “ (b_y <= 10000) ”
+  &&  emp))
+  (fun '((_ as gx), ((_ as gy), ((_ as a_x), ((_ as a_y), ((_ as b_x), (_ as b_y)))))) retval =>
+  (“ (PolarCmpResult (mk_point (gx) (gy)) (mk_point (a_x) (a_y)) (mk_point (b_x) (b_y)) retval ) ”
+  &&  emp))
+  F.
+End cmp_polar_values.
+End Specs.
+
+Module FnPtrSpec.
+Module sort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sort" ) ) Specs.sort.default.
+End sort.
+Module quicksort_points_range.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quicksort_points_range" ) ) Specs.quicksort_points_range.default.
+End quicksort_points_range.
+Module partition_points.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "partition_points" ) ) Specs.partition_points.default.
+End partition_points.
+Module swap_points.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "swap_points" ) ) Specs.swap_points.default.
+End swap_points.
+Module cmp_polar_values.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "cmp_polar_values" ) ) Specs.cmp_polar_values.default.
+End cmp_polar_values.
+End FnPtrSpec.
+
 (*----- Function cmp_polar_values -----*)
 
 Definition cmp_polar_values_safety_wit_1 :=
@@ -5012,6 +5174,27 @@ forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy:
 .
 
 Definition partition_points_safety_wit_17 :=
+forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (flat_cur: (@list Z)) (pts_cur: (@list point)) (i: Z) (j: Z) (pivot_y: Z) (pivot_x: Z) (retval: Z)  (PreH1 : (retval <= 0)) (PreH2 : (PolarCmpResult (mk_point (gx) (gy)) (mk_point ((Znth (2 * j ) flat_cur 0)) ((Znth ((2 * j ) + 1 ) flat_cur 0))) (mk_point (pivot_x) (pivot_y)) retval )) (PreH3 : (j < high)) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : (0 <= n)) (PreH8 : (n <= 50000)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((@Zlength point) (pts_l)) = n)) (PreH13 : (((@Zlength point) (pts_cur)) = n)) (PreH14 : ((mk_point (pivot_x) (pivot_y)) = ((@Znth point) (high) (pts_cur) (default_point)))) (PreH15 : (FlatPoints flat_cur pts_cur )) (PreH16 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (pts_cur)) )) (PreH17 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (pts_cur)) )) (PreH18 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (pts_cur)) )) (PreH19 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (pts_cur)) )) (PreH20 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH21 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH22 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH23 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH24 : (PointPartitionScanInv (mk_point (gx) (gy)) pts_l pts_cur low high (mk_point (pivot_x) (pivot_y)) i j )),
+  ((( &( "c" ) )) # Int  |-> retval)
+  **  (IntArray.full coords (2 * n ) flat_cur )
+  **  ((( &( "ay" ) )) # Int  |-> (Znth ((2 * j ) + 1 ) flat_cur 0))
+  **  ((( &( "ax" ) )) # Int  |-> (Znth (2 * j ) flat_cur 0))
+  **  ((( &( "coords" ) )) # Ptr  |-> coords)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "gx" ) )) # Int  |-> gx)
+  **  ((( &( "gy" ) )) # Int  |-> gy)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pivot_y" ) )) # Int  |-> pivot_y)
+  **  ((( &( "pivot_x" ) )) # Int  |-> pivot_x)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_points_safety_wit_18 :=
 forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (flat_cur: (@list Z)) (pts_cur: (@list point)) (i: Z) (j: Z) (pivot_y: Z) (pivot_x: Z) (retval: Z)  (PreH1 : (FlatPoints (point_swap_flat (flat_cur) ((i + 1 )) (j)) (point_swap_points (pts_cur) ((i + 1 )) (j)) )) (PreH2 : (PointPermutation pts_cur (point_swap_points (pts_cur) ((i + 1 )) (j)) )) (PreH3 : (retval <= 0)) (PreH4 : (PolarCmpResult (mk_point (gx) (gy)) (mk_point ((Znth (2 * j ) flat_cur 0)) ((Znth ((2 * j ) + 1 ) flat_cur 0))) (mk_point (pivot_x) (pivot_y)) retval )) (PreH5 : (j < high)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (0 <= n)) (PreH10 : (n <= 50000)) (PreH11 : ((low - 1 ) <= i)) (PreH12 : (i < j)) (PreH13 : (j <= high)) (PreH14 : (((@Zlength point) (pts_l)) = n)) (PreH15 : (((@Zlength point) (pts_cur)) = n)) (PreH16 : ((mk_point (pivot_x) (pivot_y)) = ((@Znth point) (high) (pts_cur) (default_point)))) (PreH17 : (FlatPoints flat_cur pts_cur )) (PreH18 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (pts_cur)) )) (PreH19 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (pts_cur)) )) (PreH20 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (pts_cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (pts_cur)) )) (PreH22 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH23 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH24 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH25 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH26 : (PointPartitionScanInv (mk_point (gx) (gy)) pts_l pts_cur low high (mk_point (pivot_x) (pivot_y)) i j )),
   (IntArray.full coords (2 * n ) (point_swap_flat (flat_cur) ((i + 1 )) (j)) )
   **  ((( &( "coords" ) )) # Ptr  |-> coords)
@@ -5029,7 +5212,25 @@ forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition partition_points_safety_wit_18 :=
+Definition partition_points_safety_wit_19 :=
+forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (flat_cur: (@list Z)) (pts_cur: (@list point)) (i: Z) (j: Z) (pivot_y: Z) (pivot_x: Z) (retval: Z)  (PreH1 : (FlatPoints (point_swap_flat (flat_cur) ((i + 1 )) (j)) (point_swap_points (pts_cur) ((i + 1 )) (j)) )) (PreH2 : (PointPermutation pts_cur (point_swap_points (pts_cur) ((i + 1 )) (j)) )) (PreH3 : (retval <= 0)) (PreH4 : (PolarCmpResult (mk_point (gx) (gy)) (mk_point ((Znth (2 * j ) flat_cur 0)) ((Znth ((2 * j ) + 1 ) flat_cur 0))) (mk_point (pivot_x) (pivot_y)) retval )) (PreH5 : (j < high)) (PreH6 : (0 <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (0 <= n)) (PreH10 : (n <= 50000)) (PreH11 : ((low - 1 ) <= i)) (PreH12 : (i < j)) (PreH13 : (j <= high)) (PreH14 : (((@Zlength point) (pts_l)) = n)) (PreH15 : (((@Zlength point) (pts_cur)) = n)) (PreH16 : ((mk_point (pivot_x) (pivot_y)) = ((@Znth point) (high) (pts_cur) (default_point)))) (PreH17 : (FlatPoints flat_cur pts_cur )) (PreH18 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (pts_cur)) )) (PreH19 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (pts_cur)) )) (PreH20 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (pts_cur)) )) (PreH21 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (pts_cur)) )) (PreH22 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH23 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH24 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH25 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH26 : (PointPartitionScanInv (mk_point (gx) (gy)) pts_l pts_cur low high (mk_point (pivot_x) (pivot_y)) i j )),
+  (IntArray.full coords (2 * n ) (point_swap_flat (flat_cur) ((i + 1 )) (j)) )
+  **  ((( &( "coords" ) )) # Ptr  |-> coords)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "gx" ) )) # Int  |-> gx)
+  **  ((( &( "gy" ) )) # Int  |-> gy)
+  **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pivot_y" ) )) # Int  |-> pivot_y)
+  **  ((( &( "pivot_x" ) )) # Int  |-> pivot_x)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_points_safety_wit_20 :=
 forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (flat_cur: (@list Z)) (pts_cur: (@list point)) (i: Z) (j: Z) (pivot_y: Z) (pivot_x: Z) (retval: Z)  (PreH1 : (retval > 0)) (PreH2 : (PolarCmpResult (mk_point (gx) (gy)) (mk_point ((Znth (2 * j ) flat_cur 0)) ((Znth ((2 * j ) + 1 ) flat_cur 0))) (mk_point (pivot_x) (pivot_y)) retval )) (PreH3 : (j < high)) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : (0 <= n)) (PreH8 : (n <= 50000)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((@Zlength point) (pts_l)) = n)) (PreH13 : (((@Zlength point) (pts_cur)) = n)) (PreH14 : ((mk_point (pivot_x) (pivot_y)) = ((@Znth point) (high) (pts_cur) (default_point)))) (PreH15 : (FlatPoints flat_cur pts_cur )) (PreH16 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (pts_cur)) )) (PreH17 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (pts_cur)) )) (PreH18 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (pts_cur)) )) (PreH19 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (pts_cur)) )) (PreH20 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH21 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH22 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH23 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH24 : (PointPartitionScanInv (mk_point (gx) (gy)) pts_l pts_cur low high (mk_point (pivot_x) (pivot_y)) i j )),
   (IntArray.full coords (2 * n ) flat_cur )
   **  ((( &( "coords" ) )) # Ptr  |-> coords)
@@ -5047,7 +5248,25 @@ forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition partition_points_safety_wit_19 :=
+Definition partition_points_safety_wit_21 :=
+forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (flat_cur: (@list Z)) (pts_cur: (@list point)) (i: Z) (j: Z) (pivot_y: Z) (pivot_x: Z) (retval: Z)  (PreH1 : (retval > 0)) (PreH2 : (PolarCmpResult (mk_point (gx) (gy)) (mk_point ((Znth (2 * j ) flat_cur 0)) ((Znth ((2 * j ) + 1 ) flat_cur 0))) (mk_point (pivot_x) (pivot_y)) retval )) (PreH3 : (j < high)) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : (0 <= n)) (PreH8 : (n <= 50000)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((@Zlength point) (pts_l)) = n)) (PreH13 : (((@Zlength point) (pts_cur)) = n)) (PreH14 : ((mk_point (pivot_x) (pivot_y)) = ((@Znth point) (high) (pts_cur) (default_point)))) (PreH15 : (FlatPoints flat_cur pts_cur )) (PreH16 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (pts_cur)) )) (PreH17 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (pts_cur)) )) (PreH18 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (pts_cur)) )) (PreH19 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (pts_cur)) )) (PreH20 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH21 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH22 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH23 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH24 : (PointPartitionScanInv (mk_point (gx) (gy)) pts_l pts_cur low high (mk_point (pivot_x) (pivot_y)) i j )),
+  (IntArray.full coords (2 * n ) flat_cur )
+  **  ((( &( "coords" ) )) # Ptr  |-> coords)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "gx" ) )) # Int  |-> gx)
+  **  ((( &( "gy" ) )) # Int  |-> gy)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pivot_y" ) )) # Int  |-> pivot_y)
+  **  ((( &( "pivot_x" ) )) # Int  |-> pivot_x)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_points_safety_wit_22 :=
 forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (flat_cur: (@list Z)) (pts_cur: (@list point)) (i: Z) (j: Z) (pivot_y: Z) (pivot_x: Z)  (PreH1 : (j >= high)) (PreH2 : (0 <= low)) (PreH3 : (low <= high)) (PreH4 : (high < n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (((@Zlength point) (pts_l)) = n)) (PreH11 : (((@Zlength point) (pts_cur)) = n)) (PreH12 : ((mk_point (pivot_x) (pivot_y)) = ((@Znth point) (high) (pts_cur) (default_point)))) (PreH13 : (FlatPoints flat_cur pts_cur )) (PreH14 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (pts_cur)) )) (PreH15 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (pts_cur)) )) (PreH16 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (pts_cur)) )) (PreH17 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (pts_cur)) )) (PreH18 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH19 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH20 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH21 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH22 : (PointPartitionScanInv (mk_point (gx) (gy)) pts_l pts_cur low high (mk_point (pivot_x) (pivot_y)) i j )),
   ((( &( "coords" ) )) # Ptr  |-> coords)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -5064,7 +5283,7 @@ forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition partition_points_safety_wit_20 :=
+Definition partition_points_safety_wit_23 :=
 forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (flat_cur: (@list Z)) (pts_cur: (@list point)) (i: Z) (j: Z) (pivot_y: Z) (pivot_x: Z)  (PreH1 : (j >= high)) (PreH2 : (0 <= low)) (PreH3 : (low <= high)) (PreH4 : (high < n)) (PreH5 : (0 <= n)) (PreH6 : (n <= 50000)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (((@Zlength point) (pts_l)) = n)) (PreH11 : (((@Zlength point) (pts_cur)) = n)) (PreH12 : ((mk_point (pivot_x) (pivot_y)) = ((@Znth point) (high) (pts_cur) (default_point)))) (PreH13 : (FlatPoints flat_cur pts_cur )) (PreH14 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (pts_cur)) )) (PreH15 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (pts_cur)) )) (PreH16 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (pts_cur)) )) (PreH17 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (pts_cur)) )) (PreH18 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH19 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH20 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH21 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH22 : (PointPartitionScanInv (mk_point (gx) (gy)) pts_l pts_cur low high (mk_point (pivot_x) (pivot_y)) i j )),
   ((( &( "coords" ) )) # Ptr  |-> coords)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -5081,7 +5300,7 @@ forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy:
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition partition_points_safety_wit_21 :=
+Definition partition_points_safety_wit_24 :=
 forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (flat_cur: (@list Z)) (pts_cur: (@list point)) (i: Z) (j: Z) (pivot_y: Z) (pivot_x: Z)  (PreH1 : (FlatPoints (point_swap_flat (flat_cur) ((i + 1 )) (high)) (point_swap_points (pts_cur) ((i + 1 )) (high)) )) (PreH2 : (PointPermutation pts_cur (point_swap_points (pts_cur) ((i + 1 )) (high)) )) (PreH3 : (j >= high)) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : (0 <= n)) (PreH8 : (n <= 50000)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((@Zlength point) (pts_l)) = n)) (PreH13 : (((@Zlength point) (pts_cur)) = n)) (PreH14 : ((mk_point (pivot_x) (pivot_y)) = ((@Znth point) (high) (pts_cur) (default_point)))) (PreH15 : (FlatPoints flat_cur pts_cur )) (PreH16 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (pts_cur)) )) (PreH17 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (pts_cur)) )) (PreH18 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (pts_cur)) )) (PreH19 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (pts_cur)) )) (PreH20 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH21 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH22 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH23 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH24 : (PointPartitionScanInv (mk_point (gx) (gy)) pts_l pts_cur low high (mk_point (pivot_x) (pivot_y)) i j )),
   (IntArray.full coords (2 * n ) (point_swap_flat (flat_cur) ((i + 1 )) (high)) )
   **  ((( &( "coords" ) )) # Ptr  |-> coords)
@@ -5098,7 +5317,7 @@ forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition partition_points_safety_wit_22 :=
+Definition partition_points_safety_wit_25 :=
 forall (pts_l: (@list point)) (coords: Z) (n: Z) (low: Z) (high: Z) (gx: Z) (gy: Z) (flat_cur: (@list Z)) (pts_cur: (@list point)) (i: Z) (j: Z) (pivot_y: Z) (pivot_x: Z)  (PreH1 : (FlatPoints (point_swap_flat (flat_cur) ((i + 1 )) (high)) (point_swap_points (pts_cur) ((i + 1 )) (high)) )) (PreH2 : (PointPermutation pts_cur (point_swap_points (pts_cur) ((i + 1 )) (high)) )) (PreH3 : (j >= high)) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : (0 <= n)) (PreH8 : (n <= 50000)) (PreH9 : ((low - 1 ) <= i)) (PreH10 : (i < j)) (PreH11 : (j <= high)) (PreH12 : (((@Zlength point) (pts_l)) = n)) (PreH13 : (((@Zlength point) (pts_cur)) = n)) (PreH14 : ((mk_point (pivot_x) (pivot_y)) = ((@Znth point) (high) (pts_cur) (default_point)))) (PreH15 : (FlatPoints flat_cur pts_cur )) (PreH16 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (pts_cur)) )) (PreH17 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (pts_cur)) )) (PreH18 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (pts_cur)) )) (PreH19 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (pts_cur)) )) (PreH20 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH21 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_x) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH22 : ((@Forall Z) (Z.le ((-10000))) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH23 : ((@Forall Z) (Z.ge (10000)) ((@map point Z) (point_y) (((@cons point) ((mk_point (gx) (gy))) (pts_cur)))) )) (PreH24 : (PointPartitionScanInv (mk_point (gx) (gy)) pts_l pts_cur low high (mk_point (pivot_x) (pivot_y)) i j )),
   (IntArray.full coords (2 * n ) (point_swap_flat (flat_cur) ((i + 1 )) (high)) )
   **  ((( &( "coords" ) )) # Ptr  |-> coords)
@@ -7118,6 +7337,9 @@ Axiom proof_of_partition_points_safety_wit_19 : partition_points_safety_wit_19.
 Axiom proof_of_partition_points_safety_wit_20 : partition_points_safety_wit_20.
 Axiom proof_of_partition_points_safety_wit_21 : partition_points_safety_wit_21.
 Axiom proof_of_partition_points_safety_wit_22 : partition_points_safety_wit_22.
+Axiom proof_of_partition_points_safety_wit_23 : partition_points_safety_wit_23.
+Axiom proof_of_partition_points_safety_wit_24 : partition_points_safety_wit_24.
+Axiom proof_of_partition_points_safety_wit_25 : partition_points_safety_wit_25.
 Axiom proof_of_partition_points_entail_wit_1 : partition_points_entail_wit_1.
 Axiom proof_of_partition_points_entail_wit_2_1 : partition_points_entail_wit_2_1.
 Axiom proof_of_partition_points_entail_wit_2_2 : partition_points_entail_wit_2_2.

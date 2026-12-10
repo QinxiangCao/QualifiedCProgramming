@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib MonotonicList.
 Import ListNotations.
 Local Open Scope Z_scope.
@@ -149,9 +149,8 @@ Definition LCSNRowProgressFacts
     LCSNCellUndefined mixed n row col) /\
   LCSNInteriorRowsUndefinedFromFacts mixed n (row + 1).
 
-From Coq Require Import Lia Ring.
-From Coq Require Import Lia.
-From Coq Require Import micromega.Psatz.
+From Stdlib Require Import Lia Ring.
+From Stdlib Require Import Lia Psatz.
 Lemma lcsn_column_progress_zero__column_init_update :
   forall n,
     0 <= n ->
@@ -1244,7 +1243,7 @@ Proof.
 Qed.
 
 From MaxMinLib Require Import MaxMin Interface.
-From Coq Require Import Sorting.Sorted.
+From Stdlib Require Import Sorted.
 
 (** A common subsequence is a sequence of matching positions, strictly
     increasing in both inputs. These are mathematical candidate domains. *)

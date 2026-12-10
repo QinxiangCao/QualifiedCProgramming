@@ -3,6 +3,67 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Data_structures.stack.stack_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module build.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
+  fun F =>
+ALL (input: (@list Z)),
+HoareFun ([ * i32; i32], void)%ctype
+  (fun '((_ as stack), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= stack_capacity) ”
+  &&  (IntArray.full stack n input )))
+  (fun '((_ as stack), (_ as n)) (_ : unit) =>
+  ((store_stack stack (sll_from_array (input)) n )))
+  F.
+End build.
+Module pop.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (top: Z),
+ALL (rest: sll),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as stack), (_ as n)) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= stack_capacity) ”
+  &&  (store_stack stack (sll_cons (top) (rest)) n )))
+  (fun '((_ as stack), (_ as n)) retval =>
+  (“ (retval = top) ”
+  &&  (store_stack stack rest (n - 1 ) )
+  **  (IntArray.undef_seg stack (n - 1 ) n )))
+  F.
+End pop.
+Module push.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (before: sll),
+HoareFun ([ * i32; i32; i32], void)%ctype
+  (fun '((_ as stack), ((_ as n), (_ as x))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < stack_capacity) ”
+  &&  (store_stack stack before n )
+  **  (IntArray.undef_seg stack n (n + 1 ) )))
+  (fun '((_ as stack), ((_ as n), (_ as x))) (_ : unit) =>
+  ((store_stack stack (sll_cons (x) (before)) (n + 1 ) )))
+  F.
+End push.
+End Specs.
+
+Module FnPtrSpec.
+Module build.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "build" ) ) Specs.build.default.
+End build.
+Module pop.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pop" ) ) Specs.pop.default.
+End pop.
+Module push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "push" ) ) Specs.push.default.
+End push.
+End FnPtrSpec.
+
 (*----- Function push -----*)
 
 Definition push_return_wit_1 :=
@@ -163,6 +224,18 @@ forall (input: (@list Z)) (stack: Z) (n: Z) (prefix: sll) (i: Z) (x: Z)  (PreH1 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition build_safety_wit_4 :=
+forall (input: (@list Z)) (stack: Z) (n: Z) (prefix: sll) (i: Z) (x: Z)  (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (x = (Znth i input 0))) (PreH6 : (((@Zlength Z) (input)) = n)) (PreH7 : (BuildStackPrefix prefix input i )),
+  (store_stack stack (sll_cons (x) (prefix)) (i + 1 ) )
+  **  ((( &( "stack" ) )) # Ptr  |-> stack)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.seg stack (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (input)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition build_entail_wit_1 :=
@@ -342,6 +415,7 @@ Axiom proof_of_pop_partial_solve_wit_1 : pop_partial_solve_wit_1.
 Axiom proof_of_build_safety_wit_1 : build_safety_wit_1.
 Axiom proof_of_build_safety_wit_2 : build_safety_wit_2.
 Axiom proof_of_build_safety_wit_3 : build_safety_wit_3.
+Axiom proof_of_build_safety_wit_4 : build_safety_wit_4.
 Axiom proof_of_build_entail_wit_1 : build_entail_wit_1.
 Axiom proof_of_build_entail_wit_2 : build_entail_wit_2.
 Axiom proof_of_build_entail_wit_3 : build_entail_wit_3.

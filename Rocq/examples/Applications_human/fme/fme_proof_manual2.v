@@ -87,7 +87,7 @@ Proof.
     - dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_generate_new_constr_safety_wit_24 : generate_new_constr_safety_wit_24.
+Lemma proof_of_generate_new_constr_safety_wit_25 : generate_new_constr_safety_wit_25.
 Proof.
   LLM_pre_process ltac:(int_auto).
   unfold in_int_range in PreH7.
@@ -97,7 +97,7 @@ Proof.
   all: lia.
 Qed.
 
-Lemma proof_of_generate_new_constr_safety_wit_25 : generate_new_constr_safety_wit_25.
+Lemma proof_of_generate_new_constr_safety_wit_26 : generate_new_constr_safety_wit_26.
 Proof.
   LLM_pre_process ltac:(int_auto).
   unfold in_int_range in PreH6.

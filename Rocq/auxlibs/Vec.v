@@ -9,9 +9,9 @@ naming conventions in this development. *)
 From stdpp Require Export fin list.
 From stdpp Require Import options. *)
 
-Require Import Bool.
+From AUXLib Require Import Bool.
 Set Warnings "-warn-library-file-stdlib-vector".
-From Coq.Vectors Require Import Vector.
+From Stdlib Require Import Vector.
 Global Open Scope vector_scope.
 
 (** The type [vec n] represents lists of consisting of exactly [n] elements.

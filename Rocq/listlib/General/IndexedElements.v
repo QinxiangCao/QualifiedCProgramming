@@ -1,9 +1,8 @@
-Require Import Lia.
-Require Import Coq.Lists.List.
+From Stdlib Require Import Lia List.
 Require Import ListLib.Base.Positional.
 Require Import ListLib.General.Forall.
 Require Import ListLib.General.Length.
-Require Import ZArith.ZArith.
+From Stdlib Require Import ZArith.
 
 Import ListNotations.
 Import Length.

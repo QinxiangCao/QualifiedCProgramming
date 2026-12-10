@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -40,7 +39,7 @@ Definition GreedyPrefixState
       fold_right Z.add 0
         (sublist (Znth (Zlength cuts - 2) cuts 0) (Zlength groups) groups).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma Zlength_replace_Znth__greedy_transitions :
   forall {A : Type} (l : list A) n (v : A),
     Zlength (replace_Znth n v l) = Zlength l.

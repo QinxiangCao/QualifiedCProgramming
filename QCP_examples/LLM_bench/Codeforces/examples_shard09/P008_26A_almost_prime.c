@@ -8,6 +8,9 @@
  * the answer is how many of them have exactly two.
  */
 
+/*@ Import Isabelle imports P008_26A_almost_prime_lib */
+/*@ Printing Isabelle Name In := List.ListMem */
+/*@ Printing Isabelle Name NoDup := List.distinct */
 // #include <stdio.h>
 /*@ Extern Coq
       (Spec : Z -> Z -> Prop)

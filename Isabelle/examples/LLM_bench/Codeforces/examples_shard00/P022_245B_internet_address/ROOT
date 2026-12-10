@@ -1,0 +1,4 @@
+session QCP_P022_245B_internet_address = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "Strategy_string"
+  theories P022_245B_internet_address_goal P022_245B_internet_address_proof_auto P022_245B_internet_address_proof_manual P022_245B_internet_address_goal_check

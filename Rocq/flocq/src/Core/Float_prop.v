@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Basic properties of floating-point formats: lemmas about mantissa, exponent... *)
 
-From Coq Require Import ZArith Reals Lia.
+From Stdlib Require Import ZArith Reals Lia.
 
 Require Import Zaux Raux Defs Digits.
 

@@ -8,6 +8,350 @@ From SimpleC.StdLib Require Import string_strategy_proof.
 From SimpleC.EE.QCP_demos_LLM Require Import ptr_array2_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import ptr_array2_strategy_proof.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32;  *  * i8;  * i8], i32)%ctype :=
+  fun F =>
+ALL (g: (@list (@list Z))),
+ALL (rows: (@list (@list Z))),
+HoareFun ([i32;  *  * i8;  * i8], i32)%ctype
+  (fun '((_ as n), ((_ as words), (_ as out))) =>
+  (“ (Pre g ) ”
+  &&  “ (1 <= ((@Zlength (@list Z)) (g))) ”
+  &&  “ (((@Zlength (@list Z)) (g)) <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (@list Z)) (g)))) -> ((0 < ((@Zlength Z) (((@Znth (@list Z)) (i) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (i) (g) ((@nil Z))))) <= 100000))) ”
+  &&  “ forall (i : Z), forall (j : Z), (((((0 <= i) /\ (i < ((@Zlength (@list Z)) (g)))) /\ (0 <= j)) /\ (j < ((@Zlength Z) (((@Znth (@list Z)) (i) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (j) (((@Znth (@list Z)) (i) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (j) (((@Znth (@list Z)) (i) (g) ((@nil Z)))) (0)) <= 122))) ”
+  &&  “ (n = ((@Zlength (@list Z)) (g))) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((((@Znth (@list Z)) (i) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (i) (g) ((@nil Z)))))) /\ (valid_string ((@Znth (@list Z)) (i) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (i) (g) ((@nil Z))))) < INT_MAX))) ”
+  &&  (CharPtrArray2.full words n rows )
+  **  (CharArray.undef_full out 64 )))
+  (fun '((_ as n), ((_ as words), (_ as out))) retval =>
+(orp
+  (EX (result: (@list Z)) ,
+  “ (retval = 1) ”
+  &&  “ (Spec g ((@Some (@list Z)) (result)) ) ”
+  &&  “ (((@Zlength Z) (result)) < 64) ”
+  &&  (CharPtrArray2.full words n rows )
+  **  (CharArray.full out (((@Zlength Z) (result)) + 1 ) ((@app Z) (result) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (((@Zlength Z) (result)) + 1 ) 64 ))
+  (EX (written: Z)  (partial: (@list Z)) ,
+  “ (retval = 0) ”
+  &&  “ (Spec g (@None (@list Z)) ) ”
+  &&  “ (0 <= written) ”
+  &&  “ (written <= 26) ”
+  &&  “ (((@Zlength Z) (partial)) = written) ”
+  &&  (CharPtrArray2.full words n rows )
+  **  (CharArray.full out written partial )
+  **  (CharArray.undef_seg out written 64 ))))
+  F.
+End solver.
+Module strncat.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (dst_str: (@list Z)),
+ALL (src_str: (@list Z)),
+HoareFun ([ * i8;  * i8; i32],  * i8)%ctype
+  (fun '((_ as dest), ((_ as src), (_ as n))) =>
+  (“ (valid_string dst_str ) ”
+  &&  “ (valid_string src_str ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ ((((string_length (dst_str)) + n ) + 1 ) < INT_MAX) ”
+  &&  (store_string dest dst_str )
+  **  (CharArray.undef_seg dest ((string_length (dst_str)) + 1 ) (((string_length (dst_str)) + n ) + 1 ) )
+  **  (store_string src src_str )))
+  (fun '((_ as dest), ((_ as src), (_ as n))) retval =>
+  (EX (out: (@list Z)) ,
+  “ (strncat_result dst_str src_str n out ) ”
+  &&  “ (retval = dest) ”
+  &&  (store_string dest out )
+  **  (CharArray.undef_seg dest ((string_length (out)) + 1 ) (((string_length (dst_str)) + n ) + 1 ) )
+  **  (store_string src src_str )))
+  F.
+End strncat.
+Module strcat.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8],  * i8)%ctype :=
+  fun F =>
+ALL (dst_str: (@list Z)),
+ALL (src_str: (@list Z)),
+HoareFun ([ * i8;  * i8],  * i8)%ctype
+  (fun '((_ as dest), (_ as src)) =>
+  (“ (valid_string dst_str ) ”
+  &&  “ (valid_string src_str ) ”
+  &&  “ ((((string_length (dst_str)) + (string_length (src_str)) ) + 1 ) < INT_MAX) ”
+  &&  (store_string dest dst_str )
+  **  (CharArray.undef_seg dest ((string_length (dst_str)) + 1 ) (((string_length (dst_str)) + (string_length (src_str)) ) + 1 ) )
+  **  (store_string src src_str )))
+  (fun '((_ as dest), (_ as src)) retval =>
+  (“ (retval = dest) ”
+  &&  (store_string dest ((@app Z) (dst_str) (src_str)) )
+  **  (store_string src src_str )))
+  F.
+End strcat.
+Module strncpy.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (src_str: (@list Z)),
+HoareFun ([ * i8;  * i8; i32],  * i8)%ctype
+  (fun '((_ as dest), ((_ as src), (_ as n))) =>
+  (“ (valid_string src_str ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (CharArray.undef_full dest n )
+  **  (store_string src src_str )))
+  (fun '((_ as dest), ((_ as src), (_ as n))) retval =>
+  (EX (out: (@list Z)) ,
+  “ (strncpy_content src_str n out ) ”
+  &&  “ (retval = dest) ”
+  &&  (CharArray.full dest n out )
+  **  (store_string src src_str )))
+  F.
+End strncpy.
+Module strcpy.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8],  * i8)%ctype :=
+  fun F =>
+ALL (src_str: (@list Z)),
+HoareFun ([ * i8;  * i8],  * i8)%ctype
+  (fun '((_ as dest), (_ as src)) =>
+  (“ (valid_string src_str ) ”
+  &&  “ ((string_length (src_str)) < INT_MAX) ”
+  &&  (CharArray.undef_full dest ((string_length (src_str)) + 1 ) )
+  **  (store_string src src_str )))
+  (fun '((_ as dest), (_ as src)) retval =>
+  (“ (retval = dest) ”
+  &&  (store_string dest src_str )
+  **  (store_string src src_str )))
+  F.
+End strcpy.
+Module strncmp.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32], i32)%ctype :=
+  fun F =>
+ALL (str1: (@list Z)),
+ALL (str2: (@list Z)),
+HoareFun ([ * i8;  * i8; i32], i32)%ctype
+  (fun '((_ as s1), ((_ as s2), (_ as n))) =>
+  (“ (valid_string str1 ) ”
+  &&  “ (valid_string str2 ) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ ((string_length (str1)) < INT_MAX) ”
+  &&  “ ((string_length (str2)) < INT_MAX) ”
+  &&  (store_string s1 str1 )
+  **  (store_string s2 str2 )))
+  (fun '((_ as s1), ((_ as s2), (_ as n))) retval =>
+  (“ (strncmp_result str1 str2 n retval ) ”
+  &&  (store_string s1 str1 )
+  **  (store_string s2 str2 )))
+  F.
+End strncmp.
+Module strcmp.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8], i32)%ctype :=
+  fun F =>
+ALL (str1: (@list Z)),
+ALL (str2: (@list Z)),
+HoareFun ([ * i8;  * i8], i32)%ctype
+  (fun '((_ as s1), (_ as s2)) =>
+  (“ (valid_string str1 ) ”
+  &&  “ (valid_string str2 ) ”
+  &&  “ ((string_length (str1)) < INT_MAX) ”
+  &&  “ ((string_length (str2)) < INT_MAX) ”
+  &&  (store_string s1 str1 )
+  **  (store_string s2 str2 )))
+  (fun '((_ as s1), (_ as s2)) retval =>
+  (“ (strcmp_result str1 str2 retval ) ”
+  &&  (store_string s1 str1 )
+  **  (store_string s2 str2 )))
+  F.
+End strcmp.
+Module strchr.
+Definition default : naive_C_Rules.Spec ([ * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (str: (@list Z)),
+HoareFun ([ * i8; i32],  * i8)%ctype
+  (fun '((_ as s), (_ as c)) =>
+  (“ (valid_string str ) ”
+  &&  “ (0 <= c) ”
+  &&  “ (c <= 127) ”
+  &&  “ ((string_length (str)) < INT_MAX) ”
+  &&  (store_string s str )))
+  (fun '((_ as s), (_ as c)) retval =>
+  (“ (strchr_result str c retval s ) ”
+  &&  (store_string s str )))
+  F.
+End strchr.
+Module memchr.
+Definition default : naive_C_Rules.Spec ([ * i8; i32; i32],  * i8)%ctype :=
+  fun F =>
+ALL (bytes: (@list Z)),
+HoareFun ([ * i8; i32; i32],  * i8)%ctype
+  (fun '((_ as s), ((_ as c), (_ as n))) =>
+  (“ (all_ascii bytes ) ”
+  &&  “ (((@Zlength Z) (bytes)) = n) ”
+  &&  “ (0 <= c) ”
+  &&  “ (c <= 127) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (CharArray.full s n bytes )))
+  (fun '((_ as s), ((_ as c), (_ as n))) retval =>
+  (“ (memchr_result bytes c n retval s ) ”
+  &&  (CharArray.full s n bytes )))
+  F.
+End memchr.
+Module memset.
+Definition default : naive_C_Rules.Spec ([ * i8; i32; i32],  * i8)%ctype :=
+  fun F =>
+HoareFun ([ * i8; i32; i32],  * i8)%ctype
+  (fun '((_ as s), ((_ as c), (_ as n))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (0 <= c) ”
+  &&  “ (c <= 127) ”
+  &&  (CharArray.undef_full s n )))
+  (fun '((_ as s), ((_ as c), (_ as n))) retval =>
+  (“ (retval = s) ”
+  &&  (CharArray.full s n ((@repeat_Z Z) (c) (n)) )))
+  F.
+End memset.
+Module memmove.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (bytes: (@list Z)),
+ALL (memory: (@list Z)),
+ALL (base: Z),
+ALL (source: Z),
+ALL (destination: Z),
+ALL (mode: Z),
+ALL (dest0: Z),
+ALL (src0: Z),
+ALL (n0: Z),
+HoareFun ([ * i8;  * i8; i32],  * i8)%ctype
+  (fun '((_ as dest), ((_ as src), (_ as n))) =>
+(orp
+  (“ (dest = dest0) ”
+  &&  “ (src = src0) ”
+  &&  “ (n = n0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (mode = 1) ”
+  &&  “ (all_ascii memory ) ”
+  &&  “ (0 <= source) ”
+  &&  “ (0 <= destination) ”
+  &&  “ ((source + n ) <= ((@Zlength Z) (memory))) ”
+  &&  “ ((destination + n ) <= ((@Zlength Z) (memory))) ”
+  &&  “ (src = (base + source )) ”
+  &&  “ (dest = (base + destination )) ”
+  &&  (CharArray.full base ((@Zlength Z) (memory)) memory ))
+  (“ (dest = dest0) ”
+  &&  “ (src = src0) ”
+  &&  “ (n = n0) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (mode = 0) ”
+  &&  “ (all_ascii bytes ) ”
+  &&  “ (((@Zlength Z) (bytes)) = n) ”
+  &&  (CharArray.undef_full dest n )
+  **  (CharArray.full src n bytes ))))
+  (fun '((_ as dest), ((_ as src), (_ as n))) retval =>
+(orp
+  (“ (retval = dest0) ”
+  &&  “ (mode = 1) ”
+  &&  (CharArray.full base ((@Zlength Z) (memory)) (memmove_content (memory) (source) (destination) (n0)) ))
+  (“ (retval = dest0) ”
+  &&  “ (mode = 0) ”
+  &&  (CharArray.full dest0 n0 bytes )
+  **  (CharArray.full src0 n0 bytes ))))
+  F.
+End memmove.
+Module memcpy.
+Definition default : naive_C_Rules.Spec ([ * i8;  * i8; i32],  * i8)%ctype :=
+  fun F =>
+ALL (bytes: (@list Z)),
+HoareFun ([ * i8;  * i8; i32],  * i8)%ctype
+  (fun '((_ as dest), ((_ as src), (_ as n))) =>
+  (“ (all_ascii bytes ) ”
+  &&  “ (((@Zlength Z) (bytes)) = n) ”
+  &&  “ (0 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  (CharArray.undef_full dest n )
+  **  (CharArray.full src n bytes )))
+  (fun '((_ as dest), ((_ as src), (_ as n))) retval =>
+  (“ (retval = dest) ”
+  &&  (CharArray.full dest n bytes )
+  **  (CharArray.full src n bytes )))
+  F.
+End memcpy.
+Module strlen.
+Definition default : naive_C_Rules.Spec ([ * i8], i32)%ctype :=
+  fun F =>
+ALL (str: (@list Z)),
+HoareFun ([ * i8], i32)%ctype
+  (fun s =>
+  (“ (valid_string str ) ”
+  &&  “ ((string_length (str)) < INT_MAX) ”
+  &&  (store_string s str )))
+  (fun s retval =>
+  (“ (retval = (string_length (str))) ”
+  &&  (store_string s str )))
+  F.
+End strlen.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module strncat.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strncat" ) ) Specs.strncat.default.
+End strncat.
+Module strcat.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strcat" ) ) Specs.strcat.default.
+End strcat.
+Module strncpy.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strncpy" ) ) Specs.strncpy.default.
+End strncpy.
+Module strcpy.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strcpy" ) ) Specs.strcpy.default.
+End strcpy.
+Module strncmp.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strncmp" ) ) Specs.strncmp.default.
+End strncmp.
+Module strcmp.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strcmp" ) ) Specs.strcmp.default.
+End strcmp.
+Module strchr.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strchr" ) ) Specs.strchr.default.
+End strchr.
+Module memchr.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memchr" ) ) Specs.memchr.default.
+End memchr.
+Module memset.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memset" ) ) Specs.memset.default.
+End memset.
+Module memmove.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memmove" ) ) Specs.memmove.default.
+End memmove.
+Module memcpy.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "memcpy" ) ) Specs.memcpy.default.
+End memcpy.
+Module strlen.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "strlen" ) ) Specs.strlen.default.
+End strlen.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -133,6 +477,24 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
 .
 
 Definition solver_safety_wit_8 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_prefix: (@list Z)) (prev_prefix: (@list Z)) (used_l: (@list Z)) (i: Z)  (PreH1 : (i < 26)) (PreH2 : (Pre g )) (PreH3 : (n = ((@Zlength (@list Z)) (g)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength (@list Z)) (rows)) = n)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH8 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH9 : (0 <= i)) (PreH10 : (i <= 26)) (PreH11 : (((@Zlength Z) (next_prefix)) = i)) (PreH12 : (((@Zlength Z) (prev_prefix)) = i)) (PreH13 : (InitState next_prefix prev_prefix used_l )),
+  (IntArray.seg ( &( "next" ) ) 0 (i + 1 ) ((@app Z) (next_prefix) (((@cons Z) ((-1)) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "next" ) ) (i + 1 ) 26 )
+  **  (IntArray.seg ( &( "prev" ) ) 0 (i + 1 ) ((@app Z) (prev_prefix) (((@cons Z) ((-1)) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "prev" ) ) (i + 1 ) 26 )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (CharPtrArray2.full words n rows )
+  **  (CharArray.undef_full out 64 )
+  **  (IntArray.full ( &( "used" ) ) 26 used_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_9 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_prefix: (@list Z)) (prev_prefix: (@list Z)) (used_l: (@list Z)) (i: Z)  (PreH1 : (i >= 26)) (PreH2 : (Pre g )) (PreH3 : (n = ((@Zlength (@list Z)) (g)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength (@list Z)) (rows)) = n)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH8 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH9 : (0 <= i)) (PreH10 : (i <= 26)) (PreH11 : (((@Zlength Z) (next_prefix)) = i)) (PreH12 : (((@Zlength Z) (prev_prefix)) = i)) (PreH13 : (InitState next_prefix prev_prefix used_l )),
   ((( &( "z" ) )) # Int  |->_)
   **  ((( &( "words" ) )) # Ptr  |-> words)
@@ -150,7 +512,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_10 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (row_ptr: Z) (z: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH6 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH7 : (0 <= z)) (PreH8 : (z < n)) (PreH9 : (((@Zlength Z) (next_l)) = 26)) (PreH10 : (((@Zlength Z) (prev_l)) = 26)) (PreH11 : (((@Zlength Z) (used_l)) = 26)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH14 : (GraphBuildState g z next_l prev_l used_l )),
   ((( &( "last" ) )) # Int  |->_)
   **  (IntArray.full ( &( "seen" ) ) 26 ((@repeat_Z Z) (0) (26)) )
@@ -169,7 +531,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (row_ptr: Z) (z: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH6 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH7 : (0 <= z)) (PreH8 : (z < n)) (PreH9 : (((@Zlength Z) (next_l)) = 26)) (PreH10 : (((@Zlength Z) (prev_l)) = 26)) (PreH11 : (((@Zlength Z) (used_l)) = 26)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH14 : (GraphBuildState g z next_l prev_l used_l )),
   ((( &( "last" ) )) # Int  |->_)
   **  (IntArray.full ( &( "seen" ) ) 26 ((@repeat_Z Z) (0) (26)) )
@@ -189,7 +551,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_12 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (row_ptr: Z) (z: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH6 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH7 : (0 <= z)) (PreH8 : (z < n)) (PreH9 : (((@Zlength Z) (next_l)) = 26)) (PreH10 : (((@Zlength Z) (prev_l)) = 26)) (PreH11 : (((@Zlength Z) (used_l)) = 26)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH14 : (GraphBuildState g z next_l prev_l used_l )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "s" ) )) # Ptr  |-> row_ptr)
@@ -211,7 +573,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
 (
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH6 : (0 <= z)) (PreH7 : (z < n)) (PreH8 : (0 <= i)) (PreH9 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH10 : ((-1) <= last)) (PreH11 : (last < 26)) (PreH12 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH13 : (((@Zlength Z) (next_l)) = 26)) (PreH14 : (((@Zlength Z) (prev_l)) = 26)) (PreH15 : (((@Zlength Z) (used_l)) = 26)) (PreH16 : (((@Zlength Z) (seen_l)) = 26)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH19 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH20 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)),
   (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
@@ -257,7 +619,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) ”
 ).
 
-Definition solver_safety_wit_12_split_goal_1 :=
+Definition solver_safety_wit_13_split_goal_1 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH6 : (0 <= z)) (PreH7 : (z < n)) (PreH8 : (0 <= i)) (PreH9 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH10 : ((-1) <= last)) (PreH11 : (last < 26)) (PreH12 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH13 : (((@Zlength Z) (next_l)) = 26)) (PreH14 : (((@Zlength Z) (prev_l)) = 26)) (PreH15 : (((@Zlength Z) (used_l)) = 26)) (PreH16 : (((@Zlength Z) (seen_l)) = 26)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH19 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH20 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)),
   (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
   **  ((( &( "c" ) )) # Int  |->_)
@@ -279,7 +641,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   “ (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_12_split_goal_2 :=
+Definition solver_safety_wit_13_split_goal_2 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH6 : (0 <= z)) (PreH7 : (z < n)) (PreH8 : (0 <= i)) (PreH9 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH10 : ((-1) <= last)) (PreH11 : (last < 26)) (PreH12 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH13 : (((@Zlength Z) (next_l)) = 26)) (PreH14 : (((@Zlength Z) (prev_l)) = 26)) (PreH15 : (((@Zlength Z) (used_l)) = 26)) (PreH16 : (((@Zlength Z) (seen_l)) = 26)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH19 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH20 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)),
   (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
   **  ((( &( "c" ) )) # Int  |->_)
@@ -301,7 +663,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   “ ((INT_MIN) <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_14 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH6 : (0 <= z)) (PreH7 : (z < n)) (PreH8 : (0 <= i)) (PreH9 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH10 : ((-1) <= last)) (PreH11 : (last < 26)) (PreH12 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH13 : (((@Zlength Z) (next_l)) = 26)) (PreH14 : (((@Zlength Z) (prev_l)) = 26)) (PreH15 : (((@Zlength Z) (used_l)) = 26)) (PreH16 : (((@Zlength Z) (seen_l)) = 26)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH19 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH20 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)),
   (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
   **  ((( &( "c" ) )) # Int  |->_)
@@ -324,7 +686,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 97) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_15 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH2 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH3 : (last <= INT_MAX)) (PreH4 : (i <= INT_MAX)) (PreH5 : (z <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (last >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (z >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (n = ((@Zlength (@list Z)) (g)))) (PreH12 : (1 <= n)) (PreH13 : (n <= 100000)) (PreH14 : (((@Zlength (@list Z)) (rows)) = n)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH16 : (0 <= z)) (PreH17 : (z < n)) (PreH18 : (0 <= i)) (PreH19 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH20 : ((-1) <= last)) (PreH21 : (last < 26)) (PreH22 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH23 : (((@Zlength Z) (next_l)) = 26)) (PreH24 : (((@Zlength Z) (prev_l)) = 26)) (PreH25 : (((@Zlength Z) (used_l)) = 26)) (PreH26 : (((@Zlength Z) (seen_l)) = 26)) (PreH27 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH28 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH29 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH30 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)),
   ((( &( "c" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
   **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
@@ -347,7 +709,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_16 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH2 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH3 : (last <= INT_MAX)) (PreH4 : (i <= INT_MAX)) (PreH5 : (z <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (last >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (z >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (n = ((@Zlength (@list Z)) (g)))) (PreH12 : (1 <= n)) (PreH13 : (n <= 100000)) (PreH14 : (((@Zlength (@list Z)) (rows)) = n)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH16 : (0 <= z)) (PreH17 : (z < n)) (PreH18 : (0 <= i)) (PreH19 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH20 : ((-1) <= last)) (PreH21 : (last < 26)) (PreH22 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH23 : (((@Zlength Z) (next_l)) = 26)) (PreH24 : (((@Zlength Z) (prev_l)) = 26)) (PreH25 : (((@Zlength Z) (used_l)) = 26)) (PreH26 : (((@Zlength Z) (seen_l)) = 26)) (PreH27 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH28 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH29 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH30 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH31 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) <> 0)),
   (IntArray.full ( &( "seen" ) ) 26 seen_l )
   **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
@@ -370,7 +732,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_17 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH2 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH3 : (last <= INT_MAX)) (PreH4 : (i <= INT_MAX)) (PreH5 : (z <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (last >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (z >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (n = ((@Zlength (@list Z)) (g)))) (PreH12 : (1 <= n)) (PreH13 : (n <= 100000)) (PreH14 : (((@Zlength (@list Z)) (rows)) = n)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH16 : (0 <= z)) (PreH17 : (z < n)) (PreH18 : (0 <= i)) (PreH19 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH20 : ((-1) <= last)) (PreH21 : (last < 26)) (PreH22 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH23 : (((@Zlength Z) (next_l)) = 26)) (PreH24 : (((@Zlength Z) (prev_l)) = 26)) (PreH25 : (((@Zlength Z) (used_l)) = 26)) (PreH26 : (((@Zlength Z) (seen_l)) = 26)) (PreH27 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH28 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH29 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH30 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH31 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "seen" ) ) 26 seen_l )
   **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
@@ -393,7 +755,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_18 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH2 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH3 : (last <= INT_MAX)) (PreH4 : (i <= INT_MAX)) (PreH5 : (z <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (last >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (z >= INT_MIN)) (PreH10 : (n >= INT_MIN)) (PreH11 : (n = ((@Zlength (@list Z)) (g)))) (PreH12 : (1 <= n)) (PreH13 : (n <= 100000)) (PreH14 : (((@Zlength (@list Z)) (rows)) = n)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH16 : (0 <= z)) (PreH17 : (z < n)) (PreH18 : (0 <= i)) (PreH19 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH20 : ((-1) <= last)) (PreH21 : (last < 26)) (PreH22 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH23 : (((@Zlength Z) (next_l)) = 26)) (PreH24 : (((@Zlength Z) (prev_l)) = 26)) (PreH25 : (((@Zlength Z) (used_l)) = 26)) (PreH26 : (((@Zlength Z) (seen_l)) = 26)) (PreH27 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH28 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH29 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH30 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH31 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
   **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
@@ -416,7 +778,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_19 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : (last >= 0)) (PreH2 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH3 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH4 : (last <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (z <= INT_MAX)) (PreH7 : (n <= INT_MAX)) (PreH8 : (last >= INT_MIN)) (PreH9 : (i >= INT_MIN)) (PreH10 : (z >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (n = ((@Zlength (@list Z)) (g)))) (PreH13 : (1 <= n)) (PreH14 : (n <= 100000)) (PreH15 : (((@Zlength (@list Z)) (rows)) = n)) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH17 : (0 <= z)) (PreH18 : (z < n)) (PreH19 : (0 <= i)) (PreH20 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH21 : ((-1) <= last)) (PreH22 : (last < 26)) (PreH23 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH24 : (((@Zlength Z) (next_l)) = 26)) (PreH25 : (((@Zlength Z) (prev_l)) = 26)) (PreH26 : (((@Zlength Z) (used_l)) = 26)) (PreH27 : (((@Zlength Z) (seen_l)) = 26)) (PreH28 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH29 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH30 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH31 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH32 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "next" ) ) 26 next_l )
   **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
@@ -439,7 +801,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_20 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH2 : ((Znth last next_l 0) >= 0)) (PreH3 : (last >= 0)) (PreH4 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH5 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH6 : (last <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (z <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (last >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (z >= INT_MIN)) (PreH13 : (n >= INT_MIN)) (PreH14 : (n = ((@Zlength (@list Z)) (g)))) (PreH15 : (1 <= n)) (PreH16 : (n <= 100000)) (PreH17 : (((@Zlength (@list Z)) (rows)) = n)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH19 : (0 <= z)) (PreH20 : (z < n)) (PreH21 : (0 <= i)) (PreH22 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH23 : ((-1) <= last)) (PreH24 : (last < 26)) (PreH25 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH26 : (((@Zlength Z) (next_l)) = 26)) (PreH27 : (((@Zlength Z) (prev_l)) = 26)) (PreH28 : (((@Zlength Z) (used_l)) = 26)) (PreH29 : (((@Zlength Z) (seen_l)) = 26)) (PreH30 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH32 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH33 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH34 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "prev" ) ) 26 prev_l )
   **  (IntArray.full ( &( "next" ) ) 26 next_l )
@@ -462,7 +824,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_21 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth last next_l 0) < 0)) (PreH2 : (last >= 0)) (PreH3 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH4 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH5 : (last <= INT_MAX)) (PreH6 : (i <= INT_MAX)) (PreH7 : (z <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (last >= INT_MIN)) (PreH10 : (i >= INT_MIN)) (PreH11 : (z >= INT_MIN)) (PreH12 : (n >= INT_MIN)) (PreH13 : (n = ((@Zlength (@list Z)) (g)))) (PreH14 : (1 <= n)) (PreH15 : (n <= 100000)) (PreH16 : (((@Zlength (@list Z)) (rows)) = n)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH18 : (0 <= z)) (PreH19 : (z < n)) (PreH20 : (0 <= i)) (PreH21 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH22 : ((-1) <= last)) (PreH23 : (last < 26)) (PreH24 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH25 : (((@Zlength Z) (next_l)) = 26)) (PreH26 : (((@Zlength Z) (prev_l)) = 26)) (PreH27 : (((@Zlength Z) (used_l)) = 26)) (PreH28 : (((@Zlength Z) (seen_l)) = 26)) (PreH29 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH30 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH31 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH32 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH33 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "prev" ) ) 26 prev_l )
   **  (IntArray.full ( &( "next" ) ) 26 next_l )
@@ -485,7 +847,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_22 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth last next_l 0) <> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH2 : ((Znth last next_l 0) >= 0)) (PreH3 : (last >= 0)) (PreH4 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH5 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH6 : (last <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (z <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (last >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (z >= INT_MIN)) (PreH13 : (n >= INT_MIN)) (PreH14 : (n = ((@Zlength (@list Z)) (g)))) (PreH15 : (1 <= n)) (PreH16 : (n <= 100000)) (PreH17 : (((@Zlength (@list Z)) (rows)) = n)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH19 : (0 <= z)) (PreH20 : (z < n)) (PreH21 : (0 <= i)) (PreH22 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH23 : ((-1) <= last)) (PreH24 : (last < 26)) (PreH25 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH26 : (((@Zlength Z) (next_l)) = 26)) (PreH27 : (((@Zlength Z) (prev_l)) = 26)) (PreH28 : (((@Zlength Z) (used_l)) = 26)) (PreH29 : (((@Zlength Z) (seen_l)) = 26)) (PreH30 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH32 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH33 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH34 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "next" ) ) 26 next_l )
   **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
@@ -508,7 +870,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_23 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) <> last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) < 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "prev" ) ) 26 prev_l )
   **  (IntArray.full ( &( "next" ) ) 26 next_l )
@@ -531,7 +893,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_24 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) <> last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH4 : ((Znth last next_l 0) >= 0)) (PreH5 : (last >= 0)) (PreH6 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH7 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH8 : (last <= INT_MAX)) (PreH9 : (i <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (last >= INT_MIN)) (PreH13 : (i >= INT_MIN)) (PreH14 : (z >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength (@list Z)) (g)))) (PreH17 : (1 <= n)) (PreH18 : (n <= 100000)) (PreH19 : (((@Zlength (@list Z)) (rows)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH21 : (0 <= z)) (PreH22 : (z < n)) (PreH23 : (0 <= i)) (PreH24 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH25 : ((-1) <= last)) (PreH26 : (last < 26)) (PreH27 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH28 : (((@Zlength Z) (next_l)) = 26)) (PreH29 : (((@Zlength Z) (prev_l)) = 26)) (PreH30 : (((@Zlength Z) (used_l)) = 26)) (PreH31 : (((@Zlength Z) (seen_l)) = 26)) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH33 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH34 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH35 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH36 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "prev" ) ) 26 prev_l )
   **  (IntArray.full ( &( "next" ) ) 26 next_l )
@@ -554,95 +916,9 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_24 :=
-(
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) < 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
-  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
-  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
-  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
-  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
-  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
-  **  ((( &( "words" ) )) # Ptr  |-> words)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "z" ) )) # Int  |-> z)
-  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
-  **  (CharPtrArray2.missing_i words n z saved_s rows )
-  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
-  **  (CharArray.undef_full out 64 )
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-) \/
-(
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) < 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
-  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
-  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
-  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
-  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
-  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
-  **  ((( &( "words" ) )) # Ptr  |-> words)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "z" ) )) # Int  |-> z)
-  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
-  **  (CharPtrArray2.missing_i words n z saved_s rows )
-  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
-  **  (CharArray.undef_full out 64 )
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-).
-
-Definition solver_safety_wit_24_split_goal_1 :=
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) < 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
-  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
-  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
-  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
-  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
-  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
-  **  ((( &( "words" ) )) # Ptr  |-> words)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "z" ) )) # Int  |-> z)
-  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
-  **  (CharPtrArray2.missing_i words n z saved_s rows )
-  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
-  **  (CharArray.undef_full out 64 )
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-.
-
-Definition solver_safety_wit_24_split_goal_2 :=
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) < 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
-  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
-  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
-  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
-  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
-  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
-  **  ((( &( "words" ) )) # Ptr  |-> words)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "z" ) )) # Int  |-> z)
-  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
-  **  (CharPtrArray2.missing_i words n z saved_s rows )
-  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
-  **  (CharArray.undef_full out 64 )
-|--
-  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
 Definition solver_safety_wit_25 :=
 (
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH4 : ((Znth last next_l 0) >= 0)) (PreH5 : (last >= 0)) (PreH6 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH7 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH8 : (last <= INT_MAX)) (PreH9 : (i <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (last >= INT_MIN)) (PreH13 : (i >= INT_MIN)) (PreH14 : (z >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength (@list Z)) (g)))) (PreH17 : (1 <= n)) (PreH18 : (n <= 100000)) (PreH19 : (((@Zlength (@list Z)) (rows)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH21 : (0 <= z)) (PreH22 : (z < n)) (PreH23 : (0 <= i)) (PreH24 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH25 : ((-1) <= last)) (PreH26 : (last < 26)) (PreH27 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH28 : (((@Zlength Z) (next_l)) = 26)) (PreH29 : (((@Zlength Z) (prev_l)) = 26)) (PreH30 : (((@Zlength Z) (used_l)) = 26)) (PreH31 : (((@Zlength Z) (seen_l)) = 26)) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH33 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH34 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH35 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH36 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) < 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
   **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
   **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
@@ -663,7 +939,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 ) \/
 (
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH4 : ((Znth last next_l 0) >= 0)) (PreH5 : (last >= 0)) (PreH6 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH7 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH8 : (last <= INT_MAX)) (PreH9 : (i <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (last >= INT_MIN)) (PreH13 : (i >= INT_MIN)) (PreH14 : (z >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength (@list Z)) (g)))) (PreH17 : (1 <= n)) (PreH18 : (n <= 100000)) (PreH19 : (((@Zlength (@list Z)) (rows)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH21 : (0 <= z)) (PreH22 : (z < n)) (PreH23 : (0 <= i)) (PreH24 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH25 : ((-1) <= last)) (PreH26 : (last < 26)) (PreH27 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH28 : (((@Zlength Z) (next_l)) = 26)) (PreH29 : (((@Zlength Z) (prev_l)) = 26)) (PreH30 : (((@Zlength Z) (used_l)) = 26)) (PreH31 : (((@Zlength Z) (seen_l)) = 26)) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH33 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH34 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH35 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH36 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) < 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
   **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
   **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
@@ -685,7 +961,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
 ).
 
 Definition solver_safety_wit_25_split_goal_1 :=
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH4 : ((Znth last next_l 0) >= 0)) (PreH5 : (last >= 0)) (PreH6 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH7 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH8 : (last <= INT_MAX)) (PreH9 : (i <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (last >= INT_MIN)) (PreH13 : (i >= INT_MIN)) (PreH14 : (z >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength (@list Z)) (g)))) (PreH17 : (1 <= n)) (PreH18 : (n <= 100000)) (PreH19 : (((@Zlength (@list Z)) (rows)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH21 : (0 <= z)) (PreH22 : (z < n)) (PreH23 : (0 <= i)) (PreH24 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH25 : ((-1) <= last)) (PreH26 : (last < 26)) (PreH27 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH28 : (((@Zlength Z) (next_l)) = 26)) (PreH29 : (((@Zlength Z) (prev_l)) = 26)) (PreH30 : (((@Zlength Z) (used_l)) = 26)) (PreH31 : (((@Zlength Z) (seen_l)) = 26)) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH33 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH34 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH35 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH36 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) < 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
   **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
   **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
@@ -706,7 +982,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
 .
 
 Definition solver_safety_wit_25_split_goal_2 :=
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH4 : ((Znth last next_l 0) >= 0)) (PreH5 : (last >= 0)) (PreH6 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH7 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH8 : (last <= INT_MAX)) (PreH9 : (i <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (last >= INT_MIN)) (PreH13 : (i >= INT_MIN)) (PreH14 : (z >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength (@list Z)) (g)))) (PreH17 : (1 <= n)) (PreH18 : (n <= 100000)) (PreH19 : (((@Zlength (@list Z)) (rows)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH21 : (0 <= z)) (PreH22 : (z < n)) (PreH23 : (0 <= i)) (PreH24 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH25 : ((-1) <= last)) (PreH26 : (last < 26)) (PreH27 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH28 : (((@Zlength Z) (next_l)) = 26)) (PreH29 : (((@Zlength Z) (prev_l)) = 26)) (PreH30 : (((@Zlength Z) (used_l)) = 26)) (PreH31 : (((@Zlength Z) (seen_l)) = 26)) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH33 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH34 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH35 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH36 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) < 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
   **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
   **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
@@ -727,8 +1003,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
 .
 
 Definition solver_safety_wit_26 :=
-(
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH3 : ((Znth last next_l 0) >= 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) < 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
   **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
   **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
@@ -745,76 +1020,13 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
   **  (CharArray.undef_full out 64 )
 |--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-) \/
-(
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH3 : ((Znth last next_l 0) >= 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
-  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
-  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
-  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
-  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
-  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
-  **  ((( &( "words" ) )) # Ptr  |-> words)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "z" ) )) # Int  |-> z)
-  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
-  **  (CharPtrArray2.missing_i words n z saved_s rows )
-  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
-  **  (CharArray.undef_full out 64 )
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-).
-
-Definition solver_safety_wit_26_split_goal_1 :=
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH3 : ((Znth last next_l 0) >= 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
-  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
-  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
-  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
-  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
-  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
-  **  ((( &( "words" ) )) # Ptr  |-> words)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "z" ) )) # Int  |-> z)
-  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
-  **  (CharPtrArray2.missing_i words n z saved_s rows )
-  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
-  **  (CharArray.undef_full out 64 )
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-.
-
-Definition solver_safety_wit_26_split_goal_2 :=
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH3 : ((Znth last next_l 0) >= 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
-  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
-  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
-  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
-  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
-  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
-  **  ((( &( "words" ) )) # Ptr  |-> words)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "z" ) )) # Int  |-> z)
-  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
-  **  (CharPtrArray2.missing_i words n z saved_s rows )
-  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
-  **  (CharArray.undef_full out 64 )
-|--
-  “ ((INT_MIN) <= (i + 1 )) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_27 :=
 (
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) < 0)) (PreH3 : (last >= 0)) (PreH4 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH5 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH6 : (last <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (z <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (last >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (z >= INT_MIN)) (PreH13 : (n >= INT_MIN)) (PreH14 : (n = ((@Zlength (@list Z)) (g)))) (PreH15 : (1 <= n)) (PreH16 : (n <= 100000)) (PreH17 : (((@Zlength (@list Z)) (rows)) = n)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH19 : (0 <= z)) (PreH20 : (z < n)) (PreH21 : (0 <= i)) (PreH22 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH23 : ((-1) <= last)) (PreH24 : (last < 26)) (PreH25 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH26 : (((@Zlength Z) (next_l)) = 26)) (PreH27 : (((@Zlength Z) (prev_l)) = 26)) (PreH28 : (((@Zlength Z) (used_l)) = 26)) (PreH29 : (((@Zlength Z) (seen_l)) = 26)) (PreH30 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH32 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH33 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH34 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH4 : ((Znth last next_l 0) >= 0)) (PreH5 : (last >= 0)) (PreH6 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH7 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH8 : (last <= INT_MAX)) (PreH9 : (i <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (last >= INT_MIN)) (PreH13 : (i >= INT_MIN)) (PreH14 : (z >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength (@list Z)) (g)))) (PreH17 : (1 <= n)) (PreH18 : (n <= 100000)) (PreH19 : (((@Zlength (@list Z)) (rows)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH21 : (0 <= z)) (PreH22 : (z < n)) (PreH23 : (0 <= i)) (PreH24 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH25 : ((-1) <= last)) (PreH26 : (last < 26)) (PreH27 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH28 : (((@Zlength Z) (next_l)) = 26)) (PreH29 : (((@Zlength Z) (prev_l)) = 26)) (PreH30 : (((@Zlength Z) (used_l)) = 26)) (PreH31 : (((@Zlength Z) (seen_l)) = 26)) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH33 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH34 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH35 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH36 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
   **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
   **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
@@ -835,7 +1047,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 ) \/
 (
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) < 0)) (PreH3 : (last >= 0)) (PreH4 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH5 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH6 : (last <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (z <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (last >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (z >= INT_MIN)) (PreH13 : (n >= INT_MIN)) (PreH14 : (n = ((@Zlength (@list Z)) (g)))) (PreH15 : (1 <= n)) (PreH16 : (n <= 100000)) (PreH17 : (((@Zlength (@list Z)) (rows)) = n)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH19 : (0 <= z)) (PreH20 : (z < n)) (PreH21 : (0 <= i)) (PreH22 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH23 : ((-1) <= last)) (PreH24 : (last < 26)) (PreH25 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH26 : (((@Zlength Z) (next_l)) = 26)) (PreH27 : (((@Zlength Z) (prev_l)) = 26)) (PreH28 : (((@Zlength Z) (used_l)) = 26)) (PreH29 : (((@Zlength Z) (seen_l)) = 26)) (PreH30 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH32 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH33 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH34 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH4 : ((Znth last next_l 0) >= 0)) (PreH5 : (last >= 0)) (PreH6 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH7 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH8 : (last <= INT_MAX)) (PreH9 : (i <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (last >= INT_MIN)) (PreH13 : (i >= INT_MIN)) (PreH14 : (z >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength (@list Z)) (g)))) (PreH17 : (1 <= n)) (PreH18 : (n <= 100000)) (PreH19 : (((@Zlength (@list Z)) (rows)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH21 : (0 <= z)) (PreH22 : (z < n)) (PreH23 : (0 <= i)) (PreH24 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH25 : ((-1) <= last)) (PreH26 : (last < 26)) (PreH27 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH28 : (((@Zlength Z) (next_l)) = 26)) (PreH29 : (((@Zlength Z) (prev_l)) = 26)) (PreH30 : (((@Zlength Z) (used_l)) = 26)) (PreH31 : (((@Zlength Z) (seen_l)) = 26)) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH33 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH34 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH35 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH36 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
   **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
   **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
@@ -857,7 +1069,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
 ).
 
 Definition solver_safety_wit_27_split_goal_1 :=
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) < 0)) (PreH3 : (last >= 0)) (PreH4 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH5 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH6 : (last <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (z <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (last >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (z >= INT_MIN)) (PreH13 : (n >= INT_MIN)) (PreH14 : (n = ((@Zlength (@list Z)) (g)))) (PreH15 : (1 <= n)) (PreH16 : (n <= 100000)) (PreH17 : (((@Zlength (@list Z)) (rows)) = n)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH19 : (0 <= z)) (PreH20 : (z < n)) (PreH21 : (0 <= i)) (PreH22 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH23 : ((-1) <= last)) (PreH24 : (last < 26)) (PreH25 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH26 : (((@Zlength Z) (next_l)) = 26)) (PreH27 : (((@Zlength Z) (prev_l)) = 26)) (PreH28 : (((@Zlength Z) (used_l)) = 26)) (PreH29 : (((@Zlength Z) (seen_l)) = 26)) (PreH30 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH32 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH33 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH34 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH4 : ((Znth last next_l 0) >= 0)) (PreH5 : (last >= 0)) (PreH6 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH7 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH8 : (last <= INT_MAX)) (PreH9 : (i <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (last >= INT_MIN)) (PreH13 : (i >= INT_MIN)) (PreH14 : (z >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength (@list Z)) (g)))) (PreH17 : (1 <= n)) (PreH18 : (n <= 100000)) (PreH19 : (((@Zlength (@list Z)) (rows)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH21 : (0 <= z)) (PreH22 : (z < n)) (PreH23 : (0 <= i)) (PreH24 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH25 : ((-1) <= last)) (PreH26 : (last < 26)) (PreH27 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH28 : (((@Zlength Z) (next_l)) = 26)) (PreH29 : (((@Zlength Z) (prev_l)) = 26)) (PreH30 : (((@Zlength Z) (used_l)) = 26)) (PreH31 : (((@Zlength Z) (seen_l)) = 26)) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH33 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH34 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH35 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH36 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
   **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
   **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
@@ -878,7 +1090,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
 .
 
 Definition solver_safety_wit_27_split_goal_2 :=
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) < 0)) (PreH3 : (last >= 0)) (PreH4 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH5 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH6 : (last <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (z <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (last >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (z >= INT_MIN)) (PreH13 : (n >= INT_MIN)) (PreH14 : (n = ((@Zlength (@list Z)) (g)))) (PreH15 : (1 <= n)) (PreH16 : (n <= 100000)) (PreH17 : (((@Zlength (@list Z)) (rows)) = n)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH19 : (0 <= z)) (PreH20 : (z < n)) (PreH21 : (0 <= i)) (PreH22 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH23 : ((-1) <= last)) (PreH24 : (last < 26)) (PreH25 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH26 : (((@Zlength Z) (next_l)) = 26)) (PreH27 : (((@Zlength Z) (prev_l)) = 26)) (PreH28 : (((@Zlength Z) (used_l)) = 26)) (PreH29 : (((@Zlength Z) (seen_l)) = 26)) (PreH30 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH32 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH33 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH34 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH4 : ((Znth last next_l 0) >= 0)) (PreH5 : (last >= 0)) (PreH6 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH7 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH8 : (last <= INT_MAX)) (PreH9 : (i <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (last >= INT_MIN)) (PreH13 : (i >= INT_MIN)) (PreH14 : (z >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength (@list Z)) (g)))) (PreH17 : (1 <= n)) (PreH18 : (n <= 100000)) (PreH19 : (((@Zlength (@list Z)) (rows)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH21 : (0 <= z)) (PreH22 : (z < n)) (PreH23 : (0 <= i)) (PreH24 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH25 : ((-1) <= last)) (PreH26 : (last < 26)) (PreH27 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH28 : (((@Zlength Z) (next_l)) = 26)) (PreH29 : (((@Zlength Z) (prev_l)) = 26)) (PreH30 : (((@Zlength Z) (used_l)) = 26)) (PreH31 : (((@Zlength Z) (seen_l)) = 26)) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH33 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH34 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH35 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH36 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
   **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
   **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
@@ -899,6 +1111,244 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
 .
 
 Definition solver_safety_wit_28 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) = last)) (PreH2 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) >= 0)) (PreH3 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH4 : ((Znth last next_l 0) >= 0)) (PreH5 : (last >= 0)) (PreH6 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH7 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH8 : (last <= INT_MAX)) (PreH9 : (i <= INT_MAX)) (PreH10 : (z <= INT_MAX)) (PreH11 : (n <= INT_MAX)) (PreH12 : (last >= INT_MIN)) (PreH13 : (i >= INT_MIN)) (PreH14 : (z >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (n = ((@Zlength (@list Z)) (g)))) (PreH17 : (1 <= n)) (PreH18 : (n <= 100000)) (PreH19 : (((@Zlength (@list Z)) (rows)) = n)) (PreH20 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH21 : (0 <= z)) (PreH22 : (z < n)) (PreH23 : (0 <= i)) (PreH24 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH25 : ((-1) <= last)) (PreH26 : (last < 26)) (PreH27 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH28 : (((@Zlength Z) (next_l)) = 26)) (PreH29 : (((@Zlength Z) (prev_l)) = 26)) (PreH30 : (((@Zlength Z) (used_l)) = 26)) (PreH31 : (((@Zlength Z) (seen_l)) = 26)) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH33 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH34 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH35 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH36 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
+  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
+  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
+  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
+  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
+  **  (CharPtrArray2.missing_i words n z saved_s rows )
+  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
+  **  (CharArray.undef_full out 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_29 :=
+(
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH3 : ((Znth last next_l 0) >= 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
+  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
+  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
+  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
+  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
+  **  (CharPtrArray2.missing_i words n z saved_s rows )
+  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
+  **  (CharArray.undef_full out 64 )
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+) \/
+(
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH3 : ((Znth last next_l 0) >= 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
+  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
+  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
+  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
+  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
+  **  (CharPtrArray2.missing_i words n z saved_s rows )
+  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
+  **  (CharArray.undef_full out 64 )
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+).
+
+Definition solver_safety_wit_29_split_goal_1 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH3 : ((Znth last next_l 0) >= 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
+  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
+  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
+  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
+  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
+  **  (CharPtrArray2.missing_i words n z saved_s rows )
+  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
+  **  (CharArray.undef_full out 64 )
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+.
+
+Definition solver_safety_wit_29_split_goal_2 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH3 : ((Znth last next_l 0) >= 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
+  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
+  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
+  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
+  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
+  **  (CharPtrArray2.missing_i words n z saved_s rows )
+  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
+  **  (CharArray.undef_full out 64 )
+|--
+  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_30 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) = ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH3 : ((Znth last next_l 0) >= 0)) (PreH4 : (last >= 0)) (PreH5 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH6 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH7 : (last <= INT_MAX)) (PreH8 : (i <= INT_MAX)) (PreH9 : (z <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (last >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (z >= INT_MIN)) (PreH14 : (n >= INT_MIN)) (PreH15 : (n = ((@Zlength (@list Z)) (g)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 100000)) (PreH18 : (((@Zlength (@list Z)) (rows)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH20 : (0 <= z)) (PreH21 : (z < n)) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH24 : ((-1) <= last)) (PreH25 : (last < 26)) (PreH26 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH27 : (((@Zlength Z) (next_l)) = 26)) (PreH28 : (((@Zlength Z) (prev_l)) = 26)) (PreH29 : (((@Zlength Z) (used_l)) = 26)) (PreH30 : (((@Zlength Z) (seen_l)) = 26)) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH32 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH33 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH34 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH35 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
+  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
+  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
+  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
+  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
+  **  (CharPtrArray2.missing_i words n z saved_s rows )
+  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
+  **  (CharArray.undef_full out 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_31 :=
+(
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) < 0)) (PreH3 : (last >= 0)) (PreH4 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH5 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH6 : (last <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (z <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (last >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (z >= INT_MIN)) (PreH13 : (n >= INT_MIN)) (PreH14 : (n = ((@Zlength (@list Z)) (g)))) (PreH15 : (1 <= n)) (PreH16 : (n <= 100000)) (PreH17 : (((@Zlength (@list Z)) (rows)) = n)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH19 : (0 <= z)) (PreH20 : (z < n)) (PreH21 : (0 <= i)) (PreH22 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH23 : ((-1) <= last)) (PreH24 : (last < 26)) (PreH25 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH26 : (((@Zlength Z) (next_l)) = 26)) (PreH27 : (((@Zlength Z) (prev_l)) = 26)) (PreH28 : (((@Zlength Z) (used_l)) = 26)) (PreH29 : (((@Zlength Z) (seen_l)) = 26)) (PreH30 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH32 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH33 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH34 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
+  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
+  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
+  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
+  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
+  **  (CharPtrArray2.missing_i words n z saved_s rows )
+  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
+  **  (CharArray.undef_full out 64 )
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+) \/
+(
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) < 0)) (PreH3 : (last >= 0)) (PreH4 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH5 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH6 : (last <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (z <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (last >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (z >= INT_MIN)) (PreH13 : (n >= INT_MIN)) (PreH14 : (n = ((@Zlength (@list Z)) (g)))) (PreH15 : (1 <= n)) (PreH16 : (n <= 100000)) (PreH17 : (((@Zlength (@list Z)) (rows)) = n)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH19 : (0 <= z)) (PreH20 : (z < n)) (PreH21 : (0 <= i)) (PreH22 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH23 : ((-1) <= last)) (PreH24 : (last < 26)) (PreH25 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH26 : (((@Zlength Z) (next_l)) = 26)) (PreH27 : (((@Zlength Z) (prev_l)) = 26)) (PreH28 : (((@Zlength Z) (used_l)) = 26)) (PreH29 : (((@Zlength Z) (seen_l)) = 26)) (PreH30 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH32 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH33 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH34 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
+  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
+  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
+  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
+  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
+  **  (CharPtrArray2.missing_i words n z saved_s rows )
+  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
+  **  (CharArray.undef_full out 64 )
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+).
+
+Definition solver_safety_wit_31_split_goal_1 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) < 0)) (PreH3 : (last >= 0)) (PreH4 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH5 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH6 : (last <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (z <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (last >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (z >= INT_MIN)) (PreH13 : (n >= INT_MIN)) (PreH14 : (n = ((@Zlength (@list Z)) (g)))) (PreH15 : (1 <= n)) (PreH16 : (n <= 100000)) (PreH17 : (((@Zlength (@list Z)) (rows)) = n)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH19 : (0 <= z)) (PreH20 : (z < n)) (PreH21 : (0 <= i)) (PreH22 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH23 : ((-1) <= last)) (PreH24 : (last < 26)) (PreH25 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH26 : (((@Zlength Z) (next_l)) = 26)) (PreH27 : (((@Zlength Z) (prev_l)) = 26)) (PreH28 : (((@Zlength Z) (used_l)) = 26)) (PreH29 : (((@Zlength Z) (seen_l)) = 26)) (PreH30 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH32 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH33 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH34 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
+  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
+  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
+  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
+  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
+  **  (CharPtrArray2.missing_i words n z saved_s rows )
+  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
+  **  (CharArray.undef_full out 64 )
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+.
+
+Definition solver_safety_wit_31_split_goal_2 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) < 0)) (PreH3 : (last >= 0)) (PreH4 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH5 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH6 : (last <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (z <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (last >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (z >= INT_MIN)) (PreH13 : (n >= INT_MIN)) (PreH14 : (n = ((@Zlength (@list Z)) (g)))) (PreH15 : (1 <= n)) (PreH16 : (n <= 100000)) (PreH17 : (((@Zlength (@list Z)) (rows)) = n)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH19 : (0 <= z)) (PreH20 : (z < n)) (PreH21 : (0 <= i)) (PreH22 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH23 : ((-1) <= last)) (PreH24 : (last < 26)) (PreH25 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH26 : (((@Zlength Z) (next_l)) = 26)) (PreH27 : (((@Zlength Z) (prev_l)) = 26)) (PreH28 : (((@Zlength Z) (used_l)) = 26)) (PreH29 : (((@Zlength Z) (seen_l)) = 26)) (PreH30 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH32 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH33 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH34 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
+  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
+  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
+  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
+  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
+  **  (CharPtrArray2.missing_i words n z saved_s rows )
+  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
+  **  (CharArray.undef_full out 64 )
+|--
+  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_32 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) prev_l 0) < 0)) (PreH2 : ((Znth last next_l 0) < 0)) (PreH3 : (last >= 0)) (PreH4 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH5 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH6 : (last <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (z <= INT_MAX)) (PreH9 : (n <= INT_MAX)) (PreH10 : (last >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (z >= INT_MIN)) (PreH13 : (n >= INT_MIN)) (PreH14 : (n = ((@Zlength (@list Z)) (g)))) (PreH15 : (1 <= n)) (PreH16 : (n <= 100000)) (PreH17 : (((@Zlength (@list Z)) (rows)) = n)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH19 : (0 <= z)) (PreH20 : (z < n)) (PreH21 : (0 <= i)) (PreH22 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH23 : ((-1) <= last)) (PreH24 : (last < 26)) (PreH25 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH26 : (((@Zlength Z) (next_l)) = 26)) (PreH27 : (((@Zlength Z) (prev_l)) = 26)) (PreH28 : (((@Zlength Z) (used_l)) = 26)) (PreH29 : (((@Zlength Z) (seen_l)) = 26)) (PreH30 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH31 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH32 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH33 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH34 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+  (IntArray.full ( &( "prev" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (last) (prev_l)) )
+  **  (IntArray.full ( &( "next" ) ) 26 ((@replace_Znth Z) (last) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (next_l)) )
+  **  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
+  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
+  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
+  **  (CharPtrArray2.missing_i words n z saved_s rows )
+  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
+  **  (CharArray.undef_full out 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_33 :=
 (
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : (last < 0)) (PreH2 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH3 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH4 : (last <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (z <= INT_MAX)) (PreH7 : (n <= INT_MAX)) (PreH8 : (last >= INT_MIN)) (PreH9 : (i >= INT_MIN)) (PreH10 : (z >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (n = ((@Zlength (@list Z)) (g)))) (PreH13 : (1 <= n)) (PreH14 : (n <= 100000)) (PreH15 : (((@Zlength (@list Z)) (rows)) = n)) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH17 : (0 <= z)) (PreH18 : (z < n)) (PreH19 : (0 <= i)) (PreH20 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH21 : ((-1) <= last)) (PreH22 : (last < 26)) (PreH23 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH24 : (((@Zlength Z) (next_l)) = 26)) (PreH25 : (((@Zlength Z) (prev_l)) = 26)) (PreH26 : (((@Zlength Z) (used_l)) = 26)) (PreH27 : (((@Zlength Z) (seen_l)) = 26)) (PreH28 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH29 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH30 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH31 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH32 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
@@ -942,7 +1392,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 ).
 
-Definition solver_safety_wit_28_split_goal_1 :=
+Definition solver_safety_wit_33_split_goal_1 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : (last < 0)) (PreH2 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH3 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH4 : (last <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (z <= INT_MAX)) (PreH7 : (n <= INT_MAX)) (PreH8 : (last >= INT_MIN)) (PreH9 : (i >= INT_MIN)) (PreH10 : (z >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (n = ((@Zlength (@list Z)) (g)))) (PreH13 : (1 <= n)) (PreH14 : (n <= 100000)) (PreH15 : (((@Zlength (@list Z)) (rows)) = n)) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH17 : (0 <= z)) (PreH18 : (z < n)) (PreH19 : (0 <= i)) (PreH20 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH21 : ((-1) <= last)) (PreH22 : (last < 26)) (PreH23 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH24 : (((@Zlength Z) (next_l)) = 26)) (PreH25 : (((@Zlength Z) (prev_l)) = 26)) (PreH26 : (((@Zlength Z) (used_l)) = 26)) (PreH27 : (((@Zlength Z) (seen_l)) = 26)) (PreH28 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH29 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH30 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH31 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH32 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
   **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
@@ -963,7 +1413,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   “ ((i + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_28_split_goal_2 :=
+Definition solver_safety_wit_33_split_goal_2 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : (last < 0)) (PreH2 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH3 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH4 : (last <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (z <= INT_MAX)) (PreH7 : (n <= INT_MAX)) (PreH8 : (last >= INT_MIN)) (PreH9 : (i >= INT_MIN)) (PreH10 : (z >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (n = ((@Zlength (@list Z)) (g)))) (PreH13 : (1 <= n)) (PreH14 : (n <= 100000)) (PreH15 : (((@Zlength (@list Z)) (rows)) = n)) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH17 : (0 <= z)) (PreH18 : (z < n)) (PreH19 : (0 <= i)) (PreH20 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH21 : ((-1) <= last)) (PreH22 : (last < 26)) (PreH23 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH24 : (((@Zlength Z) (next_l)) = 26)) (PreH25 : (((@Zlength Z) (prev_l)) = 26)) (PreH26 : (((@Zlength Z) (used_l)) = 26)) (PreH27 : (((@Zlength Z) (seen_l)) = 26)) (PreH28 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH29 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH30 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH31 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH32 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
   (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
   **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
@@ -984,7 +1434,29 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_34 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (saved_s: Z) (z: Z) (i: Z) (last: Z)  (PreH1 : (last < 0)) (PreH2 : (0 <= ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))) (PreH3 : (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) < 26)) (PreH4 : (last <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (z <= INT_MAX)) (PreH7 : (n <= INT_MAX)) (PreH8 : (last >= INT_MIN)) (PreH9 : (i >= INT_MIN)) (PreH10 : (z >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (n = ((@Zlength (@list Z)) (g)))) (PreH13 : (1 <= n)) (PreH14 : (n <= 100000)) (PreH15 : (((@Zlength (@list Z)) (rows)) = n)) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH17 : (0 <= z)) (PreH18 : (z < n)) (PreH19 : (0 <= i)) (PreH20 : (i <= ((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))))) (PreH21 : ((-1) <= last)) (PreH22 : (last < 26)) (PreH23 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH24 : (((@Zlength Z) (next_l)) = 26)) (PreH25 : (((@Zlength Z) (prev_l)) = 26)) (PreH26 : (((@Zlength Z) (used_l)) = 26)) (PreH27 : (((@Zlength Z) (seen_l)) = 26)) (PreH28 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH29 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH30 : (WordScanState g z i next_l prev_l used_l seen_l last )) (PreH31 : ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) <> 0)) (PreH32 : ((Znth ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ) seen_l 0) = 0)),
+  (IntArray.full ( &( "seen" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (seen_l)) )
+  **  (IntArray.full ( &( "used" ) ) 26 ((@replace_Znth Z) (((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 )) (1) (used_l)) )
+  **  (CharArray.full saved_s (((@Zlength Z) (((@Znth (@list Z)) (z) (g) ((@nil Z))))) + 1 ) (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  ((( &( "s" ) )) # Ptr  |-> saved_s)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "last" ) )) # Int  |-> ((Znth i (c_string (((@Znth (@list Z)) (z) (g) ((@nil Z))))) 0) - 97 ))
+  **  (CharPtrArray2.missing_i words n z saved_s rows )
+  **  (((words + (z * sizeof(PTR)))) # Ptr  |-> saved_s)
+  **  (CharArray.undef_full out 64 )
+  **  (IntArray.full ( &( "next" ) ) 26 next_l )
+  **  (IntArray.full ( &( "prev" ) ) 26 prev_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_35 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (z: Z) (last: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH6 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH7 : (0 <= z)) (PreH8 : (z < n)) (PreH9 : ((-1) <= last)) (PreH10 : (last < 26)) (PreH11 : (((@Zlength Z) (next_l)) = 26)) (PreH12 : (((@Zlength Z) (prev_l)) = 26)) (PreH13 : (((@Zlength Z) (used_l)) = 26)) (PreH14 : (((@Zlength Z) (seen_l)) = 26)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH17 : (GraphBuildState g (z + 1 ) next_l prev_l used_l )),
   ((( &( "words" ) )) # Ptr  |-> words)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -1000,7 +1472,23 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= (z + 1 )) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_36 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (seen_l: (@list Z)) (z: Z) (last: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH6 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH7 : (0 <= z)) (PreH8 : (z < n)) (PreH9 : ((-1) <= last)) (PreH10 : (last < 26)) (PreH11 : (((@Zlength Z) (next_l)) = 26)) (PreH12 : (((@Zlength Z) (prev_l)) = 26)) (PreH13 : (((@Zlength Z) (used_l)) = 26)) (PreH14 : (((@Zlength Z) (seen_l)) = 26)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH17 : (GraphBuildState g (z + 1 ) next_l prev_l used_l )),
+  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "z" ) )) # Int  |-> z)
+  **  (CharPtrArray2.full words n rows )
+  **  (CharArray.undef_full out 64 )
+  **  (IntArray.full ( &( "next" ) ) 26 next_l )
+  **  (IntArray.full ( &( "prev" ) ) 26 prev_l )
+  **  (IntArray.full ( &( "used" ) ) 26 used_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_37 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (z: Z)  (PreH1 : (z >= n)) (PreH2 : (n = ((@Zlength (@list Z)) (g)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength (@list Z)) (rows)) = n)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH7 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH8 : (0 <= z)) (PreH9 : (z <= n)) (PreH10 : (((@Zlength Z) (next_l)) = 26)) (PreH11 : (((@Zlength Z) (prev_l)) = 26)) (PreH12 : (((@Zlength Z) (used_l)) = 26)) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH15 : (GraphBuildState g z next_l prev_l used_l )),
   ((( &( "len" ) )) # Int  |->_)
   **  (IntArray.full ( &( "visited" ) ) 26 ((@repeat_Z Z) (0) (26)) )
@@ -1017,7 +1505,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_31 :=
+Definition solver_safety_wit_38 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (z: Z)  (PreH1 : (z >= n)) (PreH2 : (n = ((@Zlength (@list Z)) (g)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength (@list Z)) (rows)) = n)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))) (PreH7 : forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))) (PreH8 : (0 <= z)) (PreH9 : (z <= n)) (PreH10 : (((@Zlength Z) (next_l)) = 26)) (PreH11 : (((@Zlength Z) (prev_l)) = 26)) (PreH12 : (((@Zlength Z) (used_l)) = 26)) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH15 : (GraphBuildState g z next_l prev_l used_l )),
   ((( &( "start" ) )) # Int  |->_)
   **  ((( &( "len" ) )) # Int  |-> 0)
@@ -1035,7 +1523,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_32 :=
+Definition solver_safety_wit_39 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (len: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : (0 <= start)) (PreH6 : (start <= 26)) (PreH7 : (0 <= len)) (PreH8 : (len <= 26)) (PreH9 : (((@Zlength Z) (output_l)) = len)) (PreH10 : (((@Zlength Z) (next_l)) = 26)) (PreH11 : (((@Zlength Z) (prev_l)) = 26)) (PreH12 : (((@Zlength Z) (used_l)) = 26)) (PreH13 : (((@Zlength Z) (visited_l)) = 26)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH16 : (GraphBuildState g n next_l prev_l used_l )) (PreH17 : (TraversalState next_l prev_l used_l start visited_l output_l )),
   ((( &( "words" ) )) # Ptr  |-> words)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -1054,7 +1542,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 26) ”
 .
 
-Definition solver_safety_wit_33 :=
+Definition solver_safety_wit_40 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (len: Z)  (PreH1 : ((Znth start used_l 0) <> 0)) (PreH2 : (start < 26)) (PreH3 : (n = ((@Zlength (@list Z)) (g)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength (@list Z)) (rows)) = n)) (PreH7 : (0 <= start)) (PreH8 : (start <= 26)) (PreH9 : (0 <= len)) (PreH10 : (len <= 26)) (PreH11 : (((@Zlength Z) (output_l)) = len)) (PreH12 : (((@Zlength Z) (next_l)) = 26)) (PreH13 : (((@Zlength Z) (prev_l)) = 26)) (PreH14 : (((@Zlength Z) (used_l)) = 26)) (PreH15 : (((@Zlength Z) (visited_l)) = 26)) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH18 : (GraphBuildState g n next_l prev_l used_l )) (PreH19 : (TraversalState next_l prev_l used_l start visited_l output_l )),
   (IntArray.full ( &( "prev" ) ) 26 prev_l )
   **  (IntArray.full ( &( "used" ) ) 26 used_l )
@@ -1073,7 +1561,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_34 :=
+Definition solver_safety_wit_41 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (c: Z) (len: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : (0 <= start)) (PreH6 : (start < 26)) (PreH7 : ((-1) <= c)) (PreH8 : (c < 26)) (PreH9 : (0 <= len)) (PreH10 : (len <= 26)) (PreH11 : (((@Zlength Z) (output_l)) = len)) (PreH12 : (((@Zlength Z) (next_l)) = 26)) (PreH13 : (((@Zlength Z) (prev_l)) = 26)) (PreH14 : (((@Zlength Z) (used_l)) = 26)) (PreH15 : (((@Zlength Z) (visited_l)) = 26)) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH18 : (GraphBuildState g n next_l prev_l used_l )) (PreH19 : (PathScanState next_l prev_l used_l start c visited_l output_l )),
   ((( &( "words" ) )) # Ptr  |-> words)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -1093,7 +1581,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_35 :=
+Definition solver_safety_wit_42 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (c: Z) (len: Z)  (PreH1 : ((Znth c visited_l 0) = 0)) (PreH2 : (c >= 0)) (PreH3 : (n = ((@Zlength (@list Z)) (g)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength (@list Z)) (rows)) = n)) (PreH7 : (0 <= start)) (PreH8 : (start < 26)) (PreH9 : ((-1) <= c)) (PreH10 : (c < 26)) (PreH11 : (0 <= len)) (PreH12 : (len <= 26)) (PreH13 : (((@Zlength Z) (output_l)) = len)) (PreH14 : (((@Zlength Z) (next_l)) = 26)) (PreH15 : (((@Zlength Z) (prev_l)) = 26)) (PreH16 : (((@Zlength Z) (used_l)) = 26)) (PreH17 : (((@Zlength Z) (visited_l)) = 26)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH20 : (GraphBuildState g n next_l prev_l used_l )) (PreH21 : (PathScanState next_l prev_l used_l start c visited_l output_l )),
   (IntArray.full ( &( "visited" ) ) 26 visited_l )
   **  ((( &( "words" ) )) # Ptr  |-> words)
@@ -1113,7 +1601,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_36 :=
+Definition solver_safety_wit_43 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (c: Z) (len: Z)  (PreH1 : ((Znth c visited_l 0) = 0)) (PreH2 : (c >= 0)) (PreH3 : (n = ((@Zlength (@list Z)) (g)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength (@list Z)) (rows)) = n)) (PreH7 : (0 <= start)) (PreH8 : (start < 26)) (PreH9 : ((-1) <= c)) (PreH10 : (c < 26)) (PreH11 : (0 <= len)) (PreH12 : (len <= 26)) (PreH13 : (((@Zlength Z) (output_l)) = len)) (PreH14 : (((@Zlength Z) (next_l)) = 26)) (PreH15 : (((@Zlength Z) (prev_l)) = 26)) (PreH16 : (((@Zlength Z) (used_l)) = 26)) (PreH17 : (((@Zlength Z) (visited_l)) = 26)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH20 : (GraphBuildState g n next_l prev_l used_l )) (PreH21 : (PathScanState next_l prev_l used_l start c visited_l output_l )),
   (IntArray.full ( &( "visited" ) ) 26 ((@replace_Znth Z) (c) (1) (visited_l)) )
   **  ((( &( "words" ) )) # Ptr  |-> words)
@@ -1133,7 +1621,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= (97 + c )) ”
 .
 
-Definition solver_safety_wit_37 :=
+Definition solver_safety_wit_44 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (c: Z) (len: Z)  (PreH1 : ((Znth c visited_l 0) = 0)) (PreH2 : (c >= 0)) (PreH3 : (n = ((@Zlength (@list Z)) (g)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength (@list Z)) (rows)) = n)) (PreH7 : (0 <= start)) (PreH8 : (start < 26)) (PreH9 : ((-1) <= c)) (PreH10 : (c < 26)) (PreH11 : (0 <= len)) (PreH12 : (len <= 26)) (PreH13 : (((@Zlength Z) (output_l)) = len)) (PreH14 : (((@Zlength Z) (next_l)) = 26)) (PreH15 : (((@Zlength Z) (prev_l)) = 26)) (PreH16 : (((@Zlength Z) (used_l)) = 26)) (PreH17 : (((@Zlength Z) (visited_l)) = 26)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH20 : (GraphBuildState g n next_l prev_l used_l )) (PreH21 : (PathScanState next_l prev_l used_l start c visited_l output_l )),
   (IntArray.full ( &( "visited" ) ) 26 ((@replace_Znth Z) (c) (1) (visited_l)) )
   **  ((( &( "words" ) )) # Ptr  |-> words)
@@ -1153,7 +1641,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 97) ”
 .
 
-Definition solver_safety_wit_38 :=
+Definition solver_safety_wit_45 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (c: Z) (len: Z)  (PreH1 : ((Znth c visited_l 0) = 0)) (PreH2 : (c >= 0)) (PreH3 : (n = ((@Zlength (@list Z)) (g)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength (@list Z)) (rows)) = n)) (PreH7 : (0 <= start)) (PreH8 : (start < 26)) (PreH9 : ((-1) <= c)) (PreH10 : (c < 26)) (PreH11 : (0 <= len)) (PreH12 : (len <= 26)) (PreH13 : (((@Zlength Z) (output_l)) = len)) (PreH14 : (((@Zlength Z) (next_l)) = 26)) (PreH15 : (((@Zlength Z) (prev_l)) = 26)) (PreH16 : (((@Zlength Z) (used_l)) = 26)) (PreH17 : (((@Zlength Z) (visited_l)) = 26)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH20 : (GraphBuildState g n next_l prev_l used_l )) (PreH21 : (PathScanState next_l prev_l used_l start c visited_l output_l )),
   (CharArray.seg out 0 (len + 1 ) ((@app Z) (output_l) (((@cons Z) ((97 + c )) ((@nil Z))))) )
   **  (CharArray.undef_seg out (len + 1 ) 64 )
@@ -1173,7 +1661,27 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= (len + 1 )) ”
 .
 
-Definition solver_safety_wit_39 :=
+Definition solver_safety_wit_46 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (c: Z) (len: Z)  (PreH1 : ((Znth c visited_l 0) = 0)) (PreH2 : (c >= 0)) (PreH3 : (n = ((@Zlength (@list Z)) (g)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength (@list Z)) (rows)) = n)) (PreH7 : (0 <= start)) (PreH8 : (start < 26)) (PreH9 : ((-1) <= c)) (PreH10 : (c < 26)) (PreH11 : (0 <= len)) (PreH12 : (len <= 26)) (PreH13 : (((@Zlength Z) (output_l)) = len)) (PreH14 : (((@Zlength Z) (next_l)) = 26)) (PreH15 : (((@Zlength Z) (prev_l)) = 26)) (PreH16 : (((@Zlength Z) (used_l)) = 26)) (PreH17 : (((@Zlength Z) (visited_l)) = 26)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH20 : (GraphBuildState g n next_l prev_l used_l )) (PreH21 : (PathScanState next_l prev_l used_l start c visited_l output_l )),
+  (CharArray.seg out 0 (len + 1 ) ((@app Z) (output_l) (((@cons Z) ((97 + c )) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (len + 1 ) 64 )
+  **  (IntArray.full ( &( "visited" ) ) 26 ((@replace_Znth Z) (c) (1) (visited_l)) )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "start" ) )) # Int  |-> start)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  (CharPtrArray2.full words n rows )
+  **  (IntArray.full ( &( "next" ) ) 26 next_l )
+  **  (IntArray.full ( &( "prev" ) ) 26 prev_l )
+  **  (IntArray.full ( &( "used" ) ) 26 used_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_47 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (c: Z) (len: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : (0 <= start)) (PreH6 : (start < 26)) (PreH7 : ((-1) <= c)) (PreH8 : (c < 26)) (PreH9 : (0 <= len)) (PreH10 : (len <= 26)) (PreH11 : (((@Zlength Z) (output_l)) = len)) (PreH12 : (((@Zlength Z) (next_l)) = 26)) (PreH13 : (((@Zlength Z) (prev_l)) = 26)) (PreH14 : (((@Zlength Z) (used_l)) = 26)) (PreH15 : (((@Zlength Z) (visited_l)) = 26)) (PreH16 : (GraphBuildState g n next_l prev_l used_l )) (PreH17 : (TraversalState next_l prev_l used_l (start + 1 ) visited_l output_l )),
   ((( &( "words" ) )) # Ptr  |-> words)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -1192,7 +1700,26 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= (start + 1 )) ”
 .
 
-Definition solver_safety_wit_40 :=
+Definition solver_safety_wit_48 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (c: Z) (len: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : (0 <= start)) (PreH6 : (start < 26)) (PreH7 : ((-1) <= c)) (PreH8 : (c < 26)) (PreH9 : (0 <= len)) (PreH10 : (len <= 26)) (PreH11 : (((@Zlength Z) (output_l)) = len)) (PreH12 : (((@Zlength Z) (next_l)) = 26)) (PreH13 : (((@Zlength Z) (prev_l)) = 26)) (PreH14 : (((@Zlength Z) (used_l)) = 26)) (PreH15 : (((@Zlength Z) (visited_l)) = 26)) (PreH16 : (GraphBuildState g n next_l prev_l used_l )) (PreH17 : (TraversalState next_l prev_l used_l (start + 1 ) visited_l output_l )),
+  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "start" ) )) # Int  |-> start)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  (CharPtrArray2.full words n rows )
+  **  (IntArray.full ( &( "next" ) ) 26 next_l )
+  **  (IntArray.full ( &( "prev" ) ) 26 prev_l )
+  **  (IntArray.full ( &( "used" ) ) 26 used_l )
+  **  (IntArray.full ( &( "visited" ) ) 26 visited_l )
+  **  (CharArray.seg out 0 len output_l )
+  **  (CharArray.undef_seg out len 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_49 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (len: Z)  (PreH1 : ((Znth start used_l 0) = 0)) (PreH2 : (start < 26)) (PreH3 : (n = ((@Zlength (@list Z)) (g)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength (@list Z)) (rows)) = n)) (PreH7 : (0 <= start)) (PreH8 : (start <= 26)) (PreH9 : (0 <= len)) (PreH10 : (len <= 26)) (PreH11 : (((@Zlength Z) (output_l)) = len)) (PreH12 : (((@Zlength Z) (next_l)) = 26)) (PreH13 : (((@Zlength Z) (prev_l)) = 26)) (PreH14 : (((@Zlength Z) (used_l)) = 26)) (PreH15 : (((@Zlength Z) (visited_l)) = 26)) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH18 : (GraphBuildState g n next_l prev_l used_l )) (PreH19 : (TraversalState next_l prev_l used_l start visited_l output_l )),
   (IntArray.full ( &( "used" ) ) 26 used_l )
   **  ((( &( "words" ) )) # Ptr  |-> words)
@@ -1211,7 +1738,26 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= (start + 1 )) ”
 .
 
-Definition solver_safety_wit_41 :=
+Definition solver_safety_wit_50 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (len: Z)  (PreH1 : ((Znth start used_l 0) = 0)) (PreH2 : (start < 26)) (PreH3 : (n = ((@Zlength (@list Z)) (g)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength (@list Z)) (rows)) = n)) (PreH7 : (0 <= start)) (PreH8 : (start <= 26)) (PreH9 : (0 <= len)) (PreH10 : (len <= 26)) (PreH11 : (((@Zlength Z) (output_l)) = len)) (PreH12 : (((@Zlength Z) (next_l)) = 26)) (PreH13 : (((@Zlength Z) (prev_l)) = 26)) (PreH14 : (((@Zlength Z) (used_l)) = 26)) (PreH15 : (((@Zlength Z) (visited_l)) = 26)) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH18 : (GraphBuildState g n next_l prev_l used_l )) (PreH19 : (TraversalState next_l prev_l used_l start visited_l output_l )),
+  (IntArray.full ( &( "used" ) ) 26 used_l )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "start" ) )) # Int  |-> start)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  (CharPtrArray2.full words n rows )
+  **  (IntArray.full ( &( "next" ) ) 26 next_l )
+  **  (IntArray.full ( &( "prev" ) ) 26 prev_l )
+  **  (IntArray.full ( &( "visited" ) ) 26 visited_l )
+  **  (CharArray.seg out 0 len output_l )
+  **  (CharArray.undef_seg out len 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_51 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (len: Z)  (PreH1 : ((Znth start prev_l 0) >= 0)) (PreH2 : ((Znth start used_l 0) <> 0)) (PreH3 : (start < 26)) (PreH4 : (n = ((@Zlength (@list Z)) (g)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength (@list Z)) (rows)) = n)) (PreH8 : (0 <= start)) (PreH9 : (start <= 26)) (PreH10 : (0 <= len)) (PreH11 : (len <= 26)) (PreH12 : (((@Zlength Z) (output_l)) = len)) (PreH13 : (((@Zlength Z) (next_l)) = 26)) (PreH14 : (((@Zlength Z) (prev_l)) = 26)) (PreH15 : (((@Zlength Z) (used_l)) = 26)) (PreH16 : (((@Zlength Z) (visited_l)) = 26)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH19 : (GraphBuildState g n next_l prev_l used_l )) (PreH20 : (TraversalState next_l prev_l used_l start visited_l output_l )),
   (IntArray.full ( &( "prev" ) ) 26 prev_l )
   **  (IntArray.full ( &( "used" ) ) 26 used_l )
@@ -1230,7 +1776,26 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= (start + 1 )) ”
 .
 
-Definition solver_safety_wit_42 :=
+Definition solver_safety_wit_52 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (len: Z)  (PreH1 : ((Znth start prev_l 0) >= 0)) (PreH2 : ((Znth start used_l 0) <> 0)) (PreH3 : (start < 26)) (PreH4 : (n = ((@Zlength (@list Z)) (g)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength (@list Z)) (rows)) = n)) (PreH8 : (0 <= start)) (PreH9 : (start <= 26)) (PreH10 : (0 <= len)) (PreH11 : (len <= 26)) (PreH12 : (((@Zlength Z) (output_l)) = len)) (PreH13 : (((@Zlength Z) (next_l)) = 26)) (PreH14 : (((@Zlength Z) (prev_l)) = 26)) (PreH15 : (((@Zlength Z) (used_l)) = 26)) (PreH16 : (((@Zlength Z) (visited_l)) = 26)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH19 : (GraphBuildState g n next_l prev_l used_l )) (PreH20 : (TraversalState next_l prev_l used_l start visited_l output_l )),
+  (IntArray.full ( &( "prev" ) ) 26 prev_l )
+  **  (IntArray.full ( &( "used" ) ) 26 used_l )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "start" ) )) # Int  |-> start)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  (CharPtrArray2.full words n rows )
+  **  (IntArray.full ( &( "next" ) ) 26 next_l )
+  **  (IntArray.full ( &( "visited" ) ) 26 visited_l )
+  **  (CharArray.seg out 0 len output_l )
+  **  (CharArray.undef_seg out len 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_53 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (start: Z) (len: Z)  (PreH1 : (start >= 26)) (PreH2 : (n = ((@Zlength (@list Z)) (g)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength (@list Z)) (rows)) = n)) (PreH6 : (0 <= start)) (PreH7 : (start <= 26)) (PreH8 : (0 <= len)) (PreH9 : (len <= 26)) (PreH10 : (((@Zlength Z) (output_l)) = len)) (PreH11 : (((@Zlength Z) (next_l)) = 26)) (PreH12 : (((@Zlength Z) (prev_l)) = 26)) (PreH13 : (((@Zlength Z) (used_l)) = 26)) (PreH14 : (((@Zlength Z) (visited_l)) = 26)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH17 : (GraphBuildState g n next_l prev_l used_l )) (PreH18 : (TraversalState next_l prev_l used_l start visited_l output_l )),
   ((( &( "c" ) )) # Int  |->_)
   **  ((( &( "words" ) )) # Ptr  |-> words)
@@ -1249,7 +1814,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_43 :=
+Definition solver_safety_wit_54 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (c: Z) (len: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : (0 <= c)) (PreH6 : (c <= 26)) (PreH7 : (0 <= len)) (PreH8 : (len <= 26)) (PreH9 : (((@Zlength Z) (output_l)) = len)) (PreH10 : (((@Zlength Z) (next_l)) = 26)) (PreH11 : (((@Zlength Z) (prev_l)) = 26)) (PreH12 : (((@Zlength Z) (used_l)) = 26)) (PreH13 : (((@Zlength Z) (visited_l)) = 26)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH16 : (GraphBuildState g n next_l prev_l used_l )) (PreH17 : (TraversalState next_l prev_l used_l 26 visited_l output_l )) (PreH18 : (CoverageScanState used_l visited_l c )),
   ((( &( "words" ) )) # Ptr  |-> words)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -1268,7 +1833,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 26) ”
 .
 
-Definition solver_safety_wit_44 :=
+Definition solver_safety_wit_55 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (c: Z) (len: Z)  (PreH1 : ((Znth c visited_l 0) = 0)) (PreH2 : ((Znth c used_l 0) <> 0)) (PreH3 : (c < 26)) (PreH4 : (n = ((@Zlength (@list Z)) (g)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength (@list Z)) (rows)) = n)) (PreH8 : (0 <= c)) (PreH9 : (c <= 26)) (PreH10 : (0 <= len)) (PreH11 : (len <= 26)) (PreH12 : (((@Zlength Z) (output_l)) = len)) (PreH13 : (((@Zlength Z) (next_l)) = 26)) (PreH14 : (((@Zlength Z) (prev_l)) = 26)) (PreH15 : (((@Zlength Z) (used_l)) = 26)) (PreH16 : (((@Zlength Z) (visited_l)) = 26)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH19 : (GraphBuildState g n next_l prev_l used_l )) (PreH20 : (TraversalState next_l prev_l used_l 26 visited_l output_l )) (PreH21 : (CoverageScanState used_l visited_l c )),
   (IntArray.full ( &( "visited" ) ) 26 visited_l )
   **  (IntArray.full ( &( "used" ) ) 26 used_l )
@@ -1287,7 +1852,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_45 :=
+Definition solver_safety_wit_56 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (c: Z) (len: Z)  (PreH1 : ((Znth c used_l 0) = 0)) (PreH2 : (c < 26)) (PreH3 : (n = ((@Zlength (@list Z)) (g)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength (@list Z)) (rows)) = n)) (PreH7 : (0 <= c)) (PreH8 : (c <= 26)) (PreH9 : (0 <= len)) (PreH10 : (len <= 26)) (PreH11 : (((@Zlength Z) (output_l)) = len)) (PreH12 : (((@Zlength Z) (next_l)) = 26)) (PreH13 : (((@Zlength Z) (prev_l)) = 26)) (PreH14 : (((@Zlength Z) (used_l)) = 26)) (PreH15 : (((@Zlength Z) (visited_l)) = 26)) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH18 : (GraphBuildState g n next_l prev_l used_l )) (PreH19 : (TraversalState next_l prev_l used_l 26 visited_l output_l )) (PreH20 : (CoverageScanState used_l visited_l c )),
   (IntArray.full ( &( "used" ) ) 26 used_l )
   **  ((( &( "words" ) )) # Ptr  |-> words)
@@ -1306,7 +1871,26 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= (c + 1 )) ”
 .
 
-Definition solver_safety_wit_46 :=
+Definition solver_safety_wit_57 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (c: Z) (len: Z)  (PreH1 : ((Znth c used_l 0) = 0)) (PreH2 : (c < 26)) (PreH3 : (n = ((@Zlength (@list Z)) (g)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength (@list Z)) (rows)) = n)) (PreH7 : (0 <= c)) (PreH8 : (c <= 26)) (PreH9 : (0 <= len)) (PreH10 : (len <= 26)) (PreH11 : (((@Zlength Z) (output_l)) = len)) (PreH12 : (((@Zlength Z) (next_l)) = 26)) (PreH13 : (((@Zlength Z) (prev_l)) = 26)) (PreH14 : (((@Zlength Z) (used_l)) = 26)) (PreH15 : (((@Zlength Z) (visited_l)) = 26)) (PreH16 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH18 : (GraphBuildState g n next_l prev_l used_l )) (PreH19 : (TraversalState next_l prev_l used_l 26 visited_l output_l )) (PreH20 : (CoverageScanState used_l visited_l c )),
+  (IntArray.full ( &( "used" ) ) 26 used_l )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  (CharPtrArray2.full words n rows )
+  **  (IntArray.full ( &( "next" ) ) 26 next_l )
+  **  (IntArray.full ( &( "prev" ) ) 26 prev_l )
+  **  (IntArray.full ( &( "visited" ) ) 26 visited_l )
+  **  (CharArray.seg out 0 len output_l )
+  **  (CharArray.undef_seg out len 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_58 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (c: Z) (len: Z)  (PreH1 : ((Znth c visited_l 0) <> 0)) (PreH2 : ((Znth c used_l 0) <> 0)) (PreH3 : (c < 26)) (PreH4 : (n = ((@Zlength (@list Z)) (g)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength (@list Z)) (rows)) = n)) (PreH8 : (0 <= c)) (PreH9 : (c <= 26)) (PreH10 : (0 <= len)) (PreH11 : (len <= 26)) (PreH12 : (((@Zlength Z) (output_l)) = len)) (PreH13 : (((@Zlength Z) (next_l)) = 26)) (PreH14 : (((@Zlength Z) (prev_l)) = 26)) (PreH15 : (((@Zlength Z) (used_l)) = 26)) (PreH16 : (((@Zlength Z) (visited_l)) = 26)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH19 : (GraphBuildState g n next_l prev_l used_l )) (PreH20 : (TraversalState next_l prev_l used_l 26 visited_l output_l )) (PreH21 : (CoverageScanState used_l visited_l c )),
   (IntArray.full ( &( "visited" ) ) 26 visited_l )
   **  (IntArray.full ( &( "used" ) ) 26 used_l )
@@ -1325,7 +1909,26 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= (c + 1 )) ”
 .
 
-Definition solver_safety_wit_47 :=
+Definition solver_safety_wit_59 :=
+forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (c: Z) (len: Z)  (PreH1 : ((Znth c visited_l 0) <> 0)) (PreH2 : ((Znth c used_l 0) <> 0)) (PreH3 : (c < 26)) (PreH4 : (n = ((@Zlength (@list Z)) (g)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength (@list Z)) (rows)) = n)) (PreH8 : (0 <= c)) (PreH9 : (c <= 26)) (PreH10 : (0 <= len)) (PreH11 : (len <= 26)) (PreH12 : (((@Zlength Z) (output_l)) = len)) (PreH13 : (((@Zlength Z) (next_l)) = 26)) (PreH14 : (((@Zlength Z) (prev_l)) = 26)) (PreH15 : (((@Zlength Z) (used_l)) = 26)) (PreH16 : (((@Zlength Z) (visited_l)) = 26)) (PreH17 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (next_l) ((-1)))) /\ (((@Znth Z) (k) (next_l) ((-1))) < 26)))) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < 26)) -> (((-1) <= ((@Znth Z) (k) (prev_l) ((-1)))) /\ (((@Znth Z) (k) (prev_l) ((-1))) < 26)))) (PreH19 : (GraphBuildState g n next_l prev_l used_l )) (PreH20 : (TraversalState next_l prev_l used_l 26 visited_l output_l )) (PreH21 : (CoverageScanState used_l visited_l c )),
+  (IntArray.full ( &( "visited" ) ) 26 visited_l )
+  **  (IntArray.full ( &( "used" ) ) 26 used_l )
+  **  ((( &( "words" ) )) # Ptr  |-> words)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "c" ) )) # Int  |-> c)
+  **  ((( &( "len" ) )) # Int  |-> len)
+  **  (CharPtrArray2.full words n rows )
+  **  (IntArray.full ( &( "next" ) ) 26 next_l )
+  **  (IntArray.full ( &( "prev" ) ) 26 prev_l )
+  **  (CharArray.seg out 0 len output_l )
+  **  (CharArray.undef_seg out len 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_60 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (len: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : (0 <= len)) (PreH6 : (len <= 26)) (PreH7 : (((@Zlength Z) (output_l)) = len)) (PreH8 : (SuccessfulTraversal g next_l prev_l used_l visited_l output_l )),
   ((( &( "words" ) )) # Ptr  |-> words)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -1343,7 +1946,7 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_48 :=
+Definition solver_safety_wit_61 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z) (words: Z) (out: Z) (next_l: (@list Z)) (prev_l: (@list Z)) (used_l: (@list Z)) (visited_l: (@list Z)) (output_l: (@list Z)) (len: Z)  (PreH1 : (n = ((@Zlength (@list Z)) (g)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength (@list Z)) (rows)) = n)) (PreH5 : (0 <= len)) (PreH6 : (len <= 26)) (PreH7 : (((@Zlength Z) (output_l)) = len)) (PreH8 : (SuccessfulTraversal g next_l prev_l used_l visited_l output_l )),
   (CharArray.seg out 0 (len + 1 ) ((@app Z) (output_l) (((@cons Z) (0) ((@nil Z))))) )
   **  (CharArray.undef_seg out (len + 1 ) 64 )
@@ -1398,7 +2001,6 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z)  (PreH1 : (Pre g 
   “ (InitState (@nil Z) (@nil Z) ((@repeat_Z Z) (0) (26)) ) ”
   &&  “ (((@Zlength Z) ((@nil Z))) = 0) ”
   &&  “ (((@Zlength Z) ((@nil Z))) = 0) ”
-  &&  “ forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122))) ”
   &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX))) ”
   &&  emp
 ).
@@ -1419,11 +2021,6 @@ forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z)  (PreH1 : (Pre g 
 .
 
 Definition solver_entail_wit_1_split_goal_4 :=
-forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z)  (PreH1 : (Pre g )) (PreH2 : (1 <= ((@Zlength (@list Z)) (g)))) (PreH3 : (((@Zlength (@list Z)) (g)) <= 100000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (@list Z)) (g)))) -> ((0 < ((@Zlength Z) (((@Znth (@list Z)) (i) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (i) (g) ((@nil Z))))) <= 100000)))) (PreH5 : forall (i : Z), forall (j : Z), (((((0 <= i) /\ (i < ((@Zlength (@list Z)) (g)))) /\ (0 <= j)) /\ (j < ((@Zlength Z) (((@Znth (@list Z)) (i) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (j) (((@Znth (@list Z)) (i) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (j) (((@Znth (@list Z)) (i) (g) ((@nil Z)))) (0)) <= 122)))) (PreH6 : (n = ((@Zlength (@list Z)) (g)))) (PreH7 : (((@Zlength (@list Z)) (rows)) = n)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((((@Znth (@list Z)) (i) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (i) (g) ((@nil Z)))))) /\ (valid_string ((@Znth (@list Z)) (i) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (i) (g) ((@nil Z))))) < INT_MAX)))),
-  forall (k : Z), forall (q : Z), (((((0 <= k) /\ (k < n)) /\ (0 <= q)) /\ (q < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (q) (((@Znth (@list Z)) (k) (g) ((@nil Z)))) (0)) <= 122)))
-.
-
-Definition solver_entail_wit_1_split_goal_5 :=
 forall (g: (@list (@list Z))) (rows: (@list (@list Z))) (n: Z)  (PreH1 : (Pre g )) (PreH2 : (1 <= ((@Zlength (@list Z)) (g)))) (PreH3 : (((@Zlength (@list Z)) (g)) <= 100000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (@list Z)) (g)))) -> ((0 < ((@Zlength Z) (((@Znth (@list Z)) (i) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (i) (g) ((@nil Z))))) <= 100000)))) (PreH5 : forall (i : Z), forall (j : Z), (((((0 <= i) /\ (i < ((@Zlength (@list Z)) (g)))) /\ (0 <= j)) /\ (j < ((@Zlength Z) (((@Znth (@list Z)) (i) (g) ((@nil Z))))))) -> ((97 <= ((@Znth Z) (j) (((@Znth (@list Z)) (i) (g) ((@nil Z)))) (0))) /\ (((@Znth Z) (j) (((@Znth (@list Z)) (i) (g) ((@nil Z)))) (0)) <= 122)))) (PreH6 : (n = ((@Zlength (@list Z)) (g)))) (PreH7 : (((@Zlength (@list Z)) (rows)) = n)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < n)) -> (((((@Znth (@list Z)) (i) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (i) (g) ((@nil Z)))))) /\ (valid_string ((@Znth (@list Z)) (i) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (i) (g) ((@nil Z))))) < INT_MAX)))),
   forall (k : Z), (((0 <= k) /\ (k < n)) -> (((((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (g) ((@nil Z))))) <= 100000)) /\ (((@Znth (@list Z)) (k) (rows) ((@nil Z))) = (c_string (((@Znth (@list Z)) (k) (g) ((@nil Z))))))) /\ (valid_string ((@Znth (@list Z)) (k) (g) ((@nil Z))) )) /\ ((string_length (((@Znth (@list Z)) (k) (g) ((@nil Z))))) < INT_MAX)))
 .
@@ -4642,6 +5239,19 @@ Axiom proof_of_solver_safety_wit_45 : solver_safety_wit_45.
 Axiom proof_of_solver_safety_wit_46 : solver_safety_wit_46.
 Axiom proof_of_solver_safety_wit_47 : solver_safety_wit_47.
 Axiom proof_of_solver_safety_wit_48 : solver_safety_wit_48.
+Axiom proof_of_solver_safety_wit_49 : solver_safety_wit_49.
+Axiom proof_of_solver_safety_wit_50 : solver_safety_wit_50.
+Axiom proof_of_solver_safety_wit_51 : solver_safety_wit_51.
+Axiom proof_of_solver_safety_wit_52 : solver_safety_wit_52.
+Axiom proof_of_solver_safety_wit_53 : solver_safety_wit_53.
+Axiom proof_of_solver_safety_wit_54 : solver_safety_wit_54.
+Axiom proof_of_solver_safety_wit_55 : solver_safety_wit_55.
+Axiom proof_of_solver_safety_wit_56 : solver_safety_wit_56.
+Axiom proof_of_solver_safety_wit_57 : solver_safety_wit_57.
+Axiom proof_of_solver_safety_wit_58 : solver_safety_wit_58.
+Axiom proof_of_solver_safety_wit_59 : solver_safety_wit_59.
+Axiom proof_of_solver_safety_wit_60 : solver_safety_wit_60.
+Axiom proof_of_solver_safety_wit_61 : solver_safety_wit_61.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

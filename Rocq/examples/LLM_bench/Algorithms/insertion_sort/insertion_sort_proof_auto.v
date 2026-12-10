@@ -43,6 +43,15 @@ Proof. Admitted.
 Lemma proof_of_sortArray_safety_wit_13 : sortArray_safety_wit_13.
 Proof. Admitted.
 
+Lemma proof_of_sortArray_safety_wit_14 : sortArray_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_sortArray_safety_wit_15 : sortArray_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_sortArray_safety_wit_16 : sortArray_safety_wit_16.
+Proof. Admitted.
+
 Lemma proof_of_sortArray_partial_solve_wit_1 : sortArray_partial_solve_wit_1.
 Proof. Admitted.
 

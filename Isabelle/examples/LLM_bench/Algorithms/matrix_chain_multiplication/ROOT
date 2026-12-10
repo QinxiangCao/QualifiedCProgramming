@@ -1,0 +1,4 @@
+session QCP_matrix_chain_multiplication = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "MaxMinLib"
+  theories matrix_chain_multiplication_goal matrix_chain_multiplication_proof_auto matrix_chain_multiplication_proof_manual matrix_chain_multiplication_goal_check

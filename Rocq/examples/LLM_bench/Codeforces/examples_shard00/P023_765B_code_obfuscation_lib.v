@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -37,7 +36,7 @@ Definition ObfuscationPrefixState (s : list Z) (processed next : Z) : Prop :=
   (next < 122 ->
      forall k, 0 <= k < processed -> Znth k s 0 <> next).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma obfuscation_prefix_init__initialization :
   forall text,
     1 <= Zlength text ->

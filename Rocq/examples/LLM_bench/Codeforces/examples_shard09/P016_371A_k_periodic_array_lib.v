@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -50,10 +48,7 @@ Definition ResidueScan
   ones = ResidueValueCount k r upto 1 a /\
   twos = ResidueValueCount k r upto 2 a.
 
-From Coq Require Import Lia.
-Require Import Coq.micromega.Lia.
-Require Import Coq.ZArith.Znumtheory.
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Lia Znumtheory Ring.
 Lemma set_card_empty__initialization :
   forall {A : Type} (P : A -> Prop) (FP : Finite P),
     (forall x, ~ P x) -> @set_card A P FP = 0.

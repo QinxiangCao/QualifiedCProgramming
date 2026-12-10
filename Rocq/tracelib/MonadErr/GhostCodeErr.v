@@ -1,8 +1,7 @@
 Require Import SetsClass.SetsClass.
 From MonadLib.MonadErr Require Import MonadErrBasic MonadErrHoare MonadErrHoarePartial MonadErrLoop.
 From FP Require Import BourbakiWitt PartialOrder_Setoid.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
+From Corelib Require Import RelationClasses Morphisms.
 Import SetsNotation.
 Import MonadNotation.
 Local Open Scope sets.

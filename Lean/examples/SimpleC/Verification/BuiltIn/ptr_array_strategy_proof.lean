@@ -200,6 +200,6 @@ theorem ptr_array_strategy104_correctness : SimpleC.Verification.BuiltIn.ptr_arr
   unfold SimpleC.Verification.BuiltIn.ptr_array_strategy_goal.ptr_array_strategy104
   pre_process_default
   sep_apply (proofRules.PtrArray.full_to_undef_full p n l)
-  entailer!
+  cancel
 
 end SimpleC.Verification.BuiltIn.ptr_array_strategy_proof

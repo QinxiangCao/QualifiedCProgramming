@@ -43,6 +43,21 @@ theorem proof_of_feasible_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_feasible_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P052_1168A_increasing_by_modulo_goal.feasible_safety_wit_13 := by
   sorry
 
+theorem proof_of_feasible_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P052_1168A_increasing_by_modulo_goal.feasible_safety_wit_14 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P052_1168A_increasing_by_modulo_goal.feasible_safety_wit_15 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P052_1168A_increasing_by_modulo_goal.feasible_safety_wit_16 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P052_1168A_increasing_by_modulo_goal.feasible_safety_wit_17 := by
+  sorry
+
+theorem proof_of_feasible_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P052_1168A_increasing_by_modulo_goal.feasible_safety_wit_18 := by
+  sorry
+
 theorem proof_of_feasible_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P052_1168A_increasing_by_modulo_goal.feasible_partial_solve_wit_1 := by
   sorry
 

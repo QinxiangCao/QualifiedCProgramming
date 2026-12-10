@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -43,7 +41,7 @@ Definition SomeList (l : list Z) : list (option Z) := map Some l.
    stops). Neither lemma is specific to this DP; they are proved purely from
    the [Finite]/[sum] interface in SumLib.Sum. *)
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 Lemma fold_right_Zadd_permutation :
   forall {A : Type} (f : A -> Z) (l1 l2 : list A),
@@ -3278,7 +3276,7 @@ Proof.
   rewrite Z.mod_1_l in Hc by lia. discriminate.
 Qed.
 
-Require Import Coq.ZArith.Zquot.
+From Stdlib Require Import Zquot.
 Lemma Zeros_basic__init_fill :
   forall k : Z, 0 <= k ->
     Zlength (Zeros k) = k /\

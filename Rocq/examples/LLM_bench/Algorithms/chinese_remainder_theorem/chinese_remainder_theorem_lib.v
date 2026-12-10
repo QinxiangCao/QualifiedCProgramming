@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib.
 Import ListNotations.
 Local Open Scope Z_scope.
@@ -56,11 +56,9 @@ Definition CRTProcessedCongruences
     0 <= i < processed ->
     result mod Znth i moduli 0 = Znth i remainders 0.
 
-From Coq Require Import Lia Ring.
-From Coq Require Import Lia.
-Require Import Coq.ZArith.Znumtheory.
-Require Import Coq.ZArith.Zquot.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia Ring.
+From Stdlib Require Import Lia Znumtheory Zquot.
+From Stdlib Require Import Lia.
 Lemma fold_right_mul_acc__product_progress :
   forall (l : list Z) (acc : Z),
     fold_right Z.mul acc l = fold_right Z.mul 1 l * acc.

@@ -887,4 +887,12 @@ theorem proof_of_solver_return_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   intro heap hh
   exact Or.inl ⟨rfl,none_one n d h H2 H1,hh⟩
 
+
+theorem proof_of_solver_entail_wit_6_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_entail_wit_6_2 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_goal.solver_entail_wit_6_2
+  right
+  intro n d h eu_data ev_data i count next last H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
+  intro heap hh
+  exact ⟨H17, hh.2⟩
+
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P051_639B_bear_and_forgotten_tree_3_proof_manual

@@ -12,8 +12,7 @@
   correctness theorem to the C-facing arrays.
 *)
 
-Require Import Coq.Lists.List.
-Require Import Coq.Arith.PeanoNat.
+From Stdlib Require Import List PeanoNat.
 Require Import SetsClass.SetsClass.
 From MonadLib.MonadErr Require Import MonadErrBasic MonadErrHoare.
 From GraphLib Require Import graph_basic reachable_basic.

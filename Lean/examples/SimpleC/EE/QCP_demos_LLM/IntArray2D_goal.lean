@@ -163,6 +163,25 @@ forall (PreH1 : (j < grid_cols)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= grid_
   “ ((INT_MIN) <= (j + 1)) ”
 
 noncomputable def max_fill_array2_safety_wit_6 : Prop :=
+  forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (j < grid_cols)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= grid_cols)) (PreH4 : ((0 : Int) <= grid_rows)) (PreH5 : (grid_rows <= 100)) (PreH6 : ((0 : Int) <= grid_cols)) (PreH7 : (grid_cols <= 100)) (PreH8 : (1 <= capacity)) (PreH9 : (capacity <= 10)) (PreH10 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH11 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH12 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH13 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < grid_rows)) (PreH16 : ((0 : Int) <= sum)) (PreH17 : (sum <= j)) (PreH18 : ((0 : Int) <= out)) (PreH19 : (out <= (i * grid_cols))) ,
+  (((grid + (((i * grid_cols) + j) * sizeof(INT)))) # Int |-> (((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int)))))
+  ** (intArray.missing_i (grid + ((i * grid_cols) * sizeof(INT))) j (0 : Int) grid_cols (Znth i rows __default))
+  ** (intArray2.missing_i grid i (0 : Int) grid_rows grid_cols rows)
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "grid_rows" ) )) # Int |-> (grid_rows))
+  ** ((( &( "grid_cols" ) )) # Int |-> (grid_cols))
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "sum" ) )) # Int |-> ((sum + ((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))))))
+  ** ((( &( "out" ) )) # Int |-> (out))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_fill_array2_safety_wit_7 : Prop :=
   (
 forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
 forall (__default : (List Int)),
@@ -202,7 +221,7 @@ forall (PreH1 : (j < grid_cols)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= grid_
   “ ((INT_MIN) <= (sum + ((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))))) ”
 )
 
-noncomputable def max_fill_array2_safety_wit_6_split_goal_1 : Prop :=
+noncomputable def max_fill_array2_safety_wit_7_split_goal_1 : Prop :=
   forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (j < grid_cols)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= grid_cols)) (PreH4 : ((0 : Int) <= grid_rows)) (PreH5 : (grid_rows <= 100)) (PreH6 : ((0 : Int) <= grid_cols)) (PreH7 : (grid_cols <= 100)) (PreH8 : (1 <= capacity)) (PreH9 : (capacity <= 10)) (PreH10 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH11 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH12 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH13 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < grid_rows)) (PreH16 : ((0 : Int) <= sum)) (PreH17 : (sum <= j)) (PreH18 : ((0 : Int) <= out)) (PreH19 : (out <= (i * grid_cols))) ,
@@ -220,7 +239,7 @@ forall (PreH1 : (j < grid_cols)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= grid_
 |--
   “ ((sum + ((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int)))) <= INT_MAX) ”
 
-noncomputable def max_fill_array2_safety_wit_6_split_goal_2 : Prop :=
+noncomputable def max_fill_array2_safety_wit_7_split_goal_2 : Prop :=
   forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (j < grid_cols)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= grid_cols)) (PreH4 : ((0 : Int) <= grid_rows)) (PreH5 : (grid_rows <= 100)) (PreH6 : ((0 : Int) <= grid_cols)) (PreH7 : (grid_cols <= 100)) (PreH8 : (1 <= capacity)) (PreH9 : (capacity <= 10)) (PreH10 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH11 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH12 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH13 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < grid_rows)) (PreH16 : ((0 : Int) <= sum)) (PreH17 : (sum <= j)) (PreH18 : ((0 : Int) <= out)) (PreH19 : (out <= (i * grid_cols))) ,
@@ -238,7 +257,7 @@ forall (PreH1 : (j < grid_cols)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= grid_
 |--
   “ ((INT_MIN) <= (sum + ((@Znth Int) (j) ((Znth i rows __default)) ((0 : Int))))) ”
 
-noncomputable def max_fill_array2_safety_wit_7 : Prop :=
+noncomputable def max_fill_array2_safety_wit_8 : Prop :=
   forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (j < grid_cols)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= grid_cols)) (PreH4 : ((0 : Int) <= grid_rows)) (PreH5 : (grid_rows <= 100)) (PreH6 : ((0 : Int) <= grid_cols)) (PreH7 : (grid_cols <= 100)) (PreH8 : (1 <= capacity)) (PreH9 : (capacity <= 10)) (PreH10 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH11 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH12 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH13 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < grid_rows)) (PreH16 : ((0 : Int) <= sum)) (PreH17 : (sum <= j)) (PreH18 : ((0 : Int) <= out)) (PreH19 : (out <= (i * grid_cols))) ,
@@ -255,7 +274,7 @@ forall (PreH1 : (j < grid_cols)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= grid_
   “ ((i * grid_cols) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * grid_cols)) ”
 
-noncomputable def max_fill_array2_safety_wit_8 : Prop :=
+noncomputable def max_fill_array2_safety_wit_9 : Prop :=
   forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (j >= grid_cols)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= grid_cols)) (PreH4 : ((0 : Int) <= grid_rows)) (PreH5 : (grid_rows <= 100)) (PreH6 : ((0 : Int) <= grid_cols)) (PreH7 : (grid_cols <= 100)) (PreH8 : (1 <= capacity)) (PreH9 : (capacity <= 10)) (PreH10 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH11 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH12 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH13 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < grid_rows)) (PreH16 : ((0 : Int) <= sum)) (PreH17 : (sum <= j)) (PreH18 : ((0 : Int) <= out)) (PreH19 : (out <= (i * grid_cols))) ,
@@ -271,70 +290,6 @@ forall (PreH1 : (j >= grid_cols)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= grid
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def max_fill_array2_safety_wit_9 : Prop :=
-  (
-forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
-  ((( &( "grid_rows" ) )) # Int |-> (grid_rows))
-  ** ((( &( "grid_cols" ) )) # Int |-> (grid_cols))
-  ** ((( &( "grid" ) )) # Ptr |-> (grid))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** ((( &( "out" ) )) # Int |-> (out))
-  ** (intArray2.full grid grid_rows grid_cols rows)
-|--
-  “ ((out + ((Z.quot (sum - 1) capacity) + 1)) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (out + ((Z.quot (sum - 1) capacity) + 1))) ”
-) ∨
-(
-forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
-  ((( &( "grid_rows" ) )) # Int |-> (grid_rows))
-  ** ((( &( "grid_cols" ) )) # Int |-> (grid_cols))
-  ** ((( &( "grid" ) )) # Ptr |-> (grid))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** ((( &( "out" ) )) # Int |-> (out))
-  ** (intArray2.full grid grid_rows grid_cols rows)
-|--
-  “ ((out + ((Z.quot (sum - 1) capacity) + 1)) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (out + ((Z.quot (sum - 1) capacity) + 1))) ”
-)
-
-noncomputable def max_fill_array2_safety_wit_9_split_goal_1 : Prop :=
-  forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
-  ((( &( "grid_rows" ) )) # Int |-> (grid_rows))
-  ** ((( &( "grid_cols" ) )) # Int |-> (grid_cols))
-  ** ((( &( "grid" ) )) # Ptr |-> (grid))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** ((( &( "out" ) )) # Int |-> (out))
-  ** (intArray2.full grid grid_rows grid_cols rows)
-|--
-  “ ((out + ((Z.quot (sum - 1) capacity) + 1)) <= INT_MAX) ”
-
-noncomputable def max_fill_array2_safety_wit_9_split_goal_2 : Prop :=
-  forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
-  ((( &( "grid_rows" ) )) # Int |-> (grid_rows))
-  ** ((( &( "grid_cols" ) )) # Int |-> (grid_cols))
-  ** ((( &( "grid" ) )) # Ptr |-> (grid))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** ((( &( "out" ) )) # Int |-> (out))
-  ** (intArray2.full grid grid_rows grid_cols rows)
-|--
-  “ ((INT_MIN) <= (out + ((Z.quot (sum - 1) capacity) + 1))) ”
-
 noncomputable def max_fill_array2_safety_wit_10 : Prop :=
   (
 forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
@@ -349,8 +304,8 @@ forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int
   ** ((( &( "out" ) )) # Int |-> (out))
   ** (intArray2.full grid grid_rows grid_cols rows)
 |--
-  “ (((Z.quot (sum - 1) capacity) + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((Z.quot (sum - 1) capacity) + 1)) ”
+  “ ((out + ((Z.quot (sum - 1) capacity) + 1)) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (out + ((Z.quot (sum - 1) capacity) + 1))) ”
 ) ∨
 (
 forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
@@ -365,8 +320,8 @@ forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int
   ** ((( &( "out" ) )) # Int |-> (out))
   ** (intArray2.full grid grid_rows grid_cols rows)
 |--
-  “ (((Z.quot (sum - 1) capacity) + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((Z.quot (sum - 1) capacity) + 1)) ”
+  “ ((out + ((Z.quot (sum - 1) capacity) + 1)) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (out + ((Z.quot (sum - 1) capacity) + 1))) ”
 )
 
 noncomputable def max_fill_array2_safety_wit_10_split_goal_1 : Prop :=
@@ -382,7 +337,7 @@ forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int
   ** ((( &( "out" ) )) # Int |-> (out))
   ** (intArray2.full grid grid_rows grid_cols rows)
 |--
-  “ (((Z.quot (sum - 1) capacity) + 1) <= INT_MAX) ”
+  “ ((out + ((Z.quot (sum - 1) capacity) + 1)) <= INT_MAX) ”
 
 noncomputable def max_fill_array2_safety_wit_10_split_goal_2 : Prop :=
   forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
@@ -397,9 +352,73 @@ forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int
   ** ((( &( "out" ) )) # Int |-> (out))
   ** (intArray2.full grid grid_rows grid_cols rows)
 |--
-  “ ((INT_MIN) <= ((Z.quot (sum - 1) capacity) + 1)) ”
+  “ ((INT_MIN) <= (out + ((Z.quot (sum - 1) capacity) + 1))) ”
 
 noncomputable def max_fill_array2_safety_wit_11 : Prop :=
+  (
+forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
+  ((( &( "grid_rows" ) )) # Int |-> (grid_rows))
+  ** ((( &( "grid_cols" ) )) # Int |-> (grid_cols))
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "sum" ) )) # Int |-> (sum))
+  ** ((( &( "out" ) )) # Int |-> (out))
+  ** (intArray2.full grid grid_rows grid_cols rows)
+|--
+  “ (((Z.quot (sum - 1) capacity) + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((Z.quot (sum - 1) capacity) + 1)) ”
+) ∨
+(
+forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
+  ((( &( "grid_rows" ) )) # Int |-> (grid_rows))
+  ** ((( &( "grid_cols" ) )) # Int |-> (grid_cols))
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "sum" ) )) # Int |-> (sum))
+  ** ((( &( "out" ) )) # Int |-> (out))
+  ** (intArray2.full grid grid_rows grid_cols rows)
+|--
+  “ (((Z.quot (sum - 1) capacity) + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((Z.quot (sum - 1) capacity) + 1)) ”
+)
+
+noncomputable def max_fill_array2_safety_wit_11_split_goal_1 : Prop :=
+  forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
+  ((( &( "grid_rows" ) )) # Int |-> (grid_rows))
+  ** ((( &( "grid_cols" ) )) # Int |-> (grid_cols))
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "sum" ) )) # Int |-> (sum))
+  ** ((( &( "out" ) )) # Int |-> (out))
+  ** (intArray2.full grid grid_rows grid_cols rows)
+|--
+  “ (((Z.quot (sum - 1) capacity) + 1) <= INT_MAX) ”
+
+noncomputable def max_fill_array2_safety_wit_11_split_goal_2 : Prop :=
+  forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
+  ((( &( "grid_rows" ) )) # Int |-> (grid_rows))
+  ** ((( &( "grid_cols" ) )) # Int |-> (grid_cols))
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "sum" ) )) # Int |-> (sum))
+  ** ((( &( "out" ) )) # Int |-> (out))
+  ** (intArray2.full grid grid_rows grid_cols rows)
+|--
+  “ ((INT_MIN) <= ((Z.quot (sum - 1) capacity) + 1)) ”
+
+noncomputable def max_fill_array2_safety_wit_12 : Prop :=
   forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
@@ -415,7 +434,7 @@ forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int
   “ (((sum - 1) ≠ (INT_MIN)) ∨ (capacity ≠ (-1))) ” &&
   “ (capacity ≠ (0 : Int)) ”
 
-noncomputable def max_fill_array2_safety_wit_12 : Prop :=
+noncomputable def max_fill_array2_safety_wit_13 : Prop :=
   forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
@@ -430,22 +449,6 @@ forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int
 |--
   “ ((sum - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (sum - 1)) ”
-
-noncomputable def max_fill_array2_safety_wit_13 : Prop :=
-  forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
-  ((( &( "grid_rows" ) )) # Int |-> (grid_rows))
-  ** ((( &( "grid_cols" ) )) # Int |-> (grid_cols))
-  ** ((( &( "grid" ) )) # Ptr |-> (grid))
-  ** ((( &( "capacity" ) )) # Int |-> (capacity))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** ((( &( "out" ) )) # Int |-> (out))
-  ** (intArray2.full grid grid_rows grid_cols rows)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
 
 noncomputable def max_fill_array2_safety_wit_14 : Prop :=
   forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
@@ -472,13 +475,44 @@ forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int
   ** ((( &( "grid" ) )) # Ptr |-> (grid))
   ** ((( &( "capacity" ) )) # Int |-> (capacity))
   ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "sum" ) )) # Int |-> (sum))
+  ** ((( &( "out" ) )) # Int |-> (out))
+  ** (intArray2.full grid grid_rows grid_cols rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_fill_array2_safety_wit_16 : Prop :=
+  forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
+  ((( &( "grid_rows" ) )) # Int |-> (grid_rows))
+  ** ((( &( "grid_cols" ) )) # Int |-> (grid_cols))
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "out" ) )) # Int |-> ((out + ((Z.quot (sum - 1) capacity) + 1))))
   ** (intArray2.full grid grid_rows grid_cols rows)
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def max_fill_array2_safety_wit_16 : Prop :=
+noncomputable def max_fill_array2_safety_wit_17 : Prop :=
+  forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (sum > (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
+  ((( &( "grid_rows" ) )) # Int |-> (grid_rows))
+  ** ((( &( "grid_cols" ) )) # Int |-> (grid_cols))
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "out" ) )) # Int |-> ((out + ((Z.quot (sum - 1) capacity) + 1))))
+  ** (intArray2.full grid grid_rows grid_cols rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def max_fill_array2_safety_wit_18 : Prop :=
   forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (sum <= (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
@@ -492,6 +526,21 @@ forall (PreH1 : (sum <= (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : In
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def max_fill_array2_safety_wit_19 : Prop :=
+  forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) (j : Int) (i : Int) (sum : Int) (out : Int) ,
+forall (__default : (List Int)),
+forall (PreH1 : (sum <= (0 : Int))) (PreH2 : (j >= grid_cols)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= grid_cols)) (PreH5 : ((0 : Int) <= grid_rows)) (PreH6 : (grid_rows <= 100)) (PreH7 : ((0 : Int) <= grid_cols)) (PreH8 : (grid_cols <= 100)) (PreH9 : (1 <= capacity)) (PreH10 : (capacity <= 10)) (PreH11 : (((@Zlength (List Int)) (rows)) = grid_rows)) (PreH12 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < grid_rows)) -> (((@Zlength Int) ((Znth r rows __default))) = grid_cols))) (PreH13 : forall (r : Int), forall (c : Int), ((((((0 : Int) <= r) ∧ (r < grid_rows)) ∧ ((0 : Int) <= c)) ∧ (c < grid_cols)) -> (((0 : Int) <= (Znth c (Znth r rows __default) (0 : Int))) ∧ ((Znth c (Znth r rows __default) (0 : Int)) <= 1)))) (PreH14 : (((@Zlength Int) (((@Znth (List Int)) (i) (rows) ((@List.nil Int))))) = grid_cols)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < grid_rows)) (PreH17 : ((0 : Int) <= sum)) (PreH18 : (sum <= j)) (PreH19 : ((0 : Int) <= out)) (PreH20 : (out <= (i * grid_cols))) ,
+  ((( &( "grid_rows" ) )) # Int |-> (grid_rows))
+  ** ((( &( "grid_cols" ) )) # Int |-> (grid_cols))
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "capacity" ) )) # Int |-> (capacity))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "out" ) )) # Int |-> (out))
+  ** (intArray2.full grid grid_rows grid_cols rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def max_fill_array2_entail_wit_1 : Prop :=
   forall (rows : (List (List Int))) (grid : Int) (grid_rows : Int) (grid_cols : Int) (capacity : Int) ,
@@ -756,20 +805,23 @@ structure VC_Correct : Type where
   proof_of_max_fill_array2_safety_wit_3 : max_fill_array2_safety_wit_3
   proof_of_max_fill_array2_safety_wit_4 : max_fill_array2_safety_wit_4
   proof_of_max_fill_array2_safety_wit_5 : max_fill_array2_safety_wit_5
-  proof_of_max_fill_array2_safety_wit_7 : max_fill_array2_safety_wit_7
+  proof_of_max_fill_array2_safety_wit_6 : max_fill_array2_safety_wit_6
   proof_of_max_fill_array2_safety_wit_8 : max_fill_array2_safety_wit_8
-  proof_of_max_fill_array2_safety_wit_11 : max_fill_array2_safety_wit_11
+  proof_of_max_fill_array2_safety_wit_9 : max_fill_array2_safety_wit_9
   proof_of_max_fill_array2_safety_wit_12 : max_fill_array2_safety_wit_12
   proof_of_max_fill_array2_safety_wit_13 : max_fill_array2_safety_wit_13
   proof_of_max_fill_array2_safety_wit_14 : max_fill_array2_safety_wit_14
   proof_of_max_fill_array2_safety_wit_15 : max_fill_array2_safety_wit_15
   proof_of_max_fill_array2_safety_wit_16 : max_fill_array2_safety_wit_16
+  proof_of_max_fill_array2_safety_wit_17 : max_fill_array2_safety_wit_17
+  proof_of_max_fill_array2_safety_wit_18 : max_fill_array2_safety_wit_18
+  proof_of_max_fill_array2_safety_wit_19 : max_fill_array2_safety_wit_19
   proof_of_max_fill_array2_entail_wit_1 : max_fill_array2_entail_wit_1
   proof_of_max_fill_array2_return_wit_1 : max_fill_array2_return_wit_1
   proof_of_max_fill_array2_partial_solve_wit_1 : max_fill_array2_partial_solve_wit_1
-  proof_of_max_fill_array2_safety_wit_6 : max_fill_array2_safety_wit_6
-  proof_of_max_fill_array2_safety_wit_9 : max_fill_array2_safety_wit_9
+  proof_of_max_fill_array2_safety_wit_7 : max_fill_array2_safety_wit_7
   proof_of_max_fill_array2_safety_wit_10 : max_fill_array2_safety_wit_10
+  proof_of_max_fill_array2_safety_wit_11 : max_fill_array2_safety_wit_11
   proof_of_max_fill_array2_entail_wit_2 : max_fill_array2_entail_wit_2
   proof_of_max_fill_array2_entail_wit_3 : max_fill_array2_entail_wit_3
   proof_of_max_fill_array2_entail_wit_4_1 : max_fill_array2_entail_wit_4_1

@@ -1,0 +1,58 @@
+session MonadLib in "." = FP +
+  options [quick_and_dirty = false, timeout = 600,
+           threads = 1, parallel_proofs = 0]
+  sessions "HOL-Eisbach"
+  directories "Support" "StateRelMonad" "MonadErr" "OptionMonad" "ListMonad" "SetMonad"
+  theories
+    Monad
+    HOL_Sets_Model
+    StateRelBasic
+    FixpointLib
+    StateRelHoare
+    safeexec_lib
+    StateRelMonad
+    MonadErrBasic
+    MonadErrLoop
+    MonadErrHoare
+    MonadErrHoarePartial
+    monadesafe_lib
+    StateRelMonadErr
+    OptionBasic
+    OptionMonad
+    ListBasic
+    ListMonad
+    SetBasic
+    SetHoare
+    SetFixpointLib
+    SetMonad
+    MonadLib
+
+session MonadLib_Tests in "Tests" = MonadLib +
+  options [quick_and_dirty = false, timeout = 600,
+           threads = 1, parallel_proofs = 0]
+  directories Containers
+  theories
+    Monad_Test
+    StateRelBasic_Test
+    StateRelHoare_Test
+    Monad_Automation_Test
+    MonadErrBasic_Test
+    MonadErrHoare_Test
+    MonadErrHoarePartial_Test
+    MonadErrSafety_Test
+    Monad_Syntax_Test
+    Dictionary_Notation_Test
+    Hoare_Method_Test
+    Hoare_Extended_Test
+    Mono_Cont_Method_Test
+    Equiv_Method_Test
+    Method_Bundle_Test
+    Loop_Method_Test
+    Safe_Method_Test
+    Safe_Context_Test
+    Safety_Notation_Test
+    Program_Syntax_Test
+    Source_Computation_Contract
+
+    Container_Branches_Test
+    Set_Branch_Test

@@ -1,0 +1,4 @@
+session QCP_pos_int_pair = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "Strategy_pos_int_pair"
+  theories pos_int_pair_goal pos_int_pair_proof_auto pos_int_pair_proof_manual pos_int_pair_goal_check

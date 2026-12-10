@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Require Import GraphLib.graph_basic.
 Require Import GraphLib.reachable.reachable_basic.
@@ -98,8 +97,7 @@ Definition CompleteColorPrefix (e : list (Z * Z)) (i first : Z)
                       (Z.eqb (snd (Znth j e (0,0))) 0)
                then 2 else 3)).
 
-Require Import Coq.Bool.Bool.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Bool Lia.
 Lemma Zlength_replace_Znth__degree_update_exit : forall {A : Type}
     (l : list A) n (v : A),
   Zlength (replace_Znth n v l) = Zlength l.

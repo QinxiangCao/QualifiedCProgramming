@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -20,7 +19,7 @@ Definition Spec (n : Z) (out : option (list Z)) : Prop :=
   (exists digits, out = Some digits /\ BadUglyDigits n digits) \/
   (out = None /\ forall digits, ~ BadUglyDigits n digits).
 
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Psatz.
 Lemma decimal_value_acc_last_digit_mod_2__spec_results :
   forall digits acc,
     digits <> nil ->

@@ -49,6 +49,9 @@ Proof. Admitted.
 Lemma proof_of_build_safety_wit_3 : build_safety_wit_3.
 Proof. Admitted.
 
+Lemma proof_of_build_safety_wit_4 : build_safety_wit_4.
+Proof. Admitted.
+
 Lemma proof_of_build_partial_solve_wit_1 : build_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -158,6 +161,9 @@ Lemma proof_of_heap_sort_safety_wit_3 : heap_sort_safety_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_heap_sort_safety_wit_4 : heap_sort_safety_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_heap_sort_safety_wit_5 : heap_sort_safety_wit_5.
 Proof. Admitted.
 
 Lemma proof_of_heap_sort_partial_solve_wit_1 : heap_sort_partial_solve_wit_1.

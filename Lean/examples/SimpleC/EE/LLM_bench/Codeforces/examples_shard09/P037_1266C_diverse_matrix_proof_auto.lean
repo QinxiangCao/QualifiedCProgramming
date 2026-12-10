@@ -85,6 +85,15 @@ theorem proof_of_solver_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_goal.solver_safety_wit_27 := by
   sorry
 
+theorem proof_of_solver_safety_wit_28 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_goal.solver_safety_wit_28 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_29 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_goal.solver_safety_wit_29 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_30 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_goal.solver_safety_wit_30 := by
+  sorry
+
 theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_goal.solver_entail_wit_2 := by
   sorry
 

@@ -23,6 +23,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_
   proof_of_wins_safety_wit_15 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_proof_auto.proof_of_wins_safety_wit_15
   proof_of_wins_safety_wit_16 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_proof_auto.proof_of_wins_safety_wit_16
   proof_of_wins_safety_wit_17 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_proof_auto.proof_of_wins_safety_wit_17
+  proof_of_wins_safety_wit_18 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_proof_auto.proof_of_wins_safety_wit_18
   proof_of_solver_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_proof_auto.proof_of_solver_safety_wit_1
   proof_of_solver_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_proof_auto.proof_of_solver_safety_wit_2
   proof_of_solver_safety_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_proof_auto.proof_of_solver_safety_wit_3
@@ -38,6 +39,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_
   proof_of_solver_safety_wit_13 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_proof_auto.proof_of_solver_safety_wit_13
   proof_of_solver_safety_wit_14 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_proof_auto.proof_of_solver_safety_wit_14
   proof_of_solver_safety_wit_15 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_proof_auto.proof_of_solver_safety_wit_15
+  proof_of_solver_safety_wit_16 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_proof_auto.proof_of_solver_safety_wit_16
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_proof_auto.proof_of_solver_partial_solve_wit_1
   proof_of_wins_safety_wit_13 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_proof_manual.proof_of_wins_safety_wit_13
   proof_of_wins_entail_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_proof_manual.proof_of_wins_entail_wit_1

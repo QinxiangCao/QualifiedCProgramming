@@ -289,6 +289,19 @@ forall (PreH1 : (i <= lower_2)) (PreH2 : (PrimeForLucas prime)) (PreH3 : ((0 : I
 
 noncomputable def binomial_digit_mod_prime_safety_wit_17 : Prop :=
   forall (upper : Int) (lower : Int) (prime : Int) (lower_2 : Int) (i : Int) (numerator : Int) (denominator : Int) ,
+forall (PreH1 : (i <= lower_2)) (PreH2 : (PrimeForLucas prime)) (PreH3 : ((0 : Int) <= lower)) (PreH4 : (lower <= upper)) (PreH5 : (upper < prime)) (PreH6 : (2 <= prime)) (PreH7 : (prime <= 100000)) (PreH8 : (lower_2 = ((min (α := Int)) (lower) ((upper - lower))))) (PreH9 : ((0 : Int) <= lower_2)) (PreH10 : (lower_2 <= (upper - lower_2))) (PreH11 : (1 <= i)) (PreH12 : (i <= (lower_2 + 1))) (PreH13 : ((0 : Int) <= numerator)) (PreH14 : (numerator < prime)) (PreH15 : ((0 : Int) <= denominator)) (PreH16 : (denominator < prime)) (PreH17 : (DigitProductProgress upper lower_2 prime i numerator denominator)) ,
+  ((( &( "upper" ) )) # Int |-> (upper))
+  ** ((( &( "prime" ) )) # Int |-> (prime))
+  ** ((( &( "lower" ) )) # Int |-> (lower_2))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "numerator" ) )) # Int |-> ((signed_last_nbits ((Z.rem (numerator * ((upper - lower_2) + i)) prime)) (32))))
+  ** ((( &( "denominator" ) )) # Int |-> ((signed_last_nbits ((Z.rem (denominator * i) prime)) (32))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def binomial_digit_mod_prime_safety_wit_18 : Prop :=
+  forall (upper : Int) (lower : Int) (prime : Int) (lower_2 : Int) (i : Int) (numerator : Int) (denominator : Int) ,
 forall (PreH1 : (i > lower_2)) (PreH2 : (PrimeForLucas prime)) (PreH3 : ((0 : Int) <= lower)) (PreH4 : (lower <= upper)) (PreH5 : (upper < prime)) (PreH6 : (2 <= prime)) (PreH7 : (prime <= 100000)) (PreH8 : (lower_2 = ((min (α := Int)) (lower) ((upper - lower))))) (PreH9 : ((0 : Int) <= lower_2)) (PreH10 : (lower_2 <= (upper - lower_2))) (PreH11 : (1 <= i)) (PreH12 : (i <= (lower_2 + 1))) (PreH13 : ((0 : Int) <= numerator)) (PreH14 : (numerator < prime)) (PreH15 : ((0 : Int) <= denominator)) (PreH16 : (denominator < prime)) (PreH17 : (DigitProductProgress upper lower_2 prime i numerator denominator)) ,
   ((( &( "inverse" ) )) # Int |->_)
   ** ((( &( "upper" ) )) # Int |-> (upper))
@@ -300,7 +313,7 @@ forall (PreH1 : (i > lower_2)) (PreH2 : (PrimeForLucas prime)) (PreH3 : ((0 : In
   “ ((prime - 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (prime - 2)) ”
 
-noncomputable def binomial_digit_mod_prime_safety_wit_18 : Prop :=
+noncomputable def binomial_digit_mod_prime_safety_wit_19 : Prop :=
   forall (upper : Int) (lower : Int) (prime : Int) (lower_2 : Int) (i : Int) (numerator : Int) (denominator : Int) ,
 forall (PreH1 : (i > lower_2)) (PreH2 : (PrimeForLucas prime)) (PreH3 : ((0 : Int) <= lower)) (PreH4 : (lower <= upper)) (PreH5 : (upper < prime)) (PreH6 : (2 <= prime)) (PreH7 : (prime <= 100000)) (PreH8 : (lower_2 = ((min (α := Int)) (lower) ((upper - lower))))) (PreH9 : ((0 : Int) <= lower_2)) (PreH10 : (lower_2 <= (upper - lower_2))) (PreH11 : (1 <= i)) (PreH12 : (i <= (lower_2 + 1))) (PreH13 : ((0 : Int) <= numerator)) (PreH14 : (numerator < prime)) (PreH15 : ((0 : Int) <= denominator)) (PreH16 : (denominator < prime)) (PreH17 : (DigitProductProgress upper lower_2 prime i numerator denominator)) ,
   ((( &( "inverse" ) )) # Int |->_)
@@ -313,7 +326,7 @@ forall (PreH1 : (i > lower_2)) (PreH2 : (PrimeForLucas prime)) (PreH3 : ((0 : In
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def binomial_digit_mod_prime_safety_wit_19 : Prop :=
+noncomputable def binomial_digit_mod_prime_safety_wit_20 : Prop :=
   forall (upper : Int) (lower : Int) (prime : Int) (lower_2 : Int) (i : Int) (numerator : Int) (denominator : Int) (retval : Int) ,
 forall (PreH1 : (ModularPower denominator (prime - 2) prime retval)) (PreH2 : (i > lower_2)) (PreH3 : (PrimeForLucas prime)) (PreH4 : ((0 : Int) <= lower)) (PreH5 : (lower <= upper)) (PreH6 : (upper < prime)) (PreH7 : (2 <= prime)) (PreH8 : (prime <= 100000)) (PreH9 : (lower_2 = ((min (α := Int)) (lower) ((upper - lower))))) (PreH10 : ((0 : Int) <= lower_2)) (PreH11 : (lower_2 <= (upper - lower_2))) (PreH12 : (1 <= i)) (PreH13 : (i <= (lower_2 + 1))) (PreH14 : ((0 : Int) <= numerator)) (PreH15 : (numerator < prime)) (PreH16 : ((0 : Int) <= denominator)) (PreH17 : (denominator < prime)) (PreH18 : (DigitProductProgress upper lower_2 prime i numerator denominator)) ,
   ((( &( "answer" ) )) # Int64 |->_)
@@ -327,7 +340,7 @@ forall (PreH1 : (ModularPower denominator (prime - 2) prime retval)) (PreH2 : (i
   “ ((numerator * retval) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (numerator * retval)) ”
 
-noncomputable def binomial_digit_mod_prime_safety_wit_20 : Prop :=
+noncomputable def binomial_digit_mod_prime_safety_wit_21 : Prop :=
   forall (upper : Int) (lower : Int) (prime : Int) (lower_2 : Int) (i : Int) (numerator : Int) (denominator : Int) (retval : Int) ,
 forall (PreH1 : (ModularPower denominator (prime - 2) prime retval)) (PreH2 : (i > lower_2)) (PreH3 : (PrimeForLucas prime)) (PreH4 : ((0 : Int) <= lower)) (PreH5 : (lower <= upper)) (PreH6 : (upper < prime)) (PreH7 : (2 <= prime)) (PreH8 : (prime <= 100000)) (PreH9 : (lower_2 = ((min (α := Int)) (lower) ((upper - lower))))) (PreH10 : ((0 : Int) <= lower_2)) (PreH11 : (lower_2 <= (upper - lower_2))) (PreH12 : (1 <= i)) (PreH13 : (i <= (lower_2 + 1))) (PreH14 : ((0 : Int) <= numerator)) (PreH15 : (numerator < prime)) (PreH16 : ((0 : Int) <= denominator)) (PreH17 : (denominator < prime)) (PreH18 : (DigitProductProgress upper lower_2 prime i numerator denominator)) ,
   ((( &( "answer" ) )) # Int64 |-> ((numerator * retval)))
@@ -964,6 +977,7 @@ structure VC_Correct : Type where
   proof_of_binomial_digit_mod_prime_safety_wit_18 : binomial_digit_mod_prime_safety_wit_18
   proof_of_binomial_digit_mod_prime_safety_wit_19 : binomial_digit_mod_prime_safety_wit_19
   proof_of_binomial_digit_mod_prime_safety_wit_20 : binomial_digit_mod_prime_safety_wit_20
+  proof_of_binomial_digit_mod_prime_safety_wit_21 : binomial_digit_mod_prime_safety_wit_21
   proof_of_binomial_digit_mod_prime_partial_solve_wit_1 : binomial_digit_mod_prime_partial_solve_wit_1
   proof_of_lucas_theorem_safety_wit_1 : lucas_theorem_safety_wit_1
   proof_of_lucas_theorem_safety_wit_2 : lucas_theorem_safety_wit_2

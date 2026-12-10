@@ -1,7 +1,6 @@
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Sets.Ensembles.
-Require Export Coq.Lists.List.
-Require Import Psatz.
+From Stdlib Require Import Classical_Prop Ensembles.
+From Stdlib Require Export List.
+From Stdlib Require Import Psatz.
 (* Require Import Coq.omega.Omega. *)
 
 Definition LindenbaumChain {A: Type} (step: nat -> Ensemble A -> Ensemble A) (init: Ensemble A): nat -> Ensemble A :=

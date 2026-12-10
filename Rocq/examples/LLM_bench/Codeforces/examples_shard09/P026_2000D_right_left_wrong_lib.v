@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -90,7 +89,7 @@ Definition GreedyProgress
     OrderedGreedyPairs s l r pairs /\
     score = PairScore a pairs.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma PrefixSumsPrefix_zero__prefix_construction :
   forall a : list Z, PrefixSumsPrefix a (0 :: nil).
 Proof.

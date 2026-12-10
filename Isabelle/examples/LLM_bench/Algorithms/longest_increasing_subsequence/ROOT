@@ -1,0 +1,4 @@
+session QCP_longest_increasing_subsequence = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "AUXLib" "MaxMinLib"
+  theories longest_increasing_subsequence_goal longest_increasing_subsequence_proof_auto longest_increasing_subsequence_proof_manual longest_increasing_subsequence_goal_check

@@ -1,0 +1,6 @@
+session SimpleC_IEEE_Support = Unifysl +
+  options [quick_and_dirty = false, threads = 1, parallel_proofs = 0, timeout = 1800]
+  sessions "IEEE_Floating_Point"
+  theories
+    IEEE754Compat_Core
+    IEEE754Compat_Generic

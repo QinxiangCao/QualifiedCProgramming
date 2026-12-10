@@ -1,5 +1,4 @@
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Relations.Relation_Definitions.
+From Corelib Require Import RelationClasses Relation_Definitions.
 Require Import Logic.lib.Coqlib.
 Require Import Logic.lib.Ensembles_ext.
 Require Import Logic.GeneralLogic.Base.

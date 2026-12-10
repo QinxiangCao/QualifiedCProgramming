@@ -5,7 +5,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.
 Local Open Scope sac.
 
-Lemma proof_of_feasible_safety_wit_12_split_goal_1 : feasible_safety_wit_12_split_goal_1.
+Lemma proof_of_feasible_safety_wit_14_split_goal_1 : feasible_safety_wit_14_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -28,7 +28,7 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_feasible_safety_wit_12_split_goal_2 : feasible_safety_wit_12_split_goal_2.
+Lemma proof_of_feasible_safety_wit_14_split_goal_2 : feasible_safety_wit_14_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -49,14 +49,14 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_feasible_safety_wit_12 : feasible_safety_wit_12.
+Lemma proof_of_feasible_safety_wit_14 : feasible_safety_wit_14.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_feasible_safety_wit_12_split_goal_1.
-  - Goal_apply proof_of_feasible_safety_wit_12_split_goal_2.
+  - Goal_apply proof_of_feasible_safety_wit_14_split_goal_1.
+  - Goal_apply proof_of_feasible_safety_wit_14_split_goal_2.
 Qed.
 
-Lemma proof_of_feasible_safety_wit_18_split_goal_1 : feasible_safety_wit_18_split_goal_1.
+Lemma proof_of_feasible_safety_wit_24_split_goal_1 : feasible_safety_wit_24_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -66,7 +66,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_feasible_safety_wit_18_split_goal_2 : feasible_safety_wit_18_split_goal_2.
+Lemma proof_of_feasible_safety_wit_24_split_goal_2 : feasible_safety_wit_24_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -76,11 +76,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_feasible_safety_wit_18 : feasible_safety_wit_18.
+Lemma proof_of_feasible_safety_wit_24 : feasible_safety_wit_24.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_feasible_safety_wit_18_split_goal_1.
-  - Goal_apply proof_of_feasible_safety_wit_18_split_goal_2.
+  - Goal_apply proof_of_feasible_safety_wit_24_split_goal_1.
+  - Goal_apply proof_of_feasible_safety_wit_24_split_goal_2.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_1_split_goal_1 : feasible_entail_wit_1_split_goal_1.
@@ -660,10 +660,6 @@ Proof.
   rewrite <- Hthreshold. lia.
 Qed.
 
-
-
-
-
 Lemma proof_of_feasible_return_wit_1 : feasible_return_wit_1.
 Proof.
   aggressive_pre_process.
@@ -681,91 +677,41 @@ Proof.
   rewrite <- Hthreshold. lia.
 Qed.
 
-
-
-
-
 Lemma proof_of_feasible_return_wit_2 : feasible_return_wit_2.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_feasible_return_wit_2_split_goal_1.
 Qed.
 
-Lemma proof_of_solver_safety_wit_32_split_goal_1 : solver_safety_wit_32_split_goal_1.
+Lemma proof_of_solver_safety_wit_38_split_goal_1 : solver_safety_wit_38_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: dump_pre_spatial; destruct PreH14 as [[Hk Hkn] [Hn Hrest]]; int_auto.
 Qed.
 
-Lemma proof_of_solver_safety_wit_32_split_goal_2 : solver_safety_wit_32_split_goal_2.
+Lemma proof_of_solver_safety_wit_38_split_goal_2 : solver_safety_wit_38_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: dump_pre_spatial; destruct PreH14 as [[Hk Hkn] [Hn Hrest]]; int_auto.
 Qed.
 
-Lemma proof_of_solver_safety_wit_32 : solver_safety_wit_32.
+Lemma proof_of_solver_safety_wit_38 : solver_safety_wit_38.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_32_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_32_split_goal_2.
-Qed.
-
-Lemma proof_of_solver_safety_wit_33_split_goal_1 : solver_safety_wit_33_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: dump_pre_spatial; destruct PreH14 as [[Hk Hkn] [Hn Hrest]]; int_auto.
-Qed.
-
-Lemma proof_of_solver_safety_wit_33_split_goal_2 : solver_safety_wit_33_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: dump_pre_spatial; destruct PreH14 as [[Hk Hkn] [Hn Hrest]]; int_auto.
-Qed.
-
-Lemma proof_of_solver_safety_wit_33 : solver_safety_wit_33.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_33_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_33_split_goal_2.
-Qed.
-
-Lemma proof_of_solver_safety_wit_37_split_goal_1 : solver_safety_wit_37_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: dump_pre_spatial.
-  all: unfold Pre in PreH15; lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_37_split_goal_2 : solver_safety_wit_37_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: dump_pre_spatial.
-  all: lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_37 : solver_safety_wit_37.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_37_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_37_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_38_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_38_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_safety_wit_39_split_goal_1 : solver_safety_wit_39_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
-  match goal with H : Pre _ _ _ |- _ => destruct H as [_ [Hnmax _]] end.
-  dump_pre_spatial.
-  int_auto.
+  all: dump_pre_spatial; destruct PreH14 as [[Hk Hkn] [Hn Hrest]]; int_auto.
 Qed.
 
 Lemma proof_of_solver_safety_wit_39_split_goal_2 : solver_safety_wit_39_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
-  match goal with H : Pre _ _ _ |- _ => destruct H as [_ [Hnmax _]] end.
-  dump_pre_spatial.
-  int_auto.
+  all: dump_pre_spatial; destruct PreH14 as [[Hk Hkn] [Hn Hrest]]; int_auto.
 Qed.
 
 Lemma proof_of_solver_safety_wit_39 : solver_safety_wit_39.
@@ -775,29 +721,75 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_39_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_41_split_goal_1 : solver_safety_wit_41_split_goal_1.
+Lemma proof_of_solver_safety_wit_43_split_goal_1 : solver_safety_wit_43_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
-  match goal with H : Pre _ _ _ |- _ => destruct H as [_ [Hnmax _]] end.
-  dump_pre_spatial.
-  int_auto.
+  all: dump_pre_spatial.
+  all: unfold Pre in PreH15; lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_41_split_goal_2 : solver_safety_wit_41_split_goal_2.
+Lemma proof_of_solver_safety_wit_43_split_goal_2 : solver_safety_wit_43_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
-  match goal with H : Pre _ _ _ |- _ => destruct H as [_ [Hnmax _]] end.
-  dump_pre_spatial.
-  int_auto.
+  all: dump_pre_spatial.
+  all: lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_41 : solver_safety_wit_41.
+Lemma proof_of_solver_safety_wit_43 : solver_safety_wit_43.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_41_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_41_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_43_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_43_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_45_split_goal_1 : solver_safety_wit_45_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  match goal with H : Pre _ _ _ |- _ => destruct H as [_ [Hnmax _]] end.
+  dump_pre_spatial.
+  int_auto.
+Qed.
+
+Lemma proof_of_solver_safety_wit_45_split_goal_2 : solver_safety_wit_45_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  match goal with H : Pre _ _ _ |- _ => destruct H as [_ [Hnmax _]] end.
+  dump_pre_spatial.
+  int_auto.
+Qed.
+
+Lemma proof_of_solver_safety_wit_45 : solver_safety_wit_45.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_45_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_45_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_47_split_goal_1 : solver_safety_wit_47_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  match goal with H : Pre _ _ _ |- _ => destruct H as [_ [Hnmax _]] end.
+  dump_pre_spatial.
+  int_auto.
+Qed.
+
+Lemma proof_of_solver_safety_wit_47_split_goal_2 : solver_safety_wit_47_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (midpoint_bounds__solver_search_transitions lo hi ltac:(lia) ltac:(lia)) as Hmid.
+  match goal with H : Pre _ _ _ |- _ => destruct H as [_ [Hnmax _]] end.
+  dump_pre_spatial.
+  int_auto.
+Qed.
+
+Lemma proof_of_solver_safety_wit_47 : solver_safety_wit_47.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_47_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_47_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.

@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -49,9 +48,7 @@ Definition SearchState
     Spec m a out /\
     ((lo <= out <= hi) \/ out = ans).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.ZArith.Zwf.
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import Lia Zwf Classical_Prop.
 Lemma Znth_app_left__feasible_prefix :
   forall (l1 l2 : list Z) (d i : Z),
     0 <= i < Zlength l1 ->

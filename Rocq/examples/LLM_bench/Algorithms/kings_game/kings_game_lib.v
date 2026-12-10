@@ -1,6 +1,4 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.ZArith.ZArith.
+From Stdlib Require Import List Permutation ZArith.
 From AUXLib Require Import ListLib.
 From MaxMinLib Require Import MaxMin Interface.
 
@@ -140,7 +138,7 @@ Definition BubbleScanFacts
       (Znth k ps default_minister)
       (Znth j ps default_minister).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma minister_flatten_Zlength__flat_bubble :
   forall ps,
     Zlength (minister_flatten ps) = 2 * Zlength ps.

@@ -1,35 +1,28 @@
 # Rocq 库
 
-本目录已同步到 QCP **2.2.0 正式版**。迁移说明见
-[V2.2.0 Proof Porting Guide](../Version_Log/V2-2-0.md)。从 2.2.0 开始，
-GitHub 不再提供 QCP binary；生成 VC 前请按[下载与校验说明](../docs/binaries.md)
-安装对应版本。编译已提交的 `.v` 文件仍使用下述 Coq/Dune 环境。
-
 使用 VS Code 时，请打开仓库根目录，以使用根目录的 `_CoqProject` 配置；不要单独打开 `Rocq/`。
 
-## 一、支持的 Coq 版本
+## 一、支持的 Rocq 版本
 
-本目录使用 **Coq 8.20.1** 测试，推荐 OCaml 4.14.1。Coq 8.20.1 已属于 Rocq project，但早于命令行
-重命名，因此预期 executable 仍为 `coqc`、`coqtop` 和 `coqdep`。Rocq 9.x 目前不能直接替代本仓库要求
-的版本。
-
-在仓库层面，Rocq/Coq 与 Lean 是两个可选证明后端。安装两者前先阅读
-[`../README.md`](../README.md#getting-started)。
+支持 **Rocq 9.1.0**（Stdlib 9.0.0、Dune 3.21.0），推荐 OCaml 4.14.2。Linux 和 macOS
+使用 opam 环境，Windows 使用 Rocq Platform 2026.07.0 的签名安装包。
+切换 Rocq 版本时应重新编译 `.vo`。
 
 ## 二、环境准备
 
 安装与 PATH 配置见对应平台文档：
-[`Windows`](../docs/windows-setup.md)、
-[`Linux`](../docs/linux-setup.md) 与
-[`macOS`](../docs/macos-setup.md)。
+[Windows](../docs/windows-setup.md)、[Linux](../docs/linux-setup.md) 与
+[macOS](../docs/macos-setup.md)。各证明后端的入口见[仓库 README](../README.md)。
 
 ## 三、编译方式
 
-目前推荐使用 **dune** 构建，在仓库根目录运行：
+在仓库根目录先编译核心库。Windows PowerShell 用户请将下列命令中的 `dune` 换成 `.\dune.cmd`。
 
 ```bash
-dune build -j4 Rocq/
+dune build Rocq/Verification/VCPrelude.vo -j4
 ```
+
+编译单个示例时，将目标替换为对应的 `.vo` 路径。全量构建运行 `dune build -j4`。
 
 以下内容仅介绍保留的 **legacy Make** 用法。Make 命令也从仓库根目录执行，使用 `-C Rocq`
 进入构建目录。

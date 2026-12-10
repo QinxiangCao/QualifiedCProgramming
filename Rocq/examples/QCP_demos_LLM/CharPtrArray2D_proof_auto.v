@@ -117,10 +117,19 @@ Proof. Admitted.
 Lemma proof_of_check_dict_case_safety_wit_38 : check_dict_case_safety_wit_38.
 Proof. Admitted.
 
-Lemma proof_of_check_dict_case_safety_wit_41 : check_dict_case_safety_wit_41.
+Lemma proof_of_check_dict_case_safety_wit_40 : check_dict_case_safety_wit_40.
 Proof. Admitted.
 
 Lemma proof_of_check_dict_case_safety_wit_42 : check_dict_case_safety_wit_42.
+Proof. Admitted.
+
+Lemma proof_of_check_dict_case_safety_wit_43 : check_dict_case_safety_wit_43.
+Proof. Admitted.
+
+Lemma proof_of_check_dict_case_safety_wit_44 : check_dict_case_safety_wit_44.
+Proof. Admitted.
+
+Lemma proof_of_check_dict_case_safety_wit_45 : check_dict_case_safety_wit_45.
 Proof. Admitted.
 
 Lemma proof_of_check_dict_case_entail_wit_1 : check_dict_case_entail_wit_1.

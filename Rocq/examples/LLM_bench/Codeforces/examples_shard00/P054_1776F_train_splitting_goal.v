@@ -3,6 +3,81 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (_ : Inhabited (Z * Z)),
+ALL (e: (@list (Z * Z))),
+ALL (u_data: (@list Z)),
+ALL (v_data: (@list Z)),
+HoareFun ([i32; i32;  * i32;  * i32;  * i32], i32)%ctype
+  (fun '((_ as n), ((_ as m), ((_ as u), ((_ as v), (_ as colors))))) =>
+  (“ (3 <= n) ”
+  &&  “ (n <= 50) ”
+  &&  “ ((n - 1 ) <= ((@Zlength (Z * Z)) (e))) ”
+  &&  “ (((@Zlength (Z * Z)) (e)) <= 1225) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (Z * Z)) (e)))) -> (((0 <= ((@fst Z Z) ((Znth i e inhabitant)))) /\ (((@fst Z Z) ((Znth i e inhabitant))) < n)) /\ ((0 <= ((@snd Z Z) ((Znth i e inhabitant)))) /\ (((@snd Z Z) ((Znth i e inhabitant))) < n)))) ”
+  &&  “ (Pre n e ) ”
+  &&  “ (m = ((@Zlength (Z * Z)) (e))) ”
+  &&  “ (((@Zlength Z) (u_data)) = m) ”
+  &&  “ (((@Zlength Z) (v_data)) = m) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < m)) -> (((Znth i u_data 0) = ((@fst Z Z) ((Znth i e inhabitant)))) /\ ((Znth i v_data 0) = ((@snd Z Z) ((Znth i e inhabitant)))))) ”
+  &&  (IntArray.full u m u_data )
+  **  (IntArray.full v m v_data )
+  **  (IntArray.undef_full colors m )))
+  (fun '((_ as n), ((_ as m), ((_ as u), ((_ as v), (_ as colors))))) retval =>
+  (EX (color_count: Z)  (result: (@list Z)) ,
+  “ (Spec n e ((@pair Z (@list Z)) (color_count) (result)) ) ”
+  &&  “ (retval = color_count) ”
+  &&  (IntArray.full u m u_data )
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full colors m result )))
+  F.
+End solver.
+Module free.
+Definition free_int : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (EX (values: (@list Z))  (cap: Z) ,
+  (IntArray.full ptr cap values )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+End free.
+Module calloc.
+Definition calloc_int : naive_C_Rules.Spec ([u32; u32],  * void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([u32; u32],  * void)%ctype
+  (fun '((_ as nmemb), (_ as size)) =>
+  (“ (0 <= cap) ”
+  &&  “ (nmemb = cap) ”
+  &&  “ (size = sizeof(INT)) ”
+  &&  emp))
+  (fun '((_ as nmemb), (_ as size)) retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.full retval cap ((@repeat_Z Z) (0) (cap)) )))
+  F.
+End calloc.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module free.
+Definition free_int : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_int.
+End free.
+Module calloc.
+Definition calloc_int : Assertion :=
+  func_ptr_spec ( &( "calloc" ) ) Specs.calloc.calloc_int.
+End calloc.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -42,6 +117,24 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
 .
 
 Definition solver_safety_wit_3 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < m)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees )) (PreH15 : forall (x : Z), (((0 <= x) /\ (x < n)) -> ((0 <= (Znth x degrees 0)) /\ ((Znth x degrees 0) <= (2 * i ))))),
+  (IntArray.full deg n degrees )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full v m v_data )
+  **  (IntArray.undef_full colors m )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_4 :=
 (
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < m)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees )) (PreH15 : forall (x : Z), (((0 <= x) /\ (x < n)) -> ((0 <= (Znth x degrees 0)) /\ ((Znth x degrees 0) <= (2 * i ))))),
   (IntArray.full deg n ((@replace_Znth Z) ((Znth i u_data 0)) (((Znth (Znth i u_data 0) degrees 0) + 1 )) (degrees)) )
@@ -77,7 +170,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= ((Znth (Znth i v_data 0) ((@replace_Znth Z) ((Znth i u_data 0)) (((Znth (Znth i u_data 0) degrees 0) + 1 )) (degrees)) 0) + 1 )) ”
 ).
 
-Definition solver_safety_wit_3_split_goal_1 :=
+Definition solver_safety_wit_4_split_goal_1 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < m)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees )) (PreH15 : forall (x : Z), (((0 <= x) /\ (x < n)) -> ((0 <= (Znth x degrees 0)) /\ ((Znth x degrees 0) <= (2 * i ))))),
   (IntArray.full deg n ((@replace_Znth Z) ((Znth i u_data 0)) (((Znth (Znth i u_data 0) degrees 0) + 1 )) (degrees)) )
   **  (IntArray.full v m v_data )
@@ -94,7 +187,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   “ (((Znth (Znth i v_data 0) ((@replace_Znth Z) ((Znth i u_data 0)) (((Znth (Znth i u_data 0) degrees 0) + 1 )) (degrees)) 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_3_split_goal_2 :=
+Definition solver_safety_wit_4_split_goal_2 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < m)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees )) (PreH15 : forall (x : Z), (((0 <= x) /\ (x < n)) -> ((0 <= (Znth x degrees 0)) /\ ((Znth x degrees 0) <= (2 * i ))))),
   (IntArray.full deg n ((@replace_Znth Z) ((Znth i u_data 0)) (((Znth (Znth i u_data 0) degrees 0) + 1 )) (degrees)) )
   **  (IntArray.full v m v_data )
@@ -111,7 +204,25 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   “ ((INT_MIN) <= ((Znth (Znth i v_data 0) ((@replace_Znth Z) ((Znth i u_data 0)) (((Znth (Znth i u_data 0) degrees 0) + 1 )) (degrees)) 0) + 1 )) ”
 .
 
-Definition solver_safety_wit_4 :=
+Definition solver_safety_wit_5 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < m)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees )) (PreH15 : forall (x : Z), (((0 <= x) /\ (x < n)) -> ((0 <= (Znth x degrees 0)) /\ ((Znth x degrees 0) <= (2 * i ))))),
+  (IntArray.full deg n ((@replace_Znth Z) ((Znth i u_data 0)) (((Znth (Znth i u_data 0) degrees 0) + 1 )) (degrees)) )
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_full colors m )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_6 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < m)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees )) (PreH15 : forall (x : Z), (((0 <= x) /\ (x < n)) -> ((0 <= (Znth x degrees 0)) /\ ((Znth x degrees 0) <= (2 * i ))))),
   (IntArray.full deg n ((@replace_Znth Z) ((Znth i v_data 0)) (((Znth (Znth i v_data 0) ((@replace_Znth Z) ((Znth i u_data 0)) (((Znth (Znth i u_data 0) degrees 0) + 1 )) (degrees)) 0) + 1 )) (((@replace_Znth Z) ((Znth i u_data 0)) (((Znth (Znth i u_data 0) degrees 0) + 1 )) (degrees)))) )
   **  (IntArray.full v m v_data )
@@ -129,7 +240,25 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_5 :=
+Definition solver_safety_wit_7 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < m)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees )) (PreH15 : forall (x : Z), (((0 <= x) /\ (x < n)) -> ((0 <= (Znth x degrees 0)) /\ ((Znth x degrees 0) <= (2 * i ))))),
+  (IntArray.full deg n ((@replace_Znth Z) ((Znth i v_data 0)) (((Znth (Znth i v_data 0) ((@replace_Znth Z) ((Znth i u_data 0)) (((Znth (Znth i u_data 0) degrees 0) + 1 )) (degrees)) 0) + 1 )) (((@replace_Znth Z) ((Znth i u_data 0)) (((Znth (Znth i u_data 0) degrees 0) + 1 )) (degrees)))) )
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_full colors m )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_8 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i >= m)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees )) (PreH15 : forall (x : Z), (((0 <= x) /\ (x < n)) -> ((0 <= (Znth x degrees 0)) /\ ((Znth x degrees 0) <= (2 * i ))))),
   ((( &( "pivot" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -146,7 +275,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition solver_safety_wit_6 :=
+Definition solver_safety_wit_9 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i >= m)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees )) (PreH15 : forall (x : Z), (((0 <= x) /\ (x < n)) -> ((0 <= (Znth x degrees 0)) /\ ((Znth x degrees 0) <= (2 * i ))))),
   ((( &( "pivot" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -164,7 +293,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_10 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i >= m)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (DegreePrefix n e i degrees )) (PreH15 : forall (x : Z), (((0 <= x) /\ (x < n)) -> ((0 <= (Znth x degrees 0)) /\ ((Znth x degrees 0) <= (2 * i ))))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "pivot" ) )) # Int  |-> (-1))
@@ -183,7 +312,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_11 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (pivot: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < n)) (PreH2 : (deg <> 0)) (PreH3 : (pivot = (-1))) (PreH4 : (3 <= n)) (PreH5 : (n <= 50)) (PreH6 : ((n - 1 ) <= m)) (PreH7 : (m <= 1225)) (PreH8 : (m = ((@Zlength (Z * Z)) (e)))) (PreH9 : (((@Zlength Z) (u_data)) = m)) (PreH10 : (((@Zlength Z) (v_data)) = m)) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH12 : (Pre n e )) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (DegreePrefix n e m degrees )) (PreH16 : (PivotPrefix n degrees i )) (PreH17 : forall (x : Z), (((0 <= x) /\ (x < n)) -> ((0 <= (Znth x degrees 0)) /\ ((Znth x degrees 0) <= (n - 1 ))))),
   (IntArray.full deg n degrees )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -202,7 +331,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_12 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (pivot: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < n)) (PreH2 : (deg <> 0)) (PreH3 : (pivot = (-1))) (PreH4 : (3 <= n)) (PreH5 : (n <= 50)) (PreH6 : ((n - 1 ) <= m)) (PreH7 : (m <= 1225)) (PreH8 : (m = ((@Zlength (Z * Z)) (e)))) (PreH9 : (((@Zlength Z) (u_data)) = m)) (PreH10 : (((@Zlength Z) (v_data)) = m)) (PreH11 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH12 : (Pre n e )) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (DegreePrefix n e m degrees )) (PreH16 : (PivotPrefix n degrees i )) (PreH17 : forall (x : Z), (((0 <= x) /\ (x < n)) -> ((0 <= (Znth x degrees 0)) /\ ((Znth x degrees 0) <= (n - 1 ))))),
   (IntArray.full deg n degrees )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -221,7 +350,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_13 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (pivot: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i degrees 0) >= (n - 1 ))) (PreH2 : (i < n)) (PreH3 : (deg <> 0)) (PreH4 : (pivot = (-1))) (PreH5 : (3 <= n)) (PreH6 : (n <= 50)) (PreH7 : ((n - 1 ) <= m)) (PreH8 : (m <= 1225)) (PreH9 : (m = ((@Zlength (Z * Z)) (e)))) (PreH10 : (((@Zlength Z) (u_data)) = m)) (PreH11 : (((@Zlength Z) (v_data)) = m)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH13 : (Pre n e )) (PreH14 : (0 <= i)) (PreH15 : (i <= n)) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotPrefix n degrees i )) (PreH18 : forall (x : Z), (((0 <= x) /\ (x < n)) -> ((0 <= (Znth x degrees 0)) /\ ((Znth x degrees 0) <= (n - 1 ))))),
   (IntArray.full deg n degrees )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -240,7 +369,26 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_14 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (pivot: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i degrees 0) >= (n - 1 ))) (PreH2 : (i < n)) (PreH3 : (deg <> 0)) (PreH4 : (pivot = (-1))) (PreH5 : (3 <= n)) (PreH6 : (n <= 50)) (PreH7 : ((n - 1 ) <= m)) (PreH8 : (m <= 1225)) (PreH9 : (m = ((@Zlength (Z * Z)) (e)))) (PreH10 : (((@Zlength Z) (u_data)) = m)) (PreH11 : (((@Zlength Z) (v_data)) = m)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH13 : (Pre n e )) (PreH14 : (0 <= i)) (PreH15 : (i <= n)) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotPrefix n degrees i )) (PreH18 : forall (x : Z), (((0 <= x) /\ (x < n)) -> ((0 <= (Znth x degrees 0)) /\ ((Znth x degrees 0) <= (n - 1 ))))),
+  (IntArray.full deg n degrees )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full u m u_data )
+  **  (IntArray.full v m v_data )
+  **  (IntArray.undef_full colors m )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_15 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (pivot: Z)  `(Inhabited (Z * Z)) (PreH1 : (deg <> 0)) (PreH2 : (3 <= n)) (PreH3 : (n <= 50)) (PreH4 : ((n - 1 ) <= m)) (PreH5 : (m <= 1225)) (PreH6 : (m = ((@Zlength (Z * Z)) (e)))) (PreH7 : (((@Zlength Z) (u_data)) = m)) (PreH8 : (((@Zlength Z) (v_data)) = m)) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH10 : (Pre n e )) (PreH11 : (DegreePrefix n e m degrees )) (PreH12 : (PivotChoice n degrees pivot )),
   ((( &( "kinds" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -259,7 +407,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_16 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (pivot: Z)  `(Inhabited (Z * Z)) (PreH1 : (pivot >= 0)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (DegreePrefix n e m degrees )) (PreH13 : (PivotChoice n degrees pivot )),
   ((( &( "kinds" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -278,7 +426,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_17 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (pivot: Z)  `(Inhabited (Z * Z)) (PreH1 : (pivot >= 0)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (DegreePrefix n e m degrees )) (PreH13 : (PivotChoice n degrees pivot )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "kinds" ) )) # Int  |-> 2)
@@ -298,7 +446,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_18 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i v_data 0) = pivot)) (PreH2 : ((Znth i u_data 0) <> pivot)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 2)) (PreH6 : (0 <= pivot)) (PreH7 : (pivot < n)) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (PivotColorPrefix e pivot i labels )),
   (IntArray.full v m v_data )
   **  (IntArray.full u m u_data )
@@ -319,7 +467,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_19 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i u_data 0) = pivot)) (PreH2 : (i < m)) (PreH3 : (deg <> 0)) (PreH4 : (kinds = 2)) (PreH5 : (0 <= pivot)) (PreH6 : (pivot < n)) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (PivotColorPrefix e pivot i labels )),
   (IntArray.full u m u_data )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -340,7 +488,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_20 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i v_data 0) <> pivot)) (PreH2 : ((Znth i u_data 0) <> pivot)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 2)) (PreH6 : (0 <= pivot)) (PreH7 : (pivot < n)) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (PivotColorPrefix e pivot i labels )),
   (IntArray.full v m v_data )
   **  (IntArray.full u m u_data )
@@ -361,7 +509,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_21 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i v_data 0) = pivot)) (PreH2 : ((Znth i u_data 0) <> pivot)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 2)) (PreH6 : (0 <= pivot)) (PreH7 : (pivot < n)) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (PivotColorPrefix e pivot i labels )),
   (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (1) ((@nil Z))))) )
   **  (IntArray.undef_seg colors (i + 1 ) m )
@@ -382,7 +530,28 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_22 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i v_data 0) = pivot)) (PreH2 : ((Znth i u_data 0) <> pivot)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 2)) (PreH6 : (0 <= pivot)) (PreH7 : (pivot < n)) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (PivotColorPrefix e pivot i labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg colors (i + 1 ) m )
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full deg n degrees )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_23 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i u_data 0) = pivot)) (PreH2 : (i < m)) (PreH3 : (deg <> 0)) (PreH4 : (kinds = 2)) (PreH5 : (0 <= pivot)) (PreH6 : (pivot < n)) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (PivotColorPrefix e pivot i labels )),
   (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (1) ((@nil Z))))) )
   **  (IntArray.undef_seg colors (i + 1 ) m )
@@ -403,7 +572,28 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_24 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i u_data 0) = pivot)) (PreH2 : (i < m)) (PreH3 : (deg <> 0)) (PreH4 : (kinds = 2)) (PreH5 : (0 <= pivot)) (PreH6 : (pivot < n)) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (PivotColorPrefix e pivot i labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg colors (i + 1 ) m )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full deg n degrees )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_25 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i v_data 0) <> pivot)) (PreH2 : ((Znth i u_data 0) <> pivot)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 2)) (PreH6 : (0 <= pivot)) (PreH7 : (pivot < n)) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (PivotColorPrefix e pivot i labels )),
   (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (2) ((@nil Z))))) )
   **  (IntArray.undef_seg colors (i + 1 ) m )
@@ -424,7 +614,28 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_26 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i v_data 0) <> pivot)) (PreH2 : ((Znth i u_data 0) <> pivot)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 2)) (PreH6 : (0 <= pivot)) (PreH7 : (pivot < n)) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (PivotColorPrefix e pivot i labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (2) ((@nil Z))))) )
+  **  (IntArray.undef_seg colors (i + 1 ) m )
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full deg n degrees )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_27 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (pivot: Z)  `(Inhabited (Z * Z)) (PreH1 : (pivot < 0)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (DegreePrefix n e m degrees )) (PreH13 : (PivotChoice n degrees pivot )),
   ((( &( "kinds" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -443,7 +654,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 3) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_28 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (pivot: Z)  `(Inhabited (Z * Z)) (PreH1 : (pivot < 0)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (DegreePrefix n e m degrees )) (PreH13 : (PivotChoice n degrees pivot )),
   ((( &( "first" ) )) # Int  |->_)
   **  ((( &( "kinds" ) )) # Int  |-> 3)
@@ -463,7 +674,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_29 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (deg: Z) (pivot: Z)  `(Inhabited (Z * Z)) (PreH1 : (pivot < 0)) (PreH2 : (deg <> 0)) (PreH3 : (3 <= n)) (PreH4 : (n <= 50)) (PreH5 : ((n - 1 ) <= m)) (PreH6 : (m <= 1225)) (PreH7 : (m = ((@Zlength (Z * Z)) (e)))) (PreH8 : (((@Zlength Z) (u_data)) = m)) (PreH9 : (((@Zlength Z) (v_data)) = m)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH11 : (Pre n e )) (PreH12 : (DegreePrefix n e m degrees )) (PreH13 : (PivotChoice n degrees pivot )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "first" ) )) # Int  |-> 1)
@@ -484,7 +695,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_30 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < m)) (PreH2 : (deg <> 0)) (PreH3 : (kinds = 3)) (PreH4 : (pivot = (-1))) (PreH5 : (3 <= n)) (PreH6 : (n <= 50)) (PreH7 : ((n - 1 ) <= m)) (PreH8 : (m <= 1225)) (PreH9 : (m = ((@Zlength (Z * Z)) (e)))) (PreH10 : (((@Zlength Z) (u_data)) = m)) (PreH11 : (((@Zlength Z) (v_data)) = m)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH13 : (Pre n e )) (PreH14 : (DegreePrefix n e m degrees )) (PreH15 : (PivotChoice n degrees pivot )) (PreH16 : (0 <= i)) (PreH17 : (i <= m)) (PreH18 : (first = 1)) (PreH19 : (CompleteColorPrefix e i first labels )),
   (IntArray.full u m u_data )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -506,7 +717,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_31 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < m)) (PreH2 : (deg <> 0)) (PreH3 : (kinds = 3)) (PreH4 : (pivot = (-1))) (PreH5 : (3 <= n)) (PreH6 : (n <= 50)) (PreH7 : ((n - 1 ) <= m)) (PreH8 : (m <= 1225)) (PreH9 : (m = ((@Zlength (Z * Z)) (e)))) (PreH10 : (((@Zlength Z) (u_data)) = m)) (PreH11 : (((@Zlength Z) (v_data)) = m)) (PreH12 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH13 : (Pre n e )) (PreH14 : (DegreePrefix n e m degrees )) (PreH15 : (PivotChoice n degrees pivot )) (PreH16 : (0 <= i)) (PreH17 : (i <= m)) (PreH18 : (first = 0)) (PreH19 : (CompleteColorPrefix e i first labels )),
   (IntArray.full u m u_data )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -528,7 +739,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_32 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i u_data 0) <> 0)) (PreH2 : (i < m)) (PreH3 : (deg <> 0)) (PreH4 : (kinds = 3)) (PreH5 : (pivot = (-1))) (PreH6 : (3 <= n)) (PreH7 : (n <= 50)) (PreH8 : ((n - 1 ) <= m)) (PreH9 : (m <= 1225)) (PreH10 : (m = ((@Zlength (Z * Z)) (e)))) (PreH11 : (((@Zlength Z) (u_data)) = m)) (PreH12 : (((@Zlength Z) (v_data)) = m)) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH14 : (Pre n e )) (PreH15 : (DegreePrefix n e m degrees )) (PreH16 : (PivotChoice n degrees pivot )) (PreH17 : (0 <= i)) (PreH18 : (i <= m)) (PreH19 : (first = 0)) (PreH20 : (CompleteColorPrefix e i first labels )),
   (IntArray.full v m v_data )
   **  (IntArray.full u m u_data )
@@ -550,7 +761,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_33 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i u_data 0) <> 0)) (PreH2 : (i < m)) (PreH3 : (deg <> 0)) (PreH4 : (kinds = 3)) (PreH5 : (pivot = (-1))) (PreH6 : (3 <= n)) (PreH7 : (n <= 50)) (PreH8 : ((n - 1 ) <= m)) (PreH9 : (m <= 1225)) (PreH10 : (m = ((@Zlength (Z * Z)) (e)))) (PreH11 : (((@Zlength Z) (u_data)) = m)) (PreH12 : (((@Zlength Z) (v_data)) = m)) (PreH13 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH14 : (Pre n e )) (PreH15 : (DegreePrefix n e m degrees )) (PreH16 : (PivotChoice n degrees pivot )) (PreH17 : (0 <= i)) (PreH18 : (i <= m)) (PreH19 : (first = 1)) (PreH20 : (CompleteColorPrefix e i first labels )),
   (IntArray.full v m v_data )
   **  (IntArray.full u m u_data )
@@ -572,7 +783,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_34 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first <> 0)) (PreH2 : ((Znth i u_data 0) = 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 0)) (PreH21 : (CompleteColorPrefix e i first labels )),
   (IntArray.full u m u_data )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -593,7 +804,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   “ False ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_35 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first = 0)) (PreH2 : ((Znth i u_data 0) = 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 0)) (PreH21 : (CompleteColorPrefix e i first labels )),
   (IntArray.full u m u_data )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -615,7 +826,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_36 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first <> 0)) (PreH2 : ((Znth i u_data 0) = 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels )),
   (IntArray.full u m u_data )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -637,7 +848,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_37 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first = 0)) (PreH2 : ((Znth i u_data 0) = 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels )),
   (IntArray.full u m u_data )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -658,7 +869,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   “ False ”
 .
 
-Definition solver_safety_wit_31 :=
+Definition solver_safety_wit_38 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first <> 0)) (PreH2 : ((Znth i v_data 0) = 0)) (PreH3 : ((Znth i u_data 0) <> 0)) (PreH4 : (i < m)) (PreH5 : (deg <> 0)) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 1)) (PreH22 : (CompleteColorPrefix e i first labels )),
   (IntArray.full v m v_data )
   **  (IntArray.full u m u_data )
@@ -680,7 +891,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_32 :=
+Definition solver_safety_wit_39 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first = 0)) (PreH2 : ((Znth i v_data 0) = 0)) (PreH3 : ((Znth i u_data 0) <> 0)) (PreH4 : (i < m)) (PreH5 : (deg <> 0)) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 1)) (PreH22 : (CompleteColorPrefix e i first labels )),
   (IntArray.full v m v_data )
   **  (IntArray.full u m u_data )
@@ -701,7 +912,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   “ False ”
 .
 
-Definition solver_safety_wit_33 :=
+Definition solver_safety_wit_40 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first <> 0)) (PreH2 : ((Znth i v_data 0) = 0)) (PreH3 : ((Znth i u_data 0) <> 0)) (PreH4 : (i < m)) (PreH5 : (deg <> 0)) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 0)) (PreH22 : (CompleteColorPrefix e i first labels )),
   (IntArray.full v m v_data )
   **  (IntArray.full u m u_data )
@@ -722,7 +933,7 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   “ False ”
 .
 
-Definition solver_safety_wit_34 :=
+Definition solver_safety_wit_41 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first = 0)) (PreH2 : ((Znth i v_data 0) = 0)) (PreH3 : ((Znth i u_data 0) <> 0)) (PreH4 : (i < m)) (PreH5 : (deg <> 0)) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 0)) (PreH22 : (CompleteColorPrefix e i first labels )),
   (IntArray.full v m v_data )
   **  (IntArray.full u m u_data )
@@ -744,163 +955,9 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_35 :=
-forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first = 0)) (PreH2 : ((Znth i u_data 0) = 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 0)) (PreH21 : (CompleteColorPrefix e i first labels )),
-  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (2) ((@nil Z))))) )
-  **  (IntArray.undef_seg colors (i + 1 ) m )
-  **  (IntArray.full u m u_data )
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "u" ) )) # Ptr  |-> u)
-  **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "colors" ) )) # Ptr  |-> colors)
-  **  ((( &( "deg" ) )) # Ptr  |-> deg)
-  **  ((( &( "kinds" ) )) # Int  |-> kinds)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "first" ) )) # Int  |-> first)
-  **  (IntArray.full v m v_data )
-  **  (IntArray.full deg n degrees )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition solver_safety_wit_36 :=
-forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first <> 0)) (PreH2 : ((Znth i u_data 0) = 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels )),
-  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (1) ((@nil Z))))) )
-  **  (IntArray.undef_seg colors (i + 1 ) m )
-  **  (IntArray.full u m u_data )
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "u" ) )) # Ptr  |-> u)
-  **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "colors" ) )) # Ptr  |-> colors)
-  **  ((( &( "deg" ) )) # Ptr  |-> deg)
-  **  ((( &( "kinds" ) )) # Int  |-> kinds)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "first" ) )) # Int  |-> first)
-  **  (IntArray.full v m v_data )
-  **  (IntArray.full deg n degrees )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition solver_safety_wit_37 :=
-forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first <> 0)) (PreH2 : ((Znth i v_data 0) = 0)) (PreH3 : ((Znth i u_data 0) <> 0)) (PreH4 : (i < m)) (PreH5 : (deg <> 0)) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 1)) (PreH22 : (CompleteColorPrefix e i first labels )),
-  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (1) ((@nil Z))))) )
-  **  (IntArray.undef_seg colors (i + 1 ) m )
-  **  (IntArray.full v m v_data )
-  **  (IntArray.full u m u_data )
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "u" ) )) # Ptr  |-> u)
-  **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "colors" ) )) # Ptr  |-> colors)
-  **  ((( &( "deg" ) )) # Ptr  |-> deg)
-  **  ((( &( "kinds" ) )) # Int  |-> kinds)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "first" ) )) # Int  |-> first)
-  **  (IntArray.full deg n degrees )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition solver_safety_wit_38 :=
-forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first = 0)) (PreH2 : ((Znth i v_data 0) = 0)) (PreH3 : ((Znth i u_data 0) <> 0)) (PreH4 : (i < m)) (PreH5 : (deg <> 0)) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 0)) (PreH22 : (CompleteColorPrefix e i first labels )),
-  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (2) ((@nil Z))))) )
-  **  (IntArray.undef_seg colors (i + 1 ) m )
-  **  (IntArray.full v m v_data )
-  **  (IntArray.full u m u_data )
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "u" ) )) # Ptr  |-> u)
-  **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "colors" ) )) # Ptr  |-> colors)
-  **  ((( &( "deg" ) )) # Ptr  |-> deg)
-  **  ((( &( "kinds" ) )) # Int  |-> kinds)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "first" ) )) # Int  |-> first)
-  **  (IntArray.full deg n degrees )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition solver_safety_wit_39 :=
-forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i v_data 0) <> 0)) (PreH2 : ((Znth i u_data 0) <> 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels )),
-  (IntArray.full v m v_data )
-  **  (IntArray.full u m u_data )
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "u" ) )) # Ptr  |-> u)
-  **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "colors" ) )) # Ptr  |-> colors)
-  **  ((( &( "deg" ) )) # Ptr  |-> deg)
-  **  ((( &( "kinds" ) )) # Int  |-> kinds)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "first" ) )) # Int  |-> first)
-  **  (IntArray.seg colors 0 i labels )
-  **  (IntArray.undef_seg colors i m )
-  **  (IntArray.full deg n degrees )
-|--
-  “ (3 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 3) ”
-.
-
-Definition solver_safety_wit_40 :=
-forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i v_data 0) <> 0)) (PreH2 : ((Znth i u_data 0) <> 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 0)) (PreH21 : (CompleteColorPrefix e i first labels )),
-  (IntArray.full v m v_data )
-  **  (IntArray.full u m u_data )
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "u" ) )) # Ptr  |-> u)
-  **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "colors" ) )) # Ptr  |-> colors)
-  **  ((( &( "deg" ) )) # Ptr  |-> deg)
-  **  ((( &( "kinds" ) )) # Int  |-> kinds)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "first" ) )) # Int  |-> first)
-  **  (IntArray.seg colors 0 i labels )
-  **  (IntArray.undef_seg colors i m )
-  **  (IntArray.full deg n degrees )
-|--
-  “ (3 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 3) ”
-.
-
-Definition solver_safety_wit_41 :=
-forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first = 0)) (PreH2 : ((Znth i u_data 0) = 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 0)) (PreH21 : (CompleteColorPrefix e i first labels )),
-  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (2) ((@nil Z))))) )
-  **  (IntArray.undef_seg colors (i + 1 ) m )
-  **  (IntArray.full u m u_data )
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "m" ) )) # Int  |-> m)
-  **  ((( &( "u" ) )) # Ptr  |-> u)
-  **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((( &( "colors" ) )) # Ptr  |-> colors)
-  **  ((( &( "deg" ) )) # Ptr  |-> deg)
-  **  ((( &( "kinds" ) )) # Int  |-> kinds)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "first" ) )) # Int  |-> 0)
-  **  (IntArray.full v m v_data )
-  **  (IntArray.full deg n degrees )
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
 Definition solver_safety_wit_42 :=
-forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first <> 0)) (PreH2 : ((Znth i u_data 0) = 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels )),
-  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (1) ((@nil Z))))) )
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first = 0)) (PreH2 : ((Znth i u_data 0) = 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 0)) (PreH21 : (CompleteColorPrefix e i first labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (2) ((@nil Z))))) )
   **  (IntArray.undef_seg colors (i + 1 ) m )
   **  (IntArray.full u m u_data )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -912,15 +969,213 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   **  ((( &( "kinds" ) )) # Int  |-> kinds)
   **  ((( &( "pivot" ) )) # Int  |-> pivot)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "first" ) )) # Int  |-> 0)
+  **  ((( &( "first" ) )) # Int  |-> first)
   **  (IntArray.full v m v_data )
   **  (IntArray.full deg n degrees )
 |--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_43 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first <> 0)) (PreH2 : ((Znth i u_data 0) = 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg colors (i + 1 ) m )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "first" ) )) # Int  |-> first)
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full deg n degrees )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition solver_safety_wit_44 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first <> 0)) (PreH2 : ((Znth i v_data 0) = 0)) (PreH3 : ((Znth i u_data 0) <> 0)) (PreH4 : (i < m)) (PreH5 : (deg <> 0)) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 1)) (PreH22 : (CompleteColorPrefix e i first labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg colors (i + 1 ) m )
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "first" ) )) # Int  |-> first)
+  **  (IntArray.full deg n degrees )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition solver_safety_wit_45 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first = 0)) (PreH2 : ((Znth i v_data 0) = 0)) (PreH3 : ((Znth i u_data 0) <> 0)) (PreH4 : (i < m)) (PreH5 : (deg <> 0)) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 0)) (PreH22 : (CompleteColorPrefix e i first labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (2) ((@nil Z))))) )
+  **  (IntArray.undef_seg colors (i + 1 ) m )
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "first" ) )) # Int  |-> first)
+  **  (IntArray.full deg n degrees )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition solver_safety_wit_46 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i v_data 0) <> 0)) (PreH2 : ((Znth i u_data 0) <> 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels )),
+  (IntArray.full v m v_data )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "first" ) )) # Int  |-> first)
+  **  (IntArray.seg colors 0 i labels )
+  **  (IntArray.undef_seg colors i m )
+  **  (IntArray.full deg n degrees )
+|--
+  “ (3 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 3) ”
+.
+
+Definition solver_safety_wit_47 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i v_data 0) <> 0)) (PreH2 : ((Znth i u_data 0) <> 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 0)) (PreH21 : (CompleteColorPrefix e i first labels )),
+  (IntArray.full v m v_data )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "first" ) )) # Int  |-> first)
+  **  (IntArray.seg colors 0 i labels )
+  **  (IntArray.undef_seg colors i m )
+  **  (IntArray.full deg n degrees )
+|--
+  “ (3 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 3) ”
+.
+
+Definition solver_safety_wit_48 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first = 0)) (PreH2 : ((Znth i u_data 0) = 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 0)) (PreH21 : (CompleteColorPrefix e i first labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (2) ((@nil Z))))) )
+  **  (IntArray.undef_seg colors (i + 1 ) m )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "first" ) )) # Int  |-> 0)
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full deg n degrees )
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_49 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first = 0)) (PreH2 : ((Znth i u_data 0) = 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 0)) (PreH21 : (CompleteColorPrefix e i first labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (2) ((@nil Z))))) )
+  **  (IntArray.undef_seg colors (i + 1 ) m )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "first" ) )) # Int  |-> 0)
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full deg n degrees )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_50 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first <> 0)) (PreH2 : ((Znth i u_data 0) = 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg colors (i + 1 ) m )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "first" ) )) # Int  |-> 0)
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full deg n degrees )
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_51 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first <> 0)) (PreH2 : ((Znth i u_data 0) = 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg colors (i + 1 ) m )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "first" ) )) # Int  |-> 0)
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full deg n degrees )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_52 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first <> 0)) (PreH2 : ((Znth i v_data 0) = 0)) (PreH3 : ((Znth i u_data 0) <> 0)) (PreH4 : (i < m)) (PreH5 : (deg <> 0)) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 1)) (PreH22 : (CompleteColorPrefix e i first labels )),
   (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (1) ((@nil Z))))) )
   **  (IntArray.undef_seg colors (i + 1 ) m )
@@ -942,7 +1197,29 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_44 :=
+Definition solver_safety_wit_53 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first <> 0)) (PreH2 : ((Znth i v_data 0) = 0)) (PreH3 : ((Znth i u_data 0) <> 0)) (PreH4 : (i < m)) (PreH5 : (deg <> 0)) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 1)) (PreH22 : (CompleteColorPrefix e i first labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg colors (i + 1 ) m )
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "first" ) )) # Int  |-> 0)
+  **  (IntArray.full deg n degrees )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_54 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first = 0)) (PreH2 : ((Znth i v_data 0) = 0)) (PreH3 : ((Znth i u_data 0) <> 0)) (PreH4 : (i < m)) (PreH5 : (deg <> 0)) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 0)) (PreH22 : (CompleteColorPrefix e i first labels )),
   (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (2) ((@nil Z))))) )
   **  (IntArray.undef_seg colors (i + 1 ) m )
@@ -964,7 +1241,29 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_45 :=
+Definition solver_safety_wit_55 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : (first = 0)) (PreH2 : ((Znth i v_data 0) = 0)) (PreH3 : ((Znth i u_data 0) <> 0)) (PreH4 : (i < m)) (PreH5 : (deg <> 0)) (PreH6 : (kinds = 3)) (PreH7 : (pivot = (-1))) (PreH8 : (3 <= n)) (PreH9 : (n <= 50)) (PreH10 : ((n - 1 ) <= m)) (PreH11 : (m <= 1225)) (PreH12 : (m = ((@Zlength (Z * Z)) (e)))) (PreH13 : (((@Zlength Z) (u_data)) = m)) (PreH14 : (((@Zlength Z) (v_data)) = m)) (PreH15 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH16 : (Pre n e )) (PreH17 : (DegreePrefix n e m degrees )) (PreH18 : (PivotChoice n degrees pivot )) (PreH19 : (0 <= i)) (PreH20 : (i <= m)) (PreH21 : (first = 0)) (PreH22 : (CompleteColorPrefix e i first labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (2) ((@nil Z))))) )
+  **  (IntArray.undef_seg colors (i + 1 ) m )
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "first" ) )) # Int  |-> 0)
+  **  (IntArray.full deg n degrees )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_56 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i v_data 0) <> 0)) (PreH2 : ((Znth i u_data 0) <> 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels )),
   (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (3) ((@nil Z))))) )
   **  (IntArray.undef_seg colors (i + 1 ) m )
@@ -986,7 +1285,29 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_46 :=
+Definition solver_safety_wit_57 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i v_data 0) <> 0)) (PreH2 : ((Znth i u_data 0) <> 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 1)) (PreH21 : (CompleteColorPrefix e i first labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (3) ((@nil Z))))) )
+  **  (IntArray.undef_seg colors (i + 1 ) m )
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "first" ) )) # Int  |-> first)
+  **  (IntArray.full deg n degrees )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_58 :=
 forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i v_data 0) <> 0)) (PreH2 : ((Znth i u_data 0) <> 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 0)) (PreH21 : (CompleteColorPrefix e i first labels )),
   (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (3) ((@nil Z))))) )
   **  (IntArray.undef_seg colors (i + 1 ) m )
@@ -1006,6 +1327,28 @@ forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_59 :=
+forall (e: (@list (Z * Z))) (u_data: (@list Z)) (v_data: (@list Z)) (n: Z) (m: Z) (u: Z) (v: Z) (colors: Z) (degrees: (@list Z)) (labels: (@list Z)) (deg: Z) (kinds: Z) (pivot: Z) (i: Z) (first: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth i v_data 0) <> 0)) (PreH2 : ((Znth i u_data 0) <> 0)) (PreH3 : (i < m)) (PreH4 : (deg <> 0)) (PreH5 : (kinds = 3)) (PreH6 : (pivot = (-1))) (PreH7 : (3 <= n)) (PreH8 : (n <= 50)) (PreH9 : ((n - 1 ) <= m)) (PreH10 : (m <= 1225)) (PreH11 : (m = ((@Zlength (Z * Z)) (e)))) (PreH12 : (((@Zlength Z) (u_data)) = m)) (PreH13 : (((@Zlength Z) (v_data)) = m)) (PreH14 : forall (k : Z), (((0 <= k) /\ (k < m)) -> (((((0 <= (Znth k u_data 0)) /\ ((Znth k u_data 0) < n)) /\ ((0 <= (Znth k v_data 0)) /\ ((Znth k v_data 0) < n))) /\ ((Znth k u_data 0) = ((@fst Z Z) ((Znth k e inhabitant))))) /\ ((Znth k v_data 0) = ((@snd Z Z) ((Znth k e inhabitant))))))) (PreH15 : (Pre n e )) (PreH16 : (DegreePrefix n e m degrees )) (PreH17 : (PivotChoice n degrees pivot )) (PreH18 : (0 <= i)) (PreH19 : (i <= m)) (PreH20 : (first = 0)) (PreH21 : (CompleteColorPrefix e i first labels )),
+  (IntArray.seg colors 0 (i + 1 ) ((@app Z) (labels) (((@cons Z) (3) ((@nil Z))))) )
+  **  (IntArray.undef_seg colors (i + 1 ) m )
+  **  (IntArray.full v m v_data )
+  **  (IntArray.full u m u_data )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "colors" ) )) # Ptr  |-> colors)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg)
+  **  ((( &( "kinds" ) )) # Int  |-> kinds)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "first" ) )) # Int  |-> first)
+  **  (IntArray.full deg n degrees )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -2849,6 +3192,19 @@ Axiom proof_of_solver_safety_wit_43 : solver_safety_wit_43.
 Axiom proof_of_solver_safety_wit_44 : solver_safety_wit_44.
 Axiom proof_of_solver_safety_wit_45 : solver_safety_wit_45.
 Axiom proof_of_solver_safety_wit_46 : solver_safety_wit_46.
+Axiom proof_of_solver_safety_wit_47 : solver_safety_wit_47.
+Axiom proof_of_solver_safety_wit_48 : solver_safety_wit_48.
+Axiom proof_of_solver_safety_wit_49 : solver_safety_wit_49.
+Axiom proof_of_solver_safety_wit_50 : solver_safety_wit_50.
+Axiom proof_of_solver_safety_wit_51 : solver_safety_wit_51.
+Axiom proof_of_solver_safety_wit_52 : solver_safety_wit_52.
+Axiom proof_of_solver_safety_wit_53 : solver_safety_wit_53.
+Axiom proof_of_solver_safety_wit_54 : solver_safety_wit_54.
+Axiom proof_of_solver_safety_wit_55 : solver_safety_wit_55.
+Axiom proof_of_solver_safety_wit_56 : solver_safety_wit_56.
+Axiom proof_of_solver_safety_wit_57 : solver_safety_wit_57.
+Axiom proof_of_solver_safety_wit_58 : solver_safety_wit_58.
+Axiom proof_of_solver_safety_wit_59 : solver_safety_wit_59.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

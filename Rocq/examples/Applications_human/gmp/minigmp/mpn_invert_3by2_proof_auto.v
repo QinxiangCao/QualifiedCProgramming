@@ -67,6 +67,27 @@ Proof. Admitted.
 Lemma proof_of_mpn_invert_3by2_safety_wit_21 : mpn_invert_3by2_safety_wit_21.
 Proof. Admitted.
 
+Lemma proof_of_mpn_invert_3by2_safety_wit_22 : mpn_invert_3by2_safety_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_mpn_invert_3by2_safety_wit_23 : mpn_invert_3by2_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_mpn_invert_3by2_safety_wit_24 : mpn_invert_3by2_safety_wit_24.
+Proof. Admitted.
+
+Lemma proof_of_mpn_invert_3by2_safety_wit_25 : mpn_invert_3by2_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_mpn_invert_3by2_safety_wit_26 : mpn_invert_3by2_safety_wit_26.
+Proof. Admitted.
+
+Lemma proof_of_mpn_invert_3by2_safety_wit_27 : mpn_invert_3by2_safety_wit_27.
+Proof. Admitted.
+
+Lemma proof_of_mpn_invert_3by2_safety_wit_28 : mpn_invert_3by2_safety_wit_28.
+Proof. Admitted.
+
 Lemma proof_of_mpn_invert_3by2_entail_wit_7_2 : mpn_invert_3by2_entail_wit_7_2.
 Proof. Admitted.
 

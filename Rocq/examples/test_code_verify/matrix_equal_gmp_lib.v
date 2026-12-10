@@ -1,10 +1,10 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 Import ListNotations.
 Local Open Scope Z_scope.
 Require Export SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib.
 
 
-From Coq Require Import Lia.
+From Stdlib Require Import Lia.
 Lemma flat_mismatch_not_matrix_eq__matrix_results :
   forall la lb rows cols A B k,
     rep_matrix la rows cols A ->

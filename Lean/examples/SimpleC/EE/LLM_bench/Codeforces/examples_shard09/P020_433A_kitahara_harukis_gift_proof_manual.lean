@@ -51,7 +51,7 @@ theorem proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_go
   rw [show sublist 0 0 weights=[] from Zsublist_nil weights 0 0 (by omega)]
   exact ⟨⟨by omega,by omega⟩,rfl⟩
 
-theorem proof_of_solver_safety_wit_4_split_goal_1 : solver_safety_wit_4_split_goal_1 := by
+theorem proof_of_solver_safety_wit_5_split_goal_1 : solver_safety_wit_5_split_goal_1 := by
   intro weights w_pre n_pre i total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   have hw := weight_values_of_explicit_require weights n_pre PreH3 PreH2
   have hh := hw i (by omega)
@@ -61,7 +61,7 @@ theorem proof_of_solver_safety_wit_4_split_goal_1 : solver_safety_wit_4_split_go
   change total+UnitWeight (Znth i weights 0)≤2147483647
   omega
 
-theorem proof_of_solver_safety_wit_4_split_goal_2 : solver_safety_wit_4_split_goal_2 := by
+theorem proof_of_solver_safety_wit_5_split_goal_2 : solver_safety_wit_5_split_goal_2 := by
   intro weights w_pre n_pre i total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   have hw := weight_values_of_explicit_require weights n_pre PreH3 PreH2
   have hh := hw i (by omega)
@@ -225,13 +225,13 @@ theorem proof_of_solver_entail_wit_12_split_goal_5 : solver_entail_wit_12_split_
   rw [quot_half total PreH6]
   omega
 
-theorem proof_of_solver_safety_wit_4 : solver_safety_wit_4 := by
-  unfold solver_safety_wit_4
+theorem proof_of_solver_safety_wit_5 : solver_safety_wit_5 := by
+  unfold solver_safety_wit_5
   right
   intro weights w_pre n_pre i total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   split_pures
-  · exact proof_of_solver_safety_wit_4_split_goal_1 weights w_pre n_pre i total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
-  · exact proof_of_solver_safety_wit_4_split_goal_2 weights w_pre n_pre i total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  · exact proof_of_solver_safety_wit_5_split_goal_1 weights w_pre n_pre i total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  · exact proof_of_solver_safety_wit_5_split_goal_2 weights w_pre n_pre i total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
 
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   unfold solver_entail_wit_1

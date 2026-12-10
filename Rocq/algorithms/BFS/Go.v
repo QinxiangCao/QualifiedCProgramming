@@ -1,8 +1,6 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.EquivDec.
+From Stdlib Require Import List Bool.
+From Corelib Require Import Morphisms RelationClasses.
+From Stdlib Require Import EquivDec.
 Require Import SetsClass.SetsClass.
 From MonadLib.MonadErr Require Import monadesafe_lib MonadErrLoop.
 From TraceLib.MonadErr Require Import TraceLoopErr.

@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -35,7 +33,7 @@ Definition Spec
   (out = [99; 111; 110; 116; 101; 115; 116] /\
    exists current, current <> home /\ ItineraryEndsAt home flights current).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma itinerary_endpoint_parity__return_parity :
   forall (home : list Z) (flights : list (list Z * list Z))
          (current : list Z),

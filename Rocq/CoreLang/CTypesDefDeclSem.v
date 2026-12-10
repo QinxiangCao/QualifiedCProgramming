@@ -1,8 +1,4 @@
-Require Import Coq.Structures.Equalities.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Strings.String.
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
+From Stdlib Require Import Equalities Bool String List ZArith.
 Require Import SimpleC.Common.CTypes.
 Require Import SimpleC.CoreLang.CTypes.
 

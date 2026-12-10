@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -89,8 +88,7 @@ Definition FoldPrefixAlternatingState
       AlternatingLabelPlacement (sublist 0 i s) candidate width ->
       mx - mn <= width).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Lia Ring.
 Lemma Z_land_one_step_parity__alternating_transitions :
   forall x y,
     Z.land x 1 = Z.land y 1 ->

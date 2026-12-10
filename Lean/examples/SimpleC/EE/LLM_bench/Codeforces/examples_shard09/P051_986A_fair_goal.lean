@@ -123,6 +123,24 @@ forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((
 noncomputable def bfs_type_safety_wit_3 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (v : Int) ,
 forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 100000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (n = ((@Zlength Int) (goods)))) (PreH9 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH10 : (AdjBuild n m edges hd nx tlst)) (PreH11 : (NxtRange m nx)) (PreH12 : (ArcToRange n m tlst)) (PreH13 : (1 <= v)) (PreH14 : (v <= (n + 1))) (PreH15 : (((@Zlength Int) (dl)) = 100005)) (PreH16 : forall (w : Int), (((1 <= w) ∧ (w < v)) -> (((@Znth Int) (w) (dl) ((0 : Int))) = (-1)))) ,
+  (intArray.full dist 100005 ((@replace_Znth Int) (v) ((-1)) (dl)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "dist" ) )) # Ptr |-> (dist))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** (intArray.seg a 1 (n + 1) goods)
+  ** (intArray.seg ( &( "head_" ) ) 1 (n + 1) hd)
+  ** (intArray.full ( &( "nxt_" ) ) (2 * m) nx)
+  ** (intArray.full ( &( "to_" ) ) (2 * m) tlst)
+  ** (intArray.undef_full ( &( "queue_" ) ) n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def bfs_type_safety_wit_4 : Prop :=
+  forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (v : Int) ,
+forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 100000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (n = ((@Zlength Int) (goods)))) (PreH9 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH10 : (AdjBuild n m edges hd nx tlst)) (PreH11 : (NxtRange m nx)) (PreH12 : (ArcToRange n m tlst)) (PreH13 : (1 <= v)) (PreH14 : (v <= (n + 1))) (PreH15 : (((@Zlength Int) (dl)) = 100005)) (PreH16 : forall (w : Int), (((1 <= w) ∧ (w < v)) -> (((@Znth Int) (w) (dl) ((0 : Int))) = (-1)))) ,
   ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "c" ) )) # Int |-> (c))
@@ -137,7 +155,7 @@ forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def bfs_type_safety_wit_4 : Prop :=
+noncomputable def bfs_type_safety_wit_5 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (v : Int) ,
 forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 100000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (n = ((@Zlength Int) (goods)))) (PreH9 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH10 : (AdjBuild n m edges hd nx tlst)) (PreH11 : (NxtRange m nx)) (PreH12 : (ArcToRange n m tlst)) (PreH13 : (1 <= v)) (PreH14 : (v <= (n + 1))) (PreH15 : (((@Zlength Int) (dl)) = 100005)) (PreH16 : forall (w : Int), (((1 <= w) ∧ (w < v)) -> (((@Znth Int) (w) (dl) ((0 : Int))) = (-1)))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -155,7 +173,7 @@ forall (PreH1 : (v <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def bfs_type_safety_wit_5 : Prop :=
+noncomputable def bfs_type_safety_wit_6 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (v : Int) ,
 forall (PreH1 : (v > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 100000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (n = ((@Zlength Int) (goods)))) (PreH9 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH10 : (AdjBuild n m edges hd nx tlst)) (PreH11 : (NxtRange m nx)) (PreH12 : (ArcToRange n m tlst)) (PreH13 : (1 <= v)) (PreH14 : (v <= (n + 1))) (PreH15 : (((@Zlength Int) (dl)) = 100005)) (PreH16 : forall (w : Int), (((1 <= w) ∧ (w < v)) -> (((@Znth Int) (w) (dl) ((0 : Int))) = (-1)))) ,
   ((( &( "qt" ) )) # Int |->_)
@@ -174,7 +192,7 @@ forall (PreH1 : (v > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def bfs_type_safety_wit_6 : Prop :=
+noncomputable def bfs_type_safety_wit_7 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (v : Int) ,
 forall (PreH1 : (v > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 100000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (n = ((@Zlength Int) (goods)))) (PreH9 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH10 : (AdjBuild n m edges hd nx tlst)) (PreH11 : (NxtRange m nx)) (PreH12 : (ArcToRange n m tlst)) (PreH13 : (1 <= v)) (PreH14 : (v <= (n + 1))) (PreH15 : (((@Zlength Int) (dl)) = 100005)) (PreH16 : forall (w : Int), (((1 <= w) ∧ (w < v)) -> (((@Znth Int) (w) (dl) ((0 : Int))) = (-1)))) ,
   ((( &( "qh" ) )) # Int |->_)
@@ -192,7 +210,7 @@ forall (PreH1 : (v > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def bfs_type_safety_wit_7 : Prop :=
+noncomputable def bfs_type_safety_wit_8 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (v : Int) ,
 forall (PreH1 : (v > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 100000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (n = ((@Zlength Int) (goods)))) (PreH9 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH10 : (AdjBuild n m edges hd nx tlst)) (PreH11 : (NxtRange m nx)) (PreH12 : (ArcToRange n m tlst)) (PreH13 : (1 <= v)) (PreH14 : (v <= (n + 1))) (PreH15 : (((@Zlength Int) (dl)) = 100005)) (PreH16 : forall (w : Int), (((1 <= w) ∧ (w < v)) -> (((@Znth Int) (w) (dl) ((0 : Int))) = (-1)))) ,
   ((( &( "v" ) )) # Int |->_)
@@ -212,7 +230,7 @@ forall (PreH1 : (v > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def bfs_type_safety_wit_8 : Prop :=
+noncomputable def bfs_type_safety_wit_9 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (v : Int) (qh : Int) (qt : Int) ,
 forall (PreH1 : ((Znth (v - 1) goods (0 : Int)) = c)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (n = ((@Zlength Int) (goods)))) (PreH10 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (AdjBuild n m edges hd nx tlst)) (PreH12 : (NxtRange m nx)) (PreH13 : (ArcToRange n m tlst)) (PreH14 : (1 <= v)) (PreH15 : (v <= (n + 1))) (PreH16 : (qh = (0 : Int))) (PreH17 : ((0 : Int) <= qt)) (PreH18 : (qt = ((@Zlength Int) (Q)))) (PreH19 : (qt <= (v - 1))) (PreH20 : (((@Zlength Int) (dl)) = 100005)) (PreH21 : (BfsInit n goods c Q dl v)) ,
   (intArray.seg a 1 (n + 1) goods)
@@ -233,7 +251,7 @@ forall (PreH1 : ((Znth (v - 1) goods (0 : Int)) = c)) (PreH2 : (v <= n)) (PreH3 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def bfs_type_safety_wit_9 : Prop :=
+noncomputable def bfs_type_safety_wit_10 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (v : Int) (qh : Int) (qt : Int) ,
 forall (PreH1 : ((Znth (v - 1) goods (0 : Int)) = c)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (n = ((@Zlength Int) (goods)))) (PreH10 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (AdjBuild n m edges hd nx tlst)) (PreH12 : (NxtRange m nx)) (PreH13 : (ArcToRange n m tlst)) (PreH14 : (1 <= v)) (PreH15 : (v <= (n + 1))) (PreH16 : (qh = (0 : Int))) (PreH17 : ((0 : Int) <= qt)) (PreH18 : (qt = ((@Zlength Int) (Q)))) (PreH19 : (qt <= (v - 1))) (PreH20 : (((@Zlength Int) (dl)) = 100005)) (PreH21 : (BfsInit n goods c Q dl v)) ,
   (intArray.seg ( &( "queue_" ) ) (0 : Int) (qt + 1) (Q ++ (v :: (@List.nil Int))))
@@ -254,7 +272,7 @@ forall (PreH1 : ((Znth (v - 1) goods (0 : Int)) = c)) (PreH2 : (v <= n)) (PreH3 
   “ ((qt + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (qt + 1)) ”
 
-noncomputable def bfs_type_safety_wit_10 : Prop :=
+noncomputable def bfs_type_safety_wit_11 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (v : Int) (qh : Int) (qt : Int) ,
 forall (PreH1 : ((Znth (v - 1) goods (0 : Int)) = c)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (n = ((@Zlength Int) (goods)))) (PreH10 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (AdjBuild n m edges hd nx tlst)) (PreH12 : (NxtRange m nx)) (PreH13 : (ArcToRange n m tlst)) (PreH14 : (1 <= v)) (PreH15 : (v <= (n + 1))) (PreH16 : (qh = (0 : Int))) (PreH17 : ((0 : Int) <= qt)) (PreH18 : (qt = ((@Zlength Int) (Q)))) (PreH19 : (qt <= (v - 1))) (PreH20 : (((@Zlength Int) (dl)) = 100005)) (PreH21 : (BfsInit n goods c Q dl v)) ,
   (intArray.seg ( &( "queue_" ) ) (0 : Int) (qt + 1) (Q ++ (v :: (@List.nil Int))))
@@ -275,7 +293,7 @@ forall (PreH1 : ((Znth (v - 1) goods (0 : Int)) = c)) (PreH2 : (v <= n)) (PreH3 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def bfs_type_safety_wit_11 : Prop :=
+noncomputable def bfs_type_safety_wit_12 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (v : Int) (qh : Int) (qt : Int) ,
 forall (PreH1 : ((Znth (v - 1) goods (0 : Int)) = c)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (n = ((@Zlength Int) (goods)))) (PreH10 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (AdjBuild n m edges hd nx tlst)) (PreH12 : (NxtRange m nx)) (PreH13 : (ArcToRange n m tlst)) (PreH14 : (1 <= v)) (PreH15 : (v <= (n + 1))) (PreH16 : (qh = (0 : Int))) (PreH17 : ((0 : Int) <= qt)) (PreH18 : (qt = ((@Zlength Int) (Q)))) (PreH19 : (qt <= (v - 1))) (PreH20 : (((@Zlength Int) (dl)) = 100005)) (PreH21 : (BfsInit n goods c Q dl v)) ,
   (intArray.seg ( &( "queue_" ) ) (0 : Int) (qt + 1) (Q ++ (v :: (@List.nil Int))))
@@ -296,7 +314,28 @@ forall (PreH1 : ((Znth (v - 1) goods (0 : Int)) = c)) (PreH2 : (v <= n)) (PreH3 
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
-noncomputable def bfs_type_safety_wit_12 : Prop :=
+noncomputable def bfs_type_safety_wit_13 : Prop :=
+  forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (v : Int) (qh : Int) (qt : Int) ,
+forall (PreH1 : ((Znth (v - 1) goods (0 : Int)) = c)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (n = ((@Zlength Int) (goods)))) (PreH10 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (AdjBuild n m edges hd nx tlst)) (PreH12 : (NxtRange m nx)) (PreH13 : (ArcToRange n m tlst)) (PreH14 : (1 <= v)) (PreH15 : (v <= (n + 1))) (PreH16 : (qh = (0 : Int))) (PreH17 : ((0 : Int) <= qt)) (PreH18 : (qt = ((@Zlength Int) (Q)))) (PreH19 : (qt <= (v - 1))) (PreH20 : (((@Zlength Int) (dl)) = 100005)) (PreH21 : (BfsInit n goods c Q dl v)) ,
+  (intArray.seg ( &( "queue_" ) ) (0 : Int) (qt + 1) (Q ++ (v :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "queue_" ) ) (qt + 1) n)
+  ** (intArray.full dist 100005 ((@replace_Znth Int) (v) ((0 : Int)) (dl)))
+  ** (intArray.seg a 1 (n + 1) goods)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "dist" ) )) # Ptr |-> (dist))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "qh" ) )) # Int |-> (qh))
+  ** ((( &( "qt" ) )) # Int |-> ((qt + 1)))
+  ** (intArray.seg ( &( "head_" ) ) 1 (n + 1) hd)
+  ** (intArray.full ( &( "nxt_" ) ) (2 * m) nx)
+  ** (intArray.full ( &( "to_" ) ) (2 * m) tlst)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def bfs_type_safety_wit_14 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (v : Int) (qh : Int) (qt : Int) ,
 forall (PreH1 : ((Znth (v - 1) goods (0 : Int)) ≠ c)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (n = ((@Zlength Int) (goods)))) (PreH10 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (AdjBuild n m edges hd nx tlst)) (PreH12 : (NxtRange m nx)) (PreH13 : (ArcToRange n m tlst)) (PreH14 : (1 <= v)) (PreH15 : (v <= (n + 1))) (PreH16 : (qh = (0 : Int))) (PreH17 : ((0 : Int) <= qt)) (PreH18 : (qt = ((@Zlength Int) (Q)))) (PreH19 : (qt <= (v - 1))) (PreH20 : (((@Zlength Int) (dl)) = 100005)) (PreH21 : (BfsInit n goods c Q dl v)) ,
   (intArray.seg a 1 (n + 1) goods)
@@ -317,7 +356,28 @@ forall (PreH1 : ((Znth (v - 1) goods (0 : Int)) ≠ c)) (PreH2 : (v <= n)) (PreH
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
 
-noncomputable def bfs_type_safety_wit_13 : Prop :=
+noncomputable def bfs_type_safety_wit_15 : Prop :=
+  forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (v : Int) (qh : Int) (qt : Int) ,
+forall (PreH1 : ((Znth (v - 1) goods (0 : Int)) ≠ c)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (n = ((@Zlength Int) (goods)))) (PreH10 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (AdjBuild n m edges hd nx tlst)) (PreH12 : (NxtRange m nx)) (PreH13 : (ArcToRange n m tlst)) (PreH14 : (1 <= v)) (PreH15 : (v <= (n + 1))) (PreH16 : (qh = (0 : Int))) (PreH17 : ((0 : Int) <= qt)) (PreH18 : (qt = ((@Zlength Int) (Q)))) (PreH19 : (qt <= (v - 1))) (PreH20 : (((@Zlength Int) (dl)) = 100005)) (PreH21 : (BfsInit n goods c Q dl v)) ,
+  (intArray.seg a 1 (n + 1) goods)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "dist" ) )) # Ptr |-> (dist))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "qh" ) )) # Int |-> (qh))
+  ** ((( &( "qt" ) )) # Int |-> (qt))
+  ** (intArray.seg ( &( "head_" ) ) 1 (n + 1) hd)
+  ** (intArray.full ( &( "nxt_" ) ) (2 * m) nx)
+  ** (intArray.full ( &( "to_" ) ) (2 * m) tlst)
+  ** (intArray.seg ( &( "queue_" ) ) (0 : Int) qt Q)
+  ** (intArray.undef_seg ( &( "queue_" ) ) qt n)
+  ** (intArray.full dist 100005 dl)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def bfs_type_safety_wit_16 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (qh : Int) (qt : Int) ,
 forall (PreH1 : (qh < qt)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 100000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (n = ((@Zlength Int) (goods)))) (PreH9 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH10 : (AdjBuild n m edges hd nx tlst)) (PreH11 : (NxtRange m nx)) (PreH12 : (ArcToRange n m tlst)) (PreH13 : ((0 : Int) <= qh)) (PreH14 : (qh <= qt)) (PreH15 : (qt = ((@Zlength Int) (Q)))) (PreH16 : (qt <= n)) (PreH17 : (((@Zlength Int) (dl)) = 100005)) (PreH18 : (BfsCore n edges goods c Q dl)) (PreH19 : (BfsExpanded n edges Q dl qh)) (PreH20 : ((qh < qt) -> (BfsBounded Q dl (((@Znth Int) (((@Znth Int) (qh) (Q) ((0 : Int)))) (dl) ((0 : Int))) + 1)))) ,
   (intArray.seg ( &( "queue_" ) ) (0 : Int) qt Q)
@@ -338,7 +398,7 @@ forall (PreH1 : (qh < qt)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (
   “ ((qh + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (qh + 1)) ”
 
-noncomputable def bfs_type_safety_wit_14 : Prop :=
+noncomputable def bfs_type_safety_wit_17 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (qh : Int) (qt : Int) ,
 forall (PreH1 : (qh < qt)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 100000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (n = ((@Zlength Int) (goods)))) (PreH9 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH10 : (AdjBuild n m edges hd nx tlst)) (PreH11 : (NxtRange m nx)) (PreH12 : (ArcToRange n m tlst)) (PreH13 : ((0 : Int) <= qh)) (PreH14 : (qh <= qt)) (PreH15 : (qt = ((@Zlength Int) (Q)))) (PreH16 : (qt <= n)) (PreH17 : (((@Zlength Int) (dl)) = 100005)) (PreH18 : (BfsCore n edges goods c Q dl)) (PreH19 : (BfsExpanded n edges Q dl qh)) (PreH20 : ((qh < qt) -> (BfsBounded Q dl (((@Znth Int) (((@Znth Int) (qh) (Q) ((0 : Int)))) (dl) ((0 : Int))) + 1)))) ,
   (intArray.seg ( &( "queue_" ) ) (0 : Int) qt Q)
@@ -359,7 +419,7 @@ forall (PreH1 : (qh < qt)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def bfs_type_safety_wit_15 : Prop :=
+noncomputable def bfs_type_safety_wit_18 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (qh : Int) (qt : Int) (u : Int) (e : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= 100000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 100)) (PreH7 : (n = ((@Zlength Int) (goods)))) (PreH8 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH9 : (AdjBuild n m edges hd nx tlst)) (PreH10 : (NxtRange m nx)) (PreH11 : (ArcToRange n m tlst)) (PreH12 : (1 <= qh)) (PreH13 : (qh <= qt)) (PreH14 : (qt = ((@Zlength Int) (Q)))) (PreH15 : (qt <= n)) (PreH16 : (u = ((@Znth Int) ((qh - 1)) (Q) ((0 : Int))))) (PreH17 : (1 <= u)) (PreH18 : (u <= n)) (PreH19 : ((0 : Int) <= ((@Znth Int) (u) (dl) ((0 : Int))))) (PreH20 : (((@Znth Int) (u) (dl) ((0 : Int))) <= (n - 1))) (PreH21 : ((-1) <= e)) (PreH22 : (e < (2 * m))) (PreH23 : (((@Zlength Int) (dl)) = 100005)) (PreH24 : ((e ≠ (-1)) -> ((1 <= ((@Znth Int) (e) (tlst) ((0 : Int)))) ∧ (((@Znth Int) (e) (tlst) ((0 : Int))) <= n)))) (PreH25 : (((e ≠ (-1)) ∧ (((@Znth Int) (((@Znth Int) (e) (tlst) ((0 : Int)))) (dl) ((0 : Int))) < (0 : Int))) -> (qt < n))) (PreH26 : (BfsCore n edges goods c Q dl)) (PreH27 : (BfsExpanded n edges Q dl (qh - 1))) (PreH28 : (BfsBounded Q dl (((@Znth Int) (u) (dl) ((0 : Int))) + 1))) (PreH29 : (BfsScan m edges nx tlst Q dl u e)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -380,7 +440,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : ((0 : Int) <= m)) (Pr
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def bfs_type_safety_wit_16 : Prop :=
+noncomputable def bfs_type_safety_wit_19 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (qh : Int) (qt : Int) (u : Int) (e : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= 100000)) (PreH5 : (1 <= c)) (PreH6 : (c <= 100)) (PreH7 : (n = ((@Zlength Int) (goods)))) (PreH8 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH9 : (AdjBuild n m edges hd nx tlst)) (PreH10 : (NxtRange m nx)) (PreH11 : (ArcToRange n m tlst)) (PreH12 : (1 <= qh)) (PreH13 : (qh <= qt)) (PreH14 : (qt = ((@Zlength Int) (Q)))) (PreH15 : (qt <= n)) (PreH16 : (u = ((@Znth Int) ((qh - 1)) (Q) ((0 : Int))))) (PreH17 : (1 <= u)) (PreH18 : (u <= n)) (PreH19 : ((0 : Int) <= ((@Znth Int) (u) (dl) ((0 : Int))))) (PreH20 : (((@Znth Int) (u) (dl) ((0 : Int))) <= (n - 1))) (PreH21 : ((-1) <= e)) (PreH22 : (e < (2 * m))) (PreH23 : (((@Zlength Int) (dl)) = 100005)) (PreH24 : ((e ≠ (-1)) -> ((1 <= ((@Znth Int) (e) (tlst) ((0 : Int)))) ∧ (((@Znth Int) (e) (tlst) ((0 : Int))) <= n)))) (PreH25 : (((e ≠ (-1)) ∧ (((@Znth Int) (((@Znth Int) (e) (tlst) ((0 : Int)))) (dl) ((0 : Int))) < (0 : Int))) -> (qt < n))) (PreH26 : (BfsCore n edges goods c Q dl)) (PreH27 : (BfsExpanded n edges Q dl (qh - 1))) (PreH28 : (BfsBounded Q dl (((@Znth Int) (u) (dl) ((0 : Int))) + 1))) (PreH29 : (BfsScan m edges nx tlst Q dl u e)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -402,7 +462,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : ((0 : Int) <= m)) (Pr
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def bfs_type_safety_wit_17 : Prop :=
+noncomputable def bfs_type_safety_wit_20 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (qh : Int) (qt : Int) (u : Int) (e : Int) ,
 forall (PreH1 : (e ≠ (-1))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 100000)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (n = ((@Zlength Int) (goods)))) (PreH9 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH10 : (AdjBuild n m edges hd nx tlst)) (PreH11 : (NxtRange m nx)) (PreH12 : (ArcToRange n m tlst)) (PreH13 : (1 <= qh)) (PreH14 : (qh <= qt)) (PreH15 : (qt = ((@Zlength Int) (Q)))) (PreH16 : (qt <= n)) (PreH17 : (u = ((@Znth Int) ((qh - 1)) (Q) ((0 : Int))))) (PreH18 : (1 <= u)) (PreH19 : (u <= n)) (PreH20 : ((0 : Int) <= ((@Znth Int) (u) (dl) ((0 : Int))))) (PreH21 : (((@Znth Int) (u) (dl) ((0 : Int))) <= (n - 1))) (PreH22 : ((-1) <= e)) (PreH23 : (e < (2 * m))) (PreH24 : (((@Zlength Int) (dl)) = 100005)) (PreH25 : ((e ≠ (-1)) -> ((1 <= ((@Znth Int) (e) (tlst) ((0 : Int)))) ∧ (((@Znth Int) (e) (tlst) ((0 : Int))) <= n)))) (PreH26 : (((e ≠ (-1)) ∧ (((@Znth Int) (((@Znth Int) (e) (tlst) ((0 : Int)))) (dl) ((0 : Int))) < (0 : Int))) -> (qt < n))) (PreH27 : (BfsCore n edges goods c Q dl)) (PreH28 : (BfsExpanded n edges Q dl (qh - 1))) (PreH29 : (BfsBounded Q dl (((@Znth Int) (u) (dl) ((0 : Int))) + 1))) (PreH30 : (BfsScan m edges nx tlst Q dl u e)) ,
   (intArray.full dist 100005 dl)
@@ -425,7 +485,7 @@ forall (PreH1 : (e ≠ (-1))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def bfs_type_safety_wit_18 : Prop :=
+noncomputable def bfs_type_safety_wit_21 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (qh : Int) (qt : Int) (u : Int) (e : Int) ,
 forall (PreH1 : ((Znth (Znth e tlst (0 : Int)) dl (0 : Int)) < (0 : Int))) (PreH2 : (e ≠ (-1))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (n = ((@Zlength Int) (goods)))) (PreH10 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (AdjBuild n m edges hd nx tlst)) (PreH12 : (NxtRange m nx)) (PreH13 : (ArcToRange n m tlst)) (PreH14 : (1 <= qh)) (PreH15 : (qh <= qt)) (PreH16 : (qt = ((@Zlength Int) (Q)))) (PreH17 : (qt <= n)) (PreH18 : (u = ((@Znth Int) ((qh - 1)) (Q) ((0 : Int))))) (PreH19 : (1 <= u)) (PreH20 : (u <= n)) (PreH21 : ((0 : Int) <= ((@Znth Int) (u) (dl) ((0 : Int))))) (PreH22 : (((@Znth Int) (u) (dl) ((0 : Int))) <= (n - 1))) (PreH23 : ((-1) <= e)) (PreH24 : (e < (2 * m))) (PreH25 : (((@Zlength Int) (dl)) = 100005)) (PreH26 : ((e ≠ (-1)) -> ((1 <= ((@Znth Int) (e) (tlst) ((0 : Int)))) ∧ (((@Znth Int) (e) (tlst) ((0 : Int))) <= n)))) (PreH27 : (((e ≠ (-1)) ∧ (((@Znth Int) (((@Znth Int) (e) (tlst) ((0 : Int)))) (dl) ((0 : Int))) < (0 : Int))) -> (qt < n))) (PreH28 : (BfsCore n edges goods c Q dl)) (PreH29 : (BfsExpanded n edges Q dl (qh - 1))) (PreH30 : (BfsBounded Q dl (((@Znth Int) (u) (dl) ((0 : Int))) + 1))) (PreH31 : (BfsScan m edges nx tlst Q dl u e)) ,
   (intArray.full dist 100005 dl)
@@ -448,7 +508,7 @@ forall (PreH1 : ((Znth (Znth e tlst (0 : Int)) dl (0 : Int)) < (0 : Int))) (PreH
   “ (((Znth u dl (0 : Int)) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth u dl (0 : Int)) + 1)) ”
 
-noncomputable def bfs_type_safety_wit_19 : Prop :=
+noncomputable def bfs_type_safety_wit_22 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (qh : Int) (qt : Int) (u : Int) (e : Int) ,
 forall (PreH1 : ((Znth (Znth e tlst (0 : Int)) dl (0 : Int)) < (0 : Int))) (PreH2 : (e ≠ (-1))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (n = ((@Zlength Int) (goods)))) (PreH10 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (AdjBuild n m edges hd nx tlst)) (PreH12 : (NxtRange m nx)) (PreH13 : (ArcToRange n m tlst)) (PreH14 : (1 <= qh)) (PreH15 : (qh <= qt)) (PreH16 : (qt = ((@Zlength Int) (Q)))) (PreH17 : (qt <= n)) (PreH18 : (u = ((@Znth Int) ((qh - 1)) (Q) ((0 : Int))))) (PreH19 : (1 <= u)) (PreH20 : (u <= n)) (PreH21 : ((0 : Int) <= ((@Znth Int) (u) (dl) ((0 : Int))))) (PreH22 : (((@Znth Int) (u) (dl) ((0 : Int))) <= (n - 1))) (PreH23 : ((-1) <= e)) (PreH24 : (e < (2 * m))) (PreH25 : (((@Zlength Int) (dl)) = 100005)) (PreH26 : ((e ≠ (-1)) -> ((1 <= ((@Znth Int) (e) (tlst) ((0 : Int)))) ∧ (((@Znth Int) (e) (tlst) ((0 : Int))) <= n)))) (PreH27 : (((e ≠ (-1)) ∧ (((@Znth Int) (((@Znth Int) (e) (tlst) ((0 : Int)))) (dl) ((0 : Int))) < (0 : Int))) -> (qt < n))) (PreH28 : (BfsCore n edges goods c Q dl)) (PreH29 : (BfsExpanded n edges Q dl (qh - 1))) (PreH30 : (BfsBounded Q dl (((@Znth Int) (u) (dl) ((0 : Int))) + 1))) (PreH31 : (BfsScan m edges nx tlst Q dl u e)) ,
   (intArray.full dist 100005 dl)
@@ -471,7 +531,7 @@ forall (PreH1 : ((Znth (Znth e tlst (0 : Int)) dl (0 : Int)) < (0 : Int))) (PreH
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def bfs_type_safety_wit_20 : Prop :=
+noncomputable def bfs_type_safety_wit_23 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (qh : Int) (qt : Int) (u : Int) (e : Int) ,
 forall (PreH1 : ((Znth (Znth e tlst (0 : Int)) dl (0 : Int)) < (0 : Int))) (PreH2 : (e ≠ (-1))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (n = ((@Zlength Int) (goods)))) (PreH10 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (AdjBuild n m edges hd nx tlst)) (PreH12 : (NxtRange m nx)) (PreH13 : (ArcToRange n m tlst)) (PreH14 : (1 <= qh)) (PreH15 : (qh <= qt)) (PreH16 : (qt = ((@Zlength Int) (Q)))) (PreH17 : (qt <= n)) (PreH18 : (u = ((@Znth Int) ((qh - 1)) (Q) ((0 : Int))))) (PreH19 : (1 <= u)) (PreH20 : (u <= n)) (PreH21 : ((0 : Int) <= ((@Znth Int) (u) (dl) ((0 : Int))))) (PreH22 : (((@Znth Int) (u) (dl) ((0 : Int))) <= (n - 1))) (PreH23 : ((-1) <= e)) (PreH24 : (e < (2 * m))) (PreH25 : (((@Zlength Int) (dl)) = 100005)) (PreH26 : ((e ≠ (-1)) -> ((1 <= ((@Znth Int) (e) (tlst) ((0 : Int)))) ∧ (((@Znth Int) (e) (tlst) ((0 : Int))) <= n)))) (PreH27 : (((e ≠ (-1)) ∧ (((@Znth Int) (((@Znth Int) (e) (tlst) ((0 : Int)))) (dl) ((0 : Int))) < (0 : Int))) -> (qt < n))) (PreH28 : (BfsCore n edges goods c Q dl)) (PreH29 : (BfsExpanded n edges Q dl (qh - 1))) (PreH30 : (BfsBounded Q dl (((@Znth Int) (u) (dl) ((0 : Int))) + 1))) (PreH31 : (BfsScan m edges nx tlst Q dl u e)) ,
   (intArray.seg ( &( "queue_" ) ) (0 : Int) (qt + 1) (Q ++ ((Znth e tlst (0 : Int)) :: (@List.nil Int))))
@@ -494,7 +554,7 @@ forall (PreH1 : ((Znth (Znth e tlst (0 : Int)) dl (0 : Int)) < (0 : Int))) (PreH
   “ ((qt + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (qt + 1)) ”
 
-noncomputable def bfs_type_safety_wit_21 : Prop :=
+noncomputable def bfs_type_safety_wit_24 : Prop :=
   forall (m : Int) (edges : (List (Int × Int))) (goods : (List Int)) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (n : Int) (a : Int) (c : Int) (dist : Int) (dl : (List Int)) (Q : (List Int)) (qh : Int) (qt : Int) (u : Int) (e : Int) ,
 forall (PreH1 : ((Znth (Znth e tlst (0 : Int)) dl (0 : Int)) < (0 : Int))) (PreH2 : (e ≠ (-1))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (n = ((@Zlength Int) (goods)))) (PreH10 : (m = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (AdjBuild n m edges hd nx tlst)) (PreH12 : (NxtRange m nx)) (PreH13 : (ArcToRange n m tlst)) (PreH14 : (1 <= qh)) (PreH15 : (qh <= qt)) (PreH16 : (qt = ((@Zlength Int) (Q)))) (PreH17 : (qt <= n)) (PreH18 : (u = ((@Znth Int) ((qh - 1)) (Q) ((0 : Int))))) (PreH19 : (1 <= u)) (PreH20 : (u <= n)) (PreH21 : ((0 : Int) <= ((@Znth Int) (u) (dl) ((0 : Int))))) (PreH22 : (((@Znth Int) (u) (dl) ((0 : Int))) <= (n - 1))) (PreH23 : ((-1) <= e)) (PreH24 : (e < (2 * m))) (PreH25 : (((@Zlength Int) (dl)) = 100005)) (PreH26 : ((e ≠ (-1)) -> ((1 <= ((@Znth Int) (e) (tlst) ((0 : Int)))) ∧ (((@Znth Int) (e) (tlst) ((0 : Int))) <= n)))) (PreH27 : (((e ≠ (-1)) ∧ (((@Znth Int) (((@Znth Int) (e) (tlst) ((0 : Int)))) (dl) ((0 : Int))) < (0 : Int))) -> (qt < n))) (PreH28 : (BfsCore n edges goods c Q dl)) (PreH29 : (BfsExpanded n edges Q dl (qh - 1))) (PreH30 : (BfsBounded Q dl (((@Znth Int) (u) (dl) ((0 : Int))) + 1))) (PreH31 : (BfsScan m edges nx tlst Q dl u e)) ,
   (intArray.seg ( &( "queue_" ) ) (0 : Int) (qt + 1) (Q ++ ((Znth e tlst (0 : Int)) :: (@List.nil Int))))
@@ -2036,6 +2096,35 @@ noncomputable def solver_safety_wit_3 : Prop :=
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
 forall (PreH1 : (v <= n)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= k)) (PreH9 : (k <= 100)) (PreH10 : (k <= n)) (PreH11 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i goods (0 : Int))) ∧ ((Znth i goods (0 : Int)) <= k)))) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((1 <= ((@Prod.fst Int Int) ((Znth i tree_edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth i tree_edges __default))))) ∧ (((@Prod.snd Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) ≠ ((@Prod.snd Int Int) ((Znth i tree_edges __default))))))) (PreH13 : (n = ((@Zlength Int) (goods)))) (PreH14 : (m = ((@Zlength (Int × Int)) (tree_edges)))) (PreH15 : (((@Zlength Int) (edge_u)) = m)) (PreH16 : (((@Zlength Int) (edge_v)) = m)) (PreH17 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((Znth i edge_u (0 : Int)) = ((@Prod.fst Int Int) ((Znth i tree_edges __default)))) ∧ ((Znth i edge_v (0 : Int)) = ((@Prod.snd Int Int) ((Znth i tree_edges __default))))))) (PreH18 : (1 <= v)) (PreH19 : (v <= (n + 1))) (PreH20 : (((@Zlength Int) (hd0)) = (v - 1))) (PreH21 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (v - 1))) -> ((Znth j hd0 (0 : Int)) = (-1)))) (PreH22 : (((@Zlength (List Int)) (dist_before)) = 105)) (PreH23 : forall (cc : Int), ((((0 : Int) <= cc) ∧ (cc < 105)) -> (((@Zlength Int) ((Znth cc dist_before __default_2))) = 100005))) ,
+  (intArray.seg ( &( "head_" ) ) 1 (v + 1) (hd0 ++ ((-1) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "head_" ) ) (v + 1) (n + 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "cost" ) )) # Ptr |-> (cost))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** (intArray.seg a 1 (n + 1) goods)
+  ** (intArray.full eu m edge_u)
+  ** (intArray.full ev m edge_v)
+  ** (int64Array.undef_seg cost 1 (n + 1))
+  ** (intArray.undef_full ( &( "nxt_" ) ) (2 * m))
+  ** (intArray.undef_full ( &( "to_" ) ) (2 * m))
+  ** (intArray.undef_full ( &( "queue_" ) ) n)
+  ** (intArray.undef_full ( &( "tmp_" ) ) k)
+  ** (intArray2.full ( &( "dist_" ) ) 105 100005 dist_before)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_4 : Prop :=
+  forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd0 : (List Int)) (v : Int) ,
+forall (__default : (Int × Int)),
+forall (__default_2 : (List Int)),
+forall (PreH1 : (v <= n)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= k)) (PreH9 : (k <= 100)) (PreH10 : (k <= n)) (PreH11 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i goods (0 : Int))) ∧ ((Znth i goods (0 : Int)) <= k)))) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((1 <= ((@Prod.fst Int Int) ((Znth i tree_edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth i tree_edges __default))))) ∧ (((@Prod.snd Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) ≠ ((@Prod.snd Int Int) ((Znth i tree_edges __default))))))) (PreH13 : (n = ((@Zlength Int) (goods)))) (PreH14 : (m = ((@Zlength (Int × Int)) (tree_edges)))) (PreH15 : (((@Zlength Int) (edge_u)) = m)) (PreH16 : (((@Zlength Int) (edge_v)) = m)) (PreH17 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((Znth i edge_u (0 : Int)) = ((@Prod.fst Int Int) ((Znth i tree_edges __default)))) ∧ ((Znth i edge_v (0 : Int)) = ((@Prod.snd Int Int) ((Znth i tree_edges __default))))))) (PreH18 : (1 <= v)) (PreH19 : (v <= (n + 1))) (PreH20 : (((@Zlength Int) (hd0)) = (v - 1))) (PreH21 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (v - 1))) -> ((Znth j hd0 (0 : Int)) = (-1)))) (PreH22 : (((@Zlength (List Int)) (dist_before)) = 105)) (PreH23 : forall (cc : Int), ((((0 : Int) <= cc) ∧ (cc < 105)) -> (((@Zlength Int) ((Znth cc dist_before __default_2))) = 100005))) ,
   ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int |-> (m))
   ** ((( &( "k" ) )) # Int |-> (k))
@@ -2059,7 +2148,7 @@ forall (PreH1 : (v <= n)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def solver_safety_wit_4 : Prop :=
+noncomputable def solver_safety_wit_5 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd0 : (List Int)) (v : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2088,7 +2177,7 @@ forall (PreH1 : (v <= n)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_6 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd0 : (List Int)) (v : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2117,7 +2206,7 @@ forall (PreH1 : (v > n)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2148,7 +2237,7 @@ forall (PreH1 : (i < m)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
   “ ((2 * i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * i)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2179,7 +2268,7 @@ forall (PreH1 : (i < m)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2210,7 +2299,7 @@ forall (PreH1 : (i < m)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
   “ (((2 * i) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((2 * i) + 1)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2240,37 +2329,6 @@ forall (PreH1 : (i < m)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
 |--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
-
-noncomputable def solver_safety_wit_10 : Prop :=
-  forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (i : Int) ,
-forall (__default : (Int × Int)),
-forall (__default_2 : (List Int)),
-forall (PreH1 : (i < m)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= k)) (PreH9 : (k <= 100)) (PreH10 : (k <= n)) (PreH11 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> ((1 <= (Znth i_2 goods (0 : Int))) ∧ ((Znth i_2 goods (0 : Int)) <= k)))) (PreH12 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < m)) -> (((((1 <= ((@Prod.fst Int Int) ((Znth i_2 tree_edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i_2 tree_edges __default))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))) ∧ (((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))) <= n)) ∧ (((@Prod.fst Int Int) ((Znth i_2 tree_edges __default))) ≠ ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))))) (PreH13 : (n = ((@Zlength Int) (goods)))) (PreH14 : (m = ((@Zlength (Int × Int)) (tree_edges)))) (PreH15 : (((@Zlength Int) (edge_u)) = m)) (PreH16 : (((@Zlength Int) (edge_v)) = m)) (PreH17 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < m)) -> (((Znth i_2 edge_u (0 : Int)) = ((@Prod.fst Int Int) ((Znth i_2 tree_edges __default)))) ∧ ((Znth i_2 edge_v (0 : Int)) = ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))))) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : ((i < m) -> ((((1 <= (Znth i edge_u (0 : Int))) ∧ ((Znth i edge_u (0 : Int)) <= n)) ∧ (1 <= (Znth i edge_v (0 : Int)))) ∧ ((Znth i edge_v (0 : Int)) <= n)))) (PreH21 : (((@Zlength Int) (hd)) = n)) (PreH22 : (((@Zlength Int) (nx)) = (2 * i))) (PreH23 : (((@Zlength Int) (tlst)) = (2 * i))) (PreH24 : (AdjBuild n i tree_edges hd nx tlst)) (PreH25 : (NxtRange i nx)) (PreH26 : (ArcToRange n i tlst)) (PreH27 : (((@Zlength (List Int)) (dist_before)) = 105)) (PreH28 : forall (cc : Int), ((((0 : Int) <= cc) ∧ (cc < 105)) -> (((@Zlength Int) ((Znth cc dist_before __default_2))) = 100005))) ,
-  (intArray.seg ( &( "to_" ) ) (0 : Int) (((2 * i) + 1) + 1) ((tlst ++ ((Znth i edge_v (0 : Int)) :: (@List.nil Int))) ++ ((Znth i edge_u (0 : Int)) :: (@List.nil Int))))
-  ** (intArray.undef_seg ( &( "to_" ) ) (((2 * i) + 1) + 1) (2 * m))
-  ** (intArray.full eu m edge_u)
-  ** (intArray.seg ( &( "head_" ) ) 1 (n + 1) ((@replace_Znth Int) (((Znth i edge_u (0 : Int)) - 1)) ((2 * i)) (hd)))
-  ** (intArray.seg ( &( "nxt_" ) ) (0 : Int) ((2 * i) + 1) (nx ++ ((Znth ((Znth i edge_u (0 : Int)) - 1) hd (0 : Int)) :: (@List.nil Int))))
-  ** (intArray.undef_seg ( &( "nxt_" ) ) ((2 * i) + 1) (2 * m))
-  ** (intArray.full ev m edge_v)
-  ** ((( &( "e" ) )) # Int |-> ((2 * i)))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "s" ) )) # Int |-> (s))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "eu" ) )) # Ptr |-> (eu))
-  ** ((( &( "ev" ) )) # Ptr |-> (ev))
-  ** ((( &( "cost" ) )) # Ptr |-> (cost))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (intArray.seg a 1 (n + 1) goods)
-  ** (int64Array.undef_seg cost 1 (n + 1))
-  ** (intArray.undef_full ( &( "queue_" ) ) n)
-  ** (intArray.undef_full ( &( "tmp_" ) ) k)
-  ** (intArray2.full ( &( "dist_" ) ) 105 100005 dist_before)
-|--
-  “ (((2 * i) + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((2 * i) + 1)) ”
 
 noncomputable def solver_safety_wit_11 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (i : Int) ,
@@ -2300,10 +2358,41 @@ forall (PreH1 : (i < m)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
   ** (intArray.undef_full ( &( "tmp_" ) ) k)
   ** (intArray2.full ( &( "dist_" ) ) 105 100005 dist_before)
 |--
+  “ (((2 * i) + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((2 * i) + 1)) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
+  forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (i : Int) ,
+forall (__default : (Int × Int)),
+forall (__default_2 : (List Int)),
+forall (PreH1 : (i < m)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= k)) (PreH9 : (k <= 100)) (PreH10 : (k <= n)) (PreH11 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> ((1 <= (Znth i_2 goods (0 : Int))) ∧ ((Znth i_2 goods (0 : Int)) <= k)))) (PreH12 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < m)) -> (((((1 <= ((@Prod.fst Int Int) ((Znth i_2 tree_edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i_2 tree_edges __default))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))) ∧ (((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))) <= n)) ∧ (((@Prod.fst Int Int) ((Znth i_2 tree_edges __default))) ≠ ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))))) (PreH13 : (n = ((@Zlength Int) (goods)))) (PreH14 : (m = ((@Zlength (Int × Int)) (tree_edges)))) (PreH15 : (((@Zlength Int) (edge_u)) = m)) (PreH16 : (((@Zlength Int) (edge_v)) = m)) (PreH17 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < m)) -> (((Znth i_2 edge_u (0 : Int)) = ((@Prod.fst Int Int) ((Znth i_2 tree_edges __default)))) ∧ ((Znth i_2 edge_v (0 : Int)) = ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))))) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : ((i < m) -> ((((1 <= (Znth i edge_u (0 : Int))) ∧ ((Znth i edge_u (0 : Int)) <= n)) ∧ (1 <= (Znth i edge_v (0 : Int)))) ∧ ((Znth i edge_v (0 : Int)) <= n)))) (PreH21 : (((@Zlength Int) (hd)) = n)) (PreH22 : (((@Zlength Int) (nx)) = (2 * i))) (PreH23 : (((@Zlength Int) (tlst)) = (2 * i))) (PreH24 : (AdjBuild n i tree_edges hd nx tlst)) (PreH25 : (NxtRange i nx)) (PreH26 : (ArcToRange n i tlst)) (PreH27 : (((@Zlength (List Int)) (dist_before)) = 105)) (PreH28 : forall (cc : Int), ((((0 : Int) <= cc) ∧ (cc < 105)) -> (((@Zlength Int) ((Znth cc dist_before __default_2))) = 100005))) ,
+  (intArray.seg ( &( "to_" ) ) (0 : Int) (((2 * i) + 1) + 1) ((tlst ++ ((Znth i edge_v (0 : Int)) :: (@List.nil Int))) ++ ((Znth i edge_u (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "to_" ) ) (((2 * i) + 1) + 1) (2 * m))
+  ** (intArray.full eu m edge_u)
+  ** (intArray.seg ( &( "head_" ) ) 1 (n + 1) ((@replace_Znth Int) (((Znth i edge_u (0 : Int)) - 1)) ((2 * i)) (hd)))
+  ** (intArray.seg ( &( "nxt_" ) ) (0 : Int) ((2 * i) + 1) (nx ++ ((Znth ((Znth i edge_u (0 : Int)) - 1) hd (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "nxt_" ) ) ((2 * i) + 1) (2 * m))
+  ** (intArray.full ev m edge_v)
+  ** ((( &( "e" ) )) # Int |-> ((2 * i)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "cost" ) )) # Ptr |-> (cost))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg a 1 (n + 1) goods)
+  ** (int64Array.undef_seg cost 1 (n + 1))
+  ** (intArray.undef_full ( &( "queue_" ) ) n)
+  ** (intArray.undef_full ( &( "tmp_" ) ) k)
+  ** (intArray2.full ( &( "dist_" ) ) 105 100005 dist_before)
+|--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2334,7 +2423,7 @@ forall (PreH1 : (i < m)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
   “ (((2 * i) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((2 * i) + 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2365,7 +2454,7 @@ forall (PreH1 : (i < m)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2395,7 +2484,37 @@ forall (PreH1 : (i < m)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (i : Int) ,
+forall (__default : (Int × Int)),
+forall (__default_2 : (List Int)),
+forall (PreH1 : (i < m)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= k)) (PreH9 : (k <= 100)) (PreH10 : (k <= n)) (PreH11 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> ((1 <= (Znth i_2 goods (0 : Int))) ∧ ((Znth i_2 goods (0 : Int)) <= k)))) (PreH12 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < m)) -> (((((1 <= ((@Prod.fst Int Int) ((Znth i_2 tree_edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i_2 tree_edges __default))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))) ∧ (((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))) <= n)) ∧ (((@Prod.fst Int Int) ((Znth i_2 tree_edges __default))) ≠ ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))))) (PreH13 : (n = ((@Zlength Int) (goods)))) (PreH14 : (m = ((@Zlength (Int × Int)) (tree_edges)))) (PreH15 : (((@Zlength Int) (edge_u)) = m)) (PreH16 : (((@Zlength Int) (edge_v)) = m)) (PreH17 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < m)) -> (((Znth i_2 edge_u (0 : Int)) = ((@Prod.fst Int Int) ((Znth i_2 tree_edges __default)))) ∧ ((Znth i_2 edge_v (0 : Int)) = ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))))) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= m)) (PreH20 : ((i < m) -> ((((1 <= (Znth i edge_u (0 : Int))) ∧ ((Znth i edge_u (0 : Int)) <= n)) ∧ (1 <= (Znth i edge_v (0 : Int)))) ∧ ((Znth i edge_v (0 : Int)) <= n)))) (PreH21 : (((@Zlength Int) (hd)) = n)) (PreH22 : (((@Zlength Int) (nx)) = (2 * i))) (PreH23 : (((@Zlength Int) (tlst)) = (2 * i))) (PreH24 : (AdjBuild n i tree_edges hd nx tlst)) (PreH25 : (NxtRange i nx)) (PreH26 : (ArcToRange n i tlst)) (PreH27 : (((@Zlength (List Int)) (dist_before)) = 105)) (PreH28 : forall (cc : Int), ((((0 : Int) <= cc) ∧ (cc < 105)) -> (((@Zlength Int) ((Znth cc dist_before __default_2))) = 100005))) ,
+  (intArray.seg ( &( "head_" ) ) 1 (n + 1) ((@replace_Znth Int) (((Znth i edge_v (0 : Int)) - 1)) (((2 * i) + 1)) (((@replace_Znth Int) (((Znth i edge_u (0 : Int)) - 1)) ((2 * i)) (hd)))))
+  ** (intArray.full ev m edge_v)
+  ** (intArray.seg ( &( "nxt_" ) ) (0 : Int) (((2 * i) + 1) + 1) ((nx ++ ((Znth ((Znth i edge_u (0 : Int)) - 1) hd (0 : Int)) :: (@List.nil Int))) ++ ((Znth ((Znth i edge_v (0 : Int)) - 1) ((@replace_Znth Int) (((Znth i edge_u (0 : Int)) - 1)) ((2 * i)) (hd)) (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "nxt_" ) ) (((2 * i) + 1) + 1) (2 * m))
+  ** (intArray.seg ( &( "to_" ) ) (0 : Int) (((2 * i) + 1) + 1) ((tlst ++ ((Znth i edge_v (0 : Int)) :: (@List.nil Int))) ++ ((Znth i edge_u (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "to_" ) ) (((2 * i) + 1) + 1) (2 * m))
+  ** (intArray.full eu m edge_u)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "cost" ) )) # Ptr |-> (cost))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.seg a 1 (n + 1) goods)
+  ** (int64Array.undef_seg cost 1 (n + 1))
+  ** (intArray.undef_full ( &( "queue_" ) ) n)
+  ** (intArray.undef_full ( &( "tmp_" ) ) k)
+  ** (intArray2.full ( &( "dist_" ) ) 105 100005 dist_before)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2425,7 +2544,7 @@ forall (PreH1 : (i >= m)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (c : Int) (dist_after : (List Int)) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2454,7 +2573,36 @@ forall (PreH1 : (((@Zlength Int) (dist_after)) = 100005)) (PreH2 : (BfsRowResult
   “ ((c + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c + 1)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (c : Int) (dist_after : (List Int)) ,
+forall (__default : (Int × Int)),
+forall (__default_2 : (List Int)),
+forall (PreH1 : (((@Zlength Int) (dist_after)) = 100005)) (PreH2 : (BfsRowResult n tree_edges goods c dist_after)) (PreH3 : (Pre k s tree_edges goods)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : ((0 : Int) <= m)) (PreH7 : (m <= 100000)) (PreH8 : (1 <= s)) (PreH9 : (s <= k)) (PreH10 : (k <= 100)) (PreH11 : (k <= n)) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i goods (0 : Int))) ∧ ((Znth i goods (0 : Int)) <= k)))) (PreH13 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((1 <= ((@Prod.fst Int Int) ((Znth i tree_edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth i tree_edges __default))))) ∧ (((@Prod.snd Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) ≠ ((@Prod.snd Int Int) ((Znth i tree_edges __default))))))) (PreH14 : (n = ((@Zlength Int) (goods)))) (PreH15 : (m = ((@Zlength (Int × Int)) (tree_edges)))) (PreH16 : (((@Zlength Int) (edge_u)) = m)) (PreH17 : (((@Zlength Int) (edge_v)) = m)) (PreH18 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((Znth i edge_u (0 : Int)) = ((@Prod.fst Int Int) ((Znth i tree_edges __default)))) ∧ ((Znth i edge_v (0 : Int)) = ((@Prod.snd Int Int) ((Znth i tree_edges __default))))))) (PreH19 : (1 <= c)) (PreH20 : (c <= k)) (PreH21 : (((@Zlength Int) (hd)) = n)) (PreH22 : (((@Zlength Int) (nx)) = (2 * m))) (PreH23 : (((@Zlength Int) (tlst)) = (2 * m))) (PreH24 : (AdjBuild n m tree_edges hd nx tlst)) (PreH25 : (NxtRange m nx)) (PreH26 : (ArcToRange n m tlst)) (PreH27 : (((@Zlength (List Int)) (rows)) = 105)) (PreH28 : forall (cc : Int), ((((0 : Int) <= cc) ∧ (cc < 105)) -> (((@Zlength Int) ((Znth cc rows __default_2))) = 100005))) (PreH29 : (BfsRows n tree_edges goods rows c)) ,
+  (intArray.seg a 1 (n + 1) goods)
+  ** (intArray.seg ( &( "head_" ) ) 1 (n + 1) hd)
+  ** (intArray.full ( &( "nxt_" ) ) (2 * m) nx)
+  ** (intArray.full ( &( "to_" ) ) (2 * m) tlst)
+  ** (intArray.undef_full ( &( "queue_" ) ) n)
+  ** (intArray.full ((( &( "dist_" ) ) + (c * (sizeof(INT) * 100005))) + ((0 : Int) * sizeof(INT))) 100005 dist_after)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "cost" ) )) # Ptr |-> (cost))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** (intArray.full eu m edge_u)
+  ** (intArray.full ev m edge_v)
+  ** (int64Array.undef_seg cost 1 (n + 1))
+  ** (intArray.undef_full ( &( "tmp_" ) ) k)
+  ** (intArray2.missing_i ( &( "dist_" ) ) c (0 : Int) 105 100005 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (c : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2483,7 +2631,7 @@ forall (PreH1 : (Pre k s tree_edges goods)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (c : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2511,7 +2659,7 @@ forall (PreH1 : (c > k)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (v : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2539,7 +2687,7 @@ forall (PreH1 : (v > n)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (v : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2569,7 +2717,7 @@ forall (PreH1 : (v <= n)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (tmpl : (List Int)) (v : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2599,7 +2747,7 @@ forall (PreH1 : (v <= n)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (tp : (List Int)) (v : Int) (c : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2630,7 +2778,38 @@ forall (PreH1 : (c <= k)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)
   “ ((c + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c + 1)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
+  forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (tp : (List Int)) (v : Int) (c : Int) ,
+forall (__default : (Int × Int)),
+forall (__default_2 : (List Int)),
+forall (PreH1 : (c <= k)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= k)) (PreH9 : (k <= 100)) (PreH10 : (k <= n)) (PreH11 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i goods (0 : Int))) ∧ ((Znth i goods (0 : Int)) <= k)))) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((1 <= ((@Prod.fst Int Int) ((Znth i tree_edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth i tree_edges __default))))) ∧ (((@Prod.snd Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) ≠ ((@Prod.snd Int Int) ((Znth i tree_edges __default))))))) (PreH13 : (n = ((@Zlength Int) (goods)))) (PreH14 : (m = ((@Zlength (Int × Int)) (tree_edges)))) (PreH15 : (((@Zlength Int) (edge_u)) = m)) (PreH16 : (((@Zlength Int) (edge_v)) = m)) (PreH17 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((Znth i edge_u (0 : Int)) = ((@Prod.fst Int Int) ((Znth i tree_edges __default)))) ∧ ((Znth i edge_v (0 : Int)) = ((@Prod.snd Int Int) ((Znth i tree_edges __default))))))) (PreH18 : (1 <= v)) (PreH19 : (v <= n)) (PreH20 : (((@Zlength Int) (out)) = (v - 1))) (PreH21 : (1 <= c)) (PreH22 : (c <= (k + 1))) (PreH23 : (((@Zlength Int) (hd)) = n)) (PreH24 : (((@Zlength Int) (nx)) = (2 * m))) (PreH25 : (((@Zlength Int) (tlst)) = (2 * m))) (PreH26 : (((@Zlength (List Int)) (rows)) = 105)) (PreH27 : forall (cc : Int), ((((0 : Int) <= cc) ∧ (cc < 105)) -> (((@Zlength Int) ((Znth cc rows __default_2))) = 100005))) (PreH28 : (BfsRows n tree_edges goods rows (k + 1))) (PreH29 : (OutPrefix n s tree_edges goods out (v - 1))) (PreH30 : (((@Zlength Int) (tp)) = (c - 1))) (PreH31 : (TmpPrefix n tree_edges goods v tp (c - 1))) ,
+  (intArray.seg ( &( "tmp_" ) ) (0 : Int) ((c - 1) + 1) (tp ++ (((@Znth Int) (v) ((Znth c rows __default_2)) ((0 : Int))) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "tmp_" ) ) ((c - 1) + 1) k)
+  ** (intArray2.full ( &( "dist_" ) ) 105 100005 rows)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "cost" ) )) # Ptr |-> (cost))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** (intArray.seg a 1 (n + 1) goods)
+  ** (intArray.full eu m edge_u)
+  ** (intArray.full ev m edge_v)
+  ** (int64Array.seg cost 1 v out)
+  ** (int64Array.undef_seg cost v (n + 1))
+  ** (intArray.seg ( &( "head_" ) ) 1 (n + 1) hd)
+  ** (intArray.full ( &( "nxt_" ) ) (2 * m) nx)
+  ** (intArray.full ( &( "to_" ) ) (2 * m) tlst)
+  ** (intArray.undef_full ( &( "queue_" ) ) n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (tp : (List Int)) (v : Int) (c : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2661,7 +2840,7 @@ forall (PreH1 : (c <= k)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)
   “ ((c - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c - 1)) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (tp : (List Int)) (v : Int) (c : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2692,7 +2871,7 @@ forall (PreH1 : (c <= k)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_29 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (tp : (List Int)) (v : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2721,7 +2900,7 @@ forall (PreH1 : (Pre k s tree_edges goods)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_30 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (tp : (List Int)) (v : Int) (l1 : (List Int)) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2751,7 +2930,7 @@ forall (PreH1 : (Permutation tp l1)) (PreH2 : (mono_nondec l1)) (PreH3 : (Pre k 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (tp : (List Int)) (v : Int) (l1 : (List Int)) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2782,7 +2961,7 @@ forall (PreH1 : (Permutation tp l1)) (PreH2 : (mono_nondec l1)) (PreH3 : (Pre k 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (l1 : (List Int)) (v : Int) (i : Int) (tp0 : (List Int)) (sum : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2813,7 +2992,38 @@ forall (PreH1 : (i < s)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_33 : Prop :=
+  forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (l1 : (List Int)) (v : Int) (i : Int) (tp0 : (List Int)) (sum : Int) ,
+forall (__default : (Int × Int)),
+forall (__default_2 : (List Int)),
+forall (PreH1 : (i < s)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= k)) (PreH9 : (k <= 100)) (PreH10 : (k <= n)) (PreH11 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> ((1 <= (Znth i_2 goods (0 : Int))) ∧ ((Znth i_2 goods (0 : Int)) <= k)))) (PreH12 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < m)) -> (((((1 <= ((@Prod.fst Int Int) ((Znth i_2 tree_edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i_2 tree_edges __default))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))) ∧ (((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))) <= n)) ∧ (((@Prod.fst Int Int) ((Znth i_2 tree_edges __default))) ≠ ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))))) (PreH13 : (n = ((@Zlength Int) (goods)))) (PreH14 : (m = ((@Zlength (Int × Int)) (tree_edges)))) (PreH15 : (((@Zlength Int) (edge_u)) = m)) (PreH16 : (((@Zlength Int) (edge_v)) = m)) (PreH17 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < m)) -> (((Znth i_2 edge_u (0 : Int)) = ((@Prod.fst Int Int) ((Znth i_2 tree_edges __default)))) ∧ ((Znth i_2 edge_v (0 : Int)) = ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))))) (PreH18 : (1 <= v)) (PreH19 : (v <= n)) (PreH20 : (((@Zlength Int) (out)) = (v - 1))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i <= s)) (PreH23 : (((@Zlength Int) (hd)) = n)) (PreH24 : (((@Zlength Int) (nx)) = (2 * m))) (PreH25 : (((@Zlength Int) (tlst)) = (2 * m))) (PreH26 : (((@Zlength (List Int)) (rows)) = 105)) (PreH27 : forall (cc : Int), ((((0 : Int) <= cc) ∧ (cc < 105)) -> (((@Zlength Int) ((Znth cc rows __default_2))) = 100005))) (PreH28 : (BfsRows n tree_edges goods rows (k + 1))) (PreH29 : (OutPrefix n s tree_edges goods out (v - 1))) (PreH30 : (((@Zlength Int) (l1)) = k)) (PreH31 : (mono_nondec l1)) (PreH32 : (((@Zlength Int) (tp0)) = k)) (PreH33 : (TmpPrefix n tree_edges goods v tp0 k)) (PreH34 : (Permutation tp0 l1)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < k)) -> (((0 : Int) <= (Znth j l1 (0 : Int))) ∧ ((Znth j l1 (0 : Int)) <= (n - 1))))) (PreH36 : (sum = (ZSum (((@sublist Int) ((0 : Int)) (i) (l1)))))) ,
+  (intArray.full ( &( "tmp_" ) ) k l1)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "cost" ) )) # Ptr |-> (cost))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "sum" ) )) # Int64 |-> ((sum + (Znth i l1 (0 : Int)))))
+  ** (intArray.seg a 1 (n + 1) goods)
+  ** (intArray.full eu m edge_u)
+  ** (intArray.full ev m edge_v)
+  ** (int64Array.seg cost 1 v out)
+  ** (int64Array.undef_seg cost v (n + 1))
+  ** (intArray.seg ( &( "head_" ) ) 1 (n + 1) hd)
+  ** (intArray.full ( &( "nxt_" ) ) (2 * m) nx)
+  ** (intArray.full ( &( "to_" ) ) (2 * m) tlst)
+  ** (intArray.undef_full ( &( "queue_" ) ) n)
+  ** (intArray2.full ( &( "dist_" ) ) 105 100005 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_34 : Prop :=
   (
 forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (l1 : (List Int)) (v : Int) (i : Int) (tp0 : (List Int)) (sum : Int) ,
 forall (__default : (Int × Int)),
@@ -2877,7 +3087,7 @@ forall (PreH1 : (i < s)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
   “ ((-9223372036854775808) <= (sum + (Znth i l1 (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_29_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_34_split_goal_1 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (l1 : (List Int)) (v : Int) (i : Int) (tp0 : (List Int)) (sum : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2907,7 +3117,7 @@ forall (PreH1 : (i < s)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
 |--
   “ ((sum + (Znth i l1 (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_29_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_34_split_goal_2 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (l1 : (List Int)) (v : Int) (i : Int) (tp0 : (List Int)) (sum : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2937,7 +3147,7 @@ forall (PreH1 : (i < s)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n))
 |--
   “ ((-9223372036854775808) <= (sum + (Znth i l1 (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_35 : Prop :=
   forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (l1 : (List Int)) (v : Int) (i : Int) (tp0 : (List Int)) (sum : Int) ,
 forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
@@ -2965,6 +3175,35 @@ forall (PreH1 : (i >= s)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)
 |--
   “ ((v + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v + 1)) ”
+
+noncomputable def solver_safety_wit_36 : Prop :=
+  forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (n : Int) (m : Int) (k : Int) (s : Int) (a : Int) (eu : Int) (ev : Int) (cost : Int) (hd : (List Int)) (nx : (List Int)) (tlst : (List Int)) (rows : (List (List Int))) (out : (List Int)) (l1 : (List Int)) (v : Int) (i : Int) (tp0 : (List Int)) (sum : Int) ,
+forall (__default : (Int × Int)),
+forall (__default_2 : (List Int)),
+forall (PreH1 : (i >= s)) (PreH2 : (Pre k s tree_edges goods)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 100000)) (PreH7 : (1 <= s)) (PreH8 : (s <= k)) (PreH9 : (k <= 100)) (PreH10 : (k <= n)) (PreH11 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> ((1 <= (Znth i_2 goods (0 : Int))) ∧ ((Znth i_2 goods (0 : Int)) <= k)))) (PreH12 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < m)) -> (((((1 <= ((@Prod.fst Int Int) ((Znth i_2 tree_edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i_2 tree_edges __default))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))) ∧ (((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))) <= n)) ∧ (((@Prod.fst Int Int) ((Znth i_2 tree_edges __default))) ≠ ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))))) (PreH13 : (n = ((@Zlength Int) (goods)))) (PreH14 : (m = ((@Zlength (Int × Int)) (tree_edges)))) (PreH15 : (((@Zlength Int) (edge_u)) = m)) (PreH16 : (((@Zlength Int) (edge_v)) = m)) (PreH17 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < m)) -> (((Znth i_2 edge_u (0 : Int)) = ((@Prod.fst Int Int) ((Znth i_2 tree_edges __default)))) ∧ ((Znth i_2 edge_v (0 : Int)) = ((@Prod.snd Int Int) ((Znth i_2 tree_edges __default))))))) (PreH18 : (1 <= v)) (PreH19 : (v <= n)) (PreH20 : (((@Zlength Int) (out)) = (v - 1))) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i <= s)) (PreH23 : (((@Zlength Int) (hd)) = n)) (PreH24 : (((@Zlength Int) (nx)) = (2 * m))) (PreH25 : (((@Zlength Int) (tlst)) = (2 * m))) (PreH26 : (((@Zlength (List Int)) (rows)) = 105)) (PreH27 : forall (cc : Int), ((((0 : Int) <= cc) ∧ (cc < 105)) -> (((@Zlength Int) ((Znth cc rows __default_2))) = 100005))) (PreH28 : (BfsRows n tree_edges goods rows (k + 1))) (PreH29 : (OutPrefix n s tree_edges goods out (v - 1))) (PreH30 : (((@Zlength Int) (l1)) = k)) (PreH31 : (mono_nondec l1)) (PreH32 : (((@Zlength Int) (tp0)) = k)) (PreH33 : (TmpPrefix n tree_edges goods v tp0 k)) (PreH34 : (Permutation tp0 l1)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < k)) -> (((0 : Int) <= (Znth j l1 (0 : Int))) ∧ ((Znth j l1 (0 : Int)) <= (n - 1))))) (PreH36 : (sum = (ZSum (((@sublist Int) ((0 : Int)) (i) (l1)))))) ,
+  (int64Array.seg cost 1 (v + 1) (out ++ (sum :: (@List.nil Int))))
+  ** (int64Array.undef_seg cost (v + 1) (n + 1))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "eu" ) )) # Ptr |-> (eu))
+  ** ((( &( "ev" ) )) # Ptr |-> (ev))
+  ** ((( &( "cost" ) )) # Ptr |-> (cost))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** (intArray.seg a 1 (n + 1) goods)
+  ** (intArray.full eu m edge_u)
+  ** (intArray.full ev m edge_v)
+  ** (intArray.seg ( &( "head_" ) ) 1 (n + 1) hd)
+  ** (intArray.full ( &( "nxt_" ) ) (2 * m) nx)
+  ** (intArray.full ( &( "to_" ) ) (2 * m) tlst)
+  ** (intArray.undef_full ( &( "queue_" ) ) n)
+  ** (intArray.full ( &( "tmp_" ) ) k l1)
+  ** (intArray2.full ( &( "dist_" ) ) 105 100005 rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -3026,8 +3265,7 @@ forall (PreH1 : (Pre k s tree_edges goods)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10
   TT && emp 
 |--
   “ forall (j : Int), ((((0 : Int) <= j) ∧ (j < (1 - 1))) -> ((Znth j (@List.nil Int) (0 : Int)) = (-1))) ” &&
-  “ (((@Zlength Int) ((@List.nil Int))) = (1 - 1)) ” &&
-  “ forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((1 <= ((@Prod.fst Int Int) ((Znth i tree_edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth i tree_edges __default))))) ∧ (((@Prod.snd Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) ≠ ((@Prod.snd Int Int) ((Znth i tree_edges __default)))))) ”
+  “ (((@Zlength Int) ((@List.nil Int))) = (1 - 1)) ”
   &&  emp
 )
 
@@ -3044,13 +3282,6 @@ forall (__default : (Int × Int)),
 forall (__default_2 : (List Int)),
 forall (PreH1 : (Pre k s tree_edges goods)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 100000)) (PreH6 : (1 <= s)) (PreH7 : (s <= k)) (PreH8 : (k <= 100)) (PreH9 : (k <= n)) (PreH10 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i goods (0 : Int))) ∧ ((Znth i goods (0 : Int)) <= k)))) (PreH11 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (tree_edges)))) -> (((((1 <= ((@Prod.fst Int Int) ((Znth i tree_edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth i tree_edges __default))))) ∧ (((@Prod.snd Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) ≠ ((@Prod.snd Int Int) ((Znth i tree_edges __default))))))) (PreH12 : (n = ((@Zlength Int) (goods)))) (PreH13 : (m = ((@Zlength (Int × Int)) (tree_edges)))) (PreH14 : (((@Zlength Int) (edge_u)) = m)) (PreH15 : (((@Zlength Int) (edge_v)) = m)) (PreH16 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((Znth i edge_u (0 : Int)) = ((@Prod.fst Int Int) ((Znth i tree_edges __default)))) ∧ ((Znth i edge_v (0 : Int)) = ((@Prod.snd Int Int) ((Znth i tree_edges __default))))))) (PreH17 : (((@Zlength (List Int)) (dist_before)) = 105)) (PreH18 : forall (c : Int), ((((0 : Int) <= c) ∧ (c < 105)) -> (((@Zlength Int) ((Znth c dist_before __default_2))) = 100005))) ,
   (((@Zlength Int) ((@List.nil Int))) = (1 - 1))
-
-noncomputable def solver_entail_wit_1_split_goal_3 : Prop :=
-  forall (tree_edges : (List (Int × Int))) (goods : (List Int)) (edge_u : (List Int)) (edge_v : (List Int)) (dist_before : (List (List Int))) (n : Int) (m : Int) (k : Int) (s : Int) ,
-forall (__default : (Int × Int)),
-forall (__default_2 : (List Int)),
-forall (PreH1 : (Pre k s tree_edges goods)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 100000)) (PreH6 : (1 <= s)) (PreH7 : (s <= k)) (PreH8 : (k <= 100)) (PreH9 : (k <= n)) (PreH10 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i goods (0 : Int))) ∧ ((Znth i goods (0 : Int)) <= k)))) (PreH11 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (tree_edges)))) -> (((((1 <= ((@Prod.fst Int Int) ((Znth i tree_edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth i tree_edges __default))))) ∧ (((@Prod.snd Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) ≠ ((@Prod.snd Int Int) ((Znth i tree_edges __default))))))) (PreH12 : (n = ((@Zlength Int) (goods)))) (PreH13 : (m = ((@Zlength (Int × Int)) (tree_edges)))) (PreH14 : (((@Zlength Int) (edge_u)) = m)) (PreH15 : (((@Zlength Int) (edge_v)) = m)) (PreH16 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((Znth i edge_u (0 : Int)) = ((@Prod.fst Int Int) ((Znth i tree_edges __default)))) ∧ ((Znth i edge_v (0 : Int)) = ((@Prod.snd Int Int) ((Znth i tree_edges __default))))))) (PreH17 : (((@Zlength (List Int)) (dist_before)) = 105)) (PreH18 : forall (c : Int), ((((0 : Int) <= c) ∧ (c < 105)) -> (((@Zlength Int) ((Znth c dist_before __default_2))) = 100005))) ,
-  forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((1 <= ((@Prod.fst Int Int) ((Znth i tree_edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (1 <= ((@Prod.snd Int Int) ((Znth i tree_edges __default))))) ∧ (((@Prod.snd Int Int) ((Znth i tree_edges __default))) <= n)) ∧ (((@Prod.fst Int Int) ((Znth i tree_edges __default))) ≠ ((@Prod.snd Int Int) ((Znth i tree_edges __default))))))
 
 noncomputable def solver_entail_wit_2 : Prop :=
   (
@@ -5770,6 +6001,9 @@ structure VC_Correct : Type where
   proof_of_bfs_type_safety_wit_19 : bfs_type_safety_wit_19
   proof_of_bfs_type_safety_wit_20 : bfs_type_safety_wit_20
   proof_of_bfs_type_safety_wit_21 : bfs_type_safety_wit_21
+  proof_of_bfs_type_safety_wit_22 : bfs_type_safety_wit_22
+  proof_of_bfs_type_safety_wit_23 : bfs_type_safety_wit_23
+  proof_of_bfs_type_safety_wit_24 : bfs_type_safety_wit_24
   proof_of_bfs_type_partial_solve_wit_1 : bfs_type_partial_solve_wit_1
   proof_of_bfs_type_partial_solve_wit_2 : bfs_type_partial_solve_wit_2
   proof_of_bfs_type_partial_solve_wit_3 : bfs_type_partial_solve_wit_3
@@ -5811,7 +6045,13 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_26 : solver_safety_wit_26
   proof_of_solver_safety_wit_27 : solver_safety_wit_27
   proof_of_solver_safety_wit_28 : solver_safety_wit_28
+  proof_of_solver_safety_wit_29 : solver_safety_wit_29
   proof_of_solver_safety_wit_30 : solver_safety_wit_30
+  proof_of_solver_safety_wit_31 : solver_safety_wit_31
+  proof_of_solver_safety_wit_32 : solver_safety_wit_32
+  proof_of_solver_safety_wit_33 : solver_safety_wit_33
+  proof_of_solver_safety_wit_35 : solver_safety_wit_35
+  proof_of_solver_safety_wit_36 : solver_safety_wit_36
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -5845,7 +6085,7 @@ structure VC_Correct : Type where
   proof_of_bfs_type_entail_wit_8_2 : bfs_type_entail_wit_8_2
   proof_of_bfs_type_entail_wit_9 : bfs_type_entail_wit_9
   proof_of_bfs_type_return_wit_1 : bfs_type_return_wit_1
-  proof_of_solver_safety_wit_29 : solver_safety_wit_29
+  proof_of_solver_safety_wit_34 : solver_safety_wit_34
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

@@ -3,6 +3,45 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32;  * i32;  * i32;  * i64], void)%ctype :=
+  fun F =>
+ALL (ls: (@list Z)),
+ALL (rs: (@list Z)),
+HoareFun ([i32;  * i32;  * i32;  * i64], void)%ctype
+  (fun '((_ as q), ((_ as l), ((_ as r), (_ as out)))) =>
+  (“ (1 <= q) ”
+  &&  “ (q <= 10000) ”
+  &&  “ (((@Zlength Z) (ls)) = q) ”
+  &&  “ (((@Zlength Z) (rs)) = q) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < q)) -> (((1 <= (Znth i ls 0)) /\ ((Znth i ls 0) < (Znth i rs 0))) /\ ((Znth i rs 0) <= 200000))) ”
+  &&  (IntArray.full l q ls )
+  **  (IntArray.full r q rs )
+  **  (Int64Array.undef_full out q )
+  **  (IntArray.undef_full ( &( "fv" ) ) 200005 )
+  **  (Int64Array.undef_full ( &( "pre" ) ) 200005 )))
+  (fun '((_ as q), ((_ as l), ((_ as r), (_ as out)))) (_ : unit) =>
+  (EX (outs: (@list Z))  (fvs: (@list Z))  (pres: (@list Z)) ,
+  “ (((@Zlength Z) (outs)) = q) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < q)) -> (Spec (Znth i ls 0) (Znth i rs 0) (Znth i outs 0) )) ”
+  &&  “ (TripleTablesBridge fvs pres ) ”
+  &&  (IntArray.full l q ls )
+  **  (IntArray.full r q rs )
+  **  (Int64Array.full out q outs )
+  **  (IntArray.full ( &( "fv" ) ) 200005 fvs )
+  **  (Int64Array.full ( &( "pre" ) ) 200005 pres )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -372,6 +411,25 @@ forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@lis
 .
 
 Definition solver_safety_wit_15 :=
+forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@list Z)) (pres: (@list Z)) (i: Z)  (PreH1 : (0 <= (i ÷ 3 ))) (PreH2 : ((i ÷ 3 ) < i)) (PreH3 : (q <= INT_MAX)) (PreH4 : (q >= INT_MIN)) (PreH5 : (i < 200005)) (PreH6 : (1 <= q)) (PreH7 : (q <= 10000)) (PreH8 : (((@Zlength Z) (ls)) = q)) (PreH9 : (((@Zlength Z) (rs)) = q)) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < q)) -> (((1 <= (Znth k ls 0)) /\ ((Znth k ls 0) < (Znth k rs 0))) /\ ((Znth k rs 0) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= 200005)) (PreH13 : (TripleTablesPrefix fvs pres i )),
+  (Int64Array.seg ( &( "pre" ) ) 0 (i + 1 ) ((@app Z) (pres) (((@cons Z) (((Znth ((i - 1 ) - 0 ) pres 0) + (Znth (i - 0 ) ((@app Z) (fvs) (((@cons Z) (((Znth ((i ÷ 3 ) - 0 ) fvs 0) + 1 )) ((@nil Z))))) 0) )) ((@nil Z))))) )
+  **  (Int64Array.undef_seg ( &( "pre" ) ) (i + 1 ) 200005 )
+  **  (IntArray.seg ( &( "fv" ) ) 0 (i + 1 ) ((@app Z) (fvs) (((@cons Z) (((Znth ((i ÷ 3 ) - 0 ) fvs 0) + 1 )) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "fv" ) ) (i + 1 ) 200005 )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (IntArray.full l q ls )
+  **  (IntArray.full r q rs )
+  **  (Int64Array.undef_full out q )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_16 :=
 forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@list Z)) (pres: (@list Z)) (i: Z)  (PreH1 : (i >= 200005)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Z) (ls)) = q)) (PreH5 : (((@Zlength Z) (rs)) = q)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < q)) -> (((1 <= (Znth k ls 0)) /\ ((Znth k ls 0) < (Znth k rs 0))) /\ ((Znth k rs 0) <= 200000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= 200005)) (PreH9 : (TripleTablesPrefix fvs pres i )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "q" ) )) # Int  |-> q)
@@ -390,7 +448,7 @@ forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@lis
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_17 :=
 forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@list Z)) (pres: (@list Z)) (outs: (@list Z)) (i: Z)  (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Z) (ls)) = q)) (PreH5 : (((@Zlength Z) (rs)) = q)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < q)) -> (((1 <= (Znth k ls 0)) /\ ((Znth k ls 0) < (Znth k rs 0))) /\ ((Znth k rs 0) <= 200000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005 )) (PreH10 : (TripleTablesBridge fvs pres )) (PreH11 : (TripleClosedFormBridge fvs pres )) (PreH12 : (TripleOutputsPrefix ls rs outs i )),
   (Int64Array.seg out 0 (i + 1 ) ((@app Z) (outs) (((@cons Z) (((2 * (Znth (Znth i ls 0) fvs 0) ) + ((Znth (Znth i rs 0) pres 0) - (Znth (Znth i ls 0) pres 0) ) )) ((@nil Z))))) )
   **  (Int64Array.undef_seg out (i + 1 ) q )
@@ -408,7 +466,25 @@ forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@lis
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_18 :=
+forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@list Z)) (pres: (@list Z)) (outs: (@list Z)) (i: Z)  (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Z) (ls)) = q)) (PreH5 : (((@Zlength Z) (rs)) = q)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < q)) -> (((1 <= (Znth k ls 0)) /\ ((Znth k ls 0) < (Znth k rs 0))) /\ ((Znth k rs 0) <= 200000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005 )) (PreH10 : (TripleTablesBridge fvs pres )) (PreH11 : (TripleClosedFormBridge fvs pres )) (PreH12 : (TripleOutputsPrefix ls rs outs i )),
+  (Int64Array.seg out 0 (i + 1 ) ((@app Z) (outs) (((@cons Z) (((2 * (Znth (Znth i ls 0) fvs 0) ) + ((Znth (Znth i rs 0) pres 0) - (Znth (Znth i ls 0) pres 0) ) )) ((@nil Z))))) )
+  **  (Int64Array.undef_seg out (i + 1 ) q )
+  **  (Int64Array.full ( &( "pre" ) ) 200005 pres )
+  **  (IntArray.full l q ls )
+  **  (IntArray.full r q rs )
+  **  (IntArray.full ( &( "fv" ) ) 200005 fvs )
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "l" ) )) # Ptr  |-> l)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_19 :=
 (
 forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@list Z)) (pres: (@list Z)) (outs: (@list Z)) (i: Z)  (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Z) (ls)) = q)) (PreH5 : (((@Zlength Z) (rs)) = q)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < q)) -> (((1 <= (Znth k ls 0)) /\ ((Znth k ls 0) < (Znth k rs 0))) /\ ((Znth k rs 0) <= 200000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005 )) (PreH10 : (TripleTablesBridge fvs pres )) (PreH11 : (TripleClosedFormBridge fvs pres )) (PreH12 : (TripleOutputsPrefix ls rs outs i )),
   (Int64Array.full ( &( "pre" ) ) 200005 pres )
@@ -444,7 +520,7 @@ forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@lis
   &&  “ ((INT64_MIN) <= ((2 * (Znth (Znth i ls 0) fvs 0) ) + ((Znth (Znth i rs 0) pres 0) - (Znth (Znth i ls 0) pres 0) ) )) ”
 ).
 
-Definition solver_safety_wit_17_split_goal_1 :=
+Definition solver_safety_wit_19_split_goal_1 :=
 forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@list Z)) (pres: (@list Z)) (outs: (@list Z)) (i: Z)  (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Z) (ls)) = q)) (PreH5 : (((@Zlength Z) (rs)) = q)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < q)) -> (((1 <= (Znth k ls 0)) /\ ((Znth k ls 0) < (Znth k rs 0))) /\ ((Znth k rs 0) <= 200000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005 )) (PreH10 : (TripleTablesBridge fvs pres )) (PreH11 : (TripleClosedFormBridge fvs pres )) (PreH12 : (TripleOutputsPrefix ls rs outs i )),
   (Int64Array.full ( &( "pre" ) ) 200005 pres )
   **  (IntArray.full l q ls )
@@ -461,7 +537,7 @@ forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@lis
   “ (((2 * (Znth (Znth i ls 0) fvs 0) ) + ((Znth (Znth i rs 0) pres 0) - (Znth (Znth i ls 0) pres 0) ) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_17_split_goal_2 :=
+Definition solver_safety_wit_19_split_goal_2 :=
 forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@list Z)) (pres: (@list Z)) (outs: (@list Z)) (i: Z)  (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Z) (ls)) = q)) (PreH5 : (((@Zlength Z) (rs)) = q)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < q)) -> (((1 <= (Znth k ls 0)) /\ ((Znth k ls 0) < (Znth k rs 0))) /\ ((Znth k rs 0) <= 200000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005 )) (PreH10 : (TripleTablesBridge fvs pres )) (PreH11 : (TripleClosedFormBridge fvs pres )) (PreH12 : (TripleOutputsPrefix ls rs outs i )),
   (Int64Array.full ( &( "pre" ) ) 200005 pres )
   **  (IntArray.full l q ls )
@@ -478,7 +554,7 @@ forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@lis
   “ ((INT64_MIN) <= ((2 * (Znth (Znth i ls 0) fvs 0) ) + ((Znth (Znth i rs 0) pres 0) - (Znth (Znth i ls 0) pres 0) ) )) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_20 :=
 (
 forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@list Z)) (pres: (@list Z)) (outs: (@list Z)) (i: Z)  (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Z) (ls)) = q)) (PreH5 : (((@Zlength Z) (rs)) = q)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < q)) -> (((1 <= (Znth k ls 0)) /\ ((Znth k ls 0) < (Znth k rs 0))) /\ ((Znth k rs 0) <= 200000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005 )) (PreH10 : (TripleTablesBridge fvs pres )) (PreH11 : (TripleClosedFormBridge fvs pres )) (PreH12 : (TripleOutputsPrefix ls rs outs i )),
   (Int64Array.full ( &( "pre" ) ) 200005 pres )
@@ -514,7 +590,7 @@ forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@lis
   &&  “ ((INT64_MIN) <= ((Znth (Znth i rs 0) pres 0) - (Znth (Znth i ls 0) pres 0) )) ”
 ).
 
-Definition solver_safety_wit_18_split_goal_1 :=
+Definition solver_safety_wit_20_split_goal_1 :=
 forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@list Z)) (pres: (@list Z)) (outs: (@list Z)) (i: Z)  (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Z) (ls)) = q)) (PreH5 : (((@Zlength Z) (rs)) = q)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < q)) -> (((1 <= (Znth k ls 0)) /\ ((Znth k ls 0) < (Znth k rs 0))) /\ ((Znth k rs 0) <= 200000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005 )) (PreH10 : (TripleTablesBridge fvs pres )) (PreH11 : (TripleClosedFormBridge fvs pres )) (PreH12 : (TripleOutputsPrefix ls rs outs i )),
   (Int64Array.full ( &( "pre" ) ) 200005 pres )
   **  (IntArray.full l q ls )
@@ -531,7 +607,7 @@ forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@lis
   “ (((Znth (Znth i rs 0) pres 0) - (Znth (Znth i ls 0) pres 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_18_split_goal_2 :=
+Definition solver_safety_wit_20_split_goal_2 :=
 forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@list Z)) (pres: (@list Z)) (outs: (@list Z)) (i: Z)  (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Z) (ls)) = q)) (PreH5 : (((@Zlength Z) (rs)) = q)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < q)) -> (((1 <= (Znth k ls 0)) /\ ((Znth k ls 0) < (Znth k rs 0))) /\ ((Znth k rs 0) <= 200000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005 )) (PreH10 : (TripleTablesBridge fvs pres )) (PreH11 : (TripleClosedFormBridge fvs pres )) (PreH12 : (TripleOutputsPrefix ls rs outs i )),
   (Int64Array.full ( &( "pre" ) ) 200005 pres )
   **  (IntArray.full l q ls )
@@ -548,7 +624,7 @@ forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@lis
   “ ((INT64_MIN) <= ((Znth (Znth i rs 0) pres 0) - (Znth (Znth i ls 0) pres 0) )) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_21 :=
 (
 forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@list Z)) (pres: (@list Z)) (outs: (@list Z)) (i: Z)  (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Z) (ls)) = q)) (PreH5 : (((@Zlength Z) (rs)) = q)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < q)) -> (((1 <= (Znth k ls 0)) /\ ((Znth k ls 0) < (Znth k rs 0))) /\ ((Znth k rs 0) <= 200000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005 )) (PreH10 : (TripleTablesBridge fvs pres )) (PreH11 : (TripleClosedFormBridge fvs pres )) (PreH12 : (TripleOutputsPrefix ls rs outs i )),
   (IntArray.full ( &( "fv" ) ) 200005 fvs )
@@ -584,7 +660,7 @@ forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@lis
   &&  “ ((INT64_MIN) <= (2 * (Znth (Znth i ls 0) fvs 0) )) ”
 ).
 
-Definition solver_safety_wit_19_split_goal_1 :=
+Definition solver_safety_wit_21_split_goal_1 :=
 forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@list Z)) (pres: (@list Z)) (outs: (@list Z)) (i: Z)  (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Z) (ls)) = q)) (PreH5 : (((@Zlength Z) (rs)) = q)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < q)) -> (((1 <= (Znth k ls 0)) /\ ((Znth k ls 0) < (Znth k rs 0))) /\ ((Znth k rs 0) <= 200000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005 )) (PreH10 : (TripleTablesBridge fvs pres )) (PreH11 : (TripleClosedFormBridge fvs pres )) (PreH12 : (TripleOutputsPrefix ls rs outs i )),
   (IntArray.full ( &( "fv" ) ) 200005 fvs )
   **  (IntArray.full l q ls )
@@ -601,7 +677,7 @@ forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@lis
   “ ((2 * (Znth (Znth i ls 0) fvs 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_19_split_goal_2 :=
+Definition solver_safety_wit_21_split_goal_2 :=
 forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@list Z)) (pres: (@list Z)) (outs: (@list Z)) (i: Z)  (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Z) (ls)) = q)) (PreH5 : (((@Zlength Z) (rs)) = q)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < q)) -> (((1 <= (Znth k ls 0)) /\ ((Znth k ls 0) < (Znth k rs 0))) /\ ((Znth k rs 0) <= 200000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005 )) (PreH10 : (TripleTablesBridge fvs pres )) (PreH11 : (TripleClosedFormBridge fvs pres )) (PreH12 : (TripleOutputsPrefix ls rs outs i )),
   (IntArray.full ( &( "fv" ) ) 200005 fvs )
   **  (IntArray.full l q ls )
@@ -618,7 +694,7 @@ forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@lis
   “ ((INT64_MIN) <= (2 * (Znth (Znth i ls 0) fvs 0) )) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_22 :=
 forall (ls: (@list Z)) (rs: (@list Z)) (q: Z) (l: Z) (r: Z) (out: Z) (fvs: (@list Z)) (pres: (@list Z)) (outs: (@list Z)) (i: Z)  (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Z) (ls)) = q)) (PreH5 : (((@Zlength Z) (rs)) = q)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < q)) -> (((1 <= (Znth k ls 0)) /\ ((Znth k ls 0) < (Znth k rs 0))) /\ ((Znth k rs 0) <= 200000)))) (PreH7 : (0 <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005 )) (PreH10 : (TripleTablesBridge fvs pres )) (PreH11 : (TripleClosedFormBridge fvs pres )) (PreH12 : (TripleOutputsPrefix ls rs outs i )),
   ((( &( "q" ) )) # Int  |-> q)
   **  ((( &( "l" ) )) # Ptr  |-> l)
@@ -1368,6 +1444,8 @@ Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
 Axiom proof_of_solver_safety_wit_18 : solver_safety_wit_18.
 Axiom proof_of_solver_safety_wit_19 : solver_safety_wit_19.
 Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
+Axiom proof_of_solver_safety_wit_21 : solver_safety_wit_21.
+Axiom proof_of_solver_safety_wit_22 : solver_safety_wit_22.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

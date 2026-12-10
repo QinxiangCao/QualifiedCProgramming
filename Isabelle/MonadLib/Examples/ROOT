@@ -1,0 +1,14 @@
+session MonadLib_Examples in "." = MonadLib +
+  options [quick_and_dirty = false, timeout = 600,
+           threads = 1, parallel_proofs = 0]
+  sessions ListLib "HOL-Library"
+  theories
+    mergesort
+    kmp
+
+session MonadLib_Examples_Tests in "Tests" = MonadLib_Examples +
+  options [quick_and_dirty = false, timeout = 600,
+           threads = 1, parallel_proofs = 0]
+  theories
+    mergesort_Test
+    kmp_Test

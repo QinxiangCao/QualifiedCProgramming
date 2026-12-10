@@ -1,0 +1,17 @@
+session SimpleC_Common in "." = HOL +
+  options [quick_and_dirty = false, timeout = 600,
+           threads = 1, parallel_proofs = 0]
+  sessions "HOL-Library"
+  theories
+    CTypes
+    COps
+    Notations
+
+session SimpleC_Common_Tests in "Tests" = SimpleC_Common +
+  options [quick_and_dirty = false, timeout = 600,
+           threads = 1, parallel_proofs = 0]
+  sessions "HOL-Library"
+  theories
+    CTypes_Test
+    COps_Test
+    Notations_Test

@@ -72,10 +72,10 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P025_1207B
   proof_of_solver_safety_wit_63 := proof_of_solver_safety_wit_63
   proof_of_solver_safety_wit_64 := proof_of_solver_safety_wit_64
   proof_of_solver_safety_wit_65 := proof_of_solver_safety_wit_65
-  proof_of_solver_entail_wit_2 := proof_of_solver_entail_wit_2
+  proof_of_solver_entail_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P025_1207B_square_filling_proof_manual.proof_of_solver_entail_wit_2
   proof_of_solver_entail_wit_3 := proof_of_solver_entail_wit_3
   proof_of_solver_entail_wit_4 := proof_of_solver_entail_wit_4
-  proof_of_solver_entail_wit_8 := proof_of_solver_entail_wit_8
+  proof_of_solver_entail_wit_8 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P025_1207B_square_filling_proof_manual.proof_of_solver_entail_wit_8
   proof_of_solver_partial_solve_wit_1 := proof_of_solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 := proof_of_solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 := proof_of_solver_partial_solve_wit_3

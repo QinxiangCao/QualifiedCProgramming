@@ -1,4 +1,4 @@
-Require Export Coq.Bool.Bool.
+From Stdlib Require Export Bool.
 
 Lemma andb_true_left_true {b1 b2} :
     andb b1 b2 = true -> b1 = true.

@@ -25,29 +25,29 @@ private theorem merge_cell (ptr i n : Int) (cells : List (Option Int)) (v : Int)
       intArray.mixed_full ptr n (replace_Znth i (some v) cells) := by
   exact intArray.mixed_missing_i_merge_to_mixed_full ptr i n (some v) cells hi
 
-theorem proof_of_solver_safety_wit_7_split_goal_1 : solver_safety_wit_7_split_goal_1 := by
-  unfold solver_safety_wit_7_split_goal_1
+theorem proof_of_solver_safety_wit_8_split_goal_1 : solver_safety_wit_8_split_goal_1 := by
+  unfold solver_safety_wit_8_split_goal_1
   intro last_numbers values_pre n_pre flat_pre lengths_pre items cells active target flat_data lengths_data line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
   dump_pre_spatial
   have h := BoundedItem_Znth n_pre active (depth-1) PreH18 (by omega)
   simp only [INT_MAX,INT_MIN]
   omega
 
-theorem proof_of_solver_safety_wit_7_split_goal_2 : solver_safety_wit_7_split_goal_2 := by
-  unfold solver_safety_wit_7_split_goal_2
+theorem proof_of_solver_safety_wit_8_split_goal_2 : solver_safety_wit_8_split_goal_2 := by
+  unfold solver_safety_wit_8_split_goal_2
   intro last_numbers values_pre n_pre flat_pre lengths_pre items cells active target flat_data lengths_data line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
   dump_pre_spatial
   have h := BoundedItem_Znth n_pre active (depth-1) PreH18 (by omega)
   simp only [INT_MAX,INT_MIN]
   omega
 
-theorem proof_of_solver_safety_wit_7 : solver_safety_wit_7 := by
-  unfold solver_safety_wit_7
+theorem proof_of_solver_safety_wit_8 : solver_safety_wit_8 := by
+  unfold solver_safety_wit_8
   right
   intro last_numbers values_pre n_pre flat_pre lengths_pre items cells active target flat_data lengths_data line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
   split_pures
-  · exact proof_of_solver_safety_wit_7_split_goal_1 last_numbers values_pre n_pre flat_pre lengths_pre items cells active target flat_data lengths_data line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
-  · exact proof_of_solver_safety_wit_7_split_goal_2 last_numbers values_pre n_pre flat_pre lengths_pre items cells active target flat_data lengths_data line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
+  · exact proof_of_solver_safety_wit_8_split_goal_1 last_numbers values_pre n_pre flat_pre lengths_pre items cells active target flat_data lengths_data line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
+  · exact proof_of_solver_safety_wit_8_split_goal_2 last_numbers values_pre n_pre flat_pre lengths_pre items cells active target flat_data lengths_data line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
 
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   unfold solver_entail_wit_1
@@ -171,16 +171,16 @@ theorem proof_of_solver_entail_wit_6 : solver_entail_wit_6 := by
 
 theorem proof_of_solver_entail_wit_7 : solver_entail_wit_7 := by
   unfold solver_entail_wit_7
-  right
-  intro last_numbers n_pre items_2 cells_2 active_2 flat_before_2 flat_data_2 lengths_data_2 line depth i total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  intro last_numbers values n_pre flat lengths items_2 cells_2 active_2 flat_before_2 flat_data_2 lengths_data_2 line depth i total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   have hc := PreH27 i (by omega)
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) flat_before_2 ?_
+  sep_apply (split_cell (&("stack")) i 1005 cells_2 __default__App_option_Z (Znth i active_2 0) (by omega) hc)
+  Intros
+  Exists items_2 cells_2 active_2 flat_before_2 flat_data_2 lengths_data_2
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals try simp only [←PreH11,←PreH4]
-    all_goals solve | assumption | omega | rfl | (rw [←PreH15]; exact PreH27) | (rw [←PreH20])
+    all_goals first | assumption | omega
+
 
 theorem proof_of_solver_entail_wit_8 : solver_entail_wit_8 := by
   unfold solver_entail_wit_8
@@ -225,11 +225,12 @@ theorem proof_of_solver_entail_wit_10 : solver_entail_wit_10 := by
     intro k hk
     rw [Znth_indep items_2 k __default__List_Z [] (by omega)]
     exact hn k (by omega)
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
-  split_pure_spatial
-  · cancel
-  · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega | exact congrArg Zlength hf | (simpa only [PreH4] using hnd)
+  intro heap hh
+  refine ⟨items_2, hf, PreH7, ?_, congrArg Zlength hf, ?_, ?_, hh.2⟩
+  · change Zlength items_2 = Zlength last_numbers; omega
+  · change Zlength lengths_data_2 = Zlength last_numbers; omega
+  · intro k hk
+    exact hnd k (by omega)
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   unfold solver_return_wit_1

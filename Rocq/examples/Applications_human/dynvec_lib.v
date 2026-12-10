@@ -23,10 +23,7 @@
     [ArrayElems ES AL] turns any framework array library built by
     [ArrayLib ES] (for example [IntArray] or [PtrArray]) into an element
     array; [IntElems] and [PtrElems] are the two instances. *)
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Strings.String.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import ZArith List String Psatz.
 From AUXLib Require Import ListLib.
 From SimpleC.EE.Applications_human Require Export list_index_lib.
 From SimpleC.SL Require Import SeparationLogic.

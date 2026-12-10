@@ -1,10 +1,9 @@
 
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Lists.List.
-Require Import Lia.
+From Stdlib Require Import Classical_Prop.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import List Lia.
 Require Import SetsClass.SetsClass.
-Require Import Coq.Arith.Arith.
+From Stdlib Require Import Arith.
 From MaxMinLib Require Import MaxMin Interface.
 From MonadLib.StateRelMonad Require Import StateRelBasic StateRelHoare FixpointLib.
 From RecordUpdate Require Import RecordUpdate.

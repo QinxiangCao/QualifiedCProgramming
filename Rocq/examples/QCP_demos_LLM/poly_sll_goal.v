@@ -5,6 +5,29 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_LLM Require Import poly_sll_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import poly_sll_strategy_proof.
 
+Module Specs.
+Module reverse.
+Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (storeA: (Z -> (A -> Assertion))),
+ALL (l: (@list A)),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun p =>
+  (((@sll A) storeA p l )))
+  (fun p retval =>
+  (((@sll A) storeA retval ((@rev A) (l)) )))
+  F.
+End reverse.
+End Specs.
+
+Module FnPtrSpec.
+Module reverse.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "reverse" ) ) Specs.reverse.default.
+End reverse.
+End FnPtrSpec.
+
 (*----- Function reverse -----*)
 
 Definition reverse_safety_wit_1 :=

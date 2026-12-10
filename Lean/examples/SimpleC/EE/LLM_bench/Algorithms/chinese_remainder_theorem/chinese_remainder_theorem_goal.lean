@@ -181,6 +181,20 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (moduli_l)))) (PreH3 : ((
 
 noncomputable def chinese_remainder_theorem_safety_wit_5 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (i : Int) (product : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (moduli_l)))) (PreH3 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH4 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH7 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH8 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH9 : (1 <= (CRTProduct (moduli_l)))) (PreH10 : ((CRTProduct (moduli_l)) <= 46340)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (product = (CRTProduct (((@sublist Int) ((0 : Int)) (i) (moduli_l)))))) (PreH14 : (1 <= product)) (PreH15 : (product <= (CRTProduct (moduli_l)))) ,
+  (intArray.full moduli n moduli_l)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "remainders" ) )) # Ptr |-> (remainders))
+  ** ((( &( "moduli" ) )) # Ptr |-> (moduli))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "product" ) )) # Int |-> ((product * (Znth i moduli_l (0 : Int)))))
+  ** (intArray.full remainders n remainders_l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def chinese_remainder_theorem_safety_wit_6 : Prop :=
+  forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (i : Int) (product : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (moduli_l)))) (PreH3 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH4 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH7 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH8 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH9 : (1 <= (CRTProduct (moduli_l)))) (PreH10 : ((CRTProduct (moduli_l)) <= 46340)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (product = (CRTProduct (((@sublist Int) ((0 : Int)) (i) (moduli_l)))))) (PreH14 : (1 <= product)) (PreH15 : (product <= (CRTProduct (moduli_l)))) ,
   ((( &( "result" ) )) # Int |->_)
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -193,7 +207,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (moduli_l)))) (PreH3 : (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_6 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_7 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (i : Int) (product : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (moduli_l)))) (PreH3 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH4 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH7 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH8 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH9 : (1 <= (CRTProduct (moduli_l)))) (PreH10 : ((CRTProduct (moduli_l)) <= 46340)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (product = (CRTProduct (((@sublist Int) ((0 : Int)) (i) (moduli_l)))))) (PreH14 : (1 <= product)) (PreH15 : (product <= (CRTProduct (moduli_l)))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -208,7 +222,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (moduli_l)))) (PreH3 : (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_7 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_8 : Prop :=
   (
 forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (moduli_l)))) (PreH3 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH4 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH7 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH8 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH9 : (1 <= (CRTProduct (moduli_l)))) (PreH10 : ((CRTProduct (moduli_l)) <= 46340)) (PreH11 : (product = (CRTProduct (moduli_l)))) (PreH12 : (1 <= product)) (PreH13 : (product <= 46340)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= n)) (PreH16 : ((0 : Int) <= result)) (PreH17 : (result < product)) (PreH18 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH19 : (CRTUnprocessedZero moduli_l i result)) ,
@@ -242,7 +256,7 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (moduli_l)))) (PreH3 : ((
   “ ((Znth i moduli_l (0 : Int)) ≠ (0 : Int)) ”
 )
 
-noncomputable def chinese_remainder_theorem_safety_wit_7_split_goal_1 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_8_split_goal_1 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (moduli_l)))) (PreH3 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH4 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH7 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH8 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH9 : (1 <= (CRTProduct (moduli_l)))) (PreH10 : ((CRTProduct (moduli_l)) <= 46340)) (PreH11 : (product = (CRTProduct (moduli_l)))) (PreH12 : (1 <= product)) (PreH13 : (product <= 46340)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= n)) (PreH16 : ((0 : Int) <= result)) (PreH17 : (result < product)) (PreH18 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH19 : (CRTUnprocessedZero moduli_l i result)) ,
   (intArray.full moduli n moduli_l)
@@ -257,7 +271,7 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (moduli_l)))) (PreH3 : ((
 |--
   “ ((product ≠ (INT_MIN)) ∨ ((Znth i moduli_l (0 : Int)) ≠ (-1))) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_7_split_goal_2 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_8_split_goal_2 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (moduli_l)))) (PreH3 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH4 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH5 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH6 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH7 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH8 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH9 : (1 <= (CRTProduct (moduli_l)))) (PreH10 : ((CRTProduct (moduli_l)) <= 46340)) (PreH11 : (product = (CRTProduct (moduli_l)))) (PreH12 : (1 <= product)) (PreH13 : (product <= 46340)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= n)) (PreH16 : ((0 : Int) <= result)) (PreH17 : (result < product)) (PreH18 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH19 : (CRTUnprocessedZero moduli_l i result)) ,
   (intArray.full moduli n moduli_l)
@@ -272,7 +286,7 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (moduli_l)))) (PreH3 : ((
 |--
   “ ((Znth i moduli_l (0 : Int)) ≠ (0 : Int)) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_8 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_9 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH2 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (moduli_l)))) (PreH5 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH6 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH10 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH11 : (1 <= (CRTProduct (moduli_l)))) (PreH12 : ((CRTProduct (moduli_l)) <= 46340)) (PreH13 : (product = (CRTProduct (moduli_l)))) (PreH14 : (1 <= product)) (PreH15 : (product <= 46340)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= result)) (PreH19 : (result < product)) (PreH20 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH21 : (CRTUnprocessedZero moduli_l i result)) ,
   ((( &( "term" ) )) # Int |->_)
@@ -291,7 +305,7 @@ forall (PreH1 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) (
   “ (((x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) ≠ (-9223372036854775808)) ∨ (product ≠ (-1))) ” &&
   “ (product ≠ (0 : Int)) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_9 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_10 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH2 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (moduli_l)))) (PreH5 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH6 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH10 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH11 : (1 <= (CRTProduct (moduli_l)))) (PreH12 : ((CRTProduct (moduli_l)) <= 46340)) (PreH13 : (product = (CRTProduct (moduli_l)))) (PreH14 : (1 <= product)) (PreH15 : (product <= 46340)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= result)) (PreH19 : (result < product)) (PreH20 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH21 : (CRTUnprocessedZero moduli_l i result)) ,
   ((( &( "term" ) )) # Int |->_)
@@ -310,7 +324,7 @@ forall (PreH1 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) (
   “ ((x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (x_v * (Z.quot product (Znth i moduli_l (0 : Int))))) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_10 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_11 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH2 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (moduli_l)))) (PreH5 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH6 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH10 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH11 : (1 <= (CRTProduct (moduli_l)))) (PreH12 : ((CRTProduct (moduli_l)) <= 46340)) (PreH13 : (product = (CRTProduct (moduli_l)))) (PreH14 : (1 <= product)) (PreH15 : (product <= 46340)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= result)) (PreH19 : (result < product)) (PreH20 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH21 : (CRTUnprocessedZero moduli_l i result)) ,
   (intArray.full remainders n remainders_l)
@@ -329,7 +343,7 @@ forall (PreH1 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) (
   “ ((((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) ≠ (INT_MIN)) ∨ (product ≠ (-1))) ” &&
   “ (product ≠ (0 : Int)) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_11 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_12 : Prop :=
   (
 forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH2 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (moduli_l)))) (PreH5 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH6 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH10 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH11 : (1 <= (CRTProduct (moduli_l)))) (PreH12 : ((CRTProduct (moduli_l)) <= 46340)) (PreH13 : (product = (CRTProduct (moduli_l)))) (PreH14 : (1 <= product)) (PreH15 : (product <= 46340)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= result)) (PreH19 : (result < product)) (PreH20 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH21 : (CRTUnprocessedZero moduli_l i result)) ,
@@ -369,7 +383,7 @@ forall (PreH1 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) (
   “ ((INT_MIN) <= ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int)))) ”
 )
 
-noncomputable def chinese_remainder_theorem_safety_wit_11_split_goal_1 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_12_split_goal_1 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH2 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (moduli_l)))) (PreH5 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH6 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH10 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH11 : (1 <= (CRTProduct (moduli_l)))) (PreH12 : ((CRTProduct (moduli_l)) <= 46340)) (PreH13 : (product = (CRTProduct (moduli_l)))) (PreH14 : (1 <= product)) (PreH15 : (product <= 46340)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= result)) (PreH19 : (result < product)) (PreH20 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH21 : (CRTUnprocessedZero moduli_l i result)) ,
   (intArray.full remainders n remainders_l)
@@ -387,7 +401,7 @@ forall (PreH1 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) (
 |--
   “ (((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) <= INT_MAX) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_11_split_goal_2 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_12_split_goal_2 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH2 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (moduli_l)))) (PreH5 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH6 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH10 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH11 : (1 <= (CRTProduct (moduli_l)))) (PreH12 : ((CRTProduct (moduli_l)) <= 46340)) (PreH13 : (product = (CRTProduct (moduli_l)))) (PreH14 : (1 <= product)) (PreH15 : (product <= 46340)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= result)) (PreH19 : (result < product)) (PreH20 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH21 : (CRTUnprocessedZero moduli_l i result)) ,
   (intArray.full remainders n remainders_l)
@@ -405,7 +419,7 @@ forall (PreH1 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) (
 |--
   “ ((INT_MIN) <= ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int)))) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_12 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_13 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH2 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (moduli_l)))) (PreH5 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH6 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH10 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH11 : (1 <= (CRTProduct (moduli_l)))) (PreH12 : ((CRTProduct (moduli_l)) <= 46340)) (PreH13 : (product = (CRTProduct (moduli_l)))) (PreH14 : (1 <= product)) (PreH15 : (product <= 46340)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= result)) (PreH19 : (result < product)) (PreH20 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH21 : (CRTUnprocessedZero moduli_l i result)) ,
   (intArray.full remainders n remainders_l)
@@ -424,7 +438,7 @@ forall (PreH1 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_13 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_14 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) < (0 : Int))) (PreH2 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (moduli_l)))) (PreH6 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH7 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH10 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH11 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH12 : (1 <= (CRTProduct (moduli_l)))) (PreH13 : ((CRTProduct (moduli_l)) <= 46340)) (PreH14 : (product = (CRTProduct (moduli_l)))) (PreH15 : (1 <= product)) (PreH16 : (product <= 46340)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : ((0 : Int) <= result)) (PreH20 : (result < product)) (PreH21 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH22 : (CRTUnprocessedZero moduli_l i result)) ,
   (intArray.full remainders n remainders_l)
@@ -443,7 +457,7 @@ forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth
   “ (((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) + product) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) + product)) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_14 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_15 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) < (0 : Int))) (PreH2 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (moduli_l)))) (PreH6 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH7 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH10 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH11 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH12 : (1 <= (CRTProduct (moduli_l)))) (PreH13 : ((CRTProduct (moduli_l)) <= 46340)) (PreH14 : (product = (CRTProduct (moduli_l)))) (PreH15 : (1 <= product)) (PreH16 : (product <= 46340)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : ((0 : Int) <= result)) (PreH20 : (result < product)) (PreH21 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH22 : (CRTUnprocessedZero moduli_l i result)) ,
   (intArray.full remainders n remainders_l)
@@ -462,7 +476,7 @@ forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth
   “ (((result + ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) + product)) ≠ (INT_MIN)) ∨ (product ≠ (-1))) ” &&
   “ (product ≠ (0 : Int)) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_15 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_16 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) < (0 : Int))) (PreH2 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (moduli_l)))) (PreH6 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH7 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH10 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH11 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH12 : (1 <= (CRTProduct (moduli_l)))) (PreH13 : ((CRTProduct (moduli_l)) <= 46340)) (PreH14 : (product = (CRTProduct (moduli_l)))) (PreH15 : (1 <= product)) (PreH16 : (product <= 46340)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : ((0 : Int) <= result)) (PreH20 : (result < product)) (PreH21 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH22 : (CRTUnprocessedZero moduli_l i result)) ,
   (intArray.full remainders n remainders_l)
@@ -481,7 +495,7 @@ forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth
   “ ((result + ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) + product)) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (result + ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) + product))) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_16 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_17 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) >= (0 : Int))) (PreH2 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (moduli_l)))) (PreH6 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH7 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH10 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH11 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH12 : (1 <= (CRTProduct (moduli_l)))) (PreH13 : ((CRTProduct (moduli_l)) <= 46340)) (PreH14 : (product = (CRTProduct (moduli_l)))) (PreH15 : (1 <= product)) (PreH16 : (product <= 46340)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : ((0 : Int) <= result)) (PreH20 : (result < product)) (PreH21 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH22 : (CRTUnprocessedZero moduli_l i result)) ,
   (intArray.full remainders n remainders_l)
@@ -500,7 +514,7 @@ forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth
   “ (((result + (Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product)) ≠ (INT_MIN)) ∨ (product ≠ (-1))) ” &&
   “ (product ≠ (0 : Int)) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_17 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_18 : Prop :=
   (
 forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) >= (0 : Int))) (PreH2 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (moduli_l)))) (PreH6 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH7 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH10 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH11 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH12 : (1 <= (CRTProduct (moduli_l)))) (PreH13 : ((CRTProduct (moduli_l)) <= 46340)) (PreH14 : (product = (CRTProduct (moduli_l)))) (PreH15 : (1 <= product)) (PreH16 : (product <= 46340)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : ((0 : Int) <= result)) (PreH20 : (result < product)) (PreH21 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH22 : (CRTUnprocessedZero moduli_l i result)) ,
@@ -540,7 +554,7 @@ forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth
   “ ((INT_MIN) <= (result + (Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product))) ”
 )
 
-noncomputable def chinese_remainder_theorem_safety_wit_17_split_goal_1 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_18_split_goal_1 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) >= (0 : Int))) (PreH2 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (moduli_l)))) (PreH6 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH7 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH10 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH11 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH12 : (1 <= (CRTProduct (moduli_l)))) (PreH13 : ((CRTProduct (moduli_l)) <= 46340)) (PreH14 : (product = (CRTProduct (moduli_l)))) (PreH15 : (1 <= product)) (PreH16 : (product <= 46340)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : ((0 : Int) <= result)) (PreH20 : (result < product)) (PreH21 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH22 : (CRTUnprocessedZero moduli_l i result)) ,
   (intArray.full remainders n remainders_l)
@@ -558,7 +572,7 @@ forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth
 |--
   “ ((result + (Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product)) <= INT_MAX) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_17_split_goal_2 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_18_split_goal_2 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) >= (0 : Int))) (PreH2 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (moduli_l)))) (PreH6 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH7 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH10 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH11 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH12 : (1 <= (CRTProduct (moduli_l)))) (PreH13 : ((CRTProduct (moduli_l)) <= 46340)) (PreH14 : (product = (CRTProduct (moduli_l)))) (PreH15 : (1 <= product)) (PreH16 : (product <= 46340)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : ((0 : Int) <= result)) (PreH20 : (result < product)) (PreH21 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH22 : (CRTUnprocessedZero moduli_l i result)) ,
   (intArray.full remainders n remainders_l)
@@ -576,7 +590,7 @@ forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth
 |--
   “ ((INT_MIN) <= (result + (Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product))) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_18 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_19 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) < (0 : Int))) (PreH2 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (moduli_l)))) (PreH6 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH7 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH10 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH11 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH12 : (1 <= (CRTProduct (moduli_l)))) (PreH13 : ((CRTProduct (moduli_l)) <= 46340)) (PreH14 : (product = (CRTProduct (moduli_l)))) (PreH15 : (1 <= product)) (PreH16 : (product <= 46340)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : ((0 : Int) <= result)) (PreH20 : (result < product)) (PreH21 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH22 : (CRTUnprocessedZero moduli_l i result)) ,
   (intArray.full remainders n remainders_l)
@@ -591,7 +605,22 @@ forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def chinese_remainder_theorem_safety_wit_19 : Prop :=
+noncomputable def chinese_remainder_theorem_safety_wit_20 : Prop :=
+  forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
+forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) < (0 : Int))) (PreH2 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (moduli_l)))) (PreH6 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH7 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH10 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH11 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH12 : (1 <= (CRTProduct (moduli_l)))) (PreH13 : ((CRTProduct (moduli_l)) <= 46340)) (PreH14 : (product = (CRTProduct (moduli_l)))) (PreH15 : (1 <= product)) (PreH16 : (product <= 46340)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : ((0 : Int) <= result)) (PreH20 : (result < product)) (PreH21 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH22 : (CRTUnprocessedZero moduli_l i result)) ,
+  (intArray.full remainders n remainders_l)
+  ** (intArray.full moduli n moduli_l)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "remainders" ) )) # Ptr |-> (remainders))
+  ** ((( &( "moduli" ) )) # Ptr |-> (moduli))
+  ** ((( &( "product" ) )) # Int |-> (product))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "result" ) )) # Int |-> ((Z.rem (result + ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) + product)) product)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def chinese_remainder_theorem_safety_wit_21 : Prop :=
   forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
 forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) >= (0 : Int))) (PreH2 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (moduli_l)))) (PreH6 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH7 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH10 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH11 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH12 : (1 <= (CRTProduct (moduli_l)))) (PreH13 : ((CRTProduct (moduli_l)) <= 46340)) (PreH14 : (product = (CRTProduct (moduli_l)))) (PreH15 : (1 <= product)) (PreH16 : (product <= 46340)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : ((0 : Int) <= result)) (PreH20 : (result < product)) (PreH21 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH22 : (CRTUnprocessedZero moduli_l i result)) ,
   (intArray.full remainders n remainders_l)
@@ -605,6 +634,21 @@ forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def chinese_remainder_theorem_safety_wit_22 : Prop :=
+  forall (remainders_l : (List Int)) (moduli_l : (List Int)) (n : Int) (remainders : Int) (moduli : Int) (product : Int) (i : Int) (result : Int) (retval : Int) (x_v : Int) (y_v : Int) ,
+forall (PreH1 : ((Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product) >= (0 : Int))) (PreH2 : (retval = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH3 : ((((Z.quot product (Znth i moduli_l (0 : Int))) * x_v) + ((Znth i moduli_l (0 : Int)) * y_v)) = (Zgcd ((Z.quot product (Znth i moduli_l (0 : Int)))) ((Znth i moduli_l (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (moduli_l)))) (PreH6 : (((@Zlength Int) (remainders_l)) = ((@Zlength Int) (moduli_l)))) (PreH7 : (1 <= ((@Zlength Int) (moduli_l)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) moduli_l)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) remainders_l)) (PreH10 : ((@Forall2 Int Int) (LT.lt (α := Int)) remainders_l moduli_l)) (PreH11 : forall (j : Int), forall (k : Int), (((((0 : Int) <= j) ∧ (j < k)) ∧ (k < ((@Zlength Int) (moduli_l)))) -> ((Zgcd (((@Znth Int) (j) (moduli_l) ((0 : Int)))) (((@Znth Int) (k) (moduli_l) ((0 : Int))))) = 1))) (PreH12 : (1 <= (CRTProduct (moduli_l)))) (PreH13 : ((CRTProduct (moduli_l)) <= 46340)) (PreH14 : (product = (CRTProduct (moduli_l)))) (PreH15 : (1 <= product)) (PreH16 : (product <= 46340)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : ((0 : Int) <= result)) (PreH20 : (result < product)) (PreH21 : (CRTConsistentPrefix remainders_l moduli_l i result)) (PreH22 : (CRTUnprocessedZero moduli_l i result)) ,
+  (intArray.full remainders n remainders_l)
+  ** (intArray.full moduli n moduli_l)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "remainders" ) )) # Ptr |-> (remainders))
+  ** ((( &( "moduli" ) )) # Ptr |-> (moduli))
+  ** ((( &( "product" ) )) # Int |-> (product))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "result" ) )) # Int |-> ((Z.rem (result + (Z.rem ((signed_last_nbits ((Z.rem (x_v * (Z.quot product (Znth i moduli_l (0 : Int)))) product)) (32)) * (Znth i remainders_l (0 : Int))) product)) product)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def chinese_remainder_theorem_entail_wit_1 : Prop :=
   (
@@ -1140,25 +1184,28 @@ structure VC_Correct : Type where
   proof_of_chinese_remainder_theorem_safety_wit_4 : chinese_remainder_theorem_safety_wit_4
   proof_of_chinese_remainder_theorem_safety_wit_5 : chinese_remainder_theorem_safety_wit_5
   proof_of_chinese_remainder_theorem_safety_wit_6 : chinese_remainder_theorem_safety_wit_6
-  proof_of_chinese_remainder_theorem_safety_wit_8 : chinese_remainder_theorem_safety_wit_8
+  proof_of_chinese_remainder_theorem_safety_wit_7 : chinese_remainder_theorem_safety_wit_7
   proof_of_chinese_remainder_theorem_safety_wit_9 : chinese_remainder_theorem_safety_wit_9
   proof_of_chinese_remainder_theorem_safety_wit_10 : chinese_remainder_theorem_safety_wit_10
-  proof_of_chinese_remainder_theorem_safety_wit_12 : chinese_remainder_theorem_safety_wit_12
+  proof_of_chinese_remainder_theorem_safety_wit_11 : chinese_remainder_theorem_safety_wit_11
   proof_of_chinese_remainder_theorem_safety_wit_13 : chinese_remainder_theorem_safety_wit_13
   proof_of_chinese_remainder_theorem_safety_wit_14 : chinese_remainder_theorem_safety_wit_14
   proof_of_chinese_remainder_theorem_safety_wit_15 : chinese_remainder_theorem_safety_wit_15
   proof_of_chinese_remainder_theorem_safety_wit_16 : chinese_remainder_theorem_safety_wit_16
-  proof_of_chinese_remainder_theorem_safety_wit_18 : chinese_remainder_theorem_safety_wit_18
+  proof_of_chinese_remainder_theorem_safety_wit_17 : chinese_remainder_theorem_safety_wit_17
   proof_of_chinese_remainder_theorem_safety_wit_19 : chinese_remainder_theorem_safety_wit_19
+  proof_of_chinese_remainder_theorem_safety_wit_20 : chinese_remainder_theorem_safety_wit_20
+  proof_of_chinese_remainder_theorem_safety_wit_21 : chinese_remainder_theorem_safety_wit_21
+  proof_of_chinese_remainder_theorem_safety_wit_22 : chinese_remainder_theorem_safety_wit_22
   proof_of_chinese_remainder_theorem_partial_solve_wit_1 : chinese_remainder_theorem_partial_solve_wit_1
   proof_of_chinese_remainder_theorem_partial_solve_wit_2 : chinese_remainder_theorem_partial_solve_wit_2
   proof_of_chinese_remainder_theorem_partial_solve_wit_3 : chinese_remainder_theorem_partial_solve_wit_3
   proof_of_chinese_remainder_theorem_partial_solve_wit_4 : chinese_remainder_theorem_partial_solve_wit_4
   proof_of_chinese_remainder_theorem_partial_solve_wit_5 : chinese_remainder_theorem_partial_solve_wit_5
   proof_of_chinese_remainder_theorem_safety_wit_3 : chinese_remainder_theorem_safety_wit_3
-  proof_of_chinese_remainder_theorem_safety_wit_7 : chinese_remainder_theorem_safety_wit_7
-  proof_of_chinese_remainder_theorem_safety_wit_11 : chinese_remainder_theorem_safety_wit_11
-  proof_of_chinese_remainder_theorem_safety_wit_17 : chinese_remainder_theorem_safety_wit_17
+  proof_of_chinese_remainder_theorem_safety_wit_8 : chinese_remainder_theorem_safety_wit_8
+  proof_of_chinese_remainder_theorem_safety_wit_12 : chinese_remainder_theorem_safety_wit_12
+  proof_of_chinese_remainder_theorem_safety_wit_18 : chinese_remainder_theorem_safety_wit_18
   proof_of_chinese_remainder_theorem_entail_wit_1 : chinese_remainder_theorem_entail_wit_1
   proof_of_chinese_remainder_theorem_entail_wit_2 : chinese_remainder_theorem_entail_wit_2
   proof_of_chinese_remainder_theorem_entail_wit_3 : chinese_remainder_theorem_entail_wit_3

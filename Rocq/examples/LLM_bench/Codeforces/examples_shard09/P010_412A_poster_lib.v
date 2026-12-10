@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -87,7 +85,7 @@ Definition SolverOutputBridge
 (* The frozen definitions above deliberately state optimality over arbitrary
    action traces.  The following append-only development supplies the finite
    counting facts used by the two endpoint candidates. *)
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 Definition poster_move_weight (a : Z * Z) : Z := Z.abs (fst a).
 Definition poster_print_weight (a : Z * Z) : Z :=

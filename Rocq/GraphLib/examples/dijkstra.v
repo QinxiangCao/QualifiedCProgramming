@@ -1,8 +1,6 @@
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import List ZArith.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import Classical_Prop Psatz.
 Require Import SetsClass.SetsClass.
 From GraphLib Require Import graph_basic reachable_basic path path_basic epath Zweight.
 From GraphLib Require Import floyd.

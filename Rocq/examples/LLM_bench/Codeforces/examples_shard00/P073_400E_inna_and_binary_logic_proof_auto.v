@@ -140,6 +140,18 @@ Proof. Admitted.
 Lemma proof_of_pull_safety_wit_63 : pull_safety_wit_63.
 Proof. Admitted.
 
+Lemma proof_of_pull_safety_wit_64 : pull_safety_wit_64.
+Proof. Admitted.
+
+Lemma proof_of_pull_safety_wit_65 : pull_safety_wit_65.
+Proof. Admitted.
+
+Lemma proof_of_pull_safety_wit_66 : pull_safety_wit_66.
+Proof. Admitted.
+
+Lemma proof_of_pull_safety_wit_67 : pull_safety_wit_67.
+Proof. Admitted.
+
 Lemma proof_of_pull_partial_solve_wit_1 : pull_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -326,6 +338,12 @@ Proof. Admitted.
 Lemma proof_of_build_safety_wit_24 : build_safety_wit_24.
 Proof. Admitted.
 
+Lemma proof_of_build_safety_wit_25 : build_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_build_safety_wit_26 : build_safety_wit_26.
+Proof. Admitted.
+
 Lemma proof_of_build_partial_solve_wit_1 : build_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -407,6 +425,9 @@ Proof. Admitted.
 Lemma proof_of_update_safety_wit_19 : update_safety_wit_19.
 Proof. Admitted.
 
+Lemma proof_of_update_safety_wit_20 : update_safety_wit_20.
+Proof. Admitted.
+
 Lemma proof_of_update_partial_solve_wit_1 : update_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -470,10 +491,10 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_14 : solver_safety_wit_14.
 Proof. Admitted.
 
-Lemma proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Lemma proof_of_solver_safety_wit_15 : solver_safety_wit_15.
 Proof. Admitted.
 
-Lemma proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Lemma proof_of_solver_safety_wit_16 : solver_safety_wit_16.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_20 : solver_safety_wit_20.
@@ -492,6 +513,15 @@ Lemma proof_of_solver_safety_wit_24 : solver_safety_wit_24.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_25 : solver_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_26 : solver_safety_wit_26.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_27 : solver_safety_wit_27.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_28 : solver_safety_wit_28.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.

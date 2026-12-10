@@ -4,6 +4,80 @@ Require Import AUXLib.MonotonicList.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i64], i64)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+HoareFun ([ * i32; i32; i64], i64)%ctype
+  (fun '((_ as a), ((_ as n), (_ as k))) =>
+  (“ (1 <= k) ”
+  &&  “ (k <= 1000000000) ”
+  &&  “ (Pre k values ) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000))) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  (IntArray.full a n values )))
+  (fun '((_ as a), ((_ as n), (_ as k))) retval =>
+  (EX (a_after: (@list Z)) ,
+  “ (Spec k values retval ) ”
+  &&  “ (Permutation values a_after ) ”
+  &&  (IntArray.full a n a_after )))
+  F.
+End solver.
+Module cost.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i64], i64)%ctype :=
+  fun F =>
+ALL (sorted: (@list Z)),
+HoareFun ([ * i32; i32; i64], i64)%ctype
+  (fun '((_ as a), ((_ as n), (_ as m))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ (0 <= m) ”
+  &&  “ (m <= 2000000000) ”
+  &&  “ (((@Zlength Z) (sorted)) = n) ”
+  &&  “ (mono_nondec sorted ) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i sorted 0)) /\ ((Znth i sorted 0) <= 1000000000))) ”
+  &&  (IntArray.full a n sorted )))
+  (fun '((_ as a), ((_ as n), (_ as m))) retval =>
+  (“ (retval = (MedianRaiseCost (sorted) (m))) ”
+  &&  (IntArray.full a n sorted )))
+  F.
+End cost.
+Module quicksort.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32], void)%ctype
+  (fun '((_ as arr), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), (_ as n)) (_ : unit) =>
+  (EX (l1: (@list Z)) ,
+  “ (Permutation l l1 ) ”
+  &&  “ (mono_nondec l1 ) ”
+  &&  (IntArray.full arr n l1 )))
+  F.
+End quicksort.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module cost.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "cost" ) ) Specs.cost.default.
+End cost.
+Module quicksort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quicksort" ) ) Specs.quicksort.default.
+End quicksort.
+End FnPtrSpec.
+
 (*----- Function cost -----*)
 
 Definition cost_safety_wit_1 :=
@@ -118,6 +192,19 @@ forall (sorted: (@list Z)) (a: Z) (n: Z) (m: Z) (i: Z) (need: Z)  (PreH1 : ((Znt
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition cost_safety_wit_7 :=
+forall (sorted: (@list Z)) (a: Z) (n: Z) (m: Z) (i: Z) (need: Z)  (PreH1 : ((Znth i sorted 0) < m)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (0 <= m)) (PreH6 : (m <= 2000000000)) (PreH7 : (((@Zlength Z) (sorted)) = n)) (PreH8 : (mono_nondec sorted )) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((1 <= (Znth j sorted 0)) /\ ((Znth j sorted 0) <= 1000000000)))) (PreH10 : (0 <= i)) (PreH11 : ((n ÷ 2 ) <= i)) (PreH12 : (i <= n)) (PreH13 : (0 <= need)) (PreH14 : (need <= ((i - (n ÷ 2 ) ) * 2000000000 ))) (PreH15 : (MedianCostPrefix sorted m i need )),
+  (IntArray.full a n sorted )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int64  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "need" ) )) # Int64  |-> (need + (m - (Znth i sorted 0) ) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition cost_entail_wit_1 :=
@@ -871,6 +958,7 @@ Axiom proof_of_cost_safety_wit_3 : cost_safety_wit_3.
 Axiom proof_of_cost_safety_wit_4 : cost_safety_wit_4.
 Axiom proof_of_cost_safety_wit_5 : cost_safety_wit_5.
 Axiom proof_of_cost_safety_wit_6 : cost_safety_wit_6.
+Axiom proof_of_cost_safety_wit_7 : cost_safety_wit_7.
 Axiom proof_of_cost_entail_wit_1 : cost_entail_wit_1.
 Axiom proof_of_cost_entail_wit_2 : cost_entail_wit_2.
 Axiom proof_of_cost_entail_wit_3_1 : cost_entail_wit_3_1.

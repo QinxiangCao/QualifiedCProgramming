@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Basic operations on floats: alignment, addition, multiplication *)
 
-From Coq Require Import ZArith Reals Lia.
+From Stdlib Require Import ZArith Reals Lia.
 
 Require Import Zaux Raux Defs Float_prop.
 
@@ -37,7 +37,7 @@ Arguments Float {beta}.
 Definition Falign (f1 f2 : float beta) :=
   let '(Float m1 e1) := f1 in
   let '(Float m2 e2) := f2 in
-  if Zle_bool e1 e2
+  if Z.leb e1 e2
   then (m1, (m2 * Zpower beta (e2 - e1))%Z, e1)
   else ((m1 * Zpower beta (e1 - e2))%Z, m2, e2).
 
@@ -49,7 +49,7 @@ Proof.
 unfold Falign.
 intros (m1, e1) (m2, e2).
 generalize (Zle_cases e1 e2).
-case (Zle_bool e1 e2) ; intros He ; split ; trivial.
+case (Z.leb e1 e2) ; intros He ; split ; trivial.
 now rewrite <- F2R_change_exp.
 rewrite <- F2R_change_exp.
 apply refl_equal.
@@ -62,7 +62,7 @@ Theorem Falign_spec_exp:
 Proof.
 intros (m1,e1) (m2,e2).
 unfold Falign; simpl.
-generalize (Zle_cases e1 e2);case (Zle_bool e1 e2); intros He.
+generalize (Zle_cases e1 e2);case (Z.leb e1 e2); intros He.
 case (Zmin_spec e1 e2); intros (H1,H2); easy.
 case (Zmin_spec e1 e2); intros (H1,H2); easy.
 Qed.

@@ -1,0 +1,3 @@
+session QCP_modular_inverse = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  theories modular_inverse_goal modular_inverse_proof_auto modular_inverse_proof_manual modular_inverse_goal_check

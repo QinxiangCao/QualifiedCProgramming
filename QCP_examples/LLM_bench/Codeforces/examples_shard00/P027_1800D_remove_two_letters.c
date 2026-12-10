@@ -10,6 +10,7 @@
       (CharArray::full : Z -> Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P027_1800D_remove_two_letters_lib */
+/*@ Import Isabelle imports P027_1800D_remove_two_letters_lib */
 /* QCP_INSERT_END:P027_1800D_remove_two_letters.support */
 /*@ Extern Coq (EqualGapTwoCount : list Z -> Z -> Z) */
 static int solver(const char *s, int n)/* QCP_INSERT_BEGIN:P027_1800D_remove_two_letters.contract */

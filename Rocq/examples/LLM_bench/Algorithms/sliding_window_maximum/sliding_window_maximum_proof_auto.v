@@ -58,6 +58,27 @@ Proof. Admitted.
 Lemma proof_of_maxSlidingWindow_safety_wit_18 : maxSlidingWindow_safety_wit_18.
 Proof. Admitted.
 
+Lemma proof_of_maxSlidingWindow_safety_wit_19 : maxSlidingWindow_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_maxSlidingWindow_safety_wit_20 : maxSlidingWindow_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_maxSlidingWindow_safety_wit_21 : maxSlidingWindow_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_maxSlidingWindow_safety_wit_22 : maxSlidingWindow_safety_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_maxSlidingWindow_safety_wit_23 : maxSlidingWindow_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_maxSlidingWindow_safety_wit_24 : maxSlidingWindow_safety_wit_24.
+Proof. Admitted.
+
+Lemma proof_of_maxSlidingWindow_safety_wit_25 : maxSlidingWindow_safety_wit_25.
+Proof. Admitted.
+
 Lemma proof_of_maxSlidingWindow_entail_wit_10_2 : maxSlidingWindow_entail_wit_10_2.
 Proof. Admitted.
 

@@ -123,6 +123,19 @@ forall (PreH1 : (fill < numsSize)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (n
 
 noncomputable def lengthOfLNDS_safety_wit_4 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (initialized : (List Int)) (fill : Int) ,
+forall (PreH1 : (fill < numsSize)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : ((0 : Int) <= fill)) (PreH6 : (fill <= numsSize)) (PreH7 : (((@Zlength Int) (initialized)) = fill)) ,
+  (intArray.seg ( &( "tails" ) ) (0 : Int) (fill + 1) (initialized ++ ((0 : Int) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "tails" ) ) (fill + 1) 100000)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "fill" ) )) # Int |-> (fill))
+  ** (intArray.full nums numsSize l)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def lengthOfLNDS_safety_wit_5 : Prop :=
+  forall (l : (List Int)) (nums : Int) (numsSize : Int) (initialized : (List Int)) (fill : Int) ,
 forall (PreH1 : (fill >= numsSize)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : ((0 : Int) <= fill)) (PreH6 : (fill <= numsSize)) (PreH7 : (((@Zlength Int) (initialized)) = fill)) ,
   ((( &( "len" ) )) # Int |->_)
   ** ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -134,7 +147,7 @@ forall (PreH1 : (fill >= numsSize)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def lengthOfLNDS_safety_wit_5 : Prop :=
+noncomputable def lengthOfLNDS_safety_wit_6 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (initialized : (List Int)) (fill : Int) ,
 forall (PreH1 : (fill >= numsSize)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : ((0 : Int) <= fill)) (PreH6 : (fill <= numsSize)) (PreH7 : (((@Zlength Int) (initialized)) = fill)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -148,7 +161,7 @@ forall (PreH1 : (fill >= numsSize)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def lengthOfLNDS_safety_wit_6 : Prop :=
+noncomputable def lengthOfLNDS_safety_wit_7 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) ,
 forall (PreH1 : (i < numsSize)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH11 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH12 : (LNDSOptimalLength l i len)) (PreH13 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) ,
   ((( &( "left" ) )) # Int |->_)
@@ -164,7 +177,7 @@ forall (PreH1 : (i < numsSize)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (nums
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def lengthOfLNDS_safety_wit_7 : Prop :=
+noncomputable def lengthOfLNDS_safety_wit_8 : Prop :=
   (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH15 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH16 : (LNDSOptimalLength l i len)) (PreH17 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH18 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len x left right)) ,
@@ -202,7 +215,7 @@ forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (nums
   “ ((INT_MIN) <= (left + (Z.quot (right - left) 2))) ”
 )
 
-noncomputable def lengthOfLNDS_safety_wit_7_split_goal_1 : Prop :=
+noncomputable def lengthOfLNDS_safety_wit_8_split_goal_1 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH15 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH16 : (LNDSOptimalLength l i len)) (PreH17 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH18 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len x left right)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -219,7 +232,7 @@ forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (nums
 |--
   “ ((left + (Z.quot (right - left) 2)) <= INT_MAX) ”
 
-noncomputable def lengthOfLNDS_safety_wit_7_split_goal_2 : Prop :=
+noncomputable def lengthOfLNDS_safety_wit_8_split_goal_2 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH15 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH16 : (LNDSOptimalLength l i len)) (PreH17 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH18 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len x left right)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -236,7 +249,7 @@ forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (nums
 |--
   “ ((INT_MIN) <= (left + (Z.quot (right - left) 2))) ”
 
-noncomputable def lengthOfLNDS_safety_wit_8 : Prop :=
+noncomputable def lengthOfLNDS_safety_wit_9 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH15 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH16 : (LNDSOptimalLength l i len)) (PreH17 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH18 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len x left right)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -254,7 +267,7 @@ forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (nums
   “ (((right - left) ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
-noncomputable def lengthOfLNDS_safety_wit_9 : Prop :=
+noncomputable def lengthOfLNDS_safety_wit_10 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH15 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH16 : (LNDSOptimalLength l i len)) (PreH17 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH18 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len x left right)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -272,7 +285,7 @@ forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (nums
   “ ((right - left) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (right - left)) ”
 
-noncomputable def lengthOfLNDS_safety_wit_10 : Prop :=
+noncomputable def lengthOfLNDS_safety_wit_11 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH15 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH16 : (LNDSOptimalLength l i len)) (PreH17 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH18 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len x left right)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -290,7 +303,7 @@ forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (nums
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def lengthOfLNDS_safety_wit_11 : Prop :=
+noncomputable def lengthOfLNDS_safety_wit_12 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) (mid : Int) ,
 forall (PreH1 : ((Znth mid tails_cur (0 : Int)) <= x)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left < right)) (PreH13 : (right <= len)) (PreH14 : (left <= mid)) (PreH15 : (mid < right)) (PreH16 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH17 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH18 : (LNDSOptimalLength l i len)) (PreH19 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH20 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len x left right)) ,
   (intArray.full ( &( "tails" ) ) numsSize tails_cur)
@@ -308,7 +321,7 @@ forall (PreH1 : ((Znth mid tails_cur (0 : Int)) <= x)) (PreH2 : ((0 : Int) <= nu
   “ ((mid + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (mid + 1)) ”
 
-noncomputable def lengthOfLNDS_safety_wit_12 : Prop :=
+noncomputable def lengthOfLNDS_safety_wit_13 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) (mid : Int) ,
 forall (PreH1 : ((Znth mid tails_cur (0 : Int)) <= x)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left < right)) (PreH13 : (right <= len)) (PreH14 : (left <= mid)) (PreH15 : (mid < right)) (PreH16 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH17 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH18 : (LNDSOptimalLength l i len)) (PreH19 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH20 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len x left right)) ,
   (intArray.full ( &( "tails" ) ) numsSize tails_cur)
@@ -326,7 +339,7 @@ forall (PreH1 : ((Znth mid tails_cur (0 : Int)) <= x)) (PreH2 : ((0 : Int) <= nu
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def lengthOfLNDS_safety_wit_13 : Prop :=
+noncomputable def lengthOfLNDS_safety_wit_14 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_old : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left = len)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_old)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= len)) (PreH13 : (right = left)) (PreH14 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_old)) len)) (PreH15 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_old)) len)) (PreH16 : (LNDSOptimalLength l i len)) (PreH17 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_old)) len)) (PreH18 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_old)) len x left left)) ,
   ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -343,7 +356,7 @@ forall (PreH1 : (left = len)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSi
   “ ((len + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (len + 1)) ”
 
-noncomputable def lengthOfLNDS_safety_wit_14 : Prop :=
+noncomputable def lengthOfLNDS_safety_wit_15 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_old : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left = len)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_old)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= len)) (PreH13 : (right = left)) (PreH14 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_old)) len)) (PreH15 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_old)) len)) (PreH16 : (LNDSOptimalLength l i len)) (PreH17 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_old)) len)) (PreH18 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_old)) len x left left)) ,
   ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -360,7 +373,7 @@ forall (PreH1 : (left = len)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSi
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def lengthOfLNDS_safety_wit_15 : Prop :=
+noncomputable def lengthOfLNDS_safety_wit_16 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : ((0 : Int) <= numsSize)) (PreH2 : (numsSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = numsSize)) (PreH4 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < numsSize)) (PreH7 : ((0 : Int) <= len)) (PreH8 : (len <= (i + 1))) (PreH9 : (x = (Znth i l (0 : Int)))) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left <= len)) (PreH12 : (right = left)) (PreH13 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH14 : (LNDTailsRealizability l (i + 1) ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH15 : (LNDSOptimalLength l (i + 1) len)) (PreH16 : (LNDTailsMinimality l (i + 1) ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) ,
   ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -373,6 +386,20 @@ forall (PreH1 : ((0 : Int) <= numsSize)) (PreH2 : (numsSize <= 100000)) (PreH3 :
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def lengthOfLNDS_safety_wit_17 : Prop :=
+  forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
+forall (PreH1 : ((0 : Int) <= numsSize)) (PreH2 : (numsSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = numsSize)) (PreH4 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < numsSize)) (PreH7 : ((0 : Int) <= len)) (PreH8 : (len <= (i + 1))) (PreH9 : (x = (Znth i l (0 : Int)))) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left <= len)) (PreH12 : (right = left)) (PreH13 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH14 : (LNDTailsRealizability l (i + 1) ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH15 : (LNDSOptimalLength l (i + 1) len)) (PreH16 : (LNDTailsMinimality l (i + 1) ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) ,
+  ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** (intArray.full nums numsSize l)
+  ** (intArray.full ( &( "tails" ) ) numsSize tails_cur)
+  ** (intArray.undef_seg ( &( "tails" ) ) numsSize 100000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def lengthOfLNDS_entail_wit_1 : Prop :=
   (
@@ -1065,7 +1092,7 @@ structure VC_Correct : Type where
   proof_of_lengthOfLNDS_safety_wit_4 : lengthOfLNDS_safety_wit_4
   proof_of_lengthOfLNDS_safety_wit_5 : lengthOfLNDS_safety_wit_5
   proof_of_lengthOfLNDS_safety_wit_6 : lengthOfLNDS_safety_wit_6
-  proof_of_lengthOfLNDS_safety_wit_8 : lengthOfLNDS_safety_wit_8
+  proof_of_lengthOfLNDS_safety_wit_7 : lengthOfLNDS_safety_wit_7
   proof_of_lengthOfLNDS_safety_wit_9 : lengthOfLNDS_safety_wit_9
   proof_of_lengthOfLNDS_safety_wit_10 : lengthOfLNDS_safety_wit_10
   proof_of_lengthOfLNDS_safety_wit_11 : lengthOfLNDS_safety_wit_11
@@ -1073,13 +1100,15 @@ structure VC_Correct : Type where
   proof_of_lengthOfLNDS_safety_wit_13 : lengthOfLNDS_safety_wit_13
   proof_of_lengthOfLNDS_safety_wit_14 : lengthOfLNDS_safety_wit_14
   proof_of_lengthOfLNDS_safety_wit_15 : lengthOfLNDS_safety_wit_15
+  proof_of_lengthOfLNDS_safety_wit_16 : lengthOfLNDS_safety_wit_16
+  proof_of_lengthOfLNDS_safety_wit_17 : lengthOfLNDS_safety_wit_17
   proof_of_lengthOfLNDS_entail_wit_9 : lengthOfLNDS_entail_wit_9
   proof_of_lengthOfLNDS_return_wit_1 : lengthOfLNDS_return_wit_1
   proof_of_lengthOfLNDS_partial_solve_wit_1 : lengthOfLNDS_partial_solve_wit_1
   proof_of_lengthOfLNDS_partial_solve_wit_2 : lengthOfLNDS_partial_solve_wit_2
   proof_of_lengthOfLNDS_partial_solve_wit_3 : lengthOfLNDS_partial_solve_wit_3
   proof_of_lengthOfLNDS_partial_solve_wit_4 : lengthOfLNDS_partial_solve_wit_4
-  proof_of_lengthOfLNDS_safety_wit_7 : lengthOfLNDS_safety_wit_7
+  proof_of_lengthOfLNDS_safety_wit_8 : lengthOfLNDS_safety_wit_8
   proof_of_lengthOfLNDS_entail_wit_1 : lengthOfLNDS_entail_wit_1
   proof_of_lengthOfLNDS_entail_wit_2 : lengthOfLNDS_entail_wit_2
   proof_of_lengthOfLNDS_entail_wit_3 : lengthOfLNDS_entail_wit_3

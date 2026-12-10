@@ -1,6 +1,6 @@
-(coq.theory
+(rocq.theory
  (name RecordUpdate)
  (package coq-record-update)
  (synopsis "Generic support for updating record fields in Coq")
- (theories Ltac2)
- (flags -w -undeclared-scope))
+ (theories Stdlib Ltac2)
+ (flags :standard -w -undeclared-scope))

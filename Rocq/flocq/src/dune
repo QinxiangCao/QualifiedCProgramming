@@ -1,7 +1,8 @@
 ; Converted from:
 ; - _CoqProject: -R Rocq/flocq/src Flocq
-(coq.theory
+(rocq.theory
  (name Flocq)
+ (theories Stdlib)
  (modules
   Version
   Core.Raux

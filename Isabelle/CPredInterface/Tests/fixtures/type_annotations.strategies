@@ -1,0 +1,15 @@
+id : 0
+priority : core(0)
+left : (?x : Z / 2 == x / 2) at 0
+action : left_erase(0);
+
+id : 1
+priority : core(1)
+left : ((?xs : list{bool})[?i : Z] == xs[i]) at 0
+action : left_erase(0);
+
+id : 2
+priority : core(2)
+left : (?x : ?A == x) at 0
+       (?y : ?B == y) at 1
+action : left_erase(0); left_erase(1);

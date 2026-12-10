@@ -301,6 +301,33 @@ theorem proof_of_prim_forward_star_heap_safety_wit_98 : SimpleC.EE.LLM_bench.Alg
 theorem proof_of_prim_forward_star_heap_safety_wit_99 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_safety_wit_99 := by
   sorry
 
+theorem proof_of_prim_forward_star_heap_safety_wit_100 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_safety_wit_100 := by
+  sorry
+
+theorem proof_of_prim_forward_star_heap_safety_wit_101 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_safety_wit_101 := by
+  sorry
+
+theorem proof_of_prim_forward_star_heap_safety_wit_102 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_safety_wit_102 := by
+  sorry
+
+theorem proof_of_prim_forward_star_heap_safety_wit_103 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_safety_wit_103 := by
+  sorry
+
+theorem proof_of_prim_forward_star_heap_safety_wit_104 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_safety_wit_104 := by
+  sorry
+
+theorem proof_of_prim_forward_star_heap_safety_wit_105 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_safety_wit_105 := by
+  sorry
+
+theorem proof_of_prim_forward_star_heap_safety_wit_106 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_safety_wit_106 := by
+  sorry
+
+theorem proof_of_prim_forward_star_heap_safety_wit_107 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_safety_wit_107 := by
+  sorry
+
+theorem proof_of_prim_forward_star_heap_safety_wit_108 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_safety_wit_108 := by
+  sorry
+
 theorem proof_of_prim_forward_star_heap_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_partial_solve_wit_1 := by
   sorry
 

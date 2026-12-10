@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Rounding to nearest, ties to even: existence, unicity... *)
 
-From Coq Require Import ZArith Reals Lia.
+From Stdlib Require Import ZArith Reals Lia.
 
 Require Import Zaux Raux Defs Round_pred Generic_fmt Float_prop Ulp.
 

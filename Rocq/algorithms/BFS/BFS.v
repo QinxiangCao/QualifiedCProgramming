@@ -1,9 +1,6 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Arith.Compare_dec.
-Require Import Coq.Arith.PeanoNat.
+From Stdlib Require Import List.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import Classical_Prop Lia Compare_dec PeanoNat.
 Require Import SetsClass.SetsClass.
 From MonadLib.MonadErr Require Import MonadErrBasic MonadErrHoare MonadErrHoarePartial MonadErrLoop.
 From TraceLib.MonadErr Require Import TraceBasicErr GhostCodeErr TraceLoopErr CommonTacticsErr.

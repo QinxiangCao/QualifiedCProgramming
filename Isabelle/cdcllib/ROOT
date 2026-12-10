@@ -1,0 +1,14 @@
+session CDCLLib = ListLib +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0, timeout=600]
+  sessions "HOL-Library"
+  directories Support
+  theories
+    SAT_Permutation
+    sat_shared_lib
+    cdcl_shared_lib
+
+session CDCLLib_Tests in Tests = CDCLLib +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0, timeout=600]
+  theories
+    CDCLLib_Test
+    

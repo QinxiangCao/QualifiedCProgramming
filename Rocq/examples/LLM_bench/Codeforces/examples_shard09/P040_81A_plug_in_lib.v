@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -20,7 +18,7 @@ Definition Pre (s:list Z) : Prop :=
   True.
 Definition Spec (s out:list Z) : Prop := ReducedFrom s out.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma DeletePair_snoc__stack_transitions : forall a b c,
   DeletePair a b -> DeletePair (a ++ [c]) (b ++ [c]).
 Proof.

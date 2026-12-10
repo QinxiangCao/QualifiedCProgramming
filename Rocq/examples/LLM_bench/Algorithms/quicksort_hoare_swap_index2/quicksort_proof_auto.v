@@ -31,6 +31,12 @@ Proof. Admitted.
 Lemma proof_of_partition_safety_wit_4 : partition_safety_wit_4.
 Proof. Admitted.
 
+Lemma proof_of_partition_safety_wit_5 : partition_safety_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_partition_safety_wit_6 : partition_safety_wit_6.
+Proof. Admitted.
+
 Lemma proof_of_partition_entail_wit_2 : partition_entail_wit_2.
 Proof. Admitted.
 

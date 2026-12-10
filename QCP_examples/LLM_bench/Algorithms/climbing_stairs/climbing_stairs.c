@@ -1,5 +1,6 @@
 /*@ Extern Coq (ClimbingStairsCount : Z -> Z -> Prop) */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.climbing_stairs.climbing_stairs_lib */
+/*@ Import Isabelle imports climbing_stairs_lib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.climbing_stairs.climbing_stairs_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.Algorithms.climbing_stairs.climbing_stairs_lib */
 

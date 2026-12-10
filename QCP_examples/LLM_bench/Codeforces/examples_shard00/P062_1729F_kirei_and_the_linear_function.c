@@ -7,8 +7,6 @@
 #include "string.h"
 #include "array2_ext_def.h"
 
-typedef unsigned long size_t;
-
 void *calloc(size_t nmemb, size_t size)
 /*@ Require
       0 <= nmemb && size == sizeof(int)

@@ -1,5 +1,4 @@
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Lists.List.
+From Stdlib Require Import Classical_Prop List.
 From MonadLib.StateRelMonad Require Import StateRelBasic StateRelHoare FixpointLib.
 From TraceLib Require Import CommonTactics MapLib.
 From GraphLib Require Import GraphLib tarjan.

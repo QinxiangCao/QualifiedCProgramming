@@ -623,7 +623,7 @@ Proof.
   piano_split_pures; dump_pre_spatial; try assumption; try congruence; try (solve [etransitivity; eassumption]); lia.
 Qed.
 
-Lemma proof_of_build_initial_frontier_safety_wit_23 : build_initial_frontier_safety_wit_23.
+Lemma proof_of_build_initial_frontier_safety_wit_24 : build_initial_frontier_safety_wit_24.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   prop_apply (IntArray.full_Zlength pre (n + 1) ps). Intros_p Hlen.
@@ -635,7 +635,7 @@ Proof.
   piano_split_pures; dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_build_initial_frontier_safety_wit_26 : build_initial_frontier_safety_wit_26.
+Lemma proof_of_build_initial_frontier_safety_wit_27 : build_initial_frontier_safety_wit_27.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   prop_apply (IntArray.full_Zlength pre (n + 1) ps). Intros_p Hlen.

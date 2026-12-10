@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 Import ListNotations.
 Local Open Scope Z_scope.
 
@@ -17,9 +17,8 @@ Definition ModularMulProgress
       sign * (accumulator + current_multiplicand * remaining_multiplier) +
       modulus * quotient.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
-From Coq Require Import Lia.
+From Stdlib Require Import Lia Ring.
+From Stdlib Require Import Lia.
 Lemma modular_mul_progress_odd_step__odd_transition :
   forall original_multiplicand original_multiplier modulus
          current_multiplicand remaining_multiplier accumulator sign,

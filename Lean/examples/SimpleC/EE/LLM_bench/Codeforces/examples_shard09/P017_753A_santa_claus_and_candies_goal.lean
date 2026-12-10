@@ -160,6 +160,18 @@ noncomputable def solver_safety_wit_7 : Prop :=
 forall (PreH1 : ((used + (k + 1)) <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= k)) (PreH5 : (k <= n)) (PreH6 : (used = (triangular (k)))) (PreH7 : ((0 : Int) <= used)) (PreH8 : (used <= n)) ,
   ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "used" ) )) # Int64 |-> (used))
+  ** (intArray.undef_full out n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_8 : Prop :=
+  forall (n : Int) (out : Int) (k : Int) (used : Int) ,
+forall (PreH1 : ((used + (k + 1)) <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= k)) (PreH5 : (k <= n)) (PreH6 : (used = (triangular (k)))) (PreH7 : ((0 : Int) <= used)) (PreH8 : (used <= n)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
   ** ((( &( "k" ) )) # Int |-> ((k + 1)))
   ** ((( &( "used" ) )) # Int64 |-> (used))
   ** (intArray.undef_full out n)
@@ -167,7 +179,7 @@ forall (PreH1 : ((used + (k + 1)) <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)
   “ ((used + (k + 1)) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (used + (k + 1))) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (n : Int) (out : Int) (k : Int) (used : Int) ,
 forall (PreH1 : ((used + (k + 1)) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : ((0 : Int) <= k)) (PreH5 : (k <= n)) (PreH6 : (used = (triangular (k)))) (PreH7 : ((0 : Int) <= used)) (PreH8 : (used <= n)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -180,7 +192,7 @@ forall (PreH1 : ((used + (k + 1)) > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (n : Int) (out : Int) (written : (List Int)) (k : Int) (used : Int) (i : Int) ,
 forall (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (used = (triangular (k)))) (PreH7 : ((0 : Int) <= used)) (PreH8 : (used <= n)) (PreH9 : (n < (used + (k + 1)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= k)) (PreH12 : (CandyPrefix i written)) ,
   (intArray.seg out (0 : Int) (i + 1) (written ++ ((i + 1) :: (@List.nil Int))))
@@ -194,7 +206,21 @@ forall (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (n : Int) (out : Int) (written : (List Int)) (k : Int) (used : Int) (i : Int) ,
+forall (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (used = (triangular (k)))) (PreH7 : ((0 : Int) <= used)) (PreH8 : (used <= n)) (PreH9 : (n < (used + (k + 1)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= k)) (PreH12 : (CandyPrefix i written)) ,
+  (intArray.seg out (0 : Int) (i + 1) (written ++ ((i + 1) :: (@List.nil Int))))
+  ** (intArray.undef_seg out (i + 1) n)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "used" ) )) # Int64 |-> (used))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (n : Int) (out : Int) (written : (List Int)) (k : Int) (used : Int) (i : Int) ,
 forall (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (used = (triangular (k)))) (PreH7 : ((0 : Int) <= used)) (PreH8 : (used <= n)) (PreH9 : (n < (used + (k + 1)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= k)) (PreH12 : (CandyPrefix i written)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -208,7 +234,7 @@ forall (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (n : Int) (out : Int) (written : (List Int)) (k : Int) (used : Int) (i : Int) ,
 forall (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (used = (triangular (k)))) (PreH7 : ((0 : Int) <= used)) (PreH8 : (used <= n)) (PreH9 : (n < (used + (k + 1)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= k)) (PreH12 : (CandyPrefix i written)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -222,7 +248,7 @@ forall (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (n : Int) (out : Int) (written : (List Int)) (k : Int) (used : Int) (i : Int) ,
 forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (used = (triangular (k)))) (PreH7 : ((0 : Int) <= used)) (PreH8 : (used <= n)) (PreH9 : (n < (used + (k + 1)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= k)) (PreH12 : (CandyPrefix i written)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -235,7 +261,7 @@ forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <
   “ ((k - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k - 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (n : Int) (out : Int) (written : (List Int)) (k : Int) (used : Int) (i : Int) ,
 forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (used = (triangular (k)))) (PreH7 : ((0 : Int) <= used)) (PreH8 : (used <= n)) (PreH9 : (n < (used + (k + 1)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= k)) (PreH12 : (CandyPrefix i written)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -248,7 +274,7 @@ forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   (
 forall (n : Int) (out : Int) (written : (List Int)) (k : Int) (used : Int) (i : Int) ,
 forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (used = (triangular (k)))) (PreH7 : ((0 : Int) <= used)) (PreH8 : (used <= n)) (PreH9 : (n < (used + (k + 1)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= k)) (PreH12 : (CandyPrefix i written)) ,
@@ -276,7 +302,7 @@ forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <
   “ ((INT_MIN) <= ((Znth ((k - 1) - (0 : Int)) written (0 : Int)) + (n - used))) ”
 )
 
-noncomputable def solver_safety_wit_14_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_16_split_goal_1 : Prop :=
   forall (n : Int) (out : Int) (written : (List Int)) (k : Int) (used : Int) (i : Int) ,
 forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (used = (triangular (k)))) (PreH7 : ((0 : Int) <= used)) (PreH8 : (used <= n)) (PreH9 : (n < (used + (k + 1)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= k)) (PreH12 : (CandyPrefix i written)) ,
   (intArray.seg out (0 : Int) i written)
@@ -288,7 +314,7 @@ forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <
 |--
   “ (((Znth ((k - 1) - (0 : Int)) written (0 : Int)) + (n - used)) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_14_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_16_split_goal_2 : Prop :=
   forall (n : Int) (out : Int) (written : (List Int)) (k : Int) (used : Int) (i : Int) ,
 forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (used = (triangular (k)))) (PreH7 : ((0 : Int) <= used)) (PreH8 : (used <= n)) (PreH9 : (n < (used + (k + 1)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= k)) (PreH12 : (CandyPrefix i written)) ,
   (intArray.seg out (0 : Int) i written)
@@ -300,7 +326,7 @@ forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <
 |--
   “ ((INT_MIN) <= ((Znth ((k - 1) - (0 : Int)) written (0 : Int)) + (n - used))) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (n : Int) (out : Int) (written : (List Int)) (k : Int) (used : Int) (i : Int) ,
 forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (used = (triangular (k)))) (PreH7 : ((0 : Int) <= used)) (PreH8 : (used <= n)) (PreH9 : (n < (used + (k + 1)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= k)) (PreH12 : (CandyPrefix i written)) ,
   (intArray.seg out (0 : Int) i written)
@@ -595,11 +621,13 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
   proof_of_solver_safety_wit_12 : solver_safety_wit_12
   proof_of_solver_safety_wit_13 : solver_safety_wit_13
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
-  proof_of_solver_safety_wit_14 : solver_safety_wit_14
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

@@ -16,6 +16,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P003_1438A_specific_tastes
         (Spec : Z -> list Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P003_1438A_specific_tastes_of_andre_lib */
+/*@ Import Isabelle imports P003_1438A_specific_tastes_of_andre_lib */
 
 /* solver: pure.  Fills out[0..n-1] with a perfect array of length n. */
 static void solver(int n, int *out)

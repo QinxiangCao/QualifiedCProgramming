@@ -251,6 +251,24 @@ forall (PreH1 : ((0 : Int) <= (((@Znth Int) (j) (( SimpleC.stdlib.string_lib.c_s
 noncomputable def solver_safety_wit_8 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (j : Int) (score : Int) ,
 forall (PreH1 : ((0 : Int) <= (((@Znth Int) (j) (( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int)))))) ((0 : Int))) - 97))) (PreH2 : ((((@Znth Int) (j) (( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int)))))) ((0 : Int))) - 97) < 5)) (PreH3 : (len <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (len >= INT_MIN)) (PreH6 : (n >= INT_MIN)) (PreH7 : (j < len)) (PreH8 : (n = ((@Zlength (List Int)) (words_data)))) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : ((TotalLength (words_data)) <= 200000)) (PreH12 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH13 : (((@Zlength (List Int)) (rows)) = n)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < n)) (PreH17 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < len)) -> ((97 <= ((@Znth Int) (q) (( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int)))))) ((0 : Int)))) ∧ (((@Znth Int) (q) (( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int)))))) ((0 : Int))) <= 101)))) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= len)) (PreH21 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH22 : (((@Zlength Int) (cnt_data)) = 5)) (PreH23 : (ScoreBuildState words_data i score_mem)) (PreH24 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) j cnt_data)) ,
+  (intArray.full ( &( "cnt" ) ) 5 cnt_data)
+  ** (charArray.full row_ptr (len + 1) ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** (charPtrArray2.missing_i words n i row_ptr rows)
+  ** (((words + (i * sizeof(PTR)))) # Ptr |-> (row_ptr))
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+  ** (intArray.mixed_full score (5 * n) score_mem)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_9 : Prop :=
+  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (j : Int) (score : Int) ,
+forall (PreH1 : ((0 : Int) <= (((@Znth Int) (j) (( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int)))))) ((0 : Int))) - 97))) (PreH2 : ((((@Znth Int) (j) (( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int)))))) ((0 : Int))) - 97) < 5)) (PreH3 : (len <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (len >= INT_MIN)) (PreH6 : (n >= INT_MIN)) (PreH7 : (j < len)) (PreH8 : (n = ((@Zlength (List Int)) (words_data)))) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : ((TotalLength (words_data)) <= 200000)) (PreH12 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH13 : (((@Zlength (List Int)) (rows)) = n)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < n)) (PreH17 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < len)) -> ((97 <= ((@Znth Int) (q) (( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int)))))) ((0 : Int)))) ∧ (((@Znth Int) (q) (( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int)))))) ((0 : Int))) <= 101)))) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= len)) (PreH21 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH22 : (((@Zlength Int) (cnt_data)) = 5)) (PreH23 : (ScoreBuildState words_data i score_mem)) (PreH24 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) j cnt_data)) ,
   (intArray.full ( &( "cnt" ) ) 5 ((@replace_Znth Int) (((Znth j ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))) (0 : Int)) - 97)) (((Znth ((Znth j ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))) (0 : Int)) - 97) cnt_data (0 : Int)) + 1)) (cnt_data)))
   ** (charArray.full row_ptr (len + 1) ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -266,7 +284,25 @@ forall (PreH1 : ((0 : Int) <= (((@Znth Int) (j) (( SimpleC.stdlib.string_lib.c_s
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
+  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (j : Int) (score : Int) ,
+forall (PreH1 : ((0 : Int) <= (((@Znth Int) (j) (( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int)))))) ((0 : Int))) - 97))) (PreH2 : ((((@Znth Int) (j) (( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int)))))) ((0 : Int))) - 97) < 5)) (PreH3 : (len <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (len >= INT_MIN)) (PreH6 : (n >= INT_MIN)) (PreH7 : (j < len)) (PreH8 : (n = ((@Zlength (List Int)) (words_data)))) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : ((TotalLength (words_data)) <= 200000)) (PreH12 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH13 : (((@Zlength (List Int)) (rows)) = n)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i < n)) (PreH17 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < len)) -> ((97 <= ((@Znth Int) (q) (( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int)))))) ((0 : Int)))) ∧ (((@Znth Int) (q) (( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int)))))) ((0 : Int))) <= 101)))) (PreH19 : ((0 : Int) <= j)) (PreH20 : (j <= len)) (PreH21 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH22 : (((@Zlength Int) (cnt_data)) = 5)) (PreH23 : (ScoreBuildState words_data i score_mem)) (PreH24 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) j cnt_data)) ,
+  (intArray.full ( &( "cnt" ) ) 5 ((@replace_Znth Int) (((Znth j ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))) (0 : Int)) - 97)) (((Znth ((Znth j ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))) (0 : Int)) - 97) cnt_data (0 : Int)) + 1)) (cnt_data)))
+  ** (charArray.full row_ptr (len + 1) ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** (charPtrArray2.missing_i words n i row_ptr rows)
+  ** (((words + (i * sizeof(PTR)))) # Ptr |-> (row_ptr))
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+  ** (intArray.mixed_full score (5 * n) score_mem)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (j : Int) (score : Int) ,
 forall (PreH1 : (j >= len)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < len)) -> ((97 <= ((@Znth Int) (q) (( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int)))))) ((0 : Int)))) ∧ (((@Znth Int) (q) (( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int)))))) ((0 : Int))) <= 101)))) (PreH13 : ((0 : Int) <= j)) (PreH14 : (j <= len)) (PreH15 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH16 : (((@Zlength Int) (cnt_data)) = 5)) (PreH17 : (ScoreBuildState words_data i score_mem)) (PreH18 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) j cnt_data)) ,
   ((( &( "c" ) )) # Int |->_)
@@ -284,7 +320,7 @@ forall (PreH1 : (j >= len)) (PreH2 : (n = ((@Zlength (List Int)) (words_data))))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
 forall (PreH1 : (n = ((@Zlength (List Int)) (words_data)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((TotalLength (words_data)) <= 200000)) (PreH5 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH11 : ((0 : Int) <= c)) (PreH12 : (c <= 5)) (PreH13 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH14 : (((@Zlength Int) (cnt_data)) = 5)) (PreH15 : (ScoreRowState words_data i c score_mem)) (PreH16 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
   ((( &( "words" ) )) # Ptr |-> (words))
@@ -302,7 +338,7 @@ forall (PreH1 : (n = ((@Zlength (List Int)) (words_data)))) (PreH2 : (1 <= n)) (
   “ (5 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 5) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
 forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))) (PreH3 : (len <= INT_MAX)) (PreH4 : (len >= INT_MIN)) (PreH5 : (c < 5)) (PreH6 : (n = ((@Zlength (List Int)) (words_data)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : ((TotalLength (words_data)) <= 200000)) (PreH10 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH11 : (((@Zlength (List Int)) (rows)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH16 : ((0 : Int) <= c)) (PreH17 : (c <= 5)) (PreH18 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH19 : (((@Zlength Int) (cnt_data)) = 5)) (PreH20 : (ScoreRowState words_data i c score_mem)) (PreH21 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
   ((( &( "c" ) )) # Int |-> (c))
@@ -320,7 +356,7 @@ forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))
   “ (((c * n) + i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((c * n) + i)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
 forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))) (PreH3 : (len <= INT_MAX)) (PreH4 : (len >= INT_MIN)) (PreH5 : (c < 5)) (PreH6 : (n = ((@Zlength (List Int)) (words_data)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : ((TotalLength (words_data)) <= 200000)) (PreH10 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH11 : (((@Zlength (List Int)) (rows)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH16 : ((0 : Int) <= c)) (PreH17 : (c <= 5)) (PreH18 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH19 : (((@Zlength Int) (cnt_data)) = 5)) (PreH20 : (ScoreRowState words_data i c score_mem)) (PreH21 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
   ((( &( "c" ) )) # Int |-> (c))
@@ -338,7 +374,7 @@ forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))
   “ ((c * n) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c * n)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   (
 forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
 forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))) (PreH3 : (len <= INT_MAX)) (PreH4 : (len >= INT_MIN)) (PreH5 : (c < 5)) (PreH6 : (n = ((@Zlength (List Int)) (words_data)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : ((TotalLength (words_data)) <= 200000)) (PreH10 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH11 : (((@Zlength (List Int)) (rows)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH16 : ((0 : Int) <= c)) (PreH17 : (c <= 5)) (PreH18 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH19 : (((@Zlength Int) (cnt_data)) = 5)) (PreH20 : (ScoreRowState words_data i c score_mem)) (PreH21 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
@@ -376,7 +412,7 @@ forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))
   “ ((INT_MIN) <= ((2 * (Znth c cnt_data (0 : Int))) - len)) ”
 )
 
-noncomputable def solver_safety_wit_13_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_15_split_goal_1 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
 forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))) (PreH3 : (len <= INT_MAX)) (PreH4 : (len >= INT_MIN)) (PreH5 : (c < 5)) (PreH6 : (n = ((@Zlength (List Int)) (words_data)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : ((TotalLength (words_data)) <= 200000)) (PreH10 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH11 : (((@Zlength (List Int)) (rows)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH16 : ((0 : Int) <= c)) (PreH17 : (c <= 5)) (PreH18 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH19 : (((@Zlength Int) (cnt_data)) = 5)) (PreH20 : (ScoreRowState words_data i c score_mem)) (PreH21 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
   (intArray.full ( &( "cnt" ) ) 5 cnt_data)
@@ -393,7 +429,7 @@ forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))
 |--
   “ (((2 * (Znth c cnt_data (0 : Int))) - len) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_13_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_15_split_goal_2 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
 forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))) (PreH3 : (len <= INT_MAX)) (PreH4 : (len >= INT_MIN)) (PreH5 : (c < 5)) (PreH6 : (n = ((@Zlength (List Int)) (words_data)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : ((TotalLength (words_data)) <= 200000)) (PreH10 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH11 : (((@Zlength (List Int)) (rows)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH16 : ((0 : Int) <= c)) (PreH17 : (c <= 5)) (PreH18 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH19 : (((@Zlength Int) (cnt_data)) = 5)) (PreH20 : (ScoreRowState words_data i c score_mem)) (PreH21 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
   (intArray.full ( &( "cnt" ) ) 5 cnt_data)
@@ -410,7 +446,7 @@ forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))
 |--
   “ ((INT_MIN) <= ((2 * (Znth c cnt_data (0 : Int))) - len)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   (
 forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
 forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))) (PreH3 : (len <= INT_MAX)) (PreH4 : (len >= INT_MIN)) (PreH5 : (c < 5)) (PreH6 : (n = ((@Zlength (List Int)) (words_data)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : ((TotalLength (words_data)) <= 200000)) (PreH10 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH11 : (((@Zlength (List Int)) (rows)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH16 : ((0 : Int) <= c)) (PreH17 : (c <= 5)) (PreH18 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH19 : (((@Zlength Int) (cnt_data)) = 5)) (PreH20 : (ScoreRowState words_data i c score_mem)) (PreH21 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
@@ -448,7 +484,7 @@ forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))
   “ ((INT_MIN) <= (2 * (Znth c cnt_data (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_14_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_16_split_goal_1 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
 forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))) (PreH3 : (len <= INT_MAX)) (PreH4 : (len >= INT_MIN)) (PreH5 : (c < 5)) (PreH6 : (n = ((@Zlength (List Int)) (words_data)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : ((TotalLength (words_data)) <= 200000)) (PreH10 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH11 : (((@Zlength (List Int)) (rows)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH16 : ((0 : Int) <= c)) (PreH17 : (c <= 5)) (PreH18 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH19 : (((@Zlength Int) (cnt_data)) = 5)) (PreH20 : (ScoreRowState words_data i c score_mem)) (PreH21 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
   (intArray.full ( &( "cnt" ) ) 5 cnt_data)
@@ -465,7 +501,7 @@ forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))
 |--
   “ ((2 * (Znth c cnt_data (0 : Int))) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_14_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_16_split_goal_2 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
 forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))) (PreH3 : (len <= INT_MAX)) (PreH4 : (len >= INT_MIN)) (PreH5 : (c < 5)) (PreH6 : (n = ((@Zlength (List Int)) (words_data)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : ((TotalLength (words_data)) <= 200000)) (PreH10 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH11 : (((@Zlength (List Int)) (rows)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH16 : ((0 : Int) <= c)) (PreH17 : (c <= 5)) (PreH18 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH19 : (((@Zlength Int) (cnt_data)) = 5)) (PreH20 : (ScoreRowState words_data i c score_mem)) (PreH21 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
   (intArray.full ( &( "cnt" ) ) 5 cnt_data)
@@ -482,7 +518,7 @@ forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))
 |--
   “ ((INT_MIN) <= (2 * (Znth c cnt_data (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
 forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))) (PreH3 : (len <= INT_MAX)) (PreH4 : (len >= INT_MIN)) (PreH5 : (c < 5)) (PreH6 : (n = ((@Zlength (List Int)) (words_data)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : ((TotalLength (words_data)) <= 200000)) (PreH10 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH11 : (((@Zlength (List Int)) (rows)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH16 : ((0 : Int) <= c)) (PreH17 : (c <= 5)) (PreH18 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH19 : (((@Zlength Int) (cnt_data)) = 5)) (PreH20 : (ScoreRowState words_data i c score_mem)) (PreH21 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
   ((( &( "c" ) )) # Int |-> (c))
@@ -500,7 +536,7 @@ forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
 forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))) (PreH3 : (len <= INT_MAX)) (PreH4 : (len >= INT_MIN)) (PreH5 : (c < 5)) (PreH6 : (n = ((@Zlength (List Int)) (words_data)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : ((TotalLength (words_data)) <= 200000)) (PreH10 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH11 : (((@Zlength (List Int)) (rows)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH16 : ((0 : Int) <= c)) (PreH17 : (c <= 5)) (PreH18 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH19 : (((@Zlength Int) (cnt_data)) = 5)) (PreH20 : (ScoreRowState words_data i c score_mem)) (PreH21 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
   (intArray.mixed_full score (5 * n) ((@replace_Znth (Option Int)) (((c * n) + i)) (((@Option.some Int) (((2 * (Znth c cnt_data (0 : Int))) - len)))) (score_mem)))
@@ -518,7 +554,25 @@ forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))
   “ ((c + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c + 1)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
+forall (PreH1 : ((0 : Int) <= ((c * n) + i))) (PreH2 : (((c * n) + i) < (5 * n))) (PreH3 : (len <= INT_MAX)) (PreH4 : (len >= INT_MIN)) (PreH5 : (c < 5)) (PreH6 : (n = ((@Zlength (List Int)) (words_data)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : ((TotalLength (words_data)) <= 200000)) (PreH10 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH11 : (((@Zlength (List Int)) (rows)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH16 : ((0 : Int) <= c)) (PreH17 : (c <= 5)) (PreH18 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH19 : (((@Zlength Int) (cnt_data)) = 5)) (PreH20 : (ScoreRowState words_data i c score_mem)) (PreH21 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
+  (intArray.mixed_full score (5 * n) ((@replace_Znth (Option Int)) (((c * n) + i)) (((@Option.some Int) (((2 * (Znth c cnt_data (0 : Int))) - len)))) (score_mem)))
+  ** (intArray.full ( &( "cnt" ) ) 5 cnt_data)
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "len" ) )) # Int |-> (len))
+  ** (charPtrArray2.missing_i words n i row_ptr rows)
+  ** (((words + (i * sizeof(PTR)))) # Ptr |-> (row_ptr))
+  ** (charArray.full row_ptr (len + 1) ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
 forall (PreH1 : (c >= 5)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= 5)) (PreH14 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH15 : (((@Zlength Int) (cnt_data)) = 5)) (PreH16 : (ScoreRowState words_data i c score_mem)) (PreH17 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
   ((( &( "words" ) )) # Ptr |-> (words))
@@ -533,7 +587,22 @@ forall (PreH1 : (c >= 5)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (score_mem : (List (Option Int))) (cnt_data : (List Int)) (row_ptr : Int) (i : Int) (len : Int) (c : Int) (score : Int) ,
+forall (PreH1 : (c >= 5)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : forall (k : Int), forall (q : Int), ((((((0 : Int) <= k) ∧ (k < n)) ∧ ((0 : Int) <= q)) ∧ (q < ((@Zlength Int) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))))) -> ((97 <= ((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int)))) ∧ (((@Znth Int) (q) (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))) ((0 : Int))) <= 101)))) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((((@Znth (List Int)) (k) (rows) ((@List.nil Int))) = ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int)))))) ∧ ( SimpleC.stdlib.string_lib.valid_string  ((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) ∧ (( SimpleC.stdlib.string_lib.string_length  (((@Znth (List Int)) (k) (words_data) ((@List.nil Int))))) < INT_MAX)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (len = ((@Zlength Int) (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))) (PreH12 : ((0 : Int) <= c)) (PreH13 : (c <= 5)) (PreH14 : (((@Zlength (Option Int)) (score_mem)) = (5 * n))) (PreH15 : (((@Zlength Int) (cnt_data)) = 5)) (PreH16 : (ScoreRowState words_data i c score_mem)) (PreH17 : (CountPrefixState ((@Znth (List Int)) (i) (words_data) ((@List.nil Int))) len cnt_data)) ,
+  ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charPtrArray2.missing_i words n i row_ptr rows)
+  ** (((words + (i * sizeof(PTR)))) # Ptr |-> (row_ptr))
+  ** (charArray.full row_ptr (len + 1) ( SimpleC.stdlib.string_lib.c_string  (((@Znth (List Int)) (i) (words_data) ((@List.nil Int))))))
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+  ** (intArray.mixed_full score (5 * n) score_mem)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (score : Int) ,
 forall (PreH1 : (n = ((@Zlength (List Int)) (words_data)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((TotalLength (words_data)) <= 200000)) (PreH5 : (((@Zlength (List Int)) (rows)) = n)) (PreH6 : (((@Zlength Int) (scores)) = (5 * n))) (PreH7 : (ScoreTable words_data scores)) ,
   ((( &( "answer" ) )) # Int |->_)
@@ -546,7 +615,7 @@ forall (PreH1 : (n = ((@Zlength (List Int)) (words_data)))) (PreH2 : (1 <= n)) (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (score : Int) ,
 forall (PreH1 : (n = ((@Zlength (List Int)) (words_data)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((TotalLength (words_data)) <= 200000)) (PreH5 : (((@Zlength (List Int)) (rows)) = n)) (PreH6 : (((@Zlength Int) (scores)) = (5 * n))) (PreH7 : (ScoreTable words_data scores)) ,
   ((( &( "c" ) )) # Int |->_)
@@ -560,7 +629,7 @@ forall (PreH1 : (n = ((@Zlength (List Int)) (words_data)))) (PreH2 : (1 <= n)) (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (score : Int) ,
 forall (PreH1 : (n = ((@Zlength (List Int)) (words_data)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((TotalLength (words_data)) <= 200000)) (PreH5 : (((@Zlength (List Int)) (rows)) = n)) (PreH6 : ((0 : Int) <= c)) (PreH7 : (c <= 5)) (PreH8 : ((0 : Int) <= answer)) (PreH9 : (answer <= n)) (PreH10 : (((@Zlength Int) (scores)) = (5 * n))) (PreH11 : (PreparedScoreTable words_data c scores)) (PreH12 : (AnswerState words_data c answer)) (PreH13 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) ,
   ((( &( "words" ) )) # Ptr |-> (words))
@@ -574,7 +643,7 @@ forall (PreH1 : (n = ((@Zlength (List Int)) (words_data)))) (PreH2 : (1 <= n)) (
   “ (5 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 5) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (before : (List Int)) (block : (List Int)) (after : (List Int)) (c : Int) (answer : Int) (score : Int) ,
 forall (PreH1 : (n = ((@Zlength (List Int)) (words_data)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((TotalLength (words_data)) <= 200000)) (PreH5 : (((@Zlength (List Int)) (rows)) = n)) (PreH6 : ((0 : Int) <= c)) (PreH7 : (c < 5)) (PreH8 : ((0 : Int) <= answer)) (PreH9 : (answer <= n)) (PreH10 : (PreparedScoreTable words_data c (before ++ (block ++ after)))) (PreH11 : (AnswerState words_data c answer)) (PreH12 : (((@Zlength Int) (before)) = (c * n))) (PreH13 : (((@Zlength Int) (block)) = n)) (PreH14 : (((@Zlength Int) (after)) = (((5 - c) - 1) * n))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < ((@Zlength Int) (block)))) -> (((-200000) <= ((@Znth Int) (p) (block) ((0 : Int)))) ∧ (((@Znth Int) (p) (block) ((0 : Int))) <= 200000)))) ,
   ((( &( "words" ) )) # Ptr |-> (words))
@@ -590,7 +659,7 @@ forall (PreH1 : (n = ((@Zlength (List Int)) (words_data)))) (PreH2 : (1 <= n)) (
   “ ((c * n) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c * n)) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (score : Int) ,
 forall (PreH1 : (n = ((@Zlength (List Int)) (words_data)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((TotalLength (words_data)) <= 200000)) (PreH5 : (((@Zlength (List Int)) (rows)) = n)) (PreH6 : ((0 : Int) <= c)) (PreH7 : (c < 5)) (PreH8 : ((0 : Int) <= answer)) (PreH9 : (answer <= n)) (PreH10 : (((@Zlength Int) (scores)) = (5 * n))) (PreH11 : (PreparedScoreTable words_data (c + 1) scores)) (PreH12 : (AnswerState words_data c answer)) (PreH13 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH14 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) ,
   ((( &( "take" ) )) # Int |->_)
@@ -606,7 +675,7 @@ forall (PreH1 : (n = ((@Zlength (List Int)) (words_data)))) (PreH2 : (1 <= n)) (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (score : Int) ,
 forall (PreH1 : (n = ((@Zlength (List Int)) (words_data)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((TotalLength (words_data)) <= 200000)) (PreH5 : (((@Zlength (List Int)) (rows)) = n)) (PreH6 : ((0 : Int) <= c)) (PreH7 : (c < 5)) (PreH8 : ((0 : Int) <= answer)) (PreH9 : (answer <= n)) (PreH10 : (((@Zlength Int) (scores)) = (5 * n))) (PreH11 : (PreparedScoreTable words_data (c + 1) scores)) (PreH12 : (AnswerState words_data c answer)) (PreH13 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH14 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) ,
   ((( &( "sum" ) )) # Int |->_)
@@ -621,122 +690,10 @@ forall (PreH1 : (n = ((@Zlength (List Int)) (words_data)))) (PreH2 : (1 <= n)) (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
-  (
-forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
-  (intArray.full score (5 * n) scores)
-  ** ((( &( "words" ) )) # Ptr |-> (words))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "answer" ) )) # Int |-> (answer))
-  ** ((( &( "take" ) )) # Int |-> (take))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** (charPtrArray2.full words n rows)
-  ** ((( &( "score" ) )) # Ptr |-> (score))
-|--
-  “ ((sum + (Znth ((c * n) + take) scores (0 : Int))) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (sum + (Znth ((c * n) + take) scores (0 : Int)))) ”
-) ∨
-(
-forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
-  (intArray.full score (5 * n) scores)
-  ** ((( &( "words" ) )) # Ptr |-> (words))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "answer" ) )) # Int |-> (answer))
-  ** ((( &( "take" ) )) # Int |-> (take))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** (charPtrArray2.full words n rows)
-  ** ((( &( "score" ) )) # Ptr |-> (score))
-|--
-  “ ((sum + (Znth ((c * n) + take) scores (0 : Int))) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (sum + (Znth ((c * n) + take) scores (0 : Int)))) ”
-)
-
-noncomputable def solver_safety_wit_24_split_goal_1 : Prop :=
-  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
-  (intArray.full score (5 * n) scores)
-  ** ((( &( "words" ) )) # Ptr |-> (words))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "answer" ) )) # Int |-> (answer))
-  ** ((( &( "take" ) )) # Int |-> (take))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** (charPtrArray2.full words n rows)
-  ** ((( &( "score" ) )) # Ptr |-> (score))
-|--
-  “ ((sum + (Znth ((c * n) + take) scores (0 : Int))) <= INT_MAX) ”
-
-noncomputable def solver_safety_wit_24_split_goal_2 : Prop :=
-  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
-  (intArray.full score (5 * n) scores)
-  ** ((( &( "words" ) )) # Ptr |-> (words))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "answer" ) )) # Int |-> (answer))
-  ** ((( &( "take" ) )) # Int |-> (take))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** (charPtrArray2.full words n rows)
-  ** ((( &( "score" ) )) # Ptr |-> (score))
-|--
-  “ ((INT_MIN) <= (sum + (Znth ((c * n) + take) scores (0 : Int)))) ”
-
-noncomputable def solver_safety_wit_25 : Prop :=
-  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
-  ((( &( "words" ) )) # Ptr |-> (words))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "answer" ) )) # Int |-> (answer))
-  ** ((( &( "take" ) )) # Int |-> (take))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** (charPtrArray2.full words n rows)
-  ** ((( &( "score" ) )) # Ptr |-> (score))
-  ** (intArray.full score (5 * n) scores)
-|--
-  “ (((c * n) + take) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((c * n) + take)) ”
-
-noncomputable def solver_safety_wit_26 : Prop :=
-  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
-  ((( &( "words" ) )) # Ptr |-> (words))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "answer" ) )) # Int |-> (answer))
-  ** ((( &( "take" ) )) # Int |-> (take))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** (charPtrArray2.full words n rows)
-  ** ((( &( "score" ) )) # Ptr |-> (score))
-  ** (intArray.full score (5 * n) scores)
-|--
-  “ ((c * n) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (c * n)) ”
-
-noncomputable def solver_safety_wit_27 : Prop :=
-  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
-  (intArray.full score (5 * n) scores)
-  ** ((( &( "words" ) )) # Ptr |-> (words))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "answer" ) )) # Int |-> (answer))
-  ** ((( &( "take" ) )) # Int |-> (take))
-  ** ((( &( "sum" ) )) # Int |-> (sum))
-  ** (charPtrArray2.full words n rows)
-  ** ((( &( "score" ) )) # Ptr |-> (score))
-|--
-  “ ((0 : Int) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (0 : Int)) ”
-
 noncomputable def solver_safety_wit_28 : Prop :=
   (
 forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
   (intArray.full score (5 * n) scores)
   ** ((( &( "words" ) )) # Ptr |-> (words))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -752,7 +709,7 @@ forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) 
 ) ∨
 (
 forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
   (intArray.full score (5 * n) scores)
   ** ((( &( "words" ) )) # Ptr |-> (words))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -769,7 +726,7 @@ forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) 
 
 noncomputable def solver_safety_wit_28_split_goal_1 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
   (intArray.full score (5 * n) scores)
   ** ((( &( "words" ) )) # Ptr |-> (words))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -784,7 +741,7 @@ forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) 
 
 noncomputable def solver_safety_wit_28_split_goal_2 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
-forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
   (intArray.full score (5 * n) scores)
   ** ((( &( "words" ) )) # Ptr |-> (words))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -798,6 +755,118 @@ forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) 
   “ ((INT_MIN) <= (sum + (Znth ((c * n) + take) scores (0 : Int)))) ”
 
 noncomputable def solver_safety_wit_29 : Prop :=
+  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
+forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+  ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** ((( &( "take" ) )) # Int |-> (take))
+  ** ((( &( "sum" ) )) # Int |-> (sum))
+  ** (charPtrArray2.full words n rows)
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+  ** (intArray.full score (5 * n) scores)
+|--
+  “ (((c * n) + take) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((c * n) + take)) ”
+
+noncomputable def solver_safety_wit_30 : Prop :=
+  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
+forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+  ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** ((( &( "take" ) )) # Int |-> (take))
+  ** ((( &( "sum" ) )) # Int |-> (sum))
+  ** (charPtrArray2.full words n rows)
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+  ** (intArray.full score (5 * n) scores)
+|--
+  “ ((c * n) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (c * n)) ”
+
+noncomputable def solver_safety_wit_31 : Prop :=
+  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
+forall (PreH1 : (take < n)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : (((@Zlength Int) (scores)) = (5 * n))) (PreH12 : (PreparedScoreTable words_data (c + 1) scores)) (PreH13 : (AnswerState words_data c answer)) (PreH14 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH16 : ((0 : Int) <= take)) (PreH17 : (take <= n)) (PreH18 : ((0 : Int) <= ((c * n) + take))) (PreH19 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH20 : ((0 : Int) <= sum)) (PreH21 : (sum <= 200000)) (PreH22 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+  (intArray.full score (5 * n) scores)
+  ** ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** ((( &( "take" ) )) # Int |-> (take))
+  ** ((( &( "sum" ) )) # Int |-> (sum))
+  ** (charPtrArray2.full words n rows)
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+|--
+  “ ((0 : Int) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (0 : Int)) ”
+
+noncomputable def solver_safety_wit_32 : Prop :=
+  (
+forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
+forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+  (intArray.full score (5 * n) scores)
+  ** ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** ((( &( "take" ) )) # Int |-> (take))
+  ** ((( &( "sum" ) )) # Int |-> (sum))
+  ** (charPtrArray2.full words n rows)
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+|--
+  “ ((sum + (Znth ((c * n) + take) scores (0 : Int))) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (sum + (Znth ((c * n) + take) scores (0 : Int)))) ”
+) ∨
+(
+forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
+forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+  (intArray.full score (5 * n) scores)
+  ** ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** ((( &( "take" ) )) # Int |-> (take))
+  ** ((( &( "sum" ) )) # Int |-> (sum))
+  ** (charPtrArray2.full words n rows)
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+|--
+  “ ((sum + (Znth ((c * n) + take) scores (0 : Int))) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (sum + (Znth ((c * n) + take) scores (0 : Int)))) ”
+)
+
+noncomputable def solver_safety_wit_32_split_goal_1 : Prop :=
+  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
+forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+  (intArray.full score (5 * n) scores)
+  ** ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** ((( &( "take" ) )) # Int |-> (take))
+  ** ((( &( "sum" ) )) # Int |-> (sum))
+  ** (charPtrArray2.full words n rows)
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+|--
+  “ ((sum + (Znth ((c * n) + take) scores (0 : Int))) <= INT_MAX) ”
+
+noncomputable def solver_safety_wit_32_split_goal_2 : Prop :=
+  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
+forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+  (intArray.full score (5 * n) scores)
+  ** ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** ((( &( "take" ) )) # Int |-> (take))
+  ** ((( &( "sum" ) )) # Int |-> (sum))
+  ** (charPtrArray2.full words n rows)
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+|--
+  “ ((INT_MIN) <= (sum + (Znth ((c * n) + take) scores (0 : Int)))) ”
+
+noncomputable def solver_safety_wit_33 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
 forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
   (intArray.full score (5 * n) scores)
@@ -813,7 +882,7 @@ forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) 
   “ (((c * n) + take) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((c * n) + take)) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_34 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
 forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
   (intArray.full score (5 * n) scores)
@@ -829,7 +898,7 @@ forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) 
   “ ((c * n) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c * n)) ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_35 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
 forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
   (intArray.full score (5 * n) scores)
@@ -845,7 +914,23 @@ forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) 
   “ ((take + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (take + 1)) ”
 
-noncomputable def solver_safety_wit_32 : Prop :=
+noncomputable def solver_safety_wit_36 : Prop :=
+  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
+forall (PreH1 : ((sum + (Znth ((c * n) + take) scores (0 : Int))) > (0 : Int))) (PreH2 : (take < n)) (PreH3 : (n = ((@Zlength (List Int)) (words_data)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : ((TotalLength (words_data)) <= 200000)) (PreH7 : (((@Zlength (List Int)) (rows)) = n)) (PreH8 : ((0 : Int) <= c)) (PreH9 : (c < 5)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= n)) (PreH12 : (((@Zlength Int) (scores)) = (5 * n))) (PreH13 : (PreparedScoreTable words_data (c + 1) scores)) (PreH14 : (AnswerState words_data c answer)) (PreH15 : (decreasing ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < (5 * n))) -> (((-200000) <= ((@Znth Int) (p) (scores) ((0 : Int)))) ∧ (((@Znth Int) (p) (scores) ((0 : Int))) <= 200000)))) (PreH17 : ((0 : Int) <= take)) (PreH18 : (take <= n)) (PreH19 : ((0 : Int) <= ((c * n) + take))) (PreH20 : ((take < n) -> (((c * n) + take) < (5 * n)))) (PreH21 : ((0 : Int) <= sum)) (PreH22 : (sum <= 200000)) (PreH23 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) ,
+  (intArray.full score (5 * n) scores)
+  ** ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** ((( &( "take" ) )) # Int |-> (take))
+  ** ((( &( "sum" ) )) # Int |-> ((sum + (Znth ((c * n) + take) scores (0 : Int)))))
+  ** (charPtrArray2.full words n rows)
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_37 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
 forall (PreH1 : (take > answer)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : ((0 : Int) <= take)) (PreH12 : (take <= n)) (PreH13 : ((0 : Int) <= sum)) (PreH14 : (sum <= 200000)) (PreH15 : (((@Zlength Int) (scores)) = (5 * n))) (PreH16 : (PreparedScoreTable words_data (c + 1) scores)) (PreH17 : (AnswerState words_data c answer)) (PreH18 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) (PreH19 : (LetterBest words_data (97 + c) take)) ,
   ((( &( "words" ) )) # Ptr |-> (words))
@@ -859,7 +944,21 @@ forall (PreH1 : (take > answer)) (PreH2 : (n = ((@Zlength (List Int)) (words_dat
   “ ((c + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c + 1)) ”
 
-noncomputable def solver_safety_wit_33 : Prop :=
+noncomputable def solver_safety_wit_38 : Prop :=
+  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
+forall (PreH1 : (take > answer)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : ((0 : Int) <= take)) (PreH12 : (take <= n)) (PreH13 : ((0 : Int) <= sum)) (PreH14 : (sum <= 200000)) (PreH15 : (((@Zlength Int) (scores)) = (5 * n))) (PreH16 : (PreparedScoreTable words_data (c + 1) scores)) (PreH17 : (AnswerState words_data c answer)) (PreH18 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) (PreH19 : (LetterBest words_data (97 + c) take)) ,
+  ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "answer" ) )) # Int |-> (take))
+  ** (charPtrArray2.full words n rows)
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+  ** (intArray.full score (5 * n) scores)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
 forall (PreH1 : (take <= answer)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : ((0 : Int) <= take)) (PreH12 : (take <= n)) (PreH13 : ((0 : Int) <= sum)) (PreH14 : (sum <= 200000)) (PreH15 : (((@Zlength Int) (scores)) = (5 * n))) (PreH16 : (PreparedScoreTable words_data (c + 1) scores)) (PreH17 : (AnswerState words_data c answer)) (PreH18 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) (PreH19 : (LetterBest words_data (97 + c) take)) ,
   ((( &( "words" ) )) # Ptr |-> (words))
@@ -872,6 +971,20 @@ forall (PreH1 : (take <= answer)) (PreH2 : (n = ((@Zlength (List Int)) (words_da
 |--
   “ ((c + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (c + 1)) ”
+
+noncomputable def solver_safety_wit_40 : Prop :=
+  forall (words_data : (List (List Int))) (rows : (List (List Int))) (words : Int) (n : Int) (scores : (List Int)) (c : Int) (answer : Int) (take : Int) (sum : Int) (score : Int) ,
+forall (PreH1 : (take <= answer)) (PreH2 : (n = ((@Zlength (List Int)) (words_data)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((TotalLength (words_data)) <= 200000)) (PreH6 : (((@Zlength (List Int)) (rows)) = n)) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c < 5)) (PreH9 : ((0 : Int) <= answer)) (PreH10 : (answer <= n)) (PreH11 : ((0 : Int) <= take)) (PreH12 : (take <= n)) (PreH13 : ((0 : Int) <= sum)) (PreH14 : (sum <= 200000)) (PreH15 : (((@Zlength Int) (scores)) = (5 * n))) (PreH16 : (PreparedScoreTable words_data (c + 1) scores)) (PreH17 : (AnswerState words_data c answer)) (PreH18 : (PositivePrefixState ((@sublist Int) ((c * n)) (((c + 1) * n)) (scores)) take sum)) (PreH19 : (LetterBest words_data (97 + c) take)) ,
+  ((( &( "words" ) )) # Ptr |-> (words))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** (charPtrArray2.full words n rows)
+  ** ((( &( "score" ) )) # Ptr |-> (score))
+  ** (intArray.full score (5 * n) scores)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -2310,8 +2423,8 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
   proof_of_solver_safety_wit_12 : solver_safety_wit_12
-  proof_of_solver_safety_wit_15 : solver_safety_wit_15
-  proof_of_solver_safety_wit_16 : solver_safety_wit_16
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14
   proof_of_solver_safety_wit_17 : solver_safety_wit_17
   proof_of_solver_safety_wit_18 : solver_safety_wit_18
   proof_of_solver_safety_wit_19 : solver_safety_wit_19
@@ -2319,14 +2432,21 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_21 : solver_safety_wit_21
   proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24
   proof_of_solver_safety_wit_25 : solver_safety_wit_25
   proof_of_solver_safety_wit_26 : solver_safety_wit_26
   proof_of_solver_safety_wit_27 : solver_safety_wit_27
   proof_of_solver_safety_wit_29 : solver_safety_wit_29
   proof_of_solver_safety_wit_30 : solver_safety_wit_30
   proof_of_solver_safety_wit_31 : solver_safety_wit_31
-  proof_of_solver_safety_wit_32 : solver_safety_wit_32
   proof_of_solver_safety_wit_33 : solver_safety_wit_33
+  proof_of_solver_safety_wit_34 : solver_safety_wit_34
+  proof_of_solver_safety_wit_35 : solver_safety_wit_35
+  proof_of_solver_safety_wit_36 : solver_safety_wit_36
+  proof_of_solver_safety_wit_37 : solver_safety_wit_37
+  proof_of_solver_safety_wit_38 : solver_safety_wit_38
+  proof_of_solver_safety_wit_39 : solver_safety_wit_39
+  proof_of_solver_safety_wit_40 : solver_safety_wit_40
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -2339,10 +2459,10 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_10 : solver_partial_solve_wit_10
   proof_of_solver_partial_solve_wit_11 : solver_partial_solve_wit_11
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
-  proof_of_solver_safety_wit_13 : solver_safety_wit_13
-  proof_of_solver_safety_wit_14 : solver_safety_wit_14
-  proof_of_solver_safety_wit_24 : solver_safety_wit_24
+  proof_of_solver_safety_wit_15 : solver_safety_wit_15
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_safety_wit_28 : solver_safety_wit_28
+  proof_of_solver_safety_wit_32 : solver_safety_wit_32
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

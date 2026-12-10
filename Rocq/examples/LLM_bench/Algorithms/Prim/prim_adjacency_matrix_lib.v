@@ -1,8 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Classical_Prop Lia Permutation.
 Require Import SetsClass.SetsClass.
 From SimpleC.SL Require Import IntLib.
 From SimpleC.SL Require Import Mem SeparationLogic.

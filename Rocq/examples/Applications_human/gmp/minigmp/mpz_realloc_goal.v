@@ -7,6 +7,140 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpz_realloc.
+Definition raw : naive_C_Rules.Spec ([ * struct "__mpz_struct"; i32],  * u32)%ctype :=
+  fun F =>
+ALL (ptr: Z),
+ALL (sz: Z),
+ALL (cap: Z),
+HoareFun ([ * struct "__mpz_struct"; i32],  * u32)%ctype
+  (fun '((_ as r), (_ as size)) =>
+  (“ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (sz)) <= (Z.max (size) (1))) ”
+  &&  (UIntArray.undef_full ptr cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
+  (fun '((_ as r), (_ as size)) retval =>
+  (EX (r__mp_alloc: Z) ,
+  “ (r__mp_alloc = (Z.max (size) (1))) ”
+  &&  (UIntArray.undef_full retval (Z.max (size) (1)) )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> sz)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)))
+  F.
+Definition preserving : naive_C_Rules.Spec ([ * struct "__mpz_struct"; i32],  * u32)%ctype :=
+  fun F =>
+ALL (ptr: Z),
+ALL (old: Z),
+ALL (cap: Z),
+ALL (n: Z),
+HoareFun ([ * struct "__mpz_struct"; i32],  * u32)%ctype
+  (fun '((_ as r), (_ as size)) =>
+  (“ (size >= cap) ”
+  &&  “ (size <= INT_MAX) ”
+  &&  “ (cap >= 0) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  “ ((Zabs (old)) <= cap) ”
+  &&  “ (same_sign n old ) ”
+  &&  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
+  (fun '((_ as r), (_ as size)) retval =>
+  (EX (r__mp_alloc: Z) ,
+  “ (same_sign n old ) ”
+  &&  “ (r__mp_alloc = (Z.max (size) (1))) ”
+  &&  (mpd_store_Z_compact UINT_MOD retval (Zabs (n)) (Zabs (old)) )
+  **  (UIntArray.undef_seg retval (Zabs (old)) (Z.max (size) (1)) )
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> r__mp_alloc)
+  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)))
+  F.
+End mpz_realloc.
+Module gmp_realloc_limbs.
+Definition default : naive_C_Rules.Spec ([ * u32; i32; i32],  * u32)%ctype :=
+  fun F =>
+ALL (len: Z),
+ALL (n: Z),
+HoareFun ([ * u32; i32; i32],  * u32)%ctype
+  (fun '((_ as old), ((_ as old_size), (_ as size))) =>
+  (“ (old_size >= 0) ”
+  &&  “ (size >= old_size) ”
+  &&  (mpd_store_Z_compact UINT_MOD old n len )
+  **  (UIntArray.undef_seg old len old_size )))
+  (fun '((_ as old), ((_ as old_size), (_ as size))) retval =>
+  ((mpd_store_Z_compact UINT_MOD retval n len )
+  **  (UIntArray.undef_seg retval len size )))
+  F.
+End gmp_realloc_limbs.
+Module gmp_alloc_limbs.
+Definition default : naive_C_Rules.Spec ([i32],  * u32)%ctype :=
+  fun F =>
+HoareFun ([i32],  * u32)%ctype
+  (fun size =>
+  (“ (size >= 0) ”
+  &&  emp))
+  (fun size retval =>
+  ((UIntArray.undef_full retval size )))
+  F.
+End gmp_alloc_limbs.
+Module gmp_max.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as a), (_ as b)) =>
+  (TT && emp ))
+  (fun '((_ as a), (_ as b)) retval =>
+  (“ (retval = (Z.max (a) (b))) ”
+  &&  emp))
+  F.
+End gmp_max.
+Module gmp_abs.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun x =>
+  (“ (INT_MIN < x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (retval = (Zabs (x))) ”
+  &&  emp))
+  F.
+End gmp_abs.
+End Specs.
+
+Module FnPtrSpec.
+Module mpz_realloc.
+Definition raw : Assertion :=
+  func_ptr_spec ( &( "mpz_realloc" ) ) Specs.mpz_realloc.raw.
+Definition preserving : Assertion :=
+  func_ptr_spec ( &( "mpz_realloc" ) ) Specs.mpz_realloc.preserving.
+End mpz_realloc.
+Module gmp_realloc_limbs.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_realloc_limbs" ) ) Specs.gmp_realloc_limbs.default.
+End gmp_realloc_limbs.
+Module gmp_alloc_limbs.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_alloc_limbs" ) ) Specs.gmp_alloc_limbs.default.
+End gmp_alloc_limbs.
+Module gmp_max.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_max" ) ) Specs.gmp_max.default.
+End gmp_max.
+Module gmp_abs.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_abs" ) ) Specs.gmp_abs.default.
+End gmp_abs.
+End FnPtrSpec.
+
 (*----- Function mpz_realloc -----*)
 
 Definition mpz_realloc_safety_wit_1_preserving :=

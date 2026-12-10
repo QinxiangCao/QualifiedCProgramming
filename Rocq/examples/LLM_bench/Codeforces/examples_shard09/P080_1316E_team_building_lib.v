@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -367,7 +365,7 @@ Definition BoundedTeamCopyPrefix
   forall mask,
     0 <= mask < copied ->
     Znth mask destination TeamNegInf = Znth mask source TeamNegInf.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 Lemma map_snd_combine__solver_row_close :
   forall (xs ys : list Z),
@@ -1735,8 +1733,7 @@ Proof.
   - exact Hprogress.
 Qed.
 
-Require Import Coq.micromega.Psatz.
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Psatz Ring.
 Lemma Zrange_zero_succ__popcount : forall k,
   0 <= k ->
   Zrange 0 (k + 1) = Zrange 0 k ++ [k].

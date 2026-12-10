@@ -17,6 +17,9 @@ Proof. Admitted.
 Lemma proof_of_free_matrix_gmp_safety_wit_4 : free_matrix_gmp_safety_wit_4.
 Proof. Admitted.
 
+Lemma proof_of_free_matrix_gmp_safety_wit_5 : free_matrix_gmp_safety_wit_5.
+Proof. Admitted.
+
 Lemma proof_of_free_matrix_gmp_partial_solve_wit_1 : free_matrix_gmp_partial_solve_wit_1.
 Proof. Admitted.
 

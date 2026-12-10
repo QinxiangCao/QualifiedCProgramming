@@ -1,16 +1,8 @@
-From Coq Require Import Arith.Arith.
-From Coq Require Import Bool.Bool.
-From Coq Require Import Lists.List.
-From Coq Require Import Logic.FunctionalExtensionality.
-From Coq Require Import Sorting.Permutation.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-From Coq Require Import Lia.
-Require Import String.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Logic.ProofIrrelevance.
+From Stdlib Require Import Arith Bool List FunctionalExtensionality Permutation.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import Lia String ZArith ProofIrrelevance.
 From SimpleC.SL Require Import Mem SeparationLogic.
-Require Import Program.
+From Stdlib Require Import Program.
 
 Import CRules.
 Local Open Scope sac_scope.

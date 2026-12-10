@@ -3,7 +3,7 @@ Require Import bedrock2.Semantics.
 Require Import bedrock2.Map.Separation.
 Require Import bedrock2.Map.SeparationLogic.
 Require Import bedrock2.FE310CSemantics.
-Require Import ZArith.
+From Stdlib Require Import ZArith.
 Require Import exportLogic.interface.
 
 

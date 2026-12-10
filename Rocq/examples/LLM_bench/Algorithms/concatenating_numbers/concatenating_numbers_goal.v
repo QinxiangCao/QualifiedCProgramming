@@ -5,6 +5,97 @@ Local Open Scope sac.
 From SimpleC.Verification Require Import array2_strategy_goal.
 From SimpleC.Verification Require Import array2_strategy_proof.
 
+Module Specs.
+Module concatenating_numbers.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32;  * i32;  * i32],  * i32)%ctype :=
+  fun F =>
+ALL (rows: (@list (@list Z))),
+ALL (lens: (@list Z)),
+ALL (flat: (@list Z)),
+HoareFun ([ * i32; i32; i32;  * i32;  * i32],  * i32)%ctype
+  (fun '((_ as numbers), ((_ as count), ((_ as number_width), ((_ as lengths), (_ as result))))) =>
+  (“ (1 <= count) ”
+  &&  “ (count <= 20) ”
+  &&  “ (1 <= number_width) ”
+  &&  “ (number_width <= 10) ”
+  &&  “ (1 <= (sum (lens))) ”
+  &&  “ ((sum (lens)) <= 200) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = count) ”
+  &&  “ (((@Zlength Z) (lens)) = count) ”
+  &&  “ ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) ) ”
+  &&  “ ((@Forall Z) (Z.le (1)) lens ) ”
+  &&  “ ((@Forall Z) (Z.ge (number_width)) lens ) ”
+  &&  “ ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) ) ”
+  &&  “ ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) ) ”
+  &&  “ ((@Forall Z) (Z.le (0)) (concatenate_rows (rows) (lens)) ) ”
+  &&  “ ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows) (lens)) ) ”
+  &&  “ (flat = ((@concat Z) (rows))) ”
+  &&  “ ((@Forall Z) (Z.ge (1000000000)) (DecimalRowValues (rows) (lens)) ) ”
+  &&  (IntArray2.full numbers count number_width rows )
+  **  (IntArray.full lengths count lens )
+  **  (IntArray.undef_full result (sum (lens)) )))
+  (fun '((_ as numbers), ((_ as count), ((_ as number_width), ((_ as lengths), (_ as result))))) retval =>
+  (EX (lens1: (@list Z))  (rows1: (@list (@list Z)))  (output: (@list Z)) ,
+  “ (retval = result) ”
+  &&  “ (LargestConcatenation rows lens output ) ”
+  &&  (IntArray2.full numbers count number_width rows1 )
+  **  (IntArray.full lengths count lens1 )
+  **  (IntArray.full result (sum (lens)) output )))
+  F.
+End concatenating_numbers.
+Module quicksort_numbers.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (rows: (@list (@list Z))),
+ALL (lens: (@list Z)),
+ALL (flat: (@list Z)),
+HoareFun ([ * i32;  * i32; i32; i32; i32; i32], void)%ctype
+  (fun '((_ as numbers), ((_ as lengths), ((_ as count), ((_ as number_width), ((_ as low), (_ as high)))))) =>
+  (“ (1 <= count) ”
+  &&  “ (count <= 20) ”
+  &&  “ (1 <= number_width) ”
+  &&  “ (number_width <= 10) ”
+  &&  “ (0 <= low) ”
+  &&  “ (low <= count) ”
+  &&  “ ((-1) <= high) ”
+  &&  “ (high < count) ”
+  &&  “ (1 <= (sum (lens))) ”
+  &&  “ ((sum (lens)) <= 200) ”
+  &&  “ (((@Zlength (@list Z)) (rows)) = count) ”
+  &&  “ (((@Zlength Z) (lens)) = count) ”
+  &&  “ ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) ) ”
+  &&  “ ((@Forall Z) (Z.le (1)) lens ) ”
+  &&  “ ((@Forall Z) (Z.ge (number_width)) lens ) ”
+  &&  “ ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) ) ”
+  &&  “ ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) ) ”
+  &&  “ ((@Forall Z) (Z.le (0)) (concatenate_rows (rows) (lens)) ) ”
+  &&  “ ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows) (lens)) ) ”
+  &&  “ (FlatRows flat rows count number_width ) ”
+  &&  (IntArray.full numbers (count * number_width ) flat )
+  **  (IntArray.full lengths count lens )))
+  (fun '((_ as numbers), ((_ as lengths), ((_ as count), ((_ as number_width), ((_ as low), (_ as high)))))) (_ : unit) =>
+  (EX (rows1: (@list (@list Z)))  (lens1: (@list Z))  (flat1: (@list Z)) ,
+  “ (FlatRows flat1 rows1 count number_width ) ”
+  &&  “ (PairedPermutation rows rows1 lens lens1 ) ”
+  &&  “ (SameOutsidePairedRange rows rows1 lens lens1 low high ) ”
+  &&  “ (GreedySortedRange rows1 lens1 low high ) ”
+  &&  (IntArray.full numbers (count * number_width ) flat1 )
+  **  (IntArray.full lengths count lens1 )))
+  F.
+End quicksort_numbers.
+End Specs.
+
+Module FnPtrSpec.
+Module concatenating_numbers.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "concatenating_numbers" ) ) Specs.concatenating_numbers.default.
+End concatenating_numbers.
+Module quicksort_numbers.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quicksort_numbers" ) ) Specs.quicksort_numbers.default.
+End quicksort_numbers.
+End FnPtrSpec.
+
 (*----- Function quicksort_numbers -----*)
 
 Definition quicksort_numbers_safety_wit_1 :=
@@ -583,6 +674,29 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
 .
 
 Definition quicksort_numbers_safety_wit_21 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (scan: Z) (boundary: Z) (pivot_length: Z) (current_length: Z) (total_length: Z) (comparison: Z) (position: Z) (left_digit: Z) (right_digit: Z)  (PreH1 : (left_digit = right_digit)) (PreH2 : (0 <= (scan * number_width ))) (PreH3 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : ((low - 1 ) <= boundary)) (PreH14 : (boundary < scan)) (PreH15 : (low <= scan)) (PreH16 : (scan < high)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (current_length = ((@Znth Z) (scan) (lens1) (0)))) (PreH21 : (1 <= current_length)) (PreH22 : (current_length <= number_width)) (PreH23 : (1 <= pivot_length)) (PreH24 : (pivot_length <= number_width)) (PreH25 : (total_length = (current_length + pivot_length ))) (PreH26 : (comparison = 0)) (PreH27 : (0 <= position)) (PreH28 : (position < total_length)) (PreH29 : (left_digit = (ConcatLeftDigit (rows1) (lens1) (scan) (high) (position)))) (PreH30 : (right_digit = (ConcatRightDigit (rows1) (lens1) (scan) (high) (position)))) (PreH31 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH32 : (((@Zlength Z) (lens1)) = count)) (PreH33 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH34 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH35 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH36 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH37 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH38 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH39 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH40 : (PartitionScanState rows rows1 lens lens1 low high boundary scan )) (PreH41 : (ConcatComparePrefix rows1 lens1 scan high position )) (PreH42 : ((sum (lens1)) = (sum (lens)))) (PreH43 : (FlatRows flat1 rows1 count number_width )),
+  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "scan" ) )) # Int  |-> scan)
+  **  ((( &( "boundary" ) )) # Int  |-> boundary)
+  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
+  **  ((( &( "current_length" ) )) # Int  |-> current_length)
+  **  ((( &( "total_length" ) )) # Int  |-> total_length)
+  **  ((( &( "comparison" ) )) # Int  |-> comparison)
+  **  ((( &( "position" ) )) # Int  |-> position)
+  **  (IntArray.full numbers (count * number_width ) flat1 )
+  **  (IntArray.full lengths count lens1 )
+  **  ((( &( "pivot" ) )) # Int  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition quicksort_numbers_safety_wit_22 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (scan: Z) (boundary: Z) (pivot_length: Z) (current_length: Z) (total_length: Z) (comparison: Z)  (PreH1 : (0 <= (scan * number_width ))) (PreH2 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH3 : (0 <= (high * number_width ))) (PreH4 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH5 : (1 <= count)) (PreH6 : (count <= 20)) (PreH7 : (1 <= number_width)) (PreH8 : (number_width <= 10)) (PreH9 : (0 <= low)) (PreH10 : (low < high)) (PreH11 : (high < count)) (PreH12 : ((low - 1 ) <= boundary)) (PreH13 : (boundary < scan)) (PreH14 : (low <= scan)) (PreH15 : (scan < high)) (PreH16 : (1 <= (sum (lens)))) (PreH17 : ((sum (lens)) <= 200)) (PreH18 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH19 : (current_length = ((@Znth Z) (scan) (lens1) (0)))) (PreH20 : (1 <= current_length)) (PreH21 : (current_length <= number_width)) (PreH22 : (1 <= pivot_length)) (PreH23 : (pivot_length <= number_width)) (PreH24 : (total_length = (current_length + pivot_length ))) (PreH25 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH26 : (((@Zlength Z) (lens1)) = count)) (PreH27 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH28 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH29 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH30 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH31 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH32 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH33 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH34 : (PartitionScanState rows rows1 lens lens1 low high boundary scan )) (PreH35 : (ConcatCompareOutcome rows1 lens1 scan high comparison )) (PreH36 : ((sum (lens1)) = (sum (lens)))) (PreH37 : (FlatRows flat1 rows1 count number_width )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -605,7 +719,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition quicksort_numbers_safety_wit_22 :=
+Definition quicksort_numbers_safety_wit_23 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (scan: Z) (boundary: Z) (pivot_length: Z) (current_length: Z) (total_length: Z) (comparison: Z)  (PreH1 : (comparison > 0)) (PreH2 : (0 <= (scan * number_width ))) (PreH3 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : ((low - 1 ) <= boundary)) (PreH14 : (boundary < scan)) (PreH15 : (low <= scan)) (PreH16 : (scan < high)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (current_length = ((@Znth Z) (scan) (lens1) (0)))) (PreH21 : (1 <= current_length)) (PreH22 : (current_length <= number_width)) (PreH23 : (1 <= pivot_length)) (PreH24 : (pivot_length <= number_width)) (PreH25 : (total_length = (current_length + pivot_length ))) (PreH26 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH27 : (((@Zlength Z) (lens1)) = count)) (PreH28 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH29 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH30 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH31 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH32 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH33 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH34 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH35 : (PartitionScanState rows rows1 lens lens1 low high boundary scan )) (PreH36 : (ConcatCompareOutcome rows1 lens1 scan high comparison )) (PreH37 : ((sum (lens1)) = (sum (lens)))) (PreH38 : (FlatRows flat1 rows1 count number_width )),
   ((( &( "temporary_length" ) )) # Int  |->_)
   **  ((( &( "column" ) )) # Int  |->_)
@@ -630,7 +744,32 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= (boundary + 1 )) ”
 .
 
-Definition quicksort_numbers_safety_wit_23 :=
+Definition quicksort_numbers_safety_wit_24 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (scan: Z) (boundary: Z) (pivot_length: Z) (current_length: Z) (total_length: Z) (comparison: Z)  (PreH1 : (comparison > 0)) (PreH2 : (0 <= (scan * number_width ))) (PreH3 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : ((low - 1 ) <= boundary)) (PreH14 : (boundary < scan)) (PreH15 : (low <= scan)) (PreH16 : (scan < high)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (current_length = ((@Znth Z) (scan) (lens1) (0)))) (PreH21 : (1 <= current_length)) (PreH22 : (current_length <= number_width)) (PreH23 : (1 <= pivot_length)) (PreH24 : (pivot_length <= number_width)) (PreH25 : (total_length = (current_length + pivot_length ))) (PreH26 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH27 : (((@Zlength Z) (lens1)) = count)) (PreH28 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH29 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH30 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH31 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH32 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH33 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH34 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH35 : (PartitionScanState rows rows1 lens lens1 low high boundary scan )) (PreH36 : (ConcatCompareOutcome rows1 lens1 scan high comparison )) (PreH37 : ((sum (lens1)) = (sum (lens)))) (PreH38 : (FlatRows flat1 rows1 count number_width )),
+  ((( &( "temporary_length" ) )) # Int  |->_)
+  **  ((( &( "column" ) )) # Int  |->_)
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "scan" ) )) # Int  |-> scan)
+  **  ((( &( "boundary" ) )) # Int  |-> boundary)
+  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
+  **  ((( &( "current_length" ) )) # Int  |-> current_length)
+  **  ((( &( "total_length" ) )) # Int  |-> total_length)
+  **  ((( &( "comparison" ) )) # Int  |-> comparison)
+  **  (IntArray.full numbers (count * number_width ) flat1 )
+  **  (IntArray.full lengths count lens1 )
+  **  ((( &( "position" ) )) # Int  |->_)
+  **  ((( &( "pivot" ) )) # Int  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition quicksort_numbers_safety_wit_25 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (scan: Z) (boundary: Z) (pivot_length: Z) (current_length: Z) (total_length: Z) (comparison: Z)  (PreH1 : (comparison > 0)) (PreH2 : (0 <= (scan * number_width ))) (PreH3 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : ((low - 1 ) <= boundary)) (PreH14 : (boundary < scan)) (PreH15 : (low <= scan)) (PreH16 : (scan < high)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (current_length = ((@Znth Z) (scan) (lens1) (0)))) (PreH21 : (1 <= current_length)) (PreH22 : (current_length <= number_width)) (PreH23 : (1 <= pivot_length)) (PreH24 : (pivot_length <= number_width)) (PreH25 : (total_length = (current_length + pivot_length ))) (PreH26 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH27 : (((@Zlength Z) (lens1)) = count)) (PreH28 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH29 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH30 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH31 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH32 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH33 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH34 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH35 : (PartitionScanState rows rows1 lens lens1 low high boundary scan )) (PreH36 : (ConcatCompareOutcome rows1 lens1 scan high comparison )) (PreH37 : ((sum (lens1)) = (sum (lens)))) (PreH38 : (FlatRows flat1 rows1 count number_width )),
   ((( &( "temporary_length" ) )) # Int  |->_)
   **  ((( &( "column" ) )) # Int  |->_)
@@ -655,62 +794,9 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition quicksort_numbers_safety_wit_24 :=
-forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (boundary: Z) (scan: Z) (column: Z) (pivot_length: Z) (comparison: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (boundary * number_width ))) (PreH3 : (((boundary * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (scan * number_width ))) (PreH5 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (0 <= (high * number_width ))) (PreH7 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH8 : (1 <= count)) (PreH9 : (count <= 20)) (PreH10 : (1 <= number_width)) (PreH11 : (number_width <= 10)) (PreH12 : (0 <= low)) (PreH13 : (low < high)) (PreH14 : (high < count)) (PreH15 : (low <= boundary)) (PreH16 : (boundary <= scan)) (PreH17 : (scan < high)) (PreH18 : (0 <= column)) (PreH19 : (column <= number_width)) (PreH20 : (1 <= (sum (lens)))) (PreH21 : ((sum (lens)) <= 200)) (PreH22 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH23 : (1 <= pivot_length)) (PreH24 : (pivot_length <= number_width)) (PreH25 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH26 : (((@Zlength Z) (lens1)) = count)) (PreH27 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH29 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH30 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH31 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH32 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH33 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH34 : (PartitionScanState rows rows_before lens lens1 low high (boundary - 1 ) scan )) (PreH35 : (ConcatCompareOutcome rows_before lens1 scan high comparison )) (PreH36 : (comparison > 0)) (PreH37 : (SwapRowsPrefix rows_before rows_now boundary scan column number_width )) (PreH38 : ((sum (lens1)) = (sum (lens)))) (PreH39 : (FlatRows flat_now rows_now count number_width )),
-  ((( &( "temporary_digit" ) )) # Int  |->_)
-  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
-  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
-  **  ((( &( "count" ) )) # Int  |-> count)
-  **  ((( &( "number_width" ) )) # Int  |-> number_width)
-  **  ((( &( "low" ) )) # Int  |-> low)
-  **  ((( &( "high" ) )) # Int  |-> high)
-  **  ((( &( "boundary" ) )) # Int  |-> boundary)
-  **  ((( &( "scan" ) )) # Int  |-> scan)
-  **  ((( &( "column" ) )) # Int  |-> column)
-  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
-  **  ((( &( "comparison" ) )) # Int  |-> comparison)
-  **  (IntArray.full numbers (count * number_width ) flat_now )
-  **  (IntArray.full lengths count lens1 )
-  **  ((( &( "current_length" ) )) # Int  |->_)
-  **  ((( &( "total_length" ) )) # Int  |->_)
-  **  ((( &( "position" ) )) # Int  |->_)
-  **  ((( &( "temporary_length" ) )) # Int  |->_)
-  **  ((( &( "pivot" ) )) # Int  |->_)
-|--
-  “ (((boundary * number_width ) + column ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((boundary * number_width ) + column )) ”
-.
-
-Definition quicksort_numbers_safety_wit_25 :=
-forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (boundary: Z) (scan: Z) (column: Z) (pivot_length: Z) (comparison: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (boundary * number_width ))) (PreH3 : (((boundary * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (scan * number_width ))) (PreH5 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (0 <= (high * number_width ))) (PreH7 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH8 : (1 <= count)) (PreH9 : (count <= 20)) (PreH10 : (1 <= number_width)) (PreH11 : (number_width <= 10)) (PreH12 : (0 <= low)) (PreH13 : (low < high)) (PreH14 : (high < count)) (PreH15 : (low <= boundary)) (PreH16 : (boundary <= scan)) (PreH17 : (scan < high)) (PreH18 : (0 <= column)) (PreH19 : (column <= number_width)) (PreH20 : (1 <= (sum (lens)))) (PreH21 : ((sum (lens)) <= 200)) (PreH22 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH23 : (1 <= pivot_length)) (PreH24 : (pivot_length <= number_width)) (PreH25 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH26 : (((@Zlength Z) (lens1)) = count)) (PreH27 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH29 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH30 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH31 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH32 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH33 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH34 : (PartitionScanState rows rows_before lens lens1 low high (boundary - 1 ) scan )) (PreH35 : (ConcatCompareOutcome rows_before lens1 scan high comparison )) (PreH36 : (comparison > 0)) (PreH37 : (SwapRowsPrefix rows_before rows_now boundary scan column number_width )) (PreH38 : ((sum (lens1)) = (sum (lens)))) (PreH39 : (FlatRows flat_now rows_now count number_width )),
-  ((( &( "temporary_digit" ) )) # Int  |->_)
-  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
-  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
-  **  ((( &( "count" ) )) # Int  |-> count)
-  **  ((( &( "number_width" ) )) # Int  |-> number_width)
-  **  ((( &( "low" ) )) # Int  |-> low)
-  **  ((( &( "high" ) )) # Int  |-> high)
-  **  ((( &( "boundary" ) )) # Int  |-> boundary)
-  **  ((( &( "scan" ) )) # Int  |-> scan)
-  **  ((( &( "column" ) )) # Int  |-> column)
-  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
-  **  ((( &( "comparison" ) )) # Int  |-> comparison)
-  **  (IntArray.full numbers (count * number_width ) flat_now )
-  **  (IntArray.full lengths count lens1 )
-  **  ((( &( "current_length" ) )) # Int  |->_)
-  **  ((( &( "total_length" ) )) # Int  |->_)
-  **  ((( &( "position" ) )) # Int  |->_)
-  **  ((( &( "temporary_length" ) )) # Int  |->_)
-  **  ((( &( "pivot" ) )) # Int  |->_)
-|--
-  “ ((boundary * number_width ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (boundary * number_width )) ”
-.
-
 Definition quicksort_numbers_safety_wit_26 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (boundary: Z) (scan: Z) (column: Z) (pivot_length: Z) (comparison: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (boundary * number_width ))) (PreH3 : (((boundary * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (scan * number_width ))) (PreH5 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (0 <= (high * number_width ))) (PreH7 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH8 : (1 <= count)) (PreH9 : (count <= 20)) (PreH10 : (1 <= number_width)) (PreH11 : (number_width <= 10)) (PreH12 : (0 <= low)) (PreH13 : (low < high)) (PreH14 : (high < count)) (PreH15 : (low <= boundary)) (PreH16 : (boundary <= scan)) (PreH17 : (scan < high)) (PreH18 : (0 <= column)) (PreH19 : (column <= number_width)) (PreH20 : (1 <= (sum (lens)))) (PreH21 : ((sum (lens)) <= 200)) (PreH22 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH23 : (1 <= pivot_length)) (PreH24 : (pivot_length <= number_width)) (PreH25 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH26 : (((@Zlength Z) (lens1)) = count)) (PreH27 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH29 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH30 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH31 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH32 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH33 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH34 : (PartitionScanState rows rows_before lens lens1 low high (boundary - 1 ) scan )) (PreH35 : (ConcatCompareOutcome rows_before lens1 scan high comparison )) (PreH36 : (comparison > 0)) (PreH37 : (SwapRowsPrefix rows_before rows_now boundary scan column number_width )) (PreH38 : ((sum (lens1)) = (sum (lens)))) (PreH39 : (FlatRows flat_now rows_now count number_width )),
-  (IntArray.full numbers (count * number_width ) flat_now )
-  **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((boundary * number_width ) + column ) flat_now 0))
+  ((( &( "temporary_digit" ) )) # Int  |->_)
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
   **  ((( &( "count" ) )) # Int  |-> count)
@@ -722,6 +808,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   **  ((( &( "column" ) )) # Int  |-> column)
   **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
   **  ((( &( "comparison" ) )) # Int  |-> comparison)
+  **  (IntArray.full numbers (count * number_width ) flat_now )
   **  (IntArray.full lengths count lens1 )
   **  ((( &( "current_length" ) )) # Int  |->_)
   **  ((( &( "total_length" ) )) # Int  |->_)
@@ -735,8 +822,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
 
 Definition quicksort_numbers_safety_wit_27 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (boundary: Z) (scan: Z) (column: Z) (pivot_length: Z) (comparison: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (boundary * number_width ))) (PreH3 : (((boundary * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (scan * number_width ))) (PreH5 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (0 <= (high * number_width ))) (PreH7 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH8 : (1 <= count)) (PreH9 : (count <= 20)) (PreH10 : (1 <= number_width)) (PreH11 : (number_width <= 10)) (PreH12 : (0 <= low)) (PreH13 : (low < high)) (PreH14 : (high < count)) (PreH15 : (low <= boundary)) (PreH16 : (boundary <= scan)) (PreH17 : (scan < high)) (PreH18 : (0 <= column)) (PreH19 : (column <= number_width)) (PreH20 : (1 <= (sum (lens)))) (PreH21 : ((sum (lens)) <= 200)) (PreH22 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH23 : (1 <= pivot_length)) (PreH24 : (pivot_length <= number_width)) (PreH25 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH26 : (((@Zlength Z) (lens1)) = count)) (PreH27 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH29 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH30 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH31 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH32 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH33 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH34 : (PartitionScanState rows rows_before lens lens1 low high (boundary - 1 ) scan )) (PreH35 : (ConcatCompareOutcome rows_before lens1 scan high comparison )) (PreH36 : (comparison > 0)) (PreH37 : (SwapRowsPrefix rows_before rows_now boundary scan column number_width )) (PreH38 : ((sum (lens1)) = (sum (lens)))) (PreH39 : (FlatRows flat_now rows_now count number_width )),
-  (IntArray.full numbers (count * number_width ) flat_now )
-  **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((boundary * number_width ) + column ) flat_now 0))
+  ((( &( "temporary_digit" ) )) # Int  |->_)
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
   **  ((( &( "count" ) )) # Int  |-> count)
@@ -748,6 +834,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   **  ((( &( "column" ) )) # Int  |-> column)
   **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
   **  ((( &( "comparison" ) )) # Int  |-> comparison)
+  **  (IntArray.full numbers (count * number_width ) flat_now )
   **  (IntArray.full lengths count lens1 )
   **  ((( &( "current_length" ) )) # Int  |->_)
   **  ((( &( "total_length" ) )) # Int  |->_)
@@ -781,8 +868,8 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   **  ((( &( "temporary_length" ) )) # Int  |->_)
   **  ((( &( "pivot" ) )) # Int  |->_)
 |--
-  “ (((scan * number_width ) + column ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((scan * number_width ) + column )) ”
+  “ (((boundary * number_width ) + column ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((boundary * number_width ) + column )) ”
 .
 
 Definition quicksort_numbers_safety_wit_29 :=
@@ -807,13 +894,13 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   **  ((( &( "temporary_length" ) )) # Int  |->_)
   **  ((( &( "pivot" ) )) # Int  |->_)
 |--
-  “ ((scan * number_width ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (scan * number_width )) ”
+  “ ((boundary * number_width ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (boundary * number_width )) ”
 .
 
 Definition quicksort_numbers_safety_wit_30 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (boundary: Z) (scan: Z) (column: Z) (pivot_length: Z) (comparison: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (boundary * number_width ))) (PreH3 : (((boundary * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (scan * number_width ))) (PreH5 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (0 <= (high * number_width ))) (PreH7 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH8 : (1 <= count)) (PreH9 : (count <= 20)) (PreH10 : (1 <= number_width)) (PreH11 : (number_width <= 10)) (PreH12 : (0 <= low)) (PreH13 : (low < high)) (PreH14 : (high < count)) (PreH15 : (low <= boundary)) (PreH16 : (boundary <= scan)) (PreH17 : (scan < high)) (PreH18 : (0 <= column)) (PreH19 : (column <= number_width)) (PreH20 : (1 <= (sum (lens)))) (PreH21 : ((sum (lens)) <= 200)) (PreH22 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH23 : (1 <= pivot_length)) (PreH24 : (pivot_length <= number_width)) (PreH25 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH26 : (((@Zlength Z) (lens1)) = count)) (PreH27 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH29 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH30 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH31 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH32 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH33 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH34 : (PartitionScanState rows rows_before lens lens1 low high (boundary - 1 ) scan )) (PreH35 : (ConcatCompareOutcome rows_before lens1 scan high comparison )) (PreH36 : (comparison > 0)) (PreH37 : (SwapRowsPrefix rows_before rows_now boundary scan column number_width )) (PreH38 : ((sum (lens1)) = (sum (lens)))) (PreH39 : (FlatRows flat_now rows_now count number_width )),
-  (IntArray.full numbers (count * number_width ) ((@replace_Znth Z) (((boundary * number_width ) + column )) ((Znth ((scan * number_width ) + column ) flat_now 0)) (flat_now)) )
+  (IntArray.full numbers (count * number_width ) flat_now )
   **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((boundary * number_width ) + column ) flat_now 0))
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -839,7 +926,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
 
 Definition quicksort_numbers_safety_wit_31 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (boundary: Z) (scan: Z) (column: Z) (pivot_length: Z) (comparison: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (boundary * number_width ))) (PreH3 : (((boundary * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (scan * number_width ))) (PreH5 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (0 <= (high * number_width ))) (PreH7 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH8 : (1 <= count)) (PreH9 : (count <= 20)) (PreH10 : (1 <= number_width)) (PreH11 : (number_width <= 10)) (PreH12 : (0 <= low)) (PreH13 : (low < high)) (PreH14 : (high < count)) (PreH15 : (low <= boundary)) (PreH16 : (boundary <= scan)) (PreH17 : (scan < high)) (PreH18 : (0 <= column)) (PreH19 : (column <= number_width)) (PreH20 : (1 <= (sum (lens)))) (PreH21 : ((sum (lens)) <= 200)) (PreH22 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH23 : (1 <= pivot_length)) (PreH24 : (pivot_length <= number_width)) (PreH25 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH26 : (((@Zlength Z) (lens1)) = count)) (PreH27 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH29 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH30 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH31 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH32 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH33 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH34 : (PartitionScanState rows rows_before lens lens1 low high (boundary - 1 ) scan )) (PreH35 : (ConcatCompareOutcome rows_before lens1 scan high comparison )) (PreH36 : (comparison > 0)) (PreH37 : (SwapRowsPrefix rows_before rows_now boundary scan column number_width )) (PreH38 : ((sum (lens1)) = (sum (lens)))) (PreH39 : (FlatRows flat_now rows_now count number_width )),
-  (IntArray.full numbers (count * number_width ) ((@replace_Znth Z) (((boundary * number_width ) + column )) ((Znth ((scan * number_width ) + column ) flat_now 0)) (flat_now)) )
+  (IntArray.full numbers (count * number_width ) flat_now )
   **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((boundary * number_width ) + column ) flat_now 0))
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -865,6 +952,58 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
 
 Definition quicksort_numbers_safety_wit_32 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (boundary: Z) (scan: Z) (column: Z) (pivot_length: Z) (comparison: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (boundary * number_width ))) (PreH3 : (((boundary * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (scan * number_width ))) (PreH5 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (0 <= (high * number_width ))) (PreH7 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH8 : (1 <= count)) (PreH9 : (count <= 20)) (PreH10 : (1 <= number_width)) (PreH11 : (number_width <= 10)) (PreH12 : (0 <= low)) (PreH13 : (low < high)) (PreH14 : (high < count)) (PreH15 : (low <= boundary)) (PreH16 : (boundary <= scan)) (PreH17 : (scan < high)) (PreH18 : (0 <= column)) (PreH19 : (column <= number_width)) (PreH20 : (1 <= (sum (lens)))) (PreH21 : ((sum (lens)) <= 200)) (PreH22 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH23 : (1 <= pivot_length)) (PreH24 : (pivot_length <= number_width)) (PreH25 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH26 : (((@Zlength Z) (lens1)) = count)) (PreH27 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH29 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH30 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH31 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH32 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH33 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH34 : (PartitionScanState rows rows_before lens lens1 low high (boundary - 1 ) scan )) (PreH35 : (ConcatCompareOutcome rows_before lens1 scan high comparison )) (PreH36 : (comparison > 0)) (PreH37 : (SwapRowsPrefix rows_before rows_now boundary scan column number_width )) (PreH38 : ((sum (lens1)) = (sum (lens)))) (PreH39 : (FlatRows flat_now rows_now count number_width )),
+  (IntArray.full numbers (count * number_width ) ((@replace_Znth Z) (((boundary * number_width ) + column )) ((Znth ((scan * number_width ) + column ) flat_now 0)) (flat_now)) )
+  **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((boundary * number_width ) + column ) flat_now 0))
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "boundary" ) )) # Int  |-> boundary)
+  **  ((( &( "scan" ) )) # Int  |-> scan)
+  **  ((( &( "column" ) )) # Int  |-> column)
+  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
+  **  ((( &( "comparison" ) )) # Int  |-> comparison)
+  **  (IntArray.full lengths count lens1 )
+  **  ((( &( "current_length" ) )) # Int  |->_)
+  **  ((( &( "total_length" ) )) # Int  |->_)
+  **  ((( &( "position" ) )) # Int  |->_)
+  **  ((( &( "temporary_length" ) )) # Int  |->_)
+  **  ((( &( "pivot" ) )) # Int  |->_)
+|--
+  “ (((scan * number_width ) + column ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((scan * number_width ) + column )) ”
+.
+
+Definition quicksort_numbers_safety_wit_33 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (boundary: Z) (scan: Z) (column: Z) (pivot_length: Z) (comparison: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (boundary * number_width ))) (PreH3 : (((boundary * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (scan * number_width ))) (PreH5 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (0 <= (high * number_width ))) (PreH7 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH8 : (1 <= count)) (PreH9 : (count <= 20)) (PreH10 : (1 <= number_width)) (PreH11 : (number_width <= 10)) (PreH12 : (0 <= low)) (PreH13 : (low < high)) (PreH14 : (high < count)) (PreH15 : (low <= boundary)) (PreH16 : (boundary <= scan)) (PreH17 : (scan < high)) (PreH18 : (0 <= column)) (PreH19 : (column <= number_width)) (PreH20 : (1 <= (sum (lens)))) (PreH21 : ((sum (lens)) <= 200)) (PreH22 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH23 : (1 <= pivot_length)) (PreH24 : (pivot_length <= number_width)) (PreH25 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH26 : (((@Zlength Z) (lens1)) = count)) (PreH27 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH29 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH30 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH31 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH32 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH33 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH34 : (PartitionScanState rows rows_before lens lens1 low high (boundary - 1 ) scan )) (PreH35 : (ConcatCompareOutcome rows_before lens1 scan high comparison )) (PreH36 : (comparison > 0)) (PreH37 : (SwapRowsPrefix rows_before rows_now boundary scan column number_width )) (PreH38 : ((sum (lens1)) = (sum (lens)))) (PreH39 : (FlatRows flat_now rows_now count number_width )),
+  (IntArray.full numbers (count * number_width ) ((@replace_Znth Z) (((boundary * number_width ) + column )) ((Znth ((scan * number_width ) + column ) flat_now 0)) (flat_now)) )
+  **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((boundary * number_width ) + column ) flat_now 0))
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "boundary" ) )) # Int  |-> boundary)
+  **  ((( &( "scan" ) )) # Int  |-> scan)
+  **  ((( &( "column" ) )) # Int  |-> column)
+  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
+  **  ((( &( "comparison" ) )) # Int  |-> comparison)
+  **  (IntArray.full lengths count lens1 )
+  **  ((( &( "current_length" ) )) # Int  |->_)
+  **  ((( &( "total_length" ) )) # Int  |->_)
+  **  ((( &( "position" ) )) # Int  |->_)
+  **  ((( &( "temporary_length" ) )) # Int  |->_)
+  **  ((( &( "pivot" ) )) # Int  |->_)
+|--
+  “ ((scan * number_width ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (scan * number_width )) ”
+.
+
+Definition quicksort_numbers_safety_wit_34 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (boundary: Z) (scan: Z) (column: Z) (pivot_length: Z) (comparison: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (boundary * number_width ))) (PreH3 : (((boundary * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (scan * number_width ))) (PreH5 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (0 <= (high * number_width ))) (PreH7 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH8 : (1 <= count)) (PreH9 : (count <= 20)) (PreH10 : (1 <= number_width)) (PreH11 : (number_width <= 10)) (PreH12 : (0 <= low)) (PreH13 : (low < high)) (PreH14 : (high < count)) (PreH15 : (low <= boundary)) (PreH16 : (boundary <= scan)) (PreH17 : (scan < high)) (PreH18 : (0 <= column)) (PreH19 : (column <= number_width)) (PreH20 : (1 <= (sum (lens)))) (PreH21 : ((sum (lens)) <= 200)) (PreH22 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH23 : (1 <= pivot_length)) (PreH24 : (pivot_length <= number_width)) (PreH25 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH26 : (((@Zlength Z) (lens1)) = count)) (PreH27 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH29 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH30 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH31 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH32 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH33 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH34 : (PartitionScanState rows rows_before lens lens1 low high (boundary - 1 ) scan )) (PreH35 : (ConcatCompareOutcome rows_before lens1 scan high comparison )) (PreH36 : (comparison > 0)) (PreH37 : (SwapRowsPrefix rows_before rows_now boundary scan column number_width )) (PreH38 : ((sum (lens1)) = (sum (lens)))) (PreH39 : (FlatRows flat_now rows_now count number_width )),
   (IntArray.full numbers (count * number_width ) ((@replace_Znth Z) (((scan * number_width ) + column )) ((Znth ((boundary * number_width ) + column ) flat_now 0)) (((@replace_Znth Z) (((boundary * number_width ) + column )) ((Znth ((scan * number_width ) + column ) flat_now 0)) (flat_now)))) )
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -888,7 +1027,32 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= (column + 1 )) ”
 .
 
-Definition quicksort_numbers_safety_wit_33 :=
+Definition quicksort_numbers_safety_wit_35 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (boundary: Z) (scan: Z) (column: Z) (pivot_length: Z) (comparison: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (boundary * number_width ))) (PreH3 : (((boundary * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (scan * number_width ))) (PreH5 : (((scan * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (0 <= (high * number_width ))) (PreH7 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH8 : (1 <= count)) (PreH9 : (count <= 20)) (PreH10 : (1 <= number_width)) (PreH11 : (number_width <= 10)) (PreH12 : (0 <= low)) (PreH13 : (low < high)) (PreH14 : (high < count)) (PreH15 : (low <= boundary)) (PreH16 : (boundary <= scan)) (PreH17 : (scan < high)) (PreH18 : (0 <= column)) (PreH19 : (column <= number_width)) (PreH20 : (1 <= (sum (lens)))) (PreH21 : ((sum (lens)) <= 200)) (PreH22 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH23 : (1 <= pivot_length)) (PreH24 : (pivot_length <= number_width)) (PreH25 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH26 : (((@Zlength Z) (lens1)) = count)) (PreH27 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH29 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH30 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH31 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH32 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH33 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH34 : (PartitionScanState rows rows_before lens lens1 low high (boundary - 1 ) scan )) (PreH35 : (ConcatCompareOutcome rows_before lens1 scan high comparison )) (PreH36 : (comparison > 0)) (PreH37 : (SwapRowsPrefix rows_before rows_now boundary scan column number_width )) (PreH38 : ((sum (lens1)) = (sum (lens)))) (PreH39 : (FlatRows flat_now rows_now count number_width )),
+  (IntArray.full numbers (count * number_width ) ((@replace_Znth Z) (((scan * number_width ) + column )) ((Znth ((boundary * number_width ) + column ) flat_now 0)) (((@replace_Znth Z) (((boundary * number_width ) + column )) ((Znth ((scan * number_width ) + column ) flat_now 0)) (flat_now)))) )
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "boundary" ) )) # Int  |-> boundary)
+  **  ((( &( "scan" ) )) # Int  |-> scan)
+  **  ((( &( "column" ) )) # Int  |-> column)
+  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
+  **  ((( &( "comparison" ) )) # Int  |-> comparison)
+  **  (IntArray.full lengths count lens1 )
+  **  ((( &( "current_length" ) )) # Int  |->_)
+  **  ((( &( "total_length" ) )) # Int  |->_)
+  **  ((( &( "position" ) )) # Int  |->_)
+  **  ((( &( "temporary_length" ) )) # Int  |->_)
+  **  ((( &( "pivot" ) )) # Int  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition quicksort_numbers_safety_wit_36 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (boundary: Z) (scan: Z) (pivot_length: Z)  (PreH1 : (0 <= (high * number_width ))) (PreH2 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (0 <= low)) (PreH8 : (low < high)) (PreH9 : (high < count)) (PreH10 : ((low - 1 ) <= boundary)) (PreH11 : (boundary <= scan)) (PreH12 : (scan < high)) (PreH13 : (1 <= (sum (lens)))) (PreH14 : ((sum (lens)) <= 200)) (PreH15 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH16 : (1 <= pivot_length)) (PreH17 : (pivot_length <= number_width)) (PreH18 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH19 : (((@Zlength Z) (lens1)) = count)) (PreH20 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH21 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH22 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH23 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH24 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH25 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH26 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH27 : (PartitionScanState rows rows1 lens lens1 low high boundary (scan + 1 ) )) (PreH28 : ((sum (lens1)) = (sum (lens)))) (PreH29 : (FlatRows flat1 rows1 count number_width )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -907,7 +1071,26 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= (scan + 1 )) ”
 .
 
-Definition quicksort_numbers_safety_wit_34 :=
+Definition quicksort_numbers_safety_wit_37 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (boundary: Z) (scan: Z) (pivot_length: Z)  (PreH1 : (0 <= (high * number_width ))) (PreH2 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH3 : (1 <= count)) (PreH4 : (count <= 20)) (PreH5 : (1 <= number_width)) (PreH6 : (number_width <= 10)) (PreH7 : (0 <= low)) (PreH8 : (low < high)) (PreH9 : (high < count)) (PreH10 : ((low - 1 ) <= boundary)) (PreH11 : (boundary <= scan)) (PreH12 : (scan < high)) (PreH13 : (1 <= (sum (lens)))) (PreH14 : ((sum (lens)) <= 200)) (PreH15 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH16 : (1 <= pivot_length)) (PreH17 : (pivot_length <= number_width)) (PreH18 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH19 : (((@Zlength Z) (lens1)) = count)) (PreH20 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH21 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH22 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH23 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH24 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH25 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH26 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH27 : (PartitionScanState rows rows1 lens lens1 low high boundary (scan + 1 ) )) (PreH28 : ((sum (lens1)) = (sum (lens)))) (PreH29 : (FlatRows flat1 rows1 count number_width )),
+  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "boundary" ) )) # Int  |-> boundary)
+  **  ((( &( "scan" ) )) # Int  |-> scan)
+  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
+  **  (IntArray.full numbers (count * number_width ) flat1 )
+  **  (IntArray.full lengths count lens1 )
+  **  ((( &( "pivot" ) )) # Int  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition quicksort_numbers_safety_wit_38 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (boundary: Z) (scan: Z) (pivot_length: Z)  (PreH1 : (scan >= high)) (PreH2 : (0 <= (high * number_width ))) (PreH3 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (1 <= count)) (PreH5 : (count <= 20)) (PreH6 : (1 <= number_width)) (PreH7 : (number_width <= 10)) (PreH8 : (0 <= low)) (PreH9 : (low < high)) (PreH10 : (high < count)) (PreH11 : ((low - 1 ) <= boundary)) (PreH12 : (boundary < scan)) (PreH13 : (low <= scan)) (PreH14 : (scan <= high)) (PreH15 : (1 <= (sum (lens)))) (PreH16 : ((sum (lens)) <= 200)) (PreH17 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH18 : (1 <= pivot_length)) (PreH19 : (pivot_length <= number_width)) (PreH20 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH21 : (((@Zlength Z) (lens1)) = count)) (PreH22 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH23 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH24 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH25 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH26 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH27 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH29 : (PartitionScanState rows rows1 lens lens1 low high boundary scan )) (PreH30 : ((sum (lens1)) = (sum (lens)))) (PreH31 : (FlatRows flat1 rows1 count number_width )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -926,7 +1109,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= (boundary + 1 )) ”
 .
 
-Definition quicksort_numbers_safety_wit_35 :=
+Definition quicksort_numbers_safety_wit_39 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (boundary: Z) (scan: Z) (pivot_length: Z)  (PreH1 : (scan >= high)) (PreH2 : (0 <= (high * number_width ))) (PreH3 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (1 <= count)) (PreH5 : (count <= 20)) (PreH6 : (1 <= number_width)) (PreH7 : (number_width <= 10)) (PreH8 : (0 <= low)) (PreH9 : (low < high)) (PreH10 : (high < count)) (PreH11 : ((low - 1 ) <= boundary)) (PreH12 : (boundary < scan)) (PreH13 : (low <= scan)) (PreH14 : (scan <= high)) (PreH15 : (1 <= (sum (lens)))) (PreH16 : ((sum (lens)) <= 200)) (PreH17 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH18 : (1 <= pivot_length)) (PreH19 : (pivot_length <= number_width)) (PreH20 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH21 : (((@Zlength Z) (lens1)) = count)) (PreH22 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH23 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH24 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH25 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH26 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH27 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH29 : (PartitionScanState rows rows1 lens lens1 low high boundary scan )) (PreH30 : ((sum (lens1)) = (sum (lens)))) (PreH31 : (FlatRows flat1 rows1 count number_width )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -945,7 +1128,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition quicksort_numbers_safety_wit_36 :=
+Definition quicksort_numbers_safety_wit_40 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (boundary: Z) (scan: Z) (pivot_length: Z)  (PreH1 : (scan >= high)) (PreH2 : (0 <= (high * number_width ))) (PreH3 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (1 <= count)) (PreH5 : (count <= 20)) (PreH6 : (1 <= number_width)) (PreH7 : (number_width <= 10)) (PreH8 : (0 <= low)) (PreH9 : (low < high)) (PreH10 : (high < count)) (PreH11 : ((low - 1 ) <= boundary)) (PreH12 : (boundary < scan)) (PreH13 : (low <= scan)) (PreH14 : (scan <= high)) (PreH15 : (1 <= (sum (lens)))) (PreH16 : ((sum (lens)) <= 200)) (PreH17 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH18 : (1 <= pivot_length)) (PreH19 : (pivot_length <= number_width)) (PreH20 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH21 : (((@Zlength Z) (lens1)) = count)) (PreH22 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH23 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH24 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH25 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH26 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH27 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH29 : (PartitionScanState rows rows1 lens lens1 low high boundary scan )) (PreH30 : ((sum (lens1)) = (sum (lens)))) (PreH31 : (FlatRows flat1 rows1 count number_width )),
   ((( &( "column" ) )) # Int  |->_)
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
@@ -965,94 +1148,9 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition quicksort_numbers_safety_wit_37 :=
-forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (pivot: Z) (column: Z) (pivot_length: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (0 <= column)) (PreH16 : (column <= number_width)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (1 <= pivot_length)) (PreH21 : (pivot_length <= number_width)) (PreH22 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH31 : (PartitionScanState rows rows_before lens lens1 low high (pivot - 1 ) high )) (PreH32 : (SwapRowsPrefix rows_before rows_now pivot high column number_width )) (PreH33 : ((sum (lens1)) = (sum (lens)))) (PreH34 : (FlatRows flat_now rows_now count number_width )),
-  ((( &( "temporary_digit" ) )) # Int  |->_)
-  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
-  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
-  **  ((( &( "count" ) )) # Int  |-> count)
-  **  ((( &( "number_width" ) )) # Int  |-> number_width)
-  **  ((( &( "low" ) )) # Int  |-> low)
-  **  ((( &( "high" ) )) # Int  |-> high)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot)
-  **  ((( &( "column" ) )) # Int  |-> column)
-  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
-  **  (IntArray.full numbers (count * number_width ) flat_now )
-  **  (IntArray.full lengths count lens1 )
-  **  ((( &( "scan" ) )) # Int  |->_)
-  **  ((( &( "boundary" ) )) # Int  |->_)
-|--
-  “ (((pivot * number_width ) + column ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((pivot * number_width ) + column )) ”
-.
-
-Definition quicksort_numbers_safety_wit_38 :=
-forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (pivot: Z) (column: Z) (pivot_length: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (0 <= column)) (PreH16 : (column <= number_width)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (1 <= pivot_length)) (PreH21 : (pivot_length <= number_width)) (PreH22 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH31 : (PartitionScanState rows rows_before lens lens1 low high (pivot - 1 ) high )) (PreH32 : (SwapRowsPrefix rows_before rows_now pivot high column number_width )) (PreH33 : ((sum (lens1)) = (sum (lens)))) (PreH34 : (FlatRows flat_now rows_now count number_width )),
-  ((( &( "temporary_digit" ) )) # Int  |->_)
-  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
-  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
-  **  ((( &( "count" ) )) # Int  |-> count)
-  **  ((( &( "number_width" ) )) # Int  |-> number_width)
-  **  ((( &( "low" ) )) # Int  |-> low)
-  **  ((( &( "high" ) )) # Int  |-> high)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot)
-  **  ((( &( "column" ) )) # Int  |-> column)
-  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
-  **  (IntArray.full numbers (count * number_width ) flat_now )
-  **  (IntArray.full lengths count lens1 )
-  **  ((( &( "scan" ) )) # Int  |->_)
-  **  ((( &( "boundary" ) )) # Int  |->_)
-|--
-  “ ((pivot * number_width ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (pivot * number_width )) ”
-.
-
-Definition quicksort_numbers_safety_wit_39 :=
-forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (pivot: Z) (column: Z) (pivot_length: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (0 <= column)) (PreH16 : (column <= number_width)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (1 <= pivot_length)) (PreH21 : (pivot_length <= number_width)) (PreH22 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH31 : (PartitionScanState rows rows_before lens lens1 low high (pivot - 1 ) high )) (PreH32 : (SwapRowsPrefix rows_before rows_now pivot high column number_width )) (PreH33 : ((sum (lens1)) = (sum (lens)))) (PreH34 : (FlatRows flat_now rows_now count number_width )),
-  (IntArray.full numbers (count * number_width ) flat_now )
-  **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((pivot * number_width ) + column ) flat_now 0))
-  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
-  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
-  **  ((( &( "count" ) )) # Int  |-> count)
-  **  ((( &( "number_width" ) )) # Int  |-> number_width)
-  **  ((( &( "low" ) )) # Int  |-> low)
-  **  ((( &( "high" ) )) # Int  |-> high)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot)
-  **  ((( &( "column" ) )) # Int  |-> column)
-  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
-  **  (IntArray.full lengths count lens1 )
-  **  ((( &( "scan" ) )) # Int  |->_)
-  **  ((( &( "boundary" ) )) # Int  |->_)
-|--
-  “ (((pivot * number_width ) + column ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((pivot * number_width ) + column )) ”
-.
-
-Definition quicksort_numbers_safety_wit_40 :=
-forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (pivot: Z) (column: Z) (pivot_length: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (0 <= column)) (PreH16 : (column <= number_width)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (1 <= pivot_length)) (PreH21 : (pivot_length <= number_width)) (PreH22 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH31 : (PartitionScanState rows rows_before lens lens1 low high (pivot - 1 ) high )) (PreH32 : (SwapRowsPrefix rows_before rows_now pivot high column number_width )) (PreH33 : ((sum (lens1)) = (sum (lens)))) (PreH34 : (FlatRows flat_now rows_now count number_width )),
-  (IntArray.full numbers (count * number_width ) flat_now )
-  **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((pivot * number_width ) + column ) flat_now 0))
-  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
-  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
-  **  ((( &( "count" ) )) # Int  |-> count)
-  **  ((( &( "number_width" ) )) # Int  |-> number_width)
-  **  ((( &( "low" ) )) # Int  |-> low)
-  **  ((( &( "high" ) )) # Int  |-> high)
-  **  ((( &( "pivot" ) )) # Int  |-> pivot)
-  **  ((( &( "column" ) )) # Int  |-> column)
-  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
-  **  (IntArray.full lengths count lens1 )
-  **  ((( &( "scan" ) )) # Int  |->_)
-  **  ((( &( "boundary" ) )) # Int  |->_)
-|--
-  “ ((pivot * number_width ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (pivot * number_width )) ”
-.
-
 Definition quicksort_numbers_safety_wit_41 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (pivot: Z) (column: Z) (pivot_length: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (0 <= column)) (PreH16 : (column <= number_width)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (1 <= pivot_length)) (PreH21 : (pivot_length <= number_width)) (PreH22 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH31 : (PartitionScanState rows rows_before lens lens1 low high (pivot - 1 ) high )) (PreH32 : (SwapRowsPrefix rows_before rows_now pivot high column number_width )) (PreH33 : ((sum (lens1)) = (sum (lens)))) (PreH34 : (FlatRows flat_now rows_now count number_width )),
-  (IntArray.full numbers (count * number_width ) flat_now )
-  **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((pivot * number_width ) + column ) flat_now 0))
+  ((( &( "temporary_digit" ) )) # Int  |->_)
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
   **  ((( &( "count" ) )) # Int  |-> count)
@@ -1062,16 +1160,101 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   **  ((( &( "pivot" ) )) # Int  |-> pivot)
   **  ((( &( "column" ) )) # Int  |-> column)
   **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
+  **  (IntArray.full numbers (count * number_width ) flat_now )
   **  (IntArray.full lengths count lens1 )
   **  ((( &( "scan" ) )) # Int  |->_)
   **  ((( &( "boundary" ) )) # Int  |->_)
 |--
-  “ (((high * number_width ) + column ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((high * number_width ) + column )) ”
+  “ (((pivot * number_width ) + column ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((pivot * number_width ) + column )) ”
 .
 
 Definition quicksort_numbers_safety_wit_42 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (pivot: Z) (column: Z) (pivot_length: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (0 <= column)) (PreH16 : (column <= number_width)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (1 <= pivot_length)) (PreH21 : (pivot_length <= number_width)) (PreH22 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH31 : (PartitionScanState rows rows_before lens lens1 low high (pivot - 1 ) high )) (PreH32 : (SwapRowsPrefix rows_before rows_now pivot high column number_width )) (PreH33 : ((sum (lens1)) = (sum (lens)))) (PreH34 : (FlatRows flat_now rows_now count number_width )),
+  ((( &( "temporary_digit" ) )) # Int  |->_)
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "column" ) )) # Int  |-> column)
+  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
+  **  (IntArray.full numbers (count * number_width ) flat_now )
+  **  (IntArray.full lengths count lens1 )
+  **  ((( &( "scan" ) )) # Int  |->_)
+  **  ((( &( "boundary" ) )) # Int  |->_)
+|--
+  “ ((pivot * number_width ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (pivot * number_width )) ”
+.
+
+Definition quicksort_numbers_safety_wit_43 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (pivot: Z) (column: Z) (pivot_length: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (0 <= column)) (PreH16 : (column <= number_width)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (1 <= pivot_length)) (PreH21 : (pivot_length <= number_width)) (PreH22 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH31 : (PartitionScanState rows rows_before lens lens1 low high (pivot - 1 ) high )) (PreH32 : (SwapRowsPrefix rows_before rows_now pivot high column number_width )) (PreH33 : ((sum (lens1)) = (sum (lens)))) (PreH34 : (FlatRows flat_now rows_now count number_width )),
+  (IntArray.full numbers (count * number_width ) flat_now )
+  **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((pivot * number_width ) + column ) flat_now 0))
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "column" ) )) # Int  |-> column)
+  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
+  **  (IntArray.full lengths count lens1 )
+  **  ((( &( "scan" ) )) # Int  |->_)
+  **  ((( &( "boundary" ) )) # Int  |->_)
+|--
+  “ (((pivot * number_width ) + column ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((pivot * number_width ) + column )) ”
+.
+
+Definition quicksort_numbers_safety_wit_44 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (pivot: Z) (column: Z) (pivot_length: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (0 <= column)) (PreH16 : (column <= number_width)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (1 <= pivot_length)) (PreH21 : (pivot_length <= number_width)) (PreH22 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH31 : (PartitionScanState rows rows_before lens lens1 low high (pivot - 1 ) high )) (PreH32 : (SwapRowsPrefix rows_before rows_now pivot high column number_width )) (PreH33 : ((sum (lens1)) = (sum (lens)))) (PreH34 : (FlatRows flat_now rows_now count number_width )),
+  (IntArray.full numbers (count * number_width ) flat_now )
+  **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((pivot * number_width ) + column ) flat_now 0))
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "column" ) )) # Int  |-> column)
+  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
+  **  (IntArray.full lengths count lens1 )
+  **  ((( &( "scan" ) )) # Int  |->_)
+  **  ((( &( "boundary" ) )) # Int  |->_)
+|--
+  “ ((pivot * number_width ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (pivot * number_width )) ”
+.
+
+Definition quicksort_numbers_safety_wit_45 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (pivot: Z) (column: Z) (pivot_length: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (0 <= column)) (PreH16 : (column <= number_width)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (1 <= pivot_length)) (PreH21 : (pivot_length <= number_width)) (PreH22 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH31 : (PartitionScanState rows rows_before lens lens1 low high (pivot - 1 ) high )) (PreH32 : (SwapRowsPrefix rows_before rows_now pivot high column number_width )) (PreH33 : ((sum (lens1)) = (sum (lens)))) (PreH34 : (FlatRows flat_now rows_now count number_width )),
+  (IntArray.full numbers (count * number_width ) flat_now )
+  **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((pivot * number_width ) + column ) flat_now 0))
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "column" ) )) # Int  |-> column)
+  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
+  **  (IntArray.full lengths count lens1 )
+  **  ((( &( "scan" ) )) # Int  |->_)
+  **  ((( &( "boundary" ) )) # Int  |->_)
+|--
+  “ (((high * number_width ) + column ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((high * number_width ) + column )) ”
+.
+
+Definition quicksort_numbers_safety_wit_46 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (pivot: Z) (column: Z) (pivot_length: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (0 <= column)) (PreH16 : (column <= number_width)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (1 <= pivot_length)) (PreH21 : (pivot_length <= number_width)) (PreH22 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH31 : (PartitionScanState rows rows_before lens lens1 low high (pivot - 1 ) high )) (PreH32 : (SwapRowsPrefix rows_before rows_now pivot high column number_width )) (PreH33 : ((sum (lens1)) = (sum (lens)))) (PreH34 : (FlatRows flat_now rows_now count number_width )),
   (IntArray.full numbers (count * number_width ) flat_now )
   **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((pivot * number_width ) + column ) flat_now 0))
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
@@ -1091,7 +1274,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= (high * number_width )) ”
 .
 
-Definition quicksort_numbers_safety_wit_43 :=
+Definition quicksort_numbers_safety_wit_47 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (pivot: Z) (column: Z) (pivot_length: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (0 <= column)) (PreH16 : (column <= number_width)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (1 <= pivot_length)) (PreH21 : (pivot_length <= number_width)) (PreH22 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH31 : (PartitionScanState rows rows_before lens lens1 low high (pivot - 1 ) high )) (PreH32 : (SwapRowsPrefix rows_before rows_now pivot high column number_width )) (PreH33 : ((sum (lens1)) = (sum (lens)))) (PreH34 : (FlatRows flat_now rows_now count number_width )),
   (IntArray.full numbers (count * number_width ) ((@replace_Znth Z) (((pivot * number_width ) + column )) ((Znth ((high * number_width ) + column ) flat_now 0)) (flat_now)) )
   **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((pivot * number_width ) + column ) flat_now 0))
@@ -1112,7 +1295,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= ((high * number_width ) + column )) ”
 .
 
-Definition quicksort_numbers_safety_wit_44 :=
+Definition quicksort_numbers_safety_wit_48 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (pivot: Z) (column: Z) (pivot_length: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (0 <= column)) (PreH16 : (column <= number_width)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (1 <= pivot_length)) (PreH21 : (pivot_length <= number_width)) (PreH22 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH31 : (PartitionScanState rows rows_before lens lens1 low high (pivot - 1 ) high )) (PreH32 : (SwapRowsPrefix rows_before rows_now pivot high column number_width )) (PreH33 : ((sum (lens1)) = (sum (lens)))) (PreH34 : (FlatRows flat_now rows_now count number_width )),
   (IntArray.full numbers (count * number_width ) ((@replace_Znth Z) (((pivot * number_width ) + column )) ((Znth ((high * number_width ) + column ) flat_now 0)) (flat_now)) )
   **  ((( &( "temporary_digit" ) )) # Int  |-> (Znth ((pivot * number_width ) + column ) flat_now 0))
@@ -1133,7 +1316,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= (high * number_width )) ”
 .
 
-Definition quicksort_numbers_safety_wit_45 :=
+Definition quicksort_numbers_safety_wit_49 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (pivot: Z) (column: Z) (pivot_length: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (0 <= column)) (PreH16 : (column <= number_width)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (1 <= pivot_length)) (PreH21 : (pivot_length <= number_width)) (PreH22 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH31 : (PartitionScanState rows rows_before lens lens1 low high (pivot - 1 ) high )) (PreH32 : (SwapRowsPrefix rows_before rows_now pivot high column number_width )) (PreH33 : ((sum (lens1)) = (sum (lens)))) (PreH34 : (FlatRows flat_now rows_now count number_width )),
   (IntArray.full numbers (count * number_width ) ((@replace_Znth Z) (((high * number_width ) + column )) ((Znth ((pivot * number_width ) + column ) flat_now 0)) (((@replace_Znth Z) (((pivot * number_width ) + column )) ((Znth ((high * number_width ) + column ) flat_now 0)) (flat_now)))) )
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
@@ -1153,7 +1336,27 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= (column + 1 )) ”
 .
 
-Definition quicksort_numbers_safety_wit_46 :=
+Definition quicksort_numbers_safety_wit_50 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows_before: (@list (@list Z))) (rows_now: (@list (@list Z))) (lens1: (@list Z)) (flat_now: (@list Z)) (pivot: Z) (column: Z) (pivot_length: Z)  (PreH1 : (column < number_width)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (0 <= column)) (PreH16 : (column <= number_width)) (PreH17 : (1 <= (sum (lens)))) (PreH18 : ((sum (lens)) <= 200)) (PreH19 : (pivot_length = ((@Znth Z) (high) (lens1) (0)))) (PreH20 : (1 <= pivot_length)) (PreH21 : (pivot_length <= number_width)) (PreH22 : (((@Zlength (@list Z)) (rows_before)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows_before)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows_before)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows_before) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows_before) (lens1)) )) (PreH31 : (PartitionScanState rows rows_before lens lens1 low high (pivot - 1 ) high )) (PreH32 : (SwapRowsPrefix rows_before rows_now pivot high column number_width )) (PreH33 : ((sum (lens1)) = (sum (lens)))) (PreH34 : (FlatRows flat_now rows_now count number_width )),
+  (IntArray.full numbers (count * number_width ) ((@replace_Znth Z) (((high * number_width ) + column )) ((Znth ((pivot * number_width ) + column ) flat_now 0)) (((@replace_Znth Z) (((pivot * number_width ) + column )) ((Znth ((high * number_width ) + column ) flat_now 0)) (flat_now)))) )
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "column" ) )) # Int  |-> column)
+  **  ((( &( "pivot_length" ) )) # Int  |-> pivot_length)
+  **  (IntArray.full lengths count lens1 )
+  **  ((( &( "scan" ) )) # Int  |->_)
+  **  ((( &( "boundary" ) )) # Int  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition quicksort_numbers_safety_wit_51 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (pivot: Z)  (PreH1 : (pivot > low)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (1 <= (sum (lens)))) (PreH16 : ((sum (lens)) <= 200)) (PreH17 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH18 : (((@Zlength Z) (lens1)) = count)) (PreH19 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH20 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH21 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH23 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH24 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH25 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH26 : (PairedPermutation rows rows1 lens lens1 )) (PreH27 : (SameOutsidePairedRange rows rows1 lens lens1 low high )) (PreH28 : (GreedyPartitionedAt rows1 lens1 low high pivot )) (PreH29 : ((sum (lens1)) = (sum (lens)))) (PreH30 : (FlatRows flat1 rows1 count number_width )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1172,7 +1375,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= (pivot - 1 )) ”
 .
 
-Definition quicksort_numbers_safety_wit_47 :=
+Definition quicksort_numbers_safety_wit_52 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (pivot: Z)  (PreH1 : (pivot > low)) (PreH2 : (0 <= (pivot * number_width ))) (PreH3 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : (0 <= (high * number_width ))) (PreH5 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH6 : (1 <= count)) (PreH7 : (count <= 20)) (PreH8 : (1 <= number_width)) (PreH9 : (number_width <= 10)) (PreH10 : (0 <= low)) (PreH11 : (low < high)) (PreH12 : (high < count)) (PreH13 : (low <= pivot)) (PreH14 : (pivot <= high)) (PreH15 : (1 <= (sum (lens)))) (PreH16 : ((sum (lens)) <= 200)) (PreH17 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH18 : (((@Zlength Z) (lens1)) = count)) (PreH19 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH20 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH21 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH23 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH24 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH25 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH26 : (PairedPermutation rows rows1 lens lens1 )) (PreH27 : (SameOutsidePairedRange rows rows1 lens lens1 low high )) (PreH28 : (GreedyPartitionedAt rows1 lens1 low high pivot )) (PreH29 : ((sum (lens1)) = (sum (lens)))) (PreH30 : (FlatRows flat1 rows1 count number_width )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1191,7 +1394,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition quicksort_numbers_safety_wit_48 :=
+Definition quicksort_numbers_safety_wit_53 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (rows2: (@list (@list Z))) (lens2: (@list Z)) (flat2: (@list Z)) (pivot: Z)  (PreH1 : (pivot < high)) (PreH2 : (FlatRows flat2 rows2 count number_width )) (PreH3 : (PairedPermutation rows1 rows2 lens1 lens2 )) (PreH4 : (SameOutsidePairedRange rows1 rows2 lens1 lens2 low (pivot - 1 ) )) (PreH5 : (GreedySortedRange rows2 lens2 low (pivot - 1 ) )) (PreH6 : (pivot > low)) (PreH7 : (0 <= (pivot * number_width ))) (PreH8 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH9 : (0 <= (high * number_width ))) (PreH10 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH11 : (1 <= count)) (PreH12 : (count <= 20)) (PreH13 : (1 <= number_width)) (PreH14 : (number_width <= 10)) (PreH15 : (0 <= low)) (PreH16 : (low < high)) (PreH17 : (high < count)) (PreH18 : (low <= pivot)) (PreH19 : (pivot <= high)) (PreH20 : (1 <= (sum (lens)))) (PreH21 : ((sum (lens)) <= 200)) (PreH22 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH31 : (PairedPermutation rows rows1 lens lens1 )) (PreH32 : (SameOutsidePairedRange rows rows1 lens lens1 low high )) (PreH33 : (GreedyPartitionedAt rows1 lens1 low high pivot )) (PreH34 : ((sum (lens1)) = (sum (lens)))) (PreH35 : (FlatRows flat1 rows1 count number_width )),
   (IntArray.full numbers (count * number_width ) flat2 )
   **  (IntArray.full lengths count lens2 )
@@ -1210,7 +1413,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= (pivot + 1 )) ”
 .
 
-Definition quicksort_numbers_safety_wit_49 :=
+Definition quicksort_numbers_safety_wit_54 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (rows2: (@list (@list Z))) (lens2: (@list Z)) (flat2: (@list Z)) (pivot: Z)  (PreH1 : (pivot < high)) (PreH2 : (FlatRows flat2 rows2 count number_width )) (PreH3 : (PairedPermutation rows1 rows2 lens1 lens2 )) (PreH4 : (SameOutsidePairedRange rows1 rows2 lens1 lens2 low (pivot - 1 ) )) (PreH5 : (GreedySortedRange rows2 lens2 low (pivot - 1 ) )) (PreH6 : (pivot > low)) (PreH7 : (0 <= (pivot * number_width ))) (PreH8 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH9 : (0 <= (high * number_width ))) (PreH10 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH11 : (1 <= count)) (PreH12 : (count <= 20)) (PreH13 : (1 <= number_width)) (PreH14 : (number_width <= 10)) (PreH15 : (0 <= low)) (PreH16 : (low < high)) (PreH17 : (high < count)) (PreH18 : (low <= pivot)) (PreH19 : (pivot <= high)) (PreH20 : (1 <= (sum (lens)))) (PreH21 : ((sum (lens)) <= 200)) (PreH22 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH23 : (((@Zlength Z) (lens1)) = count)) (PreH24 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH25 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH26 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH27 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH28 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH29 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH30 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH31 : (PairedPermutation rows rows1 lens lens1 )) (PreH32 : (SameOutsidePairedRange rows rows1 lens lens1 low high )) (PreH33 : (GreedyPartitionedAt rows1 lens1 low high pivot )) (PreH34 : ((sum (lens1)) = (sum (lens)))) (PreH35 : (FlatRows flat1 rows1 count number_width )),
   (IntArray.full numbers (count * number_width ) flat2 )
   **  (IntArray.full lengths count lens2 )
@@ -1229,7 +1432,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition quicksort_numbers_safety_wit_50 :=
+Definition quicksort_numbers_safety_wit_55 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (pivot: Z)  (PreH1 : (pivot >= high)) (PreH2 : (pivot <= low)) (PreH3 : (0 <= (pivot * number_width ))) (PreH4 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH5 : (0 <= (high * number_width ))) (PreH6 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH7 : (1 <= count)) (PreH8 : (count <= 20)) (PreH9 : (1 <= number_width)) (PreH10 : (number_width <= 10)) (PreH11 : (0 <= low)) (PreH12 : (low < high)) (PreH13 : (high < count)) (PreH14 : (low <= pivot)) (PreH15 : (pivot <= high)) (PreH16 : (1 <= (sum (lens)))) (PreH17 : ((sum (lens)) <= 200)) (PreH18 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH19 : (((@Zlength Z) (lens1)) = count)) (PreH20 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH21 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH22 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH23 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH24 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH25 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH26 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH27 : (PairedPermutation rows rows1 lens lens1 )) (PreH28 : (SameOutsidePairedRange rows rows1 lens lens1 low high )) (PreH29 : (GreedyPartitionedAt rows1 lens1 low high pivot )) (PreH30 : ((sum (lens1)) = (sum (lens)))) (PreH31 : (FlatRows flat1 rows1 count number_width )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1247,7 +1450,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   “ False ”
 .
 
-Definition quicksort_numbers_safety_wit_51 :=
+Definition quicksort_numbers_safety_wit_56 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (pivot: Z)  (PreH1 : (pivot < high)) (PreH2 : (pivot <= low)) (PreH3 : (0 <= (pivot * number_width ))) (PreH4 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH5 : (0 <= (high * number_width ))) (PreH6 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH7 : (1 <= count)) (PreH8 : (count <= 20)) (PreH9 : (1 <= number_width)) (PreH10 : (number_width <= 10)) (PreH11 : (0 <= low)) (PreH12 : (low < high)) (PreH13 : (high < count)) (PreH14 : (low <= pivot)) (PreH15 : (pivot <= high)) (PreH16 : (1 <= (sum (lens)))) (PreH17 : ((sum (lens)) <= 200)) (PreH18 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH19 : (((@Zlength Z) (lens1)) = count)) (PreH20 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH21 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH22 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH23 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH24 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH25 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH26 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH27 : (PairedPermutation rows rows1 lens lens1 )) (PreH28 : (SameOutsidePairedRange rows rows1 lens lens1 low high )) (PreH29 : (GreedyPartitionedAt rows1 lens1 low high pivot )) (PreH30 : ((sum (lens1)) = (sum (lens)))) (PreH31 : (FlatRows flat1 rows1 count number_width )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -1266,7 +1469,7 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (co
   &&  “ ((INT_MIN) <= (pivot + 1 )) ”
 .
 
-Definition quicksort_numbers_safety_wit_52 :=
+Definition quicksort_numbers_safety_wit_57 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (lengths: Z) (count: Z) (number_width: Z) (low: Z) (high: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (pivot: Z)  (PreH1 : (pivot < high)) (PreH2 : (pivot <= low)) (PreH3 : (0 <= (pivot * number_width ))) (PreH4 : (((pivot * number_width ) + number_width ) <= (count * number_width ))) (PreH5 : (0 <= (high * number_width ))) (PreH6 : (((high * number_width ) + number_width ) <= (count * number_width ))) (PreH7 : (1 <= count)) (PreH8 : (count <= 20)) (PreH9 : (1 <= number_width)) (PreH10 : (number_width <= 10)) (PreH11 : (0 <= low)) (PreH12 : (low < high)) (PreH13 : (high < count)) (PreH14 : (low <= pivot)) (PreH15 : (pivot <= high)) (PreH16 : (1 <= (sum (lens)))) (PreH17 : ((sum (lens)) <= 200)) (PreH18 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH19 : (((@Zlength Z) (lens1)) = count)) (PreH20 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH21 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH22 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH23 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH24 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH25 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH26 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH27 : (PairedPermutation rows rows1 lens lens1 )) (PreH28 : (SameOutsidePairedRange rows rows1 lens lens1 low high )) (PreH29 : (GreedyPartitionedAt rows1 lens1 low high pivot )) (PreH30 : ((sum (lens1)) = (sum (lens)))) (PreH31 : (FlatRows flat1 rows1 count number_width )),
   ((( &( "numbers" ) )) # Ptr  |-> numbers)
   **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
@@ -4178,13 +4381,51 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (count: Z) (numb
   **  ((( &( "number_width" ) )) # Int  |-> number_width)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "result_length" ) )) # Int  |-> result_length)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition concatenating_numbers_safety_wit_13 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (output: (@list Z)) (i: Z) (j: Z) (result_length: Z)  (PreH1 : (j < (Znth i lens1 0))) (PreH2 : (0 <= (i * number_width ))) (PreH3 : (((i * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : ((j < ((@Znth Z) (i) (lens1) (0))) -> (result_length < (sum (lens))))) (PreH5 : (1 <= count)) (PreH6 : (count <= 20)) (PreH7 : (1 <= number_width)) (PreH8 : (number_width <= 10)) (PreH9 : (1 <= (sum (lens)))) (PreH10 : ((sum (lens)) <= 200)) (PreH11 : (0 <= i)) (PreH12 : (i < count)) (PreH13 : (0 <= j)) (PreH14 : (j <= ((@Znth Z) (i) (lens1) (0)))) (PreH15 : (1 <= ((@Znth Z) (i) (lens1) (0)))) (PreH16 : (((@Znth Z) (i) (lens1) (0)) <= number_width)) (PreH17 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH18 : (((@Zlength Z) (lens1)) = count)) (PreH19 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH20 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH21 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH23 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH24 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH25 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH26 : (PairedPermutation rows rows1 lens lens1 )) (PreH27 : (GreedySorted rows1 lens1 )) (PreH28 : ((sum (lens1)) = (sum (lens)))) (PreH29 : (output = (ConcatenatedOutputPrefix (rows1) (lens1) (i) (j)))) (PreH30 : (result_length = ((@Zlength Z) (output)))) (PreH31 : (0 <= result_length)) (PreH32 : (result_length <= (sum (lens)))) (PreH33 : (FlatRows flat1 rows1 count number_width )),
+  (IntArray.seg result 0 (result_length + 1 ) ((@app Z) (output) (((@cons Z) ((Znth ((i * number_width ) + j ) flat1 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg result (result_length + 1 ) (sum (lens)) )
+  **  (IntArray.full numbers (count * number_width ) flat1 )
+  **  (IntArray.full lengths count lens1 )
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "result" ) )) # Ptr  |-> result)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "result_length" ) )) # Int  |-> (result_length + 1 ))
 |--
   “ ((j + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition concatenating_numbers_safety_wit_13 :=
+Definition concatenating_numbers_safety_wit_14 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (output: (@list Z)) (i: Z) (j: Z) (result_length: Z)  (PreH1 : (j < (Znth i lens1 0))) (PreH2 : (0 <= (i * number_width ))) (PreH3 : (((i * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : ((j < ((@Znth Z) (i) (lens1) (0))) -> (result_length < (sum (lens))))) (PreH5 : (1 <= count)) (PreH6 : (count <= 20)) (PreH7 : (1 <= number_width)) (PreH8 : (number_width <= 10)) (PreH9 : (1 <= (sum (lens)))) (PreH10 : ((sum (lens)) <= 200)) (PreH11 : (0 <= i)) (PreH12 : (i < count)) (PreH13 : (0 <= j)) (PreH14 : (j <= ((@Znth Z) (i) (lens1) (0)))) (PreH15 : (1 <= ((@Znth Z) (i) (lens1) (0)))) (PreH16 : (((@Znth Z) (i) (lens1) (0)) <= number_width)) (PreH17 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH18 : (((@Zlength Z) (lens1)) = count)) (PreH19 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH20 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH21 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH23 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH24 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH25 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH26 : (PairedPermutation rows rows1 lens lens1 )) (PreH27 : (GreedySorted rows1 lens1 )) (PreH28 : ((sum (lens1)) = (sum (lens)))) (PreH29 : (output = (ConcatenatedOutputPrefix (rows1) (lens1) (i) (j)))) (PreH30 : (result_length = ((@Zlength Z) (output)))) (PreH31 : (0 <= result_length)) (PreH32 : (result_length <= (sum (lens)))) (PreH33 : (FlatRows flat1 rows1 count number_width )),
+  (IntArray.seg result 0 (result_length + 1 ) ((@app Z) (output) (((@cons Z) ((Znth ((i * number_width ) + j ) flat1 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg result (result_length + 1 ) (sum (lens)) )
+  **  (IntArray.full numbers (count * number_width ) flat1 )
+  **  (IntArray.full lengths count lens1 )
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "result" ) )) # Ptr  |-> result)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "result_length" ) )) # Int  |-> (result_length + 1 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition concatenating_numbers_safety_wit_15 :=
 forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (output: (@list Z)) (i: Z) (j: Z) (result_length: Z)  (PreH1 : (j >= (Znth i lens1 0))) (PreH2 : (0 <= (i * number_width ))) (PreH3 : (((i * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : ((j < ((@Znth Z) (i) (lens1) (0))) -> (result_length < (sum (lens))))) (PreH5 : (1 <= count)) (PreH6 : (count <= 20)) (PreH7 : (1 <= number_width)) (PreH8 : (number_width <= 10)) (PreH9 : (1 <= (sum (lens)))) (PreH10 : ((sum (lens)) <= 200)) (PreH11 : (0 <= i)) (PreH12 : (i < count)) (PreH13 : (0 <= j)) (PreH14 : (j <= ((@Znth Z) (i) (lens1) (0)))) (PreH15 : (1 <= ((@Znth Z) (i) (lens1) (0)))) (PreH16 : (((@Znth Z) (i) (lens1) (0)) <= number_width)) (PreH17 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH18 : (((@Zlength Z) (lens1)) = count)) (PreH19 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH20 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH21 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH23 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH24 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH25 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH26 : (PairedPermutation rows rows1 lens lens1 )) (PreH27 : (GreedySorted rows1 lens1 )) (PreH28 : ((sum (lens1)) = (sum (lens)))) (PreH29 : (output = (ConcatenatedOutputPrefix (rows1) (lens1) (i) (j)))) (PreH30 : (result_length = ((@Zlength Z) (output)))) (PreH31 : (0 <= result_length)) (PreH32 : (result_length <= (sum (lens)))) (PreH33 : (FlatRows flat1 rows1 count number_width )),
   (IntArray.full lengths count lens1 )
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
@@ -4200,6 +4441,24 @@ forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (count: Z) (numb
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition concatenating_numbers_safety_wit_16 :=
+forall (rows: (@list (@list Z))) (lens: (@list Z)) (numbers: Z) (count: Z) (number_width: Z) (lengths: Z) (result: Z) (rows1: (@list (@list Z))) (lens1: (@list Z)) (flat1: (@list Z)) (output: (@list Z)) (i: Z) (j: Z) (result_length: Z)  (PreH1 : (j >= (Znth i lens1 0))) (PreH2 : (0 <= (i * number_width ))) (PreH3 : (((i * number_width ) + number_width ) <= (count * number_width ))) (PreH4 : ((j < ((@Znth Z) (i) (lens1) (0))) -> (result_length < (sum (lens))))) (PreH5 : (1 <= count)) (PreH6 : (count <= 20)) (PreH7 : (1 <= number_width)) (PreH8 : (number_width <= 10)) (PreH9 : (1 <= (sum (lens)))) (PreH10 : ((sum (lens)) <= 200)) (PreH11 : (0 <= i)) (PreH12 : (i < count)) (PreH13 : (0 <= j)) (PreH14 : (j <= ((@Znth Z) (i) (lens1) (0)))) (PreH15 : (1 <= ((@Znth Z) (i) (lens1) (0)))) (PreH16 : (((@Znth Z) (i) (lens1) (0)) <= number_width)) (PreH17 : (((@Zlength (@list Z)) (rows1)) = count)) (PreH18 : (((@Zlength Z) (lens1)) = count)) (PreH19 : ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows1)) )) (PreH20 : ((@Forall Z) (Z.le (1)) lens1 )) (PreH21 : ((@Forall Z) (Z.ge (number_width)) lens1 )) (PreH22 : ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH23 : ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows1)) )) (PreH24 : ((@Forall Z) (Z.le (0)) (concatenate_rows (rows1) (lens1)) )) (PreH25 : ((@Forall Z) (Z.ge (9)) (concatenate_rows (rows1) (lens1)) )) (PreH26 : (PairedPermutation rows rows1 lens lens1 )) (PreH27 : (GreedySorted rows1 lens1 )) (PreH28 : ((sum (lens1)) = (sum (lens)))) (PreH29 : (output = (ConcatenatedOutputPrefix (rows1) (lens1) (i) (j)))) (PreH30 : (result_length = ((@Zlength Z) (output)))) (PreH31 : (0 <= result_length)) (PreH32 : (result_length <= (sum (lens)))) (PreH33 : (FlatRows flat1 rows1 count number_width )),
+  (IntArray.full lengths count lens1 )
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers)
+  **  ((( &( "lengths" ) )) # Ptr  |-> lengths)
+  **  ((( &( "result" ) )) # Ptr  |-> result)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "number_width" ) )) # Int  |-> number_width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "result_length" ) )) # Int  |-> result_length)
+  **  (IntArray.full numbers (count * number_width ) flat1 )
+  **  (IntArray.seg result 0 result_length output )
+  **  (IntArray.undef_seg result result_length (sum (lens)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition concatenating_numbers_entail_wit_1 :=
@@ -4926,6 +5185,11 @@ Axiom proof_of_quicksort_numbers_safety_wit_49 : quicksort_numbers_safety_wit_49
 Axiom proof_of_quicksort_numbers_safety_wit_50 : quicksort_numbers_safety_wit_50.
 Axiom proof_of_quicksort_numbers_safety_wit_51 : quicksort_numbers_safety_wit_51.
 Axiom proof_of_quicksort_numbers_safety_wit_52 : quicksort_numbers_safety_wit_52.
+Axiom proof_of_quicksort_numbers_safety_wit_53 : quicksort_numbers_safety_wit_53.
+Axiom proof_of_quicksort_numbers_safety_wit_54 : quicksort_numbers_safety_wit_54.
+Axiom proof_of_quicksort_numbers_safety_wit_55 : quicksort_numbers_safety_wit_55.
+Axiom proof_of_quicksort_numbers_safety_wit_56 : quicksort_numbers_safety_wit_56.
+Axiom proof_of_quicksort_numbers_safety_wit_57 : quicksort_numbers_safety_wit_57.
 Axiom proof_of_quicksort_numbers_entail_wit_1 : quicksort_numbers_entail_wit_1.
 Axiom proof_of_quicksort_numbers_entail_wit_2 : quicksort_numbers_entail_wit_2.
 Axiom proof_of_quicksort_numbers_entail_wit_3_1 : quicksort_numbers_entail_wit_3_1.
@@ -4985,6 +5249,9 @@ Axiom proof_of_concatenating_numbers_safety_wit_10 : concatenating_numbers_safet
 Axiom proof_of_concatenating_numbers_safety_wit_11 : concatenating_numbers_safety_wit_11.
 Axiom proof_of_concatenating_numbers_safety_wit_12 : concatenating_numbers_safety_wit_12.
 Axiom proof_of_concatenating_numbers_safety_wit_13 : concatenating_numbers_safety_wit_13.
+Axiom proof_of_concatenating_numbers_safety_wit_14 : concatenating_numbers_safety_wit_14.
+Axiom proof_of_concatenating_numbers_safety_wit_15 : concatenating_numbers_safety_wit_15.
+Axiom proof_of_concatenating_numbers_safety_wit_16 : concatenating_numbers_safety_wit_16.
 Axiom proof_of_concatenating_numbers_entail_wit_1 : concatenating_numbers_entail_wit_1.
 Axiom proof_of_concatenating_numbers_entail_wit_2_1 : concatenating_numbers_entail_wit_2_1.
 Axiom proof_of_concatenating_numbers_entail_wit_2_2 : concatenating_numbers_entail_wit_2_2.

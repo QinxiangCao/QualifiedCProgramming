@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -78,8 +76,7 @@ Definition CopyProgress
       CopyRowPrefix (Znth i out []) j ::
       repeat UnwrittenRow (Z.to_nat (Zlength a - i - 1)).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Psatz.
 Lemma map_repeat_some__initialization : forall n : nat,
   map (fun z : Z => Some z) (repeat 97 n) = repeat (Some 97) n.
 Proof.

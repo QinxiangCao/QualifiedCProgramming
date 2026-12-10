@@ -504,29 +504,6 @@ Proof.
   Goal_apply proof_of_pull_partial_solve_wit_2_pure_split_goal_1.
 Qed.
 
-Lemma proof_of_build_safety_wit_10_split_goal_1 : build_safety_wit_10_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH2) as [Hv1 [Hv2 [Hlo Hle]]].
-  all: dump_pre_spatial.
-  all: lia.
-Qed.
-
-Lemma proof_of_build_safety_wit_10_split_goal_2 : build_safety_wit_10_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH2) as [Hv1 [Hv2 [Hlo Hle]]].
-  all: dump_pre_spatial.
-  all: lia.
-Qed.
-
-Lemma proof_of_build_safety_wit_10 : build_safety_wit_10.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_build_safety_wit_10_split_goal_1.
-  - Goal_apply proof_of_build_safety_wit_10_split_goal_2.
-Qed.
-
 Lemma proof_of_build_safety_wit_12_split_goal_1 : build_safety_wit_12_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -553,8 +530,7 @@ Qed.
 Lemma proof_of_build_safety_wit_14_split_goal_1 : build_safety_wit_14_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH5) as [Hv1 [Hv2 [Hlo Hle]]].
-  all: destruct (quot2_bounds__node_safety (lo + hi)) as [Hq1 Hq2]; [lia |].
+  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH2) as [Hv1 [Hv2 [Hlo Hle]]].
   all: dump_pre_spatial.
   all: lia.
 Qed.
@@ -562,8 +538,7 @@ Qed.
 Lemma proof_of_build_safety_wit_14_split_goal_2 : build_safety_wit_14_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH5) as [Hv1 [Hv2 [Hlo Hle]]].
-  all: destruct (quot2_bounds__node_safety (lo + hi)) as [Hq1 Hq2]; [lia |].
+  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH2) as [Hv1 [Hv2 [Hlo Hle]]].
   all: dump_pre_spatial.
   all: lia.
 Qed.
@@ -575,33 +550,11 @@ Proof.
   - Goal_apply proof_of_build_safety_wit_14_split_goal_2.
 Qed.
 
-Lemma proof_of_build_safety_wit_15_split_goal_1 : build_safety_wit_15_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH5) as [Hv1 [Hv2 [Hlo Hle]]].
-  all: dump_pre_spatial.
-  all: lia.
-Qed.
-
-Lemma proof_of_build_safety_wit_15_split_goal_2 : build_safety_wit_15_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH5) as [Hv1 [Hv2 [Hlo Hle]]].
-  all: dump_pre_spatial.
-  all: lia.
-Qed.
-
-Lemma proof_of_build_safety_wit_15 : build_safety_wit_15.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_build_safety_wit_15_split_goal_1.
-  - Goal_apply proof_of_build_safety_wit_15_split_goal_2.
-Qed.
-
 Lemma proof_of_build_safety_wit_16_split_goal_1 : build_safety_wit_16_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH5) as [Hv1 [Hv2 [Hlo Hle]]].
+  all: destruct (quot2_bounds__node_safety (lo + hi)) as [Hq1 Hq2]; [lia |].
   all: dump_pre_spatial.
   all: lia.
 Qed.
@@ -610,6 +563,7 @@ Lemma proof_of_build_safety_wit_16_split_goal_2 : build_safety_wit_16_split_goal
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH5) as [Hv1 [Hv2 [Hlo Hle]]].
+  all: destruct (quot2_bounds__node_safety (lo + hi)) as [Hq1 Hq2]; [lia |].
   all: dump_pre_spatial.
   all: lia.
 Qed.
@@ -619,6 +573,52 @@ Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_build_safety_wit_16_split_goal_1.
   - Goal_apply proof_of_build_safety_wit_16_split_goal_2.
+Qed.
+
+Lemma proof_of_build_safety_wit_17_split_goal_1 : build_safety_wit_17_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH5) as [Hv1 [Hv2 [Hlo Hle]]].
+  all: dump_pre_spatial.
+  all: lia.
+Qed.
+
+Lemma proof_of_build_safety_wit_17_split_goal_2 : build_safety_wit_17_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH5) as [Hv1 [Hv2 [Hlo Hle]]].
+  all: dump_pre_spatial.
+  all: lia.
+Qed.
+
+Lemma proof_of_build_safety_wit_17 : build_safety_wit_17.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_build_safety_wit_17_split_goal_1.
+  - Goal_apply proof_of_build_safety_wit_17_split_goal_2.
+Qed.
+
+Lemma proof_of_build_safety_wit_18_split_goal_1 : build_safety_wit_18_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH5) as [Hv1 [Hv2 [Hlo Hle]]].
+  all: dump_pre_spatial.
+  all: lia.
+Qed.
+
+Lemma proof_of_build_safety_wit_18_split_goal_2 : build_safety_wit_18_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH5) as [Hv1 [Hv2 [Hlo Hle]]].
+  all: dump_pre_spatial.
+  all: lia.
+Qed.
+
+Lemma proof_of_build_safety_wit_18 : build_safety_wit_18.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_build_safety_wit_18_split_goal_1.
+  - Goal_apply proof_of_build_safety_wit_18_split_goal_2.
 Qed.
 
 Lemma proof_of_build_entail_wit_1_split_goal_1 : build_entail_wit_1_split_goal_1.
@@ -953,33 +953,10 @@ Proof.
   - Goal_apply proof_of_build_partial_solve_wit_6_pure_split_goal_3.
 Qed.
 
-Lemma proof_of_update_safety_wit_10_split_goal_1 : update_safety_wit_10_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH2) as [Hv1 [Hv2 [Hlo Hle]]].
-  all: dump_pre_spatial.
-  all: lia.
-Qed.
-
-Lemma proof_of_update_safety_wit_10_split_goal_2 : update_safety_wit_10_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH2) as [Hv1 [Hv2 [Hlo Hle]]].
-  all: dump_pre_spatial.
-  all: lia.
-Qed.
-
-Lemma proof_of_update_safety_wit_10 : update_safety_wit_10.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_update_safety_wit_10_split_goal_1.
-  - Goal_apply proof_of_update_safety_wit_10_split_goal_2.
-Qed.
-
 Lemma proof_of_update_safety_wit_12_split_goal_1 : update_safety_wit_12_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH3) as [Hv1 [Hv2 [Hlo Hle]]].
+  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH2) as [Hv1 [Hv2 [Hlo Hle]]].
   all: dump_pre_spatial.
   all: lia.
 Qed.
@@ -987,7 +964,7 @@ Qed.
 Lemma proof_of_update_safety_wit_12_split_goal_2 : update_safety_wit_12_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH3) as [Hv1 [Hv2 [Hlo Hle]]].
+  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH2) as [Hv1 [Hv2 [Hlo Hle]]].
   all: dump_pre_spatial.
   all: lia.
 Qed.
@@ -999,7 +976,7 @@ Proof.
   - Goal_apply proof_of_update_safety_wit_12_split_goal_2.
 Qed.
 
-Lemma proof_of_update_safety_wit_15_split_goal_1 : update_safety_wit_15_split_goal_1.
+Lemma proof_of_update_safety_wit_14_split_goal_1 : update_safety_wit_14_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH3) as [Hv1 [Hv2 [Hlo Hle]]].
@@ -1007,7 +984,7 @@ Proof.
   all: lia.
 Qed.
 
-Lemma proof_of_update_safety_wit_15_split_goal_2 : update_safety_wit_15_split_goal_2.
+Lemma proof_of_update_safety_wit_14_split_goal_2 : update_safety_wit_14_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH3) as [Hv1 [Hv2 [Hlo Hle]]].
@@ -1015,14 +992,14 @@ Proof.
   all: lia.
 Qed.
 
-Lemma proof_of_update_safety_wit_15 : update_safety_wit_15.
+Lemma proof_of_update_safety_wit_14 : update_safety_wit_14.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_update_safety_wit_15_split_goal_1.
-  - Goal_apply proof_of_update_safety_wit_15_split_goal_2.
+  - Goal_apply proof_of_update_safety_wit_14_split_goal_1.
+  - Goal_apply proof_of_update_safety_wit_14_split_goal_2.
 Qed.
 
-Lemma proof_of_update_safety_wit_16_split_goal_1 : update_safety_wit_16_split_goal_1.
+Lemma proof_of_update_safety_wit_17_split_goal_1 : update_safety_wit_17_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH3) as [Hv1 [Hv2 [Hlo Hle]]].
@@ -1030,7 +1007,7 @@ Proof.
   all: lia.
 Qed.
 
-Lemma proof_of_update_safety_wit_16_split_goal_2 : update_safety_wit_16_split_goal_2.
+Lemma proof_of_update_safety_wit_17_split_goal_2 : update_safety_wit_17_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH3) as [Hv1 [Hv2 [Hlo Hle]]].
@@ -1038,11 +1015,34 @@ Proof.
   all: lia.
 Qed.
 
-Lemma proof_of_update_safety_wit_16 : update_safety_wit_16.
+Lemma proof_of_update_safety_wit_17 : update_safety_wit_17.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_update_safety_wit_16_split_goal_1.
-  - Goal_apply proof_of_update_safety_wit_16_split_goal_2.
+  - Goal_apply proof_of_update_safety_wit_17_split_goal_1.
+  - Goal_apply proof_of_update_safety_wit_17_split_goal_2.
+Qed.
+
+Lemma proof_of_update_safety_wit_18_split_goal_1 : update_safety_wit_18_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH3) as [Hv1 [Hv2 [Hlo Hle]]].
+  all: dump_pre_spatial.
+  all: lia.
+Qed.
+
+Lemma proof_of_update_safety_wit_18_split_goal_2 : update_safety_wit_18_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: destruct (node_fits_int_bounds__node_safety _ _ _ PreH3) as [Hv1 [Hv2 [Hlo Hle]]].
+  all: dump_pre_spatial.
+  all: lia.
+Qed.
+
+Lemma proof_of_update_safety_wit_18 : update_safety_wit_18.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_update_safety_wit_18_split_goal_1.
+  - Goal_apply proof_of_update_safety_wit_18_split_goal_2.
 Qed.
 
 Lemma proof_of_update_entail_wit_1_split_goal_1 : update_entail_wit_1_split_goal_1.

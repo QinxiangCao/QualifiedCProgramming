@@ -1,4 +1,4 @@
-Require Import Coq.Reals.Reals.
+From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 From SimpleC.Verification Require Import VCPrelude.
 Import naive_C_Rules.
@@ -9,6 +9,1805 @@ From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_strategy_go
 From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_strategy_proof.
 From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_strategy_goal.
 From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_strategy_proof.
+
+Module Specs.
+Module solver_lit_removable.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32; u32], i32)%ctype :=
+  fun F =>
+ALL (reasons_ptr: Z),
+ALL (levels_ptr: Z),
+ALL (trail_ptr: Z),
+ALL (tags_ptr: Z),
+ALL (lrm_wl: Z),
+ALL (lrm_n: Z),
+ALL (lrm_F: cnf),
+ALL (lrm_A_arr: (@list literal)),
+ALL (lrm_K: solver_propagation_context),
+ALL (M: msolver),
+ALL (lrm_focus: Z),
+HoareFun ([ * struct "solver_t"; i32; u32], i32)%ctype
+  (fun '((_ as s), ((_ as l), (_ as minl))) =>
+  (“ (0 <= minl) ”
+  &&  “ (minl <= UINT_MAX) ”
+  &&  “ (solver_shape M ) ”
+  &&  “ (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus ) ”
+  &&  “ (msolver_seed_shadow M ) ”
+  &&  “ (0 <= (lit_var_c (l))) ”
+  &&  “ ((lit_var_c (l)) < lrm_n) ”
+  &&  “ ((@In Z) (lit_var_c (l)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) ) ”
+  &&  “ ((@In Z) (lit_var_c (l)) (ms_tagged (M)) ) ”
+  &&  “ (assigned_below_current (msolver_view (lrm_n) (M)) (lit_var_c (l)) ) ”
+  &&  “ (((@Znth Z) ((lit_var_c (l))) ((ms_reason_words (M))) (0)) <> 0) ”
+  &&  “ (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) ) ”
+  &&  “ ((2 * lrm_n ) <= INT_MAX) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
+  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
+  **  (solver_reason_levels_frame_at s M trail_ptr tags_ptr lrm_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun '((_ as s), ((_ as l), (_ as minl))) retval =>
+  ((solver_lit_removable_post s l reasons_ptr levels_ptr trail_ptr tags_ptr lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus retval lrm_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  F.
+End solver_lit_removable.
+Module solver_reducedb.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], void)%ctype :=
+  fun F_2 =>
+ALL (levels_ptr: Z),
+ALL (wl: Z),
+ALL (n: Z),
+ALL (F: cnf),
+ALL (A_arr: (@list literal)),
+ALL (A_inst: (@list literal)),
+ALL (M: msolver),
+HoareFun ([ * struct "solver_t"], void)%ctype
+  (fun s =>
+  ((solver_reducedb_pre_at s levels_ptr n F A_arr A_inst M wl )))
+  (fun s (_ : unit) =>
+  ((solver_reducedb_post_at s levels_ptr n F A_arr A_inst M wl )))
+  F_2.
+End solver_reducedb.
+Module solver_propagate.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"],  * struct "clause_t")%ctype :=
+  fun F_2 =>
+ALL (n: Z),
+ALL (F: cnf),
+ALL (A_arr: (@list literal)),
+ALL (K: solver_propagation_context),
+ALL (M0: msolver),
+ALL (assigns_entry: Z),
+ALL (levels_entry: Z),
+ALL (wlists_entry: Z),
+HoareFun ([ * struct "solver_t"],  * struct "clause_t")%ctype
+  (fun s =>
+  (“ (solver_propagation_inv n F A_arr K M0 ) ”
+  &&  “ (msolver_seed_shadow M0 ) ”
+  &&  (solver_rep_assigns_levels_at s M0 assigns_entry levels_entry wlists_entry )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)))
+  (fun s retval =>
+(orp
+  (EX (propagation_result: msolver) ,
+  “ (retval = 0) ”
+  &&  “ (solver_propagation_inv n F A_arr K propagation_result ) ”
+  &&  “ (propagation_caller_frame M0 propagation_result ) ”
+  &&  “ (minisat_propagation_reuse_live M0 propagation_result ) ”
+  &&  “ (msolver_seed_shadow propagation_result ) ”
+  &&  “ ((mt_qhead ((ms_core (propagation_result)))) = (ms_qtail (propagation_result))) ”
+  &&  (solver_rep_assigns_levels_at s propagation_result assigns_entry levels_entry wlists_entry )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1))
+  (EX (propagation_result_2: msolver)  (result_focus: Z)  (result_clause: clause) ,
+  “ (retval <> 0) ”
+  &&  “ ((mt_qhead ((ms_core (M0)))) < (ms_qtail (M0))) ”
+  &&  “ (propagation_cancel_ready n F A_arr K propagation_result_2 result_focus ) ”
+  &&  “ (propagation_caller_frame M0 propagation_result_2 ) ”
+  &&  “ ((minisat_base_watch_completed M0 ) -> (minisat_watch_conflict_ready n propagation_result_2 )) ”
+  &&  “ (minisat_resident_false_clause propagation_result_2 ) ”
+  &&  “ (msolver_seed_shadow propagation_result_2 ) ”
+  &&  “ (propagation_conflict_cert n F propagation_result_2 result_clause ) ”
+  &&  “ (conflict_ptr_denotes propagation_result_2 retval result_clause ) ”
+  &&  (solver_rep_assigns_levels_at s propagation_result_2 assigns_entry levels_entry wlists_entry )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1))))
+  F_2.
+End solver_propagate.
+Module solver_analyze.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t";  * struct "clause_t";  * struct "veci_t"], void)%ctype :=
+  fun F =>
+ALL (anz_n: Z),
+ALL (anz_F: cnf),
+ALL (anz_A_arr: (@list literal)),
+ALL (K: solver_propagation_context),
+ALL (M: msolver),
+ALL (anz_focus: Z),
+ALL (C: clause),
+ALL (levels_ptr: Z),
+ALL (anz_wl: Z),
+HoareFun ([ * struct "solver_t";  * struct "clause_t";  * struct "veci_t"], void)%ctype
+  (fun '((_ as s), ((_ as c), (_ as learnt))) =>
+  ((solver_analyze_pre s c learnt levels_ptr anz_n anz_F anz_A_arr K M anz_focus C anz_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun '((_ as s), ((_ as c), (_ as learnt))) (_ : unit) =>
+  ((solver_analyze_post s learnt levels_ptr anz_n anz_F anz_A_arr K M anz_focus anz_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  F.
+End solver_analyze.
+Module enqueue.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32;  * struct "clause_t"], i32)%ctype :=
+  fun F =>
+ALL (asg: Z),
+ALL (lvl: Z),
+ALL (n: Z),
+ALL (cap: Z),
+ALL (qtail: Z),
+ALL (l0: Z),
+ALL (assigns: (@list Z)),
+ALL (levels0: (@list Z)),
+ALL (reasons0: (@list Z)),
+ALL (trail: (@list Z)),
+ALL (lim: (@list Z)),
+HoareFun ([ * struct "solver_t"; i32;  * struct "clause_t"], i32)%ctype
+  (fun '((_ as s), ((_ as l), (_ as reason))) =>
+  (“ (l = l0) ”
+  &&  “ (enqueue_input n l0 qtail assigns levels0 reasons0 trail ) ”
+  &&  (enqueue_state_at s asg lvl n cap qtail assigns levels0 reasons0 trail lim )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)))
+  (fun '((_ as s), ((_ as l), (_ as reason))) retval =>
+  ((enqueue_post_at s asg lvl l0 reason n cap qtail retval assigns levels0 reasons0 trail lim )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "true" ) )) # Int  |-> 1)))
+  F.
+End enqueue.
+Module clause_simplify.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t";  * struct "clause_t"], i8)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (clause_words: (@list Z)),
+ALL (assigns0: (@list Z)),
+ALL (is_learnt: bool),
+ALL (assigns_ptr: Z),
+HoareFun ([ * struct "solver_t";  * struct "clause_t"], i8)%ctype
+  (fun '((_ as s), (_ as c)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ ((2 * n ) <= INT_MAX) ”
+  &&  “ (((@Zlength Z) (assigns0)) = n) ”
+  &&  “ ((@Forall Z) lbool_cell assigns0 ) ”
+  &&  “ ((@Forall Z) (lit_wf_c (n)) clause_words ) ”
+  &&  “ (0 < c) ”
+  &&  “ ((c % ( 2 ) ) = 0) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))))
+  **  (activity_state c is_learnt ((@Zlength Z) (clause_words)) )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") z_nil )
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))))
+  (fun '((_ as s), (_ as c)) retval =>
+  (“ (clause_simplify_result clause_words assigns0 retval ) ”
+  &&  “ (0 < c) ”
+  &&  “ ((c % ( 2 ) ) = 0) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt) (((@Zlength Z) (clause_words)))))
+  **  (activity_state c is_learnt ((@Zlength Z) (clause_words)) )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") z_nil )
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))))
+  F.
+End clause_simplify.
+Module clause_remove.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t";  * struct "clause_t"], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (cap: Z),
+ALL (wl: Z),
+ALL (reasons_ptr: Z),
+ALL (wm: (@list (@list Z))),
+ALL (is_learnt: bool),
+ALL (clause_words: (@list Z)),
+ALL (stats0: (@list Z)),
+ALL (reasons0: (@list Z)),
+HoareFun ([ * struct "solver_t";  * struct "clause_t"], void)%ctype
+  (fun '((_ as s), (_ as c)) =>
+  ((clause_remove_pre s c n cap wl reasons_ptr wm is_learnt clause_words stats0 reasons0 )))
+  (fun '((_ as s), (_ as c)) (_ : unit) =>
+  ((clause_remove_post s c n cap wl reasons_ptr wm clause_words stats0 reasons0 )))
+  F.
+End clause_remove.
+Module clause_new.
+Definition clause_new_spec : naive_C_Rules.Spec ([ * struct "solver_t";  * i32;  * i32; i32],  * struct "clause_t")%ctype :=
+  fun F =>
+ALL (lvl: Z),
+ALL (cn_n: Z),
+ALL (cn_F: cnf),
+ALL (cn_A_arr: (@list literal)),
+ALL (cn_A_inst: (@list literal)),
+ALL (cn_M: msolver),
+ALL (cn_words: (@list Z)),
+ALL (cn_sel: Z),
+ALL (cn_wl: Z),
+ALL (cn_root: Z),
+HoareFun ([ * struct "solver_t";  * i32;  * i32; i32],  * struct "clause_t")%ctype
+  (fun '((_ as s), ((_ as begin), ((_ as endvar), (_ as learnt)))) =>
+  (“ (learnt = cn_sel) ”
+  &&  “ (0 <= cn_sel) ”
+  &&  “ (cn_sel <= 1) ”
+  &&  “ (endvar = (begin + (((@Zlength Z) (cn_words)) * sizeof(INT)))) ”
+  &&  “ (2 <= ((@Zlength Z) (cn_words))) ”
+  &&  “ (((2 * ((@Zlength Z) (cn_words)) ) + 1 ) <= INT_MAX) ”
+  &&  “ ((@Forall Z) (lit_wf_c (cn_n)) cn_words ) ”
+  &&  “ ((@NoDup Z) ((@map Z Z) (lit_var_c) (cn_words)) ) ”
+  &&  “ (clause_install_pending_cert cn_n cn_F (msolver_set_root (cn_M) (cn_root)) cn_words (solver_selected_is_learnt (cn_sel)) ) ”
+  &&  “ (solver_shape cn_M ) ”
+  &&  “ (solver_support_inv cn_n cn_F cn_A_arr cn_A_inst cn_root cn_M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (cn_M)) = 0) ”
+  &&  “ (msolver_seed_shadow cn_M ) ”
+  &&  (solver_rep_levels_wl_at s cn_M cn_wl lvl )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (cn_words)) cn_words )))
+  (fun '((_ as s), ((_ as begin), ((_ as endvar), (_ as learnt)))) retval =>
+  ((clause_new_pending_at_root s begin lvl cn_n cn_F cn_A_arr cn_A_inst cn_M cn_words retval cn_sel cn_wl cn_root )))
+  F.
+End clause_new.
+Module act_clause_decay.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], void)%ctype :=
+  fun F =>
+ALL (cla_inc0: fp32),
+ALL (cla_decay0: fp32),
+HoareFun ([ * struct "solver_t"], void)%ctype
+  (fun s =>
+  (“ (msat_fp32_nonnegative cla_inc0 ) ”
+  &&  “ (msat_fp32_positive_finite cla_decay0 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc0)
+  **  ((&((s)  # "solver_t" ->ₛ "cla_decay")) # Float  |-> cla_decay0)))
+  (fun s (_ : unit) =>
+  (EX (cla_inc1: fp32) ,
+  “ (msat_fp32_nonnegative cla_inc1 ) ”
+  &&  “ (msat_fp32_positive_finite cla_decay0 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc1)
+  **  ((&((s)  # "solver_t" ->ₛ "cla_decay")) # Float  |-> cla_decay0)))
+  F.
+End act_clause_decay.
+Module act_clause_bump.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t";  * struct "clause_t"], void)%ctype :=
+  fun F =>
+ALL (db: dbmap),
+ALL (cla_inc0: fp32),
+HoareFun ([ * struct "solver_t";  * struct "clause_t"], void)%ctype
+  (fun '((_ as s), (_ as c)) =>
+  (“ (learnt_db db ) ”
+  &&  “ ((@In Z) c (db_words (db)) ) ”
+  &&  “ (msat_fp32_nonnegative cla_inc0 ) ”
+  &&  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words (db)) )
+  **  (clause_db_rep db )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc0)))
+  (fun '((_ as s), (_ as c)) (_ : unit) =>
+  (EX (cla_inc1: fp32) ,
+  “ (msat_fp32_nonnegative cla_inc1 ) ”
+  &&  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words (db)) )
+  **  (clause_db_rep db )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> cla_inc1)))
+  F.
+End act_clause_bump.
+Module act_var_decay.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], void)%ctype :=
+  fun F =>
+ALL (var_inc0: fp64),
+ALL (var_decay0: fp64),
+HoareFun ([ * struct "solver_t"], void)%ctype
+  (fun s =>
+  (((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc0)
+  **  ((&((s)  # "solver_t" ->ₛ "var_decay")) # Double  |-> var_decay0)))
+  (fun s (_ : unit) =>
+  (EX (var_inc1: fp64) ,
+  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  ((&((s)  # "solver_t" ->ₛ "var_decay")) # Double  |-> var_decay0)))
+  F.
+End act_var_decay.
+Module act_var_bump.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (heap0: (@list Z)),
+ALL (orderpos0: (@list Z)),
+ALL (activity0: (@list fp64)),
+ALL (orderpos_ptr: Z),
+ALL (activity_ptr: Z),
+ALL (var_inc0: fp64),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as v)) =>
+  (“ (order_heap_wf n heap0 orderpos0 ) ”
+  &&  “ (0 <= v) ”
+  &&  “ (v < n) ”
+  &&  “ (((@Zlength fp64) (activity0)) = n) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap0 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc0)))
+  (fun '((_ as s), (_ as v)) (_ : unit) =>
+  (EX (heap1: (@list Z))  (orderpos1: (@list Z))  (activity1: (@list fp64))  (var_inc1: fp64) ,
+  “ (order_heap_wf n heap1 orderpos1 ) ”
+  &&  “ ((@Permutation Z) heap0 heap1 ) ”
+  &&  “ forall (u : Z), (((0 <= u) /\ (u < n)) -> ((((@Znth Z) (u) (orderpos0) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1)))) ”
+  &&  “ forall (u : Z), (((0 <= u) /\ (u < n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos0) ((-1))) = (-1)))) ”
+  &&  “ (((@Zlength fp64) (activity1)) = n) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos1 )
+  **  (DoubleArray.seg activity_ptr 0 n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)))
+  F.
+End act_var_bump.
+Module order_select.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; (CT_basic (CT_float))], i32)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (heap0: (@list Z)),
+ALL (orderpos0: (@list Z)),
+ALL (assigns0: (@list Z)),
+ALL (trail0: (@list Z)),
+ALL (activity0: (@list fp64)),
+ALL (qhead: Z),
+ALL (orderpos_ptr: Z),
+ALL (assigns_ptr: Z),
+ALL (activity_ptr: Z),
+ALL (seed_value: fp64),
+ALL (seed_shadow: Z),
+HoareFun ([ * struct "solver_t"; (CT_basic (CT_float))], i32)%ctype
+  (fun '((_ as s), (_ as random_var_freq)) =>
+  (“ (order_select_pre n heap0 orderpos0 assigns0 trail0 qhead ) ”
+  &&  “ (((@Zlength fp64) (activity0)) = n) ”
+  &&  “ (fp64_eq seed_value (Z_to_fp64 (seed_shadow))) ”
+  &&  “ (1 <= seed_shadow) ”
+  &&  “ (seed_shadow <= 2147483646) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> seed_value)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos0 )
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap0 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))))
+  (fun '((_ as s), (_ as random_var_freq)) retval =>
+  (EX (heap1: (@list Z))  (orderpos1: (@list Z))  (seed_value1: fp64)  (seed_shadow1: Z) ,
+  “ (order_select_post n retval heap0 heap1 orderpos1 assigns0 trail0 qhead ) ”
+  &&  “ (fp64_eq seed_value1 (Z_to_fp64 (seed_shadow1))) ”
+  &&  “ (1 <= seed_shadow1) ”
+  &&  “ (seed_shadow1 <= 2147483646) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "random_seed")) # Double  |-> seed_value1)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos1 )
+  **  (CharArray.seg assigns_ptr 0 n assigns0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))))
+  F.
+End order_select.
+Module order_unassigned.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (heap0: (@list Z)),
+ALL (orderpos0: (@list Z)),
+ALL (activity0: (@list fp64)),
+ALL (orderpos_ptr: Z),
+ALL (activity_ptr: Z),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as v)) =>
+  (“ (order_unassigned_pre n v heap0 orderpos0 ) ”
+  &&  “ (((@Zlength fp64) (activity0)) = n) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap0 )))
+  (fun '((_ as s), (_ as v)) (_ : unit) =>
+  (EX (heap1: (@list Z))  (orderpos1: (@list Z)) ,
+  “ (order_unassigned_post n v heap0 orderpos0 heap1 orderpos1 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos1 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )))
+  F.
+End order_unassigned.
+Module order_assigned.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as v)) =>
+  (TT && emp ))
+  (fun '((_ as s), (_ as v)) (_ : unit) =>
+  (TT && emp ))
+  F.
+End order_assigned.
+Module order_update.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (heap0: (@list Z)),
+ALL (orderpos0: (@list Z)),
+ALL (activity0: (@list fp64)),
+ALL (orderpos_ptr: Z),
+ALL (activity_ptr: Z),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as v)) =>
+  (“ (order_update_pre n v heap0 orderpos0 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos0 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap0 )))
+  (fun '((_ as s), (_ as v)) (_ : unit) =>
+  (EX (heap1: (@list Z))  (orderpos1: (@list Z)) ,
+  “ (order_update_post n v heap0 orderpos0 heap1 orderpos1 ) ”
+  &&  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr)
+  **  (IntArray.seg orderpos_ptr 0 n orderpos1 )
+  **  (DoubleArray.seg activity_ptr 0 n activity0 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )))
+  F.
+End order_update.
+Module solver_read_wlist.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"; i32],  * struct "vecp_t")%ctype :=
+  fun F =>
+ALL (rdw_wl: Z),
+HoareFun ([ * struct "solver_t"; i32],  * struct "vecp_t")%ctype
+  (fun '((_ as s), (_ as l)) =>
+  (“ (0 <= l) ”
+  &&  (solver_wlists_handle s rdw_wl )))
+  (fun '((_ as s), (_ as l)) retval =>
+  (“ (retval = (Vecp.slot (rdw_wl) (l))) ”
+  &&  (solver_wlists_handle s rdw_wl )))
+  F.
+End solver_read_wlist.
+Module solver_dlevel.
+Definition default : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (lim: (@list Z)),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") lim )))
+  (fun s retval =>
+  (“ (retval = ((@Zlength Z) (lim))) ”
+  &&  “ ((lim = z_nil) -> (retval = 0)) ”
+  &&  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") lim )))
+  F.
+End solver_dlevel.
+Module clause_read_lit.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], i32)%ctype :=
+  fun F =>
+HoareFun ([ * struct "clause_t"], i32)%ctype
+  (fun c =>
+  (“ (0 <= c) ”
+  &&  “ (tagged_word c ) ”
+  &&  “ (0 <= (tag_lit (c))) ”
+  &&  “ ((tag_lit (c)) <= INT_MAX) ”
+  &&  emp))
+  (fun c retval =>
+  (“ (retval = (tag_lit (c))) ”
+  &&  emp))
+  F.
+End clause_read_lit.
+Module clause_is_lit.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], i32)%ctype :=
+  fun F =>
+HoareFun ([ * struct "clause_t"], i32)%ctype
+  (fun c =>
+  (“ (0 <= c) ”
+  &&  emp))
+  (fun c retval =>
+(orp
+  (“ (clause_is_lit_result c retval ) ”
+  &&  “ (retval = 1) ”
+  &&  “ ((is_tag (c)) = msat_true) ”
+  &&  emp)
+  (“ (clause_is_lit_result c retval ) ”
+  &&  “ (retval = 0) ”
+  &&  “ ((is_tag (c)) = msat_false) ”
+  &&  emp)))
+  F.
+End clause_is_lit.
+Module clause_from_lit.
+Definition default : naive_C_Rules.Spec ([i32],  * struct "clause_t")%ctype :=
+  fun F =>
+HoareFun ([i32],  * struct "clause_t")%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (tag_of_lit (l))) ”
+  &&  emp))
+  F.
+End clause_from_lit.
+Module clause_learnt.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], i32)%ctype :=
+  fun F =>
+ALL (header_2: Z),
+HoareFun ([ * struct "clause_t"], i32)%ctype
+  (fun c =>
+  (“ (0 <= header_2) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> header_2)))
+  (fun c retval =>
+  (“ (retval = (header_2 % ( 2 ) )) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> header_2)))
+  F.
+End clause_learnt.
+Module clause_begin.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"],  * i32)%ctype :=
+  fun F =>
+HoareFun ([ * struct "clause_t"],  * i32)%ctype
+  (fun c =>
+  (TT && emp ))
+  (fun c retval =>
+  (“ (retval = (clause_lits_addr (c))) ”
+  &&  emp))
+  F.
+End clause_begin.
+Module clause_size.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], i32)%ctype :=
+  fun F =>
+ALL (header_2: Z),
+HoareFun ([ * struct "clause_t"], i32)%ctype
+  (fun c =>
+  (“ (0 <= header_2) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> header_2)))
+  (fun c retval =>
+  (“ (retval = (header_2 ÷ 2 )) ”
+  &&  (((clause_hdr_addr (c))) # Int  |-> header_2)))
+  F.
+End clause_size.
+Module minisat_simpdb_props_after_propagation.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun value =>
+  (TT && emp ))
+  (fun value retval =>
+(orp
+  (“ (value <> INT_MIN) ”
+  &&  “ (retval = (value - 1 )) ”
+  &&  emp)
+  (“ (value = INT_MIN) ”
+  &&  “ (retval = value) ”
+  &&  emp)))
+  F.
+End minisat_simpdb_props_after_propagation.
+Module solver_setnvars.
+Definition setnvars_spec : naive_C_Rules.Spec ([ * struct "solver_t"; i32], void)%ctype :=
+  fun F =>
+ALL (sn_F: cnf),
+ALL (sn_A_arr: (@list literal)),
+ALL (sn_A_inst: (@list literal)),
+ALL (sn_M: msolver),
+ALL (sn_root: Z),
+HoareFun ([ * struct "solver_t"; i32], void)%ctype
+  (fun '((_ as s), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= (Z.max ((ms_cap (sn_M))) ((INT_MAX ÷ 4 )))) ”
+  &&  “ ((2 * (ms_cap (sn_M)) ) <= INT_MAX) ”
+  &&  “ (solver_support_inv (ms_size (sn_M)) sn_F sn_A_arr sn_A_inst sn_root sn_M ) ”
+  &&  (solver_rep_growable s sn_M )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
+  (fun '((_ as s), (_ as n)) (_ : unit) =>
+  (EX (Mnew: msolver) ,
+  “ ((ms_size (sn_M)) <= (ms_size (Mnew))) ”
+  &&  “ ((ms_cap (sn_M)) <= (ms_cap (Mnew))) ”
+  &&  “ ((2 * (ms_cap (Mnew)) ) <= INT_MAX) ”
+  &&  “ ((ms_root_level (Mnew)) = (ms_root_level (sn_M))) ”
+  &&  “ (solver_support_inv (ms_size (Mnew)) sn_F sn_A_arr sn_A_inst sn_root Mnew ) ”
+  &&  “ (((((@Zlength Z) ((mt_lim ((ms_core (sn_M)))))) = 0) /\ (((ms_capacity_root_propagation_pending (sn_M)) = 0) /\ (msolver_seed_shadow sn_M ))) -> ((((@Zlength Z) ((mt_lim ((ms_core (Mnew)))))) = 0) /\ (((ms_capacity_root_propagation_pending (Mnew)) = 0) /\ (msolver_seed_shadow Mnew )))) ”
+  &&  “ ((minisat_watch_completed sn_M ) -> (minisat_watch_completed Mnew )) ”
+  &&  “ ((ms_size (Mnew)) = (Z.max ((ms_size (sn_M))) (n))) ”
+  &&  (solver_rep_growable s Mnew )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)))
+  F.
+End solver_setnvars.
+Module solver_nconflicts.
+Definition solver_nconflicts_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (conflicts: Z),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_conflict_count_cell s conflicts )))
+  (fun s retval =>
+  (“ (retval = (MiniSatTarget.signed_low32 (conflicts))) ”
+  &&  (solver_conflict_count_cell s conflicts )))
+  F.
+End solver_nconflicts.
+Module solver_nclauses.
+Definition solver_nclauses_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_clauses_rep s l )))
+  (fun s retval =>
+  (“ (retval = ((@Zlength Z) (l))) ”
+  &&  (solver_clauses_rep s l )))
+  F.
+End solver_nclauses.
+Module solver_nvars.
+Definition solver_nvars_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (n: Z),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_size_cell s n )))
+  (fun s retval =>
+  (“ (retval = n) ”
+  &&  (solver_size_cell s n )))
+  F.
+End solver_nvars.
+Module solver_solve.
+Definition solver_solve_spec : naive_C_Rules.Spec ([ * struct "solver_t";  * i32;  * i32], i32)%ctype :=
+  fun F_2 =>
+ALL (solve_wl: Z),
+ALL (n: Z),
+ALL (F: cnf),
+ALL (A_arr: (@list literal)),
+ALL (M: msolver),
+HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) =>
+  (“ (solver_update_ready n F (@nil literal) M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (M)) = 0) ”
+  &&  “ (solver_query_watch_ready M ) ”
+  &&  “ (solver_assumptions_entry_ready A_arr M ) ”
+  &&  “ (msolver_seed_shadow M ) ”
+  &&  (solver_rep_wl s M solve_wl )
+  **  (assumptions_array n begin endvar A_arr )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) retval =>
+(orp
+  (EX (Msat: msolver) ,
+  “ (retval = 1) ”
+  &&  “ ((ms_size (Msat)) = n) ”
+  &&  “ (((@Zlength Z) ((ms_model (Msat)))) = n) ”
+  &&  “ (model_is_total (ms_model (Msat)) ) ”
+  &&  “ (models (rho_of_model ((ms_model (Msat)))) F ) ”
+  &&  “ (assumptions_true_under (rho_of_model ((ms_model (Msat)))) A_arr ) ”
+  &&  “ (solver_query_ready n F Msat ) ”
+  &&  “ (msolver_seed_shadow Msat ) ”
+  &&  “ ((ms_cap (Msat)) = (ms_cap (M))) ”
+  &&  “ ((solver_query_reuse_guard M ) -> (minisat_watch_completed Msat )) ”
+  &&  (assumptions_array n begin endvar A_arr )
+  **  (solver_rep_wl s Msat solve_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))
+  (EX (Munsat: msolver) ,
+  “ (retval = 0) ”
+  &&  “ ((ms_size (Munsat)) = n) ”
+  &&  “ (cnf_unsat n (cnf_with_units (F) (A_arr)) ) ”
+  &&  “ ((ms_cap (Munsat)) = (ms_cap (M))) ”
+  &&  “ ((solver_query_reuse_guard M ) -> (((solver_base_recovery n F Munsat ) /\ (solver_query_reentry n F Munsat )) /\ (msolver_seed_shadow Munsat ))) ”
+  &&  (assumptions_array n begin endvar A_arr )
+  **  (solver_rep_wl s Munsat solve_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "var_Undef" ) )) # Int  |-> (-1))
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))))
+  F_2.
+End solver_solve.
+Module solver_simplify.
+Definition solver_simplify_spec : naive_C_Rules.Spec ([ * struct "solver_t"], i32)%ctype :=
+  fun F =>
+ALL (smp_n: Z),
+ALL (smp_F: cnf),
+ALL (smp_A_arr: (@list literal)),
+ALL (M: msolver),
+ALL (levels_ptr: Z),
+ALL (smp_wl: Z),
+HoareFun ([ * struct "solver_t"], i32)%ctype
+  (fun s =>
+  ((solver_simplify_pre_at s smp_n smp_F smp_A_arr M levels_ptr smp_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun s retval =>
+(orp
+  (“ (retval = 0) ”
+  &&  (solver_simplify_post_at s smp_n smp_F smp_A_arr M levels_ptr retval smp_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))
+  (“ (retval = 1) ”
+  &&  (solver_simplify_post_at s smp_n smp_F smp_A_arr M levels_ptr retval smp_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "l_False" ) )) # Char  |-> (-1))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))))
+  F.
+End solver_simplify.
+Module solver_addclause.
+Definition addclause_spec : naive_C_Rules.Spec ([ * struct "solver_t";  * i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (ac_F: cnf),
+ALL (ac_A_arr: (@list literal)),
+ALL (ac_A_inst: (@list literal)),
+ALL (ac_M: msolver),
+ALL (ac_n: Z),
+ALL (ac_input: (@list Z)),
+HoareFun ([ * struct "solver_t";  * i32;  * i32], i32)%ctype
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) =>
+  (“ (0 <= ac_n) ”
+  &&  “ (ac_n <= (Z.max ((ms_cap (ac_M))) ((INT_MAX ÷ 4 )))) ”
+  &&  “ ((2 * (ms_cap (ac_M)) ) <= INT_MAX) ”
+  &&  “ (endvar = (begin + (((@Zlength Z) (ac_input)) * sizeof(INT)))) ”
+  &&  “ (((2 * ((@Zlength Z) (ac_input)) ) + 1 ) <= INT_MAX) ”
+  &&  “ ((@Forall Z) (lit_wf_c (ac_n)) ac_input ) ”
+  &&  “ (solver_shape ac_M ) ”
+  &&  “ (solver_support_inv (ms_size (ac_M)) ac_F ac_A_arr ac_A_inst 0 ac_M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (ac_M)) = 0) ”
+  &&  “ (((@Zlength Z) ((mt_lim ((ms_core (ac_M)))))) = 0) ”
+  &&  “ (msolver_seed_shadow ac_M ) ”
+  &&  (solver_rep_growable s ac_M )
+  **  (IntArray.seg begin 0 ((@Zlength Z) (ac_input)) ac_input )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)))
+  (fun '((_ as s), ((_ as begin), (_ as endvar))) retval =>
+(orp
+  (“ (retval = 1) ”
+  &&  (addclause_support_post_at s begin ac_n ac_F ac_A_arr ac_A_inst ac_M ac_input retval )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))
+  (“ (retval = 0) ”
+  &&  (addclause_support_post_at s begin ac_n ac_F ac_A_arr ac_A_inst ac_M ac_input retval )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0))))
+  F.
+End solver_addclause.
+Module solver_new.
+Definition solver_new_spec : naive_C_Rules.Spec ([],  * struct "solver_t")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "solver_t")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (EX (M: msolver) ,
+  “ (retval <> 0) ”
+  &&  “ ((ms_size (M)) = 0) ”
+  &&  “ ((ms_cap (M)) = 0) ”
+  &&  “ (solver_update_ready 0 cnf_nil (@nil literal) M ) ”
+  &&  “ (solver_query_watch_ready M ) ”
+  &&  “ ((ms_capacity_root_propagation_pending (M)) = 0) ”
+  &&  “ (solver_normal_root 0 cnf_nil M ) ”
+  &&  (solver_incremental_ownership_at retval M )))
+  F.
+End solver_new.
+Module lit_sign.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_sign_c (l))) ”
+  &&  emp))
+  F.
+End lit_sign.
+Module lit_var.
+Definition bounded_index : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+ALL (lv_bound_n: Z),
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l < (2 * lv_bound_n )) ”
+  &&  “ (0 <= lv_bound_n) ”
+  &&  “ ((2 * lv_bound_n ) <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_var_c (l))) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval < lv_bound_n) ”
+  &&  emp))
+  F.
+Definition zero_index : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+ALL (lv_asg: Z),
+ALL (lv_assigns: (@list Z)),
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l < (2 * ((@Zlength Z) (lv_assigns)) )) ”
+  &&  “ ((2 * ((@Zlength Z) (lv_assigns)) ) <= INT_MAX) ”
+  &&  “ (((@Znth Z) ((lit_var_c (l))) (lv_assigns) (0)) = 0) ”
+  &&  (((lv_asg + ((lit_var_c (l)) * sizeof(CHAR)))) # Char  |-> ((@Znth Z) ((lit_var_c (l))) (lv_assigns) (0)))
+  **  (CharArray.missing_i lv_asg (lit_var_c (l)) 0 ((@Zlength Z) (lv_assigns)) lv_assigns )))
+  (fun l retval =>
+  (“ (retval = (lit_var_c (l))) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval < ((@Zlength Z) (lv_assigns))) ”
+  &&  “ ((Znth (retval - 0 ) lv_assigns 0) = 0) ”
+  &&  (((lv_asg + (retval * sizeof(CHAR)))) # Char  |-> (Znth (retval - 0 ) lv_assigns 0))
+  **  (CharArray.missing_i lv_asg retval 0 ((@Zlength Z) (lv_assigns)) lv_assigns )))
+  F.
+Definition original : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_var_c (l))) ”
+  &&  emp))
+  F.
+End lit_var.
+Module lit_neg.
+Definition bounded : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+ALL (lit_bound_n: Z),
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l < (2 * lit_bound_n )) ”
+  &&  “ (0 <= lit_bound_n) ”
+  &&  “ ((2 * lit_bound_n ) <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_neg_c (l))) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval < (2 * lit_bound_n )) ”
+  &&  emp))
+  F.
+Definition original : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ (0 <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_neg_c (l))) ”
+  &&  emp))
+  F.
+Definition sentinel : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun l =>
+  (“ ((0 - 2 ) <= l) ”
+  &&  “ (l <= INT_MAX) ”
+  &&  emp))
+  (fun l retval =>
+  (“ (retval = (lit_neg_c (l))) ”
+  &&  emp))
+  F.
+End lit_neg.
+Module toLit.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun v =>
+  (“ (0 <= v) ”
+  &&  “ ((v + v ) <= INT_MAX) ”
+  &&  emp))
+  (fun v retval =>
+  (“ (retval = (v + v )) ”
+  &&  emp))
+  F.
+End toLit.
+Module vecp_remove.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t";  * void], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t";  * void], void)%ctype
+  (fun '((_ as v), (_ as e)) =>
+  (“ ((@In Z) e l ) ”
+  &&  (Vecp.rep v l )))
+  (fun '((_ as v), (_ as e)) (_ : unit) =>
+  (EX (k: Z) ,
+  “ ((@first_occurrence Z) e l k ) ”
+  &&  (Vecp.rep v ((@remove_nth Z) (k) (l)) )))
+  F.
+End vecp_remove.
+Module vecp_push.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t";  * void], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t";  * void], void)%ctype
+  (fun '((_ as v), (_ as e)) =>
+  ((Vecp.rep v l )))
+  (fun '((_ as v), (_ as e)) (_ : unit) =>
+  ((Vecp.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )))
+  F.
+End vecp_push.
+Module vecp_resize.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"; i32], void)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"; i32], void)%ctype
+  (fun '((_ as v), (_ as k)) =>
+  (“ (0 <= k) ”
+  &&  “ (k <= ((@Zlength Z) (l))) ”
+  &&  (Vecp.rep_ptr v p l )))
+  (fun '((_ as v), (_ as k)) (_ : unit) =>
+  (“ (((@Zlength Z) (((@sublist Z) (0) (k) (l)))) = k) ”
+  &&  (Vecp.rep_ptr v p ((@sublist Z) (0) (k) (l)) )))
+  F.
+End vecp_resize.
+Module vecp_size.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], i32)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"], i32)%ctype
+  (fun v =>
+  ((Vecp.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = ((@Zlength Z) (l))) ”
+  &&  (Vecp.rep_ptr v p l )))
+  F.
+End vecp_size.
+Module vecp_begin.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"],  *  * void)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"],  *  * void)%ctype
+  (fun v =>
+  ((Vecp.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = p) ”
+  &&  (Vecp.rep_ptr v p l )))
+  F.
+End vecp_begin.
+Module vecp_delete.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "vecp_t"], void)%ctype
+  (fun v =>
+  ((Vecp.rep v l )))
+  (fun v (_ : unit) =>
+  ((Vecp.shell v )))
+  F.
+End vecp_delete.
+Module vecp_new.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "vecp_t"], void)%ctype
+  (fun v =>
+  ((Vecp.shell v )))
+  (fun v (_ : unit) =>
+  ((Vecp.rep v (@nil Z) )))
+  F.
+End vecp_new.
+Module veci_push.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"; i32], void)%ctype
+  (fun '((_ as v), (_ as e)) =>
+  ((Veci.rep v l )))
+  (fun '((_ as v), (_ as e)) (_ : unit) =>
+  ((Veci.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )))
+  F.
+End veci_push.
+Module vec_next_capacity.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun cap =>
+  (“ (0 <= cap) ”
+  &&  “ (cap <= INT_MAX) ”
+  &&  emp))
+  (fun cap retval =>
+(orp
+  (“ (cap < retval) ”
+  &&  “ (retval <= INT_MAX) ”
+  &&  “ (retval = ((cap * 2 ) + 1 )) ”
+  &&  “ (cap <= 1073741823) ”
+  &&  emp)
+  (“ (cap < retval) ”
+  &&  “ (retval <= INT_MAX) ”
+  &&  “ (retval = (cap + 1 )) ”
+  &&  “ (cap > 1073741823) ”
+  &&  emp)))
+  F.
+End vec_next_capacity.
+Module veci_resize.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"; i32], void)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"; i32], void)%ctype
+  (fun '((_ as v), (_ as k)) =>
+  (“ (0 <= k) ”
+  &&  “ (k <= ((@Zlength Z) (l))) ”
+  &&  (Veci.rep_ptr v p l )))
+  (fun '((_ as v), (_ as k)) (_ : unit) =>
+  (“ (((@Zlength Z) (((@sublist Z) (0) (k) (l)))) = k) ”
+  &&  (Veci.rep_ptr v p ((@sublist Z) (0) (k) (l)) )))
+  F.
+End veci_resize.
+Module veci_size.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], i32)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"], i32)%ctype
+  (fun v =>
+  ((Veci.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = ((@Zlength Z) (l))) ”
+  &&  (Veci.rep_ptr v p l )))
+  F.
+End veci_size.
+Module veci_begin.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"],  * i32)%ctype :=
+  fun F =>
+ALL (p: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"],  * i32)%ctype
+  (fun v =>
+  ((Veci.rep_ptr v p l )))
+  (fun v retval =>
+  (“ (retval = p) ”
+  &&  (Veci.rep_ptr v p l )))
+  F.
+End veci_begin.
+Module veci_delete.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "veci_t"], void)%ctype
+  (fun v =>
+  ((Veci.rep v l )))
+  (fun v (_ : unit) =>
+  ((Veci.shell v )))
+  F.
+End veci_delete.
+Module veci_new.
+Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "veci_t"], void)%ctype
+  (fun v =>
+  ((Veci.shell v )))
+  (fun v (_ : unit) =>
+  ((Veci.rep v (@nil Z) )))
+  F.
+End veci_new.
+Module minisat_budget_to_int.
+Definition default : naive_C_Rules.Spec ([(CT_basic (CT_double))], i32)%ctype :=
+  fun F =>
+HoareFun ([(CT_basic (CT_double))], i32)%ctype
+  (fun x =>
+  (TT && emp ))
+  (fun x retval =>
+  (TT && emp ))
+  F.
+End minisat_budget_to_int.
+Module irand.
+Definition default : naive_C_Rules.Spec ([ * (CT_basic (CT_double)); i32], i32)%ctype :=
+  fun F =>
+ALL (v: fp64),
+ALL (z: Z),
+HoareFun ([ * (CT_basic (CT_double)); i32], i32)%ctype
+  (fun '((_ as seed), (_ as size)) =>
+  (“ (size >= 1) ”
+  &&  “ (fp64_eq v (Z_to_fp64 (z))) ”
+  &&  “ (1 <= z) ”
+  &&  “ (z <= 2147483646) ”
+  &&  ((seed) # Double  |-> v)))
+  (fun '((_ as seed), (_ as size)) retval =>
+  (EX (v2: fp64)  (z2: Z) ,
+  “ (fp64_eq v2 (Z_to_fp64 (z2))) ”
+  &&  “ (1 <= z2) ”
+  &&  “ (z2 <= 2147483646) ”
+  &&  “ (0 <= retval) ”
+  &&  “ (retval < size) ”
+  &&  ((seed) # Double  |-> v2)))
+  F.
+End irand.
+Module drand.
+Definition default : naive_C_Rules.Spec ([ * (CT_basic (CT_double))], (CT_basic (CT_double)))%ctype :=
+  fun F =>
+ALL (v: fp64),
+ALL (z: Z),
+HoareFun ([ * (CT_basic (CT_double))], (CT_basic (CT_double)))%ctype
+  (fun seed =>
+  (“ (fp64_eq v (Z_to_fp64 (z))) ”
+  &&  “ (1 <= z) ”
+  &&  “ (z <= 2147483646) ”
+  &&  ((seed) # Double  |-> v)))
+  (fun seed retval =>
+  (EX (v2: fp64)  (z2: Z) ,
+  “ (fp64_eq v2 (Z_to_fp64 (z2))) ”
+  &&  “ (1 <= z2) ”
+  &&  “ (z2 <= 2147483646) ”
+  &&  “ (fp64_ge retval (fp64_of_real ((0.0)%R)) ) ”
+  &&  “ (fp64_lt retval (fp64_of_real ((1.0)%R)) ) ”
+  &&  ((seed) # Double  |-> v2)))
+  F.
+End drand.
+Module minisat_vecp_array_grow.
+Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"; i32; i32; i32;  * i32],  * struct "vecp_t")%ctype :=
+  fun F =>
+ALL (wm: (@list (@list Z))),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ * struct "vecp_t"; i32; i32; i32;  * i32],  * struct "vecp_t")%ctype
+  (fun '((_ as p), ((_ as n), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= old_cap) ”
+  &&  “ ((2 * old_cap ) <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ ((2 * preferred ) <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (wlists_rep p n wm )
+  **  (VecpArray.undef_seg p (2 * n ) physical )))
+  (fun '((_ as p), ((_ as n), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (wlists_rep retval n wm )
+  **  (VecpArray.undef_seg retval (2 * n ) (2 * actual ) )))
+  F.
+End minisat_vecp_array_grow.
+Module minisat_double_array_grow.
+Definition default : naive_C_Rules.Spec ([ * (CT_basic (CT_double)); i32; i32; i32;  * i32],  * (CT_basic (CT_double)))%ctype :=
+  fun F =>
+ALL (l: (@list fp64)),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ * (CT_basic (CT_double)); i32; i32; i32;  * i32],  * (CT_basic (CT_double)))%ctype
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= old_cap) ”
+  &&  “ (old_cap <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ (preferred <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (DoubleArray.seg p 0 size l )
+  **  (DoubleArray.undef_seg p size physical )))
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (DoubleArray.seg retval 0 size l )
+  **  (DoubleArray.undef_seg retval size actual )))
+  F.
+End minisat_double_array_grow.
+Module minisat_char_array_grow.
+Definition default : naive_C_Rules.Spec ([ * i8; i32; i32; i32;  * i32],  * i8)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ * i8; i32; i32; i32;  * i32],  * i8)%ctype
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= old_cap) ”
+  &&  “ (old_cap <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ (preferred <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (CharArray.seg p 0 size l )
+  **  (CharArray.undef_seg p size physical )))
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (CharArray.seg retval 0 size l )
+  **  (CharArray.undef_seg retval size actual )))
+  F.
+End minisat_char_array_grow.
+Module minisat_ptr_array_grow.
+Definition default : naive_C_Rules.Spec ([ *  * void; i32; i32; i32;  * i32],  *  * void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ *  * void; i32; i32; i32;  * i32],  *  * void)%ctype
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= old_cap) ”
+  &&  “ (old_cap <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ (preferred <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (PtrArray.seg p 0 size l )
+  **  (PtrArray.undef_seg p size physical )))
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (PtrArray.seg retval 0 size l )
+  **  (PtrArray.undef_seg retval size actual )))
+  F.
+End minisat_ptr_array_grow.
+Module minisat_int_array_grow.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32;  * i32],  * i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (physical: Z),
+ALL (preferred: Z),
+HoareFun ([ * i32; i32; i32; i32;  * i32],  * i32)%ctype
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) =>
+  (“ (0 <= size) ”
+  &&  “ (size <= old_cap) ”
+  &&  “ (old_cap <= physical) ”
+  &&  “ (physical <= INT_MAX) ”
+  &&  “ (vec_buf_ok physical p ) ”
+  &&  “ (old_cap < required) ”
+  &&  “ (required <= preferred) ”
+  &&  “ (preferred <= INT_MAX) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (IntArray.seg p 0 size l )
+  **  (IntArray.undef_seg p size physical )))
+  (fun '((_ as p), ((_ as size), ((_ as old_cap), ((_ as required), (_ as new_cap))))) retval =>
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (required <= actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (IntArray.seg retval 0 size l )
+  **  (IntArray.undef_seg retval size actual )))
+  F.
+End minisat_int_array_grow.
+Module minisat_clause_free.
+Definition default : naive_C_Rules.Spec ([ * struct "clause_t"], void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (is_learnt: bool),
+HoareFun ([ * struct "clause_t"], void)%ctype
+  (fun c =>
+  ((MiniSatClause.owned c is_learnt size )))
+  (fun c (_ : unit) =>
+  (TT && emp ))
+  F.
+End minisat_clause_free.
+Module minisat_clause_alloc.
+Definition default : naive_C_Rules.Spec ([i32; i32],  * struct "clause_t")%ctype :=
+  fun F =>
+HoareFun ([i32; i32],  * struct "clause_t")%ctype
+  (fun '((_ as size), (_ as learnt)) =>
+  (“ (size > 1) ”
+  &&  “ (0 <= learnt) ”
+  &&  “ (learnt <= 1) ”
+  &&  emp))
+  (fun '((_ as size), (_ as learnt)) retval =>
+  (“ (retval <> 0) ”
+  &&  “ ((retval % ( 2 ) ) = 0) ”
+  &&  “ ((Z.land retval 1) = 0) ”
+  &&  (MiniSatClause.undef retval (solver_selected_is_learnt (learnt)) size )))
+  F.
+End minisat_clause_alloc.
+Module minisat_solver_alloc.
+Definition default : naive_C_Rules.Spec ([],  * struct "solver_t")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "solver_t")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  (solver_storage_undef retval )))
+  F.
+End minisat_solver_alloc.
+Module pow.
+Definition default : naive_C_Rules.Spec ([(CT_basic (CT_double)); (CT_basic (CT_double))], (CT_basic (CT_double)))%ctype :=
+  fun F =>
+HoareFun ([(CT_basic (CT_double)); (CT_basic (CT_double))], (CT_basic (CT_double)))%ctype
+  (fun '((_ as base), (_ as exponent)) =>
+  (TT && emp ))
+  (fun '((_ as base), (_ as exponent)) retval =>
+  (“ (msat_fp64_value retval ) ”
+  &&  emp))
+  F.
+End pow.
+Module qcp_qcp_assert.
+Definition default : naive_C_Rules.Spec ([i32], void)%ctype :=
+  fun F =>
+HoareFun ([i32], void)%ctype
+  (fun expr =>
+  (“ (expr <> 0) ”
+  &&  emp))
+  (fun expr (_ : unit) =>
+  (TT && emp ))
+  F.
+End qcp_qcp_assert.
+Module vec_ptr_array_free.
+Definition default : naive_C_Rules.Spec ([ *  * void], void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (cap: Z),
+ALL (l: (@list Z)),
+HoareFun ([ *  * void], void)%ctype
+  (fun p =>
+  (“ (0 <= size) ”
+  &&  “ (size <= cap) ”
+  &&  “ ((cap = 0) -> (p = 0)) ”
+  &&  (PtrArray.seg p 0 size l )
+  **  (PtrArray.undef_seg p size cap )))
+  (fun p (_ : unit) =>
+  (TT && emp ))
+  F.
+End vec_ptr_array_free.
+Module vec_ptr_array_realloc.
+Definition default : naive_C_Rules.Spec ([ *  * void; i32;  * i32],  *  * void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (l: (@list Z)),
+ALL (preferred: Z),
+HoareFun ([ *  * void; i32;  * i32],  *  * void)%ctype
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) =>
+  (“ (0 <= size) ”
+  &&  “ (size = old_cap) ”
+  &&  “ (old_cap < preferred) ”
+  &&  “ ((old_cap = 0) -> (p = 0)) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (PtrArray.seg p 0 size l )))
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) retval =>
+(orp
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  “ (actual = preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (PtrArray.seg retval 0 size l )
+  **  (PtrArray.undef_seg retval size actual ))
+  (EX (actual_2: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual_2) ”
+  &&  “ (actual_2 <= preferred) ”
+  &&  “ (actual_2 = (old_cap + 1 )) ”
+  &&  ((new_cap) # Int  |-> actual_2)
+  **  (PtrArray.seg retval 0 size l )
+  **  (PtrArray.undef_seg retval size actual_2 ))))
+  F.
+End vec_ptr_array_realloc.
+Module vec_ptr_array_alloc.
+Definition default : naive_C_Rules.Spec ([i32],  *  * void)%ctype :=
+  fun F =>
+HoareFun ([i32],  *  * void)%ctype
+  (fun cap =>
+  (“ (cap > 0) ”
+  &&  emp))
+  (fun cap retval =>
+  (“ (retval <> 0) ”
+  &&  (PtrArray.undef_full retval cap )))
+  F.
+End vec_ptr_array_alloc.
+Module vec_int_array_free.
+Definition default : naive_C_Rules.Spec ([ * i32], void)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (cap: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * i32], void)%ctype
+  (fun p =>
+  (“ (0 <= size) ”
+  &&  “ (size <= cap) ”
+  &&  “ ((cap = 0) -> (p = 0)) ”
+  &&  (IntArray.seg p 0 size l )
+  **  (IntArray.undef_seg p size cap )))
+  (fun p (_ : unit) =>
+  (TT && emp ))
+  F.
+End vec_int_array_free.
+Module vec_int_array_realloc.
+Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i32],  * i32)%ctype :=
+  fun F =>
+ALL (size: Z),
+ALL (l: (@list Z)),
+ALL (preferred: Z),
+HoareFun ([ * i32; i32;  * i32],  * i32)%ctype
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) =>
+  (“ (0 <= size) ”
+  &&  “ (size = old_cap) ”
+  &&  “ (old_cap < preferred) ”
+  &&  “ ((old_cap = 0) -> (p = 0)) ”
+  &&  ((new_cap) # Int  |-> preferred)
+  **  (IntArray.seg p 0 size l )))
+  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) retval =>
+(orp
+  (EX (actual: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual) ”
+  &&  “ (actual <= preferred) ”
+  &&  “ (actual = preferred) ”
+  &&  ((new_cap) # Int  |-> actual)
+  **  (IntArray.seg retval 0 size l )
+  **  (IntArray.undef_seg retval size actual ))
+  (EX (actual_2: Z) ,
+  “ (retval <> 0) ”
+  &&  “ (old_cap < actual_2) ”
+  &&  “ (actual_2 <= preferred) ”
+  &&  “ (actual_2 = (old_cap + 1 )) ”
+  &&  ((new_cap) # Int  |-> actual_2)
+  **  (IntArray.seg retval 0 size l )
+  **  (IntArray.undef_seg retval size actual_2 ))))
+  F.
+End vec_int_array_realloc.
+Module vec_resource_stop.
+Definition default : naive_C_Rules.Spec ([], void)%ctype :=
+  fun F =>
+HoareFun ([], void)%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ (_ : unit) =>
+  (“ (0 = 1) ”
+  &&  emp))
+  F.
+End vec_resource_stop.
+End Specs.
+
+Module FnPtrSpec.
+Module solver_lit_removable.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_lit_removable" ) ) Specs.solver_lit_removable.default.
+End solver_lit_removable.
+Module solver_reducedb.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_reducedb" ) ) Specs.solver_reducedb.default.
+End solver_reducedb.
+Module solver_propagate.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_propagate" ) ) Specs.solver_propagate.default.
+End solver_propagate.
+Module solver_analyze.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_analyze" ) ) Specs.solver_analyze.default.
+End solver_analyze.
+Module enqueue.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "enqueue" ) ) Specs.enqueue.default.
+End enqueue.
+Module clause_simplify.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_simplify" ) ) Specs.clause_simplify.default.
+End clause_simplify.
+Module clause_remove.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_remove" ) ) Specs.clause_remove.default.
+End clause_remove.
+Module clause_new.
+Definition clause_new_spec : Assertion :=
+  func_ptr_spec ( &( "clause_new" ) ) Specs.clause_new.clause_new_spec.
+End clause_new.
+Module act_clause_decay.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "act_clause_decay" ) ) Specs.act_clause_decay.default.
+End act_clause_decay.
+Module act_clause_bump.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "act_clause_bump" ) ) Specs.act_clause_bump.default.
+End act_clause_bump.
+Module act_var_decay.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "act_var_decay" ) ) Specs.act_var_decay.default.
+End act_var_decay.
+Module act_var_bump.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "act_var_bump" ) ) Specs.act_var_bump.default.
+End act_var_bump.
+Module order_select.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "order_select" ) ) Specs.order_select.default.
+End order_select.
+Module order_unassigned.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "order_unassigned" ) ) Specs.order_unassigned.default.
+End order_unassigned.
+Module order_assigned.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "order_assigned" ) ) Specs.order_assigned.default.
+End order_assigned.
+Module order_update.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "order_update" ) ) Specs.order_update.default.
+End order_update.
+Module solver_read_wlist.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_read_wlist" ) ) Specs.solver_read_wlist.default.
+End solver_read_wlist.
+Module solver_dlevel.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver_dlevel" ) ) Specs.solver_dlevel.default.
+End solver_dlevel.
+Module clause_read_lit.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_read_lit" ) ) Specs.clause_read_lit.default.
+End clause_read_lit.
+Module clause_is_lit.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_is_lit" ) ) Specs.clause_is_lit.default.
+End clause_is_lit.
+Module clause_from_lit.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_from_lit" ) ) Specs.clause_from_lit.default.
+End clause_from_lit.
+Module clause_learnt.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_learnt" ) ) Specs.clause_learnt.default.
+End clause_learnt.
+Module clause_begin.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_begin" ) ) Specs.clause_begin.default.
+End clause_begin.
+Module clause_size.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_size" ) ) Specs.clause_size.default.
+End clause_size.
+Module minisat_simpdb_props_after_propagation.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_simpdb_props_after_propagation" ) ) Specs.minisat_simpdb_props_after_propagation.default.
+End minisat_simpdb_props_after_propagation.
+Module solver_setnvars.
+Definition setnvars_spec : Assertion :=
+  func_ptr_spec ( &( "solver_setnvars" ) ) Specs.solver_setnvars.setnvars_spec.
+End solver_setnvars.
+Module solver_nconflicts.
+Definition solver_nconflicts_spec : Assertion :=
+  func_ptr_spec ( &( "solver_nconflicts" ) ) Specs.solver_nconflicts.solver_nconflicts_spec.
+End solver_nconflicts.
+Module solver_nclauses.
+Definition solver_nclauses_spec : Assertion :=
+  func_ptr_spec ( &( "solver_nclauses" ) ) Specs.solver_nclauses.solver_nclauses_spec.
+End solver_nclauses.
+Module solver_nvars.
+Definition solver_nvars_spec : Assertion :=
+  func_ptr_spec ( &( "solver_nvars" ) ) Specs.solver_nvars.solver_nvars_spec.
+End solver_nvars.
+Module solver_solve.
+Definition solver_solve_spec : Assertion :=
+  func_ptr_spec ( &( "solver_solve" ) ) Specs.solver_solve.solver_solve_spec.
+End solver_solve.
+Module solver_simplify.
+Definition solver_simplify_spec : Assertion :=
+  func_ptr_spec ( &( "solver_simplify" ) ) Specs.solver_simplify.solver_simplify_spec.
+End solver_simplify.
+Module solver_addclause.
+Definition addclause_spec : Assertion :=
+  func_ptr_spec ( &( "solver_addclause" ) ) Specs.solver_addclause.addclause_spec.
+End solver_addclause.
+Module solver_new.
+Definition solver_new_spec : Assertion :=
+  func_ptr_spec ( &( "solver_new" ) ) Specs.solver_new.solver_new_spec.
+End solver_new.
+Module lit_sign.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "lit_sign" ) ) Specs.lit_sign.default.
+End lit_sign.
+Module lit_var.
+Definition bounded_index : Assertion :=
+  func_ptr_spec ( &( "lit_var" ) ) Specs.lit_var.bounded_index.
+Definition zero_index : Assertion :=
+  func_ptr_spec ( &( "lit_var" ) ) Specs.lit_var.zero_index.
+Definition original : Assertion :=
+  func_ptr_spec ( &( "lit_var" ) ) Specs.lit_var.original.
+End lit_var.
+Module lit_neg.
+Definition bounded : Assertion :=
+  func_ptr_spec ( &( "lit_neg" ) ) Specs.lit_neg.bounded.
+Definition original : Assertion :=
+  func_ptr_spec ( &( "lit_neg" ) ) Specs.lit_neg.original.
+Definition sentinel : Assertion :=
+  func_ptr_spec ( &( "lit_neg" ) ) Specs.lit_neg.sentinel.
+End lit_neg.
+Module toLit.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "toLit" ) ) Specs.toLit.default.
+End toLit.
+Module vecp_remove.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_remove" ) ) Specs.vecp_remove.default.
+End vecp_remove.
+Module vecp_push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_push" ) ) Specs.vecp_push.default.
+End vecp_push.
+Module vecp_resize.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_resize" ) ) Specs.vecp_resize.default.
+End vecp_resize.
+Module vecp_size.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_size" ) ) Specs.vecp_size.default.
+End vecp_size.
+Module vecp_begin.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_begin" ) ) Specs.vecp_begin.default.
+End vecp_begin.
+Module vecp_delete.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_delete" ) ) Specs.vecp_delete.default.
+End vecp_delete.
+Module vecp_new.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vecp_new" ) ) Specs.vecp_new.default.
+End vecp_new.
+Module veci_push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_push" ) ) Specs.veci_push.default.
+End veci_push.
+Module vec_next_capacity.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_next_capacity" ) ) Specs.vec_next_capacity.default.
+End vec_next_capacity.
+Module veci_resize.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_resize" ) ) Specs.veci_resize.default.
+End veci_resize.
+Module veci_size.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_size" ) ) Specs.veci_size.default.
+End veci_size.
+Module veci_begin.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_begin" ) ) Specs.veci_begin.default.
+End veci_begin.
+Module veci_delete.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_delete" ) ) Specs.veci_delete.default.
+End veci_delete.
+Module veci_new.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "veci_new" ) ) Specs.veci_new.default.
+End veci_new.
+Module minisat_budget_to_int.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_budget_to_int" ) ) Specs.minisat_budget_to_int.default.
+End minisat_budget_to_int.
+Module irand.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "irand" ) ) Specs.irand.default.
+End irand.
+Module drand.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "drand" ) ) Specs.drand.default.
+End drand.
+Module minisat_vecp_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_vecp_array_grow" ) ) Specs.minisat_vecp_array_grow.default.
+End minisat_vecp_array_grow.
+Module minisat_double_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_double_array_grow" ) ) Specs.minisat_double_array_grow.default.
+End minisat_double_array_grow.
+Module minisat_char_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_char_array_grow" ) ) Specs.minisat_char_array_grow.default.
+End minisat_char_array_grow.
+Module minisat_ptr_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_ptr_array_grow" ) ) Specs.minisat_ptr_array_grow.default.
+End minisat_ptr_array_grow.
+Module minisat_int_array_grow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_int_array_grow" ) ) Specs.minisat_int_array_grow.default.
+End minisat_int_array_grow.
+Module minisat_clause_free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_clause_free" ) ) Specs.minisat_clause_free.default.
+End minisat_clause_free.
+Module minisat_clause_alloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_clause_alloc" ) ) Specs.minisat_clause_alloc.default.
+End minisat_clause_alloc.
+Module minisat_solver_alloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "minisat_solver_alloc" ) ) Specs.minisat_solver_alloc.default.
+End minisat_solver_alloc.
+Module pow.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pow" ) ) Specs.pow.default.
+End pow.
+Module qcp_qcp_assert.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "qcp_assert" ) ) Specs.qcp_qcp_assert.default.
+End qcp_qcp_assert.
+Module vec_ptr_array_free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_ptr_array_free" ) ) Specs.vec_ptr_array_free.default.
+End vec_ptr_array_free.
+Module vec_ptr_array_realloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_ptr_array_realloc" ) ) Specs.vec_ptr_array_realloc.default.
+End vec_ptr_array_realloc.
+Module vec_ptr_array_alloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_ptr_array_alloc" ) ) Specs.vec_ptr_array_alloc.default.
+End vec_ptr_array_alloc.
+Module vec_int_array_free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_int_array_free" ) ) Specs.vec_int_array_free.default.
+End vec_int_array_free.
+Module vec_int_array_realloc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_int_array_realloc" ) ) Specs.vec_int_array_realloc.default.
+End vec_int_array_realloc.
+Module vec_resource_stop.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "vec_resource_stop" ) ) Specs.vec_resource_stop.default.
+End vec_resource_stop.
+End FnPtrSpec.
 
 (*----- Function solver_lit_removable -----*)
 
@@ -1152,6 +2951,48 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
 .
 
 Definition solver_lit_removable_safety_wit_26 :=
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (tags_now: (@list Z)) (tagged_now: (@list Z)) (Cnext: clause) (stack_after: (@list Z)) (tags_rollback: (@list Z)) (top: Z) (j: Z) (tagged: Z) (retval: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap tagged )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (tagged_now)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (tagged_now)))) (PreH5 : (j < retval)) (PreH6 : (retval = ((@Zlength Z) (tagged_now)))) (PreH7 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH8 : (0 <= j)) (PreH9 : (j <= ((@Zlength Z) (tagged_now)))) (PreH10 : (j < ((@Zlength Z) (tagged_now)))) (PreH11 : (0 <= (Znth j tagged_now 0))) (PreH12 : ((Znth j tagged_now 0) < lrm_n)) (PreH13 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH14 : (msolver_seed_shadow M )) (PreH15 : (removable_rollback_inv lrm_n top j (ms_tagged (M)) (ms_tags (M)) tags_now tagged_now tags_rollback )),
+  (IntArray.seg tagged 0 ((@Zlength Z) (tagged_now)) tagged_now )
+  **  (IntArray.undef_seg tagged ((@Zlength Z) (tagged_now)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "tagged") tagged ((@Zlength Z) (tagged_now)) cap )
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (((tags_ptr + ((Znth (j - 0 ) tagged_now 0) * sizeof(CHAR)))) # Char  |-> 0)
+  **  (CharArray.missing_i tags_ptr (Znth (j - 0 ) tagged_now 0) 0 lrm_n tags_rollback )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "minl" ) )) # UInt  |-> minl)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
+  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
+  **  ((( &( "tagged" ) )) # Ptr  |-> tagged)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
+  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
+  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_after )
+  **  (clause_db_rep (ms_prob (M)) )
+  **  (clause_db_rep (ms_learnt (M)) )
+  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
+  **  ((( &( "v" ) )) # Int  |->_)
+  **  ((( &( "v" ) )) # Int  |->_)
+  **  ((( &( "c" ) )) # Ptr  |->_)
+  **  ((( &( "reasons" ) )) # Ptr  |->_)
+  **  ((( &( "levels" ) )) # Ptr  |->_)
+  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_lit_removable_safety_wit_27 :=
 forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (tags_now: (@list Z)) (tagged_now: (@list Z)) (stack_now: (@list Z)) (done: (@list Z)) (Cnext: clause) (stack_after: (@list Z)) (is_learnt_now: bool) (clause_words: (@list Z)) (top: Z) (p: Z) (retval: Z) (retval_2: Z) (cap: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : (retval_5 = (clause_lits_addr (((@Znth Z) (((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0))) ((ms_reason_words (M))) (0)))))) (PreH2 : ((is_tag (((@Znth Z) (((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0))) ((ms_reason_words (M))) (0)))) = msat_false)) (PreH3 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH4 : (removable_reason_focus lrm_n M ((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0)) ((@Znth Z) (((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0))) ((ms_reason_words (M))) (0)) Cnext )) (PreH5 : (Cnext = (lits_denote (clause_words)))) (PreH6 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH7 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH8 : (clause_is_lit_result ((@Znth Z) (((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0))) ((ms_reason_words (M))) (0)) retval_4 )) (PreH9 : (retval_4 = 0)) (PreH10 : ((is_tag (((@Znth Z) (((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0))) ((ms_reason_words (M))) (0)))) = msat_false)) (PreH11 : (0 <= ((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0)))) (PreH12 : (((@Znth Z) (((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0))) ((ms_reason_words (M))) (0)) <> 0)) (PreH13 : (removable_dfs_loop_inv lrm_n M l minl (ms_tagged (M)) tags_now tagged_now stack_now done )) (PreH14 : (stack_after = ((@sublist Z) (0) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now)))) (PreH15 : (stack_now = ((@app Z) (stack_after) (((@cons Z) (((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0))) ((@nil Z))))))) (PreH16 : (((@Zlength Z) (((@sublist Z) (0) ((retval_3 - 1 )) (stack_now)))) = (retval_3 - 1 ))) (PreH17 : (retval_3 = ((@Zlength Z) (stack_now)))) (PreH18 : (((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0)) < lrm_n)) (PreH19 : (((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0)) >= 0)) (PreH20 : (removable_dfs_loop_inv lrm_n M l minl (ms_tagged (M)) tags_now tagged_now stack_now done )) (PreH21 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH22 : (0 < ((@Zlength Z) (stack_now)))) (PreH23 : (0 <= ((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0)))) (PreH24 : (((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0)) < lrm_n)) (PreH25 : (((@Znth Z) (((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0))) ((ms_reason_words (M))) (0)) <> 0)) (PreH26 : (removable_reason_focus lrm_n M ((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0)) ((@Znth Z) (((@Znth Z) ((((@Zlength Z) (stack_now)) - 1 )) (stack_now) (0))) ((ms_reason_words (M))) (0)) Cnext )) (PreH27 : (0 < ((@Zlength Z) (stack_now)))) (PreH28 : (minl <= UINT_MAX)) (PreH29 : (minl >= 0)) (PreH30 : (0 <= INT_MAX)) (PreH31 : (1 <= INT_MAX)) (PreH32 : (lrm_n <= INT_MAX)) (PreH33 : (top <= INT_MAX)) (PreH34 : (l <= INT_MAX)) (PreH35 : (0 >= INT_MIN)) (PreH36 : (1 >= INT_MIN)) (PreH37 : (lrm_n >= INT_MIN)) (PreH38 : (top >= INT_MIN)) (PreH39 : (l >= INT_MIN)) (PreH40 : (vec_buf_ok cap p )) (PreH41 : (cap <= INT_MAX)) (PreH42 : (((@Zlength Z) (stack_now)) <= cap)) (PreH43 : (0 <= ((@Zlength Z) (stack_now)))) (PreH44 : (retval_2 = ((@Zlength Z) (stack_now)))) (PreH45 : (retval > 0)) (PreH46 : (retval = ((@Zlength Z) (stack_now)))) (PreH47 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH48 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH49 : (msolver_seed_shadow M )) (PreH50 : ((2 * lrm_n ) <= INT_MAX)) (PreH51 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH52 : (analysis_tags_exact lrm_n tags_now tagged_now )) (PreH53 : ((@incl Z) stack_now ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH54 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH55 : (removable_dfs_loop_inv lrm_n M l minl (ms_tagged (M)) tags_now tagged_now stack_now done )) (PreH56 : (retval_4 = 0)),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
@@ -1192,7 +3033,7 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_lit_removable_safety_wit_27 :=
+Definition solver_lit_removable_safety_wit_28 :=
 forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH2 : (0 <= retval_2)) (PreH3 : (retval_2 < lrm_n)) (PreH4 : (minl <= UINT_MAX)) (PreH5 : (minl >= 0)) (PreH6 : (0 <= INT_MAX)) (PreH7 : (1 <= INT_MAX)) (PreH8 : (lrm_n <= INT_MAX)) (PreH9 : (top <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH12 : (v <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (0 >= INT_MIN)) (PreH15 : (1 >= INT_MIN)) (PreH16 : (lrm_n >= INT_MIN)) (PreH17 : (top >= INT_MIN)) (PreH18 : (l >= INT_MIN)) (PreH19 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH23 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH24 : (0 <= i)) (PreH25 : (i < ((@Zlength Z) (clause_words)))) (PreH26 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH27 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH28 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH29 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH30 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH31 : (i < retval)) (PreH32 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH33 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH34 : (lits = (clause_lits_addr (c)))) (PreH35 : (clause_lits_pointer c lits )) (PreH36 : ((c % ( 2 ) ) = 0)) (PreH37 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH38 : (msolver_seed_shadow M )) (PreH39 : ((2 * lrm_n ) <= INT_MAX)) (PreH40 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH41 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH42 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH43 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH44 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH45 : (1 <= i)) (PreH46 : (i <= ((@Zlength Z) (clause_words)))) (PreH47 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH48 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH49 : (Cnext = (lits_denote (clause_words)))),
   (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
   **  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
@@ -1234,7 +3075,7 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_lit_removable_safety_wit_28 :=
+Definition solver_lit_removable_safety_wit_29 :=
 forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) <> 0)) (PreH2 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH3 : (0 <= retval_2)) (PreH4 : (retval_2 < lrm_n)) (PreH5 : (minl <= UINT_MAX)) (PreH6 : (minl >= 0)) (PreH7 : (0 <= INT_MAX)) (PreH8 : (1 <= INT_MAX)) (PreH9 : (lrm_n <= INT_MAX)) (PreH10 : (top <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH13 : (v <= INT_MAX)) (PreH14 : (i <= INT_MAX)) (PreH15 : (0 >= INT_MIN)) (PreH16 : (1 >= INT_MIN)) (PreH17 : (lrm_n >= INT_MIN)) (PreH18 : (top >= INT_MIN)) (PreH19 : (l >= INT_MIN)) (PreH20 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH24 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH25 : (0 <= i)) (PreH26 : (i < ((@Zlength Z) (clause_words)))) (PreH27 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH28 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH29 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH30 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH31 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH32 : (i < retval)) (PreH33 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH34 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH35 : (lits = (clause_lits_addr (c)))) (PreH36 : (clause_lits_pointer c lits )) (PreH37 : ((c % ( 2 ) ) = 0)) (PreH38 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH39 : (msolver_seed_shadow M )) (PreH40 : ((2 * lrm_n ) <= INT_MAX)) (PreH41 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH42 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH43 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH44 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH45 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH46 : (1 <= i)) (PreH47 : (i <= ((@Zlength Z) (clause_words)))) (PreH48 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH49 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH50 : (Cnext = (lits_denote (clause_words)))),
   (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
   **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
@@ -1276,7 +3117,7 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_lit_removable_safety_wit_29 :=
+Definition solver_lit_removable_safety_wit_30 :=
 (
 forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (ms_reason_words (M)) 0) <> 0)) (PreH2 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) <> 0)) (PreH3 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH4 : (0 <= retval_2)) (PreH5 : (retval_2 < lrm_n)) (PreH6 : (minl <= UINT_MAX)) (PreH7 : (minl >= 0)) (PreH8 : (0 <= INT_MAX)) (PreH9 : (1 <= INT_MAX)) (PreH10 : (lrm_n <= INT_MAX)) (PreH11 : (top <= INT_MAX)) (PreH12 : (l <= INT_MAX)) (PreH13 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH14 : (v <= INT_MAX)) (PreH15 : (i <= INT_MAX)) (PreH16 : (0 >= INT_MIN)) (PreH17 : (1 >= INT_MIN)) (PreH18 : (lrm_n >= INT_MIN)) (PreH19 : (top >= INT_MIN)) (PreH20 : (l >= INT_MIN)) (PreH21 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (i >= INT_MIN)) (PreH24 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH25 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH26 : (0 <= i)) (PreH27 : (i < ((@Zlength Z) (clause_words)))) (PreH28 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH29 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH30 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH31 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH32 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH33 : (i < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH35 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH36 : (lits = (clause_lits_addr (c)))) (PreH37 : (clause_lits_pointer c lits )) (PreH38 : ((c % ( 2 ) ) = 0)) (PreH39 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH40 : (msolver_seed_shadow M )) (PreH41 : ((2 * lrm_n ) <= INT_MAX)) (PreH42 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH43 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH44 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH45 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH46 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH47 : (1 <= i)) (PreH48 : (i <= ((@Zlength Z) (clause_words)))) (PreH49 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH50 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH51 : (Cnext = (lits_denote (clause_words)))),
   (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
@@ -1360,7 +3201,7 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   &&  “ (0 <= (Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) 31)) ”
 ).
 
-Definition solver_lit_removable_safety_wit_29_split_goal_1 :=
+Definition solver_lit_removable_safety_wit_30_split_goal_1 :=
 forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (ms_reason_words (M)) 0) <> 0)) (PreH2 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) <> 0)) (PreH3 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH4 : (0 <= retval_2)) (PreH5 : (retval_2 < lrm_n)) (PreH6 : (minl <= UINT_MAX)) (PreH7 : (minl >= 0)) (PreH8 : (0 <= INT_MAX)) (PreH9 : (1 <= INT_MAX)) (PreH10 : (lrm_n <= INT_MAX)) (PreH11 : (top <= INT_MAX)) (PreH12 : (l <= INT_MAX)) (PreH13 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH14 : (v <= INT_MAX)) (PreH15 : (i <= INT_MAX)) (PreH16 : (0 >= INT_MIN)) (PreH17 : (1 >= INT_MIN)) (PreH18 : (lrm_n >= INT_MIN)) (PreH19 : (top >= INT_MIN)) (PreH20 : (l >= INT_MIN)) (PreH21 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (i >= INT_MIN)) (PreH24 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH25 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH26 : (0 <= i)) (PreH27 : (i < ((@Zlength Z) (clause_words)))) (PreH28 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH29 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH30 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH31 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH32 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH33 : (i < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH35 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH36 : (lits = (clause_lits_addr (c)))) (PreH37 : (clause_lits_pointer c lits )) (PreH38 : ((c % ( 2 ) ) = 0)) (PreH39 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH40 : (msolver_seed_shadow M )) (PreH41 : ((2 * lrm_n ) <= INT_MAX)) (PreH42 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH43 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH44 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH45 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH46 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH47 : (1 <= i)) (PreH48 : (i <= ((@Zlength Z) (clause_words)))) (PreH49 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH50 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH51 : (Cnext = (lits_denote (clause_words)))),
   (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
   **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
@@ -1401,7 +3242,7 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   “ ((Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) 31) <= 31) ”
 .
 
-Definition solver_lit_removable_safety_wit_29_split_goal_2 :=
+Definition solver_lit_removable_safety_wit_30_split_goal_2 :=
 forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (ms_reason_words (M)) 0) <> 0)) (PreH2 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) <> 0)) (PreH3 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH4 : (0 <= retval_2)) (PreH5 : (retval_2 < lrm_n)) (PreH6 : (minl <= UINT_MAX)) (PreH7 : (minl >= 0)) (PreH8 : (0 <= INT_MAX)) (PreH9 : (1 <= INT_MAX)) (PreH10 : (lrm_n <= INT_MAX)) (PreH11 : (top <= INT_MAX)) (PreH12 : (l <= INT_MAX)) (PreH13 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH14 : (v <= INT_MAX)) (PreH15 : (i <= INT_MAX)) (PreH16 : (0 >= INT_MIN)) (PreH17 : (1 >= INT_MIN)) (PreH18 : (lrm_n >= INT_MIN)) (PreH19 : (top >= INT_MIN)) (PreH20 : (l >= INT_MIN)) (PreH21 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (i >= INT_MIN)) (PreH24 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH25 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH26 : (0 <= i)) (PreH27 : (i < ((@Zlength Z) (clause_words)))) (PreH28 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH29 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH30 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH31 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH32 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH33 : (i < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH35 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH36 : (lits = (clause_lits_addr (c)))) (PreH37 : (clause_lits_pointer c lits )) (PreH38 : ((c % ( 2 ) ) = 0)) (PreH39 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH40 : (msolver_seed_shadow M )) (PreH41 : ((2 * lrm_n ) <= INT_MAX)) (PreH42 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH43 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH44 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH45 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH46 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH47 : (1 <= i)) (PreH48 : (i <= ((@Zlength Z) (clause_words)))) (PreH49 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH50 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH51 : (Cnext = (lits_denote (clause_words)))),
   (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
   **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
@@ -1442,7 +3283,7 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   “ (0 <= (Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) 31)) ”
 .
 
-Definition solver_lit_removable_safety_wit_30 :=
+Definition solver_lit_removable_safety_wit_31 :=
 forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (ms_reason_words (M)) 0) <> 0)) (PreH2 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) <> 0)) (PreH3 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH4 : (0 <= retval_2)) (PreH5 : (retval_2 < lrm_n)) (PreH6 : (minl <= UINT_MAX)) (PreH7 : (minl >= 0)) (PreH8 : (0 <= INT_MAX)) (PreH9 : (1 <= INT_MAX)) (PreH10 : (lrm_n <= INT_MAX)) (PreH11 : (top <= INT_MAX)) (PreH12 : (l <= INT_MAX)) (PreH13 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH14 : (v <= INT_MAX)) (PreH15 : (i <= INT_MAX)) (PreH16 : (0 >= INT_MIN)) (PreH17 : (1 >= INT_MIN)) (PreH18 : (lrm_n >= INT_MIN)) (PreH19 : (top >= INT_MIN)) (PreH20 : (l >= INT_MIN)) (PreH21 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH22 : (v >= INT_MIN)) (PreH23 : (i >= INT_MIN)) (PreH24 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH25 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH26 : (0 <= i)) (PreH27 : (i < ((@Zlength Z) (clause_words)))) (PreH28 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH29 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH30 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH31 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH32 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH33 : (i < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH35 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH36 : (lits = (clause_lits_addr (c)))) (PreH37 : (clause_lits_pointer c lits )) (PreH38 : ((c % ( 2 ) ) = 0)) (PreH39 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH40 : (msolver_seed_shadow M )) (PreH41 : ((2 * lrm_n ) <= INT_MAX)) (PreH42 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH43 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH44 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH45 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH46 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH47 : (1 <= i)) (PreH48 : (i <= ((@Zlength Z) (clause_words)))) (PreH49 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH50 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH51 : (Cnext = (lits_denote (clause_words)))),
   (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
   **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
@@ -1484,7 +3325,7 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   &&  “ ((INT_MIN) <= 31) ”
 .
 
-Definition solver_lit_removable_safety_wit_31 :=
+Definition solver_lit_removable_safety_wit_32 :=
 forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (tags_rollback: (@list Z)) (top: Z) (j: Z) (tagged: Z) (c: Z) (retval: Z)  (PreH1 : (j >= retval)) (PreH2 : (retval = ((@Zlength Z) (tagged_scan)))) (PreH3 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH4 : (0 <= j)) (PreH5 : (j <= ((@Zlength Z) (tagged_scan)))) (PreH6 : (j < ((@Zlength Z) (tagged_scan)))) (PreH7 : (0 <= (Znth j tagged_scan 0))) (PreH8 : ((Znth j tagged_scan 0) < lrm_n)) (PreH9 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH10 : (msolver_seed_shadow M )) (PreH11 : (removable_rollback_inv lrm_n top j (ms_tagged (M)) (ms_tags (M)) tags_scan tagged_scan tags_rollback )),
   (Veci.rep_ptr &((s)  # "solver_t" ->ₛ "tagged") tagged tagged_scan )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -1526,7 +3367,7 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   “ False ”
 .
 
-Definition solver_lit_removable_safety_wit_32 :=
+Definition solver_lit_removable_safety_wit_33 :=
 forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (tags_rollback: (@list Z)) (top: Z) (j: Z) (tagged: Z) (c: Z) (retval: Z)  (PreH1 : (j < retval)) (PreH2 : (retval = ((@Zlength Z) (tagged_scan)))) (PreH3 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH4 : (0 <= j)) (PreH5 : (j <= ((@Zlength Z) (tagged_scan)))) (PreH6 : (j = ((@Zlength Z) (tagged_scan)))) (PreH7 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH8 : (msolver_seed_shadow M )) (PreH9 : (removable_rollback_inv lrm_n top j (ms_tagged (M)) (ms_tags (M)) tags_scan tagged_scan tags_rollback )),
   (Veci.rep_ptr &((s)  # "solver_t" ->ₛ "tagged") tagged tagged_scan )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -1568,7 +3409,7 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   “ False ”
 .
 
-Definition solver_lit_removable_safety_wit_33 :=
+Definition solver_lit_removable_safety_wit_34 :=
 forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (tags_rollback: (@list Z)) (top: Z) (j: Z) (tagged: Z) (c: Z) (retval: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap tagged )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (tagged_scan)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (tagged_scan)))) (PreH5 : (j < retval)) (PreH6 : (retval = ((@Zlength Z) (tagged_scan)))) (PreH7 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH8 : (0 <= j)) (PreH9 : (j <= ((@Zlength Z) (tagged_scan)))) (PreH10 : (j < ((@Zlength Z) (tagged_scan)))) (PreH11 : (0 <= (Znth j tagged_scan 0))) (PreH12 : ((Znth j tagged_scan 0) < lrm_n)) (PreH13 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH14 : (msolver_seed_shadow M )) (PreH15 : (removable_rollback_inv lrm_n top j (ms_tagged (M)) (ms_tags (M)) tags_scan tagged_scan tags_rollback )),
   (IntArray.seg tagged 0 ((@Zlength Z) (tagged_scan)) tagged_scan )
   **  (IntArray.undef_seg tagged ((@Zlength Z) (tagged_scan)) cap )
@@ -1614,336 +3455,61 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_lit_removable_safety_wit_34 :=
-(
-forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z) (Cpush: clause) (retval_3: Z)  (PreH1 : (retval_3 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH2 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH3 : (msolver_seed_shadow M )) (PreH4 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH5 : (0 <= retval_2)) (PreH6 : (retval_2 < lrm_n)) (PreH7 : (((@Znth Z) (retval_2) (tags_scan) (0)) = 0)) (PreH8 : (((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) <> 0)) (PreH9 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH10 : (((@Zlength Z) (tagged_scan)) < lrm_n)) (PreH11 : (reason_target_wf lrm_n M retval_2 ((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) Cpush )) (PreH12 : ((Z.land (Z.shiftl 1 (Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) 31)) minl) <> 0)) (PreH13 : ((Znth (retval_2 - 0 ) (ms_reason_words (M)) 0) <> 0)) (PreH14 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) <> 0)) (PreH15 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH16 : (0 <= retval_2)) (PreH17 : (retval_2 < lrm_n)) (PreH18 : (minl <= UINT_MAX)) (PreH19 : (minl >= 0)) (PreH20 : (0 <= INT_MAX)) (PreH21 : (1 <= INT_MAX)) (PreH22 : (lrm_n <= INT_MAX)) (PreH23 : (top <= INT_MAX)) (PreH24 : (l <= INT_MAX)) (PreH25 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH26 : (v <= INT_MAX)) (PreH27 : (i <= INT_MAX)) (PreH28 : (0 >= INT_MIN)) (PreH29 : (1 >= INT_MIN)) (PreH30 : (lrm_n >= INT_MIN)) (PreH31 : (top >= INT_MIN)) (PreH32 : (l >= INT_MIN)) (PreH33 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH34 : (v >= INT_MIN)) (PreH35 : (i >= INT_MIN)) (PreH36 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH37 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH38 : (0 <= i)) (PreH39 : (i < ((@Zlength Z) (clause_words)))) (PreH40 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH41 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH42 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH43 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH44 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH45 : (i < retval)) (PreH46 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH47 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH48 : (lits = (clause_lits_addr (c)))) (PreH49 : (clause_lits_pointer c lits )) (PreH50 : ((c % ( 2 ) ) = 0)) (PreH51 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH52 : (msolver_seed_shadow M )) (PreH53 : ((2 * lrm_n ) <= INT_MAX)) (PreH54 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH55 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH56 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH57 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH58 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH59 : (1 <= i)) (PreH60 : (i <= ((@Zlength Z) (clause_words)))) (PreH61 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH62 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH63 : (Cnext = (lits_denote (clause_words)))),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) (tagged_scan) (((@cons Z) (retval_2) ((@nil Z))))) )
-  **  (CharArray.full tags_ptr lrm_n ((@replace_Znth Z) (retval_2) (1) (tags_scan)) )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") ((@app Z) (stack_scan) (((@cons Z) (retval_3) ((@nil Z))))) )
-  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
-  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
-  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "l" ) )) # Int  |-> l)
-  **  ((( &( "minl" ) )) # UInt  |-> minl)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "top" ) )) # Int  |-> top)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
-  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
-  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
-  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
-  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
-  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
-  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
-  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
-  **  ((( &( "j" ) )) # Int  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-) \/
-(
-forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z) (Cpush: clause) (retval_3: Z)  (PreH1 : (retval_3 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH2 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH3 : (msolver_seed_shadow M )) (PreH4 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH5 : (0 <= retval_2)) (PreH6 : (retval_2 < lrm_n)) (PreH7 : (((@Znth Z) (retval_2) (tags_scan) (0)) = 0)) (PreH8 : (((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) <> 0)) (PreH9 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH10 : (((@Zlength Z) (tagged_scan)) < lrm_n)) (PreH11 : (reason_target_wf lrm_n M retval_2 ((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) Cpush )) (PreH12 : ((Z.land (Z.shiftl 1 (Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) 31)) minl) <> 0)) (PreH13 : ((Znth (retval_2 - 0 ) (ms_reason_words (M)) 0) <> 0)) (PreH14 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) <> 0)) (PreH15 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH16 : (0 <= retval_2)) (PreH17 : (retval_2 < lrm_n)) (PreH18 : (minl <= UINT_MAX)) (PreH19 : (minl >= 0)) (PreH20 : (0 <= INT_MAX)) (PreH21 : (1 <= INT_MAX)) (PreH22 : (lrm_n <= INT_MAX)) (PreH23 : (top <= INT_MAX)) (PreH24 : (l <= INT_MAX)) (PreH25 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH26 : (v <= INT_MAX)) (PreH27 : (i <= INT_MAX)) (PreH28 : (0 >= INT_MIN)) (PreH29 : (1 >= INT_MIN)) (PreH30 : (lrm_n >= INT_MIN)) (PreH31 : (top >= INT_MIN)) (PreH32 : (l >= INT_MIN)) (PreH33 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH34 : (v >= INT_MIN)) (PreH35 : (i >= INT_MIN)) (PreH36 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH37 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH38 : (0 <= i)) (PreH39 : (i < ((@Zlength Z) (clause_words)))) (PreH40 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH41 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH42 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH43 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH44 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH45 : (i < retval)) (PreH46 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH47 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH48 : (lits = (clause_lits_addr (c)))) (PreH49 : (clause_lits_pointer c lits )) (PreH50 : ((c % ( 2 ) ) = 0)) (PreH51 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH52 : (msolver_seed_shadow M )) (PreH53 : ((2 * lrm_n ) <= INT_MAX)) (PreH54 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH55 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH56 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH57 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH58 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH59 : (1 <= i)) (PreH60 : (i <= ((@Zlength Z) (clause_words)))) (PreH61 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH62 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH63 : (Cnext = (lits_denote (clause_words)))),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) (tagged_scan) (((@cons Z) (retval_2) ((@nil Z))))) )
-  **  (CharArray.full tags_ptr lrm_n ((@replace_Znth Z) (retval_2) (1) (tags_scan)) )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") ((@app Z) (stack_scan) (((@cons Z) (retval_3) ((@nil Z))))) )
-  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
-  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
-  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "l" ) )) # Int  |-> l)
-  **  ((( &( "minl" ) )) # UInt  |-> minl)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "top" ) )) # Int  |-> top)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
-  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
-  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
-  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
-  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
-  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
-  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
-  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
-  **  ((( &( "j" ) )) # Int  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-).
-
-Definition solver_lit_removable_safety_wit_34_split_goal_1 :=
-forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z) (Cpush: clause) (retval_3: Z)  (PreH1 : (retval_3 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH2 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH3 : (msolver_seed_shadow M )) (PreH4 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH5 : (0 <= retval_2)) (PreH6 : (retval_2 < lrm_n)) (PreH7 : (((@Znth Z) (retval_2) (tags_scan) (0)) = 0)) (PreH8 : (((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) <> 0)) (PreH9 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH10 : (((@Zlength Z) (tagged_scan)) < lrm_n)) (PreH11 : (reason_target_wf lrm_n M retval_2 ((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) Cpush )) (PreH12 : ((Z.land (Z.shiftl 1 (Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) 31)) minl) <> 0)) (PreH13 : ((Znth (retval_2 - 0 ) (ms_reason_words (M)) 0) <> 0)) (PreH14 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) <> 0)) (PreH15 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH16 : (0 <= retval_2)) (PreH17 : (retval_2 < lrm_n)) (PreH18 : (minl <= UINT_MAX)) (PreH19 : (minl >= 0)) (PreH20 : (0 <= INT_MAX)) (PreH21 : (1 <= INT_MAX)) (PreH22 : (lrm_n <= INT_MAX)) (PreH23 : (top <= INT_MAX)) (PreH24 : (l <= INT_MAX)) (PreH25 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH26 : (v <= INT_MAX)) (PreH27 : (i <= INT_MAX)) (PreH28 : (0 >= INT_MIN)) (PreH29 : (1 >= INT_MIN)) (PreH30 : (lrm_n >= INT_MIN)) (PreH31 : (top >= INT_MIN)) (PreH32 : (l >= INT_MIN)) (PreH33 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH34 : (v >= INT_MIN)) (PreH35 : (i >= INT_MIN)) (PreH36 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH37 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH38 : (0 <= i)) (PreH39 : (i < ((@Zlength Z) (clause_words)))) (PreH40 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH41 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH42 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH43 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH44 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH45 : (i < retval)) (PreH46 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH47 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH48 : (lits = (clause_lits_addr (c)))) (PreH49 : (clause_lits_pointer c lits )) (PreH50 : ((c % ( 2 ) ) = 0)) (PreH51 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH52 : (msolver_seed_shadow M )) (PreH53 : ((2 * lrm_n ) <= INT_MAX)) (PreH54 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH55 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH56 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH57 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH58 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH59 : (1 <= i)) (PreH60 : (i <= ((@Zlength Z) (clause_words)))) (PreH61 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH62 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH63 : (Cnext = (lits_denote (clause_words)))),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) (tagged_scan) (((@cons Z) (retval_2) ((@nil Z))))) )
-  **  (CharArray.full tags_ptr lrm_n ((@replace_Znth Z) (retval_2) (1) (tags_scan)) )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") ((@app Z) (stack_scan) (((@cons Z) (retval_3) ((@nil Z))))) )
-  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
-  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
-  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "l" ) )) # Int  |-> l)
-  **  ((( &( "minl" ) )) # UInt  |-> minl)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "top" ) )) # Int  |-> top)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
-  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
-  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
-  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
-  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
-  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
-  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
-  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
-  **  ((( &( "j" ) )) # Int  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-.
-
-Definition solver_lit_removable_safety_wit_34_split_goal_2 :=
-forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z) (Cpush: clause) (retval_3: Z)  (PreH1 : (retval_3 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH2 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH3 : (msolver_seed_shadow M )) (PreH4 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH5 : (0 <= retval_2)) (PreH6 : (retval_2 < lrm_n)) (PreH7 : (((@Znth Z) (retval_2) (tags_scan) (0)) = 0)) (PreH8 : (((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) <> 0)) (PreH9 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH10 : (((@Zlength Z) (tagged_scan)) < lrm_n)) (PreH11 : (reason_target_wf lrm_n M retval_2 ((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) Cpush )) (PreH12 : ((Z.land (Z.shiftl 1 (Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) 31)) minl) <> 0)) (PreH13 : ((Znth (retval_2 - 0 ) (ms_reason_words (M)) 0) <> 0)) (PreH14 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) <> 0)) (PreH15 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH16 : (0 <= retval_2)) (PreH17 : (retval_2 < lrm_n)) (PreH18 : (minl <= UINT_MAX)) (PreH19 : (minl >= 0)) (PreH20 : (0 <= INT_MAX)) (PreH21 : (1 <= INT_MAX)) (PreH22 : (lrm_n <= INT_MAX)) (PreH23 : (top <= INT_MAX)) (PreH24 : (l <= INT_MAX)) (PreH25 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH26 : (v <= INT_MAX)) (PreH27 : (i <= INT_MAX)) (PreH28 : (0 >= INT_MIN)) (PreH29 : (1 >= INT_MIN)) (PreH30 : (lrm_n >= INT_MIN)) (PreH31 : (top >= INT_MIN)) (PreH32 : (l >= INT_MIN)) (PreH33 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH34 : (v >= INT_MIN)) (PreH35 : (i >= INT_MIN)) (PreH36 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH37 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH38 : (0 <= i)) (PreH39 : (i < ((@Zlength Z) (clause_words)))) (PreH40 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH41 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH42 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH43 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH44 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH45 : (i < retval)) (PreH46 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH47 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH48 : (lits = (clause_lits_addr (c)))) (PreH49 : (clause_lits_pointer c lits )) (PreH50 : ((c % ( 2 ) ) = 0)) (PreH51 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH52 : (msolver_seed_shadow M )) (PreH53 : ((2 * lrm_n ) <= INT_MAX)) (PreH54 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH55 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH56 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH57 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH58 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH59 : (1 <= i)) (PreH60 : (i <= ((@Zlength Z) (clause_words)))) (PreH61 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH62 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH63 : (Cnext = (lits_denote (clause_words)))),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) (tagged_scan) (((@cons Z) (retval_2) ((@nil Z))))) )
-  **  (CharArray.full tags_ptr lrm_n ((@replace_Znth Z) (retval_2) (1) (tags_scan)) )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") ((@app Z) (stack_scan) (((@cons Z) (retval_3) ((@nil Z))))) )
-  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
-  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
-  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "l" ) )) # Int  |-> l)
-  **  ((( &( "minl" ) )) # UInt  |-> minl)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "top" ) )) # Int  |-> top)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
-  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
-  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
-  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
-  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
-  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
-  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
-  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
-  **  ((( &( "j" ) )) # Int  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
 Definition solver_lit_removable_safety_wit_35 :=
-(
-forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) tags_scan 0) <> 0)) (PreH2 : (0 <= retval_2)) (PreH3 : (retval_2 < lrm_n)) (PreH4 : (minl <= UINT_MAX)) (PreH5 : (minl >= 0)) (PreH6 : (0 <= INT_MAX)) (PreH7 : (1 <= INT_MAX)) (PreH8 : (lrm_n <= INT_MAX)) (PreH9 : (top <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH12 : (v <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (0 >= INT_MIN)) (PreH15 : (1 >= INT_MIN)) (PreH16 : (lrm_n >= INT_MIN)) (PreH17 : (top >= INT_MIN)) (PreH18 : (l >= INT_MIN)) (PreH19 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH23 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH24 : (0 <= i)) (PreH25 : (i < ((@Zlength Z) (clause_words)))) (PreH26 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH27 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH28 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH29 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH30 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH31 : (i < retval)) (PreH32 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH33 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH34 : (lits = (clause_lits_addr (c)))) (PreH35 : (clause_lits_pointer c lits )) (PreH36 : ((c % ( 2 ) ) = 0)) (PreH37 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH38 : (msolver_seed_shadow M )) (PreH39 : ((2 * lrm_n ) <= INT_MAX)) (PreH40 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH41 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH42 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH43 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH44 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH45 : (1 <= i)) (PreH46 : (i <= ((@Zlength Z) (clause_words)))) (PreH47 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH48 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH49 : (Cnext = (lits_denote (clause_words)))),
-  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
-  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (tags_rollback: (@list Z)) (top: Z) (j: Z) (tagged: Z) (c: Z) (retval: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap tagged )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (tagged_scan)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (tagged_scan)))) (PreH5 : (j < retval)) (PreH6 : (retval = ((@Zlength Z) (tagged_scan)))) (PreH7 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH8 : (0 <= j)) (PreH9 : (j <= ((@Zlength Z) (tagged_scan)))) (PreH10 : (j < ((@Zlength Z) (tagged_scan)))) (PreH11 : (0 <= (Znth j tagged_scan 0))) (PreH12 : ((Znth j tagged_scan 0) < lrm_n)) (PreH13 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH14 : (msolver_seed_shadow M )) (PreH15 : (removable_rollback_inv lrm_n top j (ms_tagged (M)) (ms_tags (M)) tags_scan tagged_scan tags_rollback )),
+  (IntArray.seg tagged 0 ((@Zlength Z) (tagged_scan)) tagged_scan )
+  **  (IntArray.undef_seg tagged ((@Zlength Z) (tagged_scan)) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "tagged") tagged ((@Zlength Z) (tagged_scan)) cap )
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (((tags_ptr + ((Znth (j - 0 ) tagged_scan 0) * sizeof(CHAR)))) # Char  |-> 0)
+  **  (CharArray.missing_i tags_ptr (Znth (j - 0 ) tagged_scan 0) 0 lrm_n tags_rollback )
   **  ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "l" ) )) # Int  |-> l)
   **  ((( &( "minl" ) )) # UInt  |-> minl)
   **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
   **  ((( &( "top" ) )) # Int  |-> top)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
+  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
+  **  ((( &( "tagged" ) )) # Ptr  |-> tagged)
   **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
   **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
   **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
   **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
   **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
   **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
   **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
-  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") tagged_scan )
   **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_scan )
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
+  **  ((( &( "lits" ) )) # Ptr  |-> (clause_lits_addr (c)))
   **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
   **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
   **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
+  **  ((( &( "v" ) )) # Int  |->_)
+  **  ((( &( "v" ) )) # Int  |->_)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "reasons" ) )) # Ptr  |->_)
+  **  ((( &( "levels" ) )) # Ptr  |->_)
   **  (solver_removable_frame_at s M trail_ptr lrm_wl )
-  **  ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
   **  ((( &( "l_True" ) )) # Char  |-> 1)
   **  ((( &( "true" ) )) # Int  |-> 1)
   **  ((( &( "false" ) )) # Int  |-> 0)
 |--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-) \/
-(
-forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) tags_scan 0) <> 0)) (PreH2 : (0 <= retval_2)) (PreH3 : (retval_2 < lrm_n)) (PreH4 : (minl <= UINT_MAX)) (PreH5 : (minl >= 0)) (PreH6 : (0 <= INT_MAX)) (PreH7 : (1 <= INT_MAX)) (PreH8 : (lrm_n <= INT_MAX)) (PreH9 : (top <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH12 : (v <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (0 >= INT_MIN)) (PreH15 : (1 >= INT_MIN)) (PreH16 : (lrm_n >= INT_MIN)) (PreH17 : (top >= INT_MIN)) (PreH18 : (l >= INT_MIN)) (PreH19 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH23 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH24 : (0 <= i)) (PreH25 : (i < ((@Zlength Z) (clause_words)))) (PreH26 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH27 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH28 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH29 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH30 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH31 : (i < retval)) (PreH32 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH33 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH34 : (lits = (clause_lits_addr (c)))) (PreH35 : (clause_lits_pointer c lits )) (PreH36 : ((c % ( 2 ) ) = 0)) (PreH37 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH38 : (msolver_seed_shadow M )) (PreH39 : ((2 * lrm_n ) <= INT_MAX)) (PreH40 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH41 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH42 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH43 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH44 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH45 : (1 <= i)) (PreH46 : (i <= ((@Zlength Z) (clause_words)))) (PreH47 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH48 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH49 : (Cnext = (lits_denote (clause_words)))),
-  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
-  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "l" ) )) # Int  |-> l)
-  **  ((( &( "minl" ) )) # UInt  |-> minl)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "top" ) )) # Int  |-> top)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
-  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
-  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
-  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
-  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
-  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") tagged_scan )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_scan )
-  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
-  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
-  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
-  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
-  **  ((( &( "j" ) )) # Int  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-).
-
-Definition solver_lit_removable_safety_wit_35_split_goal_1 :=
-forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) tags_scan 0) <> 0)) (PreH2 : (0 <= retval_2)) (PreH3 : (retval_2 < lrm_n)) (PreH4 : (minl <= UINT_MAX)) (PreH5 : (minl >= 0)) (PreH6 : (0 <= INT_MAX)) (PreH7 : (1 <= INT_MAX)) (PreH8 : (lrm_n <= INT_MAX)) (PreH9 : (top <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH12 : (v <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (0 >= INT_MIN)) (PreH15 : (1 >= INT_MIN)) (PreH16 : (lrm_n >= INT_MIN)) (PreH17 : (top >= INT_MIN)) (PreH18 : (l >= INT_MIN)) (PreH19 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH23 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH24 : (0 <= i)) (PreH25 : (i < ((@Zlength Z) (clause_words)))) (PreH26 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH27 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH28 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH29 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH30 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH31 : (i < retval)) (PreH32 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH33 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH34 : (lits = (clause_lits_addr (c)))) (PreH35 : (clause_lits_pointer c lits )) (PreH36 : ((c % ( 2 ) ) = 0)) (PreH37 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH38 : (msolver_seed_shadow M )) (PreH39 : ((2 * lrm_n ) <= INT_MAX)) (PreH40 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH41 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH42 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH43 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH44 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH45 : (1 <= i)) (PreH46 : (i <= ((@Zlength Z) (clause_words)))) (PreH47 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH48 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH49 : (Cnext = (lits_denote (clause_words)))),
-  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
-  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "l" ) )) # Int  |-> l)
-  **  ((( &( "minl" ) )) # UInt  |-> minl)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "top" ) )) # Int  |-> top)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
-  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
-  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
-  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
-  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
-  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") tagged_scan )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_scan )
-  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
-  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
-  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
-  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
-  **  ((( &( "j" ) )) # Int  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((i + 1 ) <= INT_MAX) ”
-.
-
-Definition solver_lit_removable_safety_wit_35_split_goal_2 :=
-forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) tags_scan 0) <> 0)) (PreH2 : (0 <= retval_2)) (PreH3 : (retval_2 < lrm_n)) (PreH4 : (minl <= UINT_MAX)) (PreH5 : (minl >= 0)) (PreH6 : (0 <= INT_MAX)) (PreH7 : (1 <= INT_MAX)) (PreH8 : (lrm_n <= INT_MAX)) (PreH9 : (top <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH12 : (v <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (0 >= INT_MIN)) (PreH15 : (1 >= INT_MIN)) (PreH16 : (lrm_n >= INT_MIN)) (PreH17 : (top >= INT_MIN)) (PreH18 : (l >= INT_MIN)) (PreH19 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH23 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH24 : (0 <= i)) (PreH25 : (i < ((@Zlength Z) (clause_words)))) (PreH26 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH27 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH28 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH29 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH30 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH31 : (i < retval)) (PreH32 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH33 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH34 : (lits = (clause_lits_addr (c)))) (PreH35 : (clause_lits_pointer c lits )) (PreH36 : ((c % ( 2 ) ) = 0)) (PreH37 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH38 : (msolver_seed_shadow M )) (PreH39 : ((2 * lrm_n ) <= INT_MAX)) (PreH40 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH41 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH42 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH43 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH44 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH45 : (1 <= i)) (PreH46 : (i <= ((@Zlength Z) (clause_words)))) (PreH47 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH48 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH49 : (Cnext = (lits_denote (clause_words)))),
-  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
-  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "l" ) )) # Int  |-> l)
-  **  ((( &( "minl" ) )) # UInt  |-> minl)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "top" ) )) # Int  |-> top)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
-  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
-  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
-  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
-  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
-  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") tagged_scan )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_scan )
-  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
-  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
-  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
-  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
-  **  ((( &( "j" ) )) # Int  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((INT_MIN) <= (i + 1 )) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_lit_removable_safety_wit_36 :=
 (
-forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) = 0)) (PreH2 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH3 : (0 <= retval_2)) (PreH4 : (retval_2 < lrm_n)) (PreH5 : (minl <= UINT_MAX)) (PreH6 : (minl >= 0)) (PreH7 : (0 <= INT_MAX)) (PreH8 : (1 <= INT_MAX)) (PreH9 : (lrm_n <= INT_MAX)) (PreH10 : (top <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH13 : (v <= INT_MAX)) (PreH14 : (i <= INT_MAX)) (PreH15 : (0 >= INT_MIN)) (PreH16 : (1 >= INT_MIN)) (PreH17 : (lrm_n >= INT_MIN)) (PreH18 : (top >= INT_MIN)) (PreH19 : (l >= INT_MIN)) (PreH20 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH24 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH25 : (0 <= i)) (PreH26 : (i < ((@Zlength Z) (clause_words)))) (PreH27 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH28 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH29 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH30 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH31 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH32 : (i < retval)) (PreH33 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH34 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH35 : (lits = (clause_lits_addr (c)))) (PreH36 : (clause_lits_pointer c lits )) (PreH37 : ((c % ( 2 ) ) = 0)) (PreH38 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH39 : (msolver_seed_shadow M )) (PreH40 : ((2 * lrm_n ) <= INT_MAX)) (PreH41 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH42 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH43 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH44 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH45 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH46 : (1 <= i)) (PreH47 : (i <= ((@Zlength Z) (clause_words)))) (PreH48 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH49 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH50 : (Cnext = (lits_denote (clause_words)))),
-  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
-  **  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z) (Cpush: clause) (retval_3: Z)  (PreH1 : (retval_3 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH2 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH3 : (msolver_seed_shadow M )) (PreH4 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH5 : (0 <= retval_2)) (PreH6 : (retval_2 < lrm_n)) (PreH7 : (((@Znth Z) (retval_2) (tags_scan) (0)) = 0)) (PreH8 : (((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) <> 0)) (PreH9 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH10 : (((@Zlength Z) (tagged_scan)) < lrm_n)) (PreH11 : (reason_target_wf lrm_n M retval_2 ((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) Cpush )) (PreH12 : ((Z.land (Z.shiftl 1 (Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) 31)) minl) <> 0)) (PreH13 : ((Znth (retval_2 - 0 ) (ms_reason_words (M)) 0) <> 0)) (PreH14 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) <> 0)) (PreH15 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH16 : (0 <= retval_2)) (PreH17 : (retval_2 < lrm_n)) (PreH18 : (minl <= UINT_MAX)) (PreH19 : (minl >= 0)) (PreH20 : (0 <= INT_MAX)) (PreH21 : (1 <= INT_MAX)) (PreH22 : (lrm_n <= INT_MAX)) (PreH23 : (top <= INT_MAX)) (PreH24 : (l <= INT_MAX)) (PreH25 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH26 : (v <= INT_MAX)) (PreH27 : (i <= INT_MAX)) (PreH28 : (0 >= INT_MIN)) (PreH29 : (1 >= INT_MIN)) (PreH30 : (lrm_n >= INT_MIN)) (PreH31 : (top >= INT_MIN)) (PreH32 : (l >= INT_MIN)) (PreH33 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH34 : (v >= INT_MIN)) (PreH35 : (i >= INT_MIN)) (PreH36 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH37 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH38 : (0 <= i)) (PreH39 : (i < ((@Zlength Z) (clause_words)))) (PreH40 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH41 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH42 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH43 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH44 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH45 : (i < retval)) (PreH46 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH47 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH48 : (lits = (clause_lits_addr (c)))) (PreH49 : (clause_lits_pointer c lits )) (PreH50 : ((c % ( 2 ) ) = 0)) (PreH51 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH52 : (msolver_seed_shadow M )) (PreH53 : ((2 * lrm_n ) <= INT_MAX)) (PreH54 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH55 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH56 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH57 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH58 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH59 : (1 <= i)) (PreH60 : (i <= ((@Zlength Z) (clause_words)))) (PreH61 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH62 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH63 : (Cnext = (lits_denote (clause_words)))),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) (tagged_scan) (((@cons Z) (retval_2) ((@nil Z))))) )
+  **  (CharArray.full tags_ptr lrm_n ((@replace_Znth Z) (retval_2) (1) (tags_scan)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") ((@app Z) (stack_scan) (((@cons Z) (retval_3) ((@nil Z))))) )
   **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "c" ) )) # Ptr  |-> c)
   **  ((( &( "v" ) )) # Int  |-> v)
@@ -1960,12 +3526,9 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
   **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
   **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
-  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
   **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
   **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
   **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") tagged_scan )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_scan )
   **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
   **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
   **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
@@ -1980,10 +3543,13 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 ) \/
 (
-forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) = 0)) (PreH2 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH3 : (0 <= retval_2)) (PreH4 : (retval_2 < lrm_n)) (PreH5 : (minl <= UINT_MAX)) (PreH6 : (minl >= 0)) (PreH7 : (0 <= INT_MAX)) (PreH8 : (1 <= INT_MAX)) (PreH9 : (lrm_n <= INT_MAX)) (PreH10 : (top <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH13 : (v <= INT_MAX)) (PreH14 : (i <= INT_MAX)) (PreH15 : (0 >= INT_MIN)) (PreH16 : (1 >= INT_MIN)) (PreH17 : (lrm_n >= INT_MIN)) (PreH18 : (top >= INT_MIN)) (PreH19 : (l >= INT_MIN)) (PreH20 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH24 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH25 : (0 <= i)) (PreH26 : (i < ((@Zlength Z) (clause_words)))) (PreH27 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH28 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH29 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH30 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH31 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH32 : (i < retval)) (PreH33 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH34 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH35 : (lits = (clause_lits_addr (c)))) (PreH36 : (clause_lits_pointer c lits )) (PreH37 : ((c % ( 2 ) ) = 0)) (PreH38 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH39 : (msolver_seed_shadow M )) (PreH40 : ((2 * lrm_n ) <= INT_MAX)) (PreH41 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH42 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH43 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH44 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH45 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH46 : (1 <= i)) (PreH47 : (i <= ((@Zlength Z) (clause_words)))) (PreH48 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH49 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH50 : (Cnext = (lits_denote (clause_words)))),
-  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
-  **  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z) (Cpush: clause) (retval_3: Z)  (PreH1 : (retval_3 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH2 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH3 : (msolver_seed_shadow M )) (PreH4 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH5 : (0 <= retval_2)) (PreH6 : (retval_2 < lrm_n)) (PreH7 : (((@Znth Z) (retval_2) (tags_scan) (0)) = 0)) (PreH8 : (((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) <> 0)) (PreH9 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH10 : (((@Zlength Z) (tagged_scan)) < lrm_n)) (PreH11 : (reason_target_wf lrm_n M retval_2 ((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) Cpush )) (PreH12 : ((Z.land (Z.shiftl 1 (Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) 31)) minl) <> 0)) (PreH13 : ((Znth (retval_2 - 0 ) (ms_reason_words (M)) 0) <> 0)) (PreH14 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) <> 0)) (PreH15 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH16 : (0 <= retval_2)) (PreH17 : (retval_2 < lrm_n)) (PreH18 : (minl <= UINT_MAX)) (PreH19 : (minl >= 0)) (PreH20 : (0 <= INT_MAX)) (PreH21 : (1 <= INT_MAX)) (PreH22 : (lrm_n <= INT_MAX)) (PreH23 : (top <= INT_MAX)) (PreH24 : (l <= INT_MAX)) (PreH25 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH26 : (v <= INT_MAX)) (PreH27 : (i <= INT_MAX)) (PreH28 : (0 >= INT_MIN)) (PreH29 : (1 >= INT_MIN)) (PreH30 : (lrm_n >= INT_MIN)) (PreH31 : (top >= INT_MIN)) (PreH32 : (l >= INT_MIN)) (PreH33 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH34 : (v >= INT_MIN)) (PreH35 : (i >= INT_MIN)) (PreH36 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH37 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH38 : (0 <= i)) (PreH39 : (i < ((@Zlength Z) (clause_words)))) (PreH40 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH41 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH42 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH43 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH44 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH45 : (i < retval)) (PreH46 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH47 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH48 : (lits = (clause_lits_addr (c)))) (PreH49 : (clause_lits_pointer c lits )) (PreH50 : ((c % ( 2 ) ) = 0)) (PreH51 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH52 : (msolver_seed_shadow M )) (PreH53 : ((2 * lrm_n ) <= INT_MAX)) (PreH54 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH55 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH56 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH57 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH58 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH59 : (1 <= i)) (PreH60 : (i <= ((@Zlength Z) (clause_words)))) (PreH61 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH62 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH63 : (Cnext = (lits_denote (clause_words)))),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) (tagged_scan) (((@cons Z) (retval_2) ((@nil Z))))) )
+  **  (CharArray.full tags_ptr lrm_n ((@replace_Znth Z) (retval_2) (1) (tags_scan)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") ((@app Z) (stack_scan) (((@cons Z) (retval_3) ((@nil Z))))) )
   **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "c" ) )) # Ptr  |-> c)
   **  ((( &( "v" ) )) # Int  |-> v)
@@ -2000,12 +3566,9 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
   **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
   **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
-  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
   **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
   **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
   **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") tagged_scan )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_scan )
   **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
   **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
   **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
@@ -2021,6 +3584,412 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
 ).
 
 Definition solver_lit_removable_safety_wit_36_split_goal_1 :=
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z) (Cpush: clause) (retval_3: Z)  (PreH1 : (retval_3 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH2 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH3 : (msolver_seed_shadow M )) (PreH4 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH5 : (0 <= retval_2)) (PreH6 : (retval_2 < lrm_n)) (PreH7 : (((@Znth Z) (retval_2) (tags_scan) (0)) = 0)) (PreH8 : (((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) <> 0)) (PreH9 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH10 : (((@Zlength Z) (tagged_scan)) < lrm_n)) (PreH11 : (reason_target_wf lrm_n M retval_2 ((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) Cpush )) (PreH12 : ((Z.land (Z.shiftl 1 (Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) 31)) minl) <> 0)) (PreH13 : ((Znth (retval_2 - 0 ) (ms_reason_words (M)) 0) <> 0)) (PreH14 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) <> 0)) (PreH15 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH16 : (0 <= retval_2)) (PreH17 : (retval_2 < lrm_n)) (PreH18 : (minl <= UINT_MAX)) (PreH19 : (minl >= 0)) (PreH20 : (0 <= INT_MAX)) (PreH21 : (1 <= INT_MAX)) (PreH22 : (lrm_n <= INT_MAX)) (PreH23 : (top <= INT_MAX)) (PreH24 : (l <= INT_MAX)) (PreH25 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH26 : (v <= INT_MAX)) (PreH27 : (i <= INT_MAX)) (PreH28 : (0 >= INT_MIN)) (PreH29 : (1 >= INT_MIN)) (PreH30 : (lrm_n >= INT_MIN)) (PreH31 : (top >= INT_MIN)) (PreH32 : (l >= INT_MIN)) (PreH33 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH34 : (v >= INT_MIN)) (PreH35 : (i >= INT_MIN)) (PreH36 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH37 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH38 : (0 <= i)) (PreH39 : (i < ((@Zlength Z) (clause_words)))) (PreH40 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH41 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH42 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH43 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH44 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH45 : (i < retval)) (PreH46 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH47 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH48 : (lits = (clause_lits_addr (c)))) (PreH49 : (clause_lits_pointer c lits )) (PreH50 : ((c % ( 2 ) ) = 0)) (PreH51 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH52 : (msolver_seed_shadow M )) (PreH53 : ((2 * lrm_n ) <= INT_MAX)) (PreH54 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH55 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH56 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH57 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH58 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH59 : (1 <= i)) (PreH60 : (i <= ((@Zlength Z) (clause_words)))) (PreH61 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH62 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH63 : (Cnext = (lits_denote (clause_words)))),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) (tagged_scan) (((@cons Z) (retval_2) ((@nil Z))))) )
+  **  (CharArray.full tags_ptr lrm_n ((@replace_Znth Z) (retval_2) (1) (tags_scan)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") ((@app Z) (stack_scan) (((@cons Z) (retval_3) ((@nil Z))))) )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "minl" ) )) # UInt  |-> minl)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
+  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
+  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
+  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
+  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
+  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
+  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
+  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+.
+
+Definition solver_lit_removable_safety_wit_36_split_goal_2 :=
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z) (Cpush: clause) (retval_3: Z)  (PreH1 : (retval_3 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH2 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH3 : (msolver_seed_shadow M )) (PreH4 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH5 : (0 <= retval_2)) (PreH6 : (retval_2 < lrm_n)) (PreH7 : (((@Znth Z) (retval_2) (tags_scan) (0)) = 0)) (PreH8 : (((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) <> 0)) (PreH9 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH10 : (((@Zlength Z) (tagged_scan)) < lrm_n)) (PreH11 : (reason_target_wf lrm_n M retval_2 ((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) Cpush )) (PreH12 : ((Z.land (Z.shiftl 1 (Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) 31)) minl) <> 0)) (PreH13 : ((Znth (retval_2 - 0 ) (ms_reason_words (M)) 0) <> 0)) (PreH14 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) <> 0)) (PreH15 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH16 : (0 <= retval_2)) (PreH17 : (retval_2 < lrm_n)) (PreH18 : (minl <= UINT_MAX)) (PreH19 : (minl >= 0)) (PreH20 : (0 <= INT_MAX)) (PreH21 : (1 <= INT_MAX)) (PreH22 : (lrm_n <= INT_MAX)) (PreH23 : (top <= INT_MAX)) (PreH24 : (l <= INT_MAX)) (PreH25 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH26 : (v <= INT_MAX)) (PreH27 : (i <= INT_MAX)) (PreH28 : (0 >= INT_MIN)) (PreH29 : (1 >= INT_MIN)) (PreH30 : (lrm_n >= INT_MIN)) (PreH31 : (top >= INT_MIN)) (PreH32 : (l >= INT_MIN)) (PreH33 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH34 : (v >= INT_MIN)) (PreH35 : (i >= INT_MIN)) (PreH36 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH37 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH38 : (0 <= i)) (PreH39 : (i < ((@Zlength Z) (clause_words)))) (PreH40 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH41 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH42 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH43 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH44 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH45 : (i < retval)) (PreH46 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH47 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH48 : (lits = (clause_lits_addr (c)))) (PreH49 : (clause_lits_pointer c lits )) (PreH50 : ((c % ( 2 ) ) = 0)) (PreH51 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH52 : (msolver_seed_shadow M )) (PreH53 : ((2 * lrm_n ) <= INT_MAX)) (PreH54 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH55 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH56 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH57 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH58 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH59 : (1 <= i)) (PreH60 : (i <= ((@Zlength Z) (clause_words)))) (PreH61 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH62 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH63 : (Cnext = (lits_denote (clause_words)))),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) (tagged_scan) (((@cons Z) (retval_2) ((@nil Z))))) )
+  **  (CharArray.full tags_ptr lrm_n ((@replace_Znth Z) (retval_2) (1) (tags_scan)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") ((@app Z) (stack_scan) (((@cons Z) (retval_3) ((@nil Z))))) )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "minl" ) )) # UInt  |-> minl)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
+  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
+  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
+  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
+  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
+  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
+  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
+  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_lit_removable_safety_wit_37 :=
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z) (Cpush: clause) (retval_3: Z)  (PreH1 : (retval_3 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH2 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH3 : (msolver_seed_shadow M )) (PreH4 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH5 : (0 <= retval_2)) (PreH6 : (retval_2 < lrm_n)) (PreH7 : (((@Znth Z) (retval_2) (tags_scan) (0)) = 0)) (PreH8 : (((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) <> 0)) (PreH9 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH10 : (((@Zlength Z) (tagged_scan)) < lrm_n)) (PreH11 : (reason_target_wf lrm_n M retval_2 ((@Znth Z) (retval_2) ((ms_reason_words (M))) (0)) Cpush )) (PreH12 : ((Z.land (Z.shiftl 1 (Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) 31)) minl) <> 0)) (PreH13 : ((Znth (retval_2 - 0 ) (ms_reason_words (M)) 0) <> 0)) (PreH14 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) <> 0)) (PreH15 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH16 : (0 <= retval_2)) (PreH17 : (retval_2 < lrm_n)) (PreH18 : (minl <= UINT_MAX)) (PreH19 : (minl >= 0)) (PreH20 : (0 <= INT_MAX)) (PreH21 : (1 <= INT_MAX)) (PreH22 : (lrm_n <= INT_MAX)) (PreH23 : (top <= INT_MAX)) (PreH24 : (l <= INT_MAX)) (PreH25 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH26 : (v <= INT_MAX)) (PreH27 : (i <= INT_MAX)) (PreH28 : (0 >= INT_MIN)) (PreH29 : (1 >= INT_MIN)) (PreH30 : (lrm_n >= INT_MIN)) (PreH31 : (top >= INT_MIN)) (PreH32 : (l >= INT_MIN)) (PreH33 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH34 : (v >= INT_MIN)) (PreH35 : (i >= INT_MIN)) (PreH36 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH37 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH38 : (0 <= i)) (PreH39 : (i < ((@Zlength Z) (clause_words)))) (PreH40 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH41 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH42 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH43 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH44 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH45 : (i < retval)) (PreH46 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH47 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH48 : (lits = (clause_lits_addr (c)))) (PreH49 : (clause_lits_pointer c lits )) (PreH50 : ((c % ( 2 ) ) = 0)) (PreH51 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH52 : (msolver_seed_shadow M )) (PreH53 : ((2 * lrm_n ) <= INT_MAX)) (PreH54 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH55 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH56 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH57 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH58 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH59 : (1 <= i)) (PreH60 : (i <= ((@Zlength Z) (clause_words)))) (PreH61 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH62 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH63 : (Cnext = (lits_denote (clause_words)))),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) (tagged_scan) (((@cons Z) (retval_2) ((@nil Z))))) )
+  **  (CharArray.full tags_ptr lrm_n ((@replace_Znth Z) (retval_2) (1) (tags_scan)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") ((@app Z) (stack_scan) (((@cons Z) (retval_3) ((@nil Z))))) )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "minl" ) )) # UInt  |-> minl)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
+  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
+  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
+  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
+  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
+  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
+  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
+  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_lit_removable_safety_wit_38 :=
+(
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) tags_scan 0) <> 0)) (PreH2 : (0 <= retval_2)) (PreH3 : (retval_2 < lrm_n)) (PreH4 : (minl <= UINT_MAX)) (PreH5 : (minl >= 0)) (PreH6 : (0 <= INT_MAX)) (PreH7 : (1 <= INT_MAX)) (PreH8 : (lrm_n <= INT_MAX)) (PreH9 : (top <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH12 : (v <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (0 >= INT_MIN)) (PreH15 : (1 >= INT_MIN)) (PreH16 : (lrm_n >= INT_MIN)) (PreH17 : (top >= INT_MIN)) (PreH18 : (l >= INT_MIN)) (PreH19 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH23 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH24 : (0 <= i)) (PreH25 : (i < ((@Zlength Z) (clause_words)))) (PreH26 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH27 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH28 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH29 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH30 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH31 : (i < retval)) (PreH32 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH33 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH34 : (lits = (clause_lits_addr (c)))) (PreH35 : (clause_lits_pointer c lits )) (PreH36 : ((c % ( 2 ) ) = 0)) (PreH37 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH38 : (msolver_seed_shadow M )) (PreH39 : ((2 * lrm_n ) <= INT_MAX)) (PreH40 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH41 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH42 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH43 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH44 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH45 : (1 <= i)) (PreH46 : (i <= ((@Zlength Z) (clause_words)))) (PreH47 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH48 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH49 : (Cnext = (lits_denote (clause_words)))),
+  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "minl" ) )) # UInt  |-> minl)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
+  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
+  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
+  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") tagged_scan )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_scan )
+  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
+  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
+  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
+  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+) \/
+(
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) tags_scan 0) <> 0)) (PreH2 : (0 <= retval_2)) (PreH3 : (retval_2 < lrm_n)) (PreH4 : (minl <= UINT_MAX)) (PreH5 : (minl >= 0)) (PreH6 : (0 <= INT_MAX)) (PreH7 : (1 <= INT_MAX)) (PreH8 : (lrm_n <= INT_MAX)) (PreH9 : (top <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH12 : (v <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (0 >= INT_MIN)) (PreH15 : (1 >= INT_MIN)) (PreH16 : (lrm_n >= INT_MIN)) (PreH17 : (top >= INT_MIN)) (PreH18 : (l >= INT_MIN)) (PreH19 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH23 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH24 : (0 <= i)) (PreH25 : (i < ((@Zlength Z) (clause_words)))) (PreH26 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH27 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH28 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH29 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH30 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH31 : (i < retval)) (PreH32 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH33 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH34 : (lits = (clause_lits_addr (c)))) (PreH35 : (clause_lits_pointer c lits )) (PreH36 : ((c % ( 2 ) ) = 0)) (PreH37 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH38 : (msolver_seed_shadow M )) (PreH39 : ((2 * lrm_n ) <= INT_MAX)) (PreH40 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH41 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH42 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH43 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH44 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH45 : (1 <= i)) (PreH46 : (i <= ((@Zlength Z) (clause_words)))) (PreH47 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH48 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH49 : (Cnext = (lits_denote (clause_words)))),
+  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "minl" ) )) # UInt  |-> minl)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
+  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
+  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
+  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") tagged_scan )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_scan )
+  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
+  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
+  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
+  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+).
+
+Definition solver_lit_removable_safety_wit_38_split_goal_1 :=
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) tags_scan 0) <> 0)) (PreH2 : (0 <= retval_2)) (PreH3 : (retval_2 < lrm_n)) (PreH4 : (minl <= UINT_MAX)) (PreH5 : (minl >= 0)) (PreH6 : (0 <= INT_MAX)) (PreH7 : (1 <= INT_MAX)) (PreH8 : (lrm_n <= INT_MAX)) (PreH9 : (top <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH12 : (v <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (0 >= INT_MIN)) (PreH15 : (1 >= INT_MIN)) (PreH16 : (lrm_n >= INT_MIN)) (PreH17 : (top >= INT_MIN)) (PreH18 : (l >= INT_MIN)) (PreH19 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH23 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH24 : (0 <= i)) (PreH25 : (i < ((@Zlength Z) (clause_words)))) (PreH26 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH27 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH28 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH29 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH30 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH31 : (i < retval)) (PreH32 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH33 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH34 : (lits = (clause_lits_addr (c)))) (PreH35 : (clause_lits_pointer c lits )) (PreH36 : ((c % ( 2 ) ) = 0)) (PreH37 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH38 : (msolver_seed_shadow M )) (PreH39 : ((2 * lrm_n ) <= INT_MAX)) (PreH40 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH41 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH42 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH43 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH44 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH45 : (1 <= i)) (PreH46 : (i <= ((@Zlength Z) (clause_words)))) (PreH47 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH48 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH49 : (Cnext = (lits_denote (clause_words)))),
+  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "minl" ) )) # UInt  |-> minl)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
+  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
+  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
+  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") tagged_scan )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_scan )
+  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
+  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
+  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
+  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+.
+
+Definition solver_lit_removable_safety_wit_38_split_goal_2 :=
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) tags_scan 0) <> 0)) (PreH2 : (0 <= retval_2)) (PreH3 : (retval_2 < lrm_n)) (PreH4 : (minl <= UINT_MAX)) (PreH5 : (minl >= 0)) (PreH6 : (0 <= INT_MAX)) (PreH7 : (1 <= INT_MAX)) (PreH8 : (lrm_n <= INT_MAX)) (PreH9 : (top <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH12 : (v <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (0 >= INT_MIN)) (PreH15 : (1 >= INT_MIN)) (PreH16 : (lrm_n >= INT_MIN)) (PreH17 : (top >= INT_MIN)) (PreH18 : (l >= INT_MIN)) (PreH19 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH23 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH24 : (0 <= i)) (PreH25 : (i < ((@Zlength Z) (clause_words)))) (PreH26 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH27 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH28 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH29 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH30 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH31 : (i < retval)) (PreH32 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH33 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH34 : (lits = (clause_lits_addr (c)))) (PreH35 : (clause_lits_pointer c lits )) (PreH36 : ((c % ( 2 ) ) = 0)) (PreH37 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH38 : (msolver_seed_shadow M )) (PreH39 : ((2 * lrm_n ) <= INT_MAX)) (PreH40 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH41 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH42 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH43 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH44 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH45 : (1 <= i)) (PreH46 : (i <= ((@Zlength Z) (clause_words)))) (PreH47 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH48 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH49 : (Cnext = (lits_denote (clause_words)))),
+  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "minl" ) )) # UInt  |-> minl)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
+  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
+  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
+  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") tagged_scan )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_scan )
+  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
+  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
+  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
+  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_lit_removable_safety_wit_39 :=
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) tags_scan 0) <> 0)) (PreH2 : (0 <= retval_2)) (PreH3 : (retval_2 < lrm_n)) (PreH4 : (minl <= UINT_MAX)) (PreH5 : (minl >= 0)) (PreH6 : (0 <= INT_MAX)) (PreH7 : (1 <= INT_MAX)) (PreH8 : (lrm_n <= INT_MAX)) (PreH9 : (top <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH12 : (v <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (0 >= INT_MIN)) (PreH15 : (1 >= INT_MIN)) (PreH16 : (lrm_n >= INT_MIN)) (PreH17 : (top >= INT_MIN)) (PreH18 : (l >= INT_MIN)) (PreH19 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH20 : (v >= INT_MIN)) (PreH21 : (i >= INT_MIN)) (PreH22 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH23 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH24 : (0 <= i)) (PreH25 : (i < ((@Zlength Z) (clause_words)))) (PreH26 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH27 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH28 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH29 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH30 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH31 : (i < retval)) (PreH32 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH33 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH34 : (lits = (clause_lits_addr (c)))) (PreH35 : (clause_lits_pointer c lits )) (PreH36 : ((c % ( 2 ) ) = 0)) (PreH37 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH38 : (msolver_seed_shadow M )) (PreH39 : ((2 * lrm_n ) <= INT_MAX)) (PreH40 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH41 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH42 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH43 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH44 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH45 : (1 <= i)) (PreH46 : (i <= ((@Zlength Z) (clause_words)))) (PreH47 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH48 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH49 : (Cnext = (lits_denote (clause_words)))),
+  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "minl" ) )) # UInt  |-> minl)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
+  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
+  **  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
+  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") tagged_scan )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_scan )
+  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
+  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
+  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
+  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_lit_removable_safety_wit_40 :=
+(
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) = 0)) (PreH2 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH3 : (0 <= retval_2)) (PreH4 : (retval_2 < lrm_n)) (PreH5 : (minl <= UINT_MAX)) (PreH6 : (minl >= 0)) (PreH7 : (0 <= INT_MAX)) (PreH8 : (1 <= INT_MAX)) (PreH9 : (lrm_n <= INT_MAX)) (PreH10 : (top <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH13 : (v <= INT_MAX)) (PreH14 : (i <= INT_MAX)) (PreH15 : (0 >= INT_MIN)) (PreH16 : (1 >= INT_MIN)) (PreH17 : (lrm_n >= INT_MIN)) (PreH18 : (top >= INT_MIN)) (PreH19 : (l >= INT_MIN)) (PreH20 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH24 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH25 : (0 <= i)) (PreH26 : (i < ((@Zlength Z) (clause_words)))) (PreH27 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH28 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH29 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH30 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH31 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH32 : (i < retval)) (PreH33 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH34 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH35 : (lits = (clause_lits_addr (c)))) (PreH36 : (clause_lits_pointer c lits )) (PreH37 : ((c % ( 2 ) ) = 0)) (PreH38 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH39 : (msolver_seed_shadow M )) (PreH40 : ((2 * lrm_n ) <= INT_MAX)) (PreH41 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH42 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH43 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH44 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH45 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH46 : (1 <= i)) (PreH47 : (i <= ((@Zlength Z) (clause_words)))) (PreH48 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH49 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH50 : (Cnext = (lits_denote (clause_words)))),
+  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "minl" ) )) # UInt  |-> minl)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
+  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
+  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
+  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") tagged_scan )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_scan )
+  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
+  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
+  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
+  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+) \/
+(
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) = 0)) (PreH2 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH3 : (0 <= retval_2)) (PreH4 : (retval_2 < lrm_n)) (PreH5 : (minl <= UINT_MAX)) (PreH6 : (minl >= 0)) (PreH7 : (0 <= INT_MAX)) (PreH8 : (1 <= INT_MAX)) (PreH9 : (lrm_n <= INT_MAX)) (PreH10 : (top <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH13 : (v <= INT_MAX)) (PreH14 : (i <= INT_MAX)) (PreH15 : (0 >= INT_MIN)) (PreH16 : (1 >= INT_MIN)) (PreH17 : (lrm_n >= INT_MIN)) (PreH18 : (top >= INT_MIN)) (PreH19 : (l >= INT_MIN)) (PreH20 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH24 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH25 : (0 <= i)) (PreH26 : (i < ((@Zlength Z) (clause_words)))) (PreH27 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH28 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH29 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH30 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH31 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH32 : (i < retval)) (PreH33 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH34 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH35 : (lits = (clause_lits_addr (c)))) (PreH36 : (clause_lits_pointer c lits )) (PreH37 : ((c % ( 2 ) ) = 0)) (PreH38 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH39 : (msolver_seed_shadow M )) (PreH40 : ((2 * lrm_n ) <= INT_MAX)) (PreH41 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH42 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH43 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH44 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH45 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH46 : (1 <= i)) (PreH47 : (i <= ((@Zlength Z) (clause_words)))) (PreH48 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH49 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH50 : (Cnext = (lits_denote (clause_words)))),
+  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "minl" ) )) # UInt  |-> minl)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
+  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
+  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
+  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") tagged_scan )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_scan )
+  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
+  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
+  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
+  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((i + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+).
+
+Definition solver_lit_removable_safety_wit_40_split_goal_1 :=
 forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) = 0)) (PreH2 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH3 : (0 <= retval_2)) (PreH4 : (retval_2 < lrm_n)) (PreH5 : (minl <= UINT_MAX)) (PreH6 : (minl >= 0)) (PreH7 : (0 <= INT_MAX)) (PreH8 : (1 <= INT_MAX)) (PreH9 : (lrm_n <= INT_MAX)) (PreH10 : (top <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH13 : (v <= INT_MAX)) (PreH14 : (i <= INT_MAX)) (PreH15 : (0 >= INT_MIN)) (PreH16 : (1 >= INT_MIN)) (PreH17 : (lrm_n >= INT_MIN)) (PreH18 : (top >= INT_MIN)) (PreH19 : (l >= INT_MIN)) (PreH20 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH24 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH25 : (0 <= i)) (PreH26 : (i < ((@Zlength Z) (clause_words)))) (PreH27 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH28 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH29 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH30 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH31 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH32 : (i < retval)) (PreH33 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH34 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH35 : (lits = (clause_lits_addr (c)))) (PreH36 : (clause_lits_pointer c lits )) (PreH37 : ((c % ( 2 ) ) = 0)) (PreH38 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH39 : (msolver_seed_shadow M )) (PreH40 : ((2 * lrm_n ) <= INT_MAX)) (PreH41 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH42 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH43 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH44 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH45 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH46 : (1 <= i)) (PreH47 : (i <= ((@Zlength Z) (clause_words)))) (PreH48 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH49 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH50 : (Cnext = (lits_denote (clause_words)))),
   (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
   **  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
@@ -2060,7 +4029,7 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   “ ((i + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_lit_removable_safety_wit_36_split_goal_2 :=
+Definition solver_lit_removable_safety_wit_40_split_goal_2 :=
 forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) = 0)) (PreH2 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH3 : (0 <= retval_2)) (PreH4 : (retval_2 < lrm_n)) (PreH5 : (minl <= UINT_MAX)) (PreH6 : (minl >= 0)) (PreH7 : (0 <= INT_MAX)) (PreH8 : (1 <= INT_MAX)) (PreH9 : (lrm_n <= INT_MAX)) (PreH10 : (top <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH13 : (v <= INT_MAX)) (PreH14 : (i <= INT_MAX)) (PreH15 : (0 >= INT_MIN)) (PreH16 : (1 >= INT_MIN)) (PreH17 : (lrm_n >= INT_MIN)) (PreH18 : (top >= INT_MIN)) (PreH19 : (l >= INT_MIN)) (PreH20 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH24 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH25 : (0 <= i)) (PreH26 : (i < ((@Zlength Z) (clause_words)))) (PreH27 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH28 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH29 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH30 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH31 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH32 : (i < retval)) (PreH33 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH34 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH35 : (lits = (clause_lits_addr (c)))) (PreH36 : (clause_lits_pointer c lits )) (PreH37 : ((c % ( 2 ) ) = 0)) (PreH38 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH39 : (msolver_seed_shadow M )) (PreH40 : ((2 * lrm_n ) <= INT_MAX)) (PreH41 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH42 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH43 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH44 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH45 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH46 : (1 <= i)) (PreH47 : (i <= ((@Zlength Z) (clause_words)))) (PreH48 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH49 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH50 : (Cnext = (lits_denote (clause_words)))),
   (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
   **  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
@@ -2098,6 +4067,47 @@ forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z)
   **  ((( &( "false" ) )) # Int  |-> 0)
 |--
   “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_lit_removable_safety_wit_41 :=
+forall (reasons_ptr: Z) (levels_ptr: Z) (trail_ptr: Z) (tags_ptr: Z) (lrm_wl: Z) (lrm_n: Z) (lrm_F: cnf) (lrm_A_arr: (@list literal)) (lrm_K: solver_propagation_context) (M: msolver) (lrm_focus: Z) (s: Z) (l: Z) (minl: Z) (Cnext: clause) (is_learnt_now: bool) (clause_words: (@list Z)) (tags_scan: (@list Z)) (tagged_scan: (@list Z)) (stack_scan: (@list Z)) (done_scan: (@list Z)) (top: Z) (lits: Z) (c: Z) (v: Z) (i: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (M)))) 0) = 0)) (PreH2 : ((Znth (retval_2 - 0 ) tags_scan 0) = 0)) (PreH3 : (0 <= retval_2)) (PreH4 : (retval_2 < lrm_n)) (PreH5 : (minl <= UINT_MAX)) (PreH6 : (minl >= 0)) (PreH7 : (0 <= INT_MAX)) (PreH8 : (1 <= INT_MAX)) (PreH9 : (lrm_n <= INT_MAX)) (PreH10 : (top <= INT_MAX)) (PreH11 : (l <= INT_MAX)) (PreH12 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) <= INT_MAX)) (PreH13 : (v <= INT_MAX)) (PreH14 : (i <= INT_MAX)) (PreH15 : (0 >= INT_MIN)) (PreH16 : (1 >= INT_MIN)) (PreH17 : (lrm_n >= INT_MIN)) (PreH18 : (top >= INT_MIN)) (PreH19 : (l >= INT_MIN)) (PreH20 : ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) >= INT_MIN)) (PreH21 : (v >= INT_MIN)) (PreH22 : (i >= INT_MIN)) (PreH23 : (retval_2 = (lit_var_c ((Znth (i - 0 ) clause_words 0))))) (PreH24 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH25 : (0 <= i)) (PreH26 : (i < ((@Zlength Z) (clause_words)))) (PreH27 : (0 <= (lit_var_c (((@Znth Z) (i) (clause_words) (0)))))) (PreH28 : ((lit_var_c (((@Znth Z) (i) (clause_words) (0)))) < lrm_n)) (PreH29 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH30 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH31 : (((@Zlength Z) (stack_scan)) < lrm_n)) (PreH32 : (i < retval)) (PreH33 : (retval = ((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ))) (PreH34 : (top = ((@Zlength Z) ((ms_tagged (M)))))) (PreH35 : (lits = (clause_lits_addr (c)))) (PreH36 : (clause_lits_pointer c lits )) (PreH37 : ((c % ( 2 ) ) = 0)) (PreH38 : (analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M lrm_focus )) (PreH39 : (msolver_seed_shadow M )) (PreH40 : ((2 * lrm_n ) <= INT_MAX)) (PreH41 : (analysis_tags_exact lrm_n (ms_tags (M)) (ms_tagged (M)) )) (PreH42 : (analysis_tags_exact lrm_n tags_scan tagged_scan )) (PreH43 : ((@incl Z) ((@cons Z) (v) (stack_scan)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (M)))))) )) (PreH44 : ((@In Z) (lit_var_c (l)) (ms_tagged (M)) )) (PreH45 : (removable_reason_scan_inv lrm_n M l minl (ms_tagged (M)) done_scan stack_scan tags_scan tagged_scan Cnext v c i )) (PreH46 : (1 <= i)) (PreH47 : (i <= ((@Zlength Z) (clause_words)))) (PreH48 : ((@Forall Z) (lit_wf_c (lrm_n)) clause_words )) (PreH49 : (((clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))) ÷ 2 ) = ((@Zlength Z) (clause_words)))) (PreH50 : (Cnext = (lits_denote (clause_words)))),
+  (IntArray.seg levels_ptr 0 lrm_n (mt_levels ((ms_core (M)))) )
+  **  (CharArray.seg tags_ptr 0 lrm_n tags_scan )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words)) clause_words )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt_now) (((@Zlength Z) (clause_words)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "minl" ) )) # UInt  |-> minl)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_ptr)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "top" ) )) # Int  |-> top)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> lrm_n)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_ptr)
+  **  (PtrArray.seg reasons_ptr 0 lrm_n (ms_reason_words (M)) )
+  **  (solver_ptr_tail reasons_ptr lrm_n (ms_cap (M)) )
+  **  (solver_int_tail levels_ptr lrm_n (ms_cap (M)) )
+  **  (solver_char_tail tags_ptr lrm_n (ms_cap (M)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") tagged_scan )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "stack") stack_scan )
+  **  (activity_state c is_learnt_now ((@Zlength Z) (clause_words)) )
+  **  (clause_db_pair_remainder (ms_prob (M)) (ms_learnt (M)) c is_learnt_now clause_words )
+  **  (binary_scratch_rep (ms_binary (M)) (ms_binary_lits (M)) )
+  **  (solver_removable_frame_at s M trail_ptr lrm_wl )
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_lit_removable_entail_wit_1 :=
@@ -14976,25 +16986,46 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((INT_MIN) <= (cnt + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_14_learnt :=
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (words: (@list Z)) (Mact: msolver) (activity_ptr_clause: Z) (orderpos_ptr_clause: Z) (is_learnt2: bool) (clause_words2: (@list Z)) (c: Z) (p: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z)  (PreH1 : (p = (-2))) (PreH2 : (retval = (clause_lits_addr (c)))) (PreH3 : (msolver_seed_shadow Mact )) (PreH4 : ((2 * anz_n ) <= INT_MAX)) (PreH5 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mact anz_focus phase c Ccur words cnt ind p )) (PreH6 : ((is_tag (c)) = msat_false)) (PreH7 : (Ccur = (lits_denote (clause_words2)))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH9 : (analysis_core_equiv M Mact )) (PreH10 : (analysis_core_equiv Mcur Mact )) (PreH11 : (msolver_seed_shadow Mact )) (PreH12 : ((2 * anz_n ) <= INT_MAX)) (PreH13 : ((is_tag (c)) = msat_false)) (PreH14 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mact anz_focus phase c Ccur words cnt ind p )) (PreH15 : ((ms_qtail (Mact)) = (ms_qtail (Mcur)))) (PreH16 : ((ms_cap (Mact)) = (ms_cap (Mcur)))),
-  ((( &( "p" ) )) # Int  |-> p)
+Definition solver_analyze_safety_wit_14 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (words: (@list Z)) (activity_ptr_loop: Z) (orderpos_ptr_loop: Z) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (tags_now: (@list Z)) (c: Z) (p: Z) (ind: Z) (cnt: Z) (reasons_loop: Z) (trail_loop: Z) (tags_loop: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (retval_9: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (heap_now: (@list Z)) (orderpos_now: (@list Z)) (activity_now: (@list fp64)) (var_inc_now: fp64) (retval_10: Z) (retval_11: Z)  (PreH1 : ((Znth (retval_10 - 0 ) (mt_levels ((ms_core (Mcur)))) 0) = retval_11)) (PreH2 : (retval_11 = ((@Zlength Z) ((mt_lim ((ms_core (Mcur)))))))) (PreH3 : (((mt_lim ((ms_core (Mcur)))) = z_nil) -> (retval_11 = 0))) (PreH4 : (retval_10 = (lit_var_c ((tag_lit (c)))))) (PreH5 : ((level_of ((msolver_view (anz_n) (Mcur))) ((lit_var_c ((tag_lit (c)))))) = ((@Some Z) ((current_level ((msolver_view (anz_n) (Mcur)))))))) (PreH6 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mcur anz_focus )) (PreH7 : ((Znth ((lit_var_c ((tag_lit (c)))) - 0 ) (mt_levels ((ms_core (Mcur)))) 0) = ((@Zlength Z) ((mt_lim ((ms_core (Mcur)))))))) (PreH8 : (tags_now = ((@replace_Znth Z) ((lit_var_c ((tag_lit (c))))) (1) ((ms_tags (Mcur)))))) (PreH9 : (((@Zlength Z) (tags_now)) = anz_n)) (PreH10 : (order_heap_wf anz_n heap_now orderpos_now )) (PreH11 : ((@Permutation Z) (ms_order (Mcur)) heap_now )) (PreH12 : (((@Zlength fp64) (activity_now)) = anz_n)) (PreH13 : (((@Zlength Z) (orderpos_now)) = anz_n)) (PreH14 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH15 : ((@Permutation Z) (ms_order (Mcur)) heap1 )) (PreH16 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mcur))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH17 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mcur))) ((-1))) = (-1))))) (PreH18 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH19 : (retval_9 = (lit_var_c ((tag_lit (c)))))) (PreH20 : (retval_8 = (lit_var_c ((tag_lit (c)))))) (PreH21 : (retval_7 = (lit_var_c ((tag_lit (c)))))) (PreH22 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mcur anz_focus phase c Ccur words cnt ind p )) (PreH23 : (0 <= (lit_var_c ((tag_lit (c)))))) (PreH24 : ((lit_var_c ((tag_lit (c)))) < anz_n)) (PreH25 : (((@Znth Z) ((lit_var_c ((tag_lit (c))))) ((ms_tags (Mcur))) (0)) = 0)) (PreH26 : (((@Zlength Z) ((ms_tagged (Mcur)))) < anz_n)) (PreH27 : ((2 * anz_n ) <= INT_MAX)) (PreH28 : ((Znth (retval_6 - 0 ) (mt_levels ((ms_core (Mcur)))) 0) > 0)) (PreH29 : (retval_6 = (lit_var_c ((tag_lit (c)))))) (PreH30 : ((Znth retval_5 (ms_tags (Mcur)) 0) = 0)) (PreH31 : (retval_5 = (lit_var_c ((tag_lit (c)))))) (PreH32 : (retval_4 < anz_n)) (PreH33 : (retval_4 = (lit_var_c ((tag_lit (c)))))) (PreH34 : (retval_3 >= 0)) (PreH35 : (retval_3 = (lit_var_c ((tag_lit (c)))))) (PreH36 : (reason_target_wf anz_n Mcur x c Ccur )) (PreH37 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mcur anz_focus )) (PreH38 : ((is_tag (c)) = msat_true)) (PreH39 : (0 <= (lit_var_c ((tag_lit (c)))))) (PreH40 : ((lit_var_c ((tag_lit (c)))) < anz_n)) (PreH41 : ((level_of ((msolver_view (anz_n) (Mcur))) ((lit_var_c ((tag_lit (c)))))) = ((@Some Z) ((current_level ((msolver_view (anz_n) (Mcur)))))))) (PreH42 : (retval_2 = (tag_lit (c)))) (PreH43 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mcur anz_focus phase c Ccur words cnt ind p )) (PreH44 : (phase = AnalyzeSelected)) (PreH45 : ((@In Z) x S0 )) (PreH46 : ((cnt + 1 ) = ((@Zlength Z) (S0)))) (PreH47 : (0 < cnt)) (PreH48 : ((level_of ((msolver_view (anz_n) (Mcur))) (x)) = ((@Some Z) ((current_level ((msolver_view (anz_n) (Mcur)))))))) (PreH49 : (c = ((@Znth Z) (x) ((ms_reason_words (Mcur))) (0)))) (PreH50 : (reason_target_wf anz_n Mcur x c Ccur )) (PreH51 : (analyze_inv anz_F (msolver_view (anz_n) (Mcur)) S0 R0 learnt0 )) (PreH52 : ((lits_denote (((@tl Z) (words)))) = learnt0)) (PreH53 : ((@Permutation Z) (ms_tagged (Mcur)) (analyze_tags (S0) (R0) (learnt0)) )) (PreH54 : (clause_is_lit_result c retval )) (PreH55 : (retval = 1)) (PreH56 : ((is_tag (c)) = msat_true)) (PreH57 : (c <> 0)) (PreH58 : (solver_shape Mcur )) (PreH59 : ((ms_size (Mcur)) = anz_n)) (PreH60 : (analysis_core_equiv M Mcur )) (PreH61 : (msolver_seed_shadow Mcur )) (PreH62 : (c <> 0)) (PreH63 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mcur anz_focus phase c Ccur words cnt ind p )) (PreH64 : ((ms_root_level (Mcur)) < ((@Zlength Z) ((mt_lim ((ms_core (Mcur)))))))) (PreH65 : ((2 * anz_n ) <= INT_MAX)) (PreH66 : (analysis_core_equiv M Mcur )) (PreH67 : (msolver_seed_shadow Mcur )) (PreH68 : (c <> 0)) (PreH69 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mcur anz_focus phase c Ccur words cnt ind p )) (PreH70 : ((ms_root_level (Mcur)) < ((@Zlength Z) ((mt_lim ((ms_core (Mcur)))))))) (PreH71 : ((2 * anz_n ) <= INT_MAX)) (PreH72 : (retval <> 0)),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mcur)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mcur)))) )
+  **  ((( &( "q" ) )) # Int  |-> (tag_lit (c)))
+  **  ((( &( "tags" ) )) # Ptr  |-> tags_loop)
+  **  (CharArray.full tags_loop anz_n tags_now )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_loop)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_loop)
+  **  (IntArray.seg orderpos_ptr_loop 0 anz_n orderpos_now )
+  **  (DoubleArray.seg activity_ptr_loop 0 anz_n activity_now )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap_now )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc_now)
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mcur))) (((@cons Z) (retval_8) ((@nil Z))))) )
+  **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ind" ) )) # Int  |-> ind)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags)
-  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  (solver_analyze_frame s Mcur anz_wl )
+  **  (solver_analyze_inert_at s Mcur anz_n activity_ptr_loop orderpos_ptr_loop reasons_loop levels_ptr trail_loop tags_loop )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mcur)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mcur)))) )
+  **  (IntArray.seg trail_loop 0 (ms_qtail (Mcur)) (mt_trail ((ms_core (Mcur)))) )
+  **  (PtrArray.seg reasons_loop 0 anz_n (ms_reason_words (Mcur)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags_loop)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail_loop)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons_loop)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mcur)))
+  **  ((( &( "trail" ) )) # Ptr  |-> trail_loop)
   **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  (solver_analyze_open_at s Mact anz_n activity_ptr_clause orderpos_ptr_clause reasons levels_ptr trail tags anz_wl )
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
-  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
-  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words2)) clause_words2 )
-  **  (analysis_clause_remainder Mact c is_learnt2 clause_words2 )
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons_loop)
+  **  (clause_db_rep (ms_prob (Mcur)) )
+  **  (clause_db_rep (ms_learnt (Mcur)) )
+  **  (binary_scratch_rep (ms_binary (Mcur)) (ms_binary_lits (Mcur)) )
   **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
   **  (Veci.rep learnt words )
-  **  ((( &( "lits" ) )) # Ptr  |-> retval)
+  **  ((( &( "lits" ) )) # Ptr  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "minl" ) )) # UInt  |->_)
@@ -15005,44 +17036,11 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   **  ((( &( "true" ) )) # Int  |-> 1)
   **  ((( &( "false" ) )) # Int  |-> 0)
 |--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_analyze_safety_wit_15_learnt :=
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (words: (@list Z)) (Mact: msolver) (activity_ptr_clause: Z) (orderpos_ptr_clause: Z) (is_learnt2: bool) (clause_words2: (@list Z)) (c: Z) (p: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z)  (PreH1 : (p <> (-2))) (PreH2 : (retval = (clause_lits_addr (c)))) (PreH3 : (msolver_seed_shadow Mact )) (PreH4 : ((2 * anz_n ) <= INT_MAX)) (PreH5 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mact anz_focus phase c Ccur words cnt ind p )) (PreH6 : ((is_tag (c)) = msat_false)) (PreH7 : (Ccur = (lits_denote (clause_words2)))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH9 : (analysis_core_equiv M Mact )) (PreH10 : (analysis_core_equiv Mcur Mact )) (PreH11 : (msolver_seed_shadow Mact )) (PreH12 : ((2 * anz_n ) <= INT_MAX)) (PreH13 : ((is_tag (c)) = msat_false)) (PreH14 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mact anz_focus phase c Ccur words cnt ind p )) (PreH15 : ((ms_qtail (Mact)) = (ms_qtail (Mcur)))) (PreH16 : ((ms_cap (Mact)) = (ms_cap (Mcur)))),
-  ((( &( "p" ) )) # Int  |-> p)
-  **  ((( &( "ind" ) )) # Int  |-> ind)
-  **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags)
-  **  ((( &( "trail" ) )) # Ptr  |-> trail)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  (solver_analyze_open_at s Mact anz_n activity_ptr_clause orderpos_ptr_clause reasons levels_ptr trail tags anz_wl )
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
-  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
-  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words2)) clause_words2 )
-  **  (analysis_clause_remainder Mact c is_learnt2 clause_words2 )
-  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
-  **  (Veci.rep learnt words )
-  **  ((( &( "lits" ) )) # Ptr  |-> retval)
-  **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "j" ) )) # Int  |->_)
-  **  ((( &( "minl" ) )) # UInt  |->_)
-  **  ((( &( "tagged" ) )) # Ptr  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition solver_analyze_safety_wit_16 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (words: (@list Z)) (Mact: msolver) (activity_ptr_clause: Z) (orderpos_ptr_clause: Z) (is_learnt2: bool) (clause_words2: (@list Z)) (c: Z) (p: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z)  (PreH1 : (p = (-2))) (PreH2 : (retval = (clause_lits_addr (c)))) (PreH3 : (msolver_seed_shadow Mact )) (PreH4 : ((2 * anz_n ) <= INT_MAX)) (PreH5 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mact anz_focus phase c Ccur words cnt ind p )) (PreH6 : ((is_tag (c)) = msat_false)) (PreH7 : (Ccur = (lits_denote (clause_words2)))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH9 : (analysis_core_equiv M Mact )) (PreH10 : (analysis_core_equiv Mcur Mact )) (PreH11 : (msolver_seed_shadow Mact )) (PreH12 : ((2 * anz_n ) <= INT_MAX)) (PreH13 : ((is_tag (c)) = msat_false)) (PreH14 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mact anz_focus phase c Ccur words cnt ind p )) (PreH15 : ((ms_qtail (Mact)) = (ms_qtail (Mcur)))) (PreH16 : ((ms_cap (Mact)) = (ms_cap (Mcur)))),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ind" ) )) # Int  |-> ind)
@@ -15075,7 +17073,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_17 :=
+Definition solver_analyze_safety_wit_16_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (words: (@list Z)) (Mact: msolver) (activity_ptr_clause: Z) (orderpos_ptr_clause: Z) (is_learnt2: bool) (clause_words2: (@list Z)) (c: Z) (p: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z)  (PreH1 : (p <> (-2))) (PreH2 : (retval = (clause_lits_addr (c)))) (PreH3 : (msolver_seed_shadow Mact )) (PreH4 : ((2 * anz_n ) <= INT_MAX)) (PreH5 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mact anz_focus phase c Ccur words cnt ind p )) (PreH6 : ((is_tag (c)) = msat_false)) (PreH7 : (Ccur = (lits_denote (clause_words2)))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH9 : (analysis_core_equiv M Mact )) (PreH10 : (analysis_core_equiv Mcur Mact )) (PreH11 : (msolver_seed_shadow Mact )) (PreH12 : ((2 * anz_n ) <= INT_MAX)) (PreH13 : ((is_tag (c)) = msat_false)) (PreH14 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mact anz_focus phase c Ccur words cnt ind p )) (PreH15 : ((ms_qtail (Mact)) = (ms_qtail (Mcur)))) (PreH16 : ((ms_cap (Mact)) = (ms_cap (Mcur)))),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "ind" ) )) # Int  |-> ind)
@@ -15108,7 +17106,73 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_analyze_safety_wit_18_learnt :=
+Definition solver_analyze_safety_wit_17 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (words: (@list Z)) (Mact: msolver) (activity_ptr_clause: Z) (orderpos_ptr_clause: Z) (is_learnt2: bool) (clause_words2: (@list Z)) (c: Z) (p: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z)  (PreH1 : (p = (-2))) (PreH2 : (retval = (clause_lits_addr (c)))) (PreH3 : (msolver_seed_shadow Mact )) (PreH4 : ((2 * anz_n ) <= INT_MAX)) (PreH5 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mact anz_focus phase c Ccur words cnt ind p )) (PreH6 : ((is_tag (c)) = msat_false)) (PreH7 : (Ccur = (lits_denote (clause_words2)))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH9 : (analysis_core_equiv M Mact )) (PreH10 : (analysis_core_equiv Mcur Mact )) (PreH11 : (msolver_seed_shadow Mact )) (PreH12 : ((2 * anz_n ) <= INT_MAX)) (PreH13 : ((is_tag (c)) = msat_false)) (PreH14 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mact anz_focus phase c Ccur words cnt ind p )) (PreH15 : ((ms_qtail (Mact)) = (ms_qtail (Mcur)))) (PreH16 : ((ms_cap (Mact)) = (ms_cap (Mcur)))),
+  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  (solver_analyze_open_at s Mact anz_n activity_ptr_clause orderpos_ptr_clause reasons levels_ptr trail tags anz_wl )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (analysis_clause_remainder Mact c is_learnt2 clause_words2 )
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  (Veci.rep learnt words )
+  **  ((( &( "lits" ) )) # Ptr  |-> retval)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition solver_analyze_safety_wit_18 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (words: (@list Z)) (Mact: msolver) (activity_ptr_clause: Z) (orderpos_ptr_clause: Z) (is_learnt2: bool) (clause_words2: (@list Z)) (c: Z) (p: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z)  (PreH1 : (p <> (-2))) (PreH2 : (retval = (clause_lits_addr (c)))) (PreH3 : (msolver_seed_shadow Mact )) (PreH4 : ((2 * anz_n ) <= INT_MAX)) (PreH5 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mact anz_focus phase c Ccur words cnt ind p )) (PreH6 : ((is_tag (c)) = msat_false)) (PreH7 : (Ccur = (lits_denote (clause_words2)))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH9 : (analysis_core_equiv M Mact )) (PreH10 : (analysis_core_equiv Mcur Mact )) (PreH11 : (msolver_seed_shadow Mact )) (PreH12 : ((2 * anz_n ) <= INT_MAX)) (PreH13 : ((is_tag (c)) = msat_false)) (PreH14 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mact anz_focus phase c Ccur words cnt ind p )) (PreH15 : ((ms_qtail (Mact)) = (ms_qtail (Mcur)))) (PreH16 : ((ms_cap (Mact)) = (ms_cap (Mcur)))),
+  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  (solver_analyze_open_at s Mact anz_n activity_ptr_clause orderpos_ptr_clause reasons levels_ptr trail tags anz_wl )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (IntArray.seg (clause_lits_addr (c)) 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (analysis_clause_remainder Mact c is_learnt2 clause_words2 )
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  (Veci.rep learnt words )
+  **  ((( &( "lits" ) )) # Ptr  |-> retval)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_19_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH2 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH3 : (0 <= j)) (PreH4 : (j < ((@Zlength Z) (clause_words2)))) (PreH5 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH6 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH7 : (j < retval)) (PreH8 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH9 : (analysis_core_equiv Mact Mscan )) (PreH10 : (analysis_core_equiv M Mscan )) (PreH11 : (msolver_seed_shadow Mscan )) (PreH12 : ((2 * anz_n ) <= INT_MAX)) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (phase = AnalyzeInitial)) (PreH15 : (j = 0)) (PreH16 : (Mscan = Mact)) (PreH17 : (Ccur = (lits_denote (clause_words2)))) (PreH18 : (lits = (clause_lits_addr (c)))) (PreH19 : (clause_lits_pointer c lits )) (PreH20 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH21 : (0 <= ind)) (PreH22 : (ind < (ms_qtail (Mscan)))) (PreH23 : (0 <= j)) (PreH24 : (j <= ((@Zlength Z) (clause_words2)))) (PreH25 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
@@ -15142,7 +17206,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_19_learnt :=
+Definition solver_analyze_safety_wit_20_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH4 : (0 <= j)) (PreH5 : (j < ((@Zlength Z) (clause_words2)))) (PreH6 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH8 : (j < retval)) (PreH9 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH10 : (analysis_core_equiv Mact Mscan )) (PreH11 : (analysis_core_equiv M Mscan )) (PreH12 : (msolver_seed_shadow Mscan )) (PreH13 : ((2 * anz_n ) <= INT_MAX)) (PreH14 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH15 : (phase = AnalyzeInitial)) (PreH16 : (j = 0)) (PreH17 : (Mscan = Mact)) (PreH18 : (Ccur = (lits_denote (clause_words2)))) (PreH19 : (lits = (clause_lits_addr (c)))) (PreH20 : (clause_lits_pointer c lits )) (PreH21 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH22 : (0 <= ind)) (PreH23 : (ind < (ms_qtail (Mscan)))) (PreH24 : (0 <= j)) (PreH25 : (j <= ((@Zlength Z) (clause_words2)))) (PreH26 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
@@ -15175,7 +17239,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ False ”
 .
 
-Definition solver_analyze_safety_wit_20_learnt :=
+Definition solver_analyze_safety_wit_21_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 >= anz_n)) (PreH2 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_2 >= 0)) (PreH4 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH6 : (0 <= j)) (PreH7 : (j < ((@Zlength Z) (clause_words2)))) (PreH8 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH10 : (j < retval)) (PreH11 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH12 : (analysis_core_equiv Mact Mscan )) (PreH13 : (analysis_core_equiv M Mscan )) (PreH14 : (msolver_seed_shadow Mscan )) (PreH15 : ((2 * anz_n ) <= INT_MAX)) (PreH16 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH17 : (phase = AnalyzeInitial)) (PreH18 : (j = 0)) (PreH19 : (Mscan = Mact)) (PreH20 : (Ccur = (lits_denote (clause_words2)))) (PreH21 : (lits = (clause_lits_addr (c)))) (PreH22 : (clause_lits_pointer c lits )) (PreH23 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH24 : (0 <= ind)) (PreH25 : (ind < (ms_qtail (Mscan)))) (PreH26 : (0 <= j)) (PreH27 : (j <= ((@Zlength Z) (clause_words2)))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
   **  (solver_analyze_frame s Mscan anz_wl )
@@ -15229,7 +17293,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ False ”
 .
 
-Definition solver_analyze_safety_wit_21_learnt :=
+Definition solver_analyze_safety_wit_22_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH2 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH3 : (0 <= j)) (PreH4 : (j < ((@Zlength Z) (clause_words2)))) (PreH5 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH6 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH7 : (j < retval)) (PreH8 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH9 : (analysis_core_equiv Mact Mscan )) (PreH10 : (analysis_core_equiv M Mscan )) (PreH11 : (msolver_seed_shadow Mscan )) (PreH12 : ((2 * anz_n ) <= INT_MAX)) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (phase = AnalyzeInitial)) (PreH15 : (0 < j)) (PreH16 : (Ccur = (lits_denote (clause_words2)))) (PreH17 : (lits = (clause_lits_addr (c)))) (PreH18 : (clause_lits_pointer c lits )) (PreH19 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH20 : (0 <= ind)) (PreH21 : (ind < (ms_qtail (Mscan)))) (PreH22 : (0 <= j)) (PreH23 : (j <= ((@Zlength Z) (clause_words2)))) (PreH24 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
@@ -15263,7 +17327,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_22_learnt :=
+Definition solver_analyze_safety_wit_23_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH4 : (0 <= j)) (PreH5 : (j < ((@Zlength Z) (clause_words2)))) (PreH6 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH8 : (j < retval)) (PreH9 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH10 : (analysis_core_equiv Mact Mscan )) (PreH11 : (analysis_core_equiv M Mscan )) (PreH12 : (msolver_seed_shadow Mscan )) (PreH13 : ((2 * anz_n ) <= INT_MAX)) (PreH14 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH15 : (phase = AnalyzeInitial)) (PreH16 : (0 < j)) (PreH17 : (Ccur = (lits_denote (clause_words2)))) (PreH18 : (lits = (clause_lits_addr (c)))) (PreH19 : (clause_lits_pointer c lits )) (PreH20 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH21 : (0 <= ind)) (PreH22 : (ind < (ms_qtail (Mscan)))) (PreH23 : (0 <= j)) (PreH24 : (j <= ((@Zlength Z) (clause_words2)))) (PreH25 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
@@ -15296,7 +17360,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ False ”
 .
 
-Definition solver_analyze_safety_wit_23_learnt :=
+Definition solver_analyze_safety_wit_24_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 >= anz_n)) (PreH2 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_2 >= 0)) (PreH4 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH6 : (0 <= j)) (PreH7 : (j < ((@Zlength Z) (clause_words2)))) (PreH8 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH10 : (j < retval)) (PreH11 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH12 : (analysis_core_equiv Mact Mscan )) (PreH13 : (analysis_core_equiv M Mscan )) (PreH14 : (msolver_seed_shadow Mscan )) (PreH15 : ((2 * anz_n ) <= INT_MAX)) (PreH16 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH17 : (phase = AnalyzeInitial)) (PreH18 : (0 < j)) (PreH19 : (Ccur = (lits_denote (clause_words2)))) (PreH20 : (lits = (clause_lits_addr (c)))) (PreH21 : (clause_lits_pointer c lits )) (PreH22 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH23 : (0 <= ind)) (PreH24 : (ind < (ms_qtail (Mscan)))) (PreH25 : (0 <= j)) (PreH26 : (j <= ((@Zlength Z) (clause_words2)))) (PreH27 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
   **  (solver_analyze_frame s Mscan anz_wl )
@@ -15350,7 +17414,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ False ”
 .
 
-Definition solver_analyze_safety_wit_24_learnt :=
+Definition solver_analyze_safety_wit_25_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH2 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH3 : (0 <= j)) (PreH4 : (j < ((@Zlength Z) (clause_words2)))) (PreH5 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH6 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH7 : (j < retval)) (PreH8 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH9 : (analysis_core_equiv Mact Mscan )) (PreH10 : (analysis_core_equiv M Mscan )) (PreH11 : (msolver_seed_shadow Mscan )) (PreH12 : ((2 * anz_n ) <= INT_MAX)) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (phase = AnalyzeSelected)) (PreH15 : (j = 1)) (PreH16 : (Mscan = Mact)) (PreH17 : (Ccur = (lits_denote (clause_words2)))) (PreH18 : (lits = (clause_lits_addr (c)))) (PreH19 : (clause_lits_pointer c lits )) (PreH20 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH21 : (0 <= ind)) (PreH22 : (ind < (ms_qtail (Mscan)))) (PreH23 : (0 <= j)) (PreH24 : (j <= ((@Zlength Z) (clause_words2)))) (PreH25 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
@@ -15384,7 +17448,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_25_learnt :=
+Definition solver_analyze_safety_wit_26_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH4 : (0 <= j)) (PreH5 : (j < ((@Zlength Z) (clause_words2)))) (PreH6 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH8 : (j < retval)) (PreH9 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH10 : (analysis_core_equiv Mact Mscan )) (PreH11 : (analysis_core_equiv M Mscan )) (PreH12 : (msolver_seed_shadow Mscan )) (PreH13 : ((2 * anz_n ) <= INT_MAX)) (PreH14 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH15 : (phase = AnalyzeSelected)) (PreH16 : (j = 1)) (PreH17 : (Mscan = Mact)) (PreH18 : (Ccur = (lits_denote (clause_words2)))) (PreH19 : (lits = (clause_lits_addr (c)))) (PreH20 : (clause_lits_pointer c lits )) (PreH21 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH22 : (0 <= ind)) (PreH23 : (ind < (ms_qtail (Mscan)))) (PreH24 : (0 <= j)) (PreH25 : (j <= ((@Zlength Z) (clause_words2)))) (PreH26 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
@@ -15417,7 +17481,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ False ”
 .
 
-Definition solver_analyze_safety_wit_26_learnt :=
+Definition solver_analyze_safety_wit_27_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 >= anz_n)) (PreH2 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_2 >= 0)) (PreH4 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH6 : (0 <= j)) (PreH7 : (j < ((@Zlength Z) (clause_words2)))) (PreH8 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH10 : (j < retval)) (PreH11 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH12 : (analysis_core_equiv Mact Mscan )) (PreH13 : (analysis_core_equiv M Mscan )) (PreH14 : (msolver_seed_shadow Mscan )) (PreH15 : ((2 * anz_n ) <= INT_MAX)) (PreH16 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH17 : (phase = AnalyzeSelected)) (PreH18 : (j = 1)) (PreH19 : (Mscan = Mact)) (PreH20 : (Ccur = (lits_denote (clause_words2)))) (PreH21 : (lits = (clause_lits_addr (c)))) (PreH22 : (clause_lits_pointer c lits )) (PreH23 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH24 : (0 <= ind)) (PreH25 : (ind < (ms_qtail (Mscan)))) (PreH26 : (0 <= j)) (PreH27 : (j <= ((@Zlength Z) (clause_words2)))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
   **  (solver_analyze_frame s Mscan anz_wl )
@@ -15471,7 +17535,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ False ”
 .
 
-Definition solver_analyze_safety_wit_27_learnt :=
+Definition solver_analyze_safety_wit_28_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH2 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH3 : (0 <= j)) (PreH4 : (j < ((@Zlength Z) (clause_words2)))) (PreH5 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH6 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH7 : (j < retval)) (PreH8 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH9 : (analysis_core_equiv Mact Mscan )) (PreH10 : (analysis_core_equiv M Mscan )) (PreH11 : (msolver_seed_shadow Mscan )) (PreH12 : ((2 * anz_n ) <= INT_MAX)) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (phase = AnalyzeSelected)) (PreH15 : (1 < j)) (PreH16 : (Ccur = (lits_denote (clause_words2)))) (PreH17 : (lits = (clause_lits_addr (c)))) (PreH18 : (clause_lits_pointer c lits )) (PreH19 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH20 : (0 <= ind)) (PreH21 : (ind < (ms_qtail (Mscan)))) (PreH22 : (0 <= j)) (PreH23 : (j <= ((@Zlength Z) (clause_words2)))) (PreH24 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
@@ -15505,7 +17569,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_28_learnt :=
+Definition solver_analyze_safety_wit_29_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 < 0)) (PreH2 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH4 : (0 <= j)) (PreH5 : (j < ((@Zlength Z) (clause_words2)))) (PreH6 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH8 : (j < retval)) (PreH9 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH10 : (analysis_core_equiv Mact Mscan )) (PreH11 : (analysis_core_equiv M Mscan )) (PreH12 : (msolver_seed_shadow Mscan )) (PreH13 : ((2 * anz_n ) <= INT_MAX)) (PreH14 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH15 : (phase = AnalyzeSelected)) (PreH16 : (1 < j)) (PreH17 : (Ccur = (lits_denote (clause_words2)))) (PreH18 : (lits = (clause_lits_addr (c)))) (PreH19 : (clause_lits_pointer c lits )) (PreH20 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH21 : (0 <= ind)) (PreH22 : (ind < (ms_qtail (Mscan)))) (PreH23 : (0 <= j)) (PreH24 : (j <= ((@Zlength Z) (clause_words2)))) (PreH25 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
@@ -15538,7 +17602,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ False ”
 .
 
-Definition solver_analyze_safety_wit_29_learnt :=
+Definition solver_analyze_safety_wit_30_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 >= anz_n)) (PreH2 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_2 >= 0)) (PreH4 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH6 : (0 <= j)) (PreH7 : (j < ((@Zlength Z) (clause_words2)))) (PreH8 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH10 : (j < retval)) (PreH11 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH12 : (analysis_core_equiv Mact Mscan )) (PreH13 : (analysis_core_equiv M Mscan )) (PreH14 : (msolver_seed_shadow Mscan )) (PreH15 : ((2 * anz_n ) <= INT_MAX)) (PreH16 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH17 : (phase = AnalyzeSelected)) (PreH18 : (1 < j)) (PreH19 : (Ccur = (lits_denote (clause_words2)))) (PreH20 : (lits = (clause_lits_addr (c)))) (PreH21 : (clause_lits_pointer c lits )) (PreH22 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH23 : (0 <= ind)) (PreH24 : (ind < (ms_qtail (Mscan)))) (PreH25 : (0 <= j)) (PreH26 : (j <= ((@Zlength Z) (clause_words2)))) (PreH27 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
   **  (solver_analyze_frame s Mscan anz_wl )
@@ -15592,7 +17656,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ False ”
 .
 
-Definition solver_analyze_safety_wit_30_learnt :=
+Definition solver_analyze_safety_wit_31_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH2 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH3 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH4 : (retval_3 < anz_n)) (PreH5 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH6 : (retval_2 >= 0)) (PreH7 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH9 : (0 <= j)) (PreH10 : (j < ((@Zlength Z) (clause_words2)))) (PreH11 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH13 : (j < retval)) (PreH14 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH15 : (analysis_core_equiv Mact Mscan )) (PreH16 : (analysis_core_equiv M Mscan )) (PreH17 : (msolver_seed_shadow Mscan )) (PreH18 : ((2 * anz_n ) <= INT_MAX)) (PreH19 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH20 : (phase = AnalyzeSelected)) (PreH21 : (1 < j)) (PreH22 : (Ccur = (lits_denote (clause_words2)))) (PreH23 : (lits = (clause_lits_addr (c)))) (PreH24 : (clause_lits_pointer c lits )) (PreH25 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH26 : (0 <= ind)) (PreH27 : (ind < (ms_qtail (Mscan)))) (PreH28 : (0 <= j)) (PreH29 : (j <= ((@Zlength Z) (clause_words2)))) (PreH30 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
@@ -15647,7 +17711,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_31_learnt :=
+Definition solver_analyze_safety_wit_32_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH2 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH3 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH4 : (retval_3 < anz_n)) (PreH5 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH6 : (retval_2 >= 0)) (PreH7 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH9 : (0 <= j)) (PreH10 : (j < ((@Zlength Z) (clause_words2)))) (PreH11 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH13 : (j < retval)) (PreH14 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH15 : (analysis_core_equiv Mact Mscan )) (PreH16 : (analysis_core_equiv M Mscan )) (PreH17 : (msolver_seed_shadow Mscan )) (PreH18 : ((2 * anz_n ) <= INT_MAX)) (PreH19 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH20 : (phase = AnalyzeSelected)) (PreH21 : (j = 1)) (PreH22 : (Mscan = Mact)) (PreH23 : (Ccur = (lits_denote (clause_words2)))) (PreH24 : (lits = (clause_lits_addr (c)))) (PreH25 : (clause_lits_pointer c lits )) (PreH26 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH27 : (0 <= ind)) (PreH28 : (ind < (ms_qtail (Mscan)))) (PreH29 : (0 <= j)) (PreH30 : (j <= ((@Zlength Z) (clause_words2)))) (PreH31 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
@@ -15702,7 +17766,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_32_learnt :=
+Definition solver_analyze_safety_wit_33_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH2 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH3 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH4 : (retval_3 < anz_n)) (PreH5 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH6 : (retval_2 >= 0)) (PreH7 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH9 : (0 <= j)) (PreH10 : (j < ((@Zlength Z) (clause_words2)))) (PreH11 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH13 : (j < retval)) (PreH14 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH15 : (analysis_core_equiv Mact Mscan )) (PreH16 : (analysis_core_equiv M Mscan )) (PreH17 : (msolver_seed_shadow Mscan )) (PreH18 : ((2 * anz_n ) <= INT_MAX)) (PreH19 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH20 : (phase = AnalyzeInitial)) (PreH21 : (0 < j)) (PreH22 : (Ccur = (lits_denote (clause_words2)))) (PreH23 : (lits = (clause_lits_addr (c)))) (PreH24 : (clause_lits_pointer c lits )) (PreH25 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH26 : (0 <= ind)) (PreH27 : (ind < (ms_qtail (Mscan)))) (PreH28 : (0 <= j)) (PreH29 : (j <= ((@Zlength Z) (clause_words2)))) (PreH30 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
@@ -15757,7 +17821,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_33_learnt :=
+Definition solver_analyze_safety_wit_34_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH2 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH3 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH4 : (retval_3 < anz_n)) (PreH5 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH6 : (retval_2 >= 0)) (PreH7 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH9 : (0 <= j)) (PreH10 : (j < ((@Zlength Z) (clause_words2)))) (PreH11 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH13 : (j < retval)) (PreH14 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH15 : (analysis_core_equiv Mact Mscan )) (PreH16 : (analysis_core_equiv M Mscan )) (PreH17 : (msolver_seed_shadow Mscan )) (PreH18 : ((2 * anz_n ) <= INT_MAX)) (PreH19 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH20 : (phase = AnalyzeInitial)) (PreH21 : (j = 0)) (PreH22 : (Mscan = Mact)) (PreH23 : (Ccur = (lits_denote (clause_words2)))) (PreH24 : (lits = (clause_lits_addr (c)))) (PreH25 : (clause_lits_pointer c lits )) (PreH26 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH27 : (0 <= ind)) (PreH28 : (ind < (ms_qtail (Mscan)))) (PreH29 : (0 <= j)) (PreH30 : (j <= ((@Zlength Z) (clause_words2)))) (PreH31 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
@@ -15812,228 +17876,10 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_34_learnt :=
-(
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (j = 0)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
-  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
-  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
-  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
-  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
-  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
-  **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  ((( &( "ind" ) )) # Int  |-> ind)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
-  **  (solver_analyze_frame s Mscan anz_wl )
-  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
-  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
-  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
-  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
-  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
-  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
-  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
-  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags)
-  **  ((( &( "trail" ) )) # Ptr  |-> trail)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
-  **  (Veci.rep learnt words_scan )
-  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
-  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
-  **  ((( &( "p" ) )) # Int  |-> p_p_v)
-  **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "minl" ) )) # UInt  |->_)
-  **  ((( &( "tagged" ) )) # Ptr  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((cnt + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (cnt + 1 )) ”
-) \/
-(
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (j = 0)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
-  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
-  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
-  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
-  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
-  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
-  **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  ((( &( "ind" ) )) # Int  |-> ind)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
-  **  (solver_analyze_frame s Mscan anz_wl )
-  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
-  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
-  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
-  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
-  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
-  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
-  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
-  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags)
-  **  ((( &( "trail" ) )) # Ptr  |-> trail)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
-  **  (Veci.rep learnt words_scan )
-  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
-  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
-  **  ((( &( "p" ) )) # Int  |-> p_p_v)
-  **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "minl" ) )) # UInt  |->_)
-  **  ((( &( "tagged" ) )) # Ptr  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((cnt + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (cnt + 1 )) ”
-).
-
-Definition solver_analyze_safety_wit_34_learnt_split_goal_1 :=
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (j = 0)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
-  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
-  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
-  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
-  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
-  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
-  **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  ((( &( "ind" ) )) # Int  |-> ind)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
-  **  (solver_analyze_frame s Mscan anz_wl )
-  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
-  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
-  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
-  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
-  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
-  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
-  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
-  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags)
-  **  ((( &( "trail" ) )) # Ptr  |-> trail)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
-  **  (Veci.rep learnt words_scan )
-  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
-  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
-  **  ((( &( "p" ) )) # Int  |-> p_p_v)
-  **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "minl" ) )) # UInt  |->_)
-  **  ((( &( "tagged" ) )) # Ptr  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((cnt + 1 ) <= INT_MAX) ”
-.
-
-Definition solver_analyze_safety_wit_34_learnt_split_goal_2 :=
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (j = 0)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
-  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
-  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
-  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
-  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
-  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
-  **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  ((( &( "ind" ) )) # Int  |-> ind)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
-  **  (solver_analyze_frame s Mscan anz_wl )
-  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
-  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
-  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
-  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
-  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
-  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
-  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
-  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags)
-  **  ((( &( "trail" ) )) # Ptr  |-> trail)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
-  **  (Veci.rep learnt words_scan )
-  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
-  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
-  **  ((( &( "p" ) )) # Int  |-> p_p_v)
-  **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "minl" ) )) # UInt  |->_)
-  **  ((( &( "tagged" ) )) # Ptr  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((INT_MIN) <= (cnt + 1 )) ”
-.
-
 Definition solver_analyze_safety_wit_35_learnt :=
 (
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (j = 0)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
   **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
   **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
@@ -16042,7 +17888,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
   **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
   **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mscan))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
   **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "ind" ) )) # Int  |-> ind)
@@ -16086,8 +17932,8 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (cnt + 1 )) ”
 ) \/
 (
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (j = 0)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
   **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
   **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
@@ -16096,7 +17942,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
   **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
   **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mscan))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
   **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "ind" ) )) # Int  |-> ind)
@@ -16141,8 +17987,8 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
 ).
 
 Definition solver_analyze_safety_wit_35_learnt_split_goal_1 :=
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (j = 0)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
   **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
   **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
@@ -16151,7 +17997,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
   **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
   **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mscan))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
   **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "ind" ) )) # Int  |-> ind)
@@ -16195,6 +18041,116 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
 .
 
 Definition solver_analyze_safety_wit_35_learnt_split_goal_2 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (j = 0)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((INT_MIN) <= (cnt + 1 )) ”
+.
+
+Definition solver_analyze_safety_wit_36_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (j = 0)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_37_learnt :=
+(
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
   **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
@@ -16245,284 +18201,11 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   **  ((( &( "true" ) )) # Int  |-> 1)
   **  ((( &( "false" ) )) # Int  |-> 0)
 |--
-  “ ((INT_MIN) <= (cnt + 1 )) ”
-.
-
-Definition solver_analyze_safety_wit_36_learnt :=
-(
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (j = 1)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
-  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
-  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
-  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
-  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
-  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
-  **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  ((( &( "ind" ) )) # Int  |-> ind)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
-  **  (solver_analyze_frame s Mscan anz_wl )
-  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
-  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
-  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
-  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
-  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
-  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
-  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
-  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags)
-  **  ((( &( "trail" ) )) # Ptr  |-> trail)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
-  **  (Veci.rep learnt words_scan )
-  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
-  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
-  **  ((( &( "p" ) )) # Int  |-> p_p_v)
-  **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "minl" ) )) # UInt  |->_)
-  **  ((( &( "tagged" ) )) # Ptr  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
   “ ((cnt + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (cnt + 1 )) ”
 ) \/
 (
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (j = 1)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
-  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
-  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
-  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
-  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
-  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
-  **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  ((( &( "ind" ) )) # Int  |-> ind)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
-  **  (solver_analyze_frame s Mscan anz_wl )
-  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
-  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
-  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
-  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
-  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
-  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
-  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
-  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags)
-  **  ((( &( "trail" ) )) # Ptr  |-> trail)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
-  **  (Veci.rep learnt words_scan )
-  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
-  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
-  **  ((( &( "p" ) )) # Int  |-> p_p_v)
-  **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "minl" ) )) # UInt  |->_)
-  **  ((( &( "tagged" ) )) # Ptr  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((cnt + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (cnt + 1 )) ”
-).
-
-Definition solver_analyze_safety_wit_36_learnt_split_goal_1 :=
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (j = 1)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
-  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
-  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
-  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
-  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
-  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
-  **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  ((( &( "ind" ) )) # Int  |-> ind)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
-  **  (solver_analyze_frame s Mscan anz_wl )
-  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
-  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
-  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
-  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
-  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
-  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
-  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
-  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags)
-  **  ((( &( "trail" ) )) # Ptr  |-> trail)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
-  **  (Veci.rep learnt words_scan )
-  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
-  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
-  **  ((( &( "p" ) )) # Int  |-> p_p_v)
-  **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "minl" ) )) # UInt  |->_)
-  **  ((( &( "tagged" ) )) # Ptr  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((cnt + 1 ) <= INT_MAX) ”
-.
-
-Definition solver_analyze_safety_wit_36_learnt_split_goal_2 :=
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (j = 1)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
-  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
-  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
-  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
-  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
-  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
-  **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  ((( &( "ind" ) )) # Int  |-> ind)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
-  **  (solver_analyze_frame s Mscan anz_wl )
-  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
-  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
-  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
-  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
-  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
-  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
-  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
-  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags)
-  **  ((( &( "trail" ) )) # Ptr  |-> trail)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
-  **  (Veci.rep learnt words_scan )
-  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
-  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
-  **  ((( &( "p" ) )) # Int  |-> p_p_v)
-  **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "minl" ) )) # UInt  |->_)
-  **  ((( &( "tagged" ) )) # Ptr  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((INT_MIN) <= (cnt + 1 )) ”
-.
-
-Definition solver_analyze_safety_wit_37_learnt :=
-(
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
-  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
-  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
-  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
-  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
-  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
-  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
-  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
-  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
-  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mscan))) (((@cons Z) (retval_7) ((@nil Z))))) )
-  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
-  **  ((( &( "cnt" ) )) # Int  |-> cnt)
-  **  ((( &( "ind" ) )) # Int  |-> ind)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
-  **  (solver_analyze_frame s Mscan anz_wl )
-  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
-  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
-  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
-  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
-  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
-  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
-  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
-  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
-  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
-  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
-  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
-  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
-  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
-  **  ((( &( "lits" ) )) # Ptr  |-> lits)
-  **  ((( &( "c" ) )) # Ptr  |-> c)
-  **  ((( &( "tags" ) )) # Ptr  |-> tags)
-  **  ((( &( "trail" ) )) # Ptr  |-> trail)
-  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
-  **  (Veci.rep learnt words_scan )
-  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
-  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
-  **  ((( &( "p" ) )) # Int  |-> p_p_v)
-  **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "minl" ) )) # UInt  |->_)
-  **  ((( &( "tagged" ) )) # Ptr  |->_)
-  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
-  **  ((( &( "l_True" ) )) # Char  |-> 1)
-  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
-  **  ((( &( "true" ) )) # Int  |-> 1)
-  **  ((( &( "false" ) )) # Int  |-> 0)
-|--
-  “ ((cnt + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (cnt + 1 )) ”
-) \/
-(
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
   **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
@@ -16577,7 +18260,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
 ).
 
 Definition solver_analyze_safety_wit_37_learnt_split_goal_1 :=
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
   **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
@@ -16631,7 +18314,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
 .
 
 Definition solver_analyze_safety_wit_37_learnt_split_goal_2 :=
-forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
   **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
@@ -16685,6 +18368,607 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
 .
 
 Definition solver_analyze_safety_wit_38_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mscan))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_39_learnt :=
+(
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (j = 1)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((cnt + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (cnt + 1 )) ”
+) \/
+(
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (j = 1)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((cnt + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (cnt + 1 )) ”
+).
+
+Definition solver_analyze_safety_wit_39_learnt_split_goal_1 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (j = 1)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((cnt + 1 ) <= INT_MAX) ”
+.
+
+Definition solver_analyze_safety_wit_39_learnt_split_goal_2 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (j = 1)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((INT_MIN) <= (cnt + 1 )) ”
+.
+
+Definition solver_analyze_safety_wit_40_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (j = 1)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_41_learnt :=
+(
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mscan))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((cnt + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (cnt + 1 )) ”
+) \/
+(
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mscan))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((cnt + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (cnt + 1 )) ”
+).
+
+Definition solver_analyze_safety_wit_41_learnt_split_goal_1 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mscan))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((cnt + 1 ) <= INT_MAX) ”
+.
+
+Definition solver_analyze_safety_wit_41_learnt_split_goal_2 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mscan))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ ((INT_MIN) <= (cnt + 1 )) ”
+.
+
+Definition solver_analyze_safety_wit_42_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mscan))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "q" ) )) # Int  |-> (Znth (j - 0 ) clause_words2 0))
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_43_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (j = 0)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
   **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
@@ -16738,7 +19022,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_39_learnt :=
+Definition solver_analyze_safety_wit_44_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (j = 0)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> (cnt + 1 ))
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_45_learnt :=
 (
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
@@ -16846,7 +19184,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 ).
 
-Definition solver_analyze_safety_wit_39_learnt_split_goal_1 :=
+Definition solver_analyze_safety_wit_45_learnt_split_goal_1 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
   **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
@@ -16899,7 +19237,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((j + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_analyze_safety_wit_39_learnt_split_goal_2 :=
+Definition solver_analyze_safety_wit_45_learnt_split_goal_2 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
   **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
@@ -16952,7 +19290,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_40_learnt :=
+Definition solver_analyze_safety_wit_46_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mscan))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> (cnt + 1 ))
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_47_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (j = 1)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
   **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
@@ -17006,7 +19398,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_41_learnt :=
+Definition solver_analyze_safety_wit_48_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (j = 1)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> (cnt + 1 ))
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_49_learnt :=
 (
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
@@ -17114,7 +19560,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 ).
 
-Definition solver_analyze_safety_wit_41_learnt_split_goal_1 :=
+Definition solver_analyze_safety_wit_49_learnt_split_goal_1 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
   **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
@@ -17167,7 +19613,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((j + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_analyze_safety_wit_41_learnt_split_goal_2 :=
+Definition solver_analyze_safety_wit_49_learnt_split_goal_2 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
   **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
@@ -17220,7 +19666,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_42_learnt :=
+Definition solver_analyze_safety_wit_50_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) = retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mscan))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> (cnt + 1 ))
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_51_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <> retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (j = 0)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep learnt ((@app Z) (words_scan) (((@cons Z) ((Znth (j - 0 ) clause_words2 0)) ((@nil Z))))) )
   **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
@@ -17274,7 +19774,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_43_learnt :=
+Definition solver_analyze_safety_wit_52_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <> retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (j = 0)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep learnt ((@app Z) (words_scan) (((@cons Z) ((Znth (j - 0 ) clause_words2 0)) ((@nil Z))))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_53_learnt :=
 (
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <> retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep learnt ((@app Z) (words_scan) (((@cons Z) ((Znth (j - 0 ) clause_words2 0)) ((@nil Z))))) )
@@ -17382,7 +19936,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 ).
 
-Definition solver_analyze_safety_wit_43_learnt_split_goal_1 :=
+Definition solver_analyze_safety_wit_53_learnt_split_goal_1 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <> retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep learnt ((@app Z) (words_scan) (((@cons Z) ((Znth (j - 0 ) clause_words2 0)) ((@nil Z))))) )
   **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
@@ -17435,7 +19989,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((j + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_analyze_safety_wit_43_learnt_split_goal_2 :=
+Definition solver_analyze_safety_wit_53_learnt_split_goal_2 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <> retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep learnt ((@app Z) (words_scan) (((@cons Z) ((Znth (j - 0 ) clause_words2 0)) ((@nil Z))))) )
   **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
@@ -17488,7 +20042,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_44_learnt :=
+Definition solver_analyze_safety_wit_54_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <> retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeInitial)) (PreH41 : (0 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep learnt ((@app Z) (words_scan) (((@cons Z) ((Znth (j - 0 ) clause_words2 0)) ((@nil Z))))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mscan))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_55_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <> retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (j = 1)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep learnt ((@app Z) (words_scan) (((@cons Z) ((Znth (j - 0 ) clause_words2 0)) ((@nil Z))))) )
   **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
@@ -17542,7 +20150,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_45_learnt :=
+Definition solver_analyze_safety_wit_56_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <> retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mact)))))))) (PreH3 : (((mt_lim ((ms_core (Mact)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mact)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (j = 1)) (PreH42 : (Mscan = Mact)) (PreH43 : (Ccur = (lits_denote (clause_words2)))) (PreH44 : (lits = (clause_lits_addr (c)))) (PreH45 : (clause_lits_pointer c lits )) (PreH46 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH47 : (0 <= ind)) (PreH48 : (ind < (ms_qtail (Mscan)))) (PreH49 : (0 <= j)) (PreH50 : (j <= ((@Zlength Z) (clause_words2)))) (PreH51 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep learnt ((@app Z) (words_scan) (((@cons Z) ((Znth (j - 0 ) clause_words2 0)) ((@nil Z))))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mact)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mact))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_57_learnt :=
 (
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <> retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep learnt ((@app Z) (words_scan) (((@cons Z) ((Znth (j - 0 ) clause_words2 0)) ((@nil Z))))) )
@@ -17650,7 +20312,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 ).
 
-Definition solver_analyze_safety_wit_45_learnt_split_goal_1 :=
+Definition solver_analyze_safety_wit_57_learnt_split_goal_1 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <> retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep learnt ((@app Z) (words_scan) (((@cons Z) ((Znth (j - 0 ) clause_words2 0)) ((@nil Z))))) )
   **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
@@ -17703,7 +20365,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((j + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_analyze_safety_wit_45_learnt_split_goal_2 :=
+Definition solver_analyze_safety_wit_57_learnt_split_goal_2 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <> retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (Veci.rep learnt ((@app Z) (words_scan) (((@cons Z) ((Znth (j - 0 ) clause_words2 0)) ((@nil Z))))) )
   **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
@@ -17756,7 +20418,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_46_learnt :=
+Definition solver_analyze_safety_wit_58_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z) (retval_6: Z) (retval_7: Z) (retval_8: Z) (heap1: (@list Z)) (orderpos1: (@list Z)) (activity1: (@list fp64)) (var_inc1: fp64) (retval_9: Z) (retval_10: Z)  (PreH1 : ((Znth (retval_9 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <> retval_10)) (PreH2 : (retval_10 = ((@Zlength Z) ((mt_lim ((ms_core (Mscan)))))))) (PreH3 : (((mt_lim ((ms_core (Mscan)))) = z_nil) -> (retval_10 = 0))) (PreH4 : (retval_9 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (order_heap_wf anz_n heap1 orderpos1 )) (PreH6 : ((@Permutation Z) (ms_order (Mscan)) heap1 )) (PreH7 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1)) -> (((@Znth Z) (u) (orderpos1) ((-1))) = (-1))))) (PreH8 : forall (u : Z), (((0 <= u) /\ (u < anz_n)) -> ((((@Znth Z) (u) (orderpos1) ((-1))) = (-1)) -> (((@Znth Z) (u) ((ms_orderpos (Mscan))) ((-1))) = (-1))))) (PreH9 : (((@Zlength fp64) (activity1)) = anz_n)) (PreH10 : (retval_8 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : (retval_7 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH12 : (retval_6 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH14 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH15 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH16 : (((@Znth Z) ((lit_var_c ((Znth (j - 0 ) clause_words2 0)))) ((ms_tags (Mscan))) (0)) = 0)) (PreH17 : (((@Zlength Z) ((ms_tagged (Mscan)))) < anz_n)) (PreH18 : (((@Zlength Z) (words_scan)) <= anz_n)) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) > 0)) (PreH21 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH22 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH23 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH24 : (retval_3 < anz_n)) (PreH25 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH26 : (retval_2 >= 0)) (PreH27 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH28 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH29 : (0 <= j)) (PreH30 : (j < ((@Zlength Z) (clause_words2)))) (PreH31 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH32 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH33 : (j < retval)) (PreH34 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH35 : (analysis_core_equiv Mact Mscan )) (PreH36 : (analysis_core_equiv M Mscan )) (PreH37 : (msolver_seed_shadow Mscan )) (PreH38 : ((2 * anz_n ) <= INT_MAX)) (PreH39 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH40 : (phase = AnalyzeSelected)) (PreH41 : (1 < j)) (PreH42 : (Ccur = (lits_denote (clause_words2)))) (PreH43 : (lits = (clause_lits_addr (c)))) (PreH44 : (clause_lits_pointer c lits )) (PreH45 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH46 : (0 <= ind)) (PreH47 : (ind < (ms_qtail (Mscan)))) (PreH48 : (0 <= j)) (PreH49 : (j <= ((@Zlength Z) (clause_words2)))) (PreH50 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (Veci.rep learnt ((@app Z) (words_scan) (((@cons Z) ((Znth (j - 0 ) clause_words2 0)) ((@nil Z))))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n orderpos1 )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n activity1 )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") heap1 )
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> var_inc1)
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") ((@app Z) ((ms_tagged (Mscan))) (((@cons Z) (retval_7) ((@nil Z))))) )
+  **  (CharArray.full tags anz_n ((@replace_Znth Z) (retval_6) (1) ((ms_tags (Mscan)))) )
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_59_learnt :=
 (
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) <> 0)) (PreH2 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_3 < anz_n)) (PreH4 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_2 >= 0)) (PreH6 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (clause_words2)))) (PreH10 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH12 : (j < retval)) (PreH13 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH14 : (analysis_core_equiv Mact Mscan )) (PreH15 : (analysis_core_equiv M Mscan )) (PreH16 : (msolver_seed_shadow Mscan )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH19 : (phase = AnalyzeSelected)) (PreH20 : (1 < j)) (PreH21 : (Ccur = (lits_denote (clause_words2)))) (PreH22 : (lits = (clause_lits_addr (c)))) (PreH23 : (clause_lits_pointer c lits )) (PreH24 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH25 : (0 <= ind)) (PreH26 : (ind < (ms_qtail (Mscan)))) (PreH27 : (0 <= j)) (PreH28 : (j <= ((@Zlength Z) (clause_words2)))) (PreH29 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
@@ -17864,7 +20580,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 ).
 
-Definition solver_analyze_safety_wit_46_learnt_split_goal_1 :=
+Definition solver_analyze_safety_wit_59_learnt_split_goal_1 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) <> 0)) (PreH2 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_3 < anz_n)) (PreH4 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_2 >= 0)) (PreH6 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (clause_words2)))) (PreH10 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH12 : (j < retval)) (PreH13 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH14 : (analysis_core_equiv Mact Mscan )) (PreH15 : (analysis_core_equiv M Mscan )) (PreH16 : (msolver_seed_shadow Mscan )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH19 : (phase = AnalyzeSelected)) (PreH20 : (1 < j)) (PreH21 : (Ccur = (lits_denote (clause_words2)))) (PreH22 : (lits = (clause_lits_addr (c)))) (PreH23 : (clause_lits_pointer c lits )) (PreH24 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH25 : (0 <= ind)) (PreH26 : (ind < (ms_qtail (Mscan)))) (PreH27 : (0 <= j)) (PreH28 : (j <= ((@Zlength Z) (clause_words2)))) (PreH29 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
   **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
@@ -17917,7 +20633,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((j + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_analyze_safety_wit_46_learnt_split_goal_2 :=
+Definition solver_analyze_safety_wit_59_learnt_split_goal_2 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) <> 0)) (PreH2 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_3 < anz_n)) (PreH4 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_2 >= 0)) (PreH6 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (clause_words2)))) (PreH10 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH12 : (j < retval)) (PreH13 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH14 : (analysis_core_equiv Mact Mscan )) (PreH15 : (analysis_core_equiv M Mscan )) (PreH16 : (msolver_seed_shadow Mscan )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH19 : (phase = AnalyzeSelected)) (PreH20 : (1 < j)) (PreH21 : (Ccur = (lits_denote (clause_words2)))) (PreH22 : (lits = (clause_lits_addr (c)))) (PreH23 : (clause_lits_pointer c lits )) (PreH24 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH25 : (0 <= ind)) (PreH26 : (ind < (ms_qtail (Mscan)))) (PreH27 : (0 <= j)) (PreH28 : (j <= ((@Zlength Z) (clause_words2)))) (PreH29 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
   **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
@@ -17970,7 +20686,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_47_learnt :=
+Definition solver_analyze_safety_wit_60_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) <> 0)) (PreH2 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_3 < anz_n)) (PreH4 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_2 >= 0)) (PreH6 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (clause_words2)))) (PreH10 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH12 : (j < retval)) (PreH13 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH14 : (analysis_core_equiv Mact Mscan )) (PreH15 : (analysis_core_equiv M Mscan )) (PreH16 : (msolver_seed_shadow Mscan )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH19 : (phase = AnalyzeSelected)) (PreH20 : (1 < j)) (PreH21 : (Ccur = (lits_denote (clause_words2)))) (PreH22 : (lits = (clause_lits_addr (c)))) (PreH23 : (clause_lits_pointer c lits )) (PreH24 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH25 : (0 <= ind)) (PreH26 : (ind < (ms_qtail (Mscan)))) (PreH27 : (0 <= j)) (PreH28 : (j <= ((@Zlength Z) (clause_words2)))) (PreH29 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> (ms_var_inc (Mscan)))
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") (ms_order (Mscan)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") (ms_tagged (Mscan)) )
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n (ms_orderpos (Mscan)) )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n (ms_activity (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_61_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) <> 0)) (PreH2 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_3 < anz_n)) (PreH4 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_2 >= 0)) (PreH6 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (clause_words2)))) (PreH10 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH12 : (j < retval)) (PreH13 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH14 : (analysis_core_equiv Mact Mscan )) (PreH15 : (analysis_core_equiv M Mscan )) (PreH16 : (msolver_seed_shadow Mscan )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH19 : (phase = AnalyzeSelected)) (PreH20 : (j = 1)) (PreH21 : (Mscan = Mact)) (PreH22 : (Ccur = (lits_denote (clause_words2)))) (PreH23 : (lits = (clause_lits_addr (c)))) (PreH24 : (clause_lits_pointer c lits )) (PreH25 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH26 : (0 <= ind)) (PreH27 : (ind < (ms_qtail (Mscan)))) (PreH28 : (0 <= j)) (PreH29 : (j <= ((@Zlength Z) (clause_words2)))) (PreH30 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
   **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
@@ -18024,7 +20794,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_48_learnt :=
+Definition solver_analyze_safety_wit_62_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) <> 0)) (PreH2 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_3 < anz_n)) (PreH4 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_2 >= 0)) (PreH6 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (clause_words2)))) (PreH10 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH12 : (j < retval)) (PreH13 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH14 : (analysis_core_equiv Mact Mscan )) (PreH15 : (analysis_core_equiv M Mscan )) (PreH16 : (msolver_seed_shadow Mscan )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH19 : (phase = AnalyzeSelected)) (PreH20 : (j = 1)) (PreH21 : (Mscan = Mact)) (PreH22 : (Ccur = (lits_denote (clause_words2)))) (PreH23 : (lits = (clause_lits_addr (c)))) (PreH24 : (clause_lits_pointer c lits )) (PreH25 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH26 : (0 <= ind)) (PreH27 : (ind < (ms_qtail (Mscan)))) (PreH28 : (0 <= j)) (PreH29 : (j <= ((@Zlength Z) (clause_words2)))) (PreH30 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> (ms_var_inc (Mscan)))
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") (ms_order (Mscan)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") (ms_tagged (Mscan)) )
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n (ms_orderpos (Mscan)) )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n (ms_activity (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_63_learnt :=
 (
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) <> 0)) (PreH2 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_3 < anz_n)) (PreH4 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_2 >= 0)) (PreH6 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (clause_words2)))) (PreH10 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH12 : (j < retval)) (PreH13 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH14 : (analysis_core_equiv Mact Mscan )) (PreH15 : (analysis_core_equiv M Mscan )) (PreH16 : (msolver_seed_shadow Mscan )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH19 : (phase = AnalyzeInitial)) (PreH20 : (0 < j)) (PreH21 : (Ccur = (lits_denote (clause_words2)))) (PreH22 : (lits = (clause_lits_addr (c)))) (PreH23 : (clause_lits_pointer c lits )) (PreH24 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH25 : (0 <= ind)) (PreH26 : (ind < (ms_qtail (Mscan)))) (PreH27 : (0 <= j)) (PreH28 : (j <= ((@Zlength Z) (clause_words2)))) (PreH29 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
@@ -18132,7 +20956,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 ).
 
-Definition solver_analyze_safety_wit_48_learnt_split_goal_1 :=
+Definition solver_analyze_safety_wit_63_learnt_split_goal_1 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) <> 0)) (PreH2 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_3 < anz_n)) (PreH4 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_2 >= 0)) (PreH6 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (clause_words2)))) (PreH10 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH12 : (j < retval)) (PreH13 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH14 : (analysis_core_equiv Mact Mscan )) (PreH15 : (analysis_core_equiv M Mscan )) (PreH16 : (msolver_seed_shadow Mscan )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH19 : (phase = AnalyzeInitial)) (PreH20 : (0 < j)) (PreH21 : (Ccur = (lits_denote (clause_words2)))) (PreH22 : (lits = (clause_lits_addr (c)))) (PreH23 : (clause_lits_pointer c lits )) (PreH24 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH25 : (0 <= ind)) (PreH26 : (ind < (ms_qtail (Mscan)))) (PreH27 : (0 <= j)) (PreH28 : (j <= ((@Zlength Z) (clause_words2)))) (PreH29 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
   **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
@@ -18185,7 +21009,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((j + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_analyze_safety_wit_48_learnt_split_goal_2 :=
+Definition solver_analyze_safety_wit_63_learnt_split_goal_2 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) <> 0)) (PreH2 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_3 < anz_n)) (PreH4 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_2 >= 0)) (PreH6 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (clause_words2)))) (PreH10 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH12 : (j < retval)) (PreH13 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH14 : (analysis_core_equiv Mact Mscan )) (PreH15 : (analysis_core_equiv M Mscan )) (PreH16 : (msolver_seed_shadow Mscan )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH19 : (phase = AnalyzeInitial)) (PreH20 : (0 < j)) (PreH21 : (Ccur = (lits_denote (clause_words2)))) (PreH22 : (lits = (clause_lits_addr (c)))) (PreH23 : (clause_lits_pointer c lits )) (PreH24 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH25 : (0 <= ind)) (PreH26 : (ind < (ms_qtail (Mscan)))) (PreH27 : (0 <= j)) (PreH28 : (j <= ((@Zlength Z) (clause_words2)))) (PreH29 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
   **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
@@ -18238,7 +21062,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_49_learnt :=
+Definition solver_analyze_safety_wit_64_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) <> 0)) (PreH2 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_3 < anz_n)) (PreH4 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_2 >= 0)) (PreH6 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (clause_words2)))) (PreH10 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH12 : (j < retval)) (PreH13 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH14 : (analysis_core_equiv Mact Mscan )) (PreH15 : (analysis_core_equiv M Mscan )) (PreH16 : (msolver_seed_shadow Mscan )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH19 : (phase = AnalyzeInitial)) (PreH20 : (0 < j)) (PreH21 : (Ccur = (lits_denote (clause_words2)))) (PreH22 : (lits = (clause_lits_addr (c)))) (PreH23 : (clause_lits_pointer c lits )) (PreH24 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH25 : (0 <= ind)) (PreH26 : (ind < (ms_qtail (Mscan)))) (PreH27 : (0 <= j)) (PreH28 : (j <= ((@Zlength Z) (clause_words2)))) (PreH29 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> (ms_var_inc (Mscan)))
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") (ms_order (Mscan)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") (ms_tagged (Mscan)) )
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n (ms_orderpos (Mscan)) )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n (ms_activity (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_65_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) <> 0)) (PreH2 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_3 < anz_n)) (PreH4 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_2 >= 0)) (PreH6 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (clause_words2)))) (PreH10 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH12 : (j < retval)) (PreH13 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH14 : (analysis_core_equiv Mact Mscan )) (PreH15 : (analysis_core_equiv M Mscan )) (PreH16 : (msolver_seed_shadow Mscan )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH19 : (phase = AnalyzeInitial)) (PreH20 : (j = 0)) (PreH21 : (Mscan = Mact)) (PreH22 : (Ccur = (lits_denote (clause_words2)))) (PreH23 : (lits = (clause_lits_addr (c)))) (PreH24 : (clause_lits_pointer c lits )) (PreH25 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH26 : (0 <= ind)) (PreH27 : (ind < (ms_qtail (Mscan)))) (PreH28 : (0 <= j)) (PreH29 : (j <= ((@Zlength Z) (clause_words2)))) (PreH30 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
   **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
@@ -18292,7 +21170,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_50_learnt :=
+Definition solver_analyze_safety_wit_66_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z)  (PreH1 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) <> 0)) (PreH2 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : (retval_3 < anz_n)) (PreH4 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_2 >= 0)) (PreH6 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH8 : (0 <= j)) (PreH9 : (j < ((@Zlength Z) (clause_words2)))) (PreH10 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH11 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH12 : (j < retval)) (PreH13 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH14 : (analysis_core_equiv Mact Mscan )) (PreH15 : (analysis_core_equiv M Mscan )) (PreH16 : (msolver_seed_shadow Mscan )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH19 : (phase = AnalyzeInitial)) (PreH20 : (j = 0)) (PreH21 : (Mscan = Mact)) (PreH22 : (Ccur = (lits_denote (clause_words2)))) (PreH23 : (lits = (clause_lits_addr (c)))) (PreH24 : (clause_lits_pointer c lits )) (PreH25 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH26 : (0 <= ind)) (PreH27 : (ind < (ms_qtail (Mscan)))) (PreH28 : (0 <= j)) (PreH29 : (j <= ((@Zlength Z) (clause_words2)))) (PreH30 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> (ms_var_inc (Mscan)))
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") (ms_order (Mscan)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") (ms_tagged (Mscan)) )
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n (ms_orderpos (Mscan)) )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n (ms_activity (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_67_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <= 0)) (PreH2 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH4 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_3 < anz_n)) (PreH6 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : (retval_2 >= 0)) (PreH8 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH10 : (0 <= j)) (PreH11 : (j < ((@Zlength Z) (clause_words2)))) (PreH12 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH14 : (j < retval)) (PreH15 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH16 : (analysis_core_equiv Mact Mscan )) (PreH17 : (analysis_core_equiv M Mscan )) (PreH18 : (msolver_seed_shadow Mscan )) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH21 : (phase = AnalyzeInitial)) (PreH22 : (j = 0)) (PreH23 : (Mscan = Mact)) (PreH24 : (Ccur = (lits_denote (clause_words2)))) (PreH25 : (lits = (clause_lits_addr (c)))) (PreH26 : (clause_lits_pointer c lits )) (PreH27 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH28 : (0 <= ind)) (PreH29 : (ind < (ms_qtail (Mscan)))) (PreH30 : (0 <= j)) (PreH31 : (j <= ((@Zlength Z) (clause_words2)))) (PreH32 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
@@ -18346,7 +21278,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_51_learnt :=
+Definition solver_analyze_safety_wit_68_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <= 0)) (PreH2 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH4 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_3 < anz_n)) (PreH6 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : (retval_2 >= 0)) (PreH8 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH10 : (0 <= j)) (PreH11 : (j < ((@Zlength Z) (clause_words2)))) (PreH12 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH14 : (j < retval)) (PreH15 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH16 : (analysis_core_equiv Mact Mscan )) (PreH17 : (analysis_core_equiv M Mscan )) (PreH18 : (msolver_seed_shadow Mscan )) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH21 : (phase = AnalyzeInitial)) (PreH22 : (j = 0)) (PreH23 : (Mscan = Mact)) (PreH24 : (Ccur = (lits_denote (clause_words2)))) (PreH25 : (lits = (clause_lits_addr (c)))) (PreH26 : (clause_lits_pointer c lits )) (PreH27 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH28 : (0 <= ind)) (PreH29 : (ind < (ms_qtail (Mscan)))) (PreH30 : (0 <= j)) (PreH31 : (j <= ((@Zlength Z) (clause_words2)))) (PreH32 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> (ms_var_inc (Mscan)))
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") (ms_order (Mscan)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") (ms_tagged (Mscan)) )
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n (ms_orderpos (Mscan)) )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n (ms_activity (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_69_learnt :=
 (
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <= 0)) (PreH2 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH4 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_3 < anz_n)) (PreH6 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : (retval_2 >= 0)) (PreH8 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH10 : (0 <= j)) (PreH11 : (j < ((@Zlength Z) (clause_words2)))) (PreH12 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH14 : (j < retval)) (PreH15 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH16 : (analysis_core_equiv Mact Mscan )) (PreH17 : (analysis_core_equiv M Mscan )) (PreH18 : (msolver_seed_shadow Mscan )) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH21 : (phase = AnalyzeInitial)) (PreH22 : (0 < j)) (PreH23 : (Ccur = (lits_denote (clause_words2)))) (PreH24 : (lits = (clause_lits_addr (c)))) (PreH25 : (clause_lits_pointer c lits )) (PreH26 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH27 : (0 <= ind)) (PreH28 : (ind < (ms_qtail (Mscan)))) (PreH29 : (0 <= j)) (PreH30 : (j <= ((@Zlength Z) (clause_words2)))) (PreH31 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
@@ -18454,7 +21440,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 ).
 
-Definition solver_analyze_safety_wit_51_learnt_split_goal_1 :=
+Definition solver_analyze_safety_wit_69_learnt_split_goal_1 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <= 0)) (PreH2 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH4 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_3 < anz_n)) (PreH6 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : (retval_2 >= 0)) (PreH8 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH10 : (0 <= j)) (PreH11 : (j < ((@Zlength Z) (clause_words2)))) (PreH12 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH14 : (j < retval)) (PreH15 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH16 : (analysis_core_equiv Mact Mscan )) (PreH17 : (analysis_core_equiv M Mscan )) (PreH18 : (msolver_seed_shadow Mscan )) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH21 : (phase = AnalyzeInitial)) (PreH22 : (0 < j)) (PreH23 : (Ccur = (lits_denote (clause_words2)))) (PreH24 : (lits = (clause_lits_addr (c)))) (PreH25 : (clause_lits_pointer c lits )) (PreH26 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH27 : (0 <= ind)) (PreH28 : (ind < (ms_qtail (Mscan)))) (PreH29 : (0 <= j)) (PreH30 : (j <= ((@Zlength Z) (clause_words2)))) (PreH31 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
@@ -18507,7 +21493,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((j + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_analyze_safety_wit_51_learnt_split_goal_2 :=
+Definition solver_analyze_safety_wit_69_learnt_split_goal_2 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <= 0)) (PreH2 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH4 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_3 < anz_n)) (PreH6 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : (retval_2 >= 0)) (PreH8 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH10 : (0 <= j)) (PreH11 : (j < ((@Zlength Z) (clause_words2)))) (PreH12 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH14 : (j < retval)) (PreH15 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH16 : (analysis_core_equiv Mact Mscan )) (PreH17 : (analysis_core_equiv M Mscan )) (PreH18 : (msolver_seed_shadow Mscan )) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH21 : (phase = AnalyzeInitial)) (PreH22 : (0 < j)) (PreH23 : (Ccur = (lits_denote (clause_words2)))) (PreH24 : (lits = (clause_lits_addr (c)))) (PreH25 : (clause_lits_pointer c lits )) (PreH26 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH27 : (0 <= ind)) (PreH28 : (ind < (ms_qtail (Mscan)))) (PreH29 : (0 <= j)) (PreH30 : (j <= ((@Zlength Z) (clause_words2)))) (PreH31 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
@@ -18560,7 +21546,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_52_learnt :=
+Definition solver_analyze_safety_wit_70_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <= 0)) (PreH2 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH4 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_3 < anz_n)) (PreH6 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : (retval_2 >= 0)) (PreH8 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH10 : (0 <= j)) (PreH11 : (j < ((@Zlength Z) (clause_words2)))) (PreH12 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH14 : (j < retval)) (PreH15 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH16 : (analysis_core_equiv Mact Mscan )) (PreH17 : (analysis_core_equiv M Mscan )) (PreH18 : (msolver_seed_shadow Mscan )) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH21 : (phase = AnalyzeInitial)) (PreH22 : (0 < j)) (PreH23 : (Ccur = (lits_denote (clause_words2)))) (PreH24 : (lits = (clause_lits_addr (c)))) (PreH25 : (clause_lits_pointer c lits )) (PreH26 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH27 : (0 <= ind)) (PreH28 : (ind < (ms_qtail (Mscan)))) (PreH29 : (0 <= j)) (PreH30 : (j <= ((@Zlength Z) (clause_words2)))) (PreH31 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> (ms_var_inc (Mscan)))
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") (ms_order (Mscan)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") (ms_tagged (Mscan)) )
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n (ms_orderpos (Mscan)) )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n (ms_activity (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_71_learnt :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <= 0)) (PreH2 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH4 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_3 < anz_n)) (PreH6 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : (retval_2 >= 0)) (PreH8 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH10 : (0 <= j)) (PreH11 : (j < ((@Zlength Z) (clause_words2)))) (PreH12 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH14 : (j < retval)) (PreH15 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH16 : (analysis_core_equiv Mact Mscan )) (PreH17 : (analysis_core_equiv M Mscan )) (PreH18 : (msolver_seed_shadow Mscan )) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH21 : (phase = AnalyzeSelected)) (PreH22 : (j = 1)) (PreH23 : (Mscan = Mact)) (PreH24 : (Ccur = (lits_denote (clause_words2)))) (PreH25 : (lits = (clause_lits_addr (c)))) (PreH26 : (clause_lits_pointer c lits )) (PreH27 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH28 : (0 <= ind)) (PreH29 : (ind < (ms_qtail (Mscan)))) (PreH30 : (0 <= j)) (PreH31 : (j <= ((@Zlength Z) (clause_words2)))) (PreH32 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
@@ -18614,7 +21654,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_53_learnt :=
+Definition solver_analyze_safety_wit_72_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <= 0)) (PreH2 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH4 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_3 < anz_n)) (PreH6 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : (retval_2 >= 0)) (PreH8 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH10 : (0 <= j)) (PreH11 : (j < ((@Zlength Z) (clause_words2)))) (PreH12 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH14 : (j < retval)) (PreH15 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH16 : (analysis_core_equiv Mact Mscan )) (PreH17 : (analysis_core_equiv M Mscan )) (PreH18 : (msolver_seed_shadow Mscan )) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH21 : (phase = AnalyzeSelected)) (PreH22 : (j = 1)) (PreH23 : (Mscan = Mact)) (PreH24 : (Ccur = (lits_denote (clause_words2)))) (PreH25 : (lits = (clause_lits_addr (c)))) (PreH26 : (clause_lits_pointer c lits )) (PreH27 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH28 : (0 <= ind)) (PreH29 : (ind < (ms_qtail (Mscan)))) (PreH30 : (0 <= j)) (PreH31 : (j <= ((@Zlength Z) (clause_words2)))) (PreH32 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> (ms_var_inc (Mscan)))
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") (ms_order (Mscan)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") (ms_tagged (Mscan)) )
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n (ms_orderpos (Mscan)) )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n (ms_activity (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_73_learnt :=
 (
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <= 0)) (PreH2 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH4 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_3 < anz_n)) (PreH6 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : (retval_2 >= 0)) (PreH8 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH10 : (0 <= j)) (PreH11 : (j < ((@Zlength Z) (clause_words2)))) (PreH12 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH14 : (j < retval)) (PreH15 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH16 : (analysis_core_equiv Mact Mscan )) (PreH17 : (analysis_core_equiv M Mscan )) (PreH18 : (msolver_seed_shadow Mscan )) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH21 : (phase = AnalyzeSelected)) (PreH22 : (1 < j)) (PreH23 : (Ccur = (lits_denote (clause_words2)))) (PreH24 : (lits = (clause_lits_addr (c)))) (PreH25 : (clause_lits_pointer c lits )) (PreH26 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH27 : (0 <= ind)) (PreH28 : (ind < (ms_qtail (Mscan)))) (PreH29 : (0 <= j)) (PreH30 : (j <= ((@Zlength Z) (clause_words2)))) (PreH31 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
@@ -18722,7 +21816,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 ).
 
-Definition solver_analyze_safety_wit_53_learnt_split_goal_1 :=
+Definition solver_analyze_safety_wit_73_learnt_split_goal_1 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <= 0)) (PreH2 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH4 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_3 < anz_n)) (PreH6 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : (retval_2 >= 0)) (PreH8 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH10 : (0 <= j)) (PreH11 : (j < ((@Zlength Z) (clause_words2)))) (PreH12 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH14 : (j < retval)) (PreH15 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH16 : (analysis_core_equiv Mact Mscan )) (PreH17 : (analysis_core_equiv M Mscan )) (PreH18 : (msolver_seed_shadow Mscan )) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH21 : (phase = AnalyzeSelected)) (PreH22 : (1 < j)) (PreH23 : (Ccur = (lits_denote (clause_words2)))) (PreH24 : (lits = (clause_lits_addr (c)))) (PreH25 : (clause_lits_pointer c lits )) (PreH26 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH27 : (0 <= ind)) (PreH28 : (ind < (ms_qtail (Mscan)))) (PreH29 : (0 <= j)) (PreH30 : (j <= ((@Zlength Z) (clause_words2)))) (PreH31 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
@@ -18775,7 +21869,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((j + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_analyze_safety_wit_53_learnt_split_goal_2 :=
+Definition solver_analyze_safety_wit_73_learnt_split_goal_2 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <= 0)) (PreH2 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH4 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_3 < anz_n)) (PreH6 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : (retval_2 >= 0)) (PreH8 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH10 : (0 <= j)) (PreH11 : (j < ((@Zlength Z) (clause_words2)))) (PreH12 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH14 : (j < retval)) (PreH15 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH16 : (analysis_core_equiv Mact Mscan )) (PreH17 : (analysis_core_equiv M Mscan )) (PreH18 : (msolver_seed_shadow Mscan )) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH21 : (phase = AnalyzeSelected)) (PreH22 : (1 < j)) (PreH23 : (Ccur = (lits_denote (clause_words2)))) (PreH24 : (lits = (clause_lits_addr (c)))) (PreH25 : (clause_lits_pointer c lits )) (PreH26 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH27 : (0 <= ind)) (PreH28 : (ind < (ms_qtail (Mscan)))) (PreH29 : (0 <= j)) (PreH30 : (j <= ((@Zlength Z) (clause_words2)))) (PreH31 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
   **  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
@@ -18828,7 +21922,61 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_54 :=
+Definition solver_analyze_safety_wit_74_learnt :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mact: msolver) (is_learnt2: bool) (clause_words2: (@list Z)) (Mscan: msolver) (S0: (@list Z)) (R0: (@list Z)) (learnt0: clause) (x: Z) (Sscan: (@list Z)) (Rscan: (@list Z)) (learnt_scan: clause) (words_scan: (@list Z)) (activity_ptr_scan: Z) (orderpos_ptr_scan: Z) (cnt: Z) (ind: Z) (j: Z) (lits: Z) (c: Z) (tags: Z) (trail: Z) (reasons: Z) (p_p_v: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (retval_4: Z) (retval_5: Z)  (PreH1 : ((Znth (retval_5 - 0 ) (mt_levels ((ms_core (Mscan)))) 0) <= 0)) (PreH2 : (retval_5 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH3 : ((Znth (retval_4 - 0 ) (ms_tags (Mscan)) 0) = 0)) (PreH4 : (retval_4 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH5 : (retval_3 < anz_n)) (PreH6 : (retval_3 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH7 : (retval_2 >= 0)) (PreH8 : (retval_2 = (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH9 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )) (PreH10 : (0 <= j)) (PreH11 : (j < ((@Zlength Z) (clause_words2)))) (PreH12 : (0 <= (lit_var_c ((Znth (j - 0 ) clause_words2 0))))) (PreH13 : ((lit_var_c ((Znth (j - 0 ) clause_words2 0))) < anz_n)) (PreH14 : (j < retval)) (PreH15 : (retval = ((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ))) (PreH16 : (analysis_core_equiv Mact Mscan )) (PreH17 : (analysis_core_equiv M Mscan )) (PreH18 : (msolver_seed_shadow Mscan )) (PreH19 : ((2 * anz_n ) <= INT_MAX)) (PreH20 : (analyze_clause_scan_inv anz_n anz_F anz_A_arr K Mact Mscan anz_focus phase Ccur j ind S0 R0 learnt0 x Sscan Rscan learnt_scan words_scan cnt )) (PreH21 : (phase = AnalyzeSelected)) (PreH22 : (1 < j)) (PreH23 : (Ccur = (lits_denote (clause_words2)))) (PreH24 : (lits = (clause_lits_addr (c)))) (PreH25 : (clause_lits_pointer c lits )) (PreH26 : (((clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))) ÷ 2 ) = ((@Zlength Z) (clause_words2)))) (PreH27 : (0 <= ind)) (PreH28 : (ind < (ms_qtail (Mscan)))) (PreH29 : (0 <= j)) (PreH30 : (j <= ((@Zlength Z) (clause_words2)))) (PreH31 : ((@Forall Z) (lit_wf_c (anz_n)) clause_words2 )),
+  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mscan)))) )
+  **  (CharArray.seg tags 0 anz_n (ms_tags (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  (solver_analyze_frame s Mscan anz_wl )
+  **  (solver_analyze_inert_at s Mscan anz_n activity_ptr_scan orderpos_ptr_scan reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mscan)))
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> (ms_var_inc (Mscan)))
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") (ms_order (Mscan)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") (ms_tagged (Mscan)) )
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mscan)))) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mscan)) )
+  **  (IntArray.seg orderpos_ptr_scan 0 anz_n (ms_orderpos (Mscan)) )
+  **  (DoubleArray.seg activity_ptr_scan 0 anz_n (ms_activity (Mscan)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_scan)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.seg lits 0 ((@Zlength Z) (clause_words2)) clause_words2 )
+  **  (((clause_hdr_addr (c))) # Int  |-> (clause_hdr_word (is_learnt2) (((@Zlength Z) (clause_words2)))))
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |-> c)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_scan )
+  **  (activity_state c is_learnt2 ((@Zlength Z) (clause_words2)) )
+  **  (analysis_clause_remainder Mscan c is_learnt2 clause_words2 )
+  **  ((( &( "p" ) )) # Int  |-> p_p_v)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_75 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mresolved: msolver) (Sresolved: (@list Z)) (Rresolved: (@list Z)) (learnt_resolved: clause) (words_resolved: (@list Z)) (activity_ptr_back: Z) (orderpos_ptr_back: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z)  (PreH1 : ((Znth (retval - 0 ) (ms_tags (Mresolved)) 0) = 0)) (PreH2 : (retval = (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH3 : (analysis_core_equiv M Mresolved )) (PreH4 : (msolver_seed_shadow Mresolved )) (PreH5 : (analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mresolved anz_focus words_resolved cnt ind Sresolved Rresolved learnt_resolved )) (PreH6 : (0 <= ind)) (PreH7 : (ind < (ms_qtail (Mresolved)))) (PreH8 : (0 <= (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH9 : ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH10 : (((Znth ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) - 0 ) (ms_tags (Mresolved)) 0) = 0) -> (0 < ind))),
   (CharArray.seg tags 0 anz_n (ms_tags (Mresolved)) )
   **  (IntArray.seg trail 0 (ms_qtail (Mresolved)) (mt_trail ((ms_core (Mresolved)))) )
@@ -18881,7 +22029,60 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (ind - 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_55 :=
+Definition solver_analyze_safety_wit_76 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mresolved: msolver) (Sresolved: (@list Z)) (Rresolved: (@list Z)) (learnt_resolved: clause) (words_resolved: (@list Z)) (activity_ptr_back: Z) (orderpos_ptr_back: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z)  (PreH1 : ((Znth (retval - 0 ) (ms_tags (Mresolved)) 0) = 0)) (PreH2 : (retval = (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH3 : (analysis_core_equiv M Mresolved )) (PreH4 : (msolver_seed_shadow Mresolved )) (PreH5 : (analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mresolved anz_focus words_resolved cnt ind Sresolved Rresolved learnt_resolved )) (PreH6 : (0 <= ind)) (PreH7 : (ind < (ms_qtail (Mresolved)))) (PreH8 : (0 <= (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH9 : ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH10 : (((Znth ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) - 0 ) (ms_tags (Mresolved)) 0) = 0) -> (0 < ind))),
+  (CharArray.seg tags 0 anz_n (ms_tags (Mresolved)) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mresolved)) (mt_trail ((ms_core (Mresolved)))) )
+  **  (solver_analyze_frame s Mresolved anz_wl )
+  **  (solver_analyze_inert_at s Mresolved anz_n activity_ptr_back orderpos_ptr_back reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mresolved)))
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> (ms_var_inc (Mresolved)))
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mresolved)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") (ms_order (Mresolved)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") (ms_tagged (Mresolved)) )
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mresolved)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mresolved)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mresolved)) )
+  **  (IntArray.seg orderpos_ptr_back 0 anz_n (ms_orderpos (Mresolved)) )
+  **  (DoubleArray.seg activity_ptr_back 0 anz_n (ms_activity (Mresolved)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_back)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_back)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mresolved)))
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_resolved )
+  **  (clause_db_rep (ms_prob (Mresolved)) )
+  **  (clause_db_rep (ms_learnt (Mresolved)) )
+  **  (binary_scratch_rep (ms_binary (Mresolved)) (ms_binary_lits (Mresolved)) )
+  **  ((( &( "c" ) )) # Ptr  |->_)
+  **  ((( &( "p" ) )) # Int  |->_)
+  **  ((( &( "lits" ) )) # Ptr  |->_)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_77 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mresolved: msolver) (Sresolved: (@list Z)) (Rresolved: (@list Z)) (learnt_resolved: clause) (words_resolved: (@list Z)) (activity_ptr_back: Z) (orderpos_ptr_back: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z)  (PreH1 : ((Znth (retval - 0 ) (ms_tags (Mresolved)) 0) <> 0)) (PreH2 : (retval = (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH3 : (analysis_core_equiv M Mresolved )) (PreH4 : (msolver_seed_shadow Mresolved )) (PreH5 : (analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mresolved anz_focus words_resolved cnt ind Sresolved Rresolved learnt_resolved )) (PreH6 : (0 <= ind)) (PreH7 : (ind < (ms_qtail (Mresolved)))) (PreH8 : (0 <= (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH9 : ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH10 : (((Znth ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) - 0 ) (ms_tags (Mresolved)) 0) = 0) -> (0 < ind))),
   (CharArray.seg tags 0 anz_n (ms_tags (Mresolved)) )
   **  (IntArray.seg trail 0 (ms_qtail (Mresolved)) (mt_trail ((ms_core (Mresolved)))) )
@@ -18934,7 +22135,60 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (ind - 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_56 :=
+Definition solver_analyze_safety_wit_78 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mresolved: msolver) (Sresolved: (@list Z)) (Rresolved: (@list Z)) (learnt_resolved: clause) (words_resolved: (@list Z)) (activity_ptr_back: Z) (orderpos_ptr_back: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z)  (PreH1 : ((Znth (retval - 0 ) (ms_tags (Mresolved)) 0) <> 0)) (PreH2 : (retval = (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH3 : (analysis_core_equiv M Mresolved )) (PreH4 : (msolver_seed_shadow Mresolved )) (PreH5 : (analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mresolved anz_focus words_resolved cnt ind Sresolved Rresolved learnt_resolved )) (PreH6 : (0 <= ind)) (PreH7 : (ind < (ms_qtail (Mresolved)))) (PreH8 : (0 <= (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH9 : ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH10 : (((Znth ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) - 0 ) (ms_tags (Mresolved)) 0) = 0) -> (0 < ind))),
+  (CharArray.seg tags 0 anz_n (ms_tags (Mresolved)) )
+  **  (IntArray.seg trail 0 (ms_qtail (Mresolved)) (mt_trail ((ms_core (Mresolved)))) )
+  **  (solver_analyze_frame s Mresolved anz_wl )
+  **  (solver_analyze_inert_at s Mresolved anz_n activity_ptr_back orderpos_ptr_back reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mresolved)))
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> (ms_var_inc (Mresolved)))
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mresolved)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") (ms_order (Mresolved)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") (ms_tagged (Mresolved)) )
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mresolved)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mresolved)))) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mresolved)) )
+  **  (IntArray.seg orderpos_ptr_back 0 anz_n (ms_orderpos (Mresolved)) )
+  **  (DoubleArray.seg activity_ptr_back 0 anz_n (ms_activity (Mresolved)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_back)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_back)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mresolved)))
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "ind" ) )) # Int  |-> ind)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_resolved )
+  **  (clause_db_rep (ms_prob (Mresolved)) )
+  **  (clause_db_rep (ms_learnt (Mresolved)) )
+  **  (binary_scratch_rep (ms_binary (Mresolved)) (ms_binary_lits (Mresolved)) )
+  **  ((( &( "c" ) )) # Ptr  |->_)
+  **  ((( &( "p" ) )) # Int  |->_)
+  **  ((( &( "lits" ) )) # Ptr  |->_)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_79 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mresolved: msolver) (Sresolved: (@list Z)) (Rresolved: (@list Z)) (learnt_resolved: clause) (words_resolved: (@list Z)) (activity_ptr_back: Z) (orderpos_ptr_back: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z)  (PreH1 : ((Znth (retval - 0 ) (ms_tags (Mresolved)) 0) <> 0)) (PreH2 : (retval = (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH3 : (analysis_core_equiv M Mresolved )) (PreH4 : (msolver_seed_shadow Mresolved )) (PreH5 : (analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mresolved anz_focus words_resolved cnt ind Sresolved Rresolved learnt_resolved )) (PreH6 : (0 <= ind)) (PreH7 : (ind < (ms_qtail (Mresolved)))) (PreH8 : (0 <= (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH9 : ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH10 : (((Znth ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) - 0 ) (ms_tags (Mresolved)) 0) = 0) -> (0 < ind))),
   (CharArray.seg tags 0 anz_n (ms_tags (Mresolved)) )
   **  (IntArray.seg trail 0 (ms_qtail (Mresolved)) (mt_trail ((ms_core (Mresolved)))) )
@@ -18987,7 +22241,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= ((ind - 1 ) + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_57 :=
+Definition solver_analyze_safety_wit_80 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mresolved: msolver) (Sresolved: (@list Z)) (Rresolved: (@list Z)) (learnt_resolved: clause) (words_resolved: (@list Z)) (activity_ptr_back: Z) (orderpos_ptr_back: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z)  (PreH1 : ((Znth (retval - 0 ) (ms_tags (Mresolved)) 0) <> 0)) (PreH2 : (retval = (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH3 : (analysis_core_equiv M Mresolved )) (PreH4 : (msolver_seed_shadow Mresolved )) (PreH5 : (analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mresolved anz_focus words_resolved cnt ind Sresolved Rresolved learnt_resolved )) (PreH6 : (0 <= ind)) (PreH7 : (ind < (ms_qtail (Mresolved)))) (PreH8 : (0 <= (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH9 : ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH10 : (((Znth ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) - 0 ) (ms_tags (Mresolved)) 0) = 0) -> (0 < ind))),
   (CharArray.seg tags 0 anz_n (ms_tags (Mresolved)) )
   **  (IntArray.seg trail 0 (ms_qtail (Mresolved)) (mt_trail ((ms_core (Mresolved)))) )
@@ -19040,7 +22294,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_analyze_safety_wit_58 :=
+Definition solver_analyze_safety_wit_81 :=
 (
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mresolved: msolver) (Sresolved: (@list Z)) (Rresolved: (@list Z)) (learnt_resolved: clause) (words_resolved: (@list Z)) (activity_ptr_back: Z) (orderpos_ptr_back: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH2 : (0 <= (lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH3 : ((lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH4 : (0 <= (lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH5 : ((lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH6 : ((Znth (retval - 0 ) (ms_tags (Mresolved)) 0) <> 0)) (PreH7 : (retval = (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH8 : (analysis_core_equiv M Mresolved )) (PreH9 : (msolver_seed_shadow Mresolved )) (PreH10 : (analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mresolved anz_focus words_resolved cnt ind Sresolved Rresolved learnt_resolved )) (PreH11 : (0 <= ind)) (PreH12 : (ind < (ms_qtail (Mresolved)))) (PreH13 : (0 <= (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH14 : ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH15 : (((Znth ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) - 0 ) (ms_tags (Mresolved)) 0) = 0) -> (0 < ind))),
   (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mresolved)) )
@@ -19146,7 +22400,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (cnt - 1 )) ”
 ).
 
-Definition solver_analyze_safety_wit_58_split_goal_1 :=
+Definition solver_analyze_safety_wit_81_split_goal_1 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mresolved: msolver) (Sresolved: (@list Z)) (Rresolved: (@list Z)) (learnt_resolved: clause) (words_resolved: (@list Z)) (activity_ptr_back: Z) (orderpos_ptr_back: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH2 : (0 <= (lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH3 : ((lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH4 : (0 <= (lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH5 : ((lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH6 : ((Znth (retval - 0 ) (ms_tags (Mresolved)) 0) <> 0)) (PreH7 : (retval = (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH8 : (analysis_core_equiv M Mresolved )) (PreH9 : (msolver_seed_shadow Mresolved )) (PreH10 : (analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mresolved anz_focus words_resolved cnt ind Sresolved Rresolved learnt_resolved )) (PreH11 : (0 <= ind)) (PreH12 : (ind < (ms_qtail (Mresolved)))) (PreH13 : (0 <= (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH14 : ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH15 : (((Znth ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) - 0 ) (ms_tags (Mresolved)) 0) = 0) -> (0 < ind))),
   (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mresolved)) )
   **  ((( &( "ind" ) )) # Int  |-> (ind - 1 ))
@@ -19198,7 +22452,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((cnt - 1 ) <= INT_MAX) ”
 .
 
-Definition solver_analyze_safety_wit_58_split_goal_2 :=
+Definition solver_analyze_safety_wit_81_split_goal_2 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mresolved: msolver) (Sresolved: (@list Z)) (Rresolved: (@list Z)) (learnt_resolved: clause) (words_resolved: (@list Z)) (activity_ptr_back: Z) (orderpos_ptr_back: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH2 : (0 <= (lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH3 : ((lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH4 : (0 <= (lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH5 : ((lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH6 : ((Znth (retval - 0 ) (ms_tags (Mresolved)) 0) <> 0)) (PreH7 : (retval = (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH8 : (analysis_core_equiv M Mresolved )) (PreH9 : (msolver_seed_shadow Mresolved )) (PreH10 : (analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mresolved anz_focus words_resolved cnt ind Sresolved Rresolved learnt_resolved )) (PreH11 : (0 <= ind)) (PreH12 : (ind < (ms_qtail (Mresolved)))) (PreH13 : (0 <= (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH14 : ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH15 : (((Znth ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) - 0 ) (ms_tags (Mresolved)) 0) = 0) -> (0 < ind))),
   (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mresolved)) )
   **  ((( &( "ind" ) )) # Int  |-> (ind - 1 ))
@@ -19250,7 +22504,60 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((INT_MIN) <= (cnt - 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_59 :=
+Definition solver_analyze_safety_wit_82 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (Mresolved: msolver) (Sresolved: (@list Z)) (Rresolved: (@list Z)) (learnt_resolved: clause) (words_resolved: (@list Z)) (activity_ptr_back: Z) (orderpos_ptr_back: Z) (ind: Z) (cnt: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH2 : (0 <= (lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH3 : ((lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH4 : (0 <= (lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH5 : ((lit_var_c ((Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH6 : ((Znth (retval - 0 ) (ms_tags (Mresolved)) 0) <> 0)) (PreH7 : (retval = (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH8 : (analysis_core_equiv M Mresolved )) (PreH9 : (msolver_seed_shadow Mresolved )) (PreH10 : (analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mresolved anz_focus words_resolved cnt ind Sresolved Rresolved learnt_resolved )) (PreH11 : (0 <= ind)) (PreH12 : (ind < (ms_qtail (Mresolved)))) (PreH13 : (0 <= (lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))))) (PreH14 : ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) < anz_n)) (PreH15 : (((Znth ((lit_var_c ((Znth (ind - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))) - 0 ) (ms_tags (Mresolved)) 0) = 0) -> (0 < ind))),
+  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mresolved)) )
+  **  ((( &( "ind" ) )) # Int  |-> (ind - 1 ))
+  **  ((( &( "p" ) )) # Int  |-> (Znth (((ind - 1 ) + 1 ) - 0 ) (mt_trail ((ms_core (Mresolved)))) 0))
+  **  (IntArray.seg trail 0 (ms_qtail (Mresolved)) (mt_trail ((ms_core (Mresolved)))) )
+  **  (CharArray.seg tags 0 anz_n (ms_tags (Mresolved)) )
+  **  (solver_analyze_frame s Mresolved anz_wl )
+  **  (solver_analyze_inert_at s Mresolved anz_n activity_ptr_back orderpos_ptr_back reasons levels_ptr trail tags )
+  **  ((&((s)  # "solver_t" ->ₛ "cla_inc")) # Float  |-> (ms_cla_inc (Mresolved)))
+  **  ((&((s)  # "solver_t" ->ₛ "var_inc")) # Double  |-> (ms_var_inc (Mresolved)))
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mresolved)))) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "order") (ms_order (Mresolved)) )
+  **  (Veci.rep &((s)  # "solver_t" ->ₛ "tagged") (ms_tagged (Mresolved)) )
+  **  (Vecp.rep &((s)  # "solver_t" ->ₛ "learnts") (db_words ((ms_learnt (Mresolved)))) )
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mresolved)))) )
+  **  (IntArray.seg orderpos_ptr_back 0 anz_n (ms_orderpos (Mresolved)) )
+  **  (DoubleArray.seg activity_ptr_back 0 anz_n (ms_activity (Mresolved)) )
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  ((&((s)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trail)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "orderpos")) # Ptr  |-> orderpos_ptr_back)
+  **  ((&((s)  # "solver_t" ->ₛ "activity")) # Ptr  |-> activity_ptr_back)
+  **  ((&((s)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mresolved)))
+  **  ((&((s)  # "solver_t" ->ₛ "size")) # Int  |-> anz_n)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (Veci.rep learnt words_resolved )
+  **  (clause_db_rep (ms_prob (Mresolved)) )
+  **  (clause_db_rep (ms_learnt (Mresolved)) )
+  **  (binary_scratch_rep (ms_binary (Mresolved)) (ms_binary_lits (Mresolved)) )
+  **  ((( &( "c" ) )) # Ptr  |-> (Znth (retval_2 - 0 ) (ms_reason_words (Mresolved)) 0))
+  **  ((( &( "lits" ) )) # Ptr  |->_)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_83 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (words: (@list Z)) (cnt: Z) (c: Z) (p: Z) (ind: Z) (tags: Z) (trail: Z) (reasons: Z)  (PreH1 : (analysis_core_equiv M Mcur )) (PreH2 : (msolver_seed_shadow Mcur )) (PreH3 : (cnt > 0)) (PreH4 : (c <> 0)) (PreH5 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mcur anz_focus phase c Ccur words cnt ind p )) (PreH6 : ((ms_root_level (Mcur)) < ((@Zlength Z) ((mt_lim ((ms_core (Mcur)))))))) (PreH7 : ((2 * anz_n ) <= INT_MAX)),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
@@ -19279,7 +22586,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_60 :=
+Definition solver_analyze_safety_wit_84 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (words: (@list Z)) (cnt: Z) (c_exit: Z) (ind_exit: Z) (p: Z) (tags: Z) (trail: Z) (reasons: Z)  (PreH1 : (analysis_core_equiv M Mcur )) (PreH2 : (msolver_seed_shadow Mcur )) (PreH3 : (cnt = 0)) (PreH4 : (analyze_resolution_exit anz_n anz_F anz_A_arr K Mcur anz_focus p words )) (PreH5 : ((ms_root_level (Mcur)) < ((@Zlength Z) ((mt_lim ((ms_core (Mcur)))))))) (PreH6 : ((2 * anz_n ) <= INT_MAX)),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
@@ -19308,7 +22615,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_61 :=
+Definition solver_analyze_safety_wit_85 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (words: (@list Z)) (cnt: Z) (c: Z) (p: Z) (ind: Z) (tags: Z) (trail: Z) (reasons: Z)  (PreH1 : (cnt <= 0)) (PreH2 : (analysis_core_equiv M Mcur )) (PreH3 : (msolver_seed_shadow Mcur )) (PreH4 : (cnt > 0)) (PreH5 : (c <> 0)) (PreH6 : (analyze_resolution_loop_inv anz_n anz_F anz_A_arr K Mcur anz_focus phase c Ccur words cnt ind p )) (PreH7 : ((ms_root_level (Mcur)) < ((@Zlength Z) ((mt_lim ((ms_core (Mcur)))))))) (PreH8 : ((2 * anz_n ) <= INT_MAX)),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
@@ -19336,7 +22643,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ False ”
 .
 
-Definition solver_analyze_safety_wit_62 :=
+Definition solver_analyze_safety_wit_86 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (words: (@list Z)) (cnt: Z) (c_exit: Z) (ind_exit: Z) (p: Z) (tags: Z) (trail: Z) (reasons: Z)  (PreH1 : (cnt > 0)) (PreH2 : (analysis_core_equiv M Mcur )) (PreH3 : (msolver_seed_shadow Mcur )) (PreH4 : (cnt = 0)) (PreH5 : (analyze_resolution_exit anz_n anz_F anz_A_arr K Mcur anz_focus p words )) (PreH6 : ((ms_root_level (Mcur)) < ((@Zlength Z) ((mt_lim ((ms_core (Mcur)))))))) (PreH7 : ((2 * anz_n ) <= INT_MAX)),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
@@ -19364,7 +22671,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ False ”
 .
 
-Definition solver_analyze_safety_wit_63 :=
+Definition solver_analyze_safety_wit_87 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_before: (@list Z)) (learnt_ptr_uip: Z) (words_uip: (@list Z)) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (words: (@list Z)) (cnt: Z) (c_exit: Z) (ind_exit: Z) (p: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z) (cap: Z)  (PreH1 : (solver_shape Mresolution )) (PreH2 : ((2 * anz_n ) <= INT_MAX)) (PreH3 : (anz_n = (ms_size (Mresolution)))) (PreH4 : (words_uip = ((@replace_Znth Z) (0) ((lit_neg_c (p))) (words_before)))) (PreH5 : (analysis_core_equiv M Mresolution )) (PreH6 : (msolver_seed_shadow Mresolution )) (PreH7 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mresolution anz_focus )) (PreH8 : (1 <= ((@Zlength Z) (words_uip)))) (PreH9 : (((@Zlength Z) (words_uip)) <= anz_n)) (PreH10 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH11 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (words_uip)) )) (PreH12 : (analyze_clause_cert anz_n anz_F Mresolution words_uip )) (PreH13 : (analysis_tags_exact anz_n (ms_tags (Mresolution)) (ms_tagged (Mresolution)) )) (PreH14 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_uip)) (ms_tagged (Mresolution)) )) (PreH15 : (minimize_tag_scope anz_n Mresolution words_uip (@nil Z) )) (PreH16 : (vec_buf_ok cap learnt_ptr_uip )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (words_before)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (words_before)))) (PreH20 : (retval = (lit_neg_c (p)))) (PreH21 : (1 <= ((@Zlength Z) (words_before)))) (PreH22 : (analyze_resolution_exit anz_n anz_F anz_A_arr K Mresolution anz_focus p words_before )) (PreH23 : (1 <= ((@Zlength Z) (words_before)))) (PreH24 : (((@Zlength Z) (words_before)) <= anz_n)) (PreH25 : (analysis_core_equiv M Mresolution )) (PreH26 : (msolver_seed_shadow Mresolution )) (PreH27 : (analyze_resolution_exit anz_n anz_F anz_A_arr K Mresolution anz_focus p words_before )) (PreH28 : (cnt <= 0)) (PreH29 : (analysis_core_equiv M Mcur )) (PreH30 : (msolver_seed_shadow Mcur )) (PreH31 : (cnt = 0)) (PreH32 : (analyze_resolution_exit anz_n anz_F anz_A_arr K Mcur anz_focus p words )) (PreH33 : ((ms_root_level (Mcur)) < ((@Zlength Z) ((mt_lim ((ms_core (Mcur)))))))) (PreH34 : ((2 * anz_n ) <= INT_MAX)),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
@@ -19399,7 +22706,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_64 :=
+Definition solver_analyze_safety_wit_88 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_before: (@list Z)) (learnt_ptr_uip: Z) (words_uip: (@list Z)) (Mcur: msolver) (phase: analyze_resolution_phase) (Ccur: clause) (words: (@list Z)) (cnt: Z) (c_exit: Z) (ind_exit: Z) (p: Z) (tags: Z) (trail: Z) (reasons: Z) (retval: Z) (cap: Z)  (PreH1 : (solver_shape Mresolution )) (PreH2 : ((2 * anz_n ) <= INT_MAX)) (PreH3 : (anz_n = (ms_size (Mresolution)))) (PreH4 : (words_uip = ((@replace_Znth Z) (0) ((lit_neg_c (p))) (words_before)))) (PreH5 : (analysis_core_equiv M Mresolution )) (PreH6 : (msolver_seed_shadow Mresolution )) (PreH7 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mresolution anz_focus )) (PreH8 : (1 <= ((@Zlength Z) (words_uip)))) (PreH9 : (((@Zlength Z) (words_uip)) <= anz_n)) (PreH10 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH11 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (words_uip)) )) (PreH12 : (analyze_clause_cert anz_n anz_F Mresolution words_uip )) (PreH13 : (analysis_tags_exact anz_n (ms_tags (Mresolution)) (ms_tagged (Mresolution)) )) (PreH14 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_uip)) (ms_tagged (Mresolution)) )) (PreH15 : (minimize_tag_scope anz_n Mresolution words_uip (@nil Z) )) (PreH16 : (vec_buf_ok cap learnt_ptr_uip )) (PreH17 : (cap <= INT_MAX)) (PreH18 : (((@Zlength Z) (words_before)) <= cap)) (PreH19 : (0 <= ((@Zlength Z) (words_before)))) (PreH20 : (retval = (lit_neg_c (p)))) (PreH21 : (1 <= ((@Zlength Z) (words_before)))) (PreH22 : (analyze_resolution_exit anz_n anz_F anz_A_arr K Mresolution anz_focus p words_before )) (PreH23 : (1 <= ((@Zlength Z) (words_before)))) (PreH24 : (((@Zlength Z) (words_before)) <= anz_n)) (PreH25 : (analysis_core_equiv M Mresolution )) (PreH26 : (msolver_seed_shadow Mresolution )) (PreH27 : (analyze_resolution_exit anz_n anz_F anz_A_arr K Mresolution anz_focus p words_before )) (PreH28 : (cnt <= 0)) (PreH29 : (analysis_core_equiv M Mcur )) (PreH30 : (msolver_seed_shadow Mcur )) (PreH31 : (cnt = 0)) (PreH32 : (analyze_resolution_exit anz_n anz_F anz_A_arr K Mcur anz_focus p words )) (PreH33 : ((ms_root_level (Mcur)) < ((@Zlength Z) ((mt_lim ((ms_core (Mcur)))))))) (PreH34 : ((2 * anz_n ) <= INT_MAX)),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
@@ -19434,7 +22741,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_analyze_safety_wit_65 :=
+Definition solver_analyze_safety_wit_89 :=
 (
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (minl: Z) (i: Z) (reasons: Z) (tags: Z) (trail: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_uip 0))))) (PreH2 : (vec_buf_ok cap lits )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (words_uip)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (words_uip)))) (PreH6 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH7 : (0 <= i)) (PreH8 : (i < ((@Zlength Z) (words_uip)))) (PreH9 : (0 <= (lit_var_c ((Znth (i - 0 ) words_uip 0))))) (PreH10 : ((lit_var_c ((Znth (i - 0 ) words_uip 0))) < anz_n)) (PreH11 : (i < retval)) (PreH12 : (retval = ((@Zlength Z) (words_uip)))) (PreH13 : (solver_shape Mresolution )) (PreH14 : ((2 * anz_n ) <= INT_MAX)) (PreH15 : (0 <= minl)) (PreH16 : (minl <= UINT_MAX)) (PreH17 : (1 <= i)) (PreH18 : (i <= ((@Zlength Z) (words_uip)))) (PreH19 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH20 : (analysis_core_equiv M Mresolution )) (PreH21 : (msolver_seed_shadow Mresolution )) (PreH22 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mresolution anz_focus )) (PreH23 : (analysis_tags_exact anz_n (ms_tags (Mresolution)) (ms_tagged (Mresolution)) )) (PreH24 : (analyze_clause_cert anz_n anz_F Mresolution words_uip )) (PreH25 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_uip)) (ms_tagged (Mresolution)) )) (PreH26 : (minimize_tag_scope anz_n Mresolution words_uip (@nil Z) )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mresolution)))) )
@@ -19510,7 +22817,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ (0 <= (Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (Mresolution)))) 0) 31)) ”
 ).
 
-Definition solver_analyze_safety_wit_65_split_goal_1 :=
+Definition solver_analyze_safety_wit_89_split_goal_1 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (minl: Z) (i: Z) (reasons: Z) (tags: Z) (trail: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_uip 0))))) (PreH2 : (vec_buf_ok cap lits )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (words_uip)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (words_uip)))) (PreH6 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH7 : (0 <= i)) (PreH8 : (i < ((@Zlength Z) (words_uip)))) (PreH9 : (0 <= (lit_var_c ((Znth (i - 0 ) words_uip 0))))) (PreH10 : ((lit_var_c ((Znth (i - 0 ) words_uip 0))) < anz_n)) (PreH11 : (i < retval)) (PreH12 : (retval = ((@Zlength Z) (words_uip)))) (PreH13 : (solver_shape Mresolution )) (PreH14 : ((2 * anz_n ) <= INT_MAX)) (PreH15 : (0 <= minl)) (PreH16 : (minl <= UINT_MAX)) (PreH17 : (1 <= i)) (PreH18 : (i <= ((@Zlength Z) (words_uip)))) (PreH19 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH20 : (analysis_core_equiv M Mresolution )) (PreH21 : (msolver_seed_shadow Mresolution )) (PreH22 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mresolution anz_focus )) (PreH23 : (analysis_tags_exact anz_n (ms_tags (Mresolution)) (ms_tagged (Mresolution)) )) (PreH24 : (analyze_clause_cert anz_n anz_F Mresolution words_uip )) (PreH25 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_uip)) (ms_tagged (Mresolution)) )) (PreH26 : (minimize_tag_scope anz_n Mresolution words_uip (@nil Z) )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mresolution)))) )
   **  (IntArray.seg lits 0 ((@Zlength Z) (words_uip)) words_uip )
@@ -19547,7 +22854,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ ((Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (Mresolution)))) 0) 31) <= 31) ”
 .
 
-Definition solver_analyze_safety_wit_65_split_goal_2 :=
+Definition solver_analyze_safety_wit_89_split_goal_2 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (minl: Z) (i: Z) (reasons: Z) (tags: Z) (trail: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_uip 0))))) (PreH2 : (vec_buf_ok cap lits )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (words_uip)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (words_uip)))) (PreH6 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH7 : (0 <= i)) (PreH8 : (i < ((@Zlength Z) (words_uip)))) (PreH9 : (0 <= (lit_var_c ((Znth (i - 0 ) words_uip 0))))) (PreH10 : ((lit_var_c ((Znth (i - 0 ) words_uip 0))) < anz_n)) (PreH11 : (i < retval)) (PreH12 : (retval = ((@Zlength Z) (words_uip)))) (PreH13 : (solver_shape Mresolution )) (PreH14 : ((2 * anz_n ) <= INT_MAX)) (PreH15 : (0 <= minl)) (PreH16 : (minl <= UINT_MAX)) (PreH17 : (1 <= i)) (PreH18 : (i <= ((@Zlength Z) (words_uip)))) (PreH19 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH20 : (analysis_core_equiv M Mresolution )) (PreH21 : (msolver_seed_shadow Mresolution )) (PreH22 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mresolution anz_focus )) (PreH23 : (analysis_tags_exact anz_n (ms_tags (Mresolution)) (ms_tagged (Mresolution)) )) (PreH24 : (analyze_clause_cert anz_n anz_F Mresolution words_uip )) (PreH25 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_uip)) (ms_tagged (Mresolution)) )) (PreH26 : (minimize_tag_scope anz_n Mresolution words_uip (@nil Z) )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mresolution)))) )
   **  (IntArray.seg lits 0 ((@Zlength Z) (words_uip)) words_uip )
@@ -19584,7 +22891,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ (0 <= (Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (Mresolution)))) 0) 31)) ”
 .
 
-Definition solver_analyze_safety_wit_66 :=
+Definition solver_analyze_safety_wit_90 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (minl: Z) (i: Z) (reasons: Z) (tags: Z) (trail: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_uip 0))))) (PreH2 : (vec_buf_ok cap lits )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (words_uip)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (words_uip)))) (PreH6 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH7 : (0 <= i)) (PreH8 : (i < ((@Zlength Z) (words_uip)))) (PreH9 : (0 <= (lit_var_c ((Znth (i - 0 ) words_uip 0))))) (PreH10 : ((lit_var_c ((Znth (i - 0 ) words_uip 0))) < anz_n)) (PreH11 : (i < retval)) (PreH12 : (retval = ((@Zlength Z) (words_uip)))) (PreH13 : (solver_shape Mresolution )) (PreH14 : ((2 * anz_n ) <= INT_MAX)) (PreH15 : (0 <= minl)) (PreH16 : (minl <= UINT_MAX)) (PreH17 : (1 <= i)) (PreH18 : (i <= ((@Zlength Z) (words_uip)))) (PreH19 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH20 : (analysis_core_equiv M Mresolution )) (PreH21 : (msolver_seed_shadow Mresolution )) (PreH22 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mresolution anz_focus )) (PreH23 : (analysis_tags_exact anz_n (ms_tags (Mresolution)) (ms_tagged (Mresolution)) )) (PreH24 : (analyze_clause_cert anz_n anz_F Mresolution words_uip )) (PreH25 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_uip)) (ms_tagged (Mresolution)) )) (PreH26 : (minimize_tag_scope anz_n Mresolution words_uip (@nil Z) )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mresolution)))) )
   **  (IntArray.seg lits 0 ((@Zlength Z) (words_uip)) words_uip )
@@ -19622,7 +22929,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 31) ”
 .
 
-Definition solver_analyze_safety_wit_67 :=
+Definition solver_analyze_safety_wit_91 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (minl: Z) (i: Z) (reasons: Z) (tags: Z) (trail: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_uip 0))))) (PreH2 : (vec_buf_ok cap lits )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (words_uip)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (words_uip)))) (PreH6 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH7 : (0 <= i)) (PreH8 : (i < ((@Zlength Z) (words_uip)))) (PreH9 : (0 <= (lit_var_c ((Znth (i - 0 ) words_uip 0))))) (PreH10 : ((lit_var_c ((Znth (i - 0 ) words_uip 0))) < anz_n)) (PreH11 : (i < retval)) (PreH12 : (retval = ((@Zlength Z) (words_uip)))) (PreH13 : (solver_shape Mresolution )) (PreH14 : ((2 * anz_n ) <= INT_MAX)) (PreH15 : (0 <= minl)) (PreH16 : (minl <= UINT_MAX)) (PreH17 : (1 <= i)) (PreH18 : (i <= ((@Zlength Z) (words_uip)))) (PreH19 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH20 : (analysis_core_equiv M Mresolution )) (PreH21 : (msolver_seed_shadow Mresolution )) (PreH22 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mresolution anz_focus )) (PreH23 : (analysis_tags_exact anz_n (ms_tags (Mresolution)) (ms_tagged (Mresolution)) )) (PreH24 : (analyze_clause_cert anz_n anz_F Mresolution words_uip )) (PreH25 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_uip)) (ms_tagged (Mresolution)) )) (PreH26 : (minimize_tag_scope anz_n Mresolution words_uip (@nil Z) )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mresolution)))) )
   **  (IntArray.seg lits 0 ((@Zlength Z) (words_uip)) words_uip )
@@ -19659,7 +22966,44 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_68 :=
+Definition solver_analyze_safety_wit_92 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (minl: Z) (i: Z) (reasons: Z) (tags: Z) (trail: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_uip 0))))) (PreH2 : (vec_buf_ok cap lits )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (words_uip)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (words_uip)))) (PreH6 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH7 : (0 <= i)) (PreH8 : (i < ((@Zlength Z) (words_uip)))) (PreH9 : (0 <= (lit_var_c ((Znth (i - 0 ) words_uip 0))))) (PreH10 : ((lit_var_c ((Znth (i - 0 ) words_uip 0))) < anz_n)) (PreH11 : (i < retval)) (PreH12 : (retval = ((@Zlength Z) (words_uip)))) (PreH13 : (solver_shape Mresolution )) (PreH14 : ((2 * anz_n ) <= INT_MAX)) (PreH15 : (0 <= minl)) (PreH16 : (minl <= UINT_MAX)) (PreH17 : (1 <= i)) (PreH18 : (i <= ((@Zlength Z) (words_uip)))) (PreH19 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH20 : (analysis_core_equiv M Mresolution )) (PreH21 : (msolver_seed_shadow Mresolution )) (PreH22 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mresolution anz_focus )) (PreH23 : (analysis_tags_exact anz_n (ms_tags (Mresolution)) (ms_tagged (Mresolution)) )) (PreH24 : (analyze_clause_cert anz_n anz_F Mresolution words_uip )) (PreH25 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_uip)) (ms_tagged (Mresolution)) )) (PreH26 : (minimize_tag_scope anz_n Mresolution words_uip (@nil Z) )),
+  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mresolution)))) )
+  **  (IntArray.seg lits 0 ((@Zlength Z) (words_uip)) words_uip )
+  **  (IntArray.undef_seg lits ((@Zlength Z) (words_uip)) cap )
+  **  (Veci.header learnt lits ((@Zlength Z) (words_uip)) cap )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "minl" ) )) # UInt  |-> (Z.lor minl (unsigned_last_nbits ((Z.shiftl 1 (Z.land (Znth (retval_2 - 0 ) (mt_levels ((ms_core (Mresolution)))) 0) 31))) (32))))
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mresolution)) )
+  **  (solver_ptr_tail reasons anz_n (ms_cap (Mresolution)) )
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  (solver_int_tail levels_ptr anz_n (ms_cap (Mresolution)) )
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  (solver_reason_levels_frame_at s Mresolution trail tags anz_wl )
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |->_)
+  **  ((( &( "cnt" ) )) # Int  |->_)
+  **  ((( &( "p" ) )) # Int  |->_)
+  **  ((( &( "ind" ) )) # Int  |->_)
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_93 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (minl: Z) (i: Z) (reasons: Z) (tags: Z) (trail: Z) (lits: Z) (retval: Z)  (PreH1 : (i >= retval)) (PreH2 : (retval = ((@Zlength Z) (words_uip)))) (PreH3 : (solver_shape Mresolution )) (PreH4 : ((2 * anz_n ) <= INT_MAX)) (PreH5 : (0 <= minl)) (PreH6 : (minl <= UINT_MAX)) (PreH7 : (1 <= i)) (PreH8 : (i <= ((@Zlength Z) (words_uip)))) (PreH9 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH10 : (analysis_core_equiv M Mresolution )) (PreH11 : (msolver_seed_shadow Mresolution )) (PreH12 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mresolution anz_focus )) (PreH13 : (analysis_tags_exact anz_n (ms_tags (Mresolution)) (ms_tagged (Mresolution)) )) (PreH14 : (analyze_clause_cert anz_n anz_F Mresolution words_uip )) (PreH15 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_uip)) (ms_tagged (Mresolution)) )) (PreH16 : (minimize_tag_scope anz_n Mresolution words_uip (@nil Z) )),
   (Veci.rep_ptr learnt lits words_uip )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -19694,7 +23038,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_analyze_safety_wit_69 :=
+Definition solver_analyze_safety_wit_94 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (minl: Z) (i: Z) (reasons: Z) (tags: Z) (trail: Z) (lits: Z) (retval: Z)  (PreH1 : (i >= retval)) (PreH2 : (retval = ((@Zlength Z) (words_uip)))) (PreH3 : (solver_shape Mresolution )) (PreH4 : ((2 * anz_n ) <= INT_MAX)) (PreH5 : (0 <= minl)) (PreH6 : (minl <= UINT_MAX)) (PreH7 : (1 <= i)) (PreH8 : (i <= ((@Zlength Z) (words_uip)))) (PreH9 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH10 : (analysis_core_equiv M Mresolution )) (PreH11 : (msolver_seed_shadow Mresolution )) (PreH12 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mresolution anz_focus )) (PreH13 : (analysis_tags_exact anz_n (ms_tags (Mresolution)) (ms_tagged (Mresolution)) )) (PreH14 : (analyze_clause_cert anz_n anz_F Mresolution words_uip )) (PreH15 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_uip)) (ms_tagged (Mresolution)) )) (PreH16 : (minimize_tag_scope anz_n Mresolution words_uip (@nil Z) )),
   (Veci.rep_ptr learnt lits words_uip )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -19729,7 +23073,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_analyze_safety_wit_70 :=
+Definition solver_analyze_safety_wit_95 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (Mmin: msolver) (kept: (@list Z)) (removed: (@list Z)) (T: (@list Z)) (words_min: (@list Z)) (minl_v: Z) (j: Z) (i: Z) (tags: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH2 : (vec_buf_ok cap lits )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (words_min)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (words_min)))) (PreH6 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH7 : (0 <= i)) (PreH8 : (i < ((@Zlength Z) (words_min)))) (PreH9 : (0 <= (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH10 : ((lit_var_c ((Znth (i - 0 ) words_min 0))) < anz_n)) (PreH11 : (i < retval)) (PreH12 : (retval = ((@Zlength Z) (words_min)))) (PreH13 : (analysis_core_equiv M Mmin )) (PreH14 : (solver_shape Mmin )) (PreH15 : ((2 * anz_n ) <= INT_MAX)) (PreH16 : (analysis_tags_exact anz_n (ms_tags (Mmin)) (ms_tagged (Mmin)) )) (PreH17 : (msolver_seed_shadow Mmin )) (PreH18 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin anz_focus )) (PreH19 : (analyze_clause_cert anz_n anz_F Mmin words_uip )) (PreH20 : (analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j )) (PreH21 : (1 <= j)) (PreH22 : (j <= i)) (PreH23 : (i <= ((@Zlength Z) (words_min)))) (PreH24 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH25 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH26 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (Mmin)))))) )) (PreH27 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) (ms_tagged (Mmin)) )) (PreH28 : (0 <= minl_v)) (PreH29 : (minl_v <= UINT_MAX)),
   (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mmin)) )
   **  (IntArray.seg lits 0 ((@Zlength Z) (words_min)) words_min )
@@ -19766,7 +23110,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_71 :=
+Definition solver_analyze_safety_wit_96 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (Mmin: msolver) (kept: (@list Z)) (removed: (@list Z)) (T: (@list Z)) (words_min: (@list Z)) (minl_v: Z) (j: Z) (i: Z) (tags: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (ms_reason_words (Mmin)) 0) = 0)) (PreH2 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH3 : (vec_buf_ok cap lits )) (PreH4 : (cap <= INT_MAX)) (PreH5 : (((@Zlength Z) (words_min)) <= cap)) (PreH6 : (0 <= ((@Zlength Z) (words_min)))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH8 : (0 <= i)) (PreH9 : (i < ((@Zlength Z) (words_min)))) (PreH10 : (0 <= (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH11 : ((lit_var_c ((Znth (i - 0 ) words_min 0))) < anz_n)) (PreH12 : (i < retval)) (PreH13 : (retval = ((@Zlength Z) (words_min)))) (PreH14 : (analysis_core_equiv M Mmin )) (PreH15 : (solver_shape Mmin )) (PreH16 : ((2 * anz_n ) <= INT_MAX)) (PreH17 : (analysis_tags_exact anz_n (ms_tags (Mmin)) (ms_tagged (Mmin)) )) (PreH18 : (msolver_seed_shadow Mmin )) (PreH19 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin anz_focus )) (PreH20 : (analyze_clause_cert anz_n anz_F Mmin words_uip )) (PreH21 : (analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j )) (PreH22 : (1 <= j)) (PreH23 : (j <= i)) (PreH24 : (i <= ((@Zlength Z) (words_min)))) (PreH25 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH26 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH27 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (Mmin)))))) )) (PreH28 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) (ms_tagged (Mmin)) )) (PreH29 : (0 <= minl_v)) (PreH30 : (minl_v <= UINT_MAX)),
   (IntArray.full lits ((@Zlength Z) (words_min)) ((@replace_Znth Z) (j) ((Znth (i - 0 ) words_min 0)) (words_min)) )
   **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mmin)) )
@@ -19803,7 +23147,44 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_72 :=
+Definition solver_analyze_safety_wit_97 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (Mmin: msolver) (kept: (@list Z)) (removed: (@list Z)) (T: (@list Z)) (words_min: (@list Z)) (minl_v: Z) (j: Z) (i: Z) (tags: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (ms_reason_words (Mmin)) 0) = 0)) (PreH2 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH3 : (vec_buf_ok cap lits )) (PreH4 : (cap <= INT_MAX)) (PreH5 : (((@Zlength Z) (words_min)) <= cap)) (PreH6 : (0 <= ((@Zlength Z) (words_min)))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH8 : (0 <= i)) (PreH9 : (i < ((@Zlength Z) (words_min)))) (PreH10 : (0 <= (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH11 : ((lit_var_c ((Znth (i - 0 ) words_min 0))) < anz_n)) (PreH12 : (i < retval)) (PreH13 : (retval = ((@Zlength Z) (words_min)))) (PreH14 : (analysis_core_equiv M Mmin )) (PreH15 : (solver_shape Mmin )) (PreH16 : ((2 * anz_n ) <= INT_MAX)) (PreH17 : (analysis_tags_exact anz_n (ms_tags (Mmin)) (ms_tagged (Mmin)) )) (PreH18 : (msolver_seed_shadow Mmin )) (PreH19 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin anz_focus )) (PreH20 : (analyze_clause_cert anz_n anz_F Mmin words_uip )) (PreH21 : (analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j )) (PreH22 : (1 <= j)) (PreH23 : (j <= i)) (PreH24 : (i <= ((@Zlength Z) (words_min)))) (PreH25 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH26 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH27 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (Mmin)))))) )) (PreH28 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) (ms_tagged (Mmin)) )) (PreH29 : (0 <= minl_v)) (PreH30 : (minl_v <= UINT_MAX)),
+  (IntArray.full lits ((@Zlength Z) (words_min)) ((@replace_Znth Z) (j) ((Znth (i - 0 ) words_min 0)) (words_min)) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mmin)) )
+  **  (IntArray.undef_seg lits ((@Zlength Z) (words_min)) cap )
+  **  (Veci.header learnt lits ((@Zlength Z) (words_min)) cap )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  (solver_ptr_tail reasons anz_n (ms_cap (Mmin)) )
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mmin)))) )
+  **  (solver_int_tail levels_ptr anz_n (ms_cap (Mmin)) )
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  (solver_reason_levels_frame_at s Mmin trail tags anz_wl )
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |->_)
+  **  ((( &( "cnt" ) )) # Int  |->_)
+  **  ((( &( "p" ) )) # Int  |->_)
+  **  ((( &( "ind" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |-> minl_v)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_98 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (Mmin: msolver) (kept: (@list Z)) (removed: (@list Z)) (T: (@list Z)) (words_min: (@list Z)) (minl_v: Z) (j: Z) (i: Z) (tags: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = 0)) (PreH2 : ((Znth (retval_2 - 0 ) (ms_reason_words (Mmin)) 0) <> 0)) (PreH3 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH4 : (vec_buf_ok cap lits )) (PreH5 : (cap <= INT_MAX)) (PreH6 : (((@Zlength Z) (words_min)) <= cap)) (PreH7 : (0 <= ((@Zlength Z) (words_min)))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (words_min)))) (PreH11 : (0 <= (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH12 : ((lit_var_c ((Znth (i - 0 ) words_min 0))) < anz_n)) (PreH13 : (i < retval)) (PreH14 : (retval = ((@Zlength Z) (words_min)))) (PreH15 : (analysis_core_equiv M Mmin )) (PreH16 : (solver_shape Mmin )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analysis_tags_exact anz_n (ms_tags (Mmin)) (ms_tagged (Mmin)) )) (PreH19 : (msolver_seed_shadow Mmin )) (PreH20 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin anz_focus )) (PreH21 : (analyze_clause_cert anz_n anz_F Mmin words_uip )) (PreH22 : (analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j )) (PreH23 : (1 <= j)) (PreH24 : (j <= i)) (PreH25 : (i <= ((@Zlength Z) (words_min)))) (PreH26 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH27 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH28 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (Mmin)))))) )) (PreH29 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) (ms_tagged (Mmin)) )) (PreH30 : (0 <= minl_v)) (PreH31 : (minl_v <= UINT_MAX)),
   (IntArray.full lits ((@Zlength Z) (words_min)) ((@replace_Znth Z) (j) ((Znth (i - 0 ) words_min 0)) (words_min)) )
   **  (solver_lit_removable_post s (Znth (i - 0 ) words_min 0) reasons levels_ptr trail tags anz_n anz_F anz_A_arr K Mmin anz_focus retval_3 anz_wl )
@@ -19834,7 +23215,38 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_73 :=
+Definition solver_analyze_safety_wit_99 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (Mmin: msolver) (kept: (@list Z)) (removed: (@list Z)) (T: (@list Z)) (words_min: (@list Z)) (minl_v: Z) (j: Z) (i: Z) (tags: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = 0)) (PreH2 : ((Znth (retval_2 - 0 ) (ms_reason_words (Mmin)) 0) <> 0)) (PreH3 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH4 : (vec_buf_ok cap lits )) (PreH5 : (cap <= INT_MAX)) (PreH6 : (((@Zlength Z) (words_min)) <= cap)) (PreH7 : (0 <= ((@Zlength Z) (words_min)))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (words_min)))) (PreH11 : (0 <= (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH12 : ((lit_var_c ((Znth (i - 0 ) words_min 0))) < anz_n)) (PreH13 : (i < retval)) (PreH14 : (retval = ((@Zlength Z) (words_min)))) (PreH15 : (analysis_core_equiv M Mmin )) (PreH16 : (solver_shape Mmin )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analysis_tags_exact anz_n (ms_tags (Mmin)) (ms_tagged (Mmin)) )) (PreH19 : (msolver_seed_shadow Mmin )) (PreH20 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin anz_focus )) (PreH21 : (analyze_clause_cert anz_n anz_F Mmin words_uip )) (PreH22 : (analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j )) (PreH23 : (1 <= j)) (PreH24 : (j <= i)) (PreH25 : (i <= ((@Zlength Z) (words_min)))) (PreH26 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH27 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH28 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (Mmin)))))) )) (PreH29 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) (ms_tagged (Mmin)) )) (PreH30 : (0 <= minl_v)) (PreH31 : (minl_v <= UINT_MAX)),
+  (IntArray.full lits ((@Zlength Z) (words_min)) ((@replace_Znth Z) (j) ((Znth (i - 0 ) words_min 0)) (words_min)) )
+  **  (solver_lit_removable_post s (Znth (i - 0 ) words_min 0) reasons levels_ptr trail tags anz_n anz_F anz_A_arr K Mmin anz_focus retval_3 anz_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+  **  (IntArray.undef_seg lits ((@Zlength Z) (words_min)) cap )
+  **  (Veci.header learnt lits ((@Zlength Z) (words_min)) cap )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |->_)
+  **  ((( &( "cnt" ) )) # Int  |->_)
+  **  ((( &( "p" ) )) # Int  |->_)
+  **  ((( &( "ind" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |-> minl_v)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_100 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (Mmin: msolver) (kept: (@list Z)) (removed: (@list Z)) (T: (@list Z)) (words_min: (@list Z)) (minl_v: Z) (j: Z) (i: Z) (tags: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (ms_reason_words (Mmin)) 0) = 0)) (PreH2 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH3 : (vec_buf_ok cap lits )) (PreH4 : (cap <= INT_MAX)) (PreH5 : (((@Zlength Z) (words_min)) <= cap)) (PreH6 : (0 <= ((@Zlength Z) (words_min)))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH8 : (0 <= i)) (PreH9 : (i < ((@Zlength Z) (words_min)))) (PreH10 : (0 <= (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH11 : ((lit_var_c ((Znth (i - 0 ) words_min 0))) < anz_n)) (PreH12 : (i < retval)) (PreH13 : (retval = ((@Zlength Z) (words_min)))) (PreH14 : (analysis_core_equiv M Mmin )) (PreH15 : (solver_shape Mmin )) (PreH16 : ((2 * anz_n ) <= INT_MAX)) (PreH17 : (analysis_tags_exact anz_n (ms_tags (Mmin)) (ms_tagged (Mmin)) )) (PreH18 : (msolver_seed_shadow Mmin )) (PreH19 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin anz_focus )) (PreH20 : (analyze_clause_cert anz_n anz_F Mmin words_uip )) (PreH21 : (analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j )) (PreH22 : (1 <= j)) (PreH23 : (j <= i)) (PreH24 : (i <= ((@Zlength Z) (words_min)))) (PreH25 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH26 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH27 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (Mmin)))))) )) (PreH28 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) (ms_tagged (Mmin)) )) (PreH29 : (0 <= minl_v)) (PreH30 : (minl_v <= UINT_MAX)),
   (IntArray.full lits ((@Zlength Z) (words_min)) ((@replace_Znth Z) (j) ((Znth (i - 0 ) words_min 0)) (words_min)) )
   **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mmin)) )
@@ -19871,7 +23283,44 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_74 :=
+Definition solver_analyze_safety_wit_101 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (Mmin: msolver) (kept: (@list Z)) (removed: (@list Z)) (T: (@list Z)) (words_min: (@list Z)) (minl_v: Z) (j: Z) (i: Z) (tags: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (ms_reason_words (Mmin)) 0) = 0)) (PreH2 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH3 : (vec_buf_ok cap lits )) (PreH4 : (cap <= INT_MAX)) (PreH5 : (((@Zlength Z) (words_min)) <= cap)) (PreH6 : (0 <= ((@Zlength Z) (words_min)))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH8 : (0 <= i)) (PreH9 : (i < ((@Zlength Z) (words_min)))) (PreH10 : (0 <= (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH11 : ((lit_var_c ((Znth (i - 0 ) words_min 0))) < anz_n)) (PreH12 : (i < retval)) (PreH13 : (retval = ((@Zlength Z) (words_min)))) (PreH14 : (analysis_core_equiv M Mmin )) (PreH15 : (solver_shape Mmin )) (PreH16 : ((2 * anz_n ) <= INT_MAX)) (PreH17 : (analysis_tags_exact anz_n (ms_tags (Mmin)) (ms_tagged (Mmin)) )) (PreH18 : (msolver_seed_shadow Mmin )) (PreH19 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin anz_focus )) (PreH20 : (analyze_clause_cert anz_n anz_F Mmin words_uip )) (PreH21 : (analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j )) (PreH22 : (1 <= j)) (PreH23 : (j <= i)) (PreH24 : (i <= ((@Zlength Z) (words_min)))) (PreH25 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH26 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH27 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (Mmin)))))) )) (PreH28 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) (ms_tagged (Mmin)) )) (PreH29 : (0 <= minl_v)) (PreH30 : (minl_v <= UINT_MAX)),
+  (IntArray.full lits ((@Zlength Z) (words_min)) ((@replace_Znth Z) (j) ((Znth (i - 0 ) words_min 0)) (words_min)) )
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mmin)) )
+  **  (IntArray.undef_seg lits ((@Zlength Z) (words_min)) cap )
+  **  (Veci.header learnt lits ((@Zlength Z) (words_min)) cap )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  (solver_ptr_tail reasons anz_n (ms_cap (Mmin)) )
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mmin)))) )
+  **  (solver_int_tail levels_ptr anz_n (ms_cap (Mmin)) )
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  (solver_reason_levels_frame_at s Mmin trail tags anz_wl )
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "j" ) )) # Int  |-> (j + 1 ))
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |->_)
+  **  ((( &( "cnt" ) )) # Int  |->_)
+  **  ((( &( "p" ) )) # Int  |->_)
+  **  ((( &( "ind" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |-> minl_v)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_102 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (Mmin: msolver) (kept: (@list Z)) (removed: (@list Z)) (T: (@list Z)) (words_min: (@list Z)) (minl_v: Z) (j: Z) (i: Z) (tags: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = 0)) (PreH2 : ((Znth (retval_2 - 0 ) (ms_reason_words (Mmin)) 0) <> 0)) (PreH3 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH4 : (vec_buf_ok cap lits )) (PreH5 : (cap <= INT_MAX)) (PreH6 : (((@Zlength Z) (words_min)) <= cap)) (PreH7 : (0 <= ((@Zlength Z) (words_min)))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (words_min)))) (PreH11 : (0 <= (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH12 : ((lit_var_c ((Znth (i - 0 ) words_min 0))) < anz_n)) (PreH13 : (i < retval)) (PreH14 : (retval = ((@Zlength Z) (words_min)))) (PreH15 : (analysis_core_equiv M Mmin )) (PreH16 : (solver_shape Mmin )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analysis_tags_exact anz_n (ms_tags (Mmin)) (ms_tagged (Mmin)) )) (PreH19 : (msolver_seed_shadow Mmin )) (PreH20 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin anz_focus )) (PreH21 : (analyze_clause_cert anz_n anz_F Mmin words_uip )) (PreH22 : (analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j )) (PreH23 : (1 <= j)) (PreH24 : (j <= i)) (PreH25 : (i <= ((@Zlength Z) (words_min)))) (PreH26 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH27 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH28 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (Mmin)))))) )) (PreH29 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) (ms_tagged (Mmin)) )) (PreH30 : (0 <= minl_v)) (PreH31 : (minl_v <= UINT_MAX)),
   (IntArray.full lits ((@Zlength Z) (words_min)) ((@replace_Znth Z) (j) ((Znth (i - 0 ) words_min 0)) (words_min)) )
   **  (solver_lit_removable_post s (Znth (i - 0 ) words_min 0) reasons levels_ptr trail tags anz_n anz_F anz_A_arr K Mmin anz_focus retval_3 anz_wl )
@@ -19902,7 +23351,38 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_75 :=
+Definition solver_analyze_safety_wit_103 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (Mmin: msolver) (kept: (@list Z)) (removed: (@list Z)) (T: (@list Z)) (words_min: (@list Z)) (minl_v: Z) (j: Z) (i: Z) (tags: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = 0)) (PreH2 : ((Znth (retval_2 - 0 ) (ms_reason_words (Mmin)) 0) <> 0)) (PreH3 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH4 : (vec_buf_ok cap lits )) (PreH5 : (cap <= INT_MAX)) (PreH6 : (((@Zlength Z) (words_min)) <= cap)) (PreH7 : (0 <= ((@Zlength Z) (words_min)))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (words_min)))) (PreH11 : (0 <= (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH12 : ((lit_var_c ((Znth (i - 0 ) words_min 0))) < anz_n)) (PreH13 : (i < retval)) (PreH14 : (retval = ((@Zlength Z) (words_min)))) (PreH15 : (analysis_core_equiv M Mmin )) (PreH16 : (solver_shape Mmin )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analysis_tags_exact anz_n (ms_tags (Mmin)) (ms_tagged (Mmin)) )) (PreH19 : (msolver_seed_shadow Mmin )) (PreH20 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin anz_focus )) (PreH21 : (analyze_clause_cert anz_n anz_F Mmin words_uip )) (PreH22 : (analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j )) (PreH23 : (1 <= j)) (PreH24 : (j <= i)) (PreH25 : (i <= ((@Zlength Z) (words_min)))) (PreH26 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH27 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH28 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (Mmin)))))) )) (PreH29 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) (ms_tagged (Mmin)) )) (PreH30 : (0 <= minl_v)) (PreH31 : (minl_v <= UINT_MAX)),
+  (IntArray.full lits ((@Zlength Z) (words_min)) ((@replace_Znth Z) (j) ((Znth (i - 0 ) words_min 0)) (words_min)) )
+  **  (solver_lit_removable_post s (Znth (i - 0 ) words_min 0) reasons levels_ptr trail tags anz_n anz_F anz_A_arr K Mmin anz_focus retval_3 anz_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+  **  (IntArray.undef_seg lits ((@Zlength Z) (words_min)) cap )
+  **  (Veci.header learnt lits ((@Zlength Z) (words_min)) cap )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "j" ) )) # Int  |-> (j + 1 ))
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |->_)
+  **  ((( &( "cnt" ) )) # Int  |->_)
+  **  ((( &( "p" ) )) # Int  |->_)
+  **  ((( &( "ind" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |-> minl_v)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_104 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (Mmin: msolver) (kept: (@list Z)) (removed: (@list Z)) (T: (@list Z)) (words_min: (@list Z)) (minl_v: Z) (j: Z) (i: Z) (tags: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 <> 0)) (PreH2 : ((Znth (retval_2 - 0 ) (ms_reason_words (Mmin)) 0) <> 0)) (PreH3 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH4 : (vec_buf_ok cap lits )) (PreH5 : (cap <= INT_MAX)) (PreH6 : (((@Zlength Z) (words_min)) <= cap)) (PreH7 : (0 <= ((@Zlength Z) (words_min)))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (words_min)))) (PreH11 : (0 <= (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH12 : ((lit_var_c ((Znth (i - 0 ) words_min 0))) < anz_n)) (PreH13 : (i < retval)) (PreH14 : (retval = ((@Zlength Z) (words_min)))) (PreH15 : (analysis_core_equiv M Mmin )) (PreH16 : (solver_shape Mmin )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analysis_tags_exact anz_n (ms_tags (Mmin)) (ms_tagged (Mmin)) )) (PreH19 : (msolver_seed_shadow Mmin )) (PreH20 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin anz_focus )) (PreH21 : (analyze_clause_cert anz_n anz_F Mmin words_uip )) (PreH22 : (analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j )) (PreH23 : (1 <= j)) (PreH24 : (j <= i)) (PreH25 : (i <= ((@Zlength Z) (words_min)))) (PreH26 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH27 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH28 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (Mmin)))))) )) (PreH29 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) (ms_tagged (Mmin)) )) (PreH30 : (0 <= minl_v)) (PreH31 : (minl_v <= UINT_MAX)),
   (solver_lit_removable_post s (Znth (i - 0 ) words_min 0) reasons levels_ptr trail tags anz_n anz_F anz_A_arr K Mmin anz_focus retval_3 anz_wl )
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
@@ -19933,7 +23413,38 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_76 :=
+Definition solver_analyze_safety_wit_105 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (Mmin: msolver) (kept: (@list Z)) (removed: (@list Z)) (T: (@list Z)) (words_min: (@list Z)) (minl_v: Z) (j: Z) (i: Z) (tags: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 <> 0)) (PreH2 : ((Znth (retval_2 - 0 ) (ms_reason_words (Mmin)) 0) <> 0)) (PreH3 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH4 : (vec_buf_ok cap lits )) (PreH5 : (cap <= INT_MAX)) (PreH6 : (((@Zlength Z) (words_min)) <= cap)) (PreH7 : (0 <= ((@Zlength Z) (words_min)))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (words_min)))) (PreH11 : (0 <= (lit_var_c ((Znth (i - 0 ) words_min 0))))) (PreH12 : ((lit_var_c ((Znth (i - 0 ) words_min 0))) < anz_n)) (PreH13 : (i < retval)) (PreH14 : (retval = ((@Zlength Z) (words_min)))) (PreH15 : (analysis_core_equiv M Mmin )) (PreH16 : (solver_shape Mmin )) (PreH17 : ((2 * anz_n ) <= INT_MAX)) (PreH18 : (analysis_tags_exact anz_n (ms_tags (Mmin)) (ms_tagged (Mmin)) )) (PreH19 : (msolver_seed_shadow Mmin )) (PreH20 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin anz_focus )) (PreH21 : (analyze_clause_cert anz_n anz_F Mmin words_uip )) (PreH22 : (analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j )) (PreH23 : (1 <= j)) (PreH24 : (j <= i)) (PreH25 : (i <= ((@Zlength Z) (words_min)))) (PreH26 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH27 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH28 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (Mmin)))))) )) (PreH29 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) (ms_tagged (Mmin)) )) (PreH30 : (0 <= minl_v)) (PreH31 : (minl_v <= UINT_MAX)),
+  (solver_lit_removable_post s (Znth (i - 0 ) words_min 0) reasons levels_ptr trail tags anz_n anz_F anz_A_arr K Mmin anz_focus retval_3 anz_wl )
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+  **  (IntArray.seg lits 0 ((@Zlength Z) (words_min)) words_min )
+  **  (IntArray.undef_seg lits ((@Zlength Z) (words_min)) cap )
+  **  (Veci.header learnt lits ((@Zlength Z) (words_min)) cap )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |->_)
+  **  ((( &( "cnt" ) )) # Int  |->_)
+  **  ((( &( "p" ) )) # Int  |->_)
+  **  ((( &( "ind" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |-> minl_v)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_106 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (words_uip: (@list Z)) (Mmin_done: msolver) (kept_done: (@list Z)) (removed_done: (@list Z)) (T_done: (@list Z)) (words_done: (@list Z)) (Mstats: msolver) (words_compact: (@list Z)) (tagged_ptr: Z) (Mmin: msolver) (kept: (@list Z)) (removed: (@list Z)) (T: (@list Z)) (words_min: (@list Z)) (minl_v: Z) (j: Z) (i: Z) (tags: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (retval_2: Z) (Mstats_upd: msolver)  (PreH1 : (0 <= ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH2 : (analysis_core_equiv M Mstats )) (PreH3 : (msolver_seed_shadow Mstats )) (PreH4 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mstats anz_focus )) (PreH5 : (words_compact = ((@sublist Z) (0) (j) (words_done)))) (PreH6 : (1 <= ((@Zlength Z) (words_compact)))) (PreH7 : (((@Zlength Z) (words_compact)) <= anz_n)) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )) (PreH9 : ((@NoDup Z) ((@map Z Z) (lit_var_c) (words_compact)) )) (PreH10 : (analyze_clause_cert anz_n anz_F Mstats words_compact )) (PreH11 : (analysis_tags_exact anz_n (ms_tags (Mstats)) (ms_tagged (Mstats)) )) (PreH12 : (analysis_core_equiv M Mstats_upd )) (PreH13 : (msolver_seed_shadow Mstats_upd )) (PreH14 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mstats_upd anz_focus )) (PreH15 : (analysis_tags_exact anz_n (ms_tags (Mstats_upd)) (ms_tagged (Mstats_upd)) )) (PreH16 : (analyze_clause_cert anz_n anz_F Mstats_upd words_uip )) (PreH17 : (analyze_minimize_loop_inv anz_n Mstats_upd words_uip kept_done removed_done words_done T_done i j )) (PreH18 : (((@Zlength Z) (((@sublist Z) (0) (j) (words_done)))) = j)) (PreH19 : (retval_2 = ((@Zlength Z) (words_done)))) (PreH20 : (analysis_core_equiv M Mmin_done )) (PreH21 : (msolver_seed_shadow Mmin_done )) (PreH22 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin_done anz_focus )) (PreH23 : (analysis_tags_exact anz_n (ms_tags (Mmin_done)) (ms_tagged (Mmin_done)) )) (PreH24 : (analyze_clause_cert anz_n anz_F Mmin_done words_uip )) (PreH25 : (analyze_minimize_loop_inv anz_n Mmin_done words_uip kept_done removed_done words_done T_done i j )) (PreH26 : (i >= retval)) (PreH27 : (retval = ((@Zlength Z) (words_min)))) (PreH28 : (analysis_core_equiv M Mmin )) (PreH29 : (solver_shape Mmin )) (PreH30 : ((2 * anz_n ) <= INT_MAX)) (PreH31 : (analysis_tags_exact anz_n (ms_tags (Mmin)) (ms_tagged (Mmin)) )) (PreH32 : (msolver_seed_shadow Mmin )) (PreH33 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mmin anz_focus )) (PreH34 : (analyze_clause_cert anz_n anz_F Mmin words_uip )) (PreH35 : (analyze_minimize_loop_inv anz_n Mmin words_uip kept removed words_min T i j )) (PreH36 : (1 <= j)) (PreH37 : (j <= i)) (PreH38 : (i <= ((@Zlength Z) (words_min)))) (PreH39 : ((@Forall Z) (lit_wf_c (anz_n)) words_uip )) (PreH40 : ((@Forall Z) (lit_wf_c (anz_n)) words_min )) (PreH41 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) ((@map Z Z) (lit_var_c) ((mt_trail ((ms_core (Mmin)))))) )) (PreH42 : ((@incl Z) ((@map Z Z) (lit_var_c) (words_min)) (ms_tagged (Mmin)) )) (PreH43 : (0 <= minl_v)) (PreH44 : (minl_v <= UINT_MAX)),
   (Veci.rep_ptr &((s)  # "solver_t" ->ₛ "tagged") tagged_ptr (ms_tagged (Mstats)) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -19966,7 +23477,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_77 :=
+Definition solver_analyze_safety_wit_107 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (tags_now: (@list Z)) (i: Z) (tags: Z) (tagged: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z)  (PreH1 : (i < retval)) (PreH2 : (retval = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH3 : (analyze_clear_loop_inv anz_n i (ms_tagged (Mstats)) (ms_tags (Mstats)) tags_now )) (PreH4 : (0 <= i)) (PreH5 : (i <= ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH6 : (i = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH7 : (analysis_core_equiv M Mstats )) (PreH8 : (msolver_seed_shadow Mstats )) (PreH9 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mstats anz_focus )) (PreH10 : (analyze_clause_cert anz_n anz_F Mstats words_compact )) (PreH11 : (1 <= ((@Zlength Z) (words_compact)))) (PreH12 : (((@Zlength Z) (words_compact)) <= anz_n)) (PreH13 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )),
   (Veci.rep_ptr &((s)  # "solver_t" ->ₛ "tagged") tagged (ms_tagged (Mstats)) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -19998,7 +23509,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ False ”
 .
 
-Definition solver_analyze_safety_wit_78 :=
+Definition solver_analyze_safety_wit_108 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (tags_now: (@list Z)) (i: Z) (tags: Z) (tagged: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z)  (PreH1 : (i >= retval)) (PreH2 : (retval = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH3 : (analyze_clear_loop_inv anz_n i (ms_tagged (Mstats)) (ms_tags (Mstats)) tags_now )) (PreH4 : (0 <= i)) (PreH5 : (i <= ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH6 : (i < ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH7 : (0 <= (Znth i (ms_tagged (Mstats)) 0))) (PreH8 : ((Znth i (ms_tagged (Mstats)) 0) < anz_n)) (PreH9 : (analysis_core_equiv M Mstats )) (PreH10 : (msolver_seed_shadow Mstats )) (PreH11 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mstats anz_focus )) (PreH12 : (analyze_clause_cert anz_n anz_F Mstats words_compact )) (PreH13 : (1 <= ((@Zlength Z) (words_compact)))) (PreH14 : (((@Zlength Z) (words_compact)) <= anz_n)) (PreH15 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )),
   (Veci.rep_ptr &((s)  # "solver_t" ->ₛ "tagged") tagged (ms_tagged (Mstats)) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -20030,7 +23541,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   “ False ”
 .
 
-Definition solver_analyze_safety_wit_79 :=
+Definition solver_analyze_safety_wit_109 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (tags_now: (@list Z)) (i: Z) (tags: Z) (tagged: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap tagged )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) ((ms_tagged (Mstats)))) <= cap)) (PreH4 : (0 <= ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH5 : (i < retval)) (PreH6 : (retval = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH7 : (analyze_clear_loop_inv anz_n i (ms_tagged (Mstats)) (ms_tags (Mstats)) tags_now )) (PreH8 : (0 <= i)) (PreH9 : (i <= ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH10 : (i < ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH11 : (0 <= (Znth i (ms_tagged (Mstats)) 0))) (PreH12 : ((Znth i (ms_tagged (Mstats)) 0) < anz_n)) (PreH13 : (analysis_core_equiv M Mstats )) (PreH14 : (msolver_seed_shadow Mstats )) (PreH15 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mstats anz_focus )) (PreH16 : (analyze_clause_cert anz_n anz_F Mstats words_compact )) (PreH17 : (1 <= ((@Zlength Z) (words_compact)))) (PreH18 : (((@Zlength Z) (words_compact)) <= anz_n)) (PreH19 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )),
   (IntArray.seg tagged 0 ((@Zlength Z) ((ms_tagged (Mstats)))) (ms_tagged (Mstats)) )
   **  (IntArray.undef_seg tagged ((@Zlength Z) ((ms_tagged (Mstats)))) cap )
@@ -20066,7 +23577,43 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_80 :=
+Definition solver_analyze_safety_wit_110 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (tags_now: (@list Z)) (i: Z) (tags: Z) (tagged: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap tagged )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) ((ms_tagged (Mstats)))) <= cap)) (PreH4 : (0 <= ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH5 : (i < retval)) (PreH6 : (retval = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH7 : (analyze_clear_loop_inv anz_n i (ms_tagged (Mstats)) (ms_tags (Mstats)) tags_now )) (PreH8 : (0 <= i)) (PreH9 : (i <= ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH10 : (i < ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH11 : (0 <= (Znth i (ms_tagged (Mstats)) 0))) (PreH12 : ((Znth i (ms_tagged (Mstats)) 0) < anz_n)) (PreH13 : (analysis_core_equiv M Mstats )) (PreH14 : (msolver_seed_shadow Mstats )) (PreH15 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mstats anz_focus )) (PreH16 : (analyze_clause_cert anz_n anz_F Mstats words_compact )) (PreH17 : (1 <= ((@Zlength Z) (words_compact)))) (PreH18 : (((@Zlength Z) (words_compact)) <= anz_n)) (PreH19 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )),
+  (IntArray.seg tagged 0 ((@Zlength Z) ((ms_tagged (Mstats)))) (ms_tagged (Mstats)) )
+  **  (IntArray.undef_seg tagged ((@Zlength Z) ((ms_tagged (Mstats)))) cap )
+  **  (Veci.header &((s)  # "solver_t" ->ₛ "tagged") tagged ((@Zlength Z) ((ms_tagged (Mstats)))) cap )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  (((tags + ((Znth (i - 0 ) (ms_tagged (Mstats)) 0) * sizeof(CHAR)))) # Char  |-> 0)
+  **  (CharArray.missing_i tags (Znth (i - 0 ) (ms_tagged (Mstats)) 0) 0 anz_n tags_now )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((&((s)  # "solver_t" ->ₛ "tags")) # Ptr  |-> tags)
+  **  (solver_char_tail tags anz_n (ms_cap (Mstats)) )
+  **  ((( &( "tagged" ) )) # Ptr  |-> tagged)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  (solver_tags_tagged_frame_at s Mstats reasons levels_ptr trail anz_wl )
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  (Veci.rep_ptr learnt lits words_compact )
+  **  ((( &( "c" ) )) # Ptr  |->_)
+  **  ((( &( "cnt" ) )) # Int  |->_)
+  **  ((( &( "p" ) )) # Int  |->_)
+  **  ((( &( "ind" ) )) # Int  |->_)
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_111 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (tags_now: (@list Z)) (i: Z) (tags: Z) (tagged: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z)  (PreH1 : (i >= retval)) (PreH2 : (retval = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH3 : (analyze_clear_loop_inv anz_n i (ms_tagged (Mstats)) (ms_tags (Mstats)) tags_now )) (PreH4 : (0 <= i)) (PreH5 : (i <= ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH6 : (i = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH7 : (analysis_core_equiv M Mstats )) (PreH8 : (msolver_seed_shadow Mstats )) (PreH9 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mstats anz_focus )) (PreH10 : (analyze_clause_cert anz_n anz_F Mstats words_compact )) (PreH11 : (1 <= ((@Zlength Z) (words_compact)))) (PreH12 : (((@Zlength Z) (words_compact)) <= anz_n)) (PreH13 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )),
   (Veci.rep_ptr &((s)  # "solver_t" ->ₛ "tagged") tagged (ms_tagged (Mstats)) )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -20099,7 +23646,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_analyze_safety_wit_81 :=
+Definition solver_analyze_safety_wit_112 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (tags_now: (@list Z)) (tags_final: (@list Z)) (tagged_list: (@list Z)) (Mclear: msolver) (i: Z) (tags: Z) (tagged: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = ((@Zlength Z) (words_compact)))) (PreH2 : (analysis_core_equiv M Mclear )) (PreH3 : (msolver_seed_shadow Mclear )) (PreH4 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mclear anz_focus )) (PreH5 : ((ms_tags (Mclear)) = ((@repeat_Z Z) (0) (anz_n)))) (PreH6 : ((ms_tagged (Mclear)) = (@nil Z))) (PreH7 : (analyze_clause_cert anz_n anz_F Mclear words_compact )) (PreH8 : (tags_final = tags_now)) (PreH9 : (tagged_list = ((@sublist Z) (0) (0) ((ms_tagged (Mstats)))))) (PreH10 : (((@Zlength Z) (tagged_list)) = 0)) (PreH11 : (analysis_tags_exact anz_n tags_final tagged_list )) (PreH12 : (((@Zlength Z) (((@sublist Z) (0) (0) ((ms_tagged (Mstats)))))) = 0)) (PreH13 : (i >= retval)) (PreH14 : (retval = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH15 : (analyze_clear_loop_inv anz_n i (ms_tagged (Mstats)) (ms_tags (Mstats)) tags_now )) (PreH16 : (0 <= i)) (PreH17 : (i <= ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH18 : (i = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH19 : (analysis_core_equiv M Mstats )) (PreH20 : (msolver_seed_shadow Mstats )) (PreH21 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mstats anz_focus )) (PreH22 : (analyze_clause_cert anz_n anz_F Mstats words_compact )) (PreH23 : (1 <= ((@Zlength Z) (words_compact)))) (PreH24 : (((@Zlength Z) (words_compact)) <= anz_n)) (PreH25 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )),
   (Veci.rep_ptr learnt lits words_compact )
   **  ((( &( "tags" ) )) # Ptr  |-> tags)
@@ -20128,7 +23675,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_analyze_safety_wit_82 :=
+Definition solver_analyze_safety_wit_113 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (tags_now: (@list Z)) (tags_final: (@list Z)) (tagged_list: (@list Z)) (Mclear: msolver) (i: Z) (tags: Z) (tagged: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (retval_2: Z)  (PreH1 : (solver_shape Mclear )) (PreH2 : (retval_2 > 1)) (PreH3 : (retval_2 = ((@Zlength Z) (words_compact)))) (PreH4 : (analysis_core_equiv M Mclear )) (PreH5 : (msolver_seed_shadow Mclear )) (PreH6 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mclear anz_focus )) (PreH7 : ((ms_tags (Mclear)) = ((@repeat_Z Z) (0) (anz_n)))) (PreH8 : ((ms_tagged (Mclear)) = (@nil Z))) (PreH9 : (analyze_clause_cert anz_n anz_F Mclear words_compact )) (PreH10 : (tags_final = tags_now)) (PreH11 : (tagged_list = ((@sublist Z) (0) (0) ((ms_tagged (Mstats)))))) (PreH12 : (((@Zlength Z) (tagged_list)) = 0)) (PreH13 : (analysis_tags_exact anz_n tags_final tagged_list )) (PreH14 : (((@Zlength Z) (((@sublist Z) (0) (0) ((ms_tagged (Mstats)))))) = 0)) (PreH15 : (i >= retval)) (PreH16 : (retval = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH17 : (analyze_clear_loop_inv anz_n i (ms_tagged (Mstats)) (ms_tags (Mstats)) tags_now )) (PreH18 : (0 <= i)) (PreH19 : (i <= ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH20 : (i = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH21 : (analysis_core_equiv M Mstats )) (PreH22 : (msolver_seed_shadow Mstats )) (PreH23 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mstats anz_focus )) (PreH24 : (analyze_clause_cert anz_n anz_F Mstats words_compact )) (PreH25 : (1 <= ((@Zlength Z) (words_compact)))) (PreH26 : (((@Zlength Z) (words_compact)) <= anz_n)) (PreH27 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )),
   ((( &( "max_i" ) )) # Int  |->_)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -20164,7 +23711,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_analyze_safety_wit_83 :=
+Definition solver_analyze_safety_wit_114 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (tags_now: (@list Z)) (tags_final: (@list Z)) (tagged_list: (@list Z)) (Mclear: msolver) (i: Z) (tags: Z) (tagged: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (retval_2: Z)  (PreH1 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )) (PreH2 : (1 < ((@Zlength Z) (words_compact)))) (PreH3 : (0 <= (lit_var_c ((Znth (1 - 0 ) words_compact 0))))) (PreH4 : ((lit_var_c ((Znth (1 - 0 ) words_compact 0))) < anz_n)) (PreH5 : (solver_shape Mclear )) (PreH6 : (retval_2 > 1)) (PreH7 : (retval_2 = ((@Zlength Z) (words_compact)))) (PreH8 : (analysis_core_equiv M Mclear )) (PreH9 : (msolver_seed_shadow Mclear )) (PreH10 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mclear anz_focus )) (PreH11 : ((ms_tags (Mclear)) = ((@repeat_Z Z) (0) (anz_n)))) (PreH12 : ((ms_tagged (Mclear)) = (@nil Z))) (PreH13 : (analyze_clause_cert anz_n anz_F Mclear words_compact )) (PreH14 : (tags_final = tags_now)) (PreH15 : (tagged_list = ((@sublist Z) (0) (0) ((ms_tagged (Mstats)))))) (PreH16 : (((@Zlength Z) (tagged_list)) = 0)) (PreH17 : (analysis_tags_exact anz_n tags_final tagged_list )) (PreH18 : (((@Zlength Z) (((@sublist Z) (0) (0) ((ms_tagged (Mstats)))))) = 0)) (PreH19 : (i >= retval)) (PreH20 : (retval = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH21 : (analyze_clear_loop_inv anz_n i (ms_tagged (Mstats)) (ms_tags (Mstats)) tags_now )) (PreH22 : (0 <= i)) (PreH23 : (i <= ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH24 : (i = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH25 : (analysis_core_equiv M Mstats )) (PreH26 : (msolver_seed_shadow Mstats )) (PreH27 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mstats anz_focus )) (PreH28 : (analyze_clause_cert anz_n anz_F Mstats words_compact )) (PreH29 : (1 <= ((@Zlength Z) (words_compact)))) (PreH30 : (((@Zlength Z) (words_compact)) <= anz_n)) (PreH31 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )),
   ((( &( "max" ) )) # Int  |->_)
   **  ((( &( "max_i" ) )) # Int  |-> 1)
@@ -20201,7 +23748,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_analyze_safety_wit_84 :=
+Definition solver_analyze_safety_wit_115 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (tags_now: (@list Z)) (tags_final: (@list Z)) (tagged_list: (@list Z)) (Mclear: msolver) (i: Z) (tags: Z) (tagged: Z) (trail: Z) (reasons: Z) (lits: Z) (retval: Z) (retval_2: Z) (cap: Z) (retval_3: Z)  (PreH1 : (retval_3 = (lit_var_c ((Znth (1 - 0 ) words_compact 0))))) (PreH2 : (vec_buf_ok cap lits )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (words_compact)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (words_compact)))) (PreH6 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )) (PreH7 : (1 < ((@Zlength Z) (words_compact)))) (PreH8 : (0 <= (lit_var_c ((Znth (1 - 0 ) words_compact 0))))) (PreH9 : ((lit_var_c ((Znth (1 - 0 ) words_compact 0))) < anz_n)) (PreH10 : (solver_shape Mclear )) (PreH11 : (retval_2 > 1)) (PreH12 : (retval_2 = ((@Zlength Z) (words_compact)))) (PreH13 : (analysis_core_equiv M Mclear )) (PreH14 : (msolver_seed_shadow Mclear )) (PreH15 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mclear anz_focus )) (PreH16 : ((ms_tags (Mclear)) = ((@repeat_Z Z) (0) (anz_n)))) (PreH17 : ((ms_tagged (Mclear)) = (@nil Z))) (PreH18 : (analyze_clause_cert anz_n anz_F Mclear words_compact )) (PreH19 : (tags_final = tags_now)) (PreH20 : (tagged_list = ((@sublist Z) (0) (0) ((ms_tagged (Mstats)))))) (PreH21 : (((@Zlength Z) (tagged_list)) = 0)) (PreH22 : (analysis_tags_exact anz_n tags_final tagged_list )) (PreH23 : (((@Zlength Z) (((@sublist Z) (0) (0) ((ms_tagged (Mstats)))))) = 0)) (PreH24 : (i >= retval)) (PreH25 : (retval = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH26 : (analyze_clear_loop_inv anz_n i (ms_tagged (Mstats)) (ms_tags (Mstats)) tags_now )) (PreH27 : (0 <= i)) (PreH28 : (i <= ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH29 : (i = ((@Zlength Z) ((ms_tagged (Mstats)))))) (PreH30 : (analysis_core_equiv M Mstats )) (PreH31 : (msolver_seed_shadow Mstats )) (PreH32 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mstats anz_focus )) (PreH33 : (analyze_clause_cert anz_n anz_F Mstats words_compact )) (PreH34 : (1 <= ((@Zlength Z) (words_compact)))) (PreH35 : (((@Zlength Z) (words_compact)) <= anz_n)) (PreH36 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )),
   ((( &( "tmp" ) )) # Int  |->_)
   **  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mclear)))) )
@@ -20241,7 +23788,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_analyze_safety_wit_85 :=
+Definition solver_analyze_safety_wit_116 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (Mclear: msolver) (max_2: Z) (max_i: Z) (i: Z) (reasons: Z) (tags: Z) (trail: Z) (lits: Z) (retval: Z)  (PreH1 : (i >= retval)) (PreH2 : (retval = ((@Zlength Z) (words_compact)))) (PreH3 : (analyze_max_loop_inv anz_n Mclear words_compact i max_i max_2 )) (PreH4 : (2 <= i)) (PreH5 : (i <= ((@Zlength Z) (words_compact)))) (PreH6 : (1 <= max_i)) (PreH7 : (max_i < i)) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )) (PreH9 : (analysis_core_equiv M Mclear )) (PreH10 : (msolver_seed_shadow Mclear )) (PreH11 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mclear anz_focus )) (PreH12 : ((ms_tags (Mclear)) = ((@repeat_Z Z) (0) (anz_n)))) (PreH13 : ((ms_tagged (Mclear)) = (@nil Z))) (PreH14 : (analyze_clause_cert anz_n anz_F Mclear words_compact )),
   (Veci.rep_ptr learnt lits words_compact )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -20279,7 +23826,7 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_analyze_safety_wit_86 :=
+Definition solver_analyze_safety_wit_117 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (Mclear: msolver) (max_2: Z) (max_i: Z) (i: Z) (reasons: Z) (tags: Z) (trail: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = (lit_var_c ((Znth (i - 0 ) words_compact 0))))) (PreH2 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (Mclear)))) 0) > max_2)) (PreH3 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_compact 0))))) (PreH4 : (vec_buf_ok cap lits )) (PreH5 : (cap <= INT_MAX)) (PreH6 : (((@Zlength Z) (words_compact)) <= cap)) (PreH7 : (0 <= ((@Zlength Z) (words_compact)))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (words_compact)))) (PreH11 : (0 <= (lit_var_c ((Znth (i - 0 ) words_compact 0))))) (PreH12 : ((lit_var_c ((Znth (i - 0 ) words_compact 0))) < anz_n)) (PreH13 : (i < retval)) (PreH14 : (retval = ((@Zlength Z) (words_compact)))) (PreH15 : (analyze_max_loop_inv anz_n Mclear words_compact i max_i max_2 )) (PreH16 : (2 <= i)) (PreH17 : (i <= ((@Zlength Z) (words_compact)))) (PreH18 : (1 <= max_i)) (PreH19 : (max_i < i)) (PreH20 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )) (PreH21 : (analysis_core_equiv M Mclear )) (PreH22 : (msolver_seed_shadow Mclear )) (PreH23 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mclear anz_focus )) (PreH24 : ((ms_tags (Mclear)) = ((@repeat_Z Z) (0) (anz_n)))) (PreH25 : ((ms_tagged (Mclear)) = (@nil Z))) (PreH26 : (analyze_clause_cert anz_n anz_F Mclear words_compact )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mclear)))) )
   **  (IntArray.seg lits 0 ((@Zlength Z) (words_compact)) words_compact )
@@ -20319,7 +23866,47 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_87 :=
+Definition solver_analyze_safety_wit_118 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (Mclear: msolver) (max_2: Z) (max_i: Z) (i: Z) (reasons: Z) (tags: Z) (trail: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = (lit_var_c ((Znth (i - 0 ) words_compact 0))))) (PreH2 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (Mclear)))) 0) > max_2)) (PreH3 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_compact 0))))) (PreH4 : (vec_buf_ok cap lits )) (PreH5 : (cap <= INT_MAX)) (PreH6 : (((@Zlength Z) (words_compact)) <= cap)) (PreH7 : (0 <= ((@Zlength Z) (words_compact)))) (PreH8 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )) (PreH9 : (0 <= i)) (PreH10 : (i < ((@Zlength Z) (words_compact)))) (PreH11 : (0 <= (lit_var_c ((Znth (i - 0 ) words_compact 0))))) (PreH12 : ((lit_var_c ((Znth (i - 0 ) words_compact 0))) < anz_n)) (PreH13 : (i < retval)) (PreH14 : (retval = ((@Zlength Z) (words_compact)))) (PreH15 : (analyze_max_loop_inv anz_n Mclear words_compact i max_i max_2 )) (PreH16 : (2 <= i)) (PreH17 : (i <= ((@Zlength Z) (words_compact)))) (PreH18 : (1 <= max_i)) (PreH19 : (max_i < i)) (PreH20 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )) (PreH21 : (analysis_core_equiv M Mclear )) (PreH22 : (msolver_seed_shadow Mclear )) (PreH23 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mclear anz_focus )) (PreH24 : ((ms_tags (Mclear)) = ((@repeat_Z Z) (0) (anz_n)))) (PreH25 : ((ms_tagged (Mclear)) = (@nil Z))) (PreH26 : (analyze_clause_cert anz_n anz_F Mclear words_compact )),
+  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mclear)))) )
+  **  (IntArray.seg lits 0 ((@Zlength Z) (words_compact)) words_compact )
+  **  (IntArray.undef_seg lits ((@Zlength Z) (words_compact)) cap )
+  **  (Veci.header learnt lits ((@Zlength Z) (words_compact)) cap )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "max" ) )) # Int  |-> (Znth (retval_3 - 0 ) (mt_levels ((ms_core (Mclear)))) 0))
+  **  ((( &( "max_i" ) )) # Int  |-> i)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mclear)) )
+  **  (solver_ptr_tail reasons anz_n (ms_cap (Mclear)) )
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  (solver_int_tail levels_ptr anz_n (ms_cap (Mclear)) )
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  (solver_reason_levels_frame_at s Mclear trail tags anz_wl )
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |->_)
+  **  ((( &( "cnt" ) )) # Int  |->_)
+  **  ((( &( "p" ) )) # Int  |->_)
+  **  ((( &( "ind" ) )) # Int  |->_)
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "tmp" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_119 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (Mclear: msolver) (max_2: Z) (max_i: Z) (i: Z) (reasons: Z) (tags: Z) (trail: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (Mclear)))) 0) <= max_2)) (PreH2 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_compact 0))))) (PreH3 : (vec_buf_ok cap lits )) (PreH4 : (cap <= INT_MAX)) (PreH5 : (((@Zlength Z) (words_compact)) <= cap)) (PreH6 : (0 <= ((@Zlength Z) (words_compact)))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )) (PreH8 : (0 <= i)) (PreH9 : (i < ((@Zlength Z) (words_compact)))) (PreH10 : (0 <= (lit_var_c ((Znth (i - 0 ) words_compact 0))))) (PreH11 : ((lit_var_c ((Znth (i - 0 ) words_compact 0))) < anz_n)) (PreH12 : (i < retval)) (PreH13 : (retval = ((@Zlength Z) (words_compact)))) (PreH14 : (analyze_max_loop_inv anz_n Mclear words_compact i max_i max_2 )) (PreH15 : (2 <= i)) (PreH16 : (i <= ((@Zlength Z) (words_compact)))) (PreH17 : (1 <= max_i)) (PreH18 : (max_i < i)) (PreH19 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )) (PreH20 : (analysis_core_equiv M Mclear )) (PreH21 : (msolver_seed_shadow Mclear )) (PreH22 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mclear anz_focus )) (PreH23 : ((ms_tags (Mclear)) = ((@repeat_Z Z) (0) (anz_n)))) (PreH24 : ((ms_tagged (Mclear)) = (@nil Z))) (PreH25 : (analyze_clause_cert anz_n anz_F Mclear words_compact )),
   (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mclear)))) )
   **  (IntArray.seg lits 0 ((@Zlength Z) (words_compact)) words_compact )
@@ -20359,7 +23946,47 @@ forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagati
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_analyze_safety_wit_88 :=
+Definition solver_analyze_safety_wit_120 :=
+forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (Mclear: msolver) (max_2: Z) (max_i: Z) (i: Z) (reasons: Z) (tags: Z) (trail: Z) (lits: Z) (retval: Z) (cap: Z) (retval_2: Z)  (PreH1 : ((Znth (retval_2 - 0 ) (mt_levels ((ms_core (Mclear)))) 0) <= max_2)) (PreH2 : (retval_2 = (lit_var_c ((Znth (i - 0 ) words_compact 0))))) (PreH3 : (vec_buf_ok cap lits )) (PreH4 : (cap <= INT_MAX)) (PreH5 : (((@Zlength Z) (words_compact)) <= cap)) (PreH6 : (0 <= ((@Zlength Z) (words_compact)))) (PreH7 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )) (PreH8 : (0 <= i)) (PreH9 : (i < ((@Zlength Z) (words_compact)))) (PreH10 : (0 <= (lit_var_c ((Znth (i - 0 ) words_compact 0))))) (PreH11 : ((lit_var_c ((Znth (i - 0 ) words_compact 0))) < anz_n)) (PreH12 : (i < retval)) (PreH13 : (retval = ((@Zlength Z) (words_compact)))) (PreH14 : (analyze_max_loop_inv anz_n Mclear words_compact i max_i max_2 )) (PreH15 : (2 <= i)) (PreH16 : (i <= ((@Zlength Z) (words_compact)))) (PreH17 : (1 <= max_i)) (PreH18 : (max_i < i)) (PreH19 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )) (PreH20 : (analysis_core_equiv M Mclear )) (PreH21 : (msolver_seed_shadow Mclear )) (PreH22 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mclear anz_focus )) (PreH23 : ((ms_tags (Mclear)) = ((@repeat_Z Z) (0) (anz_n)))) (PreH24 : ((ms_tagged (Mclear)) = (@nil Z))) (PreH25 : (analyze_clause_cert anz_n anz_F Mclear words_compact )),
+  (IntArray.seg levels_ptr 0 anz_n (mt_levels ((ms_core (Mclear)))) )
+  **  (IntArray.seg lits 0 ((@Zlength Z) (words_compact)) words_compact )
+  **  (IntArray.undef_seg lits ((@Zlength Z) (words_compact)) cap )
+  **  (Veci.header learnt lits ((@Zlength Z) (words_compact)) cap )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "learnt" ) )) # Ptr  |-> learnt)
+  **  ((( &( "levels" ) )) # Ptr  |-> levels_ptr)
+  **  ((( &( "max" ) )) # Int  |-> max_2)
+  **  ((( &( "max_i" ) )) # Int  |-> max_i)
+  **  ((( &( "reasons" ) )) # Ptr  |-> reasons)
+  **  ((&((s)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> reasons)
+  **  (PtrArray.seg reasons 0 anz_n (ms_reason_words (Mclear)) )
+  **  (solver_ptr_tail reasons anz_n (ms_cap (Mclear)) )
+  **  ((&((s)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_ptr)
+  **  (solver_int_tail levels_ptr anz_n (ms_cap (Mclear)) )
+  **  ((( &( "tags" ) )) # Ptr  |-> tags)
+  **  ((( &( "trail" ) )) # Ptr  |-> trail)
+  **  (solver_reason_levels_frame_at s Mclear trail tags anz_wl )
+  **  ((( &( "lits" ) )) # Ptr  |-> lits)
+  **  ((( &( "c" ) )) # Ptr  |->_)
+  **  ((( &( "cnt" ) )) # Int  |->_)
+  **  ((( &( "p" ) )) # Int  |->_)
+  **  ((( &( "ind" ) )) # Int  |->_)
+  **  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "minl" ) )) # UInt  |->_)
+  **  ((( &( "tagged" ) )) # Ptr  |->_)
+  **  ((( &( "tmp" ) )) # Int  |->_)
+  **  ((( &( "l_Undef" ) )) # Char  |-> 0)
+  **  ((( &( "l_True" ) )) # Char  |-> 1)
+  **  ((( &( "lit_Undef" ) )) # Int  |-> (-2))
+  **  ((( &( "true" ) )) # Int  |-> 1)
+  **  ((( &( "false" ) )) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_analyze_safety_wit_121 :=
 forall (anz_n: Z) (anz_F: cnf) (anz_A_arr: (@list literal)) (K: solver_propagation_context) (M: msolver) (anz_focus: Z) (C: clause) (levels_ptr: Z) (anz_wl: Z) (s: Z) (learnt: Z) (Mresolution: msolver) (Mmin_done: msolver) (Mstats: msolver) (words_compact: (@list Z)) (Mclear: msolver) (max_2: Z) (max_i: Z) (i: Z) (reasons: Z) (tags: Z) (trail: Z) (lits: Z) (retval: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap lits )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (words_compact)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (words_compact)))) (PreH5 : (i >= retval)) (PreH6 : (retval = ((@Zlength Z) (words_compact)))) (PreH7 : (analyze_max_loop_inv anz_n Mclear words_compact i max_i max_2 )) (PreH8 : (2 <= i)) (PreH9 : (i <= ((@Zlength Z) (words_compact)))) (PreH10 : (1 <= max_i)) (PreH11 : (max_i < i)) (PreH12 : ((@Forall Z) (lit_wf_c (anz_n)) words_compact )) (PreH13 : (analysis_core_equiv M Mclear )) (PreH14 : (msolver_seed_shadow Mclear )) (PreH15 : (analysis_cancel_ready anz_n anz_F anz_A_arr K Mclear anz_focus )) (PreH16 : ((ms_tags (Mclear)) = ((@repeat_Z Z) (0) (anz_n)))) (PreH17 : ((ms_tagged (Mclear)) = (@nil Z))) (PreH18 : (analyze_clause_cert anz_n anz_F Mclear words_compact )),
   (IntArray.seg lits 0 ((@Zlength Z) (words_compact)) words_compact )
   **  (IntArray.undef_seg lits ((@Zlength Z) (words_compact)) cap )
@@ -53701,6 +57328,11 @@ Axiom proof_of_solver_lit_removable_safety_wit_33 : solver_lit_removable_safety_
 Axiom proof_of_solver_lit_removable_safety_wit_34 : solver_lit_removable_safety_wit_34.
 Axiom proof_of_solver_lit_removable_safety_wit_35 : solver_lit_removable_safety_wit_35.
 Axiom proof_of_solver_lit_removable_safety_wit_36 : solver_lit_removable_safety_wit_36.
+Axiom proof_of_solver_lit_removable_safety_wit_37 : solver_lit_removable_safety_wit_37.
+Axiom proof_of_solver_lit_removable_safety_wit_38 : solver_lit_removable_safety_wit_38.
+Axiom proof_of_solver_lit_removable_safety_wit_39 : solver_lit_removable_safety_wit_39.
+Axiom proof_of_solver_lit_removable_safety_wit_40 : solver_lit_removable_safety_wit_40.
+Axiom proof_of_solver_lit_removable_safety_wit_41 : solver_lit_removable_safety_wit_41.
 Axiom proof_of_solver_lit_removable_entail_wit_1 : solver_lit_removable_entail_wit_1.
 Axiom proof_of_solver_lit_removable_entail_wit_2 : solver_lit_removable_entail_wit_2.
 Axiom proof_of_solver_lit_removable_entail_wit_3 : solver_lit_removable_entail_wit_3.
@@ -53850,11 +57482,11 @@ Axiom proof_of_solver_analyze_safety_wit_10 : solver_analyze_safety_wit_10.
 Axiom proof_of_solver_analyze_safety_wit_11 : solver_analyze_safety_wit_11.
 Axiom proof_of_solver_analyze_safety_wit_12 : solver_analyze_safety_wit_12.
 Axiom proof_of_solver_analyze_safety_wit_13 : solver_analyze_safety_wit_13.
-Axiom proof_of_solver_analyze_safety_wit_14_learnt : solver_analyze_safety_wit_14_learnt.
+Axiom proof_of_solver_analyze_safety_wit_14 : solver_analyze_safety_wit_14.
 Axiom proof_of_solver_analyze_safety_wit_15_learnt : solver_analyze_safety_wit_15_learnt.
-Axiom proof_of_solver_analyze_safety_wit_16 : solver_analyze_safety_wit_16.
+Axiom proof_of_solver_analyze_safety_wit_16_learnt : solver_analyze_safety_wit_16_learnt.
 Axiom proof_of_solver_analyze_safety_wit_17 : solver_analyze_safety_wit_17.
-Axiom proof_of_solver_analyze_safety_wit_18_learnt : solver_analyze_safety_wit_18_learnt.
+Axiom proof_of_solver_analyze_safety_wit_18 : solver_analyze_safety_wit_18.
 Axiom proof_of_solver_analyze_safety_wit_19_learnt : solver_analyze_safety_wit_19_learnt.
 Axiom proof_of_solver_analyze_safety_wit_20_learnt : solver_analyze_safety_wit_20_learnt.
 Axiom proof_of_solver_analyze_safety_wit_21_learnt : solver_analyze_safety_wit_21_learnt.
@@ -53890,27 +57522,27 @@ Axiom proof_of_solver_analyze_safety_wit_50_learnt : solver_analyze_safety_wit_5
 Axiom proof_of_solver_analyze_safety_wit_51_learnt : solver_analyze_safety_wit_51_learnt.
 Axiom proof_of_solver_analyze_safety_wit_52_learnt : solver_analyze_safety_wit_52_learnt.
 Axiom proof_of_solver_analyze_safety_wit_53_learnt : solver_analyze_safety_wit_53_learnt.
-Axiom proof_of_solver_analyze_safety_wit_54 : solver_analyze_safety_wit_54.
-Axiom proof_of_solver_analyze_safety_wit_55 : solver_analyze_safety_wit_55.
-Axiom proof_of_solver_analyze_safety_wit_56 : solver_analyze_safety_wit_56.
-Axiom proof_of_solver_analyze_safety_wit_57 : solver_analyze_safety_wit_57.
-Axiom proof_of_solver_analyze_safety_wit_58 : solver_analyze_safety_wit_58.
-Axiom proof_of_solver_analyze_safety_wit_59 : solver_analyze_safety_wit_59.
-Axiom proof_of_solver_analyze_safety_wit_60 : solver_analyze_safety_wit_60.
-Axiom proof_of_solver_analyze_safety_wit_61 : solver_analyze_safety_wit_61.
-Axiom proof_of_solver_analyze_safety_wit_62 : solver_analyze_safety_wit_62.
-Axiom proof_of_solver_analyze_safety_wit_63 : solver_analyze_safety_wit_63.
-Axiom proof_of_solver_analyze_safety_wit_64 : solver_analyze_safety_wit_64.
-Axiom proof_of_solver_analyze_safety_wit_65 : solver_analyze_safety_wit_65.
-Axiom proof_of_solver_analyze_safety_wit_66 : solver_analyze_safety_wit_66.
-Axiom proof_of_solver_analyze_safety_wit_67 : solver_analyze_safety_wit_67.
-Axiom proof_of_solver_analyze_safety_wit_68 : solver_analyze_safety_wit_68.
-Axiom proof_of_solver_analyze_safety_wit_69 : solver_analyze_safety_wit_69.
-Axiom proof_of_solver_analyze_safety_wit_70 : solver_analyze_safety_wit_70.
-Axiom proof_of_solver_analyze_safety_wit_71 : solver_analyze_safety_wit_71.
-Axiom proof_of_solver_analyze_safety_wit_72 : solver_analyze_safety_wit_72.
-Axiom proof_of_solver_analyze_safety_wit_73 : solver_analyze_safety_wit_73.
-Axiom proof_of_solver_analyze_safety_wit_74 : solver_analyze_safety_wit_74.
+Axiom proof_of_solver_analyze_safety_wit_54_learnt : solver_analyze_safety_wit_54_learnt.
+Axiom proof_of_solver_analyze_safety_wit_55_learnt : solver_analyze_safety_wit_55_learnt.
+Axiom proof_of_solver_analyze_safety_wit_56_learnt : solver_analyze_safety_wit_56_learnt.
+Axiom proof_of_solver_analyze_safety_wit_57_learnt : solver_analyze_safety_wit_57_learnt.
+Axiom proof_of_solver_analyze_safety_wit_58_learnt : solver_analyze_safety_wit_58_learnt.
+Axiom proof_of_solver_analyze_safety_wit_59_learnt : solver_analyze_safety_wit_59_learnt.
+Axiom proof_of_solver_analyze_safety_wit_60_learnt : solver_analyze_safety_wit_60_learnt.
+Axiom proof_of_solver_analyze_safety_wit_61_learnt : solver_analyze_safety_wit_61_learnt.
+Axiom proof_of_solver_analyze_safety_wit_62_learnt : solver_analyze_safety_wit_62_learnt.
+Axiom proof_of_solver_analyze_safety_wit_63_learnt : solver_analyze_safety_wit_63_learnt.
+Axiom proof_of_solver_analyze_safety_wit_64_learnt : solver_analyze_safety_wit_64_learnt.
+Axiom proof_of_solver_analyze_safety_wit_65_learnt : solver_analyze_safety_wit_65_learnt.
+Axiom proof_of_solver_analyze_safety_wit_66_learnt : solver_analyze_safety_wit_66_learnt.
+Axiom proof_of_solver_analyze_safety_wit_67_learnt : solver_analyze_safety_wit_67_learnt.
+Axiom proof_of_solver_analyze_safety_wit_68_learnt : solver_analyze_safety_wit_68_learnt.
+Axiom proof_of_solver_analyze_safety_wit_69_learnt : solver_analyze_safety_wit_69_learnt.
+Axiom proof_of_solver_analyze_safety_wit_70_learnt : solver_analyze_safety_wit_70_learnt.
+Axiom proof_of_solver_analyze_safety_wit_71_learnt : solver_analyze_safety_wit_71_learnt.
+Axiom proof_of_solver_analyze_safety_wit_72_learnt : solver_analyze_safety_wit_72_learnt.
+Axiom proof_of_solver_analyze_safety_wit_73_learnt : solver_analyze_safety_wit_73_learnt.
+Axiom proof_of_solver_analyze_safety_wit_74_learnt : solver_analyze_safety_wit_74_learnt.
 Axiom proof_of_solver_analyze_safety_wit_75 : solver_analyze_safety_wit_75.
 Axiom proof_of_solver_analyze_safety_wit_76 : solver_analyze_safety_wit_76.
 Axiom proof_of_solver_analyze_safety_wit_77 : solver_analyze_safety_wit_77.
@@ -53925,6 +57557,39 @@ Axiom proof_of_solver_analyze_safety_wit_85 : solver_analyze_safety_wit_85.
 Axiom proof_of_solver_analyze_safety_wit_86 : solver_analyze_safety_wit_86.
 Axiom proof_of_solver_analyze_safety_wit_87 : solver_analyze_safety_wit_87.
 Axiom proof_of_solver_analyze_safety_wit_88 : solver_analyze_safety_wit_88.
+Axiom proof_of_solver_analyze_safety_wit_89 : solver_analyze_safety_wit_89.
+Axiom proof_of_solver_analyze_safety_wit_90 : solver_analyze_safety_wit_90.
+Axiom proof_of_solver_analyze_safety_wit_91 : solver_analyze_safety_wit_91.
+Axiom proof_of_solver_analyze_safety_wit_92 : solver_analyze_safety_wit_92.
+Axiom proof_of_solver_analyze_safety_wit_93 : solver_analyze_safety_wit_93.
+Axiom proof_of_solver_analyze_safety_wit_94 : solver_analyze_safety_wit_94.
+Axiom proof_of_solver_analyze_safety_wit_95 : solver_analyze_safety_wit_95.
+Axiom proof_of_solver_analyze_safety_wit_96 : solver_analyze_safety_wit_96.
+Axiom proof_of_solver_analyze_safety_wit_97 : solver_analyze_safety_wit_97.
+Axiom proof_of_solver_analyze_safety_wit_98 : solver_analyze_safety_wit_98.
+Axiom proof_of_solver_analyze_safety_wit_99 : solver_analyze_safety_wit_99.
+Axiom proof_of_solver_analyze_safety_wit_100 : solver_analyze_safety_wit_100.
+Axiom proof_of_solver_analyze_safety_wit_101 : solver_analyze_safety_wit_101.
+Axiom proof_of_solver_analyze_safety_wit_102 : solver_analyze_safety_wit_102.
+Axiom proof_of_solver_analyze_safety_wit_103 : solver_analyze_safety_wit_103.
+Axiom proof_of_solver_analyze_safety_wit_104 : solver_analyze_safety_wit_104.
+Axiom proof_of_solver_analyze_safety_wit_105 : solver_analyze_safety_wit_105.
+Axiom proof_of_solver_analyze_safety_wit_106 : solver_analyze_safety_wit_106.
+Axiom proof_of_solver_analyze_safety_wit_107 : solver_analyze_safety_wit_107.
+Axiom proof_of_solver_analyze_safety_wit_108 : solver_analyze_safety_wit_108.
+Axiom proof_of_solver_analyze_safety_wit_109 : solver_analyze_safety_wit_109.
+Axiom proof_of_solver_analyze_safety_wit_110 : solver_analyze_safety_wit_110.
+Axiom proof_of_solver_analyze_safety_wit_111 : solver_analyze_safety_wit_111.
+Axiom proof_of_solver_analyze_safety_wit_112 : solver_analyze_safety_wit_112.
+Axiom proof_of_solver_analyze_safety_wit_113 : solver_analyze_safety_wit_113.
+Axiom proof_of_solver_analyze_safety_wit_114 : solver_analyze_safety_wit_114.
+Axiom proof_of_solver_analyze_safety_wit_115 : solver_analyze_safety_wit_115.
+Axiom proof_of_solver_analyze_safety_wit_116 : solver_analyze_safety_wit_116.
+Axiom proof_of_solver_analyze_safety_wit_117 : solver_analyze_safety_wit_117.
+Axiom proof_of_solver_analyze_safety_wit_118 : solver_analyze_safety_wit_118.
+Axiom proof_of_solver_analyze_safety_wit_119 : solver_analyze_safety_wit_119.
+Axiom proof_of_solver_analyze_safety_wit_120 : solver_analyze_safety_wit_120.
+Axiom proof_of_solver_analyze_safety_wit_121 : solver_analyze_safety_wit_121.
 Axiom proof_of_solver_analyze_entail_wit_1 : solver_analyze_entail_wit_1.
 Axiom proof_of_solver_analyze_entail_wit_2 : solver_analyze_entail_wit_2.
 Axiom proof_of_solver_analyze_entail_wit_3 : solver_analyze_entail_wit_3.

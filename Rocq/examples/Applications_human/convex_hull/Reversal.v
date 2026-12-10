@@ -1,5 +1,5 @@
 (* COQ-HEAD *)
-Require Import Coq.Lists.List.
+From Stdlib Require Import List.
 From SimpleC.EE.Applications_human.convex_hull Require Import Maximality.
 Import ListNotations.
 (* /COQ-HEAD *)

@@ -3,6 +3,29 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64], i64)%ctype
+  (fun n =>
+  (“ (2 <= n) ”
+  &&  “ (n <= 1000000000) ”
+  &&  emp))
+  (fun n retval =>
+  (“ (Spec n retval ) ”
+  &&  emp))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -181,6 +204,20 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (Pr
 .
 
 Definition solver_safety_wit_11 :=
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) = 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
+  **  ((( &( "n" ) )) # Int64  |-> (n_2 ÷ d ))
+  **  ((( &( "d" ) )) # Int64  |-> d)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
+  **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
+  **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_12 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
   ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "d" ) )) # Int64  |-> d)
@@ -194,7 +231,21 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (Pr
   &&  “ ((INT_MIN) <= (m + 1 )) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
+  **  ((( &( "d" ) )) # Int64  |-> d)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
+  **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
+  **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_14 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
   ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "d" ) )) # Int64  |-> d)
@@ -208,7 +259,21 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (Pr
   &&  “ ((INT64_MIN) <= (d + 1 )) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_15 :=
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (e: Z) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : (0 <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Z) (ps)) = m)) (PreH11 : (((@Zlength Z) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e )) (PreH13 : (FactorExtract n n_2 d ps es e )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
+  **  ((( &( "d" ) )) # Int64  |-> d)
+  **  ((( &( "m" ) )) # Int  |-> (m + 1 ))
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (d) ((@nil Z))))) )
+  **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (e) ((@nil Z))))) )
+  **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_16 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
   ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "d" ) )) # Int64  |-> d)
@@ -222,7 +287,21 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (
   &&  “ ((INT64_MIN) <= (d + 1 )) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_17 :=
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((n_2 % ( d ) ) <> 0)) (PreH2 : ((d * d ) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
+  **  ((( &( "d" ) )) # Int64  |-> d)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+  **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_18 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : ((d * d ) > n_2)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : ((d * d ) <= 1000000000000000000)) (PreH9 : (0 <= m)) (PreH10 : (m <= 29)) (PreH11 : (((@Zlength Z) (ps)) = m)) (PreH12 : (((@Zlength Z) (es)) = m)) (PreH13 : (FactorScan n n_2 d ps es )),
   ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -235,7 +314,7 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_19 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 > 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
   (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (n_2) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
@@ -248,7 +327,7 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_20 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 > 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
   (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (1) ((@nil Z))))) )
   **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
@@ -261,7 +340,20 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (
   &&  “ ((INT_MIN) <= (m + 1 )) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_21 :=
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (d: Z) (m: Z)  (PreH1 : (n_2 > 1)) (PreH2 : ((d * d ) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d ) <= 1000000000000000000)) (PreH10 : (0 <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Z) (ps)) = m)) (PreH13 : (((@Zlength Z) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es )),
+  (Int64Array.seg ( &( "ex" ) ) 0 (m + 1 ) ((@app Z) (es) (((@cons Z) (1) ((@nil Z))))) )
+  **  (Int64Array.undef_seg ( &( "ex" ) ) (m + 1 ) 40 )
+  **  (Int64Array.seg ( &( "pr" ) ) 0 (m + 1 ) ((@app Z) (ps) (((@cons Z) (n_2) ((@nil Z))))) )
+  **  (Int64Array.undef_seg ( &( "pr" ) ) (m + 1 ) 40 )
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
+  **  ((( &( "m" ) )) # Int  |-> m)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_22 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH4 : (n_2 <= n)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : (((@Zlength Z) (ps)) = m)) (PreH8 : (((@Zlength Z) (es)) = m)) (PreH9 : (PrimeFactorization n ps es )),
   ((( &( "maxe" ) )) # Int64  |->_)
   **  ((( &( "n" ) )) # Int64  |-> n_2)
@@ -275,7 +367,7 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z)  (PreH1 : (2 <= n)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_23 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH4 : (n_2 <= n)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : (((@Zlength Z) (ps)) = m)) (PreH8 : (((@Zlength Z) (es)) = m)) (PreH9 : (PrimeFactorization n ps es )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "maxe" ) )) # Int64  |-> 0)
@@ -290,7 +382,7 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z)  (PreH1 : (2 <= n)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_24 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n ps es )),
   ((( &( "total" ) )) # Int64  |->_)
   **  ((( &( "n" ) )) # Int64  |-> n_2)
@@ -305,7 +397,7 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_25 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : ((Znth (i - 0 ) es 0) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n ps es )),
   (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  ((( &( "n" ) )) # Int64  |-> n_2)
@@ -320,7 +412,22 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_26 :=
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : ((Znth (i - 0 ) es 0) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n ps es )),
+  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "maxe" ) )) # Int64  |-> (Znth (i - 0 ) es 0))
+  **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+  **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
+  **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_27 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : ((Znth (i - 0 ) es 0) <= maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n ps es )),
   (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  ((( &( "n" ) )) # Int64  |-> n_2)
@@ -335,7 +442,22 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_28 :=
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : ((Znth (i - 0 ) es 0) <= maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe )) (PreH14 : (PrimeFactorization n ps es )),
+  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "maxe" ) )) # Int64  |-> maxe)
+  **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+  **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
+  **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_29 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe )) (PreH13 : (PrimeFactorization n ps es )),
   ((( &( "k" ) )) # Int64  |->_)
   **  ((( &( "total" ) )) # Int64  |-> 0)
@@ -351,7 +473,7 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (i: Z) (maxe: Z)  
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_30 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (total: Z)  (PreH1 : (k <= maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es maxe )) (PreH15 : (LayerOptimalityCertificate n ps es maxe )) (PreH16 : (LayerSumPrefix n ps es maxe k total )),
   ((( &( "prod" ) )) # Int64  |->_)
   **  ((( &( "n" ) )) # Int64  |-> n_2)
@@ -368,7 +490,7 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_31 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (total: Z)  (PreH1 : (k <= maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1 ))) (PreH14 : (MaximumExponent es maxe )) (PreH15 : (LayerOptimalityCertificate n ps es maxe )) (PreH16 : (LayerSumPrefix n ps es maxe k total )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "prod" ) )) # Int64  |-> 1)
@@ -386,7 +508,7 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_32 :=
 (
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
   (Int64Array.seg ( &( "pr" ) ) 0 m ps )
@@ -422,7 +544,7 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (
   &&  “ ((INT64_MIN) <= (prod_2 * (Znth (i - 0 ) ps 0) )) ”
 ).
 
-Definition solver_safety_wit_25_split_goal_1 :=
+Definition solver_safety_wit_32_split_goal_1 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
   (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
@@ -439,7 +561,7 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (
   “ ((prod_2 * (Znth (i - 0 ) ps 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_25_split_goal_2 :=
+Definition solver_safety_wit_32_split_goal_2 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
   (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
@@ -456,7 +578,7 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (
   “ ((INT64_MIN) <= (prod_2 * (Znth (i - 0 ) ps 0) )) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_33 :=
 (
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n ps es maxe )) (PreH18 : (LayerSumPrefix n ps es maxe k total )) (PreH19 : (LayerProductPrefix n ps es k i prod_2 )),
   ((( &( "n" ) )) # Int64  |-> n_2)
@@ -490,7 +612,7 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (
   &&  “ ((INT64_MIN) <= (total + prod_2 )) ”
 ).
 
-Definition solver_safety_wit_26_split_goal_1 :=
+Definition solver_safety_wit_33_split_goal_1 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n ps es maxe )) (PreH18 : (LayerSumPrefix n ps es maxe k total )) (PreH19 : (LayerProductPrefix n ps es k i prod_2 )),
   ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -506,7 +628,7 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (
   “ ((total + prod_2 ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_26_split_goal_2 :=
+Definition solver_safety_wit_33_split_goal_2 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n ps es maxe )) (PreH18 : (LayerSumPrefix n ps es maxe k total )) (PreH19 : (LayerProductPrefix n ps es k i prod_2 )),
   ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -522,7 +644,7 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (
   “ ((INT64_MIN) <= (total + prod_2 )) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_34 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
   (Int64Array.seg ( &( "pr" ) ) 0 m ps )
   **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
@@ -540,7 +662,25 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_35 :=
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
+  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "maxe" ) )) # Int64  |-> maxe)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  ((( &( "prod" ) )) # Int64  |-> (prod_2 * (Znth (i - 0 ) ps 0) ))
+  **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
+  **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_36 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) < k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
   (Int64Array.seg ( &( "ex" ) ) 0 m es )
   **  ((( &( "n" ) )) # Int64  |-> n_2)
@@ -558,7 +698,25 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_37 :=
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : ((Znth (i - 0 ) es 0) < k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Z) (ps)) = m)) (PreH10 : (((@Zlength Z) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : (0 <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe )) (PreH18 : (LayerOptimalityCertificate n ps es maxe )) (PreH19 : (LayerSumPrefix n ps es maxe k total )) (PreH20 : (LayerProductPrefix n ps es k i prod_2 )),
+  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  ((( &( "n" ) )) # Int64  |-> n_2)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "maxe" ) )) # Int64  |-> maxe)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int64  |-> total)
+  **  ((( &( "prod" ) )) # Int64  |-> prod_2)
+  **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+  **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
+  **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_38 :=
 forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n ps es maxe )) (PreH18 : (LayerSumPrefix n ps es maxe k total )) (PreH19 : (LayerProductPrefix n ps es k i prod_2 )),
   ((( &( "n" ) )) # Int64  |-> n_2)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -572,6 +730,22 @@ forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (
 |--
   “ ((k + 1 ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (k + 1 )) ”
+.
+
+Definition solver_safety_wit_39 :=
+forall (n: Z) (ps: (@list Z)) (es: (@list Z)) (n_2: Z) (m: Z) (maxe: Z) (k: Z) (i: Z) (total: Z) (prod_2: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Z) (ps)) = m)) (PreH9 : (((@Zlength Z) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : (0 <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe )) (PreH17 : (LayerOptimalityCertificate n ps es maxe )) (PreH18 : (LayerSumPrefix n ps es maxe k total )) (PreH19 : (LayerProductPrefix n ps es k i prod_2 )),
+  ((( &( "n" ) )) # Int64  |-> n_2)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "maxe" ) )) # Int64  |-> maxe)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "total" ) )) # Int64  |-> (total + prod_2 ))
+  **  (Int64Array.seg ( &( "pr" ) ) 0 m ps )
+  **  (Int64Array.undef_seg ( &( "pr" ) ) m 40 )
+  **  (Int64Array.seg ( &( "ex" ) ) 0 m es )
+  **  (Int64Array.undef_seg ( &( "ex" ) ) m 40 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -1674,6 +1848,16 @@ Axiom proof_of_solver_safety_wit_26 : solver_safety_wit_26.
 Axiom proof_of_solver_safety_wit_27 : solver_safety_wit_27.
 Axiom proof_of_solver_safety_wit_28 : solver_safety_wit_28.
 Axiom proof_of_solver_safety_wit_29 : solver_safety_wit_29.
+Axiom proof_of_solver_safety_wit_30 : solver_safety_wit_30.
+Axiom proof_of_solver_safety_wit_31 : solver_safety_wit_31.
+Axiom proof_of_solver_safety_wit_32 : solver_safety_wit_32.
+Axiom proof_of_solver_safety_wit_33 : solver_safety_wit_33.
+Axiom proof_of_solver_safety_wit_34 : solver_safety_wit_34.
+Axiom proof_of_solver_safety_wit_35 : solver_safety_wit_35.
+Axiom proof_of_solver_safety_wit_36 : solver_safety_wit_36.
+Axiom proof_of_solver_safety_wit_37 : solver_safety_wit_37.
+Axiom proof_of_solver_safety_wit_38 : solver_safety_wit_38.
+Axiom proof_of_solver_safety_wit_39 : solver_safety_wit_39.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

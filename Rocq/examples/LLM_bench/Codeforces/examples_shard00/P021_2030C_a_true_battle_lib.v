@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -30,7 +29,7 @@ Definition Pre (values : list Z) : Prop :=
 Definition Spec (values : list Z) (out : Z) : Prop :=
   (out = 0 \/ out = 1) /\ (out = 1 <-> WinningCriterion values).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma no_adjacent_ones_before_succ__loop_transition :
   forall (values : list Z) (i : Z),
     0 <= i ->

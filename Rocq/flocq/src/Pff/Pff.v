@@ -5,11 +5,8 @@ It is the work of Sylvie Boldo, Marc Daumas, Laurence Rideau, and Laurent Théry
 *******************************************************************************)
 
 
-Require Export Reals.
-Require Export ZArith.
-Require Export List.
-Require Export PeanoNat.
-Require Import Psatz.
+From Stdlib Require Export Reals ZArith List PeanoNat.
+From Stdlib Require Import Psatz.
 
 (* Compatibility workaround, remove once requiring Coq >= 8.16 *)
 Module Import Compat816.

@@ -97,6 +97,21 @@ Proof. Admitted.
 Lemma proof_of_minimal_representation_safety_wit_31 : minimal_representation_safety_wit_31.
 Proof. Admitted.
 
+Lemma proof_of_minimal_representation_safety_wit_32 : minimal_representation_safety_wit_32.
+Proof. Admitted.
+
+Lemma proof_of_minimal_representation_safety_wit_33 : minimal_representation_safety_wit_33.
+Proof. Admitted.
+
+Lemma proof_of_minimal_representation_safety_wit_34 : minimal_representation_safety_wit_34.
+Proof. Admitted.
+
+Lemma proof_of_minimal_representation_safety_wit_35 : minimal_representation_safety_wit_35.
+Proof. Admitted.
+
+Lemma proof_of_minimal_representation_safety_wit_36 : minimal_representation_safety_wit_36.
+Proof. Admitted.
+
 Lemma proof_of_minimal_representation_return_wit_1 : minimal_representation_return_wit_1.
 Proof. Admitted.
 

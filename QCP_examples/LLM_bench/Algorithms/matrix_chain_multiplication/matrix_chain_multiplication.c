@@ -1,3 +1,5 @@
+/*@ Import Isabelle imports matrix_chain_multiplication_lib */
+/*@ Printing Isabelle Name Forall := List.list_all */
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Algorithms.matrix_chain_multiplication.matrix_chain_multiplication_lib
 open SimpleC.EE.LLM_bench.Algorithms.matrix_chain_multiplication.matrix_chain_multiplication_lib

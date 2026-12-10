@@ -1,7 +1,8 @@
-(coq.theory
+(rocq.theory
  (name SimpleC.EE.Applications_human.minigmp)
  (flags :standard -set "Default Goal Selector=!")
  (theories
+  Stdlib
   AUXLib
   Algorithms
   CDCLLib

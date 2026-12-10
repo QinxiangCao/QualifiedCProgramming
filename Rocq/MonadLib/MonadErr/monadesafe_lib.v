@@ -1,8 +1,6 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith Bool.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import List.
 From SetsClass Require Import SetsClass.
 From FP Require Import PartialOrder_Setoid. 
 From MonadLib.MonadErr Require Import MonadErrBasic MonadErrHoare.

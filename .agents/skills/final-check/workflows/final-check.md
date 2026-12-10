@@ -8,6 +8,10 @@
 
 只发布 exact manual 与 active case lib，合法数量为 0、1 或 2 个文件。Absent role 不创建 placeholder，也不授权删除其他文件。C、goal、auto、goal-check 仍由 annotation generation 更新。
 
+上述文件数量适用于 Rocq。Isabelle 发布当前 manual 及至多一个由当前 proving task 固定名称的 proof helper theory；案例 `_lib`
+在 annotation 接纳后保持只读，并独立严格检查。发布使用相同的 original/candidate bytes 事务，
+不能把额外文件或已修改定义混入 helper。
+
 Case lib 经相同导入规范化后必须以完整 annotation seed 的 tokens 开头，已有声明不得改写；seed 后新增的 helper 仍可在当前 candidate 中修正。
 
 发布备份位于 `reports/<run>/final-check/backup`。替换失败或中断时，controller 根据本次 original/candidate 内容安全恢复。遇到第三方修改、危险路径或缺失备份时，保留当前文件和备份并报告 publication conflict；main 不强制覆盖。

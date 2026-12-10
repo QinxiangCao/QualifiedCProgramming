@@ -4153,8 +4153,23 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval = 1)) (PreH3 : (Neighbo
   ** ((( &( "left_override" ) )) # Char |-> (left_override))
   ** ((( &( "c" ) )) # Char |-> (c))
 |--
-  “ ((c + 1) <= 127) ” &&
-  “ ((-128) <= (c + 1)) ”
+  “ ((c + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (c + 1)) ”
+
+noncomputable def cell_colour_safety_wit_7 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (left_override : Int) (c : Int) (retval : Int) ,
+forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval = 1)) (PreH3 : (NeighborConflict flat n m i j c left_override)) (PreH4 : (CanonicalGrid flat)) (PreH5 : (c <= 90)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < m)) (PreH14 : ((0 : Int) <= left_override)) (PreH15 : (left_override <= 90)) (PreH16 : (65 <= c)) (PreH17 : (c <= 91)) (PreH18 : (((@Zlength Int) (flat)) = (n * m))) (PreH19 : (CanonicalGrid flat)) (PreH20 : (NoConflictBelow flat n m i j left_override c)) ,
+  (charArray.full g (n * m) flat)
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "left_override" ) )) # Char |-> (left_override))
+  ** ((( &( "c" ) )) # Char |-> (c))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def cell_colour_entail_wit_1 : Prop :=
   (
@@ -4477,6 +4492,22 @@ forall (PreH1 : (q >= (j + s))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 :
 
 noncomputable def can_place_safety_wit_11 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) (q : Int) ,
+forall (PreH1 : (q >= (j + s))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (1 <= s)) (PreH11 : (s <= 101)) (PreH12 : (65 <= c)) (PreH13 : (c <= 90)) (PreH14 : ((i + s) <= n)) (PreH15 : ((j + s) <= m)) (PreH16 : (i <= r)) (PreH17 : (r < (i + s))) (PreH18 : (j <= q)) (PreH19 : (q <= (j + s))) (PreH20 : ((q < (j + s)) -> (((0 : Int) <= ((r * m) + q)) ∧ (((r * m) + q) < (n * m))))) (PreH21 : (((@Zlength Int) (flat)) = (n * m))) (PreH22 : (CanonicalGrid flat)) (PreH23 : (EmptySquarePrefix flat m i j s (((r - i) * s) + (q - j)))) ,
+  ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** (charArray.full g (n * m) flat)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def can_place_safety_wit_12 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) (q : Int) ,
 forall (PreH1 : (q < (j + s))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (1 <= s)) (PreH11 : (s <= 101)) (PreH12 : (65 <= c)) (PreH13 : (c <= 90)) (PreH14 : ((i + s) <= n)) (PreH15 : ((j + s) <= m)) (PreH16 : (i <= r)) (PreH17 : (r < (i + s))) (PreH18 : (j <= q)) (PreH19 : (q <= (j + s))) (PreH20 : ((q < (j + s)) -> (((0 : Int) <= ((r * m) + q)) ∧ (((r * m) + q) < (n * m))))) (PreH21 : (((@Zlength Int) (flat)) = (n * m))) (PreH22 : (CanonicalGrid flat)) (PreH23 : (EmptySquarePrefix flat m i j s (((r - i) * s) + (q - j)))) (PreH24 : ((Znth ((r * m) + q) flat (0 : Int)) = (0 : Int))) ,
   (charArray.full g (n * m) flat)
   ** ((( &( "g" ) )) # Ptr |-> (g))
@@ -4492,7 +4523,24 @@ forall (PreH1 : (q < (j + s))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : 
   “ ((q + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (q + 1)) ”
 
-noncomputable def can_place_safety_wit_12 : Prop :=
+noncomputable def can_place_safety_wit_13 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) (q : Int) ,
+forall (PreH1 : (q < (j + s))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (1 <= s)) (PreH11 : (s <= 101)) (PreH12 : (65 <= c)) (PreH13 : (c <= 90)) (PreH14 : ((i + s) <= n)) (PreH15 : ((j + s) <= m)) (PreH16 : (i <= r)) (PreH17 : (r < (i + s))) (PreH18 : (j <= q)) (PreH19 : (q <= (j + s))) (PreH20 : ((q < (j + s)) -> (((0 : Int) <= ((r * m) + q)) ∧ (((r * m) + q) < (n * m))))) (PreH21 : (((@Zlength Int) (flat)) = (n * m))) (PreH22 : (CanonicalGrid flat)) (PreH23 : (EmptySquarePrefix flat m i j s (((r - i) * s) + (q - j)))) (PreH24 : ((Znth ((r * m) + q) flat (0 : Int)) = (0 : Int))) ,
+  (charArray.full g (n * m) flat)
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "q" ) )) # Int |-> (q))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def can_place_safety_wit_14 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < m)) (PreH9 : (1 <= s)) (PreH10 : (s <= 101)) (PreH11 : (65 <= c)) (PreH12 : (c <= 90)) (PreH13 : ((i + s) <= n)) (PreH14 : ((j + s) <= m)) (PreH15 : (j <= q)) (PreH16 : (q <= (j + s))) (PreH17 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH18 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH19 : (((@Zlength Int) (flat)) = (n * m))) (PreH20 : (CanonicalGrid flat)) (PreH21 : (EmptySquarePrefix flat m i j s (s * s))) (PreH22 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4508,7 +4556,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <=
   “ ((j + s) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + s)) ”
 
-noncomputable def can_place_safety_wit_13 : Prop :=
+noncomputable def can_place_safety_wit_15 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : (q < (j + s))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (1 <= s)) (PreH11 : (s <= 101)) (PreH12 : (65 <= c)) (PreH13 : (c <= 90)) (PreH14 : ((i + s) <= n)) (PreH15 : ((j + s) <= m)) (PreH16 : (j <= q)) (PreH17 : (q <= (j + s))) (PreH18 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH19 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH20 : (((@Zlength Int) (flat)) = (n * m))) (PreH21 : (CanonicalGrid flat)) (PreH22 : (EmptySquarePrefix flat m i j s (s * s))) (PreH23 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4524,7 +4572,7 @@ forall (PreH1 : (q < (j + s))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def can_place_safety_wit_14 : Prop :=
+noncomputable def can_place_safety_wit_16 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : (i > (0 : Int))) (PreH2 : (q < (j + s))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < m)) (PreH11 : (1 <= s)) (PreH12 : (s <= 101)) (PreH13 : (65 <= c)) (PreH14 : (c <= 90)) (PreH15 : ((i + s) <= n)) (PreH16 : ((j + s) <= m)) (PreH17 : (j <= q)) (PreH18 : (q <= (j + s))) (PreH19 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH20 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH21 : (((@Zlength Int) (flat)) = (n * m))) (PreH22 : (CanonicalGrid flat)) (PreH23 : (EmptySquarePrefix flat m i j s (s * s))) (PreH24 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4540,7 +4588,7 @@ forall (PreH1 : (i > (0 : Int))) (PreH2 : (q < (j + s))) (PreH3 : (1 <= n)) (Pre
   “ ((((i - 1) * m) + q) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((i - 1) * m) + q)) ”
 
-noncomputable def can_place_safety_wit_15 : Prop :=
+noncomputable def can_place_safety_wit_17 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : (i > (0 : Int))) (PreH2 : (q < (j + s))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < m)) (PreH11 : (1 <= s)) (PreH12 : (s <= 101)) (PreH13 : (65 <= c)) (PreH14 : (c <= 90)) (PreH15 : ((i + s) <= n)) (PreH16 : ((j + s) <= m)) (PreH17 : (j <= q)) (PreH18 : (q <= (j + s))) (PreH19 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH20 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH21 : (((@Zlength Int) (flat)) = (n * m))) (PreH22 : (CanonicalGrid flat)) (PreH23 : (EmptySquarePrefix flat m i j s (s * s))) (PreH24 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4556,7 +4604,7 @@ forall (PreH1 : (i > (0 : Int))) (PreH2 : (q < (j + s))) (PreH3 : (1 <= n)) (Pre
   “ (((i - 1) * m) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i - 1) * m)) ”
 
-noncomputable def can_place_safety_wit_16 : Prop :=
+noncomputable def can_place_safety_wit_18 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : (i > (0 : Int))) (PreH2 : (q < (j + s))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < m)) (PreH11 : (1 <= s)) (PreH12 : (s <= 101)) (PreH13 : (65 <= c)) (PreH14 : (c <= 90)) (PreH15 : ((i + s) <= n)) (PreH16 : ((j + s) <= m)) (PreH17 : (j <= q)) (PreH18 : (q <= (j + s))) (PreH19 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH20 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH21 : (((@Zlength Int) (flat)) = (n * m))) (PreH22 : (CanonicalGrid flat)) (PreH23 : (EmptySquarePrefix flat m i j s (s * s))) (PreH24 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4572,7 +4620,7 @@ forall (PreH1 : (i > (0 : Int))) (PreH2 : (q < (j + s))) (PreH3 : (1 <= n)) (Pre
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def can_place_safety_wit_17 : Prop :=
+noncomputable def can_place_safety_wit_19 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : (i > (0 : Int))) (PreH2 : (q < (j + s))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < m)) (PreH11 : (1 <= s)) (PreH12 : (s <= 101)) (PreH13 : (65 <= c)) (PreH14 : (c <= 90)) (PreH15 : ((i + s) <= n)) (PreH16 : ((j + s) <= m)) (PreH17 : (j <= q)) (PreH18 : (q <= (j + s))) (PreH19 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH20 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH21 : (((@Zlength Int) (flat)) = (n * m))) (PreH22 : (CanonicalGrid flat)) (PreH23 : (EmptySquarePrefix flat m i j s (s * s))) (PreH24 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4588,7 +4636,7 @@ forall (PreH1 : (i > (0 : Int))) (PreH2 : (q < (j + s))) (PreH3 : (1 <= n)) (Pre
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def can_place_safety_wit_18 : Prop :=
+noncomputable def can_place_safety_wit_20 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : ((Znth (((i - 1) * m) + q) flat (0 : Int)) = c)) (PreH2 : (i > (0 : Int))) (PreH3 : (q < (j + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (j <= q)) (PreH19 : (q <= (j + s))) (PreH20 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH21 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   (charArray.full g (n * m) flat)
@@ -4604,7 +4652,7 @@ forall (PreH1 : ((Znth (((i - 1) * m) + q) flat (0 : Int)) = c)) (PreH2 : (i > (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def can_place_safety_wit_19 : Prop :=
+noncomputable def can_place_safety_wit_21 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : ((Znth (((i - 1) * m) + q) flat (0 : Int)) ≠ c)) (PreH2 : (i > (0 : Int))) (PreH3 : (q < (j + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (j <= q)) (PreH19 : (q <= (j + s))) (PreH20 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH21 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   (charArray.full g (n * m) flat)
@@ -4620,7 +4668,7 @@ forall (PreH1 : ((Znth (((i - 1) * m) + q) flat (0 : Int)) ≠ c)) (PreH2 : (i >
   “ ((i + s) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + s)) ”
 
-noncomputable def can_place_safety_wit_20 : Prop :=
+noncomputable def can_place_safety_wit_22 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : (i <= (0 : Int))) (PreH2 : (q < (j + s))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < m)) (PreH11 : (1 <= s)) (PreH12 : (s <= 101)) (PreH13 : (65 <= c)) (PreH14 : (c <= 90)) (PreH15 : ((i + s) <= n)) (PreH16 : ((j + s) <= m)) (PreH17 : (j <= q)) (PreH18 : (q <= (j + s))) (PreH19 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH20 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH21 : (((@Zlength Int) (flat)) = (n * m))) (PreH22 : (CanonicalGrid flat)) (PreH23 : (EmptySquarePrefix flat m i j s (s * s))) (PreH24 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4636,38 +4684,6 @@ forall (PreH1 : (i <= (0 : Int))) (PreH2 : (q < (j + s))) (PreH3 : (1 <= n)) (Pr
   “ ((i + s) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + s)) ”
 
-noncomputable def can_place_safety_wit_21 : Prop :=
-  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
-forall (PreH1 : ((i + s) < n)) (PreH2 : (i <= (0 : Int))) (PreH3 : (q < (j + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (j <= q)) (PreH19 : (q <= (j + s))) (PreH20 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH21 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
-  ((( &( "g" ) )) # Ptr |-> (g))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "s" ) )) # Int |-> (s))
-  ** ((( &( "c" ) )) # Char |-> (c))
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** (charArray.full g (n * m) flat)
-|--
-  “ ((((i + s) * m) + q) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (((i + s) * m) + q)) ”
-
-noncomputable def can_place_safety_wit_22 : Prop :=
-  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
-forall (PreH1 : ((i + s) < n)) (PreH2 : ((Znth (((i - 1) * m) + q) flat (0 : Int)) ≠ c)) (PreH3 : (i > (0 : Int))) (PreH4 : (q < (j + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (j <= q)) (PreH20 : (q <= (j + s))) (PreH21 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH22 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
-  (charArray.full g (n * m) flat)
-  ** ((( &( "g" ) )) # Ptr |-> (g))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "s" ) )) # Int |-> (s))
-  ** ((( &( "c" ) )) # Char |-> (c))
-  ** ((( &( "q" ) )) # Int |-> (q))
-|--
-  “ ((((i + s) * m) + q) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (((i + s) * m) + q)) ”
-
 noncomputable def can_place_safety_wit_23 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : ((i + s) < n)) (PreH2 : (i <= (0 : Int))) (PreH3 : (q < (j + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (j <= q)) (PreH19 : (q <= (j + s))) (PreH20 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH21 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
@@ -4681,8 +4697,8 @@ forall (PreH1 : ((i + s) < n)) (PreH2 : (i <= (0 : Int))) (PreH3 : (q < (j + s))
   ** ((( &( "q" ) )) # Int |-> (q))
   ** (charArray.full g (n * m) flat)
 |--
-  “ (((i + s) * m) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((i + s) * m)) ”
+  “ ((((i + s) * m) + q) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (((i + s) * m) + q)) ”
 
 noncomputable def can_place_safety_wit_24 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
@@ -4697,10 +4713,42 @@ forall (PreH1 : ((i + s) < n)) (PreH2 : ((Znth (((i - 1) * m) + q) flat (0 : Int
   ** ((( &( "c" ) )) # Char |-> (c))
   ** ((( &( "q" ) )) # Int |-> (q))
 |--
+  “ ((((i + s) * m) + q) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (((i + s) * m) + q)) ”
+
+noncomputable def can_place_safety_wit_25 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
+forall (PreH1 : ((i + s) < n)) (PreH2 : (i <= (0 : Int))) (PreH3 : (q < (j + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (j <= q)) (PreH19 : (q <= (j + s))) (PreH20 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH21 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
+  ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** (charArray.full g (n * m) flat)
+|--
   “ (((i + s) * m) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i + s) * m)) ”
 
-noncomputable def can_place_safety_wit_25 : Prop :=
+noncomputable def can_place_safety_wit_26 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
+forall (PreH1 : ((i + s) < n)) (PreH2 : ((Znth (((i - 1) * m) + q) flat (0 : Int)) ≠ c)) (PreH3 : (i > (0 : Int))) (PreH4 : (q < (j + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (j <= q)) (PreH20 : (q <= (j + s))) (PreH21 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH22 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
+  (charArray.full g (n * m) flat)
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "q" ) )) # Int |-> (q))
+|--
+  “ (((i + s) * m) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((i + s) * m)) ”
+
+noncomputable def can_place_safety_wit_27 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : ((i + s) < n)) (PreH2 : (i <= (0 : Int))) (PreH3 : (q < (j + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (j <= q)) (PreH19 : (q <= (j + s))) (PreH20 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH21 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4716,7 +4764,7 @@ forall (PreH1 : ((i + s) < n)) (PreH2 : (i <= (0 : Int))) (PreH3 : (q < (j + s))
   “ ((i + s) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + s)) ”
 
-noncomputable def can_place_safety_wit_26 : Prop :=
+noncomputable def can_place_safety_wit_28 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : ((i + s) < n)) (PreH2 : ((Znth (((i - 1) * m) + q) flat (0 : Int)) ≠ c)) (PreH3 : (i > (0 : Int))) (PreH4 : (q < (j + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (j <= q)) (PreH20 : (q <= (j + s))) (PreH21 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH22 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   (charArray.full g (n * m) flat)
@@ -4732,7 +4780,7 @@ forall (PreH1 : ((i + s) < n)) (PreH2 : ((Znth (((i - 1) * m) + q) flat (0 : Int
   “ ((i + s) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + s)) ”
 
-noncomputable def can_place_safety_wit_27 : Prop :=
+noncomputable def can_place_safety_wit_29 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : ((Znth (((i + s) * m) + q) flat (0 : Int)) = c)) (PreH2 : ((i + s) < n)) (PreH3 : (i <= (0 : Int))) (PreH4 : (q < (j + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (j <= q)) (PreH20 : (q <= (j + s))) (PreH21 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH22 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   (charArray.full g (n * m) flat)
@@ -4748,7 +4796,7 @@ forall (PreH1 : ((Znth (((i + s) * m) + q) flat (0 : Int)) = c)) (PreH2 : ((i + 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def can_place_safety_wit_28 : Prop :=
+noncomputable def can_place_safety_wit_30 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : ((Znth (((i + s) * m) + q) flat (0 : Int)) = c)) (PreH2 : ((i + s) < n)) (PreH3 : ((Znth (((i - 1) * m) + q) flat (0 : Int)) ≠ c)) (PreH4 : (i > (0 : Int))) (PreH5 : (q < (j + s))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < m)) (PreH14 : (1 <= s)) (PreH15 : (s <= 101)) (PreH16 : (65 <= c)) (PreH17 : (c <= 90)) (PreH18 : ((i + s) <= n)) (PreH19 : ((j + s) <= m)) (PreH20 : (j <= q)) (PreH21 : (q <= (j + s))) (PreH22 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH23 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH24 : (((@Zlength Int) (flat)) = (n * m))) (PreH25 : (CanonicalGrid flat)) (PreH26 : (EmptySquarePrefix flat m i j s (s * s))) (PreH27 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   (charArray.full g (n * m) flat)
@@ -4764,7 +4812,7 @@ forall (PreH1 : ((Znth (((i + s) * m) + q) flat (0 : Int)) = c)) (PreH2 : ((i + 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def can_place_safety_wit_29 : Prop :=
+noncomputable def can_place_safety_wit_31 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : ((i + s) >= n)) (PreH2 : ((Znth (((i - 1) * m) + q) flat (0 : Int)) ≠ c)) (PreH3 : (i > (0 : Int))) (PreH4 : (q < (j + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (j <= q)) (PreH20 : (q <= (j + s))) (PreH21 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH22 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   (charArray.full g (n * m) flat)
@@ -4780,7 +4828,23 @@ forall (PreH1 : ((i + s) >= n)) (PreH2 : ((Znth (((i - 1) * m) + q) flat (0 : In
   “ ((q + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (q + 1)) ”
 
-noncomputable def can_place_safety_wit_30 : Prop :=
+noncomputable def can_place_safety_wit_32 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
+forall (PreH1 : ((i + s) >= n)) (PreH2 : ((Znth (((i - 1) * m) + q) flat (0 : Int)) ≠ c)) (PreH3 : (i > (0 : Int))) (PreH4 : (q < (j + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (j <= q)) (PreH20 : (q <= (j + s))) (PreH21 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH22 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
+  (charArray.full g (n * m) flat)
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "q" ) )) # Int |-> (q))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def can_place_safety_wit_33 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : ((i + s) >= n)) (PreH2 : (i <= (0 : Int))) (PreH3 : (q < (j + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (j <= q)) (PreH19 : (q <= (j + s))) (PreH20 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH21 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4796,7 +4860,23 @@ forall (PreH1 : ((i + s) >= n)) (PreH2 : (i <= (0 : Int))) (PreH3 : (q < (j + s)
   “ ((q + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (q + 1)) ”
 
-noncomputable def can_place_safety_wit_31 : Prop :=
+noncomputable def can_place_safety_wit_34 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
+forall (PreH1 : ((i + s) >= n)) (PreH2 : (i <= (0 : Int))) (PreH3 : (q < (j + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (j <= q)) (PreH19 : (q <= (j + s))) (PreH20 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH21 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
+  ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** (charArray.full g (n * m) flat)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def can_place_safety_wit_35 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : ((Znth (((i + s) * m) + q) flat (0 : Int)) ≠ c)) (PreH2 : ((i + s) < n)) (PreH3 : (i <= (0 : Int))) (PreH4 : (q < (j + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (j <= q)) (PreH20 : (q <= (j + s))) (PreH21 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH22 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   (charArray.full g (n * m) flat)
@@ -4812,7 +4892,23 @@ forall (PreH1 : ((Znth (((i + s) * m) + q) flat (0 : Int)) ≠ c)) (PreH2 : ((i 
   “ ((q + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (q + 1)) ”
 
-noncomputable def can_place_safety_wit_32 : Prop :=
+noncomputable def can_place_safety_wit_36 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
+forall (PreH1 : ((Znth (((i + s) * m) + q) flat (0 : Int)) ≠ c)) (PreH2 : ((i + s) < n)) (PreH3 : (i <= (0 : Int))) (PreH4 : (q < (j + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (j <= q)) (PreH20 : (q <= (j + s))) (PreH21 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH22 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
+  (charArray.full g (n * m) flat)
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "q" ) )) # Int |-> (q))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def can_place_safety_wit_37 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
 forall (PreH1 : ((Znth (((i + s) * m) + q) flat (0 : Int)) ≠ c)) (PreH2 : ((i + s) < n)) (PreH3 : ((Znth (((i - 1) * m) + q) flat (0 : Int)) ≠ c)) (PreH4 : (i > (0 : Int))) (PreH5 : (q < (j + s))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < m)) (PreH14 : (1 <= s)) (PreH15 : (s <= 101)) (PreH16 : (65 <= c)) (PreH17 : (c <= 90)) (PreH18 : ((i + s) <= n)) (PreH19 : ((j + s) <= m)) (PreH20 : (j <= q)) (PreH21 : (q <= (j + s))) (PreH22 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH23 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH24 : (((@Zlength Int) (flat)) = (n * m))) (PreH25 : (CanonicalGrid flat)) (PreH26 : (EmptySquarePrefix flat m i j s (s * s))) (PreH27 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
   (charArray.full g (n * m) flat)
@@ -4828,7 +4924,23 @@ forall (PreH1 : ((Znth (((i + s) * m) + q) flat (0 : Int)) ≠ c)) (PreH2 : ((i 
   “ ((q + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (q + 1)) ”
 
-noncomputable def can_place_safety_wit_33 : Prop :=
+noncomputable def can_place_safety_wit_38 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (q : Int) ,
+forall (PreH1 : ((Znth (((i + s) * m) + q) flat (0 : Int)) ≠ c)) (PreH2 : ((i + s) < n)) (PreH3 : ((Znth (((i - 1) * m) + q) flat (0 : Int)) ≠ c)) (PreH4 : (i > (0 : Int))) (PreH5 : (q < (j + s))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < m)) (PreH14 : (1 <= s)) (PreH15 : (s <= 101)) (PreH16 : (65 <= c)) (PreH17 : (c <= 90)) (PreH18 : ((i + s) <= n)) (PreH19 : ((j + s) <= m)) (PreH20 : (j <= q)) (PreH21 : (q <= (j + s))) (PreH22 : (((q < (j + s)) ∧ (i > (0 : Int))) -> (((0 : Int) <= (((i - 1) * m) + q)) ∧ ((((i - 1) * m) + q) < (n * m))))) (PreH23 : (((q < (j + s)) ∧ ((i + s) < n)) -> (((0 : Int) <= (((i + s) * m) + q)) ∧ ((((i + s) * m) + q) < (n * m))))) (PreH24 : (((@Zlength Int) (flat)) = (n * m))) (PreH25 : (CanonicalGrid flat)) (PreH26 : (EmptySquarePrefix flat m i j s (s * s))) (PreH27 : (HorizontalBoundaryClearPrefix flat n m i j s c (q - j))) ,
+  (charArray.full g (n * m) flat)
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "q" ) )) # Int |-> (q))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def can_place_safety_wit_39 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < m)) (PreH9 : (1 <= s)) (PreH10 : (s <= 101)) (PreH11 : (65 <= c)) (PreH12 : (c <= 90)) (PreH13 : ((i + s) <= n)) (PreH14 : ((j + s) <= m)) (PreH15 : (i <= r)) (PreH16 : (r <= (i + s))) (PreH17 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH18 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH19 : (((@Zlength Int) (flat)) = (n * m))) (PreH20 : (CanonicalGrid flat)) (PreH21 : (EmptySquarePrefix flat m i j s (s * s))) (PreH22 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH23 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4844,7 +4956,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <=
   “ ((i + s) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + s)) ”
 
-noncomputable def can_place_safety_wit_34 : Prop :=
+noncomputable def can_place_safety_wit_40 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : (r < (i + s))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (1 <= s)) (PreH11 : (s <= 101)) (PreH12 : (65 <= c)) (PreH13 : (c <= 90)) (PreH14 : ((i + s) <= n)) (PreH15 : ((j + s) <= m)) (PreH16 : (i <= r)) (PreH17 : (r <= (i + s))) (PreH18 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH19 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH20 : (((@Zlength Int) (flat)) = (n * m))) (PreH21 : (CanonicalGrid flat)) (PreH22 : (EmptySquarePrefix flat m i j s (s * s))) (PreH23 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH24 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4860,7 +4972,7 @@ forall (PreH1 : (r < (i + s))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def can_place_safety_wit_35 : Prop :=
+noncomputable def can_place_safety_wit_41 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : (j > (0 : Int))) (PreH2 : (r < (i + s))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < m)) (PreH11 : (1 <= s)) (PreH12 : (s <= 101)) (PreH13 : (65 <= c)) (PreH14 : (c <= 90)) (PreH15 : ((i + s) <= n)) (PreH16 : ((j + s) <= m)) (PreH17 : (i <= r)) (PreH18 : (r <= (i + s))) (PreH19 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH20 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH21 : (((@Zlength Int) (flat)) = (n * m))) (PreH22 : (CanonicalGrid flat)) (PreH23 : (EmptySquarePrefix flat m i j s (s * s))) (PreH24 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH25 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4876,7 +4988,7 @@ forall (PreH1 : (j > (0 : Int))) (PreH2 : (r < (i + s))) (PreH3 : (1 <= n)) (Pre
   “ ((((r * m) + j) - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((r * m) + j) - 1)) ”
 
-noncomputable def can_place_safety_wit_36 : Prop :=
+noncomputable def can_place_safety_wit_42 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : (j > (0 : Int))) (PreH2 : (r < (i + s))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < m)) (PreH11 : (1 <= s)) (PreH12 : (s <= 101)) (PreH13 : (65 <= c)) (PreH14 : (c <= 90)) (PreH15 : ((i + s) <= n)) (PreH16 : ((j + s) <= m)) (PreH17 : (i <= r)) (PreH18 : (r <= (i + s))) (PreH19 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH20 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH21 : (((@Zlength Int) (flat)) = (n * m))) (PreH22 : (CanonicalGrid flat)) (PreH23 : (EmptySquarePrefix flat m i j s (s * s))) (PreH24 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH25 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4892,7 +5004,7 @@ forall (PreH1 : (j > (0 : Int))) (PreH2 : (r < (i + s))) (PreH3 : (1 <= n)) (Pre
   “ (((r * m) + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((r * m) + j)) ”
 
-noncomputable def can_place_safety_wit_37 : Prop :=
+noncomputable def can_place_safety_wit_43 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : (j > (0 : Int))) (PreH2 : (r < (i + s))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < m)) (PreH11 : (1 <= s)) (PreH12 : (s <= 101)) (PreH13 : (65 <= c)) (PreH14 : (c <= 90)) (PreH15 : ((i + s) <= n)) (PreH16 : ((j + s) <= m)) (PreH17 : (i <= r)) (PreH18 : (r <= (i + s))) (PreH19 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH20 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH21 : (((@Zlength Int) (flat)) = (n * m))) (PreH22 : (CanonicalGrid flat)) (PreH23 : (EmptySquarePrefix flat m i j s (s * s))) (PreH24 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH25 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4908,7 +5020,7 @@ forall (PreH1 : (j > (0 : Int))) (PreH2 : (r < (i + s))) (PreH3 : (1 <= n)) (Pre
   “ ((r * m) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r * m)) ”
 
-noncomputable def can_place_safety_wit_38 : Prop :=
+noncomputable def can_place_safety_wit_44 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : (j > (0 : Int))) (PreH2 : (r < (i + s))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < m)) (PreH11 : (1 <= s)) (PreH12 : (s <= 101)) (PreH13 : (65 <= c)) (PreH14 : (c <= 90)) (PreH15 : ((i + s) <= n)) (PreH16 : ((j + s) <= m)) (PreH17 : (i <= r)) (PreH18 : (r <= (i + s))) (PreH19 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH20 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH21 : (((@Zlength Int) (flat)) = (n * m))) (PreH22 : (CanonicalGrid flat)) (PreH23 : (EmptySquarePrefix flat m i j s (s * s))) (PreH24 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH25 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4924,7 +5036,7 @@ forall (PreH1 : (j > (0 : Int))) (PreH2 : (r < (i + s))) (PreH3 : (1 <= n)) (Pre
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def can_place_safety_wit_39 : Prop :=
+noncomputable def can_place_safety_wit_45 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) = c)) (PreH2 : (j > (0 : Int))) (PreH3 : (r < (i + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (i <= r)) (PreH19 : (r <= (i + s))) (PreH20 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH21 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH26 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   (charArray.full g (n * m) flat)
@@ -4940,7 +5052,7 @@ forall (PreH1 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) = c)) (PreH2 : (j > (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def can_place_safety_wit_40 : Prop :=
+noncomputable def can_place_safety_wit_46 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) ≠ c)) (PreH2 : (j > (0 : Int))) (PreH3 : (r < (i + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (i <= r)) (PreH19 : (r <= (i + s))) (PreH20 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH21 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH26 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   (charArray.full g (n * m) flat)
@@ -4956,7 +5068,7 @@ forall (PreH1 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) ≠ c)) (PreH2 : (j >
   “ ((j + s) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + s)) ”
 
-noncomputable def can_place_safety_wit_41 : Prop :=
+noncomputable def can_place_safety_wit_47 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : (j <= (0 : Int))) (PreH2 : (r < (i + s))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < m)) (PreH11 : (1 <= s)) (PreH12 : (s <= 101)) (PreH13 : (65 <= c)) (PreH14 : (c <= 90)) (PreH15 : ((i + s) <= n)) (PreH16 : ((j + s) <= m)) (PreH17 : (i <= r)) (PreH18 : (r <= (i + s))) (PreH19 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH20 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH21 : (((@Zlength Int) (flat)) = (n * m))) (PreH22 : (CanonicalGrid flat)) (PreH23 : (EmptySquarePrefix flat m i j s (s * s))) (PreH24 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH25 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -4972,103 +5084,103 @@ forall (PreH1 : (j <= (0 : Int))) (PreH2 : (r < (i + s))) (PreH3 : (1 <= n)) (Pr
   “ ((j + s) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + s)) ”
 
-noncomputable def can_place_safety_wit_42 : Prop :=
-  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
-forall (PreH1 : ((j + s) < m)) (PreH2 : (j <= (0 : Int))) (PreH3 : (r < (i + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (i <= r)) (PreH19 : (r <= (i + s))) (PreH20 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH21 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH26 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
-  ((( &( "g" ) )) # Ptr |-> (g))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "s" ) )) # Int |-> (s))
-  ** ((( &( "c" ) )) # Char |-> (c))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** (charArray.full g (n * m) flat)
-|--
-  “ ((((r * m) + j) + s) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (((r * m) + j) + s)) ”
-
-noncomputable def can_place_safety_wit_43 : Prop :=
-  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
-forall (PreH1 : ((j + s) < m)) (PreH2 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) ≠ c)) (PreH3 : (j > (0 : Int))) (PreH4 : (r < (i + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (i <= r)) (PreH20 : (r <= (i + s))) (PreH21 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH22 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH27 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
-  (charArray.full g (n * m) flat)
-  ** ((( &( "g" ) )) # Ptr |-> (g))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "s" ) )) # Int |-> (s))
-  ** ((( &( "c" ) )) # Char |-> (c))
-  ** ((( &( "r" ) )) # Int |-> (r))
-|--
-  “ ((((r * m) + j) + s) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (((r * m) + j) + s)) ”
-
-noncomputable def can_place_safety_wit_44 : Prop :=
-  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
-forall (PreH1 : ((j + s) < m)) (PreH2 : (j <= (0 : Int))) (PreH3 : (r < (i + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (i <= r)) (PreH19 : (r <= (i + s))) (PreH20 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH21 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH26 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
-  ((( &( "g" ) )) # Ptr |-> (g))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "s" ) )) # Int |-> (s))
-  ** ((( &( "c" ) )) # Char |-> (c))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** (charArray.full g (n * m) flat)
-|--
-  “ (((r * m) + j) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((r * m) + j)) ”
-
-noncomputable def can_place_safety_wit_45 : Prop :=
-  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
-forall (PreH1 : ((j + s) < m)) (PreH2 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) ≠ c)) (PreH3 : (j > (0 : Int))) (PreH4 : (r < (i + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (i <= r)) (PreH20 : (r <= (i + s))) (PreH21 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH22 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH27 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
-  (charArray.full g (n * m) flat)
-  ** ((( &( "g" ) )) # Ptr |-> (g))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "s" ) )) # Int |-> (s))
-  ** ((( &( "c" ) )) # Char |-> (c))
-  ** ((( &( "r" ) )) # Int |-> (r))
-|--
-  “ (((r * m) + j) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((r * m) + j)) ”
-
-noncomputable def can_place_safety_wit_46 : Prop :=
-  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
-forall (PreH1 : ((j + s) < m)) (PreH2 : (j <= (0 : Int))) (PreH3 : (r < (i + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (i <= r)) (PreH19 : (r <= (i + s))) (PreH20 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH21 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH26 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
-  ((( &( "g" ) )) # Ptr |-> (g))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "s" ) )) # Int |-> (s))
-  ** ((( &( "c" ) )) # Char |-> (c))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** (charArray.full g (n * m) flat)
-|--
-  “ ((r * m) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (r * m)) ”
-
-noncomputable def can_place_safety_wit_47 : Prop :=
-  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
-forall (PreH1 : ((j + s) < m)) (PreH2 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) ≠ c)) (PreH3 : (j > (0 : Int))) (PreH4 : (r < (i + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (i <= r)) (PreH20 : (r <= (i + s))) (PreH21 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH22 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH27 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
-  (charArray.full g (n * m) flat)
-  ** ((( &( "g" ) )) # Ptr |-> (g))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "s" ) )) # Int |-> (s))
-  ** ((( &( "c" ) )) # Char |-> (c))
-  ** ((( &( "r" ) )) # Int |-> (r))
-|--
-  “ ((r * m) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (r * m)) ”
-
 noncomputable def can_place_safety_wit_48 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
+forall (PreH1 : ((j + s) < m)) (PreH2 : (j <= (0 : Int))) (PreH3 : (r < (i + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (i <= r)) (PreH19 : (r <= (i + s))) (PreH20 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH21 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH26 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
+  ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** (charArray.full g (n * m) flat)
+|--
+  “ ((((r * m) + j) + s) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (((r * m) + j) + s)) ”
+
+noncomputable def can_place_safety_wit_49 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
+forall (PreH1 : ((j + s) < m)) (PreH2 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) ≠ c)) (PreH3 : (j > (0 : Int))) (PreH4 : (r < (i + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (i <= r)) (PreH20 : (r <= (i + s))) (PreH21 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH22 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH27 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
+  (charArray.full g (n * m) flat)
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "r" ) )) # Int |-> (r))
+|--
+  “ ((((r * m) + j) + s) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (((r * m) + j) + s)) ”
+
+noncomputable def can_place_safety_wit_50 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
+forall (PreH1 : ((j + s) < m)) (PreH2 : (j <= (0 : Int))) (PreH3 : (r < (i + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (i <= r)) (PreH19 : (r <= (i + s))) (PreH20 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH21 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH26 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
+  ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** (charArray.full g (n * m) flat)
+|--
+  “ (((r * m) + j) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((r * m) + j)) ”
+
+noncomputable def can_place_safety_wit_51 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
+forall (PreH1 : ((j + s) < m)) (PreH2 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) ≠ c)) (PreH3 : (j > (0 : Int))) (PreH4 : (r < (i + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (i <= r)) (PreH20 : (r <= (i + s))) (PreH21 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH22 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH27 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
+  (charArray.full g (n * m) flat)
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "r" ) )) # Int |-> (r))
+|--
+  “ (((r * m) + j) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((r * m) + j)) ”
+
+noncomputable def can_place_safety_wit_52 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
+forall (PreH1 : ((j + s) < m)) (PreH2 : (j <= (0 : Int))) (PreH3 : (r < (i + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (i <= r)) (PreH19 : (r <= (i + s))) (PreH20 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH21 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH26 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
+  ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** (charArray.full g (n * m) flat)
+|--
+  “ ((r * m) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (r * m)) ”
+
+noncomputable def can_place_safety_wit_53 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
+forall (PreH1 : ((j + s) < m)) (PreH2 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) ≠ c)) (PreH3 : (j > (0 : Int))) (PreH4 : (r < (i + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (i <= r)) (PreH20 : (r <= (i + s))) (PreH21 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH22 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH27 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
+  (charArray.full g (n * m) flat)
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "r" ) )) # Int |-> (r))
+|--
+  “ ((r * m) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (r * m)) ”
+
+noncomputable def can_place_safety_wit_54 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : ((Znth (((r * m) + j) + s) flat (0 : Int)) = c)) (PreH2 : ((j + s) < m)) (PreH3 : (j <= (0 : Int))) (PreH4 : (r < (i + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (i <= r)) (PreH20 : (r <= (i + s))) (PreH21 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH22 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH27 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   (charArray.full g (n * m) flat)
@@ -5084,7 +5196,7 @@ forall (PreH1 : ((Znth (((r * m) + j) + s) flat (0 : Int)) = c)) (PreH2 : ((j + 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def can_place_safety_wit_49 : Prop :=
+noncomputable def can_place_safety_wit_55 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : ((Znth (((r * m) + j) + s) flat (0 : Int)) = c)) (PreH2 : ((j + s) < m)) (PreH3 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) ≠ c)) (PreH4 : (j > (0 : Int))) (PreH5 : (r < (i + s))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < m)) (PreH14 : (1 <= s)) (PreH15 : (s <= 101)) (PreH16 : (65 <= c)) (PreH17 : (c <= 90)) (PreH18 : ((i + s) <= n)) (PreH19 : ((j + s) <= m)) (PreH20 : (i <= r)) (PreH21 : (r <= (i + s))) (PreH22 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH23 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH24 : (((@Zlength Int) (flat)) = (n * m))) (PreH25 : (CanonicalGrid flat)) (PreH26 : (EmptySquarePrefix flat m i j s (s * s))) (PreH27 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH28 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   (charArray.full g (n * m) flat)
@@ -5100,7 +5212,7 @@ forall (PreH1 : ((Znth (((r * m) + j) + s) flat (0 : Int)) = c)) (PreH2 : ((j + 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def can_place_safety_wit_50 : Prop :=
+noncomputable def can_place_safety_wit_56 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : ((j + s) >= m)) (PreH2 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) ≠ c)) (PreH3 : (j > (0 : Int))) (PreH4 : (r < (i + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (i <= r)) (PreH20 : (r <= (i + s))) (PreH21 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH22 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH27 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   (charArray.full g (n * m) flat)
@@ -5116,7 +5228,23 @@ forall (PreH1 : ((j + s) >= m)) (PreH2 : ((Znth (((r * m) + j) - 1) flat (0 : In
   “ ((r + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r + 1)) ”
 
-noncomputable def can_place_safety_wit_51 : Prop :=
+noncomputable def can_place_safety_wit_57 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
+forall (PreH1 : ((j + s) >= m)) (PreH2 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) ≠ c)) (PreH3 : (j > (0 : Int))) (PreH4 : (r < (i + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (i <= r)) (PreH20 : (r <= (i + s))) (PreH21 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH22 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH27 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
+  (charArray.full g (n * m) flat)
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "r" ) )) # Int |-> (r))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def can_place_safety_wit_58 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : ((j + s) >= m)) (PreH2 : (j <= (0 : Int))) (PreH3 : (r < (i + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (i <= r)) (PreH19 : (r <= (i + s))) (PreH20 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH21 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH26 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -5132,7 +5260,23 @@ forall (PreH1 : ((j + s) >= m)) (PreH2 : (j <= (0 : Int))) (PreH3 : (r < (i + s)
   “ ((r + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r + 1)) ”
 
-noncomputable def can_place_safety_wit_52 : Prop :=
+noncomputable def can_place_safety_wit_59 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
+forall (PreH1 : ((j + s) >= m)) (PreH2 : (j <= (0 : Int))) (PreH3 : (r < (i + s))) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < m)) (PreH12 : (1 <= s)) (PreH13 : (s <= 101)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : ((i + s) <= n)) (PreH17 : ((j + s) <= m)) (PreH18 : (i <= r)) (PreH19 : (r <= (i + s))) (PreH20 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH21 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH22 : (((@Zlength Int) (flat)) = (n * m))) (PreH23 : (CanonicalGrid flat)) (PreH24 : (EmptySquarePrefix flat m i j s (s * s))) (PreH25 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH26 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
+  ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** (charArray.full g (n * m) flat)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def can_place_safety_wit_60 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : ((Znth (((r * m) + j) + s) flat (0 : Int)) ≠ c)) (PreH2 : ((j + s) < m)) (PreH3 : (j <= (0 : Int))) (PreH4 : (r < (i + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (i <= r)) (PreH20 : (r <= (i + s))) (PreH21 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH22 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH27 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   (charArray.full g (n * m) flat)
@@ -5148,7 +5292,23 @@ forall (PreH1 : ((Znth (((r * m) + j) + s) flat (0 : Int)) ≠ c)) (PreH2 : ((j 
   “ ((r + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r + 1)) ”
 
-noncomputable def can_place_safety_wit_53 : Prop :=
+noncomputable def can_place_safety_wit_61 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
+forall (PreH1 : ((Znth (((r * m) + j) + s) flat (0 : Int)) ≠ c)) (PreH2 : ((j + s) < m)) (PreH3 : (j <= (0 : Int))) (PreH4 : (r < (i + s))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (1 <= s)) (PreH14 : (s <= 101)) (PreH15 : (65 <= c)) (PreH16 : (c <= 90)) (PreH17 : ((i + s) <= n)) (PreH18 : ((j + s) <= m)) (PreH19 : (i <= r)) (PreH20 : (r <= (i + s))) (PreH21 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH22 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH23 : (((@Zlength Int) (flat)) = (n * m))) (PreH24 : (CanonicalGrid flat)) (PreH25 : (EmptySquarePrefix flat m i j s (s * s))) (PreH26 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH27 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
+  (charArray.full g (n * m) flat)
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "r" ) )) # Int |-> (r))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def can_place_safety_wit_62 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : ((Znth (((r * m) + j) + s) flat (0 : Int)) ≠ c)) (PreH2 : ((j + s) < m)) (PreH3 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) ≠ c)) (PreH4 : (j > (0 : Int))) (PreH5 : (r < (i + s))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < m)) (PreH14 : (1 <= s)) (PreH15 : (s <= 101)) (PreH16 : (65 <= c)) (PreH17 : (c <= 90)) (PreH18 : ((i + s) <= n)) (PreH19 : ((j + s) <= m)) (PreH20 : (i <= r)) (PreH21 : (r <= (i + s))) (PreH22 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH23 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH24 : (((@Zlength Int) (flat)) = (n * m))) (PreH25 : (CanonicalGrid flat)) (PreH26 : (EmptySquarePrefix flat m i j s (s * s))) (PreH27 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH28 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   (charArray.full g (n * m) flat)
@@ -5164,7 +5324,23 @@ forall (PreH1 : ((Znth (((r * m) + j) + s) flat (0 : Int)) ≠ c)) (PreH2 : ((j 
   “ ((r + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r + 1)) ”
 
-noncomputable def can_place_safety_wit_54 : Prop :=
+noncomputable def can_place_safety_wit_63 : Prop :=
+  forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
+forall (PreH1 : ((Znth (((r * m) + j) + s) flat (0 : Int)) ≠ c)) (PreH2 : ((j + s) < m)) (PreH3 : ((Znth (((r * m) + j) - 1) flat (0 : Int)) ≠ c)) (PreH4 : (j > (0 : Int))) (PreH5 : (r < (i + s))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < m)) (PreH14 : (1 <= s)) (PreH15 : (s <= 101)) (PreH16 : (65 <= c)) (PreH17 : (c <= 90)) (PreH18 : ((i + s) <= n)) (PreH19 : ((j + s) <= m)) (PreH20 : (i <= r)) (PreH21 : (r <= (i + s))) (PreH22 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH23 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH24 : (((@Zlength Int) (flat)) = (n * m))) (PreH25 : (CanonicalGrid flat)) (PreH26 : (EmptySquarePrefix flat m i j s (s * s))) (PreH27 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH28 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
+  (charArray.full g (n * m) flat)
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "s" ) )) # Int |-> (s))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "r" ) )) # Int |-> (r))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def can_place_safety_wit_64 : Prop :=
   forall (flat : (List Int)) (g : Int) (n : Int) (m : Int) (i : Int) (j : Int) (s : Int) (c : Int) (r : Int) ,
 forall (PreH1 : (r >= (i + s))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (1 <= s)) (PreH11 : (s <= 101)) (PreH12 : (65 <= c)) (PreH13 : (c <= 90)) (PreH14 : ((i + s) <= n)) (PreH15 : ((j + s) <= m)) (PreH16 : (i <= r)) (PreH17 : (r <= (i + s))) (PreH18 : (((r < (i + s)) ∧ (j > (0 : Int))) -> (((0 : Int) <= (((r * m) + j) - 1)) ∧ ((((r * m) + j) - 1) < (n * m))))) (PreH19 : (((r < (i + s)) ∧ ((j + s) < m)) -> (((0 : Int) <= (((r * m) + j) + s)) ∧ ((((r * m) + j) + s) < (n * m))))) (PreH20 : (((@Zlength Int) (flat)) = (n * m))) (PreH21 : (CanonicalGrid flat)) (PreH22 : (EmptySquarePrefix flat m i j s (s * s))) (PreH23 : (HorizontalBoundaryClearPrefix flat n m i j s c s)) (PreH24 : (VerticalBoundaryClearPrefix flat n m i j s c (r - i))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -6411,6 +6587,18 @@ forall (PreH1 : (j >= m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <=
 
 noncomputable def solver_safety_wit_4 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (flat : (List Int)) ,
+forall (PreH1 : (j >= m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= m)) (PreH10 : ((j < m) -> (((0 : Int) <= ((i * m) + j)) ∧ (((i * m) + j) < (n * m))))) (PreH11 : (((@Zlength Int) (flat)) = (n * m))) (PreH12 : (ZeroPrefix flat ((i * m) + j))) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray.full g (n * m) flat)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_5 : Prop :=
+  forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (flat : (List Int)) ,
 forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= m)) (PreH10 : ((j < m) -> (((0 : Int) <= ((i * m) + j)) ∧ (((i * m) + j) < (n * m))))) (PreH11 : (((@Zlength Int) (flat)) = (n * m))) (PreH12 : (ZeroPrefix flat ((i * m) + j))) ,
   (charArray.full g (n * m) ((@replace_Znth Int) (((i * m) + j)) ((0 : Int)) (flat)))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -6422,7 +6610,20 @@ forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_6 : Prop :=
+  forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (flat : (List Int)) ,
+forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= m)) (PreH10 : ((j < m) -> (((0 : Int) <= ((i * m) + j)) ∧ (((i * m) + j) < (n * m))))) (PreH11 : (((@Zlength Int) (flat)) = (n * m))) (PreH12 : (ZeroPrefix flat ((i * m) + j))) ,
+  (charArray.full g (n * m) ((@replace_Znth Int) (((i * m) + j)) ((0 : Int)) (flat)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (flat : (List Int)) ,
 forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= m)) (PreH10 : ((j < m) -> (((0 : Int) <= ((i * m) + j)) ∧ (((i * m) + j) < (n * m))))) (PreH11 : (((@Zlength Int) (flat)) = (n * m))) (PreH12 : (ZeroPrefix flat ((i * m) + j))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6435,7 +6636,7 @@ forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= 
   “ (((i * m) + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i * m) + j)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (flat : (List Int)) ,
 forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= m)) (PreH10 : ((j < m) -> (((0 : Int) <= ((i * m) + j)) ∧ (((i * m) + j) < (n * m))))) (PreH11 : (((@Zlength Int) (flat)) = (n * m))) (PreH12 : (ZeroPrefix flat ((i * m) + j))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6448,7 +6649,7 @@ forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= 
   “ ((i * m) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * m)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (flat : (List Int)) ,
 forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= m)) (PreH10 : ((j < m) -> (((0 : Int) <= ((i * m) + j)) ∧ (((i * m) + j) < (n * m))))) (PreH11 : (((@Zlength Int) (flat)) = (n * m))) (PreH12 : (ZeroPrefix flat ((i * m) + j))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6461,7 +6662,7 @@ forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (flat : (List Int)) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Int) (flat)) = (n * m))) (PreH9 : (ZeroPrefix flat (i * m))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -6473,7 +6674,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (grid : (List Int)) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Int) (grid)) = (n * m))) (PreH9 : (CanonicalGrid grid)) (PreH10 : (GreedyPlacementTrace n m (i * m) grid)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -6486,7 +6687,7 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (grid : (List Int)) ,
 forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= m)) (PreH10 : ((j < m) -> (((0 : Int) <= ((i * m) + j)) ∧ (((i * m) + j) < (n * m))))) (PreH11 : (((@Zlength Int) (grid)) = (n * m))) (PreH12 : (CanonicalGrid grid)) (PreH13 : (GreedyPlacementTrace n m ((i * m) + j) grid)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6499,7 +6700,7 @@ forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= 
   “ (((i * m) + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i * m) + j)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (grid : (List Int)) ,
 forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= m)) (PreH10 : ((j < m) -> (((0 : Int) <= ((i * m) + j)) ∧ (((i * m) + j) < (n * m))))) (PreH11 : (((@Zlength Int) (grid)) = (n * m))) (PreH12 : (CanonicalGrid grid)) (PreH13 : (GreedyPlacementTrace n m ((i * m) + j) grid)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6512,7 +6713,7 @@ forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= 
   “ ((i * m) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * m)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (grid : (List Int)) ,
 forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= m)) (PreH10 : ((j < m) -> (((0 : Int) <= ((i * m) + j)) ∧ (((i * m) + j) < (n * m))))) (PreH11 : (((@Zlength Int) (grid)) = (n * m))) (PreH12 : (CanonicalGrid grid)) (PreH13 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH14 : ((Znth ((i * m) + j) grid (0 : Int)) = (0 : Int))) ,
   ((( &( "c" ) )) # Char |->_)
@@ -6526,7 +6727,7 @@ forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (grid : (List Int)) ,
 forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= m)) (PreH10 : ((j < m) -> (((0 : Int) <= ((i * m) + j)) ∧ (((i * m) + j) < (n * m))))) (PreH11 : (((@Zlength Int) (grid)) = (n * m))) (PreH12 : (CanonicalGrid grid)) (PreH13 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH14 : ((Znth ((i * m) + j) grid (0 : Int)) = (0 : Int))) ,
   ((( &( "t" ) )) # Char |->_)
@@ -6541,7 +6742,7 @@ forall (PreH1 : (j < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= 
   “ (65 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 65) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (t : Int) (c : Int) (grid : (List Int)) (available : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < m)) (PreH9 : (65 <= t)) (PreH10 : (t <= 91)) (PreH11 : (c = (0 : Int))) (PreH12 : (((@Zlength Int) (grid)) = (n * m))) (PreH13 : (CanonicalGrid grid)) (PreH14 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH15 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH16 : (NoPlaceableColorBelow grid n m i j t)) (PreH17 : (65 <= available)) (PreH18 : (available <= 69)) (PreH19 : (CanPlace grid n m i j 1 available)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6556,7 +6757,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <=
   “ (90 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 90) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (t : Int) (c : Int) (grid : (List Int)) (available : Int) ,
 forall (PreH1 : (t <= 90)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (65 <= t)) (PreH11 : (t <= 91)) (PreH12 : (c = (0 : Int))) (PreH13 : (((@Zlength Int) (grid)) = (n * m))) (PreH14 : (CanonicalGrid grid)) (PreH15 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH16 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH17 : (NoPlaceableColorBelow grid n m i j t)) (PreH18 : (65 <= available)) (PreH19 : (available <= 69)) (PreH20 : (CanPlace grid n m i j 1 available)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6571,7 +6772,7 @@ forall (PreH1 : (t <= 90)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (t : Int) (c : Int) (grid : (List Int)) (available : Int) (retval : Int) ,
 forall (PreH1 : (retval = 1)) (PreH2 : (CanPlace grid n m i j 1 t)) (PreH3 : (CanonicalGrid grid)) (PreH4 : (t <= 90)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (65 <= t)) (PreH14 : (t <= 91)) (PreH15 : (c = (0 : Int))) (PreH16 : (((@Zlength Int) (grid)) = (n * m))) (PreH17 : (CanonicalGrid grid)) (PreH18 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH19 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH20 : (NoPlaceableColorBelow grid n m i j t)) (PreH21 : (65 <= available)) (PreH22 : (available <= 69)) (PreH23 : (CanPlace grid n m i j 1 available)) (PreH24 : (retval = (0 : Int))) ,
   (charArray.full g (n * m) grid)
@@ -6585,7 +6786,7 @@ forall (PreH1 : (retval = 1)) (PreH2 : (CanPlace grid n m i j 1 t)) (PreH3 : (Ca
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (t : Int) (c : Int) (grid : (List Int)) (available : Int) (retval : Int) ,
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((CanPlace grid n m i j 1 t))) (PreH3 : (CanonicalGrid grid)) (PreH4 : (t <= 90)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (65 <= t)) (PreH14 : (t <= 91)) (PreH15 : (c = (0 : Int))) (PreH16 : (((@Zlength Int) (grid)) = (n * m))) (PreH17 : (CanonicalGrid grid)) (PreH18 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH19 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH20 : (NoPlaceableColorBelow grid n m i j t)) (PreH21 : (65 <= available)) (PreH22 : (available <= 69)) (PreH23 : (CanPlace grid n m i j 1 available)) (PreH24 : (retval ≠ (0 : Int))) ,
   (charArray.full g (n * m) grid)
@@ -6599,7 +6800,7 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((CanPlace grid n m i j 1 t))) 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   (
 forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (t : Int) (c : Int) (grid : (List Int)) (available : Int) ,
 forall (PreH1 : (t > 90)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (65 <= t)) (PreH11 : (t <= 91)) (PreH12 : (c = (0 : Int))) (PreH13 : (((@Zlength Int) (grid)) = (n * m))) (PreH14 : (CanonicalGrid grid)) (PreH15 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH16 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH17 : (NoPlaceableColorBelow grid n m i j t)) (PreH18 : (65 <= available)) (PreH19 : (available <= 69)) (PreH20 : (CanPlace grid n m i j 1 available)) ,
@@ -6627,7 +6828,7 @@ forall (PreH1 : (t > 90)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <=
   “ False ”
 )
 
-noncomputable def solver_safety_wit_18_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_20_split_goal_1 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (t : Int) (c : Int) (grid : (List Int)) (available : Int) ,
 forall (PreH1 : (t > 90)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (65 <= t)) (PreH11 : (t <= 91)) (PreH12 : (c = (0 : Int))) (PreH13 : (((@Zlength Int) (grid)) = (n * m))) (PreH14 : (CanonicalGrid grid)) (PreH15 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH16 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH17 : (NoPlaceableColorBelow grid n m i j t)) (PreH18 : (65 <= available)) (PreH19 : (available <= 69)) (PreH20 : (CanPlace grid n m i j 1 available)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6640,7 +6841,7 @@ forall (PreH1 : (t > 90)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <=
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (t : Int) (c : Int) (grid : (List Int)) (available : Int) (retval : Int) ,
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((CanPlace grid n m i j 1 t))) (PreH3 : (CanonicalGrid grid)) (PreH4 : (t <= 90)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (65 <= t)) (PreH14 : (t <= 91)) (PreH15 : (c = (0 : Int))) (PreH16 : (((@Zlength Int) (grid)) = (n * m))) (PreH17 : (CanonicalGrid grid)) (PreH18 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH19 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH20 : (NoPlaceableColorBelow grid n m i j t)) (PreH21 : (65 <= available)) (PreH22 : (available <= 69)) (PreH23 : (CanPlace grid n m i j 1 available)) (PreH24 : (retval = (0 : Int))) ,
   (charArray.full g (n * m) grid)
@@ -6652,10 +6853,25 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((CanPlace grid n m i j 1 t))) 
   ** ((( &( "t" ) )) # Char |-> (t))
   ** ((( &( "c" ) )) # Char |-> (c))
 |--
-  “ ((t + 1) <= 127) ” &&
-  “ ((-128) <= (t + 1)) ”
+  “ ((t + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (t + 1)) ”
 
-noncomputable def solver_safety_wit_20_colour_found : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
+  forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (t : Int) (c : Int) (grid : (List Int)) (available : Int) (retval : Int) ,
+forall (PreH1 : (retval = (0 : Int))) (PreH2 : ¬((CanPlace grid n m i j 1 t))) (PreH3 : (CanonicalGrid grid)) (PreH4 : (t <= 90)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < m)) (PreH13 : (65 <= t)) (PreH14 : (t <= 91)) (PreH15 : (c = (0 : Int))) (PreH16 : (((@Zlength Int) (grid)) = (n * m))) (PreH17 : (CanonicalGrid grid)) (PreH18 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH19 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH20 : (NoPlaceableColorBelow grid n m i j t)) (PreH21 : (65 <= available)) (PreH22 : (available <= 69)) (PreH23 : (CanPlace grid n m i j 1 available)) (PreH24 : (retval = (0 : Int))) ,
+  (charArray.full g (n * m) grid)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "t" ) )) # Char |-> (t))
+  ** ((( &( "c" ) )) # Char |-> (c))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_23_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (t : Int) (grid : (List Int)) (c : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < m)) (PreH9 : (65 <= t)) (PreH10 : (t <= 91)) (PreH11 : (((@Zlength Int) (grid)) = (n * m))) (PreH12 : (CanonicalGrid grid)) (PreH13 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH14 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH15 : (NoPlaceableColorBelow grid n m i j c)) (PreH16 : (CanPlace grid n m i j 1 c)) (PreH17 : (LeastLegalColor grid n m i j (0 : Int) c)) ,
   ((( &( "size" ) )) # Int |->_)
@@ -6670,7 +6886,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_21_colour_found : Prop :=
+noncomputable def solver_safety_wit_24_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (grid : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < m)) (PreH9 : (65 <= c)) (PreH10 : (c <= 90)) (PreH11 : (1 <= size)) (PreH12 : (size <= (n - i))) (PreH13 : (size <= (m - j))) (PreH14 : (((@Zlength Int) (grid)) = (n * m))) (PreH15 : (CanonicalGrid grid)) (PreH16 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH17 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH18 : (LeastLegalColor grid n m i j (0 : Int) c)) (PreH19 : (GreedySideState grid n m i j c size)) (PreH20 : (ChosenSquareState grid n m i j c size)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6685,7 +6901,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <=
   “ ((j + size) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + size)) ”
 
-noncomputable def solver_safety_wit_22_colour_found : Prop :=
+noncomputable def solver_safety_wit_25_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (grid : (List Int)) ,
 forall (PreH1 : ((j + size) < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (65 <= c)) (PreH11 : (c <= 90)) (PreH12 : (1 <= size)) (PreH13 : (size <= (n - i))) (PreH14 : (size <= (m - j))) (PreH15 : (((@Zlength Int) (grid)) = (n * m))) (PreH16 : (CanonicalGrid grid)) (PreH17 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH18 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH19 : (LeastLegalColor grid n m i j (0 : Int) c)) (PreH20 : (GreedySideState grid n m i j c size)) (PreH21 : (ChosenSquareState grid n m i j c size)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6700,7 +6916,7 @@ forall (PreH1 : ((j + size) < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4
   “ ((size + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (size + 1)) ”
 
-noncomputable def solver_safety_wit_23_colour_found : Prop :=
+noncomputable def solver_safety_wit_26_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (grid : (List Int)) ,
 forall (PreH1 : ((j + size) < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (65 <= c)) (PreH11 : (c <= 90)) (PreH12 : (1 <= size)) (PreH13 : (size <= (n - i))) (PreH14 : (size <= (m - j))) (PreH15 : (((@Zlength Int) (grid)) = (n * m))) (PreH16 : (CanonicalGrid grid)) (PreH17 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH18 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH19 : (LeastLegalColor grid n m i j (0 : Int) c)) (PreH20 : (GreedySideState grid n m i j c size)) (PreH21 : (ChosenSquareState grid n m i j c size)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6715,7 +6931,7 @@ forall (PreH1 : ((j + size) < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_24_colour_found : Prop :=
+noncomputable def solver_safety_wit_27_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (grid : (List Int)) (retval : Int) ,
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : (retval = 1)) (PreH3 : (CanPlace grid n m i j (size + 1) c)) (PreH4 : (CanonicalGrid grid)) (PreH5 : ((j + size) < m)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < m)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : (1 <= size)) (PreH17 : (size <= (n - i))) (PreH18 : (size <= (m - j))) (PreH19 : (((@Zlength Int) (grid)) = (n * m))) (PreH20 : (CanonicalGrid grid)) (PreH21 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH22 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH23 : (LeastLegalColor grid n m i j (0 : Int) c)) (PreH24 : (GreedySideState grid n m i j c size)) (PreH25 : (ChosenSquareState grid n m i j c size)) ,
   (charArray.full g (n * m) grid)
@@ -6729,7 +6945,7 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : (retval = 1)) (PreH3 : (CanPlace 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_25_colour_found : Prop :=
+noncomputable def solver_safety_wit_28_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (grid : (List Int)) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval = (0 : Int))) (PreH3 : ¬((CanPlace grid n m i j (size + 1) c))) (PreH4 : (CanonicalGrid grid)) (PreH5 : ((j + size) < m)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < m)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : (1 <= size)) (PreH17 : (size <= (n - i))) (PreH18 : (size <= (m - j))) (PreH19 : (((@Zlength Int) (grid)) = (n * m))) (PreH20 : (CanonicalGrid grid)) (PreH21 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH22 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH23 : (LeastLegalColor grid n m i j (0 : Int) c)) (PreH24 : (GreedySideState grid n m i j c size)) (PreH25 : (ChosenSquareState grid n m i j c size)) ,
   (charArray.full g (n * m) grid)
@@ -6743,7 +6959,7 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval = (0 : Int))) (PreH3 : 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_26_colour_found : Prop :=
+noncomputable def solver_safety_wit_29_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (grid : (List Int)) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval = 1)) (PreH3 : (CanPlace grid n m i j (size + 1) c)) (PreH4 : (CanonicalGrid grid)) (PreH5 : ((j + size) < m)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < m)) (PreH14 : (65 <= c)) (PreH15 : (c <= 90)) (PreH16 : (1 <= size)) (PreH17 : (size <= (n - i))) (PreH18 : (size <= (m - j))) (PreH19 : (((@Zlength Int) (grid)) = (n * m))) (PreH20 : (CanonicalGrid grid)) (PreH21 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH22 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH23 : (LeastLegalColor grid n m i j (0 : Int) c)) (PreH24 : (GreedySideState grid n m i j c size)) (PreH25 : (ChosenSquareState grid n m i j c size)) ,
   (charArray.full g (n * m) grid)
@@ -6758,7 +6974,7 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval = 1)) (PreH3 : (CanPlac
   “ ((j + size) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + size)) ”
 
-noncomputable def solver_safety_wit_27_colour_found : Prop :=
+noncomputable def solver_safety_wit_30_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (grid : (List Int)) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 > c)) (PreH2 : (LeastLegalColor grid n m i (j + size) c retval_2)) (PreH3 : (CanonicalGrid grid)) (PreH4 : (retval ≠ (0 : Int))) (PreH5 : (retval = 1)) (PreH6 : (CanPlace grid n m i j (size + 1) c)) (PreH7 : (CanonicalGrid grid)) (PreH8 : ((j + size) < m)) (PreH9 : (1 <= n)) (PreH10 : (n <= 100)) (PreH11 : (1 <= m)) (PreH12 : (m <= 100)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= j)) (PreH16 : (j < m)) (PreH17 : (65 <= c)) (PreH18 : (c <= 90)) (PreH19 : (1 <= size)) (PreH20 : (size <= (n - i))) (PreH21 : (size <= (m - j))) (PreH22 : (((@Zlength Int) (grid)) = (n * m))) (PreH23 : (CanonicalGrid grid)) (PreH24 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH25 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH26 : (LeastLegalColor grid n m i j (0 : Int) c)) (PreH27 : (GreedySideState grid n m i j c size)) (PreH28 : (ChosenSquareState grid n m i j c size)) ,
   (charArray.full g (n * m) grid)
@@ -6773,7 +6989,22 @@ forall (PreH1 : (retval_2 > c)) (PreH2 : (LeastLegalColor grid n m i (j + size) 
   “ ((size + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (size + 1)) ”
 
-noncomputable def solver_safety_wit_28_colour_found : Prop :=
+noncomputable def solver_safety_wit_31_colour_found : Prop :=
+  forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (grid : (List Int)) (retval : Int) (retval_2 : Int) ,
+forall (PreH1 : (retval_2 > c)) (PreH2 : (LeastLegalColor grid n m i (j + size) c retval_2)) (PreH3 : (CanonicalGrid grid)) (PreH4 : (retval ≠ (0 : Int))) (PreH5 : (retval = 1)) (PreH6 : (CanPlace grid n m i j (size + 1) c)) (PreH7 : (CanonicalGrid grid)) (PreH8 : ((j + size) < m)) (PreH9 : (1 <= n)) (PreH10 : (n <= 100)) (PreH11 : (1 <= m)) (PreH12 : (m <= 100)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= j)) (PreH16 : (j < m)) (PreH17 : (65 <= c)) (PreH18 : (c <= 90)) (PreH19 : (1 <= size)) (PreH20 : (size <= (n - i))) (PreH21 : (size <= (m - j))) (PreH22 : (((@Zlength Int) (grid)) = (n * m))) (PreH23 : (CanonicalGrid grid)) (PreH24 : (((@Znth Int) (((i * m) + j)) (grid) ((0 : Int))) = (0 : Int))) (PreH25 : (GreedyPlacementTrace n m ((i * m) + j) grid)) (PreH26 : (LeastLegalColor grid n m i j (0 : Int) c)) (PreH27 : (GreedySideState grid n m i j c size)) (PreH28 : (ChosenSquareState grid n m i j c size)) ,
+  (charArray.full g (n * m) grid)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "size" ) )) # Int |-> (size))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_32_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (r : Int) (before : (List Int)) (current : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < m)) (PreH9 : (65 <= c)) (PreH10 : (c <= 90)) (PreH11 : (1 <= size)) (PreH12 : (size <= (n - i))) (PreH13 : (size <= (m - j))) (PreH14 : (i <= r)) (PreH15 : (r <= (i + size))) (PreH16 : (((@Zlength Int) (before)) = (n * m))) (PreH17 : (((@Zlength Int) (current)) = (n * m))) (PreH18 : (CanonicalGrid before)) (PreH19 : (CanonicalGrid current)) (PreH20 : (((@Znth Int) (((i * m) + j)) (before) ((0 : Int))) = (0 : Int))) (PreH21 : (GreedyPlacementTrace n m ((i * m) + j) before)) (PreH22 : (SettledSquareState before n m i j c size)) (PreH23 : (PaintRectanglePrefix before current m i j size c ((r - i) * size))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6789,7 +7020,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <=
   “ ((i + size) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + size)) ”
 
-noncomputable def solver_safety_wit_29_colour_found : Prop :=
+noncomputable def solver_safety_wit_33_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (r : Int) (q : Int) (before : (List Int)) (current : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < m)) (PreH9 : (65 <= c)) (PreH10 : (c <= 90)) (PreH11 : (1 <= size)) (PreH12 : (size <= (n - i))) (PreH13 : (size <= (m - j))) (PreH14 : (i <= r)) (PreH15 : (r < (i + size))) (PreH16 : (j <= q)) (PreH17 : (q <= (j + size))) (PreH18 : ((q < (j + size)) -> (((0 : Int) <= ((r * m) + q)) ∧ (((r * m) + q) < (n * m))))) (PreH19 : (((@Zlength Int) (before)) = (n * m))) (PreH20 : (((@Zlength Int) (current)) = (n * m))) (PreH21 : (CanonicalGrid before)) (PreH22 : (CanonicalGrid current)) (PreH23 : (((@Znth Int) (((i * m) + j)) (before) ((0 : Int))) = (0 : Int))) (PreH24 : (GreedyPlacementTrace n m ((i * m) + j) before)) (PreH25 : (SettledSquareState before n m i j c size)) (PreH26 : (PaintRectanglePrefix before current m i j size c (((r - i) * size) + (q - j)))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6806,7 +7037,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <=
   “ ((j + size) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + size)) ”
 
-noncomputable def solver_safety_wit_30_colour_found : Prop :=
+noncomputable def solver_safety_wit_34_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (r : Int) (q : Int) (before : (List Int)) (current : (List Int)) ,
 forall (PreH1 : (q >= (j + size))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (65 <= c)) (PreH11 : (c <= 90)) (PreH12 : (1 <= size)) (PreH13 : (size <= (n - i))) (PreH14 : (size <= (m - j))) (PreH15 : (i <= r)) (PreH16 : (r < (i + size))) (PreH17 : (j <= q)) (PreH18 : (q <= (j + size))) (PreH19 : ((q < (j + size)) -> (((0 : Int) <= ((r * m) + q)) ∧ (((r * m) + q) < (n * m))))) (PreH20 : (((@Zlength Int) (before)) = (n * m))) (PreH21 : (((@Zlength Int) (current)) = (n * m))) (PreH22 : (CanonicalGrid before)) (PreH23 : (CanonicalGrid current)) (PreH24 : (((@Znth Int) (((i * m) + j)) (before) ((0 : Int))) = (0 : Int))) (PreH25 : (GreedyPlacementTrace n m ((i * m) + j) before)) (PreH26 : (SettledSquareState before n m i j c size)) (PreH27 : (PaintRectanglePrefix before current m i j size c (((r - i) * size) + (q - j)))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6822,7 +7053,23 @@ forall (PreH1 : (q >= (j + size))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH
   “ ((r + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r + 1)) ”
 
-noncomputable def solver_safety_wit_31_colour_found : Prop :=
+noncomputable def solver_safety_wit_35_colour_found : Prop :=
+  forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (r : Int) (q : Int) (before : (List Int)) (current : (List Int)) ,
+forall (PreH1 : (q >= (j + size))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (65 <= c)) (PreH11 : (c <= 90)) (PreH12 : (1 <= size)) (PreH13 : (size <= (n - i))) (PreH14 : (size <= (m - j))) (PreH15 : (i <= r)) (PreH16 : (r < (i + size))) (PreH17 : (j <= q)) (PreH18 : (q <= (j + size))) (PreH19 : ((q < (j + size)) -> (((0 : Int) <= ((r * m) + q)) ∧ (((r * m) + q) < (n * m))))) (PreH20 : (((@Zlength Int) (before)) = (n * m))) (PreH21 : (((@Zlength Int) (current)) = (n * m))) (PreH22 : (CanonicalGrid before)) (PreH23 : (CanonicalGrid current)) (PreH24 : (((@Znth Int) (((i * m) + j)) (before) ((0 : Int))) = (0 : Int))) (PreH25 : (GreedyPlacementTrace n m ((i * m) + j) before)) (PreH26 : (SettledSquareState before n m i j c size)) (PreH27 : (PaintRectanglePrefix before current m i j size c (((r - i) * size) + (q - j)))) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "size" ) )) # Int |-> (size))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** (charArray.full g (n * m) current)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_36_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (r : Int) (q : Int) (before : (List Int)) (current : (List Int)) ,
 forall (PreH1 : (q < (j + size))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (65 <= c)) (PreH11 : (c <= 90)) (PreH12 : (1 <= size)) (PreH13 : (size <= (n - i))) (PreH14 : (size <= (m - j))) (PreH15 : (i <= r)) (PreH16 : (r < (i + size))) (PreH17 : (j <= q)) (PreH18 : (q <= (j + size))) (PreH19 : ((q < (j + size)) -> (((0 : Int) <= ((r * m) + q)) ∧ (((r * m) + q) < (n * m))))) (PreH20 : (((@Zlength Int) (before)) = (n * m))) (PreH21 : (((@Zlength Int) (current)) = (n * m))) (PreH22 : (CanonicalGrid before)) (PreH23 : (CanonicalGrid current)) (PreH24 : (((@Znth Int) (((i * m) + j)) (before) ((0 : Int))) = (0 : Int))) (PreH25 : (GreedyPlacementTrace n m ((i * m) + j) before)) (PreH26 : (SettledSquareState before n m i j c size)) (PreH27 : (PaintRectanglePrefix before current m i j size c (((r - i) * size) + (q - j)))) ,
   (charArray.full g (n * m) ((@replace_Znth Int) (((r * m) + q)) (c) (current)))
@@ -6839,7 +7086,24 @@ forall (PreH1 : (q < (j + size))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4
   “ ((q + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (q + 1)) ”
 
-noncomputable def solver_safety_wit_32_colour_found : Prop :=
+noncomputable def solver_safety_wit_37_colour_found : Prop :=
+  forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (r : Int) (q : Int) (before : (List Int)) (current : (List Int)) ,
+forall (PreH1 : (q < (j + size))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (65 <= c)) (PreH11 : (c <= 90)) (PreH12 : (1 <= size)) (PreH13 : (size <= (n - i))) (PreH14 : (size <= (m - j))) (PreH15 : (i <= r)) (PreH16 : (r < (i + size))) (PreH17 : (j <= q)) (PreH18 : (q <= (j + size))) (PreH19 : ((q < (j + size)) -> (((0 : Int) <= ((r * m) + q)) ∧ (((r * m) + q) < (n * m))))) (PreH20 : (((@Zlength Int) (before)) = (n * m))) (PreH21 : (((@Zlength Int) (current)) = (n * m))) (PreH22 : (CanonicalGrid before)) (PreH23 : (CanonicalGrid current)) (PreH24 : (((@Znth Int) (((i * m) + j)) (before) ((0 : Int))) = (0 : Int))) (PreH25 : (GreedyPlacementTrace n m ((i * m) + j) before)) (PreH26 : (SettledSquareState before n m i j c size)) (PreH27 : (PaintRectanglePrefix before current m i j size c (((r - i) * size) + (q - j)))) ,
+  (charArray.full g (n * m) ((@replace_Znth Int) (((r * m) + q)) (c) (current)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "c" ) )) # Char |-> (c))
+  ** ((( &( "size" ) )) # Int |-> (size))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "q" ) )) # Int |-> (q))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_38_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (r : Int) (q : Int) (before : (List Int)) (current : (List Int)) ,
 forall (PreH1 : (q < (j + size))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (65 <= c)) (PreH11 : (c <= 90)) (PreH12 : (1 <= size)) (PreH13 : (size <= (n - i))) (PreH14 : (size <= (m - j))) (PreH15 : (i <= r)) (PreH16 : (r < (i + size))) (PreH17 : (j <= q)) (PreH18 : (q <= (j + size))) (PreH19 : ((q < (j + size)) -> (((0 : Int) <= ((r * m) + q)) ∧ (((r * m) + q) < (n * m))))) (PreH20 : (((@Zlength Int) (before)) = (n * m))) (PreH21 : (((@Zlength Int) (current)) = (n * m))) (PreH22 : (CanonicalGrid before)) (PreH23 : (CanonicalGrid current)) (PreH24 : (((@Znth Int) (((i * m) + j)) (before) ((0 : Int))) = (0 : Int))) (PreH25 : (GreedyPlacementTrace n m ((i * m) + j) before)) (PreH26 : (SettledSquareState before n m i j c size)) (PreH27 : (PaintRectanglePrefix before current m i j size c (((r - i) * size) + (q - j)))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6856,7 +7120,7 @@ forall (PreH1 : (q < (j + size))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4
   “ (((r * m) + q) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((r * m) + q)) ”
 
-noncomputable def solver_safety_wit_33_colour_found : Prop :=
+noncomputable def solver_safety_wit_39_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (r : Int) (q : Int) (before : (List Int)) (current : (List Int)) ,
 forall (PreH1 : (q < (j + size))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (65 <= c)) (PreH11 : (c <= 90)) (PreH12 : (1 <= size)) (PreH13 : (size <= (n - i))) (PreH14 : (size <= (m - j))) (PreH15 : (i <= r)) (PreH16 : (r < (i + size))) (PreH17 : (j <= q)) (PreH18 : (q <= (j + size))) (PreH19 : ((q < (j + size)) -> (((0 : Int) <= ((r * m) + q)) ∧ (((r * m) + q) < (n * m))))) (PreH20 : (((@Zlength Int) (before)) = (n * m))) (PreH21 : (((@Zlength Int) (current)) = (n * m))) (PreH22 : (CanonicalGrid before)) (PreH23 : (CanonicalGrid current)) (PreH24 : (((@Znth Int) (((i * m) + j)) (before) ((0 : Int))) = (0 : Int))) (PreH25 : (GreedyPlacementTrace n m ((i * m) + j) before)) (PreH26 : (SettledSquareState before n m i j c size)) (PreH27 : (PaintRectanglePrefix before current m i j size c (((r - i) * size) + (q - j)))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6873,7 +7137,7 @@ forall (PreH1 : (q < (j + size))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4
   “ ((r * m) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r * m)) ”
 
-noncomputable def solver_safety_wit_34 : Prop :=
+noncomputable def solver_safety_wit_40 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (grid : (List Int)) ,
 forall (PreH1 : (j >= m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= m)) (PreH10 : ((j < m) -> (((0 : Int) <= ((i * m) + j)) ∧ (((i * m) + j) < (n * m))))) (PreH11 : (((@Zlength Int) (grid)) = (n * m))) (PreH12 : (CanonicalGrid grid)) (PreH13 : (GreedyPlacementTrace n m ((i * m) + j) grid)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6885,7 +7149,19 @@ forall (PreH1 : (j >= m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <=
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_35_colour_found : Prop :=
+noncomputable def solver_safety_wit_41 : Prop :=
+  forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (grid : (List Int)) ,
+forall (PreH1 : (j >= m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= m)) (PreH10 : ((j < m) -> (((0 : Int) <= ((i * m) + j)) ∧ (((i * m) + j) < (n * m))))) (PreH11 : (((@Zlength Int) (grid)) = (n * m))) (PreH12 : (CanonicalGrid grid)) (PreH13 : (GreedyPlacementTrace n m ((i * m) + j) grid)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray.full g (n * m) grid)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_42_colour_found : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (r : Int) (before : (List Int)) (current : (List Int)) ,
 forall (PreH1 : (r >= (i + size))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (65 <= c)) (PreH11 : (c <= 90)) (PreH12 : (1 <= size)) (PreH13 : (size <= (n - i))) (PreH14 : (size <= (m - j))) (PreH15 : (i <= r)) (PreH16 : (r <= (i + size))) (PreH17 : (((@Zlength Int) (before)) = (n * m))) (PreH18 : (((@Zlength Int) (current)) = (n * m))) (PreH19 : (CanonicalGrid before)) (PreH20 : (CanonicalGrid current)) (PreH21 : (((@Znth Int) (((i * m) + j)) (before) ((0 : Int))) = (0 : Int))) (PreH22 : (GreedyPlacementTrace n m ((i * m) + j) before)) (PreH23 : (SettledSquareState before n m i j c size)) (PreH24 : (PaintRectanglePrefix before current m i j size c ((r - i) * size))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6898,7 +7174,20 @@ forall (PreH1 : (r >= (i + size))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_36 : Prop :=
+noncomputable def solver_safety_wit_43_colour_found : Prop :=
+  forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (c : Int) (size : Int) (r : Int) (before : (List Int)) (current : (List Int)) ,
+forall (PreH1 : (r >= (i + size))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j < m)) (PreH10 : (65 <= c)) (PreH11 : (c <= 90)) (PreH12 : (1 <= size)) (PreH13 : (size <= (n - i))) (PreH14 : (size <= (m - j))) (PreH15 : (i <= r)) (PreH16 : (r <= (i + size))) (PreH17 : (((@Zlength Int) (before)) = (n * m))) (PreH18 : (((@Zlength Int) (current)) = (n * m))) (PreH19 : (CanonicalGrid before)) (PreH20 : (CanonicalGrid current)) (PreH21 : (((@Znth Int) (((i * m) + j)) (before) ((0 : Int))) = (0 : Int))) (PreH22 : (GreedyPlacementTrace n m ((i * m) + j) before)) (PreH23 : (SettledSquareState before n m i j c size)) (PreH24 : (PaintRectanglePrefix before current m i j size c ((r - i) * size))) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (charArray.full g (n * m) current)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_44 : Prop :=
   forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (grid : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < m)) (PreH9 : (((@Zlength Int) (grid)) = (n * m))) (PreH10 : (CanonicalGrid grid)) (PreH11 : (GreedyPlacementTrace n m (((i * m) + j) + 1) grid)) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -6910,6 +7199,19 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <=
 |--
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
+
+noncomputable def solver_safety_wit_45 : Prop :=
+  forall (n : Int) (m : Int) (g : Int) (i : Int) (j : Int) (grid : (List Int)) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < m)) (PreH9 : (((@Zlength Int) (grid)) = (n * m))) (PreH10 : (CanonicalGrid grid)) (PreH11 : (GreedyPlacementTrace n m (((i * m) + j) + 1) grid)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "g" ) )) # Ptr |-> (g))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (charArray.full g (n * m) grid)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -8611,6 +8913,7 @@ structure VC_Correct : Type where
   proof_of_cell_colour_safety_wit_4 : cell_colour_safety_wit_4
   proof_of_cell_colour_safety_wit_5 : cell_colour_safety_wit_5
   proof_of_cell_colour_safety_wit_6 : cell_colour_safety_wit_6
+  proof_of_cell_colour_safety_wit_7 : cell_colour_safety_wit_7
   proof_of_cell_colour_partial_solve_wit_1 : cell_colour_partial_solve_wit_1
   proof_of_can_place_safety_wit_1 : can_place_safety_wit_1
   proof_of_can_place_safety_wit_2 : can_place_safety_wit_2
@@ -8666,6 +8969,16 @@ structure VC_Correct : Type where
   proof_of_can_place_safety_wit_52 : can_place_safety_wit_52
   proof_of_can_place_safety_wit_53 : can_place_safety_wit_53
   proof_of_can_place_safety_wit_54 : can_place_safety_wit_54
+  proof_of_can_place_safety_wit_55 : can_place_safety_wit_55
+  proof_of_can_place_safety_wit_56 : can_place_safety_wit_56
+  proof_of_can_place_safety_wit_57 : can_place_safety_wit_57
+  proof_of_can_place_safety_wit_58 : can_place_safety_wit_58
+  proof_of_can_place_safety_wit_59 : can_place_safety_wit_59
+  proof_of_can_place_safety_wit_60 : can_place_safety_wit_60
+  proof_of_can_place_safety_wit_61 : can_place_safety_wit_61
+  proof_of_can_place_safety_wit_62 : can_place_safety_wit_62
+  proof_of_can_place_safety_wit_63 : can_place_safety_wit_63
+  proof_of_can_place_safety_wit_64 : can_place_safety_wit_64
   proof_of_can_place_partial_solve_wit_1 : can_place_partial_solve_wit_1
   proof_of_can_place_partial_solve_wit_2 : can_place_partial_solve_wit_2
   proof_of_can_place_partial_solve_wit_3 : can_place_partial_solve_wit_3
@@ -8690,10 +9003,10 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_safety_wit_17 : solver_safety_wit_17
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18
   proof_of_solver_safety_wit_19 : solver_safety_wit_19
-  proof_of_solver_safety_wit_20_colour_found : solver_safety_wit_20_colour_found
-  proof_of_solver_safety_wit_21_colour_found : solver_safety_wit_21_colour_found
-  proof_of_solver_safety_wit_22_colour_found : solver_safety_wit_22_colour_found
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23_colour_found : solver_safety_wit_23_colour_found
   proof_of_solver_safety_wit_24_colour_found : solver_safety_wit_24_colour_found
   proof_of_solver_safety_wit_25_colour_found : solver_safety_wit_25_colour_found
@@ -8705,9 +9018,18 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_31_colour_found : solver_safety_wit_31_colour_found
   proof_of_solver_safety_wit_32_colour_found : solver_safety_wit_32_colour_found
   proof_of_solver_safety_wit_33_colour_found : solver_safety_wit_33_colour_found
-  proof_of_solver_safety_wit_34 : solver_safety_wit_34
+  proof_of_solver_safety_wit_34_colour_found : solver_safety_wit_34_colour_found
   proof_of_solver_safety_wit_35_colour_found : solver_safety_wit_35_colour_found
-  proof_of_solver_safety_wit_36 : solver_safety_wit_36
+  proof_of_solver_safety_wit_36_colour_found : solver_safety_wit_36_colour_found
+  proof_of_solver_safety_wit_37_colour_found : solver_safety_wit_37_colour_found
+  proof_of_solver_safety_wit_38_colour_found : solver_safety_wit_38_colour_found
+  proof_of_solver_safety_wit_39_colour_found : solver_safety_wit_39_colour_found
+  proof_of_solver_safety_wit_40 : solver_safety_wit_40
+  proof_of_solver_safety_wit_41 : solver_safety_wit_41
+  proof_of_solver_safety_wit_42_colour_found : solver_safety_wit_42_colour_found
+  proof_of_solver_safety_wit_43_colour_found : solver_safety_wit_43_colour_found
+  proof_of_solver_safety_wit_44 : solver_safety_wit_44
+  proof_of_solver_safety_wit_45 : solver_safety_wit_45
   proof_of_solver_entail_wit_9_1 : solver_entail_wit_9_1
   proof_of_solver_entail_wit_9_2 : solver_entail_wit_9_2
   proof_of_solver_entail_wit_10_1 : solver_entail_wit_10_1
@@ -8808,7 +9130,7 @@ structure VC_Correct : Type where
   proof_of_can_place_return_wit_8 : can_place_return_wit_8
   proof_of_can_place_return_wit_9 : can_place_return_wit_9
   proof_of_can_place_return_wit_10 : can_place_return_wit_10
-  proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

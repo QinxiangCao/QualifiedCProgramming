@@ -3,6 +3,32 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P045_569A_music_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i64; i64; i64], i32)%ctype :=
+  fun F =>
+HoareFun ([i64; i64; i64], i32)%ctype
+  (fun '((_ as t), ((_ as s), (_ as q))) =>
+  (“ (2 <= q) ”
+  &&  “ (q <= 10000) ”
+  &&  “ (1 <= s) ”
+  &&  “ (s < t) ”
+  &&  “ (t <= 100000) ”
+  &&  emp))
+  (fun '((_ as t), ((_ as s), (_ as q))) retval =>
+  (“ (Spec t s q retval ) ”
+  &&  emp))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -36,6 +62,17 @@ forall (t: Z) (s: Z) (q: Z) (s_2: Z) (starts: Z)  (PreH1 : (s_2 < t)) (PreH2 : (
 |--
   “ ((starts + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (starts + 1 )) ”
+.
+
+Definition solver_safety_wit_4 :=
+forall (t: Z) (s: Z) (q: Z) (s_2: Z) (starts: Z)  (PreH1 : (s_2 < t)) (PreH2 : (2 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (1 <= s)) (PreH5 : (s < t)) (PreH6 : (t <= 100000)) (PreH7 : (1 <= s_2)) (PreH8 : (s_2 <= ((t - 1 ) * q ))) (PreH9 : (0 <= starts)) (PreH10 : (starts < s_2)) (PreH11 : (MusicLoopInvariant t s q starts s_2 )),
+  ((( &( "t" ) )) # Int64  |-> t)
+  **  ((( &( "q" ) )) # Int64  |-> q)
+  **  ((( &( "s" ) )) # Int64  |-> (s_2 * q ))
+  **  ((( &( "starts" ) )) # Int  |-> starts)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -131,6 +168,7 @@ Module Type VC_Correct.
 Axiom proof_of_solver_safety_wit_1 : solver_safety_wit_1.
 Axiom proof_of_solver_safety_wit_2 : solver_safety_wit_2.
 Axiom proof_of_solver_safety_wit_3 : solver_safety_wit_3.
+Axiom proof_of_solver_safety_wit_4 : solver_safety_wit_4.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_return_wit_1 : solver_return_wit_1.

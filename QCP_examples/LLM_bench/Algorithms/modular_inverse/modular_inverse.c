@@ -2,6 +2,7 @@
 /*@ Extern Coq (Zgcd: Z -> Z -> Z)
       (ModularInverse : Z -> Z -> Z -> Prop) */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.modular_inverse.modular_inverse_lib */
+/*@ Import Isabelle imports modular_inverse_lib */
 
 /*
  * The verified exgcd case supplies this interface.  In particular, x and y

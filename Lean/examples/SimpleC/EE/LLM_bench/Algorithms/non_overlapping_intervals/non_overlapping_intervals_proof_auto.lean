@@ -55,6 +55,15 @@ theorem proof_of_partition_intervals_safety_wit_8 : SimpleC.EE.LLM_bench.Algorit
 theorem proof_of_partition_intervals_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_9 := by
   sorry
 
+theorem proof_of_partition_intervals_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_10 := by
+  sorry
+
+theorem proof_of_partition_intervals_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_11 := by
+  sorry
+
+theorem proof_of_partition_intervals_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_12 := by
+  sorry
+
 theorem proof_of_partition_intervals_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_partial_solve_wit_1 := by
   sorry
 
@@ -125,6 +134,15 @@ theorem proof_of_eraseOverlapIntervals_safety_wit_8 : SimpleC.EE.LLM_bench.Algor
   sorry
 
 theorem proof_of_eraseOverlapIntervals_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_9 := by
+  sorry
+
+theorem proof_of_eraseOverlapIntervals_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_10 := by
+  sorry
+
+theorem proof_of_eraseOverlapIntervals_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_11 := by
+  sorry
+
+theorem proof_of_eraseOverlapIntervals_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_12 := by
   sorry
 
 theorem proof_of_eraseOverlapIntervals_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_partial_solve_wit_1 := by

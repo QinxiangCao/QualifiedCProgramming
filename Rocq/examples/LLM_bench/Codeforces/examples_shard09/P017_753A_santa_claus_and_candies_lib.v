@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -34,8 +32,7 @@ Definition GreedyCandyPlan (n k : Z) (xs : list Z) : Prop :=
   (forall j, 0 <= j < k - 1 -> Znth j xs 0 = j + 1) /\
   Znth (k - 1) xs 0 = k + (n - triangular k).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Psatz.
 Lemma candy_prefix_last_value__arithmetic_and_prefix :
   forall i xs,
     CandyPrefix i xs ->

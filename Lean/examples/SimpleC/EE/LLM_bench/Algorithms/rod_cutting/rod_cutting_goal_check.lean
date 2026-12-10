@@ -16,6 +16,9 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_goa
   proof_of_rod_cutting_safety_wit_8 := SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_proof_auto.proof_of_rod_cutting_safety_wit_8
   proof_of_rod_cutting_safety_wit_9 := SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_proof_auto.proof_of_rod_cutting_safety_wit_9
   proof_of_rod_cutting_safety_wit_10 := SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_proof_auto.proof_of_rod_cutting_safety_wit_10
+  proof_of_rod_cutting_safety_wit_11 := SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_proof_auto.proof_of_rod_cutting_safety_wit_11
+  proof_of_rod_cutting_safety_wit_12 := SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_proof_auto.proof_of_rod_cutting_safety_wit_12
+  proof_of_rod_cutting_safety_wit_13 := SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_proof_auto.proof_of_rod_cutting_safety_wit_13
   proof_of_rod_cutting_return_wit_1 := SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_proof_auto.proof_of_rod_cutting_return_wit_1
   proof_of_rod_cutting_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_proof_auto.proof_of_rod_cutting_partial_solve_wit_1
   proof_of_rod_cutting_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_proof_auto.proof_of_rod_cutting_partial_solve_wit_2

@@ -22,7 +22,7 @@ private theorem next_year_bounds (years : List Int) (a b i : Int)
   rw [Znth_cons 0 i 0 years (by omega)]
   exact hyears (i - 1) ⟨by omega, by omega⟩
 
-theorem proof_of_solver_safety_wit_3_split_goal_1 : solver_safety_wit_3_split_goal_1 := by
+theorem proof_of_solver_safety_wit_4_split_goal_1 : solver_safety_wit_4_split_goal_1 := by
   intro years d a b i ans hib hn hnmax hy ha hai hib' hb hans hansmax hs
   have hnext := next_year_bounds years a b i hb ha hai hib hy
   have hbound : ans + Znth i (0 :: years) 0 ≤ INT_MAX := by
@@ -30,7 +30,7 @@ theorem proof_of_solver_safety_wit_3_split_goal_1 : solver_safety_wit_3_split_go
     omega
   entailer!
 
-theorem proof_of_solver_safety_wit_3_split_goal_2 : solver_safety_wit_3_split_goal_2 := by
+theorem proof_of_solver_safety_wit_4_split_goal_2 : solver_safety_wit_4_split_goal_2 := by
   intro years d a b i ans hib hn hnmax hy ha hai hib' hb hans hansmax hs
   have hnext := next_year_bounds years a b i hb ha hai hib hy
   have hbound : INT_MIN ≤ ans + Znth i (0 :: years) 0 := by
@@ -38,7 +38,7 @@ theorem proof_of_solver_safety_wit_3_split_goal_2 : solver_safety_wit_3_split_go
     omega
   entailer!
 
-theorem proof_of_solver_safety_wit_3 : solver_safety_wit_3 := by
+theorem proof_of_solver_safety_wit_4 : solver_safety_wit_4 := by
   left
   intro years d a b i ans hib hn hnmax hy ha hai hib' hb hans hansmax hs
   have hnext := next_year_bounds years a b i hb ha hai hib hy

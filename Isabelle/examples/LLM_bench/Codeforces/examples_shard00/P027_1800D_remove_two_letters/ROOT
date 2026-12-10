@@ -1,0 +1,4 @@
+session QCP_P027_1800D_remove_two_letters = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "SumLib" "MaxMinLib" "AUXLib" "HOL"
+  theories P027_1800D_remove_two_letters_goal P027_1800D_remove_two_letters_proof_auto P027_1800D_remove_two_letters_proof_manual P027_1800D_remove_two_letters_goal_check

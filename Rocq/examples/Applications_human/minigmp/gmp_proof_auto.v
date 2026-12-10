@@ -38,6 +38,9 @@ Proof. Admitted.
 Lemma proof_of_mpn_copyi_safety_wit_2 : mpn_copyi_safety_wit_2.
 Proof. Admitted.
 
+Lemma proof_of_mpn_copyi_safety_wit_3 : mpn_copyi_safety_wit_3.
+Proof. Admitted.
+
 Lemma proof_of_mpn_copyi_partial_solve_wit_1 : mpn_copyi_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -66,6 +69,12 @@ Lemma proof_of_mpn_cmp_safety_wit_6 : mpn_cmp_safety_wit_6.
 Proof. Admitted.
 
 Lemma proof_of_mpn_cmp_safety_wit_7 : mpn_cmp_safety_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_mpn_cmp_safety_wit_8 : mpn_cmp_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_mpn_cmp_safety_wit_9 : mpn_cmp_safety_wit_9.
 Proof. Admitted.
 
 Lemma proof_of_mpn_cmp_partial_solve_wit_1 : mpn_cmp_partial_solve_wit_1.
@@ -110,6 +119,9 @@ Proof. Admitted.
 Lemma proof_of_mpn_normalized_size_safety_wit_5 : mpn_normalized_size_safety_wit_5.
 Proof. Admitted.
 
+Lemma proof_of_mpn_normalized_size_safety_wit_6 : mpn_normalized_size_safety_wit_6.
+Proof. Admitted.
+
 Lemma proof_of_mpn_normalized_size_entail_wit_1 : mpn_normalized_size_entail_wit_1.
 Proof. Admitted.
 
@@ -132,6 +144,18 @@ Lemma proof_of_mpn_add_1_safety_wit_4 : mpn_add_1_safety_wit_4.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_1_safety_wit_5 : mpn_add_1_safety_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_1_safety_wit_6 : mpn_add_1_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_1_safety_wit_7 : mpn_add_1_safety_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_1_safety_wit_8 : mpn_add_1_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_1_safety_wit_9 : mpn_add_1_safety_wit_9.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_1_partial_solve_wit_1 : mpn_add_1_partial_solve_wit_1.
@@ -171,6 +195,18 @@ Lemma proof_of_mpn_add_n_safety_wit_5 : mpn_add_n_safety_wit_5.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_n_safety_wit_6 : mpn_add_n_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_n_safety_wit_7 : mpn_add_n_safety_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_n_safety_wit_8 : mpn_add_n_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_n_safety_wit_9 : mpn_add_n_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_mpn_add_n_safety_wit_10 : mpn_add_n_safety_wit_10.
 Proof. Admitted.
 
 Lemma proof_of_mpn_add_n_partial_solve_wit_1 : mpn_add_n_partial_solve_wit_1.
@@ -332,6 +368,18 @@ Proof. Admitted.
 Lemma proof_of_mpn_sub_1_safety_wit_5 : mpn_sub_1_safety_wit_5.
 Proof. Admitted.
 
+Lemma proof_of_mpn_sub_1_safety_wit_6 : mpn_sub_1_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_mpn_sub_1_safety_wit_7 : mpn_sub_1_safety_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_mpn_sub_1_safety_wit_8 : mpn_sub_1_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_mpn_sub_1_safety_wit_9 : mpn_sub_1_safety_wit_9.
+Proof. Admitted.
+
 Lemma proof_of_mpn_sub_1_partial_solve_wit_1 : mpn_sub_1_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -369,6 +417,18 @@ Lemma proof_of_mpn_sub_n_safety_wit_5 : mpn_sub_n_safety_wit_5.
 Proof. Admitted.
 
 Lemma proof_of_mpn_sub_n_safety_wit_6 : mpn_sub_n_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_mpn_sub_n_safety_wit_7 : mpn_sub_n_safety_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_mpn_sub_n_safety_wit_8 : mpn_sub_n_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_mpn_sub_n_safety_wit_9 : mpn_sub_n_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_mpn_sub_n_safety_wit_10 : mpn_sub_n_safety_wit_10.
 Proof. Admitted.
 
 Lemma proof_of_mpn_sub_n_partial_solve_wit_1 : mpn_sub_n_partial_solve_wit_1.

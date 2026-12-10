@@ -154,6 +154,18 @@ forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠
 
 noncomputable def solver_safety_wit_7 : Prop :=
   forall (text : (List Int)) (s : Int) (i : Int) (seen_one : Int) (zeros : Int) ,
+forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH2 : (1 <= ((@Zlength Int) (text)))) (PreH3 : (((@Zlength Int) (text)) <= 100)) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> (((Znth j text (0 : Int)) = 48) ∨ ((Znth j text (0 : Int)) = 49)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= ((@Zlength Int) (text)))) (PreH7 : ((0 : Int) <= seen_one)) (PreH8 : (seen_one <= 1)) (PreH9 : ((0 : Int) <= zeros)) (PreH10 : (zeros <= i)) (PreH11 : (PrefixScan ((@sublist Int) ((0 : Int)) (i) (text)) seen_one zeros)) (PreH12 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH13 : (seen_one ≠ (0 : Int))) ,
+  (charArray.full s (((@Zlength Int) (text)) + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "seen_one" ) )) # Int |-> (seen_one))
+  ** ((( &( "zeros" ) )) # Int |-> (zeros))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_8 : Prop :=
+  forall (text : (List Int)) (s : Int) (i : Int) (seen_one : Int) (zeros : Int) ,
 forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH2 : (1 <= ((@Zlength Int) (text)))) (PreH3 : (((@Zlength Int) (text)) <= 100)) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> (((Znth j text (0 : Int)) = 48) ∨ ((Znth j text (0 : Int)) = 49)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= ((@Zlength Int) (text)))) (PreH7 : ((0 : Int) <= seen_one)) (PreH8 : (seen_one <= 1)) (PreH9 : ((0 : Int) <= zeros)) (PreH10 : (zeros <= i)) (PreH11 : (PrefixScan ((@sublist Int) ((0 : Int)) (i) (text)) seen_one zeros)) (PreH12 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full s (((@Zlength Int) (text)) + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
   ** ((( &( "s" ) )) # Ptr |-> (s))
@@ -164,7 +176,19 @@ forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 4
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
+  forall (text : (List Int)) (s : Int) (i : Int) (seen_one : Int) (zeros : Int) ,
+forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH2 : (1 <= ((@Zlength Int) (text)))) (PreH3 : (((@Zlength Int) (text)) <= 100)) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> (((Znth j text (0 : Int)) = 48) ∨ ((Znth j text (0 : Int)) = 49)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= ((@Zlength Int) (text)))) (PreH7 : ((0 : Int) <= seen_one)) (PreH8 : (seen_one <= 1)) (PreH9 : ((0 : Int) <= zeros)) (PreH10 : (zeros <= i)) (PreH11 : (PrefixScan ((@sublist Int) ((0 : Int)) (i) (text)) seen_one zeros)) (PreH12 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
+  (charArray.full s (((@Zlength Int) (text)) + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "seen_one" ) )) # Int |-> (1))
+  ** ((( &( "zeros" ) )) # Int |-> (zeros))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (text : (List Int)) (s : Int) (i : Int) (seen_one : Int) (zeros : Int) ,
 forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH2 : (1 <= ((@Zlength Int) (text)))) (PreH3 : (((@Zlength Int) (text)) <= 100)) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> (((Znth j text (0 : Int)) = 48) ∨ ((Znth j text (0 : Int)) = 49)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= ((@Zlength Int) (text)))) (PreH7 : ((0 : Int) <= seen_one)) (PreH8 : (seen_one <= 1)) (PreH9 : ((0 : Int) <= zeros)) (PreH10 : (zeros <= i)) (PreH11 : (PrefixScan ((@sublist Int) ((0 : Int)) (i) (text)) seen_one zeros)) (PreH12 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH13 : (seen_one ≠ (0 : Int))) ,
   (charArray.full s (((@Zlength Int) (text)) + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -176,7 +200,19 @@ forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (text : (List Int)) (s : Int) (i : Int) (seen_one : Int) (zeros : Int) ,
+forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH2 : (1 <= ((@Zlength Int) (text)))) (PreH3 : (((@Zlength Int) (text)) <= 100)) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> (((Znth j text (0 : Int)) = 48) ∨ ((Znth j text (0 : Int)) = 49)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= ((@Zlength Int) (text)))) (PreH7 : ((0 : Int) <= seen_one)) (PreH8 : (seen_one <= 1)) (PreH9 : ((0 : Int) <= zeros)) (PreH10 : (zeros <= i)) (PreH11 : (PrefixScan ((@sublist Int) ((0 : Int)) (i) (text)) seen_one zeros)) (PreH12 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH13 : (seen_one ≠ (0 : Int))) ,
+  (charArray.full s (((@Zlength Int) (text)) + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "seen_one" ) )) # Int |-> (seen_one))
+  ** ((( &( "zeros" ) )) # Int |-> ((zeros + 1)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (text : (List Int)) (s : Int) (i : Int) (seen_one : Int) (zeros : Int) ,
 forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH2 : (1 <= ((@Zlength Int) (text)))) (PreH3 : (((@Zlength Int) (text)) <= 100)) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> (((Znth j text (0 : Int)) = 48) ∨ ((Znth j text (0 : Int)) = 49)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= ((@Zlength Int) (text)))) (PreH7 : ((0 : Int) <= seen_one)) (PreH8 : (seen_one <= 1)) (PreH9 : ((0 : Int) <= zeros)) (PreH10 : (zeros <= i)) (PreH11 : (PrefixScan ((@sublist Int) ((0 : Int)) (i) (text)) seen_one zeros)) (PreH12 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH13 : (seen_one = (0 : Int))) ,
   (charArray.full s (((@Zlength Int) (text)) + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -188,7 +224,19 @@ forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
+  forall (text : (List Int)) (s : Int) (i : Int) (seen_one : Int) (zeros : Int) ,
+forall (PreH1 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH2 : (1 <= ((@Zlength Int) (text)))) (PreH3 : (((@Zlength Int) (text)) <= 100)) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> (((Znth j text (0 : Int)) = 48) ∨ ((Znth j text (0 : Int)) = 49)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= ((@Zlength Int) (text)))) (PreH7 : ((0 : Int) <= seen_one)) (PreH8 : (seen_one <= 1)) (PreH9 : ((0 : Int) <= zeros)) (PreH10 : (zeros <= i)) (PreH11 : (PrefixScan ((@sublist Int) ((0 : Int)) (i) (text)) seen_one zeros)) (PreH12 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH13 : (seen_one = (0 : Int))) ,
+  (charArray.full s (((@Zlength Int) (text)) + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "seen_one" ) )) # Int |-> (seen_one))
+  ** ((( &( "zeros" ) )) # Int |-> (zeros))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (text : (List Int)) (s : Int) (i : Int) (seen_one : Int) (zeros : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (text)))) (PreH2 : (((@Zlength Int) (text)) <= 100)) (PreH3 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> (((Znth j text (0 : Int)) = 48) ∨ ((Znth j text (0 : Int)) = 49)))) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= ((@Zlength Int) (text)))) (PreH6 : ((0 : Int) <= seen_one)) (PreH7 : (seen_one <= 1)) (PreH8 : ((0 : Int) <= zeros)) (PreH9 : (zeros <= i)) (PreH10 : (PrefixScan ((@sublist Int) ((0 : Int)) (i) (text)) seen_one zeros)) (PreH11 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) ,
   (charArray.full s (((@Zlength Int) (text)) + 1) (text ++ ((0 : Int) :: (@List.nil Int))))
@@ -440,6 +488,10 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_entail_wit_1 : solver_entail_wit_1

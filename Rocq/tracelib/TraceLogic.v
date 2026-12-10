@@ -1,7 +1,4 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Arith.Arith.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import List Arith Psatz Classical_Prop.
 Local Open Scope list_scope.
 Import ListNotations.
 

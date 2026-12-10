@@ -8,8 +8,6 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_lib
 #include "string.h"
 // #include <stdlib.h>
 
-typedef unsigned long size_t;
-
 #define AT(a, c, d, p) (a)[((c) * 2 + (d)) * W + (p)]
 
 /* QCP_INSERT_BEGIN:P058_132C_logo_turtle.support */

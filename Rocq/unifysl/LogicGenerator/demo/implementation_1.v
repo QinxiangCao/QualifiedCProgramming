@@ -1,5 +1,5 @@
 Require Import HypotheticalExternLib.
-Require Import ZArith.
+From Stdlib Require Import ZArith.
 Require Import interface_1.
 
 Module NaiveLang.

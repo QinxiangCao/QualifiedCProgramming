@@ -118,13 +118,33 @@ noncomputable def solver_safety_wit_4 : Prop :=
   forall (n : Int) (m : Int) (days : Int) (n_2 : Int) ,
 forall (PreH1 : (n_2 > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (2 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= days)) (PreH7 : (days <= 200)) (PreH8 : ((0 : Int) <= n_2)) (PreH9 : (n_2 <= 100)) (PreH10 : (n_2 = ((n + (Z.quot days m)) - days))) (PreH11 : forall (d : Int), (((1 <= d) ∧ (d <= days)) -> (((n + (Z.quot (d - 1) m)) - (d - 1)) > (0 : Int)))) ,
   ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "days" ) )) # Int |-> (days))
+  ** ((( &( "n" ) )) # Int |-> (n_2))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_5 : Prop :=
+  forall (n : Int) (m : Int) (days : Int) (n_2 : Int) ,
+forall (PreH1 : (n_2 > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (2 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= days)) (PreH7 : (days <= 200)) (PreH8 : ((0 : Int) <= n_2)) (PreH9 : (n_2 <= 100)) (PreH10 : (n_2 = ((n + (Z.quot days m)) - days))) (PreH11 : forall (d : Int), (((1 <= d) ∧ (d <= days)) -> (((n + (Z.quot (d - 1) m)) - (d - 1)) > (0 : Int)))) ,
+  ((( &( "m" ) )) # Int |-> (m))
   ** ((( &( "days" ) )) # Int |-> ((days + 1)))
   ** ((( &( "n" ) )) # Int |-> (n_2))
 |--
   “ ((n_2 - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n_2 - 1)) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_6 : Prop :=
+  forall (n : Int) (m : Int) (days : Int) (n_2 : Int) ,
+forall (PreH1 : (n_2 > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (2 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= days)) (PreH7 : (days <= 200)) (PreH8 : ((0 : Int) <= n_2)) (PreH9 : (n_2 <= 100)) (PreH10 : (n_2 = ((n + (Z.quot days m)) - days))) (PreH11 : forall (d : Int), (((1 <= d) ∧ (d <= days)) -> (((n + (Z.quot (d - 1) m)) - (d - 1)) > (0 : Int)))) ,
+  ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "days" ) )) # Int |-> ((days + 1)))
+  ** ((( &( "n" ) )) # Int |-> (n_2))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (n : Int) (m : Int) (days : Int) (n_2 : Int) ,
 forall (PreH1 : (n_2 > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (2 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= days)) (PreH7 : (days <= 200)) (PreH8 : ((0 : Int) <= n_2)) (PreH9 : (n_2 <= 100)) (PreH10 : (n_2 = ((n + (Z.quot days m)) - days))) (PreH11 : forall (d : Int), (((1 <= d) ∧ (d <= days)) -> (((n + (Z.quot (d - 1) m)) - (d - 1)) > (0 : Int)))) ,
   ((( &( "m" ) )) # Int |-> (m))
@@ -134,7 +154,7 @@ forall (PreH1 : (n_2 > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH
   “ (((days + 1) ≠ (INT_MIN)) ∨ (m ≠ (-1))) ” &&
   “ (m ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (n : Int) (m : Int) (days : Int) (n_2 : Int) ,
 forall (PreH1 : (n_2 > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (2 <= m)) (PreH5 : (m <= 100)) (PreH6 : ((0 : Int) <= days)) (PreH7 : (days <= 200)) (PreH8 : ((0 : Int) <= n_2)) (PreH9 : (n_2 <= 100)) (PreH10 : (n_2 = ((n + (Z.quot days m)) - days))) (PreH11 : forall (d : Int), (((1 <= d) ∧ (d <= days)) -> (((n + (Z.quot (d - 1) m)) - (d - 1)) > (0 : Int)))) ,
   ((( &( "m" ) )) # Int |-> (m))
@@ -144,7 +164,7 @@ forall (PreH1 : (n_2 > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (n : Int) (m : Int) (days : Int) (n_2 : Int) ,
 forall (PreH1 : ((Z.rem (days + 1) m) = (0 : Int))) (PreH2 : (n_2 > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (2 <= m)) (PreH6 : (m <= 100)) (PreH7 : ((0 : Int) <= days)) (PreH8 : (days <= 200)) (PreH9 : ((0 : Int) <= n_2)) (PreH10 : (n_2 <= 100)) (PreH11 : (n_2 = ((n + (Z.quot days m)) - days))) (PreH12 : forall (d : Int), (((1 <= d) ∧ (d <= days)) -> (((n + (Z.quot (d - 1) m)) - (d - 1)) > (0 : Int)))) ,
   ((( &( "m" ) )) # Int |-> (m))
@@ -153,6 +173,16 @@ forall (PreH1 : ((Z.rem (days + 1) m) = (0 : Int))) (PreH2 : (n_2 > (0 : Int))) 
 |--
   “ (((n_2 - 1) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((n_2 - 1) + 1)) ”
+
+noncomputable def solver_safety_wit_10 : Prop :=
+  forall (n : Int) (m : Int) (days : Int) (n_2 : Int) ,
+forall (PreH1 : ((Z.rem (days + 1) m) = (0 : Int))) (PreH2 : (n_2 > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (2 <= m)) (PreH6 : (m <= 100)) (PreH7 : ((0 : Int) <= days)) (PreH8 : (days <= 200)) (PreH9 : ((0 : Int) <= n_2)) (PreH10 : (n_2 <= 100)) (PreH11 : (n_2 = ((n + (Z.quot days m)) - days))) (PreH12 : forall (d : Int), (((1 <= d) ∧ (d <= days)) -> (((n + (Z.quot (d - 1) m)) - (d - 1)) > (0 : Int)))) ,
+  ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "days" ) )) # Int |-> ((days + 1)))
+  ** ((( &( "n" ) )) # Int |-> ((n_2 - 1)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -312,6 +342,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_5 : solver_safety_wit_5
   proof_of_solver_safety_wit_6 : solver_safety_wit_6
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
+  proof_of_solver_safety_wit_8 : solver_safety_wit_8
+  proof_of_solver_safety_wit_9 : solver_safety_wit_9
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1
   proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2

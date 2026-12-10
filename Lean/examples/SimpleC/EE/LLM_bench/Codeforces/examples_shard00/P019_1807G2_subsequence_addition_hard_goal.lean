@@ -174,6 +174,18 @@ forall (PreH1 : ((Znth i sorted (0 : Int)) <= sum)) (PreH2 : (i < n)) (PreH3 : (
 
 noncomputable def solver_safety_wit_9 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (sorted : (List Int)) (i : Int) (sum : Int) ,
+forall (PreH1 : ((Znth i sorted (0 : Int)) <= sum)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Int) (sorted)) = n)) (PreH7 : (Permutation input sorted)) (PreH8 : (increasing sorted)) (PreH9 : (FullDecisionSpecBridge input sorted)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= n)) (PreH13 : (1 <= sum)) (PreH14 : (sum <= (200000 * i))) (PreH15 : (PrefixAdditionState sorted i sum)) ,
+  (intArray.full a n sorted)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "sum" ) )) # Int64 |-> ((sum + (Znth i sorted (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_10 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (sorted : (List Int)) (i : Int) (sum : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (input)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Int) (sorted)) = n)) (PreH6 : (Permutation input sorted)) (PreH7 : (increasing sorted)) (PreH8 : (FullDecisionSpecBridge input sorted)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= 200000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (1 <= sum)) (PreH13 : (sum <= (200000 * i))) (PreH14 : (PrefixAdditionState sorted i sum)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -417,6 +429,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

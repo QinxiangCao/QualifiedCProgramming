@@ -181,7 +181,7 @@ Proof. Admitted.
 Lemma proof_of_kings_game_safety_wit_27 : kings_game_safety_wit_27.
 Proof. Admitted.
 
-Lemma proof_of_kings_game_safety_wit_30 : kings_game_safety_wit_30.
+Lemma proof_of_kings_game_safety_wit_28 : kings_game_safety_wit_28.
 Proof. Admitted.
 
 Lemma proof_of_kings_game_safety_wit_31 : kings_game_safety_wit_31.
@@ -194,6 +194,18 @@ Lemma proof_of_kings_game_safety_wit_33 : kings_game_safety_wit_33.
 Proof. Admitted.
 
 Lemma proof_of_kings_game_safety_wit_34 : kings_game_safety_wit_34.
+Proof. Admitted.
+
+Lemma proof_of_kings_game_safety_wit_35 : kings_game_safety_wit_35.
+Proof. Admitted.
+
+Lemma proof_of_kings_game_safety_wit_36 : kings_game_safety_wit_36.
+Proof. Admitted.
+
+Lemma proof_of_kings_game_safety_wit_37 : kings_game_safety_wit_37.
+Proof. Admitted.
+
+Lemma proof_of_kings_game_safety_wit_38 : kings_game_safety_wit_38.
 Proof. Admitted.
 
 Lemma proof_of_kings_game_partial_solve_wit_1 : kings_game_partial_solve_wit_1.

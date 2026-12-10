@@ -3,6 +3,39 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i8; i32;  * i64], i64)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+ALL (directions: (@list Z)),
+HoareFun ([ * i32;  * i8; i32;  * i64], i64)%ctype
+  (fun '((_ as a), ((_ as s), ((_ as n), (_ as pre)))) =>
+  (“ (2 <= n) ”
+  &&  “ (n <= 200000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 100000))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i directions 0) = 76) \/ ((Znth i directions 0) = 82))) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  “ (((@Zlength Z) (directions)) = n) ”
+  &&  (IntArray.full a n values )
+  **  (CharArray.full s n directions )
+  **  (Int64Array.undef_full pre (n + 1 ) )))
+  (fun '((_ as a), ((_ as s), ((_ as n), (_ as pre)))) retval =>
+  (“ (Spec values directions retval ) ”
+  &&  (IntArray.full a n values )
+  **  (CharArray.full s n directions )
+  **  (Int64Array.full_shape pre (n + 1 ) )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -67,6 +100,22 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
 
 Definition solver_safety_wit_5 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (directions)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Z) (prefix)) = (i + 1 ))) (PreH11 : (PrefixSumsPrefix values prefix )),
+  (Int64Array.seg pre 0 ((i + 1 ) + 1 ) ((@app Z) (prefix) (((@cons Z) (((Znth (i - 0 ) prefix 0) + (Znth i values 0) )) ((@nil Z))))) )
+  **  (Int64Array.undef_seg pre ((i + 1 ) + 1 ) (n + 1 ) )
+  **  (IntArray.full a n values )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (CharArray.full s n directions )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_6 :=
+forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (directions)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Z) (prefix)) = (i + 1 ))) (PreH11 : (PrefixSumsPrefix values prefix )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -81,7 +130,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_6 :=
+Definition solver_safety_wit_7 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (directions)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Z) (prefix)) = (i + 1 ))) (PreH11 : (PrefixSumsPrefix values prefix )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -97,7 +146,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_8 :=
 (
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (directions)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Z) (prefix)) = (i + 1 ))) (PreH11 : (PrefixSumsPrefix values prefix )),
   (IntArray.full a n values )
@@ -129,7 +178,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT64_MIN) <= ((Znth (i - 0 ) prefix 0) + (Znth i values 0) )) ”
 ).
 
-Definition solver_safety_wit_7_split_goal_1 :=
+Definition solver_safety_wit_8_split_goal_1 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (directions)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Z) (prefix)) = (i + 1 ))) (PreH11 : (PrefixSumsPrefix values prefix )),
   (IntArray.full a n values )
   **  (Int64Array.seg pre 0 (i + 1 ) prefix )
@@ -144,7 +193,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   “ (((Znth (i - 0 ) prefix 0) + (Znth i values 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_7_split_goal_2 :=
+Definition solver_safety_wit_8_split_goal_2 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (i: Z)  (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (directions)) = n)) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Z) (prefix)) = (i + 1 ))) (PreH11 : (PrefixSumsPrefix values prefix )),
   (IntArray.full a n values )
   **  (Int64Array.seg pre 0 (i + 1 ) prefix )
@@ -159,7 +208,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   “ ((INT64_MIN) <= ((Znth (i - 0 ) prefix 0) + (Znth i values 0) )) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z))  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (directions)) = n)) (PreH7 : (PrefixSums values prefix )),
   ((( &( "score" ) )) # Int64  |->_)
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -174,7 +223,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_10 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z))  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (directions)) = n)) (PreH7 : (PrefixSums values prefix )),
   ((( &( "r" ) )) # Int  |->_)
   **  ((( &( "l" ) )) # Int  |-> 0)
@@ -191,7 +240,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z))  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (directions)) = n)) (PreH7 : (PrefixSums values prefix )),
   ((( &( "r" ) )) # Int  |->_)
   **  ((( &( "l" ) )) # Int  |-> 0)
@@ -208,7 +257,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_12 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z))  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (directions)) = n)) (PreH7 : (PrefixSums values prefix )),
   ((( &( "l" ) )) # Int  |->_)
   **  ((( &( "score" ) )) # Int64  |-> 0)
@@ -224,7 +273,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (directions)) = n)) (PreH8 : (PrefixSums values prefix )) (PreH9 : (0 <= l)) (PreH10 : (l < n)) (PreH11 : (0 <= r)) (PreH12 : (r < n)) (PreH13 : (l <= r)) (PreH14 : (0 <= score)) (PreH15 : (score <= 2000000000000000)) (PreH16 : (GreedyProgress values directions l r score )),
   (CharArray.full s n directions )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -241,7 +290,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT_MIN) <= 76) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_14 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : ((Znth l directions 0) <> 76)) (PreH2 : (l < r)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : (((@Zlength Z) (directions)) = n)) (PreH9 : (PrefixSums values prefix )) (PreH10 : (0 <= l)) (PreH11 : (l < n)) (PreH12 : (0 <= r)) (PreH13 : (r < n)) (PreH14 : (l <= r)) (PreH15 : (0 <= score)) (PreH16 : (score <= 2000000000000000)) (PreH17 : (GreedyProgress values directions l r score )),
   (CharArray.full s n directions )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -258,7 +307,24 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT_MIN) <= (l + 1 )) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_15 :=
+forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : ((Znth l directions 0) <> 76)) (PreH2 : (l < r)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : (((@Zlength Z) (directions)) = n)) (PreH9 : (PrefixSums values prefix )) (PreH10 : (0 <= l)) (PreH11 : (l < n)) (PreH12 : (0 <= r)) (PreH13 : (r < n)) (PreH14 : (l <= r)) (PreH15 : (0 <= score)) (PreH16 : (score <= 2000000000000000)) (PreH17 : (GreedyProgress values directions l r score )),
+  (CharArray.full s n directions )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "score" ) )) # Int64  |-> score)
+  **  (IntArray.full a n values )
+  **  (Int64Array.full pre (n + 1 ) prefix )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_16 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH6 : (n = ((@Zlength Z) (values)))) (PreH7 : (((@Zlength Z) (directions)) = n)) (PreH8 : (PrefixSums values prefix )) (PreH9 : (0 <= l)) (PreH10 : (l < n)) (PreH11 : (0 <= r)) (PreH12 : (r < n)) (PreH13 : (l <= r)) (PreH14 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH15 : (0 <= score)) (PreH16 : (score <= 2000000000000000)) (PreH17 : (GreedyProgress values directions l r score )),
   (CharArray.full s n directions )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -275,7 +341,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT_MIN) <= 82) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_17 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : ((Znth r directions 0) <> 82)) (PreH2 : (l < r)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : (((@Zlength Z) (directions)) = n)) (PreH9 : (PrefixSums values prefix )) (PreH10 : (0 <= l)) (PreH11 : (l < n)) (PreH12 : (0 <= r)) (PreH13 : (r < n)) (PreH14 : (l <= r)) (PreH15 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH16 : (0 <= score)) (PreH17 : (score <= 2000000000000000)) (PreH18 : (GreedyProgress values directions l r score )),
   (CharArray.full s n directions )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -292,7 +358,24 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT_MIN) <= (r - 1 )) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_18 :=
+forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : ((Znth r directions 0) <> 82)) (PreH2 : (l < r)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : (((@Zlength Z) (directions)) = n)) (PreH9 : (PrefixSums values prefix )) (PreH10 : (0 <= l)) (PreH11 : (l < n)) (PreH12 : (0 <= r)) (PreH13 : (r < n)) (PreH14 : (l <= r)) (PreH15 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH16 : (0 <= score)) (PreH17 : (score <= 2000000000000000)) (PreH18 : (GreedyProgress values directions l r score )),
+  (CharArray.full s n directions )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "score" ) )) # Int64  |-> score)
+  **  (IntArray.full a n values )
+  **  (Int64Array.full pre (n + 1 ) prefix )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_19 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : (l >= r)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH7 : (n = ((@Zlength Z) (values)))) (PreH8 : (((@Zlength Z) (directions)) = n)) (PreH9 : (PrefixSums values prefix )) (PreH10 : (0 <= l)) (PreH11 : (l < n)) (PreH12 : (0 <= r)) (PreH13 : (r < n)) (PreH14 : (l <= r)) (PreH15 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH16 : (0 <= score)) (PreH17 : (score <= 2000000000000000)) (PreH18 : (GreedyProgress values directions l r score )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -308,7 +391,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   “ False ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_20 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l >= r)) (PreH2 : ((Znth r directions 0) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (directions)) = n)) (PreH10 : (PrefixSums values prefix )) (PreH11 : (0 <= l)) (PreH12 : (l < n)) (PreH13 : (0 <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH17 : (0 <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score )),
   (CharArray.full s n directions )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -324,7 +407,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   “ False ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_21 :=
 (
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : ((Znth r directions 0) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (directions)) = n)) (PreH10 : (PrefixSums values prefix )) (PreH11 : (0 <= l)) (PreH12 : (l < n)) (PreH13 : (0 <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH17 : (0 <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score )),
   (Int64Array.full pre (n + 1 ) prefix )
@@ -358,7 +441,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT64_MIN) <= (score + ((Znth (r + 1 ) prefix 0) - (Znth l prefix 0) ) )) ”
 ).
 
-Definition solver_safety_wit_18_split_goal_1 :=
+Definition solver_safety_wit_21_split_goal_1 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : ((Znth r directions 0) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (directions)) = n)) (PreH10 : (PrefixSums values prefix )) (PreH11 : (0 <= l)) (PreH12 : (l < n)) (PreH13 : (0 <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH17 : (0 <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score )),
   (Int64Array.full pre (n + 1 ) prefix )
   **  (CharArray.full s n directions )
@@ -374,7 +457,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   “ ((score + ((Znth (r + 1 ) prefix 0) - (Znth l prefix 0) ) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_18_split_goal_2 :=
+Definition solver_safety_wit_21_split_goal_2 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : ((Znth r directions 0) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (directions)) = n)) (PreH10 : (PrefixSums values prefix )) (PreH11 : (0 <= l)) (PreH12 : (l < n)) (PreH13 : (0 <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH17 : (0 <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score )),
   (Int64Array.full pre (n + 1 ) prefix )
   **  (CharArray.full s n directions )
@@ -390,7 +473,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   “ ((INT64_MIN) <= (score + ((Znth (r + 1 ) prefix 0) - (Znth l prefix 0) ) )) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_22 :=
 (
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : ((Znth r directions 0) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (directions)) = n)) (PreH10 : (PrefixSums values prefix )) (PreH11 : (0 <= l)) (PreH12 : (l < n)) (PreH13 : (0 <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH17 : (0 <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score )),
   (Int64Array.full pre (n + 1 ) prefix )
@@ -424,7 +507,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT64_MIN) <= ((Znth (r + 1 ) prefix 0) - (Znth l prefix 0) )) ”
 ).
 
-Definition solver_safety_wit_19_split_goal_1 :=
+Definition solver_safety_wit_22_split_goal_1 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : ((Znth r directions 0) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (directions)) = n)) (PreH10 : (PrefixSums values prefix )) (PreH11 : (0 <= l)) (PreH12 : (l < n)) (PreH13 : (0 <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH17 : (0 <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score )),
   (Int64Array.full pre (n + 1 ) prefix )
   **  (CharArray.full s n directions )
@@ -440,7 +523,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   “ (((Znth (r + 1 ) prefix 0) - (Znth l prefix 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_19_split_goal_2 :=
+Definition solver_safety_wit_22_split_goal_2 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : ((Znth r directions 0) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (directions)) = n)) (PreH10 : (PrefixSums values prefix )) (PreH11 : (0 <= l)) (PreH12 : (l < n)) (PreH13 : (0 <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH17 : (0 <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score )),
   (Int64Array.full pre (n + 1 ) prefix )
   **  (CharArray.full s n directions )
@@ -456,7 +539,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   “ ((INT64_MIN) <= ((Znth (r + 1 ) prefix 0) - (Znth l prefix 0) )) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_23 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : ((Znth r directions 0) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (directions)) = n)) (PreH10 : (PrefixSums values prefix )) (PreH11 : (0 <= l)) (PreH12 : (l < n)) (PreH13 : (0 <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH17 : (0 <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score )),
   (CharArray.full s n directions )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -473,7 +556,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT_MIN) <= (r + 1 )) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_24 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : ((Znth r directions 0) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (directions)) = n)) (PreH10 : (PrefixSums values prefix )) (PreH11 : (0 <= l)) (PreH12 : (l < n)) (PreH13 : (0 <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH17 : (0 <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score )),
   (CharArray.full s n directions )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -490,7 +573,7 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_25 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : ((Znth r directions 0) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (directions)) = n)) (PreH10 : (PrefixSums values prefix )) (PreH11 : (0 <= l)) (PreH12 : (l < n)) (PreH13 : (0 <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH17 : (0 <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score )),
   (Int64Array.full pre (n + 1 ) prefix )
   **  (CharArray.full s n directions )
@@ -507,7 +590,24 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
   &&  “ ((INT_MIN) <= (l + 1 )) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_26 :=
+forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : ((Znth r directions 0) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (directions)) = n)) (PreH10 : (PrefixSums values prefix )) (PreH11 : (0 <= l)) (PreH12 : (l < n)) (PreH13 : (0 <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH17 : (0 <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score )),
+  (Int64Array.full pre (n + 1 ) prefix )
+  **  (CharArray.full s n directions )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "score" ) )) # Int64  |-> (score + ((Znth (r + 1 ) prefix 0) - (Znth l prefix 0) ) ))
+  **  (IntArray.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_27 :=
 forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : ((Znth r directions 0) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (directions)) = n)) (PreH10 : (PrefixSums values prefix )) (PreH11 : (0 <= l)) (PreH12 : (l < n)) (PreH13 : (0 <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH17 : (0 <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score )),
   (Int64Array.full pre (n + 1 ) prefix )
   **  (CharArray.full s n directions )
@@ -522,6 +622,23 @@ forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z)
 |--
   “ ((r - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (r - 1 )) ”
+.
+
+Definition solver_safety_wit_28 :=
+forall (values: (@list Z)) (directions: (@list Z)) (a: Z) (s: Z) (n: Z) (pre: Z) (prefix: (@list Z)) (l: Z) (r: Z) (score: Z)  (PreH1 : (l < r)) (PreH2 : ((Znth r directions 0) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 100000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> (((Znth k directions 0) = 76) \/ ((Znth k directions 0) = 82)))) (PreH8 : (n = ((@Zlength Z) (values)))) (PreH9 : (((@Zlength Z) (directions)) = n)) (PreH10 : (PrefixSums values prefix )) (PreH11 : (0 <= l)) (PreH12 : (l < n)) (PreH13 : (0 <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions 0) = 76))) (PreH17 : (0 <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score )),
+  (Int64Array.full pre (n + 1 ) prefix )
+  **  (CharArray.full s n directions )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "pre" ) )) # Ptr  |-> pre)
+  **  ((( &( "l" ) )) # Int  |-> (l + 1 ))
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "score" ) )) # Int64  |-> (score + ((Znth (r + 1 ) prefix 0) - (Znth l prefix 0) ) ))
+  **  (IntArray.full a n values )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -1197,6 +1314,11 @@ Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
 Axiom proof_of_solver_safety_wit_21 : solver_safety_wit_21.
 Axiom proof_of_solver_safety_wit_22 : solver_safety_wit_22.
 Axiom proof_of_solver_safety_wit_23 : solver_safety_wit_23.
+Axiom proof_of_solver_safety_wit_24 : solver_safety_wit_24.
+Axiom proof_of_solver_safety_wit_25 : solver_safety_wit_25.
+Axiom proof_of_solver_safety_wit_26 : solver_safety_wit_26.
+Axiom proof_of_solver_safety_wit_27 : solver_safety_wit_27.
+Axiom proof_of_solver_safety_wit_28 : solver_safety_wit_28.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

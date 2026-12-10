@@ -13,7 +13,7 @@ local instance : SacContext := ⟨naive_C_Rules⟩
 private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
 private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
 
-theorem proof_of_solver_safety_wit_11_split_goal_1 : solver_safety_wit_11_split_goal_1 := by
+theorem proof_of_solver_safety_wit_12_split_goal_1 : solver_safety_wit_12_split_goal_1 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have hx := PreH10 i (by omega)
   have hc := PreH11 (Znth i prog 0-1) (by omega)
@@ -24,7 +24,7 @@ theorem proof_of_solver_safety_wit_11_split_goal_1 : solver_safety_wit_11_split_
   simp only [hhot,hcold] at *
   omega
 
-theorem proof_of_solver_safety_wit_11_split_goal_2 : solver_safety_wit_11_split_goal_2 := by
+theorem proof_of_solver_safety_wit_12_split_goal_2 : solver_safety_wit_12_split_goal_2 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have hx := PreH10 i (by omega)
   have hc := PreH11 (Znth i prog 0-1) (by omega)
@@ -35,16 +35,16 @@ theorem proof_of_solver_safety_wit_11_split_goal_2 : solver_safety_wit_11_split_
   simp only [hhot,hcold] at *
   omega
 
-theorem proof_of_solver_safety_wit_11 : solver_safety_wit_11 := by
-  unfold solver_safety_wit_11
+theorem proof_of_solver_safety_wit_12 : solver_safety_wit_12 := by
+  unfold solver_safety_wit_12
   right
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_11_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-    | exact proof_of_solver_safety_wit_11_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+    | exact proof_of_solver_safety_wit_12_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+    | exact proof_of_solver_safety_wit_12_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
 
-theorem proof_of_solver_safety_wit_13_split_goal_1 : solver_safety_wit_13_split_goal_1 := by
+theorem proof_of_solver_safety_wit_14_split_goal_1 : solver_safety_wit_14_split_goal_1 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have hx := PreH10 i (by omega)
   have hc := PreH11 (Znth i prog 0-1) (by omega)
@@ -55,7 +55,7 @@ theorem proof_of_solver_safety_wit_13_split_goal_1 : solver_safety_wit_13_split_
   simp only [hhot,hcold] at *
   omega
 
-theorem proof_of_solver_safety_wit_13_split_goal_2 : solver_safety_wit_13_split_goal_2 := by
+theorem proof_of_solver_safety_wit_14_split_goal_2 : solver_safety_wit_14_split_goal_2 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   have hx := PreH10 i (by omega)
   have hc := PreH11 (Znth i prog 0-1) (by omega)
@@ -66,16 +66,16 @@ theorem proof_of_solver_safety_wit_13_split_goal_2 : solver_safety_wit_13_split_
   simp only [hhot,hcold] at *
   omega
 
-theorem proof_of_solver_safety_wit_13 : solver_safety_wit_13 := by
-  unfold solver_safety_wit_13
+theorem proof_of_solver_safety_wit_14 : solver_safety_wit_14 := by
+  unfold solver_safety_wit_14
   right
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_13_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-    | exact proof_of_solver_safety_wit_13_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+    | exact proof_of_solver_safety_wit_14_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+    | exact proof_of_solver_safety_wit_14_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
 
-theorem proof_of_solver_safety_wit_17_split_goal_1 : solver_safety_wit_17_split_goal_1 := by
+theorem proof_of_solver_safety_wit_18_split_goal_1 : solver_safety_wit_18_split_goal_1 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hx := PreH11 i (by omega)
   have hc := PreH12 (Znth i prog 0-1) (by omega)
@@ -88,7 +88,7 @@ theorem proof_of_solver_safety_wit_17_split_goal_1 : solver_safety_wit_17_split_
   simp only [DP_INF] at hd
   omega
 
-theorem proof_of_solver_safety_wit_17_split_goal_2 : solver_safety_wit_17_split_goal_2 := by
+theorem proof_of_solver_safety_wit_18_split_goal_2 : solver_safety_wit_18_split_goal_2 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hx := PreH11 i (by omega)
   have hc := PreH12 (Znth i prog 0-1) (by omega)
@@ -101,16 +101,16 @@ theorem proof_of_solver_safety_wit_17_split_goal_2 : solver_safety_wit_17_split_
   simp only [DP_INF] at hd
   omega
 
-theorem proof_of_solver_safety_wit_17 : solver_safety_wit_17 := by
-  unfold solver_safety_wit_17
+theorem proof_of_solver_safety_wit_18 : solver_safety_wit_18 := by
+  unfold solver_safety_wit_18
   right
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_17_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
-    | exact proof_of_solver_safety_wit_17_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+    | exact proof_of_solver_safety_wit_18_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+    | exact proof_of_solver_safety_wit_18_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
 
-theorem proof_of_solver_safety_wit_19_split_goal_1 : solver_safety_wit_19_split_goal_1 := by
+theorem proof_of_solver_safety_wit_20_split_goal_1 : solver_safety_wit_20_split_goal_1 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hx := PreH11 i (by omega)
   have hc := PreH12 (Znth i prog 0-1) (by omega)
@@ -123,7 +123,7 @@ theorem proof_of_solver_safety_wit_19_split_goal_1 : solver_safety_wit_19_split_
   simp only [DP_INF] at hd
   omega
 
-theorem proof_of_solver_safety_wit_19_split_goal_2 : solver_safety_wit_19_split_goal_2 := by
+theorem proof_of_solver_safety_wit_20_split_goal_2 : solver_safety_wit_20_split_goal_2 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hx := PreH11 i (by omega)
   have hc := PreH12 (Znth i prog 0-1) (by omega)
@@ -136,16 +136,16 @@ theorem proof_of_solver_safety_wit_19_split_goal_2 : solver_safety_wit_19_split_
   simp only [DP_INF] at hd
   omega
 
-theorem proof_of_solver_safety_wit_19 : solver_safety_wit_19 := by
-  unfold solver_safety_wit_19
+theorem proof_of_solver_safety_wit_20 : solver_safety_wit_20 := by
+  unfold solver_safety_wit_20
   right
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_19_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
-    | exact proof_of_solver_safety_wit_19_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+    | exact proof_of_solver_safety_wit_20_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+    | exact proof_of_solver_safety_wit_20_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
 
-theorem proof_of_solver_safety_wit_21_split_goal_1 : solver_safety_wit_21_split_goal_1 := by
+theorem proof_of_solver_safety_wit_22_split_goal_1 : solver_safety_wit_22_split_goal_1 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
   have hx := PreH12 i (by omega)
   have hc := PreH13 (Znth i prog 0-1) (by omega)
@@ -156,37 +156,6 @@ theorem proof_of_solver_safety_wit_21_split_goal_1 : solver_safety_wit_21_split_
   simp only [hhot,hcold] at *
   omega
 
-theorem proof_of_solver_safety_wit_21_split_goal_2 : solver_safety_wit_21_split_goal_2 := by
-  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
-  have hx := PreH12 i (by omega)
-  have hc := PreH13 (Znth i prog 0-1) (by omega)
-  have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
-  have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
-  dump_pre_spatial
-  change ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
-  simp only [hhot,hcold] at *
-  omega
-
-theorem proof_of_solver_safety_wit_21 : solver_safety_wit_21 := by
-  unfold solver_safety_wit_21
-  right
-  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
-  split_pures
-  all_goals first
-    | exact proof_of_solver_safety_wit_21_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
-    | exact proof_of_solver_safety_wit_21_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
-
-theorem proof_of_solver_safety_wit_22_split_goal_1 : solver_safety_wit_22_split_goal_1 := by
-  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
-  have hx := PreH12 i (by omega)
-  have hc := PreH13 (Znth i prog 0-1) (by omega)
-  have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
-  have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
-  dump_pre_spatial
-  change ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807)
-  simp only [hhot,hcold] at *
-  omega
-
 theorem proof_of_solver_safety_wit_22_split_goal_2 : solver_safety_wit_22_split_goal_2 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
   have hx := PreH12 i (by omega)
@@ -194,7 +163,7 @@ theorem proof_of_solver_safety_wit_22_split_goal_2 : solver_safety_wit_22_split_
   have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
   have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
   dump_pre_spatial
-  change ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
+  change ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
   simp only [hhot,hcold] at *
   omega
 
@@ -214,7 +183,7 @@ theorem proof_of_solver_safety_wit_23_split_goal_1 : solver_safety_wit_23_split_
   have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
   have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
   dump_pre_spatial
-  change ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807)
+  change ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807)
   simp only [hhot,hcold] at *
   omega
 
@@ -225,7 +194,7 @@ theorem proof_of_solver_safety_wit_23_split_goal_2 : solver_safety_wit_23_split_
   have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
   have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
   dump_pre_spatial
-  change ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
+  change ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
   simp only [hhot,hcold] at *
   omega
 
@@ -245,7 +214,7 @@ theorem proof_of_solver_safety_wit_24_split_goal_1 : solver_safety_wit_24_split_
   have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
   have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
   dump_pre_spatial
-  change ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807)
+  change ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) <= 9223372036854775807)
   simp only [hhot,hcold] at *
   omega
 
@@ -256,7 +225,7 @@ theorem proof_of_solver_safety_wit_24_split_goal_2 : solver_safety_wit_24_split_
   have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
   have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
   dump_pre_spatial
-  change ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
+  change ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
   simp only [hhot,hcold] at *
   omega
 
@@ -270,6 +239,37 @@ theorem proof_of_solver_safety_wit_24 : solver_safety_wit_24 := by
     | exact proof_of_solver_safety_wit_24_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
 
 theorem proof_of_solver_safety_wit_25_split_goal_1 : solver_safety_wit_25_split_goal_1 := by
+  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  have hx := PreH12 i (by omega)
+  have hc := PreH13 (Znth i prog 0-1) (by omega)
+  have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
+  have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
+  dump_pre_spatial
+  change ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807)
+  simp only [hhot,hcold] at *
+  omega
+
+theorem proof_of_solver_safety_wit_25_split_goal_2 : solver_safety_wit_25_split_goal_2 := by
+  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  have hx := PreH12 i (by omega)
+  have hc := PreH13 (Znth i prog 0-1) (by omega)
+  have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
+  have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
+  dump_pre_spatial
+  change ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
+  simp only [hhot,hcold] at *
+  omega
+
+theorem proof_of_solver_safety_wit_25 : solver_safety_wit_25 := by
+  unfold solver_safety_wit_25
+  right
+  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  split_pures
+  all_goals first
+    | exact proof_of_solver_safety_wit_25_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+    | exact proof_of_solver_safety_wit_25_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+
+theorem proof_of_solver_safety_wit_26_split_goal_1 : solver_safety_wit_26_split_goal_1 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hx := PreH11 i (by omega)
   have hc := PreH12 (Znth i prog 0-1) (by omega)
@@ -280,37 +280,6 @@ theorem proof_of_solver_safety_wit_25_split_goal_1 : solver_safety_wit_25_split_
   simp only [hhot,hcold] at *
   omega
 
-theorem proof_of_solver_safety_wit_25_split_goal_2 : solver_safety_wit_25_split_goal_2 := by
-  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
-  have hx := PreH11 i (by omega)
-  have hc := PreH12 (Znth i prog 0-1) (by omega)
-  have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
-  have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
-  dump_pre_spatial
-  change ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
-  simp only [hhot,hcold] at *
-  omega
-
-theorem proof_of_solver_safety_wit_25 : solver_safety_wit_25 := by
-  unfold solver_safety_wit_25
-  right
-  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
-  split_pures
-  all_goals first
-    | exact proof_of_solver_safety_wit_25_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
-    | exact proof_of_solver_safety_wit_25_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
-
-theorem proof_of_solver_safety_wit_26_split_goal_1 : solver_safety_wit_26_split_goal_1 := by
-  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
-  have hx := PreH11 i (by omega)
-  have hc := PreH12 (Znth i prog 0-1) (by omega)
-  have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
-  have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
-  dump_pre_spatial
-  change ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807)
-  simp only [hhot,hcold] at *
-  omega
-
 theorem proof_of_solver_safety_wit_26_split_goal_2 : solver_safety_wit_26_split_goal_2 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hx := PreH11 i (by omega)
@@ -318,7 +287,7 @@ theorem proof_of_solver_safety_wit_26_split_goal_2 : solver_safety_wit_26_split_
   have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
   have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
   dump_pre_spatial
-  change ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
+  change ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))))
   simp only [hhot,hcold] at *
   omega
 
@@ -331,7 +300,38 @@ theorem proof_of_solver_safety_wit_26 : solver_safety_wit_26 := by
     | exact proof_of_solver_safety_wit_26_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
     | exact proof_of_solver_safety_wit_26_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
 
-theorem proof_of_solver_safety_wit_28_split_goal_1 : solver_safety_wit_28_split_goal_1 := by
+theorem proof_of_solver_safety_wit_27_split_goal_1 : solver_safety_wit_27_split_goal_1 := by
+  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  have hx := PreH11 i (by omega)
+  have hc := PreH12 (Znth i prog 0-1) (by omega)
+  have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
+  have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
+  dump_pre_spatial
+  change ((off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) <= 9223372036854775807)
+  simp only [hhot,hcold] at *
+  omega
+
+theorem proof_of_solver_safety_wit_27_split_goal_2 : solver_safety_wit_27_split_goal_2 := by
+  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  have hx := PreH11 i (by omega)
+  have hc := PreH12 (Znth i prog 0-1) (by omega)
+  have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
+  have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
+  dump_pre_spatial
+  change ((-9223372036854775808) <= (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))))
+  simp only [hhot,hcold] at *
+  omega
+
+theorem proof_of_solver_safety_wit_27 : solver_safety_wit_27 := by
+  unfold solver_safety_wit_27
+  right
+  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  split_pures
+  all_goals first
+    | exact proof_of_solver_safety_wit_27_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+    | exact proof_of_solver_safety_wit_27_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+
+theorem proof_of_solver_safety_wit_29_split_goal_1 : solver_safety_wit_29_split_goal_1 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
   have hx := PreH12 i (by omega)
   have hc := PreH13 (Znth i prog 0-1) (by omega)
@@ -343,39 +343,6 @@ theorem proof_of_solver_safety_wit_28_split_goal_1 : solver_safety_wit_28_split_
   simp only [hhot,hcold] at *
   omega
 
-theorem proof_of_solver_safety_wit_28_split_goal_2 : solver_safety_wit_28_split_goal_2 := by
-  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
-  have hx := PreH12 i (by omega)
-  have hc := PreH13 (Znth i prog 0-1) (by omega)
-  have hd := PreH24 (Znth i prog 0) (by omega)
-  have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
-  have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
-  dump_pre_spatial
-  change ((-9223372036854775808) <= ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
-  simp only [hhot,hcold] at *
-  omega
-
-theorem proof_of_solver_safety_wit_28 : solver_safety_wit_28 := by
-  unfold solver_safety_wit_28
-  right
-  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
-  split_pures
-  all_goals first
-    | exact proof_of_solver_safety_wit_28_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
-    | exact proof_of_solver_safety_wit_28_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
-
-theorem proof_of_solver_safety_wit_29_split_goal_1 : solver_safety_wit_29_split_goal_1 := by
-  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
-  have hx := PreH12 i (by omega)
-  have hc := PreH13 (Znth i prog 0-1) (by omega)
-  have hd := PreH24 (Znth i prog 0) (by omega)
-  have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
-  have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
-  dump_pre_spatial
-  change ((((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) <= 9223372036854775807)
-  simp only [hhot,hcold] at *
-  omega
-
 theorem proof_of_solver_safety_wit_29_split_goal_2 : solver_safety_wit_29_split_goal_2 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
   have hx := PreH12 i (by omega)
@@ -384,7 +351,7 @@ theorem proof_of_solver_safety_wit_29_split_goal_2 : solver_safety_wit_29_split_
   have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
   have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
   dump_pre_spatial
-  change ((-9223372036854775808) <= (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))))
+  change ((-9223372036854775808) <= ((((Znth (Znth i prog (0 : Int)) dp (0 : Int)) + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int)))))
   simp only [hhot,hcold] at *
   omega
 
@@ -397,7 +364,40 @@ theorem proof_of_solver_safety_wit_29 : solver_safety_wit_29 := by
     | exact proof_of_solver_safety_wit_29_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
     | exact proof_of_solver_safety_wit_29_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
 
-theorem proof_of_solver_safety_wit_31_split_goal_1 : solver_safety_wit_31_split_goal_1 := by
+theorem proof_of_solver_safety_wit_30_split_goal_1 : solver_safety_wit_30_split_goal_1 := by
+  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  have hx := PreH12 i (by omega)
+  have hc := PreH13 (Znth i prog 0-1) (by omega)
+  have hd := PreH24 (Znth i prog 0) (by omega)
+  have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
+  have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
+  dump_pre_spatial
+  change ((((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))) <= 9223372036854775807)
+  simp only [hhot,hcold] at *
+  omega
+
+theorem proof_of_solver_safety_wit_30_split_goal_2 : solver_safety_wit_30_split_goal_2 := by
+  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  have hx := PreH12 i (by omega)
+  have hc := PreH13 (Znth i prog 0-1) (by omega)
+  have hd := PreH24 (Znth i prog 0) (by omega)
+  have hhot := Znth_cons 0 (Znth i prog 0) 0 hot_costs (by omega)
+  have hcold := Znth_cons 0 (Znth i prog 0) 0 cold_costs (by omega)
+  dump_pre_spatial
+  change ((-9223372036854775808) <= (((mind + off) + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: cold_costs) (0 : Int))) - (off + (Znth (Znth i prog (0 : Int)) ((0 : Int) :: hot_costs) (0 : Int)))))
+  simp only [hhot,hcold] at *
+  omega
+
+theorem proof_of_solver_safety_wit_30 : solver_safety_wit_30 := by
+  unfold solver_safety_wit_30
+  right
+  intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  split_pures
+  all_goals first
+    | exact proof_of_solver_safety_wit_30_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+    | exact proof_of_solver_safety_wit_30_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+
+theorem proof_of_solver_safety_wit_32_split_goal_1 : solver_safety_wit_32_split_goal_1 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hx := PreH11 i (by omega)
   have hc := PreH12 (Znth i prog 0-1) (by omega)
@@ -408,7 +408,7 @@ theorem proof_of_solver_safety_wit_31_split_goal_1 : solver_safety_wit_31_split_
   simp only [hhot,hcold] at *
   omega
 
-theorem proof_of_solver_safety_wit_31_split_goal_2 : solver_safety_wit_31_split_goal_2 := by
+theorem proof_of_solver_safety_wit_32_split_goal_2 : solver_safety_wit_32_split_goal_2 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   have hx := PreH11 i (by omega)
   have hc := PreH12 (Znth i prog 0-1) (by omega)
@@ -419,14 +419,14 @@ theorem proof_of_solver_safety_wit_31_split_goal_2 : solver_safety_wit_31_split_
   simp only [hhot,hcold] at *
   omega
 
-theorem proof_of_solver_safety_wit_31 : solver_safety_wit_31 := by
-  unfold solver_safety_wit_31
+theorem proof_of_solver_safety_wit_32 : solver_safety_wit_32 := by
+  unfold solver_safety_wit_32
   right
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   split_pures
   all_goals first
-    | exact proof_of_solver_safety_wit_31_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
-    | exact proof_of_solver_safety_wit_31_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+    | exact proof_of_solver_safety_wit_32_split_goal_1 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+    | exact proof_of_solver_safety_wit_32_split_goal_2 prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
 
 theorem proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1 := by
   intro prog cold_costs hot_costs n_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9

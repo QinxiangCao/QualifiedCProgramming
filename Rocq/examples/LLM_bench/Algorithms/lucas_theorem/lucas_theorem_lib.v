@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 From SumLib Require Import ZRange.
 Import ListNotations.
 Local Open Scope Z_scope.
@@ -91,10 +91,9 @@ Definition LucasProgress
       (result *
        LucasBinomialCoefficient current_upper current_lower) mod p.
 
-From Coq Require Import Lia Ring.
-From Coq Require Import Znumtheory PeanoNat Permutation Lia.
-From Coq Require Import Lia Arith.Factorial setoid_ring.ArithRing.
-From Coq Require Import ZArith.Znumtheory ZArith.Zquot.
+From Stdlib Require Import Lia Ring.
+From Stdlib Require Import Znumtheory PeanoNat Permutation Lia Factorial ArithRing.
+From Stdlib Require Import Znumtheory Zquot.
 Lemma lucas_range_product_zero__digit_product_progress :
   forall start,
     LucasRangeProduct start 0 = 1.

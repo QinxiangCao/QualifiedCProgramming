@@ -1,10 +1,6 @@
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Arith.PeanoNat.
-Require Import Coq.Arith.Wf_nat.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import List ZArith.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import PeanoNat Wf_nat Classical_Prop Psatz.
 Require Import SetsClass.SetsClass.
 Require Import ListLib.Base.Positional.
 From GraphLib Require Import graph_basic reachable_basic path.

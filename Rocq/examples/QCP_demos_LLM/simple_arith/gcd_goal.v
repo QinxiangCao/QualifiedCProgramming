@@ -2,6 +2,46 @@ From SimpleC.Verification Require Import VCPrelude.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Module Specs.
+Module gcd.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as x), (_ as y)) =>
+  (“ (INT_MIN < x) ”
+  &&  “ (INT_MIN < y) ”
+  &&  emp))
+  (fun '((_ as x), (_ as y)) retval =>
+  (“ (retval = (Zgcd (x) (y))) ”
+  &&  emp))
+  F.
+End gcd.
+Module abs.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun x =>
+  (“ (INT_MIN < x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (retval = (Zabs (x))) ”
+  &&  emp))
+  F.
+End abs.
+End Specs.
+
+Module FnPtrSpec.
+Module gcd.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gcd" ) ) Specs.gcd.default.
+End gcd.
+Module abs.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "abs" ) ) Specs.abs.default.
+End abs.
+End FnPtrSpec.
+
 (*----- Function gcd -----*)
 
 Definition gcd_safety_wit_1 :=

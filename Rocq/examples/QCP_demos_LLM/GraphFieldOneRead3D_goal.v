@@ -6,6 +6,28 @@ From SimpleC.Verification Require Import array3_strategy_proof.
 From SimpleC.Verification Require Import array2_strategy_goal.
 From SimpleC.Verification Require Import array2_strategy_proof.
 
+Module Specs.
+Module touch_graph_one_read.
+Definition default : naive_C_Rules.Spec ([ * struct "GraphBox"], void)%ctype :=
+  fun F =>
+ALL (cubes: (@list (@list (@list Z)))),
+HoareFun ([ * struct "GraphBox"], void)%ctype
+  (fun box =>
+  (“ (((@Zlength (@list (@list Z))) (cubes)) = 2) ”
+  &&  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )))
+  (fun box (_ : unit) =>
+  ((IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )))
+  F.
+End touch_graph_one_read.
+End Specs.
+
+Module FnPtrSpec.
+Module touch_graph_one_read.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "touch_graph_one_read" ) ) Specs.touch_graph_one_read.default.
+End touch_graph_one_read.
+End FnPtrSpec.
+
 (*----- Function touch_graph_one_read -----*)
 
 Definition touch_graph_one_read_safety_wit_1 :=

@@ -16,6 +16,9 @@ theorem proof_of_free_matrix_gmp_safety_wit_3 : SimpleC.EE.test_code_verify.free
 theorem proof_of_free_matrix_gmp_safety_wit_4 : SimpleC.EE.test_code_verify.free_matrix_gmp_goal.free_matrix_gmp_safety_wit_4 := by
   sorry
 
+theorem proof_of_free_matrix_gmp_safety_wit_5 : SimpleC.EE.test_code_verify.free_matrix_gmp_goal.free_matrix_gmp_safety_wit_5 := by
+  sorry
+
 theorem proof_of_free_matrix_gmp_partial_solve_wit_1 : SimpleC.EE.test_code_verify.free_matrix_gmp_goal.free_matrix_gmp_partial_solve_wit_1 := by
   sorry
 

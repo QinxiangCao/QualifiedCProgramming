@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Require Import GraphLib.graph_basic.
 Require Import GraphLib.reachable.vpath.
@@ -297,8 +296,7 @@ Definition GraphPre (n : Z) (e : list (Z * Z)) : Prop :=
 Definition Pre (n k : Z) (e : list (Z * Z)) : Prop :=
   1 <= k <= 1000000000 /\ GraphPre n e.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Lia Permutation.
 Lemma Zlength_filter_le__bounds_safety :
   forall {A : Type} (f : A -> bool) (xs : list A),
     Zlength (filter f xs) <= Zlength xs.

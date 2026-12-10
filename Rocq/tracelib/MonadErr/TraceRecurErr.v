@@ -1,6 +1,5 @@
 Require Import SetsClass.SetsClass.
-Require Import Coq.Lists.List.
-Require Import Coq.Logic.Classical_Prop.
+From Stdlib Require Import List Classical_Prop.
 Require Import TraceLib.TraceLogic.
 Require Import TraceLib.MonadErr.TraceBasicErr.
 Require Import TraceLib.MonadErr.CommonTacticsErr.

@@ -13,6 +13,12 @@ Proof. Admitted.
 Lemma proof_of_memchr_safety_wit_3 : memchr_safety_wit_3.
 Proof. Admitted.
 
+Lemma proof_of_memchr_safety_wit_4 : memchr_safety_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_memchr_entail_wit_2 : memchr_entail_wit_2.
+Proof. Admitted.
+
 Lemma proof_of_memchr_partial_solve_wit_1 : memchr_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -29,5 +35,8 @@ Lemma proof_of_strchr_safety_wit_4 : strchr_safety_wit_4.
 Proof. Admitted.
 
 Lemma proof_of_strchr_safety_wit_5 : strchr_safety_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_strchr_safety_wit_6 : strchr_safety_wit_6.
 Proof. Admitted.
 

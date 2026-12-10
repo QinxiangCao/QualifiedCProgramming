@@ -185,13 +185,28 @@ forall (PreH1 : (k > cover)) (PreH2 : ((Znth k bits (0 : Int)) = 49)) (PreH3 : (
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "k" ) )) # Int |-> (k))
   ** ((( &( "cover" ) )) # Int |-> (cover))
+  ** ((( &( "cnt" ) )) # Int64 |-> (cnt))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_9 : Prop :=
+  forall (bits : (List Int)) (s : Int) (n : Int) (base : Int) (row_total : Int) (i : Int) (k : Int) (cover : Int) (cnt : Int) (total : Int) ,
+forall (PreH1 : (k > cover)) (PreH2 : ((Znth k bits (0 : Int)) = 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Int) (bits)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1) <= cover)) (PreH13 : (cover <= (k + 1))) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt <= (k - i))) (PreH16 : ((0 : Int) <= base)) (PreH17 : (base <= ((i * n) * n))) (PreH18 : ((0 : Int) <= row_total)) (PreH19 : (row_total <= ((k - i) * n))) (PreH20 : (total = (base + row_total))) (PreH21 : (CompletedRows bits i base)) (PreH22 : (CurrentRow bits i k row_total)) (PreH23 : (PrefixCoverSummary bits i k cover cnt)) ,
+  (charArray.full s n bits)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "cover" ) )) # Int |-> (cover))
   ** ((( &( "cnt" ) )) # Int64 |-> ((cnt + 1)))
   ** ((( &( "total" ) )) # Int64 |-> (total))
 |--
   “ ((k + 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 2)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (bits : (List Int)) (s : Int) (n : Int) (base : Int) (row_total : Int) (i : Int) (k : Int) (cover : Int) (cnt : Int) (total : Int) ,
 forall (PreH1 : (k > cover)) (PreH2 : ((Znth k bits (0 : Int)) = 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Int) (bits)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1) <= cover)) (PreH13 : (cover <= (k + 1))) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt <= (k - i))) (PreH16 : ((0 : Int) <= base)) (PreH17 : (base <= ((i * n) * n))) (PreH18 : ((0 : Int) <= row_total)) (PreH19 : (row_total <= ((k - i) * n))) (PreH20 : (total = (base + row_total))) (PreH21 : (CompletedRows bits i base)) (PreH22 : (CurrentRow bits i k row_total)) (PreH23 : (PrefixCoverSummary bits i k cover cnt)) ,
   (charArray.full s n bits)
@@ -206,7 +221,7 @@ forall (PreH1 : (k > cover)) (PreH2 : ((Znth k bits (0 : Int)) = 49)) (PreH3 : (
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (bits : (List Int)) (s : Int) (n : Int) (base : Int) (row_total : Int) (i : Int) (k : Int) (cover : Int) (cnt : Int) (total : Int) ,
 forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) (cnt + 1))) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits (0 : Int)) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Int) (bits)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1) <= cover)) (PreH14 : (cover <= (k + 1))) (PreH15 : ((0 : Int) <= cnt)) (PreH16 : (cnt <= (k - i))) (PreH17 : ((0 : Int) <= base)) (PreH18 : (base <= ((i * n) * n))) (PreH19 : ((0 : Int) <= row_total)) (PreH20 : (row_total <= ((k - i) * n))) (PreH21 : (total = (base + row_total))) (PreH22 : (CompletedRows bits i base)) (PreH23 : (CurrentRow bits i k row_total)) (PreH24 : (PrefixCoverSummary bits i k cover cnt)) ,
   ((( &( "cnt" ) )) # Int64 |-> ((cnt + 1)))
@@ -221,24 +236,9 @@ forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) (cnt + 1))) (PreH2
   “ ((total + (cnt + 1)) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (total + (cnt + 1))) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
-  forall (bits : (List Int)) (s : Int) (n : Int) (base : Int) (row_total : Int) (i : Int) (k : Int) (cover : Int) (cnt : Int) (total : Int) ,
-forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) cnt)) (PreH2 : ((Znth k bits (0 : Int)) ≠ 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Int) (bits)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1) <= cover)) (PreH13 : (cover <= (k + 1))) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt <= (k - i))) (PreH16 : ((0 : Int) <= base)) (PreH17 : (base <= ((i * n) * n))) (PreH18 : ((0 : Int) <= row_total)) (PreH19 : (row_total <= ((k - i) * n))) (PreH20 : (total = (base + row_total))) (PreH21 : (CompletedRows bits i base)) (PreH22 : (CurrentRow bits i k row_total)) (PreH23 : (PrefixCoverSummary bits i k cover cnt)) ,
-  ((( &( "cnt" ) )) # Int64 |-> (cnt))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (charArray.full s n bits)
-  ** ((( &( "s" ) )) # Ptr |-> (s))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "cover" ) )) # Int |-> (cover))
-  ** ((( &( "total" ) )) # Int64 |-> (total))
-|--
-  “ ((total + cnt) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (total + cnt)) ”
-
 noncomputable def solver_safety_wit_12 : Prop :=
   forall (bits : (List Int)) (s : Int) (n : Int) (base : Int) (row_total : Int) (i : Int) (k : Int) (cover : Int) (cnt : Int) (total : Int) ,
-forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) cnt)) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits (0 : Int)) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Int) (bits)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1) <= cover)) (PreH14 : (cover <= (k + 1))) (PreH15 : ((0 : Int) <= cnt)) (PreH16 : (cnt <= (k - i))) (PreH17 : ((0 : Int) <= base)) (PreH18 : (base <= ((i * n) * n))) (PreH19 : ((0 : Int) <= row_total)) (PreH20 : (row_total <= ((k - i) * n))) (PreH21 : (total = (base + row_total))) (PreH22 : (CompletedRows bits i base)) (PreH23 : (CurrentRow bits i k row_total)) (PreH24 : (PrefixCoverSummary bits i k cover cnt)) ,
+forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) cnt)) (PreH2 : ((Znth k bits (0 : Int)) ≠ 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Int) (bits)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1) <= cover)) (PreH13 : (cover <= (k + 1))) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt <= (k - i))) (PreH16 : ((0 : Int) <= base)) (PreH17 : (base <= ((i * n) * n))) (PreH18 : ((0 : Int) <= row_total)) (PreH19 : (row_total <= ((k - i) * n))) (PreH20 : (total = (base + row_total))) (PreH21 : (CompletedRows bits i base)) (PreH22 : (CurrentRow bits i k row_total)) (PreH23 : (PrefixCoverSummary bits i k cover cnt)) ,
   ((( &( "cnt" ) )) # Int64 |-> (cnt))
   ** ((( &( "k" ) )) # Int |-> (k))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -253,6 +253,21 @@ forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) cnt)) (PreH2 : (k 
 
 noncomputable def solver_safety_wit_13 : Prop :=
   forall (bits : (List Int)) (s : Int) (n : Int) (base : Int) (row_total : Int) (i : Int) (k : Int) (cover : Int) (cnt : Int) (total : Int) ,
+forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) cnt)) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits (0 : Int)) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Int) (bits)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1) <= cover)) (PreH14 : (cover <= (k + 1))) (PreH15 : ((0 : Int) <= cnt)) (PreH16 : (cnt <= (k - i))) (PreH17 : ((0 : Int) <= base)) (PreH18 : (base <= ((i * n) * n))) (PreH19 : ((0 : Int) <= row_total)) (PreH20 : (row_total <= ((k - i) * n))) (PreH21 : (total = (base + row_total))) (PreH22 : (CompletedRows bits i base)) (PreH23 : (CurrentRow bits i k row_total)) (PreH24 : (PrefixCoverSummary bits i k cover cnt)) ,
+  ((( &( "cnt" ) )) # Int64 |-> (cnt))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray.full s n bits)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "cover" ) )) # Int |-> (cover))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+|--
+  “ ((total + cnt) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (total + cnt)) ”
+
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (bits : (List Int)) (s : Int) (n : Int) (base : Int) (row_total : Int) (i : Int) (k : Int) (cover : Int) (cnt : Int) (total : Int) ,
 forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) (cnt + 1))) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits (0 : Int)) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Int) (bits)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1) <= cover)) (PreH14 : (cover <= (k + 1))) (PreH15 : ((0 : Int) <= cnt)) (PreH16 : (cnt <= (k - i))) (PreH17 : ((0 : Int) <= base)) (PreH18 : (base <= ((i * n) * n))) (PreH19 : ((0 : Int) <= row_total)) (PreH20 : (row_total <= ((k - i) * n))) (PreH21 : (total = (base + row_total))) (PreH22 : (CompletedRows bits i base)) (PreH23 : (CurrentRow bits i k row_total)) (PreH24 : (PrefixCoverSummary bits i k cover cnt)) ,
   ((( &( "cnt" ) )) # Int64 |-> ((cnt + 1)))
   ** ((( &( "k" ) )) # Int |-> (k))
@@ -266,7 +281,22 @@ forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) (cnt + 1))) (PreH2
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
+  forall (bits : (List Int)) (s : Int) (n : Int) (base : Int) (row_total : Int) (i : Int) (k : Int) (cover : Int) (cnt : Int) (total : Int) ,
+forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) (cnt + 1))) (PreH2 : (k > cover)) (PreH3 : ((Znth k bits (0 : Int)) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Int) (bits)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1) <= cover)) (PreH14 : (cover <= (k + 1))) (PreH15 : ((0 : Int) <= cnt)) (PreH16 : (cnt <= (k - i))) (PreH17 : ((0 : Int) <= base)) (PreH18 : (base <= ((i * n) * n))) (PreH19 : ((0 : Int) <= row_total)) (PreH20 : (row_total <= ((k - i) * n))) (PreH21 : (total = (base + row_total))) (PreH22 : (CompletedRows bits i base)) (PreH23 : (CurrentRow bits i k row_total)) (PreH24 : (PrefixCoverSummary bits i k cover cnt)) ,
+  ((( &( "cnt" ) )) # Int64 |-> ((cnt + 1)))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray.full s n bits)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "cover" ) )) # Int |-> ((k + 2)))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + (cnt + 1))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (bits : (List Int)) (s : Int) (n : Int) (base : Int) (row_total : Int) (i : Int) (k : Int) (cover : Int) (cnt : Int) (total : Int) ,
 forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) cnt)) (PreH2 : ((Znth k bits (0 : Int)) ≠ 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Int) (bits)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1) <= cover)) (PreH13 : (cover <= (k + 1))) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt <= (k - i))) (PreH16 : ((0 : Int) <= base)) (PreH17 : (base <= ((i * n) * n))) (PreH18 : ((0 : Int) <= row_total)) (PreH19 : (row_total <= ((k - i) * n))) (PreH20 : (total = (base + row_total))) (PreH21 : (CompletedRows bits i base)) (PreH22 : (CurrentRow bits i k row_total)) (PreH23 : (PrefixCoverSummary bits i k cover cnt)) ,
   ((( &( "cnt" ) )) # Int64 |-> (cnt))
@@ -281,7 +311,22 @@ forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) cnt)) (PreH2 : ((Z
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
+  forall (bits : (List Int)) (s : Int) (n : Int) (base : Int) (row_total : Int) (i : Int) (k : Int) (cover : Int) (cnt : Int) (total : Int) ,
+forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) cnt)) (PreH2 : ((Znth k bits (0 : Int)) ≠ 49)) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Int) (bits)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (i <= k)) (PreH11 : (k <= n)) (PreH12 : ((i - 1) <= cover)) (PreH13 : (cover <= (k + 1))) (PreH14 : ((0 : Int) <= cnt)) (PreH15 : (cnt <= (k - i))) (PreH16 : ((0 : Int) <= base)) (PreH17 : (base <= ((i * n) * n))) (PreH18 : ((0 : Int) <= row_total)) (PreH19 : (row_total <= ((k - i) * n))) (PreH20 : (total = (base + row_total))) (PreH21 : (CompletedRows bits i base)) (PreH22 : (CurrentRow bits i k row_total)) (PreH23 : (PrefixCoverSummary bits i k cover cnt)) ,
+  ((( &( "cnt" ) )) # Int64 |-> (cnt))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray.full s n bits)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "cover" ) )) # Int |-> (cover))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + cnt)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (bits : (List Int)) (s : Int) (n : Int) (base : Int) (row_total : Int) (i : Int) (k : Int) (cover : Int) (cnt : Int) (total : Int) ,
 forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) cnt)) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits (0 : Int)) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Int) (bits)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1) <= cover)) (PreH14 : (cover <= (k + 1))) (PreH15 : ((0 : Int) <= cnt)) (PreH16 : (cnt <= (k - i))) (PreH17 : ((0 : Int) <= base)) (PreH18 : (base <= ((i * n) * n))) (PreH19 : ((0 : Int) <= row_total)) (PreH20 : (row_total <= ((k - i) * n))) (PreH21 : (total = (base + row_total))) (PreH22 : (CompletedRows bits i base)) (PreH23 : (CurrentRow bits i k row_total)) (PreH24 : (PrefixCoverSummary bits i k cover cnt)) ,
   ((( &( "cnt" ) )) # Int64 |-> (cnt))
@@ -296,7 +341,22 @@ forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) cnt)) (PreH2 : (k 
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (bits : (List Int)) (s : Int) (n : Int) (base : Int) (row_total : Int) (i : Int) (k : Int) (cover : Int) (cnt : Int) (total : Int) ,
+forall (PreH1 : (FValue ((@sublist Int) (i) ((k + 1)) (bits)) cnt)) (PreH2 : (k <= cover)) (PreH3 : ((Znth k bits (0 : Int)) = 49)) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Int) (bits)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (i <= k)) (PreH12 : (k <= n)) (PreH13 : ((i - 1) <= cover)) (PreH14 : (cover <= (k + 1))) (PreH15 : ((0 : Int) <= cnt)) (PreH16 : (cnt <= (k - i))) (PreH17 : ((0 : Int) <= base)) (PreH18 : (base <= ((i * n) * n))) (PreH19 : ((0 : Int) <= row_total)) (PreH20 : (row_total <= ((k - i) * n))) (PreH21 : (total = (base + row_total))) (PreH22 : (CompletedRows bits i base)) (PreH23 : (CurrentRow bits i k row_total)) (PreH24 : (PrefixCoverSummary bits i k cover cnt)) ,
+  ((( &( "cnt" ) )) # Int64 |-> (cnt))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray.full s n bits)
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "cover" ) )) # Int |-> (cover))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + cnt)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (bits : (List Int)) (s : Int) (n : Int) (base : Int) (row_total : Int) (i : Int) (k : Int) (cover : Int) (cnt : Int) (total : Int) ,
 forall (PreH1 : (k >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (bits)))) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (i <= k)) (PreH9 : (k <= n)) (PreH10 : ((i - 1) <= cover)) (PreH11 : (cover <= (k + 1))) (PreH12 : ((0 : Int) <= cnt)) (PreH13 : (cnt <= (k - i))) (PreH14 : ((0 : Int) <= base)) (PreH15 : (base <= ((i * n) * n))) (PreH16 : ((0 : Int) <= row_total)) (PreH17 : (row_total <= ((k - i) * n))) (PreH18 : (total = (base + row_total))) (PreH19 : (CompletedRows bits i base)) (PreH20 : (CurrentRow bits i k row_total)) (PreH21 : (PrefixCoverSummary bits i k cover cnt)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -307,6 +367,18 @@ forall (PreH1 : (k >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (bits : (List Int)) (s : Int) (n : Int) (base : Int) (row_total : Int) (i : Int) (k : Int) (cover : Int) (cnt : Int) (total : Int) ,
+forall (PreH1 : (k >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (bits)))) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j bits (0 : Int)) = 48) ∨ ((Znth j bits (0 : Int)) = 49)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (i <= k)) (PreH9 : (k <= n)) (PreH10 : ((i - 1) <= cover)) (PreH11 : (cover <= (k + 1))) (PreH12 : ((0 : Int) <= cnt)) (PreH13 : (cnt <= (k - i))) (PreH14 : ((0 : Int) <= base)) (PreH15 : (base <= ((i * n) * n))) (PreH16 : ((0 : Int) <= row_total)) (PreH17 : (row_total <= ((k - i) * n))) (PreH18 : (total = (base + row_total))) (PreH19 : (CompletedRows bits i base)) (PreH20 : (CurrentRow bits i k row_total)) (PreH21 : (PrefixCoverSummary bits i k cover cnt)) ,
+  ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+  ** (charArray.full s n bits)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -843,6 +915,11 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_14 : solver_safety_wit_14
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2

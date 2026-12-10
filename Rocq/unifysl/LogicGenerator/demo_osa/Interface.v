@@ -1,8 +1,7 @@
-Require Import Coq.Numbers.BinNums.
-Require Import Coq.PArith.BinPosDef.
+From Corelib Require Import BinNums.
+From Stdlib Require Import BinPosDef.
 Require Import Logic.lib.PTree.
-Require Import Coq.Sets.Ensembles.
-Require Import Coq.Lists.List.
+From Stdlib Require Import Ensembles List.
 Import ListNotations.
 
 Module Type LanguageSig.

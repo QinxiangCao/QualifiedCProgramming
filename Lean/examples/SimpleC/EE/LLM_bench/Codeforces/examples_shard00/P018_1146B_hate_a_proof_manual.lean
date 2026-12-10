@@ -35,7 +35,7 @@ private theorem keep_written_prefix (out n m capacity : Int) (xs ys : List Int)
   rw [he]
   entailer!
 
-private noncomputable def canonical_solver_safety_wit_9 : Prop :=
+private noncomputable def canonical_solver_safety_wit_12 : Prop :=
   (
 forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (i : Int) (k : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 : (1 <= ((@Zlength Int) (given_data)))) (PreH4 : (((@Zlength Int) (given_data)) <= 100000)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= i)) (PreH10 : (k = ((@Zlength Int) (filtered)))) (PreH11 : (FilteredPrefix given_data i filtered)) (PreH12 : ((Z.land k 1) = (0 : Int))) ,
@@ -73,9 +73,9 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 :
   “ ((INT_MIN) <= (n - (Z.quot k 2))) ”
 )
 
-theorem proof_of_solver_safety_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_safety_wit_9 := by
-  change canonical_solver_safety_wit_9
-  unfold canonical_solver_safety_wit_9
+theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_goal.solver_safety_wit_12 := by
+  change canonical_solver_safety_wit_12
+  unfold canonical_solver_safety_wit_12
   right
   intro given_data given out filtered n i k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 state hh
   have hp := even_quot_half k PreH8 PreH12

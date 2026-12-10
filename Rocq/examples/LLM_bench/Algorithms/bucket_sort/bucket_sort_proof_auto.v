@@ -52,13 +52,16 @@ Proof. Admitted.
 Lemma proof_of_sort_safety_wit_16 : sort_safety_wit_16.
 Proof. Admitted.
 
+Lemma proof_of_sort_safety_wit_17 : sort_safety_wit_17.
+Proof. Admitted.
+
 Lemma proof_of_sort_safety_wit_18 : sort_safety_wit_18.
 Proof. Admitted.
 
 Lemma proof_of_sort_safety_wit_19 : sort_safety_wit_19.
 Proof. Admitted.
 
-Lemma proof_of_sort_safety_wit_20 : sort_safety_wit_20.
+Lemma proof_of_sort_safety_wit_21 : sort_safety_wit_21.
 Proof. Admitted.
 
 Lemma proof_of_sort_safety_wit_22 : sort_safety_wit_22.
@@ -71,9 +74,6 @@ Lemma proof_of_sort_safety_wit_24 : sort_safety_wit_24.
 Proof. Admitted.
 
 Lemma proof_of_sort_safety_wit_25 : sort_safety_wit_25.
-Proof. Admitted.
-
-Lemma proof_of_sort_safety_wit_26 : sort_safety_wit_26.
 Proof. Admitted.
 
 Lemma proof_of_sort_safety_wit_27 : sort_safety_wit_27.
@@ -104,6 +104,33 @@ Lemma proof_of_sort_safety_wit_35 : sort_safety_wit_35.
 Proof. Admitted.
 
 Lemma proof_of_sort_safety_wit_36 : sort_safety_wit_36.
+Proof. Admitted.
+
+Lemma proof_of_sort_safety_wit_37 : sort_safety_wit_37.
+Proof. Admitted.
+
+Lemma proof_of_sort_safety_wit_38 : sort_safety_wit_38.
+Proof. Admitted.
+
+Lemma proof_of_sort_safety_wit_39 : sort_safety_wit_39.
+Proof. Admitted.
+
+Lemma proof_of_sort_safety_wit_40 : sort_safety_wit_40.
+Proof. Admitted.
+
+Lemma proof_of_sort_safety_wit_41 : sort_safety_wit_41.
+Proof. Admitted.
+
+Lemma proof_of_sort_safety_wit_42 : sort_safety_wit_42.
+Proof. Admitted.
+
+Lemma proof_of_sort_safety_wit_43 : sort_safety_wit_43.
+Proof. Admitted.
+
+Lemma proof_of_sort_safety_wit_44 : sort_safety_wit_44.
+Proof. Admitted.
+
+Lemma proof_of_sort_safety_wit_45 : sort_safety_wit_45.
 Proof. Admitted.
 
 Lemma proof_of_sort_partial_solve_wit_1 : sort_partial_solve_wit_1.

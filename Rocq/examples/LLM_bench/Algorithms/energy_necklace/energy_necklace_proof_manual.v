@@ -42,28 +42,28 @@ Ltac energy_math :=
   end].
 
 (* Current generated split goals; the witnesses below use the whole-goal route. *)
-Lemma proof_of_energyNecklace_safety_wit_25_split_goal_1 : energyNecklace_safety_wit_25_split_goal_1.
+Lemma proof_of_energyNecklace_safety_wit_28_split_goal_1 : energyNecklace_safety_wit_28_split_goal_1.
 Proof. Abort.
 
-Lemma proof_of_energyNecklace_safety_wit_25_split_goal_2 : energyNecklace_safety_wit_25_split_goal_2.
+Lemma proof_of_energyNecklace_safety_wit_28_split_goal_2 : energyNecklace_safety_wit_28_split_goal_2.
 Proof. Abort.
 
-Lemma proof_of_energyNecklace_safety_wit_27_split_goal_1 : energyNecklace_safety_wit_27_split_goal_1.
+Lemma proof_of_energyNecklace_safety_wit_30_split_goal_1 : energyNecklace_safety_wit_30_split_goal_1.
 Proof. Abort.
 
-Lemma proof_of_energyNecklace_safety_wit_27_split_goal_2 : energyNecklace_safety_wit_27_split_goal_2.
+Lemma proof_of_energyNecklace_safety_wit_30_split_goal_2 : energyNecklace_safety_wit_30_split_goal_2.
 Proof. Abort.
 
-Lemma proof_of_energyNecklace_safety_wit_31_split_goal_1 : energyNecklace_safety_wit_31_split_goal_1.
+Lemma proof_of_energyNecklace_safety_wit_34_split_goal_1 : energyNecklace_safety_wit_34_split_goal_1.
 Proof. Abort.
 
-Lemma proof_of_energyNecklace_safety_wit_31_split_goal_2 : energyNecklace_safety_wit_31_split_goal_2.
+Lemma proof_of_energyNecklace_safety_wit_34_split_goal_2 : energyNecklace_safety_wit_34_split_goal_2.
 Proof. Abort.
 
-Lemma proof_of_energyNecklace_safety_wit_32_split_goal_1 : energyNecklace_safety_wit_32_split_goal_1.
+Lemma proof_of_energyNecklace_safety_wit_35_split_goal_1 : energyNecklace_safety_wit_35_split_goal_1.
 Proof. Abort.
 
-Lemma proof_of_energyNecklace_safety_wit_32_split_goal_2 : energyNecklace_safety_wit_32_split_goal_2.
+Lemma proof_of_energyNecklace_safety_wit_35_split_goal_2 : energyNecklace_safety_wit_35_split_goal_2.
 Proof. Abort.
 
 Lemma proof_of_energyNecklace_entail_wit_1_split_goal_1 : energyNecklace_entail_wit_1_split_goal_1.
@@ -199,7 +199,7 @@ Proof. Abort.
 Lemma proof_of_energyNecklace_entail_wit_22_split_goal_spatial : energyNecklace_entail_wit_22_split_goal_spatial.
 Proof. Abort.
 
-Lemma proof_of_energyNecklace_safety_wit_25 : energyNecklace_safety_wit_25.
+Lemma proof_of_energyNecklace_safety_wit_28 : energyNecklace_safety_wit_28.
 Proof.
   LLM_pre_process ltac:(assumption).
   assert (Hcontext30 : ((((0 <= total /\ width = total /\ Zlength vals_l = total /\ Zlength dp_l = total *
@@ -222,7 +222,7 @@ Proof.
 
 Qed.
 
-Lemma proof_of_energyNecklace_safety_wit_27 : energyNecklace_safety_wit_27.
+Lemma proof_of_energyNecklace_safety_wit_30 : energyNecklace_safety_wit_30.
 Proof.
   LLM_pre_process ltac:(assumption).
   assert (Hcontext30 : ((((0 <= total /\ width = total /\ Zlength vals_l = total /\ Zlength dp_l = total *
@@ -246,7 +246,7 @@ Proof.
 
 Qed.
 
-Lemma proof_of_energyNecklace_safety_wit_31 : energyNecklace_safety_wit_31.
+Lemma proof_of_energyNecklace_safety_wit_34 : energyNecklace_safety_wit_34.
 Proof.
   LLM_pre_process ltac:(assumption).
   assert (Hcontext30 : ((((0 <= total /\ width = total /\ Zlength vals_l = total /\ Zlength dp_l = total *
@@ -269,7 +269,7 @@ Proof.
 
 Qed.
 
-Lemma proof_of_energyNecklace_safety_wit_32 : energyNecklace_safety_wit_32.
+Lemma proof_of_energyNecklace_safety_wit_35 : energyNecklace_safety_wit_35.
 Proof.
   LLM_pre_process ltac:(assumption).
   assert (Hcontext30 : ((((0 <= total /\ width = total /\ Zlength vals_l = total /\ Zlength dp_l = total *

@@ -1,6 +1,5 @@
 (* COQ-HEAD *)
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import ZArith Psatz.
 Local Open Scope Z.
 (* /COQ-HEAD *)
 

@@ -34,7 +34,7 @@ private theorem clear_choir_buffer (p n:Int) (xs:List Int) (hn:0≤n ∧ n≤100
   exact naive_C_Rules.toContext.derivable1_trans _ _ _
     (naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ forget (fun _ hh=>hh)) merge
 
-private noncomputable def canonical_choir_singing_safety_wit_9 : Prop :=
+private noncomputable def canonical_choir_singing_safety_wit_10 : Prop :=
 (
 forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH2 : (j >= (0 : Int))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((-1) <= j)) (PreH9 : (j < i)) (PreH10 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH11 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
@@ -68,9 +68,9 @@ forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH
   “ ((INT_MIN) <= ((Znth j left_values (0 : Int)) + 1)) ”
 )
 
-theorem proof_of_choir_singing_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_9 := by
-  change canonical_choir_singing_safety_wit_9
-  unfold canonical_choir_singing_safety_wit_9
+theorem proof_of_choir_singing_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_10 := by
+  change canonical_choir_singing_safety_wit_10
+  unfold canonical_choir_singing_safety_wit_10
   left
   intro heights nums numsSize left_values right_values i j H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
@@ -81,7 +81,7 @@ theorem proof_of_choir_singing_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.ch
   all_goals norm_num only[Int.sub_zero,INT_MAX,INT_MIN]
   all_goals omega
 
-private noncomputable def canonical_choir_singing_safety_wit_11 : Prop :=
+private noncomputable def canonical_choir_singing_safety_wit_12 : Prop :=
 (
 forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) > (Znth i left_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j >= (0 : Int))) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((-1) <= j)) (PreH10 : (j < i)) (PreH11 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH12 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
@@ -115,9 +115,9 @@ forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) > (Znth i left_values (0 :
   “ ((INT_MIN) <= ((Znth j left_values (0 : Int)) + 1)) ”
 )
 
-theorem proof_of_choir_singing_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_11 := by
-  change canonical_choir_singing_safety_wit_11
-  unfold canonical_choir_singing_safety_wit_11
+theorem proof_of_choir_singing_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_12 := by
+  change canonical_choir_singing_safety_wit_12
+  unfold canonical_choir_singing_safety_wit_12
   left
   intro heights nums numsSize left_values right_values i j H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
@@ -128,7 +128,7 @@ theorem proof_of_choir_singing_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.c
   all_goals norm_num only[Int.sub_zero,INT_MAX,INT_MIN]
   all_goals omega
 
-private noncomputable def canonical_choir_singing_safety_wit_22 : Prop :=
+private noncomputable def canonical_choir_singing_safety_wit_27 : Prop :=
 (
 forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH2 : (j < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((i + 1) <= j)) (PreH9 : (j <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirRightInnerProgress heights right_values i j)) ,
@@ -162,9 +162,9 @@ forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH
   “ ((INT_MIN) <= ((Znth j right_values (0 : Int)) + 1)) ”
 )
 
-theorem proof_of_choir_singing_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_22 := by
-  change canonical_choir_singing_safety_wit_22
-  unfold canonical_choir_singing_safety_wit_22
+theorem proof_of_choir_singing_safety_wit_27 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_27 := by
+  change canonical_choir_singing_safety_wit_27
+  unfold canonical_choir_singing_safety_wit_27
   left
   intro heights nums numsSize left_values right_values i j H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
@@ -175,7 +175,7 @@ theorem proof_of_choir_singing_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.c
   all_goals norm_num only[Int.sub_zero,INT_MAX,INT_MIN]
   all_goals omega
 
-private noncomputable def canonical_choir_singing_safety_wit_24 : Prop :=
+private noncomputable def canonical_choir_singing_safety_wit_29 : Prop :=
 (
 forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) > (Znth i right_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j < numsSize)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((i + 1) <= j)) (PreH10 : (j <= numsSize)) (PreH11 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH12 : (ChoirRightInnerProgress heights right_values i j)) ,
@@ -209,9 +209,9 @@ forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) > (Znth i right_values (0
   “ ((INT_MIN) <= ((Znth j right_values (0 : Int)) + 1)) ”
 )
 
-theorem proof_of_choir_singing_safety_wit_24 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_24 := by
-  change canonical_choir_singing_safety_wit_24
-  unfold canonical_choir_singing_safety_wit_24
+theorem proof_of_choir_singing_safety_wit_29 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_29 := by
+  change canonical_choir_singing_safety_wit_29
+  unfold canonical_choir_singing_safety_wit_29
   left
   intro heights nums numsSize left_values right_values i j H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
@@ -222,7 +222,7 @@ theorem proof_of_choir_singing_safety_wit_24 : SimpleC.EE.LLM_bench.Algorithms.c
   all_goals norm_num only[Int.sub_zero,INT_MAX,INT_MIN]
   all_goals omega
 
-private noncomputable def canonical_choir_singing_safety_wit_32 : Prop :=
+private noncomputable def canonical_choir_singing_safety_wit_41 : Prop :=
 (
 forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (k < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= numsSize)) (PreH7 : ((0 : Int) <= max_choir)) (PreH8 : (max_choir <= numsSize)) (PreH9 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH10 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH11 : (ChoirBestPrefix heights k max_choir)) ,
@@ -256,9 +256,9 @@ forall (PreH1 : (k < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 
   “ ((INT_MIN) <= ((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int)))) ”
 )
 
-theorem proof_of_choir_singing_safety_wit_32 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_32 := by
-  change canonical_choir_singing_safety_wit_32
-  unfold canonical_choir_singing_safety_wit_32
+theorem proof_of_choir_singing_safety_wit_41 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_41 := by
+  change canonical_choir_singing_safety_wit_41
+  unfold canonical_choir_singing_safety_wit_41
   left
   intro heights nums numsSize left_values right_values k max_choir H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
@@ -270,7 +270,7 @@ theorem proof_of_choir_singing_safety_wit_32 : SimpleC.EE.LLM_bench.Algorithms.c
   all_goals norm_num only[Int.sub_zero,INT_MAX,INT_MIN]
   all_goals omega
 
-private noncomputable def canonical_choir_singing_safety_wit_33 : Prop :=
+private noncomputable def canonical_choir_singing_safety_wit_42 : Prop :=
 (
 forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) > max_choir)) (PreH2 : (k < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= numsSize)) (PreH8 : ((0 : Int) <= max_choir)) (PreH9 : (max_choir <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH12 : (ChoirBestPrefix heights k max_choir)) ,
@@ -304,9 +304,9 @@ forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int
   “ ((INT_MIN) <= (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) - 1)) ”
 )
 
-theorem proof_of_choir_singing_safety_wit_33 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_33 := by
-  change canonical_choir_singing_safety_wit_33
-  unfold canonical_choir_singing_safety_wit_33
+theorem proof_of_choir_singing_safety_wit_42 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_42 := by
+  change canonical_choir_singing_safety_wit_42
+  unfold canonical_choir_singing_safety_wit_42
   left
   intro heights nums numsSize left_values right_values k max_choir H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
@@ -318,7 +318,7 @@ theorem proof_of_choir_singing_safety_wit_33 : SimpleC.EE.LLM_bench.Algorithms.c
   all_goals norm_num only[Int.sub_zero,INT_MAX,INT_MIN]
   all_goals omega
 
-private noncomputable def canonical_choir_singing_safety_wit_34 : Prop :=
+private noncomputable def canonical_choir_singing_safety_wit_43 : Prop :=
 (
 forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) > max_choir)) (PreH2 : (k < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= numsSize)) (PreH8 : ((0 : Int) <= max_choir)) (PreH9 : (max_choir <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH12 : (ChoirBestPrefix heights k max_choir)) ,
@@ -352,9 +352,9 @@ forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int
   “ ((INT_MIN) <= ((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int)))) ”
 )
 
-theorem proof_of_choir_singing_safety_wit_34 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_34 := by
-  change canonical_choir_singing_safety_wit_34
-  unfold canonical_choir_singing_safety_wit_34
+theorem proof_of_choir_singing_safety_wit_43 : SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_goal.choir_singing_safety_wit_43 := by
+  change canonical_choir_singing_safety_wit_43
+  unfold canonical_choir_singing_safety_wit_43
   left
   intro heights nums numsSize left_values right_values k max_choir H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12

@@ -344,6 +344,22 @@ forall (PreH1 : ((Znth left l (0 : Int)) < (Znth right l (0 : Int)))) (PreH2 : (
 
 noncomputable def maxAreaLinear_safety_wit_13 : Prop :=
   forall (l : (List Int)) (height : Int) (heightSize : Int) (left : Int) (right : Int) (width : Int) (shorterHeight : Int) (area : Int) (maximumArea : Int) ,
+forall (PreH1 : ((Znth left l (0 : Int)) < (Znth right l (0 : Int)))) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = heightSize)) (PreH5 : ((0 : Int) <= left)) (PreH6 : (left < right)) (PreH7 : (right < heightSize)) (PreH8 : (width = (right - left))) (PreH9 : (1 <= width)) (PreH10 : (width <= 99999)) (PreH11 : (shorterHeight = (LinearContainerHeight (l) (left) (right)))) (PreH12 : ((0 : Int) <= shorterHeight)) (PreH13 : (shorterHeight <= 10000)) (PreH14 : (area = (LinearContainerArea (l) (left) (right)))) (PreH15 : ((0 : Int) <= area)) (PreH16 : (area <= maximumArea)) (PreH17 : ((0 : Int) <= maximumArea)) (PreH18 : (maximumArea <= 999990000)) (PreH19 : (LinearContainerTwoPointerInvariant l left right maximumArea)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full height heightSize l)
+  ** ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "width" ) )) # Int |-> (width))
+  ** ((( &( "shorterHeight" ) )) # Int |-> (shorterHeight))
+  ** ((( &( "area" ) )) # Int |-> (area))
+  ** ((( &( "maximumArea" ) )) # Int |-> (maximumArea))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def maxAreaLinear_safety_wit_14 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (left : Int) (right : Int) (width : Int) (shorterHeight : Int) (area : Int) (maximumArea : Int) ,
 forall (PreH1 : ((Znth left l (0 : Int)) >= (Znth right l (0 : Int)))) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = heightSize)) (PreH5 : ((0 : Int) <= left)) (PreH6 : (left < right)) (PreH7 : (right < heightSize)) (PreH8 : (width = (right - left))) (PreH9 : (1 <= width)) (PreH10 : (width <= 99999)) (PreH11 : (shorterHeight = (LinearContainerHeight (l) (left) (right)))) (PreH12 : ((0 : Int) <= shorterHeight)) (PreH13 : (shorterHeight <= 10000)) (PreH14 : (area = (LinearContainerArea (l) (left) (right)))) (PreH15 : ((0 : Int) <= area)) (PreH16 : (area <= maximumArea)) (PreH17 : ((0 : Int) <= maximumArea)) (PreH18 : (maximumArea <= 999990000)) (PreH19 : (LinearContainerTwoPointerInvariant l left right maximumArea)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
   (intArray.full height heightSize l)
   ** ((( &( "height" ) )) # Ptr |-> (height))
@@ -357,6 +373,22 @@ forall (PreH1 : ((Znth left l (0 : Int)) >= (Znth right l (0 : Int)))) (PreH2 : 
 |--
   “ ((right - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (right - 1)) ”
+
+noncomputable def maxAreaLinear_safety_wit_15 : Prop :=
+  forall (l : (List Int)) (height : Int) (heightSize : Int) (left : Int) (right : Int) (width : Int) (shorterHeight : Int) (area : Int) (maximumArea : Int) ,
+forall (PreH1 : ((Znth left l (0 : Int)) >= (Znth right l (0 : Int)))) (PreH2 : (2 <= heightSize)) (PreH3 : (heightSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = heightSize)) (PreH5 : ((0 : Int) <= left)) (PreH6 : (left < right)) (PreH7 : (right < heightSize)) (PreH8 : (width = (right - left))) (PreH9 : (1 <= width)) (PreH10 : (width <= 99999)) (PreH11 : (shorterHeight = (LinearContainerHeight (l) (left) (right)))) (PreH12 : ((0 : Int) <= shorterHeight)) (PreH13 : (shorterHeight <= 10000)) (PreH14 : (area = (LinearContainerArea (l) (left) (right)))) (PreH15 : ((0 : Int) <= area)) (PreH16 : (area <= maximumArea)) (PreH17 : ((0 : Int) <= maximumArea)) (PreH18 : (maximumArea <= 999990000)) (PreH19 : (LinearContainerTwoPointerInvariant l left right maximumArea)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) l)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
+  (intArray.full height heightSize l)
+  ** ((( &( "height" ) )) # Ptr |-> (height))
+  ** ((( &( "heightSize" ) )) # Int |-> (heightSize))
+  ** ((( &( "left" ) )) # Int |-> (left))
+  ** ((( &( "right" ) )) # Int |-> (right))
+  ** ((( &( "width" ) )) # Int |-> (width))
+  ** ((( &( "shorterHeight" ) )) # Int |-> (shorterHeight))
+  ** ((( &( "area" ) )) # Int |-> (area))
+  ** ((( &( "maximumArea" ) )) # Int |-> (maximumArea))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def maxAreaLinear_entail_wit_1 : Prop :=
   (
@@ -907,6 +939,8 @@ structure VC_Correct : Type where
   proof_of_maxAreaLinear_safety_wit_9 : maxAreaLinear_safety_wit_9
   proof_of_maxAreaLinear_safety_wit_12 : maxAreaLinear_safety_wit_12
   proof_of_maxAreaLinear_safety_wit_13 : maxAreaLinear_safety_wit_13
+  proof_of_maxAreaLinear_safety_wit_14 : maxAreaLinear_safety_wit_14
+  proof_of_maxAreaLinear_safety_wit_15 : maxAreaLinear_safety_wit_15
   proof_of_maxAreaLinear_partial_solve_wit_1 : maxAreaLinear_partial_solve_wit_1
   proof_of_maxAreaLinear_partial_solve_wit_2 : maxAreaLinear_partial_solve_wit_2
   proof_of_maxAreaLinear_partial_solve_wit_3 : maxAreaLinear_partial_solve_wit_3

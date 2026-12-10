@@ -68,6 +68,30 @@ Proof. Admitted.
 Lemma proof_of_merge_safety_wit_21 : merge_safety_wit_21.
 Proof. Admitted.
 
+Lemma proof_of_merge_safety_wit_22 : merge_safety_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_merge_safety_wit_23 : merge_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_merge_safety_wit_24 : merge_safety_wit_24.
+Proof. Admitted.
+
+Lemma proof_of_merge_safety_wit_25 : merge_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_merge_safety_wit_26 : merge_safety_wit_26.
+Proof. Admitted.
+
+Lemma proof_of_merge_safety_wit_27 : merge_safety_wit_27.
+Proof. Admitted.
+
+Lemma proof_of_merge_safety_wit_28 : merge_safety_wit_28.
+Proof. Admitted.
+
+Lemma proof_of_merge_safety_wit_29 : merge_safety_wit_29.
+Proof. Admitted.
+
 Lemma proof_of_merge_partial_solve_wit_1 : merge_partial_solve_wit_1.
 Proof. Admitted.
 

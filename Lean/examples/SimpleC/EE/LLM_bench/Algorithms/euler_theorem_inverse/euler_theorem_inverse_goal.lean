@@ -234,6 +234,16 @@ forall (PreH1 : ((Z.rem value_2 factor) ≠ (0 : Int))) (PreH2 : (2 <= value)) (
 
 noncomputable def euler_phi_safety_wit_13 : Prop :=
   forall (value : Int) (value_2 : Int) (result : Int) (factor : Int) ,
+forall (PreH1 : ((Z.rem value_2 factor) ≠ (0 : Int))) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= factor)) (PreH9 : (factor <= 216)) (PreH10 : (EulerPhiRemovalProgress value factor value_2 result)) ,
+  ((( &( "value" ) )) # Int |-> (value_2))
+  ** ((( &( "result" ) )) # Int |-> (((Z.quot result factor) * (factor - 1))))
+  ** ((( &( "factor" ) )) # Int |-> (factor))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def euler_phi_safety_wit_14 : Prop :=
+  forall (value : Int) (value_2 : Int) (result : Int) (factor : Int) ,
 forall (PreH1 : ((Z.rem value_2 factor) ≠ (0 : Int))) (PreH2 : ((factor * factor) <= value_2)) (PreH3 : (2 <= value)) (PreH4 : (value <= 46341)) (PreH5 : (1 <= value_2)) (PreH6 : (value_2 <= value)) (PreH7 : (1 <= result)) (PreH8 : (result <= value)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value factor value_2 result)) ,
   ((( &( "value" ) )) # Int |-> (value_2))
   ** ((( &( "result" ) )) # Int |-> (result))
@@ -242,7 +252,17 @@ forall (PreH1 : ((Z.rem value_2 factor) ≠ (0 : Int))) (PreH2 : ((factor * fact
   “ ((factor + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (factor + 1)) ”
 
-noncomputable def euler_phi_safety_wit_14 : Prop :=
+noncomputable def euler_phi_safety_wit_15 : Prop :=
+  forall (value : Int) (value_2 : Int) (result : Int) (factor : Int) ,
+forall (PreH1 : ((Z.rem value_2 factor) ≠ (0 : Int))) (PreH2 : ((factor * factor) <= value_2)) (PreH3 : (2 <= value)) (PreH4 : (value <= 46341)) (PreH5 : (1 <= value_2)) (PreH6 : (value_2 <= value)) (PreH7 : (1 <= result)) (PreH8 : (result <= value)) (PreH9 : (2 <= factor)) (PreH10 : (factor <= 216)) (PreH11 : (EulerPhiProgress value factor value_2 result)) ,
+  ((( &( "value" ) )) # Int |-> (value_2))
+  ** ((( &( "result" ) )) # Int |-> (result))
+  ** ((( &( "factor" ) )) # Int |-> (factor))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def euler_phi_safety_wit_16 : Prop :=
   forall (value : Int) (frontier : Int) (value_2 : Int) (result : Int) ,
 forall (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)) (PreH3 : (1 <= value_2)) (PreH4 : (value_2 <= value)) (PreH5 : (1 <= result)) (PreH6 : (result <= value)) (PreH7 : (2 <= frontier)) (PreH8 : (frontier <= 216)) (PreH9 : ((frontier * frontier) > value_2)) (PreH10 : ((Z.rem result value_2) = (0 : Int))) (PreH11 : (1 <= (Z.quot result value_2))) (PreH12 : ((0 : Int) <= ((Z.quot result value_2) * (value_2 - 1)))) (PreH13 : (((Z.quot result value_2) * (value_2 - 1)) <= value)) (PreH14 : (EulerPhiProgress value frontier value_2 result)) ,
   ((( &( "value" ) )) # Int |-> (value_2))
@@ -251,7 +271,7 @@ forall (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)) (PreH3 : (1 <= value_2)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def euler_phi_safety_wit_15 : Prop :=
+noncomputable def euler_phi_safety_wit_17 : Prop :=
   forall (value : Int) (frontier : Int) (value_2 : Int) (result : Int) ,
 forall (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)) (PreH3 : (1 <= value_2)) (PreH4 : (value_2 <= value)) (PreH5 : (1 <= result)) (PreH6 : (result <= value)) (PreH7 : (2 <= frontier)) (PreH8 : (frontier <= 216)) (PreH9 : ((frontier * frontier) > value_2)) (PreH10 : (value_2 = 1)) (PreH11 : (EulerPhiProgress value frontier value_2 result)) ,
   ((( &( "value" ) )) # Int |-> (value_2))
@@ -260,7 +280,7 @@ forall (PreH1 : (2 <= value)) (PreH2 : (value <= 46341)) (PreH3 : (1 <= value_2)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def euler_phi_safety_wit_16 : Prop :=
+noncomputable def euler_phi_safety_wit_18 : Prop :=
   forall (value : Int) (frontier : Int) (value_2 : Int) (result : Int) ,
 forall (PreH1 : (value_2 ≠ 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier) > value_2)) (PreH11 : (value_2 = 1)) (PreH12 : (EulerPhiProgress value frontier value_2 result)) ,
   ((( &( "value" ) )) # Int |-> (value_2))
@@ -268,7 +288,7 @@ forall (PreH1 : (value_2 ≠ 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341
 |--
   “ False ”
 
-noncomputable def euler_phi_safety_wit_17 : Prop :=
+noncomputable def euler_phi_safety_wit_19 : Prop :=
   forall (value : Int) (frontier : Int) (value_2 : Int) (result : Int) ,
 forall (PreH1 : (value_2 ≠ 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier) > value_2)) (PreH11 : ((Z.rem result value_2) = (0 : Int))) (PreH12 : (1 <= (Z.quot result value_2))) (PreH13 : ((0 : Int) <= ((Z.quot result value_2) * (value_2 - 1)))) (PreH14 : (((Z.quot result value_2) * (value_2 - 1)) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result)) ,
   ((( &( "value" ) )) # Int |-> (value_2))
@@ -277,7 +297,7 @@ forall (PreH1 : (value_2 ≠ 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341
   “ (((Z.quot result value_2) * (value_2 - 1)) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Z.quot result value_2) * (value_2 - 1))) ”
 
-noncomputable def euler_phi_safety_wit_18 : Prop :=
+noncomputable def euler_phi_safety_wit_20 : Prop :=
   forall (value : Int) (frontier : Int) (value_2 : Int) (result : Int) ,
 forall (PreH1 : (value_2 ≠ 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier) > value_2)) (PreH11 : ((Z.rem result value_2) = (0 : Int))) (PreH12 : (1 <= (Z.quot result value_2))) (PreH13 : ((0 : Int) <= ((Z.quot result value_2) * (value_2 - 1)))) (PreH14 : (((Z.quot result value_2) * (value_2 - 1)) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result)) ,
   ((( &( "value" ) )) # Int |-> (value_2))
@@ -286,7 +306,7 @@ forall (PreH1 : (value_2 ≠ 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341
   “ ((value_2 - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (value_2 - 1)) ”
 
-noncomputable def euler_phi_safety_wit_19 : Prop :=
+noncomputable def euler_phi_safety_wit_21 : Prop :=
   forall (value : Int) (frontier : Int) (value_2 : Int) (result : Int) ,
 forall (PreH1 : (value_2 ≠ 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier) > value_2)) (PreH11 : ((Z.rem result value_2) = (0 : Int))) (PreH12 : (1 <= (Z.quot result value_2))) (PreH13 : ((0 : Int) <= ((Z.quot result value_2) * (value_2 - 1)))) (PreH14 : (((Z.quot result value_2) * (value_2 - 1)) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result)) ,
   ((( &( "value" ) )) # Int |-> (value_2))
@@ -295,7 +315,7 @@ forall (PreH1 : (value_2 ≠ 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341
   “ ((result ≠ (INT_MIN)) ∨ (value_2 ≠ (-1))) ” &&
   “ (value_2 ≠ (0 : Int)) ”
 
-noncomputable def euler_phi_safety_wit_20 : Prop :=
+noncomputable def euler_phi_safety_wit_22 : Prop :=
   forall (value : Int) (frontier : Int) (value_2 : Int) (result : Int) ,
 forall (PreH1 : (value_2 ≠ 1)) (PreH2 : (2 <= value)) (PreH3 : (value <= 46341)) (PreH4 : (1 <= value_2)) (PreH5 : (value_2 <= value)) (PreH6 : (1 <= result)) (PreH7 : (result <= value)) (PreH8 : (2 <= frontier)) (PreH9 : (frontier <= 216)) (PreH10 : ((frontier * frontier) > value_2)) (PreH11 : ((Z.rem result value_2) = (0 : Int))) (PreH12 : (1 <= (Z.quot result value_2))) (PreH13 : ((0 : Int) <= ((Z.quot result value_2) * (value_2 - 1)))) (PreH14 : (((Z.quot result value_2) * (value_2 - 1)) <= value)) (PreH15 : (EulerPhiProgress value frontier value_2 result)) ,
   ((( &( "value" ) )) # Int |-> (value_2))
@@ -1028,6 +1048,8 @@ structure VC_Correct : Type where
   proof_of_euler_phi_safety_wit_18 : euler_phi_safety_wit_18
   proof_of_euler_phi_safety_wit_19 : euler_phi_safety_wit_19
   proof_of_euler_phi_safety_wit_20 : euler_phi_safety_wit_20
+  proof_of_euler_phi_safety_wit_21 : euler_phi_safety_wit_21
+  proof_of_euler_phi_safety_wit_22 : euler_phi_safety_wit_22
   proof_of_modular_power_safety_wit_1 : modular_power_safety_wit_1
   proof_of_modular_power_safety_wit_2 : modular_power_safety_wit_2
   proof_of_modular_power_safety_wit_3 : modular_power_safety_wit_3

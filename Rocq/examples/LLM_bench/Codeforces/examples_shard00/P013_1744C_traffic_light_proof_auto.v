@@ -107,28 +107,28 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_34_red : solver_safety_wit_34_red.
 Proof. Admitted.
 
-Lemma proof_of_solver_safety_wit_35_yellow : solver_safety_wit_35_yellow.
+Lemma proof_of_solver_safety_wit_35_red : solver_safety_wit_35_red.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_36_yellow : solver_safety_wit_36_yellow.
 Proof. Admitted.
 
-Lemma proof_of_solver_safety_wit_37_red : solver_safety_wit_37_red.
+Lemma proof_of_solver_safety_wit_37_yellow : solver_safety_wit_37_yellow.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_38_yellow : solver_safety_wit_38_yellow.
 Proof. Admitted.
 
-Lemma proof_of_solver_safety_wit_39_red : solver_safety_wit_39_red.
+Lemma proof_of_solver_safety_wit_39_yellow : solver_safety_wit_39_yellow.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_40_red : solver_safety_wit_40_red.
 Proof. Admitted.
 
-Lemma proof_of_solver_safety_wit_41_yellow : solver_safety_wit_41_yellow.
+Lemma proof_of_solver_safety_wit_41_red : solver_safety_wit_41_red.
 Proof. Admitted.
 
-Lemma proof_of_solver_safety_wit_42_red : solver_safety_wit_42_red.
+Lemma proof_of_solver_safety_wit_42_yellow : solver_safety_wit_42_yellow.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_43_yellow : solver_safety_wit_43_yellow.
@@ -137,7 +137,43 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_44_red : solver_safety_wit_44_red.
 Proof. Admitted.
 
-Lemma proof_of_solver_safety_wit_45_yellow : solver_safety_wit_45_yellow.
+Lemma proof_of_solver_safety_wit_45_red : solver_safety_wit_45_red.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_46_red : solver_safety_wit_46_red.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_47_red : solver_safety_wit_47_red.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_48_yellow : solver_safety_wit_48_yellow.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_49_yellow : solver_safety_wit_49_yellow.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_50_red : solver_safety_wit_50_red.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_51_red : solver_safety_wit_51_red.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_52_yellow : solver_safety_wit_52_yellow.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_53_yellow : solver_safety_wit_53_yellow.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_54_red : solver_safety_wit_54_red.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_55_red : solver_safety_wit_55_red.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_56_yellow : solver_safety_wit_56_yellow.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_57_yellow : solver_safety_wit_57_yellow.
 Proof. Admitted.
 
 Lemma proof_of_solver_partial_solve_wit_1_red : solver_partial_solve_wit_1_red.

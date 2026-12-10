@@ -20,6 +20,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P018_1382B_sequential_nim_
       (SolverReturnBridge : Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P018_1382B_sequential_nim_lib */
+/*@ Import Isabelle imports P018_1382B_sequential_nim_lib */
 
 /* solver: pure.  1 if the first player wins on piles a[0..n-1]. */
 static int solver(const int *a, int n)

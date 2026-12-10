@@ -1,0 +1,8 @@
+#include "source_annotation_generic.h"
+
+id : 0
+priority : core(0)
+left : (?x : ?A == x) at 0
+       (?xs : box{?B} == xs) at 1
+action : left_erase(0);
+         left_erase(1);

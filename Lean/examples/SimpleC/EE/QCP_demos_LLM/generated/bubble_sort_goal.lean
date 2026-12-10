@@ -291,6 +291,18 @@ forall (PreH1 : ((Znth j a (0 : Int)) > (Znth (j + 1) a (0 : Int)))) (PreH2 : (j
 
 noncomputable def bubble_sort_safety_wit_18 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j a (0 : Int)) > (Znth (j + 1) a (0 : Int)))) (PreH2 : (j < ((n - 1) - i))) (PreH3 : (((@Zlength Int) (a)) = n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < (n - 1))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= ((n - 1) - i))) (PreH8 : (Permutation l a)) (PreH9 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH10 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH11 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (j) (a) ((0 : Int)))))) ,
+  (intArray.full arr n ((@replace_Znth Int) ((j + 1)) ((Znth j a (0 : Int))) (((@replace_Znth Int) (j) ((Znth (j + 1) a (0 : Int))) (a)))))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def bubble_sort_safety_wit_19 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j a (0 : Int)) <= (Znth (j + 1) a (0 : Int)))) (PreH2 : (j < ((n - 1) - i))) (PreH3 : (((@Zlength Int) (a)) = n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < (n - 1))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= ((n - 1) - i))) (PreH8 : (Permutation l a)) (PreH9 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH10 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH11 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (j) (a) ((0 : Int)))))) ,
   (intArray.full arr n a)
   ** ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -301,7 +313,19 @@ forall (PreH1 : ((Znth j a (0 : Int)) <= (Znth (j + 1) a (0 : Int)))) (PreH2 : (
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def bubble_sort_safety_wit_19 : Prop :=
+noncomputable def bubble_sort_safety_wit_20 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j a (0 : Int)) <= (Znth (j + 1) a (0 : Int)))) (PreH2 : (j < ((n - 1) - i))) (PreH3 : (((@Zlength Int) (a)) = n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < (n - 1))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= ((n - 1) - i))) (PreH8 : (Permutation l a)) (PreH9 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH10 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH11 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (j) (a) ((0 : Int)))))) ,
+  (intArray.full arr n a)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def bubble_sort_safety_wit_21 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= ((n - 1) - i))) (PreH2 : (((@Zlength Int) (a)) = n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < (n - 1))) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j <= ((n - 1) - i))) (PreH7 : (Permutation l a)) (PreH8 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH9 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH10 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (j) (a) ((0 : Int)))))) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -312,6 +336,18 @@ forall (PreH1 : (j >= ((n - 1) - i))) (PreH2 : (((@Zlength Int) (a)) = n)) (PreH
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def bubble_sort_safety_wit_22 : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= ((n - 1) - i))) (PreH2 : (((@Zlength Int) (a)) = n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < (n - 1))) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j <= ((n - 1) - i))) (PreH7 : (Permutation l a)) (PreH8 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH9 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH10 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (j) (a) ((0 : Int)))))) ,
+  ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full arr n a)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def bubble_sort_entail_wit_1 : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) ,
@@ -893,6 +929,18 @@ forall (PreH1 : ((Znth j a_2 (0 : Int)) > (Znth (j + 1) a_2 (0 : Int)))) (PreH2 
 
 noncomputable def bubble_sort_alter_safety_wit_20_normal : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (a_2 : (List Int)) (i_2 : Int) (j : Int) ,
+forall (PreH1 : ((Znth j a_2 (0 : Int)) > (Znth (j + 1) a_2 (0 : Int)))) (PreH2 : (j < ((n - 1) - i_2))) (PreH3 : (((@Zlength Int) (a_2)) = n)) (PreH4 : ((0 : Int) <= i_2)) (PreH5 : (i_2 < (n - 1))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= ((n - 1) - i_2))) (PreH8 : (Permutation l a_2)) (PreH9 : (increasing ((@sublist Int) ((n - i_2)) (n) (a_2)))) (PreH10 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i_2))) ∧ ((n - i_2) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (q) (a_2) ((0 : Int)))))) (PreH11 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (j) (a_2) ((0 : Int)))))) (PreH12 : (i < (n - 1))) (PreH13 : (1 <= n)) (PreH14 : (((@Zlength Int) (a)) = n)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= (n - 1))) (PreH17 : (Permutation l a)) (PreH18 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH19 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH20 : (n >= (0 : Int))) (PreH21 : (n <= 100000)) (PreH22 : (((@Zlength Int) (l)) = n)) (PreH23 : (n > (0 : Int))) ,
+  (intArray.full arr n ((@replace_Znth Int) ((j + 1)) ((Znth j a_2 (0 : Int))) (((@replace_Znth Int) (j) ((Znth (j + 1) a_2 (0 : Int))) (a_2)))))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i_2))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def bubble_sort_alter_safety_wit_21_normal : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (a_2 : (List Int)) (i_2 : Int) (j : Int) ,
 forall (PreH1 : ((Znth j a_2 (0 : Int)) <= (Znth (j + 1) a_2 (0 : Int)))) (PreH2 : (j < ((n - 1) - i_2))) (PreH3 : (((@Zlength Int) (a_2)) = n)) (PreH4 : ((0 : Int) <= i_2)) (PreH5 : (i_2 < (n - 1))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= ((n - 1) - i_2))) (PreH8 : (Permutation l a_2)) (PreH9 : (increasing ((@sublist Int) ((n - i_2)) (n) (a_2)))) (PreH10 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i_2))) ∧ ((n - i_2) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (q) (a_2) ((0 : Int)))))) (PreH11 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (j) (a_2) ((0 : Int)))))) (PreH12 : (i < (n - 1))) (PreH13 : (1 <= n)) (PreH14 : (((@Zlength Int) (a)) = n)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= (n - 1))) (PreH17 : (Permutation l a)) (PreH18 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH19 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH20 : (n >= (0 : Int))) (PreH21 : (n <= 100000)) (PreH22 : (((@Zlength Int) (l)) = n)) (PreH23 : (n > (0 : Int))) ,
   (intArray.full arr n a_2)
   ** ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -903,7 +951,19 @@ forall (PreH1 : ((Znth j a_2 (0 : Int)) <= (Znth (j + 1) a_2 (0 : Int)))) (PreH2
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def bubble_sort_alter_safety_wit_21_normal : Prop :=
+noncomputable def bubble_sort_alter_safety_wit_22_normal : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (a_2 : (List Int)) (i_2 : Int) (j : Int) ,
+forall (PreH1 : ((Znth j a_2 (0 : Int)) <= (Znth (j + 1) a_2 (0 : Int)))) (PreH2 : (j < ((n - 1) - i_2))) (PreH3 : (((@Zlength Int) (a_2)) = n)) (PreH4 : ((0 : Int) <= i_2)) (PreH5 : (i_2 < (n - 1))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= ((n - 1) - i_2))) (PreH8 : (Permutation l a_2)) (PreH9 : (increasing ((@sublist Int) ((n - i_2)) (n) (a_2)))) (PreH10 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i_2))) ∧ ((n - i_2) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (q) (a_2) ((0 : Int)))))) (PreH11 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (j) (a_2) ((0 : Int)))))) (PreH12 : (i < (n - 1))) (PreH13 : (1 <= n)) (PreH14 : (((@Zlength Int) (a)) = n)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= (n - 1))) (PreH17 : (Permutation l a)) (PreH18 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH19 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH20 : (n >= (0 : Int))) (PreH21 : (n <= 100000)) (PreH22 : (((@Zlength Int) (l)) = n)) (PreH23 : (n > (0 : Int))) ,
+  (intArray.full arr n a_2)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i_2))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def bubble_sort_alter_safety_wit_23_normal : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (a_2 : (List Int)) (i_2 : Int) (j : Int) ,
 forall (PreH1 : (j >= ((n - 1) - i_2))) (PreH2 : (((@Zlength Int) (a_2)) = n)) (PreH3 : ((0 : Int) <= i_2)) (PreH4 : (i_2 < (n - 1))) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j <= ((n - 1) - i_2))) (PreH7 : (Permutation l a_2)) (PreH8 : (increasing ((@sublist Int) ((n - i_2)) (n) (a_2)))) (PreH9 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i_2))) ∧ ((n - i_2) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (q) (a_2) ((0 : Int)))))) (PreH10 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (j) (a_2) ((0 : Int)))))) (PreH11 : (i < (n - 1))) (PreH12 : (1 <= n)) (PreH13 : (((@Zlength Int) (a)) = n)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= (n - 1))) (PreH16 : (Permutation l a)) (PreH17 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH18 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH19 : (n >= (0 : Int))) (PreH20 : (n <= 100000)) (PreH21 : (((@Zlength Int) (l)) = n)) (PreH22 : (n > (0 : Int))) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -914,6 +974,18 @@ forall (PreH1 : (j >= ((n - 1) - i_2))) (PreH2 : (((@Zlength Int) (a_2)) = n)) (
 |--
   “ ((i_2 + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i_2 + 1)) ”
+
+noncomputable def bubble_sort_alter_safety_wit_24_normal : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (a_2 : (List Int)) (i_2 : Int) (j : Int) ,
+forall (PreH1 : (j >= ((n - 1) - i_2))) (PreH2 : (((@Zlength Int) (a_2)) = n)) (PreH3 : ((0 : Int) <= i_2)) (PreH4 : (i_2 < (n - 1))) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j <= ((n - 1) - i_2))) (PreH7 : (Permutation l a_2)) (PreH8 : (increasing ((@sublist Int) ((n - i_2)) (n) (a_2)))) (PreH9 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i_2))) ∧ ((n - i_2) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (q) (a_2) ((0 : Int)))))) (PreH10 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (j) (a_2) ((0 : Int)))))) (PreH11 : (i < (n - 1))) (PreH12 : (1 <= n)) (PreH13 : (((@Zlength Int) (a)) = n)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= (n - 1))) (PreH16 : (Permutation l a)) (PreH17 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH18 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH19 : (n >= (0 : Int))) (PreH20 : (n <= 100000)) (PreH21 : (((@Zlength Int) (l)) = n)) (PreH22 : (n > (0 : Int))) ,
+  ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i_2))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full arr n a_2)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def bubble_sort_alter_entail_wit_1_zero : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) ,
@@ -1647,6 +1719,18 @@ forall (PreH1 : ((Znth j a_2 (0 : Int)) > (Znth (j + 1) a_2 (0 : Int)))) (PreH2 
 
 noncomputable def bubble_sort_alter1_safety_wit_20_normal : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (a_2 : (List Int)) (i_2 : Int) (j : Int) ,
+forall (PreH1 : ((Znth j a_2 (0 : Int)) > (Znth (j + 1) a_2 (0 : Int)))) (PreH2 : (j < ((n - 1) - i_2))) (PreH3 : (((@Zlength Int) (a_2)) = n)) (PreH4 : ((0 : Int) <= i_2)) (PreH5 : (i_2 < (n - 1))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= ((n - 1) - i_2))) (PreH8 : (Permutation l a_2)) (PreH9 : (increasing ((@sublist Int) ((n - i_2)) (n) (a_2)))) (PreH10 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i_2))) ∧ ((n - i_2) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (q) (a_2) ((0 : Int)))))) (PreH11 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (j) (a_2) ((0 : Int)))))) (PreH12 : (i < (n - 1))) (PreH13 : (1 <= n)) (PreH14 : (((@Zlength Int) (a)) = n)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= (n - 1))) (PreH17 : (Permutation l a)) (PreH18 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH19 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH20 : (n >= (0 : Int))) (PreH21 : (n <= 100000)) (PreH22 : (((@Zlength Int) (l)) = n)) (PreH23 : (n > (0 : Int))) ,
+  (intArray.full arr n ((@replace_Znth Int) ((j + 1)) ((Znth j a_2 (0 : Int))) (((@replace_Znth Int) (j) ((Znth (j + 1) a_2 (0 : Int))) (a_2)))))
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i_2))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def bubble_sort_alter1_safety_wit_21_normal : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (a_2 : (List Int)) (i_2 : Int) (j : Int) ,
 forall (PreH1 : ((Znth j a_2 (0 : Int)) <= (Znth (j + 1) a_2 (0 : Int)))) (PreH2 : (j < ((n - 1) - i_2))) (PreH3 : (((@Zlength Int) (a_2)) = n)) (PreH4 : ((0 : Int) <= i_2)) (PreH5 : (i_2 < (n - 1))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= ((n - 1) - i_2))) (PreH8 : (Permutation l a_2)) (PreH9 : (increasing ((@sublist Int) ((n - i_2)) (n) (a_2)))) (PreH10 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i_2))) ∧ ((n - i_2) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (q) (a_2) ((0 : Int)))))) (PreH11 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (j) (a_2) ((0 : Int)))))) (PreH12 : (i < (n - 1))) (PreH13 : (1 <= n)) (PreH14 : (((@Zlength Int) (a)) = n)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= (n - 1))) (PreH17 : (Permutation l a)) (PreH18 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH19 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH20 : (n >= (0 : Int))) (PreH21 : (n <= 100000)) (PreH22 : (((@Zlength Int) (l)) = n)) (PreH23 : (n > (0 : Int))) ,
   (intArray.full arr n a_2)
   ** ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -1657,7 +1741,19 @@ forall (PreH1 : ((Znth j a_2 (0 : Int)) <= (Znth (j + 1) a_2 (0 : Int)))) (PreH2
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def bubble_sort_alter1_safety_wit_21_normal : Prop :=
+noncomputable def bubble_sort_alter1_safety_wit_22_normal : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (a_2 : (List Int)) (i_2 : Int) (j : Int) ,
+forall (PreH1 : ((Znth j a_2 (0 : Int)) <= (Znth (j + 1) a_2 (0 : Int)))) (PreH2 : (j < ((n - 1) - i_2))) (PreH3 : (((@Zlength Int) (a_2)) = n)) (PreH4 : ((0 : Int) <= i_2)) (PreH5 : (i_2 < (n - 1))) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= ((n - 1) - i_2))) (PreH8 : (Permutation l a_2)) (PreH9 : (increasing ((@sublist Int) ((n - i_2)) (n) (a_2)))) (PreH10 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i_2))) ∧ ((n - i_2) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (q) (a_2) ((0 : Int)))))) (PreH11 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (j) (a_2) ((0 : Int)))))) (PreH12 : (i < (n - 1))) (PreH13 : (1 <= n)) (PreH14 : (((@Zlength Int) (a)) = n)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= (n - 1))) (PreH17 : (Permutation l a)) (PreH18 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH19 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH20 : (n >= (0 : Int))) (PreH21 : (n <= 100000)) (PreH22 : (((@Zlength Int) (l)) = n)) (PreH23 : (n > (0 : Int))) ,
+  (intArray.full arr n a_2)
+  ** ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i_2))
+  ** ((( &( "j" ) )) # Int |-> (j))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def bubble_sort_alter1_safety_wit_23_normal : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (a_2 : (List Int)) (i_2 : Int) (j : Int) ,
 forall (PreH1 : (j >= ((n - 1) - i_2))) (PreH2 : (((@Zlength Int) (a_2)) = n)) (PreH3 : ((0 : Int) <= i_2)) (PreH4 : (i_2 < (n - 1))) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j <= ((n - 1) - i_2))) (PreH7 : (Permutation l a_2)) (PreH8 : (increasing ((@sublist Int) ((n - i_2)) (n) (a_2)))) (PreH9 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i_2))) ∧ ((n - i_2) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (q) (a_2) ((0 : Int)))))) (PreH10 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (j) (a_2) ((0 : Int)))))) (PreH11 : (i < (n - 1))) (PreH12 : (1 <= n)) (PreH13 : (((@Zlength Int) (a)) = n)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= (n - 1))) (PreH16 : (Permutation l a)) (PreH17 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH18 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH19 : (n >= (0 : Int))) (PreH20 : (n <= 100000)) (PreH21 : (((@Zlength Int) (l)) = n)) (PreH22 : (n > (0 : Int))) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -1668,6 +1764,18 @@ forall (PreH1 : (j >= ((n - 1) - i_2))) (PreH2 : (((@Zlength Int) (a_2)) = n)) (
 |--
   “ ((i_2 + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i_2 + 1)) ”
+
+noncomputable def bubble_sort_alter1_safety_wit_24_normal : Prop :=
+  forall (l : (List Int)) (arr : Int) (n : Int) (a : (List Int)) (i : Int) (a_2 : (List Int)) (i_2 : Int) (j : Int) ,
+forall (PreH1 : (j >= ((n - 1) - i_2))) (PreH2 : (((@Zlength Int) (a_2)) = n)) (PreH3 : ((0 : Int) <= i_2)) (PreH4 : (i_2 < (n - 1))) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j <= ((n - 1) - i_2))) (PreH7 : (Permutation l a_2)) (PreH8 : (increasing ((@sublist Int) ((n - i_2)) (n) (a_2)))) (PreH9 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i_2))) ∧ ((n - i_2) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (q) (a_2) ((0 : Int)))))) (PreH10 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < j)) -> (((@Znth Int) (p) (a_2) ((0 : Int))) <= ((@Znth Int) (j) (a_2) ((0 : Int)))))) (PreH11 : (i < (n - 1))) (PreH12 : (1 <= n)) (PreH13 : (((@Zlength Int) (a)) = n)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= (n - 1))) (PreH16 : (Permutation l a)) (PreH17 : (increasing ((@sublist Int) ((n - i)) (n) (a)))) (PreH18 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (n - i))) ∧ ((n - i) <= q)) ∧ (q < n)) -> (((@Znth Int) (p) (a) ((0 : Int))) <= ((@Znth Int) (q) (a) ((0 : Int)))))) (PreH19 : (n >= (0 : Int))) (PreH20 : (n <= 100000)) (PreH21 : (((@Zlength Int) (l)) = n)) (PreH22 : (n > (0 : Int))) ,
+  ((( &( "arr" ) )) # Ptr |-> (arr))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i_2))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full arr n a_2)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def bubble_sort_alter1_entail_wit_1_zero : Prop :=
   forall (l : (List Int)) (arr : Int) (n : Int) ,
@@ -2190,6 +2298,9 @@ structure VC_Correct : Type where
   proof_of_bubble_sort_safety_wit_17 : bubble_sort_safety_wit_17
   proof_of_bubble_sort_safety_wit_18 : bubble_sort_safety_wit_18
   proof_of_bubble_sort_safety_wit_19 : bubble_sort_safety_wit_19
+  proof_of_bubble_sort_safety_wit_20 : bubble_sort_safety_wit_20
+  proof_of_bubble_sort_safety_wit_21 : bubble_sort_safety_wit_21
+  proof_of_bubble_sort_safety_wit_22 : bubble_sort_safety_wit_22
   proof_of_bubble_sort_partial_solve_wit_1 : bubble_sort_partial_solve_wit_1
   proof_of_bubble_sort_partial_solve_wit_2 : bubble_sort_partial_solve_wit_2
   proof_of_bubble_sort_partial_solve_wit_3 : bubble_sort_partial_solve_wit_3
@@ -2217,6 +2328,9 @@ structure VC_Correct : Type where
   proof_of_bubble_sort_alter_safety_wit_19_normal : bubble_sort_alter_safety_wit_19_normal
   proof_of_bubble_sort_alter_safety_wit_20_normal : bubble_sort_alter_safety_wit_20_normal
   proof_of_bubble_sort_alter_safety_wit_21_normal : bubble_sort_alter_safety_wit_21_normal
+  proof_of_bubble_sort_alter_safety_wit_22_normal : bubble_sort_alter_safety_wit_22_normal
+  proof_of_bubble_sort_alter_safety_wit_23_normal : bubble_sort_alter_safety_wit_23_normal
+  proof_of_bubble_sort_alter_safety_wit_24_normal : bubble_sort_alter_safety_wit_24_normal
   proof_of_bubble_sort_alter_entail_wit_1_zero : bubble_sort_alter_entail_wit_1_zero
   proof_of_bubble_sort_alter_partial_solve_wit_1_normal : bubble_sort_alter_partial_solve_wit_1_normal
   proof_of_bubble_sort_alter_partial_solve_wit_2_normal : bubble_sort_alter_partial_solve_wit_2_normal
@@ -2245,6 +2359,9 @@ structure VC_Correct : Type where
   proof_of_bubble_sort_alter1_safety_wit_19_normal : bubble_sort_alter1_safety_wit_19_normal
   proof_of_bubble_sort_alter1_safety_wit_20_normal : bubble_sort_alter1_safety_wit_20_normal
   proof_of_bubble_sort_alter1_safety_wit_21_normal : bubble_sort_alter1_safety_wit_21_normal
+  proof_of_bubble_sort_alter1_safety_wit_22_normal : bubble_sort_alter1_safety_wit_22_normal
+  proof_of_bubble_sort_alter1_safety_wit_23_normal : bubble_sort_alter1_safety_wit_23_normal
+  proof_of_bubble_sort_alter1_safety_wit_24_normal : bubble_sort_alter1_safety_wit_24_normal
   proof_of_bubble_sort_alter1_entail_wit_1_zero : bubble_sort_alter1_entail_wit_1_zero
   proof_of_bubble_sort_alter1_partial_solve_wit_1_normal : bubble_sort_alter1_partial_solve_wit_1_normal
   proof_of_bubble_sort_alter1_partial_solve_wit_2_normal : bubble_sort_alter1_partial_solve_wit_2_normal

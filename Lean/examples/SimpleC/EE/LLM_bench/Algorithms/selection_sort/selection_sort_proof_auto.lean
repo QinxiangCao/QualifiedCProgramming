@@ -22,6 +22,15 @@ theorem proof_of_sortArray_safety_wit_5 : SimpleC.EE.LLM_bench.Algorithms.select
 theorem proof_of_sortArray_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.selection_sort.selection_sort_goal.sortArray_safety_wit_6 := by
   sorry
 
+theorem proof_of_sortArray_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.selection_sort.selection_sort_goal.sortArray_safety_wit_7 := by
+  sorry
+
+theorem proof_of_sortArray_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.selection_sort.selection_sort_goal.sortArray_safety_wit_8 := by
+  sorry
+
+theorem proof_of_sortArray_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.selection_sort.selection_sort_goal.sortArray_safety_wit_9 := by
+  sorry
+
 theorem proof_of_sortArray_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.selection_sort.selection_sort_goal.sortArray_partial_solve_wit_1 := by
   sorry
 

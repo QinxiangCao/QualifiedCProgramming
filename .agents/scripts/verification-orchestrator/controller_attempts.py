@@ -212,9 +212,15 @@ def _queue_retry(state: dict, phase: str, reason: str, previous: str) -> None:
 
 
 def _blocked(state: dict, attempt: dict, record: dict, group: dict | None, blocker: dict) -> int:
+    if state.get("task_kind") == "strategy" and blocker["failure_class"] in ANNOTATION_GAPS | {"current-file-drift"}:
+        blocker = {**blocker, "failure_class": "strategy-gap", "repair_boundary": "independent strategy task"}
     record.update(status="blocked", blocker=blocker, finished_at=_utc())
     identifier = attempt["attempt_id"] + (":" + group["id"] if group else "")
     failure = blocker["failure_class"]
+    if failure == "strategy-gap":
+        state["current_blockers"] = [blocker]
+        _save(state, "owner-blocked", attempt=identifier, blocker=blocker)
+        return _response(state, "blocked", blocker=blocker)
     if failure == "current-file-drift":
         _queue_retry(state, "annotation", "current-file-drift", identifier)
         state["current_blockers"] = [blocker]
@@ -262,6 +268,15 @@ def execute_group_check(state: dict, attempt: dict, group: dict | str, *, contex
                 "first_failure": {"category": "structure", "kind": "group-structure",
                                   "message": validation["errors"][0]}}
     group = validation["group"]
+    if state.get("backend") == "isabelle":
+        from isabelle_backend.tooling import check_package
+        from isabelle_backend.proving import selected_splits
+        result = check_package(state, Path(group["directory"]), mode="templates" if development else "project",
+            assigned=() if development else [w["name"] for w in group["witnesses"]],
+            required_splits=() if development else sorted(selected_splits(group)),
+            report=Path(group["report_directory"]) / ("development-check.json" if development else "group-check.json"))
+        result["recoverable"] = True
+        return result
     tooling = group_tooling(state, attempt, group)
     result = run_coqc_check(
         workspace_root=Path(state["main_root"]),
@@ -285,7 +300,12 @@ def _blocked_report_errors(state: dict, attempt: dict, group: dict | None, block
             return ["group semantic gaps must use annotation-gap; file drift is detected by the controller"]
         return []
     text = Path(group["proof_manual"]).read_text(encoding="utf-8")
-    errors = _vc_errors(blocker, manual_vc_index(text), {item["name"] for item in group["witnesses"]})
+    if state.get("backend") == "isabelle":
+        from isabelle_backend.tooling import manual_index
+        index = manual_index(Path(group["proof_manual"]))
+    else:
+        index = manual_vc_index(text)
+    errors = _vc_errors(blocker, index, {item["name"] for item in group["witnesses"]})
     output = _paths(state, attempt, group)["output"]
     if not output.is_file() or not output.read_text(encoding="utf-8").strip():
         errors.append("annotation-gap requires non-empty group_worker_output.md")
@@ -381,6 +401,13 @@ def finalize_delivery(args: argparse.Namespace) -> int:
     return _response(state, "accepted", attempt=args.attempt)
 
 
+def _feedback_context(state: dict, attempt: dict):
+    if state.get("backend") == "isabelle":
+        from isabelle_backend.history import historical_proving_context
+        return historical_proving_context(state, attempt)
+    return _context(state, attempt)
+
+
 def _feedback(state: dict, identifier: str) -> tuple[dict, dict, Path | None]:
     """Read a historical source using paths derived from its original round."""
     round_id, _, group_id = identifier.partition(":")
@@ -388,7 +415,7 @@ def _feedback(state: dict, identifier: str) -> tuple[dict, dict, Path | None]:
     if not isinstance(attempt, dict):
         raise ValueError(f"feedback round is missing: {round_id}")
     if group_id:
-        group = next((item for item in _context(state, attempt).groups if item["id"] == group_id), None)
+        group = next((item for item in _feedback_context(state, attempt).groups if item["id"] == group_id), None)
         if group is None:
             raise ValueError(f"feedback group is missing: {identifier}")
         paths = _paths(state, attempt, group)
@@ -414,7 +441,7 @@ def _retry_sources(state: dict, previous: str) -> tuple[list[dict], list[dict]]:
     """Collect exact current blockers; models read the provided history themselves."""
     attempt = state["attempts"].get(previous)
     if attempt and attempt["phase"] == "vc-proving":
-        identifiers = [f"{previous}:{group['id']}" for group in _context(state, attempt).groups
+        identifiers = [f"{previous}:{group['id']}" for group in _feedback_context(state, attempt).groups
                        if attempt["groups"][group["id"]]["status"] == "blocked"]
     else:
         identifiers = [previous]
@@ -428,7 +455,17 @@ def _retry_sources(state: dict, previous: str) -> tuple[list[dict], list[dict]]:
         if manual is None:
             raise ValueError(f"annotation gap has no historical manual: {identifier}")
         manual = fixed_path_under(manual, Path(state["run_root"]), label="failed VC manual")
-        errors = _vc_errors(blocker, manual_vc_index(manual.read_text(encoding="utf-8")))
+        if state.get("backend") == "isabelle":
+            from isabelle_backend.history import historical_manual_index
+            index = historical_manual_index(state, source["attempt_id"].partition(":")[0], manual)
+        else:
+            index = manual_vc_index(manual.read_text(encoding="utf-8"))
+        allowed = None
+        if state.get("backend") == "isabelle" and ":" in identifier:
+            group_id = identifier.partition(":")[2]
+            assignment = next(group for group in _feedback_context(state, attempt).groups if group["id"] == group_id)
+            allowed = {item["name"] for item in assignment["witnesses"]}
+        errors = _vc_errors(blocker, index, allowed)
         if errors:
             raise ValueError(errors[0])
         failed_vcs.extend({"source_attempt": identifier, "manual": str(manual),

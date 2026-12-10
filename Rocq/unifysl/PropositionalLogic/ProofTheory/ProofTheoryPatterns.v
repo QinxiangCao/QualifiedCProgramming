@@ -1,4 +1,4 @@
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Permutation.
 Require Import Logic.lib.List_Func_ext.
 Require Import Logic.GeneralLogic.Base.
 Require Import Logic.GeneralLogic.ProofTheory.BasicSequentCalculus.

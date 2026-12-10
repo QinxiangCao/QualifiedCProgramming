@@ -1,3 +1,4 @@
+From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.super_piano Require Import super_piano_proof_manual_helpers.
 From SimpleC.EE.LLM_bench.Algorithms.super_piano Require Import super_piano_proof_manual_main.
 

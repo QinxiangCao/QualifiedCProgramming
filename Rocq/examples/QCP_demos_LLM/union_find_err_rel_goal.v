@@ -12,6 +12,142 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_LLM Require Import safeexecE_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import safeexecE_strategy_proof.
 
+Module Specs.
+Module uf_union_c.
+Definition low_level_spec : naive_C_Rules.Spec ([i32;  * i32;  * i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (ps: (@list Z)),
+ALL (rs: (@list Z)),
+ALL (X: (unit -> (uf_state -> Prop))),
+HoareFun ([i32;  * i32;  * i32; i32; i32], void)%ctype
+  (fun '((_ as n), ((_ as parent), ((_ as rank), ((_ as x), (_ as y))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (0 <= x) ”
+  &&  “ (x < n) ”
+  &&  “ (0 <= y) ”
+  &&  “ (y < n) ”
+  &&  “ ((@safeExec uf_state unit) ((@equiv uf_state _) ((uf_state_of (n) (ps) (rs)))) (uf_union (x) (y)) X ) ”
+  &&  (IntArray.full parent n ps )
+  **  (IntArray.full rank n rs )))
+  (fun '((_ as n), ((_ as parent), ((_ as rank), ((_ as x), (_ as y))))) (_ : unit) =>
+  (EX (ps1: (@list Z))  (rs1: (@list Z)) ,
+  “ ((@safeExec uf_state unit) ((@equiv uf_state _) ((uf_state_of (n) (ps1) (rs1)))) ((@Monad.ret ( MonadErr.M  uf_state) _ unit) (tt)) X ) ”
+  &&  (IntArray.full parent n ps1 )
+  **  (IntArray.full rank n rs1 )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([i32;  * i32;  * i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (ps: (@list Z)),
+ALL (rs: (@list Z)),
+ALL (repr_of: (Z -> Z)),
+HoareFun ([i32;  * i32;  * i32; i32; i32], void)%ctype
+  (fun '((_ as n), ((_ as parent), ((_ as rank), ((_ as x), (_ as y))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (0 <= x) ”
+  &&  “ (x < n) ”
+  &&  “ (0 <= y) ”
+  &&  “ (y < n) ”
+  &&  “ (uf_abstract (uf_state_of (n) (ps) (rs)) repr_of ) ”
+  &&  (IntArray.full parent n ps )
+  **  (IntArray.full rank n rs )))
+  (fun '((_ as n), ((_ as parent), ((_ as rank), ((_ as x), (_ as y))))) (_ : unit) =>
+  (EX (ps1: (@list Z))  (rs1: (@list Z))  (repr_of1: (Z -> Z)) ,
+  “ (uf_abstract (uf_state_of (n) (ps1) (rs1)) repr_of1 ) ”
+  &&  “ (merge (valid ((uf_state_of (n) (ps1) (rs1)))) repr_of x y repr_of1 ) ”
+  &&  (IntArray.full parent n ps1 )
+  **  (IntArray.full rank n rs1 )))
+  F.
+End uf_union_c.
+Module uf_find_c.
+Definition low_level_spec : naive_C_Rules.Spec ([i32;  * i32;  * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (ps: (@list Z)),
+ALL (rs: (@list Z)),
+ALL (X: (Z -> (uf_state -> Prop))),
+HoareFun ([i32;  * i32;  * i32; i32], i32)%ctype
+  (fun '((_ as n), ((_ as parent), ((_ as rank), (_ as x)))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (0 <= x) ”
+  &&  “ (x < n) ”
+  &&  “ ((@safeExec uf_state Z) ((@equiv uf_state _) ((uf_state_of (n) (ps) (rs)))) (uf_find (x)) X ) ”
+  &&  (IntArray.full parent n ps )
+  **  (IntArray.full rank n rs )))
+  (fun '((_ as n), ((_ as parent), ((_ as rank), (_ as x)))) retval =>
+  (EX (ps1: (@list Z)) ,
+  “ (0 <= retval) ”
+  &&  “ (retval < n) ”
+  &&  “ ((@safeExec uf_state Z) ((@equiv uf_state _) ((uf_state_of (n) (ps1) (rs)))) ((@Monad.ret ( MonadErr.M  uf_state) _ Z) (retval)) X ) ”
+  &&  (IntArray.full parent n ps1 )
+  **  (IntArray.full rank n rs )))
+  F.
+Definition low_level_spec_aux : naive_C_Rules.Spec ([i32;  * i32;  * i32; i32], i32)%ctype :=
+  fun F =>
+ALL B : Type,
+ALL (ps: (@list Z)),
+ALL (rs: (@list Z)),
+ALL (c: (Z -> (@ MonadErr.M  uf_state B))),
+ALL (X: (B -> (uf_state -> Prop))),
+HoareFun ([i32;  * i32;  * i32; i32], i32)%ctype
+  (fun '((_ as n), ((_ as parent), ((_ as rank), (_ as x)))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (0 <= x) ”
+  &&  “ (x < n) ”
+  &&  “ ((@safeExec uf_state B) ((@equiv uf_state _) ((uf_state_of (n) (ps) (rs)))) ((@Monad.bind ( MonadErr.M  uf_state) _ Z B) ((uf_find (x))) (c)) X ) ”
+  &&  (IntArray.full parent n ps )
+  **  (IntArray.full rank n rs )))
+  (fun '((_ as n), ((_ as parent), ((_ as rank), (_ as x)))) retval =>
+  (EX (ps1: (@list Z)) ,
+  “ (0 <= retval) ”
+  &&  “ (retval < n) ”
+  &&  “ ((@safeExec uf_state B) ((@equiv uf_state _) ((uf_state_of (n) (ps1) (rs)))) ((@applyf Z (@ MonadErr.M  uf_state B)) (c) (retval)) X ) ”
+  &&  (IntArray.full parent n ps1 )
+  **  (IntArray.full rank n rs )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([i32;  * i32;  * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (ps: (@list Z)),
+ALL (rs: (@list Z)),
+ALL (repr_of: (Z -> Z)),
+HoareFun ([i32;  * i32;  * i32; i32], i32)%ctype
+  (fun '((_ as n), ((_ as parent), ((_ as rank), (_ as x)))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (0 <= x) ”
+  &&  “ (x < n) ”
+  &&  “ (uf_abstract (uf_state_of (n) (ps) (rs)) repr_of ) ”
+  &&  (IntArray.full parent n ps )
+  **  (IntArray.full rank n rs )))
+  (fun '((_ as n), ((_ as parent), ((_ as rank), (_ as x)))) retval =>
+  (EX (ps1: (@list Z)) ,
+  “ (retval = (repr_of (x))) ”
+  &&  “ (uf_abstract (uf_state_of (n) (ps1) (rs)) repr_of ) ”
+  &&  (IntArray.full parent n ps1 )
+  **  (IntArray.full rank n rs )))
+  F.
+End uf_find_c.
+End Specs.
+
+Module FnPtrSpec.
+Module uf_union_c.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "uf_union_c" ) ) Specs.uf_union_c.low_level_spec.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "uf_union_c" ) ) Specs.uf_union_c.high_level_spec.
+End uf_union_c.
+Module uf_find_c.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "uf_find_c" ) ) Specs.uf_find_c.low_level_spec.
+Definition low_level_spec_aux : Assertion :=
+  func_ptr_spec ( &( "uf_find_c" ) ) Specs.uf_find_c.low_level_spec_aux.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "uf_find_c" ) ) Specs.uf_find_c.high_level_spec.
+End uf_find_c.
+End FnPtrSpec.
+
 (*----- Function uf_find_c -----*)
 
 Definition uf_find_c_entail_wit_1 :=
@@ -803,13 +939,13 @@ forall (X: (unit -> (uf_state -> Prop))) (n: Z) (parent: Z) (rank: Z) (ps2: (@li
 (* Shallow FunAssertion specs for uf_union_c. *)
 Definition uf_union_c_sig : FuncSig := ([i32;  * i32;  * i32; i32; i32], void)%ctype.
 
-Definition uf_union_c_low_level_spec : Spec uf_union_c_sig :=
+Definition uf_union_c_low_level_spec : naive_C_Rules.Spec uf_union_c_sig :=
   fun F =>
 ALL (ps: (@list Z)),
 ALL (rs: (@list Z)),
 ALL (X: (unit -> (uf_state -> Prop))),
 HoareFun ([i32;  * i32;  * i32; i32; i32], void)%ctype
-  (fun '(n, (parent, (rank, (x, y)))) =>
+  (fun '((_ as n), ((_ as parent), ((_ as rank), ((_ as x), (_ as y))))) =>
   (“ (0 <= n) ”
   &&  “ (n <= INT_MAX) ”
   &&  “ (0 <= x) ”
@@ -819,20 +955,20 @@ HoareFun ([i32;  * i32;  * i32; i32; i32], void)%ctype
   &&  “ ((@safeExec uf_state unit) ((@equiv uf_state _) ((uf_state_of (n) (ps) (rs)))) (uf_union (x) (y)) X ) ”
   &&  (IntArray.full parent n ps )
   **  (IntArray.full rank n rs )))
-  (fun '(n, (parent, (rank, (x, y)))) (_ : unit) =>
+  (fun '((_ as n), ((_ as parent), ((_ as rank), ((_ as x), (_ as y))))) (_ : unit) =>
   (EX (ps1: (@list Z))  (rs1: (@list Z)) ,
   “ ((@safeExec uf_state unit) ((@equiv uf_state _) ((uf_state_of (n) (ps1) (rs1)))) ((@Monad.ret ( MonadErr.M  uf_state) _ unit) (tt)) X ) ”
   &&  (IntArray.full parent n ps1 )
   **  (IntArray.full rank n rs1 )))
   F.
 
-Definition uf_union_c_high_level_spec : Spec uf_union_c_sig :=
+Definition uf_union_c_high_level_spec : naive_C_Rules.Spec uf_union_c_sig :=
   fun F =>
 ALL (ps: (@list Z)),
 ALL (rs: (@list Z)),
 ALL (repr_of: (Z -> Z)),
 HoareFun ([i32;  * i32;  * i32; i32; i32], void)%ctype
-  (fun '(n, (parent, (rank, (x, y)))) =>
+  (fun '((_ as n), ((_ as parent), ((_ as rank), ((_ as x), (_ as y))))) =>
   (“ (0 <= n) ”
   &&  “ (n <= INT_MAX) ”
   &&  “ (0 <= x) ”
@@ -842,7 +978,7 @@ HoareFun ([i32;  * i32;  * i32; i32; i32], void)%ctype
   &&  “ (uf_abstract (uf_state_of (n) (ps) (rs)) repr_of ) ”
   &&  (IntArray.full parent n ps )
   **  (IntArray.full rank n rs )))
-  (fun '(n, (parent, (rank, (x, y)))) (_ : unit) =>
+  (fun '((_ as n), ((_ as parent), ((_ as rank), ((_ as x), (_ as y))))) (_ : unit) =>
   (EX (ps1: (@list Z))  (rs1: (@list Z))  (repr_of1: (Z -> Z)) ,
   “ (uf_abstract (uf_state_of (n) (ps1) (rs1)) repr_of1 ) ”
   &&  “ (merge (valid ((uf_state_of (n) (ps1) (rs1)))) repr_of x y repr_of1 ) ”
@@ -888,13 +1024,13 @@ EX (ps_2: (@list Z)) (rs_2: (@list Z)) (X: (unit -> (uf_state -> Prop))) ,
 (* Shallow FunAssertion specs for uf_find_c. *)
 Definition uf_find_c_sig : FuncSig := ([i32;  * i32;  * i32; i32], i32)%ctype.
 
-Definition uf_find_c_low_level_spec : Spec uf_find_c_sig :=
+Definition uf_find_c_low_level_spec : naive_C_Rules.Spec uf_find_c_sig :=
   fun F =>
 ALL (ps: (@list Z)),
 ALL (rs: (@list Z)),
 ALL (X: (Z -> (uf_state -> Prop))),
 HoareFun ([i32;  * i32;  * i32; i32], i32)%ctype
-  (fun '(n, (parent, (rank, x))) =>
+  (fun '((_ as n), ((_ as parent), ((_ as rank), (_ as x)))) =>
   (“ (0 <= n) ”
   &&  “ (n <= INT_MAX) ”
   &&  “ (0 <= x) ”
@@ -902,7 +1038,7 @@ HoareFun ([i32;  * i32;  * i32; i32], i32)%ctype
   &&  “ ((@safeExec uf_state Z) ((@equiv uf_state _) ((uf_state_of (n) (ps) (rs)))) (uf_find (x)) X ) ”
   &&  (IntArray.full parent n ps )
   **  (IntArray.full rank n rs )))
-  (fun '(n, (parent, (rank, x))) retval =>
+  (fun '((_ as n), ((_ as parent), ((_ as rank), (_ as x)))) retval =>
   (EX (ps1: (@list Z)) ,
   “ (0 <= retval) ”
   &&  “ (retval < n) ”
@@ -911,7 +1047,7 @@ HoareFun ([i32;  * i32;  * i32; i32], i32)%ctype
   **  (IntArray.full rank n rs )))
   F.
 
-Definition uf_find_c_low_level_spec_aux : Spec uf_find_c_sig :=
+Definition uf_find_c_low_level_spec_aux : naive_C_Rules.Spec uf_find_c_sig :=
   fun F =>
 ALL B : Type,
 ALL (ps: (@list Z)),
@@ -919,7 +1055,7 @@ ALL (rs: (@list Z)),
 ALL (c: (Z -> (@ MonadErr.M  uf_state B))),
 ALL (X: (B -> (uf_state -> Prop))),
 HoareFun ([i32;  * i32;  * i32; i32], i32)%ctype
-  (fun '(n, (parent, (rank, x))) =>
+  (fun '((_ as n), ((_ as parent), ((_ as rank), (_ as x)))) =>
   (“ (0 <= n) ”
   &&  “ (n <= INT_MAX) ”
   &&  “ (0 <= x) ”
@@ -927,7 +1063,7 @@ HoareFun ([i32;  * i32;  * i32; i32], i32)%ctype
   &&  “ ((@safeExec uf_state B) ((@equiv uf_state _) ((uf_state_of (n) (ps) (rs)))) ((@Monad.bind ( MonadErr.M  uf_state) _ Z B) ((uf_find (x))) (c)) X ) ”
   &&  (IntArray.full parent n ps )
   **  (IntArray.full rank n rs )))
-  (fun '(n, (parent, (rank, x))) retval =>
+  (fun '((_ as n), ((_ as parent), ((_ as rank), (_ as x)))) retval =>
   (EX (ps1: (@list Z)) ,
   “ (0 <= retval) ”
   &&  “ (retval < n) ”
@@ -936,13 +1072,13 @@ HoareFun ([i32;  * i32;  * i32; i32], i32)%ctype
   **  (IntArray.full rank n rs )))
   F.
 
-Definition uf_find_c_high_level_spec : Spec uf_find_c_sig :=
+Definition uf_find_c_high_level_spec : naive_C_Rules.Spec uf_find_c_sig :=
   fun F =>
 ALL (ps: (@list Z)),
 ALL (rs: (@list Z)),
 ALL (repr_of: (Z -> Z)),
 HoareFun ([i32;  * i32;  * i32; i32], i32)%ctype
-  (fun '(n, (parent, (rank, x))) =>
+  (fun '((_ as n), ((_ as parent), ((_ as rank), (_ as x)))) =>
   (“ (0 <= n) ”
   &&  “ (n <= INT_MAX) ”
   &&  “ (0 <= x) ”
@@ -950,7 +1086,7 @@ HoareFun ([i32;  * i32;  * i32; i32], i32)%ctype
   &&  “ (uf_abstract (uf_state_of (n) (ps) (rs)) repr_of ) ”
   &&  (IntArray.full parent n ps )
   **  (IntArray.full rank n rs )))
-  (fun '(n, (parent, (rank, x))) retval =>
+  (fun '((_ as n), ((_ as parent), ((_ as rank), (_ as x)))) retval =>
   (EX (ps1: (@list Z)) ,
   “ (retval = (repr_of (x))) ”
   &&  “ (uf_abstract (uf_state_of (n) (ps1) (rs)) repr_of ) ”

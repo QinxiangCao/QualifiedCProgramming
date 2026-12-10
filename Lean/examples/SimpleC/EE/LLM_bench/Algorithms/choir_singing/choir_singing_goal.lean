@@ -149,6 +149,23 @@ forall (PreH1 : (i < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 
 
 noncomputable def choir_singing_safety_wit_5 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_written : (List Int)) (right_written : (List Int)) (i : Int) ,
+forall (PreH1 : (i < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= numsSize)) (PreH7 : ((@Forall Int) ((@Eq Int) (1)) left_written)) (PreH8 : ((@Forall Int) ((@Eq Int) (1)) right_written)) ,
+  (intArray.seg ( &( "dp_right" ) ) (0 : Int) (i + 1) (right_written ++ (1 :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "dp_right" ) ) (i + 1) numsSize)
+  ** (intArray.seg ( &( "dp_left" ) ) (0 : Int) (i + 1) (left_written ++ (1 :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "dp_left" ) ) (i + 1) numsSize)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full nums numsSize heights)
+  ** (intArray.undef_seg ( &( "dp_left" ) ) numsSize 100)
+  ** (intArray.undef_seg ( &( "dp_right" ) ) numsSize 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def choir_singing_safety_wit_6 : Prop :=
+  forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_written : (List Int)) (right_written : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= numsSize)) (PreH7 : ((@Forall Int) ((@Eq Int) (1)) left_written)) (PreH8 : ((@Forall Int) ((@Eq Int) (1)) right_written)) ,
   ((( &( "i" ) )) # Int |->_)
   ** ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -164,7 +181,7 @@ forall (PreH1 : (i >= numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def choir_singing_safety_wit_6 : Prop :=
+noncomputable def choir_singing_safety_wit_7 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= numsSize)) (PreH7 : (ChoirDPLeftPrefix heights left_values i)) (PreH8 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -180,7 +197,7 @@ forall (PreH1 : (i < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def choir_singing_safety_wit_7 : Prop :=
+noncomputable def choir_singing_safety_wit_8 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= numsSize)) (PreH7 : (ChoirDPLeftPrefix heights left_values i)) (PreH8 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -196,7 +213,7 @@ forall (PreH1 : (i < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def choir_singing_safety_wit_8 : Prop :=
+noncomputable def choir_singing_safety_wit_9 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (1 <= numsSize)) (PreH2 : (numsSize <= 100)) (PreH3 : (((@Zlength Int) (heights)) = numsSize)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < numsSize)) (PreH6 : ((-1) <= j)) (PreH7 : (j < i)) (PreH8 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH9 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
   ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -212,7 +229,7 @@ forall (PreH1 : (1 <= numsSize)) (PreH2 : (numsSize <= 100)) (PreH3 : (((@Zlengt
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def choir_singing_safety_wit_9 : Prop :=
+noncomputable def choir_singing_safety_wit_10 : Prop :=
   (
 forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH2 : (j >= (0 : Int))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((-1) <= j)) (PreH9 : (j < i)) (PreH10 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH11 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
@@ -246,7 +263,7 @@ forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH
   “ ((INT_MIN) <= ((Znth j left_values (0 : Int)) + 1)) ”
 )
 
-noncomputable def choir_singing_safety_wit_9_split_goal_1 : Prop :=
+noncomputable def choir_singing_safety_wit_10_split_goal_1 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH2 : (j >= (0 : Int))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((-1) <= j)) (PreH9 : (j < i)) (PreH10 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH11 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
   (intArray.full ( &( "dp_left" ) ) numsSize left_values)
@@ -261,7 +278,7 @@ forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH
 |--
   “ (((Znth j left_values (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def choir_singing_safety_wit_9_split_goal_2 : Prop :=
+noncomputable def choir_singing_safety_wit_10_split_goal_2 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH2 : (j >= (0 : Int))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((-1) <= j)) (PreH9 : (j < i)) (PreH10 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH11 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
   (intArray.full ( &( "dp_left" ) ) numsSize left_values)
@@ -275,24 +292,24 @@ forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH
   ** (intArray.undef_seg ( &( "dp_right" ) ) numsSize 100)
 |--
   “ ((INT_MIN) <= ((Znth j left_values (0 : Int)) + 1)) ”
-
-noncomputable def choir_singing_safety_wit_10 : Prop :=
-  forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
-forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH2 : (j >= (0 : Int))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((-1) <= j)) (PreH9 : (j < i)) (PreH10 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH11 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
-  (intArray.full ( &( "dp_left" ) ) numsSize left_values)
-  ** (intArray.full nums numsSize heights)
-  ** ((( &( "nums" ) )) # Ptr |-> (nums))
-  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** (intArray.undef_seg ( &( "dp_left" ) ) numsSize 100)
-  ** (intArray.full ( &( "dp_right" ) ) numsSize right_values)
-  ** (intArray.undef_seg ( &( "dp_right" ) ) numsSize 100)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
 
 noncomputable def choir_singing_safety_wit_11 : Prop :=
+  forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH2 : (j >= (0 : Int))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((-1) <= j)) (PreH9 : (j < i)) (PreH10 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH11 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
+  (intArray.full ( &( "dp_left" ) ) numsSize left_values)
+  ** (intArray.full nums numsSize heights)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.undef_seg ( &( "dp_left" ) ) numsSize 100)
+  ** (intArray.full ( &( "dp_right" ) ) numsSize right_values)
+  ** (intArray.undef_seg ( &( "dp_right" ) ) numsSize 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def choir_singing_safety_wit_12 : Prop :=
   (
 forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) > (Znth i left_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j >= (0 : Int))) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((-1) <= j)) (PreH10 : (j < i)) (PreH11 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH12 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
@@ -326,7 +343,7 @@ forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) > (Znth i left_values (0 :
   “ ((INT_MIN) <= ((Znth j left_values (0 : Int)) + 1)) ”
 )
 
-noncomputable def choir_singing_safety_wit_11_split_goal_1 : Prop :=
+noncomputable def choir_singing_safety_wit_12_split_goal_1 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) > (Znth i left_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j >= (0 : Int))) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((-1) <= j)) (PreH10 : (j < i)) (PreH11 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH12 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
   (intArray.full ( &( "dp_left" ) ) numsSize left_values)
@@ -341,7 +358,7 @@ forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) > (Znth i left_values (0 :
 |--
   “ (((Znth j left_values (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def choir_singing_safety_wit_11_split_goal_2 : Prop :=
+noncomputable def choir_singing_safety_wit_12_split_goal_2 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) > (Znth i left_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j >= (0 : Int))) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((-1) <= j)) (PreH10 : (j < i)) (PreH11 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH12 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
   (intArray.full ( &( "dp_left" ) ) numsSize left_values)
@@ -356,7 +373,7 @@ forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) > (Znth i left_values (0 :
 |--
   “ ((INT_MIN) <= ((Znth j left_values (0 : Int)) + 1)) ”
 
-noncomputable def choir_singing_safety_wit_12 : Prop :=
+noncomputable def choir_singing_safety_wit_13 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) > (Znth i left_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j >= (0 : Int))) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((-1) <= j)) (PreH10 : (j < i)) (PreH11 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH12 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
   (intArray.full ( &( "dp_left" ) ) numsSize left_values)
@@ -372,7 +389,7 @@ forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) > (Znth i left_values (0 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def choir_singing_safety_wit_13 : Prop :=
+noncomputable def choir_singing_safety_wit_14 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) > (Znth i left_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j >= (0 : Int))) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((-1) <= j)) (PreH10 : (j < i)) (PreH11 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH12 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
   (intArray.full ( &( "dp_left" ) ) numsSize ((@replace_Znth Int) (i) (((Znth j left_values (0 : Int)) + 1)) (left_values)))
@@ -388,7 +405,23 @@ forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) > (Znth i left_values (0 :
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def choir_singing_safety_wit_14 : Prop :=
+noncomputable def choir_singing_safety_wit_15 : Prop :=
+  forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) > (Znth i left_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j >= (0 : Int))) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((-1) <= j)) (PreH10 : (j < i)) (PreH11 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH12 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
+  (intArray.full ( &( "dp_left" ) ) numsSize ((@replace_Znth Int) (i) (((Znth j left_values (0 : Int)) + 1)) (left_values)))
+  ** (intArray.full nums numsSize heights)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.undef_seg ( &( "dp_left" ) ) numsSize 100)
+  ** (intArray.full ( &( "dp_right" ) ) numsSize right_values)
+  ** (intArray.undef_seg ( &( "dp_right" ) ) numsSize 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def choir_singing_safety_wit_16 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j heights (0 : Int)) >= (Znth i heights (0 : Int)))) (PreH2 : (j >= (0 : Int))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((-1) <= j)) (PreH9 : (j < i)) (PreH10 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH11 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
   (intArray.full nums numsSize heights)
@@ -404,7 +437,23 @@ forall (PreH1 : ((Znth j heights (0 : Int)) >= (Znth i heights (0 : Int)))) (Pre
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def choir_singing_safety_wit_15 : Prop :=
+noncomputable def choir_singing_safety_wit_17 : Prop :=
+  forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j heights (0 : Int)) >= (Znth i heights (0 : Int)))) (PreH2 : (j >= (0 : Int))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((-1) <= j)) (PreH9 : (j < i)) (PreH10 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH11 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
+  (intArray.full nums numsSize heights)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full ( &( "dp_left" ) ) numsSize left_values)
+  ** (intArray.undef_seg ( &( "dp_left" ) ) numsSize 100)
+  ** (intArray.full ( &( "dp_right" ) ) numsSize right_values)
+  ** (intArray.undef_seg ( &( "dp_right" ) ) numsSize 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def choir_singing_safety_wit_18 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) <= (Znth i left_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j >= (0 : Int))) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((-1) <= j)) (PreH10 : (j < i)) (PreH11 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH12 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
   (intArray.full ( &( "dp_left" ) ) numsSize left_values)
@@ -420,7 +469,23 @@ forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) <= (Znth i left_values (0 
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def choir_singing_safety_wit_16 : Prop :=
+noncomputable def choir_singing_safety_wit_19 : Prop :=
+  forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : (((Znth j left_values (0 : Int)) + 1) <= (Znth i left_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j >= (0 : Int))) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((-1) <= j)) (PreH10 : (j < i)) (PreH11 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH12 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
+  (intArray.full ( &( "dp_left" ) ) numsSize left_values)
+  ** (intArray.full nums numsSize heights)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.undef_seg ( &( "dp_left" ) ) numsSize 100)
+  ** (intArray.full ( &( "dp_right" ) ) numsSize right_values)
+  ** (intArray.undef_seg ( &( "dp_right" ) ) numsSize 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def choir_singing_safety_wit_20 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < numsSize)) (PreH7 : ((-1) <= j)) (PreH8 : (j < i)) (PreH9 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH10 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
   ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -435,7 +500,22 @@ forall (PreH1 : (j < (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <=
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def choir_singing_safety_wit_17 : Prop :=
+noncomputable def choir_singing_safety_wit_21 : Prop :=
+  forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : (j < (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < numsSize)) (PreH7 : ((-1) <= j)) (PreH8 : (j < i)) (PreH9 : (ChoirLeftInnerProgress heights left_values i (j + 1))) (PreH10 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
+  ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full nums numsSize heights)
+  ** (intArray.full ( &( "dp_left" ) ) numsSize left_values)
+  ** (intArray.undef_seg ( &( "dp_left" ) ) numsSize 100)
+  ** (intArray.full ( &( "dp_right" ) ) numsSize right_values)
+  ** (intArray.undef_seg ( &( "dp_right" ) ) numsSize 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def choir_singing_safety_wit_22 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= numsSize)) (PreH7 : (ChoirDPLeftPrefix heights left_values i)) (PreH8 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -450,7 +530,7 @@ forall (PreH1 : (i >= numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <=
   “ ((numsSize - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (numsSize - 1)) ”
 
-noncomputable def choir_singing_safety_wit_18 : Prop :=
+noncomputable def choir_singing_safety_wit_23 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= numsSize)) (PreH7 : (ChoirDPLeftPrefix heights left_values i)) (PreH8 : ((@Forall Int) ((@Eq Int) (1)) right_values)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -465,7 +545,7 @@ forall (PreH1 : (i >= numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def choir_singing_safety_wit_19 : Prop :=
+noncomputable def choir_singing_safety_wit_24 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= numsSize)) (PreH2 : (numsSize <= 100)) (PreH3 : (((@Zlength Int) (heights)) = numsSize)) (PreH4 : ((0 : Int) <= (i + 1))) (PreH5 : ((i + 1) <= numsSize)) (PreH6 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH7 : (ChoirDPRightSuffix heights right_values (i + 1))) ,
   ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -480,7 +560,7 @@ forall (PreH1 : (1 <= numsSize)) (PreH2 : (numsSize <= 100)) (PreH3 : (((@Zlengt
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def choir_singing_safety_wit_20 : Prop :=
+noncomputable def choir_singing_safety_wit_25 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= (i + 1))) (PreH6 : ((i + 1) <= numsSize)) (PreH7 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH8 : (ChoirDPRightSuffix heights right_values (i + 1))) ,
   ((( &( "j" ) )) # Int |->_)
@@ -496,7 +576,7 @@ forall (PreH1 : (i >= (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def choir_singing_safety_wit_21 : Prop :=
+noncomputable def choir_singing_safety_wit_26 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= (i + 1))) (PreH6 : ((i + 1) <= numsSize)) (PreH7 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH8 : (ChoirDPRightSuffix heights right_values (i + 1))) ,
   ((( &( "j" ) )) # Int |->_)
@@ -512,7 +592,7 @@ forall (PreH1 : (i >= (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def choir_singing_safety_wit_22 : Prop :=
+noncomputable def choir_singing_safety_wit_27 : Prop :=
   (
 forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH2 : (j < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((i + 1) <= j)) (PreH9 : (j <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirRightInnerProgress heights right_values i j)) ,
@@ -546,7 +626,7 @@ forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH
   “ ((INT_MIN) <= ((Znth j right_values (0 : Int)) + 1)) ”
 )
 
-noncomputable def choir_singing_safety_wit_22_split_goal_1 : Prop :=
+noncomputable def choir_singing_safety_wit_27_split_goal_1 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH2 : (j < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((i + 1) <= j)) (PreH9 : (j <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirRightInnerProgress heights right_values i j)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -561,7 +641,7 @@ forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH
 |--
   “ (((Znth j right_values (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def choir_singing_safety_wit_22_split_goal_2 : Prop :=
+noncomputable def choir_singing_safety_wit_27_split_goal_2 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH2 : (j < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((i + 1) <= j)) (PreH9 : (j <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirRightInnerProgress heights right_values i j)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -576,7 +656,7 @@ forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH
 |--
   “ ((INT_MIN) <= ((Znth j right_values (0 : Int)) + 1)) ”
 
-noncomputable def choir_singing_safety_wit_23 : Prop :=
+noncomputable def choir_singing_safety_wit_28 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH2 : (j < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((i + 1) <= j)) (PreH9 : (j <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirRightInnerProgress heights right_values i j)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -592,7 +672,7 @@ forall (PreH1 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def choir_singing_safety_wit_24 : Prop :=
+noncomputable def choir_singing_safety_wit_29 : Prop :=
   (
 forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) > (Znth i right_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j < numsSize)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((i + 1) <= j)) (PreH10 : (j <= numsSize)) (PreH11 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH12 : (ChoirRightInnerProgress heights right_values i j)) ,
@@ -626,7 +706,7 @@ forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) > (Znth i right_values (0
   “ ((INT_MIN) <= ((Znth j right_values (0 : Int)) + 1)) ”
 )
 
-noncomputable def choir_singing_safety_wit_24_split_goal_1 : Prop :=
+noncomputable def choir_singing_safety_wit_29_split_goal_1 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) > (Znth i right_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j < numsSize)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((i + 1) <= j)) (PreH10 : (j <= numsSize)) (PreH11 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH12 : (ChoirRightInnerProgress heights right_values i j)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -641,7 +721,7 @@ forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) > (Znth i right_values (0
 |--
   “ (((Znth j right_values (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def choir_singing_safety_wit_24_split_goal_2 : Prop :=
+noncomputable def choir_singing_safety_wit_29_split_goal_2 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) > (Znth i right_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j < numsSize)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((i + 1) <= j)) (PreH10 : (j <= numsSize)) (PreH11 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH12 : (ChoirRightInnerProgress heights right_values i j)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -656,7 +736,7 @@ forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) > (Znth i right_values (0
 |--
   “ ((INT_MIN) <= ((Znth j right_values (0 : Int)) + 1)) ”
 
-noncomputable def choir_singing_safety_wit_25 : Prop :=
+noncomputable def choir_singing_safety_wit_30 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) > (Znth i right_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j < numsSize)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((i + 1) <= j)) (PreH10 : (j <= numsSize)) (PreH11 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH12 : (ChoirRightInnerProgress heights right_values i j)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -672,7 +752,7 @@ forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) > (Znth i right_values (0
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def choir_singing_safety_wit_26 : Prop :=
+noncomputable def choir_singing_safety_wit_31 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) > (Znth i right_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j < numsSize)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((i + 1) <= j)) (PreH10 : (j <= numsSize)) (PreH11 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH12 : (ChoirRightInnerProgress heights right_values i j)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize ((@replace_Znth Int) (i) (((Znth j right_values (0 : Int)) + 1)) (right_values)))
@@ -688,7 +768,23 @@ forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) > (Znth i right_values (0
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def choir_singing_safety_wit_27 : Prop :=
+noncomputable def choir_singing_safety_wit_32 : Prop :=
+  forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) > (Znth i right_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j < numsSize)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((i + 1) <= j)) (PreH10 : (j <= numsSize)) (PreH11 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH12 : (ChoirRightInnerProgress heights right_values i j)) ,
+  (intArray.full ( &( "dp_right" ) ) numsSize ((@replace_Znth Int) (i) (((Znth j right_values (0 : Int)) + 1)) (right_values)))
+  ** (intArray.full nums numsSize heights)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full ( &( "dp_left" ) ) numsSize left_values)
+  ** (intArray.undef_seg ( &( "dp_left" ) ) numsSize 100)
+  ** (intArray.undef_seg ( &( "dp_right" ) ) numsSize 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def choir_singing_safety_wit_33 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j heights (0 : Int)) >= (Znth i heights (0 : Int)))) (PreH2 : (j < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((i + 1) <= j)) (PreH9 : (j <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirRightInnerProgress heights right_values i j)) ,
   (intArray.full nums numsSize heights)
@@ -704,7 +800,23 @@ forall (PreH1 : ((Znth j heights (0 : Int)) >= (Znth i heights (0 : Int)))) (Pre
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def choir_singing_safety_wit_28 : Prop :=
+noncomputable def choir_singing_safety_wit_34 : Prop :=
+  forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j heights (0 : Int)) >= (Znth i heights (0 : Int)))) (PreH2 : (j < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((i + 1) <= j)) (PreH9 : (j <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirRightInnerProgress heights right_values i j)) ,
+  (intArray.full nums numsSize heights)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full ( &( "dp_left" ) ) numsSize left_values)
+  ** (intArray.undef_seg ( &( "dp_left" ) ) numsSize 100)
+  ** (intArray.full ( &( "dp_right" ) ) numsSize right_values)
+  ** (intArray.undef_seg ( &( "dp_right" ) ) numsSize 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def choir_singing_safety_wit_35 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) <= (Znth i right_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j < numsSize)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((i + 1) <= j)) (PreH10 : (j <= numsSize)) (PreH11 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH12 : (ChoirRightInnerProgress heights right_values i j)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -720,7 +832,23 @@ forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) <= (Znth i right_values (
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def choir_singing_safety_wit_29 : Prop :=
+noncomputable def choir_singing_safety_wit_36 : Prop :=
+  forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : (((Znth j right_values (0 : Int)) + 1) <= (Znth i right_values (0 : Int)))) (PreH2 : ((Znth j heights (0 : Int)) < (Znth i heights (0 : Int)))) (PreH3 : (j < numsSize)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100)) (PreH6 : (((@Zlength Int) (heights)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((i + 1) <= j)) (PreH10 : (j <= numsSize)) (PreH11 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH12 : (ChoirRightInnerProgress heights right_values i j)) ,
+  (intArray.full ( &( "dp_right" ) ) numsSize right_values)
+  ** (intArray.full nums numsSize heights)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (intArray.full ( &( "dp_left" ) ) numsSize left_values)
+  ** (intArray.undef_seg ( &( "dp_left" ) ) numsSize 100)
+  ** (intArray.undef_seg ( &( "dp_right" ) ) numsSize 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def choir_singing_safety_wit_37 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < numsSize)) (PreH7 : ((i + 1) <= j)) (PreH8 : (j <= numsSize)) (PreH9 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH10 : (ChoirRightInnerProgress heights right_values i j)) ,
   ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -735,7 +863,22 @@ forall (PreH1 : (j >= numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <=
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def choir_singing_safety_wit_30 : Prop :=
+noncomputable def choir_singing_safety_wit_38 : Prop :=
+  forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < numsSize)) (PreH7 : ((i + 1) <= j)) (PreH8 : (j <= numsSize)) (PreH9 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH10 : (ChoirRightInnerProgress heights right_values i j)) ,
+  ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.full nums numsSize heights)
+  ** (intArray.full ( &( "dp_left" ) ) numsSize left_values)
+  ** (intArray.undef_seg ( &( "dp_left" ) ) numsSize 100)
+  ** (intArray.full ( &( "dp_right" ) ) numsSize right_values)
+  ** (intArray.undef_seg ( &( "dp_right" ) ) numsSize 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def choir_singing_safety_wit_39 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i < (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= (i + 1))) (PreH6 : ((i + 1) <= numsSize)) (PreH7 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH8 : (ChoirDPRightSuffix heights right_values (i + 1))) ,
   ((( &( "max_choir" ) )) # Int |->_)
@@ -750,7 +893,7 @@ forall (PreH1 : (i < (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def choir_singing_safety_wit_31 : Prop :=
+noncomputable def choir_singing_safety_wit_40 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i < (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= (i + 1))) (PreH6 : ((i + 1) <= numsSize)) (PreH7 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH8 : (ChoirDPRightSuffix heights right_values (i + 1))) ,
   ((( &( "k" ) )) # Int |->_)
@@ -766,7 +909,7 @@ forall (PreH1 : (i < (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def choir_singing_safety_wit_32 : Prop :=
+noncomputable def choir_singing_safety_wit_41 : Prop :=
   (
 forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (k < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= numsSize)) (PreH7 : ((0 : Int) <= max_choir)) (PreH8 : (max_choir <= numsSize)) (PreH9 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH10 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH11 : (ChoirBestPrefix heights k max_choir)) ,
@@ -800,7 +943,7 @@ forall (PreH1 : (k < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 
   “ ((INT_MIN) <= ((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int)))) ”
 )
 
-noncomputable def choir_singing_safety_wit_32_split_goal_1 : Prop :=
+noncomputable def choir_singing_safety_wit_41_split_goal_1 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (k < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= numsSize)) (PreH7 : ((0 : Int) <= max_choir)) (PreH8 : (max_choir <= numsSize)) (PreH9 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH10 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH11 : (ChoirBestPrefix heights k max_choir)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -815,7 +958,7 @@ forall (PreH1 : (k < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 
 |--
   “ (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) <= INT_MAX) ”
 
-noncomputable def choir_singing_safety_wit_32_split_goal_2 : Prop :=
+noncomputable def choir_singing_safety_wit_41_split_goal_2 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (k < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100)) (PreH4 : (((@Zlength Int) (heights)) = numsSize)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= numsSize)) (PreH7 : ((0 : Int) <= max_choir)) (PreH8 : (max_choir <= numsSize)) (PreH9 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH10 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH11 : (ChoirBestPrefix heights k max_choir)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -830,7 +973,7 @@ forall (PreH1 : (k < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 
 |--
   “ ((INT_MIN) <= ((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int)))) ”
 
-noncomputable def choir_singing_safety_wit_33 : Prop :=
+noncomputable def choir_singing_safety_wit_42 : Prop :=
   (
 forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) > max_choir)) (PreH2 : (k < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= numsSize)) (PreH8 : ((0 : Int) <= max_choir)) (PreH9 : (max_choir <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH12 : (ChoirBestPrefix heights k max_choir)) ,
@@ -864,7 +1007,7 @@ forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int
   “ ((INT_MIN) <= (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) - 1)) ”
 )
 
-noncomputable def choir_singing_safety_wit_33_split_goal_1 : Prop :=
+noncomputable def choir_singing_safety_wit_42_split_goal_1 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) > max_choir)) (PreH2 : (k < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= numsSize)) (PreH8 : ((0 : Int) <= max_choir)) (PreH9 : (max_choir <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH12 : (ChoirBestPrefix heights k max_choir)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -879,7 +1022,7 @@ forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int
 |--
   “ ((((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) - 1) <= INT_MAX) ”
 
-noncomputable def choir_singing_safety_wit_33_split_goal_2 : Prop :=
+noncomputable def choir_singing_safety_wit_42_split_goal_2 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) > max_choir)) (PreH2 : (k < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= numsSize)) (PreH8 : ((0 : Int) <= max_choir)) (PreH9 : (max_choir <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH12 : (ChoirBestPrefix heights k max_choir)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -894,7 +1037,7 @@ forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int
 |--
   “ ((INT_MIN) <= (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) - 1)) ”
 
-noncomputable def choir_singing_safety_wit_34 : Prop :=
+noncomputable def choir_singing_safety_wit_43 : Prop :=
   (
 forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) > max_choir)) (PreH2 : (k < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= numsSize)) (PreH8 : ((0 : Int) <= max_choir)) (PreH9 : (max_choir <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH12 : (ChoirBestPrefix heights k max_choir)) ,
@@ -928,7 +1071,7 @@ forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int
   “ ((INT_MIN) <= ((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int)))) ”
 )
 
-noncomputable def choir_singing_safety_wit_34_split_goal_1 : Prop :=
+noncomputable def choir_singing_safety_wit_43_split_goal_1 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) > max_choir)) (PreH2 : (k < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= numsSize)) (PreH8 : ((0 : Int) <= max_choir)) (PreH9 : (max_choir <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH12 : (ChoirBestPrefix heights k max_choir)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -943,7 +1086,7 @@ forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int
 |--
   “ (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) <= INT_MAX) ”
 
-noncomputable def choir_singing_safety_wit_34_split_goal_2 : Prop :=
+noncomputable def choir_singing_safety_wit_43_split_goal_2 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) > max_choir)) (PreH2 : (k < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= numsSize)) (PreH8 : ((0 : Int) <= max_choir)) (PreH9 : (max_choir <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH12 : (ChoirBestPrefix heights k max_choir)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -958,7 +1101,7 @@ forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int
 |--
   “ ((INT_MIN) <= ((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int)))) ”
 
-noncomputable def choir_singing_safety_wit_35 : Prop :=
+noncomputable def choir_singing_safety_wit_44 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) > max_choir)) (PreH2 : (k < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= numsSize)) (PreH8 : ((0 : Int) <= max_choir)) (PreH9 : (max_choir <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH12 : (ChoirBestPrefix heights k max_choir)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -974,7 +1117,7 @@ forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def choir_singing_safety_wit_36 : Prop :=
+noncomputable def choir_singing_safety_wit_45 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) > max_choir)) (PreH2 : (k < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= numsSize)) (PreH8 : ((0 : Int) <= max_choir)) (PreH9 : (max_choir <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH12 : (ChoirBestPrefix heights k max_choir)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -990,7 +1133,23 @@ forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def choir_singing_safety_wit_37 : Prop :=
+noncomputable def choir_singing_safety_wit_46 : Prop :=
+  forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
+forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) > max_choir)) (PreH2 : (k < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= numsSize)) (PreH8 : ((0 : Int) <= max_choir)) (PreH9 : (max_choir <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH12 : (ChoirBestPrefix heights k max_choir)) ,
+  (intArray.full ( &( "dp_right" ) ) numsSize right_values)
+  ** (intArray.full ( &( "dp_left" ) ) numsSize left_values)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "max_choir" ) )) # Int |-> ((((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) - 1)))
+  ** (intArray.full nums numsSize heights)
+  ** (intArray.undef_seg ( &( "dp_left" ) ) numsSize 100)
+  ** (intArray.undef_seg ( &( "dp_right" ) ) numsSize 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def choir_singing_safety_wit_47 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
 forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) <= max_choir)) (PreH2 : (k < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= numsSize)) (PreH8 : ((0 : Int) <= max_choir)) (PreH9 : (max_choir <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH12 : (ChoirBestPrefix heights k max_choir)) ,
   (intArray.full ( &( "dp_right" ) ) numsSize right_values)
@@ -1006,7 +1165,23 @@ forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def choir_singing_safety_wit_38 : Prop :=
+noncomputable def choir_singing_safety_wit_48 : Prop :=
+  forall (heights : (List Int)) (nums : Int) (numsSize : Int) (left_values : (List Int)) (right_values : (List Int)) (k : Int) (max_choir : Int) ,
+forall (PreH1 : (((Znth k left_values (0 : Int)) + (Znth k right_values (0 : Int))) <= max_choir)) (PreH2 : (k < numsSize)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100)) (PreH5 : (((@Zlength Int) (heights)) = numsSize)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= numsSize)) (PreH8 : ((0 : Int) <= max_choir)) (PreH9 : (max_choir <= numsSize)) (PreH10 : (ChoirDPLeftPrefix heights left_values numsSize)) (PreH11 : (ChoirDPRightSuffix heights right_values (0 : Int))) (PreH12 : (ChoirBestPrefix heights k max_choir)) ,
+  (intArray.full ( &( "dp_right" ) ) numsSize right_values)
+  ** (intArray.full ( &( "dp_left" ) ) numsSize left_values)
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "max_choir" ) )) # Int |-> (max_choir))
+  ** (intArray.full nums numsSize heights)
+  ** (intArray.undef_seg ( &( "dp_left" ) ) numsSize 100)
+  ** (intArray.undef_seg ( &( "dp_right" ) ) numsSize 100)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def choir_singing_safety_wit_49 : Prop :=
   forall (heights : (List Int)) (nums : Int) (numsSize : Int) (max_choir : Int) ,
 forall (PreH1 : (1 <= numsSize)) (PreH2 : (numsSize <= 100)) (PreH3 : ((0 : Int) <= max_choir)) (PreH4 : (max_choir <= numsSize)) (PreH5 : (ChoirMinimumRemovals heights (numsSize - max_choir))) ,
   ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -2308,8 +2483,8 @@ structure VC_Correct : Type where
   proof_of_choir_singing_safety_wit_6 : choir_singing_safety_wit_6
   proof_of_choir_singing_safety_wit_7 : choir_singing_safety_wit_7
   proof_of_choir_singing_safety_wit_8 : choir_singing_safety_wit_8
-  proof_of_choir_singing_safety_wit_10 : choir_singing_safety_wit_10
-  proof_of_choir_singing_safety_wit_12 : choir_singing_safety_wit_12
+  proof_of_choir_singing_safety_wit_9 : choir_singing_safety_wit_9
+  proof_of_choir_singing_safety_wit_11 : choir_singing_safety_wit_11
   proof_of_choir_singing_safety_wit_13 : choir_singing_safety_wit_13
   proof_of_choir_singing_safety_wit_14 : choir_singing_safety_wit_14
   proof_of_choir_singing_safety_wit_15 : choir_singing_safety_wit_15
@@ -2319,18 +2494,29 @@ structure VC_Correct : Type where
   proof_of_choir_singing_safety_wit_19 : choir_singing_safety_wit_19
   proof_of_choir_singing_safety_wit_20 : choir_singing_safety_wit_20
   proof_of_choir_singing_safety_wit_21 : choir_singing_safety_wit_21
+  proof_of_choir_singing_safety_wit_22 : choir_singing_safety_wit_22
   proof_of_choir_singing_safety_wit_23 : choir_singing_safety_wit_23
+  proof_of_choir_singing_safety_wit_24 : choir_singing_safety_wit_24
   proof_of_choir_singing_safety_wit_25 : choir_singing_safety_wit_25
   proof_of_choir_singing_safety_wit_26 : choir_singing_safety_wit_26
-  proof_of_choir_singing_safety_wit_27 : choir_singing_safety_wit_27
   proof_of_choir_singing_safety_wit_28 : choir_singing_safety_wit_28
-  proof_of_choir_singing_safety_wit_29 : choir_singing_safety_wit_29
   proof_of_choir_singing_safety_wit_30 : choir_singing_safety_wit_30
   proof_of_choir_singing_safety_wit_31 : choir_singing_safety_wit_31
+  proof_of_choir_singing_safety_wit_32 : choir_singing_safety_wit_32
+  proof_of_choir_singing_safety_wit_33 : choir_singing_safety_wit_33
+  proof_of_choir_singing_safety_wit_34 : choir_singing_safety_wit_34
   proof_of_choir_singing_safety_wit_35 : choir_singing_safety_wit_35
   proof_of_choir_singing_safety_wit_36 : choir_singing_safety_wit_36
   proof_of_choir_singing_safety_wit_37 : choir_singing_safety_wit_37
   proof_of_choir_singing_safety_wit_38 : choir_singing_safety_wit_38
+  proof_of_choir_singing_safety_wit_39 : choir_singing_safety_wit_39
+  proof_of_choir_singing_safety_wit_40 : choir_singing_safety_wit_40
+  proof_of_choir_singing_safety_wit_44 : choir_singing_safety_wit_44
+  proof_of_choir_singing_safety_wit_45 : choir_singing_safety_wit_45
+  proof_of_choir_singing_safety_wit_46 : choir_singing_safety_wit_46
+  proof_of_choir_singing_safety_wit_47 : choir_singing_safety_wit_47
+  proof_of_choir_singing_safety_wit_48 : choir_singing_safety_wit_48
+  proof_of_choir_singing_safety_wit_49 : choir_singing_safety_wit_49
   proof_of_choir_singing_return_wit_1 : choir_singing_return_wit_1
   proof_of_choir_singing_partial_solve_wit_1 : choir_singing_partial_solve_wit_1
   proof_of_choir_singing_partial_solve_wit_2 : choir_singing_partial_solve_wit_2
@@ -2350,13 +2536,13 @@ structure VC_Correct : Type where
   proof_of_choir_singing_partial_solve_wit_16 : choir_singing_partial_solve_wit_16
   proof_of_choir_singing_partial_solve_wit_17 : choir_singing_partial_solve_wit_17
   proof_of_choir_singing_partial_solve_wit_18 : choir_singing_partial_solve_wit_18
-  proof_of_choir_singing_safety_wit_9 : choir_singing_safety_wit_9
-  proof_of_choir_singing_safety_wit_11 : choir_singing_safety_wit_11
-  proof_of_choir_singing_safety_wit_22 : choir_singing_safety_wit_22
-  proof_of_choir_singing_safety_wit_24 : choir_singing_safety_wit_24
-  proof_of_choir_singing_safety_wit_32 : choir_singing_safety_wit_32
-  proof_of_choir_singing_safety_wit_33 : choir_singing_safety_wit_33
-  proof_of_choir_singing_safety_wit_34 : choir_singing_safety_wit_34
+  proof_of_choir_singing_safety_wit_10 : choir_singing_safety_wit_10
+  proof_of_choir_singing_safety_wit_12 : choir_singing_safety_wit_12
+  proof_of_choir_singing_safety_wit_27 : choir_singing_safety_wit_27
+  proof_of_choir_singing_safety_wit_29 : choir_singing_safety_wit_29
+  proof_of_choir_singing_safety_wit_41 : choir_singing_safety_wit_41
+  proof_of_choir_singing_safety_wit_42 : choir_singing_safety_wit_42
+  proof_of_choir_singing_safety_wit_43 : choir_singing_safety_wit_43
   proof_of_choir_singing_entail_wit_1 : choir_singing_entail_wit_1
   proof_of_choir_singing_entail_wit_2 : choir_singing_entail_wit_2
   proof_of_choir_singing_entail_wit_3 : choir_singing_entail_wit_3

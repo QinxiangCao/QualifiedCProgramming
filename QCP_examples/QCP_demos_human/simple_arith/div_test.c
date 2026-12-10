@@ -1,6 +1,7 @@
 
 
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_human.simple_arith.PDiv_lib */
+/*@ Import Isabelle imports div_test_lib */
 /*@ Import Lean import SimpleC.EE.QCP_demos_LLM.simple_arith.PDiv_lib */
 /*@ Import Lean open SimpleC.EE.QCP_demos_LLM */
 

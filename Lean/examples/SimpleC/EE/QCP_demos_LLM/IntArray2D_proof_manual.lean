@@ -25,26 +25,14 @@ private theorem quot_bounds (s c : Int) (hs : 0 < s) (hc : 0 < c) :
     simpa using h
 
 
-theorem proof_of_max_fill_array2_safety_wit_6_split_goal_1 : SimpleC.EE.QCP_demos_LLM.IntArray2D_goal.max_fill_array2_safety_wit_6_split_goal_1 := by
+theorem proof_of_max_fill_array2_safety_wit_7_split_goal_1 : SimpleC.EE.QCP_demos_LLM.IntArray2D_goal.max_fill_array2_safety_wit_7_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
   have hcell := PreH12 i j (by omega)
   entailer_with (int_auto)
 
-theorem proof_of_max_fill_array2_safety_wit_6_split_goal_2 : SimpleC.EE.QCP_demos_LLM.IntArray2D_goal.max_fill_array2_safety_wit_6_split_goal_2 := by
+theorem proof_of_max_fill_array2_safety_wit_7_split_goal_2 : SimpleC.EE.QCP_demos_LLM.IntArray2D_goal.max_fill_array2_safety_wit_7_split_goal_2 := by
   LLM_pre_process (first | omega | int_auto)
   have hcell := PreH12 i j (by omega)
-  entailer_with (int_auto)
-
-theorem proof_of_max_fill_array2_safety_wit_9_split_goal_1 : SimpleC.EE.QCP_demos_LLM.IntArray2D_goal.max_fill_array2_safety_wit_9_split_goal_1 := by
-  LLM_pre_process (first | omega | int_auto)
-  have hq := quot_bounds sum capacity (by omega) (by omega)
-  have hi : i * grid_cols <= 100 * 100 := Int.mul_le_mul (by omega) (by omega) (by omega) (by omega)
-  entailer_with (int_auto)
-
-theorem proof_of_max_fill_array2_safety_wit_9_split_goal_2 : SimpleC.EE.QCP_demos_LLM.IntArray2D_goal.max_fill_array2_safety_wit_9_split_goal_2 := by
-  LLM_pre_process (first | omega | int_auto)
-  have hq := quot_bounds sum capacity (by omega) (by omega)
-  have hi : i * grid_cols <= 100 * 100 := Int.mul_le_mul (by omega) (by omega) (by omega) (by omega)
   entailer_with (int_auto)
 
 theorem proof_of_max_fill_array2_safety_wit_10_split_goal_1 : SimpleC.EE.QCP_demos_LLM.IntArray2D_goal.max_fill_array2_safety_wit_10_split_goal_1 := by
@@ -54,6 +42,18 @@ theorem proof_of_max_fill_array2_safety_wit_10_split_goal_1 : SimpleC.EE.QCP_dem
   entailer_with (int_auto)
 
 theorem proof_of_max_fill_array2_safety_wit_10_split_goal_2 : SimpleC.EE.QCP_demos_LLM.IntArray2D_goal.max_fill_array2_safety_wit_10_split_goal_2 := by
+  LLM_pre_process (first | omega | int_auto)
+  have hq := quot_bounds sum capacity (by omega) (by omega)
+  have hi : i * grid_cols <= 100 * 100 := Int.mul_le_mul (by omega) (by omega) (by omega) (by omega)
+  entailer_with (int_auto)
+
+theorem proof_of_max_fill_array2_safety_wit_11_split_goal_1 : SimpleC.EE.QCP_demos_LLM.IntArray2D_goal.max_fill_array2_safety_wit_11_split_goal_1 := by
+  LLM_pre_process (first | omega | int_auto)
+  have hq := quot_bounds sum capacity (by omega) (by omega)
+  have hi : i * grid_cols <= 100 * 100 := Int.mul_le_mul (by omega) (by omega) (by omega) (by omega)
+  entailer_with (int_auto)
+
+theorem proof_of_max_fill_array2_safety_wit_11_split_goal_2 : SimpleC.EE.QCP_demos_LLM.IntArray2D_goal.max_fill_array2_safety_wit_11_split_goal_2 := by
   LLM_pre_process (first | omega | int_auto)
   have hq := quot_bounds sum capacity (by omega) (by omega)
   have hi : i * grid_cols <= 100 * 100 := Int.mul_le_mul (by omega) (by omega) (by omega) (by omega)
@@ -110,26 +110,14 @@ theorem proof_of_max_fill_array2_entail_wit_4_2_split_goal_1 : SimpleC.EE.QCP_de
   omega
 
 
-theorem proof_of_max_fill_array2_safety_wit_6 : SimpleC.EE.QCP_demos_LLM.IntArray2D_goal.max_fill_array2_safety_wit_6 := by
+theorem proof_of_max_fill_array2_safety_wit_7 : SimpleC.EE.QCP_demos_LLM.IntArray2D_goal.max_fill_array2_safety_wit_7 := by
   right
   intro rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 state hs
   repeat' first
-    | exact proof_of_max_fill_array2_safety_wit_6_split_goal_1 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 state hs
-    | exact proof_of_max_fill_array2_safety_wit_6_split_goal_1 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-    | exact proof_of_max_fill_array2_safety_wit_6_split_goal_2 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 state hs
-    | exact proof_of_max_fill_array2_safety_wit_6_split_goal_2 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
-    | exact hs.2
-    | exact hs
-    | constructor
-
-theorem proof_of_max_fill_array2_safety_wit_9 : SimpleC.EE.QCP_demos_LLM.IntArray2D_goal.max_fill_array2_safety_wit_9 := by
-  right
-  intro rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 state hs
-  repeat' first
-    | exact proof_of_max_fill_array2_safety_wit_9_split_goal_1 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 state hs
-    | exact proof_of_max_fill_array2_safety_wit_9_split_goal_1 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
-    | exact proof_of_max_fill_array2_safety_wit_9_split_goal_2 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 state hs
-    | exact proof_of_max_fill_array2_safety_wit_9_split_goal_2 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+    | exact proof_of_max_fill_array2_safety_wit_7_split_goal_1 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 state hs
+    | exact proof_of_max_fill_array2_safety_wit_7_split_goal_1 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+    | exact proof_of_max_fill_array2_safety_wit_7_split_goal_2 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 state hs
+    | exact proof_of_max_fill_array2_safety_wit_7_split_goal_2 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
     | exact hs.2
     | exact hs
     | constructor
@@ -142,6 +130,18 @@ theorem proof_of_max_fill_array2_safety_wit_10 : SimpleC.EE.QCP_demos_LLM.IntArr
     | exact proof_of_max_fill_array2_safety_wit_10_split_goal_1 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
     | exact proof_of_max_fill_array2_safety_wit_10_split_goal_2 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 state hs
     | exact proof_of_max_fill_array2_safety_wit_10_split_goal_2 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+    | exact hs.2
+    | exact hs
+    | constructor
+
+theorem proof_of_max_fill_array2_safety_wit_11 : SimpleC.EE.QCP_demos_LLM.IntArray2D_goal.max_fill_array2_safety_wit_11 := by
+  right
+  intro rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 state hs
+  repeat' first
+    | exact proof_of_max_fill_array2_safety_wit_11_split_goal_1 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 state hs
+    | exact proof_of_max_fill_array2_safety_wit_11_split_goal_1 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+    | exact proof_of_max_fill_array2_safety_wit_11_split_goal_2 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 state hs
+    | exact proof_of_max_fill_array2_safety_wit_11_split_goal_2 rows grid grid_rows grid_cols capacity i out j sum __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
     | exact hs.2
     | exact hs
     | constructor

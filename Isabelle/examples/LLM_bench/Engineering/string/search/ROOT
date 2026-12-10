@@ -1,0 +1,4 @@
+session QCP_search = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "Strategy_string"
+  theories search_goal search_proof_auto search_proof_manual search_goal_check

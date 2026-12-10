@@ -1,10 +1,6 @@
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Lists.List.
-Require Import Coq.Arith.Wf_nat.
-Require Import Coq.Arith.Compare_dec.
-Require Import Coq.Arith.PeanoNat.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Classical_Prop List Wf_nat Compare_dec PeanoNat.
+From Corelib Require Import RelationClasses.
+From Stdlib Require Import Lia.
 Require Import SetsClass.SetsClass.
 From GraphLib Require Import graph_basic reachable_basic.
 

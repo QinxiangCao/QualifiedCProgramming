@@ -525,80 +525,32 @@ theorem proof_of_pull_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Codeforces
     first | assumption | rfl | omega | (solve | simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hvalL];omega) | (solve | rw[hvalR];simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hval];simp only[INT_MAX,INT_MIN];omega) | (solve | exact ⟨_,hcell⟩) | (solve | exact ⟨_,hcellL⟩) | (solve | exact ⟨_,hcellR⟩) | (solve | rw[hmidQ];first | assumption | exact hchild.1 | exact hchild.2) | (solve | rw[←hm];assumption) | (solve | rw[hmidQ,←hm];assumption) | (solve | exact hlast.symm) | (solve | rw[hcount];omega) | (solve | simp only[Zlength_nil,Zlength_cons,Znth,Int.toNat_zero,List.getD_cons_zero])
   exact hp0
 
-private noncomputable def canonical_build_safety_wit_10 : Prop :=
-(
-forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
-forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
-  ((( &( "mid" ) )) # Int |->_)
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "lo" ) )) # Int |-> (lo))
-  ** ((( &( "hi" ) )) # Int |-> (hi))
-  ** (naive_C_Rules.IntArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
-  ** (naive_C_Rules.IntArray2.mixed_full ( &( "seg" ) ) 400020 60 cells)
-|--
-  “ ((lo + hi) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (lo + hi)) ”
-) ∨
-(
-forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
-forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
-  ((( &( "mid" ) )) # Int |->_)
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "lo" ) )) # Int |-> (lo))
-  ** ((( &( "hi" ) )) # Int |-> (hi))
-  ** (naive_C_Rules.IntArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
-  ** (naive_C_Rules.IntArray2.mixed_full ( &( "seg" ) ) 400020 60 cells)
-|--
-  “ ((lo + hi) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (lo + hi)) ”
-)
-
-
-theorem proof_of_build_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.build_safety_wit_10 := by
-  change canonical_build_safety_wit_10
-  unfold canonical_build_safety_wit_10
-  left
-  intro cells arr n v lo hi H1 H2 H3 H4 H5 H6 H7 H8
-  intro heap hh
-  have hfits:NodeFits v lo hi:=by assumption
-  have hbounds:=node_fits_bounds v lo hi hfits
-  have hperiods:PeriodsOK arr:=by assumption
-  have hmidQ:=mid_quot_div lo hi (by omega)
-  try have hchild:=node_fits_child v lo hi hfits (by omega)
-  try have hchildL:=node_fits_bounds (2*v) lo ((lo+hi)/2) hchild.1
-  try have hchildR:=node_fits_bounds (2*v+1) ((lo+hi)/2+1) hi hchild.2
-  have hp0 : ((lo + hi) <= INT_MAX) := by
-    first | assumption | rfl | omega | (solve | simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hvalL];omega) | (solve | rw[hvalR];simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hval];simp only[INT_MAX,INT_MIN];omega) | (solve | exact ⟨_,hcell⟩) | (solve | exact ⟨_,hcellL⟩) | (solve | exact ⟨_,hcellR⟩) | (solve | rw[hmidQ];first | assumption | exact hchild.1 | exact hchild.2) | (solve | rw[←hm];assumption) | (solve | rw[hmidQ,←hm];assumption) | (solve | exact hlast.symm) | (solve | rw[hcount];omega) | (solve | simp only[Zlength_nil,Zlength_cons,Znth,Int.toNat_zero,List.getD_cons_zero])
-  have hp1 : ((INT_MIN) <= (lo + hi)) := by
-    first | assumption | rfl | omega | (solve | simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hvalL];omega) | (solve | rw[hvalR];simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hval];simp only[INT_MAX,INT_MIN];omega) | (solve | exact ⟨_,hcell⟩) | (solve | exact ⟨_,hcellL⟩) | (solve | exact ⟨_,hcellR⟩) | (solve | rw[hmidQ];first | assumption | exact hchild.1 | exact hchild.2) | (solve | rw[←hm];assumption) | (solve | rw[hmidQ,←hm];assumption) | (solve | exact hlast.symm) | (solve | rw[hcount];omega) | (solve | simp only[Zlength_nil,Zlength_cons,Znth,Int.toNat_zero,List.getD_cons_zero])
-  exact ⟨hp0,hp1⟩
-
 private noncomputable def canonical_build_safety_wit_12 : Prop :=
 (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
-  ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
+  ((( &( "mid" ) )) # Int |->_)
   ** ((( &( "v" ) )) # Int |-> (v))
   ** ((( &( "lo" ) )) # Int |-> (lo))
   ** ((( &( "hi" ) )) # Int |-> (hi))
   ** (naive_C_Rules.IntArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
   ** (naive_C_Rules.IntArray2.mixed_full ( &( "seg" ) ) 400020 60 cells)
 |--
-  “ ((2 * v) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (2 * v)) ”
+  “ ((lo + hi) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (lo + hi)) ”
 ) ∨
 (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
-  ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
+  ((( &( "mid" ) )) # Int |->_)
   ** ((( &( "v" ) )) # Int |-> (v))
   ** ((( &( "lo" ) )) # Int |-> (lo))
   ** ((( &( "hi" ) )) # Int |-> (hi))
   ** (naive_C_Rules.IntArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
   ** (naive_C_Rules.IntArray2.mixed_full ( &( "seg" ) ) 400020 60 cells)
 |--
-  “ ((2 * v) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (2 * v)) ”
+  “ ((lo + hi) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (lo + hi)) ”
 )
 
 
@@ -615,13 +567,61 @@ theorem proof_of_build_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_
   try have hchild:=node_fits_child v lo hi hfits (by omega)
   try have hchildL:=node_fits_bounds (2*v) lo ((lo+hi)/2) hchild.1
   try have hchildR:=node_fits_bounds (2*v+1) ((lo+hi)/2+1) hi hchild.2
+  have hp0 : ((lo + hi) <= INT_MAX) := by
+    first | assumption | rfl | omega | (solve | simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hvalL];omega) | (solve | rw[hvalR];simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hval];simp only[INT_MAX,INT_MIN];omega) | (solve | exact ⟨_,hcell⟩) | (solve | exact ⟨_,hcellL⟩) | (solve | exact ⟨_,hcellR⟩) | (solve | rw[hmidQ];first | assumption | exact hchild.1 | exact hchild.2) | (solve | rw[←hm];assumption) | (solve | rw[hmidQ,←hm];assumption) | (solve | exact hlast.symm) | (solve | rw[hcount];omega) | (solve | simp only[Zlength_nil,Zlength_cons,Znth,Int.toNat_zero,List.getD_cons_zero])
+  have hp1 : ((INT_MIN) <= (lo + hi)) := by
+    first | assumption | rfl | omega | (solve | simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hvalL];omega) | (solve | rw[hvalR];simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hval];simp only[INT_MAX,INT_MIN];omega) | (solve | exact ⟨_,hcell⟩) | (solve | exact ⟨_,hcellL⟩) | (solve | exact ⟨_,hcellR⟩) | (solve | rw[hmidQ];first | assumption | exact hchild.1 | exact hchild.2) | (solve | rw[←hm];assumption) | (solve | rw[hmidQ,←hm];assumption) | (solve | exact hlast.symm) | (solve | rw[hcount];omega) | (solve | simp only[Zlength_nil,Zlength_cons,Znth,Int.toNat_zero,List.getD_cons_zero])
+  exact ⟨hp0,hp1⟩
+
+private noncomputable def canonical_build_safety_wit_14 : Prop :=
+(
+forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
+forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
+  ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "lo" ) )) # Int |-> (lo))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+  ** (naive_C_Rules.IntArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** (naive_C_Rules.IntArray2.mixed_full ( &( "seg" ) ) 400020 60 cells)
+|--
+  “ ((2 * v) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (2 * v)) ”
+) ∨
+(
+forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
+forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
+  ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "lo" ) )) # Int |-> (lo))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+  ** (naive_C_Rules.IntArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** (naive_C_Rules.IntArray2.mixed_full ( &( "seg" ) ) 400020 60 cells)
+|--
+  “ ((2 * v) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (2 * v)) ”
+)
+
+
+theorem proof_of_build_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.build_safety_wit_14 := by
+  change canonical_build_safety_wit_14
+  unfold canonical_build_safety_wit_14
+  left
+  intro cells arr n v lo hi H1 H2 H3 H4 H5 H6 H7 H8
+  intro heap hh
+  have hfits:NodeFits v lo hi:=by assumption
+  have hbounds:=node_fits_bounds v lo hi hfits
+  have hperiods:PeriodsOK arr:=by assumption
+  have hmidQ:=mid_quot_div lo hi (by omega)
+  try have hchild:=node_fits_child v lo hi hfits (by omega)
+  try have hchildL:=node_fits_bounds (2*v) lo ((lo+hi)/2) hchild.1
+  try have hchildR:=node_fits_bounds (2*v+1) ((lo+hi)/2+1) hi hchild.2
   have hp0 : ((2 * v) <= INT_MAX) := by
     first | assumption | rfl | omega | (solve | simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hvalL];omega) | (solve | rw[hvalR];simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hval];simp only[INT_MAX,INT_MIN];omega) | (solve | exact ⟨_,hcell⟩) | (solve | exact ⟨_,hcellL⟩) | (solve | exact ⟨_,hcellR⟩) | (solve | rw[hmidQ];first | assumption | exact hchild.1 | exact hchild.2) | (solve | rw[←hm];assumption) | (solve | rw[hmidQ,←hm];assumption) | (solve | exact hlast.symm) | (solve | rw[hcount];omega) | (solve | simp only[Zlength_nil,Zlength_cons,Znth,Int.toNat_zero,List.getD_cons_zero])
   have hp1 : ((INT_MIN) <= (2 * v)) := by
     first | assumption | rfl | omega | (solve | simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hvalL];omega) | (solve | rw[hvalR];simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hval];simp only[INT_MAX,INT_MIN];omega) | (solve | exact ⟨_,hcell⟩) | (solve | exact ⟨_,hcellL⟩) | (solve | exact ⟨_,hcellR⟩) | (solve | rw[hmidQ];first | assumption | exact hchild.1 | exact hchild.2) | (solve | rw[←hm];assumption) | (solve | rw[hmidQ,←hm];assumption) | (solve | exact hlast.symm) | (solve | rw[hcount];omega) | (solve | simp only[Zlength_nil,Zlength_cons,Znth,Int.toNat_zero,List.getD_cons_zero])
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_build_safety_wit_14 : Prop :=
+private noncomputable def canonical_build_safety_wit_16 : Prop :=
 (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
 forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
@@ -650,9 +650,9 @@ forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.
 )
 
 
-theorem proof_of_build_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.build_safety_wit_14 := by
-  change canonical_build_safety_wit_14
-  unfold canonical_build_safety_wit_14
+theorem proof_of_build_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.build_safety_wit_16 := by
+  change canonical_build_safety_wit_16
+  unfold canonical_build_safety_wit_16
   left
   intro cells arr n v lo hi cells1 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
   intro heap hh
@@ -669,7 +669,7 @@ theorem proof_of_build_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_
     first | assumption | rfl | omega | (solve | simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hvalL];omega) | (solve | rw[hvalR];simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hval];simp only[INT_MAX,INT_MIN];omega) | (solve | exact ⟨_,hcell⟩) | (solve | exact ⟨_,hcellL⟩) | (solve | exact ⟨_,hcellR⟩) | (solve | rw[hmidQ];first | assumption | exact hchild.1 | exact hchild.2) | (solve | rw[←hm];assumption) | (solve | rw[hmidQ,←hm];assumption) | (solve | exact hlast.symm) | (solve | rw[hcount];omega) | (solve | simp only[Zlength_nil,Zlength_cons,Znth,Int.toNat_zero,List.getD_cons_zero])
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_build_safety_wit_15 : Prop :=
+private noncomputable def canonical_build_safety_wit_17 : Prop :=
 (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
 forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
@@ -698,9 +698,9 @@ forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.
 )
 
 
-theorem proof_of_build_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.build_safety_wit_15 := by
-  change canonical_build_safety_wit_15
-  unfold canonical_build_safety_wit_15
+theorem proof_of_build_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.build_safety_wit_17 := by
+  change canonical_build_safety_wit_17
+  unfold canonical_build_safety_wit_17
   left
   intro cells arr n v lo hi cells1 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
   intro heap hh
@@ -717,7 +717,7 @@ theorem proof_of_build_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_
     first | assumption | rfl | omega | (solve | simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hvalL];omega) | (solve | rw[hvalR];simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hval];simp only[INT_MAX,INT_MIN];omega) | (solve | exact ⟨_,hcell⟩) | (solve | exact ⟨_,hcellL⟩) | (solve | exact ⟨_,hcellR⟩) | (solve | rw[hmidQ];first | assumption | exact hchild.1 | exact hchild.2) | (solve | rw[←hm];assumption) | (solve | rw[hmidQ,←hm];assumption) | (solve | exact hlast.symm) | (solve | rw[hcount];omega) | (solve | simp only[Zlength_nil,Zlength_cons,Znth,Int.toNat_zero,List.getD_cons_zero])
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_build_safety_wit_16 : Prop :=
+private noncomputable def canonical_build_safety_wit_18 : Prop :=
 (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
 forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
@@ -746,9 +746,9 @@ forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.
 )
 
 
-theorem proof_of_build_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.build_safety_wit_16 := by
-  change canonical_build_safety_wit_16
-  unfold canonical_build_safety_wit_16
+theorem proof_of_build_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.build_safety_wit_18 := by
+  change canonical_build_safety_wit_18
+  unfold canonical_build_safety_wit_18
   left
   intro cells arr n v lo hi cells1 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
   intro heap hh
@@ -1505,7 +1505,7 @@ theorem proof_of_build_partial_solve_wit_6_pure : SimpleC.EE.LLM_bench.Codeforce
     first | assumption | rfl | omega | (solve | simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hvalL];omega) | (solve | rw[hvalR];simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hval];simp only[INT_MAX,INT_MIN];omega) | (solve | exact ⟨_,hcell⟩) | (solve | exact ⟨_,hcellL⟩) | (solve | exact ⟨_,hcellR⟩) | (solve | rw[hmidQ];first | assumption | exact hchild.1 | exact hchild.2) | (solve | rw[←hm];assumption) | (solve | rw[hmidQ,←hm];assumption) | (solve | exact hlast.symm) | (solve | rw[hcount];omega) | (solve | simp only[Zlength_nil,Zlength_cons,Znth,Int.toNat_zero,List.getD_cons_zero])
   exact ⟨hp10,hp11,hp12⟩
 
-private noncomputable def canonical_update_safety_wit_10 : Prop :=
+private noncomputable def canonical_update_safety_wit_12 : Prop :=
 (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (lo <= pos)) (PreH8 : (pos <= hi)) (PreH9 : (PeriodsOK arr)) (PreH10 : (CellsShaped cells)) (PreH11 : (TreeStaleAt cells arr v lo hi pos)) ,
@@ -1536,9 +1536,9 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
 )
 
 
-theorem proof_of_update_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.update_safety_wit_10 := by
-  change canonical_update_safety_wit_10
-  unfold canonical_update_safety_wit_10
+theorem proof_of_update_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.update_safety_wit_12 := by
+  change canonical_update_safety_wit_12
+  unfold canonical_update_safety_wit_12
   left
   intro cells arr n v lo hi pos H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
   intro heap hh
@@ -1555,7 +1555,7 @@ theorem proof_of_update_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (solve | simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hvalL];omega) | (solve | rw[hvalR];simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hval];simp only[INT_MAX,INT_MIN];omega) | (solve | exact ⟨_,hcell⟩) | (solve | exact ⟨_,hcellL⟩) | (solve | exact ⟨_,hcellR⟩) | (solve | rw[hmidQ];first | assumption | exact hchild.1 | exact hchild.2) | (solve | rw[←hm];assumption) | (solve | rw[hmidQ,←hm];assumption) | (solve | exact hlast.symm) | (solve | rw[hcount];omega) | (solve | simp only[Zlength_nil,Zlength_cons,Znth,Int.toNat_zero,List.getD_cons_zero])
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_update_safety_wit_12 : Prop :=
+private noncomputable def canonical_update_safety_wit_14 : Prop :=
 (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos <= (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
@@ -1586,9 +1586,9 @@ forall (PreH1 : (pos <= (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (N
 )
 
 
-theorem proof_of_update_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.update_safety_wit_12 := by
-  change canonical_update_safety_wit_12
-  unfold canonical_update_safety_wit_12
+theorem proof_of_update_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.update_safety_wit_14 := by
+  change canonical_update_safety_wit_14
+  unfold canonical_update_safety_wit_14
   left
   intro cells arr n v lo hi pos H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
   intro heap hh
@@ -1605,7 +1605,7 @@ theorem proof_of_update_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (solve | simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hvalL];omega) | (solve | rw[hvalR];simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hval];simp only[INT_MAX,INT_MIN];omega) | (solve | exact ⟨_,hcell⟩) | (solve | exact ⟨_,hcellL⟩) | (solve | exact ⟨_,hcellR⟩) | (solve | rw[hmidQ];first | assumption | exact hchild.1 | exact hchild.2) | (solve | rw[←hm];assumption) | (solve | rw[hmidQ,←hm];assumption) | (solve | exact hlast.symm) | (solve | rw[hcount];omega) | (solve | simp only[Zlength_nil,Zlength_cons,Znth,Int.toNat_zero,List.getD_cons_zero])
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_update_safety_wit_15 : Prop :=
+private noncomputable def canonical_update_safety_wit_17 : Prop :=
 (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
@@ -1636,9 +1636,9 @@ forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (No
 )
 
 
-theorem proof_of_update_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.update_safety_wit_15 := by
-  change canonical_update_safety_wit_15
-  unfold canonical_update_safety_wit_15
+theorem proof_of_update_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.update_safety_wit_17 := by
+  change canonical_update_safety_wit_17
+  unfold canonical_update_safety_wit_17
   left
   intro cells arr n v lo hi pos H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
   intro heap hh
@@ -1655,7 +1655,7 @@ theorem proof_of_update_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples
     first | assumption | rfl | omega | (solve | simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hvalL];omega) | (solve | rw[hvalR];simp only[INT_MAX,INT_MIN];omega) | (solve | rw[hval];simp only[INT_MAX,INT_MIN];omega) | (solve | exact ⟨_,hcell⟩) | (solve | exact ⟨_,hcellL⟩) | (solve | exact ⟨_,hcellR⟩) | (solve | rw[hmidQ];first | assumption | exact hchild.1 | exact hchild.2) | (solve | rw[←hm];assumption) | (solve | rw[hmidQ,←hm];assumption) | (solve | exact hlast.symm) | (solve | rw[hcount];omega) | (solve | simp only[Zlength_nil,Zlength_cons,Znth,Int.toNat_zero,List.getD_cons_zero])
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_update_safety_wit_16 : Prop :=
+private noncomputable def canonical_update_safety_wit_18 : Prop :=
 (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
@@ -1686,9 +1686,9 @@ forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (No
 )
 
 
-theorem proof_of_update_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.update_safety_wit_16 := by
-  change canonical_update_safety_wit_16
-  unfold canonical_update_safety_wit_16
+theorem proof_of_update_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_goal.update_safety_wit_18 := by
+  change canonical_update_safety_wit_18
+  unfold canonical_update_safety_wit_18
   left
   intro cells arr n v lo hi pos H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
   intro heap hh

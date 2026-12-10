@@ -1,8 +1,6 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith Lia List.
 Set Warnings "-warn-library-file-stdlib-vector".
-Require Coq.Vectors.Vector.
+From Stdlib Require Vector.
 From compcert.lib Require Import Coqlib Integers.
 
 Local Open Scope Z_scope.

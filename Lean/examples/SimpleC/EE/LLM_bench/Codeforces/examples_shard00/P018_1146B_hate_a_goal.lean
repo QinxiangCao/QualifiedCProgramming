@@ -159,6 +159,23 @@ forall (PreH1 : ((Znth i (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int
   ** ((( &( "out" ) )) # Ptr |-> (out))
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (charArray.full given (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg out (((@Zlength Int) (given_data)) + 1) 100005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_6 : Prop :=
+  forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (i : Int) (k : Int) ,
+forall (PreH1 : ((Znth i (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 97)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (given_data)))) (PreH4 : (1 <= ((@Zlength Int) (given_data)))) (PreH5 : (((@Zlength Int) (given_data)) <= 100000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= k)) (PreH10 : (k <= i)) (PreH11 : (k = ((@Zlength Int) (filtered)))) (PreH12 : (FilteredPrefix given_data i filtered)) ,
+  (charArray.full ( &( "stripped" ) ) (k + 1) (filtered ++ ((Znth i (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) :: (@List.nil Int))))
+  ** (charArray.undef_seg ( &( "stripped" ) ) (k + 1) 100005)
+  ** (charArray.full out (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "given" ) )) # Ptr |-> (given))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "k" ) )) # Int |-> ((k + 1)))
   ** (charArray.full given (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
   ** (charArray.undef_seg out (((@Zlength Int) (given_data)) + 1) 100005)
@@ -166,7 +183,24 @@ forall (PreH1 : ((Znth i (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
+  forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (i : Int) (k : Int) ,
+forall (PreH1 : ((Znth i (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 97)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (given_data)))) (PreH4 : (1 <= ((@Zlength Int) (given_data)))) (PreH5 : (((@Zlength Int) (given_data)) <= 100000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= k)) (PreH10 : (k <= i)) (PreH11 : (k = ((@Zlength Int) (filtered)))) (PreH12 : (FilteredPrefix given_data i filtered)) ,
+  (charArray.full ( &( "stripped" ) ) (k + 1) (filtered ++ ((Znth i (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) :: (@List.nil Int))))
+  ** (charArray.undef_seg ( &( "stripped" ) ) (k + 1) 100005)
+  ** (charArray.full out (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "given" ) )) # Ptr |-> (given))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "k" ) )) # Int |-> ((k + 1)))
+  ** (charArray.full given (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg out (((@Zlength Int) (given_data)) + 1) 100005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (i : Int) (k : Int) ,
 forall (PreH1 : ((Znth i (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 97)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (given_data)))) (PreH4 : (1 <= ((@Zlength Int) (given_data)))) (PreH5 : (((@Zlength Int) (given_data)) <= 100000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= k)) (PreH10 : (k <= i)) (PreH11 : (k = ((@Zlength Int) (filtered)))) (PreH12 : (FilteredPrefix given_data i filtered)) ,
   (charArray.full out (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
@@ -183,7 +217,24 @@ forall (PreH1 : ((Znth i (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
+  forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (i : Int) (k : Int) ,
+forall (PreH1 : ((Znth i (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 97)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (given_data)))) (PreH4 : (1 <= ((@Zlength Int) (given_data)))) (PreH5 : (((@Zlength Int) (given_data)) <= 100000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= k)) (PreH10 : (k <= i)) (PreH11 : (k = ((@Zlength Int) (filtered)))) (PreH12 : (FilteredPrefix given_data i filtered)) ,
+  (charArray.full out (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "given" ) )) # Ptr |-> (given))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (charArray.full given (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg out (((@Zlength Int) (given_data)) + 1) 100005)
+  ** (charArray.full ( &( "stripped" ) ) k filtered)
+  ** (charArray.undef_seg ( &( "stripped" ) ) k 100005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (i : Int) (k : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 : (1 <= ((@Zlength Int) (given_data)))) (PreH4 : (((@Zlength Int) (given_data)) <= 100000)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= i)) (PreH10 : (k = ((@Zlength Int) (filtered)))) (PreH11 : (FilteredPrefix given_data i filtered)) ,
   ((( &( "given" ) )) # Ptr |-> (given))
@@ -199,7 +250,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (i : Int) (k : Int) (filtered_2 : (List Int)) ,
 forall (PreH1 : (k = ((@Zlength Int) (filtered_2)))) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Int) (given_data)))) (PreH4 : (1 <= ((@Zlength Int) (given_data)))) (PreH5 : (((@Zlength Int) (given_data)) <= 100000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= k)) (PreH10 : (k <= i)) (PreH11 : (k = ((@Zlength Int) (filtered)))) (PreH12 : (FilteredPrefix given_data i filtered)) (PreH13 : ((Z.land k 1) ≠ (0 : Int))) ,
   ((( &( "k" ) )) # Int |-> (k))
@@ -214,7 +265,7 @@ forall (PreH1 : (k = ((@Zlength Int) (filtered_2)))) (PreH2 : (i >= n)) (PreH3 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   (
 forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (i : Int) (k : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 : (1 <= ((@Zlength Int) (given_data)))) (PreH4 : (((@Zlength Int) (given_data)) <= 100000)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= i)) (PreH10 : (k = ((@Zlength Int) (filtered)))) (PreH11 : (FilteredPrefix given_data i filtered)) (PreH12 : ((Z.land k 1) = (0 : Int))) ,
@@ -252,7 +303,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 :
   “ ((INT_MIN) <= (n - (Z.quot k 2))) ”
 )
 
-noncomputable def solver_safety_wit_9_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_12_split_goal_1 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (i : Int) (k : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 : (1 <= ((@Zlength Int) (given_data)))) (PreH4 : (((@Zlength Int) (given_data)) <= 100000)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= i)) (PreH10 : (k = ((@Zlength Int) (filtered)))) (PreH11 : (FilteredPrefix given_data i filtered)) (PreH12 : ((Z.land k 1) = (0 : Int))) ,
   ((( &( "prefix" ) )) # Int |->_)
@@ -269,7 +320,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 :
 |--
   “ ((n - (Z.quot k 2)) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_9_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_12_split_goal_2 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (i : Int) (k : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 : (1 <= ((@Zlength Int) (given_data)))) (PreH4 : (((@Zlength Int) (given_data)) <= 100000)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= i)) (PreH10 : (k = ((@Zlength Int) (filtered)))) (PreH11 : (FilteredPrefix given_data i filtered)) (PreH12 : ((Z.land k 1) = (0 : Int))) ,
   ((( &( "prefix" ) )) # Int |->_)
@@ -286,7 +337,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 :
 |--
   “ ((INT_MIN) <= (n - (Z.quot k 2))) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (i : Int) (k : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 : (1 <= ((@Zlength Int) (given_data)))) (PreH4 : (((@Zlength Int) (given_data)) <= 100000)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= i)) (PreH10 : (k = ((@Zlength Int) (filtered)))) (PreH11 : (FilteredPrefix given_data i filtered)) (PreH12 : ((Z.land k 1) = (0 : Int))) ,
   ((( &( "suffix" ) )) # Int |->_)
@@ -303,7 +354,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 :
   “ ((k ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (i : Int) (k : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 : (1 <= ((@Zlength Int) (given_data)))) (PreH4 : (((@Zlength Int) (given_data)) <= 100000)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= i)) (PreH10 : (k = ((@Zlength Int) (filtered)))) (PreH11 : (FilteredPrefix given_data i filtered)) (PreH12 : ((Z.land k 1) = (0 : Int))) ,
   ((( &( "suffix" ) )) # Int |->_)
@@ -320,7 +371,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 :
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (k : Int) (suffix : Int) («prefix» : Int) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 : (1 <= ((@Zlength Int) (given_data)))) (PreH4 : (((@Zlength Int) (given_data)) <= 100000)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= n)) (PreH8 : (k = ((@Zlength Int) (filtered)))) (PreH9 : (FilteredPrefix given_data n filtered)) (PreH10 : ((0 : Int) <= suffix)) (PreH11 : (k = (2 * suffix))) (PreH12 : («prefix» = (n - suffix))) (PreH13 : ((0 : Int) <= «prefix»)) (PreH14 : («prefix» <= n)) (PreH15 : («prefix» <= i)) (PreH16 : (i <= n)) (PreH17 : (NoAInterval given_data «prefix» i)) ,
   (charArray.full out (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
@@ -339,7 +390,7 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 : 
   “ (97 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 97) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (k : Int) (suffix : Int) («prefix» : Int) (i : Int) (filtered_2 : (List Int)) ,
 forall (PreH1 : (k = ((@Zlength Int) (filtered_2)))) (PreH2 : ((Znth i (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 97)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (given_data)))) (PreH5 : (1 <= ((@Zlength Int) (given_data)))) (PreH6 : (((@Zlength Int) (given_data)) <= 100000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= n)) (PreH10 : (k = ((@Zlength Int) (filtered)))) (PreH11 : (FilteredPrefix given_data n filtered)) (PreH12 : ((0 : Int) <= suffix)) (PreH13 : (k = (2 * suffix))) (PreH14 : («prefix» = (n - suffix))) (PreH15 : ((0 : Int) <= «prefix»)) (PreH16 : («prefix» <= n)) (PreH17 : («prefix» <= i)) (PreH18 : (i <= n)) (PreH19 : (NoAInterval given_data «prefix» i)) ,
   ((( &( "k" ) )) # Int |-> (k))
@@ -357,7 +408,7 @@ forall (PreH1 : (k = ((@Zlength Int) (filtered_2)))) (PreH2 : ((Znth i (given_da
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (k : Int) (suffix : Int) («prefix» : Int) (i : Int) ,
 forall (PreH1 : ((Znth i (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 97)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (given_data)))) (PreH4 : (1 <= ((@Zlength Int) (given_data)))) (PreH5 : (((@Zlength Int) (given_data)) <= 100000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH7 : ((0 : Int) <= k)) (PreH8 : (k <= n)) (PreH9 : (k = ((@Zlength Int) (filtered)))) (PreH10 : (FilteredPrefix given_data n filtered)) (PreH11 : ((0 : Int) <= suffix)) (PreH12 : (k = (2 * suffix))) (PreH13 : («prefix» = (n - suffix))) (PreH14 : ((0 : Int) <= «prefix»)) (PreH15 : («prefix» <= n)) (PreH16 : («prefix» <= i)) (PreH17 : (i <= n)) (PreH18 : (NoAInterval given_data «prefix» i)) ,
   (charArray.full out (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
@@ -376,7 +427,26 @@ forall (PreH1 : ((Znth i (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
+  forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (k : Int) (suffix : Int) («prefix» : Int) (i : Int) ,
+forall (PreH1 : ((Znth i (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 97)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (given_data)))) (PreH4 : (1 <= ((@Zlength Int) (given_data)))) (PreH5 : (((@Zlength Int) (given_data)) <= 100000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH7 : ((0 : Int) <= k)) (PreH8 : (k <= n)) (PreH9 : (k = ((@Zlength Int) (filtered)))) (PreH10 : (FilteredPrefix given_data n filtered)) (PreH11 : ((0 : Int) <= suffix)) (PreH12 : (k = (2 * suffix))) (PreH13 : («prefix» = (n - suffix))) (PreH14 : ((0 : Int) <= «prefix»)) (PreH15 : («prefix» <= n)) (PreH16 : («prefix» <= i)) (PreH17 : (i <= n)) (PreH18 : (NoAInterval given_data «prefix» i)) ,
+  (charArray.full out (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "given" ) )) # Ptr |-> (given))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "suffix" ) )) # Int |-> (suffix))
+  ** ((( &( "prefix" ) )) # Int |-> («prefix»))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray.full given (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg out (((@Zlength Int) (given_data)) + 1) 100005)
+  ** (charArray.full ( &( "stripped" ) ) k filtered)
+  ** (charArray.undef_seg ( &( "stripped" ) ) k 100005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (k : Int) (suffix : Int) («prefix» : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 : (1 <= ((@Zlength Int) (given_data)))) (PreH4 : (((@Zlength Int) (given_data)) <= 100000)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= n)) (PreH8 : (k = ((@Zlength Int) (filtered)))) (PreH9 : (FilteredPrefix given_data n filtered)) (PreH10 : ((0 : Int) <= suffix)) (PreH11 : (k = (2 * suffix))) (PreH12 : («prefix» = (n - suffix))) (PreH13 : ((0 : Int) <= «prefix»)) (PreH14 : («prefix» <= n)) (PreH15 : («prefix» <= i)) (PreH16 : (i <= n)) (PreH17 : (NoAInterval given_data «prefix» i)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -395,7 +465,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (k : Int) (suffix : Int) («prefix» : Int) (i : Int) ,
 forall (PreH1 : (i < suffix)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 : (1 <= ((@Zlength Int) (given_data)))) (PreH4 : (((@Zlength Int) (given_data)) <= 100000)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= n)) (PreH8 : (k = ((@Zlength Int) (filtered)))) (PreH9 : (FilteredPrefix given_data n filtered)) (PreH10 : ((0 : Int) <= suffix)) (PreH11 : (k = (2 * suffix))) (PreH12 : («prefix» = (n - suffix))) (PreH13 : ((0 : Int) <= «prefix»)) (PreH14 : («prefix» <= n)) (PreH15 : (NoAInterval given_data «prefix» n)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= suffix)) (PreH18 : (MatchedSuffixPrefix filtered given_data «prefix» i)) ,
   (charArray.full ( &( "stripped" ) ) k filtered)
@@ -414,7 +484,7 @@ forall (PreH1 : (i < suffix)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (Pre
   “ ((«prefix» + i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= («prefix» + i)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (k : Int) (suffix : Int) («prefix» : Int) (i : Int) (filtered_2 : (List Int)) ,
 forall (PreH1 : (k = ((@Zlength Int) (filtered_2)))) (PreH2 : ((Znth i filtered (0 : Int)) ≠ (Znth («prefix» + i) (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH3 : (i < suffix)) (PreH4 : (n = ((@Zlength Int) (given_data)))) (PreH5 : (1 <= ((@Zlength Int) (given_data)))) (PreH6 : (((@Zlength Int) (given_data)) <= 100000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= n)) (PreH10 : (k = ((@Zlength Int) (filtered)))) (PreH11 : (FilteredPrefix given_data n filtered)) (PreH12 : ((0 : Int) <= suffix)) (PreH13 : (k = (2 * suffix))) (PreH14 : («prefix» = (n - suffix))) (PreH15 : ((0 : Int) <= «prefix»)) (PreH16 : («prefix» <= n)) (PreH17 : (NoAInterval given_data «prefix» n)) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i <= suffix)) (PreH20 : (MatchedSuffixPrefix filtered given_data «prefix» i)) ,
   ((( &( "k" ) )) # Int |-> (k))
@@ -432,7 +502,7 @@ forall (PreH1 : (k = ((@Zlength Int) (filtered_2)))) (PreH2 : ((Znth i filtered 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (k : Int) (suffix : Int) («prefix» : Int) (i : Int) ,
 forall (PreH1 : (i >= suffix)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (PreH3 : (1 <= ((@Zlength Int) (given_data)))) (PreH4 : (((@Zlength Int) (given_data)) <= 100000)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= n)) (PreH8 : (k = ((@Zlength Int) (filtered)))) (PreH9 : (FilteredPrefix given_data n filtered)) (PreH10 : ((0 : Int) <= suffix)) (PreH11 : (k = (2 * suffix))) (PreH12 : («prefix» = (n - suffix))) (PreH13 : ((0 : Int) <= «prefix»)) (PreH14 : («prefix» <= n)) (PreH15 : (NoAInterval given_data «prefix» n)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= suffix)) (PreH18 : (MatchedSuffixPrefix filtered given_data «prefix» i)) ,
   ((( &( "given" ) )) # Ptr |-> (given))
@@ -450,7 +520,7 @@ forall (PreH1 : (i >= suffix)) (PreH2 : (n = ((@Zlength Int) (given_data)))) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (k : Int) (suffix : Int) («prefix» : Int) (i : Int) ,
 forall (PreH1 : ((Znth i filtered (0 : Int)) = (Znth («prefix» + i) (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH2 : (i < suffix)) (PreH3 : (n = ((@Zlength Int) (given_data)))) (PreH4 : (1 <= ((@Zlength Int) (given_data)))) (PreH5 : (((@Zlength Int) (given_data)) <= 100000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH7 : ((0 : Int) <= k)) (PreH8 : (k <= n)) (PreH9 : (k = ((@Zlength Int) (filtered)))) (PreH10 : (FilteredPrefix given_data n filtered)) (PreH11 : ((0 : Int) <= suffix)) (PreH12 : (k = (2 * suffix))) (PreH13 : («prefix» = (n - suffix))) (PreH14 : ((0 : Int) <= «prefix»)) (PreH15 : («prefix» <= n)) (PreH16 : (NoAInterval given_data «prefix» n)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= suffix)) (PreH19 : (MatchedSuffixPrefix filtered given_data «prefix» i)) ,
   (charArray.full out (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
@@ -469,7 +539,26 @@ forall (PreH1 : ((Znth i filtered (0 : Int)) = (Znth («prefix» + i) (given_dat
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
+  forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (k : Int) (suffix : Int) («prefix» : Int) (i : Int) ,
+forall (PreH1 : ((Znth i filtered (0 : Int)) = (Znth («prefix» + i) (given_data ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH2 : (i < suffix)) (PreH3 : (n = ((@Zlength Int) (given_data)))) (PreH4 : (1 <= ((@Zlength Int) (given_data)))) (PreH5 : (((@Zlength Int) (given_data)) <= 100000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH7 : ((0 : Int) <= k)) (PreH8 : (k <= n)) (PreH9 : (k = ((@Zlength Int) (filtered)))) (PreH10 : (FilteredPrefix given_data n filtered)) (PreH11 : ((0 : Int) <= suffix)) (PreH12 : (k = (2 * suffix))) (PreH13 : («prefix» = (n - suffix))) (PreH14 : ((0 : Int) <= «prefix»)) (PreH15 : («prefix» <= n)) (PreH16 : (NoAInterval given_data «prefix» n)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= suffix)) (PreH19 : (MatchedSuffixPrefix filtered given_data «prefix» i)) ,
+  (charArray.full out (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.full ( &( "stripped" ) ) k filtered)
+  ** ((( &( "given" ) )) # Ptr |-> (given))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "suffix" ) )) # Int |-> (suffix))
+  ** ((( &( "prefix" ) )) # Int |-> («prefix»))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray.full given (((@Zlength Int) (given_data)) + 1) (given_data ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg out (((@Zlength Int) (given_data)) + 1) 100005)
+  ** (charArray.undef_seg ( &( "stripped" ) ) k 100005)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (given_data : (List Int)) (given : Int) (out : Int) (filtered : (List Int)) (n : Int) (k : Int) (suffix : Int) («prefix» : Int) (i : Int) (filtered_2 : (List Int)) ,
 forall (PreH1 : (k = ((@Zlength Int) (filtered_2)))) (PreH2 : (i >= suffix)) (PreH3 : (n = ((@Zlength Int) (given_data)))) (PreH4 : (1 <= ((@Zlength Int) (given_data)))) (PreH5 : (((@Zlength Int) (given_data)) <= 100000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (given_data)))) -> ((97 <= (Znth j given_data (0 : Int))) ∧ ((Znth j given_data (0 : Int)) <= 122)))) (PreH7 : ((0 : Int) <= k)) (PreH8 : (k <= n)) (PreH9 : (k = ((@Zlength Int) (filtered)))) (PreH10 : (FilteredPrefix given_data n filtered)) (PreH11 : ((0 : Int) <= suffix)) (PreH12 : (k = (2 * suffix))) (PreH13 : («prefix» = (n - suffix))) (PreH14 : ((0 : Int) <= «prefix»)) (PreH15 : («prefix» <= n)) (PreH16 : (NoAInterval given_data «prefix» n)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= suffix)) (PreH19 : (MatchedSuffixPrefix filtered given_data «prefix» i)) ,
   ((( &( "k" ) )) # Int |-> (k))
@@ -1524,9 +1613,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_6 : solver_safety_wit_6
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
+  proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
-  proof_of_solver_safety_wit_12 : solver_safety_wit_12
   proof_of_solver_safety_wit_13 : solver_safety_wit_13
   proof_of_solver_safety_wit_14 : solver_safety_wit_14
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
@@ -1535,6 +1624,11 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_18 : solver_safety_wit_18
   proof_of_solver_safety_wit_19 : solver_safety_wit_19
   proof_of_solver_safety_wit_20 : solver_safety_wit_20
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
+  proof_of_solver_safety_wit_23 : solver_safety_wit_23
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -1548,7 +1642,7 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_11 : solver_partial_solve_wit_11
   proof_of_solver_partial_solve_wit_12 : solver_partial_solve_wit_12
   proof_of_solver_partial_solve_wit_13 : solver_partial_solve_wit_13
-  proof_of_solver_safety_wit_9 : solver_safety_wit_9
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3_1 : solver_entail_wit_3_1

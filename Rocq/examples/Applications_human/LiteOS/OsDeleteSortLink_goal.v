@@ -9,6 +9,91 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_goal.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
 
+Module Specs.
+Module OsDeleteSortLink.
+Definition default : naive_C_Rules.Spec ([ * struct "SortLinkList"], void)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (x: Z),
+ALL (t: Z),
+ALL (o: Z),
+ALL (g: Z),
+ALL (storeA: (Z -> (A -> Assertion))),
+ALL (a: A),
+ALL (l1: (@list (@DL_Node (@sortedLinkNode A)))),
+ALL (l2: (@list (@DL_Node (@sortedLinkNode A)))),
+HoareFun ([ * struct "SortLinkList"], void)%ctype
+  (fun node =>
+  (((( &( "g_schedResponseTime" ) )) # UInt64  |-> g)
+  **  ((( &( "OS_SCHED_MAX_RESPONSE_TIME" ) )) # UInt64  |-> o)
+  **  ((@store_sorted_dll A) storeA x ((@app (@DL_Node (@sortedLinkNode A))) (l1) (((@cons (@DL_Node (@sortedLinkNode A))) (((@Build_DL_Node (@sortedLinkNode A)) (((@mksortedLinkNode A) (a) (t))) (node))) (l2)))) )))
+  (fun node (_ : unit) =>
+(orp
+  (EX (v: Z)  (v_2: Z) ,
+  “ (t <> (unsigned_last_nbits ((-1)) (64))) ”
+  &&  “ (t > g) ”
+  &&  “ (v = 0) ”
+  &&  “ (v_2 = 0) ”
+  &&  ((( &( "g_schedResponseTime" ) )) # UInt64  |-> g)
+  **  ((&((node)  # "SortLinkList" ->ₛ "sortLinkNode" .ₛ "pstPrev")) # Ptr  |-> v)
+  **  ((&((node)  # "SortLinkList" ->ₛ "sortLinkNode" .ₛ "pstNext")) # Ptr  |-> v_2)
+  **  ((@storesortedLinkNode A) storeA &((node)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) ((unsigned_last_nbits ((-1)) (64)))) )
+  **  ((@store_sorted_dll A) storeA x ((@app (@DL_Node (@sortedLinkNode A))) (l1) (l2)) )
+  **  ((( &( "OS_SCHED_MAX_RESPONSE_TIME" ) )) # UInt64  |-> o))
+(orp
+  (EX (v_3: Z)  (v_4: Z) ,
+  “ (t <> (unsigned_last_nbits ((-1)) (64))) ”
+  &&  “ (t <= g) ”
+  &&  “ (v_3 = 0) ”
+  &&  “ (v_4 = 0) ”
+  &&  ((( &( "g_schedResponseTime" ) )) # UInt64  |-> o)
+  **  ((&((node)  # "SortLinkList" ->ₛ "sortLinkNode" .ₛ "pstPrev")) # Ptr  |-> v_3)
+  **  ((&((node)  # "SortLinkList" ->ₛ "sortLinkNode" .ₛ "pstNext")) # Ptr  |-> v_4)
+  **  ((@storesortedLinkNode A) storeA &((node)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) ((unsigned_last_nbits ((-1)) (64)))) )
+  **  ((@store_sorted_dll A) storeA x ((@app (@DL_Node (@sortedLinkNode A))) (l1) (l2)) )
+  **  ((( &( "OS_SCHED_MAX_RESPONSE_TIME" ) )) # UInt64  |-> o))
+  (“ (t = (unsigned_last_nbits ((-1)) (64))) ”
+  &&  ((@store_sorted_dll A) storeA x ((@app (@DL_Node (@sortedLinkNode A))) (l1) (((@cons (@DL_Node (@sortedLinkNode A))) (((@Build_DL_Node (@sortedLinkNode A)) (((@mksortedLinkNode A) (a) (t))) (node))) (l2)))) )
+  **  ((( &( "g_schedResponseTime" ) )) # UInt64  |-> g)
+  **  ((( &( "OS_SCHED_MAX_RESPONSE_TIME" ) )) # UInt64  |-> o)))))
+  F.
+End OsDeleteSortLink.
+Module OsDeleteNodeSortLink.
+Definition default : naive_C_Rules.Spec ([ * struct "SortLinkList"], void)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (x: Z),
+ALL (t: Z),
+ALL (storeA: (Z -> (A -> Assertion))),
+ALL (a: A),
+ALL (l1: (@list (@DL_Node (@sortedLinkNode A)))),
+ALL (l2: (@list (@DL_Node (@sortedLinkNode A)))),
+HoareFun ([ * struct "SortLinkList"], void)%ctype
+  (fun sortList =>
+  (((@store_sorted_dll A) storeA x ((@app (@DL_Node (@sortedLinkNode A))) (l1) (((@cons (@DL_Node (@sortedLinkNode A))) (((@Build_DL_Node (@sortedLinkNode A)) (((@mksortedLinkNode A) (a) (t))) (sortList))) (l2)))) )))
+  (fun sortList (_ : unit) =>
+  (EX (v: Z)  (v_2: Z) ,
+  “ (v = 0) ”
+  &&  “ (v_2 = 0) ”
+  &&  ((&((sortList)  # "SortLinkList" ->ₛ "sortLinkNode" .ₛ "pstPrev")) # Ptr  |-> v)
+  **  ((&((sortList)  # "SortLinkList" ->ₛ "sortLinkNode" .ₛ "pstNext")) # Ptr  |-> v_2)
+  **  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) ((unsigned_last_nbits ((-1)) (64)))) )
+  **  ((@store_sorted_dll A) storeA x ((@app (@DL_Node (@sortedLinkNode A))) (l1) (l2)) )))
+  F.
+End OsDeleteNodeSortLink.
+End Specs.
+
+Module FnPtrSpec.
+Module OsDeleteSortLink.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "OsDeleteSortLink" ) ) Specs.OsDeleteSortLink.default.
+End OsDeleteSortLink.
+Module OsDeleteNodeSortLink.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "OsDeleteNodeSortLink" ) ) Specs.OsDeleteNodeSortLink.default.
+End OsDeleteNodeSortLink.
+End FnPtrSpec.
+
 (*----- Function OsDeleteSortLink -----*)
 
 Definition OsDeleteSortLink_safety_wit_1 :=

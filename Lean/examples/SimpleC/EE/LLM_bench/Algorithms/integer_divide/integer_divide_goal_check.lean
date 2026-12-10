@@ -22,6 +22,9 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divi
   proof_of_divide_safety_wit_13 := SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_proof_auto.proof_of_divide_safety_wit_13
   proof_of_divide_safety_wit_14 := SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_proof_auto.proof_of_divide_safety_wit_14
   proof_of_divide_safety_wit_15 := SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_proof_auto.proof_of_divide_safety_wit_15
+  proof_of_divide_safety_wit_16 := SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_proof_auto.proof_of_divide_safety_wit_16
+  proof_of_divide_safety_wit_17 := SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_proof_auto.proof_of_divide_safety_wit_17
+  proof_of_divide_safety_wit_18 := SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_proof_auto.proof_of_divide_safety_wit_18
   proof_of_divide_entail_wit_2 := SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_proof_auto.proof_of_divide_entail_wit_2
   proof_of_divide_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_proof_auto.proof_of_divide_partial_solve_wit_1
   proof_of_divide_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_proof_auto.proof_of_divide_partial_solve_wit_2

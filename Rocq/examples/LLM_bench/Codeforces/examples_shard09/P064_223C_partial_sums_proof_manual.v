@@ -163,71 +163,12 @@ Proof.
   - Goal_apply proof_of_power_return_wit_1_split_goal_1.
 Qed.
 
-Lemma proof_of_solver_safety_wit_11_split_goal_1 : solver_safety_wit_11_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  replace ((d - 1) - 0) with (d - 1) by lia.
-  specialize (PreH13 (d - 1) ltac:(lia)).
-  destruct PreH13 as [Hcoef_nonneg Hcoef_lt].
-  pose proof
-    (Z.rem_bound_pos_pos (Znth (d - 1) coefficients 0)
-       1000000007 ltac:(lia) ltac:(lia)) as Hcoef_mod.
-  pose proof
-    (Z.rem_bound_pos_pos ((k - 1) + d)
-       1000000007 ltac:(lia) ltac:(lia)) as Hfactor_mod.
-  pose proof
-    (Z.rem_bound_pos_pos
-       ((Znth (d - 1) coefficients 0 % 1000000007) *
-        (((k - 1) + d) % 1000000007))
-       1000000007 ltac:(nia) ltac:(lia)) as Hproduct_mod.
-  pose proof
-    (two_mod_factors_fit_int64__overflow_bounds
-       ((((Znth (d - 1) coefficients 0 % 1000000007) *
-          (((k - 1) + d) % 1000000007)) % 1000000007))
-       retval Hproduct_mod (conj PreH1 PreH2)) as Hfit.
-  dump_pre_spatial.
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_11_split_goal_2 : solver_safety_wit_11_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  replace ((d - 1) - 0) with (d - 1) by lia.
-  specialize (PreH13 (d - 1) ltac:(lia)).
-  destruct PreH13 as [Hcoef_nonneg Hcoef_lt].
-  pose proof
-    (Z.rem_bound_pos_pos (Znth (d - 1) coefficients 0)
-       1000000007 ltac:(lia) ltac:(lia)) as Hcoef_mod.
-  pose proof
-    (Z.rem_bound_pos_pos ((k - 1) + d)
-       1000000007 ltac:(lia) ltac:(lia)) as Hfactor_mod.
-  pose proof
-    (Z.rem_bound_pos_pos
-       ((Znth (d - 1) coefficients 0 % 1000000007) *
-        (((k - 1) + d) % 1000000007))
-       1000000007 ltac:(nia) ltac:(lia)) as Hproduct_mod.
-  pose proof
-    (two_mod_factors_fit_int64__overflow_bounds
-       ((((Znth (d - 1) coefficients 0 % 1000000007) *
-          (((k - 1) + d) % 1000000007)) % 1000000007))
-       retval Hproduct_mod (conj PreH1 PreH2)) as Hfit.
-  dump_pre_spatial.
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_11 : solver_safety_wit_11.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_11_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_11_split_goal_2.
-Qed.
-
 Lemma proof_of_solver_safety_wit_13_split_goal_1 : solver_safety_wit_13_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace ((d - 1) - 0) with (d - 1) by lia.
-  specialize (PreH10 (d - 1) ltac:(lia)).
-  destruct PreH10 as [Hcoef_nonneg Hcoef_lt].
+  specialize (PreH13 (d - 1) ltac:(lia)).
+  destruct PreH13 as [Hcoef_nonneg Hcoef_lt].
   pose proof
     (Z.rem_bound_pos_pos (Znth (d - 1) coefficients 0)
        1000000007 ltac:(lia) ltac:(lia)) as Hcoef_mod.
@@ -235,10 +176,15 @@ Proof.
     (Z.rem_bound_pos_pos ((k - 1) + d)
        1000000007 ltac:(lia) ltac:(lia)) as Hfactor_mod.
   pose proof
+    (Z.rem_bound_pos_pos
+       ((Znth (d - 1) coefficients 0 % 1000000007) *
+        (((k - 1) + d) % 1000000007))
+       1000000007 ltac:(nia) ltac:(lia)) as Hproduct_mod.
+  pose proof
     (two_mod_factors_fit_int64__overflow_bounds
-       (Znth (d - 1) coefficients 0 % 1000000007)
-       (((k - 1) + d) % 1000000007)
-       Hcoef_mod Hfactor_mod) as Hfit.
+       ((((Znth (d - 1) coefficients 0 % 1000000007) *
+          (((k - 1) + d) % 1000000007)) % 1000000007))
+       retval Hproduct_mod (conj PreH1 PreH2)) as Hfit.
   dump_pre_spatial.
   lia.
 Qed.
@@ -247,8 +193,8 @@ Lemma proof_of_solver_safety_wit_13_split_goal_2 : solver_safety_wit_13_split_go
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace ((d - 1) - 0) with (d - 1) by lia.
-  specialize (PreH10 (d - 1) ltac:(lia)).
-  destruct PreH10 as [Hcoef_nonneg Hcoef_lt].
+  specialize (PreH13 (d - 1) ltac:(lia)).
+  destruct PreH13 as [Hcoef_nonneg Hcoef_lt].
   pose proof
     (Z.rem_bound_pos_pos (Znth (d - 1) coefficients 0)
        1000000007 ltac:(lia) ltac:(lia)) as Hcoef_mod.
@@ -256,10 +202,15 @@ Proof.
     (Z.rem_bound_pos_pos ((k - 1) + d)
        1000000007 ltac:(lia) ltac:(lia)) as Hfactor_mod.
   pose proof
+    (Z.rem_bound_pos_pos
+       ((Znth (d - 1) coefficients 0 % 1000000007) *
+        (((k - 1) + d) % 1000000007))
+       1000000007 ltac:(nia) ltac:(lia)) as Hproduct_mod.
+  pose proof
     (two_mod_factors_fit_int64__overflow_bounds
-       (Znth (d - 1) coefficients 0 % 1000000007)
-       (((k - 1) + d) % 1000000007)
-       Hcoef_mod Hfactor_mod) as Hfit.
+       ((((Znth (d - 1) coefficients 0 % 1000000007) *
+          (((k - 1) + d) % 1000000007)) % 1000000007))
+       retval Hproduct_mod (conj PreH1 PreH2)) as Hfit.
   dump_pre_spatial.
   lia.
 Qed.
@@ -271,7 +222,56 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_13_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_33_split_goal_1 : solver_safety_wit_33_split_goal_1.
+Lemma proof_of_solver_safety_wit_15_split_goal_1 : solver_safety_wit_15_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  replace ((d - 1) - 0) with (d - 1) by lia.
+  specialize (PreH10 (d - 1) ltac:(lia)).
+  destruct PreH10 as [Hcoef_nonneg Hcoef_lt].
+  pose proof
+    (Z.rem_bound_pos_pos (Znth (d - 1) coefficients 0)
+       1000000007 ltac:(lia) ltac:(lia)) as Hcoef_mod.
+  pose proof
+    (Z.rem_bound_pos_pos ((k - 1) + d)
+       1000000007 ltac:(lia) ltac:(lia)) as Hfactor_mod.
+  pose proof
+    (two_mod_factors_fit_int64__overflow_bounds
+       (Znth (d - 1) coefficients 0 % 1000000007)
+       (((k - 1) + d) % 1000000007)
+       Hcoef_mod Hfactor_mod) as Hfit.
+  dump_pre_spatial.
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_15_split_goal_2 : solver_safety_wit_15_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  replace ((d - 1) - 0) with (d - 1) by lia.
+  specialize (PreH10 (d - 1) ltac:(lia)).
+  destruct PreH10 as [Hcoef_nonneg Hcoef_lt].
+  pose proof
+    (Z.rem_bound_pos_pos (Znth (d - 1) coefficients 0)
+       1000000007 ltac:(lia) ltac:(lia)) as Hcoef_mod.
+  pose proof
+    (Z.rem_bound_pos_pos ((k - 1) + d)
+       1000000007 ltac:(lia) ltac:(lia)) as Hfactor_mod.
+  pose proof
+    (two_mod_factors_fit_int64__overflow_bounds
+       (Znth (d - 1) coefficients 0 % 1000000007)
+       (((k - 1) + d) % 1000000007)
+       Hcoef_mod Hfactor_mod) as Hfit.
+  dump_pre_spatial.
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_15 : solver_safety_wit_15.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_15_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_15_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_36_split_goal_1 : solver_safety_wit_36_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH9 (i - j) ltac:(lia)).
@@ -290,7 +290,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_33_split_goal_2 : solver_safety_wit_33_split_goal_2.
+Lemma proof_of_solver_safety_wit_36_split_goal_2 : solver_safety_wit_36_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH9 (i - j) ltac:(lia)).
@@ -309,14 +309,14 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_33 : solver_safety_wit_33.
+Lemma proof_of_solver_safety_wit_36 : solver_safety_wit_36.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_33_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_33_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_36_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_36_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_34_split_goal_1 : solver_safety_wit_34_split_goal_1.
+Lemma proof_of_solver_safety_wit_37_split_goal_1 : solver_safety_wit_37_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH9 (i - j) ltac:(lia)).
@@ -335,7 +335,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_34_split_goal_2 : solver_safety_wit_34_split_goal_2.
+Lemma proof_of_solver_safety_wit_37_split_goal_2 : solver_safety_wit_37_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH9 (i - j) ltac:(lia)).
@@ -354,11 +354,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_34 : solver_safety_wit_34.
+Lemma proof_of_solver_safety_wit_37 : solver_safety_wit_37.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_34_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_34_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_37_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_37_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.

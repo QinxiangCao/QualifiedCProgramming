@@ -3,6 +3,34 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P006_867A_between_the_offices_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i8; i32], i32)%ctype :=
+  fun F =>
+ALL (days: (@list Z)),
+HoareFun ([ * i8; i32], i32)%ctype
+  (fun '((_ as s), (_ as n)) =>
+  (“ (n = ((@Zlength Z) (days))) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i days 0) = 83) \/ ((Znth i days 0) = 70))) ”
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )))
+  (fun '((_ as s), (_ as n)) retval =>
+  (EX (answer: bool) ,
+  “ (Spec days answer ) ”
+  &&  “ (VerdictCode answer retval ) ”
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (days) (((@cons Z) (0) ((@nil Z))))) )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=

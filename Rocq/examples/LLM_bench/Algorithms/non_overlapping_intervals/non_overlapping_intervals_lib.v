@@ -1,7 +1,4 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import List Permutation ZArith Lia.
 From AUXLib Require Import ListLib.
 From MaxMinLib Require Import MaxMin Interface.
 
@@ -147,8 +144,7 @@ Definition GreedyPrefixState
          Zlength alternative = kept_count)
       schedule_finish last_finish.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Sorted.
+From Stdlib Require Import Lia Sorted.
 (** Proof adapters for the existing record-swap and greedy arguments. *)
 Lemma pair_intervals_indexed : forall starts ends ps,
   PairIntervals starts ends ps <->

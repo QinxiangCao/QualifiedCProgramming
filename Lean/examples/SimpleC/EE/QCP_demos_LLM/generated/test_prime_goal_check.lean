@@ -15,6 +15,7 @@ def VC_Correctness : SimpleC.EE.QCP_demos_LLM.generated.test_prime_goal.VC_Corre
   proof_of_test_prime_safety_wit_6 := SimpleC.EE.QCP_demos_LLM.generated.test_prime_proof_auto.proof_of_test_prime_safety_wit_6
   proof_of_test_prime_safety_wit_7 := SimpleC.EE.QCP_demos_LLM.generated.test_prime_proof_auto.proof_of_test_prime_safety_wit_7
   proof_of_test_prime_safety_wit_8 := SimpleC.EE.QCP_demos_LLM.generated.test_prime_proof_auto.proof_of_test_prime_safety_wit_8
+  proof_of_test_prime_safety_wit_9 := SimpleC.EE.QCP_demos_LLM.generated.test_prime_proof_auto.proof_of_test_prime_safety_wit_9
   proof_of_test_prime_sqrt_safety_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.test_prime_proof_auto.proof_of_test_prime_sqrt_safety_wit_1
   proof_of_test_prime_sqrt_safety_wit_2 := SimpleC.EE.QCP_demos_LLM.generated.test_prime_proof_auto.proof_of_test_prime_sqrt_safety_wit_2
   proof_of_test_prime_sqrt_safety_wit_3 := SimpleC.EE.QCP_demos_LLM.generated.test_prime_proof_auto.proof_of_test_prime_sqrt_safety_wit_3
@@ -24,6 +25,7 @@ def VC_Correctness : SimpleC.EE.QCP_demos_LLM.generated.test_prime_goal.VC_Corre
   proof_of_test_prime_sqrt_safety_wit_7 := SimpleC.EE.QCP_demos_LLM.generated.test_prime_proof_auto.proof_of_test_prime_sqrt_safety_wit_7
   proof_of_test_prime_sqrt_safety_wit_8 := SimpleC.EE.QCP_demos_LLM.generated.test_prime_proof_auto.proof_of_test_prime_sqrt_safety_wit_8
   proof_of_test_prime_sqrt_safety_wit_9 := SimpleC.EE.QCP_demos_LLM.generated.test_prime_proof_auto.proof_of_test_prime_sqrt_safety_wit_9
+  proof_of_test_prime_sqrt_safety_wit_10 := SimpleC.EE.QCP_demos_LLM.generated.test_prime_proof_auto.proof_of_test_prime_sqrt_safety_wit_10
   proof_of_test_prime_entail_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.test_prime_proof_manual.proof_of_test_prime_entail_wit_1
   proof_of_test_prime_entail_wit_2 := SimpleC.EE.QCP_demos_LLM.generated.test_prime_proof_manual.proof_of_test_prime_entail_wit_2
   proof_of_test_prime_return_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.test_prime_proof_manual.proof_of_test_prime_return_wit_1

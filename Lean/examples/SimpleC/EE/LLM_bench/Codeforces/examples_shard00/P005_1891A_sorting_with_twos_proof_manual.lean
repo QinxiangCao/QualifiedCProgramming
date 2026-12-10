@@ -26,9 +26,8 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P005_1891A_sorting_with_twos_goal.solver_entail_wit_1
   right
   intro input n PreH1 PreH2 PreH3 PreH4 state hh
-  refine ⟨?_,?_,hh.2⟩
-  · intro k hk;omega
-  · intro k hk;exact PreH4 k (by omega)
+  refine ⟨?_,hh.2⟩
+  intro k hk; omega
 
 theorem proof_of_solver_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P005_1891A_sorting_with_twos_goal.solver_entail_wit_2_1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P005_1891A_sorting_with_twos_goal.solver_entail_wit_2_1

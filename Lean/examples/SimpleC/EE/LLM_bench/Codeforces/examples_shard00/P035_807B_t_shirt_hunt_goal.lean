@@ -291,6 +291,17 @@ forall (PreH1 : (((Z.rem ((z * 96) + 42) 475) + 26) ≠ place)) (PreH2 : (i < 25
 
 noncomputable def wins_safety_wit_17 : Prop :=
   forall (place : Int) (score : Int) (i : Int) (z : Int) ,
+forall (PreH1 : (((Z.rem ((z * 96) + 42) 475) + 26) ≠ place)) (PreH2 : (i < 25)) (PreH3 : (26 <= place)) (PreH4 : (place <= 500)) (PreH5 : ((0 : Int) <= score)) (PreH6 : (score <= INT_MAX)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 25)) (PreH9 : ((0 : Int) <= z)) (PreH10 : (z < 475)) (PreH11 : (ShirtScanState score place i z)) ,
+  ((( &( "place" ) )) # Int |-> (place))
+  ** ((( &( "score" ) )) # Int |-> (score))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "z" ) )) # Int |-> ((Z.rem ((z * 96) + 42) 475)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def wins_safety_wit_18 : Prop :=
+  forall (place : Int) (score : Int) (i : Int) (z : Int) ,
 forall (PreH1 : (i >= 25)) (PreH2 : (26 <= place)) (PreH3 : (place <= 500)) (PreH4 : ((0 : Int) <= score)) (PreH5 : (score <= INT_MAX)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= 25)) (PreH8 : ((0 : Int) <= z)) (PreH9 : (z < 475)) (PreH10 : (ShirtScanState score place i z)) ,
   ((( &( "place" ) )) # Int |-> (place))
   ** ((( &( "score" ) )) # Int |-> (score))
@@ -489,6 +500,17 @@ forall (PreH1 : ((Z.rem (score - x) 50) ≠ (0 : Int))) (PreH2 : (26 <= p)) (Pre
   “ ((INT_MIN) <= (score + 1)) ”
 
 noncomputable def solver_safety_wit_6 : Prop :=
+  forall (p : Int) (x : Int) (y : Int) (score : Int) ,
+forall (PreH1 : ((Z.rem (score - x) 50) ≠ (0 : Int))) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (1 <= y)) (PreH5 : (y <= x)) (PreH6 : (x <= 20000)) (PreH7 : (Pre p x y)) (PreH8 : ((0 : Int) <= (score - y))) (PreH9 : ((score - y) <= 49)) (PreH10 : (AlignmentSearch x y score)) ,
+  ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "x" ) )) # Int |-> (x))
+  ** ((( &( "y" ) )) # Int |-> (y))
+  ** ((( &( "score" ) )) # Int |-> (score))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (p : Int) (x : Int) (y : Int) (score : Int) (retval : Int) ,
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : (retval = 1)) (PreH3 : (ShirtSelection score p)) (PreH4 : (26 <= p)) (PreH5 : (p <= 500)) (PreH6 : (1 <= y)) (PreH7 : (y <= x)) (PreH8 : (x <= 20000)) (PreH9 : (Pre p x y)) (PreH10 : (y <= score)) (PreH11 : (score <= (x + (50 * 475)))) (PreH12 : (CandidateSearch p x y score)) ,
   ((( &( "p" ) )) # Int |-> (p))
@@ -498,7 +520,7 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : (retval = 1)) (PreH3 : (ShirtSele
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (p : Int) (x : Int) (y : Int) (score : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval = (0 : Int))) (PreH3 : (NoShirtSelection score p)) (PreH4 : (26 <= p)) (PreH5 : (p <= 500)) (PreH6 : (1 <= y)) (PreH7 : (y <= x)) (PreH8 : (x <= 20000)) (PreH9 : (Pre p x y)) (PreH10 : (y <= score)) (PreH11 : (score <= (x + (50 * 475)))) (PreH12 : (CandidateSearch p x y score)) ,
   ((( &( "p" ) )) # Int |-> (p))
@@ -508,7 +530,7 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval = (0 : Int))) (PreH3 : 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (p : Int) (x : Int) (y : Int) (score : Int) ,
 forall (PreH1 : (26 <= p)) (PreH2 : (p <= 500)) (PreH3 : (1 <= y)) (PreH4 : (y <= x)) (PreH5 : (x <= 20000)) (PreH6 : (Pre p x y)) (PreH7 : (y <= score)) (PreH8 : (score < (x + (50 * 475)))) (PreH9 : (score <= (INT_MAX - 50))) (PreH10 : (CandidateSearch p x y score)) (PreH11 : (NoShirtSelection score p)) ,
   ((( &( "p" ) )) # Int |-> (p))
@@ -519,7 +541,7 @@ forall (PreH1 : (26 <= p)) (PreH2 : (p <= 500)) (PreH3 : (1 <= y)) (PreH4 : (y <
   “ ((score + 50) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (score + 50)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (p : Int) (x : Int) (y : Int) (score : Int) ,
 forall (PreH1 : (26 <= p)) (PreH2 : (p <= 500)) (PreH3 : (1 <= y)) (PreH4 : (y <= x)) (PreH5 : (x <= 20000)) (PreH6 : (Pre p x y)) (PreH7 : (y <= score)) (PreH8 : (score < (x + (50 * 475)))) (PreH9 : (score <= (INT_MAX - 50))) (PreH10 : (CandidateSearch p x y score)) (PreH11 : (NoShirtSelection score p)) ,
   ((( &( "p" ) )) # Int |-> (p))
@@ -530,7 +552,7 @@ forall (PreH1 : (26 <= p)) (PreH2 : (p <= 500)) (PreH3 : (1 <= y)) (PreH4 : (y <
   “ (50 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 50) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (p : Int) (x : Int) (y : Int) (score : Int) ,
 forall (PreH1 : (score <= x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (1 <= y)) (PreH5 : (y <= x)) (PreH6 : (x <= 20000)) (PreH7 : (y <= score)) (PreH8 : (score <= (x + (50 * 475)))) (PreH9 : (FirstWinningCandidate p x y score)) ,
   ((( &( "p" ) )) # Int |-> (p))
@@ -541,7 +563,7 @@ forall (PreH1 : (score <= x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (p : Int) (x : Int) (y : Int) (score : Int) ,
 forall (PreH1 : (score > x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (1 <= y)) (PreH5 : (y <= x)) (PreH6 : (x <= 20000)) (PreH7 : (y <= score)) (PreH8 : (score <= (x + (50 * 475)))) (PreH9 : (FirstWinningCandidate p x y score)) ,
   ((( &( "p" ) )) # Int |-> (p))
@@ -552,7 +574,7 @@ forall (PreH1 : (score > x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (
   “ ((((score - x) + 99) ≠ (INT_MIN)) ∨ (100 ≠ (-1))) ” &&
   “ (100 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (p : Int) (x : Int) (y : Int) (score : Int) ,
 forall (PreH1 : (score > x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (1 <= y)) (PreH5 : (y <= x)) (PreH6 : (x <= 20000)) (PreH7 : (y <= score)) (PreH8 : (score <= (x + (50 * 475)))) (PreH9 : (FirstWinningCandidate p x y score)) ,
   ((( &( "p" ) )) # Int |-> (p))
@@ -563,7 +585,7 @@ forall (PreH1 : (score > x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (
   “ (((score - x) + 99) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((score - x) + 99)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (p : Int) (x : Int) (y : Int) (score : Int) ,
 forall (PreH1 : (score > x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (1 <= y)) (PreH5 : (y <= x)) (PreH6 : (x <= 20000)) (PreH7 : (y <= score)) (PreH8 : (score <= (x + (50 * 475)))) (PreH9 : (FirstWinningCandidate p x y score)) ,
   ((( &( "p" ) )) # Int |-> (p))
@@ -574,7 +596,7 @@ forall (PreH1 : (score > x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (
   “ ((score - x) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (score - x)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (p : Int) (x : Int) (y : Int) (score : Int) ,
 forall (PreH1 : (score > x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (1 <= y)) (PreH5 : (y <= x)) (PreH6 : (x <= 20000)) (PreH7 : (y <= score)) (PreH8 : (score <= (x + (50 * 475)))) (PreH9 : (FirstWinningCandidate p x y score)) ,
   ((( &( "p" ) )) # Int |-> (p))
@@ -585,7 +607,7 @@ forall (PreH1 : (score > x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (
   “ (99 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 99) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (p : Int) (x : Int) (y : Int) (score : Int) ,
 forall (PreH1 : (score > x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (1 <= y)) (PreH5 : (y <= x)) (PreH6 : (x <= 20000)) (PreH7 : (y <= score)) (PreH8 : (score <= (x + (50 * 475)))) (PreH9 : (FirstWinningCandidate p x y score)) ,
   ((( &( "p" ) )) # Int |-> (p))
@@ -879,6 +901,7 @@ structure VC_Correct : Type where
   proof_of_wins_safety_wit_15 : wins_safety_wit_15
   proof_of_wins_safety_wit_16 : wins_safety_wit_16
   proof_of_wins_safety_wit_17 : wins_safety_wit_17
+  proof_of_wins_safety_wit_18 : wins_safety_wit_18
   proof_of_solver_safety_wit_1 : solver_safety_wit_1
   proof_of_solver_safety_wit_2 : solver_safety_wit_2
   proof_of_solver_safety_wit_3 : solver_safety_wit_3
@@ -894,6 +917,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_13 : solver_safety_wit_13
   proof_of_solver_safety_wit_14 : solver_safety_wit_14
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_wins_safety_wit_13 : wins_safety_wit_13
   proof_of_wins_entail_wit_1 : wins_entail_wit_1

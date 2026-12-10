@@ -7,6 +7,74 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpz_neg.
+Definition eq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), (_ as op)) =>
+  (“ (rop = op) ”
+  &&  (store_Z op z )))
+  (fun '((_ as rop), (_ as op)) (_ : unit) =>
+  (“ (rop = op) ”
+  &&  (store_Z op (-z) )))
+  F.
+Definition neq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), (_ as op)) =>
+  ((store_Z rop old )
+  **  (store_Z op z )))
+  (fun '((_ as rop), (_ as op)) (_ : unit) =>
+  ((store_Z rop (-z) )
+  **  (store_Z op z )))
+  F.
+End mpz_neg.
+Module mpz_set.
+Definition neq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (old: Z),
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), (_ as op)) =>
+  ((store_Z rop old )
+  **  (store_Z op z )))
+  (fun '((_ as rop), (_ as op)) (_ : unit) =>
+  ((store_Z rop z )
+  **  (store_Z op z )))
+  F.
+Definition eq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
+  fun F =>
+ALL (z: Z),
+HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
+  (fun '((_ as rop), (_ as op)) =>
+  (“ (rop = op) ”
+  &&  (store_Z op z )))
+  (fun '((_ as rop), (_ as op)) (_ : unit) =>
+  (“ (rop = op) ”
+  &&  (store_Z op z )))
+  F.
+End mpz_set.
+End Specs.
+
+Module FnPtrSpec.
+Module mpz_neg.
+Definition eq : Assertion :=
+  func_ptr_spec ( &( "mpz_neg" ) ) Specs.mpz_neg.eq.
+Definition neq : Assertion :=
+  func_ptr_spec ( &( "mpz_neg" ) ) Specs.mpz_neg.neq.
+End mpz_neg.
+Module mpz_set.
+Definition neq : Assertion :=
+  func_ptr_spec ( &( "mpz_set" ) ) Specs.mpz_set.neq.
+Definition eq : Assertion :=
+  func_ptr_spec ( &( "mpz_set" ) ) Specs.mpz_set.eq.
+End mpz_set.
+End FnPtrSpec.
+
 (*----- Function mpz_neg -----*)
 
 Definition mpz_neg_safety_wit_1_eq :=

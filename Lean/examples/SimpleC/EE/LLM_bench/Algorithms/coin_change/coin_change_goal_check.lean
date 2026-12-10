@@ -23,6 +23,12 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_goa
   proof_of_coinChange_safety_wit_14 := SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_proof_auto.proof_of_coinChange_safety_wit_14
   proof_of_coinChange_safety_wit_15 := SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_proof_auto.proof_of_coinChange_safety_wit_15
   proof_of_coinChange_safety_wit_16 := SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_proof_auto.proof_of_coinChange_safety_wit_16
+  proof_of_coinChange_safety_wit_17 := SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_proof_auto.proof_of_coinChange_safety_wit_17
+  proof_of_coinChange_safety_wit_18 := SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_proof_auto.proof_of_coinChange_safety_wit_18
+  proof_of_coinChange_safety_wit_19 := SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_proof_auto.proof_of_coinChange_safety_wit_19
+  proof_of_coinChange_safety_wit_20 := SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_proof_auto.proof_of_coinChange_safety_wit_20
+  proof_of_coinChange_safety_wit_21 := SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_proof_auto.proof_of_coinChange_safety_wit_21
+  proof_of_coinChange_safety_wit_22 := SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_proof_auto.proof_of_coinChange_safety_wit_22
   proof_of_coinChange_return_wit_1 := SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_proof_auto.proof_of_coinChange_return_wit_1
   proof_of_coinChange_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_proof_auto.proof_of_coinChange_partial_solve_wit_1
   proof_of_coinChange_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_proof_auto.proof_of_coinChange_partial_solve_wit_2

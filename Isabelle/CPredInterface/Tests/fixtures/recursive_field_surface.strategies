@@ -1,0 +1,4 @@
+id : 0
+priority : core(0)
+left : (field_addr(field_addr(?p : Z, Outer, inner), Inner, value) == field_addr(field_addr(p, Outer, inner), Inner, value)) at 0
+action : left_erase(0);

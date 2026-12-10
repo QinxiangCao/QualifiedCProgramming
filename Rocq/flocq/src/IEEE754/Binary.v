@@ -19,7 +19,8 @@ COPYING file for more details.
 
 (** * IEEE-754 arithmetic *)
 
-From Coq Require Import ZArith Reals Psatz SpecFloat.
+From Stdlib Require Import ZArith Reals Psatz.
+From Corelib Require Import SpecFloat.
 
 Require Import Core Round Bracket Operations Div Sqrt Relative BinarySingleNaN.
 
@@ -159,7 +160,7 @@ Notation canonical_mantissa := (canonical_mantissa prec emax).
 Notation bounded := (SpecFloat.bounded prec emax).
 
 Definition nan_pl pl :=
-  Zlt_bool (Zpos (digits2_pos pl)) prec.
+  Z.ltb (Zpos (digits2_pos pl)) prec.
 
 Notation valid_binary_SF := (valid_binary prec emax).
 

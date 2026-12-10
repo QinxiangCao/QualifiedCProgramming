@@ -1,5 +1,4 @@
-Require Import Coq.Structures.Orders.
-Require Import Coq.Structures.OrdersFacts.
+From Stdlib Require Import Orders OrdersFacts.
 
 Module Type OrderedTypeFullFacts_Sig (Import O:OrderedTypeFull').
 

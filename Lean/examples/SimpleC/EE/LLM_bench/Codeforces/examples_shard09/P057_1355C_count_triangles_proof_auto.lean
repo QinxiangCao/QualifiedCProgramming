@@ -64,5 +64,11 @@ theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_goal.solver_safety_wit_24 := by
   sorry
 
+theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_goal.solver_safety_wit_25 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_goal.solver_safety_wit_26 := by
+  sorry
+
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_proof_auto

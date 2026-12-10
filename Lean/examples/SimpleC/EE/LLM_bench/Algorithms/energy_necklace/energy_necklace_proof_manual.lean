@@ -144,7 +144,7 @@ private theorem split_arithmetic (beads vals dp : List Int) (n total width len l
   dsimp only [EnergySplitArithmeticBounded]
   omega
 
-theorem proof_of_energyNecklace_safety_wit_25 : energyNecklace_safety_wit_25 := by
+theorem proof_of_energyNecklace_safety_wit_28 : energyNecklace_safety_wit_28 := by
   right
   intro beads_l beads_pre n_pre vals_l dp_l total width len left right split best PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48
   have hl : EnergyLabelsBounded beads_l n_pre := ⟨by assumption,fun idx hi => ⟨nth_property _ _ _ PreH46 (by omega),nth_property _ _ _ PreH47 (by omega)⟩⟩
@@ -156,7 +156,7 @@ theorem proof_of_energyNecklace_safety_wit_25 : energyNecklace_safety_wit_25 := 
   split_pures <;> dump_pre_spatial
   all_goals simp only [INT_MAX,INT_MIN]; omega
 
-theorem proof_of_energyNecklace_safety_wit_27 : energyNecklace_safety_wit_27 := by
+theorem proof_of_energyNecklace_safety_wit_30 : energyNecklace_safety_wit_30 := by
   right
   intro beads_l beads_pre n_pre vals_l dp_l total width len left right split best PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48
   have hl : EnergyLabelsBounded beads_l n_pre := ⟨by assumption,fun idx hi => ⟨nth_property _ _ _ PreH46 (by omega),nth_property _ _ _ PreH47 (by omega)⟩⟩
@@ -166,7 +166,7 @@ theorem proof_of_energyNecklace_safety_wit_27 : energyNecklace_safety_wit_27 := 
   split_pures <;> dump_pre_spatial
   all_goals simp only [INT_MAX,INT_MIN]; omega
 
-theorem proof_of_energyNecklace_safety_wit_31 : energyNecklace_safety_wit_31 := by
+theorem proof_of_energyNecklace_safety_wit_34 : energyNecklace_safety_wit_34 := by
   right
   intro beads_l beads_pre n_pre vals_l dp_l total width len left right split best PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48
   have hl : EnergyLabelsBounded beads_l n_pre := ⟨by assumption,fun idx hi => ⟨nth_property _ _ _ PreH46 (by omega),nth_property _ _ _ PreH47 (by omega)⟩⟩
@@ -175,7 +175,7 @@ theorem proof_of_energyNecklace_safety_wit_31 : energyNecklace_safety_wit_31 := 
   split_pures <;> dump_pre_spatial
   all_goals simp only [INT_MAX,INT_MIN]; omega
 
-theorem proof_of_energyNecklace_safety_wit_32 : energyNecklace_safety_wit_32 := by
+theorem proof_of_energyNecklace_safety_wit_35 : energyNecklace_safety_wit_35 := by
   right
   intro beads_l beads_pre n_pre vals_l dp_l total width len left right split best PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48
   have hl : EnergyLabelsBounded beads_l n_pre := ⟨by assumption,fun idx hi => ⟨nth_property _ _ _ PreH46 (by omega),nth_property _ _ _ PreH47 (by omega)⟩⟩

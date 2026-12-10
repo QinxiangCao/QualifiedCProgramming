@@ -1,4 +1,6 @@
 /*@ Extern Coq (sum : list Z -> Z) */
+/*@ Import Isabelle imports AUXLib.ListLib */
+/*@ Printing Isabelle Name sum := ListLib.sum */
 
 
 

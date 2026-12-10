@@ -1,4 +1,4 @@
-(coq.theory
+(rocq.theory
  (name SimpleC.CoreLang)
- (theories AUXLib SimpleC.Common))
+ (theories Stdlib AUXLib SimpleC.Common))
 

@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List String Lia.
+From Stdlib Require Import ZArith List String Lia.
 From AUXLib Require Import ListLib.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
 From SimpleC.SL Require Import Mem SeparationLogic.
@@ -33,7 +33,7 @@ From SimpleC.EE.Applications_human.typeinfer_rc Require Import typeinfer_rc_stra
    若下一步引入 expression 节点或多个容器，需重新规定 owning 出边和容器
    引用预算，不能仅复用纯 store_type 就推断已有独立的可释放权限。
 *)
-From Coq Require Import Logic.FunctionalExtensionality.
+From Stdlib Require Import FunctionalExtensionality.
 (* Transitional node-level proof views, scoped to VC helper implementation.
    C and instance clients use only store_world_missing; these views are not
    another public storage API and carry no new assumptions. *)

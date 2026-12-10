@@ -604,8 +604,8 @@ theorem proof_of_mergingStones_entail_wit_16 : mergingStones_entail_wit_16 := by
   · dump_pre_spatial
     exact hresult
 
-theorem proof_of_mergingStones_safety_wit_10 : mergingStones_safety_wit_10 := by
-  unfold mergingStones_safety_wit_10
+theorem proof_of_mergingStones_safety_wit_11 : mergingStones_safety_wit_11 := by
+  unfold mergingStones_safety_wit_11
   left
   intro stones stones_addr n pre table i hi hn hnmax hb hu hmap hi0 hin hp
   prop_apply (intArray.full_Zlength stones_addr n stones)
@@ -616,8 +616,8 @@ theorem proof_of_mergingStones_safety_wit_10 : mergingStones_safety_wit_10 := by
   have he := hp i ⟨hi0, le_refl _⟩
   split_pures <;> dump_pre_spatial <;> simp only [Int.sub_zero, INT_MAX, INT_MIN] <;> omega
 
-theorem proof_of_mergingStones_safety_wit_25 : mergingStones_safety_wit_25 := by
-  unfold mergingStones_safety_wit_25
+theorem proof_of_mergingStones_safety_wit_29 : mergingStones_safety_wit_29 := by
+  unfold mergingStones_safety_wit_29
   left
   intro stones stones_addr n pre table len left hfit hn hnmax hb hu hmap hp hlen hln hl hlnext hprogress
   prop_apply (intArray.full_Zlength stones_addr n stones)
@@ -626,8 +626,8 @@ theorem proof_of_mergingStones_safety_wit_25 : mergingStones_safety_wit_25 := by
   have hbounds := prefix_interval_bounds stones pre n left (left+len) hm hp ⟨hl, by omega⟩ hfit
   split_pures <;> dump_pre_spatial <;> simp only [Int.sub_add_cancel, INT_MAX, INT_MIN] <;> omega
 
-theorem proof_of_mergingStones_safety_wit_35 : mergingStones_safety_wit_35 := by
-  unfold mergingStones_safety_wit_35
+theorem proof_of_mergingStones_safety_wit_39 : mergingStones_safety_wit_39 := by
+  unfold mergingStones_safety_wit_39
   left
   intro stones stones_addr n pre table len left right split interval_sum best left_value d hn hnmax hb hu hmap hp hlen hln hl hfit hr hls hsr hsum hsum0 hsummax hbest0 hbestmax hprogress hk hleft_value
   prop_apply (intArray.full_Zlength stones_addr n stones)
@@ -643,8 +643,8 @@ theorem proof_of_mergingStones_safety_wit_35 : mergingStones_safety_wit_35 := by
     hm hnmax hlegacy hr ⟨hls, hk⟩ (by omega)
   split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
 
-theorem proof_of_mergingStones_safety_wit_36 : mergingStones_safety_wit_36 := by
-  unfold mergingStones_safety_wit_36
+theorem proof_of_mergingStones_safety_wit_40 : mergingStones_safety_wit_40 := by
+  unfold mergingStones_safety_wit_40
   left
   intro stones stones_addr n pre table len left right split interval_sum best left_value d hn hnmax hb hu hmap hp hlen hln hl hfit hr hls hsr hsum hsum0 hsummax hbest0 hbestmax hprogress hk hleft_value
   prop_apply (intArray.full_Zlength stones_addr n stones)

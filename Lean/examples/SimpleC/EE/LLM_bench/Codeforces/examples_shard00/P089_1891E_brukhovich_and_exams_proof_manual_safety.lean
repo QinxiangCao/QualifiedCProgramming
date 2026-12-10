@@ -19,8 +19,8 @@ local instance cf00p089SafetyEndian : SacEndianContext := ⟨SimpleC.SL.CArch.Bi
 local macro "flat_entailer" : tactic => `(tactic|
   ((repeat' _andp_split_right); all_goals first | (_dump_pure_right; skip) | entailer!))
 
-theorem proof_of_solver_safety_wit_41 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_41 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_41
+theorem proof_of_solver_safety_wit_50 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_50 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_50
   left
   intro values n k a allone sad i two run scan_savings retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
   change (naive_C_Rules.Int64Array.full a n values)
@@ -39,8 +39,8 @@ theorem proof_of_solver_safety_wit_41 : SimpleC.EE.LLM_bench.Codeforces.examples
   simp only [INT_MIN,INT_MAX]
   flat_entailer <;> first | assumption | exact True.intro | omega
 
-theorem proof_of_solver_safety_wit_47 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_47 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_47
+theorem proof_of_solver_safety_wit_58 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_58 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_58
   left
   intro values n k a allone sad i two run scan_savings PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   change ((( &( "a" ) )) # Ptr |-> (a))
@@ -59,8 +59,8 @@ theorem proof_of_solver_safety_wit_47 : SimpleC.EE.LLM_bench.Codeforces.examples
   simp only [INT_MIN,INT_MAX]
   flat_entailer <;> first | assumption | exact True.intro | omega
 
-theorem proof_of_solver_safety_wit_50 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_50 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_50
+theorem proof_of_solver_safety_wit_61 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_61 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_61
   left
   intro values n k a allone sad i two run scan_savings PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
   change (naive_C_Rules.Int64Array.full a n values)
@@ -79,8 +79,8 @@ theorem proof_of_solver_safety_wit_50 : SimpleC.EE.LLM_bench.Codeforces.examples
   simp only [INT_MIN,INT_MAX]
   flat_entailer <;> first | assumption | exact True.intro | omega
 
-theorem proof_of_solver_safety_wit_89 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_89 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_89
+theorem proof_of_solver_safety_wit_108 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_108 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_108
   left
   intro values n k a blocks sorted base_sad allone ones oc two use i sad k_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
   change (naive_C_Rules.IntArray.seg ones (0 : Int) oc sorted)
@@ -104,8 +104,8 @@ theorem proof_of_solver_safety_wit_89 : SimpleC.EE.LLM_bench.Codeforces.examples
   simp only [INT_MIN,INT_MAX]
   flat_entailer <;> first | assumption | exact True.intro | omega
 
-theorem proof_of_solver_safety_wit_90 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_90 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_90
+theorem proof_of_solver_safety_wit_109 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_109 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_safety_wit_109
   left
   intro values n k a blocks sorted base_sad allone ones oc two use i sad k_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
   change (naive_C_Rules.IntArray.seg ones (0 : Int) oc sorted)

@@ -5,6 +5,12 @@ description: 独立审查 QCP 例子规格与题意、后端定义和 C 契约�
 
 # Annotation 设计与填写
 
+当 handoff 的 backend 为 `isabelle` 时，先完整阅读 [Isabelle 后端约定](../../docs/isabelle-backend.md)；其中的文件、语法和工具约定替代下文 Rocq 专用部分，角色权限和报告合同不变。
+
+Isabelle 的导入和必要名称对应写在已分配 C／头文件的 `Import Isabelle`、`Printing Isabelle Name`
+注解中，不创建 TSV 配置或人工策略 registry。保持 C 执行代码、结构布局、冻结声明和实际实例不变；
+案例库提供真实定义和证明。
+
 独立规格审查先读[只读规格审查](docs/spec-review.md)和[自检清单](docs/design-and-annotation-checklist.md)，按其中引用选择相关设计规则。用户只要求审查时，止于发现和证据。以下流程适用于 controller 已派发的 annotation attempt。
 
 一个 run 只使用一个 annotation owner。首次 attempt 与 retry 都由同一 owner 在 main root 中继续处理。

@@ -1,5 +1,13 @@
-(lang dune 3.16)
+(lang dune 3.21)
 
 (cache enabled)
 (cache-storage-mode hardlink)
 (display short)
+
+(env
+ (_
+  (rocq
+   (flags
+    :standard
+    -w
+    +deprecated-from-Coq,+deprecated-dirpath-Coq,+deprecated-missing-stdlib))))

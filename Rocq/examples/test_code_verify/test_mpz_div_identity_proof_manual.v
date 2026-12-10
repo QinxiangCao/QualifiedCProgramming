@@ -1,0 +1,56 @@
+From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.test_code_verify Require Import test_mpz_div_identity_goal.
+From SimpleC.EE.test_code_verify Require Import test_mpz_div_identity_proof_auto.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Require Import SimpleC.EE.test_code_verify.di_lib.
+Local Open Scope sac.
+
+Lemma proof_of_check_mpz_div_identity_return_wit_1_split_goal_1 : check_mpz_div_identity_return_wit_1_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_check_mpz_div_identity_return_wit_1 : check_mpz_div_identity_return_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_return_wit_2_split_goal_1 : check_mpz_div_identity_return_wit_2_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_check_mpz_div_identity_return_wit_2 : check_mpz_div_identity_return_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_check_mpz_div_identity_return_wit_3_split_goal_1 : check_mpz_div_identity_return_wit_3_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_check_mpz_div_identity_return_wit_3 : check_mpz_div_identity_return_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_return_wit_1_split_goal_1 : test_mpz_div_identity_return_wit_1_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_test_mpz_div_identity_return_wit_1_split_goal_2 : test_mpz_div_identity_return_wit_1_split_goal_2.
+Proof. Abort.
+
+Lemma proof_of_test_mpz_div_identity_return_wit_1_split_goal_spatial : test_mpz_div_identity_return_wit_1_split_goal_spatial.
+Proof. Abort.
+
+Lemma proof_of_test_mpz_div_identity_return_wit_1 : test_mpz_div_identity_return_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_return_wit_2_split_goal_1 : test_mpz_div_identity_return_wit_2_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_test_mpz_div_identity_return_wit_2_split_goal_2 : test_mpz_div_identity_return_wit_2_split_goal_2.
+Proof. Abort.
+
+Lemma proof_of_test_mpz_div_identity_return_wit_2_split_goal_spatial : test_mpz_div_identity_return_wit_2_split_goal_spatial.
+Proof. Abort.
+
+Lemma proof_of_test_mpz_div_identity_return_wit_2 : test_mpz_div_identity_return_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_test_mpz_div_identity_which_implies_wit_1_split_goal_spatial : test_mpz_div_identity_which_implies_wit_1_split_goal_spatial.
+Proof. Abort.
+
+Lemma proof_of_test_mpz_div_identity_which_implies_wit_1 : test_mpz_div_identity_which_implies_wit_1.
+Proof. Admitted.
+

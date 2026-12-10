@@ -46,10 +46,13 @@ theorem proof_of_magic_items_safety_wit_19 : SimpleC.EE.LLM_bench.Algorithms.mag
 theorem proof_of_magic_items_safety_wit_20 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_20 := by
   sorry
 
-theorem proof_of_magic_items_safety_wit_23 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_23 := by
+theorem proof_of_magic_items_safety_wit_21 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_21 := by
   sorry
 
-theorem proof_of_magic_items_safety_wit_24 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_24 := by
+theorem proof_of_magic_items_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_22 := by
+  sorry
+
+theorem proof_of_magic_items_safety_wit_23 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_23 := by
   sorry
 
 theorem proof_of_magic_items_safety_wit_26 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_26 := by
@@ -58,13 +61,10 @@ theorem proof_of_magic_items_safety_wit_26 : SimpleC.EE.LLM_bench.Algorithms.mag
 theorem proof_of_magic_items_safety_wit_27 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_27 := by
   sorry
 
+theorem proof_of_magic_items_safety_wit_29 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_29 := by
+  sorry
+
 theorem proof_of_magic_items_safety_wit_30 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_30 := by
-  sorry
-
-theorem proof_of_magic_items_safety_wit_31 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_31 := by
-  sorry
-
-theorem proof_of_magic_items_safety_wit_32 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_32 := by
   sorry
 
 theorem proof_of_magic_items_safety_wit_33 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_33 := by
@@ -74,6 +74,33 @@ theorem proof_of_magic_items_safety_wit_34 : SimpleC.EE.LLM_bench.Algorithms.mag
   sorry
 
 theorem proof_of_magic_items_safety_wit_35 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_35 := by
+  sorry
+
+theorem proof_of_magic_items_safety_wit_36 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_36 := by
+  sorry
+
+theorem proof_of_magic_items_safety_wit_37 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_37 := by
+  sorry
+
+theorem proof_of_magic_items_safety_wit_38 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_38 := by
+  sorry
+
+theorem proof_of_magic_items_safety_wit_39 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_39 := by
+  sorry
+
+theorem proof_of_magic_items_safety_wit_40 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_40 := by
+  sorry
+
+theorem proof_of_magic_items_safety_wit_41 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_41 := by
+  sorry
+
+theorem proof_of_magic_items_safety_wit_42 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_42 := by
+  sorry
+
+theorem proof_of_magic_items_safety_wit_43 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_43 := by
+  sorry
+
+theorem proof_of_magic_items_safety_wit_44 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_safety_wit_44 := by
   sorry
 
 theorem proof_of_magic_items_return_wit_1 : SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_goal.magic_items_return_wit_1 := by

@@ -1,3 +1,4 @@
+/*@ Import Isabelle imports P017_753A_santa_claus_and_candies_lib */
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P017_753A_santa_claus_and_candies_lib
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P017_753A_santa_claus_and_candies_lib

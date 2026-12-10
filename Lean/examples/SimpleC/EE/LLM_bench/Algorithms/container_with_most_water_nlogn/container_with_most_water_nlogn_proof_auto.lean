@@ -31,6 +31,30 @@ theorem proof_of_mergeHeightIndexRunsNLogN_safety_wit_8 : SimpleC.EE.LLM_bench.A
 theorem proof_of_mergeHeightIndexRunsNLogN_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.mergeHeightIndexRunsNLogN_safety_wit_9 := by
   sorry
 
+theorem proof_of_mergeHeightIndexRunsNLogN_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.mergeHeightIndexRunsNLogN_safety_wit_10 := by
+  sorry
+
+theorem proof_of_mergeHeightIndexRunsNLogN_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.mergeHeightIndexRunsNLogN_safety_wit_11 := by
+  sorry
+
+theorem proof_of_mergeHeightIndexRunsNLogN_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.mergeHeightIndexRunsNLogN_safety_wit_12 := by
+  sorry
+
+theorem proof_of_mergeHeightIndexRunsNLogN_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.mergeHeightIndexRunsNLogN_safety_wit_13 := by
+  sorry
+
+theorem proof_of_mergeHeightIndexRunsNLogN_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.mergeHeightIndexRunsNLogN_safety_wit_14 := by
+  sorry
+
+theorem proof_of_mergeHeightIndexRunsNLogN_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.mergeHeightIndexRunsNLogN_safety_wit_15 := by
+  sorry
+
+theorem proof_of_mergeHeightIndexRunsNLogN_safety_wit_16 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.mergeHeightIndexRunsNLogN_safety_wit_16 := by
+  sorry
+
+theorem proof_of_mergeHeightIndexRunsNLogN_safety_wit_17 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.mergeHeightIndexRunsNLogN_safety_wit_17 := by
+  sorry
+
 theorem proof_of_mergeHeightIndexRunsNLogN_entail_wit_3_1 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.mergeHeightIndexRunsNLogN_entail_wit_3_1 := by
   sorry
 
@@ -115,6 +139,9 @@ theorem proof_of_sortHeightIndexRangeNLogN_safety_wit_6 : SimpleC.EE.LLM_bench.A
 theorem proof_of_sortHeightIndexRangeNLogN_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.sortHeightIndexRangeNLogN_safety_wit_7 := by
   sorry
 
+theorem proof_of_sortHeightIndexRangeNLogN_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.sortHeightIndexRangeNLogN_safety_wit_8 := by
+  sorry
+
 theorem proof_of_sortHeightIndexRangeNLogN_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.sortHeightIndexRangeNLogN_partial_solve_wit_1 := by
   sorry
 
@@ -169,7 +196,7 @@ theorem proof_of_maxAreaNLogN_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.co
 theorem proof_of_maxAreaNLogN_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_11 := by
   sorry
 
-theorem proof_of_maxAreaNLogN_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_14 := by
+theorem proof_of_maxAreaNLogN_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_12 := by
   sorry
 
 theorem proof_of_maxAreaNLogN_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_15 := by
@@ -368,6 +395,81 @@ theorem proof_of_maxAreaNLogN_safety_wit_79 : SimpleC.EE.LLM_bench.Algorithms.co
   sorry
 
 theorem proof_of_maxAreaNLogN_safety_wit_80 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_80 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_81 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_81 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_82 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_82 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_83 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_83 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_84 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_84 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_85 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_85 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_86 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_86 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_87 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_87 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_88 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_88 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_89 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_89 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_90 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_90 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_91 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_91 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_92 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_92 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_93 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_93 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_94 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_94 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_95 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_95 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_96 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_96 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_97 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_97 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_98 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_98 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_99 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_99 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_100 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_100 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_101 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_101 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_102 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_102 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_103 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_103 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_104 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_104 := by
+  sorry
+
+theorem proof_of_maxAreaNLogN_safety_wit_105 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_safety_wit_105 := by
   sorry
 
 theorem proof_of_maxAreaNLogN_return_wit_1 : SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal.maxAreaNLogN_return_wit_1 := by

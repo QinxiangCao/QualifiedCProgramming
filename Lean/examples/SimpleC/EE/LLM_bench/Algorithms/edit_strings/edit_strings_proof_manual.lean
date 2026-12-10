@@ -65,8 +65,8 @@ theorem proof_of_max_edit_string_matches_entail_wit_2 : max_edit_string_matches_
   have h_c10_2 := edit_Forall_snoc (Eq (0 : Int)) c10_2 0 PreH14 rfl
   finish_entail
 
-theorem proof_of_max_edit_string_matches_safety_wit_14 : max_edit_string_matches_safety_wit_14 := by
-  unfold max_edit_string_matches_safety_wit_14
+theorem proof_of_max_edit_string_matches_safety_wit_15 : max_edit_string_matches_safety_wit_15 := by
+  unfold max_edit_string_matches_safety_wit_15
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre c10 c11 c20 c21 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have hz_c10 := edit_zero_read c10 (((0 : Int) - (0 : Int))) PreH16
@@ -76,8 +76,8 @@ theorem proof_of_max_edit_string_matches_safety_wit_14 : max_edit_string_matches
     | (change _ ≤ (2147483647 : Int); omega)
     | (change (-2147483648 : Int) ≤ _; omega)
 
-theorem proof_of_max_edit_string_matches_safety_wit_16 : max_edit_string_matches_safety_wit_16 := by
-  unfold max_edit_string_matches_safety_wit_16
+theorem proof_of_max_edit_string_matches_safety_wit_18 : max_edit_string_matches_safety_wit_18 := by
+  unfold max_edit_string_matches_safety_wit_18
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre c10 c11 c20 c21 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   have hz_c11 := edit_zero_read c11 (((0 : Int) - (0 : Int))) PreH17
@@ -87,8 +87,8 @@ theorem proof_of_max_edit_string_matches_safety_wit_16 : max_edit_string_matches
     | (change _ ≤ (2147483647 : Int); omega)
     | (change (-2147483648 : Int) ≤ _; omega)
 
-theorem proof_of_max_edit_string_matches_safety_wit_26 : max_edit_string_matches_safety_wit_26 := by
-  unfold max_edit_string_matches_safety_wit_26
+theorem proof_of_max_edit_string_matches_safety_wit_29 : max_edit_string_matches_safety_wit_29 := by
+  unfold max_edit_string_matches_safety_wit_29
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 c10 c11 c20 c21 i block1 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have hb_c10 := edit_bounded_read c10 (block1) 0 n_pre PreH14 PreH15 (by omega)
@@ -98,8 +98,8 @@ theorem proof_of_max_edit_string_matches_safety_wit_26 : max_edit_string_matches
     | (change _ ≤ (2147483647 : Int); omega)
     | (change (-2147483648 : Int) ≤ _; omega)
 
-theorem proof_of_max_edit_string_matches_safety_wit_27 : max_edit_string_matches_safety_wit_27 := by
-  unfold max_edit_string_matches_safety_wit_27
+theorem proof_of_max_edit_string_matches_safety_wit_31 : max_edit_string_matches_safety_wit_31 := by
+  unfold max_edit_string_matches_safety_wit_31
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 c10 c11 c20 c21 i block1 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
   have hb_c11 := edit_bounded_read c11 (block1) 0 n_pre PreH16 PreH17 (by omega)
@@ -109,8 +109,8 @@ theorem proof_of_max_edit_string_matches_safety_wit_27 : max_edit_string_matches
     | (change _ ≤ (2147483647 : Int); omega)
     | (change (-2147483648 : Int) ≤ _; omega)
 
-theorem proof_of_max_edit_string_matches_safety_wit_35 : max_edit_string_matches_safety_wit_35 := by
-  unfold max_edit_string_matches_safety_wit_35
+theorem proof_of_max_edit_string_matches_safety_wit_42 : max_edit_string_matches_safety_wit_42 := by
+  unfold max_edit_string_matches_safety_wit_42
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 c10 c11 c20 c21 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
   have hz_c20 := edit_zero_read c20 ((0 : Int)) PreH23
@@ -120,8 +120,8 @@ theorem proof_of_max_edit_string_matches_safety_wit_35 : max_edit_string_matches
     | (change _ ≤ (2147483647 : Int); omega)
     | (change (-2147483648 : Int) ≤ _; omega)
 
-theorem proof_of_max_edit_string_matches_safety_wit_37 : max_edit_string_matches_safety_wit_37 := by
-  unfold max_edit_string_matches_safety_wit_37
+theorem proof_of_max_edit_string_matches_safety_wit_45 : max_edit_string_matches_safety_wit_45 := by
+  unfold max_edit_string_matches_safety_wit_45
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 c10 c11 c20 c21 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
   have hz_c21 := edit_zero_read c21 ((0 : Int)) PreH24
@@ -131,8 +131,8 @@ theorem proof_of_max_edit_string_matches_safety_wit_37 : max_edit_string_matches
     | (change _ ≤ (2147483647 : Int); omega)
     | (change (-2147483648 : Int) ≤ _; omega)
 
-theorem proof_of_max_edit_string_matches_safety_wit_47 : max_edit_string_matches_safety_wit_47 := by
-  unfold max_edit_string_matches_safety_wit_47
+theorem proof_of_max_edit_string_matches_safety_wit_56 : max_edit_string_matches_safety_wit_56 := by
+  unfold max_edit_string_matches_safety_wit_56
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 i block2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   have hb_c20 := edit_bounded_read c20 (block2) 0 n_pre PreH18 PreH19 (by omega)
@@ -142,8 +142,8 @@ theorem proof_of_max_edit_string_matches_safety_wit_47 : max_edit_string_matches
     | (change _ ≤ (2147483647 : Int); omega)
     | (change (-2147483648 : Int) ≤ _; omega)
 
-theorem proof_of_max_edit_string_matches_safety_wit_48 : max_edit_string_matches_safety_wit_48 := by
-  unfold max_edit_string_matches_safety_wit_48
+theorem proof_of_max_edit_string_matches_safety_wit_58 : max_edit_string_matches_safety_wit_58 := by
+  unfold max_edit_string_matches_safety_wit_58
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 i block2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   have hb_c21 := edit_bounded_read c21 (block2) 0 n_pre PreH20 PreH21 (by omega)
@@ -153,8 +153,8 @@ theorem proof_of_max_edit_string_matches_safety_wit_48 : max_edit_string_matches
     | (change _ ≤ (2147483647 : Int); omega)
     | (change (-2147483648 : Int) ≤ _; omega)
 
-theorem proof_of_max_edit_string_matches_safety_wit_56 : max_edit_string_matches_safety_wit_56 := by
-  unfold max_edit_string_matches_safety_wit_56
+theorem proof_of_max_edit_string_matches_safety_wit_70 : max_edit_string_matches_safety_wit_70 := by
+  unfold max_edit_string_matches_safety_wit_70
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
   have hb_c10 := edit_bounded_read c10 (a) 0 n_pre PreH17 PreH18 (by omega)
@@ -164,121 +164,11 @@ theorem proof_of_max_edit_string_matches_safety_wit_56 : max_edit_string_matches
     | (change _ ≤ (2147483647 : Int); omega)
     | (change (-2147483648 : Int) ≤ _; omega)
 
-theorem proof_of_max_edit_string_matches_safety_wit_57 : max_edit_string_matches_safety_wit_57 := by
-  unfold max_edit_string_matches_safety_wit_57
+theorem proof_of_max_edit_string_matches_safety_wit_72 : max_edit_string_matches_safety_wit_72 := by
+  unfold max_edit_string_matches_safety_wit_72
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
   have hb_c20 := edit_bounded_read c20 (b) 0 n_pre PreH21 PreH22 (by omega)
-  split_pures
-  all_goals dump_pre_spatial
-  all_goals first
-    | (change _ ≤ (2147483647 : Int); omega)
-    | (change (-2147483648 : Int) ≤ _; omega)
-
-theorem proof_of_max_edit_string_matches_safety_wit_64 : max_edit_string_matches_safety_wit_64 := by
-  unfold max_edit_string_matches_safety_wit_64
-  left
-  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
-  have hb_c11 := edit_bounded_read c11 (a) 0 n_pre PreH20 PreH21 (by omega)
-  split_pures
-  all_goals dump_pre_spatial
-  all_goals first
-    | (change _ ≤ (2147483647 : Int); omega)
-    | (change (-2147483648 : Int) ≤ _; omega)
-
-theorem proof_of_max_edit_string_matches_safety_wit_65 : max_edit_string_matches_safety_wit_65 := by
-  unfold max_edit_string_matches_safety_wit_65
-  left
-  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
-  have hb_c11 := edit_bounded_read c11 (a) 0 n_pre PreH21 PreH22 (by omega)
-  split_pures
-  all_goals dump_pre_spatial
-  all_goals first
-    | (change _ ≤ (2147483647 : Int); omega)
-    | (change (-2147483648 : Int) ≤ _; omega)
-
-theorem proof_of_max_edit_string_matches_safety_wit_66 : max_edit_string_matches_safety_wit_66 := by
-  unfold max_edit_string_matches_safety_wit_66
-  left
-  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
-  have hb_c21 := edit_bounded_read c21 (b) 0 n_pre PreH24 PreH25 (by omega)
-  split_pures
-  all_goals dump_pre_spatial
-  all_goals first
-    | (change _ ≤ (2147483647 : Int); omega)
-    | (change (-2147483648 : Int) ≤ _; omega)
-
-theorem proof_of_max_edit_string_matches_safety_wit_67 : max_edit_string_matches_safety_wit_67 := by
-  unfold max_edit_string_matches_safety_wit_67
-  left
-  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
-  have hb_c21 := edit_bounded_read c21 (b) 0 n_pre PreH25 PreH26 (by omega)
-  split_pures
-  all_goals dump_pre_spatial
-  all_goals first
-    | (change _ ≤ (2147483647 : Int); omega)
-    | (change (-2147483648 : Int) ≤ _; omega)
-
-theorem proof_of_max_edit_string_matches_safety_wit_76 : max_edit_string_matches_safety_wit_76 := by
-  unfold max_edit_string_matches_safety_wit_76
-  left
-  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
-  have hb_c10 := edit_bounded_read c10 (a) 0 n_pre PreH19 PreH20 (by omega)
-  split_pures
-  all_goals dump_pre_spatial
-  all_goals first
-    | (change _ ≤ (2147483647 : Int); omega)
-    | (change (-2147483648 : Int) ≤ _; omega)
-
-theorem proof_of_max_edit_string_matches_safety_wit_77 : max_edit_string_matches_safety_wit_77 := by
-  unfold max_edit_string_matches_safety_wit_77
-  left
-  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
-  have hb_c10 := edit_bounded_read c10 (a) 0 n_pre PreH20 PreH21 (by omega)
-  split_pures
-  all_goals dump_pre_spatial
-  all_goals first
-    | (change _ ≤ (2147483647 : Int); omega)
-    | (change (-2147483648 : Int) ≤ _; omega)
-
-theorem proof_of_max_edit_string_matches_safety_wit_78 : max_edit_string_matches_safety_wit_78 := by
-  unfold max_edit_string_matches_safety_wit_78
-  left
-  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
-  have hb_c21 := edit_bounded_read c21 (b) 0 n_pre PreH25 PreH26 (by omega)
-  split_pures
-  all_goals dump_pre_spatial
-  all_goals first
-    | (change _ ≤ (2147483647 : Int); omega)
-    | (change (-2147483648 : Int) ≤ _; omega)
-
-theorem proof_of_max_edit_string_matches_safety_wit_79 : max_edit_string_matches_safety_wit_79 := by
-  unfold max_edit_string_matches_safety_wit_79
-  left
-  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
-  have hb_c21 := edit_bounded_read c21 (b) 0 n_pre PreH26 PreH27 (by omega)
-  split_pures
-  all_goals dump_pre_spatial
-  all_goals first
-    | (change _ ≤ (2147483647 : Int); omega)
-    | (change (-2147483648 : Int) ≤ _; omega)
-
-theorem proof_of_max_edit_string_matches_safety_wit_80 : max_edit_string_matches_safety_wit_80 := by
-  unfold max_edit_string_matches_safety_wit_80
-  left
-  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
-  have hb_c11 := edit_bounded_read c11 (a) 0 n_pre PreH20 PreH21 (by omega)
-  split_pures
-  all_goals dump_pre_spatial
-  all_goals first
-    | (change _ ≤ (2147483647 : Int); omega)
-    | (change (-2147483648 : Int) ≤ _; omega)
-
-theorem proof_of_max_edit_string_matches_safety_wit_81 : max_edit_string_matches_safety_wit_81 := by
-  unfold max_edit_string_matches_safety_wit_81
-  left
-  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
-  have hb_c11 := edit_bounded_read c11 (a) 0 n_pre PreH21 PreH22 (by omega)
   split_pures
   all_goals dump_pre_spatial
   all_goals first
@@ -289,6 +179,116 @@ theorem proof_of_max_edit_string_matches_safety_wit_82 : max_edit_string_matches
   unfold max_edit_string_matches_safety_wit_82
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  have hb_c11 := edit_bounded_read c11 (a) 0 n_pre PreH20 PreH21 (by omega)
+  split_pures
+  all_goals dump_pre_spatial
+  all_goals first
+    | (change _ ≤ (2147483647 : Int); omega)
+    | (change (-2147483648 : Int) ≤ _; omega)
+
+theorem proof_of_max_edit_string_matches_safety_wit_84 : max_edit_string_matches_safety_wit_84 := by
+  unfold max_edit_string_matches_safety_wit_84
+  left
+  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  have hb_c11 := edit_bounded_read c11 (a) 0 n_pre PreH21 PreH22 (by omega)
+  split_pures
+  all_goals dump_pre_spatial
+  all_goals first
+    | (change _ ≤ (2147483647 : Int); omega)
+    | (change (-2147483648 : Int) ≤ _; omega)
+
+theorem proof_of_max_edit_string_matches_safety_wit_86 : max_edit_string_matches_safety_wit_86 := by
+  unfold max_edit_string_matches_safety_wit_86
+  left
+  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  have hb_c21 := edit_bounded_read c21 (b) 0 n_pre PreH24 PreH25 (by omega)
+  split_pures
+  all_goals dump_pre_spatial
+  all_goals first
+    | (change _ ≤ (2147483647 : Int); omega)
+    | (change (-2147483648 : Int) ≤ _; omega)
+
+theorem proof_of_max_edit_string_matches_safety_wit_88 : max_edit_string_matches_safety_wit_88 := by
+  unfold max_edit_string_matches_safety_wit_88
+  left
+  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  have hb_c21 := edit_bounded_read c21 (b) 0 n_pre PreH25 PreH26 (by omega)
+  split_pures
+  all_goals dump_pre_spatial
+  all_goals first
+    | (change _ ≤ (2147483647 : Int); omega)
+    | (change (-2147483648 : Int) ≤ _; omega)
+
+theorem proof_of_max_edit_string_matches_safety_wit_98 : max_edit_string_matches_safety_wit_98 := by
+  unfold max_edit_string_matches_safety_wit_98
+  left
+  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  have hb_c10 := edit_bounded_read c10 (a) 0 n_pre PreH19 PreH20 (by omega)
+  split_pures
+  all_goals dump_pre_spatial
+  all_goals first
+    | (change _ ≤ (2147483647 : Int); omega)
+    | (change (-2147483648 : Int) ≤ _; omega)
+
+theorem proof_of_max_edit_string_matches_safety_wit_100 : max_edit_string_matches_safety_wit_100 := by
+  unfold max_edit_string_matches_safety_wit_100
+  left
+  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+  have hb_c10 := edit_bounded_read c10 (a) 0 n_pre PreH20 PreH21 (by omega)
+  split_pures
+  all_goals dump_pre_spatial
+  all_goals first
+    | (change _ ≤ (2147483647 : Int); omega)
+    | (change (-2147483648 : Int) ≤ _; omega)
+
+theorem proof_of_max_edit_string_matches_safety_wit_102 : max_edit_string_matches_safety_wit_102 := by
+  unfold max_edit_string_matches_safety_wit_102
+  left
+  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  have hb_c21 := edit_bounded_read c21 (b) 0 n_pre PreH25 PreH26 (by omega)
+  split_pures
+  all_goals dump_pre_spatial
+  all_goals first
+    | (change _ ≤ (2147483647 : Int); omega)
+    | (change (-2147483648 : Int) ≤ _; omega)
+
+theorem proof_of_max_edit_string_matches_safety_wit_104 : max_edit_string_matches_safety_wit_104 := by
+  unfold max_edit_string_matches_safety_wit_104
+  left
+  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+  have hb_c21 := edit_bounded_read c21 (b) 0 n_pre PreH26 PreH27 (by omega)
+  split_pures
+  all_goals dump_pre_spatial
+  all_goals first
+    | (change _ ≤ (2147483647 : Int); omega)
+    | (change (-2147483648 : Int) ≤ _; omega)
+
+theorem proof_of_max_edit_string_matches_safety_wit_106 : max_edit_string_matches_safety_wit_106 := by
+  unfold max_edit_string_matches_safety_wit_106
+  left
+  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  have hb_c11 := edit_bounded_read c11 (a) 0 n_pre PreH20 PreH21 (by omega)
+  split_pures
+  all_goals dump_pre_spatial
+  all_goals first
+    | (change _ ≤ (2147483647 : Int); omega)
+    | (change (-2147483648 : Int) ≤ _; omega)
+
+theorem proof_of_max_edit_string_matches_safety_wit_108 : max_edit_string_matches_safety_wit_108 := by
+  unfold max_edit_string_matches_safety_wit_108
+  left
+  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  have hb_c11 := edit_bounded_read c11 (a) 0 n_pre PreH21 PreH22 (by omega)
+  split_pures
+  all_goals dump_pre_spatial
+  all_goals first
+    | (change _ ≤ (2147483647 : Int); omega)
+    | (change (-2147483648 : Int) ≤ _; omega)
+
+theorem proof_of_max_edit_string_matches_safety_wit_110 : max_edit_string_matches_safety_wit_110 := by
+  unfold max_edit_string_matches_safety_wit_110
+  left
+  intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   have hb_c20 := edit_bounded_read c20 (b) 0 n_pre PreH22 PreH23 (by omega)
   split_pures
   all_goals dump_pre_spatial
@@ -296,8 +296,8 @@ theorem proof_of_max_edit_string_matches_safety_wit_82 : max_edit_string_matches
     | (change _ ≤ (2147483647 : Int); omega)
     | (change (-2147483648 : Int) ≤ _; omega)
 
-theorem proof_of_max_edit_string_matches_safety_wit_83 : max_edit_string_matches_safety_wit_83 := by
-  unfold max_edit_string_matches_safety_wit_83
+theorem proof_of_max_edit_string_matches_safety_wit_112 : max_edit_string_matches_safety_wit_112 := by
+  unfold max_edit_string_matches_safety_wit_112
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
   have hb_c20 := edit_bounded_read c20 (b) 0 n_pre PreH23 PreH24 (by omega)

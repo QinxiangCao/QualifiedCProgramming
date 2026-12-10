@@ -25,6 +25,7 @@ static int cmp_int(const void *x, const void *y)
       (FullDecisionSpecBridge : list Z -> list Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P019_1807G2_subsequence_addition_hard_lib */
+/*@ Import Isabelle imports P019_1807G2_subsequence_addition_hard_lib */
 /* QCP_INSERT_END:P019_1807G2_subsequence_addition_hard.support */
 
 void qsort(int *base, size_t nmemb, size_t size,

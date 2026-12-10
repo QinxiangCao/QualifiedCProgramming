@@ -12,6 +12,166 @@ Local Open Scope sac.
 From SimpleC.Verification Require Import safeexec_strategy_goal.
 From SimpleC.Verification Require Import safeexec_strategy_proof.
 
+Module Specs.
+Module dijkstra_linked_forward_star_index_queue.
+Definition low_level_spec : naive_C_Rules.Spec ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (g: G),
+ALL (head_values: (@list Z)),
+ALL (to_values: (@list Z)),
+ALL (weight_values: (@list Z)),
+ALL (next_values: (@list Z)),
+ALL (dist0: (@list Z)),
+ALL (X: (unit -> (state -> Prop))),
+HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) =>
+  (“ (graph_has_size g vertex_count ) ”
+  &&  “ (vertex_valid g source ) ”
+  &&  “ (nonnegative_edges g ) ”
+  &&  “ (0 < heap_capacity) ”
+  &&  “ (100000 <= heap_capacity) ”
+  &&  “ ((edge_count + 1 ) <= heap_capacity) ”
+  &&  “ (0 <= edge_count) ”
+  &&  “ (edge_count <= 100000) ”
+  &&  “ (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X ) ”
+  &&  “ (vector_shape dist0 ) ”
+  &&  “ (forward_star_model g edge_count head_values to_values weight_values next_values ) ”
+  &&  (IntArray.full head vertex_count head_values )
+  **  (IntArray.full to edge_count to_values )
+  **  (IntArray.full weight edge_count weight_values )
+  **  (IntArray.full next edge_count next_values )
+  **  (IntArray.full dist 10 dist0 )))
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) (_ : unit) =>
+  (EX (visited_out: (Z -> Prop))  (dist_out: (@list Z)) ,
+  “ ((@safeExec state unit) (graph_state_model (g) (visited_out) (dist_out)) ((@Monad.ret ( StateRelMonad.M  state) _ unit) (tt)) X ) ”
+  &&  (IntArray.full head vertex_count head_values )
+  **  (IntArray.full to edge_count to_values )
+  **  (IntArray.full weight edge_count weight_values )
+  **  (IntArray.full next edge_count next_values )
+  **  (IntArray.full dist 10 dist_out )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (g: G),
+ALL (dist0: (@list Z)),
+HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) =>
+  (“ (graph_has_size g vertex_count ) ”
+  &&  “ (vertex_valid g source ) ”
+  &&  “ (nonnegative_edges g ) ”
+  &&  “ (shortest_path_relaxation_bounded g source 1000000000 ) ”
+  &&  “ (0 < heap_capacity) ”
+  &&  “ (100000 <= heap_capacity) ”
+  &&  “ ((edge_count + 1 ) <= heap_capacity) ”
+  &&  “ (0 <= edge_count) ”
+  &&  “ (edge_count <= 100000) ”
+  &&  “ (vector_shape dist0 ) ”
+  &&  (GraphForwardStar.store_graph g edge_count head to weight next )
+  **  (IntArray.full dist 10 dist0 )))
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) (_ : unit) =>
+  (EX (dist_out: (@list Z)) ,
+  “ (dijkstra_shortest_dist g source dist_out ) ”
+  &&  (GraphForwardStar.store_graph g edge_count head to weight next )
+  **  (IntArray.full dist 10 dist_out )))
+  F.
+End dijkstra_linked_forward_star_index_queue.
+Module dijkstra_linked_forward_star_init.
+Definition default : naive_C_Rules.Spec ([i32; i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (dist0: (@list Z)),
+HoareFun ([i32; i32;  * i32], void)%ctype
+  (fun '((_ as vertex_count), ((_ as source), (_ as dist))) =>
+  (“ (0 < vertex_count) ”
+  &&  “ (vertex_count <= 10) ”
+  &&  “ (0 <= source) ”
+  &&  “ (source < vertex_count) ”
+  &&  “ (vector_shape dist0 ) ”
+  &&  (IntArray.full dist 10 dist0 )))
+  (fun '((_ as vertex_count), ((_ as source), (_ as dist))) (_ : unit) =>
+  (EX (dist1: (@list Z)) ,
+  “ (dijkstra_init_dist vertex_count source dist1 ) ”
+  &&  (IntArray.full dist 10 dist1 )))
+  F.
+End dijkstra_linked_forward_star_init.
+Module pop.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (S_before: (@multiset (Z * Z))),
+HoareFun ([ * i32;  * i32; i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as key), ((_ as data), ((_ as n), ((_ as data_out), (_ as key_out))))) =>
+  (“ (1 <= n) ”
+  &&  (store_heap key data S_before n )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)))
+  (fun '((_ as key), ((_ as data), ((_ as n), ((_ as data_out), (_ as key_out))))) (_ : unit) =>
+  (EX (popped: (Z * Z))  (key_out_v: Z)  (data_out_v: Z) ,
+  “ (key_out_v = (item_key (popped))) ”
+  &&  “ (data_out_v = (item_data (popped))) ”
+  &&  “ (multiset_minimum S_before popped ) ”
+  &&  ((key_out) # Int  |-> key_out_v)
+  **  ((data_out) # Int  |-> data_out_v)
+  **  (store_heap key data ((@multiset_remove (Z * Z)) (S_before) (popped)) (n - 1 ) )))
+  F.
+End pop.
+Module build.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32], void)%ctype :=
+  fun F =>
+ALL (key_input: (@list Z)),
+ALL (data_input: (@list Z)),
+HoareFun ([ * i32;  * i32; i32], void)%ctype
+  (fun '((_ as key), ((_ as data), (_ as n))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
+  &&  (IntArray.full key n key_input )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n data_input )
+  **  (IntArray.undef_seg data n heap_capacity )))
+  (fun '((_ as key), ((_ as data), (_ as n))) (_ : unit) =>
+  ((store_heap key data ((@list_to_multiset (Z * Z)) ((pair_list (key_input) (data_input)))) n )))
+  F.
+End build.
+Module push.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (S_before: (@multiset (Z * Z))),
+HoareFun ([ * i32;  * i32; i32; i32; i32], void)%ctype
+  (fun '((_ as key), ((_ as data), ((_ as n), ((_ as data_x), (_ as key_x))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
+  &&  (store_heap key data S_before n )))
+  (fun '((_ as key), ((_ as data), ((_ as n), ((_ as data_x), (_ as key_x))))) (_ : unit) =>
+  ((store_heap key data ((@multiset_insert (Z * Z)) (S_before) ((heap_item (key_x) (data_x)))) (n + 1 ) )))
+  F.
+End push.
+End Specs.
+
+Module FnPtrSpec.
+Module dijkstra_linked_forward_star_index_queue.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "dijkstra_linked_forward_star_index_queue" ) ) Specs.dijkstra_linked_forward_star_index_queue.low_level_spec.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "dijkstra_linked_forward_star_index_queue" ) ) Specs.dijkstra_linked_forward_star_index_queue.high_level_spec.
+End dijkstra_linked_forward_star_index_queue.
+Module dijkstra_linked_forward_star_init.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "dijkstra_linked_forward_star_init" ) ) Specs.dijkstra_linked_forward_star_init.default.
+End dijkstra_linked_forward_star_init.
+Module pop.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pop" ) ) Specs.pop.default.
+End pop.
+Module build.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "build" ) ) Specs.build.default.
+End build.
+Module push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "push" ) ) Specs.push.default.
+End push.
+End FnPtrSpec.
+
 (*----- Function dijkstra_linked_forward_star_init -----*)
 
 Definition dijkstra_linked_forward_star_init_safety_wit_1 :=
@@ -63,6 +223,18 @@ forall (vertex_count: Z) (source: Z) (dist: Z) (dist_cur: (@list Z)) (i: Z)  (Pr
 .
 
 Definition dijkstra_linked_forward_star_init_safety_wit_5 :=
+forall (vertex_count: Z) (source: Z) (dist: Z) (dist_cur: (@list Z)) (i: Z)  (PreH1 : (i < 10)) (PreH2 : (0 < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : (0 <= source)) (PreH5 : (source < vertex_count)) (PreH6 : (0 <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur )),
+  (IntArray.full dist 10 ((@replace_Znth Z) (i) (1000000000) (dist_cur)) )
+  **  ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
+  **  ((( &( "source" ) )) # Int  |-> source)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
+  **  ((( &( "i" ) )) # Int  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition dijkstra_linked_forward_star_init_safety_wit_6 :=
 forall (vertex_count: Z) (source: Z) (dist: Z) (dist_cur: (@list Z)) (i: Z)  (PreH1 : (i >= 10)) (PreH2 : (0 < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : (0 <= source)) (PreH5 : (source < vertex_count)) (PreH6 : (0 <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur )),
   ((( &( "vertex_count" ) )) # Int  |-> vertex_count)
   **  ((( &( "source" ) )) # Int  |-> source)
@@ -2109,7 +2281,7 @@ forall (g: G) (head_values: (@list Z)) (to_values: (@list Z)) (weight_values: (@
 (* Shallow FunAssertion specs for dijkstra_linked_forward_star_index_queue. *)
 Definition dijkstra_linked_forward_star_index_queue_sig : FuncSig := ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype.
 
-Definition dijkstra_linked_forward_star_index_queue_low_level_spec : Spec dijkstra_linked_forward_star_index_queue_sig :=
+Definition dijkstra_linked_forward_star_index_queue_low_level_spec : naive_C_Rules.Spec dijkstra_linked_forward_star_index_queue_sig :=
   fun F =>
 ALL (g: G),
 ALL (head_values: (@list Z)),
@@ -2119,7 +2291,7 @@ ALL (next_values: (@list Z)),
 ALL (dist0: (@list Z)),
 ALL (X: (unit -> (state -> Prop))),
 HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(vertex_count, (source, (edge_count, (head, (to, (weight, (next, dist))))))) =>
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) =>
   (“ (graph_has_size g vertex_count ) ”
   &&  “ (vertex_valid g source ) ”
   &&  “ (nonnegative_edges g ) ”
@@ -2136,7 +2308,7 @@ HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full weight edge_count weight_values )
   **  (IntArray.full next edge_count next_values )
   **  (IntArray.full dist 10 dist0 )))
-  (fun '(vertex_count, (source, (edge_count, (head, (to, (weight, (next, dist))))))) (_ : unit) =>
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) (_ : unit) =>
   (EX (visited_out: (Z -> Prop))  (dist_out: (@list Z)) ,
   “ ((@safeExec state unit) (graph_state_model (g) (visited_out) (dist_out)) ((@Monad.ret ( StateRelMonad.M  state) _ unit) (tt)) X ) ”
   &&  (IntArray.full head vertex_count head_values )
@@ -2146,12 +2318,12 @@ HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   **  (IntArray.full dist 10 dist_out )))
   F.
 
-Definition dijkstra_linked_forward_star_index_queue_high_level_spec : Spec dijkstra_linked_forward_star_index_queue_sig :=
+Definition dijkstra_linked_forward_star_index_queue_high_level_spec : naive_C_Rules.Spec dijkstra_linked_forward_star_index_queue_sig :=
   fun F =>
 ALL (g: G),
 ALL (dist0: (@list Z)),
 HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
-  (fun '(vertex_count, (source, (edge_count, (head, (to, (weight, (next, dist))))))) =>
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) =>
   (“ (graph_has_size g vertex_count ) ”
   &&  “ (vertex_valid g source ) ”
   &&  “ (nonnegative_edges g ) ”
@@ -2164,7 +2336,7 @@ HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32], void)%ctype
   &&  “ (vector_shape dist0 ) ”
   &&  (GraphForwardStar.store_graph g edge_count head to weight next )
   **  (IntArray.full dist 10 dist0 )))
-  (fun '(vertex_count, (source, (edge_count, (head, (to, (weight, (next, dist))))))) (_ : unit) =>
+  (fun '((_ as vertex_count), ((_ as source), ((_ as edge_count), ((_ as head), ((_ as to), ((_ as weight), ((_ as next), (_ as dist)))))))) (_ : unit) =>
   (EX (dist_out: (@list Z)) ,
   “ (dijkstra_shortest_dist g source dist_out ) ”
   &&  (GraphForwardStar.store_graph g edge_count head to weight next )
@@ -2227,6 +2399,7 @@ Axiom proof_of_dijkstra_linked_forward_star_init_safety_wit_2 : dijkstra_linked_
 Axiom proof_of_dijkstra_linked_forward_star_init_safety_wit_3 : dijkstra_linked_forward_star_init_safety_wit_3.
 Axiom proof_of_dijkstra_linked_forward_star_init_safety_wit_4 : dijkstra_linked_forward_star_init_safety_wit_4.
 Axiom proof_of_dijkstra_linked_forward_star_init_safety_wit_5 : dijkstra_linked_forward_star_init_safety_wit_5.
+Axiom proof_of_dijkstra_linked_forward_star_init_safety_wit_6 : dijkstra_linked_forward_star_init_safety_wit_6.
 Axiom proof_of_dijkstra_linked_forward_star_init_entail_wit_1 : dijkstra_linked_forward_star_init_entail_wit_1.
 Axiom proof_of_dijkstra_linked_forward_star_init_entail_wit_2 : dijkstra_linked_forward_star_init_entail_wit_2.
 Axiom proof_of_dijkstra_linked_forward_star_init_return_wit_1 : dijkstra_linked_forward_star_init_return_wit_1.

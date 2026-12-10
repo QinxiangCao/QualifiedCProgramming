@@ -19,7 +19,8 @@ COPYING file for more details.
 
 (** * IEEE-754 arithmetic *)
 
-From Coq Require Import ZArith Reals Psatz SpecFloat.
+From Stdlib Require Import ZArith Reals Psatz.
+From Corelib Require Import SpecFloat.
 
 Require Import Core Round Bracket Operations Div Sqrt Relative.
 
@@ -164,7 +165,7 @@ Theorem canonical_canonical_mantissa :
   canonical radix2 fexp (Float radix2 (cond_Zopp sx (Zpos mx)) ex).
 Proof.
 intros sx mx ex H.
-assert (Hx := Zeq_bool_eq _ _ H). clear H.
+assert (Hx := proj1 (Z.eqb_eq _ _) H). clear H.
 apply sym_eq.
 simpl.
 pattern ex at 2 ; rewrite <- Hx.
@@ -699,7 +700,7 @@ apply Rle_trans with ((bpow radix2 (Zdigits radix2 (Z.pos mx)) - 1) * bpow radix
   { rewrite Rmult_minus_distr_r, Rmult_1_l, <- bpow_plus.
     apply Rplus_le_compat_r.
     apply bpow_le.
-    apply Zeq_bool_eq in H1.
+    apply Z.eqb_eq in H1.
     rewrite Zpos_digits2_pos in H1.
     unfold fexp, FLT_exp in H1.
     clear -H1 ; lia. }
@@ -724,7 +725,7 @@ Theorem bounded_lt_emax :
 Proof.
 intros mx ex Hx.
 destruct (andb_prop _ _ Hx) as (H1,H2).
-generalize (Zeq_bool_eq _ _ H1). clear H1. intro H1.
+generalize (proj1 (Z.eqb_eq _ _) H1). clear H1. intro H1.
 generalize (Zle_bool_imp_le _ _ H2). clear H2. intro H2.
 generalize (mag_F2R_Zdigits radix2 (Zpos mx) ex).
 destruct (mag radix2 (F2R (Float radix2 (Zpos mx) ex))) as (e',Ex).
@@ -772,7 +773,7 @@ Theorem bounded_ge_emin :
 Proof.
 intros mx ex Hx.
 destruct (andb_prop _ _ Hx) as [H1 _].
-apply Zeq_bool_eq in H1.
+apply Z.eqb_eq in H1.
 generalize (mag_F2R_Zdigits radix2 (Zpos mx) ex).
 destruct (mag radix2 (F2R (Float radix2 (Zpos mx) ex))) as [e' Ex].
 unfold mag_val.
@@ -842,7 +843,7 @@ rewrite Cx at 2.
 rewrite Zpos_digits2_pos.
 unfold cexp.
 rewrite mag_F2R_Zdigits. 2: discriminate.
-now apply -> Zeq_is_eq_bool.
+now apply <- Z.eqb_eq.
 apply Zle_bool_true.
 unfold canonical, Fexp in Cx.
 rewrite Cx.
@@ -1227,7 +1228,7 @@ apply Zle_antisym.
 Qed.
 
 Definition binary_fit_aux mode sx mx ex :=
-  if Zle_bool ex (emax - prec) then S754_finite sx mx ex
+  if Z.leb ex (emax - prec) then S754_finite sx mx ex
   else binary_overflow mode sx.
 
 Theorem binary_fit_aux_correct :
@@ -1247,7 +1248,7 @@ simpl.
 rewrite F2R_cond_Zopp.
 rewrite abs_cond_Ropp.
 rewrite Rabs_pos_eq by now apply F2R_ge_0.
-destruct Zle_bool eqn:He.
+destruct Z.leb eqn:He.
 - assert (Hb: bounded mx ex = true).
   { unfold bounded. now rewrite Cx. }
   apply (conj Hb).
@@ -1551,7 +1552,7 @@ change (Zpos (mx * my)) with (Zpos mx * Zpos my)%Z.
 assert (forall m e, bounded m e = true -> fexp (Zdigits radix2 (Zpos m) + e) = e)%Z.
 clear. intros m e Hb.
 destruct (andb_prop _ _ Hb) as (H,_).
-apply Zeq_bool_eq.
+apply Z.eqb_eq.
 now rewrite <- Zpos_digits2_pos.
 generalize (H _ _ Hx) (H _ _ Hy).
 clear x y sx sy Hx Hy H.
@@ -2290,7 +2291,7 @@ apply binary_round_aux_correct'.
 	  case my as [p|p|]; [reflexivity| |reflexivity].
 	  unfold Bracket.new_location, SpecFloat.new_location; simpl.
 	  unfold Bracket.new_location_even, SpecFloat.new_location_even; simpl.
-	  now case Zeq_bool; [|case r as [|rp|rp]; case Z.compare].
+	  now case Z.eqb; [|case r as [|rp|rp]; case Z.compare].
 - rewrite <- cexp_abs, Rabs_mult, Rabs_inv.
   rewrite 2!F2R_cond_Zopp, 2!abs_cond_Ropp, <- Rabs_inv.
   rewrite <- Rabs_mult, cexp_abs.
@@ -2376,7 +2377,7 @@ assert (mx' = Zpos mx * Zpower radix2 (ex - 2 * e'))%Z as <-.
   easy. }
 clearbody mx'.
 destruct Z.sqrtrem as [mz r].
-set (lz := if Zeq_bool r 0 then _ else _).
+set (lz := if Z.eqb r 0 then _ else _).
 clearbody lz.
 intros Bz.
 refine (_ (binary_round_aux_correct' m (sqrt (F2R (Float radix2 (Zpos mx) ex))) mz e' lz _ _ _)) ; cycle 1.
@@ -2539,7 +2540,7 @@ Proof.
   { unfold mrs'. case Zlt_bool_spec; [ | easy]. intros Hex1. symmetry.
     apply shr_limit; simpl; [now left |]. apply Z.lt_le_trans with (radix2 ^ prec)%Z.
     - unfold bounded, canonical_mantissa, fexp in Hmxex. apply andb_prop in Hmxex.
-      destruct Hmxex as [Hmxex _]. apply Zeq_bool_eq in Hmxex.
+      destruct Hmxex as [Hmxex _]. apply Z.eqb_eq in Hmxex.
       rewrite Zpos_digits2_pos in Hmxex. apply Z.eq_le_incl in Hmxex.
       apply Z.max_lub_l in Hmxex.
       assert (Hmx : (Zdigits radix2 (Z.pos mx) <= prec)%Z) by lia.
@@ -2581,7 +2582,7 @@ Proof.
           * apply Z.opp_pos_neg in Hex0. apply Z.div_le_compat_l; [lia |].
             split; [lia |]. apply Z.pow_le_mono_r; lia.
         + rewrite Zdigits_div_Zpower; [| lia |].
-          * rewrite Z.sub_add. apply Zeq_bool_eq in Hmxex. unfold fexp in *.
+          * rewrite Z.sub_add. apply Z.eqb_eq in Hmxex. unfold fexp in *.
             rewrite Z.max_lub_iff. split; [| lia]. apply (Zplus_le_reg_l _ _ ex).
             rewrite Zplus_0_r. rewrite Z.add_sub_assoc. rewrite Z.add_comm.
             rewrite <-Hmxex at 2. apply Z.le_max_l.
@@ -2843,7 +2844,7 @@ cut (Z.pos (digits2_pos m) = prec)%Z.
 { now intro H; split; [ |exact H]; ring_simplify; rewrite H. }
 revert B; unfold bounded, canonical_mantissa.
 intro H; generalize (andb_prop _ _ H); clear H; intros [H _]; revert H.
-intro H; generalize (Zeq_bool_eq _ _ H); clear H.
+intro H; generalize (proj1 (Z.eqb_eq _ _) H); clear H.
 unfold fexp, emin.
 unfold Prec_gt_0 in prec_gt_0_; unfold Prec_lt_emax in prec_lt_emax_.
 lia.
@@ -2918,7 +2919,7 @@ now case Bldexp as [s'|s'| |s' m' e'' B'].
 Qed.
 
 Definition Ffrexp_core_binary s m e :=
-  if Zlt_bool (-prec) emin then
+  if Z.ltb (-prec) emin then
     (S754_finite s m e, 0%Z)
   else if (Z.to_pos prec <=? digits2_pos m)%positive then
     (S754_finite s m (-prec), (e + prec)%Z)
@@ -2941,7 +2942,7 @@ set (z := fst _).
 set (e := snd _); simpl.
 assert (Dmx_le_prec : (Z.pos (digits2_pos mx) <= prec)%Z).
 { revert Bx; unfold bounded; rewrite Bool.andb_true_iff.
-  unfold canonical_mantissa; rewrite <-Zeq_is_eq_bool; unfold fexp, FLT_exp.
+  unfold canonical_mantissa; rewrite Z.eqb_eq; unfold fexp, FLT_exp.
   case (Z.max_spec (Z.pos (digits2_pos mx) + ex - prec) emin); lia. }
 assert (Dmx_le_prec' : (digits2_pos mx <= Z.to_pos prec)%positive).
 { change (_ <= _)%positive
@@ -3050,7 +3051,7 @@ intros [sx|sx| |sx mx ex Bx] ; try easy.
 simpl.
 rewrite is_nan_SF2B.
 unfold Ffrexp_core_binary.
-destruct Zlt_bool ; try easy.
+destruct Z.ltb ; try easy.
 now destruct Pos.leb.
 Qed.
 

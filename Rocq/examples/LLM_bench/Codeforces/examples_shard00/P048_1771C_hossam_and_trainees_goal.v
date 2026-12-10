@@ -3,6 +3,93 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P048_1771C_hossam_and_trainees_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (a: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as values), (_ as n)) =>
+  (“ (2 <= ((@Zlength Z) (a))) ”
+  &&  “ (((@Zlength Z) (a)) <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (a)))) -> ((1 <= (Znth i a 0)) /\ ((Znth i a 0) <= 1000000000))) ”
+  &&  “ (n = ((@Zlength Z) (a))) ”
+  &&  (IntArray.full values n a )))
+  (fun '((_ as values), (_ as n)) retval =>
+  (“ (Spec a retval ) ”
+  &&  (IntArray.full values n a )))
+  F.
+End solver.
+Module free.
+Definition free_int : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (len: Z),
+ALL (cap: Z),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (EX (xs: (@list Z)) ,
+  “ (0 <= len) ”
+  &&  “ (len <= cap) ”
+  &&  “ (((@Zlength Z) (xs)) = len) ”
+  &&  (IntArray.full ptr len xs )
+  **  (IntArray.undef_seg ptr len cap )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+End free.
+Module qsort.
+Definition default : naive_C_Rules.Spec ([ * i32; u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype :=
+  fun F =>
+ALL (contents: (@list Z)),
+HoareFun ([ * i32; u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype
+  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) =>
+  (“ (nmemb = ((@Zlength Z) (contents))) ”
+  &&  “ (size = sizeof(INT)) ”
+  &&  (IntArray.full base nmemb contents )))
+  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) (_ : unit) =>
+  (EX (sorted: (@list Z)) ,
+  “ (Permutation contents sorted ) ”
+  &&  “ (increasing sorted ) ”
+  &&  “ (((@Zlength Z) (sorted)) = nmemb) ”
+  &&  (IntArray.full base nmemb sorted )))
+  F.
+End qsort.
+Module malloc.
+Definition malloc_int : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 <= cap) ”
+  &&  “ ((cap * sizeof(INT) ) <= UINT_MAX) ”
+  &&  “ (size = (cap * sizeof(INT) )) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.undef_full retval cap )))
+  F.
+End malloc.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module free.
+Definition free_int : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_int.
+End free.
+Module qsort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "qsort" ) ) Specs.qsort.default.
+End qsort.
+Module malloc.
+Definition malloc_int : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_int.
+End malloc.
+End FnPtrSpec.
+
 (*----- Function cmp_int -----*)
 
 (*----- Function solver -----*)
@@ -71,6 +158,21 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   **  ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pc" ) )) # Int  |-> pc)
+  **  (IntArray.full values n a )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_6 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z)  (PreH1 : ((Znth i composite_data 0) = 0)) (PreH2 : (i <= 31623)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (2 <= i)) (PreH8 : (i <= 31624)) (PreH9 : (pc = ((@Zlength Z) (prime_data)))) (PreH10 : (0 <= pc)) (PreH11 : (pc < 4000)) (PreH12 : (((@Zlength Z) (composite_data)) = 31624)) (PreH13 : (PrimePrefixTable2 i prime_data composite_data )),
+  (IntArray.full ( &( "primes" ) ) (pc + 1 ) ((@app Z) (prime_data) (((@cons Z) (i) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "primes" ) ) (pc + 1 ) 4000 )
+  **  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "pc" ) )) # Int  |-> (pc + 1 ))
   **  (IntArray.full values n a )
 |--
@@ -78,7 +180,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT64_MIN) <= (i * i )) ”
 .
 
-Definition solver_safety_wit_6 :=
+Definition solver_safety_wit_7 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z)  (PreH1 : ((Znth i composite_data 0) = 0)) (PreH2 : (i <= 31623)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (2 <= i)) (PreH8 : (i <= 31624)) (PreH9 : (pc = ((@Zlength Z) (prime_data)))) (PreH10 : (0 <= pc)) (PreH11 : (pc < 4000)) (PreH12 : (((@Zlength Z) (composite_data)) = 31624)) (PreH13 : (PrimePrefixTable2 i prime_data composite_data )),
   (IntArray.full ( &( "primes" ) ) (pc + 1 ) ((@app Z) (prime_data) (((@cons Z) (i) ((@nil Z))))) )
   **  (IntArray.undef_seg ( &( "primes" ) ) (pc + 1 ) 4000 )
@@ -93,7 +195,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 31623) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_8 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z)  (PreH1 : ((i * i ) <= 31623)) (PreH2 : ((Znth i composite_data 0) = 0)) (PreH3 : (i <= 31623)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (2 <= ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (a)) <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH8 : (2 <= i)) (PreH9 : (i <= 31624)) (PreH10 : (pc = ((@Zlength Z) (prime_data)))) (PreH11 : (0 <= pc)) (PreH12 : (pc < 4000)) (PreH13 : (((@Zlength Z) (composite_data)) = 31624)) (PreH14 : (PrimePrefixTable2 i prime_data composite_data )),
   ((( &( "j" ) )) # Int  |->_)
   **  (IntArray.full ( &( "primes" ) ) (pc + 1 ) ((@app Z) (prime_data) (((@cons Z) (i) ((@nil Z))))) )
@@ -109,7 +211,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (i * i )) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z) (j: Z)  (PreH1 : (n = ((@Zlength Z) (a)))) (PreH2 : (2 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 100000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH5 : (2 <= i)) (PreH6 : (i <= 177)) (PreH7 : (pc = ((@Zlength Z) (prime_data)))) (PreH8 : (1 <= pc)) (PreH9 : (pc < 4000)) (PreH10 : ((i * i ) <= j)) (PreH11 : (j <= (31623 + i ))) (PreH12 : (((@Zlength Z) (composite_data)) = 31624)) (PreH13 : (PrimeMarkTable2 i j prime_data composite_data )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -125,7 +227,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 31623) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_10 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z) (j: Z)  (PreH1 : (j <= 31623)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (2 <= i)) (PreH7 : (i <= 177)) (PreH8 : (pc = ((@Zlength Z) (prime_data)))) (PreH9 : (1 <= pc)) (PreH10 : (pc < 4000)) (PreH11 : ((i * i ) <= j)) (PreH12 : (j <= (31623 + i ))) (PreH13 : (((@Zlength Z) (composite_data)) = 31624)) (PreH14 : (PrimeMarkTable2 i j prime_data composite_data )),
   (UCharArray.full ( &( "composite" ) ) 31624 ((@replace_Znth Z) (j) (1) (composite_data)) )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -141,7 +243,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (j + i )) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z) (j: Z)  (PreH1 : (j <= 31623)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (2 <= i)) (PreH7 : (i <= 177)) (PreH8 : (pc = ((@Zlength Z) (prime_data)))) (PreH9 : (1 <= pc)) (PreH10 : (pc < 4000)) (PreH11 : ((i * i ) <= j)) (PreH12 : (j <= (31623 + i ))) (PreH13 : (((@Zlength Z) (composite_data)) = 31624)) (PreH14 : (PrimeMarkTable2 i j prime_data composite_data )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -157,7 +259,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_12 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z)  (PreH1 : (i > 31623)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (2 <= i)) (PreH7 : (i <= 31624)) (PreH8 : (pc = ((@Zlength Z) (prime_data)))) (PreH9 : (0 <= pc)) (PreH10 : (pc < 4000)) (PreH11 : (((@Zlength Z) (composite_data)) = 31624)) (PreH12 : (PrimePrefixTable2 i prime_data composite_data )),
   ((( &( "factors" ) )) # Ptr  |->_)
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -172,7 +274,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (n * 10 )) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z)  (PreH1 : (i > 31623)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (2 <= i)) (PreH7 : (i <= 31624)) (PreH8 : (pc = ((@Zlength Z) (prime_data)))) (PreH9 : (0 <= pc)) (PreH10 : (pc < 4000)) (PreH11 : (((@Zlength Z) (composite_data)) = 31624)) (PreH12 : (PrimePrefixTable2 i prime_data composite_data )),
   ((( &( "factors" ) )) # Ptr  |->_)
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -187,7 +289,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 10) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_14 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z) (j: Z)  (PreH1 : (j > 31623)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (2 <= i)) (PreH7 : (i <= 177)) (PreH8 : (pc = ((@Zlength Z) (prime_data)))) (PreH9 : (1 <= pc)) (PreH10 : (pc < 4000)) (PreH11 : ((i * i ) <= j)) (PreH12 : (j <= (31623 + i ))) (PreH13 : (((@Zlength Z) (composite_data)) = 31624)) (PreH14 : (PrimeMarkTable2 i j prime_data composite_data )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -202,7 +304,22 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_15 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z) (j: Z)  (PreH1 : (j > 31623)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (2 <= i)) (PreH7 : (i <= 177)) (PreH8 : (pc = ((@Zlength Z) (prime_data)))) (PreH9 : (1 <= pc)) (PreH10 : (pc < 4000)) (PreH11 : ((i * i ) <= j)) (PreH12 : (j <= (31623 + i ))) (PreH13 : (((@Zlength Z) (composite_data)) = 31624)) (PreH14 : (PrimeMarkTable2 i j prime_data composite_data )),
+  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pc" ) )) # Int  |-> pc)
+  **  (IntArray.full values n a )
+  **  (IntArray.full ( &( "primes" ) ) pc prime_data )
+  **  (IntArray.undef_seg ( &( "primes" ) ) pc 4000 )
+  **  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_16 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z)  (PreH1 : ((i * i ) > 31623)) (PreH2 : ((Znth i composite_data 0) = 0)) (PreH3 : (i <= 31623)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (2 <= ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (a)) <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH8 : (2 <= i)) (PreH9 : (i <= 31624)) (PreH10 : (pc = ((@Zlength Z) (prime_data)))) (PreH11 : (0 <= pc)) (PreH12 : (pc < 4000)) (PreH13 : (((@Zlength Z) (composite_data)) = 31624)) (PreH14 : (PrimePrefixTable2 i prime_data composite_data )),
   (IntArray.full ( &( "primes" ) ) (pc + 1 ) ((@app Z) (prime_data) (((@cons Z) (i) ((@nil Z))))) )
   **  (IntArray.undef_seg ( &( "primes" ) ) (pc + 1 ) 4000 )
@@ -217,7 +334,22 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_17 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z)  (PreH1 : ((i * i ) > 31623)) (PreH2 : ((Znth i composite_data 0) = 0)) (PreH3 : (i <= 31623)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (2 <= ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (a)) <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH8 : (2 <= i)) (PreH9 : (i <= 31624)) (PreH10 : (pc = ((@Zlength Z) (prime_data)))) (PreH11 : (0 <= pc)) (PreH12 : (pc < 4000)) (PreH13 : (((@Zlength Z) (composite_data)) = 31624)) (PreH14 : (PrimePrefixTable2 i prime_data composite_data )),
+  (IntArray.full ( &( "primes" ) ) (pc + 1 ) ((@app Z) (prime_data) (((@cons Z) (i) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "primes" ) ) (pc + 1 ) 4000 )
+  **  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pc" ) )) # Int  |-> (pc + 1 ))
+  **  (IntArray.full values n a )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_18 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z)  (PreH1 : ((Znth i composite_data 0) <> 0)) (PreH2 : (i <= 31623)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (2 <= i)) (PreH8 : (i <= 31624)) (PreH9 : (pc = ((@Zlength Z) (prime_data)))) (PreH10 : (0 <= pc)) (PreH11 : (pc < 4000)) (PreH12 : (((@Zlength Z) (composite_data)) = 31624)) (PreH13 : (PrimePrefixTable2 i prime_data composite_data )),
   (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -232,7 +364,22 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_19 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z)  (PreH1 : ((Znth i composite_data 0) <> 0)) (PreH2 : (i <= 31623)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (2 <= i)) (PreH8 : (i <= 31624)) (PreH9 : (pc = ((@Zlength Z) (prime_data)))) (PreH10 : (0 <= pc)) (PreH11 : (pc < 4000)) (PreH12 : (((@Zlength Z) (composite_data)) = 31624)) (PreH13 : (PrimePrefixTable2 i prime_data composite_data )),
+  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pc" ) )) # Int  |-> pc)
+  **  (IntArray.full values n a )
+  **  (IntArray.full ( &( "primes" ) ) pc prime_data )
+  **  (IntArray.undef_seg ( &( "primes" ) ) pc 4000 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_20 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (i > 31623)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (2 <= i)) (PreH8 : (i <= 31624)) (PreH9 : (pc = ((@Zlength Z) (prime_data)))) (PreH10 : (0 <= pc)) (PreH11 : (pc < 4000)) (PreH12 : (((@Zlength Z) (composite_data)) = 31624)) (PreH13 : (PrimePrefixTable2 i prime_data composite_data )),
   ((( &( "count" ) )) # Int  |->_)
   **  (IntArray.undef_full retval (n * 10 ) )
@@ -249,7 +396,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_21 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (i: Z) (pc: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (i > 31623)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (2 <= i)) (PreH8 : (i <= 31624)) (PreH9 : (pc = ((@Zlength Z) (prime_data)))) (PreH10 : (0 <= pc)) (PreH11 : (pc < 4000)) (PreH12 : (((@Zlength Z) (composite_data)) = 31624)) (PreH13 : (PrimePrefixTable2 i prime_data composite_data )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "count" ) )) # Int  |-> 0)
@@ -267,7 +414,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_22 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (pc: Z) (count: Z) (factors: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (pc = ((@Zlength Z) (prime_data)))) (PreH9 : (0 <= pc)) (PreH10 : (pc < 4000)) (PreH11 : (((@Zlength Z) (composite_data)) = 31624)) (PreH12 : (count = ((@Zlength Z) (factor_data)))) (PreH13 : (0 <= count)) (PreH14 : (count <= (i * 10 ))) (PreH15 : (CompletePrimeTable prime_data )) (PreH16 : (PrimeFactorBagPrefix a i factor_data )),
   ((( &( "j" ) )) # Int  |->_)
   **  (IntArray.full values n a )
@@ -288,7 +435,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_23 :=
 (
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (j < pc)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j <= pc)) (PreH10 : (1 <= x)) (PreH11 : (x <= 1000000000)) (PreH12 : (pc = ((@Zlength Z) (prime_data)))) (PreH13 : (0 <= pc)) (PreH14 : (pc < 4000)) (PreH15 : (((@Zlength Z) (composite_data)) = 31624)) (PreH16 : (count = ((@Zlength Z) (factor_data)))) (PreH17 : (0 <= count)) (PreH18 : (count <= ((i * 10 ) + 9 ))) (PreH19 : (CompletePrimeTable prime_data )) (PreH20 : (FactorScanState a prime_data i j x factor_data )) (PreH21 : (FactorScanState2 a prime_data i j x factor_data )) (PreH22 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
@@ -330,7 +477,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT64_MIN) <= ((Znth j prime_data 0) * (Znth j prime_data 0) )) ”
 ).
 
-Definition solver_safety_wit_19_split_goal_1 :=
+Definition solver_safety_wit_23_split_goal_1 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (j < pc)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j <= pc)) (PreH10 : (1 <= x)) (PreH11 : (x <= 1000000000)) (PreH12 : (pc = ((@Zlength Z) (prime_data)))) (PreH13 : (0 <= pc)) (PreH14 : (pc < 4000)) (PreH15 : (((@Zlength Z) (composite_data)) = 31624)) (PreH16 : (count = ((@Zlength Z) (factor_data)))) (PreH17 : (0 <= count)) (PreH18 : (count <= ((i * 10 ) + 9 ))) (PreH19 : (CompletePrimeTable prime_data )) (PreH20 : (FactorScanState a prime_data i j x factor_data )) (PreH21 : (FactorScanState2 a prime_data i j x factor_data )) (PreH22 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -350,7 +497,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   “ (((Znth j prime_data 0) * (Znth j prime_data 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_19_split_goal_2 :=
+Definition solver_safety_wit_23_split_goal_2 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (j < pc)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j <= pc)) (PreH10 : (1 <= x)) (PreH11 : (x <= 1000000000)) (PreH12 : (pc = ((@Zlength Z) (prime_data)))) (PreH13 : (0 <= pc)) (PreH14 : (pc < 4000)) (PreH15 : (((@Zlength Z) (composite_data)) = 31624)) (PreH16 : (count = ((@Zlength Z) (factor_data)))) (PreH17 : (0 <= count)) (PreH18 : (count <= ((i * 10 ) + 9 ))) (PreH19 : (CompletePrimeTable prime_data )) (PreH20 : (FactorScanState a prime_data i j x factor_data )) (PreH21 : (FactorScanState2 a prime_data i j x factor_data )) (PreH22 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -370,7 +517,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   “ ((INT64_MIN) <= ((Znth j prime_data 0) * (Znth j prime_data 0) )) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_24 :=
 (
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) <= x)) (PreH2 : (j < pc)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= pc)) (PreH11 : (1 <= x)) (PreH12 : (x <= 1000000000)) (PreH13 : (pc = ((@Zlength Z) (prime_data)))) (PreH14 : (0 <= pc)) (PreH15 : (pc < 4000)) (PreH16 : (((@Zlength Z) (composite_data)) = 31624)) (PreH17 : (count = ((@Zlength Z) (factor_data)))) (PreH18 : (0 <= count)) (PreH19 : (count <= ((i * 10 ) + 9 ))) (PreH20 : (CompletePrimeTable prime_data )) (PreH21 : (FactorScanState a prime_data i j x factor_data )) (PreH22 : (FactorScanState2 a prime_data i j x factor_data )) (PreH23 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
@@ -412,7 +559,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((Znth j prime_data 0) <> 0) ”
 ).
 
-Definition solver_safety_wit_20_split_goal_1 :=
+Definition solver_safety_wit_24_split_goal_1 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) <= x)) (PreH2 : (j < pc)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= pc)) (PreH11 : (1 <= x)) (PreH12 : (x <= 1000000000)) (PreH13 : (pc = ((@Zlength Z) (prime_data)))) (PreH14 : (0 <= pc)) (PreH15 : (pc < 4000)) (PreH16 : (((@Zlength Z) (composite_data)) = 31624)) (PreH17 : (count = ((@Zlength Z) (factor_data)))) (PreH18 : (0 <= count)) (PreH19 : (count <= ((i * 10 ) + 9 ))) (PreH20 : (CompletePrimeTable prime_data )) (PreH21 : (FactorScanState a prime_data i j x factor_data )) (PreH22 : (FactorScanState2 a prime_data i j x factor_data )) (PreH23 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -432,7 +579,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   “ ((x <> (INT_MIN)) \/ ((Znth j prime_data 0) <> (-1))) ”
 .
 
-Definition solver_safety_wit_20_split_goal_2 :=
+Definition solver_safety_wit_24_split_goal_2 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) <= x)) (PreH2 : (j < pc)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= pc)) (PreH11 : (1 <= x)) (PreH12 : (x <= 1000000000)) (PreH13 : (pc = ((@Zlength Z) (prime_data)))) (PreH14 : (0 <= pc)) (PreH15 : (pc < 4000)) (PreH16 : (((@Zlength Z) (composite_data)) = 31624)) (PreH17 : (count = ((@Zlength Z) (factor_data)))) (PreH18 : (0 <= count)) (PreH19 : (count <= ((i * 10 ) + 9 ))) (PreH20 : (CompletePrimeTable prime_data )) (PreH21 : (FactorScanState a prime_data i j x factor_data )) (PreH22 : (FactorScanState2 a prime_data i j x factor_data )) (PreH23 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -452,7 +599,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   “ ((Znth j prime_data 0) <> 0) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_25 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) <= x)) (PreH2 : (j < pc)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= pc)) (PreH11 : (1 <= x)) (PreH12 : (x <= 1000000000)) (PreH13 : (pc = ((@Zlength Z) (prime_data)))) (PreH14 : (0 <= pc)) (PreH15 : (pc < 4000)) (PreH16 : (((@Zlength Z) (composite_data)) = 31624)) (PreH17 : (count = ((@Zlength Z) (factor_data)))) (PreH18 : (0 <= count)) (PreH19 : (count <= ((i * 10 ) + 9 ))) (PreH20 : (CompletePrimeTable prime_data )) (PreH21 : (FactorScanState a prime_data i j x factor_data )) (PreH22 : (FactorScanState2 a prime_data i j x factor_data )) (PreH23 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -473,7 +620,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_26 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : ((x % ( (Znth j prime_data 0) ) ) = 0)) (PreH2 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) <= x)) (PreH3 : (j < pc)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (2 <= ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (a)) <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= pc)) (PreH12 : (1 <= x)) (PreH13 : (x <= 1000000000)) (PreH14 : (pc = ((@Zlength Z) (prime_data)))) (PreH15 : (0 <= pc)) (PreH16 : (pc < 4000)) (PreH17 : (((@Zlength Z) (composite_data)) = 31624)) (PreH18 : (count = ((@Zlength Z) (factor_data)))) (PreH19 : (0 <= count)) (PreH20 : (count <= ((i * 10 ) + 9 ))) (PreH21 : (CompletePrimeTable prime_data )) (PreH22 : (FactorScanState a prime_data i j x factor_data )) (PreH23 : (FactorScanState2 a prime_data i j x factor_data )) (PreH24 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full factors (count + 1 ) ((@app Z) (factor_data) (((@cons Z) ((Znth j prime_data 0)) ((@nil Z))))) )
   **  (IntArray.undef_seg factors (count + 1 ) (n * 10 ) )
@@ -494,7 +641,28 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (count + 1 )) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_27 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : ((x % ( (Znth j prime_data 0) ) ) = 0)) (PreH2 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) <= x)) (PreH3 : (j < pc)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (2 <= ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (a)) <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= pc)) (PreH12 : (1 <= x)) (PreH13 : (x <= 1000000000)) (PreH14 : (pc = ((@Zlength Z) (prime_data)))) (PreH15 : (0 <= pc)) (PreH16 : (pc < 4000)) (PreH17 : (((@Zlength Z) (composite_data)) = 31624)) (PreH18 : (count = ((@Zlength Z) (factor_data)))) (PreH19 : (0 <= count)) (PreH20 : (count <= ((i * 10 ) + 9 ))) (PreH21 : (CompletePrimeTable prime_data )) (PreH22 : (FactorScanState a prime_data i j x factor_data )) (PreH23 : (FactorScanState2 a prime_data i j x factor_data )) (PreH24 : (FactorAppendCapacity prime_data i j x count )),
+  (IntArray.full factors (count + 1 ) ((@app Z) (factor_data) (((@cons Z) ((Znth j prime_data 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg factors (count + 1 ) (n * 10 ) )
+  **  (IntArray.full ( &( "primes" ) ) pc prime_data )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pc" ) )) # Int  |-> pc)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  (IntArray.full values n a )
+  **  (IntArray.undef_seg ( &( "primes" ) ) pc 4000 )
+  **  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+  **  ((( &( "factors" ) )) # Ptr  |-> factors)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_28 :=
 (
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (n = ((@Zlength Z) (a)))) (PreH2 : (2 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 100000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (0 <= j)) (PreH8 : (j < pc)) (PreH9 : (1 <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (pc = ((@Zlength Z) (prime_data)))) (PreH12 : (0 <= pc)) (PreH13 : (pc < 4000)) (PreH14 : (((@Zlength Z) (composite_data)) = 31624)) (PreH15 : (count = ((@Zlength Z) (factor_data)))) (PreH16 : (1 <= count)) (PreH17 : (count <= ((i * 10 ) + 9 ))) (PreH18 : (CompletePrimeTable prime_data )) (PreH19 : (FactorDivideState a prime_data i j x factor_data )) (PreH20 : (FactorDivideState2 a prime_data i j x factor_data )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
@@ -536,7 +704,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((Znth j prime_data 0) <> 0) ”
 ).
 
-Definition solver_safety_wit_23_split_goal_1 :=
+Definition solver_safety_wit_28_split_goal_1 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (n = ((@Zlength Z) (a)))) (PreH2 : (2 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 100000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (0 <= j)) (PreH8 : (j < pc)) (PreH9 : (1 <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (pc = ((@Zlength Z) (prime_data)))) (PreH12 : (0 <= pc)) (PreH13 : (pc < 4000)) (PreH14 : (((@Zlength Z) (composite_data)) = 31624)) (PreH15 : (count = ((@Zlength Z) (factor_data)))) (PreH16 : (1 <= count)) (PreH17 : (count <= ((i * 10 ) + 9 ))) (PreH18 : (CompletePrimeTable prime_data )) (PreH19 : (FactorDivideState a prime_data i j x factor_data )) (PreH20 : (FactorDivideState2 a prime_data i j x factor_data )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -556,7 +724,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   “ ((x <> (INT_MIN)) \/ ((Znth j prime_data 0) <> (-1))) ”
 .
 
-Definition solver_safety_wit_23_split_goal_2 :=
+Definition solver_safety_wit_28_split_goal_2 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (n = ((@Zlength Z) (a)))) (PreH2 : (2 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 100000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (0 <= j)) (PreH8 : (j < pc)) (PreH9 : (1 <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (pc = ((@Zlength Z) (prime_data)))) (PreH12 : (0 <= pc)) (PreH13 : (pc < 4000)) (PreH14 : (((@Zlength Z) (composite_data)) = 31624)) (PreH15 : (count = ((@Zlength Z) (factor_data)))) (PreH16 : (1 <= count)) (PreH17 : (count <= ((i * 10 ) + 9 ))) (PreH18 : (CompletePrimeTable prime_data )) (PreH19 : (FactorDivideState a prime_data i j x factor_data )) (PreH20 : (FactorDivideState2 a prime_data i j x factor_data )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -576,7 +744,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   “ ((Znth j prime_data 0) <> 0) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_29 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (n = ((@Zlength Z) (a)))) (PreH2 : (2 <= ((@Zlength Z) (a)))) (PreH3 : (((@Zlength Z) (a)) <= 100000)) (PreH4 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH5 : (0 <= i)) (PreH6 : (i < n)) (PreH7 : (0 <= j)) (PreH8 : (j < pc)) (PreH9 : (1 <= x)) (PreH10 : (x <= 1000000000)) (PreH11 : (pc = ((@Zlength Z) (prime_data)))) (PreH12 : (0 <= pc)) (PreH13 : (pc < 4000)) (PreH14 : (((@Zlength Z) (composite_data)) = 31624)) (PreH15 : (count = ((@Zlength Z) (factor_data)))) (PreH16 : (1 <= count)) (PreH17 : (count <= ((i * 10 ) + 9 ))) (PreH18 : (CompletePrimeTable prime_data )) (PreH19 : (FactorDivideState a prime_data i j x factor_data )) (PreH20 : (FactorDivideState2 a prime_data i j x factor_data )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -597,7 +765,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_30 :=
 (
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : ((x % ( (Znth j prime_data 0) ) ) = 0)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j < pc)) (PreH10 : (1 <= x)) (PreH11 : (x <= 1000000000)) (PreH12 : (pc = ((@Zlength Z) (prime_data)))) (PreH13 : (0 <= pc)) (PreH14 : (pc < 4000)) (PreH15 : (((@Zlength Z) (composite_data)) = 31624)) (PreH16 : (count = ((@Zlength Z) (factor_data)))) (PreH17 : (1 <= count)) (PreH18 : (count <= ((i * 10 ) + 9 ))) (PreH19 : (CompletePrimeTable prime_data )) (PreH20 : (FactorDivideState a prime_data i j x factor_data )) (PreH21 : (FactorDivideState2 a prime_data i j x factor_data )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
@@ -639,7 +807,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((Znth j prime_data 0) <> 0) ”
 ).
 
-Definition solver_safety_wit_25_split_goal_1 :=
+Definition solver_safety_wit_30_split_goal_1 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : ((x % ( (Znth j prime_data 0) ) ) = 0)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j < pc)) (PreH10 : (1 <= x)) (PreH11 : (x <= 1000000000)) (PreH12 : (pc = ((@Zlength Z) (prime_data)))) (PreH13 : (0 <= pc)) (PreH14 : (pc < 4000)) (PreH15 : (((@Zlength Z) (composite_data)) = 31624)) (PreH16 : (count = ((@Zlength Z) (factor_data)))) (PreH17 : (1 <= count)) (PreH18 : (count <= ((i * 10 ) + 9 ))) (PreH19 : (CompletePrimeTable prime_data )) (PreH20 : (FactorDivideState a prime_data i j x factor_data )) (PreH21 : (FactorDivideState2 a prime_data i j x factor_data )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -659,7 +827,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   “ ((x <> (INT_MIN)) \/ ((Znth j prime_data 0) <> (-1))) ”
 .
 
-Definition solver_safety_wit_25_split_goal_2 :=
+Definition solver_safety_wit_30_split_goal_2 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : ((x % ( (Znth j prime_data 0) ) ) = 0)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j < pc)) (PreH10 : (1 <= x)) (PreH11 : (x <= 1000000000)) (PreH12 : (pc = ((@Zlength Z) (prime_data)))) (PreH13 : (0 <= pc)) (PreH14 : (pc < 4000)) (PreH15 : (((@Zlength Z) (composite_data)) = 31624)) (PreH16 : (count = ((@Zlength Z) (factor_data)))) (PreH17 : (1 <= count)) (PreH18 : (count <= ((i * 10 ) + 9 ))) (PreH19 : (CompletePrimeTable prime_data )) (PreH20 : (FactorDivideState a prime_data i j x factor_data )) (PreH21 : (FactorDivideState2 a prime_data i j x factor_data )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -679,7 +847,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   “ ((Znth j prime_data 0) <> 0) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_31 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : ((x % ( (Znth j prime_data 0) ) ) <> 0)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j < pc)) (PreH10 : (1 <= x)) (PreH11 : (x <= 1000000000)) (PreH12 : (pc = ((@Zlength Z) (prime_data)))) (PreH13 : (0 <= pc)) (PreH14 : (pc < 4000)) (PreH15 : (((@Zlength Z) (composite_data)) = 31624)) (PreH16 : (count = ((@Zlength Z) (factor_data)))) (PreH17 : (1 <= count)) (PreH18 : (count <= ((i * 10 ) + 9 ))) (PreH19 : (CompletePrimeTable prime_data )) (PreH20 : (FactorDivideState a prime_data i j x factor_data )) (PreH21 : (FactorDivideState2 a prime_data i j x factor_data )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -700,7 +868,28 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_32 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : ((x % ( (Znth j prime_data 0) ) ) <> 0)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j < pc)) (PreH10 : (1 <= x)) (PreH11 : (x <= 1000000000)) (PreH12 : (pc = ((@Zlength Z) (prime_data)))) (PreH13 : (0 <= pc)) (PreH14 : (pc < 4000)) (PreH15 : (((@Zlength Z) (composite_data)) = 31624)) (PreH16 : (count = ((@Zlength Z) (factor_data)))) (PreH17 : (1 <= count)) (PreH18 : (count <= ((i * 10 ) + 9 ))) (PreH19 : (CompletePrimeTable prime_data )) (PreH20 : (FactorDivideState a prime_data i j x factor_data )) (PreH21 : (FactorDivideState2 a prime_data i j x factor_data )),
+  (IntArray.full ( &( "primes" ) ) pc prime_data )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pc" ) )) # Int  |-> pc)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  (IntArray.full values n a )
+  **  (IntArray.undef_seg ( &( "primes" ) ) pc 4000 )
+  **  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+  **  ((( &( "factors" ) )) # Ptr  |-> factors)
+  **  (IntArray.full factors count factor_data )
+  **  (IntArray.undef_seg factors count (n * 10 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_33 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : ((x % ( (Znth j prime_data 0) ) ) <> 0)) (PreH2 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) <= x)) (PreH3 : (j < pc)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (2 <= ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (a)) <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= pc)) (PreH12 : (1 <= x)) (PreH13 : (x <= 1000000000)) (PreH14 : (pc = ((@Zlength Z) (prime_data)))) (PreH15 : (0 <= pc)) (PreH16 : (pc < 4000)) (PreH17 : (((@Zlength Z) (composite_data)) = 31624)) (PreH18 : (count = ((@Zlength Z) (factor_data)))) (PreH19 : (0 <= count)) (PreH20 : (count <= ((i * 10 ) + 9 ))) (PreH21 : (CompletePrimeTable prime_data )) (PreH22 : (FactorScanState a prime_data i j x factor_data )) (PreH23 : (FactorScanState2 a prime_data i j x factor_data )) (PreH24 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -721,7 +910,28 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_34 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : ((x % ( (Znth j prime_data 0) ) ) <> 0)) (PreH2 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) <= x)) (PreH3 : (j < pc)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (2 <= ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (a)) <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= pc)) (PreH12 : (1 <= x)) (PreH13 : (x <= 1000000000)) (PreH14 : (pc = ((@Zlength Z) (prime_data)))) (PreH15 : (0 <= pc)) (PreH16 : (pc < 4000)) (PreH17 : (((@Zlength Z) (composite_data)) = 31624)) (PreH18 : (count = ((@Zlength Z) (factor_data)))) (PreH19 : (0 <= count)) (PreH20 : (count <= ((i * 10 ) + 9 ))) (PreH21 : (CompletePrimeTable prime_data )) (PreH22 : (FactorScanState a prime_data i j x factor_data )) (PreH23 : (FactorScanState2 a prime_data i j x factor_data )) (PreH24 : (FactorAppendCapacity prime_data i j x count )),
+  (IntArray.full ( &( "primes" ) ) pc prime_data )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "pc" ) )) # Int  |-> pc)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  (IntArray.full values n a )
+  **  (IntArray.undef_seg ( &( "primes" ) ) pc 4000 )
+  **  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+  **  ((( &( "factors" ) )) # Ptr  |-> factors)
+  **  (IntArray.full factors count factor_data )
+  **  (IntArray.undef_seg factors count (n * 10 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_35 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (j >= pc)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= j)) (PreH9 : (j <= pc)) (PreH10 : (1 <= x)) (PreH11 : (x <= 1000000000)) (PreH12 : (pc = ((@Zlength Z) (prime_data)))) (PreH13 : (0 <= pc)) (PreH14 : (pc < 4000)) (PreH15 : (((@Zlength Z) (composite_data)) = 31624)) (PreH16 : (count = ((@Zlength Z) (factor_data)))) (PreH17 : (0 <= count)) (PreH18 : (count <= ((i * 10 ) + 9 ))) (PreH19 : (CompletePrimeTable prime_data )) (PreH20 : (FactorScanState a prime_data i j x factor_data )) (PreH21 : (FactorScanState2 a prime_data i j x factor_data )) (PreH22 : (FactorAppendCapacity prime_data i j x count )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -741,7 +951,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_36 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) > x)) (PreH2 : (j < pc)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= pc)) (PreH11 : (1 <= x)) (PreH12 : (x <= 1000000000)) (PreH13 : (pc = ((@Zlength Z) (prime_data)))) (PreH14 : (0 <= pc)) (PreH15 : (pc < 4000)) (PreH16 : (((@Zlength Z) (composite_data)) = 31624)) (PreH17 : (count = ((@Zlength Z) (factor_data)))) (PreH18 : (0 <= count)) (PreH19 : (count <= ((i * 10 ) + 9 ))) (PreH20 : (CompletePrimeTable prime_data )) (PreH21 : (FactorScanState a prime_data i j x factor_data )) (PreH22 : (FactorScanState2 a prime_data i j x factor_data )) (PreH23 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -761,7 +971,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_37 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (x > 1)) (PreH2 : (j >= pc)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= pc)) (PreH11 : (1 <= x)) (PreH12 : (x <= 1000000000)) (PreH13 : (pc = ((@Zlength Z) (prime_data)))) (PreH14 : (0 <= pc)) (PreH15 : (pc < 4000)) (PreH16 : (((@Zlength Z) (composite_data)) = 31624)) (PreH17 : (count = ((@Zlength Z) (factor_data)))) (PreH18 : (0 <= count)) (PreH19 : (count <= ((i * 10 ) + 9 ))) (PreH20 : (CompletePrimeTable prime_data )) (PreH21 : (FactorScanState a prime_data i j x factor_data )) (PreH22 : (FactorScanState2 a prime_data i j x factor_data )) (PreH23 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full factors (count + 1 ) ((@app Z) (factor_data) (((@cons Z) (x) ((@nil Z))))) )
   **  (IntArray.undef_seg factors (count + 1 ) (n * 10 ) )
@@ -781,7 +991,27 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (count + 1 )) ”
 .
 
-Definition solver_safety_wit_31 :=
+Definition solver_safety_wit_38 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (x > 1)) (PreH2 : (j >= pc)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= pc)) (PreH11 : (1 <= x)) (PreH12 : (x <= 1000000000)) (PreH13 : (pc = ((@Zlength Z) (prime_data)))) (PreH14 : (0 <= pc)) (PreH15 : (pc < 4000)) (PreH16 : (((@Zlength Z) (composite_data)) = 31624)) (PreH17 : (count = ((@Zlength Z) (factor_data)))) (PreH18 : (0 <= count)) (PreH19 : (count <= ((i * 10 ) + 9 ))) (PreH20 : (CompletePrimeTable prime_data )) (PreH21 : (FactorScanState a prime_data i j x factor_data )) (PreH22 : (FactorScanState2 a prime_data i j x factor_data )) (PreH23 : (FactorAppendCapacity prime_data i j x count )),
+  (IntArray.full factors (count + 1 ) ((@app Z) (factor_data) (((@cons Z) (x) ((@nil Z))))) )
+  **  (IntArray.undef_seg factors (count + 1 ) (n * 10 ) )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pc" ) )) # Int  |-> pc)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  (IntArray.full values n a )
+  **  (IntArray.full ( &( "primes" ) ) pc prime_data )
+  **  (IntArray.undef_seg ( &( "primes" ) ) pc 4000 )
+  **  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+  **  ((( &( "factors" ) )) # Ptr  |-> factors)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_39 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (x > 1)) (PreH2 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) > x)) (PreH3 : (j < pc)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (2 <= ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (a)) <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= pc)) (PreH12 : (1 <= x)) (PreH13 : (x <= 1000000000)) (PreH14 : (pc = ((@Zlength Z) (prime_data)))) (PreH15 : (0 <= pc)) (PreH16 : (pc < 4000)) (PreH17 : (((@Zlength Z) (composite_data)) = 31624)) (PreH18 : (count = ((@Zlength Z) (factor_data)))) (PreH19 : (0 <= count)) (PreH20 : (count <= ((i * 10 ) + 9 ))) (PreH21 : (CompletePrimeTable prime_data )) (PreH22 : (FactorScanState a prime_data i j x factor_data )) (PreH23 : (FactorScanState2 a prime_data i j x factor_data )) (PreH24 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full factors (count + 1 ) ((@app Z) (factor_data) (((@cons Z) (x) ((@nil Z))))) )
   **  (IntArray.undef_seg factors (count + 1 ) (n * 10 ) )
@@ -801,7 +1031,27 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (count + 1 )) ”
 .
 
-Definition solver_safety_wit_32 :=
+Definition solver_safety_wit_40 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (x > 1)) (PreH2 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) > x)) (PreH3 : (j < pc)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (2 <= ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (a)) <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= pc)) (PreH12 : (1 <= x)) (PreH13 : (x <= 1000000000)) (PreH14 : (pc = ((@Zlength Z) (prime_data)))) (PreH15 : (0 <= pc)) (PreH16 : (pc < 4000)) (PreH17 : (((@Zlength Z) (composite_data)) = 31624)) (PreH18 : (count = ((@Zlength Z) (factor_data)))) (PreH19 : (0 <= count)) (PreH20 : (count <= ((i * 10 ) + 9 ))) (PreH21 : (CompletePrimeTable prime_data )) (PreH22 : (FactorScanState a prime_data i j x factor_data )) (PreH23 : (FactorScanState2 a prime_data i j x factor_data )) (PreH24 : (FactorAppendCapacity prime_data i j x count )),
+  (IntArray.full factors (count + 1 ) ((@app Z) (factor_data) (((@cons Z) (x) ((@nil Z))))) )
+  **  (IntArray.undef_seg factors (count + 1 ) (n * 10 ) )
+  **  (IntArray.full ( &( "primes" ) ) pc prime_data )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pc" ) )) # Int  |-> pc)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  (IntArray.full values n a )
+  **  (IntArray.undef_seg ( &( "primes" ) ) pc 4000 )
+  **  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+  **  ((( &( "factors" ) )) # Ptr  |-> factors)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_41 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (x > 1)) (PreH2 : (j >= pc)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= pc)) (PreH11 : (1 <= x)) (PreH12 : (x <= 1000000000)) (PreH13 : (pc = ((@Zlength Z) (prime_data)))) (PreH14 : (0 <= pc)) (PreH15 : (pc < 4000)) (PreH16 : (((@Zlength Z) (composite_data)) = 31624)) (PreH17 : (count = ((@Zlength Z) (factor_data)))) (PreH18 : (0 <= count)) (PreH19 : (count <= ((i * 10 ) + 9 ))) (PreH20 : (CompletePrimeTable prime_data )) (PreH21 : (FactorScanState a prime_data i j x factor_data )) (PreH22 : (FactorScanState2 a prime_data i j x factor_data )) (PreH23 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full factors (count + 1 ) ((@app Z) (factor_data) (((@cons Z) (x) ((@nil Z))))) )
   **  (IntArray.undef_seg factors (count + 1 ) (n * 10 ) )
@@ -820,7 +1070,26 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_33 :=
+Definition solver_safety_wit_42 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (x > 1)) (PreH2 : (j >= pc)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= pc)) (PreH11 : (1 <= x)) (PreH12 : (x <= 1000000000)) (PreH13 : (pc = ((@Zlength Z) (prime_data)))) (PreH14 : (0 <= pc)) (PreH15 : (pc < 4000)) (PreH16 : (((@Zlength Z) (composite_data)) = 31624)) (PreH17 : (count = ((@Zlength Z) (factor_data)))) (PreH18 : (0 <= count)) (PreH19 : (count <= ((i * 10 ) + 9 ))) (PreH20 : (CompletePrimeTable prime_data )) (PreH21 : (FactorScanState a prime_data i j x factor_data )) (PreH22 : (FactorScanState2 a prime_data i j x factor_data )) (PreH23 : (FactorAppendCapacity prime_data i j x count )),
+  (IntArray.full factors (count + 1 ) ((@app Z) (factor_data) (((@cons Z) (x) ((@nil Z))))) )
+  **  (IntArray.undef_seg factors (count + 1 ) (n * 10 ) )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pc" ) )) # Int  |-> pc)
+  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
+  **  (IntArray.full values n a )
+  **  (IntArray.full ( &( "primes" ) ) pc prime_data )
+  **  (IntArray.undef_seg ( &( "primes" ) ) pc 4000 )
+  **  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+  **  ((( &( "factors" ) )) # Ptr  |-> factors)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_43 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (x > 1)) (PreH2 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) > x)) (PreH3 : (j < pc)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (2 <= ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (a)) <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= pc)) (PreH12 : (1 <= x)) (PreH13 : (x <= 1000000000)) (PreH14 : (pc = ((@Zlength Z) (prime_data)))) (PreH15 : (0 <= pc)) (PreH16 : (pc < 4000)) (PreH17 : (((@Zlength Z) (composite_data)) = 31624)) (PreH18 : (count = ((@Zlength Z) (factor_data)))) (PreH19 : (0 <= count)) (PreH20 : (count <= ((i * 10 ) + 9 ))) (PreH21 : (CompletePrimeTable prime_data )) (PreH22 : (FactorScanState a prime_data i j x factor_data )) (PreH23 : (FactorScanState2 a prime_data i j x factor_data )) (PreH24 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full factors (count + 1 ) ((@app Z) (factor_data) (((@cons Z) (x) ((@nil Z))))) )
   **  (IntArray.undef_seg factors (count + 1 ) (n * 10 ) )
@@ -839,7 +1108,26 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_34 :=
+Definition solver_safety_wit_44 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (x > 1)) (PreH2 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) > x)) (PreH3 : (j < pc)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (2 <= ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (a)) <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= pc)) (PreH12 : (1 <= x)) (PreH13 : (x <= 1000000000)) (PreH14 : (pc = ((@Zlength Z) (prime_data)))) (PreH15 : (0 <= pc)) (PreH16 : (pc < 4000)) (PreH17 : (((@Zlength Z) (composite_data)) = 31624)) (PreH18 : (count = ((@Zlength Z) (factor_data)))) (PreH19 : (0 <= count)) (PreH20 : (count <= ((i * 10 ) + 9 ))) (PreH21 : (CompletePrimeTable prime_data )) (PreH22 : (FactorScanState a prime_data i j x factor_data )) (PreH23 : (FactorScanState2 a prime_data i j x factor_data )) (PreH24 : (FactorAppendCapacity prime_data i j x count )),
+  (IntArray.full factors (count + 1 ) ((@app Z) (factor_data) (((@cons Z) (x) ((@nil Z))))) )
+  **  (IntArray.undef_seg factors (count + 1 ) (n * 10 ) )
+  **  (IntArray.full ( &( "primes" ) ) pc prime_data )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pc" ) )) # Int  |-> pc)
+  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
+  **  (IntArray.full values n a )
+  **  (IntArray.undef_seg ( &( "primes" ) ) pc 4000 )
+  **  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+  **  ((( &( "factors" ) )) # Ptr  |-> factors)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_45 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (x <= 1)) (PreH2 : (j >= pc)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= pc)) (PreH11 : (1 <= x)) (PreH12 : (x <= 1000000000)) (PreH13 : (pc = ((@Zlength Z) (prime_data)))) (PreH14 : (0 <= pc)) (PreH15 : (pc < 4000)) (PreH16 : (((@Zlength Z) (composite_data)) = 31624)) (PreH17 : (count = ((@Zlength Z) (factor_data)))) (PreH18 : (0 <= count)) (PreH19 : (count <= ((i * 10 ) + 9 ))) (PreH20 : (CompletePrimeTable prime_data )) (PreH21 : (FactorScanState a prime_data i j x factor_data )) (PreH22 : (FactorScanState2 a prime_data i j x factor_data )) (PreH23 : (FactorAppendCapacity prime_data i j x count )),
   ((( &( "values" ) )) # Ptr  |-> values)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -858,7 +1146,26 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_35 :=
+Definition solver_safety_wit_46 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (x <= 1)) (PreH2 : (j >= pc)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH7 : (0 <= i)) (PreH8 : (i < n)) (PreH9 : (0 <= j)) (PreH10 : (j <= pc)) (PreH11 : (1 <= x)) (PreH12 : (x <= 1000000000)) (PreH13 : (pc = ((@Zlength Z) (prime_data)))) (PreH14 : (0 <= pc)) (PreH15 : (pc < 4000)) (PreH16 : (((@Zlength Z) (composite_data)) = 31624)) (PreH17 : (count = ((@Zlength Z) (factor_data)))) (PreH18 : (0 <= count)) (PreH19 : (count <= ((i * 10 ) + 9 ))) (PreH20 : (CompletePrimeTable prime_data )) (PreH21 : (FactorScanState a prime_data i j x factor_data )) (PreH22 : (FactorScanState2 a prime_data i j x factor_data )) (PreH23 : (FactorAppendCapacity prime_data i j x count )),
+  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pc" ) )) # Int  |-> pc)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  (IntArray.full values n a )
+  **  (IntArray.full ( &( "primes" ) ) pc prime_data )
+  **  (IntArray.undef_seg ( &( "primes" ) ) pc 4000 )
+  **  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+  **  ((( &( "factors" ) )) # Ptr  |-> factors)
+  **  (IntArray.full factors count factor_data )
+  **  (IntArray.undef_seg factors count (n * 10 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_47 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (x <= 1)) (PreH2 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) > x)) (PreH3 : (j < pc)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (2 <= ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (a)) <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= pc)) (PreH12 : (1 <= x)) (PreH13 : (x <= 1000000000)) (PreH14 : (pc = ((@Zlength Z) (prime_data)))) (PreH15 : (0 <= pc)) (PreH16 : (pc < 4000)) (PreH17 : (((@Zlength Z) (composite_data)) = 31624)) (PreH18 : (count = ((@Zlength Z) (factor_data)))) (PreH19 : (0 <= count)) (PreH20 : (count <= ((i * 10 ) + 9 ))) (PreH21 : (CompletePrimeTable prime_data )) (PreH22 : (FactorScanState a prime_data i j x factor_data )) (PreH23 : (FactorScanState2 a prime_data i j x factor_data )) (PreH24 : (FactorAppendCapacity prime_data i j x count )),
   (IntArray.full ( &( "primes" ) ) pc prime_data )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -877,7 +1184,26 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_36 :=
+Definition solver_safety_wit_48 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (j: Z) (pc: Z) (x: Z) (count: Z) (factors: Z)  (PreH1 : (x <= 1)) (PreH2 : (((Znth j prime_data 0) * (Znth j prime_data 0) ) > x)) (PreH3 : (j < pc)) (PreH4 : (n = ((@Zlength Z) (a)))) (PreH5 : (2 <= ((@Zlength Z) (a)))) (PreH6 : (((@Zlength Z) (a)) <= 100000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= j)) (PreH11 : (j <= pc)) (PreH12 : (1 <= x)) (PreH13 : (x <= 1000000000)) (PreH14 : (pc = ((@Zlength Z) (prime_data)))) (PreH15 : (0 <= pc)) (PreH16 : (pc < 4000)) (PreH17 : (((@Zlength Z) (composite_data)) = 31624)) (PreH18 : (count = ((@Zlength Z) (factor_data)))) (PreH19 : (0 <= count)) (PreH20 : (count <= ((i * 10 ) + 9 ))) (PreH21 : (CompletePrimeTable prime_data )) (PreH22 : (FactorScanState a prime_data i j x factor_data )) (PreH23 : (FactorScanState2 a prime_data i j x factor_data )) (PreH24 : (FactorAppendCapacity prime_data i j x count )),
+  (IntArray.full ( &( "primes" ) ) pc prime_data )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pc" ) )) # Int  |-> pc)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  (IntArray.full values n a )
+  **  (IntArray.undef_seg ( &( "primes" ) ) pc 4000 )
+  **  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+  **  ((( &( "factors" ) )) # Ptr  |-> factors)
+  **  (IntArray.full factors count factor_data )
+  **  (IntArray.undef_seg factors count (n * 10 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_49 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (pc: Z) (count: Z) (factors: Z) (sorted: (@list Z))  (PreH1 : (Permutation factor_data sorted )) (PreH2 : (increasing sorted )) (PreH3 : (((@Zlength Z) (sorted)) = count)) (PreH4 : (i >= n)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (2 <= ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (a)) <= 100000)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (pc = ((@Zlength Z) (prime_data)))) (PreH12 : (0 <= pc)) (PreH13 : (pc < 4000)) (PreH14 : (((@Zlength Z) (composite_data)) = 31624)) (PreH15 : (count = ((@Zlength Z) (factor_data)))) (PreH16 : (0 <= count)) (PreH17 : (count <= (i * 10 ))) (PreH18 : (CompletePrimeTable prime_data )) (PreH19 : (PrimeFactorBagPrefix a i factor_data )),
   ((( &( "ok" ) )) # Int  |->_)
   **  (IntArray.full factors count sorted )
@@ -896,7 +1222,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_37 :=
+Definition solver_safety_wit_50 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (factor_data: (@list Z)) (i: Z) (pc: Z) (count: Z) (factors: Z) (sorted: (@list Z))  (PreH1 : (Permutation factor_data sorted )) (PreH2 : (increasing sorted )) (PreH3 : (((@Zlength Z) (sorted)) = count)) (PreH4 : (i >= n)) (PreH5 : (n = ((@Zlength Z) (a)))) (PreH6 : (2 <= ((@Zlength Z) (a)))) (PreH7 : (((@Zlength Z) (a)) <= 100000)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < ((@Zlength Z) (a)))) -> ((1 <= (Znth k a 0)) /\ ((Znth k a 0) <= 1000000000)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (pc = ((@Zlength Z) (prime_data)))) (PreH12 : (0 <= pc)) (PreH13 : (pc < 4000)) (PreH14 : (((@Zlength Z) (composite_data)) = 31624)) (PreH15 : (count = ((@Zlength Z) (factor_data)))) (PreH16 : (0 <= count)) (PreH17 : (count <= (i * 10 ))) (PreH18 : (CompletePrimeTable prime_data )) (PreH19 : (PrimeFactorBagPrefix a i factor_data )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "ok" ) )) # Int  |-> 0)
@@ -916,7 +1242,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_38 :=
+Definition solver_safety_wit_51 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (sorted: (@list Z)) (count: Z) (i: Z) (pc: Z) (ok: Z) (factors: Z)  (PreH1 : (i < count)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : (0 <= count)) (PreH6 : (count <= (n * 10 ))) (PreH7 : (1 <= i)) (PreH8 : (i <= (count + 1 ))) (PreH9 : (pc = ((@Zlength Z) (prime_data)))) (PreH10 : (0 <= pc)) (PreH11 : (pc < 4000)) (PreH12 : (((@Zlength Z) (composite_data)) = 31624)) (PreH13 : (((@Zlength Z) (sorted)) = count)) (PreH14 : (increasing sorted )) (PreH15 : (PrimeFactorBagPrefix a n sorted )) (PreH16 : (DuplicateScanLoopState sorted count i ok )),
   (IntArray.full factors count sorted )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -936,7 +1262,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition solver_safety_wit_39 :=
+Definition solver_safety_wit_52 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (sorted: (@list Z)) (count: Z) (i: Z) (pc: Z) (ok: Z) (factors: Z)  (PreH1 : (i < count)) (PreH2 : (n = ((@Zlength Z) (a)))) (PreH3 : (2 <= ((@Zlength Z) (a)))) (PreH4 : (((@Zlength Z) (a)) <= 100000)) (PreH5 : (0 <= count)) (PreH6 : (count <= (n * 10 ))) (PreH7 : (1 <= i)) (PreH8 : (i <= (count + 1 ))) (PreH9 : (pc = ((@Zlength Z) (prime_data)))) (PreH10 : (0 <= pc)) (PreH11 : (pc < 4000)) (PreH12 : (((@Zlength Z) (composite_data)) = 31624)) (PreH13 : (((@Zlength Z) (sorted)) = count)) (PreH14 : (increasing sorted )) (PreH15 : (PrimeFactorBagPrefix a n sorted )) (PreH16 : (DuplicateScanLoopState sorted count i ok )),
   (IntArray.full factors count sorted )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -956,7 +1282,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_40 :=
+Definition solver_safety_wit_53 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (sorted: (@list Z)) (count: Z) (i: Z) (pc: Z) (ok: Z) (factors: Z)  (PreH1 : ((Znth i sorted 0) = (Znth (i - 1 ) sorted 0))) (PreH2 : (i < count)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : (0 <= count)) (PreH7 : (count <= (n * 10 ))) (PreH8 : (1 <= i)) (PreH9 : (i <= (count + 1 ))) (PreH10 : (pc = ((@Zlength Z) (prime_data)))) (PreH11 : (0 <= pc)) (PreH12 : (pc < 4000)) (PreH13 : (((@Zlength Z) (composite_data)) = 31624)) (PreH14 : (((@Zlength Z) (sorted)) = count)) (PreH15 : (increasing sorted )) (PreH16 : (PrimeFactorBagPrefix a n sorted )) (PreH17 : (DuplicateScanLoopState sorted count i ok )),
   (IntArray.full factors count sorted )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -976,7 +1302,7 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_41 :=
+Definition solver_safety_wit_54 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (sorted: (@list Z)) (count: Z) (i: Z) (pc: Z) (ok: Z) (factors: Z)  (PreH1 : ((Znth i sorted 0) = (Znth (i - 1 ) sorted 0))) (PreH2 : (i < count)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : (0 <= count)) (PreH7 : (count <= (n * 10 ))) (PreH8 : (1 <= i)) (PreH9 : (i <= (count + 1 ))) (PreH10 : (pc = ((@Zlength Z) (prime_data)))) (PreH11 : (0 <= pc)) (PreH12 : (pc < 4000)) (PreH13 : (((@Zlength Z) (composite_data)) = 31624)) (PreH14 : (((@Zlength Z) (sorted)) = count)) (PreH15 : (increasing sorted )) (PreH16 : (PrimeFactorBagPrefix a n sorted )) (PreH17 : (DuplicateScanLoopState sorted count i ok )),
   (IntArray.full factors count sorted )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -996,7 +1322,27 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_42 :=
+Definition solver_safety_wit_55 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (sorted: (@list Z)) (count: Z) (i: Z) (pc: Z) (ok: Z) (factors: Z)  (PreH1 : ((Znth i sorted 0) = (Znth (i - 1 ) sorted 0))) (PreH2 : (i < count)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : (0 <= count)) (PreH7 : (count <= (n * 10 ))) (PreH8 : (1 <= i)) (PreH9 : (i <= (count + 1 ))) (PreH10 : (pc = ((@Zlength Z) (prime_data)))) (PreH11 : (0 <= pc)) (PreH12 : (pc < 4000)) (PreH13 : (((@Zlength Z) (composite_data)) = 31624)) (PreH14 : (((@Zlength Z) (sorted)) = count)) (PreH15 : (increasing sorted )) (PreH16 : (PrimeFactorBagPrefix a n sorted )) (PreH17 : (DuplicateScanLoopState sorted count i ok )),
+  (IntArray.full factors count sorted )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pc" ) )) # Int  |-> pc)
+  **  ((( &( "ok" ) )) # Int  |-> 1)
+  **  (IntArray.full values n a )
+  **  (IntArray.full ( &( "primes" ) ) pc prime_data )
+  **  (IntArray.undef_seg ( &( "primes" ) ) pc 4000 )
+  **  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+  **  ((( &( "factors" ) )) # Ptr  |-> factors)
+  **  (IntArray.undef_seg factors count (n * 10 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_56 :=
 forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (sorted: (@list Z)) (count: Z) (i: Z) (pc: Z) (ok: Z) (factors: Z)  (PreH1 : ((Znth i sorted 0) <> (Znth (i - 1 ) sorted 0))) (PreH2 : (i < count)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : (0 <= count)) (PreH7 : (count <= (n * 10 ))) (PreH8 : (1 <= i)) (PreH9 : (i <= (count + 1 ))) (PreH10 : (pc = ((@Zlength Z) (prime_data)))) (PreH11 : (0 <= pc)) (PreH12 : (pc < 4000)) (PreH13 : (((@Zlength Z) (composite_data)) = 31624)) (PreH14 : (((@Zlength Z) (sorted)) = count)) (PreH15 : (increasing sorted )) (PreH16 : (PrimeFactorBagPrefix a n sorted )) (PreH17 : (DuplicateScanLoopState sorted count i ok )),
   (IntArray.full factors count sorted )
   **  ((( &( "values" ) )) # Ptr  |-> values)
@@ -1014,6 +1360,26 @@ forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_57 :=
+forall (a: (@list Z)) (values: Z) (n: Z) (prime_data: (@list Z)) (composite_data: (@list Z)) (sorted: (@list Z)) (count: Z) (i: Z) (pc: Z) (ok: Z) (factors: Z)  (PreH1 : ((Znth i sorted 0) <> (Znth (i - 1 ) sorted 0))) (PreH2 : (i < count)) (PreH3 : (n = ((@Zlength Z) (a)))) (PreH4 : (2 <= ((@Zlength Z) (a)))) (PreH5 : (((@Zlength Z) (a)) <= 100000)) (PreH6 : (0 <= count)) (PreH7 : (count <= (n * 10 ))) (PreH8 : (1 <= i)) (PreH9 : (i <= (count + 1 ))) (PreH10 : (pc = ((@Zlength Z) (prime_data)))) (PreH11 : (0 <= pc)) (PreH12 : (pc < 4000)) (PreH13 : (((@Zlength Z) (composite_data)) = 31624)) (PreH14 : (((@Zlength Z) (sorted)) = count)) (PreH15 : (increasing sorted )) (PreH16 : (PrimeFactorBagPrefix a n sorted )) (PreH17 : (DuplicateScanLoopState sorted count i ok )),
+  (IntArray.full factors count sorted )
+  **  ((( &( "values" ) )) # Ptr  |-> values)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "pc" ) )) # Int  |-> pc)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  (IntArray.full values n a )
+  **  (IntArray.full ( &( "primes" ) ) pc prime_data )
+  **  (IntArray.undef_seg ( &( "primes" ) ) pc 4000 )
+  **  (UCharArray.full ( &( "composite" ) ) 31624 composite_data )
+  **  ((( &( "factors" ) )) # Ptr  |-> factors)
+  **  (IntArray.undef_seg factors count (n * 10 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -2794,6 +3160,21 @@ Axiom proof_of_solver_safety_wit_39 : solver_safety_wit_39.
 Axiom proof_of_solver_safety_wit_40 : solver_safety_wit_40.
 Axiom proof_of_solver_safety_wit_41 : solver_safety_wit_41.
 Axiom proof_of_solver_safety_wit_42 : solver_safety_wit_42.
+Axiom proof_of_solver_safety_wit_43 : solver_safety_wit_43.
+Axiom proof_of_solver_safety_wit_44 : solver_safety_wit_44.
+Axiom proof_of_solver_safety_wit_45 : solver_safety_wit_45.
+Axiom proof_of_solver_safety_wit_46 : solver_safety_wit_46.
+Axiom proof_of_solver_safety_wit_47 : solver_safety_wit_47.
+Axiom proof_of_solver_safety_wit_48 : solver_safety_wit_48.
+Axiom proof_of_solver_safety_wit_49 : solver_safety_wit_49.
+Axiom proof_of_solver_safety_wit_50 : solver_safety_wit_50.
+Axiom proof_of_solver_safety_wit_51 : solver_safety_wit_51.
+Axiom proof_of_solver_safety_wit_52 : solver_safety_wit_52.
+Axiom proof_of_solver_safety_wit_53 : solver_safety_wit_53.
+Axiom proof_of_solver_safety_wit_54 : solver_safety_wit_54.
+Axiom proof_of_solver_safety_wit_55 : solver_safety_wit_55.
+Axiom proof_of_solver_safety_wit_56 : solver_safety_wit_56.
+Axiom proof_of_solver_safety_wit_57 : solver_safety_wit_57.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

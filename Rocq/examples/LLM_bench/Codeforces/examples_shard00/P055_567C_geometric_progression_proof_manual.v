@@ -156,7 +156,7 @@ Proof.
   Goal_apply proof_of_lower_bound_ll_return_wit_1_split_goal_1.
 Qed.
 
-Lemma proof_of_solver_safety_wit_23_split_goal_1 : solver_safety_wit_23_split_goal_1.
+Lemma proof_of_solver_safety_wit_32_split_goal_1 : solver_safety_wit_32_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH43 retval ltac:(lia)).
@@ -171,7 +171,7 @@ Proof.
     nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_23_split_goal_2 : solver_safety_wit_23_split_goal_2.
+Lemma proof_of_solver_safety_wit_32_split_goal_2 : solver_safety_wit_32_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH43 retval ltac:(lia)).
@@ -186,14 +186,14 @@ Proof.
     nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_23 : solver_safety_wit_23.
+Lemma proof_of_solver_safety_wit_32 : solver_safety_wit_32.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_23_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_23_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_32_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_32_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_24_split_goal_1 : solver_safety_wit_24_split_goal_1.
+Lemma proof_of_solver_safety_wit_33_split_goal_1 : solver_safety_wit_33_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH43 retval ltac:(lia)).
@@ -208,7 +208,7 @@ Proof.
     nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_24_split_goal_2 : solver_safety_wit_24_split_goal_2.
+Lemma proof_of_solver_safety_wit_33_split_goal_2 : solver_safety_wit_33_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   specialize (PreH43 retval ltac:(lia)).
@@ -223,11 +223,11 @@ Proof.
     nia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_24 : solver_safety_wit_24.
+Lemma proof_of_solver_safety_wit_33 : solver_safety_wit_33.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_24_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_24_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_33_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_33_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
@@ -240,17 +240,13 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_3 : solver_entail_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
+
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
@@ -308,7 +304,7 @@ Proof.
   pose proof (compression_state_init__compression sorted) as Hstate.
   Exists sorted sorted.
   split_pure_spatial.
-  - cancel.
+  - eapply derivable1_trans; [apply derivable1_andp_elim2 | cancel].
   - split_pures; dump_pre_spatial; auto; try lia; try exact Hstate.
 Qed.
 

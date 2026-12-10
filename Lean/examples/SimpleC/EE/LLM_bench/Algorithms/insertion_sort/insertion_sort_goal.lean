@@ -187,6 +187,21 @@ forall (PreH1 : ((Znth j l5 (0 : Int)) > key)) (PreH2 : (j >= (0 : Int))) (PreH3
 
 noncomputable def sortArray_safety_wit_8 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (returnSize : Int) (l1 : (List Int)) (l2 : (List Int)) (l0 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (key : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l5 (0 : Int)) > key)) (PreH2 : (j >= (0 : Int))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l = (l1 ++ (key :: l4)))) (PreH6 : (numsSize = ((@Zlength Int) (l)))) (PreH7 : (i = ((@Zlength Int) (l1)))) (PreH8 : (1 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (Permutation l1 l0)) (PreH11 : (increasing l0)) (PreH12 : (l0 = (l2 ++ l3))) (PreH13 : (l5 = ((l2 ++ (((@Znth Int) ((j + 1)) (l0) (key)) :: l3)) ++ l4))) (PreH14 : ((0 : Int) <= (j + 1))) (PreH15 : ((j + 1) = ((@Zlength Int) (l2)))) (PreH16 : ((j + 1) <= i)) (PreH17 : ((j + 1) < numsSize)) (PreH18 : (strict_lowerbound key l3)) ,
+  (intArray.full nums numsSize ((@replace_Znth Int) ((j + 1)) ((Znth j l5 (0 : Int))) (l5)))
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "returnSize" ) )) # Ptr |-> (returnSize))
+  ** ((( &( "key" ) )) # Int |-> (key))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((returnSize) # Int |-> (numsSize))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def sortArray_safety_wit_9 : Prop :=
+  forall (l : (List Int)) (nums : Int) (numsSize : Int) (returnSize : Int) (l1 : (List Int)) (l2 : (List Int)) (l0 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (key : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l5 (0 : Int)) <= key)) (PreH2 : (j >= (0 : Int))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l = (l1 ++ (key :: l4)))) (PreH6 : (numsSize = ((@Zlength Int) (l)))) (PreH7 : (i = ((@Zlength Int) (l1)))) (PreH8 : (1 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (Permutation l1 l0)) (PreH11 : (increasing l0)) (PreH12 : (l0 = (l2 ++ l3))) (PreH13 : (l5 = ((l2 ++ (((@Znth Int) ((j + 1)) (l0) (key)) :: l3)) ++ l4))) (PreH14 : ((0 : Int) <= (j + 1))) (PreH15 : ((j + 1) = ((@Zlength Int) (l2)))) (PreH16 : ((j + 1) <= i)) (PreH17 : ((j + 1) < numsSize)) (PreH18 : (strict_lowerbound key l3)) ,
   (intArray.full nums numsSize l5)
   ** ((( &( "nums" ) )) # Ptr |-> (nums))
@@ -196,21 +211,6 @@ forall (PreH1 : ((Znth j l5 (0 : Int)) <= key)) (PreH2 : (j >= (0 : Int))) (PreH
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "j" ) )) # Int |-> (j))
   ** ((returnSize) # Int |-> (numsSize))
-|--
-  “ ((j + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (j + 1)) ”
-
-noncomputable def sortArray_safety_wit_9 : Prop :=
-  forall (l : (List Int)) (nums : Int) (numsSize : Int) (returnSize : Int) (l1 : (List Int)) (l2 : (List Int)) (l0 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (key : Int) (i : Int) (j : Int) ,
-forall (PreH1 : (j < (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l = (l1 ++ (key :: l4)))) (PreH5 : (numsSize = ((@Zlength Int) (l)))) (PreH6 : (i = ((@Zlength Int) (l1)))) (PreH7 : (1 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (Permutation l1 l0)) (PreH10 : (increasing l0)) (PreH11 : (l0 = (l2 ++ l3))) (PreH12 : (l5 = ((l2 ++ (((@Znth Int) ((j + 1)) (l0) (key)) :: l3)) ++ l4))) (PreH13 : ((0 : Int) <= (j + 1))) (PreH14 : ((j + 1) = ((@Zlength Int) (l2)))) (PreH15 : ((j + 1) <= i)) (PreH16 : ((j + 1) < numsSize)) (PreH17 : (strict_lowerbound key l3)) ,
-  ((( &( "nums" ) )) # Ptr |-> (nums))
-  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
-  ** ((( &( "returnSize" ) )) # Ptr |-> (returnSize))
-  ** ((( &( "key" ) )) # Int |-> (key))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((returnSize) # Int |-> (numsSize))
-  ** (intArray.full nums numsSize l5)
 |--
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
@@ -227,10 +227,25 @@ forall (PreH1 : (j < (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <=
   ** ((returnSize) # Int |-> (numsSize))
   ** (intArray.full nums numsSize l5)
 |--
+  “ ((j + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (j + 1)) ”
+
+noncomputable def sortArray_safety_wit_11 : Prop :=
+  forall (l : (List Int)) (nums : Int) (numsSize : Int) (returnSize : Int) (l1 : (List Int)) (l2 : (List Int)) (l0 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (key : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j < (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l = (l1 ++ (key :: l4)))) (PreH5 : (numsSize = ((@Zlength Int) (l)))) (PreH6 : (i = ((@Zlength Int) (l1)))) (PreH7 : (1 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (Permutation l1 l0)) (PreH10 : (increasing l0)) (PreH11 : (l0 = (l2 ++ l3))) (PreH12 : (l5 = ((l2 ++ (((@Znth Int) ((j + 1)) (l0) (key)) :: l3)) ++ l4))) (PreH13 : ((0 : Int) <= (j + 1))) (PreH14 : ((j + 1) = ((@Zlength Int) (l2)))) (PreH15 : ((j + 1) <= i)) (PreH16 : ((j + 1) < numsSize)) (PreH17 : (strict_lowerbound key l3)) ,
+  ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "returnSize" ) )) # Ptr |-> (returnSize))
+  ** ((( &( "key" ) )) # Int |-> (key))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((returnSize) # Int |-> (numsSize))
+  ** (intArray.full nums numsSize l5)
+|--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def sortArray_safety_wit_11 : Prop :=
+noncomputable def sortArray_safety_wit_12 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (returnSize : Int) (l1 : (List Int)) (l2 : (List Int)) (l0 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (key : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l5 (0 : Int)) <= key)) (PreH2 : (j >= (0 : Int))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l = (l1 ++ (key :: l4)))) (PreH6 : (numsSize = ((@Zlength Int) (l)))) (PreH7 : (i = ((@Zlength Int) (l1)))) (PreH8 : (1 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (Permutation l1 l0)) (PreH11 : (increasing l0)) (PreH12 : (l0 = (l2 ++ l3))) (PreH13 : (l5 = ((l2 ++ (((@Znth Int) ((j + 1)) (l0) (key)) :: l3)) ++ l4))) (PreH14 : ((0 : Int) <= (j + 1))) (PreH15 : ((j + 1) = ((@Zlength Int) (l2)))) (PreH16 : ((j + 1) <= i)) (PreH17 : ((j + 1) < numsSize)) (PreH18 : (strict_lowerbound key l3)) ,
   (intArray.full nums numsSize l5)
@@ -245,7 +260,7 @@ forall (PreH1 : ((Znth j l5 (0 : Int)) <= key)) (PreH2 : (j >= (0 : Int))) (PreH
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def sortArray_safety_wit_12 : Prop :=
+noncomputable def sortArray_safety_wit_13 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (returnSize : Int) (l1 : (List Int)) (l2 : (List Int)) (l0 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (key : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j < (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l = (l1 ++ (key :: l4)))) (PreH5 : (numsSize = ((@Zlength Int) (l)))) (PreH6 : (i = ((@Zlength Int) (l1)))) (PreH7 : (1 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (Permutation l1 l0)) (PreH10 : (increasing l0)) (PreH11 : (l0 = (l2 ++ l3))) (PreH12 : (l5 = ((l2 ++ (((@Znth Int) ((j + 1)) (l0) (key)) :: l3)) ++ l4))) (PreH13 : ((0 : Int) <= (j + 1))) (PreH14 : ((j + 1) = ((@Zlength Int) (l2)))) (PreH15 : ((j + 1) <= i)) (PreH16 : ((j + 1) < numsSize)) (PreH17 : (strict_lowerbound key l3)) ,
   (intArray.full nums numsSize ((@replace_Znth Int) ((j + 1)) (key) (l5)))
@@ -258,7 +273,20 @@ forall (PreH1 : (j < (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <=
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def sortArray_safety_wit_13 : Prop :=
+noncomputable def sortArray_safety_wit_14 : Prop :=
+  forall (l : (List Int)) (nums : Int) (numsSize : Int) (returnSize : Int) (l1 : (List Int)) (l2 : (List Int)) (l0 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (key : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (j < (0 : Int))) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 50000)) (PreH4 : (l = (l1 ++ (key :: l4)))) (PreH5 : (numsSize = ((@Zlength Int) (l)))) (PreH6 : (i = ((@Zlength Int) (l1)))) (PreH7 : (1 <= i)) (PreH8 : (i < numsSize)) (PreH9 : (Permutation l1 l0)) (PreH10 : (increasing l0)) (PreH11 : (l0 = (l2 ++ l3))) (PreH12 : (l5 = ((l2 ++ (((@Znth Int) ((j + 1)) (l0) (key)) :: l3)) ++ l4))) (PreH13 : ((0 : Int) <= (j + 1))) (PreH14 : ((j + 1) = ((@Zlength Int) (l2)))) (PreH15 : ((j + 1) <= i)) (PreH16 : ((j + 1) < numsSize)) (PreH17 : (strict_lowerbound key l3)) ,
+  (intArray.full nums numsSize ((@replace_Znth Int) ((j + 1)) (key) (l5)))
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "returnSize" ) )) # Ptr |-> (returnSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((returnSize) # Int |-> (numsSize))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def sortArray_safety_wit_15 : Prop :=
   forall (l : (List Int)) (nums : Int) (numsSize : Int) (returnSize : Int) (l1 : (List Int)) (l2 : (List Int)) (l0 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (key : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l5 (0 : Int)) <= key)) (PreH2 : (j >= (0 : Int))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l = (l1 ++ (key :: l4)))) (PreH6 : (numsSize = ((@Zlength Int) (l)))) (PreH7 : (i = ((@Zlength Int) (l1)))) (PreH8 : (1 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (Permutation l1 l0)) (PreH11 : (increasing l0)) (PreH12 : (l0 = (l2 ++ l3))) (PreH13 : (l5 = ((l2 ++ (((@Znth Int) ((j + 1)) (l0) (key)) :: l3)) ++ l4))) (PreH14 : ((0 : Int) <= (j + 1))) (PreH15 : ((j + 1) = ((@Zlength Int) (l2)))) (PreH16 : ((j + 1) <= i)) (PreH17 : ((j + 1) < numsSize)) (PreH18 : (strict_lowerbound key l3)) ,
   (intArray.full nums numsSize ((@replace_Znth Int) ((j + 1)) (key) (l5)))
@@ -270,6 +298,19 @@ forall (PreH1 : ((Znth j l5 (0 : Int)) <= key)) (PreH2 : (j >= (0 : Int))) (PreH
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def sortArray_safety_wit_16 : Prop :=
+  forall (l : (List Int)) (nums : Int) (numsSize : Int) (returnSize : Int) (l1 : (List Int)) (l2 : (List Int)) (l0 : (List Int)) (l3 : (List Int)) (l4 : (List Int)) (l5 : (List Int)) (key : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j l5 (0 : Int)) <= key)) (PreH2 : (j >= (0 : Int))) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 50000)) (PreH5 : (l = (l1 ++ (key :: l4)))) (PreH6 : (numsSize = ((@Zlength Int) (l)))) (PreH7 : (i = ((@Zlength Int) (l1)))) (PreH8 : (1 <= i)) (PreH9 : (i < numsSize)) (PreH10 : (Permutation l1 l0)) (PreH11 : (increasing l0)) (PreH12 : (l0 = (l2 ++ l3))) (PreH13 : (l5 = ((l2 ++ (((@Znth Int) ((j + 1)) (l0) (key)) :: l3)) ++ l4))) (PreH14 : ((0 : Int) <= (j + 1))) (PreH15 : ((j + 1) = ((@Zlength Int) (l2)))) (PreH16 : ((j + 1) <= i)) (PreH17 : ((j + 1) < numsSize)) (PreH18 : (strict_lowerbound key l3)) ,
+  (intArray.full nums numsSize ((@replace_Znth Int) ((j + 1)) (key) (l5)))
+  ** ((( &( "nums" ) )) # Ptr |-> (nums))
+  ** ((( &( "numsSize" ) )) # Int |-> (numsSize))
+  ** ((( &( "returnSize" ) )) # Ptr |-> (returnSize))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((returnSize) # Int |-> (numsSize))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def sortArray_entail_wit_1 : Prop :=
   (
@@ -677,6 +718,9 @@ structure VC_Correct : Type where
   proof_of_sortArray_safety_wit_11 : sortArray_safety_wit_11
   proof_of_sortArray_safety_wit_12 : sortArray_safety_wit_12
   proof_of_sortArray_safety_wit_13 : sortArray_safety_wit_13
+  proof_of_sortArray_safety_wit_14 : sortArray_safety_wit_14
+  proof_of_sortArray_safety_wit_15 : sortArray_safety_wit_15
+  proof_of_sortArray_safety_wit_16 : sortArray_safety_wit_16
   proof_of_sortArray_partial_solve_wit_1 : sortArray_partial_solve_wit_1
   proof_of_sortArray_partial_solve_wit_2 : sortArray_partial_solve_wit_2
   proof_of_sortArray_partial_solve_wit_3 : sortArray_partial_solve_wit_3

@@ -55,6 +55,15 @@ Proof. Admitted.
 Lemma proof_of_partition_intervals_safety_wit_9 : partition_intervals_safety_wit_9.
 Proof. Admitted.
 
+Lemma proof_of_partition_intervals_safety_wit_10 : partition_intervals_safety_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_partition_intervals_safety_wit_11 : partition_intervals_safety_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_partition_intervals_safety_wit_12 : partition_intervals_safety_wit_12.
+Proof. Admitted.
+
 Lemma proof_of_partition_intervals_partial_solve_wit_1 : partition_intervals_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -125,6 +134,15 @@ Lemma proof_of_eraseOverlapIntervals_safety_wit_8 : eraseOverlapIntervals_safety
 Proof. Admitted.
 
 Lemma proof_of_eraseOverlapIntervals_safety_wit_9 : eraseOverlapIntervals_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_eraseOverlapIntervals_safety_wit_10 : eraseOverlapIntervals_safety_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_eraseOverlapIntervals_safety_wit_11 : eraseOverlapIntervals_safety_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_eraseOverlapIntervals_safety_wit_12 : eraseOverlapIntervals_safety_wit_12.
 Proof. Admitted.
 
 Lemma proof_of_eraseOverlapIntervals_partial_solve_wit_1 : eraseOverlapIntervals_partial_solve_wit_1.

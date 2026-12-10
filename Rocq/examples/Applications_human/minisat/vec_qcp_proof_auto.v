@@ -91,6 +91,21 @@ Proof. Admitted.
 Lemma proof_of_veci_push_safety_wit_5 : veci_push_safety_wit_5.
 Proof. Admitted.
 
+Lemma proof_of_veci_push_safety_wit_6 : veci_push_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_veci_push_safety_wit_7 : veci_push_safety_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_veci_push_safety_wit_8 : veci_push_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_veci_push_safety_wit_9 : veci_push_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_veci_push_safety_wit_10 : veci_push_safety_wit_10.
+Proof. Admitted.
+
 Lemma proof_of_veci_push_entail_wit_1_1 : veci_push_entail_wit_1_1.
 Proof. Admitted.
 
@@ -181,6 +196,21 @@ Proof. Admitted.
 Lemma proof_of_vecp_push_safety_wit_5 : vecp_push_safety_wit_5.
 Proof. Admitted.
 
+Lemma proof_of_vecp_push_safety_wit_6 : vecp_push_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_vecp_push_safety_wit_7 : vecp_push_safety_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_vecp_push_safety_wit_8 : vecp_push_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_vecp_push_safety_wit_9 : vecp_push_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_vecp_push_safety_wit_10 : vecp_push_safety_wit_10.
+Proof. Admitted.
+
 Lemma proof_of_vecp_push_entail_wit_1_1 : vecp_push_entail_wit_1_1.
 Proof. Admitted.
 
@@ -229,16 +259,22 @@ Proof. Admitted.
 Lemma proof_of_vecp_remove_safety_wit_3 : vecp_remove_safety_wit_3.
 Proof. Admitted.
 
-Lemma proof_of_vecp_remove_safety_wit_5 : vecp_remove_safety_wit_5.
+Lemma proof_of_vecp_remove_safety_wit_4 : vecp_remove_safety_wit_4.
 Proof. Admitted.
 
 Lemma proof_of_vecp_remove_safety_wit_6 : vecp_remove_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_vecp_remove_safety_wit_7 : vecp_remove_safety_wit_7.
 Proof. Admitted.
 
 Lemma proof_of_vecp_remove_safety_wit_8 : vecp_remove_safety_wit_8.
 Proof. Admitted.
 
 Lemma proof_of_vecp_remove_safety_wit_10 : vecp_remove_safety_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_vecp_remove_safety_wit_12 : vecp_remove_safety_wit_12.
 Proof. Admitted.
 
 Lemma proof_of_vecp_remove_partial_solve_wit_1 : vecp_remove_partial_solve_wit_1.

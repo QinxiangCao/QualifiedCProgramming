@@ -1,3 +1,5 @@
+/*@ Import Isabelle imports longest_increasing_subsequence_lib */
+/*@ Printing Isabelle Name Forall := List.list_all */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_lib */
 /*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_lib.Spec */

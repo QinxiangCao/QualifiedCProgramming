@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 Import ListNotations.
 Local Open Scope Z_scope.
 
@@ -22,7 +22,7 @@ Definition EulerTotientCountLegacy (n : Z) : Z :=
           (fun k : nat => Z.eqb (Z.gcd (Z.of_nat k) n) 1)
           (seq 1 (Z.to_nat n)))).
 
-From Coq Require Import Lia Sorting.Permutation.
+From Stdlib Require Import Lia Permutation.
 Lemma EulerTotientValue_compat n :
   EulerTotientValue n = EulerTotientCountLegacy n.
 Proof.
@@ -104,8 +104,7 @@ Definition EulerPhiFactorCompletion
       ((result / factor) * (factor - 1)).
 
 (** Proof-only arithmetic support for the structural transport lemmas below. *)
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Lia Ring.
 
 (** Exact division preserves every terminal descendant: a decomposition of the
     quotient with exponent [removed] is a decomposition of the pre-state with
@@ -175,10 +174,9 @@ Notation ModularPower :=
   SimpleC.EE.LLM_bench.Algorithms.modular_power.modular_power_lib.ModularPower
   (only parsing).
 
-From Coq Require Import Lia Psatz ZArith.Znumtheory ZArith.Zpow_facts
-  Sorting.Permutation.
-From Coq Require Import Lia Psatz ZArith.Znumtheory ZArith.Zquot.
-From Coq Require Import ZArith.Znumtheory Sorting.Permutation.
+From Stdlib Require Import Lia Psatz Znumtheory Zpow_facts Permutation.
+From Stdlib Require Import Lia Psatz Znumtheory Zquot.
+From Stdlib Require Import Znumtheory Permutation.
 Lemma euler_prime_from_prime__euler_phi_final_results :
   forall p,
     prime p -> EulerPrime p.

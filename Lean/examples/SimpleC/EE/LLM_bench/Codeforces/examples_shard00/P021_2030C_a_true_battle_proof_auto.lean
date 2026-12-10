@@ -58,6 +58,12 @@ theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P021_2030C_a_true_battle_goal.solver_safety_wit_18 := by
   sorry
 
+theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P021_2030C_a_true_battle_goal.solver_safety_wit_19 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P021_2030C_a_true_battle_goal.solver_safety_wit_20 := by
+  sorry
+
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P021_2030C_a_true_battle_goal.solver_partial_solve_wit_1 := by
   sorry
 

@@ -5,6 +5,312 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human.mergeablelist Require Import sll_project_strategy_goal.
 From SimpleC.EE.Applications_human.mergeablelist Require Import sll_project_strategy_proof.
 
+Module Specs.
+Module sllb2array.
+Definition default : naive_C_Rules.Spec ([ * struct "sllb";  *  * u32], u32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "sllb";  *  * u32], u32)%ctype
+  (fun '((_ as box), (_ as out_array)) =>
+  (“ (((@Zlength Z) (l)) <= INT_MAX) ”
+  &&  (sllb_sll box l )
+  **  ((out_array) # Ptr  |->_)))
+  (fun '((_ as box), (_ as out_array)) retval =>
+  (EX (arr_ret: Z) ,
+  (sllb_sll box l )
+  **  ((out_array) # Ptr  |-> arr_ret)
+  **  (UIntArray.full_shape arr_ret ((@Zlength Z) (l)) )))
+  F.
+End sllb2array.
+Module sll2array.
+Definition default : naive_C_Rules.Spec ([ * struct "sll";  *  * u32], u32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "sll";  *  * u32], u32)%ctype
+  (fun '((_ as head), (_ as out_array)) =>
+  (“ (((@Zlength Z) (l)) <= INT_MAX) ”
+  &&  (sll head l )
+  **  ((out_array) # Ptr  |->_)))
+  (fun '((_ as head), (_ as out_array)) retval =>
+  (EX (arr_ret: Z) ,
+  (sll head l )
+  **  ((out_array) # Ptr  |-> arr_ret)
+  **  (UIntArray.full_shape arr_ret ((@Zlength Z) (l)) )))
+  F.
+End sll2array.
+Module new_uint_array.
+Definition default : naive_C_Rules.Spec ([u32],  * u32)%ctype :=
+  fun F =>
+ALL (n0: Z),
+HoareFun ([u32],  * u32)%ctype
+  (fun n =>
+  (“ (n = n0) ”
+  &&  emp))
+  (fun n retval =>
+  ((UIntArray.undef_seg retval 0 n0 )))
+  F.
+End new_uint_array.
+Module sll_length.
+Definition default : naive_C_Rules.Spec ([ * struct "sll"], u32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "sll"], u32)%ctype
+  (fun head =>
+  (“ (((@Zlength Z) (l)) <= INT_MAX) ”
+  &&  (sll head l )))
+  (fun head retval =>
+  (“ (retval = ((@Zlength Z) (l))) ”
+  &&  (sll head l )))
+  F.
+End sll_length.
+Module app_list_box.
+Definition default : naive_C_Rules.Spec ([ * struct "sllb";  * struct "sllb"],  * struct "sllb")%ctype :=
+  fun F =>
+ALL (l1: (@list Z)),
+ALL (l2: (@list Z)),
+HoareFun ([ * struct "sllb";  * struct "sllb"],  * struct "sllb")%ctype
+  (fun '((_ as b1), (_ as b2)) =>
+  ((sllb b1 l1 )
+  **  (sllb b2 l2 )))
+  (fun '((_ as b1), (_ as b2)) retval =>
+  ((sllb retval ((@app Z) (l1) (l2)) )))
+  F.
+End app_list_box.
+Module free_list_box.
+Definition default : naive_C_Rules.Spec ([ * struct "sllb"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "sllb"], void)%ctype
+  (fun box =>
+  ((sllb box l )))
+  (fun box (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_list_box.
+Module free_sllb.
+Definition default : naive_C_Rules.Spec ([ * struct "sllb"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "sllb"], void)%ctype
+  (fun p =>
+  (EX (x: Z)  (y: Z) ,
+  ((&((p)  # "sllb" ->ₛ "head")) # Ptr  |-> x)
+  **  ((&((p)  # "sllb" ->ₛ "ptail")) # Ptr  |-> y)))
+  (fun p (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_sllb.
+Module map_list_box.
+Definition default : naive_C_Rules.Spec ([ * struct "sllb"; u32],  * struct "sllb")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "sllb"; u32],  * struct "sllb")%ctype
+  (fun '((_ as box), (_ as x)) =>
+  ((sllb_sll box l )))
+  (fun '((_ as box), (_ as x)) retval =>
+  ((sllb_sll retval (map_mult (x) (l)) )))
+  F.
+End map_list_box.
+Module cons_list_box.
+Definition default : naive_C_Rules.Spec ([u32;  * struct "sllb"],  * struct "sllb")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (pt: Z),
+HoareFun ([u32;  * struct "sllb"],  * struct "sllb")%ctype
+  (fun '((_ as data), (_ as box)) =>
+(orp
+  (“ (box <> 0) ”
+  &&  “ (pt = &((box)  # "sllb" ->ₛ "head")) ”
+  &&  “ (l = (@nil Z)) ”
+  &&  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  **  (sllbseg &((box)  # "sllb" ->ₛ "head") pt l )
+  **  ((pt) # Ptr  |-> 0))
+  (“ (box <> 0) ”
+  &&  “ (pt <> &((box)  # "sllb" ->ₛ "head")) ”
+  &&  “ (l <> (@nil Z)) ”
+  &&  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  **  (sllbseg &((box)  # "sllb" ->ₛ "head") pt l )
+  **  ((pt) # Ptr  |-> 0))))
+  (fun '((_ as data), (_ as box)) retval =>
+  (EX (pt_new: Z) ,
+  “ (retval <> 0) ”
+  &&  ((&((retval)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt_new)
+  **  (sllbseg &((retval)  # "sllb" ->ₛ "head") pt_new ((@cons Z) (data) (l)) )
+  **  ((pt_new) # Ptr  |-> 0)))
+  F.
+End cons_list_box.
+Module nil_list_box.
+Definition default : naive_C_Rules.Spec ([],  * struct "sllb")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "sllb")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  ((&((retval)  # "sllb" ->ₛ "head")) # Ptr  |-> 0)
+  **  ((&((retval)  # "sllb" ->ₛ "ptail")) # Ptr  |-> &((retval)  # "sllb" ->ₛ "head"))))
+  F.
+End nil_list_box.
+Module new_sllb.
+Definition default : naive_C_Rules.Spec ([],  * struct "sllb")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "sllb")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  ((&((retval)  # "sllb" ->ₛ "head")) # Ptr  |-> 0)
+  **  ((&((retval)  # "sllb" ->ₛ "ptail")) # Ptr  |-> 0)))
+  F.
+End new_sllb.
+Module map_list.
+Definition default : naive_C_Rules.Spec ([ * struct "sll"; u32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "sll"; u32], void)%ctype
+  (fun '((_ as head), (_ as x)) =>
+  ((sll head l )))
+  (fun '((_ as head), (_ as x)) (_ : unit) =>
+  ((sll head (map_mult (x) (l)) )))
+  F.
+End map_list.
+Module free_list.
+Definition default : naive_C_Rules.Spec ([ * struct "sll"], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "sll"], void)%ctype
+  (fun head =>
+  ((sll head l )))
+  (fun head (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_list.
+Module free_list_node.
+Definition default : naive_C_Rules.Spec ([ * struct "sll"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "sll"], void)%ctype
+  (fun p =>
+  (EX (d: Z)  (n: Z) ,
+  ((&((p)  # "sll" ->ₛ "data")) # UInt  |-> d)
+  **  ((&((p)  # "sll" ->ₛ "next")) # Ptr  |-> n)))
+  (fun p (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_list_node.
+Module cons_list.
+Definition default : naive_C_Rules.Spec ([u32;  * struct "sll"],  * struct "sll")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (pt: Z),
+HoareFun ([u32;  * struct "sll"],  * struct "sll")%ctype
+  (fun '((_ as data), (_ as next)) =>
+  ((sll_pt next pt l )))
+  (fun '((_ as data), (_ as next)) retval =>
+(orp
+  (EX (pt_new: Z) ,
+  “ (l <> (@nil Z)) ”
+  &&  “ (pt_new = pt) ”
+  &&  (sll_pt retval pt_new ((@cons Z) (data) (l)) ))
+  (EX (pt_new_2: Z) ,
+  “ (l = (@nil Z)) ”
+  &&  “ (pt_new_2 = &((retval)  # "sll" ->ₛ "next")) ”
+  &&  (sll_pt retval pt_new_2 ((@cons Z) (data) (l)) ))))
+  F.
+End cons_list.
+Module new_list_node.
+Definition default : naive_C_Rules.Spec ([],  * struct "sll")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "sll")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  ((&((retval)  # "sll" ->ₛ "data")) # UInt  |-> 0)
+  **  ((&((retval)  # "sll" ->ₛ "next")) # Ptr  |-> 0)))
+  F.
+End new_list_node.
+Module nil_list.
+Definition default : naive_C_Rules.Spec ([],  * struct "sll")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "sll")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  ((sll retval (@nil Z) )))
+  F.
+End nil_list.
+End Specs.
+
+Module FnPtrSpec.
+Module sllb2array.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sllb2array" ) ) Specs.sllb2array.default.
+End sllb2array.
+Module sll2array.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sll2array" ) ) Specs.sll2array.default.
+End sll2array.
+Module new_uint_array.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "new_uint_array" ) ) Specs.new_uint_array.default.
+End new_uint_array.
+Module sll_length.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "sll_length" ) ) Specs.sll_length.default.
+End sll_length.
+Module app_list_box.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "app_list_box" ) ) Specs.app_list_box.default.
+End app_list_box.
+Module free_list_box.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_list_box" ) ) Specs.free_list_box.default.
+End free_list_box.
+Module free_sllb.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_sllb" ) ) Specs.free_sllb.default.
+End free_sllb.
+Module map_list_box.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "map_list_box" ) ) Specs.map_list_box.default.
+End map_list_box.
+Module cons_list_box.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "cons_list_box" ) ) Specs.cons_list_box.default.
+End cons_list_box.
+Module nil_list_box.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "nil_list_box" ) ) Specs.nil_list_box.default.
+End nil_list_box.
+Module new_sllb.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "new_sllb" ) ) Specs.new_sllb.default.
+End new_sllb.
+Module map_list.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "map_list" ) ) Specs.map_list.default.
+End map_list.
+Module free_list.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_list" ) ) Specs.free_list.default.
+End free_list.
+Module free_list_node.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_list_node" ) ) Specs.free_list_node.default.
+End free_list_node.
+Module cons_list.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "cons_list" ) ) Specs.cons_list.default.
+End cons_list.
+Module new_list_node.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "new_list_node" ) ) Specs.new_list_node.default.
+End new_list_node.
+Module nil_list.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "nil_list" ) ) Specs.nil_list.default.
+End nil_list.
+End FnPtrSpec.
+
 (*----- Function nil_list -----*)
 
 Definition nil_list_safety_wit_1 :=
@@ -725,6 +1031,19 @@ forall (l: (@list Z)) (head: Z)  (PreH1 : (((@Zlength Z) (l)) <= INT_MAX)),
   &&  “ ((INT_MIN) <= 0) ”
 .
 
+Definition sll_length_safety_wit_2 :=
+forall (l: (@list Z)) (head: Z) (l1: (@list Z)) (l2: (@list Z)) (len: Z) (head_2: Z) (l3: (@list Z)) (head_data: Z) (head_next: Z)  (PreH1 : (l2 = ((@cons Z) (head_data) (l3)))) (PreH2 : (l = ((@app Z) (l1) (l2)))) (PreH3 : (len = ((@Zlength Z) (l1)))) (PreH4 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH5 : (head_2 <> 0)),
+  ((( &( "head" ) )) # Ptr  |-> head_2)
+  **  ((&((head_2)  # "sll" ->ₛ "data")) # UInt  |-> head_data)
+  **  ((&((head_2)  # "sll" ->ₛ "next")) # Ptr  |-> head_next)
+  **  (sll head_next l3 )
+  **  ((( &( "len" ) )) # UInt  |-> len)
+  **  (sllseg head head_2 l1 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition sll_length_entail_wit_1 :=
 (
 forall (l: (@list Z)) (head: Z)  (PreH1 : (((@Zlength Z) (l)) <= INT_MAX)),
@@ -1269,6 +1588,7 @@ Axiom proof_of_app_list_box_partial_solve_wit_2 : app_list_box_partial_solve_wit
 Axiom proof_of_app_list_box_partial_solve_wit_3 : app_list_box_partial_solve_wit_3.
 Axiom proof_of_app_list_box_which_implies_wit_1 : app_list_box_which_implies_wit_1.
 Axiom proof_of_sll_length_safety_wit_1 : sll_length_safety_wit_1.
+Axiom proof_of_sll_length_safety_wit_2 : sll_length_safety_wit_2.
 Axiom proof_of_sll_length_entail_wit_1 : sll_length_entail_wit_1.
 Axiom proof_of_sll_length_entail_wit_2 : sll_length_entail_wit_2.
 Axiom proof_of_sll_length_return_wit_1 : sll_length_return_wit_1.

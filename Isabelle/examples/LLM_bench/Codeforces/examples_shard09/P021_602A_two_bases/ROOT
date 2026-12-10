@@ -1,0 +1,4 @@
+session QCP_P021_602A_two_bases = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "ListLib"
+  theories P021_602A_two_bases_goal P021_602A_two_bases_proof_auto P021_602A_two_bases_proof_manual P021_602A_two_bases_goal_check

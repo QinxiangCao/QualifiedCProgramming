@@ -3,6 +3,34 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.matrix_chain_multiplication.matrix_chain_multiplication_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module matrixChainMinCost.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (dimensions_l: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as dimensions), (_ as matrix_count)) =>
+  (“ (1 <= matrix_count) ”
+  &&  “ (matrix_count <= 8) ”
+  &&  “ (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 )) ”
+  &&  “ (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 )) ”
+  &&  “ ((@Forall Z) (Z.le (1)) dimensions_l ) ”
+  &&  “ ((@Forall Z) (Z.ge (100)) dimensions_l ) ”
+  &&  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )))
+  (fun '((_ as dimensions), (_ as matrix_count)) retval =>
+  (“ (MatrixChainOptimalCost dimensions_l matrix_count retval ) ”
+  &&  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )))
+  F.
+End matrixChainMinCost.
+End Specs.
+
+Module FnPtrSpec.
+Module matrixChainMinCost.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "matrixChainMinCost" ) ) Specs.matrixChainMinCost.default.
+End matrixChainMinCost.
+End FnPtrSpec.
+
 (*----- Function matrixChainMinCost -----*)
 
 Definition matrixChainMinCost_safety_wit_1 :=
@@ -64,6 +92,21 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
 .
 
 Definition matrixChainMinCost_safety_wit_5 :=
+forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (i: Z)  (PreH1 : (i < (matrix_count * matrix_count ))) (PreH2 : (1 <= matrix_count)) (PreH3 : (matrix_count <= 8)) (PreH4 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH5 : (0 <= i)) (PreH6 : (i <= (matrix_count * matrix_count ))) (PreH7 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH8 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH9 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH10 : (((@Zlength Z) (cost_l)) = i)) (PreH11 : ((@Forall Z) ((@eq Z) (0)) cost_l )),
+  (IntArray.seg ( &( "cost" ) ) 0 (i + 1 ) ((@app Z) (cost_l) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "cost" ) ) (i + 1 ) (matrix_count * matrix_count ) )
+  **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
+  **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
+  **  ((( &( "width" ) )) # Int  |-> matrix_count)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
+  **  (IntArray.undef_seg ( &( "cost" ) ) (matrix_count * matrix_count ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition matrixChainMinCost_safety_wit_6 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (i: Z)  (PreH1 : (i >= (matrix_count * matrix_count ))) (PreH2 : (1 <= matrix_count)) (PreH3 : (matrix_count <= 8)) (PreH4 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH5 : (0 <= i)) (PreH6 : (i <= (matrix_count * matrix_count ))) (PreH7 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH8 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH9 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH10 : (((@Zlength Z) (cost_l)) = i)) (PreH11 : ((@Forall Z) ((@eq Z) (0)) cost_l )),
   ((( &( "chain_length" ) )) # Int  |->_)
   **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
@@ -78,7 +121,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition matrixChainMinCost_safety_wit_6 :=
+Definition matrixChainMinCost_safety_wit_7 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z)  (PreH1 : (chain_length <= matrix_count)) (PreH2 : (1 <= matrix_count)) (PreH3 : (matrix_count <= 8)) (PreH4 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH5 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH6 : (2 <= chain_length)) (PreH7 : (chain_length <= (matrix_count + 1 ))) (PreH8 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH9 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH10 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH11 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH12 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH13 : (1 <= chain_length)) (PreH14 : (MatrixChainLengthsComplete dimensions_l cost_l matrix_count chain_length )),
   ((( &( "left" ) )) # Int  |->_)
   **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
@@ -93,7 +136,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition matrixChainMinCost_safety_wit_7 :=
+Definition matrixChainMinCost_safety_wit_8 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH4 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH5 : (2 <= chain_length)) (PreH6 : (chain_length <= matrix_count)) (PreH7 : (0 <= left)) (PreH8 : (left <= ((matrix_count - chain_length ) + 1 ))) (PreH9 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH10 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH11 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH12 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH13 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH14 : (1 <= chain_length)) (PreH15 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
   **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
@@ -108,7 +151,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (left + chain_length )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_8 :=
+Definition matrixChainMinCost_safety_wit_9 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z)  (PreH1 : ((left + chain_length ) <= matrix_count)) (PreH2 : (1 <= matrix_count)) (PreH3 : (matrix_count <= 8)) (PreH4 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH5 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH6 : (2 <= chain_length)) (PreH7 : (chain_length <= matrix_count)) (PreH8 : (0 <= left)) (PreH9 : (left <= ((matrix_count - chain_length ) + 1 ))) (PreH10 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH11 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH12 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH13 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH14 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH15 : (1 <= chain_length)) (PreH16 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   ((( &( "right" ) )) # Int  |->_)
   **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
@@ -124,7 +167,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= ((left + chain_length ) - 1 )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_9 :=
+Definition matrixChainMinCost_safety_wit_10 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z)  (PreH1 : ((left + chain_length ) <= matrix_count)) (PreH2 : (1 <= matrix_count)) (PreH3 : (matrix_count <= 8)) (PreH4 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH5 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH6 : (2 <= chain_length)) (PreH7 : (chain_length <= matrix_count)) (PreH8 : (0 <= left)) (PreH9 : (left <= ((matrix_count - chain_length ) + 1 ))) (PreH10 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH11 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH12 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH13 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH14 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH15 : (1 <= chain_length)) (PreH16 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   ((( &( "right" ) )) # Int  |->_)
   **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
@@ -140,7 +183,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (left + chain_length )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_10 :=
+Definition matrixChainMinCost_safety_wit_11 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z)  (PreH1 : ((left + chain_length ) <= matrix_count)) (PreH2 : (1 <= matrix_count)) (PreH3 : (matrix_count <= 8)) (PreH4 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH5 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH6 : (2 <= chain_length)) (PreH7 : (chain_length <= matrix_count)) (PreH8 : (0 <= left)) (PreH9 : (left <= ((matrix_count - chain_length ) + 1 ))) (PreH10 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH11 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH12 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH13 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH14 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH15 : (1 <= chain_length)) (PreH16 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   ((( &( "right" ) )) # Int  |->_)
   **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
@@ -156,7 +199,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition matrixChainMinCost_safety_wit_11 :=
+Definition matrixChainMinCost_safety_wit_12 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
   **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
@@ -173,7 +216,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (((Znth ((left * matrix_count ) + left ) cost_l 0) + (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) ) + (((Znth left dimensions_l 0) * (Znth (left + 1 ) dimensions_l 0) ) * (Znth (right + 1 ) dimensions_l 0) ) )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_12 :=
+Definition matrixChainMinCost_safety_wit_13 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
   **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
@@ -190,7 +233,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (((Znth left dimensions_l 0) * (Znth (left + 1 ) dimensions_l 0) ) * (Znth (right + 1 ) dimensions_l 0) )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_13 :=
+Definition matrixChainMinCost_safety_wit_14 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
   **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
@@ -207,7 +250,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (right + 1 )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_14 :=
+Definition matrixChainMinCost_safety_wit_15 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
   **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
@@ -224,7 +267,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= ((Znth left dimensions_l 0) * (Znth (left + 1 ) dimensions_l 0) )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_15 :=
+Definition matrixChainMinCost_safety_wit_16 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
   **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
@@ -241,7 +284,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (left + 1 )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_16 :=
+Definition matrixChainMinCost_safety_wit_17 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
   **  ((( &( "best" ) )) # Int  |->_)
@@ -258,7 +301,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= ((Znth ((left * matrix_count ) + left ) cost_l 0) + (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_17 :=
+Definition matrixChainMinCost_safety_wit_18 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
   **  ((( &( "best" ) )) # Int  |->_)
@@ -275,7 +318,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (((left + 1 ) * matrix_count ) + right )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_18 :=
+Definition matrixChainMinCost_safety_wit_19 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
   **  ((( &( "best" ) )) # Int  |->_)
@@ -292,7 +335,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= ((left + 1 ) * matrix_count )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_19 :=
+Definition matrixChainMinCost_safety_wit_20 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
   **  ((( &( "best" ) )) # Int  |->_)
@@ -309,7 +352,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (left + 1 )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_20 :=
+Definition matrixChainMinCost_safety_wit_21 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   ((( &( "best" ) )) # Int  |->_)
   **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
@@ -326,7 +369,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= ((left * matrix_count ) + left )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_21 :=
+Definition matrixChainMinCost_safety_wit_22 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   ((( &( "best" ) )) # Int  |->_)
   **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
@@ -343,7 +386,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (left * matrix_count )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_22 :=
+Definition matrixChainMinCost_safety_wit_23 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
   **  ((( &( "best" ) )) # Int  |->_)
@@ -354,23 +397,6 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   **  ((( &( "left" ) )) # Int  |-> left)
   **  ((( &( "right" ) )) # Int  |-> right)
   **  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
-  **  (IntArray.undef_seg ( &( "cost" ) ) (matrix_count * matrix_count ) 64 )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition matrixChainMinCost_safety_wit_23 :=
-forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
-  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
-  **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
-  **  ((( &( "best" ) )) # Int  |->_)
-  **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
-  **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
-  **  ((( &( "width" ) )) # Int  |-> matrix_count)
-  **  ((( &( "chain_length" ) )) # Int  |-> chain_length)
-  **  ((( &( "left" ) )) # Int  |-> left)
-  **  ((( &( "right" ) )) # Int  |-> right)
   **  (IntArray.undef_seg ( &( "cost" ) ) (matrix_count * matrix_count ) 64 )
 |--
   “ (1 <= INT_MAX) ”
@@ -396,6 +422,23 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
 
 Definition matrixChainMinCost_safety_wit_25 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
+  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
+  **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
+  **  ((( &( "best" ) )) # Int  |->_)
+  **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
+  **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
+  **  ((( &( "width" ) )) # Int  |-> matrix_count)
+  **  ((( &( "chain_length" ) )) # Int  |-> chain_length)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
+  **  (IntArray.undef_seg ( &( "cost" ) ) (matrix_count * matrix_count ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition matrixChainMinCost_safety_wit_26 :=
+forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   ((( &( "split" ) )) # Int  |->_)
   **  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
   **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
@@ -412,7 +455,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (left + 1 )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_26 :=
+Definition matrixChainMinCost_safety_wit_27 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= ((left * matrix_count ) + left ))) (PreH11 : (((left * matrix_count ) + left ) < (matrix_count * matrix_count ))) (PreH12 : (0 <= (((left + 1 ) * matrix_count ) + right ))) (PreH13 : ((((left + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= left)) (PreH15 : (left < (matrix_count + 1 ))) (PreH16 : (0 <= (left + 1 ))) (PreH17 : ((left + 1 ) < (matrix_count + 1 ))) (PreH18 : (0 <= (right + 1 ))) (PreH19 : ((right + 1 ) < (matrix_count + 1 ))) (PreH20 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH21 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH22 : (0 <= (Znth ((left * matrix_count ) + left ) cost_l 0))) (PreH23 : ((Znth ((left * matrix_count ) + left ) cost_l 0) <= 7000000)) (PreH24 : (0 <= (Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH25 : ((Znth (((left + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH26 : (1 <= (Znth left dimensions_l 0))) (PreH27 : ((Znth left dimensions_l 0) <= 100)) (PreH28 : (1 <= (Znth (left + 1 ) dimensions_l 0))) (PreH29 : ((Znth (left + 1 ) dimensions_l 0) <= 100)) (PreH30 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH31 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH32 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH33 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH34 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH35 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH36 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH37 : (1 <= chain_length)) (PreH38 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   ((( &( "split" ) )) # Int  |->_)
   **  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
@@ -430,7 +473,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition matrixChainMinCost_safety_wit_27 :=
+Definition matrixChainMinCost_safety_wit_28 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : ((left + 1 ) <= split)) (PreH11 : (split < right)) (PreH12 : (0 <= ((left * matrix_count ) + split ))) (PreH13 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= (((split + 1 ) * matrix_count ) + right ))) (PreH15 : ((((split + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH16 : (0 <= left)) (PreH17 : (left < (matrix_count + 1 ))) (PreH18 : (0 <= (split + 1 ))) (PreH19 : ((split + 1 ) < (matrix_count + 1 ))) (PreH20 : (0 <= (right + 1 ))) (PreH21 : ((right + 1 ) < (matrix_count + 1 ))) (PreH22 : (0 <= best)) (PreH23 : (best <= 7000000)) (PreH24 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH25 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH26 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))) (PreH27 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)) (PreH28 : (0 <= (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH29 : ((Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH30 : (1 <= (Znth left dimensions_l 0))) (PreH31 : ((Znth left dimensions_l 0) <= 100)) (PreH32 : (1 <= (Znth (split + 1 ) dimensions_l 0))) (PreH33 : ((Znth (split + 1 ) dimensions_l 0) <= 100)) (PreH34 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH35 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH36 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH37 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH38 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH39 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH40 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH41 : (1 <= chain_length)) (PreH42 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
   (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
   **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
@@ -449,7 +492,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (((Znth ((left * matrix_count ) + split ) cost_l 0) + (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) ) + (((Znth left dimensions_l 0) * (Znth (split + 1 ) dimensions_l 0) ) * (Znth (right + 1 ) dimensions_l 0) ) )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_28 :=
+Definition matrixChainMinCost_safety_wit_29 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : ((left + 1 ) <= split)) (PreH11 : (split < right)) (PreH12 : (0 <= ((left * matrix_count ) + split ))) (PreH13 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= (((split + 1 ) * matrix_count ) + right ))) (PreH15 : ((((split + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH16 : (0 <= left)) (PreH17 : (left < (matrix_count + 1 ))) (PreH18 : (0 <= (split + 1 ))) (PreH19 : ((split + 1 ) < (matrix_count + 1 ))) (PreH20 : (0 <= (right + 1 ))) (PreH21 : ((right + 1 ) < (matrix_count + 1 ))) (PreH22 : (0 <= best)) (PreH23 : (best <= 7000000)) (PreH24 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH25 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH26 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))) (PreH27 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)) (PreH28 : (0 <= (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH29 : ((Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH30 : (1 <= (Znth left dimensions_l 0))) (PreH31 : ((Znth left dimensions_l 0) <= 100)) (PreH32 : (1 <= (Znth (split + 1 ) dimensions_l 0))) (PreH33 : ((Znth (split + 1 ) dimensions_l 0) <= 100)) (PreH34 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH35 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH36 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH37 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH38 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH39 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH40 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH41 : (1 <= chain_length)) (PreH42 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
   (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
   **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
@@ -468,7 +511,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (((Znth left dimensions_l 0) * (Znth (split + 1 ) dimensions_l 0) ) * (Znth (right + 1 ) dimensions_l 0) )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_29 :=
+Definition matrixChainMinCost_safety_wit_30 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : ((left + 1 ) <= split)) (PreH11 : (split < right)) (PreH12 : (0 <= ((left * matrix_count ) + split ))) (PreH13 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= (((split + 1 ) * matrix_count ) + right ))) (PreH15 : ((((split + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH16 : (0 <= left)) (PreH17 : (left < (matrix_count + 1 ))) (PreH18 : (0 <= (split + 1 ))) (PreH19 : ((split + 1 ) < (matrix_count + 1 ))) (PreH20 : (0 <= (right + 1 ))) (PreH21 : ((right + 1 ) < (matrix_count + 1 ))) (PreH22 : (0 <= best)) (PreH23 : (best <= 7000000)) (PreH24 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH25 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH26 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))) (PreH27 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)) (PreH28 : (0 <= (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH29 : ((Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH30 : (1 <= (Znth left dimensions_l 0))) (PreH31 : ((Znth left dimensions_l 0) <= 100)) (PreH32 : (1 <= (Znth (split + 1 ) dimensions_l 0))) (PreH33 : ((Znth (split + 1 ) dimensions_l 0) <= 100)) (PreH34 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH35 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH36 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH37 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH38 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH39 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH40 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH41 : (1 <= chain_length)) (PreH42 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
   (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
   **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
@@ -487,7 +530,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (right + 1 )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_30 :=
+Definition matrixChainMinCost_safety_wit_31 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : ((left + 1 ) <= split)) (PreH11 : (split < right)) (PreH12 : (0 <= ((left * matrix_count ) + split ))) (PreH13 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= (((split + 1 ) * matrix_count ) + right ))) (PreH15 : ((((split + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH16 : (0 <= left)) (PreH17 : (left < (matrix_count + 1 ))) (PreH18 : (0 <= (split + 1 ))) (PreH19 : ((split + 1 ) < (matrix_count + 1 ))) (PreH20 : (0 <= (right + 1 ))) (PreH21 : ((right + 1 ) < (matrix_count + 1 ))) (PreH22 : (0 <= best)) (PreH23 : (best <= 7000000)) (PreH24 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH25 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH26 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))) (PreH27 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)) (PreH28 : (0 <= (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH29 : ((Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH30 : (1 <= (Znth left dimensions_l 0))) (PreH31 : ((Znth left dimensions_l 0) <= 100)) (PreH32 : (1 <= (Znth (split + 1 ) dimensions_l 0))) (PreH33 : ((Znth (split + 1 ) dimensions_l 0) <= 100)) (PreH34 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH35 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH36 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH37 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH38 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH39 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH40 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH41 : (1 <= chain_length)) (PreH42 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
   (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
   **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
@@ -506,7 +549,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= ((Znth left dimensions_l 0) * (Znth (split + 1 ) dimensions_l 0) )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_31 :=
+Definition matrixChainMinCost_safety_wit_32 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : ((left + 1 ) <= split)) (PreH11 : (split < right)) (PreH12 : (0 <= ((left * matrix_count ) + split ))) (PreH13 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= (((split + 1 ) * matrix_count ) + right ))) (PreH15 : ((((split + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH16 : (0 <= left)) (PreH17 : (left < (matrix_count + 1 ))) (PreH18 : (0 <= (split + 1 ))) (PreH19 : ((split + 1 ) < (matrix_count + 1 ))) (PreH20 : (0 <= (right + 1 ))) (PreH21 : ((right + 1 ) < (matrix_count + 1 ))) (PreH22 : (0 <= best)) (PreH23 : (best <= 7000000)) (PreH24 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH25 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH26 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))) (PreH27 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)) (PreH28 : (0 <= (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH29 : ((Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH30 : (1 <= (Znth left dimensions_l 0))) (PreH31 : ((Znth left dimensions_l 0) <= 100)) (PreH32 : (1 <= (Znth (split + 1 ) dimensions_l 0))) (PreH33 : ((Znth (split + 1 ) dimensions_l 0) <= 100)) (PreH34 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH35 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH36 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH37 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH38 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH39 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH40 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH41 : (1 <= chain_length)) (PreH42 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
   (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
   **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
@@ -525,7 +568,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (split + 1 )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_32 :=
+Definition matrixChainMinCost_safety_wit_33 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : ((left + 1 ) <= split)) (PreH11 : (split < right)) (PreH12 : (0 <= ((left * matrix_count ) + split ))) (PreH13 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= (((split + 1 ) * matrix_count ) + right ))) (PreH15 : ((((split + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH16 : (0 <= left)) (PreH17 : (left < (matrix_count + 1 ))) (PreH18 : (0 <= (split + 1 ))) (PreH19 : ((split + 1 ) < (matrix_count + 1 ))) (PreH20 : (0 <= (right + 1 ))) (PreH21 : ((right + 1 ) < (matrix_count + 1 ))) (PreH22 : (0 <= best)) (PreH23 : (best <= 7000000)) (PreH24 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH25 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH26 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))) (PreH27 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)) (PreH28 : (0 <= (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH29 : ((Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH30 : (1 <= (Znth left dimensions_l 0))) (PreH31 : ((Znth left dimensions_l 0) <= 100)) (PreH32 : (1 <= (Znth (split + 1 ) dimensions_l 0))) (PreH33 : ((Znth (split + 1 ) dimensions_l 0) <= 100)) (PreH34 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH35 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH36 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH37 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH38 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH39 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH40 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH41 : (1 <= chain_length)) (PreH42 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
   (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
   **  ((( &( "candidate" ) )) # Int  |->_)
@@ -544,7 +587,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= ((Znth ((left * matrix_count ) + split ) cost_l 0) + (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_33 :=
+Definition matrixChainMinCost_safety_wit_34 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : ((left + 1 ) <= split)) (PreH11 : (split < right)) (PreH12 : (0 <= ((left * matrix_count ) + split ))) (PreH13 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= (((split + 1 ) * matrix_count ) + right ))) (PreH15 : ((((split + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH16 : (0 <= left)) (PreH17 : (left < (matrix_count + 1 ))) (PreH18 : (0 <= (split + 1 ))) (PreH19 : ((split + 1 ) < (matrix_count + 1 ))) (PreH20 : (0 <= (right + 1 ))) (PreH21 : ((right + 1 ) < (matrix_count + 1 ))) (PreH22 : (0 <= best)) (PreH23 : (best <= 7000000)) (PreH24 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH25 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH26 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))) (PreH27 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)) (PreH28 : (0 <= (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH29 : ((Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH30 : (1 <= (Znth left dimensions_l 0))) (PreH31 : ((Znth left dimensions_l 0) <= 100)) (PreH32 : (1 <= (Znth (split + 1 ) dimensions_l 0))) (PreH33 : ((Znth (split + 1 ) dimensions_l 0) <= 100)) (PreH34 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH35 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH36 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH37 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH38 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH39 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH40 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH41 : (1 <= chain_length)) (PreH42 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
   (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
   **  ((( &( "candidate" ) )) # Int  |->_)
@@ -563,7 +606,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (((split + 1 ) * matrix_count ) + right )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_34 :=
+Definition matrixChainMinCost_safety_wit_35 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : ((left + 1 ) <= split)) (PreH11 : (split < right)) (PreH12 : (0 <= ((left * matrix_count ) + split ))) (PreH13 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= (((split + 1 ) * matrix_count ) + right ))) (PreH15 : ((((split + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH16 : (0 <= left)) (PreH17 : (left < (matrix_count + 1 ))) (PreH18 : (0 <= (split + 1 ))) (PreH19 : ((split + 1 ) < (matrix_count + 1 ))) (PreH20 : (0 <= (right + 1 ))) (PreH21 : ((right + 1 ) < (matrix_count + 1 ))) (PreH22 : (0 <= best)) (PreH23 : (best <= 7000000)) (PreH24 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH25 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH26 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))) (PreH27 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)) (PreH28 : (0 <= (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH29 : ((Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH30 : (1 <= (Znth left dimensions_l 0))) (PreH31 : ((Znth left dimensions_l 0) <= 100)) (PreH32 : (1 <= (Znth (split + 1 ) dimensions_l 0))) (PreH33 : ((Znth (split + 1 ) dimensions_l 0) <= 100)) (PreH34 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH35 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH36 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH37 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH38 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH39 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH40 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH41 : (1 <= chain_length)) (PreH42 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
   (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
   **  ((( &( "candidate" ) )) # Int  |->_)
@@ -582,7 +625,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= ((split + 1 ) * matrix_count )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_35 :=
+Definition matrixChainMinCost_safety_wit_36 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : ((left + 1 ) <= split)) (PreH11 : (split < right)) (PreH12 : (0 <= ((left * matrix_count ) + split ))) (PreH13 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= (((split + 1 ) * matrix_count ) + right ))) (PreH15 : ((((split + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH16 : (0 <= left)) (PreH17 : (left < (matrix_count + 1 ))) (PreH18 : (0 <= (split + 1 ))) (PreH19 : ((split + 1 ) < (matrix_count + 1 ))) (PreH20 : (0 <= (right + 1 ))) (PreH21 : ((right + 1 ) < (matrix_count + 1 ))) (PreH22 : (0 <= best)) (PreH23 : (best <= 7000000)) (PreH24 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH25 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH26 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))) (PreH27 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)) (PreH28 : (0 <= (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH29 : ((Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH30 : (1 <= (Znth left dimensions_l 0))) (PreH31 : ((Znth left dimensions_l 0) <= 100)) (PreH32 : (1 <= (Znth (split + 1 ) dimensions_l 0))) (PreH33 : ((Znth (split + 1 ) dimensions_l 0) <= 100)) (PreH34 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH35 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH36 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH37 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH38 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH39 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH40 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH41 : (1 <= chain_length)) (PreH42 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
   (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
   **  ((( &( "candidate" ) )) # Int  |->_)
@@ -601,7 +644,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (split + 1 )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_36 :=
+Definition matrixChainMinCost_safety_wit_37 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : ((left + 1 ) <= split)) (PreH11 : (split < right)) (PreH12 : (0 <= ((left * matrix_count ) + split ))) (PreH13 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= (((split + 1 ) * matrix_count ) + right ))) (PreH15 : ((((split + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH16 : (0 <= left)) (PreH17 : (left < (matrix_count + 1 ))) (PreH18 : (0 <= (split + 1 ))) (PreH19 : ((split + 1 ) < (matrix_count + 1 ))) (PreH20 : (0 <= (right + 1 ))) (PreH21 : ((right + 1 ) < (matrix_count + 1 ))) (PreH22 : (0 <= best)) (PreH23 : (best <= 7000000)) (PreH24 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH25 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH26 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))) (PreH27 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)) (PreH28 : (0 <= (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH29 : ((Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH30 : (1 <= (Znth left dimensions_l 0))) (PreH31 : ((Znth left dimensions_l 0) <= 100)) (PreH32 : (1 <= (Znth (split + 1 ) dimensions_l 0))) (PreH33 : ((Znth (split + 1 ) dimensions_l 0) <= 100)) (PreH34 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH35 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH36 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH37 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH38 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH39 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH40 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH41 : (1 <= chain_length)) (PreH42 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
   ((( &( "candidate" ) )) # Int  |->_)
   **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
@@ -620,7 +663,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= ((left * matrix_count ) + split )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_37 :=
+Definition matrixChainMinCost_safety_wit_38 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : ((left + 1 ) <= split)) (PreH11 : (split < right)) (PreH12 : (0 <= ((left * matrix_count ) + split ))) (PreH13 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= (((split + 1 ) * matrix_count ) + right ))) (PreH15 : ((((split + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH16 : (0 <= left)) (PreH17 : (left < (matrix_count + 1 ))) (PreH18 : (0 <= (split + 1 ))) (PreH19 : ((split + 1 ) < (matrix_count + 1 ))) (PreH20 : (0 <= (right + 1 ))) (PreH21 : ((right + 1 ) < (matrix_count + 1 ))) (PreH22 : (0 <= best)) (PreH23 : (best <= 7000000)) (PreH24 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH25 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH26 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))) (PreH27 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)) (PreH28 : (0 <= (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH29 : ((Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH30 : (1 <= (Znth left dimensions_l 0))) (PreH31 : ((Znth left dimensions_l 0) <= 100)) (PreH32 : (1 <= (Znth (split + 1 ) dimensions_l 0))) (PreH33 : ((Znth (split + 1 ) dimensions_l 0) <= 100)) (PreH34 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH35 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH36 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH37 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH38 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH39 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH40 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH41 : (1 <= chain_length)) (PreH42 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
   ((( &( "candidate" ) )) # Int  |->_)
   **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
@@ -639,7 +682,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (left * matrix_count )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_38 :=
+Definition matrixChainMinCost_safety_wit_39 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : ((left + 1 ) <= split)) (PreH11 : (split < right)) (PreH12 : (0 <= ((left * matrix_count ) + split ))) (PreH13 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= (((split + 1 ) * matrix_count ) + right ))) (PreH15 : ((((split + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH16 : (0 <= left)) (PreH17 : (left < (matrix_count + 1 ))) (PreH18 : (0 <= (split + 1 ))) (PreH19 : ((split + 1 ) < (matrix_count + 1 ))) (PreH20 : (0 <= (right + 1 ))) (PreH21 : ((right + 1 ) < (matrix_count + 1 ))) (PreH22 : (0 <= best)) (PreH23 : (best <= 7000000)) (PreH24 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH25 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH26 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))) (PreH27 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)) (PreH28 : (0 <= (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH29 : ((Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH30 : (1 <= (Znth left dimensions_l 0))) (PreH31 : ((Znth left dimensions_l 0) <= 100)) (PreH32 : (1 <= (Znth (split + 1 ) dimensions_l 0))) (PreH33 : ((Znth (split + 1 ) dimensions_l 0) <= 100)) (PreH34 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH35 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH36 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH37 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH38 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH39 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH40 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH41 : (1 <= chain_length)) (PreH42 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
   (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
   **  ((( &( "candidate" ) )) # Int  |->_)
@@ -652,25 +695,6 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   **  ((( &( "split" ) )) # Int  |-> split)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
-  **  (IntArray.undef_seg ( &( "cost" ) ) (matrix_count * matrix_count ) 64 )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition matrixChainMinCost_safety_wit_39 :=
-forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : ((left + 1 ) <= split)) (PreH11 : (split < right)) (PreH12 : (0 <= ((left * matrix_count ) + split ))) (PreH13 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= (((split + 1 ) * matrix_count ) + right ))) (PreH15 : ((((split + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH16 : (0 <= left)) (PreH17 : (left < (matrix_count + 1 ))) (PreH18 : (0 <= (split + 1 ))) (PreH19 : ((split + 1 ) < (matrix_count + 1 ))) (PreH20 : (0 <= (right + 1 ))) (PreH21 : ((right + 1 ) < (matrix_count + 1 ))) (PreH22 : (0 <= best)) (PreH23 : (best <= 7000000)) (PreH24 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH25 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH26 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))) (PreH27 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)) (PreH28 : (0 <= (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH29 : ((Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH30 : (1 <= (Znth left dimensions_l 0))) (PreH31 : ((Znth left dimensions_l 0) <= 100)) (PreH32 : (1 <= (Znth (split + 1 ) dimensions_l 0))) (PreH33 : ((Znth (split + 1 ) dimensions_l 0) <= 100)) (PreH34 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH35 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH36 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH37 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH38 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH39 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH40 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH41 : (1 <= chain_length)) (PreH42 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
-  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
-  **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
-  **  ((( &( "candidate" ) )) # Int  |->_)
-  **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
-  **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
-  **  ((( &( "width" ) )) # Int  |-> matrix_count)
-  **  ((( &( "chain_length" ) )) # Int  |-> chain_length)
-  **  ((( &( "left" ) )) # Int  |-> left)
-  **  ((( &( "right" ) )) # Int  |-> right)
-  **  ((( &( "split" ) )) # Int  |-> split)
-  **  ((( &( "best" ) )) # Int  |-> best)
   **  (IntArray.undef_seg ( &( "cost" ) ) (matrix_count * matrix_count ) 64 )
 |--
   “ (1 <= INT_MAX) ”
@@ -697,6 +721,25 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
 .
 
 Definition matrixChainMinCost_safety_wit_41 :=
+forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : ((left + 1 ) <= split)) (PreH11 : (split < right)) (PreH12 : (0 <= ((left * matrix_count ) + split ))) (PreH13 : (((left * matrix_count ) + split ) < (matrix_count * matrix_count ))) (PreH14 : (0 <= (((split + 1 ) * matrix_count ) + right ))) (PreH15 : ((((split + 1 ) * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH16 : (0 <= left)) (PreH17 : (left < (matrix_count + 1 ))) (PreH18 : (0 <= (split + 1 ))) (PreH19 : ((split + 1 ) < (matrix_count + 1 ))) (PreH20 : (0 <= (right + 1 ))) (PreH21 : ((right + 1 ) < (matrix_count + 1 ))) (PreH22 : (0 <= best)) (PreH23 : (best <= 7000000)) (PreH24 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH25 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH26 : (0 <= (Znth ((left * matrix_count ) + split ) cost_l 0))) (PreH27 : ((Znth ((left * matrix_count ) + split ) cost_l 0) <= 7000000)) (PreH28 : (0 <= (Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0))) (PreH29 : ((Znth (((split + 1 ) * matrix_count ) + right ) cost_l 0) <= 7000000)) (PreH30 : (1 <= (Znth left dimensions_l 0))) (PreH31 : ((Znth left dimensions_l 0) <= 100)) (PreH32 : (1 <= (Znth (split + 1 ) dimensions_l 0))) (PreH33 : ((Znth (split + 1 ) dimensions_l 0) <= 100)) (PreH34 : (1 <= (Znth (right + 1 ) dimensions_l 0))) (PreH35 : ((Znth (right + 1 ) dimensions_l 0) <= 100)) (PreH36 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH37 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH38 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH39 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH40 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH41 : (1 <= chain_length)) (PreH42 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
+  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
+  **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
+  **  ((( &( "candidate" ) )) # Int  |->_)
+  **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
+  **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
+  **  ((( &( "width" ) )) # Int  |-> matrix_count)
+  **  ((( &( "chain_length" ) )) # Int  |-> chain_length)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
+  **  ((( &( "split" ) )) # Int  |-> split)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  (IntArray.undef_seg ( &( "cost" ) ) (matrix_count * matrix_count ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition matrixChainMinCost_safety_wit_42 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z) (candidate: Z)  (PreH1 : (candidate < best)) (PreH2 : (1 <= matrix_count)) (PreH3 : (matrix_count <= 8)) (PreH4 : (2 <= chain_length)) (PreH5 : (chain_length <= matrix_count)) (PreH6 : (0 <= left)) (PreH7 : ((left + chain_length ) <= matrix_count)) (PreH8 : (right = ((left + chain_length ) - 1 ))) (PreH9 : (left < right)) (PreH10 : (right < matrix_count)) (PreH11 : ((left + 1 ) <= split)) (PreH12 : (split < right)) (PreH13 : (0 <= best)) (PreH14 : (best <= 7000000)) (PreH15 : (0 <= candidate)) (PreH16 : (candidate <= 7000000)) (PreH17 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH18 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH19 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH20 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH21 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH22 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH23 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH24 : (MatrixChainSplitCandidate dimensions_l cost_l matrix_count left right split candidate )) (PreH25 : (1 <= chain_length)) (PreH26 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
   ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
   **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
@@ -714,7 +757,25 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (split + 1 )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_42 :=
+Definition matrixChainMinCost_safety_wit_43 :=
+forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z) (candidate: Z)  (PreH1 : (candidate < best)) (PreH2 : (1 <= matrix_count)) (PreH3 : (matrix_count <= 8)) (PreH4 : (2 <= chain_length)) (PreH5 : (chain_length <= matrix_count)) (PreH6 : (0 <= left)) (PreH7 : ((left + chain_length ) <= matrix_count)) (PreH8 : (right = ((left + chain_length ) - 1 ))) (PreH9 : (left < right)) (PreH10 : (right < matrix_count)) (PreH11 : ((left + 1 ) <= split)) (PreH12 : (split < right)) (PreH13 : (0 <= best)) (PreH14 : (best <= 7000000)) (PreH15 : (0 <= candidate)) (PreH16 : (candidate <= 7000000)) (PreH17 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH18 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH19 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH20 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH21 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH22 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH23 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH24 : (MatrixChainSplitCandidate dimensions_l cost_l matrix_count left right split candidate )) (PreH25 : (1 <= chain_length)) (PreH26 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
+  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
+  **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
+  **  ((( &( "width" ) )) # Int  |-> matrix_count)
+  **  ((( &( "chain_length" ) )) # Int  |-> chain_length)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
+  **  ((( &( "split" ) )) # Int  |-> split)
+  **  ((( &( "best" ) )) # Int  |-> candidate)
+  **  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
+  **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
+  **  (IntArray.undef_seg ( &( "cost" ) ) (matrix_count * matrix_count ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition matrixChainMinCost_safety_wit_44 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z) (candidate: Z)  (PreH1 : (candidate >= best)) (PreH2 : (1 <= matrix_count)) (PreH3 : (matrix_count <= 8)) (PreH4 : (2 <= chain_length)) (PreH5 : (chain_length <= matrix_count)) (PreH6 : (0 <= left)) (PreH7 : ((left + chain_length ) <= matrix_count)) (PreH8 : (right = ((left + chain_length ) - 1 ))) (PreH9 : (left < right)) (PreH10 : (right < matrix_count)) (PreH11 : ((left + 1 ) <= split)) (PreH12 : (split < right)) (PreH13 : (0 <= best)) (PreH14 : (best <= 7000000)) (PreH15 : (0 <= candidate)) (PreH16 : (candidate <= 7000000)) (PreH17 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH18 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH19 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH20 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH21 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH22 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH23 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH24 : (MatrixChainSplitCandidate dimensions_l cost_l matrix_count left right split candidate )) (PreH25 : (1 <= chain_length)) (PreH26 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
   ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
   **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
@@ -732,7 +793,25 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (split + 1 )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_43 :=
+Definition matrixChainMinCost_safety_wit_45 :=
+forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (split: Z) (best: Z) (candidate: Z)  (PreH1 : (candidate >= best)) (PreH2 : (1 <= matrix_count)) (PreH3 : (matrix_count <= 8)) (PreH4 : (2 <= chain_length)) (PreH5 : (chain_length <= matrix_count)) (PreH6 : (0 <= left)) (PreH7 : ((left + chain_length ) <= matrix_count)) (PreH8 : (right = ((left + chain_length ) - 1 ))) (PreH9 : (left < right)) (PreH10 : (right < matrix_count)) (PreH11 : ((left + 1 ) <= split)) (PreH12 : (split < right)) (PreH13 : (0 <= best)) (PreH14 : (best <= 7000000)) (PreH15 : (0 <= candidate)) (PreH16 : (candidate <= 7000000)) (PreH17 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH18 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH19 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH20 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH21 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH22 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH23 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH24 : (MatrixChainSplitCandidate dimensions_l cost_l matrix_count left right split candidate )) (PreH25 : (1 <= chain_length)) (PreH26 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best )),
+  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
+  **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
+  **  ((( &( "width" ) )) # Int  |-> matrix_count)
+  **  ((( &( "chain_length" ) )) # Int  |-> chain_length)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
+  **  ((( &( "split" ) )) # Int  |-> split)
+  **  ((( &( "best" ) )) # Int  |-> best)
+  **  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
+  **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
+  **  (IntArray.undef_seg ( &( "cost" ) ) (matrix_count * matrix_count ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition matrixChainMinCost_safety_wit_46 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= best)) (PreH11 : (best <= 7000000)) (PreH12 : (0 <= ((left * matrix_count ) + right ))) (PreH13 : (((left * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH15 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH16 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH17 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH18 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH19 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH20 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH21 : (1 <= chain_length)) (PreH22 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left right best )) (PreH23 : (MatrixChainIntervalMinimum dimensions_l left right best )),
   ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
   **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
@@ -749,7 +828,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= ((left * matrix_count ) + right )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_44 :=
+Definition matrixChainMinCost_safety_wit_47 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= best)) (PreH11 : (best <= 7000000)) (PreH12 : (0 <= ((left * matrix_count ) + right ))) (PreH13 : (((left * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH15 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH16 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH17 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH18 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH19 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH20 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH21 : (1 <= chain_length)) (PreH22 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left right best )) (PreH23 : (MatrixChainIntervalMinimum dimensions_l left right best )),
   ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
   **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
@@ -766,7 +845,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (left * matrix_count )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_45 :=
+Definition matrixChainMinCost_safety_wit_48 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= best)) (PreH11 : (best <= 7000000)) (PreH12 : (0 <= ((left * matrix_count ) + right ))) (PreH13 : (((left * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH15 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH16 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH17 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH18 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH19 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH20 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH21 : (1 <= chain_length)) (PreH22 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left right best )) (PreH23 : (MatrixChainIntervalMinimum dimensions_l left right best )),
   (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) ((@replace_Znth Z) (((left * matrix_count ) + right )) (best) (cost_l)) )
   **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
@@ -781,7 +860,22 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (left + 1 )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_46 :=
+Definition matrixChainMinCost_safety_wit_49 :=
+forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z) (right: Z) (best: Z)  (PreH1 : (1 <= matrix_count)) (PreH2 : (matrix_count <= 8)) (PreH3 : (2 <= chain_length)) (PreH4 : (chain_length <= matrix_count)) (PreH5 : (0 <= left)) (PreH6 : ((left + chain_length ) <= matrix_count)) (PreH7 : (right = ((left + chain_length ) - 1 ))) (PreH8 : (left < right)) (PreH9 : (right < matrix_count)) (PreH10 : (0 <= best)) (PreH11 : (best <= 7000000)) (PreH12 : (0 <= ((left * matrix_count ) + right ))) (PreH13 : (((left * matrix_count ) + right ) < (matrix_count * matrix_count ))) (PreH14 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH15 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH16 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH17 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH18 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH19 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH20 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH21 : (1 <= chain_length)) (PreH22 : (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left right best )) (PreH23 : (MatrixChainIntervalMinimum dimensions_l left right best )),
+  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) ((@replace_Znth Z) (((left * matrix_count ) + right )) (best) (cost_l)) )
+  **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
+  **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
+  **  ((( &( "width" ) )) # Int  |-> matrix_count)
+  **  ((( &( "chain_length" ) )) # Int  |-> chain_length)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
+  **  (IntArray.undef_seg ( &( "cost" ) ) (matrix_count * matrix_count ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition matrixChainMinCost_safety_wit_50 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z)  (PreH1 : ((left + chain_length ) > matrix_count)) (PreH2 : (1 <= matrix_count)) (PreH3 : (matrix_count <= 8)) (PreH4 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH5 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH6 : (2 <= chain_length)) (PreH7 : (chain_length <= matrix_count)) (PreH8 : (0 <= left)) (PreH9 : (left <= ((matrix_count - chain_length ) + 1 ))) (PreH10 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH11 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH12 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH13 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH14 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH15 : (1 <= chain_length)) (PreH16 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
   ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
   **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
@@ -795,7 +889,21 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (chain_length + 1 )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_47 :=
+Definition matrixChainMinCost_safety_wit_51 :=
+forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z) (left: Z)  (PreH1 : ((left + chain_length ) > matrix_count)) (PreH2 : (1 <= matrix_count)) (PreH3 : (matrix_count <= 8)) (PreH4 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH5 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH6 : (2 <= chain_length)) (PreH7 : (chain_length <= matrix_count)) (PreH8 : (0 <= left)) (PreH9 : (left <= ((matrix_count - chain_length ) + 1 ))) (PreH10 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH11 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH12 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH13 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH14 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH15 : (1 <= chain_length)) (PreH16 : (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left )),
+  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
+  **  ((( &( "matrix_count" ) )) # Int  |-> matrix_count)
+  **  ((( &( "width" ) )) # Int  |-> matrix_count)
+  **  ((( &( "chain_length" ) )) # Int  |-> chain_length)
+  **  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )
+  **  (IntArray.full ( &( "cost" ) ) (matrix_count * matrix_count ) cost_l )
+  **  (IntArray.undef_seg ( &( "cost" ) ) (matrix_count * matrix_count ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition matrixChainMinCost_safety_wit_52 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z)  (PreH1 : (chain_length > matrix_count)) (PreH2 : (1 <= matrix_count)) (PreH3 : (matrix_count <= 8)) (PreH4 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH5 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH6 : (2 <= chain_length)) (PreH7 : (chain_length <= (matrix_count + 1 ))) (PreH8 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH9 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH10 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH11 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH12 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH13 : (1 <= chain_length)) (PreH14 : (MatrixChainLengthsComplete dimensions_l cost_l matrix_count chain_length )),
   ((( &( "result" ) )) # Int  |->_)
   **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
@@ -809,7 +917,7 @@ forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@li
   &&  “ ((INT_MIN) <= (matrix_count - 1 )) ”
 .
 
-Definition matrixChainMinCost_safety_wit_48 :=
+Definition matrixChainMinCost_safety_wit_53 :=
 forall (dimensions_l: (@list Z)) (dimensions: Z) (matrix_count: Z) (cost_l: (@list Z)) (chain_length: Z)  (PreH1 : (chain_length > matrix_count)) (PreH2 : (1 <= matrix_count)) (PreH3 : (matrix_count <= 8)) (PreH4 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH5 : (((@Zlength Z) (cost_l)) = (matrix_count * matrix_count ))) (PreH6 : (2 <= chain_length)) (PreH7 : (chain_length <= (matrix_count + 1 ))) (PreH8 : (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 ))) (PreH9 : ((@Forall Z) (Z.le (1)) dimensions_l )) (PreH10 : ((@Forall Z) (Z.ge (100)) dimensions_l )) (PreH11 : ((@Forall Z) (Z.le (0)) cost_l )) (PreH12 : ((@Forall Z) (Z.ge (7000000)) cost_l )) (PreH13 : (1 <= chain_length)) (PreH14 : (MatrixChainLengthsComplete dimensions_l cost_l matrix_count chain_length )),
   ((( &( "result" ) )) # Int  |->_)
   **  ((( &( "dimensions" ) )) # Ptr  |-> dimensions)
@@ -2335,6 +2443,11 @@ Axiom proof_of_matrixChainMinCost_safety_wit_45 : matrixChainMinCost_safety_wit_
 Axiom proof_of_matrixChainMinCost_safety_wit_46 : matrixChainMinCost_safety_wit_46.
 Axiom proof_of_matrixChainMinCost_safety_wit_47 : matrixChainMinCost_safety_wit_47.
 Axiom proof_of_matrixChainMinCost_safety_wit_48 : matrixChainMinCost_safety_wit_48.
+Axiom proof_of_matrixChainMinCost_safety_wit_49 : matrixChainMinCost_safety_wit_49.
+Axiom proof_of_matrixChainMinCost_safety_wit_50 : matrixChainMinCost_safety_wit_50.
+Axiom proof_of_matrixChainMinCost_safety_wit_51 : matrixChainMinCost_safety_wit_51.
+Axiom proof_of_matrixChainMinCost_safety_wit_52 : matrixChainMinCost_safety_wit_52.
+Axiom proof_of_matrixChainMinCost_safety_wit_53 : matrixChainMinCost_safety_wit_53.
 Axiom proof_of_matrixChainMinCost_entail_wit_1 : matrixChainMinCost_entail_wit_1.
 Axiom proof_of_matrixChainMinCost_entail_wit_2 : matrixChainMinCost_entail_wit_2.
 Axiom proof_of_matrixChainMinCost_entail_wit_3 : matrixChainMinCost_entail_wit_3.

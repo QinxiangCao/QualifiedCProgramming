@@ -1,0 +1,23 @@
+{
+  "schema": "qcp-afp-lock/v1",
+  "isabelle_version": "2025-2",
+  "afp_version": "2025-2",
+  "snapshot": "2026-07-15",
+  "archive": {
+    "url": "https://isa-afp.org/release/afp-2026-07-15.tar.gz",
+    "file_name": "afp-2026-07-15.tar.gz",
+    "size": 102733410,
+    "sha256": "930b82c1f99dc1ff85477f4f5005d3b8456b783eecdbb12bd98a7b0b23a48b7d"
+  },
+  "required_sessions": [
+    "Word_Lib",
+    "IEEE_Floating_Point"
+  ],
+  "files": {
+    "etc/version": "64c0f03e7a939f4991d195d06cc8c025df85725e3372eb362da2c09e7c649286",
+    "thys/IEEE_Floating_Point/IEEE.thy": "c8623b76dcc723a7893b4442e365a1670f91784141420d8c18d7de77b781b934",
+    "thys/IEEE_Floating_Point/IEEE_Properties.thy": "a0f6d5ed68dfbd28f1d4c1ccc31b9d96bb017e6c8bef63a726132d62c77f5c69",
+    "thys/IEEE_Floating_Point/ROOT": "acb118cc683a6473a1c08340b7eefa27a0d49b9fade790b8102ad13cc5447f59",
+    "thys/ROOTS": "70966cd6f52671d71fbc6ae21e2e95f9718723c5a434ef3c25f4c7ce97960e5c"
+  }
+}

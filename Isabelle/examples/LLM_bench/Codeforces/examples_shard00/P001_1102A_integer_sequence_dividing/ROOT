@@ -1,0 +1,4 @@
+session QCP_P001_1102A_integer_sequence_dividing = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "SumLib" "MaxMinLib" "AUXLib" "HOL"
+  theories P001_1102A_integer_sequence_dividing_goal P001_1102A_integer_sequence_dividing_proof_auto P001_1102A_integer_sequence_dividing_proof_manual P001_1102A_integer_sequence_dividing_goal_check

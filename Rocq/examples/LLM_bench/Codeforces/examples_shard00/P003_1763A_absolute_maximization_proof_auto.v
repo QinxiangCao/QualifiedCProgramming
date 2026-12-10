@@ -19,6 +19,9 @@ Proof. Admitted.
 Lemma proof_of_solver_safety_wit_5 : solver_safety_wit_5.
 Proof. Admitted.
 
+Lemma proof_of_solver_safety_wit_6 : solver_safety_wit_6.
+Proof. Admitted.
+
 Lemma proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1.
 Proof. Admitted.
 

@@ -134,6 +134,24 @@ forall (PreH1 : (p < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Z
 
 noncomputable def minimal_representation_safety_wit_4 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (p : Int) ,
+forall (PreH1 : (p < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((0 : Int) <= best)) (PreH6 : (best < n)) (PreH7 : ((0 : Int) <= p)) (PreH8 : (p <= n)) (PreH9 : (MRFirstMinimalRotationAt l best)) ,
+  (intArray.seg ( &( "b" ) ) n ((n + p) + 1) (((@sublist Int) ((0 : Int)) (p) (l)) ++ ((Znth p l (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "b" ) ) ((n + p) + 1) (2 * n))
+  ** (intArray.full a n l)
+  ** (intArray.seg ( &( "b" ) ) (0 : Int) (p + 1) (((@sublist Int) ((0 : Int)) (p) (l)) ++ ((Znth p l (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "b" ) ) (p + 1) n)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** (intArray.undef_seg ( &( "b" ) ) (2 * n) 2000)
+  ** (intArray.undef_full out n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def minimal_representation_safety_wit_5 : Prop :=
+  forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (p : Int) ,
 forall (PreH1 : (p >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((0 : Int) <= best)) (PreH6 : (best < n)) (PreH7 : ((0 : Int) <= p)) (PreH8 : (p <= n)) (PreH9 : (MRFirstMinimalRotationAt l best)) ,
   ((( &( "i" ) )) # Int |->_)
   ** ((( &( "a" ) )) # Ptr |-> (a))
@@ -151,7 +169,7 @@ forall (PreH1 : (p >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def minimal_representation_safety_wit_5 : Prop :=
+noncomputable def minimal_representation_safety_wit_6 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (p : Int) ,
 forall (PreH1 : (p >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((0 : Int) <= best)) (PreH6 : (best < n)) (PreH7 : ((0 : Int) <= p)) (PreH8 : (p <= n)) (PreH9 : (MRFirstMinimalRotationAt l best)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -171,7 +189,7 @@ forall (PreH1 : (p >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def minimal_representation_safety_wit_6 : Prop :=
+noncomputable def minimal_representation_safety_wit_7 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (p : Int) ,
 forall (PreH1 : (p >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((0 : Int) <= best)) (PreH6 : (best < n)) (PreH7 : ((0 : Int) <= p)) (PreH8 : (p <= n)) (PreH9 : (MRFirstMinimalRotationAt l best)) ,
   ((( &( "k" ) )) # Int |->_)
@@ -192,7 +210,7 @@ forall (PreH1 : (p >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def minimal_representation_safety_wit_7 : Prop :=
+noncomputable def minimal_representation_safety_wit_8 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((0 : Int) <= best)) (PreH6 : (best < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < (2 * n))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < (2 * n))) (PreH11 : (i ≠ j)) (PreH12 : (i < n)) (PreH13 : ((0 : Int) <= k)) (PreH14 : (k < n)) (PreH15 : (MRFirstMinimalRotationAt l best)) (PreH16 : (MRCandidateState l best i j)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -209,7 +227,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@
 |--
   “ False ”
 
-noncomputable def minimal_representation_safety_wit_8 : Prop :=
+noncomputable def minimal_representation_safety_wit_9 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : ((0 : Int) <= best)) (PreH7 : (best < n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < (2 * n))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < (2 * n))) (PreH12 : (i ≠ j)) (PreH13 : (j < n)) (PreH14 : ((0 : Int) <= k)) (PreH15 : (k < n)) (PreH16 : (MRFirstMinimalRotationAt l best)) (PreH17 : (MRCandidateState l best i j)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -226,7 +244,7 @@ forall (PreH1 : (j >= n)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 10
 |--
   “ False ”
 
-noncomputable def minimal_representation_safety_wit_9 : Prop :=
+noncomputable def minimal_representation_safety_wit_10 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : ((0 : Int) <= best)) (PreH7 : (best < n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < (2 * n))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < (2 * n))) (PreH12 : (i ≠ j)) (PreH13 : (i < n)) (PreH14 : ((0 : Int) <= k)) (PreH15 : (k < n)) (PreH16 : (MRFirstMinimalRotationAt l best)) (PreH17 : (MRCandidateState l best i j)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -244,7 +262,7 @@ forall (PreH1 : (j < n)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def minimal_representation_safety_wit_10 : Prop :=
+noncomputable def minimal_representation_safety_wit_11 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : ((0 : Int) <= best)) (PreH7 : (best < n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < (2 * n))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < (2 * n))) (PreH12 : (i ≠ j)) (PreH13 : (j < n)) (PreH14 : ((0 : Int) <= k)) (PreH15 : (k < n)) (PreH16 : (MRFirstMinimalRotationAt l best)) (PreH17 : (MRCandidateState l best i j)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -262,7 +280,7 @@ forall (PreH1 : (j < n)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def minimal_representation_safety_wit_11 : Prop :=
+noncomputable def minimal_representation_safety_wit_12 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((0 : Int) <= best)) (PreH6 : (best < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < n)) (PreH11 : (i ≠ j)) (PreH12 : ((0 : Int) <= k)) (PreH13 : (k <= n)) (PreH14 : (MRFirstMinimalRotationAt l best)) (PreH15 : (MRCandidateState l best i j)) (PreH16 : (MRRotationPrefixEq l i j k)) ,
   (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
@@ -280,7 +298,7 @@ forall (PreH1 : (k < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Z
   “ ((j + k) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + k)) ”
 
-noncomputable def minimal_representation_safety_wit_12 : Prop :=
+noncomputable def minimal_representation_safety_wit_13 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((0 : Int) <= best)) (PreH6 : (best < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < n)) (PreH11 : (i ≠ j)) (PreH12 : ((0 : Int) <= k)) (PreH13 : (k <= n)) (PreH14 : (MRFirstMinimalRotationAt l best)) (PreH15 : (MRCandidateState l best i j)) (PreH16 : (MRRotationPrefixEq l i j k)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -298,7 +316,7 @@ forall (PreH1 : (k < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Z
   “ ((i + k) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + k)) ”
 
-noncomputable def minimal_representation_safety_wit_13 : Prop :=
+noncomputable def minimal_representation_safety_wit_14 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : ((Znth (i + k) (l ++ l) (0 : Int)) = (Znth (j + k) (l ++ l) (0 : Int)))) (PreH2 : (k < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : ((0 : Int) <= best)) (PreH7 : (best < n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < n)) (PreH12 : (i ≠ j)) (PreH13 : ((0 : Int) <= k)) (PreH14 : (k <= n)) (PreH15 : (MRFirstMinimalRotationAt l best)) (PreH16 : (MRCandidateState l best i j)) (PreH17 : (MRRotationPrefixEq l i j k)) ,
   (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
@@ -316,7 +334,25 @@ forall (PreH1 : ((Znth (i + k) (l ++ l) (0 : Int)) = (Znth (j + k) (l ++ l) (0 :
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def minimal_representation_safety_wit_14 : Prop :=
+noncomputable def minimal_representation_safety_wit_15 : Prop :=
+  forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : ((Znth (i + k) (l ++ l) (0 : Int)) = (Znth (j + k) (l ++ l) (0 : Int)))) (PreH2 : (k < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : ((0 : Int) <= best)) (PreH7 : (best < n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < n)) (PreH12 : (i ≠ j)) (PreH13 : ((0 : Int) <= k)) (PreH14 : (k <= n)) (PreH15 : (MRFirstMinimalRotationAt l best)) (PreH16 : (MRCandidateState l best i j)) (PreH17 : (MRRotationPrefixEq l i j k)) ,
+  (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.full a n l)
+  ** (intArray.undef_seg ( &( "b" ) ) (2 * n) 2000)
+  ** (intArray.undef_full out n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def minimal_representation_safety_wit_16 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k ≠ n)) (PreH2 : (k >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (((@Zlength Int) (l)) = n)) (PreH6 : ((0 : Int) <= best)) (PreH7 : (best < n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < n)) (PreH12 : (i ≠ j)) (PreH13 : ((0 : Int) <= k)) (PreH14 : (k <= n)) (PreH15 : (MRFirstMinimalRotationAt l best)) (PreH16 : (MRCandidateState l best i j)) (PreH17 : (MRRotationPrefixEq l i j k)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -333,7 +369,7 @@ forall (PreH1 : (k ≠ n)) (PreH2 : (k >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 
 |--
   “ False ”
 
-noncomputable def minimal_representation_safety_wit_15 : Prop :=
+noncomputable def minimal_representation_safety_wit_17 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k = n)) (PreH2 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : ((0 : Int) <= best)) (PreH8 : (best < n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < n)) (PreH13 : (i ≠ j)) (PreH14 : ((0 : Int) <= k)) (PreH15 : (k <= n)) (PreH16 : (MRFirstMinimalRotationAt l best)) (PreH17 : (MRCandidateState l best i j)) (PreH18 : (MRRotationPrefixEq l i j k)) ,
   (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
@@ -350,7 +386,7 @@ forall (PreH1 : (k = n)) (PreH2 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (
 |--
   “ False ”
 
-noncomputable def minimal_representation_safety_wit_16 : Prop :=
+noncomputable def minimal_representation_safety_wit_18 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k ≠ n)) (PreH2 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : ((0 : Int) <= best)) (PreH8 : (best < n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < n)) (PreH13 : (i ≠ j)) (PreH14 : ((0 : Int) <= k)) (PreH15 : (k <= n)) (PreH16 : (MRFirstMinimalRotationAt l best)) (PreH17 : (MRCandidateState l best i j)) (PreH18 : (MRRotationPrefixEq l i j k)) ,
   (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
@@ -368,45 +404,9 @@ forall (PreH1 : (k ≠ n)) (PreH2 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth
   “ ((j + k) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + k)) ”
 
-noncomputable def minimal_representation_safety_wit_17 : Prop :=
-  forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
-forall (PreH1 : (k ≠ n)) (PreH2 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : ((0 : Int) <= best)) (PreH8 : (best < n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < n)) (PreH13 : (i ≠ j)) (PreH14 : ((0 : Int) <= k)) (PreH15 : (k <= n)) (PreH16 : (MRFirstMinimalRotationAt l best)) (PreH17 : (MRCandidateState l best i j)) (PreH18 : (MRRotationPrefixEq l i j k)) ,
-  (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "out" ) )) # Ptr |-> (out))
-  ** ((( &( "p" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** (intArray.full a n l)
-  ** (intArray.undef_seg ( &( "b" ) ) (2 * n) 2000)
-  ** (intArray.undef_full out n)
-|--
-  “ ((i + k) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (i + k)) ”
-
-noncomputable def minimal_representation_safety_wit_18 : Prop :=
-  forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
-forall (PreH1 : ((Znth (i + k) (l ++ l) (0 : Int)) > (Znth (j + k) (l ++ l) (0 : Int)))) (PreH2 : (k ≠ n)) (PreH3 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (((@Zlength Int) (l)) = n)) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best < n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < n)) (PreH14 : (i ≠ j)) (PreH15 : ((0 : Int) <= k)) (PreH16 : (k <= n)) (PreH17 : (MRFirstMinimalRotationAt l best)) (PreH18 : (MRCandidateState l best i j)) (PreH19 : (MRRotationPrefixEq l i j k)) ,
-  (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "out" ) )) # Ptr |-> (out))
-  ** ((( &( "p" ) )) # Int |-> (n))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "k" ) )) # Int |-> (k))
-  ** (intArray.full a n l)
-  ** (intArray.undef_seg ( &( "b" ) ) (2 * n) 2000)
-  ** (intArray.undef_full out n)
-|--
-  “ (((i + k) + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((i + k) + 1)) ”
-
 noncomputable def minimal_representation_safety_wit_19 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
-forall (PreH1 : ((Znth (i + k) (l ++ l) (0 : Int)) > (Znth (j + k) (l ++ l) (0 : Int)))) (PreH2 : (k ≠ n)) (PreH3 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (((@Zlength Int) (l)) = n)) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best < n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < n)) (PreH14 : (i ≠ j)) (PreH15 : ((0 : Int) <= k)) (PreH16 : (k <= n)) (PreH17 : (MRFirstMinimalRotationAt l best)) (PreH18 : (MRCandidateState l best i j)) (PreH19 : (MRRotationPrefixEq l i j k)) ,
+forall (PreH1 : (k ≠ n)) (PreH2 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (((@Zlength Int) (l)) = n)) (PreH7 : ((0 : Int) <= best)) (PreH8 : (best < n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < n)) (PreH13 : (i ≠ j)) (PreH14 : ((0 : Int) <= k)) (PreH15 : (k <= n)) (PreH16 : (MRFirstMinimalRotationAt l best)) (PreH17 : (MRCandidateState l best i j)) (PreH18 : (MRRotationPrefixEq l i j k)) ,
   (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -437,10 +437,46 @@ forall (PreH1 : ((Znth (i + k) (l ++ l) (0 : Int)) > (Znth (j + k) (l ++ l) (0 :
   ** (intArray.undef_seg ( &( "b" ) ) (2 * n) 2000)
   ** (intArray.undef_full out n)
 |--
+  “ (((i + k) + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((i + k) + 1)) ”
+
+noncomputable def minimal_representation_safety_wit_21 : Prop :=
+  forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : ((Znth (i + k) (l ++ l) (0 : Int)) > (Znth (j + k) (l ++ l) (0 : Int)))) (PreH2 : (k ≠ n)) (PreH3 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (((@Zlength Int) (l)) = n)) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best < n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < n)) (PreH14 : (i ≠ j)) (PreH15 : ((0 : Int) <= k)) (PreH16 : (k <= n)) (PreH17 : (MRFirstMinimalRotationAt l best)) (PreH18 : (MRCandidateState l best i j)) (PreH19 : (MRRotationPrefixEq l i j k)) ,
+  (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.full a n l)
+  ** (intArray.undef_seg ( &( "b" ) ) (2 * n) 2000)
+  ** (intArray.undef_full out n)
+|--
+  “ ((i + k) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (i + k)) ”
+
+noncomputable def minimal_representation_safety_wit_22 : Prop :=
+  forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : ((Znth (i + k) (l ++ l) (0 : Int)) > (Znth (j + k) (l ++ l) (0 : Int)))) (PreH2 : (k ≠ n)) (PreH3 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (((@Zlength Int) (l)) = n)) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best < n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < n)) (PreH14 : (i ≠ j)) (PreH15 : ((0 : Int) <= k)) (PreH16 : (k <= n)) (PreH17 : (MRFirstMinimalRotationAt l best)) (PreH18 : (MRCandidateState l best i j)) (PreH19 : (MRRotationPrefixEq l i j k)) ,
+  (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.full a n l)
+  ** (intArray.undef_seg ( &( "b" ) ) (2 * n) 2000)
+  ** (intArray.undef_full out n)
+|--
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def minimal_representation_safety_wit_21 : Prop :=
+noncomputable def minimal_representation_safety_wit_23 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (((i + k) + 1) = j)) (PreH2 : ((Znth (i + k) (l ++ l) (0 : Int)) > (Znth (j + k) (l ++ l) (0 : Int)))) (PreH3 : (k ≠ n)) (PreH4 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH5 : (k < n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (((@Zlength Int) (l)) = n)) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best < n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((0 : Int) <= j)) (PreH14 : (j < n)) (PreH15 : (i ≠ j)) (PreH16 : ((0 : Int) <= k)) (PreH17 : (k <= n)) (PreH18 : (MRFirstMinimalRotationAt l best)) (PreH19 : (MRCandidateState l best i j)) (PreH20 : (MRRotationPrefixEq l i j k)) ,
   (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
@@ -458,7 +494,25 @@ forall (PreH1 : (((i + k) + 1) = j)) (PreH2 : ((Znth (i + k) (l ++ l) (0 : Int))
   “ ((((i + k) + 1) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((i + k) + 1) + 1)) ”
 
-noncomputable def minimal_representation_safety_wit_22 : Prop :=
+noncomputable def minimal_representation_safety_wit_24 : Prop :=
+  forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : (((i + k) + 1) = j)) (PreH2 : ((Znth (i + k) (l ++ l) (0 : Int)) > (Znth (j + k) (l ++ l) (0 : Int)))) (PreH3 : (k ≠ n)) (PreH4 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH5 : (k < n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (((@Zlength Int) (l)) = n)) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best < n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((0 : Int) <= j)) (PreH14 : (j < n)) (PreH15 : (i ≠ j)) (PreH16 : ((0 : Int) <= k)) (PreH17 : (k <= n)) (PreH18 : (MRFirstMinimalRotationAt l best)) (PreH19 : (MRCandidateState l best i j)) (PreH20 : (MRRotationPrefixEq l i j k)) ,
+  (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (((i + k) + 1)))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.full a n l)
+  ** (intArray.undef_seg ( &( "b" ) ) (2 * n) 2000)
+  ** (intArray.undef_full out n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def minimal_representation_safety_wit_25 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : ((Znth (i + k) (l ++ l) (0 : Int)) <= (Znth (j + k) (l ++ l) (0 : Int)))) (PreH2 : (k ≠ n)) (PreH3 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (((@Zlength Int) (l)) = n)) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best < n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < n)) (PreH14 : (i ≠ j)) (PreH15 : ((0 : Int) <= k)) (PreH16 : (k <= n)) (PreH17 : (MRFirstMinimalRotationAt l best)) (PreH18 : (MRCandidateState l best i j)) (PreH19 : (MRRotationPrefixEq l i j k)) ,
   (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
@@ -476,7 +530,7 @@ forall (PreH1 : ((Znth (i + k) (l ++ l) (0 : Int)) <= (Znth (j + k) (l ++ l) (0 
   “ (((j + k) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((j + k) + 1)) ”
 
-noncomputable def minimal_representation_safety_wit_23 : Prop :=
+noncomputable def minimal_representation_safety_wit_26 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : ((Znth (i + k) (l ++ l) (0 : Int)) <= (Znth (j + k) (l ++ l) (0 : Int)))) (PreH2 : (k ≠ n)) (PreH3 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (((@Zlength Int) (l)) = n)) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best < n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < n)) (PreH14 : (i ≠ j)) (PreH15 : ((0 : Int) <= k)) (PreH16 : (k <= n)) (PreH17 : (MRFirstMinimalRotationAt l best)) (PreH18 : (MRCandidateState l best i j)) (PreH19 : (MRRotationPrefixEq l i j k)) ,
   (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
@@ -494,7 +548,7 @@ forall (PreH1 : ((Znth (i + k) (l ++ l) (0 : Int)) <= (Znth (j + k) (l ++ l) (0 
   “ ((j + k) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + k)) ”
 
-noncomputable def minimal_representation_safety_wit_24 : Prop :=
+noncomputable def minimal_representation_safety_wit_27 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : ((Znth (i + k) (l ++ l) (0 : Int)) <= (Znth (j + k) (l ++ l) (0 : Int)))) (PreH2 : (k ≠ n)) (PreH3 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH4 : (k < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (((@Zlength Int) (l)) = n)) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best < n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j < n)) (PreH14 : (i ≠ j)) (PreH15 : ((0 : Int) <= k)) (PreH16 : (k <= n)) (PreH17 : (MRFirstMinimalRotationAt l best)) (PreH18 : (MRCandidateState l best i j)) (PreH19 : (MRRotationPrefixEq l i j k)) ,
   (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
@@ -512,7 +566,7 @@ forall (PreH1 : ((Znth (i + k) (l ++ l) (0 : Int)) <= (Znth (j + k) (l ++ l) (0 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def minimal_representation_safety_wit_25 : Prop :=
+noncomputable def minimal_representation_safety_wit_28 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (i = ((j + k) + 1))) (PreH2 : ((Znth (i + k) (l ++ l) (0 : Int)) <= (Znth (j + k) (l ++ l) (0 : Int)))) (PreH3 : (k ≠ n)) (PreH4 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH5 : (k < n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (((@Zlength Int) (l)) = n)) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best < n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((0 : Int) <= j)) (PreH14 : (j < n)) (PreH15 : (i ≠ j)) (PreH16 : ((0 : Int) <= k)) (PreH17 : (k <= n)) (PreH18 : (MRFirstMinimalRotationAt l best)) (PreH19 : (MRCandidateState l best i j)) (PreH20 : (MRRotationPrefixEq l i j k)) ,
   (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
@@ -530,7 +584,25 @@ forall (PreH1 : (i = ((j + k) + 1))) (PreH2 : ((Znth (i + k) (l ++ l) (0 : Int))
   “ ((((j + k) + 1) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((j + k) + 1) + 1)) ”
 
-noncomputable def minimal_representation_safety_wit_26 : Prop :=
+noncomputable def minimal_representation_safety_wit_29 : Prop :=
+  forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : (i = ((j + k) + 1))) (PreH2 : ((Znth (i + k) (l ++ l) (0 : Int)) <= (Znth (j + k) (l ++ l) (0 : Int)))) (PreH3 : (k ≠ n)) (PreH4 : ((Znth (i + k) (l ++ l) (0 : Int)) ≠ (Znth (j + k) (l ++ l) (0 : Int)))) (PreH5 : (k < n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (((@Zlength Int) (l)) = n)) (PreH9 : ((0 : Int) <= best)) (PreH10 : (best < n)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((0 : Int) <= j)) (PreH14 : (j < n)) (PreH15 : (i ≠ j)) (PreH16 : ((0 : Int) <= k)) (PreH17 : (k <= n)) (PreH18 : (MRFirstMinimalRotationAt l best)) (PreH19 : (MRCandidateState l best i j)) (PreH20 : (MRRotationPrefixEq l i j k)) ,
+  (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (((j + k) + 1)))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.full a n l)
+  ** (intArray.undef_seg ( &( "b" ) ) (2 * n) 2000)
+  ** (intArray.undef_full out n)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def minimal_representation_safety_wit_30 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (i < j)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((0 : Int) <= best)) (PreH6 : (best < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < (2 * n))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < (2 * n))) (PreH11 : (i ≠ j)) (PreH12 : (j < n)) (PreH13 : ((0 : Int) <= k)) (PreH14 : (k <= n)) (PreH15 : ((i < j) -> (i = best))) (PreH16 : ((i >= j) -> (j = best))) (PreH17 : (MRFirstMinimalRotationAt l best)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -548,7 +620,7 @@ forall (PreH1 : (i < j)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Z
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def minimal_representation_safety_wit_27 : Prop :=
+noncomputable def minimal_representation_safety_wit_31 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (i < j)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((0 : Int) <= best)) (PreH6 : (best < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < (2 * n))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < (2 * n))) (PreH11 : (i ≠ j)) (PreH12 : (i < n)) (PreH13 : ((0 : Int) <= k)) (PreH14 : (k <= n)) (PreH15 : ((i < j) -> (i = best))) (PreH16 : ((i >= j) -> (j = best))) (PreH17 : (MRFirstMinimalRotationAt l best)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -566,7 +638,7 @@ forall (PreH1 : (i < j)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Z
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def minimal_representation_safety_wit_28 : Prop :=
+noncomputable def minimal_representation_safety_wit_32 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (i >= j)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((0 : Int) <= best)) (PreH6 : (best < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < (2 * n))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < (2 * n))) (PreH11 : (i ≠ j)) (PreH12 : (j < n)) (PreH13 : ((0 : Int) <= k)) (PreH14 : (k <= n)) (PreH15 : ((i < j) -> (i = best))) (PreH16 : ((i >= j) -> (j = best))) (PreH17 : (MRFirstMinimalRotationAt l best)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -584,7 +656,7 @@ forall (PreH1 : (i >= j)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def minimal_representation_safety_wit_29 : Prop :=
+noncomputable def minimal_representation_safety_wit_33 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (i >= j)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((0 : Int) <= best)) (PreH6 : (best < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < (2 * n))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < (2 * n))) (PreH11 : (i ≠ j)) (PreH12 : (i < n)) (PreH13 : ((0 : Int) <= k)) (PreH14 : (k <= n)) (PreH15 : ((i < j) -> (i = best))) (PreH16 : ((i >= j) -> (j = best))) (PreH17 : (MRFirstMinimalRotationAt l best)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -602,7 +674,7 @@ forall (PreH1 : (i >= j)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def minimal_representation_safety_wit_30 : Prop :=
+noncomputable def minimal_representation_safety_wit_34 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((0 : Int) <= best)) (PreH6 : (best < n)) (PreH7 : ((0 : Int) <= best)) (PreH8 : (best < n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < (2 * n))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < (2 * n))) (PreH13 : (i ≠ j)) (PreH14 : ((0 : Int) <= k)) (PreH15 : (k <= n)) (PreH16 : (MRFirstMinimalRotationAt l best)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -621,7 +693,7 @@ forall (PreH1 : (k < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Z
   “ ((best + k) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (best + k)) ”
 
-noncomputable def minimal_representation_safety_wit_31 : Prop :=
+noncomputable def minimal_representation_safety_wit_35 : Prop :=
   forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((0 : Int) <= best)) (PreH6 : (best < n)) (PreH7 : ((0 : Int) <= best)) (PreH8 : (best < n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < (2 * n))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < (2 * n))) (PreH13 : (i ≠ j)) (PreH14 : ((0 : Int) <= k)) (PreH15 : (k <= n)) (PreH16 : (MRFirstMinimalRotationAt l best)) ,
   (intArray.seg out (0 : Int) (k + 1) (((@sublist Int) ((0 : Int)) (k) ((MRRotation (l) (best)))) ++ ((Znth (best + k) (l ++ l) (0 : Int)) :: (@List.nil Int))))
@@ -639,6 +711,25 @@ forall (PreH1 : (k < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Z
 |--
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
+
+noncomputable def minimal_representation_safety_wit_36 : Prop :=
+  forall (l : (List Int)) (best : Int) (a : Int) (n : Int) (out : Int) (i : Int) (j : Int) (k : Int) ,
+forall (PreH1 : (k < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (((@Zlength Int) (l)) = n)) (PreH5 : ((0 : Int) <= best)) (PreH6 : (best < n)) (PreH7 : ((0 : Int) <= best)) (PreH8 : (best < n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < (2 * n))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < (2 * n))) (PreH13 : (i ≠ j)) (PreH14 : ((0 : Int) <= k)) (PreH15 : (k <= n)) (PreH16 : (MRFirstMinimalRotationAt l best)) ,
+  (intArray.seg out (0 : Int) (k + 1) (((@sublist Int) ((0 : Int)) (k) ((MRRotation (l) (best)))) ++ ((Znth (best + k) (l ++ l) (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg out (k + 1) n)
+  ** (intArray.full ( &( "b" ) ) (2 * n) (l ++ l))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "p" ) )) # Int |-> (best))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** (intArray.full a n l)
+  ** (intArray.undef_seg ( &( "b" ) ) (2 * n) 2000)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def minimal_representation_entail_wit_1 : Prop :=
   (
@@ -1877,6 +1968,11 @@ structure VC_Correct : Type where
   proof_of_minimal_representation_safety_wit_29 : minimal_representation_safety_wit_29
   proof_of_minimal_representation_safety_wit_30 : minimal_representation_safety_wit_30
   proof_of_minimal_representation_safety_wit_31 : minimal_representation_safety_wit_31
+  proof_of_minimal_representation_safety_wit_32 : minimal_representation_safety_wit_32
+  proof_of_minimal_representation_safety_wit_33 : minimal_representation_safety_wit_33
+  proof_of_minimal_representation_safety_wit_34 : minimal_representation_safety_wit_34
+  proof_of_minimal_representation_safety_wit_35 : minimal_representation_safety_wit_35
+  proof_of_minimal_representation_safety_wit_36 : minimal_representation_safety_wit_36
   proof_of_minimal_representation_return_wit_1 : minimal_representation_return_wit_1
   proof_of_minimal_representation_partial_solve_wit_1 : minimal_representation_partial_solve_wit_1
   proof_of_minimal_representation_partial_solve_wit_2 : minimal_representation_partial_solve_wit_2

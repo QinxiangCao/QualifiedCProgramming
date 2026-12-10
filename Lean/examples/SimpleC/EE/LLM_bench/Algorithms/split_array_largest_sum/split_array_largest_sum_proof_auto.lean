@@ -40,6 +40,12 @@ theorem proof_of_check_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.split_arr
 theorem proof_of_check_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.split_array_largest_sum.split_array_largest_sum_goal.check_safety_wit_12 := by
   sorry
 
+theorem proof_of_check_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.split_array_largest_sum.split_array_largest_sum_goal.check_safety_wit_13 := by
+  sorry
+
+theorem proof_of_check_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.split_array_largest_sum.split_array_largest_sum_goal.check_safety_wit_14 := by
+  sorry
+
 theorem proof_of_check_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.split_array_largest_sum.split_array_largest_sum_goal.check_partial_solve_wit_1 := by
   sorry
 

@@ -8,11 +8,9 @@ Require Import GraphLib.undirected.undirected_basic.
 Require Import GraphLib.Syntax.
 Require Import MaxMinLib.MaxMin MaxMinLib.Interface.
 Require Import SetsClass.SetsClass.
-Require Import Coq.Logic.Classical.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Lists.List.
-Require Import Lia.
-Require Import Coq.Arith.Arith.
+From Stdlib Require Import Classical.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import List Lia Arith.
 
 Local Open Scope sets_scope.
 

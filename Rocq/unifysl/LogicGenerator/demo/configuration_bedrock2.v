@@ -1,4 +1,4 @@
-Require Import String.
+From Stdlib Require Import String.
 Local Open Scope string.
 
 Definition instance_para_open := true.
@@ -7,7 +7,7 @@ Definition implementation_file := "implementation".
 Definition result_module := "T".
 Definition instance_para := "parameters".
 
-Require Import Coq.Lists.List.
+From Stdlib Require Import List.
 Require Import Logic.LogicGenerator.Utils.
 Require Import Logic.LogicGenerator.ConfigLang.
 

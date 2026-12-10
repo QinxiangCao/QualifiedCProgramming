@@ -1,4 +1,4 @@
-Require Import ZArith.
+From Stdlib Require Import ZArith.
 
 Module NaiveLang.
   Definition expr := (nat -> Z) -> Prop.

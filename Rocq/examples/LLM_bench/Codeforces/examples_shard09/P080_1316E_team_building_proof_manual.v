@@ -502,465 +502,105 @@ Proof.
   - Goal_apply proof_of_sort_people_partial_solve_wit_1_pure_split_goal_1.
 Qed.
 
-Lemma proof_of_solver_safety_wit_1_split_goal_1 : solver_safety_wit_1_split_goal_1.
+Lemma team_shiftl_one_bounds (e : Z) :
+  0 <= e <= 7 -> 0 <= Z.shiftl 1 e <= 128.
 Proof.
-  LLM_pre_process ltac:(auto).
-  assert (Hpow : 0 <= 2 ^ p <= 128).
-  { split.
-    - apply Z.pow_nonneg. lia.
-    - change 128 with (2 ^ 7).
-      apply Z.pow_le_mono_r; lia. }
-  assert (Hsigned : signed_last_nbits (1 * 2 ^ p) 32 = 1 * 2 ^ p).
-  { apply signed_last_nbits_eq.
-    - lia.
-    - replace (2 ^ (32 - 1)) with 2147483648 by reflexivity. lia. }
-  rewrite Hsigned.
-  dump_pre_spatial. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_1_split_goal_2 : solver_safety_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(auto).
-  assert (Hpow : 0 <= 2 ^ p <= 128).
-  { split.
-    - apply Z.pow_nonneg. lia.
-    - change 128 with (2 ^ 7).
-      apply Z.pow_le_mono_r; lia. }
-  assert (Hsigned : signed_last_nbits (1 * 2 ^ p) 32 = 1 * 2 ^ p).
-  { apply signed_last_nbits_eq.
-    - lia.
-    - replace (2 ^ (32 - 1)) with 2147483648 by reflexivity. lia. }
-  rewrite Hsigned.
-  dump_pre_spatial. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_1_split_goal_3 : solver_safety_wit_1_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(auto).
-  dump_pre_spatial. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_1_split_goal_4 : solver_safety_wit_1_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(auto).
-  dump_pre_spatial. lia.
+  intros He.
+  rewrite Z.shiftl_1_l.
+  split.
+  - apply Z.pow_nonneg. lia.
+  - change 128 with (2 ^ 7). apply Z.pow_le_mono_r; lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_1 : solver_safety_wit_1.
 Proof.
-  aggressive_pre_process.
-  - pose proof (@proof_of_solver_safety_wit_1_split_goal_1 aud skill order_values audience order s n p k dp ndp audience_sorted order_sorted _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_1_split_goal_2 aud skill order_values audience order s n p k dp ndp audience_sorted order_sorted _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_1_split_goal_3 aud skill order_values audience order s n p k dp ndp audience_sorted order_sorted _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_1_split_goal_4 aud skill order_values audience order s n p k dp ndp audience_sorted order_sorted _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18) as Hinstantiated. Goal_apply Hinstantiated.
-Qed.
-
-Lemma proof_of_solver_safety_wit_35_split_goal_1 : solver_safety_wit_35_split_goal_1.
-Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)) as Hr.
-
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ j) 32 < 2147483648) in Hr. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_35_split_goal_2 : solver_safety_wit_35_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)) as Hr.
-
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ j) 32 < 2147483648) in Hr. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_35_split_goal_3 : solver_safety_wit_35_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solver_safety_wit_35_split_goal_4 : solver_safety_wit_35_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solver_safety_wit_35 : solver_safety_wit_35.
-Proof.
-  aggressive_pre_process.
-  - pose proof (@proof_of_solver_safety_wit_35_split_goal_1 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_35_split_goal_2 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_35_split_goal_3 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_35_split_goal_4 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139) as Hinstantiated. Goal_apply Hinstantiated.
-Qed.
-
-Lemma proof_of_solver_safety_wit_36_split_goal_1 : solver_safety_wit_36_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)) as Hr.
-
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ j) 32 < 2147483648) in Hr. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_36_split_goal_2 : solver_safety_wit_36_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)) as Hr.
-
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ j) 32 < 2147483648) in Hr. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_36_split_goal_3 : solver_safety_wit_36_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solver_safety_wit_36_split_goal_4 : solver_safety_wit_36_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solver_safety_wit_36 : solver_safety_wit_36.
-Proof.
-  aggressive_pre_process.
-  - pose proof (@proof_of_solver_safety_wit_36_split_goal_1 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_36_split_goal_2 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_36_split_goal_3 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_36_split_goal_4 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139) as Hinstantiated. Goal_apply Hinstantiated.
-Qed.
-
-Lemma proof_of_solver_safety_wit_37_split_goal_1 : solver_safety_wit_37_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)) as Hr.
-
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ j) 32 < 2147483648) in Hr. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_37_split_goal_2 : solver_safety_wit_37_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)) as Hr.
-
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ j) 32 < 2147483648) in Hr. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_37_split_goal_3 : solver_safety_wit_37_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solver_safety_wit_37_split_goal_4 : solver_safety_wit_37_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (team_shiftl_one_bounds p ltac:(lia)) as Hshift.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_37 : solver_safety_wit_37.
 Proof.
-  aggressive_pre_process.
-  - pose proof (@proof_of_solver_safety_wit_37_split_goal_1 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_37_split_goal_2 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_37_split_goal_3 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_37_split_goal_4 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-Qed.
-
-Lemma proof_of_solver_safety_wit_38_split_goal_1 : solver_safety_wit_38_split_goal_1.
-Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)) as Hr.
-
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ j) 32 < 2147483648) in Hr. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_38_split_goal_2 : solver_safety_wit_38_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)) as Hr.
-
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ j) 32 < 2147483648) in Hr. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_38_split_goal_3 : solver_safety_wit_38_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solver_safety_wit_38_split_goal_4 : solver_safety_wit_38_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (team_shiftl_one_bounds j ltac:(lia)) as Hshift.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_38 : solver_safety_wit_38.
 Proof.
-  aggressive_pre_process.
-  - pose proof (@proof_of_solver_safety_wit_38_split_goal_1 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_38_split_goal_2 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_38_split_goal_3 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_38_split_goal_4 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-Qed.
-
-Lemma proof_of_solver_safety_wit_39_split_goal_1 : solver_safety_wit_39_split_goal_1.
-Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)) as Hr.
-
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ j) 32 < 2147483648) in Hr. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_39_split_goal_2 : solver_safety_wit_39_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)) as Hr.
-
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ j) 32 < 2147483648) in Hr. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_39_split_goal_3 : solver_safety_wit_39_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solver_safety_wit_39_split_goal_4 : solver_safety_wit_39_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (team_shiftl_one_bounds j ltac:(lia)) as Hshift.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_39 : solver_safety_wit_39.
 Proof.
-  aggressive_pre_process.
-  - pose proof (@proof_of_solver_safety_wit_39_split_goal_1 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_39_split_goal_2 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_39_split_goal_3 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_39_split_goal_4 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-Qed.
-
-Lemma proof_of_solver_safety_wit_40_split_goal_1 : solver_safety_wit_40_split_goal_1.
-Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)) as Hr.
-
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ j) 32 < 2147483648) in Hr. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_40_split_goal_2 : solver_safety_wit_40_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)) as Hr.
-
-  change (-2147483648 <= signed_last_nbits (1 * 2 ^ j) 32 < 2147483648) in Hr. lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_40_split_goal_3 : solver_safety_wit_40_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
-Lemma proof_of_solver_safety_wit_40_split_goal_4 : solver_safety_wit_40_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (team_shiftl_one_bounds j ltac:(lia)) as Hshift.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_40 : solver_safety_wit_40.
 Proof.
-  aggressive_pre_process.
-  - pose proof (@proof_of_solver_safety_wit_40_split_goal_1 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_40_split_goal_2 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_40_split_goal_3 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_40_split_goal_4 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140) as Hinstantiated. Goal_apply Hinstantiated.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (team_shiftl_one_bounds j ltac:(lia)) as Hshift.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_65_split_goal_1 : solver_safety_wit_65_split_goal_1.
+Lemma proof_of_solver_safety_wit_41 : solver_safety_wit_41.
 Proof.
-  LLM_pre_process ltac:(
-    pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)); lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (team_shiftl_one_bounds j ltac:(lia)) as Hshift.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_65_split_goal_2 : solver_safety_wit_65_split_goal_2.
+Lemma proof_of_solver_safety_wit_42 : solver_safety_wit_42.
 Proof.
-  LLM_pre_process ltac:(
-    pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)); lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_65_split_goal_3 : solver_safety_wit_65_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_65_split_goal_4 : solver_safety_wit_65_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_65 : solver_safety_wit_65.
-Proof.
-  aggressive_pre_process.
-  - pose proof (@proof_of_solver_safety_wit_65_split_goal_1 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_65_split_goal_2 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_65_split_goal_3 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_65_split_goal_4 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-Qed.
-
-Lemma proof_of_solver_safety_wit_67_split_goal_1 : solver_safety_wit_67_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(
-    pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)); lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_67_split_goal_2 : solver_safety_wit_67_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(
-    pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)); lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_67_split_goal_3 : solver_safety_wit_67_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_67_split_goal_4 : solver_safety_wit_67_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (team_shiftl_one_bounds j ltac:(lia)) as Hshift.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_67 : solver_safety_wit_67.
 Proof.
-  aggressive_pre_process.
-  - pose proof (@proof_of_solver_safety_wit_67_split_goal_1 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_67_split_goal_2 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_67_split_goal_3 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_67_split_goal_4 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-Qed.
-
-Lemma proof_of_solver_safety_wit_69_split_goal_1 : solver_safety_wit_69_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(
-    pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)); lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_69_split_goal_2 : solver_safety_wit_69_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(
-    pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)); lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_69_split_goal_3 : solver_safety_wit_69_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_69_split_goal_4 : solver_safety_wit_69_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (team_shiftl_one_bounds j ltac:(lia)) as Hshift.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_69 : solver_safety_wit_69.
 Proof.
-  aggressive_pre_process.
-  - pose proof (@proof_of_solver_safety_wit_69_split_goal_1 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_69_split_goal_2 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_69_split_goal_3 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_69_split_goal_4 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-Qed.
-
-Lemma proof_of_solver_safety_wit_71_split_goal_1 : solver_safety_wit_71_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(
-    pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)); lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_71_split_goal_2 : solver_safety_wit_71_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(
-    pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)); lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_71_split_goal_3 : solver_safety_wit_71_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_71_split_goal_4 : solver_safety_wit_71_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (team_shiftl_one_bounds j ltac:(lia)) as Hshift.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_71 : solver_safety_wit_71.
 Proof.
-  aggressive_pre_process.
-  - pose proof (@proof_of_solver_safety_wit_71_split_goal_1 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_71_split_goal_2 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_71_split_goal_3 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_71_split_goal_4 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154 PreH155) as Hinstantiated. Goal_apply Hinstantiated.
-Qed.
-
-Lemma proof_of_solver_safety_wit_73_split_goal_1 : solver_safety_wit_73_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(
-    pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)); lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_73_split_goal_2 : solver_safety_wit_73_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(
-    pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)); lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_73_split_goal_3 : solver_safety_wit_73_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_73_split_goal_4 : solver_safety_wit_73_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (team_shiftl_one_bounds j ltac:(lia)) as Hshift.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_73 : solver_safety_wit_73.
 Proof.
-  aggressive_pre_process.
-  - pose proof (@proof_of_solver_safety_wit_73_split_goal_1 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_73_split_goal_2 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_73_split_goal_3 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_73_split_goal_4 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154) as Hinstantiated. Goal_apply Hinstantiated.
-Qed.
-
-Lemma proof_of_solver_safety_wit_75_split_goal_1 : solver_safety_wit_75_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(
-    pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)); lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_75_split_goal_2 : solver_safety_wit_75_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(
-    pose proof (signed_Lastnbits_range (1 * 2 ^ j) 32 ltac:(lia)); lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_75_split_goal_3 : solver_safety_wit_75_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia).
-Qed.
-
-Lemma proof_of_solver_safety_wit_75_split_goal_4 : solver_safety_wit_75_split_goal_4.
-Proof.
-  LLM_pre_process ltac:(lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (team_shiftl_one_bounds j ltac:(lia)) as Hshift.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_75 : solver_safety_wit_75.
 Proof.
-  aggressive_pre_process.
-  - pose proof (@proof_of_solver_safety_wit_75_split_goal_1 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_75_split_goal_2 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_75_split_goal_3 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_safety_wit_75_split_goal_4 aud skill order_values audience order s n p k dp ndp aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval audience_sorted_2 order_sorted_2 dp_values_2 ndp_values_2 audience_sorted_3 order_sorted_3 dp_values_3 ndp_values_3 full_3 i_2 m_2 j rank_2 person_2 used aud_2 _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68 PreH69 PreH70 PreH71 PreH72 PreH73 PreH74 PreH75 PreH76 PreH77 PreH78 PreH79 PreH80 PreH81 PreH82 PreH83 PreH84 PreH85 PreH86 PreH87 PreH88 PreH89 PreH90 PreH91 PreH92 PreH93 PreH94 PreH95 PreH96 PreH97 PreH98 PreH99 PreH100 PreH101 PreH102 PreH103 PreH104 PreH105 PreH106 PreH107 PreH108 PreH109 PreH110 PreH111 PreH112 PreH113 PreH114 PreH115 PreH116 PreH117 PreH118 PreH119 PreH120 PreH121 PreH122 PreH123 PreH124 PreH125 PreH126 PreH127 PreH128 PreH129 PreH130 PreH131 PreH132 PreH133 PreH134 PreH135 PreH136 PreH137 PreH138 PreH139 PreH140 PreH141 PreH142 PreH143 PreH144 PreH145 PreH146 PreH147 PreH148 PreH149 PreH150 PreH151 PreH152 PreH153 PreH154) as Hinstantiated. Goal_apply Hinstantiated.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (team_shiftl_one_bounds j ltac:(lia)) as Hshift.
+  split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_77 : solver_safety_wit_77.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (team_shiftl_one_bounds j ltac:(lia)) as Hshift.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
@@ -1436,10 +1076,8 @@ Proof.
   - pose proof (@proof_of_solver_entail_wit_11_3_split_goal_3 aud skill order_values n p k aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
-Lemma proof_of_solver_entail_wit_11_4_split_goal_1 : solver_entail_wit_11_4_split_goal_1.
-Proof. LLM_pre_process ltac:(lia). all: apply PreH60; split; lia. Qed.
 
-Lemma proof_of_solver_entail_wit_11_4_split_goal_2 : solver_entail_wit_11_4_split_goal_2.
+Lemma proof_of_solver_entail_wit_11_4_split_goal_1 : solver_entail_wit_11_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
   rewrite PreH44 in PreH1.
@@ -1473,8 +1111,8 @@ Qed.
 Lemma proof_of_solver_entail_wit_11_4 : solver_entail_wit_11_4.
 Proof.
   aggressive_pre_process.
+
   - pose proof (@proof_of_solver_entail_wit_11_4_split_goal_1 aud skill order_values n p k aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_entail_wit_11_4_split_goal_2 aud skill order_values n p k aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 Lemma proof_of_solver_entail_wit_11_5_split_goal_1 : solver_entail_wit_11_5_split_goal_1.
@@ -1527,10 +1165,8 @@ Proof.
   - pose proof (@proof_of_solver_entail_wit_11_5_split_goal_3 aud skill order_values n p k aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
-Lemma proof_of_solver_entail_wit_11_6_split_goal_1 : solver_entail_wit_11_6_split_goal_1.
-Proof. LLM_pre_process ltac:(lia). all: apply PreH59; split; lia. Qed.
 
-Lemma proof_of_solver_entail_wit_11_6_split_goal_2 : solver_entail_wit_11_6_split_goal_2.
+Lemma proof_of_solver_entail_wit_11_6_split_goal_1 : solver_entail_wit_11_6_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
   pose proof (PreH59 m ltac:(split; lia)) as Hbounds.
@@ -1560,8 +1196,8 @@ Qed.
 Lemma proof_of_solver_entail_wit_11_6 : solver_entail_wit_11_6.
 Proof.
   aggressive_pre_process.
+
   - pose proof (@proof_of_solver_entail_wit_11_6_split_goal_1 aud skill order_values n p k aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59) as Hinstantiated. Goal_apply Hinstantiated.
-  - pose proof (@proof_of_solver_entail_wit_11_6_split_goal_2 aud skill order_values n p k aud_input audience_sorted order_sorted dp_values ndp_values full_2 i m rank person retval _ PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59) as Hinstantiated. Goal_apply Hinstantiated.
 Qed.
 
 
@@ -1650,30 +1286,20 @@ Lemma proof_of_solver_entail_wit_14_1_split_goal_1 : solver_entail_wit_14_1_spli
 Proof.
   LLM_pre_process ltac:(lia).
   rewrite !Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - pose proof (mask_set_bit_bounds__solver_role_index
-      m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
-    rewrite !Z.shiftl_1_l in Hmask.
-    lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
+  pose proof (mask_set_bit_bounds__solver_role_index
+    m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
+  rewrite !Z.shiftl_1_l in Hmask.
+  lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1_split_goal_2 : solver_entail_wit_14_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   rewrite !Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - pose proof (mask_set_bit_bounds__solver_role_index
-      m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
-    rewrite !Z.shiftl_1_l in Hmask.
-    lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
+  pose proof (mask_set_bit_bounds__solver_role_index
+    m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
+  rewrite !Z.shiftl_1_l in Hmask.
+  lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_1 : solver_entail_wit_14_1.
@@ -1687,30 +1313,20 @@ Lemma proof_of_solver_entail_wit_14_2_split_goal_1 : solver_entail_wit_14_2_spli
 Proof.
   LLM_pre_process ltac:(lia).
   rewrite !Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - pose proof (mask_set_bit_bounds__solver_role_index
-      m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
-    rewrite !Z.shiftl_1_l in Hmask.
-    lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
+  pose proof (mask_set_bit_bounds__solver_role_index
+    m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
+  rewrite !Z.shiftl_1_l in Hmask.
+  lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2_split_goal_2 : solver_entail_wit_14_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   rewrite !Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - pose proof (mask_set_bit_bounds__solver_role_index
-      m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
-    rewrite !Z.shiftl_1_l in Hmask.
-    lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
+  pose proof (mask_set_bit_bounds__solver_role_index
+    m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
+  rewrite !Z.shiftl_1_l in Hmask.
+  lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_2 : solver_entail_wit_14_2.
@@ -1724,30 +1340,20 @@ Lemma proof_of_solver_entail_wit_14_3_split_goal_1 : solver_entail_wit_14_3_spli
 Proof.
   LLM_pre_process ltac:(lia).
   rewrite !Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - pose proof (mask_set_bit_bounds__solver_role_index
-      m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
-    rewrite !Z.shiftl_1_l in Hmask.
-    lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
+  pose proof (mask_set_bit_bounds__solver_role_index
+    m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
+  rewrite !Z.shiftl_1_l in Hmask.
+  lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_3_split_goal_2 : solver_entail_wit_14_3_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   rewrite !Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - pose proof (mask_set_bit_bounds__solver_role_index
-      m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
-    rewrite !Z.shiftl_1_l in Hmask.
-    lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
+  pose proof (mask_set_bit_bounds__solver_role_index
+    m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
+  rewrite !Z.shiftl_1_l in Hmask.
+  lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_3 : solver_entail_wit_14_3.
@@ -1761,30 +1367,20 @@ Lemma proof_of_solver_entail_wit_14_4_split_goal_1 : solver_entail_wit_14_4_spli
 Proof.
   LLM_pre_process ltac:(lia).
   rewrite !Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - pose proof (mask_set_bit_bounds__solver_role_index
-      m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
-    rewrite !Z.shiftl_1_l in Hmask.
-    lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
+  pose proof (mask_set_bit_bounds__solver_role_index
+    m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
+  rewrite !Z.shiftl_1_l in Hmask.
+  lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_4_split_goal_2 : solver_entail_wit_14_4_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   rewrite !Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - pose proof (mask_set_bit_bounds__solver_role_index
-      m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
-    rewrite !Z.shiftl_1_l in Hmask.
-    lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
+  pose proof (mask_set_bit_bounds__solver_role_index
+    m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
+  rewrite !Z.shiftl_1_l in Hmask.
+  lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_4 : solver_entail_wit_14_4.
@@ -1798,30 +1394,20 @@ Lemma proof_of_solver_entail_wit_14_5_split_goal_1 : solver_entail_wit_14_5_spli
 Proof.
   LLM_pre_process ltac:(lia).
   rewrite !Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - pose proof (mask_set_bit_bounds__solver_role_index
-      m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
-    rewrite !Z.shiftl_1_l in Hmask.
-    lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
+  pose proof (mask_set_bit_bounds__solver_role_index
+    m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
+  rewrite !Z.shiftl_1_l in Hmask.
+  lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_5_split_goal_2 : solver_entail_wit_14_5_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   rewrite !Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - pose proof (mask_set_bit_bounds__solver_role_index
-      m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
-    rewrite !Z.shiftl_1_l in Hmask.
-    lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
+  pose proof (mask_set_bit_bounds__solver_role_index
+    m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
+  rewrite !Z.shiftl_1_l in Hmask.
+  lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_5 : solver_entail_wit_14_5.
@@ -1835,30 +1421,20 @@ Lemma proof_of_solver_entail_wit_14_6_split_goal_1 : solver_entail_wit_14_6_spli
 Proof.
   LLM_pre_process ltac:(lia).
   rewrite !Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - pose proof (mask_set_bit_bounds__solver_role_index
-      m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
-    rewrite !Z.shiftl_1_l in Hmask.
-    lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
+  pose proof (mask_set_bit_bounds__solver_role_index
+    m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
+  rewrite !Z.shiftl_1_l in Hmask.
+  lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_6_split_goal_2 : solver_entail_wit_14_6_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   rewrite !Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - pose proof (mask_set_bit_bounds__solver_role_index
-      m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
-    rewrite !Z.shiftl_1_l in Hmask.
-    lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
+  pose proof (mask_set_bit_bounds__solver_role_index
+    m_2 j p ltac:(lia) ltac:(lia)) as Hmask.
+  rewrite !Z.shiftl_1_l in Hmask.
+  lia.
 Qed.
 
 Lemma proof_of_solver_entail_wit_14_6 : solver_entail_wit_14_6.
@@ -2031,7 +1607,7 @@ Lemma proof_of_solver_entail_wit_16_1_split_goal_1 : solver_entail_wit_16_1_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH67 q H) as Hq.
-  destruct (Z.eq_dec q (Z.lor m_2 (signed_last_nbits (Z.shiftl 1 j) 32))) as [Heq|Hne].
+  destruct (Z.eq_dec q (Z.lor m_2 (Z.shiftl 1 j))) as [Heq|Hne].
   - subst q. rewrite Znth_replace_Znth_Same by lia.
     pose proof (PreH67 m_2 ltac:(lia)) as Hsource.
     pose proof (PreH66 (person_2 * p + j) ltac:(lia)) as Hskill.
@@ -2068,20 +1644,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_16_1_split_goal_2 : solver_entail_wit_16_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
-  assert (Hsingle :
-    signed_last_nbits (Z.shiftl 1 j) 32 = Z.shiftl 1 j).
-  {
-    rewrite !Z.shiftl_1_l.
-    unfold signed_last_nbits.
-    rewrite Z.mod_small.
-    - destruct (Coqlib.zlt (2 ^ j) (2 ^ (32 - 1))) as [Hlt | Hnlt];
-        [reflexivity | exfalso].
-      apply Hnlt. apply Z.pow_lt_mono_r; lia.
-    - split.
-      + apply Z.pow_nonneg. lia.
-      + apply Z.pow_lt_mono_r; lia.
-  }
-  rewrite Hsingle in *.
   rewrite !Z.shiftl_1_l in *.
   assert (Hbit : Z.testbit m_2 j = false).
   {
@@ -2172,7 +1734,7 @@ Lemma proof_of_solver_entail_wit_16_2_split_goal_1 : solver_entail_wit_16_2_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH67 q H) as Hq.
-  destruct (Z.eq_dec q (Z.lor m_2 (signed_last_nbits (Z.shiftl 1 j) 32))) as [Heq|Hne].
+  destruct (Z.eq_dec q (Z.lor m_2 (Z.shiftl 1 j))) as [Heq|Hne].
   - subst q. rewrite Znth_replace_Znth_Same by lia.
     pose proof (PreH67 m_2 ltac:(lia)) as Hsource.
     pose proof (PreH66 (person_2 * p + j) ltac:(lia)) as Hskill.
@@ -2209,20 +1771,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_16_2_split_goal_2 : solver_entail_wit_16_2_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
-  assert (Hsingle :
-    signed_last_nbits (Z.shiftl 1 j) 32 = Z.shiftl 1 j).
-  {
-    rewrite !Z.shiftl_1_l.
-    unfold signed_last_nbits.
-    rewrite Z.mod_small.
-    - destruct (Coqlib.zlt (2 ^ j) (2 ^ (32 - 1))) as [Hlt | Hnlt];
-        [reflexivity | exfalso].
-      apply Hnlt. apply Z.pow_lt_mono_r; lia.
-    - split.
-      + apply Z.pow_nonneg. lia.
-      + apply Z.pow_lt_mono_r; lia.
-  }
-  rewrite Hsingle in *.
   rewrite !Z.shiftl_1_l in *.
   assert (Hbit : Z.testbit m_2 j = false).
   {
@@ -2313,7 +1861,7 @@ Lemma proof_of_solver_entail_wit_16_3_split_goal_1 : solver_entail_wit_16_3_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH67 q H) as Hq.
-  destruct (Z.eq_dec q (Z.lor m_2 (signed_last_nbits (Z.shiftl 1 j) 32))) as [Heq|Hne].
+  destruct (Z.eq_dec q (Z.lor m_2 (Z.shiftl 1 j))) as [Heq|Hne].
   - subst q. rewrite Znth_replace_Znth_Same by lia.
     pose proof (PreH67 m_2 ltac:(lia)) as Hsource.
     pose proof (PreH66 (person_2 * p + j) ltac:(lia)) as Hskill.
@@ -2350,20 +1898,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_16_3_split_goal_2 : solver_entail_wit_16_3_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
-  assert (Hsingle :
-    signed_last_nbits (Z.shiftl 1 j) 32 = Z.shiftl 1 j).
-  {
-    rewrite !Z.shiftl_1_l.
-    unfold signed_last_nbits.
-    rewrite Z.mod_small.
-    - destruct (Coqlib.zlt (2 ^ j) (2 ^ (32 - 1))) as [Hlt | Hnlt];
-        [reflexivity | exfalso].
-      apply Hnlt. apply Z.pow_lt_mono_r; lia.
-    - split.
-      + apply Z.pow_nonneg. lia.
-      + apply Z.pow_lt_mono_r; lia.
-  }
-  rewrite Hsingle in *.
   rewrite !Z.shiftl_1_l in *.
   assert (Hbit : Z.testbit m_2 j = false).
   {
@@ -2454,7 +1988,7 @@ Lemma proof_of_solver_entail_wit_16_4_split_goal_1 : solver_entail_wit_16_4_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH67 q H) as Hq.
-  destruct (Z.eq_dec q (Z.lor m_2 (signed_last_nbits (Z.shiftl 1 j) 32))) as [Heq|Hne].
+  destruct (Z.eq_dec q (Z.lor m_2 (Z.shiftl 1 j))) as [Heq|Hne].
   - subst q. rewrite Znth_replace_Znth_Same by lia.
     pose proof (PreH67 m_2 ltac:(lia)) as Hsource.
     pose proof (PreH66 (person_2 * p + j) ltac:(lia)) as Hskill.
@@ -2491,20 +2025,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_16_4_split_goal_2 : solver_entail_wit_16_4_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
-  assert (Hsingle :
-    signed_last_nbits (Z.shiftl 1 j) 32 = Z.shiftl 1 j).
-  {
-    rewrite !Z.shiftl_1_l.
-    unfold signed_last_nbits.
-    rewrite Z.mod_small.
-    - destruct (Coqlib.zlt (2 ^ j) (2 ^ (32 - 1))) as [Hlt | Hnlt];
-        [reflexivity | exfalso].
-      apply Hnlt. apply Z.pow_lt_mono_r; lia.
-    - split.
-      + apply Z.pow_nonneg. lia.
-      + apply Z.pow_lt_mono_r; lia.
-  }
-  rewrite Hsingle in *.
   rewrite !Z.shiftl_1_l in *.
   assert (Hbit : Z.testbit m_2 j = false).
   {
@@ -2595,7 +2115,7 @@ Lemma proof_of_solver_entail_wit_16_5_split_goal_1 : solver_entail_wit_16_5_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH67 q H) as Hq.
-  destruct (Z.eq_dec q (Z.lor m_2 (signed_last_nbits (Z.shiftl 1 j) 32))) as [Heq|Hne].
+  destruct (Z.eq_dec q (Z.lor m_2 (Z.shiftl 1 j))) as [Heq|Hne].
   - subst q. rewrite Znth_replace_Znth_Same by lia.
     pose proof (PreH67 m_2 ltac:(lia)) as Hsource.
     pose proof (PreH66 (person_2 * p + j) ltac:(lia)) as Hskill.
@@ -2632,20 +2152,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_16_5_split_goal_2 : solver_entail_wit_16_5_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
-  assert (Hsingle :
-    signed_last_nbits (Z.shiftl 1 j) 32 = Z.shiftl 1 j).
-  {
-    rewrite !Z.shiftl_1_l.
-    unfold signed_last_nbits.
-    rewrite Z.mod_small.
-    - destruct (Coqlib.zlt (2 ^ j) (2 ^ (32 - 1))) as [Hlt | Hnlt];
-        [reflexivity | exfalso].
-      apply Hnlt. apply Z.pow_lt_mono_r; lia.
-    - split.
-      + apply Z.pow_nonneg. lia.
-      + apply Z.pow_lt_mono_r; lia.
-  }
-  rewrite Hsingle in *.
   rewrite !Z.shiftl_1_l in *.
   assert (Hbit : Z.testbit m_2 j = false).
   {
@@ -2736,7 +2242,7 @@ Lemma proof_of_solver_entail_wit_16_6_split_goal_1 : solver_entail_wit_16_6_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (PreH67 q H) as Hq.
-  destruct (Z.eq_dec q (Z.lor m_2 (signed_last_nbits (Z.shiftl 1 j) 32))) as [Heq|Hne].
+  destruct (Z.eq_dec q (Z.lor m_2 (Z.shiftl 1 j))) as [Heq|Hne].
   - subst q. rewrite Znth_replace_Znth_Same by lia.
     pose proof (PreH67 m_2 ltac:(lia)) as Hsource.
     pose proof (PreH66 (person_2 * p + j) ltac:(lia)) as Hskill.
@@ -2773,20 +2279,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_16_6_split_goal_2 : solver_entail_wit_16_6_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
-  assert (Hsingle :
-    signed_last_nbits (Z.shiftl 1 j) 32 = Z.shiftl 1 j).
-  {
-    rewrite !Z.shiftl_1_l.
-    unfold signed_last_nbits.
-    rewrite Z.mod_small.
-    - destruct (Coqlib.zlt (2 ^ j) (2 ^ (32 - 1))) as [Hlt | Hnlt];
-        [reflexivity | exfalso].
-      apply Hnlt. apply Z.pow_lt_mono_r; lia.
-    - split.
-      + apply Z.pow_nonneg. lia.
-      + apply Z.pow_lt_mono_r; lia.
-  }
-  rewrite Hsingle in *.
   rewrite !Z.shiftl_1_l in *.
   assert (Hbit : Z.testbit m_2 j = false).
   {
@@ -2884,14 +2376,9 @@ Proof.
     (old_values := dp_values_3) (next_values := ndp_values_3)
     (source := m_2) (role := j) (person := person_2)
     (full := full_3)
-    (mask := signed_last_nbits (Z.shiftl 1 j) 32);
+    (mask := Z.shiftl 1 j);
     eauto; try lia.
   all: try (rewrite <- PreH40; exact PreH43).
-  all: try (apply signed_last_nbits_eq; [lia |];
-    rewrite Z.shiftl_1_l;
-    split;
-    [pose proof (Z.pow_nonneg 2 j ltac:(lia)); lia |
-     apply Z.pow_lt_mono_r; lia]).
 Qed.
 
 Lemma proof_of_solver_entail_wit_16_7 : solver_entail_wit_16_7.
@@ -2911,14 +2398,9 @@ Proof.
     (old_values := dp_values_3) (next_values := ndp_values_3)
     (source := m_2) (role := j) (person := person_2)
     (full := full_3)
-    (mask := signed_last_nbits (Z.shiftl 1 j) 32);
+    (mask := Z.shiftl 1 j);
     eauto; try lia.
   all: try (rewrite <- PreH40; exact PreH43).
-  all: try (apply signed_last_nbits_eq; [lia |];
-    rewrite Z.shiftl_1_l;
-    split;
-    [pose proof (Z.pow_nonneg 2 j ltac:(lia)); lia |
-     apply Z.pow_lt_mono_r; lia]).
 Qed.
 
 Lemma proof_of_solver_entail_wit_16_8 : solver_entail_wit_16_8.
@@ -2938,14 +2420,9 @@ Proof.
     (old_values := dp_values_3) (next_values := ndp_values_3)
     (source := m_2) (role := j) (person := person_2)
     (full := full_3)
-    (mask := signed_last_nbits (Z.shiftl 1 j) 32);
+    (mask := Z.shiftl 1 j);
     eauto; try lia.
   all: try (rewrite <- PreH40; exact PreH43).
-  all: try (apply signed_last_nbits_eq; [lia |];
-    rewrite Z.shiftl_1_l;
-    split;
-    [pose proof (Z.pow_nonneg 2 j ltac:(lia)); lia |
-     apply Z.pow_lt_mono_r; lia]).
 Qed.
 
 Lemma proof_of_solver_entail_wit_16_9 : solver_entail_wit_16_9.
@@ -2965,14 +2442,9 @@ Proof.
     (old_values := dp_values_3) (next_values := ndp_values_3)
     (source := m_2) (role := j) (person := person_2)
     (full := full_3)
-    (mask := signed_last_nbits (Z.shiftl 1 j) 32);
+    (mask := Z.shiftl 1 j);
     eauto; try lia.
   all: try (rewrite <- PreH40; exact PreH43).
-  all: try (apply signed_last_nbits_eq; [lia |];
-    rewrite Z.shiftl_1_l;
-    split;
-    [pose proof (Z.pow_nonneg 2 j ltac:(lia)); lia |
-     apply Z.pow_lt_mono_r; lia]).
 Qed.
 
 Lemma proof_of_solver_entail_wit_16_10 : solver_entail_wit_16_10.
@@ -2992,14 +2464,9 @@ Proof.
     (old_values := dp_values_3) (next_values := ndp_values_3)
     (source := m_2) (role := j) (person := person_2)
     (full := full_3)
-    (mask := signed_last_nbits (Z.shiftl 1 j) 32);
+    (mask := Z.shiftl 1 j);
     eauto; try lia.
   all: try (rewrite <- PreH40; exact PreH43).
-  all: try (apply signed_last_nbits_eq; [lia |];
-    rewrite Z.shiftl_1_l;
-    split;
-    [pose proof (Z.pow_nonneg 2 j ltac:(lia)); lia |
-     apply Z.pow_lt_mono_r; lia]).
 Qed.
 
 Lemma proof_of_solver_entail_wit_16_11 : solver_entail_wit_16_11.
@@ -3019,14 +2486,9 @@ Proof.
     (old_values := dp_values_3) (next_values := ndp_values_3)
     (source := m_2) (role := j) (person := person_2)
     (full := full_3)
-    (mask := signed_last_nbits (Z.shiftl 1 j) 32);
+    (mask := Z.shiftl 1 j);
     eauto; try lia.
   all: try (rewrite <- PreH40; exact PreH43).
-  all: try (apply signed_last_nbits_eq; [lia |];
-    rewrite Z.shiftl_1_l;
-    split;
-    [pose proof (Z.pow_nonneg 2 j ltac:(lia)); lia |
-     apply Z.pow_lt_mono_r; lia]).
 Qed.
 
 Lemma proof_of_solver_entail_wit_16_12 : solver_entail_wit_16_12.
@@ -3038,18 +2500,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_16_13_split_goal_1 : solver_entail_wit_16_13_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hsigned :
-    signed_last_nbits (Z.shiftl 1 j) 32 = Z.shiftl 1 j).
-  {
-    apply signed_last_nbits_eq; [lia |].
-    rewrite Z.shiftl_1_l.
-    assert (Hpow_le : 2 ^ j <= 2 ^ 7) by
-      (apply Z.pow_le_mono_r; lia).
-    change (2 ^ 7) with 128 in Hpow_le.
-    change (2 ^ (32 - 1)) with 2147483648.
-    pose proof (Z.pow_nonneg 2 j ltac:(lia)). lia.
-  }
-  rewrite Hsigned in PreH1.
   eapply bounded_team_role_update_skip_or_write__solver_role_update_c.
   - lia.
   - eapply testbit_from_land_shiftl_one__solver_role_update_c; eauto; lia.
@@ -3065,18 +2515,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_16_14_split_goal_1 : solver_entail_wit_16_14_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hsigned :
-    signed_last_nbits (Z.shiftl 1 j) 32 = Z.shiftl 1 j).
-  {
-    apply signed_last_nbits_eq; [lia |].
-    rewrite Z.shiftl_1_l.
-    assert (Hpow_le : 2 ^ j <= 2 ^ 7) by
-      (apply Z.pow_le_mono_r; lia).
-    change (2 ^ 7) with 128 in Hpow_le.
-    change (2 ^ (32 - 1)) with 2147483648.
-    pose proof (Z.pow_nonneg 2 j ltac:(lia)). lia.
-  }
-  rewrite Hsigned in PreH1.
   eapply bounded_team_role_update_skip_or_write__solver_role_update_c.
   - lia.
   - eapply testbit_from_land_shiftl_one__solver_role_update_c; eauto; lia.
@@ -3092,18 +2530,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_16_15_split_goal_1 : solver_entail_wit_16_15_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hsigned :
-    signed_last_nbits (Z.shiftl 1 j) 32 = Z.shiftl 1 j).
-  {
-    apply signed_last_nbits_eq; [lia |].
-    rewrite Z.shiftl_1_l.
-    assert (Hpow_le : 2 ^ j <= 2 ^ 7) by
-      (apply Z.pow_le_mono_r; lia).
-    change (2 ^ 7) with 128 in Hpow_le.
-    change (2 ^ (32 - 1)) with 2147483648.
-    pose proof (Z.pow_nonneg 2 j ltac:(lia)). lia.
-  }
-  rewrite Hsigned in PreH1.
   eapply bounded_team_role_update_skip_or_write__solver_role_update_c.
   - lia.
   - eapply testbit_from_land_shiftl_one__solver_role_update_c; eauto; lia.
@@ -3119,18 +2545,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_16_16_split_goal_1 : solver_entail_wit_16_16_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hsigned :
-    signed_last_nbits (Z.shiftl 1 j) 32 = Z.shiftl 1 j).
-  {
-    apply signed_last_nbits_eq; [lia |].
-    rewrite Z.shiftl_1_l.
-    assert (Hpow_le : 2 ^ j <= 2 ^ 7) by
-      (apply Z.pow_le_mono_r; lia).
-    change (2 ^ 7) with 128 in Hpow_le.
-    change (2 ^ (32 - 1)) with 2147483648.
-    pose proof (Z.pow_nonneg 2 j ltac:(lia)). lia.
-  }
-  rewrite Hsigned in PreH1.
   eapply bounded_team_role_update_skip_or_write__solver_role_update_c.
   - lia.
   - eapply testbit_from_land_shiftl_one__solver_role_update_c; eauto; lia.
@@ -3148,13 +2562,6 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply bounded_team_role_update_skip_or_write__solver_role_update_c;
     [lia | | assumption].
-  assert (Hcast : signed_last_nbits (Z.shiftl 1 j) 32 = Z.shiftl 1 j).
-  { apply signed_last_nbits_eq; [lia |].
-    rewrite Z.shiftl_1_l.
-    split.
-    - assert (0 <= 2 ^ j) by (apply Z.pow_nonneg; lia). lia.
-    - apply Z.pow_lt_mono_r; lia. }
-  rewrite Hcast in PreH1.
   destruct (Z.testbit m_2 j) eqn:Hbit; [reflexivity |].
   exfalso. apply PreH1.
   apply Z.bits_inj. intro bit.
@@ -3178,13 +2585,6 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   apply bounded_team_role_update_skip_or_write__solver_role_update_c;
     [lia | | assumption].
-  assert (Hcast : signed_last_nbits (Z.shiftl 1 j) 32 = Z.shiftl 1 j).
-  { apply signed_last_nbits_eq; [lia |].
-    rewrite Z.shiftl_1_l.
-    split.
-    - assert (0 <= 2 ^ j) by (apply Z.pow_nonneg; lia). lia.
-    - apply Z.pow_lt_mono_r; lia. }
-  rewrite Hcast in PreH1.
   destruct (Z.testbit m_2 j) eqn:Hbit; [reflexivity |].
   exfalso. apply PreH1.
   apply Z.bits_inj. intro bit.

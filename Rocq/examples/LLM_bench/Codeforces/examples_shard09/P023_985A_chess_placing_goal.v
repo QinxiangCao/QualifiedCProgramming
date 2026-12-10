@@ -4,6 +4,72 @@ Require Import AUXLib.MonotonicList.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i64)%ctype :=
+  fun F =>
+ALL (positions: (@list Z)),
+HoareFun ([ * i32; i32], i64)%ctype
+  (fun '((_ as p), (_ as half)) =>
+  (“ (2 <= (2 * half )) ”
+  &&  “ ((2 * half ) <= 100) ”
+  &&  “ (Pre (2 * half ) positions ) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < half)) -> ((1 <= (Znth i positions 0)) /\ ((Znth i positions 0) <= (2 * half )))) ”
+  &&  “ (half = ((@Zlength Z) (positions))) ”
+  &&  (IntArray.full p half positions )))
+  (fun '((_ as p), (_ as half)) retval =>
+  (EX (p_after: (@list Z)) ,
+  “ (Spec (2 * half ) positions retval ) ”
+  &&  “ (Permutation positions p_after ) ”
+  &&  (IntArray.full p half p_after )))
+  F.
+End solver.
+Module iabs.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun x =>
+  (“ ((-100) <= x) ”
+  &&  “ (x <= 100) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (retval = (Z.abs (x))) ”
+  &&  emp))
+  F.
+End iabs.
+Module quicksort.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32], void)%ctype
+  (fun '((_ as arr), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), (_ as n)) (_ : unit) =>
+  (EX (l1: (@list Z)) ,
+  “ (Permutation l l1 ) ”
+  &&  “ (mono_nondec l1 ) ”
+  &&  (IntArray.full arr n l1 )))
+  F.
+End quicksort.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module iabs.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "iabs" ) ) Specs.iabs.default.
+End iabs.
+Module quicksort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quicksort" ) ) Specs.quicksort.default.
+End quicksort.
+End FnPtrSpec.
+
 (*----- Function iabs -----*)
 
 Definition iabs_safety_wit_1 :=
@@ -344,6 +410,19 @@ forall (positions: (@list Z)) (p: Z) (half: Z) (sorted: (@list Z)) (i: Z) (odd: 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
+Definition solver_safety_wit_17 :=
+forall (positions: (@list Z)) (p: Z) (half: Z) (sorted: (@list Z)) (i: Z) (odd: Z) (even: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (Z.abs (((Znth i sorted 0) - ((2 * i ) + 2 ) ))))) (PreH2 : (retval = (Z.abs (((Znth i sorted 0) - ((2 * i ) + 1 ) ))))) (PreH3 : (i < half)) (PreH4 : (2 <= (2 * half ))) (PreH5 : ((2 * half ) <= 100)) (PreH6 : (Pre (2 * half ) positions )) (PreH7 : (half = ((@Zlength Z) (positions)))) (PreH8 : (((@Zlength Z) (sorted)) = half)) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < half)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= (2 * half ))))) (PreH10 : (Permutation positions sorted )) (PreH11 : (mono_nondec sorted )) (PreH12 : (0 <= i)) (PreH13 : (i <= half)) (PreH14 : (0 <= odd)) (PreH15 : (odd <= (100 * i ))) (PreH16 : (0 <= even)) (PreH17 : (even <= (100 * i ))) (PreH18 : (ChessCostPrefix sorted i odd even )),
+  (IntArray.full p half sorted )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "half" ) )) # Int  |-> half)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "odd" ) )) # Int64  |-> (odd + retval ))
+  **  ((( &( "even" ) )) # Int64  |-> (even + retval_2 ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition solver_entail_wit_1 :=
 (
 forall (positions: (@list Z)) (p: Z) (half: Z) (l1: (@list Z))  (PreH1 : (Permutation positions l1 )) (PreH2 : (mono_nondec l1 )) (PreH3 : (2 <= (2 * half ))) (PreH4 : ((2 * half ) <= 100)) (PreH5 : (Pre (2 * half ) positions )) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < half)) -> ((1 <= (Znth i positions 0)) /\ ((Znth i positions 0) <= (2 * half ))))) (PreH7 : (half = ((@Zlength Z) (positions)))),
@@ -635,6 +714,7 @@ Axiom proof_of_solver_safety_wit_13 : solver_safety_wit_13.
 Axiom proof_of_solver_safety_wit_14 : solver_safety_wit_14.
 Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
 Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
+Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_return_wit_1 : solver_return_wit_1.

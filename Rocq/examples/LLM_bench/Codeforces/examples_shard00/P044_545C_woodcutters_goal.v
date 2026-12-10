@@ -3,6 +3,41 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P044_545C_woodcutters_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i64;  * i64; i32], i32)%ctype :=
+  fun F =>
+ALL (_ : Inhabited (Z * Z)),
+ALL (trees: (@list (Z * Z))),
+ALL (positions: (@list Z)),
+ALL (heights: (@list Z)),
+HoareFun ([ * i64;  * i64; i32], i32)%ctype
+  (fun '((_ as x), ((_ as h), (_ as n))) =>
+  (“ (1 <= ((@Zlength (Z * Z)) (trees))) ”
+  &&  “ (((@Zlength (Z * Z)) (trees)) <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (Z * Z)) (trees)))) -> (((1 <= ((@fst Z Z) ((Znth i trees inhabitant)))) /\ (((@fst Z Z) ((Znth i trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth i trees inhabitant)))) /\ (((@snd Z Z) ((Znth i trees inhabitant))) <= 1000000000)))) ”
+  &&  “ (Pre trees ) ”
+  &&  “ (n = ((@Zlength (Z * Z)) (trees))) ”
+  &&  “ (((@Zlength Z) (positions)) = n) ”
+  &&  “ (((@Zlength Z) (heights)) = n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((@fst Z Z) ((Znth i trees inhabitant))) = (Znth i positions 0)) /\ (((@snd Z Z) ((Znth i trees inhabitant))) = (Znth i heights 0)))) ”
+  &&  (Int64Array.full x n positions )
+  **  (Int64Array.full h n heights )))
+  (fun '((_ as x), ((_ as h), (_ as n))) retval =>
+  (“ (Spec trees retval ) ”
+  &&  (Int64Array.full x n positions )
+  **  (Int64Array.full h n heights )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -163,6 +198,21 @@ forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: 
 .
 
 Definition solver_safety_wit_9 :=
+forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) - (Znth i heights 0) ) > occupied)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (positions)) = n)) (PreH7 : (((@Zlength Z) (heights)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH9 : (Pre trees )) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1 ))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1 ))) (PreH15 : (PrefixFellingState trees i occupied answer )),
+  (Int64Array.full h n heights )
+  **  (Int64Array.full x n positions )
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "h" ) )) # Ptr  |-> h)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  ((( &( "occupied" ) )) # Int64  |-> occupied)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
 forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) - (Znth i heights 0) ) <= occupied)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (positions)) = n)) (PreH7 : (((@Zlength Z) (heights)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH9 : (Pre trees )) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1 ))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1 ))) (PreH15 : (PrefixFellingState trees i occupied answer )),
   (Int64Array.full h n heights )
   **  (Int64Array.full x n positions )
@@ -177,7 +227,7 @@ forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
 (
 forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) - (Znth i heights 0) ) <= occupied)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (positions)) = n)) (PreH7 : (((@Zlength Z) (heights)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH9 : (Pre trees )) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1 ))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1 ))) (PreH15 : (PrefixFellingState trees i occupied answer )),
   (Int64Array.full h n heights )
@@ -207,7 +257,7 @@ forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: 
   &&  “ ((INT64_MIN) <= ((Znth i positions 0) + (Znth i heights 0) )) ”
 ).
 
-Definition solver_safety_wit_10_split_goal_1 :=
+Definition solver_safety_wit_11_split_goal_1 :=
 forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) - (Znth i heights 0) ) <= occupied)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (positions)) = n)) (PreH7 : (((@Zlength Z) (heights)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH9 : (Pre trees )) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1 ))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1 ))) (PreH15 : (PrefixFellingState trees i occupied answer )),
   (Int64Array.full h n heights )
   **  (Int64Array.full x n positions )
@@ -221,7 +271,7 @@ forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: 
   “ (((Znth i positions 0) + (Znth i heights 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_10_split_goal_2 :=
+Definition solver_safety_wit_11_split_goal_2 :=
 forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) - (Znth i heights 0) ) <= occupied)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (positions)) = n)) (PreH7 : (((@Zlength Z) (heights)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH9 : (Pre trees )) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1 ))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1 ))) (PreH15 : (PrefixFellingState trees i occupied answer )),
   (Int64Array.full h n heights )
   **  (Int64Array.full x n positions )
@@ -235,7 +285,7 @@ forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: 
   “ ((INT64_MIN) <= ((Znth i positions 0) + (Znth i heights 0) )) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_12 :=
 forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) - (Znth i heights 0) ) <= occupied)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (positions)) = n)) (PreH7 : (((@Zlength Z) (heights)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH9 : (Pre trees )) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1 ))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1 ))) (PreH15 : (PrefixFellingState trees i occupied answer )),
   (Int64Array.full h n heights )
   **  (Int64Array.full x n positions )
@@ -250,7 +300,7 @@ forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
 forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) + (Znth i heights 0) ) < (Znth (i + 1 ) positions 0))) (PreH2 : (((Znth i positions 0) - (Znth i heights 0) ) <= occupied)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (positions)) = n)) (PreH8 : (((@Zlength Z) (heights)) = n)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH10 : (Pre trees )) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1 ))) (PreH16 : (PrefixFellingState trees i occupied answer )),
   (Int64Array.full x n positions )
   **  (Int64Array.full h n heights )
@@ -265,7 +315,22 @@ forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: 
   &&  “ ((INT_MIN) <= (answer + 1 )) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_14 :=
+forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) + (Znth i heights 0) ) < (Znth (i + 1 ) positions 0))) (PreH2 : (((Znth i positions 0) - (Znth i heights 0) ) <= occupied)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (positions)) = n)) (PreH8 : (((@Zlength Z) (heights)) = n)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH10 : (Pre trees )) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1 ))) (PreH16 : (PrefixFellingState trees i occupied answer )),
+  (Int64Array.full x n positions )
+  **  (Int64Array.full h n heights )
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "h" ) )) # Ptr  |-> h)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  ((( &( "occupied" ) )) # Int64  |-> occupied)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_15 :=
 (
 forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) + (Znth i heights 0) ) < (Znth (i + 1 ) positions 0))) (PreH2 : (((Znth i positions 0) - (Znth i heights 0) ) <= occupied)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (positions)) = n)) (PreH8 : (((@Zlength Z) (heights)) = n)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH10 : (Pre trees )) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1 ))) (PreH16 : (PrefixFellingState trees i occupied answer )),
   (Int64Array.full h n heights )
@@ -295,7 +360,7 @@ forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: 
   &&  “ ((INT64_MIN) <= ((Znth i positions 0) + (Znth i heights 0) )) ”
 ).
 
-Definition solver_safety_wit_13_split_goal_1 :=
+Definition solver_safety_wit_15_split_goal_1 :=
 forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) + (Znth i heights 0) ) < (Znth (i + 1 ) positions 0))) (PreH2 : (((Znth i positions 0) - (Znth i heights 0) ) <= occupied)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (positions)) = n)) (PreH8 : (((@Zlength Z) (heights)) = n)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH10 : (Pre trees )) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1 ))) (PreH16 : (PrefixFellingState trees i occupied answer )),
   (Int64Array.full h n heights )
   **  (Int64Array.full x n positions )
@@ -309,7 +374,7 @@ forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: 
   “ (((Znth i positions 0) + (Znth i heights 0) ) <= INT64_MAX) ”
 .
 
-Definition solver_safety_wit_13_split_goal_2 :=
+Definition solver_safety_wit_15_split_goal_2 :=
 forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) + (Znth i heights 0) ) < (Znth (i + 1 ) positions 0))) (PreH2 : (((Znth i positions 0) - (Znth i heights 0) ) <= occupied)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (positions)) = n)) (PreH8 : (((@Zlength Z) (heights)) = n)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH10 : (Pre trees )) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1 ))) (PreH16 : (PrefixFellingState trees i occupied answer )),
   (Int64Array.full h n heights )
   **  (Int64Array.full x n positions )
@@ -323,7 +388,7 @@ forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: 
   “ ((INT64_MIN) <= ((Znth i positions 0) + (Znth i heights 0) )) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_16 :=
 forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) - (Znth i heights 0) ) > occupied)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (positions)) = n)) (PreH7 : (((@Zlength Z) (heights)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH9 : (Pre trees )) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1 ))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1 ))) (PreH15 : (PrefixFellingState trees i occupied answer )),
   (Int64Array.full x n positions )
   **  (Int64Array.full h n heights )
@@ -338,7 +403,22 @@ forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_17 :=
+forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) - (Znth i heights 0) ) > occupied)) (PreH2 : ((i + 1 ) < n)) (PreH3 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH4 : (3 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Z) (positions)) = n)) (PreH7 : (((@Zlength Z) (heights)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH9 : (Pre trees )) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH11 : (1 <= i)) (PreH12 : (i <= (n - 1 ))) (PreH13 : (2 <= answer)) (PreH14 : (answer <= (i + 1 ))) (PreH15 : (PrefixFellingState trees i occupied answer )),
+  (Int64Array.full x n positions )
+  **  (Int64Array.full h n heights )
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "h" ) )) # Ptr  |-> h)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> (answer + 1 ))
+  **  ((( &( "occupied" ) )) # Int64  |-> (Znth i positions 0))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_18 :=
 forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) + (Znth i heights 0) ) < (Znth (i + 1 ) positions 0))) (PreH2 : (((Znth i positions 0) - (Znth i heights 0) ) <= occupied)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (positions)) = n)) (PreH8 : (((@Zlength Z) (heights)) = n)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH10 : (Pre trees )) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1 ))) (PreH16 : (PrefixFellingState trees i occupied answer )),
   (Int64Array.full h n heights )
   **  (Int64Array.full x n positions )
@@ -353,7 +433,22 @@ forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_19 :=
+forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) + (Znth i heights 0) ) < (Znth (i + 1 ) positions 0))) (PreH2 : (((Znth i positions 0) - (Znth i heights 0) ) <= occupied)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (positions)) = n)) (PreH8 : (((@Zlength Z) (heights)) = n)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH10 : (Pre trees )) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1 ))) (PreH16 : (PrefixFellingState trees i occupied answer )),
+  (Int64Array.full h n heights )
+  **  (Int64Array.full x n positions )
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "h" ) )) # Ptr  |-> h)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> (answer + 1 ))
+  **  ((( &( "occupied" ) )) # Int64  |-> ((Znth i positions 0) + (Znth i heights 0) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_20 :=
 forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) + (Znth i heights 0) ) >= (Znth (i + 1 ) positions 0))) (PreH2 : (((Znth i positions 0) - (Znth i heights 0) ) <= occupied)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (positions)) = n)) (PreH8 : (((@Zlength Z) (heights)) = n)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH10 : (Pre trees )) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1 ))) (PreH16 : (PrefixFellingState trees i occupied answer )),
   (Int64Array.full x n positions )
   **  (Int64Array.full h n heights )
@@ -366,6 +461,21 @@ forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_21 :=
+forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (x: Z) (h: Z) (n: Z) (i: Z) (answer: Z) (occupied: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth i positions 0) + (Znth i heights 0) ) >= (Znth (i + 1 ) positions 0))) (PreH2 : (((Znth i positions 0) - (Znth i heights 0) ) <= occupied)) (PreH3 : ((i + 1 ) < n)) (PreH4 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH5 : (3 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (positions)) = n)) (PreH8 : (((@Zlength Z) (heights)) = n)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))) (PreH10 : (Pre trees )) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((((@fst Z Z) ((Znth j trees inhabitant))) = (Znth j positions 0)) /\ (((@snd Z Z) ((Znth j trees inhabitant))) = (Znth j heights 0))))) (PreH12 : (1 <= i)) (PreH13 : (i <= (n - 1 ))) (PreH14 : (2 <= answer)) (PreH15 : (answer <= (i + 1 ))) (PreH16 : (PrefixFellingState trees i occupied answer )),
+  (Int64Array.full x n positions )
+  **  (Int64Array.full h n heights )
+  **  ((( &( "x" ) )) # Ptr  |-> x)
+  **  ((( &( "h" ) )) # Ptr  |-> h)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  ((( &( "occupied" ) )) # Int64  |-> (Znth i positions 0))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -395,18 +505,12 @@ forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (n: 
   TT && emp 
 |--
   “ (PrefixFellingState trees 1 (Znth 0 positions 0) 2 ) ”
-  &&  “ forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000)))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
 forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (n: Z)  `(Inhabited (Z * Z)) (PreH1 : (n > 2)) (PreH2 : (1 <= ((@Zlength (Z * Z)) (trees)))) (PreH3 : (((@Zlength (Z * Z)) (trees)) <= 100000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (Z * Z)) (trees)))) -> (((1 <= ((@fst Z Z) ((Znth i trees inhabitant)))) /\ (((@fst Z Z) ((Znth i trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth i trees inhabitant)))) /\ (((@snd Z Z) ((Znth i trees inhabitant))) <= 1000000000))))) (PreH5 : (Pre trees )) (PreH6 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH7 : (((@Zlength Z) (positions)) = n)) (PreH8 : (((@Zlength Z) (heights)) = n)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((@fst Z Z) ((Znth i trees inhabitant))) = (Znth i positions 0)) /\ (((@snd Z Z) ((Znth i trees inhabitant))) = (Znth i heights 0))))),
   (PrefixFellingState trees 1 (Znth 0 positions 0) 2 )
-.
-
-Definition solver_entail_wit_1_split_goal_2 :=
-forall (trees: (@list (Z * Z))) (positions: (@list Z)) (heights: (@list Z)) (n: Z)  `(Inhabited (Z * Z)) (PreH1 : (n > 2)) (PreH2 : (1 <= ((@Zlength (Z * Z)) (trees)))) (PreH3 : (((@Zlength (Z * Z)) (trees)) <= 100000)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (Z * Z)) (trees)))) -> (((1 <= ((@fst Z Z) ((Znth i trees inhabitant)))) /\ (((@fst Z Z) ((Znth i trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth i trees inhabitant)))) /\ (((@snd Z Z) ((Znth i trees inhabitant))) <= 1000000000))))) (PreH5 : (Pre trees )) (PreH6 : (n = ((@Zlength (Z * Z)) (trees)))) (PreH7 : (((@Zlength Z) (positions)) = n)) (PreH8 : (((@Zlength Z) (heights)) = n)) (PreH9 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((@fst Z Z) ((Znth i trees inhabitant))) = (Znth i positions 0)) /\ (((@snd Z Z) ((Znth i trees inhabitant))) = (Znth i heights 0))))),
-  forall (j : Z), (((0 <= j) /\ (j < n)) -> (((1 <= ((@fst Z Z) ((Znth j trees inhabitant)))) /\ (((@fst Z Z) ((Znth j trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth j trees inhabitant)))) /\ (((@snd Z Z) ((Znth j trees inhabitant))) <= 1000000000))))
 .
 
 Definition solver_entail_wit_2_1 :=
@@ -824,6 +928,11 @@ Axiom proof_of_solver_safety_wit_13 : solver_safety_wit_13.
 Axiom proof_of_solver_safety_wit_14 : solver_safety_wit_14.
 Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
 Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
+Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
+Axiom proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Axiom proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
+Axiom proof_of_solver_safety_wit_21 : solver_safety_wit_21.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

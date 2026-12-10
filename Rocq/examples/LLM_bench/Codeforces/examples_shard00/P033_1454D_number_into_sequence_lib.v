@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -72,8 +71,7 @@ Definition FinalOutputSequence
   rest * Z.pow best_prime (best_exp - 1) = n /\
   Spec n result.
 
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.ZArith.Znumtheory.
+From Stdlib Require Import Permutation Znumtheory.
 Import ListNotations.
 
 Definition FactorProfileProduct (ps es : list Z) : Z :=
@@ -136,8 +134,7 @@ Definition FactorExtractProfile
     FactorSearchProfile n value (p + 1) best_prime best_exp
       (ps ++ [p]) (es ++ [e])).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.ZArith.Zpow_facts.
+From Stdlib Require Import Lia Zpow_facts.
 
 Lemma fold_mul_positive__search_initialization :
   forall l,
@@ -410,7 +407,7 @@ Proof.
   - intros _ Hle. apply Hsuccess_le. exact Hle.
 Qed.
 
-Require Import Coq.ZArith.Zquot.
+From Stdlib Require Import Zquot.
 Lemma best_power_choice_small__search_initialization :
   forall n,
     2 <= n < 4 ->

@@ -4,6 +4,52 @@ Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P026_1355A_seque
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P026_1355A_sequence_with_digits_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i64; i64], i64)%ctype :=
+  fun F =>
+ALL (a1: Z),
+HoareFun ([i64; i64], i64)%ctype
+  (fun '((_ as a), (_ as k)) =>
+  (“ (1 <= a1) ”
+  &&  “ (a1 <= 1000000000000000000) ”
+  &&  “ (1 <= k) ”
+  &&  “ (k <= 10000000000000000) ”
+  &&  “ (a = a1) ”
+  &&  emp))
+  (fun '((_ as a), (_ as k)) retval =>
+  (“ (Spec a1 k retval ) ”
+  &&  emp))
+  F.
+End solver.
+Module step.
+Definition default : naive_C_Rules.Spec ([i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64], i64)%ctype
+  (fun x =>
+  (“ (1 <= x) ”
+  &&  “ (x <= 1810000000000000000) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval <= 81) ”
+  &&  “ (DigitRecurrenceStep x (x + retval ) ) ”
+  &&  emp))
+  F.
+End step.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module step.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "step" ) ) Specs.step.default.
+End step.
+End FnPtrSpec.
+
 (*----- Function step -----*)
 
 Definition step_safety_wit_1 :=
@@ -340,6 +386,16 @@ forall (a1: Z) (a: Z) (k: Z) (i: Z) (a_2: Z) (retval: Z)  (PreH1 : (retval <> 0)
   &&  “ ((INT64_MIN) <= (i + 1 )) ”
 .
 
+Definition solver_safety_wit_4 :=
+forall (a1: Z) (a: Z) (k: Z) (i: Z) (a_2: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 81)) (PreH4 : (DigitRecurrenceStep a_2 (a_2 + retval ) )) (PreH5 : (i < k)) (PreH6 : (a = a1)) (PreH7 : (1 <= a1)) (PreH8 : (a1 <= 1000000000000000000)) (PreH9 : (1 <= k)) (PreH10 : (k <= 10000000000000000)) (PreH11 : (1 <= i)) (PreH12 : (i <= k)) (PreH13 : (a1 <= a_2)) (PreH14 : (a_2 <= (a1 + (81 * (i - 1 ) ) ))) (PreH15 : (a_2 <= 1810000000000000000)) (PreH16 : (SequencePrefix a1 i a_2 )),
+  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "i" ) )) # Int64  |-> i)
+  **  ((( &( "a" ) )) # Int64  |-> (a_2 + retval ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
 Definition solver_entail_wit_1 :=
 (
 forall (a1: Z) (a: Z) (k: Z)  (PreH1 : (1 <= a1)) (PreH2 : (a1 <= 1000000000000000000)) (PreH3 : (1 <= k)) (PreH4 : (k <= 10000000000000000)) (PreH5 : (a = a1)),
@@ -504,6 +560,7 @@ Axiom proof_of_step_return_wit_1 : step_return_wit_1.
 Axiom proof_of_solver_safety_wit_1 : solver_safety_wit_1.
 Axiom proof_of_solver_safety_wit_2 : solver_safety_wit_2.
 Axiom proof_of_solver_safety_wit_3 : solver_safety_wit_3.
+Axiom proof_of_solver_safety_wit_4 : solver_safety_wit_4.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

@@ -10,6 +10,101 @@ From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_proof.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_goal.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_proof.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i8; i32; i32;  * i8.[8]], i32)%ctype :=
+  fun F =>
+ALL (_ : Inhabited (@list Z)),
+ALL (cursor: Z),
+ALL (text: (@list Z)),
+ALL (out_before: (@list (@list Z))),
+HoareFun ([ * i8; i32; i32;  * i8.[8]], i32)%ctype
+  (fun '((_ as s), ((_ as n), ((_ as k), (_ as out)))) =>
+  (“ (1 <= k) ”
+  &&  “ (k <= n) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((((((65 <= (Znth i text 0)) /\ ((Znth i text 0) <= 90)) \/ ((48 <= (Znth i text 0)) /\ ((Znth i text 0) <= 57))) \/ ((Znth i text 0) = 46)) \/ ((Znth i text 0) = 33)) \/ ((Znth i text 0) = 44)) \/ ((Znth i text 0) = 63))) ”
+  &&  “ (n = ((@Zlength Z) (text))) ”
+  &&  “ (k = cursor) ”
+  &&  “ (((@Zlength (@list Z)) (out_before)) = (3 * n )) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i out_before inhabitant))) = 8)) ”
+  &&  (CharArray.full s n text )
+  **  (CharArray2.full out (3 * n ) 8 out_before )))
+  (fun '((_ as s), ((_ as n), ((_ as k), (_ as out)))) retval =>
+  (EX (out_spec: (@list (Z * Z)))  (out_after: (@list (@list Z))) ,
+  “ (Spec cursor text out_spec ) ”
+  &&  “ (SolverOutputBridge (3 * n ) out_spec retval out_before out_after ) ”
+  &&  (CharArray.full s n text )
+  **  (CharArray2.full out (3 * n ) 8 out_after )))
+  F.
+End solver.
+Module write_print.
+Definition default : naive_C_Rules.Spec ([ * i8; i8], void)%ctype :=
+  fun F =>
+ALL (before: (@list Z)),
+HoareFun ([ * i8; i8], void)%ctype
+  (fun '((_ as dst), (_ as ch)) =>
+  (“ (((@Zlength Z) (before)) = 8) ”
+  &&  (CharArray.full dst 8 before )))
+  (fun '((_ as dst), (_ as ch)) (_ : unit) =>
+  (EX (after: (@list Z)) ,
+  “ (((@Zlength Z) (after)) = 8) ”
+  &&  “ (ActionSlotBridge (PrintAction (ch)) before after ) ”
+  &&  (CharArray.full dst 8 after )))
+  F.
+End write_print.
+Module write_right.
+Definition default : naive_C_Rules.Spec ([ * i8], void)%ctype :=
+  fun F =>
+ALL (before: (@list Z)),
+HoareFun ([ * i8], void)%ctype
+  (fun dst =>
+  (“ (((@Zlength Z) (before)) = 8) ”
+  &&  (CharArray.full dst 8 before )))
+  (fun dst (_ : unit) =>
+  (EX (after: (@list Z)) ,
+  “ (((@Zlength Z) (after)) = 8) ”
+  &&  “ (ActionSlotBridge RightAction before after ) ”
+  &&  (CharArray.full dst 8 after )))
+  F.
+End write_right.
+Module write_left.
+Definition default : naive_C_Rules.Spec ([ * i8], void)%ctype :=
+  fun F =>
+ALL (before: (@list Z)),
+HoareFun ([ * i8], void)%ctype
+  (fun dst =>
+  (“ (((@Zlength Z) (before)) = 8) ”
+  &&  (CharArray.full dst 8 before )))
+  (fun dst (_ : unit) =>
+  (EX (after: (@list Z)) ,
+  “ (((@Zlength Z) (after)) = 8) ”
+  &&  “ (ActionSlotBridge LeftAction before after ) ”
+  &&  (CharArray.full dst 8 after )))
+  F.
+End write_left.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module write_print.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "write_print" ) ) Specs.write_print.default.
+End write_print.
+Module write_right.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "write_right" ) ) Specs.write_right.default.
+End write_right.
+Module write_left.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "write_left" ) ) Specs.write_left.default.
+End write_left.
+End FnPtrSpec.
+
 (*----- Function write_left -----*)
 
 Definition write_left_safety_wit_1 :=
@@ -735,6 +830,22 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   **  ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> t)
+  **  (CharArray.full s n text )
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_9 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) <= (n - k ))) (PreH11 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH12 : (1 < p)) (PreH13 : (p <= k)) (PreH14 : (0 <= t)) (PreH15 : (t < (3 * n ))) (PreH16 : (0 <= (t + 1 ))) (PreH17 : ((t + 1 ) < (3 * n ))) (PreH18 : (((t + (p - 1 ) ) + ((2 * n ) - 1 ) ) < (3 * n ))) (PreH19 : (t = ((@Zlength (Z * Z)) ((LeftWalkPlan (k) (p)))))) (PreH20 : (SolverOutputBridge (3 * n ) (LeftWalkPlan (k) (p)) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "t" ) )) # Int  |-> (t + 1 ))
   **  (CharArray.full s n text )
   **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
@@ -743,7 +854,23 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= (p - 1 )) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_10 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) <= (n - k ))) (PreH11 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH12 : (1 < p)) (PreH13 : (p <= k)) (PreH14 : (0 <= t)) (PreH15 : (t < (3 * n ))) (PreH16 : (0 <= (t + 1 ))) (PreH17 : ((t + 1 ) < (3 * n ))) (PreH18 : (((t + (p - 1 ) ) + ((2 * n ) - 1 ) ) < (3 * n ))) (PreH19 : (t = ((@Zlength (Z * Z)) ((LeftWalkPlan (k) (p)))))) (PreH20 : (SolverOutputBridge (3 * n ) (LeftWalkPlan (k) (p)) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> (t + 1 ))
+  **  (CharArray.full s n text )
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_11 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z)  `(Inhabited (@list Z)) (PreH1 : (p <= 1)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (k = cursor)) (PreH9 : ((k - 1 ) <= (n - k ))) (PreH10 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH11 : (1 <= p)) (PreH12 : (p <= k)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (((t + (p - 1 ) ) + ((2 * n ) - 1 ) ) < (3 * n ))) (PreH16 : (t = ((@Zlength (Z * Z)) ((LeftWalkPlan (k) (p)))))) (PreH17 : (SolverOutputBridge (3 * n ) (LeftWalkPlan (k) (p)) t out_before rows )) (PreH18 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))),
   ((( &( "p" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -758,7 +885,7 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_12 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1 ) <= (n - k ))) (PreH9 : (1 <= p)) (PreH10 : (p <= n)) (PreH11 : (0 <= t)) (PreH12 : (t < (3 * n ))) (PreH13 : (0 <= (t + 1 ))) (PreH14 : ((t + 1 ) < (3 * n ))) (PreH15 : ((p < n) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH16 : ((t + ((2 * (n - p ) ) + 1 ) ) < (3 * n ))) (PreH17 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))))))) (PreH18 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH19 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))) t out_before rows )) (PreH20 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH21 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -774,7 +901,7 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= (p - 1 )) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_13 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1 ) <= (n - k ))) (PreH9 : (1 <= p)) (PreH10 : (p <= n)) (PreH11 : (0 <= t)) (PreH12 : (t < (3 * n ))) (PreH13 : (0 <= (t + 1 ))) (PreH14 : ((t + 1 ) < (3 * n ))) (PreH15 : ((p < n) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH16 : ((t + ((2 * (n - p ) ) + 1 ) ) < (3 * n ))) (PreH17 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))))))) (PreH18 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH19 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))) t out_before rows )) (PreH20 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH21 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -790,7 +917,7 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_14 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1 ) <= (n - k ))) (PreH9 : (1 <= p)) (PreH10 : (p <= n)) (PreH11 : (0 <= t)) (PreH12 : (t < (3 * n ))) (PreH13 : (0 <= (t + 1 ))) (PreH14 : ((t + 1 ) < (3 * n ))) (PreH15 : ((p < n) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH16 : ((t + ((2 * (n - p ) ) + 1 ) ) < (3 * n ))) (PreH17 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))))))) (PreH18 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH19 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))) t out_before rows )) (PreH20 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH21 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -806,7 +933,7 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_15 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge (PrintAction ((Znth (p - 1 ) text 0))) (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) <= (n - k ))) (PreH11 : (1 <= p)) (PreH12 : (p <= n)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (0 <= (t + 1 ))) (PreH16 : ((t + 1 ) < (3 * n ))) (PreH17 : ((p < n) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH18 : ((t + ((2 * (n - p ) ) + 1 ) ) < (3 * n ))) (PreH19 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))))))) (PreH20 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH21 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))) t out_before rows )) (PreH22 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH23 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
   **  (CharArray.full s n text )
@@ -822,7 +949,23 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= (t + 1 )) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_16 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge (PrintAction ((Znth (p - 1 ) text 0))) (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) <= (n - k ))) (PreH11 : (1 <= p)) (PreH12 : (p <= n)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (0 <= (t + 1 ))) (PreH16 : ((t + 1 ) < (3 * n ))) (PreH17 : ((p < n) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH18 : ((t + ((2 * (n - p ) ) + 1 ) ) < (3 * n ))) (PreH19 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))))))) (PreH20 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH21 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))) t out_before rows )) (PreH22 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH23 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
+  **  (CharArray.full s n text )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> t)
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_17 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1 ) <= (n - k ))) (PreH9 : (1 <= p)) (PreH10 : (p < n)) (PreH11 : (0 <= t)) (PreH12 : (t < (3 * n ))) (PreH13 : (0 <= (t + 1 ))) (PreH14 : ((t + 1 ) < (3 * n ))) (PreH15 : ((t + (2 * (n - p ) ) ) < (3 * n ))) (PreH16 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))))))) (PreH17 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH18 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))) t out_before rows )) (PreH19 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH20 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -838,7 +981,7 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_18 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) <= (n - k ))) (PreH11 : (1 <= p)) (PreH12 : (p < n)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (0 <= (t + 1 ))) (PreH16 : ((t + 1 ) < (3 * n ))) (PreH17 : ((t + (2 * (n - p ) ) ) < (3 * n ))) (PreH18 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))))))) (PreH19 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH20 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -852,58 +995,10 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
 |--
   “ ((t + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (t + 1 )) ”
-.
-
-Definition solver_safety_wit_16 :=
-forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) <= (n - k ))) (PreH11 : (1 <= p)) (PreH12 : (p < n)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (0 <= (t + 1 ))) (PreH16 : ((t + 1 ) < (3 * n ))) (PreH17 : ((t + (2 * (n - p ) ) ) < (3 * n ))) (PreH18 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))))))) (PreH19 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH20 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
-  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "p" ) )) # Int  |-> p)
-  **  ((( &( "t" ) )) # Int  |-> (t + 1 ))
-  **  (CharArray.full s n text )
-  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
-|--
-  “ ((p + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (p + 1 )) ”
-.
-
-Definition solver_safety_wit_17 :=
-forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (p >= n)) (PreH2 : (((@Zlength Z) (after)) = 8)) (PreH3 : (ActionSlotBridge (PrintAction ((Znth (p - 1 ) text 0))) (Znth t rows inhabitant) after )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH9 : (n = ((@Zlength Z) (text)))) (PreH10 : (k = cursor)) (PreH11 : ((k - 1 ) <= (n - k ))) (PreH12 : (1 <= p)) (PreH13 : (p <= n)) (PreH14 : (0 <= t)) (PreH15 : (t < (3 * n ))) (PreH16 : (0 <= (t + 1 ))) (PreH17 : ((t + 1 ) < (3 * n ))) (PreH18 : ((p < n) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH19 : ((t + ((2 * (n - p ) ) + 1 ) ) < (3 * n ))) (PreH20 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))))))) (PreH21 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH22 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))) t out_before rows )) (PreH23 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH24 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
-  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
-  **  (CharArray.full s n text )
-  **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "p" ) )) # Int  |-> p)
-  **  ((( &( "t" ) )) # Int  |-> (t + 1 ))
-  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
-|--
-  “ ((p + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (p + 1 )) ”
-.
-
-Definition solver_safety_wit_18 :=
-forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1 ) > (n - k ))) (PreH9 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH10 : (k <= p)) (PreH11 : (p < n)) (PreH12 : (0 <= t)) (PreH13 : (t < (3 * n ))) (PreH14 : (0 <= (t + 1 ))) (PreH15 : ((t + 1 ) < (3 * n ))) (PreH16 : (((t + (n - p ) ) + ((2 * n ) - 1 ) ) < (3 * n ))) (PreH17 : (t = ((@Zlength (Z * Z)) ((RightWalkPlan (k) (p)))))) (PreH18 : (SolverOutputBridge (3 * n ) (RightWalkPlan (k) (p)) t out_before rows )) (PreH19 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH20 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
-  ((( &( "n" ) )) # Int  |-> n)
-  **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((( &( "s" ) )) # Ptr  |-> s)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "p" ) )) # Int  |-> p)
-  **  ((( &( "t" ) )) # Int  |-> t)
-  **  (CharArray.full s n text )
-  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
-  **  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 (Znth t rows inhabitant) )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_19 :=
-forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) > (n - k ))) (PreH11 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH12 : (k <= p)) (PreH13 : (p < n)) (PreH14 : (0 <= t)) (PreH15 : (t < (3 * n ))) (PreH16 : (0 <= (t + 1 ))) (PreH17 : ((t + 1 ) < (3 * n ))) (PreH18 : (((t + (n - p ) ) + ((2 * n ) - 1 ) ) < (3 * n ))) (PreH19 : (t = ((@Zlength (Z * Z)) ((RightWalkPlan (k) (p)))))) (PreH20 : (SolverOutputBridge (3 * n ) (RightWalkPlan (k) (p)) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) <= (n - k ))) (PreH11 : (1 <= p)) (PreH12 : (p < n)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (0 <= (t + 1 ))) (PreH16 : ((t + 1 ) < (3 * n ))) (PreH17 : ((t + (2 * (n - p ) ) ) < (3 * n ))) (PreH18 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))))))) (PreH19 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH20 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -914,12 +1009,12 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   **  (CharArray.full s n text )
   **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
 |--
-  “ ((t + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (t + 1 )) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_safety_wit_20 :=
-forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) > (n - k ))) (PreH11 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH12 : (k <= p)) (PreH13 : (p < n)) (PreH14 : (0 <= t)) (PreH15 : (t < (3 * n ))) (PreH16 : (0 <= (t + 1 ))) (PreH17 : ((t + 1 ) < (3 * n ))) (PreH18 : (((t + (n - p ) ) + ((2 * n ) - 1 ) ) < (3 * n ))) (PreH19 : (t = ((@Zlength (Z * Z)) ((RightWalkPlan (k) (p)))))) (PreH20 : (SolverOutputBridge (3 * n ) (RightWalkPlan (k) (p)) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) <= (n - k ))) (PreH11 : (1 <= p)) (PreH12 : (p < n)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (0 <= (t + 1 ))) (PreH16 : ((t + 1 ) < (3 * n ))) (PreH17 : ((t + (2 * (n - p ) ) ) < (3 * n ))) (PreH18 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))))))) (PreH19 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH20 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -935,6 +1030,134 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
 .
 
 Definition solver_safety_wit_21 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) <= (n - k ))) (PreH11 : (1 <= p)) (PreH12 : (p < n)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (0 <= (t + 1 ))) (PreH16 : ((t + 1 ) < (3 * n ))) (PreH17 : ((t + (2 * (n - p ) ) ) < (3 * n ))) (PreH18 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))))))) (PreH19 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH20 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> (t + 1 ))
+  **  (CharArray.full s n text )
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_22 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (p >= n)) (PreH2 : (((@Zlength Z) (after)) = 8)) (PreH3 : (ActionSlotBridge (PrintAction ((Znth (p - 1 ) text 0))) (Znth t rows inhabitant) after )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH9 : (n = ((@Zlength Z) (text)))) (PreH10 : (k = cursor)) (PreH11 : ((k - 1 ) <= (n - k ))) (PreH12 : (1 <= p)) (PreH13 : (p <= n)) (PreH14 : (0 <= t)) (PreH15 : (t < (3 * n ))) (PreH16 : (0 <= (t + 1 ))) (PreH17 : ((t + 1 ) < (3 * n ))) (PreH18 : ((p < n) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH19 : ((t + ((2 * (n - p ) ) + 1 ) ) < (3 * n ))) (PreH20 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))))))) (PreH21 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH22 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))) t out_before rows )) (PreH23 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH24 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
+  **  (CharArray.full s n text )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> (t + 1 ))
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+|--
+  “ ((p + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (p + 1 )) ”
+.
+
+Definition solver_safety_wit_23 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (p >= n)) (PreH2 : (((@Zlength Z) (after)) = 8)) (PreH3 : (ActionSlotBridge (PrintAction ((Znth (p - 1 ) text 0))) (Znth t rows inhabitant) after )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH9 : (n = ((@Zlength Z) (text)))) (PreH10 : (k = cursor)) (PreH11 : ((k - 1 ) <= (n - k ))) (PreH12 : (1 <= p)) (PreH13 : (p <= n)) (PreH14 : (0 <= t)) (PreH15 : (t < (3 * n ))) (PreH16 : (0 <= (t + 1 ))) (PreH17 : ((t + 1 ) < (3 * n ))) (PreH18 : ((p < n) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH19 : ((t + ((2 * (n - p ) ) + 1 ) ) < (3 * n ))) (PreH20 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))))))) (PreH21 : (Spec k text (LeftFirstPlan (k) (text)) )) (PreH22 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((LeftWalkPlan (k) (1))) ((ForwardSweepPlan (text) (p)))) t out_before rows )) (PreH23 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH24 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
+  **  (CharArray.full s n text )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> (t + 1 ))
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_24 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1 ) > (n - k ))) (PreH9 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH10 : (k <= p)) (PreH11 : (p < n)) (PreH12 : (0 <= t)) (PreH13 : (t < (3 * n ))) (PreH14 : (0 <= (t + 1 ))) (PreH15 : ((t + 1 ) < (3 * n ))) (PreH16 : (((t + (n - p ) ) + ((2 * n ) - 1 ) ) < (3 * n ))) (PreH17 : (t = ((@Zlength (Z * Z)) ((RightWalkPlan (k) (p)))))) (PreH18 : (SolverOutputBridge (3 * n ) (RightWalkPlan (k) (p)) t out_before rows )) (PreH19 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH20 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> t)
+  **  (CharArray.full s n text )
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+  **  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 (Znth t rows inhabitant) )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition solver_safety_wit_25 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) > (n - k ))) (PreH11 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH12 : (k <= p)) (PreH13 : (p < n)) (PreH14 : (0 <= t)) (PreH15 : (t < (3 * n ))) (PreH16 : (0 <= (t + 1 ))) (PreH17 : ((t + 1 ) < (3 * n ))) (PreH18 : (((t + (n - p ) ) + ((2 * n ) - 1 ) ) < (3 * n ))) (PreH19 : (t = ((@Zlength (Z * Z)) ((RightWalkPlan (k) (p)))))) (PreH20 : (SolverOutputBridge (3 * n ) (RightWalkPlan (k) (p)) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> t)
+  **  (CharArray.full s n text )
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+|--
+  “ ((t + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (t + 1 )) ”
+.
+
+Definition solver_safety_wit_26 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) > (n - k ))) (PreH11 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH12 : (k <= p)) (PreH13 : (p < n)) (PreH14 : (0 <= t)) (PreH15 : (t < (3 * n ))) (PreH16 : (0 <= (t + 1 ))) (PreH17 : ((t + 1 ) < (3 * n ))) (PreH18 : (((t + (n - p ) ) + ((2 * n ) - 1 ) ) < (3 * n ))) (PreH19 : (t = ((@Zlength (Z * Z)) ((RightWalkPlan (k) (p)))))) (PreH20 : (SolverOutputBridge (3 * n ) (RightWalkPlan (k) (p)) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> t)
+  **  (CharArray.full s n text )
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_27 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) > (n - k ))) (PreH11 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH12 : (k <= p)) (PreH13 : (p < n)) (PreH14 : (0 <= t)) (PreH15 : (t < (3 * n ))) (PreH16 : (0 <= (t + 1 ))) (PreH17 : ((t + 1 ) < (3 * n ))) (PreH18 : (((t + (n - p ) ) + ((2 * n ) - 1 ) ) < (3 * n ))) (PreH19 : (t = ((@Zlength (Z * Z)) ((RightWalkPlan (k) (p)))))) (PreH20 : (SolverOutputBridge (3 * n ) (RightWalkPlan (k) (p)) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> (t + 1 ))
+  **  (CharArray.full s n text )
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+|--
+  “ ((p + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (p + 1 )) ”
+.
+
+Definition solver_safety_wit_28 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge RightAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) > (n - k ))) (PreH11 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH12 : (k <= p)) (PreH13 : (p < n)) (PreH14 : (0 <= t)) (PreH15 : (t < (3 * n ))) (PreH16 : (0 <= (t + 1 ))) (PreH17 : ((t + 1 ) < (3 * n ))) (PreH18 : (((t + (n - p ) ) + ((2 * n ) - 1 ) ) < (3 * n ))) (PreH19 : (t = ((@Zlength (Z * Z)) ((RightWalkPlan (k) (p)))))) (PreH20 : (SolverOutputBridge (3 * n ) (RightWalkPlan (k) (p)) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> (t + 1 ))
+  **  (CharArray.full s n text )
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_29 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1 ) > (n - k ))) (PreH9 : (0 <= p)) (PreH10 : (p <= n)) (PreH11 : (0 <= t)) (PreH12 : (t < (3 * n ))) (PreH13 : ((p > 0) -> ((t + ((2 * p ) - 1 ) ) < (3 * n )))) (PreH14 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))))))) (PreH15 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH16 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))) t out_before rows )) (PreH17 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -949,7 +1172,7 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_30 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1 ) > (n - k ))) (PreH9 : (1 <= p)) (PreH10 : (p <= n)) (PreH11 : (0 <= t)) (PreH12 : (t < (3 * n ))) (PreH13 : (0 <= (t + 1 ))) (PreH14 : ((t + 1 ) < (3 * n ))) (PreH15 : ((p > 1) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH16 : ((t + ((2 * p ) - 1 ) ) < (3 * n ))) (PreH17 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))))))) (PreH18 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH19 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))) t out_before rows )) (PreH20 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH21 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -965,7 +1188,7 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= (p - 1 )) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_31 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1 ) > (n - k ))) (PreH9 : (1 <= p)) (PreH10 : (p <= n)) (PreH11 : (0 <= t)) (PreH12 : (t < (3 * n ))) (PreH13 : (0 <= (t + 1 ))) (PreH14 : ((t + 1 ) < (3 * n ))) (PreH15 : ((p > 1) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH16 : ((t + ((2 * p ) - 1 ) ) < (3 * n ))) (PreH17 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))))))) (PreH18 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH19 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))) t out_before rows )) (PreH20 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH21 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -981,7 +1204,7 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_32 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1 ) > (n - k ))) (PreH9 : (1 <= p)) (PreH10 : (p <= n)) (PreH11 : (0 <= t)) (PreH12 : (t < (3 * n ))) (PreH13 : (0 <= (t + 1 ))) (PreH14 : ((t + 1 ) < (3 * n ))) (PreH15 : ((p > 1) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH16 : ((t + ((2 * p ) - 1 ) ) < (3 * n ))) (PreH17 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))))))) (PreH18 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH19 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))) t out_before rows )) (PreH20 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH21 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -997,7 +1220,7 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_33 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge (PrintAction ((Znth (p - 1 ) text 0))) (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) > (n - k ))) (PreH11 : (1 <= p)) (PreH12 : (p <= n)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (0 <= (t + 1 ))) (PreH16 : ((t + 1 ) < (3 * n ))) (PreH17 : ((p > 1) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH18 : ((t + ((2 * p ) - 1 ) ) < (3 * n ))) (PreH19 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))))))) (PreH20 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH21 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))) t out_before rows )) (PreH22 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH23 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
   **  (CharArray.full s n text )
@@ -1013,7 +1236,23 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= (t + 1 )) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_34 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge (PrintAction ((Znth (p - 1 ) text 0))) (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) > (n - k ))) (PreH11 : (1 <= p)) (PreH12 : (p <= n)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (0 <= (t + 1 ))) (PreH16 : ((t + 1 ) < (3 * n ))) (PreH17 : ((p > 1) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH18 : ((t + ((2 * p ) - 1 ) ) < (3 * n ))) (PreH19 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))))))) (PreH20 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH21 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))) t out_before rows )) (PreH22 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH23 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
+  **  (CharArray.full s n text )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> t)
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_35 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge (PrintAction ((Znth (p - 1 ) text 0))) (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) > (n - k ))) (PreH11 : (1 <= p)) (PreH12 : (p <= n)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (0 <= (t + 1 ))) (PreH16 : ((t + 1 ) < (3 * n ))) (PreH17 : ((p > 1) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH18 : ((t + ((2 * p ) - 1 ) ) < (3 * n ))) (PreH19 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))))))) (PreH20 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH21 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))) t out_before rows )) (PreH22 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH23 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
   **  (CharArray.full s n text )
@@ -1029,7 +1268,7 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_36 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z)  `(Inhabited (@list Z)) (PreH1 : (1 <= k)) (PreH2 : (k <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH6 : (n = ((@Zlength Z) (text)))) (PreH7 : (k = cursor)) (PreH8 : ((k - 1 ) > (n - k ))) (PreH9 : (1 < p)) (PreH10 : (p <= n)) (PreH11 : (0 <= t)) (PreH12 : (t < (3 * n ))) (PreH13 : (0 <= (t + 1 ))) (PreH14 : ((t + 1 ) < (3 * n ))) (PreH15 : ((t + (2 * (p - 1 ) ) ) < (3 * n ))) (PreH16 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))))))) (PreH17 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH18 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))) t out_before rows )) (PreH19 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH20 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -1045,7 +1284,7 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_37 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) > (n - k ))) (PreH11 : (1 < p)) (PreH12 : (p <= n)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (0 <= (t + 1 ))) (PreH16 : ((t + 1 ) < (3 * n ))) (PreH17 : ((t + (2 * (p - 1 ) ) ) < (3 * n ))) (PreH18 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))))))) (PreH19 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH20 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1061,7 +1300,23 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= (t + 1 )) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_38 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) > (n - k ))) (PreH11 : (1 < p)) (PreH12 : (p <= n)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (0 <= (t + 1 ))) (PreH16 : ((t + 1 ) < (3 * n ))) (PreH17 : ((t + (2 * (p - 1 ) ) ) < (3 * n ))) (PreH18 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))))))) (PreH19 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH20 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> t)
+  **  (CharArray.full s n text )
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_39 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) > (n - k ))) (PreH11 : (1 < p)) (PreH12 : (p <= n)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (0 <= (t + 1 ))) (PreH16 : ((t + 1 ) < (3 * n ))) (PreH17 : ((t + (2 * (p - 1 ) ) ) < (3 * n ))) (PreH18 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))))))) (PreH19 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH20 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1077,7 +1332,23 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
   &&  “ ((INT_MIN) <= (p - 1 )) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_40 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (((@Zlength Z) (after)) = 8)) (PreH2 : (ActionSlotBridge LeftAction (Znth t rows inhabitant) after )) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH8 : (n = ((@Zlength Z) (text)))) (PreH9 : (k = cursor)) (PreH10 : ((k - 1 ) > (n - k ))) (PreH11 : (1 < p)) (PreH12 : (p <= n)) (PreH13 : (0 <= t)) (PreH14 : (t < (3 * n ))) (PreH15 : (0 <= (t + 1 ))) (PreH16 : ((t + 1 ) < (3 * n ))) (PreH17 : ((t + (2 * (p - 1 ) ) ) < (3 * n ))) (PreH18 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))))))) (PreH19 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH20 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p))))) (((@cons (Z * Z)) ((PrintAction ((Znth (p - 1 ) text 0)))) ((@nil (Z * Z)))))) t out_before rows )) (PreH21 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH22 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> (t + 1 ))
+  **  (CharArray.full s n text )
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_41 :=
 forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (p <= 1)) (PreH2 : (((@Zlength Z) (after)) = 8)) (PreH3 : (ActionSlotBridge (PrintAction ((Znth (p - 1 ) text 0))) (Znth t rows inhabitant) after )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH9 : (n = ((@Zlength Z) (text)))) (PreH10 : (k = cursor)) (PreH11 : ((k - 1 ) > (n - k ))) (PreH12 : (1 <= p)) (PreH13 : (p <= n)) (PreH14 : (0 <= t)) (PreH15 : (t < (3 * n ))) (PreH16 : (0 <= (t + 1 ))) (PreH17 : ((t + 1 ) < (3 * n ))) (PreH18 : ((p > 1) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH19 : ((t + ((2 * p ) - 1 ) ) < (3 * n ))) (PreH20 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))))))) (PreH21 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH22 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))) t out_before rows )) (PreH23 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH24 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
   (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
   **  (CharArray.full s n text )
@@ -1091,6 +1362,22 @@ forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: 
 |--
   “ ((p - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (p - 1 )) ”
+.
+
+Definition solver_safety_wit_42 :=
+forall (cursor: Z) (text: (@list Z)) (out_before: (@list (@list Z))) (s: Z) (n: Z) (k: Z) (out: Z) (rows: (@list (@list Z))) (p: Z) (t: Z) (after: (@list Z))  `(Inhabited (@list Z)) (PreH1 : (p <= 1)) (PreH2 : (((@Zlength Z) (after)) = 8)) (PreH3 : (ActionSlotBridge (PrintAction ((Znth (p - 1 ) text 0))) (Znth t rows inhabitant) after )) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((((((65 <= (Znth j text 0)) /\ ((Znth j text 0) <= 90)) \/ ((48 <= (Znth j text 0)) /\ ((Znth j text 0) <= 57))) \/ ((Znth j text 0) = 46)) \/ ((Znth j text 0) = 33)) \/ ((Znth j text 0) = 44)) \/ ((Znth j text 0) = 63)))) (PreH9 : (n = ((@Zlength Z) (text)))) (PreH10 : (k = cursor)) (PreH11 : ((k - 1 ) > (n - k ))) (PreH12 : (1 <= p)) (PreH13 : (p <= n)) (PreH14 : (0 <= t)) (PreH15 : (t < (3 * n ))) (PreH16 : (0 <= (t + 1 ))) (PreH17 : ((t + 1 ) < (3 * n ))) (PreH18 : ((p > 1) -> ((0 <= (t + 2 )) /\ ((t + 2 ) < (3 * n ))))) (PreH19 : ((t + ((2 * p ) - 1 ) ) < (3 * n ))) (PreH20 : (t = ((@Zlength (Z * Z)) (((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))))))) (PreH21 : (Spec k text (RightFirstPlan (k) (text)) )) (PreH22 : (SolverOutputBridge (3 * n ) ((@app (Z * Z)) ((RightWalkPlan (k) (n))) ((BackwardSweepPlan (text) (p)))) t out_before rows )) (PreH23 : forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i rows inhabitant))) = 8))) (PreH24 : (((@Zlength Z) ((Znth t rows inhabitant))) = 8)),
+  (CharArray.full ((out + (t * (8 * sizeof(CHAR)))) + (0 * sizeof(CHAR))) 8 after )
+  **  (CharArray.full s n text )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "t" ) )) # Int  |-> (t + 1 ))
+  **  (CharArray2.missing_i out t 0 (3 * n ) 8 rows )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -2380,6 +2667,18 @@ Axiom proof_of_solver_safety_wit_27 : solver_safety_wit_27.
 Axiom proof_of_solver_safety_wit_28 : solver_safety_wit_28.
 Axiom proof_of_solver_safety_wit_29 : solver_safety_wit_29.
 Axiom proof_of_solver_safety_wit_30 : solver_safety_wit_30.
+Axiom proof_of_solver_safety_wit_31 : solver_safety_wit_31.
+Axiom proof_of_solver_safety_wit_32 : solver_safety_wit_32.
+Axiom proof_of_solver_safety_wit_33 : solver_safety_wit_33.
+Axiom proof_of_solver_safety_wit_34 : solver_safety_wit_34.
+Axiom proof_of_solver_safety_wit_35 : solver_safety_wit_35.
+Axiom proof_of_solver_safety_wit_36 : solver_safety_wit_36.
+Axiom proof_of_solver_safety_wit_37 : solver_safety_wit_37.
+Axiom proof_of_solver_safety_wit_38 : solver_safety_wit_38.
+Axiom proof_of_solver_safety_wit_39 : solver_safety_wit_39.
+Axiom proof_of_solver_safety_wit_40 : solver_safety_wit_40.
+Axiom proof_of_solver_safety_wit_41 : solver_safety_wit_41.
+Axiom proof_of_solver_safety_wit_42 : solver_safety_wit_42.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

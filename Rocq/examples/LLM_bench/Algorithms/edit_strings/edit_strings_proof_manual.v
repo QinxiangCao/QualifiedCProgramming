@@ -8,7 +8,6 @@ Local Opaque IntArray.undef_full IntArray.undef_seg IntArray.full IntArray.seg.
 
 
 Require Import AUXLib.MonotonicList.
-Import ListNotations.
 Local Open Scope list_scope.
 Ltac edit_cancel :=
   elim_emp; sepcon_right_assoc;
@@ -29,56 +28,42 @@ Ltac edit_observe :=
       let Hb := fresh "Hread_bounds" in
       pose proof (edit_bounded_read xs i lo hi Hlo Hhi ltac:(lia)) as Hb end end.
 
-Lemma proof_of_max_edit_string_matches_safety_wit_14 : max_edit_string_matches_safety_wit_14.
+Lemma proof_of_max_edit_string_matches_safety_wit_15 : max_edit_string_matches_safety_wit_15.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   edit_observe.
   edit_split_pures; dump_pre_spatial; lia.
 Qed. 
 
-Lemma proof_of_max_edit_string_matches_safety_wit_16 : max_edit_string_matches_safety_wit_16.
+Lemma proof_of_max_edit_string_matches_safety_wit_18 : max_edit_string_matches_safety_wit_18.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   edit_observe.
   edit_split_pures; dump_pre_spatial; lia.
 Qed. 
 
-Lemma proof_of_max_edit_string_matches_safety_wit_26 : max_edit_string_matches_safety_wit_26.
+Lemma proof_of_max_edit_string_matches_safety_wit_29 : max_edit_string_matches_safety_wit_29.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   edit_observe.
   edit_split_pures; dump_pre_spatial; lia.
 Qed. 
 
-Lemma proof_of_max_edit_string_matches_safety_wit_27 : max_edit_string_matches_safety_wit_27.
+Lemma proof_of_max_edit_string_matches_safety_wit_31 : max_edit_string_matches_safety_wit_31.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   edit_observe.
   edit_split_pures; dump_pre_spatial; lia.
 Qed. 
 
-Lemma proof_of_max_edit_string_matches_safety_wit_35 : max_edit_string_matches_safety_wit_35.
+Lemma proof_of_max_edit_string_matches_safety_wit_42 : max_edit_string_matches_safety_wit_42.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   edit_observe.
   edit_split_pures; dump_pre_spatial; lia.
 Qed. 
 
-Lemma proof_of_max_edit_string_matches_safety_wit_37 : max_edit_string_matches_safety_wit_37.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  edit_observe.
-  edit_split_pures; dump_pre_spatial; lia.
-Qed. 
-
-Lemma proof_of_max_edit_string_matches_safety_wit_47 : max_edit_string_matches_safety_wit_47.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  edit_observe.
-  edit_split_pures; dump_pre_spatial; lia.
-Qed. 
-
-Lemma proof_of_max_edit_string_matches_safety_wit_48 : max_edit_string_matches_safety_wit_48.
+Lemma proof_of_max_edit_string_matches_safety_wit_45 : max_edit_string_matches_safety_wit_45.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   edit_observe.
@@ -92,77 +77,21 @@ Proof.
   edit_split_pures; dump_pre_spatial; lia.
 Qed. 
 
-Lemma proof_of_max_edit_string_matches_safety_wit_57 : max_edit_string_matches_safety_wit_57.
+Lemma proof_of_max_edit_string_matches_safety_wit_58 : max_edit_string_matches_safety_wit_58.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   edit_observe.
   edit_split_pures; dump_pre_spatial; lia.
 Qed. 
 
-Lemma proof_of_max_edit_string_matches_safety_wit_64 : max_edit_string_matches_safety_wit_64.
+Lemma proof_of_max_edit_string_matches_safety_wit_70 : max_edit_string_matches_safety_wit_70.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   edit_observe.
   edit_split_pures; dump_pre_spatial; lia.
 Qed. 
 
-Lemma proof_of_max_edit_string_matches_safety_wit_65 : max_edit_string_matches_safety_wit_65.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  edit_observe.
-  edit_split_pures; dump_pre_spatial; lia.
-Qed. 
-
-Lemma proof_of_max_edit_string_matches_safety_wit_66 : max_edit_string_matches_safety_wit_66.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  edit_observe.
-  edit_split_pures; dump_pre_spatial; lia.
-Qed. 
-
-Lemma proof_of_max_edit_string_matches_safety_wit_67 : max_edit_string_matches_safety_wit_67.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  edit_observe.
-  edit_split_pures; dump_pre_spatial; lia.
-Qed. 
-
-Lemma proof_of_max_edit_string_matches_safety_wit_76 : max_edit_string_matches_safety_wit_76.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  edit_observe.
-  edit_split_pures; dump_pre_spatial; lia.
-Qed. 
-
-Lemma proof_of_max_edit_string_matches_safety_wit_77 : max_edit_string_matches_safety_wit_77.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  edit_observe.
-  edit_split_pures; dump_pre_spatial; lia.
-Qed. 
-
-Lemma proof_of_max_edit_string_matches_safety_wit_78 : max_edit_string_matches_safety_wit_78.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  edit_observe.
-  edit_split_pures; dump_pre_spatial; lia.
-Qed. 
-
-Lemma proof_of_max_edit_string_matches_safety_wit_79 : max_edit_string_matches_safety_wit_79.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  edit_observe.
-  edit_split_pures; dump_pre_spatial; lia.
-Qed. 
-
-Lemma proof_of_max_edit_string_matches_safety_wit_80 : max_edit_string_matches_safety_wit_80.
-Proof.
-  LLM_pre_process ltac:(lia || nia || int_auto).
-  edit_observe.
-  edit_split_pures; dump_pre_spatial; lia.
-Qed. 
-
-Lemma proof_of_max_edit_string_matches_safety_wit_81 : max_edit_string_matches_safety_wit_81.
+Lemma proof_of_max_edit_string_matches_safety_wit_72 : max_edit_string_matches_safety_wit_72.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   edit_observe.
@@ -176,7 +105,77 @@ Proof.
   edit_split_pures; dump_pre_spatial; lia.
 Qed. 
 
-Lemma proof_of_max_edit_string_matches_safety_wit_83 : max_edit_string_matches_safety_wit_83.
+Lemma proof_of_max_edit_string_matches_safety_wit_84 : max_edit_string_matches_safety_wit_84.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  edit_observe.
+  edit_split_pures; dump_pre_spatial; lia.
+Qed. 
+
+Lemma proof_of_max_edit_string_matches_safety_wit_86 : max_edit_string_matches_safety_wit_86.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  edit_observe.
+  edit_split_pures; dump_pre_spatial; lia.
+Qed. 
+
+Lemma proof_of_max_edit_string_matches_safety_wit_88 : max_edit_string_matches_safety_wit_88.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  edit_observe.
+  edit_split_pures; dump_pre_spatial; lia.
+Qed. 
+
+Lemma proof_of_max_edit_string_matches_safety_wit_98 : max_edit_string_matches_safety_wit_98.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  edit_observe.
+  edit_split_pures; dump_pre_spatial; lia.
+Qed. 
+
+Lemma proof_of_max_edit_string_matches_safety_wit_100 : max_edit_string_matches_safety_wit_100.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  edit_observe.
+  edit_split_pures; dump_pre_spatial; lia.
+Qed. 
+
+Lemma proof_of_max_edit_string_matches_safety_wit_102 : max_edit_string_matches_safety_wit_102.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  edit_observe.
+  edit_split_pures; dump_pre_spatial; lia.
+Qed. 
+
+Lemma proof_of_max_edit_string_matches_safety_wit_104 : max_edit_string_matches_safety_wit_104.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  edit_observe.
+  edit_split_pures; dump_pre_spatial; lia.
+Qed. 
+
+Lemma proof_of_max_edit_string_matches_safety_wit_106 : max_edit_string_matches_safety_wit_106.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  edit_observe.
+  edit_split_pures; dump_pre_spatial; lia.
+Qed. 
+
+Lemma proof_of_max_edit_string_matches_safety_wit_108 : max_edit_string_matches_safety_wit_108.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  edit_observe.
+  edit_split_pures; dump_pre_spatial; lia.
+Qed. 
+
+Lemma proof_of_max_edit_string_matches_safety_wit_110 : max_edit_string_matches_safety_wit_110.
+Proof.
+  LLM_pre_process ltac:(lia || nia || int_auto).
+  edit_observe.
+  edit_split_pures; dump_pre_spatial; lia.
+Qed. 
+
+Lemma proof_of_max_edit_string_matches_safety_wit_112 : max_edit_string_matches_safety_wit_112.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   edit_observe.

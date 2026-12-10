@@ -3,6 +3,33 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P014_1765E_exchange_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i64; i64; i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64; i64; i64], i64)%ctype
+  (fun '((_ as n), ((_ as a), (_ as b))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 10000000) ”
+  &&  “ (1 <= a) ”
+  &&  “ (a <= 50) ”
+  &&  “ (1 <= b) ”
+  &&  “ (b <= 50) ”
+  &&  emp))
+  (fun '((_ as n), ((_ as a), (_ as b))) retval =>
+  (“ (Spec n a b retval ) ”
+  &&  emp))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=

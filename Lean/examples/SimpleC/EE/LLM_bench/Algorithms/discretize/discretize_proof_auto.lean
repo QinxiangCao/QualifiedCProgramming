@@ -46,6 +46,15 @@ theorem proof_of_partition_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.discre
 theorem proof_of_partition_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.discretize.discretize_goal.partition_safety_wit_9 := by
   sorry
 
+theorem proof_of_partition_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.discretize.discretize_goal.partition_safety_wit_10 := by
+  sorry
+
+theorem proof_of_partition_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.discretize.discretize_goal.partition_safety_wit_11 := by
+  sorry
+
+theorem proof_of_partition_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.discretize.discretize_goal.partition_safety_wit_12 := by
+  sorry
+
 theorem proof_of_partition_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.discretize.discretize_goal.partition_partial_solve_wit_1 := by
   sorry
 
@@ -128,6 +137,18 @@ theorem proof_of_discretize_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.discr
   sorry
 
 theorem proof_of_discretize_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.discretize.discretize_goal.discretize_safety_wit_9 := by
+  sorry
+
+theorem proof_of_discretize_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.discretize.discretize_goal.discretize_safety_wit_10 := by
+  sorry
+
+theorem proof_of_discretize_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.discretize.discretize_goal.discretize_safety_wit_11 := by
+  sorry
+
+theorem proof_of_discretize_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.discretize.discretize_goal.discretize_safety_wit_12 := by
+  sorry
+
+theorem proof_of_discretize_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.discretize.discretize_goal.discretize_safety_wit_13 := by
   sorry
 
 theorem proof_of_discretize_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.discretize.discretize_goal.discretize_partial_solve_wit_1 := by

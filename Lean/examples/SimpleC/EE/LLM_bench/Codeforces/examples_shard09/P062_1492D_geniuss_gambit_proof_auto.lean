@@ -94,6 +94,12 @@ theorem proof_of_solver_safety_wit_29 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_30 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_goal.solver_safety_wit_30 := by
   sorry
 
+theorem proof_of_solver_safety_wit_31 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_goal.solver_safety_wit_31 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_32 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_goal.solver_safety_wit_32 := by
+  sorry
+
 theorem proof_of_solver_entail_wit_8_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_goal.solver_entail_wit_8_1 := by
   sorry
 

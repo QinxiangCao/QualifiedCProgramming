@@ -4,7 +4,7 @@
 From MonadLib Require Import Monad.
 Import MonadNotation. Local Open Scope monad_scope.
 
-Require Import Coq.Unicode.Utf8.
+From Stdlib Require Import Utf8.
 
 #[export] Instance option_monad: Monad option := {
   bind := fun A B mx f =>
@@ -36,7 +36,7 @@ Proof. apply fmap_Some. Qed.
 Lemma fmap_Some_2 {A B} (f : A -> B) mx x : mx = Some x -> f <$> mx = Some (f x).
 Proof. intros. apply fmap_Some; eauto. Qed.
 
-From Coq Require Import ssreflect ssrfun ssrbool.
+From Corelib Require Import ssreflect ssrfun ssrbool.
 
 Lemma fmap_None {A B} (f : A -> B) mx : f <$> mx = None <-> mx = None.
 Proof. by destruct mx. Qed.

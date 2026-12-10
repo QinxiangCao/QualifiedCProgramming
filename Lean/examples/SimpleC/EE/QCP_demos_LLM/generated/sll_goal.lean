@@ -144,6 +144,19 @@ forall (PreH1 : (l = (l1 ++ l2))) (PreH2 : (n = ((@Zlength Int) (l1)))) (PreH3 :
 |--
   “ ((INT_MIN) <= (n + 1)) ”
 
+noncomputable def length_safety_wit_3 : Prop :=
+  forall (l : (List Int)) (p : Int) (l1 : (List Int)) (l2 : (List Int)) (l3 : (List Int)) (pnext : Int) (pdata : Int) (n : Int) (p_2 : Int) ,
+forall (PreH1 : (l = (l1 ++ l2))) (PreH2 : (n = ((@Zlength Int) (l1)))) (PreH3 : (p_2 ≠ (0 : Int))) (PreH4 : (l2 = (pdata :: l3))) (PreH5 : (((@Zlength Int) (l)) <= INT_MAX)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "p" ) )) # Ptr |-> (p_2))
+  ** ((&((p_2 # "list")  ->ₛ "data")) # Int |-> (pdata))
+  ** ((&((p_2 # "list")  ->ₛ "next")) # Ptr |-> (pnext))
+  ** (sllseg p p_2 l1)
+  ** (sll pnext l3)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def length_entail_wit_1 : Prop :=
   (
 forall (l : (List Int)) (p : Int) ,
@@ -1244,6 +1257,7 @@ noncomputable def append_2p_return_wit_1_split_goal_spatial : Prop :=
 
 structure VC_Correct : Type where
   proof_of_length_safety_wit_1 : length_safety_wit_1
+  proof_of_length_safety_wit_3 : length_safety_wit_3
   proof_of_length_entail_wit_2 : length_entail_wit_2
   proof_of_reverse_safety_wit_1 : reverse_safety_wit_1
   proof_of_reverse_entail_wit_2 : reverse_entail_wit_2

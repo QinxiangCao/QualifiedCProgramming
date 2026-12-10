@@ -1,3 +1,4 @@
+/*@ Import Isabelle imports P023_765B_code_obfuscation_lib */
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P023_765B_code_obfuscation_lib
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P023_765B_code_obfuscation_lib

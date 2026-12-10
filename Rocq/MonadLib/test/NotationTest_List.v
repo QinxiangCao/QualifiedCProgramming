@@ -8,8 +8,8 @@
 
     Each example is checked both concretely (by computation) and as pure sugar. *)
 
-Require Import Coq.Lists.List. Import ListNotations.
-Require Import Coq.ZArith.ZArith.
+From Stdlib Require Import List. Import ListNotations.
+From Stdlib Require Import ZArith.
 From MonadLib Require Import Monad.
 From MonadLib.ListMonad Require Import ListBasic.
 Import MonadNotation ListProgNotations.

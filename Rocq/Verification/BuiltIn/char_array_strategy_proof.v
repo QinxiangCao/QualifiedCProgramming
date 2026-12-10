@@ -1,22 +1,10 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Lists.List.
-Require Import Coq.Strings.String.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import ZArith Bool List String Psatz.
 From SimpleC.SL Require Import SeparationLogic.
 From SimpleC.Verification.BuiltIn Require Import char_array_strategy_goal.
 
 Import naive_C_Rules.
 Local Open Scope Z_scope.
 Local Open Scope sac.
-
-Lemma char_array_strategy104_correctness : char_array_strategy104.
-Proof.
-  pre_process_default.
-  sep_apply (CharArray.full_to_undef_full p n l).
-  cancel.
-Qed.
-
 Local Open Scope string.
 
 Lemma char_array_strategy1_correctness : char_array_strategy1.
@@ -255,4 +243,11 @@ Proof.
   2: lia.
   replace (i + n - (i - 1)) with (n + 1) by lia.
   cbn [app]. cancel.
+Qed.
+
+Lemma char_array_strategy104_correctness : char_array_strategy104.
+Proof.
+  pre_process_default.
+  sep_apply_l_atomic (CharArray.full_to_undef_full p n l).
+  cancel.
 Qed.

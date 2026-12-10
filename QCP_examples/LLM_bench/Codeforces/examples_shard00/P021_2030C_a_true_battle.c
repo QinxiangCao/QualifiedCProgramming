@@ -1,3 +1,4 @@
+/*@ Import Isabelle imports P021_2030C_a_true_battle_lib */
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P021_2030C_a_true_battle_lib
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P021_2030C_a_true_battle_lib

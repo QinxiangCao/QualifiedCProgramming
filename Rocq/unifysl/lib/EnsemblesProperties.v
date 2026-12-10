@@ -1,7 +1,7 @@
-Require Import Coq.Sets.Ensembles.
-Require Import Coq.Classes.Morphisms.
+From Stdlib Require Import Ensembles.
+From Corelib Require Import Morphisms.
 Require Import Logic.lib.Ensembles_ext.
-Require Import Coq.Lists.List.
+From Stdlib Require Import List.
 
 Section Properties.
 

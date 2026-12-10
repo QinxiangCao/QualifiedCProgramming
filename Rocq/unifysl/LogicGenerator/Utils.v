@@ -1,4 +1,4 @@
-Require Import Coq.Lists.List.
+From Stdlib Require Import List.
 Open Scope list_scope.
 
 Tactic Notation "when" constr(b) ":" tactic3(t) :=

@@ -1,5 +1,5 @@
 (* Shared minimum predicate for both selection-sort implementations. *)
-From Coq Require Import ZArith List Lia.
+From Stdlib Require Import ZArith List Lia.
 From AUXLib Require Import ListLib MonotonicList.
 Require Import MaxMinLib.MaxMin.
 Local Open Scope Z_scope.
@@ -40,7 +40,7 @@ Proof.
       apply Forall_forall with (x := candidate) in Hall; assumption.
 Qed.
 
-From Coq Require Import ZArith List Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 From AUXLib Require Import ListLib.
 
 (** Mathematical result relation for any in-place ascending-sort

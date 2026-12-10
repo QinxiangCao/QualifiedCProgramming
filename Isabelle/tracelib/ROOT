@@ -1,0 +1,26 @@
+session TraceLib = MonadLib +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0, timeout=600]
+  sessions AUXLib
+  directories "Support" "MonadErr" "StateRel"
+  theories
+    TraceLib
+    TraceLibErr
+    StateRelCommonTactics
+    StateRelGhostCode
+    StateRelTraceBasic
+    StateRelTraceLib
+    StateRelTraceLoop
+    StateRelTraceRecur
+
+session TraceLib_Tests in "Tests" = TraceLib +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0, timeout=600]
+  theories
+    Trace_Logic_Test
+    Trace_Map_Test
+    Normal_Hoare_Test
+    Ghost_Method_Test
+    Destruct_Method_Test
+    Heterogeneous_Specification_Test
+    Common_Method_Test
+    Trace_Computation_Test
+    

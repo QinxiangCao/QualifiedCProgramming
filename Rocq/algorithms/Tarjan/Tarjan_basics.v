@@ -1,7 +1,6 @@
 
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.Morphisms.
+From Stdlib Require Import Classical_Prop List.
+From Corelib Require Import Morphisms.
 Require Import SetsClass.SetsClass.
 From MonadLib.StateRelMonad Require Import StateRelBasic StateRelHoare FixpointLib.
 From TraceLib Require Import TraceBasic TraceLogic TraceRecur CommonTactics MapLib.

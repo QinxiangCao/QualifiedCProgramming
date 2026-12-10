@@ -8,10 +8,6 @@ Editor setup is optional for command-line builds.
 
 ## Install
 
-First [download and install the QCP 2.2.0 binaries](binaries.md). Starting
-with 2.2.0, GitHub does not include `lsp`; extracting the platform archive
-provides the language server at the paths below.
-
 Install `qide.vsix` from the repository root with `Extensions: Install from
 VSIX...`, then configure `qide.lspBinPath` in `.vscode/settings.json`.
 
@@ -19,7 +15,7 @@ Windows:
 
 ```json
 {
-  "qide.lspBinPath": "D:/absolute/path/to/QualifiedCProgramming/bin/windows/lsp.exe",
+  "qide.lspBinPath": "D:/absolute/path/to/qcp-binary-democases/bin/windows/lsp.exe",
   "qide.lspArg": ""
 }
 ```
@@ -28,7 +24,7 @@ Linux:
 
 ```json
 {
-  "qide.lspBinPath": "/absolute/path/to/QualifiedCProgramming/bin/linux/lsp",
+  "qide.lspBinPath": "/absolute/path/to/qcp-binary-democases/bin/linux/lsp",
   "qide.lspArg": ""
 }
 ```
@@ -37,7 +33,7 @@ macOS Apple Silicon:
 
 ```json
 {
-  "qide.lspBinPath": "/absolute/path/to/QualifiedCProgramming/bin/macos-arm64/lsp",
+  "qide.lspBinPath": "/absolute/path/to/qcp-binary-democases/bin/macos-arm64/lsp",
   "qide.lspArg": ""
 }
 ```
@@ -46,7 +42,7 @@ macOS Intel:
 
 ```json
 {
-  "qide.lspBinPath": "/absolute/path/to/QualifiedCProgramming/bin/macos-x86_64/lsp",
+  "qide.lspBinPath": "/absolute/path/to/qcp-binary-democases/bin/macos-x86_64/lsp",
   "qide.lspArg": ""
 }
 ```

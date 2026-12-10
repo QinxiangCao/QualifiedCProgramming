@@ -7,6 +7,52 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 
+Module Specs.
+Module mpn_invert_3by2.
+Definition default : naive_C_Rules.Spec ([u32; u32], u32)%ctype :=
+  fun F =>
+HoareFun ([u32; u32], u32)%ctype
+  (fun '((_ as u1), (_ as u0)) =>
+  (“ ((UINT_MOD ÷ 2 ) <= u1) ”
+  &&  “ (u1 <= UINT_MAX) ”
+  &&  “ (0 <= u0) ”
+  &&  “ (u0 <= UINT_MAX) ”
+  &&  emp))
+  (fun '((_ as u1), (_ as u0)) retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval <= UINT_MAX) ”
+  &&  “ (((retval + UINT_MOD ) * ((UINT_MOD * u1 ) + u0 ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 )) ”
+  &&  “ (((Z.pow (UINT_MOD) (3)) - 1 ) < (((retval + UINT_MOD ) + 1 ) * ((UINT_MOD * u1 ) + u0 ) )) ”
+  &&  emp))
+  F.
+End mpn_invert_3by2.
+Module gmp_umul_ppmm.
+Definition default : naive_C_Rules.Spec ([ * u32;  * u32; u32; u32], void)%ctype :=
+  fun F =>
+HoareFun ([ * u32;  * u32; u32; u32], void)%ctype
+  (fun '((_ as w0), ((_ as w1), ((_ as u), (_ as v)))) =>
+  (((w0) # UInt  |->_)
+  **  ((w1) # UInt  |->_)))
+  (fun '((_ as w0), ((_ as w1), ((_ as u), (_ as v)))) (_ : unit) =>
+  (EX (w0_value: Z)  (w1_value: Z) ,
+  “ (((w1_value * UINT_MOD ) + w0_value ) = (u * v )) ”
+  &&  ((w0) # UInt  |-> w0_value)
+  **  ((w1) # UInt  |-> w1_value)))
+  F.
+End gmp_umul_ppmm.
+End Specs.
+
+Module FnPtrSpec.
+Module mpn_invert_3by2.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "mpn_invert_3by2" ) ) Specs.mpn_invert_3by2.default.
+End mpn_invert_3by2.
+Module gmp_umul_ppmm.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gmp_umul_ppmm" ) ) Specs.gmp_umul_ppmm.default.
+End gmp_umul_ppmm.
+End FnPtrSpec.
+
 (*----- Function mpn_invert_3by2 -----*)
 
 Definition mpn_invert_3by2_safety_wit_1 :=
@@ -121,35 +167,35 @@ forall (u1: Z) (u0: Z) (ul0: Z) (uh0: Z) (qh0: Z)  (PreH1 : (0 <= u1)) (PreH2 : 
 .
 
 Definition mpn_invert_3by2_safety_wit_8 :=
-forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= qh0)) (PreH6 : (qh0 < 65536)) (PreH7 : (0 <= rhalf)) (PreH8 : (rhalf < u1)) (PreH9 : ((((qh0 + 65536 ) * u1 ) + rhalf ) = ((Z.pow (65536) (3)) - 1 ))) (PreH10 : ((UINT_MOD ÷ 2 ) <= u1)),
+forall (u1: Z) (u0: Z) (ul0: Z) (uh0: Z) (qh0: Z)  (PreH1 : ((Z.lor (unsigned_last_nbits ((Z.shiftl (unsigned_last_nbits (((unsigned_last_nbits ((Z.lnot u1)) (32)) - (qh0 * uh0 ) )) (32)) 16)) (32)) 65535) < (qh0 * ul0 ))) (PreH2 : (0 <= u1)) (PreH3 : (u1 <= UINT_MAX)) (PreH4 : (0 <= u0)) (PreH5 : (u0 <= UINT_MAX)) (PreH6 : (ul0 = (Z.land u1 65535))) (PreH7 : (uh0 = (Z.shiftr u1 16))) (PreH8 : (qh0 = ((Z.lxor u1 UINT_MAX) ÷ uh0 ))) (PreH9 : (0 <= ul0)) (PreH10 : (ul0 < 65536)) (PreH11 : (1 <= uh0)) (PreH12 : (uh0 < 65536)) (PreH13 : (u1 = ((uh0 * 65536 ) + ul0 ))) (PreH14 : (0 <= qh0)) (PreH15 : (qh0 < 65536)) (PreH16 : ((UINT_MOD ÷ 2 ) <= u1)),
   ((( &( "u1" ) )) # UInt  |-> u1)
   **  ((( &( "u0" ) )) # UInt  |-> u0)
+  **  ((( &( "ul" ) )) # UInt  |-> ul0)
+  **  ((( &( "uh" ) )) # UInt  |-> uh0)
   **  ((( &( "qh" ) )) # UInt  |-> qh0)
-  **  ((( &( "r" ) )) # UInt  |-> rhalf)
+  **  ((( &( "r" ) )) # UInt  |-> (Z.lor (unsigned_last_nbits ((Z.shiftl (unsigned_last_nbits (((unsigned_last_nbits ((Z.lnot u1)) (32)) - (qh0 * uh0 ) )) (32)) 16)) (32)) 65535))
   **  ((( &( "m" ) )) # UInt  |->_)
-  **  ((( &( "p" ) )) # UInt  |->_)
+  **  ((( &( "p" ) )) # UInt  |-> (qh0 * ul0 ))
   **  ((( &( "ql" ) )) # UInt  |->_)
-  **  ((( &( "ul" ) )) # UInt  |->_)
-  **  ((( &( "uh" ) )) # UInt  |->_)
 |--
-  “ (16 <= 31) ”
-  &&  “ (0 <= 16) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_invert_3by2_safety_wit_9 :=
-forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= qh0)) (PreH6 : (qh0 < 65536)) (PreH7 : (0 <= rhalf)) (PreH8 : (rhalf < u1)) (PreH9 : ((((qh0 + 65536 ) * u1 ) + rhalf ) = ((Z.pow (65536) (3)) - 1 ))) (PreH10 : ((UINT_MOD ÷ 2 ) <= u1)),
+forall (u1: Z) (u0: Z) (ul0: Z) (uh0: Z) (qh0: Z)  (PreH1 : ((unsigned_last_nbits (((Z.lor (unsigned_last_nbits ((Z.shiftl (unsigned_last_nbits (((unsigned_last_nbits ((Z.lnot u1)) (32)) - (qh0 * uh0 ) )) (32)) 16)) (32)) 65535) + u1 )) (32)) < (qh0 * ul0 ))) (PreH2 : ((unsigned_last_nbits (((Z.lor (unsigned_last_nbits ((Z.shiftl (unsigned_last_nbits (((unsigned_last_nbits ((Z.lnot u1)) (32)) - (qh0 * uh0 ) )) (32)) 16)) (32)) 65535) + u1 )) (32)) >= u1)) (PreH3 : ((Z.lor (unsigned_last_nbits ((Z.shiftl (unsigned_last_nbits (((unsigned_last_nbits ((Z.lnot u1)) (32)) - (qh0 * uh0 ) )) (32)) 16)) (32)) 65535) < (qh0 * ul0 ))) (PreH4 : (0 <= u1)) (PreH5 : (u1 <= UINT_MAX)) (PreH6 : (0 <= u0)) (PreH7 : (u0 <= UINT_MAX)) (PreH8 : (ul0 = (Z.land u1 65535))) (PreH9 : (uh0 = (Z.shiftr u1 16))) (PreH10 : (qh0 = ((Z.lxor u1 UINT_MAX) ÷ uh0 ))) (PreH11 : (0 <= ul0)) (PreH12 : (ul0 < 65536)) (PreH13 : (1 <= uh0)) (PreH14 : (uh0 < 65536)) (PreH15 : (u1 = ((uh0 * 65536 ) + ul0 ))) (PreH16 : (0 <= qh0)) (PreH17 : (qh0 < 65536)) (PreH18 : ((UINT_MOD ÷ 2 ) <= u1)),
   ((( &( "u1" ) )) # UInt  |-> u1)
   **  ((( &( "u0" ) )) # UInt  |-> u0)
-  **  ((( &( "qh" ) )) # UInt  |-> qh0)
-  **  ((( &( "r" ) )) # UInt  |-> rhalf)
+  **  ((( &( "ul" ) )) # UInt  |-> ul0)
+  **  ((( &( "uh" ) )) # UInt  |-> uh0)
+  **  ((( &( "qh" ) )) # UInt  |-> (qh0 - 1 ))
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((Z.lor (unsigned_last_nbits ((Z.shiftl (unsigned_last_nbits (((unsigned_last_nbits ((Z.lnot u1)) (32)) - (qh0 * uh0 ) )) (32)) 16)) (32)) 65535) + u1 )) (32)))
   **  ((( &( "m" ) )) # UInt  |->_)
-  **  ((( &( "p" ) )) # UInt  |->_)
+  **  ((( &( "p" ) )) # UInt  |-> (qh0 * ul0 ))
   **  ((( &( "ql" ) )) # UInt  |->_)
-  **  ((( &( "ul" ) )) # UInt  |->_)
-  **  ((( &( "uh" ) )) # UInt  |->_)
 |--
-  “ (16 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 16) ”
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition mpn_invert_3by2_safety_wit_10 :=
@@ -159,7 +205,7 @@ forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= 
   **  ((( &( "qh" ) )) # UInt  |-> qh0)
   **  ((( &( "r" ) )) # UInt  |-> rhalf)
   **  ((( &( "m" ) )) # UInt  |->_)
-  **  ((( &( "p" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits (((Z.shiftr rhalf 16) * qh0 )) (32)) + rhalf )) (32)))
+  **  ((( &( "p" ) )) # UInt  |->_)
   **  ((( &( "ql" ) )) # UInt  |->_)
   **  ((( &( "ul" ) )) # UInt  |->_)
   **  ((( &( "uh" ) )) # UInt  |->_)
@@ -175,7 +221,7 @@ forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= 
   **  ((( &( "qh" ) )) # UInt  |-> qh0)
   **  ((( &( "r" ) )) # UInt  |-> rhalf)
   **  ((( &( "m" ) )) # UInt  |->_)
-  **  ((( &( "p" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits (((Z.shiftr rhalf 16) * qh0 )) (32)) + rhalf )) (32)))
+  **  ((( &( "p" ) )) # UInt  |->_)
   **  ((( &( "ql" ) )) # UInt  |->_)
   **  ((( &( "ul" ) )) # UInt  |->_)
   **  ((( &( "uh" ) )) # UInt  |->_)
@@ -196,11 +242,43 @@ forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= 
   **  ((( &( "ul" ) )) # UInt  |->_)
   **  ((( &( "uh" ) )) # UInt  |->_)
 |--
+  “ (16 <= 31) ”
+  &&  “ (0 <= 16) ”
+.
+
+Definition mpn_invert_3by2_safety_wit_13 :=
+forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= qh0)) (PreH6 : (qh0 < 65536)) (PreH7 : (0 <= rhalf)) (PreH8 : (rhalf < u1)) (PreH9 : ((((qh0 + 65536 ) * u1 ) + rhalf ) = ((Z.pow (65536) (3)) - 1 ))) (PreH10 : ((UINT_MOD ÷ 2 ) <= u1)),
+  ((( &( "u1" ) )) # UInt  |-> u1)
+  **  ((( &( "u0" ) )) # UInt  |-> u0)
+  **  ((( &( "qh" ) )) # UInt  |-> qh0)
+  **  ((( &( "r" ) )) # UInt  |-> rhalf)
+  **  ((( &( "m" ) )) # UInt  |->_)
+  **  ((( &( "p" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits (((Z.shiftr rhalf 16) * qh0 )) (32)) + rhalf )) (32)))
+  **  ((( &( "ql" ) )) # UInt  |->_)
+  **  ((( &( "ul" ) )) # UInt  |->_)
+  **  ((( &( "uh" ) )) # UInt  |->_)
+|--
+  “ (16 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 16) ”
+.
+
+Definition mpn_invert_3by2_safety_wit_14 :=
+forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= qh0)) (PreH6 : (qh0 < 65536)) (PreH7 : (0 <= rhalf)) (PreH8 : (rhalf < u1)) (PreH9 : ((((qh0 + 65536 ) * u1 ) + rhalf ) = ((Z.pow (65536) (3)) - 1 ))) (PreH10 : ((UINT_MOD ÷ 2 ) <= u1)),
+  ((( &( "u1" ) )) # UInt  |-> u1)
+  **  ((( &( "u0" ) )) # UInt  |-> u0)
+  **  ((( &( "qh" ) )) # UInt  |-> qh0)
+  **  ((( &( "r" ) )) # UInt  |-> rhalf)
+  **  ((( &( "m" ) )) # UInt  |->_)
+  **  ((( &( "p" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits (((Z.shiftr rhalf 16) * qh0 )) (32)) + rhalf )) (32)))
+  **  ((( &( "ql" ) )) # UInt  |->_)
+  **  ((( &( "ul" ) )) # UInt  |->_)
+  **  ((( &( "uh" ) )) # UInt  |->_)
+|--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition mpn_invert_3by2_safety_wit_13 :=
+Definition mpn_invert_3by2_safety_wit_15 :=
 forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z) (p0: Z) (ql0: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= qh0)) (PreH6 : (qh0 < 65536)) (PreH7 : (0 <= rhalf)) (PreH8 : (rhalf < u1)) (PreH9 : ((((qh0 + 65536 ) * u1 ) + rhalf ) = ((Z.pow (65536) (3)) - 1 ))) (PreH10 : (0 <= p0)) (PreH11 : (p0 <= UINT_MAX)) (PreH12 : (0 <= ql0)) (PreH13 : (ql0 <= 65536)) (PreH14 : (p0 = (((Z.shiftr rhalf 16) * qh0 ) + rhalf ))) (PreH15 : (ql0 = ((Z.shiftr p0 16) + 1 ))) (PreH16 : ((UINT_MOD ÷ 2 ) <= u1)),
   ((( &( "u1" ) )) # UInt  |-> u1)
   **  ((( &( "u0" ) )) # UInt  |-> u0)
@@ -216,7 +294,7 @@ forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z) (p0: Z) (ql0: Z)  (PreH1 : (0 <= u1))
   &&  “ (0 <= 16) ”
 .
 
-Definition mpn_invert_3by2_safety_wit_14 :=
+Definition mpn_invert_3by2_safety_wit_16 :=
 forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z) (p0: Z) (ql0: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= qh0)) (PreH6 : (qh0 < 65536)) (PreH7 : (0 <= rhalf)) (PreH8 : (rhalf < u1)) (PreH9 : ((((qh0 + 65536 ) * u1 ) + rhalf ) = ((Z.pow (65536) (3)) - 1 ))) (PreH10 : (0 <= p0)) (PreH11 : (p0 <= UINT_MAX)) (PreH12 : (0 <= ql0)) (PreH13 : (ql0 <= 65536)) (PreH14 : (p0 = (((Z.shiftr rhalf 16) * qh0 ) + rhalf ))) (PreH15 : (ql0 = ((Z.shiftr p0 16) + 1 ))) (PreH16 : ((UINT_MOD ÷ 2 ) <= u1)),
   ((( &( "u1" ) )) # UInt  |-> u1)
   **  ((( &( "u0" ) )) # UInt  |-> u0)
@@ -232,7 +310,7 @@ forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z) (p0: Z) (ql0: Z)  (PreH1 : (0 <= u1))
   &&  “ ((INT_MIN) <= 16) ”
 .
 
-Definition mpn_invert_3by2_safety_wit_15 :=
+Definition mpn_invert_3by2_safety_wit_17 :=
 forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z) (p0: Z) (ql0: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= qh0)) (PreH6 : (qh0 < 65536)) (PreH7 : (0 <= rhalf)) (PreH8 : (rhalf < u1)) (PreH9 : ((((qh0 + 65536 ) * u1 ) + rhalf ) = ((Z.pow (65536) (3)) - 1 ))) (PreH10 : (0 <= p0)) (PreH11 : (p0 <= UINT_MAX)) (PreH12 : (0 <= ql0)) (PreH13 : (ql0 <= 65536)) (PreH14 : (p0 = (((Z.shiftr rhalf 16) * qh0 ) + rhalf ))) (PreH15 : (ql0 = ((Z.shiftr p0 16) + 1 ))) (PreH16 : ((UINT_MOD ÷ 2 ) <= u1)),
   ((( &( "u1" ) )) # UInt  |-> u1)
   **  ((( &( "u0" ) )) # UInt  |-> u0)
@@ -248,47 +326,15 @@ forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z) (p0: Z) (ql0: Z)  (PreH1 : (0 <= u1))
   &&  “ ((INT_MIN) <= 65535) ”
 .
 
-Definition mpn_invert_3by2_safety_wit_16 :=
-forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z) (p0: Z) (ql0: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= qh0)) (PreH6 : (qh0 < 65536)) (PreH7 : (0 <= rhalf)) (PreH8 : (rhalf < u1)) (PreH9 : ((((qh0 + 65536 ) * u1 ) + rhalf ) = ((Z.pow (65536) (3)) - 1 ))) (PreH10 : (0 <= p0)) (PreH11 : (p0 <= UINT_MAX)) (PreH12 : (0 <= ql0)) (PreH13 : (ql0 <= 65536)) (PreH14 : (p0 = (((Z.shiftr rhalf 16) * qh0 ) + rhalf ))) (PreH15 : (ql0 = ((Z.shiftr p0 16) + 1 ))) (PreH16 : ((UINT_MOD ÷ 2 ) <= u1)),
-  ((( &( "u1" ) )) # UInt  |-> u1)
-  **  ((( &( "u0" ) )) # UInt  |-> u0)
-  **  ((( &( "qh" ) )) # UInt  |-> qh0)
-  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits (((unsigned_last_nbits ((Z.shiftl rhalf 16)) (32)) + 65535 )) (32)) - (unsigned_last_nbits ((ql0 * u1 )) (32)) )) (32)))
-  **  ((( &( "p" ) )) # UInt  |-> p0)
-  **  ((( &( "ql" ) )) # UInt  |-> ql0)
-  **  ((( &( "m" ) )) # UInt  |->_)
-  **  ((( &( "ul" ) )) # UInt  |->_)
-  **  ((( &( "uh" ) )) # UInt  |->_)
-|--
-  “ (16 <= 31) ”
-  &&  “ (0 <= 16) ”
-.
-
-Definition mpn_invert_3by2_safety_wit_17 :=
-forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z) (p0: Z) (ql0: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= qh0)) (PreH6 : (qh0 < 65536)) (PreH7 : (0 <= rhalf)) (PreH8 : (rhalf < u1)) (PreH9 : ((((qh0 + 65536 ) * u1 ) + rhalf ) = ((Z.pow (65536) (3)) - 1 ))) (PreH10 : (0 <= p0)) (PreH11 : (p0 <= UINT_MAX)) (PreH12 : (0 <= ql0)) (PreH13 : (ql0 <= 65536)) (PreH14 : (p0 = (((Z.shiftr rhalf 16) * qh0 ) + rhalf ))) (PreH15 : (ql0 = ((Z.shiftr p0 16) + 1 ))) (PreH16 : ((UINT_MOD ÷ 2 ) <= u1)),
-  ((( &( "u1" ) )) # UInt  |-> u1)
-  **  ((( &( "u0" ) )) # UInt  |-> u0)
-  **  ((( &( "qh" ) )) # UInt  |-> qh0)
-  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits (((unsigned_last_nbits ((Z.shiftl rhalf 16)) (32)) + 65535 )) (32)) - (unsigned_last_nbits ((ql0 * u1 )) (32)) )) (32)))
-  **  ((( &( "p" ) )) # UInt  |-> p0)
-  **  ((( &( "ql" ) )) # UInt  |-> ql0)
-  **  ((( &( "m" ) )) # UInt  |->_)
-  **  ((( &( "ul" ) )) # UInt  |->_)
-  **  ((( &( "uh" ) )) # UInt  |->_)
-|--
-  “ (16 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 16) ”
-.
-
 Definition mpn_invert_3by2_safety_wit_18 :=
-forall (u1: Z) (u0: Z) (qh0: Z) (ql0: Z) (rpre: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= qh0)) (PreH6 : (qh0 < 65536)) (PreH7 : (0 <= ql0)) (PreH8 : (ql0 <= 65536)) (PreH9 : (0 <= ((qh0 * 65536 ) + ql0 ))) (PreH10 : (((qh0 * 65536 ) + ql0 ) <= UINT_MAX)) (PreH11 : (0 <= rpre)) (PreH12 : (rpre < (2 * u1 ))) (PreH13 : ((((((qh0 * 65536 ) + ql0 ) + UINT_MOD ) * u1 ) + rpre ) = ((Z.pow (UINT_MOD) (2)) - 1 ))) (PreH14 : ((UINT_MOD ÷ 2 ) <= u1)),
+forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z) (p0: Z) (ql0: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= qh0)) (PreH6 : (qh0 < 65536)) (PreH7 : (0 <= rhalf)) (PreH8 : (rhalf < u1)) (PreH9 : ((((qh0 + 65536 ) * u1 ) + rhalf ) = ((Z.pow (65536) (3)) - 1 ))) (PreH10 : (0 <= p0)) (PreH11 : (p0 <= UINT_MAX)) (PreH12 : (0 <= ql0)) (PreH13 : (ql0 <= 65536)) (PreH14 : (p0 = (((Z.shiftr rhalf 16) * qh0 ) + rhalf ))) (PreH15 : (ql0 = ((Z.shiftr p0 16) + 1 ))) (PreH16 : ((UINT_MOD ÷ 2 ) <= u1)),
   ((( &( "u1" ) )) # UInt  |-> u1)
   **  ((( &( "u0" ) )) # UInt  |-> u0)
   **  ((( &( "qh" ) )) # UInt  |-> qh0)
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits (((unsigned_last_nbits ((Z.shiftl rhalf 16)) (32)) + 65535 )) (32)) - (unsigned_last_nbits ((ql0 * u1 )) (32)) )) (32)))
+  **  ((( &( "p" ) )) # UInt  |-> p0)
   **  ((( &( "ql" ) )) # UInt  |-> ql0)
-  **  ((( &( "r" ) )) # UInt  |-> rpre)
   **  ((( &( "m" ) )) # UInt  |->_)
-  **  ((( &( "p" ) )) # UInt  |->_)
   **  ((( &( "ul" ) )) # UInt  |->_)
   **  ((( &( "uh" ) )) # UInt  |->_)
 |--
@@ -297,6 +343,54 @@ forall (u1: Z) (u0: Z) (qh0: Z) (ql0: Z) (rpre: Z)  (PreH1 : (0 <= u1)) (PreH2 :
 .
 
 Definition mpn_invert_3by2_safety_wit_19 :=
+forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z) (p0: Z) (ql0: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= qh0)) (PreH6 : (qh0 < 65536)) (PreH7 : (0 <= rhalf)) (PreH8 : (rhalf < u1)) (PreH9 : ((((qh0 + 65536 ) * u1 ) + rhalf ) = ((Z.pow (65536) (3)) - 1 ))) (PreH10 : (0 <= p0)) (PreH11 : (p0 <= UINT_MAX)) (PreH12 : (0 <= ql0)) (PreH13 : (ql0 <= 65536)) (PreH14 : (p0 = (((Z.shiftr rhalf 16) * qh0 ) + rhalf ))) (PreH15 : (ql0 = ((Z.shiftr p0 16) + 1 ))) (PreH16 : ((UINT_MOD ÷ 2 ) <= u1)),
+  ((( &( "u1" ) )) # UInt  |-> u1)
+  **  ((( &( "u0" ) )) # UInt  |-> u0)
+  **  ((( &( "qh" ) )) # UInt  |-> qh0)
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits (((unsigned_last_nbits ((Z.shiftl rhalf 16)) (32)) + 65535 )) (32)) - (unsigned_last_nbits ((ql0 * u1 )) (32)) )) (32)))
+  **  ((( &( "p" ) )) # UInt  |-> p0)
+  **  ((( &( "ql" ) )) # UInt  |-> ql0)
+  **  ((( &( "m" ) )) # UInt  |->_)
+  **  ((( &( "ul" ) )) # UInt  |->_)
+  **  ((( &( "uh" ) )) # UInt  |->_)
+|--
+  “ (16 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 16) ”
+.
+
+Definition mpn_invert_3by2_safety_wit_20 :=
+forall (u1: Z) (u0: Z) (qh0: Z) (rhalf: Z) (p0: Z) (ql0: Z)  (PreH1 : ((unsigned_last_nbits (((unsigned_last_nbits (((unsigned_last_nbits ((Z.shiftl rhalf 16)) (32)) + 65535 )) (32)) - (unsigned_last_nbits ((ql0 * u1 )) (32)) )) (32)) >= (Z.land UINT_MAX (Z.shiftl p0 16)))) (PreH2 : (0 <= u1)) (PreH3 : (u1 <= UINT_MAX)) (PreH4 : (0 <= u0)) (PreH5 : (u0 <= UINT_MAX)) (PreH6 : (0 <= qh0)) (PreH7 : (qh0 < 65536)) (PreH8 : (0 <= rhalf)) (PreH9 : (rhalf < u1)) (PreH10 : ((((qh0 + 65536 ) * u1 ) + rhalf ) = ((Z.pow (65536) (3)) - 1 ))) (PreH11 : (0 <= p0)) (PreH12 : (p0 <= UINT_MAX)) (PreH13 : (0 <= ql0)) (PreH14 : (ql0 <= 65536)) (PreH15 : (p0 = (((Z.shiftr rhalf 16) * qh0 ) + rhalf ))) (PreH16 : (ql0 = ((Z.shiftr p0 16) + 1 ))) (PreH17 : ((UINT_MOD ÷ 2 ) <= u1)),
+  ((( &( "u1" ) )) # UInt  |-> u1)
+  **  ((( &( "u0" ) )) # UInt  |-> u0)
+  **  ((( &( "qh" ) )) # UInt  |-> qh0)
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits (((unsigned_last_nbits ((Z.shiftl rhalf 16)) (32)) + 65535 )) (32)) - (unsigned_last_nbits ((ql0 * u1 )) (32)) )) (32)))
+  **  ((( &( "p" ) )) # UInt  |-> p0)
+  **  ((( &( "ql" ) )) # UInt  |-> ql0)
+  **  ((( &( "m" ) )) # UInt  |->_)
+  **  ((( &( "ul" ) )) # UInt  |->_)
+  **  ((( &( "uh" ) )) # UInt  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_invert_3by2_safety_wit_21 :=
+forall (u1: Z) (u0: Z) (qh0: Z) (ql0: Z) (rpre: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= qh0)) (PreH6 : (qh0 < 65536)) (PreH7 : (0 <= ql0)) (PreH8 : (ql0 <= 65536)) (PreH9 : (0 <= ((qh0 * 65536 ) + ql0 ))) (PreH10 : (((qh0 * 65536 ) + ql0 ) <= UINT_MAX)) (PreH11 : (0 <= rpre)) (PreH12 : (rpre < (2 * u1 ))) (PreH13 : ((((((qh0 * 65536 ) + ql0 ) + UINT_MOD ) * u1 ) + rpre ) = ((Z.pow (UINT_MOD) (2)) - 1 ))) (PreH14 : ((UINT_MOD ÷ 2 ) <= u1)),
+  ((( &( "u1" ) )) # UInt  |-> u1)
+  **  ((( &( "u0" ) )) # UInt  |-> u0)
+  **  ((( &( "qh" ) )) # UInt  |-> qh0)
+  **  ((( &( "ql" ) )) # UInt  |-> ql0)
+  **  ((( &( "r" ) )) # UInt  |-> rpre)
+  **  ((( &( "m" ) )) # UInt  |->_)
+  **  ((( &( "p" ) )) # UInt  |->_)
+  **  ((( &( "ul" ) )) # UInt  |->_)
+  **  ((( &( "uh" ) )) # UInt  |->_)
+|--
+  “ (16 <= 31) ”
+  &&  “ (0 <= 16) ”
+.
+
+Definition mpn_invert_3by2_safety_wit_22 :=
 forall (u1: Z) (u0: Z) (qh0: Z) (ql0: Z) (rpre: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= qh0)) (PreH6 : (qh0 < 65536)) (PreH7 : (0 <= ql0)) (PreH8 : (ql0 <= 65536)) (PreH9 : (0 <= ((qh0 * 65536 ) + ql0 ))) (PreH10 : (((qh0 * 65536 ) + ql0 ) <= UINT_MAX)) (PreH11 : (0 <= rpre)) (PreH12 : (rpre < (2 * u1 ))) (PreH13 : ((((((qh0 * 65536 ) + ql0 ) + UINT_MOD ) * u1 ) + rpre ) = ((Z.pow (UINT_MOD) (2)) - 1 ))) (PreH14 : ((UINT_MOD ÷ 2 ) <= u1)),
   ((( &( "u1" ) )) # UInt  |-> u1)
   **  ((( &( "u0" ) )) # UInt  |-> u0)
@@ -312,7 +406,23 @@ forall (u1: Z) (u0: Z) (qh0: Z) (ql0: Z) (rpre: Z)  (PreH1 : (0 <= u1)) (PreH2 :
   &&  “ ((INT_MIN) <= 16) ”
 .
 
-Definition mpn_invert_3by2_safety_wit_20 :=
+Definition mpn_invert_3by2_safety_wit_23 :=
+forall (u1: Z) (u0: Z) (mpre: Z) (rpre: Z)  (PreH1 : (rpre >= u1)) (PreH2 : (0 <= u1)) (PreH3 : (u1 <= UINT_MAX)) (PreH4 : (0 <= u0)) (PreH5 : (u0 <= UINT_MAX)) (PreH6 : (0 <= mpre)) (PreH7 : (mpre <= UINT_MAX)) (PreH8 : (0 <= rpre)) (PreH9 : (rpre < (2 * u1 ))) (PreH10 : ((((mpre + UINT_MOD ) * u1 ) + rpre ) = ((Z.pow (UINT_MOD) (2)) - 1 ))) (PreH11 : ((UINT_MOD ÷ 2 ) <= u1)),
+  ((( &( "u1" ) )) # UInt  |-> u1)
+  **  ((( &( "u0" ) )) # UInt  |-> u0)
+  **  ((( &( "m" ) )) # UInt  |-> mpre)
+  **  ((( &( "r" ) )) # UInt  |-> rpre)
+  **  ((( &( "p" ) )) # UInt  |->_)
+  **  ((( &( "ql" ) )) # UInt  |->_)
+  **  ((( &( "ul" ) )) # UInt  |->_)
+  **  ((( &( "uh" ) )) # UInt  |->_)
+  **  ((( &( "qh" ) )) # UInt  |->_)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_invert_3by2_safety_wit_24 :=
 forall (u1: Z) (u0: Z) (m0: Z) (r0: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT_MAX)) (PreH3 : (0 <= u0)) (PreH4 : (u0 <= UINT_MAX)) (PreH5 : (0 <= m0)) (PreH6 : (m0 <= UINT_MAX)) (PreH7 : (0 <= r0)) (PreH8 : (r0 < u1)) (PreH9 : ((((m0 + UINT_MOD ) * u1 ) + r0 ) = ((Z.pow (UINT_MOD) (2)) - 1 ))) (PreH10 : ((UINT_MOD ÷ 2 ) <= u1)),
   ((( &( "u1" ) )) # UInt  |-> u1)
   **  ((( &( "u0" ) )) # UInt  |-> u0)
@@ -323,7 +433,46 @@ forall (u1: Z) (u0: Z) (m0: Z) (r0: Z)  (PreH1 : (0 <= u1)) (PreH2 : (u1 <= UINT
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition mpn_invert_3by2_safety_wit_21 :=
+Definition mpn_invert_3by2_safety_wit_25 :=
+forall (u1: Z) (u0: Z) (m0: Z) (r0: Z)  (PreH1 : ((unsigned_last_nbits (((unsigned_last_nbits ((Z.lnot r0)) (32)) + u0 )) (32)) < u0)) (PreH2 : (u0 > 0)) (PreH3 : (0 <= u1)) (PreH4 : (u1 <= UINT_MAX)) (PreH5 : (0 <= u0)) (PreH6 : (u0 <= UINT_MAX)) (PreH7 : (0 <= m0)) (PreH8 : (m0 <= UINT_MAX)) (PreH9 : (0 <= r0)) (PreH10 : (r0 < u1)) (PreH11 : ((((m0 + UINT_MOD ) * u1 ) + r0 ) = ((Z.pow (UINT_MOD) (2)) - 1 ))) (PreH12 : ((UINT_MOD ÷ 2 ) <= u1)),
+  ((( &( "tl" ) )) # UInt  |->_)
+  **  ((( &( "th" ) )) # UInt  |->_)
+  **  ((( &( "u1" ) )) # UInt  |-> u1)
+  **  ((( &( "u0" ) )) # UInt  |-> u0)
+  **  ((( &( "m" ) )) # UInt  |-> m0)
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits ((Z.lnot r0)) (32)) + u0 )) (32)))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_invert_3by2_safety_wit_26 :=
+forall (u1: Z) (u0: Z) (m0: Z) (r0: Z)  (PreH1 : ((unsigned_last_nbits (((unsigned_last_nbits ((Z.lnot r0)) (32)) + u0 )) (32)) >= u1)) (PreH2 : ((unsigned_last_nbits (((unsigned_last_nbits ((Z.lnot r0)) (32)) + u0 )) (32)) < u0)) (PreH3 : (u0 > 0)) (PreH4 : (0 <= u1)) (PreH5 : (u1 <= UINT_MAX)) (PreH6 : (0 <= u0)) (PreH7 : (u0 <= UINT_MAX)) (PreH8 : (0 <= m0)) (PreH9 : (m0 <= UINT_MAX)) (PreH10 : (0 <= r0)) (PreH11 : (r0 < u1)) (PreH12 : ((((m0 + UINT_MOD ) * u1 ) + r0 ) = ((Z.pow (UINT_MOD) (2)) - 1 ))) (PreH13 : ((UINT_MOD ÷ 2 ) <= u1)),
+  ((( &( "tl" ) )) # UInt  |->_)
+  **  ((( &( "th" ) )) # UInt  |->_)
+  **  ((( &( "u1" ) )) # UInt  |-> u1)
+  **  ((( &( "u0" ) )) # UInt  |-> u0)
+  **  ((( &( "m" ) )) # UInt  |-> (unsigned_last_nbits ((m0 - 1 )) (32)))
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits (((unsigned_last_nbits ((Z.lnot r0)) (32)) + u0 )) (32)))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_invert_3by2_safety_wit_27 :=
+forall (u1: Z) (u0: Z) (m1: Z) (r1: Z) (tlv: Z) (thv: Z)  (PreH1 : ((unsigned_last_nbits ((r1 + thv )) (32)) < thv)) (PreH2 : (0 <= u1)) (PreH3 : (u1 <= UINT_MAX)) (PreH4 : (0 <= u0)) (PreH5 : (u0 <= UINT_MAX)) (PreH6 : (u0 > 0)) (PreH7 : (0 <= m1)) (PreH8 : (m1 <= UINT_MAX)) (PreH9 : (0 <= r1)) (PreH10 : (r1 <= UINT_MAX)) (PreH11 : (0 <= tlv)) (PreH12 : (tlv <= UINT_MAX)) (PreH13 : (0 <= thv)) (PreH14 : (thv <= UINT_MAX)) (PreH15 : (((thv * UINT_MOD ) + tlv ) = (u0 * m1 ))) (PreH16 : ((((m1 + UINT_MOD ) * u1 ) + ((UINT_MOD - 1 ) - r1 ) ) = (((Z.pow (UINT_MOD) (2)) - 1 ) - u0 ))) (PreH17 : (((UINT_MOD - 1 ) - r1 ) < u1)) (PreH18 : ((UINT_MOD ÷ 2 ) <= u1)),
+  ((( &( "u1" ) )) # UInt  |-> u1)
+  **  ((( &( "u0" ) )) # UInt  |-> u0)
+  **  ((( &( "m" ) )) # UInt  |-> m1)
+  **  ((( &( "r" ) )) # UInt  |-> (unsigned_last_nbits ((r1 + thv )) (32)))
+  **  ((( &( "tl" ) )) # UInt  |-> tlv)
+  **  ((( &( "th" ) )) # UInt  |-> thv)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition mpn_invert_3by2_safety_wit_28 :=
 forall (u1: Z) (u0: Z) (m1: Z) (r1: Z) (tlv: Z) (thv: Z)  (PreH1 : ((unsigned_last_nbits ((r1 + thv )) (32)) = u1)) (PreH2 : ((unsigned_last_nbits ((r1 + thv )) (32)) > u1)) (PreH3 : ((unsigned_last_nbits ((r1 + thv )) (32)) < thv)) (PreH4 : (0 <= u1)) (PreH5 : (u1 <= UINT_MAX)) (PreH6 : (0 <= u0)) (PreH7 : (u0 <= UINT_MAX)) (PreH8 : (u0 > 0)) (PreH9 : (0 <= m1)) (PreH10 : (m1 <= UINT_MAX)) (PreH11 : (0 <= r1)) (PreH12 : (r1 <= UINT_MAX)) (PreH13 : (0 <= tlv)) (PreH14 : (tlv <= UINT_MAX)) (PreH15 : (0 <= thv)) (PreH16 : (thv <= UINT_MAX)) (PreH17 : (((thv * UINT_MOD ) + tlv ) = (u0 * m1 ))) (PreH18 : ((((m1 + UINT_MOD ) * u1 ) + ((UINT_MOD - 1 ) - r1 ) ) = (((Z.pow (UINT_MOD) (2)) - 1 ) - u0 ))) (PreH19 : (((UINT_MOD - 1 ) - r1 ) < u1)) (PreH20 : ((UINT_MOD ÷ 2 ) <= u1)),
   ((( &( "u1" ) )) # UInt  |-> u1)
   **  ((( &( "u0" ) )) # UInt  |-> u0)
@@ -1686,6 +1835,13 @@ Axiom proof_of_mpn_invert_3by2_safety_wit_18 : mpn_invert_3by2_safety_wit_18.
 Axiom proof_of_mpn_invert_3by2_safety_wit_19 : mpn_invert_3by2_safety_wit_19.
 Axiom proof_of_mpn_invert_3by2_safety_wit_20 : mpn_invert_3by2_safety_wit_20.
 Axiom proof_of_mpn_invert_3by2_safety_wit_21 : mpn_invert_3by2_safety_wit_21.
+Axiom proof_of_mpn_invert_3by2_safety_wit_22 : mpn_invert_3by2_safety_wit_22.
+Axiom proof_of_mpn_invert_3by2_safety_wit_23 : mpn_invert_3by2_safety_wit_23.
+Axiom proof_of_mpn_invert_3by2_safety_wit_24 : mpn_invert_3by2_safety_wit_24.
+Axiom proof_of_mpn_invert_3by2_safety_wit_25 : mpn_invert_3by2_safety_wit_25.
+Axiom proof_of_mpn_invert_3by2_safety_wit_26 : mpn_invert_3by2_safety_wit_26.
+Axiom proof_of_mpn_invert_3by2_safety_wit_27 : mpn_invert_3by2_safety_wit_27.
+Axiom proof_of_mpn_invert_3by2_safety_wit_28 : mpn_invert_3by2_safety_wit_28.
 Axiom proof_of_mpn_invert_3by2_entail_wit_1 : mpn_invert_3by2_entail_wit_1.
 Axiom proof_of_mpn_invert_3by2_entail_wit_2 : mpn_invert_3by2_entail_wit_2.
 Axiom proof_of_mpn_invert_3by2_entail_wit_3_1 : mpn_invert_3by2_entail_wit_3_1.

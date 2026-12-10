@@ -1,4 +1,4 @@
-Require Import Coq.Logic.ProofIrrelevance.
+From Stdlib Require Import ProofIrrelevance.
 (* Require Import Coq.omega.Omega. *)
 Require Import Logic.lib.Bijection.
 Require Import Logic.lib.Countable.

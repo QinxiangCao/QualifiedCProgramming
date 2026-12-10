@@ -1156,6 +1156,27 @@ forall (PreH1 : ((-1) <= retval)) (PreH2 : (retval <= 2000000)) (PreH3 : (QueryA
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def solver_safety_wit_3 : Prop :=
+  forall (queries : (List ((Int × Int) × Int))) (left_limits : (List Int)) (times : (List Int)) (maxima : (List Int)) (A : Int) (B : Int) (ql : Int) (qt : Int) (qm : Int) (n : Int) (out : Int) (result : (List Int)) (i : Int) (retval : Int) ,
+forall (__default : ((Int × Int) × Int)),
+forall (PreH1 : ((-1) <= retval)) (PreH2 : (retval <= 2000000)) (PreH3 : (QueryAnswer A B ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth i left_limits (0 : Int))) ((Znth i times (0 : Int))))) ((Znth i maxima (0 : Int)))) retval)) (PreH4 : (i < n)) (PreH5 : (1 <= A)) (PreH6 : (A <= 1000000)) (PreH7 : (1 <= B)) (PreH8 : (B <= 1000000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 100000)) (PreH11 : (n = ((@Zlength ((Int × Int) × Int)) (queries)))) (PreH12 : (((@Zlength Int) (left_limits)) = n)) (PreH13 : (((@Zlength Int) (times)) = n)) (PreH14 : (((@Zlength Int) (maxima)) = n)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth k queries __default)))))) ∧ (((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth k queries __default))))) <= 1000000)) ∧ (1 <= ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth k queries __default))))))) ∧ (((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth k queries __default))))) <= 1000000)) ∧ (1 <= ((@Prod.snd (Int × Int) Int) ((Znth k queries __default))))) ∧ (((@Prod.snd (Int × Int) Int) ((Znth k queries __default))) <= 1000000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((Znth k left_limits (0 : Int)) = ((@Prod.fst Int Int) (((@Prod.fst (Int × Int) Int) ((Znth k queries __default)))))) ∧ ((Znth k times (0 : Int)) = ((@Prod.snd Int Int) (((@Prod.fst (Int × Int) Int) ((Znth k queries __default))))))) ∧ ((Znth k maxima (0 : Int)) = ((@Prod.snd (Int × Int) Int) ((Znth k queries __default))))))) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : (((@Zlength Int) (result)) = i)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (QueryAnswer A B (Znth k queries __default) (Znth k result (0 : Int))))) ,
+  (int64Array.seg out (0 : Int) (i + 1) (result ++ (retval :: (@List.nil Int))))
+  ** (int64Array.undef_seg out (i + 1) n)
+  ** (int64Array.full qm n maxima)
+  ** (int64Array.full qt n times)
+  ** (int64Array.full ql n left_limits)
+  ** ((( &( "A" ) )) # Int64 |-> (A))
+  ** ((( &( "B" ) )) # Int64 |-> (B))
+  ** ((( &( "ql" ) )) # Ptr |-> (ql))
+  ** ((( &( "qt" ) )) # Ptr |-> (qt))
+  ** ((( &( "qm" ) )) # Ptr |-> (qm))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def solver_entail_wit_1 : Prop :=
   (
 forall (queries : (List ((Int × Int) × Int))) (left_limits : (List Int)) (times : (List Int)) (maxima : (List Int)) (A : Int) (B : Int) (ql : Int) (qt : Int) (qm : Int) (n : Int) (out : Int) ,
@@ -1706,6 +1727,7 @@ structure VC_Correct : Type where
   proof_of_answer_query_partial_solve_wit_4 : answer_query_partial_solve_wit_4
   proof_of_solver_safety_wit_1 : solver_safety_wit_1
   proof_of_solver_safety_wit_2 : solver_safety_wit_2
+  proof_of_solver_safety_wit_3 : solver_safety_wit_3
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

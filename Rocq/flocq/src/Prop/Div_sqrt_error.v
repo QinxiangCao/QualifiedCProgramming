@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Remainder of the division and square root are in the FLX format *)
 
-From Coq Require Import ZArith Reals Psatz.
+From Stdlib Require Import ZArith Reals Psatz.
 
 Require Import Core Operations Relative Sterbenz Mult_error.
 

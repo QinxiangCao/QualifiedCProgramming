@@ -22,6 +22,9 @@ theorem proof_of_build_prefix_safety_wit_5 : SimpleC.EE.LLM_bench.Algorithms.sup
 theorem proof_of_build_prefix_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_prefix_safety_wit_7 := by
   sorry
 
+theorem proof_of_build_prefix_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_prefix_safety_wit_8 := by
+  sorry
+
 theorem proof_of_build_prefix_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_prefix_partial_solve_wit_1 := by
   sorry
 
@@ -145,6 +148,21 @@ theorem proof_of_build_sparse_argmax_safety_wit_36 : SimpleC.EE.LLM_bench.Algori
 theorem proof_of_build_sparse_argmax_safety_wit_37 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_sparse_argmax_safety_wit_37 := by
   sorry
 
+theorem proof_of_build_sparse_argmax_safety_wit_38 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_sparse_argmax_safety_wit_38 := by
+  sorry
+
+theorem proof_of_build_sparse_argmax_safety_wit_39 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_sparse_argmax_safety_wit_39 := by
+  sorry
+
+theorem proof_of_build_sparse_argmax_safety_wit_40 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_sparse_argmax_safety_wit_40 := by
+  sorry
+
+theorem proof_of_build_sparse_argmax_safety_wit_41 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_sparse_argmax_safety_wit_41 := by
+  sorry
+
+theorem proof_of_build_sparse_argmax_safety_wit_42 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_sparse_argmax_safety_wit_42 := by
+  sorry
+
 theorem proof_of_build_sparse_argmax_entail_wit_1 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_sparse_argmax_entail_wit_1 := by
   sorry
 
@@ -233,6 +251,9 @@ theorem proof_of_query_argmax_safety_wit_18 : SimpleC.EE.LLM_bench.Algorithms.su
   sorry
 
 theorem proof_of_query_argmax_safety_wit_19 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.query_argmax_safety_wit_19 := by
+  sorry
+
+theorem proof_of_query_argmax_safety_wit_20 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.query_argmax_safety_wit_20 := by
   sorry
 
 theorem proof_of_query_argmax_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.query_argmax_partial_solve_wit_1 := by
@@ -559,13 +580,13 @@ theorem proof_of_build_initial_frontier_safety_wit_21 : SimpleC.EE.LLM_bench.Alg
 theorem proof_of_build_initial_frontier_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_initial_frontier_safety_wit_22 := by
   sorry
 
-theorem proof_of_build_initial_frontier_safety_wit_24 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_initial_frontier_safety_wit_24 := by
+theorem proof_of_build_initial_frontier_safety_wit_23 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_initial_frontier_safety_wit_23 := by
   sorry
 
 theorem proof_of_build_initial_frontier_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_initial_frontier_safety_wit_25 := by
   sorry
 
-theorem proof_of_build_initial_frontier_safety_wit_27 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_initial_frontier_safety_wit_27 := by
+theorem proof_of_build_initial_frontier_safety_wit_26 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_initial_frontier_safety_wit_26 := by
   sorry
 
 theorem proof_of_build_initial_frontier_safety_wit_28 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_initial_frontier_safety_wit_28 := by
@@ -581,6 +602,21 @@ theorem proof_of_build_initial_frontier_safety_wit_31 : SimpleC.EE.LLM_bench.Alg
   sorry
 
 theorem proof_of_build_initial_frontier_safety_wit_32 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_initial_frontier_safety_wit_32 := by
+  sorry
+
+theorem proof_of_build_initial_frontier_safety_wit_33 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_initial_frontier_safety_wit_33 := by
+  sorry
+
+theorem proof_of_build_initial_frontier_safety_wit_34 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_initial_frontier_safety_wit_34 := by
+  sorry
+
+theorem proof_of_build_initial_frontier_safety_wit_35 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_initial_frontier_safety_wit_35 := by
+  sorry
+
+theorem proof_of_build_initial_frontier_safety_wit_36 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_initial_frontier_safety_wit_36 := by
+  sorry
+
+theorem proof_of_build_initial_frontier_safety_wit_37 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_initial_frontier_safety_wit_37 := by
   sorry
 
 theorem proof_of_build_initial_frontier_entail_wit_1 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.build_initial_frontier_entail_wit_1 := by
@@ -1079,6 +1115,9 @@ theorem proof_of_superPiano_safety_wit_152 : SimpleC.EE.LLM_bench.Algorithms.sup
   sorry
 
 theorem proof_of_superPiano_safety_wit_153 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.superPiano_safety_wit_153 := by
+  sorry
+
+theorem proof_of_superPiano_safety_wit_154 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.superPiano_safety_wit_154 := by
   sorry
 
 theorem proof_of_superPiano_entail_wit_8_1 : SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_goal.superPiano_entail_wit_8_1 := by

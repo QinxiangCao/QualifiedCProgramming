@@ -1,0 +1,6 @@
+id : 3
+priority : core(1)
+left : (?x : Z == ?x : Z) at 0
+right : (x == x) at 1
+action : left_erase(0);
+         right_erase(1);

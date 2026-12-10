@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 From SimpleC.EE.LLM_bench.Algorithms.insertion_sort Require Import insertion_sort_goal.
 Import naive_C_Rules.
 From SimpleC.EE.LLM_bench.Algorithms.insertion_sort Require Import insertion_sort_lib.

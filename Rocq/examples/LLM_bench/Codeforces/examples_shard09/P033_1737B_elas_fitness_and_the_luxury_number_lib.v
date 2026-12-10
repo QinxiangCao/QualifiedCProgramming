@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -30,10 +28,7 @@ Definition LuxuryBlockPrefix (x s m cnt : Z) : Prop :=
   cnt = 3 * (s - 1) +
     #(fun k : Z => 0 <= k < m /\ s * s + k * s <= x).
 
-Require Import Coq.micromega.Psatz.
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
-Require Import Coq.ZArith.Znumtheory.
+From Stdlib Require Import Psatz Lia Ring Znumtheory.
 Lemma div_upper_implies_square_le__isqrt_invariant :
   forall v m : Z, 0 <= v -> 0 < m -> m <= v / m -> m * m <= v.
 Proof.

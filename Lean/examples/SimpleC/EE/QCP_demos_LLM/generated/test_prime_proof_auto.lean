@@ -28,6 +28,9 @@ theorem proof_of_test_prime_safety_wit_7 : SimpleC.EE.QCP_demos_LLM.generated.te
 theorem proof_of_test_prime_safety_wit_8 : SimpleC.EE.QCP_demos_LLM.generated.test_prime_goal.test_prime_safety_wit_8 := by
   sorry
 
+theorem proof_of_test_prime_safety_wit_9 : SimpleC.EE.QCP_demos_LLM.generated.test_prime_goal.test_prime_safety_wit_9 := by
+  sorry
+
 theorem proof_of_test_prime_sqrt_safety_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.test_prime_goal.test_prime_sqrt_safety_wit_1 := by
   sorry
 
@@ -53,6 +56,9 @@ theorem proof_of_test_prime_sqrt_safety_wit_8 : SimpleC.EE.QCP_demos_LLM.generat
   sorry
 
 theorem proof_of_test_prime_sqrt_safety_wit_9 : SimpleC.EE.QCP_demos_LLM.generated.test_prime_goal.test_prime_sqrt_safety_wit_9 := by
+  sorry
+
+theorem proof_of_test_prime_sqrt_safety_wit_10 : SimpleC.EE.QCP_demos_LLM.generated.test_prime_goal.test_prime_sqrt_safety_wit_10 := by
   sorry
 
 

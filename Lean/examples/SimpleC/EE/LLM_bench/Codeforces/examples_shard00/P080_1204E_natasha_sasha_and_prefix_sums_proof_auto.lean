@@ -79,7 +79,7 @@ theorem proof_of_solver_safety_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
 theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_10 := by
   sorry
 
-theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_12 := by
+theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_11 := by
   sorry
 
 theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_13 := by
@@ -109,10 +109,10 @@ theorem proof_of_solver_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_21 := by
   sorry
 
-theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_23 := by
+theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_22 := by
   sorry
 
-theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_24 := by
+theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_23 := by
   sorry
 
 theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_25 := by
@@ -154,13 +154,13 @@ theorem proof_of_solver_safety_wit_36 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_37 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_37 := by
   sorry
 
+theorem proof_of_solver_safety_wit_38 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_38 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_39 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_39 := by
   sorry
 
 theorem proof_of_solver_safety_wit_40 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_40 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_41 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_41 := by
   sorry
 
 theorem proof_of_solver_safety_wit_42 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_42 := by
@@ -169,19 +169,19 @@ theorem proof_of_solver_safety_wit_42 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_43 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_43 := by
   sorry
 
+theorem proof_of_solver_safety_wit_44 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_44 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_45 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_45 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_46 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_46 := by
   sorry
 
 theorem proof_of_solver_safety_wit_48 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_48 := by
   sorry
 
-theorem proof_of_solver_safety_wit_50 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_50 := by
-  sorry
-
 theorem proof_of_solver_safety_wit_51 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_51 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_52 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_52 := by
   sorry
 
 theorem proof_of_solver_safety_wit_53 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_53 := by
@@ -199,25 +199,25 @@ theorem proof_of_solver_safety_wit_56 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_57 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_57 := by
   sorry
 
+theorem proof_of_solver_safety_wit_58 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_58 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_59 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_59 := by
   sorry
 
 theorem proof_of_solver_safety_wit_60 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_60 := by
   sorry
 
-theorem proof_of_solver_safety_wit_61 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_61 := by
+theorem proof_of_solver_safety_wit_62 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_62 := by
   sorry
 
-theorem proof_of_solver_safety_wit_62 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_62 := by
+theorem proof_of_solver_safety_wit_63 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_63 := by
   sorry
 
 theorem proof_of_solver_safety_wit_64 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_64 := by
   sorry
 
 theorem proof_of_solver_safety_wit_65 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_65 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_66 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_66 := by
   sorry
 
 theorem proof_of_solver_safety_wit_67 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_67 := by
@@ -256,25 +256,25 @@ theorem proof_of_solver_safety_wit_77 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_78 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_78 := by
   sorry
 
+theorem proof_of_solver_safety_wit_79 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_79 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_80 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_80 := by
   sorry
 
 theorem proof_of_solver_safety_wit_81 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_81 := by
   sorry
 
-theorem proof_of_solver_safety_wit_82 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_82 := by
+theorem proof_of_solver_safety_wit_83 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_83 := by
   sorry
 
-theorem proof_of_solver_safety_wit_83 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_83 := by
+theorem proof_of_solver_safety_wit_84 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_84 := by
   sorry
 
 theorem proof_of_solver_safety_wit_85 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_85 := by
   sorry
 
 theorem proof_of_solver_safety_wit_86 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_86 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_87 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_87 := by
   sorry
 
 theorem proof_of_solver_safety_wit_88 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_88 := by
@@ -289,19 +289,19 @@ theorem proof_of_solver_safety_wit_90 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_91 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_91 := by
   sorry
 
+theorem proof_of_solver_safety_wit_92 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_92 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_93 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_93 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_94 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_94 := by
   sorry
 
 theorem proof_of_solver_safety_wit_96 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_96 := by
   sorry
 
-theorem proof_of_solver_safety_wit_98 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_98 := by
-  sorry
-
 theorem proof_of_solver_safety_wit_99 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_99 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_100 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_100 := by
   sorry
 
 theorem proof_of_solver_safety_wit_101 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_101 := by
@@ -319,25 +319,25 @@ theorem proof_of_solver_safety_wit_104 : SimpleC.EE.LLM_bench.Codeforces.example
 theorem proof_of_solver_safety_wit_105 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_105 := by
   sorry
 
+theorem proof_of_solver_safety_wit_106 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_106 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_107 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_107 := by
   sorry
 
 theorem proof_of_solver_safety_wit_108 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_108 := by
   sorry
 
-theorem proof_of_solver_safety_wit_109 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_109 := by
+theorem proof_of_solver_safety_wit_110 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_110 := by
   sorry
 
-theorem proof_of_solver_safety_wit_110 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_110 := by
+theorem proof_of_solver_safety_wit_111 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_111 := by
   sorry
 
 theorem proof_of_solver_safety_wit_112 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_112 := by
   sorry
 
 theorem proof_of_solver_safety_wit_113 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_113 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_114 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_114 := by
   sorry
 
 theorem proof_of_solver_safety_wit_115 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_115 := by
@@ -376,25 +376,25 @@ theorem proof_of_solver_safety_wit_125 : SimpleC.EE.LLM_bench.Codeforces.example
 theorem proof_of_solver_safety_wit_126 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_126 := by
   sorry
 
+theorem proof_of_solver_safety_wit_127 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_127 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_128 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_128 := by
   sorry
 
 theorem proof_of_solver_safety_wit_129 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_129 := by
   sorry
 
-theorem proof_of_solver_safety_wit_130 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_130 := by
+theorem proof_of_solver_safety_wit_131 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_131 := by
   sorry
 
-theorem proof_of_solver_safety_wit_131 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_131 := by
+theorem proof_of_solver_safety_wit_132 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_132 := by
   sorry
 
 theorem proof_of_solver_safety_wit_133 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_133 := by
   sorry
 
 theorem proof_of_solver_safety_wit_134 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_134 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_135 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_135 := by
   sorry
 
 theorem proof_of_solver_safety_wit_136 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_136 := by
@@ -412,13 +412,13 @@ theorem proof_of_solver_safety_wit_139 : SimpleC.EE.LLM_bench.Codeforces.example
 theorem proof_of_solver_safety_wit_140 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_140 := by
   sorry
 
+theorem proof_of_solver_safety_wit_141 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_141 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_142 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_142 := by
   sorry
 
 theorem proof_of_solver_safety_wit_143 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_143 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_144 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_144 := by
   sorry
 
 theorem proof_of_solver_safety_wit_145 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_145 := by
@@ -427,13 +427,13 @@ theorem proof_of_solver_safety_wit_145 : SimpleC.EE.LLM_bench.Codeforces.example
 theorem proof_of_solver_safety_wit_146 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_146 := by
   sorry
 
+theorem proof_of_solver_safety_wit_147 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_147 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_148 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_148 := by
   sorry
 
 theorem proof_of_solver_safety_wit_149 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_149 := by
-  sorry
-
-theorem proof_of_solver_safety_wit_150 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_150 := by
   sorry
 
 theorem proof_of_solver_safety_wit_151 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_151 := by
@@ -446,6 +446,24 @@ theorem proof_of_solver_safety_wit_153 : SimpleC.EE.LLM_bench.Codeforces.example
   sorry
 
 theorem proof_of_solver_safety_wit_154 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_154 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_155 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_155 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_156 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_156 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_157 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_157 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_158 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_158 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_159 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_159 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_160 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_safety_wit_160 := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_partial_solve_wit_1 := by

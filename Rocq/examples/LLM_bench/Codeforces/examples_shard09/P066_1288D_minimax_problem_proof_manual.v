@@ -49,15 +49,18 @@ Proof.
   destruct Hm as [-> | [-> | [-> | [-> | [-> | [-> | [-> | ->]]]]]]]; vm_compute; discriminate.
 Qed.
 
-Lemma proof_of_feasible_safety_wit_2_split_goal_3 : feasible_safety_wit_2_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-Qed.
-
 Lemma proof_of_feasible_safety_wit_2_split_goal_4 : feasible_safety_wit_2_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
+
+Lemma proof_of_feasible_safety_wit_2_split_goal_5 : feasible_safety_wit_2_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_feasible_safety_wit_2_split_goal_3 : feasible_safety_wit_2_split_goal_3.
+Proof. LLM_pre_process ltac:(lia || int_auto). Qed.
 
 Lemma proof_of_feasible_safety_wit_2 : feasible_safety_wit_2.
 Proof.
@@ -66,9 +69,10 @@ Proof.
   - Goal_apply proof_of_feasible_safety_wit_2_split_goal_2.
   - Goal_apply proof_of_feasible_safety_wit_2_split_goal_3.
   - Goal_apply proof_of_feasible_safety_wit_2_split_goal_4.
+  - Goal_apply proof_of_feasible_safety_wit_2_split_goal_5.
 Qed.
 
-Lemma proof_of_feasible_safety_wit_14_split_goal_1 : feasible_safety_wit_14_split_goal_1.
+Lemma proof_of_feasible_safety_wit_15_split_goal_1 : feasible_safety_wit_15_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -77,7 +81,7 @@ Proof.
   destruct Hj as [-> | [-> | [-> | [-> | [-> | [-> | [-> | ->]]]]]]]; vm_compute; discriminate.
 Qed.
 
-Lemma proof_of_feasible_safety_wit_14_split_goal_2 : feasible_safety_wit_14_split_goal_2.
+Lemma proof_of_feasible_safety_wit_15_split_goal_2 : feasible_safety_wit_15_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -86,23 +90,27 @@ Proof.
   destruct Hj as [-> | [-> | [-> | [-> | [-> | [-> | [-> | ->]]]]]]]; vm_compute; discriminate.
 Qed.
 
-Lemma proof_of_feasible_safety_wit_14_split_goal_3 : feasible_safety_wit_14_split_goal_3.
+Lemma proof_of_feasible_safety_wit_15_split_goal_4 : feasible_safety_wit_15_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_feasible_safety_wit_14_split_goal_4 : feasible_safety_wit_14_split_goal_4.
+Lemma proof_of_feasible_safety_wit_15_split_goal_5 : feasible_safety_wit_15_split_goal_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_feasible_safety_wit_14 : feasible_safety_wit_14.
+Lemma proof_of_feasible_safety_wit_15_split_goal_3 : feasible_safety_wit_15_split_goal_3.
+Proof. LLM_pre_process ltac:(lia || int_auto). Qed.
+
+Lemma proof_of_feasible_safety_wit_15 : feasible_safety_wit_15.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_feasible_safety_wit_14_split_goal_1.
-  - Goal_apply proof_of_feasible_safety_wit_14_split_goal_2.
-  - Goal_apply proof_of_feasible_safety_wit_14_split_goal_3.
-  - Goal_apply proof_of_feasible_safety_wit_14_split_goal_4.
+  - Goal_apply proof_of_feasible_safety_wit_15_split_goal_1.
+  - Goal_apply proof_of_feasible_safety_wit_15_split_goal_2.
+  - Goal_apply proof_of_feasible_safety_wit_15_split_goal_3.
+  - Goal_apply proof_of_feasible_safety_wit_15_split_goal_4.
+  - Goal_apply proof_of_feasible_safety_wit_15_split_goal_5.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_1 : feasible_entail_wit_1.
@@ -242,13 +250,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   rewrite Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - rewrite (Znth_indep rows i (inhabitant : list Z) (nil : list Z)) in PreH3 by lia.
+  rewrite (Znth_indep rows i (inhabitant : list Z) (nil : list Z)) in PreH3 by lia.
     eapply row_mask_set_next__row_mask_step; eauto; lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_5_1_split_goal_2 : feasible_entail_wit_5_1_split_goal_2.
@@ -256,8 +259,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   rewrite Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - rewrite (Znth_indep rows i (inhabitant : list Z) (nil : list Z)) in PreH3 by lia.
+  rewrite (Znth_indep rows i (inhabitant : list Z) (nil : list Z)) in PreH3 by lia.
     pose proof (row_mask_set_next__row_mask_step
       rows x i j mask ltac:(lia) PreH29 ltac:(lia)) as Hnext.
     unfold RowMaskPrefix in Hnext.
@@ -266,10 +268,6 @@ Proof.
     assert (2 ^ (j + 1) <= 2 ^ m).
     { apply Z.pow_le_mono_r; lia. }
     lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_5_1_split_goal_3 : feasible_entail_wit_5_1_split_goal_3.
@@ -277,14 +275,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   rewrite Z.shiftl_1_l.
-  rewrite signed_last_nbits_eq.
-  - apply Z.lor_nonneg. split.
+  apply Z.lor_nonneg. split.
     + unfold RowMaskPrefix in PreH29. lia.
     + apply Z.pow_nonneg; lia.
-  - lia.
-  - split.
-    + assert (0 < 2 ^ j) by (apply Z.pow_pos_nonneg; lia). lia.
-    + apply Z.pow_lt_mono_r; lia.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_5_1_split_goal_4 : feasible_entail_wit_5_1_split_goal_4.

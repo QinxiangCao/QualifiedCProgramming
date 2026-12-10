@@ -1,11 +1,7 @@
-Require Import ClassicalFacts.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Classes.Morphisms_Prop.
-Require Import Coq.Classes.Equivalence.
-Require Import Coq.Classes.RelationPairs.
-Require Import Coq.Program.Basics.
+From Stdlib Require Import ClassicalFacts Classical_Prop Psatz.
+From Corelib Require Import Morphisms Morphisms_Prop Equivalence.
+From Stdlib Require Import RelationPairs.
+From Corelib Require Import Basics.
 Require Import SetsClass.SetsDomain.
 Require Import FP.PartialOrder_Setoid.
 Require Import FP.LiftConstructors.

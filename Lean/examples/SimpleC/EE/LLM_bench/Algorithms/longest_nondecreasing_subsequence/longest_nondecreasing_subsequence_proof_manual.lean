@@ -17,7 +17,7 @@ set_option linter.unusedVariables false
 
 
 
-private noncomputable def canonical_lengthOfLNDS_safety_wit_7 : Prop :=
+private noncomputable def canonical_lengthOfLNDS_safety_wit_8 : Prop :=
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH15 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH16 : (LNDSOptimalLength l i len)) (PreH17 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH18 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len x left right)) ,
@@ -55,9 +55,9 @@ forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (nums
   “ ((INT_MIN) <= (left + (Z.quot (right - left) 2))) ”
 )
 
-theorem proof_of_lengthOfLNDS_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_goal.lengthOfLNDS_safety_wit_7 := by
-  change canonical_lengthOfLNDS_safety_wit_7
-  unfold canonical_lengthOfLNDS_safety_wit_7
+theorem proof_of_lengthOfLNDS_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_goal.lengthOfLNDS_safety_wit_8 := by
+  change canonical_lengthOfLNDS_safety_wit_8
+  unfold canonical_lengthOfLNDS_safety_wit_8
   right
   intro l nums numsSize tails_cur i len x left right H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
   have hm:=midpoint_bounds left right H1

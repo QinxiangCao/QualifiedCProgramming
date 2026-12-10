@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -150,8 +149,7 @@ Definition GreedyRawState
   pos = (if Z.eq_dec part 0 then 0
          else Znth (Znth (part - 1) ord 0) right 0).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Psatz.
 Lemma cake_sum_bounds_from_forall__try_initialization :
   forall xs,
     Forall (fun x : Z => 1 <= x <= 1000000) xs ->

@@ -1,7 +1,7 @@
 # config file
 CONFIGURE
 
-# QCP binaries are downloaded separately from qua.codes starting with 2.2.0.
+# QCP executables are downloaded separately; see README.md.
 /bin/
 
 # Object files, in general
@@ -36,6 +36,7 @@ CONFIGURE
 
 # Dune build outputs
 _build/
+.parallel/
 _opam/
 .dune/
 
@@ -60,16 +61,35 @@ Lean/**/*.trace
 Lean/**/*.log
 Lean/.stale-renamed-dirs/
 
+# Local Obsidian workspace state for Isabelle migration notes
+Isabelle/docs/.obsidian/
+
+# Rebuildable normalized-declaration audit outputs and isolated tool caches
+Isabelle/declaration_audit/.out/
+Isabelle/declaration_audit/out/
+Isabelle/declaration_audit/.cache/
+Isabelle/declaration_audit/.review/
+Isabelle/.deps/
+Isabelle/.migration_backups/
+Isabelle/**/maintenance/
+Isabelle/context_closeout/
+Isabelle/declaration_audit/
+Isabelle/examples/StrategyTasks/
+Isabelle/**/STRATEGY_TASK.json
+Isabelle/.cache/
+Isabelle/.obsidian/
+Isabelle/integration/reviews/
+
 
 **/*.glob
 **/*.aux
 **/.depend
-**/.vscode
 **/.lia.cache
 
 **/.DS_Store
 
-.vscode
+# Local editor configuration
+**/.vscode/
 __pycache__/
 *.pyc
 *.py[cod]

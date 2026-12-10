@@ -5,6 +5,120 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_tutorial Require Import pos_int_pair_strategy_goal.
 From SimpleC.EE.QCP_demos_tutorial Require Import pos_int_pair_strategy_proof.
 
+Module Specs.
+Module swap2.
+Definition default : naive_C_Rules.Spec ([ * struct "int_pair"], void)%ctype :=
+  fun F =>
+ALL (x: Z),
+ALL (y: Z),
+HoareFun ([ * struct "int_pair"], void)%ctype
+  (fun p =>
+  ((store_pos_int_pair p x y )))
+  (fun p (_ : unit) =>
+  ((store_pos_int_pair p y x )))
+  F.
+End swap2.
+Module swap.
+Definition default : naive_C_Rules.Spec ([ * struct "int_pair"], void)%ctype :=
+  fun F =>
+ALL (x: Z),
+ALL (y: Z),
+HoareFun ([ * struct "int_pair"], void)%ctype
+  (fun p =>
+  ((store_pos_int_pair p x y )))
+  (fun p (_ : unit) =>
+  ((store_pos_int_pair p y x )))
+  F.
+End swap.
+Module slow_sub.
+Definition default : naive_C_Rules.Spec ([ * struct "int_pair"], void)%ctype :=
+  fun F =>
+ALL (x: Z),
+ALL (y: Z),
+HoareFun ([ * struct "int_pair"], void)%ctype
+  (fun p =>
+  (“ (x >= y) ”
+  &&  (store_pos_int_pair p x y )))
+  (fun p (_ : unit) =>
+  ((store_pos_int_pair p (x - y ) 0 )))
+  F.
+End slow_sub.
+Module getx.
+Definition default : naive_C_Rules.Spec ([ * struct "int_pair"], i32)%ctype :=
+  fun F =>
+ALL (x: Z),
+ALL (y: Z),
+HoareFun ([ * struct "int_pair"], i32)%ctype
+  (fun p =>
+  ((store_pos_int_pair p x y )))
+  (fun p retval =>
+  (“ (retval >= 0) ”
+  &&  (store_pos_int_pair p x y )))
+  F.
+End getx.
+Module diffx2.
+Definition default : naive_C_Rules.Spec ([ * struct "int_pair";  * struct "int_pair"], i32)%ctype :=
+  fun F =>
+ALL (px: Z),
+ALL (py: Z),
+ALL (qx: Z),
+ALL (qy: Z),
+HoareFun ([ * struct "int_pair";  * struct "int_pair"], i32)%ctype
+  (fun '((_ as p), (_ as q)) =>
+  ((store_pos_int_pair p px py )
+  **  (store_pos_int_pair q qx qy )))
+  (fun '((_ as p), (_ as q)) retval =>
+  (“ (retval = (px - qx )) ”
+  &&  (store_pos_int_pair p px py )
+  **  (store_pos_int_pair q qx qy )))
+  F.
+End diffx2.
+Module diffx1.
+Definition default : naive_C_Rules.Spec ([ * struct "int_pair";  * struct "int_pair"], i32)%ctype :=
+  fun F =>
+ALL (px: Z),
+ALL (py: Z),
+ALL (qx: Z),
+ALL (qy: Z),
+HoareFun ([ * struct "int_pair";  * struct "int_pair"], i32)%ctype
+  (fun '((_ as p), (_ as q)) =>
+  ((store_pos_int_pair p px py )
+  **  (store_pos_int_pair q qx qy )))
+  (fun '((_ as p), (_ as q)) retval =>
+  (“ (retval = (px - qx )) ”
+  &&  (store_pos_int_pair p px py )
+  **  (store_pos_int_pair q qx qy )))
+  F.
+End diffx1.
+End Specs.
+
+Module FnPtrSpec.
+Module swap2.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "swap2" ) ) Specs.swap2.default.
+End swap2.
+Module swap.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "swap" ) ) Specs.swap.default.
+End swap.
+Module slow_sub.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "slow_sub" ) ) Specs.slow_sub.default.
+End slow_sub.
+Module getx.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "getx" ) ) Specs.getx.default.
+End getx.
+Module diffx2.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "diffx2" ) ) Specs.diffx2.default.
+End diffx2.
+Module diffx1.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "diffx1" ) ) Specs.diffx1.default.
+End diffx1.
+End FnPtrSpec.
+
 (*----- Function diffx1 -----*)
 
 Definition diffx1_safety_wit_1 :=
@@ -219,6 +333,15 @@ forall (x: Z) (y: Z) (p: Z) (x0: Z) (y0: Z)  (PreH1 : (y0 <> 0)) (PreH2 : (x >= 
 .
 
 Definition slow_sub_safety_wit_3 :=
+forall (x: Z) (y: Z) (p: Z) (x0: Z) (y0: Z)  (PreH1 : (y0 <> 0)) (PreH2 : (x >= y)) (PreH3 : (x0 >= 0)) (PreH4 : (y0 >= 0)) (PreH5 : ((x - x0 ) = (y - y0 ))) (PreH6 : (x >= x0)),
+  (store_pos_int_pair p x0 y0 )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition slow_sub_safety_wit_4 :=
 (
 forall (x: Z) (y: Z) (p: Z) (x0: Z) (y0: Z)  (PreH1 : (y0 <> 0)) (PreH2 : (x >= y)) (PreH3 : (x0 >= 0)) (PreH4 : (y0 >= 0)) (PreH5 : ((x - x0 ) = (y - y0 ))) (PreH6 : (x >= x0)),
   (store_pos_int_pair p (x0 - 1 ) y0 )
@@ -236,7 +359,7 @@ forall (x: Z) (y: Z) (p: Z) (x0: Z) (y0: Z)  (PreH1 : (y0 <> 0)) (PreH2 : (x >= 
   &&  “ ((INT_MIN) <= (y0 - 1 )) ”
 ).
 
-Definition slow_sub_safety_wit_3_split_goal_1 :=
+Definition slow_sub_safety_wit_4_split_goal_1 :=
 forall (x: Z) (y: Z) (p: Z) (x0: Z) (y0: Z)  (PreH1 : (y0 <> 0)) (PreH2 : (x >= y)) (PreH3 : (x0 >= 0)) (PreH4 : (y0 >= 0)) (PreH5 : ((x - x0 ) = (y - y0 ))) (PreH6 : (x >= x0)),
   (store_pos_int_pair p (x0 - 1 ) y0 )
   **  ((( &( "p" ) )) # Ptr  |-> p)
@@ -244,12 +367,21 @@ forall (x: Z) (y: Z) (p: Z) (x0: Z) (y0: Z)  (PreH1 : (y0 <> 0)) (PreH2 : (x >= 
   “ ((y0 - 1 ) <= INT_MAX) ”
 .
 
-Definition slow_sub_safety_wit_3_split_goal_2 :=
+Definition slow_sub_safety_wit_4_split_goal_2 :=
 forall (x: Z) (y: Z) (p: Z) (x0: Z) (y0: Z)  (PreH1 : (y0 <> 0)) (PreH2 : (x >= y)) (PreH3 : (x0 >= 0)) (PreH4 : (y0 >= 0)) (PreH5 : ((x - x0 ) = (y - y0 ))) (PreH6 : (x >= x0)),
   (store_pos_int_pair p (x0 - 1 ) y0 )
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ ((INT_MIN) <= (y0 - 1 )) ”
+.
+
+Definition slow_sub_safety_wit_5 :=
+forall (x: Z) (y: Z) (p: Z) (x0: Z) (y0: Z)  (PreH1 : (y0 <> 0)) (PreH2 : (x >= y)) (PreH3 : (x0 >= 0)) (PreH4 : (y0 >= 0)) (PreH5 : ((x - x0 ) = (y - y0 ))) (PreH6 : (x >= x0)),
+  (store_pos_int_pair p (x0 - 1 ) y0 )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition slow_sub_entail_wit_1 :=
@@ -486,6 +618,8 @@ Axiom proof_of_getx_partial_solve_wit_1 : getx_partial_solve_wit_1.
 Axiom proof_of_slow_sub_safety_wit_1 : slow_sub_safety_wit_1.
 Axiom proof_of_slow_sub_safety_wit_2 : slow_sub_safety_wit_2.
 Axiom proof_of_slow_sub_safety_wit_3 : slow_sub_safety_wit_3.
+Axiom proof_of_slow_sub_safety_wit_4 : slow_sub_safety_wit_4.
+Axiom proof_of_slow_sub_safety_wit_5 : slow_sub_safety_wit_5.
 Axiom proof_of_slow_sub_entail_wit_1 : slow_sub_entail_wit_1.
 Axiom proof_of_slow_sub_entail_wit_2 : slow_sub_entail_wit_2.
 Axiom proof_of_slow_sub_return_wit_1 : slow_sub_return_wit_1.

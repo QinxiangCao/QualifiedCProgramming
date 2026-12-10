@@ -7,6 +7,9 @@ namespace SimpleC.EE.QCP_demos_LLM.generated.sll_proof_auto
 theorem proof_of_length_safety_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sll_goal.length_safety_wit_1 := by
   sorry
 
+theorem proof_of_length_safety_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.sll_goal.length_safety_wit_3 := by
+  sorry
+
 theorem proof_of_length_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.sll_goal.length_entail_wit_2 := by
   sorry
 

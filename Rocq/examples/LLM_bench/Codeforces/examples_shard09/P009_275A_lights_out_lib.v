@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -70,9 +69,7 @@ Definition staged_output_row
    staged_output_cell g i 1 k;
    staged_output_cell g i 2 k].
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
-Require Import Coq.Bool.Bool.
+From Stdlib Require Import Lia Ring Bool.
 Lemma toggle_prefix_add_in_bounds__toggle_transitions :
   forall g i j d tog,
     0 <= d < 5 ->

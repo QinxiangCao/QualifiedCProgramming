@@ -3,6 +3,57 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32], i32)%ctype
+  (fun '((_ as p), ((_ as x), (_ as y))) =>
+  (“ (26 <= p) ”
+  &&  “ (p <= 500) ”
+  &&  “ (1 <= y) ”
+  &&  “ (y <= x) ”
+  &&  “ (x <= 20000) ”
+  &&  “ (Pre p x y ) ”
+  &&  emp))
+  (fun '((_ as p), ((_ as x), (_ as y))) retval =>
+  (“ (Spec p x y retval ) ”
+  &&  emp))
+  F.
+End solver.
+Module wins.
+Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32], i32)%ctype
+  (fun '((_ as place), (_ as score)) =>
+  (“ (26 <= place) ”
+  &&  “ (place <= 500) ”
+  &&  “ (0 <= score) ”
+  &&  “ (score <= INT_MAX) ”
+  &&  emp))
+  (fun '((_ as place), (_ as score)) retval =>
+(orp
+  (“ (retval = 1) ”
+  &&  “ (ShirtSelection score place ) ”
+  &&  emp)
+  (“ (retval = 0) ”
+  &&  “ (NoShirtSelection score place ) ”
+  &&  emp)))
+  F.
+End wins.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module wins.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "wins" ) ) Specs.wins.default.
+End wins.
+End FnPtrSpec.
+
 (*----- Function wins -----*)
 
 Definition wins_safety_wit_1 :=
@@ -209,6 +260,17 @@ forall (place: Z) (score: Z) (i: Z) (z: Z)  (PreH1 : (((((z * 96 ) + 42 ) % ( 47
 .
 
 Definition wins_safety_wit_17 :=
+forall (place: Z) (score: Z) (i: Z) (z: Z)  (PreH1 : (((((z * 96 ) + 42 ) % ( 475 ) ) + 26 ) <> place)) (PreH2 : (i < 25)) (PreH3 : (26 <= place)) (PreH4 : (place <= 500)) (PreH5 : (0 <= score)) (PreH6 : (score <= INT_MAX)) (PreH7 : (0 <= i)) (PreH8 : (i <= 25)) (PreH9 : (0 <= z)) (PreH10 : (z < 475)) (PreH11 : (ShirtScanState score place i z )),
+  ((( &( "place" ) )) # Int  |-> place)
+  **  ((( &( "score" ) )) # Int  |-> score)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "z" ) )) # Int  |-> (((z * 96 ) + 42 ) % ( 475 ) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition wins_safety_wit_18 :=
 forall (place: Z) (score: Z) (i: Z) (z: Z)  (PreH1 : (i >= 25)) (PreH2 : (26 <= place)) (PreH3 : (place <= 500)) (PreH4 : (0 <= score)) (PreH5 : (score <= INT_MAX)) (PreH6 : (0 <= i)) (PreH7 : (i <= 25)) (PreH8 : (0 <= z)) (PreH9 : (z < 475)) (PreH10 : (ShirtScanState score place i z )),
   ((( &( "place" ) )) # Int  |-> place)
   **  ((( &( "score" ) )) # Int  |-> score)
@@ -402,6 +464,17 @@ forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (((score - x ) % ( 50 ) ) <> 0)
 .
 
 Definition solver_safety_wit_6 :=
+forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (((score - x ) % ( 50 ) ) <> 0)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (1 <= y)) (PreH5 : (y <= x)) (PreH6 : (x <= 20000)) (PreH7 : (Pre p x y )) (PreH8 : (0 <= (score - y ))) (PreH9 : ((score - y ) <= 49)) (PreH10 : (AlignmentSearch x y score )),
+  ((( &( "p" ) )) # Int  |-> p)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "y" ) )) # Int  |-> y)
+  **  ((( &( "score" ) )) # Int  |-> score)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_7 :=
 forall (p: Z) (x: Z) (y: Z) (score: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = 1)) (PreH3 : (ShirtSelection score p )) (PreH4 : (26 <= p)) (PreH5 : (p <= 500)) (PreH6 : (1 <= y)) (PreH7 : (y <= x)) (PreH8 : (x <= 20000)) (PreH9 : (Pre p x y )) (PreH10 : (y <= score)) (PreH11 : (score <= (x + (50 * 475 ) ))) (PreH12 : (CandidateSearch p x y score )),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "x" ) )) # Int  |-> x)
@@ -411,7 +484,7 @@ forall (p: Z) (x: Z) (y: Z) (score: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH
   “ False ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_8 :=
 forall (p: Z) (x: Z) (y: Z) (score: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval = 0)) (PreH3 : (NoShirtSelection score p )) (PreH4 : (26 <= p)) (PreH5 : (p <= 500)) (PreH6 : (1 <= y)) (PreH7 : (y <= x)) (PreH8 : (x <= 20000)) (PreH9 : (Pre p x y )) (PreH10 : (y <= score)) (PreH11 : (score <= (x + (50 * 475 ) ))) (PreH12 : (CandidateSearch p x y score )),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "x" ) )) # Int  |-> x)
@@ -421,7 +494,7 @@ forall (p: Z) (x: Z) (y: Z) (score: Z) (retval: Z)  (PreH1 : (retval <> 0)) (Pre
   “ False ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
 forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (26 <= p)) (PreH2 : (p <= 500)) (PreH3 : (1 <= y)) (PreH4 : (y <= x)) (PreH5 : (x <= 20000)) (PreH6 : (Pre p x y )) (PreH7 : (y <= score)) (PreH8 : (score < (x + (50 * 475 ) ))) (PreH9 : (score <= (INT_MAX - 50 ))) (PreH10 : (CandidateSearch p x y score )) (PreH11 : (NoShirtSelection score p )),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "x" ) )) # Int  |-> x)
@@ -432,7 +505,7 @@ forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (26 <= p)) (PreH2 : (p <= 500))
   &&  “ ((INT_MIN) <= (score + 50 )) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_10 :=
 forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (26 <= p)) (PreH2 : (p <= 500)) (PreH3 : (1 <= y)) (PreH4 : (y <= x)) (PreH5 : (x <= 20000)) (PreH6 : (Pre p x y )) (PreH7 : (y <= score)) (PreH8 : (score < (x + (50 * 475 ) ))) (PreH9 : (score <= (INT_MAX - 50 ))) (PreH10 : (CandidateSearch p x y score )) (PreH11 : (NoShirtSelection score p )),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "x" ) )) # Int  |-> x)
@@ -443,7 +516,7 @@ forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (26 <= p)) (PreH2 : (p <= 500))
   &&  “ ((INT_MIN) <= 50) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
 forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (score <= x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (1 <= y)) (PreH5 : (y <= x)) (PreH6 : (x <= 20000)) (PreH7 : (y <= score)) (PreH8 : (score <= (x + (50 * 475 ) ))) (PreH9 : (FirstWinningCandidate p x y score )),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "x" ) )) # Int  |-> x)
@@ -454,7 +527,7 @@ forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (score <= x)) (PreH2 : (26 <= p
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_12 :=
 forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (score > x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (1 <= y)) (PreH5 : (y <= x)) (PreH6 : (x <= 20000)) (PreH7 : (y <= score)) (PreH8 : (score <= (x + (50 * 475 ) ))) (PreH9 : (FirstWinningCandidate p x y score )),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "x" ) )) # Int  |-> x)
@@ -465,7 +538,7 @@ forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (score > x)) (PreH2 : (26 <= p)
   &&  “ (100 <> 0) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
 forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (score > x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (1 <= y)) (PreH5 : (y <= x)) (PreH6 : (x <= 20000)) (PreH7 : (y <= score)) (PreH8 : (score <= (x + (50 * 475 ) ))) (PreH9 : (FirstWinningCandidate p x y score )),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "x" ) )) # Int  |-> x)
@@ -476,7 +549,7 @@ forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (score > x)) (PreH2 : (26 <= p)
   &&  “ ((INT_MIN) <= ((score - x ) + 99 )) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_14 :=
 forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (score > x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (1 <= y)) (PreH5 : (y <= x)) (PreH6 : (x <= 20000)) (PreH7 : (y <= score)) (PreH8 : (score <= (x + (50 * 475 ) ))) (PreH9 : (FirstWinningCandidate p x y score )),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "x" ) )) # Int  |-> x)
@@ -487,7 +560,7 @@ forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (score > x)) (PreH2 : (26 <= p)
   &&  “ ((INT_MIN) <= (score - x )) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_15 :=
 forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (score > x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (1 <= y)) (PreH5 : (y <= x)) (PreH6 : (x <= 20000)) (PreH7 : (y <= score)) (PreH8 : (score <= (x + (50 * 475 ) ))) (PreH9 : (FirstWinningCandidate p x y score )),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "x" ) )) # Int  |-> x)
@@ -498,7 +571,7 @@ forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (score > x)) (PreH2 : (26 <= p)
   &&  “ ((INT_MIN) <= 99) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_16 :=
 forall (p: Z) (x: Z) (y: Z) (score: Z)  (PreH1 : (score > x)) (PreH2 : (26 <= p)) (PreH3 : (p <= 500)) (PreH4 : (1 <= y)) (PreH5 : (y <= x)) (PreH6 : (x <= 20000)) (PreH7 : (y <= score)) (PreH8 : (score <= (x + (50 * 475 ) ))) (PreH9 : (FirstWinningCandidate p x y score )),
   ((( &( "p" ) )) # Int  |-> p)
   **  ((( &( "x" ) )) # Int  |-> x)
@@ -778,6 +851,7 @@ Axiom proof_of_wins_safety_wit_14 : wins_safety_wit_14.
 Axiom proof_of_wins_safety_wit_15 : wins_safety_wit_15.
 Axiom proof_of_wins_safety_wit_16 : wins_safety_wit_16.
 Axiom proof_of_wins_safety_wit_17 : wins_safety_wit_17.
+Axiom proof_of_wins_safety_wit_18 : wins_safety_wit_18.
 Axiom proof_of_wins_entail_wit_1 : wins_entail_wit_1.
 Axiom proof_of_wins_entail_wit_2 : wins_entail_wit_2.
 Axiom proof_of_wins_return_wit_1 : wins_return_wit_1.
@@ -797,6 +871,7 @@ Axiom proof_of_solver_safety_wit_12 : solver_safety_wit_12.
 Axiom proof_of_solver_safety_wit_13 : solver_safety_wit_13.
 Axiom proof_of_solver_safety_wit_14 : solver_safety_wit_14.
 Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
+Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

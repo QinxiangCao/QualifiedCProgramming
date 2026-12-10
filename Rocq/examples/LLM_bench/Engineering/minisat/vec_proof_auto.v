@@ -46,6 +46,9 @@ Proof. Admitted.
 Lemma proof_of_veci_push_safety_wit_5 : veci_push_safety_wit_5.
 Proof. Admitted.
 
+Lemma proof_of_veci_push_safety_wit_6 : veci_push_safety_wit_6.
+Proof. Admitted.
+
 Lemma proof_of_veci_push_entail_wit_1_1 : veci_push_entail_wit_1_1.
 Proof. Admitted.
 
@@ -104,6 +107,9 @@ Lemma proof_of_vecp_push_safety_wit_4 : vecp_push_safety_wit_4.
 Proof. Admitted.
 
 Lemma proof_of_vecp_push_safety_wit_5 : vecp_push_safety_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_vecp_push_safety_wit_6 : vecp_push_safety_wit_6.
 Proof. Admitted.
 
 Lemma proof_of_vecp_push_entail_wit_1_1 : vecp_push_entail_wit_1_1.

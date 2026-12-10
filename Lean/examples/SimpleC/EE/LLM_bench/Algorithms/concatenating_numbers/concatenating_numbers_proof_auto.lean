@@ -154,6 +154,21 @@ theorem proof_of_quicksort_numbers_safety_wit_51 : SimpleC.EE.LLM_bench.Algorith
 theorem proof_of_quicksort_numbers_safety_wit_52 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_safety_wit_52 := by
   sorry
 
+theorem proof_of_quicksort_numbers_safety_wit_53 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_safety_wit_53 := by
+  sorry
+
+theorem proof_of_quicksort_numbers_safety_wit_54 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_safety_wit_54 := by
+  sorry
+
+theorem proof_of_quicksort_numbers_safety_wit_55 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_safety_wit_55 := by
+  sorry
+
+theorem proof_of_quicksort_numbers_safety_wit_56 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_safety_wit_56 := by
+  sorry
+
+theorem proof_of_quicksort_numbers_safety_wit_57 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_safety_wit_57 := by
+  sorry
+
 theorem proof_of_quicksort_numbers_entail_wit_10 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.quicksort_numbers_entail_wit_10 := by
   sorry
 
@@ -266,6 +281,15 @@ theorem proof_of_concatenating_numbers_safety_wit_12 : SimpleC.EE.LLM_bench.Algo
   sorry
 
 theorem proof_of_concatenating_numbers_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.concatenating_numbers_safety_wit_13 := by
+  sorry
+
+theorem proof_of_concatenating_numbers_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.concatenating_numbers_safety_wit_14 := by
+  sorry
+
+theorem proof_of_concatenating_numbers_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.concatenating_numbers_safety_wit_15 := by
+  sorry
+
+theorem proof_of_concatenating_numbers_safety_wit_16 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.concatenating_numbers_safety_wit_16 := by
   sorry
 
 theorem proof_of_concatenating_numbers_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_goal.concatenating_numbers_partial_solve_wit_1 := by

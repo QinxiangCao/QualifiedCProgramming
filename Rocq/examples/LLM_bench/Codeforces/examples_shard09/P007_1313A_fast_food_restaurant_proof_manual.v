@@ -7,33 +7,40 @@ Local Open Scope sac.
 
 Lemma proof_of_solver_safety_wit_10_split_goal_1 : solver_safety_wit_10_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pures; dump_pre_spatial.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite Z.shiftl_mul_pow2 by lia.
   rewrite Z.mul_1_l.
-  pose proof (signed_Lastnbits_range (2 ^ (s - 1)) 32 ltac:(lia)) as Hrange.
-  change (-2147483648 <= signed_last_nbits (2 ^ (s - 1)) 32 < 2147483648) in Hrange.
+  pose proof (Z.pow_nonneg 2 (s - 1) ltac:(lia)) as Hnonneg.
+  pose proof (Z.pow_le_mono_r 2 (s - 1) 6 ltac:(lia) ltac:(lia)) as Hupper.
+  change (2 ^ (s - 1) <= 64) in Hupper.
   lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_10_split_goal_2 : solver_safety_wit_10_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pures; dump_pre_spatial.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite Z.shiftl_mul_pow2 by lia.
   rewrite Z.mul_1_l.
-  pose proof (signed_Lastnbits_range (2 ^ (s - 1)) 32 ltac:(lia)) as Hrange.
-  change (-2147483648 <= signed_last_nbits (2 ^ (s - 1)) 32 < 2147483648) in Hrange.
+  pose proof (Z.pow_nonneg 2 (s - 1) ltac:(lia)) as Hnonneg.
+  pose proof (Z.pow_le_mono_r 2 (s - 1) 6 ltac:(lia) ltac:(lia)) as Hupper.
+  change (2 ^ (s - 1) <= 64) in Hupper.
   lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_10_split_goal_3 : solver_safety_wit_10_split_goal_3.
-Proof.
-  LLM_pre_process ltac:(int_auto).
 Qed.
 
 Lemma proof_of_solver_safety_wit_10_split_goal_4 : solver_safety_wit_10_split_goal_4.
 Proof.
   LLM_pre_process ltac:(int_auto).
 Qed.
+
+Lemma proof_of_solver_safety_wit_10_split_goal_5 : solver_safety_wit_10_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+Qed.
+
+Lemma proof_of_solver_safety_wit_10_split_goal_3 : solver_safety_wit_10_split_goal_3.
+Proof. LLM_pre_process ltac:(lia || int_auto). Qed.
 
 Lemma proof_of_solver_safety_wit_10 : solver_safety_wit_10.
 Proof.
@@ -42,48 +49,57 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_10_split_goal_2.
   - Goal_apply proof_of_solver_safety_wit_10_split_goal_3.
   - Goal_apply proof_of_solver_safety_wit_10_split_goal_4.
+  - Goal_apply proof_of_solver_safety_wit_10_split_goal_5.
 Qed.
 
-Lemma proof_of_solver_safety_wit_17_split_goal_1 : solver_safety_wit_17_split_goal_1.
+Lemma proof_of_solver_safety_wit_18_split_goal_1 : solver_safety_wit_18_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pures; dump_pre_spatial.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite Z.shiftl_mul_pow2 by lia.
   rewrite Z.mul_1_l.
-  pose proof (signed_Lastnbits_range (2 ^ d) 32 ltac:(lia)) as Hrange.
-  change (-2147483648 <= signed_last_nbits (2 ^ d) 32 < 2147483648) in Hrange.
+  pose proof (Z.pow_nonneg 2 d ltac:(lia)) as Hnonneg.
+  pose proof (Z.pow_le_mono_r 2 d 2 ltac:(lia) ltac:(lia)) as Hupper.
+  change (2 ^ d <= 4) in Hupper.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_17_split_goal_2 : solver_safety_wit_17_split_goal_2.
+Lemma proof_of_solver_safety_wit_18_split_goal_2 : solver_safety_wit_18_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  split_pures; dump_pre_spatial.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite Z.shiftl_mul_pow2 by lia.
   rewrite Z.mul_1_l.
-  pose proof (signed_Lastnbits_range (2 ^ d) 32 ltac:(lia)) as Hrange.
-  change (-2147483648 <= signed_last_nbits (2 ^ d) 32 < 2147483648) in Hrange.
+  pose proof (Z.pow_nonneg 2 d ltac:(lia)) as Hnonneg.
+  pose proof (Z.pow_le_mono_r 2 d 2 ltac:(lia) ltac:(lia)) as Hupper.
+  change (2 ^ d <= 4) in Hupper.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_17_split_goal_3 : solver_safety_wit_17_split_goal_3.
+Lemma proof_of_solver_safety_wit_18_split_goal_4 : solver_safety_wit_18_split_goal_4.
 Proof.
   LLM_pre_process ltac:(int_auto).
 Qed.
 
-Lemma proof_of_solver_safety_wit_17_split_goal_4 : solver_safety_wit_17_split_goal_4.
+Lemma proof_of_solver_safety_wit_18_split_goal_5 : solver_safety_wit_18_split_goal_5.
 Proof.
   LLM_pre_process ltac:(int_auto).
 Qed.
 
-Lemma proof_of_solver_safety_wit_17 : solver_safety_wit_17.
+Lemma proof_of_solver_safety_wit_18_split_goal_3 : solver_safety_wit_18_split_goal_3.
+Proof. LLM_pre_process ltac:(lia || int_auto). Qed.
+
+Lemma proof_of_solver_safety_wit_18 : solver_safety_wit_18.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_17_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_17_split_goal_2.
-  - Goal_apply proof_of_solver_safety_wit_17_split_goal_3.
-  - Goal_apply proof_of_solver_safety_wit_17_split_goal_4.
+  - Goal_apply proof_of_solver_safety_wit_18_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_18_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_18_split_goal_3.
+  - Goal_apply proof_of_solver_safety_wit_18_split_goal_4.
+  - Goal_apply proof_of_solver_safety_wit_18_split_goal_5.
 Qed.
 
-Lemma proof_of_solver_safety_wit_19_split_goal_1 : solver_safety_wit_19_split_goal_1.
+Lemma proof_of_solver_safety_wit_20_split_goal_1 : solver_safety_wit_20_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   split_pures; dump_pre_spatial.
@@ -95,7 +111,7 @@ Proof.
     rewrite Znth0_cons. lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_19_split_goal_2 : solver_safety_wit_19_split_goal_2.
+Lemma proof_of_solver_safety_wit_20_split_goal_2 : solver_safety_wit_20_split_goal_2.
 Proof.
   LLM_pre_process ltac:(int_auto).
   split_pures; dump_pre_spatial.
@@ -107,11 +123,11 @@ Proof.
     rewrite Znth0_cons. lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Lemma proof_of_solver_safety_wit_20 : solver_safety_wit_20.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_19_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_19_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_20_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_20_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
@@ -163,13 +179,6 @@ Proof.
     + lia.
     + unfold SelectedByMask.
       apply machine_mask_bit_selected__dish_prefix_transitions; try lia.
-      replace (signed_last_nbits (Z.shiftl 1 (s - 1)) 32)
-        with (Z.shiftl 1 (s - 1)) in PreH24.
-      * exact PreH24.
-      * assert (s = 1 \/ s = 2 \/ s = 3 \/ s = 4 \/
-                s = 5 \/ s = 6 \/ s = 7) by lia.
-        destruct H as [-> | [-> | [-> | [-> | [-> | [-> | ->]]]]]];
-          reflexivity.
     + exact PreH23.
 Qed.
 
@@ -179,11 +188,7 @@ Proof.
   assert (Hbit : Z.testbit s d = true).
   {
     apply machine_mask_bit_selected__dish_prefix_transitions; try lia.
-    replace (signed_last_nbits (Z.shiftl 1 d) 32)
-      with (Z.shiftl 1 d) in PreH26.
-    - exact PreH26.
-    - assert (d = 0 \/ d = 1 \/ d = 2) by lia.
-      destruct H as [-> | [-> | ->]]; reflexivity.
+
   }
   set (new := replace_Znth d
     (Znth d (need_a :: need_b :: need_c :: nil) 0 + 1)
@@ -220,11 +225,7 @@ Proof.
     apply selected_dish_step_false_by_bits__dish_prefix_transitions;
       try assumption; try lia.
     apply machine_mask_bit_unselected__dish_prefix_transitions; try lia.
-    replace (signed_last_nbits (Z.shiftl 1 d) 32)
-      with (Z.shiftl 1 d) in PreH26.
-    + exact PreH26.
-    + assert (d = 0 \/ d = 1 \/ d = 2) by lia.
-      destruct H as [-> | [-> | ->]]; reflexivity.
+
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1.
@@ -255,13 +256,7 @@ Proof.
     assert (Hbit : Z.testbit fam (s - 1) = false).
     {
       apply machine_mask_bit_unselected__dish_prefix_transitions; try lia.
-      replace (signed_last_nbits (Z.shiftl 1 (s - 1)) 32)
-        with (Z.shiftl 1 (s - 1)) in PreH24.
-      - exact PreH24.
-      - assert (s = 1 \/ s = 2 \/ s = 3 \/ s = 4 \/
-                  s = 5 \/ s = 6 \/ s = 7) by lia.
-        destruct H as [-> | [-> | [-> | [-> | [-> | [-> | ->]]]]]];
-          reflexivity.
+
     }
     congruence.
 Qed.

@@ -17,7 +17,7 @@ set_option linter.unusedVariables false
 
 
 
-private noncomputable def canonical_solver_safety_wit_3 : Prop :=
+private noncomputable def canonical_solver_safety_wit_4 : Prop :=
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -57,9 +57,9 @@ forall (PreH1 : (i < m)) (PreH2 : (deg ≠ (0 : Int))) (PreH3 : (3 <= n)) (PreH4
   “ ((INT_MIN) <= ((Znth (Znth i v_data (0 : Int)) ((@replace_Znth Int) ((Znth i u_data (0 : Int))) (((Znth (Znth i u_data (0 : Int)) degrees (0 : Int)) + 1)) (degrees)) (0 : Int)) + 1)) ”
 )
 
-theorem proof_of_solver_safety_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_goal.solver_safety_wit_3 := by
-  change canonical_solver_safety_wit_3
-  unfold canonical_solver_safety_wit_3
+theorem proof_of_solver_safety_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_goal.solver_safety_wit_4 := by
+  change canonical_solver_safety_wit_4
+  unfold canonical_solver_safety_wit_4
   left
   intro e u_data v_data n m u v colors degrees deg i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
   intro heap hh

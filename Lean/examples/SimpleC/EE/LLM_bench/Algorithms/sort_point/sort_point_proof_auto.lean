@@ -607,6 +607,15 @@ theorem proof_of_partition_points_safety_wit_21 : SimpleC.EE.LLM_bench.Algorithm
 theorem proof_of_partition_points_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.sort_point.sort_point_goal.partition_points_safety_wit_22 := by
   sorry
 
+theorem proof_of_partition_points_safety_wit_23 : SimpleC.EE.LLM_bench.Algorithms.sort_point.sort_point_goal.partition_points_safety_wit_23 := by
+  sorry
+
+theorem proof_of_partition_points_safety_wit_24 : SimpleC.EE.LLM_bench.Algorithms.sort_point.sort_point_goal.partition_points_safety_wit_24 := by
+  sorry
+
+theorem proof_of_partition_points_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.sort_point.sort_point_goal.partition_points_safety_wit_25 := by
+  sorry
+
 theorem proof_of_partition_points_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.sort_point.sort_point_goal.partition_points_partial_solve_wit_1 := by
   sorry
 

@@ -3,6 +3,76 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Data_structures.priority_queue_index.priority_queue_index_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module pop.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32;  * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (S_before: (@multiset (Z * Z))),
+HoareFun ([ * i32;  * i32; i32;  * i32;  * i32], void)%ctype
+  (fun '((_ as key), ((_ as data), ((_ as n), ((_ as data_out), (_ as key_out))))) =>
+  (“ (1 <= n) ”
+  &&  (store_heap key data S_before n )
+  **  ((data_out) # Int  |->_)
+  **  ((key_out) # Int  |->_)))
+  (fun '((_ as key), ((_ as data), ((_ as n), ((_ as data_out), (_ as key_out))))) (_ : unit) =>
+  (EX (popped: (Z * Z))  (key_out_v: Z)  (data_out_v: Z) ,
+  “ (key_out_v = (item_key (popped))) ”
+  &&  “ (data_out_v = (item_data (popped))) ”
+  &&  “ (multiset_minimum S_before popped ) ”
+  &&  ((key_out) # Int  |-> key_out_v)
+  **  ((data_out) # Int  |-> data_out_v)
+  **  (store_heap key data ((@multiset_remove (Z * Z)) (S_before) (popped)) (n - 1 ) )))
+  F.
+End pop.
+Module build.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32], void)%ctype :=
+  fun F =>
+ALL (key_input: (@list Z)),
+ALL (data_input: (@list Z)),
+HoareFun ([ * i32;  * i32; i32], void)%ctype
+  (fun '((_ as key), ((_ as data), (_ as n))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= heap_capacity) ”
+  &&  “ (((@Zlength Z) (key_input)) = n) ”
+  &&  “ (((@Zlength Z) (data_input)) = n) ”
+  &&  (IntArray.full key n key_input )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data n data_input )
+  **  (IntArray.undef_seg data n heap_capacity )))
+  (fun '((_ as key), ((_ as data), (_ as n))) (_ : unit) =>
+  ((store_heap key data ((@list_to_multiset (Z * Z)) ((pair_list (key_input) (data_input)))) n )))
+  F.
+End build.
+Module push.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (S_before: (@multiset (Z * Z))),
+HoareFun ([ * i32;  * i32; i32; i32; i32], void)%ctype
+  (fun '((_ as key), ((_ as data), ((_ as n), ((_ as data_x), (_ as key_x))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n < heap_capacity) ”
+  &&  (store_heap key data S_before n )))
+  (fun '((_ as key), ((_ as data), ((_ as n), ((_ as data_x), (_ as key_x))))) (_ : unit) =>
+  ((store_heap key data ((@multiset_insert (Z * Z)) (S_before) ((heap_item (key_x) (data_x)))) (n + 1 ) )))
+  F.
+End push.
+End Specs.
+
+Module FnPtrSpec.
+Module pop.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pop" ) ) Specs.pop.default.
+End pop.
+Module build.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "build" ) ) Specs.build.default.
+End build.
+Module push.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "push" ) ) Specs.push.default.
+End push.
+End FnPtrSpec.
+
 (*----- Function push -----*)
 
 Definition push_safety_wit_1 :=
@@ -763,6 +833,23 @@ forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) 
 .
 
 Definition build_safety_wit_9 :=
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z)  (PreH1 : (child <= 0)) (PreH2 : (data_x = (Znth i data_input 0))) (PreH3 : (key_x = (Znth i key_input 0))) (PreH4 : (1 <= n)) (PreH5 : (n <= heap_capacity)) (PreH6 : (1 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= child)) (PreH9 : (child <= i)) (PreH10 : (((@Zlength Z) (key_input)) = n)) (PreH11 : (((@Zlength Z) (data_input)) = n)) (PreH12 : (BuildPrefixState S_prefix key_input data_input i )) (PreH13 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH14 : (PushLoopState key_written data_written key_current data_current i child data_x key_x )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition build_safety_wit_10 :=
 forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : (data_x = (Znth i data_input 0))) (PreH2 : (key_x = (Znth i key_input 0))) (PreH3 : (1 <= n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : (0 < child)) (PreH8 : (child <= i)) (PreH9 : (0 <= parent)) (PreH10 : (parent < child)) (PreH11 : (parent <= i)) (PreH12 : (parent = (heap_parent (child)))) (PreH13 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushResult S_prefix key_current data_current i data_x key_x )),
   ((( &( "key" ) )) # Ptr  |-> key)
   **  ((( &( "data" ) )) # Ptr  |-> data)
@@ -777,6 +864,23 @@ forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) 
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition build_safety_wit_11 :=
+forall (key_input: (@list Z)) (data_input: (@list Z)) (key: Z) (data: Z) (n: Z) (S_prefix: (@multiset (Z * Z))) (key_written: (@list Z)) (data_written: (@list Z)) (key_current: (@list Z)) (data_current: (@list Z)) (data_x: Z) (i: Z) (key_x: Z) (child: Z) (parent: Z)  (PreH1 : (data_x = (Znth i data_input 0))) (PreH2 : (key_x = (Znth i key_input 0))) (PreH3 : (1 <= n)) (PreH4 : (n <= heap_capacity)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : (0 < child)) (PreH8 : (child <= i)) (PreH9 : (0 <= parent)) (PreH10 : (parent < child)) (PreH11 : (parent <= i)) (PreH12 : (parent = (heap_parent (child)))) (PreH13 : ((Znth parent key_current 0) <= (Znth child key_current 0))) (PreH14 : (((@Zlength Z) (key_input)) = n)) (PreH15 : (((@Zlength Z) (data_input)) = n)) (PreH16 : (BuildPrefixState S_prefix key_input data_input i )) (PreH17 : (PushSource key_written data_written S_prefix i data_x key_x )) (PreH18 : (PushResult S_prefix key_current data_current i data_x key_x )),
+  ((( &( "key" ) )) # Ptr  |-> key)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full key (i + 1 ) key_current )
+  **  (IntArray.seg key (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (key_input)) )
+  **  (IntArray.undef_seg key n heap_capacity )
+  **  (IntArray.full data (i + 1 ) data_current )
+  **  (IntArray.seg data (i + 1 ) n ((@sublist Z) ((i + 1 )) (n) (data_input)) )
+  **  (IntArray.undef_seg data n heap_capacity )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition build_entail_wit_1 :=
@@ -3253,6 +3357,8 @@ Axiom proof_of_build_safety_wit_6 : build_safety_wit_6.
 Axiom proof_of_build_safety_wit_7 : build_safety_wit_7.
 Axiom proof_of_build_safety_wit_8 : build_safety_wit_8.
 Axiom proof_of_build_safety_wit_9 : build_safety_wit_9.
+Axiom proof_of_build_safety_wit_10 : build_safety_wit_10.
+Axiom proof_of_build_safety_wit_11 : build_safety_wit_11.
 Axiom proof_of_build_entail_wit_1 : build_entail_wit_1.
 Axiom proof_of_build_entail_wit_2 : build_entail_wit_2.
 Axiom proof_of_build_entail_wit_3 : build_entail_wit_3.

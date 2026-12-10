@@ -1,8 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Logic.ClassicalDescription.
+From Stdlib Require Import ZArith List Permutation Lia ClassicalDescription.
 From AUXLib Require Import ListLib.
 From SimpleC.SL Require Import Mem SeparationLogic ArrayLib.
 Require Import Logic.LogicGenerator.demo932.Interface.

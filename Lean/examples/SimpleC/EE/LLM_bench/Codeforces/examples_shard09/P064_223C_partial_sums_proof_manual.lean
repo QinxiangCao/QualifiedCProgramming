@@ -193,7 +193,7 @@ theorem proof_of_power_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   intro state hh
   exact ⟨power_final b e r b_2 ⟨H7,H8⟩ H11,hh.2⟩
 
-private noncomputable def canonical_solver_safety_wit_11 : Prop :=
+private noncomputable def canonical_solver_safety_wit_13 : Prop :=
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (coefficients : (List Int)) (d : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower d (1000000007 - 2) retval)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 2000)) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH10 : (1 <= d)) (PreH11 : (d < n)) (PreH12 : (((@Zlength Int) (coefficients)) = d)) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < d)) -> (((0 : Int) <= (Znth q coefficients (0 : Int))) ∧ ((Znth q coefficients (0 : Int)) < 1000000007)))) (PreH14 : (CoefficientPrefix k coefficients)) ,
@@ -229,9 +229,9 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : 
   “ ((-9223372036854775808) <= ((Z.rem ((Z.rem (Znth ((d - 1) - (0 : Int)) coefficients (0 : Int)) 1000000007) * (Z.rem ((k - 1) + d) 1000000007)) 1000000007) * retval)) ”
 )
 
-theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_goal.solver_safety_wit_11 := by
-  change canonical_solver_safety_wit_11
-  unfold canonical_solver_safety_wit_11
+theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_goal.solver_safety_wit_13 := by
+  change canonical_solver_safety_wit_13
+  unfold canonical_solver_safety_wit_13
   right
   intro values a n k out coef coefficients d retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14
   have hc:=H13 (d-1) (by omega)
@@ -243,7 +243,7 @@ theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
   intro state hh
   constructor <;> change _ ≤ _ <;> omega
 
-private noncomputable def canonical_solver_safety_wit_13 : Prop :=
+private noncomputable def canonical_solver_safety_wit_15 : Prop :=
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (coefficients : (List Int)) (d : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Int) (coefficients)) = d)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < d)) -> (((0 : Int) <= (Znth q coefficients (0 : Int))) ∧ ((Znth q coefficients (0 : Int)) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients)) ,
@@ -279,9 +279,9 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 
   “ ((-9223372036854775808) <= ((Z.rem (Znth ((d - 1) - (0 : Int)) coefficients (0 : Int)) 1000000007) * (Z.rem ((k - 1) + d) 1000000007))) ”
 )
 
-theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_goal.solver_safety_wit_13 := by
-  change canonical_solver_safety_wit_13
-  unfold canonical_solver_safety_wit_13
+theorem proof_of_solver_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_goal.solver_safety_wit_15 := by
+  change canonical_solver_safety_wit_15
+  unfold canonical_solver_safety_wit_15
   right
   intro values a n k out coef coefficients d H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
   have hc:=H10 (d-1) (by omega)
@@ -292,7 +292,7 @@ theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples
   intro state hh
   constructor <;> change _ ≤ _ <;> omega
 
-private noncomputable def canonical_solver_safety_wit_33 : Prop :=
+private noncomputable def canonical_solver_safety_wit_36 : Prop :=
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (coefficients : (List Int)) (written : (List Int)) (i : Int) (j : Int) (s : Int) ,
 forall (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH8 : (((@Zlength Int) (coefficients)) = n)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q coefficients (0 : Int))) ∧ ((Znth q coefficients (0 : Int)) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Int) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written)) (PreH15 : ((0 : Int) <= j)) (PreH16 : (j <= (i + 1))) (PreH17 : ((0 : Int) <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s)) ,
@@ -332,9 +332,9 @@ forall (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 
   “ ((-9223372036854775808) <= (s + ((Znth (i - j) coefficients (0 : Int)) * (Z.rem (Znth j values (0 : Int)) 1000000007)))) ”
 )
 
-theorem proof_of_solver_safety_wit_33 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_goal.solver_safety_wit_33 := by
-  change canonical_solver_safety_wit_33
-  unfold canonical_solver_safety_wit_33
+theorem proof_of_solver_safety_wit_36 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_goal.solver_safety_wit_36 := by
+  change canonical_solver_safety_wit_36
+  unfold canonical_solver_safety_wit_36
   right
   intro values a n k out coef coefficients written i j s H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
   have hv:=H7 j (by omega)
@@ -344,7 +344,7 @@ theorem proof_of_solver_safety_wit_33 : SimpleC.EE.LLM_bench.Codeforces.examples
   intro state hh
   constructor <;> change _ ≤ _ <;> omega
 
-private noncomputable def canonical_solver_safety_wit_34 : Prop :=
+private noncomputable def canonical_solver_safety_wit_37 : Prop :=
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (coefficients : (List Int)) (written : (List Int)) (i : Int) (j : Int) (s : Int) ,
 forall (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH8 : (((@Zlength Int) (coefficients)) = n)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q coefficients (0 : Int))) ∧ ((Znth q coefficients (0 : Int)) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Int) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written)) (PreH15 : ((0 : Int) <= j)) (PreH16 : (j <= (i + 1))) (PreH17 : ((0 : Int) <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s)) ,
@@ -384,9 +384,9 @@ forall (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 
   “ ((-9223372036854775808) <= ((Znth (i - j) coefficients (0 : Int)) * (Z.rem (Znth j values (0 : Int)) 1000000007))) ”
 )
 
-theorem proof_of_solver_safety_wit_34 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_goal.solver_safety_wit_34 := by
-  change canonical_solver_safety_wit_34
-  unfold canonical_solver_safety_wit_34
+theorem proof_of_solver_safety_wit_37 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_goal.solver_safety_wit_37 := by
+  change canonical_solver_safety_wit_37
+  unfold canonical_solver_safety_wit_37
   right
   intro values a n k out coef coefficients written i j s H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
   have hv:=H7 j (by omega)

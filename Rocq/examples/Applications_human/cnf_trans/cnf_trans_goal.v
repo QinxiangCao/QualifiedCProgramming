@@ -6,6 +6,177 @@ Require Import malloc.
 Require Import super_poly_sll2.
 Local Open Scope sac.
 
+Module Specs.
+Module prop2cnf.
+Definition default : naive_C_Rules.Spec ([ * struct "SmtProp";  * struct "PreData"], i32)%ctype :=
+  fun F =>
+ALL (prop: smt_prop),
+ALL (clist: (@list (@list Z))),
+ALL (pcnt: Z),
+ALL (ccnt: Z),
+HoareFun ([ * struct "SmtProp";  * struct "PreData"], i32)%ctype
+  (fun '((_ as p), (_ as data)) =>
+  (“ ((prop_cnt_inf_SmtProp (prop)) <= pcnt) ”
+  &&  “ ((SmtProp_size (prop)) <= 10000) ”
+  &&  “ (((@Zlength (@list Z)) (clist)) <= (40000 - (4 * (SmtProp_size (prop)) ) )) ”
+  &&  “ (pcnt <= (40000 - (SmtProp_size (prop)) )) ”
+  &&  (store_SmtProp p prop )
+  **  (store_predata data clist pcnt ccnt )))
+  (fun '((_ as p), (_ as data)) retval =>
+  (EX (clist': (@list (@list Z)))  (pcnt': Z)  (ccnt': Z)  (res: Z) ,
+  “ ((make_prop2cnf_ret ((make_predata (clist') (pcnt') (ccnt'))) (res)) = (prop2cnf_logic (prop) ((make_predata (clist) (pcnt) (ccnt))))) ”
+  &&  “ (retval = res) ”
+  &&  “ (res <> 0) ”
+  &&  “ (res <= pcnt') ”
+  &&  “ ((-res) <= pcnt') ”
+  &&  “ (((@Zlength (@list Z)) (clist')) <= (((@Zlength (@list Z)) (clist)) + (4 * (SmtProp_size (prop)) ) )) ”
+  &&  “ (pcnt' <= (pcnt + (SmtProp_size (prop)) )) ”
+  &&  (store_SmtProp p prop )
+  **  (store_predata data clist' pcnt' ccnt' )))
+  F.
+End prop2cnf.
+Module clause_gen_binary.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32; i32;  * struct "PreData"], void)%ctype :=
+  fun F =>
+ALL (clist: (@list (@list Z))),
+ALL (pcnt: Z),
+ALL (ccnt: Z),
+ALL (bop: SmtPropBop),
+ALL (max_size: Z),
+HoareFun ([i32; i32; i32; i32;  * struct "PreData"], void)%ctype
+  (fun '((_ as p1), ((_ as p2), ((_ as p3), ((_ as op), (_ as data))))) =>
+  (“ (p1 <> 0) ”
+  &&  “ (p2 <> 0) ”
+  &&  “ (p3 <> 0) ”
+  &&  “ (p1 <= pcnt) ”
+  &&  “ (p2 <= pcnt) ”
+  &&  “ (p3 <= pcnt) ”
+  &&  “ ((-p1) <= pcnt) ”
+  &&  “ ((-p2) <= pcnt) ”
+  &&  “ ((-p3) <= pcnt) ”
+  &&  “ (((prop_cnt_inf (clist)) + 1 ) <= pcnt) ”
+  &&  “ (op = (SmtPBID (bop))) ”
+  &&  “ (((@Zlength (@list Z)) (clist)) <= max_size) ”
+  &&  “ (max_size <= 40000) ”
+  &&  “ (pcnt <= 40000) ”
+  &&  (store_predata data clist pcnt ccnt )))
+  (fun '((_ as p1), ((_ as p2), ((_ as p3), ((_ as op), (_ as data))))) (_ : unit) =>
+  (“ (((@Zlength (@list Z)) (clist)) <= max_size) ”
+  &&  “ (max_size <= 40000) ”
+  &&  (store_predata data ((@app (@list Z)) ((iff2cnf_binary (p1) (p2) (p3) (bop))) (clist)) pcnt (ccnt + (iff2cnf_length_binary (p1) (p2) (p3) (bop)) ) )))
+  F.
+End clause_gen_binary.
+Module clause_gen_unary.
+Definition default : naive_C_Rules.Spec ([i32; i32;  * struct "PreData"], void)%ctype :=
+  fun F =>
+ALL (clist: (@list (@list Z))),
+ALL (pcnt: Z),
+ALL (ccnt: Z),
+ALL (max_size: Z),
+HoareFun ([i32; i32;  * struct "PreData"], void)%ctype
+  (fun '((_ as p2), ((_ as p3), (_ as data))) =>
+  (“ (p2 <> 0) ”
+  &&  “ (p3 <> 0) ”
+  &&  “ (((prop_cnt_inf (clist)) + 1 ) <= pcnt) ”
+  &&  “ (p2 <= pcnt) ”
+  &&  “ (p3 <= pcnt) ”
+  &&  “ ((-p2) <= pcnt) ”
+  &&  “ ((-p3) <= pcnt) ”
+  &&  “ (((@Zlength (@list Z)) (clist)) <= max_size) ”
+  &&  “ (max_size <= 40000) ”
+  &&  “ (pcnt <= 40000) ”
+  &&  (store_predata data clist pcnt ccnt )))
+  (fun '((_ as p2), ((_ as p3), (_ as data))) (_ : unit) =>
+  (“ (((@Zlength (@list Z)) (clist)) <= max_size) ”
+  &&  “ (max_size <= 40000) ”
+  &&  (store_predata data ((@app (@list Z)) ((iff2cnf_unary (p2) (p3))) (clist)) pcnt (ccnt + 2 ) )))
+  F.
+End clause_gen_unary.
+Module free_cnf_list.
+Definition default : naive_C_Rules.Spec ([ * struct "cnf_list"], void)%ctype :=
+  fun F =>
+HoareFun ([ * struct "cnf_list"], void)%ctype
+  (fun list_2 =>
+  (EX (s: Z)  (c: Z)  (n: Z) ,
+  “ (list_2 <> 0) ”
+  &&  ((&((list_2)  # "cnf_list" ->ₛ "size")) # Int  |-> s)
+  **  ((&((list_2)  # "cnf_list" ->ₛ "clause")) # Ptr  |-> c)
+  **  ((&((list_2)  # "cnf_list" ->ₛ "next")) # Ptr  |-> n)))
+  (fun list_2 (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_cnf_list.
+Module malloc_cnf_list.
+Definition default : naive_C_Rules.Spec ([],  * struct "cnf_list")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "cnf_list")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  ((&((retval)  # "cnf_list" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((retval)  # "cnf_list" ->ₛ "clause")) # Ptr  |-> 0)
+  **  ((&((retval)  # "cnf_list" ->ₛ "next")) # Ptr  |-> 0)))
+  F.
+End malloc_cnf_list.
+Module free_int_array.
+Definition default : naive_C_Rules.Spec ([ * i32], void)%ctype :=
+  fun F =>
+HoareFun ([ * i32], void)%ctype
+  (fun array =>
+  (EX (n: Z)  (l: (@list Z)) ,
+  “ (array <> 0) ”
+  &&  “ (n > 0) ”
+  &&  (IntArray.full array n l )))
+  (fun array (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_int_array.
+Module malloc_int_array.
+Definition default : naive_C_Rules.Spec ([i32],  * i32)%ctype :=
+  fun F =>
+HoareFun ([i32],  * i32)%ctype
+  (fun size =>
+  (“ (size > 0) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.full retval size (all_zero_list (size)) )))
+  F.
+End malloc_int_array.
+End Specs.
+
+Module FnPtrSpec.
+Module prop2cnf.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "prop2cnf" ) ) Specs.prop2cnf.default.
+End prop2cnf.
+Module clause_gen_binary.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_gen_binary" ) ) Specs.clause_gen_binary.default.
+End clause_gen_binary.
+Module clause_gen_unary.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "clause_gen_unary" ) ) Specs.clause_gen_unary.default.
+End clause_gen_unary.
+Module free_cnf_list.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_cnf_list" ) ) Specs.free_cnf_list.default.
+End free_cnf_list.
+Module malloc_cnf_list.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_cnf_list" ) ) Specs.malloc_cnf_list.default.
+End malloc_cnf_list.
+Module free_int_array.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_int_array" ) ) Specs.free_int_array.default.
+End free_int_array.
+Module malloc_int_array.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_int_array" ) ) Specs.malloc_int_array.default.
+End malloc_int_array.
+End FnPtrSpec.
+
 (*----- Function clause_gen_unary -----*)
 
 Definition clause_gen_unary_safety_wit_1 :=

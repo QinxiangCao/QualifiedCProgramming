@@ -16,6 +16,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P011_765A_neverending_comp
       (store_string : Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P011_765A_neverending_competitions_lib */
+/*@ Import Isabelle imports P011_765A_neverending_competitions_lib */
 /* QCP_INSERT_END:P011_765A_neverending_competitions.support */
 static int solver(const char home[4], const char flights[][16],
                   int n) /* QCP_INSERT_BEGIN:P011_765A_neverending_competitions.contract */

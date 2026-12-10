@@ -1,6 +1,8 @@
-(coq.theory
+(rocq.theory
  (name SimpleC.EE.Applications_human.gmp.ge)
  (theories
+  SimpleC.Verification
+  Stdlib
   SimpleC.EE.Applications_human.gmp.minigmp
   AUXLib
   Algorithms

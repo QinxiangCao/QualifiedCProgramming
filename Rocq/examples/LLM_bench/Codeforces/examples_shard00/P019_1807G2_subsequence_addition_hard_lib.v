@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Relations.Relation_Operators.
+From Stdlib Require Import ZArith List Relation_Operators.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -46,8 +44,7 @@ Definition FullDecisionSpecBridge
       (out = 0 \/ out = 1) /\
       (out = 1 <-> SortedAcceptance sorted).
 
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Permutation Lia.
 Lemma sorted_index_bounds_from_permutation__prefix_state :
   forall (input sorted : list Z) lo hi,
     (forall i, 0 <= i < Zlength input ->

@@ -1,8 +1,5 @@
 Require Import SetsClass.SetsClass.
-Require Import Coq.Lists.List.
-Require Import Lia.
-Require Import Coq.Logic.Classical.
-Require Import Coq.Arith.Arith.
+From Stdlib Require Import List Lia Classical Arith.
 Require Import ListLib.Base.Positional.
 From GraphLib Require Import graph_basic Syntax.
 From ListLib Require Import Base.Inductive.

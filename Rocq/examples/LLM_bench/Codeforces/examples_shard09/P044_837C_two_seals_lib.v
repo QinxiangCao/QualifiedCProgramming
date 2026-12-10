@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -64,7 +62,7 @@ Definition BestBefore
   max_value_of_subset Z.le
     (SealAreaBefore paper seals i j ri rj) (fun x => x) best.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma best_before_initial__invariant_init :
   forall paper seals, BestBefore paper seals 0 1 0 0 0.
 Proof.

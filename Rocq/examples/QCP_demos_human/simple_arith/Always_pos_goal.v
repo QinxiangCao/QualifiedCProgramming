@@ -3,6 +3,54 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_human.simple_arith.Apos_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module Always_positive.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32], i32)%ctype
+  (fun '((_ as a), ((_ as b), (_ as c))) =>
+  (“ (INT_MIN < a) ”
+  &&  “ (a <= INT_MAX) ”
+  &&  “ (INT_MIN < b) ”
+  &&  “ (b <= INT_MAX) ”
+  &&  “ (INT_MIN < c) ”
+  &&  “ (c <= INT_MAX) ”
+  &&  emp))
+  (fun '((_ as a), ((_ as b), (_ as c))) retval =>
+  (“ (retval = (Always_pos (a) (b) (c))) ”
+  &&  emp))
+  F.
+End Always_positive.
+Module Always_positive_simple.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32], i32)%ctype
+  (fun '((_ as a), ((_ as b), (_ as c))) =>
+  (“ (INT_MIN < a) ”
+  &&  “ (a <= INT_MAX) ”
+  &&  “ (INT_MIN < b) ”
+  &&  “ (b <= INT_MAX) ”
+  &&  “ (INT_MIN < c) ”
+  &&  “ (c <= INT_MAX) ”
+  &&  emp))
+  (fun '((_ as a), ((_ as b), (_ as c))) retval =>
+  (“ (retval = (Always_pos (a) (b) (c))) ”
+  &&  emp))
+  F.
+End Always_positive_simple.
+End Specs.
+
+Module FnPtrSpec.
+Module Always_positive.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "Always_positive" ) ) Specs.Always_positive.default.
+End Always_positive.
+Module Always_positive_simple.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "Always_positive_simple" ) ) Specs.Always_positive_simple.default.
+End Always_positive_simple.
+End FnPtrSpec.
+
 (*----- Function Always_positive_simple -----*)
 
 Definition Always_positive_simple_safety_wit_1 :=

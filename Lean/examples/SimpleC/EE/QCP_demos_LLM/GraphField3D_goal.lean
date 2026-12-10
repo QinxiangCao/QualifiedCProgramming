@@ -146,6 +146,19 @@ forall (PreH1 : (j < 4)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 4)) (PreH4 : 
 
 noncomputable def touch_plane_safety_wit_6 : Prop :=
   forall (plane_rows : (List (List Int))) (plane : Int) (rows_count : Int) (cols_count : Int) (j : Int) (i : Int) ,
+forall (PreH1 : (j < 4)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 4)) (PreH4 : (rows_count = 3)) (PreH5 : (cols_count = 4)) (PreH6 : (((@Zlength (List Int)) (plane_rows)) = 3)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < 3)) ,
+  (intArray2.full plane 3 4 plane_rows)
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "plane" ) )) # Ptr |-> (plane))
+  ** ((( &( "rows_count" ) )) # Int |-> (rows_count))
+  ** ((( &( "cols_count" ) )) # Int |-> (cols_count))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def touch_plane_safety_wit_7 : Prop :=
+  forall (plane_rows : (List (List Int))) (plane : Int) (rows_count : Int) (cols_count : Int) (j : Int) (i : Int) ,
 forall (PreH1 : (j >= 4)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 4)) (PreH4 : (rows_count = 3)) (PreH5 : (cols_count = 4)) (PreH6 : (((@Zlength (List Int)) (plane_rows)) = 3)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < 3)) ,
   ((( &( "plane" ) )) # Ptr |-> (plane))
   ** ((( &( "rows_count" ) )) # Int |-> (rows_count))
@@ -155,6 +168,18 @@ forall (PreH1 : (j >= 4)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 4)) (PreH4 :
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def touch_plane_safety_wit_8 : Prop :=
+  forall (plane_rows : (List (List Int))) (plane : Int) (rows_count : Int) (cols_count : Int) (j : Int) (i : Int) ,
+forall (PreH1 : (j >= 4)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 4)) (PreH4 : (rows_count = 3)) (PreH5 : (cols_count = 4)) (PreH6 : (((@Zlength (List Int)) (plane_rows)) = 3)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < 3)) ,
+  ((( &( "plane" ) )) # Ptr |-> (plane))
+  ** ((( &( "rows_count" ) )) # Int |-> (rows_count))
+  ** ((( &( "cols_count" ) )) # Int |-> (cols_count))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray2.full plane 3 4 plane_rows)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def touch_plane_entail_wit_1 : Prop :=
   forall (plane_rows : (List (List Int))) (plane : Int) (rows_count : Int) (cols_count : Int) ,
@@ -313,6 +338,18 @@ forall (PreH1 : (k < 4)) (PreH2 : ((0 : Int) <= k)) (PreH3 : (k <= 4)) (PreH4 : 
 
 noncomputable def touch_graph_direct_safety_wit_8 : Prop :=
   forall (cubes : (List (List (List Int)))) (box : Int) (k : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (k < 4)) (PreH2 : ((0 : Int) <= k)) (PreH3 : (k <= 4)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < 2)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j < 3)) (PreH8 : (((@Zlength (List (List Int))) (cubes)) = 2)) ,
+  (intArray3.full &((box # "GraphBox")  ->ₛ "graph") 2 3 4 cubes)
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "box" ) )) # Ptr |-> (box))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def touch_graph_direct_safety_wit_9 : Prop :=
+  forall (cubes : (List (List (List Int)))) (box : Int) (k : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (k >= 4)) (PreH2 : ((0 : Int) <= k)) (PreH3 : (k <= 4)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < 2)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j < 3)) (PreH8 : (((@Zlength (List (List Int))) (cubes)) = 2)) ,
   ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "j" ) )) # Int |-> (j))
@@ -322,7 +359,18 @@ forall (PreH1 : (k >= 4)) (PreH2 : ((0 : Int) <= k)) (PreH3 : (k <= 4)) (PreH4 :
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def touch_graph_direct_safety_wit_9 : Prop :=
+noncomputable def touch_graph_direct_safety_wit_10 : Prop :=
+  forall (cubes : (List (List (List Int)))) (box : Int) (k : Int) (i : Int) (j : Int) ,
+forall (PreH1 : (k >= 4)) (PreH2 : ((0 : Int) <= k)) (PreH3 : (k <= 4)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < 2)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j < 3)) (PreH8 : (((@Zlength (List (List Int))) (cubes)) = 2)) ,
+  ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "box" ) )) # Ptr |-> (box))
+  ** (intArray3.full &((box # "GraphBox")  ->ₛ "graph") 2 3 4 cubes)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def touch_graph_direct_safety_wit_11 : Prop :=
   forall (cubes : (List (List (List Int)))) (box : Int) (j : Int) (i : Int) ,
 forall (PreH1 : (j >= 3)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 3)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < 2)) (PreH6 : (((@Zlength (List (List Int))) (cubes)) = 2)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -331,6 +379,16 @@ forall (PreH1 : (j >= 3)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 3)) (PreH4 :
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def touch_graph_direct_safety_wit_12 : Prop :=
+  forall (cubes : (List (List (List Int)))) (box : Int) (j : Int) (i : Int) ,
+forall (PreH1 : (j >= 3)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 3)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < 2)) (PreH6 : (((@Zlength (List (List Int))) (cubes)) = 2)) ,
+  ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "box" ) )) # Ptr |-> (box))
+  ** (intArray3.full &((box # "GraphBox")  ->ₛ "graph") 2 3 4 cubes)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def touch_graph_direct_entail_wit_1 : Prop :=
   forall (cubes : (List (List (List Int)))) (box : Int) ,
@@ -531,6 +589,8 @@ structure VC_Correct : Type where
   proof_of_touch_plane_safety_wit_4 : touch_plane_safety_wit_4
   proof_of_touch_plane_safety_wit_5 : touch_plane_safety_wit_5
   proof_of_touch_plane_safety_wit_6 : touch_plane_safety_wit_6
+  proof_of_touch_plane_safety_wit_7 : touch_plane_safety_wit_7
+  proof_of_touch_plane_safety_wit_8 : touch_plane_safety_wit_8
   proof_of_touch_plane_entail_wit_1 : touch_plane_entail_wit_1
   proof_of_touch_plane_entail_wit_2 : touch_plane_entail_wit_2
   proof_of_touch_plane_entail_wit_3 : touch_plane_entail_wit_3
@@ -546,6 +606,9 @@ structure VC_Correct : Type where
   proof_of_touch_graph_direct_safety_wit_7 : touch_graph_direct_safety_wit_7
   proof_of_touch_graph_direct_safety_wit_8 : touch_graph_direct_safety_wit_8
   proof_of_touch_graph_direct_safety_wit_9 : touch_graph_direct_safety_wit_9
+  proof_of_touch_graph_direct_safety_wit_10 : touch_graph_direct_safety_wit_10
+  proof_of_touch_graph_direct_safety_wit_11 : touch_graph_direct_safety_wit_11
+  proof_of_touch_graph_direct_safety_wit_12 : touch_graph_direct_safety_wit_12
   proof_of_touch_graph_direct_entail_wit_1 : touch_graph_direct_entail_wit_1
   proof_of_touch_graph_direct_entail_wit_2 : touch_graph_direct_entail_wit_2
   proof_of_touch_graph_direct_entail_wit_3 : touch_graph_direct_entail_wit_3

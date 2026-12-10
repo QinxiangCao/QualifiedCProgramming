@@ -3,6 +3,75 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.lucas_theorem.lucas_theorem_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module lucas_theorem.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32], i32)%ctype
+  (fun '((_ as n), ((_ as m), (_ as prime))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= 100000) ”
+  &&  “ (2 <= prime) ”
+  &&  “ (prime <= 100000) ”
+  &&  “ (PrimeForLucas prime ) ”
+  &&  emp))
+  (fun '((_ as n), ((_ as m), (_ as prime))) retval =>
+  (“ (LucasBinomialResidue n m prime retval ) ”
+  &&  emp))
+  F.
+End lucas_theorem.
+Module binomial_digit_mod_prime.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32], i32)%ctype
+  (fun '((_ as upper), ((_ as lower), (_ as prime))) =>
+  (“ (PrimeForLucas prime ) ”
+  &&  “ (0 <= lower) ”
+  &&  “ (lower <= upper) ”
+  &&  “ (upper < prime) ”
+  &&  “ (2 <= prime) ”
+  &&  “ (prime <= 100000) ”
+  &&  emp))
+  (fun '((_ as upper), ((_ as lower), (_ as prime))) retval =>
+  (“ (BinomialDigitResidue upper lower prime retval ) ”
+  &&  emp))
+  F.
+End binomial_digit_mod_prime.
+Module modular_power.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32], i32)%ctype
+  (fun '((_ as base), ((_ as exponent), (_ as modulus))) =>
+  (“ (0 <= base) ”
+  &&  “ (base < modulus) ”
+  &&  “ (0 <= exponent) ”
+  &&  “ (2 <= modulus) ”
+  &&  “ (modulus <= 100000) ”
+  &&  emp))
+  (fun '((_ as base), ((_ as exponent), (_ as modulus))) retval =>
+  (“ (ModularPower base exponent modulus retval ) ”
+  &&  emp))
+  F.
+End modular_power.
+End Specs.
+
+Module FnPtrSpec.
+Module lucas_theorem.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "lucas_theorem" ) ) Specs.lucas_theorem.default.
+End lucas_theorem.
+Module binomial_digit_mod_prime.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "binomial_digit_mod_prime" ) ) Specs.binomial_digit_mod_prime.default.
+End binomial_digit_mod_prime.
+Module modular_power.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "modular_power" ) ) Specs.modular_power.default.
+End modular_power.
+End FnPtrSpec.
+
 (*----- Function binomial_digit_mod_prime -----*)
 
 Definition binomial_digit_mod_prime_safety_wit_1 :=
@@ -211,6 +280,19 @@ forall (upper: Z) (lower: Z) (prime: Z) (lower_2: Z) (i: Z) (numerator: Z) (deno
 .
 
 Definition binomial_digit_mod_prime_safety_wit_17 :=
+forall (upper: Z) (lower: Z) (prime: Z) (lower_2: Z) (i: Z) (numerator: Z) (denominator: Z)  (PreH1 : (i <= lower_2)) (PreH2 : (PrimeForLucas prime )) (PreH3 : (0 <= lower)) (PreH4 : (lower <= upper)) (PreH5 : (upper < prime)) (PreH6 : (2 <= prime)) (PreH7 : (prime <= 100000)) (PreH8 : (lower_2 = (Z.min (lower) ((upper - lower ))))) (PreH9 : (0 <= lower_2)) (PreH10 : (lower_2 <= (upper - lower_2 ))) (PreH11 : (1 <= i)) (PreH12 : (i <= (lower_2 + 1 ))) (PreH13 : (0 <= numerator)) (PreH14 : (numerator < prime)) (PreH15 : (0 <= denominator)) (PreH16 : (denominator < prime)) (PreH17 : (DigitProductProgress upper lower_2 prime i numerator denominator )),
+  ((( &( "upper" ) )) # Int  |-> upper)
+  **  ((( &( "prime" ) )) # Int  |-> prime)
+  **  ((( &( "lower" ) )) # Int  |-> lower_2)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "numerator" ) )) # Int  |-> (signed_last_nbits (((numerator * ((upper - lower_2 ) + i ) ) % ( prime ) )) (32)))
+  **  ((( &( "denominator" ) )) # Int  |-> (signed_last_nbits (((denominator * i ) % ( prime ) )) (32)))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition binomial_digit_mod_prime_safety_wit_18 :=
 forall (upper: Z) (lower: Z) (prime: Z) (lower_2: Z) (i: Z) (numerator: Z) (denominator: Z)  (PreH1 : (i > lower_2)) (PreH2 : (PrimeForLucas prime )) (PreH3 : (0 <= lower)) (PreH4 : (lower <= upper)) (PreH5 : (upper < prime)) (PreH6 : (2 <= prime)) (PreH7 : (prime <= 100000)) (PreH8 : (lower_2 = (Z.min (lower) ((upper - lower ))))) (PreH9 : (0 <= lower_2)) (PreH10 : (lower_2 <= (upper - lower_2 ))) (PreH11 : (1 <= i)) (PreH12 : (i <= (lower_2 + 1 ))) (PreH13 : (0 <= numerator)) (PreH14 : (numerator < prime)) (PreH15 : (0 <= denominator)) (PreH16 : (denominator < prime)) (PreH17 : (DigitProductProgress upper lower_2 prime i numerator denominator )),
   ((( &( "inverse" ) )) # Int  |->_)
   **  ((( &( "upper" ) )) # Int  |-> upper)
@@ -223,7 +305,7 @@ forall (upper: Z) (lower: Z) (prime: Z) (lower_2: Z) (i: Z) (numerator: Z) (deno
   &&  “ ((INT_MIN) <= (prime - 2 )) ”
 .
 
-Definition binomial_digit_mod_prime_safety_wit_18 :=
+Definition binomial_digit_mod_prime_safety_wit_19 :=
 forall (upper: Z) (lower: Z) (prime: Z) (lower_2: Z) (i: Z) (numerator: Z) (denominator: Z)  (PreH1 : (i > lower_2)) (PreH2 : (PrimeForLucas prime )) (PreH3 : (0 <= lower)) (PreH4 : (lower <= upper)) (PreH5 : (upper < prime)) (PreH6 : (2 <= prime)) (PreH7 : (prime <= 100000)) (PreH8 : (lower_2 = (Z.min (lower) ((upper - lower ))))) (PreH9 : (0 <= lower_2)) (PreH10 : (lower_2 <= (upper - lower_2 ))) (PreH11 : (1 <= i)) (PreH12 : (i <= (lower_2 + 1 ))) (PreH13 : (0 <= numerator)) (PreH14 : (numerator < prime)) (PreH15 : (0 <= denominator)) (PreH16 : (denominator < prime)) (PreH17 : (DigitProductProgress upper lower_2 prime i numerator denominator )),
   ((( &( "inverse" ) )) # Int  |->_)
   **  ((( &( "upper" ) )) # Int  |-> upper)
@@ -236,7 +318,7 @@ forall (upper: Z) (lower: Z) (prime: Z) (lower_2: Z) (i: Z) (numerator: Z) (deno
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition binomial_digit_mod_prime_safety_wit_19 :=
+Definition binomial_digit_mod_prime_safety_wit_20 :=
 forall (upper: Z) (lower: Z) (prime: Z) (lower_2: Z) (i: Z) (numerator: Z) (denominator: Z) (retval: Z)  (PreH1 : (ModularPower denominator (prime - 2 ) prime retval )) (PreH2 : (i > lower_2)) (PreH3 : (PrimeForLucas prime )) (PreH4 : (0 <= lower)) (PreH5 : (lower <= upper)) (PreH6 : (upper < prime)) (PreH7 : (2 <= prime)) (PreH8 : (prime <= 100000)) (PreH9 : (lower_2 = (Z.min (lower) ((upper - lower ))))) (PreH10 : (0 <= lower_2)) (PreH11 : (lower_2 <= (upper - lower_2 ))) (PreH12 : (1 <= i)) (PreH13 : (i <= (lower_2 + 1 ))) (PreH14 : (0 <= numerator)) (PreH15 : (numerator < prime)) (PreH16 : (0 <= denominator)) (PreH17 : (denominator < prime)) (PreH18 : (DigitProductProgress upper lower_2 prime i numerator denominator )),
   ((( &( "answer" ) )) # Int64  |->_)
   **  ((( &( "inverse" ) )) # Int  |-> retval)
@@ -250,7 +332,7 @@ forall (upper: Z) (lower: Z) (prime: Z) (lower_2: Z) (i: Z) (numerator: Z) (deno
   &&  “ ((INT64_MIN) <= (numerator * retval )) ”
 .
 
-Definition binomial_digit_mod_prime_safety_wit_20 :=
+Definition binomial_digit_mod_prime_safety_wit_21 :=
 forall (upper: Z) (lower: Z) (prime: Z) (lower_2: Z) (i: Z) (numerator: Z) (denominator: Z) (retval: Z)  (PreH1 : (ModularPower denominator (prime - 2 ) prime retval )) (PreH2 : (i > lower_2)) (PreH3 : (PrimeForLucas prime )) (PreH4 : (0 <= lower)) (PreH5 : (lower <= upper)) (PreH6 : (upper < prime)) (PreH7 : (2 <= prime)) (PreH8 : (prime <= 100000)) (PreH9 : (lower_2 = (Z.min (lower) ((upper - lower ))))) (PreH10 : (0 <= lower_2)) (PreH11 : (lower_2 <= (upper - lower_2 ))) (PreH12 : (1 <= i)) (PreH13 : (i <= (lower_2 + 1 ))) (PreH14 : (0 <= numerator)) (PreH15 : (numerator < prime)) (PreH16 : (0 <= denominator)) (PreH17 : (denominator < prime)) (PreH18 : (DigitProductProgress upper lower_2 prime i numerator denominator )),
   ((( &( "answer" ) )) # Int64  |-> (numerator * retval ))
   **  ((( &( "inverse" ) )) # Int  |-> retval)
@@ -872,6 +954,7 @@ Axiom proof_of_binomial_digit_mod_prime_safety_wit_17 : binomial_digit_mod_prime
 Axiom proof_of_binomial_digit_mod_prime_safety_wit_18 : binomial_digit_mod_prime_safety_wit_18.
 Axiom proof_of_binomial_digit_mod_prime_safety_wit_19 : binomial_digit_mod_prime_safety_wit_19.
 Axiom proof_of_binomial_digit_mod_prime_safety_wit_20 : binomial_digit_mod_prime_safety_wit_20.
+Axiom proof_of_binomial_digit_mod_prime_safety_wit_21 : binomial_digit_mod_prime_safety_wit_21.
 Axiom proof_of_binomial_digit_mod_prime_entail_wit_1_1 : binomial_digit_mod_prime_entail_wit_1_1.
 Axiom proof_of_binomial_digit_mod_prime_entail_wit_1_2 : binomial_digit_mod_prime_entail_wit_1_2.
 Axiom proof_of_binomial_digit_mod_prime_entail_wit_2 : binomial_digit_mod_prime_entail_wit_2.

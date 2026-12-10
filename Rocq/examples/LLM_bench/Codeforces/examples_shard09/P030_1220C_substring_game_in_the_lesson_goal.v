@@ -3,6 +3,35 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P030_1220C_substring_game_in_the_lesson_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i8; i32;  * i8], void)%ctype :=
+  fun F =>
+ALL (text: (@list Z)),
+HoareFun ([ * i8; i32;  * i8], void)%ctype
+  (fun '((_ as s), ((_ as n), (_ as win))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 500000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122))) ”
+  &&  “ (n = ((@Zlength Z) (text))) ”
+  &&  (CharArray.full s n text )
+  **  (CharArray.undef_full win n )))
+  (fun '((_ as s), ((_ as n), (_ as win))) (_ : unit) =>
+  (EX (out: (@list Z)) ,
+  “ (Spec text out ) ”
+  &&  (CharArray.full s n text )
+  **  (CharArray.full win n out )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -88,6 +117,21 @@ forall (text: (@list Z)) (s: Z) (n: Z) (win: Z) (out: (@list Z)) (k: Z) (mn: Z) 
 .
 
 Definition solver_safety_wit_7 :=
+forall (text: (@list Z)) (s: Z) (n: Z) (win: Z) (out: (@list Z)) (k: Z) (mn: Z)  (PreH1 : ((Znth k text 0) < mn)) (PreH2 : (mn >= (Znth k text 0))) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 500000)) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (0 <= k)) (PreH9 : (k <= n)) (PreH10 : (PrefixMinimum text k mn )) (PreH11 : (SpecPrefix text k out )),
+  (CharArray.full s n text )
+  **  (CharArray.full win (k + 1 ) ((@app Z) (out) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg win (k + 1 ) n )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "win" ) )) # Ptr  |-> win)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "mn" ) )) # Char  |-> (Znth k text 0))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_8 :=
 forall (text: (@list Z)) (s: Z) (n: Z) (win: Z) (out: (@list Z)) (k: Z) (mn: Z)  (PreH1 : ((Znth k text 0) >= mn)) (PreH2 : (mn >= (Znth k text 0))) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 500000)) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (0 <= k)) (PreH9 : (k <= n)) (PreH10 : (PrefixMinimum text k mn )) (PreH11 : (SpecPrefix text k out )),
   (CharArray.full s n text )
   **  (CharArray.full win (k + 1 ) ((@app Z) (out) (((@cons Z) (0) ((@nil Z))))) )
@@ -102,7 +146,22 @@ forall (text: (@list Z)) (s: Z) (n: Z) (win: Z) (out: (@list Z)) (k: Z) (mn: Z) 
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_9 :=
+forall (text: (@list Z)) (s: Z) (n: Z) (win: Z) (out: (@list Z)) (k: Z) (mn: Z)  (PreH1 : ((Znth k text 0) >= mn)) (PreH2 : (mn >= (Znth k text 0))) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 500000)) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (0 <= k)) (PreH9 : (k <= n)) (PreH10 : (PrefixMinimum text k mn )) (PreH11 : (SpecPrefix text k out )),
+  (CharArray.full s n text )
+  **  (CharArray.full win (k + 1 ) ((@app Z) (out) (((@cons Z) (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg win (k + 1 ) n )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "win" ) )) # Ptr  |-> win)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "mn" ) )) # Char  |-> mn)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
 forall (text: (@list Z)) (s: Z) (n: Z) (win: Z) (out: (@list Z)) (k: Z) (mn: Z)  (PreH1 : ((Znth k text 0) >= mn)) (PreH2 : (mn < (Znth k text 0))) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 500000)) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (0 <= k)) (PreH9 : (k <= n)) (PreH10 : (PrefixMinimum text k mn )) (PreH11 : (SpecPrefix text k out )),
   (CharArray.full s n text )
   **  (CharArray.full win (k + 1 ) ((@app Z) (out) (((@cons Z) (1) ((@nil Z))))) )
@@ -115,6 +174,21 @@ forall (text: (@list Z)) (s: Z) (n: Z) (win: Z) (out: (@list Z)) (k: Z) (mn: Z) 
 |--
   “ ((k + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (k + 1 )) ”
+.
+
+Definition solver_safety_wit_11 :=
+forall (text: (@list Z)) (s: Z) (n: Z) (win: Z) (out: (@list Z)) (k: Z) (mn: Z)  (PreH1 : ((Znth k text 0) >= mn)) (PreH2 : (mn < (Znth k text 0))) (PreH3 : (k < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 500000)) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < n)) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122)))) (PreH7 : (n = ((@Zlength Z) (text)))) (PreH8 : (0 <= k)) (PreH9 : (k <= n)) (PreH10 : (PrefixMinimum text k mn )) (PreH11 : (SpecPrefix text k out )),
+  (CharArray.full s n text )
+  **  (CharArray.full win (k + 1 ) ((@app Z) (out) (((@cons Z) (1) ((@nil Z))))) )
+  **  (CharArray.undef_seg win (k + 1 ) n )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "win" ) )) # Ptr  |-> win)
+  **  ((( &( "k" ) )) # Int  |-> k)
+  **  ((( &( "mn" ) )) # Char  |-> mn)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -436,6 +510,9 @@ Axiom proof_of_solver_safety_wit_5 : solver_safety_wit_5.
 Axiom proof_of_solver_safety_wit_6 : solver_safety_wit_6.
 Axiom proof_of_solver_safety_wit_7 : solver_safety_wit_7.
 Axiom proof_of_solver_safety_wit_8 : solver_safety_wit_8.
+Axiom proof_of_solver_safety_wit_9 : solver_safety_wit_9.
+Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
+Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

@@ -160,6 +160,18 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 
 noncomputable def solver_safety_wit_8 : Prop :=
   forall (n : Int) (out : Int) (chars : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Int) (chars)) = i)) (PreH7 : ((Znth (0 : Int) chars (0 : Int)) = 50)) (PreH8 : forall (k : Int), (((1 <= k) ∧ (k < i)) -> ((Znth k chars (0 : Int)) = 51))) ,
+  (charArray.seg out (0 : Int) (i + 1) (chars ++ (51 :: (@List.nil Int))))
+  ** (charArray.undef_seg out (i + 1) 100001)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_9 : Prop :=
+  forall (n : Int) (out : Int) (chars : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Int) (chars)) = i)) (PreH7 : ((Znth (0 : Int) chars (0 : Int)) = 50)) (PreH8 : forall (k : Int), (((1 <= k) ∧ (k < i)) -> ((Znth k chars (0 : Int)) = 51))) ,
   ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "out" ) )) # Ptr |-> (out))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -169,7 +181,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 
   “ (51 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 51) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (n : Int) (out : Int) (chars : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Int) (chars)) = i)) (PreH7 : ((Znth (0 : Int) chars (0 : Int)) = 50)) (PreH8 : forall (k : Int), (((1 <= k) ∧ (k < i)) -> ((Znth k chars (0 : Int)) = 51))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -363,6 +375,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

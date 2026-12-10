@@ -46,7 +46,7 @@ Ltac value_bounds l k :=
       Hhi k ltac:(lia)) as Hv
   end.
 
-Lemma proof_of_sort_safety_wit_17 : sort_safety_wit_17.
+Lemma proof_of_sort_safety_wit_20 : sort_safety_wit_20.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   array_lengths.
@@ -54,7 +54,7 @@ Proof.
   split_pures; dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_sort_safety_wit_21 : sort_safety_wit_21.
+Lemma proof_of_sort_safety_wit_26 : sort_safety_wit_26.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   array_lengths.

@@ -6,6 +6,51 @@ Local Open Scope sac.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_proof.
 
+Module Specs.
+Module insertion_sort.
+Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * struct "list"],  * struct "list")%ctype
+  (fun x =>
+  ((sll x l )))
+  (fun x retval =>
+  (EX (l0: (@list Z)) ,
+  “ (Permutation l l0 ) ”
+  &&  “ (increasing l0 ) ”
+  &&  (sll retval l0 )))
+  F.
+End insertion_sort.
+Module insertion.
+Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+ALL (a: Z),
+HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
+  (fun '((_ as p), (_ as node)) =>
+  (“ (node <> 0) ”
+  &&  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  **  (sll p l )
+  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_)))
+  (fun '((_ as p), (_ as node)) retval =>
+  (EX (l0: (@list Z)) ,
+  “ (l0 = (insert (a) (l))) ”
+  &&  (sll retval l0 )))
+  F.
+End insertion.
+End Specs.
+
+Module FnPtrSpec.
+Module insertion_sort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "insertion_sort" ) ) Specs.insertion_sort.default.
+End insertion_sort.
+Module insertion.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "insertion" ) ) Specs.insertion.default.
+End insertion.
+End FnPtrSpec.
+
 (*----- Function insertion -----*)
 
 Definition insertion_safety_wit_1 :=

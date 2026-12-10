@@ -185,6 +185,12 @@ Proof. Admitted.
 Lemma proof_of_sift_items_safety_wit_22 : sift_items_safety_wit_22.
 Proof. Admitted.
 
+Lemma proof_of_sift_items_safety_wit_23 : sift_items_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_sift_items_safety_wit_24 : sift_items_safety_wit_24.
+Proof. Admitted.
+
 Lemma proof_of_sift_items_entail_wit_2_1 : sift_items_entail_wit_2_1.
 Proof. Admitted.
 
@@ -341,6 +347,12 @@ Proof. Admitted.
 Lemma proof_of_sort_items_safety_wit_19 : sort_items_safety_wit_19.
 Proof. Admitted.
 
+Lemma proof_of_sort_items_safety_wit_20 : sort_items_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_sort_items_safety_wit_21 : sort_items_safety_wit_21.
+Proof. Admitted.
+
 Lemma proof_of_sort_items_partial_solve_wit_1 : sort_items_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -386,7 +398,7 @@ Proof. Admitted.
 Lemma proof_of_count_pairs_safety_wit_5 : count_pairs_safety_wit_5.
 Proof. Admitted.
 
-Lemma proof_of_count_pairs_safety_wit_7 : count_pairs_safety_wit_7.
+Lemma proof_of_count_pairs_safety_wit_6 : count_pairs_safety_wit_6.
 Proof. Admitted.
 
 Lemma proof_of_count_pairs_safety_wit_8 : count_pairs_safety_wit_8.
@@ -401,7 +413,7 @@ Proof. Admitted.
 Lemma proof_of_count_pairs_safety_wit_11 : count_pairs_safety_wit_11.
 Proof. Admitted.
 
-Lemma proof_of_count_pairs_safety_wit_13 : count_pairs_safety_wit_13.
+Lemma proof_of_count_pairs_safety_wit_12 : count_pairs_safety_wit_12.
 Proof. Admitted.
 
 Lemma proof_of_count_pairs_safety_wit_14 : count_pairs_safety_wit_14.
@@ -431,10 +443,10 @@ Proof. Admitted.
 Lemma proof_of_count_pairs_safety_wit_22 : count_pairs_safety_wit_22.
 Proof. Admitted.
 
-Lemma proof_of_count_pairs_safety_wit_24 : count_pairs_safety_wit_24.
+Lemma proof_of_count_pairs_safety_wit_23 : count_pairs_safety_wit_23.
 Proof. Admitted.
 
-Lemma proof_of_count_pairs_safety_wit_25 : count_pairs_safety_wit_25.
+Lemma proof_of_count_pairs_safety_wit_24 : count_pairs_safety_wit_24.
 Proof. Admitted.
 
 Lemma proof_of_count_pairs_safety_wit_26 : count_pairs_safety_wit_26.
@@ -446,10 +458,10 @@ Proof. Admitted.
 Lemma proof_of_count_pairs_safety_wit_28 : count_pairs_safety_wit_28.
 Proof. Admitted.
 
-Lemma proof_of_count_pairs_safety_wit_30 : count_pairs_safety_wit_30.
+Lemma proof_of_count_pairs_safety_wit_29 : count_pairs_safety_wit_29.
 Proof. Admitted.
 
-Lemma proof_of_count_pairs_safety_wit_31 : count_pairs_safety_wit_31.
+Lemma proof_of_count_pairs_safety_wit_30 : count_pairs_safety_wit_30.
 Proof. Admitted.
 
 Lemma proof_of_count_pairs_safety_wit_32 : count_pairs_safety_wit_32.
@@ -459,6 +471,12 @@ Lemma proof_of_count_pairs_safety_wit_33 : count_pairs_safety_wit_33.
 Proof. Admitted.
 
 Lemma proof_of_count_pairs_safety_wit_34 : count_pairs_safety_wit_34.
+Proof. Admitted.
+
+Lemma proof_of_count_pairs_safety_wit_35 : count_pairs_safety_wit_35.
+Proof. Admitted.
+
+Lemma proof_of_count_pairs_safety_wit_36 : count_pairs_safety_wit_36.
 Proof. Admitted.
 
 Lemma proof_of_count_pairs_partial_solve_wit_1 : count_pairs_partial_solve_wit_1.
@@ -504,6 +522,21 @@ Lemma proof_of_solver_safety_wit_9 : solver_safety_wit_9.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_10 : solver_safety_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_11 : solver_safety_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_12 : solver_safety_wit_12.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_13 : solver_safety_wit_13.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_14 : solver_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_15 : solver_safety_wit_15.
 Proof. Admitted.
 
 Lemma proof_of_solver_entail_wit_3_1 : solver_entail_wit_3_1.

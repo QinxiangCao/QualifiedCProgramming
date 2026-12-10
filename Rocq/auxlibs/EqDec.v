@@ -1,10 +1,7 @@
-Require Export Coq.Classes.EquivDec.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Numbers.BinNums.
+From Stdlib Require Export EquivDec.
+From Stdlib Require Import ZArith.
 Set Warnings "-warn-library-file-stdlib-vector".
-Require Import Coq.Vectors.Fin.
-Require Import Coq.Vectors.Vector.
-Require Import Coq.Lists.List.
+From Stdlib Require Import Fin Vector List.
 
 From AUXLib Require Import Decision Idents.
 

@@ -264,6 +264,18 @@ forall (PreH1 : ((Znth (i - 1) input (0 : Int)) <= (Znth i input (0 : Int)))) (P
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solver_safety_wit_9 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) ,
+forall (PreH1 : ((Znth (i - 1) input (0 : Int)) <= (Znth i input (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 20)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (SortingWithTwosPrefix input i)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.undef_seg a n 20)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval = 1)) (PreH3 : (PowerOfTwoPrefix i i)) (PreH4 : ((Znth (i - 1) input (0 : Int)) > (Znth i input (0 : Int)))) (PreH5 : (i < n)) (PreH6 : (n = ((@Zlength Int) (input)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 20)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (SortingWithTwosPrefix input i)) ,
   (intArray.full a n input)
@@ -274,6 +286,18 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval = 1)) (PreH3 : (PowerOf
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (retval : Int) ,
+forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (retval = 1)) (PreH3 : (PowerOfTwoPrefix i i)) (PreH4 : ((Znth (i - 1) input (0 : Int)) > (Znth i input (0 : Int)))) (PreH5 : (i < n)) (PreH6 : (n = ((@Zlength Int) (input)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 20)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000)))) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (SortingWithTwosPrefix input i)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (intArray.undef_seg a n 20)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -297,8 +321,7 @@ forall (input : (List Int)) (n : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (input)))) (PreH2 : (1 <= ((@Zlength Int) (input)))) (PreH3 : (((@Zlength Int) (input)) <= 20)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth i input (0 : Int))) ∧ ((Znth i input (0 : Int)) <= 1000)))) ,
   TT && emp 
 |--
-  “ (SortingWithTwosPrefix input 1) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000))) ”
+  “ (SortingWithTwosPrefix input 1) ”
   &&  emp
 )
 
@@ -306,11 +329,6 @@ noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
   forall (input : (List Int)) (n : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (input)))) (PreH2 : (1 <= ((@Zlength Int) (input)))) (PreH3 : (((@Zlength Int) (input)) <= 20)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth i input (0 : Int))) ∧ ((Znth i input (0 : Int)) <= 1000)))) ,
   (SortingWithTwosPrefix input 1)
-
-noncomputable def solver_entail_wit_1_split_goal_2 : Prop :=
-  forall (input : (List Int)) (n : Int) ,
-forall (PreH1 : (n = ((@Zlength Int) (input)))) (PreH2 : (1 <= ((@Zlength Int) (input)))) (PreH3 : (((@Zlength Int) (input)) <= 20)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth i input (0 : Int))) ∧ ((Znth i input (0 : Int)) <= 1000)))) ,
-  forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) <= 1000)))
 
 noncomputable def solver_entail_wit_2_1 : Prop :=
   (
@@ -496,6 +514,8 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

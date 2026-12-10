@@ -162,6 +162,19 @@ forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (dst_str)) (0 : I
 
 noncomputable def strcat_safety_wit_4 : Prop :=
   forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (i : Int) ,
+forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (dst_str)) (0 : Int)) ≠ (0 : Int))) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH3 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH4 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + ( SimpleC.stdlib.string_lib.string_length  (src_str))) + 1) < INT_MAX)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((@Znth Int) (k) (dst_str) ((0 : Int))) ≠ (0 : Int)))) ,
+  ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "dest" ) )) # Ptr |-> (dest))
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+  ** ( SimpleC.stdlib.string_lib.store_string  dest dst_str)
+  ** (charArray.undef_seg dest (( SimpleC.stdlib.string_lib.string_length  (dst_str)) + 1) ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + ( SimpleC.stdlib.string_lib.string_length  (src_str))) + 1))
+  ** ( SimpleC.stdlib.string_lib.store_string  src src_str)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def strcat_safety_wit_5 : Prop :=
+  forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (i : Int) ,
 forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (dst_str)) (0 : Int)) = (0 : Int))) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH3 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH4 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + ( SimpleC.stdlib.string_lib.string_length  (src_str))) + 1) < INT_MAX)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((@Znth Int) (k) (dst_str) ((0 : Int))) ≠ (0 : Int)))) ,
   ((( &( "j" ) )) # Int |->_)
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -174,7 +187,7 @@ forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (dst_str)) (0 : I
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def strcat_safety_wit_5 : Prop :=
+noncomputable def strcat_safety_wit_6 : Prop :=
   forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH3 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + ( SimpleC.stdlib.string_lib.string_length  (src_str))) + 1) < INT_MAX)) (PreH4 : (i = ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j <= ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -189,7 +202,7 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH2 : ( S
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def strcat_safety_wit_6 : Prop :=
+noncomputable def strcat_safety_wit_7 : Prop :=
   forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH3 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + ( SimpleC.stdlib.string_lib.string_length  (src_str))) + 1) < INT_MAX)) (PreH4 : (i = ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -204,7 +217,7 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH2 : ( S
   “ ((i + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + j)) ”
 
-noncomputable def strcat_safety_wit_7 : Prop :=
+noncomputable def strcat_safety_wit_8 : Prop :=
   (
 forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH3 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + ( SimpleC.stdlib.string_lib.string_length  (src_str))) + 1) < INT_MAX)) (PreH4 : (i = ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
@@ -234,7 +247,7 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH2 : ( S
   “ ((INT_MIN) <= (j + 1)) ”
 )
 
-noncomputable def strcat_safety_wit_7_split_goal_1 : Prop :=
+noncomputable def strcat_safety_wit_8_split_goal_1 : Prop :=
   forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH3 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + ( SimpleC.stdlib.string_lib.string_length  (src_str))) + 1) < INT_MAX)) (PreH4 : (i = ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
   (charArray.full dest ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + j) + 1) ((dst_str ++ ((@sublist Int) ((0 : Int)) (j) (src_str))) ++ ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) :: (@List.nil Int))))
@@ -247,7 +260,7 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH2 : ( S
 |--
   “ ((j + 1) <= INT_MAX) ”
 
-noncomputable def strcat_safety_wit_7_split_goal_2 : Prop :=
+noncomputable def strcat_safety_wit_8_split_goal_2 : Prop :=
   forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH3 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + ( SimpleC.stdlib.string_lib.string_length  (src_str))) + 1) < INT_MAX)) (PreH4 : (i = ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
   (charArray.full dest ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + j) + 1) ((dst_str ++ ((@sublist Int) ((0 : Int)) (j) (src_str))) ++ ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) :: (@List.nil Int))))
@@ -260,7 +273,21 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH2 : ( S
 |--
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def strcat_safety_wit_8 : Prop :=
+noncomputable def strcat_safety_wit_9 : Prop :=
+  forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH3 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + ( SimpleC.stdlib.string_lib.string_length  (src_str))) + 1) < INT_MAX)) (PreH4 : (i = ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
+  (charArray.full dest ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + j) + 1) ((dst_str ++ ((@sublist Int) ((0 : Int)) (j) (src_str))) ++ ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) :: (@List.nil Int))))
+  ** (charArray.full src (( SimpleC.stdlib.string_lib.string_length  (src_str)) + 1) ( SimpleC.stdlib.string_lib.c_string  (src_str)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "dest" ) )) # Ptr |-> (dest))
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+  ** (charArray.undef_seg dest ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + j) + 1) ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + ( SimpleC.stdlib.string_lib.string_length  (src_str))) + 1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def strcat_safety_wit_10 : Prop :=
   forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH3 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + ( SimpleC.stdlib.string_lib.string_length  (src_str))) + 1) < INT_MAX)) (PreH4 : (i = ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
   (charArray.full dest ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + j) + 1) ((dst_str ++ ((@sublist Int) ((0 : Int)) (j) (src_str))) ++ ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) :: (@List.nil Int))))
@@ -274,7 +301,7 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH2 : ( S
   “ ((i + (j + 1)) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + (j + 1))) ”
 
-noncomputable def strcat_safety_wit_9 : Prop :=
+noncomputable def strcat_safety_wit_11 : Prop :=
   forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH3 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + ( SimpleC.stdlib.string_lib.string_length  (src_str))) + 1) < INT_MAX)) (PreH4 : (i = ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
   (charArray.full dest ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + j) + 1) ((dst_str ++ ((@sublist Int) ((0 : Int)) (j) (src_str))) ++ ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) :: (@List.nil Int))))
@@ -605,6 +632,20 @@ forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (dst_str)) (0 : I
 
 noncomputable def strncat_safety_wit_4 : Prop :=
   forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (n : Int) (i : Int) ,
+forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (dst_str)) (0 : Int)) ≠ (0 : Int))) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH3 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + n) + 1) < INT_MAX)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((@Znth Int) (k) (dst_str) ((0 : Int))) ≠ (0 : Int)))) ,
+  ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "dest" ) )) # Ptr |-> (dest))
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ( SimpleC.stdlib.string_lib.store_string  dest dst_str)
+  ** (charArray.undef_seg dest (( SimpleC.stdlib.string_lib.string_length  (dst_str)) + 1) ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + n) + 1))
+  ** ( SimpleC.stdlib.string_lib.store_string  src src_str)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def strncat_safety_wit_5 : Prop :=
+  forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (n : Int) (i : Int) ,
 forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (dst_str)) (0 : Int)) = (0 : Int))) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH3 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + n) + 1) < INT_MAX)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((@Znth Int) (k) (dst_str) ((0 : Int))) ≠ (0 : Int)))) ,
   ((( &( "j" ) )) # Int |->_)
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -618,7 +659,7 @@ forall (PreH1 : ((Znth i ( SimpleC.stdlib.string_lib.c_string  (dst_str)) (0 : I
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def strncat_safety_wit_5 : Prop :=
+noncomputable def strncat_safety_wit_6 : Prop :=
   forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (n : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH3 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + n) + 1) < INT_MAX)) (PreH7 : (i = ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= n)) (PreH10 : (j <= ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -634,7 +675,7 @@ forall (PreH1 : (j < n)) (PreH2 : ( SimpleC.stdlib.string_lib.valid_string  dst_
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def strncat_safety_wit_6 : Prop :=
+noncomputable def strncat_safety_wit_7 : Prop :=
   forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (n : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH4 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH5 : ((0 : Int) <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + n) + 1) < INT_MAX)) (PreH8 : (i = ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= n)) (PreH11 : (j <= ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -650,7 +691,7 @@ forall (PreH1 : ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : I
   “ ((i + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + j)) ”
 
-noncomputable def strncat_safety_wit_7 : Prop :=
+noncomputable def strncat_safety_wit_8 : Prop :=
   forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (n : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH4 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH5 : ((0 : Int) <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + n) + 1) < INT_MAX)) (PreH8 : (i = ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= n)) (PreH11 : (j <= ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
   (charArray.full dest ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + j) + 1) ((dst_str ++ ((@sublist Int) ((0 : Int)) (j) (src_str))) ++ ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) :: (@List.nil Int))))
@@ -665,7 +706,22 @@ forall (PreH1 : ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : I
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def strncat_safety_wit_8 : Prop :=
+noncomputable def strncat_safety_wit_9 : Prop :=
+  forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (n : Int) (i : Int) (j : Int) ,
+forall (PreH1 : ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH4 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH5 : ((0 : Int) <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + n) + 1) < INT_MAX)) (PreH8 : (i = ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= n)) (PreH11 : (j <= ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
+  (charArray.full dest ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + j) + 1) ((dst_str ++ ((@sublist Int) ((0 : Int)) (j) (src_str))) ++ ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) :: (@List.nil Int))))
+  ** (charArray.full src (( SimpleC.stdlib.string_lib.string_length  (src_str)) + 1) ( SimpleC.stdlib.string_lib.c_string  (src_str)))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "dest" ) )) # Ptr |-> (dest))
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** (charArray.undef_seg dest ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + j) + 1) ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + n) + 1))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def strncat_safety_wit_10 : Prop :=
   forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (n : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH4 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH5 : ((0 : Int) <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + n) + 1) < INT_MAX)) (PreH8 : (i = ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= n)) (PreH11 : (j <= ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
   (charArray.full dest ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + j) + 1) ((dst_str ++ ((@sublist Int) ((0 : Int)) (j) (src_str))) ++ ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) :: (@List.nil Int))))
@@ -680,7 +736,7 @@ forall (PreH1 : ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : I
   “ ((i + (j + 1)) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + (j + 1))) ”
 
-noncomputable def strncat_safety_wit_9 : Prop :=
+noncomputable def strncat_safety_wit_11 : Prop :=
   forall (dst_str : (List Int)) (src_str : (List Int)) (dest : Int) (src : Int) (n : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : ( SimpleC.stdlib.string_lib.valid_string  dst_str)) (PreH4 : ( SimpleC.stdlib.string_lib.valid_string  src_str)) (PreH5 : ((0 : Int) <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + n) + 1) < INT_MAX)) (PreH8 : (i = ( SimpleC.stdlib.string_lib.string_length  (dst_str)))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= n)) (PreH11 : (j <= ( SimpleC.stdlib.string_lib.string_length  (src_str)))) ,
   (charArray.full dest ((( SimpleC.stdlib.string_lib.string_length  (dst_str)) + j) + 1) ((dst_str ++ ((@sublist Int) ((0 : Int)) (j) (src_str))) ++ ((Znth j ( SimpleC.stdlib.string_lib.c_string  (src_str)) (0 : Int)) :: (@List.nil Int))))
@@ -994,8 +1050,10 @@ structure VC_Correct : Type where
   proof_of_strcat_safety_wit_4 : strcat_safety_wit_4
   proof_of_strcat_safety_wit_5 : strcat_safety_wit_5
   proof_of_strcat_safety_wit_6 : strcat_safety_wit_6
-  proof_of_strcat_safety_wit_8 : strcat_safety_wit_8
+  proof_of_strcat_safety_wit_7 : strcat_safety_wit_7
   proof_of_strcat_safety_wit_9 : strcat_safety_wit_9
+  proof_of_strcat_safety_wit_10 : strcat_safety_wit_10
+  proof_of_strcat_safety_wit_11 : strcat_safety_wit_11
   proof_of_strcat_partial_solve_wit_1 : strcat_partial_solve_wit_1
   proof_of_strcat_partial_solve_wit_2 : strcat_partial_solve_wit_2
   proof_of_strncat_safety_wit_1 : strncat_safety_wit_1
@@ -1007,10 +1065,12 @@ structure VC_Correct : Type where
   proof_of_strncat_safety_wit_7 : strncat_safety_wit_7
   proof_of_strncat_safety_wit_8 : strncat_safety_wit_8
   proof_of_strncat_safety_wit_9 : strncat_safety_wit_9
+  proof_of_strncat_safety_wit_10 : strncat_safety_wit_10
+  proof_of_strncat_safety_wit_11 : strncat_safety_wit_11
   proof_of_strncat_partial_solve_wit_1 : strncat_partial_solve_wit_1
   proof_of_strncat_partial_solve_wit_2 : strncat_partial_solve_wit_2
   proof_of_strcat_safety_wit_3 : strcat_safety_wit_3
-  proof_of_strcat_safety_wit_7 : strcat_safety_wit_7
+  proof_of_strcat_safety_wit_8 : strcat_safety_wit_8
   proof_of_strcat_entail_wit_1 : strcat_entail_wit_1
   proof_of_strcat_entail_wit_2 : strcat_entail_wit_2
   proof_of_strcat_entail_wit_3 : strcat_entail_wit_3

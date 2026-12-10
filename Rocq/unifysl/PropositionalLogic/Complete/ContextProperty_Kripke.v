@@ -1,5 +1,5 @@
-Require Import Coq.Logic.Classical_Prop.
-Require Import Morphisms.
+From Stdlib Require Import Classical_Prop.
+From Corelib Require Import Morphisms.
 Require Import Logic.lib.Coqlib.
 Require Import Logic.lib.Bijection.
 Require Import Logic.lib.Countable.

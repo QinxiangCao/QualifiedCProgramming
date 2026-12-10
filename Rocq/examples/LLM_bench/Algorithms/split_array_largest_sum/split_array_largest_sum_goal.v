@@ -3,6 +3,68 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.split_array_largest_sum.split_array_largest_sum_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module splitArrayLargestSum.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32; i32], i32)%ctype
+  (fun '((_ as arr), ((_ as n), (_ as m))) =>
+  (EX (ans: Z) ,
+  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= n) ”
+  &&  “ (((@Zlength Z) (l)) = n) ”
+  &&  “ ((@Forall Z) (Z.le (0)) l ) ”
+  &&  “ ((@Forall Z) (Z.gt (100000000)) l ) ”
+  &&  “ ((sum (l)) <= 1000000000) ”
+  &&  “ (MinimizedMaxSegmentSum l m ans ) ”
+  &&  “ (0 <= ans) ”
+  &&  “ (ans <= 1000000000) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), ((_ as n), (_ as m))) retval =>
+  (“ (MinimizedMaxSegmentSum l m retval ) ”
+  &&  (IntArray.full arr n l )))
+  F.
+End splitArrayLargestSum.
+Module check.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32; i32; i32], i32)%ctype
+  (fun '((_ as arr), ((_ as n), ((_ as m), (_ as cap)))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= n) ”
+  &&  “ (0 <= cap) ”
+  &&  “ (cap <= 1000000000) ”
+  &&  “ (((@Zlength Z) (l)) = n) ”
+  &&  “ ((@Forall Z) (Z.le (0)) l ) ”
+  &&  “ ((@Forall Z) (Z.gt (100000000)) l ) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), ((_ as n), ((_ as m), (_ as cap)))) retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval <= 1) ”
+  &&  “ ((retval = 1) -> (SplitFeasible l m cap )) ”
+  &&  “ ((retval = 0) -> (SplitInfeasible l m cap )) ”
+  &&  (IntArray.full arr n l )))
+  F.
+End check.
+End Specs.
+
+Module FnPtrSpec.
+Module splitArrayLargestSum.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "splitArrayLargestSum" ) ) Specs.splitArrayLargestSum.default.
+End splitArrayLargestSum.
+Module check.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "check" ) ) Specs.check.default.
+End check.
+End FnPtrSpec.
+
 (*----- Function check -----*)
 
 Definition check_safety_wit_1 :=
@@ -143,6 +205,21 @@ forall (l: (@list Z)) (arr: Z) (n: Z) (m: Z) (cap: Z) (i: Z) (cnt: Z) (cur: Z)  
 .
 
 Definition check_safety_wit_10 :=
+forall (l: (@list Z)) (arr: Z) (n: Z) (m: Z) (cap: Z) (i: Z) (cnt: Z) (cur: Z)  (PreH1 : ((cur + (Znth i l 0) ) > cap)) (PreH2 : ((Znth i l 0) <= cap)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= m)) (PreH7 : (m <= n)) (PreH8 : (0 <= cap)) (PreH9 : (cap <= 1000000000)) (PreH10 : (((@Zlength Z) (l)) = n)) (PreH11 : ((@Forall Z) (Z.le (0)) l )) (PreH12 : ((@Forall Z) (Z.gt (100000000)) l )) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (1 <= cnt)) (PreH16 : (cnt <= (i + 1 ))) (PreH17 : (0 <= cur)) (PreH18 : (cur <= cap)) (PreH19 : (SplitProgress ((@sublist Z) (0) (i) (l)) cap cnt cur )),
+  (IntArray.full arr n l )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "cnt" ) )) # Int  |-> (cnt + 1 ))
+  **  ((( &( "cur" ) )) # Int  |-> (Znth i l 0))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition check_safety_wit_11 :=
 forall (l: (@list Z)) (arr: Z) (n: Z) (m: Z) (cap: Z) (i: Z) (cnt: Z) (cur: Z)  (PreH1 : ((cur + (Znth i l 0) ) <= cap)) (PreH2 : ((Znth i l 0) <= cap)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= m)) (PreH7 : (m <= n)) (PreH8 : (0 <= cap)) (PreH9 : (cap <= 1000000000)) (PreH10 : (((@Zlength Z) (l)) = n)) (PreH11 : ((@Forall Z) (Z.le (0)) l )) (PreH12 : ((@Forall Z) (Z.gt (100000000)) l )) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (1 <= cnt)) (PreH16 : (cnt <= (i + 1 ))) (PreH17 : (0 <= cur)) (PreH18 : (cur <= cap)) (PreH19 : (SplitProgress ((@sublist Z) (0) (i) (l)) cap cnt cur )),
   (IntArray.full arr n l )
   **  ((( &( "arr" ) )) # Ptr  |-> arr)
@@ -157,7 +234,22 @@ forall (l: (@list Z)) (arr: Z) (n: Z) (m: Z) (cap: Z) (i: Z) (cnt: Z) (cur: Z)  
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition check_safety_wit_11 :=
+Definition check_safety_wit_12 :=
+forall (l: (@list Z)) (arr: Z) (n: Z) (m: Z) (cap: Z) (i: Z) (cnt: Z) (cur: Z)  (PreH1 : ((cur + (Znth i l 0) ) <= cap)) (PreH2 : ((Znth i l 0) <= cap)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= m)) (PreH7 : (m <= n)) (PreH8 : (0 <= cap)) (PreH9 : (cap <= 1000000000)) (PreH10 : (((@Zlength Z) (l)) = n)) (PreH11 : ((@Forall Z) (Z.le (0)) l )) (PreH12 : ((@Forall Z) (Z.gt (100000000)) l )) (PreH13 : (0 <= i)) (PreH14 : (i <= n)) (PreH15 : (1 <= cnt)) (PreH16 : (cnt <= (i + 1 ))) (PreH17 : (0 <= cur)) (PreH18 : (cur <= cap)) (PreH19 : (SplitProgress ((@sublist Z) (0) (i) (l)) cap cnt cur )),
+  (IntArray.full arr n l )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "cnt" ) )) # Int  |-> cnt)
+  **  ((( &( "cur" ) )) # Int  |-> (cur + (Znth i l 0) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition check_safety_wit_13 :=
 forall (l: (@list Z)) (arr: Z) (n: Z) (m: Z) (cap: Z) (i: Z) (cnt: Z) (cur: Z)  (PreH1 : (cnt <= m)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= n)) (PreH7 : (0 <= cap)) (PreH8 : (cap <= 1000000000)) (PreH9 : (((@Zlength Z) (l)) = n)) (PreH10 : ((@Forall Z) (Z.le (0)) l )) (PreH11 : ((@Forall Z) (Z.gt (100000000)) l )) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (1 <= cnt)) (PreH15 : (cnt <= (i + 1 ))) (PreH16 : (0 <= cur)) (PreH17 : (cur <= cap)) (PreH18 : (SplitProgress ((@sublist Z) (0) (i) (l)) cap cnt cur )),
   ((( &( "arr" ) )) # Ptr  |-> arr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -171,7 +263,7 @@ forall (l: (@list Z)) (arr: Z) (n: Z) (m: Z) (cap: Z) (i: Z) (cnt: Z) (cur: Z)  
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition check_safety_wit_12 :=
+Definition check_safety_wit_14 :=
 forall (l: (@list Z)) (arr: Z) (n: Z) (m: Z) (cap: Z) (i: Z) (cnt: Z) (cur: Z)  (PreH1 : (cnt > m)) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= n)) (PreH7 : (0 <= cap)) (PreH8 : (cap <= 1000000000)) (PreH9 : (((@Zlength Z) (l)) = n)) (PreH10 : ((@Forall Z) (Z.le (0)) l )) (PreH11 : ((@Forall Z) (Z.gt (100000000)) l )) (PreH12 : (0 <= i)) (PreH13 : (i <= n)) (PreH14 : (1 <= cnt)) (PreH15 : (cnt <= (i + 1 ))) (PreH16 : (0 <= cur)) (PreH17 : (cur <= cap)) (PreH18 : (SplitProgress ((@sublist Z) (0) (i) (l)) cap cnt cur )),
   ((( &( "arr" ) )) # Ptr  |-> arr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -821,6 +913,8 @@ Axiom proof_of_check_safety_wit_9 : check_safety_wit_9.
 Axiom proof_of_check_safety_wit_10 : check_safety_wit_10.
 Axiom proof_of_check_safety_wit_11 : check_safety_wit_11.
 Axiom proof_of_check_safety_wit_12 : check_safety_wit_12.
+Axiom proof_of_check_safety_wit_13 : check_safety_wit_13.
+Axiom proof_of_check_safety_wit_14 : check_safety_wit_14.
 Axiom proof_of_check_entail_wit_1 : check_entail_wit_1.
 Axiom proof_of_check_entail_wit_2_1 : check_entail_wit_2_1.
 Axiom proof_of_check_entail_wit_2_2 : check_entail_wit_2_2.

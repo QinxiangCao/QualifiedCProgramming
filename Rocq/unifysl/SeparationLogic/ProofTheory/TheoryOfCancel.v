@@ -6,11 +6,11 @@ Require Import Logic.SeparationLogic.Syntax.
 Require Import Logic.SeparationLogic.ProofTheory.SeparationLogic.
 Require Import Logic.SeparationLogic.ProofTheory.RewriteClass.
 
-Require Import Coq.Lists.List.
-Require Import Coq.Numbers.BinNums.
-Require Import Coq.PArith.BinPosDef.
+From Stdlib Require Import List.
+From Corelib Require Import BinNums.
+From Stdlib Require Import BinPosDef.
 Require Import Logic.lib.PTree.
-Require Import Morphisms.
+From Corelib Require Import Morphisms.
 
 Local Open Scope logic_base.
 Local Open Scope syntax.

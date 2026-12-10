@@ -19,7 +19,7 @@ COPYING file for more details.
 
 (** * Helper functions and theorems for computing the rounded square root of a floating-point number. *)
 
-From Coq Require Import ZArith Reals Lia.
+From Stdlib Require Import ZArith Reals Lia.
 
 Require Import Zaux Raux Defs Digits Generic_fmt Float_prop Bracket.
 
@@ -66,8 +66,8 @@ Definition Fsqrt_core m1 e1 e :=
   let m1' := (m1 * Zpower beta (e1 - 2 * e))%Z in
   let (q, r) := Z.sqrtrem m1' in
   let l :=
-    if Zeq_bool r 0 then loc_Exact
-    else loc_Inexact (if Zle_bool r q then Lt else Gt) in
+    if Z.eqb r 0 then loc_Exact
+    else loc_Inexact (if Z.leb r q then Lt else Gt) in
   (q, l).
 
 Theorem Fsqrt_core_correct :
@@ -154,7 +154,7 @@ rewrite <- plus_IZR, <- 2!mult_IZR.
 rewrite Rcompare_IZR.
 replace ((q + (q + 1)) * (q + (q + 1)))%Z with (4 * (q * q) + 4 * q + 1)%Z by ring.
 generalize (Zle_cases r q).
-case (Zle_bool r q) ; intros Hr''.
+case (Z.leb r q) ; intros Hr''.
 change (4 * (q * q + r) < 4 * (q * q) + 4 * q + 1)%Z.
 lia.
 change (4 * (q * q + r) > 4 * (q * q) + 4 * q + 1)%Z.

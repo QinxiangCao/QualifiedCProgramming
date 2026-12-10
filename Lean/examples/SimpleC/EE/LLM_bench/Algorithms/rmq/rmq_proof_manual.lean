@@ -15,7 +15,7 @@ private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContex
 
 
 
-theorem proof_of_build_safety_wit_12 : build_safety_wit_12 := by
+theorem proof_of_build_safety_wit_14 : build_safety_wit_14 := by
   right
   intro l arr_pre n_pre K_pre st_pre st_l j half len i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   have hp := worker_Power2_nonneg j
@@ -23,7 +23,7 @@ theorem proof_of_build_safety_wit_12 : build_safety_wit_12 := by
   split_pures <;> dump_pre_spatial
   all_goals simp only [INT_MAX, INT_MIN]; omega
 
-theorem proof_of_build_safety_wit_28 : build_safety_wit_28 := by
+theorem proof_of_build_safety_wit_32 : build_safety_wit_32 := by
   right
   intro l arr_pre n_pre K_pre st_pre st_l j half len i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   have hp := worker_Power2_nonneg j

@@ -9,6 +9,49 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_goal.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
 
+Module Specs.
+Module SET_SORTLIST_VALUE.
+Definition default : naive_C_Rules.Spec ([ * struct "SortLinkList"; u64], void)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (a: A),
+ALL (t: Z),
+ALL (storeA: (Z -> (A -> Assertion))),
+HoareFun ([ * struct "SortLinkList"; u64], void)%ctype
+  (fun '((_ as sortList), (_ as value)) =>
+  (((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )))
+  (fun '((_ as sortList), (_ as value)) (_ : unit) =>
+  (((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (value)) )))
+  F.
+End SET_SORTLIST_VALUE.
+Module GET_SORTLIST_VALUE.
+Definition default : naive_C_Rules.Spec ([ * struct "SortLinkList"], u64)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (a: A),
+ALL (t: Z),
+ALL (storeA: (Z -> (A -> Assertion))),
+HoareFun ([ * struct "SortLinkList"], u64)%ctype
+  (fun sortList =>
+  (((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )))
+  (fun sortList retval =>
+  (“ (retval = t) ”
+  &&  ((@storesortedLinkNode A) storeA &((sortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )))
+  F.
+End GET_SORTLIST_VALUE.
+End Specs.
+
+Module FnPtrSpec.
+Module SET_SORTLIST_VALUE.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "SET_SORTLIST_VALUE" ) ) Specs.SET_SORTLIST_VALUE.default.
+End SET_SORTLIST_VALUE.
+Module GET_SORTLIST_VALUE.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "GET_SORTLIST_VALUE" ) ) Specs.GET_SORTLIST_VALUE.default.
+End GET_SORTLIST_VALUE.
+End FnPtrSpec.
+
 (*----- Function GET_SORTLIST_VALUE -----*)
 
 Definition GET_SORTLIST_VALUE_return_wit_1 :=

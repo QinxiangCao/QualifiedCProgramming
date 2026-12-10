@@ -159,6 +159,19 @@ forall (PreH1 : (j >= c)) (PreH2 : (1 <= r)) (PreH3 : (r <= 100)) (PreH4 : (1 <=
 
 noncomputable def solver_safety_wit_6 : Prop :=
   forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : (j >= c)) (PreH2 : (1 <= r)) (PreH3 : (r <= 100)) (PreH4 : (1 <= c)) (PreH5 : (c <= 100)) (PreH6 : (Pre r c grid_data)) (PreH7 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH8 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < r)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= c)) (PreH13 : (WallColumnsDuringRow grid_data i j occupied_data)) ,
+  ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray2.mixed_full grid r 105 grid_mem)
+  ** (intArray.full ( &( "occupied" ) ) 100 occupied_data)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_7 : Prop :=
+  forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (1 <= r)) (PreH2 : (r <= 100)) (PreH3 : (1 <= c)) (PreH4 : (c <= 100)) (PreH5 : (Pre r c grid_data)) (PreH6 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH7 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < r)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < c)) (PreH12 : (WallColumnsDuringRow grid_data i (j + 1) occupied_data)) ,
   ((( &( "grid" ) )) # Ptr |-> (grid))
   ** ((( &( "r" ) )) # Int |-> (r))
@@ -171,7 +184,21 @@ forall (PreH1 : (1 <= r)) (PreH2 : (r <= 100)) (PreH3 : (1 <= c)) (PreH4 : (c <=
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
+  forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (i : Int) (j : Int) ,
+forall (PreH1 : (1 <= r)) (PreH2 : (r <= 100)) (PreH3 : (1 <= c)) (PreH4 : (c <= 100)) (PreH5 : (Pre r c grid_data)) (PreH6 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH7 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < r)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j < c)) (PreH12 : (WallColumnsDuringRow grid_data i (j + 1) occupied_data)) ,
+  ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (charArray2.mixed_full grid r 105 grid_mem)
+  ** (intArray.full ( &( "occupied" ) ) 100 occupied_data)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= r)) (PreH2 : (1 <= r)) (PreH3 : (r <= 100)) (PreH4 : (1 <= c)) (PreH5 : (c <= 100)) (PreH6 : (Pre r c grid_data)) (PreH7 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH8 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= r)) (PreH11 : (WallColumnsAfterRows grid_data i occupied_data)) ,
   ((( &( "segments" ) )) # Int |->_)
@@ -184,7 +211,7 @@ forall (PreH1 : (i >= r)) (PreH2 : (1 <= r)) (PreH3 : (r <= 100)) (PreH4 : (1 <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= r)) (PreH2 : (1 <= r)) (PreH3 : (r <= 100)) (PreH4 : (1 <= c)) (PreH5 : (c <= 100)) (PreH6 : (Pre r c grid_data)) (PreH7 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH8 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= r)) (PreH11 : (WallColumnsAfterRows grid_data i occupied_data)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -198,7 +225,7 @@ forall (PreH1 : (i >= r)) (PreH2 : (1 <= r)) (PreH3 : (r <= 100)) (PreH4 : (1 <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
 forall (PreH1 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < c)) (PreH3 : (1 <= r)) (PreH4 : (r <= 100)) (PreH5 : (1 <= c)) (PreH6 : (c <= 100)) (PreH7 : (Pre r c grid_data)) (PreH8 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= c)) (PreH12 : ((0 : Int) <= segments)) (PreH13 : (segments <= j)) (PreH14 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH15 : (SegmentCountPrefix grid_data j segments)) ,
   (intArray.full ( &( "occupied" ) ) 100 occupied_data)
@@ -212,7 +239,7 @@ forall (PreH1 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
 forall (PreH1 : (j ≠ (0 : Int))) (PreH2 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (j < c)) (PreH4 : (1 <= r)) (PreH5 : (r <= 100)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (Pre r c grid_data)) (PreH9 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH10 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= c)) (PreH13 : ((0 : Int) <= segments)) (PreH14 : (segments <= j)) (PreH15 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH16 : (SegmentCountPrefix grid_data j segments)) ,
   (intArray.full ( &( "occupied" ) ) 100 occupied_data)
@@ -226,7 +253,7 @@ forall (PreH1 : (j ≠ (0 : Int))) (PreH2 : ((Znth j occupied_data (0 : Int)) �
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
 forall (PreH1 : (j ≠ (0 : Int))) (PreH2 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (j < c)) (PreH4 : (1 <= r)) (PreH5 : (r <= 100)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (Pre r c grid_data)) (PreH9 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH10 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= c)) (PreH13 : ((0 : Int) <= segments)) (PreH14 : (segments <= j)) (PreH15 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH16 : (SegmentCountPrefix grid_data j segments)) ,
   (intArray.full ( &( "occupied" ) ) 100 occupied_data)
@@ -240,34 +267,6 @@ forall (PreH1 : (j ≠ (0 : Int))) (PreH2 : ((Znth j occupied_data (0 : Int)) �
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
-  forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
-forall (PreH1 : ((Znth (j - 1) occupied_data (0 : Int)) = (0 : Int))) (PreH2 : (j ≠ (0 : Int))) (PreH3 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (j < c)) (PreH5 : (1 <= r)) (PreH6 : (r <= 100)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (Pre r c grid_data)) (PreH10 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH11 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= c)) (PreH14 : ((0 : Int) <= segments)) (PreH15 : (segments <= j)) (PreH16 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH17 : (SegmentCountPrefix grid_data j segments)) ,
-  (intArray.full ( &( "occupied" ) ) 100 occupied_data)
-  ** ((( &( "grid" ) )) # Ptr |-> (grid))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "segments" ) )) # Int |-> (segments))
-  ** (charArray2.mixed_full grid r 105 grid_mem)
-|--
-  “ ((segments + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (segments + 1)) ”
-
-noncomputable def solver_safety_wit_13 : Prop :=
-  forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
-forall (PreH1 : (j = (0 : Int))) (PreH2 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (j < c)) (PreH4 : (1 <= r)) (PreH5 : (r <= 100)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (Pre r c grid_data)) (PreH9 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH10 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= c)) (PreH13 : ((0 : Int) <= segments)) (PreH14 : (segments <= j)) (PreH15 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH16 : (SegmentCountPrefix grid_data j segments)) ,
-  (intArray.full ( &( "occupied" ) ) 100 occupied_data)
-  ** ((( &( "grid" ) )) # Ptr |-> (grid))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "c" ) )) # Int |-> (c))
-  ** ((( &( "j" ) )) # Int |-> (j))
-  ** ((( &( "segments" ) )) # Int |-> (segments))
-  ** (charArray2.mixed_full grid r 105 grid_mem)
-|--
-  “ ((segments + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (segments + 1)) ”
-
 noncomputable def solver_safety_wit_14 : Prop :=
   forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
 forall (PreH1 : ((Znth (j - 1) occupied_data (0 : Int)) = (0 : Int))) (PreH2 : (j ≠ (0 : Int))) (PreH3 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (j < c)) (PreH5 : (1 <= r)) (PreH6 : (r <= 100)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (Pre r c grid_data)) (PreH10 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH11 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= c)) (PreH14 : ((0 : Int) <= segments)) (PreH15 : (segments <= j)) (PreH16 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH17 : (SegmentCountPrefix grid_data j segments)) ,
@@ -276,13 +275,83 @@ forall (PreH1 : ((Znth (j - 1) occupied_data (0 : Int)) = (0 : Int))) (PreH2 : (
   ** ((( &( "r" ) )) # Int |-> (r))
   ** ((( &( "c" ) )) # Int |-> (c))
   ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** (charArray2.mixed_full grid r 105 grid_mem)
+|--
+  “ ((segments + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (segments + 1)) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
+  forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
+forall (PreH1 : ((Znth (j - 1) occupied_data (0 : Int)) = (0 : Int))) (PreH2 : (j ≠ (0 : Int))) (PreH3 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (j < c)) (PreH5 : (1 <= r)) (PreH6 : (r <= 100)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (Pre r c grid_data)) (PreH10 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH11 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= c)) (PreH14 : ((0 : Int) <= segments)) (PreH15 : (segments <= j)) (PreH16 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH17 : (SegmentCountPrefix grid_data j segments)) ,
+  (intArray.full ( &( "occupied" ) ) 100 occupied_data)
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** (charArray2.mixed_full grid r 105 grid_mem)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
+forall (PreH1 : (j = (0 : Int))) (PreH2 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (j < c)) (PreH4 : (1 <= r)) (PreH5 : (r <= 100)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (Pre r c grid_data)) (PreH9 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH10 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= c)) (PreH13 : ((0 : Int) <= segments)) (PreH14 : (segments <= j)) (PreH15 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH16 : (SegmentCountPrefix grid_data j segments)) ,
+  (intArray.full ( &( "occupied" ) ) 100 occupied_data)
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** (charArray2.mixed_full grid r 105 grid_mem)
+|--
+  “ ((segments + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= (segments + 1)) ”
+
+noncomputable def solver_safety_wit_17 : Prop :=
+  forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
+forall (PreH1 : (j = (0 : Int))) (PreH2 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (j < c)) (PreH4 : (1 <= r)) (PreH5 : (r <= 100)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (Pre r c grid_data)) (PreH9 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH10 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= c)) (PreH13 : ((0 : Int) <= segments)) (PreH14 : (segments <= j)) (PreH15 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH16 : (SegmentCountPrefix grid_data j segments)) ,
+  (intArray.full ( &( "occupied" ) ) 100 occupied_data)
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** (charArray2.mixed_full grid r 105 grid_mem)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_18 : Prop :=
+  forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
+forall (PreH1 : ((Znth (j - 1) occupied_data (0 : Int)) = (0 : Int))) (PreH2 : (j ≠ (0 : Int))) (PreH3 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (j < c)) (PreH5 : (1 <= r)) (PreH6 : (r <= 100)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (Pre r c grid_data)) (PreH10 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH11 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= c)) (PreH14 : ((0 : Int) <= segments)) (PreH15 : (segments <= j)) (PreH16 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH17 : (SegmentCountPrefix grid_data j segments)) ,
+  (intArray.full ( &( "occupied" ) ) 100 occupied_data)
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "j" ) )) # Int |-> (j))
   ** ((( &( "segments" ) )) # Int |-> ((segments + 1)))
   ** (charArray2.mixed_full grid r 105 grid_mem)
 |--
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
+forall (PreH1 : ((Znth (j - 1) occupied_data (0 : Int)) = (0 : Int))) (PreH2 : (j ≠ (0 : Int))) (PreH3 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (j < c)) (PreH5 : (1 <= r)) (PreH6 : (r <= 100)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (Pre r c grid_data)) (PreH10 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH11 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= c)) (PreH14 : ((0 : Int) <= segments)) (PreH15 : (segments <= j)) (PreH16 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH17 : (SegmentCountPrefix grid_data j segments)) ,
+  (intArray.full ( &( "occupied" ) ) 100 occupied_data)
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "segments" ) )) # Int |-> ((segments + 1)))
+  ** (charArray2.mixed_full grid r 105 grid_mem)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
 forall (PreH1 : (j = (0 : Int))) (PreH2 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (j < c)) (PreH4 : (1 <= r)) (PreH5 : (r <= 100)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (Pre r c grid_data)) (PreH9 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH10 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= c)) (PreH13 : ((0 : Int) <= segments)) (PreH14 : (segments <= j)) (PreH15 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH16 : (SegmentCountPrefix grid_data j segments)) ,
   (intArray.full ( &( "occupied" ) ) 100 occupied_data)
@@ -296,7 +365,21 @@ forall (PreH1 : (j = (0 : Int))) (PreH2 : ((Znth j occupied_data (0 : Int)) ≠ 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
+forall (PreH1 : (j = (0 : Int))) (PreH2 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (j < c)) (PreH4 : (1 <= r)) (PreH5 : (r <= 100)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (Pre r c grid_data)) (PreH9 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH10 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= c)) (PreH13 : ((0 : Int) <= segments)) (PreH14 : (segments <= j)) (PreH15 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH16 : (SegmentCountPrefix grid_data j segments)) ,
+  (intArray.full ( &( "occupied" ) ) 100 occupied_data)
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "segments" ) )) # Int |-> ((segments + 1)))
+  ** (charArray2.mixed_full grid r 105 grid_mem)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
 forall (PreH1 : ((Znth j occupied_data (0 : Int)) = (0 : Int))) (PreH2 : (j < c)) (PreH3 : (1 <= r)) (PreH4 : (r <= 100)) (PreH5 : (1 <= c)) (PreH6 : (c <= 100)) (PreH7 : (Pre r c grid_data)) (PreH8 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= c)) (PreH12 : ((0 : Int) <= segments)) (PreH13 : (segments <= j)) (PreH14 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH15 : (SegmentCountPrefix grid_data j segments)) ,
   (intArray.full ( &( "occupied" ) ) 100 occupied_data)
@@ -310,7 +393,21 @@ forall (PreH1 : ((Znth j occupied_data (0 : Int)) = (0 : Int))) (PreH2 : (j < c)
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
+  forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
+forall (PreH1 : ((Znth j occupied_data (0 : Int)) = (0 : Int))) (PreH2 : (j < c)) (PreH3 : (1 <= r)) (PreH4 : (r <= 100)) (PreH5 : (1 <= c)) (PreH6 : (c <= 100)) (PreH7 : (Pre r c grid_data)) (PreH8 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= c)) (PreH12 : ((0 : Int) <= segments)) (PreH13 : (segments <= j)) (PreH14 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH15 : (SegmentCountPrefix grid_data j segments)) ,
+  (intArray.full ( &( "occupied" ) ) 100 occupied_data)
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** (charArray2.mixed_full grid r 105 grid_mem)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
 forall (PreH1 : ((Znth (j - 1) occupied_data (0 : Int)) ≠ (0 : Int))) (PreH2 : (j ≠ (0 : Int))) (PreH3 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (j < c)) (PreH5 : (1 <= r)) (PreH6 : (r <= 100)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (Pre r c grid_data)) (PreH10 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH11 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= c)) (PreH14 : ((0 : Int) <= segments)) (PreH15 : (segments <= j)) (PreH16 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH17 : (SegmentCountPrefix grid_data j segments)) ,
   (intArray.full ( &( "occupied" ) ) 100 occupied_data)
@@ -323,6 +420,20 @@ forall (PreH1 : ((Znth (j - 1) occupied_data (0 : Int)) ≠ (0 : Int))) (PreH2 :
 |--
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
+
+noncomputable def solver_safety_wit_25 : Prop :=
+  forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
+forall (PreH1 : ((Znth (j - 1) occupied_data (0 : Int)) ≠ (0 : Int))) (PreH2 : (j ≠ (0 : Int))) (PreH3 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (j < c)) (PreH5 : (1 <= r)) (PreH6 : (r <= 100)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (Pre r c grid_data)) (PreH10 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH11 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= c)) (PreH14 : ((0 : Int) <= segments)) (PreH15 : (segments <= j)) (PreH16 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH17 : (SegmentCountPrefix grid_data j segments)) ,
+  (intArray.full ( &( "occupied" ) ) 100 occupied_data)
+  ** ((( &( "grid" ) )) # Ptr |-> (grid))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "segments" ) )) # Int |-> (segments))
+  ** (charArray2.mixed_full grid r 105 grid_mem)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -1059,6 +1170,14 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_safety_wit_17 : solver_safety_wit_17
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
+  proof_of_solver_safety_wit_23 : solver_safety_wit_23
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25
   proof_of_solver_entail_wit_6 : solver_entail_wit_6
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2

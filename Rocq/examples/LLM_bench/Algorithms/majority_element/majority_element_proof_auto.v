@@ -46,6 +46,15 @@ Proof. Admitted.
 Lemma proof_of_majorityElement_safety_wit_14 : majorityElement_safety_wit_14.
 Proof. Admitted.
 
+Lemma proof_of_majorityElement_safety_wit_15 : majorityElement_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_majorityElement_safety_wit_16 : majorityElement_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_majorityElement_safety_wit_17 : majorityElement_safety_wit_17.
+Proof. Admitted.
+
 Lemma proof_of_majorityElement_partial_solve_wit_1 : majorityElement_partial_solve_wit_1.
 Proof. Admitted.
 

@@ -76,25 +76,25 @@ Proof. Admitted.
 Lemma proof_of_energyNecklace_safety_wit_24 : energyNecklace_safety_wit_24.
 Proof. Admitted.
 
+Lemma proof_of_energyNecklace_safety_wit_25 : energyNecklace_safety_wit_25.
+Proof. Admitted.
+
 Lemma proof_of_energyNecklace_safety_wit_26 : energyNecklace_safety_wit_26.
 Proof. Admitted.
 
-Lemma proof_of_energyNecklace_safety_wit_28 : energyNecklace_safety_wit_28.
+Lemma proof_of_energyNecklace_safety_wit_27 : energyNecklace_safety_wit_27.
 Proof. Admitted.
 
 Lemma proof_of_energyNecklace_safety_wit_29 : energyNecklace_safety_wit_29.
 Proof. Admitted.
 
-Lemma proof_of_energyNecklace_safety_wit_30 : energyNecklace_safety_wit_30.
+Lemma proof_of_energyNecklace_safety_wit_31 : energyNecklace_safety_wit_31.
+Proof. Admitted.
+
+Lemma proof_of_energyNecklace_safety_wit_32 : energyNecklace_safety_wit_32.
 Proof. Admitted.
 
 Lemma proof_of_energyNecklace_safety_wit_33 : energyNecklace_safety_wit_33.
-Proof. Admitted.
-
-Lemma proof_of_energyNecklace_safety_wit_34 : energyNecklace_safety_wit_34.
-Proof. Admitted.
-
-Lemma proof_of_energyNecklace_safety_wit_35 : energyNecklace_safety_wit_35.
 Proof. Admitted.
 
 Lemma proof_of_energyNecklace_safety_wit_36 : energyNecklace_safety_wit_36.
@@ -125,6 +125,27 @@ Lemma proof_of_energyNecklace_safety_wit_44 : energyNecklace_safety_wit_44.
 Proof. Admitted.
 
 Lemma proof_of_energyNecklace_safety_wit_45 : energyNecklace_safety_wit_45.
+Proof. Admitted.
+
+Lemma proof_of_energyNecklace_safety_wit_46 : energyNecklace_safety_wit_46.
+Proof. Admitted.
+
+Lemma proof_of_energyNecklace_safety_wit_47 : energyNecklace_safety_wit_47.
+Proof. Admitted.
+
+Lemma proof_of_energyNecklace_safety_wit_48 : energyNecklace_safety_wit_48.
+Proof. Admitted.
+
+Lemma proof_of_energyNecklace_safety_wit_49 : energyNecklace_safety_wit_49.
+Proof. Admitted.
+
+Lemma proof_of_energyNecklace_safety_wit_50 : energyNecklace_safety_wit_50.
+Proof. Admitted.
+
+Lemma proof_of_energyNecklace_safety_wit_51 : energyNecklace_safety_wit_51.
+Proof. Admitted.
+
+Lemma proof_of_energyNecklace_safety_wit_52 : energyNecklace_safety_wit_52.
 Proof. Admitted.
 
 Lemma proof_of_energyNecklace_entail_wit_13 : energyNecklace_entail_wit_13.

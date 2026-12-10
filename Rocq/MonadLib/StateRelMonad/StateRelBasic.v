@@ -1,7 +1,6 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Classes.Morphisms.
-Require Import Lia.
+From Stdlib Require Import ZArith Bool.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import Lia.
 Require Import SetsClass.SetsClass.
 From MonadLib Require Export Monad.
 Import SetsNotation.

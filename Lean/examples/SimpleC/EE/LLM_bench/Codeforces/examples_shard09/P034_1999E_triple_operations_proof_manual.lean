@@ -118,147 +118,147 @@ theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
   have he:Znth i (fvs++[Znth (Z.quot i 3) fvs 0+1]) 0=Znth (Z.quot i 3) fvs 0+1 := by rw[←hl];exact Wood.append_last _ _ _
   constructor <;> change _≤_ <;> simp only[Int.sub_zero,he] <;> omega
 
-private noncomputable def canonical_solver_safety_wit_17 : Prop :=
-(
-forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
-forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
-  (naive_C_Rules.Int64Array.full ( &( "pre" ) ) 200005 pres)
-  ** (naive_C_Rules.IntArray.full l q ls)
-  ** (naive_C_Rules.IntArray.full r q rs)
-  ** (naive_C_Rules.IntArray.full ( &( "fv" ) ) 200005 fvs)
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "l" ) )) # Ptr |-> (l))
-  ** ((( &( "r" ) )) # Ptr |-> (r))
-  ** ((( &( "out" ) )) # Ptr |-> (out))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (naive_C_Rules.Int64Array.seg out (0 : Int) i outs)
-  ** (naive_C_Rules.Int64Array.undef_seg out i q)
-|--
-  “ (((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) + ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int)))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) + ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int))))) ”
-) ∨
-(
-forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
-forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
-  (naive_C_Rules.Int64Array.full ( &( "pre" ) ) 200005 pres)
-  ** (naive_C_Rules.IntArray.full l q ls)
-  ** (naive_C_Rules.IntArray.full r q rs)
-  ** (naive_C_Rules.IntArray.full ( &( "fv" ) ) 200005 fvs)
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "l" ) )) # Ptr |-> (l))
-  ** ((( &( "r" ) )) # Ptr |-> (r))
-  ** ((( &( "out" ) )) # Ptr |-> (out))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (naive_C_Rules.Int64Array.seg out (0 : Int) i outs)
-  ** (naive_C_Rules.Int64Array.undef_seg out i q)
-|--
-  “ (((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) + ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int)))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) + ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int))))) ”
-)
-
-theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_goal.solver_safety_wit_17 := by
-  change canonical_solver_safety_wit_17
-  unfold canonical_solver_safety_wit_17
-  right
-  intro ls rs q l r out fvs pres outs i H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
-  intro state hh
-  have hquery:=H6 i ⟨H7,H1⟩
-  have hf:=H9.2.2.2.2.2.1 (Znth i ls 0) (by omega)
-  have hl:=H9.2.2.2.2.2.2.1 (Znth i ls 0) (by omega)
-  have hr:=H9.2.2.2.2.2.2.1 (Znth i rs 0) (by omega)
-  constructor <;> change _≤_ <;> omega
-
-private noncomputable def canonical_solver_safety_wit_18 : Prop :=
-(
-forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
-forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
-  (naive_C_Rules.Int64Array.full ( &( "pre" ) ) 200005 pres)
-  ** (naive_C_Rules.IntArray.full l q ls)
-  ** (naive_C_Rules.IntArray.full r q rs)
-  ** (naive_C_Rules.IntArray.full ( &( "fv" ) ) 200005 fvs)
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "l" ) )) # Ptr |-> (l))
-  ** ((( &( "r" ) )) # Ptr |-> (r))
-  ** ((( &( "out" ) )) # Ptr |-> (out))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (naive_C_Rules.Int64Array.seg out (0 : Int) i outs)
-  ** (naive_C_Rules.Int64Array.undef_seg out i q)
-|--
-  “ (((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int)))) ”
-) ∨
-(
-forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
-forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
-  (naive_C_Rules.Int64Array.full ( &( "pre" ) ) 200005 pres)
-  ** (naive_C_Rules.IntArray.full l q ls)
-  ** (naive_C_Rules.IntArray.full r q rs)
-  ** (naive_C_Rules.IntArray.full ( &( "fv" ) ) 200005 fvs)
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "l" ) )) # Ptr |-> (l))
-  ** ((( &( "r" ) )) # Ptr |-> (r))
-  ** ((( &( "out" ) )) # Ptr |-> (out))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** (naive_C_Rules.Int64Array.seg out (0 : Int) i outs)
-  ** (naive_C_Rules.Int64Array.undef_seg out i q)
-|--
-  “ (((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int)))) ”
-)
-
-theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_goal.solver_safety_wit_18 := by
-  change canonical_solver_safety_wit_18
-  unfold canonical_solver_safety_wit_18
-  right
-  intro ls rs q l r out fvs pres outs i H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
-  intro state hh
-  have hquery:=H6 i ⟨H7,H1⟩
-  have hf:=H9.2.2.2.2.2.1 (Znth i ls 0) (by omega)
-  have hl:=H9.2.2.2.2.2.2.1 (Znth i ls 0) (by omega)
-  have hr:=H9.2.2.2.2.2.2.1 (Znth i rs 0) (by omega)
-  constructor <;> change _≤_ <;> omega
-
 private noncomputable def canonical_solver_safety_wit_19 : Prop :=
 (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
-  (naive_C_Rules.IntArray.full ( &( "fv" ) ) 200005 fvs)
+  (naive_C_Rules.Int64Array.full ( &( "pre" ) ) 200005 pres)
   ** (naive_C_Rules.IntArray.full l q ls)
+  ** (naive_C_Rules.IntArray.full r q rs)
+  ** (naive_C_Rules.IntArray.full ( &( "fv" ) ) 200005 fvs)
   ** ((( &( "q" ) )) # Int |-> (q))
   ** ((( &( "l" ) )) # Ptr |-> (l))
   ** ((( &( "r" ) )) # Ptr |-> (r))
   ** ((( &( "out" ) )) # Ptr |-> (out))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** (naive_C_Rules.IntArray.full r q rs)
   ** (naive_C_Rules.Int64Array.seg out (0 : Int) i outs)
   ** (naive_C_Rules.Int64Array.undef_seg out i q)
-  ** (naive_C_Rules.Int64Array.full ( &( "pre" ) ) 200005 pres)
 |--
-  “ ((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int)))) ”
+  “ (((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) + ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int)))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) + ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int))))) ”
 ) ∨
 (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
-  (naive_C_Rules.IntArray.full ( &( "fv" ) ) 200005 fvs)
+  (naive_C_Rules.Int64Array.full ( &( "pre" ) ) 200005 pres)
   ** (naive_C_Rules.IntArray.full l q ls)
+  ** (naive_C_Rules.IntArray.full r q rs)
+  ** (naive_C_Rules.IntArray.full ( &( "fv" ) ) 200005 fvs)
   ** ((( &( "q" ) )) # Int |-> (q))
   ** ((( &( "l" ) )) # Ptr |-> (l))
   ** ((( &( "r" ) )) # Ptr |-> (r))
   ** ((( &( "out" ) )) # Ptr |-> (out))
   ** ((( &( "i" ) )) # Int |-> (i))
-  ** (naive_C_Rules.IntArray.full r q rs)
   ** (naive_C_Rules.Int64Array.seg out (0 : Int) i outs)
   ** (naive_C_Rules.Int64Array.undef_seg out i q)
-  ** (naive_C_Rules.Int64Array.full ( &( "pre" ) ) 200005 pres)
 |--
-  “ ((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) <= 9223372036854775807) ” &&
-  “ ((-9223372036854775808) <= (2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int)))) ”
+  “ (((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) + ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int)))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) + ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int))))) ”
 )
 
 theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_goal.solver_safety_wit_19 := by
   change canonical_solver_safety_wit_19
   unfold canonical_solver_safety_wit_19
+  right
+  intro ls rs q l r out fvs pres outs i H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
+  intro state hh
+  have hquery:=H6 i ⟨H7,H1⟩
+  have hf:=H9.2.2.2.2.2.1 (Znth i ls 0) (by omega)
+  have hl:=H9.2.2.2.2.2.2.1 (Znth i ls 0) (by omega)
+  have hr:=H9.2.2.2.2.2.2.1 (Znth i rs 0) (by omega)
+  constructor <;> change _≤_ <;> omega
+
+private noncomputable def canonical_solver_safety_wit_20 : Prop :=
+(
+forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
+forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
+  (naive_C_Rules.Int64Array.full ( &( "pre" ) ) 200005 pres)
+  ** (naive_C_Rules.IntArray.full l q ls)
+  ** (naive_C_Rules.IntArray.full r q rs)
+  ** (naive_C_Rules.IntArray.full ( &( "fv" ) ) 200005 fvs)
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "l" ) )) # Ptr |-> (l))
+  ** ((( &( "r" ) )) # Ptr |-> (r))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (naive_C_Rules.Int64Array.seg out (0 : Int) i outs)
+  ** (naive_C_Rules.Int64Array.undef_seg out i q)
+|--
+  “ (((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int)))) ”
+) ∨
+(
+forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
+forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
+  (naive_C_Rules.Int64Array.full ( &( "pre" ) ) 200005 pres)
+  ** (naive_C_Rules.IntArray.full l q ls)
+  ** (naive_C_Rules.IntArray.full r q rs)
+  ** (naive_C_Rules.IntArray.full ( &( "fv" ) ) 200005 fvs)
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "l" ) )) # Ptr |-> (l))
+  ** ((( &( "r" ) )) # Ptr |-> (r))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (naive_C_Rules.Int64Array.seg out (0 : Int) i outs)
+  ** (naive_C_Rules.Int64Array.undef_seg out i q)
+|--
+  “ (((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= ((Znth (Znth i rs (0 : Int)) pres (0 : Int)) - (Znth (Znth i ls (0 : Int)) pres (0 : Int)))) ”
+)
+
+theorem proof_of_solver_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_goal.solver_safety_wit_20 := by
+  change canonical_solver_safety_wit_20
+  unfold canonical_solver_safety_wit_20
+  right
+  intro ls rs q l r out fvs pres outs i H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
+  intro state hh
+  have hquery:=H6 i ⟨H7,H1⟩
+  have hf:=H9.2.2.2.2.2.1 (Znth i ls 0) (by omega)
+  have hl:=H9.2.2.2.2.2.2.1 (Znth i ls 0) (by omega)
+  have hr:=H9.2.2.2.2.2.2.1 (Znth i rs 0) (by omega)
+  constructor <;> change _≤_ <;> omega
+
+private noncomputable def canonical_solver_safety_wit_21 : Prop :=
+(
+forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
+forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
+  (naive_C_Rules.IntArray.full ( &( "fv" ) ) 200005 fvs)
+  ** (naive_C_Rules.IntArray.full l q ls)
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "l" ) )) # Ptr |-> (l))
+  ** ((( &( "r" ) )) # Ptr |-> (r))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (naive_C_Rules.IntArray.full r q rs)
+  ** (naive_C_Rules.Int64Array.seg out (0 : Int) i outs)
+  ** (naive_C_Rules.Int64Array.undef_seg out i q)
+  ** (naive_C_Rules.Int64Array.full ( &( "pre" ) ) 200005 pres)
+|--
+  “ ((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int)))) ”
+) ∨
+(
+forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
+forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
+  (naive_C_Rules.IntArray.full ( &( "fv" ) ) 200005 fvs)
+  ** (naive_C_Rules.IntArray.full l q ls)
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "l" ) )) # Ptr |-> (l))
+  ** ((( &( "r" ) )) # Ptr |-> (r))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (naive_C_Rules.IntArray.full r q rs)
+  ** (naive_C_Rules.Int64Array.seg out (0 : Int) i outs)
+  ** (naive_C_Rules.Int64Array.undef_seg out i q)
+  ** (naive_C_Rules.Int64Array.full ( &( "pre" ) ) 200005 pres)
+|--
+  “ ((2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int))) <= 9223372036854775807) ” &&
+  “ ((-9223372036854775808) <= (2 * (Znth (Znth i ls (0 : Int)) fvs (0 : Int)))) ”
+)
+
+theorem proof_of_solver_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_goal.solver_safety_wit_21 := by
+  change canonical_solver_safety_wit_21
+  unfold canonical_solver_safety_wit_21
   right
   intro ls rs q l r out fvs pres outs i H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
   intro state hh

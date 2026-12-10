@@ -109,6 +109,20 @@ forall (PreH1 : (i < n)) (PreH2 : ( SimpleC.stdlib.string_lib.all_ascii  bytes))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def memcpy_safety_wit_3 : Prop :=
+  forall (bytes : (List Int)) (dest : Int) (src : Int) (n : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ( SimpleC.stdlib.string_lib.all_ascii  bytes)) (PreH3 : (((@Zlength Int) (bytes)) = n)) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) ,
+  (charArray.full dest (i + 1) (((@sublist Int) ((0 : Int)) (i) (bytes)) ++ ((Znth i bytes (0 : Int)) :: (@List.nil Int))))
+  ** (charArray.undef_seg dest (i + 1) n)
+  ** (charArray.full src n bytes)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "dest" ) )) # Ptr |-> (dest))
+  ** ((( &( "src" ) )) # Ptr |-> (src))
+  ** ((( &( "n" ) )) # Int |-> (n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def memcpy_entail_wit_1 : Prop :=
   (
 forall (bytes : (List Int)) (dest : Int) (src : Int) (n : Int) ,
@@ -276,6 +290,19 @@ forall (PreH1 : ((0 : Int) <= n0)) (PreH2 : (n0 < INT_MAX)) (PreH3 : ((0 : Int) 
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def memmove_safety_wit_4 : Prop :=
+  forall (memory : (List Int)) (base : Int) (source : Int) (destination : Int) (mode : Int) (dest0 : Int) (src0 : Int) (n0 : Int) (i : Int) (value : Int) ,
+forall (PreH1 : ((0 : Int) <= n0)) (PreH2 : (n0 < INT_MAX)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n0)) (PreH5 : (mode = 1)) (PreH6 : ( SimpleC.stdlib.string_lib.all_ascii  memory)) (PreH7 : ((0 : Int) <= destination)) (PreH8 : (destination < source)) (PreH9 : ((source + n0) <= ((@Zlength Int) (memory)))) (PreH10 : ((destination + n0) <= ((@Zlength Int) (memory)))) (PreH11 : (src0 = (base + source))) (PreH12 : (dest0 = (base + destination))) (PreH13 : (value = ((@Znth Int) ((source + i)) (memory) ((0 : Int))))) ,
+  (charArray.seg dest0 (-destination) (((@Zlength Int) (memory)) - destination) ((@replace_Znth Int) ((i - (-destination))) ((signed_last_nbits (value) (8))) (( SimpleC.stdlib.string_lib.memmove_content  (memory) (source) (destination) (i)))))
+  ** ((( &( "dest" ) )) # Ptr |-> (dest0))
+  ** ((( &( "src" ) )) # Ptr |-> (src0))
+  ** ((( &( "n" ) )) # Int |-> (n0))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "value" ) )) # Int |-> (value))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def memmove_safety_wit_5 : Prop :=
   forall (bytes : (List Int)) (mode : Int) (dest0 : Int) (src0 : Int) (n0 : Int) (i : Int) (value : Int) ,
 forall (PreH1 : ((0 : Int) <= n0)) (PreH2 : (n0 < INT_MAX)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n0)) (PreH5 : (mode = (0 : Int))) (PreH6 : ( SimpleC.stdlib.string_lib.all_ascii  bytes)) (PreH7 : (((@Zlength Int) (bytes)) = n0)) (PreH8 : (value = ((@Znth Int) (i) (bytes) ((0 : Int))))) ,
   (charArray.full dest0 (i + 1) (((@sublist Int) ((0 : Int)) (i) (bytes)) ++ ((signed_last_nbits (value) (8)) :: (@List.nil Int))))
@@ -290,7 +317,22 @@ forall (PreH1 : ((0 : Int) <= n0)) (PreH2 : (n0 < INT_MAX)) (PreH3 : ((0 : Int) 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def memmove_safety_wit_5 : Prop :=
+noncomputable def memmove_safety_wit_6 : Prop :=
+  forall (bytes : (List Int)) (mode : Int) (dest0 : Int) (src0 : Int) (n0 : Int) (i : Int) (value : Int) ,
+forall (PreH1 : ((0 : Int) <= n0)) (PreH2 : (n0 < INT_MAX)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n0)) (PreH5 : (mode = (0 : Int))) (PreH6 : ( SimpleC.stdlib.string_lib.all_ascii  bytes)) (PreH7 : (((@Zlength Int) (bytes)) = n0)) (PreH8 : (value = ((@Znth Int) (i) (bytes) ((0 : Int))))) ,
+  (charArray.full dest0 (i + 1) (((@sublist Int) ((0 : Int)) (i) (bytes)) ++ ((signed_last_nbits (value) (8)) :: (@List.nil Int))))
+  ** (charArray.undef_seg dest0 (i + 1) n0)
+  ** ((( &( "dest" ) )) # Ptr |-> (dest0))
+  ** ((( &( "src" ) )) # Ptr |-> (src0))
+  ** ((( &( "n" ) )) # Int |-> (n0))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "value" ) )) # Int |-> (value))
+  ** (charArray.full src0 n0 bytes)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def memmove_safety_wit_7 : Prop :=
   forall (memory : (List Int)) (base : Int) (source : Int) (destination : Int) (mode : Int) (dest0 : Int) (src0 : Int) (n0 : Int) (i : Int) ,
 forall (PreH1 : ((0 : Int) <= n0)) (PreH2 : (n0 < INT_MAX)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n0)) (PreH5 : (mode = 1)) (PreH6 : ( SimpleC.stdlib.string_lib.all_ascii  memory)) (PreH7 : ((0 : Int) <= source)) (PreH8 : (source <= destination)) (PreH9 : ((source + n0) <= ((@Zlength Int) (memory)))) (PreH10 : ((destination + n0) <= ((@Zlength Int) (memory)))) (PreH11 : (src0 = (base + source))) (PreH12 : (dest0 = (base + destination))) ,
   ((( &( "dest" ) )) # Ptr |-> (dest0))
@@ -302,7 +344,7 @@ forall (PreH1 : ((0 : Int) <= n0)) (PreH2 : (n0 < INT_MAX)) (PreH3 : ((0 : Int) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def memmove_safety_wit_6 : Prop :=
+noncomputable def memmove_safety_wit_8 : Prop :=
   forall (bytes : (List Int)) (mode : Int) (dest0 : Int) (src0 : Int) (n0 : Int) (i : Int) ,
 forall (PreH1 : ((0 : Int) <= n0)) (PreH2 : (n0 < INT_MAX)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n0)) (PreH5 : (mode = (0 : Int))) (PreH6 : ( SimpleC.stdlib.string_lib.all_ascii  bytes)) (PreH7 : (((@Zlength Int) (bytes)) = n0)) ,
   ((( &( "dest" ) )) # Ptr |-> (dest0))
@@ -316,7 +358,7 @@ forall (PreH1 : ((0 : Int) <= n0)) (PreH2 : (n0 < INT_MAX)) (PreH3 : ((0 : Int) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def memmove_safety_wit_7 : Prop :=
+noncomputable def memmove_safety_wit_9 : Prop :=
   forall (memory : (List Int)) (base : Int) (source : Int) (destination : Int) (mode : Int) (dest0 : Int) (src0 : Int) (n0 : Int) (i : Int) ,
 forall (PreH1 : (i > (0 : Int))) (PreH2 : ((0 : Int) <= n0)) (PreH3 : (n0 < INT_MAX)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n0)) (PreH6 : (mode = 1)) (PreH7 : ( SimpleC.stdlib.string_lib.all_ascii  memory)) (PreH8 : ((0 : Int) <= source)) (PreH9 : (source <= destination)) (PreH10 : ((source + n0) <= ((@Zlength Int) (memory)))) (PreH11 : ((destination + n0) <= ((@Zlength Int) (memory)))) (PreH12 : (src0 = (base + source))) (PreH13 : (dest0 = (base + destination))) ,
   ((( &( "dest" ) )) # Ptr |-> (dest0))
@@ -328,7 +370,19 @@ forall (PreH1 : (i > (0 : Int))) (PreH2 : ((0 : Int) <= n0)) (PreH3 : (n0 < INT_
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def memmove_safety_wit_8 : Prop :=
+noncomputable def memmove_safety_wit_10 : Prop :=
+  forall (memory : (List Int)) (base : Int) (source : Int) (destination : Int) (mode : Int) (dest0 : Int) (src0 : Int) (n0 : Int) (i : Int) ,
+forall (PreH1 : (i > (0 : Int))) (PreH2 : ((0 : Int) <= n0)) (PreH3 : (n0 < INT_MAX)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n0)) (PreH6 : (mode = 1)) (PreH7 : ( SimpleC.stdlib.string_lib.all_ascii  memory)) (PreH8 : ((0 : Int) <= source)) (PreH9 : (source <= destination)) (PreH10 : ((source + n0) <= ((@Zlength Int) (memory)))) (PreH11 : ((destination + n0) <= ((@Zlength Int) (memory)))) (PreH12 : (src0 = (base + source))) (PreH13 : (dest0 = (base + destination))) ,
+  ((( &( "dest" ) )) # Ptr |-> (dest0))
+  ** ((( &( "src" ) )) # Ptr |-> (src0))
+  ** ((( &( "n" ) )) # Int |-> (n0))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray.seg src0 (-source) (((@Zlength Int) (memory)) - source) ( SimpleC.stdlib.string_lib.memmove_content  (memory) ((source + i)) ((destination + i)) ((n0 - i))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def memmove_safety_wit_11 : Prop :=
   forall (bytes : (List Int)) (mode : Int) (dest0 : Int) (src0 : Int) (n0 : Int) (i : Int) ,
 forall (PreH1 : (i > (0 : Int))) (PreH2 : ((0 : Int) <= n0)) (PreH3 : (n0 < INT_MAX)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n0)) (PreH6 : (mode = (0 : Int))) (PreH7 : ( SimpleC.stdlib.string_lib.all_ascii  bytes)) (PreH8 : (((@Zlength Int) (bytes)) = n0)) ,
   ((( &( "dest" ) )) # Ptr |-> (dest0))
@@ -341,6 +395,20 @@ forall (PreH1 : (i > (0 : Int))) (PreH2 : ((0 : Int) <= n0)) (PreH3 : (n0 < INT_
 |--
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
+
+noncomputable def memmove_safety_wit_12 : Prop :=
+  forall (bytes : (List Int)) (mode : Int) (dest0 : Int) (src0 : Int) (n0 : Int) (i : Int) ,
+forall (PreH1 : (i > (0 : Int))) (PreH2 : ((0 : Int) <= n0)) (PreH3 : (n0 < INT_MAX)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n0)) (PreH6 : (mode = (0 : Int))) (PreH7 : ( SimpleC.stdlib.string_lib.all_ascii  bytes)) (PreH8 : (((@Zlength Int) (bytes)) = n0)) ,
+  ((( &( "dest" ) )) # Ptr |-> (dest0))
+  ** ((( &( "src" ) )) # Ptr |-> (src0))
+  ** ((( &( "n" ) )) # Int |-> (n0))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray.undef_seg dest0 (0 : Int) i)
+  ** (charArray.full (dest0 + (i * sizeof(CHAR))) (n0 - i) ((@sublist Int) (i) (n0) (bytes)))
+  ** (charArray.full src0 n0 bytes)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def memmove_entail_wit_1_1 : Prop :=
   (
@@ -1105,6 +1173,19 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n < INT_MAX)) (Pre
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def memset_safety_wit_3 : Prop :=
+  forall (s : Int) (c : Int) (n : Int) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : ((0 : Int) <= c)) (PreH5 : (c <= 127)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) ,
+  (charArray.full s (i + 1) (((@repeat_Z Int) (c) (i)) ++ (c :: (@List.nil Int))))
+  ** (charArray.undef_seg s (i + 1) n)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "n" ) )) # Int |-> (n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def memset_entail_wit_1 : Prop :=
   (
 forall (s : Int) (c : Int) (n : Int) ,
@@ -1210,6 +1291,7 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n < INT_MAX)) (Pre
 structure VC_Correct : Type where
   proof_of_memcpy_safety_wit_1 : memcpy_safety_wit_1
   proof_of_memcpy_safety_wit_2 : memcpy_safety_wit_2
+  proof_of_memcpy_safety_wit_3 : memcpy_safety_wit_3
   proof_of_memcpy_partial_solve_wit_1 : memcpy_partial_solve_wit_1
   proof_of_memcpy_partial_solve_wit_2 : memcpy_partial_solve_wit_2
   proof_of_memmove_safety_wit_1 : memmove_safety_wit_1
@@ -1220,6 +1302,10 @@ structure VC_Correct : Type where
   proof_of_memmove_safety_wit_6 : memmove_safety_wit_6
   proof_of_memmove_safety_wit_7 : memmove_safety_wit_7
   proof_of_memmove_safety_wit_8 : memmove_safety_wit_8
+  proof_of_memmove_safety_wit_9 : memmove_safety_wit_9
+  proof_of_memmove_safety_wit_10 : memmove_safety_wit_10
+  proof_of_memmove_safety_wit_11 : memmove_safety_wit_11
+  proof_of_memmove_safety_wit_12 : memmove_safety_wit_12
   proof_of_memmove_entail_wit_2_2 : memmove_entail_wit_2_2
   proof_of_memmove_partial_solve_wit_1 : memmove_partial_solve_wit_1
   proof_of_memmove_partial_solve_wit_2 : memmove_partial_solve_wit_2
@@ -1231,6 +1317,7 @@ structure VC_Correct : Type where
   proof_of_memmove_partial_solve_wit_8 : memmove_partial_solve_wit_8
   proof_of_memset_safety_wit_1 : memset_safety_wit_1
   proof_of_memset_safety_wit_2 : memset_safety_wit_2
+  proof_of_memset_safety_wit_3 : memset_safety_wit_3
   proof_of_memset_partial_solve_wit_1 : memset_partial_solve_wit_1
   proof_of_memcpy_entail_wit_1 : memcpy_entail_wit_1
   proof_of_memcpy_entail_wit_2 : memcpy_entail_wit_2

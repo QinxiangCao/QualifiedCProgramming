@@ -1,7 +1,7 @@
 ; Converted from:
 ; - _CoqProject: -R Rocq/MaxMinLib MaxMinLib
-(coq.theory
+(rocq.theory
  (name MaxMinLib)
- (theories SetsClass))
+ (theories Stdlib SetsClass))
 
 (include_subdirs qualified)

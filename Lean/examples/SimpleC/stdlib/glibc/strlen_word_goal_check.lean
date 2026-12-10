@@ -1,0 +1,44 @@
+import SimpleC.stdlib.glibc.strlen_word_proof_auto
+import SimpleC.stdlib.glibc.strlen_word_proof_manual
+
+namespace SimpleC.stdlib.glibc.strlen_word_goal_check
+
+open SimpleC.stdlib.glibc.strlen_word_proof_auto
+open SimpleC.stdlib.glibc.strlen_word_proof_manual
+
+def VC_Correctness : SimpleC.stdlib.glibc.strlen_word_goal.VC_Correct where
+  proof_of_sl_first_zero_safety_wit_1 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_sl_first_zero_safety_wit_1
+  proof_of_sl_first_zero_safety_wit_2 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_sl_first_zero_safety_wit_2
+  proof_of_sl_first_zero_safety_wit_3 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_sl_first_zero_safety_wit_3
+  proof_of_sl_first_zero_safety_wit_4 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_sl_first_zero_safety_wit_4
+  proof_of_sl_first_zero_safety_wit_5 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_sl_first_zero_safety_wit_5
+  proof_of_sl_first_zero_safety_wit_6 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_sl_first_zero_safety_wit_6
+  proof_of_sl_first_zero_safety_wit_7 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_sl_first_zero_safety_wit_7
+  proof_of_sl_first_zero_safety_wit_8 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_sl_first_zero_safety_wit_8
+  proof_of_sl_first_zero_safety_wit_9 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_sl_first_zero_safety_wit_9
+  proof_of_sl_first_zero_safety_wit_10 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_sl_first_zero_safety_wit_10
+  proof_of_sl_first_zero_safety_wit_11 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_sl_first_zero_safety_wit_11
+  proof_of_sl_first_zero_safety_wit_12 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_sl_first_zero_safety_wit_12
+  proof_of_strlen_word_safety_wit_1 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_strlen_word_safety_wit_1
+  proof_of_strlen_word_safety_wit_2 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_strlen_word_safety_wit_2
+  proof_of_strlen_word_safety_wit_3 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_strlen_word_safety_wit_3
+  proof_of_strlen_word_safety_wit_4 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_strlen_word_safety_wit_4
+  proof_of_strlen_word_safety_wit_5 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_strlen_word_safety_wit_5
+  proof_of_strlen_word_safety_wit_6 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_strlen_word_safety_wit_6
+  proof_of_strlen_word_partial_solve_wit_1 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_strlen_word_partial_solve_wit_1
+  proof_of_strlen_word_partial_solve_wit_2 := SimpleC.stdlib.glibc.strlen_word_proof_auto.proof_of_strlen_word_partial_solve_wit_2
+  proof_of_sl_load_word_entail_wit_1 := SimpleC.stdlib.glibc.strlen_word_proof_manual.proof_of_sl_load_word_entail_wit_1
+  proof_of_sl_load_word_return_wit_1 := SimpleC.stdlib.glibc.strlen_word_proof_manual.proof_of_sl_load_word_return_wit_1
+  proof_of_sl_first_zero_entail_wit_1 := SimpleC.stdlib.glibc.strlen_word_proof_manual.proof_of_sl_first_zero_entail_wit_1
+  proof_of_sl_first_zero_entail_wit_2 := SimpleC.stdlib.glibc.strlen_word_proof_manual.proof_of_sl_first_zero_entail_wit_2
+  proof_of_sl_first_zero_entail_wit_3 := SimpleC.stdlib.glibc.strlen_word_proof_manual.proof_of_sl_first_zero_entail_wit_3
+  proof_of_sl_first_zero_entail_wit_4 := SimpleC.stdlib.glibc.strlen_word_proof_manual.proof_of_sl_first_zero_entail_wit_4
+  proof_of_sl_first_zero_return_wit_1 := SimpleC.stdlib.glibc.strlen_word_proof_manual.proof_of_sl_first_zero_return_wit_1
+  proof_of_sl_first_zero_return_wit_2 := SimpleC.stdlib.glibc.strlen_word_proof_manual.proof_of_sl_first_zero_return_wit_2
+  proof_of_strlen_word_entail_wit_1 := SimpleC.stdlib.glibc.strlen_word_proof_manual.proof_of_strlen_word_entail_wit_1
+  proof_of_strlen_word_entail_wit_2 := SimpleC.stdlib.glibc.strlen_word_proof_manual.proof_of_strlen_word_entail_wit_2
+  proof_of_strlen_word_return_wit_1 := SimpleC.stdlib.glibc.strlen_word_proof_manual.proof_of_strlen_word_return_wit_1
+  proof_of_strlen_word_partial_solve_wit_1_pure := SimpleC.stdlib.glibc.strlen_word_proof_manual.proof_of_strlen_word_partial_solve_wit_1_pure
+  proof_of_strlen_word_capacity_spec_entail_exact_spec := SimpleC.stdlib.glibc.strlen_word_proof_manual.proof_of_strlen_word_capacity_spec_entail_exact_spec
+
+end SimpleC.stdlib.glibc.strlen_word_goal_check

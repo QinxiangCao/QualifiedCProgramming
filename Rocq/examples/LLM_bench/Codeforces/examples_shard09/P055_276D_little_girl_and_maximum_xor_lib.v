@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -15,8 +13,7 @@ Definition HighestBitScan (l r x b : Z) : Prop :=
   x = Z.lxor l r /\
   forall k, b < k <= 63 -> Z.land (Z.shiftr x k) 1 = 0.
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.setoid_ring.Ring.
+From Stdlib Require Import Lia Ring.
 Lemma lxor_u64_bound__bit_scan_transitions :
   forall x y,
     0 <= x < 2 ^ 64 ->

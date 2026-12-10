@@ -53,14 +53,6 @@ Proof.
   split; intros k Hk; destruct (PreH8 k Hk); lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_3_split_goal_5 : solver_entail_wit_3_split_goal_5.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  intros k Hk.
-  apply PreH12.
-  lia.
-Qed.
 
 Lemma proof_of_solver_entail_wit_3_split_goal_spatial : solver_entail_wit_3_split_goal_spatial.
 Proof.
@@ -92,7 +84,7 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_3.
   - Goal_apply proof_of_solver_entail_wit_3_split_goal_4.
-  - Goal_apply proof_of_solver_entail_wit_3_split_goal_5.
+
 Qed.
 
 Lemma proof_of_solver_entail_wit_4_split_goal_1 : solver_entail_wit_4_split_goal_1.

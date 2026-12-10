@@ -2,9 +2,8 @@
     Tong University, CS263 2020 spring, developed by Xinyi Wan and Zimeng Huang.
     Qinxiang Cao editted this file and add more theorems to it later. *)
 
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.Classes.Equivalence.
-Require Import Coq.Classes.RelationPairs.
+From Corelib Require Import Morphisms Equivalence.
+From Stdlib Require Import RelationPairs.
 Require Import SetsClass.SetsDomain.
 Require Import FP.LiftConstructors.
 

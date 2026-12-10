@@ -1306,14 +1306,14 @@ private theorem nth_property (l : List Int) (P : Int → Prop) (h : Forall P l) 
   rw [List.getD_eq_getElem l 0 hn]
   exact List.getElem_mem hn
 
-theorem proof_of_maxAreaNLogN_safety_wit_12 : maxAreaNLogN_safety_wit_12 := by
+theorem proof_of_maxAreaNLogN_safety_wit_13 : maxAreaNLogN_safety_wit_13 := by
   right
   intro l height_pre heightSize_pre sorted_h sorted_i buffer_h buffer_i k minimumIndex maximumIndex maximumArea PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have hl := sorted_workspace_lookup__max_loop_setup l sorted_h sorted_i k PreH12 ⟨by omega,by omega⟩
   split_pures <;> dump_pre_spatial
   all_goals simp only [INT_MAX,INT_MIN]; omega
 
-theorem proof_of_maxAreaNLogN_safety_wit_13 : maxAreaNLogN_safety_wit_13 := by
+theorem proof_of_maxAreaNLogN_safety_wit_14 : maxAreaNLogN_safety_wit_14 := by
   right
   intro l height_pre heightSize_pre sorted_h sorted_i buffer_h buffer_i k minimumIndex maximumIndex maximumArea PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   have hl := sorted_workspace_lookup__max_loop_setup l sorted_h sorted_i k PreH12 ⟨by omega,by omega⟩

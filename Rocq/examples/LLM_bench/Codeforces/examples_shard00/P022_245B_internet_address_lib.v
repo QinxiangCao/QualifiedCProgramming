@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 
 Import ListNotations.
 Local Open Scope Z_scope.
@@ -24,7 +23,7 @@ Definition Pre (plain : list Z) : Prop :=
 Definition Spec (plain address : list Z) : Prop :=
   RestoredInternetAddress plain address.
 
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Psatz.
 Lemma Forall_firstn__final_semantic :
   forall (A : Type) (P : A -> Prop) (n : nat) (l : list A),
     Forall P l -> Forall P (firstn n l).

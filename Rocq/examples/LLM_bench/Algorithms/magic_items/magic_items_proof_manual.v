@@ -179,7 +179,7 @@ Proof.
   - Goal_apply proof_of_magic_items_safety_wit_11_split_goal_2.
 Qed. 
 
-Lemma proof_of_magic_items_safety_wit_21_split_goal_1 : magic_items_safety_wit_21_split_goal_1.
+Lemma proof_of_magic_items_safety_wit_24_split_goal_1 : magic_items_safety_wit_24_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: (
@@ -198,7 +198,7 @@ Proof.
   ).
 Qed.
 
-Lemma proof_of_magic_items_safety_wit_21_split_goal_2 : magic_items_safety_wit_21_split_goal_2.
+Lemma proof_of_magic_items_safety_wit_24_split_goal_2 : magic_items_safety_wit_24_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: (
@@ -217,56 +217,11 @@ Proof.
   ).
 Qed.
 
-Lemma proof_of_magic_items_safety_wit_21 : magic_items_safety_wit_21.
+Lemma proof_of_magic_items_safety_wit_24 : magic_items_safety_wit_24.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_magic_items_safety_wit_21_split_goal_1.
-  - Goal_apply proof_of_magic_items_safety_wit_21_split_goal_2.
-Qed. 
-
-Lemma proof_of_magic_items_safety_wit_22_split_goal_1 : magic_items_safety_wit_22_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: (
-  prop_apply_p (IntArray.full_Zlength a n al);
-  Intros_p Halen;
-  prop_apply_p (IntArray.full_Zlength b n bl);
-  Intros_p Hblen;
-  prop_apply_p (IntArray.full_Zlength ( &("dp") ) (k + 1) dl);
-  Intros_p Hdlen;
-  dump_pre_spatial;
-  pose proof (forall_Znth__dp_safety (Z.le 1) al i PreH15 ltac:(lia)) as Ha;
-  pose proof (forall2_Znth__dp_safety al bl i PreH16 ltac:(lia)) as Hab;
-  pose proof (forall_Znth__dp_safety (Z.ge 10000) bl i PreH17 ltac:(lia)) as Hb;
-  try change INT_MAX with 2147483647;
-  try change INT_MIN with (-2147483648); lia
-  ).
-Qed.
-
-Lemma proof_of_magic_items_safety_wit_22_split_goal_2 : magic_items_safety_wit_22_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: (
-  prop_apply_p (IntArray.full_Zlength a n al);
-  Intros_p Halen;
-  prop_apply_p (IntArray.full_Zlength b n bl);
-  Intros_p Hblen;
-  prop_apply_p (IntArray.full_Zlength ( &("dp") ) (k + 1) dl);
-  Intros_p Hdlen;
-  dump_pre_spatial;
-  pose proof (forall_Znth__dp_safety (Z.le 1) al i PreH15 ltac:(lia)) as Ha;
-  pose proof (forall2_Znth__dp_safety al bl i PreH16 ltac:(lia)) as Hab;
-  pose proof (forall_Znth__dp_safety (Z.ge 10000) bl i PreH17 ltac:(lia)) as Hb;
-  try change INT_MAX with 2147483647;
-  try change INT_MIN with (-2147483648); lia
-  ).
-Qed.
-
-Lemma proof_of_magic_items_safety_wit_22 : magic_items_safety_wit_22.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_magic_items_safety_wit_22_split_goal_1.
-  - Goal_apply proof_of_magic_items_safety_wit_22_split_goal_2.
+  - Goal_apply proof_of_magic_items_safety_wit_24_split_goal_1.
+  - Goal_apply proof_of_magic_items_safety_wit_24_split_goal_2.
 Qed. 
 
 Lemma proof_of_magic_items_safety_wit_25_split_goal_1 : magic_items_safety_wit_25_split_goal_1.
@@ -280,9 +235,9 @@ Proof.
   prop_apply_p (IntArray.full_Zlength ( &("dp") ) (k + 1) dl);
   Intros_p Hdlen;
   dump_pre_spatial;
-  pose proof (forall_Znth__dp_safety (Z.le 1) al i PreH20 ltac:(lia)) as Ha;
-  pose proof (forall2_Znth__dp_safety al bl i PreH21 ltac:(lia)) as Hab;
-  pose proof (forall_Znth__dp_safety (Z.ge 10000) bl i PreH22 ltac:(lia)) as Hb;
+  pose proof (forall_Znth__dp_safety (Z.le 1) al i PreH15 ltac:(lia)) as Ha;
+  pose proof (forall2_Znth__dp_safety al bl i PreH16 ltac:(lia)) as Hab;
+  pose proof (forall_Znth__dp_safety (Z.ge 10000) bl i PreH17 ltac:(lia)) as Hb;
   try change INT_MAX with 2147483647;
   try change INT_MIN with (-2147483648); lia
   ).
@@ -299,9 +254,9 @@ Proof.
   prop_apply_p (IntArray.full_Zlength ( &("dp") ) (k + 1) dl);
   Intros_p Hdlen;
   dump_pre_spatial;
-  pose proof (forall_Znth__dp_safety (Z.le 1) al i PreH20 ltac:(lia)) as Ha;
-  pose proof (forall2_Znth__dp_safety al bl i PreH21 ltac:(lia)) as Hab;
-  pose proof (forall_Znth__dp_safety (Z.ge 10000) bl i PreH22 ltac:(lia)) as Hb;
+  pose proof (forall_Znth__dp_safety (Z.le 1) al i PreH15 ltac:(lia)) as Ha;
+  pose proof (forall2_Znth__dp_safety al bl i PreH16 ltac:(lia)) as Hab;
+  pose proof (forall_Znth__dp_safety (Z.ge 10000) bl i PreH17 ltac:(lia)) as Hb;
   try change INT_MAX with 2147483647;
   try change INT_MIN with (-2147483648); lia
   ).
@@ -325,11 +280,9 @@ Proof.
   prop_apply_p (IntArray.full_Zlength ( &("dp") ) (k + 1) dl);
   Intros_p Hdlen;
   dump_pre_spatial;
-  pose proof (forall_Znth__dp_safety (Z.le 1) al i PreH21 ltac:(lia)) as Ha;
-  pose proof (forall2_Znth__dp_safety al bl i PreH22 ltac:(lia)) as Hab;
-  pose proof (forall_Znth__dp_safety (Z.ge 10000) bl i PreH23 ltac:(lia)) as Hb;
-  pose proof (forall_Znth__dp_safety (Z.le 0) dl 0 PreH24 ltac:(lia)) as Hdlo;
-  pose proof (forall_Znth__dp_safety (Z.ge 10000001) dl 0 PreH25 ltac:(lia)) as Hdhi;
+  pose proof (forall_Znth__dp_safety (Z.le 1) al i PreH20 ltac:(lia)) as Ha;
+  pose proof (forall2_Znth__dp_safety al bl i PreH21 ltac:(lia)) as Hab;
+  pose proof (forall_Znth__dp_safety (Z.ge 10000) bl i PreH22 ltac:(lia)) as Hb;
   try change INT_MAX with 2147483647;
   try change INT_MIN with (-2147483648); lia
   ).
@@ -346,11 +299,9 @@ Proof.
   prop_apply_p (IntArray.full_Zlength ( &("dp") ) (k + 1) dl);
   Intros_p Hdlen;
   dump_pre_spatial;
-  pose proof (forall_Znth__dp_safety (Z.le 1) al i PreH21 ltac:(lia)) as Ha;
-  pose proof (forall2_Znth__dp_safety al bl i PreH22 ltac:(lia)) as Hab;
-  pose proof (forall_Znth__dp_safety (Z.ge 10000) bl i PreH23 ltac:(lia)) as Hb;
-  pose proof (forall_Znth__dp_safety (Z.le 0) dl 0 PreH24 ltac:(lia)) as Hdlo;
-  pose proof (forall_Znth__dp_safety (Z.ge 10000001) dl 0 PreH25 ltac:(lia)) as Hdhi;
+  pose proof (forall_Znth__dp_safety (Z.le 1) al i PreH20 ltac:(lia)) as Ha;
+  pose proof (forall2_Znth__dp_safety al bl i PreH21 ltac:(lia)) as Hab;
+  pose proof (forall_Znth__dp_safety (Z.ge 10000) bl i PreH22 ltac:(lia)) as Hb;
   try change INT_MAX with 2147483647;
   try change INT_MIN with (-2147483648); lia
   ).
@@ -363,7 +314,7 @@ Proof.
   - Goal_apply proof_of_magic_items_safety_wit_28_split_goal_2.
 Qed. 
 
-Lemma proof_of_magic_items_safety_wit_29_split_goal_1 : magic_items_safety_wit_29_split_goal_1.
+Lemma proof_of_magic_items_safety_wit_31_split_goal_1 : magic_items_safety_wit_31_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: (
@@ -377,14 +328,14 @@ Proof.
   pose proof (forall_Znth__dp_safety (Z.le 1) al i PreH21 ltac:(lia)) as Ha;
   pose proof (forall2_Znth__dp_safety al bl i PreH22 ltac:(lia)) as Hab;
   pose proof (forall_Znth__dp_safety (Z.ge 10000) bl i PreH23 ltac:(lia)) as Hb;
-  pose proof (forall_Znth__dp_safety (Z.le 0) dl (j - Znth i al 0) PreH24 ltac:(lia)) as Hdlo;
-  pose proof (forall_Znth__dp_safety (Z.ge 10000001) dl (j - Znth i al 0) PreH25 ltac:(lia)) as Hdhi;
+  pose proof (forall_Znth__dp_safety (Z.le 0) dl 0 PreH24 ltac:(lia)) as Hdlo;
+  pose proof (forall_Znth__dp_safety (Z.ge 10000001) dl 0 PreH25 ltac:(lia)) as Hdhi;
   try change INT_MAX with 2147483647;
   try change INT_MIN with (-2147483648); lia
   ).
 Qed.
 
-Lemma proof_of_magic_items_safety_wit_29_split_goal_2 : magic_items_safety_wit_29_split_goal_2.
+Lemma proof_of_magic_items_safety_wit_31_split_goal_2 : magic_items_safety_wit_31_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: (
@@ -398,21 +349,21 @@ Proof.
   pose proof (forall_Znth__dp_safety (Z.le 1) al i PreH21 ltac:(lia)) as Ha;
   pose proof (forall2_Znth__dp_safety al bl i PreH22 ltac:(lia)) as Hab;
   pose proof (forall_Znth__dp_safety (Z.ge 10000) bl i PreH23 ltac:(lia)) as Hb;
-  pose proof (forall_Znth__dp_safety (Z.le 0) dl (j - Znth i al 0) PreH24 ltac:(lia)) as Hdlo;
-  pose proof (forall_Znth__dp_safety (Z.ge 10000001) dl (j - Znth i al 0) PreH25 ltac:(lia)) as Hdhi;
+  pose proof (forall_Znth__dp_safety (Z.le 0) dl 0 PreH24 ltac:(lia)) as Hdlo;
+  pose proof (forall_Znth__dp_safety (Z.ge 10000001) dl 0 PreH25 ltac:(lia)) as Hdhi;
   try change INT_MAX with 2147483647;
   try change INT_MIN with (-2147483648); lia
   ).
 Qed.
 
-Lemma proof_of_magic_items_safety_wit_29 : magic_items_safety_wit_29.
+Lemma proof_of_magic_items_safety_wit_31 : magic_items_safety_wit_31.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_magic_items_safety_wit_29_split_goal_1.
-  - Goal_apply proof_of_magic_items_safety_wit_29_split_goal_2.
+  - Goal_apply proof_of_magic_items_safety_wit_31_split_goal_1.
+  - Goal_apply proof_of_magic_items_safety_wit_31_split_goal_2.
 Qed. 
 
-Lemma proof_of_magic_items_safety_wit_36_split_goal_1 : magic_items_safety_wit_36_split_goal_1.
+Lemma proof_of_magic_items_safety_wit_32_split_goal_1 : magic_items_safety_wit_32_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: (
@@ -423,14 +374,17 @@ Proof.
   prop_apply_p (IntArray.full_Zlength ( &("dp") ) (k + 1) dl);
   Intros_p Hdlen;
   dump_pre_spatial;
-  pose proof (forall_Znth__dp_safety (Z.le 0) dl k PreH18 ltac:(lia)) as Hdlo;
-  pose proof (forall_Znth__dp_safety (Z.ge 10000001) dl k PreH19 ltac:(lia)) as Hdhi;
+  pose proof (forall_Znth__dp_safety (Z.le 1) al i PreH21 ltac:(lia)) as Ha;
+  pose proof (forall2_Znth__dp_safety al bl i PreH22 ltac:(lia)) as Hab;
+  pose proof (forall_Znth__dp_safety (Z.ge 10000) bl i PreH23 ltac:(lia)) as Hb;
+  pose proof (forall_Znth__dp_safety (Z.le 0) dl (j - Znth i al 0) PreH24 ltac:(lia)) as Hdlo;
+  pose proof (forall_Znth__dp_safety (Z.ge 10000001) dl (j - Znth i al 0) PreH25 ltac:(lia)) as Hdhi;
   try change INT_MAX with 2147483647;
   try change INT_MIN with (-2147483648); lia
   ).
 Qed.
 
-Lemma proof_of_magic_items_safety_wit_36_split_goal_2 : magic_items_safety_wit_36_split_goal_2.
+Lemma proof_of_magic_items_safety_wit_32_split_goal_2 : magic_items_safety_wit_32_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: (
@@ -441,18 +395,64 @@ Proof.
   prop_apply_p (IntArray.full_Zlength ( &("dp") ) (k + 1) dl);
   Intros_p Hdlen;
   dump_pre_spatial;
-  pose proof (forall_Znth__dp_safety (Z.le 0) dl k PreH18 ltac:(lia)) as Hdlo;
-  pose proof (forall_Znth__dp_safety (Z.ge 10000001) dl k PreH19 ltac:(lia)) as Hdhi;
+  pose proof (forall_Znth__dp_safety (Z.le 1) al i PreH21 ltac:(lia)) as Ha;
+  pose proof (forall2_Znth__dp_safety al bl i PreH22 ltac:(lia)) as Hab;
+  pose proof (forall_Znth__dp_safety (Z.ge 10000) bl i PreH23 ltac:(lia)) as Hb;
+  pose proof (forall_Znth__dp_safety (Z.le 0) dl (j - Znth i al 0) PreH24 ltac:(lia)) as Hdlo;
+  pose proof (forall_Znth__dp_safety (Z.ge 10000001) dl (j - Znth i al 0) PreH25 ltac:(lia)) as Hdhi;
   try change INT_MAX with 2147483647;
   try change INT_MIN with (-2147483648); lia
   ).
 Qed.
 
-Lemma proof_of_magic_items_safety_wit_36 : magic_items_safety_wit_36.
+Lemma proof_of_magic_items_safety_wit_32 : magic_items_safety_wit_32.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_magic_items_safety_wit_36_split_goal_1.
-  - Goal_apply proof_of_magic_items_safety_wit_36_split_goal_2.
+  - Goal_apply proof_of_magic_items_safety_wit_32_split_goal_1.
+  - Goal_apply proof_of_magic_items_safety_wit_32_split_goal_2.
+Qed. 
+
+Lemma proof_of_magic_items_safety_wit_45_split_goal_1 : magic_items_safety_wit_45_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: (
+  prop_apply_p (IntArray.full_Zlength a n al);
+  Intros_p Halen;
+  prop_apply_p (IntArray.full_Zlength b n bl);
+  Intros_p Hblen;
+  prop_apply_p (IntArray.full_Zlength ( &("dp") ) (k + 1) dl);
+  Intros_p Hdlen;
+  dump_pre_spatial;
+  pose proof (forall_Znth__dp_safety (Z.le 0) dl k PreH18 ltac:(lia)) as Hdlo;
+  pose proof (forall_Znth__dp_safety (Z.ge 10000001) dl k PreH19 ltac:(lia)) as Hdhi;
+  try change INT_MAX with 2147483647;
+  try change INT_MIN with (-2147483648); lia
+  ).
+Qed.
+
+Lemma proof_of_magic_items_safety_wit_45_split_goal_2 : magic_items_safety_wit_45_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  all: (
+  prop_apply_p (IntArray.full_Zlength a n al);
+  Intros_p Halen;
+  prop_apply_p (IntArray.full_Zlength b n bl);
+  Intros_p Hblen;
+  prop_apply_p (IntArray.full_Zlength ( &("dp") ) (k + 1) dl);
+  Intros_p Hdlen;
+  dump_pre_spatial;
+  pose proof (forall_Znth__dp_safety (Z.le 0) dl k PreH18 ltac:(lia)) as Hdlo;
+  pose proof (forall_Znth__dp_safety (Z.ge 10000001) dl k PreH19 ltac:(lia)) as Hdhi;
+  try change INT_MAX with 2147483647;
+  try change INT_MIN with (-2147483648); lia
+  ).
+Qed.
+
+Lemma proof_of_magic_items_safety_wit_45 : magic_items_safety_wit_45.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_magic_items_safety_wit_45_split_goal_1.
+  - Goal_apply proof_of_magic_items_safety_wit_45_split_goal_2.
 Qed. 
 
 Lemma proof_of_magic_items_entail_wit_1_split_goal_1 : magic_items_entail_wit_1_split_goal_1.

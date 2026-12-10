@@ -1,0 +1,4 @@
+session QCP_P023_765B_code_obfuscation = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "MaxMinLib"
+  theories P023_765B_code_obfuscation_goal P023_765B_code_obfuscation_proof_auto P023_765B_code_obfuscation_proof_manual P023_765B_code_obfuscation_goal_check

@@ -1,0 +1,4 @@
+session QCP_strcmp = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "Strategy_string"
+  theories strcmp_goal strcmp_proof_auto strcmp_proof_manual strcmp_goal_check

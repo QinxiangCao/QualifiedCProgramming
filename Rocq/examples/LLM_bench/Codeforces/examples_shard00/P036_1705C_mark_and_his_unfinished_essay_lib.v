@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -62,7 +61,7 @@ Definition FinalCharacter
     (s : list Z) (ops : list (Z * Z)) (query answer : Z) : Prop :=
   answer = Znth (query - 1) (fold_left CopyPasteStep ops s) 0.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma copy_paste_states_length_pow_bound__copy_state_transition :
   forall text ops states k,
     CopyPasteStates text ops states ->

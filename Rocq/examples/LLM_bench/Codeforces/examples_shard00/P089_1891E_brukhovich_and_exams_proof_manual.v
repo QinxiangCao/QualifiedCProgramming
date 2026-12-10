@@ -50,7 +50,7 @@ Proof.
   Goal_apply proof_of_gcdll_return_wit_1_split_goal_1.
 Qed.
 
-Lemma proof_of_solver_safety_wit_41_split_goal_1 : solver_safety_wit_41_split_goal_1.
+Lemma proof_of_solver_safety_wit_50_split_goal_1 : solver_safety_wit_50_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -58,60 +58,6 @@ Proof.
   rewrite Z.quot_div_nonneg in PreH21 by lia.
   pose proof (pair_savings_scan_int_bound__pair_scan_safety
     values (i + 1) two run scan_savings ltac:(lia) PreH22).
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_41_split_goal_2 : solver_safety_wit_41_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  rewrite Z.quot_div_nonneg by lia.
-  pose proof (Z.div_pos run 2 ltac:(lia) ltac:(lia)).
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_41 : solver_safety_wit_41.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_41_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_41_split_goal_2.
-Qed.
-
-Lemma proof_of_solver_safety_wit_47_split_goal_1 : solver_safety_wit_47_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  rewrite Z.quot_div_nonneg by lia.
-  rewrite Z.quot_div_nonneg in PreH18 by lia.
-  pose proof (pair_savings_scan_int_bound__pair_scan_safety
-    values (i + 1) two run scan_savings ltac:(lia) PreH19).
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_47_split_goal_2 : solver_safety_wit_47_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  rewrite Z.quot_div_nonneg by lia.
-  pose proof (Z.div_pos run 2 ltac:(lia) ltac:(lia)).
-  lia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_47 : solver_safety_wit_47.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_47_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_47_split_goal_2.
-Qed.
-
-Lemma proof_of_solver_safety_wit_50_split_goal_1 : solver_safety_wit_50_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  rewrite Z.quot_div_nonneg by lia.
-  rewrite Z.quot_div_nonneg in PreH19 by lia.
-  pose proof (pair_savings_scan_int_bound__pair_scan_safety
-    values (i + 1) two run scan_savings ltac:(lia) PreH20).
   lia.
 Qed.
 
@@ -131,7 +77,61 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_50_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_89_split_goal_1 : solver_safety_wit_89_split_goal_1.
+Lemma proof_of_solver_safety_wit_58_split_goal_1 : solver_safety_wit_58_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite Z.quot_div_nonneg by lia.
+  rewrite Z.quot_div_nonneg in PreH18 by lia.
+  pose proof (pair_savings_scan_int_bound__pair_scan_safety
+    values (i + 1) two run scan_savings ltac:(lia) PreH19).
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_58_split_goal_2 : solver_safety_wit_58_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite Z.quot_div_nonneg by lia.
+  pose proof (Z.div_pos run 2 ltac:(lia) ltac:(lia)).
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_58 : solver_safety_wit_58.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_58_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_58_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_61_split_goal_1 : solver_safety_wit_61_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite Z.quot_div_nonneg by lia.
+  rewrite Z.quot_div_nonneg in PreH19 by lia.
+  pose proof (pair_savings_scan_int_bound__pair_scan_safety
+    values (i + 1) two run scan_savings ltac:(lia) PreH20).
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_61_split_goal_2 : solver_safety_wit_61_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite Z.quot_div_nonneg by lia.
+  pose proof (Z.div_pos run 2 ltac:(lia) ltac:(lia)).
+  lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_61 : solver_safety_wit_61.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_61_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_61_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_108_split_goal_1 : solver_safety_wit_108_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (i - 0) with i by lia.
@@ -147,21 +147,21 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_89_split_goal_2 : solver_safety_wit_89_split_goal_2.
+Lemma proof_of_solver_safety_wit_108_split_goal_2 : solver_safety_wit_108_split_goal_2.
 Proof.
   LLM_pre_process ltac:(idtac).
   dump_pre_spatial.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_89 : solver_safety_wit_89.
+Lemma proof_of_solver_safety_wit_108 : solver_safety_wit_108.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_89_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_89_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_108_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_108_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_90_split_goal_1 : solver_safety_wit_90_split_goal_1.
+Lemma proof_of_solver_safety_wit_109_split_goal_1 : solver_safety_wit_109_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (i - 0) with i by lia.
@@ -177,7 +177,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_90_split_goal_2 : solver_safety_wit_90_split_goal_2.
+Lemma proof_of_solver_safety_wit_109_split_goal_2 : solver_safety_wit_109_split_goal_2.
 Proof.
   LLM_pre_process ltac:(idtac).
   replace (i - 0) with i by lia.
@@ -197,11 +197,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_90 : solver_safety_wit_90.
+Lemma proof_of_solver_safety_wit_109 : solver_safety_wit_109.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_90_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_90_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_109_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_109_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
@@ -214,19 +214,10 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  subst n.
-  apply PreH4.
-  exact H.
-Qed.
-
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_1_split_goal_1 : solver_entail_wit_2_1_split_goal_1.
@@ -1200,7 +1191,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists blocks sorted.
   split_pure_spatial.
-  - cancel (Int64Array.full a n values).
+  - eapply derivable1_trans; [apply derivable1_andp_elim2 |].
+    cancel (Int64Array.full a n values).
     cancel (IntArray.seg ones 0 oc sorted).
     cancel (IntArray.undef_seg ones oc n).
   - split_pures.
@@ -1220,7 +1212,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists blocks sorted.
   split_pure_spatial.
-  - cancel (Int64Array.full a n values).
+  - eapply derivable1_trans; [apply derivable1_andp_elim2 |].
+    cancel (Int64Array.full a n values).
     cancel (IntArray.seg ones 0 oc sorted).
     cancel (IntArray.undef_seg ones oc n).
   - split_pures.

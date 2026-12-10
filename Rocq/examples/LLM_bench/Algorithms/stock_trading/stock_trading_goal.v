@@ -5,6 +5,72 @@ Local Open Scope sac.
 From SimpleC.Verification Require Import array2_strategy_goal.
 From SimpleC.Verification Require Import array2_strategy_proof.
 
+Module Specs.
+Module maximum_profit.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (ap_l: (@list Z)),
+ALL (bp_l: (@list Z)),
+ALL (buy_l: (@list Z)),
+ALL (sell_l: (@list Z)),
+HoareFun ([i32; i32; i32;  * i32;  * i32;  * i32;  * i32], i32)%ctype
+  (fun '((_ as days), ((_ as max_stock), ((_ as wait_days), ((_ as ap), ((_ as bp), ((_ as buy_limit), (_ as sell_limit))))))) =>
+  (“ (1 <= days) ”
+  &&  “ (days <= 990) ”
+  &&  “ (1 <= max_stock) ”
+  &&  “ (max_stock <= 990) ”
+  &&  “ (0 <= wait_days) ”
+  &&  “ (wait_days < days) ”
+  &&  “ (((@Zlength Z) (ap_l)) = days) ”
+  &&  “ (((@Zlength Z) (bp_l)) = days) ”
+  &&  “ (((@Zlength Z) (buy_l)) = days) ”
+  &&  “ (((@Zlength Z) (sell_l)) = days) ”
+  &&  “ ((@Forall Z) (Z.le (1)) bp_l ) ”
+  &&  “ ((@Forall Z) (Z.ge (1000)) ap_l ) ”
+  &&  “ ((@Forall2 Z Z) Z.le bp_l ap_l ) ”
+  &&  “ ((@Forall Z) (Z.le (1)) buy_l ) ”
+  &&  “ ((@Forall Z) (Z.ge (max_stock)) buy_l ) ”
+  &&  “ ((@Forall Z) (Z.le (1)) sell_l ) ”
+  &&  “ ((@Forall Z) (Z.ge (max_stock)) sell_l ) ”
+  &&  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )))
+  (fun '((_ as days), ((_ as max_stock), ((_ as wait_days), ((_ as ap), ((_ as bp), ((_ as buy_limit), (_ as sell_limit))))))) retval =>
+  (“ (StockMaximumProfit ap_l bp_l buy_l sell_l days max_stock wait_days retval ) ”
+  &&  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )))
+  F.
+End maximum_profit.
+Module stock_init_storage.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
+  fun F =>
+HoareFun ([ * i32; i32], void)%ctype
+  (fun '((_ as storage), (_ as length)) =>
+  (“ (0 <= length) ”
+  &&  “ (length <= 982081) ”
+  &&  (IntArray.undef_full storage length )))
+  (fun '((_ as storage), (_ as length)) (_ : unit) =>
+  (EX (cells: (@list Z)) ,
+  “ (((@Zlength Z) (cells)) = length) ”
+  &&  (IntArray.full storage length cells )))
+  F.
+End stock_init_storage.
+End Specs.
+
+Module FnPtrSpec.
+Module maximum_profit.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "maximum_profit" ) ) Specs.maximum_profit.default.
+End maximum_profit.
+Module stock_init_storage.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "stock_init_storage" ) ) Specs.stock_init_storage.default.
+End stock_init_storage.
+End FnPtrSpec.
+
 (*----- Function stock_init_storage -----*)
 
 Definition stock_init_storage_safety_wit_1 :=
@@ -40,6 +106,18 @@ forall (storage: Z) (length: Z) (cells: (@list Z)) (index: Z)  (PreH1 : (index <
 |--
   “ ((index + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (index + 1 )) ”
+.
+
+Definition stock_init_storage_safety_wit_4 :=
+forall (storage: Z) (length: Z) (cells: (@list Z)) (index: Z)  (PreH1 : (index < length)) (PreH2 : (0 <= length)) (PreH3 : (length <= 982081)) (PreH4 : (0 <= index)) (PreH5 : (index <= length)) (PreH6 : (((@Zlength Z) (cells)) = index)),
+  (IntArray.seg storage 0 (index + 1 ) ((@app Z) (cells) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg storage (index + 1 ) length )
+  **  ((( &( "storage" ) )) # Ptr  |-> storage)
+  **  ((( &( "length" ) )) # Int  |-> length)
+  **  ((( &( "index" ) )) # Int  |-> index)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition stock_init_storage_entail_wit_1 :=
@@ -492,6 +570,31 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
 .
 
 Definition maximum_profit_safety_wit_17 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (dp_init: (@list (@list Z))) (queue_l: (@list Z)) (neg_inf: Z) (q_init: Z) (width: Z)  (PreH1 : (q_init < width)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (0 <= q_init)) (PreH4 : (q_init <= width)) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (((@Zlength Z) (ap_l)) = days)) (PreH13 : (((@Zlength Z) (bp_l)) = days)) (PreH14 : (((@Zlength Z) (buy_l)) = days)) (PreH15 : (((@Zlength Z) (sell_l)) = days)) (PreH16 : (days <= 990)) (PreH17 : (max_stock <= 990)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH26 : (((@Zlength (@list Z)) (dp_init)) = (days + 1 ))) (PreH27 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_init)) )),
+  (IntArray.full ( &( "queue_index" ) ) width ((@replace_Znth Z) (q_init) (0) (queue_l)) )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "q_init" ) )) # Int  |-> q_init)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_init )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_18 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (dp_init: (@list (@list Z))) (queue_l: (@list Z)) (neg_inf: Z) (q_init: Z) (width: Z)  (PreH1 : (q_init >= width)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (0 <= q_init)) (PreH4 : (q_init <= width)) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (((@Zlength Z) (ap_l)) = days)) (PreH13 : (((@Zlength Z) (bp_l)) = days)) (PreH14 : (((@Zlength Z) (buy_l)) = days)) (PreH15 : (((@Zlength Z) (sell_l)) = days)) (PreH16 : (days <= 990)) (PreH17 : (max_stock <= 990)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH26 : (((@Zlength (@list Z)) (dp_init)) = (days + 1 ))) (PreH27 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_init)) )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -516,7 +619,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_18 :=
+Definition maximum_profit_safety_wit_19 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (0 <= i)) (PreH10 : (i <= (days + 1 ))) (PreH11 : (((@Zlength Z) (ap_l)) = days)) (PreH12 : (((@Zlength Z) (bp_l)) = days)) (PreH13 : (((@Zlength Z) (buy_l)) = days)) (PreH14 : (((@Zlength Z) (sell_l)) = days)) (PreH15 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH16 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH17 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH18 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH19 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH20 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH21 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH22 : (StockFillRows dp_l days max_stock i )) (PreH23 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH24 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH25 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -541,7 +644,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (days + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_19 :=
+Definition maximum_profit_safety_wit_20 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (0 <= i)) (PreH10 : (i <= (days + 1 ))) (PreH11 : (((@Zlength Z) (ap_l)) = days)) (PreH12 : (((@Zlength Z) (bp_l)) = days)) (PreH13 : (((@Zlength Z) (buy_l)) = days)) (PreH14 : (((@Zlength Z) (sell_l)) = days)) (PreH15 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH16 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH17 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH18 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH19 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH20 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH21 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH22 : (StockFillRows dp_l days max_stock i )) (PreH23 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH24 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH25 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -566,7 +669,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_20 :=
+Definition maximum_profit_safety_wit_21 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z)  (PreH1 : (i < (days + 1 ))) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (0 <= i)) (PreH11 : (i <= (days + 1 ))) (PreH12 : (((@Zlength Z) (ap_l)) = days)) (PreH13 : (((@Zlength Z) (bp_l)) = days)) (PreH14 : (((@Zlength Z) (buy_l)) = days)) (PreH15 : (((@Zlength Z) (sell_l)) = days)) (PreH16 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH17 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH18 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH19 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH20 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH21 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH23 : (StockFillRows dp_l days max_stock i )) (PreH24 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH25 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH26 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -592,7 +695,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_21 :=
+Definition maximum_profit_safety_wit_22 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j < width)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (0 <= i)) (PreH11 : (i < (days + 1 ))) (PreH12 : (0 <= j)) (PreH13 : (j <= width)) (PreH14 : (((@Zlength Z) (ap_l)) = days)) (PreH15 : (((@Zlength Z) (bp_l)) = days)) (PreH16 : (((@Zlength Z) (buy_l)) = days)) (PreH17 : (((@Zlength Z) (sell_l)) = days)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (StockFillRows dp_l days max_stock i )) (PreH26 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : (i <= (days + 1 ))) (PreH29 : (j <= (max_stock + 1 ))) (PreH30 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH31 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH32 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -618,7 +721,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_22 :=
+Definition maximum_profit_safety_wit_23 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (i = 0)) (PreH2 : (j < width)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (0 <= i)) (PreH12 : (i < (days + 1 ))) (PreH13 : (0 <= j)) (PreH14 : (j <= width)) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockFillRows dp_l days max_stock i )) (PreH27 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH28 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH29 : (i <= (days + 1 ))) (PreH30 : (j <= (max_stock + 1 ))) (PreH31 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH32 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH33 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -644,7 +747,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_23 :=
+Definition maximum_profit_safety_wit_24 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j = 0)) (PreH2 : (i = 0)) (PreH3 : (j < width)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (0 <= i)) (PreH13 : (i < (days + 1 ))) (PreH14 : (0 <= j)) (PreH15 : (j <= width)) (PreH16 : (((@Zlength Z) (ap_l)) = days)) (PreH17 : (((@Zlength Z) (bp_l)) = days)) (PreH18 : (((@Zlength Z) (buy_l)) = days)) (PreH19 : (((@Zlength Z) (sell_l)) = days)) (PreH20 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH21 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH22 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH23 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH25 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH26 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH27 : (StockFillRows dp_l days max_stock i )) (PreH28 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH29 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH30 : (i <= (days + 1 ))) (PreH31 : (j <= (max_stock + 1 ))) (PreH32 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH33 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH34 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -668,32 +771,6 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
 |--
   “ ((i * width ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i * width )) ”
-.
-
-Definition maximum_profit_safety_wit_24 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j = 0)) (PreH2 : (i = 0)) (PreH3 : (j < width)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (0 <= i)) (PreH13 : (i < (days + 1 ))) (PreH14 : (0 <= j)) (PreH15 : (j <= width)) (PreH16 : (((@Zlength Z) (ap_l)) = days)) (PreH17 : (((@Zlength Z) (bp_l)) = days)) (PreH18 : (((@Zlength Z) (buy_l)) = days)) (PreH19 : (((@Zlength Z) (sell_l)) = days)) (PreH20 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH21 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH22 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH23 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH25 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH26 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH27 : (StockFillRows dp_l days max_stock i )) (PreH28 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH29 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH30 : (i <= (days + 1 ))) (PreH31 : (j <= (max_stock + 1 ))) (PreH32 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH33 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH34 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition maximum_profit_safety_wit_25 :=
@@ -723,7 +800,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
 .
 
 Definition maximum_profit_safety_wit_26 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j <> 0)) (PreH2 : (i = 0)) (PreH3 : (j < width)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (0 <= i)) (PreH13 : (i < (days + 1 ))) (PreH14 : (0 <= j)) (PreH15 : (j <= width)) (PreH16 : (((@Zlength Z) (ap_l)) = days)) (PreH17 : (((@Zlength Z) (bp_l)) = days)) (PreH18 : (((@Zlength Z) (buy_l)) = days)) (PreH19 : (((@Zlength Z) (sell_l)) = days)) (PreH20 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH21 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH22 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH23 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH25 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH26 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH27 : (StockFillRows dp_l days max_stock i )) (PreH28 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH29 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH30 : (i <= (days + 1 ))) (PreH31 : (j <= (max_stock + 1 ))) (PreH32 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH33 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH34 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j = 0)) (PreH2 : (i = 0)) (PreH3 : (j < width)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (0 <= i)) (PreH13 : (i < (days + 1 ))) (PreH14 : (0 <= j)) (PreH15 : (j <= width)) (PreH16 : (((@Zlength Z) (ap_l)) = days)) (PreH17 : (((@Zlength Z) (bp_l)) = days)) (PreH18 : (((@Zlength Z) (buy_l)) = days)) (PreH19 : (((@Zlength Z) (sell_l)) = days)) (PreH20 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH21 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH22 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH23 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH25 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH26 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH27 : (StockFillRows dp_l days max_stock i )) (PreH28 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH29 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH30 : (i <= (days + 1 ))) (PreH31 : (j <= (max_stock + 1 ))) (PreH32 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH33 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH34 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
   **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
@@ -744,12 +821,12 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
   **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
 |--
-  “ ((i * width ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i * width )) ”
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition maximum_profit_safety_wit_27 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (i <> 0)) (PreH2 : (j < width)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (0 <= i)) (PreH12 : (i < (days + 1 ))) (PreH13 : (0 <= j)) (PreH14 : (j <= width)) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockFillRows dp_l days max_stock i )) (PreH27 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH28 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH29 : (i <= (days + 1 ))) (PreH30 : (j <= (max_stock + 1 ))) (PreH31 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH32 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH33 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j <> 0)) (PreH2 : (i = 0)) (PreH3 : (j < width)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (0 <= i)) (PreH13 : (i < (days + 1 ))) (PreH14 : (0 <= j)) (PreH15 : (j <= width)) (PreH16 : (((@Zlength Z) (ap_l)) = days)) (PreH17 : (((@Zlength Z) (bp_l)) = days)) (PreH18 : (((@Zlength Z) (buy_l)) = days)) (PreH19 : (((@Zlength Z) (sell_l)) = days)) (PreH20 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH21 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH22 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH23 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH25 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH26 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH27 : (StockFillRows dp_l days max_stock i )) (PreH28 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH29 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH30 : (i <= (days + 1 ))) (PreH31 : (j <= (max_stock + 1 ))) (PreH32 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH33 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH34 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
   **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
@@ -796,12 +873,12 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
   **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
 |--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
+  “ ((i * width ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i * width )) ”
 .
 
 Definition maximum_profit_safety_wit_29 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j <> 0)) (PreH2 : (i = 0)) (PreH3 : (j < width)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (0 <= i)) (PreH13 : (i < (days + 1 ))) (PreH14 : (0 <= j)) (PreH15 : (j <= width)) (PreH16 : (((@Zlength Z) (ap_l)) = days)) (PreH17 : (((@Zlength Z) (bp_l)) = days)) (PreH18 : (((@Zlength Z) (buy_l)) = days)) (PreH19 : (((@Zlength Z) (sell_l)) = days)) (PreH20 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH21 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH22 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH23 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH25 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH26 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH27 : (StockFillRows dp_l days max_stock i )) (PreH28 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH29 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH30 : (i <= (days + 1 ))) (PreH31 : (j <= (max_stock + 1 ))) (PreH32 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH33 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH34 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (i <> 0)) (PreH2 : (j < width)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (0 <= i)) (PreH12 : (i < (days + 1 ))) (PreH13 : (0 <= j)) (PreH14 : (j <= width)) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockFillRows dp_l days max_stock i )) (PreH27 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH28 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH29 : (i <= (days + 1 ))) (PreH30 : (j <= (max_stock + 1 ))) (PreH31 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH32 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH33 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
   **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
@@ -827,6 +904,32 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
 .
 
 Definition maximum_profit_safety_wit_30 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j <> 0)) (PreH2 : (i = 0)) (PreH3 : (j < width)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (0 <= i)) (PreH13 : (i < (days + 1 ))) (PreH14 : (0 <= j)) (PreH15 : (j <= width)) (PreH16 : (((@Zlength Z) (ap_l)) = days)) (PreH17 : (((@Zlength Z) (bp_l)) = days)) (PreH18 : (((@Zlength Z) (buy_l)) = days)) (PreH19 : (((@Zlength Z) (sell_l)) = days)) (PreH20 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH21 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH22 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH23 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH25 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH26 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH27 : (StockFillRows dp_l days max_stock i )) (PreH28 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH29 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH30 : (i <= (days + 1 ))) (PreH31 : (j <= (max_stock + 1 ))) (PreH32 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH33 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH34 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition maximum_profit_safety_wit_31 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j = 0)) (PreH2 : (i = 0)) (PreH3 : (j < width)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (0 <= i)) (PreH13 : (i < (days + 1 ))) (PreH14 : (0 <= j)) (PreH15 : (j <= width)) (PreH16 : (((@Zlength Z) (ap_l)) = days)) (PreH17 : (((@Zlength Z) (bp_l)) = days)) (PreH18 : (((@Zlength Z) (buy_l)) = days)) (PreH19 : (((@Zlength Z) (sell_l)) = days)) (PreH20 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH21 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH22 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH23 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH25 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH26 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH27 : (StockFillRows dp_l days max_stock i )) (PreH28 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH29 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH30 : (i <= (days + 1 ))) (PreH31 : (j <= (max_stock + 1 ))) (PreH32 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH33 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH34 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> 0)
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -854,7 +957,35 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_31 :=
+Definition maximum_profit_safety_wit_32 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j = 0)) (PreH2 : (i = 0)) (PreH3 : (j < width)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (0 <= i)) (PreH13 : (i < (days + 1 ))) (PreH14 : (0 <= j)) (PreH15 : (j <= width)) (PreH16 : (((@Zlength Z) (ap_l)) = days)) (PreH17 : (((@Zlength Z) (bp_l)) = days)) (PreH18 : (((@Zlength Z) (buy_l)) = days)) (PreH19 : (((@Zlength Z) (sell_l)) = days)) (PreH20 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH21 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH22 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH23 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH25 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH26 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH27 : (StockFillRows dp_l days max_stock i )) (PreH28 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH29 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH30 : (i <= (days + 1 ))) (PreH31 : (j <= (max_stock + 1 ))) (PreH32 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH33 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH34 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> 0)
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) i 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_33 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (i <> 0)) (PreH2 : (j < width)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (0 <= i)) (PreH12 : (i < (days + 1 ))) (PreH13 : (0 <= j)) (PreH14 : (j <= width)) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockFillRows dp_l days max_stock i )) (PreH27 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH28 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH29 : (i <= (days + 1 ))) (PreH30 : (j <= (max_stock + 1 ))) (PreH31 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH32 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH33 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> neg_inf)
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -882,7 +1013,35 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_32 :=
+Definition maximum_profit_safety_wit_34 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (i <> 0)) (PreH2 : (j < width)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (0 <= i)) (PreH12 : (i < (days + 1 ))) (PreH13 : (0 <= j)) (PreH14 : (j <= width)) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockFillRows dp_l days max_stock i )) (PreH27 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH28 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH29 : (i <= (days + 1 ))) (PreH30 : (j <= (max_stock + 1 ))) (PreH31 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH32 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH33 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> neg_inf)
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) i 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_35 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j <> 0)) (PreH2 : (i = 0)) (PreH3 : (j < width)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (0 <= i)) (PreH13 : (i < (days + 1 ))) (PreH14 : (0 <= j)) (PreH15 : (j <= width)) (PreH16 : (((@Zlength Z) (ap_l)) = days)) (PreH17 : (((@Zlength Z) (bp_l)) = days)) (PreH18 : (((@Zlength Z) (buy_l)) = days)) (PreH19 : (((@Zlength Z) (sell_l)) = days)) (PreH20 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH21 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH22 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH23 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH25 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH26 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH27 : (StockFillRows dp_l days max_stock i )) (PreH28 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH29 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH30 : (i <= (days + 1 ))) (PreH31 : (j <= (max_stock + 1 ))) (PreH32 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH33 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH34 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> neg_inf)
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -910,7 +1069,35 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_33 :=
+Definition maximum_profit_safety_wit_36 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j <> 0)) (PreH2 : (i = 0)) (PreH3 : (j < width)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (0 <= i)) (PreH13 : (i < (days + 1 ))) (PreH14 : (0 <= j)) (PreH15 : (j <= width)) (PreH16 : (((@Zlength Z) (ap_l)) = days)) (PreH17 : (((@Zlength Z) (bp_l)) = days)) (PreH18 : (((@Zlength Z) (buy_l)) = days)) (PreH19 : (((@Zlength Z) (sell_l)) = days)) (PreH20 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH21 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH22 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH23 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH25 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH26 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH27 : (StockFillRows dp_l days max_stock i )) (PreH28 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH29 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH30 : (i <= (days + 1 ))) (PreH31 : (j <= (max_stock + 1 ))) (PreH32 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH33 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH34 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> neg_inf)
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) i 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_37 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j >= width)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (0 <= i)) (PreH11 : (i < (days + 1 ))) (PreH12 : (0 <= j)) (PreH13 : (j <= width)) (PreH14 : (((@Zlength Z) (ap_l)) = days)) (PreH15 : (((@Zlength Z) (bp_l)) = days)) (PreH16 : (((@Zlength Z) (buy_l)) = days)) (PreH17 : (((@Zlength Z) (sell_l)) = days)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (StockFillRows dp_l days max_stock i )) (PreH26 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : (i <= (days + 1 ))) (PreH29 : (j <= (max_stock + 1 ))) (PreH30 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH31 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH32 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -935,7 +1122,32 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_34 :=
+Definition maximum_profit_safety_wit_38 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (j >= width)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (0 <= i)) (PreH11 : (i < (days + 1 ))) (PreH12 : (0 <= j)) (PreH13 : (j <= width)) (PreH14 : (((@Zlength Z) (ap_l)) = days)) (PreH15 : (((@Zlength Z) (bp_l)) = days)) (PreH16 : (((@Zlength Z) (buy_l)) = days)) (PreH17 : (((@Zlength Z) (sell_l)) = days)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (StockFillRows dp_l days max_stock i )) (PreH26 : (StockFillCells (Znth i dp_l inhabitant) max_stock i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : (i <= (days + 1 ))) (PreH29 : (j <= (max_stock + 1 ))) (PreH30 : (((@Zlength Z) ((Znth i dp_l inhabitant))) = (max_stock + 1 ))) (PreH31 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH32 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_39 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z)  (PreH1 : (i >= (days + 1 ))) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (0 <= i)) (PreH11 : (i <= (days + 1 ))) (PreH12 : (((@Zlength Z) (ap_l)) = days)) (PreH13 : (((@Zlength Z) (bp_l)) = days)) (PreH14 : (((@Zlength Z) (buy_l)) = days)) (PreH15 : (((@Zlength Z) (sell_l)) = days)) (PreH16 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH17 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH18 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH19 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH20 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH21 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH23 : (StockFillRows dp_l days max_stock i )) (PreH24 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH25 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH26 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -960,7 +1172,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_35 :=
+Definition maximum_profit_safety_wit_40 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z)  (PreH1 : (i <= days)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= (days + 1 ))) (PreH12 : (((@Zlength Z) (ap_l)) = days)) (PreH13 : (((@Zlength Z) (bp_l)) = days)) (PreH14 : (((@Zlength Z) (buy_l)) = days)) (PreH15 : (((@Zlength Z) (sell_l)) = days)) (PreH16 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH17 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH18 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH19 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH20 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH21 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH23 : (StockDaysDone ap_l bp_l buy_l sell_l dp_l max_stock wait_days i )) (PreH24 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH25 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH26 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH27 : (0 <= i)) (PreH28 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH29 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -986,7 +1198,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_36 :=
+Definition maximum_profit_safety_wit_41 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : (j <= max_stock)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j <= (max_stock + 1 ))) (PreH14 : (((@Zlength Z) (ap_l)) = days)) (PreH15 : (((@Zlength Z) (bp_l)) = days)) (PreH16 : (((@Zlength Z) (buy_l)) = days)) (PreH17 : (((@Zlength Z) (sell_l)) = days)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH26 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH27 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH29 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH30 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "previous_value" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -1013,7 +1225,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= ((i - 1 ) * width )) ”
 .
 
-Definition maximum_profit_safety_wit_37 :=
+Definition maximum_profit_safety_wit_42 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : (j <= max_stock)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j <= (max_stock + 1 ))) (PreH14 : (((@Zlength Z) (ap_l)) = days)) (PreH15 : (((@Zlength Z) (bp_l)) = days)) (PreH16 : (((@Zlength Z) (buy_l)) = days)) (PreH17 : (((@Zlength Z) (sell_l)) = days)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH26 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH27 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH29 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH30 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "previous_value" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -1040,7 +1252,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_38 :=
+Definition maximum_profit_safety_wit_43 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : (j <= max_stock)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j <= (max_stock + 1 ))) (PreH14 : (((@Zlength Z) (ap_l)) = days)) (PreH15 : (((@Zlength Z) (bp_l)) = days)) (PreH16 : (((@Zlength Z) (buy_l)) = days)) (PreH17 : (((@Zlength Z) (sell_l)) = days)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH26 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH27 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH29 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH30 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "previous_value" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -1067,7 +1279,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_39 :=
+Definition maximum_profit_safety_wit_44 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : (j <= max_stock)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j <= (max_stock + 1 ))) (PreH14 : (((@Zlength Z) (ap_l)) = days)) (PreH15 : (((@Zlength Z) (bp_l)) = days)) (PreH16 : (((@Zlength Z) (buy_l)) = days)) (PreH17 : (((@Zlength Z) (sell_l)) = days)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH26 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH27 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH29 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH30 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "previous_value" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -1094,7 +1306,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_40 :=
+Definition maximum_profit_safety_wit_45 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (previous_value: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (previous_value = (Znth j (Znth (i - 1 ) dp_l inhabitant) 0))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (j <= (max_stock + 1 ))) (PreH31 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH32 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "width" ) )) # Int  |-> width)
@@ -1121,7 +1333,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i * width )) ”
 .
 
-Definition maximum_profit_safety_wit_41 :=
+Definition maximum_profit_safety_wit_46 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (previous_value: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (previous_value = (Znth j (Znth (i - 1 ) dp_l inhabitant) 0))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (j <= (max_stock + 1 ))) (PreH31 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH32 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "width" ) )) # Int  |-> width)
@@ -1148,7 +1360,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_42 :=
+Definition maximum_profit_safety_wit_47 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (previous_value: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (previous_value = (Znth j (Znth (i - 1 ) dp_l inhabitant) 0))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (j <= (max_stock + 1 ))) (PreH31 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH32 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> previous_value)
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -1176,140 +1388,11 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_43 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : (j > max_stock)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j <= (max_stock + 1 ))) (PreH14 : (((@Zlength Z) (ap_l)) = days)) (PreH15 : (((@Zlength Z) (bp_l)) = days)) (PreH16 : (((@Zlength Z) (buy_l)) = days)) (PreH17 : (((@Zlength Z) (sell_l)) = days)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH26 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH27 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH29 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH30 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
-|--
-  “ ((i - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i - 1 )) ”
-.
-
-Definition maximum_profit_safety_wit_44 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : (j > max_stock)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j <= (max_stock + 1 ))) (PreH14 : (((@Zlength Z) (ap_l)) = days)) (PreH15 : (((@Zlength Z) (bp_l)) = days)) (PreH16 : (((@Zlength Z) (buy_l)) = days)) (PreH17 : (((@Zlength Z) (sell_l)) = days)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH26 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH27 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH29 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH30 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition maximum_profit_safety_wit_45 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) <= wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "buy_cap" ) )) # Int  |->_)
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
-|--
-  “ ((i - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i - 1 )) ”
-.
-
-Definition maximum_profit_safety_wit_46 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) <= wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "buy_cap" ) )) # Int  |->_)
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition maximum_profit_safety_wit_47 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) <= wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "ask_price" ) )) # Int  |->_)
-  **  (IntArray.full buy_limit days buy_l )
-  **  ((( &( "buy_cap" ) )) # Int  |-> (Znth (i - 1 ) buy_l 0))
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
-|--
-  “ ((i - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (i - 1 )) ”
-.
-
 Definition maximum_profit_safety_wit_48 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) <= wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "ask_price" ) )) # Int  |->_)
-  **  (IntArray.full buy_limit days buy_l )
-  **  ((( &( "buy_cap" ) )) # Int  |-> (Znth (i - 1 ) buy_l 0))
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (previous_value: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (previous_value = (Znth j (Znth (i - 1 ) dp_l inhabitant) 0))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (j <= (max_stock + 1 ))) (PreH31 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH32 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> previous_value)
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) i 0 (days + 1 ) width dp_l )
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "width" ) )) # Int  |-> width)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -1320,19 +1403,176 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
   **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
   **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
   **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
   **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
   **  (IntArray.full ap days ap_l )
   **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
   **  (IntArray.full sell_limit days sell_l )
   **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition maximum_profit_safety_wit_49 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : (j > max_stock)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j <= (max_stock + 1 ))) (PreH14 : (((@Zlength Z) (ap_l)) = days)) (PreH15 : (((@Zlength Z) (bp_l)) = days)) (PreH16 : (((@Zlength Z) (buy_l)) = days)) (PreH17 : (((@Zlength Z) (sell_l)) = days)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH26 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH27 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH29 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH30 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ ((i - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i - 1 )) ”
+.
+
+Definition maximum_profit_safety_wit_50 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : (j > max_stock)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j <= (max_stock + 1 ))) (PreH14 : (((@Zlength Z) (ap_l)) = days)) (PreH15 : (((@Zlength Z) (bp_l)) = days)) (PreH16 : (((@Zlength Z) (buy_l)) = days)) (PreH17 : (((@Zlength Z) (sell_l)) = days)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH26 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH27 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH29 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH30 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_51 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) <= wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "buy_cap" ) )) # Int  |->_)
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ ((i - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i - 1 )) ”
+.
+
+Definition maximum_profit_safety_wit_52 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) <= wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "buy_cap" ) )) # Int  |->_)
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_53 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) <= wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "ask_price" ) )) # Int  |->_)
+  **  (IntArray.full buy_limit days buy_l )
+  **  ((( &( "buy_cap" ) )) # Int  |-> (Znth (i - 1 ) buy_l 0))
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ ((i - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (i - 1 )) ”
+.
+
+Definition maximum_profit_safety_wit_54 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) <= wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "ask_price" ) )) # Int  |->_)
+  **  (IntArray.full buy_limit days buy_l )
+  **  ((( &( "buy_cap" ) )) # Int  |-> (Znth (i - 1 ) buy_l 0))
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_55 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) <= wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "j" ) )) # Int  |->_)
   **  (IntArray.full ap days ap_l )
@@ -1360,7 +1600,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_50 :=
+Definition maximum_profit_safety_wit_56 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (buy_cap: Z) (ask_price: Z) (j: Z)  (PreH1 : (j <= buy_cap)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : ((i - 1 ) <= wait_days)) (PreH13 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH14 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH15 : (1 <= buy_cap)) (PreH16 : (buy_cap <= max_stock)) (PreH17 : (1 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= (buy_cap + 1 ))) (PreH21 : (((@Zlength Z) (ap_l)) = days)) (PreH22 : (((@Zlength Z) (bp_l)) = days)) (PreH23 : (((@Zlength Z) (buy_l)) = days)) (PreH24 : (((@Zlength Z) (sell_l)) = days)) (PreH25 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH26 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH27 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH28 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH29 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH30 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH31 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH32 : (StockEarlyBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH33 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH34 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH35 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH36 : (j <= (((@Znth Z) ((i - 1 )) (buy_l) (0)) + 1 ))) (PreH37 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH38 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "candidate" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -1389,7 +1629,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= ((-j) * ask_price )) ”
 .
 
-Definition maximum_profit_safety_wit_51 :=
+Definition maximum_profit_safety_wit_57 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (buy_cap: Z) (ask_price: Z) (j: Z)  (PreH1 : (j <= buy_cap)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : ((i - 1 ) <= wait_days)) (PreH13 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH14 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH15 : (1 <= buy_cap)) (PreH16 : (buy_cap <= max_stock)) (PreH17 : (1 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= (buy_cap + 1 ))) (PreH21 : (((@Zlength Z) (ap_l)) = days)) (PreH22 : (((@Zlength Z) (bp_l)) = days)) (PreH23 : (((@Zlength Z) (buy_l)) = days)) (PreH24 : (((@Zlength Z) (sell_l)) = days)) (PreH25 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH26 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH27 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH28 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH29 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH30 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH31 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH32 : (StockEarlyBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH33 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH34 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH35 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH36 : (j <= (((@Znth Z) ((i - 1 )) (buy_l) (0)) + 1 ))) (PreH37 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH38 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "candidate" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -1417,7 +1657,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ (j <> (INT_MIN)) ”
 .
 
-Definition maximum_profit_safety_wit_52 :=
+Definition maximum_profit_safety_wit_58 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (buy_cap: Z) (ask_price: Z) (j: Z)  (PreH1 : (j <= buy_cap)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : ((i - 1 ) <= wait_days)) (PreH13 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH14 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH15 : (1 <= buy_cap)) (PreH16 : (buy_cap <= max_stock)) (PreH17 : (1 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= (buy_cap + 1 ))) (PreH21 : (((@Zlength Z) (ap_l)) = days)) (PreH22 : (((@Zlength Z) (bp_l)) = days)) (PreH23 : (((@Zlength Z) (buy_l)) = days)) (PreH24 : (((@Zlength Z) (sell_l)) = days)) (PreH25 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH26 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH27 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH28 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH29 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH30 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH31 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH32 : (StockEarlyBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH33 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH34 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH35 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH36 : (j <= (((@Znth Z) ((i - 1 )) (buy_l) (0)) + 1 ))) (PreH37 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH38 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "candidate" ) )) # Int  |-> ((-j) * ask_price ))
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -1446,7 +1686,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i * width )) ”
 .
 
-Definition maximum_profit_safety_wit_53 :=
+Definition maximum_profit_safety_wit_59 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (buy_cap: Z) (ask_price: Z) (j: Z)  (PreH1 : (j <= buy_cap)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : ((i - 1 ) <= wait_days)) (PreH13 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH14 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH15 : (1 <= buy_cap)) (PreH16 : (buy_cap <= max_stock)) (PreH17 : (1 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= (buy_cap + 1 ))) (PreH21 : (((@Zlength Z) (ap_l)) = days)) (PreH22 : (((@Zlength Z) (bp_l)) = days)) (PreH23 : (((@Zlength Z) (buy_l)) = days)) (PreH24 : (((@Zlength Z) (sell_l)) = days)) (PreH25 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH26 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH27 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH28 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH29 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH30 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH31 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH32 : (StockEarlyBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH33 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH34 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH35 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH36 : (j <= (((@Znth Z) ((i - 1 )) (buy_l) (0)) + 1 ))) (PreH37 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH38 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "candidate" ) )) # Int  |-> ((-j) * ask_price ))
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -1475,7 +1715,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_54 :=
+Definition maximum_profit_safety_wit_60 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (buy_cap: Z) (ask_price: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((-j) * ask_price ) > ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (j <= buy_cap)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : ((i - 1 ) <= wait_days)) (PreH14 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (1 <= buy_cap)) (PreH17 : (buy_cap <= max_stock)) (PreH18 : (1 <= ask_price)) (PreH19 : (ask_price <= 1000)) (PreH20 : (1 <= j)) (PreH21 : (j <= (buy_cap + 1 ))) (PreH22 : (((@Zlength Z) (ap_l)) = days)) (PreH23 : (((@Zlength Z) (bp_l)) = days)) (PreH24 : (((@Zlength Z) (buy_l)) = days)) (PreH25 : (((@Zlength Z) (sell_l)) = days)) (PreH26 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH27 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH28 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH29 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH30 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH31 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH32 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH33 : (StockEarlyBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH34 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH35 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH36 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH37 : (j <= (((@Znth Z) ((i - 1 )) (buy_l) (0)) + 1 ))) (PreH38 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH39 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -1506,7 +1746,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i * width )) ”
 .
 
-Definition maximum_profit_safety_wit_55 :=
+Definition maximum_profit_safety_wit_61 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (buy_cap: Z) (ask_price: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((-j) * ask_price ) > ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (j <= buy_cap)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : ((i - 1 ) <= wait_days)) (PreH14 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (1 <= buy_cap)) (PreH17 : (buy_cap <= max_stock)) (PreH18 : (1 <= ask_price)) (PreH19 : (ask_price <= 1000)) (PreH20 : (1 <= j)) (PreH21 : (j <= (buy_cap + 1 ))) (PreH22 : (((@Zlength Z) (ap_l)) = days)) (PreH23 : (((@Zlength Z) (bp_l)) = days)) (PreH24 : (((@Zlength Z) (buy_l)) = days)) (PreH25 : (((@Zlength Z) (sell_l)) = days)) (PreH26 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH27 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH28 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH29 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH30 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH31 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH32 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH33 : (StockEarlyBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH34 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH35 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH36 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH37 : (j <= (((@Znth Z) ((i - 1 )) (buy_l) (0)) + 1 ))) (PreH38 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH39 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -1537,7 +1777,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_56 :=
+Definition maximum_profit_safety_wit_62 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (buy_cap: Z) (ask_price: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((-j) * ask_price ) > ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (j <= buy_cap)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : ((i - 1 ) <= wait_days)) (PreH14 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (1 <= buy_cap)) (PreH17 : (buy_cap <= max_stock)) (PreH18 : (1 <= ask_price)) (PreH19 : (ask_price <= 1000)) (PreH20 : (1 <= j)) (PreH21 : (j <= (buy_cap + 1 ))) (PreH22 : (((@Zlength Z) (ap_l)) = days)) (PreH23 : (((@Zlength Z) (bp_l)) = days)) (PreH24 : (((@Zlength Z) (buy_l)) = days)) (PreH25 : (((@Zlength Z) (sell_l)) = days)) (PreH26 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH27 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH28 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH29 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH30 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH31 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH32 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH33 : (StockEarlyBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH34 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH35 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH36 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH37 : (j <= (((@Znth Z) ((i - 1 )) (buy_l) (0)) + 1 ))) (PreH38 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH39 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> ((-j) * ask_price ))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -1567,7 +1807,37 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_57 :=
+Definition maximum_profit_safety_wit_63 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (buy_cap: Z) (ask_price: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((-j) * ask_price ) > ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (j <= buy_cap)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : ((i - 1 ) <= wait_days)) (PreH14 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (1 <= buy_cap)) (PreH17 : (buy_cap <= max_stock)) (PreH18 : (1 <= ask_price)) (PreH19 : (ask_price <= 1000)) (PreH20 : (1 <= j)) (PreH21 : (j <= (buy_cap + 1 ))) (PreH22 : (((@Zlength Z) (ap_l)) = days)) (PreH23 : (((@Zlength Z) (bp_l)) = days)) (PreH24 : (((@Zlength Z) (buy_l)) = days)) (PreH25 : (((@Zlength Z) (sell_l)) = days)) (PreH26 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH27 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH28 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH29 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH30 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH31 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH32 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH33 : (StockEarlyBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH34 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH35 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH36 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH37 : (j <= (((@Znth Z) ((i - 1 )) (buy_l) (0)) + 1 ))) (PreH38 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH39 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> ((-j) * ask_price ))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) i 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_64 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (buy_cap: Z) (ask_price: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((-j) * ask_price ) <= ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (j <= buy_cap)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : ((i - 1 ) <= wait_days)) (PreH14 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (1 <= buy_cap)) (PreH17 : (buy_cap <= max_stock)) (PreH18 : (1 <= ask_price)) (PreH19 : (ask_price <= 1000)) (PreH20 : (1 <= j)) (PreH21 : (j <= (buy_cap + 1 ))) (PreH22 : (((@Zlength Z) (ap_l)) = days)) (PreH23 : (((@Zlength Z) (bp_l)) = days)) (PreH24 : (((@Zlength Z) (buy_l)) = days)) (PreH25 : (((@Zlength Z) (sell_l)) = days)) (PreH26 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH27 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH28 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH29 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH30 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH31 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH32 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH33 : (StockEarlyBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH34 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH35 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH36 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH37 : (j <= (((@Znth Z) ((i - 1 )) (buy_l) (0)) + 1 ))) (PreH38 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH39 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -1597,7 +1867,37 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_58 :=
+Definition maximum_profit_safety_wit_65 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (buy_cap: Z) (ask_price: Z) (j: Z)  `(Inhabited (@list Z)) (PreH1 : (((-j) * ask_price ) <= ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (j <= buy_cap)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : ((i - 1 ) <= wait_days)) (PreH14 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (1 <= buy_cap)) (PreH17 : (buy_cap <= max_stock)) (PreH18 : (1 <= ask_price)) (PreH19 : (ask_price <= 1000)) (PreH20 : (1 <= j)) (PreH21 : (j <= (buy_cap + 1 ))) (PreH22 : (((@Zlength Z) (ap_l)) = days)) (PreH23 : (((@Zlength Z) (bp_l)) = days)) (PreH24 : (((@Zlength Z) (buy_l)) = days)) (PreH25 : (((@Zlength Z) (sell_l)) = days)) (PreH26 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH27 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH28 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH29 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH30 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH31 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH32 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH33 : (StockEarlyBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH34 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH35 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH36 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH37 : (j <= (((@Znth Z) ((i - 1 )) (buy_l) (0)) + 1 ))) (PreH38 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH39 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) i 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_66 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) > wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "source_day" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -1623,7 +1923,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= ((i - wait_days ) - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_59 :=
+Definition maximum_profit_safety_wit_67 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) > wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "source_day" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -1649,7 +1949,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i - wait_days )) ”
 .
 
-Definition maximum_profit_safety_wit_60 :=
+Definition maximum_profit_safety_wit_68 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) > wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "source_day" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -1675,7 +1975,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_61 :=
+Definition maximum_profit_safety_wit_69 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) > wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "bid_price" ) )) # Int  |->_)
   **  ((( &( "source_day" ) )) # Int  |-> ((i - wait_days ) - 1 ))
@@ -1702,7 +2002,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_62 :=
+Definition maximum_profit_safety_wit_70 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) > wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "bid_price" ) )) # Int  |->_)
   **  ((( &( "source_day" ) )) # Int  |-> ((i - wait_days ) - 1 ))
@@ -1729,7 +2029,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_63 :=
+Definition maximum_profit_safety_wit_71 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) > wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "sell_cap" ) )) # Int  |->_)
   **  (IntArray.full bp days bp_l )
@@ -1757,7 +2057,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_64 :=
+Definition maximum_profit_safety_wit_72 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) > wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "sell_cap" ) )) # Int  |->_)
   **  (IntArray.full bp days bp_l )
@@ -1785,7 +2085,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_65 :=
+Definition maximum_profit_safety_wit_73 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) > wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "head" ) )) # Int  |->_)
   **  (IntArray.full sell_limit days sell_l )
@@ -1814,7 +2114,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_66 :=
+Definition maximum_profit_safety_wit_74 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) > wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "tail" ) )) # Int  |->_)
   **  ((( &( "head" ) )) # Int  |-> 0)
@@ -1844,7 +2144,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_67 :=
+Definition maximum_profit_safety_wit_75 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) > wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "tail" ) )) # Int  |-> 0)
@@ -1875,7 +2175,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (max_stock - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_68 :=
+Definition maximum_profit_safety_wit_76 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z)  (PreH1 : ((i - 1 ) > wait_days)) (PreH2 : (j > max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j <= (max_stock + 1 ))) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockCopyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "tail" ) )) # Int  |-> 0)
@@ -1906,7 +2206,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_69 :=
+Definition maximum_profit_safety_wit_77 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (0 <= wait_days)) (PreH4 : (wait_days < days)) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (wait_days < (i - 1 ))) (PreH12 : (source_day = ((i - wait_days ) - 1 ))) (PreH13 : (0 < source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (1 <= bid_price)) (PreH18 : (bid_price <= 1000)) (PreH19 : (1 <= sell_cap)) (PreH20 : (sell_cap <= max_stock)) (PreH21 : ((-1) <= j)) (PreH22 : (j <= (max_stock - 1 ))) (PreH23 : (0 <= head)) (PreH24 : (head <= tail)) (PreH25 : (tail <= ((max_stock - j ) - 1 ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) ((j + sell_cap ) + 1 ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (j < max_stock)) (PreH44 : (tail <= ((@Zlength Z) (queue_l)))) (PreH45 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH46 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "width" ) )) # Int  |-> width)
@@ -1937,7 +2237,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_70 :=
+Definition maximum_profit_safety_wit_78 :=
 (
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (j: Z) (sell_cap: Z) (head: Z) (tail: Z) (bid_price: Z)  (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (0 <= wait_days)) (PreH5 : (wait_days < days)) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (source_day = ((i - wait_days ) - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (0 <= j)) (PreH17 : (j < max_stock)) (PreH18 : (1 <= sell_cap)) (PreH19 : (sell_cap <= max_stock)) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= ((max_stock - j ) - 1 ))) (PreH23 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH24 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH25 : (1 <= bid_price)) (PreH26 : (bid_price <= 1000)) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueueExpiring dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : ((-1) <= j)) (PreH45 : (tail <= ((@Zlength Z) (queue_l)))) (PreH46 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH47 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (IntArray.full ( &( "queue_index" ) ) width queue_l )
@@ -1999,7 +2299,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= ((Znth head queue_l 0) - sell_cap )) ”
 ).
 
-Definition maximum_profit_safety_wit_70_split_goal_1 :=
+Definition maximum_profit_safety_wit_78_split_goal_1 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (j: Z) (sell_cap: Z) (head: Z) (tail: Z) (bid_price: Z)  (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (0 <= wait_days)) (PreH5 : (wait_days < days)) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (source_day = ((i - wait_days ) - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (0 <= j)) (PreH17 : (j < max_stock)) (PreH18 : (1 <= sell_cap)) (PreH19 : (sell_cap <= max_stock)) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= ((max_stock - j ) - 1 ))) (PreH23 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH24 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH25 : (1 <= bid_price)) (PreH26 : (bid_price <= 1000)) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueueExpiring dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : ((-1) <= j)) (PreH45 : (tail <= ((@Zlength Z) (queue_l)))) (PreH46 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH47 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (IntArray.full ( &( "queue_index" ) ) width queue_l )
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -2029,7 +2329,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ (((Znth head queue_l 0) - sell_cap ) <= INT_MAX) ”
 .
 
-Definition maximum_profit_safety_wit_70_split_goal_2 :=
+Definition maximum_profit_safety_wit_78_split_goal_2 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (j: Z) (sell_cap: Z) (head: Z) (tail: Z) (bid_price: Z)  (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (0 <= wait_days)) (PreH5 : (wait_days < days)) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (source_day = ((i - wait_days ) - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (0 <= j)) (PreH17 : (j < max_stock)) (PreH18 : (1 <= sell_cap)) (PreH19 : (sell_cap <= max_stock)) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= ((max_stock - j ) - 1 ))) (PreH23 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH24 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH25 : (1 <= bid_price)) (PreH26 : (bid_price <= 1000)) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueueExpiring dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : ((-1) <= j)) (PreH45 : (tail <= ((@Zlength Z) (queue_l)))) (PreH46 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH47 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (IntArray.full ( &( "queue_index" ) ) width queue_l )
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -2059,7 +2359,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ ((INT_MIN) <= ((Znth head queue_l 0) - sell_cap )) ”
 .
 
-Definition maximum_profit_safety_wit_71 :=
+Definition maximum_profit_safety_wit_79 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (j: Z) (sell_cap: Z) (head: Z) (tail: Z) (bid_price: Z)  (PreH1 : (((Znth head queue_l 0) - sell_cap ) > j)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (0 <= wait_days)) (PreH6 : (wait_days < days)) (PreH7 : (1 <= days)) (PreH8 : (days <= 990)) (PreH9 : (1 <= max_stock)) (PreH10 : (max_stock <= 990)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (source_day = ((i - wait_days ) - 1 ))) (PreH15 : (0 < source_day)) (PreH16 : (source_day < i)) (PreH17 : (0 <= j)) (PreH18 : (j < max_stock)) (PreH19 : (1 <= sell_cap)) (PreH20 : (sell_cap <= max_stock)) (PreH21 : (0 <= head)) (PreH22 : (head <= tail)) (PreH23 : (tail <= ((max_stock - j ) - 1 ))) (PreH24 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH25 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH26 : (1 <= bid_price)) (PreH27 : (bid_price <= 1000)) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueueExpiring dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : ((-1) <= j)) (PreH46 : (tail <= ((@Zlength Z) (queue_l)))) (PreH47 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH48 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (IntArray.full ( &( "queue_index" ) ) width queue_l )
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -2090,7 +2390,38 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (head + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_72 :=
+Definition maximum_profit_safety_wit_80 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (j: Z) (sell_cap: Z) (head: Z) (tail: Z) (bid_price: Z)  (PreH1 : (((Znth head queue_l 0) - sell_cap ) > j)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (0 <= wait_days)) (PreH6 : (wait_days < days)) (PreH7 : (1 <= days)) (PreH8 : (days <= 990)) (PreH9 : (1 <= max_stock)) (PreH10 : (max_stock <= 990)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (source_day = ((i - wait_days ) - 1 ))) (PreH15 : (0 < source_day)) (PreH16 : (source_day < i)) (PreH17 : (0 <= j)) (PreH18 : (j < max_stock)) (PreH19 : (1 <= sell_cap)) (PreH20 : (sell_cap <= max_stock)) (PreH21 : (0 <= head)) (PreH22 : (head <= tail)) (PreH23 : (tail <= ((max_stock - j ) - 1 ))) (PreH24 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH25 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH26 : (1 <= bid_price)) (PreH27 : (bid_price <= 1000)) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueueExpiring dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : ((-1) <= j)) (PreH46 : (tail <= ((@Zlength Z) (queue_l)))) (PreH47 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH48 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_81 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (wait_days < (i - 1 ))) (PreH12 : (0 < source_day)) (PreH13 : (source_day < i)) (PreH14 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH15 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH16 : (1 <= bid_price)) (PreH17 : (bid_price <= 1000)) (PreH18 : (0 <= j)) (PreH19 : (j < max_stock)) (PreH20 : (source_day < (days + 1 ))) (PreH21 : ((j + 1 ) < width)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= ((max_stock - j ) - 1 ))) (PreH25 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : ((-1) <= j)) (PreH45 : (tail <= ((@Zlength Z) (queue_l)))) (PreH46 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH47 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -2121,7 +2452,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_73 :=
+Definition maximum_profit_safety_wit_82 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (wait_days < (i - 1 ))) (PreH12 : (0 < source_day)) (PreH13 : (source_day < i)) (PreH14 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH15 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH16 : (1 <= bid_price)) (PreH17 : (bid_price <= 1000)) (PreH18 : (0 <= j)) (PreH19 : (j < max_stock)) (PreH20 : (source_day < (days + 1 ))) (PreH21 : ((j + 1 ) < width)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= ((max_stock - j ) - 1 ))) (PreH25 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : ((-1) <= j)) (PreH45 : (tail <= ((@Zlength Z) (queue_l)))) (PreH46 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH47 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -2152,7 +2483,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (source_day * width )) ”
 .
 
-Definition maximum_profit_safety_wit_74 :=
+Definition maximum_profit_safety_wit_83 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (wait_days < (i - 1 ))) (PreH12 : (0 < source_day)) (PreH13 : (source_day < i)) (PreH14 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH15 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH16 : (1 <= bid_price)) (PreH17 : (bid_price <= 1000)) (PreH18 : (0 <= j)) (PreH19 : (j < max_stock)) (PreH20 : (source_day < (days + 1 ))) (PreH21 : ((j + 1 ) < width)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= ((max_stock - j ) - 1 ))) (PreH25 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : ((-1) <= j)) (PreH45 : (tail <= ((@Zlength Z) (queue_l)))) (PreH46 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH47 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -2183,7 +2514,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_75 :=
+Definition maximum_profit_safety_wit_84 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (wait_days < (i - 1 ))) (PreH12 : (0 < source_day)) (PreH13 : (source_day < i)) (PreH14 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH15 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH16 : (1 <= bid_price)) (PreH17 : (bid_price <= 1000)) (PreH18 : (0 <= j)) (PreH19 : (j < max_stock)) (PreH20 : (source_day < (days + 1 ))) (PreH21 : ((j + 1 ) < width)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= ((max_stock - j ) - 1 ))) (PreH25 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : ((-1) <= j)) (PreH45 : (tail <= ((@Zlength Z) (queue_l)))) (PreH46 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH47 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -2214,7 +2545,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_76 :=
+Definition maximum_profit_safety_wit_85 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (0 < source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (1 <= bid_price)) (PreH18 : (bid_price <= 1000)) (PreH19 : (0 <= j)) (PreH20 : (j < max_stock)) (PreH21 : (source_day < (days + 1 ))) (PreH22 : ((j + 1 ) < width)) (PreH23 : (0 <= head)) (PreH24 : (head <= tail)) (PreH25 : (tail <= ((max_stock - j ) - 1 ))) (PreH26 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : ((-1) <= j)) (PreH46 : (tail <= ((@Zlength Z) (queue_l)))) (PreH47 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH48 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "last_index" ) )) # Int  |->_)
   **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
@@ -2248,7 +2579,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_77 :=
+Definition maximum_profit_safety_wit_86 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (0 < source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (1 <= bid_price)) (PreH18 : (bid_price <= 1000)) (PreH19 : (0 <= j)) (PreH20 : (j < max_stock)) (PreH21 : (source_day < (days + 1 ))) (PreH22 : ((j + 1 ) < width)) (PreH23 : (0 <= head)) (PreH24 : (head <= tail)) (PreH25 : (tail <= ((max_stock - j ) - 1 ))) (PreH26 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : ((-1) <= j)) (PreH46 : (tail <= ((@Zlength Z) (queue_l)))) (PreH47 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH48 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "last_index" ) )) # Int  |->_)
   **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
@@ -2282,7 +2613,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_78 :=
+Definition maximum_profit_safety_wit_87 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
   **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
@@ -2316,7 +2647,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (tail - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_79 :=
+Definition maximum_profit_safety_wit_88 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
   **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
@@ -2350,531 +2681,12 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_80 :=
-(
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ ((((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) )) ”
-) \/
-(
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ ((((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) )) ”
-).
-
-Definition maximum_profit_safety_wit_80_split_goal_1 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ ((((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) ) <= INT_MAX) ”
-.
-
-Definition maximum_profit_safety_wit_80_split_goal_2 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ ((INT_MIN) <= (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) )) ”
-.
-
-Definition maximum_profit_safety_wit_81 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ (((j + 1 ) * bid_price ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((j + 1 ) * bid_price )) ”
-.
-
-Definition maximum_profit_safety_wit_82 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ ((j + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (j + 1 )) ”
-.
-
-Definition maximum_profit_safety_wit_83 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ ((j + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (j + 1 )) ”
-.
-
-Definition maximum_profit_safety_wit_84 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ ((source_day * width ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (source_day * width )) ”
-.
-
-Definition maximum_profit_safety_wit_85 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition maximum_profit_safety_wit_86 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition maximum_profit_safety_wit_87 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition maximum_profit_safety_wit_88 :=
-(
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ ((((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) )) ”
-) \/
-(
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ ((((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) )) ”
-).
-
-Definition maximum_profit_safety_wit_88_split_goal_1 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ ((((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) ) <= INT_MAX) ”
-.
-
-Definition maximum_profit_safety_wit_88_split_goal_2 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ ((INT_MIN) <= (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) )) ”
-.
-
 Definition maximum_profit_safety_wit_89 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+(
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
   **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
   **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
@@ -2900,16 +2712,118 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   **  (IntArray.full bp days bp_l )
   **  (IntArray.full buy_limit days buy_l )
   **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
 |--
-  “ (((j + 1 ) * bid_price ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((j + 1 ) * bid_price )) ”
+  “ ((((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) )) ”
+) \/
+(
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ ((((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) )) ”
+).
+
+Definition maximum_profit_safety_wit_89_split_goal_1 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ ((((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) ) <= INT_MAX) ”
+.
+
+Definition maximum_profit_safety_wit_89_split_goal_2 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ ((INT_MIN) <= (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) )) ”
 .
 
 Definition maximum_profit_safety_wit_90 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
   **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
   **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
@@ -2935,16 +2849,16 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   **  (IntArray.full bp days bp_l )
   **  (IntArray.full buy_limit days buy_l )
   **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
 |--
-  “ ((j + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (j + 1 )) ”
+  “ (((j + 1 ) * bid_price ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((j + 1 ) * bid_price )) ”
 .
 
 Definition maximum_profit_safety_wit_91 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
   **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
   **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
@@ -2970,13 +2884,430 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   **  (IntArray.full bp days bp_l )
   **  (IntArray.full buy_limit days buy_l )
   **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
 |--
   “ ((j + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
 Definition maximum_profit_safety_wit_92 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ ((j + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (j + 1 )) ”
+.
+
+Definition maximum_profit_safety_wit_93 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ ((source_day * width ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (source_day * width )) ”
+.
+
+Definition maximum_profit_safety_wit_94 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition maximum_profit_safety_wit_95 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_96 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_97 :=
+(
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ ((((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) )) ”
+) \/
+(
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ ((((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) )) ”
+).
+
+Definition maximum_profit_safety_wit_97_split_goal_1 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ ((((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) ) <= INT_MAX) ”
+.
+
+Definition maximum_profit_safety_wit_97_split_goal_2 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ ((INT_MIN) <= (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j + 1 ) * bid_price ) )) ”
+.
+
+Definition maximum_profit_safety_wit_98 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (((j + 1 ) * bid_price ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((j + 1 ) * bid_price )) ”
+.
+
+Definition maximum_profit_safety_wit_99 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ ((j + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (j + 1 )) ”
+.
+
+Definition maximum_profit_safety_wit_100 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j + 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j + 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ ((j + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (j + 1 )) ”
+.
+
+Definition maximum_profit_safety_wit_101 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "incoming_score" ) )) # Int  |->_)
   **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
@@ -3011,7 +3342,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (source_day * width )) ”
 .
 
-Definition maximum_profit_safety_wit_93 :=
+Definition maximum_profit_safety_wit_102 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "incoming_score" ) )) # Int  |->_)
   **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
@@ -3046,7 +3377,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_94 :=
+Definition maximum_profit_safety_wit_103 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "incoming_score" ) )) # Int  |->_)
   **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
@@ -3081,7 +3412,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_95 :=
+Definition maximum_profit_safety_wit_104 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j + 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= j)) (PreH21 : (j < max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j + 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : ((head < tail) -> (j <= (Znth head queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) (j + sell_cap ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : ((-1) <= j)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "incoming_score" ) )) # Int  |->_)
   **  ((( &( "last_index" ) )) # Int  |-> (j + 1 ))
@@ -3116,7 +3447,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_96 :=
+Definition maximum_profit_safety_wit_105 :=
 (
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j < max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= ((max_stock - j ) - 1 ))) (PreH23 : (0 <= last_index)) (PreH24 : (last_index <= max_stock)) (PreH25 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH26 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH40 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH41 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : ((-1) <= j)) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
@@ -3186,7 +3517,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * bid_price ) )) ”
 ).
 
-Definition maximum_profit_safety_wit_96_split_goal_1 :=
+Definition maximum_profit_safety_wit_105_split_goal_1 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j < max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= ((max_stock - j ) - 1 ))) (PreH23 : (0 <= last_index)) (PreH24 : (last_index <= max_stock)) (PreH25 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH26 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH40 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH41 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : ((-1) <= j)) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -3220,7 +3551,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * bid_price ) ) <= INT_MAX) ”
 .
 
-Definition maximum_profit_safety_wit_96_split_goal_2 :=
+Definition maximum_profit_safety_wit_105_split_goal_2 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j < max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= ((max_stock - j ) - 1 ))) (PreH23 : (0 <= last_index)) (PreH24 : (last_index <= max_stock)) (PreH25 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH26 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH40 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH41 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : ((-1) <= j)) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -3254,7 +3585,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ ((INT_MIN) <= (((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * bid_price ) )) ”
 .
 
-Definition maximum_profit_safety_wit_97 :=
+Definition maximum_profit_safety_wit_106 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j < max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= ((max_stock - j ) - 1 ))) (PreH23 : (0 <= last_index)) (PreH24 : (last_index <= max_stock)) (PreH25 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH26 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH40 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH41 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : ((-1) <= j)) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -3289,7 +3620,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (last_index * bid_price )) ”
 .
 
-Definition maximum_profit_safety_wit_98 :=
+Definition maximum_profit_safety_wit_107 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j < max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= ((max_stock - j ) - 1 ))) (PreH23 : (0 <= last_index)) (PreH24 : (last_index <= max_stock)) (PreH25 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH26 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH40 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH41 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : ((-1) <= j)) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -3322,7 +3653,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (source_day * width )) ”
 .
 
-Definition maximum_profit_safety_wit_99 :=
+Definition maximum_profit_safety_wit_108 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j < max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= ((max_stock - j ) - 1 ))) (PreH23 : (0 <= last_index)) (PreH24 : (last_index <= max_stock)) (PreH25 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH26 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH40 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH41 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : ((-1) <= j)) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -3355,7 +3686,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_100 :=
+Definition maximum_profit_safety_wit_109 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * bid_price ) ) <= incoming_score)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j < max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH18 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH19 : (0 <= bid_price)) (PreH20 : (bid_price <= 1000)) (PreH21 : (0 <= head)) (PreH22 : (head <= tail)) (PreH23 : (tail <= ((max_stock - j ) - 1 ))) (PreH24 : (0 <= last_index)) (PreH25 : (last_index <= max_stock)) (PreH26 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH27 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH41 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH43 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH46 : (i <= ((@Zlength Z) (ap_l)))) (PreH47 : (source_day = ((i - wait_days ) - 1 ))) (PreH48 : (0 < source_day)) (PreH49 : ((-1) <= j)) (PreH50 : (tail <= ((@Zlength Z) (queue_l)))) (PreH51 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH52 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -3390,7 +3721,42 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (tail - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_101 :=
+Definition maximum_profit_safety_wit_110 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * bid_price ) ) <= incoming_score)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j < max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH18 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH19 : (0 <= bid_price)) (PreH20 : (bid_price <= 1000)) (PreH21 : (0 <= head)) (PreH22 : (head <= tail)) (PreH23 : (tail <= ((max_stock - j ) - 1 ))) (PreH24 : (0 <= last_index)) (PreH25 : (last_index <= max_stock)) (PreH26 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH27 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH41 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH43 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH46 : (i <= ((@Zlength Z) (ap_l)))) (PreH47 : (source_day = ((i - wait_days ) - 1 ))) (PreH48 : (0 < source_day)) (PreH49 : ((-1) <= j)) (PreH50 : (tail <= ((@Zlength Z) (queue_l)))) (PreH51 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH52 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  ((( &( "last_index" ) )) # Int  |-> last_index)
+  **  ((( &( "incoming_score" ) )) # Int  |-> incoming_score)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_111 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < (tail - 1 ))) (PreH2 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * bid_price ) ) <= incoming_score)) (PreH3 : (head < tail)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (1 <= i)) (PreH13 : (i <= days)) (PreH14 : (0 <= j)) (PreH15 : (j < max_stock)) (PreH16 : (0 <= source_day)) (PreH17 : (source_day < i)) (PreH18 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH19 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH20 : (0 <= bid_price)) (PreH21 : (bid_price <= 1000)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= ((max_stock - j ) - 1 ))) (PreH25 : (0 <= last_index)) (PreH26 : (last_index <= max_stock)) (PreH27 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH28 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH42 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH43 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH44 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH46 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH47 : (i <= ((@Zlength Z) (ap_l)))) (PreH48 : (source_day = ((i - wait_days ) - 1 ))) (PreH49 : (0 < source_day)) (PreH50 : ((-1) <= j)) (PreH51 : (tail <= ((@Zlength Z) (queue_l)))) (PreH52 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH53 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -3425,7 +3791,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= ((tail - 1 ) - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_102 :=
+Definition maximum_profit_safety_wit_112 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < (tail - 1 ))) (PreH2 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * bid_price ) ) <= incoming_score)) (PreH3 : (head < tail)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (1 <= i)) (PreH13 : (i <= days)) (PreH14 : (0 <= j)) (PreH15 : (j < max_stock)) (PreH16 : (0 <= source_day)) (PreH17 : (source_day < i)) (PreH18 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH19 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH20 : (0 <= bid_price)) (PreH21 : (bid_price <= 1000)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= ((max_stock - j ) - 1 ))) (PreH25 : (0 <= last_index)) (PreH26 : (last_index <= max_stock)) (PreH27 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH28 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH42 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH43 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH44 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH46 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH47 : (i <= ((@Zlength Z) (ap_l)))) (PreH48 : (source_day = ((i - wait_days ) - 1 ))) (PreH49 : (0 < source_day)) (PreH50 : ((-1) <= j)) (PreH51 : (tail <= ((@Zlength Z) (queue_l)))) (PreH52 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH53 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -3460,7 +3826,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_103 :=
+Definition maximum_profit_safety_wit_113 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j < max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= ((max_stock - j ) - 1 ))) (PreH23 : (0 <= last_index)) (PreH24 : (last_index <= max_stock)) (PreH25 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH26 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH40 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH41 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : ((-1) <= j)) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -3493,7 +3859,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_104 :=
+Definition maximum_profit_safety_wit_114 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j < max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= ((max_stock - j ) - 1 ))) (PreH23 : (0 <= last_index)) (PreH24 : (last_index <= max_stock)) (PreH25 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH26 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH40 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH41 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : ((-1) <= j)) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -3526,7 +3892,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_105 :=
+Definition maximum_profit_safety_wit_115 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * bid_price ) ) > incoming_score)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j < max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH18 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH19 : (0 <= bid_price)) (PreH20 : (bid_price <= 1000)) (PreH21 : (0 <= head)) (PreH22 : (head <= tail)) (PreH23 : (tail <= ((max_stock - j ) - 1 ))) (PreH24 : (0 <= last_index)) (PreH25 : (last_index <= max_stock)) (PreH26 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH27 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH41 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH43 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH46 : (i <= ((@Zlength Z) (ap_l)))) (PreH47 : (source_day = ((i - wait_days ) - 1 ))) (PreH48 : (0 < source_day)) (PreH49 : ((-1) <= j)) (PreH50 : (tail <= ((@Zlength Z) (queue_l)))) (PreH51 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH52 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -3561,7 +3927,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_106 :=
+Definition maximum_profit_safety_wit_116 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * bid_price ) ) > incoming_score)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j < max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH18 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH19 : (0 <= bid_price)) (PreH20 : (bid_price <= 1000)) (PreH21 : (0 <= head)) (PreH22 : (head <= tail)) (PreH23 : (tail <= ((max_stock - j ) - 1 ))) (PreH24 : (0 <= last_index)) (PreH25 : (last_index <= max_stock)) (PreH26 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH27 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH41 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH43 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH46 : (i <= ((@Zlength Z) (ap_l)))) (PreH47 : (source_day = ((i - wait_days ) - 1 ))) (PreH48 : (0 < source_day)) (PreH49 : ((-1) <= j)) (PreH50 : (tail <= ((@Zlength Z) (queue_l)))) (PreH51 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH52 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -3596,7 +3962,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_107 :=
+Definition maximum_profit_safety_wit_117 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j < max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= ((max_stock - j ) - 1 ))) (PreH23 : (0 <= last_index)) (PreH24 : (last_index <= max_stock)) (PreH25 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH26 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH40 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH41 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : ((-1) <= j)) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (IntArray.full ( &( "queue_index" ) ) width ((@replace_Znth Z) (tail) ((j + 1 )) (queue_l)) )
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -3629,7 +3995,40 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (tail + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_108 :=
+Definition maximum_profit_safety_wit_118 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j < max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= ((max_stock - j ) - 1 ))) (PreH23 : (0 <= last_index)) (PreH24 : (last_index <= max_stock)) (PreH25 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH26 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH40 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH41 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : ((-1) <= j)) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (IntArray.full ( &( "queue_index" ) ) width ((@replace_Znth Z) (tail) ((j + 1 )) (queue_l)) )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  ((( &( "last_index" ) )) # Int  |-> last_index)
+  **  ((( &( "incoming_score" ) )) # Int  |-> incoming_score)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_119 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * bid_price ) ) > incoming_score)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j < max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH18 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH19 : (0 <= bid_price)) (PreH20 : (bid_price <= 1000)) (PreH21 : (0 <= head)) (PreH22 : (head <= tail)) (PreH23 : (tail <= ((max_stock - j ) - 1 ))) (PreH24 : (0 <= last_index)) (PreH25 : (last_index <= max_stock)) (PreH26 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH27 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH41 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH43 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH46 : (i <= ((@Zlength Z) (ap_l)))) (PreH47 : (source_day = ((i - wait_days ) - 1 ))) (PreH48 : (0 < source_day)) (PreH49 : ((-1) <= j)) (PreH50 : (tail <= ((@Zlength Z) (queue_l)))) (PreH51 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH52 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (IntArray.full ( &( "queue_index" ) ) width ((@replace_Znth Z) (tail) ((j + 1 )) (queue_l)) )
   **  (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
@@ -3664,7 +4063,42 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (tail + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_109 :=
+Definition maximum_profit_safety_wit_120 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * bid_price ) ) > incoming_score)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j < max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH18 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH19 : (0 <= bid_price)) (PreH20 : (bid_price <= 1000)) (PreH21 : (0 <= head)) (PreH22 : (head <= tail)) (PreH23 : (tail <= ((max_stock - j ) - 1 ))) (PreH24 : (0 <= last_index)) (PreH25 : (last_index <= max_stock)) (PreH26 : (incoming_score = ((Znth (j + 1 ) (Znth source_day dp_l inhabitant) 0) + ((j + 1 ) * bid_price ) ))) (PreH27 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockSellQueuePopping dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH41 : ((@Forall Z) (Z.le (0)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH42 : ((@Forall Z) (Z.ge (max_stock)) ((@sublist Z) (head) (tail) (queue_l)) )) (PreH43 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH46 : (i <= ((@Zlength Z) (ap_l)))) (PreH47 : (source_day = ((i - wait_days ) - 1 ))) (PreH48 : (0 < source_day)) (PreH49 : ((-1) <= j)) (PreH50 : (tail <= ((@Zlength Z) (queue_l)))) (PreH51 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH52 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (IntArray.full ( &( "queue_index" ) ) width ((@replace_Znth Z) (tail) ((j + 1 )) (queue_l)) )
+  **  (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  ((( &( "last_index" ) )) # Int  |-> last_index)
+  **  ((( &( "incoming_score" ) )) # Int  |-> incoming_score)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_121 :=
 (
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (wait_days < (i - 1 ))) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= source_day)) (PreH13 : (source_day < i)) (PreH14 : (0 <= bid_price)) (PreH15 : (bid_price <= 1000)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= j)) (PreH19 : (j < max_stock)) (PreH20 : (0 <= best_index)) (PreH21 : (best_index <= max_stock)) (PreH22 : (best_index = (Znth head queue_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= (max_stock - j ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
@@ -3734,7 +4168,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= ((((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)) + (best_index * bid_price ) ) - (j * bid_price ) )) ”
 ).
 
-Definition maximum_profit_safety_wit_109_split_goal_1 :=
+Definition maximum_profit_safety_wit_121_split_goal_1 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (wait_days < (i - 1 ))) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= source_day)) (PreH13 : (source_day < i)) (PreH14 : (0 <= bid_price)) (PreH15 : (bid_price <= 1000)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= j)) (PreH19 : (j < max_stock)) (PreH20 : (0 <= best_index)) (PreH21 : (best_index <= max_stock)) (PreH22 : (best_index = (Znth head queue_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= (max_stock - j ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) best_index 0 width (Znth source_day dp_l inhabitant) )
@@ -3768,7 +4202,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ (((((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)) + (best_index * bid_price ) ) - (j * bid_price ) ) <= INT_MAX) ”
 .
 
-Definition maximum_profit_safety_wit_109_split_goal_2 :=
+Definition maximum_profit_safety_wit_121_split_goal_2 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (wait_days < (i - 1 ))) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= source_day)) (PreH13 : (source_day < i)) (PreH14 : (0 <= bid_price)) (PreH15 : (bid_price <= 1000)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= j)) (PreH19 : (j < max_stock)) (PreH20 : (0 <= best_index)) (PreH21 : (best_index <= max_stock)) (PreH22 : (best_index = (Znth head queue_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= (max_stock - j ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) best_index 0 width (Znth source_day dp_l inhabitant) )
@@ -3802,7 +4236,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ ((INT_MIN) <= ((((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)) + (best_index * bid_price ) ) - (j * bid_price ) )) ”
 .
 
-Definition maximum_profit_safety_wit_110 :=
+Definition maximum_profit_safety_wit_122 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (wait_days < (i - 1 ))) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= source_day)) (PreH13 : (source_day < i)) (PreH14 : (0 <= bid_price)) (PreH15 : (bid_price <= 1000)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= j)) (PreH19 : (j < max_stock)) (PreH20 : (0 <= best_index)) (PreH21 : (best_index <= max_stock)) (PreH22 : (best_index = (Znth head queue_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= (max_stock - j ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) best_index 0 width (Znth source_day dp_l inhabitant) )
@@ -3837,7 +4271,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j * bid_price )) ”
 .
 
-Definition maximum_profit_safety_wit_111 :=
+Definition maximum_profit_safety_wit_123 :=
 (
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (wait_days < (i - 1 ))) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= source_day)) (PreH13 : (source_day < i)) (PreH14 : (0 <= bid_price)) (PreH15 : (bid_price <= 1000)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= j)) (PreH19 : (j < max_stock)) (PreH20 : (0 <= best_index)) (PreH21 : (best_index <= max_stock)) (PreH22 : (best_index = (Znth head queue_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= (max_stock - j ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
@@ -3907,7 +4341,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)) + (best_index * bid_price ) )) ”
 ).
 
-Definition maximum_profit_safety_wit_111_split_goal_1 :=
+Definition maximum_profit_safety_wit_123_split_goal_1 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (wait_days < (i - 1 ))) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= source_day)) (PreH13 : (source_day < i)) (PreH14 : (0 <= bid_price)) (PreH15 : (bid_price <= 1000)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= j)) (PreH19 : (j < max_stock)) (PreH20 : (0 <= best_index)) (PreH21 : (best_index <= max_stock)) (PreH22 : (best_index = (Znth head queue_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= (max_stock - j ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) best_index 0 width (Znth source_day dp_l inhabitant) )
@@ -3941,7 +4375,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ ((((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)) + (best_index * bid_price ) ) <= INT_MAX) ”
 .
 
-Definition maximum_profit_safety_wit_111_split_goal_2 :=
+Definition maximum_profit_safety_wit_123_split_goal_2 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (wait_days < (i - 1 ))) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= source_day)) (PreH13 : (source_day < i)) (PreH14 : (0 <= bid_price)) (PreH15 : (bid_price <= 1000)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= j)) (PreH19 : (j < max_stock)) (PreH20 : (0 <= best_index)) (PreH21 : (best_index <= max_stock)) (PreH22 : (best_index = (Znth head queue_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= (max_stock - j ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) best_index 0 width (Znth source_day dp_l inhabitant) )
@@ -3975,7 +4409,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ ((INT_MIN) <= (((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)) + (best_index * bid_price ) )) ”
 .
 
-Definition maximum_profit_safety_wit_112 :=
+Definition maximum_profit_safety_wit_124 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (wait_days < (i - 1 ))) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= source_day)) (PreH13 : (source_day < i)) (PreH14 : (0 <= bid_price)) (PreH15 : (bid_price <= 1000)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= j)) (PreH19 : (j < max_stock)) (PreH20 : (0 <= best_index)) (PreH21 : (best_index <= max_stock)) (PreH22 : (best_index = (Znth head queue_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= (max_stock - j ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) best_index 0 width (Znth source_day dp_l inhabitant) )
@@ -4010,7 +4444,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (best_index * bid_price )) ”
 .
 
-Definition maximum_profit_safety_wit_113 :=
+Definition maximum_profit_safety_wit_125 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (wait_days < (i - 1 ))) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= source_day)) (PreH13 : (source_day < i)) (PreH14 : (0 <= bid_price)) (PreH15 : (bid_price <= 1000)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= j)) (PreH19 : (j < max_stock)) (PreH20 : (0 <= best_index)) (PreH21 : (best_index <= max_stock)) (PreH22 : (best_index = (Znth head queue_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= (max_stock - j ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "sell_candidate" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -4043,7 +4477,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (source_day * width )) ”
 .
 
-Definition maximum_profit_safety_wit_114 :=
+Definition maximum_profit_safety_wit_126 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (wait_days < (i - 1 ))) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= source_day)) (PreH13 : (source_day < i)) (PreH14 : (0 <= bid_price)) (PreH15 : (bid_price <= 1000)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (0 <= j)) (PreH19 : (j < max_stock)) (PreH20 : (0 <= best_index)) (PreH21 : (best_index <= max_stock)) (PreH22 : (best_index = (Znth head queue_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= (max_stock - j ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "sell_candidate" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -4076,7 +4510,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_115 :=
+Definition maximum_profit_safety_wit_127 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (tail: Z) (bid_price: Z) (sell_cap: Z) (sell_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (wait_days < (i - 1 ))) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j < max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (0 <= best_index)) (PreH17 : (best_index <= max_stock)) (PreH18 : (best_index = (Znth head queue_l 0))) (PreH19 : (0 <= head)) (PreH20 : (head < tail)) (PreH21 : (tail <= (max_stock - j ))) (PreH22 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH23 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH24 : (((@Zlength Z) (ap_l)) = days)) (PreH25 : (((@Zlength Z) (bp_l)) = days)) (PreH26 : (((@Zlength Z) (buy_l)) = days)) (PreH27 : (((@Zlength Z) (sell_l)) = days)) (PreH28 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH29 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH30 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH31 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH32 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH33 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH35 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH36 : (sell_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * bid_price ) ) - (j * bid_price ) ))) (PreH37 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH38 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH39 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH41 : (i <= ((@Zlength Z) (ap_l)))) (PreH42 : (source_day = ((i - wait_days ) - 1 ))) (PreH43 : (0 < source_day)) (PreH44 : ((-1) <= j)) (PreH45 : (head <= tail)) (PreH46 : (tail <= ((@Zlength Z) (queue_l)))) (PreH47 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH48 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -4109,7 +4543,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i * width )) ”
 .
 
-Definition maximum_profit_safety_wit_116 :=
+Definition maximum_profit_safety_wit_128 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (tail: Z) (bid_price: Z) (sell_cap: Z) (sell_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (wait_days < (i - 1 ))) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= j)) (PreH13 : (j < max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (0 <= best_index)) (PreH17 : (best_index <= max_stock)) (PreH18 : (best_index = (Znth head queue_l 0))) (PreH19 : (0 <= head)) (PreH20 : (head < tail)) (PreH21 : (tail <= (max_stock - j ))) (PreH22 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH23 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH24 : (((@Zlength Z) (ap_l)) = days)) (PreH25 : (((@Zlength Z) (bp_l)) = days)) (PreH26 : (((@Zlength Z) (buy_l)) = days)) (PreH27 : (((@Zlength Z) (sell_l)) = days)) (PreH28 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH29 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH30 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH31 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH32 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH33 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH35 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH36 : (sell_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * bid_price ) ) - (j * bid_price ) ))) (PreH37 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH38 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH39 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH41 : (i <= ((@Zlength Z) (ap_l)))) (PreH42 : (source_day = ((i - wait_days ) - 1 ))) (PreH43 : (0 < source_day)) (PreH44 : ((-1) <= j)) (PreH45 : (head <= tail)) (PreH46 : (tail <= ((@Zlength Z) (queue_l)))) (PreH47 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH48 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -4142,7 +4576,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_117 :=
+Definition maximum_profit_safety_wit_129 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (tail: Z) (bid_price: Z) (sell_cap: Z) (sell_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (sell_candidate > ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (wait_days < (i - 1 ))) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j < max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (0 <= best_index)) (PreH18 : (best_index <= max_stock)) (PreH19 : (best_index = (Znth head queue_l 0))) (PreH20 : (0 <= head)) (PreH21 : (head < tail)) (PreH22 : (tail <= (max_stock - j ))) (PreH23 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH24 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH25 : (((@Zlength Z) (ap_l)) = days)) (PreH26 : (((@Zlength Z) (bp_l)) = days)) (PreH27 : (((@Zlength Z) (buy_l)) = days)) (PreH28 : (((@Zlength Z) (sell_l)) = days)) (PreH29 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH30 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH31 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH32 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH33 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH34 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH36 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH37 : (sell_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * bid_price ) ) - (j * bid_price ) ))) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -4177,7 +4611,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i * width )) ”
 .
 
-Definition maximum_profit_safety_wit_118 :=
+Definition maximum_profit_safety_wit_130 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (tail: Z) (bid_price: Z) (sell_cap: Z) (sell_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (sell_candidate > ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (wait_days < (i - 1 ))) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j < max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (0 <= best_index)) (PreH18 : (best_index <= max_stock)) (PreH19 : (best_index = (Znth head queue_l 0))) (PreH20 : (0 <= head)) (PreH21 : (head < tail)) (PreH22 : (tail <= (max_stock - j ))) (PreH23 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH24 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH25 : (((@Zlength Z) (ap_l)) = days)) (PreH26 : (((@Zlength Z) (bp_l)) = days)) (PreH27 : (((@Zlength Z) (buy_l)) = days)) (PreH28 : (((@Zlength Z) (sell_l)) = days)) (PreH29 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH30 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH31 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH32 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH33 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH34 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH36 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH37 : (sell_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * bid_price ) ) - (j * bid_price ) ))) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -4212,7 +4646,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_119 :=
+Definition maximum_profit_safety_wit_131 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (tail: Z) (bid_price: Z) (sell_cap: Z) (sell_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (sell_candidate > ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (wait_days < (i - 1 ))) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j < max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (0 <= best_index)) (PreH18 : (best_index <= max_stock)) (PreH19 : (best_index = (Znth head queue_l 0))) (PreH20 : (0 <= head)) (PreH21 : (head < tail)) (PreH22 : (tail <= (max_stock - j ))) (PreH23 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH24 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH25 : (((@Zlength Z) (ap_l)) = days)) (PreH26 : (((@Zlength Z) (bp_l)) = days)) (PreH27 : (((@Zlength Z) (buy_l)) = days)) (PreH28 : (((@Zlength Z) (sell_l)) = days)) (PreH29 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH30 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH31 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH32 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH33 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH34 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH36 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH37 : (sell_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * bid_price ) ) - (j * bid_price ) ))) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> sell_candidate)
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -4245,7 +4679,40 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_120 :=
+Definition maximum_profit_safety_wit_132 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (tail: Z) (bid_price: Z) (sell_cap: Z) (sell_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (sell_candidate > ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (wait_days < (i - 1 ))) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j < max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (0 <= best_index)) (PreH18 : (best_index <= max_stock)) (PreH19 : (best_index = (Znth head queue_l 0))) (PreH20 : (0 <= head)) (PreH21 : (head < tail)) (PreH22 : (tail <= (max_stock - j ))) (PreH23 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH24 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH25 : (((@Zlength Z) (ap_l)) = days)) (PreH26 : (((@Zlength Z) (bp_l)) = days)) (PreH27 : (((@Zlength Z) (buy_l)) = days)) (PreH28 : (((@Zlength Z) (sell_l)) = days)) (PreH29 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH30 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH31 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH32 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH33 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH34 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH36 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH37 : (sell_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * bid_price ) ) - (j * bid_price ) ))) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> sell_candidate)
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) i 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_133 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (tail: Z) (bid_price: Z) (sell_cap: Z) (sell_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (sell_candidate <= ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (wait_days < (i - 1 ))) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j < max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (0 <= best_index)) (PreH18 : (best_index <= max_stock)) (PreH19 : (best_index = (Znth head queue_l 0))) (PreH20 : (0 <= head)) (PreH21 : (head < tail)) (PreH22 : (tail <= (max_stock - j ))) (PreH23 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH24 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH25 : (((@Zlength Z) (ap_l)) = days)) (PreH26 : (((@Zlength Z) (bp_l)) = days)) (PreH27 : (((@Zlength Z) (buy_l)) = days)) (PreH28 : (((@Zlength Z) (sell_l)) = days)) (PreH29 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH30 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH31 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH32 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH33 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH34 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH36 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH37 : (sell_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * bid_price ) ) - (j * bid_price ) ))) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -4278,7 +4745,40 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_121 :=
+Definition maximum_profit_safety_wit_134 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (tail: Z) (bid_price: Z) (sell_cap: Z) (sell_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (sell_candidate <= ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (wait_days < (i - 1 ))) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= j)) (PreH14 : (j < max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (0 <= best_index)) (PreH18 : (best_index <= max_stock)) (PreH19 : (best_index = (Znth head queue_l 0))) (PreH20 : (0 <= head)) (PreH21 : (head < tail)) (PreH22 : (tail <= (max_stock - j ))) (PreH23 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH24 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH25 : (((@Zlength Z) (ap_l)) = days)) (PreH26 : (((@Zlength Z) (bp_l)) = days)) (PreH27 : (((@Zlength Z) (buy_l)) = days)) (PreH28 : (((@Zlength Z) (sell_l)) = days)) (PreH29 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH30 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH31 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH32 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH33 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH34 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH36 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH37 : (sell_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * bid_price ) ) - (j * bid_price ) ))) (PreH38 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : ((-1) <= j)) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) i 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_135 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (j: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z)  (PreH1 : (head >= tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (wait_days < (i - 1 ))) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (0 <= j)) (PreH16 : (j < max_stock)) (PreH17 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH18 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH19 : (0 <= head)) (PreH20 : (head <= tail)) (PreH21 : (tail <= (max_stock - j ))) (PreH22 : (((@Zlength Z) (ap_l)) = days)) (PreH23 : (((@Zlength Z) (bp_l)) = days)) (PreH24 : (((@Zlength Z) (buy_l)) = days)) (PreH25 : (((@Zlength Z) (sell_l)) = days)) (PreH26 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH27 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH28 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH29 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH30 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH31 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH32 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH33 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH34 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH35 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH36 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH37 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH38 : (i <= ((@Zlength Z) (ap_l)))) (PreH39 : (source_day = ((i - wait_days ) - 1 ))) (PreH40 : (0 < source_day)) (PreH41 : ((-1) <= j)) (PreH42 : (tail <= ((@Zlength Z) (queue_l)))) (PreH43 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH44 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "width" ) )) # Int  |-> width)
@@ -4309,7 +4809,38 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_122 :=
+Definition maximum_profit_safety_wit_136 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (j: Z) (bid_price: Z) (sell_cap: Z) (head: Z) (tail: Z)  (PreH1 : (head >= tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (wait_days < (i - 1 ))) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (0 <= j)) (PreH16 : (j < max_stock)) (PreH17 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH18 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH19 : (0 <= head)) (PreH20 : (head <= tail)) (PreH21 : (tail <= (max_stock - j ))) (PreH22 : (((@Zlength Z) (ap_l)) = days)) (PreH23 : (((@Zlength Z) (bp_l)) = days)) (PreH24 : (((@Zlength Z) (buy_l)) = days)) (PreH25 : (((@Zlength Z) (sell_l)) = days)) (PreH26 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH27 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH28 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH29 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH30 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH31 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH32 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH33 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH34 : (StockSellQueue dp_l queue_l source_day bid_price (j + 1 ) (j + sell_cap ) head tail )) (PreH35 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH36 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH37 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH38 : (i <= ((@Zlength Z) (ap_l)))) (PreH39 : (source_day = ((i - wait_days ) - 1 ))) (PreH40 : (0 < source_day)) (PreH41 : ((-1) <= j)) (PreH42 : (tail <= ((@Zlength Z) (queue_l)))) (PreH43 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH44 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_137 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (j < 0)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (0 <= wait_days)) (PreH5 : (wait_days < days)) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (source_day = ((i - wait_days ) - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (1 <= sell_cap)) (PreH21 : (sell_cap <= max_stock)) (PreH22 : ((-1) <= j)) (PreH23 : (j <= (max_stock - 1 ))) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) ((j + sell_cap ) + 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (j < max_stock)) (PreH45 : (tail <= ((@Zlength Z) (queue_l)))) (PreH46 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH47 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "ask_price" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -4340,7 +4871,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_123 :=
+Definition maximum_profit_safety_wit_138 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (j < 0)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (0 <= wait_days)) (PreH5 : (wait_days < days)) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (source_day = ((i - wait_days ) - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (1 <= sell_cap)) (PreH21 : (sell_cap <= max_stock)) (PreH22 : ((-1) <= j)) (PreH23 : (j <= (max_stock - 1 ))) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) ((j + sell_cap ) + 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (j < max_stock)) (PreH45 : (tail <= ((@Zlength Z) (queue_l)))) (PreH46 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH47 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "ask_price" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -4371,7 +4902,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_124 :=
+Definition maximum_profit_safety_wit_139 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (j < 0)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (0 <= wait_days)) (PreH5 : (wait_days < days)) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (source_day = ((i - wait_days ) - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (1 <= sell_cap)) (PreH21 : (sell_cap <= max_stock)) (PreH22 : ((-1) <= j)) (PreH23 : (j <= (max_stock - 1 ))) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) ((j + sell_cap ) + 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (j < max_stock)) (PreH45 : (tail <= ((@Zlength Z) (queue_l)))) (PreH46 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH47 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "buy_cap" ) )) # Int  |->_)
   **  (IntArray.full ap days ap_l )
@@ -4403,7 +4934,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_125 :=
+Definition maximum_profit_safety_wit_140 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (j < 0)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (0 <= wait_days)) (PreH5 : (wait_days < days)) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (source_day = ((i - wait_days ) - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (1 <= sell_cap)) (PreH21 : (sell_cap <= max_stock)) (PreH22 : ((-1) <= j)) (PreH23 : (j <= (max_stock - 1 ))) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) ((j + sell_cap ) + 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (j < max_stock)) (PreH45 : (tail <= ((@Zlength Z) (queue_l)))) (PreH46 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH47 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "buy_cap" ) )) # Int  |->_)
   **  (IntArray.full ap days ap_l )
@@ -4435,7 +4966,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_126 :=
+Definition maximum_profit_safety_wit_141 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (j < 0)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (0 <= wait_days)) (PreH5 : (wait_days < days)) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (source_day = ((i - wait_days ) - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (1 <= sell_cap)) (PreH21 : (sell_cap <= max_stock)) (PreH22 : ((-1) <= j)) (PreH23 : (j <= (max_stock - 1 ))) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) ((j + sell_cap ) + 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (j < max_stock)) (PreH45 : (tail <= ((@Zlength Z) (queue_l)))) (PreH46 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH47 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (IntArray.full buy_limit days buy_l )
   **  ((( &( "buy_cap" ) )) # Int  |-> (Znth (i - 1 ) buy_l 0))
@@ -4467,7 +4998,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_127 :=
+Definition maximum_profit_safety_wit_142 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (j < 0)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (0 <= wait_days)) (PreH5 : (wait_days < days)) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (source_day = ((i - wait_days ) - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (1 <= sell_cap)) (PreH21 : (sell_cap <= max_stock)) (PreH22 : ((-1) <= j)) (PreH23 : (j <= (max_stock - 1 ))) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) ((j + sell_cap ) + 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (j < max_stock)) (PreH45 : (tail <= ((@Zlength Z) (queue_l)))) (PreH46 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH47 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (IntArray.full buy_limit days buy_l )
   **  ((( &( "buy_cap" ) )) # Int  |-> (Znth (i - 1 ) buy_l 0))
@@ -4499,7 +5030,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_128 :=
+Definition maximum_profit_safety_wit_143 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (j < 0)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (0 <= wait_days)) (PreH5 : (wait_days < days)) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (source_day = ((i - wait_days ) - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (1 <= bid_price)) (PreH19 : (bid_price <= 1000)) (PreH20 : (1 <= sell_cap)) (PreH21 : (sell_cap <= max_stock)) (PreH22 : ((-1) <= j)) (PreH23 : (j <= (max_stock - 1 ))) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= ((max_stock - j ) - 1 ))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockSellProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockSellQueue dp_l queue_l source_day bid_price (j + 2 ) ((j + sell_cap ) + 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (j < max_stock)) (PreH45 : (tail <= ((@Zlength Z) (queue_l)))) (PreH46 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH47 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "j" ) )) # Int  |->_)
   **  (IntArray.full buy_limit days buy_l )
@@ -4532,7 +5063,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_129 :=
+Definition maximum_profit_safety_wit_144 :=
 (
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (j: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z)  (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (source_day = ((i - wait_days ) - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (1 <= j)) (PreH17 : (j <= max_stock)) (PreH18 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH19 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH20 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH21 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH22 : (1 <= buy_cap)) (PreH23 : (buy_cap <= max_stock)) (PreH24 : (1 <= ask_price)) (PreH25 : (ask_price <= 1000)) (PreH26 : (0 <= head)) (PreH27 : (head <= tail)) (PreH28 : (tail <= (j - 1 ))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueueExpiring dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (IntArray.full ( &( "queue_index" ) ) width queue_l )
@@ -4598,7 +5129,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= ((Znth head queue_l 0) + buy_cap )) ”
 ).
 
-Definition maximum_profit_safety_wit_129_split_goal_1 :=
+Definition maximum_profit_safety_wit_144_split_goal_1 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (j: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z)  (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (source_day = ((i - wait_days ) - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (1 <= j)) (PreH17 : (j <= max_stock)) (PreH18 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH19 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH20 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH21 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH22 : (1 <= buy_cap)) (PreH23 : (buy_cap <= max_stock)) (PreH24 : (1 <= ask_price)) (PreH25 : (ask_price <= 1000)) (PreH26 : (0 <= head)) (PreH27 : (head <= tail)) (PreH28 : (tail <= (j - 1 ))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueueExpiring dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (IntArray.full ( &( "queue_index" ) ) width queue_l )
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -4630,7 +5161,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ (((Znth head queue_l 0) + buy_cap ) <= INT_MAX) ”
 .
 
-Definition maximum_profit_safety_wit_129_split_goal_2 :=
+Definition maximum_profit_safety_wit_144_split_goal_2 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (j: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z)  (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (wait_days < (i - 1 ))) (PreH13 : (source_day = ((i - wait_days ) - 1 ))) (PreH14 : (0 < source_day)) (PreH15 : (source_day < i)) (PreH16 : (1 <= j)) (PreH17 : (j <= max_stock)) (PreH18 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH19 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH20 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH21 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH22 : (1 <= buy_cap)) (PreH23 : (buy_cap <= max_stock)) (PreH24 : (1 <= ask_price)) (PreH25 : (ask_price <= 1000)) (PreH26 : (0 <= head)) (PreH27 : (head <= tail)) (PreH28 : (tail <= (j - 1 ))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueueExpiring dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (IntArray.full ( &( "queue_index" ) ) width queue_l )
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -4662,7 +5193,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ ((INT_MIN) <= ((Znth head queue_l 0) + buy_cap )) ”
 .
 
-Definition maximum_profit_safety_wit_130 :=
+Definition maximum_profit_safety_wit_145 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (j: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z)  (PreH1 : (((Znth head queue_l 0) + buy_cap ) < j)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (source_day = ((i - wait_days ) - 1 ))) (PreH15 : (0 < source_day)) (PreH16 : (source_day < i)) (PreH17 : (1 <= j)) (PreH18 : (j <= max_stock)) (PreH19 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH20 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH21 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH22 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH23 : (1 <= buy_cap)) (PreH24 : (buy_cap <= max_stock)) (PreH25 : (1 <= ask_price)) (PreH26 : (ask_price <= 1000)) (PreH27 : (0 <= head)) (PreH28 : (head <= tail)) (PreH29 : (tail <= (j - 1 ))) (PreH30 : (((@Zlength Z) (ap_l)) = days)) (PreH31 : (((@Zlength Z) (bp_l)) = days)) (PreH32 : (((@Zlength Z) (buy_l)) = days)) (PreH33 : (((@Zlength Z) (sell_l)) = days)) (PreH34 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH35 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH36 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH37 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH39 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH40 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH41 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH42 : (StockBuyQueueExpiring dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH43 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH46 : (i <= ((@Zlength Z) (ap_l)))) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (IntArray.full ( &( "queue_index" ) ) width queue_l )
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -4695,7 +5226,40 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (head + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_131 :=
+Definition maximum_profit_safety_wit_146 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (j: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z)  (PreH1 : (((Znth head queue_l 0) + buy_cap ) < j)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (wait_days < (i - 1 ))) (PreH14 : (source_day = ((i - wait_days ) - 1 ))) (PreH15 : (0 < source_day)) (PreH16 : (source_day < i)) (PreH17 : (1 <= j)) (PreH18 : (j <= max_stock)) (PreH19 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH20 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH21 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH22 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH23 : (1 <= buy_cap)) (PreH24 : (buy_cap <= max_stock)) (PreH25 : (1 <= ask_price)) (PreH26 : (ask_price <= 1000)) (PreH27 : (0 <= head)) (PreH28 : (head <= tail)) (PreH29 : (tail <= (j - 1 ))) (PreH30 : (((@Zlength Z) (ap_l)) = days)) (PreH31 : (((@Zlength Z) (bp_l)) = days)) (PreH32 : (((@Zlength Z) (buy_l)) = days)) (PreH33 : (((@Zlength Z) (sell_l)) = days)) (PreH34 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH35 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH36 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH37 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH39 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH40 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH41 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH42 : (StockBuyQueueExpiring dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH43 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH46 : (i <= ((@Zlength Z) (ap_l)))) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_147 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (0 <= source_day)) (PreH12 : (source_day < i)) (PreH13 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH14 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH17 : (0 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= max_stock)) (PreH21 : (source_day < (days + 1 ))) (PreH22 : ((j - 1 ) < width)) (PreH23 : (0 <= head)) (PreH24 : (head <= tail)) (PreH25 : (tail <= (j - 1 ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : (j <= (max_stock + 1 ))) (PreH46 : (tail <= ((@Zlength Z) (queue_l)))) (PreH47 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH48 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -4728,7 +5292,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_132 :=
+Definition maximum_profit_safety_wit_148 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (0 <= source_day)) (PreH12 : (source_day < i)) (PreH13 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH14 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH17 : (0 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= max_stock)) (PreH21 : (source_day < (days + 1 ))) (PreH22 : ((j - 1 ) < width)) (PreH23 : (0 <= head)) (PreH24 : (head <= tail)) (PreH25 : (tail <= (j - 1 ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : (j <= (max_stock + 1 ))) (PreH46 : (tail <= ((@Zlength Z) (queue_l)))) (PreH47 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH48 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -4761,7 +5325,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (source_day * width )) ”
 .
 
-Definition maximum_profit_safety_wit_133 :=
+Definition maximum_profit_safety_wit_149 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (0 <= source_day)) (PreH12 : (source_day < i)) (PreH13 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH14 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH17 : (0 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= max_stock)) (PreH21 : (source_day < (days + 1 ))) (PreH22 : ((j - 1 ) < width)) (PreH23 : (0 <= head)) (PreH24 : (head <= tail)) (PreH25 : (tail <= (j - 1 ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : (j <= (max_stock + 1 ))) (PreH46 : (tail <= ((@Zlength Z) (queue_l)))) (PreH47 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH48 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -4794,7 +5358,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_134 :=
+Definition maximum_profit_safety_wit_150 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (0 <= source_day)) (PreH12 : (source_day < i)) (PreH13 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH14 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH17 : (0 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= max_stock)) (PreH21 : (source_day < (days + 1 ))) (PreH22 : ((j - 1 ) < width)) (PreH23 : (0 <= head)) (PreH24 : (head <= tail)) (PreH25 : (tail <= (j - 1 ))) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : (j <= (max_stock + 1 ))) (PreH46 : (tail <= ((@Zlength Z) (queue_l)))) (PreH47 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH48 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -4827,7 +5391,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_135 :=
+Definition maximum_profit_safety_wit_151 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= source_day)) (PreH13 : (source_day < i)) (PreH14 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH15 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH16 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH17 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH18 : (0 <= ask_price)) (PreH19 : (ask_price <= 1000)) (PreH20 : (1 <= j)) (PreH21 : (j <= max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j - 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= (j - 1 ))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "last_index" ) )) # Int  |->_)
   **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
@@ -4863,7 +5427,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_136 :=
+Definition maximum_profit_safety_wit_152 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= source_day)) (PreH13 : (source_day < i)) (PreH14 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH15 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH16 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH17 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH18 : (0 <= ask_price)) (PreH19 : (ask_price <= 1000)) (PreH20 : (1 <= j)) (PreH21 : (j <= max_stock)) (PreH22 : (source_day < (days + 1 ))) (PreH23 : ((j - 1 ) < width)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= (j - 1 ))) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "last_index" ) )) # Int  |->_)
   **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
@@ -4899,7 +5463,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_137 :=
+Definition maximum_profit_safety_wit_153 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
   **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
@@ -4935,819 +5499,9 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (tail - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_138 :=
+Definition maximum_profit_safety_wit_154 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition maximum_profit_safety_wit_139 :=
-(
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ ((((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) )) ”
-) \/
-(
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ ((((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) )) ”
-).
-
-Definition maximum_profit_safety_wit_139_split_goal_1 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ ((((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) ) <= INT_MAX) ”
-.
-
-Definition maximum_profit_safety_wit_139_split_goal_2 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ ((INT_MIN) <= (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) )) ”
-.
-
-Definition maximum_profit_safety_wit_140 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ (((j - 1 ) * ask_price ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((j - 1 ) * ask_price )) ”
-.
-
-Definition maximum_profit_safety_wit_141 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ ((j - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (j - 1 )) ”
-.
-
-Definition maximum_profit_safety_wit_142 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ ((j - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (j - 1 )) ”
-.
-
-Definition maximum_profit_safety_wit_143 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ ((source_day * width ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (source_day * width )) ”
-.
-
-Definition maximum_profit_safety_wit_144 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition maximum_profit_safety_wit_145 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition maximum_profit_safety_wit_146 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition maximum_profit_safety_wit_147 :=
-(
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ ((((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) )) ”
-) \/
-(
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ ((((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) )) ”
-).
-
-Definition maximum_profit_safety_wit_147_split_goal_1 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ ((((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) ) <= INT_MAX) ”
-.
-
-Definition maximum_profit_safety_wit_147_split_goal_2 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ ((INT_MIN) <= (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) )) ”
-.
-
-Definition maximum_profit_safety_wit_148 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ (((j - 1 ) * ask_price ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= ((j - 1 ) * ask_price )) ”
-.
-
-Definition maximum_profit_safety_wit_149 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ ((j - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (j - 1 )) ”
-.
-
-Definition maximum_profit_safety_wit_150 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ ((j - 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (j - 1 )) ”
-.
-
-Definition maximum_profit_safety_wit_151 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ ((source_day * width ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (source_day * width )) ”
-.
-
-Definition maximum_profit_safety_wit_152 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition maximum_profit_safety_wit_153 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
-  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
-  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
-  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
-  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
-  **  ((( &( "days" ) )) # Int  |-> days)
-  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
-  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
-  **  ((( &( "ap" ) )) # Ptr  |-> ap)
-  **  ((( &( "bp" ) )) # Ptr  |-> bp)
-  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
-  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
-  **  ((( &( "width" ) )) # Int  |-> width)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "source_day" ) )) # Int  |-> source_day)
-  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
-  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
-  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
-  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "head" ) )) # Int  |-> head)
-  **  ((( &( "tail" ) )) # Int  |-> tail)
-  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
-  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
-  **  (IntArray.full ap days ap_l )
-  **  (IntArray.full bp days bp_l )
-  **  (IntArray.full buy_limit days buy_l )
-  **  (IntArray.full sell_limit days sell_l )
-  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
-|--
-  “ (1 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition maximum_profit_safety_wit_154 :=
-forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
-  ((( &( "incoming_score" ) )) # Int  |->_)
-  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
   **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
   **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
@@ -5783,6 +5537,816 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
 
 Definition maximum_profit_safety_wit_155 :=
 (
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ ((((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) )) ”
+) \/
+(
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ ((((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) )) ”
+).
+
+Definition maximum_profit_safety_wit_155_split_goal_1 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ ((((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) ) <= INT_MAX) ”
+.
+
+Definition maximum_profit_safety_wit_155_split_goal_2 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ ((INT_MIN) <= (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) )) ”
+.
+
+Definition maximum_profit_safety_wit_156 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ (((j - 1 ) * ask_price ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((j - 1 ) * ask_price )) ”
+.
+
+Definition maximum_profit_safety_wit_157 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ ((j - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (j - 1 )) ”
+.
+
+Definition maximum_profit_safety_wit_158 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ ((j - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (j - 1 )) ”
+.
+
+Definition maximum_profit_safety_wit_159 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ ((source_day * width ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (source_day * width )) ”
+.
+
+Definition maximum_profit_safety_wit_160 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition maximum_profit_safety_wit_161 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_162 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  ((( &( "last_index" ) )) # Int  |-> (Znth (tail - 1 ) queue_l 0))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_163 :=
+(
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ ((((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) )) ”
+) \/
+(
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ ((((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) )) ”
+).
+
+Definition maximum_profit_safety_wit_163_split_goal_1 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ ((((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) ) <= INT_MAX) ”
+.
+
+Definition maximum_profit_safety_wit_163_split_goal_2 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ ((INT_MIN) <= (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) + ((j - 1 ) * ask_price ) )) ”
+.
+
+Definition maximum_profit_safety_wit_164 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (((j - 1 ) * ask_price ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= ((j - 1 ) * ask_price )) ”
+.
+
+Definition maximum_profit_safety_wit_165 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ ((j - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (j - 1 )) ”
+.
+
+Definition maximum_profit_safety_wit_166 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ ((j - 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (j - 1 )) ”
+.
+
+Definition maximum_profit_safety_wit_167 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ ((source_day * width ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (source_day * width )) ”
+.
+
+Definition maximum_profit_safety_wit_168 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition maximum_profit_safety_wit_169 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_170 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)) <> neg_inf)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH16 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH17 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH18 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH19 : (0 <= ask_price)) (PreH20 : (ask_price <= 1000)) (PreH21 : (1 <= j)) (PreH22 : (j <= max_stock)) (PreH23 : (source_day < (days + 1 ))) (PreH24 : ((j - 1 ) < width)) (PreH25 : (0 <= head)) (PreH26 : (head <= tail)) (PreH27 : (tail <= (j - 1 ))) (PreH28 : (((@Zlength Z) (ap_l)) = days)) (PreH29 : (((@Zlength Z) (bp_l)) = days)) (PreH30 : (((@Zlength Z) (buy_l)) = days)) (PreH31 : (((@Zlength Z) (sell_l)) = days)) (PreH32 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH33 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH34 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH35 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH37 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH39 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH40 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 2 ) head tail )) (PreH41 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH44 : (i <= ((@Zlength Z) (ap_l)))) (PreH45 : (source_day = ((i - wait_days ) - 1 ))) (PreH46 : (0 < source_day)) (PreH47 : (j <= (max_stock + 1 ))) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "incoming_score" ) )) # Int  |->_)
+  **  ((( &( "last_index" ) )) # Int  |-> (j - 1 ))
+  **  (((( &( "dp" ) ) + (((source_day * width ) + (j - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((j - 1 )) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) (j - 1 ) 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_171 :=
+(
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH19 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH20 : (0 <= ask_price)) (PreH21 : (ask_price <= 1000)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= (j - 1 ))) (PreH25 : (0 <= last_index)) (PreH26 : (last_index <= max_stock)) (PreH27 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH28 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : (j <= (max_stock + 1 ))) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -5855,7 +6419,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * ask_price ) )) ”
 ).
 
-Definition maximum_profit_safety_wit_155_split_goal_1 :=
+Definition maximum_profit_safety_wit_171_split_goal_1 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH19 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH20 : (0 <= ask_price)) (PreH21 : (ask_price <= 1000)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= (j - 1 ))) (PreH25 : (0 <= last_index)) (PreH26 : (last_index <= max_stock)) (PreH27 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH28 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : (j <= (max_stock + 1 ))) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -5891,7 +6455,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * ask_price ) ) <= INT_MAX) ”
 .
 
-Definition maximum_profit_safety_wit_155_split_goal_2 :=
+Definition maximum_profit_safety_wit_171_split_goal_2 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH19 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH20 : (0 <= ask_price)) (PreH21 : (ask_price <= 1000)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= (j - 1 ))) (PreH25 : (0 <= last_index)) (PreH26 : (last_index <= max_stock)) (PreH27 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH28 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : (j <= (max_stock + 1 ))) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -5927,7 +6491,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ ((INT_MIN) <= (((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * ask_price ) )) ”
 .
 
-Definition maximum_profit_safety_wit_156 :=
+Definition maximum_profit_safety_wit_172 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH19 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH20 : (0 <= ask_price)) (PreH21 : (ask_price <= 1000)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= (j - 1 ))) (PreH25 : (0 <= last_index)) (PreH26 : (last_index <= max_stock)) (PreH27 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH28 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : (j <= (max_stock + 1 ))) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -5964,7 +6528,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (last_index * ask_price )) ”
 .
 
-Definition maximum_profit_safety_wit_157 :=
+Definition maximum_profit_safety_wit_173 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH19 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH20 : (0 <= ask_price)) (PreH21 : (ask_price <= 1000)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= (j - 1 ))) (PreH25 : (0 <= last_index)) (PreH26 : (last_index <= max_stock)) (PreH27 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH28 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : (j <= (max_stock + 1 ))) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -5999,7 +6563,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (source_day * width )) ”
 .
 
-Definition maximum_profit_safety_wit_158 :=
+Definition maximum_profit_safety_wit_174 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH19 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH20 : (0 <= ask_price)) (PreH21 : (ask_price <= 1000)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= (j - 1 ))) (PreH25 : (0 <= last_index)) (PreH26 : (last_index <= max_stock)) (PreH27 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH28 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : (j <= (max_stock + 1 ))) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -6034,7 +6598,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_159 :=
+Definition maximum_profit_safety_wit_175 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * ask_price ) ) <= incoming_score)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (1 <= j)) (PreH14 : (j <= max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH18 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH19 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH20 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH21 : (0 <= ask_price)) (PreH22 : (ask_price <= 1000)) (PreH23 : (0 <= head)) (PreH24 : (head <= tail)) (PreH25 : (tail <= (j - 1 ))) (PreH26 : (0 <= last_index)) (PreH27 : (last_index <= max_stock)) (PreH28 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH29 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH30 : (((@Zlength Z) (ap_l)) = days)) (PreH31 : (((@Zlength Z) (bp_l)) = days)) (PreH32 : (((@Zlength Z) (buy_l)) = days)) (PreH33 : (((@Zlength Z) (sell_l)) = days)) (PreH34 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH35 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH36 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH37 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH39 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH40 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH41 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH42 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH43 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH46 : (i <= ((@Zlength Z) (ap_l)))) (PreH47 : (source_day = ((i - wait_days ) - 1 ))) (PreH48 : (0 < source_day)) (PreH49 : (j <= (max_stock + 1 ))) (PreH50 : (tail <= ((@Zlength Z) (queue_l)))) (PreH51 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH52 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -6071,7 +6635,44 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (tail - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_160 :=
+Definition maximum_profit_safety_wit_176 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * ask_price ) ) <= incoming_score)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (1 <= j)) (PreH14 : (j <= max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH18 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH19 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH20 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH21 : (0 <= ask_price)) (PreH22 : (ask_price <= 1000)) (PreH23 : (0 <= head)) (PreH24 : (head <= tail)) (PreH25 : (tail <= (j - 1 ))) (PreH26 : (0 <= last_index)) (PreH27 : (last_index <= max_stock)) (PreH28 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH29 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH30 : (((@Zlength Z) (ap_l)) = days)) (PreH31 : (((@Zlength Z) (bp_l)) = days)) (PreH32 : (((@Zlength Z) (buy_l)) = days)) (PreH33 : (((@Zlength Z) (sell_l)) = days)) (PreH34 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH35 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH36 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH37 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH39 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH40 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH41 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH42 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH43 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH46 : (i <= ((@Zlength Z) (ap_l)))) (PreH47 : (source_day = ((i - wait_days ) - 1 ))) (PreH48 : (0 < source_day)) (PreH49 : (j <= (max_stock + 1 ))) (PreH50 : (tail <= ((@Zlength Z) (queue_l)))) (PreH51 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH52 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  ((( &( "last_index" ) )) # Int  |-> last_index)
+  **  ((( &( "incoming_score" ) )) # Int  |-> incoming_score)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_177 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < (tail - 1 ))) (PreH2 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * ask_price ) ) <= incoming_score)) (PreH3 : (head < tail)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (1 <= i)) (PreH13 : (i <= days)) (PreH14 : (1 <= j)) (PreH15 : (j <= max_stock)) (PreH16 : (0 <= source_day)) (PreH17 : (source_day < i)) (PreH18 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH19 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH20 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH21 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH22 : (0 <= ask_price)) (PreH23 : (ask_price <= 1000)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= (j - 1 ))) (PreH27 : (0 <= last_index)) (PreH28 : (last_index <= max_stock)) (PreH29 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH30 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH31 : (((@Zlength Z) (ap_l)) = days)) (PreH32 : (((@Zlength Z) (bp_l)) = days)) (PreH33 : (((@Zlength Z) (buy_l)) = days)) (PreH34 : (((@Zlength Z) (sell_l)) = days)) (PreH35 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH36 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH37 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH38 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH40 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH41 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH42 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH43 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH44 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH46 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH47 : (i <= ((@Zlength Z) (ap_l)))) (PreH48 : (source_day = ((i - wait_days ) - 1 ))) (PreH49 : (0 < source_day)) (PreH50 : (j <= (max_stock + 1 ))) (PreH51 : (tail <= ((@Zlength Z) (queue_l)))) (PreH52 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH53 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -6108,7 +6709,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= ((tail - 1 ) - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_161 :=
+Definition maximum_profit_safety_wit_178 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head < (tail - 1 ))) (PreH2 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * ask_price ) ) <= incoming_score)) (PreH3 : (head < tail)) (PreH4 : (neg_inf = (-1000000000))) (PreH5 : (width = (max_stock + 1 ))) (PreH6 : (1 <= days)) (PreH7 : (days <= 990)) (PreH8 : (1 <= max_stock)) (PreH9 : (max_stock <= 990)) (PreH10 : (0 <= wait_days)) (PreH11 : (wait_days < days)) (PreH12 : (1 <= i)) (PreH13 : (i <= days)) (PreH14 : (1 <= j)) (PreH15 : (j <= max_stock)) (PreH16 : (0 <= source_day)) (PreH17 : (source_day < i)) (PreH18 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH19 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH20 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH21 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH22 : (0 <= ask_price)) (PreH23 : (ask_price <= 1000)) (PreH24 : (0 <= head)) (PreH25 : (head <= tail)) (PreH26 : (tail <= (j - 1 ))) (PreH27 : (0 <= last_index)) (PreH28 : (last_index <= max_stock)) (PreH29 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH30 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH31 : (((@Zlength Z) (ap_l)) = days)) (PreH32 : (((@Zlength Z) (bp_l)) = days)) (PreH33 : (((@Zlength Z) (buy_l)) = days)) (PreH34 : (((@Zlength Z) (sell_l)) = days)) (PreH35 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH36 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH37 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH38 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH40 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH41 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH42 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH43 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH44 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH46 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH47 : (i <= ((@Zlength Z) (ap_l)))) (PreH48 : (source_day = ((i - wait_days ) - 1 ))) (PreH49 : (0 < source_day)) (PreH50 : (j <= (max_stock + 1 ))) (PreH51 : (tail <= ((@Zlength Z) (queue_l)))) (PreH52 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH53 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -6145,7 +6746,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_162 :=
+Definition maximum_profit_safety_wit_179 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH19 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH20 : (0 <= ask_price)) (PreH21 : (ask_price <= 1000)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= (j - 1 ))) (PreH25 : (0 <= last_index)) (PreH26 : (last_index <= max_stock)) (PreH27 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH28 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : (j <= (max_stock + 1 ))) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -6180,7 +6781,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_163 :=
+Definition maximum_profit_safety_wit_180 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH19 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH20 : (0 <= ask_price)) (PreH21 : (ask_price <= 1000)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= (j - 1 ))) (PreH25 : (0 <= last_index)) (PreH26 : (last_index <= max_stock)) (PreH27 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH28 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : (j <= (max_stock + 1 ))) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -6215,7 +6816,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_164 :=
+Definition maximum_profit_safety_wit_181 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * ask_price ) ) > incoming_score)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (1 <= j)) (PreH14 : (j <= max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH18 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH19 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH20 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH21 : (0 <= ask_price)) (PreH22 : (ask_price <= 1000)) (PreH23 : (0 <= head)) (PreH24 : (head <= tail)) (PreH25 : (tail <= (j - 1 ))) (PreH26 : (0 <= last_index)) (PreH27 : (last_index <= max_stock)) (PreH28 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH29 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH30 : (((@Zlength Z) (ap_l)) = days)) (PreH31 : (((@Zlength Z) (bp_l)) = days)) (PreH32 : (((@Zlength Z) (buy_l)) = days)) (PreH33 : (((@Zlength Z) (sell_l)) = days)) (PreH34 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH35 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH36 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH37 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH39 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH40 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH41 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH42 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH43 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH46 : (i <= ((@Zlength Z) (ap_l)))) (PreH47 : (source_day = ((i - wait_days ) - 1 ))) (PreH48 : (0 < source_day)) (PreH49 : (j <= (max_stock + 1 ))) (PreH50 : (tail <= ((@Zlength Z) (queue_l)))) (PreH51 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH52 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -6252,7 +6853,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j - 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_165 :=
+Definition maximum_profit_safety_wit_182 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * ask_price ) ) > incoming_score)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (1 <= j)) (PreH14 : (j <= max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH18 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH19 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH20 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH21 : (0 <= ask_price)) (PreH22 : (ask_price <= 1000)) (PreH23 : (0 <= head)) (PreH24 : (head <= tail)) (PreH25 : (tail <= (j - 1 ))) (PreH26 : (0 <= last_index)) (PreH27 : (last_index <= max_stock)) (PreH28 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH29 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH30 : (((@Zlength Z) (ap_l)) = days)) (PreH31 : (((@Zlength Z) (bp_l)) = days)) (PreH32 : (((@Zlength Z) (buy_l)) = days)) (PreH33 : (((@Zlength Z) (sell_l)) = days)) (PreH34 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH35 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH36 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH37 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH39 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH40 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH41 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH42 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH43 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH46 : (i <= ((@Zlength Z) (ap_l)))) (PreH47 : (source_day = ((i - wait_days ) - 1 ))) (PreH48 : (0 < source_day)) (PreH49 : (j <= (max_stock + 1 ))) (PreH50 : (tail <= ((@Zlength Z) (queue_l)))) (PreH51 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH52 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
@@ -6289,7 +6890,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition maximum_profit_safety_wit_166 :=
+Definition maximum_profit_safety_wit_183 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH19 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH20 : (0 <= ask_price)) (PreH21 : (ask_price <= 1000)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= (j - 1 ))) (PreH25 : (0 <= last_index)) (PreH26 : (last_index <= max_stock)) (PreH27 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH28 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : (j <= (max_stock + 1 ))) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (IntArray.full ( &( "queue_index" ) ) width ((@replace_Znth Z) (tail) ((j - 1 )) (queue_l)) )
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -6324,7 +6925,42 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (tail + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_167 :=
+Definition maximum_profit_safety_wit_184 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : (head >= tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH19 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH20 : (0 <= ask_price)) (PreH21 : (ask_price <= 1000)) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= (j - 1 ))) (PreH25 : (0 <= last_index)) (PreH26 : (last_index <= max_stock)) (PreH27 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH28 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH29 : (((@Zlength Z) (ap_l)) = days)) (PreH30 : (((@Zlength Z) (bp_l)) = days)) (PreH31 : (((@Zlength Z) (buy_l)) = days)) (PreH32 : (((@Zlength Z) (sell_l)) = days)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (source_day = ((i - wait_days ) - 1 ))) (PreH47 : (0 < source_day)) (PreH48 : (j <= (max_stock + 1 ))) (PreH49 : (tail <= ((@Zlength Z) (queue_l)))) (PreH50 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH51 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (IntArray.full ( &( "queue_index" ) ) width ((@replace_Znth Z) (tail) ((j - 1 )) (queue_l)) )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  ((( &( "last_index" ) )) # Int  |-> last_index)
+  **  ((( &( "incoming_score" ) )) # Int  |-> incoming_score)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_185 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * ask_price ) ) > incoming_score)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (1 <= j)) (PreH14 : (j <= max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH18 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH19 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH20 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH21 : (0 <= ask_price)) (PreH22 : (ask_price <= 1000)) (PreH23 : (0 <= head)) (PreH24 : (head <= tail)) (PreH25 : (tail <= (j - 1 ))) (PreH26 : (0 <= last_index)) (PreH27 : (last_index <= max_stock)) (PreH28 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH29 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH30 : (((@Zlength Z) (ap_l)) = days)) (PreH31 : (((@Zlength Z) (bp_l)) = days)) (PreH32 : (((@Zlength Z) (buy_l)) = days)) (PreH33 : (((@Zlength Z) (sell_l)) = days)) (PreH34 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH35 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH36 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH37 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH39 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH40 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH41 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH42 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH43 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH46 : (i <= ((@Zlength Z) (ap_l)))) (PreH47 : (source_day = ((i - wait_days ) - 1 ))) (PreH48 : (0 < source_day)) (PreH49 : (j <= (max_stock + 1 ))) (PreH50 : (tail <= ((@Zlength Z) (queue_l)))) (PreH51 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH52 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (IntArray.full ( &( "queue_index" ) ) width ((@replace_Znth Z) (tail) ((j - 1 )) (queue_l)) )
   **  (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
@@ -6361,7 +6997,44 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (tail + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_168 :=
+Definition maximum_profit_safety_wit_186 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z) (last_index: Z) (incoming_score: Z)  `(Inhabited (@list Z)) (PreH1 : ((((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)) + (last_index * ask_price ) ) > incoming_score)) (PreH2 : (head < tail)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (1 <= i)) (PreH12 : (i <= days)) (PreH13 : (1 <= j)) (PreH14 : (j <= max_stock)) (PreH15 : (0 <= source_day)) (PreH16 : (source_day < i)) (PreH17 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH18 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH19 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH20 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH21 : (0 <= ask_price)) (PreH22 : (ask_price <= 1000)) (PreH23 : (0 <= head)) (PreH24 : (head <= tail)) (PreH25 : (tail <= (j - 1 ))) (PreH26 : (0 <= last_index)) (PreH27 : (last_index <= max_stock)) (PreH28 : (incoming_score = ((Znth (j - 1 ) (Znth source_day dp_l inhabitant) 0) + ((j - 1 ) * ask_price ) ))) (PreH29 : ((head < tail) -> (last_index = (Znth (tail - 1 ) queue_l 0)))) (PreH30 : (((@Zlength Z) (ap_l)) = days)) (PreH31 : (((@Zlength Z) (bp_l)) = days)) (PreH32 : (((@Zlength Z) (buy_l)) = days)) (PreH33 : (((@Zlength Z) (sell_l)) = days)) (PreH34 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH35 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH36 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH37 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH38 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH39 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH40 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH41 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH42 : (StockBuyQueuePopping dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH43 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH45 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH46 : (i <= ((@Zlength Z) (ap_l)))) (PreH47 : (source_day = ((i - wait_days ) - 1 ))) (PreH48 : (0 < source_day)) (PreH49 : (j <= (max_stock + 1 ))) (PreH50 : (tail <= ((@Zlength Z) (queue_l)))) (PreH51 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH52 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (IntArray.full ( &( "queue_index" ) ) width ((@replace_Znth Z) (tail) ((j - 1 )) (queue_l)) )
+  **  (((( &( "dp" ) ) + (((source_day * width ) + last_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (last_index) ((Znth source_day dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) last_index 0 width (Znth source_day dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) source_day 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  ((( &( "last_index" ) )) # Int  |-> last_index)
+  **  ((( &( "incoming_score" ) )) # Int  |-> incoming_score)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_187 :=
 (
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (0 <= source_day)) (PreH12 : (source_day < i)) (PreH13 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH14 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH17 : (0 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= max_stock)) (PreH21 : (0 <= best_index)) (PreH22 : (best_index <= max_stock)) (PreH23 : (best_index = (Znth head queue_l 0))) (PreH24 : (0 <= head)) (PreH25 : (head < tail)) (PreH26 : (tail <= j)) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
@@ -6435,7 +7108,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= ((((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)) + (best_index * ask_price ) ) - (j * ask_price ) )) ”
 ).
 
-Definition maximum_profit_safety_wit_168_split_goal_1 :=
+Definition maximum_profit_safety_wit_187_split_goal_1 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (0 <= source_day)) (PreH12 : (source_day < i)) (PreH13 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH14 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH17 : (0 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= max_stock)) (PreH21 : (0 <= best_index)) (PreH22 : (best_index <= max_stock)) (PreH23 : (best_index = (Znth head queue_l 0))) (PreH24 : (0 <= head)) (PreH25 : (head < tail)) (PreH26 : (tail <= j)) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) best_index 0 width (Znth source_day dp_l inhabitant) )
@@ -6471,7 +7144,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ (((((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)) + (best_index * ask_price ) ) - (j * ask_price ) ) <= INT_MAX) ”
 .
 
-Definition maximum_profit_safety_wit_168_split_goal_2 :=
+Definition maximum_profit_safety_wit_187_split_goal_2 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (0 <= source_day)) (PreH12 : (source_day < i)) (PreH13 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH14 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH17 : (0 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= max_stock)) (PreH21 : (0 <= best_index)) (PreH22 : (best_index <= max_stock)) (PreH23 : (best_index = (Znth head queue_l 0))) (PreH24 : (0 <= head)) (PreH25 : (head < tail)) (PreH26 : (tail <= j)) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) best_index 0 width (Znth source_day dp_l inhabitant) )
@@ -6507,7 +7180,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ ((INT_MIN) <= ((((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)) + (best_index * ask_price ) ) - (j * ask_price ) )) ”
 .
 
-Definition maximum_profit_safety_wit_169 :=
+Definition maximum_profit_safety_wit_188 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (0 <= source_day)) (PreH12 : (source_day < i)) (PreH13 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH14 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH17 : (0 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= max_stock)) (PreH21 : (0 <= best_index)) (PreH22 : (best_index <= max_stock)) (PreH23 : (best_index = (Znth head queue_l 0))) (PreH24 : (0 <= head)) (PreH25 : (head < tail)) (PreH26 : (tail <= j)) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) best_index 0 width (Znth source_day dp_l inhabitant) )
@@ -6544,7 +7217,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j * ask_price )) ”
 .
 
-Definition maximum_profit_safety_wit_170 :=
+Definition maximum_profit_safety_wit_189 :=
 (
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (0 <= source_day)) (PreH12 : (source_day < i)) (PreH13 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH14 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH17 : (0 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= max_stock)) (PreH21 : (0 <= best_index)) (PreH22 : (best_index <= max_stock)) (PreH23 : (best_index = (Znth head queue_l 0))) (PreH24 : (0 <= head)) (PreH25 : (head < tail)) (PreH26 : (tail <= j)) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
@@ -6618,7 +7291,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)) + (best_index * ask_price ) )) ”
 ).
 
-Definition maximum_profit_safety_wit_170_split_goal_1 :=
+Definition maximum_profit_safety_wit_189_split_goal_1 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (0 <= source_day)) (PreH12 : (source_day < i)) (PreH13 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH14 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH17 : (0 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= max_stock)) (PreH21 : (0 <= best_index)) (PreH22 : (best_index <= max_stock)) (PreH23 : (best_index = (Znth head queue_l 0))) (PreH24 : (0 <= head)) (PreH25 : (head < tail)) (PreH26 : (tail <= j)) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) best_index 0 width (Znth source_day dp_l inhabitant) )
@@ -6654,7 +7327,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ ((((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)) + (best_index * ask_price ) ) <= INT_MAX) ”
 .
 
-Definition maximum_profit_safety_wit_170_split_goal_2 :=
+Definition maximum_profit_safety_wit_189_split_goal_2 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (0 <= source_day)) (PreH12 : (source_day < i)) (PreH13 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH14 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH17 : (0 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= max_stock)) (PreH21 : (0 <= best_index)) (PreH22 : (best_index <= max_stock)) (PreH23 : (best_index = (Znth head queue_l 0))) (PreH24 : (0 <= head)) (PreH25 : (head < tail)) (PreH26 : (tail <= j)) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) best_index 0 width (Znth source_day dp_l inhabitant) )
@@ -6690,7 +7363,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   “ ((INT_MIN) <= (((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)) + (best_index * ask_price ) )) ”
 .
 
-Definition maximum_profit_safety_wit_171 :=
+Definition maximum_profit_safety_wit_190 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (0 <= source_day)) (PreH12 : (source_day < i)) (PreH13 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH14 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH17 : (0 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= max_stock)) (PreH21 : (0 <= best_index)) (PreH22 : (best_index <= max_stock)) (PreH23 : (best_index = (Znth head queue_l 0))) (PreH24 : (0 <= head)) (PreH25 : (head < tail)) (PreH26 : (tail <= j)) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((source_day * width ) + best_index ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (best_index) ((Znth source_day dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((source_day * width ) * sizeof(INT))) best_index 0 width (Znth source_day dp_l inhabitant) )
@@ -6727,7 +7400,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (best_index * ask_price )) ”
 .
 
-Definition maximum_profit_safety_wit_172 :=
+Definition maximum_profit_safety_wit_191 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (0 <= source_day)) (PreH12 : (source_day < i)) (PreH13 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH14 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH17 : (0 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= max_stock)) (PreH21 : (0 <= best_index)) (PreH22 : (best_index <= max_stock)) (PreH23 : (best_index = (Znth head queue_l 0))) (PreH24 : (0 <= head)) (PreH25 : (head < tail)) (PreH26 : (tail <= j)) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "buy_candidate" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -6762,7 +7435,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (source_day * width )) ”
 .
 
-Definition maximum_profit_safety_wit_173 :=
+Definition maximum_profit_safety_wit_192 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (best_index: Z) (head: Z) (tail: Z)  (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (0 <= source_day)) (PreH12 : (source_day < i)) (PreH13 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH14 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH15 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH16 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH17 : (0 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= max_stock)) (PreH21 : (0 <= best_index)) (PreH22 : (best_index <= max_stock)) (PreH23 : (best_index = (Znth head queue_l 0))) (PreH24 : (0 <= head)) (PreH25 : (head < tail)) (PreH26 : (tail <= j)) (PreH27 : (((@Zlength Z) (ap_l)) = days)) (PreH28 : (((@Zlength Z) (bp_l)) = days)) (PreH29 : (((@Zlength Z) (buy_l)) = days)) (PreH30 : (((@Zlength Z) (sell_l)) = days)) (PreH31 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH32 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH33 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH34 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH36 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH38 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "buy_candidate" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -6797,7 +7470,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_174 :=
+Definition maximum_profit_safety_wit_193 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (tail: Z) (buy_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (1 <= j)) (PreH12 : (j <= max_stock)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (0 <= best_index)) (PreH16 : (best_index <= max_stock)) (PreH17 : (best_index = (Znth head queue_l 0))) (PreH18 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH19 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH20 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH21 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH22 : (0 <= head)) (PreH23 : (head < tail)) (PreH24 : (tail <= j)) (PreH25 : (((@Zlength Z) (ap_l)) = days)) (PreH26 : (((@Zlength Z) (bp_l)) = days)) (PreH27 : (((@Zlength Z) (buy_l)) = days)) (PreH28 : (((@Zlength Z) (sell_l)) = days)) (PreH29 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH30 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH31 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH32 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH33 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH34 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH36 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH37 : (buy_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * ask_price ) ) - (j * ask_price ) ))) (PreH38 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : (j <= (max_stock + 1 ))) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -6832,7 +7505,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i * width )) ”
 .
 
-Definition maximum_profit_safety_wit_175 :=
+Definition maximum_profit_safety_wit_194 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (tail: Z) (buy_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (neg_inf = (-1000000000))) (PreH2 : (width = (max_stock + 1 ))) (PreH3 : (1 <= days)) (PreH4 : (days <= 990)) (PreH5 : (1 <= max_stock)) (PreH6 : (max_stock <= 990)) (PreH7 : (0 <= wait_days)) (PreH8 : (wait_days < days)) (PreH9 : (1 <= i)) (PreH10 : (i <= days)) (PreH11 : (1 <= j)) (PreH12 : (j <= max_stock)) (PreH13 : (0 <= source_day)) (PreH14 : (source_day < i)) (PreH15 : (0 <= best_index)) (PreH16 : (best_index <= max_stock)) (PreH17 : (best_index = (Znth head queue_l 0))) (PreH18 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH19 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH20 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH21 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH22 : (0 <= head)) (PreH23 : (head < tail)) (PreH24 : (tail <= j)) (PreH25 : (((@Zlength Z) (ap_l)) = days)) (PreH26 : (((@Zlength Z) (bp_l)) = days)) (PreH27 : (((@Zlength Z) (buy_l)) = days)) (PreH28 : (((@Zlength Z) (sell_l)) = days)) (PreH29 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH30 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH31 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH32 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH33 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH34 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH35 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH36 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH37 : (buy_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * ask_price ) ) - (j * ask_price ) ))) (PreH38 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH39 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH40 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH42 : (i <= ((@Zlength Z) (ap_l)))) (PreH43 : (source_day = ((i - wait_days ) - 1 ))) (PreH44 : (0 < source_day)) (PreH45 : (j <= (max_stock + 1 ))) (PreH46 : (head <= tail)) (PreH47 : (tail <= ((@Zlength Z) (queue_l)))) (PreH48 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH49 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "days" ) )) # Int  |-> days)
@@ -6867,7 +7540,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_176 :=
+Definition maximum_profit_safety_wit_195 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (tail: Z) (buy_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (buy_candidate > ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (0 <= best_index)) (PreH17 : (best_index <= max_stock)) (PreH18 : (best_index = (Znth head queue_l 0))) (PreH19 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH20 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH21 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH22 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= j)) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (buy_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * ask_price ) ) - (j * ask_price ) ))) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -6904,7 +7577,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i * width )) ”
 .
 
-Definition maximum_profit_safety_wit_177 :=
+Definition maximum_profit_safety_wit_196 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (tail: Z) (buy_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (buy_candidate > ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (0 <= best_index)) (PreH17 : (best_index <= max_stock)) (PreH18 : (best_index = (Znth head queue_l 0))) (PreH19 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH20 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH21 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH22 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= j)) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (buy_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * ask_price ) ) - (j * ask_price ) ))) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -6941,7 +7614,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_178 :=
+Definition maximum_profit_safety_wit_197 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (tail: Z) (buy_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (buy_candidate > ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (0 <= best_index)) (PreH17 : (best_index <= max_stock)) (PreH18 : (best_index = (Znth head queue_l 0))) (PreH19 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH20 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH21 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH22 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= j)) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (buy_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * ask_price ) ) - (j * ask_price ) ))) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> buy_candidate)
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -6976,7 +7649,42 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_179 :=
+Definition maximum_profit_safety_wit_198 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (tail: Z) (buy_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (buy_candidate > ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (0 <= best_index)) (PreH17 : (best_index <= max_stock)) (PreH18 : (best_index = (Znth head queue_l 0))) (PreH19 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH20 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH21 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH22 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= j)) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (buy_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * ask_price ) ) - (j * ask_price ) ))) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> buy_candidate)
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) i 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_199 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (tail: Z) (buy_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (buy_candidate <= ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (0 <= best_index)) (PreH17 : (best_index <= max_stock)) (PreH18 : (best_index = (Znth head queue_l 0))) (PreH19 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH20 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH21 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH22 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= j)) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (buy_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * ask_price ) ) - (j * ask_price ) ))) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
@@ -7011,7 +7719,42 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_180 :=
+Definition maximum_profit_safety_wit_200 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (j: Z) (source_day: Z) (best_index: Z) (head: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (tail: Z) (buy_candidate: Z)  `(Inhabited (@list Z)) (PreH1 : (buy_candidate <= ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (1 <= j)) (PreH13 : (j <= max_stock)) (PreH14 : (0 <= source_day)) (PreH15 : (source_day < i)) (PreH16 : (0 <= best_index)) (PreH17 : (best_index <= max_stock)) (PreH18 : (best_index = (Znth head queue_l 0))) (PreH19 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH20 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH21 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH22 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH23 : (0 <= head)) (PreH24 : (head < tail)) (PreH25 : (tail <= j)) (PreH26 : (((@Zlength Z) (ap_l)) = days)) (PreH27 : (((@Zlength Z) (bp_l)) = days)) (PreH28 : (((@Zlength Z) (buy_l)) = days)) (PreH29 : (((@Zlength Z) (sell_l)) = days)) (PreH30 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH31 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH32 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH33 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH34 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH35 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH36 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH37 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH38 : (buy_candidate = (((Znth best_index (Znth source_day dp_l inhabitant) 0) + (best_index * ask_price ) ) - (j * ask_price ) ))) (PreH39 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH40 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH41 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH42 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH43 : (i <= ((@Zlength Z) (ap_l)))) (PreH44 : (source_day = ((i - wait_days ) - 1 ))) (PreH45 : (0 < source_day)) (PreH46 : (j <= (max_stock + 1 ))) (PreH47 : (head <= tail)) (PreH48 : (tail <= ((@Zlength Z) (queue_l)))) (PreH49 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH50 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (((( &( "dp" ) ) + (((i * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth i dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((i * width ) * sizeof(INT))) j 0 width (Znth i dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) i 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_201 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (j: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z)  (PreH1 : (head >= tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= source_day)) (PreH13 : (source_day < i)) (PreH14 : (1 <= j)) (PreH15 : (j <= max_stock)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH19 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= j)) (PreH23 : (((@Zlength Z) (ap_l)) = days)) (PreH24 : (((@Zlength Z) (bp_l)) = days)) (PreH25 : (((@Zlength Z) (buy_l)) = days)) (PreH26 : (((@Zlength Z) (sell_l)) = days)) (PreH27 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH28 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH29 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH30 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH31 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH32 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH33 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH34 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH35 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH36 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH37 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH38 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH39 : (i <= ((@Zlength Z) (ap_l)))) (PreH40 : (source_day = ((i - wait_days ) - 1 ))) (PreH41 : (0 < source_day)) (PreH42 : (j <= (max_stock + 1 ))) (PreH43 : (tail <= ((@Zlength Z) (queue_l)))) (PreH44 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH45 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "width" ) )) # Int  |-> width)
@@ -7044,7 +7787,40 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_181 :=
+Definition maximum_profit_safety_wit_202 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (j: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (head: Z) (tail: Z)  (PreH1 : (head >= tail)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : (0 <= source_day)) (PreH13 : (source_day < i)) (PreH14 : (1 <= j)) (PreH15 : (j <= max_stock)) (PreH16 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH17 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH18 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH19 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH20 : (0 <= head)) (PreH21 : (head <= tail)) (PreH22 : (tail <= j)) (PreH23 : (((@Zlength Z) (ap_l)) = days)) (PreH24 : (((@Zlength Z) (bp_l)) = days)) (PreH25 : (((@Zlength Z) (buy_l)) = days)) (PreH26 : (((@Zlength Z) (sell_l)) = days)) (PreH27 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH28 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH29 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH30 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH31 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH32 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH33 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH34 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH35 : (StockBuyQueue dp_l queue_l source_day ask_price (j - buy_cap ) (j - 1 ) head tail )) (PreH36 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH37 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH38 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH39 : (i <= ((@Zlength Z) (ap_l)))) (PreH40 : (source_day = ((i - wait_days ) - 1 ))) (PreH41 : (0 < source_day)) (PreH42 : (j <= (max_stock + 1 ))) (PreH43 : (tail <= ((@Zlength Z) (queue_l)))) (PreH44 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH45 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "source_day" ) )) # Int  |-> source_day)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "bid_price" ) )) # Int  |-> bid_price)
+  **  ((( &( "sell_cap" ) )) # Int  |-> sell_cap)
+  **  ((( &( "ask_price" ) )) # Int  |-> ask_price)
+  **  ((( &( "buy_cap" ) )) # Int  |-> buy_cap)
+  **  ((( &( "head" ) )) # Int  |-> head)
+  **  ((( &( "tail" ) )) # Int  |-> tail)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_203 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (j > max_stock)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (0 <= wait_days)) (PreH5 : (wait_days < days)) (PreH6 : (1 <= i)) (PreH7 : (i <= days)) (PreH8 : (wait_days < (i - 1 ))) (PreH9 : (source_day = ((i - wait_days ) - 1 ))) (PreH10 : (0 < source_day)) (PreH11 : (source_day < i)) (PreH12 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH13 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH14 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH15 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH16 : (1 <= ask_price)) (PreH17 : (ask_price <= 1000)) (PreH18 : (1 <= buy_cap)) (PreH19 : (buy_cap <= max_stock)) (PreH20 : (1 <= j)) (PreH21 : (j <= (max_stock + 1 ))) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= (j - 1 ))) (PreH25 : (((@Zlength Z) (ap_l)) = days)) (PreH26 : (((@Zlength Z) (bp_l)) = days)) (PreH27 : (((@Zlength Z) (buy_l)) = days)) (PreH28 : (((@Zlength Z) (sell_l)) = days)) (PreH29 : (1 <= days)) (PreH30 : (days <= 990)) (PreH31 : (1 <= max_stock)) (PreH32 : (max_stock <= 990)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueue dp_l queue_l source_day ask_price ((j - buy_cap ) - 1 ) (j - 2 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (tail <= ((@Zlength Z) (queue_l)))) (PreH47 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH48 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "width" ) )) # Int  |-> width)
@@ -7069,7 +7845,32 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_182 :=
+Definition maximum_profit_safety_wit_204 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (source_day: Z) (bid_price: Z) (sell_cap: Z) (ask_price: Z) (buy_cap: Z) (j: Z) (head: Z) (tail: Z)  (PreH1 : (j > max_stock)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (0 <= wait_days)) (PreH5 : (wait_days < days)) (PreH6 : (1 <= i)) (PreH7 : (i <= days)) (PreH8 : (wait_days < (i - 1 ))) (PreH9 : (source_day = ((i - wait_days ) - 1 ))) (PreH10 : (0 < source_day)) (PreH11 : (source_day < i)) (PreH12 : (bid_price = (Znth (i - 1 ) bp_l 0))) (PreH13 : (sell_cap = (Znth (i - 1 ) sell_l 0))) (PreH14 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH15 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH16 : (1 <= ask_price)) (PreH17 : (ask_price <= 1000)) (PreH18 : (1 <= buy_cap)) (PreH19 : (buy_cap <= max_stock)) (PreH20 : (1 <= j)) (PreH21 : (j <= (max_stock + 1 ))) (PreH22 : (0 <= head)) (PreH23 : (head <= tail)) (PreH24 : (tail <= (j - 1 ))) (PreH25 : (((@Zlength Z) (ap_l)) = days)) (PreH26 : (((@Zlength Z) (bp_l)) = days)) (PreH27 : (((@Zlength Z) (buy_l)) = days)) (PreH28 : (((@Zlength Z) (sell_l)) = days)) (PreH29 : (1 <= days)) (PreH30 : (days <= 990)) (PreH31 : (1 <= max_stock)) (PreH32 : (max_stock <= 990)) (PreH33 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH34 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH35 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH36 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH37 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH38 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH39 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH40 : (StockBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i source_day j )) (PreH41 : (StockBuyQueue dp_l queue_l source_day ask_price ((j - buy_cap ) - 1 ) (j - 2 ) head tail )) (PreH42 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH43 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH44 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH45 : (i <= ((@Zlength Z) (ap_l)))) (PreH46 : (tail <= ((@Zlength Z) (queue_l)))) (PreH47 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH48 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_205 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (buy_cap: Z) (ask_price: Z) (j: Z)  (PreH1 : (j > buy_cap)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : ((i - 1 ) <= wait_days)) (PreH13 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH14 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH15 : (1 <= buy_cap)) (PreH16 : (buy_cap <= max_stock)) (PreH17 : (1 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= (buy_cap + 1 ))) (PreH21 : (((@Zlength Z) (ap_l)) = days)) (PreH22 : (((@Zlength Z) (bp_l)) = days)) (PreH23 : (((@Zlength Z) (buy_l)) = days)) (PreH24 : (((@Zlength Z) (sell_l)) = days)) (PreH25 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH26 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH27 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH28 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH29 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH30 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH31 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH32 : (StockEarlyBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH33 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH34 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH35 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH36 : (j <= (((@Znth Z) ((i - 1 )) (buy_l) (0)) + 1 ))) (PreH37 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH38 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "width" ) )) # Int  |-> width)
@@ -7094,7 +7895,32 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_183 :=
+Definition maximum_profit_safety_wit_206 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z) (buy_cap: Z) (ask_price: Z) (j: Z)  (PreH1 : (j > buy_cap)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= days)) (PreH12 : ((i - 1 ) <= wait_days)) (PreH13 : (buy_cap = (Znth (i - 1 ) buy_l 0))) (PreH14 : (ask_price = (Znth (i - 1 ) ap_l 0))) (PreH15 : (1 <= buy_cap)) (PreH16 : (buy_cap <= max_stock)) (PreH17 : (1 <= ask_price)) (PreH18 : (ask_price <= 1000)) (PreH19 : (1 <= j)) (PreH20 : (j <= (buy_cap + 1 ))) (PreH21 : (((@Zlength Z) (ap_l)) = days)) (PreH22 : (((@Zlength Z) (bp_l)) = days)) (PreH23 : (((@Zlength Z) (buy_l)) = days)) (PreH24 : (((@Zlength Z) (sell_l)) = days)) (PreH25 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH26 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH27 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH28 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH29 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH30 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH31 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH32 : (StockEarlyBuyProgress ap_l bp_l buy_l sell_l dp_l max_stock wait_days i j )) (PreH33 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH34 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH35 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH36 : (j <= (((@Znth Z) ((i - 1 )) (buy_l) (0)) + 1 ))) (PreH37 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH38 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+  **  (IntArray2.full ( &( "dp" ) ) (days + 1 ) width dp_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_207 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z)  (PreH1 : (i > days)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= (days + 1 ))) (PreH12 : (((@Zlength Z) (ap_l)) = days)) (PreH13 : (((@Zlength Z) (bp_l)) = days)) (PreH14 : (((@Zlength Z) (buy_l)) = days)) (PreH15 : (((@Zlength Z) (sell_l)) = days)) (PreH16 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH17 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH18 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH19 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH20 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH21 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH23 : (StockDaysDone ap_l bp_l buy_l sell_l dp_l max_stock wait_days i )) (PreH24 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH25 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH26 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH27 : (0 <= i)) (PreH28 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH29 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "answer" ) )) # Int  |->_)
   **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
@@ -7119,7 +7945,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_184 :=
+Definition maximum_profit_safety_wit_208 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (i: Z)  (PreH1 : (i > days)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (1 <= i)) (PreH11 : (i <= (days + 1 ))) (PreH12 : (((@Zlength Z) (ap_l)) = days)) (PreH13 : (((@Zlength Z) (bp_l)) = days)) (PreH14 : (((@Zlength Z) (buy_l)) = days)) (PreH15 : (((@Zlength Z) (sell_l)) = days)) (PreH16 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH17 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH18 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH19 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH20 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH21 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH23 : (StockDaysDone ap_l bp_l buy_l sell_l dp_l max_stock wait_days i )) (PreH24 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH25 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH26 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH27 : (0 <= i)) (PreH28 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH29 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "answer" ) )) # Int  |-> 0)
@@ -7145,7 +7971,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_185 :=
+Definition maximum_profit_safety_wit_209 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (j: Z) (answer: Z)  (PreH1 : (j <= max_stock)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (0 <= j)) (PreH11 : (j <= (max_stock + 1 ))) (PreH12 : (0 <= answer)) (PreH13 : (answer <= 1000000000)) (PreH14 : (((@Zlength Z) (ap_l)) = days)) (PreH15 : (((@Zlength Z) (bp_l)) = days)) (PreH16 : (((@Zlength Z) (buy_l)) = days)) (PreH17 : (((@Zlength Z) (sell_l)) = days)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (StockAnswerProgress ap_l bp_l buy_l sell_l dp_l days max_stock wait_days j answer )) (PreH26 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH27 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH29 : (0 <= (days + 1 ))) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "width" ) )) # Int  |-> width)
@@ -7171,7 +7997,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (days * width )) ”
 .
 
-Definition maximum_profit_safety_wit_186 :=
+Definition maximum_profit_safety_wit_210 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (j: Z) (answer: Z)  (PreH1 : (j <= max_stock)) (PreH2 : (neg_inf = (-1000000000))) (PreH3 : (width = (max_stock + 1 ))) (PreH4 : (1 <= days)) (PreH5 : (days <= 990)) (PreH6 : (1 <= max_stock)) (PreH7 : (max_stock <= 990)) (PreH8 : (0 <= wait_days)) (PreH9 : (wait_days < days)) (PreH10 : (0 <= j)) (PreH11 : (j <= (max_stock + 1 ))) (PreH12 : (0 <= answer)) (PreH13 : (answer <= 1000000000)) (PreH14 : (((@Zlength Z) (ap_l)) = days)) (PreH15 : (((@Zlength Z) (bp_l)) = days)) (PreH16 : (((@Zlength Z) (buy_l)) = days)) (PreH17 : (((@Zlength Z) (sell_l)) = days)) (PreH18 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH19 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH20 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH21 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH22 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH23 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH24 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH25 : (StockAnswerProgress ap_l bp_l buy_l sell_l dp_l days max_stock wait_days j answer )) (PreH26 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH27 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH29 : (0 <= (days + 1 ))) (PreH30 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH31 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
   **  ((( &( "width" ) )) # Int  |-> width)
@@ -7197,7 +8023,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_187 :=
+Definition maximum_profit_safety_wit_211 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (j: Z) (answer: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth days dp_l inhabitant)) (0)) > answer)) (PreH2 : (j <= max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (0 <= j)) (PreH12 : (j <= (max_stock + 1 ))) (PreH13 : (0 <= answer)) (PreH14 : (answer <= 1000000000)) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockAnswerProgress ap_l bp_l buy_l sell_l dp_l days max_stock wait_days j answer )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (0 <= (days + 1 ))) (PreH31 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH32 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((days * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth days dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((days * width ) * sizeof(INT))) j 0 width (Znth days dp_l inhabitant) )
@@ -7225,7 +8051,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (days * width )) ”
 .
 
-Definition maximum_profit_safety_wit_188 :=
+Definition maximum_profit_safety_wit_212 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (j: Z) (answer: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth days dp_l inhabitant)) (0)) > answer)) (PreH2 : (j <= max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (0 <= j)) (PreH12 : (j <= (max_stock + 1 ))) (PreH13 : (0 <= answer)) (PreH14 : (answer <= 1000000000)) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockAnswerProgress ap_l bp_l buy_l sell_l dp_l days max_stock wait_days j answer )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (0 <= (days + 1 ))) (PreH31 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH32 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((days * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth days dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((days * width ) * sizeof(INT))) j 0 width (Znth days dp_l inhabitant) )
@@ -7253,7 +8079,7 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition maximum_profit_safety_wit_189 :=
+Definition maximum_profit_safety_wit_213 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (j: Z) (answer: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth days dp_l inhabitant)) (0)) > answer)) (PreH2 : (j <= max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (0 <= j)) (PreH12 : (j <= (max_stock + 1 ))) (PreH13 : (0 <= answer)) (PreH14 : (answer <= 1000000000)) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockAnswerProgress ap_l bp_l buy_l sell_l dp_l days max_stock wait_days j answer )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (0 <= (days + 1 ))) (PreH31 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH32 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((days * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth days dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((days * width ) * sizeof(INT))) j 0 width (Znth days dp_l inhabitant) )
@@ -7281,7 +8107,35 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition maximum_profit_safety_wit_190 :=
+Definition maximum_profit_safety_wit_214 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (j: Z) (answer: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth days dp_l inhabitant)) (0)) > answer)) (PreH2 : (j <= max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (0 <= j)) (PreH12 : (j <= (max_stock + 1 ))) (PreH13 : (0 <= answer)) (PreH14 : (answer <= 1000000000)) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockAnswerProgress ap_l bp_l buy_l sell_l dp_l days max_stock wait_days j answer )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (0 <= (days + 1 ))) (PreH31 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH32 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (((( &( "dp" ) ) + (((days * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth days dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((days * width ) * sizeof(INT))) j 0 width (Znth days dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) days 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "answer" ) )) # Int  |-> ((@Znth Z) (j) ((Znth days dp_l inhabitant)) (0)))
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition maximum_profit_safety_wit_215 :=
 forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (j: Z) (answer: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth days dp_l inhabitant)) (0)) <= answer)) (PreH2 : (j <= max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (0 <= j)) (PreH12 : (j <= (max_stock + 1 ))) (PreH13 : (0 <= answer)) (PreH14 : (answer <= 1000000000)) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockAnswerProgress ap_l bp_l buy_l sell_l dp_l days max_stock wait_days j answer )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (0 <= (days + 1 ))) (PreH31 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH32 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
   (((( &( "dp" ) ) + (((days * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth days dp_l inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp" ) ) + ((days * width ) * sizeof(INT))) j 0 width (Znth days dp_l inhabitant) )
@@ -7307,6 +8161,34 @@ forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)
 |--
   “ ((j + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (j + 1 )) ”
+.
+
+Definition maximum_profit_safety_wit_216 :=
+forall (ap_l: (@list Z)) (bp_l: (@list Z)) (buy_l: (@list Z)) (sell_l: (@list Z)) (days: Z) (max_stock: Z) (wait_days: Z) (ap: Z) (bp: Z) (buy_limit: Z) (sell_limit: Z) (queue_l: (@list Z)) (dp_l: (@list (@list Z))) (neg_inf: Z) (width: Z) (j: Z) (answer: Z)  `(Inhabited (@list Z)) (PreH1 : (((@Znth Z) (j) ((Znth days dp_l inhabitant)) (0)) <= answer)) (PreH2 : (j <= max_stock)) (PreH3 : (neg_inf = (-1000000000))) (PreH4 : (width = (max_stock + 1 ))) (PreH5 : (1 <= days)) (PreH6 : (days <= 990)) (PreH7 : (1 <= max_stock)) (PreH8 : (max_stock <= 990)) (PreH9 : (0 <= wait_days)) (PreH10 : (wait_days < days)) (PreH11 : (0 <= j)) (PreH12 : (j <= (max_stock + 1 ))) (PreH13 : (0 <= answer)) (PreH14 : (answer <= 1000000000)) (PreH15 : (((@Zlength Z) (ap_l)) = days)) (PreH16 : (((@Zlength Z) (bp_l)) = days)) (PreH17 : (((@Zlength Z) (buy_l)) = days)) (PreH18 : (((@Zlength Z) (sell_l)) = days)) (PreH19 : ((@Forall Z) (Z.le (1)) bp_l )) (PreH20 : ((@Forall Z) (Z.ge (1000)) ap_l )) (PreH21 : ((@Forall2 Z Z) Z.le bp_l ap_l )) (PreH22 : ((@Forall Z) (Z.le (1)) buy_l )) (PreH23 : ((@Forall Z) (Z.ge (max_stock)) buy_l )) (PreH24 : ((@Forall Z) (Z.le (1)) sell_l )) (PreH25 : ((@Forall Z) (Z.ge (max_stock)) sell_l )) (PreH26 : (StockAnswerProgress ap_l bp_l buy_l sell_l dp_l days max_stock wait_days j answer )) (PreH27 : (((@Zlength Z) (queue_l)) = (max_stock + 1 ))) (PreH28 : ((@Forall (@list Z)) ((@Forall Z) ((Z.le ((-1000000000))))) dp_l )) (PreH29 : ((@Forall (@list Z)) ((@Forall Z) ((Z.ge (1000000000)))) dp_l )) (PreH30 : (0 <= (days + 1 ))) (PreH31 : (((@Zlength (@list Z)) (dp_l)) = (days + 1 ))) (PreH32 : ((@Forall Z) ((@eq Z) ((max_stock + 1 ))) ((@map (@list Z) Z) (StockRowLength) (dp_l)) )),
+  (((( &( "dp" ) ) + (((days * width ) + j ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (j) ((Znth days dp_l inhabitant)) (0)))
+  **  (IntArray.missing_i (( &( "dp" ) ) + ((days * width ) * sizeof(INT))) j 0 width (Znth days dp_l inhabitant) )
+  **  (IntArray2.missing_i ( &( "dp" ) ) days 0 (days + 1 ) width dp_l )
+  **  ((( &( "neg_inf" ) )) # Int  |-> neg_inf)
+  **  ((( &( "width" ) )) # Int  |-> width)
+  **  ((( &( "days" ) )) # Int  |-> days)
+  **  ((( &( "max_stock" ) )) # Int  |-> max_stock)
+  **  ((( &( "wait_days" ) )) # Int  |-> wait_days)
+  **  ((( &( "ap" ) )) # Ptr  |-> ap)
+  **  ((( &( "bp" ) )) # Ptr  |-> bp)
+  **  ((( &( "buy_limit" ) )) # Ptr  |-> buy_limit)
+  **  ((( &( "sell_limit" ) )) # Ptr  |-> sell_limit)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "answer" ) )) # Int  |-> answer)
+  **  (IntArray.undef_seg ( &( "queue_index" ) ) (max_stock + 1 ) 991 )
+  **  (IntArray.undef_seg ( &( "dp" ) ) ((days + 1 ) * (max_stock + 1 ) ) 982081 )
+  **  (IntArray.full ap days ap_l )
+  **  (IntArray.full bp days bp_l )
+  **  (IntArray.full buy_limit days buy_l )
+  **  (IntArray.full sell_limit days sell_l )
+  **  (IntArray.full ( &( "queue_index" ) ) width queue_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition maximum_profit_entail_wit_1 :=
@@ -15420,6 +16302,7 @@ Include array2_Strategy_Correct.
 Axiom proof_of_stock_init_storage_safety_wit_1 : stock_init_storage_safety_wit_1.
 Axiom proof_of_stock_init_storage_safety_wit_2 : stock_init_storage_safety_wit_2.
 Axiom proof_of_stock_init_storage_safety_wit_3 : stock_init_storage_safety_wit_3.
+Axiom proof_of_stock_init_storage_safety_wit_4 : stock_init_storage_safety_wit_4.
 Axiom proof_of_stock_init_storage_entail_wit_1 : stock_init_storage_entail_wit_1.
 Axiom proof_of_stock_init_storage_entail_wit_2 : stock_init_storage_entail_wit_2.
 Axiom proof_of_stock_init_storage_return_wit_1 : stock_init_storage_return_wit_1.
@@ -15614,6 +16497,32 @@ Axiom proof_of_maximum_profit_safety_wit_187 : maximum_profit_safety_wit_187.
 Axiom proof_of_maximum_profit_safety_wit_188 : maximum_profit_safety_wit_188.
 Axiom proof_of_maximum_profit_safety_wit_189 : maximum_profit_safety_wit_189.
 Axiom proof_of_maximum_profit_safety_wit_190 : maximum_profit_safety_wit_190.
+Axiom proof_of_maximum_profit_safety_wit_191 : maximum_profit_safety_wit_191.
+Axiom proof_of_maximum_profit_safety_wit_192 : maximum_profit_safety_wit_192.
+Axiom proof_of_maximum_profit_safety_wit_193 : maximum_profit_safety_wit_193.
+Axiom proof_of_maximum_profit_safety_wit_194 : maximum_profit_safety_wit_194.
+Axiom proof_of_maximum_profit_safety_wit_195 : maximum_profit_safety_wit_195.
+Axiom proof_of_maximum_profit_safety_wit_196 : maximum_profit_safety_wit_196.
+Axiom proof_of_maximum_profit_safety_wit_197 : maximum_profit_safety_wit_197.
+Axiom proof_of_maximum_profit_safety_wit_198 : maximum_profit_safety_wit_198.
+Axiom proof_of_maximum_profit_safety_wit_199 : maximum_profit_safety_wit_199.
+Axiom proof_of_maximum_profit_safety_wit_200 : maximum_profit_safety_wit_200.
+Axiom proof_of_maximum_profit_safety_wit_201 : maximum_profit_safety_wit_201.
+Axiom proof_of_maximum_profit_safety_wit_202 : maximum_profit_safety_wit_202.
+Axiom proof_of_maximum_profit_safety_wit_203 : maximum_profit_safety_wit_203.
+Axiom proof_of_maximum_profit_safety_wit_204 : maximum_profit_safety_wit_204.
+Axiom proof_of_maximum_profit_safety_wit_205 : maximum_profit_safety_wit_205.
+Axiom proof_of_maximum_profit_safety_wit_206 : maximum_profit_safety_wit_206.
+Axiom proof_of_maximum_profit_safety_wit_207 : maximum_profit_safety_wit_207.
+Axiom proof_of_maximum_profit_safety_wit_208 : maximum_profit_safety_wit_208.
+Axiom proof_of_maximum_profit_safety_wit_209 : maximum_profit_safety_wit_209.
+Axiom proof_of_maximum_profit_safety_wit_210 : maximum_profit_safety_wit_210.
+Axiom proof_of_maximum_profit_safety_wit_211 : maximum_profit_safety_wit_211.
+Axiom proof_of_maximum_profit_safety_wit_212 : maximum_profit_safety_wit_212.
+Axiom proof_of_maximum_profit_safety_wit_213 : maximum_profit_safety_wit_213.
+Axiom proof_of_maximum_profit_safety_wit_214 : maximum_profit_safety_wit_214.
+Axiom proof_of_maximum_profit_safety_wit_215 : maximum_profit_safety_wit_215.
+Axiom proof_of_maximum_profit_safety_wit_216 : maximum_profit_safety_wit_216.
 Axiom proof_of_maximum_profit_entail_wit_1 : maximum_profit_entail_wit_1.
 Axiom proof_of_maximum_profit_entail_wit_2 : maximum_profit_entail_wit_2.
 Axiom proof_of_maximum_profit_entail_wit_3 : maximum_profit_entail_wit_3.

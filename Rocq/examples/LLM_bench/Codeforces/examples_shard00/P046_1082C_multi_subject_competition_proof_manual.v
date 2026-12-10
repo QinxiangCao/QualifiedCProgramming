@@ -32,7 +32,7 @@ Proof.
   - Goal_apply proof_of_solver_safety_wit_8_split_goal_2.
 Qed.
 
-Lemma proof_of_solver_safety_wit_16_split_goal_1 : solver_safety_wit_16_split_goal_1.
+Lemma proof_of_solver_safety_wit_17_split_goal_1 : solver_safety_wit_17_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -43,7 +43,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_16_split_goal_2 : solver_safety_wit_16_split_goal_2.
+Lemma proof_of_solver_safety_wit_17_split_goal_2 : solver_safety_wit_17_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
@@ -52,11 +52,11 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_solver_safety_wit_16 : solver_safety_wit_16.
+Lemma proof_of_solver_safety_wit_17 : solver_safety_wit_17.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_16_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_16_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_17_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_17_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.

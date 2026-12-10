@@ -164,6 +164,18 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def arr_sum_safety_wit_5 : Prop :=
+  forall (l : (List Int)) (n : Int) (a : Int) (i : Int) (ret : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 l (0 : Int))) ∧ ((Znth i_2 l (0 : Int)) < 100)))) (PreH7 : (ret = (sum (((@sublist Int) ((0 : Int)) (i) (l)))))) ,
+  (intArray.full a n l)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ret" ) )) # Int |-> ((ret + (Znth i l (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def arr_sum_entail_wit_1 : Prop :=
   (
 forall (l : (List Int)) (n : Int) (a : Int) ,
@@ -306,6 +318,18 @@ forall (PreH1 : ((0 : Int) < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Int), 
   “ ((INT_MIN) <= ((0 : Int) + 1)) ”
 
 noncomputable def arr_sum_do_while_safety_wit_5 : Prop :=
+  forall (l : (List Int)) (n : Int) (a : Int) ,
+forall (PreH1 : ((0 : Int) < n)) (PreH2 : (n < 100)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i l (0 : Int))) ∧ ((Znth i l (0 : Int)) < 100)))) ,
+  (intArray.full a n l)
+  ** ((( &( "ret" ) )) # Int |-> (((0 : Int) + (Znth (0 : Int) l (0 : Int)))))
+  ** ((( &( "i" ) )) # Int |-> ((0 : Int)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def arr_sum_do_while_safety_wit_6 : Prop :=
   forall (l : (List Int)) (n : Int) (a : Int) (i : Int) (ret : Int) ,
 forall (PreH1 : (i ≠ n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 l (0 : Int))) ∧ ((Znth i_2 l (0 : Int)) < 100)))) (PreH7 : (ret = (sum (((@sublist Int) ((0 : Int)) (i) (l)))))) ,
   (intArray.full a n l)
@@ -317,7 +341,19 @@ forall (PreH1 : (i ≠ n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def arr_sum_do_while_safety_wit_6 : Prop :=
+noncomputable def arr_sum_do_while_safety_wit_7 : Prop :=
+  forall (l : (List Int)) (n : Int) (a : Int) (i : Int) (ret : Int) ,
+forall (PreH1 : (i ≠ n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 l (0 : Int))) ∧ ((Znth i_2 l (0 : Int)) < 100)))) (PreH7 : (ret = (sum (((@sublist Int) ((0 : Int)) (i) (l)))))) ,
+  (intArray.full a n l)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ret" ) )) # Int |-> ((ret + (Znth i l (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def arr_sum_do_while_safety_wit_8 : Prop :=
   (
 forall (l : (List Int)) (n : Int) (a : Int) (i : Int) (ret : Int) ,
 forall (PreH1 : (i ≠ n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 l (0 : Int))) ∧ ((Znth i_2 l (0 : Int)) < 100)))) (PreH7 : (ret = (sum (((@sublist Int) ((0 : Int)) (i) (l)))))) ,
@@ -343,7 +379,7 @@ forall (PreH1 : (i ≠ n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 
   “ ((INT_MIN) <= (ret + (Znth i l (0 : Int)))) ”
 )
 
-noncomputable def arr_sum_do_while_safety_wit_6_split_goal_1 : Prop :=
+noncomputable def arr_sum_do_while_safety_wit_8_split_goal_1 : Prop :=
   forall (l : (List Int)) (n : Int) (a : Int) (i : Int) (ret : Int) ,
 forall (PreH1 : (i ≠ n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 l (0 : Int))) ∧ ((Znth i_2 l (0 : Int)) < 100)))) (PreH7 : (ret = (sum (((@sublist Int) ((0 : Int)) (i) (l)))))) ,
   (intArray.full a n l)
@@ -354,7 +390,7 @@ forall (PreH1 : (i ≠ n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 
 |--
   “ ((ret + (Znth i l (0 : Int))) <= INT_MAX) ”
 
-noncomputable def arr_sum_do_while_safety_wit_6_split_goal_2 : Prop :=
+noncomputable def arr_sum_do_while_safety_wit_8_split_goal_2 : Prop :=
   forall (l : (List Int)) (n : Int) (a : Int) (i : Int) (ret : Int) ,
 forall (PreH1 : (i ≠ n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 l (0 : Int))) ∧ ((Znth i_2 l (0 : Int)) < 100)))) (PreH7 : (ret = (sum (((@sublist Int) ((0 : Int)) (i) (l)))))) ,
   (intArray.full a n l)
@@ -554,6 +590,18 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def arr_sum_for_safety_wit_5 : Prop :=
+  forall (l : (List Int)) (n : Int) (a : Int) (i : Int) (ret : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 l (0 : Int))) ∧ ((Znth i_2 l (0 : Int)) < 100)))) (PreH7 : (ret = (sum (((@sublist Int) ((0 : Int)) (i) (l)))))) ,
+  (intArray.full a n l)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ret" ) )) # Int |-> ((ret + (Znth i l (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def arr_sum_for_entail_wit_1 : Prop :=
   (
 forall (l : (List Int)) (n : Int) (a : Int) ,
@@ -731,6 +779,18 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 : 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def arr_sum_which_implies_safety_wit_5 : Prop :=
+  forall (l : (List Int)) (n : Int) (a : Int) (i : Int) (ret : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 l (0 : Int))) ∧ ((Znth i_2 l (0 : Int)) < 100)))) (PreH7 : (ret = (sum (((@sublist Int) ((0 : Int)) (i) (l)))))) ,
+  (intArray.full a n l)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ret" ) )) # Int |-> ((ret + (Znth i l (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def arr_sum_which_implies_entail_wit_1 : Prop :=
   (
@@ -921,6 +981,18 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 : 
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def arr_sum_update_safety_wit_6 : Prop :=
+  forall (l : (List Int)) (n : Int) (a : Int) (l1 : (List Int)) (i : Int) (ret : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) < n)) (PreH3 : (n < 100)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : (n = ((@Zlength Int) (l)))) (PreH7 : (n = ((@Zlength Int) (l1)))) (PreH8 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 l (0 : Int))) ∧ ((Znth i_2 l (0 : Int)) < 100)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((Znth k l1 (0 : Int)) = (0 : Int)))) (PreH10 : forall (k : Int), (((i <= k) ∧ (k < n)) -> ((Znth k l1 (0 : Int)) = (Znth k l (0 : Int))))) (PreH11 : (ret = (sum (((@sublist Int) ((0 : Int)) (i) (l)))))) ,
+  (intArray.full a n ((@replace_Znth Int) (i) ((0 : Int)) (l1)))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ret" ) )) # Int |-> ((ret + (Znth i l1 (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def arr_sum_update_entail_wit_1 : Prop :=
   (
@@ -1201,6 +1273,19 @@ forall (PreH1 : ((0 : Int) < n)) (PreH2 : (n < 100)) (PreH3 : ((0 : Int) <= i)) 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def arr_sum_pointer_safety_wit_6 : Prop :=
+  forall (l : (List Int)) (n : Int) (a : Int) (i : Int) (endp : Int) (ret : Int) ,
+forall (PreH1 : ((0 : Int) < n)) (PreH2 : (n < 100)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n)) (PreH5 : (endp ≠ (a + (i * sizeof(INT))))) (PreH6 : forall (i_2 : Int), ((((0 : Int) <= i_2) ∧ (i_2 < n)) -> (((0 : Int) <= (Znth i_2 l (0 : Int))) ∧ ((Znth i_2 l (0 : Int)) < 100)))) (PreH7 : (n = ((@Zlength Int) (l)))) (PreH8 : (endp = (a + (n * sizeof(INT))))) (PreH9 : (ret = (sum (((@sublist Int) ((0 : Int)) (i) (l)))))) ,
+  (intArray.full a n l)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "endp" ) )) # Ptr |-> (endp))
+  ** ((( &( "ret" ) )) # Int |-> ((ret + (Znth i l (0 : Int)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def arr_sum_pointer_entail_wit_1 : Prop :=
   (
 forall (l : (List Int)) (n : Int) (a : Int) ,
@@ -1349,38 +1434,45 @@ structure VC_Correct : Type where
   proof_of_arr_sum_safety_wit_1 : arr_sum_safety_wit_1
   proof_of_arr_sum_safety_wit_2 : arr_sum_safety_wit_2
   proof_of_arr_sum_safety_wit_4 : arr_sum_safety_wit_4
+  proof_of_arr_sum_safety_wit_5 : arr_sum_safety_wit_5
   proof_of_arr_sum_partial_solve_wit_1 : arr_sum_partial_solve_wit_1
   proof_of_arr_sum_do_while_safety_wit_1 : arr_sum_do_while_safety_wit_1
   proof_of_arr_sum_do_while_safety_wit_2 : arr_sum_do_while_safety_wit_2
   proof_of_arr_sum_do_while_safety_wit_3 : arr_sum_do_while_safety_wit_3
   proof_of_arr_sum_do_while_safety_wit_4 : arr_sum_do_while_safety_wit_4
   proof_of_arr_sum_do_while_safety_wit_5 : arr_sum_do_while_safety_wit_5
+  proof_of_arr_sum_do_while_safety_wit_6 : arr_sum_do_while_safety_wit_6
+  proof_of_arr_sum_do_while_safety_wit_7 : arr_sum_do_while_safety_wit_7
   proof_of_arr_sum_do_while_partial_solve_wit_1 : arr_sum_do_while_partial_solve_wit_1
   proof_of_arr_sum_do_while_partial_solve_wit_2 : arr_sum_do_while_partial_solve_wit_2
   proof_of_arr_sum_for_safety_wit_1 : arr_sum_for_safety_wit_1
   proof_of_arr_sum_for_safety_wit_2 : arr_sum_for_safety_wit_2
   proof_of_arr_sum_for_safety_wit_4 : arr_sum_for_safety_wit_4
+  proof_of_arr_sum_for_safety_wit_5 : arr_sum_for_safety_wit_5
   proof_of_arr_sum_for_partial_solve_wit_1 : arr_sum_for_partial_solve_wit_1
   proof_of_arr_sum_which_implies_safety_wit_1 : arr_sum_which_implies_safety_wit_1
   proof_of_arr_sum_which_implies_safety_wit_2 : arr_sum_which_implies_safety_wit_2
   proof_of_arr_sum_which_implies_safety_wit_4 : arr_sum_which_implies_safety_wit_4
+  proof_of_arr_sum_which_implies_safety_wit_5 : arr_sum_which_implies_safety_wit_5
   proof_of_arr_sum_which_implies_partial_solve_wit_1 : arr_sum_which_implies_partial_solve_wit_1
   proof_of_arr_sum_update_safety_wit_1 : arr_sum_update_safety_wit_1
   proof_of_arr_sum_update_safety_wit_2 : arr_sum_update_safety_wit_2
   proof_of_arr_sum_update_safety_wit_4 : arr_sum_update_safety_wit_4
   proof_of_arr_sum_update_safety_wit_5 : arr_sum_update_safety_wit_5
+  proof_of_arr_sum_update_safety_wit_6 : arr_sum_update_safety_wit_6
   proof_of_arr_sum_update_partial_solve_wit_1 : arr_sum_update_partial_solve_wit_1
   proof_of_arr_sum_update_partial_solve_wit_2 : arr_sum_update_partial_solve_wit_2
   proof_of_arr_sum_pointer_safety_wit_1 : arr_sum_pointer_safety_wit_1
   proof_of_arr_sum_pointer_safety_wit_2 : arr_sum_pointer_safety_wit_2
   proof_of_arr_sum_pointer_safety_wit_3 : arr_sum_pointer_safety_wit_3
   proof_of_arr_sum_pointer_safety_wit_5 : arr_sum_pointer_safety_wit_5
+  proof_of_arr_sum_pointer_safety_wit_6 : arr_sum_pointer_safety_wit_6
   proof_of_arr_sum_pointer_partial_solve_wit_1 : arr_sum_pointer_partial_solve_wit_1
   proof_of_arr_sum_safety_wit_3 : arr_sum_safety_wit_3
   proof_of_arr_sum_entail_wit_1 : arr_sum_entail_wit_1
   proof_of_arr_sum_entail_wit_2 : arr_sum_entail_wit_2
   proof_of_arr_sum_return_wit_1 : arr_sum_return_wit_1
-  proof_of_arr_sum_do_while_safety_wit_6 : arr_sum_do_while_safety_wit_6
+  proof_of_arr_sum_do_while_safety_wit_8 : arr_sum_do_while_safety_wit_8
   proof_of_arr_sum_do_while_entail_wit_1 : arr_sum_do_while_entail_wit_1
   proof_of_arr_sum_do_while_entail_wit_2 : arr_sum_do_while_entail_wit_2
   proof_of_arr_sum_do_while_return_wit_1 : arr_sum_do_while_return_wit_1

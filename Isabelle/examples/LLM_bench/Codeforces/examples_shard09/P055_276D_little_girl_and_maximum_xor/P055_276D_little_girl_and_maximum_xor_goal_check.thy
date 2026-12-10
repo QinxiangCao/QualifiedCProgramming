@@ -1,0 +1,12 @@
+theory P055_276D_little_girl_and_maximum_xor_goal_check
+  imports P055_276D_little_girl_and_maximum_xor_proof_auto P055_276D_little_girl_and_maximum_xor_proof_manual
+begin
+
+locale VC_Correctness = QCP32BE_Rules 
+begin
+sublocale verified: P055_276D_little_girl_and_maximum_xor_goal.VC_Correct 
+  by unfold_locales
+    (rule P055_276D_little_girl_and_maximum_xor_goal_vc_proofs)+
+end
+
+end

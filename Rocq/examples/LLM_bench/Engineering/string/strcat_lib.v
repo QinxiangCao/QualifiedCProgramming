@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib.
 Require Import SimpleC.StdLib.string_lib.
 
@@ -12,7 +11,7 @@ Definition strncat_result (dst src : list Z) (n : Z) (out : list Z) : Prop :=
   ((string_length src <= n /\ out = dst ++ src) \/
    (n < string_length src /\ out = dst ++ sublist 0 n src)).
 
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Psatz.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
 Require Import Logic.LogicGenerator.demo932.Interface.

@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Require Import ListLib.General.Presuffix.
 
@@ -45,7 +43,7 @@ Definition PoloCandidate (n k : Z) : list Z :=
   if Z.eq_dec k 1 then [97]
   else AlternatingPrefix (n - (k - 2)) ++ IncreasingTail (k - 2).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma set_card_unique__alternating_prefix :
   forall {A : Type} (P : A -> Prop) (FP : Finite P) x,
     P x ->

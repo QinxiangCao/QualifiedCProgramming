@@ -1,7 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import ZArith List Lia Psatz.
 From AUXLib Require Import ListLib.
 Require Import MonadLib.MonadErr.StateRelMonadErr.
 

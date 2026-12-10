@@ -20,6 +20,9 @@ Proof. Admitted.
 Lemma proof_of_cost_safety_wit_6 : cost_safety_wit_6.
 Proof. Admitted.
 
+Lemma proof_of_cost_safety_wit_7 : cost_safety_wit_7.
+Proof. Admitted.
+
 Lemma proof_of_cost_return_wit_1 : cost_return_wit_1.
 Proof. Admitted.
 

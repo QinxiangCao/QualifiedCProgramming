@@ -1,3 +1,5 @@
+/*@ Import Isabelle imports zero_one_knapsack_lib */
+/*@ Printing Isabelle Name Forall := List.list_all */
 /*@ Import Lean
 import SimpleC.EE.LLM_bench.Algorithms.zero_one_knapsack.zero_one_knapsack_lib
 open SimpleC.EE.LLM_bench.Algorithms.zero_one_knapsack.zero_one_knapsack_lib

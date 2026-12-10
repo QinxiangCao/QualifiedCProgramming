@@ -1,0 +1,19 @@
+session CompCert_Lib in "." = HOL +
+  options [quick_and_dirty = false, timeout = 1800,
+           threads = 1, parallel_proofs = 0]
+  sessions "HOL-Library" "HOL-Eisbach" "Word_Lib"
+  theories
+    Coqlib
+    Zbits
+    Integers
+
+session CompCert_Lib_Tests in "Tests" = CompCert_Lib +
+  options [quick_and_dirty = false, timeout = 600,
+           threads = 1, parallel_proofs = 0]
+  sessions "HOL-Library" "HOL-Eisbach" "Word_Lib"
+  theories
+    Coqlib_Test
+    Zbits_Test
+    Integers_Test
+    Decision_Interface_Test
+    Oracle_Test

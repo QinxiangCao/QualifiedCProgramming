@@ -67,6 +67,15 @@ theorem proof_of_bfs_type_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_bfs_type_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_safety_wit_21 := by
   sorry
 
+theorem proof_of_bfs_type_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_safety_wit_22 := by
+  sorry
+
+theorem proof_of_bfs_type_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_safety_wit_23 := by
+  sorry
+
+theorem proof_of_bfs_type_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_safety_wit_24 := by
+  sorry
+
 theorem proof_of_bfs_type_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_partial_solve_wit_1 := by
   sorry
 
@@ -190,7 +199,25 @@ theorem proof_of_solver_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_solver_safety_wit_28 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_safety_wit_28 := by
   sorry
 
+theorem proof_of_solver_safety_wit_29 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_safety_wit_29 := by
+  sorry
+
 theorem proof_of_solver_safety_wit_30 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_safety_wit_30 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_31 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_safety_wit_31 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_32 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_safety_wit_32 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_33 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_safety_wit_33 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_35 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_safety_wit_35 := by
+  sorry
+
+theorem proof_of_solver_safety_wit_36 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_safety_wit_36 := by
   sorry
 
 theorem proof_of_solver_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_partial_solve_wit_1 := by

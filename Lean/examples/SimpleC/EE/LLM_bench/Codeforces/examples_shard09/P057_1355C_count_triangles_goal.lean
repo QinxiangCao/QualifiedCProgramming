@@ -637,6 +637,19 @@ forall (PreH1 : (zhi >= C)) (PreH2 : (1 <= A)) (PreH3 : (A <= B)) (PreH4 : (B <=
 
 noncomputable def solver_safety_wit_24 : Prop :=
   forall (A : Int) (B : Int) (C : Int) (D : Int) (s : Int) (total : Int) (xlo : Int) (xhi : Int) (pairs : Int) (zhi : Int) ,
+forall (PreH1 : (zhi >= C)) (PreH2 : (1 <= A)) (PreH3 : (A <= B)) (PreH4 : (B <= C)) (PreH5 : (C <= D)) (PreH6 : (D <= 500000)) (PreH7 : ((A + B) <= s)) (PreH8 : (s <= (B + C))) (PreH9 : ((0 : Int) <= total)) (PreH10 : (total <= ((s - (A + B)) * 250000000000))) (PreH11 : (xlo = ((max (α := Int)) (A) ((s - C))))) (PreH12 : (xhi = ((min (α := Int)) (B) ((s - B))))) (PreH13 : (xlo <= xhi)) (PreH14 : (pairs = ((xhi - xlo) + 1))) (PreH15 : (1 <= pairs)) (PreH16 : (pairs <= 500000)) (PreH17 : (zhi = ((min (α := Int)) (D) ((s - 1))))) (PreH18 : (TrianglePrefix A B C D s total)) ,
+  ((( &( "A" ) )) # Int64 |-> (A))
+  ** ((( &( "B" ) )) # Int64 |-> (B))
+  ** ((( &( "C" ) )) # Int64 |-> (C))
+  ** ((( &( "D" ) )) # Int64 |-> (D))
+  ** ((( &( "s" ) )) # Int64 |-> (s))
+  ** ((( &( "total" ) )) # Int64 |-> ((total + (pairs * ((zhi - C) + 1)))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_25 : Prop :=
+  forall (A : Int) (B : Int) (C : Int) (D : Int) (s : Int) (total : Int) (xlo : Int) (xhi : Int) (pairs : Int) (zhi : Int) ,
 forall (PreH1 : (zhi < C)) (PreH2 : (1 <= A)) (PreH3 : (A <= B)) (PreH4 : (B <= C)) (PreH5 : (C <= D)) (PreH6 : (D <= 500000)) (PreH7 : ((A + B) <= s)) (PreH8 : (s <= (B + C))) (PreH9 : ((0 : Int) <= total)) (PreH10 : (total <= ((s - (A + B)) * 250000000000))) (PreH11 : (xlo = ((max (α := Int)) (A) ((s - C))))) (PreH12 : (xhi = ((min (α := Int)) (B) ((s - B))))) (PreH13 : (xlo <= xhi)) (PreH14 : (pairs = ((xhi - xlo) + 1))) (PreH15 : (1 <= pairs)) (PreH16 : (pairs <= 500000)) (PreH17 : (zhi = ((min (α := Int)) (D) ((s - 1))))) (PreH18 : (TrianglePrefix A B C D s total)) ,
   ((( &( "A" ) )) # Int64 |-> (A))
   ** ((( &( "B" ) )) # Int64 |-> (B))
@@ -647,6 +660,19 @@ forall (PreH1 : (zhi < C)) (PreH2 : (1 <= A)) (PreH3 : (A <= B)) (PreH4 : (B <= 
 |--
   “ ((s + 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (s + 1)) ”
+
+noncomputable def solver_safety_wit_26 : Prop :=
+  forall (A : Int) (B : Int) (C : Int) (D : Int) (s : Int) (total : Int) (xlo : Int) (xhi : Int) (pairs : Int) (zhi : Int) ,
+forall (PreH1 : (zhi < C)) (PreH2 : (1 <= A)) (PreH3 : (A <= B)) (PreH4 : (B <= C)) (PreH5 : (C <= D)) (PreH6 : (D <= 500000)) (PreH7 : ((A + B) <= s)) (PreH8 : (s <= (B + C))) (PreH9 : ((0 : Int) <= total)) (PreH10 : (total <= ((s - (A + B)) * 250000000000))) (PreH11 : (xlo = ((max (α := Int)) (A) ((s - C))))) (PreH12 : (xhi = ((min (α := Int)) (B) ((s - B))))) (PreH13 : (xlo <= xhi)) (PreH14 : (pairs = ((xhi - xlo) + 1))) (PreH15 : (1 <= pairs)) (PreH16 : (pairs <= 500000)) (PreH17 : (zhi = ((min (α := Int)) (D) ((s - 1))))) (PreH18 : (TrianglePrefix A B C D s total)) ,
+  ((( &( "A" ) )) # Int64 |-> (A))
+  ** ((( &( "B" ) )) # Int64 |-> (B))
+  ** ((( &( "C" ) )) # Int64 |-> (C))
+  ** ((( &( "D" ) )) # Int64 |-> (D))
+  ** ((( &( "s" ) )) # Int64 |-> (s))
+  ** ((( &( "total" ) )) # Int64 |-> (total))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -1055,6 +1081,8 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
   proof_of_solver_safety_wit_24 : solver_safety_wit_24
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25
+  proof_of_solver_safety_wit_26 : solver_safety_wit_26
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
   proof_of_solver_safety_wit_12 : solver_safety_wit_12
   proof_of_solver_safety_wit_18 : solver_safety_wit_18

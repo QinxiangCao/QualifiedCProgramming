@@ -9,6 +9,37 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_goal.
 From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
 
+Module Specs.
+Module OsSortLinkGetRemainTime.
+Definition default : naive_C_Rules.Spec ([u64;  * struct "SortLinkList"], u64)%ctype :=
+  fun F =>
+ALL A : Type,
+ALL (storeA: (Z -> (A -> Assertion))),
+ALL (a: A),
+ALL (t: Z),
+HoareFun ([u64;  * struct "SortLinkList"], u64)%ctype
+  (fun '((_ as currTime), (_ as targetSortList)) =>
+  (“ (currTime >= 0) ”
+  &&  ((@storesortedLinkNode A) storeA &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) )))
+  (fun '((_ as currTime), (_ as targetSortList)) retval =>
+(orp
+  (“ (currTime < t) ”
+  &&  “ (retval = (t - currTime )) ”
+  &&  ((@storesortedLinkNode A) storeA &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) ))
+  (“ (currTime >= t) ”
+  &&  “ (retval = 0) ”
+  &&  ((@storesortedLinkNode A) storeA &((targetSortList)  # "SortLinkList" ->ₛ "sortLinkNode") ((@mksortedLinkNode A) (a) (t)) ))))
+  F.
+End OsSortLinkGetRemainTime.
+End Specs.
+
+Module FnPtrSpec.
+Module OsSortLinkGetRemainTime.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "OsSortLinkGetRemainTime" ) ) Specs.OsSortLinkGetRemainTime.default.
+End OsSortLinkGetRemainTime.
+End FnPtrSpec.
+
 (*----- Function OsSortLinkGetRemainTime -----*)
 
 Definition OsSortLinkGetRemainTime_safety_wit_1 :=

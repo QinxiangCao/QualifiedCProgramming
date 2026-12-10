@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List String Lia.
+From Stdlib Require Import ZArith List String Lia.
 From SimpleC.SL Require Import SeparationLogic.
 From SimpleC.EE.Applications_human.typeinfer_rc Require Import typeinfer_rc typeinfer_rc_strategy_goal.
 Import ListNotations naive_C_Rules.

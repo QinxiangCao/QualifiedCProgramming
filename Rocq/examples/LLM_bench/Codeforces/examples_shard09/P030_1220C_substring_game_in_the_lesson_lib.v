@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Require Import ListLib.General.Presuffix.
 
@@ -56,10 +54,7 @@ Definition SpecPrefix (s : list Z) (k : Z) (out : list Z) : Prop :=
     ((Znth i out 0 = 1 /\ AnnWins s i) \/
      (Znth i out 0 = 0 /\ ~ AnnWins s i)).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.Logic.Classical.
-Require Import Coq.Arith.Wf_nat.
-Require Import Coq.Logic.ClassicalChoice.
+From Stdlib Require Import Lia Classical Wf_nat ClassicalChoice.
 Lemma Znth_app_left__prefix_transitions :
   forall (A : Type) (l1 l2 : list A) (d : A) i,
     0 <= i < Zlength l1 ->

@@ -31,7 +31,13 @@ Proof. Admitted.
 Lemma proof_of_mpn_normalized_size_safety_wit_9_read0 : mpn_normalized_size_safety_wit_9_read0.
 Proof. Admitted.
 
-Lemma proof_of_mpn_normalized_size_safety_wit_10_plain : mpn_normalized_size_safety_wit_10_plain.
+Lemma proof_of_mpn_normalized_size_safety_wit_10_read0 : mpn_normalized_size_safety_wit_10_read0.
+Proof. Admitted.
+
+Lemma proof_of_mpn_normalized_size_safety_wit_11_plain : mpn_normalized_size_safety_wit_11_plain.
+Proof. Admitted.
+
+Lemma proof_of_mpn_normalized_size_safety_wit_12_plain : mpn_normalized_size_safety_wit_12_plain.
 Proof. Admitted.
 
 Lemma proof_of_mpn_normalized_size_entail_wit_1_plain : mpn_normalized_size_entail_wit_1_plain.

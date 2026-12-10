@@ -5,7 +5,6 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_lib.
 Local Open Scope sac.
 Local Opaque IntArray.full IntArray.seg IntArray.undef_full IntArray.undef_seg IntArray.mixed_full IntArray.mixed_seg.
-Import ListNotations.
 Local Open Scope list_scope.
 
 Lemma proof_of_solve_safety_wit_10_split_goal_1 : solve_safety_wit_10_split_goal_1.

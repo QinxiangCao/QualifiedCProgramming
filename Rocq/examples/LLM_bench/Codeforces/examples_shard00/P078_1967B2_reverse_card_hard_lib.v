@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -28,7 +27,7 @@ Definition RCProgress (n m p q ans : Z) : Prop :=
      (fst ab + snd ab | snd ab * Z.gcd (fst ab) (snd ab))) /\
     RCBefore p q ab).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 Lemma RCgcd_step a b : b <> 0 -> RCgcd b (a mod b) = RCgcd a b.
 Proof. intros Hb. unfold RCgcd. rewrite Z.gcd_comm, Z.gcd_mod, Z.gcd_comm; auto. Qed.
@@ -200,7 +199,7 @@ Proof.
     + apply RC_ray_valid; assumption.
 Qed.
 
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import Permutation.
 
 Lemma RC_card_enum {A : Type} (P : A -> Prop) {FP : Finite P} :
   set_card P = Z.of_nat (length (@enum A P FP)).

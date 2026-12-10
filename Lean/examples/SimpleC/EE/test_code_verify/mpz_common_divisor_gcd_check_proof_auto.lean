@@ -1,0 +1,41 @@
+import SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_goal
+
+set_option linter.unusedVariables false
+
+namespace SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_proof_auto
+
+theorem proof_of_mpz_common_divisor_gcd_check_safety_wit_1 : SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_goal.mpz_common_divisor_gcd_check_safety_wit_1 := by
+  sorry
+
+theorem proof_of_mpz_common_divisor_gcd_check_safety_wit_2 : SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_goal.mpz_common_divisor_gcd_check_safety_wit_2 := by
+  sorry
+
+theorem proof_of_mpz_common_divisor_gcd_check_safety_wit_3 : SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_goal.mpz_common_divisor_gcd_check_safety_wit_3 := by
+  sorry
+
+theorem proof_of_mpz_common_divisor_gcd_check_return_wit_1 : SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_goal.mpz_common_divisor_gcd_check_return_wit_1 := by
+  sorry
+
+theorem proof_of_mpz_common_divisor_gcd_check_partial_solve_wit_1 : SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_goal.mpz_common_divisor_gcd_check_partial_solve_wit_1 := by
+  sorry
+
+theorem proof_of_mpz_common_divisor_gcd_check_partial_solve_wit_2 : SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_goal.mpz_common_divisor_gcd_check_partial_solve_wit_2 := by
+  sorry
+
+theorem proof_of_mpz_common_divisor_gcd_check_partial_solve_wit_3 : SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_goal.mpz_common_divisor_gcd_check_partial_solve_wit_3 := by
+  sorry
+
+theorem proof_of_mpz_common_divisor_gcd_check_partial_solve_wit_4 : SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_goal.mpz_common_divisor_gcd_check_partial_solve_wit_4 := by
+  sorry
+
+theorem proof_of_mpz_common_divisor_gcd_check_partial_solve_wit_5 : SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_goal.mpz_common_divisor_gcd_check_partial_solve_wit_5 := by
+  sorry
+
+theorem proof_of_mpz_common_divisor_gcd_check_partial_solve_wit_6 : SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_goal.mpz_common_divisor_gcd_check_partial_solve_wit_6 := by
+  sorry
+
+theorem proof_of_mpz_common_divisor_gcd_check_partial_solve_wit_7 : SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_goal.mpz_common_divisor_gcd_check_partial_solve_wit_7 := by
+  sorry
+
+
+end SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_proof_auto

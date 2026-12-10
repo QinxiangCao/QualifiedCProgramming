@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Require Import ListLib.General.Presuffix.
 
@@ -92,7 +90,7 @@ Definition GreedyExchangeClosure
       LexLe q moved \/
       (PrefixEq q moved (pos + 1) /\ SwapReach moved q residual)).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 
 Lemma GreedyExchangeClosure_preserves_smaller :
   forall current pos remaining best q,

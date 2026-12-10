@@ -133,12 +133,26 @@ forall (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pr
   ** ((( &( "k" ) )) # Int |-> (k))
   ** ((( &( "p" ) )) # Int |-> (p))
   ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "ops" ) )) # Int64 |-> ((ops + ((Znth i (ChainLengths (chains)) (0 : Int)) - 1))))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_5 : Prop :=
+  forall (chains : (List (List Int))) (n : Int) (m : Int) (k : Int) (p : Int) (i : Int) (ops : Int) ,
+forall (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j (List.flatten (chains)) (0 : Int))) ∧ ((Znth j (List.flatten (chains)) (0 : Int)) <= n)))) (PreH6 : (k = ((@Zlength (List Int)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) (0 : Int))) ∧ ((Znth j (ChainLengths (chains)) (0 : Int)) <= n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= k)) (PreH15 : ((0 : Int) <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))) ,
+  (intArray.full m k (ChainLengths (chains)))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Ptr |-> (m))
+  ** ((( &( "k" ) )) # Int |-> (k))
+  ** ((( &( "p" ) )) # Int |-> (p))
+  ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "ops" ) )) # Int64 |-> (ops))
 |--
   “ ((ops + ((Znth i (ChainLengths (chains)) (0 : Int)) - 1)) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (ops + ((Znth i (ChainLengths (chains)) (0 : Int)) - 1))) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_6 : Prop :=
   forall (chains : (List (List Int))) (n : Int) (m : Int) (k : Int) (p : Int) (i : Int) (ops : Int) ,
 forall (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j (List.flatten (chains)) (0 : Int))) ∧ ((Znth j (List.flatten (chains)) (0 : Int)) <= n)))) (PreH6 : (k = ((@Zlength (List Int)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) (0 : Int))) ∧ ((Znth j (ChainLengths (chains)) (0 : Int)) <= n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= k)) (PreH15 : ((0 : Int) <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))) ,
   (intArray.full m k (ChainLengths (chains)))
@@ -152,7 +166,7 @@ forall (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pr
   “ (((Znth i (ChainLengths (chains)) (0 : Int)) - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth i (ChainLengths (chains)) (0 : Int)) - 1)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (chains : (List (List Int))) (n : Int) (m : Int) (k : Int) (p : Int) (i : Int) (ops : Int) ,
 forall (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j (List.flatten (chains)) (0 : Int))) ∧ ((Znth j (List.flatten (chains)) (0 : Int)) <= n)))) (PreH6 : (k = ((@Zlength (List Int)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) (0 : Int))) ∧ ((Znth j (ChainLengths (chains)) (0 : Int)) <= n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= k)) (PreH15 : ((0 : Int) <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))) ,
   (intArray.full m k (ChainLengths (chains)))
@@ -166,7 +180,7 @@ forall (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pr
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (chains : (List (List Int))) (n : Int) (m : Int) (k : Int) (p : Int) (i : Int) (ops : Int) ,
 forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j (List.flatten (chains)) (0 : Int))) ∧ ((Znth j (List.flatten (chains)) (0 : Int)) <= n)))) (PreH6 : (k = ((@Zlength (List Int)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) (0 : Int))) ∧ ((Znth j (ChainLengths (chains)) (0 : Int)) <= n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= k)) (PreH15 : ((0 : Int) <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -179,7 +193,7 @@ forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (P
   “ ((ops - (p - 1)) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (ops - (p - 1))) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (chains : (List (List Int))) (n : Int) (m : Int) (k : Int) (p : Int) (i : Int) (ops : Int) ,
 forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j (List.flatten (chains)) (0 : Int))) ∧ ((Znth j (List.flatten (chains)) (0 : Int)) <= n)))) (PreH6 : (k = ((@Zlength (List Int)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) (0 : Int))) ∧ ((Znth j (ChainLengths (chains)) (0 : Int)) <= n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= k)) (PreH15 : ((0 : Int) <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -192,7 +206,7 @@ forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (P
   “ ((p - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p - 1)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (chains : (List (List Int))) (n : Int) (m : Int) (k : Int) (p : Int) (i : Int) (ops : Int) ,
 forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j (List.flatten (chains)) (0 : Int))) ∧ ((Znth j (List.flatten (chains)) (0 : Int)) <= n)))) (PreH6 : (k = ((@Zlength (List Int)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) (0 : Int))) ∧ ((Znth j (ChainLengths (chains)) (0 : Int)) <= n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= k)) (PreH15 : ((0 : Int) <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -205,7 +219,7 @@ forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (P
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (chains : (List (List Int))) (n : Int) (m : Int) (k : Int) (p : Int) (i : Int) (ops : Int) ,
 forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j (List.flatten (chains)) (0 : Int))) ∧ ((Znth j (List.flatten (chains)) (0 : Int)) <= n)))) (PreH6 : (k = ((@Zlength (List Int)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) (0 : Int))) ∧ ((Znth j (ChainLengths (chains)) (0 : Int)) <= n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= k)) (PreH15 : ((0 : Int) <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -218,7 +232,7 @@ forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (P
   “ (((ops - (p - 1)) + (n - p)) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= ((ops - (p - 1)) + (n - p))) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (chains : (List (List Int))) (n : Int) (m : Int) (k : Int) (p : Int) (i : Int) (ops : Int) ,
 forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j (List.flatten (chains)) (0 : Int))) ∧ ((Znth j (List.flatten (chains)) (0 : Int)) <= n)))) (PreH6 : (k = ((@Zlength (List Int)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) (0 : Int))) ∧ ((Znth j (ChainLengths (chains)) (0 : Int)) <= n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= k)) (PreH15 : ((0 : Int) <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))) ,
   ((( &( "n" ) )) # Int |-> (n))
@@ -400,6 +414,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12
   proof_of_solver_return_wit_1 : solver_return_wit_1
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_entail_wit_1 : solver_entail_wit_1

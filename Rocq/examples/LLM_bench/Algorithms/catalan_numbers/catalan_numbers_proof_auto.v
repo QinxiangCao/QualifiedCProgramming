@@ -79,6 +79,18 @@ Proof. Admitted.
 Lemma proof_of_solve_safety_wit_21 : solve_safety_wit_21.
 Proof. Admitted.
 
+Lemma proof_of_solve_safety_wit_22 : solve_safety_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_solve_safety_wit_23 : solve_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_solve_safety_wit_24 : solve_safety_wit_24.
+Proof. Admitted.
+
+Lemma proof_of_solve_safety_wit_25 : solve_safety_wit_25.
+Proof. Admitted.
+
 Lemma proof_of_solve_return_wit_1 : solve_return_wit_1.
 Proof. Admitted.
 

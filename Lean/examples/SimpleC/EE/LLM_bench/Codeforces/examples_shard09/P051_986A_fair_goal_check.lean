@@ -28,6 +28,9 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_
   proof_of_bfs_type_safety_wit_19 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_bfs_type_safety_wit_19
   proof_of_bfs_type_safety_wit_20 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_bfs_type_safety_wit_20
   proof_of_bfs_type_safety_wit_21 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_bfs_type_safety_wit_21
+  proof_of_bfs_type_safety_wit_22 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_bfs_type_safety_wit_22
+  proof_of_bfs_type_safety_wit_23 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_bfs_type_safety_wit_23
+  proof_of_bfs_type_safety_wit_24 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_bfs_type_safety_wit_24
   proof_of_bfs_type_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_bfs_type_partial_solve_wit_1
   proof_of_bfs_type_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_bfs_type_partial_solve_wit_2
   proof_of_bfs_type_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_bfs_type_partial_solve_wit_3
@@ -69,7 +72,13 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_
   proof_of_solver_safety_wit_26 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_solver_safety_wit_26
   proof_of_solver_safety_wit_27 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_solver_safety_wit_27
   proof_of_solver_safety_wit_28 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_solver_safety_wit_28
+  proof_of_solver_safety_wit_29 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_solver_safety_wit_29
   proof_of_solver_safety_wit_30 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_solver_safety_wit_30
+  proof_of_solver_safety_wit_31 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_solver_safety_wit_31
+  proof_of_solver_safety_wit_32 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_solver_safety_wit_32
+  proof_of_solver_safety_wit_33 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_solver_safety_wit_33
+  proof_of_solver_safety_wit_35 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_solver_safety_wit_35
+  proof_of_solver_safety_wit_36 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_solver_safety_wit_36
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_auto.proof_of_solver_partial_solve_wit_3
@@ -103,7 +112,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_
   proof_of_bfs_type_entail_wit_8_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_manual.proof_of_bfs_type_entail_wit_8_2
   proof_of_bfs_type_entail_wit_9 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_manual.proof_of_bfs_type_entail_wit_9
   proof_of_bfs_type_return_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_manual.proof_of_bfs_type_return_wit_1
-  proof_of_solver_safety_wit_29 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_manual.proof_of_solver_safety_wit_29
+  proof_of_solver_safety_wit_34 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_manual.proof_of_solver_safety_wit_34
   proof_of_solver_entail_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_manual.proof_of_solver_entail_wit_1
   proof_of_solver_entail_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_manual.proof_of_solver_entail_wit_2
   proof_of_solver_entail_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_manual.proof_of_solver_entail_wit_3

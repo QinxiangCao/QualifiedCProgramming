@@ -9,4 +9,5 @@ struct int_pair {
 
 /*@ include strategies "pos_int_pair.strategies" */
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_tutorial.pos_int_pair_lib */
+/*@ Import Isabelle imports "Strategy_pos_int_pair.pos_int_pair_lib" */
 /*@ Import Lean import SimpleC.EE.QCP_demos_tutorial.pos_int_pair_lib */

@@ -1832,116 +1832,114 @@ Proof.
   - Goal_apply proof_of_update_partial_solve_wit_7_pure_split_goal_9.
 Qed.
 
-Lemma proof_of_solver_safety_wit_15_split_goal_1 : solver_safety_wit_15_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia).
-  dump_pre_spatial.
-  destruct (P073Shift17__solver_safety b ltac:(lia)) as [HS HP].
-  rewrite HS, signed_last_nbits_eq by (try lia; cbn; lia).
-  destruct PreH27 as [HB HL].
-  destruct (HB (b*4*size+1) (PreH32 PreH1)) as [_ [_ HC]].
-  pose proof (Z.div_mod (size*(size+1)) 2 ltac:(lia)) as HD.
-  pose proof (Z.mod_pos_bound (size*(size+1)) 2 ltac:(lia)) as HM.
-  assert (size*(size+1) <= 10000100000) by nia.
-  cbn; nia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_15_split_goal_2 : solver_safety_wit_15_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia).
-  dump_pre_spatial.
-  destruct (P073Shift17__solver_safety b ltac:(lia)) as [HS HP].
-  rewrite HS, signed_last_nbits_eq by (try lia; cbn; lia).
-  destruct PreH27 as [HB HL].
-  destruct (HB (b*4*size+1) (PreH32 PreH1)) as [_ [_ HC]].
-  pose proof (Z.div_mod (size*(size+1)) 2 ltac:(lia)) as HD.
-  pose proof (Z.mod_pos_bound (size*(size+1)) 2 ltac:(lia)) as HM.
-  assert (size*(size+1) <= 10000100000) by nia.
-  cbn; nia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_15 : solver_safety_wit_15.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_15_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_15_split_goal_2.
-Qed.
-
-Lemma proof_of_solver_safety_wit_16_split_goal_1 : solver_safety_wit_16_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia).
-  dump_pre_spatial.
-  destruct (P073Shift17__solver_safety b ltac:(lia)) as [HS HP].
-  rewrite HS, signed_last_nbits_eq by (try lia; cbn; lia).
-  destruct PreH27 as [HB HL].
-  destruct (HB (b*4*size+1) (PreH32 PreH1)) as [_ [_ HC]].
-  pose proof (Z.div_mod (size*(size+1)) 2 ltac:(lia)) as HD.
-  pose proof (Z.mod_pos_bound (size*(size+1)) 2 ltac:(lia)) as HM.
-  assert (size*(size+1) <= 10000100000) by nia.
-  cbn; nia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_16_split_goal_2 : solver_safety_wit_16_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(lia).
-  dump_pre_spatial.
-  destruct (P073Shift17__solver_safety b ltac:(lia)) as [HS HP].
-  rewrite HS, signed_last_nbits_eq by (try lia; cbn; lia).
-  destruct PreH27 as [HB HL].
-  destruct (HB (b*4*size+1) (PreH32 PreH1)) as [_ [_ HC]].
-  pose proof (Z.div_mod (size*(size+1)) 2 ltac:(lia)) as HD.
-  pose proof (Z.mod_pos_bound (size*(size+1)) 2 ltac:(lia)) as HM.
-  assert (size*(size+1) <= 10000100000) by nia.
-  cbn; nia.
-Qed.
-
-Lemma proof_of_solver_safety_wit_16 : solver_safety_wit_16.
-Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_solver_safety_wit_16_split_goal_1.
-  - Goal_apply proof_of_solver_safety_wit_16_split_goal_2.
-Qed.
-
 Lemma proof_of_solver_safety_wit_17_split_goal_1 : solver_safety_wit_17_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
-  pose proof (P073Pow17__solver_safety b ltac:(lia)) as HP.
-  rewrite Z.mul_1_l, signed_last_nbits_eq by (try lia; cbn; lia).
-  cbn; lia.
+  destruct (P073Shift17__solver_safety b ltac:(lia)) as [HS HP].
+  rewrite HS.
+  destruct PreH27 as [HB HL].
+  destruct (HB (b*4*size+1) (PreH32 PreH1)) as [_ [_ HC]].
+  pose proof (Z.div_mod (size*(size+1)) 2 ltac:(lia)) as HD.
+  pose proof (Z.mod_pos_bound (size*(size+1)) 2 ltac:(lia)) as HM.
+  assert (size*(size+1) <= 10000100000) by nia.
+  cbn; nia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_17_split_goal_2 : solver_safety_wit_17_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
-  pose proof (P073Pow17__solver_safety b ltac:(lia)) as HP.
-  rewrite Z.mul_1_l, signed_last_nbits_eq by (try lia; cbn; lia).
-  cbn; lia.
+  destruct (P073Shift17__solver_safety b ltac:(lia)) as [HS HP].
+  rewrite HS.
+  destruct PreH27 as [HB HL].
+  destruct (HB (b*4*size+1) (PreH32 PreH1)) as [_ [_ HC]].
+  pose proof (Z.div_mod (size*(size+1)) 2 ltac:(lia)) as HD.
+  pose proof (Z.mod_pos_bound (size*(size+1)) 2 ltac:(lia)) as HM.
+  assert (size*(size+1) <= 10000100000) by nia.
+  cbn; nia.
 Qed.
-
-Lemma proof_of_solver_safety_wit_17_split_goal_3 : solver_safety_wit_17_split_goal_3.
-Proof. LLM_pre_process ltac:(lia). Qed.
-
-Lemma proof_of_solver_safety_wit_17_split_goal_4 : solver_safety_wit_17_split_goal_4.
-Proof. LLM_pre_process ltac:(lia). Qed.
 
 Lemma proof_of_solver_safety_wit_17 : solver_safety_wit_17.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_safety_wit_17_split_goal_1.
   - Goal_apply proof_of_solver_safety_wit_17_split_goal_2.
-  - Goal_apply proof_of_solver_safety_wit_17_split_goal_3.
-  - Goal_apply proof_of_solver_safety_wit_17_split_goal_4.
+Qed.
+
+Lemma proof_of_solver_safety_wit_18_split_goal_1 : solver_safety_wit_18_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia).
+  dump_pre_spatial.
+  destruct (P073Shift17__solver_safety b ltac:(lia)) as [HS HP].
+  rewrite HS.
+  destruct PreH27 as [HB HL].
+  destruct (HB (b*4*size+1) (PreH32 PreH1)) as [_ [_ HC]].
+  pose proof (Z.div_mod (size*(size+1)) 2 ltac:(lia)) as HD.
+  pose proof (Z.mod_pos_bound (size*(size+1)) 2 ltac:(lia)) as HM.
+  assert (size*(size+1) <= 10000100000) by nia.
+  cbn; nia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_18_split_goal_2 : solver_safety_wit_18_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia).
+  dump_pre_spatial.
+  destruct (P073Shift17__solver_safety b ltac:(lia)) as [HS HP].
+  rewrite HS.
+  destruct PreH27 as [HB HL].
+  destruct (HB (b*4*size+1) (PreH32 PreH1)) as [_ [_ HC]].
+  pose proof (Z.div_mod (size*(size+1)) 2 ltac:(lia)) as HD.
+  pose proof (Z.mod_pos_bound (size*(size+1)) 2 ltac:(lia)) as HM.
+  assert (size*(size+1) <= 10000100000) by nia.
+  cbn; nia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_18_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_18_split_goal_2.
+Qed.
+
+Lemma proof_of_solver_safety_wit_19_split_goal_1 : solver_safety_wit_19_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia).
+  dump_pre_spatial.
+  pose proof (P073Pow17__solver_safety b ltac:(lia)) as HP.
+  rewrite Z.shiftl_1_l.
+  cbn; lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_19_split_goal_2 : solver_safety_wit_19_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia).
+  dump_pre_spatial.
+  pose proof (P073Pow17__solver_safety b ltac:(lia)) as HP.
+  rewrite Z.shiftl_1_l.
+  cbn; lia.
+Qed.
+
+Lemma proof_of_solver_safety_wit_19_split_goal_3 : solver_safety_wit_19_split_goal_3.
+Proof. LLM_pre_process ltac:(lia). Qed.
+
+Lemma proof_of_solver_safety_wit_19_split_goal_4 : solver_safety_wit_19_split_goal_4.
+Proof. LLM_pre_process ltac:(lia). Qed.
+
+Lemma proof_of_solver_safety_wit_19_split_goal_5 : solver_safety_wit_19_split_goal_5.
+Proof. LLM_pre_process ltac:(lia). Qed.
+
+Lemma proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_solver_safety_wit_19_split_goal_1.
+  - Goal_apply proof_of_solver_safety_wit_19_split_goal_2.
+  - Goal_apply proof_of_solver_safety_wit_19_split_goal_3.
+  - Goal_apply proof_of_solver_safety_wit_19_split_goal_4.
+  - Goal_apply proof_of_solver_safety_wit_19_split_goal_5.
 Qed.
 
 Lemma proof_of_solver_entail_wit_1_split_goal_1 : solver_entail_wit_1_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  all: subst; firstorder lia.
-Qed.
-
-Lemma proof_of_solver_entail_wit_1_split_goal_2 : solver_entail_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   all: subst; firstorder lia.
@@ -1951,7 +1949,6 @@ Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.
@@ -2099,7 +2096,7 @@ Proof.
         ltac:(lia) HL ltac:(lia) HT ltac:(assumption)) as HW
   end.
   destruct (P073Shift17__solver_weighted b ltac:(lia)) as [HS HB].
-  rewrite HS, signed_last_nbits_eq by (try lia; cbn; lia).
+  rewrite HS.
   rewrite HC.
   match goal with HE : ans = P073Weighted _ _ |- _ => rewrite HE end.
   rewrite <- P073Weighted_step__solver_weighted by lia.
@@ -2117,7 +2114,7 @@ Proof.
         ltac:(lia) HL ltac:(lia) HT ltac:(assumption)) as HW
   end.
   destruct (P073Shift17__solver_weighted b ltac:(lia)) as [HS HB].
-  rewrite HS, signed_last_nbits_eq by (try lia; cbn; lia).
+  rewrite HS.
   rewrite HC.
   match goal with HE : ans = P073Weighted _ _ |- _ => rewrite HE end.
   rewrite <- P073Weighted_step__solver_weighted by lia.
@@ -2135,7 +2132,7 @@ Proof.
         ltac:(lia) HL ltac:(lia) HT ltac:(assumption)) as HW
   end.
   destruct (P073Shift17__solver_weighted b ltac:(lia)) as [HS HB].
-  rewrite HS, signed_last_nbits_eq by (try lia; cbn; lia).
+  rewrite HS.
   rewrite HC.
   match goal with HE : ans = P073Weighted _ _ |- _ => rewrite HE end.
   rewrite P073Weighted_step__solver_weighted by lia.

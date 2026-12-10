@@ -252,6 +252,25 @@ noncomputable def solver_safety_wit_10 : Prop :=
 forall (PreH1 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < ((@Zlength Int) (source)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : ((0 : Int) <= j)) (PreH14 : (j <= ((@Zlength Int) (target)))) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= ((@Zlength Int) (source)))) (PreH17 : (j < ((@Zlength Int) (target)))) (PreH18 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth j target (0 : Int)))) (PreH19 : (97 <= (Znth j target (0 : Int)))) (PreH20 : ((Znth j target (0 : Int)) <= 122)) (PreH21 : (i < ((@Zlength Int) (source)))) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH23 : (97 <= (Znth i source (0 : Int)))) (PreH24 : ((Znth i source (0 : Int)) <= 122)) (PreH25 : (GreedyPrefixMatch source target j i)) (PreH26 : (CountState source pool target (0 : Int) (0 : Int) (0 : Int) counts)) (PreH27 : (NonnegativeCounts counts)) (PreH28 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH29 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
   ** (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (charArray.undef_seg s (((@Zlength Int) (source)) + 1) 105)
+  ** (charArray.undef_seg t (((@Zlength Int) (target)) + 1) 105)
+  ** (charArray.full p (((@Zlength Int) (pool)) + 1) (pool ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg p (((@Zlength Int) (pool)) + 1) 105)
+  ** (intArray.full ( &( "cnt" ) ) 26 counts)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (j : Int) (i : Int) ,
+forall (PreH1 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < ((@Zlength Int) (source)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : ((0 : Int) <= j)) (PreH14 : (j <= ((@Zlength Int) (target)))) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= ((@Zlength Int) (source)))) (PreH17 : (j < ((@Zlength Int) (target)))) (PreH18 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth j target (0 : Int)))) (PreH19 : (97 <= (Znth j target (0 : Int)))) (PreH20 : ((Znth j target (0 : Int)) <= 122)) (PreH21 : (i < ((@Zlength Int) (source)))) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH23 : (97 <= (Znth i source (0 : Int)))) (PreH24 : ((Znth i source (0 : Int)) <= 122)) (PreH25 : (GreedyPrefixMatch source target j i)) (PreH26 : (CountState source pool target (0 : Int) (0 : Int) (0 : Int) counts)) (PreH27 : (NonnegativeCounts counts)) (PreH28 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH29 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
+  (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
   ** ((( &( "i" ) )) # Int |-> ((i + 1)))
   ** ((( &( "s" ) )) # Ptr |-> (s))
   ** ((( &( "t" ) )) # Ptr |-> (t))
@@ -266,7 +285,26 @@ forall (PreH1 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) =
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (j : Int) (i : Int) ,
+forall (PreH1 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < ((@Zlength Int) (source)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : ((0 : Int) <= j)) (PreH14 : (j <= ((@Zlength Int) (target)))) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= ((@Zlength Int) (source)))) (PreH17 : (j < ((@Zlength Int) (target)))) (PreH18 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth j target (0 : Int)))) (PreH19 : (97 <= (Znth j target (0 : Int)))) (PreH20 : ((Znth j target (0 : Int)) <= 122)) (PreH21 : (i < ((@Zlength Int) (source)))) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH23 : (97 <= (Znth i source (0 : Int)))) (PreH24 : ((Znth i source (0 : Int)) <= 122)) (PreH25 : (GreedyPrefixMatch source target j i)) (PreH26 : (CountState source pool target (0 : Int) (0 : Int) (0 : Int) counts)) (PreH27 : (NonnegativeCounts counts)) (PreH28 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH29 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
+  (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> ((i + 1)))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (charArray.undef_seg s (((@Zlength Int) (source)) + 1) 105)
+  ** (charArray.undef_seg t (((@Zlength Int) (target)) + 1) 105)
+  ** (charArray.full p (((@Zlength Int) (pool)) + 1) (pool ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg p (((@Zlength Int) (pool)) + 1) 105)
+  ** (intArray.full ( &( "cnt" ) ) 26 counts)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (j : Int) (i : Int) ,
 forall (PreH1 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < ((@Zlength Int) (source)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : ((0 : Int) <= j)) (PreH14 : (j <= ((@Zlength Int) (target)))) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= ((@Zlength Int) (source)))) (PreH17 : (j < ((@Zlength Int) (target)))) (PreH18 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth j target (0 : Int)))) (PreH19 : (97 <= (Znth j target (0 : Int)))) (PreH20 : ((Znth j target (0 : Int)) <= 122)) (PreH21 : (i < ((@Zlength Int) (source)))) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH23 : (97 <= (Znth i source (0 : Int)))) (PreH24 : ((Znth i source (0 : Int)) <= 122)) (PreH25 : (GreedyPrefixMatch source target j i)) (PreH26 : (CountState source pool target (0 : Int) (0 : Int) (0 : Int) counts)) (PreH27 : (NonnegativeCounts counts)) (PreH28 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH29 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
@@ -285,7 +323,26 @@ forall (PreH1 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) �
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (j : Int) (i : Int) ,
+forall (PreH1 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < ((@Zlength Int) (source)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : ((0 : Int) <= j)) (PreH14 : (j <= ((@Zlength Int) (target)))) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= ((@Zlength Int) (source)))) (PreH17 : (j < ((@Zlength Int) (target)))) (PreH18 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth j target (0 : Int)))) (PreH19 : (97 <= (Znth j target (0 : Int)))) (PreH20 : ((Znth j target (0 : Int)) <= 122)) (PreH21 : (i < ((@Zlength Int) (source)))) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH23 : (97 <= (Znth i source (0 : Int)))) (PreH24 : ((Znth i source (0 : Int)) <= 122)) (PreH25 : (GreedyPrefixMatch source target j i)) (PreH26 : (CountState source pool target (0 : Int) (0 : Int) (0 : Int) counts)) (PreH27 : (NonnegativeCounts counts)) (PreH28 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH29 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
+  (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** (charArray.undef_seg s (((@Zlength Int) (source)) + 1) 105)
+  ** (charArray.undef_seg t (((@Zlength Int) (target)) + 1) 105)
+  ** (charArray.full p (((@Zlength Int) (pool)) + 1) (pool ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg p (((@Zlength Int) (pool)) + 1) 105)
+  ** (intArray.full ( &( "cnt" ) ) 26 counts)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (j : Int) (i : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (source)) <= 100)) (PreH3 : (1 <= ((@Zlength Int) (target)))) (PreH4 : (((@Zlength Int) (target)) <= 100)) (PreH5 : (1 <= ((@Zlength Int) (pool)))) (PreH6 : (((@Zlength Int) (pool)) <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= ((@Zlength Int) (target)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (source)))) (PreH14 : (j < ((@Zlength Int) (target)))) (PreH15 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth j target (0 : Int)))) (PreH16 : (97 <= (Znth j target (0 : Int)))) (PreH17 : ((Znth j target (0 : Int)) <= 122)) (PreH18 : (i = ((@Zlength Int) (source)))) (PreH19 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) (PreH20 : (GreedyPrefixMatch source target j i)) (PreH21 : (CountState source pool target (0 : Int) (0 : Int) (0 : Int) counts)) (PreH22 : (NonnegativeCounts counts)) (PreH23 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH24 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) ,
   (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
@@ -304,7 +361,26 @@ forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (sou
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (j : Int) (i : Int) ,
+forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (source)) <= 100)) (PreH3 : (1 <= ((@Zlength Int) (target)))) (PreH4 : (((@Zlength Int) (target)) <= 100)) (PreH5 : (1 <= ((@Zlength Int) (pool)))) (PreH6 : (((@Zlength Int) (pool)) <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= ((@Zlength Int) (target)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (source)))) (PreH14 : (j < ((@Zlength Int) (target)))) (PreH15 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth j target (0 : Int)))) (PreH16 : (97 <= (Znth j target (0 : Int)))) (PreH17 : ((Znth j target (0 : Int)) <= 122)) (PreH18 : (i = ((@Zlength Int) (source)))) (PreH19 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) (PreH20 : (GreedyPrefixMatch source target j i)) (PreH21 : (CountState source pool target (0 : Int) (0 : Int) (0 : Int) counts)) (PreH22 : (NonnegativeCounts counts)) (PreH23 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) (PreH24 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) ,
+  (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** ((( &( "j" ) )) # Int |-> (j))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray.undef_seg s (((@Zlength Int) (source)) + 1) 105)
+  ** (charArray.undef_seg t (((@Zlength Int) (target)) + 1) 105)
+  ** (charArray.full p (((@Zlength Int) (pool)) + 1) (pool ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg p (((@Zlength Int) (pool)) + 1) 105)
+  ** (intArray.full ( &( "cnt" ) ) 26 counts)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (j : Int) (i : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (source)) <= 100)) (PreH3 : (1 <= ((@Zlength Int) (target)))) (PreH4 : (((@Zlength Int) (target)) <= 100)) (PreH5 : (1 <= ((@Zlength Int) (pool)))) (PreH6 : (((@Zlength Int) (pool)) <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= ((@Zlength Int) (target)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (source)))) (PreH14 : (j = ((@Zlength Int) (target)))) (PreH15 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) (PreH16 : (i < ((@Zlength Int) (source)))) (PreH17 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH18 : (97 <= (Znth i source (0 : Int)))) (PreH19 : ((Znth i source (0 : Int)) <= 122)) (PreH20 : (GreedyPrefixMatch source target j i)) (PreH21 : (CountState source pool target (0 : Int) (0 : Int) (0 : Int) counts)) (PreH22 : (NonnegativeCounts counts)) (PreH23 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) (PreH24 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) ,
   (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
@@ -321,7 +397,7 @@ forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (sou
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (j : Int) (i : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (source)) <= 100)) (PreH3 : (1 <= ((@Zlength Int) (target)))) (PreH4 : (((@Zlength Int) (target)) <= 100)) (PreH5 : (1 <= ((@Zlength Int) (pool)))) (PreH6 : (((@Zlength Int) (pool)) <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= ((@Zlength Int) (target)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= ((@Zlength Int) (source)))) (PreH14 : (j = ((@Zlength Int) (target)))) (PreH15 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) (PreH16 : (i = ((@Zlength Int) (source)))) (PreH17 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) (PreH18 : (GreedyPrefixMatch source target j i)) (PreH19 : (CountState source pool target (0 : Int) (0 : Int) (0 : Int) counts)) (PreH20 : (NonnegativeCounts counts)) (PreH21 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
@@ -338,7 +414,7 @@ forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (sou
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < ((@Zlength Int) (source)))) (PreH3 : (NoSubsequence source target)) (PreH4 : (CountState source pool target (0 : Int) (0 : Int) (0 : Int) counts)) (PreH5 : (NonnegativeCounts counts)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -356,7 +432,7 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < ((@Zlength Int) (source)))) (Pre
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (source)) <= 100)) (PreH3 : (1 <= ((@Zlength Int) (target)))) (PreH4 : (((@Zlength Int) (target)) <= 100)) (PreH5 : (1 <= ((@Zlength Int) (pool)))) (PreH6 : (((@Zlength Int) (pool)) <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH10 : (i = ((@Zlength Int) (source)))) (PreH11 : (IsSubsequence source target)) (PreH12 : (CountState source pool target (0 : Int) (0 : Int) (0 : Int) counts)) (PreH13 : (NonnegativeCounts counts)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -374,7 +450,7 @@ forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (sou
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (source)) <= 100)) (PreH3 : (1 <= ((@Zlength Int) (target)))) (PreH4 : (((@Zlength Int) (target)) <= 100)) (PreH5 : (1 <= ((@Zlength Int) (pool)))) (PreH6 : (((@Zlength Int) (pool)) <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH10 : (IsSubsequence source target)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= ((@Zlength Int) (source)))) (PreH13 : (i < ((@Zlength Int) (source)))) (PreH14 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH15 : (97 <= (Znth i source (0 : Int)))) (PreH16 : ((Znth i source (0 : Int)) <= 122)) (PreH17 : (CountState source pool target i (0 : Int) (0 : Int) counts)) (PreH18 : (NonnegativeCounts counts)) (PreH19 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) ,
   (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
@@ -391,7 +467,7 @@ forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (sou
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (source)) <= 100)) (PreH3 : (1 <= ((@Zlength Int) (target)))) (PreH4 : (((@Zlength Int) (target)) <= 100)) (PreH5 : (1 <= ((@Zlength Int) (pool)))) (PreH6 : (((@Zlength Int) (pool)) <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH10 : (IsSubsequence source target)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= ((@Zlength Int) (source)))) (PreH13 : (i = ((@Zlength Int) (source)))) (PreH14 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) (PreH15 : (CountState source pool target i (0 : Int) (0 : Int) counts)) (PreH16 : (NonnegativeCounts counts)) (PreH17 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
@@ -408,7 +484,7 @@ forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (sou
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 : Int)) <= 122)) (PreH3 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (source)))) (PreH16 : (i < ((@Zlength Int) (source)))) (PreH17 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH18 : (97 <= (Znth i source (0 : Int)))) (PreH19 : ((Znth i source (0 : Int)) <= 122)) (PreH20 : (CountState source pool target i (0 : Int) (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (intArray.full ( &( "cnt" ) ) 26 ((@replace_Znth Int) (((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97)) (((Znth ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)))
@@ -426,7 +502,25 @@ forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 :
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
+forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 : Int)) <= 122)) (PreH3 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (source)))) (PreH16 : (i < ((@Zlength Int) (source)))) (PreH17 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH18 : (97 <= (Znth i source (0 : Int)))) (PreH19 : ((Znth i source (0 : Int)) <= 122)) (PreH20 : (CountState source pool target i (0 : Int) (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
+  (intArray.full ( &( "cnt" ) ) 26 ((@replace_Znth Int) (((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97)) (((Znth ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)))
+  ** (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** (charArray.undef_seg s (((@Zlength Int) (source)) + 1) 105)
+  ** (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg t (((@Zlength Int) (target)) + 1) 105)
+  ** (charArray.full p (((@Zlength Int) (pool)) + 1) (pool ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg p (((@Zlength Int) (pool)) + 1) 105)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 : Int)) <= 122)) (PreH3 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (source)))) (PreH16 : (i < ((@Zlength Int) (source)))) (PreH17 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH18 : (97 <= (Znth i source (0 : Int)))) (PreH19 : ((Znth i source (0 : Int)) <= 122)) (PreH20 : (CountState source pool target i (0 : Int) (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
@@ -444,7 +538,7 @@ forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 :
   “ (((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 : Int)) <= 122)) (PreH3 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (source)))) (PreH16 : (i < ((@Zlength Int) (source)))) (PreH17 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH18 : (97 <= (Znth i source (0 : Int)))) (PreH19 : ((Znth i source (0 : Int)) <= 122)) (PreH20 : (CountState source pool target i (0 : Int) (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
@@ -462,7 +556,7 @@ forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 :
   “ (97 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 97) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_27 : Prop :=
   (
 forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 : Int)) <= 122)) (PreH3 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (source)))) (PreH16 : (i < ((@Zlength Int) (source)))) (PreH17 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH18 : (97 <= (Znth i source (0 : Int)))) (PreH19 : ((Znth i source (0 : Int)) <= 122)) (PreH20 : (CountState source pool target i (0 : Int) (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
@@ -500,7 +594,7 @@ forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 :
   “ ((INT_MIN) <= ((Znth ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) + 1)) ”
 )
 
-noncomputable def solver_safety_wit_22_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_27_split_goal_1 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 : Int)) <= 122)) (PreH3 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (source)))) (PreH16 : (i < ((@Zlength Int) (source)))) (PreH17 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH18 : (97 <= (Znth i source (0 : Int)))) (PreH19 : ((Znth i source (0 : Int)) <= 122)) (PreH20 : (CountState source pool target i (0 : Int) (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (intArray.full ( &( "cnt" ) ) 26 counts)
@@ -517,7 +611,7 @@ forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 :
 |--
   “ (((Znth ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_22_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_27_split_goal_2 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 : Int)) <= 122)) (PreH3 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (source)))) (PreH16 : (i < ((@Zlength Int) (source)))) (PreH17 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH18 : (97 <= (Znth i source (0 : Int)))) (PreH19 : ((Znth i source (0 : Int)) <= 122)) (PreH20 : (CountState source pool target i (0 : Int) (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (intArray.full ( &( "cnt" ) ) 26 counts)
@@ -534,7 +628,25 @@ forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 :
 |--
   “ ((INT_MIN) <= ((Znth ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) + 1)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_28 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
+forall (PreH1 : (97 <= (Znth i source (0 : Int)))) (PreH2 : ((Znth i source (0 : Int)) <= 122)) (PreH3 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (source)))) (PreH16 : (i < ((@Zlength Int) (source)))) (PreH17 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i source (0 : Int)))) (PreH18 : (97 <= (Znth i source (0 : Int)))) (PreH19 : ((Znth i source (0 : Int)) <= 122)) (PreH20 : (CountState source pool target i (0 : Int) (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
+  (intArray.full ( &( "cnt" ) ) 26 counts)
+  ** (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** (charArray.undef_seg s (((@Zlength Int) (source)) + 1) 105)
+  ** (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg t (((@Zlength Int) (target)) + 1) 105)
+  ** (charArray.full p (((@Zlength Int) (pool)) + 1) (pool ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg p (((@Zlength Int) (pool)) + 1) 105)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_29 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (source)) <= 100)) (PreH3 : (1 <= ((@Zlength Int) (target)))) (PreH4 : (((@Zlength Int) (target)) <= 100)) (PreH5 : (1 <= ((@Zlength Int) (pool)))) (PreH6 : (((@Zlength Int) (pool)) <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH10 : (IsSubsequence source target)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= ((@Zlength Int) (source)))) (PreH13 : (i = ((@Zlength Int) (source)))) (PreH14 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) (PreH15 : (CountState source pool target i (0 : Int) (0 : Int) counts)) (PreH16 : (NonnegativeCounts counts)) (PreH17 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) ,
   (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
@@ -552,7 +664,7 @@ forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (sou
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_30 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (source)) <= 100)) (PreH3 : (1 <= ((@Zlength Int) (target)))) (PreH4 : (((@Zlength Int) (target)) <= 100)) (PreH5 : (1 <= ((@Zlength Int) (pool)))) (PreH6 : (((@Zlength Int) (pool)) <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH10 : (IsSubsequence source target)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= ((@Zlength Int) (pool)))) (PreH13 : (i < ((@Zlength Int) (pool)))) (PreH14 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH15 : (97 <= (Znth i pool (0 : Int)))) (PreH16 : ((Znth i pool (0 : Int)) <= 122)) (PreH17 : (CountState source pool target ((@Zlength Int) (source)) i (0 : Int) counts)) (PreH18 : (NonnegativeCounts counts)) (PreH19 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) ,
   (charArray.full p (((@Zlength Int) (pool)) + 1) (pool ++ ((0 : Int) :: (@List.nil Int))))
@@ -569,7 +681,7 @@ forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (sou
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_31 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (source)) <= 100)) (PreH3 : (1 <= ((@Zlength Int) (target)))) (PreH4 : (((@Zlength Int) (target)) <= 100)) (PreH5 : (1 <= ((@Zlength Int) (pool)))) (PreH6 : (((@Zlength Int) (pool)) <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH10 : (IsSubsequence source target)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= ((@Zlength Int) (pool)))) (PreH13 : (i = ((@Zlength Int) (pool)))) (PreH14 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) (PreH15 : (CountState source pool target ((@Zlength Int) (source)) i (0 : Int) counts)) (PreH16 : (NonnegativeCounts counts)) (PreH17 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full p (((@Zlength Int) (pool)) + 1) (pool ++ ((0 : Int) :: (@List.nil Int))))
@@ -586,7 +698,7 @@ forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (sou
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_32 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int)) <= 122)) (PreH3 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (pool)))) (PreH16 : (i < ((@Zlength Int) (pool)))) (PreH17 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH18 : (97 <= (Znth i pool (0 : Int)))) (PreH19 : ((Znth i pool (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) i (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (intArray.full ( &( "cnt" ) ) 26 ((@replace_Znth Int) (((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97)) (((Znth ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)))
@@ -604,7 +716,25 @@ forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_33 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
+forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int)) <= 122)) (PreH3 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (pool)))) (PreH16 : (i < ((@Zlength Int) (pool)))) (PreH17 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH18 : (97 <= (Znth i pool (0 : Int)))) (PreH19 : ((Znth i pool (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) i (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
+  (intArray.full ( &( "cnt" ) ) 26 ((@replace_Znth Int) (((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97)) (((Znth ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) + 1)) (counts)))
+  ** (charArray.full p (((@Zlength Int) (pool)) + 1) (pool ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg s (((@Zlength Int) (source)) + 1) 105)
+  ** (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg t (((@Zlength Int) (target)) + 1) 105)
+  ** (charArray.undef_seg p (((@Zlength Int) (pool)) + 1) 105)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_34 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int)) <= 122)) (PreH3 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (pool)))) (PreH16 : (i < ((@Zlength Int) (pool)))) (PreH17 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH18 : (97 <= (Znth i pool (0 : Int)))) (PreH19 : ((Znth i pool (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) i (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full p (((@Zlength Int) (pool)) + 1) (pool ++ ((0 : Int) :: (@List.nil Int))))
@@ -622,7 +752,7 @@ forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int
   “ (((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97)) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_35 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int)) <= 122)) (PreH3 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (pool)))) (PreH16 : (i < ((@Zlength Int) (pool)))) (PreH17 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH18 : (97 <= (Znth i pool (0 : Int)))) (PreH19 : ((Znth i pool (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) i (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full p (((@Zlength Int) (pool)) + 1) (pool ++ ((0 : Int) :: (@List.nil Int))))
@@ -640,7 +770,7 @@ forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int
   “ (97 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 97) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_36 : Prop :=
   (
 forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int)) <= 122)) (PreH3 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (pool)))) (PreH16 : (i < ((@Zlength Int) (pool)))) (PreH17 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH18 : (97 <= (Znth i pool (0 : Int)))) (PreH19 : ((Znth i pool (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) i (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
@@ -678,7 +808,7 @@ forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int
   “ ((INT_MIN) <= ((Znth ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) + 1)) ”
 )
 
-noncomputable def solver_safety_wit_29_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_36_split_goal_1 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int)) <= 122)) (PreH3 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (pool)))) (PreH16 : (i < ((@Zlength Int) (pool)))) (PreH17 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH18 : (97 <= (Znth i pool (0 : Int)))) (PreH19 : ((Znth i pool (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) i (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (intArray.full ( &( "cnt" ) ) 26 counts)
@@ -695,7 +825,7 @@ forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int
 |--
   “ (((Znth ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_29_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_36_split_goal_2 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int)) <= 122)) (PreH3 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (pool)))) (PreH16 : (i < ((@Zlength Int) (pool)))) (PreH17 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH18 : (97 <= (Znth i pool (0 : Int)))) (PreH19 : ((Znth i pool (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) i (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (intArray.full ( &( "cnt" ) ) 26 counts)
@@ -712,7 +842,25 @@ forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int
 |--
   “ ((INT_MIN) <= ((Znth ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) + 1)) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_37 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
+forall (PreH1 : (97 <= (Znth i pool (0 : Int)))) (PreH2 : ((Znth i pool (0 : Int)) <= 122)) (PreH3 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (pool)))) (PreH16 : (i < ((@Zlength Int) (pool)))) (PreH17 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i pool (0 : Int)))) (PreH18 : (97 <= (Znth i pool (0 : Int)))) (PreH19 : ((Znth i pool (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) i (0 : Int) counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
+  (intArray.full ( &( "cnt" ) ) 26 counts)
+  ** (charArray.full p (((@Zlength Int) (pool)) + 1) (pool ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg s (((@Zlength Int) (source)) + 1) 105)
+  ** (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg t (((@Zlength Int) (target)) + 1) 105)
+  ** (charArray.undef_seg p (((@Zlength Int) (pool)) + 1) 105)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_38 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (source)) <= 100)) (PreH3 : (1 <= ((@Zlength Int) (target)))) (PreH4 : (((@Zlength Int) (target)) <= 100)) (PreH5 : (1 <= ((@Zlength Int) (pool)))) (PreH6 : (((@Zlength Int) (pool)) <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH10 : (IsSubsequence source target)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= ((@Zlength Int) (pool)))) (PreH13 : (i = ((@Zlength Int) (pool)))) (PreH14 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) (PreH15 : (CountState source pool target ((@Zlength Int) (source)) i (0 : Int) counts)) (PreH16 : (NonnegativeCounts counts)) (PreH17 : ((Znth i (pool ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) ,
   (charArray.full p (((@Zlength Int) (pool)) + 1) (pool ++ ((0 : Int) :: (@List.nil Int))))
@@ -730,7 +878,7 @@ forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (sou
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_39 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (source)) <= 100)) (PreH3 : (1 <= ((@Zlength Int) (target)))) (PreH4 : (((@Zlength Int) (target)) <= 100)) (PreH5 : (1 <= ((@Zlength Int) (pool)))) (PreH6 : (((@Zlength Int) (pool)) <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH10 : (IsSubsequence source target)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= ((@Zlength Int) (target)))) (PreH13 : (i < ((@Zlength Int) (target)))) (PreH14 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH15 : (97 <= (Znth i target (0 : Int)))) (PreH16 : ((Znth i target (0 : Int)) <= 122)) (PreH17 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH18 : (NonnegativeCounts counts)) (PreH19 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) ,
   (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
@@ -747,7 +895,7 @@ forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (sou
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_32 : Prop :=
+noncomputable def solver_safety_wit_40 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (source)) <= 100)) (PreH3 : (1 <= ((@Zlength Int) (target)))) (PreH4 : (((@Zlength Int) (target)) <= 100)) (PreH5 : (1 <= ((@Zlength Int) (pool)))) (PreH6 : (((@Zlength Int) (pool)) <= 100)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH10 : (IsSubsequence source target)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= ((@Zlength Int) (target)))) (PreH13 : (i = ((@Zlength Int) (target)))) (PreH14 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (0 : Int))) (PreH15 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH16 : (NonnegativeCounts counts)) (PreH17 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
@@ -764,7 +912,7 @@ forall (PreH1 : (1 <= ((@Zlength Int) (source)))) (PreH2 : (((@Zlength Int) (sou
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_33 : Prop :=
+noncomputable def solver_safety_wit_41 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 : Int)) <= 122)) (PreH3 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (target)))) (PreH16 : (i < ((@Zlength Int) (target)))) (PreH17 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH18 : (97 <= (Znth i target (0 : Int)))) (PreH19 : ((Znth i target (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
@@ -782,7 +930,7 @@ forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 :
   “ (((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97)) ”
 
-noncomputable def solver_safety_wit_34 : Prop :=
+noncomputable def solver_safety_wit_42 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 : Int)) <= 122)) (PreH3 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (target)))) (PreH16 : (i < ((@Zlength Int) (target)))) (PreH17 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH18 : (97 <= (Znth i target (0 : Int)))) (PreH19 : ((Znth i target (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
@@ -800,7 +948,7 @@ forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 :
   “ (97 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 97) ”
 
-noncomputable def solver_safety_wit_35 : Prop :=
+noncomputable def solver_safety_wit_43 : Prop :=
   (
 forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 : Int)) <= 122)) (PreH3 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (target)))) (PreH16 : (i < ((@Zlength Int) (target)))) (PreH17 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH18 : (97 <= (Znth i target (0 : Int)))) (PreH19 : ((Znth i target (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
@@ -838,7 +986,7 @@ forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 :
   “ ((INT_MIN) <= ((Znth ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) - 1)) ”
 )
 
-noncomputable def solver_safety_wit_35_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_43_split_goal_1 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 : Int)) <= 122)) (PreH3 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (target)))) (PreH16 : (i < ((@Zlength Int) (target)))) (PreH17 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH18 : (97 <= (Znth i target (0 : Int)))) (PreH19 : ((Znth i target (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (intArray.full ( &( "cnt" ) ) 26 counts)
@@ -855,7 +1003,7 @@ forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 :
 |--
   “ (((Znth ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_35_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_43_split_goal_2 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 : Int)) <= 122)) (PreH3 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (target)))) (PreH16 : (i < ((@Zlength Int) (target)))) (PreH17 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH18 : (97 <= (Znth i target (0 : Int)))) (PreH19 : ((Znth i target (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (intArray.full ( &( "cnt" ) ) 26 counts)
@@ -872,7 +1020,7 @@ forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 :
 |--
   “ ((INT_MIN) <= ((Znth ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) - 1)) ”
 
-noncomputable def solver_safety_wit_36 : Prop :=
+noncomputable def solver_safety_wit_44 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 : Int)) <= 122)) (PreH3 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (target)))) (PreH16 : (i < ((@Zlength Int) (target)))) (PreH17 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH18 : (97 <= (Znth i target (0 : Int)))) (PreH19 : ((Znth i target (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
@@ -890,7 +1038,7 @@ forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 :
   “ (((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97)) ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_45 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 : Int)) <= 122)) (PreH3 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (target)))) (PreH16 : (i < ((@Zlength Int) (target)))) (PreH17 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH18 : (97 <= (Znth i target (0 : Int)))) (PreH19 : ((Znth i target (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
@@ -908,7 +1056,7 @@ forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 :
   “ (97 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 97) ”
 
-noncomputable def solver_safety_wit_38 : Prop :=
+noncomputable def solver_safety_wit_46 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 : Int)) <= 122)) (PreH3 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (target)))) (PreH16 : (i < ((@Zlength Int) (target)))) (PreH17 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH18 : (97 <= (Znth i target (0 : Int)))) (PreH19 : ((Znth i target (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (intArray.full ( &( "cnt" ) ) 26 counts)
@@ -926,7 +1074,7 @@ forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_39 : Prop :=
+noncomputable def solver_safety_wit_47 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 : Int)) <= 122)) (PreH3 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (target)))) (PreH16 : (i < ((@Zlength Int) (target)))) (PreH17 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH18 : (97 <= (Znth i target (0 : Int)))) (PreH19 : ((Znth i target (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
@@ -944,7 +1092,7 @@ forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 :
   “ (((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97)) ”
 
-noncomputable def solver_safety_wit_40 : Prop :=
+noncomputable def solver_safety_wit_48 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 : Int)) <= 122)) (PreH3 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (target)))) (PreH16 : (i < ((@Zlength Int) (target)))) (PreH17 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH18 : (97 <= (Znth i target (0 : Int)))) (PreH19 : ((Znth i target (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
@@ -962,7 +1110,7 @@ forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 :
   “ (97 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 97) ”
 
-noncomputable def solver_safety_wit_41 : Prop :=
+noncomputable def solver_safety_wit_49 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 : Int)) <= 122)) (PreH3 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 100)) (PreH6 : (1 <= ((@Zlength Int) (target)))) (PreH7 : (((@Zlength Int) (target)) <= 100)) (PreH8 : (1 <= ((@Zlength Int) (pool)))) (PreH9 : (((@Zlength Int) (pool)) <= 100)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH13 : (IsSubsequence source target)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= ((@Zlength Int) (target)))) (PreH16 : (i < ((@Zlength Int) (target)))) (PreH17 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH18 : (97 <= (Znth i target (0 : Int)))) (PreH19 : ((Znth i target (0 : Int)) <= 122)) (PreH20 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH21 : (NonnegativeCounts counts)) (PreH22 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (intArray.full ( &( "cnt" ) ) 26 ((@replace_Znth Int) (((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97)) (((Znth ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) - 1)) (counts)))
@@ -980,7 +1128,7 @@ forall (PreH1 : (97 <= (Znth i target (0 : Int)))) (PreH2 : ((Znth i target (0 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_42 : Prop :=
+noncomputable def solver_safety_wit_50 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (IsSubsequence source target)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < ((@Zlength Int) (target)))) (PreH4 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) (i + 1) counts)) (PreH5 : (SupplyShortage source pool target)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -998,7 +1146,7 @@ forall (PreH1 : (IsSubsequence source target)) (PreH2 : ((0 : Int) <= i)) (PreH3
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_43 : Prop :=
+noncomputable def solver_safety_wit_51 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) ((@replace_Znth Int) (((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97)) (((Znth ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) - 1)) (counts)) (0 : Int)) >= (0 : Int))) (PreH2 : (97 <= (Znth i target (0 : Int)))) (PreH3 : ((Znth i target (0 : Int)) <= 122)) (PreH4 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH5 : (1 <= ((@Zlength Int) (source)))) (PreH6 : (((@Zlength Int) (source)) <= 100)) (PreH7 : (1 <= ((@Zlength Int) (target)))) (PreH8 : (((@Zlength Int) (target)) <= 100)) (PreH9 : (1 <= ((@Zlength Int) (pool)))) (PreH10 : (((@Zlength Int) (pool)) <= 100)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH14 : (IsSubsequence source target)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= ((@Zlength Int) (target)))) (PreH17 : (i < ((@Zlength Int) (target)))) (PreH18 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH19 : (97 <= (Znth i target (0 : Int)))) (PreH20 : ((Znth i target (0 : Int)) <= 122)) (PreH21 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH22 : (NonnegativeCounts counts)) (PreH23 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
   (intArray.full ( &( "cnt" ) ) 26 ((@replace_Znth Int) (((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97)) (((Znth ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) - 1)) (counts)))
@@ -1016,7 +1164,25 @@ forall (PreH1 : ((Znth ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_44 : Prop :=
+noncomputable def solver_safety_wit_52 : Prop :=
+  forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
+forall (PreH1 : ((Znth ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) ((@replace_Znth Int) (((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97)) (((Znth ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) - 1)) (counts)) (0 : Int)) >= (0 : Int))) (PreH2 : (97 <= (Znth i target (0 : Int)))) (PreH3 : ((Znth i target (0 : Int)) <= 122)) (PreH4 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH5 : (1 <= ((@Zlength Int) (source)))) (PreH6 : (((@Zlength Int) (source)) <= 100)) (PreH7 : (1 <= ((@Zlength Int) (target)))) (PreH8 : (((@Zlength Int) (target)) <= 100)) (PreH9 : (1 <= ((@Zlength Int) (pool)))) (PreH10 : (((@Zlength Int) (pool)) <= 100)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> ((97 <= (Znth k source (0 : Int))) ∧ ((Znth k source (0 : Int)) <= 122)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> ((97 <= (Znth k target (0 : Int))) ∧ ((Znth k target (0 : Int)) <= 122)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (pool)))) -> ((97 <= (Znth k pool (0 : Int))) ∧ ((Znth k pool (0 : Int)) <= 122)))) (PreH14 : (IsSubsequence source target)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= ((@Zlength Int) (target)))) (PreH17 : (i < ((@Zlength Int) (target)))) (PreH18 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = (Znth i target (0 : Int)))) (PreH19 : (97 <= (Znth i target (0 : Int)))) (PreH20 : ((Znth i target (0 : Int)) <= 122)) (PreH21 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) i counts)) (PreH22 : (NonnegativeCounts counts)) (PreH23 : ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ (0 : Int))) ,
+  (intArray.full ( &( "cnt" ) ) 26 ((@replace_Znth Int) (((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97)) (((Znth ((Znth i (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) - 97) counts (0 : Int)) - 1)) (counts)))
+  ** (charArray.full t (((@Zlength Int) (target)) + 1) (target ++ ((0 : Int) :: (@List.nil Int))))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "t" ) )) # Ptr |-> (t))
+  ** ((( &( "p" ) )) # Ptr |-> (p))
+  ** (charArray.full s (((@Zlength Int) (source)) + 1) (source ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg s (((@Zlength Int) (source)) + 1) 105)
+  ** (charArray.undef_seg t (((@Zlength Int) (target)) + 1) 105)
+  ** (charArray.full p (((@Zlength Int) (pool)) + 1) (pool ++ ((0 : Int) :: (@List.nil Int))))
+  ** (charArray.undef_seg p (((@Zlength Int) (pool)) + 1) 105)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_53 : Prop :=
   forall (source : (List Int)) (target : (List Int)) (pool : (List Int)) (s : Int) (t : Int) (p : Int) (counts : (List Int)) (i : Int) ,
 forall (PreH1 : (i = ((@Zlength Int) (target)))) (PreH2 : (IsSubsequence source target)) (PreH3 : (CountState source pool target ((@Zlength Int) (source)) ((@Zlength Int) (pool)) ((@Zlength Int) (target)) counts)) (PreH4 : (NonnegativeCounts counts)) (PreH5 : (CanInsertFromPool source pool target)) ,
   ((( &( "s" ) )) # Ptr |-> (s))
@@ -4640,26 +4806,35 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_19 : solver_safety_wit_19
   proof_of_solver_safety_wit_20 : solver_safety_wit_20
   proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
   proof_of_solver_safety_wit_24 : solver_safety_wit_24
   proof_of_solver_safety_wit_25 : solver_safety_wit_25
   proof_of_solver_safety_wit_26 : solver_safety_wit_26
-  proof_of_solver_safety_wit_27 : solver_safety_wit_27
   proof_of_solver_safety_wit_28 : solver_safety_wit_28
+  proof_of_solver_safety_wit_29 : solver_safety_wit_29
   proof_of_solver_safety_wit_30 : solver_safety_wit_30
   proof_of_solver_safety_wit_31 : solver_safety_wit_31
   proof_of_solver_safety_wit_32 : solver_safety_wit_32
   proof_of_solver_safety_wit_33 : solver_safety_wit_33
   proof_of_solver_safety_wit_34 : solver_safety_wit_34
-  proof_of_solver_safety_wit_36 : solver_safety_wit_36
+  proof_of_solver_safety_wit_35 : solver_safety_wit_35
   proof_of_solver_safety_wit_37 : solver_safety_wit_37
   proof_of_solver_safety_wit_38 : solver_safety_wit_38
   proof_of_solver_safety_wit_39 : solver_safety_wit_39
   proof_of_solver_safety_wit_40 : solver_safety_wit_40
   proof_of_solver_safety_wit_41 : solver_safety_wit_41
   proof_of_solver_safety_wit_42 : solver_safety_wit_42
-  proof_of_solver_safety_wit_43 : solver_safety_wit_43
   proof_of_solver_safety_wit_44 : solver_safety_wit_44
+  proof_of_solver_safety_wit_45 : solver_safety_wit_45
+  proof_of_solver_safety_wit_46 : solver_safety_wit_46
+  proof_of_solver_safety_wit_47 : solver_safety_wit_47
+  proof_of_solver_safety_wit_48 : solver_safety_wit_48
+  proof_of_solver_safety_wit_49 : solver_safety_wit_49
+  proof_of_solver_safety_wit_50 : solver_safety_wit_50
+  proof_of_solver_safety_wit_51 : solver_safety_wit_51
+  proof_of_solver_safety_wit_52 : solver_safety_wit_52
+  proof_of_solver_safety_wit_53 : solver_safety_wit_53
   proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1
   proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2
   proof_of_solver_entail_wit_2_3 : solver_entail_wit_2_3
@@ -4720,9 +4895,9 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_26 : solver_partial_solve_wit_26
   proof_of_solver_partial_solve_wit_27 : solver_partial_solve_wit_27
   proof_of_solver_partial_solve_wit_28 : solver_partial_solve_wit_28
-  proof_of_solver_safety_wit_22 : solver_safety_wit_22
-  proof_of_solver_safety_wit_29 : solver_safety_wit_29
-  proof_of_solver_safety_wit_35 : solver_safety_wit_35
+  proof_of_solver_safety_wit_27 : solver_safety_wit_27
+  proof_of_solver_safety_wit_36 : solver_safety_wit_36
+  proof_of_solver_safety_wit_43 : solver_safety_wit_43
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_7_1 : solver_entail_wit_7_1
   proof_of_solver_entail_wit_7_2 : solver_entail_wit_7_2

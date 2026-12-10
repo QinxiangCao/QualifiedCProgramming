@@ -1,8 +1,6 @@
 (* Require Import Coq.omega.Omega. *)
-Require Import Coq.Relations.Relation_Operators.
-Require Import Coq.Relations.Operators_Properties.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Logic.Classical_Pred_Type.
+From Stdlib Require Import Relation_Operators Operators_Properties Classical_Prop
+  Classical_Pred_Type.
 Require Import Logic.lib.Coqlib.
 Require Import Logic.lib.NatChoice.
 Require Import Logic.lib.Stream.SigStream.

@@ -1,8 +1,9 @@
 ; Converted from:
 ; - _CoqProject: -Q Rocq/algorithms Algorithms
-(coq.theory
+(rocq.theory
  (name Algorithms)
  (theories
+  Stdlib
   FP
   GraphLib
   ListLib

@@ -1,4 +1,4 @@
-Require Import Coq.Classes.Morphisms.
+From Corelib Require Import Morphisms.
 
 Definition lift_fun0 {A B} (f: B): A -> B :=
   fun _ => f.

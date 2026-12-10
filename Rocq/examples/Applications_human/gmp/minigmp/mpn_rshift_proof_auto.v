@@ -40,6 +40,21 @@ Proof. Admitted.
 Lemma proof_of_mpn_rshift_safety_wit_12 : mpn_rshift_safety_wit_12.
 Proof. Admitted.
 
+Lemma proof_of_mpn_rshift_safety_wit_13 : mpn_rshift_safety_wit_13.
+Proof. Admitted.
+
+Lemma proof_of_mpn_rshift_safety_wit_14 : mpn_rshift_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_mpn_rshift_safety_wit_15 : mpn_rshift_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_mpn_rshift_safety_wit_16 : mpn_rshift_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_mpn_rshift_safety_wit_17 : mpn_rshift_safety_wit_17.
+Proof. Admitted.
+
 Lemma proof_of_mpn_rshift_return_wit_1 : mpn_rshift_return_wit_1.
 Proof. Admitted.
 

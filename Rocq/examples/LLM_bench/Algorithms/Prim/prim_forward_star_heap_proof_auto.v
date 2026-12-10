@@ -304,6 +304,33 @@ Proof. Admitted.
 Lemma proof_of_prim_forward_star_heap_safety_wit_99 : prim_forward_star_heap_safety_wit_99.
 Proof. Admitted.
 
+Lemma proof_of_prim_forward_star_heap_safety_wit_100 : prim_forward_star_heap_safety_wit_100.
+Proof. Admitted.
+
+Lemma proof_of_prim_forward_star_heap_safety_wit_101 : prim_forward_star_heap_safety_wit_101.
+Proof. Admitted.
+
+Lemma proof_of_prim_forward_star_heap_safety_wit_102 : prim_forward_star_heap_safety_wit_102.
+Proof. Admitted.
+
+Lemma proof_of_prim_forward_star_heap_safety_wit_103 : prim_forward_star_heap_safety_wit_103.
+Proof. Admitted.
+
+Lemma proof_of_prim_forward_star_heap_safety_wit_104 : prim_forward_star_heap_safety_wit_104.
+Proof. Admitted.
+
+Lemma proof_of_prim_forward_star_heap_safety_wit_105 : prim_forward_star_heap_safety_wit_105.
+Proof. Admitted.
+
+Lemma proof_of_prim_forward_star_heap_safety_wit_106 : prim_forward_star_heap_safety_wit_106.
+Proof. Admitted.
+
+Lemma proof_of_prim_forward_star_heap_safety_wit_107 : prim_forward_star_heap_safety_wit_107.
+Proof. Admitted.
+
+Lemma proof_of_prim_forward_star_heap_safety_wit_108 : prim_forward_star_heap_safety_wit_108.
+Proof. Admitted.
+
 Lemma proof_of_prim_forward_star_heap_partial_solve_wit_1 : prim_forward_star_heap_partial_solve_wit_1.
 Proof. Admitted.
 

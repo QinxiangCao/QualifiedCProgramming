@@ -5,8 +5,7 @@ Require Import GraphLib.directed.rootedtree.
 Require Import GraphLib.subgraph.subgraph.
 Require Import GraphLib.Syntax.
 Require Import SetsClass.SetsClass.
-Require Import Coq.Logic.Classical.
-Require Import Lia.
+From Stdlib Require Import Classical Lia.
 
 Record is_dfn {G1 G2 V E: Type} {pg1: Graph G1 V E} {pg2: Graph G2 V E} (g: G1) (dfstree: G2) (dfn: V -> nat) := {
     dfn_valid: forall x y, step dfstree x y -> dfn x < dfn y;

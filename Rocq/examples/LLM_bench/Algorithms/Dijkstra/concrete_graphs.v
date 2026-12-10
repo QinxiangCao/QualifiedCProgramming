@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import ZArith List Lia.
 Require Import ListLib.Base.Positional.
 From AUXLib Require Import EqDec ListLib.
 Require Import GraphLib.graph_basic.

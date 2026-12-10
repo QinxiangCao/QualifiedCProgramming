@@ -3,6 +3,138 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.discretize.discretize_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module query_forward.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (map_l: (@list Z)),
+HoareFun ([ * i32; i32; i32], i32)%ctype
+  (fun '((_ as map), ((_ as map_size), (_ as target))) =>
+  (“ (map_size <= 50000) ”
+  &&  “ (strict_increasing map_l ) ”
+  &&  (IntArray.full map map_size map_l )))
+  (fun '((_ as map), ((_ as map_size), (_ as target))) retval =>
+  (“ (query_forward_result map_l target retval ) ”
+  &&  (IntArray.full map map_size map_l )))
+  F.
+End query_forward.
+Module discretize.
+Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (src_l: (@list Z)),
+HoareFun ([ * i32; i32;  * i32], i32)%ctype
+  (fun '((_ as src), ((_ as n), (_ as dest_map))) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  (IntArray.full src n src_l )
+  **  (IntArray.undef_full dest_map n )))
+  (fun '((_ as src), ((_ as n), (_ as dest_map))) retval =>
+  (EX (out_l: (@list Z)) ,
+  “ (discretize_result src_l out_l retval ) ”
+  &&  (IntArray.full src n src_l )
+  **  (IntArray.full dest_map n out_l )))
+  F.
+End discretize.
+Module int_array_quicksort.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32], void)%ctype
+  (fun '((_ as arr), (_ as n)) =>
+  (“ (1 <= n) ”
+  &&  “ (n <= 50000) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), (_ as n)) (_ : unit) =>
+  (EX (l1: (@list Z)) ,
+  “ (permutation l l1 ) ”
+  &&  “ (increasing l1 ) ”
+  &&  (IntArray.full arr n l1 )))
+  F.
+End int_array_quicksort.
+Module quicksort_range.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32; i32; i32], void)%ctype
+  (fun '((_ as arr), ((_ as n), ((_ as left), (_ as right)))) =>
+  (“ (0 <= n) ”
+  &&  “ (0 <= left) ”
+  &&  “ ((-1) <= right) ”
+  &&  “ (right < n) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), ((_ as n), ((_ as left), (_ as right)))) (_ : unit) =>
+  (EX (l1: (@list Z)) ,
+  “ (permutation l l1 ) ”
+  &&  “ (same_outside_range l l1 left right ) ”
+  &&  “ (sorted_range l1 left right ) ”
+  &&  (IntArray.full arr n l1 )))
+  F.
+End quicksort_range.
+Module partition.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32; i32; i32], i32)%ctype
+  (fun '((_ as arr), ((_ as n), ((_ as low), (_ as high)))) =>
+  (“ (0 <= low) ”
+  &&  “ (low <= high) ”
+  &&  “ (high < n) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), ((_ as n), ((_ as low), (_ as high)))) retval =>
+  (EX (l1: (@list Z)) ,
+  “ (low <= retval) ”
+  &&  “ (retval <= high) ”
+  &&  “ (permutation l l1 ) ”
+  &&  “ (same_outside_range l l1 low high ) ”
+  &&  “ (partitioned_at l1 low high retval ) ”
+  &&  (IntArray.full arr n l1 )))
+  F.
+End partition.
+Module swap.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32; i32], void)%ctype
+  (fun '((_ as arr), ((_ as i), (_ as j))) =>
+  (“ (0 <= i) ”
+  &&  “ (i < n) ”
+  &&  “ (0 <= j) ”
+  &&  “ (j < n) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), ((_ as i), (_ as j))) (_ : unit) =>
+  ((IntArray.full arr n ((@replace_Znth Z) (j) (((@Znth Z) (i) (l) (0))) (((@replace_Znth Z) (i) (((@Znth Z) (j) (l) (0))) (l)))) )))
+  F.
+End swap.
+End Specs.
+
+Module FnPtrSpec.
+Module query_forward.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "query_forward" ) ) Specs.query_forward.default.
+End query_forward.
+Module discretize.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "discretize" ) ) Specs.discretize.default.
+End discretize.
+Module int_array_quicksort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "int_array_quicksort" ) ) Specs.int_array_quicksort.default.
+End int_array_quicksort.
+Module quicksort_range.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quicksort_range" ) ) Specs.quicksort_range.default.
+End quicksort_range.
+Module partition.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "partition" ) ) Specs.partition.default.
+End partition.
+Module swap.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "swap" ) ) Specs.swap.default.
+End swap.
+End FnPtrSpec.
+
 (*----- Function swap -----*)
 
 Definition swap_return_wit_1 :=
@@ -107,6 +239,21 @@ forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot:
 
 Definition partition_safety_wit_4 :=
 forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
+  (IntArray.full arr n l1 )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_safety_wit_5 :=
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
   (IntArray.full arr n ((@replace_Znth Z) (j) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (j) (l1) (0))) (l1)))) )
   **  ((( &( "arr" ) )) # Ptr  |-> arr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -120,7 +267,22 @@ forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition partition_safety_wit_5 :=
+Definition partition_safety_wit_6 :=
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) <= pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
+  (IntArray.full arr n ((@replace_Znth Z) (j) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (j) (l1) (0))) (l1)))) )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
+  **  ((( &( "j" ) )) # Int  |-> j)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_safety_wit_7 :=
 forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) > pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
   (IntArray.full arr n l1 )
   **  ((( &( "arr" ) )) # Ptr  |-> arr)
@@ -135,7 +297,22 @@ forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot:
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition partition_safety_wit_6 :=
+Definition partition_safety_wit_8 :=
+forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l1 0) > pivot)) (PreH2 : (j < high)) (PreH3 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH4 : (0 <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) (PreH7 : ((low - 1 ) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (partition_scan_inv l l1 low high pivot i j )),
+  (IntArray.full arr n l1 )
+  **  ((( &( "arr" ) )) # Ptr  |-> arr)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "low" ) )) # Int  |-> low)
+  **  ((( &( "high" ) )) # Int  |-> high)
+  **  ((( &( "pivot" ) )) # Int  |-> pivot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partition_safety_wit_9 :=
 forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
   ((( &( "arr" ) )) # Ptr  |-> arr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -149,7 +326,7 @@ forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition partition_safety_wit_7 :=
+Definition partition_safety_wit_10 :=
 forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
   ((( &( "arr" ) )) # Ptr  |-> arr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -163,7 +340,7 @@ forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot:
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition partition_safety_wit_8 :=
+Definition partition_safety_wit_11 :=
 forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
   (IntArray.full arr n ((@replace_Znth Z) (high) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (high) (l1) (0))) (l1)))) )
   **  ((( &( "arr" ) )) # Ptr  |-> arr)
@@ -177,7 +354,7 @@ forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition partition_safety_wit_9 :=
+Definition partition_safety_wit_12 :=
 forall (l: (@list Z)) (arr: Z) (n: Z) (low: Z) (high: Z) (l1: (@list Z)) (pivot: Z) (i: Z) (j: Z)  (PreH1 : (j >= high)) (PreH2 : (pivot = ((@Znth Z) (high) (l) (0)))) (PreH3 : (0 <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) (PreH6 : ((low - 1 ) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (partition_scan_inv l l1 low high pivot i j )),
   (IntArray.full arr n ((@replace_Znth Z) (high) (((@Znth Z) ((i + 1 )) (l1) (0))) (((@replace_Znth Z) ((i + 1 )) (((@Znth Z) (high) (l1) (0))) (l1)))) )
   **  ((( &( "arr" ) )) # Ptr  |-> arr)
@@ -805,6 +982,20 @@ forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (i: Z)  (PreH1 : (i < n)
 .
 
 Definition discretize_safety_wit_3 :=
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)),
+  (IntArray.full dest_map (i + 1 ) ((@app Z) (((@sublist Z) (0) (i) (src_l))) (((@cons Z) ((Znth i src_l 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg dest_map (i + 1 ) n )
+  **  (IntArray.full src n src_l )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
+  **  ((( &( "n" ) )) # Int  |-> n)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition discretize_safety_wit_4 :=
 forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (l1: (@list Z))  (PreH1 : (permutation src_l l1 )) (PreH2 : (increasing l1 )) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)),
   ((( &( "slow" ) )) # Int  |->_)
   **  (IntArray.full dest_map n l1 )
@@ -817,7 +1008,7 @@ forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (l1: (@list Z))  (PreH1 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition discretize_safety_wit_4 :=
+Definition discretize_safety_wit_5 :=
 forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (l1: (@list Z))  (PreH1 : (permutation src_l l1 )) (PreH2 : (increasing l1 )) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)),
   ((( &( "fast" ) )) # Int  |->_)
   **  ((( &( "slow" ) )) # Int  |-> 0)
@@ -831,7 +1022,7 @@ forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (l1: (@list Z))  (PreH1 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition discretize_safety_wit_5 :=
+Definition discretize_safety_wit_6 :=
 forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) <> (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
   (IntArray.full dest_map n cur_l )
   **  ((( &( "src" ) )) # Ptr  |-> src)
@@ -845,7 +1036,21 @@ forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (c
   &&  “ ((INT_MIN) <= (slow + 1 )) ”
 .
 
-Definition discretize_safety_wit_6 :=
+Definition discretize_safety_wit_7 :=
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) <> (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  (IntArray.full dest_map n cur_l )
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "slow" ) )) # Int  |-> slow)
+  **  ((( &( "fast" ) )) # Int  |-> fast)
+  **  (IntArray.full src n src_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition discretize_safety_wit_8 :=
 forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) <> (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
   (IntArray.full dest_map n ((@replace_Znth Z) ((slow + 1 )) ((Znth fast cur_l 0)) (cur_l)) )
   **  ((( &( "src" ) )) # Ptr  |-> src)
@@ -859,7 +1064,21 @@ forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (c
   &&  “ ((INT_MIN) <= (fast + 1 )) ”
 .
 
-Definition discretize_safety_wit_7 :=
+Definition discretize_safety_wit_9 :=
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) <> (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  (IntArray.full dest_map n ((@replace_Znth Z) ((slow + 1 )) ((Znth fast cur_l 0)) (cur_l)) )
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "slow" ) )) # Int  |-> (slow + 1 ))
+  **  ((( &( "fast" ) )) # Int  |-> fast)
+  **  (IntArray.full src n src_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition discretize_safety_wit_10 :=
 forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) = (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
   (IntArray.full dest_map n cur_l )
   **  ((( &( "src" ) )) # Ptr  |-> src)
@@ -873,7 +1092,21 @@ forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (c
   &&  “ ((INT_MIN) <= (fast + 1 )) ”
 .
 
-Definition discretize_safety_wit_8 :=
+Definition discretize_safety_wit_11 :=
+forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : ((Znth fast cur_l 0) = (Znth slow cur_l 0))) (PreH2 : (fast < n)) (PreH3 : (n <= 50000)) (PreH4 : (0 <= slow)) (PreH5 : (slow < fast)) (PreH6 : (1 <= fast)) (PreH7 : (fast <= n)) (PreH8 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
+  (IntArray.full dest_map n cur_l )
+  **  ((( &( "src" ) )) # Ptr  |-> src)
+  **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "slow" ) )) # Int  |-> slow)
+  **  ((( &( "fast" ) )) # Int  |-> fast)
+  **  (IntArray.full src n src_l )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition discretize_safety_wit_12 :=
 forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : (fast >= n)) (PreH2 : (n <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
   ((( &( "src" ) )) # Ptr  |-> src)
   **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
@@ -886,7 +1119,7 @@ forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (c
   &&  “ ((INT_MIN) <= (slow + 1 )) ”
 .
 
-Definition discretize_safety_wit_9 :=
+Definition discretize_safety_wit_13 :=
 forall (src_l: (@list Z)) (src: Z) (n: Z) (dest_map: Z) (sorted_l: (@list Z)) (cur_l: (@list Z)) (slow: Z) (fast: Z)  (PreH1 : (fast >= n)) (PreH2 : (n <= 50000)) (PreH3 : (0 <= slow)) (PreH4 : (slow < fast)) (PreH5 : (1 <= fast)) (PreH6 : (fast <= n)) (PreH7 : (dedup_scan_inv src_l sorted_l cur_l slow fast )),
   ((( &( "src" ) )) # Ptr  |-> src)
   **  ((( &( "dest_map" ) )) # Ptr  |-> dest_map)
@@ -1667,6 +1900,9 @@ Axiom proof_of_partition_safety_wit_6 : partition_safety_wit_6.
 Axiom proof_of_partition_safety_wit_7 : partition_safety_wit_7.
 Axiom proof_of_partition_safety_wit_8 : partition_safety_wit_8.
 Axiom proof_of_partition_safety_wit_9 : partition_safety_wit_9.
+Axiom proof_of_partition_safety_wit_10 : partition_safety_wit_10.
+Axiom proof_of_partition_safety_wit_11 : partition_safety_wit_11.
+Axiom proof_of_partition_safety_wit_12 : partition_safety_wit_12.
 Axiom proof_of_partition_entail_wit_1 : partition_entail_wit_1.
 Axiom proof_of_partition_entail_wit_2_1 : partition_entail_wit_2_1.
 Axiom proof_of_partition_entail_wit_2_2 : partition_entail_wit_2_2.
@@ -1704,6 +1940,10 @@ Axiom proof_of_discretize_safety_wit_6 : discretize_safety_wit_6.
 Axiom proof_of_discretize_safety_wit_7 : discretize_safety_wit_7.
 Axiom proof_of_discretize_safety_wit_8 : discretize_safety_wit_8.
 Axiom proof_of_discretize_safety_wit_9 : discretize_safety_wit_9.
+Axiom proof_of_discretize_safety_wit_10 : discretize_safety_wit_10.
+Axiom proof_of_discretize_safety_wit_11 : discretize_safety_wit_11.
+Axiom proof_of_discretize_safety_wit_12 : discretize_safety_wit_12.
+Axiom proof_of_discretize_safety_wit_13 : discretize_safety_wit_13.
 Axiom proof_of_discretize_entail_wit_1 : discretize_entail_wit_1.
 Axiom proof_of_discretize_entail_wit_2 : discretize_entail_wit_2.
 Axiom proof_of_discretize_entail_wit_3 : discretize_entail_wit_3.

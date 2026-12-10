@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib MonotonicList.
 From MaxMinLib Require Import MaxMin Interface.
 
@@ -77,7 +76,7 @@ Definition LISBestSoFarFacts (l : list Z) (limit ans : Z) : Prop :=
   ((limit = 0 /\ ans = 1) \/
    (0 < limit /\ LISPrefix l limit ans)).
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma lis_inner_progress_entry_bound__inner_foundations :
   forall l dp i scanned k,
     LISInnerProgressFacts l dp i scanned ->

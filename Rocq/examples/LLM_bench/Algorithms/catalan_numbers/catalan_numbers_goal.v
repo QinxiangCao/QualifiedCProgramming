@@ -3,6 +3,50 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solve.
+Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32], i32)%ctype
+  (fun n =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 7) ”
+  &&  emp))
+  (fun n retval =>
+  (“ (StackSequenceCount n retval ) ”
+  &&  emp))
+  F.
+End solve.
+Module id.
+Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
+  fun F =>
+HoareFun ([i32; i32; i32], i32)%ctype
+  (fun '((_ as n), ((_ as x), (_ as y))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 7) ”
+  &&  “ (0 <= x) ”
+  &&  “ (x <= n) ”
+  &&  “ (0 <= y) ”
+  &&  “ (y <= (n + 1 )) ”
+  &&  emp))
+  (fun '((_ as n), ((_ as x), (_ as y))) retval =>
+  (“ (retval = ((x * (n + 1 ) ) + y )) ”
+  &&  emp))
+  F.
+End id.
+End Specs.
+
+Module FnPtrSpec.
+Module solve.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solve" ) ) Specs.solve.default.
+End solve.
+Module id.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "id" ) ) Specs.id.default.
+End id.
+End FnPtrSpec.
+
 (*----- Function id -----*)
 
 Definition id_safety_wit_1 :=
@@ -311,6 +355,19 @@ forall (n: Z) (table: (@list Z)) (i: Z) (j: Z) (retval: Z)  (PreH1 : (retval = (
 .
 
 Definition solve_safety_wit_18 :=
+forall (n: Z) (table: (@list Z)) (i: Z) (j: Z) (retval: Z)  (PreH1 : (retval = ((i * (n + 1 ) ) + j ))) (PreH2 : (i = 0)) (PreH3 : (j <= n)) (PreH4 : (0 <= n)) (PreH5 : (n <= 7)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (0 <= j)) (PreH9 : (j <= (n + 1 ))) (PreH10 : (StackTablePrefix n table ((i * (n + 1 ) ) + j ) )) (PreH11 : forall (r : Z), forall (c : Z), ((((((0 <= r) /\ (r <= n)) /\ (0 <= c)) /\ (c <= n)) /\ (((r * (n + 1 ) ) + c ) < ((i * (n + 1 ) ) + j ))) -> ((0 <= (Znth ((r * (n + 1 ) ) + c ) table 0)) /\ ((Znth ((r * (n + 1 ) ) + c ) table 0) <= (Zpower (2) (((2 * r ) + c ))))))),
+  (IntArray.seg ( &( "f" ) ) 0 (((i * (n + 1 ) ) + j ) + 1 ) ((@app Z) (table) (((@cons Z) (1) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "f" ) ) (((i * (n + 1 ) ) + j ) + 1 ) ((n + 1 ) * (n + 1 ) ) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.undef_seg ( &( "f" ) ) ((n + 1 ) * (n + 1 ) ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solve_safety_wit_19 :=
 forall (n: Z) (table: (@list Z)) (i: Z) (j: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (((i - 1 ) * (n + 1 ) ) + (j + 1 ) ))) (PreH2 : (retval = ((i * (n + 1 ) ) + j ))) (PreH3 : (0 <= n)) (PreH4 : (n <= 7)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (j = 0)) (PreH8 : (0 <= ((i * (n + 1 ) ) + j ))) (PreH9 : (((i * (n + 1 ) ) + j ) < ((n + 1 ) * (n + 1 ) ))) (PreH10 : (0 <= (((i - 1 ) * (n + 1 ) ) + (j + 1 ) ))) (PreH11 : ((((i - 1 ) * (n + 1 ) ) + (j + 1 ) ) < ((i * (n + 1 ) ) + j ))) (PreH12 : (StackTablePrefix n table ((i * (n + 1 ) ) + j ) )) (PreH13 : forall (r : Z), forall (c : Z), ((((((0 <= r) /\ (r <= n)) /\ (0 <= c)) /\ (c <= n)) /\ (((r * (n + 1 ) ) + c ) < ((i * (n + 1 ) ) + j ))) -> ((0 <= (Znth ((r * (n + 1 ) ) + c ) table 0)) /\ ((Znth ((r * (n + 1 ) ) + c ) table 0) <= (Zpower (2) (((2 * r ) + c ))))))),
   (IntArray.seg ( &( "f" ) ) 0 (((i * (n + 1 ) ) + j ) + 1 ) ((@app Z) (table) (((@cons Z) ((Znth (retval_2 - 0 ) table 0)) ((@nil Z))))) )
   **  (IntArray.undef_seg ( &( "f" ) ) (((i * (n + 1 ) ) + j ) + 1 ) ((n + 1 ) * (n + 1 ) ) )
@@ -323,7 +380,20 @@ forall (n: Z) (table: (@list Z)) (i: Z) (j: Z) (retval: Z) (retval_2: Z)  (PreH1
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solve_safety_wit_19 :=
+Definition solve_safety_wit_20 :=
+forall (n: Z) (table: (@list Z)) (i: Z) (j: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = (((i - 1 ) * (n + 1 ) ) + (j + 1 ) ))) (PreH2 : (retval = ((i * (n + 1 ) ) + j ))) (PreH3 : (0 <= n)) (PreH4 : (n <= 7)) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (j = 0)) (PreH8 : (0 <= ((i * (n + 1 ) ) + j ))) (PreH9 : (((i * (n + 1 ) ) + j ) < ((n + 1 ) * (n + 1 ) ))) (PreH10 : (0 <= (((i - 1 ) * (n + 1 ) ) + (j + 1 ) ))) (PreH11 : ((((i - 1 ) * (n + 1 ) ) + (j + 1 ) ) < ((i * (n + 1 ) ) + j ))) (PreH12 : (StackTablePrefix n table ((i * (n + 1 ) ) + j ) )) (PreH13 : forall (r : Z), forall (c : Z), ((((((0 <= r) /\ (r <= n)) /\ (0 <= c)) /\ (c <= n)) /\ (((r * (n + 1 ) ) + c ) < ((i * (n + 1 ) ) + j ))) -> ((0 <= (Znth ((r * (n + 1 ) ) + c ) table 0)) /\ ((Znth ((r * (n + 1 ) ) + c ) table 0) <= (Zpower (2) (((2 * r ) + c ))))))),
+  (IntArray.seg ( &( "f" ) ) 0 (((i * (n + 1 ) ) + j ) + 1 ) ((@app Z) (table) (((@cons Z) ((Znth (retval_2 - 0 ) table 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "f" ) ) (((i * (n + 1 ) ) + j ) + 1 ) ((n + 1 ) * (n + 1 ) ) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.undef_seg ( &( "f" ) ) ((n + 1 ) * (n + 1 ) ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solve_safety_wit_21 :=
 forall (n: Z) (table: (@list Z)) (i: Z) (j: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = ((i * (n + 1 ) ) + (j - 1 ) ))) (PreH2 : (retval_2 = (((i - 1 ) * (n + 1 ) ) + (j + 1 ) ))) (PreH3 : (retval = ((i * (n + 1 ) ) + j ))) (PreH4 : (0 <= n)) (PreH5 : (n <= 7)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= n)) (PreH10 : (0 <= ((i * (n + 1 ) ) + j ))) (PreH11 : (((i * (n + 1 ) ) + j ) < ((n + 1 ) * (n + 1 ) ))) (PreH12 : (0 <= (((i - 1 ) * (n + 1 ) ) + (j + 1 ) ))) (PreH13 : ((((i - 1 ) * (n + 1 ) ) + (j + 1 ) ) < ((i * (n + 1 ) ) + j ))) (PreH14 : (0 <= ((i * (n + 1 ) ) + (j - 1 ) ))) (PreH15 : (((i * (n + 1 ) ) + (j - 1 ) ) < ((i * (n + 1 ) ) + j ))) (PreH16 : (StackTablePrefix n table ((i * (n + 1 ) ) + j ) )) (PreH17 : forall (r : Z), forall (c : Z), ((((((0 <= r) /\ (r <= n)) /\ (0 <= c)) /\ (c <= n)) /\ (((r * (n + 1 ) ) + c ) < ((i * (n + 1 ) ) + j ))) -> ((0 <= (Znth ((r * (n + 1 ) ) + c ) table 0)) /\ ((Znth ((r * (n + 1 ) ) + c ) table 0) <= (Zpower (2) (((2 * r ) + c ))))))),
   (IntArray.seg ( &( "f" ) ) 0 (((i * (n + 1 ) ) + j ) + 1 ) ((@app Z) (table) (((@cons Z) (((Znth (retval_2 - 0 ) table 0) + (Znth (retval_3 - 0 ) table 0) )) ((@nil Z))))) )
   **  (IntArray.undef_seg ( &( "f" ) ) (((i * (n + 1 ) ) + j ) + 1 ) ((n + 1 ) * (n + 1 ) ) )
@@ -336,7 +406,20 @@ forall (n: Z) (table: (@list Z)) (i: Z) (j: Z) (retval: Z) (retval_2: Z) (retval
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition solve_safety_wit_20 :=
+Definition solve_safety_wit_22 :=
+forall (n: Z) (table: (@list Z)) (i: Z) (j: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (retval_3 = ((i * (n + 1 ) ) + (j - 1 ) ))) (PreH2 : (retval_2 = (((i - 1 ) * (n + 1 ) ) + (j + 1 ) ))) (PreH3 : (retval = ((i * (n + 1 ) ) + j ))) (PreH4 : (0 <= n)) (PreH5 : (n <= 7)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (1 <= j)) (PreH9 : (j <= n)) (PreH10 : (0 <= ((i * (n + 1 ) ) + j ))) (PreH11 : (((i * (n + 1 ) ) + j ) < ((n + 1 ) * (n + 1 ) ))) (PreH12 : (0 <= (((i - 1 ) * (n + 1 ) ) + (j + 1 ) ))) (PreH13 : ((((i - 1 ) * (n + 1 ) ) + (j + 1 ) ) < ((i * (n + 1 ) ) + j ))) (PreH14 : (0 <= ((i * (n + 1 ) ) + (j - 1 ) ))) (PreH15 : (((i * (n + 1 ) ) + (j - 1 ) ) < ((i * (n + 1 ) ) + j ))) (PreH16 : (StackTablePrefix n table ((i * (n + 1 ) ) + j ) )) (PreH17 : forall (r : Z), forall (c : Z), ((((((0 <= r) /\ (r <= n)) /\ (0 <= c)) /\ (c <= n)) /\ (((r * (n + 1 ) ) + c ) < ((i * (n + 1 ) ) + j ))) -> ((0 <= (Znth ((r * (n + 1 ) ) + c ) table 0)) /\ ((Znth ((r * (n + 1 ) ) + c ) table 0) <= (Zpower (2) (((2 * r ) + c ))))))),
+  (IntArray.seg ( &( "f" ) ) 0 (((i * (n + 1 ) ) + j ) + 1 ) ((@app Z) (table) (((@cons Z) (((Znth (retval_2 - 0 ) table 0) + (Znth (retval_3 - 0 ) table 0) )) ((@nil Z))))) )
+  **  (IntArray.undef_seg ( &( "f" ) ) (((i * (n + 1 ) ) + j ) + 1 ) ((n + 1 ) * (n + 1 ) ) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.undef_seg ( &( "f" ) ) ((n + 1 ) * (n + 1 ) ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solve_safety_wit_23 :=
 forall (n: Z) (table: (@list Z)) (i: Z) (j: Z)  (PreH1 : (j > n)) (PreH2 : (0 <= n)) (PreH3 : (n <= 7)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= j)) (PreH7 : (j <= (n + 1 ))) (PreH8 : (StackTablePrefix n table ((i * (n + 1 ) ) + j ) )) (PreH9 : forall (r : Z), forall (c : Z), ((((((0 <= r) /\ (r <= n)) /\ (0 <= c)) /\ (c <= n)) /\ (((r * (n + 1 ) ) + c ) < ((i * (n + 1 ) ) + j ))) -> ((0 <= (Znth ((r * (n + 1 ) ) + c ) table 0)) /\ ((Znth ((r * (n + 1 ) ) + c ) table 0) <= (Zpower (2) (((2 * r ) + c ))))))),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -348,7 +431,19 @@ forall (n: Z) (table: (@list Z)) (i: Z) (j: Z)  (PreH1 : (j > n)) (PreH2 : (0 <=
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solve_safety_wit_21 :=
+Definition solve_safety_wit_24 :=
+forall (n: Z) (table: (@list Z)) (i: Z) (j: Z)  (PreH1 : (j > n)) (PreH2 : (0 <= n)) (PreH3 : (n <= 7)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (0 <= j)) (PreH7 : (j <= (n + 1 ))) (PreH8 : (StackTablePrefix n table ((i * (n + 1 ) ) + j ) )) (PreH9 : forall (r : Z), forall (c : Z), ((((((0 <= r) /\ (r <= n)) /\ (0 <= c)) /\ (c <= n)) /\ (((r * (n + 1 ) ) + c ) < ((i * (n + 1 ) ) + j ))) -> ((0 <= (Znth ((r * (n + 1 ) ) + c ) table 0)) /\ ((Znth ((r * (n + 1 ) ) + c ) table 0) <= (Zpower (2) (((2 * r ) + c ))))))),
+  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.seg ( &( "f" ) ) 0 ((i * (n + 1 ) ) + j ) table )
+  **  (IntArray.undef_seg ( &( "f" ) ) ((i * (n + 1 ) ) + j ) ((n + 1 ) * (n + 1 ) ) )
+  **  (IntArray.undef_seg ( &( "f" ) ) ((n + 1 ) * (n + 1 ) ) 64 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solve_safety_wit_25 :=
 forall (n: Z) (table: (@list Z))  (PreH1 : (0 <= n)) (PreH2 : (n <= 7)) (PreH3 : (0 <= (n * (n + 1 ) ))) (PreH4 : ((n * (n + 1 ) ) < ((n + 1 ) * (n + 1 ) ))) (PreH5 : (StackSequenceCount n (Znth (n * (n + 1 ) ) table 0) )),
   ((( &( "result" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -1132,6 +1227,10 @@ Axiom proof_of_solve_safety_wit_18 : solve_safety_wit_18.
 Axiom proof_of_solve_safety_wit_19 : solve_safety_wit_19.
 Axiom proof_of_solve_safety_wit_20 : solve_safety_wit_20.
 Axiom proof_of_solve_safety_wit_21 : solve_safety_wit_21.
+Axiom proof_of_solve_safety_wit_22 : solve_safety_wit_22.
+Axiom proof_of_solve_safety_wit_23 : solve_safety_wit_23.
+Axiom proof_of_solve_safety_wit_24 : solve_safety_wit_24.
+Axiom proof_of_solve_safety_wit_25 : solve_safety_wit_25.
 Axiom proof_of_solve_entail_wit_1 : solve_entail_wit_1.
 Axiom proof_of_solve_entail_wit_2 : solve_entail_wit_2.
 Axiom proof_of_solve_entail_wit_3 : solve_entail_wit_3.

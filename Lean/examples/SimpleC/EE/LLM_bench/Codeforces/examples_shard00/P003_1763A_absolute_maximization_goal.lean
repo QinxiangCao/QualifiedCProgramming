@@ -139,6 +139,20 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (input)))) (PreH3 : (3 <=
 
 noncomputable def solver_safety_wit_5 : Prop :=
   forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (all_or : Int) (all_and : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (input)))) (PreH3 : (3 <= n)) (PreH4 : (n <= 512)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) < 1024)))) (PreH8 : ((0 : Int) <= all_or)) (PreH9 : (all_or < 1024)) (PreH10 : ((0 : Int) <= all_and)) (PreH11 : (all_and < 1024)) (PreH12 : (BitwiseScanState input i all_or all_and)) ,
+  (intArray.full a n input)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "all_or" ) )) # Int |-> ((Z.lor all_or (Znth i input (0 : Int)))))
+  ** ((( &( "all_and" ) )) # Int |-> ((Z.land all_and (Znth i input (0 : Int)))))
+  ** (intArray.undef_seg a n 512)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_6 : Prop :=
+  forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (all_or : Int) (all_and : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (input)))) (PreH3 : (3 <= n)) (PreH4 : (n <= 512)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) < 1024)))) (PreH8 : ((0 : Int) <= all_or)) (PreH9 : (all_or < 1024)) (PreH10 : ((0 : Int) <= all_and)) (PreH11 : (all_and < 1024)) (PreH12 : (BitwiseScanState input i all_or all_and)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -176,8 +190,7 @@ forall (input : (List Int)) (n : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (input)))) (PreH2 : (3 <= ((@Zlength Int) (input)))) (PreH3 : (((@Zlength Int) (input)) <= 512)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth i input (0 : Int))) ∧ ((Znth i input (0 : Int)) < 1024)))) ,
   TT && emp 
 |--
-  “ (BitwiseScanState input (0 : Int) (0 : Int) (Znth (0 : Int) input (0 : Int))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) < 1024))) ”
+  “ (BitwiseScanState input (0 : Int) (0 : Int) (Znth (0 : Int) input (0 : Int))) ”
   &&  emp
 )
 
@@ -185,11 +198,6 @@ noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
   forall (input : (List Int)) (n : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (input)))) (PreH2 : (3 <= ((@Zlength Int) (input)))) (PreH3 : (((@Zlength Int) (input)) <= 512)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth i input (0 : Int))) ∧ ((Znth i input (0 : Int)) < 1024)))) ,
   (BitwiseScanState input (0 : Int) (0 : Int) (Znth (0 : Int) input (0 : Int)))
-
-noncomputable def solver_entail_wit_1_split_goal_2 : Prop :=
-  forall (input : (List Int)) (n : Int) ,
-forall (PreH1 : (n = ((@Zlength Int) (input)))) (PreH2 : (3 <= ((@Zlength Int) (input)))) (PreH3 : (((@Zlength Int) (input)) <= 512)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input)))) -> (((0 : Int) <= (Znth i input (0 : Int))) ∧ ((Znth i input (0 : Int)) < 1024)))) ,
-  forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input (0 : Int))) ∧ ((Znth k input (0 : Int)) < 1024)))
 
 noncomputable def solver_entail_wit_2 : Prop :=
   (
@@ -340,6 +348,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_3 : solver_safety_wit_3
   proof_of_solver_safety_wit_4 : solver_safety_wit_4
   proof_of_solver_safety_wit_5 : solver_safety_wit_5
+  proof_of_solver_safety_wit_6 : solver_safety_wit_6
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

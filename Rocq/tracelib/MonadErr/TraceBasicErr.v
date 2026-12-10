@@ -1,5 +1,5 @@
 Require Import SetsClass.SetsClass.
-Require Import Coq.Lists.List.
+From Stdlib Require Import List.
 From MonadLib.MonadErr Require Import MonadErrBasic MonadErrHoare.
 Require Export TraceLib.MonadErr.GhostCodeErr.
 Import SetsNotation.

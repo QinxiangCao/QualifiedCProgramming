@@ -1,5 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib MonotonicList.
 From MaxMinLib Require Import MaxMin Interface.
 From SumLib Require Import Sum ZRange FiniteExtra.
@@ -129,8 +128,7 @@ Definition PaintHouseIIOptimalCost (costs : list (list Z)) (n k answer : Z) : Pr
   min_value_of_subset Z.le (PaintHouseIILegalColoring k n)
     (PaintHouseIIColoringCost costs n) answer.
 
-Require Import Coq.micromega.Psatz.
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Psatz Lia.
 Lemma PaintHouseIIPrefixCost_value_bound__loop_core :
   forall costs n k row color value,
     n <= 10000 ->

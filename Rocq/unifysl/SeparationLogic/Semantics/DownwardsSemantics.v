@@ -1,6 +1,5 @@
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Relations.Relation_Definitions.
+From Stdlib Require Import Classical_Prop.
+From Corelib Require Import RelationClasses Relation_Definitions.
 Require Import Logic.lib.Coqlib.
 Require Import Logic.GeneralLogic.Base.
 Require Import Logic.SeparationLogic.Syntax.

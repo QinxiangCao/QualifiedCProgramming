@@ -9,6 +9,405 @@ Local Open Scope sac.
 From SimpleC.Verification Require Import safeexec_strategy_goal.
 From SimpleC.Verification Require Import safeexec_strategy_proof.
 
+Module Specs.
+Module kruskal.
+Definition low_level_spec : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype :=
+  fun F =>
+ALL (orig_u: (@list Z)),
+ALL (orig_v: (@list Z)),
+ALL (orig_w: (@list Z)),
+ALL (g: G),
+ALL (X: (unit -> (St -> Prop))),
+HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
+  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) =>
+  (“ (2 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m < INT_MAX) ”
+  &&  “ (array_graph n m orig_u orig_v orig_w g ) ”
+  &&  “ (KruskalEnv g ) ”
+  &&  “ (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange (0) (m)) ) ”
+  &&  “ ((@safeExec St unit) (initStPred (g)) (KruskalProg (g)) X ) ”
+  &&  (IntArray.full u m orig_u )
+  **  (IntArray.full v m orig_v )
+  **  (IntArray.full w m orig_w )))
+  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) retval =>
+  (EX (l_u: (@list Z))  (l_v: (@list Z))  (l_w: (@list Z))  (edge_order: (@list Z))  (lru: (@list Z))  (lrv: (@list Z))  (lrw: (@list Z))  (rg: G)  (retval_ru: Z)  (retval_rv: Z)  (retval_rw: Z) ,
+  “ ((@safeExec St unit) (kruskal_state_graph_matches (rg)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X ) ”
+  &&  “ (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order ) ”
+  &&  “ (kruskal_result_graph_matches_array lru lrv lrw g rg ) ”
+  &&  “ (retval <> 0) ”
+  &&  (IntArray.full u m l_u )
+  **  (IntArray.full v m l_v )
+  **  (IntArray.full w m l_w )
+  **  ((&((retval)  # "mst_tree" ->ₛ "ru")) # Ptr  |-> retval_ru)
+  **  (IntArray.full retval_ru (n - 1 ) lru )
+  **  ((&((retval)  # "mst_tree" ->ₛ "rv")) # Ptr  |-> retval_rv)
+  **  (IntArray.full retval_rv (n - 1 ) lrv )
+  **  ((&((retval)  # "mst_tree" ->ₛ "rw")) # Ptr  |-> retval_rw)
+  **  (IntArray.full retval_rw (n - 1 ) lrw )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype :=
+  fun F =>
+ALL (orig_u: (@list Z)),
+ALL (orig_v: (@list Z)),
+ALL (orig_w: (@list Z)),
+ALL (g: G),
+HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
+  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) =>
+  (“ (2 <= n) ”
+  &&  “ (n < INT_MAX) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m < INT_MAX) ”
+  &&  “ (array_graph n m orig_u orig_v orig_w g ) ”
+  &&  “ (KruskalEnv g ) ”
+  &&  “ (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange (0) (m)) ) ”
+  &&  (IntArray.full u m orig_u )
+  **  (IntArray.full v m orig_v )
+  **  (IntArray.full w m orig_w )))
+  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) retval =>
+  (EX (l_u: (@list Z))  (l_v: (@list Z))  (l_w: (@list Z))  (edge_order: (@list Z))  (lru: (@list Z))  (lrv: (@list Z))  (lrw: (@list Z))  (rg: G)  (retval_ru: Z)  (retval_rv: Z)  (retval_rw: Z) ,
+  “ (return_is_mst g rg ) ”
+  &&  “ (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order ) ”
+  &&  “ (kruskal_result_graph_matches_array lru lrv lrw g rg ) ”
+  &&  “ (retval <> 0) ”
+  &&  (IntArray.full u m l_u )
+  **  (IntArray.full v m l_v )
+  **  (IntArray.full w m l_w )
+  **  ((&((retval)  # "mst_tree" ->ₛ "ru")) # Ptr  |-> retval_ru)
+  **  (IntArray.full retval_ru (n - 1 ) lru )
+  **  ((&((retval)  # "mst_tree" ->ₛ "rv")) # Ptr  |-> retval_rv)
+  **  (IntArray.full retval_rv (n - 1 ) lrv )
+  **  ((&((retval)  # "mst_tree" ->ₛ "rw")) # Ptr  |-> retval_rw)
+  **  (IntArray.full retval_rw (n - 1 ) lrw )))
+  F.
+End kruskal.
+Module quickByWeight.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32], void)%ctype :=
+  fun F =>
+ALL (orig_u: (@list Z)),
+ALL (orig_v: (@list Z)),
+ALL (orig_w: (@list Z)),
+ALL (edge_order: (@list Z)),
+ALL (l_u: (@list Z)),
+ALL (l_v: (@list Z)),
+ALL (l_w: (@list Z)),
+HoareFun ([ * i32;  * i32;  * i32; i32], void)%ctype
+  (fun '((_ as u), ((_ as v), ((_ as w), (_ as n)))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order ) ”
+  &&  (IntArray.full u n l_u )
+  **  (IntArray.full v n l_v )
+  **  (IntArray.full w n l_w )))
+  (fun '((_ as u), ((_ as v), ((_ as w), (_ as n)))) (_ : unit) =>
+  (EX (l_u1: (@list Z))  (l_v1: (@list Z))  (l_w1: (@list Z))  (edge_order1: (@list Z)) ,
+  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (after_sorted_edge_of_input n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1 ) ”
+  &&  “ (Permutation edge_order edge_order1 ) ”
+  &&  (IntArray.full u n l_u1 )
+  **  (IntArray.full v n l_v1 )
+  **  (IntArray.full w n l_w1 )))
+  F.
+End quickByWeight.
+Module quickByWeightRange.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (orig_u: (@list Z)),
+ALL (orig_v: (@list Z)),
+ALL (orig_w: (@list Z)),
+ALL (edge_order: (@list Z)),
+ALL (l_u: (@list Z)),
+ALL (l_v: (@list Z)),
+ALL (l_w: (@list Z)),
+ALL (n: Z),
+HoareFun ([ * i32;  * i32;  * i32; i32; i32], void)%ctype
+  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as left), (_ as right))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (0 <= left) ”
+  &&  “ ((-1) <= right) ”
+  &&  “ (right < n) ”
+  &&  “ (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order ) ”
+  &&  (IntArray.full u n l_u )
+  **  (IntArray.full v n l_v )
+  **  (IntArray.full w n l_w )))
+  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as left), (_ as right))))) (_ : unit) =>
+  (EX (l_u1: (@list Z))  (l_v1: (@list Z))  (l_w1: (@list Z))  (edge_order1: (@list Z)) ,
+  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1 ) ”
+  &&  “ (Permutation edge_order edge_order1 ) ”
+  &&  “ (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right ) ”
+  &&  “ (edge_arrays_range_sorted_by_weight l_w1 left right ) ”
+  &&  (IntArray.full u n l_u1 )
+  **  (IntArray.full v n l_v1 )
+  **  (IntArray.full w n l_w1 )))
+  F.
+End quickByWeightRange.
+Module partitionByWeight.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (orig_u: (@list Z)),
+ALL (orig_v: (@list Z)),
+ALL (orig_w: (@list Z)),
+ALL (edge_order: (@list Z)),
+ALL (l_u: (@list Z)),
+ALL (l_v: (@list Z)),
+ALL (l_w: (@list Z)),
+ALL (n: Z),
+HoareFun ([ * i32;  * i32;  * i32; i32; i32], i32)%ctype
+  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as left), (_ as right))))) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (0 <= left) ”
+  &&  “ (left <= right) ”
+  &&  “ (right < n) ”
+  &&  “ (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order ) ”
+  &&  (IntArray.full u n l_u )
+  **  (IntArray.full v n l_v )
+  **  (IntArray.full w n l_w )))
+  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as left), (_ as right))))) retval =>
+  (EX (l_u1: (@list Z))  (l_v1: (@list Z))  (l_w1: (@list Z))  (edge_order1: (@list Z)) ,
+  “ (0 <= n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  “ (left <= retval) ”
+  &&  “ (retval <= right) ”
+  &&  “ (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1 ) ”
+  &&  “ (Permutation edge_order edge_order1 ) ”
+  &&  “ (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right ) ”
+  &&  “ (edge_arrays_partitioned_by_weight_at l_w1 left right retval ) ”
+  &&  (IntArray.full u n l_u1 )
+  **  (IntArray.full v n l_v1 )
+  **  (IntArray.full w n l_w1 )))
+  F.
+End partitionByWeight.
+Module swap_edge.
+Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (l_u: (@list Z)),
+ALL (l_v: (@list Z)),
+ALL (l_w: (@list Z)),
+HoareFun ([ * i32;  * i32;  * i32; i32; i32], void)%ctype
+  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as i), (_ as j))))) =>
+  (“ (0 <= i) ”
+  &&  “ (i < n) ”
+  &&  “ (0 <= j) ”
+  &&  “ (j < n) ”
+  &&  “ (((@Zlength Z) (l_u)) = n) ”
+  &&  “ (((@Zlength Z) (l_v)) = n) ”
+  &&  “ (((@Zlength Z) (l_w)) = n) ”
+  &&  (IntArray.full u n l_u )
+  **  (IntArray.full v n l_v )
+  **  (IntArray.full w n l_w )))
+  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as i), (_ as j))))) (_ : unit) =>
+  (“ (((@Zlength Z) (l_u)) = n) ”
+  &&  “ (((@Zlength Z) (l_v)) = n) ”
+  &&  “ (((@Zlength Z) (l_w)) = n) ”
+  &&  (IntArray.full u n ((@replace_Znth Z) (j) ((Znth i l_u 0)) (((@replace_Znth Z) (i) ((Znth j l_u 0)) (l_u)))) )
+  **  (IntArray.full v n ((@replace_Znth Z) (j) ((Znth i l_v 0)) (((@replace_Znth Z) (i) ((Znth j l_v 0)) (l_v)))) )
+  **  (IntArray.full w n ((@replace_Znth Z) (j) ((Znth i l_w 0)) (((@replace_Znth Z) (i) ((Znth j l_w 0)) (l_w)))) )))
+  F.
+End swap_edge.
+Module swap_int.
+Definition neq : naive_C_Rules.Spec ([ * i32;  * i32], void)%ctype :=
+  fun F =>
+ALL (x: Z),
+ALL (y: Z),
+HoareFun ([ * i32;  * i32], void)%ctype
+  (fun '((_ as a), (_ as b)) =>
+  (((a) # Int  |-> x)
+  **  ((b) # Int  |-> y)))
+  (fun '((_ as a), (_ as b)) (_ : unit) =>
+  (((a) # Int  |-> y)
+  **  ((b) # Int  |-> x)))
+  F.
+End swap_int.
+Module malloc_mst_tree.
+Definition default : naive_C_Rules.Spec ([],  * struct "mst_tree")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "mst_tree")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  ((&((retval)  # "mst_tree" ->ₛ "ru")) # Ptr  |->_)
+  **  ((&((retval)  # "mst_tree" ->ₛ "rv")) # Ptr  |->_)
+  **  ((&((retval)  # "mst_tree" ->ₛ "rw")) # Ptr  |->_)))
+  F.
+End malloc_mst_tree.
+Module free_int_array.
+Definition default : naive_C_Rules.Spec ([ * i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (l: (@list Z)),
+HoareFun ([ * i32], void)%ctype
+  (fun a =>
+  ((IntArray.full a n l )))
+  (fun a (_ : unit) =>
+  (TT && emp ))
+  F.
+End free_int_array.
+Module malloc_int_array.
+Definition default : naive_C_Rules.Spec ([i32],  * i32)%ctype :=
+  fun F =>
+HoareFun ([i32],  * i32)%ctype
+  (fun n =>
+  (“ (n > 0) ”
+  &&  emp))
+  (fun n retval =>
+  ((IntArray.undef_full retval n )))
+  F.
+End malloc_int_array.
+Module uf_free.
+Definition default : naive_C_Rules.Spec ([ * struct "union_find"], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (repr_of: (Z -> Z)),
+HoareFun ([ * struct "union_find"], void)%ctype
+  (fun uf =>
+  ((UF uf n repr_of )))
+  (fun uf (_ : unit) =>
+  (TT && emp ))
+  F.
+End uf_free.
+Module uf_connected.
+Definition default : naive_C_Rules.Spec ([ * struct "union_find"; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (repr_of: (Z -> Z)),
+HoareFun ([ * struct "union_find"; i32; i32], i32)%ctype
+  (fun '((_ as uf), ((_ as x), (_ as y))) =>
+  (“ (0 <= x) ”
+  &&  “ (x < n) ”
+  &&  “ (0 <= y) ”
+  &&  “ (y < n) ”
+  &&  (UF uf n repr_of )))
+  (fun '((_ as uf), ((_ as x), (_ as y))) retval =>
+(orp
+  (“ (retval = 0) ”
+  &&  “ (uf_different_class repr_of x y ) ”
+  &&  (UF uf n repr_of ))
+  (“ (retval <> 0) ”
+  &&  “ (uf_same_class repr_of x y ) ”
+  &&  (UF uf n repr_of ))))
+  F.
+End uf_connected.
+Module uf_union.
+Definition default : naive_C_Rules.Spec ([ * struct "union_find"; i32; i32], void)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (repr_of: (Z -> Z)),
+HoareFun ([ * struct "union_find"; i32; i32], void)%ctype
+  (fun '((_ as uf), ((_ as x), (_ as y))) =>
+  (“ (0 <= x) ”
+  &&  “ (x < n) ”
+  &&  “ (0 <= y) ”
+  &&  “ (y < n) ”
+  &&  (UF uf n repr_of )))
+  (fun '((_ as uf), ((_ as x), (_ as y))) (_ : unit) =>
+  (EX (repr_of1: (Z -> Z)) ,
+  “ (uf_merge n repr_of x y repr_of1 ) ”
+  &&  (UF uf n repr_of1 )))
+  F.
+End uf_union.
+Module uf_find.
+Definition default : naive_C_Rules.Spec ([ * struct "union_find"; i32], i32)%ctype :=
+  fun F =>
+ALL (n: Z),
+ALL (repr_of: (Z -> Z)),
+HoareFun ([ * struct "union_find"; i32], i32)%ctype
+  (fun '((_ as uf), (_ as x)) =>
+  (“ (0 <= x) ”
+  &&  “ (x < n) ”
+  &&  (UF uf n repr_of )))
+  (fun '((_ as uf), (_ as x)) retval =>
+  (“ (0 <= retval) ”
+  &&  “ (retval < n) ”
+  &&  “ (retval = (repr_of (x))) ”
+  &&  (UF uf n repr_of )))
+  F.
+End uf_find.
+Module uf_create.
+Definition default : naive_C_Rules.Spec ([i32],  * struct "union_find")%ctype :=
+  fun F =>
+HoareFun ([i32],  * struct "union_find")%ctype
+  (fun n =>
+  (“ (0 < n) ”
+  &&  “ (n <= INT_MAX) ”
+  &&  emp))
+  (fun n retval =>
+  (EX (repr_of: (Z -> Z)) ,
+  “ (retval <> 0) ”
+  &&  “ (uf_initial n repr_of ) ”
+  &&  (UF retval n repr_of )))
+  F.
+End uf_create.
+End Specs.
+
+Module FnPtrSpec.
+Module kruskal.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "kruskal" ) ) Specs.kruskal.low_level_spec.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "kruskal" ) ) Specs.kruskal.high_level_spec.
+End kruskal.
+Module quickByWeight.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quickByWeight" ) ) Specs.quickByWeight.default.
+End quickByWeight.
+Module quickByWeightRange.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quickByWeightRange" ) ) Specs.quickByWeightRange.default.
+End quickByWeightRange.
+Module partitionByWeight.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "partitionByWeight" ) ) Specs.partitionByWeight.default.
+End partitionByWeight.
+Module swap_edge.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "swap_edge" ) ) Specs.swap_edge.default.
+End swap_edge.
+Module swap_int.
+Definition neq : Assertion :=
+  func_ptr_spec ( &( "swap_int" ) ) Specs.swap_int.neq.
+End swap_int.
+Module malloc_mst_tree.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_mst_tree" ) ) Specs.malloc_mst_tree.default.
+End malloc_mst_tree.
+Module free_int_array.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "free_int_array" ) ) Specs.free_int_array.default.
+End free_int_array.
+Module malloc_int_array.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_int_array" ) ) Specs.malloc_int_array.default.
+End malloc_int_array.
+Module uf_free.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "uf_free" ) ) Specs.uf_free.default.
+End uf_free.
+Module uf_connected.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "uf_connected" ) ) Specs.uf_connected.default.
+End uf_connected.
+Module uf_union.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "uf_union" ) ) Specs.uf_union.default.
+End uf_union.
+Module uf_find.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "uf_find" ) ) Specs.uf_find.default.
+End uf_find.
+Module uf_create.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "uf_create" ) ) Specs.uf_create.default.
+End uf_create.
+End FnPtrSpec.
+
 (*----- Function swap_int -----*)
 
 Definition swap_int_return_wit_1 :=
@@ -860,6 +1259,24 @@ forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (edge_order: 
   **  ((( &( "left" ) )) # Int  |-> left)
   **  ((( &( "right" ) )) # Int  |-> right)
   **  ((( &( "pivot_w" ) )) # Int  |-> pivot_w)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partitionByWeight_safety_wit_3 :=
+forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (edge_order: (@list Z)) (l_u: (@list Z)) (l_v: (@list Z)) (l_w: (@list Z)) (n: Z) (u: Z) (v: Z) (w: Z) (left: Z) (right: Z) (l_u1: (@list Z)) (l_v1: (@list Z)) (l_w1: (@list Z)) (edge_order1: (@list Z)) (pivot_w: Z) (i: Z) (j: Z)  (PreH1 : (((@Zlength Z) (l_u1)) = n)) (PreH2 : (((@Zlength Z) (l_v1)) = n)) (PreH3 : (((@Zlength Z) (l_w1)) = n)) (PreH4 : ((Znth j l_w1 0) < pivot_w)) (PreH5 : (j < right)) (PreH6 : (pivot_w = (Znth right l_w 0))) (PreH7 : (0 <= n)) (PreH8 : (n <= INT_MAX)) (PreH9 : (0 <= left)) (PreH10 : (left <= right)) (PreH11 : (right < n)) (PreH12 : (left <= i)) (PreH13 : (i <= j)) (PreH14 : (j <= right)) (PreH15 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1 )) (PreH16 : (Permutation edge_order edge_order1 )) (PreH17 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right )) (PreH18 : forall (k : Z), (((left <= k) /\ (k < i)) -> ((Znth k l_w1 0) < pivot_w))) (PreH19 : forall (k : Z), (((i <= k) /\ (k < j)) -> (pivot_w <= (Znth k l_w1 0)))) (PreH20 : ((Znth right l_w1 0) = pivot_w)),
+  (IntArray.full u n ((@replace_Znth Z) (j) ((Znth i l_u1 0)) (((@replace_Znth Z) (i) ((Znth j l_u1 0)) (l_u1)))) )
+  **  (IntArray.full v n ((@replace_Znth Z) (j) ((Znth i l_v1 0)) (((@replace_Znth Z) (i) ((Znth j l_v1 0)) (l_v1)))) )
+  **  (IntArray.full w n ((@replace_Znth Z) (j) ((Znth i l_w1 0)) (((@replace_Znth Z) (i) ((Znth j l_w1 0)) (l_w1)))) )
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "w" ) )) # Ptr  |-> w)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
+  **  ((( &( "pivot_w" ) )) # Int  |-> pivot_w)
   **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
   **  ((( &( "j" ) )) # Int  |-> j)
 |--
@@ -867,7 +1284,25 @@ forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (edge_order: 
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
-Definition partitionByWeight_safety_wit_3 :=
+Definition partitionByWeight_safety_wit_4 :=
+forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (edge_order: (@list Z)) (l_u: (@list Z)) (l_v: (@list Z)) (l_w: (@list Z)) (n: Z) (u: Z) (v: Z) (w: Z) (left: Z) (right: Z) (l_u1: (@list Z)) (l_v1: (@list Z)) (l_w1: (@list Z)) (edge_order1: (@list Z)) (pivot_w: Z) (i: Z) (j: Z)  (PreH1 : (((@Zlength Z) (l_u1)) = n)) (PreH2 : (((@Zlength Z) (l_v1)) = n)) (PreH3 : (((@Zlength Z) (l_w1)) = n)) (PreH4 : ((Znth j l_w1 0) < pivot_w)) (PreH5 : (j < right)) (PreH6 : (pivot_w = (Znth right l_w 0))) (PreH7 : (0 <= n)) (PreH8 : (n <= INT_MAX)) (PreH9 : (0 <= left)) (PreH10 : (left <= right)) (PreH11 : (right < n)) (PreH12 : (left <= i)) (PreH13 : (i <= j)) (PreH14 : (j <= right)) (PreH15 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1 )) (PreH16 : (Permutation edge_order edge_order1 )) (PreH17 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right )) (PreH18 : forall (k : Z), (((left <= k) /\ (k < i)) -> ((Znth k l_w1 0) < pivot_w))) (PreH19 : forall (k : Z), (((i <= k) /\ (k < j)) -> (pivot_w <= (Znth k l_w1 0)))) (PreH20 : ((Znth right l_w1 0) = pivot_w)),
+  (IntArray.full u n ((@replace_Znth Z) (j) ((Znth i l_u1 0)) (((@replace_Znth Z) (i) ((Znth j l_u1 0)) (l_u1)))) )
+  **  (IntArray.full v n ((@replace_Znth Z) (j) ((Znth i l_v1 0)) (((@replace_Znth Z) (i) ((Znth j l_v1 0)) (l_v1)))) )
+  **  (IntArray.full w n ((@replace_Znth Z) (j) ((Znth i l_w1 0)) (((@replace_Znth Z) (i) ((Znth j l_w1 0)) (l_w1)))) )
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "w" ) )) # Ptr  |-> w)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
+  **  ((( &( "pivot_w" ) )) # Int  |-> pivot_w)
+  **  ((( &( "i" ) )) # Int  |-> (i + 1 ))
+  **  ((( &( "j" ) )) # Int  |-> j)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition partitionByWeight_safety_wit_5 :=
 forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (edge_order: (@list Z)) (l_u: (@list Z)) (l_v: (@list Z)) (l_w: (@list Z)) (n: Z) (u: Z) (v: Z) (w: Z) (left: Z) (right: Z) (l_u1: (@list Z)) (l_v1: (@list Z)) (l_w1: (@list Z)) (edge_order1: (@list Z)) (pivot_w: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l_w1 0) >= pivot_w)) (PreH2 : (j < right)) (PreH3 : (pivot_w = (Znth right l_w 0))) (PreH4 : (0 <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : (0 <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (left <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= right)) (PreH12 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1 )) (PreH13 : (Permutation edge_order edge_order1 )) (PreH14 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right )) (PreH15 : forall (k : Z), (((left <= k) /\ (k < i)) -> ((Znth k l_w1 0) < pivot_w))) (PreH16 : forall (k : Z), (((i <= k) /\ (k < j)) -> (pivot_w <= (Znth k l_w1 0)))) (PreH17 : ((Znth right l_w1 0) = pivot_w)),
   (IntArray.full w n l_w1 )
   **  ((( &( "u" ) )) # Ptr  |-> u)
@@ -883,6 +1318,24 @@ forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (edge_order: 
 |--
   “ ((j + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (j + 1 )) ”
+.
+
+Definition partitionByWeight_safety_wit_6 :=
+forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (edge_order: (@list Z)) (l_u: (@list Z)) (l_v: (@list Z)) (l_w: (@list Z)) (n: Z) (u: Z) (v: Z) (w: Z) (left: Z) (right: Z) (l_u1: (@list Z)) (l_v1: (@list Z)) (l_w1: (@list Z)) (edge_order1: (@list Z)) (pivot_w: Z) (i: Z) (j: Z)  (PreH1 : ((Znth j l_w1 0) >= pivot_w)) (PreH2 : (j < right)) (PreH3 : (pivot_w = (Znth right l_w 0))) (PreH4 : (0 <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : (0 <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (left <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= right)) (PreH12 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1 )) (PreH13 : (Permutation edge_order edge_order1 )) (PreH14 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right )) (PreH15 : forall (k : Z), (((left <= k) /\ (k < i)) -> ((Znth k l_w1 0) < pivot_w))) (PreH16 : forall (k : Z), (((i <= k) /\ (k < j)) -> (pivot_w <= (Znth k l_w1 0)))) (PreH17 : ((Znth right l_w1 0) = pivot_w)),
+  (IntArray.full w n l_w1 )
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "w" ) )) # Ptr  |-> w)
+  **  ((( &( "left" ) )) # Int  |-> left)
+  **  ((( &( "right" ) )) # Int  |-> right)
+  **  ((( &( "pivot_w" ) )) # Int  |-> pivot_w)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  (IntArray.full u n l_u1 )
+  **  (IntArray.full v n l_v1 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition partitionByWeight_entail_wit_1 :=
@@ -1999,6 +2452,39 @@ forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (g: G) (X: (u
 .
 
 Definition kruskal_safety_wit_12 :=
+forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (g: G) (X: (unit -> (St -> Prop))) (u: Z) (v: Z) (w: Z) (n: Z) (m: Z) (l_u: (@list Z)) (l_v: (@list Z)) (l_w: (@list Z)) (edge_order: (@list Z)) (l_out_u: (@list Z)) (l_out_v: (@list Z)) (l_out_w: (@list Z)) (s: St) (repr_of: (Z -> Z)) (i: Z) (chosen: Z) (edge_u: Z) (edge_v: Z) (edge_w: Z) (root_u: Z) (root_v: Z) (uf: Z) (out_u: Z) (out_v: Z) (out_w: Z)  (PreH1 : (root_u <> root_v)) (PreH2 : (0 <= i)) (PreH3 : (i < m)) (PreH4 : (0 <= chosen)) (PreH5 : (chosen <= (n - 1 ))) (PreH6 : (chosen < (n - 1 ))) (PreH7 : (edge_u = (Znth i l_u 0))) (PreH8 : (edge_v = (Znth i l_v 0))) (PreH9 : (edge_w = (Znth i l_w 0))) (PreH10 : (0 <= edge_u)) (PreH11 : (edge_u < n)) (PreH12 : (0 <= edge_v)) (PreH13 : (edge_v < n)) (PreH14 : (0 <= root_u)) (PreH15 : (root_u < n)) (PreH16 : (0 <= root_v)) (PreH17 : (root_v < n)) (PreH18 : (root_u = (repr_of (edge_u)))) (PreH19 : (root_v = (repr_of (edge_v)))) (PreH20 : (2 <= n)) (PreH21 : (n < INT_MAX)) (PreH22 : (1 <= m)) (PreH23 : (m < INT_MAX)) (PreH24 : (array_graph n m orig_u orig_v orig_w g )) (PreH25 : (KruskalEnv g )) (PreH26 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order )) (PreH27 : (kruskal_scan_state g edge_order i chosen s )) (PreH28 : (kruskal_scan_phase g s chosen )) (PreH29 : (union_find_connectivity_matches_state g s repr_of )) (PreH30 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s )) (PreH31 : ((@safeExec St unit) (kruskal_state_is (s)) (KruskalProg (g)) X )),
+  (IntArray.seg out_w 0 (chosen + 1 ) ((@app Z) (l_out_w) (((@cons Z) (edge_w) ((@nil Z))))) )
+  **  (IntArray.undef_seg out_w (chosen + 1 ) (n - 1 ) )
+  **  (IntArray.seg out_v 0 (chosen + 1 ) ((@app Z) (l_out_v) (((@cons Z) (edge_v) ((@nil Z))))) )
+  **  (IntArray.undef_seg out_v (chosen + 1 ) (n - 1 ) )
+  **  (IntArray.seg out_u 0 (chosen + 1 ) ((@app Z) (l_out_u) (((@cons Z) (edge_u) ((@nil Z))))) )
+  **  (IntArray.undef_seg out_u (chosen + 1 ) (n - 1 ) )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "chosen" ) )) # Int  |-> chosen)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "edge_u" ) )) # Int  |-> edge_u)
+  **  ((( &( "edge_v" ) )) # Int  |-> edge_v)
+  **  ((( &( "edge_w" ) )) # Int  |-> edge_w)
+  **  ((( &( "root_u" ) )) # Int  |-> root_u)
+  **  ((( &( "root_v" ) )) # Int  |-> root_v)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "w" ) )) # Ptr  |-> w)
+  **  ((( &( "uf" ) )) # Ptr  |-> uf)
+  **  (UF uf n repr_of )
+  **  (IntArray.full u m l_u )
+  **  (IntArray.full v m l_v )
+  **  (IntArray.full w m l_w )
+  **  ((( &( "out_u" ) )) # Ptr  |-> out_u)
+  **  ((( &( "out_v" ) )) # Ptr  |-> out_v)
+  **  ((( &( "out_w" ) )) # Ptr  |-> out_w)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition kruskal_safety_wit_13 :=
 forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (g: G) (X: (unit -> (St -> Prop))) (u: Z) (v: Z) (w: Z) (n: Z) (m: Z) (l_u: (@list Z)) (l_v: (@list Z)) (l_w: (@list Z)) (edge_order: (@list Z)) (l_out_u: (@list Z)) (l_out_v: (@list Z)) (l_out_w: (@list Z)) (s_after: St) (repr_of_after: (Z -> Z)) (i: Z) (chosen: Z) (edge_u: Z) (edge_v: Z) (edge_w: Z) (root_u: Z) (root_v: Z) (uf: Z) (out_u: Z) (out_v: Z) (out_w: Z)  (PreH1 : (0 <= i)) (PreH2 : (i < m)) (PreH3 : (0 <= chosen)) (PreH4 : (chosen <= (n - 1 ))) (PreH5 : (edge_u = (Znth i l_u 0))) (PreH6 : (edge_v = (Znth i l_v 0))) (PreH7 : (edge_w = (Znth i l_w 0))) (PreH8 : (0 <= edge_u)) (PreH9 : (edge_u < n)) (PreH10 : (0 <= edge_v)) (PreH11 : (edge_v < n)) (PreH12 : (0 <= root_u)) (PreH13 : (root_u < n)) (PreH14 : (0 <= root_v)) (PreH15 : (root_v < n)) (PreH16 : (2 <= n)) (PreH17 : (n < INT_MAX)) (PreH18 : (1 <= m)) (PreH19 : (m < INT_MAX)) (PreH20 : (array_graph n m orig_u orig_v orig_w g )) (PreH21 : (KruskalEnv g )) (PreH22 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order )) (PreH23 : (kruskal_scan_state g edge_order (i + 1 ) chosen s_after )) (PreH24 : (kruskal_scan_phase g s_after chosen )) (PreH25 : (union_find_connectivity_matches_state g s_after repr_of_after )) (PreH26 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s_after )) (PreH27 : ((@safeExec St unit) (kruskal_state_is (s_after)) (KruskalProg (g)) X )),
   ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "m" ) )) # Int  |-> m)
@@ -2024,6 +2510,34 @@ forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (g: G) (X: (u
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition kruskal_safety_wit_14 :=
+forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (g: G) (X: (unit -> (St -> Prop))) (u: Z) (v: Z) (w: Z) (n: Z) (m: Z) (l_u: (@list Z)) (l_v: (@list Z)) (l_w: (@list Z)) (edge_order: (@list Z)) (l_out_u: (@list Z)) (l_out_v: (@list Z)) (l_out_w: (@list Z)) (s_after: St) (repr_of_after: (Z -> Z)) (i: Z) (chosen: Z) (edge_u: Z) (edge_v: Z) (edge_w: Z) (root_u: Z) (root_v: Z) (uf: Z) (out_u: Z) (out_v: Z) (out_w: Z)  (PreH1 : (0 <= i)) (PreH2 : (i < m)) (PreH3 : (0 <= chosen)) (PreH4 : (chosen <= (n - 1 ))) (PreH5 : (edge_u = (Znth i l_u 0))) (PreH6 : (edge_v = (Znth i l_v 0))) (PreH7 : (edge_w = (Znth i l_w 0))) (PreH8 : (0 <= edge_u)) (PreH9 : (edge_u < n)) (PreH10 : (0 <= edge_v)) (PreH11 : (edge_v < n)) (PreH12 : (0 <= root_u)) (PreH13 : (root_u < n)) (PreH14 : (0 <= root_v)) (PreH15 : (root_v < n)) (PreH16 : (2 <= n)) (PreH17 : (n < INT_MAX)) (PreH18 : (1 <= m)) (PreH19 : (m < INT_MAX)) (PreH20 : (array_graph n m orig_u orig_v orig_w g )) (PreH21 : (KruskalEnv g )) (PreH22 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order )) (PreH23 : (kruskal_scan_state g edge_order (i + 1 ) chosen s_after )) (PreH24 : (kruskal_scan_phase g s_after chosen )) (PreH25 : (union_find_connectivity_matches_state g s_after repr_of_after )) (PreH26 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s_after )) (PreH27 : ((@safeExec St unit) (kruskal_state_is (s_after)) (KruskalProg (g)) X )),
+  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "chosen" ) )) # Int  |-> chosen)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "u" ) )) # Ptr  |-> u)
+  **  ((( &( "v" ) )) # Ptr  |-> v)
+  **  ((( &( "w" ) )) # Ptr  |-> w)
+  **  ((( &( "uf" ) )) # Ptr  |-> uf)
+  **  (UF uf n repr_of_after )
+  **  (IntArray.full u m l_u )
+  **  (IntArray.full v m l_v )
+  **  (IntArray.full w m l_w )
+  **  ((( &( "out_u" ) )) # Ptr  |-> out_u)
+  **  (IntArray.seg out_u 0 chosen l_out_u )
+  **  (IntArray.undef_seg out_u chosen (n - 1 ) )
+  **  ((( &( "out_v" ) )) # Ptr  |-> out_v)
+  **  (IntArray.seg out_v 0 chosen l_out_v )
+  **  (IntArray.undef_seg out_v chosen (n - 1 ) )
+  **  ((( &( "out_w" ) )) # Ptr  |-> out_w)
+  **  (IntArray.seg out_w 0 chosen l_out_w )
+  **  (IntArray.undef_seg out_w chosen (n - 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition kruskal_entail_wit_1 :=
@@ -3664,7 +4178,7 @@ forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (g: G) (X: (u
 (* Shallow FunAssertion specs for kruskal. *)
 Definition kruskal_sig : FuncSig := ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype.
 
-Definition kruskal_low_level_spec : Spec kruskal_sig :=
+Definition kruskal_low_level_spec : naive_C_Rules.Spec kruskal_sig :=
   fun F =>
 ALL (orig_u: (@list Z)),
 ALL (orig_v: (@list Z)),
@@ -3672,7 +4186,7 @@ ALL (orig_w: (@list Z)),
 ALL (g: G),
 ALL (X: (unit -> (St -> Prop))),
 HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
-  (fun '(u, (v, (w, (n, m)))) =>
+  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) =>
   (“ (2 <= n) ”
   &&  “ (n < INT_MAX) ”
   &&  “ (1 <= m) ”
@@ -3684,7 +4198,7 @@ HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
   &&  (IntArray.full u m orig_u )
   **  (IntArray.full v m orig_v )
   **  (IntArray.full w m orig_w )))
-  (fun '(u, (v, (w, (n, m)))) retval =>
+  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) retval =>
   (EX (l_u: (@list Z))  (l_v: (@list Z))  (l_w: (@list Z))  (edge_order: (@list Z))  (lru: (@list Z))  (lrv: (@list Z))  (lrw: (@list Z))  (rg: G)  (retval_ru: Z)  (retval_rv: Z)  (retval_rw: Z) ,
   “ ((@safeExec St unit) (kruskal_state_graph_matches (rg)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X ) ”
   &&  “ (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order ) ”
@@ -3701,14 +4215,14 @@ HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
   **  (IntArray.full retval_rw (n - 1 ) lrw )))
   F.
 
-Definition kruskal_high_level_spec : Spec kruskal_sig :=
+Definition kruskal_high_level_spec : naive_C_Rules.Spec kruskal_sig :=
   fun F =>
 ALL (orig_u: (@list Z)),
 ALL (orig_v: (@list Z)),
 ALL (orig_w: (@list Z)),
 ALL (g: G),
 HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
-  (fun '(u, (v, (w, (n, m)))) =>
+  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) =>
   (“ (2 <= n) ”
   &&  “ (n < INT_MAX) ”
   &&  “ (1 <= m) ”
@@ -3719,7 +4233,7 @@ HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
   &&  (IntArray.full u m orig_u )
   **  (IntArray.full v m orig_v )
   **  (IntArray.full w m orig_w )))
-  (fun '(u, (v, (w, (n, m)))) retval =>
+  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) retval =>
   (EX (l_u: (@list Z))  (l_v: (@list Z))  (l_w: (@list Z))  (edge_order: (@list Z))  (lru: (@list Z))  (lrv: (@list Z))  (lrw: (@list Z))  (rg: G)  (retval_ru: Z)  (retval_rv: Z)  (retval_rw: Z) ,
   “ (return_is_mst g rg ) ”
   &&  “ (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order ) ”
@@ -3819,6 +4333,9 @@ Axiom proof_of_swap_edge_partial_solve_wit_6 : swap_edge_partial_solve_wit_6.
 Axiom proof_of_partitionByWeight_safety_wit_1 : partitionByWeight_safety_wit_1.
 Axiom proof_of_partitionByWeight_safety_wit_2 : partitionByWeight_safety_wit_2.
 Axiom proof_of_partitionByWeight_safety_wit_3 : partitionByWeight_safety_wit_3.
+Axiom proof_of_partitionByWeight_safety_wit_4 : partitionByWeight_safety_wit_4.
+Axiom proof_of_partitionByWeight_safety_wit_5 : partitionByWeight_safety_wit_5.
+Axiom proof_of_partitionByWeight_safety_wit_6 : partitionByWeight_safety_wit_6.
 Axiom proof_of_partitionByWeight_entail_wit_1 : partitionByWeight_entail_wit_1.
 Axiom proof_of_partitionByWeight_entail_wit_2_1 : partitionByWeight_entail_wit_2_1.
 Axiom proof_of_partitionByWeight_entail_wit_2_2 : partitionByWeight_entail_wit_2_2.
@@ -3857,6 +4374,8 @@ Axiom proof_of_kruskal_safety_wit_9 : kruskal_safety_wit_9.
 Axiom proof_of_kruskal_safety_wit_10 : kruskal_safety_wit_10.
 Axiom proof_of_kruskal_safety_wit_11 : kruskal_safety_wit_11.
 Axiom proof_of_kruskal_safety_wit_12 : kruskal_safety_wit_12.
+Axiom proof_of_kruskal_safety_wit_13 : kruskal_safety_wit_13.
+Axiom proof_of_kruskal_safety_wit_14 : kruskal_safety_wit_14.
 Axiom proof_of_kruskal_entail_wit_1 : kruskal_entail_wit_1.
 Axiom proof_of_kruskal_entail_wit_2 : kruskal_entail_wit_2.
 Axiom proof_of_kruskal_entail_wit_3 : kruskal_entail_wit_3.

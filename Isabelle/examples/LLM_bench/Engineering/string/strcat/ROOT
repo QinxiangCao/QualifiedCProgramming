@@ -1,0 +1,4 @@
+session QCP_strcat = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "Strategy_string"
+  theories strcat_goal strcat_proof_auto strcat_proof_manual strcat_goal_check

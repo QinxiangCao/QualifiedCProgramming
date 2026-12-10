@@ -1,0 +1,4 @@
+session QCP_P040_81A_plug_in = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  sessions "SumLib" "MaxMinLib" "AUXLib" "HOL"
+  theories P040_81A_plug_in_goal P040_81A_plug_in_proof_auto P040_81A_plug_in_proof_manual P040_81A_plug_in_goal_check

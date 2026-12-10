@@ -3,6 +3,118 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P061_2042C_competitive_fishing_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i8; i32; i64], i32)%ctype :=
+  fun F =>
+ALL (f: (@list Z)),
+HoareFun ([ * i8; i32; i64], i32)%ctype
+  (fun '((_ as s), ((_ as n), (_ as k))) =>
+  (“ (2 <= ((@Zlength Z) (f))) ”
+  &&  “ (((@Zlength Z) (f)) <= 200000) ”
+  &&  “ (1 <= k) ”
+  &&  “ (k <= 1000000000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (f)))) -> (((Znth i f 0) = 48) \/ ((Znth i f 0) = 49))) ”
+  &&  “ (n = ((@Zlength Z) (f))) ”
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (f) (((@cons Z) (0) ((@nil Z))))) )))
+  (fun '((_ as s), ((_ as n), (_ as k))) retval =>
+  (“ (Spec k f retval ) ”
+  &&  (CharArray.full s (n + 1 ) ((@app Z) (f) (((@cons Z) (0) ((@nil Z))))) )))
+  F.
+End solver.
+Module free.
+Definition free_int : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  ((IntArray.full ptr ((@Zlength Z) (values)) values )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+End free.
+Module qsort.
+Definition default : naive_C_Rules.Spec ([ * i32; u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype :=
+  fun F =>
+ALL (contents: (@list Z)),
+HoareFun ([ * i32; u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype
+  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) =>
+  (“ (nmemb = ((@Zlength Z) (contents))) ”
+  &&  “ (size = sizeof(INT)) ”
+  &&  (IntArray.full base nmemb contents )))
+  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) (_ : unit) =>
+  (EX (sorted: (@list Z)) ,
+  “ (Permutation contents sorted ) ”
+  &&  “ (decreasing sorted ) ”
+  &&  “ (((@Zlength Z) (sorted)) = nmemb) ”
+  &&  (IntArray.full base nmemb sorted )))
+  F.
+End qsort.
+Module malloc.
+Definition malloc_int : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 <= cap) ”
+  &&  “ (size = (cap * sizeof(INT) )) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.undef_full retval cap )))
+  F.
+End malloc.
+Module cmp_desc.
+Definition default : naive_C_Rules.Spec ([ * void;  * void], i32)%ctype :=
+  fun F =>
+ALL (va: Z),
+ALL (vb: Z),
+HoareFun ([ * void;  * void], i32)%ctype
+  (fun '((_ as x), (_ as y)) =>
+  (((x) # Int  |-> va)
+  **  ((y) # Int  |-> vb)))
+  (fun '((_ as x), (_ as y)) retval =>
+(orp
+  (“ (vb = va) ”
+  &&  “ (retval = 0) ”
+  &&  ((x) # Int  |-> va)
+  **  ((y) # Int  |-> vb))
+(orp
+  (“ (vb < va) ”
+  &&  “ (retval = (-1)) ”
+  &&  ((x) # Int  |-> va)
+  **  ((y) # Int  |-> vb))
+  (“ (vb > va) ”
+  &&  “ (retval = 1) ”
+  &&  ((x) # Int  |-> va)
+  **  ((y) # Int  |-> vb)))))
+  F.
+End cmp_desc.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module free.
+Definition free_int : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_int.
+End free.
+Module qsort.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "qsort" ) ) Specs.qsort.default.
+End qsort.
+Module malloc.
+Definition malloc_int : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_int.
+End malloc.
+Module cmp_desc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "cmp_desc" ) ) Specs.cmp_desc.default.
+End cmp_desc.
+End FnPtrSpec.
+
 (*----- Function cmp_desc -----*)
 
 Definition cmp_desc_safety_wit_1 :=
@@ -393,6 +505,23 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (built_gains: (@list Z)) (i: Z) (sum:
 .
 
 Definition solver_safety_wit_21 :=
+forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (built_gains: (@list Z)) (i: Z) (sum: Z) (gain: Z)  (PreH1 : ((Znth i ((@app Z) (f) (((@cons Z) (0) ((@nil Z))))) 0) = 49)) (PreH2 : (i >= 0)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 1000000000)) (PreH7 : (((@Zlength Z) (f)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH9 : ((-1) <= i)) (PreH10 : (i <= (n - 2 ))) (PreH11 : ((-n) <= sum)) (PreH12 : (sum <= n)) (PreH13 : (((@Zlength Z) (built_gains)) = ((n - i ) - 2 ))) (PreH14 : (GainBuildState f (i + 1 ) built_gains sum )),
+  (CharArray.full s (n + 1 ) ((@app Z) (f) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg gain 0 i )
+  **  (((gain + (i * sizeof(INT)))) # Int  |-> sum)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
+  **  ((( &( "gain" ) )) # Ptr  |-> gain)
+  **  (IntArray.seg gain (i + 1 ) (n - 1 ) built_gains )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_22 :=
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (built_gains: (@list Z)) (i: Z) (sum: Z) (gain: Z)  (PreH1 : ((Znth i ((@app Z) (f) (((@cons Z) (0) ((@nil Z))))) 0) <> 49)) (PreH2 : (i >= 0)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 1000000000)) (PreH7 : (((@Zlength Z) (f)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH9 : ((-1) <= i)) (PreH10 : (i <= (n - 2 ))) (PreH11 : ((-n) <= sum)) (PreH12 : (sum <= n)) (PreH13 : (((@Zlength Z) (built_gains)) = ((n - i ) - 2 ))) (PreH14 : (GainBuildState f (i + 1 ) built_gains sum )),
   (CharArray.full s (n + 1 ) ((@app Z) (f) (((@cons Z) (0) ((@nil Z))))) )
   **  (IntArray.undef_seg gain 0 i )
@@ -409,7 +538,24 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (built_gains: (@list Z)) (i: Z) (sum:
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_23 :=
+forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (built_gains: (@list Z)) (i: Z) (sum: Z) (gain: Z)  (PreH1 : ((Znth i ((@app Z) (f) (((@cons Z) (0) ((@nil Z))))) 0) <> 49)) (PreH2 : (i >= 0)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 1000000000)) (PreH7 : (((@Zlength Z) (f)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH9 : ((-1) <= i)) (PreH10 : (i <= (n - 2 ))) (PreH11 : ((-n) <= sum)) (PreH12 : (sum <= n)) (PreH13 : (((@Zlength Z) (built_gains)) = ((n - i ) - 2 ))) (PreH14 : (GainBuildState f (i + 1 ) built_gains sum )),
+  (CharArray.full s (n + 1 ) ((@app Z) (f) (((@cons Z) (0) ((@nil Z))))) )
+  **  (IntArray.undef_seg gain 0 i )
+  **  (((gain + (i * sizeof(INT)))) # Int  |-> sum)
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> (sum + (-1) ))
+  **  ((( &( "gain" ) )) # Ptr  |-> gain)
+  **  (IntArray.seg gain (i + 1 ) (n - 1 ) built_gains )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_24 :=
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (canonical_gains: (@list Z)) (sum: Z) (gain: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= k)) (PreH4 : (k <= 1000000000)) (PreH5 : (((@Zlength Z) (f)) = n)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH7 : (((@Zlength Z) (canonical_gains)) = (n - 1 ))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j canonical_gains 0)) /\ ((Znth j canonical_gains 0) <= n)))) (PreH9 : ((-n) <= sum)) (PreH10 : (sum <= n)) (PreH11 : (GainBuildState f 0 canonical_gains sum )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -423,7 +569,7 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (canonical_gains: (@list Z)) (sum: Z)
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_25 :=
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (canonical_gains: (@list Z)) (sum: Z) (gain: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= k)) (PreH4 : (k <= 1000000000)) (PreH5 : (((@Zlength Z) (f)) = n)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH7 : (((@Zlength Z) (canonical_gains)) = (n - 1 ))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j canonical_gains 0)) /\ ((Znth j canonical_gains 0) <= n)))) (PreH9 : ((-n) <= sum)) (PreH10 : (sum <= n)) (PreH11 : (GainBuildState f 0 canonical_gains sum )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -437,7 +583,7 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (canonical_gains: (@list Z)) (sum: Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_26 :=
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (sum: Z) (gain: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= k)) (PreH4 : (k <= 1000000000)) (PreH5 : (((@Zlength Z) (f)) = n)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH7 : (((@Zlength Z) (sorted_gains)) = (n - 1 ))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j sorted_gains 0)) /\ ((Znth j sorted_gains 0) <= n)))) (PreH9 : ((-n) <= sum)) (PreH10 : (sum <= n)) (PreH11 : (PreparedGains f sorted_gains )),
   ((( &( "cur" ) )) # Int64  |->_)
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -452,7 +598,7 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (sum: Z) (g
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_27 :=
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (sum: Z) (gain: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= k)) (PreH4 : (k <= 1000000000)) (PreH5 : (((@Zlength Z) (f)) = n)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH7 : (((@Zlength Z) (sorted_gains)) = (n - 1 ))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j sorted_gains 0)) /\ ((Znth j sorted_gains 0) <= n)))) (PreH9 : ((-n) <= sum)) (PreH10 : (sum <= n)) (PreH11 : (PreparedGains f sorted_gains )),
   ((( &( "ans" ) )) # Int  |->_)
   **  ((( &( "cur" ) )) # Int64  |-> 0)
@@ -467,7 +613,7 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (sum: Z) (g
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_28 :=
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (sum: Z) (gain: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= k)) (PreH4 : (k <= 1000000000)) (PreH5 : (((@Zlength Z) (f)) = n)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH7 : (((@Zlength Z) (sorted_gains)) = (n - 1 ))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j sorted_gains 0)) /\ ((Znth j sorted_gains 0) <= n)))) (PreH9 : ((-n) <= sum)) (PreH10 : (sum <= n)) (PreH11 : (PreparedGains f sorted_gains )),
   ((( &( "ans" ) )) # Int  |->_)
   **  ((( &( "cur" ) )) # Int64  |-> 0)
@@ -483,7 +629,7 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (sum: Z) (g
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_29 :=
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (sum: Z) (gain: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= k)) (PreH4 : (k <= 1000000000)) (PreH5 : (((@Zlength Z) (f)) = n)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH7 : (((@Zlength Z) (sorted_gains)) = (n - 1 ))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j sorted_gains 0)) /\ ((Znth j sorted_gains 0) <= n)))) (PreH9 : ((-n) <= sum)) (PreH10 : (sum <= n)) (PreH11 : (PreparedGains f sorted_gains )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "ans" ) )) # Int  |-> (-1))
@@ -500,7 +646,7 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (sum: Z) (g
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_30 :=
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (i: Z) (ans: Z) (sum: Z) (cur: Z) (gain: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= k)) (PreH4 : (k <= 1000000000)) (PreH5 : (((@Zlength Z) (f)) = n)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH7 : (0 <= i)) (PreH8 : (i <= (n - 1 ))) (PreH9 : (ans = (-1))) (PreH10 : ((-n) <= sum)) (PreH11 : (sum <= n)) (PreH12 : ((-40000000000) <= cur)) (PreH13 : (cur <= 40000000000)) (PreH14 : (((@Zlength Z) (sorted_gains)) = (n - 1 ))) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j sorted_gains 0)) /\ ((Znth j sorted_gains 0) <= n)))) (PreH16 : (PreparedGains f sorted_gains )) (PreH17 : (GainSearchState k sorted_gains i cur )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -517,7 +663,7 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (i: Z) (ans
   &&  “ ((INT_MIN) <= (n - 1 )) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_31 :=
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (i: Z) (ans: Z) (sum: Z) (cur: Z) (gain: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= k)) (PreH4 : (k <= 1000000000)) (PreH5 : (((@Zlength Z) (f)) = n)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH7 : (0 <= i)) (PreH8 : (i <= (n - 1 ))) (PreH9 : (ans = (-1))) (PreH10 : ((-n) <= sum)) (PreH11 : (sum <= n)) (PreH12 : ((-40000000000) <= cur)) (PreH13 : (cur <= 40000000000)) (PreH14 : (((@Zlength Z) (sorted_gains)) = (n - 1 ))) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j sorted_gains 0)) /\ ((Znth j sorted_gains 0) <= n)))) (PreH16 : (PreparedGains f sorted_gains )) (PreH17 : (GainSearchState k sorted_gains i cur )),
   ((( &( "s" ) )) # Ptr  |-> s)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -534,7 +680,7 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (i: Z) (ans
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_32 :=
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (i: Z) (ans: Z) (sum: Z) (cur: Z) (gain: Z)  (PreH1 : (i < (n - 1 ))) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (((@Zlength Z) (f)) = n)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH8 : (0 <= i)) (PreH9 : (i <= (n - 1 ))) (PreH10 : (ans = (-1))) (PreH11 : ((-n) <= sum)) (PreH12 : (sum <= n)) (PreH13 : ((-40000000000) <= cur)) (PreH14 : (cur <= 40000000000)) (PreH15 : (((@Zlength Z) (sorted_gains)) = (n - 1 ))) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j sorted_gains 0)) /\ ((Znth j sorted_gains 0) <= n)))) (PreH17 : (PreparedGains f sorted_gains )) (PreH18 : (GainSearchState k sorted_gains i cur )),
   (IntArray.full gain (n - 1 ) sorted_gains )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -551,7 +697,7 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (i: Z) (ans
   &&  “ ((INT64_MIN) <= (cur + (Znth i sorted_gains 0) )) ”
 .
 
-Definition solver_safety_wit_31 :=
+Definition solver_safety_wit_33 :=
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (i: Z) (ans: Z) (sum: Z) (cur: Z) (gain: Z)  (PreH1 : ((cur + (Znth i sorted_gains 0) ) >= k)) (PreH2 : (i < (n - 1 ))) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 1000000000)) (PreH7 : (((@Zlength Z) (f)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i <= (n - 1 ))) (PreH11 : (ans = (-1))) (PreH12 : ((-n) <= sum)) (PreH13 : (sum <= n)) (PreH14 : ((-40000000000) <= cur)) (PreH15 : (cur <= 40000000000)) (PreH16 : (((@Zlength Z) (sorted_gains)) = (n - 1 ))) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j sorted_gains 0)) /\ ((Znth j sorted_gains 0) <= n)))) (PreH18 : (PreparedGains f sorted_gains )) (PreH19 : (GainSearchState k sorted_gains i cur )),
   (IntArray.full gain (n - 1 ) sorted_gains )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -568,7 +714,7 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (i: Z) (ans
   &&  “ ((INT_MIN) <= (i + 2 )) ”
 .
 
-Definition solver_safety_wit_32 :=
+Definition solver_safety_wit_34 :=
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (i: Z) (ans: Z) (sum: Z) (cur: Z) (gain: Z)  (PreH1 : ((cur + (Znth i sorted_gains 0) ) >= k)) (PreH2 : (i < (n - 1 ))) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 1000000000)) (PreH7 : (((@Zlength Z) (f)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i <= (n - 1 ))) (PreH11 : (ans = (-1))) (PreH12 : ((-n) <= sum)) (PreH13 : (sum <= n)) (PreH14 : ((-40000000000) <= cur)) (PreH15 : (cur <= 40000000000)) (PreH16 : (((@Zlength Z) (sorted_gains)) = (n - 1 ))) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j sorted_gains 0)) /\ ((Znth j sorted_gains 0) <= n)))) (PreH18 : (PreparedGains f sorted_gains )) (PreH19 : (GainSearchState k sorted_gains i cur )),
   (IntArray.full gain (n - 1 ) sorted_gains )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -585,7 +731,7 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (i: Z) (ans
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_33 :=
+Definition solver_safety_wit_35 :=
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (i: Z) (ans: Z) (sum: Z) (cur: Z) (gain: Z)  (PreH1 : ((cur + (Znth i sorted_gains 0) ) < k)) (PreH2 : (i < (n - 1 ))) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 1000000000)) (PreH7 : (((@Zlength Z) (f)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i <= (n - 1 ))) (PreH11 : (ans = (-1))) (PreH12 : ((-n) <= sum)) (PreH13 : (sum <= n)) (PreH14 : ((-40000000000) <= cur)) (PreH15 : (cur <= 40000000000)) (PreH16 : (((@Zlength Z) (sorted_gains)) = (n - 1 ))) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j sorted_gains 0)) /\ ((Znth j sorted_gains 0) <= n)))) (PreH18 : (PreparedGains f sorted_gains )) (PreH19 : (GainSearchState k sorted_gains i cur )),
   (IntArray.full gain (n - 1 ) sorted_gains )
   **  ((( &( "s" ) )) # Ptr  |-> s)
@@ -600,6 +746,23 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (i: Z) (ans
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_36 :=
+forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (sorted_gains: (@list Z)) (i: Z) (ans: Z) (sum: Z) (cur: Z) (gain: Z)  (PreH1 : ((cur + (Znth i sorted_gains 0) ) < k)) (PreH2 : (i < (n - 1 ))) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= k)) (PreH6 : (k <= 1000000000)) (PreH7 : (((@Zlength Z) (f)) = n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH9 : (0 <= i)) (PreH10 : (i <= (n - 1 ))) (PreH11 : (ans = (-1))) (PreH12 : ((-n) <= sum)) (PreH13 : (sum <= n)) (PreH14 : ((-40000000000) <= cur)) (PreH15 : (cur <= 40000000000)) (PreH16 : (((@Zlength Z) (sorted_gains)) = (n - 1 ))) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j sorted_gains 0)) /\ ((Znth j sorted_gains 0) <= n)))) (PreH18 : (PreparedGains f sorted_gains )) (PreH19 : (GainSearchState k sorted_gains i cur )),
+  (IntArray.full gain (n - 1 ) sorted_gains )
+  **  ((( &( "s" ) )) # Ptr  |-> s)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ans" ) )) # Int  |-> ans)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "cur" ) )) # Int64  |-> (cur + (Znth i sorted_gains 0) ))
+  **  (CharArray.full s (n + 1 ) ((@app Z) (f) (((@cons Z) (0) ((@nil Z))))) )
+  **  ((( &( "gain" ) )) # Ptr  |-> gain)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1_1 :=
@@ -826,8 +989,10 @@ forall (f: (@list Z)) (n: Z) (k: Z) (built_gains: (@list Z)) (i: Z) (sum: Z) (ga
 Definition solver_entail_wit_4 :=
 (
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (canonical_gains: (@list Z)) (sum: Z) (gain: Z) (sorted: (@list Z))  (PreH1 : (Permutation canonical_gains sorted )) (PreH2 : (decreasing sorted )) (PreH3 : (((@Zlength Z) (sorted)) = (n - 1 ))) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 1000000000)) (PreH8 : (((@Zlength Z) (f)) = n)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH10 : (((@Zlength Z) (canonical_gains)) = (n - 1 ))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j canonical_gains 0)) /\ ((Znth j canonical_gains 0) <= n)))) (PreH12 : ((-n) <= sum)) (PreH13 : (sum <= n)) (PreH14 : (GainBuildState f 0 canonical_gains sum )),
-  (IntArray.full gain (n - 1 ) sorted )
+(  (IntArray.full gain (n - 1 ) sorted )
   **  (CharArray.full s (n + 1 ) ((@app Z) (f) (((@cons Z) (0) ((@nil Z))))) )
+&&
+(FnPtrSpec.cmp_desc.default))
 |--
   EX (sorted_gains: (@list Z)) ,
   “ (2 <= n) ”
@@ -846,7 +1011,9 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (canonical_gains: (@list Z)) (sum: Z)
 ) \/
 (
 forall (f: (@list Z)) (n: Z) (k: Z) (canonical_gains: (@list Z)) (sum: Z) (sorted: (@list Z))  (PreH1 : (Permutation canonical_gains sorted )) (PreH2 : (decreasing sorted )) (PreH3 : (((@Zlength Z) (sorted)) = (n - 1 ))) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 1000000000)) (PreH8 : (((@Zlength Z) (f)) = n)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH10 : (((@Zlength Z) (canonical_gains)) = (n - 1 ))) (PreH11 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j canonical_gains 0)) /\ ((Znth j canonical_gains 0) <= n)))) (PreH12 : ((-n) <= sum)) (PreH13 : (sum <= n)) (PreH14 : (GainBuildState f 0 canonical_gains sum )),
-  TT && emp 
+(  TT && emp 
+&&
+(FnPtrSpec.cmp_desc.default))
 |--
   “ (PreparedGains f sorted ) ”
   &&  “ forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j sorted 0)) /\ ((Znth j sorted 0) <= n))) ”
@@ -1143,10 +1310,12 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (built_gains: (@list Z)) (i: Z) (sum:
 
 Definition solver_partial_solve_wit_5 :=
 forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (canonical_gains: (@list Z)) (sum: Z) (gain: Z)  (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= k)) (PreH4 : (k <= 1000000000)) (PreH5 : (((@Zlength Z) (f)) = n)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < n)) -> (((Znth j f 0) = 48) \/ ((Znth j f 0) = 49)))) (PreH7 : (((@Zlength Z) (canonical_gains)) = (n - 1 ))) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < (n - 1 ))) -> (((-n) <= (Znth j canonical_gains 0)) /\ ((Znth j canonical_gains 0) <= n)))) (PreH9 : ((-n) <= sum)) (PreH10 : (sum <= n)) (PreH11 : (GainBuildState f 0 canonical_gains sum )),
-  (CharArray.full s (n + 1 ) ((@app Z) (f) (((@cons Z) (0) ((@nil Z))))) )
+(  (CharArray.full s (n + 1 ) ((@app Z) (f) (((@cons Z) (0) ((@nil Z))))) )
   **  (IntArray.full gain (n - 1 ) canonical_gains )
+&&
+(FnPtrSpec.cmp_desc.default))
 |--
-  “ ((n - 1 ) = ((@Zlength Z) (canonical_gains))) ”
+(  “ ((n - 1 ) = ((@Zlength Z) (canonical_gains))) ”
   &&  “ (sizeof(INT) = sizeof(INT)) ”
   &&  “ (2 <= n) ”
   &&  “ (n <= 200000) ”
@@ -1161,6 +1330,8 @@ forall (f: (@list Z)) (s: Z) (n: Z) (k: Z) (canonical_gains: (@list Z)) (sum: Z)
   &&  “ (GainBuildState f 0 canonical_gains sum ) ”
   &&  (IntArray.full gain (n - 1 ) canonical_gains )
   **  (CharArray.full s (n + 1 ) ((@app Z) (f) (((@cons Z) (0) ((@nil Z))))) )
+&&
+(FnPtrSpec.cmp_desc.default))
 .
 
 Definition solver_partial_solve_wit_6 :=
@@ -1259,6 +1430,9 @@ Axiom proof_of_solver_safety_wit_30 : solver_safety_wit_30.
 Axiom proof_of_solver_safety_wit_31 : solver_safety_wit_31.
 Axiom proof_of_solver_safety_wit_32 : solver_safety_wit_32.
 Axiom proof_of_solver_safety_wit_33 : solver_safety_wit_33.
+Axiom proof_of_solver_safety_wit_34 : solver_safety_wit_34.
+Axiom proof_of_solver_safety_wit_35 : solver_safety_wit_35.
+Axiom proof_of_solver_safety_wit_36 : solver_safety_wit_36.
 Axiom proof_of_solver_entail_wit_1_1 : solver_entail_wit_1_1.
 Axiom proof_of_solver_entail_wit_1_2 : solver_entail_wit_1_2.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.

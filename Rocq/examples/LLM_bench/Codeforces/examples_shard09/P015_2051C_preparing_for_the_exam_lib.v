@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -45,8 +43,7 @@ Definition ResultStringBridge (out bytes : list Z) : Prop :=
   Forall2 ResultDigitByte out (sublist 0 (Zlength out) bytes) /\
   Znth (Zlength out) bytes 0 = 0.
 
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
+From Stdlib Require Import ZArith List.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Local Open Scope Z_scope.
@@ -82,7 +79,7 @@ Definition ResultPrefix
   Spec n (sublist 0 upto missing) known out /\
   Forall2 ResultDigitByte out bytes.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma unknown_prefix_summary_unknown_step__prefix_scan :
   forall (n : Z) (known : Z -> Prop) (q unknown only : Z),
     1 <= q <= n ->

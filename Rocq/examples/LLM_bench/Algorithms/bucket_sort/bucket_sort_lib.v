@@ -1,7 +1,7 @@
-From Coq Require Import ZArith List.
+From Stdlib Require Import ZArith List.
 Import ListNotations.
 Local Open Scope Z_scope.
-From Coq Require Import Sorting.Permutation.
+From Stdlib Require Import Permutation.
 From AUXLib Require Import ListLib.
 From MaxMinLib Require Import MaxMin.
 Require Import SetsClass.SetsClass.
@@ -128,12 +128,11 @@ Definition RadixCopyPrefix
       copied <= index < Zlength source ->
       Znth index working 0 = Znth index source 0).
 
-From Coq Require Import Lia.
-Require Import Coq.ZArith.Zquot.
+From Stdlib Require Import Lia Zquot.
 
 (** Group-local mathematical support for the reverse stable-placement loop. *)
-Require Import Coq.Sorting.Sorted Coq.micromega.Lia Coq.micromega.Psatz.
-From Coq Require Import Lia Zquot.
+From Stdlib Require Import Sorted Lia Psatz.
+From Stdlib Require Import Lia Zquot.
 Lemma prefix_maximum_extend_greater__maximum_pass_entry :
   forall values hi maximum,
     0 <= hi ->

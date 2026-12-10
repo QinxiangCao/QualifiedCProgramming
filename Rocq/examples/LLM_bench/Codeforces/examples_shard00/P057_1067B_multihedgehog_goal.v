@@ -3,6 +3,176 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32; i64;  * i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (_ : Inhabited (Z * Z)),
+ALL (nv: Z),
+ALL (edges: (@list (Z * Z))),
+ALL (eu_data: (@list Z)),
+ALL (ev_data: (@list Z)),
+ALL (n_before: Z),
+ALL (head_before: Z),
+ALL (to_before: Z),
+ALL (next_before: Z),
+ALL (deg_before: Z),
+HoareFun ([i32; i64;  * i32;  * i32], i32)%ctype
+  (fun '((_ as nn), ((_ as k), ((_ as eu), (_ as ev)))) =>
+  (“ (1 <= nv) ”
+  &&  “ (nv <= 100000) ”
+  &&  “ (1 <= k) ”
+  &&  “ (k <= 1000000000) ”
+  &&  “ (((@Zlength (Z * Z)) (edges)) = (nv - 1 )) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (Z * Z)) (edges)))) -> ((((1 <= ((@fst Z Z) ((Znth i edges inhabitant)))) /\ (((@fst Z Z) ((Znth i edges inhabitant))) <= nv)) /\ (1 <= ((@snd Z Z) ((Znth i edges inhabitant))))) /\ (((@snd Z Z) ((Znth i edges inhabitant))) <= nv))) ”
+  &&  “ (Pre nv k edges ) ”
+  &&  “ (nn = nv) ”
+  &&  “ (((@Zlength Z) (eu_data)) = ((@Zlength (Z * Z)) (edges))) ”
+  &&  “ (((@Zlength Z) (ev_data)) = ((@Zlength (Z * Z)) (edges))) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (Z * Z)) (edges)))) -> (((Znth i eu_data 0) = (((@fst Z Z) ((Znth i edges inhabitant))) - 1 )) /\ ((Znth i ev_data 0) = (((@snd Z Z) ((Znth i edges inhabitant))) - 1 )))) ”
+  &&  (IntArray.full eu ((@Zlength (Z * Z)) (edges)) eu_data )
+  **  (IntArray.full ev ((@Zlength (Z * Z)) (edges)) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> n_before)
+  **  ((( &( "head" ) )) # Ptr  |-> head_before)
+  **  ((( &( "to" ) )) # Ptr  |-> to_before)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_before)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_before)))
+  (fun '((_ as nn), ((_ as k), ((_ as eu), (_ as ev)))) retval =>
+  (EX (head_after: Z)  (to_after: Z)  (next_after: Z)  (deg_after: Z) ,
+  “ (Spec nv k edges retval ) ”
+  &&  (IntArray.full eu ((@Zlength (Z * Z)) (edges)) eu_data )
+  **  (IntArray.full ev ((@Zlength (Z * Z)) (edges)) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_after)
+  **  ((( &( "to" ) )) # Ptr  |-> to_after)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_after)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_after)))
+  F.
+End solver.
+Module bfs.
+Definition bfs_run : naive_C_Rules.Spec ([i32;  * i32;  * i32], i32)%ctype :=
+  fun F =>
+ALL (nv: Z),
+ALL (edges: (@list (Z * Z))),
+ALL (head_p: Z),
+ALL (to_p: Z),
+ALL (next_p: Z),
+ALL (head_data: (@list Z)),
+ALL (to_data: (@list Z)),
+ALL (next_data: (@list Z)),
+HoareFun ([i32;  * i32;  * i32], i32)%ctype
+  (fun '((_ as src), ((_ as parent), (_ as dist))) =>
+  (“ (1 <= nv) ”
+  &&  “ (nv <= 100000) ”
+  &&  “ (0 <= src) ”
+  &&  “ (src < nv) ”
+  &&  “ (GraphPre nv edges ) ”
+  &&  “ (AdjacencyModel nv edges head_data to_data next_data ) ”
+  &&  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  (IntArray.full_shape parent nv )
+  **  (IntArray.full_shape dist nv )))
+  (fun '((_ as src), ((_ as parent), (_ as dist))) retval =>
+  (EX (parent_data: (@list Z))  (dist_data: (@list Z)) ,
+  “ (BFSResult nv edges src parent_data dist_data retval ) ”
+  &&  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  (IntArray.full parent nv parent_data )
+  **  (IntArray.full dist nv dist_data )))
+  F.
+End bfs.
+Module free.
+Definition free_int : naive_C_Rules.Spec ([ * void], void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([ * void], void)%ctype
+  (fun ptr =>
+  (EX (values: (@list Z)) ,
+  “ (0 <= cap) ”
+  &&  “ (((@Zlength Z) (values)) = cap) ”
+  &&  (IntArray.full ptr cap values )))
+  (fun ptr (_ : unit) =>
+  (TT && emp ))
+  F.
+End free.
+Module calloc.
+Definition calloc_int : naive_C_Rules.Spec ([u32; u32],  * void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([u32; u32],  * void)%ctype
+  (fun '((_ as nmemb), (_ as size)) =>
+  (“ (0 <= cap) ”
+  &&  “ (nmemb = cap) ”
+  &&  “ (size = sizeof(INT)) ”
+  &&  emp))
+  (fun '((_ as nmemb), (_ as size)) retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.full retval cap ((@repeat_Z Z) (0) (cap)) )))
+  F.
+End calloc.
+Module malloc.
+Definition malloc_int : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 <= cap) ”
+  &&  “ (size = (cap * sizeof(INT) )) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.undef_full retval cap )))
+  F.
+Definition malloc_shape : naive_C_Rules.Spec ([u32],  * void)%ctype :=
+  fun F =>
+ALL (cap: Z),
+HoareFun ([u32],  * void)%ctype
+  (fun size =>
+  (“ (0 <= cap) ”
+  &&  “ (size = (cap * sizeof(INT) )) ”
+  &&  emp))
+  (fun size retval =>
+  (“ (retval <> 0) ”
+  &&  (IntArray.full_shape retval cap )))
+  F.
+End malloc.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module bfs.
+Definition bfs_run : Assertion :=
+  func_ptr_spec ( &( "bfs" ) ) Specs.bfs.bfs_run.
+End bfs.
+Module free.
+Definition free_int : Assertion :=
+  func_ptr_spec ( &( "free" ) ) Specs.free.free_int.
+End free.
+Module calloc.
+Definition calloc_int : Assertion :=
+  func_ptr_spec ( &( "calloc" ) ) Specs.calloc.calloc_int.
+End calloc.
+Module malloc.
+Definition malloc_int : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_int.
+Definition malloc_shape : Assertion :=
+  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_shape.
+End malloc.
+End FnPtrSpec.
+
 (*----- Function bfs -----*)
 
 Definition bfs_safety_wit_1 :=
@@ -76,6 +246,30 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
 
 Definition bfs_safety_wit_4 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (0 <= src)) (PreH5 : (src < nv)) (PreH6 : (GraphPre nv edges )) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data )),
+  (((retval + (0 * sizeof(INT)))) # Int  |-> src)
+  **  (IntArray.undef_seg retval 1 nv )
+  **  ((( &( "r" ) )) # Int  |-> 0)
+  **  ((( &( "l" ) )) # Int  |-> 0)
+  **  ((( &( "q" ) )) # Ptr  |-> retval)
+  **  ((( &( "src" ) )) # Int  |-> src)
+  **  ((( &( "parent" ) )) # Ptr  |-> parent)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  (IntArray.full_shape parent nv )
+  **  (IntArray.full_shape dist nv )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition bfs_safety_wit_5 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (0 <= src)) (PreH5 : (src < nv)) (PreH6 : (GraphPre nv edges )) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data )),
   ((( &( "i" ) )) # Int  |->_)
   **  (((retval + (0 * sizeof(INT)))) # Int  |-> src)
   **  (IntArray.undef_seg retval 1 nv )
@@ -99,7 +293,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition bfs_safety_wit_5 :=
+Definition bfs_safety_wit_6 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (i: Z) (q: Z)  (PreH1 : (i < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (0 <= src)) (PreH5 : (src < nv)) (PreH6 : (GraphPre nv edges )) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH8 : (l = 0)) (PreH9 : (r = 1)) (PreH10 : (0 <= i)) (PreH11 : (i <= nv)) (PreH12 : (((@Zlength Z) (parent_data)) = nv)) (PreH13 : (((@Zlength Z) (dist_data)) = nv)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < i)) -> ((Znth j parent_data 0) = (-1)))) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < i)) -> ((Znth j dist_data 0) = (-1)))),
   ((( &( "parent" ) )) # Ptr  |-> parent)
   **  ((( &( "dist" ) )) # Ptr  |-> dist)
@@ -123,7 +317,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition bfs_safety_wit_6 :=
+Definition bfs_safety_wit_7 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (i: Z) (q: Z)  (PreH1 : (i < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (0 <= src)) (PreH5 : (src < nv)) (PreH6 : (GraphPre nv edges )) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH8 : (l = 0)) (PreH9 : (r = 1)) (PreH10 : (0 <= i)) (PreH11 : (i <= nv)) (PreH12 : (((@Zlength Z) (parent_data)) = nv)) (PreH13 : (((@Zlength Z) (dist_data)) = nv)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < i)) -> ((Znth j parent_data 0) = (-1)))) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < i)) -> ((Znth j dist_data 0) = (-1)))),
   ((( &( "parent" ) )) # Ptr  |-> parent)
   **  ((( &( "dist" ) )) # Ptr  |-> dist)
@@ -146,30 +340,6 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition bfs_safety_wit_7 :=
-forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (i: Z) (q: Z)  (PreH1 : (i < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (0 <= src)) (PreH5 : (src < nv)) (PreH6 : (GraphPre nv edges )) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH8 : (l = 0)) (PreH9 : (r = 1)) (PreH10 : (0 <= i)) (PreH11 : (i <= nv)) (PreH12 : (((@Zlength Z) (parent_data)) = nv)) (PreH13 : (((@Zlength Z) (dist_data)) = nv)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < i)) -> ((Znth j parent_data 0) = (-1)))) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < i)) -> ((Znth j dist_data 0) = (-1)))),
-  (IntArray.full dist nv ((@replace_Znth Z) (i) ((-1)) (dist_data)) )
-  **  ((( &( "parent" ) )) # Ptr  |-> parent)
-  **  ((( &( "dist" ) )) # Ptr  |-> dist)
-  **  ((( &( "src" ) )) # Int  |-> src)
-  **  ((( &( "l" ) )) # Int  |-> l)
-  **  ((( &( "r" ) )) # Int  |-> r)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "n" ) )) # Int  |-> nv)
-  **  ((( &( "head" ) )) # Ptr  |-> head_p)
-  **  ((( &( "to" ) )) # Ptr  |-> to_p)
-  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
-  **  (IntArray.full head_p nv head_data )
-  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
-  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
-  **  ((( &( "q" ) )) # Ptr  |-> q)
-  **  (IntArray.seg q 0 1 ((@cons Z) (src) ((@nil Z))) )
-  **  (IntArray.undef_seg q 1 nv )
-  **  (IntArray.full parent nv parent_data )
-|--
-  “ (1 <> (INT_MIN)) ”
 .
 
 Definition bfs_safety_wit_8 :=
@@ -193,11 +363,35 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
   **  (IntArray.undef_seg q 1 nv )
   **  (IntArray.full parent nv parent_data )
 |--
+  “ (1 <> (INT_MIN)) ”
+.
+
+Definition bfs_safety_wit_9 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (i: Z) (q: Z)  (PreH1 : (i < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (0 <= src)) (PreH5 : (src < nv)) (PreH6 : (GraphPre nv edges )) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH8 : (l = 0)) (PreH9 : (r = 1)) (PreH10 : (0 <= i)) (PreH11 : (i <= nv)) (PreH12 : (((@Zlength Z) (parent_data)) = nv)) (PreH13 : (((@Zlength Z) (dist_data)) = nv)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < i)) -> ((Znth j parent_data 0) = (-1)))) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < i)) -> ((Znth j dist_data 0) = (-1)))),
+  (IntArray.full dist nv ((@replace_Znth Z) (i) ((-1)) (dist_data)) )
+  **  ((( &( "parent" ) )) # Ptr  |-> parent)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
+  **  ((( &( "src" ) )) # Int  |-> src)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  (IntArray.seg q 0 1 ((@cons Z) (src) ((@nil Z))) )
+  **  (IntArray.undef_seg q 1 nv )
+  **  (IntArray.full parent nv parent_data )
+|--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition bfs_safety_wit_9 :=
+Definition bfs_safety_wit_10 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (i: Z) (q: Z)  (PreH1 : (i < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (0 <= src)) (PreH5 : (src < nv)) (PreH6 : (GraphPre nv edges )) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH8 : (l = 0)) (PreH9 : (r = 1)) (PreH10 : (0 <= i)) (PreH11 : (i <= nv)) (PreH12 : (((@Zlength Z) (parent_data)) = nv)) (PreH13 : (((@Zlength Z) (dist_data)) = nv)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < i)) -> ((Znth j parent_data 0) = (-1)))) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < i)) -> ((Znth j dist_data 0) = (-1)))),
   (IntArray.full parent nv ((@replace_Znth Z) (i) ((-1)) (parent_data)) )
   **  (IntArray.full dist nv ((@replace_Znth Z) (i) ((-1)) (dist_data)) )
@@ -222,7 +416,32 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition bfs_safety_wit_10 :=
+Definition bfs_safety_wit_11 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (i: Z) (q: Z)  (PreH1 : (i < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (0 <= src)) (PreH5 : (src < nv)) (PreH6 : (GraphPre nv edges )) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH8 : (l = 0)) (PreH9 : (r = 1)) (PreH10 : (0 <= i)) (PreH11 : (i <= nv)) (PreH12 : (((@Zlength Z) (parent_data)) = nv)) (PreH13 : (((@Zlength Z) (dist_data)) = nv)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < i)) -> ((Znth j parent_data 0) = (-1)))) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < i)) -> ((Znth j dist_data 0) = (-1)))),
+  (IntArray.full parent nv ((@replace_Znth Z) (i) ((-1)) (parent_data)) )
+  **  (IntArray.full dist nv ((@replace_Znth Z) (i) ((-1)) (dist_data)) )
+  **  ((( &( "parent" ) )) # Ptr  |-> parent)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
+  **  ((( &( "src" ) )) # Int  |-> src)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  (IntArray.seg q 0 1 ((@cons Z) (src) ((@nil Z))) )
+  **  (IntArray.undef_seg q 1 nv )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition bfs_safety_wit_12 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (i: Z) (q: Z)  (PreH1 : (i >= nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (0 <= src)) (PreH5 : (src < nv)) (PreH6 : (GraphPre nv edges )) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH8 : (l = 0)) (PreH9 : (r = 1)) (PreH10 : (0 <= i)) (PreH11 : (i <= nv)) (PreH12 : (((@Zlength Z) (parent_data)) = nv)) (PreH13 : (((@Zlength Z) (dist_data)) = nv)) (PreH14 : forall (j : Z), (((0 <= j) /\ (j < i)) -> ((Znth j parent_data 0) = (-1)))) (PreH15 : forall (j : Z), (((0 <= j) /\ (j < i)) -> ((Znth j dist_data 0) = (-1)))),
   ((( &( "parent" ) )) # Ptr  |-> parent)
   **  ((( &( "dist" ) )) # Ptr  |-> dist)
@@ -246,7 +465,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition bfs_safety_wit_11 :=
+Definition bfs_safety_wit_13 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (queue_data: (@list Z)) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (far: Z) (q: Z)  (PreH1 : (l < r)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (GraphPre nv edges )) (PreH5 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH6 : (0 <= l)) (PreH7 : (l <= r)) (PreH8 : (r = ((@Zlength Z) (queue_data)))) (PreH9 : (r <= nv)) (PreH10 : (0 <= far)) (PreH11 : (far < nv)) (PreH12 : forall (qindex : Z), (((0 <= qindex) /\ (qindex < r)) -> ((0 <= (Znth qindex queue_data 0)) /\ ((Znth qindex queue_data 0) < nv)))) (PreH13 : (BFSQueueState nv edges src l far queue_data parent_data dist_data )),
   (IntArray.seg q 0 r queue_data )
   **  ((( &( "v" ) )) # Int  |-> (Znth (l - 0 ) queue_data 0))
@@ -272,7 +491,33 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
   &&  “ ((INT_MIN) <= (l + 1 )) ”
 .
 
-Definition bfs_safety_wit_12 :=
+Definition bfs_safety_wit_14 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (queue_data: (@list Z)) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (far: Z) (q: Z)  (PreH1 : (l < r)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (GraphPre nv edges )) (PreH5 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH6 : (0 <= l)) (PreH7 : (l <= r)) (PreH8 : (r = ((@Zlength Z) (queue_data)))) (PreH9 : (r <= nv)) (PreH10 : (0 <= far)) (PreH11 : (far < nv)) (PreH12 : forall (qindex : Z), (((0 <= qindex) /\ (qindex < r)) -> ((0 <= (Znth qindex queue_data 0)) /\ ((Znth qindex queue_data 0) < nv)))) (PreH13 : (BFSQueueState nv edges src l far queue_data parent_data dist_data )),
+  (IntArray.seg q 0 r queue_data )
+  **  ((( &( "v" ) )) # Int  |-> (Znth (l - 0 ) queue_data 0))
+  **  ((( &( "parent" ) )) # Ptr  |-> parent)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
+  **  ((( &( "src" ) )) # Int  |-> src)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "far" ) )) # Int  |-> far)
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  (IntArray.undef_seg q r nv )
+  **  (IntArray.full parent nv parent_data )
+  **  (IntArray.full dist nv dist_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition bfs_safety_wit_15 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (queue_data: (@list Z)) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (v: Z) (far: Z) (e: Z) (q: Z)  (PreH1 : (1 <= nv)) (PreH2 : (nv <= 100000)) (PreH3 : (GraphPre nv edges )) (PreH4 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH5 : (0 < l)) (PreH6 : (l <= r)) (PreH7 : (r = ((@Zlength Z) (queue_data)))) (PreH8 : (r <= nv)) (PreH9 : (0 <= v)) (PreH10 : (v < nv)) (PreH11 : (0 <= far)) (PreH12 : (far < nv)) (PreH13 : ((-1) <= e)) (PreH14 : (e < ((2 * nv ) - 2 ))) (PreH15 : ((e <> (-1)) -> ((((0 <= (Znth e to_data 0)) /\ ((Znth e to_data 0) < nv)) /\ ((-1) <= (Znth e next_data 0))) /\ ((Znth e next_data 0) < ((2 * nv ) - 2 ))))) (PreH16 : (((e <> (-1)) /\ ((Znth (Znth e to_data 0) dist_data 0) < 0)) -> (r < nv))) (PreH17 : (BFSAdjState nv edges src l far queue_data parent_data dist_data head_data to_data next_data v e )),
   ((( &( "parent" ) )) # Ptr  |-> parent)
   **  ((( &( "dist" ) )) # Ptr  |-> dist)
@@ -298,7 +543,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition bfs_safety_wit_13 :=
+Definition bfs_safety_wit_16 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (queue_data: (@list Z)) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (v: Z) (far: Z) (e: Z) (q: Z)  (PreH1 : (1 <= nv)) (PreH2 : (nv <= 100000)) (PreH3 : (GraphPre nv edges )) (PreH4 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH5 : (0 < l)) (PreH6 : (l <= r)) (PreH7 : (r = ((@Zlength Z) (queue_data)))) (PreH8 : (r <= nv)) (PreH9 : (0 <= v)) (PreH10 : (v < nv)) (PreH11 : (0 <= far)) (PreH12 : (far < nv)) (PreH13 : ((-1) <= e)) (PreH14 : (e < ((2 * nv ) - 2 ))) (PreH15 : ((e <> (-1)) -> ((((0 <= (Znth e to_data 0)) /\ ((Znth e to_data 0) < nv)) /\ ((-1) <= (Znth e next_data 0))) /\ ((Znth e next_data 0) < ((2 * nv ) - 2 ))))) (PreH16 : (((e <> (-1)) /\ ((Znth (Znth e to_data 0) dist_data 0) < 0)) -> (r < nv))) (PreH17 : (BFSAdjState nv edges src l far queue_data parent_data dist_data head_data to_data next_data v e )),
   ((( &( "parent" ) )) # Ptr  |-> parent)
   **  ((( &( "dist" ) )) # Ptr  |-> dist)
@@ -325,7 +570,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition bfs_safety_wit_14 :=
+Definition bfs_safety_wit_17 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (queue_data: (@list Z)) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (v: Z) (far: Z) (e: Z) (q: Z)  (PreH1 : (e <> (-1))) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (GraphPre nv edges )) (PreH5 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH6 : (0 < l)) (PreH7 : (l <= r)) (PreH8 : (r = ((@Zlength Z) (queue_data)))) (PreH9 : (r <= nv)) (PreH10 : (0 <= v)) (PreH11 : (v < nv)) (PreH12 : (0 <= far)) (PreH13 : (far < nv)) (PreH14 : ((-1) <= e)) (PreH15 : (e < ((2 * nv ) - 2 ))) (PreH16 : ((e <> (-1)) -> ((((0 <= (Znth e to_data 0)) /\ ((Znth e to_data 0) < nv)) /\ ((-1) <= (Znth e next_data 0))) /\ ((Znth e next_data 0) < ((2 * nv ) - 2 ))))) (PreH17 : (((e <> (-1)) /\ ((Znth (Znth e to_data 0) dist_data 0) < 0)) -> (r < nv))) (PreH18 : (BFSAdjState nv edges src l far queue_data parent_data dist_data head_data to_data next_data v e )),
   (IntArray.full dist nv dist_data )
   **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
@@ -352,7 +597,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition bfs_safety_wit_15 :=
+Definition bfs_safety_wit_18 :=
 (
 forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (queue_data: (@list Z)) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (v: Z) (far: Z) (e: Z) (q: Z)  (PreH1 : ((Znth (Znth e to_data 0) dist_data 0) < 0)) (PreH2 : (e <> (-1))) (PreH3 : (1 <= nv)) (PreH4 : (nv <= 100000)) (PreH5 : (GraphPre nv edges )) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH7 : (0 < l)) (PreH8 : (l <= r)) (PreH9 : (r = ((@Zlength Z) (queue_data)))) (PreH10 : (r <= nv)) (PreH11 : (0 <= v)) (PreH12 : (v < nv)) (PreH13 : (0 <= far)) (PreH14 : (far < nv)) (PreH15 : ((-1) <= e)) (PreH16 : (e < ((2 * nv ) - 2 ))) (PreH17 : ((e <> (-1)) -> ((((0 <= (Znth e to_data 0)) /\ ((Znth e to_data 0) < nv)) /\ ((-1) <= (Znth e next_data 0))) /\ ((Znth e next_data 0) < ((2 * nv ) - 2 ))))) (PreH18 : (((e <> (-1)) /\ ((Znth (Znth e to_data 0) dist_data 0) < 0)) -> (r < nv))) (PreH19 : (BFSAdjState nv edges src l far queue_data parent_data dist_data head_data to_data next_data v e )),
   (IntArray.full dist nv dist_data )
@@ -406,7 +651,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
   &&  “ ((INT_MIN) <= ((Znth v dist_data 0) + 1 )) ”
 ).
 
-Definition bfs_safety_wit_15_split_goal_1 :=
+Definition bfs_safety_wit_18_split_goal_1 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (queue_data: (@list Z)) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (v: Z) (far: Z) (e: Z) (q: Z)  (PreH1 : ((Znth (Znth e to_data 0) dist_data 0) < 0)) (PreH2 : (e <> (-1))) (PreH3 : (1 <= nv)) (PreH4 : (nv <= 100000)) (PreH5 : (GraphPre nv edges )) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH7 : (0 < l)) (PreH8 : (l <= r)) (PreH9 : (r = ((@Zlength Z) (queue_data)))) (PreH10 : (r <= nv)) (PreH11 : (0 <= v)) (PreH12 : (v < nv)) (PreH13 : (0 <= far)) (PreH14 : (far < nv)) (PreH15 : ((-1) <= e)) (PreH16 : (e < ((2 * nv ) - 2 ))) (PreH17 : ((e <> (-1)) -> ((((0 <= (Znth e to_data 0)) /\ ((Znth e to_data 0) < nv)) /\ ((-1) <= (Znth e next_data 0))) /\ ((Znth e next_data 0) < ((2 * nv ) - 2 ))))) (PreH18 : (((e <> (-1)) /\ ((Znth (Znth e to_data 0) dist_data 0) < 0)) -> (r < nv))) (PreH19 : (BFSAdjState nv edges src l far queue_data parent_data dist_data head_data to_data next_data v e )),
   (IntArray.full dist nv dist_data )
   **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
@@ -432,7 +677,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
   “ (((Znth v dist_data 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition bfs_safety_wit_15_split_goal_2 :=
+Definition bfs_safety_wit_18_split_goal_2 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (queue_data: (@list Z)) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (v: Z) (far: Z) (e: Z) (q: Z)  (PreH1 : ((Znth (Znth e to_data 0) dist_data 0) < 0)) (PreH2 : (e <> (-1))) (PreH3 : (1 <= nv)) (PreH4 : (nv <= 100000)) (PreH5 : (GraphPre nv edges )) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH7 : (0 < l)) (PreH8 : (l <= r)) (PreH9 : (r = ((@Zlength Z) (queue_data)))) (PreH10 : (r <= nv)) (PreH11 : (0 <= v)) (PreH12 : (v < nv)) (PreH13 : (0 <= far)) (PreH14 : (far < nv)) (PreH15 : ((-1) <= e)) (PreH16 : (e < ((2 * nv ) - 2 ))) (PreH17 : ((e <> (-1)) -> ((((0 <= (Znth e to_data 0)) /\ ((Znth e to_data 0) < nv)) /\ ((-1) <= (Znth e next_data 0))) /\ ((Znth e next_data 0) < ((2 * nv ) - 2 ))))) (PreH18 : (((e <> (-1)) /\ ((Znth (Znth e to_data 0) dist_data 0) < 0)) -> (r < nv))) (PreH19 : (BFSAdjState nv edges src l far queue_data parent_data dist_data head_data to_data next_data v e )),
   (IntArray.full dist nv dist_data )
   **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
@@ -458,7 +703,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
   “ ((INT_MIN) <= ((Znth v dist_data 0) + 1 )) ”
 .
 
-Definition bfs_safety_wit_16 :=
+Definition bfs_safety_wit_19 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (queue_data: (@list Z)) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (v: Z) (far: Z) (e: Z) (q: Z)  (PreH1 : ((Znth (Znth e to_data 0) dist_data 0) < 0)) (PreH2 : (e <> (-1))) (PreH3 : (1 <= nv)) (PreH4 : (nv <= 100000)) (PreH5 : (GraphPre nv edges )) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH7 : (0 < l)) (PreH8 : (l <= r)) (PreH9 : (r = ((@Zlength Z) (queue_data)))) (PreH10 : (r <= nv)) (PreH11 : (0 <= v)) (PreH12 : (v < nv)) (PreH13 : (0 <= far)) (PreH14 : (far < nv)) (PreH15 : ((-1) <= e)) (PreH16 : (e < ((2 * nv ) - 2 ))) (PreH17 : ((e <> (-1)) -> ((((0 <= (Znth e to_data 0)) /\ ((Znth e to_data 0) < nv)) /\ ((-1) <= (Znth e next_data 0))) /\ ((Znth e next_data 0) < ((2 * nv ) - 2 ))))) (PreH18 : (((e <> (-1)) /\ ((Znth (Znth e to_data 0) dist_data 0) < 0)) -> (r < nv))) (PreH19 : (BFSAdjState nv edges src l far queue_data parent_data dist_data head_data to_data next_data v e )),
   (IntArray.full dist nv dist_data )
   **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
@@ -485,7 +730,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition bfs_safety_wit_17 :=
+Definition bfs_safety_wit_20 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (queue_data: (@list Z)) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (v: Z) (far: Z) (e: Z) (q: Z)  (PreH1 : ((Znth (Znth e to_data 0) dist_data 0) < 0)) (PreH2 : (e <> (-1))) (PreH3 : (1 <= nv)) (PreH4 : (nv <= 100000)) (PreH5 : (GraphPre nv edges )) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH7 : (0 < l)) (PreH8 : (l <= r)) (PreH9 : (r = ((@Zlength Z) (queue_data)))) (PreH10 : (r <= nv)) (PreH11 : (0 <= v)) (PreH12 : (v < nv)) (PreH13 : (0 <= far)) (PreH14 : (far < nv)) (PreH15 : ((-1) <= e)) (PreH16 : (e < ((2 * nv ) - 2 ))) (PreH17 : ((e <> (-1)) -> ((((0 <= (Znth e to_data 0)) /\ ((Znth e to_data 0) < nv)) /\ ((-1) <= (Znth e next_data 0))) /\ ((Znth e next_data 0) < ((2 * nv ) - 2 ))))) (PreH18 : (((e <> (-1)) /\ ((Znth (Znth e to_data 0) dist_data 0) < 0)) -> (r < nv))) (PreH19 : (BFSAdjState nv edges src l far queue_data parent_data dist_data head_data to_data next_data v e )),
   (IntArray.seg q 0 (r + 1 ) ((@app Z) (queue_data) (((@cons Z) ((Znth e to_data 0)) ((@nil Z))))) )
   **  (IntArray.undef_seg q (r + 1 ) nv )
@@ -510,6 +755,33 @@ forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_
 |--
   “ ((r + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (r + 1 )) ”
+.
+
+Definition bfs_safety_wit_21 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (head_p: Z) (to_p: Z) (next_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (src: Z) (parent: Z) (dist: Z) (queue_data: (@list Z)) (parent_data: (@list Z)) (dist_data: (@list Z)) (l: Z) (r: Z) (v: Z) (far: Z) (e: Z) (q: Z)  (PreH1 : ((Znth (Znth e to_data 0) dist_data 0) < 0)) (PreH2 : (e <> (-1))) (PreH3 : (1 <= nv)) (PreH4 : (nv <= 100000)) (PreH5 : (GraphPre nv edges )) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH7 : (0 < l)) (PreH8 : (l <= r)) (PreH9 : (r = ((@Zlength Z) (queue_data)))) (PreH10 : (r <= nv)) (PreH11 : (0 <= v)) (PreH12 : (v < nv)) (PreH13 : (0 <= far)) (PreH14 : (far < nv)) (PreH15 : ((-1) <= e)) (PreH16 : (e < ((2 * nv ) - 2 ))) (PreH17 : ((e <> (-1)) -> ((((0 <= (Znth e to_data 0)) /\ ((Znth e to_data 0) < nv)) /\ ((-1) <= (Znth e next_data 0))) /\ ((Znth e next_data 0) < ((2 * nv ) - 2 ))))) (PreH18 : (((e <> (-1)) /\ ((Znth (Znth e to_data 0) dist_data 0) < 0)) -> (r < nv))) (PreH19 : (BFSAdjState nv edges src l far queue_data parent_data dist_data head_data to_data next_data v e )),
+  (IntArray.seg q 0 (r + 1 ) ((@app Z) (queue_data) (((@cons Z) ((Znth e to_data 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg q (r + 1 ) nv )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full parent nv ((@replace_Znth Z) ((Znth e to_data 0)) (v) (parent_data)) )
+  **  (IntArray.full dist nv ((@replace_Znth Z) ((Znth e to_data 0)) (((Znth v dist_data 0) + 1 )) (dist_data)) )
+  **  ((( &( "parent" ) )) # Ptr  |-> parent)
+  **  ((( &( "dist" ) )) # Ptr  |-> dist)
+  **  ((( &( "src" ) )) # Int  |-> src)
+  **  ((( &( "l" ) )) # Int  |-> l)
+  **  ((( &( "r" ) )) # Int  |-> r)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "far" ) )) # Int  |-> far)
+  **  ((( &( "e" ) )) # Int  |-> e)
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition bfs_entail_wit_1 :=
@@ -2319,6 +2591,30 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
 
 Definition solver_safety_wit_11 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_init: (@list Z)) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (GraphPre nv edges )) (PreH8 : (0 <= i)) (PreH9 : (i <= nv)) (PreH10 : (((@Zlength Z) (head_init)) = i)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((Znth q head_init 0) = (-1)))) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
+  (IntArray.seg head_p 0 (i + 1 ) ((@app Z) (head_init) (((@cons Z) ((-1)) ((@nil Z))))) )
+  **  (IntArray.undef_seg head_p (i + 1 ) nv )
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.undef_full to_p ((2 * nv ) - 2 ) )
+  **  (IntArray.undef_full next_p ((2 * nv ) - 2 ) )
+  **  (IntArray.full deg_p nv ((@repeat_Z Z) (0) (nv)) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_12 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_init: (@list Z)) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (GraphPre nv edges )) (PreH8 : (0 <= i)) (PreH9 : (i <= nv)) (PreH10 : (((@Zlength Z) (head_init)) = i)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((Znth q head_init 0) = (-1)))) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   ((( &( "nn" ) )) # Int  |-> nv)
   **  ((( &( "eu" ) )) # Ptr  |-> eu)
   **  ((( &( "ev" ) )) # Ptr  |-> ev)
@@ -2340,7 +2636,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   “ (1 <> (INT_MIN)) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_13 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_init: (@list Z)) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (GraphPre nv edges )) (PreH8 : (0 <= i)) (PreH9 : (i <= nv)) (PreH10 : (((@Zlength Z) (head_init)) = i)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((Znth q head_init 0) = (-1)))) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   ((( &( "nn" ) )) # Int  |-> nv)
   **  ((( &( "eu" ) )) # Ptr  |-> eu)
@@ -2364,7 +2660,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_14 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_init: (@list Z)) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i >= nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (GraphPre nv edges )) (PreH8 : (0 <= i)) (PreH9 : (i <= nv)) (PreH10 : (((@Zlength Z) (head_init)) = i)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((Znth q head_init 0) = (-1)))) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   ((( &( "ec" ) )) # Int  |->_)
   **  ((( &( "nn" ) )) # Int  |-> nv)
@@ -2388,7 +2684,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_15 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_init: (@list Z)) (i: Z)  `(Inhabited (Z * Z)) (PreH1 : (i >= nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (GraphPre nv edges )) (PreH8 : (0 <= i)) (PreH9 : (i <= nv)) (PreH10 : (((@Zlength Z) (head_init)) = i)) (PreH11 : forall (q : Z), (((0 <= q) /\ (q < i)) -> ((Znth q head_init 0) = (-1)))) (PreH12 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "ec" ) )) # Int  |-> 0)
@@ -2413,7 +2709,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_16 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : (1 <= nv)) (PreH2 : (nv <= 100000)) (PreH3 : (1 <= k)) (PreH4 : (k <= 1000000000)) (PreH5 : (Pre nv k edges )) (PreH6 : (0 <= i)) (PreH7 : (i <= (nv - 1 ))) (PreH8 : (ec = (2 * i ))) (PreH9 : (((@Zlength Z) (head_data)) = nv)) (PreH10 : (((@Zlength Z) (to_done)) = ec)) (PreH11 : (((@Zlength Z) (next_done)) = ec)) (PreH12 : (((@Zlength Z) (degree_data)) = nv)) (PreH13 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH14 : (DegreePrefix nv edges i degree_data )) (PreH15 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   ((( &( "nn" ) )) # Int  |-> nv)
   **  ((( &( "eu" ) )) # Ptr  |-> eu)
@@ -2439,7 +2735,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_17 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : (1 <= nv)) (PreH2 : (nv <= 100000)) (PreH3 : (1 <= k)) (PreH4 : (k <= 1000000000)) (PreH5 : (Pre nv k edges )) (PreH6 : (0 <= i)) (PreH7 : (i <= (nv - 1 ))) (PreH8 : (ec = (2 * i ))) (PreH9 : (((@Zlength Z) (head_data)) = nv)) (PreH10 : (((@Zlength Z) (to_done)) = ec)) (PreH11 : (((@Zlength Z) (next_done)) = ec)) (PreH12 : (((@Zlength Z) (degree_data)) = nv)) (PreH13 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH14 : (DegreePrefix nv edges i degree_data )) (PreH15 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH16 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   ((( &( "nn" ) )) # Int  |-> nv)
   **  ((( &( "eu" ) )) # Ptr  |-> eu)
@@ -2465,7 +2761,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_18 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (0 <= i)) (PreH8 : (i <= (nv - 1 ))) (PreH9 : (ec = (2 * i ))) (PreH10 : (((@Zlength Z) (head_data)) = nv)) (PreH11 : (((@Zlength Z) (to_done)) = ec)) (PreH12 : (((@Zlength Z) (next_done)) = ec)) (PreH13 : (((@Zlength Z) (degree_data)) = nv)) (PreH14 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH15 : (DegreePrefix nv edges i degree_data )) (PreH16 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)) )
   **  (IntArray.seg next_p 0 (ec + 1 ) ((@app Z) (next_done) (((@cons Z) ((Znth (Znth i eu_data 0) head_data 0)) ((@nil Z))))) )
@@ -2493,7 +2789,35 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= (ec + 1 )) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_19 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (0 <= i)) (PreH8 : (i <= (nv - 1 ))) (PreH9 : (ec = (2 * i ))) (PreH10 : (((@Zlength Z) (head_data)) = nv)) (PreH11 : (((@Zlength Z) (to_done)) = ec)) (PreH12 : (((@Zlength Z) (next_done)) = ec)) (PreH13 : (((@Zlength Z) (degree_data)) = nv)) (PreH14 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH15 : (DegreePrefix nv edges i degree_data )) (PreH16 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
+  (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)) )
+  **  (IntArray.seg next_p 0 (ec + 1 ) ((@app Z) (next_done) (((@cons Z) ((Znth (Znth i eu_data 0) head_data 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg next_p (ec + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.seg to_p 0 (ec + 1 ) ((@app Z) (to_done) (((@cons Z) ((Znth i ev_data 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg to_p (ec + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "v" ) )) # Int  |-> (Znth i ev_data 0))
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  ((( &( "u" ) )) # Int  |-> (Znth i eu_data 0))
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full deg_p nv degree_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_20 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (0 <= i)) (PreH8 : (i <= (nv - 1 ))) (PreH9 : (ec = (2 * i ))) (PreH10 : (((@Zlength Z) (head_data)) = nv)) (PreH11 : (((@Zlength Z) (to_done)) = ec)) (PreH12 : (((@Zlength Z) (next_done)) = ec)) (PreH13 : (((@Zlength Z) (degree_data)) = nv)) (PreH14 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH15 : (DegreePrefix nv edges i degree_data )) (PreH16 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) ((ec + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)))) )
   **  (IntArray.seg next_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (next_done) (((@cons Z) ((Znth (Znth i eu_data 0) head_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth (Znth i ev_data 0) ((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)) 0)) ((@nil Z))))) )
@@ -2521,7 +2845,35 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= ((ec + 1 ) + 1 )) ”
 .
 
-Definition solver_safety_wit_19 :=
+Definition solver_safety_wit_21 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (0 <= i)) (PreH8 : (i <= (nv - 1 ))) (PreH9 : (ec = (2 * i ))) (PreH10 : (((@Zlength Z) (head_data)) = nv)) (PreH11 : (((@Zlength Z) (to_done)) = ec)) (PreH12 : (((@Zlength Z) (next_done)) = ec)) (PreH13 : (((@Zlength Z) (degree_data)) = nv)) (PreH14 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH15 : (DegreePrefix nv edges i degree_data )) (PreH16 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
+  (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) ((ec + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)))) )
+  **  (IntArray.seg next_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (next_done) (((@cons Z) ((Znth (Znth i eu_data 0) head_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth (Znth i ev_data 0) ((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)) 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg next_p ((ec + 1 ) + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.seg to_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (to_done) (((@cons Z) ((Znth i ev_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth i eu_data 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg to_p ((ec + 1 ) + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "v" ) )) # Int  |-> (Znth i ev_data 0))
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  ((( &( "u" ) )) # Int  |-> (Znth i eu_data 0))
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ec" ) )) # Int  |-> (ec + 1 ))
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full deg_p nv degree_data )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_22 :=
 (
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (0 <= i)) (PreH8 : (i <= (nv - 1 ))) (PreH9 : (ec = (2 * i ))) (PreH10 : (((@Zlength Z) (head_data)) = nv)) (PreH11 : (((@Zlength Z) (to_done)) = ec)) (PreH12 : (((@Zlength Z) (next_done)) = ec)) (PreH13 : (((@Zlength Z) (degree_data)) = nv)) (PreH14 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH15 : (DegreePrefix nv edges i degree_data )) (PreH16 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   (IntArray.full deg_p nv degree_data )
@@ -2577,7 +2929,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= ((Znth (Znth i eu_data 0) degree_data 0) + 1 )) ”
 ).
 
-Definition solver_safety_wit_19_split_goal_1 :=
+Definition solver_safety_wit_22_split_goal_1 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (0 <= i)) (PreH8 : (i <= (nv - 1 ))) (PreH9 : (ec = (2 * i ))) (PreH10 : (((@Zlength Z) (head_data)) = nv)) (PreH11 : (((@Zlength Z) (to_done)) = ec)) (PreH12 : (((@Zlength Z) (next_done)) = ec)) (PreH13 : (((@Zlength Z) (degree_data)) = nv)) (PreH14 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH15 : (DegreePrefix nv edges i degree_data )) (PreH16 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   (IntArray.full deg_p nv degree_data )
   **  (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) ((ec + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)))) )
@@ -2604,7 +2956,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   “ (((Znth (Znth i eu_data 0) degree_data 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_19_split_goal_2 :=
+Definition solver_safety_wit_22_split_goal_2 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (0 <= i)) (PreH8 : (i <= (nv - 1 ))) (PreH9 : (ec = (2 * i ))) (PreH10 : (((@Zlength Z) (head_data)) = nv)) (PreH11 : (((@Zlength Z) (to_done)) = ec)) (PreH12 : (((@Zlength Z) (next_done)) = ec)) (PreH13 : (((@Zlength Z) (degree_data)) = nv)) (PreH14 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH15 : (DegreePrefix nv edges i degree_data )) (PreH16 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   (IntArray.full deg_p nv degree_data )
   **  (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) ((ec + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)))) )
@@ -2631,7 +2983,35 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   “ ((INT_MIN) <= ((Znth (Znth i eu_data 0) degree_data 0) + 1 )) ”
 .
 
-Definition solver_safety_wit_20 :=
+Definition solver_safety_wit_23 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (0 <= i)) (PreH8 : (i <= (nv - 1 ))) (PreH9 : (ec = (2 * i ))) (PreH10 : (((@Zlength Z) (head_data)) = nv)) (PreH11 : (((@Zlength Z) (to_done)) = ec)) (PreH12 : (((@Zlength Z) (next_done)) = ec)) (PreH13 : (((@Zlength Z) (degree_data)) = nv)) (PreH14 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH15 : (DegreePrefix nv edges i degree_data )) (PreH16 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
+  (IntArray.full deg_p nv degree_data )
+  **  (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) ((ec + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)))) )
+  **  (IntArray.seg next_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (next_done) (((@cons Z) ((Znth (Znth i eu_data 0) head_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth (Znth i ev_data 0) ((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)) 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg next_p ((ec + 1 ) + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.seg to_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (to_done) (((@cons Z) ((Znth i ev_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth i eu_data 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg to_p ((ec + 1 ) + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "v" ) )) # Int  |-> (Znth i ev_data 0))
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  ((( &( "u" ) )) # Int  |-> (Znth i eu_data 0))
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ec" ) )) # Int  |-> ((ec + 1 ) + 1 ))
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_24 :=
 (
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (0 <= i)) (PreH8 : (i <= (nv - 1 ))) (PreH9 : (ec = (2 * i ))) (PreH10 : (((@Zlength Z) (head_data)) = nv)) (PreH11 : (((@Zlength Z) (to_done)) = ec)) (PreH12 : (((@Zlength Z) (next_done)) = ec)) (PreH13 : (((@Zlength Z) (degree_data)) = nv)) (PreH14 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH15 : (DegreePrefix nv edges i degree_data )) (PreH16 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   (IntArray.full deg_p nv ((@replace_Znth Z) ((Znth i eu_data 0)) (((Znth (Znth i eu_data 0) degree_data 0) + 1 )) (degree_data)) )
@@ -2687,7 +3067,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= ((Znth (Znth i ev_data 0) ((@replace_Znth Z) ((Znth i eu_data 0)) (((Znth (Znth i eu_data 0) degree_data 0) + 1 )) (degree_data)) 0) + 1 )) ”
 ).
 
-Definition solver_safety_wit_20_split_goal_1 :=
+Definition solver_safety_wit_24_split_goal_1 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (0 <= i)) (PreH8 : (i <= (nv - 1 ))) (PreH9 : (ec = (2 * i ))) (PreH10 : (((@Zlength Z) (head_data)) = nv)) (PreH11 : (((@Zlength Z) (to_done)) = ec)) (PreH12 : (((@Zlength Z) (next_done)) = ec)) (PreH13 : (((@Zlength Z) (degree_data)) = nv)) (PreH14 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH15 : (DegreePrefix nv edges i degree_data )) (PreH16 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   (IntArray.full deg_p nv ((@replace_Znth Z) ((Znth i eu_data 0)) (((Znth (Znth i eu_data 0) degree_data 0) + 1 )) (degree_data)) )
   **  (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) ((ec + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)))) )
@@ -2714,7 +3094,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   “ (((Znth (Znth i ev_data 0) ((@replace_Znth Z) ((Znth i eu_data 0)) (((Znth (Znth i eu_data 0) degree_data 0) + 1 )) (degree_data)) 0) + 1 ) <= INT_MAX) ”
 .
 
-Definition solver_safety_wit_20_split_goal_2 :=
+Definition solver_safety_wit_24_split_goal_2 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (0 <= i)) (PreH8 : (i <= (nv - 1 ))) (PreH9 : (ec = (2 * i ))) (PreH10 : (((@Zlength Z) (head_data)) = nv)) (PreH11 : (((@Zlength Z) (to_done)) = ec)) (PreH12 : (((@Zlength Z) (next_done)) = ec)) (PreH13 : (((@Zlength Z) (degree_data)) = nv)) (PreH14 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH15 : (DegreePrefix nv edges i degree_data )) (PreH16 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   (IntArray.full deg_p nv ((@replace_Znth Z) ((Znth i eu_data 0)) (((Znth (Znth i eu_data 0) degree_data 0) + 1 )) (degree_data)) )
   **  (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) ((ec + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)))) )
@@ -2741,7 +3121,35 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   “ ((INT_MIN) <= ((Znth (Znth i ev_data 0) ((@replace_Znth Z) ((Znth i eu_data 0)) (((Znth (Znth i eu_data 0) degree_data 0) + 1 )) (degree_data)) 0) + 1 )) ”
 .
 
-Definition solver_safety_wit_21 :=
+Definition solver_safety_wit_25 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (0 <= i)) (PreH8 : (i <= (nv - 1 ))) (PreH9 : (ec = (2 * i ))) (PreH10 : (((@Zlength Z) (head_data)) = nv)) (PreH11 : (((@Zlength Z) (to_done)) = ec)) (PreH12 : (((@Zlength Z) (next_done)) = ec)) (PreH13 : (((@Zlength Z) (degree_data)) = nv)) (PreH14 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH15 : (DegreePrefix nv edges i degree_data )) (PreH16 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
+  (IntArray.full deg_p nv ((@replace_Znth Z) ((Znth i eu_data 0)) (((Znth (Znth i eu_data 0) degree_data 0) + 1 )) (degree_data)) )
+  **  (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) ((ec + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)))) )
+  **  (IntArray.seg next_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (next_done) (((@cons Z) ((Znth (Znth i eu_data 0) head_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth (Znth i ev_data 0) ((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)) 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg next_p ((ec + 1 ) + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.seg to_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (to_done) (((@cons Z) ((Znth i ev_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth i eu_data 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg to_p ((ec + 1 ) + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "v" ) )) # Int  |-> (Znth i ev_data 0))
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  ((( &( "u" ) )) # Int  |-> (Znth i eu_data 0))
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ec" ) )) # Int  |-> ((ec + 1 ) + 1 ))
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_26 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (0 <= i)) (PreH8 : (i <= (nv - 1 ))) (PreH9 : (ec = (2 * i ))) (PreH10 : (((@Zlength Z) (head_data)) = nv)) (PreH11 : (((@Zlength Z) (to_done)) = ec)) (PreH12 : (((@Zlength Z) (next_done)) = ec)) (PreH13 : (((@Zlength Z) (degree_data)) = nv)) (PreH14 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH15 : (DegreePrefix nv edges i degree_data )) (PreH16 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
   (IntArray.full deg_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) (((Znth (Znth i ev_data 0) ((@replace_Znth Z) ((Znth i eu_data 0)) (((Znth (Znth i eu_data 0) degree_data 0) + 1 )) (degree_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (((Znth (Znth i eu_data 0) degree_data 0) + 1 )) (degree_data)))) )
   **  (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) ((ec + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)))) )
@@ -2767,7 +3175,33 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_22 :=
+Definition solver_safety_wit_27 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_done: (@list Z)) (next_done: (@list Z)) (degree_data: (@list Z)) (i: Z) (ec: Z)  `(Inhabited (Z * Z)) (PreH1 : ((i + 1 ) < nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre nv k edges )) (PreH7 : (0 <= i)) (PreH8 : (i <= (nv - 1 ))) (PreH9 : (ec = (2 * i ))) (PreH10 : (((@Zlength Z) (head_data)) = nv)) (PreH11 : (((@Zlength Z) (to_done)) = ec)) (PreH12 : (((@Zlength Z) (next_done)) = ec)) (PreH13 : (((@Zlength Z) (degree_data)) = nv)) (PreH14 : (AdjacencyBuildState nv edges i head_data to_done next_done )) (PreH15 : (DegreePrefix nv edges i degree_data )) (PreH16 : forall (index : Z), (CurrentEdgeFresh edges index )) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < (nv - 1 ))) -> ((((((0 <= (Znth j eu_data 0)) /\ ((Znth j eu_data 0) < nv)) /\ (0 <= (Znth j ev_data 0))) /\ ((Znth j ev_data 0) < nv)) /\ ((Znth j eu_data 0) = (((@fst Z Z) ((Znth j edges inhabitant))) - 1 ))) /\ ((Znth j ev_data 0) = (((@snd Z Z) ((Znth j edges inhabitant))) - 1 ))))),
+  (IntArray.full deg_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) (((Znth (Znth i ev_data 0) ((@replace_Znth Z) ((Znth i eu_data 0)) (((Znth (Znth i eu_data 0) degree_data 0) + 1 )) (degree_data)) 0) + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (((Znth (Znth i eu_data 0) degree_data 0) + 1 )) (degree_data)))) )
+  **  (IntArray.full head_p nv ((@replace_Znth Z) ((Znth i ev_data 0)) ((ec + 1 )) (((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)))) )
+  **  (IntArray.seg next_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (next_done) (((@cons Z) ((Znth (Znth i eu_data 0) head_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth (Znth i ev_data 0) ((@replace_Znth Z) ((Znth i eu_data 0)) (ec) (head_data)) 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg next_p ((ec + 1 ) + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.seg to_p 0 ((ec + 1 ) + 1 ) ((@app Z) (((@app Z) (to_done) (((@cons Z) ((Znth i ev_data 0)) ((@nil Z)))))) (((@cons Z) ((Znth i eu_data 0)) ((@nil Z))))) )
+  **  (IntArray.undef_seg to_p ((ec + 1 ) + 1 ) ((2 * nv ) - 2 ) )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "ec" ) )) # Int  |-> ((ec + 1 ) + 1 ))
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_28 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (ec: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (ec = ((2 * nv ) - 2 ))) (PreH4 : (1 <= nv)) (PreH5 : (nv <= 100000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 1000000000)) (PreH8 : (Pre nv k edges )) (PreH9 : (GraphPre nv edges )) (PreH10 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH11 : (DegreePrefix nv edges (nv - 1 ) degree_data )),
   ((( &( "ok" ) )) # Int  |->_)
   **  (IntArray.full_shape retval_2 nv )
@@ -2795,7 +3229,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_23 :=
+Definition solver_safety_wit_29 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (ec: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (ec = ((2 * nv ) - 2 ))) (PreH4 : (1 <= nv)) (PreH5 : (nv <= 100000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 1000000000)) (PreH8 : (Pre nv k edges )) (PreH9 : (GraphPre nv edges )) (PreH10 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH11 : (DegreePrefix nv edges (nv - 1 ) degree_data )),
   ((( &( "a" ) )) # Int  |->_)
   **  ((( &( "ok" ) )) # Int  |-> 1)
@@ -2824,7 +3258,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_24 :=
+Definition solver_safety_wit_30 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ok: Z) (ec: Z) (p: Z) (d: Z)  (PreH1 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH2 : (BFSResult nv edges a second_parent second_dist b )) (PreH3 : (0 <= a)) (PreH4 : (a < nv)) (PreH5 : (0 <= b)) (PreH6 : (b < nv)) (PreH7 : (ok = 1)) (PreH8 : (ec = ((2 * nv ) - 2 ))) (PreH9 : (1 <= nv)) (PreH10 : (nv <= 100000)) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (GraphPre nv edges )) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (DegreePrefix nv edges (nv - 1 ) degree_data )),
   (IntArray.full d nv second_dist )
   **  ((( &( "a" ) )) # Int  |-> a)
@@ -2854,7 +3288,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT64_MIN) <= (2 * k )) ”
 .
 
-Definition solver_safety_wit_25 :=
+Definition solver_safety_wit_31 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ok: Z) (ec: Z) (p: Z) (d: Z)  (PreH1 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH2 : (BFSResult nv edges a second_parent second_dist b )) (PreH3 : (0 <= a)) (PreH4 : (a < nv)) (PreH5 : (0 <= b)) (PreH6 : (b < nv)) (PreH7 : (ok = 1)) (PreH8 : (ec = ((2 * nv ) - 2 ))) (PreH9 : (1 <= nv)) (PreH10 : (nv <= 100000)) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (GraphPre nv edges )) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (DegreePrefix nv edges (nv - 1 ) degree_data )),
   (IntArray.full d nv second_dist )
   **  ((( &( "a" ) )) # Int  |-> a)
@@ -2884,7 +3318,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 2) ”
 .
 
-Definition solver_safety_wit_26 :=
+Definition solver_safety_wit_32 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ok: Z) (ec: Z) (p: Z) (d: Z)  (PreH1 : ((Znth b second_dist 0) <> (2 * k ))) (PreH2 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH3 : (BFSResult nv edges a second_parent second_dist b )) (PreH4 : (0 <= a)) (PreH5 : (a < nv)) (PreH6 : (0 <= b)) (PreH7 : (b < nv)) (PreH8 : (ok = 1)) (PreH9 : (ec = ((2 * nv ) - 2 ))) (PreH10 : (1 <= nv)) (PreH11 : (nv <= 100000)) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (GraphPre nv edges )) (PreH15 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH16 : (DegreePrefix nv edges (nv - 1 ) degree_data )),
   (IntArray.full d nv second_dist )
   **  ((( &( "a" ) )) # Int  |-> a)
@@ -2914,7 +3348,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_27 :=
+Definition solver_safety_wit_33 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ok: Z) (ec: Z) (p: Z) (d: Z)  (PreH1 : ((Znth b second_dist 0) <> (2 * k ))) (PreH2 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH3 : (BFSResult nv edges a second_parent second_dist b )) (PreH4 : (0 <= a)) (PreH5 : (a < nv)) (PreH6 : (0 <= b)) (PreH7 : (b < nv)) (PreH8 : (ok = 1)) (PreH9 : (ec = ((2 * nv ) - 2 ))) (PreH10 : (1 <= nv)) (PreH11 : (nv <= 100000)) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (GraphPre nv edges )) (PreH15 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH16 : (DegreePrefix nv edges (nv - 1 ) degree_data )),
   ((( &( "i" ) )) # Int64  |->_)
   **  ((( &( "center" ) )) # Int  |-> b)
@@ -2946,7 +3380,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_28 :=
+Definition solver_safety_wit_34 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ok: Z) (ec: Z) (p: Z) (d: Z)  (PreH1 : ((Znth b second_dist 0) = (2 * k ))) (PreH2 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH3 : (BFSResult nv edges a second_parent second_dist b )) (PreH4 : (0 <= a)) (PreH5 : (a < nv)) (PreH6 : (0 <= b)) (PreH7 : (b < nv)) (PreH8 : (ok = 1)) (PreH9 : (ec = ((2 * nv ) - 2 ))) (PreH10 : (1 <= nv)) (PreH11 : (nv <= 100000)) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (GraphPre nv edges )) (PreH15 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH16 : (DegreePrefix nv edges (nv - 1 ) degree_data )),
   ((( &( "i" ) )) # Int64  |->_)
   **  ((( &( "center" ) )) # Int  |-> b)
@@ -2978,7 +3412,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_29 :=
+Definition solver_safety_wit_35 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (ok: Z) (i: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : (i < k)) (PreH2 : (ok <> 0)) (PreH3 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH4 : (BFSResult nv edges a second_parent second_dist b )) (PreH5 : (GraphPre nv edges )) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH7 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH8 : (ec = ((2 * nv ) - 2 ))) (PreH9 : (1 <= nv)) (PreH10 : (nv <= 100000)) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (DiameterDecision k second_dist b ok )) (PreH14 : (0 <= i)) (PreH15 : (i <= k)) (PreH16 : (0 <= center)) (PreH17 : (center < nv)) (PreH18 : (AncestorAfter second_parent b i center )),
   (IntArray.full p nv second_parent )
   **  ((( &( "a" ) )) # Int  |-> a)
@@ -3010,7 +3444,39 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT64_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_30 :=
+Definition solver_safety_wit_36 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (ok: Z) (i: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : (i < k)) (PreH2 : (ok <> 0)) (PreH3 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH4 : (BFSResult nv edges a second_parent second_dist b )) (PreH5 : (GraphPre nv edges )) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH7 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH8 : (ec = ((2 * nv ) - 2 ))) (PreH9 : (1 <= nv)) (PreH10 : (nv <= 100000)) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (DiameterDecision k second_dist b ok )) (PreH14 : (0 <= i)) (PreH15 : (i <= k)) (PreH16 : (0 <= center)) (PreH17 : (center < nv)) (PreH18 : (AncestorAfter second_parent b i center )),
+  (IntArray.full p nv second_parent )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "i" ) )) # Int64  |-> i)
+  **  ((( &( "center" ) )) # Int  |-> (Znth center second_parent 0))
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  (IntArray.full deg_p nv degree_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+  **  (IntArray.full d nv second_dist )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_37 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (ok: Z) (i: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : (i >= k)) (PreH2 : (ok <> 0)) (PreH3 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH4 : (BFSResult nv edges a second_parent second_dist b )) (PreH5 : (GraphPre nv edges )) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH7 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH8 : (ec = ((2 * nv ) - 2 ))) (PreH9 : (1 <= nv)) (PreH10 : (nv <= 100000)) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (DiameterDecision k second_dist b ok )) (PreH14 : (0 <= i)) (PreH15 : (i <= k)) (PreH16 : (0 <= center)) (PreH17 : (center < nv)) (PreH18 : (AncestorAfter second_parent b i center )) (PreH19 : (ok = 0)),
   ((( &( "a" ) )) # Int  |-> a)
   **  ((( &( "b" ) )) # Int  |-> b)
@@ -3040,7 +3506,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   “ False ”
 .
 
-Definition solver_safety_wit_31 :=
+Definition solver_safety_wit_38 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (ok: Z) (i: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : (ok = 0)) (PreH2 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH3 : (BFSResult nv edges a second_parent second_dist b )) (PreH4 : (GraphPre nv edges )) (PreH5 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH6 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH7 : (ec = ((2 * nv ) - 2 ))) (PreH8 : (1 <= nv)) (PreH9 : (nv <= 100000)) (PreH10 : (1 <= k)) (PreH11 : (k <= 1000000000)) (PreH12 : (DiameterDecision k second_dist b ok )) (PreH13 : (0 <= i)) (PreH14 : (i <= k)) (PreH15 : (0 <= center)) (PreH16 : (center < nv)) (PreH17 : (AncestorAfter second_parent b i center )) (PreH18 : (ok <> 0)),
   ((( &( "a" ) )) # Int  |-> a)
   **  ((( &( "b" ) )) # Int  |-> b)
@@ -3070,7 +3536,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   “ False ”
 .
 
-Definition solver_safety_wit_32 :=
+Definition solver_safety_wit_39 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ok: Z) (ec: Z) (center: Z) (p: Z) (d: Z) (retval: Z) (parent_data: (@list Z)) (dist_data: (@list Z))  (PreH1 : (BFSResult nv edges center parent_data dist_data retval )) (PreH2 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH3 : (BFSResult nv edges a second_parent second_dist b )) (PreH4 : (GraphPre nv edges )) (PreH5 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH6 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH7 : (ok = 1)) (PreH8 : (1 <= nv)) (PreH9 : (nv <= 100000)) (PreH10 : (1 <= k)) (PreH11 : (k <= 1000000000)) (PreH12 : (ec = ((2 * nv ) - 2 ))) (PreH13 : (0 <= center)) (PreH14 : (center < nv)) (PreH15 : (AncestorAfter second_parent b k center )) (PreH16 : ((Znth b second_dist 0) = (2 * k ))),
   ((( &( "v" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> nv)
@@ -3102,7 +3568,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_33 :=
+Definition solver_safety_wit_40 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (ok: Z) (i: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : (ok = 0)) (PreH2 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH3 : (BFSResult nv edges a second_parent second_dist b )) (PreH4 : (GraphPre nv edges )) (PreH5 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH6 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH7 : (ec = ((2 * nv ) - 2 ))) (PreH8 : (1 <= nv)) (PreH9 : (nv <= 100000)) (PreH10 : (1 <= k)) (PreH11 : (k <= 1000000000)) (PreH12 : (DiameterDecision k second_dist b ok )) (PreH13 : (0 <= i)) (PreH14 : (i <= k)) (PreH15 : (0 <= center)) (PreH16 : (center < nv)) (PreH17 : (AncestorAfter second_parent b i center )) (PreH18 : (ok = 0)),
   ((( &( "v" ) )) # Int  |->_)
   **  ((( &( "a" ) )) # Int  |-> a)
@@ -3134,7 +3600,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_34 :=
+Definition solver_safety_wit_41 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v center_dist 0) = k)) (PreH2 : ((Znth v center_dist 0) <= k)) (PreH3 : (v < nv)) (PreH4 : (ok <> 0)) (PreH5 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH6 : (BFSResult nv edges a second_parent second_dist b )) (PreH7 : (GraphPre nv edges )) (PreH8 : (1 <= k)) (PreH9 : (k <= 1000000000)) (PreH10 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH11 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH12 : (ec = ((2 * nv ) - 2 ))) (PreH13 : (0 <= v)) (PreH14 : (v <= nv)) (PreH15 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
   (IntArray.full deg_p nv degree_data )
   **  (IntArray.full d nv center_dist )
@@ -3166,7 +3632,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_35 :=
+Definition solver_safety_wit_42 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v center_dist 0) >= k)) (PreH2 : ((Znth v center_dist 0) <> k)) (PreH3 : ((Znth v center_dist 0) <= k)) (PreH4 : (v < nv)) (PreH5 : (ok <> 0)) (PreH6 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH7 : (BFSResult nv edges a second_parent second_dist b )) (PreH8 : (GraphPre nv edges )) (PreH9 : (1 <= k)) (PreH10 : (k <= 1000000000)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH12 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH13 : (ec = ((2 * nv ) - 2 ))) (PreH14 : (0 <= v)) (PreH15 : (v <= nv)) (PreH16 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
   (IntArray.full d nv center_dist )
   **  ((( &( "a" ) )) # Int  |-> a)
@@ -3197,7 +3663,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   “ False ”
 .
 
-Definition solver_safety_wit_36 :=
+Definition solver_safety_wit_43 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v center_dist 0) < k)) (PreH2 : ((Znth v degree_data 0) = 1)) (PreH3 : ((Znth v center_dist 0) = k)) (PreH4 : ((Znth v center_dist 0) <= k)) (PreH5 : (v < nv)) (PreH6 : (ok <> 0)) (PreH7 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH8 : (BFSResult nv edges a second_parent second_dist b )) (PreH9 : (GraphPre nv edges )) (PreH10 : (1 <= k)) (PreH11 : (k <= 1000000000)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH13 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH14 : (ec = ((2 * nv ) - 2 ))) (PreH15 : (0 <= v)) (PreH16 : (v <= nv)) (PreH17 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
   (IntArray.full d nv center_dist )
   **  (IntArray.full deg_p nv degree_data )
@@ -3228,7 +3694,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   “ False ”
 .
 
-Definition solver_safety_wit_37 :=
+Definition solver_safety_wit_44 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : (v = center)) (PreH2 : ((Znth v center_dist 0) < k)) (PreH3 : ((Znth v center_dist 0) <> k)) (PreH4 : ((Znth v center_dist 0) <= k)) (PreH5 : (v < nv)) (PreH6 : (ok <> 0)) (PreH7 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH8 : (BFSResult nv edges a second_parent second_dist b )) (PreH9 : (GraphPre nv edges )) (PreH10 : (1 <= k)) (PreH11 : (k <= 1000000000)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH13 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH14 : (ec = ((2 * nv ) - 2 ))) (PreH15 : (0 <= v)) (PreH16 : (v <= nv)) (PreH17 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
   (IntArray.full deg_p nv degree_data )
   **  (IntArray.full d nv center_dist )
@@ -3260,7 +3726,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 3) ”
 .
 
-Definition solver_safety_wit_38 :=
+Definition solver_safety_wit_45 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : (v <> center)) (PreH2 : ((Znth v degree_data 0) >= 3)) (PreH3 : (v = center)) (PreH4 : ((Znth v center_dist 0) < k)) (PreH5 : ((Znth v center_dist 0) <> k)) (PreH6 : ((Znth v center_dist 0) <= k)) (PreH7 : (v < nv)) (PreH8 : (ok <> 0)) (PreH9 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH10 : (BFSResult nv edges a second_parent second_dist b )) (PreH11 : (GraphPre nv edges )) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH16 : (ec = ((2 * nv ) - 2 ))) (PreH17 : (0 <= v)) (PreH18 : (v <= nv)) (PreH19 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
   (IntArray.full deg_p nv degree_data )
   **  (IntArray.full d nv center_dist )
@@ -3291,7 +3757,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   “ False ”
 .
 
-Definition solver_safety_wit_39 :=
+Definition solver_safety_wit_46 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : (v = center)) (PreH2 : (v <> center)) (PreH3 : ((Znth v center_dist 0) < k)) (PreH4 : ((Znth v center_dist 0) <> k)) (PreH5 : ((Znth v center_dist 0) <= k)) (PreH6 : (v < nv)) (PreH7 : (ok <> 0)) (PreH8 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH9 : (BFSResult nv edges a second_parent second_dist b )) (PreH10 : (GraphPre nv edges )) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH14 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH15 : (ec = ((2 * nv ) - 2 ))) (PreH16 : (0 <= v)) (PreH17 : (v <= nv)) (PreH18 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
   (IntArray.full d nv center_dist )
   **  ((( &( "a" ) )) # Int  |-> a)
@@ -3322,7 +3788,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   “ False ”
 .
 
-Definition solver_safety_wit_40 :=
+Definition solver_safety_wit_47 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : (v <> center)) (PreH2 : (v <> center)) (PreH3 : ((Znth v center_dist 0) < k)) (PreH4 : ((Znth v center_dist 0) <> k)) (PreH5 : ((Znth v center_dist 0) <= k)) (PreH6 : (v < nv)) (PreH7 : (ok <> 0)) (PreH8 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH9 : (BFSResult nv edges a second_parent second_dist b )) (PreH10 : (GraphPre nv edges )) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH14 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH15 : (ec = ((2 * nv ) - 2 ))) (PreH16 : (0 <= v)) (PreH17 : (v <= nv)) (PreH18 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
   (IntArray.full deg_p nv degree_data )
   **  (IntArray.full d nv center_dist )
@@ -3354,232 +3820,8 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= 4) ”
 .
 
-Definition solver_safety_wit_41 :=
-forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) <> 1)) (PreH2 : ((Znth v center_dist 0) = k)) (PreH3 : ((Znth v center_dist 0) <= k)) (PreH4 : (v < nv)) (PreH5 : (ok <> 0)) (PreH6 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH7 : (BFSResult nv edges a second_parent second_dist b )) (PreH8 : (GraphPre nv edges )) (PreH9 : (1 <= k)) (PreH10 : (k <= 1000000000)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH12 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH13 : (ec = ((2 * nv ) - 2 ))) (PreH14 : (0 <= v)) (PreH15 : (v <= nv)) (PreH16 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
-  (IntArray.full deg_p nv degree_data )
-  **  (IntArray.full d nv center_dist )
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "nn" ) )) # Int  |-> nv)
-  **  ((( &( "eu" ) )) # Ptr  |-> eu)
-  **  ((( &( "ev" ) )) # Ptr  |-> ev)
-  **  ((( &( "k" ) )) # Int64  |-> k)
-  **  ((( &( "ec" ) )) # Int  |-> ec)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ok" ) )) # Int  |-> ok)
-  **  ((( &( "center" ) )) # Int  |-> center)
-  **  (IntArray.full eu (nv - 1 ) eu_data )
-  **  (IntArray.full ev (nv - 1 ) ev_data )
-  **  ((( &( "n" ) )) # Int  |-> nv)
-  **  ((( &( "head" ) )) # Ptr  |-> head_p)
-  **  ((( &( "to" ) )) # Ptr  |-> to_p)
-  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
-  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
-  **  (IntArray.full head_p nv head_data )
-  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
-  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
-  **  ((( &( "p" ) )) # Ptr  |-> p)
-  **  (IntArray.full p nv center_parent )
-  **  ((( &( "d" ) )) # Ptr  |-> d)
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition solver_safety_wit_42 :=
-forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v center_dist 0) > k)) (PreH2 : (v < nv)) (PreH3 : (ok <> 0)) (PreH4 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH5 : (BFSResult nv edges a second_parent second_dist b )) (PreH6 : (GraphPre nv edges )) (PreH7 : (1 <= k)) (PreH8 : (k <= 1000000000)) (PreH9 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH10 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH11 : (ec = ((2 * nv ) - 2 ))) (PreH12 : (0 <= v)) (PreH13 : (v <= nv)) (PreH14 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
-  (IntArray.full d nv center_dist )
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "nn" ) )) # Int  |-> nv)
-  **  ((( &( "eu" ) )) # Ptr  |-> eu)
-  **  ((( &( "ev" ) )) # Ptr  |-> ev)
-  **  ((( &( "k" ) )) # Int64  |-> k)
-  **  ((( &( "ec" ) )) # Int  |-> ec)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ok" ) )) # Int  |-> ok)
-  **  ((( &( "center" ) )) # Int  |-> center)
-  **  (IntArray.full eu (nv - 1 ) eu_data )
-  **  (IntArray.full ev (nv - 1 ) ev_data )
-  **  ((( &( "n" ) )) # Int  |-> nv)
-  **  ((( &( "head" ) )) # Ptr  |-> head_p)
-  **  ((( &( "to" ) )) # Ptr  |-> to_p)
-  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
-  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
-  **  (IntArray.full head_p nv head_data )
-  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
-  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
-  **  (IntArray.full deg_p nv degree_data )
-  **  ((( &( "p" ) )) # Ptr  |-> p)
-  **  (IntArray.full p nv center_parent )
-  **  ((( &( "d" ) )) # Ptr  |-> d)
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition solver_safety_wit_43 :=
-forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) < 3)) (PreH2 : (v = center)) (PreH3 : ((Znth v center_dist 0) < k)) (PreH4 : ((Znth v center_dist 0) <> k)) (PreH5 : ((Znth v center_dist 0) <= k)) (PreH6 : (v < nv)) (PreH7 : (ok <> 0)) (PreH8 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH9 : (BFSResult nv edges a second_parent second_dist b )) (PreH10 : (GraphPre nv edges )) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH14 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH15 : (ec = ((2 * nv ) - 2 ))) (PreH16 : (0 <= v)) (PreH17 : (v <= nv)) (PreH18 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
-  (IntArray.full deg_p nv degree_data )
-  **  (IntArray.full d nv center_dist )
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "nn" ) )) # Int  |-> nv)
-  **  ((( &( "eu" ) )) # Ptr  |-> eu)
-  **  ((( &( "ev" ) )) # Ptr  |-> ev)
-  **  ((( &( "k" ) )) # Int64  |-> k)
-  **  ((( &( "ec" ) )) # Int  |-> ec)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ok" ) )) # Int  |-> ok)
-  **  ((( &( "center" ) )) # Int  |-> center)
-  **  (IntArray.full eu (nv - 1 ) eu_data )
-  **  (IntArray.full ev (nv - 1 ) ev_data )
-  **  ((( &( "n" ) )) # Int  |-> nv)
-  **  ((( &( "head" ) )) # Ptr  |-> head_p)
-  **  ((( &( "to" ) )) # Ptr  |-> to_p)
-  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
-  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
-  **  (IntArray.full head_p nv head_data )
-  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
-  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
-  **  ((( &( "p" ) )) # Ptr  |-> p)
-  **  (IntArray.full p nv center_parent )
-  **  ((( &( "d" ) )) # Ptr  |-> d)
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition solver_safety_wit_44 :=
-forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) < 4)) (PreH2 : (v <> center)) (PreH3 : (v <> center)) (PreH4 : ((Znth v center_dist 0) < k)) (PreH5 : ((Znth v center_dist 0) <> k)) (PreH6 : ((Znth v center_dist 0) <= k)) (PreH7 : (v < nv)) (PreH8 : (ok <> 0)) (PreH9 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH10 : (BFSResult nv edges a second_parent second_dist b )) (PreH11 : (GraphPre nv edges )) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH16 : (ec = ((2 * nv ) - 2 ))) (PreH17 : (0 <= v)) (PreH18 : (v <= nv)) (PreH19 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
-  (IntArray.full deg_p nv degree_data )
-  **  (IntArray.full d nv center_dist )
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "nn" ) )) # Int  |-> nv)
-  **  ((( &( "eu" ) )) # Ptr  |-> eu)
-  **  ((( &( "ev" ) )) # Ptr  |-> ev)
-  **  ((( &( "k" ) )) # Int64  |-> k)
-  **  ((( &( "ec" ) )) # Int  |-> ec)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ok" ) )) # Int  |-> ok)
-  **  ((( &( "center" ) )) # Int  |-> center)
-  **  (IntArray.full eu (nv - 1 ) eu_data )
-  **  (IntArray.full ev (nv - 1 ) ev_data )
-  **  ((( &( "n" ) )) # Int  |-> nv)
-  **  ((( &( "head" ) )) # Ptr  |-> head_p)
-  **  ((( &( "to" ) )) # Ptr  |-> to_p)
-  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
-  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
-  **  (IntArray.full head_p nv head_data )
-  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
-  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
-  **  ((( &( "p" ) )) # Ptr  |-> p)
-  **  (IntArray.full p nv center_parent )
-  **  ((( &( "d" ) )) # Ptr  |-> d)
-|--
-  “ (0 <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
-Definition solver_safety_wit_45 :=
-forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) <> 1)) (PreH2 : ((Znth v center_dist 0) = k)) (PreH3 : ((Znth v center_dist 0) <= k)) (PreH4 : (v < nv)) (PreH5 : (ok <> 0)) (PreH6 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH7 : (BFSResult nv edges a second_parent second_dist b )) (PreH8 : (GraphPre nv edges )) (PreH9 : (1 <= k)) (PreH10 : (k <= 1000000000)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH12 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH13 : (ec = ((2 * nv ) - 2 ))) (PreH14 : (0 <= v)) (PreH15 : (v <= nv)) (PreH16 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
-  (IntArray.full deg_p nv degree_data )
-  **  (IntArray.full d nv center_dist )
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "nn" ) )) # Int  |-> nv)
-  **  ((( &( "eu" ) )) # Ptr  |-> eu)
-  **  ((( &( "ev" ) )) # Ptr  |-> ev)
-  **  ((( &( "k" ) )) # Int64  |-> k)
-  **  ((( &( "ec" ) )) # Int  |-> ec)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ok" ) )) # Int  |-> 0)
-  **  ((( &( "center" ) )) # Int  |-> center)
-  **  (IntArray.full eu (nv - 1 ) eu_data )
-  **  (IntArray.full ev (nv - 1 ) ev_data )
-  **  ((( &( "n" ) )) # Int  |-> nv)
-  **  ((( &( "head" ) )) # Ptr  |-> head_p)
-  **  ((( &( "to" ) )) # Ptr  |-> to_p)
-  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
-  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
-  **  (IntArray.full head_p nv head_data )
-  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
-  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
-  **  ((( &( "p" ) )) # Ptr  |-> p)
-  **  (IntArray.full p nv center_parent )
-  **  ((( &( "d" ) )) # Ptr  |-> d)
-|--
-  “ ((v + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (v + 1 )) ”
-.
-
-Definition solver_safety_wit_46 :=
-forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v center_dist 0) > k)) (PreH2 : (v < nv)) (PreH3 : (ok <> 0)) (PreH4 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH5 : (BFSResult nv edges a second_parent second_dist b )) (PreH6 : (GraphPre nv edges )) (PreH7 : (1 <= k)) (PreH8 : (k <= 1000000000)) (PreH9 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH10 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH11 : (ec = ((2 * nv ) - 2 ))) (PreH12 : (0 <= v)) (PreH13 : (v <= nv)) (PreH14 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
-  (IntArray.full d nv center_dist )
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "nn" ) )) # Int  |-> nv)
-  **  ((( &( "eu" ) )) # Ptr  |-> eu)
-  **  ((( &( "ev" ) )) # Ptr  |-> ev)
-  **  ((( &( "k" ) )) # Int64  |-> k)
-  **  ((( &( "ec" ) )) # Int  |-> ec)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ok" ) )) # Int  |-> 0)
-  **  ((( &( "center" ) )) # Int  |-> center)
-  **  (IntArray.full eu (nv - 1 ) eu_data )
-  **  (IntArray.full ev (nv - 1 ) ev_data )
-  **  ((( &( "n" ) )) # Int  |-> nv)
-  **  ((( &( "head" ) )) # Ptr  |-> head_p)
-  **  ((( &( "to" ) )) # Ptr  |-> to_p)
-  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
-  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
-  **  (IntArray.full head_p nv head_data )
-  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
-  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
-  **  (IntArray.full deg_p nv degree_data )
-  **  ((( &( "p" ) )) # Ptr  |-> p)
-  **  (IntArray.full p nv center_parent )
-  **  ((( &( "d" ) )) # Ptr  |-> d)
-|--
-  “ ((v + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (v + 1 )) ”
-.
-
-Definition solver_safety_wit_47 :=
-forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) < 3)) (PreH2 : (v = center)) (PreH3 : ((Znth v center_dist 0) < k)) (PreH4 : ((Znth v center_dist 0) <> k)) (PreH5 : ((Znth v center_dist 0) <= k)) (PreH6 : (v < nv)) (PreH7 : (ok <> 0)) (PreH8 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH9 : (BFSResult nv edges a second_parent second_dist b )) (PreH10 : (GraphPre nv edges )) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH14 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH15 : (ec = ((2 * nv ) - 2 ))) (PreH16 : (0 <= v)) (PreH17 : (v <= nv)) (PreH18 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
-  (IntArray.full deg_p nv degree_data )
-  **  (IntArray.full d nv center_dist )
-  **  ((( &( "a" ) )) # Int  |-> a)
-  **  ((( &( "b" ) )) # Int  |-> b)
-  **  ((( &( "nn" ) )) # Int  |-> nv)
-  **  ((( &( "eu" ) )) # Ptr  |-> eu)
-  **  ((( &( "ev" ) )) # Ptr  |-> ev)
-  **  ((( &( "k" ) )) # Int64  |-> k)
-  **  ((( &( "ec" ) )) # Int  |-> ec)
-  **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ok" ) )) # Int  |-> 0)
-  **  ((( &( "center" ) )) # Int  |-> center)
-  **  (IntArray.full eu (nv - 1 ) eu_data )
-  **  (IntArray.full ev (nv - 1 ) ev_data )
-  **  ((( &( "n" ) )) # Int  |-> nv)
-  **  ((( &( "head" ) )) # Ptr  |-> head_p)
-  **  ((( &( "to" ) )) # Ptr  |-> to_p)
-  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
-  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
-  **  (IntArray.full head_p nv head_data )
-  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
-  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
-  **  ((( &( "p" ) )) # Ptr  |-> p)
-  **  (IntArray.full p nv center_parent )
-  **  ((( &( "d" ) )) # Ptr  |-> d)
-|--
-  “ ((v + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (v + 1 )) ”
-.
-
 Definition solver_safety_wit_48 :=
-forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) < 4)) (PreH2 : (v <> center)) (PreH3 : (v <> center)) (PreH4 : ((Znth v center_dist 0) < k)) (PreH5 : ((Znth v center_dist 0) <> k)) (PreH6 : ((Znth v center_dist 0) <= k)) (PreH7 : (v < nv)) (PreH8 : (ok <> 0)) (PreH9 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH10 : (BFSResult nv edges a second_parent second_dist b )) (PreH11 : (GraphPre nv edges )) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH16 : (ec = ((2 * nv ) - 2 ))) (PreH17 : (0 <= v)) (PreH18 : (v <= nv)) (PreH19 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) <> 1)) (PreH2 : ((Znth v center_dist 0) = k)) (PreH3 : ((Znth v center_dist 0) <= k)) (PreH4 : (v < nv)) (PreH5 : (ok <> 0)) (PreH6 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH7 : (BFSResult nv edges a second_parent second_dist b )) (PreH8 : (GraphPre nv edges )) (PreH9 : (1 <= k)) (PreH10 : (k <= 1000000000)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH12 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH13 : (ec = ((2 * nv ) - 2 ))) (PreH14 : (0 <= v)) (PreH15 : (v <= nv)) (PreH16 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
   (IntArray.full deg_p nv degree_data )
   **  (IntArray.full d nv center_dist )
   **  ((( &( "a" ) )) # Int  |-> a)
@@ -3590,7 +3832,7 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   **  ((( &( "k" ) )) # Int64  |-> k)
   **  ((( &( "ec" ) )) # Int  |-> ec)
   **  ((( &( "v" ) )) # Int  |-> v)
-  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
   **  ((( &( "center" ) )) # Int  |-> center)
   **  (IntArray.full eu (nv - 1 ) eu_data )
   **  (IntArray.full ev (nv - 1 ) ev_data )
@@ -3606,11 +3848,363 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   **  (IntArray.full p nv center_parent )
   **  ((( &( "d" ) )) # Ptr  |-> d)
 |--
-  “ ((v + 1 ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (v + 1 )) ”
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition solver_safety_wit_49 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v center_dist 0) > k)) (PreH2 : (v < nv)) (PreH3 : (ok <> 0)) (PreH4 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH5 : (BFSResult nv edges a second_parent second_dist b )) (PreH6 : (GraphPre nv edges )) (PreH7 : (1 <= k)) (PreH8 : (k <= 1000000000)) (PreH9 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH10 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH11 : (ec = ((2 * nv ) - 2 ))) (PreH12 : (0 <= v)) (PreH13 : (v <= nv)) (PreH14 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+  (IntArray.full d nv center_dist )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "center" ) )) # Int  |-> center)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  (IntArray.full deg_p nv degree_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (IntArray.full p nv center_parent )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition solver_safety_wit_50 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) < 3)) (PreH2 : (v = center)) (PreH3 : ((Znth v center_dist 0) < k)) (PreH4 : ((Znth v center_dist 0) <> k)) (PreH5 : ((Znth v center_dist 0) <= k)) (PreH6 : (v < nv)) (PreH7 : (ok <> 0)) (PreH8 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH9 : (BFSResult nv edges a second_parent second_dist b )) (PreH10 : (GraphPre nv edges )) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH14 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH15 : (ec = ((2 * nv ) - 2 ))) (PreH16 : (0 <= v)) (PreH17 : (v <= nv)) (PreH18 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+  (IntArray.full deg_p nv degree_data )
+  **  (IntArray.full d nv center_dist )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "center" ) )) # Int  |-> center)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (IntArray.full p nv center_parent )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition solver_safety_wit_51 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) < 4)) (PreH2 : (v <> center)) (PreH3 : (v <> center)) (PreH4 : ((Znth v center_dist 0) < k)) (PreH5 : ((Znth v center_dist 0) <> k)) (PreH6 : ((Znth v center_dist 0) <= k)) (PreH7 : (v < nv)) (PreH8 : (ok <> 0)) (PreH9 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH10 : (BFSResult nv edges a second_parent second_dist b )) (PreH11 : (GraphPre nv edges )) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH16 : (ec = ((2 * nv ) - 2 ))) (PreH17 : (0 <= v)) (PreH18 : (v <= nv)) (PreH19 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+  (IntArray.full deg_p nv degree_data )
+  **  (IntArray.full d nv center_dist )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "center" ) )) # Int  |-> center)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (IntArray.full p nv center_parent )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ (0 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition solver_safety_wit_52 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) <> 1)) (PreH2 : ((Znth v center_dist 0) = k)) (PreH3 : ((Znth v center_dist 0) <= k)) (PreH4 : (v < nv)) (PreH5 : (ok <> 0)) (PreH6 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH7 : (BFSResult nv edges a second_parent second_dist b )) (PreH8 : (GraphPre nv edges )) (PreH9 : (1 <= k)) (PreH10 : (k <= 1000000000)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH12 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH13 : (ec = ((2 * nv ) - 2 ))) (PreH14 : (0 <= v)) (PreH15 : (v <= nv)) (PreH16 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+  (IntArray.full deg_p nv degree_data )
+  **  (IntArray.full d nv center_dist )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "center" ) )) # Int  |-> center)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (IntArray.full p nv center_parent )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ ((v + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (v + 1 )) ”
+.
+
+Definition solver_safety_wit_53 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) <> 1)) (PreH2 : ((Znth v center_dist 0) = k)) (PreH3 : ((Znth v center_dist 0) <= k)) (PreH4 : (v < nv)) (PreH5 : (ok <> 0)) (PreH6 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH7 : (BFSResult nv edges a second_parent second_dist b )) (PreH8 : (GraphPre nv edges )) (PreH9 : (1 <= k)) (PreH10 : (k <= 1000000000)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH12 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH13 : (ec = ((2 * nv ) - 2 ))) (PreH14 : (0 <= v)) (PreH15 : (v <= nv)) (PreH16 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+  (IntArray.full deg_p nv degree_data )
+  **  (IntArray.full d nv center_dist )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "center" ) )) # Int  |-> center)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (IntArray.full p nv center_parent )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_54 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v center_dist 0) > k)) (PreH2 : (v < nv)) (PreH3 : (ok <> 0)) (PreH4 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH5 : (BFSResult nv edges a second_parent second_dist b )) (PreH6 : (GraphPre nv edges )) (PreH7 : (1 <= k)) (PreH8 : (k <= 1000000000)) (PreH9 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH10 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH11 : (ec = ((2 * nv ) - 2 ))) (PreH12 : (0 <= v)) (PreH13 : (v <= nv)) (PreH14 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+  (IntArray.full d nv center_dist )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "center" ) )) # Int  |-> center)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  (IntArray.full deg_p nv degree_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (IntArray.full p nv center_parent )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ ((v + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (v + 1 )) ”
+.
+
+Definition solver_safety_wit_55 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v center_dist 0) > k)) (PreH2 : (v < nv)) (PreH3 : (ok <> 0)) (PreH4 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH5 : (BFSResult nv edges a second_parent second_dist b )) (PreH6 : (GraphPre nv edges )) (PreH7 : (1 <= k)) (PreH8 : (k <= 1000000000)) (PreH9 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH10 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH11 : (ec = ((2 * nv ) - 2 ))) (PreH12 : (0 <= v)) (PreH13 : (v <= nv)) (PreH14 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+  (IntArray.full d nv center_dist )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "center" ) )) # Int  |-> center)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  (IntArray.full deg_p nv degree_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (IntArray.full p nv center_parent )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_56 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) < 3)) (PreH2 : (v = center)) (PreH3 : ((Znth v center_dist 0) < k)) (PreH4 : ((Znth v center_dist 0) <> k)) (PreH5 : ((Znth v center_dist 0) <= k)) (PreH6 : (v < nv)) (PreH7 : (ok <> 0)) (PreH8 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH9 : (BFSResult nv edges a second_parent second_dist b )) (PreH10 : (GraphPre nv edges )) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH14 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH15 : (ec = ((2 * nv ) - 2 ))) (PreH16 : (0 <= v)) (PreH17 : (v <= nv)) (PreH18 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+  (IntArray.full deg_p nv degree_data )
+  **  (IntArray.full d nv center_dist )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "center" ) )) # Int  |-> center)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (IntArray.full p nv center_parent )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ ((v + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (v + 1 )) ”
+.
+
+Definition solver_safety_wit_57 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) < 3)) (PreH2 : (v = center)) (PreH3 : ((Znth v center_dist 0) < k)) (PreH4 : ((Znth v center_dist 0) <> k)) (PreH5 : ((Znth v center_dist 0) <= k)) (PreH6 : (v < nv)) (PreH7 : (ok <> 0)) (PreH8 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH9 : (BFSResult nv edges a second_parent second_dist b )) (PreH10 : (GraphPre nv edges )) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH14 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH15 : (ec = ((2 * nv ) - 2 ))) (PreH16 : (0 <= v)) (PreH17 : (v <= nv)) (PreH18 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+  (IntArray.full deg_p nv degree_data )
+  **  (IntArray.full d nv center_dist )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "center" ) )) # Int  |-> center)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (IntArray.full p nv center_parent )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_58 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) < 4)) (PreH2 : (v <> center)) (PreH3 : (v <> center)) (PreH4 : ((Znth v center_dist 0) < k)) (PreH5 : ((Znth v center_dist 0) <> k)) (PreH6 : ((Znth v center_dist 0) <= k)) (PreH7 : (v < nv)) (PreH8 : (ok <> 0)) (PreH9 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH10 : (BFSResult nv edges a second_parent second_dist b )) (PreH11 : (GraphPre nv edges )) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH16 : (ec = ((2 * nv ) - 2 ))) (PreH17 : (0 <= v)) (PreH18 : (v <= nv)) (PreH19 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+  (IntArray.full deg_p nv degree_data )
+  **  (IntArray.full d nv center_dist )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "center" ) )) # Int  |-> center)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (IntArray.full p nv center_parent )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ ((v + 1 ) <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= (v + 1 )) ”
+.
+
+Definition solver_safety_wit_59 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) < 4)) (PreH2 : (v <> center)) (PreH3 : (v <> center)) (PreH4 : ((Znth v center_dist 0) < k)) (PreH5 : ((Znth v center_dist 0) <> k)) (PreH6 : ((Znth v center_dist 0) <= k)) (PreH7 : (v < nv)) (PreH8 : (ok <> 0)) (PreH9 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH10 : (BFSResult nv edges a second_parent second_dist b )) (PreH11 : (GraphPre nv edges )) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH16 : (ec = ((2 * nv ) - 2 ))) (PreH17 : (0 <= v)) (PreH18 : (v <= nv)) (PreH19 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+  (IntArray.full deg_p nv degree_data )
+  **  (IntArray.full d nv center_dist )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "center" ) )) # Int  |-> center)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (IntArray.full p nv center_parent )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_60 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) >= 4)) (PreH2 : (v <> center)) (PreH3 : (v <> center)) (PreH4 : ((Znth v center_dist 0) < k)) (PreH5 : ((Znth v center_dist 0) <> k)) (PreH6 : ((Znth v center_dist 0) <= k)) (PreH7 : (v < nv)) (PreH8 : (ok <> 0)) (PreH9 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH10 : (BFSResult nv edges a second_parent second_dist b )) (PreH11 : (GraphPre nv edges )) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH16 : (ec = ((2 * nv ) - 2 ))) (PreH17 : (0 <= v)) (PreH18 : (v <= nv)) (PreH19 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
   (IntArray.full deg_p nv degree_data )
   **  (IntArray.full d nv center_dist )
@@ -3642,7 +4236,39 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= (v + 1 )) ”
 .
 
-Definition solver_safety_wit_50 :=
+Definition solver_safety_wit_61 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v degree_data 0) >= 4)) (PreH2 : (v <> center)) (PreH3 : (v <> center)) (PreH4 : ((Znth v center_dist 0) < k)) (PreH5 : ((Znth v center_dist 0) <> k)) (PreH6 : ((Znth v center_dist 0) <= k)) (PreH7 : (v < nv)) (PreH8 : (ok <> 0)) (PreH9 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH10 : (BFSResult nv edges a second_parent second_dist b )) (PreH11 : (GraphPre nv edges )) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH16 : (ec = ((2 * nv ) - 2 ))) (PreH17 : (0 <= v)) (PreH18 : (v <= nv)) (PreH19 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+  (IntArray.full deg_p nv degree_data )
+  **  (IntArray.full d nv center_dist )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "center" ) )) # Int  |-> center)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (IntArray.full p nv center_parent )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_62 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : (v = center)) (PreH2 : ((Znth v degree_data 0) >= 3)) (PreH3 : (v = center)) (PreH4 : ((Znth v center_dist 0) < k)) (PreH5 : ((Znth v center_dist 0) <> k)) (PreH6 : ((Znth v center_dist 0) <= k)) (PreH7 : (v < nv)) (PreH8 : (ok <> 0)) (PreH9 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH10 : (BFSResult nv edges a second_parent second_dist b )) (PreH11 : (GraphPre nv edges )) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH16 : (ec = ((2 * nv ) - 2 ))) (PreH17 : (0 <= v)) (PreH18 : (v <= nv)) (PreH19 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
   (IntArray.full deg_p nv degree_data )
   **  (IntArray.full d nv center_dist )
@@ -3674,7 +4300,39 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
   &&  “ ((INT_MIN) <= (v + 1 )) ”
 .
 
-Definition solver_safety_wit_51 :=
+Definition solver_safety_wit_63 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : (v = center)) (PreH2 : ((Znth v degree_data 0) >= 3)) (PreH3 : (v = center)) (PreH4 : ((Znth v center_dist 0) < k)) (PreH5 : ((Znth v center_dist 0) <> k)) (PreH6 : ((Znth v center_dist 0) <= k)) (PreH7 : (v < nv)) (PreH8 : (ok <> 0)) (PreH9 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH10 : (BFSResult nv edges a second_parent second_dist b )) (PreH11 : (GraphPre nv edges )) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH15 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH16 : (ec = ((2 * nv ) - 2 ))) (PreH17 : (0 <= v)) (PreH18 : (v <= nv)) (PreH19 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+  (IntArray.full deg_p nv degree_data )
+  **  (IntArray.full d nv center_dist )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "center" ) )) # Int  |-> center)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (IntArray.full p nv center_parent )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_64 :=
 forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v center_dist 0) >= k)) (PreH2 : ((Znth v degree_data 0) = 1)) (PreH3 : ((Znth v center_dist 0) = k)) (PreH4 : ((Znth v center_dist 0) <= k)) (PreH5 : (v < nv)) (PreH6 : (ok <> 0)) (PreH7 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH8 : (BFSResult nv edges a second_parent second_dist b )) (PreH9 : (GraphPre nv edges )) (PreH10 : (1 <= k)) (PreH11 : (k <= 1000000000)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH13 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH14 : (ec = ((2 * nv ) - 2 ))) (PreH15 : (0 <= v)) (PreH16 : (v <= nv)) (PreH17 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
   (IntArray.full d nv center_dist )
   **  (IntArray.full deg_p nv degree_data )
@@ -3704,6 +4362,38 @@ forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)
 |--
   “ ((v + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (v + 1 )) ”
+.
+
+Definition solver_safety_wit_65 :=
+forall (nv: Z) (edges: (@list (Z * Z))) (eu_data: (@list Z)) (ev_data: (@list Z)) (k: Z) (eu: Z) (ev: Z) (first_parent: (@list Z)) (first_dist: (@list Z)) (second_parent: (@list Z)) (second_dist: (@list Z)) (center_parent: (@list Z)) (center_dist: (@list Z)) (head_p: Z) (to_p: Z) (next_p: Z) (deg_p: Z) (head_data: (@list Z)) (to_data: (@list Z)) (next_data: (@list Z)) (degree_data: (@list Z)) (a: Z) (b: Z) (ec: Z) (v: Z) (ok: Z) (center: Z) (p: Z) (d: Z)  (PreH1 : ((Znth v center_dist 0) >= k)) (PreH2 : ((Znth v degree_data 0) = 1)) (PreH3 : ((Znth v center_dist 0) = k)) (PreH4 : ((Znth v center_dist 0) <= k)) (PreH5 : (v < nv)) (PreH6 : (ok <> 0)) (PreH7 : (BFSResult nv edges 0 first_parent first_dist a )) (PreH8 : (BFSResult nv edges a second_parent second_dist b )) (PreH9 : (GraphPre nv edges )) (PreH10 : (1 <= k)) (PreH11 : (k <= 1000000000)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data )) (PreH13 : (DegreePrefix nv edges (nv - 1 ) degree_data )) (PreH14 : (ec = ((2 * nv ) - 2 ))) (PreH15 : (0 <= v)) (PreH16 : (v <= nv)) (PreH17 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok )),
+  (IntArray.full d nv center_dist )
+  **  (IntArray.full deg_p nv degree_data )
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "nn" ) )) # Int  |-> nv)
+  **  ((( &( "eu" ) )) # Ptr  |-> eu)
+  **  ((( &( "ev" ) )) # Ptr  |-> ev)
+  **  ((( &( "k" ) )) # Int64  |-> k)
+  **  ((( &( "ec" ) )) # Int  |-> ec)
+  **  ((( &( "v" ) )) # Int  |-> v)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "center" ) )) # Int  |-> center)
+  **  (IntArray.full eu (nv - 1 ) eu_data )
+  **  (IntArray.full ev (nv - 1 ) ev_data )
+  **  ((( &( "n" ) )) # Int  |-> nv)
+  **  ((( &( "head" ) )) # Ptr  |-> head_p)
+  **  ((( &( "to" ) )) # Ptr  |-> to_p)
+  **  ((( &( "nxt" ) )) # Ptr  |-> next_p)
+  **  ((( &( "deg" ) )) # Ptr  |-> deg_p)
+  **  (IntArray.full head_p nv head_data )
+  **  (IntArray.full to_p ((2 * nv ) - 2 ) to_data )
+  **  (IntArray.full next_p ((2 * nv ) - 2 ) next_data )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  (IntArray.full p nv center_parent )
+  **  ((( &( "d" ) )) # Ptr  |-> d)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -7919,6 +8609,10 @@ Axiom proof_of_bfs_safety_wit_14 : bfs_safety_wit_14.
 Axiom proof_of_bfs_safety_wit_15 : bfs_safety_wit_15.
 Axiom proof_of_bfs_safety_wit_16 : bfs_safety_wit_16.
 Axiom proof_of_bfs_safety_wit_17 : bfs_safety_wit_17.
+Axiom proof_of_bfs_safety_wit_18 : bfs_safety_wit_18.
+Axiom proof_of_bfs_safety_wit_19 : bfs_safety_wit_19.
+Axiom proof_of_bfs_safety_wit_20 : bfs_safety_wit_20.
+Axiom proof_of_bfs_safety_wit_21 : bfs_safety_wit_21.
 Axiom proof_of_bfs_entail_wit_1 : bfs_entail_wit_1.
 Axiom proof_of_bfs_entail_wit_2 : bfs_entail_wit_2.
 Axiom proof_of_bfs_entail_wit_3 : bfs_entail_wit_3.
@@ -8002,6 +8696,20 @@ Axiom proof_of_solver_safety_wit_48 : solver_safety_wit_48.
 Axiom proof_of_solver_safety_wit_49 : solver_safety_wit_49.
 Axiom proof_of_solver_safety_wit_50 : solver_safety_wit_50.
 Axiom proof_of_solver_safety_wit_51 : solver_safety_wit_51.
+Axiom proof_of_solver_safety_wit_52 : solver_safety_wit_52.
+Axiom proof_of_solver_safety_wit_53 : solver_safety_wit_53.
+Axiom proof_of_solver_safety_wit_54 : solver_safety_wit_54.
+Axiom proof_of_solver_safety_wit_55 : solver_safety_wit_55.
+Axiom proof_of_solver_safety_wit_56 : solver_safety_wit_56.
+Axiom proof_of_solver_safety_wit_57 : solver_safety_wit_57.
+Axiom proof_of_solver_safety_wit_58 : solver_safety_wit_58.
+Axiom proof_of_solver_safety_wit_59 : solver_safety_wit_59.
+Axiom proof_of_solver_safety_wit_60 : solver_safety_wit_60.
+Axiom proof_of_solver_safety_wit_61 : solver_safety_wit_61.
+Axiom proof_of_solver_safety_wit_62 : solver_safety_wit_62.
+Axiom proof_of_solver_safety_wit_63 : solver_safety_wit_63.
+Axiom proof_of_solver_safety_wit_64 : solver_safety_wit_64.
+Axiom proof_of_solver_safety_wit_65 : solver_safety_wit_65.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.

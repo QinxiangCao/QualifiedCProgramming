@@ -3,6 +3,93 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i64], void)%ctype :=
+  fun F =>
+ALL (values: (@list Z)),
+HoareFun ([ * i32; i32;  * i64], void)%ctype
+  (fun '((_ as a), ((_ as n), (_ as b))) =>
+  (“ (2 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((-10000) <= (Znth i values 0)) /\ ((Znth i values 0) <= 10000)) /\ ((Znth i values 0) <> 0))) ”
+  &&  “ (n = ((@Zlength Z) (values))) ”
+  &&  (IntArray.full a n values )
+  **  (Int64Array.undef_full b n )))
+  (fun '((_ as a), ((_ as n), (_ as b))) (_ : unit) =>
+  (EX (out: (@list Z)) ,
+  “ (Spec values out ) ”
+  &&  (IntArray.full a n values )
+  **  (Int64Array.full b n out )))
+  F.
+End solver.
+Module pair_fill.
+Definition default : naive_C_Rules.Spec ([i64; i64;  * i64], void)%ctype :=
+  fun F =>
+HoareFun ([i64; i64;  * i64], void)%ctype
+  (fun '((_ as a), ((_ as b), (_ as out))) =>
+  (“ ((-10000) <= a) ”
+  &&  “ (a <= 10000) ”
+  &&  “ (a <> 0) ”
+  &&  “ ((-10000) <= b) ”
+  &&  “ (b <= 10000) ”
+  &&  “ (b <> 0) ”
+  &&  (Int64Array.undef_full out 2 )))
+  (fun '((_ as a), ((_ as b), (_ as out))) (_ : unit) =>
+  (EX (pair_out: (@list Z)) ,
+  “ (OutputPrefix ((@cons Z) (a) (((@cons Z) (b) ((@nil Z))))) pair_out 0 ) ”
+  &&  (Int64Array.full out 2 pair_out )))
+  F.
+End pair_fill.
+Module gcdll.
+Definition default : naive_C_Rules.Spec ([i64; i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64; i64], i64)%ctype
+  (fun '((_ as a), (_ as b)) =>
+  (“ (1 <= a) ”
+  &&  “ (a <= 10000) ”
+  &&  “ (1 <= b) ”
+  &&  “ (b <= 10000) ”
+  &&  emp))
+  (fun '((_ as a), (_ as b)) retval =>
+  (“ (retval = (GcdValue (a) (b))) ”
+  &&  emp))
+  F.
+End gcdll.
+Module llabs.
+Definition default : naive_C_Rules.Spec ([i64], i64)%ctype :=
+  fun F =>
+HoareFun ([i64], i64)%ctype
+  (fun x =>
+  (“ ((-10000) <= x) ”
+  &&  “ (x <= 10000) ”
+  &&  emp))
+  (fun x retval =>
+  (“ (retval = (Z.abs (x))) ”
+  &&  emp))
+  F.
+End llabs.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module pair_fill.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "pair_fill" ) ) Specs.pair_fill.default.
+End pair_fill.
+Module gcdll.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "gcdll" ) ) Specs.gcdll.default.
+End gcdll.
+Module llabs.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "llabs" ) ) Specs.llabs.default.
+End llabs.
+End FnPtrSpec.
+
 (*----- Function llabs -----*)
 
 Definition llabs_safety_wit_1 :=

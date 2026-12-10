@@ -13,7 +13,7 @@ from pathlib import Path
 
 from generation_tasks import (
     ROOT, TASK_TYPES, BuiltinExport, GenerationTask, ProgramVC, StrategyVC,
-    command, discover, task_name, temporary_outputs,
+    apply_proof_assembly_policy, command, discover, task_name, temporary_outputs,
 )
 
 class Job:
@@ -41,7 +41,10 @@ class Job:
             args, self.output = command(self.task)
             self.output.mkdir(parents=True, exist_ok=True)
             await self.run_process(args)
-        except OSError as error:
+            if self.succeeded:
+                apply_proof_assembly_policy(self.task, self.output)
+        except (OSError, ValueError) as error:
+            self.code = 1
             self.log.write((str(error) + "\n").encode("utf-8"))
         self.cleanup_output()
 

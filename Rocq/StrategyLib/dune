@@ -1,6 +1,7 @@
 ; Converted from:
 ; - _CoqProject: -R Rocq/StrategyLib SimpleC.StrategyLib
-(coq.theory
- (name SimpleC.StrategyLib))
+(rocq.theory
+ (name SimpleC.StrategyLib)
+ (theories Stdlib))
 
 (include_subdirs qualified)

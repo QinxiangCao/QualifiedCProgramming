@@ -1,13 +1,7 @@
 Require Import SumLib.ZRange.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Bool.Bool.
-Require Import Coq.Strings.String.
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.RelationClasses.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith Bool String List.
+From Corelib Require Import RelationClasses Morphisms.
+From Stdlib Require Import Psatz Lia Permutation.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib MonotonicList VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.

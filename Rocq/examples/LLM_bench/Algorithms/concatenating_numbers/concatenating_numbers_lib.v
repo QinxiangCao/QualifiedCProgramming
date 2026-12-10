@@ -1,8 +1,5 @@
 Require Export SimpleC.EE.LLM_bench.Algorithms.decimal_digits.decimal_digits_lib.
-Require Import Coq.Lists.List.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import List ZArith Lia Permutation.
 Require Import AUXLib.ListLib.
 Require Import MaxMinLib.MaxMin.
 
@@ -201,7 +198,7 @@ Definition LargestConcatenation
     (Permutation (paired_items rows lens))
     concatenate_items output.
 
-Require Import Coq.ZArith.Zpow_facts.
+From Stdlib Require Import Zpow_facts.
 Lemma concat_left_digit_bounds__safety_arithmetic :
   forall rows lens count width i j position,
     RowsWellFormed rows lens count width ->

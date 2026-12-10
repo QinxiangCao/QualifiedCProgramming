@@ -1,9 +1,6 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Classes.Morphisms.
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Arith.Wf_nat.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import List.
+From Corelib Require Import Morphisms.
+From Stdlib Require Import ZArith Classical_Prop Wf_nat Psatz.
 Require Import SetsClass.SetsClass.
 From GraphLib Require Import graph_basic reachable_basic reachable_restricted path Zweight.
 From MaxMinLib Require Import MaxMin Interface.
@@ -102,7 +99,7 @@ Proof.
   rewrite Hedge in Hlen; simpl in Hlen. 
   apply Some_injection in Hhd. erewrite head_valid in Hhd; eauto. 
   apply Some_injection in Htl. erewrite tail_valid in Htl; eauto. 
-  rewrite <- nth_error_O in Hhd. 
+  rewrite <- nth_error_0 in Hhd.
   unfold tl_error in Htl; rewrite Hlen in Htl.
   pose proof Hstep 0%nat u v e ltac:(rewrite Hedge; simpl; lia) ltac:(rewrite Hedge; simpl; auto) Hhd Htl.
   apply H.

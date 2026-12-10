@@ -51,20 +51,11 @@ forall (PreH1 : (1 <= ((@Zlength Int) (l_data)))) (PreH2 : (((@Zlength Int) (l_d
   &&  emp
 )
 
-theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P041_1054C_candies_distribution_goal.solver_entail_wit_1 := by
-  change canonical_solver_entail_wit_1
-  unfold canonical_solver_entail_wit_1
+theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P041_1054C_candies_distribution_goal.solver_entail_wit_1  := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P041_1054C_candies_distribution_goal.solver_entail_wit_1
   right
   intro l_data r_data n H1 H2 H3 H4 H5 H6 state hh
-  have hr : ∀ k,0≤k ∧ k<n → 0≤Znth k r_data 0 ∧ Znth k r_data 0≤n := by
-    intro k hk
-    have h:=H5 k (by omega)
-    omega
-  have hl : ∀ k,0≤k ∧ k<n → 0≤Znth k l_data 0 ∧ Znth k l_data 0≤n := by
-    intro k hk
-    have h:=H4 k (by omega)
-    omega
-  exact ⟨candidate_zero n l_data r_data,hr,hl,hh.2⟩
+  exact ⟨candidate_zero n l_data r_data, hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
 (

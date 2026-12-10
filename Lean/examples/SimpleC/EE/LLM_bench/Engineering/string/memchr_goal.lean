@@ -108,6 +108,18 @@ forall (PreH1 : ((Znth i bytes (0 : Int)) ≠ c)) (PreH2 : (i < n)) (PreH3 : ( S
 
 noncomputable def memchr_safety_wit_3 : Prop :=
   forall (bytes : (List Int)) (s : Int) (c : Int) (n : Int) (i : Int) ,
+forall (PreH1 : ((Znth i bytes (0 : Int)) ≠ c)) (PreH2 : (i < n)) (PreH3 : ( SimpleC.stdlib.string_lib.all_ascii  bytes)) (PreH4 : (((@Zlength Int) (bytes)) = n)) (PreH5 : ((0 : Int) <= c)) (PreH6 : (c <= 127)) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((@Znth Int) (k) (bytes) ((0 : Int))) ≠ c))) ,
+  (charArray.full s n bytes)
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "c" ) )) # Int |-> (c))
+  ** ((( &( "n" ) )) # Int |-> (n))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def memchr_safety_wit_4 : Prop :=
+  forall (bytes : (List Int)) (s : Int) (c : Int) (n : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ( SimpleC.stdlib.string_lib.all_ascii  bytes)) (PreH3 : (((@Zlength Int) (bytes)) = n)) (PreH4 : ((0 : Int) <= c)) (PreH5 : (c <= 127)) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((@Znth Int) (k) (bytes) ((0 : Int))) ≠ c))) ,
   ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "s" ) )) # Ptr |-> (s))
@@ -150,8 +162,7 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.all_ascii  bytes)) (PreH2 : (((@Zlen
   forall (k : Int), ((((0 : Int) <= k) ∧ (k < (0 : Int))) -> (((@Znth Int) (k) (bytes) ((0 : Int))) ≠ c))
 
 noncomputable def memchr_entail_wit_2 : Prop :=
-  (
-forall (bytes : (List Int)) (s : Int) (c : Int) (n : Int) (i : Int) ,
+  forall (bytes : (List Int)) (s : Int) (c : Int) (n : Int) (i : Int) ,
 forall (PreH1 : ((Znth i bytes (0 : Int)) ≠ c)) (PreH2 : (i < n)) (PreH3 : ( SimpleC.stdlib.string_lib.all_ascii  bytes)) (PreH4 : (((@Zlength Int) (bytes)) = n)) (PreH5 : ((0 : Int) <= c)) (PreH6 : (c <= 127)) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((@Znth Int) (k) (bytes) ((0 : Int))) ≠ c))) ,
   (charArray.full s n bytes)
 |--
@@ -165,20 +176,6 @@ forall (PreH1 : ((Znth i bytes (0 : Int)) ≠ c)) (PreH2 : (i < n)) (PreH3 : ( S
   “ ((i + 1) <= n) ” &&
   “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((@Znth Int) (k) (bytes) ((0 : Int))) ≠ c)) ”
   &&  (charArray.full s n bytes)
-) ∨
-(
-forall (bytes : (List Int)) (c : Int) (n : Int) (i : Int) ,
-forall (PreH1 : ((Znth i bytes (0 : Int)) ≠ c)) (PreH2 : (i < n)) (PreH3 : ( SimpleC.stdlib.string_lib.all_ascii  bytes)) (PreH4 : (((@Zlength Int) (bytes)) = n)) (PreH5 : ((0 : Int) <= c)) (PreH6 : (c <= 127)) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((@Znth Int) (k) (bytes) ((0 : Int))) ≠ c))) ,
-  TT && emp 
-|--
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((@Znth Int) (k) (bytes) ((0 : Int))) ≠ c)) ”
-  &&  emp
-)
-
-noncomputable def memchr_entail_wit_2_split_goal_1 : Prop :=
-  forall (bytes : (List Int)) (c : Int) (n : Int) (i : Int) ,
-forall (PreH1 : ((Znth i bytes (0 : Int)) ≠ c)) (PreH2 : (i < n)) (PreH3 : ( SimpleC.stdlib.string_lib.all_ascii  bytes)) (PreH4 : (((@Zlength Int) (bytes)) = n)) (PreH5 : ((0 : Int) <= c)) (PreH6 : (c <= 127)) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((@Znth Int) (k) (bytes) ((0 : Int))) ≠ c))) ,
-  forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((@Znth Int) (k) (bytes) ((0 : Int))) ≠ c))
 
 noncomputable def memchr_return_wit_1 : Prop :=
   (
@@ -249,9 +246,10 @@ structure VC_Correct : Type where
   proof_of_memchr_safety_wit_1 : memchr_safety_wit_1
   proof_of_memchr_safety_wit_2 : memchr_safety_wit_2
   proof_of_memchr_safety_wit_3 : memchr_safety_wit_3
+  proof_of_memchr_safety_wit_4 : memchr_safety_wit_4
+  proof_of_memchr_entail_wit_2 : memchr_entail_wit_2
   proof_of_memchr_partial_solve_wit_1 : memchr_partial_solve_wit_1
   proof_of_memchr_entail_wit_1 : memchr_entail_wit_1
-  proof_of_memchr_entail_wit_2 : memchr_entail_wit_2
   proof_of_memchr_return_wit_1 : memchr_return_wit_1
   proof_of_memchr_return_wit_2 : memchr_return_wit_2
 

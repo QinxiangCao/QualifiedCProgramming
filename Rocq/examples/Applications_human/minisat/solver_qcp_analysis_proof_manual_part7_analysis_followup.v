@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-Require Import Coq.Reals.Reals.
+From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -564,7 +564,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_48_learnt : solver_analyze_safety_wit_48_learnt.
+Lemma proof_of_solver_analyze_safety_wit_63_learnt : solver_analyze_safety_wit_63_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  split_pures.

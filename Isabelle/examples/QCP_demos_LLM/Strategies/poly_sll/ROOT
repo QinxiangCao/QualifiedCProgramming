@@ -1,0 +1,3 @@
+session Strategy_poly_sll = SimpleC_Printer_Interface +
+  options [quick_and_dirty=false, threads=1, parallel_proofs=0]
+  theories poly_sll_strategy_goal poly_sll_strategy_proof poly_sll_strategy_goal_check

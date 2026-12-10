@@ -228,6 +228,20 @@ forall (PreH1 : ((Z.quot (((Znth i wants_data (0 : Int)) + m) - 1) m) >= best)) 
 
 noncomputable def solver_safety_wit_11 : Prop :=
   forall (wants_data : (List Int)) (wants : Int) (n : Int) (m : Int) (i : Int) (answer : Int) (best : Int) ,
+forall (PreH1 : ((Z.quot (((Znth i wants_data (0 : Int)) + m) - 1) m) >= best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Int) (wants_data)))) (PreH4 : (((@Zlength Int) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (wants_data)))) -> ((1 <= (Znth j wants_data (0 : Int))) ∧ ((Znth j wants_data (0 : Int)) <= 100)))) (PreH8 : (n = ((@Zlength Int) (wants_data)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer)) ,
+  (intArray.full wants n wants_data)
+  ** ((( &( "wants" ) )) # Ptr |-> (wants))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "answer" ) )) # Int |-> ((i + 1)))
+  ** ((( &( "best" ) )) # Int |-> ((Z.quot (((Znth i wants_data (0 : Int)) + m) - 1) m)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_12 : Prop :=
+  forall (wants_data : (List Int)) (wants : Int) (n : Int) (m : Int) (i : Int) (answer : Int) (best : Int) ,
 forall (PreH1 : ((Z.quot (((Znth i wants_data (0 : Int)) + m) - 1) m) < best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Int) (wants_data)))) (PreH4 : (((@Zlength Int) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (wants_data)))) -> ((1 <= (Znth j wants_data (0 : Int))) ∧ ((Znth j wants_data (0 : Int)) <= 100)))) (PreH8 : (n = ((@Zlength Int) (wants_data)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer)) ,
   (intArray.full wants n wants_data)
   ** ((( &( "wants" ) )) # Ptr |-> (wants))
@@ -239,6 +253,20 @@ forall (PreH1 : ((Z.quot (((Znth i wants_data (0 : Int)) + m) - 1) m) < best)) (
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_13 : Prop :=
+  forall (wants_data : (List Int)) (wants : Int) (n : Int) (m : Int) (i : Int) (answer : Int) (best : Int) ,
+forall (PreH1 : ((Z.quot (((Znth i wants_data (0 : Int)) + m) - 1) m) < best)) (PreH2 : (i < n)) (PreH3 : (1 <= ((@Zlength Int) (wants_data)))) (PreH4 : (((@Zlength Int) (wants_data)) <= 100)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (wants_data)))) -> ((1 <= (Znth j wants_data (0 : Int))) ∧ ((Znth j wants_data (0 : Int)) <= 100)))) (PreH8 : (n = ((@Zlength Int) (wants_data)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (LastMaxPrefix m wants_data i best answer)) ,
+  (intArray.full wants n wants_data)
+  ** ((( &( "wants" ) )) # Ptr |-> (wants))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "m" ) )) # Int |-> (m))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "answer" ) )) # Int |-> (answer))
+  ** ((( &( "best" ) )) # Int |-> (best))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -387,6 +415,8 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1

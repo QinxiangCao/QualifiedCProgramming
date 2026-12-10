@@ -64,8 +64,8 @@ theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold P082Modulus at h0
   flat_entailer <;> first | assumption | exact True.intro | omega
 
-theorem proof_of_solver_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_26 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_26
+theorem proof_of_solver_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_27 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_27
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) dl)
@@ -88,8 +88,8 @@ theorem proof_of_solver_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold P082Modulus at h1
   flat_entailer <;> first | assumption | exact True.intro | omega
 
-theorem proof_of_solver_safety_wit_31 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_31 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_31
+theorem proof_of_solver_safety_wit_32 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_32 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_32
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   change (naive_C_Rules.Int64Array.full pref ((n + 1) * W) pl)
@@ -114,8 +114,8 @@ theorem proof_of_solver_safety_wit_31 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold P082Modulus at h2
   flat_entailer <;> first | assumption | exact True.intro | omega
 
-theorem proof_of_solver_safety_wit_34 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_34 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_34
+theorem proof_of_solver_safety_wit_35 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_35 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_35
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
   change (naive_C_Rules.Int64Array.full pref ((n + 1) * W) pl)
@@ -138,8 +138,8 @@ theorem proof_of_solver_safety_wit_34 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold P082Modulus at h1
   flat_entailer <;> first | assumption | exact True.intro | omega
 
-theorem proof_of_solver_safety_wit_41 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_41 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_41
+theorem proof_of_solver_safety_wit_42 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_42 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_42
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) dl)
@@ -166,8 +166,8 @@ theorem proof_of_solver_safety_wit_41 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold P082Modulus at h3
   flat_entailer <;> first | assumption | exact True.intro | omega
 
-theorem proof_of_solver_safety_wit_45 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_45 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_45
+theorem proof_of_solver_safety_wit_46 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_46 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_46
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
   change ((( &( "i" ) )) # Int |-> (i))
@@ -187,8 +187,8 @@ theorem proof_of_solver_safety_wit_45 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hhigh: (Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) < 998244353:=Int.tmod_lt_of_pos ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) (by decide)
   flat_entailer <;> first | assumption | exact True.intro | omega
 
-theorem proof_of_solver_safety_wit_51 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_51 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_51
+theorem proof_of_solver_safety_wit_52 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_52 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_52
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   change ((( &( "i" ) )) # Int |-> (i))
@@ -208,8 +208,8 @@ theorem proof_of_solver_safety_wit_51 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hhigh: (Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) < 998244353:=Int.tmod_lt_of_pos ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) (by decide)
   flat_entailer <;> first | assumption | exact True.intro | omega
 
-theorem proof_of_solver_safety_wit_57 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_57 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_57
+theorem proof_of_solver_safety_wit_58 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_58 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_58
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
   change ((( &( "i" ) )) # Int |-> (i))
@@ -229,8 +229,8 @@ theorem proof_of_solver_safety_wit_57 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hhigh: (Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) < 998244353:=Int.tmod_lt_of_pos ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) (by decide)
   flat_entailer <;> first | assumption | exact True.intro | omega
 
-theorem proof_of_solver_safety_wit_63 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_63 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_63
+theorem proof_of_solver_safety_wit_64 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_64 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_64
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
   change ((( &( "i" ) )) # Int |-> (i))
@@ -250,8 +250,8 @@ theorem proof_of_solver_safety_wit_63 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hhigh: (Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) < 998244353:=Int.tmod_lt_of_pos (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) (by decide)
   flat_entailer <;> first | assumption | exact True.intro | omega
 
-theorem proof_of_solver_safety_wit_69 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_69 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_69
+theorem proof_of_solver_safety_wit_70 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_70 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_70
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
@@ -275,8 +275,8 @@ theorem proof_of_solver_safety_wit_69 : SimpleC.EE.LLM_bench.Codeforces.examples
   flat_entailer <;> first | assumption | exact True.intro | (simp only [P082Norm, P082Modulus] at *; have hh := Int.emod_nonneg (0 : Int) (by decide : (998244353 : Int) ≠ 0); omega)
 
 
-theorem proof_of_solver_safety_wit_74 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_74 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_74
+theorem proof_of_solver_safety_wit_75 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_75 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_75
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
@@ -300,8 +300,8 @@ theorem proof_of_solver_safety_wit_74 : SimpleC.EE.LLM_bench.Codeforces.examples
   flat_entailer <;> first | assumption | exact True.intro | (simp only [P082Norm, P082Modulus] at *; have hh := Int.emod_nonneg (0 : Int) (by decide : (998244353 : Int) ≠ 0); omega)
 
 
-theorem proof_of_solver_safety_wit_79 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_79 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_79
+theorem proof_of_solver_safety_wit_80 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_80 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_80
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
@@ -325,8 +325,8 @@ theorem proof_of_solver_safety_wit_79 : SimpleC.EE.LLM_bench.Codeforces.examples
   flat_entailer <;> first | assumption | exact True.intro | (simp only [P082Norm, P082Modulus] at *; have hh := Int.emod_nonneg (0 : Int) (by decide : (998244353 : Int) ≠ 0); omega)
 
 
-theorem proof_of_solver_safety_wit_84 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_84 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_84
+theorem proof_of_solver_safety_wit_85 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_85 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_85
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) 998244353)) (dl)))
@@ -350,8 +350,8 @@ theorem proof_of_solver_safety_wit_84 : SimpleC.EE.LLM_bench.Codeforces.examples
   flat_entailer <;> first | assumption | exact True.intro | (simp only [P082Norm, P082Modulus] at *; have hh := Int.emod_nonneg (0 : Int) (by decide : (998244353 : Int) ≠ 0); omega)
 
 
-theorem proof_of_solver_safety_wit_96 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_96 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_96
+theorem proof_of_solver_safety_wit_102 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_102 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_102
   left
   intro n k dl pl W j dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) dl)
@@ -374,8 +374,8 @@ theorem proof_of_solver_safety_wit_96 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold P082Modulus at h2
   flat_entailer <;> first | assumption | exact True.intro | omega
 
-theorem proof_of_solver_safety_wit_98 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_98 := by
-  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_98
+theorem proof_of_solver_safety_wit_104 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_104 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_104
   left
   intro n k dl pl W j dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) dl)

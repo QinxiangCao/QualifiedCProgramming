@@ -16,6 +16,9 @@ Proof. Admitted.
 Lemma proof_of_initCounts_safety_wit_4 : initCounts_safety_wit_4.
 Proof. Admitted.
 
+Lemma proof_of_initCounts_safety_wit_5 : initCounts_safety_wit_5.
+Proof. Admitted.
+
 Lemma proof_of_initCounts_return_wit_1 : initCounts_return_wit_1.
 Proof. Admitted.
 
@@ -29,6 +32,9 @@ Lemma proof_of_copyCounts_safety_wit_1 : copyCounts_safety_wit_1.
 Proof. Admitted.
 
 Lemma proof_of_copyCounts_safety_wit_2 : copyCounts_safety_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_copyCounts_safety_wit_3 : copyCounts_safety_wit_3.
 Proof. Admitted.
 
 Lemma proof_of_copyCounts_partial_solve_wit_1 : copyCounts_partial_solve_wit_1.
@@ -77,6 +83,12 @@ Lemma proof_of_countChoosingInns_safety_wit_13 : countChoosingInns_safety_wit_13
 Proof. Admitted.
 
 Lemma proof_of_countChoosingInns_safety_wit_14 : countChoosingInns_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_countChoosingInns_safety_wit_15 : countChoosingInns_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_countChoosingInns_safety_wit_16 : countChoosingInns_safety_wit_16.
 Proof. Admitted.
 
 Lemma proof_of_countChoosingInns_entail_wit_7_1 : countChoosingInns_entail_wit_7_1.

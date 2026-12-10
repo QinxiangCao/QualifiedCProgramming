@@ -34,13 +34,6 @@ theorem proof_of_solver_entail_wit_1_red_split_goal_1 : solver_entail_wit_1_red_
   rw [PreH2]
   exact traffic_scan_state_initial__initialization 114 lights PreH3
 
-theorem proof_of_solver_entail_wit_1_red_split_goal_2 : solver_entail_wit_1_red_split_goal_2 := by
-  unfold solver_entail_wit_1_red_split_goal_2
-  intro lights n_pre c_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
-  intro idx hidx
-  apply PreH6 idx
-  omega
-
 theorem proof_of_solver_entail_wit_1_red : solver_entail_wit_1_red := by
   unfold solver_entail_wit_1_red
   right
@@ -50,20 +43,12 @@ theorem proof_of_solver_entail_wit_1_red : solver_entail_wit_1_red := by
   · split_pures <;> dump_pre_spatial
     all_goals first
       | exact (proof_of_solver_entail_wit_1_red_split_goal_1 lights n_pre c_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7)
-      | exact (proof_of_solver_entail_wit_1_red_split_goal_2 lights n_pre c_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7)
 
 theorem proof_of_solver_entail_wit_2_yellow_split_goal_1 : solver_entail_wit_2_yellow_split_goal_1 := by
   unfold solver_entail_wit_2_yellow_split_goal_1
   intro lights n_pre c_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
   rw [PreH2]
   exact traffic_scan_state_initial__initialization 121 lights PreH3
-
-theorem proof_of_solver_entail_wit_2_yellow_split_goal_2 : solver_entail_wit_2_yellow_split_goal_2 := by
-  unfold solver_entail_wit_2_yellow_split_goal_2
-  intro lights n_pre c_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
-  intro idx hidx
-  apply PreH6 idx
-  omega
 
 theorem proof_of_solver_entail_wit_2_yellow : solver_entail_wit_2_yellow := by
   unfold solver_entail_wit_2_yellow
@@ -74,7 +59,6 @@ theorem proof_of_solver_entail_wit_2_yellow : solver_entail_wit_2_yellow := by
   · split_pures <;> dump_pre_spatial
     all_goals first
       | exact (proof_of_solver_entail_wit_2_yellow_split_goal_1 lights n_pre c_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7)
-      | exact (proof_of_solver_entail_wit_2_yellow_split_goal_2 lights n_pre c_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7)
 
 theorem proof_of_solver_entail_wit_3_red_split_goal_1 : solver_entail_wit_3_red_split_goal_1 := by
   unfold solver_entail_wit_3_red_split_goal_1

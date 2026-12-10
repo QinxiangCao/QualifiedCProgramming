@@ -146,6 +146,22 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : for
 noncomputable def solver_safety_wit_5 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (directions)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) («prefix»)) = (i + 1))) (PreH11 : (PrefixSumsPrefix values «prefix»)) ,
+  (int64Array.seg pre (0 : Int) ((i + 1) + 1) («prefix» ++ (((Znth (i - (0 : Int)) «prefix» (0 : Int)) + (Znth i values (0 : Int))) :: (@List.nil Int))))
+  ** (int64Array.undef_seg pre ((i + 1) + 1) (n + 1))
+  ** (intArray.full a n values)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** (charArray.full s n directions)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_6 : Prop :=
+  forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (i : Int) ,
+forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (directions)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) («prefix»)) = (i + 1))) (PreH11 : (PrefixSumsPrefix values «prefix»)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "s" ) )) # Ptr |-> (s))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -159,7 +175,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : for
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (directions)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) («prefix»)) = (i + 1))) (PreH11 : (PrefixSumsPrefix values «prefix»)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -175,7 +191,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : for
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   (
 forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (directions)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) («prefix»)) = (i + 1))) (PreH11 : (PrefixSumsPrefix values «prefix»)) ,
@@ -209,7 +225,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : for
   “ ((-9223372036854775808) <= ((Znth (i - (0 : Int)) «prefix» (0 : Int)) + (Znth i values (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_7_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_8_split_goal_1 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (directions)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) («prefix»)) = (i + 1))) (PreH11 : (PrefixSumsPrefix values «prefix»)) ,
   (intArray.full a n values)
@@ -224,7 +240,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : for
 |--
   “ (((Znth (i - (0 : Int)) «prefix» (0 : Int)) + (Znth i values (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_7_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_8_split_goal_2 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (directions)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) («prefix»)) = (i + 1))) (PreH11 : (PrefixSumsPrefix values «prefix»)) ,
   (intArray.full a n values)
@@ -239,7 +255,7 @@ forall (PreH1 : (i < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : for
 |--
   “ ((-9223372036854775808) <= ((Znth (i - (0 : Int)) «prefix» (0 : Int)) + (Znth i values (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (directions)) = n)) (PreH7 : (PrefixSums values «prefix»)) ,
   ((( &( "score" ) )) # Int64 |->_)
@@ -254,7 +270,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : forall (k : Int), (((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (directions)) = n)) (PreH7 : (PrefixSums values «prefix»)) ,
   ((( &( "r" ) )) # Int |->_)
@@ -271,7 +287,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : forall (k : Int), (((
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_11 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (directions)) = n)) (PreH7 : (PrefixSums values «prefix»)) ,
   ((( &( "r" ) )) # Int |->_)
@@ -288,7 +304,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : forall (k : Int), (((
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_12 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (directions)) = n)) (PreH7 : (PrefixSums values «prefix»)) ,
   ((( &( "l" ) )) # Int |->_)
@@ -304,7 +320,7 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : forall (k : Int), (((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_13 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (directions)) = n)) (PreH8 : (PrefixSums values «prefix»)) (PreH9 : ((0 : Int) <= l)) (PreH10 : (l < n)) (PreH11 : ((0 : Int) <= r)) (PreH12 : (r < n)) (PreH13 : (l <= r)) (PreH14 : ((0 : Int) <= score)) (PreH15 : (score <= 2000000000000000)) (PreH16 : (GreedyProgress values directions l r score)) ,
   (charArray.full s n directions)
@@ -321,7 +337,7 @@ forall (PreH1 : (l < r)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : for
   “ (76 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 76) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_14 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : ((Znth l directions (0 : Int)) ≠ 76)) (PreH2 : (l < r)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (directions)) = n)) (PreH9 : (PrefixSums values «prefix»)) (PreH10 : ((0 : Int) <= l)) (PreH11 : (l < n)) (PreH12 : ((0 : Int) <= r)) (PreH13 : (r < n)) (PreH14 : (l <= r)) (PreH15 : ((0 : Int) <= score)) (PreH16 : (score <= 2000000000000000)) (PreH17 : (GreedyProgress values directions l r score)) ,
   (charArray.full s n directions)
@@ -338,7 +354,24 @@ forall (PreH1 : ((Znth l directions (0 : Int)) ≠ 76)) (PreH2 : (l < r)) (PreH3
   “ ((l + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (l + 1)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_15 : Prop :=
+  forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
+forall (PreH1 : ((Znth l directions (0 : Int)) ≠ 76)) (PreH2 : (l < r)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (directions)) = n)) (PreH9 : (PrefixSums values «prefix»)) (PreH10 : ((0 : Int) <= l)) (PreH11 : (l < n)) (PreH12 : ((0 : Int) <= r)) (PreH13 : (r < n)) (PreH14 : (l <= r)) (PreH15 : ((0 : Int) <= score)) (PreH16 : (score <= 2000000000000000)) (PreH17 : (GreedyProgress values directions l r score)) ,
+  (charArray.full s n directions)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "l" ) )) # Int |-> (l))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "score" ) )) # Int64 |-> (score))
+  ** (intArray.full a n values)
+  ** (int64Array.full pre (n + 1) «prefix»)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (directions)) = n)) (PreH8 : (PrefixSums values «prefix»)) (PreH9 : ((0 : Int) <= l)) (PreH10 : (l < n)) (PreH11 : ((0 : Int) <= r)) (PreH12 : (r < n)) (PreH13 : (l <= r)) (PreH14 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH15 : ((0 : Int) <= score)) (PreH16 : (score <= 2000000000000000)) (PreH17 : (GreedyProgress values directions l r score)) ,
   (charArray.full s n directions)
@@ -355,7 +388,7 @@ forall (PreH1 : (l < r)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : for
   “ (82 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 82) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : ((Znth r directions (0 : Int)) ≠ 82)) (PreH2 : (l < r)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (directions)) = n)) (PreH9 : (PrefixSums values «prefix»)) (PreH10 : ((0 : Int) <= l)) (PreH11 : (l < n)) (PreH12 : ((0 : Int) <= r)) (PreH13 : (r < n)) (PreH14 : (l <= r)) (PreH15 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH16 : ((0 : Int) <= score)) (PreH17 : (score <= 2000000000000000)) (PreH18 : (GreedyProgress values directions l r score)) ,
   (charArray.full s n directions)
@@ -372,7 +405,24 @@ forall (PreH1 : ((Znth r directions (0 : Int)) ≠ 82)) (PreH2 : (l < r)) (PreH3
   “ ((r - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r - 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
+  forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
+forall (PreH1 : ((Znth r directions (0 : Int)) ≠ 82)) (PreH2 : (l < r)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (directions)) = n)) (PreH9 : (PrefixSums values «prefix»)) (PreH10 : ((0 : Int) <= l)) (PreH11 : (l < n)) (PreH12 : ((0 : Int) <= r)) (PreH13 : (r < n)) (PreH14 : (l <= r)) (PreH15 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH16 : ((0 : Int) <= score)) (PreH17 : (score <= 2000000000000000)) (PreH18 : (GreedyProgress values directions l r score)) ,
+  (charArray.full s n directions)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "l" ) )) # Int |-> (l))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "score" ) )) # Int64 |-> (score))
+  ** (intArray.full a n values)
+  ** (int64Array.full pre (n + 1) «prefix»)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_19 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : (l >= r)) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (directions)) = n)) (PreH9 : (PrefixSums values «prefix»)) (PreH10 : ((0 : Int) <= l)) (PreH11 : (l < n)) (PreH12 : ((0 : Int) <= r)) (PreH13 : (r < n)) (PreH14 : (l <= r)) (PreH15 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH16 : ((0 : Int) <= score)) (PreH17 : (score <= 2000000000000000)) (PreH18 : (GreedyProgress values directions l r score)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -388,7 +438,7 @@ forall (PreH1 : (l < r)) (PreH2 : (l >= r)) (PreH3 : (2 <= n)) (PreH4 : (n <= 20
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l >= r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
   (charArray.full s n directions)
@@ -404,7 +454,7 @@ forall (PreH1 : (l >= r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 
 |--
   “ False ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_21 : Prop :=
   (
 forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
@@ -440,7 +490,7 @@ forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 :
   “ ((-9223372036854775808) <= (score + ((Znth (r + 1) «prefix» (0 : Int)) - (Znth l «prefix» (0 : Int))))) ”
 )
 
-noncomputable def solver_safety_wit_18_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_21_split_goal_1 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
   (int64Array.full pre (n + 1) «prefix»)
@@ -456,7 +506,7 @@ forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 :
 |--
   “ ((score + ((Znth (r + 1) «prefix» (0 : Int)) - (Znth l «prefix» (0 : Int)))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_18_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_21_split_goal_2 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
   (int64Array.full pre (n + 1) «prefix»)
@@ -472,7 +522,7 @@ forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 :
 |--
   “ ((-9223372036854775808) <= (score + ((Znth (r + 1) «prefix» (0 : Int)) - (Znth l «prefix» (0 : Int))))) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_22 : Prop :=
   (
 forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
@@ -508,7 +558,7 @@ forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 :
   “ ((-9223372036854775808) <= ((Znth (r + 1) «prefix» (0 : Int)) - (Znth l «prefix» (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_19_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_22_split_goal_1 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
   (int64Array.full pre (n + 1) «prefix»)
@@ -524,7 +574,7 @@ forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 :
 |--
   “ (((Znth (r + 1) «prefix» (0 : Int)) - (Znth l «prefix» (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_19_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_22_split_goal_2 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
   (int64Array.full pre (n + 1) «prefix»)
@@ -540,7 +590,7 @@ forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 :
 |--
   “ ((-9223372036854775808) <= ((Znth (r + 1) «prefix» (0 : Int)) - (Znth l «prefix» (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_23 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
   (charArray.full s n directions)
@@ -557,7 +607,7 @@ forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 :
   “ ((r + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r + 1)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_24 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
   (charArray.full s n directions)
@@ -574,7 +624,7 @@ forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_25 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
   (int64Array.full pre (n + 1) «prefix»)
@@ -591,7 +641,24 @@ forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 :
   “ ((l + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (l + 1)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_26 : Prop :=
+  forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
+forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
+  (int64Array.full pre (n + 1) «prefix»)
+  ** (charArray.full s n directions)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "l" ) )) # Int |-> (l))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "score" ) )) # Int64 |-> ((score + ((Znth (r + 1) «prefix» (0 : Int)) - (Znth l «prefix» (0 : Int))))))
+  ** (intArray.full a n values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_27 : Prop :=
   forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
   (int64Array.full pre (n + 1) «prefix»)
@@ -607,6 +674,23 @@ forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 :
 |--
   “ ((r - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r - 1)) ”
+
+noncomputable def solver_safety_wit_28 : Prop :=
+  forall (values : (List Int)) (directions : (List Int)) (a : Int) (s : Int) (n : Int) (pre : Int) («prefix» : (List Int)) (l : Int) (r : Int) (score : Int) ,
+forall (PreH1 : (l < r)) (PreH2 : ((Znth r directions (0 : Int)) = 82)) (PreH3 : (l < r)) (PreH4 : (2 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 100000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth k directions (0 : Int)) = 76) ∨ ((Znth k directions (0 : Int)) = 82)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (directions)) = n)) (PreH10 : (PrefixSums values «prefix»)) (PreH11 : ((0 : Int) <= l)) (PreH12 : (l < n)) (PreH13 : ((0 : Int) <= r)) (PreH14 : (r < n)) (PreH15 : (l <= r)) (PreH16 : ((l < r) -> ((Znth l directions (0 : Int)) = 76))) (PreH17 : ((0 : Int) <= score)) (PreH18 : (score <= 2000000000000000)) (PreH19 : (GreedyProgress values directions l r score)) ,
+  (int64Array.full pre (n + 1) «prefix»)
+  ** (charArray.full s n directions)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "s" ) )) # Ptr |-> (s))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "pre" ) )) # Ptr |-> (pre))
+  ** ((( &( "l" ) )) # Int |-> ((l + 1)))
+  ** ((( &( "r" ) )) # Int |-> (r))
+  ** ((( &( "score" ) )) # Int64 |-> ((score + ((Znth (r + 1) «prefix» (0 : Int)) - (Znth l «prefix» (0 : Int))))))
+  ** (intArray.full a n values)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -1279,7 +1363,7 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_4 : solver_safety_wit_4
   proof_of_solver_safety_wit_5 : solver_safety_wit_5
   proof_of_solver_safety_wit_6 : solver_safety_wit_6
-  proof_of_solver_safety_wit_8 : solver_safety_wit_8
+  proof_of_solver_safety_wit_7 : solver_safety_wit_7
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
   proof_of_solver_safety_wit_10 : solver_safety_wit_10
   proof_of_solver_safety_wit_11 : solver_safety_wit_11
@@ -1289,10 +1373,15 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_15 : solver_safety_wit_15
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_safety_wit_17 : solver_safety_wit_17
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19
   proof_of_solver_safety_wit_20 : solver_safety_wit_20
-  proof_of_solver_safety_wit_21 : solver_safety_wit_21
-  proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_safety_wit_23 : solver_safety_wit_23
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25
+  proof_of_solver_safety_wit_26 : solver_safety_wit_26
+  proof_of_solver_safety_wit_27 : solver_safety_wit_27
+  proof_of_solver_safety_wit_28 : solver_safety_wit_28
   proof_of_solver_entail_wit_5 : solver_entail_wit_5
   proof_of_solver_entail_wit_7_1 : solver_entail_wit_7_1
   proof_of_solver_entail_wit_7_2 : solver_entail_wit_7_2
@@ -1305,9 +1394,9 @@ structure VC_Correct : Type where
   proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6
   proof_of_solver_partial_solve_wit_7 : solver_partial_solve_wit_7
   proof_of_solver_partial_solve_wit_8 : solver_partial_solve_wit_8
-  proof_of_solver_safety_wit_7 : solver_safety_wit_7
-  proof_of_solver_safety_wit_18 : solver_safety_wit_18
-  proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_8 : solver_safety_wit_8
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
   proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3 : solver_entail_wit_3

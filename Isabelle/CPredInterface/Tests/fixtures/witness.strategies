@@ -1,0 +1,6 @@
+id : 1
+priority : core(1)
+left : (?x : Z == ?x : Z) at 0
+action : left_erase(0);
+         left_exist_add(y : Z);
+         left_add(y == x);

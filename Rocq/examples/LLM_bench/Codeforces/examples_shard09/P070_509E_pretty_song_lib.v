@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -56,9 +54,9 @@ Lemma generated_goal_real_scope_separator : True.
 Proof. exact I. Qed.
 
 (* Export the real-number surface needed by the generated return witness. *)
-Require Export Coq.Reals.Reals.
+From Stdlib Require Export Reals.
 
-Require Import Coq.micromega.Lia.
+From Stdlib Require Import Lia.
 Lemma set_card_empty__prefix_init_exit :
   forall {A : Type} (P : A -> Prop) (FP : Finite P),
     (forall x, ~ P x) -> @set_card A P FP = 0%Z.

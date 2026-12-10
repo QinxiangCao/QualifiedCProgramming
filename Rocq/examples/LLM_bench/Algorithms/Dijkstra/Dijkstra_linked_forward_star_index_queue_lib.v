@@ -1,10 +1,5 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Logic.Classical_Prop.
-Require Import Coq.Logic.ClassicalDescription.
-Require Import Coq.micromega.Lia.
-Require Import Coq.Sorting.Permutation.
-Require Import Coq.Classes.Morphisms.
+From Stdlib Require Import ZArith List Classical_Prop ClassicalDescription Lia Permutation.
+From Corelib Require Import Morphisms.
 Require Import SetsClass.SetsClass.
 From GraphLib Require Import Zweight.
 From GraphLib Require Import dijkstra.

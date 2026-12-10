@@ -1,8 +1,4 @@
-Require Import Coq.Logic.ChoiceFacts.
-Require Import Coq.Logic.FunctionalExtensionality.
-Require Import Coq.Logic.ClassicalChoice.
-Require Import Coq.micromega.Psatz.
-Require Import Coq.Arith.Arith.
+From Stdlib Require Import ChoiceFacts FunctionalExtensionality ClassicalChoice Psatz Arith.
 Require Import Logic.lib.Coqlib.
 Require Import Logic.lib.RelationPairs_ext.
 Require Import Logic.GeneralLogic.KripkeModel.
@@ -386,10 +382,10 @@ End nat_algs.
 (* ALGEBRAS ON RATIONALS           *)
 (***********************************)
 
-Require Import Coq.QArith.QArith.
+From Stdlib Require Import QArith.
 (*Require Import Coq.Reals.Rdefinitions.*)
 (*Q overloads <= !*)
-Require Import Ring.
+From Stdlib Require Import Ring.
 
 
 (** *Minimum Algebra on Positive rationals*)

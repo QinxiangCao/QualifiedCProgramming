@@ -3,6 +3,45 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P015_2051C_preparing_for_the_exam_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([i32;  * i8;  * i32; i32;  * i8], void)%ctype :=
+  fun F =>
+ALL (missing: (@list Z)),
+ALL (known_questions: (Z -> Prop)),
+ALL (known_flags: (@list Z)),
+HoareFun ([i32;  * i8;  * i32; i32;  * i8], void)%ctype
+  (fun '((_ as n), ((_ as known), ((_ as a), ((_ as m), (_ as res))))) =>
+  (“ (Pre n missing known_questions ) ”
+  &&  “ (2 <= n) ”
+  &&  “ (n <= 300000) ”
+  &&  “ (1 <= m) ”
+  &&  “ (m <= n) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < m)) -> ((1 <= (Znth i missing 0)) /\ ((Znth i missing 0) <= n))) ”
+  &&  “ forall (q : Z), ((known_questions q ) -> ((1 <= q) /\ (q <= n))) ”
+  &&  “ (m = ((@Zlength Z) (missing))) ”
+  &&  “ (KnownFlagsBridge n known_questions known_flags ) ”
+  &&  (CharArray.full known (n + 1 ) known_flags )
+  **  (IntArray.full a m missing )
+  **  (CharArray.undef_full res (m + 1 ) )))
+  (fun '((_ as n), ((_ as known), ((_ as a), ((_ as m), (_ as res))))) (_ : unit) =>
+  (EX (out: (@list Z))  (result_bytes: (@list Z)) ,
+  “ (Spec n missing known_questions out ) ”
+  &&  “ (ResultStringBridge out result_bytes ) ”
+  &&  (CharArray.full known (n + 1 ) known_flags )
+  **  (IntArray.full a m missing )
+  **  (CharArray.full res (m + 1 ) result_bytes )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -83,6 +122,24 @@ forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list 
   **  ((( &( "m" ) )) # Int  |-> m)
   **  ((( &( "res" ) )) # Ptr  |-> res)
   **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "unknown" ) )) # Int  |-> unknown)
+  **  ((( &( "only" ) )) # Int  |-> only)
+  **  (IntArray.full a m missing )
+  **  (CharArray.undef_full res (m + 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_6 :=
+forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (q: Z) (unknown: Z) (only: Z)  (PreH1 : ((Znth q known_flags 0) = 0)) (PreH2 : (q <= n)) (PreH3 : (Pre n missing known_questions )) (PreH4 : (2 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= n)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < m)) -> ((1 <= (Znth i missing 0)) /\ ((Znth i missing 0) <= n)))) (PreH9 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH10 : (m = ((@Zlength Z) (missing)))) (PreH11 : (1 <= q)) (PreH12 : (q <= (n + 1 ))) (PreH13 : (0 <= unknown)) (PreH14 : (unknown <= (q - 1 ))) (PreH15 : (0 <= only)) (PreH16 : (only <= n)) (PreH17 : (UnknownPrefixSummary n known_questions q unknown only )) (PreH18 : (KnownFlagsBridge n known_questions known_flags )),
+  (CharArray.full known (n + 1 ) known_flags )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "known" ) )) # Ptr  |-> known)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "res" ) )) # Ptr  |-> res)
+  **  ((( &( "q" ) )) # Int  |-> q)
   **  ((( &( "unknown" ) )) # Int  |-> (unknown + 1 ))
   **  ((( &( "only" ) )) # Int  |-> q)
   **  (IntArray.full a m missing )
@@ -92,7 +149,25 @@ forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list 
   &&  “ ((INT_MIN) <= (q + 1 )) ”
 .
 
-Definition solver_safety_wit_6 :=
+Definition solver_safety_wit_7 :=
+forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (q: Z) (unknown: Z) (only: Z)  (PreH1 : ((Znth q known_flags 0) = 0)) (PreH2 : (q <= n)) (PreH3 : (Pre n missing known_questions )) (PreH4 : (2 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= n)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < m)) -> ((1 <= (Znth i missing 0)) /\ ((Znth i missing 0) <= n)))) (PreH9 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH10 : (m = ((@Zlength Z) (missing)))) (PreH11 : (1 <= q)) (PreH12 : (q <= (n + 1 ))) (PreH13 : (0 <= unknown)) (PreH14 : (unknown <= (q - 1 ))) (PreH15 : (0 <= only)) (PreH16 : (only <= n)) (PreH17 : (UnknownPrefixSummary n known_questions q unknown only )) (PreH18 : (KnownFlagsBridge n known_questions known_flags )),
+  (CharArray.full known (n + 1 ) known_flags )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "known" ) )) # Ptr  |-> known)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "res" ) )) # Ptr  |-> res)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "unknown" ) )) # Int  |-> (unknown + 1 ))
+  **  ((( &( "only" ) )) # Int  |-> q)
+  **  (IntArray.full a m missing )
+  **  (CharArray.undef_full res (m + 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_8 :=
 forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (q: Z) (unknown: Z) (only: Z)  (PreH1 : ((Znth q known_flags 0) <> 0)) (PreH2 : (q <= n)) (PreH3 : (Pre n missing known_questions )) (PreH4 : (2 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= n)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < m)) -> ((1 <= (Znth i missing 0)) /\ ((Znth i missing 0) <= n)))) (PreH9 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH10 : (m = ((@Zlength Z) (missing)))) (PreH11 : (1 <= q)) (PreH12 : (q <= (n + 1 ))) (PreH13 : (0 <= unknown)) (PreH14 : (unknown <= (q - 1 ))) (PreH15 : (0 <= only)) (PreH16 : (only <= n)) (PreH17 : (UnknownPrefixSummary n known_questions q unknown only )) (PreH18 : (KnownFlagsBridge n known_questions known_flags )),
   (CharArray.full known (n + 1 ) known_flags )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -110,7 +185,25 @@ forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list 
   &&  “ ((INT_MIN) <= (q + 1 )) ”
 .
 
-Definition solver_safety_wit_7 :=
+Definition solver_safety_wit_9 :=
+forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (q: Z) (unknown: Z) (only: Z)  (PreH1 : ((Znth q known_flags 0) <> 0)) (PreH2 : (q <= n)) (PreH3 : (Pre n missing known_questions )) (PreH4 : (2 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= n)) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < m)) -> ((1 <= (Znth i missing 0)) /\ ((Znth i missing 0) <= n)))) (PreH9 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH10 : (m = ((@Zlength Z) (missing)))) (PreH11 : (1 <= q)) (PreH12 : (q <= (n + 1 ))) (PreH13 : (0 <= unknown)) (PreH14 : (unknown <= (q - 1 ))) (PreH15 : (0 <= only)) (PreH16 : (only <= n)) (PreH17 : (UnknownPrefixSummary n known_questions q unknown only )) (PreH18 : (KnownFlagsBridge n known_questions known_flags )),
+  (CharArray.full known (n + 1 ) known_flags )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "known" ) )) # Ptr  |-> known)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "res" ) )) # Ptr  |-> res)
+  **  ((( &( "q" ) )) # Int  |-> q)
+  **  ((( &( "unknown" ) )) # Int  |-> unknown)
+  **  ((( &( "only" ) )) # Int  |-> only)
+  **  (IntArray.full a m missing )
+  **  (CharArray.undef_full res (m + 1 ) )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
 forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (q: Z) (unknown: Z) (only: Z)  (PreH1 : (q > n)) (PreH2 : (Pre n missing known_questions )) (PreH3 : (2 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= n)) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < m)) -> ((1 <= (Znth i missing 0)) /\ ((Znth i missing 0) <= n)))) (PreH8 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH9 : (m = ((@Zlength Z) (missing)))) (PreH10 : (1 <= q)) (PreH11 : (q <= (n + 1 ))) (PreH12 : (0 <= unknown)) (PreH13 : (unknown <= (q - 1 ))) (PreH14 : (0 <= only)) (PreH15 : (only <= n)) (PreH16 : (UnknownPrefixSummary n known_questions q unknown only )) (PreH17 : (KnownFlagsBridge n known_questions known_flags )),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -128,7 +221,7 @@ forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_8 :=
+Definition solver_safety_wit_11 :=
 forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : ((Znth i missing 0) = only)) (PreH2 : (unknown = 1)) (PreH3 : (unknown <> 0)) (PreH4 : (i < m)) (PreH5 : (Pre n missing known_questions )) (PreH6 : (2 <= n)) (PreH7 : (n <= 300000)) (PreH8 : (1 <= m)) (PreH9 : (m <= n)) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH11 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH12 : (m = ((@Zlength Z) (missing)))) (PreH13 : (0 <= i)) (PreH14 : (i <= m)) (PreH15 : (0 <= unknown)) (PreH16 : (unknown <= n)) (PreH17 : (0 <= only)) (PreH18 : (only <= n)) (PreH19 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH20 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH21 : (KnownFlagsBridge n known_questions known_flags )),
   (CharArray.full res (i + 1 ) ((@app Z) (result_bytes) (((@cons Z) (49) ((@nil Z))))) )
   **  (CharArray.undef_seg res (i + 1 ) (m + 1 ) )
@@ -147,7 +240,26 @@ forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_9 :=
+Definition solver_safety_wit_12 :=
+forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : ((Znth i missing 0) = only)) (PreH2 : (unknown = 1)) (PreH3 : (unknown <> 0)) (PreH4 : (i < m)) (PreH5 : (Pre n missing known_questions )) (PreH6 : (2 <= n)) (PreH7 : (n <= 300000)) (PreH8 : (1 <= m)) (PreH9 : (m <= n)) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH11 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH12 : (m = ((@Zlength Z) (missing)))) (PreH13 : (0 <= i)) (PreH14 : (i <= m)) (PreH15 : (0 <= unknown)) (PreH16 : (unknown <= n)) (PreH17 : (0 <= only)) (PreH18 : (only <= n)) (PreH19 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH20 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH21 : (KnownFlagsBridge n known_questions known_flags )),
+  (CharArray.full res (i + 1 ) ((@app Z) (result_bytes) (((@cons Z) (49) ((@nil Z))))) )
+  **  (CharArray.undef_seg res (i + 1 ) (m + 1 ) )
+  **  (IntArray.full a m missing )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "known" ) )) # Ptr  |-> known)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "res" ) )) # Ptr  |-> res)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "unknown" ) )) # Int  |-> unknown)
+  **  ((( &( "only" ) )) # Int  |-> only)
+  **  (CharArray.full known (n + 1 ) known_flags )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_13 :=
 forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : (unknown = 0)) (PreH2 : (i < m)) (PreH3 : (Pre n missing known_questions )) (PreH4 : (2 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH9 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH10 : (m = ((@Zlength Z) (missing)))) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (0 <= unknown)) (PreH14 : (unknown <= n)) (PreH15 : (0 <= only)) (PreH16 : (only <= n)) (PreH17 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH18 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH19 : (KnownFlagsBridge n known_questions known_flags )),
   (CharArray.full res (i + 1 ) ((@app Z) (result_bytes) (((@cons Z) (49) ((@nil Z))))) )
   **  (CharArray.undef_seg res (i + 1 ) (m + 1 ) )
@@ -166,7 +278,26 @@ forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_14 :=
+forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : (unknown = 0)) (PreH2 : (i < m)) (PreH3 : (Pre n missing known_questions )) (PreH4 : (2 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH9 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH10 : (m = ((@Zlength Z) (missing)))) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (0 <= unknown)) (PreH14 : (unknown <= n)) (PreH15 : (0 <= only)) (PreH16 : (only <= n)) (PreH17 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH18 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH19 : (KnownFlagsBridge n known_questions known_flags )),
+  (CharArray.full res (i + 1 ) ((@app Z) (result_bytes) (((@cons Z) (49) ((@nil Z))))) )
+  **  (CharArray.undef_seg res (i + 1 ) (m + 1 ) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "known" ) )) # Ptr  |-> known)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "res" ) )) # Ptr  |-> res)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "unknown" ) )) # Int  |-> unknown)
+  **  ((( &( "only" ) )) # Int  |-> only)
+  **  (CharArray.full known (n + 1 ) known_flags )
+  **  (IntArray.full a m missing )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_15 :=
 forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : (unknown <> 1)) (PreH2 : (unknown <> 0)) (PreH3 : (i < m)) (PreH4 : (Pre n missing known_questions )) (PreH5 : (2 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= n)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH10 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH11 : (m = ((@Zlength Z) (missing)))) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (0 <= unknown)) (PreH15 : (unknown <= n)) (PreH16 : (0 <= only)) (PreH17 : (only <= n)) (PreH18 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH19 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH20 : (KnownFlagsBridge n known_questions known_flags )),
   (CharArray.full res (i + 1 ) ((@app Z) (result_bytes) (((@cons Z) (48) ((@nil Z))))) )
   **  (CharArray.undef_seg res (i + 1 ) (m + 1 ) )
@@ -185,7 +316,26 @@ forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_11 :=
+Definition solver_safety_wit_16 :=
+forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : (unknown <> 1)) (PreH2 : (unknown <> 0)) (PreH3 : (i < m)) (PreH4 : (Pre n missing known_questions )) (PreH5 : (2 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= n)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH10 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH11 : (m = ((@Zlength Z) (missing)))) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (0 <= unknown)) (PreH15 : (unknown <= n)) (PreH16 : (0 <= only)) (PreH17 : (only <= n)) (PreH18 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH19 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH20 : (KnownFlagsBridge n known_questions known_flags )),
+  (CharArray.full res (i + 1 ) ((@app Z) (result_bytes) (((@cons Z) (48) ((@nil Z))))) )
+  **  (CharArray.undef_seg res (i + 1 ) (m + 1 ) )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "known" ) )) # Ptr  |-> known)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "res" ) )) # Ptr  |-> res)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "unknown" ) )) # Int  |-> unknown)
+  **  ((( &( "only" ) )) # Int  |-> only)
+  **  (CharArray.full known (n + 1 ) known_flags )
+  **  (IntArray.full a m missing )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_17 :=
 forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : ((Znth i missing 0) <> only)) (PreH2 : (unknown = 1)) (PreH3 : (unknown <> 0)) (PreH4 : (i < m)) (PreH5 : (Pre n missing known_questions )) (PreH6 : (2 <= n)) (PreH7 : (n <= 300000)) (PreH8 : (1 <= m)) (PreH9 : (m <= n)) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH11 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH12 : (m = ((@Zlength Z) (missing)))) (PreH13 : (0 <= i)) (PreH14 : (i <= m)) (PreH15 : (0 <= unknown)) (PreH16 : (unknown <= n)) (PreH17 : (0 <= only)) (PreH18 : (only <= n)) (PreH19 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH20 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH21 : (KnownFlagsBridge n known_questions known_flags )),
   (CharArray.full res (i + 1 ) ((@app Z) (result_bytes) (((@cons Z) (48) ((@nil Z))))) )
   **  (CharArray.undef_seg res (i + 1 ) (m + 1 ) )
@@ -204,7 +354,26 @@ forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition solver_safety_wit_12 :=
+Definition solver_safety_wit_18 :=
+forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : ((Znth i missing 0) <> only)) (PreH2 : (unknown = 1)) (PreH3 : (unknown <> 0)) (PreH4 : (i < m)) (PreH5 : (Pre n missing known_questions )) (PreH6 : (2 <= n)) (PreH7 : (n <= 300000)) (PreH8 : (1 <= m)) (PreH9 : (m <= n)) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH11 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH12 : (m = ((@Zlength Z) (missing)))) (PreH13 : (0 <= i)) (PreH14 : (i <= m)) (PreH15 : (0 <= unknown)) (PreH16 : (unknown <= n)) (PreH17 : (0 <= only)) (PreH18 : (only <= n)) (PreH19 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH20 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH21 : (KnownFlagsBridge n known_questions known_flags )),
+  (CharArray.full res (i + 1 ) ((@app Z) (result_bytes) (((@cons Z) (48) ((@nil Z))))) )
+  **  (CharArray.undef_seg res (i + 1 ) (m + 1 ) )
+  **  (IntArray.full a m missing )
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "known" ) )) # Ptr  |-> known)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "res" ) )) # Ptr  |-> res)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "unknown" ) )) # Int  |-> unknown)
+  **  ((( &( "only" ) )) # Int  |-> only)
+  **  (CharArray.full known (n + 1 ) known_flags )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_19 :=
 forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : (i < m)) (PreH2 : (Pre n missing known_questions )) (PreH3 : (2 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= n)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH8 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH9 : (m = ((@Zlength Z) (missing)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (0 <= unknown)) (PreH13 : (unknown <= n)) (PreH14 : (0 <= only)) (PreH15 : (only <= n)) (PreH16 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH17 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH18 : (KnownFlagsBridge n known_questions known_flags )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "known" ) )) # Ptr  |-> known)
@@ -223,7 +392,7 @@ forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_20 :=
 forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : (unknown <> 0)) (PreH2 : (i < m)) (PreH3 : (Pre n missing known_questions )) (PreH4 : (2 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH9 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH10 : (m = ((@Zlength Z) (missing)))) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (0 <= unknown)) (PreH14 : (unknown <= n)) (PreH15 : (0 <= only)) (PreH16 : (only <= n)) (PreH17 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH18 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH19 : (KnownFlagsBridge n known_questions known_flags )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "known" ) )) # Ptr  |-> known)
@@ -242,7 +411,7 @@ forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition solver_safety_wit_14 :=
+Definition solver_safety_wit_21 :=
 forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : ((Znth i missing 0) = only)) (PreH2 : (unknown = 1)) (PreH3 : (unknown <> 0)) (PreH4 : (i < m)) (PreH5 : (Pre n missing known_questions )) (PreH6 : (2 <= n)) (PreH7 : (n <= 300000)) (PreH8 : (1 <= m)) (PreH9 : (m <= n)) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH11 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH12 : (m = ((@Zlength Z) (missing)))) (PreH13 : (0 <= i)) (PreH14 : (i <= m)) (PreH15 : (0 <= unknown)) (PreH16 : (unknown <= n)) (PreH17 : (0 <= only)) (PreH18 : (only <= n)) (PreH19 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH20 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH21 : (KnownFlagsBridge n known_questions known_flags )),
   (IntArray.full a m missing )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -261,7 +430,7 @@ forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list 
   &&  “ ((INT_MIN) <= 49) ”
 .
 
-Definition solver_safety_wit_15 :=
+Definition solver_safety_wit_22 :=
 forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : (unknown = 0)) (PreH2 : (i < m)) (PreH3 : (Pre n missing known_questions )) (PreH4 : (2 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (1 <= m)) (PreH7 : (m <= n)) (PreH8 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH9 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH10 : (m = ((@Zlength Z) (missing)))) (PreH11 : (0 <= i)) (PreH12 : (i <= m)) (PreH13 : (0 <= unknown)) (PreH14 : (unknown <= n)) (PreH15 : (0 <= only)) (PreH16 : (only <= n)) (PreH17 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH18 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH19 : (KnownFlagsBridge n known_questions known_flags )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "known" ) )) # Ptr  |-> known)
@@ -280,7 +449,7 @@ forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list 
   &&  “ ((INT_MIN) <= 49) ”
 .
 
-Definition solver_safety_wit_16 :=
+Definition solver_safety_wit_23 :=
 forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : (unknown <> 1)) (PreH2 : (unknown <> 0)) (PreH3 : (i < m)) (PreH4 : (Pre n missing known_questions )) (PreH5 : (2 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (1 <= m)) (PreH8 : (m <= n)) (PreH9 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH10 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH11 : (m = ((@Zlength Z) (missing)))) (PreH12 : (0 <= i)) (PreH13 : (i <= m)) (PreH14 : (0 <= unknown)) (PreH15 : (unknown <= n)) (PreH16 : (0 <= only)) (PreH17 : (only <= n)) (PreH18 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH19 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH20 : (KnownFlagsBridge n known_questions known_flags )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "known" ) )) # Ptr  |-> known)
@@ -299,7 +468,7 @@ forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list 
   &&  “ ((INT_MIN) <= 48) ”
 .
 
-Definition solver_safety_wit_17 :=
+Definition solver_safety_wit_24 :=
 forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : ((Znth i missing 0) <> only)) (PreH2 : (unknown = 1)) (PreH3 : (unknown <> 0)) (PreH4 : (i < m)) (PreH5 : (Pre n missing known_questions )) (PreH6 : (2 <= n)) (PreH7 : (n <= 300000)) (PreH8 : (1 <= m)) (PreH9 : (m <= n)) (PreH10 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH11 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH12 : (m = ((@Zlength Z) (missing)))) (PreH13 : (0 <= i)) (PreH14 : (i <= m)) (PreH15 : (0 <= unknown)) (PreH16 : (unknown <= n)) (PreH17 : (0 <= only)) (PreH18 : (only <= n)) (PreH19 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH20 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH21 : (KnownFlagsBridge n known_questions known_flags )),
   (IntArray.full a m missing )
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -318,7 +487,7 @@ forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list 
   &&  “ ((INT_MIN) <= 48) ”
 .
 
-Definition solver_safety_wit_18 :=
+Definition solver_safety_wit_25 :=
 forall (missing: (@list Z)) (known_questions: (Z -> Prop)) (known_flags: (@list Z)) (n: Z) (known: Z) (a: Z) (m: Z) (res: Z) (out: (@list Z)) (result_bytes: (@list Z)) (i: Z) (unknown: Z) (only: Z)  (PreH1 : (i >= m)) (PreH2 : (Pre n missing known_questions )) (PreH3 : (2 <= n)) (PreH4 : (n <= 300000)) (PreH5 : (1 <= m)) (PreH6 : (m <= n)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < m)) -> ((1 <= (Znth j missing 0)) /\ ((Znth j missing 0) <= n)))) (PreH8 : forall (x : Z), ((known_questions x ) -> ((1 <= x) /\ (x <= n)))) (PreH9 : (m = ((@Zlength Z) (missing)))) (PreH10 : (0 <= i)) (PreH11 : (i <= m)) (PreH12 : (0 <= unknown)) (PreH13 : (unknown <= n)) (PreH14 : (0 <= only)) (PreH15 : (only <= n)) (PreH16 : (UnknownPrefixSummary n known_questions (n + 1 ) unknown only )) (PreH17 : (ResultPrefix n missing known_questions i out result_bytes )) (PreH18 : (KnownFlagsBridge n known_questions known_flags )),
   ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "known" ) )) # Ptr  |-> known)
@@ -945,6 +1114,13 @@ Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
 Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
 Axiom proof_of_solver_safety_wit_17 : solver_safety_wit_17.
 Axiom proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Axiom proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Axiom proof_of_solver_safety_wit_20 : solver_safety_wit_20.
+Axiom proof_of_solver_safety_wit_21 : solver_safety_wit_21.
+Axiom proof_of_solver_safety_wit_22 : solver_safety_wit_22.
+Axiom proof_of_solver_safety_wit_23 : solver_safety_wit_23.
+Axiom proof_of_solver_safety_wit_24 : solver_safety_wit_24.
+Axiom proof_of_solver_safety_wit_25 : solver_safety_wit_25.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

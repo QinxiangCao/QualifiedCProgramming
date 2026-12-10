@@ -262,6 +262,17 @@ forall (PreH1 : (1 <= v)) (PreH2 : (((2 * v) + 1) < 400020)) (PreH3 : (1 <= lo))
   “ ((r + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r + 1)) ”
 
+noncomputable def pull_safety_wit_14 : Prop :=
+  forall (cells : (List (List (Option Int)))) (arr : (List Int)) (lo : Int) (mid : Int) (hi : Int) (v : Int) (cellsr : (List (List (Option Int)))) (r : Int) (left : Int) ,
+forall (__default : (List (Option Int))),
+forall (PreH1 : (1 <= v)) (PreH2 : (((2 * v) + 1) < 400020)) (PreH3 : (1 <= lo)) (PreH4 : (lo <= mid)) (PreH5 : (mid < hi)) (PreH6 : (hi <= ((@Zlength Int) (arr)))) (PreH7 : (((@Zlength Int) (arr)) <= 100000)) (PreH8 : ((0 : Int) <= r)) (PreH9 : (r < 60)) (PreH10 : (left = (delta ((NodeSlice (arr) (lo) (mid))) (r)))) (PreH11 : (1 <= left)) (PreH12 : (left <= (2 * ((mid - lo) + 1)))) (PreH13 : ((0 : Int) <= (Z.rem (r + left) 60))) (PreH14 : ((Z.rem (r + left) 60) < 60)) (PreH15 : (PeriodsOK arr)) (PreH16 : (CellsShaped cellsr)) (PreH17 : (RowIs cellsr (2 * v) (NodeSlice (arr) (lo) (mid)))) (PreH18 : (RowIs cellsr ((2 * v) + 1) (NodeSlice (arr) ((mid + 1)) (hi)))) (PreH19 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH20 : (RowsAgreeExcept v cells cellsr)) ,
+  (intArray2.mixed_full ( &( "seg" ) ) 400020 60 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (v) (((@replace_Znth (Option Int)) (r) (((@Option.some Int) ((left + ( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ((2 * v) + 1) cellsr __default)) ((Z.rem (r + left) 60))))))) ((Znth v ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (((2 * v) + 1)) (((@replace_Znth (Option Int)) ((Z.rem (r + left) 60)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ((2 * v) + 1) cellsr __default)) ((Z.rem (r + left) 60)))))) ((Znth ((2 * v) + 1) cellsr __default)))) (cellsr)) __default)))) (( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (((2 * v) + 1)) (((@replace_Znth (Option Int)) ((Z.rem (r + left) 60)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ((2 * v) + 1) cellsr __default)) ((Z.rem (r + left) 60)))))) ((Znth ((2 * v) + 1) cellsr __default)))) (cellsr)))))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "r" ) )) # Int |-> (r))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def pull_entail_wit_1 : Prop :=
   (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (lo : Int) (mid : Int) (hi : Int) (v : Int) ,
@@ -713,6 +724,20 @@ forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) = (0 : Int))) (PreH2 : 
 noncomputable def build_safety_wit_4 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cellsr : (List (List (Option Int)))) (r : Int) ,
 forall (__default : (List (Option Int))),
+forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) = (0 : Int))) (PreH2 : (r < 60)) (PreH3 : (lo = hi)) (PreH4 : (NodeFits v lo hi)) (PreH5 : (1 <= v)) (PreH6 : (v < 400020)) (PreH7 : (1 <= lo)) (PreH8 : (lo <= n)) (PreH9 : (hi <= n)) (PreH10 : (n = ((@Zlength Int) (arr)))) (PreH11 : (1 <= n)) (PreH12 : (n <= 100000)) (PreH13 : (2 <= ((@Znth Int) ((lo - 1)) (arr) ((0 : Int))))) (PreH14 : (((@Znth Int) ((lo - 1)) (arr) ((0 : Int))) <= 6)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r <= 60)) (PreH17 : (PeriodsOK arr)) (PreH18 : (CellsShaped cellsr)) (PreH19 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH20 : (RowsAgreeExcept v cells cellsr)) ,
+  (intArray2.mixed_full ( &( "seg" ) ) 400020 60 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (v) (((@replace_Znth (Option Int)) (r) (((@Option.some Int) (2))) ((Znth v cellsr __default)))) (cellsr)))
+  ** (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "lo" ) )) # Int |-> (lo))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+  ** ((( &( "r" ) )) # Int |-> (r))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def build_safety_wit_5 : Prop :=
+  forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cellsr : (List (List (Option Int)))) (r : Int) ,
+forall (__default : (List (Option Int))),
 forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) ≠ (0 : Int))) (PreH2 : (r < 60)) (PreH3 : (lo = hi)) (PreH4 : (NodeFits v lo hi)) (PreH5 : (1 <= v)) (PreH6 : (v < 400020)) (PreH7 : (1 <= lo)) (PreH8 : (lo <= n)) (PreH9 : (hi <= n)) (PreH10 : (n = ((@Zlength Int) (arr)))) (PreH11 : (1 <= n)) (PreH12 : (n <= 100000)) (PreH13 : (2 <= ((@Znth Int) ((lo - 1)) (arr) ((0 : Int))))) (PreH14 : (((@Znth Int) ((lo - 1)) (arr) ((0 : Int))) <= 6)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r <= 60)) (PreH17 : (PeriodsOK arr)) (PreH18 : (CellsShaped cellsr)) (PreH19 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH20 : (RowsAgreeExcept v cells cellsr)) ,
   (intArray2.mixed_full ( &( "seg" ) ) 400020 60 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (v) (((@replace_Znth (Option Int)) (r) (((@Option.some Int) (1))) ((Znth v cellsr __default)))) (cellsr)))
   ** (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -724,7 +749,21 @@ forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) ≠ (0 : Int))) (PreH2 
   “ ((r + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r + 1)) ”
 
-noncomputable def build_safety_wit_5 : Prop :=
+noncomputable def build_safety_wit_6 : Prop :=
+  forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cellsr : (List (List (Option Int)))) (r : Int) ,
+forall (__default : (List (Option Int))),
+forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) ≠ (0 : Int))) (PreH2 : (r < 60)) (PreH3 : (lo = hi)) (PreH4 : (NodeFits v lo hi)) (PreH5 : (1 <= v)) (PreH6 : (v < 400020)) (PreH7 : (1 <= lo)) (PreH8 : (lo <= n)) (PreH9 : (hi <= n)) (PreH10 : (n = ((@Zlength Int) (arr)))) (PreH11 : (1 <= n)) (PreH12 : (n <= 100000)) (PreH13 : (2 <= ((@Znth Int) ((lo - 1)) (arr) ((0 : Int))))) (PreH14 : (((@Znth Int) ((lo - 1)) (arr) ((0 : Int))) <= 6)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r <= 60)) (PreH17 : (PeriodsOK arr)) (PreH18 : (CellsShaped cellsr)) (PreH19 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH20 : (RowsAgreeExcept v cells cellsr)) ,
+  (intArray2.mixed_full ( &( "seg" ) ) 400020 60 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (v) (((@replace_Znth (Option Int)) (r) (((@Option.some Int) (1))) ((Znth v cellsr __default)))) (cellsr)))
+  ** (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "lo" ) )) # Int |-> (lo))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+  ** ((( &( "r" ) )) # Int |-> (r))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def build_safety_wit_7 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cellsr : (List (List (Option Int)))) (r : Int) ,
 forall (PreH1 : (r < 60)) (PreH2 : (lo = hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (1 <= v)) (PreH5 : (v < 400020)) (PreH6 : (1 <= lo)) (PreH7 : (lo <= n)) (PreH8 : (hi <= n)) (PreH9 : (n = ((@Zlength Int) (arr)))) (PreH10 : (1 <= n)) (PreH11 : (n <= 100000)) (PreH12 : (2 <= ((@Znth Int) ((lo - 1)) (arr) ((0 : Int))))) (PreH13 : (((@Znth Int) ((lo - 1)) (arr) ((0 : Int))) <= 6)) (PreH14 : ((0 : Int) <= r)) (PreH15 : (r <= 60)) (PreH16 : (PeriodsOK arr)) (PreH17 : (CellsShaped cellsr)) (PreH18 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH19 : (RowsAgreeExcept v cells cellsr)) ,
   (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -737,7 +776,7 @@ forall (PreH1 : (r < 60)) (PreH2 : (lo = hi)) (PreH3 : (NodeFits v lo hi)) (PreH
   “ ((r ≠ (INT_MIN)) ∨ ((Znth (lo - 1) arr (0 : Int)) ≠ (-1))) ” &&
   “ ((Znth (lo - 1) arr (0 : Int)) ≠ (0 : Int)) ”
 
-noncomputable def build_safety_wit_6 : Prop :=
+noncomputable def build_safety_wit_8 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cellsr : (List (List (Option Int)))) (r : Int) ,
 forall (PreH1 : (r < 60)) (PreH2 : (lo = hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (1 <= v)) (PreH5 : (v < 400020)) (PreH6 : (1 <= lo)) (PreH7 : (lo <= n)) (PreH8 : (hi <= n)) (PreH9 : (n = ((@Zlength Int) (arr)))) (PreH10 : (1 <= n)) (PreH11 : (n <= 100000)) (PreH12 : (2 <= ((@Znth Int) ((lo - 1)) (arr) ((0 : Int))))) (PreH13 : (((@Znth Int) ((lo - 1)) (arr) ((0 : Int))) <= 6)) (PreH14 : ((0 : Int) <= r)) (PreH15 : (r <= 60)) (PreH16 : (PeriodsOK arr)) (PreH17 : (CellsShaped cellsr)) (PreH18 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH19 : (RowsAgreeExcept v cells cellsr)) ,
   (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -750,7 +789,7 @@ forall (PreH1 : (r < 60)) (PreH2 : (lo = hi)) (PreH3 : (NodeFits v lo hi)) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def build_safety_wit_7 : Prop :=
+noncomputable def build_safety_wit_9 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cellsr : (List (List (Option Int)))) (r : Int) ,
 forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) = (0 : Int))) (PreH2 : (r < 60)) (PreH3 : (lo = hi)) (PreH4 : (NodeFits v lo hi)) (PreH5 : (1 <= v)) (PreH6 : (v < 400020)) (PreH7 : (1 <= lo)) (PreH8 : (lo <= n)) (PreH9 : (hi <= n)) (PreH10 : (n = ((@Zlength Int) (arr)))) (PreH11 : (1 <= n)) (PreH12 : (n <= 100000)) (PreH13 : (2 <= ((@Znth Int) ((lo - 1)) (arr) ((0 : Int))))) (PreH14 : (((@Znth Int) ((lo - 1)) (arr) ((0 : Int))) <= 6)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r <= 60)) (PreH17 : (PeriodsOK arr)) (PreH18 : (CellsShaped cellsr)) (PreH19 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH20 : (RowsAgreeExcept v cells cellsr)) ,
   (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -763,7 +802,7 @@ forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) = (0 : Int))) (PreH2 : 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def build_safety_wit_8 : Prop :=
+noncomputable def build_safety_wit_10 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cellsr : (List (List (Option Int)))) (r : Int) ,
 forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) ≠ (0 : Int))) (PreH2 : (r < 60)) (PreH3 : (lo = hi)) (PreH4 : (NodeFits v lo hi)) (PreH5 : (1 <= v)) (PreH6 : (v < 400020)) (PreH7 : (1 <= lo)) (PreH8 : (lo <= n)) (PreH9 : (hi <= n)) (PreH10 : (n = ((@Zlength Int) (arr)))) (PreH11 : (1 <= n)) (PreH12 : (n <= 100000)) (PreH13 : (2 <= ((@Znth Int) ((lo - 1)) (arr) ((0 : Int))))) (PreH14 : (((@Znth Int) ((lo - 1)) (arr) ((0 : Int))) <= 6)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r <= 60)) (PreH17 : (PeriodsOK arr)) (PreH18 : (CellsShaped cellsr)) (PreH19 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH20 : (RowsAgreeExcept v cells cellsr)) ,
   (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -776,7 +815,7 @@ forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) ≠ (0 : Int))) (PreH2 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def build_safety_wit_9 : Prop :=
+noncomputable def build_safety_wit_11 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -789,7 +828,7 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
   “ (((lo + hi) ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
-noncomputable def build_safety_wit_10 : Prop :=
+noncomputable def build_safety_wit_12 : Prop :=
   (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
@@ -817,7 +856,7 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
   “ ((INT_MIN) <= (lo + hi)) ”
 )
 
-noncomputable def build_safety_wit_10_split_goal_1 : Prop :=
+noncomputable def build_safety_wit_12_split_goal_1 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -829,7 +868,7 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
 |--
   “ ((lo + hi) <= INT_MAX) ”
 
-noncomputable def build_safety_wit_10_split_goal_2 : Prop :=
+noncomputable def build_safety_wit_12_split_goal_2 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -841,7 +880,7 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
 |--
   “ ((INT_MIN) <= (lo + hi)) ”
 
-noncomputable def build_safety_wit_11 : Prop :=
+noncomputable def build_safety_wit_13 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -854,7 +893,7 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def build_safety_wit_12 : Prop :=
+noncomputable def build_safety_wit_14 : Prop :=
   (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
@@ -882,7 +921,7 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
   “ ((INT_MIN) <= (2 * v)) ”
 )
 
-noncomputable def build_safety_wit_12_split_goal_1 : Prop :=
+noncomputable def build_safety_wit_14_split_goal_1 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -894,7 +933,7 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
 |--
   “ ((2 * v) <= INT_MAX) ”
 
-noncomputable def build_safety_wit_12_split_goal_2 : Prop :=
+noncomputable def build_safety_wit_14_split_goal_2 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -906,7 +945,7 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
 |--
   “ ((INT_MIN) <= (2 * v)) ”
 
-noncomputable def build_safety_wit_13 : Prop :=
+noncomputable def build_safety_wit_15 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (PeriodsOK arr)) (PreH8 : (CellsShaped cells)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -918,110 +957,6 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
 |--
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
-
-noncomputable def build_safety_wit_14 : Prop :=
-  (
-forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
-forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
-  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
-  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
-  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "lo" ) )) # Int |-> (lo))
-  ** ((( &( "hi" ) )) # Int |-> (hi))
-|--
-  “ (((Z.quot (lo + hi) 2) + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((Z.quot (lo + hi) 2) + 1)) ”
-) ∨
-(
-forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
-forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
-  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
-  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
-  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "lo" ) )) # Int |-> (lo))
-  ** ((( &( "hi" ) )) # Int |-> (hi))
-|--
-  “ (((Z.quot (lo + hi) 2) + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((Z.quot (lo + hi) 2) + 1)) ”
-)
-
-noncomputable def build_safety_wit_14_split_goal_1 : Prop :=
-  forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
-forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
-  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
-  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
-  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "lo" ) )) # Int |-> (lo))
-  ** ((( &( "hi" ) )) # Int |-> (hi))
-|--
-  “ (((Z.quot (lo + hi) 2) + 1) <= INT_MAX) ”
-
-noncomputable def build_safety_wit_14_split_goal_2 : Prop :=
-  forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
-forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
-  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
-  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
-  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "lo" ) )) # Int |-> (lo))
-  ** ((( &( "hi" ) )) # Int |-> (hi))
-|--
-  “ ((INT_MIN) <= ((Z.quot (lo + hi) 2) + 1)) ”
-
-noncomputable def build_safety_wit_15 : Prop :=
-  (
-forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
-forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
-  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
-  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
-  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "lo" ) )) # Int |-> (lo))
-  ** ((( &( "hi" ) )) # Int |-> (hi))
-|--
-  “ (((2 * v) + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((2 * v) + 1)) ”
-) ∨
-(
-forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
-forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
-  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
-  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
-  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "lo" ) )) # Int |-> (lo))
-  ** ((( &( "hi" ) )) # Int |-> (hi))
-|--
-  “ (((2 * v) + 1) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= ((2 * v) + 1)) ”
-)
-
-noncomputable def build_safety_wit_15_split_goal_1 : Prop :=
-  forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
-forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
-  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
-  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
-  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "lo" ) )) # Int |-> (lo))
-  ** ((( &( "hi" ) )) # Int |-> (hi))
-|--
-  “ (((2 * v) + 1) <= INT_MAX) ”
-
-noncomputable def build_safety_wit_15_split_goal_2 : Prop :=
-  forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
-forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
-  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
-  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
-  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
-  ** ((( &( "v" ) )) # Int |-> (v))
-  ** ((( &( "lo" ) )) # Int |-> (lo))
-  ** ((( &( "hi" ) )) # Int |-> (hi))
-|--
-  “ ((INT_MIN) <= ((2 * v) + 1)) ”
 
 noncomputable def build_safety_wit_16 : Prop :=
   (
@@ -1034,6 +969,110 @@ forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.
   ** ((( &( "lo" ) )) # Int |-> (lo))
   ** ((( &( "hi" ) )) # Int |-> (hi))
 |--
+  “ (((Z.quot (lo + hi) 2) + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((Z.quot (lo + hi) 2) + 1)) ”
+) ∨
+(
+forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
+forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
+  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
+  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "lo" ) )) # Int |-> (lo))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+|--
+  “ (((Z.quot (lo + hi) 2) + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((Z.quot (lo + hi) 2) + 1)) ”
+)
+
+noncomputable def build_safety_wit_16_split_goal_1 : Prop :=
+  forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
+forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
+  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
+  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "lo" ) )) # Int |-> (lo))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+|--
+  “ (((Z.quot (lo + hi) 2) + 1) <= INT_MAX) ”
+
+noncomputable def build_safety_wit_16_split_goal_2 : Prop :=
+  forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
+forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
+  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
+  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "lo" ) )) # Int |-> (lo))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+|--
+  “ ((INT_MIN) <= ((Z.quot (lo + hi) 2) + 1)) ”
+
+noncomputable def build_safety_wit_17 : Prop :=
+  (
+forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
+forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
+  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
+  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "lo" ) )) # Int |-> (lo))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+|--
+  “ (((2 * v) + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((2 * v) + 1)) ”
+) ∨
+(
+forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
+forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
+  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
+  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "lo" ) )) # Int |-> (lo))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+|--
+  “ (((2 * v) + 1) <= INT_MAX) ” &&
+  “ ((INT_MIN) <= ((2 * v) + 1)) ”
+)
+
+noncomputable def build_safety_wit_17_split_goal_1 : Prop :=
+  forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
+forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
+  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
+  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "lo" ) )) # Int |-> (lo))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+|--
+  “ (((2 * v) + 1) <= INT_MAX) ”
+
+noncomputable def build_safety_wit_17_split_goal_2 : Prop :=
+  forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
+forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
+  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
+  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "lo" ) )) # Int |-> (lo))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+|--
+  “ ((INT_MIN) <= ((2 * v) + 1)) ”
+
+noncomputable def build_safety_wit_18 : Prop :=
+  (
+forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
+forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
+  (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
+  ** ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "lo" ) )) # Int |-> (lo))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+|--
   “ ((2 * v) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * v)) ”
 ) ∨
@@ -1051,7 +1090,7 @@ forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.
   “ ((INT_MIN) <= (2 * v)) ”
 )
 
-noncomputable def build_safety_wit_16_split_goal_1 : Prop :=
+noncomputable def build_safety_wit_18_split_goal_1 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
 forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
   (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -1063,7 +1102,7 @@ forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.
 |--
   “ ((2 * v) <= INT_MAX) ”
 
-noncomputable def build_safety_wit_16_split_goal_2 : Prop :=
+noncomputable def build_safety_wit_18_split_goal_2 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
 forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
   (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -1075,7 +1114,7 @@ forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.
 |--
   “ ((INT_MIN) <= (2 * v)) ”
 
-noncomputable def build_safety_wit_17 : Prop :=
+noncomputable def build_safety_wit_19 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
 forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
   (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -1088,7 +1127,7 @@ forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def build_safety_wit_18 : Prop :=
+noncomputable def build_safety_wit_20 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
 forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
   (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -1101,7 +1140,7 @@ forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def build_safety_wit_19 : Prop :=
+noncomputable def build_safety_wit_21 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (cells1 : (List (List (Option Int)))) ,
 forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 arr (2 * v) lo (Z.quot (lo + hi) 2))) (PreH3 : (CellsAgreeOutside (2 * v) lo (Z.quot (lo + hi) 2) cells cells1)) (PreH4 : (lo ≠ hi)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (hi <= n)) (PreH7 : (n = ((@Zlength Int) (arr)))) (PreH8 : (1 <= n)) (PreH9 : (n <= 100000)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) ,
   (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -1838,6 +1877,21 @@ forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) = (0 : Int))) (PreH2 : 
 noncomputable def update_safety_wit_4 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) (cellsr : (List (List (Option Int)))) (r : Int) ,
 forall (__default : (List (Option Int))),
+forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) = (0 : Int))) (PreH2 : (r < 60)) (PreH3 : (lo = hi)) (PreH4 : (lo = pos)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (1 <= v)) (PreH7 : (v < 400020)) (PreH8 : (1 <= lo)) (PreH9 : (lo <= n)) (PreH10 : (hi <= n)) (PreH11 : (n = ((@Zlength Int) (arr)))) (PreH12 : (1 <= n)) (PreH13 : (n <= 100000)) (PreH14 : (2 <= ((@Znth Int) ((lo - 1)) (arr) ((0 : Int))))) (PreH15 : (((@Znth Int) ((lo - 1)) (arr) ((0 : Int))) <= 6)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r <= 60)) (PreH18 : (PeriodsOK arr)) (PreH19 : (CellsShaped cellsr)) (PreH20 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH21 : (RowsAgreeExcept v cells cellsr)) ,
+  (intArray2.mixed_full ( &( "seg" ) ) 400020 60 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (v) (((@replace_Znth (Option Int)) (r) (((@Option.some Int) (2))) ((Znth v cellsr __default)))) (cellsr)))
+  ** (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "lo" ) )) # Int |-> (lo))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "r" ) )) # Int |-> (r))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def update_safety_wit_5 : Prop :=
+  forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) (cellsr : (List (List (Option Int)))) (r : Int) ,
+forall (__default : (List (Option Int))),
 forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) ≠ (0 : Int))) (PreH2 : (r < 60)) (PreH3 : (lo = hi)) (PreH4 : (lo = pos)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (1 <= v)) (PreH7 : (v < 400020)) (PreH8 : (1 <= lo)) (PreH9 : (lo <= n)) (PreH10 : (hi <= n)) (PreH11 : (n = ((@Zlength Int) (arr)))) (PreH12 : (1 <= n)) (PreH13 : (n <= 100000)) (PreH14 : (2 <= ((@Znth Int) ((lo - 1)) (arr) ((0 : Int))))) (PreH15 : (((@Znth Int) ((lo - 1)) (arr) ((0 : Int))) <= 6)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r <= 60)) (PreH18 : (PeriodsOK arr)) (PreH19 : (CellsShaped cellsr)) (PreH20 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH21 : (RowsAgreeExcept v cells cellsr)) ,
   (intArray2.mixed_full ( &( "seg" ) ) 400020 60 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (v) (((@replace_Znth (Option Int)) (r) (((@Option.some Int) (1))) ((Znth v cellsr __default)))) (cellsr)))
   ** (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -1850,7 +1904,22 @@ forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) ≠ (0 : Int))) (PreH2 
   “ ((r + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r + 1)) ”
 
-noncomputable def update_safety_wit_5 : Prop :=
+noncomputable def update_safety_wit_6 : Prop :=
+  forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) (cellsr : (List (List (Option Int)))) (r : Int) ,
+forall (__default : (List (Option Int))),
+forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) ≠ (0 : Int))) (PreH2 : (r < 60)) (PreH3 : (lo = hi)) (PreH4 : (lo = pos)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (1 <= v)) (PreH7 : (v < 400020)) (PreH8 : (1 <= lo)) (PreH9 : (lo <= n)) (PreH10 : (hi <= n)) (PreH11 : (n = ((@Zlength Int) (arr)))) (PreH12 : (1 <= n)) (PreH13 : (n <= 100000)) (PreH14 : (2 <= ((@Znth Int) ((lo - 1)) (arr) ((0 : Int))))) (PreH15 : (((@Znth Int) ((lo - 1)) (arr) ((0 : Int))) <= 6)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r <= 60)) (PreH18 : (PeriodsOK arr)) (PreH19 : (CellsShaped cellsr)) (PreH20 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH21 : (RowsAgreeExcept v cells cellsr)) ,
+  (intArray2.mixed_full ( &( "seg" ) ) 400020 60 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (v) (((@replace_Znth (Option Int)) (r) (((@Option.some Int) (1))) ((Znth v cellsr __default)))) (cellsr)))
+  ** (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** ((( &( "v" ) )) # Int |-> (v))
+  ** ((( &( "lo" ) )) # Int |-> (lo))
+  ** ((( &( "hi" ) )) # Int |-> (hi))
+  ** ((( &( "pos" ) )) # Int |-> (pos))
+  ** ((( &( "r" ) )) # Int |-> (r))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def update_safety_wit_7 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) (cellsr : (List (List (Option Int)))) (r : Int) ,
 forall (PreH1 : (r < 60)) (PreH2 : (lo = hi)) (PreH3 : (lo = pos)) (PreH4 : (NodeFits v lo hi)) (PreH5 : (1 <= v)) (PreH6 : (v < 400020)) (PreH7 : (1 <= lo)) (PreH8 : (lo <= n)) (PreH9 : (hi <= n)) (PreH10 : (n = ((@Zlength Int) (arr)))) (PreH11 : (1 <= n)) (PreH12 : (n <= 100000)) (PreH13 : (2 <= ((@Znth Int) ((lo - 1)) (arr) ((0 : Int))))) (PreH14 : (((@Znth Int) ((lo - 1)) (arr) ((0 : Int))) <= 6)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r <= 60)) (PreH17 : (PeriodsOK arr)) (PreH18 : (CellsShaped cellsr)) (PreH19 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH20 : (RowsAgreeExcept v cells cellsr)) ,
   (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -1864,7 +1933,7 @@ forall (PreH1 : (r < 60)) (PreH2 : (lo = hi)) (PreH3 : (lo = pos)) (PreH4 : (Nod
   “ ((r ≠ (INT_MIN)) ∨ ((Znth (lo - 1) arr (0 : Int)) ≠ (-1))) ” &&
   “ ((Znth (lo - 1) arr (0 : Int)) ≠ (0 : Int)) ”
 
-noncomputable def update_safety_wit_6 : Prop :=
+noncomputable def update_safety_wit_8 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) (cellsr : (List (List (Option Int)))) (r : Int) ,
 forall (PreH1 : (r < 60)) (PreH2 : (lo = hi)) (PreH3 : (lo = pos)) (PreH4 : (NodeFits v lo hi)) (PreH5 : (1 <= v)) (PreH6 : (v < 400020)) (PreH7 : (1 <= lo)) (PreH8 : (lo <= n)) (PreH9 : (hi <= n)) (PreH10 : (n = ((@Zlength Int) (arr)))) (PreH11 : (1 <= n)) (PreH12 : (n <= 100000)) (PreH13 : (2 <= ((@Znth Int) ((lo - 1)) (arr) ((0 : Int))))) (PreH14 : (((@Znth Int) ((lo - 1)) (arr) ((0 : Int))) <= 6)) (PreH15 : ((0 : Int) <= r)) (PreH16 : (r <= 60)) (PreH17 : (PeriodsOK arr)) (PreH18 : (CellsShaped cellsr)) (PreH19 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH20 : (RowsAgreeExcept v cells cellsr)) ,
   (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -1878,7 +1947,7 @@ forall (PreH1 : (r < 60)) (PreH2 : (lo = hi)) (PreH3 : (lo = pos)) (PreH4 : (Nod
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def update_safety_wit_7 : Prop :=
+noncomputable def update_safety_wit_9 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) (cellsr : (List (List (Option Int)))) (r : Int) ,
 forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) = (0 : Int))) (PreH2 : (r < 60)) (PreH3 : (lo = hi)) (PreH4 : (lo = pos)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (1 <= v)) (PreH7 : (v < 400020)) (PreH8 : (1 <= lo)) (PreH9 : (lo <= n)) (PreH10 : (hi <= n)) (PreH11 : (n = ((@Zlength Int) (arr)))) (PreH12 : (1 <= n)) (PreH13 : (n <= 100000)) (PreH14 : (2 <= ((@Znth Int) ((lo - 1)) (arr) ((0 : Int))))) (PreH15 : (((@Znth Int) ((lo - 1)) (arr) ((0 : Int))) <= 6)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r <= 60)) (PreH18 : (PeriodsOK arr)) (PreH19 : (CellsShaped cellsr)) (PreH20 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH21 : (RowsAgreeExcept v cells cellsr)) ,
   (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -1892,7 +1961,7 @@ forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) = (0 : Int))) (PreH2 : 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def update_safety_wit_8 : Prop :=
+noncomputable def update_safety_wit_10 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) (cellsr : (List (List (Option Int)))) (r : Int) ,
 forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) ≠ (0 : Int))) (PreH2 : (r < 60)) (PreH3 : (lo = hi)) (PreH4 : (lo = pos)) (PreH5 : (NodeFits v lo hi)) (PreH6 : (1 <= v)) (PreH7 : (v < 400020)) (PreH8 : (1 <= lo)) (PreH9 : (lo <= n)) (PreH10 : (hi <= n)) (PreH11 : (n = ((@Zlength Int) (arr)))) (PreH12 : (1 <= n)) (PreH13 : (n <= 100000)) (PreH14 : (2 <= ((@Znth Int) ((lo - 1)) (arr) ((0 : Int))))) (PreH15 : (((@Znth Int) ((lo - 1)) (arr) ((0 : Int))) <= 6)) (PreH16 : ((0 : Int) <= r)) (PreH17 : (r <= 60)) (PreH18 : (PeriodsOK arr)) (PreH19 : (CellsShaped cellsr)) (PreH20 : (RowPrefixIs cellsr v (NodeSlice (arr) (lo) (hi)) r)) (PreH21 : (RowsAgreeExcept v cells cellsr)) ,
   (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -1906,7 +1975,7 @@ forall (PreH1 : ((Z.rem r (Znth (lo - 1) arr (0 : Int))) ≠ (0 : Int))) (PreH2 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def update_safety_wit_9 : Prop :=
+noncomputable def update_safety_wit_11 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (lo <= pos)) (PreH8 : (pos <= hi)) (PreH9 : (PeriodsOK arr)) (PreH10 : (CellsShaped cells)) (PreH11 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -1920,7 +1989,7 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
   “ (((lo + hi) ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
-noncomputable def update_safety_wit_10 : Prop :=
+noncomputable def update_safety_wit_12 : Prop :=
   (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (lo <= pos)) (PreH8 : (pos <= hi)) (PreH9 : (PeriodsOK arr)) (PreH10 : (CellsShaped cells)) (PreH11 : (TreeStaleAt cells arr v lo hi pos)) ,
@@ -1950,7 +2019,7 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
   “ ((INT_MIN) <= (lo + hi)) ”
 )
 
-noncomputable def update_safety_wit_10_split_goal_1 : Prop :=
+noncomputable def update_safety_wit_12_split_goal_1 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (lo <= pos)) (PreH8 : (pos <= hi)) (PreH9 : (PeriodsOK arr)) (PreH10 : (CellsShaped cells)) (PreH11 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -1963,7 +2032,7 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
 |--
   “ ((lo + hi) <= INT_MAX) ”
 
-noncomputable def update_safety_wit_10_split_goal_2 : Prop :=
+noncomputable def update_safety_wit_12_split_goal_2 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (lo <= pos)) (PreH8 : (pos <= hi)) (PreH9 : (PeriodsOK arr)) (PreH10 : (CellsShaped cells)) (PreH11 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -1976,7 +2045,7 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
 |--
   “ ((INT_MIN) <= (lo + hi)) ”
 
-noncomputable def update_safety_wit_11 : Prop :=
+noncomputable def update_safety_wit_13 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (PreH4 : (n = ((@Zlength Int) (arr)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (lo <= pos)) (PreH8 : (pos <= hi)) (PreH9 : (PeriodsOK arr)) (PreH10 : (CellsShaped cells)) (PreH11 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -1990,7 +2059,7 @@ forall (PreH1 : (lo ≠ hi)) (PreH2 : (NodeFits v lo hi)) (PreH3 : (hi <= n)) (P
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def update_safety_wit_12 : Prop :=
+noncomputable def update_safety_wit_14 : Prop :=
   (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos <= (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
@@ -2020,7 +2089,7 @@ forall (PreH1 : (pos <= (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (N
   “ ((INT_MIN) <= (2 * v)) ”
 )
 
-noncomputable def update_safety_wit_12_split_goal_1 : Prop :=
+noncomputable def update_safety_wit_14_split_goal_1 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos <= (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -2033,7 +2102,7 @@ forall (PreH1 : (pos <= (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (N
 |--
   “ ((2 * v) <= INT_MAX) ”
 
-noncomputable def update_safety_wit_12_split_goal_2 : Prop :=
+noncomputable def update_safety_wit_14_split_goal_2 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos <= (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -2046,7 +2115,7 @@ forall (PreH1 : (pos <= (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (N
 |--
   “ ((INT_MIN) <= (2 * v)) ”
 
-noncomputable def update_safety_wit_13 : Prop :=
+noncomputable def update_safety_wit_15 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos <= (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -2060,7 +2129,7 @@ forall (PreH1 : (pos <= (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (N
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def update_safety_wit_14 : Prop :=
+noncomputable def update_safety_wit_16 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -2074,7 +2143,7 @@ forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (No
   “ (((Z.quot (lo + hi) 2) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Z.quot (lo + hi) 2) + 1)) ”
 
-noncomputable def update_safety_wit_15 : Prop :=
+noncomputable def update_safety_wit_17 : Prop :=
   (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
@@ -2104,7 +2173,7 @@ forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (No
   “ ((INT_MIN) <= ((2 * v) + 1)) ”
 )
 
-noncomputable def update_safety_wit_15_split_goal_1 : Prop :=
+noncomputable def update_safety_wit_17_split_goal_1 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -2117,7 +2186,7 @@ forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (No
 |--
   “ (((2 * v) + 1) <= INT_MAX) ”
 
-noncomputable def update_safety_wit_15_split_goal_2 : Prop :=
+noncomputable def update_safety_wit_17_split_goal_2 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -2130,7 +2199,7 @@ forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (No
 |--
   “ ((INT_MIN) <= ((2 * v) + 1)) ”
 
-noncomputable def update_safety_wit_16 : Prop :=
+noncomputable def update_safety_wit_18 : Prop :=
   (
 forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
@@ -2160,7 +2229,7 @@ forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (No
   “ ((INT_MIN) <= (2 * v)) ”
 )
 
-noncomputable def update_safety_wit_16_split_goal_1 : Prop :=
+noncomputable def update_safety_wit_18_split_goal_1 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -2173,7 +2242,7 @@ forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (No
 |--
   “ ((2 * v) <= INT_MAX) ”
 
-noncomputable def update_safety_wit_16_split_goal_2 : Prop :=
+noncomputable def update_safety_wit_18_split_goal_2 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -2186,7 +2255,7 @@ forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (No
 |--
   “ ((INT_MIN) <= (2 * v)) ”
 
-noncomputable def update_safety_wit_17 : Prop :=
+noncomputable def update_safety_wit_19 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -2200,7 +2269,7 @@ forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (No
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def update_safety_wit_18 : Prop :=
+noncomputable def update_safety_wit_20 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -2214,7 +2283,7 @@ forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (No
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def update_safety_wit_19 : Prop :=
+noncomputable def update_safety_wit_21 : Prop :=
   forall (cells : (List (List (Option Int)))) (arr : (List Int)) (n : Int) (v : Int) (lo : Int) (hi : Int) (pos : Int) ,
 forall (PreH1 : (pos > (Z.quot (lo + hi) 2))) (PreH2 : (lo ≠ hi)) (PreH3 : (NodeFits v lo hi)) (PreH4 : (hi <= n)) (PreH5 : (n = ((@Zlength Int) (arr)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (lo <= pos)) (PreH9 : (pos <= hi)) (PreH10 : (PeriodsOK arr)) (PreH11 : (CellsShaped cells)) (PreH12 : (TreeStaleAt cells arr v lo hi pos)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -5276,17 +5345,19 @@ forall (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1
   “ ((INT_MIN) <= (i + 1)) ”
 
 noncomputable def solver_safety_wit_3 : Prop :=
-  forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (cells0 : (List (List (Option Int)))) ,
-forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= q)) (PreH4 : (q <= 100000)) (PreH5 : (((@Zlength Int) (periods)) = n)) (PreH6 : (((@Zlength Int) (kinds)) = q)) (PreH7 : (((@Zlength Int) (xs)) = q)) (PreH8 : (((@Zlength Int) (ys)) = q)) (PreH9 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH11 : (PeriodsOK periods)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH13 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH14 : (CellsShaped cells0)) ,
-  ((( &( "n" ) )) # Int |-> (n))
+  forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (copied : (List Int)) (cells0 : (List (List (Option Int)))) (i : Int) ,
+forall (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= q)) (PreH5 : (q <= 100000)) (PreH6 : (((@Zlength Int) (periods)) = n)) (PreH7 : (((@Zlength Int) (kinds)) = q)) (PreH8 : (((@Zlength Int) (xs)) = q)) (PreH9 : (((@Zlength Int) (ys)) = q)) (PreH10 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH12 : (PeriodsOK periods)) (PreH13 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH15 : (1 <= i)) (PreH16 : (i <= (n + 1))) (PreH17 : (copied = (NodeSlice (periods) (1) ((i - 1))))) (PreH18 : (CellsShaped cells0)) ,
+  (intArray.seg ( &( "a_" ) ) 1 (i + 1) (copied ++ ((Znth (i - 1) periods (0 : Int)) :: (@List.nil Int))))
+  ** (intArray.undef_seg ( &( "a_" ) ) (i + 1) (n + 1))
+  ** (intArray.seg a 1 (n + 1) periods)
+  ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "q" ) )) # Int |-> (q))
   ** ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "type" ) )) # Ptr |-> (type))
   ** ((( &( "qx" ) )) # Ptr |-> (qx))
   ** ((( &( "qy" ) )) # Ptr |-> (qy))
   ** ((( &( "out" ) )) # Ptr |-> (out))
-  ** (intArray.seg a 1 (n + 1) periods)
-  ** (intArray.seg ( &( "a_" ) ) 1 (n + 1) periods)
+  ** ((( &( "i" ) )) # Int |-> (i))
   ** (charArray.full type q kinds)
   ** (intArray.full qx q xs)
   ** (intArray.full qy q ys)
@@ -5318,6 +5389,27 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= q)) (PreH4 : (q
   “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_5 : Prop :=
+  forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (cells0 : (List (List (Option Int)))) ,
+forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= q)) (PreH4 : (q <= 100000)) (PreH5 : (((@Zlength Int) (periods)) = n)) (PreH6 : (((@Zlength Int) (kinds)) = q)) (PreH7 : (((@Zlength Int) (xs)) = q)) (PreH8 : (((@Zlength Int) (ys)) = q)) (PreH9 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH11 : (PeriodsOK periods)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH13 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH14 : (CellsShaped cells0)) ,
+  ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "type" ) )) # Ptr |-> (type))
+  ** ((( &( "qx" ) )) # Ptr |-> (qx))
+  ** ((( &( "qy" ) )) # Ptr |-> (qy))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** (intArray.seg a 1 (n + 1) periods)
+  ** (intArray.seg ( &( "a_" ) ) 1 (n + 1) periods)
+  ** (charArray.full type q kinds)
+  ** (intArray.full qx q xs)
+  ** (intArray.full qy q ys)
+  ** (intArray.undef_full out q)
+  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells0)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_6 : Prop :=
   forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (cells0 : (List (List (Option Int)))) (cells1 : (List (List (Option Int)))) ,
 forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 periods 1 1 n)) (PreH3 : (CellsAgreeOutside 1 1 n cells0 cells1)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= q)) (PreH7 : (q <= 100000)) (PreH8 : (((@Zlength Int) (periods)) = n)) (PreH9 : (((@Zlength Int) (kinds)) = q)) (PreH10 : (((@Zlength Int) (xs)) = q)) (PreH11 : (((@Zlength Int) (ys)) = q)) (PreH12 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH13 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH14 : (PeriodsOK periods)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH17 : (CellsShaped cells0)) ,
   ((( &( "nout" ) )) # Int |->_)
@@ -5339,7 +5431,7 @@ forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 periods 1 1 n)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (cells0 : (List (List (Option Int)))) (cells1 : (List (List (Option Int)))) ,
 forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 periods 1 1 n)) (PreH3 : (CellsAgreeOutside 1 1 n cells0 cells1)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (1 <= q)) (PreH7 : (q <= 100000)) (PreH8 : (((@Zlength Int) (periods)) = n)) (PreH9 : (((@Zlength Int) (kinds)) = q)) (PreH10 : (((@Zlength Int) (xs)) = q)) (PreH11 : (((@Zlength Int) (ys)) = q)) (PreH12 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH13 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH14 : (PeriodsOK periods)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH17 : (CellsShaped cells0)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -5362,7 +5454,7 @@ forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 periods 1 1 n)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= q)) (PreH5 : (q <= 100000)) (PreH6 : (((@Zlength Int) (periods)) = n)) (PreH7 : (((@Zlength Int) (kinds)) = q)) (PreH8 : (((@Zlength Int) (xs)) = q)) (PreH9 : (((@Zlength Int) (ys)) = q)) (PreH10 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH12 : (PeriodsOK periods)) (PreH13 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= q)) (PreH17 : ((0 : Int) <= nout)) (PreH18 : (nout <= i)) (PreH19 : (nout = (AskCount (queries) (i)))) (PreH20 : (((@Zlength (List Int)) (states)) = (i + 1))) (PreH21 : (((@Znth (List Int)) ((0 : Int)) (states) ((@List.nil Int))) = periods)) (PreH22 : (arr = ((@Znth (List Int)) (i) (states) ((@List.nil Int))))) (PreH23 : (((@Zlength Int) (arr)) = n)) (PreH24 : (PeriodsOK arr)) (PreH25 : (((@Zlength Int) (answers)) = nout)) (PreH26 : (CellsShaped cells)) (PreH27 : (TreeOK cells arr 1 1 n)) (PreH28 : (QueryStepsOK queries states i)) (PreH29 : (AnswersOK queries states answers i)) ,
   (charArray.full type q kinds)
@@ -5385,30 +5477,6 @@ forall (PreH1 : (i < q)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 
 |--
   “ (67 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 67) ”
-
-noncomputable def solver_safety_wit_8 : Prop :=
-  forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) ,
-forall (PreH1 : ((Znth i kinds (0 : Int)) = 67)) (PreH2 : (i < q)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= q)) (PreH6 : (q <= 100000)) (PreH7 : (((@Zlength Int) (periods)) = n)) (PreH8 : (((@Zlength Int) (kinds)) = q)) (PreH9 : (((@Zlength Int) (xs)) = q)) (PreH10 : (((@Zlength Int) (ys)) = q)) (PreH11 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH13 : (PeriodsOK periods)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= q)) (PreH18 : ((0 : Int) <= nout)) (PreH19 : (nout <= i)) (PreH20 : (nout = (AskCount (queries) (i)))) (PreH21 : (((@Zlength (List Int)) (states)) = (i + 1))) (PreH22 : (((@Znth (List Int)) ((0 : Int)) (states) ((@List.nil Int))) = periods)) (PreH23 : (arr = ((@Znth (List Int)) (i) (states) ((@List.nil Int))))) (PreH24 : (((@Zlength Int) (arr)) = n)) (PreH25 : (PeriodsOK arr)) (PreH26 : (((@Zlength Int) (answers)) = nout)) (PreH27 : (CellsShaped cells)) (PreH28 : (TreeOK cells arr 1 1 n)) (PreH29 : (QueryStepsOK queries states i)) (PreH30 : (AnswersOK queries states answers i)) ,
-  (intArray.seg ( &( "a_" ) ) 1 (n + 1) ((@replace_Znth Int) (((Znth i xs (0 : Int)) - 1)) ((Znth i ys (0 : Int))) (arr)))
-  ** (intArray.full qy q ys)
-  ** (intArray.full qx q xs)
-  ** (charArray.full type q kinds)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "type" ) )) # Ptr |-> (type))
-  ** ((( &( "qx" ) )) # Ptr |-> (qx))
-  ** ((( &( "qy" ) )) # Ptr |-> (qy))
-  ** ((( &( "out" ) )) # Ptr |-> (out))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "nout" ) )) # Int |-> (nout))
-  ** (intArray.seg a 1 (n + 1) periods)
-  ** (intArray.full out nout answers)
-  ** (intArray.undef_seg out nout q)
-  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_9 : Prop :=
   forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) ,
@@ -5436,6 +5504,30 @@ forall (PreH1 : ((Znth i kinds (0 : Int)) = 67)) (PreH2 : (i < q)) (PreH3 : (1 <
 
 noncomputable def solver_safety_wit_10 : Prop :=
   forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) ,
+forall (PreH1 : ((Znth i kinds (0 : Int)) = 67)) (PreH2 : (i < q)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= q)) (PreH6 : (q <= 100000)) (PreH7 : (((@Zlength Int) (periods)) = n)) (PreH8 : (((@Zlength Int) (kinds)) = q)) (PreH9 : (((@Zlength Int) (xs)) = q)) (PreH10 : (((@Zlength Int) (ys)) = q)) (PreH11 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH13 : (PeriodsOK periods)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= q)) (PreH18 : ((0 : Int) <= nout)) (PreH19 : (nout <= i)) (PreH20 : (nout = (AskCount (queries) (i)))) (PreH21 : (((@Zlength (List Int)) (states)) = (i + 1))) (PreH22 : (((@Znth (List Int)) ((0 : Int)) (states) ((@List.nil Int))) = periods)) (PreH23 : (arr = ((@Znth (List Int)) (i) (states) ((@List.nil Int))))) (PreH24 : (((@Zlength Int) (arr)) = n)) (PreH25 : (PeriodsOK arr)) (PreH26 : (((@Zlength Int) (answers)) = nout)) (PreH27 : (CellsShaped cells)) (PreH28 : (TreeOK cells arr 1 1 n)) (PreH29 : (QueryStepsOK queries states i)) (PreH30 : (AnswersOK queries states answers i)) ,
+  (intArray.seg ( &( "a_" ) ) 1 (n + 1) ((@replace_Znth Int) (((Znth i xs (0 : Int)) - 1)) ((Znth i ys (0 : Int))) (arr)))
+  ** (intArray.full qy q ys)
+  ** (intArray.full qx q xs)
+  ** (charArray.full type q kinds)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "type" ) )) # Ptr |-> (type))
+  ** ((( &( "qx" ) )) # Ptr |-> (qx))
+  ** ((( &( "qy" ) )) # Ptr |-> (qy))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "nout" ) )) # Int |-> (nout))
+  ** (intArray.seg a 1 (n + 1) periods)
+  ** (intArray.full out nout answers)
+  ** (intArray.undef_seg out nout q)
+  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_11 : Prop :=
+  forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) ,
 forall (PreH1 : ((Znth i kinds (0 : Int)) ≠ 67)) (PreH2 : (i < q)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= q)) (PreH6 : (q <= 100000)) (PreH7 : (((@Zlength Int) (periods)) = n)) (PreH8 : (((@Zlength Int) (kinds)) = q)) (PreH9 : (((@Zlength Int) (xs)) = q)) (PreH10 : (((@Zlength Int) (ys)) = q)) (PreH11 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH13 : (PeriodsOK periods)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= q)) (PreH18 : ((0 : Int) <= nout)) (PreH19 : (nout <= i)) (PreH20 : (nout = (AskCount (queries) (i)))) (PreH21 : (((@Zlength (List Int)) (states)) = (i + 1))) (PreH22 : (((@Znth (List Int)) ((0 : Int)) (states) ((@List.nil Int))) = periods)) (PreH23 : (arr = ((@Znth (List Int)) (i) (states) ((@List.nil Int))))) (PreH24 : (((@Zlength Int) (arr)) = n)) (PreH25 : (PeriodsOK arr)) (PreH26 : (((@Zlength Int) (answers)) = nout)) (PreH27 : (CellsShaped cells)) (PreH28 : (TreeOK cells arr 1 1 n)) (PreH29 : (QueryStepsOK queries states i)) (PreH30 : (AnswersOK queries states answers i)) ,
   (intArray.full qy q ys)
   ** (intArray.full qx q xs)
@@ -5457,30 +5549,6 @@ forall (PreH1 : ((Znth i kinds (0 : Int)) ≠ 67)) (PreH2 : (i < q)) (PreH3 : (1
 |--
   “ (((Znth i ys (0 : Int)) - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth i ys (0 : Int)) - 1)) ”
-
-noncomputable def solver_safety_wit_11 : Prop :=
-  forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) ,
-forall (PreH1 : ((Znth i kinds (0 : Int)) ≠ 67)) (PreH2 : (i < q)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= q)) (PreH6 : (q <= 100000)) (PreH7 : (((@Zlength Int) (periods)) = n)) (PreH8 : (((@Zlength Int) (kinds)) = q)) (PreH9 : (((@Zlength Int) (xs)) = q)) (PreH10 : (((@Zlength Int) (ys)) = q)) (PreH11 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH13 : (PeriodsOK periods)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= q)) (PreH18 : ((0 : Int) <= nout)) (PreH19 : (nout <= i)) (PreH20 : (nout = (AskCount (queries) (i)))) (PreH21 : (((@Zlength (List Int)) (states)) = (i + 1))) (PreH22 : (((@Znth (List Int)) ((0 : Int)) (states) ((@List.nil Int))) = periods)) (PreH23 : (arr = ((@Znth (List Int)) (i) (states) ((@List.nil Int))))) (PreH24 : (((@Zlength Int) (arr)) = n)) (PreH25 : (PeriodsOK arr)) (PreH26 : (((@Zlength Int) (answers)) = nout)) (PreH27 : (CellsShaped cells)) (PreH28 : (TreeOK cells arr 1 1 n)) (PreH29 : (QueryStepsOK queries states i)) (PreH30 : (AnswersOK queries states answers i)) ,
-  (charArray.full type q kinds)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "q" ) )) # Int |-> (q))
-  ** ((( &( "a" ) )) # Ptr |-> (a))
-  ** ((( &( "type" ) )) # Ptr |-> (type))
-  ** ((( &( "qx" ) )) # Ptr |-> (qx))
-  ** ((( &( "qy" ) )) # Ptr |-> (qy))
-  ** ((( &( "out" ) )) # Ptr |-> (out))
-  ** ((( &( "i" ) )) # Int |-> (i))
-  ** ((( &( "nout" ) )) # Int |-> (nout))
-  ** (intArray.seg a 1 (n + 1) periods)
-  ** (intArray.full qx q xs)
-  ** (intArray.full qy q ys)
-  ** (intArray.full out nout answers)
-  ** (intArray.undef_seg out nout q)
-  ** (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
-  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells)
-|--
-  “ (1 <= INT_MAX) ” &&
-  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_safety_wit_12 : Prop :=
   forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) ,
@@ -5509,9 +5577,7 @@ forall (PreH1 : ((Znth i kinds (0 : Int)) ≠ 67)) (PreH2 : (i < q)) (PreH3 : (1
 noncomputable def solver_safety_wit_13 : Prop :=
   forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) ,
 forall (PreH1 : ((Znth i kinds (0 : Int)) ≠ 67)) (PreH2 : (i < q)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= q)) (PreH6 : (q <= 100000)) (PreH7 : (((@Zlength Int) (periods)) = n)) (PreH8 : (((@Zlength Int) (kinds)) = q)) (PreH9 : (((@Zlength Int) (xs)) = q)) (PreH10 : (((@Zlength Int) (ys)) = q)) (PreH11 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH13 : (PeriodsOK periods)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= q)) (PreH18 : ((0 : Int) <= nout)) (PreH19 : (nout <= i)) (PreH20 : (nout = (AskCount (queries) (i)))) (PreH21 : (((@Zlength (List Int)) (states)) = (i + 1))) (PreH22 : (((@Znth (List Int)) ((0 : Int)) (states) ((@List.nil Int))) = periods)) (PreH23 : (arr = ((@Znth (List Int)) (i) (states) ((@List.nil Int))))) (PreH24 : (((@Zlength Int) (arr)) = n)) (PreH25 : (PeriodsOK arr)) (PreH26 : (((@Zlength Int) (answers)) = nout)) (PreH27 : (CellsShaped cells)) (PreH28 : (TreeOK cells arr 1 1 n)) (PreH29 : (QueryStepsOK queries states i)) (PreH30 : (AnswersOK queries states answers i)) ,
-  (intArray.full qy q ys)
-  ** (intArray.full qx q xs)
-  ** (charArray.full type q kinds)
+  (charArray.full type q kinds)
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "q" ) )) # Int |-> (q))
   ** ((( &( "a" ) )) # Ptr |-> (a))
@@ -5522,6 +5588,8 @@ forall (PreH1 : ((Znth i kinds (0 : Int)) ≠ 67)) (PreH2 : (i < q)) (PreH3 : (1
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "nout" ) )) # Int |-> (nout))
   ** (intArray.seg a 1 (n + 1) periods)
+  ** (intArray.full qx q xs)
+  ** (intArray.full qy q ys)
   ** (intArray.full out nout answers)
   ** (intArray.undef_seg out nout q)
   ** (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
@@ -5551,10 +5619,34 @@ forall (PreH1 : ((Znth i kinds (0 : Int)) ≠ 67)) (PreH2 : (i < q)) (PreH3 : (1
   ** (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
   ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells)
 |--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_15 : Prop :=
+  forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) ,
+forall (PreH1 : ((Znth i kinds (0 : Int)) ≠ 67)) (PreH2 : (i < q)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (1 <= q)) (PreH6 : (q <= 100000)) (PreH7 : (((@Zlength Int) (periods)) = n)) (PreH8 : (((@Zlength Int) (kinds)) = q)) (PreH9 : (((@Zlength Int) (xs)) = q)) (PreH10 : (((@Zlength Int) (ys)) = q)) (PreH11 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH13 : (PeriodsOK periods)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= q)) (PreH18 : ((0 : Int) <= nout)) (PreH19 : (nout <= i)) (PreH20 : (nout = (AskCount (queries) (i)))) (PreH21 : (((@Zlength (List Int)) (states)) = (i + 1))) (PreH22 : (((@Znth (List Int)) ((0 : Int)) (states) ((@List.nil Int))) = periods)) (PreH23 : (arr = ((@Znth (List Int)) (i) (states) ((@List.nil Int))))) (PreH24 : (((@Zlength Int) (arr)) = n)) (PreH25 : (PeriodsOK arr)) (PreH26 : (((@Zlength Int) (answers)) = nout)) (PreH27 : (CellsShaped cells)) (PreH28 : (TreeOK cells arr 1 1 n)) (PreH29 : (QueryStepsOK queries states i)) (PreH30 : (AnswersOK queries states answers i)) ,
+  (intArray.full qy q ys)
+  ** (intArray.full qx q xs)
+  ** (charArray.full type q kinds)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "type" ) )) # Ptr |-> (type))
+  ** ((( &( "qx" ) )) # Ptr |-> (qx))
+  ** ((( &( "qy" ) )) # Ptr |-> (qy))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "nout" ) )) # Int |-> (nout))
+  ** (intArray.seg a 1 (n + 1) periods)
+  ** (intArray.full out nout answers)
+  ** (intArray.undef_seg out nout q)
+  ** (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells)
+|--
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_16 : Prop :=
   forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) (retval : Int) ,
 forall (PreH1 : (retval = (cross ((QuerySlice (arr) (1) (n) ((Znth i xs (0 : Int))) (((Znth i ys (0 : Int)) - 1)))) ((0 : Int))))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= ((0 : Int) + (2 * ((n - 1) + 1))))) (PreH4 : ((Znth i kinds (0 : Int)) ≠ 67)) (PreH5 : (i < q)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= q)) (PreH9 : (q <= 100000)) (PreH10 : (((@Zlength Int) (periods)) = n)) (PreH11 : (((@Zlength Int) (kinds)) = q)) (PreH12 : (((@Zlength Int) (xs)) = q)) (PreH13 : (((@Zlength Int) (ys)) = q)) (PreH14 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH16 : (PeriodsOK periods)) (PreH17 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= q)) (PreH21 : ((0 : Int) <= nout)) (PreH22 : (nout <= i)) (PreH23 : (nout = (AskCount (queries) (i)))) (PreH24 : (((@Zlength (List Int)) (states)) = (i + 1))) (PreH25 : (((@Znth (List Int)) ((0 : Int)) (states) ((@List.nil Int))) = periods)) (PreH26 : (arr = ((@Znth (List Int)) (i) (states) ((@List.nil Int))))) (PreH27 : (((@Zlength Int) (arr)) = n)) (PreH28 : (PeriodsOK arr)) (PreH29 : (((@Zlength Int) (answers)) = nout)) (PreH30 : (CellsShaped cells)) (PreH31 : (TreeOK cells arr 1 1 n)) (PreH32 : (QueryStepsOK queries states i)) (PreH33 : (AnswersOK queries states answers i)) ,
   (intArray.full out (nout + 1) (answers ++ (retval :: (@List.nil Int))))
@@ -5578,7 +5670,7 @@ forall (PreH1 : (retval = (cross ((QuerySlice (arr) (1) (n) ((Znth i xs (0 : Int
   “ ((nout + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (nout + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_17 : Prop :=
   forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) (retval : Int) ,
 forall (PreH1 : (retval = (cross ((QuerySlice (arr) (1) (n) ((Znth i xs (0 : Int))) (((Znth i ys (0 : Int)) - 1)))) ((0 : Int))))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= ((0 : Int) + (2 * ((n - 1) + 1))))) (PreH4 : ((Znth i kinds (0 : Int)) ≠ 67)) (PreH5 : (i < q)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= q)) (PreH9 : (q <= 100000)) (PreH10 : (((@Zlength Int) (periods)) = n)) (PreH11 : (((@Zlength Int) (kinds)) = q)) (PreH12 : (((@Zlength Int) (xs)) = q)) (PreH13 : (((@Zlength Int) (ys)) = q)) (PreH14 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH16 : (PeriodsOK periods)) (PreH17 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= q)) (PreH21 : ((0 : Int) <= nout)) (PreH22 : (nout <= i)) (PreH23 : (nout = (AskCount (queries) (i)))) (PreH24 : (((@Zlength (List Int)) (states)) = (i + 1))) (PreH25 : (((@Znth (List Int)) ((0 : Int)) (states) ((@List.nil Int))) = periods)) (PreH26 : (arr = ((@Znth (List Int)) (i) (states) ((@List.nil Int))))) (PreH27 : (((@Zlength Int) (arr)) = n)) (PreH28 : (PeriodsOK arr)) (PreH29 : (((@Zlength Int) (answers)) = nout)) (PreH30 : (CellsShaped cells)) (PreH31 : (TreeOK cells arr 1 1 n)) (PreH32 : (QueryStepsOK queries states i)) (PreH33 : (AnswersOK queries states answers i)) ,
   (intArray.full out (nout + 1) (answers ++ (retval :: (@List.nil Int))))
@@ -5602,7 +5694,7 @@ forall (PreH1 : (retval = (cross ((QuerySlice (arr) (1) (n) ((Znth i xs (0 : Int
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_18 : Prop :=
   forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) (cells1 : (List (List (Option Int)))) ,
 forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 ((@replace_Znth Int) (((Znth i xs (0 : Int)) - 1)) ((Znth i ys (0 : Int))) (arr)) 1 1 n)) (PreH3 : (CellsAgreeOutside 1 1 n cells cells1)) (PreH4 : ((Znth i kinds (0 : Int)) = 67)) (PreH5 : (i < q)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= q)) (PreH9 : (q <= 100000)) (PreH10 : (((@Zlength Int) (periods)) = n)) (PreH11 : (((@Zlength Int) (kinds)) = q)) (PreH12 : (((@Zlength Int) (xs)) = q)) (PreH13 : (((@Zlength Int) (ys)) = q)) (PreH14 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH16 : (PeriodsOK periods)) (PreH17 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= q)) (PreH21 : ((0 : Int) <= nout)) (PreH22 : (nout <= i)) (PreH23 : (nout = (AskCount (queries) (i)))) (PreH24 : (((@Zlength (List Int)) (states)) = (i + 1))) (PreH25 : (((@Znth (List Int)) ((0 : Int)) (states) ((@List.nil Int))) = periods)) (PreH26 : (arr = ((@Znth (List Int)) (i) (states) ((@List.nil Int))))) (PreH27 : (((@Zlength Int) (arr)) = n)) (PreH28 : (PeriodsOK arr)) (PreH29 : (((@Zlength Int) (answers)) = nout)) (PreH30 : (CellsShaped cells)) (PreH31 : (TreeOK cells arr 1 1 n)) (PreH32 : (QueryStepsOK queries states i)) (PreH33 : (AnswersOK queries states answers i)) ,
   (intArray.seg ( &( "a_" ) ) 1 (n + 1) ((@replace_Znth Int) (((Znth i xs (0 : Int)) - 1)) ((Znth i ys (0 : Int))) (arr)))
@@ -5626,7 +5718,31 @@ forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 ((@replace_Znth In
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_19 : Prop :=
+  forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) (cells1 : (List (List (Option Int)))) ,
+forall (PreH1 : (CellsShaped cells1)) (PreH2 : (TreeOK cells1 ((@replace_Znth Int) (((Znth i xs (0 : Int)) - 1)) ((Znth i ys (0 : Int))) (arr)) 1 1 n)) (PreH3 : (CellsAgreeOutside 1 1 n cells cells1)) (PreH4 : ((Znth i kinds (0 : Int)) = 67)) (PreH5 : (i < q)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= q)) (PreH9 : (q <= 100000)) (PreH10 : (((@Zlength Int) (periods)) = n)) (PreH11 : (((@Zlength Int) (kinds)) = q)) (PreH12 : (((@Zlength Int) (xs)) = q)) (PreH13 : (((@Zlength Int) (ys)) = q)) (PreH14 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH16 : (PeriodsOK periods)) (PreH17 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= q)) (PreH21 : ((0 : Int) <= nout)) (PreH22 : (nout <= i)) (PreH23 : (nout = (AskCount (queries) (i)))) (PreH24 : (((@Zlength (List Int)) (states)) = (i + 1))) (PreH25 : (((@Znth (List Int)) ((0 : Int)) (states) ((@List.nil Int))) = periods)) (PreH26 : (arr = ((@Znth (List Int)) (i) (states) ((@List.nil Int))))) (PreH27 : (((@Zlength Int) (arr)) = n)) (PreH28 : (PeriodsOK arr)) (PreH29 : (((@Zlength Int) (answers)) = nout)) (PreH30 : (CellsShaped cells)) (PreH31 : (TreeOK cells arr 1 1 n)) (PreH32 : (QueryStepsOK queries states i)) (PreH33 : (AnswersOK queries states answers i)) ,
+  (intArray.seg ( &( "a_" ) ) 1 (n + 1) ((@replace_Znth Int) (((Znth i xs (0 : Int)) - 1)) ((Znth i ys (0 : Int))) (arr)))
+  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells1)
+  ** (intArray.full qx q xs)
+  ** (intArray.full qy q ys)
+  ** (charArray.full type q kinds)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "type" ) )) # Ptr |-> (type))
+  ** ((( &( "qx" ) )) # Ptr |-> (qx))
+  ** ((( &( "qy" ) )) # Ptr |-> (qy))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "nout" ) )) # Int |-> (nout))
+  ** (intArray.seg a 1 (n + 1) periods)
+  ** (intArray.full out nout answers)
+  ** (intArray.undef_seg out nout q)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_20 : Prop :=
   forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) (retval : Int) ,
 forall (PreH1 : (retval = (cross ((QuerySlice (arr) (1) (n) ((Znth i xs (0 : Int))) (((Znth i ys (0 : Int)) - 1)))) ((0 : Int))))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= ((0 : Int) + (2 * ((n - 1) + 1))))) (PreH4 : ((Znth i kinds (0 : Int)) ≠ 67)) (PreH5 : (i < q)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= q)) (PreH9 : (q <= 100000)) (PreH10 : (((@Zlength Int) (periods)) = n)) (PreH11 : (((@Zlength Int) (kinds)) = q)) (PreH12 : (((@Zlength Int) (xs)) = q)) (PreH13 : (((@Zlength Int) (ys)) = q)) (PreH14 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH16 : (PeriodsOK periods)) (PreH17 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= q)) (PreH21 : ((0 : Int) <= nout)) (PreH22 : (nout <= i)) (PreH23 : (nout = (AskCount (queries) (i)))) (PreH24 : (((@Zlength (List Int)) (states)) = (i + 1))) (PreH25 : (((@Znth (List Int)) ((0 : Int)) (states) ((@List.nil Int))) = periods)) (PreH26 : (arr = ((@Znth (List Int)) (i) (states) ((@List.nil Int))))) (PreH27 : (((@Zlength Int) (arr)) = n)) (PreH28 : (PeriodsOK arr)) (PreH29 : (((@Zlength Int) (answers)) = nout)) (PreH30 : (CellsShaped cells)) (PreH31 : (TreeOK cells arr 1 1 n)) (PreH32 : (QueryStepsOK queries states i)) (PreH33 : (AnswersOK queries states answers i)) ,
   (intArray.full out (nout + 1) (answers ++ (retval :: (@List.nil Int))))
@@ -5649,6 +5765,30 @@ forall (PreH1 : (retval = (cross ((QuerySlice (arr) (1) (n) ((Znth i xs (0 : Int
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_21 : Prop :=
+  forall (periods : (List Int)) (kinds : (List Int)) (xs : (List Int)) (ys : (List Int)) (queries : (List ((Int × Int) × Int))) (n : Int) (a : Int) (q : Int) (type : Int) (qx : Int) (qy : Int) (out : Int) (arr : (List Int)) (states : (List (List Int))) (answers : (List Int)) (cells : (List (List (Option Int)))) (i : Int) (nout : Int) (retval : Int) ,
+forall (PreH1 : (retval = (cross ((QuerySlice (arr) (1) (n) ((Znth i xs (0 : Int))) (((Znth i ys (0 : Int)) - 1)))) ((0 : Int))))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= ((0 : Int) + (2 * ((n - 1) + 1))))) (PreH4 : ((Znth i kinds (0 : Int)) ≠ 67)) (PreH5 : (i < q)) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= q)) (PreH9 : (q <= 100000)) (PreH10 : (((@Zlength Int) (periods)) = n)) (PreH11 : (((@Zlength Int) (kinds)) = q)) (PreH12 : (((@Zlength Int) (xs)) = q)) (PreH13 : (((@Zlength Int) (ys)) = q)) (PreH14 : (((@Zlength ((Int × Int) × Int)) (queries)) = q)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((2 <= (Znth j periods (0 : Int))) ∧ ((Znth j periods (0 : Int)) <= 6)))) (PreH16 : (PeriodsOK periods)) (PreH17 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> (((@Znth ((Int × Int) × Int)) (j) (queries) (((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((0 : Int)) ((0 : Int)))) ((0 : Int))))) = ((@Prod.mk (Int × Int) Int) (((@Prod.mk Int Int) ((Znth j kinds (0 : Int))) ((Znth j xs (0 : Int))))) ((Znth j ys (0 : Int))))))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < q)) -> ((((((Znth j kinds (0 : Int)) = 65) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) < (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= (n + 1))) ∨ ((((((Znth j kinds (0 : Int)) = 67) ∧ (1 <= (Znth j xs (0 : Int)))) ∧ ((Znth j xs (0 : Int)) <= n)) ∧ (2 <= (Znth j ys (0 : Int)))) ∧ ((Znth j ys (0 : Int)) <= 6))))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= q)) (PreH21 : ((0 : Int) <= nout)) (PreH22 : (nout <= i)) (PreH23 : (nout = (AskCount (queries) (i)))) (PreH24 : (((@Zlength (List Int)) (states)) = (i + 1))) (PreH25 : (((@Znth (List Int)) ((0 : Int)) (states) ((@List.nil Int))) = periods)) (PreH26 : (arr = ((@Znth (List Int)) (i) (states) ((@List.nil Int))))) (PreH27 : (((@Zlength Int) (arr)) = n)) (PreH28 : (PeriodsOK arr)) (PreH29 : (((@Zlength Int) (answers)) = nout)) (PreH30 : (CellsShaped cells)) (PreH31 : (TreeOK cells arr 1 1 n)) (PreH32 : (QueryStepsOK queries states i)) (PreH33 : (AnswersOK queries states answers i)) ,
+  (intArray.full out (nout + 1) (answers ++ (retval :: (@List.nil Int))))
+  ** (intArray.undef_seg out (nout + 1) q)
+  ** (intArray.seg ( &( "a_" ) ) 1 (n + 1) arr)
+  ** (intArray2.mixed_full ( &( "seg" ) ) 400020 60 cells)
+  ** (intArray.full qy q ys)
+  ** (intArray.full qx q xs)
+  ** (charArray.full type q kinds)
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "q" ) )) # Int |-> (q))
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "type" ) )) # Ptr |-> (type))
+  ** ((( &( "qx" ) )) # Ptr |-> (qx))
+  ** ((( &( "qy" ) )) # Ptr |-> (qy))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "nout" ) )) # Int |-> ((nout + 1)))
+  ** (intArray.seg a 1 (n + 1) periods)
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -7217,6 +7357,7 @@ structure VC_Correct : Type where
   proof_of_pull_safety_wit_11 : pull_safety_wit_11
   proof_of_pull_safety_wit_12 : pull_safety_wit_12
   proof_of_pull_safety_wit_13 : pull_safety_wit_13
+  proof_of_pull_safety_wit_14 : pull_safety_wit_14
   proof_of_pull_partial_solve_wit_1 : pull_partial_solve_wit_1
   proof_of_pull_partial_solve_wit_2 : pull_partial_solve_wit_2
   proof_of_pull_partial_solve_wit_3 : pull_partial_solve_wit_3
@@ -7229,11 +7370,13 @@ structure VC_Correct : Type where
   proof_of_build_safety_wit_7 : build_safety_wit_7
   proof_of_build_safety_wit_8 : build_safety_wit_8
   proof_of_build_safety_wit_9 : build_safety_wit_9
+  proof_of_build_safety_wit_10 : build_safety_wit_10
   proof_of_build_safety_wit_11 : build_safety_wit_11
   proof_of_build_safety_wit_13 : build_safety_wit_13
-  proof_of_build_safety_wit_17 : build_safety_wit_17
-  proof_of_build_safety_wit_18 : build_safety_wit_18
+  proof_of_build_safety_wit_15 : build_safety_wit_15
   proof_of_build_safety_wit_19 : build_safety_wit_19
+  proof_of_build_safety_wit_20 : build_safety_wit_20
+  proof_of_build_safety_wit_21 : build_safety_wit_21
   proof_of_build_partial_solve_wit_1 : build_partial_solve_wit_1
   proof_of_build_partial_solve_wit_2 : build_partial_solve_wit_2
   proof_of_build_partial_solve_wit_3 : build_partial_solve_wit_3
@@ -7249,12 +7392,14 @@ structure VC_Correct : Type where
   proof_of_update_safety_wit_7 : update_safety_wit_7
   proof_of_update_safety_wit_8 : update_safety_wit_8
   proof_of_update_safety_wit_9 : update_safety_wit_9
+  proof_of_update_safety_wit_10 : update_safety_wit_10
   proof_of_update_safety_wit_11 : update_safety_wit_11
   proof_of_update_safety_wit_13 : update_safety_wit_13
-  proof_of_update_safety_wit_14 : update_safety_wit_14
-  proof_of_update_safety_wit_17 : update_safety_wit_17
-  proof_of_update_safety_wit_18 : update_safety_wit_18
+  proof_of_update_safety_wit_15 : update_safety_wit_15
+  proof_of_update_safety_wit_16 : update_safety_wit_16
   proof_of_update_safety_wit_19 : update_safety_wit_19
+  proof_of_update_safety_wit_20 : update_safety_wit_20
+  proof_of_update_safety_wit_21 : update_safety_wit_21
   proof_of_update_partial_solve_wit_1 : update_partial_solve_wit_1
   proof_of_update_partial_solve_wit_2 : update_partial_solve_wit_2
   proof_of_update_partial_solve_wit_3 : update_partial_solve_wit_3
@@ -7328,6 +7473,9 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_16 : solver_safety_wit_16
   proof_of_solver_safety_wit_17 : solver_safety_wit_17
   proof_of_solver_safety_wit_18 : solver_safety_wit_18
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
@@ -7349,11 +7497,11 @@ structure VC_Correct : Type where
   proof_of_pull_return_wit_1 : pull_return_wit_1
   proof_of_pull_partial_solve_wit_1_pure : pull_partial_solve_wit_1_pure
   proof_of_pull_partial_solve_wit_2_pure : pull_partial_solve_wit_2_pure
-  proof_of_build_safety_wit_10 : build_safety_wit_10
   proof_of_build_safety_wit_12 : build_safety_wit_12
   proof_of_build_safety_wit_14 : build_safety_wit_14
-  proof_of_build_safety_wit_15 : build_safety_wit_15
   proof_of_build_safety_wit_16 : build_safety_wit_16
+  proof_of_build_safety_wit_17 : build_safety_wit_17
+  proof_of_build_safety_wit_18 : build_safety_wit_18
   proof_of_build_entail_wit_1 : build_entail_wit_1
   proof_of_build_entail_wit_2_1 : build_entail_wit_2_1
   proof_of_build_entail_wit_2_2 : build_entail_wit_2_2
@@ -7363,10 +7511,10 @@ structure VC_Correct : Type where
   proof_of_build_partial_solve_wit_4_pure : build_partial_solve_wit_4_pure
   proof_of_build_partial_solve_wit_5_pure : build_partial_solve_wit_5_pure
   proof_of_build_partial_solve_wit_6_pure : build_partial_solve_wit_6_pure
-  proof_of_update_safety_wit_10 : update_safety_wit_10
   proof_of_update_safety_wit_12 : update_safety_wit_12
-  proof_of_update_safety_wit_15 : update_safety_wit_15
-  proof_of_update_safety_wit_16 : update_safety_wit_16
+  proof_of_update_safety_wit_14 : update_safety_wit_14
+  proof_of_update_safety_wit_17 : update_safety_wit_17
+  proof_of_update_safety_wit_18 : update_safety_wit_18
   proof_of_update_entail_wit_1 : update_entail_wit_1
   proof_of_update_entail_wit_2_1 : update_entail_wit_2_1
   proof_of_update_entail_wit_2_2 : update_entail_wit_2_2

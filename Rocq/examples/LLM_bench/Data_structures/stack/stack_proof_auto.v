@@ -25,6 +25,9 @@ Proof. Admitted.
 Lemma proof_of_build_safety_wit_3 : build_safety_wit_3.
 Proof. Admitted.
 
+Lemma proof_of_build_safety_wit_4 : build_safety_wit_4.
+Proof. Admitted.
+
 Lemma proof_of_build_partial_solve_wit_1 : build_partial_solve_wit_1.
 Proof. Admitted.
 

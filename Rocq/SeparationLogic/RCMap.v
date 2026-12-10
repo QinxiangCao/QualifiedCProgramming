@@ -1,4 +1,4 @@
-From Coq Require Import ZArith List String Lia.
+From Stdlib Require Import ZArith List String Lia.
 From AUXLib Require Import ListLib.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
 From SimpleC.SL Require Import Mem SeparationLogic.

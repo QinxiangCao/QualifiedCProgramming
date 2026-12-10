@@ -217,6 +217,21 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (NextParity par (Znth i added_v
 
 noncomputable def solver_safety_wit_6 : Prop :=
   forall (added_values : (List Int)) (added : Int) (n : Int) (out : Int) (written : (List Int)) (i : Int) (par : Int) (retval : Int) ,
+forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (NextParity par (Znth i added_values (0 : Int)) retval)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Int) (added_values)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j added_values (0 : Int))) ∧ ((Znth j added_values (0 : Int)) <= 1000000000)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Int) ((0 : Int)) (i) (added_values)) written par)) ,
+  (intArray.full out (i + 1) (written ++ (1 :: (@List.nil Int))))
+  ** (intArray.undef_seg out (i + 1) n)
+  ** (int64Array.full added n added_values)
+  ** ((( &( "added" ) )) # Ptr |-> (added))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "par" ) )) # Int |-> (retval))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_7 : Prop :=
+  forall (added_values : (List Int)) (added : Int) (n : Int) (out : Int) (written : (List Int)) (i : Int) (par : Int) (retval : Int) ,
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : (NextParity par (Znth i added_values (0 : Int)) retval)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Int) (added_values)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j added_values (0 : Int))) ∧ ((Znth j added_values (0 : Int)) <= 1000000000)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Int) ((0 : Int)) (i) (added_values)) written par)) ,
   (intArray.full out (i + 1) (written ++ (2 :: (@List.nil Int))))
   ** (intArray.undef_seg out (i + 1) n)
@@ -229,6 +244,21 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : (NextParity par (Znth i added_val
 |--
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
+
+noncomputable def solver_safety_wit_8 : Prop :=
+  forall (added_values : (List Int)) (added : Int) (n : Int) (out : Int) (written : (List Int)) (i : Int) (par : Int) (retval : Int) ,
+forall (PreH1 : (retval = (0 : Int))) (PreH2 : (NextParity par (Znth i added_values (0 : Int)) retval)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Int) (added_values)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j added_values (0 : Int))) ∧ ((Znth j added_values (0 : Int)) <= 1000000000)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (SpiderPrefixState ((@sublist Int) ((0 : Int)) (i) (added_values)) written par)) ,
+  (intArray.full out (i + 1) (written ++ (2 :: (@List.nil Int))))
+  ** (intArray.undef_seg out (i + 1) n)
+  ** (int64Array.full added n added_values)
+  ** ((( &( "added" ) )) # Ptr |-> (added))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "out" ) )) # Ptr |-> (out))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "par" ) )) # Int |-> (retval))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
 
 noncomputable def solver_entail_wit_1 : Prop :=
   (
@@ -524,6 +554,8 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_4 : solver_safety_wit_4
   proof_of_solver_safety_wit_5 : solver_safety_wit_5
   proof_of_solver_safety_wit_6 : solver_safety_wit_6
+  proof_of_solver_safety_wit_7 : solver_safety_wit_7
+  proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3

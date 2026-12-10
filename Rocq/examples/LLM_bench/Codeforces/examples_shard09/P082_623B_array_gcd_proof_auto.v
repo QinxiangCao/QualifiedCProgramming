@@ -52,6 +52,18 @@ Proof. Admitted.
 Lemma proof_of_add_factors_safety_wit_16 : add_factors_safety_wit_16.
 Proof. Admitted.
 
+Lemma proof_of_add_factors_safety_wit_17 : add_factors_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_add_factors_safety_wit_18 : add_factors_safety_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_add_factors_safety_wit_19 : add_factors_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_add_factors_safety_wit_20 : add_factors_safety_wit_20.
+Proof. Admitted.
+
 Lemma proof_of_add_factors_partial_solve_wit_1 : add_factors_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -325,6 +337,9 @@ Proof. Admitted.
 Lemma proof_of_cost_for_prime_safety_wit_87 : cost_for_prime_safety_wit_87.
 Proof. Admitted.
 
+Lemma proof_of_cost_for_prime_safety_wit_88 : cost_for_prime_safety_wit_88.
+Proof. Admitted.
+
 Lemma proof_of_cost_for_prime_return_wit_1 : cost_for_prime_return_wit_1.
 Proof. Admitted.
 
@@ -386,6 +401,18 @@ Lemma proof_of_solver_safety_wit_17 : solver_safety_wit_17.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_18 : solver_safety_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_19 : solver_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_20 : solver_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_21 : solver_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_22 : solver_safety_wit_22.
 Proof. Admitted.
 
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.

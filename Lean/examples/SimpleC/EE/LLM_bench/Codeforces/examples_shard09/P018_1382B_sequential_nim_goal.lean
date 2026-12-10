@@ -119,6 +119,17 @@ forall (PreH1 : ((Znth c piles (0 : Int)) = 1)) (PreH2 : (c < n)) (PreH3 : (1 <=
 
 noncomputable def solver_safety_wit_4 : Prop :=
   forall (piles : (List Int)) (a : Int) (n : Int) (c : Int) ,
+forall (PreH1 : ((Znth c piles (0 : Int)) = 1)) (PreH2 : (c < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Int) (piles)))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i piles (0 : Int))) ∧ ((Znth i piles (0 : Int)) <= 1000000000)))) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c <= n)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < c)) -> ((Znth i piles (0 : Int)) = 1))) ,
+  (intArray.full a n piles)
+  ** ((( &( "a" ) )) # Ptr |-> (a))
+  ** ((( &( "n" ) )) # Int |-> (n))
+  ** ((( &( "c" ) )) # Int |-> (c))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
+noncomputable def solver_safety_wit_5 : Prop :=
+  forall (piles : (List Int)) (a : Int) (n : Int) (c : Int) ,
 forall (PreH1 : (c = n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (piles)))) (PreH5 : ((0 : Int) <= c)) (PreH6 : (c <= n)) (PreH7 : (LeadingOnes piles c)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -128,7 +139,7 @@ forall (PreH1 : (c = n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n 
   “ ((n ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_6 : Prop :=
   forall (piles : (List Int)) (a : Int) (n : Int) (c : Int) ,
 forall (PreH1 : (c = n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (piles)))) (PreH5 : ((0 : Int) <= c)) (PreH6 : (c <= n)) (PreH7 : (LeadingOnes piles c)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -139,7 +150,7 @@ forall (PreH1 : (c = n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_7 : Prop :=
   forall (piles : (List Int)) (a : Int) (n : Int) (c : Int) ,
 forall (PreH1 : (c = n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (piles)))) (PreH5 : ((0 : Int) <= c)) (PreH6 : (c <= n)) (PreH7 : (LeadingOnes piles c)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -150,7 +161,7 @@ forall (PreH1 : (c = n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_8 : Prop :=
   forall (piles : (List Int)) (a : Int) (n : Int) (c : Int) ,
 forall (PreH1 : (c ≠ n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (piles)))) (PreH5 : ((0 : Int) <= c)) (PreH6 : (c <= n)) (PreH7 : (LeadingOnes piles c)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -161,7 +172,7 @@ forall (PreH1 : (c ≠ n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (
   “ ((c ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_9 : Prop :=
   forall (piles : (List Int)) (a : Int) (n : Int) (c : Int) ,
 forall (PreH1 : (c ≠ n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (piles)))) (PreH5 : ((0 : Int) <= c)) (PreH6 : (c <= n)) (PreH7 : (LeadingOnes piles c)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -172,7 +183,7 @@ forall (PreH1 : (c ≠ n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_10 : Prop :=
   forall (piles : (List Int)) (a : Int) (n : Int) (c : Int) ,
 forall (PreH1 : (c ≠ n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (piles)))) (PreH5 : ((0 : Int) <= c)) (PreH6 : (c <= n)) (PreH7 : (LeadingOnes piles c)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -213,8 +224,7 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : forall (i : Int), (((
   forall (i : Int), ((((0 : Int) <= i) ∧ (i < (0 : Int))) -> ((Znth i piles (0 : Int)) = 1))
 
 noncomputable def solver_entail_wit_2 : Prop :=
-  (
-forall (piles : (List Int)) (a : Int) (n : Int) (c : Int) ,
+  forall (piles : (List Int)) (a : Int) (n : Int) (c : Int) ,
 forall (PreH1 : ((Znth c piles (0 : Int)) = 1)) (PreH2 : (c < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Int) (piles)))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i piles (0 : Int))) ∧ ((Znth i piles (0 : Int)) <= 1000000000)))) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c <= n)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < c)) -> ((Znth i piles (0 : Int)) = 1))) ,
   (intArray.full a n piles)
 |--
@@ -226,20 +236,6 @@ forall (PreH1 : ((Znth c piles (0 : Int)) = 1)) (PreH2 : (c < n)) (PreH3 : (1 <=
   “ ((c + 1) <= n) ” &&
   “ forall (i : Int), ((((0 : Int) <= i) ∧ (i < (c + 1))) -> ((Znth i piles (0 : Int)) = 1)) ”
   &&  (intArray.full a n piles)
-) ∨
-(
-forall (piles : (List Int)) (n : Int) (c : Int) ,
-forall (PreH1 : ((Znth c piles (0 : Int)) = 1)) (PreH2 : (c < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Int) (piles)))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i piles (0 : Int))) ∧ ((Znth i piles (0 : Int)) <= 1000000000)))) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c <= n)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < c)) -> ((Znth i piles (0 : Int)) = 1))) ,
-  TT && emp 
-|--
-  “ forall (i : Int), ((((0 : Int) <= i) ∧ (i < (c + 1))) -> ((Znth i piles (0 : Int)) = 1)) ”
-  &&  emp
-)
-
-noncomputable def solver_entail_wit_2_split_goal_1 : Prop :=
-  forall (piles : (List Int)) (n : Int) (c : Int) ,
-forall (PreH1 : ((Znth c piles (0 : Int)) = 1)) (PreH2 : (c < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Int) (piles)))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i piles (0 : Int))) ∧ ((Znth i piles (0 : Int)) <= 1000000000)))) (PreH7 : ((0 : Int) <= c)) (PreH8 : (c <= n)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < c)) -> ((Znth i piles (0 : Int)) = 1))) ,
-  forall (i : Int), ((((0 : Int) <= i) ∧ (i < (c + 1))) -> ((Znth i piles (0 : Int)) = 1))
 
 noncomputable def solver_entail_wit_3_1 : Prop :=
   (
@@ -412,9 +408,10 @@ structure VC_Correct : Type where
   proof_of_solver_safety_wit_7 : solver_safety_wit_7
   proof_of_solver_safety_wit_8 : solver_safety_wit_8
   proof_of_solver_safety_wit_9 : solver_safety_wit_9
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10
+  proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
   proof_of_solver_entail_wit_1 : solver_entail_wit_1
-  proof_of_solver_entail_wit_2 : solver_entail_wit_2
   proof_of_solver_entail_wit_3_1 : solver_entail_wit_3_1
   proof_of_solver_entail_wit_3_2 : solver_entail_wit_3_2
   proof_of_solver_return_wit_1 : solver_return_wit_1

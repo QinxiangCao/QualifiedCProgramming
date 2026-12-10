@@ -3,6 +3,34 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P003_1763A_absolute_maximization_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
+  fun F =>
+ALL (input: (@list Z)),
+HoareFun ([ * i32; i32], i32)%ctype
+  (fun '((_ as a), (_ as n)) =>
+  (“ (n = ((@Zlength Z) (input))) ”
+  &&  “ (3 <= ((@Zlength Z) (input))) ”
+  &&  “ (((@Zlength Z) (input)) <= 512) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((0 <= (Znth i input 0)) /\ ((Znth i input 0) < 1024))) ”
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 512 )))
+  (fun '((_ as a), (_ as n)) retval =>
+  (“ (Spec input retval ) ”
+  &&  (IntArray.full a n input )
+  **  (IntArray.undef_seg a n 512 )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -59,6 +87,20 @@ forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (all_or: Z) (all_and: Z)  (PreH1 
 .
 
 Definition solver_safety_wit_5 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (all_or: Z) (all_and: Z)  (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (3 <= n)) (PreH4 : (n <= 512)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) < 1024)))) (PreH8 : (0 <= all_or)) (PreH9 : (all_or < 1024)) (PreH10 : (0 <= all_and)) (PreH11 : (all_and < 1024)) (PreH12 : (BitwiseScanState input i all_or all_and )),
+  (IntArray.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "all_or" ) )) # Int  |-> (Z.lor all_or (Znth i input 0)))
+  **  ((( &( "all_and" ) )) # Int  |-> (Z.land all_and (Znth i input 0)))
+  **  (IntArray.undef_seg a n 512 )
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_6 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (all_or: Z) (all_and: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (input)))) (PreH3 : (3 <= n)) (PreH4 : (n <= 512)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) < 1024)))) (PreH8 : (0 <= all_or)) (PreH9 : (all_or < 1024)) (PreH10 : (0 <= all_and)) (PreH11 : (all_and < 1024)) (PreH12 : (BitwiseScanState input i all_or all_and )),
   ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -96,18 +138,12 @@ forall (input: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 
   TT && emp 
 |--
   “ (BitwiseScanState input 0 0 (Znth 0 input 0) ) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) < 1024))) ”
   &&  emp
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
 forall (input: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (3 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 512)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((0 <= (Znth i input 0)) /\ ((Znth i input 0) < 1024)))),
   (BitwiseScanState input 0 0 (Znth 0 input 0) )
-.
-
-Definition solver_entail_wit_1_split_goal_2 :=
-forall (input: (@list Z)) (n: Z)  (PreH1 : (n = ((@Zlength Z) (input)))) (PreH2 : (3 <= ((@Zlength Z) (input)))) (PreH3 : (((@Zlength Z) (input)) <= 512)) (PreH4 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((0 <= (Znth i input 0)) /\ ((Znth i input 0) < 1024)))),
-  forall (k : Z), (((0 <= k) /\ (k < n)) -> ((0 <= (Znth k input 0)) /\ ((Znth k input 0) < 1024)))
 .
 
 Definition solver_entail_wit_2 :=
@@ -256,6 +292,7 @@ Axiom proof_of_solver_safety_wit_2 : solver_safety_wit_2.
 Axiom proof_of_solver_safety_wit_3 : solver_safety_wit_3.
 Axiom proof_of_solver_safety_wit_4 : solver_safety_wit_4.
 Axiom proof_of_solver_safety_wit_5 : solver_safety_wit_5.
+Axiom proof_of_solver_safety_wit_6 : solver_safety_wit_6.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_return_wit_1 : solver_return_wit_1.

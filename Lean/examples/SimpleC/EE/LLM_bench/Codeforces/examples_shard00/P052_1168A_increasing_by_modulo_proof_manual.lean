@@ -659,11 +659,10 @@ forall (PreH1 : (ans <= INT_MAX)) (PreH2 : (hi <= INT_MAX)) (PreH3 : (lo <= INT_
 )
 
 theorem proof_of_solver_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P052_1168A_increasing_by_modulo_goal.solver_partial_solve_wit_1_pure := by
-  change canonical_solver_partial_solve_wit_1_pure
-  unfold canonical_solver_partial_solve_wit_1_pure
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P052_1168A_increasing_by_modulo_goal.solver_partial_solve_wit_1_pure
   right
   intro modulus values nn mm input lo hi ans H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 state hh
   have hb:=midpoint_bounds lo hi H20 H13
-  exact ⟨(show 0≤Z.quot (lo+hi) 2 by omega),(show Z.quot (lo+hi) 2<modulus by omega),fun j hj=>H27 j (by omega)⟩
+  exact ⟨(show 0≤Z.quot (lo+hi) 2 by omega),(show Z.quot (lo+hi) 2<modulus by omega)⟩
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P052_1168A_increasing_by_modulo_proof_manual

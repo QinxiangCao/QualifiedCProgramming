@@ -82,6 +82,12 @@ Proof. Admitted.
 Lemma proof_of_sift_caves_safety_wit_26 : sift_caves_safety_wit_26.
 Proof. Admitted.
 
+Lemma proof_of_sift_caves_safety_wit_27 : sift_caves_safety_wit_27.
+Proof. Admitted.
+
+Lemma proof_of_sift_caves_safety_wit_28 : sift_caves_safety_wit_28.
+Proof. Admitted.
+
 Lemma proof_of_sift_caves_entail_wit_4_1 : sift_caves_entail_wit_4_1.
 Proof. Admitted.
 
@@ -214,6 +220,12 @@ Proof. Admitted.
 Lemma proof_of_sort_caves_safety_wit_19 : sort_caves_safety_wit_19.
 Proof. Admitted.
 
+Lemma proof_of_sort_caves_safety_wit_20 : sort_caves_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_sort_caves_safety_wit_21 : sort_caves_safety_wit_21.
+Proof. Admitted.
+
 Lemma proof_of_sort_caves_partial_solve_wit_1 : sort_caves_partial_solve_wit_1.
 Proof. Admitted.
 
@@ -257,6 +269,12 @@ Lemma proof_of_solver_safety_wit_7 : solver_safety_wit_7.
 Proof. Admitted.
 
 Lemma proof_of_solver_safety_wit_8 : solver_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_9 : solver_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_solver_safety_wit_10 : solver_safety_wit_10.
 Proof. Admitted.
 
 Lemma proof_of_solver_return_wit_1 : solver_return_wit_1.

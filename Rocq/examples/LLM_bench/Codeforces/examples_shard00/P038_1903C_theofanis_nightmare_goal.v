@@ -3,6 +3,32 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P038_1903C_theofanis_nightmare_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i64; i32], i64)%ctype :=
+  fun F =>
+ALL (input: (@list Z)),
+HoareFun ([ * i64; i32], i64)%ctype
+  (fun '((_ as a), (_ as n)) =>
+  (“ (n = ((@Zlength Z) (input))) ”
+  &&  “ (1 <= ((@Zlength Z) (input))) ”
+  &&  “ (((@Zlength Z) (input)) <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> (((-100000000) <= (Znth i input 0)) /\ ((Znth i input 0) <= 100000000))) ”
+  &&  (Int64Array.full a n input )))
+  (fun '((_ as a), (_ as n)) retval =>
+  (“ (Spec input retval ) ”
+  &&  (Int64Array.full a n input )))
+  F.
+End solver.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -146,6 +172,19 @@ forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (suffix: Z) (answer: Z)  (PreH1 :
 .
 
 Definition solver_safety_wit_12 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (suffix: Z) (answer: Z)  (PreH1 : (i = 0)) (PreH2 : (i >= 0)) (PreH3 : (n = ((@Zlength Z) (input)))) (PreH4 : (1 <= ((@Zlength Z) (input)))) (PreH5 : (((@Zlength Z) (input)) <= 100000)) (PreH6 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (input)))) -> (((-100000000) <= (Znth j input 0)) /\ ((Znth j input 0) <= 100000000)))) (PreH7 : ((-1) <= i)) (PreH8 : (i < n)) (PreH9 : (((-100000000) * ((n - i ) - 1 ) ) <= suffix)) (PreH10 : (suffix <= (100000000 * ((n - i ) - 1 ) ))) (PreH11 : ((-10000000000000) <= answer)) (PreH12 : ((0 <= i) -> (0 <= answer))) (PreH13 : (answer <= (((n - i ) - 1 ) * 10000000000000 ))) (PreH14 : (suffix = (SuffixSum (input) ((i + 1 ))))) (PreH15 : (SuffixContributionSum input (i + 1 ) answer )),
+  (Int64Array.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "suffix" ) )) # Int64  |-> (suffix + (Znth i input 0) ))
+  **  ((( &( "answer" ) )) # Int64  |-> (answer + (suffix + (Znth i input 0) ) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_13 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (suffix: Z) (answer: Z)  (PreH1 : ((suffix + (Znth i input 0) ) > 0)) (PreH2 : (i <> 0)) (PreH3 : (i >= 0)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (1 <= ((@Zlength Z) (input)))) (PreH6 : (((@Zlength Z) (input)) <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (input)))) -> (((-100000000) <= (Znth j input 0)) /\ ((Znth j input 0) <= 100000000)))) (PreH8 : ((-1) <= i)) (PreH9 : (i < n)) (PreH10 : (((-100000000) * ((n - i ) - 1 ) ) <= suffix)) (PreH11 : (suffix <= (100000000 * ((n - i ) - 1 ) ))) (PreH12 : ((-10000000000000) <= answer)) (PreH13 : ((0 <= i) -> (0 <= answer))) (PreH14 : (answer <= (((n - i ) - 1 ) * 10000000000000 ))) (PreH15 : (suffix = (SuffixSum (input) ((i + 1 ))))) (PreH16 : (SuffixContributionSum input (i + 1 ) answer )),
   (Int64Array.full a n input )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -158,7 +197,20 @@ forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (suffix: Z) (answer: Z)  (PreH1 :
   &&  “ ((INT_MIN) <= (i - 1 )) ”
 .
 
-Definition solver_safety_wit_13 :=
+Definition solver_safety_wit_14 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (suffix: Z) (answer: Z)  (PreH1 : ((suffix + (Znth i input 0) ) > 0)) (PreH2 : (i <> 0)) (PreH3 : (i >= 0)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (1 <= ((@Zlength Z) (input)))) (PreH6 : (((@Zlength Z) (input)) <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (input)))) -> (((-100000000) <= (Znth j input 0)) /\ ((Znth j input 0) <= 100000000)))) (PreH8 : ((-1) <= i)) (PreH9 : (i < n)) (PreH10 : (((-100000000) * ((n - i ) - 1 ) ) <= suffix)) (PreH11 : (suffix <= (100000000 * ((n - i ) - 1 ) ))) (PreH12 : ((-10000000000000) <= answer)) (PreH13 : ((0 <= i) -> (0 <= answer))) (PreH14 : (answer <= (((n - i ) - 1 ) * 10000000000000 ))) (PreH15 : (suffix = (SuffixSum (input) ((i + 1 ))))) (PreH16 : (SuffixContributionSum input (i + 1 ) answer )),
+  (Int64Array.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "suffix" ) )) # Int64  |-> (suffix + (Znth i input 0) ))
+  **  ((( &( "answer" ) )) # Int64  |-> (answer + (suffix + (Znth i input 0) ) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_15 :=
 forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (suffix: Z) (answer: Z)  (PreH1 : ((suffix + (Znth i input 0) ) <= 0)) (PreH2 : (i <> 0)) (PreH3 : (i >= 0)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (1 <= ((@Zlength Z) (input)))) (PreH6 : (((@Zlength Z) (input)) <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (input)))) -> (((-100000000) <= (Znth j input 0)) /\ ((Znth j input 0) <= 100000000)))) (PreH8 : ((-1) <= i)) (PreH9 : (i < n)) (PreH10 : (((-100000000) * ((n - i ) - 1 ) ) <= suffix)) (PreH11 : (suffix <= (100000000 * ((n - i ) - 1 ) ))) (PreH12 : ((-10000000000000) <= answer)) (PreH13 : ((0 <= i) -> (0 <= answer))) (PreH14 : (answer <= (((n - i ) - 1 ) * 10000000000000 ))) (PreH15 : (suffix = (SuffixSum (input) ((i + 1 ))))) (PreH16 : (SuffixContributionSum input (i + 1 ) answer )),
   (Int64Array.full a n input )
   **  ((( &( "a" ) )) # Ptr  |-> a)
@@ -169,6 +221,19 @@ forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (suffix: Z) (answer: Z)  (PreH1 :
 |--
   “ ((i - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i - 1 )) ”
+.
+
+Definition solver_safety_wit_16 :=
+forall (input: (@list Z)) (a: Z) (n: Z) (i: Z) (suffix: Z) (answer: Z)  (PreH1 : ((suffix + (Znth i input 0) ) <= 0)) (PreH2 : (i <> 0)) (PreH3 : (i >= 0)) (PreH4 : (n = ((@Zlength Z) (input)))) (PreH5 : (1 <= ((@Zlength Z) (input)))) (PreH6 : (((@Zlength Z) (input)) <= 100000)) (PreH7 : forall (j : Z), (((0 <= j) /\ (j < ((@Zlength Z) (input)))) -> (((-100000000) <= (Znth j input 0)) /\ ((Znth j input 0) <= 100000000)))) (PreH8 : ((-1) <= i)) (PreH9 : (i < n)) (PreH10 : (((-100000000) * ((n - i ) - 1 ) ) <= suffix)) (PreH11 : (suffix <= (100000000 * ((n - i ) - 1 ) ))) (PreH12 : ((-10000000000000) <= answer)) (PreH13 : ((0 <= i) -> (0 <= answer))) (PreH14 : (answer <= (((n - i ) - 1 ) * 10000000000000 ))) (PreH15 : (suffix = (SuffixSum (input) ((i + 1 ))))) (PreH16 : (SuffixContributionSum input (i + 1 ) answer )),
+  (Int64Array.full a n input )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "suffix" ) )) # Int64  |-> (suffix + (Znth i input 0) ))
+  **  ((( &( "answer" ) )) # Int64  |-> answer)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -410,6 +475,9 @@ Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
 Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
 Axiom proof_of_solver_safety_wit_12 : solver_safety_wit_12.
 Axiom proof_of_solver_safety_wit_13 : solver_safety_wit_13.
+Axiom proof_of_solver_safety_wit_14 : solver_safety_wit_14.
+Axiom proof_of_solver_safety_wit_15 : solver_safety_wit_15.
+Axiom proof_of_solver_safety_wit_16 : solver_safety_wit_16.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1.
 Axiom proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2.

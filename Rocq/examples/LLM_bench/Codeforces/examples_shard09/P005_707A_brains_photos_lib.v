@@ -1,6 +1,4 @@
-Require Import Coq.ZArith.ZArith.
-Require Import Coq.Lists.List.
-Require Import Coq.Sorting.Permutation.
+From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 
 Import ListNotations.
@@ -26,8 +24,7 @@ Definition Spec (photo : list (list Z)) (out : bool) : Prop :=
 Definition SolverReturnBridge (out : bool) (ret : Z) : Prop :=
   (out = true /\ ret = 1) \/ (out = false /\ ret = 0).
 
-Require Import Coq.micromega.Lia.
-Require Import Coq.micromega.Psatz.
+From Stdlib Require Import Lia Psatz.
 Lemma Zlength_concat_uniform__initialization :
   forall (rows : list (list Z)) (width : Z),
     Forall (fun row => Zlength row = width) rows ->

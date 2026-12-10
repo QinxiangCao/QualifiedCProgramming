@@ -198,6 +198,23 @@ forall (PreH1 : (i < count)) (PreH2 : (count = (r * c))) (PreH3 : ((0 : Int) < c
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
+noncomputable def copy_matrix_gmp_safety_wit_10 : Prop :=
+  forall (l : (List Int)) (r : Int) (c : Int) (s : Int) (count : Int) (i : Int) (destination : Int) ,
+forall (PreH1 : (i < count)) (PreH2 : (count = (r * c))) (PreH3 : ((0 : Int) < count)) (PreH4 : (count <= INT_MAX)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= count)) (PreH7 : (destination ≠ (0 : Int))) (PreH8 : (s ≠ (0 : Int))) ,
+  (mpz_array s count l)
+  ** (store_Z (destination + (i * sizeof(struct "__mpz_struct"))) ((@Znth Int) (i) (l) ((0 : Int))))
+  ** ((( &( "destination" ) )) # Ptr |-> (destination))
+  ** ((( &( "i" ) )) # Int |-> (i))
+  ** ((( &( "count" ) )) # Int |-> (count))
+  ** (mpz_raw_range destination (i + 1) count)
+  ** ((( &( "rows" ) )) # Int |-> (r))
+  ** ((( &( "cols" ) )) # Int |-> (c))
+  ** ((( &( "source" ) )) # Ptr |-> (s))
+  ** (store_array_rec mpz_store destination (0 : Int) i ((@sublist Int) ((0 : Int)) (i) (l)))
+|--
+  “ (1 <= INT_MAX) ” &&
+  “ ((INT_MIN) <= 1) ”
+
 noncomputable def copy_matrix_gmp_entail_wit_1 : Prop :=
   (
 forall (l : (List Int)) (r : Int) (c : Int) (s : Int) (rows : Int) (cols : Int) (source : Int) (retval : Int) ,
@@ -544,6 +561,7 @@ structure VC_Correct : Type where
   proof_of_copy_matrix_gmp_safety_wit_7 : copy_matrix_gmp_safety_wit_7
   proof_of_copy_matrix_gmp_safety_wit_8 : copy_matrix_gmp_safety_wit_8
   proof_of_copy_matrix_gmp_safety_wit_9 : copy_matrix_gmp_safety_wit_9
+  proof_of_copy_matrix_gmp_safety_wit_10 : copy_matrix_gmp_safety_wit_10
   proof_of_copy_matrix_gmp_partial_solve_wit_1 : copy_matrix_gmp_partial_solve_wit_1
   proof_of_copy_matrix_gmp_partial_solve_wit_2 : copy_matrix_gmp_partial_solve_wit_2
   proof_of_copy_matrix_gmp_partial_solve_wit_3 : copy_matrix_gmp_partial_solve_wit_3

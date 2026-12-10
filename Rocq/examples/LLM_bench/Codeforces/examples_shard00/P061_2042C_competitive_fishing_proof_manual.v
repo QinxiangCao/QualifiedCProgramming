@@ -190,8 +190,11 @@ Qed.
 Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_1.
-  - Goal_apply proof_of_solver_entail_wit_4_split_goal_2.
+  - apply derivable1_andp_elim1.
+  - apply dump_spatial_left.
+    eapply proof_of_solver_entail_wit_4_split_goal_1; eassumption.
+  - apply dump_spatial_left.
+    eapply proof_of_solver_entail_wit_4_split_goal_2; eassumption.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.

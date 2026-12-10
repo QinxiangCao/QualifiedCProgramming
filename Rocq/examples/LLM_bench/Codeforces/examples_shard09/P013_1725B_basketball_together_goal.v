@@ -4,6 +4,56 @@ Require Import AUXLib.MonotonicList.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_lib.
 Local Open Scope sac.
 
+Module Specs.
+Module solver.
+Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], i32)%ctype :=
+  fun F =>
+ALL (powers: (@list Z)),
+HoareFun ([ * i32; i32; i32], i32)%ctype
+  (fun '((_ as p), ((_ as n), (_ as d))) =>
+  (“ (1 <= d) ”
+  &&  “ (d <= 1000000000) ”
+  &&  “ (1 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i powers 0)) /\ ((Znth i powers 0) <= 1000000000))) ”
+  &&  “ (n = ((@Zlength Z) (powers))) ”
+  &&  (IntArray.full p n powers )))
+  (fun '((_ as p), ((_ as n), (_ as d))) retval =>
+  (EX (p_after: (@list Z)) ,
+  “ (Spec d powers retval ) ”
+  &&  “ (Permutation powers p_after ) ”
+  &&  (IntArray.full p n p_after )))
+  F.
+End solver.
+Module quicksort_desc.
+Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
+  fun F =>
+ALL (l: (@list Z)),
+HoareFun ([ * i32; i32], void)%ctype
+  (fun '((_ as arr), (_ as n)) =>
+  (“ (0 <= n) ”
+  &&  “ (n <= 100000) ”
+  &&  (IntArray.full arr n l )))
+  (fun '((_ as arr), (_ as n)) (_ : unit) =>
+  (EX (l1: (@list Z)) ,
+  “ (Permutation l l1 ) ”
+  &&  “ (mono_noninc l1 ) ”
+  &&  (IntArray.full arr n l1 )))
+  F.
+End quicksort_desc.
+End Specs.
+
+Module FnPtrSpec.
+Module solver.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
+End solver.
+Module quicksort_desc.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "quicksort_desc" ) ) Specs.quicksort_desc.default.
+End quicksort_desc.
+End FnPtrSpec.
+
 (*----- Function solver -----*)
 
 Definition solver_safety_wit_1 :=
@@ -214,6 +264,21 @@ forall (powers: (@list Z)) (p: Z) (n: Z) (d: Z) (sorted: (@list Z)) (i: Z) (wins
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "d" ) )) # Int  |-> d)
   **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "wins" ) )) # Int  |-> wins)
+  **  ((( &( "used" ) )) # Int64  |-> used)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition solver_safety_wit_10 :=
+forall (powers: (@list Z)) (p: Z) (n: Z) (d: Z) (sorted: (@list Z)) (i: Z) (wins: Z) (used: Z)  (PreH1 : ((used + ((d ÷ (Znth i sorted 0) ) + 1 ) ) <= n)) (PreH2 : (i < n)) (PreH3 : (1 <= d)) (PreH4 : (d <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (sorted)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 1000000000)))) (PreH9 : (Permutation powers sorted )) (PreH10 : (mono_noninc sorted )) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (wins = i)) (PreH14 : (0 <= used)) (PreH15 : (used <= n)) (PreH16 : (BasketballGreedyPrefix sorted d i used )),
+  (IntArray.full p n sorted )
+  **  ((( &( "need" ) )) # Int64  |-> ((d ÷ (Znth i sorted 0) ) + 1 ))
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "d" ) )) # Int  |-> d)
+  **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "wins" ) )) # Int  |-> (wins + 1 ))
   **  ((( &( "used" ) )) # Int64  |-> used)
 |--
@@ -221,7 +286,7 @@ forall (powers: (@list Z)) (p: Z) (n: Z) (d: Z) (sorted: (@list Z)) (i: Z) (wins
   &&  “ ((INT64_MIN) <= (used + ((d ÷ (Znth i sorted 0) ) + 1 ) )) ”
 .
 
-Definition solver_safety_wit_10 :=
+Definition solver_safety_wit_11 :=
 forall (powers: (@list Z)) (p: Z) (n: Z) (d: Z) (sorted: (@list Z)) (i: Z) (wins: Z) (used: Z)  (PreH1 : ((used + ((d ÷ (Znth i sorted 0) ) + 1 ) ) <= n)) (PreH2 : (i < n)) (PreH3 : (1 <= d)) (PreH4 : (d <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (sorted)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 1000000000)))) (PreH9 : (Permutation powers sorted )) (PreH10 : (mono_noninc sorted )) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (wins = i)) (PreH14 : (0 <= used)) (PreH15 : (used <= n)) (PreH16 : (BasketballGreedyPrefix sorted d i used )),
   (IntArray.full p n sorted )
   **  ((( &( "p" ) )) # Ptr  |-> p)
@@ -233,6 +298,20 @@ forall (powers: (@list Z)) (p: Z) (n: Z) (d: Z) (sorted: (@list Z)) (i: Z) (wins
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition solver_safety_wit_12 :=
+forall (powers: (@list Z)) (p: Z) (n: Z) (d: Z) (sorted: (@list Z)) (i: Z) (wins: Z) (used: Z)  (PreH1 : ((used + ((d ÷ (Znth i sorted 0) ) + 1 ) ) <= n)) (PreH2 : (i < n)) (PreH3 : (1 <= d)) (PreH4 : (d <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Z) (sorted)) = n)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k sorted 0)) /\ ((Znth k sorted 0) <= 1000000000)))) (PreH9 : (Permutation powers sorted )) (PreH10 : (mono_noninc sorted )) (PreH11 : (0 <= i)) (PreH12 : (i <= n)) (PreH13 : (wins = i)) (PreH14 : (0 <= used)) (PreH15 : (used <= n)) (PreH16 : (BasketballGreedyPrefix sorted d i used )),
+  (IntArray.full p n sorted )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "n" ) )) # Int  |-> n)
+  **  ((( &( "d" ) )) # Int  |-> d)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "wins" ) )) # Int  |-> (wins + 1 ))
+  **  ((( &( "used" ) )) # Int64  |-> (used + ((d ÷ (Znth i sorted 0) ) + 1 ) ))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition solver_entail_wit_1 :=
@@ -445,6 +524,8 @@ Axiom proof_of_solver_safety_wit_7 : solver_safety_wit_7.
 Axiom proof_of_solver_safety_wit_8 : solver_safety_wit_8.
 Axiom proof_of_solver_safety_wit_9 : solver_safety_wit_9.
 Axiom proof_of_solver_safety_wit_10 : solver_safety_wit_10.
+Axiom proof_of_solver_safety_wit_11 : solver_safety_wit_11.
+Axiom proof_of_solver_safety_wit_12 : solver_safety_wit_12.
 Axiom proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Axiom proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Axiom proof_of_solver_entail_wit_3 : solver_entail_wit_3.
